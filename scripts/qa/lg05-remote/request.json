@@ -1,7 +1,7 @@
 {
-  "phase": "production-reader",
+  "phase": "production-writer",
   "target": "production",
-  "expectedSource": "a524132031ff7d6943694fd6667731f62c726680",
+  "expectedSource": "998851970b1da4ad707528a0fa8d759ca6667a0a",
   "buildWorker": false,
   "readerSource": "31aff73183dc395a4e96cf263350ec49335df0e1",
   "imageSource": "05ec5d86292bbd9389929bda00aa36606a903beb",
