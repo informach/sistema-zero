@@ -1,5 +1,39 @@
 # LG05 — oficina projetada e destinos
 
+**Restrição operacional definida pela usuária — 2026-11-28T20:30:21.934Z**
+
+Não executar processos pesados na máquina local. Builds, suítes de testes, typecheck, Docker, geração de pacotes e medições pesadas devem rodar exclusivamente nos runners do GitHub Actions. O wrapper local `pesado.mjs` não torna a execução permitida. Localmente ficam apenas edição de arquivos, Git e consultas leves, leitura de recibos e aceite leve pela interface publicada. Compilações solicitadas pela interface executam no serviço hospedado. As próximas provas de aceitação do executor e qualquer empacotamento necessário à publicação serão encaminhados a workflows; preservar as candidatas de produção já aprovadas.
+
+As reproduções locais e a suíte de cinco aulas registradas abaixo ocorreram antes desta instrução e já encerraram. Seus resultados continuam históricos; não repetir localmente. A prévia local de layout foi encerrada.
+
+**LG05 concluído em produção — 2026-11-28T21:33:56.692Z**
+
+As PRs [299](https://github.com/informach/sistema-zero/pull/299) e [301](https://github.com/informach/sistema-zero/pull/301) foram promovidas em duas ondas. Fonte final `998851970b1da4ad707528a0fa8d759ca6667a0a`, onda [46190622754](https://github.com/informach/sistema-zero/actions/runs/46190622754) aprovada e Jornada publicada na versão 4. Os sete serviços desta entrega estão na fonte final, seus sete predecessores foram retirados e os nove serviços conferidos estão saudáveis. Funnel e Referrals mantêm os deployments das campanhas. Os 121 arquivos da fonte comercial `5400ea1d1` permanecem idênticos.
+
+O público usa integralmente o caminho novo: gravador causal 8 e formato nativo 9, sem seletor para produzir a versão substituída. Os leitores necessários à abertura e recuperação dos arquivos anteriores permanecem. O painel do Pinta foi conferido com margem e espaço entre cards de 12 px; celular de 390 px sem transbordamento. Conta, reabertura sem dados locais, livros, projeções e projeto Pro foram preservados no aceite de staging `766777e8c`.
+
+As três projeções reais, seus PNGs e o aquecimento passaram em produção na fonte final pelo GitHub [46190951736](https://github.com/informach/sistema-zero/actions/runs/46190951736), tentativa 1, perfil `7c1ad83a…`. A qualificação de staging e das duas candidatas passou integralmente em 13/13 grupos. Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641`, pools Pro 17/Three 10, imagem `8a7bef4a…`: cinco instâncias disponíveis em cada grupo, 100% da versão nova e nenhuma antiga. Configuração, vínculos, variáveis e cron preservados; os 19 gatilhos nativos continuam desabilitados. Nenhuma nova execução pesada local foi usada após a restrição da usuária.
+
+Limpeza de QA confirmada pela conta em contexto sem armazenamento local: seis materiais Pinta e dois projetos Studio próprios removidos após backup; os dez materiais anteriores preservados. Nenhum post, recado, curso ou progresso foi alterado. A próxima etapa é LG06, abertura controlada do Molda Cenários (equipe → grupo pequeno → público elegível); Regiões, prévia isolada e Python mantêm etapas próprias. LG03 continua parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos.
+
+**Identidade final do executor:** imagem `registry.cloudflare.com/bcc0f2d44140e05b69152cba326132f8/sistemazero-studio-runtime-lg05@sha256:8a7bef4a645887de49d90b7f66eebc027a867392eed5c6aee2ed7e827dd04ccf`; perfil `7c1ad83a48825f00a779bb09cb790fd9fcb91abe40c9c60d52654ab2e2994e3a`. Pacote do Worker compilado no GitHub `46187408150` a partir de `31aff73183dc395a4e96cf263350ec49335df0e1` e transferido com bundling local desabilitado. A etiqueta do serviço foi reconciliada via `script-settings`, sem novo upload ou mudança de versão; a anotação de etiqueta da versão anterior não foi tratada como configuração global. As demais anotações e configurações foram conferidas. [API de configurações](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/settings/methods/edit/), [configurações de script e versão](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/script_and_version_settings/methods/get/).
+
+**Primeira onda em produção concluída — 2026-11-28T21:14:50.771Z**
+
+PR 299 integrada em `a524132031ff7d6943694fd6667731f62c726680`. A onda [46188933802](https://github.com/informach/sistema-zero/actions/runs/46188933802) passou integralmente: sete serviços na fonte aprovada, predecessores retirados e Jornada publicada na versão 4. O Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641` usa a imagem exata `8a7bef4a…`, com dois grupos de cinco instâncias disponíveis, 100% da nova versão e nenhuma antiga. Configuração, vínculos e cron preservados.
+
+As três projeções reais e o aquecimento passaram em produção no GitHub [46189399475](https://github.com/informach/sistema-zero/actions/runs/46189399475), fonte M1 e perfil `7c1ad83a…`. Os 19 gatilhos nativos continuam desabilitados. A limpeza dos seis materiais Pinta e dois projetos Studio próprios de QA foi confirmada em sessão sem armazenamento local; os dez materiais anteriores permanecem. A segunda onda está sendo promovida a partir do gravador `43f7e60fe`, aprovado 13/13, preservando as campanhas. LG05 só será encerrado após o aceite dessa onda.
+
+**Aceite de staging concluído — 2026-11-28T20:50:06.783Z**
+
+Fonte `766777e8c`, CI [46175806892](https://github.com/informach/sistema-zero/actions/runs/46175806892): 13/13 grupos aprovados na tentativa 1; oito serviços saudáveis na fonte exata, oito predecessores retirados e barreira Jornada publicada na versão 3. Leitores `31aff7318` e gravador `43f7e60fe` permanecem aprovados 13/13 e preservam os 121 arquivos das campanhas.
+
+Aceite pela conta concluído: iframe hospedado desenhando o jogo, salvamento confirmado e reabertura sem armazenamento local com as 25 entradas da árvore (18 arquivos), materiais, extensão e motor preservados. As três projeções Pinta reabriram em formato nativo 9 com bytes idênticos; livros e projeções preservados. O testemunho nativo 8 é herdado de `cb94fd645`, com equivalência dos módulos conferida. Painel: 12 px de margem e espaço entre cards; celular 390 px sem transbordamento.
+
+A restrição de execução pesada somente no GitHub está aplicada. O workflow [46187408150](https://github.com/informach/sistema-zero/actions/runs/46187408150) aprovou novamente as três projeções e o aquecimento e empacotou o Worker do leitor exato. As etapas futuras de produção usarão pedidos no mesmo workflow; o Worker será transferido já compilado, com bundling local desabilitado. A prévia local foi encerrada.
+
+Faltam duas ondas de produção: leitores/Worker, provas hospedadas no GitHub e, depois, gravador único 8/nativo 9. A limpeza dos oito materiais/projetos próprios de QA pode ocorrer durante a espera do rollout, com backups e preservação dos demais dados. LG05 ainda não foi promovido.
+
 **Correção local aprovada — 2026-11-28T18:25:00.307Z**
 
 O caso reprovado foi reproduzido antes da correção e a aula `desafio-dia-2` passou inteira depois: 21/21 objetivos aprovados, incluindo dois de execução, sem referência alterada nem repetição automática. Os 55 testes do Palco passaram (720 expectativas), e Biome aprovou o arquivo corrigido. A mudança acrescenta somente a condição que impede a preservação do cabeçalho de prender o alvo no rodapé; as demais melhorias de gravação permanecem. A nova qualificação de staging precisa incorporar a fonte concorrente `5b5a4a9ba` e essa correção. As candidatas de produção não foram alteradas.

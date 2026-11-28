@@ -1,5 +1,37 @@
 # LG05 — regras e projeções do Pinta
 
+**Restrição operacional definida pela usuária — 2026-11-28T20:30:21.934Z**
+
+Não executar processos pesados na máquina local. Builds, suítes de testes, typecheck, Docker, geração de pacotes e medições pesadas devem rodar exclusivamente nos runners do GitHub Actions. O wrapper local `pesado.mjs` não torna a execução permitida. Localmente ficam apenas edição de arquivos, Git e consultas leves, leitura de recibos e aceite leve pela interface publicada. Compilações solicitadas pela interface executam no serviço hospedado. As próximas provas de aceitação do executor e qualquer empacotamento necessário à publicação serão encaminhados a workflows; preservar as candidatas de produção já aprovadas.
+
+As reproduções locais e a suíte de cinco aulas registradas abaixo ocorreram antes desta instrução e já encerraram. Seus resultados continuam históricos; não repetir localmente. A prévia local de layout foi encerrada.
+
+**LG05 concluído em produção — 2026-11-28T21:33:56.692Z**
+
+As PRs [299](https://github.com/informach/sistema-zero/pull/299) e [301](https://github.com/informach/sistema-zero/pull/301) foram promovidas em duas ondas. Fonte final `998851970b1da4ad707528a0fa8d759ca6667a0a`, onda [46190622754](https://github.com/informach/sistema-zero/actions/runs/46190622754) aprovada e Jornada publicada na versão 4. Os sete serviços desta entrega estão na fonte final, seus sete predecessores foram retirados e os nove serviços conferidos estão saudáveis. Funnel e Referrals mantêm os deployments das campanhas. Os 121 arquivos da fonte comercial `5400ea1d1` permanecem idênticos.
+
+O público usa integralmente o caminho novo: gravador causal 8 e formato nativo 9, sem seletor para produzir a versão substituída. Os leitores necessários à abertura e recuperação dos arquivos anteriores permanecem. O painel do Pinta foi conferido com margem e espaço entre cards de 12 px; celular de 390 px sem transbordamento. Conta, reabertura sem dados locais, livros, projeções e projeto Pro foram preservados no aceite de staging `766777e8c`.
+
+As três projeções reais, seus PNGs e o aquecimento passaram em produção na fonte final pelo GitHub [46190951736](https://github.com/informach/sistema-zero/actions/runs/46190951736), tentativa 1, perfil `7c1ad83a…`. A qualificação de staging e das duas candidatas passou integralmente em 13/13 grupos. Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641`, pools Pro 17/Three 10, imagem `8a7bef4a…`: cinco instâncias disponíveis em cada grupo, 100% da versão nova e nenhuma antiga. Configuração, vínculos, variáveis e cron preservados; os 19 gatilhos nativos continuam desabilitados. Nenhuma nova execução pesada local foi usada após a restrição da usuária.
+
+Limpeza de QA confirmada pela conta em contexto sem armazenamento local: seis materiais Pinta e dois projetos Studio próprios removidos após backup; os dez materiais anteriores preservados. Nenhum post, recado, curso ou progresso foi alterado. A próxima etapa é LG06, abertura controlada do Molda Cenários (equipe → grupo pequeno → público elegível); Regiões, prévia isolada e Python mantêm etapas próprias. LG03 continua parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos.
+
+**Primeira onda em produção concluída — 2026-11-28T21:14:50.771Z**
+
+PR 299 integrada em `a524132031ff7d6943694fd6667731f62c726680`. A onda [46188933802](https://github.com/informach/sistema-zero/actions/runs/46188933802) passou integralmente: sete serviços na fonte aprovada, predecessores retirados e Jornada publicada na versão 4. O Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641` usa a imagem exata `8a7bef4a…`, com dois grupos de cinco instâncias disponíveis, 100% da nova versão e nenhuma antiga. Configuração, vínculos e cron preservados.
+
+As três projeções reais e o aquecimento passaram em produção no GitHub [46189399475](https://github.com/informach/sistema-zero/actions/runs/46189399475), fonte M1 e perfil `7c1ad83a…`. Os 19 gatilhos nativos continuam desabilitados. A limpeza dos seis materiais Pinta e dois projetos Studio próprios de QA foi confirmada em sessão sem armazenamento local; os dez materiais anteriores permanecem. A segunda onda está sendo promovida a partir do gravador `43f7e60fe`, aprovado 13/13, preservando as campanhas. LG05 só será encerrado após o aceite dessa onda.
+
+**Aceite de staging concluído — 2026-11-28T20:50:06.783Z**
+
+Fonte `766777e8c`, CI [46175806892](https://github.com/informach/sistema-zero/actions/runs/46175806892): 13/13 grupos aprovados na tentativa 1; oito serviços saudáveis na fonte exata, oito predecessores retirados e barreira Jornada publicada na versão 3. Leitores `31aff7318` e gravador `43f7e60fe` permanecem aprovados 13/13 e preservam os 121 arquivos das campanhas.
+
+Aceite pela conta concluído: iframe hospedado desenhando o jogo, salvamento confirmado e reabertura sem armazenamento local com as 25 entradas da árvore (18 arquivos), materiais, extensão e motor preservados. As três projeções Pinta reabriram em formato nativo 9 com bytes idênticos; livros e projeções preservados. O testemunho nativo 8 é herdado de `cb94fd645`, com equivalência dos módulos conferida. Painel: 12 px de margem e espaço entre cards; celular 390 px sem transbordamento.
+
+A restrição de execução pesada somente no GitHub está aplicada. O workflow [46187408150](https://github.com/informach/sistema-zero/actions/runs/46187408150) aprovou novamente as três projeções e o aquecimento e empacotou o Worker do leitor exato. As etapas futuras de produção usarão pedidos no mesmo workflow; o Worker será transferido já compilado, com bundling local desabilitado. A prévia local foi encerrada.
+
+Faltam duas ondas de produção: leitores/Worker, provas hospedadas no GitHub e, depois, gravador único 8/nativo 9. A limpeza dos oito materiais/projetos próprios de QA pode ocorrer durante a espera do rollout, com backups e preservação dos demais dados. LG05 ainda não foi promovido.
+
 **Correção local aprovada — 2026-11-28T18:25:00.307Z**
 
 O caso reprovado foi reproduzido antes da correção e a aula `desafio-dia-2` passou inteira depois: 21/21 objetivos aprovados, incluindo dois de execução, sem referência alterada nem repetição automática. Os 55 testes do Palco passaram (720 expectativas), e Biome aprovou o arquivo corrigido. A mudança acrescenta somente a condição que impede a preservação do cabeçalho de prender o alvo no rodapé; as demais melhorias de gravação permanecem. A nova qualificação de staging precisa incorporar a fonte concorrente `5b5a4a9ba` e essa correção. As candidatas de produção não foram alteradas.
@@ -179,7 +211,7 @@ Os registros datados abaixo preservam a sequência e hipóteses substituídas; e
 - Manter a política do gravador legado (`PINTA_MAX_READ_FORMAT_VERSION`/`PINTA_MAP_WRITE_FORMAT_VERSION` 6): a LG05 usa o canal causal, não o canal legado.
 - Preservar nativo 8/nuvem 7 e a recusa dos clientes antigos; arquivos futuros/inválidos não podem gerar selo nem confirmação.
 - Não editar Molda Cenários nem os catálogos Python de áreas/raylib. Distribuição Python permanece na LG08; não declarar o destino Python projetado pronto sem sua qualificação.
-- Uma tarefa pesada por vez, pela trava `C:/Users/tocha/backup-pinta-codex-20261122/pesado.mjs`.
+- Processos pesados exclusivamente no GitHub Actions. A antiga orientação de serializar execuções locais pelo wrapper `pesado.mjs` foi substituída pela restrição da usuária em 28/11; não usar esse wrapper para builds, testes ou typecheck local.
 - Não publicar posts de QA, enviar recados, alterar cursos ou conceder progresso.
 
 ## Diagnóstico inicial
@@ -218,7 +250,7 @@ O bloqueio da conta está em três pontos: inventário causal com leitor máximo
 - [x] Executar tipos dos pacotes tocados, Biome e conferências dos gerados afetados.
 - [x] Executar guardas das aulas antes de integrar: `bun test docs/aulas-interativas-tecnico/qa`, `protected-lessons.spec.ts`, `ilha-do-farol-browser.ts`, pelos comandos oficiais do repositório. Cinco aulas e sete objetivos de execução aprovados no Chrome.
 - [x] Registrar o resultado real, limitações e código no plano gradual. Não marcar LG05 entregue nem anunciar o gravador 8.
-- [ ] Qualificar e implantar o leitor compatível antes de ativar a entrega B. Registrar fonte, serviços e retorno compatível; a implementação local não comprova deploy.
+- [x] Qualificar e implantar o leitor compatível antes de ativar a entrega B. Registrar fonte, serviços e retorno compatível; a implementação local não comprova deploy.
 
 ## Entrega B — autoria e destinos públicos
 
@@ -227,9 +259,9 @@ Depende da entrega A qualificada. Não é substituída pela elevação de consta
 - [x] Integrar abertura/edição dos mapas projetados à oficina com persistência transacional, desfazer/refazer, coordenadas e seleção próprias de cada projeção. Preservar livros e dependências.
 - [x] Qualificar captura, PNG 6/cena 5 e destinos compatíveis usando a mesma admissão integral; explicitar recusas dos destinos incompatíveis. Não achatar o material.
 - [x] Provar importar → editar → salvar → fechar → reabrir em contexto vazio → exportar → usar no Estúdio → publicar/atualizar no mesmo link com preservação autoral. Publicação pelo BFF/comandos reais com Hub/R2 controlados; imagem Linux e implantação hospedada conservam suas verificações pendentes.
-- [ ] Só então elevar o escritor causal a 8 e o teto público a 9, com retorno para o leitor A. Manter a distribuição Python na LG08.
-- [ ] Qualificar CI, staging e produção separadamente e atualizar LG05 no plano geral somente após observar a entrega.
-- [ ] Concluir a transição para o caminho novo único: remover gravadores/seletores/código substituídos e provar a migração e reabertura dos projetos existentes, sem descartar os leitores necessários à recuperação de arquivos antigos.
+- [x] Só então elevar o escritor causal a 8 e o teto público a 9, com retorno para o leitor A. Manter a distribuição Python na LG08.
+- [x] Qualificar CI, staging e produção separadamente e atualizar LG05 no plano geral somente após observar a entrega.
+- [x] Concluir a transição para o caminho novo único: remover gravadores/seletores/código substituídos e provar a migração e reabertura dos projetos existentes, sem descartar os leitores necessários à recuperação de arquivos antigos.
 
 ## Acompanhamento
 
@@ -292,7 +324,7 @@ Abordagens consideradas: acrescentar margens isoladas nos dois arquivos (repete 
 - [x] Coluna compartilhada em `components/editor/TilemapPanels.tsx`: `MapSidePanels({ children: ReactNode })` com a superfície/borda da coluna, `gap-3 p-3`, largura 17 rem em desktop e rolagem própria em tela estreita. Reusar em `RegionMapWorkspace.tsx`, `FocalRegionMapStage.tsx` e `ProjectedMapWorkspace.tsx`, sem alterar armazenamento ou gestos.
 - [x] Extrair o `SaveBadge` existente para `components/editor/EditorSaveBadge.tsx`; o editor comum e `FocalEditorScreen.tsx` passam a usar a mesma apresentação, mantendo `role=status`, textos e tratamento de falha. Aplicar `.pin-bar` e `.pin-bar-name` na janela focal.
 - [x] Verificar Biome, `bun test src/components/editor/editorBarUi.test.tsx src/components/editor/editorAreaUi.test.tsx src/components/workshopRegionsUi.test.tsx` e `bun run typecheck` no pacote Pinta. Conferir renderização real em desktop e 390 px, medir padding e distância dos painéis, abrir o editor completo e conferir os mapas projetados.
-- [ ] Requalificar a fonte com correção visual em CI/staging antes de promover o gravador.
+- [x] Requalificar a fonte com correção visual em CI/staging antes de promover o gravador.
 
 ## Correção visual verificada localmente — 2026-11-27T23:43:16.185Z
 
