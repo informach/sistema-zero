@@ -39,7 +39,8 @@ import { criarTransporteDeCenas3D, resolverAssetsDoTransporte3D } from '../trans
  * conferido pelo VALOR que a autora pôs, lido do lado do Estúdio (os materiais do projeto), não
  * só por "não está vazio".
  *
- * O que ainda não dá para provar aqui está nos `test.todo`, com o lugar exato onde para.
+ * Texturas e carga gráfica completa usam o navegador real em `molda-full-scene.spec.ts`;
+ * `molda-full-python.spec.ts` executa o mesmo pacote importado no Python Classic e Pro.
  */
 
 type Cenario = Awaited<ReturnType<typeof criarCenarioCompletoDeEnsaio>>
@@ -590,8 +591,8 @@ describe.skipIf(!nativo)(
       })
     })
 
-    test.todo('textura de biblioteca no material (`textura.definir` → `cena.texturas` → material `image`): o formato e a importação a representam, mas o compilador decodifica a imagem por <img> (`decodificarImagem`, molda-cenarios-motor/src/texturas.ts) e o happy-dom não carrega imagens; a prova é no navegador', () => {})
-    test.todo('carga no Three do cenário completo: `carregarCena3DDoProjeto` não termina no bun porque o GLB da água embute um PNG lido por <img> (`novoLeitor`, molda-cenarios-motor/src/modelos.ts); a prova no navegador é `e2e/scene3d-document.flow.ts` (cenário mais simples)', () => {})
+    // A imagem de biblioteca e o PNG da água são decodificados pelo navegador real:
+    // e2e-runtime/molda-full-scene.spec.ts e molda-full-python.spec.ts (LG06).
   },
 )
 

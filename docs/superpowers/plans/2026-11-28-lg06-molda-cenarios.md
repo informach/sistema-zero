@@ -47,7 +47,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 - [x] Registrar fonte e saúde atuais, configurações efetivamente carregadas e catálogos Python dos dois ambientes.
 - [x] Criar cópia isolada a partir de main sem modificar os arquivos de outras sessões.
 - [x] Conferir as recusas existentes de produto/Jornada, suporte, irmãos e conta alheia; provas de acesso/publicações passaram no job scenarios de 46195427017, fonte funcional 998851970.
-- [ ] Fixar a matriz de JavaScript (motores 3D e Pro) e Python/Raylib (Classic e Pro; blocos, ponte e código conforme o ambiente), incluindo os downloads portáteis.
+- [x] Fixar a matriz: canais públicos de preview/export JS; cena completa no Three; importação e execução Python Classic/Pro, preservando módulos autorais; famílias Pinta/Pygame/Pygame Zero/Raylib e contratos portáteis existentes. CI integrado ainda precisa concluir.
 
 ## Tarefa 2 — qualificar e completar os percursos dos cenários
 
@@ -55,11 +55,11 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 **Interfaces:** `prepararCenarioParaStudio` → `prepararImportacaoDeCena3D` → store atômico → SDK Three ou `cenario.py`.
 
-- [ ] Rodar no GitHub os contratos de acesso e preservação, exportadores e cenários completos.
-- [ ] Provar em navegador real: objetos/modelos, texturas, transformações, relevo/chão, água, caminhos, colisões, marcadores/propriedades, regiões e descarte; conferir valores autorais e recursos, não somente ausência de erro.
+- [x] Rodar no GitHub os contratos de acesso e preservação, exportadores e cenários completos: job scenarios 141135421918 aprovado; prova adicional real com textura em andamento.
+- [x] Provar em navegador real: workflow 46198163802 aprovado, uma cena compilada pelos caminhos reais com PNG de biblioteca, água, relevo, caminhos, colisões, dados autorais e regiões; três ciclos JS, execução Python Classic/Pro e liberação de texturas. Os dois TODOs antigos agora apontam para essas provas reais.
 - [ ] Completar na autoridade existente qualquer funcionalidade essencial que falhe, com reprodução e prova correspondente no GitHub.
 - [ ] Provar criar → editar → salvar na conta → fechar → reabrir em contexto sem armazenamento local → usar no Estúdio → executar → exportar; publicação/atualização no Mural nos caminhos suportados, sem criar posts remotos de QA.
-- [ ] Provar que aluno comum não vê nem usa acervo/campos/publicação do Arquipélago, incluindo chamadas diretas ao servidor. Equipe mantém as operações permitidas.
+- [x] Provar que aluno comum não vê nem usa acervo/campos/publicação do Arquipélago, incluindo chamadas diretas ao servidor. Equipe mantém as operações permitidas: contratos unitários e de integração aprovados no GitHub.
 
 ## Tarefa 3 — concluir a versão única Python
 
@@ -67,10 +67,10 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 **Interfaces:** distribuição Linux por SHA → plano de promoção verificado → upload por conteúdo/complete marker → seletor Worker + catálogo/hosts Members + origens/CSP dos aplicativos.
 
-- [ ] Conferir identidade e hashes do artefato Linux exato; não regenerar uma distribuição diferente entre qualificação e publicação.
-- [ ] Qualificar no GitHub as famílias Python afetadas, os 95 recibos visuais, cobertura dos blocos e os percursos completos de cenários JS/Python.
-- [ ] Gerar os recibos e metadados pelo procedimento oficial no runner e incorporar os artefatos resultantes à candidata, sem edição manual dos gerados.
-- [ ] Preparar promoção de staging e produção com baselines atuais, capacidades necessárias e uma release ativa; manter as anteriores compatíveis com projetos já gravados.
+- [x] Conferir identidade e hashes do artefato Linux exato: imagem 46129084968, distribuição `6c99885a…`, manifesto `cd2b4493…`; entradas runtime idênticas a main. Nenhuma reconstrução local.
+- [x] Qualificar no GitHub as famílias Python afetadas, 95 recibos visuais, cobertura dos blocos e cena completa JS/Python; fontes e limitações discriminadas abaixo.
+- [x] Gerar os recibos e metadados pelo procedimento oficial no runner e incorporar à candidata: 95 recibos + três manifests, job gallery 141135738135 aprovado; integridade dos 98 blobs conferida.
+- [x] Preparar promoção de staging e produção com baselines observados em 28/11, 22:34 UTC; workflow 46197668114 aprovado. Uma release nova ativa e os manifestos anteriores preservados. Preparação não significa ativação.
 - [ ] Conferir upload completo por hashes, seletores, catálogo, fontes e perfis; testar falhas, cancelamento, nomes autorais e preservação de projetos existentes.
 - [ ] Revalidar cursos protegidos e Pinta novo, pois a distribuição e os leitores são compartilhados.
 
@@ -80,8 +80,8 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 **Interfaces:** modo `aberto` e regiões somente após leitores qualificados, sem lista ou permissões fornecidas pelo cliente.
 
-- [ ] Registrar e criar somente os nomes de variáveis necessários pelo mecanismo oficial, inicialmente sem autodeploy; preservar valores e demais configurações.
-- [ ] Atualizar a definição declarativa para preservar esses nomes. Nenhuma mudança de origem, toggle nativo, volume, cota, domínio ou catálogo concorrente.
+- [x] Registrar e criar os dois nomes necessários em produção pelo mecanismo oficial, `skipDeploys:true`: `CENARIOS_MODO=desligado`, `CENARIOS_REGIOES=false`. Só serão abertos após os leitores qualificados.
+- [x] Atualizar a definição declarativa para preservar esses nomes. Nenhuma mudança de origem, toggle nativo, volume, cota ou domínio.
 - [ ] CI completo, plano Railway, gerados e provas relevantes no GitHub, vinculados ao SHA exato da candidata.
 - [ ] Integrar na staging atual sem sobrescrever outras frentes; acompanhar uma onda canônica e realizar aceite leve nas interfaces publicadas.
 
@@ -99,6 +99,15 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 ## Próxima ação
 
-Preparar o workflow de qualificação no GitHub com a fonte isolada, o artefato Linux já aprovado e os testes existentes. Corrigir apenas falhas efetivamente reproduzidas. O pedido de contas piloto foi substituído pela orientação acima; não há resposta pendente necessária para esse recorte.
+Integrar os catálogos e controles na staging atual, conferir CI/plano e promover pelo CD canônico. Não há lista piloto pendente.
 
-**Qualificação em andamento — 2026-11-28T22:15:28.682Z:** workflow [46195427017](https://github.com/informach/sistema-zero/actions/runs/46195427017), fonte operacional `c1663bdb`, fonte funcional `998851970`. Artefato e contratos de cenários aprovados; famílias Python e 95 jogos em execução. A rodada anterior `46195205770` foi encerrada antes das provas pesadas das famílias após descobrir a seleção incorreta do executável Playwright na raiz; a seleção foi corrigida para o workspace Studio. Produção permanece inalterada.
+## Qualificação — 28/11/2026
+
+- Fonte funcional inicial: main `998851970`; runtime Linux fixado, sem build local.
+- Workflow [46195427017](https://github.com/informach/sistema-zero/actions/runs/46195427017): contratos de cenários e famílias Pygame/Pygame Zero/Pinta regional aprovados; 95 recibos e cobertura dos blocos aprovados. As falhas iniciais foram investigadas.
+- Publicação JS: [46197154019](https://github.com/informach/sistema-zero/actions/runs/46197154019), job Pinta 2D, 32/32 testes aprovados. O probe precisava habilitar o endpoint real de publicação.
+- Raylib: [46197517518](https://github.com/informach/sistema-zero/actions/runs/46197517518), 28/28 testes aprovados, zero ignorados/flaky, com contraprovas de forma, posição, cor e dimensões. O comparador nativo original confirmou os seis casos no limiar preexistente de 0,5%/48; nenhuma referência PNG alterada. O E2E foi alinhado à regra existente e o carregamento JSON corrigido.
+- Planos e catálogos: [46197668114](https://github.com/informach/sistema-zero/actions/runs/46197668114), gerador canônico e testes de todos os catálogos aprovados. Staging: política `293ffdef…`, Worker `791b5c53…`; produção: política `1d2224e2…`, Worker `c961f52c…`. Release `2026-11-28-cenarios-1`, manifesto `cd2b4493…`, uma ativa em cada ambiente.
+- Conta em staging: cena própria editada, guardada na revisão 1 e reaberta em contexto sem armazenamento local, com documento idêntico; backup e IDs privados em `.cache/lg06/private-acceptance`. Limpeza própria ainda pendente.
+- Cena completa: [46198163802](https://github.com/informach/sistema-zero/actions/runs/46198163802), fonte de prova `6f266590a`, entradas funcionais do runtime `998851970`. JS: textura de biblioteca real, 14 chamadas de desenho, sete árvores de colisão e três ciclos com memória estável após descarte. Python: 2/2, Classic e Pro, conteúdo do importador real, módulo autoral preservado, percurso Oeste/Centro/Leste/Oeste e texturas liberadas. A prova não qualifica desempenho em aparelhos físicos.
+- Produção: serviços saudáveis e sem onda pendente; Cenários continua fechado. Foram criados somente os dois controles em estado desligado, sem deploy.

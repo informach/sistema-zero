@@ -26,7 +26,7 @@ As três projeções reais e o aquecimento passaram em produção no GitHub [461
 
 Registrado em 23/11/2026. Atualizado em 28/11 para encerrar LG05 em produção e preservar as campanhas já publicadas. LG01, LG02, LG04 e LG05 estão concluídas em produção. LG03 segue parcial: Ilha do Farol 3/3 e Jardim Secreto 2/2, nos dois públicos; Pinta e Moedas em rascunho 0/1, conferidos por leitura de produção em 28/11, 21:19 UTC.
 
-LG05 está concluído em produção: gravador único 8/nativo 9, projeções e continuidade da conta aprovados. A distribuição Python continua na LG08. [Fontes, provas e sequência de promoção](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
+LG05 está concluído em produção: gravador único 8/nativo 9, projeções e continuidade da conta aprovados. A distribuição Python necessária aos cenários está sendo promovida na LG06, por orientação de 28/11. [Fontes, provas e sequência de promoção](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
 
 A prioridade é entregar à criança fluxos completos: criar, guardar, voltar depois e continuar usando o projeto nos destinos oferecidos. As melhorias prontas e a publicação de aulas podem avançar enquanto as integrações maiores são concluídas.
 
@@ -59,7 +59,7 @@ O levantamento de 23/11 é histórico; o quadro e os registros datados abaixo di
 | LG09 | Aparelhos reais e exemplos grandes para alunos | 4 | Fluxos completos e jogos de referência disponíveis | Pendente |
 | LG10 | Integração e estreia do Arquipélago V2 | 4 | Mundo integrado e preservação dos dados existentes | Pendente |
 
-LG01 e LG03 podem avançar sem esperar LG04, LG05 ou LG10. LG02 só entra na versão pública após sua qualificação. As liberações LG06, LG07 e LG08 devem ser feitas separadamente, para acompanhar o efeito de cada mudança.
+LG01 e LG03 podem avançar sem esperar LG04, LG05 ou LG10. LG02 só entra na versão pública após sua qualificação. LG06 inclui a distribuição Python necessária aos cenários. LG07 e os demais itens da LG08 conservam acompanhamento próprio.
 
 ## Primeira versão com melhorias prontas
 
@@ -159,6 +159,7 @@ Escolher um ID do quadro e registrar seu escopo antes de executar. Ao concluir, 
 
 | Data | ID | Resultado e evidências |
 | --- | --- | --- |
+| 28/11/2026 | LG06 | Escopo atualizado: todos os alunos com acesso ao Molda; Arquipélago Vagalume só equipe. 95 recibos visuais, cobertura dos blocos, famílias Python, publicação JS e contratos de acesso aprovados no GitHub; catálogos dos dois ambientes gerados. Prova da cena completa e promoção em andamento, produção ainda fechada |
 | 28/11/2026 | LG05 | Concluído: PRs 299/301, fonte `998851970`, ondas `46188933802` e `46190622754` aprovadas; três projeções/aquecimento no GitHub `46190951736`; nove serviços saudáveis, um gravador 8/nativo 9, campanhas 121/121 preservadas. Layout e reabertura aprovados; QA próprio limpo. Próximo LG06; LG03 continua parcial |
 | 27/11/2026 | LG05 A | Leitor causal 8/BFF e instalação canônica separados da escrita pública 7/teto 8. Três variantes nativas 9 preservadas; offline, ACK perdido, leitores antigos e formatos inválidos conferidos. Core 3.371, Pinta 3.010 e Member Shell 2.832 aprovados; 893 guardas, cinco aulas em Chrome e sete objetivos do Farol aprovados. Tipos, Biome e gerados conferidos. Sem deploy; [qualificação e condicionais](../qa/2026-11-27-lg05-leitor-compativel.md) |
 | 27/11/2026 | LG05 | Responsável autorizou seguir com a etapa e manter este plano atualizado. Levantamento e implementação locais em andamento; produção ainda sem a liberação dos formatos novos |
