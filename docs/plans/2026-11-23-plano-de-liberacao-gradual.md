@@ -53,7 +53,7 @@ O levantamento de 23/11 é histórico; o quadro e os registros datados abaixo di
 | LG03 | Publicação gradual das aulas | 1, em paralelo | Vídeos, atividades, materiais e Jornada conferidos | Parcial, conferida em produção em 28/11: Ilha do Farol 3/3 e Jardim Secreto 2/2 em Kids e Adultos; Pinta e Moedas em rascunho, 0/1 em cada público |
 | LG04 | Fluxo regional completo do Pinta até a conta e o Mural | 2 | Integração do cliente com armazenamento e publicação compatíveis | Entregue em produção em 25/11, PR #289, fonte `fed288d8e`; atualização R2 corrigida e mesmo post/link aprovado em staging. A versão de produção conferida em 27/11 inclui a entrega. [Fechamento](https://github.com/informach/sistema-zero/pull/289) |
 | LG05 | Regras e projeções novas do Pinta | 2 | Gravador, fila e leitores admitindo o formato novo | Concluído em produção em 28/11: fonte `998851970`, sete serviços saudáveis e seus predecessores retirados; gravador único 8/nativo 9. Layout, conta e três projeções aprovados. [Fechamento e provas](../qa/2026-11-27-lg05-oficina-projetada.md) |
-| LG06 | Abertura gradual do Molda Cenários | 3 | Oficina implantada, produto e faixas da Jornada conferidos | Próxima etapa: equipe, grupo pequeno e público elegível, com acompanhamento entre ampliações |
+| LG06 | Molda Cenários para alunos com acesso ao Molda | 3 | Acesso, Jornada e percursos completos JavaScript/Python | Em execução em 28/11: abertura para todos os alunos elegíveis, Arquipélago Vagalume exclusivo da equipe; concluir integração e qualificação Python antes da liberação. [Plano LG06](../superpowers/plans/2026-11-28-lg06-molda-cenarios.md) |
 | LG07 | Habilitação da prévia isolada do Studio | 3 | Runtime e origens permitidas configurados | Pendente |
 | LG08 | Promoção da nova distribuição Python | 3 | Qualificação e configuração coerentes em todas as pontas | Pendente |
 | LG09 | Aparelhos reais e exemplos grandes para alunos | 4 | Fluxos completos e jogos de referência disponíveis | Pendente |
@@ -122,7 +122,7 @@ O download regional já existe. A janela focal oferece edição leve; Avançado 
 
 ## Liberações controladas
 
-**LG06 — Molda Cenários:** abrir primeiro para a equipe, depois para uma lista pequena de crianças e, após acompanhar o uso, para o público elegível. Conferir produto Molda e faixas da Jornada. A ferramenta Regiões tem seu próprio controle e deve ter sua liberação acompanhada separadamente.
+**LG06 — Molda Cenários (orientação atualizada em 28/11):** abrir para todo aluno que já tenha acesso ao Molda, preservando produto, faixas e Jornada. A parte do Arquipélago Vagalume fica exclusiva da equipe. Concluir os percursos oferecidos em JavaScript e Python antes de encerrar a liberação; as regiões também dependem dos leitores qualificados nos dois destinos. A distribuição Python necessária aos cenários passa a integrar a LG06, com alinhamento de catálogo, runtime e aplicativos; os demais itens Python permanecem na LG08. A lista piloto anterior foi substituída por esta orientação. [Execução e provas](../superpowers/plans/2026-11-28-lg06-molda-cenarios.md).
 
 **LG07 — Prévia isolada:** implantar runtime e origens permitidas, validar os navegadores atendidos e habilitar o recurso em uma etapa própria. Acompanhar execução, erros e comportamento do editor; manter uma forma de retornar ao caminho anterior.
 
