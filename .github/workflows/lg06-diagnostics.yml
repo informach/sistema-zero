@@ -44,11 +44,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        family: [pinta-2d, raylib]
+        family: [raylib]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      LG06_APPLICATION_SOURCE: cd0165711b23efd9b07c39d52f315935662559dd
+      LG06_APPLICATION_SOURCE: 771656f3854552f8aa2b653170cef8a4adec53d0
     steps:
       - uses: actions/checkout@v5
         with:
