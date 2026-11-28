@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
-import policy from '../scripts/raylib/tests/image-comparison-policy.json'
 import { compareRaylibImages } from '../scripts/raylib/tests/image-comparison'
+import policy from '../scripts/raylib/tests/image-comparison-policy.json' with { type: 'json' }
 
 test('o critério nativo aceita diferença pequena e recusa forma, posição, cor e tamanho errados', async ({
   page,
@@ -50,6 +50,6 @@ test('o critério nativo aceita diferença pequena e recusa forma, posição, co
       actual: pictures[variant],
       policy,
     })
-    expect(result.accepted, variant + ': ' + JSON.stringify(result)).toBe(false)
+    expect(result.accepted, `${variant}: ${JSON.stringify(result)}`).toBe(false)
   }
 })
