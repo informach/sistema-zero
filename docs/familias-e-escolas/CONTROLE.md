@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 7, moderação com retorno e recurso.
-- **Situação:** Lote 7 revisado (testes dos arquivos mexidos, o SQL do hub num Postgres descartável, Biome nos arquivos e `code-review`), indo para commit e push; as suítes inteiras, o typecheck e os e2e ficam com o CI (máquina com pouca memória, decisão da Helena de 28/11/2026). Lotes 0 a 6 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d`, `72a307f46` e `a311e925f`, mais o conserto do quiz `88f3bd2ed`).
-- **Próximo passo exato:** fechar o Lote 7 (suítes inteiras de hub, borda, member-shell, Kids, comunidade adulta e Admin; `bun run ci`; `code-review` em `high`; commit e push) e conferir o CI.
-- **Trabalho sem commit:** o Lote 7 inteiro (lista de arquivos no fim da seção do Lote 7, abaixo).
+- **Lote atual:** 8, promessa nova nas páginas (funil).
+- **Situação:** Lotes 0 a 7 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d`, `72a307f46`, `a311e925f` e `ba002a14f`, mais o conserto do quiz `88f3bd2ed` e o import do Lote 6 consertado por outra sessão em `e0dbd3377`). CI: as suítes inteiras passaram com os Lotes 5 e 6 (run 46199967516); o typecheck ficou pendente porque o job parou numa conferência de outra frente (`check:pgzero-games`, liberação gradual). ⚠️ A staging LOCAL ficou atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree`, sem mexer na árvore (procedimento em `LEIA-PRIMEIRO.md`).
+- **Próximo passo exato:** conferir o CI do Lote 7 (`gh run list --branch staging`; vermelho desta frente se conserta antes de seguir; o typecheck depende da conferência `check:pgzero-games` de outra frente voltar a passar) e começar o Lote 8 pela seção dele em `PLANO.md`.
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -26,7 +26,7 @@
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
 | 6 | Soma e habilidades da semana (B5, B6) | push | `a311e925f` | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
-| 7 | Moderação com retorno e recurso | revisado | | | Suítes inteiras, typecheck e e2e ficam com o CI. Telas não conferidas no navegador (exigem login e banco). |
+| 7 | Moderação com retorno e recurso | push | `ba002a14f` | | Suítes inteiras, typecheck e e2e ficam com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 8 | Promessa nova nas páginas | a fazer | | | |
 | 9 | Serviço `institutions`, isolamento e bateria | a fazer | | | |
 | 10 | Vínculos, claim e cabeçalho | a fazer | | | |
@@ -229,7 +229,7 @@ Desenho (sem `ALTER TYPE`: vocabulário novo em texto com CHECK):
 - [x] Admin: aba "Pedidos de revisão" na moderação (voltar ao ar ou manter fora, com recado opcional) e o motivo opcional ao esconder ou recusar (`ReasonField` dentro da confirmação)
 - [x] Testes dos arquivos mexidos verdes (hub: integração de moderação e retorno, 25; o SQL em Postgres 16 descartável, 6; borda: registro de rotas e política infantil; member-shell: o repasse; Kids: o botão; Admin: a aba) e Biome nos 43 arquivos do lote. As suítes inteiras, o typecheck e os e2e ficam com o CI: a suíte inteira do Kids foi interrompida aqui por falta de memória, e a Helena decidiu em 28/11/2026 que o pesado roda no GitHub
 - [x] `code-review` em `high`: 4 importantes e 4 menores, todos corrigidos e testados (o SQL de novo no Postgres). Importantes: o motivo do comentário não chegava ao hub (a rota do Admin ignorava o corpo); decidir o pedido não era atômico (agora o pedido é reservado ANTES de o conteúdo mudar, e se o conteúdo sumiu no meio o pedido vira negado); aceitar o pedido de algo recusado antes de publicar não fazia o que a aprovação faz (agora sobe na lista e dá a recompensa do Clube); a exclusão da conta deixava os pedidos e a marca de visto. Menores: apagar sem motivo apagava o motivo dado antes (agora fica); apagar deixava o pedido aberto (agora fecha negado); o desfecho de quem denunciou mudava com o estado do conteúdo (agora a decisão fica gravada em `reports.outcome`, coluna nova na 0025, refeita); a fila de pedidos não seguia o filtro de espaço. E dois comentários fora do lugar
-- [ ] Commit e push
+- [x] Commit e push (`ba002a14f`, montado sobre a staging remota com índice temporário e `commit-tree`: a remota tinha commits de outras sessões, e a árvore tem documentos delas sem commit que esses commits também mudam)
 
 Arquivos do lote: no hub, a migration `0025` (com o snapshot e o journal), `schema.ts`,
 `moderation.repository.ts`, a porta de moderação, `hub-errors.ts`, `error-handler.ts`, `dtos.ts`,
