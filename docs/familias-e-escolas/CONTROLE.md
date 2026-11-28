@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 3, sequência sem perda, conversas e aviso.
-- **Situação:** revisado; falta commit e push. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
-- **Próximo passo exato:** commit e push do Lote 3; conferir o CI (`gh run list --branch staging`) e começar o Lote 4 pela seção dele em `PLANO.md`.
-- **Trabalho sem commit:** o Lote 3 inteiro (lista de arquivos no fim da seção do Lote 3, abaixo). Se esta máquina parar antes do push, recomece o lote no outro computador.
+- **Lote atual:** 4, tempo de uso com limite (B12).
+- **Situação:** a fazer. Lotes 0 a 3 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d` e `f5f99588c`); conferir o CI de cada push. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
+- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 4 pela seção dele em `PLANO.md` (molde: `packages/arquipelago-api`, tempo do jogo).
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -22,7 +22,7 @@
 | 0 | Preparação e registro | push | `de893bf4a` | acompanhar | Só documentos; o push levou junto 18 commits de outras sessões (docs da LG05 e `palco-gravacao`, testes do pacote verdes). |
 | 1 | Papéis em um lugar só | push | `2e04fa2bb` | | Typecheck de core, auth e api-gateway fica com o CI. Cerca de 90 arquivos ainda têm cópia da lista e migram quando o pacote for mexido. |
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
-| 3 | Sequência sem perda, conversas e aviso | revisado | | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
+| 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | a fazer | | | |
 | 5 | Habilidades no manifesto | a fazer | | | |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
@@ -111,7 +111,7 @@ Arquivos do lote: `packages/core/src/parent-controls`, `packages/core/package.js
 - [x] Biome sem erro nos arquivos do lote
 - [x] `bun run ci` (sem erro; só os avisos que já existiam)
 - [x] `code-review` em `high`: 2 importantes (duas chaves gravando juntas podiam deixar a tela diferente do salvo, agora uma grava por vez; a comemoração anunciaria "Semana em chamas" com a sequência escondida, agora as conquistas de dias seguidos somem também da vitrine e do quiz) e 3 menores (a barra do celular ficava sem número sem o fogo, agora o XP fica; "não tira nada" virou "a contagem recomeça, e nada do que você ganhou sai"; o comentário da borda dizia que a compra existia), todos corrigidos e testados
-- [ ] Commit e push
+- [x] Commit e push (`f5f99588c`)
 
 Arquivos do lote: `packages/core/src/parent-controls/index.ts` e o teste; no members,
 `gamification.errors.ts`, `error-handler.ts`, `members.routes.ts`, `composition-root.ts`, `coins.ts`,
