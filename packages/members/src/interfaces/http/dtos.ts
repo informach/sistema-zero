@@ -15,6 +15,7 @@ import {
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
 } from '@sistemazero/core/learning'
+import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
 import { t } from 'elysia'
 import { MAX_SUBMISSION_MESSAGE_CHARS, PINTA_ASSET_KINDS } from '../../domain/course/lesson-block'
@@ -1130,6 +1131,14 @@ const QuizBlockSchema = t.Object({
         t.Object({
           question: t.Optional(ZappySpeechOverrideSchema),
           explanation: t.Optional(ZappySpeechOverrideSchema),
+        }),
+      ),
+      // As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca recebe.
+      skills: t.Optional(
+        t.Array(t.Union(SKILL_IDS.map((id) => t.Literal(id))), {
+          minItems: 1,
+          maxItems: SKILL_IDS.length,
+          uniqueItems: true,
         }),
       ),
     }),

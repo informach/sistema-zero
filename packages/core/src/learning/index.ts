@@ -27,6 +27,7 @@ export * from './studio-project-examples'
 export * from './video-watch'
 
 import { CommerceBlockSchema } from '../commerce'
+import { isSkillList, SKILL_LIST_ISSUE, type SkillId } from '../skills'
 import { isStudioAuthoringProject } from '../studio/authoring-project'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
@@ -95,6 +96,12 @@ export interface LessonSection {
    * aluno NUNCA leva o campo. Até `TEACHER_NOTES_MAX` caracteres.
    */
   teacherNotes?: string
+  /**
+   * As habilidades que esta parte pratica (Mapa de habilidades, Famílias e Escolas, lote 5; ids de
+   * `@sistemazero/core/skills`). Só a autoria e as leituras para os adultos usam; a view do aluno
+   * NUNCA leva o campo.
+   */
+  skills?: SkillId[]
 }
 
 export const TEACHER_NOTES_MAX = 4000
@@ -918,12 +925,19 @@ export function validateLessonSections(
   for (const section of sections) {
     if (Object.hasOwn(section, 'projectExamples') || Object.hasOwn(section, 'solutionProject'))
       return 'Guarde exemplos somente no registro privado do Estúdio.'
+    if (
+      section.completion?.projectChecks?.some(
+        (check) => record(check) && check.skills !== undefined && !isSkillList(check.skills),
+      )
+    )
+      return SKILL_LIST_ISSUE
     if (section.completion !== undefined && !isSectionCompletion(section.completion))
       return 'Critérios de conclusão inválidos.'
     if (!text(section.title, 200) || section.objective.length > 2000)
       return 'Informe um título e um objetivo válido para cada seção.'
     if (!isTeacherNotes(section.teacherNotes))
       return `As anotações de cada parte podem ter até ${TEACHER_NOTES_MAX} caracteres.`
+    if (section.skills !== undefined && !isSkillList(section.skills)) return SKILL_LIST_ISSUE
     if (
       section.workspaceBlockId &&
       !blocks.some(
@@ -1145,6 +1159,7 @@ export function isLearningManifest(value: unknown): value is LearningManifest {
         (s.externalTool === null || s.externalTool === 'estudio' || s.externalTool === 'pinta') &&
         strings(s.pendingMedia, 20) &&
         isTeacherNotes(s.teacherNotes) &&
+        (s.skills === undefined || isSkillList(s.skills)) &&
         !(s.workspaceKey && s.externalTool) &&
         s.completion !== undefined &&
         isSectionCompletion(s.completion),

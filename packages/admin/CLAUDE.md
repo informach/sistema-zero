@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Habilidades que a parte pratica (28/11/2026, Famílias e Escolas, lote 5)
+
+No editor da parte, `components/editor/section-skills-field.tsx` (seis botões com `aria-pressed`,
+na ordem da lista do core; sem nenhuma, o campo sai da parte). O quiz em JSON aceita `skills` por
+questão (`lib/lesson-block-import.ts`) e o tipo `QuizQuestion` tem o campo. Objetivos e questões
+ainda não têm o seletor no editor (marcados pelo manifesto ou pelo quiz em JSON; o seletor deles
+entra no lote 6). Teste: `tests/section-skills.test.tsx`.
+
 ## Campanhas, embaixadores e Origem das vendas (25/11/2026, Lote 7)
 
 Extra do Lote 7 (25/11/2026): a campanha mostra "Começaram o curso do presente"

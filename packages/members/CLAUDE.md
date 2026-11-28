@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/members
 
+## Habilidades nas aulas (28/11/2026, Famílias e Escolas, lote 5)
+
+`skills` (ids de `@sistemazero/core/skills`) declarado nos DTOs da parte, dos dois objetivos e da
+questão do quiz (sem isso o `normalize` do Elysia apagaria o campo do rascunho e a promoção para a
+produção o recusaria); a importação do manifesto leva o da parte; `validateQuizAuthoring` confere o
+da questão. ⚠️ As revisões não dependem da marcação: `quizGateFingerprint`, `blockRevisionFingerprint`
+(quiz) e a revisão da parte (`completionWithoutSkills` no `SectionProgressionService`) tiram
+`skills`, então marcar não apaga tentativas nem resultados guardados; sem marcação o JSON é o de
+antes. A view do aluno não leva o campo. Teste: `tests/integration/skills-marking.test.ts`.
+
 ## Tempo de uso da área da criança (28/11/2026, Famílias e Escolas, lote 4)
 
 Tabelas `usage_time_days` (segundos por perfil e dia de São Paulo, teto 86400) e

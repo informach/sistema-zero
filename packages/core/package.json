@@ -44,6 +44,7 @@
     "./palette": "./src/palette/index.ts",
     "./parent-controls": "./src/parent-controls/index.ts",
     "./usage-time": "./src/usage-time/index.ts",
+    "./skills": "./src/skills/index.ts",
     "./profiles": "./src/profiles/index.ts",
     "./morada": "./src/morada/index.ts",
     "./morada/schema": "./src/morada/schema.ts"

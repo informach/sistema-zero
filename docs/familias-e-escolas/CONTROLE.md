@@ -6,9 +6,9 @@
 ## Como retomar
 
 - **Lote atual:** 5, habilidades no manifesto.
-- **Situação:** em andamento (contrato das habilidades no core pronto). Lotes 0 a 4 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c` e `00ec0af8d`); o CI dos lotes 0 e 1 passou; conferir o dos lotes 2 a 4. Lotes 0 a 3 no ar na staging; o CI dos lotes 0 e 1 passou (`ci` verde no disparo manual em `766777e8c`), e o dos lotes 2 e 3 (`0eed891ca`) estava na fila atrás do deploy às 28/11/2026. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
-- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 5 pela seção dele em `PLANO.md` (habilidades e códigos da BNCC no manifesto; reimportar Cadê, Chave e Ilha do Farol sem diferença).
-- **Trabalho sem commit:** o começo do Lote 5 (`packages/core/src/skills`, `packages/core/tests/skills.test.ts`, `packages/core/package.json`).
+- **Situação:** Lote 5 revisado (testes, Biome, `bun run ci` e `code-review` feitos), indo para commit e push. Lotes 0 a 4 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c` e `00ec0af8d`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 4 com o conserto (`88f3bd2ed`) estava na fila às 28/11/2026, conferir.
+- **Próximo passo exato:** fechar o Lote 5 (`bun run ci`, `code-review` em `high`, correções, commit e push) e conferir o CI do conserto do quiz (`88f3bd2ed`).
+- **Trabalho sem commit:** o Lote 5 inteiro (lista de arquivos no fim da seção do Lote 5, abaixo).
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -24,7 +24,7 @@
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 5 | Habilidades no manifesto | em andamento | | | |
+| 5 | Habilidades no manifesto | revisado | | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
 | 8 | Promessa nova nas páginas | a fazer | | | |
@@ -155,12 +155,29 @@ Arquivos do lote: no core, `src/usage-time/index.ts` (novo), `package.json` e
 
 ### Lote 5: habilidades no manifesto
 - [x] Habilidades e códigos da BNCC em `packages/core/src/skills` (`SKILL_IDS`, `SKILLS` com as três faces e os códigos, `isSkillList`; teste `core/tests/skills.test.ts`)
-- [ ] Campo `skills` opcional na seção, no objetivo e na questão, com validador
-- [ ] Import (`learning-import.service.ts`) e DTOs (`learning.dtos.ts`)
-- [ ] Vista da criança sem o campo
-- [ ] Cadê, Chave e Ilha do Farol reimportados sem diferença
+- [x] Campo `skills` opcional na seção (`LessonSection`), no objetivo (JavaScript e Python) e na questão do quiz, com os validadores do core (`validateLessonSections`, `isLearningManifest`, `isSectionCompletion`, o esquema do objetivo Python, `isManifestQuiz`) e a régua do members (`validateQuizAuthoring`); o manifesto exportado leva a marcação da parte
+- [x] Import (`learning-import.service.ts`) e DTOs (`learning.dtos.ts` e `dtos.ts`: sem declarar, o Elysia apagaria o campo do rascunho e a promoção para a produção o recusaria)
+- [x] Vista da criança sem o campo (provado pelo caminho real: importar, publicar e abrir como aluno)
+- [x] As revisões não dependem da marcação: a impressão do quiz, a revisão do bloco e a revisão da parte tiram `skills` (marcar não apaga tentativa nem resultado guardado); sem marcação, o JSON das revisões é o de antes
+- [x] Cadê, Chave e Ilha do Farol: os manifestos não têm `skills` e a importação sem o campo é a de antes; os testes de importação desses cursos passam sem mudança
+- [x] Admin: o campo "Habilidades que esta parte pratica" no editor da parte (`section-skills-field.tsx`), o tipo da questão e a importação de quiz em JSON com `skills`
+- [x] Testes: core 3.698, members 2.547, Admin 1.121 (sem falha)
+- [x] Biome sem erro nos arquivos do lote
+- [x] `bun run ci` (sem erro; só os avisos que já existiam)
+- [x] `code-review` em `high`: nenhum bug; 4 detalhes de mensagem para quem monta a aula. Corrigidos 3: a recusa da questão diz qual questão (`A questão q1: …`); o objetivo com habilidade errada recebe o recado das habilidades, não "Critérios de conclusão inválidos" (também no objetivo Python); o quiz em JSON do Admin recusa em português e nomeia o campo ("Pergunta 1 > habilidades"). O quarto fica como está: o rascunho aceita a lista vazia (o esquema do rascunho é solto de propósito) e a publicação a recusa dizendo a questão. Testes de novo verdes
+- [ ] Commit e push
+
+Arquivos do lote: no core, `src/skills/index.ts` (novo), `package.json`, `src/learning/index.ts`,
+`section-progression.ts`, `python-project-checks.ts`, `manifest-quiz.ts`,
+`authoring-manifest-projection.ts`, `CLAUDE.md` e os testes `tests/skills.test.ts` e
+`src/learning/skills-marking.test.ts`; no members, `learning.dtos.ts`, `dtos.ts`,
+`learning-import.service.ts`, `section-progression.service.ts`, `domain/course/lesson-block.ts`,
+`quiz.ts`, `block-revision.ts`, `CLAUDE.md` e `tests/integration/skills-marking.test.ts`; no Admin,
+`section-skills-field.tsx` (novo), `lesson-section-authoring.tsx`, `lib/types.ts`,
+`lib/lesson-block-import.ts`, `CLAUDE.md` e `tests/section-skills.test.tsx`.
 
 ### Lote 6: soma e habilidades da semana (B5, B6)
+- [ ] Marcar as habilidades no editor do Admin também nos objetivos e nas questões (no Lote 5, só a parte tem o campo; objetivo e questão são marcados pelo manifesto ou pelo quiz em JSON)
 - [ ] Soma por criança lida das evidências
 - [ ] Item novo no `GetChildrenStatsService`
 - [ ] Bloco na área dos pais e no e-mail semanal
@@ -351,6 +368,8 @@ Abertas:
 | 28/11/2026 | 3 | O Lote 3 fica com a sequência sem compra e sem aviso de perda, a chave dos pais da sequência e o aviso de que os pais acompanham. As chaves do ranking e do Clube vão para os lotes 12 e 17, e a lista "com quem conversa" para o Lote 20 | Ranking e Clube dependem das travas do degrau e do mural da instituição; a lista mostra professores e profissionais, que só existem a partir das instituições. |
 | 28/11/2026 | 3 | A sequência continua contando dias SEGUIDOS (faltar recomeça a contagem); "não tira nada" quer dizer que XP, moedas, conquistas e o recorde ficam, e a frase diz isso | Trocar por um total de dias mudaria o sentido das conquistas de 7, 30, 60, 180 e 365 dias e dos bônus de marco. Se a Helena quiser o total, vira tarefa própria. |
 | 28/11/2026 | 3 | Com a sequência escondida, as conquistas de dias seguidos também somem (vitrine, comemoração e quiz); continuam guardadas e voltam quando a chave liga | "Semana em chamas: 7 dias seguidos" traria de volta a contagem que os pais esconderam. |
+| 28/11/2026 | 5 | Os ids das habilidades são curtos e em português (`planejar`, `dividir`, `passos`, `testar`, `persistir`, `criar`) e nunca mudam | Viajam nos manifestos e nas aulas publicadas. |
+| 28/11/2026 | 5 | Marcar habilidade não muda revisão nenhuma (quiz, bloco, parte) | Senão marcar uma questão publicada apagaria as tentativas e marcar um objetivo zeraria o resultado guardado de quem já passou. |
 | 28/11/2026 | 4 | O tempo de uso é um relógio por perfil (o último batimento de qualquer aba) e não uma tabela de eventos | Duas abas abertas não contam em dobro e não há linhas de evento para limpar; o molde do Arquipélago faz o mesmo com uma concessão por perfil. |
 | 28/11/2026 | 4 | O limite fecha a área da criança pela tela (servidor diz `blocked`), sem recusar as outras rotas no servidor | A tela é a porta da criança; recusar no servidor quebraria salvamentos em andamento. Fica para o full review decidir se alguma rota precisa recusar também. |
 | 28/11/2026 | 4 | O Arquipélago não conta no tempo de uso da plataforma; os jogos do Mural (`/jogar`) contam | O jogo já tem o "Tempo livre no Arquipélago" da família, com limite próprio. Os jogos do Mural ficam fora da área da criança, e sem o relógio lá a criança fechada por tempo seguiria jogando. |

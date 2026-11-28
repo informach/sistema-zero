@@ -366,7 +366,7 @@ export class SectionProgressionService {
     return createHash('md5')
       .update(
         stableJson({
-          completion: section.completion,
+          completion: completionWithoutSkills(section.completion),
           blocks: lesson.blocks
             .filter((b) => section.blockIds.includes(b.id) || b.id === section.workspaceBlockId)
             .map((b) => [b.id, b.contentRevision]),
@@ -1047,4 +1047,21 @@ function projectKind(value: unknown): 'classic' | 'pro' {
 /** "Personalizar o avatar" → "personalizar o avatar", para entrar no meio da frase. */
 function minuscula(texto: string) {
   return texto.charAt(0).toLowerCase() + texto.slice(1)
+}
+
+/**
+ * A revisão da parte não depende das habilidades dos objetivos (Mapa de habilidades, lote 5 de
+ * Famílias e Escolas): marcar o que um objetivo pratica não pode zerar o resultado guardado de quem já
+ * verificou. Sem a marcação, o objeto é o mesmo de antes (a revisão não muda).
+ */
+function completionWithoutSkills(completion: LessonSection['completion']) {
+  if (!completion?.projectChecks?.some((check) => 'skills' in check)) return completion
+  return {
+    ...completion,
+    projectChecks: completion.projectChecks.map((check) => {
+      if (!('skills' in check)) return check
+      const { skills: _skills, ...rest } = check
+      return rest
+    }),
+  }
 }

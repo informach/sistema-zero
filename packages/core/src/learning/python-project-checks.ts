@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isSkillList, SKILL_IDS, SKILL_LIST_ISSUE } from '../skills'
 import { StudioProjectDocumentSchema } from '../studio/project-document'
 import { StudioCatalogIdSchema } from '../studio/project-environment'
 import { StudioPythonStructureRuleSchema } from '../studio/python-activity-structure'
@@ -100,6 +101,8 @@ export const SectionPythonProjectCheckDraftSchema = z.strictObject({
   label: z.string().max(200),
   hint: z.string().max(300).optional(),
   optional: z.literal(true).optional(),
+  /** As habilidades que o objetivo pratica (Mapa de habilidades; nunca vai à criança). */
+  skills: z.array(z.enum(SKILL_IDS)).refine(isSkillList, SKILL_LIST_ISSUE).optional(),
   programmingLanguage: z.literal('python'),
   profileId: StudioCatalogIdSchema,
   rule: z.union([draftRule, executionDraft]),

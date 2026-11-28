@@ -177,6 +177,7 @@ export function projectLessonManifestDraft<T extends { kind: string }>(
     externalTool: section.externalTool,
     pendingMedia: [],
     ...(section.teacherNotes?.trim() ? { teacherNotes: section.teacherNotes } : {}),
+    ...(section.skills?.length ? { skills: [...section.skills] } : {}),
     ...(section.completion
       ? {
           completion: {

@@ -315,6 +315,8 @@ export class LearningImportService {
       pendingMedia: [],
       // Anotações da professora por seção (cursos ao vivo): viajam do manifesto ao rascunho.
       ...(s.teacherNotes !== undefined ? { teacherNotes: s.teacherNotes } : {}),
+      // As habilidades da parte (Mapa de habilidades): viajam do manifesto ao rascunho.
+      ...(s.skills !== undefined ? { skills: [...s.skills] } : {}),
       ...(s.completion
         ? {
             completion: {

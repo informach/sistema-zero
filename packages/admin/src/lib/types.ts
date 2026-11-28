@@ -663,6 +663,8 @@ export interface QuizQuestion {
   explanation?: string
   /** Pronúncia da pergunta e da explicação na voz do Zappy (core `voz-quiz.ts`). */
   zappySpeech?: QuizQuestionSpeech
+  /** As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca vê. */
+  skills?: import('@sistemazero/core/skills').SkillId[]
 }
 export interface QuizBlock {
   kind: 'quiz'

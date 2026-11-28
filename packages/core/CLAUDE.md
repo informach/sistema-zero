@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## Habilidades e a marcação nas aulas (28/11/2026, Famílias e Escolas, lote 5)
+
+`@sistemazero/core/skills`: a lista ÚNICA das seis habilidades do Mapa (`SKILL_IDS`: `planejar`,
+`dividir`, `passos`, `testar`, `persistir`, `criar`; ids que nunca mudam), cada uma com as três
+faces e os códigos da BNCC Computação (`SKILLS`; Planejar e Persistir sem código), `isSkillList`
+(de 1 a 6, sem repetir) e `SKILL_LIST_ISSUE`. A marcação `skills?` é opcional na parte
+(`LessonSection`), no objetivo (JavaScript e o esquema estrito do Python) e na questão do quiz
+(`ManifestQuiz`), conferida por `validateLessonSections`, `isLearningManifest`, `isSectionCompletion`
+e `isManifestQuiz`; a exportação do manifesto leva a da parte (objetivos e questões viajam inteiros).
+A view do aluno nunca leva o campo (as projeções são campo a campo). Teste:
+`src/learning/skills-marking.test.ts` e `tests/skills.test.ts`.
+
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
 
 Caso real do Jardim Secreto em produção: a criança guardou `temRegador = verdadeiro` dentro de
