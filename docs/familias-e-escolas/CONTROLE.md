@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 2, chaves dos pais e interruptor da IA.
-- **Situação:** revisado; falta commit e push. Lotes 0 e 1 no ar na staging (`de893bf4a` e `2e04fa2bb`); o CI deles ainda estava rodando em 28/11/2026, conferir o resultado.
-- **Próximo passo exato:** fechar o Lote 2 (`code-review` em `high` no diff, correções, commit e push) e conferir o CI dos lotes 0 e 1 (`gh run list --branch staging`).
-- **Trabalho sem commit:** o Lote 2 inteiro (lista de arquivos no fim da seção do Lote 2, abaixo). Se esta máquina parar antes do push, recomece o lote no outro computador.
+- **Lote atual:** 3, sequência sem perda, conversas e aviso.
+- **Situação:** a fazer. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI que cobre os três ainda não tinha terminado em 28/11/2026, conferir.
+- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`) e começar o Lote 3 pela seção dele em `PLANO.md` e pelas decisões do Lote 3 registradas abaixo.
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -21,7 +21,7 @@
 |---|---|---|---|---|---|
 | 0 | Preparação e registro | push | `de893bf4a` | acompanhar | Só documentos; o push levou junto 18 commits de outras sessões (docs da LG05 e `palco-gravacao`, testes do pacote verdes). |
 | 1 | Papéis em um lugar só | push | `2e04fa2bb` | | Typecheck de core, auth e api-gateway fica com o CI. Cerca de 90 arquivos ainda têm cópia da lista e migram quando o pacote for mexido. |
-| 2 | Chaves dos pais e interruptor da IA | revisado | | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
+| 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
 | 3 | Sequência sem perda, conversas e aviso | a fazer | | | |
 | 4 | Tempo de uso com limite (B12) | a fazer | | | |
 | 5 | Habilidades no manifesto | a fazer | | | |
@@ -96,7 +96,7 @@ Marque `[x]` ao concluir. Toda tarefa de código inclui os testes dela. Todo lot
 - [x] Testes: core 3.674, api-gateway 339, members 2.541, member-shell 2.941, Kids 1.764 (sem falha); SQL da 0177 provado num Postgres descartável (contêiner removido depois)
 - [x] Biome sem erro nos arquivos do lote
 - [x] `code-review` em `high`: 1 importante (tirar `ai` das capacidades fazia a Jornada pedir de novo um prêmio já ganho; agora as conquistas ficam e as portas conferem a chave) e 3 menores (a descrição com o Zappy continuava no Estúdio; o escopo dos pais virava "acabou por hoje" no BFF; perfil sem registro na Jornada dava 404 com "tente de novo": agora o auth decide a posse e a tela tem recado próprio), todos corrigidos e testados
-- [ ] Commit e push
+- [x] Commit e push (`4a36ab61d`, montado sobre a staging remota sem tocar na árvore, porque outra sessão tinha documentos em andamento)
 
 Arquivos do lote: `packages/core/src/parent-controls`, `packages/core/package.json`, `packages/core/tests/parent-controls.test.ts`; no members, `schema.ts`, `migrations/0177_parent_controls.sql`, `meta/0177_snapshot.json`, `meta/_journal.json`, a porta, o repositório, `application/parent-controls`, `members.routes.ts`, `studio-ai-usage.routes.ts`, `pensa.routes.ts`, `dtos.ts`, `server.ts`, `composition-root.ts`, `get-gamification.service.ts`, `mappers/views.ts`, `CLAUDE.md` e os testes (`helpers.ts`, `fakes/parent-controls-in-memory.ts`, `integration/parent-controls.test.ts`, `unit/studio-ai-usage-parent-controls.test.ts`, `db/parent-controls.repository.test.ts`); na borda, `gateway.config.ts` e dois testes; no member-shell, `clients.ts`, `lib/types.ts`, `routes/index.ts`, `CLAUDE.md` e o teste da rota; no Kids, `parent-routes.ts`, `crianca/[id]/child-client.tsx`, `_components/child-limits.tsx`, `api/parents/children/[id]/controls`, `components/kids/kids-pensa-ai-off.tsx`, `(app)/pensa/page.tsx`, `kids-journey-locked-product.tsx` (erro de digitação "suos"), `CLAUDE.md` e os testes `child-limits.test.tsx` e `parents-area.test.tsx`.
 
