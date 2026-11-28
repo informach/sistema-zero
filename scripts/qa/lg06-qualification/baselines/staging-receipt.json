@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-28T22:34:40.824Z",
+  "environment": "staging",
+  "workerSelector": "05294b0e0df2ed0a128bde227a927c7f88fef3db784baf59368ae0246ee22ead",
+  "membersSelector": "9fbc43bc766732937bf89890affe80159ba39f5923583ed67f2323000219532d",
+  "sources": {
+    "members": "766777e8ce22c242bdb0c9af16e08a5517896ce8",
+    "admin": "766777e8ce22c242bdb0c9af16e08a5517896ce8",
+    "community": "766777e8ce22c242bdb0c9af16e08a5517896ce8",
+    "community-kids": "766777e8ce22c242bdb0c9af16e08a5517896ce8"
+  },
+  "readOnly": true
+}

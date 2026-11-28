@@ -1,0 +1,42 @@
+name: LG06 planos imutaveis de promocao
+on:
+  push:
+    branches: ['ops/lg06-promotion-plan-20261128']
+    paths: ['.github/workflows/lg06-promotion-plan.yml', 'scripts/qa/lg06-qualification/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/qualified
+      - run: node scripts/qa/lg06-qualification/verify-reused-artifact.mjs
+      - name: Preparar planos canonicos com baselines observados e empacotar catalogos
+        run: bun --no-env-file scripts/qa/lg06-qualification/prepare-environments.ts
+      - name: Conferir todos os catalogos distribuidos
+        run: bun --no-env-file test ./packages/members/tests/unit/studio-policy-configuration.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-promotion-plans-${{ github.run_id }}
+          path: .cache/lg06/promotion/
+          if-no-files-found: error
+          retention-days: 14

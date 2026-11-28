@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-28T22:34:40.656Z",
+  "environment": "production",
+  "workerSelector": "2c53c74ce96be00412438117a39bbcf82af763c6c99be3783beaa6317a00b57d",
+  "membersSelector": "022e5b54bce19be4a83b90fad0049b8d951e0d88d9e9cdb2eb6a896bf17544d8",
+  "sources": {
+    "members": "998851970b1da4ad707528a0fa8d759ca6667a0a",
+    "admin": "998851970b1da4ad707528a0fa8d759ca6667a0a",
+    "community": "998851970b1da4ad707528a0fa8d759ca6667a0a",
+    "community-kids": "998851970b1da4ad707528a0fa8d759ca6667a0a"
+  },
+  "readOnly": true
+}
