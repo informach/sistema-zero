@@ -1,0 +1,45 @@
+name: LG06 medicao isolada de memoria do Phaser
+on:
+  push:
+    branches: ['ops/lg06-memory-proof-20261128']
+    paths: ['.github/workflows/lg06-memory-proof.yml', 'packages/pinta/src/export/phaser/regionPlayer.test.ts']
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Formatar somente a prova corrigida
+        run: |
+          bunx --no-install biome check --write packages/pinta/src/export/phaser/regionPlayer.test.ts
+          mkdir -p .cache/lg06/memory
+          git diff --binary --full-index -- packages/pinta/src/export/phaser/regionPlayer.test.ts > .cache/lg06/memory/format.patch
+      - name: Conferir repetibilidade sem retry e recusa da alocacao excessiva
+        working-directory: packages/pinta
+        run: |
+          set -euo pipefail
+          for round in 1 2 3 4; do
+            bun --no-env-file test ./src/export/phaser/regionPlayer.test.ts --test-name-pattern 'a sparse' 2>&1 | tee -a ../../.cache/lg06/memory/repeated.log
+          done
+      - name: Provar no contexto da suite inteira que apresentou a falha
+        working-directory: packages/pinta
+        run: |
+          set -euo pipefail
+          bun --no-env-file test src 2>&1 | tee ../../.cache/lg06/memory/full-pinta.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-memory-${{ github.run_id }}
+          path: .cache/lg06/memory/
+          retention-days: 14
