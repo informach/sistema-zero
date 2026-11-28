@@ -2,9 +2,9 @@ import { readdirSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { expect, type Page, test } from '@playwright/test'
 import type {} from '../../../experiments/studio-python-runtime/providerHost'
-import { RAYLIB_GAMES } from '../src/examples/python/raylibGames.manifest'
-import policy from '../scripts/raylib/tests/image-comparison-policy.json'
 import { compareRaylibImages } from '../scripts/raylib/tests/image-comparison'
+import policy from '../scripts/raylib/tests/image-comparison-policy.json' with { type: 'json' }
+import { RAYLIB_GAMES } from '../src/examples/python/raylibGames.manifest'
 
 const scenes = new URL('../scripts/raylib/scenes/', import.meta.url)
 /** The same list the probe fixtures build (experiments/studio-python-runtime/raylibFixtures.ts). */
@@ -112,7 +112,10 @@ for (const scene of RAYLIB_SCENES) {
       type: 'pixels-diferentes',
       description: `${diff.count} (${diff.size}, ${diff.percent.toFixed(4)}%)`,
     })
-    expect(diff.accepted, `pixels diferentes do raylib real (${diff.size}): ${diff.percent.toFixed(4)}%`).toBe(true)
+    expect(
+      diff.accepted,
+      `pixels diferentes do raylib real (${diff.size}): ${diff.percent.toFixed(4)}%`,
+    ).toBe(true)
     await page.evaluate(() => globalThis.providerProbe.dispose('game'))
   })
 }
