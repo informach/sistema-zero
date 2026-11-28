@@ -520,7 +520,7 @@ const extra: Record<string, Record<string, string[]>> = {
     // 22/11/2026): só staging, até ela decidir a produção.
     community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     funnel: [],
-    // As regiões dos cenários 3D (lote 9 do Estúdio, 22/11/2026): ligadas só no staging.
+    // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
     members: ['CENARIOS_MODO', 'CENARIOS_REGIOES', 'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL'],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
@@ -545,6 +545,8 @@ const extra: Record<string, Record<string, string[]>> = {
     community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN'],
     funnel: ['CATALOG_OFFER_SLUG', 'SENTRY_DSN'],
     members: [
+      'CENARIOS_MODO',
+      'CENARIOS_REGIOES',
       'COURSE_PUBLICATION_STAGING_ADMIN_URL',
       'FUNNEL_INTERNAL_TOKEN',
       'RELEASE_MAINTENANCE_MODE',

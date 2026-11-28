@@ -164,10 +164,15 @@ export const REGIOES_DO_CONTRATO: readonly RegiaoDeCenario[] = [
 ]
 
 export async function criarCenarioCompletoDeEnsaio(
-  opcoes: { juntar?: boolean; comRegioes?: boolean } = {},
+  opcoes: {
+    juntar?: boolean
+    comRegioes?: boolean
+    navegador?: boolean
+    comTextura?: boolean
+  } = {},
 ) {
-  const nativo = await carregarCanvasNativo()
-  if (!nativo)
+  const nativo = opcoes.navegador ? null : await carregarCanvasNativo()
+  if (!nativo && !opcoes.navegador)
     throw Error(
       'O cenário completo precisa do @napi-rs/canvas para o compilador assar a água (PNG).',
     )
@@ -492,6 +497,42 @@ export async function criarCenarioCompletoDeEnsaio(
   if (opcoes.comRegioes)
     for (const regiao of REGIOES_DO_CONTRATO)
       comandos.push({ tipo: 'regiao.definir', regiao: structuredClone(regiao) })
+  if (opcoes.comTextura) {
+    if (!opcoes.navegador) throw Error('A prova da textura requer o navegador real.')
+    const canvas = new OffscreenCanvas(16, 16)
+    const contexto = canvas.getContext('2d')!
+    contexto.fillStyle = '#e0a040'
+    contexto.fillRect(0, 0, 16, 16)
+    contexto.fillStyle = '#2060d0'
+    contexto.fillRect(0, 0, 8, 8)
+    const png = await canvas.convertToBlob({ type: 'image/png' })
+    const digest = await digestDosBytes(new Uint8Array(await png.arrayBuffer()))
+    const [textura] = await host.importarTexturas(biblioteca.id, [
+      {
+        nome: 'Pedra pintada',
+        pasta: '',
+        etiquetas: [],
+        digest,
+        largura: 16,
+        altura: 16,
+        repeticaoMetros: 2,
+        conteudo: png,
+      },
+    ])
+    comandos.push(
+      {
+        tipo: 'textura.definir',
+        textura: { id: 'pintura', biblioteca: biblioteca.id, textura: textura!.id, digest },
+      },
+      {
+        tipo: 'instancia.atualizar',
+        id: 'pedra-caixa',
+        alteracoes: {
+          aparencia: { cor: '#c08040', textura: { id: 'pintura', repeticaoMetros: 2 } },
+        },
+      },
+    )
+  }
   const salvo = await host.editarCenario(resumo.id, aberto.revisao, comandos, 'montar-contrato'),
     autoria = (await host.abrirCenario(resumo.id)).documento
   const fonte: NonNullable<StudioMoldaLibraryAdapter['cenarios']> = {
@@ -504,12 +545,12 @@ export async function criarCenarioCompletoDeEnsaio(
         progresso: o.progresso,
       }),
   }
-  const { pacote, avisos } = await comCanvasNativo(nativo, () =>
-      fonte.preparar(resumo.id, salvo.revisao, {
-        signal: new AbortController().signal,
-        juntar: opcoes.juntar ?? false,
-      }),
-    ),
+  const preparar = () =>
+    fonte.preparar(resumo.id, salvo.revisao, {
+      signal: new AbortController().signal,
+      juntar: opcoes.juntar ?? false,
+    })
+  const { pacote, avisos } = nativo ? await comCanvasNativo(nativo, preparar) : await preparar(),
     plano = await prepararImportacaoDeCena3D(createEmptyProject('p', 'Meu jogo'), pacote)
   return {
     host,
