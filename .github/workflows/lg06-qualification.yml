@@ -62,7 +62,8 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
-      - run: bunx --no-install playwright install --with-deps chromium chrome
+      - working-directory: packages/studio
+        run: bunx --no-install playwright install --with-deps chromium chrome
       - uses: actions/download-artifact@v4
         with:
           name: lg06-python-${{ github.run_id }}
@@ -135,7 +136,8 @@ jobs:
         with:
           python-version: '3.14.2'
       - run: bun install --frozen-lockfile
-      - run: bunx --no-install playwright install --with-deps chromium
+      - working-directory: packages/studio
+        run: bunx --no-install playwright install --with-deps chromium
       - name: Conferir produto Jornada isolamento e exclusividade do Arquipelago
         working-directory: packages/members
         run: bun --no-env-file test tests/unit/cenarios-molda-acesso.test.ts tests/unit/cenarios-publicacoes.test.ts tests/integration/cenarios.test.ts tests/integration/cenarios-publicacoes.test.ts
