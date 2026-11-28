@@ -6,11 +6,16 @@ Conta os pixels cujo canal difere mais que 48 (antisserrilhado de borda e arredo
 mudam alguns valores; forma, cor e posição erradas mudam muitos).
 """
 import sys
+import json
+from pathlib import Path
 
 from PIL import Image
 
 
-def main(real_path, ours_path, limit=0.5):
+POLICY = json.loads(Path(__file__).with_name('image-comparison-policy.json').read_text())
+
+def main(real_path, ours_path, limit=None):
+    limit = POLICY['maxDifferentPercent'] if limit is None else limit
     real = Image.open(real_path).convert('RGB')
     ours = Image.open(ours_path).convert('RGB')
     if real.size != ours.size:
@@ -21,7 +26,7 @@ def main(real_path, ours_path, limit=0.5):
     wrong = []
     for y in range(h):
         for x in range(w):
-            if max(abs(p - q) for p, q in zip(a[x, y], b[x, y])) > 48:
+            if max(abs(p - q) for p, q in zip(a[x, y], b[x, y])) > POLICY['channelDifference']:
                 wrong.append((x, y))
     share = 100 * len(wrong) / (w * h)
     print(f'{len(wrong)} pixels diferentes de {w * h} ({share:.3f}%)')
@@ -36,4 +41,4 @@ def main(real_path, ours_path, limit=0.5):
     sys.exit(1 if share > limit else 0)
 
 
-main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0.5)
+main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else None)
