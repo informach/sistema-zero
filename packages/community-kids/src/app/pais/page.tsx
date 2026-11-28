@@ -9,6 +9,7 @@ import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import type { CatalogCourseView } from '@/lib/types'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
 import {
+  getMyCourse,
   getProfileAllowanceReadonly,
   listAvatarsByProfileIdsReadonly,
   listParentCatalog,
