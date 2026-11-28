@@ -1,10 +1,37 @@
 # Plano de liberação gradual das novidades
 
-Registrado em 23/11/2026. Atualizado em 27/11 para preservar as campanhas já publicadas e executar LG05. LG01, LG02 e LG04 estão concluídas em produção. LG03 segue parcial: Ilha do Farol 3/3 e Jardim Secreto 2/2, nos dois públicos; Pinta e Moedas em rascunho 0/1, conferidos por leitura de produção às 23:05 UTC.
+**Restrição operacional definida pela usuária — 2026-11-28T20:30:21.934Z**
 
-LG05 tem leitores/oficina na PR 299 e ativação única na PR 301. A staging em homologação `38a74e92a` está no CI/onda canônica `46080979879`; a produção ainda usa gravador 7/teto 8. A correção visual dos painéis foi incluída na PR 301: 12 px em volta e entre grupos, barra alinhada ao editor comum e rodapé móvel sem corte. Passaram 37 testes focados, tipos e oito percursos desktop/toque; essa fonte exige novo CI e staging. A imagem Linux e os sete casos reais passaram; implantação final, aceite frio e ativação pública 8/9 continuam pendentes. A fonte comercial PR 300 foi integrada; os 121 arquivos foram comparados sem divergências. [Estado técnico e critérios de liberação](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
+Não executar processos pesados na máquina local. Builds, suítes de testes, typecheck, Docker, geração de pacotes e medições pesadas devem rodar exclusivamente nos runners do GitHub Actions. O wrapper local `pesado.mjs` não torna a execução permitida. Localmente ficam apenas edição de arquivos, Git e consultas leves, leitura de recibos e aceite leve pela interface publicada. Compilações solicitadas pela interface executam no serviço hospedado. As próximas provas de aceitação do executor e qualquer empacotamento necessário à publicação serão encaminhados a workflows; preservar as candidatas de produção já aprovadas.
+
+As reproduções locais e a suíte de cinco aulas registradas abaixo ocorreram antes desta instrução e já encerraram. Seus resultados continuam históricos; não repetir localmente. A prévia local de layout foi encerrada.
+
+**LG05 concluído em produção — 2026-11-28T21:33:56.692Z**
+
+As PRs [299](https://github.com/informach/sistema-zero/pull/299) e [301](https://github.com/informach/sistema-zero/pull/301) foram promovidas em duas ondas. Fonte final `998851970b1da4ad707528a0fa8d759ca6667a0a`, onda [46190622754](https://github.com/informach/sistema-zero/actions/runs/46190622754) aprovada e Jornada publicada na versão 4. Os sete serviços desta entrega estão na fonte final, seus sete predecessores foram retirados e os nove serviços conferidos estão saudáveis. Funnel e Referrals mantêm os deployments das campanhas. Os 121 arquivos da fonte comercial `5400ea1d1` permanecem idênticos.
+
+O público usa integralmente o caminho novo: gravador causal 8 e formato nativo 9, sem seletor para produzir a versão substituída. Os leitores necessários à abertura e recuperação dos arquivos anteriores permanecem. O painel do Pinta foi conferido com margem e espaço entre cards de 12 px; celular de 390 px sem transbordamento. Conta, reabertura sem dados locais, livros, projeções e projeto Pro foram preservados no aceite de staging `766777e8c`.
+
+As três projeções reais, seus PNGs e o aquecimento passaram em produção na fonte final pelo GitHub [46190951736](https://github.com/informach/sistema-zero/actions/runs/46190951736), tentativa 1, perfil `7c1ad83a…`. A qualificação de staging e das duas candidatas passou integralmente em 13/13 grupos. Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641`, pools Pro 17/Three 10, imagem `8a7bef4a…`: cinco instâncias disponíveis em cada grupo, 100% da versão nova e nenhuma antiga. Configuração, vínculos, variáveis e cron preservados; os 19 gatilhos nativos continuam desabilitados. Nenhuma nova execução pesada local foi usada após a restrição da usuária.
+
+Limpeza de QA confirmada pela conta em contexto sem armazenamento local: seis materiais Pinta e dois projetos Studio próprios removidos após backup; os dez materiais anteriores preservados. Nenhum post, recado, curso ou progresso foi alterado. A próxima etapa é LG06, abertura controlada do Molda Cenários (equipe → grupo pequeno → público elegível); Regiões, prévia isolada e Python mantêm etapas próprias. LG03 continua parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos.
+
+**Primeira onda em produção concluída — 2026-11-28T21:14:50.771Z**
+
+PR 299 integrada em `a524132031ff7d6943694fd6667731f62c726680`. A onda [46188933802](https://github.com/informach/sistema-zero/actions/runs/46188933802) passou integralmente: sete serviços na fonte aprovada, predecessores retirados e Jornada publicada na versão 4. O Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641` usa a imagem exata `8a7bef4a…`, com dois grupos de cinco instâncias disponíveis, 100% da nova versão e nenhuma antiga. Configuração, vínculos e cron preservados.
+
+As três projeções reais e o aquecimento passaram em produção no GitHub [46189399475](https://github.com/informach/sistema-zero/actions/runs/46189399475), fonte M1 e perfil `7c1ad83a…`. Os 19 gatilhos nativos continuam desabilitados. A limpeza dos seis materiais Pinta e dois projetos Studio próprios de QA foi confirmada em sessão sem armazenamento local; os dez materiais anteriores permanecem. A segunda onda está sendo promovida a partir do gravador `43f7e60fe`, aprovado 13/13, preservando as campanhas. LG05 só será encerrado após o aceite dessa onda.
+
+**Estado em 2026-11-28T20:50:06.783Z:** staging concluída: 13/13 grupos, oito serviços saudáveis, oito predecessores retirados, barreira publicada e aceite completo pela conta. Pro salvo e reaberto sem dados locais, três projeções nativas 9 idênticas e espaçamento aprovado em desktop/celular. Provas e pacote do Worker aprovados no GitHub `46187408150`; execução pesada local proibida. Faltam as duas ondas de produção; campanhas preservadas; final com gravador único 8/nativo 9.
+
+Registrado em 23/11/2026. Atualizado em 28/11 para encerrar LG05 em produção e preservar as campanhas já publicadas. LG01, LG02, LG04 e LG05 estão concluídas em produção. LG03 segue parcial: Ilha do Farol 3/3 e Jardim Secreto 2/2, nos dois públicos; Pinta e Moedas em rascunho 0/1, conferidos por leitura de produção em 28/11, 21:19 UTC.
+
+LG05 está concluído em produção: gravador único 8/nativo 9, projeções e continuidade da conta aprovados. A distribuição Python continua na LG08. [Fontes, provas e sequência de promoção](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
 
 A prioridade é entregar à criança fluxos completos: criar, guardar, voltar depois e continuar usando o projeto nos destinos oferecidos. As melhorias prontas e a publicação de aulas podem avançar enquanto as integrações maiores são concluídas.
+
+
+**Conferência de cursos — 2026-11-28T21:19:01.793Z:** leitura somente, no Members da segunda onda `998851970`. Ilha do Farol segue publicada 3/3 e Jardim Secreto 2/2 nos dois públicos. Meu primeiro desenho no Pinta e Moedas no caminho continuam em rascunho, 0/1 nos dois públicos. Nenhum curso, progresso ou publicação foi alterado nesta etapa.
 
 ## Base do plano
 
@@ -15,7 +42,7 @@ A prioridade é entregar à criança fluxos completos: criar, guardar, voltar de
 
 O levantamento de 23/11 é histórico; o quadro e os registros datados abaixo distinguem as entregas posteriores. Ao retomar uma etapa, conferir o código e a configuração vigentes antes de decidir o que ainda falta. Implementação local, qualificação em staging e liberação em produção são estados distintos.
 
-**Preservação das campanhas (27/11):** implantação urgente encerrada e retomada autorizada. A fonte comercial `5400ea1d1` está integrada; os 121 arquivos foram comparados nas três candidatas, sem divergências. As promoções continuam vinculadas às fontes exatas qualificadas.
+**Preservação das campanhas (27/11):** implantação urgente encerrada e retomada autorizada. A fonte comercial `5400ea1d1` está integrada; os 121 arquivos permanecem idênticos nas duas candidatas de produção; a staging preserva os recibos comerciais atualizados e o DTO adicional dos cursos. As promoções continuam vinculadas às fontes exatas qualificadas.
 
 ## Ordem e acompanhamento
 
@@ -23,10 +50,10 @@ O levantamento de 23/11 é histórico; o quadro e os registros datados abaixo di
 | --- | --- | --- | --- | --- |
 | LG01 | Primeira versão com correções e melhorias prontas | 1 | Contratos, migrações e aplicativos compatíveis | Concluída em produção em 24/11: sete serviços saudáveis, runtime/imagem qualificados, CI e provas finais aprovados. Aquecimento excluído |
 | LG02 | Qualificação do aquecimento da verificação no executor real | 1 | Corrigir a vida compartilhada do contêiner e repetir as provas | Concluída em produção em 24/11: sete serviços em `0180e39fd`, Worker/imagem qualificados, CI, staging e aceite infantil aprovados. [Recibo e limites](../qa/2026-11-24-lg02-aquecimento-seguro.md) |
-| LG03 | Publicação gradual das aulas | 1, em paralelo | Vídeos, atividades, materiais e Jornada conferidos | Parcial, conferida em produção em 27/11: Ilha do Farol 3/3 e Jardim Secreto 2/2 em Kids e Adultos; Pinta e Moedas em rascunho, 0/1 em cada público |
+| LG03 | Publicação gradual das aulas | 1, em paralelo | Vídeos, atividades, materiais e Jornada conferidos | Parcial, conferida em produção em 28/11: Ilha do Farol 3/3 e Jardim Secreto 2/2 em Kids e Adultos; Pinta e Moedas em rascunho, 0/1 em cada público |
 | LG04 | Fluxo regional completo do Pinta até a conta e o Mural | 2 | Integração do cliente com armazenamento e publicação compatíveis | Entregue em produção em 25/11, PR #289, fonte `fed288d8e`; atualização R2 corrigida e mesmo post/link aprovado em staging. A versão de produção conferida em 27/11 inclui a entrega. [Fechamento](https://github.com/informach/sistema-zero/pull/289) |
-| LG05 | Regras e projeções novas do Pinta | 2 | Gravador, fila e leitores admitindo o formato novo | Em qualificação final. Campanhas PR 300 preservadas; imagem Linux e sete casos reais aprovados, incluindo tipos, erro autoral recusado, execução e PNG. PRs 299/301 e staging `38a74e92a` em CI; produção e ativação 8/9 pendentes. [Plano e provas](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md) |
-| LG06 | Abertura gradual do Molda Cenários | 3 | Oficina implantada, produto e faixas da Jornada conferidos | Pendente |
+| LG05 | Regras e projeções novas do Pinta | 2 | Gravador, fila e leitores admitindo o formato novo | Concluído em produção em 28/11: fonte `998851970`, sete serviços saudáveis e seus predecessores retirados; gravador único 8/nativo 9. Layout, conta e três projeções aprovados. [Fechamento e provas](../qa/2026-11-27-lg05-oficina-projetada.md) |
+| LG06 | Molda Cenários para alunos com acesso ao Molda | 3 | Acesso, Jornada e percursos completos JavaScript/Python | Em execução em 28/11: abertura para todos os alunos elegíveis, Arquipélago Vagalume exclusivo da equipe; concluir integração e qualificação Python antes da liberação. [Plano LG06](../superpowers/plans/2026-11-28-lg06-molda-cenarios.md) |
 | LG07 | Habilitação da prévia isolada do Studio | 3 | Runtime e origens permitidas configurados | Pendente |
 | LG08 | Promoção da nova distribuição Python | 3 | Qualificação e configuração coerentes em todas as pontas | Pendente |
 | LG09 | Aparelhos reais e exemplos grandes para alunos | 4 | Fluxos completos e jogos de referência disponíveis | Pendente |
@@ -95,7 +122,7 @@ O download regional já existe. A janela focal oferece edição leve; Avançado 
 
 ## Liberações controladas
 
-**LG06 — Molda Cenários:** abrir primeiro para a equipe, depois para uma lista pequena de crianças e, após acompanhar o uso, para o público elegível. Conferir produto Molda e faixas da Jornada. A ferramenta Regiões tem seu próprio controle e deve ter sua liberação acompanhada separadamente.
+**LG06 — Molda Cenários (orientação atualizada em 28/11):** abrir para todo aluno que já tenha acesso ao Molda, preservando produto, faixas e Jornada. A parte do Arquipélago Vagalume fica exclusiva da equipe. Concluir os percursos oferecidos em JavaScript e Python antes de encerrar a liberação; as regiões também dependem dos leitores qualificados nos dois destinos. A distribuição Python necessária aos cenários passa a integrar a LG06, com alinhamento de catálogo, runtime e aplicativos; os demais itens Python permanecem na LG08. A lista piloto anterior foi substituída por esta orientação. [Execução e provas](../superpowers/plans/2026-11-28-lg06-molda-cenarios.md).
 
 **LG07 — Prévia isolada:** implantar runtime e origens permitidas, validar os navegadores atendidos e habilitar o recurso em uma etapa própria. Acompanhar execução, erros e comportamento do editor; manter uma forma de retornar ao caminho anterior.
 
@@ -132,6 +159,7 @@ Escolher um ID do quadro e registrar seu escopo antes de executar. Ao concluir, 
 
 | Data | ID | Resultado e evidências |
 | --- | --- | --- |
+| 28/11/2026 | LG05 | Concluído: PRs 299/301, fonte `998851970`, ondas `46188933802` e `46190622754` aprovadas; três projeções/aquecimento no GitHub `46190951736`; nove serviços saudáveis, um gravador 8/nativo 9, campanhas 121/121 preservadas. Layout e reabertura aprovados; QA próprio limpo. Próximo LG06; LG03 continua parcial |
 | 27/11/2026 | LG05 A | Leitor causal 8/BFF e instalação canônica separados da escrita pública 7/teto 8. Três variantes nativas 9 preservadas; offline, ACK perdido, leitores antigos e formatos inválidos conferidos. Core 3.371, Pinta 3.010 e Member Shell 2.832 aprovados; 893 guardas, cinco aulas em Chrome e sete objetivos do Farol aprovados. Tipos, Biome e gerados conferidos. Sem deploy; [qualificação e condicionais](../qa/2026-11-27-lg05-leitor-compativel.md) |
 | 27/11/2026 | LG05 | Responsável autorizou seguir com a etapa e manter este plano atualizado. Levantamento e implementação locais em andamento; produção ainda sem a liberação dos formatos novos |
 | 27/11/2026 | Conferência | API de produção confirmou LG03 parcial: Ilha 3/3 e Jardim 2/2 nos dois públicos, Pinta e Moedas 0/1. Railway: Members/Kids saudáveis em `61ba772a6`, incluindo LG04; sem operação pendente. `CENARIOS_MODO` e `CENARIOS_REGIOES` ausentes; prévia isolada e origem da galeria ausentes nos dois apps; política anterior preservada. Nenhuma mutação remota |
@@ -151,4 +179,4 @@ Escolher um ID do quadro e registrar seu escopo antes de executar. Ao concluir, 
 | 23/11/2026 | LG01 | Sessão QA localizada; host antigo de homologação recusava capacidades do catálogo novo, inclusive ao criar JavaScript. Contrato da candidata aceita a mesma resposta. Staging alinhada a `3664ae334`; implantação canônica restrita aos oito serviços da etapa no run `45251978046` |
 | 23/11/2026 | LG03 | Revisados os commits concorrentes `d86ce9eab`, `9a03115e0` e `ca8c490a0`, com 81 testes aprovados. Missão do Jardim, caderno único e correção do operador preservados no trabalho local, fora da candidata congelada da LG01 |
 
-Atualização LG05 em 27/11: o leitor causal da PR 298 está integrado em main (`0a8d77918c3aec8c1409afad81334a3629602e8f`), com CI completo aprovado. Ainda não há novo deploy de produção atribuído à LG05. A entrega B passou nas provas reais de edição e recuperação desktop/toque e no botão Jogar → Studio para isométrico/hexagonal; suíte ampla e atualização/publicação continuam em qualificação. O escritor público segue 7/teto 8 até a implantação do retorno compatível, que precisa incluir PNG 6. [Acompanhamento e evidências](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
+Registro histórico LG05 de 27/11, superado pelo fechamento acima: o leitor causal da PR 298 está integrado em main (`0a8d77918c3aec8c1409afad81334a3629602e8f`), com CI completo aprovado. Ainda não há novo deploy de produção atribuído à LG05. A entrega B passou nas provas reais de edição e recuperação desktop/toque e no botão Jogar → Studio para isométrico/hexagonal; suíte ampla e atualização/publicação continuam em qualificação. O escritor público segue 7/teto 8 até a implantação do retorno compatível, que precisa incluir PNG 6. [Acompanhamento e evidências](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
