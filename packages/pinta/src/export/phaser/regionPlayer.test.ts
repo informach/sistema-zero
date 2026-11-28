@@ -262,7 +262,7 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
     if (!['compact', 'widest', 'control'].includes(isolated)) throw Error('Unknown memory case')
     play(sparseMap(compact)) // warms lazily created module state in this fresh process
     const sample = play(sparseMap(isolated === 'widest' ? widest : compact), isolated === 'control')
-    console.log(`PINTA_MEMORY_SAMPLE:${JSON.stringify({ ...sample, pid: process.pid, pixels: sample.pixels.toString('base64') })}`)
+    console.log(`PINTA_MEMORY_SAMPLE:${JSON.stringify({ ...sample, pid: process.pid, pixelsSha256: createHash('sha256').update(sample.pixels).digest('hex'), topColors: new Set(sample.pixels.subarray(0, 4 * 640 * 120)).size })}`)
     return
   }
   function sample(kind: 'compact' | 'widest' | 'control') {
@@ -270,7 +270,7 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
     // must not become the memory attributed to the extent of this particular world.
     const child = spawnSync(process.execPath, ['--no-env-file', 'test', import.meta.path, '--test-name-pattern', '^a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, never by its extent$'], {
       env: { ...process.env, PINTA_PHASER_MEMORY_CASE: kind },
-      encoding: 'utf8', windowsHide: true, timeout: 10_000, maxBuffer: 4_000_000,
+      encoding: 'utf8', windowsHide: true, timeout: 10_000, maxBuffer: 1_000_000,
     })
     expect(child.status, child.stderr).toBe(0)
     const prefix = 'PINTA_MEMORY_SAMPLE:'
@@ -278,10 +278,10 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
     expect(lines).toHaveLength(1)
     const result = JSON.parse(lines[0]!.slice(prefix.length)) as {
       retained: number; probeBytes: number; cellBytes: number; extent: number;
-      position: { x: number; y: number }; pid: number; pixels: string;
+      position: { x: number; y: number }; pid: number; pixelsSha256: string; topColors: number;
     }
     expect(result.pid).not.toBe(process.pid)
-    return { ...result, pixels: Buffer.from(result.pixels, 'base64') }
+    return result
   }
   const small = sample('compact')
   const large = sample('widest')
@@ -300,6 +300,6 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
   expect(control.probeBytes).toBe(12 * mebibyte)
   expect(control.retained).toBeGreaterThanOrEqual(8 * mebibyte)
   expect(large.position).toEqual(small.position)
-  expect(large.pixels.equals(small.pixels)).toBe(true)
-  expect(new Set(large.pixels.subarray(0, 4 * 640 * 120)).size).toBeGreaterThan(4)
+  expect(large.pixelsSha256).toBe(small.pixelsSha256)
+  expect(large.topColors).toBeGreaterThan(4)
 }, 30_000)
