@@ -261,8 +261,8 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
   if (isolated) {
     if (!['compact', 'widest', 'control'].includes(isolated)) throw Error('Unknown memory case')
     play(sparseMap(compact)) // warms lazily created module state in this fresh process
-    const sample = play(sparseMap(isolated === 'widest' ? widest : compact), isolated === 'control')
-    console.log(`PINTA_MEMORY_SAMPLE:${JSON.stringify({ ...sample, pid: process.pid, pixelsSha256: createHash('sha256').update(sample.pixels).digest('hex'), topColors: new Set(sample.pixels.subarray(0, 4 * 640 * 120)).size })}`)
+    const { pixels, ...sample } = play(sparseMap(isolated === 'widest' ? widest : compact), isolated === 'control')
+    console.log(`PINTA_MEMORY_SAMPLE:${JSON.stringify({ ...sample, pid: process.pid, pixelsSha256: createHash('sha256').update(pixels).digest('hex'), topColors: new Set(pixels.subarray(0, 4 * 640 * 120)).size })}`)
     return
   }
   function sample(kind: 'compact' | 'widest' | 'control') {
