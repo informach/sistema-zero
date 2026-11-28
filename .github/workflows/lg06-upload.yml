@@ -42,8 +42,12 @@ jobs:
           github-token: ${{ github.token }}
           path: .cache/lg06/promotion
       - run: node scripts/qa/lg06-qualification/verify-reused-artifact.mjs
+      - name: Compilar somente o operador para o Node 24 suportado pelo Wrangler
+        run: bun --no-env-file build scripts/qa/lg06-qualification/upload-environments.ts --target=node --format=esm --outfile=scripts/qa/lg06-qualification/upload-environments.generated.mjs
+      - name: Provar conexao e leitura nativa com prazo antes de qualquer escrita
+        run: timeout --kill-after=15s 90s node scripts/qa/lg06-qualification/upload-environments.generated.mjs preflight
       - name: Upload canonico com condicionais nativas e readback, sem trocar seletores
-        run: bun --no-env-file scripts/qa/lg06-qualification/upload-environments.ts
+        run: timeout --kill-after=15s 10m node scripts/qa/lg06-qualification/upload-environments.generated.mjs upload
       - uses: actions/upload-artifact@v4
         if: always()
         with:

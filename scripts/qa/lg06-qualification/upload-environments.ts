@@ -1,4 +1,3 @@
-if (process.env.GITHUB_ACTIONS !== 'true') throw Error('Upload only in GitHub Actions')
 import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
@@ -7,6 +6,10 @@ import { uploadPythonPromotion } from '../../../packages/studio-runtime/scripts/
 import type { RuntimeDistributionBucket } from '../../../packages/studio-runtime/src/python-distributions'
 const { getPlatformProxy } = createRequire(new URL('../../../packages/studio-runtime/package.json', import.meta.url))('wrangler')
 
+async function main() {
+if (process.env.GITHUB_ACTIONS !== 'true') throw Error('Upload only in GitHub Actions')
+const mode = process.argv[2]
+assert.ok(mode === 'preflight' || mode === 'upload')
 const evidence = [
   { run: 46195427017, source: 'c1663bdb96530b85be10e57ff9b3a9a5d39b819d', names: ['prepare', 'scenarios', 'gallery', 'browser (pygame)', 'browser (pgzero)', 'browser (pinta-regional)'] },
   { run: 46197154019, source: '3029ee1d3e5e01be20a55416c4383dfb9144ba65', names: ['browser (pinta-2d)'] },
@@ -35,6 +38,22 @@ for (const target of ['staging', 'production'] as const) {
   assert.equal(plan.input.environment, target)
   assert.equal(plan.input.distribution.sha256, '6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31')
   assert.equal(plan.deployment.release.manifestSha256, 'cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e')
+  if (mode === 'preflight') {
+    console.log(JSON.stringify({ target, phase: 'native-binding-connect', runtime: process.versions.node }))
+    await mkdir('.cache/lg06/preflight', { recursive: true })
+    const configPath = new URL('../../../.cache/lg06/preflight/' + target + '.json', import.meta.url).pathname
+    await writeFile(configPath, JSON.stringify({ name: 'sistemazero-python-runtime-promotion-' + target, account_id: plan.input.target.accountId, compatibility_date: '2026-07-01', r2_buckets: [{ binding: 'PYTHON_RUNTIME', bucket_name: plan.input.target.bucketName, remote: true }] }))
+    const platform = await getPlatformProxy({ configPath, remoteBindings: true, persist: false, envFiles: [] })
+    try {
+      const object = await platform.env.PYTHON_RUNTIME.get('runtime-configs/' + approved.baselineObservation.workerSelector + '.json')
+      assert.ok(object)
+      try { assert.equal(Buffer.from(object.checksums.sha256).toString('hex'), approved.baselineObservation.workerSelector) }
+      finally { await object.body.cancel() }
+    } finally { await platform.dispose() }
+    console.log(JSON.stringify({ target, phase: 'native-binding-readonly-passed' }))
+    continue
+  }
+  console.log(JSON.stringify({ target, phase: 'canonical-immutable-upload-started', activationPerformed: false }))
   const verified = await verifyStudioPythonDeployment(plan.deployment)
   const expected = [
     ...plan.deployment.distribution.files.map((file: { path: string; bytes: number; sha256: string }) => ({ key: plan.prefix + 'files/' + file.path, bytes: file.bytes, sha256: file.sha256 })),
@@ -69,3 +88,5 @@ for (const target of ['staging', 'production'] as const) {
   await writeFile('.cache/lg06/upload/' + target + '.json', JSON.stringify({ ...result, verifiedObjects, nativeSha256Readback: true, activationPerformed: false, workflow: Number(process.env.GITHUB_RUN_ID), workflowSource: process.env.GITHUB_SHA, at: new Date().toISOString() }, null, 2) + '\n')
   console.log(JSON.stringify({ environment: target, verifiedObjects, activationPerformed: false }))
 }
+}
+main().catch(() => { console.error('LG06 native binding operation failed; inspect the public phase, no activation performed.'); process.exit(1) })
