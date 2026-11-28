@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Moderação: pedidos de revisão e motivo (28/11/2026, Famílias e Escolas, lote 7)
+
+Aba "Pedidos de revisão" (`?aba=recursos`) em `moderacao/moderation-client.tsx`: o pedido, o motivo da
+remoção e o conteúdo; "Voltar ao ar" ou "Manter fora do ar", com recado opcional. Esconder e "Não
+publicar" ganharam o motivo opcional (`moderacao/reason-field.tsx`, dentro da confirmação), que a pessoa
+lê em Avisos da equipe. BFF `api/hub/admin/appeals` e `appeals/[id]/resolve`. Teste:
+`tests/moderation-appeals.test.ts` (fixture em processo próprio).
+
 ## Mapa de habilidades (28/11/2026, Famílias e Escolas, lote 6)
 
 `SectionSkillsField` ganhou `label` e marca também cada objetivo (JavaScript em

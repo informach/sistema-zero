@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## "Avisos da equipe": retorno da moderação (28/11/2026, Famílias e Escolas, lote 7)
+
+`routes/hub.ts`: `hubMyModeration` (GET), `hubMyModerationSeen` e `hubThreadAppeal`/`hubCommentAppeal`
+(POST, `requireWritableSession`, texto de 1 a 1000 aparado). `components/hub/moderation-notices.tsx`
+(`ModerationNotices`): o botão com a bolinha de novidade e a janela com as denúncias (o desfecho,
+`REPORT_OUTCOME_TEXT`) e as publicações tiradas do ar (motivo, pedido de revisão). Some sem nada a
+mostrar ou com a leitura falha. `buttonClassName` troca o desenho do botão. Teste do repasse:
+`tests/hub-moderation-feedback-routes.test.ts` (a tela é testada no Kids).
+
 ## Mapa de habilidades nas estatísticas dos filhos (28/11/2026, Famílias e Escolas, lote 6)
 
 `ChildStatsView.skills?` (`ChildSkillsView` do `@sistemazero/core/skills`): a semana, o mês e o

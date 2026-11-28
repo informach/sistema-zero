@@ -2,7 +2,14 @@ import { eq, inArray } from 'drizzle-orm'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
 import type { Database } from './db'
 import { retirePendingStudioReservations } from './retire-studio-reservations'
-import { accountDeletionFences, mutesBans, reactions, readState } from './schema'
+import {
+  accountDeletionFences,
+  appeals,
+  moderationSeen,
+  mutesBans,
+  reactions,
+  readState,
+} from './schema'
 import { lockStudioAccount } from './thread.repository'
 
 /**
@@ -33,6 +40,9 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(reactions).where(inArray(reactions.userId, owners))
       await tx.delete(readState).where(inArray(readState.userId, owners))
       await tx.delete(mutesBans).where(inArray(mutesBans.userId, owners))
+      // Retorno da moderação (lote 7): o texto do pedido de revisão e a marca de "visto" são da pessoa.
+      await tx.delete(appeals).where(inArray(appeals.authorId, owners))
+      await tx.delete(moderationSeen).where(inArray(moderationSeen.userId, owners))
     })
   }
 }

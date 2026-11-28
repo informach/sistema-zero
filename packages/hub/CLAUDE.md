@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Retorno da moderação e pedido de revisão (28/11/2026, Famílias e Escolas, lote 7; ECA Digital)
+
+- Migration `0025_moderation_feedback`: `moderated_at`/`moderation_reason` em `threads` e `comments`
+  (índices parciais por autor), tabela `appeals` (um por publicação, `appeals_target_uq`; `status` em
+  texto com CHECK `open|accepted|denied`, nota da equipe) e `moderation_seen` (a última vez que a pessoa
+  abriu os avisos); índice `reports_reporter_created_idx`.
+- Esconder, recusar ou apagar (tópico ou comentário) grava a data e o motivo no conteúdo e FECHA as
+  denúncias abertas dele (`afterRemoval`, best-effort). O motivo vem do corpo (`reasonFromBody`) em todas
+  essas rotas, até 1000.
+- `ModerationFeedbackService`: `GET /hub/my-moderation` (as denúncias da pessoa com o desfecho, que sai do
+  status e do estado de agora do conteúdo: `open|removed|handled|kept`, sem mostrar o conteúdo de outra
+  pessoa; as publicações dela moderadas, com o motivo e o pedido; `unseen` desde `moderation_seen`),
+  `POST /hub/my-moderation/seen` e `POST /hub/{threads,comments}/:id/appeal` (só o autor; só escondida ou
+  recusada, e post de vitrine recusado não, porque a recusa aposentou o jogo; 409 `APPEAL_EXISTS`/
+  `APPEAL_NOT_ALLOWED`).
+- Equipe: `GET /hub/admin/appeals` e `POST /hub/admin/appeals/:id/resolve` `{action: accept|deny, note?}`;
+  aceitar volta o conteúdo a `visible` (de `hidden`/`rejected`).
+- Testes: `tests/integration/moderation-feedback.test.ts` e o caso do lote 7 em
+  `tests/db/moderation-repository.test.ts` (`TEST_DATABASE_URL`).
+
 ## Identidade pública Kids (full review da Aula 7, 19/11/2026)
 
 Toda leitura Kids de autor consulta a identidade pública atual em lote, inclusive quando

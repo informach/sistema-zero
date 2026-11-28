@@ -33,12 +33,18 @@ import type {
   StandaloneShowcaseArgs,
 } from '../../src/domain/ports/members-gateway.port'
 import type {
+  AppealRecord,
+  AppealStatus,
+  AuthorModeratedRow,
+  CreateAppealInput,
   CreateMuteBanInput,
   CreateReportInput,
+  ModeratableTarget,
   ModerationActionInput,
   ModerationRepository,
   PendingItem,
   ReportedContent,
+  ReporterReportRow,
   ReportRecord,
   ReportStatus,
 } from '../../src/domain/ports/moderation-repository.port'
@@ -1252,6 +1258,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
     r.status = status
     r.resolvedBy = resolvedBy
     r.resolvedAt = now
+    this.outcomes.set(r.id, status === 'dismissed' ? 'kept' : 'handled')
     return true
   }
 
@@ -1324,6 +1331,213 @@ export class InMemoryModerationRepository implements ModerationRepository {
 
   async logAction(input: ModerationActionInput): Promise<void> {
     this.actions.push(input)
+  }
+
+  // ── Retorno da moderação e recurso (lote 7) ──
+  appeals: AppealRecord[] = []
+  /** O motivo e a data da remoção de cada conteúdo (`thread:<id>` | `comment:<id>`). */
+  readonly marks = new Map<string, { reason: string | null; at: Date }>()
+  readonly seen = new Map<string, Date>()
+  /** O que a equipe decidiu em cada denúncia (`reports.outcome`). */
+  readonly outcomes = new Map<string, 'removed' | 'handled' | 'kept'>()
+
+  private contentStatus(target: ModeratableTarget, id: string) {
+    return target === 'thread'
+      ? (this.threads.threads.find((t) => t.id === id)?.status ?? null)
+      : (this.threads.comments.find((c) => c.id === id)?.status ?? null)
+  }
+
+  async recordContentModeration(
+    target: ModeratableTarget,
+    id: string,
+    reason: string | null,
+    at: Date,
+  ): Promise<void> {
+    const key = `${target}:${id}`
+    this.marks.set(key, { reason: reason ?? this.marks.get(key)?.reason ?? null, at })
+  }
+
+  async resolveOpenReportsForTarget(
+    target: ModeratableTarget,
+    id: string,
+    resolvedBy: string,
+    at: Date,
+  ): Promise<number> {
+    let n = 0
+    for (const r of this.reports)
+      if (r.targetType === target && r.targetId === id && r.status === 'open') {
+        r.status = 'resolved'
+        r.resolvedBy = resolvedBy
+        r.resolvedAt = at
+        this.outcomes.set(r.id, 'removed')
+        n++
+      }
+    return n
+  }
+
+  async listReportsByReporter(reporterId: string, limit: number): Promise<ReporterReportRow[]> {
+    return this.reports
+      .filter((r) => r.reporterId === reporterId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .slice(0, limit)
+      .map((r) => ({
+        id: r.id,
+        targetType: r.targetType,
+        reason: r.reason,
+        status: r.status,
+        createdAt: r.createdAt,
+        resolvedAt: r.resolvedAt,
+        outcome: this.outcomes.get(r.id) ?? null,
+        contentStatus: this.contentStatus(r.targetType, r.targetId),
+      }))
+  }
+
+  async listModeratedByAuthor(authorId: string, limit: number): Promise<AuthorModeratedRow[]> {
+    const appealOf = (target: ModeratableTarget, id: string) => {
+      const a = this.appeals.find((x) => x.targetType === target && x.targetId === id)
+      return a
+        ? {
+            status: a.status,
+            createdAt: a.createdAt,
+            resolvedAt: a.resolvedAt,
+            resolutionNote: a.resolutionNote,
+          }
+        : null
+    }
+    const rows: AuthorModeratedRow[] = []
+    for (const t of this.threads.threads) {
+      const mark = this.marks.get(`thread:${t.id}`)
+      if (t.authorId !== authorId || !mark) continue
+      rows.push({
+        targetType: 'thread',
+        targetId: t.id,
+        status: t.status,
+        title: t.title,
+        body: t.body,
+        isShowcase: Boolean(t.isShowcase),
+        moderatedAt: mark.at,
+        moderationReason: mark.reason,
+        appeal: appealOf('thread', t.id),
+      })
+    }
+    for (const c of this.threads.comments) {
+      const mark = this.marks.get(`comment:${c.id}`)
+      if (c.authorId !== authorId || !mark) continue
+      rows.push({
+        targetType: 'comment',
+        targetId: c.id,
+        status: c.status,
+        title: null,
+        body: c.body,
+        isShowcase: false,
+        moderatedAt: mark.at,
+        moderationReason: mark.reason,
+        appeal: appealOf('comment', c.id),
+      })
+    }
+    return rows.sort((a, b) => b.moderatedAt.getTime() - a.moderatedAt.getTime()).slice(0, limit)
+  }
+
+  async createAppeal(input: CreateAppealInput): Promise<AppealRecord | null> {
+    if (
+      this.appeals.some((a) => a.targetType === input.targetType && a.targetId === input.targetId)
+    )
+      return null
+    const mark = this.marks.get(`${input.targetType}:${input.targetId}`)
+    const appeal: AppealRecord = {
+      id: randomUUID(),
+      targetType: input.targetType,
+      targetId: input.targetId,
+      spaceId: input.spaceId,
+      spaceAudience: input.spaceAudience,
+      authorId: input.authorId,
+      authorAccountId: input.authorAccountId,
+      authorDisplayName: input.authorDisplayName,
+      message: input.message,
+      status: 'open',
+      resolvedBy: null,
+      resolvedAt: null,
+      resolutionNote: null,
+      createdAt: input.now,
+      content: null,
+      moderationReason: mark?.reason ?? null,
+      moderatedAt: mark?.at ?? null,
+    }
+    this.appeals.push(appeal)
+    return { ...appeal }
+  }
+
+  async listAppeals(opts: {
+    status?: AppealStatus
+    audience?: 'adult' | 'kids'
+    limit: number
+    offset: number
+  }): Promise<{ items: AppealRecord[]; total: number }> {
+    const all = this.appeals
+      .filter(
+        (a) =>
+          (!opts.status || a.status === opts.status) &&
+          (!opts.audience || a.spaceAudience === opts.audience) &&
+          (!opts.spaceId || a.spaceId === opts.spaceId),
+      )
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    return {
+      items: all.slice(opts.offset, opts.offset + opts.limit).map((a) => ({ ...a })),
+      total: all.length,
+    }
+  }
+
+  async findAppealById(id: string): Promise<AppealRecord | null> {
+    const a = this.appeals.find((x) => x.id === id)
+    return a ? { ...a } : null
+  }
+
+  async resolveAppeal(
+    id: string,
+    status: 'accepted' | 'denied',
+    resolvedBy: string,
+    note: string | null,
+    at: Date,
+  ): Promise<boolean> {
+    const a = this.appeals.find((x) => x.id === id && x.status === 'open')
+    if (!a) return false
+    a.status = status
+    a.resolvedBy = resolvedBy
+    a.resolvedAt = at
+    a.resolutionNote = note
+    return true
+  }
+
+  async closeOpenAppealForTarget(
+    target: ModeratableTarget,
+    id: string,
+    resolvedBy: string,
+    at: Date,
+  ): Promise<boolean> {
+    const a = this.appeals.find(
+      (x) => x.targetType === target && x.targetId === id && x.status === 'open',
+    )
+    if (!a) return false
+    a.status = 'denied'
+    a.resolvedBy = resolvedBy
+    a.resolvedAt = at
+    return true
+  }
+
+  async reviseAcceptedAppeal(id: string, status: 'denied', note: string | null): Promise<boolean> {
+    const a = this.appeals.find((x) => x.id === id && x.status === 'accepted')
+    if (!a) return false
+    a.status = status
+    a.resolutionNote = note
+    return true
+  }
+
+  async getModerationSeenAt(userId: string): Promise<Date | null> {
+    return this.seen.get(userId) ?? null
+  }
+
+  async markModerationSeen(userId: string, at: Date): Promise<void> {
+    this.seen.set(userId, at)
   }
 }
 

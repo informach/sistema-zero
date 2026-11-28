@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Avisos da equipe no Clube e no Mural (28/11/2026, Famílias e Escolas, lote 7)
+
+`ModerationNotices` do member-shell no herói do Clube (pílula branca, ao lado dos Combinados) e ao lado
+da ordem do Mural (`kids-space-sections.tsx`). O aviso de denúncia diz que o resultado aparece ali.
+Atalhos `api/hub/my-moderation[/seen]` e `api/hub/{threads,comments}/[id]/appeal`. Teste:
+`tests/moderation-notices.test.tsx`.
+
 ## O Mapa de habilidades na área dos pais (28/11/2026, Famílias e Escolas, lote 6; telas B5 e B6)
 
 `app/pais/_components/child-skills.tsx`: `SkillOfTheWeekCard` no Início (o primeiro filho, na ordem

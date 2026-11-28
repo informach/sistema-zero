@@ -238,7 +238,7 @@ function ReportDialog({ report }: { report: KidsSpaceReport }) {
       open={report.reportOpen}
       onClose={report.onCloseReport}
       title="Avisar a equipe"
-      description="Conta o que aconteceu. Alguém da equipe vai dar uma olhada. 💙"
+      description="Conta o que aconteceu. Alguém da equipe vai dar uma olhada, e depois você vê o que ela decidiu em Avisos da equipe. 💙"
       footer={
         <>
           <Button variant="outline" onClick={report.onCloseReport} disabled={report.reportBusy}>

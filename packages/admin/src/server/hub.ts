@@ -1,5 +1,6 @@
 import 'server-only'
 import type {
+  HubAppealView,
   HubMuteBanView,
   HubPendingItemView,
   HubReportView,
@@ -92,8 +93,15 @@ export function threadAction(
   })
 }
 /** Ação por comentário: approve|reject|hide|delete. */
-export function commentAction(id: string, action: string): Promise<GatewayResponse<unknown>> {
-  return gatewayFetch(`/hub/admin/comments/${enc(id)}/${enc(action)}`, { method: 'POST' })
+export function commentAction(
+  id: string,
+  action: string,
+  reason?: string,
+): Promise<GatewayResponse<unknown>> {
+  return gatewayFetch(`/hub/admin/comments/${enc(id)}/${enc(action)}`, {
+    method: 'POST',
+    ...(reason ? { body: { reason } } : {}),
+  })
 }
 export function listReports(p: {
   spaceId?: string
@@ -115,6 +123,28 @@ export function listReports(p: {
 /** Autoriza o anexo no Hub e resolve a referência privada somente dentro do BFF. */
 export function resolveAttachment(id: string): Promise<GatewayResponse<HubResolvedAttachment>> {
   return gatewayFetch(`/hub/admin/attachments/${enc(id)}/resolve`)
+}
+/** Pedidos de revisão (lote 7): leitura da equipe (staff+). */
+export function listAppeals(p: {
+  spaceId?: string
+  audience?: 'adult' | 'kids'
+  status?: string
+  limit?: number
+  offset?: number
+}): Promise<GatewayResponse<Paginated<HubAppealView>>> {
+  return gatewayFetch('/hub/admin/appeals', {
+    query: {
+      spaceId: p.spaceId,
+      audience: p.audience,
+      status: p.status,
+      limit: p.limit,
+      offset: p.offset,
+    },
+  })
+}
+/** Decidir o pedido de revisão (admin+): `{action: 'accept'|'deny', note?}`. */
+export function resolveAppeal(id: string, body: unknown): Promise<GatewayResponse<unknown>> {
+  return gatewayFetch(`/hub/admin/appeals/${enc(id)}/resolve`, { method: 'POST', body })
 }
 export function resolveReport(id: string, body: unknown): Promise<GatewayResponse<unknown>> {
   return gatewayFetch(`/hub/admin/reports/${enc(id)}/resolve`, { method: 'POST', body })

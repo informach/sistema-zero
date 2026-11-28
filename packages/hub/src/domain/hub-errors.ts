@@ -123,6 +123,30 @@ export class ConcurrencyConflictError extends DomainError {
     super(message)
   }
 }
+/** Recurso inexistente ou já decidido (Famílias e Escolas, lote 7). */
+export class AppealNotFoundError extends DomainError {
+  readonly code = 'APPEAL_NOT_FOUND'
+  constructor(message = 'Pedido de revisão não encontrado') {
+    super(message)
+  }
+}
+
+/** A publicação já tem um pedido de revisão (um por publicação). */
+export class AppealExistsError extends DomainError {
+  readonly code = 'APPEAL_EXISTS'
+  constructor(message = 'Você já pediu a revisão desta publicação.') {
+    super(message)
+  }
+}
+
+/** Só publicação escondida ou recusada pode ter pedido de revisão (apagada é final). */
+export class AppealNotAllowedError extends DomainError {
+  readonly code = 'APPEAL_NOT_ALLOWED'
+  constructor(message = 'Esta publicação não pode ter pedido de revisão.') {
+    super(message)
+  }
+}
+
 /** Conteúdo já moderado/em estado que não permite a transição pedida. → 409. */
 export class InvalidModerationStateError extends DomainError {
   readonly code = 'INVALID_MODERATION_STATE'

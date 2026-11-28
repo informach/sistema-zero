@@ -71,6 +71,19 @@ describe('áreas separadas no servidor', () => {
       }
     }
   })
+  test('lote 7: a criança vê o retorno da moderação e pede revisão; os pais não alcançam', () => {
+    const id = crypto.randomUUID()
+    for (const [path, method] of [
+      ['/hub/my-moderation', 'GET'],
+      ['/hub/my-moderation/seen', 'POST'],
+      [`/hub/threads/${id}/appeal`, 'POST'],
+      [`/hub/comments/${id}/appeal`, 'POST'],
+    ]) {
+      expect(kidsMayAccess(student, path, method, 'crianca')).toBe(true)
+      expect(kidsMayAccess(parent, path, method, 'responsavel')).toBe(false)
+    }
+    expect(kidsMayAccess(student, '/hub/admin/appeals', 'GET', 'crianca')).toBe(false)
+  })
   test('preserva perfil público e publicação no Mural, sem abrir outras rotas internas', () => {
     const publicProfile = `/auth/internal/profiles/${crypto.randomUUID()}/public`
     expect(kidsMayAccess(student, publicProfile, 'GET', 'andre')).toBe(true)

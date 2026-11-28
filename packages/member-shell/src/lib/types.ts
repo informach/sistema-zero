@@ -984,6 +984,37 @@ export interface AvatarsBatchView {
   avatars: Record<string, ProfileAvatarView>
 }
 
+/**
+ * Retorno da moderação para quem aprende (Famílias e Escolas, lote 7): as próprias denúncias com o
+ * desfecho e as próprias publicações tiradas do ar, com o motivo e o pedido de revisão.
+ */
+export interface HubMyModerationView {
+  unseen: number
+  reports: Array<{
+    id: string
+    targetType: 'thread' | 'comment'
+    reason: string
+    createdAt: string
+    resolvedAt: string | null
+    outcome: 'open' | 'removed' | 'handled' | 'kept'
+  }>
+  removed: Array<{
+    targetType: 'thread' | 'comment'
+    targetId: string
+    status: 'pending' | 'visible' | 'hidden' | 'deleted' | 'rejected'
+    excerpt: string
+    reason: string | null
+    moderatedAt: string
+    canAppeal: boolean
+    appeal: {
+      status: 'open' | 'accepted' | 'denied'
+      createdAt: string
+      resolvedAt: string | null
+      note: string | null
+    } | null
+  }>
+}
+
 /** Item leve de `GET /hub/my-threads` — sino "novas respostas nas suas conversas". */
 export interface HubMyThreadView {
   id: string

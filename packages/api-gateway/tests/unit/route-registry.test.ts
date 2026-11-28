@@ -661,3 +661,29 @@ test('Famílias e Escolas, lote 6: a cobertura do Mapa de habilidades é da equi
     'members-admin-skills-coverage',
   )
 })
+
+test('Famílias e Escolas, lote 7: retorno da moderação e pedido de revisão, conta ativa e sem papel', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path, routeId] of [
+    ['GET', '/hub/my-moderation', 'hub-my-moderation'],
+    ['POST', '/hub/my-moderation/seen', 'hub-my-moderation-seen'],
+    ['POST', `/hub/threads/${id}/appeal`, 'hub-thread-appeal'],
+    ['POST', `/hub/comments/${id}/appeal`, 'hub-comment-appeal'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route).toMatchObject({
+      id: routeId,
+      service: 'hub',
+      authorize: { statuses: ['active'] },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+  }
+  // A fila dos pedidos cai nos curingas da equipe (ler staff+, decidir admin+).
+  expect(registry.resolve('GET', '/hub/admin/appeals', 'v1')?.route.id).toBe('hub-admin-read')
+  expect(registry.resolve('POST', `/hub/admin/appeals/${id}/resolve`, 'v1')?.route.id).toBe(
+    'hub-admin-write',
+  )
+})

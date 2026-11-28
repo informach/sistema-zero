@@ -6,6 +6,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from '../src/application/community-admin/community-admin.service'
+import { ModerationFeedbackService } from '../src/application/moderation/feedback.service'
 import { ModerationService } from '../src/application/moderation/moderation.service'
 import { ReportService } from '../src/application/moderation/report.service'
 import { PurgeUserDataService } from '../src/application/purge-user-data/purge-user-data.service'
@@ -141,6 +142,7 @@ export function buildApp(
     },
     report: {
       report: new ReportService(repo, access, threadRepo, moderationRepo, clock),
+      feedback: new ModerationFeedbackService(repo, threadRepo, moderationRepo, clock),
       internalToken,
     },
     showcase: {

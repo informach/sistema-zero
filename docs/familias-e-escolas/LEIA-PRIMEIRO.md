@@ -28,8 +28,8 @@ Para perder o mínimo se a sessão parar: num lote grande, faça commits menores
 1. Marcar o lote como "em andamento" no controle.
 2. Ler o lote em `PLANO.md` e o `CLAUDE.md` dos pacotes.
 3. Implementar com os testes junto, marcando cada tarefa no controle.
-4. Rodar os testes de cada pacote mexido, **um por vez**: `bun run --filter @sistemazero/<pacote> test`. Na máquina original, com o sandbox do agente desligado (`bun test` com vários arquivos trava sob o sandbox).
-5. Rodar o Biome: `bun run ci`. **Nunca num pipe** (`| tail`, `| grep`): o pipe esconde a falha.
+4. Rodar os testes dos arquivos mexidos e os novos (um arquivo ou poucos por vez) e o Biome nos arquivos do lote (`bunx --bun biome check --write <arquivos>`). Com o sandbox do agente desligado (`bun test` com vários arquivos trava sob o sandbox).
+5. **Na máquina original, o pesado roda no CI do GitHub** (decisão da Helena, 28/11/2026: "testes pesados e processos pesados têm que rodar pelo workflow do GitHub"): as suítes inteiras dos pacotes, o typecheck, os e2e e o `biome ci` do monorepo ficam com o CI depois do push, e o resultado entra no controle. Numa máquina com memória folgada, dá para rodar `bun run --filter @sistemazero/<pacote> test` e `bun run ci` (nunca num pipe).
 6. Revisar o diff do lote com o skill `code-review` em `high`. O revisor só lê; se precisar provar um teste por mutação, faz numa cópia, nunca na árvore de trabalho.
 7. Corrigir e rodar de novo.
 8. Conferir no navegador as telas do lote contra a especificação e o Canvas. O que não der para conferir vira ressalva no controle.
@@ -63,7 +63,7 @@ Estas regras vêm da Helena e valem para qualquer sessão desta frente.
 
 **Testes e máquina**
 - **Typecheck:** a Helena deixa o typecheck com uma sessão designada (a máquina original tem pouca memória e várias sessões ao mesmo tempo). Se você não é essa sessão, não rode; o CI confere depois do push e o resultado entra no controle. Nunca use `bun x tsc`.
-- **Uma coisa pesada por vez:** nada de servidor, e2e, suíte inteira e typecheck juntos. Desligue o servidor de um e2e antes do próximo.
+- **Pesado no GitHub:** na máquina original, suíte inteira, typecheck, e2e e o lint do monorepo rodam pelo CI do GitHub (o push na staging dispara); aqui só o leve, uma coisa por vez. Vermelho no CI se conserta e sobe de novo antes do lote seguinte.
 - As suítes passam **sem nenhum `.env`**. Teste novo não pode depender de variável local.
 - Testes de banco de verdade (`tests/db`) só rodam com a variável `*_TEST_DATABASE_URL` do pacote, num banco local descartável. Teste pulado não prova o SQL: sem banco, registre a ressalva.
 

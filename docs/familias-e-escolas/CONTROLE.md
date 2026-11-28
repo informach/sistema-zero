@@ -6,9 +6,9 @@
 ## Como retomar
 
 - **Lote atual:** 7, moderação com retorno e recurso.
-- **Situação:** Lotes 0 a 6 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d`, `72a307f46` e `a311e925f`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 6 estava rodando às 28/11/2026, conferir.
-- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 7 pela seção dele em `PLANO.md` (hub: estado e resposta da denúncia em `application/moderation/report.service.ts`, aviso para quem denunciou, recurso de quem publicou, fila no Admin).
-- **Trabalho sem commit:** nenhum desta frente.
+- **Situação:** Lote 7 revisado (testes dos arquivos mexidos, o SQL do hub num Postgres descartável, Biome nos arquivos e `code-review`), indo para commit e push; as suítes inteiras, o typecheck e os e2e ficam com o CI (máquina com pouca memória, decisão da Helena de 28/11/2026). Lotes 0 a 6 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d`, `72a307f46` e `a311e925f`, mais o conserto do quiz `88f3bd2ed`).
+- **Próximo passo exato:** fechar o Lote 7 (suítes inteiras de hub, borda, member-shell, Kids, comunidade adulta e Admin; `bun run ci`; `code-review` em `high`; commit e push) e conferir o CI.
+- **Trabalho sem commit:** o Lote 7 inteiro (lista de arquivos no fim da seção do Lote 7, abaixo).
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -26,7 +26,7 @@
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
 | 6 | Soma e habilidades da semana (B5, B6) | push | `a311e925f` | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
-| 7 | Moderação com retorno e recurso | a fazer | | | |
+| 7 | Moderação com retorno e recurso | revisado | | | Suítes inteiras, typecheck e e2e ficam com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 8 | Promessa nova nas páginas | a fazer | | | |
 | 9 | Serviço `institutions`, isolamento e bateria | a fazer | | | |
 | 10 | Vínculos, claim e cabeçalho | a fazer | | | |
@@ -187,6 +187,7 @@ Arquivos do lote: no core, `src/skills/index.ts` (novo), `package.json`, `src/le
 - [x] `bun run ci` (sem erro; só os avisos que já existiam)
 - [x] `code-review` em `high`: 4 importantes, todos corrigidos e testados (inclusive o SQL de novo no Postgres): a rota do Admin morava numa pasta `coverage`, que o `.gitignore` da raiz ignora, e nunca entraria no commit (virou `/api/members/skills/marcacao`); reabrir um projeto antigo e verificar contava de novo objetivos já cumpridos e o fato da semana somava tentativas antigas (agora o objetivo conta só na primeira vez que passa); e as leituras com teto cortavam as linhas MAIS NOVAS (agora as mais novas ficam). E 3 menores: o link da dica abre a aula do curso para pais (o id pelo número, na página do Início, só nos cursos que a família tem), e dois comentários fora do lugar
 - [x] Commit e push (`a311e925f`, montado sobre a staging remota sem tocar na árvore: outra sessão tinha subido `c6e21fab7` com os três documentos dela que estavam sem commit aqui, de conteúdo igual)
+- [x] CI: faltou importar `getMyCourse` no `app/pais/page.tsx` do Kids (a página não tem teste; o typecheck acusaria). Outra sessão consertou em `e0dbd3377`. No CI desse commit (run 46199967516), "Testes dos pacotes web e serviços" passou (as suítes inteiras com os Lotes 5 e 6); o job parou antes do typecheck numa conferência de OUTRA frente (`check:pgzero-games` do Estúdio, "Qualification block catalog differs", da liberação gradual lg06). Typecheck dos Lotes 5 a 7 pendente até essa conferência voltar a passar
 
 Arquivos do lote: no core, `src/skills/index.ts`, `tests/skills.test.ts` e `CLAUDE.md`; no members,
 `domain/learning/skill-practice.ts` e `skills-coverage.ts` (novos), `domain/ports/learning-repository.port.ts`,
@@ -204,10 +205,44 @@ member-shell, `src/lib/types.ts` e `CLAUDE.md`; no Kids, `app/pais/_components/c
 `CLAUDE.md` e os testes `tests/section-skills.test.tsx` e `tests/nav.test.ts`.
 
 ### Lote 7: moderação com retorno e recurso
-- [ ] Estado e resposta da denúncia no hub
-- [ ] Aviso para quem denunciou
-- [ ] Pedido de recurso de quem publicou
-- [ ] Fila no Admin
+O que existia (levantamento de 28/11/2026): quem denunciava não recebia retorno nenhum; esconder, recusar ou
+apagar não fechava a denúncia; o motivo não era gravado (só o recado do jogo do Mural Kids com motivo); o
+autor não via a publicação removida (404) e não havia como pedir revisão.
+
+Desenho (sem `ALTER TYPE`: vocabulário novo em texto com CHECK):
+- hub, migration: `moderated_at` e `moderation_reason` em `threads` e `comments`; tabela `appeals` (um
+  recurso por publicação, `open|accepted|denied`, nota da equipe); tabela `moderation_seen` (a última vez
+  que a pessoa viu os avisos); índice de `reports` por quem denunciou.
+- hub, regra: esconder, recusar ou apagar grava o motivo e a data e fecha as denúncias abertas daquele
+  conteúdo; o desfecho para quem denunciou sai do status da denúncia e do estado do conteúdo (em análise,
+  tiramos do ar, a equipe cuidou, não vai contra as regras); recurso só de publicação escondida ou recusada
+  (apagada é final); aceitar volta o conteúdo ao ar.
+- hub, rotas do aluno: `GET /hub/my-moderation` (denúncias com o desfecho, publicações tiradas do ar com o
+  motivo e o recurso, e quantos avisos novos), `POST /hub/my-moderation/seen`, `POST /hub/{threads,comments}/:id/appeal`;
+  rotas da equipe: `GET /hub/admin/appeals`, `POST /hub/admin/appeals/:id/resolve` (curingas da borda).
+- borda, BFF e as duas comunidades: botão "Avisos da equipe" no Clube e no Mural (bolinha com novidade).
+- Admin: aba "Recursos" na moderação e o motivo ao esconder ou recusar.
+
+- [x] Hub: migration `0025_moderation_feedback` (gerada, sem drift, reescrita com `IF NOT EXISTS`; `when` 1795903277881, acima da 0024), porta e repositório (`recordContentModeration`, `resolveOpenReportsForTarget`, `listReportsByReporter`, `listModeratedByAuthor`, `createAppeal`, `listAppeals`, `findAppealById`, `resolveAppeal`, `getModerationSeenAt`, `markModerationSeen`), `ModerationService` (esconder, recusar e apagar gravam o motivo e fecham as denúncias; `listAppeals` e `resolveAppeal`), `ModerationFeedbackService` (os avisos da pessoa e o pedido de revisão) e as rotas; erros `APPEAL_NOT_FOUND` (404), `APPEAL_EXISTS` e `APPEAL_NOT_ALLOWED` (409). Testes: `tests/integration/moderation-feedback.test.ts` e o SQL em `tests/db/moderation-repository.test.ts` (Postgres 16 descartável)
+- [x] Borda: `hub-my-moderation`, `hub-my-moderation-seen`, `hub-thread-appeal` e `hub-comment-appeal` (conta ativa, sem papel); a fila dos pedidos cai nos curingas `hub-admin-read` (staff+) e `hub-admin-write` (admin+); a criança alcança, os pais não (a política infantil já liberava `/hub/*`)
+- [x] BFF e as duas comunidades: `hubMyModeration`, `hubMyModerationSeen`, `hubThreadAppeal` e `hubCommentAppeal` (sessão de suporte só de leitura recusada), os atalhos nos dois apps e o componente `ModerationNotices` ("Avisos da equipe", com a bolinha de novidade): no herói do Clube e ao lado da ordem do Mural, no Kids, e na faixa do espaço, na comunidade adulta. O aviso de denúncia do Kids diz que o resultado aparece em Avisos da equipe
+- [x] Admin: aba "Pedidos de revisão" na moderação (voltar ao ar ou manter fora, com recado opcional) e o motivo opcional ao esconder ou recusar (`ReasonField` dentro da confirmação)
+- [x] Testes dos arquivos mexidos verdes (hub: integração de moderação e retorno, 25; o SQL em Postgres 16 descartável, 6; borda: registro de rotas e política infantil; member-shell: o repasse; Kids: o botão; Admin: a aba) e Biome nos 43 arquivos do lote. As suítes inteiras, o typecheck e os e2e ficam com o CI: a suíte inteira do Kids foi interrompida aqui por falta de memória, e a Helena decidiu em 28/11/2026 que o pesado roda no GitHub
+- [x] `code-review` em `high`: 4 importantes e 4 menores, todos corrigidos e testados (o SQL de novo no Postgres). Importantes: o motivo do comentário não chegava ao hub (a rota do Admin ignorava o corpo); decidir o pedido não era atômico (agora o pedido é reservado ANTES de o conteúdo mudar, e se o conteúdo sumiu no meio o pedido vira negado); aceitar o pedido de algo recusado antes de publicar não fazia o que a aprovação faz (agora sobe na lista e dá a recompensa do Clube); a exclusão da conta deixava os pedidos e a marca de visto. Menores: apagar sem motivo apagava o motivo dado antes (agora fica); apagar deixava o pedido aberto (agora fecha negado); o desfecho de quem denunciou mudava com o estado do conteúdo (agora a decisão fica gravada em `reports.outcome`, coluna nova na 0025, refeita); a fila de pedidos não seguia o filtro de espaço. E dois comentários fora do lugar
+- [ ] Commit e push
+
+Arquivos do lote: no hub, a migration `0025` (com o snapshot e o journal), `schema.ts`,
+`moderation.repository.ts`, a porta de moderação, `hub-errors.ts`, `error-handler.ts`, `dtos.ts`,
+`moderation.service.ts`, `feedback.service.ts` (novo), `moderation.routes.ts`, `report.routes.ts`,
+`composition-root.ts`, `CLAUDE.md`, os falsos e o `helpers.ts` dos testes, `tests/integration/moderation-feedback.test.ts`
+(novo) e `tests/db/moderation-repository.test.ts`; na borda, `gateway.config.ts`, `route-registry.test.ts` e
+`kids-access-policy.test.ts`; no member-shell, `routes/hub.ts`, `server/clients.ts`, `lib/types.ts`,
+`components/hub/moderation-notices.tsx` (novo), `CLAUDE.md` e `tests/hub-moderation-feedback-routes.test.ts` (novo);
+no Kids, os atalhos `api/hub/my-moderation`, `api/hub/my-moderation/seen`, `api/hub/{threads,comments}/[id]/appeal`,
+`kids-space-sections.tsx`, `kids-space-content.tsx`, `CLAUDE.md` e `tests/moderation-notices.test.tsx` (novo); na
+comunidade adulta, os mesmos atalhos e `comunidade/[slug]/space-view-client.tsx`; no Admin, `lib/hub-types.ts`,
+`server/hub.ts`, `api/hub/admin/appeals` (novos), `moderacao/moderation-client.tsx`, `moderacao/reason-field.tsx` (novo),
+`CLAUDE.md`, `tests/moderation-appeals.test.ts` e `tests/fixtures/moderation-appeals.fixture.tsx` (novos).
 
 ### Lote 8: promessa nova nas páginas
 - [ ] Textos do funil com "aprender a pensar criando jogos"
@@ -388,6 +423,9 @@ Abertas:
 | 28/11/2026 | 3 | O Lote 3 fica com a sequência sem compra e sem aviso de perda, a chave dos pais da sequência e o aviso de que os pais acompanham. As chaves do ranking e do Clube vão para os lotes 12 e 17, e a lista "com quem conversa" para o Lote 20 | Ranking e Clube dependem das travas do degrau e do mural da instituição; a lista mostra professores e profissionais, que só existem a partir das instituições. |
 | 28/11/2026 | 3 | A sequência continua contando dias SEGUIDOS (faltar recomeça a contagem); "não tira nada" quer dizer que XP, moedas, conquistas e o recorde ficam, e a frase diz isso | Trocar por um total de dias mudaria o sentido das conquistas de 7, 30, 60, 180 e 365 dias e dos bônus de marco. Se a Helena quiser o total, vira tarefa própria. |
 | 28/11/2026 | 3 | Com a sequência escondida, as conquistas de dias seguidos também somem (vitrine, comemoração e quiz); continuam guardadas e voltam quando a chave liga | "Semana em chamas: 7 dias seguidos" traria de volta a contagem que os pais esconderam. |
+| 28/11/2026 | 7 | Esconder, recusar ou apagar fecha as denúncias abertas daquele conteúdo | Antes a equipe precisava resolver a denúncia à mão depois de esconder, e quem denunciou nunca soube. |
+| 28/11/2026 | 7 | Quem denunciou vê só as próprias palavras e o desfecho (em análise, tiramos do ar, a equipe cuidou, não vai contra as regras), nunca o conteúdo da outra pessoa | O desfecho sai do status da denúncia e do estado de agora do conteúdo, sem coluna nova. |
+| 28/11/2026 | 7 | Um pedido de revisão por publicação, só de escondida ou recusada; apagada é final; post de vitrine recusado não volta | A recusa de um jogo do Mural já aposenta o jogo publicado (apaga os arquivos), então aceitar não teria o que mostrar. |
 | 28/11/2026 | 6 | As barras da criança contam partes concluídas e objetivos cumpridos; questões de quiz não entram | O post-it da tela B6 diz "A contagem de habilidades vem das partes de aula e dos objetivos marcados". A marcação das questões fica para o relatório da escola (Lote 31). |
 | 28/11/2026 | 6 | A marcação é lida da estrutura publicada de agora, não da definição congelada na evidência | Marcar uma aula depois também conta o que a criança já fez (os cursos de hoje ainda não têm marcação). |
 | 28/11/2026 | 6 | O fato da habilidade da semana usa o nome da criança e só o que a plataforma sabe | "Conseguiu sozinho" e "o centro do curso que está fazendo", da proposta, não saem dos registros; ficaram de fora. A dica de cada habilidade aponta uma aula do curso Transformando o vilão em aliado (planejar e dividir: aula 6; passos: 4; testar e persistir: 5; criar: 2), proposta para a Helena conferir. |

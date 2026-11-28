@@ -56,6 +56,8 @@ const CreateComment = z.object({
 const EditBody = z.object({ body: BODY, version: z.number().int().nonnegative() })
 const ReactBody = z.object({ emoji: z.string().min(1).max(16) })
 const ReportBody = z.object({ reason: z.string().min(1).max(1000) })
+/** Pedido de revisão (lote 7): o que a pessoa conta à equipe. */
+const AppealBody = z.object({ message: z.string().trim().min(1).max(1000) })
 
 const ATTACHMENT_KINDS = ['image', 'pdf', 'document', 'audio', 'video'] as const
 const PresignBody = z.object({
@@ -377,6 +379,33 @@ export function createHubRoutes(deps: {
       return ok(await hub.report('comment', id, parsed.data.reason))
     },
   }
+
+  // ── Retorno da moderação e pedido de revisão (Famílias e Escolas, lote 7) ──
+  const hubMyModeration = {
+    GET: async () => ok(await hub.myModeration()),
+  }
+
+  const hubMyModerationSeen = {
+    POST: async () => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      return ok(await hub.myModerationSeen())
+    },
+  }
+
+  const appealHandler = (target: 'thread' | 'comment') => ({
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const parsed = AppealBody.safeParse(await readJson(req))
+      if (!parsed.success) return invalid()
+      const id = await idFrom(ctx)
+      if (!id) return invalid()
+      return ok(await hub.appeal(target, id, parsed.data.message))
+    },
+  })
+  const hubThreadAppeal = appealHandler('thread')
+  const hubCommentAppeal = appealHandler('comment')
 
   // ── Anexos (UGC) ───────────────────────────────────────────────────────────
 
@@ -704,6 +733,10 @@ export function createHubRoutes(deps: {
     hubChannelSeen,
     hubThreadReport,
     hubCommentReport,
+    hubMyModeration,
+    hubMyModerationSeen,
+    hubThreadAppeal,
+    hubCommentAppeal,
     hubShowcase,
     hubUploadPresign,
     hubUploadImage,

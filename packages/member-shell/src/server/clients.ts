@@ -51,6 +51,7 @@ import type {
   HubAttachmentKind,
   HubChannelView,
   HubCommentView,
+  HubMyModerationView,
   HubMyThreadView,
   HubPage,
   HubResolvedAttachment,
@@ -2120,6 +2121,24 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       courseId: string,
     ): Promise<GatewayResponse<{ state: 'none' | 'pending' | 'delivered' }>> {
       return gw.gatewayFetchReadonly(`/hub/my-showcase-delivery/${enc(courseId)}`)
+    },
+    /** Retorno da moderação do PRÓPRIO aluno (lote 7). */
+    myModeration(): Promise<GatewayResponse<HubMyModerationView>> {
+      return gw.gatewayFetch('/hub/my-moderation')
+    },
+    myModerationSeen(): Promise<GatewayResponse<{ ok: true }>> {
+      return gw.gatewayFetch('/hub/my-moderation/seen', { method: 'POST', body: {} })
+    },
+    /** Pedido de revisão de uma publicação do próprio aluno tirada do ar. */
+    appeal(
+      target: 'thread' | 'comment',
+      id: string,
+      message: string,
+    ): Promise<GatewayResponse<{ ok: true }>> {
+      return gw.gatewayFetch(
+        `/hub/${target === 'thread' ? 'threads' : 'comments'}/${enc(id)}/appeal`,
+        { method: 'POST', body: { message } },
+      )
     },
     report(
       target: 'thread' | 'comment',

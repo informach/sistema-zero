@@ -1,5 +1,6 @@
 'use client'
 
+import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
 import {
   ArrowRight,
   Bot,
@@ -62,16 +63,20 @@ export function MuralHeader({
             : 'Explore e jogue as criações da turma no Mural dos Criadores.'
         }
       />
-      <div role="group" aria-label="Ordem dos jogos" className="mt-6 flex flex-wrap gap-2.5">
-        {MURAL_SORTS.map((option) => (
-          <KidsChip
-            key={option.value}
-            selected={sort === option.value}
-            onClick={() => onSortChange(option.value)}
-          >
-            {option.label}
-          </KidsChip>
-        ))}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5">
+        <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
+          {MURAL_SORTS.map((option) => (
+            <KidsChip
+              key={option.value}
+              selected={sort === option.value}
+              onClick={() => onSortChange(option.value)}
+            >
+              {option.label}
+            </KidsChip>
+          ))}
+        </div>
+        {/* O retorno da equipe sobre avisos e publicações (Famílias e Escolas, lote 7). */}
+        <ModerationNotices />
       </div>
     </>
   )
@@ -116,6 +121,7 @@ export function ClubeHeader({
               onOpenThread={onOpenThreadById}
             />
             <ClubeCombinados viewerId={viewerId} variant="heroi" />
+            <ModerationNotices buttonClassName="sz-btn-gradient sz-btn-inverso relative h-[2.875rem] gap-2 px-6" />
           </>
         }
       />
