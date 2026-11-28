@@ -171,7 +171,7 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
               ) : null}
               {result.gamification.badgesUnlocked.map((b) => {
                 const info = badgeInfo(b.slug)
-                if (!info || (player.streakHidden && isStreakBadge(b.slug))) return null
+                if (!info || (player?.streakHidden && isStreakBadge(b.slug))) return null
                 const Icon = info.icon
                 return (
                   <span

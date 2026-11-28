@@ -6,9 +6,9 @@
 ## Como retomar
 
 - **Lote atual:** 5, habilidades no manifesto.
-- **Situação:** a fazer. Lotes 0 a 4 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c` e `00ec0af8d`); o CI dos lotes 0 e 1 passou; conferir o dos lotes 2 a 4. Lotes 0 a 3 no ar na staging; o CI dos lotes 0 e 1 passou (`ci` verde no disparo manual em `766777e8c`), e o dos lotes 2 e 3 (`0eed891ca`) estava na fila atrás do deploy às 28/11/2026. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
+- **Situação:** em andamento (contrato das habilidades no core pronto). Lotes 0 a 4 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c` e `00ec0af8d`); o CI dos lotes 0 e 1 passou; conferir o dos lotes 2 a 4. Lotes 0 a 3 no ar na staging; o CI dos lotes 0 e 1 passou (`ci` verde no disparo manual em `766777e8c`), e o dos lotes 2 e 3 (`0eed891ca`) estava na fila atrás do deploy às 28/11/2026. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
 - **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 5 pela seção dele em `PLANO.md` (habilidades e códigos da BNCC no manifesto; reimportar Cadê, Chave e Ilha do Farol sem diferença).
-- **Trabalho sem commit:** nenhum desta frente.
+- **Trabalho sem commit:** o começo do Lote 5 (`packages/core/src/skills`, `packages/core/tests/skills.test.ts`, `packages/core/package.json`).
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -24,7 +24,7 @@
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 5 | Habilidades no manifesto | a fazer | | | |
+| 5 | Habilidades no manifesto | em andamento | | | |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
 | 8 | Promessa nova nas páginas | a fazer | | | |
@@ -154,7 +154,7 @@ Arquivos do lote: no core, `src/usage-time/index.ts` (novo), `package.json` e
 `usage-time.test.tsx` e `parent-streak.test.tsx`.
 
 ### Lote 5: habilidades no manifesto
-- [ ] Habilidades e códigos da BNCC em `packages/core/src/skills`
+- [x] Habilidades e códigos da BNCC em `packages/core/src/skills` (`SKILL_IDS`, `SKILLS` com as três faces e os códigos, `isSkillList`; teste `core/tests/skills.test.ts`)
 - [ ] Campo `skills` opcional na seção, no objetivo e na questão, com validador
 - [ ] Import (`learning-import.service.ts`) e DTOs (`learning.dtos.ts`)
 - [ ] Vista da criança sem o campo
@@ -330,6 +330,7 @@ Arquivos do lote: no core, `src/usage-time/index.ts` (novo), `package.json` e
 Abertas:
 - **Lote 1:** cerca de 90 arquivos (admin 26, members 19, member-shell 15, community 8...) ainda têm a lista de papéis escrita à mão; a borda já usa o core e o teste `role-lists.test.ts` impede lista nova na borda. Cada pacote migra quando um lote mexer nele.
 - **Typecheck:** não roda na máquina original; fica com o CI depois do push. Anotar aqui cada CI vermelho e o conserto.
+  - 28/11/2026, lotes 2 e 3 (`0eed891ca`): o build do e2e do Kids parou no tipo (`player` pode ser nulo no quiz, linha das conquistas de dias seguidos do Lote 3). Consertado com `player?.` no commit seguinte.
 - **Regras adotadas sem confirmação da Helena:** as nove de [REGRAS-DE-NEGOCIO.md](REGRAS-DE-NEGOCIO.md), seção 17.
 - **Validação pedagógica:** a ligação de cada código da BNCC com as habilidades e as aulas é proposta; a equipe pedagógica valida antes de publicar o relatório (lote 31).
 
