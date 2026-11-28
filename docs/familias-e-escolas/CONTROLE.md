@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 6, soma por criança e habilidades da semana (B5, B6).
-- **Situação:** Lote 6 revisado (testes, Biome, `bun run ci`, `code-review` e o SQL num Postgres descartável), indo para commit e push. Lotes 0 a 5 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d` e `72a307f46`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 5 estava rodando às 28/11/2026, conferir.
-- **Próximo passo exato:** fechar o Lote 6 (`bun run ci`, `code-review` em `high`, correções, commit e push) e conferir o CI.
-- **Trabalho sem commit:** o Lote 6 inteiro (lista de arquivos no fim da seção do Lote 6, abaixo).
+- **Lote atual:** 7, moderação com retorno e recurso.
+- **Situação:** Lotes 0 a 6 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d`, `72a307f46` e `a311e925f`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 6 estava rodando às 28/11/2026, conferir.
+- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 7 pela seção dele em `PLANO.md` (hub: estado e resposta da denúncia em `application/moderation/report.service.ts`, aviso para quem denunciou, recurso de quem publicou, fila no Admin).
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -25,7 +25,7 @@
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
-| 6 | Soma e habilidades da semana (B5, B6) | revisado | | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
+| 6 | Soma e habilidades da semana (B5, B6) | push | `a311e925f` | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
 | 8 | Promessa nova nas páginas | a fazer | | | |
 | 9 | Serviço `institutions`, isolamento e bateria | a fazer | | | |
@@ -186,7 +186,7 @@ Arquivos do lote: no core, `src/skills/index.ts` (novo), `package.json`, `src/le
 - [x] Testes: core 3.700, members 2.557, Admin 1.122, Kids 1.788, borda 343, member-shell 2.948 (sem falha); o SQL da soma e o da cobertura em Postgres 16 descartável (`tests/db/learning-migrations.test.ts`, 2 casos novos)
 - [x] `bun run ci` (sem erro; só os avisos que já existiam)
 - [x] `code-review` em `high`: 4 importantes, todos corrigidos e testados (inclusive o SQL de novo no Postgres): a rota do Admin morava numa pasta `coverage`, que o `.gitignore` da raiz ignora, e nunca entraria no commit (virou `/api/members/skills/marcacao`); reabrir um projeto antigo e verificar contava de novo objetivos já cumpridos e o fato da semana somava tentativas antigas (agora o objetivo conta só na primeira vez que passa); e as leituras com teto cortavam as linhas MAIS NOVAS (agora as mais novas ficam). E 3 menores: o link da dica abre a aula do curso para pais (o id pelo número, na página do Início, só nos cursos que a família tem), e dois comentários fora do lugar
-- [ ] Commit e push
+- [x] Commit e push (`a311e925f`, montado sobre a staging remota sem tocar na árvore: outra sessão tinha subido `c6e21fab7` com os três documentos dela que estavam sem commit aqui, de conteúdo igual)
 
 Arquivos do lote: no core, `src/skills/index.ts`, `tests/skills.test.ts` e `CLAUDE.md`; no members,
 `domain/learning/skill-practice.ts` e `skills-coverage.ts` (novos), `domain/ports/learning-repository.port.ts`,
