@@ -1,0 +1,89 @@
+name: LG06 diagnosticos e casos restantes
+on:
+  push:
+    branches: ['ops/lg06-diagnostics-20261128']
+    paths: ['.github/workflows/lg06-diagnostics.yml', 'scripts/qa/lg06-qualification/**', 'packages/studio/e2e-runtime/**', 'packages/studio/scripts/raylib/tests/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lg06-diagnostics-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: python -m pip install Pillow==12.0.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-browser-raylib-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/raylib-before
+      - name: Aplicar o comparador nativo original sem mudar referencias
+        run: |
+          git show 998851970b1da4ad707528a0fa8d759ca6667a0a:packages/studio/scripts/raylib/tests/compare_images.py > .cache/lg06/original-compare-images.py
+          node scripts/qa/lg06-qualification/native-policy-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-native-policy-${{ github.run_id }}
+          path: .cache/lg06/native-policy-proof/
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [pinta-2d, raylib]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LG06_APPLICATION_SOURCE: cd0165711b23efd9b07c39d52f315935662559dd
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Formatar somente os arquivos de teste alterados
+        run: |
+          bunx --no-install biome check --write packages/studio/e2e-runtime/python-raylib.spec.ts packages/studio/e2e-runtime/raylib-image-policy.spec.ts packages/studio/scripts/raylib/tests/image-comparison.ts packages/studio/scripts/raylib/tests/image-comparison-policy.json packages/studio/playwright.python-raylib.config.ts
+          mkdir -p .cache/lg06/format
+          git diff --binary --full-index -- packages/studio/e2e-runtime/python-raylib.spec.ts packages/studio/e2e-runtime/raylib-image-policy.spec.ts packages/studio/scripts/raylib/tests/image-comparison.ts packages/studio/scripts/raylib/tests/image-comparison-policy.json packages/studio/playwright.python-raylib.config.ts > .cache/lg06/format/format.patch
+          if test -s .cache/lg06/format/format.patch; then git apply --reverse --check .cache/lg06/format/format.patch; fi
+      - working-directory: packages/studio
+        run: bunx --no-install playwright install --with-deps chromium chrome
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/qualified
+      - name: Conferir distribuicao imutavel e entradas da candidata
+        run: node scripts/qa/lg06-qualification/verify-reused-artifact.mjs
+      - name: Repetir a familia e as contraprovas com o mesmo runtime
+        run: node scripts/qa/lg06-qualification/run-browser.mjs ${{ matrix.family }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-diagnostic-${{ matrix.family }}-${{ github.run_id }}
+          path: |
+            .cache/lg06/results/
+            .cache/lg06/format/
+          retention-days: 14
