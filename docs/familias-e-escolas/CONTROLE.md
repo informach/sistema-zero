@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 5, habilidades no manifesto.
-- **Situação:** Lote 5 revisado (testes, Biome, `bun run ci` e `code-review` feitos), indo para commit e push. Lotes 0 a 4 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c` e `00ec0af8d`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 4 com o conserto (`88f3bd2ed`) estava na fila às 28/11/2026, conferir.
-- **Próximo passo exato:** fechar o Lote 5 (`bun run ci`, `code-review` em `high`, correções, commit e push) e conferir o CI do conserto do quiz (`88f3bd2ed`).
-- **Trabalho sem commit:** o Lote 5 inteiro (lista de arquivos no fim da seção do Lote 5, abaixo).
+- **Lote atual:** 6, soma por criança e habilidades da semana (B5, B6).
+- **Situação:** Lotes 0 a 5 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d` e `72a307f46`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 4 com o conserto (`88f3bd2ed`) estava na fila às 28/11/2026, conferir junto com o do Lote 5.
+- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 6 pela seção dele em `PLANO.md` e pela tarefa extra registrada na seção do Lote 6 abaixo (seletor de habilidades nos objetivos e nas questões do Admin).
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -24,7 +24,7 @@
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 5 | Habilidades no manifesto | revisado | | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
+| 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
 | 8 | Promessa nova nas páginas | a fazer | | | |
@@ -165,7 +165,7 @@ Arquivos do lote: no core, `src/usage-time/index.ts` (novo), `package.json` e
 - [x] Biome sem erro nos arquivos do lote
 - [x] `bun run ci` (sem erro; só os avisos que já existiam)
 - [x] `code-review` em `high`: nenhum bug; 4 detalhes de mensagem para quem monta a aula. Corrigidos 3: a recusa da questão diz qual questão (`A questão q1: …`); o objetivo com habilidade errada recebe o recado das habilidades, não "Critérios de conclusão inválidos" (também no objetivo Python); o quiz em JSON do Admin recusa em português e nomeia o campo ("Pergunta 1 > habilidades"). O quarto fica como está: o rascunho aceita a lista vazia (o esquema do rascunho é solto de propósito) e a publicação a recusa dizendo a questão. Testes de novo verdes
-- [ ] Commit e push
+- [x] Commit e push (`72a307f46`)
 
 Arquivos do lote: no core, `src/skills/index.ts` (novo), `package.json`, `src/learning/index.ts`,
 `section-progression.ts`, `python-project-checks.ts`, `manifest-quiz.ts`,
