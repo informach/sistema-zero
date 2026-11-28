@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx --no-install playwright install --with-deps chromium
       - name: Formatar o leitor compartilhado
         run: |
           bunx --no-install biome check --write packages/studio/scripts/python/generate-visual-example-block-metadata.ts
