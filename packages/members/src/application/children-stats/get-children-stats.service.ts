@@ -7,11 +7,18 @@ import {
   type ParentJourneyView,
 } from '@sistemazero/core/journey'
 import type { LearningTopicSummary } from '@sistemazero/core/learning'
+import type { ChildSkillsView } from '@sistemazero/core/skills'
 import type { CourseAudience } from '../../domain/course/course'
 import { effectiveStreak, localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { computeStudentLevel } from '../../domain/gamification/levels'
-import { weekBoundsUtc, weeklyPeriodKey } from '../../domain/gamification/missions'
+import {
+  monthBoundsUtc,
+  monthlyPeriodKey,
+  weekBoundsUtc,
+  weeklyPeriodKey,
+} from '../../domain/gamification/missions'
 import { KidsJourneyUnavailableError } from '../../domain/kids-journey/kids-journey.errors'
+import { childSkillsView } from '../../domain/learning/skill-practice'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import {
   type GamificationRepository,
@@ -66,6 +73,11 @@ export interface ChildStatsView {
    * degrada sem a lista; NUNCA falha por causa dela).
    */
   games: ChildWeekGameView[] | null
+  /**
+   * Mapa de habilidades da semana e do mês (Famílias e Escolas, lote 6). `null` = a leitura falhou
+   * (a área dos pais e o e-mail seguem sem o bloco); listas vazias = nada marcado foi praticado.
+   */
+  skills: ChildSkillsView | null
 }
 
 /**
@@ -171,6 +183,8 @@ export class GetChildrenStatsService {
     //     jogos do Mural em 1 ida ao hub (best-effort → null degrada, nunca falha).
     const weekKey = weeklyPeriodKey(today)
     const { from: weekFrom } = weekBoundsUtc(weekKey)
+    const { from: monthFrom } = monthBoundsUtc(monthlyPeriodKey(today))
+    const skillsSince = weekFrom < monthFrom ? weekFrom : monthFrom
     const [weekXpByProfile, weekGames] = await Promise.all([
       this.gamification.sumWeeklyXp(audience, authorizedIds, weekFrom, now),
       this.hub
@@ -192,6 +206,7 @@ export class GetChildrenStatsService {
           weekSubmissions,
           journeyState,
           learningTopics,
+          skills,
         ] = await Promise.all([
           this.gamification.listBadges(profileId, audience),
           courseIds.length
@@ -218,6 +233,11 @@ export class GetChildrenStatsService {
             ? this.gamification.listJourneyCourseState(profileId, 'adult')
             : null,
           this.learning.weeklyTopics(accountId, profileId, audience, weekFrom, now),
+          // Best-effort: o Mapa nunca derruba a área dos pais nem o e-mail da semana.
+          this.learning
+            .skillFacts(accountId, profileId, audience, skillsSince, now)
+            .then((facts) => childSkillsView(facts, { weekFrom, monthFrom }))
+            .catch(() => null),
         ])
 
         let coursesInProgress = 0
@@ -327,6 +347,7 @@ export class GetChildrenStatsService {
                 .filter((g) => g.authorId === profileId)
                 .map((g) => ({ title: g.title, playId: g.playId, publishedAt: g.createdAt }))
             : null,
+          skills,
         }
       }),
     )

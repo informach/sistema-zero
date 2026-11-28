@@ -77,3 +77,71 @@ test('o quiz em JSON aceita as habilidades da questão e recusa as inválidas', 
     if (!ruim.success) expect(ruim.errors.join(' ')).toContain('Pergunta 1 > habilidades:')
   }
 })
+
+test('a tela do Mapa mostra as seis habilidades e a marcação de cada curso', async () => {
+  const { PlatformProvider } = await import('../src/components/admin/platform-provider')
+  const { SkillsMapClient } = await import('../src/app/admin/mapa-de-habilidades/skills-map-client')
+  const original = globalThis.fetch
+  const pedidos: string[] = []
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    pedidos.push(String(input))
+    return new Response(
+      JSON.stringify({
+        courses: [
+          {
+            courseId: 'c1',
+            title: 'A Chave do Farol',
+            slug: 'chave',
+            status: 'published',
+            publishedLessons: 4,
+            sections: 10,
+            markedSections: 3,
+            objectives: 5,
+            markedObjectives: 0,
+            questions: 0,
+            markedQuestions: 0,
+            bySkill: { planejar: 2, dividir: 0, passos: 1, testar: 0, persistir: 0, criar: 0 },
+          },
+        ],
+      }),
+      { status: 200, headers: { 'content-type': 'application/json' } },
+    )
+  }) as typeof fetch
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  try {
+    await act(async () =>
+      root.render(
+        <PlatformProvider initialPlatform="kids">
+          <SkillsMapClient />
+        </PlatformProvider>,
+      ),
+    )
+    for (let i = 0; i < 20 && !container.textContent?.includes('3 de 10'); i++)
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 10)))
+    const text = container.textContent ?? ''
+    for (const titulo of [
+      'Planejar',
+      'Dividir o problema',
+      'Pensar em passos',
+      'Testar e corrigir',
+      'Persistir',
+      'Criar e mostrar',
+    ])
+      expect(text).toContain(titulo)
+    expect(text).toContain('BNCC Computação: EF07CO02')
+    expect(text).toContain('3 de 10')
+    expect(text).toContain('0 de 5')
+    expect(text).toContain('Planejar 2 · Pensar em passos 1')
+    // A comunidade é a escolhida no painel (a guardada por outro teste pode ser a dos adultos).
+    expect(pedidos).toHaveLength(1)
+    expect(['kids', 'adult'].map((p) => `/api/members/skills/marcacao?audience=${p}`)).toContain(
+      pedidos[0],
+    )
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+    globalThis.fetch = original
+  }
+})

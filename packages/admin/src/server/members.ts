@@ -16,6 +16,7 @@ import type {
   MemberRatingView,
   MemberSummaryView,
   Paginated,
+  SkillsCoverageCourseView,
   TeacherThreadView,
 } from '@/lib/types'
 import { type GatewayResponse, gatewayFetch } from './gateway'
@@ -35,6 +36,13 @@ export function getAiUsageStats(
   month?: string,
 ): Promise<GatewayResponse<Omit<AiUsageStatsView, 'topAccounts'> & AiUsageStatsRaw>> {
   return gatewayFetch('/members/admin/ai-usage', { query: { month } })
+}
+
+/** Cobertura do Mapa de habilidades por curso do público (Famílias e Escolas, lote 6), staff+. */
+export function getSkillsCoverage(
+  audience: 'kids' | 'adult',
+): Promise<GatewayResponse<{ courses: SkillsCoverageCourseView[] }>> {
+  return gatewayFetch('/members/admin/skills/coverage', { query: { audience } })
 }
 
 /** Onde as crianças param no Pensa (primeira versão dos jogos dos últimos `days` dias). */

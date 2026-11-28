@@ -24,6 +24,7 @@ import type { GetMemberToolUsageService } from '../../../application/tool-usage/
 import type { RevokeCertificateService } from '../../../application/validate-certificate/validate-certificate.service'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { InvalidEntitlementCommandError } from '../../../domain/entitlement/entitlement.errors'
+import type { SkillsCoverageReader } from '../../../domain/learning/skills-coverage'
 import type { CourseStartsReader } from '../../../domain/ports/course-starts.port'
 import type { HubGateway } from '../../../domain/ports/hub-gateway.port'
 import {
@@ -105,6 +106,8 @@ export interface AdminRoutesDeps {
   hub: HubGateway
   /** "Começaram o curso do presente" da campanha no Admin. Opcional nos testes. */
   courseStarts?: CourseStartsReader
+  /** Cobertura do Mapa de habilidades (Famílias e Escolas, lote 6). */
+  skillsCoverage?: SkillsCoverageReader
 }
 
 /** Contas por pedido do "começaram o curso" (o BFF manda em lotes). */
@@ -259,6 +262,24 @@ export function adminRoutes(deps: AdminRoutesDeps) {
               pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$',
             }),
             userIds: t.Array(t.String({ format: 'uuid' }), { maxItems: COURSE_STARTS_MAX }),
+          }),
+        },
+      )
+      // Mapa de habilidades (Famílias e Escolas, lote 6, staff+ no gateway): quanto de cada curso
+      // já está marcado com as habilidades (partes, objetivos e questões das aulas publicadas).
+      .get(
+        '/skills/coverage',
+        async ({ headers, query, set }) => {
+          requireAdmin(headers, deps.requireAdminEnabled)
+          if (!deps.skillsCoverage) {
+            set.status = 424
+            return { courses: [] }
+          }
+          return { courses: await deps.skillsCoverage.coverage(query.audience ?? 'kids') }
+        },
+        {
+          query: t.Object({
+            audience: t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')])),
           }),
         },
       )

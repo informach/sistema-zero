@@ -303,3 +303,96 @@ describe('GET /members/internal/children-stats', () => {
     expect(body[0]?.submissionsCount).toBe(1)
   })
 })
+
+describe('Mapa de habilidades na área dos pais (lote 6)', () => {
+  test('a semana e o mês de cada filho saem das partes e dos objetivos marcados', async () => {
+    const ctx = buildApp({ internalToken: TOKEN, now: new Date('2026-11-25T15:00:00.000Z') })
+    const account = randomUUID()
+    const child = randomUUID()
+    const course = seedSampleCourse(ctx.courses, 'curso-mapa', 'published', 'kids')
+    grantLifetime(ctx.entitlements, { userId: account, courseRef: 'curso-mapa' })
+    await ctx.gamification.award({
+      userId: child,
+      accountId: account,
+      audience: 'kids',
+      events: [{ sourceType: 'lesson_complete', sourceId: 'mapa-1', amount: 10 }],
+      today: '2026-11-25',
+      now: new Date('2026-11-25T12:00:00.000Z'),
+      privileged: false,
+    })
+    const lessonId = course.lessonIds[0]!
+    ctx.learningRepository.lessonTitles.set(lessonId, 'Nave Contra Asteroides, aula 5')
+    ctx.learningRepository.structures.set(lessonId, {
+      revision: 'r1',
+      sections: [
+        { id: 's-plano', skills: ['planejar'] },
+        {
+          id: 's-nave',
+          completion: {
+            version: 1,
+            blockIds: [],
+            projectChecks: [{ id: 'nave', label: 'Faça a nave atirar', skills: ['testar'] }],
+          },
+        },
+      ] as never,
+    })
+    const owner = `${account}:${child}:${lessonId}`
+    ctx.learningRepository.sectionProgress.set(owner, [
+      {
+        sectionId: 's-plano',
+        revision: 'x',
+        completedAt: '2026-11-10T12:00:00.000Z',
+        projectPassed: false,
+      },
+    ])
+    ctx.learningRepository.evidence.set(
+      owner,
+      [false, true].map((passed, n) => ({
+        id: randomUUID(),
+        kind: 'section_project' as const,
+        blockId: null,
+        sectionId: 's-nave',
+        revision: 'x',
+        createdAt: `2026-11-24T10:0${n}:00.000Z`,
+        payload: { results: [{ checkId: 'nave', passed }], project: { grande: true } },
+      })),
+    )
+    const response = await ctx.app.handle(statsRequest(account, [child]))
+    expect(response.status).toBe(200)
+    const body = (await response.json()) as { children: Array<{ skills: unknown }> }
+    expect(body.children[0]?.skills).toEqual({
+      week: [{ skill: 'testar', count: 1 }],
+      month: [
+        { skill: 'planejar', count: 1 },
+        { skill: 'testar', count: 1 },
+      ],
+      highlight: {
+        skill: 'testar',
+        kind: 'objective',
+        label: 'Faça a nave atirar',
+        attempts: 2,
+        lessonTitle: 'Nave Contra Asteroides, aula 5',
+      },
+    })
+  })
+
+  test('filho sem nada marcado recebe listas vazias, sem erro', async () => {
+    const ctx = buildApp({ internalToken: TOKEN, now: new Date('2026-11-25T15:00:00.000Z') })
+    const account = randomUUID()
+    const child = randomUUID()
+    seedSampleCourse(ctx.courses, 'curso-vazio', 'published', 'kids')
+    grantLifetime(ctx.entitlements, { userId: account, courseRef: 'curso-vazio' })
+    await ctx.gamification.award({
+      userId: child,
+      accountId: account,
+      audience: 'kids',
+      events: [{ sourceType: 'lesson_complete', sourceId: 'vazio-1', amount: 10 }],
+      today: '2026-11-25',
+      now: new Date('2026-11-25T12:00:00.000Z'),
+      privileged: false,
+    })
+    const response = await ctx.app.handle(statsRequest(account, [child]))
+    const body = (await response.json()) as { children: Array<{ skills: unknown }> }
+    expect(body.children[0]?.skills).toEqual({ week: [], month: [], highlight: null })
+  })
+})

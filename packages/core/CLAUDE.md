@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
+## O Mapa de habilidades para a família (28/11/2026, Famílias e Escolas, lote 6)
+
+`@sistemazero/core/skills` ganhou, em cada habilidade, a dica "Como apoiar" (`support`, sem
+pronome) e a aula do curso para pais que trata do assunto (`parentLesson`: slug e título do curso,
+número e título da aula), a vista `ChildSkillsView` (semana, mês e `SkillHighlight`) e as frases
+(`sortSkillCounts`, `skillPhrase`, `skillPracticeText`, `skillTimesLabel`, `skillHighlightSentence`,
+que usa o NOME da criança, nunca pronome). Teste: `tests/skills.test.ts`.
+
 ## Habilidades e a marcação nas aulas (28/11/2026, Famílias e Escolas, lote 5)
 
 `@sistemazero/core/skills`: a lista ÚNICA das seis habilidades do Mapa (`SKILL_IDS`: `planejar`,

@@ -42,6 +42,7 @@ import { ObjectiveTools } from './objective-tools'
 import { ProjectRuleEditor } from './project-rule-editor'
 import { PythonSectionObjectives } from './python-section-objectives'
 import { ScriptRuleEditor } from './script-rule-editor'
+import { SectionSkillsField } from './section-skills-field'
 
 function newRule(type: string, isPro: boolean, isKit: boolean): SectionObjectiveRule {
   switch (type) {
@@ -533,6 +534,16 @@ export function SectionCompletionEditor({
                   </span>
                 </span>
               </label>
+              <SectionSkillsField
+                label="Habilidades que este objetivo pratica"
+                value={check.skills ?? []}
+                onChange={(skills) =>
+                  patchCheck(check.id, (c) => {
+                    const { skills: _skills, ...rest } = c
+                    return skills ? { ...rest, skills } : rest
+                  })
+                }
+              />
               <Select
                 aria-label={`Regra do objetivo ${index + 1}`}
                 value={check.rule.type}

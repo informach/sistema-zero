@@ -1,4 +1,6 @@
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
+import { SKILL_IDS, SKILLS } from '@sistemazero/core/skills'
+import { lessonNumbers } from '@sistemazero/member-shell/lib/course-outline'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
@@ -53,9 +55,10 @@ export default async function ParentsPage({
   const ids = profiles.map((profile) => profile.id)
   // As autorizações de cada criança: o guia e o aviso de vencimento seguem o estado REAL da
   // família desde o primeiro quadro, não só o painel que o responsável abrir.
-  const [avatars, access] = await Promise.all([
+  const [avatars, access, parentLessonIds] = await Promise.all([
     ids.length ? listAvatarsByProfileIdsReadonly(ids).catch(() => null) : null,
     listFamilyGrantsReadonly(ids),
+    loadSkillLessonIds(courses.map((course) => course.courseSlug)),
   ])
   const parentCourse =
     courses.find((course) => course.progress.percent > 0 && course.progress.percent < 100) ??
@@ -90,8 +93,31 @@ export default async function ParentsPage({
       studentDestination={studentDestination}
       voiceAvailable={isVoiceInputConfigured()}
       parentCourse={parentCourse}
+      ownedParentCourseSlugs={courses.map((course) => course.courseSlug)}
+      parentLessonIds={parentLessonIds}
       saleCourse={saleCourse}
       purpose={purpose}
     />
   )
+}
+
+/**
+ * A dica da habilidade da semana (Mapa de habilidades, lote 6) abre a aula do curso para pais: o id
+ * de cada aula pelo número (`<slug>:<número>`), só dos cursos que a família tem. Melhor esforço: sem
+ * a leitura, o link abre a página do curso.
+ */
+async function loadSkillLessonIds(owned: readonly string[]): Promise<Record<string, string>> {
+  const slugs = [...new Set(SKILL_IDS.map((id) => SKILLS[id].parentLesson.courseSlug))].filter(
+    (slug) => owned.includes(slug),
+  )
+  const ids: Record<string, string> = {}
+  await Promise.all(
+    slugs.map(async (slug) => {
+      const res = await getMyCourse(slug).catch(() => null)
+      if (res?.status !== 200 || !res.body) return
+      for (const [lessonId, number] of lessonNumbers(res.body.modules))
+        ids[`${slug}:${number}`] = lessonId
+    }),
+  )
+  return ids
 }

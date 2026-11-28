@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/members
 
+## O Mapa de habilidades: a soma e a cobertura (28/11/2026, Famílias e Escolas, lote 6)
+
+- **Soma por criança:** `LearningRepository.skillFacts` lê as partes concluídas
+  (`lesson_section_progress.completed_at`), as verificações do projeto (`lesson_evidence`
+  `section_project`, só `payload -> 'results'` sai do banco) e a estrutura PUBLICADA das aulas
+  citadas, dos cursos publicados da vitrine. `childSkillsView` (`domain/learning/skill-practice.ts`)
+  soma por habilidade: cada parte concluída e cada objetivo cumprido pela PRIMEIRA vez (`passedBefore`:
+  o que já tinha passado antes das verificações lidas não conta de novo, consulta com
+  `jsonb_array_elements` só para as partes com aprovação lida); as leituras ficam com as 2.000 linhas
+  MAIS NOVAS; quiz
+  não entra (post-it da B6). A marcação vem da estrutura de AGORA. O `GetChildrenStatsService`
+  devolve `skills` (semana, mês civil de SP e o fato da habilidade da semana); falha vira `null`.
+  O e-mail semanal (`childSummary`) diz "Praticou …", a habilidade da semana e a dica.
+- **Cobertura:** `GET /members/admin/skills/coverage?audience=` (equipe; borda
+  `members-admin-skills-coverage`; sem a leitura montada, 424) → `{courses}` com partes, objetivos e
+  questões marcados das aulas publicadas (`DrizzleSkillsCoverageRepository` +
+  `buildSkillsCoverage`, cursos `learner = child` fora do arquivo).
+- Testes: `tests/unit/skill-practice.test.ts`, `tests/unit/skills-coverage.test.ts`, o fim de
+  `tests/integration/children-stats.test.ts` e de `tests/unit/parent-report.test.ts`, e o SQL dos dois
+  em `tests/db/learning-migrations.test.ts` (`LEARNING_QA_DATABASE_URL`).
+
 ## Habilidades nas aulas (28/11/2026, Famílias e Escolas, lote 5)
 
 `skills` (ids de `@sistemazero/core/skills`) declarado nos DTOs da parte, dos dois objetivos e da

@@ -10,7 +10,7 @@ import type { ChildDashboardView, ProfileView } from '@/lib/types'
 import { ChildAccessStatus } from '../child-access-status'
 import { childEditHref, childHref, NEW_CHILD_HREF } from '../parent-routes'
 import { LevelChip, OptionsMenu, PRIMARY_ACTION, SECONDARY_ACTION, StatTile } from './parent-ui'
-import { type ChildrenStats, statsFor, weekSentence } from './use-children-stats'
+import { type ChildrenStats, statsFor, weekWithPractice } from './use-children-stats'
 
 function Numbers({ child, stats }: { child: ChildDashboardView | null; stats: ChildrenStats }) {
   if (stats.state === 'loading')
@@ -63,7 +63,7 @@ export function ChildSummaryRow({
 }) {
   const child = statsFor(stats, profile.id)
   const level = child?.career ? levelInfo(child.career.level) : null
-  const week = weekSentence(child)
+  const week = weekWithPractice(child)
   return (
     <li className="border-(--linha-carta) border-t first:border-t-0">
       <Link
@@ -107,7 +107,7 @@ export function ChildCard({
 }) {
   const child = statsFor(stats, profile.id)
   const level = child?.career ? levelInfo(child.career.level) : null
-  const week = weekSentence(child)
+  const week = weekWithPractice(child)
   return (
     <li className="kids-carta flex flex-col gap-5 p-5 sm:p-6">
       <div className="flex items-start gap-4">

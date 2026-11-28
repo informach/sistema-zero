@@ -3689,6 +3689,17 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
+    {
+      // Mapa de habilidades (Famílias e Escolas, lote 6): a cobertura da marcação por curso.
+      id: 'members-admin-skills-coverage',
+      methods: ['GET'],
+      pathPattern: '/members/admin/skills/coverage',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
     // Analytics de aprendizado (LEITURA staff+): overview por curso + funil por aula.
     // `/analytics/courses` (3 seg) e `/analytics/courses/:courseId` (4 seg) não colidem
     // com `/members/admin/members*` nem com a autoria `/members/admin/courses*`.

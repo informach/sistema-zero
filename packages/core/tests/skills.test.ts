@@ -1,5 +1,14 @@
 import { describe, expect, test } from 'bun:test'
-import { isSkillId, isSkillList, SKILL_IDS, SKILLS } from '../src/skills'
+import {
+  isSkillId,
+  isSkillList,
+  SKILL_IDS,
+  SKILLS,
+  skillHighlightSentence,
+  skillPracticeText,
+  skillTimesLabel,
+  sortSkillCounts,
+} from '../src/skills'
 
 // Famílias e Escolas, lote 5: a lista única das seis habilidades e a régua da marcação.
 
@@ -27,5 +36,57 @@ describe('habilidades', () => {
     expect(isSkillList([...SKILL_IDS])).toBe(true)
     for (const ruim of [[], ['passos', 'passos'], ['voar'], 'passos', null, [1]])
       expect(isSkillList(ruim)).toBe(false)
+  })
+})
+
+describe('a soma para a família (lote 6)', () => {
+  test('ordena da mais praticada para a menos, só as que apareceram, e escreve no meio da frase', () => {
+    const counts = sortSkillCounts({ testar: 7, passos: 9, criar: 0, dividir: 7 })
+    expect(counts).toEqual([
+      { skill: 'passos', count: 9 },
+      { skill: 'dividir', count: 7 },
+      { skill: 'testar', count: 7 },
+    ])
+    expect(skillPracticeText(counts)).toBe('pensar em passos e dividir o problema')
+    expect(skillPracticeText(counts, 3)).toBe(
+      'pensar em passos, dividir o problema e testar e corrigir',
+    )
+    expect(skillPracticeText([])).toBeNull()
+    expect(skillTimesLabel(1)).toBe('1 vez')
+    expect(skillTimesLabel(9)).toBe('9 vezes')
+  })
+
+  test('o fato da semana usa o nome da criança, nunca pronome', () => {
+    const objetivo = skillHighlightSentence('Theo', {
+      skill: 'testar',
+      kind: 'objective',
+      label: 'Faça a nave atirar',
+      attempts: 4,
+      lessonTitle: 'Aula 5',
+    })
+    expect(objetivo).toBe(
+      'Theo verificou o projeto 4 vezes até cumprir “Faça a nave atirar”, e conseguiu.',
+    )
+    expect(
+      skillHighlightSentence('Lia', {
+        skill: 'passos',
+        kind: 'objective',
+        label: 'Use um laço',
+        attempts: 1,
+        lessonTitle: 'A',
+      }),
+    ).toBe('Lia cumpriu “Use um laço” na primeira verificação do projeto.')
+    expect(
+      skillHighlightSentence('Lia', {
+        skill: 'planejar',
+        kind: 'sections',
+        count: 3,
+        lessonTitle: 'Aula 4',
+      }),
+    ).toBe('Lia concluiu 3 partes de aula que praticam esta habilidade, a última em “Aula 4”.')
+    for (const id of SKILL_IDS) {
+      expect(SKILLS[id].support).not.toMatch(/\b(ele|ela|dele|dela)\b/i)
+      expect(SKILLS[id].parentLesson.courseSlug).toBe('transformando-o-vilao-em-aliado')
+    }
   })
 })

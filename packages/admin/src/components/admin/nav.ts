@@ -122,6 +122,8 @@ export const NAV_GROUPS: NavGroup[] = [
         },
       },
       { label: 'Desafio do mês', href: '/admin/professor/desafio', icon: Trophy },
+      // Famílias e Escolas, lote 6: as seis habilidades e a marcação de cada curso.
+      { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades', icon: Compass },
       { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },
       {
         label: 'Cenários 3D',

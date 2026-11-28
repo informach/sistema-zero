@@ -237,6 +237,7 @@ import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizz
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
 import { DrizzleStudioAiUsageRepository } from './infrastructure/persistence/drizzle/studio-ai-usage.repository'
 import { DrizzleStudioBuilderRepository } from './infrastructure/persistence/drizzle/studio-builder.repository'
@@ -1619,6 +1620,7 @@ export async function createApplication(env: Env): Promise<Application> {
       listMemberCertificates,
       listMemberRatings,
       courseStarts: new DrizzleCourseStartsRepository(db),
+      skillsCoverage: new DrizzleSkillsCoverageRepository(db),
       getGamification,
       ranking,
       analytics,

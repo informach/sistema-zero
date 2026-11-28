@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Mapa de habilidades na área dos pais (28/11/2026, Famílias e Escolas, lote 6; telas B5 e B6)
+
+`app/pais/_components/child-skills.tsx`: `SkillOfTheWeekCard` no Início (o primeiro filho, na ordem
+da família, com um fato: o fato com o nome, "Como apoiar" e a aula do curso para pais, "do seu
+curso" quando a família o tem, pelos `courses` do `resolveParentArea`; o link abre a aula, com o id
+pelo número lido em `loadSkillLessonIds` na página do Início) e `SkillsMonthCard` na aba
+Progresso (barras do mês e "Este registro mostra o que <nome> fez, e não mede o quanto sabe.").
+`weekWithPractice` junta "Praticou …" à frase da semana do Início e da Família. Sem nada marcado
+praticado (ou com a leitura falha), os blocos somem. Teste: `tests/parent-skills.test.tsx`.
+
 ## Tempo de uso com limite (28/11/2026, Famílias e Escolas, lote 4; tela B12)
 
 - **`components/kids/usage-guard.tsx`** (`UsageGuard`), montado pela peça de servidor

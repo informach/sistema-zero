@@ -32,6 +32,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Oficinas',
       'Jornada',
       'Desafio do mês',
+      'Mapa de habilidades',
       'Jogo',
       'Cenários 3D',
       'Como fazer',

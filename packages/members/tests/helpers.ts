@@ -185,6 +185,7 @@ export function buildApp(
     aiLimits?: { daily: number; monthly: number }
     /** O leitor do "começaram o curso do presente" (Admin). */
     courseStarts?: import('../src/domain/ports/course-starts.port').CourseStartsReader
+    skillsCoverage?: import('../src/domain/learning/skills-coverage').SkillsCoverageReader
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
@@ -930,6 +931,7 @@ export function buildApp(
       listMemberCertificates: new ListMemberCertificatesService(certificates, courses),
       listMemberRatings: new ListMemberRatingsService(ratings, courses),
       ...(opts.courseStarts ? { courseStarts: opts.courseStarts } : {}),
+      ...(opts.skillsCoverage ? { skillsCoverage: opts.skillsCoverage } : {}),
       getGamification: new GetGamificationService(
         gamification,
         clock,

@@ -646,3 +646,18 @@ test('Famílias e Escolas, lote 4: tempo de uso (batimento, leitura do dia e a d
   expect(parent?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
   expect(registry.resolve('PUT', usage, 'v1')?.route.id).toBeUndefined()
 })
+
+test('Famílias e Escolas, lote 6: a cobertura do Mapa de habilidades é da equipe e só leitura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const route = registry.resolve('GET', '/members/admin/skills/coverage', 'v1')?.route
+  expect(route).toMatchObject({
+    id: 'members-admin-skills-coverage',
+    service: 'members',
+    authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+  })
+  expect(registry.resolve('POST', '/members/admin/skills/coverage', 'v1')?.route.id).not.toBe(
+    'members-admin-skills-coverage',
+  )
+})

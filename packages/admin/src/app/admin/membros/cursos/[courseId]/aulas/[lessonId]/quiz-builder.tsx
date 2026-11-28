@@ -16,6 +16,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { JsonImportPanel } from '@/components/admin/json-import-panel'
 import { RichTextEditor } from '@/components/editor/rich-text-editor'
+import { SectionSkillsField } from '@/components/editor/section-skills-field'
 import { ZappySpeechEditor, type ZappySpeechRow } from '@/components/editor/zappy-speech-editor'
 import type { QuizValue } from '@/lib/lesson-block-form'
 import { parseQuizImport, QUIZ_IMPORT_EXAMPLE } from '@/lib/lesson-block-import'
@@ -348,6 +349,12 @@ export function QuizBuilder({
                     }
                   />
                 </Field>
+
+                <SectionSkillsField
+                  label="Habilidades que esta questão pratica"
+                  value={q.skills ?? []}
+                  onChange={(skills) => patchQuestion(q.id, { skills })}
+                />
 
                 {/* A criança pode OUVIR a pergunta, as alternativas ("Letra A: …") e a explicação
                     na voz do Zappy. O painel só existe para acertar uma pronúncia; quem grava a

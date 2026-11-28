@@ -1361,6 +1361,11 @@ export interface ChildStatsView {
   week?: ChildWeekStatsView
   /** Jogos publicados no Mural na semana (`null` = hub indisponível, degrada). */
   games?: ChildWeekGameView[] | null
+  /**
+   * Mapa de habilidades da semana e do mês (Famílias e Escolas, lote 6). Ausente com members antigo;
+   * `null` = a leitura falhou (o bloco some).
+   */
+  skills?: import('@sistemazero/core/skills').ChildSkillsView | null
 }
 
 /** Preferência do report semanal dos pais (opt-out por CONTA). */

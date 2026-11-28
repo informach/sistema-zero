@@ -1,5 +1,10 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Mapa de habilidades nas estatísticas dos filhos (28/11/2026, Famílias e Escolas, lote 6)
+
+`ChildStatsView.skills?` (`ChildSkillsView` do `@sistemazero/core/skills`): a semana, o mês e o
+fato da habilidade da semana; ausente com members antigo, `null` quando a leitura falhou.
+
 ## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
 
 `shell.routes.usageHeartbeat` (POST `{action: beat|pause}`, recusa outro corpo com 400; não passa

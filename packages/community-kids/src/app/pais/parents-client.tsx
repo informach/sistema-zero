@@ -29,6 +29,7 @@ import type { CatalogCourseView, MyCourseView, ProfileView } from '@/lib/types'
 import { FamilyAiCredits } from './_components/ai-credits-card'
 import { AttentionList, attentionItems } from './_components/attention-list'
 import { ChildSummaryRow } from './_components/child-card'
+import { SkillOfTheWeekCard } from './_components/child-skills'
 import { ParentShell } from './_components/parent-shell'
 import {
   ParentPageTitle,
@@ -178,6 +179,8 @@ export function ParentsClient({
   studentDestination,
   voiceAvailable = false,
   parentCourse = null,
+  ownedParentCourseSlugs = [],
+  parentLessonIds = {},
   saleCourse = null,
   purpose = 'filhos',
 }: {
@@ -194,6 +197,10 @@ export function ParentsClient({
   voiceAvailable?: boolean
   /** O curso para pais em andamento (ou o primeiro liberado); `null` convida a conhecer. */
   parentCourse?: MyCourseView | null
+  /** Os cursos para pais que a família tem (a dica da habilidade diz "do seu curso"). */
+  ownedParentCourseSlugs?: readonly string[]
+  /** O id das aulas dos cursos para pais da família, por `<slug>:<número>` (a dica abre a aula). */
+  parentLessonIds?: Readonly<Record<string, string>>
   /** Sem curso para pais liberado: um curso fechado com venda, para a lateral. */
   saleCourse?: ParentSaleCourse | null
   /** Para quem é esta área (`parentPurpose`): o guia e o miolo do Início seguem a compra. */
@@ -452,41 +459,49 @@ export function ParentsClient({
             ) : null}
           </div>
         ) : (
-          <ParentSection
-            title="Seus filhos esta semana"
-            id="children-title"
-            action={
-              <Link
-                href="/pais/familia"
-                className="inline-flex min-h-11 items-center gap-1 font-bold text-primary text-sm"
-              >
-                Ver a família <ChevronRight className="size-4" aria-hidden="true" />
-              </Link>
-            }
-          >
-            {profiles.length ? (
-              <ul className="kids-carta flex flex-col px-5 py-1 sm:px-6">
-                {profiles.map((profile) => (
-                  <ChildSummaryRow
-                    key={profile.id}
-                    profile={profile}
-                    photoUrl={avatarPhotoByProfile[profile.id] ?? null}
-                    stats={stats}
-                    studentDestination={studentDestination}
-                  />
-                ))}
-              </ul>
-            ) : canCreateProfile ? (
-              <div className="kids-carta flex flex-col items-start gap-3 p-5 sm:p-6">
-                <p className="text-muted-foreground text-sm">
-                  Comece criando o perfil do seu filho ou da sua filha.
-                </p>
-                <Link href={NEW_CHILD_HREF} className={PRIMARY_ACTION}>
-                  Adicionar filho(a)
+          <div className="flex min-w-0 flex-col gap-6">
+            <ParentSection
+              title="Seus filhos esta semana"
+              id="children-title"
+              action={
+                <Link
+                  href="/pais/familia"
+                  className="inline-flex min-h-11 items-center gap-1 font-bold text-primary text-sm"
+                >
+                  Ver a família <ChevronRight className="size-4" aria-hidden="true" />
                 </Link>
-              </div>
-            ) : null}
-          </ParentSection>
+              }
+            >
+              {profiles.length ? (
+                <ul className="kids-carta flex flex-col px-5 py-1 sm:px-6">
+                  {profiles.map((profile) => (
+                    <ChildSummaryRow
+                      key={profile.id}
+                      profile={profile}
+                      photoUrl={avatarPhotoByProfile[profile.id] ?? null}
+                      stats={stats}
+                      studentDestination={studentDestination}
+                    />
+                  ))}
+                </ul>
+              ) : canCreateProfile ? (
+                <div className="kids-carta flex flex-col items-start gap-3 p-5 sm:p-6">
+                  <p className="text-muted-foreground text-sm">
+                    Comece criando o perfil do seu filho ou da sua filha.
+                  </p>
+                  <Link href={NEW_CHILD_HREF} className={PRIMARY_ACTION}>
+                    Adicionar filho(a)
+                  </Link>
+                </div>
+              ) : null}
+            </ParentSection>
+            <SkillOfTheWeekCard
+              profiles={profiles}
+              stats={stats}
+              ownedParentCourseSlugs={ownedParentCourseSlugs}
+              parentLessonIds={parentLessonIds}
+            />
+          </div>
         )}
         <aside className="flex flex-col gap-6">
           <CommercePromotionList state={promotions} only="others" showUnavailable={false} />

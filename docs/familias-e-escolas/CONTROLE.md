@@ -6,9 +6,9 @@
 ## Como retomar
 
 - **Lote atual:** 6, soma por criança e habilidades da semana (B5, B6).
-- **Situação:** Lotes 0 a 5 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d` e `72a307f46`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 4 com o conserto (`88f3bd2ed`) estava na fila às 28/11/2026, conferir junto com o do Lote 5.
-- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 6 pela seção dele em `PLANO.md` e pela tarefa extra registrada na seção do Lote 6 abaixo (seletor de habilidades nos objetivos e nas questões do Admin).
-- **Trabalho sem commit:** nenhum desta frente.
+- **Situação:** Lote 6 revisado (testes, Biome, `bun run ci`, `code-review` e o SQL num Postgres descartável), indo para commit e push. Lotes 0 a 5 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c`, `00ec0af8d` e `72a307f46`, mais o conserto do quiz `88f3bd2ed`). CI: lotes 0 e 1 verdes; o dos lotes 2 a 5 estava rodando às 28/11/2026, conferir.
+- **Próximo passo exato:** fechar o Lote 6 (`bun run ci`, `code-review` em `high`, correções, commit e push) e conferir o CI.
+- **Trabalho sem commit:** o Lote 6 inteiro (lista de arquivos no fim da seção do Lote 6, abaixo).
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -25,7 +25,7 @@
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
-| 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
+| 6 | Soma e habilidades da semana (B5, B6) | revisado | | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
 | 8 | Promessa nova nas páginas | a fazer | | | |
 | 9 | Serviço `institutions`, isolamento e bateria | a fazer | | | |
@@ -177,11 +177,31 @@ Arquivos do lote: no core, `src/skills/index.ts` (novo), `package.json`, `src/le
 `lib/lesson-block-import.ts`, `CLAUDE.md` e `tests/section-skills.test.tsx`.
 
 ### Lote 6: soma e habilidades da semana (B5, B6)
-- [ ] Marcar as habilidades no editor do Admin também nos objetivos e nas questões (no Lote 5, só a parte tem o campo; objetivo e questão são marcados pelo manifesto ou pelo quiz em JSON)
-- [ ] Soma por criança lida das evidências
-- [ ] Item novo no `GetChildrenStatsService`
-- [ ] Bloco na área dos pais e no e-mail semanal
-- [ ] Tela do Mapa de habilidades em Conteúdo, no Admin
+- [x] Marcar as habilidades no editor do Admin também nos objetivos (JavaScript e Python) e nas questões do quiz (o mesmo `SectionSkillsField`, com o rótulo de cada lugar)
+- [x] Soma por criança lida dos registros: partes de aula concluídas (`lesson_section_progress.completed_at`) e objetivos cumpridos (o resultado de cada objetivo nas verificações, `lesson_evidence` `section_project`, só `payload->'results'` sai do banco), com a marcação da estrutura publicada de agora (`DrizzleLearningRepository.skillFacts` e a conta pura `childSkillsView`); cada objetivo conta só na PRIMEIRA vez que passa (`passedBefore`: o que já tinha passado antes do que foi lido não conta de novo), e as leituras guardam as linhas mais novas quando passam do teto de 2.000
+- [x] Item novo no `GetChildrenStatsService`: `skills` (semana, mês civil de São Paulo e o fato da habilidade da semana); leitura falha vira `null` e nunca derruba a área dos pais nem o e-mail
+- [x] Área dos pais: a frase "Esta semana" de cada filho ganha "Praticou …" (Início e Família), o cartão "Habilidade da semana de <nome>" no Início (o fato, "Como apoiar" e a aula do curso para pais) e "O que <nome> praticou neste mês" em barras na aba Progresso; e-mail semanal com "Praticou …", a habilidade da semana e a dica
+- [x] Tela "Mapa de habilidades" em Conteúdo, no Admin (`/admin/mapa-de-habilidades`): as seis habilidades com as três faces, os códigos da BNCC e a dica; e a marcação de cada curso da comunidade escolhida (partes, objetivos e questões marcados das aulas publicadas e as marcas por habilidade), pela rota nova `GET /members/admin/skills/coverage` (equipe, na borda `members-admin-skills-coverage`)
+- [x] Core: a dica "Como apoiar" e a aula do curso para pais de cada habilidade (`support`, `parentLesson`), os tipos da vista (`ChildSkillsView`) e as frases (`skillPracticeText`, `skillHighlightSentence`, `skillTimesLabel`)
+- [x] Testes: core 3.700, members 2.557, Admin 1.122, Kids 1.788, borda 343, member-shell 2.948 (sem falha); o SQL da soma e o da cobertura em Postgres 16 descartável (`tests/db/learning-migrations.test.ts`, 2 casos novos)
+- [x] `bun run ci` (sem erro; só os avisos que já existiam)
+- [x] `code-review` em `high`: 4 importantes, todos corrigidos e testados (inclusive o SQL de novo no Postgres): a rota do Admin morava numa pasta `coverage`, que o `.gitignore` da raiz ignora, e nunca entraria no commit (virou `/api/members/skills/marcacao`); reabrir um projeto antigo e verificar contava de novo objetivos já cumpridos e o fato da semana somava tentativas antigas (agora o objetivo conta só na primeira vez que passa); e as leituras com teto cortavam as linhas MAIS NOVAS (agora as mais novas ficam). E 3 menores: o link da dica abre a aula do curso para pais (o id pelo número, na página do Início, só nos cursos que a família tem), e dois comentários fora do lugar
+- [ ] Commit e push
+
+Arquivos do lote: no core, `src/skills/index.ts`, `tests/skills.test.ts` e `CLAUDE.md`; no members,
+`domain/learning/skill-practice.ts` e `skills-coverage.ts` (novos), `domain/ports/learning-repository.port.ts`,
+`drizzle/learning.repository.ts`, `drizzle/skills-coverage.repository.ts` (novo),
+`application/children-stats/get-children-stats.service.ts`, `application/parent-report/send-parent-reports.service.ts`,
+`interfaces/http/routes/admin.routes.ts`, `composition-root.ts`, `CLAUDE.md` e os testes
+`tests/fakes/learning-in-memory.ts`, `tests/helpers.ts`, `tests/unit/skill-practice.test.ts`,
+`tests/unit/skills-coverage.test.ts`, `tests/unit/parent-report.test.ts`, `tests/integration/children-stats.test.ts` e
+`tests/db/learning-migrations.test.ts`; na borda, `gateway.config.ts` e `tests/unit/route-registry.test.ts`; no
+member-shell, `src/lib/types.ts` e `CLAUDE.md`; no Kids, `app/pais/_components/child-skills.tsx` (novo),
+`use-children-stats.ts`, `child-card.tsx`, `child-progress.tsx`, `parents-client.tsx`, `page.tsx`, `CLAUDE.md` e
+`tests/parent-skills.test.tsx`; no Admin, `section-skills-field.tsx`, `section-completion-editor.tsx`,
+`python-section-objectives.tsx`, `quiz-builder.tsx`, `lib/types.ts`, `server/members.ts`,
+`app/api/members/skills/marcacao/route.ts` e `app/admin/mapa-de-habilidades/` (novos), `components/admin/nav.ts`,
+`CLAUDE.md` e os testes `tests/section-skills.test.tsx` e `tests/nav.test.ts`.
 
 ### Lote 7: moderação com retorno e recurso
 - [ ] Estado e resposta da denúncia no hub
@@ -368,6 +388,9 @@ Abertas:
 | 28/11/2026 | 3 | O Lote 3 fica com a sequência sem compra e sem aviso de perda, a chave dos pais da sequência e o aviso de que os pais acompanham. As chaves do ranking e do Clube vão para os lotes 12 e 17, e a lista "com quem conversa" para o Lote 20 | Ranking e Clube dependem das travas do degrau e do mural da instituição; a lista mostra professores e profissionais, que só existem a partir das instituições. |
 | 28/11/2026 | 3 | A sequência continua contando dias SEGUIDOS (faltar recomeça a contagem); "não tira nada" quer dizer que XP, moedas, conquistas e o recorde ficam, e a frase diz isso | Trocar por um total de dias mudaria o sentido das conquistas de 7, 30, 60, 180 e 365 dias e dos bônus de marco. Se a Helena quiser o total, vira tarefa própria. |
 | 28/11/2026 | 3 | Com a sequência escondida, as conquistas de dias seguidos também somem (vitrine, comemoração e quiz); continuam guardadas e voltam quando a chave liga | "Semana em chamas: 7 dias seguidos" traria de volta a contagem que os pais esconderam. |
+| 28/11/2026 | 6 | As barras da criança contam partes concluídas e objetivos cumpridos; questões de quiz não entram | O post-it da tela B6 diz "A contagem de habilidades vem das partes de aula e dos objetivos marcados". A marcação das questões fica para o relatório da escola (Lote 31). |
+| 28/11/2026 | 6 | A marcação é lida da estrutura publicada de agora, não da definição congelada na evidência | Marcar uma aula depois também conta o que a criança já fez (os cursos de hoje ainda não têm marcação). |
+| 28/11/2026 | 6 | O fato da habilidade da semana usa o nome da criança e só o que a plataforma sabe | "Conseguiu sozinho" e "o centro do curso que está fazendo", da proposta, não saem dos registros; ficaram de fora. A dica de cada habilidade aponta uma aula do curso Transformando o vilão em aliado (planejar e dividir: aula 6; passos: 4; testar e persistir: 5; criar: 2), proposta para a Helena conferir. |
 | 28/11/2026 | 5 | Os ids das habilidades são curtos e em português (`planejar`, `dividir`, `passos`, `testar`, `persistir`, `criar`) e nunca mudam | Viajam nos manifestos e nas aulas publicadas. |
 | 28/11/2026 | 5 | Marcar habilidade não muda revisão nenhuma (quiz, bloco, parte) | Senão marcar uma questão publicada apagaria as tentativas e marcar um objetivo zeraria o resultado guardado de quem já passou. |
 | 28/11/2026 | 4 | O tempo de uso é um relógio por perfil (o último batimento de qualquer aba) e não uma tabela de eventos | Duas abas abertas não contam em dobro e não há linhas de evento para limpar; o molde do Arquipélago faz o mesmo com uma concessão por perfil. |

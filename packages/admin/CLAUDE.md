@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Mapa de habilidades (28/11/2026, Famílias e Escolas, lote 6)
+
+`SectionSkillsField` ganhou `label` e marca também cada objetivo (JavaScript em
+`section-completion-editor.tsx`, Python em `python-section-objectives.tsx`) e cada questão do quiz
+(`quiz-builder.tsx`). Tela nova em Conteúdo, "Mapa de habilidades" (`/admin/mapa-de-habilidades`):
+as seis habilidades (faces, BNCC, dica) e a marcação de cada curso da comunidade escolhida, por
+`/api/members/skills/marcacao` (`getSkillsCoverage`). ⚠️ A pasta não pode se chamar `coverage`: o
+`.gitignore` da raiz ignora toda pasta com esse nome. Testes: `tests/section-skills.test.tsx` e
+`tests/nav.test.ts`.
+
 ## Habilidades que a parte pratica (28/11/2026, Famílias e Escolas, lote 5)
 
 No editor da parte, `components/editor/section-skills-field.tsx` (seis botões com `aria-pressed`,

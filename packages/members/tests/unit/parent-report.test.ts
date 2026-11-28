@@ -238,3 +238,44 @@ describe('SendParentReportsService.runCycle', () => {
     expect(retry.sent).toBe(1)
   })
 })
+
+describe('Mapa de habilidades no resumo da semana (lote 6)', () => {
+  it('diz o que a criança praticou, a habilidade da semana e como apoiar', async () => {
+    const ctx = buildSender(FRIDAY_17H_SP)
+    await seedWeekActivity(ctx)
+    const lessonId = randomUUID()
+    ctx.learning.lessonTitles.set(lessonId, 'Nave Contra Asteroides, aula 5')
+    ctx.learning.structures.set(lessonId, {
+      revision: 'r1',
+      sections: [
+        {
+          id: 's-nave',
+          completion: {
+            version: 1,
+            blockIds: [],
+            projectChecks: [{ id: 'nave', label: 'Faça a nave atirar', skills: ['testar'] }],
+          },
+        },
+      ] as never,
+    })
+    ctx.learning.evidence.set(
+      `${ACCOUNT}:${CHILD}:${lessonId}`,
+      [false, false, true].map((passed, n) => ({
+        id: randomUUID(),
+        kind: 'section_project' as const,
+        blockId: null,
+        sectionId: 's-nave',
+        revision: 'x',
+        createdAt: `2026-07-02T10:0${n}:00.000Z`,
+        payload: { results: [{ checkId: 'nave', passed }] },
+      })),
+    )
+    expect((await ctx.sender.runCycle()).sent).toBe(1)
+    const resumo = String(ctx.sentEmails[0]?.variables.resumo)
+    expect(resumo).toContain('• Praticou testar e corrigir.')
+    expect(resumo).toContain(
+      'Habilidade da semana: Testar e corrigir. Lia verificou o projeto 3 vezes até cumprir “Faça a nave atirar”, e conseguiu.',
+    )
+    expect(resumo).toContain('Como apoiar: Pergunte o que mudou entre uma tentativa e a outra.')
+  })
+})

@@ -1,5 +1,6 @@
 'use client'
 
+import { skillPracticeText } from '@sistemazero/core/skills'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useState } from 'react'
 import type { ChildDashboardView } from '@/lib/types'
@@ -61,4 +62,22 @@ export function weekSentence(child: ChildDashboardView | null): string | null {
   if (!parts.length) return null
   if (parts.length === 1) return `${parts[0]}.`
   return `${parts.slice(0, -1).join(', ')} e ${parts.at(-1)}.`
+}
+
+/**
+ * As habilidades mais praticadas na semana (Mapa de habilidades, lote 6), no meio da frase:
+ * "praticou testar e corrigir e pensar em passos." Sem nada marcado praticado, `null`.
+ */
+export function weekPracticeSentence(child: ChildDashboardView | null): string | null {
+  const text = child?.skills ? skillPracticeText(child.skills.week) : null
+  return text ? `praticou ${text}.` : null
+}
+
+/** A frase da semana inteira: o que a criança fez e o que praticou. */
+export function weekWithPractice(child: ChildDashboardView | null): string | null {
+  const week = weekSentence(child)
+  const practice = weekPracticeSentence(child)
+  if (!practice) return week
+  if (!week) return practice
+  return `${week} ${practice.charAt(0).toUpperCase()}${practice.slice(1)}`
 }

@@ -1611,3 +1611,19 @@ export interface HelpImportFile {
     draft: import('@sistemazero/core/help').HelpTutorialDocument
   }>
 }
+
+/** Cobertura do Mapa de habilidades num curso (Famílias e Escolas, lote 6; espelha o members). */
+export interface SkillsCoverageCourseView {
+  courseId: string
+  title: string
+  slug: string
+  status: 'draft' | 'published' | 'archived'
+  publishedLessons: number
+  sections: number
+  markedSections: number
+  objectives: number
+  markedObjectives: number
+  questions: number
+  markedQuestions: number
+  bySkill: Record<import('@sistemazero/core/skills').SkillId, number>
+}

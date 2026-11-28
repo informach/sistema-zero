@@ -5,16 +5,18 @@ import { useId } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
- * As habilidades que uma parte da aula pratica (Mapa de habilidades, Famílias e Escolas, lote 5).
- * Vão para o Mapa que as famílias e as escolas leem; a criança nunca vê. Sem nenhuma marcada, o campo
- * sai da parte (`undefined`), e o JSON da aula fica como antes.
+ * As habilidades que uma parte, um objetivo ou uma questão praticam (Mapa de habilidades, Famílias
+ * e Escolas, lotes 5 e 6). Vão para o Mapa que as famílias e as escolas leem; a criança nunca vê.
+ * Sem nenhuma marcada, o campo sai (`undefined`), e o JSON da aula fica como antes.
  */
 export function SectionSkillsField({
   value,
   onChange,
+  label = 'Habilidades que esta parte pratica',
 }: {
   value: readonly SkillId[]
   onChange: (next: SkillId[] | undefined) => void
+  label?: string
 }) {
   const id = useId()
   const toggle = (skill: SkillId) => {
@@ -25,7 +27,7 @@ export function SectionSkillsField({
   }
   return (
     <fieldset aria-describedby={`${id}-hint`} className="space-y-2 rounded-xl border p-3 text-sm">
-      <legend className="px-1 font-medium">Habilidades que esta parte pratica</legend>
+      <legend className="px-1 font-medium">{label}</legend>
       <p id={`${id}-hint`} className="text-xs text-muted-foreground">
         Entram no Mapa de habilidades que as famílias e as escolas leem. As crianças não veem.
       </p>

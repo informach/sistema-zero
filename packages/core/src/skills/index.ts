@@ -25,6 +25,24 @@ export interface SkillInfo {
   readonly records: string
   /** Os códigos da BNCC Computação ligados (vazio = competências gerais, sem código de Computação). */
   readonly bncc: readonly string[]
+  /** A dica para a família ("Como apoiar"), sem pronome: serve para qualquer criança. */
+  readonly support: string
+  /** A aula do curso para pais que trata do assunto com calma (a dica leva até ela). */
+  readonly parentLesson: ParentSkillLesson
+}
+
+/** Uma aula de um curso para pais (Kids, `learner: 'parents'`), pelo slug do curso. */
+export interface ParentSkillLesson {
+  readonly courseSlug: string
+  readonly courseTitle: string
+  /** O número da aula no curso (1 = a primeira). */
+  readonly number: number
+  readonly title: string
+}
+
+const VILAO = {
+  courseSlug: 'transformando-o-vilao-em-aliado',
+  courseTitle: 'Transformando o vilão em aliado',
 }
 
 export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
@@ -35,6 +53,8 @@ export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
     inLife: 'Organiza um trabalho da escola antes de sair fazendo.',
     records: 'As partes de planejamento das aulas e o plano feito no Pensa.',
     bncc: [],
+    support: 'Antes de começar, pergunte o que o jogo vai ter e o que vem primeiro.',
+    parentLesson: { ...VILAO, number: 6, title: 'Como nasce um jogo' },
   },
   dividir: {
     id: 'dividir',
@@ -44,6 +64,8 @@ export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
     inLife: 'Quebra uma tarefa grande em pedaços que dá para fazer.',
     records: 'As partes da aula concluídas e os objetivos cumpridos um a um.',
     bncc: ['EF15CO04'],
+    support: 'Peça para mostrar uma parte do jogo de cada vez e contar o que ainda falta montar.',
+    parentLesson: { ...VILAO, number: 6, title: 'Como nasce um jogo' },
   },
   passos: {
     id: 'passos',
@@ -52,6 +74,8 @@ export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
     inLife: 'Explica um caminho, segue e cria instruções claras.',
     records: 'Os objetivos de lógica conferidos no projeto e os quizzes.',
     bncc: ['EF15CO02', 'EF69CO02', 'EF69CO03', 'EF69CO04', 'EF06CO06', 'EF09CO03'],
+    support: 'Peça para explicar, em ordem, o que o jogo faz quando uma tecla é apertada.',
+    parentLesson: { ...VILAO, number: 4, title: 'Programar não é um bicho de sete cabeças' },
   },
   testar: {
     id: 'testar',
@@ -61,6 +85,8 @@ export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
     records:
       'As tentativas até cumprir os objetivos e as verificações que passaram depois de falhar.',
     bncc: ['EF07CO02'],
+    support: 'Pergunte o que mudou entre uma tentativa e a outra.',
+    parentLesson: { ...VILAO, number: 5, title: 'Será que meu filho consegue?' },
   },
   persistir: {
     id: 'persistir',
@@ -69,6 +95,8 @@ export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
     inLife: 'Não larga na primeira dificuldade.',
     records: 'As retomadas depois de uma tentativa que falhou e os projetos levados até o fim.',
     bncc: [],
+    support: 'Quando der errado, pergunte o que já funciona e qual é o próximo pedaço.',
+    parentLesson: { ...VILAO, number: 5, title: 'Será que meu filho consegue?' },
   },
   criar: {
     id: 'criar',
@@ -77,6 +105,8 @@ export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
     inLife: 'Apresenta um trabalho e defende uma ideia.',
     records: 'Os projetos próprios, as publicações no mural e o recado que acompanha a entrega.',
     bncc: ['EF07CO11', 'EF09CO09'],
+    support: 'Peça para jogar junto e ouvir a ideia que está por trás do jogo.',
+    parentLesson: { ...VILAO, number: 2, title: 'Assistir, jogar ou criar' },
   },
 })
 
@@ -101,3 +131,70 @@ export function isSkillList(value: unknown): value is SkillId[] {
 /** A mensagem única de recusa, para o validador do manifesto e o do rascunho. */
 export const SKILL_LIST_ISSUE =
   'As habilidades precisam ser de 1 a 6, sem repetir, entre: planejar, dividir, passos, testar, persistir, criar.'
+
+/** A contagem de uma habilidade num período (quantas vezes a criança a praticou). */
+export interface SkillCount {
+  skill: SkillId
+  count: number
+}
+
+/**
+ * O fato que conta a habilidade da semana para a família. `objective`: um objetivo ligado à
+ * habilidade cumprido na semana, com quantas verificações do projeto foram até ele; `sections`:
+ * as partes de aula ligadas a ela concluídas na semana (a aula da mais recente).
+ */
+export type SkillHighlight =
+  | { skill: SkillId; kind: 'objective'; label: string; attempts: number; lessonTitle: string }
+  | { skill: SkillId; kind: 'sections'; count: number; lessonTitle: string }
+
+/**
+ * O Mapa de uma criança para a área dos pais (Famílias e Escolas, lote 6; telas B5 e B6): a semana
+ * (segunda até agora, em São Paulo) e o mês civil, cada um da habilidade mais praticada para a
+ * menos, só com as que apareceram. Conta as partes de aula concluídas e os objetivos cumpridos que
+ * a aula marca com a habilidade. Mostra o que a criança fez, e não mede o quanto ela sabe.
+ */
+export interface ChildSkillsView {
+  week: SkillCount[]
+  month: SkillCount[]
+  highlight: SkillHighlight | null
+}
+
+/** Da mais praticada para a menos, só as que apareceram; empate segue a ordem da lista. */
+export function sortSkillCounts(counts: Partial<Record<SkillId, number>>): SkillCount[] {
+  return SKILL_IDS.map((skill) => ({ skill, count: counts[skill] ?? 0 }))
+    .filter((item) => item.count > 0)
+    .sort((a, b) => b.count - a.count || SKILL_IDS.indexOf(a.skill) - SKILL_IDS.indexOf(b.skill))
+}
+
+/** O nome no meio da frase ("pensar em passos", "testar e corrigir"). */
+export function skillPhrase(skill: SkillId): string {
+  const title = SKILLS[skill].title
+  return title.charAt(0).toLocaleLowerCase('pt-BR') + title.slice(1)
+}
+
+function joinPt(items: string[]): string {
+  if (items.length <= 1) return items.join('')
+  return `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`
+}
+
+/** As habilidades mais praticadas, no meio da frase ("testar e corrigir e pensar em passos"). */
+export function skillPracticeText(counts: readonly SkillCount[], max = 2): string | null {
+  const top = counts.slice(0, max).map((item) => skillPhrase(item.skill))
+  return top.length ? joinPt(top) : null
+}
+
+/** "1 vez", "9 vezes". */
+export function skillTimesLabel(count: number): string {
+  return `${count} ${count === 1 ? 'vez' : 'vezes'}`
+}
+
+/** O fato da habilidade da semana, com o nome da criança (nunca pronome). */
+export function skillHighlightSentence(name: string, highlight: SkillHighlight): string {
+  if (highlight.kind === 'objective')
+    return highlight.attempts > 1
+      ? `${name} verificou o projeto ${highlight.attempts} vezes até cumprir “${highlight.label}”, e conseguiu.`
+      : `${name} cumpriu “${highlight.label}” na primeira verificação do projeto.`
+  return highlight.count > 1
+    ? `${name} concluiu ${highlight.count} partes de aula que praticam esta habilidade, a última em “${highlight.lessonTitle}”.`
+    : `${name} concluiu uma parte de aula que pratica esta habilidade, em “${highlight.lessonTitle}”.`
+}
