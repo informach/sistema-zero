@@ -26,6 +26,7 @@ export const {
   submitQuizAttempt,
   getGamification,
   getGamificationReadonly,
+  getUsageTodayReadonly,
   getStudioUnlocksReadonly,
   studioFreeOptionsReadonly,
   getChallengeReadonly,

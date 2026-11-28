@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { isContentFingerprint } from '@sistemazero/core/creations'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
+import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
@@ -1390,6 +1391,38 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /** Tempo de uso de UM filho (aba Limites, lote 4): só o perfil da própria conta. */
+  const parentChildUsage = {
+    GET: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const { id } = await ctx.params
+      const denied = await requireOwnChild(id)
+      if (denied) return denied
+      const { status, body } = await members.getChildUsage(id)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+  }
+
+  /**
+   * Batimento do tempo de uso da área da criança (lote 4). Não passa pela régua de escrita: não
+   * mexe em dado da criança, e o members nem conta a sessão de suporte. Corpo `{ action }`.
+   */
+  const usageHeartbeat = {
+    POST: async (req: Request) => {
+      const input = (await req.json().catch(() => null)) as {
+        action?: unknown
+        tabId?: unknown
+      } | null
+      if ((input?.action !== 'beat' && input?.action !== 'pause') || !isUsageTabId(input.tabId)) {
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          { status: 400 },
+        )
+      }
+      const { status, body } = await members.usageHeartbeat(input.action, input.tabId)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+  }
+
   /** O perfil é da própria conta? Senão 404, sem dizer se ele existe em outra família. */
   async function requireOwnChild(id: string): Promise<Response | null> {
     const list = await profiles.list()
@@ -2038,6 +2071,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     familyAvatars,
     parentReportPrefs,
     parentChildControls,
+    parentChildUsage,
+    usageHeartbeat,
     ambassadorMe,
     lessonPosition,
     quizAttempts,

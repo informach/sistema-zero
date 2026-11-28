@@ -460,6 +460,11 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
+  // Tempo de uso de hoje (o layout do Kids pergunta se o limite dos pais chegou). Request-scoped.
+  const usageTodayReadonlyCached = cache(
+    (): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> =>
+      gw.gatewayFetchReadonly('/members/usage/today'),
+  )
   const missionsReadonlyCached = cache(
     (): Promise<GatewayResponse<MissionsMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/missions/me', { query: { audience } }),
@@ -1288,6 +1293,31 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
     enrollAmbassador(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador', { method: 'POST', body: {} })
+    },
+    /** Tempo de uso de um filho para os pais (aba Limites): hoje e os últimos 7 dias. */
+    getChildUsage(
+      profileId: string,
+    ): Promise<GatewayResponse<{ usage: import('@sistemazero/core/usage-time').ChildUsageView }>> {
+      return gw.gatewayFetch(`/members/parents/children/${encodeURIComponent(profileId)}/usage`)
+    },
+    /**
+     * Batimento do tempo de uso da área da criança (lote 4 de Famílias e Escolas). Devolve se o
+     * limite dos pais chegou.
+     */
+    usageHeartbeat(
+      action: import('@sistemazero/core/usage-time').UsageBeatAction,
+      tabId: string,
+    ): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> {
+      return gw.gatewayFetch('/members/usage/heartbeat', {
+        method: 'POST',
+        body: { action, tabId },
+      })
+    },
+    /** O tempo de hoje e o limite, sem contar (Server Component: o layout da área da criança). */
+    getUsageTodayReadonly(): Promise<
+      GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>
+    > {
+      return usageTodayReadonlyCached()
     },
     /** Chaves dos pais de UM filho (aba Limites) — atrás do portão dos pais. */
     getChildControls(

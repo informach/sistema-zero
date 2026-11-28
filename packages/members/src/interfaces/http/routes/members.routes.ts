@@ -70,6 +70,7 @@ import type { GetStudioUnlocksService } from '../../../application/studio-unlock
 import type { SubmitQuizAttemptService } from '../../../application/submit-quiz-attempt/submit-quiz-attempt.service'
 import type { SubmitStudioProjectService } from '../../../application/submit-studio-project/submit-studio-project.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
+import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -130,6 +131,7 @@ import {
   TeacherThreadReplyBody,
   TeacherThreadsQuery,
   UnitChestParams,
+  UsageHeartbeatBody,
   VacationBody,
   VideoPositionBody,
   ZappyFeedbackBody,
@@ -142,6 +144,8 @@ import {
 export interface MembersRoutesDeps {
   /** Chaves dos pais por criança; sem elas (testes antigos), nada é desligado. */
   parentControls?: ParentControlsService
+  /** Tempo de uso da área da criança (lote 4); sem ele, as rotas recusam. */
+  usageTime?: UsageTimeService
   moradaHouse?: MoradaHouseService
   buyMoradaPiece?: BuyMoradaPieceService
   adultJourney?: AdultJourneyService
@@ -266,6 +270,20 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       throw new AccessDeniedError('As chaves dos pais ainda não estão disponíveis.')
     return deps.parentControls
   }
+  const requireUsageTime = () => {
+    if (!deps.usageTime) throw new AccessDeniedError('O tempo de uso ainda não está disponível.')
+    return deps.usageTime
+  }
+  // Só a criança na própria sessão conta tempo: a equipe (passe livre, inclusive no perfil da
+  // própria conta) e o suporte (`x-auth-impersonator-id`) olham sem contar nem ser fechados.
+  const usageActor = (headers: Record<string, string | undefined>) => ({
+    userId: resolveUserId(headers),
+    accountId: resolveAccountId(headers),
+    counted:
+      headers['x-auth-kids-context'] === 'student' &&
+      !headers['x-auth-impersonator-id'] &&
+      !isPrivilegedActor(headers),
+  })
   // Só a conta do responsável: o gateway manda `x-auth-account-id` apenas em sessão de perfil.
   const assertParentSession = (headers: Record<string, string | undefined>) => {
     if (headers['x-auth-account-id'] || headers['x-auth-kids-context'] === 'student')
@@ -1056,6 +1074,26 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { params: ParentChildParams, body: ParentControlsBody },
       )
+      // Tempo de uso da criança para os pais (aba Limites): hoje e os últimos 7 dias. Mesma régua
+      // de posse das chaves; sessão de perfil recusada; o suporte só lê.
+      .get(
+        '/parents/children/:profileId/usage',
+        async ({ headers, params }) => {
+          const usageTime = requireUsageTime()
+          assertParentSession(headers)
+          return { usage: await usageTime.childUsage(resolveUserId(headers), params.profileId) }
+        },
+        { params: ParentChildParams },
+      )
+      // Tempo de uso da área da criança (lote 4): o batimento soma e diz se o limite chegou; a
+      // leitura (layout) só lê. Quem não conta (equipe, suporte) recebe o estado neutro.
+      .post(
+        '/usage/heartbeat',
+        async ({ headers, body }) =>
+          requireUsageTime().heartbeat(usageActor(headers), body.action, body.tabId),
+        { body: UsageHeartbeatBody },
+      )
+      .get('/usage/today', async ({ headers }) => requireUsageTime().today(usageActor(headers)))
       // Preferência do REPORT SEMANAL dos pais (opt-out). Keyada na CONTA — em
       // sessão de perfil o userId é o perfil e não acha pref nenhuma (a criança
       // não desliga o report dos pais); o BFF gateia atrás do portão de senha.

@@ -1,21 +1,25 @@
 'use client'
 
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
+import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Flame, HeartHandshake, MessageCircle } from 'lucide-react'
+import { BellRing, Clock, Flame, HeartHandshake, MessageCircle } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 /**
  * A aba Limites da página do filho (tela B12 da proposta Famílias e Escolas). As chaves valem só
  * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram. Lote 2: a conversa com o
- * Zappy. Lote 3: os dias seguidos e o recado de que a criança sabe que os pais acompanham.
+ * Zappy. Lote 3: os dias seguidos e o recado de que a criança sabe que os pais acompanham. Lote 4:
+ * o tempo de uso (os últimos 7 dias), o limite por dia e o aviso antes de o tempo acabar.
  */
 export function ChildLimits({ profileId, name }: { profileId: string; name: string }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
   /** `missing` = o perfil não foi achado (tentar de novo não resolve); `transient` = falha passageira. */
   const [failed, setFailed] = useState<'missing' | 'transient' | null>(null)
   const [saving, setSaving] = useState<keyof ParentControls | null>(null)
+  /** O tempo de uso: `null` = lendo; `false` = não deu para ler (as chaves continuam). */
+  const [usage, setUsage] = useState<ChildUsageView | null | false>(null)
 
   useEffect(() => {
     let alive = true
@@ -28,6 +32,16 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
       })
       .catch(() => {
         if (alive) setFailed('transient')
+      })
+    // O tempo de uso é uma leitura à parte: se falhar, só a frase do tempo some.
+    fetch(`/api/parents/children/${encodeURIComponent(profileId)}/usage`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`tempo ${res.status}`)
+        const body = (await res.json()) as { usage?: ChildUsageView }
+        if (alive) setUsage(body.usage ?? false)
+      })
+      .catch(() => {
+        if (alive) setUsage(false)
       })
     return () => {
       alive = false
@@ -76,8 +90,51 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
         Abrindo os limites…
       </p>
     )
+  const limitOptions = LIMIT_OPTIONS.includes(controls.dailyLimitMinutes ?? 0)
+    ? LIMIT_OPTIONS
+    : [...LIMIT_OPTIONS, controls.dailyLimitMinutes ?? 0].filter(Boolean).sort((a, b) => a - b)
   return (
     <div className="flex flex-col gap-4">
+      <section aria-labelledby="limites-tempo" className="flex flex-col gap-3">
+        <h2 id="limites-tempo" className="sz-display font-extrabold text-lg">
+          Tempo de uso
+        </h2>
+        <UsageSummary usage={usage} name={name} />
+        <label className="kids-carta flex flex-wrap items-center justify-between gap-3 p-5 text-sm">
+          <span className="flex items-center gap-2 font-extrabold">
+            <Clock className="size-4" aria-hidden="true" /> Limite por dia
+          </span>
+          <select
+            value={controls.dailyLimitMinutes ?? ''}
+            disabled={saving !== null}
+            onChange={(event) =>
+              void save(
+                {
+                  dailyLimitMinutes: event.target.value === '' ? null : Number(event.target.value),
+                },
+                'dailyLimitMinutes',
+              )
+            }
+            className="h-11 rounded-xl border-2 border-input bg-card px-3 font-semibold disabled:opacity-60"
+          >
+            <option value="">Sem limite</option>
+            {limitOptions.map((minutes) => (
+              <option key={minutes} value={minutes}>
+                {formatUsageDuration(minutes * 60)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <LimitSwitch
+          icon={<BellRing className="size-4" aria-hidden="true" />}
+          label={`Avisar ${name} 5 minutos antes de o tempo acabar`}
+          hint="Quando o tempo acaba, o trabalho é salvo e a tela fecha até o dia seguinte."
+          on={controls.limitWarning}
+          busy={saving !== null}
+          onChange={(on) => void save({ limitWarning: on }, 'limitWarning')}
+        />
+      </section>
+
       <section aria-labelledby="limites-zappy" className="flex flex-col gap-3">
         <h2 id="limites-zappy" className="sz-display font-extrabold text-lg">
           Conversa com o Zappy
@@ -111,11 +168,45 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
         <p className="min-w-0">
           <span className="block font-extrabold">{name} sabe que você acompanha</span>
           <span className="mt-1 block text-muted-foreground">
-            {`No Início da área da criança aparece um aviso de que você vê o que ${name} faz aqui.`}
+            {`No Início da área da criança aparece um aviso de que você vê o que ${name} faz aqui e quanto tempo usa.`}
           </span>
         </p>
       </div>
     </div>
+  )
+}
+
+/** As escolhas do limite por dia (todas na régua do core: de 15 em 15 minutos, até 12 horas). */
+const LIMIT_OPTIONS = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 480, 600, 720]
+
+/** "Nos últimos 7 dias, Gabriel usou 4 h 10 min, em 5 dias." */
+function UsageSummary({ usage, name }: { usage: ChildUsageView | null | false; name: string }) {
+  if (usage === null)
+    return (
+      <p className="text-muted-foreground text-sm" aria-busy="true">
+        Lendo o tempo de uso…
+      </p>
+    )
+  if (usage === false)
+    return (
+      <p className="text-muted-foreground text-sm">
+        Não foi possível ler o tempo de uso agora. O limite continua valendo.
+      </p>
+    )
+  if (usage.weekSeconds < 60)
+    return (
+      <p className="text-sm">{`Nos últimos 7 dias, ${name} ainda não usou a área da criança.`}</p>
+    )
+  return (
+    <p className="text-sm">
+      {`Nos últimos 7 dias, ${name} usou `}
+      <strong>{formatUsageDuration(usage.weekSeconds)}</strong>
+      {usage.activeDays > 0
+        ? `, em ${usage.activeDays} ${usage.activeDays === 1 ? 'dia' : 'dias'}`
+        : ''}
+      {'. Hoje: '}
+      <strong>{formatUsageDuration(usage.todaySeconds)}</strong>.
+    </p>
   )
 }
 

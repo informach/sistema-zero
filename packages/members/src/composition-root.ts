@@ -143,6 +143,7 @@ import { SubmitStudioProjectService } from './application/submit-studio-project/
 import { TeacherBroadcastsService } from './application/teacher-threads/teacher-broadcasts.service'
 import { TeacherThreadsService } from './application/teacher-threads/teacher-threads.service'
 import { GetMemberToolUsageService } from './application/tool-usage/get-member-tool-usage.service'
+import { UsageTimeService } from './application/usage-time/usage-time.service'
 import {
   RevokeCertificateService,
   ValidateCertificateService,
@@ -933,6 +934,8 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     authGateway?.verifyProfileOwnership?.bind(authGateway),
   )
+  // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
+  const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).
   // Nasce aqui porque o "envio em dia" das seções lê os rascunhos da fase.
   const creationsRepo = new DrizzleCreationsRepository(db)
@@ -1481,6 +1484,7 @@ export async function createApplication(env: Env): Promise<Application> {
       childrenStats,
       parentReportPrefs,
       parentControls,
+      usageTime,
       getAvatar,
       buyAvatarPart,
       equipAvatar,
@@ -1885,3 +1889,4 @@ import { StudioGallerySourceService } from './application/learning/studio-galler
 import { ProfilePreferencesService } from './application/profile-preferences/profile-preferences.service'
 import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleProfilePreferencesRepository } from './infrastructure/persistence/drizzle/profile-preferences.repository'
+import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'

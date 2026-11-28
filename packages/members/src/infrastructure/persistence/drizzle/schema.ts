@@ -176,6 +176,43 @@ export const parentControls = members.table(
   ],
 )
 
+/**
+ * Tempo de uso da área da criança (Famílias e Escolas, lote 4; tela B12): segundos por PERFIL e
+ * dia civil de São Paulo. Quem soma é o batimento do navegador (`@sistemazero/core/usage-time`).
+ */
+export const usageTimeDays = members.table(
+  'usage_time_days',
+  {
+    userId: uuid('user_id').notNull(),
+    accountId: uuid('account_id').notNull(),
+    day: date('day', { mode: 'string' }).notNull(),
+    seconds: integer('seconds').notNull().default(0),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.day] }),
+    index('usage_time_days_account_idx').on(table.accountId),
+    check('usage_time_days_seconds_check', sql`${table.seconds} between 0 and 86400`),
+  ],
+)
+
+/**
+ * O relógio de cada perfil: a hora do último batimento de QUALQUER aba (`null` = parado). Um só
+ * por perfil é o que impede duas abas de contarem em dobro; a linha também serve de trava.
+ */
+export const usageTimeClocks = members.table(
+  'usage_time_clocks',
+  {
+    userId: uuid('user_id').primaryKey(),
+    accountId: uuid('account_id').notNull(),
+    lastBeatAt: timestamp('last_beat_at', { withTimezone: true }),
+    /** A aba que bateu por último: só a pausa DELA para o relógio (outra aba pode estar em uso). */
+    lastTabId: varchar('last_tab_id', { length: 64 }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [index('usage_time_clocks_account_idx').on(table.accountId)],
+)
+
 const xid8 = customType<{ data: string; driverData: string }>({
   dataType: () => 'xid8',
 })

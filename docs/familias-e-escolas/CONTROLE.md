@@ -6,9 +6,9 @@
 ## Como retomar
 
 - **Lote atual:** 4, tempo de uso com limite (B12).
-- **Situação:** a fazer. Lotes 0 a 3 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d` e `f5f99588c`); conferir o CI de cada push. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
-- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 4 pela seção dele em `PLANO.md` (molde: `packages/arquipelago-api`, tempo do jogo).
-- **Trabalho sem commit:** nenhum desta frente.
+- **Situação:** revisado; falta commit e push. Lotes 0 a 3 no ar na staging; o CI dos lotes 0 e 1 passou (`ci` verde no disparo manual em `766777e8c`), e o dos lotes 2 e 3 (`0eed891ca`) estava na fila atrás do deploy às 28/11/2026. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
+- **Próximo passo exato:** commit e push do Lote 4; conferir o CI (`gh run list --branch staging`) e começar o Lote 5 pela seção dele em `PLANO.md`.
+- **Trabalho sem commit:** o Lote 4 inteiro (lista de arquivos no fim da seção do Lote 4, abaixo). Se esta máquina parar antes do push, recomece o lote no outro computador.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -19,11 +19,11 @@
 
 | Lote | Nome | Estado | Commit | CI | Ressalvas |
 |---|---|---|---|---|---|
-| 0 | Preparação e registro | push | `de893bf4a` | acompanhar | Só documentos; o push levou junto 18 commits de outras sessões (docs da LG05 e `palco-gravacao`, testes do pacote verdes). |
-| 1 | Papéis em um lugar só | push | `2e04fa2bb` | | Typecheck de core, auth e api-gateway fica com o CI. Cerca de 90 arquivos ainda têm cópia da lista e migram quando o pacote for mexido. |
+| 0 | Preparação e registro | push | `de893bf4a` | verde | Só documentos; o push levou junto 18 commits de outras sessões (docs da LG05 e `palco-gravacao`, testes do pacote verdes). |
+| 1 | Papéis em um lugar só | push | `2e04fa2bb` | verde | Typecheck de core, auth e api-gateway fica com o CI. Cerca de 90 arquivos ainda têm cópia da lista e migram quando o pacote for mexido. |
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 4 | Tempo de uso com limite (B12) | a fazer | | | |
+| 4 | Tempo de uso com limite (B12) | revisado | | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 5 | Habilidades no manifesto | a fazer | | | |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
@@ -127,11 +127,31 @@ adulta, `progresso/progress-client.tsx`, a rota `api/members/gamification/streak
 e `CLAUDE.md`.
 
 ### Lote 4: tempo de uso com limite (B12)
-- [ ] Tabela de eventos por perfil e dia (molde do `arquipelago-api`)
-- [ ] Rota de batimento, na borda e na política Kids
-- [ ] Batimento no layout Kids
-- [ ] Tela B12: tempo do dia e da semana, limite
-- [ ] Ao bater o limite, a área da criança avisa e fecha
+- [x] Contrato no core (`@sistemazero/core/usage-time`): batimento de 15 s, concessão de 20 s, um relógio por perfil com o id da aba (duas abas não contam em dobro, só a pausa da aba que bateu por último para o relógio, aba fechada conta no máximo 20 s), divisão pela meia-noite de São Paulo, `usageStatus` (aviso nos últimos 5 min, fecha em 0), os últimos 7 dias e "4 h 10 min"
+- [x] Tabelas `usage_time_days` (segundos por perfil e dia, teto de 86400) e `usage_time_clocks` (o relógio, a aba que bateu por último e a trava), migration `0178`, carimbo acima da `0177`; SQL provado num Postgres descartável (trava com dois batimentos juntos, meia-noite, pausa de outra aba, teto, CHECK)
+- [x] Rotas no members: `POST /members/usage/heartbeat` (só a criança na sessão dela conta; equipe e suporte recebem o estado neutro), `GET /members/usage/today` e `GET /members/parents/children/:profileId/usage` (posse pela régua das chaves); na borda, três rotas novas (a política Kids já cobria os caminhos; teste acrescentado)
+- [x] A exclusão de conta apaga também `parent_controls` (lacuna do Lote 2) e as duas tabelas do tempo; provado no teste de purga em banco real
+- [x] BFF: `usageHeartbeat`, `parentChildUsage` e `getUsageTodayReadonly`; rotas finas no Kids
+- [x] Área da criança: `UsageGuard` (pela peça `UsageChrome`) no layout e na página dos jogos do Mural (`/jogar`), batimento com a área visível, pausa ao esconder (com `keepalive`), aviso uma vez por dia nos últimos minutos e "O tempo de hoje acabou" num diálogo do topo (acima de qualquer janela aberta, sai da tela cheia, Esc não fecha; os editores ficam montados e salvam sozinhos), que confere o dia a cada minuto e na volta da aba
+- [x] Aba Limites: "Tempo de uso" com os 7 dias e hoje, o "Limite por dia" (de 15 min a 12 h) e "Avisar <nome> 5 minutos antes de o tempo acabar"; o aviso para a criança passa a citar o tempo
+- [x] Testes: core 17 (novo), members 2.545, member-shell 2.944, Kids 1.783, borda 340 (sem falha); `tests/db` do tempo e da purga num Postgres descartável
+- [x] Biome sem erro nos arquivos do lote
+- [x] `bun run ci` (sem erro; só os avisos que já existiam)
+- [x] `code-review` em `high`: 3 importantes (a pausa de uma aba escondida parava o relógio da aba em uso, agora só a pausa da aba que bateu por último para; os jogos do Mural escapavam do limite, agora contam e fecham; a promessa "o trabalho é salvo" ficou como está porque todos os editores da área da criança salvam sozinhos e continuam montados) e 4 menores (a tela fechada pelo batimento não parava o relógio; a aba escondida fechava sozinha pelo prazo local; a tela de fim ficava atrás de janelas abertas e da tela cheia; um comentário fora do lugar), corrigidos e testados
+- [ ] Commit e push
+
+Arquivos do lote: no core, `src/usage-time/index.ts` (novo), `package.json` e
+`tests/usage-time.test.ts`; no members, `schema.ts`, `migrations/0178_usage_time.sql`,
+`meta/0178_snapshot.json`, `meta/_journal.json`, `usage-time-repository.port.ts`,
+`usage-time.repository.ts`, `application/usage-time/usage-time.service.ts`, `dtos.ts`,
+`members.routes.ts`, `composition-root.ts`, `user-data-purge.repository.ts`, `CLAUDE.md` e os testes
+(`helpers.ts`, `fakes/usage-time-in-memory.ts`, `integration/usage-time.test.ts`,
+`db/usage-time.repository.test.ts`, `db/user-data-purge.test.ts`); na borda, `gateway.config.ts`,
+`CLAUDE.md` e os testes `route-registry` e `kids-access-policy`; no member-shell, `clients.ts`,
+`routes/index.ts`, `CLAUDE.md` e `tests/usage-time-routes.test.ts`; no Kids, `usage-guard.tsx`,
+`usage-chrome.tsx`, `family-watch-notice.tsx`, `(app)/layout.tsx`, `jogar/[id]/page.tsx`, `child-limits.tsx`, `server/members.ts`, as rotas
+`api/usage/heartbeat` e `api/parents/children/[id]/usage`, `CLAUDE.md` e os testes
+`usage-time.test.tsx` e `parent-streak.test.tsx`.
 
 ### Lote 5: habilidades no manifesto
 - [ ] Habilidades e códigos da BNCC em `packages/core/src/skills`
@@ -330,6 +350,10 @@ Abertas:
 | 28/11/2026 | 3 | O Lote 3 fica com a sequência sem compra e sem aviso de perda, a chave dos pais da sequência e o aviso de que os pais acompanham. As chaves do ranking e do Clube vão para os lotes 12 e 17, e a lista "com quem conversa" para o Lote 20 | Ranking e Clube dependem das travas do degrau e do mural da instituição; a lista mostra professores e profissionais, que só existem a partir das instituições. |
 | 28/11/2026 | 3 | A sequência continua contando dias SEGUIDOS (faltar recomeça a contagem); "não tira nada" quer dizer que XP, moedas, conquistas e o recorde ficam, e a frase diz isso | Trocar por um total de dias mudaria o sentido das conquistas de 7, 30, 60, 180 e 365 dias e dos bônus de marco. Se a Helena quiser o total, vira tarefa própria. |
 | 28/11/2026 | 3 | Com a sequência escondida, as conquistas de dias seguidos também somem (vitrine, comemoração e quiz); continuam guardadas e voltam quando a chave liga | "Semana em chamas: 7 dias seguidos" traria de volta a contagem que os pais esconderam. |
+| 28/11/2026 | 4 | O tempo de uso é um relógio por perfil (o último batimento de qualquer aba) e não uma tabela de eventos | Duas abas abertas não contam em dobro e não há linhas de evento para limpar; o molde do Arquipélago faz o mesmo com uma concessão por perfil. |
+| 28/11/2026 | 4 | O limite fecha a área da criança pela tela (servidor diz `blocked`), sem recusar as outras rotas no servidor | A tela é a porta da criança; recusar no servidor quebraria salvamentos em andamento. Fica para o full review decidir se alguma rota precisa recusar também. |
+| 28/11/2026 | 4 | O Arquipélago não conta no tempo de uso da plataforma; os jogos do Mural (`/jogar`) contam | O jogo já tem o "Tempo livre no Arquipélago" da família, com limite próprio. Os jogos do Mural ficam fora da área da criança, e sem o relógio lá a criança fechada por tempo seguiria jogando. |
+| 28/11/2026 | 4 (review) | "O trabalho é salvo" (texto da tela B12) fica, sem mandar um "salvar" ao fechar | Estúdio, Pinta, Molda, Pensa, quarto, avatar e a aula salvam sozinhos; a tela de fim não desmonta nada, então o que estava salvando termina. |
 | 28/11/2026 | 3 | O aviso para a criança diz "Seus responsáveis acompanham" (a tela diz "Sua mãe acompanha") e só fala do tempo de uso quando ele passar a ser gravado (Lote 4) | A plataforma não sabe quem é o responsável; a frase não promete o que os pais ainda não veem. |
 
 ## O que depende da Helena

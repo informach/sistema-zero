@@ -131,6 +131,13 @@ describe('áreas separadas no servidor', () => {
       expect(kidsMayAccess(parent, controls, method, 'pai')).toBe(true)
       expect(kidsMayAccess(student, controls, method, 'andre')).toBe(false)
     }
+    // Tempo de uso (lote 4): o responsável lê o do filho; o batimento é só da criança.
+    const usage = '/members/parents/children/andre/usage'
+    expect(kidsMayAccess(parent, usage, 'GET', 'pai')).toBe(true)
+    expect(kidsMayAccess(student, usage, 'GET', 'andre')).toBe(false)
+    expect(kidsMayAccess(student, '/members/usage/heartbeat', 'POST', 'andre')).toBe(true)
+    expect(kidsMayAccess(student, '/members/usage/today', 'GET', 'andre')).toBe(true)
+    expect(kidsMayAccess(parent, '/members/usage/heartbeat', 'POST', 'pai')).toBe(false)
   })
   test('responsável faz os cursos para pais pelos endereços da aula', () => {
     for (const [method, path] of [

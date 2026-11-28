@@ -200,6 +200,8 @@ describe('aviso de que os responsáveis acompanham', () => {
   test('diz à criança quem acompanha e para quê', () => {
     render(<FamilyWatchNotice />)
     expect(screen.getByRole('heading', { name: 'Seus responsáveis acompanham' })).toBeTruthy()
-    expect(document.body.textContent).toContain('Eles veem o que você faz aqui.')
+    expect(document.body.textContent).toContain(
+      'Eles veem o que você faz aqui e quanto tempo você usa.',
+    )
   })
 })

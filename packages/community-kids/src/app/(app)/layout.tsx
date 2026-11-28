@@ -18,6 +18,7 @@ import { MainContainer } from '@/components/kids/main-container'
 import { MobileTabbar, MobileTopbar } from '@/components/kids/mobile-nav'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
 import { SessionBoundary } from '@/components/kids/session-boundary'
+import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
 import { getEnv } from '@/lib/env'
 import { getMeReadonly } from '@/server/auth'
@@ -254,6 +255,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {/* Comemoração de subida de nível (rank) — fora da chrome, sem fallback visível. */}
         <Suspense fallback={null}>
           <CelebrationChrome session={session} />
+        </Suspense>
+        {/* O tempo de uso e o limite dos pais (lote 4): cobre a área quando o tempo acaba. */}
+        <Suspense fallback={null}>
+          <UsageChrome session={session} />
         </Suspense>
       </div>
     </PlatformRenovationNotice>

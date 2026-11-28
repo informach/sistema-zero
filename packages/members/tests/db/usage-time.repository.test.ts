@@ -1,0 +1,118 @@
+import { expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleUsageTimeRepository } from '../../src/infrastructure/persistence/drizzle/usage-time.repository'
+import { prepareTestDatabase } from './test-database'
+
+/**
+ * Tempo de uso (migration 0178). O que só o Postgres prova: o relógio por perfil é a trava (dois
+ * batimentos ao mesmo tempo não contam em dobro), a soma por dia cruza a meia-noite de São Paulo,
+ * o teto de 86400 por dia e o CHECK de segundos.
+ */
+const url = await prepareTestDatabase()
+test.skipIf(!url)('usage_time: soma por dia, um relógio por perfil e o teto do dia', async () => {
+  if (!url) throw new Error('Test database unavailable')
+  const conn = createDbConnection(url)
+  const profile = randomUUID()
+  const account = randomUUID()
+  try {
+    const [table] = await conn.sql`select to_regclass('members.usage_time_days') as name`
+    if (!table?.name) {
+      const ddl = await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0178_usage_time.sql',
+          import.meta.url,
+        ),
+      ).text()
+      await conn.sql.unsafe(ddl.replaceAll('--> statement-breakpoint', ''))
+    }
+    const repo = new DrizzleUsageTimeRepository(conn.db)
+    const base = new Date('2026-11-29T02:59:40.000Z') // 23:59:40 do dia 28 em São Paulo
+
+    expect(
+      await repo.beat({
+        userId: profile,
+        accountId: account,
+        now: base,
+        action: 'beat',
+        tabId: 'aba-1',
+      }),
+    ).toBe(0)
+    // 15 s depois (23:59:55, ainda dia 28): conta os 15 s.
+    const after = new Date(base.getTime() + 15_000)
+    expect(
+      await repo.beat({
+        userId: profile,
+        accountId: account,
+        now: after,
+        action: 'beat',
+        tabId: 'aba-1',
+      }),
+    ).toBe(15)
+    expect(await repo.secondsOn(profile, '2026-11-28')).toBe(15)
+
+    // Cruza a meia-noite: 23:59:55 + 15 s = 00:00:10 do dia 29.
+    const cross = new Date(after.getTime() + 15_000)
+    expect(
+      await repo.beat({
+        userId: profile,
+        accountId: account,
+        now: cross,
+        action: 'beat',
+        tabId: 'aba-1',
+      }),
+    ).toBe(10)
+    expect(await repo.secondsOn(profile, '2026-11-28')).toBe(20)
+
+    // Dois batimentos simultâneos (duas abas): a trava faz o segundo contar só o que sobrou.
+    const both = new Date(cross.getTime() + 15_000)
+    await Promise.all([
+      repo.beat({ userId: profile, accountId: account, now: both, action: 'beat', tabId: 'aba-1' }),
+      repo.beat({ userId: profile, accountId: account, now: both, action: 'beat', tabId: 'aba-1' }),
+    ])
+    expect(await repo.secondsOn(profile, '2026-11-29')).toBe(25)
+
+    expect(await repo.days(profile, '2026-11-22', '2026-11-29')).toEqual([
+      { day: '2026-11-28', seconds: 20 },
+      { day: '2026-11-29', seconds: 25 },
+    ])
+
+    // A pausa de outra aba (a aba-1 bateu por último e está em uso) não para o relógio.
+    await repo.beat({
+      userId: profile,
+      accountId: account,
+      now: new Date(both.getTime() + 2_000),
+      action: 'pause',
+      tabId: 'aba-2',
+    })
+    const [relogio] = await conn.sql<{ last_beat_at: Date | null; last_tab_id: string | null }[]>`
+      select last_beat_at, last_tab_id from members.usage_time_clocks where user_id = ${profile}`
+    expect(relogio?.last_tab_id).toBe('aba-1')
+    expect(relogio?.last_beat_at === null).toBe(false)
+
+    // O teto do dia: a soma nunca passa de 86400.
+    await conn.sql`update members.usage_time_days set seconds = 86395 where user_id = ${profile} and day = '2026-11-29'`
+    const more = new Date(both.getTime() + 15_000)
+    expect(
+      await repo.beat({
+        userId: profile,
+        accountId: account,
+        now: more,
+        action: 'beat',
+        tabId: 'aba-1',
+      }),
+    ).toBe(86_400)
+
+    let rejected = false
+    try {
+      await conn.sql`update members.usage_time_days set seconds = 90000 where user_id = ${profile}`
+    } catch {
+      rejected = true
+    }
+    expect(rejected).toBe(true)
+  } finally {
+    await conn.sql`delete from members.usage_time_days where user_id = ${profile}`
+    await conn.sql`delete from members.usage_time_clocks where user_id = ${profile}`
+    await conn.sql.end()
+  }
+})

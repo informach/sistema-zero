@@ -628,3 +628,21 @@ test('Famílias e Escolas, lote 2: chaves dos pais por criança, conta ativa e s
   expect(put?.maxBodyBytes).toBeGreaterThan(0)
   expect(registry.resolve('POST', path, 'v1')?.route.id).toBeUndefined()
 })
+
+test('Famílias e Escolas, lote 4: tempo de uso (batimento, leitura do dia e a dos pais)', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const heartbeat = registry.resolve('POST', '/members/usage/heartbeat', 'v1')?.route
+  expect(heartbeat).toMatchObject({ id: 'members-usage-heartbeat', service: 'members' })
+  expect(heartbeat?.authorize?.roles).toBeUndefined()
+  expect(heartbeat?.maxBodyBytes).toBeGreaterThan(0)
+  expect(registry.resolve('GET', '/members/usage/today', 'v1')?.route.id).toBe(
+    'members-usage-today',
+  )
+  const usage = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/usage'
+  const parent = registry.resolve('GET', usage, 'v1')
+  expect(parent?.route.id).toBe('members-parent-child-usage')
+  expect(parent?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
+  expect(registry.resolve('PUT', usage, 'v1')?.route.id).toBeUndefined()
+})

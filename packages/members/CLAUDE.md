@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
+## Tempo de uso da área da criança (28/11/2026, Famílias e Escolas, lote 4)
+
+Tabelas `usage_time_days` (segundos por perfil e dia de São Paulo, teto 86400) e
+`usage_time_clocks` (o relógio de cada perfil: a hora do último batimento de qualquer aba e a aba
+que o mandou, `last_tab_id`; a linha também é a trava `FOR UPDATE`), migration `0178`. O batimento
+leva `tabId` (uma por página): só a pausa da aba que bateu por último para o relógio. A regra é pura no core
+(`advanceUsageClock`, `usageStatus`, `childUsageView` em `@sistemazero/core/usage-time`).
+`UsageTimeService`:
+- `POST /members/usage/heartbeat` `{action: beat|pause}` → `UsageStatus` (`todaySeconds`,
+  `limitMinutes`, `remainingSeconds`, `warn`, `blocked`, `counted`). Só conta a criança na sessão
+  dela (`x-auth-kids-context: student`, sem `x-auth-impersonator-id`, sem papel da equipe); o resto
+  recebe o estado neutro (nunca fecha). O limite e o aviso vêm de `parent_controls`.
+- `GET /members/usage/today`: o mesmo estado, sem contar (o layout do Kids).
+- `GET /members/parents/children/:profileId/usage` → `{usage: ChildUsageView}` (hoje e os 7 dias),
+  com a posse das chaves dos pais (`ParentControlsService.read`); sessão de perfil 403.
+- A exclusão de conta apaga as duas tabelas e `parent_controls` (por conta e por perfil).
+- Testes: `tests/integration/usage-time.test.ts` e o SQL em `tests/db/usage-time.repository.test.ts`
+  (`TEST_DATABASE_URL`) e no teste de purga.
+
 ## O protetor de sequência não é mais vendido (28/11/2026, Famílias e Escolas, lote 3)
 
 O ECA Digital veda mecanismo pago que force o retorno da criança. `POST

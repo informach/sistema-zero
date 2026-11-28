@@ -525,6 +525,19 @@ export const ParentControlsBody = t.Object(
   { additionalProperties: false, minProperties: 1 },
 )
 
+/**
+ * Corpo de `POST /members/usage/heartbeat` (tempo de uso da área da criança, lote 4 de Famílias e
+ * Escolas): `beat` a cada 15 s com a área visível, `pause` quando ela some.
+ */
+export const UsageHeartbeatBody = t.Object(
+  {
+    action: t.Union([t.Literal('beat'), t.Literal('pause')]),
+    /** Uma por página aberta: só a pausa da aba que bateu por último para o relógio. */
+    tabId: t.String({ pattern: '^[A-Za-z0-9-]{1,64}$' }),
+  },
+  { additionalProperties: false },
+)
+
 /** Corpo de `PUT /members/parents/report-prefs` — opt-out do resumo semanal. */
 export const ParentReportPrefsBody = t.Object({
   disabled: t.Boolean(),

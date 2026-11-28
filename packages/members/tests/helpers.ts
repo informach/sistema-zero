@@ -103,6 +103,7 @@ import { SubmitQuizAttemptService } from '../src/application/submit-quiz-attempt
 import { SubmitStudioProjectService } from '../src/application/submit-studio-project/submit-studio-project.service'
 import { TeacherThreadsService } from '../src/application/teacher-threads/teacher-threads.service'
 import { GetMemberToolUsageService } from '../src/application/tool-usage/get-member-tool-usage.service'
+import { UsageTimeService } from '../src/application/usage-time/usage-time.service'
 import {
   RevokeCertificateService,
   ValidateCertificateService,
@@ -168,6 +169,7 @@ import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
 import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
 import { InMemoryToolUsageRepository } from './fakes/tool-usage-in-memory'
+import { InMemoryUsageTimeRepository } from './fakes/usage-time-in-memory'
 
 export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
@@ -297,6 +299,9 @@ export function buildApp(
   // Chaves dos pais (lote 2 de Famílias e Escolas): a posse do perfil é semeada no teste.
   const parentControlsRepo = new InMemoryParentControlsRepository()
   const parentControls = new ParentControlsService(parentControlsRepo, clock)
+  // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
+  const usageTimeRepo = new InMemoryUsageTimeRepository()
+  const usageTime = new UsageTimeService(usageTimeRepo, parentControls, clock)
   const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneySnapshots)
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
   const checkAccess = new CheckAccessService(
@@ -675,6 +680,7 @@ export function buildApp(
       consumeAiUsage,
       aiCredits,
       parentControls,
+      usageTime,
       zappy: opts.zappy,
       getCertificate: new GetCertificateService(
         checkAccess,
@@ -1015,6 +1021,7 @@ export function buildApp(
 
   return {
     parentControlsRepo,
+    usageTimeRepo,
     cenariosRepo,
     kidsJourneySnapshots,
     kidsJourneyProfiles,

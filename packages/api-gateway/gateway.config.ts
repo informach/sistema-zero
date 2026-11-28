@@ -2933,6 +2933,42 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
+    // Tempo de uso (Famílias e Escolas, lote 4; tela B12). Os pais leem o dia e a semana de cada
+    // filho (posse conferida no members, como as chaves); a criança manda o batimento a cada 15 s
+    // com a área visível e o layout lê se o limite chegou. A política Kids já deixa a criança só
+    // em /members/usage/* e o responsável só em /members/parents/*.
+    {
+      id: 'members-parent-child-usage',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/usage',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-usage-heartbeat',
+      methods: ['POST'],
+      pathPattern: '/members/usage/heartbeat',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      // Um batimento a cada 15 s por aba (4/min); a folga cobre várias abas e a volta da pausa.
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-usage-today',
+      methods: ['GET'],
+      pathPattern: '/members/usage/today',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-course-detail',
       methods: ['GET'],

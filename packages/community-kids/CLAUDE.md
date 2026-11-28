@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Tempo de uso com limite (28/11/2026, Famílias e Escolas, lote 4; tela B12)
+
+- **`components/kids/usage-guard.tsx`** (`UsageGuard`), montado pela peça de servidor
+  `usage-chrome.tsx` (`UsageChrome`, só sessão de criança e sem suporte) no `(app)/layout.tsx` e na
+  página dos jogos do Mural (`/jogar/[id]`, para a criança fechada por tempo não seguir jogando lá),
+  dentro de `<Suspense>`: batimento a cada 15 s com a área visível (`/api/usage/heartbeat`, com o id
+  da aba), pausa com `keepalive` ao esconder e no `pagehide`. Com o
+  limite dos pais, avisa uma vez por dia (`sessionStorage`) nos últimos 5 minutos e, quando o tempo
+  acaba (o servidor diz ou o relógio local chega, só com a aba à vista), abre "O tempo de hoje
+  acabou" num `<dialog>` com `showModal()` (acima de qualquer janela aberta; sai da tela cheia; Esc
+  não fecha e o diálogo reabre se o navegador o fechar). A página de baixo fica montada (os editores
+  salvam sozinhos), e a tela confere o dia a cada minuto e na volta da aba (a pausa não conta tempo).
+  A área dos pais e o Arquipélago não contam.
+- **Aba Limites:** "Tempo de uso" (os 7 dias e hoje, `formatUsageDuration`), "Limite por dia" (de
+  15 min a 12 h; o valor gravado fora da lista curta aparece) e "Avisar <nome> 5 minutos antes de o
+  tempo acabar". A leitura do tempo é à parte: se falhar, só a frase some.
+- O aviso para a criança passou a citar o tempo ("e quanto tempo você usa").
+- Testes: `tests/usage-time.test.tsx`.
+
 ## Sequência sem compra, "Dias seguidos" e o aviso de que os pais acompanham (28/11/2026, lote 3)
 
 Famílias e Escolas, lote 3 (ECA Digital):

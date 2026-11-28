@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
+
+`shell.routes.usageHeartbeat` (POST `{action: beat|pause}`, recusa outro corpo com 400; não passa
+pela régua de escrita: não mexe em dado da criança e o members nem conta o suporte) e
+`shell.routes.parentChildUsage` (GET, mesma conferência de perfil da própria conta das chaves).
+Clients `members.usageHeartbeat`, `getChildUsage` e `getUsageTodayReadonly` (React.cache). O
+contrato é o `@sistemazero/core/usage-time`. Teste: `tests/usage-time-routes.test.ts`.
+
 ## A sequência sem compra e escondida pelos pais (28/11/2026, Famílias e Escolas, lote 3)
 
 - A compra do protetor saiu: `routes.streakFreezeBuy`, `members.buyStreakFreeze` e o tipo

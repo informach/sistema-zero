@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
+
+`members-usage-heartbeat` (POST `/members/usage/heartbeat`, corpo pequeno, 60/min por principal),
+`members-usage-today` (GET `/members/usage/today`) e `members-parent-child-usage` (GET
+`/members/parents/children/:profileId/usage`): JWT de conta ativa e o token interno. A política
+Kids já deixa a criança só em `/members/usage/*` e o responsável só em `/members/parents/*`.
+Testes: `route-registry.test.ts` e `kids-access-policy.test.ts`.
+
 ## Papéis pela lista do core (28/11/2026)
 
 `authorize.roles` usa as constantes de `@sistemazero/core/identity` (`[...TEAM_ROLES]`,
