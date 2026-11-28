@@ -1,0 +1,52 @@
+name: LG06 upload imutavel sem ativacao
+on:
+  push:
+    branches: ['ops/lg06-upload-20261128']
+    paths: ['.github/workflows/lg06-upload.yml', 'scripts/qa/lg06-qualification/upload-environments.ts']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lg06-immutable-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_LG06_UPLOAD_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: bcc0f2d44140e05b69152cba326132f8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/qualified
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-promotion-plans-46197668114
+          run-id: 46197668114
+          github-token: ${{ github.token }}
+          path: .cache/lg06/promotion
+      - run: node scripts/qa/lg06-qualification/verify-reused-artifact.mjs
+      - name: Upload canonico com condicionais nativas e readback, sem trocar seletores
+        run: bun --no-env-file scripts/qa/lg06-qualification/upload-environments.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-immutable-upload-${{ github.run_id }}
+          path: .cache/lg06/upload/
+          retention-days: 14
