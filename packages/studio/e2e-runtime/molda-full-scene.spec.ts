@@ -43,6 +43,6 @@ test('cena completa: textura real, água, relevo, caminhos, colisões, dados aut
     expect(cycle.colliders).toBeGreaterThan(0)
     expect(cycle.childrenAfter).toBe(0)
     expect(cycle.collidersAfter).toBe(0)
-    expect(cycle.after).toEqual(cycles[0].after)
+    expect(cycle.after).toEqual(cycles[0]!.after)
   }
 })

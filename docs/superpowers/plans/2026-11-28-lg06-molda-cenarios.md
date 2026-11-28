@@ -47,7 +47,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 - [x] Registrar fonte e saúde atuais, configurações efetivamente carregadas e catálogos Python dos dois ambientes.
 - [x] Criar cópia isolada a partir de main sem modificar os arquivos de outras sessões.
 - [x] Conferir as recusas existentes de produto/Jornada, suporte, irmãos e conta alheia; provas de acesso/publicações passaram no job scenarios de 46195427017, fonte funcional 998851970.
-- [x] Fixar a matriz: canais públicos de preview/export JS; cena completa no Three; importação e execução Python Classic/Pro, preservando módulos autorais; famílias Pinta/Pygame/Pygame Zero/Raylib e contratos portáteis existentes. CI integrado ainda precisa concluir.
+- [x] Fixar a matriz de JavaScript (motores 3D e Pro) e Python/Raylib (Classic e Pro; blocos, ponte e código conforme o ambiente), incluindo os downloads portáteis.
 
 ## Tarefa 2 — qualificar e completar os percursos dos cenários
 
@@ -55,8 +55,8 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 **Interfaces:** `prepararCenarioParaStudio` → `prepararImportacaoDeCena3D` → store atômico → SDK Three ou `cenario.py`.
 
-- [x] Rodar no GitHub os contratos de acesso e preservação, exportadores e cenários completos: job scenarios 141135421918 aprovado; prova adicional real com textura em andamento.
-- [x] Provar em navegador real: workflow 46198163802 aprovado, uma cena compilada pelos caminhos reais com PNG de biblioteca, água, relevo, caminhos, colisões, dados autorais e regiões; três ciclos JS, execução Python Classic/Pro e liberação de texturas. Os dois TODOs antigos agora apontam para essas provas reais.
+- [x] Rodar no GitHub os contratos de acesso e preservação, exportadores e cenários completos: job scenarios 141135421918 aprovado; prova adicional real com textura aprovada em 46202254178.
+- [x] Provar em navegador real: objetos/modelos, texturas, transformações, relevo/chão, água, caminhos, colisões, marcadores/propriedades, regiões e descarte; conferir valores autorais e recursos, não somente ausência de erro.
 - [ ] Completar na autoridade existente qualquer funcionalidade essencial que falhe, com reprodução e prova correspondente no GitHub.
 - [ ] Provar criar → editar → salvar na conta → fechar → reabrir em contexto sem armazenamento local → usar no Estúdio → executar → exportar; publicação/atualização no Mural nos caminhos suportados, sem criar posts remotos de QA.
 - [x] Provar que aluno comum não vê nem usa acervo/campos/publicação do Arquipélago, incluindo chamadas diretas ao servidor. Equipe mantém as operações permitidas: contratos unitários e de integração aprovados no GitHub.
@@ -68,7 +68,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 **Interfaces:** distribuição Linux por SHA → plano de promoção verificado → upload por conteúdo/complete marker → seletor Worker + catálogo/hosts Members + origens/CSP dos aplicativos.
 
 - [x] Conferir identidade e hashes do artefato Linux exato: imagem 46129084968, distribuição `6c99885a…`, manifesto `cd2b4493…`; entradas runtime idênticas a main. Nenhuma reconstrução local.
-- [x] Qualificar no GitHub as famílias Python afetadas, 95 recibos visuais, cobertura dos blocos e cena completa JS/Python; fontes e limitações discriminadas abaixo.
+- [x] Qualificar no GitHub as famílias Python afetadas, os 95 recibos visuais, cobertura dos blocos e os percursos completos de cenários JS/Python.
 - [x] Gerar os recibos e metadados pelo procedimento oficial no runner e incorporar à candidata: 95 recibos + três manifests, job gallery 141135738135 aprovado; integridade dos 98 blobs conferida.
 - [x] Preparar promoção de staging e produção com baselines observados em 28/11, 22:34 UTC; workflow 46197668114 aprovado. Uma release nova ativa e os manifestos anteriores preservados. Preparação não significa ativação.
 - [ ] Conferir upload completo por hashes, seletores, catálogo, fontes e perfis; testar falhas, cancelamento, nomes autorais e preservação de projetos existentes.
@@ -99,7 +99,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 ## Próxima ação
 
-Integrar os catálogos e controles na staging atual, conferir CI/plano e promover pelo CD canônico. Não há lista piloto pendente.
+Concluir a conferência integral dos kits no GitHub após alinhar o leitor de metadados aos codecs de cenas. Incorporar as provas de memória/tipos e repetir CI da candidata e da staging, depois promover código, Worker e seleção Python pelo procedimento canônico. Não há lista piloto pendente.
 
 ## Qualificação — 28/11/2026
 
@@ -109,5 +109,42 @@ Integrar os catálogos e controles na staging atual, conferir CI/plano e promove
 - Raylib: [46197517518](https://github.com/informach/sistema-zero/actions/runs/46197517518), 28/28 testes aprovados, zero ignorados/flaky, com contraprovas de forma, posição, cor e dimensões. O comparador nativo original confirmou os seis casos no limiar preexistente de 0,5%/48; nenhuma referência PNG alterada. O E2E foi alinhado à regra existente e o carregamento JSON corrigido.
 - Planos e catálogos: [46197668114](https://github.com/informach/sistema-zero/actions/runs/46197668114), gerador canônico e testes de todos os catálogos aprovados. Staging: política `293ffdef…`, Worker `791b5c53…`; produção: política `1d2224e2…`, Worker `c961f52c…`. Release `2026-11-28-cenarios-1`, manifesto `cd2b4493…`, uma ativa em cada ambiente.
 - Conta em staging: cena própria editada, guardada na revisão 1 e reaberta em contexto sem armazenamento local, com documento idêntico; backup e IDs privados em `.cache/lg06/private-acceptance`. Limpeza própria ainda pendente.
-- Cena completa: [46198163802](https://github.com/informach/sistema-zero/actions/runs/46198163802), fonte de prova `6f266590a`, entradas funcionais do runtime `998851970`. JS: textura de biblioteca real, 14 chamadas de desenho, sete árvores de colisão e três ciclos com memória estável após descarte. Python: 2/2, Classic e Pro, conteúdo do importador real, módulo autoral preservado, percurso Oeste/Centro/Leste/Oeste e texturas liberadas. A prova não qualifica desempenho em aparelhos físicos.
 - Produção: serviços saudáveis e sem onda pendente; Cenários continua fechado. Foram criados somente os dois controles em estado desligado, sem deploy.
+
+## Acompanhamento operacional local
+
+Atualização de 28/11, 23:11 UTC. Candidata `3e6301bcf`, [PR #302](https://github.com/informach/sistema-zero/pull/302); CI `46198620156` em andamento e plano Railway `46198620188` aprovado. Os 121 arquivos das campanhas de `5400ea1d1` são idênticos na candidata.
+
+Staging integrada sem substituir entregas alheias. O smoke encontrou uma importação ausente de `getMyCourse` na área dos pais de uma entrega anterior; corrigida isoladamente em `e0dbd3377`, CI `46199967516` em andamento. A rodada anterior `46198836306` foi encerrada após essa falha, antes de qualquer deploy. A validação obsoleta `46189467922`, cuja fonte é ancestral da integração, também foi encerrada antes de existir job de deploy.
+
+Upload imutável: a rodada `46198962679` parou no estabelecimento da conexão remota do Wrangler sob Bun, sem objetos observados no prefixo novo; foi encerrada. A segunda rodada usa operador compilado no GitHub e Node 24 (`46200084480`); a conexão/leitura nativa dos dois buckets passou, upload/readback em andamento. Nenhum seletor foi ativado. Credencial temporária de Actions deve ser removida ao finalizar esta operação.
+
+A configuração pública do Worker foi capturada novamente: mesmo código, perfil `7c1ad83a…` e imagem `8a7bef4a…`; Stage pools 48/25, produção 17/10. Só os dois seletores Python mudarão; o upload público será sem bundling local. Produção ainda fechada, sem implantação LG06.
+
+**23:15 UTC — upload concluído:** workflow `46200084480`, fonte `cd9c7a87d`, aprovado. 129 arquivos, marcador e catálogo: 131 objetos em cada ambiente, checksums/tamanhos nativos conferidos; 26.482.116 bytes por distribuição. Nenhuma ativação realizada. A credencial temporária de Actions foi removida e sua ausência conferida.
+
+**23:35 UTC — CI integrado:** a candidata inicial passou em 12/13 gates; o job geral falhou exclusivamente na medição global de memória do mundo esparso do Pinta (diferença 2.661.988 bytes contra 2 MiB). A prova está sendo isolada em processos novos, mantendo 8 MiB totais/2 MiB de diferença e incluindo uma alocação real de 12 MiB como contraprova. Quatro repetições passaram no workflow `46201859064`; suíte inteira ainda em execução. As tentativas anteriores da coleta da prova foram corrigidas para transmitir somente medidas e SHA dos pixels, sem buffers de imagem.
+
+A checagem antecipada `46201706170` aprovou tipos do Pinta e detectou seis erros de tipos nas novas provas do Studio. Foram corrigidos os tipos do iframe, o evento real `failed`, a leitura da dimensão da textura, o acesso após a verificação dos ciclos e a separação entre documento serializado e projeto editável. O workflow `46202254178` confere tipos e repete a cena completa JS/Python antes da próxima candidata. Nenhuma implantação LG06 foi iniciada.
+
+**23:46 UTC — provas corrigidas aprovadas:** `46201859064` concluiu quatro repetições isoladas e a suíte inteira do Pinta: 3.024 aprovados, 18 ignorados, zero falhas. Mesmos tetos de 8 MiB/2 MiB; alocação real de 12 MiB detectada. `46202254178` aprovou tipos do Studio e cenas completas JS/Python Classic e Pro, incluindo textura real, regiões e descarte.
+
+O CI da staging `46199967516` também terminou com 12/13 gates aprovados. A falha restante foi localizada no leitor compartilhado de recibos visuais: faltavam os codecs de cenas Pinta do PGZero e Raylib 2D, já usados pelo editor e qualificador. Correção na autoridade do leitor; nenhum recibo, áudio, PNG ou limiar reescrito. A conferência integral do passo oficial dos kits roda em `46203093437`. Produção continua fechada e nenhuma implantação LG06 foi iniciada.
+
+### Matriz funcional qualificada
+
+| Percurso | Evidência no GitHub |
+| --- | --- |
+| Produto Molda/Jornada e isolamento da conta; Arquipélago exclusivo da equipe | `46195427017`, job scenarios |
+| Cena autoral completa → importação → preservação do projeto/transporte/exports | `46195427017`, contratos reais do compilador e importador |
+| Cena/textura/regiões → JavaScript Three, dados autorais, colisões e descarte | `46202254178`, navegador real, três ciclos |
+| Mesmo pacote → Python Raylib 3D Classic e Pro; módulo próprio preservado, regiões e descarte | `46202254178`, dois projetos do importador real na distribuição Linux exata |
+| Pinta 2D/Phaser + publicação JavaScript | `46197154019`, 32/32 |
+| Python PGZero, Pygame-ce e Pinta regional | `46195427017`, famílias correspondentes |
+| Python Raylib 2D/3D e contraprovas visuais | `46197517518`, 28/28 |
+| 95 exemplos visuais e cobertura de blocos | `46195427017`, job gallery; leitura integrada em conferência |
+| Conta: editar/guardar/fechar/reabrir sem armazenamento local | Aceite leve em staging, revisão 1 idêntica; repetir após publicação e limpar dados próprios |
+
+Os ajustes seguintes ao artefato Python são somente provas (`*.test.ts`, helpers E2E) e leitura operacional de metadados em `scripts/python`; não alteram os módulos Python, codecs, fontes ou entradas de construção da distribuição. A identidade funcional será reconferida no SHA final; o recibo não alegará igualdade de arquivos de teste/ferramentas alterados.
+
+**23:48 UTC — leitor de metadados conferido:** `46203093437` aprovou leitura dos recibos e verificações de gerados de todos os kits, além dos testes de recusa de recibos inválidos. Parou posteriormente nos testes de navegador do Canvas por Chromium ausente no runner auxiliar. Workflow corrigido para instalar o navegador; nova rodada completa em andamento. Nenhum conteúdo gerado foi alterado.

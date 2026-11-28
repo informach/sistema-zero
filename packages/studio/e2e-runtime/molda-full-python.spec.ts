@@ -21,13 +21,14 @@ for (const kind of ['classic', 'pro'] as const) {
       )
     await expect.poll(stdout, { timeout: 120_000 }).toContain(`FULL_SCENE_READY ${kind}`)
     await page.locator('iframe').evaluate((frame) => {
+      if (!(frame instanceof HTMLIFrameElement)) throw Error('Expected the runtime iframe')
       frame.focus()
       frame.contentWindow?.focus()
     })
     await page.keyboard.press('n')
     await expect.poll(stdout, { timeout: 30_000 }).toContain(`FULL_SCENE_OK ${kind}`)
     const state = await page.evaluate(() => globalThis.providerProbe.read('game'))
-    expect(state.events.filter((event) => event.type === 'error')).toEqual([])
+    expect(state.events.filter((event) => event.type === 'failed')).toEqual([])
     await page.evaluate(() => globalThis.providerProbe.dispose('game'))
   })
 }

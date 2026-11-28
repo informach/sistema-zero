@@ -1,5 +1,6 @@
 import { heapStats } from 'bun:jsc'
 import { expect, test } from 'bun:test'
+import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createCanvas } from '@napi-rs/canvas'
 import {
@@ -220,9 +221,12 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
   paint.fillStyle = '#2a6bb4'
   paint.fillRect(16, 0, 16, 16)
   const art = new Map([['folha', sheet as unknown as CanvasImageSource]])
-  function play(scene: PintaRegionSceneWire) {
+  function play(scene: PintaRegionSceneWire, control = false) {
     Bun.gc(true)
     const before = heapStats()
+    // A real retained buffer proves the counter still rejects excessive allocation.
+    const probe = control ? new Uint8Array(12 * 1024 * 1024).fill(7) : null
+    ;(globalThis as Record<string, unknown>).__pintaMemoryControl = probe
     const world = readRegionPhaserWorld({ [scene.id]: scene }, scene.id)
     const player = createRegionPhaserPlayer(world)
     for (let frame = 1; frame <= 30; frame++) {
@@ -239,6 +243,7 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
     return {
       // Measured while `world` is still referenced below.
       retained: after.heapSize + after.extraMemorySize - before.heapSize - before.extraMemorySize,
+      probeBytes: probe?.byteLength ?? 0,
       cellBytes,
       extent: player.scene.cols * player.scene.rows,
       position: player.position,
@@ -252,9 +257,69 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
     cols: PINTA_REGION_LIMITS.maxAxis,
     rows: PINTA_REGION_LIMITS.maxAxis,
   }
-  play(sparseMap(compact)) // warms lazily created module state
-  const small = play(sparseMap(compact))
-  const large = play(sparseMap(widest))
+  const isolated = process.env.PINTA_PHASER_MEMORY_CASE
+  if (isolated) {
+    if (!['compact', 'widest', 'control'].includes(isolated)) throw Error('Unknown memory case')
+    play(sparseMap(compact)) // warms lazily created module state in this fresh process
+    const { pixels, ...sample } = play(
+      sparseMap(isolated === 'widest' ? widest : compact),
+      isolated === 'control',
+    )
+    console.log(
+      `PINTA_MEMORY_SAMPLE:${JSON.stringify({ ...sample, pid: process.pid, pixelsSha256: createHash('sha256').update(pixels).digest('hex'), topColors: new Set(pixels.subarray(0, 4 * 640 * 120)).size })}`,
+    )
+    return
+  }
+  function sample(kind: 'compact' | 'widest' | 'control') {
+    // bun test shares one global heap across files. Other tests' GC/JIT/native finalizers
+    // must not become the memory attributed to the extent of this particular world.
+    const child = spawnSync(
+      process.execPath,
+      [
+        '--no-env-file',
+        'test',
+        import.meta.path,
+        '--test-name-pattern',
+        '^a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, never by its extent$',
+      ],
+      {
+        env: { ...process.env, PINTA_PHASER_MEMORY_CASE: kind },
+        encoding: 'utf8',
+        windowsHide: true,
+        timeout: 10_000,
+        maxBuffer: 1_000_000,
+      },
+    )
+    expect(child.status, child.stderr).toBe(0)
+    const prefix = 'PINTA_MEMORY_SAMPLE:'
+    const lines = child.stdout.split('\n').filter((line) => line.startsWith(prefix))
+    expect(lines).toHaveLength(1)
+    const result = JSON.parse(lines[0]!.slice(prefix.length)) as {
+      retained: number
+      probeBytes: number
+      cellBytes: number
+      extent: number
+      position: { x: number; y: number }
+      pid: number
+      pixelsSha256: string
+      topColors: number
+    }
+    expect(result.pid).not.toBe(process.pid)
+    return result
+  }
+  const small = sample('compact')
+  const large = sample('widest')
+  const control = sample('control')
+  expect(new Set([small.pid, large.pid, control.pid]).size).toBe(3)
+  console.log(
+    'PINTA_MEMORY_COMPARISON',
+    JSON.stringify({
+      small: small.retained,
+      large: large.retained,
+      control: control.retained,
+      delta: Math.abs(large.retained - small.retained),
+    }),
+  )
   expect(large.extent).toBe(100_000_000)
   // Index storage is the stored chunks, as in the compact map.
   expect(small.cellBytes).toBe(4 * PINTA_REGION_CHUNK_BYTES)
@@ -264,7 +329,9 @@ test('a sparse 10,000 × 10,000 Phaser world allocates and draws by chunks, neve
   const mebibyte = 1024 * 1024
   expect(large.retained).toBeLessThan(8 * mebibyte)
   expect(Math.abs(large.retained - small.retained)).toBeLessThan(2 * mebibyte)
+  expect(control.probeBytes).toBe(12 * mebibyte)
+  expect(control.retained).toBeGreaterThanOrEqual(8 * mebibyte)
   expect(large.position).toEqual(small.position)
-  expect(large.pixels.equals(small.pixels)).toBe(true)
-  expect(new Set(large.pixels.subarray(0, 4 * 640 * 120)).size).toBeGreaterThan(4)
-})
+  expect(large.pixelsSha256).toBe(small.pixelsSha256)
+  expect(large.topColors).toBeGreaterThan(4)
+}, 30_000)

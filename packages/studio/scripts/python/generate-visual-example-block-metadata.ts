@@ -9,8 +9,14 @@ import {
 } from '../../src/examples/python/visualReferenceGames.manifest'
 import { orderPythonAuthoringCodecs } from '../../src/python/blocks/authoring'
 import type { PythonBlockCodec } from '../../src/python/blocks/contract'
-import { PYTHON_PGZERO_CODECS } from '../../src/python/extensions/pgzero/catalog'
-import { PYTHON_RAYLIB_2D_CODECS } from '../../src/python/extensions/raylib2d/catalog'
+import {
+  PYTHON_PGZERO_CODECS,
+  PYTHON_PGZERO_PINTA_SCENE_CODECS,
+} from '../../src/python/extensions/pgzero/catalog'
+import {
+  PYTHON_RAYLIB_2D_CODECS,
+  PYTHON_RAYLIB_2D_PINTA_SCENE_CODECS,
+} from '../../src/python/extensions/raylib2d/catalog'
 import { PYTHON_RAYLIB_3D_CODECS } from '../../src/python/extensions/raylib3d/catalog'
 import { PYTHON_TURTLE_CODECS } from '../../src/python/extensions/turtle/catalog'
 import { PGZERO_EXTENSION } from '../../src/runtime/python/pgzero/contract'
@@ -26,8 +32,8 @@ const EXTENSION_CODECS: Record<string, readonly PythonBlockCodec[]> = Object.ass
   Object.create(null),
   {
     [TURTLE_EXTENSION.id]: PYTHON_TURTLE_CODECS,
-    [PGZERO_EXTENSION.id]: PYTHON_PGZERO_CODECS,
-    [RAYLIB_2D_EXTENSION.id]: PYTHON_RAYLIB_2D_CODECS,
+    [PGZERO_EXTENSION.id]: [...PYTHON_PGZERO_PINTA_SCENE_CODECS, ...PYTHON_PGZERO_CODECS],
+    [RAYLIB_2D_EXTENSION.id]: [...PYTHON_RAYLIB_2D_PINTA_SCENE_CODECS, ...PYTHON_RAYLIB_2D_CODECS],
     [RAYLIB_3D_EXTENSION.id]: PYTHON_RAYLIB_3D_CODECS,
   },
 )
