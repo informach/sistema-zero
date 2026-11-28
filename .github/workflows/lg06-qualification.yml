@@ -1,0 +1,153 @@
+name: LG06 cenarios JavaScript e Python
+on:
+  push:
+    branches: ['ops/lg06-qualification-20261128']
+    paths: ['.github/workflows/lg06-qualification.yml', 'scripts/qa/lg06-qualification/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lg06-qualification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15257262721
+          merge-multiple: true
+          run-id: 46129084968
+          github-token: ${{ github.token }}
+          repository: informach/sistema-zero
+          path: .cache/lg06/image
+      - name: Conferir artefato exato e preparar a release sem ativar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun scripts/qa/lg06-qualification/prepare.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lg06-python-${{ github.run_id }}
+          path: .cache/lg06/qualified/
+          retention-days: 14
+          if-no-files-found: error
+  browser:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [raylib, pgzero, pygame, pinta-2d, pinta-regional]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: bunx --no-install playwright install --with-deps chromium chrome
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-${{ github.run_id }}
+          path: .cache/lg06/qualified
+      - name: Executar a familia no runtime Linux exato
+        run: node scripts/qa/lg06-qualification/run-browser.mjs ${{ matrix.family }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-browser-${{ matrix.family }}-${{ github.run_id }}
+          path: |
+            .cache/lg06/results/
+            packages/studio/.cache/pinta-python-regional-results/
+          retention-days: 14
+  gallery:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-${{ github.run_id }}
+          path: .cache/lg06/qualified
+      - name: Requalificar os 95 jogos e gerar evidencias pelo comando oficial
+        run: |
+          set -euo pipefail
+          DIST=$(node -p "JSON.parse(require('fs').readFileSync('.cache/lg06/qualified/receipt.json')).distributionSha256")
+          bun packages/studio/scripts/python/requalify-gallery.ts --runtime-release "$PWD/.cache/lg06/qualified/release.json" --distribution "$PWD/.cache/lg06/qualified/python/$DIST" --distribution-sha256 "$DIST" --node "$(command -v node)"
+          bun packages/studio/scripts/python/generate-visual-example-block-metadata.ts
+          bun packages/studio/scripts/python/pygame-block-coverage.ts --check
+          node scripts/qa/lg06-qualification/export-gallery.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-gallery-${{ github.run_id }}
+          path: .cache/lg06/gallery/
+          retention-days: 14
+          if-no-files-found: warn
+  scenarios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - run: bun install --frozen-lockfile
+      - run: bunx --no-install playwright install --with-deps chromium
+      - name: Conferir produto Jornada isolamento e exclusividade do Arquipelago
+        working-directory: packages/members
+        run: bun --no-env-file test tests/unit/cenarios-molda-acesso.test.ts tests/unit/cenarios-publicacoes.test.ts tests/integration/cenarios.test.ts tests/integration/cenarios-publicacoes.test.ts
+      - name: Conferir cena completa importacao e preservacao
+        working-directory: packages/studio
+        run: bun --no-env-file test src/core/scene3d/__tests__/moldaFullScenario.contract.test.ts src/core/__tests__/scene3dImport.test.ts src/runtime/scene3dCompatibility.test.ts
+      - name: Executar canais reais JavaScript e descarte
+        working-directory: packages/studio
+        run: bunx --no-install playwright test --config playwright.scene3d-document.config.ts --retries=0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-scenarios-${{ github.run_id }}
+          path: packages/studio/.cache/mission/scene3d-document-results/
+          retention-days: 14

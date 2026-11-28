@@ -1,0 +1,12 @@
+if(process.env.GITHUB_ACTIONS!=='true')throw Error('Heavy qualification runs in GitHub Actions only');
+import fs from 'node:fs';import {spawnSync} from 'node:child_process';import assert from 'node:assert/strict';import path from 'node:path';
+const run=args=>{const r=spawnSync('git',args,{encoding:'utf8',maxBuffer:20e6});assert.equal(r.status,0,r.stderr);return r.stdout.trim()};
+const paths=run(['ls-files','--modified','--others','--exclude-standard']).split('\n').filter(Boolean);
+assert.ok(paths.length>=95,'Expected all 95 visual receipts and their manifests');
+const allowed=p=>p.startsWith('docs/continuity/2026-10-22-python-reference-games-visual-evidence/')||p.startsWith('docs/continuity/2026-10-24-python-pgzero-games-evidence/')||p.startsWith('docs/continuity/2026-10-24-python-raylib-games-evidence/')||/^packages\/studio\/src\/examples\/python\/(visualReferenceGames|pgzeroGames|raylibGames)\.(manifest|blocks\.generated)\.ts$/.test(p);
+assert.ok(paths.every(allowed),'Generated output changed unexpected paths: '+paths.filter(p=>!allowed(p)).join(', '));
+run(['add','--',...paths]);fs.mkdirSync('.cache/lg06/gallery',{recursive:true});
+fs.writeFileSync('.cache/lg06/gallery/generated.patch',run(['diff','--cached','--binary'])+'\n');
+const receipt=JSON.parse(fs.readFileSync('.cache/lg06/qualified/receipt.json','utf8'));
+fs.writeFileSync('.cache/lg06/gallery/receipt.json',JSON.stringify({qualifiedAt:new Date().toISOString(),source:receipt.testedSource,distributionSha256:receipt.distributionSha256,manifestSha256:receipt.manifestSha256,files:paths,visualGames:95,executionLocation:'GitHub Actions'},null,2));
+console.log(JSON.stringify({visualGames:95,changedFiles:paths.length}));
