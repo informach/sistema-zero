@@ -1,0 +1,9 @@
+{
+  "phase": "staging",
+  "target": "staging",
+  "expectedSource": "766777e8ce22c242bdb0c9af16e08a5517896ce8",
+  "buildWorker": true,
+  "readerSource": "31aff73183dc395a4e96cf263350ec49335df0e1",
+  "imageSource": "05ec5d86292bbd9389929bda00aa36606a903beb",
+  "profile": "7c1ad83a48825f00a779bb09cb790fd9fcb91abe40c9c60d52654ab2e2994e3a"
+}

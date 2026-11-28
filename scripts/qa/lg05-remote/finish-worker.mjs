@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { readRequest } from './request.mjs';
+const r = readRequest(), dir = '.cache/lg05-worker-bundle';
+if (!fs.existsSync(path.join(dir, 'worker.js'))) throw Error('Compiled worker missing');
+const config = JSON.parse(fs.readFileSync('scripts/qa/lg05-remote/worker-production.json', 'utf8'));
+config.main = 'worker.js';
+config.no_bundle = true;
+config.minify = false;
+fs.writeFileSync(path.join(dir, 'wrangler.prebuilt.json'), JSON.stringify(config, null, 2));
+const files = Object.fromEntries(fs.readdirSync(dir).sort().map(name => [name, createHash('sha256').update(fs.readFileSync(path.join(dir, name))).digest('hex')]));
+fs.writeFileSync(path.join(dir, 'worker-bundle-receipt.json'), JSON.stringify({ builtAt: new Date().toISOString(), readerSource: r.readerSource, imageSource: r.imageSource, profile: r.profile, workflow: Number(process.env.GITHUB_RUN_ID), workflowSource: process.env.GITHUB_SHA, dryRunPassed: true, executionLocation: 'GitHub Actions', files }, null, 2));

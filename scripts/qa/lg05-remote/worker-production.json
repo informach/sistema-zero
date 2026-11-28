@@ -1,0 +1,112 @@
+{
+  "name": "sistemazero-studio-runtime",
+  "main": "packages/studio-runtime/src/worker.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "PRO_ARTIFACTS",
+      "bucket_name": "sistemazero-studio-artifacts"
+    },
+    {
+      "binding": "PYTHON_INPUTS",
+      "bucket_name": "sistemazero-studio-artifacts"
+    },
+    {
+      "binding": "PYTHON_PREVIEWS",
+      "bucket_name": "sistemazero-studio-artifacts"
+    }
+  ],
+  "containers": [
+    {
+      "class_name": "ProBuildSandbox",
+      "image": "registry.cloudflare.com/bcc0f2d44140e05b69152cba326132f8/sistemazero-studio-runtime-lg05@sha256:8a7bef4a645887de49d90b7f66eebc027a867392eed5c6aee2ed7e827dd04ccf",
+      "instance_type": "standard-2",
+      "max_instances": 50,
+      "name": "sistemazero-studio-runtime-probuildsandbox"
+    },
+    {
+      "class_name": "ThreeDCheckSandbox",
+      "image": "registry.cloudflare.com/bcc0f2d44140e05b69152cba326132f8/sistemazero-studio-runtime-lg05@sha256:8a7bef4a645887de49d90b7f66eebc027a867392eed5c6aee2ed7e827dd04ccf",
+      "instance_type": "standard-4",
+      "max_instances": 10,
+      "name": "sistemazero-studio-runtime-threedchecksandbox"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "CheckSandboxPool",
+        "name": "CheckSandboxPools"
+      },
+      {
+        "class_name": "ProBuildSandbox",
+        "name": "ProBuildSandbox"
+      },
+      {
+        "class_name": "ThreeDCheckSandbox",
+        "name": "ThreeDCheckSandbox"
+      },
+      {
+        "class_name": "PythonInspectionJob",
+        "name": "PythonInspectionJobs"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": [
+        "ProBuildSandbox"
+      ],
+      "tag": "v1"
+    },
+    {
+      "new_sqlite_classes": [
+        "PythonInspectionJob"
+      ],
+      "tag": "v2-python-inspection-jobs"
+    },
+    {
+      "new_sqlite_classes": [
+        "ThreeDCheckSandbox"
+      ],
+      "tag": "v3-three-d-check-sandbox"
+    },
+    {
+      "new_sqlite_classes": [
+        "CheckSandboxPool"
+      ],
+      "tag": "v4-exclusive-check-sandbox-pool"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PYTHON_UPLOAD_RATE_LIMITER",
+      "namespace_id": "27003",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    },
+    {
+      "name": "BUILD_RATE_LIMITER",
+      "namespace_id": "27001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {},
+  "workers_dev": true,
+  "preview_urls": true,
+  "logpush": false,
+  "account_id": "bcc0f2d44140e05b69152cba326132f8"
+}

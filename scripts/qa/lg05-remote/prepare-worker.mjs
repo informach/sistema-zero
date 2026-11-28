@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { readRequest } from './request.mjs';
+const r = readRequest(), candidate = path.resolve('candidate');
+if (execFileSync('git', ['rev-parse', 'HEAD'], { cwd: candidate, encoding: 'utf8' }).trim() !== r.readerSource) throw Error('Worker checkout differs from qualified reader');
+const config = JSON.parse(fs.readFileSync('scripts/qa/lg05-remote/worker-production.json', 'utf8'));
+const image = 'registry.cloudflare.com/bcc0f2d44140e05b69152cba326132f8/sistemazero-studio-runtime-lg05@sha256:8a7bef4a645887de49d90b7f66eebc027a867392eed5c6aee2ed7e827dd04ccf';
+if (config.name !== 'sistemazero-studio-runtime' || Object.keys(config.vars).length || config.containers.length !== 2 || config.containers.some(x => x.image !== image)) throw Error('Worker config differs from qualified image');
+config.main = path.join(candidate, 'packages/studio-runtime/src/worker.ts');
+fs.writeFileSync(path.join(candidate, '.lg05-worker-production.json'), JSON.stringify(config, null, 2));

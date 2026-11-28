@@ -1,0 +1,86 @@
+name: LG05 - provas hospedadas e pacote do Worker
+on:
+  push:
+    branches: [ops/lg05-remote-acceptance-20261128]
+    paths:
+      - '.github/workflows/lg05-remote-acceptance.yml'
+      - 'scripts/qa/lg05-remote/**'
+permissions:
+  contents: read
+concurrency:
+  group: lg05-remote-acceptance
+  cancel-in-progress: false
+jobs:
+  request:
+    runs-on: ubuntu-24.04
+    outputs:
+      build_worker: ${{ steps.request.outputs.build_worker }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: request
+        run: node scripts/qa/lg05-remote/request.mjs
+  hosted:
+    needs: request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global @railway/cli@5.62.1 --no-audit --no-fund
+      - name: Provar tres projecoes, PNGs e aquecimento no executor real
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: node scripts/qa/lg05-remote/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg05-hosted-${{ github.run_id }}
+          path: .cache/lg05/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+  worker-bundle:
+    needs: request
+    if: needs.request.outputs.build_worker == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 31aff73183dc395a4e96cf263350ec49335df0e1
+          path: candidate
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+        working-directory: candidate
+      - run: bun run --cwd packages/studio-runtime check:validation-profile
+        working-directory: candidate
+      - run: node scripts/qa/lg05-remote/prepare-worker.mjs
+      - name: Empacotar Worker sem credenciais de publicacao
+        working-directory: candidate/packages/studio-runtime
+        run: node node_modules/wrangler/bin/wrangler.js deploy --config ../../.lg05-worker-production.json --dry-run --outdir "$GITHUB_WORKSPACE/.cache/lg05-worker-bundle"
+      - run: node scripts/qa/lg05-remote/finish-worker.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lg05-worker-bundle-${{ github.run_id }}
+          path: .cache/lg05-worker-bundle/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
