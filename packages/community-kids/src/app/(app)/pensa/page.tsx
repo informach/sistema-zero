@@ -6,6 +6,7 @@ import {
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { KidsJourneyLockedPensa } from '@/components/kids/kids-journey-locked-pensa'
 import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
+import { KidsPensaAiOff } from '@/components/kids/kids-pensa-ai-off'
 import { KidsPensaUnavailable } from '@/components/kids/kids-pensa-unavailable'
 import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
@@ -53,6 +54,13 @@ export default async function PensaPage({
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsPensaUnavailable} />
   const journey = kidsJourneyAccess(gam.body)
   if (!journey) return <ToolRouteRecado screen={KidsPensaUnavailable} />
+  // Conversa com o Zappy desligada pelos pais: o motivo é da família, não um posto que falta.
+  if (
+    gam.body?.parentControls?.aiChat === false &&
+    hasKidsCapability(journey, 'pensa') &&
+    hasKidsCapability(journey, 'ai')
+  )
+    return <ToolRouteRecado screen={KidsPensaAiOff} />
   if (!hasKidsCapability(journey, 'pensa') || !hasKidsCapability(journey, 'ai')) {
     return <ToolRouteRecado screen={KidsJourneyLockedPensa} />
   }

@@ -125,6 +125,12 @@ describe('áreas separadas no servidor', () => {
     expect(kidsMayAccess(parent, '/auth/profiles', 'POST', 'pai')).toBe(true)
     expect(kidsMayAccess(parent, '/members/parents/children-stats', 'GET', 'pai')).toBe(true)
     expect(kidsMayAccess(parent, '/payments/my', 'GET', 'pai')).toBe(true)
+    // Chaves dos pais por criança (Famílias e Escolas, lote 2): só o responsável.
+    const controls = '/members/parents/children/andre/controls'
+    for (const method of ['GET', 'PUT']) {
+      expect(kidsMayAccess(parent, controls, method, 'pai')).toBe(true)
+      expect(kidsMayAccess(student, controls, method, 'andre')).toBe(false)
+    }
   })
   test('responsável faz os cursos para pais pelos endereços da aula', () => {
     for (const [method, path] of [

@@ -3,6 +3,7 @@ import 'server-only'
 import {
   hasKidsCapability,
   type KidsJourneyAccess,
+  parentAllowsAiChat,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { getEnv } from '../lib/env'
@@ -15,8 +16,15 @@ export function prepareStudioServices() {
   const challenge = getChallengeReadonly().catch(() => null)
   const challengeAccess = checkChallengeAccessReadonly().catch(() => null)
   const credits = getAiCreditsReadonly().catch(() => null)
-  return async (session: Awaited<ReturnType<typeof getSession>>, journey: KidsJourneyAccess) => {
-    const zappyEnabled = Boolean(session && hasKidsCapability(journey, 'ai'))
+  return async (
+    session: Awaited<ReturnType<typeof getSession>>,
+    journey: KidsJourneyAccess,
+    /** A gamificação lida pela página: traz as chaves dos pais. */
+    gamification?: Parameters<typeof parentAllowsAiChat>[0],
+  ) => {
+    // Conversa com o Zappy desligada pelos pais: some o Zappy E a descrição com ajuda dele.
+    const aiChatOff = !parentAllowsAiChat(gamification)
+    const zappyEnabled = Boolean(session && hasKidsCapability(journey, 'ai') && !aiChatOff)
     const [access, creditsResult, voiceProfile] = await Promise.all([
       challengeAccess,
       zappyEnabled ? credits : null,
@@ -33,6 +41,7 @@ export function prepareStudioServices() {
     const profile = voiceProfile?.status === 200 ? voiceProfile.body?.profile : null
     return {
       zappyEnabled,
+      aiChatOff,
       aiCredits: creditsResult?.status === 200 ? (creditsResult.body ?? null) : null,
       narrationEnabled: Boolean(getEnv().ELEVENLABS_API_KEY),
       voiceInputEnabled: profile?.id === session?.id && profile?.voiceInputEnabled === true,

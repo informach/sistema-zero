@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Aba Limites na página do filho (28/11/2026, Famílias e Escolas, lote 2)
+
+A página do filho ganhou a aba **Limites** (tela B12 da proposta), entre Aparelhos e No jogo
+(`?aba=limites`). `_components/child-limits.tsx` lê e grava as chaves pela rota fina
+`app/api/parents/children/[id]/controls` (`requireParentGateAccountOnly`); a chave grava ao tocar e
+volta ao que era se não gravar. Neste lote só a "Conversa com o Zappy"; Clube, ranking, sequência e
+tempo entram nos lotes 3 e 4. Perfil não encontrado (404) mostra um recado sem "tente de novo".
+Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
+recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
+Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
+
 ## Área dos pais: os cursos para pais à venda (25/11/2026, Lote 6)
 
 Canvas "pais-inicio", "pais-cursos" e "pais-curso-fechado" (frente de embaixadores).

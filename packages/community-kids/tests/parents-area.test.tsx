@@ -367,12 +367,13 @@ describe('a página do filho', () => {
     expect(window.location.search).toBe('?aba=aparelhos')
   })
 
-  test('as quatro abas: Progresso, Aparelhos, No jogo e Perfil', () => {
+  test('as cinco abas: Progresso, Aparelhos, Limites, No jogo e Perfil', () => {
     install()
     renderChild(true, 'progresso')
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Progresso',
       'Aparelhos',
+      'Limites',
       'No jogo',
       'Perfil',
     ])

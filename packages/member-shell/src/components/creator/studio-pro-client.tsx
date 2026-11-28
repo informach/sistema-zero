@@ -67,6 +67,7 @@ function StudioProClientSession({
   projectId,
   taskId = null,
   zappyEnabled = false,
+  aiChatOff = false,
   pintaOwned = false,
   moldaOwned = false,
   challenge = null,
@@ -81,6 +82,8 @@ function StudioProClientSession({
   taskId?: string | null
   /** Capacidade de oferta derivada no servidor; o BFF mantém o gate autoritativo. */
   zappyEnabled?: boolean
+  /** Os pais desligaram a conversa com o Zappy (Kids): sem a descrição com ajuda dele. */
+  aiChatOff?: boolean
   pintaOwned?: boolean
   moldaOwned?: boolean
   challenge?: { key: string; title: string } | null
@@ -170,7 +173,8 @@ function StudioProClientSession({
     narrationEnabled,
     outline: taskOutline,
   })
-  const share = useStudioShare(challenge, audience === 'kids' || zappyEnabled)
+  // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
+  const share = useStudioShare(challenge, audience === 'kids' ? !aiChatOff : zappyEnabled)
   const handleActivity = useStudioActivity(taskSession, false)
   const tutor = useKidsStudioTutor({
     viewerId,

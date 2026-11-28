@@ -17,7 +17,7 @@ export type AiFeature = 'pensa-chat' | 'pensa-synthesis' | 'studio-describe' | '
  */
 export type AiQuotaResult =
   | { allowed: true; credits?: AiCreditsView }
-  | { allowed: false; scope: 'day' | 'month'; credits?: AiCreditsView }
+  | { allowed: false; scope: 'day' | 'month' | 'parent'; credits?: AiCreditsView }
 export type StrictAiQuotaResult = AiQuotaResult | { allowed: false; scope: 'unavailable' }
 
 /**
@@ -40,11 +40,7 @@ export async function consumeAiQuota(
     }
     const body = res.body as AiUsageConsumeView
     if (body.allowed) return { allowed: true, credits: body.credits }
-    return {
-      allowed: false,
-      scope: body.scope === 'month' ? 'month' : 'day',
-      credits: body.credits,
-    }
+    return { allowed: false, scope: refusalScope(body.scope), credits: body.credits }
   } catch (error) {
     console.error('[ai-quota] falha ao consumir — liberando', { feature, error })
     return { allowed: true }
@@ -69,19 +65,21 @@ export async function consumeAiQuotaStrict(
     }
     const body = res.body as AiUsageConsumeView
     if (body.allowed) return { allowed: true, credits: body.credits }
-    return {
-      allowed: false,
-      scope: body.scope === 'month' ? 'month' : 'day',
-      credits: body.credits,
-    }
+    return { allowed: false, scope: refusalScope(body.scope), credits: body.credits }
   } catch (error) {
     console.error('[ai-quota] falha ao consumir — bloqueando', { feature, error })
     return { allowed: false, scope: 'unavailable' }
   }
 }
 
+/** Qual teto (ou chave) recusou: `parent` = os pais desligaram a conversa com o Zappy. */
+function refusalScope(scope: AiUsageConsumeView['scope']): 'day' | 'month' | 'parent' {
+  return scope === 'month' || scope === 'parent' ? scope : 'day'
+}
+
 /** Copy da recusa (tom Zappy, público inclui crianças) por escopo. */
-export function aiQuotaMessage(scope: 'day' | 'month'): string {
+export function aiQuotaMessage(scope: 'day' | 'month' | 'parent'): string {
+  if (scope === 'parent') return 'Seus responsáveis desligaram a conversa com o Zappy por enquanto.'
   return scope === 'day'
     ? 'Por hoje a gente já pensou bastante! Amanhã tem mais ✨'
     : 'Uau, você usou toda a ajuda do Zappy deste mês! No mês que vem tem mais ✨'

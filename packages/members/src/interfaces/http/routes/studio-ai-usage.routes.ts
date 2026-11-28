@@ -3,6 +3,10 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import { assertAdultCreativeAccess } from '../../../application/adult-journey/adult-creative-access'
 import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { StudioAiUsageService } from '../../../application/ai-usage/studio-ai-usage.service'
+import {
+  AI_CHAT_OFF_MESSAGE,
+  type ParentControlsService,
+} from '../../../application/parent-controls/parent-controls.service'
 import { StudioAiUnavailableError } from '../../../domain/ai-usage/studio-ai.errors'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
@@ -15,6 +19,8 @@ export function studioAiUsageRoutes(deps: {
   internalToken?: string
   accessCheck: AccessCheckService
   adultJourney?: AdultJourneyService
+  /** Chaves dos pais: a conversa desligada recusa reservas novas da criança. */
+  parentControls?: Pick<ParentControlsService, 'aiChatAllowed'>
 }) {
   return new Elysia({ prefix: '/members/internal/studio-ai' })
     .onTransform(({ headers }) => {
@@ -51,6 +57,12 @@ export function studioAiUsageRoutes(deps: {
           )
             throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo')
         }
+        if (
+          (action.operation === 'reserve' || action.operation === 'dispatch') &&
+          deps.parentControls &&
+          !(await deps.parentControls.aiChatAllowed(actor))
+        )
+          throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
         const context = actor.audience === 'adult' ? { audience: 'adult' as const } : {}
         switch (action.operation) {
           case 'reserve':

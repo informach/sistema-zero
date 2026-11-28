@@ -9,6 +9,7 @@ import {
   CalendarDays,
   Monitor,
   Pencil,
+  ShieldCheck,
   Sparkles,
   TreePalm,
 } from 'lucide-react'
@@ -24,6 +25,7 @@ import { profileAgeOn } from '@/lib/profile-age'
 import { grantIsLive } from '@/lib/study-access-view'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
+import { ChildLimits } from '../../_components/child-limits'
 import { ChildProgress } from '../../_components/child-progress'
 import { ParentShell } from '../../_components/parent-shell'
 import { LevelChip, PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-ui'
@@ -42,6 +44,7 @@ export type { ChildTab }
 const TABS: { id: ChildTab; label: string; icon: typeof Monitor }[] = [
   { id: 'progresso', label: 'Progresso', icon: Sparkles },
   { id: 'aparelhos', label: 'Aparelhos', icon: Monitor },
+  { id: 'limites', label: 'Limites', icon: ShieldCheck },
   { id: 'jogo', label: 'No jogo', icon: TreePalm },
   { id: 'perfil', label: 'Perfil', icon: Pencil },
 ]
@@ -77,6 +80,7 @@ export function ChildClient({
   const tabRefs = useRef<Record<ChildTab, HTMLButtonElement | null>>({
     progresso: null,
     aparelhos: null,
+    limites: null,
     jogo: null,
     perfil: null,
   })
@@ -238,7 +242,7 @@ export function ChildClient({
           </button>
         </p>
       )}
-      {/* No celular as quatro abas dividem a largura em duas linhas; do `sm` em diante, a
+      {/* No celular as abas dividem a largura em duas colunas; do `sm` em diante, a
           pílula de sempre. */}
       <div
         role="tablist"
@@ -293,6 +297,14 @@ export function ChildClient({
           onGrants={onGrants}
           studentDestination={studentEntry}
         />
+      </div>
+      <div
+        role="tabpanel"
+        id="painel-limites"
+        aria-labelledby="tab-limites"
+        hidden={tab !== 'limites'}
+      >
+        {tab === 'limites' ? <ChildLimits profileId={profile.id} name={profile.name} /> : null}
       </div>
       <div role="tabpanel" id="painel-jogo" aria-labelledby="tab-jogo" hidden={tab !== 'jogo'}>
         {tab === 'jogo' ? <ArquipelagoDoFilho perfilId={profile.id} nome={profile.name} /> : null}

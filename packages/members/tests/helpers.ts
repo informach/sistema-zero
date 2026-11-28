@@ -78,6 +78,7 @@ import { ListMyCoursesService } from '../src/application/list-my-courses/list-my
 import { LiveTeacherNotesService } from '../src/application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from '../src/application/manage-entitlement/manage-entitlement.service'
 import { MarkLessonCompleteService } from '../src/application/mark-lesson-complete/mark-lesson-complete.service'
+import { ParentControlsService } from '../src/application/parent-controls/parent-controls.service'
 import { ParentReportPrefsService } from '../src/application/parent-report/report-prefs.service'
 import { PensaProjectService } from '../src/application/pensa/project.service'
 import { PensaTeamService } from '../src/application/pensa/team.service'
@@ -165,6 +166,7 @@ import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
+import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
 import { InMemoryToolUsageRepository } from './fakes/tool-usage-in-memory'
 
@@ -293,6 +295,9 @@ export function buildApp(
   // Curso ao vivo: as vagas (grants) das oficinas, semeáveis por teste.
   const liveLessonAccess = new InMemoryLiveLessonAccess(courses)
   const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
+  // Chaves dos pais (lote 2 de Famílias e Escolas): a posse do perfil é semeada no teste.
+  const parentControlsRepo = new InMemoryParentControlsRepository()
+  const parentControls = new ParentControlsService(parentControlsRepo, clock)
   const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneySnapshots)
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
   const checkAccess = new CheckAccessService(
@@ -670,6 +675,7 @@ export function buildApp(
       ),
       consumeAiUsage,
       aiCredits,
+      parentControls,
       zappy: opts.zappy,
       getCertificate: new GetCertificateService(
         checkAccess,
@@ -695,6 +701,7 @@ export function buildApp(
         kidsJourneyQuery,
         kidsJourneyProfiles,
         adultJourney,
+        parentControls,
       ),
       getChallenge: new GetChallengeService(gamification, challengeConfig, clock),
       getStudioUnlocks,
@@ -822,8 +829,10 @@ export function buildApp(
           kidsJourneyQuery,
           kidsJourneyProfiles,
           adultJourney,
+          parentControls,
         ),
         credits: aiCredits,
+        parentControls,
         internalToken: opts.internalToken,
       }
     })(),
@@ -1007,6 +1016,7 @@ export function buildApp(
   })
 
   return {
+    parentControlsRepo,
     cenariosRepo,
     kidsJourneySnapshots,
     kidsJourneyProfiles,

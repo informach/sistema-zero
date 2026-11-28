@@ -83,7 +83,7 @@ export default async function EstudioPage({
     )
   }
   const { tier } = gate
-  const services = await readServices(session, journey)
+  const services = await readServices(session, journey, gam.body)
   // Exemplos prontos (vitrine + "Exemplos clássicos") aparecem SÓ p/ a EQUIPE
   // interna (superadmin/admin/staff), enquanto a usuária valida o catálogo — o
   // cliente segue sem eles. Deriva do PAPEL da conta, não do rank: uma criança

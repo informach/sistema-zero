@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/members
 
+## Chaves dos pais por criança (28/11/2026, Famílias e Escolas, lote 2)
+
+Tabela `parent_controls` (migration `0177`): uma linha por PERFIL com as chaves da aba Limites da
+área dos pais (conversa com o Zappy, sequência, Clube, ranking, limite por dia, aviso antes do fim).
+Sem linha vale `DEFAULT_PARENT_CONTROLS` (`@sistemazero/core/parent-controls`): tudo ligado e sem
+limite, a plataforma de antes. `ParentControlsService`:
+- `GET|PUT /members/parents/children/:profileId/controls`: só a CONTA (sessão de perfil e
+  `x-auth-kids-context: student` recebem 403; suporte só lê); a posse é conferida em
+  `kids_journey_earned` (perfil + conta); perfil de outra família = 404. O perfil-padrão das contas
+  antigas (id = conta) também tem chaves.
+- `aiChatAllowed(actor)`: equipe e adulto passam; no Kids lê a chave do perfil. Aplicada em
+  `/ai-usage/consume` (recusa 200 `{allowed:false, scope:'parent'}`, sem consumir), na pergunta
+  nova ao Zappy (`/internal/zappy/questions`, 403), na reserva/despacho de `studio-ai/usage` (403)
+  e no `canGenerate` do Pensa Kids. Frase única `AI_CHAT_OFF_MESSAGE`.
+- `GetGamificationService` (Kids, não equipe) devolve `parentControls` junto e NÃO mexe nas
+  conquistas: o Zappy conquistado continua conquistado na Jornada (o review mostrou que tirar `ai`
+  das capacidades fazia a Jornada pedir de novo um prêmio já ganho). Quem usa IA confere a chave.
+  Falha ao ler as chaves derruba a leitura (nunca libera a IA por engano).
+- Posse do perfil: `kids_journey_earned` e, sem a linha (perfil criado sem a política publicada),
+  a reserva `AuthGateway.verifyProfileOwnership` (`POST /auth/internal/profiles/ownership`).
+- Testes: `tests/integration/parent-controls.test.ts`, `tests/unit/studio-ai-usage-parent-controls.test.ts`
+  e o SQL em `tests/db/parent-controls.repository.test.ts` (`TEST_DATABASE_URL`).
+
 ## Política aceita no resgate de presente (27/11/2026)
 
 `POST /members/webhooks/grant-manual`, `mode: offer` e `useOfferAccessPolicy: true`, aceita

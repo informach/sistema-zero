@@ -504,6 +504,27 @@ export const ChildrenStatsQuery = t.Object({
   audience: t.Optional(AUDIENCE),
 })
 
+/** `/members/parents/children/:profileId/controls`: o perfil da criança. */
+export const ParentChildParams = t.Object({ profileId: UUID })
+
+/**
+ * Corpo de `PUT /members/parents/children/:profileId/controls` (chaves dos pais). Só as chaves
+ * conhecidas e pelo menos uma; o serviço confere de novo pela régua do core.
+ */
+export const ParentControlsBody = t.Object(
+  {
+    aiChat: t.Optional(t.Boolean()),
+    streak: t.Optional(t.Boolean()),
+    clube: t.Optional(t.Boolean()),
+    ranking: t.Optional(t.Boolean()),
+    dailyLimitMinutes: t.Optional(
+      t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
+    ),
+    limitWarning: t.Optional(t.Boolean()),
+  },
+  { additionalProperties: false, minProperties: 1 },
+)
+
 /** Corpo de `PUT /members/parents/report-prefs` — opt-out do resumo semanal. */
 export const ParentReportPrefsBody = t.Object({
   disabled: t.Boolean(),

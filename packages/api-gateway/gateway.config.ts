@@ -2906,6 +2906,30 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
+    // Chaves dos pais por criança (aba Limites; Famílias e Escolas, lote 2). O members confere a
+    // posse do perfil pela conta e recusa a sessão de perfil; a política Kids já deixa só o
+    // responsável alcançar /members/parents/*.
+    {
+      id: 'members-parent-child-controls-get',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/controls',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-parent-child-controls-put',
+      methods: ['PUT'],
+      pathPattern: '/members/parents/children/:profileId/controls',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'members-course-detail',
       methods: ['GET'],

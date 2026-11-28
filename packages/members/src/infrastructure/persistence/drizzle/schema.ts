@@ -147,6 +147,35 @@ export const profilePreferences = members.table(
   ],
 )
 
+/**
+ * Chaves dos pais por criança (aba Limites da área dos pais; frente Famílias e Escolas, lote 2).
+ * Sem linha = `DEFAULT_PARENT_CONTROLS` do core (tudo ligado, sem limite), que é a plataforma de
+ * antes das chaves. Só a conta dona do perfil grava; a criança nunca escreve aqui.
+ */
+export const parentControls = members.table(
+  'parent_controls',
+  {
+    userId: uuid('user_id').primaryKey(),
+    accountId: uuid('account_id').notNull(),
+    aiChat: boolean('ai_chat').notNull().default(true),
+    streak: boolean('streak').notNull().default(true),
+    clube: boolean('clube').notNull().default(true),
+    ranking: boolean('ranking').notNull().default(true),
+    dailyLimitMinutes: integer('daily_limit_minutes'),
+    limitWarning: boolean('limit_warning').notNull().default(true),
+    /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    index('parent_controls_account_idx').on(table.accountId),
+    check(
+      'parent_controls_daily_limit_check',
+      sql`${table.dailyLimitMinutes} is null or (${table.dailyLimitMinutes} between 15 and 720 and ${table.dailyLimitMinutes} % 15 = 0)`,
+    ),
+  ],
+)
+
 const xid8 = customType<{ data: string; driverData: string }>({
   dataType: () => 'xid8',
 })

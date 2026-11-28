@@ -74,7 +74,7 @@ export default async function EstudioProPage({
   }
   // A página é protegida pelo proxy, mas mantém o redirect defensivo para URL direta.
   if (!access.allowed) redirect('/estudio')
-  const services = await readServices(session, journey)
+  const services = await readServices(session, journey, gam.body)
 
   return (
     <StudioProClient

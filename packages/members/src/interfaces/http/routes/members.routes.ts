@@ -45,6 +45,10 @@ import type { IssueCertificateService } from '../../../application/issue-certifi
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
 import type { MarkLessonCompleteService } from '../../../application/mark-lesson-complete/mark-lesson-complete.service'
+import {
+  AI_CHAT_OFF_MESSAGE,
+  type ParentControlsService,
+} from '../../../application/parent-controls/parent-controls.service'
 import type { ParentReportPrefsService } from '../../../application/parent-report/report-prefs.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
 import type { GetPublicProfileService } from '../../../application/profiles/get-public-profile.service'
@@ -101,6 +105,8 @@ import {
   LessonIdParams,
   MaterialDownloadBody,
   MissionSlugParams,
+  ParentChildParams,
+  ParentControlsBody,
   ParentReportPrefsBody,
   PintaSubmissionBody,
   PublicProfileParams,
@@ -138,6 +144,8 @@ function idempotencyKey(headers: Record<string, string | undefined>): string | u
 }
 
 export interface MembersRoutesDeps {
+  /** Chaves dos pais por criança; sem elas (testes antigos), nada é desligado. */
+  parentControls?: ParentControlsService
   moradaHouse?: MoradaHouseService
   buyMoradaPiece?: BuyMoradaPieceService
   adultJourney?: AdultJourneyService
@@ -257,6 +265,16 @@ export function membersRoutes(deps: MembersRoutesDeps) {
     if (headers['x-auth-impersonator-id']) {
       throw new AccessDeniedError('Impersonação não pode conversar com o Zappy')
     }
+  }
+  const requireParentControls = () => {
+    if (!deps.parentControls)
+      throw new AccessDeniedError('As chaves dos pais ainda não estão disponíveis.')
+    return deps.parentControls
+  }
+  // Só a conta do responsável: o gateway manda `x-auth-account-id` apenas em sessão de perfil.
+  const assertParentSession = (headers: Record<string, string | undefined>) => {
+    if (headers['x-auth-account-id'] || headers['x-auth-kids-context'] === 'student')
+      throw new AccessDeniedError('Só os responsáveis mudam as chaves da criança.')
   }
   const zappyActorAccess = async (actor: {
     userId: string
@@ -410,6 +428,26 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               body.feature.startsWith('pensa') ? 'pensa' : 'studio',
             )
           }
+          // Conversa com IA desligada pelos pais: recusa de DOMÍNIO, como a cota (o BFF mostra o
+          // recado e não chama o provedor). Nada é consumido.
+          if (
+            query.audience !== 'adult' &&
+            deps.parentControls &&
+            !(await deps.parentControls.aiChatAllowed({
+              userId: resolveUserId(headers),
+              accountId: resolveAccountId(headers),
+              privileged: isPrivilegedActor(headers),
+            }))
+          ) {
+            const credits = await deps.aiCredits.execute(resolveAccountId(headers), false)
+            return {
+              allowed: false,
+              scope: 'parent' as const,
+              usedDay: credits.dayLimit - credits.dayRemaining,
+              usedMonth: credits.monthLimit - credits.monthRemaining,
+              credits,
+            }
+          }
           return deps.consumeAiUsage.execute(
             resolveAccountId(headers),
             body.feature,
@@ -462,6 +500,9 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, body }) => {
           assertMemberShellConsumer(headers['x-consumer-id'])
           await zappyActorAccess(body.actor)
+          // Pergunta nova só com a conversa liberada pelos pais (completar a já aceita segue).
+          if (deps.parentControls && !(await deps.parentControls.aiChatAllowed(body.actor)))
+            throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
           return zappy().reserve({
             userId: body.actor.userId,
             accountId: body.actor.accountId,
@@ -994,6 +1035,33 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           }
         },
         { query: ChildrenStatsQuery },
+      )
+      // Chaves dos pais por criança (aba Limites da área dos pais). A conta vem do header
+      // confiável; sessão de perfil (a criança) é recusada; o serviço confere a posse do perfil.
+      .get(
+        '/parents/children/:profileId/controls',
+        async ({ headers, params }) => {
+          const parentControls = requireParentControls()
+          assertParentSession(headers)
+          return {
+            controls: await parentControls.read(resolveUserId(headers), params.profileId),
+          }
+        },
+        { params: ParentChildParams },
+      )
+      .put(
+        '/parents/children/:profileId/controls',
+        async ({ headers, params, body }) => {
+          const parentControls = requireParentControls()
+          assertParentSession(headers)
+          if (headers['x-auth-impersonator-id'])
+            throw new AccessDeniedError('A sessão de suporte permite somente consultar.')
+          const accountId = resolveUserId(headers)
+          return {
+            controls: await parentControls.save(accountId, params.profileId, body, accountId),
+          }
+        },
+        { params: ParentChildParams, body: ParentControlsBody },
       )
       // Preferência do REPORT SEMANAL dos pais (opt-out). Keyada na CONTA — em
       // sessão de perfil o userId é o perfil e não acha pref nenhuma (a criança

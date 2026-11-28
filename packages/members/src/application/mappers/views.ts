@@ -197,6 +197,8 @@ export interface GamificationMeView {
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
+  /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
+  parentControls?: import('@sistemazero/core/parent-controls').ParentControls
   xp: number
   /** Revisão curta das ferramentas do Estúdio; presente na vitrine kids. */
   studioUnlockRevision?: string

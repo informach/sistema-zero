@@ -1,0 +1,280 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
+import { AI_CHAT_OFF_MESSAGE } from '../../src/application/parent-controls/parent-controls.service'
+import { buildApp, grantCommunity } from '../helpers'
+
+// Chaves dos pais por criança (frente Famílias e Escolas, lote 2): a conta lê e grava; a criança
+// nunca; a conversa desligada some das capacidades e é recusada nas portas de IA.
+
+const TOKEN = 'internal-token-16-chars!!'
+
+function ids() {
+  return { accountId: randomUUID(), profileId: randomUUID() }
+}
+
+function parentHeaders(accountId: string, extra: Record<string, string> = {}) {
+  return {
+    'content-type': 'application/json',
+    'x-internal-token': TOKEN,
+    'x-auth-user-id': accountId,
+    'x-auth-kids-context': 'parent',
+    ...extra,
+  }
+}
+
+function childHeaders(profileId: string, accountId: string) {
+  return {
+    'content-type': 'application/json',
+    'x-internal-token': TOKEN,
+    'x-auth-user-id': profileId,
+    'x-auth-account-id': accountId,
+    'x-auth-kids-context': 'student',
+  }
+}
+
+function controlsUrl(profileId: string) {
+  return `http://local/members/parents/children/${profileId}/controls`
+}
+
+describe('chaves dos pais: leitura e gravação', () => {
+  test('sem nada gravado, vale o padrão; a conta grava e lê de volta', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+
+    const first = await ctx.app.handle(
+      new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
+    )
+    expect(first.status).toBe(200)
+    expect(await first.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+
+    const saved = await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ aiChat: false, dailyLimitMinutes: 60 }),
+      }),
+    )
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toEqual({
+      controls: { ...DEFAULT_PARENT_CONTROLS, aiChat: false, dailyLimitMinutes: 60 },
+    })
+    expect(ctx.parentControlsRepo.rows.get(profileId)?.updatedBy).toBe(accountId)
+
+    const again = await ctx.app.handle(
+      new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
+    )
+    expect((await again.json()).controls.aiChat).toBe(false)
+  })
+
+  test('o perfil-padrão das contas antigas (id igual ao da conta) também tem chaves', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const accountId = randomUUID()
+    ctx.parentControlsRepo.admitKidsProfile(accountId, accountId)
+    const res = await ctx.app.handle(
+      new Request(controlsUrl(accountId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ aiChat: false }),
+      }),
+    )
+    expect(res.status).toBe(200)
+  })
+
+  test('perfil de outra família responde 404 e não grava nada', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, randomUUID())
+    for (const method of ['GET', 'PUT'] as const) {
+      const res = await ctx.app.handle(
+        new Request(controlsUrl(profileId), {
+          method,
+          headers: parentHeaders(accountId),
+          ...(method === 'PUT' ? { body: JSON.stringify({ aiChat: false }) } : {}),
+        }),
+      )
+      expect(res.status).toBe(404)
+    }
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
+  })
+
+  test('a criança não lê nem grava; o suporte só consulta', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const asChild = await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: childHeaders(profileId, accountId),
+        body: JSON.stringify({ aiChat: true }),
+      }),
+    )
+    expect(asChild.status).toBe(403)
+    const childRead = await ctx.app.handle(
+      new Request(controlsUrl(profileId), { headers: childHeaders(profileId, accountId) }),
+    )
+    expect(childRead.status).toBe(403)
+    const support = await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId, { 'x-auth-impersonator-id': randomUUID() }),
+        body: JSON.stringify({ aiChat: false }),
+      }),
+    )
+    expect(support.status).toBe(403)
+    const supportRead = await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        headers: parentHeaders(accountId, { 'x-auth-impersonator-id': randomUUID() }),
+      }),
+    )
+    expect(supportRead.status).toBe(200)
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
+  })
+
+  test('pedido vazio, chave desconhecida ou limite fora da régua é recusado', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    for (const body of [{}, { outra: true }, { dailyLimitMinutes: 61 }, { aiChat: 'nao' }]) {
+      const res = await ctx.app.handle(
+        new Request(controlsUrl(profileId), {
+          method: 'PUT',
+          headers: parentHeaders(accountId),
+          body: JSON.stringify(body),
+        }),
+      )
+      expect(res.status === 400 || res.status === 422).toBe(true)
+    }
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
+  })
+})
+
+describe('chaves dos pais: a conversa com IA desligada', () => {
+  test('a gamificação traz a chave dos pais e não mexe nas conquistas da Jornada', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    ctx.kidsJourneySnapshots.earned.set(profileId, {
+      level: 'coder',
+      capabilities: ['studio', 'ai', 'pensa'],
+      courseAccess: { entry: [], expanded: [], reward: [] },
+    })
+    const read = async () =>
+      (await (
+        await ctx.app.handle(
+          new Request('http://local/members/gamification/me?audience=kids', {
+            headers: childHeaders(profileId, accountId),
+          }),
+        )
+      ).json()) as {
+        kidsJourney: { earned: { capabilities: string[] } }
+        parentControls?: { aiChat: boolean }
+      }
+
+    const before = (await read()).kidsJourney.earned.capabilities
+    expect(before).toContain('ai')
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ aiChat: false }),
+      }),
+    )
+    // O Zappy conquistado continua conquistado: quem usa IA confere a chave.
+    expect((await read()).kidsJourney.earned.capabilities).toEqual(before)
+    expect(ctx.kidsJourneySnapshots.earned.get(profileId)?.capabilities).toContain('ai')
+    // A tela recebe o motivo: desligado pelos pais, não um posto que falta.
+    expect((await read()).parentControls?.aiChat).toBe(false)
+  })
+
+  test('falha ao ler as chaves derruba a leitura em vez de liberar a IA', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    ctx.kidsJourneySnapshots.earned.set(profileId, {
+      level: 'coder',
+      capabilities: ['ai'],
+      courseAccess: { entry: [], expanded: [], reward: [] },
+    })
+    ctx.parentControlsRepo.failReads = true
+    const res = await ctx.app.handle(
+      new Request('http://local/members/gamification/me?audience=kids', {
+        headers: childHeaders(profileId, accountId),
+      }),
+    )
+    expect(res.status).toBeGreaterThanOrEqual(500)
+  })
+
+  test('o consumo de IA recusa com o escopo dos pais e não gasta crédito', async () => {
+    const ctx = buildApp({ internalToken: TOKEN, aiLimits: { daily: 5, monthly: 50 } })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ aiChat: false }),
+      }),
+    )
+    const res = await ctx.app.handle(
+      new Request('http://local/members/ai-usage/consume', {
+        method: 'POST',
+        headers: childHeaders(profileId, accountId),
+        body: JSON.stringify({ feature: 'studio-describe' }),
+      }),
+    )
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as {
+      allowed: boolean
+      scope: string
+      usedDay: number
+      credits: { dayRemaining: number }
+    }
+    expect(body).toMatchObject({ allowed: false, scope: 'parent', usedDay: 0 })
+    expect(body.credits.dayRemaining).toBe(5)
+
+    // O irmão sem a chave desligada continua usando normalmente.
+    const sibling = randomUUID()
+    const siblingRes = await ctx.app.handle(
+      new Request('http://local/members/ai-usage/consume', {
+        method: 'POST',
+        headers: childHeaders(sibling, accountId),
+        body: JSON.stringify({ feature: 'studio-describe' }),
+      }),
+    )
+    expect(((await siblingRes.json()) as { allowed: boolean }).allowed).toBe(true)
+  })
+
+  test('a pergunta nova ao Zappy é recusada com o recado dos pais', async () => {
+    const ctx = buildApp({ internalToken: TOKEN })
+    const { accountId, profileId } = ids()
+    grantCommunity(ctx.entitlements, { userId: accountId, communityKey: 'estudio-completo' })
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ aiChat: false }),
+      }),
+    )
+    const res = await ctx.app.handle(
+      new Request('http://local/members/internal/zappy/questions', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-internal-token': TOKEN,
+          'x-consumer-id': 'member-shell',
+        },
+        body: JSON.stringify({
+          actor: { userId: profileId, accountId, privileged: false },
+          projectId: 'meu-jogo',
+          clientMessageId: randomUUID(),
+          question: 'Como faço o personagem pular?',
+          programmingLanguage: 'javascript',
+        }),
+      }),
+    )
+    expect(res.status).toBe(403)
+    expect(JSON.stringify(await res.json())).toContain(AI_CHAT_OFF_MESSAGE)
+  })
+})

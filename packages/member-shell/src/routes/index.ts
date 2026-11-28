@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { isContentFingerprint } from '@sistemazero/core/creations'
+import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
@@ -1369,6 +1370,52 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   }
 
   /**
+   * Chaves dos pais de UM filho (aba Limites da página do filho; Famílias e Escolas, lote 2).
+   * Tela EXCLUSIVA dos pais: o shim do KIDS gateia com `requireParentGateAccountOnly`. O id
+   * precisa ser de um perfil da PRÓPRIA conta (`profiles.list()`), e o members confere de novo.
+   */
+  const parentChildControls = {
+    GET: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const { id } = await ctx.params
+      const denied = await requireOwnChild(id)
+      if (denied) return denied
+      const { status, body } = await members.getChildControls(id)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+    PUT: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { id } = await ctx.params
+      const patch = parseParentControlsPatch(await req.json().catch(() => null))
+      if (!patch) {
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          { status: 400 },
+        )
+      }
+      const denied = await requireOwnChild(id)
+      if (denied) return denied
+      const { status, body } = await members.setChildControls(id, patch)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+  }
+
+  /** O perfil é da própria conta? Senão 404, sem dizer se ele existe em outra família. */
+  async function requireOwnChild(id: string): Promise<Response | null> {
+    const list = await profiles.list()
+    if (list.status !== 200) {
+      return NextResponse.json(list.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
+        status: list.status,
+      })
+    }
+    if ((list.body?.profiles ?? []).some((profile) => profile.id === id)) return null
+    return NextResponse.json(
+      { error: { code: 'NOT_FOUND', message: 'Perfil não encontrado.' } },
+      { status: 404 },
+    )
+  }
+
+  /**
    * Embaixador do presente (auto-cadastro). O corpo do referrals passa INTEIRO: `shareUrls`
    * (`{ kids, adult }`, 20/10/2026) e o `shareUrl` antigo (Kids) chegam ao cartão como vieram.
    * Quem pode chamar é decidido no shim de cada app: o Kids gateia com
@@ -2001,6 +2048,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     childrenStats,
     familyAvatars,
     parentReportPrefs,
+    parentChildControls,
     ambassadorMe,
     lessonPosition,
     quizAttempts,

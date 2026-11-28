@@ -522,7 +522,7 @@ export function createStudioZappyRoutes(deps: {
         audience === 'adult'
           ? !learnerIdentity(user, 'adult') ||
             !gamification.body?.journey?.capabilities.includes('ai')
-          : !isStudioZappyAllowed(user, kids)
+          : !isStudioZappyAllowed(user, kids, gamification.body)
       )
         return error('ZAPPY_NOT_ENABLED', 403)
       // O tutor oferece os MESMOS blocos que a paleta: os conquistados nos cursos (a equipe

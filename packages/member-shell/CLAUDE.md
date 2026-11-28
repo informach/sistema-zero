@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Chaves dos pais por criança (28/11/2026, Famílias e Escolas, lote 2)
+
+`shell.routes.parentChildControls` (GET/PUT): o BFF confere que o id é de um perfil da PRÓPRIA conta
+(`profiles.list()`, senão 404 sem chamar o members) e o PUT valida o pedido pela régua do core
+(`parseParentControlsPatch`). Clients `members.getChildControls`/`setChildControls`.
+`AiUsageConsumeView.scope` ganhou `'parent'` (os pais desligaram a conversa com o Zappy), e o
+`consumeAiQuota[Strict]` o devolve com a frase própria (`aiQuotaMessage('parent')`).
+**As portas de IA conferem a chave, não a Jornada:** `parentAllowsAiChat(body)` (`lib/kids-journey-access`,
+só `aiChat === false` desliga) entra em `readKidsCapabilities` (quando pede `ai`) e em
+`isStudioZappyAllowed(session, journey, body)` (rotas do Zappy e do construtor Pro). Os clientes do
+Estúdio ganharam `aiChatOff`: no Kids a descrição com o Zappy some com a chave desligada.
+Testes: `tests/parent-child-controls-route.test.ts`, `tests/parent-ai-chat-gates.test.ts` e o fim de
+`tests/creative-apps-access.test.ts`.
+
 ## LG05 — contrato único da oficina e destinos (27/11/2026)
 
 `lib/pinta-workshop-capabilities.ts` define leitor causal 8, gravador 8 e teto nativo 9. A montagem real do Pinta usa esse contrato em Kids, adulto e Arquipélago. O BFF verifica e sela as variantes sem perder dados. Não há flag nem gravador antigo paralelo; o canal legado 6 continua para os contextos isolados que o exigem. Leitura/importação e migração dos documentos anteriores ficam na autoridade comum. A implantação segue a ordem leitor compatível → imagem/serviços → gravador; fonte preparada não equivale a publicação.

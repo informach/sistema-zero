@@ -42,6 +42,7 @@
     "./learning/scene": "./src/learning/scene/index.ts",
     "./avatar": "./src/avatar/index.ts",
     "./palette": "./src/palette/index.ts",
+    "./parent-controls": "./src/parent-controls/index.ts",
     "./profiles": "./src/profiles/index.ts",
     "./morada": "./src/morada/index.ts",
     "./morada/schema": "./src/morada/schema.ts"

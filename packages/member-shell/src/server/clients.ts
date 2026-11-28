@@ -1297,6 +1297,28 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     enrollAmbassador(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador', { method: 'POST', body: {} })
     },
+    /** Chaves dos pais de UM filho (aba Limites) — atrás do portão dos pais. */
+    getChildControls(
+      profileId: string,
+    ): Promise<
+      GatewayResponse<{ controls: import('@sistemazero/core/parent-controls').ParentControls }>
+    > {
+      return gw.gatewayFetch(`/members/parents/children/${encodeURIComponent(profileId)}/controls`)
+    },
+    setChildControls(
+      profileId: string,
+      patch: import('@sistemazero/core/parent-controls').ParentControlsPatch,
+    ): Promise<
+      GatewayResponse<{ controls: import('@sistemazero/core/parent-controls').ParentControls }>
+    > {
+      return gw.gatewayFetch(
+        `/members/parents/children/${encodeURIComponent(profileId)}/controls`,
+        {
+          method: 'PUT',
+          body: patch,
+        },
+      )
+    },
     setParentReportPrefs(disabled: boolean): Promise<GatewayResponse<ParentReportPrefsView>> {
       return gw.gatewayFetch('/members/parents/report-prefs', {
         method: 'PUT',

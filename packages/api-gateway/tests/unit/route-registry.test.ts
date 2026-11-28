@@ -609,3 +609,22 @@ test('Lote 7: "começaram o curso do presente" é POST staff+ do members, com co
     'members-admin-course-starts',
   )
 })
+
+test('Famílias e Escolas, lote 2: chaves dos pais por criança, conta ativa e sem papel', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/controls'
+  const get = registry.resolve('GET', path, 'v1')
+  expect(get?.route).toMatchObject({
+    id: 'members-parent-child-controls-get',
+    service: 'members',
+    authorize: { statuses: ['active'] },
+  })
+  expect(get?.route.authorize?.roles).toBeUndefined()
+  expect(get?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
+  const put = registry.resolve('PUT', path, 'v1')?.route
+  expect(put).toMatchObject({ id: 'members-parent-child-controls-put', service: 'members' })
+  expect(put?.maxBodyBytes).toBeGreaterThan(0)
+  expect(registry.resolve('POST', path, 'v1')?.route.id).toBeUndefined()
+})

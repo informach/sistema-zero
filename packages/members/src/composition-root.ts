@@ -101,6 +101,7 @@ import { LiveTeacherNotesService } from './application/live-course/teacher-notes
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
 import { MarkLessonCompleteService } from './application/mark-lesson-complete/mark-lesson-complete.service'
 import { MasteryService } from './application/mastery/mastery.service'
+import { ParentControlsService } from './application/parent-controls/parent-controls.service'
 import { ParentReportPrefsService } from './application/parent-report/report-prefs.service'
 import { SendParentReportsService } from './application/parent-report/send-parent-reports.service'
 import { GetPensaFunnelService } from './application/pensa/pensa-funnel.service'
@@ -927,6 +928,12 @@ export async function createApplication(env: Env): Promise<Application> {
   const roomRepo = new DrizzleRoomRepository(db)
   const preferencesRepository = new DrizzleProfilePreferencesRepository(db)
   const preferences = new ProfilePreferencesService(preferencesRepository, clock)
+  // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
+  const parentControls = new ParentControlsService(
+    new DrizzleParentControlsRepository(db),
+    clock,
+    authGateway?.verifyProfileOwnership?.bind(authGateway),
+  )
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).
   // Nasce aqui porque o "envio em dia" das seções lê os rascunhos da fase.
   const creationsRepo = new DrizzleCreationsRepository(db)
@@ -1000,6 +1007,7 @@ export async function createApplication(env: Env): Promise<Application> {
     kidsJourneyQuery,
     kidsJourneyProfiles,
     adultJourney,
+    parentControls,
   )
   const getAvatar = new GetAvatarService(avatarRepo, gamificationRepo)
   const getAvatarsByProfiles = new GetAvatarsByProfilesService(
@@ -1475,6 +1483,7 @@ export async function createApplication(env: Env): Promise<Application> {
       getRankingLeaderboard,
       childrenStats,
       parentReportPrefs,
+      parentControls,
       getAvatar,
       buyAvatarPart,
       equipAvatar,
@@ -1516,6 +1525,7 @@ export async function createApplication(env: Env): Promise<Application> {
       accessCheck,
       getGamification,
       credits: aiCredits,
+      parentControls,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     adultProfiles: { service: adultProfile, internalToken: env.INTERNAL_API_TOKEN },
@@ -1876,4 +1886,5 @@ import { GalleryDeliveryService } from './application/learning/gallery-delivery.
 import { PlatformActionService } from './application/learning/platform-action.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { ProfilePreferencesService } from './application/profile-preferences/profile-preferences.service'
+import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleProfilePreferencesRepository } from './infrastructure/persistence/drizzle/profile-preferences.repository'
