@@ -1,0 +1,55 @@
+name: LG06 cena completa nos dois leitores
+on:
+  push:
+    branches: ['ops/lg06-full-scene-20261128']
+    paths: ['.github/workflows/lg06-full-scene.yml', 'scripts/qa/lg06-qualification/**', 'packages/studio/src/testing/**', 'packages/studio/e2e-runtime/molda-full*.ts', 'packages/studio/scripts/serve-molda-full-proof.ts', 'packages/studio/playwright.molda-full*.ts', 'experiments/studio-python-runtime/moldaFullFixture.ts', 'experiments/studio-python-runtime/fixtures.ts']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  full-scene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LG06_FULL_SCENE_PROJECTS: ${{ github.workspace }}/packages/studio/.cache/lg06/full-scene/result.json
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Formatar apenas as provas novas
+        run: |
+          bunx --no-install biome check --write packages/studio/src/testing/moldaFullScenarioFixture.ts packages/studio/src/testing/moldaFullScenario.browser.ts packages/studio/scripts/serve-molda-full-proof.ts packages/studio/e2e-runtime/molda-full-scene.spec.ts packages/studio/playwright.molda-full.config.ts experiments/studio-python-runtime/moldaFullFixture.ts packages/studio/e2e-runtime/molda-full-python.spec.ts packages/studio/playwright.molda-full-python.config.ts
+          mkdir -p .cache/lg06/full-format
+          git add --intent-to-add -- packages/studio/src/testing/moldaFullScenario.browser.ts packages/studio/scripts/serve-molda-full-proof.ts packages/studio/e2e-runtime/molda-full-scene.spec.ts packages/studio/playwright.molda-full.config.ts experiments/studio-python-runtime/moldaFullFixture.ts packages/studio/e2e-runtime/molda-full-python.spec.ts packages/studio/playwright.molda-full-python.config.ts
+          git diff --binary --full-index -- packages/studio/src/testing/moldaFullScenarioFixture.ts packages/studio/src/testing/moldaFullScenario.browser.ts packages/studio/scripts/serve-molda-full-proof.ts packages/studio/e2e-runtime/molda-full-scene.spec.ts packages/studio/playwright.molda-full.config.ts experiments/studio-python-runtime/moldaFullFixture.ts packages/studio/e2e-runtime/molda-full-python.spec.ts packages/studio/playwright.molda-full-python.config.ts > .cache/lg06/full-format/format.patch
+      - working-directory: packages/studio
+        run: bunx --no-install playwright install --with-deps chromium chrome
+      - name: Compilar a cena autoral com PNG real e carregar no JavaScript
+        working-directory: packages/studio
+        run: bunx --no-install playwright test --config playwright.molda-full.config.ts --retries=0
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/qualified
+      - run: node scripts/qa/lg06-qualification/verify-reused-artifact.mjs
+      - name: Executar os projetos Classic e Pro do importador real no Python qualificado
+        run: node scripts/qa/lg06-qualification/run-browser.mjs full-scene
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-full-scene-${{ github.run_id }}
+          path: |
+            packages/studio/.cache/lg06/
+            .cache/lg06/full-format/
+            .cache/lg06/results/
+          retention-days: 14
