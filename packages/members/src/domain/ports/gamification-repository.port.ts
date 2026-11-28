@@ -438,9 +438,8 @@ export interface GamificationRepository {
    */
   claimMission(input: ClaimMissionInput): Promise<ClaimMissionResult>
 
-  // ── Proteção de sequência (streak-freeze + férias) ────────────────────────
-  /** Compra 1 protetor de sequência com moedas (idempotente por chave; máx por aluno). */
-  buyStreakFreeze(input: BuyStreakFreezeInput): Promise<BuyStreakFreezeResult>
+  // ── Proteção de sequência (protetor grátis do mês + férias) ───────────────
+  // A compra com moedas saiu em 28/11/2026 (Famílias e Escolas, lote 3; a rota responde 410).
   /** Define (ou limpa, com `from=to=null`) a janela de férias do perfil. */
   setVacation(
     userId: string,
@@ -528,14 +527,3 @@ export interface ClaimMissionResult {
 
 /** Teto de protetores acumuláveis (anti-hoarding) — espelha o plano. */
 export const MAX_STREAK_FREEZES = 5
-
-export interface BuyStreakFreezeInput {
-  userId: string
-  audience: CourseAudience
-  price: number
-  idempotencyKey: string
-  now: Date
-}
-export type BuyStreakFreezeResult =
-  | { ok: true; freezes: number; balance: number }
-  | { ok: false; code: 'INSUFFICIENT_BALANCE' | 'MAX_FREEZES'; freezes: number; balance: number }

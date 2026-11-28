@@ -51,6 +51,8 @@ interface Props {
    * COMEMORAÇÃO (ao concluir, a aula atual já destravou a próxima). `null` na última.
    */
   nextLessonHref: string | null
+  /** Os pais esconderam a sequência de dias (Famílias e Escolas, lote 3): a comemoração não mostra o fogo. */
+  streakHidden?: boolean
   /** Rótulo do watermark do player de vídeo (kids = "Perfil <id8>", sem PII do responsável). */
   viewerWatermark: string | null
   /** Id da sessão (perfil ativo no kids) — isola o rascunho LOCAL do Estúdio por perfil. */
@@ -89,6 +91,7 @@ function ResumedLessonPlayer({
   course,
   lesson,
   nextLessonHref,
+  streakHidden = false,
   viewerWatermark,
   viewerId,
   ratingViewer,
@@ -235,6 +238,7 @@ function ResumedLessonPlayer({
       lessonId: lesson.id,
       courseSlug: course.slug,
       showActivityRequirement: false,
+      streakHidden,
       viewerWatermark,
       viewerId,
       voiceInput,
@@ -277,6 +281,7 @@ function ResumedLessonPlayer({
       helpLinks,
       refreshLesson,
       lessonDrafts,
+      streakHidden,
     ],
   )
 
@@ -393,6 +398,7 @@ function ResumedLessonPlayer({
           progressAfter={celebration.progressAfter}
           publicationPending={celebration.publicationPending}
           gamification={celebration.gamification}
+          streakHidden={streakHidden}
           // Próxima na ORDEM (ignora a trava): concluir esta aula já liberou a próxima.
           nextHref={nextLessonHref}
           courseHref={courseHref}

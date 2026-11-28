@@ -92,17 +92,14 @@ describe('Equipe interna — Zappy Coins ilimitadas (moedas virtuais)', () => {
     expect(await room.listInventory(STAFF_USER, 'kids')).toContain('floresta')
   })
 
-  test('compra protetor de sequência sem saldo → sucesso (unlimited)', async () => {
+  test('protetor de sequência não é mais vendido, nem para a equipe (410)', async () => {
     const { app } = buildApp()
-    const buy = await readJson(
-      await post(
-        app,
-        '/members/gamification/streak-freeze/buy?audience=kids',
-        roleHeaders('admin'),
-      ),
+    const res = await post(
+      app,
+      '/members/gamification/streak-freeze/buy?audience=kids',
+      roleHeaders('admin'),
     )
-    expect(buy.freezes).toBe(1)
-    expect(buy.unlimited).toBe(true)
+    expect(res.status).toBe(410)
   })
 
   test('customer sem saldo continua 402 (sem regressão)', async () => {

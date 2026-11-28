@@ -6,9 +6,9 @@
 ## Como retomar
 
 - **Lote atual:** 3, sequência sem perda, conversas e aviso.
-- **Situação:** a fazer. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI que cobre os três ainda não tinha terminado em 28/11/2026, conferir.
-- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`) e começar o Lote 3 pela seção dele em `PLANO.md` e pelas decisões do Lote 3 registradas abaixo.
-- **Trabalho sem commit:** nenhum desta frente.
+- **Situação:** revisado; falta commit e push. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
+- **Próximo passo exato:** commit e push do Lote 3; conferir o CI (`gh run list --branch staging`) e começar o Lote 4 pela seção dele em `PLANO.md`.
+- **Trabalho sem commit:** o Lote 3 inteiro (lista de arquivos no fim da seção do Lote 3, abaixo). Se esta máquina parar antes do push, recomece o lote no outro computador.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -22,7 +22,7 @@
 | 0 | Preparação e registro | push | `de893bf4a` | acompanhar | Só documentos; o push levou junto 18 commits de outras sessões (docs da LG05 e `palco-gravacao`, testes do pacote verdes). |
 | 1 | Papéis em um lugar só | push | `2e04fa2bb` | | Typecheck de core, auth e api-gateway fica com o CI. Cerca de 90 arquivos ainda têm cópia da lista e migram quando o pacote for mexido. |
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
-| 3 | Sequência sem perda, conversas e aviso | a fazer | | | |
+| 3 | Sequência sem perda, conversas e aviso | revisado | | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 4 | Tempo de uso com limite (B12) | a fazer | | | |
 | 5 | Habilidades no manifesto | a fazer | | | |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
@@ -101,11 +101,30 @@ Marque `[x]` ao concluir. Toda tarefa de código inclui os testes dela. Todo lot
 Arquivos do lote: `packages/core/src/parent-controls`, `packages/core/package.json`, `packages/core/tests/parent-controls.test.ts`; no members, `schema.ts`, `migrations/0177_parent_controls.sql`, `meta/0177_snapshot.json`, `meta/_journal.json`, a porta, o repositório, `application/parent-controls`, `members.routes.ts`, `studio-ai-usage.routes.ts`, `pensa.routes.ts`, `dtos.ts`, `server.ts`, `composition-root.ts`, `get-gamification.service.ts`, `mappers/views.ts`, `CLAUDE.md` e os testes (`helpers.ts`, `fakes/parent-controls-in-memory.ts`, `integration/parent-controls.test.ts`, `unit/studio-ai-usage-parent-controls.test.ts`, `db/parent-controls.repository.test.ts`); na borda, `gateway.config.ts` e dois testes; no member-shell, `clients.ts`, `lib/types.ts`, `routes/index.ts`, `CLAUDE.md` e o teste da rota; no Kids, `parent-routes.ts`, `crianca/[id]/child-client.tsx`, `_components/child-limits.tsx`, `api/parents/children/[id]/controls`, `components/kids/kids-pensa-ai-off.tsx`, `(app)/pensa/page.tsx`, `kids-journey-locked-product.tsx` (erro de digitação "suos"), `CLAUDE.md` e os testes `child-limits.test.tsx` e `parents-area.test.tsx`.
 
 ### Lote 3: sequência sem perda, conversas e aviso
-- [ ] Sai a compra do protetor; moedas dos protetores guardados devolvidas
-- [ ] Sequência como contador simples, sem perda
-- [ ] Chave dos pais para desligar a sequência
-- [ ] Lista de com quem cada filho conversa
-- [ ] Aviso para a criança de que os pais acompanham
+- [x] Sai a compra do protetor: o members responde 410 `STREAK_FREEZE_RETIRED` (a rota fica para o app antigo receber a recusa clara), o serviço, o método do repositório, o preço e o erro de máximo saíram; o Kids e a comunidade adulta perderam o botão e a rota do BFF. Os protetores já guardados seguem valendo, sem devolução (regra 9 mudou, ver decisões)
+- [x] Sequência como contador simples, sem perda: o domínio já não tirava nada (faltar recomeça a contagem; XP, moedas, conquistas e o recorde ficam); a frase "para manter o fogo aceso" virou convite ("o fogo ganha mais um dia") e o cartão do protetor diz que faltar não tira nada
+- [x] Chave dos pais "Dias seguidos" na aba Limites ("Mostrar a sequência de dias para <nome>"); desligada, o fogo some do menu (computador e celular), do cartão da Jornada, do recorde em Meu perfil, do cartão do protetor e da comemoração da aula, e as conquistas de dias seguidos somem da vitrine, da comemoração e do quiz (`parentShowsStreak` no core: só `streak === false` esconde; `isStreakBadge` no member-shell)
+- [ ] ~~Lista de com quem cada filho conversa~~: foi para o Lote 20 (hoje a criança só conversa com a equipe; a lista da tela é dos professores e profissionais das instituições)
+- [x] Aviso para a criança no Início ("Seus responsáveis acompanham. Eles veem o que você faz aqui. É para ajudar você."), só em sessão de criança; na aba Limites, "<nome> sabe que você acompanha". O tempo de uso entra na frase no Lote 4
+- [x] Corrigido também o erro de digitação "Suos próximos cursos" no Início
+- [x] Testes: core 5 do arquivo, members 2.538, member-shell 2.941, Kids 1.775, comunidade adulta 125, `route-registry` da borda 29 (sem falha)
+- [x] Biome sem erro nos arquivos do lote
+- [x] `bun run ci` (sem erro; só os avisos que já existiam)
+- [x] `code-review` em `high`: 2 importantes (duas chaves gravando juntas podiam deixar a tela diferente do salvo, agora uma grava por vez; a comemoração anunciaria "Semana em chamas" com a sequência escondida, agora as conquistas de dias seguidos somem também da vitrine e do quiz) e 3 menores (a barra do celular ficava sem número sem o fogo, agora o XP fica; "não tira nada" virou "a contagem recomeça, e nada do que você ganhou sai"; o comentário da borda dizia que a compra existia), todos corrigidos e testados
+- [ ] Commit e push
+
+Arquivos do lote: `packages/core/src/parent-controls/index.ts` e o teste; no members,
+`gamification.errors.ts`, `error-handler.ts`, `members.routes.ts`, `composition-root.ts`, `coins.ts`,
+`gamification-repository.port.ts`, `gamification.repository.ts`, `buy-streak-freeze.service.ts`
+(apagado), `CLAUDE.md` e os testes (`helpers.ts`, `fakes/in-memory.ts`, `integration/gamification`,
+`integration/privileged-coins`, `unit/catalog-conformance`); no member-shell, `streak-widget.tsx`,
+`celebration.tsx`, `routes/index.ts`, `server/clients.ts`, `lib/types.ts`, `lesson-player-context.tsx`, `lesson-ui/quiz.tsx`, `lib/badge-info.ts` e `CLAUDE.md`;
+na borda, o comentário em `gateway.config.ts`; no Kids, `streak-protection.tsx`, `creator-journey-card.tsx`, `badge-showcase.tsx`, `family-watch-notice.tsx`
+(novo), `(app)/page.tsx`, `(app)/perfil/page.tsx`, a página e o cliente da aula, `child-limits.tsx`,
+`lib/gamification-prices.ts` e `api/members/gamification/streak-freeze/buy` (apagados), `CLAUDE.md`
+e os testes (`parent-streak.test.tsx` novo, `child-limits`, `journey-canonical-ui`); na comunidade
+adulta, `progresso/progress-client.tsx`, a rota `api/members/gamification/streak-freeze/buy` (apagada)
+e `CLAUDE.md`.
 
 ### Lote 4: tempo de uso com limite (B12)
 - [ ] Tabela de eventos por perfil e dia (molde do `arquipelago-api`)
@@ -163,6 +182,7 @@ Arquivos do lote: `packages/core/src/parent-controls`, `packages/core/package.js
 ### Lote 12: degrau da família e travas
 - [ ] Resolvedor do degrau no core
 - [ ] Trava do ranking geral e da liga
+- [ ] Chave dos pais "Deixar <nome> aparecer no ranking" na aba Limites (coluna `parent_controls.ranking`, já criada no Lote 2), valendo no ranking e na liga
 - [ ] Trava do Arquipélago
 - [ ] Trava do Mural dos Criadores (fim da passagem livre da chave-mestra)
 - [ ] Teste: nenhum tipo de matrícula de hoje perde acesso
@@ -194,6 +214,7 @@ Arquivos do lote: `packages/core/src/parent-controls`, `packages/core/package.js
 
 ### Lote 17: mural da instituição (C4)
 - [ ] Mural como marca do espaço
+- [ ] Chave dos pais "Deixar <nome> participar do Clube dos Criadores" na aba Limites (coluna `parent_controls.clube`, já criada no Lote 2), valendo no hub
 - [ ] Acesso pelo vínculo, também na publicação Kids
 - [ ] BFF e páginas sem o nome fixo
 - [ ] Trocar de mural
@@ -213,6 +234,7 @@ Arquivos do lote: `packages/core/src/parent-controls`, `packages/core/package.js
 
 ### Lote 20: recados da instituição (B11, C6, D5)
 - [ ] Conversas da instituição
+- [ ] "Com quem eles conversam" na área dos pais (tela B6) e na aba Limites, lido das conversas da instituição e de `teacher_threads` (veio do Lote 3)
 - [ ] Profissional fala com a família, nunca com a criança
 - [ ] Gestão abre conversas com registro
 - [ ] Recados na bateria de isolamento
@@ -302,12 +324,18 @@ Abertas:
 | 28/11/2026 | 1 | O enum `auth.user_role` do schema do auth continua escrito à mão, com teste de igualdade | É histórico de migration; importar do core no schema arriscaria o `drizzle-kit`. |
 | 28/11/2026 | 2 (desenho) | A tabela `parent_controls` (members) nasce com todas as chaves da tela B12: conversa com o Zappy, Clube, ranking, sequência, limite por dia e aviso antes do fim. Sem linha = tudo como hoje (ligado, sem limite) | Os lotes 3 e 4 só passam a usar as colunas, sem outra migration. |
 | 28/11/2026 | 2 (desenho) | A posse do perfil para os pais mudarem as chaves é conferida em `kids_journey_earned` (perfil + conta, gravado na admissão do perfil) | O members não pode confiar no id que vem do navegador; perfil ainda não admitido responde 404. |
-| 28/11/2026 | 2 (desenho) | Com a conversa desligada, a leitura da gamificação Kids tira `ai` das capacidades devolvidas (sem mexer no que está gravado) e as três portas de IA recusam também no servidor | Um ponto só faz o Zappy sumir da tela e o Pensa recusar, e as portas seguram quem chamar direto. |
+| 28/11/2026 | 2 (desenho, mudada no review) | Com a conversa desligada, a gamificação Kids devolve `parentControls` e NÃO mexe nas conquistas; as portas de IA (members e BFF) conferem a chave | Tirar `ai` das capacidades fazia a Jornada pedir de novo um prêmio já ganho. |
+| 28/11/2026 | 3 | Os protetores de sequência já guardados continuam valendo e as moedas NÃO voltam (a regra 9 adotada no plano dizia que voltavam) | O protetor guardado não força o retorno; só a VENDA pressiona. Devolver mexeria em saldo de todas as crianças sem pedido. Muda a regra 9; a Helena pode pedir a devolução. |
+| 28/11/2026 | 3 | A compra do protetor sai também da comunidade adulta | O servidor é o mesmo para os dois públicos; o botão adulto passaria a dar erro. O protetor grátis do mês e a pausa continuam nos dois. |
+| 28/11/2026 | 3 | O Lote 3 fica com a sequência sem compra e sem aviso de perda, a chave dos pais da sequência e o aviso de que os pais acompanham. As chaves do ranking e do Clube vão para os lotes 12 e 17, e a lista "com quem conversa" para o Lote 20 | Ranking e Clube dependem das travas do degrau e do mural da instituição; a lista mostra professores e profissionais, que só existem a partir das instituições. |
+| 28/11/2026 | 3 | A sequência continua contando dias SEGUIDOS (faltar recomeça a contagem); "não tira nada" quer dizer que XP, moedas, conquistas e o recorde ficam, e a frase diz isso | Trocar por um total de dias mudaria o sentido das conquistas de 7, 30, 60, 180 e 365 dias e dos bônus de marco. Se a Helena quiser o total, vira tarefa própria. |
+| 28/11/2026 | 3 | Com a sequência escondida, as conquistas de dias seguidos também somem (vitrine, comemoração e quiz); continuam guardadas e voltam quando a chave liga | "Semana em chamas: 7 dias seguidos" traria de volta a contagem que os pais esconderam. |
+| 28/11/2026 | 3 | O aviso para a criança diz "Seus responsáveis acompanham" (a tela diz "Sua mãe acompanha") e só fala do tempo de uso quando ele passar a ser gravado (Lote 4) | A plataforma não sabe quem é o responsável; a frase não promete o que os pais ainda não veem. |
 
 ## O que depende da Helena
 
 - A promoção para a produção, quando tudo estiver muito bem testado na staging. A staging é da sessão (criar o serviço `institutions`, variáveis, banco e conferências, pela CLI e pelos MCPs do Railway).
-- Confirmar ou mudar as nove regras adotadas.
+- Confirmar ou mudar as nove regras adotadas (a 9 mudou no Lote 3: protetores guardados seguem valendo, sem devolução das moedas) e a leitura do Lote 3 de que a sequência segue contando dias seguidos (o que não sai é o que foi ganho).
 
 ## Fora do código
 

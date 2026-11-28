@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## O protetor de sequência não é mais vendido (28/11/2026, Famílias e Escolas, lote 3)
+
+O ECA Digital veda mecanismo pago que force o retorno da criança. `POST
+/members/gamification/streak-freeze/buy` responde **410 `STREAK_FREEZE_RETIRED`** para todos os
+públicos (a rota fica para o app antigo receber uma recusa clara); saíram o
+`BuyStreakFreezeService`, o `buyStreakFreeze` do repositório e do falso, o `STREAK_FREEZE_PRICE`
+e o `MaxFreezesError`. Os protetores já guardados seguem valendo e as moedas NÃO voltam (decisão
+registrada em `docs/familias-e-escolas/CONTROLE.md`). O protetor grátis do mês, o teto
+`MAX_STREAK_FREEZES` e as férias continuam. O enum `spend_streak_freeze` fica (histórico do
+extrato). A chave dos pais `streak` (de `parent_controls`) só esconde a sequência na tela; a
+contagem continua sendo gravada. Testes: `tests/integration/gamification.test.ts` e
+`tests/integration/privileged-coins.test.ts`.
+
 ## Chaves dos pais por criança (28/11/2026, Famílias e Escolas, lote 2)
 
 Tabela `parent_controls` (migration `0177`): uma linha por PERFIL com as chaves da aba Limites da
@@ -2500,8 +2513,8 @@ estender o streak). Atividade ANTERIOR às migrations não tem marco retroativo
   e o mês **só é marcado quando o grátis ENTRA** (06/2026): aluno no teto (5) na 1ª
   atividade não tem o mês queimado — o grátis continua disponível numa atividade futura em
   que haja espaço (antes o marcador avançava com o +1 descartado pelo teto, perdendo o
-  benefício do mês). Compra de freeze via `buyStreakFreeze`
-  (`STREAK_FREEZE_PRICE`, teto `MAX_STREAK_FREEZES` = 5). `advanceStreak`/`effectiveStreak`/
+  benefício do mês). A compra de freeze com moedas SAIU em 28/11/2026 (410, ver o topo); o teto
+  `MAX_STREAK_FREEZES` = 5 segue valendo para o grátis do mês. `advanceStreak`/`effectiveStreak`/
   `freezesNeeded`/`inVacation` no domain puro consomem/projetam os protetores; `effectiveStreak`
   é o streak de EXIBIÇÃO (projeta 0 quando a cobertura acabou, sem zerar o persistido) — usado
   no `GET /gamification/me` E na área dos pais (`GetChildrenStatsService`, full review 06/2026:

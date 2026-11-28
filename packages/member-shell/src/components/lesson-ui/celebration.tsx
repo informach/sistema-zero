@@ -5,7 +5,7 @@ import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Flame, Gift, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { badgeInfo } from '../../lib/badge-info'
+import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
 import { cn } from '../../lib/cn'
 import { TROPHY_BADGE_SLUGS } from '../../lib/room-catalog'
 import type { CourseProgressView, GamificationDelta } from '../../lib/types'
@@ -21,6 +21,8 @@ interface LessonCelebrationProps {
   publicationPending: boolean
   /** Delta de XP/streak/badges vindo NA resposta do complete; `null` = sem gamificação. */
   gamification: GamificationDelta | null
+  /** Os pais desligaram a sequência de dias (Famílias e Escolas, lote 3): o fogo não aparece. */
+  streakHidden?: boolean
   nextHref: string | null
   courseHref: string
   onClose: () => void
@@ -40,6 +42,7 @@ export function LessonCelebration({
   progressAfter,
   publicationPending,
   gamification,
+  streakHidden = false,
   nextHref,
   courseHref,
   onClose,
@@ -85,7 +88,7 @@ export function LessonCelebration({
         </p>
 
         {gamification && gamification.xpAwarded > 0 ? (
-          <GamificationDeltaPanel gamification={gamification} />
+          <GamificationDeltaPanel gamification={gamification} streakHidden={streakHidden} />
         ) : null}
 
         <div className="mt-6 flex items-center gap-3">
@@ -128,10 +131,17 @@ export function LessonCelebration({
 }
 
 /** Seção de recompensas REAIS do backend: +XP, +moedas, fogo do streak, baú e badges. */
-function GamificationDeltaPanel({ gamification }: { gamification: GamificationDelta }) {
+function GamificationDeltaPanel({
+  gamification,
+  streakHidden,
+}: {
+  gamification: GamificationDelta
+  streakHidden: boolean
+}) {
   const { xpAwarded, streak, unitCompleted, badgesUnlocked } = gamification
   const coinsAwarded = gamification.coinsAwarded ?? 0
   const badges = badgesUnlocked
+    .filter((b) => !(streakHidden && isStreakBadge(b.slug)))
     .map((b) => ({ slug: b.slug, info: badgeInfo(b.slug) }))
     .filter((b): b is { slug: string; info: NonNullable<ReturnType<typeof badgeInfo>> } =>
       Boolean(b.info),
@@ -148,17 +158,19 @@ function GamificationDeltaPanel({ gamification }: { gamification: GamificationDe
             <ZappyCoin className="size-4" />+{coinsAwarded}
           </span>
         ) : null}
-        <span
-          className={cn(
-            'inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 [font-family:var(--font-display)] font-bold text-sm',
-            streak.extended
-              ? 'kid-pop border-(--sz-hot) text-(--sz-hot)'
-              : 'border-border text-muted-foreground',
-          )}
-        >
-          <Flame className={cn('size-4', streak.extended && 'fill-current')} />
-          {streak.current} {streak.current === 1 ? 'dia' : 'dias'}
-        </span>
+        {streakHidden ? null : (
+          <span
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 [font-family:var(--font-display)] font-bold text-sm',
+              streak.extended
+                ? 'kid-pop border-(--sz-hot) text-(--sz-hot)'
+                : 'border-border text-muted-foreground',
+            )}
+          >
+            <Flame className={cn('size-4', streak.extended && 'fill-current')} />
+            {streak.current} {streak.current === 1 ? 'dia' : 'dias'}
+          </span>
+        )}
       </div>
 
       {gamification.coinsCapped ? (

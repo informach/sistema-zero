@@ -1122,12 +1122,6 @@ export interface MissionClaimResult {
   coinsAwarded: number
   coinBalance: number
 }
-export interface StreakFreezeResult {
-  freezes: number
-  balance: number
-  /** `true` = equipe (passe livre): moedas virtuais ilimitadas — a UI mostra ∞. */
-  unlimited?: boolean
-}
 export interface VacationResult {
   vacationFrom: string | null
   vacationTo: string | null

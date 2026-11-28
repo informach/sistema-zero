@@ -1,7 +1,8 @@
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { Flame, Lock, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import type { GamificationMeView } from '@/lib/types'
-import { badgeInfo } from './badges'
+import { badgeInfo, isStreakBadge } from './badges'
 import { KidsSectionHeader } from './kids-section-header'
 
 const UNLOCK_DATE = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' })
@@ -21,7 +22,10 @@ const PILULA =
  * recorde de dias viram pílulas brancas à direita do título.
  */
 export function BadgeShowcase({ gamification }: { gamification: GamificationMeView }) {
+  // Com a sequência escondida pelos pais, as conquistas de dias seguidos também saem da vitrine.
+  const showStreak = parentShowsStreak(gamification)
   const badges = gamification.badges
+    .filter((b) => showStreak || !isStreakBadge(b.slug))
     .map((b) => ({ ...b, info: badgeInfo(b.slug) }))
     .filter((b): b is typeof b & { info: NonNullable<ReturnType<typeof badgeInfo>> } =>
       Boolean(b.info),
@@ -39,7 +43,7 @@ export function BadgeShowcase({ gamification }: { gamification: GamificationMeVi
               <Sparkles className="size-4 text-primary" aria-hidden />
               {gamification.xp} XP
             </span>
-            {gamification.streak.best > 0 ? (
+            {gamification.streak.best > 0 && showStreak ? (
               <span className={PILULA}>
                 <Flame className="size-4 text-(--sz-kids-laranja-texto)" aria-hidden />
                 Recorde: {gamification.streak.best}{' '}

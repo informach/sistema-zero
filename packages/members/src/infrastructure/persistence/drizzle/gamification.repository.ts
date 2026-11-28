@@ -54,8 +54,6 @@ import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock
 import {
   type AwardInput,
   type AwardResult,
-  type BuyStreakFreezeInput,
-  type BuyStreakFreezeResult,
   type ClaimMissionInput,
   type ClaimMissionResult,
   type CourseMilestones,
@@ -1644,70 +1642,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           })
       }
       return { claimed: true, xpAwarded: input.rewardXp, coinsAwarded, coinBalance }
-    })
-  }
-
-  async buyStreakFreeze(input: BuyStreakFreezeInput): Promise<BuyStreakFreezeResult> {
-    return this.db.transaction(async (tx) => {
-      await tx.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${input.userId}`}, 0))`,
-      )
-      const [profile] = await tx
-        .select({
-          balance: gamificationProfiles.coinBalance,
-          freezes: gamificationProfiles.streakFreezes,
-        })
-        .from(gamificationProfiles)
-        .where(
-          and(
-            eq(gamificationProfiles.userId, input.userId),
-            eq(gamificationProfiles.audience, input.audience),
-          ),
-        )
-        .limit(1)
-      const balance = profile?.balance ?? 0
-      const freezes = profile?.freezes ?? 0
-      if (freezes >= MAX_STREAK_FREEZES) {
-        return { ok: false, code: 'MAX_FREEZES', freezes, balance }
-      }
-      // Idempotência: a MESMA compra já debitou? (duplo-clique). Reusa o ledger de moeda.
-      const [existing] = await tx
-        .select({ id: coinEvents.id })
-        .from(coinEvents)
-        .where(
-          and(
-            eq(coinEvents.userId, input.userId),
-            eq(coinEvents.audience, input.audience),
-            eq(coinEvents.sourceType, 'spend_streak_freeze'),
-            eq(coinEvents.sourceId, input.idempotencyKey),
-          ),
-        )
-        .limit(1)
-      if (existing) return { ok: true, freezes, balance }
-      if (balance < input.price)
-        return { ok: false, code: 'INSUFFICIENT_BALANCE', freezes, balance }
-
-      const balanceAfter = balance - input.price
-      await tx.insert(coinEvents).values({
-        id: randomUUID(),
-        userId: input.userId,
-        audience: input.audience,
-        sourceType: 'spend_streak_freeze',
-        sourceId: input.idempotencyKey,
-        amount: -input.price,
-        balanceAfter,
-        createdAt: input.now,
-      })
-      await tx
-        .update(gamificationProfiles)
-        .set({ coinBalance: balanceAfter, streakFreezes: freezes + 1, updatedAt: input.now })
-        .where(
-          and(
-            eq(gamificationProfiles.userId, input.userId),
-            eq(gamificationProfiles.audience, input.audience),
-          ),
-        )
-      return { ok: true, freezes: freezes + 1, balance: balanceAfter }
     })
   }
 

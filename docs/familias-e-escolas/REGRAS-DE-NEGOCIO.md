@@ -183,7 +183,7 @@ Decididas no planejamento, sem confirmação explícita da Helena. Cada uma est�
 6. **Cortesia:** validade mensal, renovada por rotina enquanto houver 20 pagantes.
 7. **"Durante a aula":** a permissão do professor vale 50 minutos, e ele pode desligar antes.
 8. **Crachá:** código curto com QR, válido no ano letivo, com 10 tentativas por computador a cada 10 minutos.
-9. **Protetores de sequência já comprados:** as moedas voltam para a criança quando a compra do protetor sair.
+9. **Protetores de sequência já comprados:** continuam valendo, e as moedas não voltam (mudada no Lote 3, em 28/11/2026: o protetor guardado não força o retorno, só a venda; a Helena pode pedir a devolução). A compra saiu para todos, também na comunidade adulta.
 
 ## 18. Calendário de referência
 

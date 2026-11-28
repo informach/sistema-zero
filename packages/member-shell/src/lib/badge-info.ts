@@ -199,6 +199,15 @@ export const BADGE_INFO: Record<BadgeSlug, BadgeInfo> = {
   },
 }
 
+/**
+ * Conquista de dias seguidos (`streak-7` … `streak-365`). Com a sequência escondida pelos pais
+ * (Famílias e Escolas, lote 3) ela não aparece nem é anunciada: mostrar "7 dias seguidos" traria de
+ * volta a contagem que eles esconderam. Fica guardada e volta quando a chave liga.
+ */
+export function isStreakBadge(slug: string): boolean {
+  return slug.startsWith('streak-')
+}
+
 /** Slug desconhecido (badge nova do backend antes do deploy daqui) → `null` = a UI ignora. */
 export function badgeInfo(slug: string): BadgeInfo | null {
   return (BADGE_INFO as Record<string, BadgeInfo | undefined>)[slug] ?? null

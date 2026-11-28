@@ -7,21 +7,22 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
-import { STREAK_FREEZE_PRICE } from '@/lib/gamification-prices'
-import { ZappyCoin } from './zappy-coin'
 
 /** A pílula miúda da fileira de baixo (protetores, férias). */
 const CHIP =
   'inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-bold text-[0.8125rem] any-pointer-coarse:min-h-11'
 
 /**
- * Proteção da sequência (ético/guilt-free): protetores de streak (1 grátis/mês +
- * compráveis) + modo férias. Copy GENTIL — nunca culpa a criança por faltar. Recebe o
- * estado atual da gamificação; as mutações chamam o BFF e dão `router.refresh()`.
+ * Proteção da sequência (ético/guilt-free): o protetor grátis do mês e o modo férias. Copy
+ * GENTIL, nunca culpa a criança por faltar. Recebe o estado atual da gamificação; as mutações
+ * chamam o BFF e dão `router.refresh()`.
+ *
+ * Sem compra desde o lote 3 de Famílias e Escolas (28/11/2026): o ECA Digital veda mecanismo
+ * pago que force o retorno, e o members recusa a compra (410). Os protetores já guardados seguem
+ * valendo. Os pais podem esconder a sequência inteira (a página nem monta este cartão).
  *
  * Desenho das telas-modelo (11/09/2026): um cartão branco só, com o escudo num ladrilho
- * creme à esquerda, o texto, a fileira de pílulas (quantos protetores, o modo férias em
- * menta) e o "Comprar" em pílula azul à direita.
+ * creme à esquerda, o texto e a fileira de pílulas (quantos protetores, o modo férias em menta).
  */
 export function StreakProtection({
   freezesAvailable,
@@ -42,34 +43,6 @@ export function StreakProtection({
   // Início depois do fim: o servidor recusa (toast genérico), mas é melhor barrar
   // ANTES p/ a criança — compara `YYYY-MM-DD` como texto (ordenação lexicográfica OK).
   const invalidRange = Boolean(from && to && from > to)
-
-  async function buyFreeze() {
-    if (busy) return
-    setBusy(true)
-    try {
-      const res = await fetch('/api/members/gamification/streak-freeze/buy', { method: 'POST' })
-      if (res.status === 402) {
-        toast.error(`Você ainda não tem ${STREAK_FREEZE_PRICE} moedas para o protetor.`)
-        return
-      }
-      if (res.status === 409) {
-        toast.error('Você já tem o máximo de protetores!')
-        return
-      }
-      if (!res.ok) {
-        toast.error('Não consegui comprar agora.')
-        return
-      }
-      toast.success('Protetor de sequência comprado! 🛡️')
-      router.refresh()
-    } catch {
-      // Falha de rede (offline/DNS/abort) — sem catch viraria unhandled rejection
-      // SEM feedback p/ a criança (todos os outros mutadores já avisam por toast).
-      toast.error('Não consegui agora. Tente de novo!')
-    } finally {
-      setBusy(false)
-    }
-  }
 
   async function saveVacation(clear: boolean) {
     if (busy) return
@@ -113,8 +86,8 @@ export function StreakProtection({
             Proteja sua sequência
           </h3>
           <p className="mt-1 font-medium text-[0.9375rem] text-muted-foreground">
-            Faltar um dia acontece! Protetores seguram a sua sequência, e o modo férias pausa tudo,
-            sem perder nada.
+            Faltar um dia acontece. A contagem recomeça, e nada do que você ganhou sai. Todo mês
+            chega um protetor de presente, e o modo férias pausa a contagem enquanto você viaja.
           </p>
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
             <span className={cn(CHIP, 'bg-background')}>
@@ -202,15 +175,6 @@ export function StreakProtection({
             </div>
           ) : null}
         </div>
-        <button
-          type="button"
-          onClick={buyFreeze}
-          disabled={busy}
-          className="sz-btn-gradient shrink-0 gap-2 self-start px-5 disabled:opacity-60 md:self-center"
-        >
-          <ZappyCoin className="size-5" />
-          Comprar ({STREAK_FREEZE_PRICE} moedas)
-        </button>
       </div>
     </section>
   )

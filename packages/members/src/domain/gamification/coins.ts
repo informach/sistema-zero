@@ -29,9 +29,6 @@ export const COIN_VALUES = {
 /** Teto DIÁRIO de GANHO de moeda (dia civil de São Paulo). Limita o ganho, nunca o saldo. */
 export const DAILY_COIN_CAP = 100
 
-/** Preço de 1 protetor de sequência extra (1 grátis/mês; este é o COMPRÁVEL). */
-export const STREAK_FREEZE_PRICE = 80
-
 /** Moedas de um quiz/estúdio APROVADO: base + bônus proporcional à nota (cap +5). */
 export function quizPassedCoins(score: number): number {
   const bonus = Math.min(COIN_VALUES.QUIZ_SCORE_BONUS_MAX, Math.max(0, Math.round(score / 20)))

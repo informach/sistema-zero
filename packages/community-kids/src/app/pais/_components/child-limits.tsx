@@ -2,13 +2,14 @@
 
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { MessageCircle } from 'lucide-react'
+import { Flame, HeartHandshake, MessageCircle } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 /**
  * A aba Limites da página do filho (tela B12 da proposta Famílias e Escolas). As chaves valem só
- * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram.
+ * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram. Lote 2: a conversa com o
+ * Zappy. Lote 3: os dias seguidos e o recado de que a criança sabe que os pais acompanham.
  */
 export function ChildLimits({ profileId, name }: { profileId: string; name: string }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
@@ -33,8 +34,10 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
     }
   }, [profileId])
 
+  // Uma gravação por vez: enquanto uma chave grava, as outras esperam. Com duas no ar, a que
+  // falhasse voltaria a foto de antes por cima da outra, e a tela mostraria o que não foi salvo.
   async function save(patch: ParentControlsPatch, key: keyof ParentControls) {
-    if (!controls) return
+    if (!controls || saving) return
     const before = controls
     setControls({ ...controls, ...patch })
     setSaving(key)
@@ -84,10 +87,34 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
           label={`Deixar ${name} conversar com o Zappy`}
           hint="Vale para a ajuda do Zappy no Estúdio, para o Pensa e para a descrição do jogo escrita com ajuda do Zappy. As falas do Zappy dentro das aulas não dependem desta chave."
           on={controls.aiChat}
-          busy={saving === 'aiChat'}
+          busy={saving !== null}
           onChange={(on) => void save({ aiChat: on }, 'aiChat')}
         />
       </section>
+
+      <section aria-labelledby="limites-sequencia" className="flex flex-col gap-3">
+        <h2 id="limites-sequencia" className="sz-display font-extrabold text-lg">
+          Dias seguidos
+        </h2>
+        <LimitSwitch
+          icon={<Flame className="size-4" aria-hidden="true" />}
+          label={`Mostrar a sequência de dias para ${name}`}
+          hint="Falhar um dia não tira nada: a contagem recomeça, e XP, moedas e conquistas ficam. Não há aviso de perda. Desligada, a sequência some da tela e volta quando você ligar de novo."
+          on={controls.streak}
+          busy={saving !== null}
+          onChange={(on) => void save({ streak: on }, 'streak')}
+        />
+      </section>
+
+      <div className="kids-carta flex items-start gap-3 p-5 text-sm">
+        <HeartHandshake className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+        <p className="min-w-0">
+          <span className="block font-extrabold">{name} sabe que você acompanha</span>
+          <span className="mt-1 block text-muted-foreground">
+            {`No Início da área da criança aparece um aviso de que você vê o que ${name} faz aqui.`}
+          </span>
+        </p>
+      </div>
     </div>
   )
 }

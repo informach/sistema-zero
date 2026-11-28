@@ -136,7 +136,7 @@ Cada lote traz: objetivo, tarefas, arquivos principais, peças a reaproveitar, c
 
 **Lote 3: sequência sem perda, conversas e aviso** (members, member-shell, community-kids)
 - Tarefas: tirar a venda do protetor (`domain/gamification/coins.ts:33`, rota `streak-freeze/buy` em `members.routes.ts:708`) e devolver as moedas dos protetores guardados; a sequência vira contador simples em `domain/gamification/gamification.ts:117-147`; chave dos pais para desligar; lista de com quem cada filho conversa, lida de `teacher_threads`; aviso para a criança de que os pais acompanham.
-- **Pronto quando:** perder um dia não tira nada, não há botão de comprar protetor, e a área dos pais lista as conversas.
+- **Pronto quando:** perder um dia não tira nada, não há botão de comprar protetor, e os pais escondem a sequência. (A lista de conversas foi para o Lote 20; ver as decisões no controle.)
 
 **Lote 4: tempo de uso com limite**, tela B12 (members, api-gateway, member-shell, community-kids)
 - Hoje nada é gravado. Modelo pronto: `packages/arquipelago-api/src/domain/sessao-de-tempo.ts`, `intervalo-de-tempo.ts`, a tabela `eventos_tempo` e o BFF `member-shell/src/routes/arquipelago.ts`.
@@ -288,7 +288,7 @@ Cada uma entra em `REGRAS-DE-NEGOCIO.md` e no controle, para a Helena ver e muda
 - **Cortesia:** validade mensal, renovada enquanto houver 20 pagantes.
 - **"Durante a aula":** a permissão do professor vale 50 minutos, e ele pode desligar antes.
 - **Crachá:** código curto com QR, válido no ano letivo, com 10 tentativas por computador a cada 10 minutos.
-- **Protetores de sequência já comprados:** as moedas voltam para a criança.
+- **Protetores de sequência já comprados:** continuam valendo, sem devolução das moedas (mudada no Lote 3; ver o controle).
 
 ## 8. Staging e produção
 

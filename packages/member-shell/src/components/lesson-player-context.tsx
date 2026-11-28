@@ -35,6 +35,11 @@ export interface LessonPlayerContextValue {
    * acompanha o percurso pela barra de progresso, então esse aviso não acrescenta orientação.
    */
   showActivityRequirement?: boolean
+  /**
+   * Os pais esconderam a sequência de dias (Famílias e Escolas, lote 3): o quiz não anuncia as
+   * conquistas de dias seguidos. Ausente = como antes.
+   */
+  streakHidden?: boolean
   renderInstruction?: (
     text: string,
     pose?: 'speaking' | 'thinking' | 'celebrating',

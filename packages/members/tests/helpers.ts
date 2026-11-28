@@ -33,7 +33,6 @@ import {
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
-import { BuyStreakFreezeService } from '../src/application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
 import { ClaimMissionService } from '../src/application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from '../src/application/gamification/claim-unit-chest.service'
@@ -720,7 +719,6 @@ export function buildApp(
         awardGamification,
         adultJourney,
       ),
-      buyStreakFreeze: new BuyStreakFreezeService(gamification, () => randomUUID(), clock),
       setVacation: new SetVacationService(gamification, clock),
       getLeague: new GetLeagueService(
         gamification,

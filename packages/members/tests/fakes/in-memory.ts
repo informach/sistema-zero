@@ -112,8 +112,6 @@ import {
   type AwardInput,
   type AwardResult,
   type AwardXpEventInput,
-  type BuyStreakFreezeInput,
-  type BuyStreakFreezeResult,
   type ClaimMissionInput,
   type ClaimMissionResult,
   type CourseMilestones,
@@ -3492,41 +3490,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       }
     }
     return { claimed: true, xpAwarded: input.rewardXp, coinsAwarded, coinBalance }
-  }
-
-  async buyStreakFreeze(input: BuyStreakFreezeInput): Promise<BuyStreakFreezeResult> {
-    const key = this.profileKey(input.userId, input.audience)
-    const profile = this.profiles.get(key)
-    const balance = profile?.coinBalance ?? 0
-    const freezes = profile?.streakFreezes ?? 0
-    if (freezes >= MAX_STREAK_FREEZES) return { ok: false, code: 'MAX_FREEZES', freezes, balance }
-    const existing = this.coinEvents.some(
-      (ce) =>
-        ce.userId === input.userId &&
-        ce.audience === input.audience &&
-        ce.sourceType === 'spend_streak_freeze' &&
-        ce.sourceId === input.idempotencyKey,
-    )
-    if (existing) return { ok: true, freezes, balance }
-    if (balance < input.price) return { ok: false, code: 'INSUFFICIENT_BALANCE', freezes, balance }
-    const balanceAfter = balance - input.price
-    this.coinEvents.push({
-      userId: input.userId,
-      audience: input.audience,
-      sourceType: 'spend_streak_freeze',
-      sourceId: input.idempotencyKey,
-      amount: -input.price,
-      balanceAfter,
-      createdAt: input.now,
-    })
-    if (profile) {
-      this.profiles.set(key, {
-        ...profile,
-        coinBalance: balanceAfter,
-        streakFreezes: freezes + 1,
-      })
-    }
-    return { ok: true, freezes: freezes + 1, balance: balanceAfter }
   }
 
   async setVacation(

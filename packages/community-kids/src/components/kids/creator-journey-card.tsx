@@ -1,3 +1,4 @@
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import {
   creatorCurrentStage,
   creatorEntryCard,
@@ -86,6 +87,8 @@ export function CreatorJourneyCard({
   }
 
   const { streak, xp, ranking } = gamification
+  // Os pais podem esconder a sequência (Famílias e Escolas, lote 3): some a frase e a pílula do fogo.
+  const showStreak = parentShowsStreak(gamification)
   const reward = journeyEarnedRewardInfo(journey)
   // No currículo, a frase e as pílulas vêm do posto atual: "Para virar X: termine a missão…".
   const curriculum = journey.curriculum ?? null
@@ -114,7 +117,7 @@ export function CreatorJourneyCard({
   const streakMessage = streak.activeToday
     ? 'Fogo de hoje garantido. Continue assim!'
     : streak.current > 0
-      ? 'Crie ou aprenda algo hoje para manter o fogo aceso!'
+      ? 'Crie ou aprenda algo hoje e o fogo ganha mais um dia.'
       : 'Conclua uma aula hoje para acender o fogo!'
   // Apagado = o traço azul; aceso = o laranja da marca, cheio (a régua do menu).
   const flameClass = streak.activeToday
@@ -164,10 +167,12 @@ export function CreatorJourneyCard({
             Sua jornada começa nos cursos.
           </p>
         )}
-        <p className="mt-2.5 flex items-center gap-2 font-medium text-[0.8125rem] text-muted-foreground">
-          <Flame className={cn('size-4 shrink-0', flameClass)} aria-hidden />
-          {streakMessage}
-        </p>
+        {showStreak ? (
+          <p className="mt-2.5 flex items-center gap-2 font-medium text-[0.8125rem] text-muted-foreground">
+            <Flame className={cn('size-4 shrink-0', flameClass)} aria-hidden />
+            {streakMessage}
+          </p>
+        ) : null}
         {showcaseStats && showcaseStats.published > 0 ? (
           <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-[0.8125rem] text-muted-foreground">
             <Gamepad2 className="size-4 shrink-0 text-primary" aria-hidden />
@@ -187,10 +192,12 @@ export function CreatorJourneyCard({
         ) : null}
       </div>
       <div className="flex shrink-0 flex-wrap gap-2 md:w-32 md:flex-col">
-        <span className={cn(PILULA, 'bg-(--band-creme)')}>
-          <Flame className={cn('size-4 shrink-0', flameClass)} aria-hidden />
-          {streak.current} {days}
-        </span>
+        {showStreak ? (
+          <span className={cn(PILULA, 'bg-(--band-creme)')}>
+            <Flame className={cn('size-4 shrink-0', flameClass)} aria-hidden />
+            {streak.current} {days}
+          </span>
+        ) : null}
         <span className={cn(PILULA, 'bg-(--band-ceu)')}>
           <Sparkles className="size-4 shrink-0 text-primary" aria-hidden />
           {xp} XP

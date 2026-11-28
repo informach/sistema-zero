@@ -49,7 +49,6 @@ import {
 } from './application/creations/creations.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
-import { BuyStreakFreezeService } from './application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from './application/gamification/challenge-admin.service'
 import { ClaimMissionService } from './application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from './application/gamification/claim-unit-chest.service'
@@ -1101,7 +1100,6 @@ export async function createApplication(env: Env): Promise<Application> {
     awardGamification,
     adultJourney,
   )
-  const buyStreakFreeze = new BuyStreakFreezeService(gamificationRepo, () => randomUUID(), clock)
   const setVacation = new SetVacationService(gamificationRepo, clock)
   const getLeague = new GetLeagueService(
     gamificationRepo,
@@ -1477,7 +1475,6 @@ export async function createApplication(env: Env): Promise<Application> {
       claimUnitChest,
       recordRemix,
       recordStudioActivity,
-      buyStreakFreeze,
       setVacation,
       getLeague,
       getRankingLeaderboard,

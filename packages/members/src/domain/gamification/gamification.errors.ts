@@ -24,14 +24,6 @@ export class UnitNotCompletedError extends DomainError {
   }
 }
 
-/** Já tem o máximo de protetores de sequência. → 409. */
-export class MaxFreezesError extends DomainError {
-  readonly code = 'MAX_FREEZES'
-  constructor(message = 'Você já tem o máximo de protetores de sequência') {
-    super(message)
-  }
-}
-
 /** Janela de férias inválida (datas malformadas, invertidas ou longa demais). → 400. */
 export class VacationInvalidError extends DomainError {
   readonly code = 'VACATION_INVALID'
@@ -68,6 +60,19 @@ export class ChallengeThemeNotFoundError extends DomainError {
 export class ChallengeThemeArchivedError extends DomainError {
   readonly code = 'CHALLENGE_THEME_ARCHIVED'
   constructor(message = 'Esse tema está arquivado; reative-o para usá-lo') {
+    super(message)
+  }
+}
+
+/**
+ * O protetor de sequência não é mais vendido (Famílias e Escolas, lote 3: o ECA Digital veda
+ * mecanismo pago que force o retorno). Os protetores já guardados continuam valendo. → 410.
+ */
+export class StreakFreezeRetiredError extends DomainError {
+  readonly code = 'STREAK_FREEZE_RETIRED'
+  constructor(
+    message = 'O protetor da sequência não é mais vendido. Os que você já tem continuam valendo.',
+  ) {
     super(message)
   }
 }

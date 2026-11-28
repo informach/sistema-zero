@@ -131,7 +131,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   MISSION_NOT_FOUND: 404,
   MISSION_NOT_COMPLETED: 409,
   UNIT_NOT_COMPLETED: 409,
-  MAX_FREEZES: 409,
+  STREAK_FREEZE_RETIRED: 410,
   VACATION_INVALID: 400,
   // Desafio do mês (tema gerenciável pelo admin).
   CHALLENGE_MONTH_INVALID: 400,

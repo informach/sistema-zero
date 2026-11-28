@@ -79,3 +79,14 @@ export function applyParentControlsPatch(
 ): ParentControls {
   return { ...current, ...patch }
 }
+
+/**
+ * A tela mostra a sequência de dias à criança? Só `streak === false` esconde: members antigo (sem
+ * `parentControls`), a equipe e quem não mexeu na chave seguem vendo. Esconder não apaga nada: a
+ * contagem continua guardada e volta a aparecer quando os pais ligam de novo.
+ */
+export function parentShowsStreak(
+  body: { readonly parentControls?: { readonly streak?: boolean } } | null | undefined,
+): boolean {
+  return body?.parentControls?.streak !== false
+}

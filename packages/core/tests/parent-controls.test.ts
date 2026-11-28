@@ -3,6 +3,7 @@ import {
   applyParentControlsPatch,
   DEFAULT_PARENT_CONTROLS,
   isParentDailyLimit,
+  parentShowsStreak,
   parseParentControlsPatch,
 } from '../src/parent-controls'
 
@@ -44,6 +45,15 @@ describe('chaves dos pais', () => {
       { dailyLimitMinutes: 61 },
     ])
       expect(parseParentControlsPatch(ruim)).toBeNull()
+  })
+
+  test('a sequência só some com a chave desligada; sem o campo, segue aparecendo', () => {
+    expect(parentShowsStreak({ parentControls: { streak: false } })).toBe(false)
+    expect(parentShowsStreak({ parentControls: { streak: true } })).toBe(true)
+    expect(parentShowsStreak({ parentControls: {} })).toBe(true)
+    expect(parentShowsStreak({})).toBe(true)
+    expect(parentShowsStreak(null)).toBe(true)
+    expect(parentShowsStreak(undefined)).toBe(true)
   })
 
   test('aplicar o pedido muda só o que veio', () => {

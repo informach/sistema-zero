@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A sequência sem compra e escondida pelos pais (28/11/2026, Famílias e Escolas, lote 3)
+
+- A compra do protetor saiu: `routes.streakFreezeBuy`, `members.buyStreakFreeze` e o tipo
+  `StreakFreezeResult` foram apagados (o members responde 410).
+- `parentShowsStreak(body)` (`@sistemazero/core/parent-controls`): só `parentControls.streak ===
+  false` esconde. O `StreakWidget` tira o fogo (o XP ocupa a linha inteira) e o rótulo falado
+  deixa de citar a sequência (no celular o XP fica no lugar do fogo, em qualquer largura); a
+  `LessonCelebration` ganhou `streakHidden` e tira a pílula dos dias e as conquistas de dias
+  seguidos (`isStreakBadge` em `lib/badge-info`); o `LessonPlayerContextValue.streakHidden` faz o
+  quiz também não anunciá-las.
+  As telas do Kids usam a mesma régua (CLAUDE.md de lá).
+
 ## Chaves dos pais por criança (28/11/2026, Famílias e Escolas, lote 2)
 
 `shell.routes.parentChildControls` (GET/PUT): o BFF confere que o id é de um perfil da PRÓPRIA conta
@@ -2327,8 +2339,8 @@ memoizadas por request via `React.cache()` — dedup layout×página, sem refres
   `MissionView.cadence` virou `'daily'|'weekly'|'monthly'` — mirror do members. Passthrough puro (o
   BFF não mapeia); a cadência/gating/marcos vivem no members (ver o CLAUDE.md de lá §Missões). Só
   ESTRUTURAL aqui, sem lógica nova.
-- **Proteção de sequência:** `buyStreakFreeze()` (`POST …/streak-freeze/buy` — compra com moedas;
-  sem saldo → 402) + `setVacation(from,to)` (`POST …/vacation` — janela de férias; `null/null` limpa).
+- **Proteção de sequência:** `setVacation(from,to)` (`POST …/vacation` — janela de férias; `null/null`
+  limpa). A compra de protetor (`buyStreakFreeze`) saiu em 28/11/2026 (ver o topo).
 - **Liga semanal:** `getLeagueReadonly()` (`GET …/league/me`). **Board ENRIQUECIDO na vitrine kids
   (07/2026):** `LeagueEntryView` ganhou `photoUrl?`/`levelSlug?`/`firstName?`/`profileId?` (mirror do
   members) — o members hidrata rosto+nível+1º nome de cada colega; `profileId` só p/ perfil PÚBLICO

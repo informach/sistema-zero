@@ -53,7 +53,7 @@ describe('aba Limites', () => {
         : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    const chave = await screen.findByRole('switch')
+    const chave = await screen.findByRole('switch', { name: /conversar com o Zappy/ })
     fireEvent.click(chave)
     await waitFor(() => expect((chave as HTMLInputElement).disabled === false).toBe(true))
     expect((chave as HTMLInputElement).checked).toBe(true)

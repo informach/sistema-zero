@@ -1,12 +1,35 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Sequência sem compra, "Dias seguidos" e o aviso de que os pais acompanham (28/11/2026, lote 3)
+
+Famílias e Escolas, lote 3 (ECA Digital):
+- **Sem compra de protetor:** o `streak-protection.tsx` perdeu o "Comprar"; a rota
+  `api/members/gamification/streak-freeze/buy` e o `lib/gamification-prices.ts` foram apagados. O
+  cartão diz que faltar um dia não tira nada, fala do protetor de presente do mês e das férias.
+- **Sem aviso de perda:** no cartão da Jornada, "para manter o fogo aceso" virou "e o fogo ganha
+  mais um dia".
+- **Chave "Dias seguidos"** na aba Limites (`child-limits.tsx`: "Mostrar a sequência de dias para
+  <nome>"). Desligada (`parentShowsStreak` do core), somem o fogo do menu e da barra do celular
+  (`StreakWidget`), a frase e a pílula do cartão da Jornada, o recorde em Minhas conquistas, o
+  cartão do protetor e a frase dele no subtítulo de Meu cantinho, e os dias da comemoração da
+  aula (a página da aula lê a gamificação, mesma chave do `React.cache` do layout, e passa
+  `streakHidden`). As conquistas de dias seguidos (`isStreakBadge`) também saem da vitrine, da
+  comemoração e do quiz (o contexto do player leva `streakHidden`); ficam guardadas e voltam com a
+  chave. Na aba Limites, uma chave grava por vez (duas gravações juntas podiam mostrar o que não
+  foi salvo).
+- **Aviso para a criança** (`family-watch-notice.tsx`, tela C5): no Início, logo depois da
+  Jornada e só em sessão de perfil, "Seus responsáveis acompanham". A frase só cita o tempo de uso
+  quando ele for gravado (lote 4). Na aba Limites, "<nome> sabe que você acompanha".
+- Testes: `tests/parent-streak.test.tsx`, `tests/child-limits.test.tsx` e o cartão em
+  `tests/journey-canonical-ui.test.tsx`.
+
 ## Aba Limites na página do filho (28/11/2026, Famílias e Escolas, lote 2)
 
 A página do filho ganhou a aba **Limites** (tela B12 da proposta), entre Aparelhos e No jogo
 (`?aba=limites`). `_components/child-limits.tsx` lê e grava as chaves pela rota fina
 `app/api/parents/children/[id]/controls` (`requireParentGateAccountOnly`); a chave grava ao tocar e
-volta ao que era se não gravar. Neste lote só a "Conversa com o Zappy"; Clube, ranking, sequência e
-tempo entram nos lotes 3 e 4. Perfil não encontrado (404) mostra um recado sem "tente de novo".
+volta ao que era se não gravar. No lote 2 só a "Conversa com o Zappy"; a sequência entrou no lote 3, e
+o tempo entra no lote 4 (ranking e Clube nos lotes 12 e 17). Perfil não encontrado (404) mostra um recado sem "tente de novo".
 Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
 recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
 Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
@@ -3273,8 +3296,8 @@ A `<Canvas>` precisa de
   `lib/room-catalog.ts` + case em `furniture-models.tsx`. A APRESENTAÇÃO só reflete o que o backend
   manda (a lógica de cadência/gating/marcos vive no members — ver o CLAUDE.md de lá §Missões).
 - **Proteção de sequência — `streak-protection.tsx`** (no perfil): mostra/gerencia **férias**
-  (janela que não exige presença) e **protetores/freezes** (1 grátis por mês + compráveis com Zappy,
-  teto 5) — a sequência só QUEBRA quando NEM férias NEM freezes cobrem o gap.
+  (janela que não exige presença) e **protetores/freezes** (1 grátis por mês, teto 5; a compra com
+  Zappy saiu em 28/11/2026) — a sequência só QUEBRA quando NEM férias NEM freezes cobrem o gap.
 - **Liga semanal — `league-board.tsx`** (no perfil): ranking da coorte da semana (sobe/desce de
   divisão), a versão real do antigo backlog "ligas". **Rosto+nível+1º nome dos colegas (07/2026):**
   cada linha usa o `AvatarWithAura` (foto do avatar 3D + aura do nível) + o 1º nome do colega
@@ -3443,8 +3466,8 @@ acionáveis corrigidos; verde no typecheck/test/check dos 4 pacotes + `build:kid
   Google não lê um `noindex` de uma URL que não pode buscar → a URL linkada de fora podia ser
   indexada "às cegas"). Virou `Allow: /jogar/` + `Disallow: /`: o bot busca `/jogar` e honra o
   `noindex`; o resto (login-gated) segue barrado.
-- **Anti-drift dos catálogos:** preço do protetor centralizado em `lib/gamification-prices.ts`
-  (`STREAK_FREEZE_PRICE`); a conformidade kids×members de quarto/avatar/preço é TRAVADA por
+- **Anti-drift dos catálogos:** a conformidade kids×members de quarto/avatar (o preço do protetor
+  saiu com a compra, em 28/11/2026) é TRAVADA por
   `packages/members/tests/unit/catalog-conformance.test.ts` (kids não depende de members → o teste
   vive no members, que alcança o kids por caminho relativo). Drift → CI vermelho.
 - **member-shell (roda nos dois apps):** `watermarkCacheKey` agora usa `sha256(srcKey)` (injetivo —

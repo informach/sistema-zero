@@ -18,7 +18,6 @@ import type { GetAvatarService } from '../../../application/avatar/get-avatar.se
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
 import type { GetChildrenStatsService } from '../../../application/children-stats/get-children-stats.service'
-import type { BuyStreakFreezeService } from '../../../application/gamification/buy-streak-freeze.service'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
@@ -74,6 +73,7 @@ import type { TeacherThreadsService } from '../../../application/teacher-threads
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
+import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
 import type { RoomState } from '../../../domain/room/room-catalog'
 import {
   assertInternalCaller,
@@ -139,10 +139,6 @@ import {
   ZappyQuestionParams,
 } from '../dtos'
 
-function idempotencyKey(headers: Record<string, string | undefined>): string | undefined {
-  return (headers['idempotency-key'] ?? headers['x-idempotency-key'])?.trim() || undefined
-}
-
 export interface MembersRoutesDeps {
   /** Chaves dos pais por criança; sem elas (testes antigos), nada é desligado. */
   parentControls?: ParentControlsService
@@ -192,7 +188,6 @@ export interface MembersRoutesDeps {
   claimUnitChest: ClaimUnitChestService
   recordRemix: RecordStudioRemixService
   recordStudioActivity: RecordStudioActivityDayService
-  buyStreakFreeze: BuyStreakFreezeService
   setVacation: SetVacationService
   getLeague: GetLeagueService
   getRankingLeaderboard: GetRankingLeaderboardService
@@ -744,16 +739,14 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: AudienceQuery },
       )
-      // Compra 1 protetor de sequência com moedas (idempotente; 402 sem saldo; 409 no máximo).
+      // O protetor de sequência não é mais vendido (Famílias e Escolas, lote 3): a rota fica para
+      // o app antigo receber uma recusa clara (410) em vez de 404. Os já guardados seguem valendo
+      // (o protetor grátis do mês e as férias continuam).
       .post(
         '/gamification/streak-freeze/buy',
-        async ({ headers, query }) =>
-          deps.buyStreakFreeze.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            idempotencyKey(headers),
-            isPrivilegedActor(headers),
-          ),
+        () => {
+          throw new StreakFreezeRetiredError()
+        },
         { query: AudienceQuery },
       )
       // Agenda/limpa as férias (pausa a sequência sem culpa). `from=to=null` limpa.

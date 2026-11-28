@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/community
 
+## Sem compra de protetor de sequência (28/11/2026)
+
+A compra com moedas saiu do servidor para os dois públicos (Famílias e Escolas, lote 3; o members
+responde 410). Em Seu progresso, "Comprar protetor com moedas" e a rota
+`api/members/gamification/streak-freeze/buy` foram apagados; os protetores já guardados e a pausa
+continuam.
+
 ## Molda Cenários: a oficina de cenários 3D (16/11/2026)
 
 `/molda/cenarios` monta o mesmo `CenariosClient` do member-shell que o Kids (mundos, cenários e

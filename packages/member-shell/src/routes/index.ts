@@ -1237,16 +1237,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Compra 1 protetor de sequência com moedas (sem saldo → 402; no máximo → 409). */
-  const streakFreezeBuy = {
-    POST: async () => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { status, body } = await members.buyStreakFreeze()
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
   /** Agenda/limpa as férias (pausa a sequência sem culpa). */
   const vacationSet = {
     PUT: async (req: Request) => {
@@ -2043,7 +2033,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     unitChestClaim,
     studioRemix,
     studioActivityDay,
-    streakFreezeBuy,
     vacationSet,
     childrenStats,
     familyAvatars,

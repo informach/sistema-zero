@@ -79,7 +79,6 @@ import type {
   RoomEditorView,
   RoomStateView,
   ShowcasePayloadView,
-  StreakFreezeResult,
   StudioSubmissionResultView,
   StudioUnlocksView,
   SubscriptionCardConfigView,
@@ -836,13 +835,6 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
      */
     recordStudioActivityDay(): Promise<GatewayResponse<{ recorded: boolean }>> {
       return gw.gatewayFetch('/members/gamification/activity', {
-        method: 'POST',
-        query: { audience },
-      })
-    },
-    /** Compra 1 protetor de sequência com moedas (sem saldo → 402; máximo → 409). */
-    buyStreakFreeze(): Promise<GatewayResponse<StreakFreezeResult>> {
-      return gw.gatewayFetch('/members/gamification/streak-freeze/buy', {
         method: 'POST',
         query: { audience },
       })

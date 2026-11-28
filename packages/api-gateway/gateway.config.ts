@@ -2355,6 +2355,9 @@ const config: GatewayConfigInput = {
     // Missões (diárias/semanais) + proteção de sequência — recurso do PRÓPRIO perfil
     // (kids). `/missions/me` (3 seg), `/missions/:slug/claim` (4 seg), `/streak-freeze/buy`
     // (3 seg) e `/vacation` (2 seg) NÃO colidem entre si nem com `/gamification/me`.
+    // ⚠️ `/streak-freeze/buy` NÃO vende mais (Famílias e Escolas, lote 3, ECA Digital): o members
+    // responde 410 `STREAK_FREEZE_RETIRED` e nenhum BFF chama. Fica só para o app antigo receber a
+    // recusa clara; não religar a compra. Pode sair quando os apps antigos tiverem saído do ar.
     {
       id: 'members-missions-me',
       methods: ['GET'],
