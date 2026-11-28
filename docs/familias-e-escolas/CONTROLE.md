@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 4, tempo de uso com limite (B12).
-- **Situação:** revisado; falta commit e push. Lotes 0 a 3 no ar na staging; o CI dos lotes 0 e 1 passou (`ci` verde no disparo manual em `766777e8c`), e o dos lotes 2 e 3 (`0eed891ca`) estava na fila atrás do deploy às 28/11/2026. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
-- **Próximo passo exato:** commit e push do Lote 4; conferir o CI (`gh run list --branch staging`) e começar o Lote 5 pela seção dele em `PLANO.md`.
-- **Trabalho sem commit:** o Lote 4 inteiro (lista de arquivos no fim da seção do Lote 4, abaixo). Se esta máquina parar antes do push, recomece o lote no outro computador.
+- **Lote atual:** 5, habilidades no manifesto.
+- **Situação:** a fazer. Lotes 0 a 4 no ar na staging (`de893bf4a`, `2e04fa2bb`, `4a36ab61d`, `f5f99588c` e `00ec0af8d`); o CI dos lotes 0 e 1 passou; conferir o dos lotes 2 a 4. Lotes 0 a 3 no ar na staging; o CI dos lotes 0 e 1 passou (`ci` verde no disparo manual em `766777e8c`), e o dos lotes 2 e 3 (`0eed891ca`) estava na fila atrás do deploy às 28/11/2026. Lotes 0, 1 e 2 no ar na staging (`de893bf4a`, `2e04fa2bb` e `4a36ab61d`); o CI do lote 2 (`3aa422b24`) estava na fila e o do lote 1 (disparo manual em `766777e8c`) rodava sem falha às 28/11/2026, conferir.
+- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho se conserta antes de seguir) e começar o Lote 5 pela seção dele em `PLANO.md` (habilidades e códigos da BNCC no manifesto; reimportar Cadê, Chave e Ilha do Farol sem diferença).
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -23,7 +23,7 @@
 | 1 | Papéis em um lugar só | push | `2e04fa2bb` | verde | Typecheck de core, auth e api-gateway fica com o CI. Cerca de 90 arquivos ainda têm cópia da lista e migram quando o pacote for mexido. |
 | 2 | Chaves dos pais e interruptor da IA | push | `4a36ab61d` | | Typecheck de core, members, api-gateway, member-shell e community-kids fica com o CI. |
 | 3 | Sequência sem perda, conversas e aviso | push | `f5f99588c` | | A lista de conversas foi para o Lote 20; as chaves do ranking e do Clube, para os lotes 12 e 17. Typecheck de core, members, member-shell, community-kids, community e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 4 | Tempo de uso com limite (B12) | revisado | | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
+| 4 | Tempo de uso com limite (B12) | push | `00ec0af8d` | | O tempo conta na área da criança e nos jogos do Mural (`/jogar`); o Arquipélago tem o tempo livre dele. O limite fecha a tela (o servidor não recusa as outras rotas). Typecheck de core, members, member-shell, community-kids e api-gateway fica com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 5 | Habilidades no manifesto | a fazer | | | |
 | 6 | Soma e habilidades da semana (B5, B6) | a fazer | | | |
 | 7 | Moderação com retorno e recurso | a fazer | | | |
@@ -138,7 +138,7 @@ e `CLAUDE.md`.
 - [x] Biome sem erro nos arquivos do lote
 - [x] `bun run ci` (sem erro; só os avisos que já existiam)
 - [x] `code-review` em `high`: 3 importantes (a pausa de uma aba escondida parava o relógio da aba em uso, agora só a pausa da aba que bateu por último para; os jogos do Mural escapavam do limite, agora contam e fecham; a promessa "o trabalho é salvo" ficou como está porque todos os editores da área da criança salvam sozinhos e continuam montados) e 4 menores (a tela fechada pelo batimento não parava o relógio; a aba escondida fechava sozinha pelo prazo local; a tela de fim ficava atrás de janelas abertas e da tela cheia; um comentário fora do lugar), corrigidos e testados
-- [ ] Commit e push
+- [x] Commit e push (`00ec0af8d`)
 
 Arquivos do lote: no core, `src/usage-time/index.ts` (novo), `package.json` e
 `tests/usage-time.test.ts`; no members, `schema.ts`, `migrations/0178_usage_time.sql`,
