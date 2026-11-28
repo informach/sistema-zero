@@ -1,0 +1,55 @@
+name: LG06 kits e recibos completos
+on:
+  push:
+    branches: ['ops/lg06-metadata-proof-20261128']
+permissions:
+  contents: read
+jobs:
+  kits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Formatar o leitor compartilhado
+        run: |
+          bunx --no-install biome check --write packages/studio/scripts/python/generate-visual-example-block-metadata.ts
+          mkdir -p .cache/lg06/metadata-format
+          git diff --binary --full-index -- packages/studio/scripts/python/generate-visual-example-block-metadata.ts > .cache/lg06/metadata-format/format.patch
+      - name: Verificar fontes, regras e exports dos kits de jogos
+        working-directory: packages/studio
+        run: |
+          bun run check:pro-kits
+          bun run check:pro-typescript-libs
+          bun run check:python-text-sources
+          bun run check:python-visual-examples
+          bun run check:pgzero-games
+          bun run check:raylib-games
+          bun run check:pygame-games
+          (cd ../pinta && bun run check:pygame-gallery && bun run test:scripts)
+          # O trecho da cena no pinta.py é gerado do pacote portátil do Pinta.
+          bun scripts/gen-pinta-scene-python.ts --check
+          # Homologação dos cenários sem navegador: gera em pasta temporária e confere Tiled
+          # (ida e volta pelo importador), o hash do Phaser e o py_compile do projeto Pygame.
+          # Os dois códigos gerados dos cenários regionais também são conferidos: o adaptador
+          # regional do Phaser e o runtime regional composto nos jogos 2D do Estúdio.
+          (cd ../pinta && bun run check:phaser && bun run check:region-phaser && bun run check:homologacao)
+          bun run check:pinta-region-runtime
+          bun --no-env-file test ./scripts/python/reference-game-audio.test.ts ./scripts/python/generate-visual-example-block-metadata.test.ts ./scripts/python/pgzero-art-png.test.ts
+          bun run test:canvas-survival
+          bun run test:grid-games
+          bun run verify:canvas-export
+          bun run verify:grid-export
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-metadata-proof-${{ github.run_id }}
+          path: .cache/lg06/metadata-format/
+          retention-days: 14
