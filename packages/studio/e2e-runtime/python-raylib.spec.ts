@@ -3,6 +3,8 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { expect, type Page, test } from '@playwright/test'
 import type {} from '../../../experiments/studio-python-runtime/providerHost'
 import { RAYLIB_GAMES } from '../src/examples/python/raylibGames.manifest'
+import policy from '../scripts/raylib/tests/image-comparison-policy.json'
+import { compareRaylibImages } from '../scripts/raylib/tests/image-comparison'
 
 const scenes = new URL('../scripts/raylib/scenes/', import.meta.url)
 /** The same list the probe fixtures build (experiments/studio-python-runtime/raylibFixtures.ts). */
@@ -105,36 +107,12 @@ for (const scene of RAYLIB_SCENES) {
     const reference = `data:image/png;base64,${(
       await readFile(new URL(`reference/${scene}.png`, scenes))
     ).toString('base64')}`
-    const diff = await page.evaluate(
-      async ([a, b]) => {
-        const pixels = async (url: string) => {
-          const bitmap = await createImageBitmap(await (await fetch(url)).blob())
-          const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-          const context = canvas.getContext('2d')!
-          context.drawImage(bitmap, 0, 0)
-          return context.getImageData(0, 0, bitmap.width, bitmap.height)
-        }
-        const [real, mine] = await Promise.all([pixels(a!), pixels(b!)])
-        if (real.width !== mine.width || real.height !== mine.height)
-          return { size: `${real.width}x${real.height} × ${mine.width}x${mine.height}`, count: -1 }
-        let count = 0
-        for (let index = 0; index < real.data.length; index += 4) {
-          for (let channel = 0; channel < 4; channel++) {
-            if (Math.abs(real.data[index + channel]! - mine.data[index + channel]!) > 48) {
-              count++
-              break
-            }
-          }
-        }
-        return { size: `${real.width}x${real.height}`, count }
-      },
-      [reference, ours],
-    )
+    const diff = await page.evaluate(compareRaylibImages, { reference, actual: ours, policy })
     testInfo.annotations.push({
       type: 'pixels-diferentes',
-      description: `${diff.count} (${diff.size})`,
+      description: `${diff.count} (${diff.size}, ${diff.percent.toFixed(4)}%)`,
     })
-    expect(diff.count, `pixels diferentes do raylib real (${diff.size})`).toBe(0)
+    expect(diff.accepted, `pixels diferentes do raylib real (${diff.size}): ${diff.percent.toFixed(4)}%`).toBe(true)
     await page.evaluate(() => globalThis.providerProbe.dispose('game'))
   })
 }

@@ -46,7 +46,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 - [x] Registrar fonte e saúde atuais, configurações efetivamente carregadas e catálogos Python dos dois ambientes.
 - [x] Criar cópia isolada a partir de main sem modificar os arquivos de outras sessões.
-- [ ] Conferir as recusas existentes de produto/Jornada, suporte, irmãos e conta alheia; preparar provas adicionais somente para lacunas observadas.
+- [x] Conferir as recusas existentes de produto/Jornada, suporte, irmãos e conta alheia; provas de acesso/publicações passaram no job scenarios de 46195427017, fonte funcional 998851970.
 - [ ] Fixar a matriz de JavaScript (motores 3D e Pro) e Python/Raylib (Classic e Pro; blocos, ponte e código conforme o ambiente), incluindo os downloads portáteis.
 
 ## Tarefa 2 — qualificar e completar os percursos dos cenários
@@ -100,3 +100,5 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 ## Próxima ação
 
 Preparar o workflow de qualificação no GitHub com a fonte isolada, o artefato Linux já aprovado e os testes existentes. Corrigir apenas falhas efetivamente reproduzidas. O pedido de contas piloto foi substituído pela orientação acima; não há resposta pendente necessária para esse recorte.
+
+**Qualificação em andamento — 2026-11-28T22:15:28.682Z:** workflow [46195427017](https://github.com/informach/sistema-zero/actions/runs/46195427017), fonte operacional `c1663bdb`, fonte funcional `998851970`. Artefato e contratos de cenários aprovados; famílias Python e 95 jogos em execução. A rodada anterior `46195205770` foi encerrada antes das provas pesadas das famílias após descobrir a seleção incorreta do executável Playwright na raiz; a seleção foi corrigida para o workspace Studio. Produção permanece inalterada.

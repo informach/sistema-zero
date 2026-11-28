@@ -7,7 +7,7 @@ const outputDirectory =
   `../../.cache/studio-python-runtime/raylib/${new Date().toISOString().replaceAll(':', '-')}`
 export default defineConfig({
   testDir: './e2e-runtime',
-  testMatch: ['python-raylib.spec.ts'],
+  testMatch: ['python-raylib.spec.ts', 'raylib-image-policy.spec.ts'],
   fullyParallel: false,
   workers: 1,
   timeout: 60_000,
