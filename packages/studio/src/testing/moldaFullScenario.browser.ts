@@ -37,8 +37,11 @@ export async function provarCenarioCompleto() {
           if (!(node instanceof Mesh)) return
           const materials = Array.isArray(node.material) ? node.material : [node.material]
           for (const material of materials)
-            if (material instanceof MeshStandardMaterial && material.map?.image?.width === 16)
-              painted++
+            if (material instanceof MeshStandardMaterial) {
+              const image: unknown = material.map?.image
+              if (image && typeof image === 'object' && 'width' in image && image.width === 16)
+                painted++
+            }
         })
         const values = {
           entities: [...scene.entidades.keys()].sort(),
@@ -73,9 +76,9 @@ export async function provarCenarioCompleto() {
   }
   const python = []
   for (const kind of ['classic', 'pro'] as const) {
-    const project = documentFixture('python', kind)
-    if (project.programmingLanguage !== 'python') throw Error('Python fixture')
-    project.assets = []
+    const document = documentFixture('python', kind)
+    if (document.programmingLanguage !== 'python') throw Error('Python fixture')
+    const project = { ...document, assets: [] }
     project.installedExtensions = [{ ...RAYLIB_3D_EXTENSION, installedAt: project.createdAt }]
     const imported = await prepararImportacaoDeCena3D(project, pacote)
     const next = aplicarFontesPythonDoCenario(project, imported.assets, imported.fontesPython ?? [])
