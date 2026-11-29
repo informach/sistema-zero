@@ -20,8 +20,8 @@ jogo.
 **Aula 1 · Conhecer o Molda e fazer a peça.**
 
 1. **O Molda, a oficina 3D** (explicação): o foguete pronto no bloco do Molda, as formas de que ele
-   é feito, e as ferramentas mostradas nele (escolher a peça, Mover, Girar, Tamanho, cor, Desfazer
-   e Guardar agora) e o contador de triângulos. A Debinha pergunta se dá para fazer qualquer coisa
+   é feito, e as ferramentas mostradas nele (escolher a peça, Mover, Girar, Tamanho, cor e
+   Desfazer; o Molda guarda sozinho cada mudança) e o contador de triângulos. A Debinha pergunta se dá para fazer qualquer coisa
    e se a peça vai para um jogo.
 2. **O seu Passo a passo do projeto** (material).
 3. **Adivinhe o que cada ferramenta faz** (explicação, quiz): Tamanho não troca a forma; as
@@ -29,7 +29,8 @@ jogo.
    triângulos que a caixa; o nome `minha-peca` é o que o jogo usa.
 4. **Faça a sua peça** (entrega no bloco de Molda): a criança monta a peça que quiser (o vídeo faz
    um foguete com cilindro, cone, bola e duas rampas, uma delas duplicada e girada), confere os
-   triângulos, clica em Guardar agora e envia o modelo. Concluir aula.
+   triângulos e envia o modelo (sem passo de guardar: o Molda guarda sozinho, e o envio guarda
+   antes). Concluir aula.
 
 **Aula 2 · A peça no jogo.**
 

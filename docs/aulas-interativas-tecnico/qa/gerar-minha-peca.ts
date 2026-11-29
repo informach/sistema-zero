@@ -50,7 +50,7 @@ const help = `# Passo a passo do projeto: ${CURSO}\n\nExtra do Construtor. Aqui 
   )
   .join(
     '\n\n',
-  )}\n\n## Entrega\n\nNa Aula 1, clique em Guardar agora, em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula. Na Aula 2, teste o jogo e clique em Verificar projeto. Corrija o que faltar, clique em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, siga para a próxima parte. Quer outra peça? Volte à Aula 1, mude a peça e clique em Enviar de novo: na próxima vez que você abrir a Aula 2, o jogo vem com a peça nova.\n`
+  )}\n\n## Entrega\n\nNa Aula 1, o Molda guarda sozinho cada mudança: clique em Reduzir, em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula. Na Aula 2, teste o jogo e clique em Verificar projeto. Corrija o que faltar, clique em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, siga para a próxima parte. Quer outra peça? Volte à Aula 1, mude a peça e clique em Enviar de novo: na próxima vez que você abrir a Aula 2, o jogo vem com a peça nova.\n`
 write('passo-a-passo.md', help)
 
 const exemplo = (n: number) => `0a1da2ec-0000-4000-8002-${String(n).padStart(12, '0')}`
@@ -202,7 +202,7 @@ for (const [index, aula] of minhaPecaAulas.entries()) {
   const voz = avatar === 'Dedé' ? 'dede' : 'debinha'
   const abertura =
     index === 0
-      ? `O palco de gravação não monta no Molda: as partes com o Molda são gravadas à mão, no bloco do Molda da aula, um gesto por vez, com a peça escolhida antes da ferramenta. O Na tela dessas partes é prosa, com as deixas da fala; só os gestos de página levam colchetes. Os nomes dos botões do Molda (Adicionar, Mover, Girar, Tamanho, Desfazer, Guardar agora) são os da oficina 3D; os do envio (Enviar meu modelo, Modelo enviado!) são os do bloco do Molda da aula: confira na tela antes de gravar e ajuste o roteiro se mudarem.`
+      ? `O palco de gravação não monta no Molda: as partes com o Molda são gravadas à mão, no bloco do Molda da aula, um gesto por vez, com a peça escolhida antes da ferramenta. O Na tela dessas partes é prosa, com as deixas da fala; só os gestos de página levam colchetes. Os nomes do Molda (o título Adicionar e os botões Mover, Colocar em cima, Girar com o + de cada linha, Tamanho, Duplicar e as setas de Desfazer e Refazer) são os da oficina 3D; não há passo de guardar, porque o Molda guarda sozinho cada mudança; os do envio (Enviar meu modelo, Modelo enviado!) são os do bloco do Molda da aula: confira na tela antes de gravar e ajuste o roteiro se mudarem.`
       : 'A montagem no Estúdio segue os verbos do palco, um gesto por vez, com o destino à vista antes do bloco. O jogo é de teclado: o robô dá o foco ao jogo (Rodar de novo no Estúdio) antes de segurar as setas. A abertura mostra o jogo da referência e é gravada à mão.'
   const antes =
     index === 0

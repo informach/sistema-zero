@@ -36,8 +36,8 @@
       "clipe": "video-fazer",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e dê meia volta, e leve a cópia para o outro lado.",
-      "ancoraDepois": "Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique em Desfazer. Olhe o",
+      "ancoraAntes": "clique em Girar e clique duas vezes no botão mais da altura: a cópia dá meia volta. Leve a cópia para o outro lado.",
+      "ancoraDepois": "Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique na seta de voltar, o",
       "falaPrincipal": "E se a minha peça ficar torta?",
       "falaPersonagem": "E se a minha peça ficar torta?",
       "tags": ["[curious]"]

@@ -147,14 +147,14 @@
     },
     {
       "key": "video-fazer",
-      "plannedVideo": "Título: Faça a sua peça\n\nMaster integral da professora. Roteiro: minha-peca-aula-1.roteiro.md, clipe video-fazer. Substituições kids: [{\"id\":\"video-fazer-K1\",\"clipe\":\"video-fazer\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se a minha peça ficar torta?\",\"falaPersonagem\":\"E se a minha peça ficar torta?\",\"ancoraAntes\":\"Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e dê meia volta, e leve a cópia para o outro lado.\",\"ancoraDepois\":\"Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique em Desfazer. Olhe o\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "plannedVideo": "Título: Faça a sua peça\n\nMaster integral da professora. Roteiro: minha-peca-aula-1.roteiro.md, clipe video-fazer. Substituições kids: [{\"id\":\"video-fazer-K1\",\"clipe\":\"video-fazer\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se a minha peça ficar torta?\",\"falaPersonagem\":\"E se a minha peça ficar torta?\",\"ancoraAntes\":\"clique em Girar e clique duas vezes no botão mais da altura: a cópia dá meia volta. Leve a cópia para o outro lado.\",\"ancoraDepois\":\"Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique na seta de voltar, o\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-fazer",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora faça a sua peça! Clique em Expandir e junte formas com Adicionar, Mover, Girar, Tamanho e cor. Clique em Guardar agora e depois em Reduzir. Clique em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula."
+        "text": "Agora faça a sua peça! Clique em Expandir e junte formas com Adicionar, Mover, Girar, Tamanho e cor. O Molda guarda sozinho cada mudança. Quando terminar, clique em Reduzir. Clique em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula."
       }
     },
     {

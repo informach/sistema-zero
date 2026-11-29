@@ -49,7 +49,8 @@ das vagas do curso exige um bloco de Molda **publicado** que preencha a vaga: **
 antes da Aula 2**. Na aula da criança, o modelo enviado chega aos materiais do jogo como `model3d`
 com `source: 'lesson-art'` (o GLB nasce no navegador, no member-shell).
 
-⚠️ **Os objetivos que rodam o jogo** (a peça carregada com o modelo da vaga e o extra do herói)
+⚠️ **Os objetivos que rodam o jogo** (a peça carregada com o modelo da vaga, ainda acima do chão
+pouco mais de um segundo depois, e o extra do herói)
 precisam do executor do Estúdio, com WebGL: antes de publicar, use **Testar agora** no Admin com a
 referência da Aula 2 (os exemplos do bloco). Localmente, o mesmo executor roda num Chromium com
 `minha-peca-browser.ts` (abaixo).
@@ -75,7 +76,7 @@ bun docs/aulas-interativas-tecnico/qa/gerar-minha-peca.ts
 bun docs/aulas-interativas-tecnico/recursos/minha-primeira-peca/gerar-caderno.ts
 node docs/aulas-interativas-tecnico/recursos/minha-primeira-peca/renderizar-caderno.mjs
 bun test docs/aulas-interativas-tecnico/qa/minha-peca.test.ts
-bun docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts correto   # e sem-peca, outro-modelo, sem-extra
+bun docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts correto   # e peca-larga, sem-peca, outro-modelo, sem-extra, z-sem-menos
 bun test packages/members/tests/integration/minha-peca-extra-import.test.ts
 bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts
 python3 docs/aulas-interativas-tecnico/validar-roteiros.py

@@ -12,6 +12,9 @@
 //   peça pousa na base, seja qual for o modelo, e o herói encosta nela (antes, a caixa rasa do
 //   herói ficava parada em y 1, acima dos pés de quem anda).
 // - sem-extra: o gabarito sem o encontro do herói com a peça: só o extra reprova.
+// - z-sem-menos: o z da peça sem o menos (3 no lugar de -3). A peça fica fora da base, o chão dela,
+//   e cai para sempre: o ponto de conferência da altura reprova o objetivo da peça, e o extra
+//   reprova junto (o herói não alcança).
 // Usa o Chromium de `SZ_CHECK_CHROMIUM` (padrão: o do Playwright instalado).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -31,6 +34,7 @@ import { buildPreviewDoc } from '../../../packages/studio/src/preview/bootstrap'
 import { minhaPecaChecks } from './minha-peca-criterios'
 import {
   ACHEI,
+  LUGAR_DA_PECA,
   MODELO_DO_HEROI,
   montarProjetoMinhaPeca,
   OBJETO_PECA,
@@ -48,6 +52,7 @@ const REPROVA: Record<string, string[]> = {
   'sem-peca': ['peca-carregada', 'achei-a-peca'],
   'outro-modelo': ['peca-carregada'],
   'sem-extra': ['achei-a-peca'],
+  'z-sem-menos': ['peca-carregada', 'achei-a-peca'],
 }
 if (!REPROVA[scenario]) throw Error(`Cenário desconhecido: ${scenario}`)
 const dir = resolve(root, `.cache/minha-peca-check-${scenario}`)
@@ -88,6 +93,11 @@ if (scenario === 'sem-extra')
       `\\n *SZGame3D\\.onTouch\\(heroi, ${OBJETO_PECA}, \\(\\) => \\{\\n.*${ACHEI}.*\\n *\\}\\);`,
     ),
     '',
+  )
+if (scenario === 'z-sem-menos')
+  js = js.replace(
+    `setPosition(${OBJETO_PECA}, ${LUGAR_DA_PECA.x}, ${LUGAR_DA_PECA.y}, ${LUGAR_DA_PECA.z})`,
+    `setPosition(${OBJETO_PECA}, ${LUGAR_DA_PECA.x}, ${LUGAR_DA_PECA.y}, ${-LUGAR_DA_PECA.z})`,
   )
 if (!['correto', 'sem-peca', 'peca-larga'].includes(scenario) && js === p.files['script.js'])
   throw Error(`Mutação não aplicada: ${scenario}`)

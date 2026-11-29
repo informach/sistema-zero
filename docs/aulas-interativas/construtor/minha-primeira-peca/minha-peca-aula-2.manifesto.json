@@ -104,7 +104,7 @@
           },
           {
             "id": "reenviar",
-            "prompt": "Você volta à aula anterior, pinta a ponta da peça de outra cor e clica em **Enviar de novo**. O que acontece com o jogo?",
+            "prompt": "Você volta à aula anterior, troca a cor da ponta da peça e clica em **Enviar de novo**. O que acontece com o jogo?",
             "choices": [
               {
                 "id": "a",
@@ -2290,7 +2290,7 @@
           {
             "id": "peca-criada",
             "label": "Em Ao iniciar, o objeto peca é criado com o modelo minha-peca.",
-            "hint": "Abra Jogo 3D, Objetos e Criar, e encaixe Criar o objeto com o modelo em Ao iniciar. Troque o nome nave por peca e o modelo por minha-peca.",
+            "hint": "Abra Jogo 3D, Objetos e Criar, e encaixe Criar o objeto com o modelo em Ao iniciar. Troque o nome nave por peca, sem cedilha, e o modelo por minha-peca.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_g3d_create_model_file",
@@ -2317,7 +2317,7 @@
           {
             "id": "peca-na-base",
             "label": "Em A cada quadro, a peca cai com a gravidade até a base.",
-            "hint": "Abra Jogo 3D, Movimento e Andar com o teclado, e encaixe Mover com gravidade em A cada quadro da cena, abaixo do bloco do herói. Escolha peca no primeiro nome e base no chão.",
+            "hint": "Abra Jogo 3D, Movimento e Andar com o teclado, e encaixe Mover com gravidade em A cada quadro da cena, abaixo do bloco do herói. Escolha peca no primeiro nome e base no chão. Se a peça cair e sumir embaixo do chão, confira x 4 e z -3, com o menos.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_g3d_apply_gravity",
@@ -2331,13 +2331,17 @@
           {
             "id": "peca-carregada",
             "label": "No jogo, a peca aparece com a forma que você fez no Molda.",
-            "hint": "Confira se o modelo do bloco é minha-peca. Se minha-peca não aparecer na lista, volte à Aula 1, envie o seu modelo e abra esta aula de novo.",
+            "hint": "Confira se o modelo do bloco é minha-peca. Se minha-peca não aparecer na lista, volte à Aula 1, envie o seu modelo e abra esta aula de novo. Se a peça cair e sumir embaixo do chão, confira x 4 e z -3, com o menos.",
             "rule": {
               "type": "behavior",
               "steps": [
                 {
                   "action": "wait",
                   "ms": 500
+                },
+                {
+                  "action": "wait",
+                  "ms": 700
                 }
               ],
               "checkpoints": [
@@ -2350,6 +2354,17 @@
                     },
                     "compare": "equals",
                     "value": "minha-peca"
+                  }
+                },
+                {
+                  "afterStep": 1,
+                  "expect": {
+                    "target": {
+                      "kind": "value",
+                      "path": "peca.position.y"
+                    },
+                    "compare": "greaterThan",
+                    "value": 0
                   }
                 }
               ],
@@ -2367,7 +2382,7 @@
             "id": "achei-a-peca",
             "optional": true,
             "label": "Extra: quando o herói encosta na peça, a mensagem do canto muda.",
-            "hint": "Abra Jogo 3D e Encostar, e encaixe Quando encostar em Quando acontecer. Escolha heroi e peca, e dentro dele escreva uma mensagem nova no canto de cima, à esquerda. A peca precisa cair até a base.",
+            "hint": "Abra Jogo 3D, Encostar e Encostar de novo, e pegue Quando personagem encostar em. Encaixe em Quando acontecer, escolha heroi e peca, e dentro escreva uma mensagem nova no canto de cima. A peca precisa cair até a base. Se a peça cair e sumir embaixo do chão, confira x 4 e z -3, com o menos.",
             "rule": {
               "type": "behavior",
               "steps": [

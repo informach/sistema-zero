@@ -64,22 +64,22 @@
       "scene": "foguete",
       "kicker": "Aula 1 · Parte 1 · As ferramentas do Molda",
       "title": "Peças e ferramentas",
-      "subtitle": "Clique numa peça para escolher. Depois, use a ferramenta.",
+      "subtitle": "Clique numa peça para escolher. Depois, use a ferramenta. Nesta aula, você usa só a aba Modelar.",
       "items": [
         {
           "kind": "step",
           "title": "1. Adicionar",
-          "text": "Escolha uma forma: <b>Caixa</b>, <b>Rampa</b>, <b>Cilindro</b>, <b>Bola</b> ou <b>Cone</b>. Ela aparece no meio da oficina."
+          "text": "Em <b>Adicionar</b>, clique numa forma: <b>Caixa</b>, <b>Rampa</b>, <b>Cilindro</b>, <b>Bola</b> ou <b>Cone</b>. A primeira aparece no meio da oficina; as outras, ao lado da peça escolhida."
         },
         {
           "kind": "step",
           "title": "2. Mover",
-          "text": "Puxe uma das setas. Cada seta leva a peça para um lado: para os lados, para cima ou para a frente."
+          "text": "Puxe uma das setas: para os lados, para cima ou para a frente. Para pôr a peça em cima de outra, clique em <b>Colocar em cima</b> e depois na peça de baixo."
         },
         {
           "kind": "step",
           "title": "3. Girar",
-          "text": "Arraste um dos anéis. A peça gira no lugar, sem sair de onde estava."
+          "text": "Clique no <b>+</b> de uma linha (lado, altura, frente e fundo). Cada clique dá um quarto de volta: dois cliques no + da altura dão meia volta."
         },
         {
           "kind": "step",
@@ -93,8 +93,8 @@
         },
         {
           "kind": "step",
-          "title": "6. Desfazer e Guardar agora",
-          "text": "<b>Desfazer</b> volta o último passo. <b>Guardar agora</b> guarda o seu modelo."
+          "title": "6. Desfazer",
+          "text": "A seta de voltar (<b>Desfazer</b>) volta o último passo. O Molda guarda sozinho cada mudança."
         },
         {
           "kind": "box",
@@ -153,22 +153,22 @@
         {
           "kind": "step",
           "title": "2. O corpo",
-          "text": "Clique em <b>Adicionar</b> e escolha <b>Cilindro</b>. Com <b>Tamanho</b>, deixe o cilindro alto e fino."
+          "text": "Em <b>Adicionar</b>, clique em <b>Cilindro</b>. Com <b>Tamanho</b>, deixe o cilindro alto e fino."
         },
         {
           "kind": "step",
           "title": "3. A ponta e a janela",
-          "text": "Adicione um <b>Cone</b> e leve até o alto do corpo com <b>Mover</b>. Escolha o vermelho.<br/>Adicione uma <b>Bola</b>, deixe pequena e leve para a frente do corpo: é a janela."
+          "text": "Em <b>Adicionar</b>, clique em <b>Cone</b>: ele aparece ao lado do corpo. Clique em <b>Mover</b>, em <b>Colocar em cima</b> e no corpo. Escolha o vermelho.<br/>Adicione uma <b>Bola</b>, deixe pequena e leve para a frente do corpo: é a janela."
         },
         {
           "kind": "step",
           "title": "4. As aletas",
-          "text": "Adicione uma <b>Rampa</b>, deixe pequena e leve para um lado do pé do foguete. Clique em <b>Duplicar</b>, gire a cópia meia volta com <b>Girar</b> e leve para o outro lado."
+          "text": "Adicione uma <b>Rampa</b>, deixe pequena e leve para um lado do pé do foguete. Clique em <b>Duplicar</b>. Em <b>Girar</b>, clique duas vezes no + da altura e leve a cópia para o outro lado."
         },
         {
           "kind": "box",
           "title": "E se a minha peça ficar torta?",
-          "text": "Dá para arrumar. Escolha a peça e use <b>Mover</b>, <b>Girar</b> ou <b>Tamanho</b> de novo. Se algo der errado, clique em <b>Desfazer</b>."
+          "text": "Dá para arrumar. Escolha a peça e use <b>Mover</b>, <b>Girar</b> ou <b>Tamanho</b> de novo. Se algo der errado, clique na seta de voltar (<b>Desfazer</b>)."
         }
       ]
     },
@@ -177,8 +177,8 @@
       "secao": "fazer",
       "aula": "aula-1",
       "scene": "foguete",
-      "kicker": "Aula 1 · Parte 4 · Guarde e envie",
-      "title": "Guarde e envie a sua peça",
+      "kicker": "Aula 1 · Parte 4 · Envie a sua peça",
+      "title": "Envie a sua peça",
       "subtitle": "O nome do seu modelo é minha-peca. É assim que o jogo acha a sua peça.",
       "items": [
         {
@@ -195,7 +195,7 @@
         {
           "kind": "delivery",
           "title": "Entrega",
-          "text": "Clique em <b>Guardar agora</b> e depois em <b>Reduzir</b>. Clique em <b>Enviar meu modelo</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Modelo enviado!</b>, clique em <b>Concluir aula</b>."
+          "text": "O Molda guarda sozinho cada mudança. Clique em <b>Reduzir</b>. Clique em <b>Enviar meu modelo</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Modelo enviado!</b>, clique em <b>Concluir aula</b>."
         }
       ]
     },
@@ -268,7 +268,7 @@
         {
           "kind": "step",
           "title": "1. O encontro",
-          "text": "Abra <b>Jogo 3D &gt; Encostar</b> e arraste <b>Quando encostar</b> para a área Quando acontecer. Escolha heroi no primeiro nome e peca no segundo."
+          "text": "Abra <b>Jogo 3D &gt; Encostar &gt; Encostar</b> e arraste <b>Quando personagem encostar em</b> para a área Quando acontecer. Clique em personagem e escolha heroi; clique em chave e escolha peca."
         },
         {
           "kind": "step",
@@ -300,7 +300,7 @@
         {
           "kind": "box",
           "title": "Se não funcionar",
-          "text": "Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em <b>Enviar meu modelo</b> e abra esta aula de novo. Se a peça ficar no ar, confira se o bloco da gravidade tem peca e base."
+          "text": "Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em <b>Enviar meu modelo</b> e abra esta aula de novo. Se a peça ficar no ar, confira se o bloco da gravidade tem peca e base. Se a peça cair e sumir embaixo do chão, confira x 4 e z -3, com o menos."
         },
         {
           "kind": "box",

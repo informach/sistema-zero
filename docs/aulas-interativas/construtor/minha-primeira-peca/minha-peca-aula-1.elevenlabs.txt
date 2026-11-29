@@ -10,7 +10,7 @@
 
 [upbeat, encouraging voice] E dá para trocar a cor da peça.
 
-[reassuring, encouraging voice] Se errar, não tem problema: Desfazer volta o último passo. E Guardar agora guarda o modelo.
+[reassuring, encouraging voice] Se errar, não tem problema: a seta de voltar, o Desfazer, volta o último passo. E o Molda guarda sozinho cada mudança.
 
 [interested, animated voice] Repare neste número aqui em cima: são os triângulos. Por dentro, todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa.
 
@@ -34,21 +34,23 @@
 
 [confident, clear, unhurried voice] Primeiro, clique em Expandir, para o Molda ocupar a tela toda.
 
-[confident, clear, unhurried voice] O corpo do foguete é um cilindro. Então clique em Adicionar e escolha Cilindro. Depois clique em Tamanho e puxe a alça de cima, até o cilindro ficar alto e fino.
+[confident, clear, unhurried voice] O corpo do foguete é um cilindro. Então, em Adicionar, clique em Cilindro. Depois clique em Tamanho e puxe a alça de cima, até o cilindro ficar alto e fino.
 
-[confident, clear, unhurried voice] Agora clique em Adicionar e escolha Cone. Com o cone escolhido, clique em Mover e puxe a seta de cima, até o cone ficar em cima do corpo. Para a cor, escolha o vermelho.
+[confident, clear, unhurried voice] Agora, em Adicionar, clique em Cone. O cone aparece ao lado do corpo. Com o cone escolhido, clique em Mover e em Colocar em cima. Depois clique no corpo do foguete, e o cone vai para cima dele. Para a cor, escolha o vermelho.
 
 [engaging, energetic, conversational voice] Para a janela, adicione uma Bola. Deixe a bola pequena com Tamanho, leve para a frente do corpo com Mover e escolha o azul.
 
-[engaging, energetic, conversational voice] Agora as aletas. Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e dê meia volta, e leve a cópia para o outro lado.
+[engaging, energetic, conversational voice] Agora as aletas. Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e clique duas vezes no botão mais da altura: a cópia dá meia volta. Leve a cópia para o outro lado.
 
 [curious] E se a minha peça ficar torta?
 
-[reassuring, encouraging voice] Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique em Desfazer.
+[reassuring, encouraging voice] Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique na seta de voltar, o Desfazer.
 
 [interested, animated voice] Olhe o número de triângulos, acima da oficina. A sua peça precisa caber no limite. Se passar, tire uma peça ou troque uma bola por uma caixa.
 
-[confident, clear, unhurried voice] Quando gostar da sua peça, clique em Guardar agora. Depois clique em Reduzir, para voltar à aula.
+[reassuring, encouraging voice] E não precisa guardar: o Molda guarda sozinho cada mudança.
+
+[confident, clear, unhurried voice] Quando gostar da sua peça, clique em Reduzir, para voltar à aula.
 
 [confident, clear, unhurried voice] Agora clique em Enviar meu modelo e confirme em Enviar.
 

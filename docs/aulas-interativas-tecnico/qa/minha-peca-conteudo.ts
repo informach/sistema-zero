@@ -9,9 +9,16 @@
  * a peça nasce num bloco de ferramenta e chega ao jogo por uma vaga de arte.
  *
  * - Aula 1, Conhecer o Molda e fazer a peça: o vídeo apresenta o Molda e as ferramentas (peças,
- *   Mover, Girar, Tamanho, cor, Desfazer e Guardar agora) no foguete pronto; o quiz Conhecer pede
- *   para adivinhar o que cada uma faz; na entrega a criança monta a sua peça no bloco de Molda e
- *   envia.
+ *   Mover, Girar, Tamanho, cor e Desfazer) no foguete pronto; o quiz Conhecer pede para adivinhar o
+ *   que cada uma faz; na entrega a criança monta a sua peça no bloco de Molda e envia. Não há passo
+ *   de guardar: o Molda guarda sozinho cada mudança, e o envio guarda antes de enviar ("Guardar
+ *   agora" mora escondido no menu do selo de salvamento).
+ *
+ * Os rótulos são os da oficina de verdade (`packages/molda`): "Adicionar" é o TÍTULO da seção das
+ * formas (diz-se "Em Adicionar, clique em Cilindro"); a forma nova nasce AO LADO da peça escolhida
+ * (`scene/placement.ts`; só a primeira nasce no meio), e "Colocar em cima", do Mover, a leva para
+ * o topo de outra (`SceneTransformSteps.tsx`); Girar anda um quarto de volta por clique no + de
+ * cada linha (lado, altura, frente e fundo); Desfazer e Refazer são ícones de seta.
  * - Aula 2, A peça no jogo: a cena do herói já vem pronta, com uma base dourada no chão; a criança
  *   cria o objeto `peca` com o modelo `minha-peca`, o põe acima da base e o faz cair nela com a
  *   gravidade (qualquer forma pousa na base e fica na altura do herói). O quiz fecha a aula.
@@ -78,10 +85,10 @@ export const minhaPecaAula1: MinhaPecaAula = {
       title: 'O Molda, a oficina 3D',
       kind: 'intro',
       kids: ['Dá para fazer qualquer coisa no Molda?', 'E essa peça vai para um jogo?'],
-      screen: `${GRAVACAO_A_MAO} A parte é gravada depois da Parte 4, com o foguete de exemplo pronto no bloco do Molda (o modelo \`minha-peca-referencia.molda.json\` desta pasta), e termina na página da Parte 1. No "Olha este foguete aqui", mostrar o bloco do Molda expandido e girar a vista devagar em volta do foguete. No "um cilindro no corpo", apontar o corpo branco. No "um cone na ponta", apontar a ponta vermelha. No "uma bola na janela", apontar a janela azul. No "e duas rampas nas aletas", apontar as duas aletas. Durante a primeira pergunta da Debinha, manter a tela parada. No "Clique numa peça para escolher", clicar na ponta vermelha. No "Mover leva a peça para outro lugar", clicar em **Mover** e puxar a seta de cima um pouco. No "Girar vira a peça no lugar", clicar em **Girar** e arrastar um anel. No "Tamanho estica ou encolhe", clicar em **Tamanho** e puxar uma alça. No "E dá para trocar a cor", escolher outra cor para a ponta. No "Desfazer volta", clicar em **Desfazer** até a ponta voltar como era. No "Guardar agora guarda o modelo", apontar o botão **Guardar agora**, sem clicar. No "Repare neste número aqui em cima", apontar o contador de triângulos, acima da oficina. Durante a segunda pergunta da Debinha, manter a tela parada. No "Nesta aula, você faz e envia a sua peça", voltar ao tamanho da aula. No "Quando terminar, clique em Próxima parte", já na página da Parte 1, clicar em **Próxima parte** [próxima parte].`,
+      screen: `${GRAVACAO_A_MAO} A parte é gravada depois da Parte 4, com o foguete de exemplo pronto no bloco do Molda (o modelo \`minha-peca-referencia.molda.json\` desta pasta), e termina na página da Parte 1. No "Olha este foguete aqui", mostrar o bloco do Molda expandido e girar a vista devagar em volta do foguete. No "um cilindro no corpo", apontar o corpo branco. No "um cone na ponta", apontar a ponta vermelha. No "uma bola na janela", apontar a janela azul. No "e duas rampas nas aletas", apontar as duas aletas. Durante a primeira pergunta da Debinha, manter a tela parada. No "Clique numa peça para escolher", clicar na ponta vermelha. No "Mover leva a peça para outro lugar", clicar em **Mover** e puxar a seta de cima um pouco. No "Girar vira a peça no lugar", clicar em **Girar** e uma vez no **+** da linha **lado** (na ponta, girar pela altura não muda nada à vista: o cone é igual de todos os lados). No "Tamanho estica ou encolhe", clicar em **Tamanho** e puxar uma alça. No "E dá para trocar a cor", escolher outra cor para a ponta. No "a seta de voltar", clicar em **Desfazer** (a seta de voltar, no alto) até a ponta voltar como era e sumir o aviso **Você mudou o modelo depois de enviar**: a abertura é gravada depois do envio, e o bloco não pode ficar com o aviso. No "o Molda guarda sozinho cada mudança", manter a tela parada. No "Repare neste número aqui em cima", apontar o contador de triângulos, acima da oficina. Durante a segunda pergunta da Debinha, manter a tela parada. No "Nesta aula, você faz e envia a sua peça", voltar ao tamanho da aula (sem o aviso de mudança no bloco; se ele aparecer, clicar em **Desfazer** de novo antes). No "Quando terminar, clique em Próxima parte", já na página da Parte 1, clicar em **Próxima parte** [próxima parte].`,
       ponte:
         'No Molda, toda criação começa com peças: você escolhe a forma, muda o lugar, gira, muda o tamanho e dá uma cor. Quando terminar o vídeo, clique em Próxima parte.',
-      text: '[upbeat, welcoming voice] Oi! Hoje você vai conhecer o Molda, a oficina 3D da plataforma. [interested, animated voice] Olha este foguete aqui. Ele foi feito no Molda só com formas simples: um cilindro no corpo, um cone na ponta, uma bola na janela e duas rampas nas aletas. [curious] Dá para fazer qualquer coisa no Molda? [reassuring, encouraging voice] Dá para fazer muita coisa! Uma casa, um robô, uma árvore, um troféu. No Molda, toda criação começa com peças, como num brinquedo de montar. [confident, clear, unhurried voice] Clique numa peça para escolher. Depois, use as ferramentas. Mover leva a peça para outro lugar. Girar vira a peça no lugar. Tamanho estica ou encolhe a peça, sem mudar a forma dela. [upbeat, encouraging voice] E dá para trocar a cor da peça. [reassuring, encouraging voice] Se errar, não tem problema: Desfazer volta o último passo. E Guardar agora guarda o modelo. [interested, animated voice] Repare neste número aqui em cima: são os triângulos. Por dentro, todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa. [curious] E essa peça vai para um jogo? [engaging, energetic, conversational voice] Vai, sim! Nesta aula, você faz e envia a sua peça. Na próxima, ela entra num jogo 3D, ao lado de um herói. [upbeat, encouraging voice] Quando terminar, clique em Próxima parte.',
+      text: '[upbeat, welcoming voice] Oi! Hoje você vai conhecer o Molda, a oficina 3D da plataforma. [interested, animated voice] Olha este foguete aqui. Ele foi feito no Molda só com formas simples: um cilindro no corpo, um cone na ponta, uma bola na janela e duas rampas nas aletas. [curious] Dá para fazer qualquer coisa no Molda? [reassuring, encouraging voice] Dá para fazer muita coisa! Uma casa, um robô, uma árvore, um troféu. No Molda, toda criação começa com peças, como num brinquedo de montar. [confident, clear, unhurried voice] Clique numa peça para escolher. Depois, use as ferramentas. Mover leva a peça para outro lugar. Girar vira a peça no lugar. Tamanho estica ou encolhe a peça, sem mudar a forma dela. [upbeat, encouraging voice] E dá para trocar a cor da peça. [reassuring, encouraging voice] Se errar, não tem problema: a seta de voltar, o Desfazer, volta o último passo. E o Molda guarda sozinho cada mudança. [interested, animated voice] Repare neste número aqui em cima: são os triângulos. Por dentro, todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa. [curious] E essa peça vai para um jogo? [engaging, energetic, conversational voice] Vai, sim! Nesta aula, você faz e envia a sua peça. Na próxima, ela entra num jogo 3D, ao lado de um herói. [upbeat, encouraging voice] Quando terminar, clique em Próxima parte.',
     },
     material,
     {
@@ -98,10 +105,10 @@ export const minhaPecaAula1: MinhaPecaAula = {
       title: 'Faça a sua peça',
       kind: 'model',
       kids: ['E se a minha peça ficar torta?'],
-      screen: `${GRAVACAO_A_MAO} A parte começa com o bloco do Molda no tamanho da aula, com a oficina vazia. No "clique em Expandir", clicar em **Expandir**. No "clique em Adicionar e escolha Cilindro", clicar em **Adicionar** e em **Cilindro**. No "clique em Tamanho e puxe a alça de cima", clicar em **Tamanho** e deixar o cilindro alto e fino. No "Agora clique em Adicionar e escolha Cone", clicar em **Adicionar** e em **Cone**. No "clique em Mover e puxe a seta de cima", levar o cone até o alto do cilindro. No "escolha o vermelho", dar ao cone a cor vermelha. No "Para a janela, adicione uma Bola", adicionar a **Bola**, diminuir com **Tamanho**, levar para a frente do corpo com **Mover** e dar a cor azul. No "Agora as aletas", adicionar uma **Rampa**, diminuir e levar para um lado do pé do foguete. No "clique em Duplicar", clicar em **Duplicar**. No "clique em Girar e dê meia volta", girar a cópia meia volta. No "leve a cópia para o outro lado", levar a cópia com **Mover**. Durante a pergunta da Debinha, manter o foguete parado. No "clique em Desfazer", clicar em **Desfazer** e em **Refazer**, para mostrar. No "Olhe o número de triângulos", apontar o contador, acima da oficina. No "clique em Guardar agora", clicar em **Guardar agora**. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu modelo", clicar em **Enviar meu modelo** e, no "confirme em Enviar", em **Enviar**. No "Quando aparecer Modelo enviado", mostrar a mensagem **Modelo enviado!** e clicar em **Concluir aula** [concluir aula]. Não preencher o recado.`,
+      screen: `${GRAVACAO_A_MAO} A parte começa com o bloco do Molda no tamanho da aula, com a oficina vazia. No "clique em Expandir", clicar em **Expandir**. No "em Adicionar, clique em Cilindro", clicar em **Cilindro**, na seção **Adicionar**: o cilindro aparece no meio da oficina. No "clique em Tamanho e puxe a alça de cima", clicar em **Tamanho** e deixar o cilindro alto e fino. No "Agora, em Adicionar, clique em Cone", clicar em **Cone**: o cone aparece ao lado do corpo. No "clique em Mover e em Colocar em cima", clicar em **Mover** e em **Colocar em cima**. No "Depois clique no corpo do foguete", clicar no cilindro: o cone vai para o alto dele. No "escolha o vermelho", dar ao cone a cor vermelha. No "Para a janela, adicione uma Bola", adicionar a **Bola**, diminuir com **Tamanho**, levar para a frente do corpo com **Mover** e dar a cor azul. No "Agora as aletas", adicionar uma **Rampa**, diminuir e levar para um lado do pé do foguete. No "clique em Duplicar", clicar em **Duplicar**. No "clique em Girar e clique duas vezes no botão mais da altura", clicar em **Girar** e duas vezes no **+** da linha **altura**: a cópia dá meia volta. No "leve a cópia para o outro lado", levar a cópia com **Mover**. Durante a pergunta da Debinha, manter o foguete parado. No "clique na seta de voltar", clicar em **Desfazer** (a seta de voltar) e em **Refazer** (a seta de ir em frente), para mostrar. No "Olhe o número de triângulos", apontar o contador, acima da oficina. No "o Molda guarda sozinho cada mudança", manter o foguete parado. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu modelo", clicar em **Enviar meu modelo** e, no "confirme em Enviar", em **Enviar**. No "Quando aparecer Modelo enviado", mostrar a mensagem **Modelo enviado!** e clicar em **Concluir aula** [concluir aula]. Não preencher o recado.`,
       ponte:
-        'Agora faça a sua peça! Clique em Expandir e junte formas com Adicionar, Mover, Girar, Tamanho e cor. Clique em Guardar agora e depois em Reduzir. Clique em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula.',
-      text: '[upbeat, welcoming voice] Agora é a sua vez de criar uma peça! Eu vou fazer um foguete, mas a sua peça pode ser o que você quiser: um troféu, um robô, uma árvore, um baú. [confident, clear, unhurried voice] Primeiro, clique em Expandir, para o Molda ocupar a tela toda. [confident, clear, unhurried voice] O corpo do foguete é um cilindro. Então clique em Adicionar e escolha Cilindro. Depois clique em Tamanho e puxe a alça de cima, até o cilindro ficar alto e fino. [confident, clear, unhurried voice] Agora clique em Adicionar e escolha Cone. Com o cone escolhido, clique em Mover e puxe a seta de cima, até o cone ficar em cima do corpo. Para a cor, escolha o vermelho. [engaging, energetic, conversational voice] Para a janela, adicione uma Bola. Deixe a bola pequena com Tamanho, leve para a frente do corpo com Mover e escolha o azul. [engaging, energetic, conversational voice] Agora as aletas. Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e dê meia volta, e leve a cópia para o outro lado. [curious] E se a minha peça ficar torta? [reassuring, encouraging voice] Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique em Desfazer. [interested, animated voice] Olhe o número de triângulos, acima da oficina. A sua peça precisa caber no limite. Se passar, tire uma peça ou troque uma bola por uma caixa. [confident, clear, unhurried voice] Quando gostar da sua peça, clique em Guardar agora. Depois clique em Reduzir, para voltar à aula. [confident, clear, unhurried voice] Agora clique em Enviar meu modelo e confirme em Enviar. [pleased, lively voice] Pronto, a sua primeira peça está feita! [engaging, energetic, conversational voice] Quando aparecer Modelo enviado!, clique em Concluir aula.',
+        'Agora faça a sua peça! Clique em Expandir e junte formas com Adicionar, Mover, Girar, Tamanho e cor. O Molda guarda sozinho cada mudança. Quando terminar, clique em Reduzir. Clique em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula.',
+      text: '[upbeat, welcoming voice] Agora é a sua vez de criar uma peça! Eu vou fazer um foguete, mas a sua peça pode ser o que você quiser: um troféu, um robô, uma árvore, um baú. [confident, clear, unhurried voice] Primeiro, clique em Expandir, para o Molda ocupar a tela toda. [confident, clear, unhurried voice] O corpo do foguete é um cilindro. Então, em Adicionar, clique em Cilindro. Depois clique em Tamanho e puxe a alça de cima, até o cilindro ficar alto e fino. [confident, clear, unhurried voice] Agora, em Adicionar, clique em Cone. O cone aparece ao lado do corpo. Com o cone escolhido, clique em Mover e em Colocar em cima. Depois clique no corpo do foguete, e o cone vai para cima dele. Para a cor, escolha o vermelho. [engaging, energetic, conversational voice] Para a janela, adicione uma Bola. Deixe a bola pequena com Tamanho, leve para a frente do corpo com Mover e escolha o azul. [engaging, energetic, conversational voice] Agora as aletas. Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e clique duas vezes no botão mais da altura: a cópia dá meia volta. Leve a cópia para o outro lado. [curious] E se a minha peça ficar torta? [reassuring, encouraging voice] Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique na seta de voltar, o Desfazer. [interested, animated voice] Olhe o número de triângulos, acima da oficina. A sua peça precisa caber no limite. Se passar, tire uma peça ou troque uma bola por uma caixa. [reassuring, encouraging voice] E não precisa guardar: o Molda guarda sozinho cada mudança. [confident, clear, unhurried voice] Quando gostar da sua peça, clique em Reduzir, para voltar à aula. [confident, clear, unhurried voice] Agora clique em Enviar meu modelo e confirme em Enviar. [pleased, lively voice] Pronto, a sua primeira peça está feita! [engaging, energetic, conversational voice] Quando aparecer Modelo enviado!, clique em Concluir aula.',
     },
   ],
   quiz: {
@@ -268,7 +275,7 @@ export const minhaPecaAula2: MinhaPecaAula = {
       {
         id: 'reenviar',
         prompt:
-          'Você volta à aula anterior, pinta a ponta da peça de outra cor e clica em **Enviar de novo**. O que acontece com o jogo?',
+          'Você volta à aula anterior, troca a cor da ponta da peça e clica em **Enviar de novo**. O que acontece com o jogo?',
         choices: [
           { id: 'a', label: 'Nada: o jogo fica sempre com a primeira peça.' },
           { id: 'b', label: 'Na próxima vez que você abrir esta aula, a peça vem com a cor nova.' },
@@ -298,16 +305,16 @@ export const minhaPecaAjuda: {
     key: 'ferramentas',
     aula: 'aula-1',
     title: 'As ferramentas do Molda',
-    idea: 'No Molda, toda criação começa com peças. Cada ferramenta muda a peça escolhida: Mover troca o lugar, Girar vira a peça e Tamanho estica ou encolhe, sem mudar a forma.',
+    idea: 'No Molda, toda criação começa com peças. Cada ferramenta muda a peça escolhida: Mover troca o lugar, Girar vira a peça e Tamanho estica ou encolhe, sem mudar a forma. Nesta aula, você usa só as ferramentas da aba Modelar: Pintar, Animar e as outras ficam para depois.',
     steps: [
-      'Adicionar: escolha uma forma (Caixa, Rampa, Cilindro, Bola ou Cone). Ela aparece no meio da oficina.',
-      'Mover: puxe uma das setas. Cada seta leva a peça para um lado: para os lados, para cima ou para a frente.',
-      'Girar: arraste um dos anéis. A peça gira no lugar, sem sair de onde estava.',
+      'Em Adicionar, clique numa forma: Caixa, Rampa, Cilindro, Bola ou Cone. A primeira aparece no meio da oficina; as outras aparecem ao lado da peça escolhida.',
+      'Mover: puxe uma das setas. Cada seta leva a peça para um lado: para os lados, para cima ou para a frente. Para pôr a peça em cima de outra, clique em Colocar em cima e depois na peça de baixo.',
+      'Girar: clique no + de uma linha (lado, altura, frente e fundo). Cada clique dá um quarto de volta: dois cliques no + da altura dão meia volta.',
       'Tamanho: puxe uma alça. A peça fica mais alta, mais larga ou mais funda.',
       'Cor: com a peça escolhida, escolha uma cor para ela.',
-      'Desfazer volta o último passo. Guardar agora guarda o seu modelo.',
+      'A seta de voltar (Desfazer) volta o último passo. O Molda guarda sozinho cada mudança.',
     ],
-    test: 'Adicione uma Caixa, use Mover, Girar e Tamanho e dê uma cor. Depois clique em Desfazer e veja a peça voltar.',
+    test: 'Adicione uma Caixa, use Mover, Girar e Tamanho e dê uma cor. Depois clique na seta de voltar (Desfazer) e veja a peça voltar.',
     correction:
       'Se uma ferramenta não mexer em nada, clique na peça para escolher. Se a peça sumir da vista, use Enquadrar para olhar o modelo inteiro.',
   },
@@ -318,12 +325,12 @@ export const minhaPecaAjuda: {
     idea: 'A sua peça pode ser o que você quiser: um foguete, um troféu, um robô, uma árvore. Ela vai para o jogo da próxima aula com o nome minha-peca.',
     steps: [
       'Clique em Expandir, em cima do Molda, para ele ocupar a tela toda.',
-      'Clique em Adicionar e escolha Cilindro. Com Tamanho, deixe o cilindro alto e fino: é o corpo do foguete.',
-      'Adicione um Cone. Com Mover, leve o cone até o alto do corpo e escolha o vermelho.',
+      'Em Adicionar, clique em Cilindro. Com Tamanho, deixe o cilindro alto e fino: é o corpo do foguete.',
+      'Em Adicionar, clique em Cone: ele aparece ao lado do corpo. Clique em Mover, em Colocar em cima e depois no corpo. Escolha o vermelho.',
       'Adicione uma Bola, deixe pequena com Tamanho e leve para a frente do corpo: é a janela.',
-      'Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Clique em Duplicar, gire a cópia meia volta e leve para o outro lado.',
+      'Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Clique em Duplicar. Em Girar, clique duas vezes no + da altura e leve a cópia para o outro lado.',
       'Olhe o número de triângulos, acima da oficina. Se passar do limite, tire uma peça ou troque uma bola por uma caixa.',
-      'Clique em Guardar agora e depois em Reduzir. Clique em Enviar meu modelo e confirme em Enviar.',
+      'O Molda guarda sozinho cada mudança. Clique em Reduzir. Clique em Enviar meu modelo e confirme em Enviar.',
     ],
     test: 'A sua peça cabe no limite de triângulos, e aparece a mensagem Modelo enviado!',
     correction:
@@ -346,7 +353,7 @@ export const minhaPecaAjuda: {
     ],
     test: 'Clique em Rodar de novo: a sua peça cai e fica em cima da base dourada. Leve o herói até ela com as setas. Depois clique em Verificar projeto.',
     correction:
-      'Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em Enviar meu modelo e abra esta aula de novo. Se a peça ficar no ar, confira se o bloco da gravidade tem peca e base.',
+      'Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em Enviar meu modelo e abra esta aula de novo. Se a peça ficar no ar, confira se o bloco da gravidade tem peca e base. Se a peça cair e sumir embaixo do chão, confira x 4 e z -3, com o menos.',
   },
   {
     key: 'extra',
@@ -354,8 +361,8 @@ export const minhaPecaAjuda: {
     title: 'Desafio extra: o herói acha a peça',
     idea: 'Um encontro faz alguma coisa quando dois objetos se encostam. Aqui, quando o herói encosta na peça, a mensagem do canto muda.',
     steps: [
-      'Abra Jogo 3D e depois Encostar. Arraste Quando encostar para a área Quando acontecer.',
-      'No primeiro nome, escolha heroi. No segundo, escolha peca.',
+      'Abra Jogo 3D, Encostar e Encostar de novo, e pegue Quando personagem encostar em. Arraste o bloco para a área Quando acontecer.',
+      'Clique em personagem e escolha heroi. Clique em chave e escolha peca.',
       'Abra Jogo 3D, depois Placar, vida e telas, e depois Na tela. Arraste Escrever na tela para dentro do encontro.',
       'Deixe o canto de cima, à esquerda, e escreva uma mensagem sua, como Achei a minha peça!',
     ],

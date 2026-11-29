@@ -10,7 +10,10 @@
  * - Execução (o executor de verdade, Chromium com WebGL): o objeto `peca` aparece com o modelo
  *   `minha-peca` CARREGADO (`userData.sz.modelLoaded`, que o Jogo 3D só liga quando o GLB vira a
  *   forma do objeto; antes disso ele é o cubo de reserva). O executor só começa depois de os
- *   modelos carregarem (`__szModelosPendentes`), então meio segundo basta.
+ *   modelos carregarem (`__szModelosPendentes`), então meio segundo basta. Pouco mais de um
+ *   segundo depois, a peça ainda está acima do chão (`position.y > 0`): com x ou z errado (o z
+ *   sem o menos, por exemplo) ela fica fora da base, o chão dela, e cai para sempre (em 1 s já
+ *   passa de y -50); em cima da base ela para em y 0,5 ou mais, qualquer que seja a forma.
  * - Extra: o herói vai até a peça (o robô de navegação 3D, `approachObject3d`) e a mensagem do
  *   canto deixa de ser a dica das setas.
  *
@@ -20,10 +23,13 @@
 import type { SectionProjectCheck } from '../../../packages/core/src/learning/section-progression'
 import { CHAO_3D, DICA_DO_CANTO, LUGAR_DA_PECA, OBJETO_PECA, VAGA_PECA } from './minha-peca-projeto'
 
+/** A dica de quando a peça fica fora da base e cai no vazio (o z sem o menos é o erro comum). */
+const SE_CAIR = `Se a peça cair e sumir embaixo do chão, confira x ${LUGAR_DA_PECA.x} e z ${LUGAR_DA_PECA.z}, com o menos.`
+
 export const pecaCriada: SectionProjectCheck = {
   id: 'peca-criada',
   label: `Em Ao iniciar, o objeto ${OBJETO_PECA} é criado com o modelo ${VAGA_PECA}.`,
-  hint: `Abra Jogo 3D, Objetos e Criar, e encaixe Criar o objeto com o modelo em Ao iniciar. Troque o nome nave por ${OBJETO_PECA} e o modelo por ${VAGA_PECA}.`,
+  hint: `Abra Jogo 3D, Objetos e Criar, e encaixe Criar o objeto com o modelo em Ao iniciar. Troque o nome nave por ${OBJETO_PECA}, sem cedilha, e o modelo por ${VAGA_PECA}.`,
   rule: {
     type: 'usesBlock',
     blockType: 'sz_g3d_create_model_file',
@@ -47,7 +53,7 @@ export const pecaNoLugar: SectionProjectCheck = {
 export const pecaNaBase: SectionProjectCheck = {
   id: 'peca-na-base',
   label: `Em A cada quadro, a ${OBJETO_PECA} cai com a gravidade até a base.`,
-  hint: `Abra Jogo 3D, Movimento e Andar com o teclado, e encaixe Mover com gravidade em A cada quadro da cena, abaixo do bloco do herói. Escolha ${OBJETO_PECA} no primeiro nome e base no chão.`,
+  hint: `Abra Jogo 3D, Movimento e Andar com o teclado, e encaixe Mover com gravidade em A cada quadro da cena, abaixo do bloco do herói. Escolha ${OBJETO_PECA} no primeiro nome e base no chão. ${SE_CAIR}`,
   rule: {
     type: 'usesBlock',
     blockType: 'sz_g3d_apply_gravity',
@@ -59,10 +65,13 @@ export const pecaNaBase: SectionProjectCheck = {
 export const pecaCarregada: SectionProjectCheck = {
   id: 'peca-carregada',
   label: `No jogo, a ${OBJETO_PECA} aparece com a forma que você fez no Molda.`,
-  hint: `Confira se o modelo do bloco é ${VAGA_PECA}. Se ${VAGA_PECA} não aparecer na lista, volte à Aula 1, envie o seu modelo e abra esta aula de novo.`,
+  hint: `Confira se o modelo do bloco é ${VAGA_PECA}. Se ${VAGA_PECA} não aparecer na lista, volte à Aula 1, envie o seu modelo e abra esta aula de novo. ${SE_CAIR}`,
   rule: {
     type: 'behavior',
-    steps: [{ action: 'wait', ms: 500 }],
+    steps: [
+      { action: 'wait', ms: 500 },
+      { action: 'wait', ms: 700 },
+    ],
     checkpoints: [
       {
         afterStep: 0,
@@ -70,6 +79,14 @@ export const pecaCarregada: SectionProjectCheck = {
           target: { kind: 'value', path: `${OBJETO_PECA}.userData.sz.modelFile` },
           compare: 'equals',
           value: VAGA_PECA,
+        },
+      },
+      {
+        afterStep: 1,
+        expect: {
+          target: { kind: 'value', path: `${OBJETO_PECA}.position.y` },
+          compare: 'greaterThan',
+          value: 0,
         },
       },
     ],
@@ -85,7 +102,7 @@ export const acheiAPeca: SectionProjectCheck = {
   id: 'achei-a-peca',
   optional: true,
   label: 'Extra: quando o herói encosta na peça, a mensagem do canto muda.',
-  hint: `Abra Jogo 3D e Encostar, e encaixe Quando encostar em Quando acontecer. Escolha heroi e ${OBJETO_PECA}, e dentro dele escreva uma mensagem nova no canto de cima, à esquerda. A ${OBJETO_PECA} precisa cair até a base.`,
+  hint: `Abra Jogo 3D, Encostar e Encostar de novo, e pegue Quando personagem encostar em. Encaixe em Quando acontecer, escolha heroi e ${OBJETO_PECA}, e dentro escreva uma mensagem nova no canto de cima. A ${OBJETO_PECA} precisa cair até a base. ${SE_CAIR}`,
   rule: {
     type: 'behavior',
     steps: [
