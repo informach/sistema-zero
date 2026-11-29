@@ -30,4 +30,14 @@ A implementação segue na branch `feat/multiplayer-completo-20261129`, no workt
 
 A staging local compartilhada preserva a sua linha de base anterior. Ela já apresentava referências a `MoldaLessonBlock` e `ArtSlotAssetKind` sem os respectivos contratos de Core, que existem na staging publicada. O teste de tipos completo desse checkout anterior não é declarado aprovado por este lote. A reconciliação das demais frentes e o CI integrado continuam necessários antes de publicar a árvore compartilhada. Não acrescentar tipos substitutos para apenas esconder essa divergência.
 
-O próximo entregável é MP-04, regras declarativas e cálculo de orçamento. As tarefas MP-04 a MP-64 permanecem pendentes. Multiplayer ainda não é instalável pelo usuário e não há salas de usuários liberadas. As novas interfaces deverão herdar a identidade Kids já definida no plano.
+O próximo entregável é MP-05, núcleo de simulação 2D. As tarefas MP-05 a MP-64 permanecem pendentes. Multiplayer ainda não é instalável pelo usuário e não há salas de usuários liberadas. As novas interfaces deverão herdar a identidade Kids já definida no plano.
+
+## Integração de MP-04
+
+Entrega verificada `6515fdfbd`, integrada à staging local como `7b0a36a6c`. O relatório [MP-04](MP-04.md) contém a evidência completa na base publicada: Core com 4.616 testes, typechecks Core/Studio/simulação, contratos nos três hosts e builds reproduzíveis.
+
+Na árvore compartilhada passaram 65 testes direcionados, 770 asserções, o `gen:bindings --check` e o typecheck de Core. A primeira tentativa detectou a ausência do novo link de workspace do Core em `multiplayer-sim`; a instalação congelada, com scripts desativados, criou esse link. Nenhum código ou contrato foi alterado para contornar o preparo das dependências.
+
+Os três arquivos rastreados de outras frentes mantiveram os hashes anteriores. Os 26 caminhos que já estavam pendentes continuaram presentes. O índice estava livre antes do cherry-pick; não houve stash, reset, inclusão de arquivos de outras frentes nem merge integral da staging publicada.
+
+Esta integração continua sem publicação remota ou deploy. A ressalva acima sobre os contratos ausentes de Molda no checkout compartilhado permanece válida.
