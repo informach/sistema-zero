@@ -20,7 +20,7 @@ import {
  * Os preços saem das ofertas da leitura, nunca escritos à mão.
  */
 
-// ! Espalhe o módulo inteiro e NÃO restaure no fim (a receita dos outros mocks de navegação do
+// ⚠️ Espalhe o módulo inteiro e NÃO restaure no fim (a receita dos outros mocks de navegação do
 // pacote: bun:test não isola module mocks por arquivo).
 const pushes: string[] = []
 let refreshes = 0
