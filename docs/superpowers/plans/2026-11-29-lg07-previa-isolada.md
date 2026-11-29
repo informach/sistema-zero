@@ -10,6 +10,10 @@
 
 **Spec:** [plano gradual](../../plans/2026-11-23-plano-de-liberacao-gradual.md); [isolamento da prévia](../../estudio-evolucao/isolamento-da-previa.md); [Firefox com isolamento por site](../../qa/2026-11-20-studio-firefox-site-isolation.md). Orientação: continuar LG07 após LG06 concluído; manter documento atualizado e uma opção nova padrão de execução.
 
+## Situação atual
+
+Atualizado em 2026-11-29T11:54:00.543Z: candidata 4ee6245d5 aprovada 13/13 no CI 46252398620 (tentativa 1), plano Railway 46252398483 aprovado. CI de staging 46252401040 terminou com falha em três chamadas TypeScript de dois testes preexistentes de Instituições; publicação não iniciada. Correção mínima de fixtures/tipos preparada sobre a sucessora 3d321857c, preservando integralmente a entrega concorrente. Qualificação dirigida LG07 aprovada em três engines e 131 contratos, sem mudança funcional adicional. Próximas provas: typecheck dirigido vermelho/verde e Postgres descartável no GitHub, depois CI completo da integração corrigida. Produção LG07 permanece desligada; quatro projetos próprios salvos, parados e com backup.
+
 ## Restrições globais
 
 - Nenhum processo pesado local: instalação, build, typecheck, suítes, medição e programas hostis exclusivamente no GitHub Actions. Local: edição/Git, leitura de metadados, transferências e aceite leve publicado.
@@ -41,7 +45,8 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 - [x] Criar a chave de produção inicialmente `STUDIO_CLASSIC_SHELL_ENABLED=0`, só nos dois apps, com skipDeploys:true.
 - [x] Preservar essa chave também em extra.production de community/community-kids; não copiar variáveis das entregas concorrentes.
 - [x] Abrir PR 303 da candidata isolada e acompanhar o plano Railway (46243476358 aprovado).
-- [ ] Incorporar a correção funcional descoberta no aceite e qualificar novas imagens dos dois apps antes da promoção; configuração sozinha não encerra LG07.
+- [x] Incorporar as correções funcionais e aprovar integralmente a candidata (13/13, CI 46252398620 e plano Railway 46252398483).
+- [ ] Qualificar as novas imagens publicadas de staging antes da promoção; configuração e fixture sozinhas não encerram LG07.
 
 ## Tarefa 2 — qualificação remota do caminho existente
 
@@ -50,10 +55,10 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 **Interfaces:** ready/load/loaded com sequência; origem/window de mensagens; foco e sandbox do jogo; gravação confirmada antes de Rodar.
 
 - [x] Executar no GitHub contratos de configuração, CSP, origem/mensagens e ciclo/gravação, fixando a fonte (job contracts de 46245749957 aprovado); aulas protegidas seguem na qualificação de navegador.
-- [ ] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
-- [ ] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos.
+- [x] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
+- [x] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos nos runners; aceite das novas imagens publicadas permanece pendente.
 - [ ] Conferir o endpoint real de staging em navegador remoto e fazer aceite leve no app conectado; não executar programas hostis localmente.
-- [ ] Se aparecer falha funcional, reproduzir e corrigir na autoridade existente, com prova vermelha/verde no GitHub; não relaxar CSP, sandbox, tetos ou critérios.
+- [x] Reproduzir e corrigir as falhas funcionais na autoridade existente, com prova vermelha/verde no GitHub, sem relaxar CSP, sandbox, tetos ou critérios.
 
 ## Tarefa 3 — ativação coordenada de produção
 
@@ -68,7 +73,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 - [ ] Confirmar 200, cabeçalhos e lista exata; métodos/embutimento não autorizado continuam recusados.
 - [ ] Após staging qualificada, promover a fonte corrigida e qualificada pelo pipeline canônico, com a chave `1` em cada app e nova imagem correspondente. Reler configuração, fonte e ausência de alteração concorrente imediatamente antes de publicar.
 - [ ] Confirmar fonte/saúde/retirada de predecessores e declaração incorporada em main; nenhuma onda de backend ou de campanhas.
-- [ ] Retorno operacional em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
+- Contingência, somente em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
 
 ## Tarefa 4 — aceite público e fechamento
 
@@ -107,7 +112,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 
 ## Próxima ação
 
-Concluir a investigação do foco do WebKit na rota HTTPS real, sem confundir a aprovação local com o aceite publicado. Encerrar CI canônico e publicação de staging, conferir as contas administradora/cliente indicadas e então ativar produção com os mesmos bytes qualificados.
+Qualificar no GitHub a correção dos testes de Instituições e a integração sucessora completa, sem repetir processos pesados nesta máquina. O CI da candidata de produção já está aprovado. Após staging efetivamente publicada: endpoint real e contas normais, binding/flags guardados, merge/onda só Community e Kids, aceite final e limpeza dos quatro projetos próprios. Não retomar o diagnóstico de foco já resolvido.
 
 ### Diagnóstico consolidado — 10:01 UTC
 
@@ -151,3 +156,15 @@ Os 14 novos contratos de host migram para member-shell/tests/studio-classic-shel
 - Operador 84b073635, run 46252067450 concluído com sucesso: check:validation-profile aprovado sem regeneração; contratos dirigidos e Ubuntu aprovados; WebKit aprovado no caminho definitivo da mesma casca em fixture. Configuração de navegador agora pertence ao member-shell; Core/página/runtime seguem nos bytes LG06. Falta repetir o aceite dos endpoints publicados, sem interceptar a casca.
 - Usuário entrou na aba isolada de teste pela autenticação normal. Perfil Construtor existente, free-options 200, sem suporte/alteração de produto ou progresso. Baseline real da conta: 15 registros de criações no servidor (dez cartões apresentados na galeria). Projeto próprio lg07-qa-kids-stage-20261129 criado, id 01M8KDEDP5GMQ9FQ23CN2XKCK0, revisão 1, 587 bytes; download selado próprio conferido e backup privado guardado. Reabrir e executar no caminho novo aguardam a imagem corrigida. Preservar todos os registros anteriores.
 - Candidata e integração seguem separadas; publicar só Community/Kids em produção após o CI completo e staging real qualificada. O CI anterior falhado por perfil imutável será substituído por fonte com essa fronteira corrigida, sem pular checks. Produção permanece LG06, chave 0/0; Worker/imagem/pools/seletores Python relidos e preservados.
+
+### Acompanhamento — 10:34 UTC
+
+Candidata final 4ee6245d522fc887e5c8d9154e458a6b97954ec8, CI 46252398620; plano Railway 46252398483 aprovado. Integração 8e6ce29f12c7c7bb195620745efc0d9eba3a2bdb, CI 46252401040 em execução. O CI anterior de staging 46251667231 já falhara no perfil e foi encerrado sem deploy, preservado integralmente na descendente. O CI novo da candidata passou construção de imagem/perfil, sandbox sem rede e lint; suíte completa ainda pendente. Não publicar LG07 antes da aprovação integral.
+
+Rodada 46250952796 concluída integralmente com sucesso em Chromium/Firefox/WebKit; WebKit em fixture do endereço provisório. Rodada 46252067450 concluída com perfil imutável, 131 contratos, Ubuntu 11 e WebKit no endereço definitivo da casca em fixture. As duas provas públicas reais ainda serão repetidas após a nova staging: Worker remoto para Chromium/Firefox e host para WebKit.
+
+Projeto próprio adulto 01M8K7VF854C0NE8YP3VVDAWB8: programa mínimo de teclado digitado pela Ponte, sem laço ou carga, revisão 3/1010 bytes na nuvem; backup selado próprio confirmado. Projeto próprio infantil 01M8KDEDP5GMQ9FQ23CN2XKCK0: revisão 1/587 bytes já confirmada pela sessão estudantil normal. Ambos aguardam executar/reabrir com a imagem nova e depois limpar somente esses ids. A sessão de suporte temporária foi encerrada (logout 200) e contextos redundantes fechados; sessão normal do usuário e abas originais preservadas. Sem processo pesado local.
+
+### Typecheck da integração — 2026-11-29T11:54:00.543Z
+
+CI 46252401040, job 141313592975: três TS2345 no pacote Institutions, dois no patch da fixture de isolamento sem codeId/childName e um na inferência da lista de headers (membros opcionais undefined). Mesmos trechos ainda presentes na sucessora concorrente 3d321857c. Produção candidata não contém essa frente e passou integralmente. Correção restrita aos testes de staging: patch completo tipado com o código real da inscrição semeada e nome de tentativa, mais array Record<string, string>[] explícito, sem casts, mudança de contrato, SQL ou autorização. Prova dirigida e CI integral serão feitos nos runners. Nenhum deployment iniciado/cancelado por esta falha; não contar 12/13 como qualificação.
