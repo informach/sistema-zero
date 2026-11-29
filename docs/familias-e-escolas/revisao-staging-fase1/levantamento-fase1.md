@@ -77,7 +77,7 @@ Os caminhos de evidência são existentes na árvore revisada. Os alvos originai
 
 **Evidência de código:** `packages/core/src/commerce/index.ts`; `packages/core/src/family-tier/index.ts`; `packages/core/src/learning/index.ts`; `docs/familias-e-escolas/CONTROLE.md`.
 
-**O que há na staging.** A staging contém os lotes 1–19 da proposta antiga, com contratos Core, direitos por matrícula, componentes familiares e um domínio institucional. O plano original continua corretamente documentado contra a main de origem.
+**O que há na staging.** A staging contém os lotes 1–19 da proposta antiga, com contratos Core, direitos por matrícula, componentes familiares e um domínio institucional. O plano original continua corretamente documentado contra a main de origem. O CD de staging exige autodeploy nativo desligado em 21 serviços, com consulta real antes de configurar e publicar; a fonte literal de Institutions foi preservada sem deriva no plano. O verificador de texto dos cursos respeita também a fronteira privada de projectExamples.
 
 **Alteração necessária.** Congelar o SHA da staging já corrigida e comparar também a main atual, inventariando alterações de terceiros sem reclassificá-las como implementação desta revisão. Registrar a precedência da proposta técnica 1.5/comercial 7 e das decisões posteriores sobre a documentação antiga. Levar apenas os contratos da fase 1 aos módulos donos do Core; nenhum aplicativo deve importar contratos documentais. Criar inventário de ofertas e dados produtivos por leitura real, quando começar a implementação. Fotografar tokens, shells, fontes, ícones e telas de Kids, responsáveis e portal separadamente.
 
@@ -840,7 +840,7 @@ Os caminhos de evidência são existentes na árvore revisada. Os alvos originai
 
 **Transição e persistência.** Implantação ensaiada na staging e reversão de vendas/novos inícios por capacidade, preservando compras/projetos/continuidade. Nenhuma cobrança ou mensagem real de smoke sem autorização específica.
 
-**Provas adicionais exigidas.** Todos os aceites P1 e T aplicáveis com prova; oferta = preço = grant = conteúdo = atendimento; CPF/reembolso conciliados; família independente; gate visual V01–V12 e responsável final de cada área.
+**Provas adicionais exigidas.** Todos os aceites P1 e T aplicáveis com prova; oferta = preço = grant = conteúdo = atendimento; CPF/reembolso conciliados; família independente; gate visual V01–V12 e responsável final de cada área. Preservar e comprovar as duas guardas readonly de autodeploy: toggle ativo ou desconhecido impede configuração/disparo, sem mutação automática. Manter a verificação de texto público dos 70 manifestos sem percorrer snapshots privados nem ampliar timeout.
 
 **Contrato a cumprir.** Gate F1 exige G0/G2/G3/G4/G5/G6/G7 nos recortes familiares. G1 e pacotes de organizador institucional não bloqueiam F1; não podem estar publicamente à venda como prontos.
 

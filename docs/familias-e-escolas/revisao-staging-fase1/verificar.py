@@ -25,6 +25,9 @@ for task in matrix['tasks']:
         assert (ROOT / path).exists(), path
     assert all(task[field] for field in ['existe', 'alterar', 'substituir', 'migracao', 'prova'])
 html = (HERE / 'index.html').read_text(encoding='utf-8')
+issues = {path.stem.removeprefix('issue_') for path in (ROOT / '.compozy/tasks/familias-escolas-staging-fase1/reviews-001').glob('issue_*.md')}
+report_issues = set(re.findall(r'^\|\s*(\d{3})\s*\|', (HERE / 'relatorio.md').read_text(encoding='utf-8'), re.MULTILINE))
+assert report_issues == issues, 'Tabela de achados diverge dos registros da revisão'
 for link in re.findall(r'href="([^"]+)"', html):
     assert (HERE / link).exists(), link
 assert len(re.findall(r'<details id="P1-', html)) == 21

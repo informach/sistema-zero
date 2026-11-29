@@ -1,10 +1,10 @@
 # Revisão dos lotes 1–19 e preparação da nova fase 1
 
-**Escopo:** revisão do código dos dezenove lotes da proposta anterior, correção dos achados comprovados e levantamento para a fase 1 familiar completa. **Ambiente:** staging; nenhuma promoção de produção ou cobrança real faz parte desta revisão. **Estado desta edição:** os 11 achados de código estão corrigidos e integrados na staging; os quatro grupos de tipos passaram no GitHub. A aprovação do CI global e da implantação deve ser conferida no workflow canônico. As evidências abaixo distinguem essas verificações.
+**Escopo:** revisão do código dos dezenove lotes da proposta anterior, correção dos achados comprovados e levantamento para a fase 1 familiar completa. **Ambiente:** staging; nenhuma promoção de produção ou cobrança real faz parte desta revisão. **Estado desta edição:** os 13 achados de código, infraestrutura e QA estão corrigidos e integrados na staging; os quatro grupos de tipos passaram no GitHub. A aprovação do CI global e da implantação deve ser conferida no workflow canônico. As evidências abaixo distinguem essas verificações.
 
 ## Parecer
 
-A implementação anterior tem bases aproveitáveis de controles parentais, tempo, marcação de habilidades, cobrança, isolamento institucional, moderação e evidências de aulas. A revisão encontrou dez problemas comportamentais comprovados e uma incompatibilidade de contrato de tipos revelada pelo CI. Os casos mais importantes envolvem autoridade institucional após falha de comunicação, devolução de dinheiro, conservação de uma captura entre crédito e estorno e troca de contexto de uma publicação.
+A implementação anterior tem bases aproveitáveis de controles parentais, tempo, marcação de habilidades, cobrança, isolamento institucional, moderação e evidências de aulas. A revisão encontrou dez problemas comportamentais comprovados, uma incompatibilidade de contrato de tipos, uma falha de controle da implantação e um defeito de escopo do verificador de texto público. Os casos mais importantes envolvem autoridade institucional após falha de comunicação, devolução de dinheiro, conservação de uma captura entre crédito e estorno e troca de contexto de uma publicação.
 
 A nova proposta não pode ser entregue simplesmente executando os treze lotes restantes do plano antigo. Ela muda a identidade familiar, a autorização, o licenciamento modular, o modelo de biblioteca e o pedido financeiro. O [levantamento por tarefa](levantamento-fase1.md) e o [leitor visual](index.html) especificam esse delta para todas as 21 tarefas da fase 1. O código institucional corrigido pode ser conservado para as fases 2 e 3, sem virar dependência do produto familiar.
 
@@ -35,6 +35,8 @@ A consulta final de `origin/main` encontrou `f45209fca800525e6e819ce1102ead68dc1
 | 009 | Crítica, herdada | Pedidos concorrentes ou timeout podiam repetir refund; PROCESSING era tratado como devolvido e podia emitir payment.refunded antes da confirmação. | Operação integral com execução e fonte/valor duráveis no mesmo CAS antes do efeito, reserva em UNKNOWN, reconciliação só por consulta e evento/outbox após confirmação. Resposta de cartão estrita; JSON reservado protegido; worker avança diante de registro ilegível; painel consulta após incerteza e acompanha o resultado. |
 | 010 | Média | CI do lote 19 falha em TS2353: testes passam claims completas para tipo parcial do cartão; build/E2E nem iniciam. | Entrada utiliza InstitutionLinkClaim canônica, sem casts nem enfraquecimento do teste. Teste focado local e build/E2E do CI são as provas distintas. |
 | 011 | Alta | Uma captura podia financiar crédito da troca e ser integralmente estornada; filtrar a cotação não resolveria a concorrência. | O comando existente de assinatura carrega fonte tipada e congelada. Reserva e execução do crédito disputam o mesmo Payment/CAS do refund, com destino/geração fixos. UNKNOWN conserva a reserva; reversão exige destino encerrado e prova financeira. Retentativa antiga não altera geração nova; rascunho comprovadamente não executado encerra localmente, com retomada pelo worker. |
+|012|Alta|Institutions de staging publicava por push antes do CI e das barreiras Gateway/Auth; o toggle real estava ativo.|Toggle desligado com ACK/leitura posterior; guarda somente leitura em dois pontos; fonte literal preservada e plano real com zero alterações. 21 serviços de staging conferidos.|
+|013|Média, herdada do QA|Scanner de concordância atravessava snapshots privados em projectExamples e estourava 5 s; propostas novas não fazem parte do escopo.|Fronteira privada corrigida sem mudar timeout/regex/copy pública; 70 manifestos preservados; 5 testes/242.839 verificações, caso lento em 156 ms.|
 
 Cada achado possui reprodução, decisão e arquivos em `.compozy/tasks/familias-escolas-staging-fase1/reviews-001/issue_NNN.md`. A matriz da rodada identifica a situação final; escrever código não é, por si só, evidência de resolução.
 
@@ -91,6 +93,9 @@ O job Kids E2E do [CI da primeira integração](https://github.com/informach/sis
 
 O workflow canônico contém verificações SQL explícitas de Auth, Hub e Funnel, além das verificações existentes de Institutions, Payments e Members. O workflow auxiliar de tipos não implanta e não substitui o CI completo. Nenhuma execução ativa foi cancelada para acelerar a fila.
 
+
+Na rodada completa posterior, os doze jobs paralelos e as suítes de serviços/Studio passaram. O job principal parou no timeout do verificador de texto público, corrigido no achado013; as etapas SQL/tipos posteriores ainda precisam do novo CI. Durante a conferência real de infraestrutura, o achado012 mostrou que Institutions publicava fora desse controle. O toggle foi desligado e o plano readonly confirmou zero deriva após preservar sua fonte literal. A próxima execução deve conter as duas correções; nenhum resultado anterior é apresentado como aprovação desse novo conjunto.
+
 ## Migrações e implantação coordenada das correções
 
 | Dono | Migração | Efeito |
@@ -100,7 +105,7 @@ O workflow canônico contém verificações SQL explícitas de Auth, Hub e Funne
 | Hub | 0029_condemned_thunderball | Canal de origem/deslocamento separados da moderação e backfill conservador. Não presume origem histórica pelo canal atual. |
 | Payments | 0030_bright_gideon | Índice parcial para operações de estorno pendentes. Estado da operação integral usa o agregado JSONB/CAS/outbox já existente. |
 
-A ordem de implantação está protegida no workflow: quando a onda inclui Gateway, Auth e Institutions, publicar e aguardar primeiro o Gateway que retira as mutações S2S antigas; depois cumprir a barreira de Auth/Members; por fim Institutions e seus consumidores. As migrações precedem cada aplicação. No fluxo comercial, Payments atualizado e sua retirada de operação antiga precedem Funnel. Não reabrir a API antiga como adaptação permanente.
+A implantação exige os toggles nativos desligados, conferidos antes da configuração e antes dos disparos. A ordem coordenada está protegida no workflow: quando a onda inclui Gateway, Auth e Institutions, publicar e aguardar primeiro o Gateway que retira as mutações S2S antigas; depois cumprir a barreira de Auth/Members; por fim Institutions e seus consumidores. As migrações precedem cada aplicação. No fluxo comercial, Payments atualizado e sua retirada de operação antiga precedem Funnel. Não reabrir a API antiga como adaptação permanente.
 
 A variável `IDENTITY_SYNC_INTERVAL_MS=30000` foi criada somente no serviço Institutions de staging, sem disparar deploy isolado. Antes de ativar as novas ofertas, conferir os resultados reais do deploy, as migrações e a fila de reconciliação. Configurar a variável não comprova implantação.
 

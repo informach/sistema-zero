@@ -2,7 +2,7 @@
   "version": "1.0",
   "scope": "Levantamento sobre staging; não é implementação da fase 1",
   "reviewBase": "becc5f75f6099e5795555d1204afce04ca7bf6c6",
-  "inspectedHead": "2442ab49d0b0c6532f633c60f4036f1a1a6b245d",
+  "inspectedHead": "e885feac405ef5600c56b67f8fd9799e4d60ae90",
   "sourcePlanBaseline": {
     "ref": "origin/main",
     "commit": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
@@ -47,7 +47,7 @@
         "packages/core/src/learning/index.ts",
         "docs/familias-e-escolas/CONTROLE.md"
       ],
-      "existe": "A staging contém os lotes 1–19 da proposta antiga, com contratos Core, direitos por matrícula, componentes familiares e um domínio institucional. O plano original continua corretamente documentado contra a main de origem.",
+      "existe": "A staging contém os lotes 1–19 da proposta antiga, com contratos Core, direitos por matrícula, componentes familiares e um domínio institucional. O plano original continua corretamente documentado contra a main de origem. O CD de staging exige autodeploy nativo desligado em 21 serviços, com consulta real antes de configurar e publicar; a fonte literal de Institutions foi preservada sem deriva no plano. O verificador de texto dos cursos respeita também a fronteira privada de projectExamples.",
       "alterar": "Congelar o SHA da staging já corrigida e comparar também a main atual, inventariando alterações de terceiros sem reclassificá-las como implementação desta revisão. Registrar a precedência da proposta técnica 1.5/comercial 7 e das decisões posteriores sobre a documentação antiga. Levar apenas os contratos da fase 1 aos módulos donos do Core; nenhum aplicativo deve importar contratos documentais. Criar inventário de ofertas e dados produtivos por leitura real, quando começar a implementação. Fotografar tokens, shells, fontes, ícones e telas de Kids, responsáveis e portal separadamente.",
       "substituir": "As instruções antigas de executar o lote 20 em sequência deixam de orientar a nova fase 1. Nenhum lote anterior equivale automaticamente a tarefa concluída da fase 1. A análise de staging deste adendo substitui apenas a ordem antiga de execução, sem apagar sua história.",
       "migracao": "Sem escrita em produção. Confirmar a alegação de ausência de uso em oficinas, Arquipélago e Python; proteger seus contratos e dados compartilhados produtivos. Adultos compradores exigem inventário individual na fase 2; responsáveis permanecem no Kids.",
@@ -1602,7 +1602,7 @@
       "alterar": "Executar jornadas completas com compra direta, antecipado, terceiro perfil, biblioteca independente, bolsa, ingresso individual/grupo, crédito, nota, ajuda, troca/cancelamento e continuidade. Famílias operam sem Institutions disponível. Qualificar online 8/presencial 20, tablets reais e custo medido; aprovar preços e conteúdo. Registrar SHA, ambiente, versões, evidências e donos. Promover produção somente sob a autorização explícita da direção, com ondas Auth/Members coordenadas, conteúdo e bundle do jogo, smoke e plano de reversão comercial.",
       "substituir": "Não declarar fase 1 concluída por CI verde, quantidade de lotes ou presença de telas. Modalidade institucional 40 fica em fases 2/3; não atrasar família para construir escola, nem vender família com conteúdo pendente.",
       "migracao": "Implantação ensaiada na staging e reversão de vendas/novos inícios por capacidade, preservando compras/projetos/continuidade. Nenhuma cobrança ou mensagem real de smoke sem autorização específica.",
-      "prova": "Todos os aceites P1 e T aplicáveis com prova; oferta = preço = grant = conteúdo = atendimento; CPF/reembolso conciliados; família independente; gate visual V01–V12 e responsável final de cada área.",
+      "prova": "Todos os aceites P1 e T aplicáveis com prova; oferta = preço = grant = conteúdo = atendimento; CPF/reembolso conciliados; família independente; gate visual V01–V12 e responsável final de cada área. Preservar e comprovar as duas guardas readonly de autodeploy: toggle ativo ou desconhecido impede configuração/disparo, sem mutação automática. Manter a verificação de texto público dos 70 manifestos sem percorrer snapshots privados nem ampliar timeout.",
       "estado_fase1": "Não concluída; exige implementação e aceite integral",
       "alvos_do_plano": [
         {
