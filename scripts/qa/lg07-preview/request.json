@@ -22,7 +22,7 @@
     }
   },
   "mode": "public",
-  "purpose": "Record native focus/blur ordering before changing production code; prior direct-inner-focus probe proved native keys work",
+  "purpose": "Determine whether the Core focus listener or its timer executes in cross-site WebKit; diagnostic only, product unchanged",
   "localQualificationRun": 46246511053,
   "browserEngines": [
     "webkit"

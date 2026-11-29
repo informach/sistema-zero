@@ -155,6 +155,54 @@ try {
     if (request.focusDiagnostic) {
       await context.addInitScript(() => {
         window.__lg07FocusEvents = []
+        window.__lg07CoreListeners = []
+        window.__lg07Timers = []
+        if (location.hostname.endsWith('workers.dev')) {
+          const listen = window.addEventListener.bind(window)
+          window.addEventListener = (type, callback, options) => {
+            if ((type === 'focus' || type === 'blur') && typeof callback === 'function') {
+              const entry = {
+                type,
+                registeredAt: Date.now(),
+                source: String(callback).slice(0, 180),
+                calls: [],
+              }
+              window.__lg07CoreListeners.push(entry)
+              return listen(
+                type,
+                function (event) {
+                  entry.calls.push({
+                    at: Date.now(),
+                    phase: event.eventPhase,
+                    targetWindow: event.target === window,
+                  })
+                  return callback.call(this, event)
+                },
+                options,
+              )
+            }
+            return listen(type, callback, options)
+          }
+          const timeout = window.setTimeout.bind(window)
+          window.setTimeout = (callback, delay, ...args) => {
+            if (typeof callback !== 'function') return timeout(callback, delay, ...args)
+            const entry = {
+              at: Date.now(),
+              delay,
+              firedAt: null,
+              source: String(callback).slice(0, 180),
+            }
+            if (window.__lg07Timers.length < 30) window.__lg07Timers.push(entry)
+            return timeout(
+              function (...passed) {
+                entry.firedAt = Date.now()
+                return callback.apply(this, passed)
+              },
+              delay,
+              ...args,
+            )
+          }
+        }
         for (const type of ['focus', 'blur']) {
           addEventListener(
             type,
@@ -165,6 +213,7 @@ try {
                 at: Date.now(),
                 trusted: event.isTrusted,
                 windowTarget: event.target === window,
+                phase: event.eventPhase,
                 target: event.target?.tagName ?? 'window',
                 ready: document.readyState,
                 hasFocus: document.hasFocus(),
@@ -294,6 +343,8 @@ try {
             hasFocus: document.hasFocus(),
             ready: document.readyState,
             events: window.__lg07FocusEvents,
+            coreListeners: window.__lg07CoreListeners,
+            timers: window.__lg07Timers,
             active: {
               tag: document.activeElement?.tagName,
               title: document.activeElement?.getAttribute('title'),
