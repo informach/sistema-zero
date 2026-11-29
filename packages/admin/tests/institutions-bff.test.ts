@@ -1,5 +1,8 @@
 import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
-import type { InstitutionPersonView } from '@sistemazero/core/institutions'
+import type {
+  InstitutionAssignmentsAdminView,
+  InstitutionPersonView,
+} from '@sistemazero/core/institutions'
 
 /**
  * Instituições no Admin (Famílias e Escolas, lote 11): o BFF repassa ao gateway só os campos do
@@ -495,7 +498,7 @@ describe('lote 17: o BFF do mural da instituição', () => {
 
 describe('lote 18: o BFF das tarefas e planos da instituição', () => {
   const counts = { rascunho: 1, agendada: 0, em_andamento: 2, prazo_encerrado: 0, encerrada: 0 }
-  const item = {
+  const item: InstitutionAssignmentsAdminView['items'][number] = {
     id: 'a1',
     kind: 'tarefa',
     lessonSetTitle: 'Nave Contra Asteroides, aulas 1 a 3',

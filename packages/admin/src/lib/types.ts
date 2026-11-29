@@ -1229,8 +1229,6 @@ export const PAYMENT_METHOD_LABELS: Record<string, string> = {
 }
 
 export interface PaymentView {
-  /** Versão retornada pela leitura admin, para não sobrescrever confirmação nova por GET antigo. */
-  version?: number
   id: string
   consumerId: string
   status: string
@@ -1245,6 +1243,7 @@ export interface PaymentView {
   createdAt: string
   paidAt: string | null
   // Extras admin
+  /** Versão retornada pela leitura admin, para não sobrescrever confirmação nova por GET antigo. */
   version: number
   provider: string
   providerPaymentId: string | null
