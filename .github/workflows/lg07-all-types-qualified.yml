@@ -20,12 +20,12 @@ jobs:
           - 2
           - 3
     env:
-      NODE_OPTIONS: --max-old-space-size=6144
+      NODE_OPTIONS: --max-old-space-size=8192
       TYPECHECK_GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62
+          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -59,7 +59,7 @@ jobs:
           const selected = packages.filter((_, index) => index % 4 === group);
 
           console.log(JSON.stringify({ source:
-          '2cb60e9fff3e1810f57585b1e4acc93e24bd4e62', totalPackages:
+          '6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2', totalPackages:
           packages.length, group, selected: selected.map(item => item.name) }));
 
           const failures = [];
