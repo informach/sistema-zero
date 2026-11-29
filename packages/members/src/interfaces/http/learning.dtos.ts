@@ -30,6 +30,9 @@ import {
   JEITO_CAMADAS_MUDANCAS,
   JEITO_FOLHA_QPS,
   JEITO_FOLHA_QUADROS,
+  JEITO_PEDRAS_CAIXAS,
+  JEITO_PEDRAS_NASCER,
+  JEITO_PEDRAS_QPS,
   JEITO_PIXEL_TAMANHOS,
   JEITO_PUBLICADA_FRASES,
   JEITO_QUADROS_FPS,
@@ -217,6 +220,22 @@ const SceneActionSchema = t.Union([
     type: t.Literal('jeito-quadros-fps'),
     fps: t.Union(JEITO_QUADROS_FPS.map((v) => t.Literal(v))),
   }),
+  // As pedras que nascem animadas (Aula 7).
+  t.Object({
+    type: t.Literal('jeito-pedras-nascer'),
+    segundos: t.Union(JEITO_PEDRAS_NASCER.map((n) => t.Literal(n))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-tempo') }),
+  t.Object({
+    type: t.Literal('jeito-pedras-qps'),
+    qps: t.Union(JEITO_PEDRAS_QPS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-animar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-pedras-caixa'),
+    caixa: t.Union(JEITO_PEDRAS_CAIXAS.map((c) => t.Literal(c))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-mostrar-caixa'), on: t.Boolean() }),
   // A pedra de vetor (Aula 4).
   t.Object({
     type: t.Literal('jeito-vetor-ponto'),

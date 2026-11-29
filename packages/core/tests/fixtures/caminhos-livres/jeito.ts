@@ -76,6 +76,19 @@ export const fps4: SceneAction = { type: 'jeito-quadros-fps', fps: 4 }
 export const fps8: SceneAction = { type: 'jeito-quadros-fps', fps: 8 }
 export const fps16: SceneAction = { type: 'jeito-quadros-fps', fps: 16 }
 
+/* ── jeito-pedras-animadas (Aula 7) ───────────────────────────────────────────────────────────── */
+export const passar6Segundos: SceneAction = { type: 'jeito-pedras-tempo' }
+export const nascerA1e5: SceneAction = { type: 'jeito-pedras-nascer', segundos: 1.5 }
+export const nascerA3: SceneAction = { type: 'jeito-pedras-nascer', segundos: 3 }
+export const pedrasQps4: SceneAction = { type: 'jeito-pedras-qps', qps: 4 }
+export const pedrasQps16: SceneAction = { type: 'jeito-pedras-qps', qps: 16 }
+export const animarPedras: SceneAction = { type: 'jeito-pedras-animar', on: true }
+export const tirarAnimacao: SceneAction = { type: 'jeito-pedras-animar', on: false }
+export const caixaMedida: SceneAction = { type: 'jeito-pedras-caixa', caixa: 'medida' }
+export const caixaCheia: SceneAction = { type: 'jeito-pedras-caixa', caixa: 'cheia' }
+export const mostrarCaixaDaPedra: SceneAction = { type: 'jeito-pedras-mostrar-caixa', on: true }
+export const esconderCaixaDaPedra: SceneAction = { type: 'jeito-pedras-mostrar-caixa', on: false }
+
 /* ── jeito-vetor-formas (Aula 4) ──────────────────────────────────────────────────────────────── */
 export const ponto2: SceneAction = { type: 'jeito-vetor-ponto', ponto: 2 }
 export const ponto3: SceneAction = { type: 'jeito-vetor-ponto', ponto: 3 }
@@ -155,6 +168,19 @@ export const CAMINHOS_DO_JEITO: Record<JeitoSceneId, SceneAction[]> = {
   ],
   // A Prévia com os quadros iguais, o fogo e a nave inteira com ela tocando, e a velocidade dobrada.
   'jeito-quadros': [tocarPrevia, mudarSoOFogo, mudarANaveInteira, fps16],
+  // 6 s com 1,5 s e com 3 s; a velocidade 16 com as pedras girando; 6 s animadas e 6 s sem a
+  // animação (as mesmas escolhas); a caixa medida e a de 100% à mostra.
+  'jeito-pedras-animadas': [
+    passar6Segundos,
+    nascerA3,
+    passar6Segundos,
+    pedrasQps16,
+    passar6Segundos,
+    tirarAnimacao,
+    passar6Segundos,
+    mostrarCaixaDaPedra,
+    caixaCheia,
+  ],
   // O ponto 2 em curva, o caminho aberto e fechado, as duas cores e a pedra ampliada.
   'jeito-vetor-formas': [
     ponto2,
@@ -232,6 +258,19 @@ export const CAMINHOS_LIVRES_JEITO: Partial<Record<SceneId, SceneAction[]>> = {
     mudarANaveInteira,
     mudarSoOFogo,
     fps16,
+  ],
+  // Na ordem do Zappy: a mudança da velocidade conta com as pedras de 3 s girando na tela, e o
+  // trecho sem animação compara com o trecho animado das mesmas escolhas (o de depois do 16).
+  'jeito-pedras-animadas': [
+    passar6Segundos,
+    nascerA3,
+    passar6Segundos,
+    pedrasQps16,
+    passar6Segundos,
+    tirarAnimacao,
+    passar6Segundos,
+    mostrarCaixaDaPedra,
+    caixaCheia,
   ],
   // Na ordem do Zappy, com o Contorno trocado antes do Preenchimento e a Prévia parada no meio.
   'jeito-vetor-formas': [

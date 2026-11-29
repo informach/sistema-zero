@@ -30,6 +30,10 @@ export const JEITO_PREDICTION_SCENES = {
   'jeito-quadros-iguais': 'Meu Jeito, Aula 3: a Prévia com os dois quadros iguais',
   'jeito-corpo-mexeu': 'Meu Jeito, Aula 3: a nave inteira para o lado no quadro 2',
   'jeito-fps-dobro': 'Meu Jeito, Aula 3: a velocidade de 8 para 16 quadros por segundo',
+  // Aula 7, "As suas pedras nascem animadas" (motor `jeito-pedras-animadas`).
+  'jeito-relogio-lento': 'Meu Jeito, Aula 7: o relógio das pedras de 1,5 para 3 segundos',
+  'jeito-sem-animar': 'Meu Jeito, Aula 7: as pedras sem o Animar sprite',
+  'jeito-caixa-da-pedra': 'Meu Jeito, Aula 7: o tiro na borda com a caixa de 100%',
   // Aula 4, "Um asteroide com formas" (motor `jeito-vetor-formas`).
   'jeito-caminho-aberto': 'Meu Jeito, Aula 4: o caminho da pedra aberto',
   'jeito-sem-contorno': 'Meu Jeito, Aula 4: o contorno da pedra em Sem cor',

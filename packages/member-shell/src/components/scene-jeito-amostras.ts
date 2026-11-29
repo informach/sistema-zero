@@ -70,6 +70,19 @@ export const AMOSTRAS_DO_JEITO: Readonly<
       'No quadro 2, a nave inteira está mais para o lado. A Prévia está tocando, com 16 quadros por segundo.',
     ],
   },
+  'jeito-pedras-animadas': {
+    readouts: [
+      { label: 'relógio de nascer', value: 'a cada 1,5 segundo', tone: 'a' },
+      { label: 'animação', value: 'desligada · 16 quadros por segundo', tone: 'b' },
+      { label: 'caixa de colisão', value: 'medida no desenho, 37 por 46', tone: 'plain' },
+    ],
+    situations: [
+      'As pedras nascem a cada 1,5 segundo. Ainda não nasceu nenhuma pedra. Cada pedra nova ganha a animação, com 8 quadros por segundo.',
+      'Passaram 6 segundos: nasceram 4 pedras, uma a cada 1,5 segundo. Cada pedra nova ganhou a animação, com 16 quadros por segundo.',
+      'As pedras nascem a cada 3 segundos. Há 2 pedras na tela, nenhuma girando. As pedras novas nascem sem a animação. A caixa de colisão aparece: medida no desenho, 37 por 46.',
+      'As pedras novas vão nascer sem a animação. As pedras que já estão na tela continuam como estavam.',
+    ],
+  },
   'jeito-vetor-formas': {
     readouts: [
       { label: 'caminho', value: 'fechado · 6 curvas', tone: 'a' },

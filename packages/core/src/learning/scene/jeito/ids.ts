@@ -22,6 +22,9 @@ export const JEITO_SCENE_IDS = [
   // Aula 3, "O motor que pulsa": os dois quadros da animação (iguais, só o fogo, a nave inteira) e a
   // velocidade da Prévia.
   'jeito-quadros',
+  // Aula 7, "As suas pedras nascem animadas": o relógio de nascer, a velocidade da animação, a
+  // animação de cada pedra nova e a caixa de 100%.
+  'jeito-pedras-animadas',
   // Aula 4, "Um asteroide com formas": a pedra de vetor, com pontos, curvas, o caminho aberto, o
   // preenchimento e o contorno e a pedra ampliada.
   'jeito-vetor-formas',

@@ -4,6 +4,7 @@ import { PredictionQuiz } from '../src/components/prediction-quiz'
 import { jeitoAparenciaQuizState } from '../src/components/quiz-jeito-aparencia-scene'
 import { jeitoFolhaQuizState } from '../src/components/quiz-jeito-folha-scene'
 import { jeitoPedraQuizState } from '../src/components/quiz-jeito-pedra-scene'
+import { jeitoPedrasQuizState } from '../src/components/quiz-jeito-pedras-scene'
 import { jeitoPixelQuizState } from '../src/components/quiz-jeito-pixel-scene'
 import { jeitoPublicadaQuizState } from '../src/components/quiz-jeito-publicada-scene'
 import { jeitoQuadrosQuizState } from '../src/components/quiz-jeito-quadros-scene'
@@ -310,6 +311,74 @@ describe('JeitoQuizScene das Aulas 2 e 3', () => {
     expect(texto(render('jeito-quadros-iguais', false))).not.toMatch(/ficou parada|movimento/)
     expect(texto(render('jeito-corpo-mexeu', false))).not.toMatch(/trem|pulou/)
     expect(texto(render('jeito-fps-dobro', false))).not.toMatch(/mais rápido/)
+  })
+})
+
+/**
+ * As cenas de previsão da Aula 7 (29/11/2026): as três rodam no motor da experiência
+ * `jeito-pedras-animadas`, antes e depois do teste.
+ */
+const CENAS_DAS_PEDRAS = ['jeito-relogio-lento', 'jeito-sem-animar', 'jeito-caixa-da-pedra']
+
+describe('jeitoPedrasQuizState', () => {
+  test('jeito-relogio-lento: antes, 4 pedras com 1,5 s; depois, 2 com 3 s e o mesmo giro', () => {
+    const antes = jeitoPedrasQuizState('jeito-relogio-lento', false).jeitoPedrasAnimadas
+    expect(antes).toMatchObject({ nascer: 1.5, qps: 8 })
+    expect(antes.pedras).toHaveLength(4)
+    const depois = jeitoPedrasQuizState('jeito-relogio-lento', true)
+    expect(depois.jeitoPedrasAnimadas).toMatchObject({ nascer: 3, qps: 8 })
+    expect(depois.jeitoPedrasAnimadas.pedras).toHaveLength(2)
+    expect(depois.jeitoPedrasAnimadas.pedras.every((p) => p.animada)).toBe(true)
+    expect(depois.evidence.discoveries).toContain('spawn-clock-count')
+  })
+  test('jeito-sem-animar: antes, as pedras animadas; depois, as novas sem a animação', () => {
+    const antes = jeitoPedrasQuizState('jeito-sem-animar', false).jeitoPedrasAnimadas
+    expect(antes.pedras.every((p) => p.animada)).toBe(true)
+    const depois = jeitoPedrasQuizState('jeito-sem-animar', true)
+    expect(depois.jeitoPedrasAnimadas.pedras.some((p) => p.animada)).toBe(false)
+    expect(depois.evidence.discoveries).toContain('each-rock-animated')
+  })
+  test('jeito-caixa-da-pedra: a caixa à vista nos dois, a medida antes e a de 100% depois', () => {
+    expect(jeitoPedrasQuizState('jeito-caixa-da-pedra', false).jeitoPedrasAnimadas).toMatchObject({
+      mostrarCaixa: true,
+      caixa: 'medida',
+    })
+    const depois = jeitoPedrasQuizState('jeito-caixa-da-pedra', true)
+    expect(depois.jeitoPedrasAnimadas).toMatchObject({ mostrarCaixa: true, caixa: 'cheia' })
+    expect(depois.evidence.discoveries).toContain('box-full')
+  })
+})
+
+describe('JeitoQuizScene: as pedras animadas', () => {
+  test('desenha o palco das pedras com o motor', () => {
+    expect(contar(render('jeito-relogio-lento', false), 'data-pedra=')).toBe(4)
+    expect(contar(render('jeito-relogio-lento', true), 'data-pedra=')).toBe(2)
+    expect(contar(render('jeito-relogio-lento', true), 'data-pedra-animada=')).toBe(2)
+    expect(contar(render('jeito-sem-animar', false), 'data-pedra-espremida')).toBe(0)
+    expect(contar(render('jeito-sem-animar', true), 'data-pedra-espremida')).toBe(4)
+    expect(render('jeito-caixa-da-pedra', false)).toContain('data-tiro-na-borda="passou"')
+    expect(render('jeito-caixa-da-pedra', false)).toContain('data-caixa="37x46"')
+    expect(render('jeito-caixa-da-pedra', true)).toContain('data-tiro-na-borda="acertou"')
+    expect(render('jeito-caixa-da-pedra', true)).toContain('data-caixa="48x48"')
+  })
+
+  test('cada cena tem a descrição para quem não vê o desenho, antes e depois do teste', () => {
+    for (const scene of CENAS_DAS_PEDRAS)
+      for (const result of [false, true]) {
+        const html = render(scene, result)
+        expect(html).toContain(`data-jeito-quiz="${scene}"`)
+        expect(html).toContain('aria-live="polite"')
+        expect(html).toContain('role="img"')
+        expect(html).toContain(result ? 'O que aconteceu' : 'Antes do teste')
+        expect(texto(html)).not.toMatch(/\bIA\b|sprite|frame|hitbox/)
+      }
+    expect(texto(render('jeito-relogio-lento', true))).toContain('nasceram só 2 pedras')
+    expect(texto(render('jeito-sem-animar', true))).toContain('espremidos')
+    expect(texto(render('jeito-caixa-da-pedra', true))).toContain('o tiro na borda acertou')
+    // Antes do teste, a descrição não conta o que vai acontecer.
+    expect(texto(render('jeito-relogio-lento', false))).not.toMatch(/só 2|mesmo giro|continuou/)
+    expect(texto(render('jeito-sem-animar', false))).not.toMatch(/espremid/)
+    expect(texto(render('jeito-caixa-da-pedra', false))).not.toMatch(/acertou/)
   })
 })
 

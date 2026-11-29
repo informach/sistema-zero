@@ -4,6 +4,7 @@ import type { ComponentType } from 'react'
 import { JeitoAparenciaQuizScene } from './quiz-jeito-aparencia-scene'
 import { JeitoFolhaQuizScene } from './quiz-jeito-folha-scene'
 import { JeitoPedraQuizScene } from './quiz-jeito-pedra-scene'
+import { JeitoPedrasQuizScene } from './quiz-jeito-pedras-scene'
 import { JeitoPixelQuizScene } from './quiz-jeito-pixel-scene'
 import { JeitoPublicadaQuizScene } from './quiz-jeito-publicada-scene'
 import { JeitoQuadrosQuizScene } from './quiz-jeito-quadros-scene'
@@ -40,6 +41,10 @@ const CENAS_DE_PREVISAO_DO_JEITO: Readonly<Record<JeitoPredictionScene, CenaDePr
   'jeito-quadros-iguais': JeitoQuadrosQuizScene,
   'jeito-corpo-mexeu': JeitoQuadrosQuizScene,
   'jeito-fps-dobro': JeitoQuadrosQuizScene,
+  // Aula 7, "As suas pedras nascem animadas".
+  'jeito-relogio-lento': JeitoPedrasQuizScene,
+  'jeito-sem-animar': JeitoPedrasQuizScene,
+  'jeito-caixa-da-pedra': JeitoPedrasQuizScene,
   // Aula 4, "Um asteroide com formas".
   'jeito-caminho-aberto': JeitoPedraQuizScene,
   'jeito-sem-contorno': JeitoPedraQuizScene,

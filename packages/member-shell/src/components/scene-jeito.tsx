@@ -13,6 +13,10 @@ import {
 } from './scene-jeito-aparencia-regra'
 import { JeitoCamadasControls, JeitoCamadasStage } from './scene-jeito-camadas'
 import { JeitoFolhaQuadrosControls, JeitoFolhaQuadrosStage } from './scene-jeito-folha-quadros'
+import {
+  JeitoPedrasAnimadasControls,
+  JeitoPedrasAnimadasStage,
+} from './scene-jeito-pedras-animadas'
 import { JeitoPixelGradeControls, JeitoPixelGradeStage } from './scene-jeito-pixel-grade'
 import { JeitoQuadrosControls, JeitoQuadrosStage } from './scene-jeito-quadros'
 import {
@@ -50,6 +54,10 @@ export const TELAS_DO_JEITO: Readonly<Record<JeitoSceneId, TelaDoJeito>> = {
   },
   'jeito-pixel-grade': { Palco: JeitoPixelGradeStage, Bancada: JeitoPixelGradeControls },
   'jeito-quadros': { Palco: JeitoQuadrosStage, Bancada: JeitoQuadrosControls },
+  'jeito-pedras-animadas': {
+    Palco: JeitoPedrasAnimadasStage,
+    Bancada: JeitoPedrasAnimadasControls,
+  },
   'jeito-vetor-formas': { Palco: JeitoVetorFormasStage, Bancada: JeitoVetorFormasControls },
   'jeito-camadas': { Palco: JeitoCamadasStage, Bancada: JeitoCamadasControls },
   // ⭐ A próxima cena `jeito-*` AQUI.
