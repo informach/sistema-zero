@@ -1,0 +1,8 @@
+{
+  "status": "OFFICIAL_GPU_TEXTURE_SENSOR_NOT_QUALIFIED",
+  "runs": [
+    46312585657,
+    46313198637
+  ],
+  "reason": "JSON snapshot IDs differ from CDP GUIDs; singleton correlation resolved, but GPU category did not establish known texture allocation/release. Transfer buffers are not texture memory. No official GPU budget approval."
+}

@@ -1,0 +1,45 @@
+{
+  "status": "LOGICAL_TEXTURE_INVENTORY_QUALIFIED",
+  "maxLogicalUpperBoundBytes": 88099860,
+  "budgetBytes": 100663296,
+  "coverage": [
+    {
+      "label": "initial-home",
+      "renderer": 4,
+      "inventoried": 4,
+      "bytes": 83888132
+    },
+    {
+      "label": "home-round-0",
+      "renderer": 6,
+      "inventoried": 6,
+      "bytes": 88099860
+    },
+    {
+      "label": "home-round-1",
+      "renderer": 6,
+      "inventoried": 6,
+      "bytes": 88099860
+    },
+    {
+      "label": "home-round-2",
+      "renderer": 6,
+      "inventoried": 6,
+      "bytes": 88099860
+    },
+    {
+      "label": "home-round-3",
+      "renderer": 6,
+      "inventoried": 6,
+      "bytes": 88099860
+    },
+    {
+      "label": "home-round-4",
+      "renderer": 6,
+      "inventoried": 6,
+      "bytes": 88099860
+    }
+  ],
+  "physicalVramQualified": false,
+  "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+}

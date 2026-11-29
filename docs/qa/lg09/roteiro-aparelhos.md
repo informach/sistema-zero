@@ -1,8 +1,8 @@
 # LG09 — roteiro nos aparelhos reais
 
-Estado: **não executado em aparelhos físicos**. Preparação autorizada em 29/11/2026. Não executar estas medições na estação de trabalho compartilhada; testes pesados nela permanecem proibidos.
+Estado: **avaliação futura opcional; fora do aceite simulado da LG09**, conforme decisão da usuária em29/11/2026. Nenhum aparelho físico foi medido. Não executar estas medições na estação de trabalho compartilhada; testes pesados nela permanecem proibidos.
 
-## Aparelhos necessários para o aceite
+## Aparelhos sugeridos para avaliação física futura
 
 | Aparelho | Conferência | Estado |
 | --- | --- | --- |

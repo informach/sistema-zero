@@ -1,0 +1,15 @@
+{
+  "tests": 12,
+  "kits": [
+    "canvas-puzzle",
+    "canvas-survival",
+    "phaser-arcade",
+    "phaser-platformer",
+    "three-exploration",
+    "canvas-grid-arena",
+    "phaser-tactics",
+    "three-tactics",
+    "three-action"
+  ],
+  "platformCases": 3
+}

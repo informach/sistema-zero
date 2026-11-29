@@ -1,0 +1,2094 @@
+{
+  "at": "2026-11-29T21:53:03.497Z",
+  "status": "LG09_CURRENT_EXAMPLES_SIMULATED_QUALIFIED",
+  "source": "42e54a1b44f34d28e3333e57df6f7d55355e6019",
+  "productSource": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "productsUnchanged": true,
+  "acceptance": {
+    "currentExamples": true,
+    "physicalAcceptance": false,
+    "expandedAuditTargets": false,
+    "localHeavyExecution": false,
+    "deployments": 0
+  },
+  "runs": {
+    "world": {
+      "id": 46313645015,
+      "sha": "7158c0a75783326628c0564e990125f4ec81f7a1",
+      "workflow": ".github/workflows/lg09-texture-census.yml",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46313645015",
+      "jobs": [
+        {
+          "id": 141505457510,
+          "name": "world",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "original": {
+      "id": 46311453655,
+      "sha": "a124e8f6ef3da7d6f70730c1fd5a5848f8bf03a0",
+      "workflow": ".github/workflows/lg09-simulated-acceptance.yml",
+      "conclusion": "failure",
+      "attempt": 1,
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46311453655",
+      "jobs": [
+        {
+          "id": 141498557698,
+          "name": "current-python2d",
+          "conclusion": "success"
+        },
+        {
+          "id": 141498557963,
+          "name": "full-world-memory",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141498558047,
+          "name": "current-platform-and-pro",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "references": {
+      "id": 46311940083,
+      "sha": "03a4943df0d974a201ddf3627be70b4c3d2b1b65",
+      "workflow": ".github/workflows/lg09-simulated-references.yml",
+      "conclusion": "success",
+      "attempt": 1,
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46311940083",
+      "jobs": [
+        {
+          "id": 141500072008,
+          "name": "references",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "calibration": {
+      "id": 46312585657,
+      "sha": "c3c947918aee834a4ef45388fcd4cd5d616a91af",
+      "workflow": ".github/workflows/lg09-memory-readback.yml",
+      "conclusion": "failure",
+      "attempt": 1,
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46312585657",
+      "jobs": [
+        {
+          "id": 141502132829,
+          "name": "calibrate",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "calibration2": {
+      "id": 46313198637,
+      "sha": "25ff245f856dc8c0fef02dc6ac7bcb55dd877cc8",
+      "workflow": ".github/workflows/lg09-memory-readback.yml",
+      "conclusion": "failure",
+      "attempt": 1,
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46313198637",
+      "jobs": [
+        {
+          "id": 141504060729,
+          "name": "calibrate",
+          "conclusion": "failure"
+        }
+      ]
+    }
+  },
+  "world": {
+    "at": "2026-11-29T21:52:47.970Z",
+    "status": "FULL_WORLD_AND_TEXTURE_CENSUS_QUALIFIED",
+    "source": "7158c0a75783326628c0564e990125f4ec81f7a1",
+    "productSource": "f45209fca800525e6e819ce1102ead68dc14278d",
+    "browser": "159.0.8154.6",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "regions": [
+      {
+        "id": "regiao-670f0d14",
+        "name": "Vila",
+        "box": {
+          "x0": -1024,
+          "z0": -1024,
+          "x1": -512,
+          "z1": -512
+        }
+      },
+      {
+        "id": "regiao-5b2d9f82",
+        "name": "Floresta",
+        "box": {
+          "x0": -512,
+          "z0": -1024,
+          "x1": 0,
+          "z1": -512
+        }
+      },
+      {
+        "id": "regiao-567c5679",
+        "name": "Caverna",
+        "box": {
+          "x0": 0,
+          "z0": -1024,
+          "x1": 512,
+          "z1": -512
+        }
+      },
+      {
+        "id": "regiao-8a5c0105",
+        "name": "Montanha",
+        "box": {
+          "x0": 512,
+          "z0": -1024,
+          "x1": 1024,
+          "z1": -512
+        }
+      },
+      {
+        "id": "regiao-89c25a16",
+        "name": "Lago",
+        "box": {
+          "x0": -1024,
+          "z0": -512,
+          "x1": -512,
+          "z1": 0
+        }
+      },
+      {
+        "id": "regiao-1b4bce88",
+        "name": "Praia",
+        "box": {
+          "x0": -512,
+          "z0": -512,
+          "x1": 0,
+          "z1": 0
+        }
+      },
+      {
+        "id": "regiao-bda5513f",
+        "name": "Campo",
+        "box": {
+          "x0": 0,
+          "z0": -512,
+          "x1": 512,
+          "z1": 0
+        }
+      },
+      {
+        "id": "regiao-e2c301d2",
+        "name": "Penhasco",
+        "box": {
+          "x0": 512,
+          "z0": -512,
+          "x1": 1024,
+          "z1": 0
+        }
+      },
+      {
+        "id": "regiao-b7fcfc28",
+        "name": "Pântano",
+        "box": {
+          "x0": -1024,
+          "z0": 0,
+          "x1": -512,
+          "z1": 512
+        }
+      },
+      {
+        "id": "regiao-058d3755",
+        "name": "Bosque",
+        "box": {
+          "x0": -512,
+          "z0": 0,
+          "x1": 0,
+          "z1": 512
+        }
+      },
+      {
+        "id": "regiao-a691e298",
+        "name": "Vale",
+        "box": {
+          "x0": 0,
+          "z0": 0,
+          "x1": 512,
+          "z1": 512
+        }
+      },
+      {
+        "id": "regiao-1118d8b5",
+        "name": "Ruínas",
+        "box": {
+          "x0": 512,
+          "z0": 0,
+          "x1": 1024,
+          "z1": 512
+        }
+      },
+      {
+        "id": "regiao-4dd890af",
+        "name": "Baía",
+        "box": {
+          "x0": -1024,
+          "z0": 512,
+          "x1": -512,
+          "z1": 1024
+        }
+      },
+      {
+        "id": "regiao-2b0e8aff",
+        "name": "Colina",
+        "box": {
+          "x0": -512,
+          "z0": 512,
+          "x1": 0,
+          "z1": 1024
+        }
+      },
+      {
+        "id": "regiao-165f7320",
+        "name": "Deserto",
+        "box": {
+          "x0": 0,
+          "z0": 512,
+          "x1": 512,
+          "z1": 1024
+        }
+      },
+      {
+        "id": "regiao-951d8121",
+        "name": "Planalto",
+        "box": {
+          "x0": 512,
+          "z0": 512,
+          "x1": 1024,
+          "z1": 1024
+        }
+      }
+    ],
+    "visited": [
+      "regiao-670f0d14",
+      "regiao-5b2d9f82",
+      "regiao-567c5679",
+      "regiao-8a5c0105",
+      "regiao-89c25a16",
+      "regiao-1b4bce88",
+      "regiao-bda5513f",
+      "regiao-e2c301d2",
+      "regiao-b7fcfc28",
+      "regiao-058d3755",
+      "regiao-a691e298",
+      "regiao-1118d8b5",
+      "regiao-4dd890af",
+      "regiao-2b0e8aff",
+      "regiao-165f7320",
+      "regiao-951d8121"
+    ],
+    "rounds": [
+      {
+        "round": 0,
+        "crossings": [
+          {
+            "id": "regiao-670f0d14",
+            "name": "Vila",
+            "loadedMs": 1132
+          },
+          {
+            "id": "regiao-5b2d9f82",
+            "name": "Floresta",
+            "loadedMs": 5931
+          },
+          {
+            "id": "regiao-567c5679",
+            "name": "Caverna",
+            "loadedMs": 5536
+          },
+          {
+            "id": "regiao-8a5c0105",
+            "name": "Montanha",
+            "loadedMs": 5003
+          },
+          {
+            "id": "regiao-89c25a16",
+            "name": "Lago",
+            "loadedMs": 4356
+          },
+          {
+            "id": "regiao-1b4bce88",
+            "name": "Praia",
+            "loadedMs": 5928
+          },
+          {
+            "id": "regiao-bda5513f",
+            "name": "Campo",
+            "loadedMs": 5821
+          },
+          {
+            "id": "regiao-e2c301d2",
+            "name": "Penhasco",
+            "loadedMs": 5747
+          },
+          {
+            "id": "regiao-b7fcfc28",
+            "name": "Pântano",
+            "loadedMs": 2395
+          },
+          {
+            "id": "regiao-058d3755",
+            "name": "Bosque",
+            "loadedMs": 6646
+          },
+          {
+            "id": "regiao-a691e298",
+            "name": "Vale",
+            "loadedMs": 6309
+          },
+          {
+            "id": "regiao-1118d8b5",
+            "name": "Ruínas",
+            "loadedMs": 6028
+          },
+          {
+            "id": "regiao-4dd890af",
+            "name": "Baía",
+            "loadedMs": 2556
+          },
+          {
+            "id": "regiao-2b0e8aff",
+            "name": "Colina",
+            "loadedMs": 7114
+          },
+          {
+            "id": "regiao-165f7320",
+            "name": "Deserto",
+            "loadedMs": 7306
+          },
+          {
+            "id": "regiao-951d8121",
+            "name": "Planalto",
+            "loadedMs": 7002
+          }
+        ],
+        "resources": {
+          "geometries": 91,
+          "textures": 6,
+          "programs": 9,
+          "loaded": [
+            "regiao-5b2d9f82",
+            "regiao-670f0d14",
+            "regiao-89c25a16"
+          ]
+        },
+        "textureInventory": {
+          "rendererTextures": 6,
+          "inventoryTextures": 6,
+          "estimatedLogicalUpperBoundBytes": 88099860,
+          "textures": [
+            {
+              "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+              "type": 1016,
+              "format": 1030,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 2,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 2048,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 1,
+                  "height": 1,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4,
+              "customUniformMaterials": 1
+            },
+            {
+              "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 1024,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+              "type": 1015,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 513,
+                  "height": 513,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4210704,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 16777216,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+              "type": 1014,
+              "format": 1026,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 67108864,
+              "customUniformMaterials": 0
+            }
+          ],
+          "issues": [],
+          "complete": true,
+          "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+        }
+      },
+      {
+        "round": 1,
+        "crossings": [
+          {
+            "id": "regiao-670f0d14",
+            "name": "Vila",
+            "loadedMs": 553
+          },
+          {
+            "id": "regiao-5b2d9f82",
+            "name": "Floresta",
+            "loadedMs": 6091
+          },
+          {
+            "id": "regiao-567c5679",
+            "name": "Caverna",
+            "loadedMs": 5361
+          },
+          {
+            "id": "regiao-8a5c0105",
+            "name": "Montanha",
+            "loadedMs": 5005
+          },
+          {
+            "id": "regiao-89c25a16",
+            "name": "Lago",
+            "loadedMs": 4074
+          },
+          {
+            "id": "regiao-1b4bce88",
+            "name": "Praia",
+            "loadedMs": 5876
+          },
+          {
+            "id": "regiao-bda5513f",
+            "name": "Campo",
+            "loadedMs": 5627
+          },
+          {
+            "id": "regiao-e2c301d2",
+            "name": "Penhasco",
+            "loadedMs": 5750
+          },
+          {
+            "id": "regiao-b7fcfc28",
+            "name": "Pântano",
+            "loadedMs": 2420
+          },
+          {
+            "id": "regiao-058d3755",
+            "name": "Bosque",
+            "loadedMs": 6629
+          },
+          {
+            "id": "regiao-a691e298",
+            "name": "Vale",
+            "loadedMs": 6355
+          },
+          {
+            "id": "regiao-1118d8b5",
+            "name": "Ruínas",
+            "loadedMs": 6005
+          },
+          {
+            "id": "regiao-4dd890af",
+            "name": "Baía",
+            "loadedMs": 2525
+          },
+          {
+            "id": "regiao-2b0e8aff",
+            "name": "Colina",
+            "loadedMs": 7159
+          },
+          {
+            "id": "regiao-165f7320",
+            "name": "Deserto",
+            "loadedMs": 7539
+          },
+          {
+            "id": "regiao-951d8121",
+            "name": "Planalto",
+            "loadedMs": 6997
+          }
+        ],
+        "resources": {
+          "geometries": 91,
+          "textures": 6,
+          "programs": 9,
+          "loaded": [
+            "regiao-5b2d9f82",
+            "regiao-670f0d14",
+            "regiao-89c25a16"
+          ]
+        },
+        "textureInventory": {
+          "rendererTextures": 6,
+          "inventoryTextures": 6,
+          "estimatedLogicalUpperBoundBytes": 88099860,
+          "textures": [
+            {
+              "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+              "type": 1016,
+              "format": 1030,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 2,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 2048,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 1,
+                  "height": 1,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4,
+              "customUniformMaterials": 1
+            },
+            {
+              "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 1024,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+              "type": 1015,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 513,
+                  "height": 513,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4210704,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 16777216,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+              "type": 1014,
+              "format": 1026,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 67108864,
+              "customUniformMaterials": 0
+            }
+          ],
+          "issues": [],
+          "complete": true,
+          "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+        }
+      },
+      {
+        "round": 2,
+        "crossings": [
+          {
+            "id": "regiao-670f0d14",
+            "name": "Vila",
+            "loadedMs": 553
+          },
+          {
+            "id": "regiao-5b2d9f82",
+            "name": "Floresta",
+            "loadedMs": 6107
+          },
+          {
+            "id": "regiao-567c5679",
+            "name": "Caverna",
+            "loadedMs": 5505
+          },
+          {
+            "id": "regiao-8a5c0105",
+            "name": "Montanha",
+            "loadedMs": 4986
+          },
+          {
+            "id": "regiao-89c25a16",
+            "name": "Lago",
+            "loadedMs": 4104
+          },
+          {
+            "id": "regiao-1b4bce88",
+            "name": "Praia",
+            "loadedMs": 5836
+          },
+          {
+            "id": "regiao-bda5513f",
+            "name": "Campo",
+            "loadedMs": 5795
+          },
+          {
+            "id": "regiao-e2c301d2",
+            "name": "Penhasco",
+            "loadedMs": 5739
+          },
+          {
+            "id": "regiao-b7fcfc28",
+            "name": "Pântano",
+            "loadedMs": 2389
+          },
+          {
+            "id": "regiao-058d3755",
+            "name": "Bosque",
+            "loadedMs": 6604
+          },
+          {
+            "id": "regiao-a691e298",
+            "name": "Vale",
+            "loadedMs": 6087
+          },
+          {
+            "id": "regiao-1118d8b5",
+            "name": "Ruínas",
+            "loadedMs": 5780
+          },
+          {
+            "id": "regiao-4dd890af",
+            "name": "Baía",
+            "loadedMs": 2451
+          },
+          {
+            "id": "regiao-2b0e8aff",
+            "name": "Colina",
+            "loadedMs": 7071
+          },
+          {
+            "id": "regiao-165f7320",
+            "name": "Deserto",
+            "loadedMs": 7397
+          },
+          {
+            "id": "regiao-951d8121",
+            "name": "Planalto",
+            "loadedMs": 6413
+          }
+        ],
+        "resources": {
+          "geometries": 91,
+          "textures": 6,
+          "programs": 9,
+          "loaded": [
+            "regiao-5b2d9f82",
+            "regiao-670f0d14",
+            "regiao-89c25a16"
+          ]
+        },
+        "textureInventory": {
+          "rendererTextures": 6,
+          "inventoryTextures": 6,
+          "estimatedLogicalUpperBoundBytes": 88099860,
+          "textures": [
+            {
+              "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+              "type": 1016,
+              "format": 1030,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 2,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 2048,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 1,
+                  "height": 1,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4,
+              "customUniformMaterials": 1
+            },
+            {
+              "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 1024,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+              "type": 1015,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 513,
+                  "height": 513,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4210704,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 16777216,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+              "type": 1014,
+              "format": 1026,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 67108864,
+              "customUniformMaterials": 0
+            }
+          ],
+          "issues": [],
+          "complete": true,
+          "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+        }
+      },
+      {
+        "round": 3,
+        "crossings": [
+          {
+            "id": "regiao-670f0d14",
+            "name": "Vila",
+            "loadedMs": 540
+          },
+          {
+            "id": "regiao-5b2d9f82",
+            "name": "Floresta",
+            "loadedMs": 5804
+          },
+          {
+            "id": "regiao-567c5679",
+            "name": "Caverna",
+            "loadedMs": 5385
+          },
+          {
+            "id": "regiao-8a5c0105",
+            "name": "Montanha",
+            "loadedMs": 5233
+          },
+          {
+            "id": "regiao-89c25a16",
+            "name": "Lago",
+            "loadedMs": 2236
+          },
+          {
+            "id": "regiao-1b4bce88",
+            "name": "Praia",
+            "loadedMs": 5856
+          },
+          {
+            "id": "regiao-bda5513f",
+            "name": "Campo",
+            "loadedMs": 5697
+          },
+          {
+            "id": "regiao-e2c301d2",
+            "name": "Penhasco",
+            "loadedMs": 5629
+          },
+          {
+            "id": "regiao-b7fcfc28",
+            "name": "Pântano",
+            "loadedMs": 2337
+          },
+          {
+            "id": "regiao-058d3755",
+            "name": "Bosque",
+            "loadedMs": 6569
+          },
+          {
+            "id": "regiao-a691e298",
+            "name": "Vale",
+            "loadedMs": 6021
+          },
+          {
+            "id": "regiao-1118d8b5",
+            "name": "Ruínas",
+            "loadedMs": 5693
+          },
+          {
+            "id": "regiao-4dd890af",
+            "name": "Baía",
+            "loadedMs": 2457
+          },
+          {
+            "id": "regiao-2b0e8aff",
+            "name": "Colina",
+            "loadedMs": 6641
+          },
+          {
+            "id": "regiao-165f7320",
+            "name": "Deserto",
+            "loadedMs": 7522
+          },
+          {
+            "id": "regiao-951d8121",
+            "name": "Planalto",
+            "loadedMs": 6738
+          }
+        ],
+        "resources": {
+          "geometries": 91,
+          "textures": 6,
+          "programs": 9,
+          "loaded": [
+            "regiao-5b2d9f82",
+            "regiao-670f0d14",
+            "regiao-89c25a16"
+          ]
+        },
+        "textureInventory": {
+          "rendererTextures": 6,
+          "inventoryTextures": 6,
+          "estimatedLogicalUpperBoundBytes": 88099860,
+          "textures": [
+            {
+              "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+              "type": 1016,
+              "format": 1030,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 2,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 2048,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 1,
+                  "height": 1,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4,
+              "customUniformMaterials": 1
+            },
+            {
+              "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 1024,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+              "type": 1015,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 513,
+                  "height": 513,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4210704,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 16777216,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+              "type": 1014,
+              "format": 1026,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 67108864,
+              "customUniformMaterials": 0
+            }
+          ],
+          "issues": [],
+          "complete": true,
+          "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+        }
+      },
+      {
+        "round": 4,
+        "crossings": [
+          {
+            "id": "regiao-670f0d14",
+            "name": "Vila",
+            "loadedMs": 548
+          },
+          {
+            "id": "regiao-5b2d9f82",
+            "name": "Floresta",
+            "loadedMs": 6030
+          },
+          {
+            "id": "regiao-567c5679",
+            "name": "Caverna",
+            "loadedMs": 5424
+          },
+          {
+            "id": "regiao-8a5c0105",
+            "name": "Montanha",
+            "loadedMs": 5078
+          },
+          {
+            "id": "regiao-89c25a16",
+            "name": "Lago",
+            "loadedMs": 2208
+          },
+          {
+            "id": "regiao-1b4bce88",
+            "name": "Praia",
+            "loadedMs": 5844
+          },
+          {
+            "id": "regiao-bda5513f",
+            "name": "Campo",
+            "loadedMs": 5710
+          },
+          {
+            "id": "regiao-e2c301d2",
+            "name": "Penhasco",
+            "loadedMs": 5488
+          },
+          {
+            "id": "regiao-b7fcfc28",
+            "name": "Pântano",
+            "loadedMs": 2313
+          },
+          {
+            "id": "regiao-058d3755",
+            "name": "Bosque",
+            "loadedMs": 6574
+          },
+          {
+            "id": "regiao-a691e298",
+            "name": "Vale",
+            "loadedMs": 6220
+          },
+          {
+            "id": "regiao-1118d8b5",
+            "name": "Ruínas",
+            "loadedMs": 5956
+          },
+          {
+            "id": "regiao-4dd890af",
+            "name": "Baía",
+            "loadedMs": 2225
+          },
+          {
+            "id": "regiao-2b0e8aff",
+            "name": "Colina",
+            "loadedMs": 7130
+          },
+          {
+            "id": "regiao-165f7320",
+            "name": "Deserto",
+            "loadedMs": 7432
+          },
+          {
+            "id": "regiao-951d8121",
+            "name": "Planalto",
+            "loadedMs": 6453
+          }
+        ],
+        "resources": {
+          "geometries": 91,
+          "textures": 6,
+          "programs": 9,
+          "loaded": [
+            "regiao-5b2d9f82",
+            "regiao-670f0d14",
+            "regiao-89c25a16"
+          ]
+        },
+        "textureInventory": {
+          "rendererTextures": 6,
+          "inventoryTextures": 6,
+          "estimatedLogicalUpperBoundBytes": 88099860,
+          "textures": [
+            {
+              "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+              "type": 1016,
+              "format": 1030,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 2,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 2048,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 1,
+                  "height": 1,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4,
+              "customUniformMaterials": 1
+            },
+            {
+              "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 16,
+                  "height": 16,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 1024,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+              "type": 1015,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 513,
+                  "height": 513,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 4210704,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+              "type": 1009,
+              "format": 1023,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 1,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 16777216,
+              "customUniformMaterials": 0
+            },
+            {
+              "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+              "type": 1014,
+              "format": 1026,
+              "internalFormat": null,
+              "levels": [
+                {
+                  "width": 2048,
+                  "height": 2048,
+                  "depth": 1,
+                  "bytesPerComponent": 4,
+                  "mipmaps": false
+                }
+              ],
+              "bytes": 67108864,
+              "customUniformMaterials": 0
+            }
+          ],
+          "issues": [],
+          "complete": true,
+          "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+        }
+      }
+    ],
+    "censuses": [
+      {
+        "label": "initial-home",
+        "rendererTextures": 4,
+        "inventoryTextures": 4,
+        "estimatedLogicalUpperBoundBytes": 83888132,
+        "textures": [
+          {
+            "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+            "type": 1016,
+            "format": 1030,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 2,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 2048,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 1,
+                "height": 1,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4,
+            "customUniformMaterials": 1
+          },
+          {
+            "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 16777216,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+            "type": 1014,
+            "format": 1026,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 67108864,
+            "customUniformMaterials": 0
+          }
+        ],
+        "issues": [],
+        "complete": true,
+        "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+      },
+      {
+        "label": "home-round-0",
+        "rendererTextures": 6,
+        "inventoryTextures": 6,
+        "estimatedLogicalUpperBoundBytes": 88099860,
+        "textures": [
+          {
+            "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+            "type": 1016,
+            "format": 1030,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 2,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 2048,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 1,
+                "height": 1,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4,
+            "customUniformMaterials": 1
+          },
+          {
+            "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 1024,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+            "type": 1015,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 513,
+                "height": 513,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4210704,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 16777216,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+            "type": 1014,
+            "format": 1026,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 67108864,
+            "customUniformMaterials": 0
+          }
+        ],
+        "issues": [],
+        "complete": true,
+        "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+      },
+      {
+        "label": "home-round-1",
+        "rendererTextures": 6,
+        "inventoryTextures": 6,
+        "estimatedLogicalUpperBoundBytes": 88099860,
+        "textures": [
+          {
+            "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+            "type": 1016,
+            "format": 1030,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 2,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 2048,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 1,
+                "height": 1,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4,
+            "customUniformMaterials": 1
+          },
+          {
+            "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 1024,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+            "type": 1015,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 513,
+                "height": 513,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4210704,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 16777216,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+            "type": 1014,
+            "format": 1026,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 67108864,
+            "customUniformMaterials": 0
+          }
+        ],
+        "issues": [],
+        "complete": true,
+        "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+      },
+      {
+        "label": "home-round-2",
+        "rendererTextures": 6,
+        "inventoryTextures": 6,
+        "estimatedLogicalUpperBoundBytes": 88099860,
+        "textures": [
+          {
+            "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+            "type": 1016,
+            "format": 1030,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 2,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 2048,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 1,
+                "height": 1,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4,
+            "customUniformMaterials": 1
+          },
+          {
+            "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 1024,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+            "type": 1015,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 513,
+                "height": 513,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4210704,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 16777216,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+            "type": 1014,
+            "format": 1026,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 67108864,
+            "customUniformMaterials": 0
+          }
+        ],
+        "issues": [],
+        "complete": true,
+        "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+      },
+      {
+        "label": "home-round-3",
+        "rendererTextures": 6,
+        "inventoryTextures": 6,
+        "estimatedLogicalUpperBoundBytes": 88099860,
+        "textures": [
+          {
+            "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+            "type": 1016,
+            "format": 1030,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 2,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 2048,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 1,
+                "height": 1,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4,
+            "customUniformMaterials": 1
+          },
+          {
+            "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 1024,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+            "type": 1015,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 513,
+                "height": 513,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4210704,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 16777216,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+            "type": 1014,
+            "format": 1026,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 67108864,
+            "customUniformMaterials": 0
+          }
+        ],
+        "issues": [],
+        "complete": true,
+        "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+      },
+      {
+        "label": "home-round-4",
+        "rendererTextures": 6,
+        "inventoryTextures": 6,
+        "estimatedLogicalUpperBoundBytes": 88099860,
+        "textures": [
+          {
+            "uuid": "7098f664-b216-4558-9b1c-8bad582b64ad",
+            "type": 1016,
+            "format": 1030,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 2,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 2048,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "10ef44a8-ffa9-41b4-8332-f971e329e9bc",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 1,
+                "height": 1,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4,
+            "customUniformMaterials": 1
+          },
+          {
+            "uuid": "b82a2a1a-f5ca-4bca-9f9b-86e7f4f942f8",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 16,
+                "height": 16,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 1024,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "2640431d-2004-4e1d-9ecc-1f31e062f623",
+            "type": 1015,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 513,
+                "height": 513,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 4210704,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "a508b4ec-7224-4a29-b7eb-27d215087ed2",
+            "type": 1009,
+            "format": 1023,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 1,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 16777216,
+            "customUniformMaterials": 0
+          },
+          {
+            "uuid": "ffb83eaa-edc7-4320-9fe2-49f6733624f5",
+            "type": 1014,
+            "format": 1026,
+            "internalFormat": null,
+            "levels": [
+              {
+                "width": 2048,
+                "height": 2048,
+                "depth": 1,
+                "bytesPerComponent": 4,
+                "mipmaps": false
+              }
+            ],
+            "bytes": 67108864,
+            "customUniformMaterials": 0
+          }
+        ],
+        "issues": [],
+        "complete": true,
+        "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+      }
+    ],
+    "errors": [],
+    "warmResourcesStable": true,
+    "physicalVramQualified": false,
+    "method": "Read-only logical texture inventory, including compiled shader uniforms; exact equality with renderer texture handle count required",
+    "physicalAcceptance": false,
+    "localHeavyExecution": false
+  },
+  "memory": {
+    "status": "LOGICAL_TEXTURE_INVENTORY_QUALIFIED",
+    "maxLogicalUpperBoundBytes": 88099860,
+    "budgetBytes": 100663296,
+    "coverage": [
+      {
+        "label": "initial-home",
+        "renderer": 4,
+        "inventoried": 4,
+        "bytes": 83888132
+      },
+      {
+        "label": "home-round-0",
+        "renderer": 6,
+        "inventoried": 6,
+        "bytes": 88099860
+      },
+      {
+        "label": "home-round-1",
+        "renderer": 6,
+        "inventoried": 6,
+        "bytes": 88099860
+      },
+      {
+        "label": "home-round-2",
+        "renderer": 6,
+        "inventoried": 6,
+        "bytes": 88099860
+      },
+      {
+        "label": "home-round-3",
+        "renderer": 6,
+        "inventoried": 6,
+        "bytes": 88099860
+      },
+      {
+        "label": "home-round-4",
+        "renderer": 6,
+        "inventoried": 6,
+        "bytes": 88099860
+      }
+    ],
+    "physicalVramQualified": false,
+    "scope": "Read-only logical texture allocation upper bound from renderer handles, scene materials, compiled uniforms, scene background/environment and shadow targets. Four channels per component; includes mipmaps. Excludes driver overhead and is not physical VRAM."
+  },
+  "calibration": {
+    "status": "OFFICIAL_GPU_TEXTURE_SENSOR_NOT_QUALIFIED",
+    "runs": [
+      46312585657,
+      46313198637
+    ],
+    "reason": "JSON snapshot IDs differ from CDP GUIDs; singleton correlation resolved, but GPU category did not establish known texture allocation/release. Transfer buffers are not texture memory. No official GPU budget approval."
+  },
+  "currentReferences": {
+    "tests": 12,
+    "kits": [
+      "canvas-puzzle",
+      "canvas-survival",
+      "phaser-arcade",
+      "phaser-platformer",
+      "three-exploration",
+      "canvas-grid-arena",
+      "phaser-tactics",
+      "three-tactics",
+      "three-action"
+    ],
+    "platformCases": 3
+  },
+  "python2d": {
+    "tests": 20,
+    "projects": [
+      "chrome",
+      "chromium"
+    ],
+    "games": [
+      "pong",
+      "space-shooter",
+      "platformer",
+      "monster-battle",
+      "pirate-maker",
+      "vampire-survivor",
+      "pydew-valley",
+      "python-monsters",
+      "super-pirate-world"
+    ],
+    "metadataCorrection": "Original metadata has numeric array keys; names independently verified from the actual executed test titles. No heavy suite repeated for this metadata correction."
+  },
+  "originalReferenceFailure": {
+    "tests": 9,
+    "reason": "Missing canonical isolated Vite dependency; all nine failed before game execution. Recovered by canonical npm ci, original tests/assertions unchanged.",
+    "preserved": true
+  },
+  "priorEvidence": {
+    "contracts": 77,
+    "engines": 14,
+    "jogoD": 7,
+    "python3D": 6,
+    "world90sProfiles": 2,
+    "runs": [
+      46306176829,
+      46306510922,
+      46307414272
+    ]
+  },
+  "limits": [
+    "Software rendering is diagnostic; no physical FPS or thermal guarantee.",
+    "Existing examples only; no certification of expanded audit targets.",
+    "Logical texture inventory excludes driver overhead and does not certify physical VRAM; official GPU sensor attempts were rejected.",
+    "Legacy page texture estimate omits custom shader samplers and is not used as proof.",
+    "No new content, accounts, catalog, deployments or runtime distribution promoted."
+  ]
+}

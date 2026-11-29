@@ -1,0 +1,19 @@
+{
+  "tests": 20,
+  "projects": [
+    "chrome",
+    "chromium"
+  ],
+  "games": [
+    "pong",
+    "space-shooter",
+    "platformer",
+    "monster-battle",
+    "pirate-maker",
+    "vampire-survivor",
+    "pydew-valley",
+    "python-monsters",
+    "super-pirate-world"
+  ],
+  "metadataCorrection": "Original metadata has numeric array keys; names independently verified from the actual executed test titles. No heavy suite repeated for this metadata correction."
+}

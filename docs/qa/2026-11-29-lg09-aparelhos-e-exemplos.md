@@ -1,78 +1,88 @@
-# LG09 — aparelhos reais e exemplos grandes
+# LG09 — qualificação simulada dos exemplos atuais
 
-**Estado:** bateria remota e roteiro entregues; LG09 integral ainda não concluída.
+**Estado: concluída no escopo simulado**, em 2026-11-29T21:54:44.426Z. Escopo escolhido pela usuária em 29/11/2026: exemplos atuais, com limites registrados, por testes remotos e simulação. Aparelhos reais e metas ampliadas ficam fora do aceite desta etapa.
 
-Bateria remota e roteiro entregues na fonte de produção `f45209fca800525e6e819ce1102ead68dc14278d`: 77 contratos, 14 casos dos motores, 7 do jogo D, duas coletas do mundo de 2 km e seis execuções Python aprovados; o guard dos recibos passou 7 casos. A sessão 2D durou 601281 ms, com 55 voltas e 770 passagens. Toda carga pesada executada no GitHub. Página e arquivo de medição de staging conferidos sem iniciar o jogo nesta estação. A LG09 integral continua aberta: aparelhos físicos, cobertura das 16 regiões, diagnóstico completo de memória de texturas e qualificação das metas ampliadas da auditoria. Nenhum novo deploy, catálogo ou conteúdo foi publicado.
+Fonte de produto: `f45209fca800525e6e819ce1102ead68dc14278d`, publicada pela LG07. As branches de QA mantêm `packages/`, `.railway/` e `scripts/ci/` iguais a essa fonte. Não houve deploy, mudança de catálogo/flags, edição de contas ou execução pesada local.
 
-Fonte de produto: f45209fca800525e6e819ce1102ead68dc14278d, a mesma publicada pela LG07. Sem deploy, mudança de catálogo/flags, edição de conta ou execução pesada local.
+[Plano da LG09](../superpowers/plans/2026-11-29-lg09-aparelhos-e-exemplos.md) · [Quadro gradual](../plans/2026-11-23-plano-de-liberacao-gradual.md) · [Avaliação física futura](lg09/roteiro-aparelhos.md).
 
-[Plano](../superpowers/plans/2026-11-29-lg09-aparelhos-e-exemplos.md) · [Roteiro dos aparelhos](lg09/roteiro-aparelhos.md) · [Quadro gradual](../plans/2026-11-23-plano-de-liberacao-gradual.md).
+## Provas dos exemplos atuais
 
-## Execuções atuais
-
-| Prova | Fonte | Estado |
+| Frente | Resultado | Evidência |
 | --- | --- | --- |
-| [Motores e jogo D, 46306176829](https://github.com/informach/sistema-zero/actions/runs/46306176829) | Produção f45209fca | Aprovado: 14 casos dos motores+7 do jogo D, sem alterar a receita |
-| [Contratos, mundo de 2 km e Python 3D, 46306510922](https://github.com/informach/sistema-zero/actions/runs/46306510922) | Operador 23d670001, produto f45209fca | Workflow final falhou somente na contagem do operador: contratos 77/77 e coleta 2 km 2/2 passaram; Python 6/6 passou, mas o guard esperava 2 |
+| Contratos de exemplos, medidas, relevo e regiões | 77 testes: 43+9+16+9, zero falhas | [46306510922](https://github.com/informach/sistema-zero/actions/runs/46306510922), job 141482968907 |
+| Motores e Jogo D | 14+7 casos, sem alterar a receita canônica | [46306176829](https://github.com/informach/sistema-zero/actions/runs/46306176829), fonte f45209fca |
+| Mundo JavaScript de 2 km | Duas coletas de 90 s, CPU1 e CPU4, SwiftShader; diagnóstico guardado | [46306510922](https://github.com/informach/sistema-zero/actions/runs/46306510922) |
+| Python 3D | Dois casos × Chrome/Edge/Chromium = seis execuções aprovadas, sem retry ou skip | [Leitura qualificada46307414272](https://github.com/informach/sistema-zero/actions/runs/46307414272) |
+| Python 2D atual | 20/20: nove jogos e update(None) × Chrome/Chromium | [46311453655](https://github.com/informach/sistema-zero/actions/runs/46311453655), job 141498557698 success |
+| Reino Zero e Pro atuais | 12/12: Reino Zero, dois casos Ultra e nove kits Pro; sem skip/retry | [Recuperação46311940083](https://github.com/informach/sistema-zero/actions/runs/46311940083), fonte 03a4943df |
+| Mundo completo e inventário lógico de texturas | Aprovado: cinco voltas pelas 16 regiões, inventário 6/6 nos retornos e estimativa lógica estável de 84,02 MiB | [46313645015](https://github.com/informach/sistema-zero/actions/runs/46313645015), fonte 7158c0a75 |
 
-## Cobertura das referências
+A [leitura final46313943606](https://github.com/informach/sistema-zero/actions/runs/46313943606), fonte 42e54a1b4, terminou success e confirmou fontes, jobs, matriz executada, contagens, cobertura e ausência de pulos. Cinco casos do cálculo de texturas passaram tanto na coleta quanto na leitura. São execuções de naturezas diferentes, não uma contagem de jogos únicos.
 
-| Frente da auditoria | Referência existente selecionada | Limite da afirmação |
+Galeria Python 2D: pong, space-shooter, platformer, monster-battle, pirate-maker, vampire-survivor, pydew-valley, python-monsters e super-pirate-world. Kits Pro: canvas-puzzle, canvas-survival, phaser-arcade, phaser-platformer, three-exploration, canvas-grid-arena, phaser-tactics, three-tactics e three-action.
+
+Python usa a distribuição ativa exata `6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31`. Build em cache de runner não é promoção: nenhuma segunda distribuição foi ativada.
+
+## Continuidade e estabilidade
+
+O workflow canônico dos motores fez dez reinícios em cinco configurações 3D e dez voltas no cenário E com e sem regiões. Os casos verificam carga, descarte e eventos existentes.
+
+A sessão do Jogo D durou **601281 ms**, com **55 voltas e 770 passagens**. Pior passagem12,5ms; trabalho por quadro p95 de1,3ms/p99 de1,8ms. São resultados do runner. Os casos de reabrir e destino quebrado também passaram.
+
+O primeiro percurso completo de 2 km terminou cinco voltas por todas as16 regiões, com91 geometrias, 6 texturas, 9 programas e três regiões carregadas no retorno, iguais nas cinco voltas. Nenhum erro de página foi registrado. A gravação longa de memória perdeu eventos; por isso seu workflow ficou failure e essa gravação não qualifica memória.
+
+A rodada final 46313645015 repetiu as cinco voltas e aprovou o inventário: inicialmente 4/4 texturas e 83.888.132 bytes lógicos; após cada volta 6/6 texturas e 88.099.860 bytes (84,02 MiB), abaixo dos 96 MiB. As quatro voltas aquecidas mantiveram os mesmos contadores e bytes, sem erro de página. O shader do solo foi incluído por seus uniforms compilados; os alvos de sombras também entraram no inventário. Renderer: ANGLE/Vulkan SwiftShader, Chromium 159, viewport 1366×768/DPR 1.
+
+## Tamanhos e limites da afirmação
+
+| Frente da auditoria | Referência atual | Limite |
 | --- | --- | --- |
-| Aventura 2D | Jogo D/Mundo das Portas, testes canônicos com sessão de 10 min e estado | O teste usa o tamanho atual, não comprova sozinho todas as metas ampliadas da proposta |
-| Plataforma 2D | Reino Zero Ultra, referência histórica 7297 blocos | Medição física e meta ampliada de 9 mil blocos ainda não qualificadas nesta rodada |
-| Exploração 3D | Terra das Seis Regiões e Mundo das Dezesseis Regiões2km | Contratos e coleta remota não homologam GPU integrada; mundo de 2km existente tem cerca de 1200 objetos, não os 5 mil da proposta |
-| Plataforma 3D | Referências Ilha do Farol/Poderes existentes | Não duplicar nem publicar cursos; expansão para 8 fases é meta da auditoria, não resultado desta preparação |
-| Aventura Python 2D | Exemplos Pygame/galeria já existentes | A proposta de 20 arquivos/6 mapas/60 personagens não tem prova física nesta rodada |
-| Python 3D | Raylib com regiões e relevo, testes reais existentes | O ensaio de relevo usa cenário1,6km e percurso2km; não é a mesma cena JavaScript nem mede hardware físico |
-| Pro | Kits e projetos grandes existentes | Não criar outra distribuição; tamanho-alvo60 arquivos/20 MB e desempenho físico não inferidos de testes da LG07 |
+| Aventura 2D | Jogo D/Mundo das Portas | Tamanho atual e sessão de 10 min; sem inferir metas ampliadas |
+| Plataforma 2D | Reino Zero e Ultra, referência histórica de 7297 blocos | Sem qualificar a ampliação para 9 mil blocos |
+| Exploração 3D | Terra das Seis Regiões e Mundo das Dezesseis Regiões de 2 km | Mundo2km atual tem cerca de 1200 objetos; não os 5 mil propostos |
+| Plataforma 3D | Referências Ilha do Farol/Poderes e motores existentes | Ampliação para 8 fases fica futura |
+| Python 2D | Nove jogos atuais da galeria | Sem inferir projeto ampliado de 20 arquivos/6 mapas/60 personagens |
+| Python 3D | Raylib com regiões e relevo | Fixture de relevo de 1,6 km e percurso de 2 km; distinta da cena JavaScript |
+| Pro | Nove kits atuais com objetivo real, entrada e reinício | Sem inferir a meta ampliada de 60 arquivos/20 MB |
 
-A LG09 integral continua aberta enquanto faltarem aparelhos e a qualificação das referências escolhidas. Os tamanhos-alvo da auditoria são metas; esta preparação não declara construídos jogos, artes ou fases que ainda não tenham evidência.
+Nenhuma referência ampliada, curso ou exemplo novo foi criado ou publicado pela LG09. A escolha pelos exemplos atuais substitui os tamanhos ampliados como requisito de encerramento.
 
-## Critérios de prova remota
+## Medidas de software e alcance da memória
 
-- Fixar a fonte e conferir que nenhum arquivo de produto diverge da produção.
-- Executar os testes existentes, sem relaxar asserts, duração ou tetos.
-- Geração do mundo pela oficina e importador reais; fixture ausente/skipped não qualifica.
-- Coleta2km: duas rodadas90s, renderer emulado explicitamente, números arquivados como diagnóstico.
-- Python: distribuição em cache com hash exato6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31; nenhuma promoção.
-- Guardar resultado completo, contagem de casos e diferenças entre validação estrutural, execução no navegador e aceite físico.
+As coletas anteriores de 90 s visitaram apenas Vila e Floresta. Medianas de 3,4/2,6 fps e p95 de 500,4/528 ms são do SwiftShader no runner, sem aprovação ou reprovação da régua física. Os contadores3D marcados `judged:false` continuam diagnóstico de software; assertions e tetos não foram relaxados.
 
+O estimador antigo `bytesDeTexturas` da página varre propriedades diretas dos materiais. Os samplers do MaterialDoSolo são injetados por `onBeforeCompile`; quatro texturas com zero bytes nesse estimador não provam consumo nulo.
 
-## Página publicada conferida sem medir nesta máquina
+Tentativas de MemoryInfra:
+- A gravação longa perdeu eventos e foi rejeitada.
+- O JSON do Perfetto usa IDs internos dos snapshots, diferentes dos GUIDs do pedido CDP.
+- Gravações curtas eliminaram a ambiguidade de correlação, mas o teste com textura conhecida de 4 MiB não qualificou a categoria GPU como sensor das texturas. O aumento registrado foi de buffers de transferência, mantidos após excluir a textura.
+- Essas tentativas permanecem failure; não há aprovação do orçamento físico de 96 MiB por MemoryInfra.
 
-Em 20:30UTC, a página de equipe de staging /estudio/medida-mundos abriu com o título e o botão Começar a medida, na fonte6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2. O arquivo real foi baixado apenas para conferir integridade: HTTP200,13.741.319bytes, SHA2568049fdcf02cf78278f664088292ce76dea409e59f5e8a747cc54e47972fab0dc. Nenhum iframe de jogo foi criado e a medição não foi iniciada. A transferência e conferência de integridade são inspeção leve, não benchmark. Página própria fechada; quatro abas originais preservadas, inclusive Pinta. Isso prova acesso da equipe e disponibilidade do arquivo em staging, não desempenho nem disponibilidade em produção.
+O inventário vigente lê a cena, os materiais, os uniforms compilados e os alvos de sombras, deduplicando pelos handles de textura do renderer. Ele exige cobertura igual à contagem do renderer e tipos/dimensões válidos. Calcula um limite lógico conservador de quatro componentes por pixel, tamanho do tipo e mipmaps, sem custo do driver. É **estimativa lógica da simulação**, sem certificação de VRAM física. As seis coletas foram feitas no ponto inicial e nos retornos ao mesmo ponto; não medem o pico entre quadros nem cada instante de travessia. A aprovação dos 96 MiB se limita à estimativa lógica nesses pontos. Não altera shaders, WebGL, materiais nem arquivos de produto.
 
-Contratos do job141482968907 concluídos:43+9+16+9=77 testes aprovados, zero falhas. Renderer e medições físicas são conferidos nos percursos separados.
+Fontes do método oficial e do limite constatado: [Tracing/CDP](https://chromedevtools.github.io/devtools-protocol/tot/Tracing/), [GPU MemoryInfra](https://chromium.googlesource.com/chromium/src/+/master/docs/memory-infra/probe-gpu.md), [exportador de snapshots Perfetto](https://github.com/google/perfetto/blob/main/src/trace_processor/export_json.cc). A prova do consumo conhecido foi usada para recusar o sensor, não para estimar memória por buffers de transferência.
 
+## Falhas do operador e recuperações
 
-## Python: contagem corrigida sem repetir testes pesados
+- **46306510922 permanece failure:** os seis casos Python passaram, mas o guard esperava dois. A leitura46307414272 verificou dois títulos × três projetos, zero retry/skip e os artefatos originais; sete casos do guard passaram. Nenhuma suíte pesada foi repetida para corrigir essa contagem.
+- **46311453655 permanece failure:** Python 2D20/20 e percurso regional completados; a gravação longa perdeu eventos, e nove kits Pro falharam antes de executar por faltar o Vite isolado canônico. Os três casos Reino Zero/Ultra passaram. Instalar `npm ci --prefix packages/studio-runtime/runtime` permitiu a recuperação dos 12 casos originais em46311940083, mantendo assertions.
+- Os metadados originais da galeria usaram `Object.keys` em um array e guardaram índices numéricos. A leitura final extrai e confere os nomes dos títulos realmente executados; a quantidade original estava correta. Não repetir a suíte pesada apenas para corrigir nomes.
+- **46312585657 e46313198637 permanecem failure:** calibração do sensor oficial não qualificada. Nenhum resultado dessas tentativas é declarado orçamento de texturas aprovado.
+- O leitor final anterior46313856431 foi cancelado antes da qualificação para corrigir a interpretação dos projetos declarados no relatório Playwright. O aceite deve conferir os projetos efetivamente executados por caso.
 
-A configuração playwright.python-regions herda os projetos chrome/edge e acrescenta chromium; os dois casos rodam em cada um, seis execuções no total. Todas passaram, sem retry, skip ou erro global, usando a distribuição exata6c99885a… (129 arquivos), sem promover nada. O workflow46306510922 continua historicamente failure: somente Recusar casos ausentes ou pulados falhou ao comparar6 com 2. A correção do operador mantém exatamente os dois títulos e os três projetos, rejeitando matriz incompleta, projeto duplicado, skip, retry ou erro global. A [leitura remota dos recibos46307414272](https://github.com/informach/sistema-zero/actions/runs/46307414272), fonte6fbdd4856, confere artefatos e metadados originais sem reinstalar browsers, gerar mundos ou repetir suítes pesadas. A leitura terminou em success, com os sete casos do guard aprovados e os recibos originais qualificados. O failure histórico de 46306510922 foi preservado; nenhuma suíte pesada foi repetida.
+## Página de staging e preservação
 
-## Medidas remotas do mundo de 2 km
+Às 20:30 UTC, a página de equipe `/estudio/medida-mundos` abriu com título e botão, sem iniciar o jogo nesta estação. Fonte6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2. Arquivo real: HTTP 200, 13.741.319 bytes, SHA2568049fdcf02cf78278f664088292ce76dea409e59f5e8a747cc54e47972fab0dc. Isso prova acesso/disponibilidade em staging, não desempenho ou disponibilidade em produção. Página própria fechada; quatro abas originais preservadas, inclusive Pinta.
 
-GPU: ANGLE/SwiftShader emulado. Duas coletas de 90 s terminaram sem erro: perfil nativo1280×720/CPU1 e perfil notebook1366×768/CPU4. O nome notebook nesse teste significa emulação deCPU; não é aparelho físico. Medianas3,4/2,6 fps e p95 de quadro500,4/528 ms são números do renderer de software do runner; não são aprovação ou reprovação da meta em GPU integrada. A coleta passou porque executou e guardou números válidos, não porque atingiu30 fps.
+Toda carga pesada ficou nos runners GitHub. Produção, campanhas, catálogos, dados das contas e distribuição Python ativa não foram alterados. Nenhum dispositivo físico foi medido.
 
-Nessas coletas foram visitadas somente Vila e Floresta: a duração de 90 s não comprova percurso nas 16 regiões nem estabilidade nelas. Essa cobertura fica explícita para os aparelhos. O teste canônico de regiões usa o jogoE menor e dez voltas; não transferir sua cobertura para o mundo de 2 km.
+## Recibos
 
-
-## Recibos preservados no repositório
-
-[Inventário/fonte](lg09/recibos/inventario-fonte.json), [contratos 77/77](lg09/recibos/contratos.json), [coleta emulada do mundo de 2 km](lg09/recibos/mundo-2km-emulado.json) e [Python qualificado por leitura dos recibos](lg09/recibos/python-recebido-qualificado.json). As capturas e projetos completos permanecem nos artefatos dos workflows; os resumos não contêm sessões, credenciais ou dados de contas.
-
-
-### Alcance do contador de texturas
-
-A soma bytesDeTexturas de mundoGrande.ts é uma estimativa das texturas encontradas diretamente nas propriedades dos materiais da cena. O MaterialDoSolo injeta samplers por onBeforeCompile; esses mapas não entram nessa varredura direta. Os recibos registram quatro texturas no renderer e zero bytes nessa estimativa. Assim, o zero registrado nesta coleta não prova consumo nulo de GPU e não homologa o orçamento de 96 MiB. A aprovação física desse orçamento requer diagnóstico que cubra também as texturas do shader; manter esse item pendente, mesmo se a tabela da página indicar dentro. Nenhuma mudança de renderer/material ou relaxamento de teto foi feita nesta preparação.
+[Inventário/fonte](lg09/recibos/inventario-fonte.json), [contratos](lg09/recibos/contratos.json), [duas coletas emuladas](lg09/recibos/mundo-2km-emulado.json), [Python 3D qualificado](lg09/recibos/python-recebido-qualificado.json), [motores/Jogo D](lg09/recibos/motores-e-jogo-d.json). Recibos finais: [aceite simulado](lg09/recibos/aceite-simulado.json), [cinco voltas/16 regiões](lg09/recibos/mundo-16-regioes.json), [inventário lógico das texturas](lg09/recibos/inventario-texturas-logico.json), [sensor oficial recusado](lg09/recibos/sensor-oficial-rejeitado.json), [Python2D atual](lg09/recibos/python2d-atual.json) e [Reino Zero/Pro atuais](lg09/recibos/reino-e-pro-atuais.json). Capturas e projetos grandes permanecem nos artefatos GitHub; nenhum arquivo de sessão ou credencial é incluído.
 
 
-## Fechamento da bateria remota — 2026-11-29T21:00:57.491Z
+## Encerramento
 
-O [workflow canônico46306176829](https://github.com/informach/sistema-zero/actions/runs/46306176829), job141481899896, terminou success na fonte f45209fca. Logs confirmam14 testes na configuração dos motores e7 no jogo D, sem falhas. Artefatos de ciclos, custo das ferramentas e regiões repetem essa fonte; a árvore de produto estava limpa. Cinco configurações 3D fizeram dez reinícios; a prova do jogoE fez dez voltas com e sem regiões.
-
-A sessão do jogo D durou 601281 ms (mais de dez minutos), com 55 voltas, 770 passagens e pior passagem de 12,5ms; o teste de desempenho registrou p95 de 1,3ms/p99 de 1,8ms de trabalho por quadro. Esses números são do runner. O recibo completo está em [motores/jogo D](lg09/recibos/motores-e-jogo-d.json), incluindo contadores de GPU e custos de ferramentas. Nos casos 3D, judged:false indica que o custo percentual não é um aceite físico em GPU emulada; esse comportamento existente não foi relaxado nesta etapa.
-
-Preparação entregue com 77 contratos+14 casos de motores+7 jogo D+2 perfis de coleta+6 execuções Python+7 casos do guard. São execuções de naturezas diferentes, não uma contagem de jogos únicos. O workflow inicial46306510922 permanece failure apenas pelo guard2vs6, com recuperação de leitura success46307414272; não reescrever esse histórico nem chamar o workflow inicial inteiro de aprovado.
-
-A LG09 integral permanece aberta pelas pendências listadas no plano. Não há prova de aparelho físico, meta ampliada, orçamento integral de texturas ou publicação nova a inferir desses resultados.
+LG09 concluída pela qualificação simulada dos exemplos atuais, conforme escolha da usuária, com limites documentados. Nenhuma promessa física ou meta ampliada é inferida. Próximo lote técnico do plano: **LG10 — integração e estreia do Arquipélago V2**, com preservação de progresso, casa e itens. LG03 mantém seu estado parcial na última conferência de cursos; a LG09 não publicou aulas.

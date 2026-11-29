@@ -1,81 +1,65 @@
-# LG09 — preparação remota e homologação de aparelhos
+# LG09 — qualificação simulada dos exemplos atuais
 
-**Preparação remota entregue — 2026-11-29T21:00:57.491Z; LG09 integral em aberto.**
+## Critério vigente
 
-Bateria remota e roteiro entregues na fonte de produção `f45209fca800525e6e819ce1102ead68dc14278d`: 77 contratos, 14 casos dos motores, 7 do jogo D, duas coletas do mundo de 2 km e seis execuções Python aprovados; o guard dos recibos passou 7 casos. A sessão 2D durou 601281 ms, com 55 voltas e 770 passagens. Toda carga pesada executada no GitHub. Página e arquivo de medição de staging conferidos sem iniciar o jogo nesta estação. A LG09 integral continua aberta: aparelhos físicos, cobertura das 16 regiões, diagnóstico completo de memória de texturas e qualificação das metas ampliadas da auditoria. Nenhum novo deploy, catálogo ou conteúdo foi publicado.
+Por decisão da usuária em 29/11/2026, qualificar **os exemplos atuais e registrar seus limites**, usando testes remotos e simulação. Aparelhos reais e tamanhos ampliados da auditoria ficam para avaliações futuras, fora do bloqueio desta etapa.
 
-> Execução pela sessão principal com a skill executing-plans, sem delegação. Escopo autorizado: adiantar a preparação e os testes no GitHub, deixando a conferência física pendente.
+Estado: **concluída no escopo simulado**, em 2026-11-29T21:54:44.426Z. Mundo completo e inventário aprovados em [46313645015](https://github.com/informach/sistema-zero/actions/runs/46313645015); [leitura final46313943606](https://github.com/informach/sistema-zero/actions/runs/46313943606) aprovada.
 
-**Objetivo:** preparar referências reproduzíveis e o roteiro para decidir em quais aparelhos os jogos grandes podem ser oferecidos.
+O aceite comprova funcionamento, cobertura e estabilidade nos runners. Não certifica FPS, memória física de GPU, bateria, aquecimento ou experiência de toque em um aparelho real. Nenhum tamanho-alvo ampliado é apresentado como construído ou qualificado.
 
-**Arquitetura:** reutilizar os testes canônicos dos motores, os geradores do mundo de 2 km, o leitor Python e a página existente /estudio/medida-mundos. As operações desta etapa não publicam aplicativos, catálogo, exemplos ou conteúdo. Produto e fixtures partem da fonte de produção f45209fca800525e6e819ce1102ead68dc14278d; operadores ficam em branch própria.
+## Restrições operacionais
 
-**Tecnologias:** Bun 1.3.11, Playwright, Chromium/SwiftShader e Python nos runners GitHub.
+- Instalações, builds, geradores, testes e medições pesadas somente no GitHub Actions. Localmente: edição, Git, metadados e leitura de recibos pequenos.
+- Sem deploy, rollback, flags, catálogo, cursos, progresso, permissões ou projetos de conta. Preservar campanhas, LG06/LG07 e alterações das outras sessões.
+- Não tocar as abas originais do Pinta.
+- Produto fixado em `f45209fca800525e6e819ce1102ead68dc14278d`, fonte publicada pela LG07. Operadores em branches próprias, com prova de equivalência de `packages/`, `.railway/` e `scripts/ci/`.
+- Manter os testes canônicos, assertions, durações e tetos existentes. Nenhuma segunda distribuição Python, executor ou versão de produto.
 
-**Especificação:** [quadro gradual](../../plans/2026-11-23-plano-de-liberacao-gradual.md), [auditoria dos tetos](../../plans/2026-11-23-auditoria-dos-tetos-proposta.md), [mundos de 2km](../../plans/2026-11-23-mundos-de-2km.md). A proibição posterior de processos pesados locais substitui as receitas locais antigas desses documentos.
+## Provas e execução
 
-## Restrições
+| Frente | Prova | Situação |
+| --- | --- | --- |
+| Contratos dos exemplos e cenários | 77 casos | Aprovados no GitHub |
+| Motores | 14 casos; cinco configurações 3D com dez reinícios; regiões com dez voltas | Aprovados no workflow canônico |
+| Jogo D | 7 casos; sessão de 601281 ms, 55 voltas e 770 passagens | Aprovados |
+| Mundo de 2 km | Duas coletas de 90 s, CPU1 e CPU4, SwiftShader | Coleta aprovada como diagnóstico; sem régua física de FPS |
+| Cobertura regional completa | Cinco percursos pelas 16 regiões, carregamento real e retorno ao mesmo ponto | Cinco voltas aprovadas, 16 regiões em cada; 91 geometrias, 6 texturas e 9 programas estáveis nos retornos |
+| Python 3D | Dois casos em três navegadores, seis execuções; distribuição ativa exata | Aprovados e recibos qualificados |
+| Python 2D atual | Nove jogos da galeria e update(None), Chrome e Chromium | 20/20 aprovados |
+| Reino Zero e Pro atuais | Reino Zero, dois casos Ultra e nove kits Pro | 12/12 aprovados após instalar o compilador canônico ausente na primeira tentativa |
+| Texturas do mundo atual | Inventário somente de leitura, incluindo uniforms compilados do solo e confronto com o contador do renderer | Aprovado: inventário 6/6 nos retornos; 88.099.860 bytes (84,02 MiB) estáveis, abaixo dos 96 MiB lógicos; sem certificação de VRAM |
 
-- Instalações, builds, geradores, suítes, sessões longas e medições: somente GitHub Actions. Local: Git, edição, metadados e downloads de recibos. Não executar a página de medida nesta estação.
-- Nenhum deploy, rollback, alteração de flag, catálogo, curso, progresso ou projeto de conta. Preservar campanhas, LG06/LG07 e trabalho concorrente. Não tocar as abas originais do Pinta.
-- GPU emulada e CPU limitada são diagnóstico de regressão, nunca homologação de notebook/tablet. Registrar fonte, navegador, renderer, viewport e duração.
-- Conservar tetos, assertions e quantidade de voltas dos testes existentes. Ausência de fixture ou teste pulado não qualifica o percurso.
-- Não criar uma segunda página/executor/distribuição Python. As medições físicas usarão o caminho existente e a distribuição ativa; diferenças de tamanho ou de cobertura ficam explícitas.
+## Critérios para concluir
 
-## Tarefa1 — inventário e fonte
+- [x] Fixar fonte e inventariar as referências atuais.
+- [x] Qualificar os contratos, motores, Jogo D e Python 3D existentes.
+- [x] Qualificar os nove jogos Python 2D em dois navegadores.
+- [x] Qualificar Reino Zero e os nove kits Pro atuais, sem pulos nem redução de critérios.
+- [x] Comprovar cinco percursos pelas 16 regiões, sem erros de página e com os mesmos recursos no retorno.
+- [x] Conferir inventário lógico de texturas com cobertura igual à contagem do renderer, incluindo samplers do shader do solo, orçamento lógico de 96 MiB e estabilidade nas quatro voltas aquecidas.
+- [x] Consolidar a leitura dos recibos e atualizar quadro gradual e QA com alcance e limites explícitos.
 
-**Arquivos:** este plano; docs/qa/2026-11-29-lg09-aparelhos-e-exemplos.md; manifests existentes bigExamples, mundo2kmArquivo e world-measurement-file.
+## Método da memória e resultados rejeitados
 
-- [x] Conferir main de produção f45209fca e localizar testes, geradores e medição existentes.
-- [x] Registrar tamanhos reais das referências disponíveis e diferenças das metas da auditoria.
-- [x] Fixar fonte no operador e provar que packages/ não mudou em relação à produção.
+O contador antigo da página de medida varre propriedades diretas dos materiais e omite samplers injetados pelo MaterialDoSolo. Seu zero não comprova memória nula.
 
-## Tarefa2 — testes existentes dos motores e aventura2D
+Foi tentado o MemoryInfra oficial do Chromium. A gravação longa perdeu eventos e foi rejeitada. Na calibração, a exportação JSON usou IDs internos de snapshots diferentes dos GUIDs retornados pelo CDP, conforme o exportador oficial do Perfetto. Gravações curtas resolveram essa correlação, mas a categoria GPU não demonstrou observar a textura conhecida: o aumento veio de buffers de transferência e permaneceu após excluir a textura. Essas tentativas **não aprovam o orçamento de texturas**.
 
-**Interface:** workflow studio-engines.yml, ref main fixada por recibo; testes existentes inalterados.
+A prova vigente usa inventário somente de leitura do exemplo: referências dos materiais, uniforms já compilados, fundo/ambiente e alvos de sombras, deduplicando pelos handles efetivamente registrados pelo renderer. A quantidade inventariada deve coincidir com a quantidade de texturas do renderer; tipo/dimensões ausentes ou formatos não suportados impedem o aceite. O cálculo conservador usa quatro componentes, tamanho do tipo e cadeia de mipmaps. É **estimativa lógica da simulação**, excluindo custos do driver e memória física. Nenhum método injeta wrappers em WebGL ou modifica o jogo.
 
-- [x] Disparar uma única execução após conferir que não há execução ativa dessa receita.
-- [x] Conferir geração real do cenário/oficina, importação no Estúdio, ciclos de GPU, carga/descarte de regiões e eventos.
-- [x] Conferir o jogo D, incluindo sessão de 600000 ms, estado após reabrir e destino quebrado.
-- [x] Baixar os artefatos e registrar resultados/renderer sem transferir promessa de FPS para hardware físico.
+Fontes: [Tracing/CDP](https://chromedevtools.github.io/devtools-protocol/tot/Tracing/), [GPU MemoryInfra](https://chromium.googlesource.com/chromium/src/+/master/docs/memory-infra/probe-gpu.md), [exportação de snapshots do Perfetto](https://github.com/google/perfetto/blob/main/src/trace_processor/export_json.cc).
 
-## Tarefa3 — contratos e mundo de 2 km nos runners
+O inventário foi coletado inicialmente e após cada uma das cinco voltas, sempre no mesmo ponto. Não mede o pico entre quadros ou durante cada travessia. Os cinco casos de dimensões, tipos e mipmaps passaram no GitHub; o leitor final recalculou os bytes e conferiu cobertura e estabilidade.
 
-**Arquivos novos de operação:** .github/workflows/lg09-readiness.yml; scripts/qa/lg09/request.json; scripts/qa/lg09/inventory.mjs; scripts/qa/lg09/prepare-worlds.sh.
+## Limites e trabalho futuro
 
-- [x] No workflow exclusivo da branch ops/lg09-readiness-20261129, conferir equivalência de todos os arquivos de produto com f45209fca.
-- [x] Executar contratos existentes: bigExamples, mundoGrande, scene3dCampo, compartilhamento dos cenários, relevo/campo/regiões Python e rota de medição do member-shell.
-- [x] Gerar o mundo de 2 km pela oficina e pelo importador existentes, sem publicar o resultado.
-- [x] Rodar grande-gpu.spec.ts sob Xvfb/SwiftShader com MUNDO_GPU_EMULADA=1 e duração90s nos dois perfis. Essa opção apenas permite conferir a coleta; os próprios relatórios preservam renderer e o veredito físico permanece pendente.
-- [x] Guardar medidas, screenshots e projetos como artefatos de QA no GitHub, com fonte e limites explícitos.
+- Mundo JavaScript existente de 2 km: 16 regiões e cerca de 1200 objetos; não equivale à meta de 5 mil objetos.
+- Reino Zero Ultra atual: referência de 7297 blocos; não equivale à ampliação para 9 mil.
+- Python 3D: fixture de relevo de 1,6 km com percurso de 2 km, distinta da cena JavaScript.
+- Demais metas ampliadas de arquivos, mapas, personagens, fases e tamanho dos kits continuam propostas.
+- Nenhum aparelho físico foi medido. O [roteiro físico](../../qa/lg09/roteiro-aparelhos.md) fica disponível para avaliação futura.
+- A página publicada conserva o contador parcial; seus bytes não servem para certificar o orçamento físico. Esta LG09 é de qualificação, sem implantação.
+- Sessões longas e limites de memória locais continuam proibidos; todo trabalho pesado futuro também deve ir ao GitHub.
 
-## Tarefa4 — leitor Python 3D real
-
-**Interfaces:** build-python-runtime.ts e playwright.python-regions.config.ts; casos existentes de regiões e relevo no Raylib.
-
-- [x] Preparar a distribuição em cache do runner pela receita canônica, sem promover nem substituir a ativa.
-- [x] Executar os casos reais de regiões e relevo; registrar que o cenário do ensaio Raylib tem1,6km e o percurso anda2km, sem chamá-lo de mundo de 2 km idêntico ao JavaScript.
-- [x] Guardar resultados e identificar separadamente contrato unitário e execução no navegador.
-
-## Tarefa5 — pacote para aparelhos físicos
-
-**Arquivos:** docs/qa/2026-11-29-lg09-aparelhos-e-exemplos.md; docs/qa/lg09/roteiro-aparelhos.md.
-
-- [x] Documentar como a equipe entra em /estudio/medida-mundos, identifica o aparelho, inicia, interrompe e baixa o JSON. Não iniciar o teste nesta estação.
-- [x] Incluir tabela de aparelhos, energia, navegador, resolução/DPR, renderer, fonte, rede/cache e evidência; cada resultado físico começa como não executado.
-- [x] Incluir percurso manual: abrir, editar, salvar, reabrir em outro aparelho, executar/Parar/recomeçar, toque/teclado e preservar progresso. Publicação/Mural somente em ambiente de QA e com autorização própria para conteúdo.
-- [x] Conservar metas da auditoria: notebook 8 GB/GPU integrada, 2D mediana55 fps/p95≤25 ms;3D mediana30 fps/p95≤45 ms;tablet2D50 fps/3D24 fps. Telefone é conferência de abrir/jogar/salvar e não segura o lote. Aparelhos e medidas continuam pendentes.
-
-## Tarefa6 — registro final desta preparação
-
-- [x] Conferir conclusões completas, número de testes realmente executados, skips e artefatos. Corrigir causas comprovadas no operador sem alterar os critérios do produto.
-- [x] Atualizar quadro gradual e QA, distinguindo preparação remota, lacunas de referências e homologação física.
-- [x] Encerrar somente a preparação autorizada; LG09 integral só conclui com aparelhos físicos e todas as referências escolhidas qualificadas.
-
-
-## Limitações que permanecem para a LG09 integral
-
-- Nenhum notebook/tablet/celular físico foi medido.
-- A coleta2km de 90 s não percorre todas as 16 regiões; ampliar a rota de aceite conforme o aparelho e registrar cobertura real.
-- A estimativa bytesDeTexturas omite samplers personalizados do MaterialDoSolo. O orçamento de texturas não fica aprovado por esse número; requer diagnóstico completo.
-- Os sete tamanhos-alvo ampliados da auditoria não foram declarados construídos ou homologados. O QA relaciona os exemplos existentes e seus limites; preparar medições não publica novos cursos ou exemplos.
+[Quadro gradual](../../plans/2026-11-23-plano-de-liberacao-gradual.md) · [QA e recibos](../../qa/2026-11-29-lg09-aparelhos-e-exemplos.md) · [Auditoria dos tetos](../../plans/2026-11-23-auditoria-dos-tetos-proposta.md).
