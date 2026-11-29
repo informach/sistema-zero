@@ -1,5 +1,45 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O plano de cortesia da instituição (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (textos das seções 10.3 e
+10.5). O BFF e as leituras moram no member-shell (seção de mesmo nome lá). Só a área dos pais: a
+criança nunca vê preço, oferta nem cortesia (`tests/fixtures/codigo-cortesia-guard.fixture.tsx`
+confere a página da inscrição, num processo próprio).
+- **`/pais/codigo/[codigo]`** com `options.courtesy` (a indicação para o e-mail da conta): o passo
+  do pagamento vira "5. Plano de cortesia" ("2." na escola, `courtesyStepTitle`) com as frases de
+  `courtesyLines` e o botão "Inscrever <nome> com a cortesia", que grava a inscrição de sempre
+  (`POST /api/codigo/inscricoes`) e chama `POST /api/codigo/inscricoes/<id>/cortesia`; pronto, vai
+  a `/pais/inscricao/<id>`. A inscrição esperando o pagamento só chama a cortesia. Se a cortesia
+  falha depois de gravar, a frase aparece, a página relê e tentar de novo usa a MESMA inscrição
+  (`createdId`), a não ser que o nome ou o nascimento da criança nova mudem: aí grava de novo (o
+  serviço atualiza a pendente). As recusas que dizem que a indicação mudou
+  (`courtesyErrorIsStale`: `COURTESY_NOT_FOUND`, `_UNAVAILABLE`, `_STATE`, `_INVALID`, `_TAKEN`)
+  relêem a página; `COURTESY_STATE` sem frase do servidor diz `COURTESY_GONE_TEXT` ("Esta cortesia
+  não está mais disponível. Fale com a instituição."). As crianças já inscritas aqui (`confirmada`/`aguardando_crianca`) ganham o bloco
+  "Plano de cortesia <de inst>" com "Usar a cortesia na inscrição de <nome>". A família que já PAGA
+  o plano (`plan-options` com `current.state === 'active'`, lido só com a cortesia, de melhor
+  esforço) aceita igual e vê `COURTESY_PAID_PLAN_TEXT` (regra adotada 53); nunca vai ao
+  `plano-existente` nem ao mini checkout. A coluna da direita: "O plano da família, com a cortesia
+  <de inst>", os itens do plano sem preço e "Sem custo para a família enquanto a cortesia valer";
+  saem "Já tem o plano", o destino do pagamento e a letra miúda. A criança nova começa com o nome
+  que a instituição escreveu (`courtesy.childName`). Erros: `courtesyErrorMessage` (a frase do
+  serviço vence; `SERVICE_UNAVAILABLE`/5xx = "Não foi possível liberar a cortesia agora…").
+- **Conta e Planos** (`current.state === 'manual'` com `courtesy`): "Plano de cortesia da
+  instituição." e "Sem cobrança. O acesso vale até <último dia do mês liberado> e é renovado…"
+  (`courtesyPayingToday`; ⚠️ o `accessUntil` traz a folga de 2 dias: `courtesyLastDayFrom` volta
+  ao último dia do mês), "Entra pelo plano de cortesia." em cada filho, e na tela Planos o cartão
+  do código marcado ("O seu plano": o `isCurrent` usa o `sku` também no `manual`) com
+  `COURTESY_PLAN_MESSAGE` e nenhuma troca (é pelo Atendimento). `notAllowedMessage(quote, now,
+  current)` dá o recado da cortesia no `manual-plan`. ⚠️ Revisão: do último dia do mês liberado
+  até a cortesia vencer (00:00 do dia 3), `courtesyEnding(view)` (o `courtesyPlanEnding` do core no
+  relógio do `checkedAt`, `planosClock`) troca o recado do Atendimento por `courtesyEndingText` ("A
+  cortesia da instituição termina em <último dia>. Para continuar, assine um plano.") no cartão do
+  código, os cartões mostram "Assinar este plano" com as escolhas que a cotação libera (`purchase`),
+  e a Conta diz o mesmo no lugar de "é renovado todo mês". Antes do último dia, tudo como antes.
+- Atalho `app/api/codigo/inscricoes/[id]/cortesia` (atrás de `requireParentGateAccountOnly`).
+- Testes: `tests/codigo-cortesia.test.tsx` e o bloco do lote 16 em `tests/conta-planos.test.tsx`.
+
 ## Conta (B8) e Planos (B9) (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (textos da seção 9, com o acerto 2

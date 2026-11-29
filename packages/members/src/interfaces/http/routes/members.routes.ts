@@ -18,6 +18,7 @@ import type { GetAvatarService } from '../../../application/avatar/get-avatar.se
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
 import type { GetChildrenStatsService } from '../../../application/children-stats/get-children-stats.service'
+import type { CodePlanPayersService } from '../../../application/code-plan-payers/code-plan-payers.service'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
@@ -98,6 +99,7 @@ import {
   AvatarsBatchQuery,
   CertificateParams,
   ChildrenStatsQuery,
+  CodePlanPayersBody,
   CourseListQuery,
   CourseRatingBody,
   EbookResolveParams,
@@ -156,6 +158,11 @@ export interface MembersRoutesDeps {
   listMyCourses: ListMyCoursesService
   listCatalog: ListCatalogService
   accessCheck: AccessCheckService
+  /**
+   * Lote 16: as contas que pagam o plano pelo código (rota interna do `institutions`). Sem ele
+   * (testes antigos), a rota responde 404.
+   */
+  codePlanPayers?: CodePlanPayersService
   getMyCourse: GetMyCourseService
   getLesson: GetLessonService
   resolveAttachment: GetAttachmentDownloadService
@@ -366,6 +373,24 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           return { items: await deps.accessCheck.commerceAccess(query.userId) }
         },
         { query: t.Object({ userId: t.String({ format: 'uuid' }) }) },
+      )
+      // Lote 16: "destas contas, quais pagam o plano pelo código?" Só o `institutions` (a borda
+      // re-injeta o `x-consumer-id` autenticado pelo HMAC), com o token interno configurado. A
+      // resposta é o subconjunto pedido, sem nada do plano.
+      .post(
+        '/internal/families/code-plan-payers',
+        async ({ headers, body, set }) => {
+          if (!deps.internalToken || headers['x-consumer-id'] !== 'institutions') {
+            set.status = 403
+            return { error: { code: 'FORBIDDEN', message: 'Consumidor não permitido.' } }
+          }
+          if (!deps.codePlanPayers) {
+            set.status = 404
+            return { error: { code: 'NOT_FOUND', message: 'Página não encontrada' } }
+          }
+          return deps.codePlanPayers.execute(body.accountIds)
+        },
+        { body: CodePlanPayersBody },
       )
       .get('/commerce/access', async ({ headers }) => ({
         items: await deps.accessCheck.commerceAccess(resolveAccountId(headers)),

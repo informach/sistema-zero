@@ -24,13 +24,15 @@ import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { formatCnpj, INSTITUTION_STATUS_TONE, institutionErrorMessage } from '@/lib/institutions'
 import { canWriteRole } from '@/lib/types'
 import { InstitutionCodes } from './institution-codes'
+import { InstitutionCourtesy } from './institution-courtesy'
 import { InstitutionEntries } from './institution-entries'
 import { InstitutionPeople } from './institution-people'
 
 /**
  * A página de uma instituição (Famílias e Escolas, lote 11): o cabeçalho com o tipo e a situação,
- * os modos de contratação, os códigos, as pessoas que trabalham nela (prancha A8, a parte da
- * equipe) e as entradas da equipe do Sistema Zero no espaço, sempre com o motivo.
+ * os modos de contratação, os códigos, o plano de cortesia (lote 16, só com o modo `codigo`), as
+ * pessoas que trabalham nela (prancha A8, a parte da equipe) e as entradas da equipe do Sistema
+ * Zero no espaço, sempre com o motivo.
  */
 export function InstitutionDetailClient({
   institutionId,
@@ -179,6 +181,15 @@ export function InstitutionDetailClient({
         canWrite={canWrite}
         onChanged={() => void load()}
       />
+
+      {/* Lote 16: a cortesia só existe para quem vende o plano pelo código. */}
+      {detail.contractModes.includes('codigo') ? (
+        <InstitutionCourtesy
+          institution={detail}
+          canWrite={canWrite}
+          onChanged={() => void load()}
+        />
+      ) : null}
 
       <InstitutionPeople institution={detail} canWrite={canWrite} />
 

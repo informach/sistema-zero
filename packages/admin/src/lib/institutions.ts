@@ -1,9 +1,18 @@
-import type {
-  InstitutionKind,
-  InstitutionPersonStatus,
-  InstitutionPersonView,
-  InstitutionStaffRole,
-  InstitutionStatus,
+import {
+  COURTESY_INVITE_TTL_DAYS,
+  COURTESY_PAYERS_PER_SLOT,
+  type CourtesyGrantStatus,
+  courtesyDayLabel,
+  type InstitutionCodeView,
+  type InstitutionCourtesyAdminView,
+  type InstitutionCourtesyItemView,
+  type InstitutionCourtesyView,
+  type InstitutionKind,
+  type InstitutionPersonStatus,
+  type InstitutionPersonView,
+  type InstitutionStaffRole,
+  type InstitutionStatus,
+  institutionPhrase,
 } from '@sistemazero/core/institutions'
 
 /**
@@ -119,11 +128,31 @@ const FIXED_MESSAGES: Readonly<Record<string, string>> = {
   NOT_FOUND: 'As instituições ainda não estão ligadas neste ambiente.',
 }
 
-/** Os erros cuja frase vem do servidor (a regra escrita lá) e é mostrada como veio. */
-const SERVER_PHRASE_CODES = new Set(['INSTITUTION_INVALID', 'INSTITUTION_UNAVAILABLE'])
+/**
+ * Os erros cuja frase vem do servidor (a regra escrita lá) e é mostrada como veio. Lote 16: os da
+ * cortesia (seção 6.10 do contrato), com a frase do contrato de reserva quando o servidor não manda.
+ */
+const SERVER_PHRASE_CODES = new Set([
+  'INSTITUTION_INVALID',
+  'INSTITUTION_UNAVAILABLE',
+  'COURTESY_INVALID',
+  'COURTESY_NO_SLOT',
+  'COURTESY_EXISTS',
+  'COURTESY_UNAVAILABLE',
+  'COURTESY_NOT_FOUND',
+  'COURTESY_STATE',
+  'COURTESY_COUNT_BUSY',
+])
 
 const SERVER_PHRASE_FALLBACK: Readonly<Record<string, string>> = {
   INSTITUTION_UNAVAILABLE: 'Esta instituição não está recebendo pessoas agora.',
+  COURTESY_INVALID: 'Confira os campos e tente de novo.',
+  COURTESY_NO_SLOT: `Ainda não há plano de cortesia livre. Um plano chega a cada ${COURTESY_PAYERS_PER_SLOT} famílias pagantes pelo código.`,
+  COURTESY_EXISTS: 'Já existe uma indicação aberta para este e-mail.',
+  COURTESY_UNAVAILABLE: 'Esta instituição não está oferecendo o plano pelo código agora.',
+  COURTESY_NOT_FOUND: 'Não encontramos esta cortesia.',
+  COURTESY_STATE: 'Esta cortesia mudou de situação. Veja a lista de novo.',
+  COURTESY_COUNT_BUSY: 'A contagem está rodando agora. Tente de novo em instantes.',
 }
 
 /**
@@ -146,4 +175,130 @@ export function institutionErrorMessage(
   if (e.status === 502 || e.status === 503 || e.status === 504)
     return 'O serviço não respondeu agora. Tente de novo em instantes.'
   return fallback
+}
+
+// ── O plano de cortesia (lote 16) ───────────────────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seção 10.2. A contagem e a
+// situação de cada cortesia saem do core (`courtesyCountSentence`, `courtesyItemSentence`), as
+// mesmas frases que a tela da instituição usará no Lote 19; aqui fica só o que é do Admin. Nenhuma
+// frase usa artigo ou pronome para a criança.
+
+/** Uma cortesia como o Admin a lê (com quem indicou e os meses liberados). */
+export type AdminCourtesyItem = InstitutionCourtesyAdminView['courtesies'][number]
+
+/**
+ * O código do link do e-mail da indicação: o ativo mais antigo (regra adotada 56). `null` quando
+ * a instituição não tem código ativo.
+ */
+export function oldestActiveCode(codes: readonly InstitutionCodeView[]): string | null {
+  const active = codes
+    .filter((code) => code.status === 'active')
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.code.localeCompare(b.code))
+  return active[0]?.code ?? null
+}
+
+/** As vagas livres (cortesias que ainda dá para indicar). */
+export function courtesyFreeSlots(view: Pick<InstitutionCourtesyView, 'slots' | 'open'>): number {
+  return Math.max(0, view.slots - view.open)
+}
+
+/** "Bolsista ainda não indicado." (prancha A7), no plural quando há mais de uma vaga livre. */
+export function courtesyFreeSlotsText(free: number): string | null {
+  if (free <= 0) return null
+  return free === 1 ? 'Bolsista ainda não indicado.' : `${free} bolsistas ainda não indicados.`
+}
+
+/** Por que a instituição não pode indicar agora (a vaga cheia já está na frase da contagem). */
+export function courtesyBlockedText(
+  blocked: InstitutionCourtesyView['indicateBlocked'],
+  institutionName: string,
+): string | null {
+  const inst = institutionPhrase(institutionName, 'sujeito')
+  if (blocked === 'instituicao-indisponivel')
+    return `${inst} não está oferecendo o plano pelo código agora.`
+  if (blocked === 'sem-codigo') return `${inst} ainda não tem um código ativo para as famílias.`
+  return null
+}
+
+/** O recado abaixo do formulário de indicar. */
+export function courtesyFormNote(institutionName: string): string {
+  return `A família recebe um e-mail com o link do código ${institutionPhrase(institutionName, 'de')}. Ela entra com este e-mail e faz a inscrição sem pagar. A indicação vale por ${COURTESY_INVITE_TTL_DAYS} dias.`
+}
+
+/** Depois de indicar: o e-mail saiu, ou a equipe avisa a família pelo código e pelo e-mail. */
+export function courtesyIndicatedMessage(input: {
+  emailSent: boolean
+  email: string
+  code: string | null
+}): string {
+  if (input.emailSent) return `Indicação feita. Mandamos o e-mail para ${input.email}.`
+  const code = input.code ? `pelo código ${input.code}` : 'pelo código da instituição'
+  return `Indicação feita, mas o e-mail não saiu. Avise a família para entrar ${code} com o e-mail ${input.email}.`
+}
+
+/** Quem indicou (só no Admin): a instituição ou a equipe, com o nome quando há. */
+export function courtesyIndicatedByText(
+  item: Pick<AdminCourtesyItem, 'indicatedVia' | 'indicatedByName'>,
+): string {
+  const who = item.indicatedVia === 'equipe' ? 'pela equipe' : 'pela instituição'
+  const name = item.indicatedByName?.replace(/\s+/g, ' ').trim()
+  return name ? `Indicada ${who} (${name}).` : `Indicada ${who}.`
+}
+
+const MONTH_LABEL = new Intl.DateTimeFormat('pt-BR', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+/** `2026-12` → "dezembro de 2026" (fora do formato, como veio). */
+export function courtesyMonthLabel(month: string): string {
+  const m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(month)
+  if (!m) return month
+  return MONTH_LABEL.format(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 15)))
+}
+
+type CourtesyGrant = { month: string; status: CourtesyGrantStatus; attempts: number }
+
+/** "Meses liberados: dezembro de 2026 e janeiro de 2027." (só no Admin); nenhum, `null`. */
+export function courtesyGrantsText(grants: readonly CourtesyGrant[]): string | null {
+  const months = grants
+    .filter((grant) => grant.status === 'liberada')
+    .map((grant) => grant.month)
+    .sort()
+    .map(courtesyMonthLabel)
+  const last = months.pop()
+  if (last === undefined) return null
+  if (months.length === 0) return `Mês liberado: ${last}.`
+  return `Meses liberados: ${months.join(', ')} e ${last}.`
+}
+
+/**
+ * A última falha da liberação (só no Admin): o mês mais recente que não foi liberado. Pendente
+ * depois de tentar = o members não respondeu (o ciclo tenta de novo); recusada = o members recusou
+ * aquele mês (alguém revogou a matrícula no Admin do members). Pendente sem tentativa ainda: nada.
+ */
+export function courtesyGrantIssue(grants: readonly CourtesyGrant[]): string | null {
+  const latest = [...grants]
+    .filter((grant) => grant.status !== 'liberada')
+    .sort((a, b) => b.month.localeCompare(a.month))[0]
+  if (!latest) return null
+  if (latest.status === 'recusada')
+    return `O members recusou a liberação de ${courtesyMonthLabel(latest.month)}.`
+  return latest.attempts > 0 ? 'O members não respondeu na última tentativa.' : null
+}
+
+/** A janela de "Parar a renovação" (10.2). */
+export function courtesyStopDialog(
+  item: Pick<InstitutionCourtesyItemView, 'childName' | 'lastDay'>,
+): {
+  title: string
+  message: string
+} {
+  const name = item.childName.replace(/\s+/g, ' ').trim()
+  const last = courtesyDayLabel(item.lastDay)
+  return {
+    title: `Parar a renovação do plano de cortesia de ${name}?`,
+    message: `O plano vale até ${last ?? 'o fim do mês'} e não é renovado. Depois disso, a vaga volta e dá para indicar outra família.`,
+  }
 }

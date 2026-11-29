@@ -5,6 +5,7 @@ import {
   CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
   type CodePlanEligibilityView,
   type CodePlanEligibleEnrollmentStatus,
+  type CourtesyOfferView,
   childBirthDateIssue,
   ENROLLMENT_AUTHORIZATION_VERSION,
   enrollmentAuthorization,
@@ -20,7 +21,7 @@ import {
   institutionCodeStateMessage,
   institutionPhrase,
   institutionSellsCodePlan,
-  isEnrollmentPlanSource,
+  isFunnelEnrollmentPlanSource,
   isInstitutionGrade,
   normalizeChildName,
   normalizeInstitutionCode,
@@ -90,6 +91,11 @@ function isCodePlanEligibleStatus(
 /** A conta da família (responsável do Kids ou conta adulta), como a borda a injeta. */
 export interface FamilyAccount {
   userId: string
+  /**
+   * Lote 16: o e-mail da conta (`x-auth-user-email`, normalizado), para achar a indicação do plano
+   * de cortesia. Ausente ou `null` = sem cortesia.
+   */
+  email?: string | null
 }
 
 /** O corpo de `POST /institutions/enrollments` como chega (a regra confere o resto). */
@@ -120,6 +126,14 @@ export interface EnrollmentServiceDeps {
   gateway: InstitutionsGateway
   logger: Logger
   clock?: () => Date
+  /**
+   * Lote 16: a indicação `indicada` desta instituição para o e-mail da conta (o `courtesy` das
+   * opções). Sem ela, as opções não trazem cortesia.
+   */
+  courtesyOffer?: (
+    institutionId: string,
+    account: FamilyAccount,
+  ) => Promise<CourtesyOfferView | null>
 }
 
 /** `profile:<uuid>`: a criança da conta. */
@@ -310,12 +324,19 @@ export class InstitutionEnrollmentService {
       })
       .map(({ ref, shortName }) => ({ ref, shortName }))
     const open = await this.deps.repo.listOpenForAccountAt(account.userId, institution.id)
+    // Lote 16: a indicação do plano de cortesia, só com o código disponível (a família aceita
+    // no lugar do pagamento).
+    const courtesy =
+      code.state === 'disponivel' && this.deps.courtesyOffer
+        ? await this.deps.courtesyOffer(institution.id, account)
+        : null
     return {
       code,
       professionals: listed,
       asksGrade: institution.kind === 'escola',
       authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
       enrollments: open.map(enrollmentView),
+      courtesy,
     }
   }
 
@@ -615,9 +636,10 @@ export class InstitutionEnrollmentService {
     return { eligible: enrollments.length > 0, institutions, enrollments }
   }
 
+  /** O plano que o funil manda (lote 16: a `cortesia` nunca vem dele, é 400). */
   private plan(input: ConfirmEnrollmentRequest): EnrollmentPlanInput {
     const { planSource, planSku, offerSlug, leadId } = input
-    if (!isEnrollmentPlanSource(planSource) || !isFamilyPlanProductSku(planSku)) {
+    if (!isFunnelEnrollmentPlanSource(planSource) || !isFamilyPlanProductSku(planSku)) {
       throw new EnrollmentRequestError()
     }
     if (leadId !== null && !UUID.test(leadId)) throw new EnrollmentRequestError()
@@ -644,9 +666,24 @@ export class InstitutionEnrollmentService {
     if (!UUID.test(input.enrollmentId) || !UUID.test(input.accountId)) {
       throw new EnrollmentRequestError()
     }
-    const plan = this.plan(input)
-    const enrollmentId = input.enrollmentId.toLowerCase()
-    const accountId = input.accountId.toLowerCase()
+    return this.confirmWithPlan(
+      input.enrollmentId.toLowerCase(),
+      input.accountId.toLowerCase(),
+      this.plan(input),
+    )
+  }
+
+  /**
+   * O miolo da confirmação (lote 16), chamado pelo `confirm` do funil e pelo aceite da cortesia
+   * (`{ source: 'cortesia' }`): os mesmos passos e as mesmas recusas. A régua "sem dinheiro, a
+   * instituição precisa estar vendendo" vale só para o `plano-existente`: a cortesia já conferiu a
+   * instituição no aceite, e o mês já foi liberado quando o ciclo termina um aceite pendente.
+   */
+  async confirmWithPlan(
+    enrollmentId: string,
+    accountId: string,
+    plan: EnrollmentPlanInput,
+  ): Promise<InstitutionEnrollmentConfirmView> {
     const log = { enrollmentId, planSource: plan.source }
     const ctx = await this.deps.repo.findWithContext(enrollmentId)
     if (!ctx || ctx.enrollment.accountId !== accountId) {

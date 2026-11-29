@@ -257,6 +257,30 @@ describe('lote 15: a leitura dos planos', () => {
     expect(isFamilyPlanOptionsView({ ...options(), targets: [{ offerSlug: 'x' }] })).toBe(false)
     expect(isFamilyPlanOptionsView({ ...options(), extraProfiles: null })).toBe(false)
   })
+  test('lote 16: o plano liberado com a cortesia da instituição (manual com courtesy)', () => {
+    const courtesy = options({
+      current: {
+        state: 'manual',
+        sku: 'plano-familia-codigo',
+        courtesy: { accessUntil: '2027-01-03T03:00:00.000Z' },
+      },
+    })
+    expect(isFamilyPlanOptionsView(courtesy)).toBe(true)
+    // O liberado pela equipe, sem cortesia, continua valendo.
+    expect(
+      isFamilyPlanOptionsView(
+        options({ current: { state: 'manual', sku: 'comunidade-dos-criadores' } }),
+      ),
+    ).toBe(true)
+    // Sem o SKU ou com a validade torta, a tela não confia.
+    for (const current of [
+      { state: 'manual' },
+      { state: 'manual', sku: 'plano-familia-codigo', courtesy: {} },
+      { state: 'manual', sku: 'plano-familia-codigo', courtesy: { accessUntil: 'amanhã' } },
+      { state: 'manual', sku: 'plano-familia-codigo', courtesy: null },
+    ])
+      expect(isFamilyPlanOptionsView({ ...courtesy, current })).toBe(false)
+  })
   test('a leitura do servidor (Server Component) usa o /auth/me somente leitura', async () => {
     const hmac: string[] = []
     let status = 200

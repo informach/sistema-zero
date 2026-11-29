@@ -59,6 +59,8 @@ test('consulta comercial usa direitos ativos da conta, sem bypass de equipe e se
       kind: 'manual',
       accessType: 'course',
       courseRef: 'curso-manual',
+      // Lote 16: a origem de instituição da matrícula (`null` fora dela).
+      origin: null,
     },
     {
       productId: gift.toSnapshot().productId,
@@ -69,6 +71,7 @@ test('consulta comercial usa direitos ativos da conta, sem bypass de equipe e se
       kind: 'gift',
       accessType: 'course',
       courseRef: 'curso-presente',
+      origin: null,
     },
   ])
   expect(
@@ -80,6 +83,51 @@ test('consulta comercial usa direitos ativos da conta, sem bypass de equipe e se
       )
     ).status,
   ).toBe(401)
+})
+
+test('lote 16: a origem de instituição sai no /commerce/access e na interna do funil', async () => {
+  const { app, entitlements } = buildApp({ internalToken: TOKEN })
+  const userId = randomUUID()
+  const base = grantLifetime(entitlements, { userId, courseRef: 'curso-base' })
+  const courtesy = grantLifetime(entitlements, { userId, courseRef: 'curso-cortesia' })
+  entitlements.seed(
+    EntitlementAggregate.restore({
+      ...courtesy.toSnapshot(),
+      sourceId: `institution:${randomUUID()}:cortesia:${randomUUID()}:2026-06`,
+    }),
+  )
+  const seat = grantLifetime(entitlements, { userId, courseRef: 'curso-vaga' })
+  entitlements.seed(
+    EntitlementAggregate.restore({
+      ...seat.toSnapshot(),
+      sourceId: `institution:${randomUUID()}:vaga`,
+    }),
+  )
+  const origins = (items: { courseRef: string; origin: unknown; kind: string }[]) =>
+    Object.fromEntries(items.map((i) => [i.courseRef, [i.kind, i.origin]]))
+  const expected = {
+    'curso-base': ['manual', null],
+    'curso-cortesia': ['manual', 'institution-courtesy'],
+    'curso-vaga': ['manual', 'institution'],
+  }
+  const own = await app.handle(
+    new Request('http://local/members/commerce/access', {
+      headers: {
+        'x-internal-token': TOKEN,
+        'x-auth-user-id': userId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+      },
+    }),
+  )
+  expect(origins((await own.json()).items)).toEqual(expected)
+  const funnel = await app.handle(
+    new Request(`http://local/members/internal/commerce/access?userId=${userId}`, {
+      headers: { 'x-internal-token': TOKEN, 'x-consumer-id': 'funnel' },
+    }),
+  )
+  expect(origins((await funnel.json()).items)).toEqual(expected)
+  expect(base.toSnapshot().sourceId).toBe('seed')
 })
 
 function post(body: unknown, headers: Record<string, string> = {}): Request {

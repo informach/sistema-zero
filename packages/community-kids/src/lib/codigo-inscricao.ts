@@ -1,6 +1,7 @@
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { FamilyPlanCurrent } from '@sistemazero/core/family-plan'
 import {
+  COURTESY_PAYERS_PER_SLOT,
   type InstitutionEnrollmentView,
   type InstitutionKind,
   institutionPhrase,
@@ -12,6 +13,7 @@ import {
   money,
   pixAllowed,
 } from '@sistemazero/member-shell/components/commerce/commerce-copy'
+import { FRASE_SEM_ENVELOPE } from '@sistemazero/member-shell/lib/api'
 import type { ProfileAllowance } from './profile-allowance'
 
 /**
@@ -342,6 +344,137 @@ export function enrollmentErrorMessage(
   }
   if (error.status === 429) return 'Muitas tentativas. Aguarde um minuto e tente de novo.'
   return 'Não foi possível concluir agora. Tente de novo em instantes.'
+}
+
+// ── O plano de cortesia da instituição (lote 16) ────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seção 10.3. Com a indicação da
+// instituição (`options.courtesy`), o passo do pagamento vira o da cortesia. Só a área dos pais: a
+// criança nunca vê preço, oferta nem cortesia. Sem artigo nem pronome para a criança.
+
+/** "A Clínica Girassol" no meio da frase: "a Clínica Girassol" (fora da tabela, só o nome). */
+function institutionInSentence(name: string): string {
+  const subject = institutionPhrase(name, 'sujeito')
+  return /^[AO] /.test(subject) ? `${subject.charAt(0).toLowerCase()}${subject.slice(1)}` : subject
+}
+
+/** "5. Plano de cortesia" (escola: "2. Plano de cortesia"), no lugar do passo do pagamento. */
+export function courtesyStepTitle(kind: InstitutionKind): string {
+  return isSchool(kind) ? '2. Plano de cortesia' : '5. Plano de cortesia'
+}
+
+/**
+ * O passo da cortesia (criança nova ou inscrição esperando o pagamento). `paidPlan`: a família já
+ * paga o plano da família (regra adotada 53: aceita mesmo assim e nada é cancelado).
+ */
+export function courtesyLines(input: {
+  institutionName: string
+  childName: string | null
+  paidPlan: boolean
+}): string[] {
+  const child = input.childName?.trim() ? input.childName.trim() : 'a criança'
+  const lines = [
+    `${institutionPhrase(input.institutionName, 'sujeito')} indicou a sua família para um plano de cortesia. Com ele, ${child} entra no plano da família pelo código, sem pagar.`,
+    `O plano de cortesia vale por mês e é renovado enquanto ${institutionInSentence(input.institutionName)} tiver ${COURTESY_PAYERS_PER_SLOT} famílias pagantes pelo código. Se não for renovado, avisamos por e-mail antes de terminar. Nada é cobrado.`,
+  ]
+  if (input.paidPlan) lines.push(COURTESY_PAID_PLAN_TEXT)
+  return lines
+}
+
+/** A família que já paga o plano da família (regra adotada 53). */
+export const COURTESY_PAID_PLAN_TEXT =
+  'Sua família já paga o plano da família. A cortesia vale junto. Se quiser parar de pagar, cancele em Conta, na tela Planos. Nada é cancelado sem você pedir.'
+
+/** O botão do passo: grava a inscrição de sempre e chama a cortesia. */
+export function courtesyButtonText(childName: string | null): string {
+  return `Inscrever ${childName?.trim() ? childName.trim() : 'a criança'} com a cortesia`
+}
+
+/** O bloco das crianças já inscritas aqui (`confirmada` ou `aguardando_crianca`). */
+export function courtesyEnrolledTexts(institutionName: string): { title: string; text: string } {
+  return {
+    title: `Plano de cortesia ${institutionPhrase(institutionName, 'de')}`,
+    text: `${institutionPhrase(institutionName, 'sujeito')} indicou a sua família para um plano de cortesia.`,
+  }
+}
+
+export function courtesyUseButtonText(childName: string): string {
+  return `Usar a cortesia na inscrição de ${childName}`
+}
+
+/** As inscrições desta instituição que já valem (o bloco "Usar a cortesia"). */
+export function courtesyEnrolledFor(
+  enrollments: readonly InstitutionEnrollmentView[],
+): InstitutionEnrollmentView[] {
+  return enrollments.filter(
+    (item) => item.status === 'confirmada' || item.status === 'aguardando_crianca',
+  )
+}
+
+/** O título do cartão da direita com a cortesia (sem preço). */
+export function courtesyPlanCardTitle(institutionName: string): string {
+  return `O plano da família, com a cortesia ${institutionPhrase(institutionName, 'de')}`
+}
+
+/** A linha que entra no cartão da direita no lugar do preço. */
+export const COURTESY_NO_COST_LINE = 'Sem custo para a família enquanto a cortesia valer'
+
+/** A liberação que não deu certo agora (`UPSTREAM_ERROR`): a cortesia espera o serviço. */
+export const COURTESY_TRY_AGAIN =
+  'Não foi possível liberar a cortesia agora. Tente de novo em instantes.'
+
+/** A indicação cancelada ou vencida no meio do aceite (`COURTESY_STATE`): repetir não adianta. */
+export const COURTESY_GONE_TEXT = 'Esta cortesia não está mais disponível. Fale com a instituição.'
+
+/**
+ * Os erros do aceite que dizem que a página ficou para trás (a indicação mudou, a instituição
+ * deixou de oferecer, a liberação foi recusada de vez): a tela relê as opções.
+ */
+const COURTESY_STALE_CODES: ReadonlySet<string> = new Set([
+  'COURTESY_NOT_FOUND',
+  'COURTESY_UNAVAILABLE',
+  'COURTESY_STATE',
+  'COURTESY_INVALID',
+  'COURTESY_TAKEN',
+])
+
+export function courtesyErrorIsStale(error: { code?: string }): boolean {
+  return error.code !== undefined && COURTESY_STALE_CODES.has(error.code)
+}
+
+/** As frases dos erros do aceite (seção 6.10); a frase do serviço vence. */
+export function courtesyErrorMessage(
+  error: { code?: string; message?: string; status?: number },
+  context: { childName: string; institutionName: string },
+): string {
+  const inst = institutionPhrase(context.institutionName, 'sujeito')
+  // Envelope sem frase chega com a frase genérica do cliente: aí vale a da tela.
+  const phrase =
+    error.message?.trim() && error.message !== FRASE_SEM_ENVELOPE ? error.message : null
+  switch (error.code) {
+    case 'COURTESY_NOT_FOUND':
+      return (
+        phrase ??
+        `Não encontramos um plano de cortesia para o seu e-mail ${institutionPhrase(context.institutionName, 'em')}. Confira se você entrou com o e-mail que ${institutionInSentence(context.institutionName)} usou na indicação.`
+      )
+    case 'COURTESY_TAKEN':
+      return phrase ?? 'Esta cortesia já está na inscrição de outra criança da sua família.'
+    case 'COURTESY_UNAVAILABLE':
+      return phrase ?? `${inst} não está oferecendo o plano pelo código agora.`
+    case 'COURTESY_STATE':
+      return phrase ?? COURTESY_GONE_TEXT
+    case 'COURTESY_INVALID':
+      return phrase ?? COURTESY_GONE_TEXT
+    case 'ENROLLMENT_NOT_FOUND':
+    case 'ENROLLMENT_UNAVAILABLE':
+      if (phrase) return phrase
+      break
+    case 'SERVICE_UNAVAILABLE':
+      return COURTESY_TRY_AGAIN
+  }
+  if (error.code === 'TOO_MANY_ATTEMPTS' || error.status === 429)
+    return 'Muitas tentativas. Aguarde um minuto e tente de novo.'
+  if (error.status === undefined || error.status >= 500) return COURTESY_TRY_AGAIN
+  return enrollmentErrorMessage(error, context)
 }
 
 /** As inscrições abertas (a criança já está inscrita ou espera o pagamento). */

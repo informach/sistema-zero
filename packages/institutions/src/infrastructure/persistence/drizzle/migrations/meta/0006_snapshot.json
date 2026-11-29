@@ -1,0 +1,1526 @@
+{
+  "id": "f680ba53-3530-4d3a-82be-4742af8f6a70",
+  "prevId": "57ca1c8e-b8e7-4e2d-b7bc-d7118f428e38",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "institutions.courtesies": {
+      "name": "courtesies",
+      "schema": "institutions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slot": {
+          "name": "slot",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'indicada'"
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "child_name": {
+          "name": "child_name",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "indicated_via": {
+          "name": "indicated_via",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "indicated_by": {
+          "name": "indicated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "indicated_by_name": {
+          "name": "indicated_by_name",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "indicated_at": {
+          "name": "indicated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "invite_expires_at": {
+          "name": "invite_expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "enrollment_id": {
+          "name": "enrollment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "granted_month": {
+          "name": "granted_month",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "access_until": {
+          "name": "access_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "renewal_stopped_at": {
+          "name": "renewal_stopped_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "renewal_stopped_by": {
+          "name": "renewal_stopped_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ending_notified_at": {
+          "name": "ending_notified_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_reason": {
+          "name": "ended_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "courtesies_open_slot_uq": {
+          "name": "courtesies_open_slot_uq",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "slot",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"courtesies\".\"status\" in ('indicada','ativa')",
+          "concurrently": false
+        },
+        "courtesies_open_email_uq": {
+          "name": "courtesies_open_email_uq",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "email",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"courtesies\".\"status\" in ('indicada','ativa')",
+          "concurrently": false
+        },
+        "courtesies_open_account_uq": {
+          "name": "courtesies_open_account_uq",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"courtesies\".\"status\" in ('indicada','ativa') and \"institutions\".\"courtesies\".\"account_id\" is not null",
+          "concurrently": false
+        },
+        "courtesies_open_enrollment_uq": {
+          "name": "courtesies_open_enrollment_uq",
+          "columns": [
+            {
+              "expression": "enrollment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"courtesies\".\"status\" in ('indicada','ativa') and \"institutions\".\"courtesies\".\"enrollment_id\" is not null",
+          "concurrently": false
+        },
+        "courtesies_institution_idx": {
+          "name": "courtesies_institution_idx",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "indicated_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "courtesies_cycle_idx": {
+          "name": "courtesies_cycle_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "access_until",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "courtesies_institution_id_institutions_id_fk": {
+          "name": "courtesies_institution_id_institutions_id_fk",
+          "tableFrom": "courtesies",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "courtesies_enrollment_fk": {
+          "name": "courtesies_enrollment_fk",
+          "tableFrom": "courtesies",
+          "columnsFrom": [
+            "enrollment_id",
+            "institution_id"
+          ],
+          "tableTo": "enrollments",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id",
+            "institution_id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "courtesies_slot_check": {
+          "name": "courtesies_slot_check",
+          "value": "\"institutions\".\"courtesies\".\"slot\" between 1 and 50"
+        },
+        "courtesies_status_check": {
+          "name": "courtesies_status_check",
+          "value": "\"institutions\".\"courtesies\".\"status\" in ('indicada','ativa','encerrada','cancelada')"
+        },
+        "courtesies_email_check": {
+          "name": "courtesies_email_check",
+          "value": "\"institutions\".\"courtesies\".\"email\" = lower(\"institutions\".\"courtesies\".\"email\") and position('@' in \"institutions\".\"courtesies\".\"email\") > 1"
+        },
+        "courtesies_child_name_check": {
+          "name": "courtesies_child_name_check",
+          "value": "char_length(btrim(\"institutions\".\"courtesies\".\"child_name\")) >= 3"
+        },
+        "courtesies_indicated_via_check": {
+          "name": "courtesies_indicated_via_check",
+          "value": "\"institutions\".\"courtesies\".\"indicated_via\" in ('instituicao','equipe')"
+        },
+        "courtesies_granted_month_check": {
+          "name": "courtesies_granted_month_check",
+          "value": "\"institutions\".\"courtesies\".\"granted_month\" is null or \"institutions\".\"courtesies\".\"granted_month\" ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'"
+        },
+        "courtesies_ended_reason_check": {
+          "name": "courtesies_ended_reason_check",
+          "value": "\"institutions\".\"courtesies\".\"ended_reason\" is null or \"institutions\".\"courtesies\".\"ended_reason\" in ('contagem','parada','inscricao','instituicao','prazo','cancelada')"
+        },
+        "courtesies_active_check": {
+          "name": "courtesies_active_check",
+          "value": "\"institutions\".\"courtesies\".\"status\" <> 'ativa' or (\"institutions\".\"courtesies\".\"account_id\" is not null and \"institutions\".\"courtesies\".\"enrollment_id\" is not null and \"institutions\".\"courtesies\".\"accepted_at\" is not null and \"institutions\".\"courtesies\".\"granted_month\" is not null and \"institutions\".\"courtesies\".\"access_until\" is not null)"
+        },
+        "courtesies_ended_check": {
+          "name": "courtesies_ended_check",
+          "value": "(\"institutions\".\"courtesies\".\"status\" in ('encerrada','cancelada')) = (\"institutions\".\"courtesies\".\"ended_at\" is not null) and (\"institutions\".\"courtesies\".\"status\" in ('encerrada','cancelada')) = (\"institutions\".\"courtesies\".\"ended_reason\" is not null)"
+        },
+        "courtesies_granted_check": {
+          "name": "courtesies_granted_check",
+          "value": "(\"institutions\".\"courtesies\".\"granted_month\" is null) = (\"institutions\".\"courtesies\".\"access_until\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.courtesy_counts": {
+      "name": "courtesy_counts",
+      "schema": "institutions",
+      "columns": {
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "paying_families": {
+          "name": "paying_families",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "counted_on": {
+          "name": "counted_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "counted_at": {
+          "name": "counted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "courtesy_counts_institution_id_institutions_id_fk": {
+          "name": "courtesy_counts_institution_id_institutions_id_fk",
+          "tableFrom": "courtesy_counts",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "courtesy_counts_paying_families_check": {
+          "name": "courtesy_counts_paying_families_check",
+          "value": "\"institutions\".\"courtesy_counts\".\"paying_families\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.courtesy_grants": {
+      "name": "courtesy_grants",
+      "schema": "institutions",
+      "columns": {
+        "courtesy_id": {
+          "name": "courtesy_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "month": {
+          "name": "month",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "delivery_id": {
+          "name": "delivery_id",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pendente'"
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "last_status": {
+          "name": "last_status",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "granted_at": {
+          "name": "granted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "courtesy_grants_courtesy_id_courtesies_id_fk": {
+          "name": "courtesy_grants_courtesy_id_courtesies_id_fk",
+          "tableFrom": "courtesy_grants",
+          "columnsFrom": [
+            "courtesy_id"
+          ],
+          "tableTo": "courtesies",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "courtesy_grants_institution_id_institutions_id_fk": {
+          "name": "courtesy_grants_institution_id_institutions_id_fk",
+          "tableFrom": "courtesy_grants",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "courtesy_grants_pk": {
+          "name": "courtesy_grants_pk",
+          "columns": [
+            "courtesy_id",
+            "month"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "courtesy_grants_month_check": {
+          "name": "courtesy_grants_month_check",
+          "value": "\"institutions\".\"courtesy_grants\".\"month\" ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'"
+        },
+        "courtesy_grants_status_check": {
+          "name": "courtesy_grants_status_check",
+          "value": "\"institutions\".\"courtesy_grants\".\"status\" in ('pendente','liberada','recusada')"
+        },
+        "courtesy_grants_granted_check": {
+          "name": "courtesy_grants_granted_check",
+          "value": "(\"institutions\".\"courtesy_grants\".\"status\" = 'liberada') = (\"institutions\".\"courtesy_grants\".\"granted_at\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.enrollment_plans": {
+      "name": "enrollment_plans",
+      "schema": "institutions",
+      "columns": {
+        "enrollment_id": {
+          "name": "enrollment_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "plan_source": {
+          "name": "plan_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "plan_sku": {
+          "name": "plan_sku",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "offer_slug": {
+          "name": "offer_slug",
+          "type": "varchar(140)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lead_id": {
+          "name": "lead_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "confirmed_at": {
+          "name": "confirmed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "enrollment_plans_institution_idx": {
+          "name": "enrollment_plans_institution_idx",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "plan_source",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "enrollment_plans_lead_payment_uq": {
+          "name": "enrollment_plans_lead_payment_uq",
+          "columns": [
+            {
+              "expression": "lead_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"enrollment_plans\".\"plan_source\" = 'pagamento'",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "enrollment_plans_enrollment_id_enrollments_id_fk": {
+          "name": "enrollment_plans_enrollment_id_enrollments_id_fk",
+          "tableFrom": "enrollment_plans",
+          "columnsFrom": [
+            "enrollment_id"
+          ],
+          "tableTo": "enrollments",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "enrollment_plans_institution_id_institutions_id_fk": {
+          "name": "enrollment_plans_institution_id_institutions_id_fk",
+          "tableFrom": "enrollment_plans",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "enrollment_plans_source_check": {
+          "name": "enrollment_plans_source_check",
+          "value": "\"institutions\".\"enrollment_plans\".\"plan_source\" in ('pagamento','plano-existente','cortesia')"
+        },
+        "enrollment_plans_sku_check": {
+          "name": "enrollment_plans_sku_check",
+          "value": "\"institutions\".\"enrollment_plans\".\"plan_sku\" in ('comunidade-dos-criadores','plano-familia-codigo')"
+        },
+        "enrollment_plans_lead_check": {
+          "name": "enrollment_plans_lead_check",
+          "value": "\"institutions\".\"enrollment_plans\".\"plan_source\" <> 'pagamento' or \"institutions\".\"enrollment_plans\".\"lead_id\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.enrollments": {
+      "name": "enrollments",
+      "schema": "institutions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code_id": {
+          "name": "code_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "child_name": {
+          "name": "child_name",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "child_birth_date": {
+          "name": "child_birth_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "child_ref": {
+          "name": "child_ref",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grade": {
+          "name": "grade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "professional_user_id": {
+          "name": "professional_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "professional_name": {
+          "name": "professional_name",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'aguardando_pagamento'"
+        },
+        "authorization_version": {
+          "name": "authorization_version",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "authorization_text": {
+          "name": "authorization_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "authorized_at": {
+          "name": "authorized_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_link_id": {
+          "name": "auth_link_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "confirmed_at": {
+          "name": "confirmed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_by": {
+          "name": "ended_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "enrollments_institution_idx": {
+          "name": "enrollments_institution_idx",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "enrollments_account_idx": {
+          "name": "enrollments_account_idx",
+          "columns": [
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "enrollments_open_child_uq": {
+          "name": "enrollments_open_child_uq",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "account_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "child_ref",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"enrollments\".\"status\" in ('aguardando_pagamento','aguardando_crianca','confirmada')",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "enrollments_institution_id_institutions_id_fk": {
+          "name": "enrollments_institution_id_institutions_id_fk",
+          "tableFrom": "enrollments",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "enrollments_code_id_institution_codes_id_fk": {
+          "name": "enrollments_code_id_institution_codes_id_fk",
+          "tableFrom": "enrollments",
+          "columnsFrom": [
+            "code_id"
+          ],
+          "tableTo": "institution_codes",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "enrollments_id_institution_uq": {
+          "name": "enrollments_id_institution_uq",
+          "columns": [
+            "id",
+            "institution_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "enrollments_status_check": {
+          "name": "enrollments_status_check",
+          "value": "\"institutions\".\"enrollments\".\"status\" in ('aguardando_pagamento','aguardando_crianca','confirmada','cancelada','encerrada')"
+        },
+        "enrollments_grade_check": {
+          "name": "enrollments_grade_check",
+          "value": "\"institutions\".\"enrollments\".\"grade\" is null or \"institutions\".\"enrollments\".\"grade\" in ('ef1','ef2','ef3','ef4','ef5','ef6','ef7','ef8','ef9','em1','em2','em3')"
+        },
+        "enrollments_ended_by_check": {
+          "name": "enrollments_ended_by_check",
+          "value": "\"institutions\".\"enrollments\".\"ended_by\" is null or \"institutions\".\"enrollments\".\"ended_by\" in ('familia','instituicao','equipe')"
+        },
+        "enrollments_child_ref_check": {
+          "name": "enrollments_child_ref_check",
+          "value": "\"institutions\".\"enrollments\".\"child_ref\" ~ '^(profile:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|novo:[0-9a-f]{64})$'"
+        },
+        "enrollments_authorization_text_check": {
+          "name": "enrollments_authorization_text_check",
+          "value": "char_length(\"institutions\".\"enrollments\".\"authorization_text\") <= 2000"
+        },
+        "enrollments_confirmed_check": {
+          "name": "enrollments_confirmed_check",
+          "value": "\"institutions\".\"enrollments\".\"status\" <> 'confirmada' or (\"institutions\".\"enrollments\".\"profile_id\" is not null and \"institutions\".\"enrollments\".\"auth_link_id\" is not null and \"institutions\".\"enrollments\".\"confirmed_at\" is not null)"
+        },
+        "enrollments_waiting_child_check": {
+          "name": "enrollments_waiting_child_check",
+          "value": "\"institutions\".\"enrollments\".\"status\" <> 'aguardando_crianca' or \"institutions\".\"enrollments\".\"confirmed_at\" is not null"
+        },
+        "enrollments_ended_check": {
+          "name": "enrollments_ended_check",
+          "value": "(\"institutions\".\"enrollments\".\"status\" in ('cancelada','encerrada')) = (\"institutions\".\"enrollments\".\"ended_at\" is not null)"
+        },
+        "enrollments_birth_check": {
+          "name": "enrollments_birth_check",
+          "value": "\"institutions\".\"enrollments\".\"child_birth_date\" is null or (\"institutions\".\"enrollments\".\"status\" = 'aguardando_pagamento' and \"institutions\".\"enrollments\".\"profile_id\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.institution_codes": {
+      "name": "institution_codes",
+      "schema": "institutions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "disabled_at": {
+          "name": "disabled_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "institution_codes_code_uq": {
+          "name": "institution_codes_code_uq",
+          "columns": [
+            {
+              "expression": "code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "institution_codes_institution_idx": {
+          "name": "institution_codes_institution_idx",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "institution_codes_institution_id_institutions_id_fk": {
+          "name": "institution_codes_institution_id_institutions_id_fk",
+          "tableFrom": "institution_codes",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "institution_codes_code_check": {
+          "name": "institution_codes_code_check",
+          "value": "\"institutions\".\"institution_codes\".\"code\" ~ '^[A-Z0-9][A-Z0-9-]{2,30}[A-Z0-9]$' and position('--' in \"institutions\".\"institution_codes\".\"code\") = 0"
+        },
+        "institution_codes_status_check": {
+          "name": "institution_codes_status_check",
+          "value": "\"institutions\".\"institution_codes\".\"status\" in ('active','disabled')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.institutions": {
+      "name": "institutions",
+      "schema": "institutions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contract_modes": {
+          "name": "contract_modes",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'preparando'"
+        },
+        "document": {
+          "name": "document",
+          "type": "varchar(14)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "institutions_slug_uq": {
+          "name": "institutions_slug_uq",
+          "columns": [
+            {
+              "expression": "slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "institutions_kind_check": {
+          "name": "institutions_kind_check",
+          "value": "\"institutions\".\"institutions\".\"kind\" in ('escola','clinica','parceira')"
+        },
+        "institutions_status_check": {
+          "name": "institutions_status_check",
+          "value": "\"institutions\".\"institutions\".\"status\" in ('preparando','em_uso','pausada','encerrada')"
+        },
+        "institutions_contract_modes_check": {
+          "name": "institutions_contract_modes_check",
+          "value": "cardinality(\"institutions\".\"institutions\".\"contract_modes\") between 1 and 4 and \"institutions\".\"institutions\".\"contract_modes\" <@ array['grade','codigo','vagas','programa']::text[]"
+        },
+        "institutions_grade_only_school_check": {
+          "name": "institutions_grade_only_school_check",
+          "value": "\"institutions\".\"institutions\".\"kind\" = 'escola' or not ('grade' = any(\"institutions\".\"institutions\".\"contract_modes\"))"
+        },
+        "institutions_slug_check": {
+          "name": "institutions_slug_check",
+          "value": "\"institutions\".\"institutions\".\"slug\" ~ '^[a-z0-9](?:[a-z0-9-]{1,62})[a-z0-9]$'"
+        },
+        "institutions_document_check": {
+          "name": "institutions_document_check",
+          "value": "\"institutions\".\"institutions\".\"document\" is null or \"institutions\".\"institutions\".\"document\" ~ '^[0-9A-Z]{12}[0-9]{2}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.invitations": {
+      "name": "invitations",
+      "schema": "institutions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        },
+        "invited_by": {
+          "name": "invited_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "accepted_user_id": {
+          "name": "accepted_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "accepted_name": {
+          "name": "accepted_name",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "auth_link_id": {
+          "name": "auth_link_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "invitations_token_hash_uq": {
+          "name": "invitations_token_hash_uq",
+          "columns": [
+            {
+              "expression": "token_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "invitations_open_email_uq": {
+          "name": "invitations_open_email_uq",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "email",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "with": {},
+          "method": "btree",
+          "where": "\"institutions\".\"invitations\".\"status\" in ('pending','accepted')",
+          "concurrently": false
+        },
+        "invitations_institution_idx": {
+          "name": "invitations_institution_idx",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "invitations_institution_id_institutions_id_fk": {
+          "name": "invitations_institution_id_institutions_id_fk",
+          "tableFrom": "invitations",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "invitations_role_check": {
+          "name": "invitations_role_check",
+          "value": "\"institutions\".\"invitations\".\"role\" in ('gestao','coordenacao','professor','profissional')"
+        },
+        "invitations_status_check": {
+          "name": "invitations_status_check",
+          "value": "\"institutions\".\"invitations\".\"status\" in ('pending','accepted','revoked','ended')"
+        },
+        "invitations_email_check": {
+          "name": "invitations_email_check",
+          "value": "\"institutions\".\"invitations\".\"email\" = lower(\"institutions\".\"invitations\".\"email\") and position('@' in \"institutions\".\"invitations\".\"email\") > 1"
+        },
+        "invitations_token_hash_check": {
+          "name": "invitations_token_hash_check",
+          "value": "\"institutions\".\"invitations\".\"token_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "invitations_accepted_check": {
+          "name": "invitations_accepted_check",
+          "value": "\"institutions\".\"invitations\".\"status\" not in ('accepted','ended') or (\"institutions\".\"invitations\".\"accepted_at\" is not null and \"institutions\".\"invitations\".\"accepted_user_id\" is not null and \"institutions\".\"invitations\".\"auth_link_id\" is not null)"
+        },
+        "invitations_ended_check": {
+          "name": "invitations_ended_check",
+          "value": "(\"institutions\".\"invitations\".\"status\" = 'ended') = (\"institutions\".\"invitations\".\"ended_at\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "institutions.staff_entries": {
+      "name": "staff_entries",
+      "schema": "institutions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "institution_id": {
+          "name": "institution_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_name": {
+          "name": "actor_name",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "staff_entries_institution_idx": {
+          "name": "staff_entries_institution_idx",
+          "columns": [
+            {
+              "expression": "institution_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "staff_entries_institution_id_institutions_id_fk": {
+          "name": "staff_entries_institution_id_institutions_id_fk",
+          "tableFrom": "staff_entries",
+          "columnsFrom": [
+            "institution_id"
+          ],
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "staff_entries_reason_check": {
+          "name": "staff_entries_reason_check",
+          "value": "char_length(btrim(\"institutions\".\"staff_entries\".\"reason\")) >= 10"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "institutions": "institutions"
+  },
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

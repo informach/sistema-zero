@@ -4,8 +4,19 @@ import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
+import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
+import {
+  CourtesyCountBusyError,
+  CourtesyExistsError,
+  CourtesyInvalidError,
+  CourtesyNoSlotError,
+  CourtesyNotFoundError,
+  CourtesyStateError,
+  CourtesyTakenError,
+  CourtesyUnavailableError,
+} from '../../domain/courtesy'
 import {
   AuthorizationChangedError,
   ChildAlreadyEnrolledError,
@@ -33,6 +44,7 @@ import {
 } from '../../domain/invitation'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { adminRoutes } from './admin.routes'
+import { courtesyRoutes } from './courtesy.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 
@@ -43,6 +55,11 @@ export interface HttpDeps {
   people: InstitutionPeopleService
   /** A inscrição da família pelo código (lote 14). */
   enrollments: InstitutionEnrollmentService
+  /**
+   * O plano de cortesia (lote 16): as rotas da equipe, do espaço da instituição e o aceite da
+   * família. Sem ele (testes de antes), essas rotas não existem.
+   */
+  courtesies?: InstitutionCourtesyService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -89,6 +106,20 @@ function enrollmentEnvelope(error: unknown): { status: number; code: string } | 
   return null
 }
 
+/** O status e o código de cada erro do plano de cortesia (lote 16), ou `null`. */
+function courtesyEnvelope(error: unknown): { status: number; code: string } | null {
+  if (error instanceof CourtesyInvalidError) return { status: 400, code: 'COURTESY_INVALID' }
+  if (error instanceof CourtesyNoSlotError) return { status: 409, code: 'COURTESY_NO_SLOT' }
+  if (error instanceof CourtesyExistsError) return { status: 409, code: 'COURTESY_EXISTS' }
+  if (error instanceof CourtesyUnavailableError)
+    return { status: 409, code: 'COURTESY_UNAVAILABLE' }
+  if (error instanceof CourtesyNotFoundError) return { status: 404, code: 'COURTESY_NOT_FOUND' }
+  if (error instanceof CourtesyTakenError) return { status: 409, code: 'COURTESY_TAKEN' }
+  if (error instanceof CourtesyStateError) return { status: 409, code: 'COURTESY_STATE' }
+  if (error instanceof CourtesyCountBusyError) return { status: 409, code: 'COURTESY_COUNT_BUSY' }
+  return null
+}
+
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
   const app = new Elysia({
@@ -123,6 +154,12 @@ export function createServer(deps: HttpDeps) {
         set.status = enrollmentError.status
         return envelope(enrollmentError.code, (error as Error).message)
       }
+      // Plano de cortesia (lote 16): códigos do contrato lote-16-cortesia.md.
+      const courtesyError = courtesyEnvelope(error)
+      if (courtesyError) {
+        set.status = courtesyError.status
+        return envelope(courtesyError.code, (error as Error).message)
+      }
       if (error instanceof InvalidInstitutionIdError || error instanceof EnrollmentRequestError) {
         set.status = 400
         return envelope('VALIDATION_ERROR', 'Requisição inválida')
@@ -156,7 +193,13 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(invitationRoutes({ people: deps.people, internalToken: deps.internalToken }))
-    .use(enrollmentRoutes({ enrollments: deps.enrollments, internalToken: deps.internalToken }))
+    .use(
+      enrollmentRoutes({
+        enrollments: deps.enrollments,
+        courtesies: deps.courtesies,
+        internalToken: deps.internalToken,
+      }),
+    )
     .get('/healthz', () => ({ status: 'ok' }))
     .get('/readyz', async ({ set }) => {
       try {
@@ -167,6 +210,17 @@ export function createServer(deps: HttpDeps) {
         return { status: 'unavailable' }
       }
     })
+
+  // O Elysia registra as rotas na própria instância (sem trocar o tipo da cadeia acima).
+  if (deps.courtesies) {
+    app.use(
+      courtesyRoutes({
+        courtesies: deps.courtesies,
+        requireAdminEnabled: deps.requireAdminEnabled ?? true,
+        internalToken: deps.internalToken,
+      }),
+    )
+  }
 
   const { metricsToken, countByStatus } = deps
   if (!metricsToken || !countByStatus) return app

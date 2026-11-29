@@ -15,13 +15,20 @@ import {
   familyPlanGroupOf,
   familyTierOrigin,
   familyTierView,
+  INSTITUTION_COURTESY_SOURCE_PATTERN,
+  INSTITUTION_ENTITLEMENT_ORIGINS,
   INSTITUTION_SOURCE_PREFIX,
+  institutionCourtesySourceId,
+  institutionEntitlementOrigin,
   isCodePlanOffer,
   isCodePlanOfferSlug,
   isFamilyPlanProductSku,
   isFamilyTier,
   isFullPlanTier,
+  isInstitutionEntitlementOrigin,
   isInstitutionEntitlementSource,
+  isPaidCodePlanEntitlement,
+  parseInstitutionCourtesySourceId,
   resolveFamilyTier,
 } from '../src/family-tier'
 
@@ -383,5 +390,160 @@ describe('lote 14: o plano da família na inscrição pelo código', () => {
         skus,
       ),
     ).toEqual({ state: 'active', sku: CODE_PLAN_PRODUCT_SKU })
+  })
+})
+
+describe('lote 16: a cortesia da instituição e a família pagante pelo código', () => {
+  const INSTITUTION_ID = '6f1c0f0e-0000-4000-8000-000000000001'
+  const COURTESY_ID = '7a2d1e0f-0000-4000-8000-0000000000c1'
+  const COURTESY_SOURCE = `institution:${INSTITUTION_ID}:cortesia:${COURTESY_ID}:2026-12`
+  const CODE_OFFER = '10000000-0000-4000-8000-000000000002'
+  const skus = new Map<string, string | null>([[CODE_OFFER, CODE_PLAN_PRODUCT_SKU]])
+
+  test('o sourceId da cortesia: ida e volta, 102 caracteres, ids em minúsculas', () => {
+    const sourceId = institutionCourtesySourceId({
+      institutionId: INSTITUTION_ID.toUpperCase(),
+      courtesyId: COURTESY_ID,
+      month: '2026-12',
+    })
+    expect(sourceId).toBe(COURTESY_SOURCE)
+    expect(sourceId.length).toBe(102)
+    expect(sourceId.startsWith(INSTITUTION_SOURCE_PREFIX)).toBe(true)
+    expect(INSTITUTION_COURTESY_SOURCE_PATTERN.test(sourceId)).toBe(true)
+    expect(parseInstitutionCourtesySourceId(sourceId)).toEqual({
+      institutionId: INSTITUTION_ID,
+      courtesyId: COURTESY_ID,
+      month: '2026-12',
+    })
+  })
+
+  test('o sourceId torto não é montado', () => {
+    for (const over of [
+      { institutionId: 'nao-e-uuid' },
+      { courtesyId: `${COURTESY_ID}0` },
+      { month: '2026-13' },
+      { month: '2026-1' },
+      { month: '2026-12-01' },
+    ])
+      expect(() =>
+        institutionCourtesySourceId({
+          institutionId: INSTITUTION_ID,
+          courtesyId: COURTESY_ID,
+          month: '2026-12',
+          ...over,
+        }),
+      ).toThrow(RangeError)
+  })
+
+  test('o parse só reconhece a cortesia', () => {
+    for (const sourceId of [
+      `institution:${INSTITUTION_ID}:vaga`,
+      `institution:${INSTITUTION_ID}:cortesia:${COURTESY_ID}:2026-13`,
+      `institution:${INSTITUTION_ID}:cortesia:${COURTESY_ID}`,
+      `${COURTESY_SOURCE}:extra`,
+      `x${COURTESY_SOURCE}`,
+      'scholarship:r1',
+      '',
+    ])
+      expect(parseInstitutionCourtesySourceId(sourceId)).toBe(null)
+  })
+
+  test('a origem de instituição: cortesia, outra origem institution: ou nenhuma', () => {
+    expect([...INSTITUTION_ENTITLEMENT_ORIGINS]).toEqual(['institution-courtesy', 'institution'])
+    expect(institutionEntitlementOrigin(COURTESY_SOURCE)).toBe('institution-courtesy')
+    // A vaga paga pela escola do lote 29 (`institution:<id>:<perfil>`) e qualquer outra.
+    expect(
+      institutionEntitlementOrigin(
+        `institution:${INSTITUTION_ID}:8b3e2f10-0000-4000-8000-0000000000d1`,
+      ),
+    ).toBe('institution')
+    expect(institutionEntitlementOrigin(`institution:${INSTITUTION_ID}:cortesia:torta`)).toBe(
+      'institution',
+    )
+    for (const sourceId of ['scholarship:r1', 'pagamento-1', 'xinstitution:1', ''])
+      expect(institutionEntitlementOrigin(sourceId)).toBe(null)
+    for (const origin of INSTITUTION_ENTITLEMENT_ORIGINS)
+      expect(isInstitutionEntitlementOrigin(origin)).toBe(true)
+    for (const value of [null, undefined, '', 'gift', 'Institution'])
+      expect(isInstitutionEntitlementOrigin(value)).toBe(false)
+  })
+
+  test('isPaidCodePlanEntitlement: a mensal e os 6 meses contam; cortesia, presente, Comunidade e manual, não', () => {
+    const paid = (over: Partial<Parameters<typeof isPaidCodePlanEntitlement>[0]>) =>
+      isPaidCodePlanEntitlement({
+        sourceKind: 'subscription',
+        sourceId: 'assinatura-1',
+        offerSlug: 'plano-familia-codigo-mensal',
+        ...over,
+      })
+    // A mensal (também cancelada até o fim do mês pago: quem chama filtra a ATIVA).
+    expect(paid({})).toBe(true)
+    // Os 6 meses no Pix, e o slug igual ao SKU.
+    expect(paid({ sourceKind: 'payment', offerSlug: 'plano-familia-codigo-6-meses' })).toBe(true)
+    expect(paid({ sourceKind: 'payment', offerSlug: CODE_PLAN_PRODUCT_SKU })).toBe(true)
+    // A cortesia: manual e com `institution:` (cada uma basta para ficar fora).
+    expect(paid({ sourceKind: 'manual', sourceId: COURTESY_SOURCE })).toBe(false)
+    expect(paid({ sourceKind: 'payment', sourceId: COURTESY_SOURCE })).toBe(false)
+    expect(paid({ sourceId: `institution:${INSTITUTION_ID}:vaga` })).toBe(false)
+    // O presente e o plano liberado à mão pela equipe.
+    expect(paid({ sourceKind: 'manual', sourceId: 'scholarship:r1' })).toBe(false)
+    expect(paid({ sourceKind: 'manual', sourceId: 'admin:liberado' })).toBe(false)
+    // A Comunidade de R$ 97 e o slug que não é do plano (ou não é texto: chega nulo).
+    expect(paid({ offerSlug: 'comunidade-dos-criadores-mensal' })).toBe(false)
+    expect(paid({ offerSlug: 'plano-familia-codigos' })).toBe(false)
+    expect(paid({ offerSlug: '' })).toBe(false)
+    expect(paid({ offerSlug: null })).toBe(false)
+  })
+
+  test('a cortesia fica no degrau instituicao (o prefixo vem antes da oferta)', () => {
+    const courtesyMaster = entitlement({
+      accessType: 'all_kids_courses',
+      sourceId: COURTESY_SOURCE,
+      courseRef: null,
+      productSku: 'todos-os-cursos-kids',
+      offerSlug: 'plano-familia-codigo-mensal',
+    })
+    const courtesyStudio = entitlement({
+      accessType: 'community',
+      sourceId: COURTESY_SOURCE,
+      courseRef: 'estudio-completo',
+      productSku: 'estudio-completo',
+      offerSlug: 'plano-familia-codigo-mensal',
+    })
+    expect(familyTierOrigin(courtesyMaster)).toBe('instituicao')
+    expect(familyTierView([courtesyMaster, courtesyStudio])).toEqual({
+      familyTier: 'instituicao',
+      fullPlan: false,
+    })
+    // Com o plano pago junto, vale o maior; com outra matrícula, tudo como antes.
+    expect(resolveFamilyTier([courtesyMaster, codePlanMaster])).toBe('plano-pelo-codigo')
+    expect(resolveFamilyTier([courtesyMaster, entitlement()])).toBe('completo')
+  })
+
+  test('activeFamilyPlan: a cortesia conta como plano pelo código pela oferta', () => {
+    expect(
+      activeFamilyPlan(
+        [{ offerId: CODE_OFFER, kind: 'manual', origin: 'institution-courtesy' }],
+        skus,
+      ),
+    ).toEqual({ state: 'active', sku: CODE_PLAN_PRODUCT_SKU })
+  })
+
+  test('activeFamilyPlan: a matrícula de instituição sem oferta nunca é a Comunidade manual', () => {
+    for (const origin of INSTITUTION_ENTITLEMENT_ORIGINS)
+      expect(
+        activeFamilyPlan(
+          [{ offerId: null, kind: 'manual', accessType: 'all_kids_courses', origin }],
+          null,
+        ),
+      ).toEqual({ state: 'none' })
+    // Sem origem (o members antigo) ou com outra: a regra do lote 14 continua.
+    for (const origin of [null, undefined, 'outra'])
+      expect(
+        activeFamilyPlan(
+          [{ offerId: null, kind: 'manual', accessType: 'all_kids_courses', origin }],
+          null,
+        ),
+      ).toEqual({ state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU })
   })
 })

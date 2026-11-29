@@ -298,6 +298,28 @@ test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo códig
   }
 })
 
+test('Famílias e Escolas, lote 16: o responsável aceita a cortesia; o espaço da instituição fica fechado', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const aceite = `/institutions/enrollments/${id}/courtesy`
+  expect(kidsMayAccess(parent, aceite, 'POST', 'pai')).toBe(true)
+  expect(kidsMayAccess(student, aceite, 'POST', 'crianca')).toBe(false)
+  // O espaço da instituição (a E6), o bloco da equipe, outro método, caminho torto e a interna dos
+  // pagantes: fechados para os dois.
+  for (const [method, path] of [
+    ['GET', aceite],
+    ['POST', `/institutions/enrollments/${id}/courtesy/x`],
+    ['POST', '/institutions/enrollments/nao-e-uuid/courtesy'],
+    ['GET', `/institutions/space/${id}/courtesy`],
+    ['POST', `/institutions/space/${id}/courtesies`],
+    ['POST', `/institutions/space/${id}/courtesies/${id}/cancel`],
+    ['GET', `/institutions/admin/institutions/${id}/courtesy`],
+    ['POST', '/members/internal/families/code-plan-payers'],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+})
+
 test('Famílias e Escolas, lote 15: as rotas S2S da troca de plano ficam fora do Kids; as leituras do responsável seguem', () => {
   const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
   // As duas rotas novas são HMAC entre serviços: nem o responsável nem a criança alcançam.

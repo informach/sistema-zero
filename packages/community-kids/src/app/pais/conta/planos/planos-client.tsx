@@ -14,11 +14,14 @@ import { cn } from '@/lib/cn'
 import {
   type ChangeWindowTexts,
   CONTA_HREF,
+  COURTESY_PLAN_MESSAGE,
   cancelExtraText,
   changeDone,
   changeWindowTexts,
   codePlanItems,
   communityPlanItems,
+  courtesyEnding,
+  courtesyEndingText,
   day,
   desistText,
   EXTRA_PROFILE_DONE,
@@ -33,6 +36,7 @@ import {
   type PlanChoice,
   planChoices,
   planLabel,
+  planosClock,
   planosFooter,
   priceLine,
   renewingSubscriptionId,
@@ -168,10 +172,15 @@ export function PlanosClient({
   const today = saoPauloToday(now)
   const skuOf = (card: Card) =>
     card === 'code' ? 'plano-familia-codigo' : 'comunidade-dos-criadores'
+  // Lote 16: o `manual` marca o cartão pelo SKU (a cortesia é o plano pelo código; o liberado
+  // pela equipe, o de R$ 97).
   const isCurrent = (card: Card) =>
-    (current.state === 'active' && current.sku === skuOf(card)) ||
-    (current.state === 'manual' && card === 'community')
+    (current.state === 'active' || current.state === 'manual') && current.sku === skuOf(card)
   const quoteOf = (slug: string) => plans.targets.find((item) => item.offerSlug === slug)
+  // Revisão do lote 16: nos dias de fim da cortesia (do último dia do mês liberado até vencer,
+  // no relógio do `checkedAt`) a cotação libera a compra e a tela troca o recado do Atendimento
+  // pelo de assinar.
+  const ending = courtesyEnding(plans)
 
   function openCheckout(
     offer: FamilyPlanOfferSummary,
@@ -222,10 +231,29 @@ export function PlanosClient({
           Cancelar o plano
         </button>
       ) : null
+    const endingNote =
+      ending && mine && current.state === 'manual' && current.courtesy ? (
+        <p className="m-0 text-sm">
+          {courtesyEndingText(current.courtesy.accessUntil, planosClock(plans))}
+        </p>
+      ) : null
+    const withEndingNote = (node: ReactNode) =>
+      endingNote ? (
+        <div className="flex flex-col gap-2">
+          {endingNote}
+          {node}
+        </div>
+      ) : (
+        node
+      )
     // Com um pedido aberto, a faixa no alto é o único caminho (o funil recusaria outro pedido).
     if (openChange) return cancelButton
-    if (current.state === 'manual')
-      return mine ? <p className="m-0 text-sm">{MANUAL_PLAN_MESSAGE}</p> : null
+    if (current.state === 'manual' && !ending)
+      return mine ? (
+        <p className="m-0 text-sm">
+          {current.courtesy ? COURTESY_PLAN_MESSAGE : MANUAL_PLAN_MESSAGE}
+        </p>
+      ) : null
     if (card === 'code' && plans.eligibility.codePlan !== 'yes' && !mine)
       return (
         <div className="flex flex-col gap-2">
@@ -272,7 +300,7 @@ export function PlanosClient({
               {ownQuote?.reason === 'not-eligible'
                 ? CODE_NOT_ELIGIBLE
                 : ownQuote
-                  ? notAllowedMessage(ownQuote, now)
+                  ? notAllowedMessage(ownQuote, now, current)
                   : null}
             </p>
           )
@@ -346,14 +374,14 @@ export function PlanosClient({
       )
     }
     if (cardChoices.length)
-      return (
+      return withEndingNote(
         <button
           type="button"
           className={PRIMARY_ACTION}
           onClick={() => setChoosing({ card, choices: cardChoices })}
         >
-          {current.state === 'none' ? 'Assinar este plano' : 'Passar para este plano'}
-        </button>
+          {current.state === 'none' || ending ? 'Assinar este plano' : 'Passar para este plano'}
+        </button>,
       )
     // Nada a fazer agora: a frase do primeiro motivo que a tela sabe explicar.
     const slugs =
@@ -362,10 +390,10 @@ export function PlanosClient({
         : [offers.communityMonthly?.slug, offers.communityAnnual?.slug]
     for (const slug of slugs) {
       const quote = slug ? quoteOf(slug) : undefined
-      const text = quote ? notAllowedMessage(quote, now) : null
-      if (text) return <p className="m-0 text-sm">{text}</p>
+      const text = quote ? notAllowedMessage(quote, now, current) : null
+      if (text) return withEndingNote(<p className="m-0 text-sm">{text}</p>)
     }
-    return null
+    return endingNote
   }
 
   const codeOffer = offers.codeMonthly ?? offers.codeSixMonths

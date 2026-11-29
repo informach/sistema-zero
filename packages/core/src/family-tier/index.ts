@@ -223,12 +223,21 @@ const KIDS_MASTER_ACCESS_TYPE = 'all_kids_courses'
  *
  * Matrícula SEM oferta (a equipe concedeu à mão, `kind: 'manual'` e `offerId: null`) com a
  * chave-mestra Kids (`accessType: 'all_kids_courses'`) conta como o plano completo, a Comunidade.
- * Sem oferta e com outro acesso (um curso avulso), não é plano. ⚠️ Quando chegarem as vagas pagas
- * pela escola (lote 29: `sourceId` `institution:`, manual e `all_kids_courses`), esta regra precisa
- * excluí-las, e o `/members/commerce/access` terá de expor a origem da matrícula.
+ * Sem oferta e com outro acesso (um curso avulso), não é plano.
+ *
+ * Lote 16: o item traz a `origin` do `/members/commerce/access` (`institutionEntitlementOrigin`).
+ * Matrícula sem oferta vinda de instituição (`origin` `institution`, a vaga paga pela escola do
+ * lote 29, ou `institution-courtesy`) nunca é a Comunidade concedida à mão: não conta como plano.
+ * A cortesia tem a oferta do plano pelo código e segue contando pelo SKU da oferta (regra adotada
+ * 54: com ela, a família "já tem o plano").
  */
 export function activeFamilyPlan(
-  items: readonly { offerId?: string | null; kind: string; accessType?: string | null }[],
+  items: readonly {
+    offerId?: string | null
+    kind: string
+    accessType?: string | null
+    origin?: string | null
+  }[],
   offerSkus: ReadonlyMap<string, string | null> | null,
 ): ActiveFamilyPlan {
   let codePlan = false
@@ -236,7 +245,10 @@ export function activeFamilyPlan(
   for (const item of items) {
     if (item.kind === 'gift') continue
     if (typeof item.offerId !== 'string' || item.offerId === '') {
-      if (item.accessType === KIDS_MASTER_ACCESS_TYPE)
+      if (
+        item.accessType === KIDS_MASTER_ACCESS_TYPE &&
+        !isInstitutionEntitlementOrigin(item.origin)
+      )
         return { state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU }
       continue
     }
@@ -251,4 +263,117 @@ export function activeFamilyPlan(
   }
   if (codePlan) return { state: 'active', sku: CODE_PLAN_PRODUCT_SKU }
   return unknown ? { state: 'unknown' } : { state: 'none' }
+}
+
+// ── A cortesia da instituição e a família pagante pelo código (lote 16) ────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 2.1, 3.6, 3.8 e 12.3).
+
+/**
+ * O `sourceId` de cada mês da cortesia: `institution:<instituição>:cortesia:<cortesia>:<AAAA-MM>`
+ * (regra adotada 48). O mês faz de cada renovação uma concessão nova e idempotente no members, e o
+ * prefixo `institution:` deixa a régua do degrau em `instituicao`. São 102 caracteres (o teto do
+ * `grant-manual` é 120).
+ */
+/**
+ * Os dias de folga da validade de cada mês da cortesia: ela vale até 00:00 de São Paulo do dia 1º
+ * do mês seguinte MAIS estes dias, para a rotina renovar sem corte (regra adotada 47). Nasce aqui
+ * porque o `family-plan` (sem `../institutions`) também lê; o `@sistemazero/core/institutions` a
+ * reexporta, com a régua da validade (`courtesyAccessUntil`).
+ */
+export const COURTESY_GRACE_DAYS = 2
+
+export const INSTITUTION_COURTESY_SOURCE_PATTERN =
+  /^institution:([0-9a-f-]{36}):cortesia:([0-9a-f-]{36}):(\d{4}-(?:0[1-9]|1[0-2]))$/
+
+const COURTESY_SOURCE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+const COURTESY_SOURCE_MONTH = /^\d{4}-(?:0[1-9]|1[0-2])$/
+
+/**
+ * Monta o `sourceId` da cortesia. Os ids vão em minúsculas (como o Postgres devolve). Id que não é
+ * uuid ou mês fora de `AAAA-MM` LANÇA `RangeError`: um `sourceId` torto viraria outra concessão no
+ * members.
+ */
+export function institutionCourtesySourceId(i: {
+  institutionId: string
+  courtesyId: string
+  month: string
+}): string {
+  const institutionId = i.institutionId.toLowerCase()
+  const courtesyId = i.courtesyId.toLowerCase()
+  if (
+    !COURTESY_SOURCE_UUID.test(institutionId) ||
+    !COURTESY_SOURCE_UUID.test(courtesyId) ||
+    !COURTESY_SOURCE_MONTH.test(i.month)
+  )
+    throw new RangeError('Instituição, cortesia ou mês inválido para o sourceId da cortesia.')
+  return `${INSTITUTION_SOURCE_PREFIX}${institutionId}:cortesia:${courtesyId}:${i.month}`
+}
+
+/** Lê o `sourceId` da cortesia; `null` quando não é uma (inclusive outra origem `institution:`). */
+export function parseInstitutionCourtesySourceId(
+  sourceId: string,
+): { institutionId: string; courtesyId: string; month: string } | null {
+  const match = INSTITUTION_COURTESY_SOURCE_PATTERN.exec(sourceId)
+  if (match === null) return null
+  const [, institutionId, courtesyId, month] = match
+  if (institutionId === undefined || courtesyId === undefined || month === undefined) return null
+  return { institutionId, courtesyId, month }
+}
+
+/**
+ * A origem de instituição de uma matrícula, como o `/members/commerce/access` a expõe (`origin`):
+ * - `institution-courtesy`: a cortesia (lote 16);
+ * - `institution`: outra origem `institution:` (as vagas pagas pela escola, lote 29).
+ * Os ids viajam na resposta do members: id nunca muda; valor novo é acréscimo.
+ */
+export const INSTITUTION_ENTITLEMENT_ORIGINS = ['institution-courtesy', 'institution'] as const
+export type InstitutionEntitlementOrigin = (typeof INSTITUTION_ENTITLEMENT_ORIGINS)[number]
+
+/** O valor é uma origem de instituição conhecida? (`null`, ausente e texto estranho: não.) */
+export function isInstitutionEntitlementOrigin(
+  value: unknown,
+): value is InstitutionEntitlementOrigin {
+  return (
+    typeof value === 'string' &&
+    (INSTITUTION_ENTITLEMENT_ORIGINS as readonly string[]).includes(value)
+  )
+}
+
+/** `institution-courtesy` = cortesia (lote 16); `institution` = outra origem `institution:` (as vagas do lote 29). */
+export function institutionEntitlementOrigin(
+  sourceId: string,
+): InstitutionEntitlementOrigin | null {
+  if (INSTITUTION_COURTESY_SOURCE_PATTERN.test(sourceId)) return 'institution-courtesy'
+  if (isInstitutionEntitlementSource(sourceId)) return 'institution'
+  return null
+}
+
+/**
+ * As origens (`sourceKind` do members) que contam como PAGAMENTO: a compra avulsa (os 6 meses no
+ * Pix) e a assinatura (a mensal, inclusive cancelada até o fim do mês pago e em atraso dentro da
+ * carência: quem chama já filtrou a matrícula ATIVA). `manual` fica fora: a cortesia, o presente e
+ * o plano liberado à mão pela equipe.
+ */
+const PAID_CODE_PLAN_SOURCE_KINDS: readonly string[] = ['payment', 'subscription']
+
+/**
+ * A matrícula conta como pagamento do plano pelo código (2.1)? Espelho SQL no members.
+ *
+ * Paga (`sourceKind` `payment` ou `subscription`), do plano pelo código pela OFERTA congelada
+ * (`isCodePlanOfferSlug`, só quando o slug é texto: quem lê o snapshot passa `null` quando o valor
+ * não é texto, a régua do lote 12) e que não vem de instituição (`sourceId` sem `institution:`).
+ * Não contam a Comunidade, a cortesia, o presente (`manual` com `scholarship:`) nem o plano
+ * liberado à mão. Quem chama já filtrou status e validade (a matrícula ATIVA).
+ */
+export function isPaidCodePlanEntitlement(e: {
+  sourceKind: string
+  sourceId: string
+  offerSlug: string | null
+}): boolean {
+  return (
+    PAID_CODE_PLAN_SOURCE_KINDS.includes(e.sourceKind) &&
+    !isInstitutionEntitlementSource(e.sourceId) &&
+    typeof e.offerSlug === 'string' &&
+    isCodePlanOfferSlug(e.offerSlug)
+  )
 }

@@ -5,12 +5,21 @@ import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import {
+  familyCourtesyOffer,
+  InstitutionCourtesyService,
+} from '../../src/application/institution-courtesy.service'
+import {
   childRefForNewChild,
   InstitutionEnrollmentService,
 } from '../../src/application/institution-enrollment.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { EnrollmentConflictError, type PendingEnrollmentPatch } from '../../src/domain/enrollment'
 import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
+import {
+  courtesyTenantFactory,
+  DrizzleCourtesyRepository,
+  DrizzleCourtesyTenantRepository,
+} from '../../src/infrastructure/persistence/drizzle/courtesy.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -28,6 +37,10 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
 import {
+  COURTESY_CYCLE_LOCK_KEY,
+  withSessionAdvisoryLock,
+} from '../../src/infrastructure/persistence/drizzle/session-advisory-lock'
+import {
   InvalidInstitutionIdError,
   STAFF_ROLE,
   TENANT_ROLE,
@@ -40,7 +53,7 @@ import { FakeInstitutionsGateway, silentLogger } from '../fakes/in-memory'
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
  * gravar as linhas da A, tabela por tabela, no papel `institutions_tenant` de verdade.
  *
- * ! No local e no CI o usuário do banco é superusuário, que ignora as políticas. Por isso tudo
+ * ⚠️ No local e no CI o usuário do banco é superusuário, que ignora as políticas. Por isso tudo
  * aqui roda dentro de `withInstitution`/`withStaff` (o `SET LOCAL ROLE`); fora deles o teste não
  * provaria nada.
  *
@@ -61,12 +74,15 @@ const TABLES = [
   'staff_entries',
   'enrollments',
   'enrollment_plans',
+  'courtesy_counts',
+  'courtesies',
+  'courtesy_grants',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê (lote 14): sem permissão, ler dá 42501 também na
  * própria instituição. A política existe por defesa em profundidade.
  */
-const STAFF_ONLY_TABLES: readonly string[] = ['enrollment_plans']
+const STAFF_ONLY_TABLES: readonly string[] = ['enrollment_plans', 'courtesy_grants']
 const TENANT_TABLES = TABLES.filter((t) => !STAFF_ONLY_TABLES.includes(t))
 const ACTOR = { id: '11111111-1111-4111-8111-111111111111', name: 'Equipe' }
 /** As contas das famílias de A e de B (lote 14). */
@@ -95,6 +111,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   /** As inscrições semeadas de A e de B (lote 14). */
   let inscricaoA: string
   let inscricaoB: string
+  /** As cortesias semeadas de A e de B (lote 16). */
+  let cortesiaA: string
+  let cortesiaB: string
 
   beforeAll(async () => {
     const dbName = new URL(url!).pathname.replace(/^\//, '')
@@ -117,7 +136,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
+    await connection.sql`truncate institutions.courtesy_grants, institutions.courtesies, institutions.courtesy_counts, institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
     const a = await staff.createInstitution({
       kind: 'escola',
       name: 'Escola A',
@@ -186,6 +205,25 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         insert into institutions.enrollment_plans (enrollment_id, institution_id, account_id, plan_source, plan_sku)
         values (${inscricaoA}, ${A}, ${FAMILIA_A}, 'plano-existente', 'comunidade-dos-criadores'),
                (${inscricaoB}, ${B}, ${FAMILIA_B}, 'plano-existente', 'comunidade-dos-criadores')`),
+    )
+    // Lote 16: a contagem (de um dia antigo), uma indicação aberta e um mês liberado em cada uma.
+    const seeded = await withStaff(connection.db, async (tx) => {
+      await tx.execute(sql`
+        insert into institutions.courtesy_counts (institution_id, paying_families, counted_on)
+        values (${A}, 0, '2000-01-01'), (${B}, 0, '2000-01-01')`)
+      return tx.execute<{ id: string; institution_id: string }>(sql`
+        insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at)
+        values (${A}, 1, 'semente@a.com', 'Semente A', 'equipe', ${ACTOR.id}, now() + interval '30 days'),
+               (${B}, 1, 'semente@b.com', 'Semente B', 'equipe', ${ACTOR.id}, now() + interval '30 days')
+        returning id, institution_id`)
+    })
+    cortesiaA = seeded.find((r) => r.institution_id === A)?.id ?? ''
+    cortesiaB = seeded.find((r) => r.institution_id === B)?.id ?? ''
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.courtesy_grants (courtesy_id, institution_id, month, source_id, delivery_id, expires_at)
+        values (${cortesiaA}, ${A}, '2026-11', 'semente-a', 'semente-a', now()),
+               (${cortesiaB}, ${B}, '2026-11', 'semente-b', 'semente-b', now())`),
     )
   })
 
@@ -354,6 +392,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         invitations: 0,
         staff_entries: 0,
         enrollments: 0,
+        courtesy_counts: 0,
+        courtesies: 0,
       })
     } finally {
       await single.close()
@@ -1037,5 +1077,502 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect((await service.codePlanEligibility({ accountId: FAMILIA_B })).eligible).toBe(true)
     await staff.updateInstitution(B, { status: 'pausada' })
     expect((await service.codePlanEligibility({ accountId: FAMILIA_B })).eligible).toBe(false)
+  })
+
+  // ── Lote 16: o plano de cortesia ──────────────────────────────────────────────────────────
+
+  test('no papel de B, a cortesia de A não é lida, gravada, cancelada nem parada', async () => {
+    // Inserir com o institution_id de A: a política (WITH CHECK) recusa.
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`
+            insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at)
+            values (${A}, 2, 'intrusa@b.com', 'Intrusa', 'instituicao', ${ACTOR.id}, now() + interval '1 day')`),
+        ),
+      ),
+    ).toBe('42501')
+    // Mudar a de B para A também é recusado; atualizar a de A não alcança nada.
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`update institutions.courtesies set institution_id = ${A}`),
+        ),
+      ),
+    ).toBe('42501')
+    const updated = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`update institutions.courtesies set child_name = 'Invadida' where id = ${cortesiaA} returning id`,
+      ),
+    )
+    expect(updated.length).toBe(0)
+    // O espaço não apaga cortesias e não grava a contagem (só lê).
+    for (const statement of [
+      sql`delete from institutions.courtesies where id = ${cortesiaB}`,
+      sql`update institutions.courtesy_counts set paying_families = 99`,
+      sql`insert into institutions.courtesy_counts (institution_id, paying_families, counted_on) values (${B}, 1, '2026-12-01') on conflict do nothing`,
+    ]) {
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    }
+    // Pelo repositório do espaço de B, nada alcança a cortesia de A.
+    const repoB = new DrizzleCourtesyTenantRepository(connection.db, B)
+    expect(await repoB.find(cortesiaA)).toBeNull()
+    expect(await repoB.cancel(cortesiaA, new Date())).toBeNull()
+    expect(await repoB.stopRenewal(cortesiaA, ACTOR.id, new Date())).toBeNull()
+    const quadroB = await repoB.board()
+    expect(quadroB?.items.map((i) => i.courtesy.id)).toEqual([cortesiaB])
+    expect(quadroB?.count?.institutionId).toBe(B)
+    // Na visão da equipe, a de A continua igual.
+    const [intacta] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ child_name: string; status: string }>(
+        sql`select child_name, status from institutions.courtesies where id = ${cortesiaA}`,
+      ),
+    )
+    expect(intacta).toEqual({ child_name: 'Semente A', status: 'indicada' })
+  })
+
+  test('a FK composta recusa a cortesia de A apontando para a inscrição de B, também na equipe', async () => {
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(
+            sql`update institutions.courtesies set enrollment_id = ${inscricaoB} where id = ${cortesiaA}`,
+          ),
+        ),
+      ),
+    ).toBe('23503')
+    expect(
+      await sqlState(() =>
+        new DrizzleCourtesyRepository(connection.db).bind(cortesiaA, FAMILIA_B, inscricaoB),
+      ),
+    ).toBe('23503')
+    // A inscrição da MESMA instituição passa.
+    const presa = await new DrizzleCourtesyRepository(connection.db).bind(
+      cortesiaA,
+      FAMILIA_A,
+      inscricaoA,
+    )
+    expect(presa).toMatchObject({ accountId: FAMILIA_A, enrollmentId: inscricaoA })
+  })
+
+  test('as regras do banco da cortesia: os únicos parciais, os CHECKs e a PK do mês', async () => {
+    const inserir = (values: ReturnType<typeof sql>) =>
+      sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(sql`
+            insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at, account_id, enrollment_id)
+            values ${values}`),
+        ),
+      )
+    const OUTRA_CONTA = '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0d'
+    // A vaga e o e-mail das abertas.
+    expect(
+      await inserir(
+        sql`(${A}, 1, 'outra@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), null, null)`,
+      ),
+    ).toBe('23505')
+    expect(
+      await inserir(
+        sql`(${A}, 2, 'semente@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), null, null)`,
+      ),
+    ).toBe('23505')
+    // A conta e a inscrição das abertas.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.courtesies set account_id = ${FAMILIA_A}, enrollment_id = ${inscricaoA} where id = ${cortesiaA}`,
+      ),
+    )
+    expect(
+      await inserir(
+        sql`(${A}, 3, 'conta@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${FAMILIA_A}, null)`,
+      ),
+    ).toBe('23505')
+    expect(
+      await inserir(
+        sql`(${A}, 4, 'inscricao@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${OUTRA_CONTA}, ${inscricaoA})`,
+      ),
+    ).toBe('23505')
+    // A mesma conta numa instituição diferente (cada uma gasta a vaga dela) passa.
+    expect(
+      await inserir(
+        sql`(${B}, 2, 'semente@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${FAMILIA_A}, null)`,
+      ),
+    ).toBeNull()
+    // A fechada libera a vaga, o e-mail, a conta e a inscrição.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.courtesies set status = 'cancelada', ended_at = now(), ended_reason = 'cancelada' where id = ${cortesiaA}`,
+      ),
+    )
+    expect(
+      await inserir(
+        sql`(${A}, 1, 'semente@a.com', 'Outra', 'equipe', ${ACTOR.id}, now(), ${FAMILIA_A}, ${inscricaoA})`,
+      ),
+    ).toBeNull()
+    // Os CHECKs de regra e de vocabulário.
+    const checks = [
+      sql`update institutions.courtesies set status = 'ativa' where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set ended_at = now() where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set ended_reason = 'prazo' where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set status = 'cancelada', ended_at = now() where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set granted_month = '2026-13', access_until = now() where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set granted_month = '2026-12' where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set slot = 0 where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set slot = 51 where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set email = 'Maiuscula@b.com' where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set status = 'sumida' where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set indicated_via = 'outro' where id = ${cortesiaB}`,
+      sql`update institutions.courtesies set child_name = '  a ' where id = ${cortesiaB}`,
+      sql`update institutions.courtesy_counts set paying_families = -1 where institution_id = ${B}`,
+      sql`update institutions.courtesy_grants set status = 'liberada' where courtesy_id = ${cortesiaB}`,
+      sql`update institutions.courtesy_grants set month = '2026-1' where courtesy_id = ${cortesiaB}`,
+      sql`update institutions.courtesy_grants set status = 'sumida' where courtesy_id = ${cortesiaB}`,
+      sql`update institutions.enrollment_plans set plan_source = 'outra' where enrollment_id = ${inscricaoA}`,
+    ]
+    const estados: (string | null)[] = []
+    for (const statement of checks) {
+      estados.push(await sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement))))
+    }
+    expect(estados).toEqual(checks.map(() => '23514'))
+    // O CHECK novo da linha do plano aceita a cortesia (e as linhas de antes continuam valendo).
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(
+            sql`update institutions.enrollment_plans set plan_source = 'cortesia' where enrollment_id = ${inscricaoA}`,
+          ),
+        ),
+      ),
+    ).toBeNull()
+    // Um mês é liberado uma vez só (a PK).
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(sql`
+            insert into institutions.courtesy_grants (courtesy_id, institution_id, month, source_id, delivery_id, expires_at)
+            values (${cortesiaB}, ${B}, '2026-11', 'de-novo', 'de-novo', now())`),
+        ),
+      ),
+    ).toBe('23505')
+    // O repositório: a linha existente volta igual (on conflict do nothing).
+    const repo = new DrizzleCourtesyRepository(connection.db)
+    const linha = await repo.ensureGrantRow({
+      courtesyId: cortesiaB,
+      institutionId: B,
+      month: '2026-11',
+      sourceId: 'outro',
+      deliveryId: 'outro',
+      expiresAt: new Date(),
+    })
+    expect(linha).toMatchObject({ sourceId: 'semente-b', status: 'pendente', attempts: 0 })
+  })
+
+  test('o fluxo inteiro no banco: contar, indicar no espaço de A, aceitar, renovar e encerrar', async () => {
+    await staff.updateInstitution(A, { status: 'em_uso' })
+    const gateway = new FakeInstitutionsGateway()
+    const now = { value: new Date('2026-12-10T15:00:00Z') }
+    const clock = () => now.value
+    const courtesyRepo = new DrizzleCourtesyRepository(connection.db)
+    const enrollmentRepo = new DrizzleEnrollmentRepository(connection.db)
+    const enrollments = new InstitutionEnrollmentService({
+      repo: enrollmentRepo,
+      tenant: enrollmentTenantFactory(connection.db),
+      gateway,
+      logger: silentLogger,
+      clock,
+      courtesyOffer: (institutionId, account) =>
+        familyCourtesyOffer(courtesyRepo, institutionId, account),
+    })
+    const service = new InstitutionCourtesyService({
+      repo: courtesyRepo,
+      tenant: courtesyTenantFactory(connection.db),
+      staff,
+      enrollmentRepo,
+      enrollments,
+      gateway,
+      kidsCommunityUrl: 'https://kids.exemplo.com.br',
+      lock: (work) => withSessionAdvisoryLock(connection.sql, COURTESY_CYCLE_LOCK_KEY, work),
+      logger: silentLogger,
+      clock,
+    })
+    // 20 famílias pagantes pelo código em A (cada uma pagou numa inscrição confirmada de lá).
+    const [codigoA] = await new DrizzleTenantInstitutionRepository(connection.db, A).codes()
+    const pagantes = await withStaff(connection.db, async (tx) => {
+      const rows = await tx.execute<{ id: string; account_id: string }>(sql`
+        with s as (
+          select g, gen_random_uuid() as account, gen_random_uuid() as profile, gen_random_uuid() as link
+          from generate_series(1, 20) g
+        )
+        insert into institutions.enrollments (institution_id, code_id, account_id, profile_id, child_name, child_ref, grade, status, authorization_version, authorization_text, authorized_at, auth_link_id, confirmed_at)
+        select ${A}, ${codigoA?.id ?? ''}, account, profile, 'Pagante', 'profile:' || profile, 'ef4', 'confirmada', 'v', 't', now(), link, now() - (g || ' minutes')::interval
+        from s
+        returning id, account_id`)
+      await tx.execute(sql`
+        insert into institutions.enrollment_plans (enrollment_id, institution_id, account_id, plan_source, plan_sku, lead_id)
+        select id, institution_id, account_id, 'pagamento', 'plano-familia-codigo', gen_random_uuid()
+        from institutions.enrollments where child_name = 'Pagante'`)
+      return rows
+    })
+    for (const row of pagantes) gateway.payingAccounts.add(row.account_id)
+    // A semente de A sai do caminho (cancelada pelo espaço de A).
+    expect(
+      (await courtesyTenantFactory(connection.db)(A).cancel(cortesiaA, now.value))?.status,
+    ).toBe('cancelada')
+    // A contagem do dia: a equipe grava; o espaço de A lê só o número; B fica com zero.
+    expect(await service.runCycle()).toBe('ran')
+    expect(gateway.payerQueries.flat().sort()).toEqual(pagantes.map((p) => p.account_id).sort())
+    const vistaA = await service.spaceView(A)
+    expect(vistaA).toMatchObject({
+      payingFamilies: 20,
+      countedOn: '2026-12-10',
+      slots: 1,
+      open: 0,
+      canIndicate: true,
+    })
+    expect((await service.spaceView(B)).payingFamilies).toBe(0)
+    expect(await courtesyRepo.latestCountedOn()).toBe('2026-12-10')
+    // Indicar no espaço de A (a gestão da escola).
+    const gestora = {
+      userId: '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e',
+      name: 'Gestora',
+      role: 'gestao' as const,
+    }
+    const { courtesy, emailSent } = await service.indicate(
+      A,
+      { email: 'mae@escola-a.com', childName: 'Theo Lima' },
+      gestora,
+    )
+    expect(emailSent).toBe(true)
+    expect(gateway.emails.at(-1)?.input.variables.link).toBe(
+      'https://kids.exemplo.com.br/codigo/ESCOLA-AAAA',
+    )
+    // A família vê a indicação nas opções, se inscreve e aceita.
+    const familia = { userId: '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f', email: 'mae@escola-a.com' }
+    expect((await enrollments.options('ESCOLA-AAAA', familia)).courtesy).toEqual({
+      id: courtesy.id,
+      childName: 'Theo Lima',
+    })
+    const { enrollment } = await enrollments.create(
+      {
+        code: 'ESCOLA-AAAA',
+        child: { name: 'Theo Lima', birthDate: '2017-04-10' },
+        grade: 'ef4',
+        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
+        responsible: true,
+      },
+      familia,
+    )
+    const aceito = await service.accept(enrollment.id, familia)
+    expect(aceito.enrollment.status).toBe('confirmada')
+    expect(gateway.calls).toEqual(['grant', 'profile', 'studentLink'])
+    const [linhaDoPlano] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ plan_source: string; offer_slug: string }>(
+        sql`select plan_source, offer_slug from institutions.enrollment_plans where enrollment_id = ${enrollment.id}`,
+      ),
+    )
+    expect(linhaDoPlano).toEqual({
+      plan_source: 'cortesia',
+      offer_slug: 'plano-familia-codigo-mensal',
+    })
+    // O espaço de A vê a ativa (sem conta nem plano); o de B não vê nada dela.
+    const ativaA = (await service.spaceView(A)).courtesies.find((c) => c.id === courtesy.id)
+    expect(ativaA).toMatchObject({
+      status: 'ativa',
+      childName: 'Theo L.',
+      rank: 1,
+      renews: true,
+      lastDay: '2026-12-31',
+    })
+    expect((await service.spaceView(B)).courtesies.some((c) => c.id === courtesy.id)).toBe(false)
+    const admin = await service.adminView(A)
+    expect(admin.courtesies.find((c) => c.id === courtesy.id)?.grants).toEqual([
+      { month: '2026-12', status: 'liberada', grantedAt: expect.any(String), attempts: 1 },
+    ])
+    // A renovação nos últimos 5 dias: o mês seguinte, uma vez só.
+    now.value = new Date('2026-12-28T15:00:00Z')
+    await service.runCycle()
+    await service.runCycle()
+    expect(gateway.grants.map((g) => g.sourceId.slice(-7))).toEqual(['2026-12', '2027-01'])
+    const [renovada] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ granted_month: string; access_until: Date | string }>(
+        sql`select granted_month, access_until from institutions.courtesies where id = ${courtesy.id}`,
+      ),
+    )
+    expect(renovada?.granted_month).toBe('2027-01')
+    // A contagem cai abaixo de 20: o aviso sai no último dia, uma vez; depois da validade, encerra.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.courtesy_counts set paying_families = 19, counted_on = '2099-12-31' where institution_id = ${A}`,
+      ),
+    )
+    now.value = new Date('2027-01-31T15:00:00Z')
+    await service.runCycle()
+    await service.runCycle()
+    const avisos = gateway.emails.filter(
+      (e) => e.input.templateKey === 'institutions-courtesy-ending',
+    )
+    expect(avisos.map((a) => a.idempotencyKey)).toEqual([
+      `institutions-courtesy-ending:${courtesy.id}:2027-01`,
+    ])
+    now.value = new Date('2027-02-03T03:00:01Z')
+    await service.runCycle()
+    const encerrada = (await service.spaceView(A)).courtesies.find((c) => c.id === courtesy.id)
+    expect(encerrada).toMatchObject({ status: 'encerrada', endedReason: 'contagem', rank: null })
+    expect(gateway.grants).toHaveLength(2)
+  })
+
+  test('no banco: a indicação vencida vira cancelada, e a contagem só olha as elegíveis', async () => {
+    const repo = new DrizzleCourtesyRepository(connection.db)
+    // As sementes ainda não venceram.
+    expect(await repo.expireInvites(new Date())).toBe(0)
+    // A de B fica presa a uma conta COM um mês liberado: não vence pelo prazo (o ciclo termina o
+    // aceite). A presa sem nenhum mês vence (o caso dos consertos da revisão, mais abaixo).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.courtesies set account_id = ${FAMILIA_B}, granted_month = '2026-11', access_until = now() + interval '3 days' where id = ${cortesiaB}`,
+      ),
+    )
+    expect(await repo.expireInvites(new Date(Date.now() + 31 * 86_400_000))).toBe(1)
+    const [vencida] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ status: string; ended_reason: string }>(
+        sql`select status, ended_reason from institutions.courtesies where id = ${cortesiaA}`,
+      ),
+    )
+    expect(vencida).toEqual({ status: 'cancelada', ended_reason: 'prazo' })
+    // As inscrições semeadas esperam o pagamento: nenhuma é candidata à contagem.
+    expect(await repo.listPayerCandidates(null, 500)).toEqual([])
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments
+        set status = 'aguardando_crianca', child_birth_date = null, confirmed_at = now()
+        where id = ${inscricaoA}`),
+    )
+    expect(await repo.listPayerCandidates(null, 500)).toEqual([
+      {
+        accountId: FAMILIA_A,
+        institutionId: A,
+        enrollmentId: inscricaoA,
+        confirmedAt: expect.any(String),
+        paidHere: false,
+      },
+    ])
+    // O cursor por conta passa da última.
+    expect(await repo.listPayerCandidates(FAMILIA_A, 500)).toEqual([])
+  })
+
+  test('consertos da revisão no banco: o prazo da presa, a contagem de todas, descartar, parar e o 429', async () => {
+    const repo = new DrizzleCourtesyRepository(connection.db)
+    // A presa a uma conta sem nenhum mês liberado vence pelo prazo; a com um mês liberado, não.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.courtesies
+        set account_id = ${FAMILIA_A}, enrollment_id = ${inscricaoA}, invite_expires_at = now() - interval '1 day'
+        where id = ${cortesiaA}`),
+    )
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.courtesies
+        set account_id = ${FAMILIA_B}, invite_expires_at = now() - interval '1 day',
+            granted_month = '2026-11', access_until = now() + interval '3 days'
+        where id = ${cortesiaB}`),
+    )
+    expect(await repo.expireInvites(new Date())).toBe(1)
+    expect((await repo.findById(cortesiaA))?.endedReason).toBe('prazo')
+    expect((await repo.findById(cortesiaB))?.status).toBe('indicada')
+    // Uma linha `liberada` também segura (o mês saiu e a cortesia ainda não gravou o mês).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.courtesies set granted_month = null, access_until = null where id = ${cortesiaB}`),
+    )
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.courtesy_grants set status = 'liberada', granted_at = now() where courtesy_id = ${cortesiaB}`),
+    )
+    expect(await repo.expireInvites(new Date())).toBe(0)
+
+    // A contagem grava todas as instituições: sem o modo codigo, zero.
+    await staff.updateInstitution(B, { contractModes: ['vagas'] })
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.courtesy_counts set paying_families = 25 where institution_id = ${B}`,
+      ),
+    )
+    expect(
+      await repo.writeCounts(
+        new Map([
+          [A, 3],
+          [B, 9],
+        ]),
+        '2026-12-10',
+      ),
+    ).toBe(2)
+    const contagens = await withStaff(connection.db, (tx) =>
+      tx.execute<{ institution_id: string; paying_families: number; counted_on: string }>(
+        sql`select institution_id, paying_families, counted_on::text as counted_on from institutions.courtesy_counts order by paying_families desc`,
+      ),
+    )
+    expect(contagens.map((c) => [c.institution_id, c.paying_families, c.counted_on])).toEqual([
+      [A, 3, '2026-12-10'],
+      [B, 0, '2026-12-10'],
+    ])
+    // Sem nenhuma instituição com codigo, o dia avança do mesmo jeito.
+    await staff.updateInstitution(A, { contractModes: ['grade'] })
+    await repo.writeCounts(new Map(), '2026-12-11')
+    expect(await repo.latestCountedOn()).toBe('2026-12-11')
+
+    // O 429 não conta tentativa; a falha comum conta.
+    const semente = await withStaff(connection.db, async (tx) => {
+      const [row] = await tx.execute<{ courtesy_id: string }>(
+        sql`insert into institutions.courtesies (institution_id, slot, email, child_name, indicated_via, indicated_by, invite_expires_at)
+            values (${A}, 2, 'nova@a.com', 'Nova Criança', 'equipe', ${ACTOR.id}, now() + interval '30 days')
+            returning id as courtesy_id`,
+      )
+      return row?.courtesy_id ?? ''
+    })
+    await repo.ensureGrantRow({
+      courtesyId: semente,
+      institutionId: A,
+      month: '2027-01',
+      sourceId: 'x',
+      deliveryId: 'x',
+      expiresAt: new Date(),
+    })
+    expect(
+      await repo.markGrant(semente, '2027-01', {
+        outcome: 'pendente',
+        httpStatus: 429,
+        countAttempt: false,
+      }),
+    ).toMatchObject({ attempts: 0, lastStatus: 429 })
+    expect(
+      await repo.markGrant(semente, '2027-01', { outcome: 'pendente', httpStatus: 502 }),
+    ).toMatchObject({ attempts: 1, lastStatus: 502 })
+    // Descartar a pendente apaga a linha (uma vez).
+    expect(await repo.discardPendingGrant(semente, '2027-01')).toBe(true)
+    expect(await repo.discardPendingGrant(semente, '2027-01')).toBe(false)
+    // A liberada não é descartada.
+    expect(await repo.discardPendingGrant(cortesiaB, '2026-11')).toBe(false)
+
+    // A renovação parada pelo sistema (a recusa do members): só na ativa, sem quem parou.
+    expect(await repo.stopRenewalBySystem(semente, new Date())).toBeNull()
+    const [inscricaoNova] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        update institutions.enrollments
+        set status = 'aguardando_crianca', child_birth_date = null, confirmed_at = now()
+        where id = ${inscricaoA} returning id`),
+    )
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.courtesies
+        set status = 'ativa', account_id = ${FAMILIA_A}, enrollment_id = ${inscricaoNova?.id ?? ''},
+            accepted_at = now(), granted_month = '2026-12', access_until = now() + interval '20 days'
+        where id = ${semente}`),
+    )
+    const parada = await repo.stopRenewalBySystem(semente, new Date())
+    expect(parada?.renewalStoppedAt).not.toBeNull()
+    expect(parada?.renewalStoppedBy).toBeNull()
+    expect(await repo.stopRenewalBySystem(semente, new Date())).toBeNull()
   })
 })

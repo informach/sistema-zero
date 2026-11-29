@@ -440,6 +440,20 @@ describe.skipIf(!url)('fim do acesso: consultas no Postgres real', () => {
     // Revogada (estorno) e a Comunidade vencida não são plano pelo código que terminou.
     await sixMonths(u(37), 'pix-37', { status: 'revoked' })
     await monthly(u(38), 'sub-38', { offerSlug: 'comunidade-dos-criadores-mensal' })
+    // Lote 16: a cortesia (manual, `institution:`, a oferta mensal do plano pelo código) que
+    // venceu ou não renovou não manda o `code-plan-ended` (não é assinatura nem os 6 meses).
+    for (const status of ['expired', 'active']) {
+      await insert({
+        userId: u(39),
+        accessType: 'all_kids_courses',
+        sourceKind: 'manual',
+        sourceId: `institution:${randomUUID()}:cortesia:${randomUUID()}:2031-03`,
+        offerSlug: 'plano-familia-codigo-mensal',
+        status,
+        expiresAt: new Date(NOW.getTime() - 5 * HOUR),
+        updatedAt: recent,
+      })
+    }
 
     const listed = (await repo.listEndedCodePlans(NOW, WINDOW, 50)).filter((row) =>
       mine.has(row.userId),

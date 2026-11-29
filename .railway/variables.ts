@@ -509,6 +509,10 @@ const common: Record<string, string[]> = {
     'GATEWAY_URL',
     'INSTITUTIONS_HMAC_SECRET',
     'INTERNAL_API_TOKEN',
+    // Lote 16 (29/11/2026): a base do app Kids nos links dos e-mails do plano de cortesia (a
+    // indicação e o aviso de fim); o boot de produção e da staging a exige. Criada no painel do
+    // staging antes do push. O COURTESY_CYCLE_INTERVAL_MS tem padrão no código e não vai ao painel.
+    'KIDS_COMMUNITY_URL',
     'METRICS_TOKEN',
     'NODE_ENV',
     'PORT',

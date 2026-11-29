@@ -17,6 +17,7 @@ import { SetAvatarPhotoService } from '../src/application/avatar/set-avatar-phot
 import { CenariosService } from '../src/application/cenarios/cenarios.service'
 import { PublicacoesDeCenariosService } from '../src/application/cenarios/publicacoes.service'
 import { GetChildrenStatsService } from '../src/application/children-stats/get-children-stats.service'
+import { CodePlanPayersService } from '../src/application/code-plan-payers/code-plan-payers.service'
 import {
   CourseAdminService,
   LessonAdminService,
@@ -590,6 +591,7 @@ export function buildApp(
         adultJourney,
       ),
       accessCheck: new AccessCheckService(entitlements, clock),
+      codePlanPayers: new CodePlanPayersService(entitlements, clock),
       getMyCourse: new GetMyCourseService(
         checkAccess,
         courses,

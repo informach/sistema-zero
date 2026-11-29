@@ -90,6 +90,8 @@ describe('lote 14: a inscrição pelo código na área dos pais', () => {
     '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/crianca',
     '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/encerrar',
     '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/plano-existente',
+    // Lote 16: o aceite do plano de cortesia.
+    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/cortesia',
   ])('%s: o responsável alcança, a criança não', (path) => {
     for (const method of ['GET', 'POST']) {
       expect(kidsMayUseBff(parent, path, method, 'parent')).toBe(true)

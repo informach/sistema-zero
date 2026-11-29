@@ -320,6 +320,8 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
 type SaveLinkInput = Parameters<InstitutionsGateway['saveStaffLink']>[0]
 type StudentLinkInput = Parameters<InstitutionsGateway['saveStudentLink']>[0]
 type CreateProfileInput = Parameters<InstitutionsGateway['createChildProfile']>[0]
+type GrantCourtesyInput = Parameters<InstitutionsGateway['grantCourtesy']>[0]
+type CheckLinkInput = Parameters<InstitutionsGateway['checkStaffLink']>[0]
 
 /** Um perfil de criança no auth de mentira. */
 export interface FakeProfile {
@@ -335,7 +337,10 @@ export interface FakeProfile {
  * o auth, `emailDown` derruba o e-mail, `beforeSave` e `beforeStudentSave` seguram a gravação do
  * vínculo (para montar corridas), e `createProfileStatus`/`studentLinkStatus` forçam uma resposta
  * (com o código do erro em `createProfileCode`/`studentLinkCode`; sem ele, o corpo vem vazio, como
- * o de uma rota que a borda não conhece).
+ * o de uma rota que a borda não conhece). Lote 16: o `grant-manual` do members (idempotente pelo
+ * `x-delivery-id`; `membersDown` e `grantStatus` forçam a falha), a rota dos pagantes (as contas
+ * de `payingAccounts`; `payersStatus` força a resposta) e a checagem do vínculo no auth
+ * (`linkActive`, `down`). `calls` guarda a ordem das chamadas (concessão, perfil, vínculo).
  */
 export class FakeInstitutionsGateway implements InstitutionsGateway {
   readonly saves: SaveLinkInput[] = []
@@ -357,6 +362,19 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   emailDown = false
   beforeSave: (() => Promise<void>) | null = null
   beforeStudentSave: (() => Promise<void>) | null = null
+  /** Lote 16: as liberações pedidas ao members, as perguntas dos pagantes e as checagens. */
+  readonly grants: GrantCourtesyInput[] = []
+  readonly payerQueries: string[][] = []
+  readonly linkChecks: CheckLinkInput[] = []
+  /** As contas que pagam o plano pelo código (o que o members responderia). */
+  readonly payingAccounts = new Set<string>()
+  /** A ordem das chamadas que mudam algo: `grant`, `profile`, `studentLink`. */
+  readonly calls: string[] = []
+  membersDown = false
+  grantStatus: number | null = null
+  payersStatus: number | null = null
+  linkActive = true
+  private readonly deliveries = new Set<string>()
   private readonly byRequest = new Map<string, string>()
   private seq = 0
   private profileSeq = 0
@@ -387,6 +405,7 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
 
   async saveStudentLink(input: StudentLinkInput): Promise<GatewayResult> {
     this.studentSaves.push(input)
+    this.calls.push('studentLink')
     if (this.beforeStudentSave) await this.beforeStudentSave()
     if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
     if (this.studentLinkStatus !== null) {
@@ -412,6 +431,7 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
 
   async createChildProfile(input: CreateProfileInput): Promise<GatewayResult> {
     this.profileRequests.push(input)
+    this.calls.push('profile')
     if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
     if (this.createProfileStatus !== null) {
       const code = this.createProfileCode
@@ -444,6 +464,32 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
     this.emails.push({ input, idempotencyKey })
     if (this.emailDown) return { status: 503, body: null }
     return { status: 202, body: { id: 'mensagem' } }
+  }
+
+  async grantCourtesy(input: GrantCourtesyInput): Promise<GatewayResult> {
+    this.grants.push(input)
+    this.calls.push('grant')
+    if (this.membersDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
+    if (this.grantStatus !== null) {
+      return { status: this.grantStatus, body: { ok: false, error: 'FORCADO' } }
+    }
+    if (this.deliveries.has(input.deliveryId))
+      return { status: 200, body: { ok: true, deduped: true } }
+    this.deliveries.add(input.deliveryId)
+    return { status: 200, body: { ok: true, granted: 9 } }
+  }
+
+  async codePlanPayers(accountIds: readonly string[]): Promise<GatewayResult> {
+    this.payerQueries.push([...accountIds])
+    if (this.membersDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
+    if (this.payersStatus !== null) return { status: this.payersStatus, body: null }
+    return { status: 200, body: { payers: accountIds.filter((id) => this.payingAccounts.has(id)) } }
+  }
+
+  async checkStaffLink(input: CheckLinkInput): Promise<GatewayResult> {
+    this.linkChecks.push(input)
+    if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
+    return { status: 200, body: { active: this.linkActive, links: [] } }
   }
 }
 
@@ -584,6 +630,7 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
     return { ...row }
   }
 
+  /** A régua do `writePlan` do banco (lote 16: a `cortesia` como o `plano-existente`). */
   writePlan(row: EnrollmentRecord, plan: EnrollmentPlanInput): void {
     const own = this.plans.find((p) => p.enrollmentId === row.id)
     const leadTaken =
@@ -601,7 +648,11 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
       })
       return
     }
-    if (own.source === 'plano-existente' && plan.source === 'pagamento' && !leadTaken) {
+    if (
+      (own.source === 'plano-existente' || own.source === 'cortesia') &&
+      plan.source === 'pagamento' &&
+      !leadTaken
+    ) {
       Object.assign(own, {
         source: 'pagamento',
         sku: plan.sku,

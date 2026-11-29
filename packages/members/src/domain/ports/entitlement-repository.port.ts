@@ -85,6 +85,15 @@ export interface EntitlementRepository {
     now: Date,
     excludeSourceId?: string,
   ): Promise<Date | null>
+  /**
+   * Lote 16 (a contagem das famílias pagantes pelo código, rota interna do `institutions`): o
+   * subconjunto de `accountIds` com uma matrícula ATIVA (status e validade em `now`) PAGA
+   * (`sourceKind` `payment` ou `subscription`) do plano pelo código (`snapshot.offerSlug` em
+   * TEXTO, `plano-familia-codigo` ou com o prefixo `plano-familia-codigo-`) e que não vem de
+   * instituição (`sourceId` sem `institution:`). Contas distintas. ⚠️ Espelho SQL do
+   * `isPaidCodePlanEntitlement` do core: mudou lá, mude aqui (e no falso em memória).
+   */
+  listCodePlanPayerAccounts(accountIds: readonly string[], now: Date): Promise<string[]>
   /** TODAS as matrículas do aluno (qualquer status), mais recentes primeiro (admin). */
   listByUserId(userId: string): Promise<EntitlementAggregate[]>
   /**
