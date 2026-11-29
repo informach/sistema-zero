@@ -20,7 +20,7 @@ const base: SessionUser = {
 const child: SessionUser = { ...base, activeProfile: { accountId: 'parent', name: 'Fada Azul' } }
 const parent: SessionUser = { ...base, id: 'parent' }
 
-function setup(user: SessionUser, upstreamStatus = 200) {
+function setup(user: SessionUser, upstreamStatus = 200, renewal: 'renewed' | 'unavailable' = 'renewed') {
   let refreshes = 0
   const profiles = createProfilesClient({
     gatewayFetch: async () => ({ status: upstreamStatus, body: { profile: { id: CHILD } } }),
@@ -30,7 +30,9 @@ function setup(user: SessionUser, upstreamStatus = 200) {
     gateway: {
       refreshSession: async () => {
         refreshes++
-        return { state: 'renewed', accessToken: 'novo' }
+        return renewal === 'renewed'
+          ? { state: 'renewed', accessToken: 'novo' }
+          : { state: 'unavailable' }
       },
     },
     profiles,
@@ -50,6 +52,11 @@ function setup(user: SessionUser, upstreamStatus = 200) {
 describe('troca do apelido renova a sessão de perfil', () => {
   test('a criança muda o próprio apelido → renova uma vez', async () => {
     const { patch, refreshes } = setup(child)
+    expect((await patch(CHILD, { publicNickname: 'Raio Verde' })).status).toBe(200)
+    expect(refreshes()).toBe(1)
+  })
+  test('renovação indisponível preserva a resposta do apelido já gravado', async () => {
+    const { patch, refreshes } = setup(child, 200, 'unavailable')
     expect((await patch(CHILD, { publicNickname: 'Raio Verde' })).status).toBe(200)
     expect(refreshes()).toBe(1)
   })
