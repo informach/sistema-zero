@@ -1,5 +1,5 @@
 {
-  "mode": "apply",
+  "mode": "verify",
   "qualifiedSource": "6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2",
   "canonicalRun": 46284221561,
   "canonicalValidationAttempt": 1,
@@ -8,5 +8,6 @@
   "target": "staging",
   "skipDeploys": true,
   "approvedVerificationRun": 46294006996,
-  "approvedVerificationSource": "ba89f8271e99801ec487b84fb99eadf7e332ea97"
+  "approvedVerificationSource": "ba89f8271e99801ec487b84fb99eadf7e332ea97",
+  "lastConfirmedReconciliationRun": 46294244821
 }

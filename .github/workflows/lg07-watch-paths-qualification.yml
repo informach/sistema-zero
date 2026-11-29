@@ -46,7 +46,7 @@ jobs:
         run: |-
           mkdir -p .cache/lg07/watch-paths-recovery
           cp operator/scripts/ci/staging-watch-paths.test.ts scripts/ci/staging-watch-paths.test.ts
-          if bun test scripts/ci/staging-watch-paths.test.ts --test-name-pattern 'Members inclui Molda' > .cache/lg07/watch-paths-recovery/red.log 2>&1; then
+          if bun test ./scripts/ci/staging-watch-paths.test.ts --test-name-pattern 'Members inclui Molda' > .cache/lg07/watch-paths-recovery/red.log 2>&1; then
             echo 'A fonte anterior deveria recusar o Members' >&2
             exit 1
           fi
@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |-
           cp operator/scripts/ci/staging-watch-paths.mjs scripts/ci/staging-watch-paths.mjs
-          bun test scripts/ci/staging-watch-paths.test.ts
+          bun test ./scripts/ci/staging-watch-paths.test.ts
           node --check scripts/ci/staging-watch-paths.mjs
       - uses: ./.github/actions/setup-railway
       - name: Revisar plano real e reconciliar apenas se o modo aprovado autorizar
