@@ -1,6 +1,8 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-Estado em 2026-11-29T14:14:43.055Z: **Integração funcional 352ce6226 com seletor composto e ordem de alternativas corrigidos, preservando também 65ff0fe82 (chaves legadas de Meu Jeito). Vagas de arte Pinta/Molda aprovadas 3/3 em 46270468331; gerados exatos e 11+18 contratos de conteúdo em 46270940283. A suíte original aprovou Kids 1901 e Core 3961, incluindo o wrapper em 676 ms; a prova dirigida parou depois por falta de Chromium no ambiente preparado por esta sessão. Operador corrigido espelha Node/mídia do CI canônico e executa a suíte em 46271617889. Nova rodada canônica integral será vinculada à integração completa; publicações e aceites seguem pendentes. Candidata de produção 4ee6245d5 aprovada 13/13, LG07 desligada e campanhas/Python preservados.**
+**Estado atualizado — 2026-11-29T15:18:11.914Z**
+
+O CI 46271756573 de c3af84825 encerrou com 12 grupos aprovados e uma falha no job geral: a expectativa antiga de restauração citava Studio/Pinta, enquanto a implementação passou a admitir Molda. A própria sessão responsável corrigiu essa expectativa em 52d101474. A fonte integrada 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62 preserva LG07 e as entregas concorrentes; seu CI canônico 46276043006 está em andamento. Preflight independente 0ce2c195b antecipa os mesmos passos de banco real do CI e os tipos de todos os pacotes em quatro grupos no GitHub, sem dispensar o CI canônico. Provas dirigidas anteriores continuam históricas: 45+3 pacotes, gerados exatos e vagas de arte 3/3. Candidata de produção 4ee6245d5 segue aprovada 13/13. A LG07 ainda não foi ativada em produção; publicação de staging, endpoint real, aceites conectados e promoção continuam pendentes. Nenhum processo pesado local.
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -18,7 +20,7 @@ Estado em 2026-11-29T14:14:43.055Z: **Integração funcional 352ce6226 com selet
 
 **Foco WebKit.** Na entrega entre origens diferentes, o listener canônico de foco e seu timer executavam, mas a engine recusava focar o jogo sem interação anterior. Timers, captura, callbacks síncronos e delegação antecipada não resolveram. A comparação real HTTPS comprovou que os mesmos bytes na origem do host recebem foco automaticamente e ArrowUp nativa/trusted. A solução escolhe a origem de entrega automaticamente, mantendo o executor, sandbox e protocolo existentes; não exige clique adicional do aluno.
 
-**Fronteira imutável.** Seleção por user-agent, headers e resposta pública fixa pertencem ao member-shell. Core src/studio e studio-runtime foram restaurados aos bytes exatos da main LG06. A checagem de perfil imutável passou sem regeneração, exclusão de arquivos da assinatura ou troca da imagem Python. A rota só serve a página pública fixa; fora de /api, não provoca rotação de sessão ou gates de mutação estudantil. Políticas das APIs permanecem intactas.
+**Fronteira imutável.** Seleção por user-agent, headers e resposta pública fixa pertencem ao member-shell. Na candidata de produção, Core src/studio e todo studio-runtime têm os bytes exatos da main LG06. Na staging, os bytes do engine (runtime/, src/, Dockerfile e Core src/studio) também estão preservados; duas diferenças anteriores ficam somente no script de qualificação Python e em seu teste. A checagem de perfil imutável passou sem regeneração, exclusão de arquivos da assinatura ou troca da imagem Python. A rota só serve a página pública fixa; fora de /api, não provoca rotação de sessão ou gates de mutação estudantil. Políticas das APIs permanecem intactas.
 
 **Preparação Ubuntu.** O preparador removia um espelho EC2 saudável; timeouts na origem substituta mantinham índices antigos e causavam libspeex1 404. A correção conserva o espelho/failover do runner e exige APT::Update::Error-Mode=any. Não relaxa assinaturas, chaves, TLS ou critérios de testes.
 
@@ -65,6 +67,7 @@ CIs falhados e substituídos só foram encerrados após comprovar a falha real, 
 | [CI candidata 46252398620](https://github.com/informach/sistema-zero/actions/runs/46252398620) | Tentativa 1 concluída com sucesso, 13/13; job global 141313452007 aprovado |
 | [Plano Railway 46252398483](https://github.com/informach/sistema-zero/actions/runs/46252398483) | Aprovado para a candidata final |
 | [CI integração 46267585687](https://github.com/informach/sistema-zero/actions/runs/46267585687) | Fonte c52653a0c8d974f6897c9738c0bbaf74a36f7687, tentativa 1 bloqueada por timeout de wrapper e seletor ambíguo. Lint e perfil/imagem passaram; investigação e prova dirigida 46270018738 em execução |
+| [CI consolidada 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573) | Fonte c3af84825b051bf694f48ac90d90287cc05e1280, tentativa 1; CI integral e publicação pendentes |
 | Staging ainda publicada | e11323a5c; Community 3cdb9073… e Kids f705293b…, saudáveis. Chave 1/1; ainda contém o defeito do perfil conectado |
 | Produção atual | 7fe1073a8; Community 4c5f8c5c… e Kids 30c4dec6…, saudáveis. LG07 configurada 0/0, sem implantação nova |
 
@@ -120,3 +123,31 @@ Os três ensaios reais Pinta/Molda → Estúdio passaram em 46270468331 (3/3, jo
 ### Prova original e preparo corrigido do operador — 2026-11-29T14:14:43.055Z
 
 46270940283 confirmou gerados exatos, 11 testes de distribuição e 18 contratos da aula. No job de serviços, Kids 1901/0 (wrapper original 676 ms) e Core 3961/0 passaram; não há correção de produto ou prazo no wrapper. A parada em live-recorder foi executável Chromium ausente no workflow dirigido, omitido ao preparar essa prova. Operador 802a212c5, run 46271617889, inclui o Node 24 e o preparo canônico de mídia/Chromium, com sandbox mantido. O CI de produto já continha esse preparo. Nenhum deployment iniciado/cancelado por essas falhas; todas as fontes concorrentes preservadas.
+
+### CI consolidada e substituição confirmada — 2026-11-29T14:18:36.138Z
+
+Fonte consolidada `c3af84825b051bf694f48ac90d90287cc05e1280`, [CI integral 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573), tentativa 1. A predecessora 46268618767 falhou efetivamente no Core (37/124), conforme log do job 141369235974; encerrada somente após conferir fonte integral preservada, sucessora enfileirada, provas de conteúdo/fluxos e ausência de implantação iniciada. Intenção/ACK privados registrados; nenhum deployment cancelado.
+
+### Escopo da prova suplementar — 2026-11-29T14:32:24.798Z
+
+A prova dirigida 46271617889 aprovou 45 pacotes, incluindo os alterados, e falhou depois no studio-runtime: 426 testes passaram e 25 falharam porque runtime/node_modules não fora instalado no operador (Three, Vite e TypeScript ausentes). O CI canônico já contém npm ci pinado e instalação do Chromium próprio do executor. A prova complementar 393531c51 executa só studio-runtime, tui e ui com essas dependências, sem repetir os 45 pacotes, mudar versões ou desabilitar testes. Não chamar o workflow anterior inteiro de aprovado. A rodada canônica c3af84825/46271756573 continua obrigatória.
+
+### Provas dirigidas dos pacotes completadas — 2026-11-29T14:36:49.099Z
+
+Provas dirigidas da integração concluídas: 45 pacotes aprovados em 46271617889 e os três restantes em 46273293958 (runtime 451/0, TUI 7/0, UI 135/0; skips padrão preservados). O primeiro workflow inteiro permanece falhado por preparo incompleto do operador; não o contar como CI aprovado. Gerados exatos e 11+18 contratos em 46270940283; vagas de arte Pinta/Molda 3/3 em 46270468331. CI canônico 46271756573 da fonte c3af84825 continua em execução, com 12 grupos paralelos aprovados; o job geral está nos testes do Estúdio, sem falhas na leitura de 14:58 UTC. Publicação e aceites ainda pendentes. Candidata de produção 4ee6245d5 aprovada 13/13; LG07 desligada, campanhas e Python preservados. O resultado do runtime inclui 54 skips já definidos pelo escopo padrão; Docker, Python real, banco e plataformas são conferidos nos passos próprios do pipeline obrigatório, sem novos skips/relaxamentos.
+
+### Encerramento do operador de tipos — 2026-11-29T15:22:42.212Z
+
+Preflight de tipos: a primeira execução 46277608269 comprovou 13 scripts sem erro no grupo 3, mas o operador falhou ao interpretar seu terminador heredoc; não é workflow aprovado. O encerramento foi corrigido e conferido após roundtrip YAML em 0d3fda835. A execução 46278048051 repete somente os 52 scripts de tipos em quatro grupos, preservando a prova DB original em andamento e o CI canônico obrigatório. Nenhuma mudança de produto, asserção ou prazo.
+
+### Bancos reais antecipados — 2026-11-29T15:27:14.300Z
+
+A sequência completa dos bancos reais do CI passou na fonte 2cb60e9ff, job 141392295335 da execução 46277608269: 1229 testes Bun e um ensaio Pensa nativo aprovados, zero falha, com os 100 skips padrão preservados. Members teve 598/0; a expectativa de restauração Molda está corrigida. Migrações, transações, isolamento de instituições, catálogo/pagamentos, Helpdesk, Marketing e Auth rodaram em PostgreSQL descartável no GitHub. O workflow inteiro não está aprovado: seus jobs de tipos pertencem ao operador com heredoc incorreto; a rodada corrigida 46278048051 é independente. CI canônico/publicação/aceites continuam obrigatórios.
+
+### Tipos antecipados: fixtures e capacidade do runner — 2026-11-29T15:36:55.209Z
+
+A antecipação de tipos encerrou em 46278048051: 50 dos 52 scripts passaram; Hub apontou três erros nas fixtures novas e Members excedeu o heap de 6 GiB do CI. Não chamar essa rodada de aprovada. Correção Hub 09907b9e4 usa tuplas literais, exige o mural parceiro criado e tipa os cinco cabeçalhos restritos; mesmas asserções e regras. Verificação leve apenas dos dois arquivos passou (40/26 ms); tipos e Postgres real estão no GitHub 46279331976. A medição Members compara c3af84825 e 2cb60e9ff com estatísticas do compilador e pico de memória; a prova anterior 46265669279 já usava 8 GiB, enquanto o CI canônico reserva 6 GiB. Medir antes de ajustar a capacidade; sem excluir arquivos, desativar verificação ou alterar testes.
+
+### Tipos e memória medidos — 2026-11-29T15:40:33.238Z
+
+46279331976 concluiu com sucesso: Hub 09907b9e4 passou typecheck, sete integrações e seis casos PostgreSQL real, sem falhas. Members passou integralmente nas fontes c3af84825 e 2cb60e9ff com estatísticas: RSS máximo 7.215.168/7.218.484 KiB, heap usado 7.031.193/7.025.967 KiB; 1,32 milhão de tipos e 5,36/5,38 milhões de instanciações. O diagnóstico usou teto 10 GiB para medir; a configuração canônica passa de 6 para 8 GiB (capacidade já usada em 46265669279), mantendo um compilador por vez no runner de 16 GB. Nenhuma exclusão, relaxamento de tipos, prazo ou asserção. O CI integral da fonte corrigida permanece obrigatório antes de publicar.
