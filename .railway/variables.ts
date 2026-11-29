@@ -517,7 +517,7 @@ const extra: Record<string, Record<string, string[]>> = {
     'evolution-api': [],
     // Casca isolada da prévia do Clássico (etapa 4 da missão do Estúdio, 20/11/2026): só staging.
     // O endereço dos exemplos grandes da galeria do Estúdio (o R2 público do ambiente, lote 9 de
-    // 22/11/2026): só staging, até ela decidir a produção.
+    // 22/11/2026): staging; a origem própria de produção é declarada na CT04.
     community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     funnel: [],
     // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
@@ -543,7 +543,12 @@ const extra: Record<string, Record<string, string[]>> = {
     helpdesk: [],
     'evolution-api': [],
     // LG07: a casca existente é ativada por configuração, preservada nos dois apps.
-    community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN', 'STUDIO_CLASSIC_SHELL_ENABLED'],
+    community: [
+      'RELEASE_MAINTENANCE_MODE',
+      'SENTRY_DSN',
+      'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
+    ],
     funnel: ['CATALOG_OFFER_SLUG', 'SENTRY_DSN'],
     members: [
       'CENARIOS_MODO',
@@ -568,6 +573,7 @@ const extra: Record<string, Record<string, string[]>> = {
     ],
     'community-kids': [
       'STUDIO_CLASSIC_SHELL_ENABLED',
+      'STUDIO_EXAMPLES_ORIGIN',
       'KIDS_REFORM_NOTICE_ENABLED',
       'OPENROUTER_MODEL',
       'RELEASE_MAINTENANCE_MODE',
