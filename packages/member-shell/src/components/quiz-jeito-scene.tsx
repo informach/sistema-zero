@@ -2,6 +2,7 @@
 import { isJeitoPredictionScene, type JeitoPredictionScene } from '@sistemazero/core/learning'
 import type { ComponentType } from 'react'
 import { JeitoFolhaQuizScene } from './quiz-jeito-folha-scene'
+import { JeitoPedrasQuizScene } from './quiz-jeito-pedras-scene'
 
 /**
  * ⭐ O REGISTRO das cenas de previsão de O Jogo do Meu Jeito reescrito (29/11/2026). O
@@ -19,6 +20,10 @@ const CENAS_DE_PREVISAO_DO_JEITO: Readonly<Record<JeitoPredictionScene, CenaDePr
   'jeito-folha-espremida': JeitoFolhaQuizScene,
   'jeito-quadro-errado': JeitoFolhaQuizScene,
   'jeito-caixa-da-nave': JeitoFolhaQuizScene,
+  // Aula 7, "As suas pedras nascem animadas".
+  'jeito-relogio-lento': JeitoPedrasQuizScene,
+  'jeito-sem-animar': JeitoPedrasQuizScene,
+  'jeito-caixa-da-pedra': JeitoPedrasQuizScene,
   // ⭐ As da próxima aula AQUI.
 }
 

@@ -24,6 +24,9 @@ import {
   ENEMY_FIRE_SHIP_XS,
   JEITO_FOLHA_QPS,
   JEITO_FOLHA_QUADROS,
+  JEITO_PEDRAS_CAIXAS,
+  JEITO_PEDRAS_NASCER,
+  JEITO_PEDRAS_QPS,
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
   LIGHTHOUSE_WALK_SPEEDS,
@@ -152,6 +155,22 @@ const SceneActionSchema = t.Union([
     qps: t.Union(JEITO_FOLHA_QPS.map((q) => t.Literal(q))),
   }),
   t.Object({ type: t.Literal('jeito-folha-caixa'), on: t.Boolean() }),
+  // As pedras que nascem animadas (Aula 7).
+  t.Object({
+    type: t.Literal('jeito-pedras-nascer'),
+    segundos: t.Union(JEITO_PEDRAS_NASCER.map((n) => t.Literal(n))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-tempo') }),
+  t.Object({
+    type: t.Literal('jeito-pedras-qps'),
+    qps: t.Union(JEITO_PEDRAS_QPS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-animar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-pedras-caixa'),
+    caixa: t.Union(JEITO_PEDRAS_CAIXAS.map((c) => t.Literal(c))),
+  }),
+  t.Object({ type: t.Literal('jeito-pedras-mostrar-caixa'), on: t.Boolean() }),
   t.Object({ type: t.Literal('remember-collection'), enabled: t.Boolean() }),
   t.Object({ type: t.Literal('collect-key') }),
   t.Object({ type: t.Literal('leave-key') }),

@@ -6,6 +6,12 @@ import {
 } from './folha-quadros'
 import { GUIA_JEITO_FOLHA_QUADROS } from './folha-quadros-guia'
 import { isJeitoSceneId, JEITO_SCENE_IDS, type JeitoSceneId } from './ids'
+import {
+  CENA_JEITO_PEDRAS_ANIMADAS,
+  type JeitoPedrasAnimadasAction,
+  type SceneJeitoPedrasAnimadas,
+} from './pedras-animadas'
+import { GUIA_JEITO_PEDRAS_ANIMADAS } from './pedras-animadas-guia'
 import type { JeitoCena, JeitoObserva } from './tipos'
 
 /**
@@ -40,19 +46,23 @@ import type { JeitoCena, JeitoObserva } from './tipos'
 // ⭐ Um grupo de estado por cena (o nome vira chave de `SceneState` e formato gravado).
 export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
+  jeitoPedrasAnimadas: SceneJeitoPedrasAnimadas
 }
 
 // ⭐ As ações de todas as cenas `jeito-*`.
-export type JeitoSceneAction = JeitoFolhaQuadrosAction
+export type JeitoSceneAction = JeitoFolhaQuadrosAction | JeitoPedrasAnimadasAction
 
 // ⭐ Uma linha por cena.
 export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
+  'jeito-pedras-animadas': { ...CENA_JEITO_PEDRAS_ANIMADAS, guia: GUIA_JEITO_PEDRAS_ANIMADAS },
 }
 
 export * from './folha-quadros'
 export * from './folha-quadros-guia'
 export * from './ids'
+export * from './pedras-animadas'
+export * from './pedras-animadas-guia'
 export type { JeitoCena, JeitoObserva } from './tipos'
 
 /** As cenas na ordem de `JEITO_SCENE_IDS`. */

@@ -12,6 +12,9 @@ export const JEITO_SCENE_IDS = [
   // Aula 6, "A sua nave no jogo": imagem simples ou folha de quadros, o tamanho do quadro, a
   // animação e a caixa de colisão que fica em 75%.
   'jeito-folha-quadros',
+  // Aula 7, "As suas pedras nascem animadas": o relógio de nascer, a velocidade da animação, a
+  // animação de cada pedra nova e a caixa de 100%.
+  'jeito-pedras-animadas',
   // ⭐ Acrescente a próxima cena `jeito-*` AQUI, no fim da lista.
 ] as const
 export type JeitoSceneId = (typeof JEITO_SCENE_IDS)[number]

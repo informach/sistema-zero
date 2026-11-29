@@ -215,6 +215,21 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
     ).toBe(false)
   })
 
+  test.each([
+    { type: 'jeito-pedras-nascer', segundos: 2 },
+    { type: 'jeito-pedras-nascer', segundos: '3' },
+    { type: 'jeito-pedras-nascer' },
+    { type: 'jeito-pedras-qps', qps: 12 },
+    { type: 'jeito-pedras-animar', on: 'sim' },
+    { type: 'jeito-pedras-caixa', caixa: 75 },
+    { type: 'jeito-pedras-mostrar-caixa' },
+    { type: 'jeito-pedras-inventada' },
+  ])('recusa ação das pedras animadas fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-pedras-animadas', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
   test('as ações de cada cena jeito-* atravessam a borda', () => {
     for (const scene of JEITO_SCENE_IDS) {
       const botoes = JEITO_CENAS[scene].botoes

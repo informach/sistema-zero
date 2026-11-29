@@ -8,6 +8,10 @@ import type {
 } from '@sistemazero/core/learning/scene'
 import type { ComponentType } from 'react'
 import { JeitoFolhaQuadrosControls, JeitoFolhaQuadrosStage } from './scene-jeito-folha-quadros'
+import {
+  JeitoPedrasAnimadasControls,
+  JeitoPedrasAnimadasStage,
+} from './scene-jeito-pedras-animadas'
 
 /**
  * ⭐ O REGISTRO das telas das cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026): o palco e
@@ -28,5 +32,9 @@ export interface TelaDoJeito {
 
 export const TELAS_DO_JEITO: Readonly<Record<JeitoSceneId, TelaDoJeito>> = {
   'jeito-folha-quadros': { Palco: JeitoFolhaQuadrosStage, Bancada: JeitoFolhaQuadrosControls },
+  'jeito-pedras-animadas': {
+    Palco: JeitoPedrasAnimadasStage,
+    Bancada: JeitoPedrasAnimadasControls,
+  },
   // ⭐ A próxima cena `jeito-*` AQUI.
 }

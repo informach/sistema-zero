@@ -14,6 +14,10 @@ export const JEITO_PREDICTION_SCENES = {
   'jeito-folha-espremida': 'Meu Jeito, Aula 6: a imagem de dois quadros sem folha',
   'jeito-quadro-errado': 'Meu Jeito, Aula 6: a folha com o quadro de 16',
   'jeito-caixa-da-nave': 'Meu Jeito, Aula 6: a caixa de colisão com o desenho novo',
+  // Aula 7, "As suas pedras nascem animadas" (motor `jeito-pedras-animadas`).
+  'jeito-relogio-lento': 'Meu Jeito, Aula 7: o relógio das pedras de 1,5 para 3 segundos',
+  'jeito-sem-animar': 'Meu Jeito, Aula 7: as pedras sem o Animar sprite',
+  'jeito-caixa-da-pedra': 'Meu Jeito, Aula 7: o tiro na borda com a caixa de 100%',
   // ⭐ Acrescente as cenas de previsão da próxima aula AQUI, no fim.
 } as const
 export type JeitoPredictionScene = keyof typeof JEITO_PREDICTION_SCENES

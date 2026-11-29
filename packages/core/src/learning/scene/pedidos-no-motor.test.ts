@@ -2847,6 +2847,51 @@ const CENAS: Record<SceneId, Cena> = {
     mostra: (s) =>
       s.jeitoFolhaQuadros.imagem === 'simples' && s.jeitoFolhaQuadros.last === 'simples',
   },
+  // As pedras que nascem animadas (Aula 7): os botões da tela livre.
+  'jeito-pedras-animadas': {
+    pedidos: {
+      'spawn-clock-count': {
+        texto:
+          'Clique em Deixar passar 6 segundos e conte as pedras. Depois clique em Nascer a cada 3 segundos e em Deixar passar 6 segundos. Conte de novo.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-tempo' })
+          m.faz({ type: 'jeito-pedras-nascer', segundos: 3 })
+          m.faz({ type: 'jeito-pedras-tempo' })
+        },
+      },
+      'anim-clock-speed': {
+        texto:
+          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe o giro das pedras.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-tempo' })
+          m.faz({ type: 'jeito-pedras-qps', qps: 16 })
+        },
+      },
+      'each-rock-animated': {
+        texto:
+          'Clique em Deixar passar 6 segundos. Depois clique em Tirar a animação e em Deixar passar 6 segundos. Compare as pedras novas com as animadas.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-tempo' })
+          m.faz({ type: 'jeito-pedras-animar', on: false })
+          m.faz({ type: 'jeito-pedras-tempo' })
+        },
+      },
+      'box-full': {
+        texto:
+          'Clique em Mostrar caixa e olhe a caixa medida no desenho. Depois clique em Caixa de 100% e compare.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pedras-mostrar-caixa', on: true })
+          m.faz({ type: 'jeito-pedras-caixa', caixa: 'cheia' })
+        },
+      },
+    },
+    // A resposta da previsão: com o relógio de 3 s, os 6 segundos deram 2 pedras, todas girando.
+    mostra: (s) =>
+      s.jeitoPedrasAnimadas.last === 'tempo' &&
+      s.jeitoPedrasAnimadas.nascer === 3 &&
+      s.jeitoPedrasAnimadas.pedras.length === 2 &&
+      s.jeitoPedrasAnimadas.pedras.every((p) => p.animada),
+  },
 }
 
 function startForGoal(scene: SceneId, goal: string): SceneStart {
