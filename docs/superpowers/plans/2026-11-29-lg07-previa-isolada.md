@@ -49,7 +49,7 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 
 **Interfaces:** ready/load/loaded com sequência; origem/window de mensagens; foco e sandbox do jogo; gravação confirmada antes de Rodar.
 
-- [ ] Executar no GitHub os contratos de configuração, CSP, origem, mensagens e as aulas protegidas relevantes, fixando a fonte.
+- [x] Executar no GitHub contratos de configuração, CSP, origem/mensagens e ciclo/gravação, fixando a fonte (job contracts de 46245749957 aprovado); aulas protegidas seguem na qualificação de navegador.
 - [ ] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
 - [ ] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos.
 - [ ] Conferir o endpoint real de staging em navegador remoto e fazer aceite leve no app conectado; não executar programas hostis localmente.
@@ -86,6 +86,13 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 - Prova vermelha remota: ops d8eb08cb9 contém testes com perfil real e privado, projeto vazio, motores 2D/Avançado e material corrompido, antes de alterar o produto. Run 46245126379: quatro casos anteriores passaram e os cinco novos falharam exatamente na ausência do src da casca; log do job 141290646538 guardado. A correção e a prova verde seguem no mesmo PreviewIframe existente. Arquivos adicionais: PreviewIframe.tsx, PreviewIframe.regional.test.tsx e CLAUDE.md do Studio.
 - Infraestrutura remota: vários jobs falharam antes dos testes, na instalação de navegadores. O apt-get update não obteve os índices Ubuntu noble (timeouts) e prosseguiu com listas antigas; depois a dependência libspeex1 antiga retornou 404. Outros runners instalaram normalmente. Não contar isso como aprovação ou defeito do produto; verificar recuperação de índices assinados e repetir a qualificação necessária no GitHub, sem instalação/testes locais.
 - O primeiro job de contratos 46243946867 passou; navegadores e aceite real ainda pendentes. Não ativar produção até fonte corrigida e qualificada. Produção permanece com chave 0 nos dois apps, sem implantação LG07.
+
+### Qualificação posterior — 09:10 UTC
+
+- Contratos do componente aprovados no job contracts de 46245749957, incluindo os cinco casos novos; o harness passou a confirmar a sequência do documento parado inicial, como a casca real. Não foi necessário mudar o executor ou a admissão regional.
+- Diagnóstico apt-origins de 46245375258: runner AWS us-west-2, espelho EC2 original com Signed-By intacto; 13,3 MB em um segundo, inclusive noble-security. O preparador comum estava substituindo também esse caminho saudável. Ajuste em scripts/ci/configure-ubuntu-apt.mjs e teste: conservar EC2/failover e escrever APT::Update::Error-Mode=any. Manter tratamento Azure existente e todas as assinaturas. Prova vermelha Ubuntu: job 141292609667, oito casos aprovados/três falhas esperadas. Prova verde Ubuntu: 11/11 aprovados no job 141293360922 (46245963348). Instalação real e navegadores seguem no mesmo run.
+- CIs de PR substituídos são cancelados automaticamente pelo controlador. O CI anterior de staging 46241936215, de outra frente, continua ativo; a integração LG07 aguarda a fila, sem interrompê-lo.
+- Relatório vivo: [QA LG07](../../qa/2026-11-29-lg07-previa-isolada.md). Produção ainda com chave 0/0 e sem deploy LG07.
 
 ## Próxima ação
 

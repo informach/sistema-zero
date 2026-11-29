@@ -17,7 +17,7 @@ test.each(['http', 'https'])('replaces the exact Azure %s archive in mirror list
 test.each([
   'http',
   'https',
-])('replaces signed Ubuntu EC2 %s archive sources used by current runners', (scheme) => {
+])('preserves signed Ubuntu EC2 %s archives and their regional route', (scheme) => {
   const before = [
     `URIs: ${scheme}://us-east-2.ec2.archive.ubuntu.com/ubuntu/`,
     'Suites: noble noble-updates noble-backports',
@@ -25,12 +25,9 @@ test.each([
     'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg',
     '',
   ].join('\n')
-  const expected = before.replace(
-    `${scheme}://us-east-2.ec2.archive.ubuntu.com`,
-    'https://archive.ubuntu.com',
-  )
-  expect(useOfficialUbuntuArchive(before)).toBe(expected)
-  expect(useOfficialUbuntuArchive(expected)).toBe(expected)
+  expect(useOfficialUbuntuArchive(before)).toBe(before)
+  const mirrors = `${scheme}://us-west-2.ec2.archive.ubuntu.com/ubuntu/\tpriority:1\nhttps://archive.ubuntu.com/ubuntu/\tpriority:2\n`
+  expect(useOfficialUbuntuArchive(mirrors)).toBe(mirrors)
 })
 
 test('EC2 lookalikes, unrelated archives and comments remain unchanged', () => {
@@ -100,6 +97,9 @@ test('updates only existing APT source files and is idempotent on the real files
         name.endsWith('.save') ? content : useOfficialUbuntuArchive(content),
       )
     expect(configureUbuntuApt(directory)).toEqual({ inspected: 4, changed: 0 })
+    expect(readFileSync(join(directory, 'apt.conf.d/99sistema-zero-update-errors'), 'utf8')).toBe(
+      'APT::Update::Error-Mode \"any\";\n',
+    )
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
