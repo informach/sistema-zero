@@ -14,6 +14,9 @@ import {
   ART_SLOT_NAME_PATTERN,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
+  MOLDA_LESSON_MAX_TRIANGLES,
+  MOLDA_LESSON_TEMPLATE_IDS,
+  MOLDA_LESSON_TOOL_TIERS,
 } from '@sistemazero/core/learning'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
@@ -1311,6 +1314,29 @@ const PintaBlockSchema = t.Object({
 })
 
 /**
+ * Bloco Molda: a oficina 3D na aula (ver `MoldaBlock` em domain/course/lesson-block.ts). Sem
+ * documento autorado: só como começa, o nome do modelo e a curadoria. A régua inteira (chaves
+ * desconhecidas, vaga com exploração) é o `moldaLessonBlockIssue` do core, no `assertBlockCoherent`.
+ */
+const MoldaBlockSchema = t.Object({
+  kind: t.Literal('molda'),
+  start: t.Union([
+    t.Object({ kind: t.Literal('empty') }),
+    t.Object({
+      kind: t.Literal('template'),
+      templateId: t.Union(MOLDA_LESSON_TEMPLATE_IDS.map((id) => t.Literal(id))),
+    }),
+  ]),
+  modelName: ArtSlotNameSchema,
+  purpose: t.Optional(t.Union([t.Literal('experiment'), t.Literal('submission')])),
+  /** Faixa de ferramentas do Molda, cumulativa (`basic` ⊂ `intermediate` ⊂ `professional`). */
+  allowTools: t.Optional(t.Union(MOLDA_LESSON_TOOL_TIERS.map((tier) => t.Literal(tier)))),
+  maxTriangles: t.Optional(t.Integer({ minimum: 1, maximum: MOLDA_LESSON_MAX_TRIANGLES })),
+  /** A vaga de arte que o modelo 3D preenche (só o nome: entra nos materiais do jogo). */
+  artSlot: t.Optional(t.Object({ name: ArtSlotNameSchema })),
+})
+
+/**
  * Bloco certificado (ver domain/course/lesson-block.ts): só metadado de autoria do PDF
  * (não-secreto). Imagens (assinatura/logo) SÓ http(s); cor de destaque hex.
  */
@@ -1439,6 +1465,7 @@ export const LessonBlockContentSchema = t.Union([
   EbookBlockSchema,
   StudioBlockSchema,
   PintaBlockSchema,
+  MoldaBlockSchema,
   CertificateBlockSchema,
   ComingSoonBlockSchema,
   MaterialsBlockSchema,
@@ -1498,6 +1525,21 @@ export const PintaSubmissionBody = t.Object({
    * Impressão digital do conteúdo enviado (`v1:<sha256>`, do navegador): é o que o "envio em
    * dia" compara com o rascunho guardado na conta. Opcional (cliente antigo = sem conferência).
    */
+  fingerprint: t.Optional(t.String({ pattern: '^v1:[a-f0-9]{64}$' })),
+})
+
+/**
+ * Corpo de `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission` (aluno). `scene` é o
+ * modelo 3D da geração 2 (`sceneToJson` de `@sistemazero/molda/scene-document`): forma OPACA aqui,
+ * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
+ */
+export const MoldaSubmissionBody = t.Object({
+  scene: t.Object({ formatVersion: t.Literal(2) }, { additionalProperties: true }),
+  /** Recado OPCIONAL da criança ao professor. Vazio → sem recado. */
+  message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
+  /** O recado foi falado e transcrito (voz para texto). Ausente = digitado. */
+  messageSpoken: t.Optional(t.Boolean()),
+  /** `moldaContentFingerprint` do conteúdo enviado ("envio em dia"). Opcional. */
   fingerprint: t.Optional(t.String({ pattern: '^v1:[a-f0-9]{64}$' })),
 })
 
@@ -1637,13 +1679,18 @@ export const ChallengeThemePatchBody = t.Object({
 
 // ── "Guardado na sua conta": criações do Estúdio Completo, do Pinta e do Molda ──
 /**
- * `studio` | `pinta` | `molda` | `lesson-studio` | `lesson-pinta` (o enum `creation_tool`; espelho
- * de `CREATION_TOOLS`). Os dois últimos são os rascunhos da fase (um item por bloco).
+ * `studio` | `pinta` | `molda` | `lesson-studio` | `lesson-pinta` | `lesson-molda` (o enum
+ * `creation_tool`; espelho de `CREATION_TOOLS`). Os `lesson-*` são os rascunhos da fase (um item
+ * por bloco).
  */
 /** As ferramentas de produto (a galeria livre): o `itemId` é o id do editor. */
 const PRODUCT_CREATION_TOOL = t.Union([t.Literal('studio'), t.Literal('pinta'), t.Literal('molda')])
 /** Os rascunhos da fase: o `itemId` é o uuid do bloco. */
-const LESSON_CREATION_TOOL = t.Union([t.Literal('lesson-studio'), t.Literal('lesson-pinta')])
+const LESSON_CREATION_TOOL = t.Union([
+  t.Literal('lesson-studio'),
+  t.Literal('lesson-pinta'),
+  t.Literal('lesson-molda'),
+])
 export const CREATION_TOOL = t.Union([PRODUCT_CREATION_TOOL, LESSON_CREATION_TOOL])
 export const CreationToolParams = t.Object({ tool: CREATION_TOOL })
 /**

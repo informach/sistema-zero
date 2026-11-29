@@ -29,6 +29,7 @@ const BLOCK_KIND_LABELS: Readonly<Record<string, string>> = {
   gallery: 'Galeria',
   interactive: 'Experiência',
   materials: 'Materiais',
+  molda: 'Molda',
   pinta: 'Pinta',
   project: 'Projeto',
   quiz: 'Quiz',
@@ -257,7 +258,7 @@ export class LearningImportService {
         mapping.set(entry.key, plannedVideo(entry.key, entry.plannedVideo))
       } else {
         const generatedId = importedLearningId(lessonId, 'block', entry.key)
-        const creative = ['studio', 'pinta', 'materials', 'certificate'].includes(
+        const creative = ['studio', 'pinta', 'molda', 'materials', 'certificate'].includes(
           entry.content.kind,
         )
         const candidates =

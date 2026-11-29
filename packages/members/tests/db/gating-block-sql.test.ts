@@ -92,6 +92,21 @@ describe.skipIf(!testDatabaseUrl)('lessonHasGatingBlock: espelho SQL × domínio
       kind: 'pinta',
       content: { kind: 'pinta', initialAsset: { id: 'a', name: 'n', kind: 'pixel-sprite' } },
     },
+    {
+      nome: 'Molda SEMPRE trava (a entrega do modelo 3D é gate)',
+      kind: 'molda',
+      content: { kind: 'molda', start: { kind: 'empty' }, modelName: 'peca' },
+    },
+    {
+      nome: 'experimento do Molda não exige entrega',
+      kind: 'molda',
+      content: {
+        kind: 'molda',
+        purpose: 'experiment',
+        start: { kind: 'empty' },
+        modelName: 'peca',
+      },
+    },
     { nome: '"em breve" SEMPRE trava', kind: 'coming_soon', content: { kind: 'coming_soon' } },
     {
       nome: 'quiz COM nota de corte trava',

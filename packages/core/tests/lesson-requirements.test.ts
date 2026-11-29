@@ -194,6 +194,7 @@ describe('lesson completion requirements', () => {
           studioState: { submitted: false },
         },
         { id: 'pinta', kind: 'pinta', content: { kind: 'pinta' } },
+        { id: 'molda', kind: 'molda', content: { kind: 'molda' } },
         { id: 'cert', kind: 'certificate', content: { kind: 'certificate' } },
       ],
     }).map((r) => r.action)
@@ -205,6 +206,7 @@ describe('lesson completion requirements', () => {
       'Passe no quiz (nota mínima 70%)',
       'Envie seu projeto para o professor',
       'Envie seu desenho para o professor',
+      'Envie seu modelo 3D para o professor',
       'Pegue seu certificado',
     ])
     for (const acao of acoes) {
@@ -254,6 +256,7 @@ describe('lesson completion requirements', () => {
         blocks: [
           { id: 'studio', kind: 'studio', content: { purpose: 'experiment' } },
           { id: 'pinta', kind: 'pinta', content: { purpose: 'experiment' } },
+          { id: 'molda', kind: 'molda', content: { purpose: 'experiment' } },
           { id: 'quiz', kind: 'quiz', content: { passingScore: 70, questions: [] } },
           { id: 'video', kind: 'video', content: { src: 'video' } },
         ],
@@ -269,6 +272,19 @@ describe('lesson completion requirements', () => {
       reason: 'STUDIO_GATE_NOT_SUBMITTED',
     })
     expect(lessonCompletionRequirements({ completed: true, blocks })[0]?.complete).toBe(true)
+  })
+  test('o bloco Molda só exige o envio do modelo', () => {
+    const blocks = [{ id: 'molda', kind: 'molda', content: {}, moldaState: { submitted: false } }]
+    expect(lessonCompletionRequirements({ completed: false, blocks })[0]).toMatchObject({
+      complete: false,
+      reason: 'MOLDA_GATE_NOT_SUBMITTED',
+    })
+    expect(
+      lessonCompletionRequirements({
+        completed: false,
+        blocks: [{ ...blocks[0]!, moldaState: { submitted: true } }],
+      })[0]?.complete,
+    ).toBe(true)
   })
   test('a discovery pass must belong to the current content revision', () => {
     const blocks = [

@@ -6,6 +6,7 @@
  */
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createLessonAsset, pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
@@ -44,7 +45,7 @@ function bloco(
   courses.blocks.push({
     id,
     lessonId,
-    kind: (content as { kind: 'pinta' | 'studio' }).kind,
+    kind: (content as { kind: 'pinta' | 'studio' | 'molda' }).kind,
     sortOrder,
     content: content as never,
   })
@@ -97,8 +98,14 @@ describe('vagas de arte: a criança recebe o próprio desenho no jogo', () => {
     expect(res.status).toBe(200)
     expect(await readJson(res)).toEqual({
       slots: [
-        { name: 'minha-chave', mode: 'add', replaces: 'chave-dourada', asset: null },
-        { name: 'meu-farol', mode: 'replace', replaces: null, asset: null },
+        {
+          name: 'minha-chave',
+          mode: 'add',
+          replaces: 'chave-dourada',
+          assetKind: 'image',
+          asset: null,
+        },
+        { name: 'meu-farol', mode: 'replace', replaces: null, assetKind: null, asset: null },
       ],
     })
   })
@@ -156,5 +163,46 @@ describe('vagas de arte: a criança recebe o próprio desenho no jogo', () => {
     const { app, aulaDoJogo, estudio } = cenario()
     const res = await vagas(app, '55555555-5555-5555-5555-555555555555', aulaDoJogo, estudio)
     expect(res.status).toBe(403)
+  })
+})
+
+describe('vagas de arte: o modelo 3D do Molda (29/11/2026)', () => {
+  test('a vaga preenchida por um bloco de Molda traz o modelo entregue, marcado como model3d', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: CRIANCA, courseRef: slug })
+    const [aulaDoModelo, aulaDoJogo] = lessonIds
+    if (!aulaDoModelo || !aulaDoJogo) throw new Error('fixture sem aula')
+    const molda = bloco(courses, aulaDoModelo, {
+      kind: 'molda',
+      start: { kind: 'empty' },
+      modelName: 'minha-nave',
+      artSlot: { name: 'minha-nave' },
+    })
+    const estudio = bloco(courses, aulaDoJogo, {
+      kind: 'studio',
+      initialProject: { formatVersion: 2, name: 'jogo-3d', files: { 'index.html': '' } },
+      artSlots: [{ name: 'minha-nave', mode: 'add' }],
+    })
+
+    expect(await readJson(await vagas(app, CRIANCA, aulaDoJogo, estudio))).toEqual({
+      slots: [
+        { name: 'minha-nave', mode: 'add', replaces: null, assetKind: 'model3d', asset: null },
+      ],
+    })
+
+    const scene = sceneToJson(
+      createLessonSceneDocument({ start: { kind: 'empty' }, modelName: 'minha-nave' }),
+    )
+    const enviado = await app.handle(
+      new Request(
+        `http://localhost/members/lessons/${aulaDoModelo}/blocks/${molda}/molda-submission`,
+        { method: 'POST', headers: headers(CRIANCA), body: JSON.stringify({ scene }) },
+      ),
+    )
+    expect(enviado.status).toBe(200)
+    const [vaga] = (await readJson(await vagas(app, CRIANCA, aulaDoJogo, estudio))).slots
+    expect(vaga.assetKind).toBe('model3d')
+    expect(vaga.asset).toMatchObject({ formatVersion: 2, name: 'minha-nave' })
   })
 })

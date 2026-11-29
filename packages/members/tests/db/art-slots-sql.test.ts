@@ -182,7 +182,7 @@ describe.skipIf(!testDatabaseUrl)('vagas de arte: a consulta SQL de verdade', ()
     // A mesma leitura da conferência: bloco arquivado não preenche (review de 29/10/2026) e
     // vaga ilegível (`replaces: 7`) vale como nenhuma.
     expect(Object.fromEntries(fillers)).toEqual({
-      'minha-chave': { blockId: primeiro.id, replaces: 'chave' },
+      'minha-chave': { blockId: primeiro.id, replaces: 'chave', assetKind: 'image' },
     })
     expect(farol.id).toBeTruthy()
     expect((await courses.findArtSlotFillers(courseId, [])).size).toBe(0)
@@ -205,13 +205,18 @@ describe.skipIf(!testDatabaseUrl)('vagas de arte: a consulta SQL de verdade', ()
       ],
     )
     const fillers = await courses.findArtSlotFillers(courseId, ['minha-chave'])
-    expect(fillers.get('minha-chave')).toEqual({ blockId: daParte1.id, replaces: 'a' })
+    expect(fillers.get('minha-chave')).toEqual({
+      blockId: daParte1.id,
+      replaces: 'a',
+      assetKind: 'image',
+    })
     // E o arquivado nunca, mesmo vindo primeiro.
     await inserir(aula1, desenho({ name: 'meu-farol' }), 0, true)
     const novo = await inserir(aula2, desenho({ name: 'meu-farol' }), 0)
     expect((await courses.findArtSlotFillers(courseId, ['meu-farol'])).get('meu-farol')).toEqual({
       blockId: novo.id,
       replaces: null,
+      assetKind: 'image',
     })
   })
 
@@ -222,6 +227,44 @@ describe.skipIf(!testDatabaseUrl)('vagas de arte: a consulta SQL de verdade', ()
     const blocks = await content.listArtSlotBlocks(courseId)
     expect(blocks.find((b) => b.blockId === p.id)?.published).toBe(false)
     expect(blocks.find((b) => b.blockId === s.id)?.published).toBeUndefined()
+  })
+
+  test('Molda: o modelo 3D preenche a vaga e o SQL tira os modelos do jogo como o domínio', async () => {
+    const courses = new DrizzleCourseRepository(conn.db)
+    const modelo = await inserir(
+      aula1,
+      { kind: 'molda', start: { kind: 'empty' }, modelName: 'peca', artSlot: { name: 'peca' } },
+      0,
+    )
+    await inserir(aula1, { kind: 'molda', start: { kind: 'empty' }, modelName: 'sem-vaga' }, 1)
+    const assets = [
+      { id: '1', name: 'nave', kind: 'model3d', dataUrl: 'data:model/gltf-binary;base64,AA==' },
+      { id: '2', name: 'farol', kind: 'image', dataUrl: 'data:image/png;base64,AA==' },
+      { id: '3', name: 7, kind: 'model3d' },
+      { id: '4', name: 'ceu', kind: 'environment3d' },
+    ]
+    const s = await inserir(aula2, jogo(assets, [{ name: 'peca', mode: 'add' }]), 0)
+
+    const blocks = await content.listArtSlotBlocks(courseId)
+    expect(blocks.map((b) => b.blockId).sort()).toEqual([modelo.id, s.id].sort())
+    expect(blocks.find((b) => b.blockId === modelo.id)).toMatchObject({
+      kind: 'molda',
+      slot: { name: 'peca' },
+    })
+    const lido = blocks.find((b) => b.blockId === s.id)
+    const [pelaRegraDoDominio] = lessonArtSlotBlocks(
+      { lessonId: aula2, lessonTitle: 'Aula 2', moduleOrder: 2, lessonOrder: 1 },
+      [s],
+      undefined,
+    )
+    if (lido?.kind !== 'studio' || pelaRegraDoDominio?.kind !== 'studio')
+      throw new Error('vaga do jogo não lida')
+    expect(lido.modelNames).toEqual(['nave'])
+    expect(lido.modelNames).toEqual(pelaRegraDoDominio.modelNames)
+    expect(lido.imageNames).toEqual(['farol'])
+    expect(Object.fromEntries(await courses.findArtSlotFillers(courseId, ['peca']))).toEqual({
+      peca: { blockId: modelo.id, replaces: null, assetKind: 'model3d' },
+    })
   })
 
   test('duas criações concorrentes da mesma vaga: a trava do curso deixa passar uma só', async () => {

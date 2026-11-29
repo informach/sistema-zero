@@ -128,12 +128,13 @@ const ADMIN_BLOCK_CREATE_PATH = /\/members\/admin\/lessons\/[^/]+\/blocks$/
 const ADMIN_BLOCK_UPDATE_PATH = /\/members\/admin\/blocks\/[^/]+$/
 
 /**
- * A entrega do PINTA carrega o desenho inteiro, como a do Estúdio, e usa o MESMO teto — que é o
- * do gateway (2 MB): a borda não deixa passar mais, então aceitar mais aqui só trocaria um 413
- * na frente por um 413 atrás. O teto de NEGÓCIO (`MAX_PINTA_ASSET_CHARS`) mora no service e é
- * mais apertado de propósito, para a recusa vir com mensagem em vez de código de transporte.
+ * A entrega do PINTA (e a do MOLDA, 29/11/2026) carrega o documento inteiro, como a do Estúdio,
+ * e usa o MESMO teto — que é o do gateway (2 MB): a borda não deixa passar mais, então aceitar
+ * mais aqui só trocaria um 413 na frente por um 413 atrás. O teto de NEGÓCIO
+ * (`MAX_PINTA_ASSET_CHARS`/`MAX_MOLDA_LESSON_CHARS`) mora no service e é mais apertado de
+ * propósito, para a recusa vir com mensagem em vez de código de transporte.
  */
-const PINTA_SUBMISSION_PATH = /\/pinta-submission$/
+const PINTA_SUBMISSION_PATH = /\/(pinta|molda)-submission$/
 
 /**
  * Objetivos dos desafios do Arquipélago (S2S, fora do gateway): o corpo leva DOIS projetos do

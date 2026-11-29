@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   canonicalJson,
   isContentFingerprint,
+  moldaContentFingerprint,
   pintaContentFingerprint,
   sha256Hex,
   studioContentFingerprint,
@@ -171,6 +172,27 @@ describe('impressão digital do conteúdo', () => {
     expect(await pintaContentFingerprint({ ...desenho, cels: [{ data: [1, 1] }] })).not.toBe(base)
   })
 
+  test('o Molda ignora id, nome, datas e a foto, e muda com uma peça', async () => {
+    const modelo = {
+      id: 'a',
+      name: 'minha-peca',
+      createdAt: 1,
+      updatedAt: 2,
+      thumb: 'data:image/png;base64,AAAA',
+      formatVersion: 2,
+      kind: 'model',
+      nodes: [{ id: 'n1', kind: 'mesh' }],
+    }
+    const base = await moldaContentFingerprint(modelo)
+    expect(isContentFingerprint(base)).toBe(true)
+    expect(
+      await moldaContentFingerprint({ ...modelo, id: 'b', name: 'x', updatedAt: 9, thumb: 'y' }),
+    ).toBe(base)
+    expect(await moldaContentFingerprint({ ...modelo, nodes: [] })).not.toBe(base)
+    // A geração antiga (formato 1) não tem impressão comparável.
+    expect(await moldaContentFingerprint({ ...modelo, formatVersion: 1 })).toBeNull()
+  })
+
   test('o que não é projeto não tem impressão', async () => {
     expect(await studioContentFingerprint(null)).toBeNull()
     expect(await pintaContentFingerprint('desenho')).toBeNull()
@@ -304,6 +326,28 @@ describe('a autoria do envio em dia', () => {
       ...cade({ version: 1, blockIds: ['video-b'] }),
     ]
     expect(submissionUpToDateWorkspace(antesDaEntrega, blocks, 'aquecer')).toBeNull()
+  })
+
+  test('o Molda incorporado também é um espaço de trabalho do envio em dia', () => {
+    const molda = blocks.map((block) =>
+      block.id === 'projeto'
+        ? {
+            ...block,
+            content: {
+              kind: 'molda',
+              purpose: 'submission',
+              start: { kind: 'empty' },
+              modelName: 'minha-peca',
+            },
+          }
+        : block,
+    )
+    const sections = cade({ version: 1, blockIds: ['video-b'], submissionUpToDate: true })
+    expect(sectionCompletionIssues(sections, molda)).toEqual([])
+    expect(submissionUpToDateWorkspace(sections, molda, 'personalizar')).toEqual({
+      blockId: 'projeto',
+      kind: 'molda',
+    })
   })
 
   test('a galeria não é um espaço de trabalho do envio em dia', () => {

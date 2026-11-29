@@ -3,6 +3,9 @@ import {
   type ArtSlotCourseIssue,
   artSlotCourseIssues,
   compareArtSlotOrder,
+  isArtSlotFiller,
+  type MoldaArtSlot,
+  moldaArtSlotIssue,
   newArtSlotCourseIssues,
   type PintaArtSlot,
   pintaArtSlotIssue,
@@ -31,7 +34,7 @@ export function hasArtSlots(content: unknown): boolean {
   if (typeof content !== 'object' || content === null) return false
   const block = content as { kind?: unknown; artSlot?: unknown; artSlots?: unknown }
   return (
-    (block.kind === 'pinta' && block.artSlot !== undefined) ||
+    ((block.kind === 'pinta' || block.kind === 'molda') && block.artSlot !== undefined) ||
     (block.kind === 'studio' && block.artSlots !== undefined)
   )
 }
@@ -70,6 +73,24 @@ export function studioGameImageNames(project: unknown): string[] {
   )
 }
 
+/**
+ * Os modelos 3D do jogo do Estúdio: os assets de tipo `model3d` do `initialProject`. A vaga de um
+ * bloco de Molda em modo `add` não pode colidir com eles. ⚠️ Espelha o SQL de `listArtSlotBlocks`
+ * (`modelNames`), como o `studioGameImageNames`. Mexeu num, mexa no outro.
+ */
+export function studioGameModelNames(project: unknown): string[] {
+  const assets = (project as { assets?: unknown } | null)?.assets
+  if (!Array.isArray(assets)) return []
+  return assets.flatMap((asset) =>
+    typeof asset === 'object' &&
+    asset !== null &&
+    (asset as { kind?: unknown }).kind === 'model3d' &&
+    typeof (asset as { name?: unknown }).name === 'string'
+      ? [(asset as { name: string }).name]
+      : [],
+  )
+}
+
 /** Uma linha guardada como a régua do curso a enxerga; `null` quando não há vaga legível. */
 export function toArtSlotCourseBlock(row: {
   blockId: string
@@ -81,6 +102,8 @@ export function toArtSlotCourseBlock(row: {
   artSlot: unknown
   artSlots: unknown
   imageNames: readonly string[]
+  /** Os modelos 3D do jogo (só no Estúdio). Ausente vale como nenhum. */
+  modelNames?: readonly string[]
 }): ArtSlotCourseBlock | null {
   const published = row.published === false ? { published: false } : {}
   // Vaga ILEGÍVEL fica de fora: a forma já é recusada ao gravar o bloco, e uma linha antiga
@@ -95,6 +118,16 @@ export function toArtSlotCourseBlock(row: {
       ...published,
       slot: row.artSlot as PintaArtSlot,
     }
+  if (row.kind === 'molda' && row.artSlot != null && moldaArtSlotIssue(row.artSlot) === null)
+    return {
+      kind: 'molda',
+      blockId: row.blockId,
+      lessonId: row.lessonId,
+      lessonTitle: row.lessonTitle,
+      order: row.order,
+      ...published,
+      slot: row.artSlot as MoldaArtSlot,
+    }
   if (row.kind === 'studio' && row.artSlots != null && studioArtSlotsIssue(row.artSlots) === null)
     return {
       kind: 'studio',
@@ -105,6 +138,7 @@ export function toArtSlotCourseBlock(row: {
       ...published,
       slots: row.artSlots as StudioArtSlotImport[],
       imageNames: row.imageNames,
+      modelNames: row.modelNames ?? [],
     }
   return null
 }
@@ -138,6 +172,7 @@ export function lessonArtSlotBlocks(
       artSlot: content.artSlot,
       artSlots: content.artSlots,
       imageNames: content.kind === 'studio' ? studioGameImageNames(content.initialProject) : [],
+      modelNames: content.kind === 'studio' ? studioGameModelNames(content.initialProject) : [],
     })
     return parsed ? [parsed] : []
   })
@@ -166,27 +201,37 @@ export function draftArtSlotIssues(
   )
 }
 
+/** O bloco que preenche uma vaga para a criança, e o tipo do arquivo que ele entrega. */
+export interface ArtSlotFiller {
+  blockId: string
+  replaces: string | null
+  /** `image` (desenho do Pinta) ou `model3d` (modelo do Molda). */
+  assetKind: 'image' | 'model3d'
+}
+
 /**
- * O bloco de Pinta que preenche cada vaga para a CRIANÇA: o primeiro em ordem de curso (módulo,
- * aula, parte, bloco) entre os de aula PUBLICADA. Lê os mesmos blocos da conferência
+ * O bloco de Pinta (ou de Molda) que preenche cada vaga para a CRIANÇA: o primeiro em ordem de
+ * curso (módulo, aula, parte, bloco) entre os de aula PUBLICADA. Lê os mesmos blocos da conferência
  * (`listArtSlotBlocks`: sem arquivados, com a parte da aula), então a autoria e a aula escolhem o
  * mesmo desenho (review de 29/10/2026: a busca antiga pegava bloco arquivado e ignorava a parte).
  */
 export function artSlotFillers(
   blocks: readonly ArtSlotCourseBlock[],
   names: readonly string[],
-): Map<string, { blockId: string; replaces: string | null }> {
-  const fillers = new Map<string, { blockId: string; replaces: string | null }>()
+): Map<string, ArtSlotFiller> {
+  const fillers = new Map<string, ArtSlotFiller>()
   const ordered = blocks
-    .filter((block) => block.kind === 'pinta' && block.published !== false)
+    .filter((block) => isArtSlotFiller(block) && block.published !== false)
     .sort((a, b) => compareArtSlotOrder(a.order, b.order))
   for (const block of ordered) {
-    if (block.kind !== 'pinta' || !names.includes(block.slot.name)) continue
+    if (!isArtSlotFiller(block) || !names.includes(block.slot.name)) continue
     if (!fillers.has(block.slot.name))
-      fillers.set(block.slot.name, {
-        blockId: block.blockId,
-        replaces: block.slot.replaces ?? null,
-      })
+      fillers.set(
+        block.slot.name,
+        block.kind === 'molda'
+          ? { blockId: block.blockId, replaces: null, assetKind: 'model3d' }
+          : { blockId: block.blockId, replaces: block.slot.replaces ?? null, assetKind: 'image' },
+      )
   }
   return fillers
 }

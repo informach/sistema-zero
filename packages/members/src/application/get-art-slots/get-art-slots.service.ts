@@ -17,7 +17,13 @@ export interface ArtSlotView {
   mode: ArtSlotImportMode
   /** A imagem do jogo que o desenho substitui (o `replaces` da vaga no bloco de Pinta). */
   replaces: string | null
-  /** O `PintaAsset` da última entrega do PRÓPRIO perfil; `null` sem desenho entregue. */
+  /**
+   * O tipo do arquivo que preenche a vaga: `image` (desenho do Pinta: `asset` é o `PintaAsset`) ou
+   * `model3d` (modelo do Molda: `asset` é o `sceneToJson` da geração 2; o GLB nasce no navegador).
+   * `null` quando nenhum bloco publicado preenche a vaga.
+   */
+  assetKind: 'image' | 'model3d' | null
+  /** A última entrega do PRÓPRIO perfil no bloco que preenche a vaga; `null` sem entrega. */
   asset: unknown | null
 }
 
@@ -93,6 +99,7 @@ export class GetArtSlotsService {
             name: slot.name,
             mode: slot.mode,
             replaces: filler?.replaces ?? null,
+            assetKind: filler?.assetKind ?? null,
             asset: submission?.project ?? null,
           }
         }),

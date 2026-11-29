@@ -34,12 +34,18 @@ export const LESSON_BLOCK_KINDS = [
   'materials',
   'gift',
   'purchase',
+  'molda',
 ] as const
 
 export type LessonBlockKind = (typeof LESSON_BLOCK_KINDS)[number]
 
 /** Kinds que compartilham o fluxo e a persistência de entrega de projeto. */
-export type SubmissionBlockKind = Extract<LessonBlockKind, 'studio' | 'pinta'>
+export type SubmissionBlockKind = Extract<LessonBlockKind, 'studio' | 'pinta' | 'molda'>
+
+/** O kind é de um bloco com entrega ao professor (Estúdio, Pinta ou Molda)? */
+export function isSubmissionBlockKind(kind: string): kind is SubmissionBlockKind {
+  return kind === 'studio' || kind === 'pinta' || kind === 'molda'
+}
 
 /**
  * Teto do RECADO da entrega ao professor (Estúdio, Pinta e galeria), em caracteres. É o
@@ -644,6 +650,25 @@ export function remapBlockAttachmentIds<T extends { kind: string }>(
   return content
 }
 
+/**
+ * Teto do JSON do modelo 3D do bloco de Molda (a entrega: `sceneToJson` de
+ * `@sistemazero/molda/scene-document`). Abaixo do teto de corpo do gateway (2 MB), como o Pinta:
+ * a entrega atravessa a borda. Folgado para um modelo de aula (o teto de triângulos do professor
+ * vem antes) e não para a pintura de folhas inteiras em RGBA.
+ */
+export const MAX_MOLDA_LESSON_CHARS = 1_800_000
+
+/**
+ * Bloco MOLDA (29/11/2026): a oficina 3D embarcada na aula. Diferente do Pinta, NÃO há documento
+ * autorado: o professor escolhe só como começa (vazio ou um modelo pronto do Molda), o nome do
+ * modelo, a faixa de ferramentas e o teto de triângulos. O documento nasce no navegador da criança.
+ * A criança ENVIA o modelo (o `MoldaSceneDocument` serializado) e isso BLOQUEIA a conclusão da aula,
+ * como no Estúdio e no Pinta. Forma e régua em `@sistemazero/core/learning` (`molda-block.ts`).
+ *
+ * Sem galeria e sem cadeia nesta versão.
+ */
+export type MoldaBlock = import('@sistemazero/core/learning').MoldaLessonBlock
+
 /** União discriminada por `kind` — o conteúdo guardado na coluna `lesson_blocks.content`. */
 export type LessonBlockContent =
   | InteractiveBlock
@@ -657,6 +682,7 @@ export type LessonBlockContent =
   | EbookBlock
   | StudioBlock
   | PintaBlock
+  | MoldaBlock
   | CertificateBlock
   | ComingSoonBlock
   | MaterialsBlock
@@ -664,8 +690,9 @@ export type LessonBlockContent =
   | PurchaseBlock
 
 /**
- * O bloco TRAVA a conclusão da aula? Estúdio e Pinta SEMPRE travam (exigem envio —
- * `STUDIO_GATE_NOT_SUBMITTED` / `PINTA_GATE_NOT_SUBMITTED`, ver mark-lesson-complete);
+ * O bloco TRAVA a conclusão da aula? Estúdio, Pinta e Molda SEMPRE travam (exigem envio —
+ * `STUDIO_GATE_NOT_SUBMITTED` / `PINTA_GATE_NOT_SUBMITTED` / `MOLDA_GATE_NOT_SUBMITTED`, ver
+ * mark-lesson-complete);
  * "em breve" SEMPRE trava (a
  * aula ainda está sendo montada); quiz só trava COM nota de corte (`passingScore`). Os
  * demais (texto/vídeo/imagem/áudio/embed/ebook/quiz de fixação/materiais) são conteúdo livre —
@@ -676,7 +703,8 @@ export type LessonBlockContent =
  * obrigatório em seção anterior, e a primeira emissão confere a progressão no servidor.
  */
 export function isCompletionGatingBlock(content: LessonBlockContent): boolean {
-  if (content.kind === 'studio' || content.kind === 'pinta') return content.purpose !== 'experiment'
+  if (content.kind === 'studio' || content.kind === 'pinta' || content.kind === 'molda')
+    return content.purpose !== 'experiment'
   if (content.kind === 'interactive') return content.required
   if (content.kind === 'coming_soon') return true
   if (content.kind === 'quiz') return content.passingScore !== undefined

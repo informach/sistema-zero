@@ -12,6 +12,7 @@ export * from './legacy-layout'
 export * from './legacy-studio-solutions'
 export * from './lesson-project-examples-gate'
 export * from './manifest-quiz'
+export * from './molda-block'
 export * from './objective-entry-report'
 export * from './prediction-context'
 export * from './project-execution'
@@ -33,6 +34,7 @@ import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
 import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
+import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
 import { isLearningPredictionContext, type LearningPredictionContext } from './prediction-context'
 import {
   castText,
@@ -941,10 +943,12 @@ export function validateLessonSections(
     if (
       section.workspaceBlockId &&
       !blocks.some(
-        (b) => b.id === section.workspaceBlockId && (b.kind === 'studio' || b.kind === 'pinta'),
+        (b) =>
+          b.id === section.workspaceBlockId &&
+          (b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda'),
       )
     )
-      return 'O espaço de trabalho deve ser um Estúdio ou Pinta desta aula.'
+      return 'O espaço de trabalho deve ser um Estúdio, Pinta ou Molda desta aula.'
     if (section.workspaceBlockId && section.externalTool)
       return 'Escolha um espaço de trabalho incorporado ou uma ferramenta externa.'
   }
@@ -999,6 +1003,8 @@ export interface LearningManifest {
               /** A vaga de arte que este desenho preenche. */
               artSlot?: PintaArtSlot
             }
+          /** Modelagem 3D (29/11/2026): sem documento, só como começa. Ver `molda-block.ts`. */
+          | MoldaLessonBlock
           | import('../commerce').CommerceBlock
           | { kind: 'materials'; title?: string; items: unknown[]; bookPreview?: boolean }
           | {
@@ -1078,6 +1084,7 @@ function isManifestContent(content: unknown): boolean {
         ].includes(content.initialAsset.kind) &&
         (content.gallery === undefined || isGalleryDeliveryConfig(content.gallery, 'pinta')))
     )
+  if (content.kind === 'molda') return moldaLessonBlockIssue(content) === null
   if (content.kind === 'materials')
     return (
       (content.title === undefined || text(content.title, 120)) &&

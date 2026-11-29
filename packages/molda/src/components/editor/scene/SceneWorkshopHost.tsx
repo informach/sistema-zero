@@ -27,6 +27,8 @@ export function SceneWorkshopHost({
   resyncToStudio,
   canResyncToStudio,
   onCompletionControlChange,
+  exitable = true,
+  onEditorChange,
 }: {
   store: UseStore
   initialId?: string | null
@@ -37,6 +39,13 @@ export function SceneWorkshopHost({
   resyncToStudio?: ResyncToStudio
   canResyncToStudio?: (id: string) => Promise<boolean>
   onCompletionControlChange?: (control: MoldaCompletionControl | null) => void
+  /**
+   * `false` = UM documento só (o bloco de aula, `@sistemazero/molda/lesson`): sem o botão de sair
+   * da oficina e sem a volta à lista de criações quando a abertura falha. Default `true`.
+   */
+  exitable?: boolean
+  /** O editor do documento aberto (`null` ao fechar). É assim que o bloco de aula lê e salva. */
+  onEditorChange?: (editor: SceneEditorStore | null) => void
 }) {
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),
@@ -72,6 +81,11 @@ export function SceneWorkshopHost({
     })
     return () => onCompletionControlChange(null)
   }, [current, onCompletionControlChange, scope])
+  useEffect(() => {
+    if (!onEditorChange || !current) return
+    onEditorChange(current.editor)
+    return () => onEditorChange(null)
+  }, [current, onEditorChange])
   const failed = failure?.scope === scope && failure.id === id
   const root = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -169,7 +183,7 @@ export function SceneWorkshopHost({
           recovery={current.editor.recovery}
           viewportFactory={viewportFactory}
           theme={theme}
-          onExit={leave}
+          onExit={exitable ? leave : undefined}
           {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
         />
       ) : failed ? (
@@ -177,7 +191,7 @@ export function SceneWorkshopHost({
           <p role="alert" tabIndex={-1}>
             {COPY.scene.openError}
           </p>
-          <Button onClick={() => choose(null)}>{COPY.scene.exit.open}</Button>
+          {exitable && <Button onClick={() => choose(null)}>{COPY.scene.exit.open}</Button>}
         </div>
       ) : (
         <p role="status" className="p-6">

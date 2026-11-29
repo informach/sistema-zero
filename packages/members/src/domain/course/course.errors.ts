@@ -222,6 +222,29 @@ export class PintaGateNotSubmittedError extends DomainError {
   }
 }
 
+/** Bloco de Molda inexistente na aula (ou o bloco não é um Molda). → 404. */
+export class MoldaBlockNotFoundError extends DomainError {
+  readonly code = 'MOLDA_BLOCK_NOT_FOUND'
+  constructor(message = 'Atividade do Molda não encontrada') {
+    super(message)
+  }
+}
+
+/** Aula tem bloco de Molda cujo modelo ainda não foi enviado — conclusão bloqueada. → 409. */
+export class MoldaGateNotSubmittedError extends DomainError {
+  readonly code = 'MOLDA_GATE_NOT_SUBMITTED'
+  constructor(message = 'Envie o seu modelo 3D para o professor para poder concluir a aula') {
+    super(message)
+  }
+}
+
+/** O 404 que nomeia a ferramenta do bloco com entrega (Estúdio, Pinta ou Molda). */
+export function submissionBlockNotFoundError(kind: 'studio' | 'pinta' | 'molda'): DomainError {
+  if (kind === 'pinta') return new PintaBlockNotFoundError()
+  if (kind === 'molda') return new MoldaBlockNotFoundError()
+  return new StudioBlockNotFoundError()
+}
+
 /**
  * Dois blocos de Pinta da MESMA cadeia (`chain`), no mesmo curso, com TIPOS de desenho
  * diferentes. → 409, na AUTORIA (nunca na criança).

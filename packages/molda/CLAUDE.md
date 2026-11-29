@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/molda
 
+## Bloco de aula: `./scene-document` e `./lesson` (29/11/2026)
+
+O bloco `molda` da aula (core `molda-block.ts`, members `molda-submission`). Sem documento no
+manifesto: o professor escolhe só como começa (vazio ou um dos `MOLDA_TEMPLATE_IDS`), o nome do
+modelo, a faixa de ferramentas e o teto de triângulos; o documento nasce no navegador da criança.
+
+- **`@sistemazero/molda/scene-document`** (`src/lesson/sceneDocument.ts`, PURO, na lista do
+  `assets/purity.test.ts`; é o que o members importa): `readSceneDocument(raw | texto)` →
+  `{status:'valid',document} | {status:'unsupported',version} | {status:'invalid',path,message}`
+  (nunca lança; aceita o objeto, o JSON de `sceneToJson` com pixels em base64 ou o texto dele),
+  `sceneFromJson` (doc ou `null`), `sceneToJson`, `sceneToJsonText`, `sceneTriangleCount` (o
+  `indexSceneDocument(...).triangleCount`, espelhos incluídos), `createLessonSceneDocument({start,
+  modelName, id?})` (envolve o `createSceneProject`; `id` fixa a identidade para o host reabrir o
+  MESMO rascunho por bloco + perfil), `MOLDA_TEMPLATE_IDS`/`isMoldaTemplateId`,
+  `MOLDA_LESSON_TOOL_TIERS` (= `MOLDA_TOOL_BANDS`, cumulativas) e `moldaLessonToolFamilies(tier)`,
+  `MOLDA_MAX_TRIANGLES`. ⚠️ Igualdade depois do JSON é pelo TEXTO: o zero com sinal volta `+0`.
+- **`@sistemazero/molda/lesson`** (`src/lesson/MoldaLesson.tsx`, React; reexporta o puro):
+  `<MoldaLesson initialDocument namespace allowTools? toolAccess? maxTriangles? readOnly? onChange?
+  theme? viewportFactory? handleRef?>`. Banco PRÓPRIO por bloco + perfil
+  (`getMoldaGenerationStore(namespace)`), isolado da galeria. Semeadura CONDICIONAL (o que o banco
+  já tem vence o `initialDocument`; lápide é restaurada). `initialDocument` é lido uma vez e saneado
+  na borda (`null` vira recado de autoria, falha do banco vira "recarregue"). Monta o
+  `SceneWorkshopHost` com `exitable={false}` (sem "Meus projetos" e sem a volta à lista) e
+  `onEditorChange`. `onChange` só em revisão SALVA (identidade do `savedAsset`, nunca ao abrir).
+  `MoldaLessonHandle`: `getDocument()` (vivo) e `flush()` → `{document, json} | null` (`null` =
+  não confirmou; não enviar). `allowTools` corta pelas faixas e cruza com o `toolAccess` do host;
+  `readOnly` = todas as famílias trancadas (a trava de autoria, não um visualizador). O contador
+  "N de M triângulos" e o aviso de teto ficam acima da oficina; quem recusa é o servidor.
+- `SceneWorkshopHost` ganhou `exitable?` (default `true`) e `onEditorChange?`.
+- Testes: `lesson/sceneDocument.test.ts`, `lesson/MoldaLesson.test.tsx` (fake-indexeddb, sem
+  WebGL) e `lesson/core-conformance.test.ts` (as cópias do core, lidas por caminho relativo).
+  `src/lesson` está no lote `test:3`.
+
 ## Modelo com MOLDE pedido pelo host (28/10/2026, o Arquipélago)
 
 `MoldaHostAdapter.initialModel?: MoldaInitialModel` (`{name, box: {width, height, depth, name?}}`

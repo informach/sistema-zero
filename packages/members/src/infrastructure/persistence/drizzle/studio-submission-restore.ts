@@ -1,3 +1,4 @@
+import { readSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import type { PgClient } from './db'
 
@@ -106,8 +107,8 @@ export async function restoreStudioSubmissions(
         skip('bloco não existe')
         continue
       }
-      if (block.kind !== 'studio' && block.kind !== 'pinta') {
-        skip(`bloco é ${block.kind}, não studio/pinta`)
+      if (block.kind !== 'studio' && block.kind !== 'pinta' && block.kind !== 'molda') {
+        skip(`bloco é ${block.kind}, não studio/pinta/molda`)
         continue
       }
       let projectToInsert: unknown = item.project
@@ -116,6 +117,13 @@ export async function restoreStudioSubmissions(
           skip('project não é um objeto com `files`')
           continue
         }
+      } else if (block.kind === 'molda') {
+        const read = readSceneDocument(item.project)
+        if (read.status !== 'valid') {
+          skip('project não é um modelo válido do Molda')
+          continue
+        }
+        projectToInsert = sceneToJson(read.document)
       } else {
         const asset = pintaAssetFromWire(item.project)
         if (!asset) {
