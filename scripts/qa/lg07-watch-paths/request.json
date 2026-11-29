@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "apply",
   "qualifiedSource": "6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2",
   "canonicalRun": 46284221561,
   "canonicalValidationAttempt": 1,
@@ -7,6 +7,6 @@
   "expectedGuardSha256": "7aba0499bb62e788561dca896ec4bce3b439ee77c6f635a47cacafd2eeff2bf8",
   "target": "staging",
   "skipDeploys": true,
-  "approvedVerificationRun": null,
-  "approvedVerificationSource": null
+  "approvedVerificationRun": 46294006996,
+  "approvedVerificationSource": "ba89f8271e99801ec487b84fb99eadf7e332ea97"
 }
