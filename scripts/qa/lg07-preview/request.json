@@ -21,6 +21,7 @@
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
   },
-  "mode": "full",
-  "purpose": "Exact host iframe permissions/focus and protected-course executor; qualify unchanged product files from canonical candidate"
+  "mode": "public",
+  "purpose": "Targeted published-shell qualification with native Run/Stop gestures and focus diagnostics; product and local E2Es unchanged",
+  "localQualificationRun": 46246511053
 }

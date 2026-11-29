@@ -55,6 +55,16 @@ function bootstrap(url, permissions) {
       frame.contentWindow.postMessage(value, origin)
     },
   }
+  for (const label of ['Rodar LG07', 'Parar LG07']) {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.addEventListener('click', () => {
+      const pending = window.lg07.pending
+      if (!pending) throw Error('No requested document')
+      window.lg07.load(pending.doc, pending.seq)
+    })
+    document.body.append(button)
+  }
   addEventListener('message', (event) => {
     if (event.source !== frame.contentWindow || event.origin !== origin) return
     const data = event.data
@@ -81,7 +91,10 @@ function game(seq) {
     parentReadable = Boolean(parent.document)
   } catch {}
   parent.postMessage({ type: 'sz-shell:loaded', seq: 999 }, '*')
-  parent.postMessage({ type: 'lg07:child', seq, parentReadable }, '*')
+  parent.postMessage(
+    { type: 'lg07:child', seq, parentReadable, initiallyFocused: document.hasFocus() },
+    '*',
+  )
   addEventListener('message', (event) => {
     if (event.data?.type === 'lg07:input')
       parent.postMessage({ type: 'lg07:input', seq, value: event.data.value }, '*')
@@ -139,6 +152,9 @@ try {
   for (const parentOrigin of config.origins) {
     const fixtureUrl = parentOrigin + '/__lg07_qa__/preview'
     const context = await browser.newContext()
+    let page
+    const errors = []
+    const consoleMessages = []
     try {
       await context.route('**/*', async (route) => {
         const url = route.request().url()
@@ -155,18 +171,27 @@ try {
         if (url === shellUrl) return route.continue()
         return route.abort()
       })
-      const page = await context.newPage()
-      const errors = []
+      page = await context.newPage()
+      page.on('console', (message) => {
+        if (consoleMessages.length < 25)
+          consoleMessages.push({ type: message.type(), text: message.text() })
+      })
       page.on('pageerror', (error) => errors.push(error.message))
       await page.goto(fixtureUrl)
       await page.bringToFront()
       await page.waitForFunction(() => window.lg07?.state.ready, null, { timeout: 15000 })
       const captures = []
       for (const seq of [1, 3]) {
-        await page.evaluate(({ doc, seq }) => window.lg07.load(doc, seq), {
-          doc: program(seq),
-          seq,
-        })
+        await page.evaluate(
+          ({ doc, seq }) => {
+            window.lg07.pending = { doc, seq }
+          },
+          {
+            doc: program(seq),
+            seq,
+          },
+        )
+        await page.getByRole('button', { name: 'Rodar LG07', exact: true }).click()
         await page.waitForFunction(
           (seq) =>
             window.lg07.state.child.some((x) => x.seq === seq) &&
@@ -208,9 +233,13 @@ try {
         assert.deepEqual(capture.rgb, [0, 128, 0])
         captures.push({ seq, ...capture })
         if (seq === 1) {
-          await page.evaluate(() =>
-            window.lg07.load('<!doctype html><body style="background:white"></body>', 2),
-          )
+          await page.evaluate(() => {
+            window.lg07.pending = {
+              doc: '<!doctype html><body style="background:white"></body>',
+              seq: 2,
+            }
+          })
+          await page.getByRole('button', { name: 'Parar LG07', exact: true }).click()
           await page.waitForFunction(() => window.lg07.state.loaded.includes(2), null, {
             timeout: 15000,
           })
@@ -231,6 +260,37 @@ try {
         firefoxNativeKeyboardProof:
           browserName === 'firefox' ? 'preview-shell.spec.ts WebDriver case' : null,
       })
+    } catch (error) {
+      const state = await page
+        ?.evaluate(() => ({
+          state: window.lg07?.state,
+          hasFocus: document.hasFocus(),
+          active: {
+            tag: document.activeElement?.tagName,
+            title: document.activeElement?.getAttribute('title'),
+          },
+        }))
+        .catch(() => null)
+      await fs.writeFile(
+        new URL(
+          '../../../.cache/lg07/public-' + target + '-' + browserName + '-failure.json',
+          import.meta.url,
+        ),
+        JSON.stringify(
+          {
+            at: new Date().toISOString(),
+            parentOrigin,
+            browserName,
+            error: error.message,
+            state,
+            errors,
+            consoleMessages,
+          },
+          null,
+          2,
+        ) + '\n',
+      )
+      throw error
     } finally {
       await context.close()
     }
@@ -246,6 +306,9 @@ const receipt = {
   workflow: Number(process.env.GITHUB_RUN_ID),
   workflowSource: process.env.GITHUB_SHA,
   candidateSource: request.candidateSource,
+  localFunctionalQualificationRun:
+    request.localQualificationRun ?? Number(process.env.GITHUB_RUN_ID),
+  mode: request.mode,
   functionalSource: config.functionalSource,
   shellSha256: createHash('sha256').update(bytes).digest('hex'),
   exactCorePage: true,

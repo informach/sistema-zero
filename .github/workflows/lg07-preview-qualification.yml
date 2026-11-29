@@ -18,10 +18,10 @@ jobs:
       - id: read
         shell: bash
         run: |
-          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red','diagnostic'].includes(r.mode??'full'))throw Error('Invalid mode');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\n')"
+          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red','diagnostic','public'].includes(r.mode??'full'))throw Error('Invalid mode');if(r.mode==='public'&&!Number.isSafeInteger(r.localQualificationRun))throw Error('Previous local qualification run required');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\n')"
   contracts:
     needs: request
-    if: needs.request.outputs.target == 'staging'
+    if: needs.request.outputs.target == 'staging' && needs.request.outputs.mode != 'public'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -48,7 +48,7 @@ jobs:
           done
   ubuntu-contracts:
     needs: request
-    if: needs.request.outputs.target == 'staging'
+    if: needs.request.outputs.target == 'staging' && needs.request.outputs.mode != 'public'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -77,7 +77,7 @@ jobs:
         run: sudo apt-get --error-on=any update
   browsers:
     needs: request
-    if: needs.request.outputs.mode == 'full'
+    if: needs.request.outputs.mode == 'full' || needs.request.outputs.mode == 'public'
     strategy:
       fail-fast: false
       matrix:
@@ -103,11 +103,11 @@ jobs:
       - working-directory: packages/studio
         run: bunx playwright install --with-deps ${{ matrix.browser }}
       - name: Apontar o executor real das aulas protegidas
-        if: matrix.browser == 'chromium' && needs.request.outputs.target == 'staging'
+        if: matrix.browser == 'chromium' && needs.request.outputs.target == 'staging' && needs.request.outputs.mode != 'public'
         working-directory: packages/studio
         run: node -e "const p=require('playwright-core').chromium.executablePath();require('node:fs').appendFileSync(process.env.GITHUB_ENV,'SZ_CHECK_CHROMIUM='+p+'\n')"
       - name: Casca, mensagens, teclado, segurança e programas hostis
-        if: needs.request.outputs.target == 'staging'
+        if: needs.request.outputs.target == 'staging' && needs.request.outputs.mode != 'public'
         working-directory: packages/studio
         env:
           BROWSER: ${{ matrix.browser }}
