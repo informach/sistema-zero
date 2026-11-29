@@ -1,0 +1,50 @@
+name: LG07 — integração recebida das telas Molda
+on:
+  push:
+    branches: [ops/lg07-institutions-types-20261129]
+    paths: [.github/workflows/lg07-completed-molda-integration.yml]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    name: immutable-runtime-and-molda-consumers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 6322ad49a664a794ac39ee158583ce33f347b99a
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Conferir perfil e contratos canônicos sem regeneração
+        run: bun run --cwd packages/studio-runtime check:validation-profile
+      - name: Preservar impressões digitais Studio, Pinta e Molda
+        working-directory: packages/core
+        run: bun test tests/submission-up-to-date.test.ts
+      - name: Consumidores Molda no subpath único, BFF e fluxo de envio
+        working-directory: packages/member-shell
+        run: bun test tests/molda-lesson.test.ts tests/molda-block.test.ts tests/molda-submission-routes.test.ts
+      - name: Materiais gerados intactos
+        run: git diff --exit-code -- packages/studio-runtime packages/core/src/studio
+  types:
+    name: types (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, members, molda, studio, member-shell, community, community-kids, admin, api-gateway]
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 6322ad49a664a794ac39ee158583ce33f347b99a
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Checar tipos depois da conclusão das telas
+        run: bun run --cwd packages/${{ matrix.package }} typecheck
