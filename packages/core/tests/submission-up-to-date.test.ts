@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test'
 import {
   canonicalJson,
   isContentFingerprint,
-  moldaContentFingerprint,
   pintaContentFingerprint,
   sha256Hex,
   studioContentFingerprint,
 } from '../src/creations'
+import { moldaContentFingerprint } from '../src/creations/molda-content-fingerprint'
 import {
   defaultLessonSection,
   isSectionCompletion,

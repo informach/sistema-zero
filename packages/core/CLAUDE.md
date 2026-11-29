@@ -228,7 +228,7 @@ desconhecidas recusadas, vaga com exploração recusada), `MOLDA_LESSON_TEMPLATE
 (`SubmissionWorkspaceKind`), nos requisitos (`MOLDA_GATE_NOT_SUBMITTED`, `moldaState`), no layout
 legado e no `CHILD_ONLY_BLOCK_KINDS`. Vagas: `MoldaArtSlot`/`moldaArtSlotIssue`, a variante `molda`
 de `ArtSlotCourseBlock`, `modelNames?` no Estúdio e as chaves novas `replace-model:<jogo>:<vaga>`
-(as antigas não mudaram). `moldaContentFingerprint` (`v1:`, sem id/nome/datas/`thumb`, só
+(as antigas não mudaram). `moldaContentFingerprint` (subpath próprio `@sistemazero/core/creations/molda-content-fingerprint`; `v1:`, sem id/nome/datas/`thumb`, só
 `formatVersion: 2`) e `CreationStorageTool` `lesson-molda`.
 
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
@@ -1270,3 +1270,13 @@ ao próprio caso. `restart-case` continua sendo uma ação de interação nas ce
 `VERIFIED_PERIOD | REVIEW_REQUIRED`, sem dependência de framework. Período desconhecido
 não vira concessão. `core/time.addUtcCalendarMonths` preserva a regra de calendário do
 Members. A data financeira `paidAt` não substitui o início original de cobrança atrasada.
+
+## Fronteira do fingerprint Molda e do contrato Python (LG07, 29/11/2026)
+
+O cálculo Molda tem uma única implementação em src/creations/molda-content-fingerprint.ts.
+Importe pelo subpath específico, sem reexportá-lo no barrel src/creations/index.ts. O módulo
+content-fingerprint.ts de Studio/Pinta conserva seus bytes: o contrato Python assinado o empacota.
+Acréscimos não usados também mudam composição/minificação, como demonstrou o CI. O módulo Molda
+reutiliza canonicalJson/sha256Hex; mantém v1 e a exclusão de id/nome/datas/miniatura. O teste de
+Envio em dia importa a função pelo arquivo próprio. Qualificar perfil sem regeneração e as
+impressões digitais no GitHub; não excluir entradas da assinatura nem trocar imagem por acaso.
