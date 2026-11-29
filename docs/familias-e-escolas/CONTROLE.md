@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 17 no push; o próximo é o 18, conjuntos de aulas e motor de tarefa e plano.
+- **Lote atual:** 18 no push; o próximo é o 19, área das instituições.
 - **Situação:** Lotes 0 a 11 na staging com o CI VERDE (run `46220919006`). Lote 12 no ar (`e76051e37`); o CI dele caiu SÓ num teste do Admin do Lote 11 (`institutions-bff.test.ts`), por vazamento de `mock.module` entre arquivos, consertado em `2b940d0f1`. Lote 13 revisado, indo para o push junto com este controle. O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. ⚠️ Os runs são cancelados quando chega outro push (inclusive de outras sessões): conferir o run do último sha. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).
-- **Próximo passo exato:** conferir o CI do push do Lote 17 (que leva também os Lotes 14 a 16, ainda sem um typecheck completo por causa dos cancelamentos); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`) e conferir a marca do Mural dos Criadores depois da `0027`; depois o Lote 18 pela seção dele em `PLANO.md`. Segue pendente o teste de ponta a ponta na staging dos Lotes 11 e 14 a 17.
-- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 17.
+- **Próximo passo exato:** conferir o CI do push do Lote 18 (que leva também os Lotes 14 a 17, ainda sem um typecheck completo por causa dos cancelamentos); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`) e conferir a marca do Mural dos Criadores depois da `0027` do hub; depois o Lote 19 pela seção dele em `PLANO.md`. Segue pendente o teste de ponta a ponta na staging dos Lotes 11 e 14 a 18.
+- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 18.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -36,8 +36,8 @@
 | 14 | Página do código e inscrição (B1, B3, B4, E1) | push | `378b1a876` | testes verdes; typecheck a conferir | E1, B3 e B4; B1 fica para o Lote 28. Os testes passaram no run `46247189900` (no `94c46cf67`, que inclui o lote); os runs seguintes foram cancelados por pushes de outras sessões antes de o typecheck terminar. O build do Kids recusou um tipo do member-shell (`source.enrollment` opcional), consertado por outra sessão em `94c46cf67`. Bateria de isolamento verde em Postgres descartável. Termo do plano pelo código para a Helena conferir. |
 | 15 | Conta e Planos (B8, B9) | push | `3d321857c` | a conferir no push do Lote 16 | Lote de dinheiro. Troca na hora só para subir; o resto vira pedido guardado. O run `46253036145` foi cancelado nas suítes por pushes de outras sessões; o e2e do Kids recusou um tipo em `conta-planos.test.tsx`, consertado por outra sessão (`c51f0a8c6`). Termos do plano pelo código e do perfil extra para a Helena conferir. |
 | 16 | Cortesia e contagem (E6) | push | `40bff7974` + `fffc5d54b` | a conferir no push do Lote 17 | A instituição vê só o número de famílias que pagam pelo código; a cada 20, uma cortesia. O run `46261705727` caiu no build do Kids por um tipo no `codigo-cortesia.test.tsx` (consertado em `fffc5d54b`) e por erros de outra sessão (bloco de aula do Molda: `MOLDA_GATE_NOT_SUBMITTED`, conformidade do Molda e o contrato Python do studio-runtime). Os runs seguintes foram cancelados por pushes de outras sessões. `KIDS_COMMUNITY_URL` criada no `institutions` da staging. |
-| 17 | Mural da instituição (C4) | revisado | | | Um servidor do hub por instituição, acesso pelo vínculo (segmento por ano na escola; clínica desligada e com autorização da família), um jogo em um mural só (trocar move o post), a instituição tira do ar, publicar conta para a Jornada, a chave dos pais do Clube no hub. Migrations `0026`/`0027`/`0028` (hub) e `0007`/`0008` (institutions). |
-| 18 | Conjuntos de aulas e motor de tarefa e plano | a fazer | | | |
+| 17 | Mural da instituição (C4) | push | `f57a6a577` | a conferir no push do Lote 18 | Um servidor do hub por instituição, acesso pelo vínculo, um jogo em um mural só, a instituição tira do ar, a chave dos pais do Clube no hub. Migrations `0026`/`0027`/`0028` (hub) e `0007`/`0008` (institutions). |
+| 18 | Conjuntos de aulas e motor de tarefa e plano | revisado | | | Conjuntos no members (Admin › Conteúdo › Conjuntos); a rota das evidências de vários perfis, só leitura; tarefa e plano no institutions com RLS, o resultado no fim do prazo com três fatos. Só API: a criança e os pais não veem nada novo. Migrations `0180` (members, em cima da `0179` de outra sessão) e `0009`/`0010`/`0011` (institutions). |
 | 19 | Área das instituições (D6, E2–E5, B10) | a fazer | | | |
 | 20 | Recados da instituição (B11, C6, D5) | a fazer | | | |
 | 21 | Computador da instituição e crachá (A4, C1) | a fazer | | | |
@@ -441,10 +441,17 @@ Contrato em `contratos/lote-17-mural.md` (escrito por um agente, revisado aqui).
 - [ ] Na staging: uma escola e uma clínica em uso, a criança de cada uma vendo só o seu mural, publicar, trocar de mural, a clínica com a autorização da família, a instituição tirando do ar
 
 ### Lote 18: conjuntos de aulas e motor de tarefa e plano
-- [ ] Conjuntos no Admin
-- [ ] Rota interna de evidências em lote
-- [ ] Motor de tarefa e plano no `institutions`
-- [ ] Resultado no fim do prazo, com os três fatos
+Contrato em `contratos/lote-18-tarefas.md` (escrito por um agente, revisado aqui). Implementado em duas rodadas: o core primeiro, depois dois agentes em paralelo (A: members, institutions e borda; B: Admin). Regras adotadas 73 a 89 em `REGRAS-DE-NEGOCIO.md`.
+- [x] Core: conjuntos e evidências (`@sistemazero/core/lesson-sets`), o motor de tarefa e plano (`institutions/assignments.ts`), as réguas, os fatos, a nota e os textos
+- [x] Members: conjuntos (`0180` gerada em cima da `0179_molda_block` de outra sessão, trazida da remota para a árvore antes de gerar), autoria pelo Admin, as leituras internas e a rota das evidências de vários perfis, só leitura
+- [x] Instituições: tarefa e plano com RLS (`0009` gerada, `0010` `--custom`, FORCE), quem passa pelo vínculo, as rotas do espaço e a lista da equipe
+- [x] Instituições: andamento lido das evidências; resultado no fim do prazo com os três fatos, pelo ciclo com trava de sessão; atraso; sem prazo; nota
+- [x] Borda: rotas de autoria dos conjuntos, as do espaço, as internas do members no módulo e o consumidor `institutions`
+- [x] Admin: "Conteúdo › Conjuntos" e o bloco "Tarefas e planos" na página da instituição (só a lista, sem nomes, objetivo nem fatos)
+- [x] Bateria de isolamento das instituições com as tabelas novas em banco de verdade (39 casos, duas vezes; ela pegou um defeito do próprio agente: um `Date` cru num `sql` que falhava calado); o teste de banco do members confere que o ledger da gamificação, as conquistas e as matrículas não mudam com as leituras
+- [x] `code-review` em `high`: 2 importantes e 6 menores, corrigidos. Importantes: (1) prorrogar o prazo no meio da gravação deixava o resultado preso ao prazo antigo (agora a gravação é uma transação só, com a tarefa travada, e só grava se o prazo é o lido); (2) a tarefa que falha sempre ficava na frente da fila do ciclo (agora espera dobrada a cada falha, até 24 h, migration `0011_assignment_retry`). Menores: o corte do andamento antes da gravação, a criança que sai e volta, o rascunho sem inscrição pendente ou cancelada, a contagem do Admin no SQL, 20 s na rota de mudar a tarefa, aula de módulo arquivado fora do ar em todo lugar
+- ⚠️ **Decisões para a Helena:** (a) regra 85: a nota nos casos de borda (sem quiz, sem objetivo, uma casa decimal, não muda no atraso); (b) regra 83: "aceitar com atraso" ligado por padrão e a janela de 30 dias; (c) regra 79: a coordenação da clínica e da parceira não vê os fatos nem o objetivo do plano, e a mesma pessoa não pode ser coordenação e profissional da mesma clínica; (d) regra 86: o plano no Início da criança (C5) só chega no Lote 25 (a alternativa é trazer só esse cartão para o Lote 19); (e) "Já tinha feito, em agosto" no lugar do "Fez em casa" da D4, porque a plataforma não sabe onde a aula foi feita
+- ⚠️ Ressalvas do contrato (seção 17): as telas E3, E4, E2, a ficha da criança e a B10 (19); D2 e a sala do professor (24); D3, D4, C2, C3, C5, "Baixar a lista", "Onde a turma mais travou" e "ainda no posto Faísca" (25); a caixa da nota e o relatório da BNCC (31); turmas (24); os "fatos desta semana" (19); o apagamento dos 90 dias da grade (30); a exclusão de conta não alcança o `institutions`; reimportar um curso trocando os ids das aulas esvazia o conjunto; `saoPauloMidnight` lança no dia em que a meia-noite não existe (se o horário de verão voltar)
 
 ### Lote 19: área das instituições (D6, E2–E5, B10)
 - [ ] Escolher a área antes do login

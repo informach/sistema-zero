@@ -10,6 +10,7 @@ import {
   Gift,
   Headset,
   Inbox,
+  Layers,
   LayoutDashboard,
   LifeBuoy,
   type LucideIcon,
@@ -124,6 +125,8 @@ export const NAV_GROUPS: NavGroup[] = [
         },
       },
       { label: 'Desafio do mês', href: '/admin/professor/desafio', icon: Trophy },
+      // Famílias e Escolas, lote 18: os conjuntos de aulas que viram tarefa e plano combinado.
+      { label: 'Conjuntos', href: '/admin/conjuntos', icon: Layers },
       // Famílias e Escolas, lote 6: as seis habilidades e a marcação de cada curso.
       { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades', icon: Compass },
       { label: 'Jogo', href: '/admin/jogo', icon: Gamepad2 },

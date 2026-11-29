@@ -48,6 +48,13 @@ import type {
   LessonSection,
   ProjectObjectiveResult,
 } from '@sistemazero/core/learning'
+import {
+  LESSON_SET_MAX_LESSONS,
+  LESSON_SET_MEETINGS_MAX,
+  LESSON_SET_STATUSES,
+  LESSON_SET_TITLE_MIN,
+  type LessonSetStatus,
+} from '@sistemazero/core/lesson-sets'
 import type {
   LiveAssistanceView,
   LiveCohort,
@@ -596,6 +603,75 @@ export const lessonNavigation = members.table(
   (t) => [
     primaryKey({ columns: [t.userId, t.lessonId] }),
     index('lesson_navigation_account_idx').on(t.accountId),
+  ],
+)
+
+// ── Conjuntos de aulas (Famílias e Escolas, lote 18) ────────────────────────
+// Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2 e 7.1. O conjunto
+// é montado pela equipe no Admin, de UM curso Kids gravado para crianças (a regra "as aulas são do
+// curso do conjunto" mora no serviço: o banco não tem FK composta, que pediria índice novo em
+// `lessons`). Sem dado de criança: a exclusão de conta não muda. ⚠️ Não confundir com
+// `cenario_conjuntos` (Molda Cenários).
+/** A lista de um CHECK a partir do vocabulário do core (valores literais, sem aspas). */
+function sqlList(values: readonly string[]) {
+  return sql.raw(values.map((value) => `'${value}'`).join(', '))
+}
+
+export const lessonSets = members.table(
+  'lesson_sets',
+  {
+    id: uuid('id').primaryKey(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    title: varchar('title', { length: 120 }).notNull(),
+    description: varchar('description', { length: 300 }),
+    meetings: smallint('meetings'),
+    // Vocabulário do core (`LESSON_SET_STATUSES`): valor novo exige migration.
+    status: text('status').$type<LessonSetStatus>().notNull().default('rascunho'),
+    createdBy: uuid('created_by').notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('lesson_sets_course_idx').on(t.courseId),
+    index('lesson_sets_status_idx').on(t.status),
+    check('lesson_sets_status_check', sql`${t.status} in (${sqlList(LESSON_SET_STATUSES)})`),
+    check(
+      'lesson_sets_title_check',
+      sql`char_length(btrim(${t.title})) >= ${sql.raw(String(LESSON_SET_TITLE_MIN))}`,
+    ),
+    check(
+      'lesson_sets_meetings_check',
+      sql`${t.meetings} is null or ${t.meetings} between 1 and ${sql.raw(String(LESSON_SET_MEETINGS_MAX))}`,
+    ),
+  ],
+)
+
+/**
+ * As aulas do conjunto, na ordem da equipe. A FK da aula é EM CASCATA: a aula apagada sai do
+ * conjunto e nunca barra o apagar, sincronizar ou publicar de hoje (regra adotada 76).
+ */
+export const lessonSetItems = members.table(
+  'lesson_set_items',
+  {
+    setId: uuid('set_id')
+      .notNull()
+      .references(() => lessonSets.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id')
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    position: smallint('position').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.setId, t.lessonId] }),
+    unique('lesson_set_items_set_position_uq').on(t.setId, t.position),
+    check(
+      'lesson_set_items_position_check',
+      sql`${t.position} between 1 and ${sql.raw(String(LESSON_SET_MAX_LESSONS))}`,
+    ),
+    index('lesson_set_items_lesson_idx').on(t.lessonId),
   ],
 )
 
@@ -4021,6 +4097,8 @@ export const schema = {
   lessonAttachments,
   lessonStructures,
   lessonNavigation,
+  lessonSets,
+  lessonSetItems,
   lessonSectionProgress,
   lessonBlockProgress,
   learningAttempts,

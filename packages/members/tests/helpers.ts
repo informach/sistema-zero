@@ -187,6 +187,11 @@ export function buildApp(
     /** O leitor do "começaram o curso do presente" (Admin). */
     courseStarts?: import('../src/domain/ports/course-starts.port').CourseStartsReader
     skillsCoverage?: import('../src/domain/learning/skills-coverage').SkillsCoverageReader
+    /** Conjuntos de aulas e evidências (lote 18); sem eles, as rotas respondem 424. */
+    lessonSets?: Pick<
+      import('../src/interfaces/http/routes/lesson-sets.routes').LessonSetsRoutesDeps,
+      'admin' | 'catalog' | 'evidence'
+    >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
@@ -975,6 +980,11 @@ export function buildApp(
         fail: async () => false,
       }),
       hub,
+    },
+    lessonSets: {
+      requireAdminEnabled: opts.requireAdmin ?? false,
+      internalToken: opts.internalToken,
+      ...opts.lessonSets,
     },
     content: {
       requireAdminEnabled: opts.requireAdmin ?? false,

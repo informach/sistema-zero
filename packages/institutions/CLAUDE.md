@@ -11,14 +11,138 @@ Serviço das **instituições** (escolas, clínicas e projetos parceiros) da fre
 (DDD + Hexagonal, env Zod fail-fast, borda Elysia, testes em 4 camadas). O vocabulário (tipos,
 modos de contratação, situações, papéis, código, CNPJ) mora em `@sistemazero/core/institutions`.
 
-Estado (29/11/2026, lote 17): tabelas `institutions`, `institution_codes`, `invitations`,
+Estado (29/11/2026, lote 18): tabelas `institutions`, `institution_codes`, `invitations`,
 `staff_entries`, `enrollments`, `enrollment_plans` e, desde o lote 16, `courtesy_counts`,
-`courtesies` e `courtesy_grants`; rotas da EQUIPE do Sistema Zero (cadastro, códigos, entrada com
+`courtesies` e `courtesy_grants` e, desde o lote 18, `assignments`, `assignment_recipients` e
+`assignment_results` (a tarefa e o plano combinado); rotas da EQUIPE do Sistema Zero (cadastro, códigos, entrada com
 motivo, pessoas, convites e o plano de cortesia), as de quem foi convidado (consulta pública e
 aceite), as da inscrição da família pelo código (consulta do código, família, funil e o aceite da
 cortesia) e as primeiras do ESPAÇO da instituição (o plano de cortesia, pelo vínculo). Lote 17: o
 interruptor do mural, a autorização da família e a sincronização com o hub. A tela da área das
 instituições é do lote 19.
+
+## A tarefa e o plano combinado (29/11/2026, Famílias e Escolas, lote 18)
+
+Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seções 4, 5,
+7.2, 8.2 e 15.3/15.4). Um motor, dois nomes: na escola é **tarefa**; na clínica e na parceira, **plano
+combinado** (`assignmentKindFor`). As réguas (`parseAssignmentInput`, `parseAssignmentPatch`,
+`assignmentPassCheck`), o acesso (`assignmentAccessFor`), os fatos (`assignmentRecipientFacts`), a nota,
+o atraso (`assignmentLateWindowOpen`, `assignmentLateResult`), as frases e as vistas moram em
+`@sistemazero/core/institutions` (`assignments.ts`); os conjuntos e as evidências, em
+`@sistemazero/core/lesson-sets` (o members guarda os conjuntos e lê as evidências).
+- **Banco:** `0009_assignments` (`db:generate`, `when` 1795966482636; o UNIQUE
+  `assignments_id_institution_uq` sai dentro do `CREATE TABLE`, antes das FKs compostas: nada a
+  reordenar), `0010_assignments_rls` (`--custom`, `when` 1795966499900) e, da revisão,
+  `0011_assignment_retry` (`when` 1795969168510), acima da `0008`. Vocabulário
+  em texto com CHECK (nenhum `ALTER TYPE`). Tabelas, todas com FORCE e as duas políticas:
+  - `assignments` (o espaço tem `SELECT, INSERT, UPDATE`): o RETRATO do conjunto (id e nome do
+    conjunto e do curso, `lesson_ids` e `lessons` jsonb `{id, number, title}`), `draft_profile_ids`
+    (as crianças do rascunho), `plan_profile_id` (o plano é de uma criança desde o rascunho), datas,
+    atraso, nota, campos do plano, `results_recorded_at`, `closed_at` e `result_attempts`. Únicos
+    parciais: o `request_id` por instituição e `assignments_open_plan_uq` (um plano aberto por
+    criança). CHECKs da 7.2, com a data e o motivo do fim conferidos SEPARADOS.
+  - `assignment_recipients` (`SELECT, INSERT`): gravadas ao passar, nunca mudam. FKs compostas para
+    a tarefa e para `enrollments (id, institution_id)` (a FK ignora a política: a de A nunca aponta
+    para a inscrição de B, nem pelo papel da equipe).
+  - `assignment_results` (só `SELECT` para o espaço): quem grava é o sistema, pelo papel da equipe.
+    CHECKs das faixas, de `did_lessons`, `met_objectives` (nulo sem objetivo), nota do quiz (nula sem
+    quiz) e das datas.
+- **⚠️ As duas portas** (`assignment.repository.ts`): `DrizzleAssignmentTenantRepository`
+  (`withInstitution`) NÃO filtra por `institution_id` (quem filtra é a política); o filtro do papel
+  (`AssignmentScopeFilter`: `proprias` = `created_by`; `atendidas` = o plano de criança cuja inscrição
+  confirmada tem o profissional) é de AUTORIZAÇÃO. `DrizzleAssignmentSystemRepository` (`withStaff`): o
+  ciclo, o Admin e a gravação, sempre pelo id da tarefa ou pela instituição pedida. As escritas
+  conferem as crianças NA MESMA transação (inscrição `confirmada`; o profissional só as que atende).
+  ⚠️ `Date` em filtro sempre pela coluna (`gt(enrollments.endedAt, cutoff)`): no `sql` cru o
+  postgres-js recebia o `Date` sem o serializador do drizzle e a consulta falhava calada (a bateria
+  pegou).
+- **Identidade** (`assignmentActor`, `auth.ts`, sobre o `staffLinkFor`): conta ativa, sem sessão de
+  perfil, Kids nem computador; nas escritas, sem suporte. Um vínculo da instituição no cabeçalho cujo
+  papel tenha acesso; com mais de um, vale o de maior alcance. O serviço recalcula o acesso com o tipo
+  do banco e, nas escritas (criar, mudar, passar, encerrar), confere o vínculo NA HORA no auth
+  (`checkStaffLink`: `active: false` → 403; auth fora → 502). A instituição precisa estar `em_uso`
+  para criar, passar e mudar (409 `INSTITUTION_UNAVAILABLE`); ler e encerrar, sempre.
+- **Serviço** `InstitutionAssignmentService` (nenhuma chamada HTTP dentro de transação; nenhum id de
+  perfil no log; nada escreve no members):
+  - `options`: o tipo, os conjuntos usáveis (`GET /members/internal/lesson-sets`), até 500 crianças
+    (com o plano aberto) e se a nota existe; members fora → 502.
+  - `create`: régua do core (a frase da nota sem a grade vira 409, o resto 400), o `requestId` repetido
+    devolve a mesma (200), o conjunto lido de novo (404 ou não usável → 409 `LESSON_SET_UNAVAILABLE`;
+    fora → 502), a nota pedida exige objetivo obrigatório ou quiz (`lessonSetGradable`, pela rota das
+    evidências; senão 409 `ASSIGNMENT_GRADING_NOT_ALLOWED`) e a transação.
+  - `get`: antes do resultado gravado, UMA leitura das evidências (aulas do retrato, perfis ativos,
+    `until` = agora); depois, o resultado gravado, sem chamar o members. Sem o members:
+    `progressUnavailable` e os fatos nulos. As aulas objetivo por objetivo só para o `profileId` ou
+    quando há uma criança. A coordenação da clínica e da parceira recebe 403 (a frase de
+    `Modelo.txt:214`); fora do alcance → 404.
+  - Quem a vista mostra: as ativas e, na ESCOLA, quem saiu com o resultado já gravado; na clínica e na
+    parceira, quem saiu some.
+  - `patch` (a tabela da 4.6, com `ctx.currentStartsAt`), `pass` (o retrato de novo, as crianças de
+    novo, `starts_at` nunca antes de agora) e `end` (o rascunho vira `descartada` e some das listas; a
+    ativa grava o resultado do instante logo depois, `recordNow`, melhor esforço; a encerrada devolve
+    igual).
+- **O resultado** (`recordFor`): as crianças ativas NO CORTE (`confirmed_at <= corte` e não
+  encerradas antes), o members com `until` = corte, `INSERT ... ON CONFLICT DO NOTHING` e
+  `results_recorded_at` só se nulo. No prazo, o corte é o prazo e a janela do atraso fica aberta (com o
+  atraso ligado, por 30 dias); encerrada, o corte é o instante de encerrar, ou o PRAZO se veio antes
+  (acréscimo ao contrato: assim o resultado de quem encerra depois do prazo, antes de o ciclo passar,
+  não conta o que veio depois do prazo), e fecha na gravação. Falha: `result_attempts` + 1 e a espera
+  até a próxima (item 2 abaixo); da 3ª em diante, `institutions.assignment.result_failing` (erro).
+- **O ciclo** (`application/assignment-cycle.ts`, molde do mural): 30 s depois do boot e a cada
+  `ASSIGNMENT_CYCLE_INTERVAL_MS` (padrão 300000 no código, `0` desliga, não vai ao painel; não sobe com
+  `NODE_ENV=test`), sob o lock de SESSÃO com a chave **`1818000000000018`**
+  (`ASSIGNMENT_CYCLE_LOCK_KEY`; conferido com `git grep`). Passos, cada um no próprio `try`: (1) prazos
+  vencidos (até 50, o mais antigo primeiro); (2) encerradas sem resultado; (3) o atraso (até 100, a
+  menos relida primeiro: `touch` move `updated_at`), relendo com `until` = agora só quem ainda não fez
+  ou não cumpriu e está ativo; "no prazo", "já tinha feito" e a nota não mudam. ⚠️ Na mesma volta, o
+  passo 3 já relê a tarefa que o passo 1 acabou de gravar.
+- **Consertos da revisão (code-review em high, 29/11/2026):**
+  1. **A gravação com a guarda do prazo** (`recordResultsOnce`): os resultados e a marca saem numa
+     transação só, com a linha da tarefa travada (`for update`), e só se o `due_at` ainda é o da
+     leitura (`stale`: um PATCH prorrogou enquanto o ciclo esperava o members; nada é gravado, a
+     volta é descartada e a seguinte grava com o prazo novo) e o resultado ainda não foi gravado
+     (`already`). O PATCH do prazo espera a trava e depois não acha mais a linha sem resultado (409).
+  2. **A espera entre as tentativas** (`0011_assignment_retry`, `db:generate`, `idx` 11, `when`
+     1795969168510: só a coluna `result_next_attempt_at`): a falha soma a tentativa e marca a próxima
+     depois de 5 min, 10, 20, ... até 24 h (`assignmentRetryDelayMs`); `pendingDue` e `pendingEnded`
+     só pegam as que já podem tentar. A tarefa que falha sempre (um 400 do members) sai da frente e
+     não segura as outras 49 do lote; da 3ª falha em diante, `institutions.assignment.result_failing`.
+  3. **O corte do detalhe antes de o ciclo gravar:** a encerrada lê até encerrar (ou até o prazo, se
+     veio antes, `endedCutoff`); a ativa vencida, até o prazo; o resto, até agora.
+  4. **Quem sai e volta** (inscrição nova confirmada) continua na tarefa: a vista, `recipientsAt` e
+     `lateTargets` decidem pela inscrição DO MESMO PERFIL na instituição, não pela que o destinatário
+     guardou.
+  5. As crianças (do rascunho e da tarefa) são lidas só das inscrições `confirmada` e `encerrada`: a
+     pendente e a cancelada (nome e ano) nunca aparecem no espaço.
+  6. `adminList` conta as fases no SQL (`count(*) filter (...)`, com o agora como texto ISO) e põe o
+     `limit` na consulta dos itens.
+  Provas: os casos novos em `tests/application/institution-assignment.service.test.ts` (25) e o caso
+  "lote 18 (revisão)" da bateria (39 de 39, duas vezes, num Postgres 16 descartável).
+- **Rotas** (o token interno e `private, no-store`): `assignment.routes.ts`, prefixo
+  `/institutions/space/:institutionId/assignments` (`GET /options`, `GET ''?state=abertas|encerradas`
+  com união de literais na query, `POST ''`, `GET /:assignmentId?profileId=`, `PATCH /:assignmentId`,
+  `POST /:assignmentId/pass` e `/end`) e, em `admin.routes.ts`, `adminAssignmentRoutes` (`GET
+  /institutions/admin/institutions/:id/assignments`, leitura da equipe: a contagem por fase e as 50 mais
+  novas, sem nomes, objetivo nem fatos). Montadas só com o serviço (`HttpDeps.assignments`). Erros
+  (`assignmentEnvelope` no `server.ts`): 400 `ASSIGNMENT_INVALID`, 404 `ASSIGNMENT_NOT_FOUND`, 409
+  `ASSIGNMENT_STATE`, `PLAN_ALREADY_OPEN`, `ASSIGNMENT_GRADING_NOT_ALLOWED`, `LESSON_SET_UNAVAILABLE` e
+  `INSTITUTION_UNAVAILABLE`; reaproveitados 401, 403, 502 `UPSTREAM_ERROR` e 400 `VALIDATION_ERROR`.
+- **Borda pelo serviço** (`gateway.client.ts`, HMAC `institutions`): `lessonSets()` e
+  `lessonSet(id)` (GET, corpo vazio na assinatura) e `lessonEvidence(input)` (POST); o cliente nulo
+  responde 502.
+- Testes: `tests/application/institution-assignment.service.test.ts` (o plano que mostra o andamento
+  lido das evidências, quem pode, o plano, a tarefa, o retrato, a tabela da 4.6, o ciclo com o relógio
+  falso e o Admin; falsos em `tests/fakes/in-memory-assignments.ts`: o banco com os CHECKs, os únicos e
+  as FKs compostas, as duas portas, o relógio, a trava e o members com as evidências e o corte),
+  `tests/integration/assignment-routes.test.ts`, os blocos do lote 18 em `tests/unit/gateway-client`,
+  `env` e `migrations-journal`, e a bateria `tests/db/isolation.test.ts` (as três tabelas na lista e na
+  semente; B não lê, grava nem muda; a FK composta também na equipe; o espaço não grava nem apaga
+  resultado; os únicos e os CHECKs; o fluxo inteiro com o SQL de verdade, as duas voltas do ciclo ao
+  mesmo tempo com o lock de verdade, o atraso e o fechamento; a prova por mutação dentro de uma
+  transação que volta atrás): rodada num Postgres 16 descartável em 29/11/2026, 38 de 38, duas vezes.
+  ⚠️ No Docker do Windows o `TRUNCATE` do `beforeEach` espera disco (`DataFileImmediateSync`) e passa
+  dos 5 s do bun: suba o banco descartável com `-c fsync=off -c synchronous_commit=off -c
+  full_page_writes=off`.
 
 ## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
 

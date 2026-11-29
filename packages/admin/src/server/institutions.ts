@@ -1,6 +1,7 @@
 import 'server-only'
 import type {
   IndicateCourtesyResult,
+  InstitutionAssignmentsAdminView,
   InstitutionCodeView,
   InstitutionCourtesyAdminView,
   InstitutionCourtesyItemView,
@@ -10,6 +11,8 @@ import type {
   InstitutionStaffEntryView,
   InstitutionView,
 } from '@sistemazero/core/institutions'
+import { institutionAssignmentsAdminViewOf } from '@/lib/institutions'
+import { normalizeUpstreamError } from '@/lib/upstream'
 import { type GatewayResponse, gatewayFetch } from './gateway'
 
 /**
@@ -213,4 +216,34 @@ export function setInstitutionMural(
   body: unknown,
 ): Promise<GatewayResponse<InstitutionMuralView>> {
   return gatewayFetch(path(id, '/mural'), { method: 'POST', body: pick(body, ['on', 'reason']) })
+}
+
+// ── Tarefas e planos (lote 18) ──────────────────────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 4.7, 10 e 12.2: só a
+// leitura da equipe. Sem nomes de crianças, sem o objetivo do plano e sem fatos (regra adotada 86).
+
+/**
+ * A contagem por fase e as 50 tarefas e planos mais novos da instituição. Em sucesso a vista é
+ * remontada campo a campo (`institutionAssignmentsAdminViewOf`): campo a mais nunca chega à tela, e
+ * resposta fora da forma vira 502 `UPSTREAM_ERROR`.
+ */
+export async function getInstitutionAssignments(
+  id: string,
+): Promise<
+  GatewayResponse<InstitutionAssignmentsAdminView | { error: { code: string; message: string } }>
+> {
+  const result = await gatewayFetch<unknown>(path(id, '/assignments'))
+  if (result.status >= 400)
+    return { status: result.status, body: normalizeUpstreamError(result.body) }
+  const view = institutionAssignmentsAdminViewOf(result.body)
+  if (view) return { status: result.status, body: view }
+  return {
+    status: 502,
+    body: {
+      error: {
+        code: 'UPSTREAM_ERROR',
+        message: 'A lista de tarefas e planos chegou fora do formato.',
+      },
+    },
+  }
 }

@@ -1,5 +1,11 @@
 import 'server-only'
+import {
+  isLessonSetStatus,
+  type LessonSetCourseOption,
+  type LessonSetView,
+} from '@sistemazero/core/lesson-sets'
 import type { StudioAuthoringOptions } from '@sistemazero/core/studio/authoring-catalog'
+import { LESSON_SET_NOT_FOUND_MESSAGE } from '@/lib/lesson-sets'
 import type { PensaFunnelView } from '@/lib/pensa-funnel'
 import type { MemberToolUsageView } from '@/lib/tool-usage'
 import type {
@@ -470,4 +476,90 @@ export function getTeacherThreadByContext(q: {
 /** Professor abre/continua uma conversa por CONTEXTO: `POST /members/admin/teacher-threads`. */
 export function postTeacherThread(body: unknown): Promise<GatewayResponse<TeacherThreadView>> {
   return gatewayFetch('/members/admin/teacher-threads', { method: 'POST', body })
+}
+
+// ── Conjuntos de aulas (Famílias e Escolas, lote 18) ─────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2.6, 10 e 14.3. A
+// leitura é da equipe; criar, mudar, publicar, arquivar e apagar são de Admin (a borda separa
+// `members-admin-lesson-sets-read|write`). Os corpos são remontados aqui só com os campos do
+// contrato: lixo do navegador não chega ao members. Id fora do uuid para no BFF (404).
+
+const LESSON_SETS = '/members/admin/lesson-sets'
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** O id de um conjunto (ou de um curso, no filtro) tem a forma de uuid? */
+export function isLessonSetId(value: string): boolean {
+  return UUID.test(value)
+}
+
+/** O 404 do BFF para um id fora do formato (o mesmo envelope e a mesma frase do members). */
+export function lessonSetNotFoundResponse(): GatewayResponse<{
+  error: { code: string; message: string }
+}> {
+  return {
+    status: 404,
+    body: { error: { code: 'LESSON_SET_NOT_FOUND', message: LESSON_SET_NOT_FOUND_MESSAGE } },
+  }
+}
+
+function pickFields(body: unknown, keys: readonly string[]): Record<string, unknown> {
+  const source =
+    body && typeof body === 'object' && !Array.isArray(body)
+      ? (body as Record<string, unknown>)
+      : {}
+  const out: Record<string, unknown> = {}
+  for (const key of keys) if (key in source) out[key] = source[key]
+  return out
+}
+
+const CREATE_LESSON_SET_FIELDS = ['courseId', 'title', 'description', 'meetings', 'lessonIds']
+const UPDATE_LESSON_SET_FIELDS = ['title', 'description', 'meetings', 'lessonIds', 'status']
+
+/**
+ * Os conjuntos, em todos os estados e com os avisos. O filtro só segue no formato certo: curso
+ * por uuid, estado do vocabulário (o resto vira "sem filtro").
+ */
+export function listLessonSets(filter: {
+  courseId?: string | null
+  status?: string | null
+}): Promise<GatewayResponse<{ sets: LessonSetView[] }>> {
+  const courseId = filter.courseId && isLessonSetId(filter.courseId) ? filter.courseId : undefined
+  const status = isLessonSetStatus(filter.status) ? filter.status : undefined
+  return gatewayFetch(LESSON_SETS, { query: { courseId, status } })
+}
+
+/** Os cursos gravados para crianças, com as aulas em ordem e o número de cada uma. */
+export function listLessonSetCourses(): Promise<
+  GatewayResponse<{ courses: LessonSetCourseOption[] }>
+> {
+  return gatewayFetch(`${LESSON_SETS}/courses`)
+}
+
+export function getLessonSet(id: string): Promise<GatewayResponse<{ set: LessonSetView }>> {
+  return gatewayFetch(`${LESSON_SETS}/${enc(id)}`)
+}
+
+/** Cria o conjunto (nasce rascunho): só curso, nome, descrição, encontros e aulas seguem. */
+export function createLessonSet(body: unknown): Promise<GatewayResponse<{ set: LessonSetView }>> {
+  return gatewayFetch(LESSON_SETS, {
+    method: 'POST',
+    body: pickFields(body, CREATE_LESSON_SET_FIELDS),
+  })
+}
+
+/** Muda o conjunto e o estado (publicar, arquivar, voltar a usar): o curso não muda. */
+export function updateLessonSet(
+  id: string,
+  body: unknown,
+): Promise<GatewayResponse<{ set: LessonSetView }>> {
+  return gatewayFetch(`${LESSON_SETS}/${enc(id)}`, {
+    method: 'PATCH',
+    body: pickFields(body, UPDATE_LESSON_SET_FIELDS),
+  })
+}
+
+/** Apaga o rascunho (204); o publicado se arquiva (409 `LESSON_SET_STATE`). */
+export function deleteLessonSet(id: string): Promise<GatewayResponse<unknown>> {
+  return gatewayFetch(`${LESSON_SETS}/${enc(id)}`, { method: 'DELETE' })
 }
