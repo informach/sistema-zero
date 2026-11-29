@@ -31,14 +31,14 @@ jobs:
       - name: Formatar e guardar somente a correção isolada
         run: |
           mkdir -p .cache/lg06/types-contract-proof
-          ./node_modules/.bin/biome check --write packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts
-          git diff --binary -- packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts > .cache/lg06/types-contract-proof/format.patch
-      - name: Conferir os nove pacotes afetados sem sobrepor compiladores
+          ./node_modules/.bin/biome check --write packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts packages/ui/src/components/ui/input.tsx packages/institutions/tests/application/institution-people.service.test.ts packages/institutions/tests/integration/people-routes.test.ts
+          git diff --binary -- packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts packages/ui/src/components/ui/input.tsx packages/institutions/tests/application/institution-people.service.test.ts packages/institutions/tests/integration/people-routes.test.ts > .cache/lg06/types-contract-proof/format.patch
+      - name: Conferir os dez pacotes afetados sem sobrepor compiladores
         env:
           NODE_OPTIONS: --max-old-space-size=6144
         run: |
           status=0
-          for pkg in core api-gateway hub institutions members admin community auth messaging; do
+          for pkg in core api-gateway hub institutions members admin community auth messaging ui; do
             (cd packages/"$pkg" && bun run typecheck) > .cache/lg06/types-contract-proof/typecheck-"$pkg".log 2>&1 || status=1
             tail -n 35 .cache/lg06/types-contract-proof/typecheck-"$pkg".log
           done
@@ -53,6 +53,7 @@ jobs:
           (cd packages/community && bun test tests/institution-invitation.test.tsx)
           (cd packages/institutions && bun test tests/application tests/unit tests/integration)
           (cd packages/messaging && bun test tests/institutions-copy.test.ts)
+          (cd packages/ui && bun test tests)
       - name: Conferir migrations e isolamento em bancos descartáveis
         env:
           PGPASSWORD: postgres
@@ -68,9 +69,9 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import {createHash} from 'node:crypto';
-          const files=["packages/members/src/interfaces/http/learning.dtos.ts","packages/admin/tests/section-skills.test.tsx","packages/core/src/learning/skills-marking.test.ts","packages/members/tests/db/learning-migrations.test.ts","packages/members/tests/integration/skills-marking.test.ts","packages/members/tests/integration/usage-time.test.ts","packages/hub/tests/fakes/in-memory.ts","packages/institutions/tests/db/isolation.test.ts","packages/api-gateway/tests/unit/kids-access-policy.test.ts"];
+          const files=["packages/members/src/interfaces/http/learning.dtos.ts","packages/admin/tests/section-skills.test.tsx","packages/core/src/learning/skills-marking.test.ts","packages/members/tests/db/learning-migrations.test.ts","packages/members/tests/integration/skills-marking.test.ts","packages/members/tests/integration/usage-time.test.ts","packages/hub/tests/fakes/in-memory.ts","packages/institutions/tests/db/isolation.test.ts","packages/api-gateway/tests/unit/kids-access-policy.test.ts","packages/ui/src/components/ui/input.tsx","packages/institutions/tests/application/institution-people.service.test.ts","packages/institutions/tests/integration/people-routes.test.ts"];
           const hashes=Object.fromEntries(files.map(p=>[p,createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));
-          fs.writeFileSync('.cache/lg06/types-contract-proof/receipt.json',JSON.stringify({workflow:Number(process.env.GITHUB_RUN_ID),workflowSource:process.env.GITHUB_SHA,fixSource:'b406ac8ebc6135246b3cc75c233ec4e837cd6a76',state:'TYPE_CONTRACTS_PASSED',sequentialPackages:9,hashes,productionChanged:false,localHeavyExecution:false},null,2));
+          fs.writeFileSync('.cache/lg06/types-contract-proof/receipt.json',JSON.stringify({workflow:Number(process.env.GITHUB_RUN_ID),workflowSource:process.env.GITHUB_SHA,fixSource:'e11323a5c9cc9f957c3997c56f0798979f14f6bf',state:'TYPE_CONTRACTS_PASSED',sequentialPackages:10,hashes,productionChanged:false,localHeavyExecution:false},null,2));
           JS
       - uses: actions/upload-artifact@v4
         if: always()
