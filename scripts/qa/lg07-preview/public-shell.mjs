@@ -140,6 +140,12 @@ async function pixel(page) {
   }, 'data:image/png;base64,' + png.toString('base64'))
   return { rgb, sha256: createHash('sha256').update(png).digest('hex') }
 }
+if (request.focusExperiment) {
+  const { runFocusExperiment } = await import('./focus-experiment.mjs')
+  await runFocusExperiment({ engines, core, config, shellUrl, bytes, hostHtml, program, request })
+  process.exit(0)
+}
+
 const browser = await engines[browserName].launch(
   browserName === 'firefox'
     ? { firefoxUserPrefs: { 'fission.webContentIsolationStrategy': 1 } }

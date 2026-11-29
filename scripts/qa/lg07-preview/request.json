@@ -22,10 +22,9 @@
     }
   },
   "mode": "public",
-  "purpose": "Determine whether the Core focus listener or its timer executes in cross-site WebKit; diagnostic only, product unchanged",
+  "purpose": "Controlled WebKit focus experiment: published/fulfilled controls and four scheduling/listener variants; never production acceptance",
   "localQualificationRun": 46246511053,
-  "browserEngines": [
-    "webkit"
-  ],
-  "focusDiagnostic": true
+  "browserEngines": ["webkit"],
+  "focusDiagnostic": false,
+  "focusExperiment": true
 }
