@@ -8,6 +8,11 @@
  * - o envio fecha a última construção, sem parte só de envio, e depois dele só vêm fechamentos;
  * - o Na tela das construções abre o Estúdio e usa os gestos do envio em dois cliques;
  * - as frases fixas de verificar e de sair de cada construção, e o recado do material.
+ *
+ * O Jogo do Meu Jeito (29/11/2026) mistura as duas ferramentas: as Aulas 2 a 5 são só de Pinta
+ * (`aulasDoPinta`), sem Estúdio. Nelas, as réguas do Estúdio (objetivos, marcas do robô, envio em
+ * dois cliques) dão lugar às do Pinta: a entrega é a última parte de desenho, envia o desenho com o
+ * envio em dia e é gravada à mão.
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -20,6 +25,8 @@ import { escudoAulas } from './escudo-conteudo'
 import { ilhaAulas } from './ilha-do-farol-conteudo'
 import { inimigoAulas } from './inimigo-conteudo'
 import { meuDesenhoAula } from './meu-desenho-conteudo'
+import { jeitoAulas1a4 } from './meu-jeito-conteudo-1-4'
+import { jeitoAulas5a8 } from './meu-jeito-conteudo-5-8'
 import { moedasAulas } from './moedas-conteudo'
 import { ponteAulas } from './ponte-conteudo'
 import { extrairPartesElevenLabs } from './roteiro-elevenlabs'
@@ -43,6 +50,8 @@ type Curso = {
   /** O nome dos arquivos de uma aula, sem a extensão. */
   arquivo: (slug: string) => string
   aulas: { slug: string; trechos: Trecho[] }[]
+  /** As aulas só de Pinta (sem Estúdio): a entrega é do desenho. */
+  aulasDoPinta?: string[]
 }
 
 const AULAS = resolve(import.meta.dirname, '../../aulas-interativas')
@@ -113,6 +122,14 @@ const CURSOS: Curso[] = [
     arquivo: (s) => `arma-${s}`,
     aulas: armaAulas(),
   },
+  {
+    nome: 'O Jogo do Meu Jeito',
+    posto: 'construtor',
+    pasta: 'o-jogo-do-meu-jeito',
+    arquivo: (s) => `meu-jeito-${s}`,
+    aulas: [...jeitoAulas1a4(), ...jeitoAulas5a8()],
+    aulasDoPinta: ['aula-02', 'aula-03', 'aula-04', 'aula-05'],
+  },
 ]
 
 const RECADO_DO_MATERIAL =
@@ -176,19 +193,35 @@ for (const curso of CURSOS) {
       expect(entrega).toBeGreaterThan(0)
       expect(s.filter((x) => x.intent === 'delivery')).toHaveLength(1)
       expect(s.slice(entrega + 1).every((x) => x.intent === 'closing')).toBe(true)
+      if (curso.aulasDoPinta?.includes(slug)) {
+        // A entrega do Pinta é a última parte de desenho: envia o desenho, com o envio em dia.
+        expect(s[entrega]!.completion.submissionUpToDate).toBe(true)
+        const trecho = aula.trechos.find((t) => t.key === s[entrega]!.key)
+        expect(trecho?.kind).toBe('entrega-desenho')
+        expect(trecho?.screen ?? '').toMatch(/^Gravação à mão/)
+        expect(aula.trechos.some(ehMontagem)).toBe(false)
+        return
+      }
       // O envio do projeto é o último com envio em dia: a entrega, ou o fechamento do Pinta
       // (que entrega o desenho antes e o jogo por último).
       const envio = s.map((x) => x.completion.submissionUpToDate === true).lastIndexOf(true)
       expect(envio).toBeGreaterThanOrEqual(entrega)
       expect(s[envio]!.completion.projectChecks?.length).toBeGreaterThan(0)
-      // Sem parte só de envio: no Na tela da parte do envio há montagem, não só os cliques do envio.
+      // Sem parte só de envio: no Na tela da parte do envio há montagem, não só os cliques do envio
+      // (escrever num campo de bloco, o `trocar`, também é montagem: o título e a frase do Meu Jeito).
       const trecho = aula.trechos.find((t) => t.key === s[envio]!.key)
-      expect(trecho?.screen ?? '').toMatch(/\[(encaixar|escolher|soltar|abrir campo|mover) /)
+      expect(trecho?.screen ?? '').toMatch(/\[(encaixar|escolher|soltar|abrir campo|mover|trocar) /)
     })
 
     test.each(
       curso.aulas.map((aula) => [aula.slug, aula] as const),
-    )('%s: o Na tela das construções abre o Estúdio e envia em dois cliques', (_, aula) => {
+    )('%s: o Na tela das construções abre o Estúdio e envia em dois cliques', (slug, aula) => {
+      if (curso.aulasDoPinta?.includes(slug)) {
+        // Sem Estúdio: o Na tela do Pinta é prosa, gravada à mão, sem as marcas do robô.
+        for (const t of aula.trechos.filter((x) => x.kind.includes('desenho')))
+          expect(t.screen).not.toMatch(/\[[^\]]+\]/)
+        return
+      }
       for (const t of aula.trechos.filter(ehMontagem)) {
         expect(`${t.key}: ${t.screen}`).toContain('[expandir estúdio]')
         expect(t.screen).not.toContain('[enviar projeto]')

@@ -684,7 +684,8 @@ function aula8(): JeitoAula {
         'Hoje você conta como é o seu jogo, testa a partida inteira e, se quiser, mostra o jogo no Mural.',
       olha: { texto: 'Olha a abertura: antes do Enter, nada se mexe.', x: 400, y: 240 },
       pergunta: 'E se eu achar um erro depois de publicar?',
-      resposta: 'Dá para consertar e publicar de novo. Nesta aula você vai entender como.',
+      resposta:
+        'Dá para consertar o jogo e levar a versão nova para o Mural. Nesta aula você vai entender como.',
       convite: 'jogue a versão pronta até o fim e aperte Enter no resultado.',
       ponte: 'Jogue a versão pronta até o fim e aperte Enter na tela do resultado.',
       naoFazer: 'Não mostrar os blocos nem o Mural.',
@@ -702,6 +703,7 @@ function aula8(): JeitoAula {
         [
           'conversa',
           'O jogo tem uma descrição para quem usa leitor de tela, um programa que lê a tela em voz alta. Ela ainda fala da Nave Contra Asteroides.',
+          '[apontar prévia]',
         ],
         encontrar('Ao iniciar'),
         [
@@ -805,13 +807,13 @@ function aula8(): JeitoAula {
         'Compartilhar o jogo no Mural é uma escolha: publicar e copiar o link, ou concluir sem publicar.',
       ponte:
         'Seu projeto já foi enviado! Se quiser, compartilhe o jogo no Mural e copie o link para mostrar à sua família. Você também pode continuar a jornada sem publicar. Quando terminar, clique em Concluir aula.',
-      text: '[pleased, lively voice] Olha o que você fez: a nave e as pedras são desenhos seus, e o jogo tem o seu nome e a sua frase. [engaging, energetic, conversational voice] O seu projeto já foi enviado na parte anterior. Se quiser compartilhar, clique em Compartilhar no Estúdio. Confira o título e a descrição que aparecem. Clique em Gerar capa e veja se a imagem representa o seu jogo. [confident, clear, unhurried voice] Quando estiver pronto, clique em Publicar. Espere aparecer Seu jogo está no Mural!. Clique em Copiar link de jogar. Você pode pedir ajuda a um adulto para mostrar o link à sua família. [reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, publique de novo para o Mural receber a versão nova. [reassuring, encouraging voice] Compartilhar é uma escolha sua. Se preferir, você pode guardar o projeto sem publicar. [upbeat, encouraging voice] Feche a janela quando terminar e clique em Concluir aula. O seu jogo é do seu jeito!',
+      text: '[pleased, lively voice] Olha o que você fez: a nave e as pedras são desenhos seus, e o jogo tem o seu nome e a sua frase. [engaging, energetic, conversational voice] O seu projeto já foi enviado na parte anterior. Se quiser compartilhar, clique em Compartilhar no Estúdio. Confira o título e a descrição que aparecem. Clique em Gerar capa e veja se a imagem representa o seu jogo. [confident, clear, unhurried voice] Quando estiver pronto, clique em Publicar. Espere aparecer Seu jogo está no Mural!. Clique em Copiar link de jogar. Você pode pedir ajuda a um adulto para mostrar o link à sua família. [reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, envie a versão nova e compartilhe de novo para o Mural receber a versão nova. [reassuring, encouraging voice] Compartilhar é uma escolha sua. Se preferir, você pode guardar o projeto sem publicar. [upbeat, encouraging voice] Feche a janela quando terminar e clique em Concluir aula. O seu jogo é do seu jeito!',
       screen:
         'A parte começa com o Estúdio à vista. No "clique em Compartilhar", abrir a revisão [compartilhar]. No "Confira o título e a descrição", apontar a revisão sem editar dados da criança. No "Clique em Gerar capa", gerar a capa de exemplo [clicar "Gerar capa"]. No "clique em Publicar", mostrar a publicação simulada do palco [clicar "Publicar"]. No "Clique em Copiar link de jogar", copiar o link de demonstração [clicar "Copiar link de jogar"]. No "Feche a janela", fechar [clicar "Fechar"]. No "clique em Concluir aula", concluir [concluir aula].',
       steps: [
         'Opcional: clique em Compartilhar, confira o título e a descrição, gere e confira a capa.',
         'Se quiser publicar, clique em Publicar e espere a confirmação. Copie o link de jogar para mostrar a quem você escolher.',
-        'Mudou o jogo depois? Publique de novo: o Mural guarda a cópia de quando você publicou.',
+        'Mudou o jogo depois? Envie a versão nova e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou.',
         'Você também pode concluir sem publicar. Feche a janela e clique em Concluir aula.',
       ],
       tests: [

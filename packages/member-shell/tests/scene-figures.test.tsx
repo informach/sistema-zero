@@ -318,11 +318,13 @@ describe('o desenho veste o elenco', () => {
         falhas.push(`${arquivo} ${f}`)
     }
     expect(falhas).toEqual([])
-    // Os elencos customizados atuais cobrem os três cenários dos cursos.
+    // Os elencos customizados atuais cobrem os cenários dos cursos. O Jogo do Meu Jeito reescrito
+    // (29/11/2026) usa as cenas `jeito-*`, no cenário da Nave: o cenário `meu-jeito` ficou só para
+    // as cenas antigas, que nenhum manifesto usa mais (as bordas de `ELENCOS` seguem medindo-o).
     const mundos = new Set(
       USOS.map((u) => sceneCenario(u.activity.cast, u.activity.scene, u.activity.cenario)),
     )
-    expect([...mundos].sort()).toEqual(['corre-dino', 'meu-jeito', 'nave'])
+    expect([...mundos].sort()).toEqual(['corre-dino', 'nave'])
   })
 })
 

@@ -200,6 +200,11 @@ Dois caminhos com o mesmo resultado: o script `scripts/cursos/cadastrar-curso.ts
    `docs/voz-do-zappy.md`.
 7. **Publicar.** Em cada aula, "Revisar para publicar" e publicar; depois, publicar o curso.
    Publicar pelo Admin também manda as transcrições e o caderno para a base do Zappy.
+   - **Curso com vaga de arte: publicar as aulas em ordem.** A conferência das vagas lê as aulas
+     PUBLICADAS: o jogo que importa um desenho só publica depois da aula que o desenha. Em O Jogo do
+     Meu Jeito, publicar da Aula 1 à 8 (a Aula 6 importa `minha-nave`, desenhada na 3; a 7 e a 8
+     importam também `minha-pedra`, da 5). Publicar a 6 antes da 3 é recusado (409
+     `ART_SLOT_CONFLICT`). Vale também na cópia para o adulto.
 8. **Registrar** em `publicacao-staging.json`: os ids do curso, do módulo e das aulas, as partes, os
    vídeos e o que ficou pendente (normalmente, "vídeos finais no lugar dos provisórios").
 
@@ -450,6 +455,12 @@ Promoção, retomada, concorrência e as variáveis dos serviços: `docs/operati
 - **Versão travada no Vimeo:** se uma versão ficar mais de meia hora processando, use o passo
   `descartar` da troca e envie de novo (Etapa 2, passo 3).
 - **Promoção é de mão única:** o que for editado em produção some na próxima promoção.
+- **Reimportar por cima da galeria antiga (O Jogo do Meu Jeito, 29/11/2026):** a importação
+  preserva o ID do bloco de entrega (Pinta ou Estúdio) e troca o conteúdo pelo bloco novo, sem a
+  galeria; as chaves antigas saem pelo `retireBlockKeys`. Quem estava no meio do curso antigo perde
+  as entregas da galeria como requisito: a aula passa a pedir as partes novas e a entrega pelo bloco
+  da aula (o desenho no Pinta ou o projeto no Estúdio), e as partes antigas somem. Avise as famílias
+  antes de publicar. Os desenhos e jogos que estavam na galeria continuam nas criações da criança.
 - **Disco cheio no meio de um passo (`ENOSPC`):** os passos são retomáveis. Libere espaço e rode de
   novo. O `base-do-zappy.ts atualizar` entrega ao `members` antes de gravar o relatório local, então
   repetir não duplica nada.

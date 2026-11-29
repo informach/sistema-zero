@@ -109,8 +109,8 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'balde-vaza',
       'jeito-balde-vaza',
-      'O contorno da nave tem um buraco de um quadradinho. A criança usa o balde de tinta dentro da nave. O que acontece?',
-      'Só o lado de dentro da nave fica pintado.',
+      'A borda da forma tem um buraco de um quadradinho. A criança usa o Balde de tinta dentro da forma. O que acontece?',
+      'Só o lado de dentro da forma fica pintado.',
       'O balde não pinta nada.',
       'A tinta escapa pelo buraco e pinta também o lado de fora.',
       'c',
@@ -119,7 +119,7 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'ampliada',
       'jeito-ampliada',
-      'A nave desenhada em 32 por 32 aparece no jogo bem maior. Como fica a borda?',
+      'A nave desenhada em 32 por 32 vai aparecer no tamanho do jogo, 56 por 64. Como fica a borda?',
       'Lisinha, como se tivesse sido desenhada grande.',
       'Com os quadradinhos maiores, em degraus: a nave fica maior, não mais lisa.',
       'Borrada, sem dar para ver a nave.',
@@ -183,7 +183,7 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'caminho-aberto',
       'jeito-caminho-aberto',
-      'O caminho da pedra foi aberto num ponto. O preenchimento é cinza. O que aparece?',
+      'O Preenchimento da pedra é cinza, e o caminho vai ser aberto entre o ponto 6 e o ponto 1. O que aparece?',
       'A pedra continua cinza por dentro.',
       'Só a linha do contorno, sem a cor de dentro.',
       'A pedra vira um círculo.',
@@ -203,7 +203,7 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'vetor-ampliado',
       'jeito-vetor-ampliado',
-      'A pedra de vetor, desenhada em 64 por 64, aparece bem maior. Como fica a borda?',
+      'A pedra de vetor, desenhada em 64 por 64, vai aparecer com 192 por 192. Como fica a borda?',
       'Em degraus, como a nave de pixel art.',
       'Borrada.',
       'Lisinha: o computador desenha de novo as linhas e as curvas no tamanho novo.',
@@ -225,7 +225,7 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'chama-na-frente',
       'jeito-chama-na-frente',
-      'A chama foi desenhada por último e está no alto da lista Camadas. Onde ela aparece?',
+      'A chama está no fim da lista Camadas e vai voltar para o alto da lista, como quando é desenhada por último. Onde ela aparece?',
       'Na frente da pedra, cobrindo um pedaço dela.',
       'Atrás da pedra.',
       'Fora do quadro.',
@@ -277,7 +277,7 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'quadro-errado',
       'jeito-quadro-errado',
-      'A folha da nave foi carregada com quadros de 16 por 16, mas o desenho tem quadros de 32 por 32. O que aparece na animação?',
+      'A folha da nave está com quadros de 32 por 32, o tamanho do desenho, e vai ser carregada com quadros de 16 por 16. O que aparece em cada quadro?',
       'A nave inteira, menor.',
       'Só um pedaço da nave em cada quadro: o recorte corta o desenho.',
       'A nave espremida, como antes.',
@@ -287,10 +287,10 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'caixa-da-nave',
       'jeito-caixa-da-nave',
-      'A nave agora é o desenho da criança, menor que a nave de antes dentro do quadro. A caixa de colisão de 75% continua. Uma pedra vem pela lateral. O que decide se ela bate?',
-      'A caixa de 75% da nave de 56 por 64, que não mudou.',
-      'Só a tinta do desenho.',
-      'Nada: a nave nova não bate em pedras.',
+      'A caixa de colisão de 75% está à vista na nave de antes. A nave vai trocar para a folha minha-nave, um desenho menor dentro do quadro. O que acontece com a caixa?',
+      'Continua a mesma, 42 por 48: 75% da nave de 56 por 64.',
+      'Encolhe até a tinta do desenho novo.',
+      'Some: a nave nova não tem caixa.',
       'a',
       'O bloco Usar área de colisão de 75% escolhe a caixa a partir do tamanho do sprite. O desenho muda o que você vê; a caixa continua a mesma, e as regras também.',
     ),
@@ -329,7 +329,7 @@ export const JEITO_QUIZZES: Record<JeitoNumero, QuizDoJeito> = {
     q(
       'caixa-da-pedra',
       'jeito-caixa-da-pedra',
-      'A pedra desenhada tem espaço vazio em volta, e cada pedra nasce com a caixa de 100%. Um tiro passa perto da borda do quadro da pedra, longe da tinta. O que acontece?',
+      'A pedra desenhada tem espaço vazio em volta, e um tiro passa perto da borda do quadrado da pedra, longe da tinta. Se cada pedra nascer com a caixa de 100%, o que acontece?',
       'O tiro passa reto, porque não encostou na tinta.',
       'O tiro acerta: a caixa de 100% é a pedra inteira de 48 por 48.',
       'O tiro some sem acertar.',

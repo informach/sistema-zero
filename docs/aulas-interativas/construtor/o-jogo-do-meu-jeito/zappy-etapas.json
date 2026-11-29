@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "experiences": {
+    "aula-01/experiencia": [
+      {
+        "id": "jeito-aparencia-regra-start",
+        "text": "Este é o jogo da nave, pronto para ficar do seu jeito. E com outra nave, o jogo muda? Clique em Enter para começar a partida e jogue um pouco com a Falcão Azul. Depois troque a nave e jogue de novo."
+      },
+      {
+        "id": "jeito-aparencia-regra-ask-nave",
+        "text": "E se a nave for outra, o jogo muda? Na partida, clique em Acertar uma pedra, troque a nave e acerte outra pedra. Compare a velocidade, as vidas e os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-ask-caixa",
+        "text": "E a caixa de colisão de cada nave? Clique em Mostrar caixa e troque a nave. Compare o tamanho da caixa."
+      },
+      {
+        "id": "jeito-aparencia-regra-ask-titulo",
+        "text": "E o título, onde aparece? Na tela de início, troque o título e clique em Enter. Compare a tela de início com a partida."
+      },
+      {
+        "id": "jeito-aparencia-regra-ask-meta",
+        "text": "E se a meta mudar? Clique em Meta 5 ou em Meta 10 e jogue até a vitória. Conte os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-nave-then-caixa",
+        "text": "Com a nave nova, a velocidade, as vidas e os acertos continuaram os mesmos: trocar a nave mudou só a aparência. E a caixa de colisão de cada nave? Clique em Mostrar caixa e troque a nave. Compare o tamanho da caixa."
+      },
+      {
+        "id": "jeito-aparencia-regra-nave-then-titulo",
+        "text": "Com a nave nova, a velocidade, as vidas e os acertos continuaram os mesmos: trocar a nave mudou só a aparência. E o título, onde aparece? Na tela de início, troque o título e clique em Enter. Compare a tela de início com a partida."
+      },
+      {
+        "id": "jeito-aparencia-regra-nave-then-meta",
+        "text": "Com a nave nova, a velocidade, as vidas e os acertos continuaram os mesmos: trocar a nave mudou só a aparência. E se a meta mudar? Clique em Meta 5 ou em Meta 10 e jogue até a vitória. Conte os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-caixa-then-nave",
+        "text": "A caixa de colisão ficou com 42 por 48 nas duas naves: todas as naves têm a mesma caixa. E se a nave for outra, o jogo muda? Na partida, clique em Acertar uma pedra, troque a nave e acerte outra pedra. Compare a velocidade, as vidas e os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-caixa-then-titulo",
+        "text": "A caixa de colisão ficou com 42 por 48 nas duas naves: todas as naves têm a mesma caixa. E o título, onde aparece? Na tela de início, troque o título e clique em Enter. Compare a tela de início com a partida."
+      },
+      {
+        "id": "jeito-aparencia-regra-caixa-then-meta",
+        "text": "A caixa de colisão ficou com 42 por 48 nas duas naves: todas as naves têm a mesma caixa. E se a meta mudar? Clique em Meta 5 ou em Meta 10 e jogue até a vitória. Conte os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-titulo-then-nave",
+        "text": "O título novo apareceu na tela de início e sumiu quando a partida começou: o título fica só na abertura. E se a nave for outra, o jogo muda? Na partida, clique em Acertar uma pedra, troque a nave e acerte outra pedra. Compare a velocidade, as vidas e os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-titulo-then-caixa",
+        "text": "O título novo apareceu na tela de início e sumiu quando a partida começou: o título fica só na abertura. E a caixa de colisão de cada nave? Clique em Mostrar caixa e troque a nave. Compare o tamanho da caixa."
+      },
+      {
+        "id": "jeito-aparencia-regra-titulo-then-meta",
+        "text": "O título novo apareceu na tela de início e sumiu quando a partida começou: o título fica só na abertura. E se a meta mudar? Clique em Meta 5 ou em Meta 10 e jogue até a vitória. Conte os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-meta-then-nave",
+        "text": "Com a meta nova, a vitória chegou com outro número de acertos: mudar a meta mudou o jogo. E se a nave for outra, o jogo muda? Na partida, clique em Acertar uma pedra, troque a nave e acerte outra pedra. Compare a velocidade, as vidas e os acertos."
+      },
+      {
+        "id": "jeito-aparencia-regra-meta-then-caixa",
+        "text": "Com a meta nova, a vitória chegou com outro número de acertos: mudar a meta mudou o jogo. E a caixa de colisão de cada nave? Clique em Mostrar caixa e troque a nave. Compare o tamanho da caixa."
+      },
+      {
+        "id": "jeito-aparencia-regra-meta-then-titulo",
+        "text": "Com a meta nova, a vitória chegou com outro número de acertos: mudar a meta mudou o jogo. E o título, onde aparece? Na tela de início, troque o título e clique em Enter. Compare a tela de início com a partida."
+      },
+      {
+        "id": "jeito-aparencia-regra-complete",
+        "text": "Você testou tudo. A nave, o cenário e o título são a aparência: trocados, a velocidade, as vidas, os acertos e a caixa de colisão continuam os mesmos, e o título fica só na tela de início. A meta é uma regra: mudar a meta muda o jogo. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-02/experiencia": [
+      {
+        "id": "jeito-pixel-grade-start",
+        "text": "Cada quadradinho da grade é um pixel. O que você acha que acontece do outro lado do meio quando você pinta uma asa com o espelho ligado? Ligue o Espelho lado a lado e clique em Pintar a asa."
+      },
+      {
+        "id": "jeito-pixel-grade-ask-espelho",
+        "text": "E com o espelho? Ligue o Espelho lado a lado e clique em Pintar a asa. Olhe o outro lado da grade."
+      },
+      {
+        "id": "jeito-pixel-grade-ask-fechada",
+        "text": "E o balde de tinta? Com a borda da forma fechada, clique em Balde de tinta e olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-ask-vaza",
+        "text": "E com um buraquinho na borda? Clique em Abrir um buraco na borda e em Balde de tinta. Olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-ask-ampliada",
+        "text": "E a nave no tamanho do jogo, como fica a borda? Clique em Tamanho do jogo e olhe a borda da nave."
+      },
+      {
+        "id": "jeito-pixel-grade-espelho-then-fechada",
+        "text": "Com o espelho ligado, o traço da asa esquerda apareceu também na asa direita, do outro lado do meio. E o balde de tinta? Com a borda da forma fechada, clique em Balde de tinta e olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-espelho-then-vaza",
+        "text": "Com o espelho ligado, o traço da asa esquerda apareceu também na asa direita, do outro lado do meio. E com um buraquinho na borda? Clique em Abrir um buraco na borda e em Balde de tinta. Olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-espelho-then-ampliada",
+        "text": "Com o espelho ligado, o traço da asa esquerda apareceu também na asa direita, do outro lado do meio. E a nave no tamanho do jogo, como fica a borda? Clique em Tamanho do jogo e olhe a borda da nave."
+      },
+      {
+        "id": "jeito-pixel-grade-fechada-then-espelho",
+        "text": "Com a borda toda fechada, o balde pintou de uma vez o lado de dentro da forma, e a tinta ficou lá dentro. E com o espelho? Ligue o Espelho lado a lado e clique em Pintar a asa. Olhe o outro lado da grade."
+      },
+      {
+        "id": "jeito-pixel-grade-fechada-then-vaza",
+        "text": "Com a borda toda fechada, o balde pintou de uma vez o lado de dentro da forma, e a tinta ficou lá dentro. E com um buraquinho na borda? Clique em Abrir um buraco na borda e em Balde de tinta. Olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-fechada-then-ampliada",
+        "text": "Com a borda toda fechada, o balde pintou de uma vez o lado de dentro da forma, e a tinta ficou lá dentro. E a nave no tamanho do jogo, como fica a borda? Clique em Tamanho do jogo e olhe a borda da nave."
+      },
+      {
+        "id": "jeito-pixel-grade-vaza-then-espelho",
+        "text": "Com o buraco na borda, a tinta escapou e pintou também o lado de fora da forma. E com o espelho? Ligue o Espelho lado a lado e clique em Pintar a asa. Olhe o outro lado da grade."
+      },
+      {
+        "id": "jeito-pixel-grade-vaza-then-fechada",
+        "text": "Com o buraco na borda, a tinta escapou e pintou também o lado de fora da forma. E o balde de tinta? Com a borda da forma fechada, clique em Balde de tinta e olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-vaza-then-ampliada",
+        "text": "Com o buraco na borda, a tinta escapou e pintou também o lado de fora da forma. E a nave no tamanho do jogo, como fica a borda? Clique em Tamanho do jogo e olhe a borda da nave."
+      },
+      {
+        "id": "jeito-pixel-grade-ampliada-then-espelho",
+        "text": "No tamanho do jogo, a nave ficou maior, e cada quadradinho virou um bloquinho maior. A borda continuou em degraus. E com o espelho? Ligue o Espelho lado a lado e clique em Pintar a asa. Olhe o outro lado da grade."
+      },
+      {
+        "id": "jeito-pixel-grade-ampliada-then-fechada",
+        "text": "No tamanho do jogo, a nave ficou maior, e cada quadradinho virou um bloquinho maior. A borda continuou em degraus. E o balde de tinta? Com a borda da forma fechada, clique em Balde de tinta e olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-ampliada-then-vaza",
+        "text": "No tamanho do jogo, a nave ficou maior, e cada quadradinho virou um bloquinho maior. A borda continuou em degraus. E com um buraquinho na borda? Clique em Abrir um buraco na borda e em Balde de tinta. Olhe a forma."
+      },
+      {
+        "id": "jeito-pixel-grade-complete",
+        "text": "Você testou tudo. O espelho repete do outro lado do meio o que você pinta. O balde pinta de uma vez a área fechada, e a tinta escapa por qualquer buraco da borda. E a nave ampliada fica maior, com os quadradinhos maiores, sem ficar mais lisa. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-03/experiencia": [
+      {
+        "id": "jeito-quadros-start",
+        "text": "A animação da nave tem dois quadros, e agora os dois estão iguaizinhos. O que você acha que aparece quando a Prévia toca? Clique em Tocar a Prévia e olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-ask-iguais",
+        "text": "E com os dois quadros iguais? Clique em Quadros iguais e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-ask-fogo",
+        "text": "E com uma mudança pequena? Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-ask-corpo",
+        "text": "E com a nave inteira mudando de lugar? Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-ask-ritmo",
+        "text": "E a velocidade? Com o fogo mudando e a Prévia tocando, troque os quadros por segundo e compare o pulsar do motor."
+      },
+      {
+        "id": "jeito-quadros-iguais-then-fogo",
+        "text": "Com os quadros iguais, a Prévia trocou um quadro pelo outro, mas nada se mexeu: a nave ficou parada. E com uma mudança pequena? Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-iguais-then-corpo",
+        "text": "Com os quadros iguais, a Prévia trocou um quadro pelo outro, mas nada se mexeu: a nave ficou parada. E com a nave inteira mudando de lugar? Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-iguais-then-ritmo",
+        "text": "Com os quadros iguais, a Prévia trocou um quadro pelo outro, mas nada se mexeu: a nave ficou parada. E a velocidade? Com o fogo mudando e a Prévia tocando, troque os quadros por segundo e compare o pulsar do motor."
+      },
+      {
+        "id": "jeito-quadros-fogo-then-iguais",
+        "text": "Com só o fogo diferente no quadro 2, o motor pulsou, e a nave ficou no lugar. E com os dois quadros iguais? Clique em Quadros iguais e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-fogo-then-corpo",
+        "text": "Com só o fogo diferente no quadro 2, o motor pulsou, e a nave ficou no lugar. E com a nave inteira mudando de lugar? Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-fogo-then-ritmo",
+        "text": "Com só o fogo diferente no quadro 2, o motor pulsou, e a nave ficou no lugar. E a velocidade? Com o fogo mudando e a Prévia tocando, troque os quadros por segundo e compare o pulsar do motor."
+      },
+      {
+        "id": "jeito-quadros-corpo-then-iguais",
+        "text": "Com a nave inteira mais para o lado no quadro 2, a nave pulou de um lado para o outro e pareceu tremer. E com os dois quadros iguais? Clique em Quadros iguais e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-corpo-then-fogo",
+        "text": "Com a nave inteira mais para o lado no quadro 2, a nave pulou de um lado para o outro e pareceu tremer. E com uma mudança pequena? Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-corpo-then-ritmo",
+        "text": "Com a nave inteira mais para o lado no quadro 2, a nave pulou de um lado para o outro e pareceu tremer. E a velocidade? Com o fogo mudando e a Prévia tocando, troque os quadros por segundo e compare o pulsar do motor."
+      },
+      {
+        "id": "jeito-quadros-ritmo-then-iguais",
+        "text": "Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido. E com os dois quadros iguais? Clique em Quadros iguais e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-ritmo-then-fogo",
+        "text": "Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido. E com uma mudança pequena? Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-ritmo-then-corpo",
+        "text": "Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido. E com a nave inteira mudando de lugar? Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave."
+      },
+      {
+        "id": "jeito-quadros-complete",
+        "text": "Você testou tudo. Quadros iguais não mostram movimento. Uma mudança pequena, como o fogo, faz o motor pulsar. A nave inteira mudando de lugar faz a nave tremer. E com mais quadros por segundo, a animação fica mais rápida. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-04/experiencia": [
+      {
+        "id": "jeito-vetor-formas-start",
+        "text": "A pedra é uma forma de vetor, com 6 pontos ligados por linhas retas. O que acontece com um canto que vira curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+      },
+      {
+        "id": "jeito-vetor-formas-ask-curva",
+        "text": "E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+      },
+      {
+        "id": "jeito-vetor-formas-ask-aberto",
+        "text": "E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+      },
+      {
+        "id": "jeito-vetor-formas-ask-cores",
+        "text": "E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+      },
+      {
+        "id": "jeito-vetor-formas-ask-tamanho",
+        "text": "E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
+      },
+      {
+        "id": "jeito-vetor-formas-curva-then-aberto",
+        "text": "O ponto virou curva, e o canto pontudo ficou arredondado. Uma pedra com algumas curvas fica mais natural. E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+      },
+      {
+        "id": "jeito-vetor-formas-curva-then-cores",
+        "text": "O ponto virou curva, e o canto pontudo ficou arredondado. Uma pedra com algumas curvas fica mais natural. E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+      },
+      {
+        "id": "jeito-vetor-formas-curva-then-tamanho",
+        "text": "O ponto virou curva, e o canto pontudo ficou arredondado. Uma pedra com algumas curvas fica mais natural. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
+      },
+      {
+        "id": "jeito-vetor-formas-aberto-then-curva",
+        "text": "Com o caminho aberto, a cor de dentro sumiu, e ficou só a linha do contorno. A cor de dentro só existe numa forma fechada. E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+      },
+      {
+        "id": "jeito-vetor-formas-aberto-then-cores",
+        "text": "Com o caminho aberto, a cor de dentro sumiu, e ficou só a linha do contorno. A cor de dentro só existe numa forma fechada. E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+      },
+      {
+        "id": "jeito-vetor-formas-aberto-then-tamanho",
+        "text": "Com o caminho aberto, a cor de dentro sumiu, e ficou só a linha do contorno. A cor de dentro só existe numa forma fechada. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
+      },
+      {
+        "id": "jeito-vetor-formas-cores-then-curva",
+        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+      },
+      {
+        "id": "jeito-vetor-formas-cores-then-aberto",
+        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+      },
+      {
+        "id": "jeito-vetor-formas-cores-then-tamanho",
+        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
+      },
+      {
+        "id": "jeito-vetor-formas-tamanho-then-curva",
+        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+      },
+      {
+        "id": "jeito-vetor-formas-tamanho-then-aberto",
+        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+      },
+      {
+        "id": "jeito-vetor-formas-tamanho-then-cores",
+        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+      },
+      {
+        "id": "jeito-vetor-formas-complete",
+        "text": "Você testou tudo. Uma curva arredonda o canto. O caminho aberto fica sem a cor de dentro. O Preenchimento pinta o lado de dentro, e o Contorno pinta a borda. E a pedra de vetor ampliada continua com a borda lisa. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-05/experiencia": [
+      {
+        "id": "jeito-camadas-start",
+        "text": "O desenho da pedra tem três formas: a chama, as crateras e a pedra. A lista Camadas mostra a pilha. Quem aparece na frente? Escolha a Pedra e clique em Trazer bem para a frente. Olhe o desenho."
+      },
+      {
+        "id": "jeito-camadas-ask-frente",
+        "text": "Quem aparece na frente? Escolha uma forma que não está no alto da lista e clique em Trazer bem para a frente. Olhe o desenho."
+      },
+      {
+        "id": "jeito-camadas-ask-fundo",
+        "text": "E a chama no fundo da pilha? Escolha a Chama e clique em Levar bem para o fundo. Olhe a pedra."
+      },
+      {
+        "id": "jeito-camadas-ask-detalhes",
+        "text": "E na animação? No quadro 2, escolha Só as crateras e as pontas e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-ask-inteira",
+        "text": "E com a pedra inteira em outro lugar? No quadro 2, escolha A pedra inteira e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-frente-then-fundo",
+        "text": "A forma que foi para o alto da lista Camadas apareceu na frente, cobrindo as formas de baixo. E a chama no fundo da pilha? Escolha a Chama e clique em Levar bem para o fundo. Olhe a pedra."
+      },
+      {
+        "id": "jeito-camadas-frente-then-detalhes",
+        "text": "A forma que foi para o alto da lista Camadas apareceu na frente, cobrindo as formas de baixo. E na animação? No quadro 2, escolha Só as crateras e as pontas e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-frente-then-inteira",
+        "text": "A forma que foi para o alto da lista Camadas apareceu na frente, cobrindo as formas de baixo. E com a pedra inteira em outro lugar? No quadro 2, escolha A pedra inteira e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-fundo-then-frente",
+        "text": "No fim da lista, a chama foi para trás, e a pedra passou a cobrir a ponta de baixo da chama. Quem aparece na frente? Escolha uma forma que não está no alto da lista e clique em Trazer bem para a frente. Olhe o desenho."
+      },
+      {
+        "id": "jeito-camadas-fundo-then-detalhes",
+        "text": "No fim da lista, a chama foi para trás, e a pedra passou a cobrir a ponta de baixo da chama. E na animação? No quadro 2, escolha Só as crateras e as pontas e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-fundo-then-inteira",
+        "text": "No fim da lista, a chama foi para trás, e a pedra passou a cobrir a ponta de baixo da chama. E com a pedra inteira em outro lugar? No quadro 2, escolha A pedra inteira e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-detalhes-then-frente",
+        "text": "Com só as crateras e as pontas mudando, a pedra ficou no lugar e as chamas mexeram: a pedra parece viva. Quem aparece na frente? Escolha uma forma que não está no alto da lista e clique em Trazer bem para a frente. Olhe o desenho."
+      },
+      {
+        "id": "jeito-camadas-detalhes-then-fundo",
+        "text": "Com só as crateras e as pontas mudando, a pedra ficou no lugar e as chamas mexeram: a pedra parece viva. E a chama no fundo da pilha? Escolha a Chama e clique em Levar bem para o fundo. Olhe a pedra."
+      },
+      {
+        "id": "jeito-camadas-detalhes-then-inteira",
+        "text": "Com só as crateras e as pontas mudando, a pedra ficou no lugar e as chamas mexeram: a pedra parece viva. E com a pedra inteira em outro lugar? No quadro 2, escolha A pedra inteira e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-inteira-then-frente",
+        "text": "Com a pedra inteira em outro lugar no quadro 2, a pedra pulou para cima e para baixo a cada troca de quadro. Quem aparece na frente? Escolha uma forma que não está no alto da lista e clique em Trazer bem para a frente. Olhe o desenho."
+      },
+      {
+        "id": "jeito-camadas-inteira-then-fundo",
+        "text": "Com a pedra inteira em outro lugar no quadro 2, a pedra pulou para cima e para baixo a cada troca de quadro. E a chama no fundo da pilha? Escolha a Chama e clique em Levar bem para o fundo. Olhe a pedra."
+      },
+      {
+        "id": "jeito-camadas-inteira-then-detalhes",
+        "text": "Com a pedra inteira em outro lugar no quadro 2, a pedra pulou para cima e para baixo a cada troca de quadro. E na animação? No quadro 2, escolha Só as crateras e as pontas e clique em Reproduzir. Olhe a Prévia."
+      },
+      {
+        "id": "jeito-camadas-complete",
+        "text": "Você testou tudo. A forma do alto da lista Camadas aparece na frente, e a chama no fundo fica atrás da pedra. No quadro 2, mudar só as crateras e as pontas dá vida à pedra; mudar a pedra inteira faz a pedra pular. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-06/experiencia": [
+      {
+        "id": "jeito-folha-quadros-start",
+        "text": "A nave do jogo ainda usa a imagem de antes. A imagem minha-nave tem duas naves lado a lado. O que você acha que aparece se a imagem nova entrar como imagem simples? Clique em Imagem simples e olhe a nave no jogo."
+      },
+      {
+        "id": "jeito-folha-quadros-ask-simples",
+        "text": "E se a imagem nova entrar do jeito mais simples? Clique em Imagem simples e olhe a nave no jogo."
+      },
+      {
+        "id": "jeito-folha-quadros-ask-certo",
+        "text": "E como folha de quadros? Clique em Quadro 32 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-ask-errado",
+        "text": "E com outro tamanho de quadro? Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-ask-anima",
+        "text": "E se a folha for animada? Clique em Quadro 32 e em Animar, e olhe a nave."
+      },
+      {
+        "id": "jeito-folha-quadros-ask-caixa",
+        "text": "E a caixa de colisão? Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa."
+      },
+      {
+        "id": "jeito-folha-quadros-simples-then-certo",
+        "text": "Como imagem simples, a nave mostrou a imagem inteira: as duas naves juntas, espremidas no lugar de uma. E como folha de quadros? Clique em Quadro 32 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-simples-then-errado",
+        "text": "Como imagem simples, a nave mostrou a imagem inteira: as duas naves juntas, espremidas no lugar de uma. E com outro tamanho de quadro? Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-simples-then-anima",
+        "text": "Como imagem simples, a nave mostrou a imagem inteira: as duas naves juntas, espremidas no lugar de uma. E se a folha for animada? Clique em Quadro 32 e em Animar, e olhe a nave."
+      },
+      {
+        "id": "jeito-folha-quadros-simples-then-caixa",
+        "text": "Como imagem simples, a nave mostrou a imagem inteira: as duas naves juntas, espremidas no lugar de uma. E a caixa de colisão? Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa."
+      },
+      {
+        "id": "jeito-folha-quadros-certo-then-simples",
+        "text": "Com o Quadro 32, a folha virou dois quadros, e cada quadro guardou uma nave inteira. E se a imagem nova entrar do jeito mais simples? Clique em Imagem simples e olhe a nave no jogo."
+      },
+      {
+        "id": "jeito-folha-quadros-certo-then-errado",
+        "text": "Com o Quadro 32, a folha virou dois quadros, e cada quadro guardou uma nave inteira. E com outro tamanho de quadro? Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-certo-then-anima",
+        "text": "Com o Quadro 32, a folha virou dois quadros, e cada quadro guardou uma nave inteira. E se a folha for animada? Clique em Quadro 32 e em Animar, e olhe a nave."
+      },
+      {
+        "id": "jeito-folha-quadros-certo-then-caixa",
+        "text": "Com o Quadro 32, a folha virou dois quadros, e cada quadro guardou uma nave inteira. E a caixa de colisão? Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa."
+      },
+      {
+        "id": "jeito-folha-quadros-errado-then-simples",
+        "text": "Com o tamanho errado, os cortes não bateram com o desenho, e a nave do jogo não apareceu inteira e sozinha. E se a imagem nova entrar do jeito mais simples? Clique em Imagem simples e olhe a nave no jogo."
+      },
+      {
+        "id": "jeito-folha-quadros-errado-then-certo",
+        "text": "Com o tamanho errado, os cortes não bateram com o desenho, e a nave do jogo não apareceu inteira e sozinha. E como folha de quadros? Clique em Quadro 32 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-errado-then-anima",
+        "text": "Com o tamanho errado, os cortes não bateram com o desenho, e a nave do jogo não apareceu inteira e sozinha. E se a folha for animada? Clique em Quadro 32 e em Animar, e olhe a nave."
+      },
+      {
+        "id": "jeito-folha-quadros-errado-then-caixa",
+        "text": "Com o tamanho errado, os cortes não bateram com o desenho, e a nave do jogo não apareceu inteira e sozinha. E a caixa de colisão? Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa."
+      },
+      {
+        "id": "jeito-folha-quadros-anima-then-simples",
+        "text": "Com a folha certa animada, a nave trocou de um quadro para o outro, e o fogo pulsou. E se a imagem nova entrar do jeito mais simples? Clique em Imagem simples e olhe a nave no jogo."
+      },
+      {
+        "id": "jeito-folha-quadros-anima-then-certo",
+        "text": "Com a folha certa animada, a nave trocou de um quadro para o outro, e o fogo pulsou. E como folha de quadros? Clique em Quadro 32 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-anima-then-errado",
+        "text": "Com a folha certa animada, a nave trocou de um quadro para o outro, e o fogo pulsou. E com outro tamanho de quadro? Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-anima-then-caixa",
+        "text": "Com a folha certa animada, a nave trocou de um quadro para o outro, e o fogo pulsou. E a caixa de colisão? Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa."
+      },
+      {
+        "id": "jeito-folha-quadros-caixa-then-simples",
+        "text": "A caixa de colisão ficou do mesmo tamanho nos dois desenhos: 75% da nave no jogo. E se a imagem nova entrar do jeito mais simples? Clique em Imagem simples e olhe a nave no jogo."
+      },
+      {
+        "id": "jeito-folha-quadros-caixa-then-certo",
+        "text": "A caixa de colisão ficou do mesmo tamanho nos dois desenhos: 75% da nave no jogo. E como folha de quadros? Clique em Quadro 32 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-caixa-then-errado",
+        "text": "A caixa de colisão ficou do mesmo tamanho nos dois desenhos: 75% da nave no jogo. E com outro tamanho de quadro? Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha."
+      },
+      {
+        "id": "jeito-folha-quadros-caixa-then-anima",
+        "text": "A caixa de colisão ficou do mesmo tamanho nos dois desenhos: 75% da nave no jogo. E se a folha for animada? Clique em Quadro 32 e em Animar, e olhe a nave."
+      },
+      {
+        "id": "jeito-folha-quadros-complete",
+        "text": "Você testou tudo. A imagem com duas naves, como imagem simples, fica espremida. Como folha de quadros de 32 por 32, cada quadro guarda uma nave inteira, e animar faz o fogo pulsar. Com o tamanho errado, os cortes saem errados. E a caixa de colisão fica com 75% da nave, com qualquer desenho. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-07/experiencia": [
+      {
+        "id": "jeito-pedras-animadas-start",
+        "text": "O jogo está parado, antes de nascer alguma pedra. As pedras nascem a cada 1,5 segundo e giram com 8 quadros por segundo. O que muda quando o relógio de nascer muda? Clique em Deixar passar 6 segundos e conte as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-ask-nascer",
+        "text": "E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
+      },
+      {
+        "id": "jeito-pedras-animadas-ask-giro",
+        "text": "E a velocidade da animação? Com pedras animadas na tela, escolha outra velocidade da animação e olhe as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-ask-cada",
+        "text": "E se as pedras novas nascerem sem a animação? Deixe passar 6 segundos com as pedras animadas e outros 6 segundos depois de clicar em Tirar a animação. Compare as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-ask-caixa",
+        "text": "E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
+      },
+      {
+        "id": "jeito-pedras-animadas-nascer-then-giro",
+        "text": "Com outro relógio de nascer, nasceu outro número de pedras nos mesmos 6 segundos, e cada pedra continuou igual. E a velocidade da animação? Com pedras animadas na tela, escolha outra velocidade da animação e olhe as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-nascer-then-cada",
+        "text": "Com outro relógio de nascer, nasceu outro número de pedras nos mesmos 6 segundos, e cada pedra continuou igual. E se as pedras novas nascerem sem a animação? Deixe passar 6 segundos com as pedras animadas e outros 6 segundos depois de clicar em Tirar a animação. Compare as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-nascer-then-caixa",
+        "text": "Com outro relógio de nascer, nasceu outro número de pedras nos mesmos 6 segundos, e cada pedra continuou igual. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
+      },
+      {
+        "id": "jeito-pedras-animadas-giro-then-nascer",
+        "text": "Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
+      },
+      {
+        "id": "jeito-pedras-animadas-giro-then-cada",
+        "text": "Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou. E se as pedras novas nascerem sem a animação? Deixe passar 6 segundos com as pedras animadas e outros 6 segundos depois de clicar em Tirar a animação. Compare as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-giro-then-caixa",
+        "text": "Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
+      },
+      {
+        "id": "jeito-pedras-animadas-cada-then-nascer",
+        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
+      },
+      {
+        "id": "jeito-pedras-animadas-cada-then-giro",
+        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação. E a velocidade da animação? Com pedras animadas na tela, escolha outra velocidade da animação e olhe as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-cada-then-caixa",
+        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
+      },
+      {
+        "id": "jeito-pedras-animadas-caixa-then-nascer",
+        "text": "A caixa medida no desenho ficou menor que a pedra. A caixa de 100% cobriu a pedra inteira, 48 por 48. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
+      },
+      {
+        "id": "jeito-pedras-animadas-caixa-then-giro",
+        "text": "A caixa medida no desenho ficou menor que a pedra. A caixa de 100% cobriu a pedra inteira, 48 por 48. E a velocidade da animação? Com pedras animadas na tela, escolha outra velocidade da animação e olhe as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-caixa-then-cada",
+        "text": "A caixa medida no desenho ficou menor que a pedra. A caixa de 100% cobriu a pedra inteira, 48 por 48. E se as pedras novas nascerem sem a animação? Deixe passar 6 segundos com as pedras animadas e outros 6 segundos depois de clicar em Tirar a animação. Compare as pedras."
+      },
+      {
+        "id": "jeito-pedras-animadas-complete",
+        "text": "Você testou tudo. O relógio de nascer decide quantas pedras aparecem, e a velocidade da animação decide o giro de cada pedra. Cada pedra nova precisa ganhar a animação logo depois de nascer, e a caixa de 100% é a pedra inteira, 48 por 48. Pode continuar testando quando quiser."
+      }
+    ],
+    "aula-08/experiencia": [
+      {
+        "id": "jeito-versao-publicada-start",
+        "text": "O projeto está de um lado, e o Mural, do outro, ainda vazio. O que você acha que o Mural guarda quando você publica? Clique em Publicar e compare o projeto com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-ask-copia",
+        "text": "O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-ask-muda",
+        "text": "E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-ask-atualiza",
+        "text": "Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+      },
+      {
+        "id": "jeito-versao-publicada-ask-teste",
+        "text": "Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
+      },
+      {
+        "id": "jeito-versao-publicada-copia-then-muda",
+        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar. E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-copia-then-atualiza",
+        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+      },
+      {
+        "id": "jeito-versao-publicada-copia-then-teste",
+        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
+      },
+      {
+        "id": "jeito-versao-publicada-muda-then-copia",
+        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-muda-then-atualiza",
+        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+      },
+      {
+        "id": "jeito-versao-publicada-muda-then-teste",
+        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
+      },
+      {
+        "id": "jeito-versao-publicada-atualiza-then-copia",
+        "text": "Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova. O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-atualiza-then-muda",
+        "text": "Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova. E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-atualiza-then-teste",
+        "text": "Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
+      },
+      {
+        "id": "jeito-versao-publicada-teste-then-copia",
+        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-teste-then-muda",
+        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+      },
+      {
+        "id": "jeito-versao-publicada-teste-then-atualiza",
+        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+      },
+      {
+        "id": "jeito-versao-publicada-complete",
+        "text": "Você testou tudo. Publicar guarda uma cópia do jogo daquele instante; mudar o projeto não muda o Mural, e publicar de novo troca a cópia pela versão de agora. E a partida inteira, da abertura ao recomeço, mostra se tudo funciona junto. Pode continuar testando quando quiser."
+      }
+    ]
+  }
+}

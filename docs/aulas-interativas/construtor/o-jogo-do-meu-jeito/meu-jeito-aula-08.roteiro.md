@@ -1,165 +1,191 @@
-# Roteiro de produção · Teste e compartilhe sua versão
+# Roteiro de produção · Teste e compartilhe
 
-**Produção:** a professora grava toda a fala principal. Na montagem kids, Dedé substitui somente os trechos da tabela, com a mesma frase e sem voz sobreposta. O master funciona sozinho no adulto. Notas e recados da página não são gravados. [Direção de voz e edição](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md).
+A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para gerar a voz integral. Na montagem kids, Dedé substitui somente as frases das tabelas de substituição, com a voz do arquivo .dede.elevenlabs.txt e sem voz sobreposta; o adulto usa o master integral. Montagem guiada completa no vídeo, um gesto por vez, com o destino à vista antes da peça. Gravação e publicação desta revisão ainda não confirmadas.
 
-## Seção 1. Compare projeto e versão publicada
+**Antes de gravar:** use um perfil de ensaio sem envio nesta aula. Envie de verdade os desenhos das Aulas 3 e 5 antes de gravar: é o envio que põe minha-nave e minha-pedra nos materiais do jogo. Não preencha Recado no envio. Mostre Objetivo cumprido! e Projeto enviado! só quando esses estados aparecerem de verdade.
 
-### Clipe `video-copia-publicada` · Compare projeto e versão publicada
+## Parte 1. Teste e compartilhe
 
-**Estimativa de gravação:** aproximadamente 1 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+**Clipe:** `video-abertura`
 
-**Clipe:** `video-copia-publicada`
-
-**Na tela:** No "Mais adiante, você vai poder publicar", mostrar a experiência na aula, parada, com o Mural vazio. No "Sabe quando você tira uma foto de um desenho", mostrar o meme ilustrado (2 a 3 s) do Zappy fotografando o desenho da nave [na edição: meme da foto]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar o projeto e o Mural vazio parados, sem publicar nem trocar a cor: o que o Mural guarda é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** No "Oi", a tela mostra o título Teste e compartilhe sobre a cena inicial do jogo pronto [na edição: título Teste e compartilhe]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Olha a abertura: antes do Enter, nada se mexe.", apontar [apontar jogo 400 240]. No "E se eu achar um erro depois de publicar?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar os blocos nem o Mural.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Mais adiante, você vai poder publicar o seu jogo no Mural, para outras pessoas jogarem. Antes, vale entender o que vai para lá quando você publica.
+[upbeat, welcoming voice] Oi! Esta é a última aula. O seu jogo já tem a sua nave e as suas pedras.
 
-[curious] Sabe quando você tira uma foto de um desenho e manda para alguém da família?
+[engaging, energetic, conversational voice] Hoje você conta como é o seu jogo, testa a partida inteira e, se quiser, mostra o jogo no Mural.
 
-[curious] E se eu mudar o projeto depois de publicar, o Mural muda junto?
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[interested, animated voice] Olha a abertura: antes do Enter, nada se mexe.
 
-[upbeat, encouraging voice] Agora você vai investigar o que o Mural guarda quando você publica e quando você muda o projeto depois. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[curious] E se eu achar um erro depois de publicar?
+
+[engaging, energetic, conversational voice] Dá para consertar o jogo e levar a versão nova para o Mural. Nesta aula você vai entender como.
+
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta até o fim e aperte Enter no resultado. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-copia-publicada-K1 | Dedé | 1 | o que vai para lá quando você publica. Sabe quando você tira uma foto de um desenho e manda para alguém da família? | E se eu mudar o projeto depois de publicar, o Mural muda junto? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que o Mural guarda quando você | [curious] |
+| video-abertura-K1 | Dedé | 1 | o jogo no Mural. Clique no jogo e aperte Enter para começar a partida. Olha a abertura: antes do Enter, nada se mexe. | E se eu achar um erro depois de publicar? | Dá para consertar o jogo e levar a versão nova para o Mural. Nesta aula você vai entender como. Agora é a sua vez: | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Jogue a versão pronta até o fim e aperte Enter na tela do resultado. Quando terminar, clique em Próxima parte.
 
-- `video-copia-publicada-K1`: entrada — Manter o meme da foto e a experiência com o Mural vazio. Saída — Seguir sem publicar: a professora só convida a testar.
+## Parte 2. A versão publicada
 
+**Clipe:** `video-experiencia`
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/published-copy.ts`, com a tela em `packages/member-shell/src/components/scene-livre/published-copy.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
+**Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe quando alguém tira uma foto sua" até o "só tirando outra foto", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy numa foto de camiseta azul e, ao lado, o Zappy de camiseta verde [na edição: o Zappy e a foto]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com o projeto na tela de início e o Mural ainda vazio, sem nenhuma publicação. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
-**Recado na página (não gravar):** Sua vez! Investigue o que o Mural guarda quando você publica e quando muda o projeto depois. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+**Fala para ElevenLabs:**
 
-## Seção 2. Jogue do começo ao reinício
+```text
+[engaging, energetic, conversational voice] Quando você publica o jogo no Mural, o Mural guarda uma cópia do jogo daquele instante, como uma foto.
 
-### Clipe `video-teste-completo` · Jogue do começo ao reinício
+[engaging, energetic, conversational voice] Se você muda o projeto, a cópia do Mural continua a antiga, até você publicar de novo.
 
-**Estimativa de gravação:** aproximadamente 3 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+[engaging, energetic, conversational voice] Sabe quando alguém tira uma foto sua? Se você troca de camiseta, a foto continua com a camiseta antiga. Para mostrar a nova, só tirando outra foto.
+
+[engaging, energetic, conversational voice] No seu jogo, testar a partida inteira antes de publicar evita que a cópia do Mural fique com um erro que você só viu mais tarde.
+
+[curious] E se eu mudar o jogo depois de publicar, o Mural muda junto?
+
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai investigar a cópia do Mural, o projeto e a partida inteira. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+```
+
+**Substituições na edição kids:**
+
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-experiencia-K1 | Dedé | 1 | testar a partida inteira antes de publicar evita que a cópia do Mural fique com um erro que você só viu mais tarde. | E se eu mudar o jogo depois de publicar, o Mural muda junto? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
+
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
+
+**Falas dentro da experiência:** exportadas em `zappy-etapas.json`. A orientação sugere comparações pelo estado observado; os controles permanecem livres.
+
+**Recado na página (não gravar):** Sua vez! Investigue a cópia do Mural, o projeto e a partida inteira. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+
+## Parte 3. A descrição do seu jogo
+
+**Clipe:** `video-descricao`
+
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "O jogo tem uma descrição para quem usa leitor de tela, um programa que lê a tela em voz alta. Ela ainda fala da Nave Contra Asteroides.", [apontar prévia]. No "Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.", [arrastar até "Ao iniciar"]. No "Procure o bloco Descrever o jogo para leitor de tela.", [apontar bloco "Descrever o jogo"]. No "Clique no texto e escreva como é o seu jogo: o nome que você deu, a sua nave, as suas pedras e como se joga. Eu vou começar pelo nome do meu jogo.", [trocar "Nave Contra Asteroides. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 asteroides antes de perder as três vidas. Asteroides que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início." por "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início." em "Descrever o jogo"]. No "Confira se ficou assim", deixar o trecho à vista [mostrar blocos "Descrever o jogo"]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido", voltar ao tamanho da aula [reduzir estúdio]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte].
+
+**Fala para ElevenLabs:**
+
+```text
+[engaging, energetic, conversational voice] O jogo tem uma descrição para quem usa leitor de tela, um programa que lê a tela em voz alta. Ela ainda fala da Nave Contra Asteroides.
+
+[confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
+
+[confident, clear, unhurried voice] Procure o bloco Descrever o jogo para leitor de tela.
+
+[confident, clear, unhurried voice] Clique no texto e escreva como é o seu jogo: o nome que você deu, a sua nave, as suas pedras e como se joga. Eu vou começar pelo nome do meu jogo.
+
+[curious] Quem vai ler essa descrição?
+
+[engaging, energetic, conversational voice] Quem não enxerga a tela. O leitor de tela lê o texto em voz alta, e a pessoa fica sabendo como é o jogo.
+
+[reassuring, encouraging voice] Confira se ficou assim: em Ao iniciar, o bloco Descrever o jogo para leitor de tela conta como é o seu jogo, com a nave e as pedras, e não fala mais da Nave Contra Asteroides.
+
+[engaging, energetic, conversational voice] Agora clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+```
+
+**Substituições na edição kids:**
+
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-descricao-K1 | Dedé | 1 | é o seu jogo: o nome que você deu, a sua nave, as suas pedras e como se joga. Eu vou começar pelo nome do meu jogo. | Quem vai ler essa descrição? | Quem não enxerga a tela. O leitor de tela lê o texto em voz alta, e a pessoa fica sabendo como é o jogo. Confira se | [curious] |
+
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
+
+**Recado na página (não gravar):** Sua vez! Descreva o jogo: em Ao iniciar, no bloco Descrever o jogo para leitor de tela, conte como é o seu jogo, com a sua nave e as suas pedras. Clique em Verificar projeto. Quando aparecer Objetivo cumprido!, clique em Próxima parte.
+
+## Parte 4. A partida inteira
 
 **Clipe:** `video-teste-completo`
 
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista. No "Nesta parte, clique em Abrir meu Estúdio", retomar o jogo na outra aba. No "toque na tecla Enter para começar", começar a partida. No "Mova a nave para os lados", mover, atirar e acertar uma pedra. No "deixe as pedras acertarem a nave", perder as vidas. No "Tá vendo?", apontar a tela de fim. No "Toque na tecla Enter para voltar à abertura", recomeçar e apontar os pontos e as vidas. No "clique em Preciso de ajuda", apontar o botão na aba da aula, sem clicar. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "Antes de mostrar o seu jogo, vale testar a partida inteira, do começo ao fim, como quem joga pela primeira vez.", [apontar prévia]. No "Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.", [arrastar até "Enquanto estiver rodando"]. No "Siga até Se o estado do jogo é vitoria e procure o Escrever do meio, com Boa viagem, comandante!.", [arrastar até "Escrever Boa viagem, comandante!"] [apontar bloco "Escrever Boa viagem, comandante!"]. No "Clique no texto e escreva a sua frase da vitória. Eu vou escrever: Voei com a minha nave do meu jeito!", [trocar "Boa viagem, comandante!" por "Voei com a minha nave do meu jeito!" em "Escrever Boa viagem, comandante!"]. No "Clique em Rodar de novo. Antes do Enter, nada se mexe. Aperte Enter, mova a nave, dispare e deixe uma pedra bater.", [rodar de novo] [segurar tecla ArrowRight por 0,3 s] [tecla Space] [tecla Enter] [segurar tecla ArrowLeft por 0,4 s] [tecla Space]. No "Jogue até o fim. Depois do resultado, aperte Enter: a abertura volta, com zero acertos e três vidas.", [tecla Enter] [apontar prévia 60 32]. No "volte aos blocos e confira se ficou assim", deixar bem à vista os blocos conferidos [mostrar blocos "Escrever Voei com a minha nave do meu jeito!"].  No "Depois de corrigir, teste de novo", voltar a mão para o jogo [apontar prévia]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto", clicar em **Enviar meu projeto** [clicar "Enviar meu projeto"]. No "e confirme em Enviar", confirmar em **Enviar**, na janela que abriu [clicar "Enviar"]. No "Pronto, o seu jogo está testado do começo ao fim, do seu jeito!", voltar ao tamanho da aula [reduzir estúdio]. No "Quando aparecer Projeto enviado!, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Jogar até um resultado vai em captura manual (a partida leva mais que o tempo de uma fala); o resto segue os verbos do palco.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? O Mural guardou o jogo do jeito que ele estava na hora de publicar. Por isso, antes de publicar, vale conferir se o seu jogo inteiro funciona. Agora a gente vai jogar uma partida completa, do começo ao recomeço.
+[engaging, energetic, conversational voice] Antes de mostrar o seu jogo, vale testar a partida inteira, do começo ao fim, como quem joga pela primeira vez.
 
-[engaging, energetic, conversational voice] Nesta parte, clique em Abrir meu Estúdio e retome o seu jogo. Clique na prévia e toque na tecla Enter para começar.
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
-[engaging, energetic, conversational voice] Mova a nave para os lados, atire e acerte uma pedra. [confident, clear, unhurried voice] Confira se os pontos mudam e se as duas animações aparecem.
+[confident, clear, unhurried voice] Siga até Se o estado do jogo é vitoria e procure o Escrever do meio, com Boa viagem, comandante!.
 
-[engaging, energetic, conversational voice] Depois deixe as pedras acertarem a nave até acabar a última vida. Tá vendo? A partida acaba e aparece a tela de fim, porque as vidas acabaram.
+[confident, clear, unhurried voice] Clique no texto e escreva a sua frase da vitória. Eu vou escrever: Voei com a minha nave do meu jeito!
 
-[engaging, energetic, conversational voice] Toque na tecla Enter para voltar à abertura e em outro Enter para começar de novo. [confident, clear, unhurried voice] Confira se os pontos e as vidas recomeçam e se não sobrou pedra da partida anterior.
+[upbeat, encouraging voice] Clique em Rodar de novo. Antes do Enter, nada se mexe. Aperte Enter, mova a nave, dispare e deixe uma pedra bater.
 
-[curious] E se alguma coisa não funcionar?
+[upbeat, encouraging voice] Jogue até o fim. Depois do resultado, aperte Enter: a abertura volta, com zero acertos e três vidas.
 
-[engaging, energetic, conversational voice] Volte à aula em que aquela parte funcionava e compare os blocos, sem trocar o projeto inteiro por outro. Se precisar de ajuda, clique em Preciso de ajuda, aqui na aula, e conte o que você queria, o que tentou e o que aconteceu. Depois dos ajustes, teste de novo.
+[curious] Por que testar tudo de novo, se cada parte já funcionava?
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o seu jogo com a conferência que a gente acabou de fazer e espere aparecer Salvo, porque é assim que o seu jogo fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[engaging, energetic, conversational voice] Porque uma mudança pode atrapalhar outra. A partida inteira mostra se tudo funciona junto.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Se o estado do jogo é vitoria, o Escrever do meio tem a sua frase, e a nave, as pedras, as caixas e a descrição continuam como você deixou.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, o seu jogo está testado do começo ao fim, do seu jeito!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar na versão publicada. Quando aparecer Projeto enviado!, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-teste-completo-K1 | Dedé | 1 | outro Enter para começar de novo. Confira se os pontos e as vidas recomeçam e se não sobrou pedra da partida anterior. | E se alguma coisa não funcionar? | Volte à aula em que aquela parte funcionava e compare os blocos, sem trocar o projeto inteiro por outro. Se precisar de | [curious] |
+| video-teste-completo-K1 | Dedé | 1 | uma pedra bater. Jogue até o fim. Depois do resultado, aperte Enter: a abertura volta, com zero acertos e três vidas. | Por que testar tudo de novo, se cada parte já funcionava? | Porque uma mudança pode atrapalhar outra. A partida inteira mostra se tudo funciona junto. Se algo não funcionou no seu | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Hora de conferir e enviar! Escreva a sua frase da vitória e teste a partida inteira: a abertura parada, a sua nave e as suas pedras, um resultado e o recomeço com Enter. Clique em Verificar projeto, envie o projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte.
 
-- `video-teste-completo-K1`: entrada — Mostrar a partida nova com os pontos e as vidas recomeçados. Saída — Apontar o botão Preciso de ajuda na aba da aula enquanto a professora explica.
+## Parte 5. Pense na versão publicada
 
+Quiz sem vídeo: escolha, cena da previsão, explicação e nova tentativa. Resposta corrigida pelo servidor.
 
-**Recado na página (não gravar):** Agora jogue o seu jogo do começo ao reinício! Teste a partida completa no mesmo cartão, com as suas duas artes. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
+**Recado na página (não gravar):** Escolha uma resposta e clique em Ver o que acontece ou, nas perguntas sem cena, em Responder. Observe a cena e a explicação. Você pode tentar de novo. Quando terminar, clique em Concluir aula.
 
-## Seção 3. Mostre o jogo se quiser
-
-### Clipe `video-compartilhar` · Mostre o jogo se quiser
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 6. Mostre o seu jogo, se quiser
 
 **Clipe:** `video-compartilhar`
 
-**Na tela:** No "clique em Compartilhar", abrir o Compartilhar no alto do Estúdio. No "Confira o título", apontar o título e o resumo. No "clique em Gerar capa", gerar e mostrar a capa. No "clique em Publicar", publicar e esperar Seu jogo está no Mural!. No "Clique em Abrir o jogo", abrir a versão publicada, jogar um pouco e voltar. No "Clique em Copiar link de jogar", copiar e mostrar Link copiado!. No "Depois clique em Fechar", fechar a janela. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A parte começa com o Estúdio à vista. No "clique em Compartilhar", abrir a revisão [compartilhar]. No "Confira o título e a descrição", apontar a revisão sem editar dados da criança. No "Clique em Gerar capa", gerar a capa de exemplo [clicar "Gerar capa"]. No "clique em Publicar", mostrar a publicação simulada do palco [clicar "Publicar"]. No "Clique em Copiar link de jogar", copiar o link de demonstração [clicar "Copiar link de jogar"]. No "Feche a janela", fechar [clicar "Fechar"]. No "clique em Concluir aula", concluir [concluir aula].
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora vem uma escolha sua: publicar o seu jogo no Mural. Se quiser mostrar o seu jogo para a família e os amigos, espere aparecer Salvo e clique em Compartilhar, no alto do Estúdio.
+[pleased, lively voice] Olha o que você fez: a nave e as pedras são desenhos seus, e o jogo tem o seu nome e a sua frase.
 
-[confident, clear, unhurried voice] Confira o título. O resumo pode já vir escrito, por isso leia e deixe do seu jeito, contando como jogar.
+[engaging, energetic, conversational voice] O seu projeto já foi enviado na parte anterior. Se quiser compartilhar, clique em Compartilhar no Estúdio. Confira o título e a descrição que aparecem. Clique em Gerar capa e veja se a imagem representa o seu jogo.
 
-[engaging, energetic, conversational voice] Depois clique em Gerar capa e confira se a imagem mostra o seu jogo. Com título, resumo e capa prontos, clique em Publicar.
+[confident, clear, unhurried voice] Quando estiver pronto, clique em Publicar. Espere aparecer Seu jogo está no Mural!. Clique em Copiar link de jogar. Você pode pedir ajuda a um adulto para mostrar o link à sua família.
 
-[engaging, energetic, conversational voice] Espere aparecer Seu jogo está no Mural! Agora você, a sua família e os seus amigos podem jogar o jogo que você criou. Clique em Abrir o jogo, e a versão publicada abre em outra aba. Teste uma partida e volte à aba do Estúdio.
+[reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, envie a versão nova e compartilhe de novo para o Mural receber a versão nova.
 
-[curious] E para mandar o jogo para alguém?
+[reassuring, encouraging voice] Compartilhar é uma escolha sua. Se preferir, você pode guardar o projeto sem publicar.
 
-[confident, clear, unhurried voice] Clique em Copiar link de jogar. [interested, animated voice] Olha só: o botão muda para Link copiado! Mande o link para a sua família e os seus amigos, com a ajuda de um adulto se precisar, porque quem receber pode jogar direto, até no celular. Depois clique em Fechar.
-
-[engaging, energetic, conversational voice] Se preferir guardar o jogo por enquanto, você pode seguir para as perguntas e depois enviar o jogo pela galeria. E, se mudar o projeto depois de publicar, publique de novo para mostrar a mudança, porque o cartão antigo continua com a versão anterior, como na experiência.
-
-[engaging, energetic, conversational voice] Pause aqui se você escolheu publicar. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois de clicar em Fechar, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Feche a janela quando terminar e clique em Concluir aula. O seu jogo é do seu jeito!
 ```
 
-**Substituições na edição kids:**
-
-| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
-| --- | --- | --- | --- | --- | --- | --- |
-| video-compartilhar-K1 | Dedé | 1 | você criou. Clique em Abrir o jogo, e a versão publicada abre em outra aba. Teste uma partida e volte à aba do Estúdio. | E para mandar o jogo para alguém? | Clique em Copiar link de jogar. Olha só: o botão muda para Link copiado! Mande o link para a sua família e os seus | [curious] |
-
-No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
-
-**Imagem nas substituições kids (não gravar):**
-
-- `video-compartilhar-K1`: entrada — Esperar Seu jogo está no Mural!, abrir e testar a versão publicada e voltar ao Estúdio, sem copiar o link antes da pergunta. Saída — Clicar em Copiar link de jogar e mostrar Link copiado!.
-
-
-**Recado na página (não gravar):** Agora, se quiser, publique o seu jogo no Mural e mande o link para a família e os amigos! Você pode seguir mesmo sem publicar. Quando terminar, volte a esta aba e clique em Próxima parte.
-
-## Seção 4. Confira o que você transformou
-
-**Recado na página (não gravar):** Agora vamos relembrar o que você transformou no seu jogo, com três perguntas! Se errar alguma, leia o porquê, clique em Tentar de novo e responda outra vez. Quando acertar todas, clique em Próxima parte.
-
-Sem vídeo nem ferramenta. O quiz vem imediatamente depois do Zappy. Correção com explicação, tentativas ilimitadas e sem espera.
-
-## Seção 5. Envie seu jogo do seu jeito
-
-### Clipe `video-entrega` · Envie seu jogo do seu jeito
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-entrega`
-
-**Na tela:** No "confira no seu jogo", mostrar as duas artes animadas e uma partida completa. No "espere aparecer Guardado na sua conta", mostrar o aviso no Estúdio. No "clique em Escolher no Estúdio", voltar à aba da aula e abrir a galeria. No "selecione o cartão do seu jogo", marcar o cartão. No "Depois clique em Enviar (1)", clicar e mostrar Recebido!. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "Por último, clique em Concluir aula", clicar em **Concluir aula**.
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Hora de enviar o seu jogo do seu jeito! Antes, confira no seu jogo: as duas artes aparecem inteiras e animadas, e uma partida completa termina e recomeça direitinho. Publicar e escrever um recado ficam à sua escolha. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Estúdio, porque a galeria da aula só mostra o que já está guardado na sua conta.
-
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Estúdio. Na janela Minhas criações do Estúdio, selecione o cartão do seu jogo. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
-
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
-
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Estúdio. Por último, clique em Concluir aula.
-```
-
-
-**Recado na página (não gravar):** Hora de enviar o seu jogo do seu jeito! Confira se uma partida completa termina e recomeça direitinho. Depois clique em Escolher no Estúdio, selecione o cartão do seu jogo e clique em Enviar (1). Quando aparecer Recebido!, clique em Concluir aula.
+**Recado na página (não gravar):** Seu projeto já foi enviado! Se quiser, compartilhe o jogo no Mural e copie o link para mostrar à sua família. Você também pode continuar a jornada sem publicar. Quando terminar, clique em Concluir aula.

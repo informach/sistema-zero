@@ -609,8 +609,8 @@ function aula4(): JeitoAula {
         EXPANDIR,
         [
           'instrucao',
-          'Embaixo da caixa de ferramentas, clique no quadradinho cheio, o Preenchimento, e escolha um roxo ou um cinza no painel de cores. O Contorno, o quadradinho vazado, pode ficar escuro.',
-          'clicar em **Preenchimento** e escolher um roxo nas cores',
+          'Embaixo da caixa de ferramentas, clique no quadradinho cheio, o Preenchimento, e escolha um cinza ou um marrom no painel de cores. O Contorno, o quadradinho vazado, pode ficar escuro.',
+          'clicar em **Preenchimento** e escolher um cinza nas cores',
         ],
         [
           'instrucao',
@@ -713,7 +713,7 @@ function aula4(): JeitoAula {
         [
           'instrucao',
           'Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.',
-          'clicar em **Círculo** e escolher um roxo mais escuro no Preenchimento',
+          'clicar em **Círculo** e escolher um cinza mais escuro no Preenchimento',
         ],
         ['pergunta', 'E a cratera precisa de contorno?'],
         [

@@ -8,21 +8,44 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-copia-publicada",
+    "video-abertura",
+    "video-experiencia",
+    "video-descricao",
     "video-teste-completo",
-    "video-compartilhar",
-    "video-entrega"
+    "video-compartilhar"
   ],
   "intervencoes": [
     {
-      "id": "video-copia-publicada-K1",
-      "clipe": "video-copia-publicada",
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "o que vai para lá quando você publica. Sabe quando você tira uma foto de um desenho e manda para alguém da família?",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que o Mural guarda quando você",
-      "falaPrincipal": "E se eu mudar o projeto depois de publicar, o Mural muda junto?",
-      "falaPersonagem": "E se eu mudar o projeto depois de publicar, o Mural muda junto?",
+      "ancoraAntes": "o jogo no Mural. Clique no jogo e aperte Enter para começar a partida. Olha a abertura: antes do Enter, nada se mexe.",
+      "ancoraDepois": "Dá para consertar o jogo e levar a versão nova para o Mural. Nesta aula você vai entender como. Agora é a sua vez:",
+      "falaPrincipal": "E se eu achar um erro depois de publicar?",
+      "falaPersonagem": "E se eu achar um erro depois de publicar?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-experiencia-K1",
+      "clipe": "video-experiencia",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "testar a partida inteira antes de publicar evita que a cópia do Mural fique com um erro que você só viu mais tarde.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se eu mudar o jogo depois de publicar, o Mural muda junto?",
+      "falaPersonagem": "E se eu mudar o jogo depois de publicar, o Mural muda junto?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-descricao-K1",
+      "clipe": "video-descricao",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "é o seu jogo: o nome que você deu, a sua nave, as suas pedras e como se joga. Eu vou começar pelo nome do meu jogo.",
+      "ancoraDepois": "Quem não enxerga a tela. O leitor de tela lê o texto em voz alta, e a pessoa fica sabendo como é o jogo. Confira se",
+      "falaPrincipal": "Quem vai ler essa descrição?",
+      "falaPersonagem": "Quem vai ler essa descrição?",
       "tags": ["[curious]"]
     },
     {
@@ -30,21 +53,10 @@
       "clipe": "video-teste-completo",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "outro Enter para começar de novo. Confira se os pontos e as vidas recomeçam e se não sobrou pedra da partida anterior.",
-      "ancoraDepois": "Volte à aula em que aquela parte funcionava e compare os blocos, sem trocar o projeto inteiro por outro. Se precisar de",
-      "falaPrincipal": "E se alguma coisa não funcionar?",
-      "falaPersonagem": "E se alguma coisa não funcionar?",
-      "tags": ["[curious]"]
-    },
-    {
-      "id": "video-compartilhar-K1",
-      "clipe": "video-compartilhar",
-      "personagem": "Dedé",
-      "ocorrencia": 1,
-      "ancoraAntes": "você criou. Clique em Abrir o jogo, e a versão publicada abre em outra aba. Teste uma partida e volte à aba do Estúdio.",
-      "ancoraDepois": "Clique em Copiar link de jogar. Olha só: o botão muda para Link copiado! Mande o link para a sua família e os seus",
-      "falaPrincipal": "E para mandar o jogo para alguém?",
-      "falaPersonagem": "E para mandar o jogo para alguém?",
+      "ancoraAntes": "uma pedra bater. Jogue até o fim. Depois do resultado, aperte Enter: a abertura volta, com zero acertos e três vidas.",
+      "ancoraDepois": "Porque uma mudança pode atrapalhar outra. A partida inteira mostra se tudo funciona junto. Se algo não funcionou no seu",
+      "falaPrincipal": "Por que testar tudo de novo, se cada parte já funcionava?",
+      "falaPersonagem": "Por que testar tudo de novo, se cada parte já funcionava?",
       "tags": ["[curious]"]
     }
   ]

@@ -251,6 +251,26 @@ function diagnosticarNovoModelo(
         )
       })
 
+    // O desenho do Pinta não tem objetivos automáticos (`projectChecks` são do Estúdio): as partes
+    // de desenho de uma aula comprovam a prática na entrega do MESMO bloco, mais adiante na aula
+    // (O Jogo do Meu Jeito, 29/11/2026). Só vale para o Pinta, e só com a entrega na mesma aula.
+    const desenhoEntregueDepois =
+      section.workspaceKey &&
+      (porChave.get(String(section.workspaceKey))?.content as { kind?: string } | undefined)
+        ?.kind === 'pinta' &&
+      m.sections.slice(indice + 1).some((seguinte) => {
+        const seguinteCompletion = seguinte.completion as {
+          blockIds?: string[]
+          submissionUpToDate?: boolean
+        }
+        return (
+          seguinte.intent === 'delivery' &&
+          seguinte.workspaceKey === section.workspaceKey &&
+          seguinteCompletion.blockIds?.includes(String(section.workspaceKey)) &&
+          seguinteCompletion.submissionUpToDate === true
+        )
+      })
+
     if (videos.length > 1)
       problemas.push(`seção "${chave}": tem ${videos.length} vídeos; o máximo é um`)
     if (dialogos.length > 1)
@@ -327,7 +347,8 @@ function diagnosticarNovoModelo(
         section.workspaceKey &&
         !conclui.has(String(section.workspaceKey)) &&
         !completion.projectChecks?.length &&
-        !fechamentoComProjetoJaEntregue
+        !fechamentoComProjetoJaEntregue &&
+        !desenhoEntregueDepois
       )
         problemas.push(`seção "${chave}": conclusão não comprova a prática no projeto`)
       // Aplicações externas são autoconferidas e culminam na galeria obrigatória.

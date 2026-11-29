@@ -8,46 +8,33 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-nomes",
-    "video-trazer-artes",
-    "video-recorte",
+    "video-abertura",
+    "video-experiencia",
     "video-trocar-nave",
     "video-folha-nave",
-    "video-animar-nave",
-    "video-entrega"
+    "video-animar-nave"
   ],
   "intervencoes": [
     {
-      "id": "video-nomes-K1",
-      "clipe": "video-nomes",
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "acham cada coisa pelo nome dela. Imagina um time com duas pessoas que têm o mesmo nome, e o técnico chama esse nome.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que acontece com os blocos quando o",
-      "falaPrincipal": "E se a nave e a folha tiverem o mesmo nome?",
-      "falaPersonagem": "E se a nave e a folha tiverem o mesmo nome?",
+      "ancoraAntes": "e aperte Enter para começar a partida. Olha a nave aqui embaixo: o desenho mudou, mas ela anda e dispara como antes.",
+      "ancoraDepois": "Vai! Nesta aula, você ensina o jogo a mostrar um quadro de cada vez. Agora é a sua vez: jogue a versão pronta, mova a",
+      "falaPrincipal": "E a minha nave vai pulsar igual a essa?",
+      "falaPersonagem": "E a minha nave vai pulsar igual a essa?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-trazer-artes-K1",
-      "clipe": "video-trazer-artes",
+      "id": "video-experiencia-K1",
+      "clipe": "video-experiencia",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "e a janela de materiais. Se uma arte não estiver na lista, volte ao Pinta e confira se ela ficou guardada na sua conta.",
-      "ancoraDepois": "Clique na prévia e toque na tecla Enter para começar uma partida. Tá vendo? Os desenhos ainda são os antigos, porque",
-      "falaPrincipal": "Já trouxe os desenhos. Eles já vão aparecer no jogo?",
-      "falaPersonagem": "Já trouxe os desenhos. Eles já vão aparecer no jogo?",
-      "tags": ["[curious]"]
-    },
-    {
-      "id": "video-recorte-K1",
-      "clipe": "video-recorte",
-      "personagem": "Dedé",
-      "ocorrencia": 1,
-      "ancoraAntes": "pedaço da cartela. Tem mais uma medida: o tamanho da nave no jogo, que diz se a nave aparece grande ou pequena na tela.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar qual recorte mostra uma nave inteira e",
-      "falaPrincipal": "E se o recorte for maior ou menor que um desenho?",
-      "falaPersonagem": "E se o recorte for maior ou menor que um desenho?",
+      "ancoraAntes": "a sua nave tem dois quadros de 32 por 32. Sem recortar, o jogo mostra os dois juntos, espremidos no lugar da nave.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se eu recortar no tamanho errado?",
+      "falaPersonagem": "E se eu recortar no tamanho errado?",
       "tags": ["[curious]"]
     },
     {
@@ -55,10 +42,10 @@
       "clipe": "video-trocar-nave",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "coloque 54. A altura agora é 54, igual à largura, porque o seu desenho é quadrado e assim ele não fica esticado.",
-      "ancoraDepois": "Agora o Criar nave antigo sai. Clique com o botão direito só nele e escolha Apagar este bloco. Se apagar outra peça sem",
-      "falaPrincipal": "O bloco novo já está preenchido. E o antigo?",
-      "falaPersonagem": "O bloco novo já está preenchido. E o antigo?",
+      "ancoraAntes": "A largura 56 e a altura 64 continuam. Clique em Rodar de novo e aperte Enter. A nave é a sua, mas aparece espremida.",
+      "ancoraDepois": "Porque a imagem minha-nave tem os dois quadros juntos, um do lado do outro. Na próxima parte, o jogo aprende a recortar",
+      "falaPrincipal": "Por que a minha nave ficou espremida?",
+      "falaPersonagem": "Por que a minha nave ficou espremida?",
       "tags": ["[curious]"]
     },
     {
@@ -66,10 +53,10 @@
       "clipe": "video-folha-nave",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "quadros da imagem com quadros de x px. Encaixe esse bloco no fim de Ao iniciar, depois dos blocos que já estavam ali.",
-      "ancoraDepois": "Um nome só dela: folha-nave, como na experiência da primeira parte desta aula. Escreva folha-nave no nome da folha. Na",
-      "falaPrincipal": "Que nome eu dou para essa folha?",
-      "falaPersonagem": "Que nome eu dou para essa folha?",
+      "ancoraAntes": "heroi-andando por minha-nave. Os quadros já vêm com 32 por 32, o tamanho de um quadro do seu desenho. Deixe assim.",
+      "ancoraDepois": "Porque o bloco só prepara a folha. Quem mostra um quadro de cada vez é a animação, na próxima parte. Confira se ficou",
+      "falaPrincipal": "E por que a nave continua espremida?",
+      "falaPersonagem": "E por que a nave continua espremida?",
       "tags": ["[curious]"]
     },
     {
@@ -77,10 +64,10 @@
       "clipe": "video-animar-nave",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "voando. Repare nos valores que chegam preenchidos: do quadro 0 ao 1, a 8 fps. Fps quer dizer quadros por segundo.",
-      "ancoraDepois": "É que o bloco começa a contar do zero. Por isso, o quadro 0 é o desenho que o Pinta chama de quadro 1, e o quadro 1 é o",
-      "falaPrincipal": "No Pinta era um e dois. Por que aqui é zero e um?",
-      "falaPersonagem": "No Pinta era um e dois. Por que aqui é zero e um?",
+      "ancoraAntes": "Clique em Rodar de novo e aperte Enter. A nave agora é a sua, no tamanho certo, e o motor pulsa. Mova a nave e dispare.",
+      "ancoraDepois": "Não ficou. Ela continua com a mesma caixa: o jogo ficou do seu jeito, e as regras continuam as mesmas. Se algo não",
+      "falaPrincipal": "E a minha nave ficou mais fácil de acertar?",
+      "falaPersonagem": "E a minha nave ficou mais fácil de acertar?",
       "tags": ["[curious]"]
     }
   ]

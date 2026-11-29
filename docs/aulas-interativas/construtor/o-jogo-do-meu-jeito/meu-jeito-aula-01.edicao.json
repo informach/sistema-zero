@@ -8,35 +8,55 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-jogo-pronto",
-    "video-caderno",
-    "video-aparencia-e-regras",
-    "video-copias",
-    "video-exportar",
-    "video-importar",
-    "video-entrega"
+    "video-abertura",
+    "video-material",
+    "video-experiencia",
+    "video-cenario",
+    "video-titulo"
   ],
   "intervencoes": [
     {
-      "id": "video-aparencia-e-regras-K1",
-      "clipe": "video-aparencia-e-regras",
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "Sabe o uniforme de um time de futebol? Ele é a aparência do time: é o que todo mundo vê quando o time entra em campo.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que muda no jogo quando você troca só",
-      "falaPrincipal": "E se eu trocar a nave por um carrinho, o jogo muda?",
-      "falaPersonagem": "E se eu trocar a nave por um carrinho, o jogo muda?",
+      "ancoraAntes": "no jogo e aperte Enter para começar a partida. Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando.",
+      "ancoraDepois": "Isso você vai descobrir nesta aula. Agora é a sua vez: jogue a versão pronta e repare na nave e nas pedras. Quando",
+      "falaPrincipal": "E as regras do jogo mudam quando a nave muda?",
+      "falaPersonagem": "E as regras do jogo mudam quando a nave muda?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-copias-K1",
-      "clipe": "video-copias",
+      "id": "video-experiencia-K1",
+      "clipe": "video-experiencia",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "o seu Estúdio. Sabe quando você copia o desenho de um gibi numa folha sua? A folha é a cópia, e o gibi é o original.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que a cópia guarda do jogo da aula e",
-      "falaPrincipal": "Se eu mudar a nave da cópia, a nave do jogo da aula muda também?",
-      "falaPersonagem": "Se eu mudar a nave da cópia, a nave do jogo da aula muda também?",
+      "ancoraAntes": "a nave, o cenário e o título são a aparência. A meta de 20 acertos, as três vidas e o relógio das pedras são regras.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se eu trocar a nave por outra, o jogo fica mais fácil?",
+      "falaPersonagem": "E se eu trocar a nave por outra, o jogo fica mais fácil?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-cenario-K1",
+      "clipe": "video-cenario",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "Clique no nome do cenário, cenario-aurora, e escolha outro: órbita, nebulosa ou estação. Eu vou escolher a nebulosa.",
+      "ancoraDepois": "Não mudam. O cenário fica atrás de tudo e não participa das regras: ele só muda o que você vê. Clique no jogo e aperte",
+      "falaPrincipal": "E as pedras e a nave mudam com o cenário novo?",
+      "falaPersonagem": "E as pedras e a nave mudam com o cenário novo?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-titulo-K1",
+      "clipe": "video-titulo",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "ASTEROIDES. Clique no texto e escreva o nome do seu jogo. Eu vou escrever ROTA DO MEU JEITO, em letras maiúsculas.",
+      "ancoraDepois": "Não aparece. Ele está dentro de Se o estado do jogo é inicio, então só a tela de início mostra o título. Clique em",
+      "falaPrincipal": "E o título aparece durante a partida também?",
+      "falaPersonagem": "E o título aparece durante a partida também?",
       "tags": ["[curious]"]
     }
   ]

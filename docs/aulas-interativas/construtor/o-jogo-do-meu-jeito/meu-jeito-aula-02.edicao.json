@@ -8,36 +8,45 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-bordas",
-    "video-nova-nave",
-    "video-espelho",
+    "video-abertura",
+    "video-experiencia",
     "video-contorno",
     "video-cores",
     "video-luz",
-    "video-volume",
-    "video-entrega"
+    "video-envio"
   ],
   "intervencoes": [
     {
-      "id": "video-nova-nave-K1",
-      "clipe": "video-nova-nave",
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "Em Qual o tamanho?, escolha Médio, 32 por 32. Em Qual o nome?, escreva nave. Depois clique em Começar a desenhar.",
-      "ancoraDepois": "O nome precisa ser nave, porque é por esse nome que você vai encontrar o desenho quando ele for para o jogo. Se você já",
-      "falaPrincipal": "E por que o nome tem que ser nave?",
-      "falaPersonagem": "E por que o nome tem que ser nave?",
+      "ancoraAntes": "no jogo e aperte Enter para começar a partida. Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela.",
+      "ancoraDepois": "Consegue, sim! Com o espelho e o balde de tinta, fica mais fácil do que parece. Agora é a sua vez: jogue a versão",
+      "falaPrincipal": "E eu consigo desenhar uma nave com tão poucos quadradinhos?",
+      "falaPersonagem": "E eu consigo desenhar uma nave com tão poucos quadradinhos?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-espelho-K1",
-      "clipe": "video-espelho",
+      "id": "video-experiencia-K1",
+      "clipe": "video-experiencia",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "folha, dobra a folha no meio e abre? A mancha aparece dos dois lados da dobra. No espelho, a dobra é a linha do meio.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar onde a tinta aparece com os espelhos",
-      "falaPrincipal": "E o Balde de tinta, o espelho copia também?",
-      "falaPersonagem": "E o Balde de tinta, o espelho copia também?",
+      "ancoraAntes": "a nave tem 32 quadradinhos de largura e 32 de altura. No jogo, ela aparece maior, e cada quadradinho vira um bloquinho.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se eu ampliar a minha nave, ela fica mais lisinha?",
+      "falaPersonagem": "E se eu ampliar a minha nave, ela fica mais lisinha?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-contorno-K1",
+      "clipe": "video-contorno",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "metade. Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor.",
+      "ancoraDepois": "Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados. Se alguma",
+      "falaPrincipal": "E se eu errar um quadradinho?",
+      "falaPersonagem": "E se eu errar um quadradinho?",
       "tags": ["[curious]"]
     },
     {
@@ -45,10 +54,10 @@
       "clipe": "video-cores",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "Agora pinte o corpo da sua nave.",
-      "ancoraDepois": "Pode ser roxa, sim. Escolha uma cor, pegue o Balde de tinta e clique dentro do contorno. Olha só: a cor enche o corpo",
-      "falaPrincipal": "Posso escolher outra cor, como roxo?",
-      "falaPersonagem": "Posso escolher outra cor, como roxo?",
+      "ancoraAntes": "e escolha a cor do corpo da nave no painel de cores. Clique dentro da nave. O corpo inteiro fica pintado de uma vez.",
+      "ancoraDepois": "Então a borda tem um buraco. Clique em Desfazer, feche o buraco com o Lápis e use o Balde de tinta de novo. Agora a",
+      "falaPrincipal": "E se a tinta escapar para fora da nave?",
+      "falaPersonagem": "E se a tinta escapar para fora da nave?",
       "tags": ["[curious]"]
     },
     {
@@ -56,10 +65,21 @@
       "clipe": "video-luz",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "uma bola deixada no quintal num dia de sol. Um lado dela fica virado para o sol, e o outro fica do lado contrário.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que a sombra, a luz e o lado do sol",
-      "falaPrincipal": "E se o sol mudar de lado?",
-      "falaPersonagem": "E se o sol mudar de lado?",
+      "ancoraAntes": "cada asa. Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim.",
+      "ancoraDepois": "Com o espelho ligado, ela aparece dos dois lados, e a nave fica parelha. Se quiser a luz de um lado só, desligue o",
+      "falaPrincipal": "E a luz precisa ficar dos dois lados?",
+      "falaPersonagem": "E a luz precisa ficar dos dois lados?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-envio-K1",
+      "clipe": "video-envio",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "e mover, marque a nave inteira e arraste um pouco para cima. Clique fora da nave para soltar a seleção no lugar.",
+      "ancoraDepois": "Porque o fogo vai embaixo dela. Se a nave ocupar a grade inteira, o fogo não cabe. Se alguma coisa saiu diferente do",
+      "falaPrincipal": "E por que a nave não pode ir até o fim da grade?",
+      "falaPersonagem": "E por que a nave não pode ir até o fim da grade?",
       "tags": ["[curious]"]
     }
   ]

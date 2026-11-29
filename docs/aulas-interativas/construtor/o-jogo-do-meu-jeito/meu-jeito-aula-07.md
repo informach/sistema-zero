@@ -1,91 +1,106 @@
-# O Jogo do Meu Jeito · Aula 7 · Faça suas pedras nascerem animadas
+# As suas pedras nascem animadas
 
-Fonte editorial: `qa/meu-jeito.conteudo.json`. Gerador: `qa/gerar-meu-jeito.ts`. Consulte [o mapa do curso](modulos.md).
+Extra do Construtor · O Jogo do Meu Jeito · Aula 7 de 8 · Estúdio (bloco `projeto`, cadeia `o-jogo-do-meu-jeito`). Uma entrega, e o quiz depois dela. Ajuda livre no Passo a passo do projeto; sem certificado nem publicação obrigatória.
 
-## Resumo
+## Parte 1. As suas pedras nascem animadas
 
-- Entrada: Jogo com nave autoral animada; asteroide já adicionado aos materiais.
-- Resultado: Nave e asteroides autorais animados no mesmo jogo, com tiro, pontos e vidas.
-- Seções: 6. Vídeos: 5.
+As suas pedras nascem animadas.
 
-**Produção:** a professora grava toda a fala principal. Na montagem kids, Debinha substitui somente os trechos da tabela, com a mesma frase e sem voz sobreposta. O master funciona sozinho no adulto. Notas e recados da página não são gravados. [Direção de voz e edição](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md).
+- Intenção: explanation.
+- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Espaço de trabalho: não.
+- Conclusão: video-abertura, jogo-pronto.
 
-## Diagnóstico e decisão
 
-O relógio de nascimento e a velocidade da animação são comparados antes dos encaixes. A troca do criador conserva o sorteio, o grupo e a velocidade. Animar fica logo depois de criar cada pedra, dentro da condição jogando.
 
-**Revisão de 02/11/2026 (decisões da responsável: experiência só com a ideia, convite à investigação e didática da aula inteira). Os dois relógios ganharam a analogia da máquina de piões; "quadro" é só o do jogo na experiência e o desenho da folha é explicado na montagem. A experiência virou exploração livre. Revisão independente de 02/11/2026: os piões não dizem mais que cada um gira no seu ritmo; as montagens abrem o Estúdio antes da partida; os campos do criador das pedras saem em frases curtas, com o que já vem no bloco.**
+## Parte 2. Pedras que nascem animadas
 
-## Triagem dos conceitos
+Pedras que nascem animadas.
 
-| Conceito | Como e quando trabalhar | Razão |
-| --- | --- | --- |
-| Dois ritmos | Experiência two-clocks na abertura. | Nascer mais vezes não é animar mais rápido. |
-| Folha 64 × 64 | Retomada da aula 6 com a dimensão do asteroide. | O tamanho escolhido no Pinta determina o recorte. |
-| Criar e animar cada novo sprite | Aplicação dentro do relógio já existente. | Cada pedra recebe o comando depois que existe. |
+- Intenção: exploration.
+- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Espaço de trabalho: não.
+- Conclusão: video-experiencia, experiencia.
 
-## Proposta final
 
-### Seção 1. Compare nascer e animar
 
-**Tarefa / Zappy na página:** Sua vez! Investigue o que cada relógio muda nas pedras. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+## Parte 3. A folha de quadros da pedra
 
-**Blocos na página:** video-dois-relogios → fala-dois-relogios → experimento-dois-relogios.
+A folha de quadros da pedra.
 
-**Participação no vídeo:** A professora grava toda a fala. Substituições kids, sem sobrepor vozes:
+- Intenção: application.
+- Blocos: video-folha-pedra, ponte-folha-pedra.
+- Espaço de trabalho: projeto.
+- Conclusão: video-folha-pedra.
 
-video-dois-relogios-K1: Debinha substitui “Se a máquina soltar mais rápido, os piões giram mais rápido também?”. Antes: “desenhos por segundo. Pense numa máquina que solta piões: ela solta um pião novo de tempos em tempos, e cada pião gira.”. Depois: “O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que cada relógio muda nas pedras, e”.
+- Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
+- No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.
 
-**Experiência em exploração livre:** `two-clocks`, com `setup.freeExploration`. Mude um relógio de cada vez e compare quantas pedras nascem, o giro de cada uma e o desenho que cada pedra mostra quando entra. O Zappy te mostra o que testar, e você pode repetir quando quiser. Três pistas, do que observar até a sequência; sem palpite nem pergunta final.
+## Parte 4. A sua pedra no relógio
 
-### Seção 2. Prepare a folha do asteroide
+A sua pedra no relógio.
 
-**Tarefa / Zappy na página:** Agora prepare a folha do seu asteroide! Carregue folha-asteroide com quadros de 64 por 64 no fim de Ao iniciar. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
+- Intenção: application.
+- Blocos: video-trocar-pedra, ponte-trocar-pedra.
+- Espaço de trabalho: projeto.
+- Conclusão: video-trocar-pedra.
 
-**Blocos na página:** video-folha-pedra → fala-folha-pedra.
+- Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
+- No relógio de 1,5 segundo, crie cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
+- No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- Durante a partida, o relógio cria uma pedra.
+- Antes de Enter, nenhuma pedra nasce.
 
-**Aplicação no Estúdio:** o roteiro começa pela retomada de uma experiência desta aula e inclui o caminho, a ação, o porquê dos resultados e a autoconferência visual. Esta parte registra o vídeo; o recebimento do trabalho é exigido na entrega final desta aula. Assistir não comprova a qualidade do desenho.
+## Parte 5. A pedra nasce animada
 
-### Seção 3. Troque a imagem das pedras que nascem
+A pedra nasce animada.
 
-**Tarefa / Zappy na página:** Agora troque a imagem das pedras que nascem! Substitua o criador das pedras, conservando o grupo, o sorteio e a velocidade. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
+- Intenção: application.
+- Blocos: video-animar-pedra, ponte-animar-pedra.
+- Espaço de trabalho: projeto.
+- Conclusão: video-animar-pedra.
 
-**Blocos na página:** video-trocar-pedra → fala-trocar-pedra.
+- Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
+- No relógio de 1,5 segundo, crie cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
+- Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.
+- No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- Durante a partida, o relógio cria uma pedra.
+- Antes de Enter, nenhuma pedra nasce.
 
-**Participação no vídeo:** A professora grava toda a fala. Substituições kids, sem sobrepor vozes:
+## Parte 6. A caixa da pedra
 
-video-trocar-pedra-K1: Debinha substitui “Por que a pedra ficou espremida?”. Antes: “imagem. Agora comece a partida. Olha só: as suas imagens caem em lugares diferentes, porque o sorteio continua no x.”. Depois: “É que cada pedra ainda mostra a folha inteira, com os dois desenhos. Falta ligar a animação de cada pedra, e isso fica”.
+A caixa da pedra.
 
-**Aplicação no Estúdio:** o roteiro inclui o caminho, a ação, o porquê dos resultados e a autoconferência visual. Esta parte registra o vídeo; o recebimento do trabalho é exigido na entrega final desta aula. Assistir não comprova a qualidade do desenho.
+- Intenção: delivery.
+- Blocos: video-caixa-pedra, ponte-caixa-pedra, projeto.
+- Espaço de trabalho: projeto.
+- Conclusão: video-caixa-pedra, projeto; envio atualizado.
 
-### Seção 4. Anime cada pedra depois de criar
+- Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
+- No relógio de 1,5 segundo, crie cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
+- Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.
+- Dê a cada pedra a área de colisão de 100%.
+- Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.
+- Conserve a área de colisão de 75% da nave.
+- No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- Durante a partida, o relógio cria uma pedra.
+- Antes de Enter, nenhuma pedra nasce.
+- No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.
+- A nave chega à borda direita e fica dentro da tela.
+- Cada toque em Espaço, na partida, cria um laser.
 
-**Tarefa / Zappy na página:** Agora anime cada pedra depois de criar! Coloque a animação girando logo abaixo do criador, dentro do mesmo Se. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
+## Parte 7. Pense nas pedras animadas
 
-**Blocos na página:** video-animar-pedra → fala-animar-pedra.
+Pense nas pedras animadas.
 
-**Aplicação no Estúdio:** o roteiro inclui o caminho, a ação, o porquê dos resultados e a autoconferência visual. Esta parte registra o vídeo; o recebimento do trabalho é exigido na entrega final desta aula. Assistir não comprova a qualidade do desenho.
+- Intenção: closing.
+- Blocos: ponte-revisao, quiz.
+- Espaço de trabalho: não.
+- Conclusão: quiz.
 
-### Seção 5. Confira as artes dentro do jogo
 
-**Tarefa / Zappy na página:** Agora vamos relembrar como as suas artes entraram no jogo, com três perguntas! Se errar alguma, leia o porquê, clique em Tentar de novo e responda outra vez. Quando acertar todas, clique em Próxima parte.
 
-**Blocos na página:** fala-revisao → quiz.
+Na edição kids, Debinha diz as frases das tabelas de substituição do roteiro.
 
-**Quiz formativo:** somente Zappy → quiz, sem vídeo ou ferramenta. Todas corretas, explicação após responder e tentativas ilimitadas, sem espera.
-
-### Seção 6. Envie o jogo com as duas artes
-
-**Tarefa / Zappy na página:** Hora de enviar o seu jogo com as duas artes! Confira se a nave e as pedras usam as suas animações. Depois clique em Escolher no Estúdio, selecione o cartão do seu jogo e clique em Enviar (1). Quando aparecer Recebido!, clique em Concluir aula.
-
-**Blocos na página:** video-entrega → fala-entrega → entrega-galeria-v6.
-
-**Aplicação no Estúdio:** o roteiro inclui o caminho, a ação, o porquê dos resultados e a autoconferência visual. Conclusão exige vídeo e recebimento da entrega pela galeria.
-
-## Continuidade e produção
-
-Os oito slugs e a chave de entrega `entrega-galeria-v6` são preservados. Aula 5 recebe duas artes; as demais recebem um trabalho. A galeria guarda a cópia enviada. Não criar workspace embutido nem aplicar projectChecks a um projeto externo.
-
-O programa de referência permanece em `qa/meu-jeito-projetos-qa.ts`; as etapas e artes de demonstração ficam em `qa/meu-jeito-etapas.ts`. Usar Programação e Jogo 2D já trazidos com o projeto de Nave Contra Asteroides. Não acrescentar HTML/CSS nem instalar extensão em um projeto vazio só para cumprir uma tarefa.
-
-A ordem vídeo → Zappy → atividade não configura sozinha o bloqueio: conferir videoBeforeActivity no curso durante a importação. Gravar os clipes, vincular o PDF, testar com perfil de aluno e ensaiar com crianças antes de declarar o percurso validado.
+[Fala integral](meu-jeito-aula-07.roteiro.md) · [Passo a passo](passo-a-passo.md).

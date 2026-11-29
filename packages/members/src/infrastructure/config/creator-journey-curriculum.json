@@ -367,7 +367,7 @@
               "aula-07",
               "aula-08"
             ],
-            "note": "Acervo anterior, preservado fora da reautoria das bases. O seed reaproveita o curso existente pelo slug (sem criar outro); importar cada manifesto na sua aula, preservando IDs."
+            "note": "Reescrito em 29/11/2026 no padrão dos Poderes: tudo dentro da aula, com o Pinta nas Aulas 2 a 5, o Estúdio nas Aulas 1, 6, 7 e 8 e as vagas de arte minha-nave e minha-pedra. O seed reaproveita o curso existente pelo slug (sem criar outro); importar cada manifesto na sua aula, preservando IDs, e publicar em ordem, da Aula 1 à 8. Mídia e publicação pendentes."
           }
         },
         {

@@ -7,7 +7,7 @@ Gênero do posto: tiro espacial. Organização conforme a [Jornada do Criador](.
 | Curso da trilha 2D | [Nave Contra Asteroides](nave-contra-asteroides/README.md) | Nove aulas reescritas, projetos progressivos, manifestos, roteiros, vozes em texto, critérios e caderno visual |
 | Curso da trilha 3D | [Patrulha Espacial](patrulha-espacial/README.md) | Cinco aulas completas, projetos progressivos, manifestos, roteiros, vozes em texto, critérios e caderno visual |
 | Missão 2D e 3D | [A Estação de Reciclagem](estacao-de-reciclagem/README.md) | Duas aulas (missão do posto, sem montar no vídeo), projetos por etapa, manifestos, roteiros, vozes em texto, critérios, capas e caderno visual; mídia e publicação pendentes |
-| Extra | [O Jogo do Meu Jeito](o-jogo-do-meu-jeito/README.md) | Acervo anterior, preservado fora desta reautoria |
+| Extra | [O Jogo do Meu Jeito](o-jogo-do-meu-jeito/README.md) | Reescrito em 29/11/2026: oito aulas dentro da plataforma, com a nave e a pedra desenhadas no Pinta (Aulas 2 a 5) e levadas ao jogo no Estúdio pelas vagas de arte (Aulas 1, 6, 7 e 8), experiências com cenas novas, quizzes de previsão, manifestos, roteiros, vozes em texto e objetivos; caderno, mídia e publicação pendentes |
 | Extra | [A Tartaruga](a-tartaruga/README.md) | Primeiro curso em Python (Turtle, blocos com o Python ao lado): duas aulas, projetos, manifestos, roteiros, vozes em texto, objetivos Python e caderno visual; mídia e publicação pendentes |
 | Extra | [Minha primeira peça](minha-primeira-peca/README.md) | Primeiro contato com o Molda (trilha 3D): duas aulas, o bloco de Molda com a vaga de arte da peça, a peça num jogo 3D preparado, manifestos, roteiros, vozes em texto, objetivos e caderno visual; mídia e publicação pendentes |
 

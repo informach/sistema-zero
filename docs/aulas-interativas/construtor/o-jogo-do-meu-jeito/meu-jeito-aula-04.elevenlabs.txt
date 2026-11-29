@@ -1,81 +1,103 @@
-[engaging, energetic, conversational voice] A sua pedra vai ser desenhada em vetor, com formas. No vetor, cada forma tem duas partes que recebem cor.
+[upbeat, welcoming voice] Oi! Hoje é a vez das pedras: você vai desenhar a sua no Pinta, de um jeito diferente da nave.
 
-[engaging, energetic, conversational voice] O Preenchimento é a cor de dentro da forma. O Contorno é a linha da borda. No Pinta, cada uma dessas partes tem a sua cor, e cada uma pode ficar em Sem cor.
+[engaging, energetic, conversational voice] No jogo pronto, as pedras foram desenhadas em vetor, com formas e curvas.
 
-[engaging, energetic, conversational voice] Sabe um livro de colorir? Você pinta por dentro de cada desenho com uma cor e pode passar outra cor por cima da linha.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[curious] E se uma das partes ficar em Sem cor, o que sobra?
+[interested, animated voice] Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] Por que a pedra não tem quadradinhos como a nave?
 
-[upbeat, encouraging voice] Agora você vai investigar o que sobra da pedra quando o Preenchimento ou o Contorno fica em Sem cor. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Porque ela é feita de formas, e não de pixels. Nesta aula você vai entender a diferença.
 
-[long pause]
-
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? A pedra tinha uma cor no Preenchimento, por dentro, e outra no Contorno, na borda. Por isso, agora a gente vai criar o seu asteroide em Vetor, que é onde as formas têm essas duas partes.
-
-[engaging, energetic, conversational voice] Nesta parte, clique em Abrir meu Pinta. Em Meus desenhos, clique em Criar novo.
-
-[engaging, energetic, conversational voice] Em Como você quer desenhar?, escolha Vetor. Depois escolha Personagem e Médio, 64 por 64. Escreva asteroide e clique em Começar a desenhar.
-
-[engaging, energetic, conversational voice] Se você já começou esse desenho neste curso, retome o mesmo cartão, em vez de criar outro.
-
-[confident, clear, unhurried voice] Confira o nome asteroide e a área quadrada. A pedra vai ocupar o centro e a parte de baixo, por isso deixe a parte de cima livre para as chamas que você vai desenhar depois.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta e compare a nave com as pedras. Quando terminar, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Agora desenhe a forma da sua pedra. Primeiro, escolha uma cor em Preenchimento e deixe o Contorno em Sem cor, como na experiência do começo desta aula.
+[engaging, energetic, conversational voice] A pedra vai ser desenhada em vetor. No vetor, o desenho é feito de formas: cada forma tem pontos, e o computador liga esses pontos com linhas ou curvas.
 
-[engaging, energetic, conversational voice] Pegue a Caneta e clique para marcar pontos ao redor da pedra, deixando espaço livre em cima. Seis pontos são um bom começo, e o formato é seu.
+[engaging, energetic, conversational voice] Cada forma tem duas cores: o preenchimento, a cor de dentro, e o contorno, a cor da borda. E o caminho precisa estar fechado para ter cor de dentro.
 
-[engaging, energetic, conversational voice] Para fechar, clique no primeiro ponto. [interested, animated voice] Olha só: o interior ganha a cor que você escolheu, porque agora a forma está fechada.
+[engaging, energetic, conversational voice] Sabe ligar os pontos numa revista de passatempo? Você liga um número ao outro e, quando volta ao começo, a figura aparece fechada.
 
-[engaging, energetic, conversational voice] Depois confira se toda a pedra ficou dentro da área do desenho.
+[engaging, energetic, conversational voice] No seu jogo, a pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[curious] E se o caminho ficar aberto, a pedra fica com cor por dentro?
 
-[long pause]
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
 
-[engaging, energetic, conversational voice] Agora arredonde a sua pedra. Escolha Editar os pontos e clique na pedra. [confident, clear, unhurried voice] Repare: aparecem os pontos que você marcou com a Caneta.
-
-[engaging, energetic, conversational voice] Selecione um ponto da borda da pedra e clique em Ponto suave. O Ponto suave transforma esse canto numa curva.
-
-[interested, animated voice] Olha só: aparecem duas bolinhas ligadas ao ponto por linhas. Essas bolinhas se chamam alças, e são elas que entortam a curva.
-
-[confident, clear, unhurried voice] Arraste uma alça devagar para arredondar o trecho. Faça o mesmo nos cantos que você quiser suavizar.
-
-[engaging, energetic, conversational voice] Depois afaste a imagem e confira a borda. A pedra pode ser irregular, mas precisa continuar fechada, inteira na área do desenho e com espaço em cima.
-
-[engaging, energetic, conversational voice] Se uma curva criou uma ponta comprida, é porque a alça foi puxada demais. Ajuste a alça ou clique em Desfazer e tente uma mudança menor.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora você vai investigar os pontos, as curvas, as duas cores e a pedra ampliada. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Agora faça crateras na sua pedra. Antes de escolher uma cor nova, clique fora da pedra para tirar a seleção, porque, com a pedra selecionada, a cor nova pintaria a pedra inteira.
+[engaging, energetic, conversational voice] Agora o Pinta abre em vetor, com um quadro de 64 por 64. A pedra vai ser feita com formas, e cada forma tem pontos.
 
-[engaging, energetic, conversational voice] Escolha um tom mais escuro e a ferramenta Círculo. Arraste dentro da pedra para criar uma cratera.
+[confident, clear, unhurried voice] Se aparecer a janela Dicas rápidas, leia as dicas e clique em Entendi!.
 
-[interested, animated voice] Olha só: a cratera aparece por cima da pedra, onde você desenhou.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[curious] Posso fazer uma cratera grande e outra pequena?
+[confident, clear, unhurried voice] Embaixo da caixa de ferramentas, clique no quadradinho cheio, o Preenchimento, e escolha um cinza ou um marrom no painel de cores. O Contorno, o quadradinho vazado, pode ficar escuro.
 
-[engaging, energetic, conversational voice] Pode, sim. Os tamanhos são escolha sua. Para fazer outras, use Selecionar, clique na cratera e use Ctrl+C e Ctrl+V para copiar e colar.
+[confident, clear, unhurried voice] Clique na Caneta. Ela marca um ponto a cada clique.
 
-[engaging, energetic, conversational voice] Leve a cópia para outro lugar dentro da pedra. Para mudar o tamanho dela, arraste um canto da caixa que aparece em volta. Se quiser, faça mais uma.
+[confident, clear, unhurried voice] Na parte de baixo do quadro, clique em volta da pedra, um ponto de cada vez, com uns oito pontos. Deixe a parte de cima livre, para as chamas da próxima aula.
 
-[engaging, energetic, conversational voice] Para conferir, veja se todas as crateras ficaram dentro do corpo, com tamanhos que dê para diferenciar.
+[confident, clear, unhurried voice] Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[curious] E se eu clicar longe do começo?
+
+[engaging, energetic, conversational voice] Aí a Caneta marca mais um ponto. Para fechar, o clique precisa cair em cima do ponto do começo.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 
 [long pause]
 
-[engaging, energetic, conversational voice] Hora de enviar o seu asteroide! Antes, confira no seu asteroide: o asteroide é Vetor de 64 por 64, tem forma fechada, curvas e crateras dentro do corpo, e sobra espaço em cima para as chamas. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Pinta, porque a galeria da aula só mostra o que já está guardado na sua conta.
+[engaging, energetic, conversational voice] A sua pedra está cheia de cantos. Uma pedra de verdade é mais arredondada.
 
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Pinta. Na janela Minhas criações do Pinta, selecione o seu asteroide. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
+[confident, clear, unhurried voice] Clique em Editar os pontos, na caixa de ferramentas, e clique na pedra. Os pontos dela aparecem.
 
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Pinta. Por último, clique em Concluir aula.
+[confident, clear, unhurried voice] Clique num ponto e, na barra de cima, clique em Transformar em curva. O canto vira uma curva.
+
+[confident, clear, unhurried voice] Faça o mesmo em alguns pontos, mas não em todos. Uma pedra com algumas pontas fica mais natural.
+
+[confident, clear, unhurried voice] Para mudar a forma, arraste um ponto para fora ou para dentro.
+
+[curious] E se eu puxar demais?
+
+[engaging, energetic, conversational voice] Arraste o ponto de volta, ou clique em Desfazer. No vetor, dá para ajustar quantas vezes quiser.
+
+[confident, clear, unhurried voice] Se o quadro ficar grande demais na tela, clique em Ajustar, para ver o desenho inteiro.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Para a pedra parecer um asteroide, faltam as crateras.
+
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
+
+[confident, clear, unhurried voice] Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.
+
+[curious] E a cratera precisa de contorno?
+
+[engaging, energetic, conversational voice] Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro.
+
+[confident, clear, unhurried voice] Desenhe três crateras de tamanhos diferentes dentro da pedra: clique, segure, arraste e solte.
+
+[confident, clear, unhurried voice] Para mudar uma cratera de lugar, clique em Selecionar, clique na cratera e arraste.
+
+[confident, clear, unhurried voice] Se quiser, use o Polígono para fazer uma lasca pontuda na borda da pedra.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[confident, clear, unhurried voice] Quando gostar, clique em Reduzir. Depois clique em Enviar meu desenho, aqui em cima do Pinta, e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua pedra de vetor está desenhada!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar nas formas. Quando aparecer Desenho enviado!, clique em Próxima parte.

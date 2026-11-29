@@ -1,203 +1,209 @@
-# Roteiro de produção · Desenhe um asteroide com formas
+# Roteiro de produção · Um asteroide com formas
 
-**Produção:** a professora grava toda a fala principal. Na montagem kids, Dedé substitui somente os trechos da tabela, com a mesma frase e sem voz sobreposta. O master funciona sozinho no adulto. Notas e recados da página não são gravados. [Direção de voz e edição](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md).
+A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para gerar a voz integral. Na montagem kids, Dedé substitui somente as frases das tabelas de substituição, com a voz do arquivo .dede.elevenlabs.txt e sem voz sobreposta; o adulto usa o master integral. O palco não desenha no Pinta: as partes do Pinta são gravadas à mão, com o Na tela em prosa (as deixas da fala e o que a mão faz); a abertura e a experiência seguem os verbos do palco. Gravação e publicação desta revisão ainda não confirmadas.
 
-## Seção 1. Separe o miolo da borda
+**Antes de gravar:** use um perfil de ensaio sem envio nesta aula. Não preencha Recado no envio. Mostre Desenho enviado! só quando esses estados aparecerem de verdade.
 
-### Clipe `video-preenchimento-contorno` · Separe o miolo da borda
+## Parte 1. Um asteroide com formas
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+**Clipe:** `video-abertura`
 
-**Clipe:** `video-preenchimento-contorno`
-
-**Na tela:** No "A sua pedra vai ser desenhada em vetor", mostrar a experiência na aula, parada, com as duas partes da pedra coloridas. No "Sabe um livro de colorir", mostrar o meme ilustrado (2 a 3 s) do Zappy pintando um livro de colorir [na edição: meme do livro de colorir]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar a pedra parada, com as duas partes coloridas, sem tirar nenhuma cor: o que sobra da pedra é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** No "Oi", a tela mostra o título Um asteroide com formas sobre a cena inicial do jogo pronto [na edição: título Um asteroide com formas]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.", apontar [apontar jogo 400 160]. No "Por que a pedra não tem quadradinhos como a nave?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar o Pinta: o desenho vem nas próximas partes.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] A sua pedra vai ser desenhada em vetor, com formas. No vetor, cada forma tem duas partes que recebem cor.
+[upbeat, welcoming voice] Oi! Hoje é a vez das pedras: você vai desenhar a sua no Pinta, de um jeito diferente da nave.
 
-[engaging, energetic, conversational voice] O Preenchimento é a cor de dentro da forma. O Contorno é a linha da borda. No Pinta, cada uma dessas partes tem a sua cor, e cada uma pode ficar em Sem cor.
+[engaging, energetic, conversational voice] No jogo pronto, as pedras foram desenhadas em vetor, com formas e curvas.
 
-[engaging, energetic, conversational voice] Sabe um livro de colorir? Você pinta por dentro de cada desenho com uma cor e pode passar outra cor por cima da linha.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[curious] E se uma das partes ficar em Sem cor, o que sobra?
+[interested, animated voice] Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] Por que a pedra não tem quadradinhos como a nave?
 
-[upbeat, encouraging voice] Agora você vai investigar o que sobra da pedra quando o Preenchimento ou o Contorno fica em Sem cor. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Porque ela é feita de formas, e não de pixels. Nesta aula você vai entender a diferença.
+
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta e compare a nave com as pedras. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-preenchimento-contorno-K1 | Dedé | 1 | Sabe um livro de colorir? Você pinta por dentro de cada desenho com uma cor e pode passar outra cor por cima da linha. | E se uma das partes ficar em Sem cor, o que sobra? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que sobra da pedra quando o | [curious] |
+| video-abertura-K1 | Dedé | 1 | no jogo e aperte Enter para começar a partida. Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos. | Por que a pedra não tem quadradinhos como a nave? | Porque ela é feita de formas, e não de pixels. Nesta aula você vai entender a diferença. Agora é a sua vez: jogue a | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Jogue a versão pronta e compare a borda da nave com a das pedras. Quando terminar, clique em Próxima parte.
 
-- `video-preenchimento-contorno-K1`: entrada — Manter o meme do livro de colorir e a pedra com as duas partes coloridas. Saída — Seguir sem tirar nenhuma cor: a professora só convida a testar.
+## Parte 2. Formas de vetor
 
+**Clipe:** `video-experiencia`
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/fill-stroke.ts`, com a tela em `packages/member-shell/src/components/scene-livre/fill-stroke.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
-
-**Recado na página (não gravar):** Sua vez! Investigue o que sobra da pedra quando cada parte fica em Sem cor. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 2. Prepare o desenho em vetor
-
-### Clipe `video-novo-asteroide` · Prepare o desenho em vetor
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-novo-asteroide`
-
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista. No "Nesta parte, clique em Abrir meu Pinta", clicar no botão e mostrar o Pinta na outra aba. No "clique em Criar novo", abrir a escolha. No "escolha Vetor", escolher Vetor, Personagem e Médio, 64 por 64. No "Escreva asteroide", escrever o nome e começar a desenhar. No "Confira o nome asteroide", apontar o nome e a área quadrada. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe ligar os pontos" até o "a figura aparece fechada", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy ligando os pontinhos numerados até fechar uma pedra [na edição: o Zappy ligando os pontos]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com a pedra de seis pontos, cinza e de contorno escuro, sem nenhum ponto escolhido. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? A pedra tinha uma cor no Preenchimento, por dentro, e outra no Contorno, na borda. Por isso, agora a gente vai criar o seu asteroide em Vetor, que é onde as formas têm essas duas partes.
+[engaging, energetic, conversational voice] A pedra vai ser desenhada em vetor. No vetor, o desenho é feito de formas: cada forma tem pontos, e o computador liga esses pontos com linhas ou curvas.
 
-[engaging, energetic, conversational voice] Nesta parte, clique em Abrir meu Pinta. Em Meus desenhos, clique em Criar novo.
+[engaging, energetic, conversational voice] Cada forma tem duas cores: o preenchimento, a cor de dentro, e o contorno, a cor da borda. E o caminho precisa estar fechado para ter cor de dentro.
 
-[engaging, energetic, conversational voice] Em Como você quer desenhar?, escolha Vetor. Depois escolha Personagem e Médio, 64 por 64. Escreva asteroide e clique em Começar a desenhar.
+[engaging, energetic, conversational voice] Sabe ligar os pontos numa revista de passatempo? Você liga um número ao outro e, quando volta ao começo, a figura aparece fechada.
 
-[engaging, energetic, conversational voice] Se você já começou esse desenho neste curso, retome o mesmo cartão, em vez de criar outro.
+[engaging, energetic, conversational voice] No seu jogo, a pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.
 
-[confident, clear, unhurried voice] Confira o nome asteroide e a área quadrada. A pedra vai ocupar o centro e a parte de baixo, por isso deixe a parte de cima livre para as chamas que você vai desenhar depois.
+[curious] E se o caminho ficar aberto, a pedra fica com cor por dentro?
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai investigar os pontos, as curvas, as duas cores e a pedra ampliada. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Agora prepare o desenho do seu asteroide! Crie um personagem em Vetor, tamanho Médio, chamado asteroide. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-experiencia-K1 | Dedé | 1 | pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha. | E se o caminho ficar aberto, a pedra fica com cor por dentro? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
-## Seção 3. Feche a forma da pedra
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-### Clipe `video-forma-pedra` · Feche a forma da pedra
+**Falas dentro da experiência:** exportadas em `zappy-etapas.json`. A orientação sugere comparações pelo estado observado; os controles permanecem livres.
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+**Recado na página (não gravar):** Sua vez! Investigue os pontos, as curvas, as duas cores e a pedra ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
-**Clipe:** `video-forma-pedra`
+## Parte 3. A forma da pedra com a Caneta
 
-**Na tela:** No "escolha uma cor em Preenchimento", escolher a cor e deixar o Contorno em Sem cor. No "Pegue a Caneta", marcar seis pontos ao redor da pedra. No "Para fechar, clique no primeiro ponto", fechar a forma. No "Olha só", apontar o interior colorido. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Clipe:** `video-forma`
+
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o bloco do Pinta da aula: o quadro de vetor de 64 por 64, vazio. No "Agora o Pinta abre em vetor, com um quadro de 64 por 64. A pedra vai ser feita com formas, e cada forma tem pontos.", apontar o quadro vazio. No "Se aparecer a janela Dicas rápidas, leia as dicas e clique em Entendi!.", clicar em **Entendi!** nas Dicas rápidas. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Embaixo da caixa de ferramentas, clique no quadradinho cheio, o Preenchimento, e escolha um cinza ou um marrom no painel de cores. O Contorno, o quadradinho vazado, pode ficar escuro.", clicar em **Preenchimento** e escolher um cinza nas cores. No "Clique na Caneta. Ela marca um ponto a cada clique.", clicar em **Caneta**. No "Na parte de baixo do quadro, clique em volta da pedra, um ponto de cada vez, com uns oito pontos. Deixe a parte de cima livre, para as chamas da próxima aula.", marcar uns oito pontos em volta, na parte de baixo do quadro. No "Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.", clicar no ponto do começo e mostrar a forma fechada e pintada. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora desenhe a forma da sua pedra. Primeiro, escolha uma cor em Preenchimento e deixe o Contorno em Sem cor, como na experiência do começo desta aula.
+[engaging, energetic, conversational voice] Agora o Pinta abre em vetor, com um quadro de 64 por 64. A pedra vai ser feita com formas, e cada forma tem pontos.
 
-[engaging, energetic, conversational voice] Pegue a Caneta e clique para marcar pontos ao redor da pedra, deixando espaço livre em cima. Seis pontos são um bom começo, e o formato é seu.
+[confident, clear, unhurried voice] Se aparecer a janela Dicas rápidas, leia as dicas e clique em Entendi!.
 
-[engaging, energetic, conversational voice] Para fechar, clique no primeiro ponto. [interested, animated voice] Olha só: o interior ganha a cor que você escolheu, porque agora a forma está fechada.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[engaging, energetic, conversational voice] Depois confira se toda a pedra ficou dentro da área do desenho.
+[confident, clear, unhurried voice] Embaixo da caixa de ferramentas, clique no quadradinho cheio, o Preenchimento, e escolha um cinza ou um marrom no painel de cores. O Contorno, o quadradinho vazado, pode ficar escuro.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[confident, clear, unhurried voice] Clique na Caneta. Ela marca um ponto a cada clique.
+
+[confident, clear, unhurried voice] Na parte de baixo do quadro, clique em volta da pedra, um ponto de cada vez, com uns oito pontos. Deixe a parte de cima livre, para as chamas da próxima aula.
+
+[confident, clear, unhurried voice] Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.
+
+[curious] E se eu clicar longe do começo?
+
+[engaging, energetic, conversational voice] Aí a Caneta marca mais um ponto. Para fechar, o clique precisa cair em cima do ponto do começo.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Agora feche a forma da sua pedra! Desenhe a pedra com a Caneta e termine no primeiro ponto. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-forma-K1 | Dedé | 1 | para as chamas da próxima aula. Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro. | E se eu clicar longe do começo? | Aí a Caneta marca mais um ponto. Para fechar, o clique precisa cair em cima do ponto do começo. Se alguma coisa saiu | [curious] |
 
-## Seção 4. Arredonde os pontos
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-### Clipe `video-curvas` · Arredonde os pontos
+**Recado na página (não gravar):** Sua vez! Escolha o Preenchimento, clique na Caneta e marque os pontos da pedra na parte de baixo do quadro; feche clicando no ponto do começo. Quando gostar, clique em Reduzir e em Próxima parte.
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 4. Curvas na pedra
 
 **Clipe:** `video-curvas`
 
-**Na tela:** No "Escolha Editar os pontos", escolher a ferramenta e clicar na pedra. No "Repare", apontar os pontos. No "clique em Ponto suave", selecionar um ponto e clicar no botão. No "Olha só", apontar as duas alças. No "Arraste uma alça devagar", arredondar um trecho. No "Depois afaste a imagem", afastar e mostrar a pedra inteira. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a pedra de cantos retos, desenhada na parte anterior. No "A sua pedra está cheia de cantos. Uma pedra de verdade é mais arredondada.", apontar os cantos da pedra. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique em Editar os pontos, na caixa de ferramentas, e clique na pedra. Os pontos dela aparecem.", clicar em **Editar os pontos** e na pedra. No "Clique num ponto e, na barra de cima, clique em Transformar em curva. O canto vira uma curva.", escolher um ponto e clicar em **Transformar em curva**. No "Faça o mesmo em alguns pontos, mas não em todos. Uma pedra com algumas pontas fica mais natural.", transformar mais três pontos em curva. No "Para mudar a forma, arraste um ponto para fora ou para dentro.", arrastar um ponto para fora. No "Se o quadro ficar grande demais na tela, clique em Ajustar, para ver o desenho inteiro.", clicar em **Ajustar**. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Agora arredonde a sua pedra. Escolha Editar os pontos e clique na pedra. [confident, clear, unhurried voice] Repare: aparecem os pontos que você marcou com a Caneta.
+[engaging, energetic, conversational voice] A sua pedra está cheia de cantos. Uma pedra de verdade é mais arredondada.
 
-[engaging, energetic, conversational voice] Selecione um ponto da borda da pedra e clique em Ponto suave. O Ponto suave transforma esse canto numa curva.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[interested, animated voice] Olha só: aparecem duas bolinhas ligadas ao ponto por linhas. Essas bolinhas se chamam alças, e são elas que entortam a curva.
+[confident, clear, unhurried voice] Clique em Editar os pontos, na caixa de ferramentas, e clique na pedra. Os pontos dela aparecem.
 
-[confident, clear, unhurried voice] Arraste uma alça devagar para arredondar o trecho. Faça o mesmo nos cantos que você quiser suavizar.
+[confident, clear, unhurried voice] Clique num ponto e, na barra de cima, clique em Transformar em curva. O canto vira uma curva.
 
-[engaging, energetic, conversational voice] Depois afaste a imagem e confira a borda. A pedra pode ser irregular, mas precisa continuar fechada, inteira na área do desenho e com espaço em cima.
+[confident, clear, unhurried voice] Faça o mesmo em alguns pontos, mas não em todos. Uma pedra com algumas pontas fica mais natural.
 
-[engaging, energetic, conversational voice] Se uma curva criou uma ponta comprida, é porque a alça foi puxada demais. Ajuste a alça ou clique em Desfazer e tente uma mudança menor.
+[confident, clear, unhurried voice] Para mudar a forma, arraste um ponto para fora ou para dentro.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
-```
+[curious] E se eu puxar demais?
 
+[engaging, energetic, conversational voice] Arraste o ponto de volta, ou clique em Desfazer. No vetor, dá para ajustar quantas vezes quiser.
 
-**Recado na página (não gravar):** Agora arredonde os pontos da sua pedra! Transforme alguns cantos em curvas para dar forma a ela. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
+[confident, clear, unhurried voice] Se o quadro ficar grande demais na tela, clique em Ajustar, para ver o desenho inteiro.
 
-## Seção 5. Acrescente crateras
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
 
-### Clipe `video-crateras` · Acrescente crateras
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-crateras`
-
-**Na tela:** No "clique fora da pedra", tirar a seleção. No "Escolha um tom mais escuro e a ferramenta Círculo", escolher a cor e o Círculo. No "Arraste dentro da pedra", desenhar a cratera. No "Olha só", apontar a cratera por cima da pedra. No "use Ctrl+C e Ctrl+V", copiar e colar a cratera. No "arraste um canto da caixa", mudar o tamanho da cópia. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Agora faça crateras na sua pedra. Antes de escolher uma cor nova, clique fora da pedra para tirar a seleção, porque, com a pedra selecionada, a cor nova pintaria a pedra inteira.
-
-[engaging, energetic, conversational voice] Escolha um tom mais escuro e a ferramenta Círculo. Arraste dentro da pedra para criar uma cratera.
-
-[interested, animated voice] Olha só: a cratera aparece por cima da pedra, onde você desenhou.
-
-[curious] Posso fazer uma cratera grande e outra pequena?
-
-[engaging, energetic, conversational voice] Pode, sim. Os tamanhos são escolha sua. Para fazer outras, use Selecionar, clique na cratera e use Ctrl+C e Ctrl+V para copiar e colar.
-
-[engaging, energetic, conversational voice] Leve a cópia para outro lugar dentro da pedra. Para mudar o tamanho dela, arraste um canto da caixa que aparece em volta. Se quiser, faça mais uma.
-
-[engaging, energetic, conversational voice] Para conferir, veja se todas as crateras ficaram dentro do corpo, com tamanhos que dê para diferenciar.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu desenho. Se o Pinta ainda não estiver aberto, clique em Abrir meu Pinta. Depois compare o seu desenho com a conferência que a gente acabou de fazer e espere aparecer Guardado na sua conta, porque é assim que o seu desenho fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[engaging, energetic, conversational voice] O Pinta guarda o seu desenho sozinho. Quando gostar, clique em Reduzir e depois em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-crateras-K1 | Dedé | 1 | Arraste dentro da pedra para criar uma cratera. Olha só: a cratera aparece por cima da pedra, onde você desenhou. | Posso fazer uma cratera grande e outra pequena? | Pode, sim. Os tamanhos são escolha sua. Para fazer outras, use Selecionar, clique na cratera e use Ctrl+C e Ctrl+V para | [curious] |
+| video-curvas-K1 | Dedé | 1 | todos. Uma pedra com algumas pontas fica mais natural. Para mudar a forma, arraste um ponto para fora ou para dentro. | E se eu puxar demais? | Arraste o ponto de volta, ou clique em Desfazer. No vetor, dá para ajustar quantas vezes quiser. Se o quadro ficar | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Com Editar os pontos, escolha alguns pontos da pedra e clique em Transformar em curva; arraste pontos para mudar a forma. Quando gostar, clique em Reduzir e em Próxima parte.
 
-- `video-crateras-K1`: entrada — Concluir a primeira cratera e deixar a pedra e o círculo à vista. Saída — Copiar a cratera, mover e mudar o tamanho da cópia pelo canto da caixa.
+## Parte 5. As crateras da pedra
 
+**Clipe:** `video-crateras`
 
-**Recado na página (não gravar):** Agora acrescente crateras à sua pedra! Desenhe pequenas formas dentro dela. Quando aparecer Guardado na sua conta, volte a esta aba e clique em Próxima parte.
-
-## Seção 6. Envie seu asteroide
-
-### Clipe `video-entrega` · Envie seu asteroide
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-entrega`
-
-**Na tela:** No "confira no seu asteroide", mostrar o asteroide em Vetor com 64 por 64. No "espere aparecer Guardado na sua conta", mostrar o aviso no Pinta. No "clique em Escolher no Pinta", voltar à aba da aula e abrir a galeria. No "selecione o seu asteroide", marcar o asteroide. No "Depois clique em Enviar (1)", clicar e mostrar Recebido!. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "Por último, clique em Concluir aula", clicar em **Concluir aula**.
+**Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a pedra arredondada. No "Para a pedra parecer um asteroide, faltam as crateras.", apontar o meio da pedra. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.", clicar em **Círculo** e escolher um cinza mais escuro no Preenchimento. No "Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro.", clicar em **Contorno** e escolher **Sem cor**. No "Desenhe três crateras de tamanhos diferentes dentro da pedra: clique, segure, arraste e solte.", desenhar três círculos dentro da pedra. No "Para mudar uma cratera de lugar, clique em Selecionar, clique na cratera e arraste.", clicar em **Selecionar** e arrastar uma cratera. No "Se quiser, use o Polígono para fazer uma lasca pontuda na borda da pedra.", clicar em **Polígono** e desenhar uma lasca na borda. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu desenho", clicar em **Enviar meu desenho** e, no "confirme em Enviar", em **Enviar**. No "Pronto, a sua pedra de vetor está desenhada!", mostrar a mensagem **Desenho enviado!**. No "Quando aparecer Desenho enviado!, clique em Próxima parte", clicar em **Próxima parte**. Não preencher o recado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Hora de enviar o seu asteroide! Antes, confira no seu asteroide: o asteroide é Vetor de 64 por 64, tem forma fechada, curvas e crateras dentro do corpo, e sobra espaço em cima para as chamas. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Pinta, porque a galeria da aula só mostra o que já está guardado na sua conta.
+[engaging, energetic, conversational voice] Para a pedra parecer um asteroide, faltam as crateras.
 
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Pinta. Na janela Minhas criações do Pinta, selecione o seu asteroide. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
+[confident, clear, unhurried voice] Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.
 
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
+[confident, clear, unhurried voice] Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.
 
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Pinta. Por último, clique em Concluir aula.
+[curious] E a cratera precisa de contorno?
+
+[engaging, energetic, conversational voice] Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro.
+
+[confident, clear, unhurried voice] Desenhe três crateras de tamanhos diferentes dentro da pedra: clique, segure, arraste e solte.
+
+[confident, clear, unhurried voice] Para mudar uma cratera de lugar, clique em Selecionar, clique na cratera e arraste.
+
+[confident, clear, unhurried voice] Se quiser, use o Polígono para fazer uma lasca pontuda na borda da pedra.
+
+[reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
+
+[confident, clear, unhurried voice] Quando gostar, clique em Reduzir. Depois clique em Enviar meu desenho, aqui em cima do Pinta, e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua pedra de vetor está desenhada!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar nas formas. Quando aparecer Desenho enviado!, clique em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Hora de enviar o seu asteroide! Confira se ele é Vetor de 64 por 64, com forma fechada e crateras dentro do corpo. Depois clique em Escolher no Pinta, selecione o asteroide e clique em Enviar (1). Quando aparecer Recebido!, clique em Concluir aula.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-crateras-K1 | Dedé | 1 | para o Pinta ocupar a tela toda. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra. | E a cratera precisa de contorno? | Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro. Desenhe três crateras de | [curious] |
+
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
+
+**Recado na página (não gravar):** Hora de enviar! Com o Círculo, num tom mais escuro e o Contorno em Sem cor, desenhe três crateras dentro da pedra. Clique em Reduzir, em Enviar meu desenho e confirme em Enviar. Quando aparecer Desenho enviado!, clique em Próxima parte.
+
+## Parte 6. Pense nas formas de vetor
+
+Quiz sem vídeo: escolha, cena da previsão, explicação e nova tentativa. Resposta corrigida pelo servidor.
+
+**Recado na página (não gravar):** Escolha uma resposta e clique em Ver o que acontece ou, nas perguntas sem cena, em Responder. Observe a cena e a explicação. Você pode tentar de novo. Quando terminar, clique em Concluir aula.

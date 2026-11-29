@@ -1,310 +1,217 @@
-# Roteiro de produção · Coloque sua nave animada no jogo
+# Roteiro de produção · A sua nave no jogo
 
-**Produção:** a professora grava toda a fala principal. Na montagem kids, Dedé substitui somente os trechos da tabela, com a mesma frase e sem voz sobreposta. O master funciona sozinho no adulto. Notas e recados da página não são gravados. [Direção de voz e edição](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md).
+A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para gerar a voz integral. Na montagem kids, Dedé substitui somente as frases das tabelas de substituição, com a voz do arquivo .dede.elevenlabs.txt e sem voz sobreposta; o adulto usa o master integral. Montagem guiada completa no vídeo, um gesto por vez, com o destino à vista antes da peça. Gravação e publicação desta revisão ainda não confirmadas.
 
-## Seção 1. Separe os nomes que os blocos procuram
+**Antes de gravar:** use um perfil de ensaio sem envio nesta aula. Envie de verdade os desenhos das Aulas 3 e 5 antes de gravar: é o envio que põe minha-nave e minha-pedra nos materiais do jogo. Não preencha Recado no envio. Mostre Objetivo cumprido! e Projeto enviado! só quando esses estados aparecerem de verdade.
 
-### Clipe `video-nomes` · Separe os nomes que os blocos procuram
+## Parte 1. A sua nave no jogo
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+**Clipe:** `video-abertura`
 
-**Clipe:** `video-nomes`
-
-**Na tela:** No "Nesta aula, a sua nave animada", mostrar a experiência na aula, parada, com o bloco de cima no lugar. No "Imagina um time com duas pessoas", mostrar o meme ilustrado (2 a 3 s) do Zappy de técnico chamando um nome [na edição: meme do time]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar os blocos e a prévia parados, sem tirar o bloco nem trocar nomes: o que cada aviso diz é a descoberta da criança. Nesta parte, o bloco é o próprio conceito e pode ser nomeado. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026).
+**Na tela:** No "Oi", a tela mostra o título A sua nave no jogo sobre a cena inicial do jogo pronto [na edição: título A sua nave no jogo]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Olha a nave aqui embaixo: o desenho mudou, mas ela anda e dispara como antes.", apontar [apontar jogo 400 428]. No "E a minha nave vai pulsar igual a essa?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar os blocos: a descoberta é da criança.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Nesta aula, a sua nave animada vai entrar no jogo. Para isso, o jogo vai usar duas coisas com nome: a nave, que é o personagem que anda na tela, e a folha, que é a imagem com os dois desenhos da sua nave, um do lado do outro.
+[upbeat, welcoming voice] Oi! Chegou a hora: a nave que você desenhou vai entrar no seu jogo.
 
-[engaging, energetic, conversational voice] No Estúdio, um bloco cria a nave com o nome nave, e outro bloco cria a folha, também com um nome. Outros blocos procuram o nome nave para mover, desenhar e conferir a nave. Ou seja, os blocos acham cada coisa pelo nome dela.
+[engaging, energetic, conversational voice] No jogo pronto, a nave é um desenho do Pinta, com o motor pulsando, e as regras são as de sempre.
 
-[engaging, energetic, conversational voice] Imagina um time com duas pessoas que têm o mesmo nome, e o técnico chama esse nome.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[curious] E se a nave e a folha tiverem o mesmo nome?
+[interested, animated voice] Olha a nave aqui embaixo: o desenho mudou, mas ela anda e dispara como antes.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] E a minha nave vai pulsar igual a essa?
 
-[upbeat, encouraging voice] Agora você vai investigar o que acontece com os blocos quando o nome nave falta ou aparece duas vezes. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Vai! Nesta aula, você ensina o jogo a mostrar um quadro de cada vez.
+
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta, mova a nave e dispare. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-nomes-K1 | Dedé | 1 | acham cada coisa pelo nome dela. Imagina um time com duas pessoas que têm o mesmo nome, e o técnico chama esse nome. | E se a nave e a folha tiverem o mesmo nome? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que acontece com os blocos quando o | [curious] |
+| video-abertura-K1 | Dedé | 1 | e aperte Enter para começar a partida. Olha a nave aqui embaixo: o desenho mudou, mas ela anda e dispara como antes. | E a minha nave vai pulsar igual a essa? | Vai! Nesta aula, você ensina o jogo a mostrar um quadro de cada vez. Agora é a sua vez: jogue a versão pronta, mova a | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Jogue a versão pronta: mova a nave, dispare e olhe o motor pulsando. Quando terminar, clique em Próxima parte.
 
-- `video-nomes-K1`: entrada — Manter o meme do time e a experiência com o bloco de cima no lugar. Saída — Seguir sem trocar nomes: a professora só convida a testar.
+## Parte 2. A folha de quadros
 
+**Clipe:** `video-experiencia`
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/unique-names.ts`, com a tela em `packages/member-shell/src/components/scene-livre/unique-names.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
-
-**Recado na página (não gravar):** Sua vez! Investigue o que acontece com os blocos quando um nome falta ou se repete. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 2. Traga seus desenhos para o projeto
-
-### Clipe `video-trazer-artes` · Traga seus desenhos para o projeto
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-trazer-artes`
-
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista. No "Nesta parte, clique em Abrir meu Estúdio", abrir o Estúdio na outra aba e o cartão do jogo. No "abra Mais opções, Materiais e Imagens", abrir a janela de materiais. No "clique em Trazer do Pinta", mostrar os cartões das artes. No "clique em Adicionar ao projeto", adicionar nave e asteroide e mostrar a marca no projeto. No "Clique na prévia e toque na tecla Enter", começar uma partida. No "Tá vendo?", apontar a nave e as pedras antigas. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe uma cartela de figurinhas" até o "no tamanho certo", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy destacando figurinhas de uma cartela, uma por uma [na edição: o Zappy e a cartela]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com a folha minha-nave e a nave de antes no jogo. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? Os blocos achavam a nave pelo nome, por isso o nome precisava estar certinho. Agora a gente vai trazer os seus desenhos para o jogo, com os nomes que você deu no Pinta: nave e asteroide.
+[engaging, energetic, conversational voice] Quando o Pinta manda uma animação para o jogo, os quadros vão juntos numa imagem só, um do lado do outro. Essa imagem se chama folha de quadros.
 
-[engaging, energetic, conversational voice] Nesta parte, clique em Abrir meu Estúdio. Em Meus Jogos, abra o cartão que você nomeou e enviou na aula 1.
+[engaging, energetic, conversational voice] Para o jogo mostrar um quadro de cada vez, ele precisa saber o tamanho de cada quadro e recortar a folha.
 
-[engaging, energetic, conversational voice] Depois abra Mais opções, Materiais e Imagens. Na janela Materiais do jogo, clique em Trazer do Pinta.
+[engaging, energetic, conversational voice] Sabe uma cartela de figurinhas? Elas vêm juntas na mesma folha, e você destaca uma de cada vez, no tamanho certo.
 
-[engaging, energetic, conversational voice] Nos cartões nave e asteroide, clique em Adicionar ao projeto e confira a marca no projeto nos dois. Depois feche a escolha e a janela de materiais.
+[engaging, energetic, conversational voice] No seu jogo, a sua nave tem dois quadros de 32 por 32. Sem recortar, o jogo mostra os dois juntos, espremidos no lugar da nave.
 
-[engaging, energetic, conversational voice] Se uma arte não estiver na lista, volte ao Pinta e confira se ela ficou guardada na sua conta.
+[curious] E se eu recortar no tamanho errado?
 
-[curious] Já trouxe os desenhos. Eles já vão aparecer no jogo?
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
 
-[confident, clear, unhurried voice] Clique na prévia e toque na tecla Enter para começar uma partida. Tá vendo? Os desenhos ainda são os antigos, porque nenhum bloco mandou o jogo usar as suas imagens. É isso que você vai fazer nas próximas partes.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o seu jogo com a conferência que a gente acabou de fazer e espere aparecer Salvo, porque é assim que o seu jogo fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[upbeat, encouraging voice] Agora você vai investigar a folha inteira, o recorte certo, o recorte errado e a caixa da nave. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-trazer-artes-K1 | Dedé | 1 | e a janela de materiais. Se uma arte não estiver na lista, volte ao Pinta e confira se ela ficou guardada na sua conta. | Já trouxe os desenhos. Eles já vão aparecer no jogo? | Clique na prévia e toque na tecla Enter para começar uma partida. Tá vendo? Os desenhos ainda são os antigos, porque | [curious] |
+| video-experiencia-K1 | Dedé | 1 | a sua nave tem dois quadros de 32 por 32. Sem recortar, o jogo mostra os dois juntos, espremidos no lugar da nave. | E se eu recortar no tamanho errado? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Falas dentro da experiência:** exportadas em `zappy-etapas.json`. A orientação sugere comparações pelo estado observado; os controles permanecem livres.
 
-- `video-trazer-artes-K1`: entrada — Mostrar a marca no projeto nos cartões nave e asteroide e fechar a janela de materiais. Saída — Começar uma partida na prévia e deixar ver os desenhos antigos.
+**Recado na página (não gravar):** Sua vez! Investigue a folha inteira, o recorte certo, o recorte errado e a caixa da nave. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
-
-**Recado na página (não gravar):** Agora traga os seus desenhos para o jogo! Adicione nave e asteroide aos materiais da cópia do seu jogo. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
-
-## Seção 3. Separe o quadro do tamanho no jogo
-
-### Clipe `video-recorte` · Separe o quadro do tamanho no jogo
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-recorte`
-
-**Na tela:** No "Lembra da folha?", mostrar a experiência na aula, parada, sem recorte. No "Sabe uma cartela de adesivos", mostrar o meme ilustrado (2 a 3 s) do Zappy destacando um adesivo da nave [na edição: meme da cartela]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar a folha e o jogo parados, sem escolher recorte: o que aparece no jogo é a descoberta da criança. Nesta parte, recorte, folha e quadro da folha são o próprio conceito. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026).
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Lembra da folha? É a imagem da sua nave com os dois desenhos lado a lado.
-
-[engaging, energetic, conversational voice] Para mostrar um desenho só, o jogo recorta um pedaço da folha. O tamanho desse pedaço se chama recorte.
-
-[engaging, energetic, conversational voice] Sabe uma cartela de adesivos? Para colar um adesivo, você destaca só aquele pedaço da cartela.
-
-[engaging, energetic, conversational voice] Tem mais uma medida: o tamanho da nave no jogo, que diz se a nave aparece grande ou pequena na tela.
-
-[curious] E se o recorte for maior ou menor que um desenho?
-
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
-
-[upbeat, encouraging voice] Agora você vai investigar qual recorte mostra uma nave inteira e o que o tamanho da nave no jogo muda. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-```
-
-**Substituições na edição kids:**
-
-| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
-| --- | --- | --- | --- | --- | --- | --- |
-| video-recorte-K1 | Dedé | 1 | pedaço da cartela. Tem mais uma medida: o tamanho da nave no jogo, que diz se a nave aparece grande ou pequena na tela. | E se o recorte for maior ou menor que um desenho? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar qual recorte mostra uma nave inteira e | [curious] |
-
-No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
-
-**Imagem nas substituições kids (não gravar):**
-
-- `video-recorte-K1`: entrada — Mostrar a experiência sem recorte, logo depois do meme da cartela. Saída — Seguir sem escolher recorte: a professora só convida a testar.
-
-
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/sheet-vs-sprite.ts`, com a tela em `packages/member-shell/src/components/scene-livre/sheet-vs-sprite.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
-
-**Recado na página (não gravar):** Sua vez! Investigue qual recorte mostra uma nave inteira e o que o tamanho no jogo muda. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 4. Use sua imagem no criador da nave
-
-### Clipe `video-trocar-nave` · Use sua imagem no criador da nave
-
-**Estimativa de gravação:** aproximadamente 4 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 3. A sua nave no lugar da nave
 
 **Clipe:** `video-trocar-nave`
 
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista: primeiro o teste, com o resultado que o Tá vendo? cita à vista, e depois a lembrança da experiência. No "No seu Estúdio, comece uma partida", mostrar o Estúdio na outra aba e começar a partida na prévia. No "Tá vendo?", apontar a nave antiga. No "encontre Criar nave", apontar o bloco e o x e o y dele. No "Deixe à vista um espaço livre", mostrar o espaço livre. No "abra Jogo 2D, Sprites e Criar e trocar aparência", abrir as categorias e soltar o bloco no espaço livre. No "No nome, clique em heroi", apontar o heroi do nome e o da imagem, escrever nave no nome e escolher a imagem nave. No "Agora os números", apontar os valores de fábrica e trocar o x, o y, a largura e a altura. No "Clique com o botão direito só nele", apagar o Criar nave antigo. No "Encaixe o novo criador", encaixar abaixo de Preparar o jogo em tela cheia. No "Comece uma partida de novo", começar e apontar a nave espremida e as setas movendo. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "O seu desenho da nave já chegou aqui: ele está nos materiais do jogo, com o nome minha-nave.", [apontar prévia]. No "Clique no menu de três pontinhos, lá em cima, e depois em Imagens. Role a lista até o fim.", [clicar "Mais opções"] [clicar "Imagens"]. No "Tá vendo? A sua nave está aqui, com o selo Seu desenho da aula. Os dois quadros vêm lado a lado, na mesma imagem. Clique em Fechar.", [apontar "minha-nave"] [clicar "Fechar"]. No "Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.", [arrastar até "Ao iniciar"]. No "Procure o bloco Criar sprite nave. No fim dele está a imagem nave-falcao-azul.", [apontar bloco "Criar sprite nave"]. No "Clique em nave-falcao-azul e escolha minha-nave. A largura 56 e a altura 64 continuam.", [abrir campo "nave-falcao-azul" em "Criar sprite nave"] [escolher "minha-nave" em "Criar sprite nave"]. No "Clique em Rodar de novo e aperte Enter. A nave é a sua, mas aparece espremida.", [rodar de novo] [tecla Enter] [apontar prévia 400 428]. No "volte aos blocos e confira se ficou assim", deixar bem à vista os blocos conferidos [mostrar blocos "Criar sprite nave"].  No "Depois de corrigir, teste de novo", voltar a mão para o jogo [apontar prévia]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido", voltar ao tamanho da aula [reduzir estúdio]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte].
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No seu Estúdio, comece uma partida do seu jogo. Tá vendo? A nave é a antiga, porque o bloco não usa sua imagem. Lembra da experiência da primeira parte desta aula? Os blocos acham a nave pelo nome. Agora a gente vai trocar o bloco, com o mesmo nome!
+[engaging, energetic, conversational voice] O seu desenho da nave já chegou aqui: ele está nos materiais do jogo, com o nome minha-nave.
 
-[engaging, energetic, conversational voice] Em Ao iniciar, encontre Criar nave, que é o bloco que cria a nave hoje. Leia o x e o y dele, porque o bloco novo vai usar os mesmos.
+[confident, clear, unhurried voice] Clique no menu de três pontinhos, lá em cima, e depois em Imagens. Role a lista até o fim.
 
-[confident, clear, unhurried voice] Deixe à vista um espaço livre da área de blocos. Depois abra Jogo 2D, Sprites e Criar e trocar aparência, pegue Criar sprite em x y largura altura com imagem e solte nesse espaço livre.
+[interested, animated voice] Tá vendo? A sua nave está aqui, com o selo Seu desenho da aula. Os dois quadros vêm lado a lado, na mesma imagem. Clique em Fechar.
 
-[confident, clear, unhurried voice] Repare: o bloco novo chega com heroi no nome e na imagem. No nome, clique em heroi e escreva nave. Na imagem, clique em heroi e escolha nave.
+[confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
-[engaging, energetic, conversational voice] Agora os números, que chegam com 100 no x e no y e 40 na largura e na altura. Coloque 400 no x e 410 no y, os mesmos do Criar nave. Na largura e na altura, coloque 54. A altura agora é 54, igual à largura, porque o seu desenho é quadrado e assim ele não fica esticado.
+[confident, clear, unhurried voice] Procure o bloco Criar sprite nave. No fim dele está a imagem nave-falcao-azul.
 
-[curious] O bloco novo já está preenchido. E o antigo?
+[confident, clear, unhurried voice] Clique em nave-falcao-azul e escolha minha-nave. A largura 56 e a altura 64 continuam.
 
-[engaging, energetic, conversational voice] Agora o Criar nave antigo sai. Clique com o botão direito só nele e escolha Apagar este bloco. Se apagar outra peça sem querer, use Ctrl+Z para desfazer.
+[upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. A nave é a sua, mas aparece espremida.
 
-[engaging, energetic, conversational voice] Encaixe o novo criador no lugar do antigo, abaixo de Preparar o jogo em tela cheia e acima dos grupos. É este bloco que cria a nave com a sua imagem.
+[curious] Por que a minha nave ficou espremida?
 
-[engaging, energetic, conversational voice] Comece uma partida de novo. [interested, animated voice] Olha só: a sua nave aparece, mas com os dois desenhos espremidos, porque o bloco usa a folha inteira, como o recorte de 64 na experiência. E as setas continuam movendo a nave, porque o nome continua nave, e é esse nome que os outros blocos procuram.
+[engaging, energetic, conversational voice] Porque a imagem minha-nave tem os dois quadros juntos, um do lado do outro. Na próxima parte, o jogo aprende a recortar um quadro de cada vez.
 
-[reassuring, encouraging voice] Se no seu jogo não aconteceu isso, volte aos blocos e confira se ficou assim: um criador só, com nome nave, x 400, y 410, largura 54, altura 54 e imagem nave, abaixo de Preparar o jogo em tela cheia. [reassuring, encouraging voice] Depois de corrigir, teste de novo.
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Ao iniciar, o bloco Criar sprite nave usa a imagem minha-nave, com largura 56 e altura 64, e a área de colisão de 75% continua.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o seu jogo com a conferência que a gente acabou de fazer e espere aparecer Salvo, porque é assim que o seu jogo fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-trocar-nave-K1 | Dedé | 1 | coloque 54. A altura agora é 54, igual à largura, porque o seu desenho é quadrado e assim ele não fica esticado. | O bloco novo já está preenchido. E o antigo? | Agora o Criar nave antigo sai. Clique com o botão direito só nele e escolha Apagar este bloco. Se apagar outra peça sem | [curious] |
+| video-trocar-nave-K1 | Dedé | 1 | A largura 56 e a altura 64 continuam. Clique em Rodar de novo e aperte Enter. A nave é a sua, mas aparece espremida. | Por que a minha nave ficou espremida? | Porque a imagem minha-nave tem os dois quadros juntos, um do lado do outro. Na próxima parte, o jogo aprende a recortar | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Troque a nave: em Ao iniciar, no bloco Criar sprite nave, troque nave-falcao-azul por minha-nave. A largura e a altura continuam. Teste no seu jogo e clique em Verificar projeto. Quando aparecer Objetivo cumprido!, clique em Próxima parte.
 
-- `video-trocar-nave-K1`: entrada — Mostrar o bloco novo preenchido, ainda solto, ao lado do Criar nave antigo. Saída — Clicar com o botão direito só no Criar nave antigo e apagar.
-
-
-**Recado na página (não gravar):** Agora use a sua imagem no criador da nave! Troque o criador por um sprite com imagem, conservando o nome nave. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
-
-## Seção 5. Prepare o recorte da nave
-
-### Clipe `video-folha-nave` · Prepare o recorte da nave
-
-**Estimativa de gravação:** aproximadamente 3 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 4. A folha de quadros da nave
 
 **Clipe:** `video-folha-nave`
 
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista: primeiro o teste, com o resultado que o Tá vendo? cita à vista, e depois a lembrança da experiência. No "No seu Estúdio, comece uma partida", mostrar o Estúdio na outra aba e começar a partida na prévia. No "Tá vendo?", apontar as duas naves espremidas. No "deixe primeiro esse lugar à vista", mostrar o fim de Ao iniciar. No "abra Jogo 2D, Sprites e Animação", abrir as categorias e encaixar o bloco no fim de Ao iniciar. No "Escreva folha-nave no nome da folha", escrever o nome e escolher a imagem nave. No "deixe 32 e 32", apontar os tamanhos. No "Comece uma partida", mostrar a nave ainda espremida. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "A imagem minha-nave é uma folha de quadros: uma tira com os dois desenhos, de 32 por 32 cada um. O bloco Carregar folha de quadros ensina o jogo a recortar a tira.", [apontar prévia 400 428]. No "Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.", [arrastar até "Ao iniciar"]. No "Logo abaixo de Usar área de colisão de 75 por cento, a da nave, encaixe Carregar folha de quadros, de Jogo 2D, Sprites e Animação.", [arrastar até "Usar área de colisão de 75"] [abrir categoria Jogo 2D > Sprites > Animação] [encaixar "Carregar folha de quadros" abaixo de "Usar área de colisão de 75"]. No "No nome, troque andar por folhaNave, com o N maiúsculo.", [trocar "andar" por "folhaNave" em "Carregar folha de quadros andar"]. No "Na imagem, troque heroi-andando por minha-nave.", [trocar "heroi-andando" por "minha-nave" em "Carregar folha de quadros folhaNave"]. No "Os quadros já vêm com 32 por 32, o tamanho de um quadro do seu desenho. Deixe assim.", [apontar bloco "Carregar folha de quadros folhaNave"]. No "Confira se ficou assim", deixar o trecho à vista [mostrar blocos "Carregar folha de quadros folhaNave"]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido", voltar ao tamanho da aula [reduzir estúdio]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte].
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No seu Estúdio, comece uma partida do seu jogo. Tá vendo? Aparecem as duas naves espremidas, porque o bloco usa a folha inteira. Lembra da experiência da terceira parte desta aula? O recorte de 32 mostrou uma nave inteira. Agora a gente vai recortar a sua folha!
+[engaging, energetic, conversational voice] A imagem minha-nave é uma folha de quadros: uma tira com os dois desenhos, de 32 por 32 cada um. O bloco Carregar folha de quadros ensina o jogo a recortar a tira.
 
-[engaging, energetic, conversational voice] A folha vai entrar no fim de Ao iniciar. Por isso, deixe primeiro esse lugar à vista. Se precisar, arraste um espaço vazio da área de blocos até aparecer o último bloco.
+[confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
-[confident, clear, unhurried voice] Agora abra Jogo 2D, Sprites e Animação e pegue Carregar folha de quadros da imagem com quadros de x px. Encaixe esse bloco no fim de Ao iniciar, depois dos blocos que já estavam ali.
+[confident, clear, unhurried voice] Logo abaixo de Usar área de colisão de 75 por cento, a da nave, encaixe Carregar folha de quadros, de Jogo 2D, Sprites e Animação.
 
-[curious] Que nome eu dou para essa folha?
+[confident, clear, unhurried voice] No nome, troque andar por folhaNave, com o N maiúsculo.
 
-[engaging, energetic, conversational voice] Um nome só dela: folha-nave, como na experiência da primeira parte desta aula. Escreva folha-nave no nome da folha. Na imagem, escolha nave.
+[confident, clear, unhurried voice] Na imagem, troque heroi-andando por minha-nave.
 
-[engaging, energetic, conversational voice] Nos tamanhos dos quadros, deixe 32 e 32, porque cada desenho da sua nave tem 32 por 32. É este bloco que recorta a folha em quadros.
+[confident, clear, unhurried voice] Os quadros já vêm com 32 por 32, o tamanho de um quadro do seu desenho. Deixe assim.
 
-[engaging, energetic, conversational voice] Não troque o 54 do criador, porque ele é o tamanho da nave na tela, e não o do recorte.
+[curious] E por que a nave continua espremida?
 
-[engaging, energetic, conversational voice] Comece uma partida. [confident, clear, unhurried voice] Repare: a nave continua espremida, porque a folha está pronta, mas a nave ainda não usa os quadros dela. É isso que você vai fazer na próxima parte.
+[engaging, energetic, conversational voice] Porque o bloco só prepara a folha. Quem mostra um quadro de cada vez é a animação, na próxima parte.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o seu jogo com a conferência que a gente acabou de fazer e espere aparecer Salvo, porque é assim que o seu jogo fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[reassuring, encouraging voice] Confira se ficou assim: em Ao iniciar, o bloco Carregar folha de quadros tem o nome folhaNave, a imagem minha-nave e quadros de 32 por 32.
+
+[engaging, energetic, conversational voice] Agora clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-folha-nave-K1 | Dedé | 1 | quadros da imagem com quadros de x px. Encaixe esse bloco no fim de Ao iniciar, depois dos blocos que já estavam ali. | Que nome eu dou para essa folha? | Um nome só dela: folha-nave, como na experiência da primeira parte desta aula. Escreva folha-nave no nome da folha. Na | [curious] |
+| video-folha-nave-K1 | Dedé | 1 | heroi-andando por minha-nave. Os quadros já vêm com 32 por 32, o tamanho de um quadro do seu desenho. Deixe assim. | E por que a nave continua espremida? | Porque o bloco só prepara a folha. Quem mostra um quadro de cada vez é a animação, na próxima parte. Confira se ficou | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Carregue a folha: logo abaixo da área de colisão da nave, Carregar folha de quadros folhaNave da imagem minha-nave, com quadros de 32 por 32. Clique em Verificar projeto. Quando aparecer Objetivo cumprido!, clique em Próxima parte.
 
-- `video-folha-nave-K1`: entrada — Mostrar o bloco Carregar folha de quadros encaixado no fim de Ao iniciar, com os campos ainda de fábrica. Saída — Escrever folha-nave no nome da folha e escolher a imagem nave.
-
-
-**Recado na página (não gravar):** Agora prepare o recorte da sua nave! Carregue folha-nave com quadros de 32 por 32 no fim de Ao iniciar. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
-
-## Seção 6. Ligue a animação voando
-
-### Clipe `video-animar-nave` · Ligue a animação voando
-
-**Estimativa de gravação:** aproximadamente 3 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 5. A nave animada
 
 **Clipe:** `video-animar-nave`
 
-**Na tela:** No "No seu Estúdio, abra o cartão do seu jogo", mostrar o cartão aberto na outra aba e começar a partida na prévia. No "Tá vendo?", apontar a nave espremida. No "Deixe esse bloco à vista", mostrar Carregar folha de quadros folha-nave. No "Abra Jogo 2D, Sprites e Animação", abrir as categorias e encaixar o bloco logo abaixo. No "No sprite, escolha nave", preencher sprite e folha. No "clique em Escolher", escolher voando. No "Repare nos valores", apontar o 0, o 1 e o 8. No "Agora comece a partida com Enter", jogar um pouco e apontar o fogo pulsando. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "Logo abaixo de Carregar folha de quadros folhaNave, encaixe Animar sprite, também de Jogo 2D, Sprites e Animação.", [abrir categoria Jogo 2D > Sprites > Animação] [encaixar "Animar sprite" abaixo de "Carregar folha de quadros folhaNave"]. No "Troque heroi por nave e andar por folhaNave.", [trocar "heroi" por "nave" em "Animar sprite heroi"] [trocar "andar" por "folhaNave" em "Animar sprite nave"]. No "Na animação, clique em Escolher e escolha voando, o nome que veio do Pinta. Os quadros ficam do 0 ao 1.", [abrir campo "Escolher" em "Animar sprite nave"] [escolher "voando" em "Animar sprite nave"]. No "Clique em Rodar de novo e aperte Enter. A nave agora é a sua, no tamanho certo, e o motor pulsa. Mova a nave e dispare.", [rodar de novo] [tecla Enter] [segurar tecla ArrowRight por 0,6 s] [tecla Space]. No "volte aos blocos e confira se ficou assim", deixar bem à vista os blocos conferidos [mostrar blocos "Animar sprite nave"].  No "Depois de corrigir, teste de novo", voltar a mão para o jogo [apontar prévia]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto", clicar em **Enviar meu projeto** [clicar "Enviar meu projeto"]. No "e confirme em Enviar", confirmar em **Enviar**, na janela que abriu [clicar "Enviar"]. No "Pronto, a nave do jogo agora é o seu desenho, e ela pulsa!", voltar ao tamanho da aula [reduzir estúdio]. No "Quando aparecer Projeto enviado!, clique em Próxima parte", clicar em **Próxima parte** [próxima parte].
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] No seu Estúdio, abra o cartão do seu jogo e comece uma partida na prévia. Tá vendo? A nave ainda aparece espremida, porque ela não usa os quadros da folha-nave. Agora o jogo vai animar a sua nave com esses quadros.
+[engaging, energetic, conversational voice] Agora a nave vai mostrar um quadro de cada vez.
 
-[engaging, energetic, conversational voice] A animação vai logo abaixo de Carregar folha de quadros folha-nave, porque a folha precisa estar carregada antes de a nave usar os quadros dela. Deixe esse bloco à vista.
+[confident, clear, unhurried voice] Logo abaixo de Carregar folha de quadros folhaNave, encaixe Animar sprite, também de Jogo 2D, Sprites e Animação.
 
-[confident, clear, unhurried voice] Abra Jogo 2D, Sprites e Animação, pegue Animar sprite com a folha na animação, do quadro ao a fps e encaixe logo abaixo de Carregar folha de quadros folha-nave.
+[confident, clear, unhurried voice] Troque heroi por nave e andar por folhaNave.
 
-[engaging, energetic, conversational voice] No sprite, escolha nave. Na folha, escolha folha-nave. Depois clique em Escolher, na animação, e selecione voando.
+[confident, clear, unhurried voice] Na animação, clique em Escolher e escolha voando, o nome que veio do Pinta. Os quadros ficam do 0 ao 1.
 
-[confident, clear, unhurried voice] Repare nos valores que chegam preenchidos: do quadro 0 ao 1, a 8 fps. Fps quer dizer quadros por segundo.
+[interested, animated voice] A caixa de colisão de 75 por cento continua a mesma: o desenho mudou, e a área que bate nas pedras não.
 
-[curious] No Pinta era um e dois. Por que aqui é zero e um?
+[upbeat, encouraging voice] Clique em Rodar de novo e aperte Enter. A nave agora é a sua, no tamanho certo, e o motor pulsa. Mova a nave e dispare.
 
-[engaging, energetic, conversational voice] É que o bloco começa a contar do zero. Por isso, o quadro 0 é o desenho que o Pinta chama de quadro 1, e o quadro 1 é o quadro 2 do Pinta. São os mesmos dois desenhos.
+[curious] E a minha nave ficou mais fácil de acertar?
 
-[engaging, energetic, conversational voice] É este bloco que faz a nave trocar os desenhos da folha.
+[engaging, energetic, conversational voice] Não ficou. Ela continua com a mesma caixa: o jogo ficou do seu jeito, e as regras continuam as mesmas.
 
-[engaging, energetic, conversational voice] Agora comece a partida com Enter, mova a nave com as setas e atire com Espaço. [interested, animated voice] Olha só: a nave aparece inteira, com o fogo pulsando.
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Ao iniciar, logo abaixo da folha folhaNave, o bloco Animar sprite nave usa a folha folhaNave, do quadro 0 ao 1, e a área de colisão de 75% continua.
 
-[reassuring, encouraging voice] Se no seu jogo não aconteceu isso, volte aos blocos e confira se ficou assim: Animar sprite nave com a folha folha-nave na animação voando, do quadro 0 ao 1, a 8 fps, logo abaixo de Carregar folha de quadros folha-nave. [reassuring, encouraging voice] Depois de corrigir, teste de novo. Se voando não aparecer na lista, confira se a animação ficou guardada no Pinta e se a imagem foi trazida ao projeto.
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o seu jogo com a conferência que a gente acabou de fazer e espere aparecer Salvo, porque é assim que o seu jogo fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a nave do jogo agora é o seu desenho, e ela pulsa!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar na folha de quadros. Quando aparecer Projeto enviado!, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-animar-nave-K1 | Dedé | 1 | voando. Repare nos valores que chegam preenchidos: do quadro 0 ao 1, a 8 fps. Fps quer dizer quadros por segundo. | No Pinta era um e dois. Por que aqui é zero e um? | É que o bloco começa a contar do zero. Por isso, o quadro 0 é o desenho que o Pinta chama de quadro 1, e o quadro 1 é o | [curious] |
+| video-animar-nave-K1 | Dedé | 1 | Clique em Rodar de novo e aperte Enter. A nave agora é a sua, no tamanho certo, e o motor pulsa. Mova a nave e dispare. | E a minha nave ficou mais fácil de acertar? | Não ficou. Ela continua com a mesma caixa: o jogo ficou do seu jeito, e as regras continuam as mesmas. Se algo não | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Hora de conferir e enviar! Anime a nave: logo abaixo da folha, Animar sprite nave com a folha folhaNave, na animação voando. Clique em Verificar projeto, envie o projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte.
 
-- `video-animar-nave-K1`: entrada — Mostrar os campos preenchidos depois de escolher voando, sem alterar os números. Saída — Apontar o 0 e o 1 no bloco durante a explicação.
+## Parte 6. Pense na folha de quadros
 
+Quiz sem vídeo: escolha, cena da previsão, explicação e nova tentativa. Resposta corrigida pelo servidor.
 
-**Recado na página (não gravar):** Agora ligue a animação voando! Anime nave com folha-nave e confira os dois quadros no jogo. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
-
-## Seção 7. Envie o jogo com sua nave
-
-### Clipe `video-entrega` · Envie o jogo com sua nave
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-entrega`
-
-**Na tela:** No "confira no seu jogo", mostrar a nave inteira e animada no jogo. No "espere aparecer Guardado na sua conta", mostrar o aviso no Estúdio. No "clique em Escolher no Estúdio", voltar à aba da aula e abrir a galeria. No "selecione o cartão do seu jogo", marcar o cartão. No "Depois clique em Enviar (1)", clicar e mostrar Recebido!. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "Por último, clique em Concluir aula", clicar em **Concluir aula**.
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Hora de enviar o seu jogo com a sua nave! Antes, confira no seu jogo: a nave aparece inteira, com a sua imagem e a animação voando; as setas e o tiro funcionam; e as pedras continuam as originais por enquanto. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Estúdio, porque a galeria da aula só mostra o que já está guardado na sua conta.
-
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Estúdio. Na janela Minhas criações do Estúdio, selecione o cartão do seu jogo. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
-
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
-
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Estúdio. Por último, clique em Concluir aula.
-```
-
-
-**Recado na página (não gravar):** Hora de enviar o seu jogo com a sua nave! Confira se a nave aparece inteira, com a sua imagem e o fogo pulsando. Depois clique em Escolher no Estúdio, selecione o cartão do seu jogo e clique em Enviar (1). Quando aparecer Recebido!, clique em Concluir aula.
+**Recado na página (não gravar):** Escolha uma resposta e clique em Ver o que acontece ou, nas perguntas sem cena, em Responder. Observe a cena e a explicação. Você pode tentar de novo. Quando terminar, clique em Concluir aula.

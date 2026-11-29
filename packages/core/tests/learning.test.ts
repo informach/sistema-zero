@@ -672,7 +672,8 @@ describe('o cenário das cenas dos cursos', () => {
     'jornada-construtor-poder-4': 'nave',
     'jornada-construtor-poder-5': 'nave',
     'nave-contra-asteroides': 'nave',
-    'o-jogo-do-meu-jeito': 'meu-jeito',
+    // O Jogo do Meu Jeito reescrito (29/11/2026): as cenas `jeito-*` são sobre a Nave.
+    'o-jogo-do-meu-jeito': 'nave',
   }
 
   const cenasDosCursos = () => {
@@ -725,14 +726,7 @@ describe('o cenário das cenas dos cursos', () => {
 
   test('⭐⭐ e o cenário declarado é o do CURSO', () => {
     const erradas = cenasDosCursos()
-      .filter(
-        (c) =>
-          c.cena !== 'island-3d' &&
-          c.cenario !==
-            (c.aula === 'meu-jeito-aula-01.manifesto.json' && c.chave === 'experiencia-copia'
-              ? 'nave'
-              : CENARIO_DO_CURSO[c.curso]),
-      )
+      .filter((c) => c.cena !== 'island-3d' && c.cenario !== CENARIO_DO_CURSO[c.curso])
       .map((c) => `${c.aula} ${c.chave}: ${c.cenario} num curso ${c.curso}`)
     expect(erradas).toEqual([])
   })

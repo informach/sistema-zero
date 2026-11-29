@@ -1,226 +1,187 @@
-# Roteiro de produção · Guarde uma cópia para criar do seu jeito
+# Roteiro de produção · Um jogo do seu jeito
 
-**Produção:** a professora grava toda a fala principal. Na montagem kids, Debinha substitui somente os trechos da tabela, com a mesma frase e sem voz sobreposta. O master funciona sozinho no adulto. Notas e recados da página não são gravados. [Direção de voz e edição](../../../aulas-interativas-tecnico/DIRETRIZES-VOZ-ELEVENLABS.md).
+A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para gerar a voz integral. Na montagem kids, Debinha substitui somente as frases das tabelas de substituição, com a voz do arquivo .debinha.elevenlabs.txt e sem voz sobreposta; o adulto usa o master integral. Montagem guiada completa no vídeo, um gesto por vez, com o destino à vista antes da peça. Gravação e publicação desta revisão ainda não confirmadas.
 
-## Seção 1. Jogue uma versão com artes próprias
+**Antes de gravar:** use um perfil de ensaio sem envio nesta aula. Não preencha Recado no envio. Mostre Objetivo cumprido! e Projeto enviado! só quando esses estados aparecerem de verdade.
 
-### Clipe `video-jogo-pronto` · Jogue uma versão com artes próprias
+## Parte 1. Um jogo do seu jeito
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+**Clipe:** `video-abertura`
 
-**Clipe:** `video-jogo-pronto`
-
-**Na tela:** No "Oi! Você vai criar", mostrar o jogo pronto parado na abertura, sem tocar nele. No "Olha aqui: eu clico no jogo", ampliar o jogo pronto [ampliar jogo] e clicar no meio dele [apontar jogo]. No "toco na tecla Enter para começar", tocar em Enter [tecla Enter]. No "Quando eu seguro a seta para a direita", segurar a seta para a direita por um instante, deixando ver a nave andar. No "Olha só: o fogo da nave pulsa", apontar o fogo da nave e uma pedra caindo [apontar jogo]. Não jogar a partida nem mostrar pontos, vidas ou o fim. No "Agora é a sua vez", mostrar a área jogável [apontar jogo]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte].
+**Na tela:** No "Oi", a tela mostra o título O Jogo do Meu Jeito sobre a cena inicial do jogo pronto [na edição: título O Jogo do Meu Jeito]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando.", apontar [apontar jogo 400 428]. No "E as regras do jogo mudam quando a nave muda?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar os blocos nem o Pinta: a descoberta é da criança.
 
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Oi! Você vai criar a sua versão do jogo da nave. Você vai desenhar a sua nave e o seu asteroide no Pinta e colocar os dois no jogo que você terminou em Nave Contra Asteroides. Antes de criar as suas artes, vamos ver como o jogo fica com artes novas nesta versão pronta.
+[upbeat, welcoming voice] Oi! Neste curso, o seu jogo da Nave Contra Asteroides vai ficar com a sua cara: a nave e as pedras vão ser desenhos seus.
 
-[interested, animated voice] Olha aqui: eu clico no jogo e toco na tecla Enter para começar. Quando eu seguro a seta para a direita, a nave anda para a direita. O objetivo é atirar nas pedras para fazer pontos antes de perder as vidas.
+[engaging, energetic, conversational voice] Este é o jogo pronto, do jeito que ele vai ficar no fim das oito aulas: a nave e as pedras foram desenhadas no Pinta.
 
-[interested, animated voice] Olha só: o fogo da nave pulsa, e as pedras também mudam um pouquinho enquanto caem. Os desenhos deste exemplo foram feitos para esta versão, e é isso que você vai fazer com as suas próprias artes.
+[engaging, energetic, conversational voice] Clique no jogo e aperte Enter para começar a partida.
 
-[upbeat, encouraging voice] Agora é a sua vez: jogue um pouco. Use as setas para mover a nave e Espaço para atirar. Depois que a partida terminar, Enter volta para a abertura, e outro Enter começa uma partida nova. Você pode seguir mesmo sem vencer. Quando terminar, clique em Próxima parte.
+[interested, animated voice] Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando.
+
+[curious] E as regras do jogo mudam quando a nave muda?
+
+[engaging, energetic, conversational voice] Isso você vai descobrir nesta aula.
+
+[upbeat, encouraging voice] Agora é a sua vez: jogue a versão pronta e repare na nave e nas pedras. Quando terminar, clique em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Sua vez! Jogue um pouco: mova a nave, atire e repare nos desenhos e no fogo, porque logo você vai criar as suas próprias artes. Quando terminar, clique em Próxima parte.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-abertura-K1 | Debinha | 1 | no jogo e aperte Enter para começar a partida. Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando. | E as regras do jogo mudam quando a nave muda? | Isso você vai descobrir nesta aula. Agora é a sua vez: jogue a versão pronta e repare na nave e nas pedras. Quando | [curious] |
 
-## Seção 2. Seu passo a passo do projeto
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-### Clipe `video-caderno` · Seu passo a passo do projeto
+**Recado na página (não gravar):** Sua vez! Jogue a versão pronta e repare na nave e nas pedras desenhadas. Quando terminar, clique em Próxima parte.
 
-**Estimativa de gravação:** aproximadamente 1 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 2. O seu Passo a passo do projeto
 
-**Clipe:** `video-caderno`
+**Clipe:** `video-material`
 
-**Na tela:** No "aqui está o Passo a passo do projeto", colocar o livro em tela cheia [livro tela cheia] e passar as páginas [livro próxima] [livro próxima]. No "Se quiser, você pode ler aqui mesmo", sair da tela cheia [livro sair da tela cheia] e mostrar o livro [apontar livro]. No "também pode clicar em Baixar", apontar o botão **Baixar**, sem clicar [apontar baixar]. No "Agora clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Gravar depois de vincular o PDF revisado.
+**Na tela:** O material é o Passo a passo do projeto, o caderno do bloco de materiais. No "Olha, aqui está o Passo a passo do projeto", apontar o material [apontar livro]. No "Nele estão os passos", colocar o livro em tela cheia [livro tela cheia]. Enquanto a fala segue, as páginas passam uma por trecho, para mostrar mais do caderno. No "para deixar o seu jogo do seu jeito", passar da capa para a página seguinte [livro próxima]. No "nas oito aulas", passar mais uma página [livro próxima]. No "com as ferramentas do Pinta", passar mais uma página [livro próxima]. No "e os blocos do Estúdio", passar mais uma página [livro próxima]. No "Por isso, se você esquecer algum passo", passar mais uma página [livro próxima]. No "é só voltar aqui", passar mais uma página [livro próxima]. No "Se quiser", sair da tela cheia [livro sair da tela cheia]. No "você pode ler aqui mesmo", mostrar o livro no tamanho da aula [apontar livro]. No "também pode clicar em Baixar", clicar no botão **Baixar**, ao lado do nome do arquivo [baixar]. No "Agora clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não demonstrar a impressão nem os controles do leitor, nem simular arquivo disponível se o PDF ainda não estiver anexado.
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Olha, aqui está o Passo a passo do projeto. Nele estão os passos de cada aula, desde a cópia do seu jogo até as suas artes dentro dele, e também as referências da nave, do asteroide e dos blocos. Por isso, quando você esquecer algum passo, é só abrir o material.
+[engaging, energetic, conversational voice] Olha, aqui está o Passo a passo do projeto. Nele estão os passos para deixar o seu jogo do seu jeito nas oito aulas, com as ferramentas do Pinta e os blocos do Estúdio que você vai usar. Por isso, se você esquecer algum passo, é só voltar aqui e abrir o material.
 
 [upbeat, encouraging voice] Se quiser, você pode ler aqui mesmo. E, se preferir, também pode clicar em Baixar para guardar o material e consultar onde quiser.
 
 [confident, clear, unhurried voice] Agora clique em Próxima parte.
 ```
 
-
 **Recado na página (não gravar):** Este é o seu Passo a passo do projeto! Quando precisar de um passo, você pode ler aqui mesmo ou baixar para guardar. Para continuar, clique em Próxima parte.
 
-## Seção 3. Troque a história do jogo
+## Parte 3. A aparência e a regra
 
-### Clipe `video-aparencia-e-regras` · Troque a história do jogo
+**Clipe:** `video-experiencia`
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-aparencia-e-regras`
-
-**Na tela:** No "a aparência e o que o jogo faz", mostrar a experiência na aula, parada na Nave no espaço. No "Sabe o uniforme de um time de futebol", mostrar o meme ilustrado (2 a 3 s) do Zappy de técnico com dois uniformes [na edição: meme dos uniformes]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar a cena parada na Nave no espaço, sem trocar a história nem desligar o tiro: o que muda em cada caso é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe o futebol" até o "o jogo fica diferente", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy chutando uma bola azul e uma listrada no mesmo gol, e um gol bem pequeno no fim [na edição: o Zappy, as bolas e o gol]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com o jogo na tela de início, o título NAVE CONTRA ASTEROIDES, a Falcão Azul e a meta 20. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Nas próximas aulas, você vai trocar os desenhos do seu jogo pelos seus. Antes disso, vale separar duas coisas que todo jogo tem: a aparência e o que o jogo faz.
+[engaging, energetic, conversational voice] Um jogo tem duas partes que andam juntas, mas são diferentes: a aparência, que é o que você vê, e as regras, que dizem o que acontece.
 
-[engaging, energetic, conversational voice] A aparência é o que você vê na tela, como a nave, as pedras e o fundo. O que o jogo faz é o que acontece quando você joga: as setas movem, a tecla solta um tiro, as pedras caem e, quando uma encosta, você perde vida.
+[engaging, energetic, conversational voice] Trocar a imagem da nave muda a aparência. A nave continua com a mesma caixa, a mesma velocidade e as mesmas vidas.
 
-[engaging, energetic, conversational voice] Sabe o uniforme de um time de futebol? Ele é a aparência do time: é o que todo mundo vê quando o time entra em campo.
+[engaging, energetic, conversational voice] Sabe o futebol? Você pode jogar com uma bola azul ou com uma bola listrada, e o gol continua valendo do mesmo jeito. Agora, se mudarem o tamanho do gol, o jogo fica diferente.
 
-[curious] E se eu trocar a nave por um carrinho, o jogo muda?
+[engaging, energetic, conversational voice] No seu jogo, a nave, o cenário e o título são a aparência. A meta de 20 acertos, as três vidas e o relógio das pedras são regras.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] E se eu trocar a nave por outra, o jogo fica mais fácil?
 
-[upbeat, encouraging voice] Agora você vai investigar o que muda no jogo quando você troca só a aparência e quando muda o que o jogo faz. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou.
+
+[upbeat, encouraging voice] Agora você vai investigar o que muda quando você troca a aparência e quando você troca uma regra. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-aparencia-e-regras-K1 | Debinha | 1 | Sabe o uniforme de um time de futebol? Ele é a aparência do time: é o que todo mundo vê quando o time entra em campo. | E se eu trocar a nave por um carrinho, o jogo muda? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que muda no jogo quando você troca só | [curious] |
+| video-experiencia-K1 | Debinha | 1 | a nave, o cenário e o título são a aparência. A meta de 20 acertos, as três vidas e o relógio das pedras são regras. | E se eu trocar a nave por outra, o jogo fica mais fácil? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Falas dentro da experiência:** exportadas em `zappy-etapas.json`. A orientação sugere comparações pelo estado observado; os controles permanecem livres.
 
-- `video-aparencia-e-regras-K1`: entrada — Mostrar a experiência ainda na Nave no espaço, sem trocar a história. Saída — Seguir sem fazer o teste: a professora só convida a testar.
+**Recado na página (não gravar):** Sua vez! Investigue o que muda quando você troca a nave, o título e a meta. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
 
+## Parte 4. O cenário do seu jogo
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/same-rules-new-skin.ts`, com a tela em `packages/member-shell/src/components/scene-livre/same-rules-new-skin.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
+**Clipe:** `video-cenario`
 
-**Recado na página (não gravar):** Sua vez! Investigue o que muda quando você troca a história e quando desliga o tiro. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 4. Veja o que uma cópia guarda
-
-### Clipe `video-copias` · Veja o que uma cópia guarda
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-copias`
-
-**Na tela:** No "Para criar do seu jeito", mostrar a experiência na aula, parada, ainda sem arquivo. No "Sabe quando você copia o desenho de um gibi", mostrar o meme ilustrado (2 a 3 s) do Zappy copiando a nave de um gibi numa folha [na edição: meme do gibi]. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e mostrar o jogo da aula e o Estúdio parados, ainda sem arquivo, sem baixar, importar nem pintar: o que acontece em cada lado é a descoberta da criança. No "O Zappy vai te mostrando", mostrar o Zappy [apontar zappy]. No "Quando terminar, clique em Próxima parte", voltar ao tamanho da aula [voltar à aula] e clicar em **Próxima parte** [próxima parte]. O meme é desenho nosso, com o Zappy ou os personagens do jogo, sem foto de pessoa real nem meme da internet; fica 2 a 3 segundos na tela, sem cobrir a experiência, e a narração explica sem depender dele. Não fazer os testes pela criança nem dizer o resultado antes do teste: a criança descobre na experiência, com o Zappy (convite à investigação, 02/11/2026). Não falar de blocos, áreas do Estúdio, regra nem código: a experiência trabalha só a ideia (01/11/2026).
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "Este é o seu jogo da Nave Contra Asteroides, pronto, com tudo funcionando. Nesta aula, a aparência dele começa a ficar do seu jeito, e as regras continuam as mesmas.", [apontar prévia]. No "Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.", [arrastar até "Ao iniciar"]. No "Procure o bloco Pôr o cenário atrás de tudo. Ele escolhe a imagem do fundo do jogo.", [apontar bloco "Pôr o cenário"]. No "Clique no nome do cenário, cenario-aurora, e escolha outro: órbita, nebulosa ou estação. Eu vou escolher a nebulosa.", [abrir campo "cenario-aurora" em "Pôr o cenário"] [escolher "cenario-nebulosa" em "Pôr o cenário"]. No "Clique no jogo e aperte Enter. O fundo é outro, e o jogo continua igual: as pedras caem e a nave dispara.", [tocar prévia 400 300] [tecla Enter] [tecla Space]. No "volte aos blocos e confira se ficou assim", deixar bem à vista os blocos conferidos [mostrar blocos "Pôr o cenário"].  No "Depois de corrigir, teste de novo", voltar a mão para o jogo [apontar prévia]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido", voltar ao tamanho da aula [reduzir estúdio]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte].
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Para criar do seu jeito sem perder o jogo que você terminou, você vai trabalhar numa cópia dele.
+[engaging, energetic, conversational voice] Este é o seu jogo da Nave Contra Asteroides, pronto, com tudo funcionando. Nesta aula, a aparência dele começa a ficar do seu jeito, e as regras continuam as mesmas.
 
-[engaging, energetic, conversational voice] Uma cópia é outro jogo igualzinho ao primeiro, guardado num arquivo. No seu jogo, o original fica na plataforma, e a cópia vai para o seu Estúdio.
+[confident, clear, unhurried voice] Encontre a área Ao iniciar. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
-[engaging, energetic, conversational voice] Sabe quando você copia o desenho de um gibi numa folha sua? A folha é a cópia, e o gibi é o original.
+[confident, clear, unhurried voice] Procure o bloco Pôr o cenário atrás de tudo. Ele escolhe a imagem do fundo do jogo.
 
-[curious] Se eu mudar a nave da cópia, a nave do jogo da aula muda também?
+[confident, clear, unhurried voice] Clique no nome do cenário, cenario-aurora, e escolha outro: órbita, nebulosa ou estação. Eu vou escolher a nebulosa.
 
-[engaging, energetic, conversational voice] O que você acha? Isso você vai testar na experiência.
+[curious] E as pedras e a nave mudam com o cenário novo?
 
-[upbeat, encouraging voice] Agora você vai investigar o que a cópia guarda do jogo da aula e o que acontece quando você muda só um dos lados. O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
+[engaging, energetic, conversational voice] Não mudam. O cenário fica atrás de tudo e não participa das regras: ele só muda o que você vê.
+
+[upbeat, encouraging voice] Clique no jogo e aperte Enter. O fundo é outro, e o jogo continua igual: as pedras caem e a nave dispara.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Ao iniciar, o bloco Pôr o cenário atrás de tudo usa outro cenário: órbita, nebulosa ou estação.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Próxima parte.
 ```
 
 **Substituições na edição kids:**
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-copias-K1 | Debinha | 1 | o seu Estúdio. Sabe quando você copia o desenho de um gibi numa folha sua? A folha é a cópia, e o gibi é o original. | Se eu mudar a nave da cópia, a nave do jogo da aula muda também? | O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que a cópia guarda do jogo da aula e | [curious] |
+| video-cenario-K1 | Debinha | 1 | Clique no nome do cenário, cenario-aurora, e escolha outro: órbita, nebulosa ou estação. Eu vou escolher a nebulosa. | E as pedras e a nave mudam com o cenário novo? | Não mudam. O cenário fica atrás de tudo e não participa das regras: ele só muda o que você vê. Clique no jogo e aperte | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-**Imagem nas substituições kids (não gravar):**
+**Recado na página (não gravar):** Sua vez! Troque o cenário: em Ao iniciar, no bloco Pôr o cenário atrás de tudo, escolha órbita, nebulosa ou estação. Teste no seu jogo e clique em Verificar projeto. Quando aparecer Objetivo cumprido!, clique em Próxima parte.
 
-- `video-copias-K1`: entrada — Manter o meme do gibi e a experiência ainda sem arquivo. Saída — Seguir sem fazer o teste: a professora só convida a testar.
+## Parte 5. O nome do seu jogo
 
+**Clipe:** `video-titulo`
 
-**Falas dentro da experiência:** `packages/core/src/learning/scene/guia-livre/copy-vs-original.ts`, com a tela em `packages/member-shell/src/components/scene-livre/copy-vs-original.tsx`. O Zappy acompanha o estado real e sugere o próximo teste; os controles ficam livres e as descobertas contam em qualquer ordem.
-
-**Recado na página (não gravar):** Sua vez! Investigue o que uma cópia guarda e o que acontece quando você muda um lado só. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.
-
-## Seção 5. Baixe o seu jogo concluído
-
-### Clipe `video-exportar` · Baixe o seu jogo concluído
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-exportar`
-
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista. Do "Lembra da experiência" até o "na cópia", mostrar a experiência da parte anterior com o arquivo baixado e o jogo da aula no lugar [na edição: lembrança da experiência da cópia]. No "Nesta parte, clique em Abrir meu Estúdio", clicar no botão e mostrar o Estúdio na outra aba. No "abra Cursos", abrir Cursos, Nave Contra Asteroides e a última aula. No "Se o projeto abriu vazio", apontar o botão de três pontinhos, que é Mais opções, e mostrar O meu jogo e Trazer o que eu enviei, sem clicar, porque o projeto da gravação já abriu com os blocos. No "jogue uma partida", jogar uma partida curta até o recomeço. No "abra Mais opções de novo", abrir o botão de três pontinhos e mostrar Levar o jogo. No "clique em Baixar o projeto", clicar e mostrar o arquivo .szproject.json nos downloads. No "Olha só", apontar o nome do arquivo. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
+**Na tela:** A parte começa com o Estúdio expandido e a entrada correspondente desta montagem [expandir estúdio]. No "Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.", [arrastar até "Enquanto estiver rodando"]. No "Siga até Se o estado do jogo é inicio e procure o Escrever maior, com NAVE CONTRA ASTEROIDES.", [arrastar até "Escrever NAVE CONTRA ASTEROIDES"] [apontar bloco "Escrever NAVE CONTRA ASTEROIDES"]. No "Clique no texto e escreva o nome do seu jogo. Eu vou escrever ROTA DO MEU JEITO, em letras maiúsculas.", [trocar "NAVE CONTRA ASTEROIDES" por "ROTA DO MEU JEITO" em "Escrever NAVE CONTRA ASTEROIDES"]. No "Clique em Rodar de novo. O seu título aparece na abertura. Aperte Enter: a partida começa igual, com as pedras caindo.", [rodar de novo] [apontar prévia 400 182] [tecla Enter] [apontar prévia 400 240]. No "volte aos blocos e confira se ficou assim", deixar bem à vista os blocos conferidos [mostrar blocos "Escrever ROTA DO MEU JEITO"].  No "Depois de corrigir, teste de novo", voltar a mão para o jogo [apontar prévia]. No "Clique em Verificar projeto", verificar [verificar projeto]. No "Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto", clicar em **Enviar meu projeto** [clicar "Enviar meu projeto"]. No "e confirme em Enviar", confirmar em **Enviar**, na janela que abriu [clicar "Enviar"]. No "Pronto, o jogo tem o seu cenário e o seu nome, e as regras continuam as mesmas!", voltar ao tamanho da aula [reduzir estúdio]. No "Quando aparecer Projeto enviado!, clique em Próxima parte", clicar em **Próxima parte** [próxima parte].
 
 **Fala para ElevenLabs:**
 
 ```text
-[engaging, energetic, conversational voice] Lembra da experiência da parte anterior? Baixar o projeto tirou uma cópia, e o jogo da aula ficou no lugar. Por isso, agora a gente vai baixar o seu jogo de verdade, para você criar do seu jeito na cópia.
+[engaging, energetic, conversational voice] Agora o nome do jogo. O título aparece na tela de início, antes de a partida começar.
 
-[engaging, energetic, conversational voice] Nesta parte, clique em Abrir meu Estúdio. Na outra aba, se o menu estiver escondido, clique em Mostrar menu.
+[confident, clear, unhurried voice] Encontre a área Enquanto estiver rodando. Se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer.
 
-[engaging, energetic, conversational voice] Depois abra Cursos, entre em Nave Contra Asteroides e abra a última aula, Termine e recomece a partida. Retome ali o projeto que você concluiu.
+[confident, clear, unhurried voice] Siga até Se o estado do jogo é inicio e procure o Escrever maior, com NAVE CONTRA ASTEROIDES.
 
-[engaging, energetic, conversational voice] Se o projeto abriu vazio, abra Mais opções, no botão de três pontinhos do Estúdio dessa aula. Em O meu jogo, clique em Trazer o que eu enviei.
+[confident, clear, unhurried voice] Clique no texto e escreva o nome do seu jogo. Eu vou escrever ROTA DO MEU JEITO, em letras maiúsculas.
 
-[engaging, energetic, conversational voice] Antes de baixar, jogue uma partida e confira o começo, os pontos, as vidas e o recomeço, porque a cópia guarda o jogo do jeito que ele está agora. Se ainda falta terminar alguma coisa, termine antes de fazer a cópia.
+[curious] E o título aparece durante a partida também?
 
-[engaging, energetic, conversational voice] Com o jogo pronto, abra Mais opções de novo. Em Levar o jogo, clique em Baixar o projeto.
+[engaging, energetic, conversational voice] Não aparece. Ele está dentro de Se o estado do jogo é inicio, então só a tela de início mostra o título.
 
-[interested, animated voice] Olha só: um arquivo que termina em .szproject.json chega à pasta de downloads do seu aparelho. Esse arquivo é a cópia do seu jogo.
+[upbeat, encouraging voice] Clique em Rodar de novo. O seu título aparece na abertura. Aperte Enter: a partida começa igual, com as pedras caindo.
 
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o nome do arquivo com a conferência que a gente acabou de fazer. Quando o arquivo .szproject.json estiver nos seus downloads, volte a esta aba e clique em Próxima parte.
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Se o estado do jogo é inicio, o Escrever maior, em y 182, tem o nome do seu jogo, e NAVE CONTRA ASTEROIDES saiu.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, o jogo tem o seu cenário e o seu nome, e as regras continuam as mesmas!
+
+[engaging, energetic, conversational voice] Depois do envio, ainda tem algumas perguntas para você pensar na aparência e nas regras. Quando aparecer Projeto enviado!, clique em Próxima parte.
 ```
 
+**Substituições na edição kids:**
 
-**Recado na página (não gravar):** Agora baixe o jogo que você terminou em Nave Contra Asteroides! No Estúdio da última aula desse curso, abra Mais opções e clique em Baixar o projeto. Quando o arquivo .szproject.json aparecer nos seus downloads, volte a esta aba e clique em Próxima parte.
+| ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| video-titulo-K1 | Debinha | 1 | ASTEROIDES. Clique no texto e escreva o nome do seu jogo. Eu vou escrever ROTA DO MEU JEITO, em letras maiúsculas. | E o título aparece durante a partida também? | Não aparece. Ele está dentro de Se o estado do jogo é inicio, então só a tela de início mostra o título. Clique em | [curious] |
 
-## Seção 6. Abra a cópia no seu Estúdio
+No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
-### Clipe `video-importar` · Abra a cópia no seu Estúdio
+**Recado na página (não gravar):** Hora de conferir e enviar! Dê um nome ao jogo: em Se o estado do jogo é inicio, troque NAVE CONTRA ASTEROIDES, no Escrever maior, pelo nome que você escolher. Clique em Verificar projeto, envie o projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte.
 
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
+## Parte 6. Pense na aparência e nas regras
 
-**Clipe:** `video-importar`
+Quiz sem vídeo: escolha, cena da previsão, explicação e nova tentativa. Resposta corrigida pelo servidor.
 
-**Na tela:** Começar pela retomada, antes de qualquer gesto novo, com o trabalho da criança à vista: primeiro o teste, com o resultado que o Tá vendo? cita à vista, e depois a lembrança da experiência. No "No seu Estúdio, abra Meus Jogos", mostrar Meus Jogos sem a cópia. No "Tá vendo?", apontar os cartões que já existem. No "clique em Importar", clicar e escolher o arquivo .szproject.json. No "Repare: os blocos de Jogo 2D vêm junto", apontar a paleta Jogo 2D. No "Clique no nome do projeto", trocar o nome por Minha nave e confirmar. No "teste a prévia", tocar em Enter, mover a nave e atirar. No "Por último, volte a Meus Jogos", voltar pelo nome do Estúdio e abrir o cartão de novo, mostrando o nome e os blocos. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "volte a esta aba e clique em Próxima parte", voltar à aba da aula e clicar em **Próxima parte** [próxima parte].
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] No seu Estúdio, abra Meus Jogos. Tá vendo? A cópia ainda não está ali, porque o arquivo ficou na pasta de downloads. Lembra da experiência da quarta parte desta aula? Importar transformou a cópia num projeto seu. Agora a gente vai importar o seu arquivo.
-
-[engaging, energetic, conversational voice] Em Meus Jogos, clique em Importar e escolha o arquivo .szproject.json que você baixou. Depois abra o projeto importado.
-
-[confident, clear, unhurried voice] Repare: os blocos de Jogo 2D vêm junto, porque o arquivo guarda o projeto inteiro.
-
-[engaging, energetic, conversational voice] Agora dê um nome a essa cópia. Clique no nome do projeto, no alto, escreva um nome que você reconheça, como Minha nave, e confirme.
-
-[engaging, energetic, conversational voice] Depois teste a prévia: Enter começa, as setas movem e Espaço atira. Se aparecer um jogo diferente, volte a Meus Jogos e confira qual arquivo você importou. Não apague os seus outros jogos.
-
-[engaging, energetic, conversational voice] Por último, volte a Meus Jogos pelo nome do Estúdio, na barra de cima, e abra esse cartão de novo. Tá vendo? O nome e os blocos continuam lá, porque o Estúdio guardou a sua cópia. É esse cartão que você vai retomar nas próximas aulas.
-
-[engaging, energetic, conversational voice] Pause aqui e faça esta parte no seu jogo. Se o Estúdio ainda não estiver aberto, clique em Abrir meu Estúdio. Depois compare o seu jogo com a conferência que a gente acabou de fazer e espere aparecer Salvo, porque é assim que o seu jogo fica guardado para a próxima parte. Quando aparecer, volte a esta aba e clique em Próxima parte.
-```
-
-
-**Recado na página (não gravar):** Agora abra a cópia no seu Estúdio! Importe o arquivo e escolha um nome para reconhecer o seu jogo. Quando aparecer Salvo, volte a esta aba e clique em Próxima parte.
-
-## Seção 7. Envie a cópia do jogo
-
-### Clipe `video-entrega` · Envie a cópia do jogo
-
-**Estimativa de gravação:** aproximadamente 2 minuto(s) de fala, mais o tempo dos gestos e testes. Recalibrar no ensaio.
-
-**Clipe:** `video-entrega`
-
-**Na tela:** No "confira no seu jogo", mostrar o cartão com o nome escolhido e o jogo funcionando. No "espere aparecer Guardado na sua conta", mostrar o aviso no Estúdio. No "clique em Escolher no Estúdio", voltar à aba da aula e abrir a galeria. No "selecione o cartão do seu jogo", marcar o cartão. No "Depois clique em Enviar (1)", clicar e mostrar Recebido!. O trabalho acontece na outra aba: mostrar cada gesto narrado, sem acelerar. No "Por último, clique em Concluir aula", clicar em **Concluir aula**.
-
-**Fala para ElevenLabs:**
-
-```text
-[engaging, energetic, conversational voice] Hora de enviar a cópia do seu jogo! Antes, confira no seu jogo: o cartão tem o nome que você escolheu, e o jogo abre, move a nave e atira. Se alguma coisa estiver diferente, volte à parte em que ela foi feita e ajuste. Depois espere aparecer Guardado na sua conta no Estúdio, porque a galeria da aula só mostra o que já está guardado na sua conta.
-
-[engaging, energetic, conversational voice] Agora volte para a aba da aula e clique em Escolher no Estúdio. Na janela Minhas criações do Estúdio, selecione o cartão do seu jogo. Se a sua criação não aparecer, confira se ela ficou guardada na sua conta e clique em Atualizar galeria.
-
-[upbeat, encouraging voice] Se quiser, escreva uma mensagem no campo Recado. Depois clique em Enviar (1) e espere aparecer Recebido!
-
-[engaging, energetic, conversational voice] Esse envio guarda uma cópia deste momento, e você continua criando no Estúdio. Por último, clique em Concluir aula.
-```
-
-
-**Recado na página (não gravar):** Hora de enviar a cópia do seu jogo! Confira se o cartão tem o nome que você escolheu. Depois clique em Escolher no Estúdio, selecione esse cartão e clique em Enviar (1). Quando aparecer Recebido!, clique em Concluir aula.
+**Recado na página (não gravar):** Escolha uma resposta e clique em Ver o que acontece ou, nas perguntas sem cena, em Responder. Observe a cena e a explicação. Você pode tentar de novo. Quando terminar, clique em Concluir aula.

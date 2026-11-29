@@ -89,7 +89,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se eu trocar a nave por outra, o jogo fica mais fácil?',
       investigar: 'o que muda quando você troca a aparência e quando você troca uma regra',
       recado: 'o que muda quando você troca a nave, o título e a meta',
-      cena: 'com a nave embaixo, as pedras paradas no alto e a meta mostrando 20',
+      cena: 'com o jogo na tela de início, o título NAVE CONTRA ASTEROIDES, a Falcão Azul e a meta 20',
     }),
   },
   2: {
@@ -142,7 +142,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se eu ampliar a minha nave, ela fica mais lisinha?',
       investigar: 'o espelho, o balde de tinta e a nave ampliada',
       recado: 'o espelho, o balde de tinta e a nave ampliada',
-      cena: 'com a grade vazia e a nave de exemplo pequena ao lado',
+      cena: 'com a grade do espelho vazia, a forma do balde sem tinta e a nave no tamanho do desenho',
     }),
   },
   3: {
@@ -158,7 +158,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
         'Mude só o fogo no segundo quadro e toque a Prévia.',
       ),
       'body-moved-shakes': copia(
-        'Mudar a nave inteira faz ela tremer',
+        'Mudar a nave inteira faz a nave tremer',
         'Mude a nave inteira de lugar no segundo quadro e toque a Prévia.',
       ),
       'fps-speed': copia(
@@ -174,7 +174,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       'Toque a Prévia devagar e rápido: o que muda no pulsar do motor?',
     ],
     ideia:
-      'Uma animação é uma sequência de quadros que passam bem rápido. Quadros iguais não mostram movimento; uma mudança pequena, como o fogo do motor, faz o desenho pulsar; mudar a nave inteira de lugar faz ela tremer. Mais quadros por segundo deixam a animação mais rápida.',
+      'Uma animação é uma sequência de quadros que passam bem rápido. Quadros iguais não mostram movimento; uma mudança pequena, como o fogo do motor, faz o desenho pulsar; mudar a nave inteira de lugar faz a nave tremer. Mais quadros por segundo deixam a animação mais rápida.',
     trecho: experienciaDoJeito({
       title: 'Os quadros da animação',
       ideia: [
@@ -194,7 +194,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se os dois quadros forem iguaizinhos?',
       investigar: 'quadros iguais, quadros com uma mudança pequena e a velocidade da animação',
       recado: 'quadros iguais, quadros com uma mudança pequena e a velocidade da animação',
-      cena: 'com a nave no quadro 1 e a Prévia parada',
+      cena: 'com os dois quadros iguais na faixa Spritesheet e a Prévia parada',
     }),
   },
   4: {
@@ -246,7 +246,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se o caminho ficar aberto, a pedra fica com cor por dentro?',
       investigar: 'os pontos, as curvas, as duas cores e a pedra ampliada',
       recado: 'os pontos, as curvas, as duas cores e a pedra ampliada',
-      cena: 'com a pedra de exemplo ao lado da grade, sem nenhum ponto escolhido',
+      cena: 'com a pedra de seis pontos, cinza e de contorno escuro, sem nenhum ponto escolhido',
     }),
   },
   5: {
@@ -266,7 +266,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
         'No segundo quadro, mude só as crateras e as pontas das chamas e toque a Prévia.',
       ),
       'whole-jumps': copia(
-        'Mudar a pedra inteira faz ela pular',
+        'Mudar a pedra inteira faz a pedra pular',
         'No segundo quadro, mude a pedra inteira de lugar e toque a Prévia.',
       ),
     },
@@ -278,7 +278,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       'No segundo quadro, compare mudar só as crateras com mudar a pedra inteira.',
     ],
     ideia:
-      'As formas ficam empilhadas: a de cima da lista Camadas aparece na frente, e a chama levada para o fundo fica atrás da pedra. Numa animação, mudar só os detalhes (crateras e pontas das chamas) dá vida à pedra; mudar a pedra inteira de lugar faz ela pular.',
+      'As formas ficam empilhadas: a de cima da lista Camadas aparece na frente, e a chama levada para o fundo fica atrás da pedra. Numa animação, mudar só os detalhes (crateras e pontas das chamas) dá vida à pedra; mudar a pedra inteira de lugar faz a pedra pular.',
     trecho: experienciaDoJeito({
       title: 'Camadas e crateras',
       ideia: [
@@ -294,11 +294,11 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
         edicao: 'o Zappy e o sanduíche',
       },
       noJogo:
-        'No seu jogo, as chamas ficam atrás da pedra. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar.',
-      pergunta: 'E se a pedra inteira mudar de lugar no segundo quadro?',
+        'No seu jogo, a chama é a última forma desenhada, por isso ela começa no alto da lista Camadas. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar.',
+      pergunta: 'E se eu levar a chama para o fim da lista, onde ela vai aparecer?',
       investigar: 'a ordem das formas e o que muda de um quadro para o outro',
       recado: 'a ordem das formas e o que muda de um quadro para o outro',
-      cena: 'com a pedra e as chamas paradas no quadro 1',
+      cena: 'com a chama no alto da lista Camadas, na frente da pedra, e a Prévia parada',
     }),
   },
   6: {
@@ -306,23 +306,23 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
     metas: ['squashed-sheet', 'right-frame-size', 'wrong-size-cuts', 'animate-plays', 'box-stays'],
     goalCopy: {
       'squashed-sheet': copia(
-        'Sem recortar, a nave aparece espremida',
-        'Mostre a folha inteira no lugar da nave e observe o jogo.',
+        'Como imagem simples, as duas naves aparecem espremidas',
+        'Use a folha inteira como imagem simples e observe a nave no jogo.',
       ),
       'right-frame-size': copia(
-        'Com o tamanho certo, aparece um quadro inteiro',
-        'Recorte a folha com quadros de 32 por 32 e observe a nave.',
+        'Com o quadro de 32, cada quadro tem uma nave inteira',
+        'Recorte a folha com quadros de 32 por 32 e observe os quadros.',
       ),
       'wrong-size-cuts': copia(
-        'Com o tamanho errado, o desenho sai cortado',
-        'Recorte a folha com outro tamanho de quadro e observe a nave.',
+        'Com o tamanho errado, os cortes saem errados',
+        'Recorte a folha com outro tamanho de quadro e observe os quadros.',
       ),
       'animate-plays': copia(
-        'A animação passa os quadros',
+        'Animar troca os quadros, e o fogo pulsa',
         'Com o recorte certo, ligue a animação e observe o motor.',
       ),
       'box-stays': copia(
-        'A caixa da nave não muda com o desenho',
+        'A caixa de colisão fica do mesmo tamanho com qualquer desenho',
         'Mostre a caixa de colisão e compare antes e depois de trocar o desenho.',
       ),
     },
@@ -354,7 +354,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se eu recortar no tamanho errado?',
       investigar: 'a folha inteira, o recorte certo, o recorte errado e a caixa da nave',
       recado: 'a folha inteira, o recorte certo, o recorte errado e a caixa da nave',
-      cena: 'com a folha da nave inteira e o jogo parado',
+      cena: 'com a folha minha-nave e a nave de antes no jogo',
     }),
   },
   7: {
@@ -363,7 +363,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
     goalCopy: {
       'spawn-clock-count': copia(
         'O relógio de nascer muda quantas pedras aparecem',
-        'Mude só o relógio de nascer, deixe o tempo passar e conte as pedras.',
+        'Mude só o relógio de nascer, deixe passar 6 segundos e conte as pedras.',
       ),
       'anim-clock-speed': copia(
         'A velocidade da animação muda o giro',
@@ -371,7 +371,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       ),
       'each-rock-animated': copia(
         'Cada pedra precisa ganhar a animação',
-        'Tire a animação das pedras novas, deixe o tempo passar e compare com as pedras animadas.',
+        'Tire a animação das pedras novas, deixe passar 6 segundos e compare com as pedras animadas.',
       ),
       'box-full': copia(
         'A caixa de 100% é a pedra inteira',
@@ -381,8 +381,8 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
     titulo: 'Pedras que nascem animadas',
     instrucao: `Compare os dois relógios, as pedras com e sem animação e a caixa de cada pedra. ${FECHO_DA_INSTRUCAO}`,
     pistas: [
-      'Mude só o relógio de nascer: as pedras giram mais rápido ou nascem mais vezes?',
-      'Mude só a velocidade da animação e compare o giro.',
+      'Mude só o relógio de nascer e deixe passar 6 segundos: as pedras giram mais rápido ou nascem mais vezes?',
+      'Mude só a velocidade da animação, deixe passar 6 segundos e compare o giro.',
       'Mostre a caixa de colisão: a caixa de 100% cobre a pedra inteira?',
     ],
     ideia:
@@ -406,7 +406,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?',
       investigar: 'os dois relógios, a animação de cada pedra e a caixa da pedra',
       recado: 'os dois relógios, a animação de cada pedra e a caixa da pedra',
-      cena: 'com o jogo parado antes de nascer alguma pedra',
+      cena: 'com a folha minha-pedra e o jogo ainda sem nenhuma pedra',
     }),
   },
   8: {
@@ -458,7 +458,7 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       pergunta: 'E se eu mudar o jogo depois de publicar, o Mural muda junto?',
       investigar: 'a cópia do Mural, o projeto e a partida inteira',
       recado: 'a cópia do Mural, o projeto e a partida inteira',
-      cena: 'com o projeto e o Mural lado a lado, iguais',
+      cena: 'com o projeto na tela de início e o Mural ainda vazio, sem nenhuma publicação',
     }),
   },
 }

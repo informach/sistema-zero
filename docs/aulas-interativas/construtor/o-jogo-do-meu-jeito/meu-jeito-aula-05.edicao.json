@@ -8,24 +8,33 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-camadas",
+    "video-abertura",
+    "video-experiencia",
     "video-chama",
-    "video-miolo-fogo",
-    "video-mudanca-pequena",
-    "video-quadro-pedra",
-    "video-girando",
-    "video-entrega"
+    "video-segundo-quadro",
+    "video-ritmo"
   ],
   "intervencoes": [
     {
-      "id": "video-camadas-K1",
-      "clipe": "video-camadas",
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "lista. Sabe quando você empilha figurinhas na mesa? Uma fica por cima da outra, e só dá para ver um pedaço da de baixo.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar o que muda no desenho quando a pedra",
-      "falaPrincipal": "Como faz para a pedra aparecer na frente da chama?",
-      "falaPersonagem": "Como faz para a pedra aparecer na frente da chama?",
+      "ancoraAntes": "Clique no jogo e aperte Enter para começar a partida. Olha esta pedra: as chamas ficam atrás dela, e não na frente.",
+      "ancoraDepois": "É a ordem das formas que decide. Você vai ver nesta aula. Agora é a sua vez: jogue a versão pronta e olhe as pedras de",
+      "falaPrincipal": "Como a chama fica atrás da pedra?",
+      "falaPersonagem": "Como a chama fica atrás da pedra?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-experiencia-K1",
+      "clipe": "video-experiencia",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "da lista Camadas. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar.",
+      "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
+      "falaPrincipal": "E se eu levar a chama para o fim da lista, onde ela vai aparecer?",
+      "falaPersonagem": "E se eu levar a chama para o fim da lista, onde ela vai aparecer?",
       "tags": ["[curious]"]
     },
     {
@@ -33,32 +42,32 @@
       "clipe": "video-chama",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "chama no espaço acima da pedra e clique no primeiro ponto para fechar. Deixe a base da chama entrar um pouco na pedra.",
-      "ancoraDepois": "Tá vendo? A base da chama cobre um pedaço da pedra, porque a chama foi a última forma desenhada e ficou em cima na",
-      "falaPrincipal": "Ué, a chama ficou na frente da pedra?",
-      "falaPersonagem": "Ué, a chama ficou na frente da pedra?",
+      "ancoraAntes": "Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista.",
+      "ancoraDepois": "Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra",
+      "falaPrincipal": "E como eu levo a chama para trás?",
+      "falaPersonagem": "E como eu levo a chama para trás?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-miolo-fogo-K1",
-      "clipe": "video-miolo-fogo",
+      "id": "video-segundo-quadro-K1",
+      "clipe": "video-segundo-quadro",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "Camadas, ele fica logo acima da chama maior e abaixo da pedra, porque a forma mais acima na lista aparece na frente.",
-      "ancoraDepois": "Com o miolo selecionado, olhe onde ele está na lista Camadas. Se ele estiver acima da pedra, clique em Uma camada para",
-      "falaPrincipal": "Como eu levo o miolo para esse lugar da lista?",
-      "falaPersonagem": "Como eu levo o miolo para esse lugar da lista?",
+      "ancoraAntes": "pouquinho para o lado. Só as crateras. Com Editar os pontos, clique na chama e puxe as pontas dela um pouco para cima.",
+      "ancoraDepois": "Aí a pedra pula a cada quadro. A pedra fica no lugar, e só os detalhes mudam. Se alguma coisa saiu diferente do que",
+      "falaPrincipal": "E se eu arrastar a pedra inteira?",
+      "falaPersonagem": "E se eu arrastar a pedra inteira?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-mudanca-pequena-K1",
-      "clipe": "video-mudanca-pequena",
+      "id": "video-ritmo-K1",
+      "clipe": "video-ritmo",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "lugar. Sabe aqueles livrinhos de folhear? De uma página para a outra, o desenho pode mudar um pouquinho ou mudar muito.",
-      "ancoraDepois": "O que você acha? Isso você vai testar na experiência. Agora você vai investigar quanto a pedra pode mudar do quadro 1",
-      "falaPrincipal": "E se a pedra inteira andar bastante de um quadro para o outro?",
-      "falaPersonagem": "E se a pedra inteira andar bastante de um quadro para o outro?",
+      "ancoraAntes": "o Pinta ocupar a tela toda. Na Prévia, clique em Reproduzir. As crateras e as chamas mexem, e a pedra fica no lugar.",
+      "ancoraDepois": "Então ela mudou de lugar no quadro 2. Volte ao quadro 2 e arraste a pedra de volta, com o Fantasma ligado. Quando você",
+      "falaPrincipal": "E se a pedra estiver pulando?",
+      "falaPersonagem": "E se a pedra estiver pulando?",
       "tags": ["[curious]"]
     }
   ]
