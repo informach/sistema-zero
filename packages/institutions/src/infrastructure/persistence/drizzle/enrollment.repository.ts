@@ -17,6 +17,7 @@ import {
   type ProfessionalRecord,
 } from '../../../domain/enrollment'
 import type { Database } from './db'
+import { markMuralSync } from './institution.repository'
 import { isUniqueViolation } from './pg-errors'
 import { enrollmentPlans, enrollments, institutionCodes, institutions, invitations } from './schema'
 import { type Transaction, withInstitution, withStaff } from './tenant'
@@ -46,6 +47,7 @@ function enrollmentRecord(row: EnrollmentRow): EnrollmentRecord {
     endedBy: row.endedBy,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
+    muralConsentAt: row.muralConsentAt?.toISOString() ?? null,
   }
 }
 
@@ -55,6 +57,7 @@ const institutionColumns = {
   kind: institutions.kind,
   status: institutions.status,
   contractModes: institutions.contractModes,
+  muralOn: institutions.muralOn,
 }
 
 function institutionOf(row: {
@@ -63,6 +66,7 @@ function institutionOf(row: {
   kind: EnrollmentInstitution['kind']
   status: EnrollmentInstitution['status']
   contractModes: EnrollmentInstitution['contractModes']
+  muralOn: boolean
 }): EnrollmentInstitution {
   return { ...row, contractModes: [...row.contractModes] }
 }
@@ -521,18 +525,63 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
 
   end(enrollmentId: string, accountId: string, at: Date): Promise<EnrollmentRecord | null> {
     return this.run(async (tx) => {
+      const scope = and(
+        eq(enrollments.id, enrollmentId),
+        eq(enrollments.accountId, accountId),
+        inArray(enrollments.status, ['confirmada', 'aguardando_crianca']),
+      )
+      // Lote 17: a autorização do mural de antes (presa com a linha) decide se o mural sincroniza.
+      const [before] = await tx
+        .select({ muralConsentAt: enrollments.muralConsentAt })
+        .from(enrollments)
+        .where(scope)
+        .for('update')
+      if (!before) return null
       const [row] = await tx
         .update(enrollments)
-        .set({ status: 'encerrada', endedAt: at, endedBy: 'familia', updatedAt: sql`now()` })
-        .where(
-          and(
-            eq(enrollments.id, enrollmentId),
-            eq(enrollments.accountId, accountId),
-            inArray(enrollments.status, ['confirmada', 'aguardando_crianca']),
-          ),
-        )
+        .set({
+          status: 'encerrada',
+          endedAt: at,
+          endedBy: 'familia',
+          // A autorização só existe na confirmada (CHECK `enrollments_mural_consent_check`).
+          muralConsentAt: null,
+          updatedAt: sql`now()`,
+        })
+        .where(scope)
         .returning()
-      return row ? enrollmentRecord(row) : null
+      if (!row) return null
+      // Encerrar uma inscrição autorizada tira a criança do mural da clínica: sincronização.
+      if (before.muralConsentAt !== null) await markMuralSync(tx, null)
+      return enrollmentRecord(row)
+    })
+  }
+
+  setMuralConsent(
+    enrollmentId: string,
+    accountId: string,
+    consent: boolean,
+  ): Promise<{ record: EnrollmentRecord; changed: boolean } | null> {
+    return this.run(async (tx) => {
+      const scope = and(
+        eq(enrollments.id, enrollmentId),
+        eq(enrollments.accountId, accountId),
+        eq(enrollments.status, 'confirmada'),
+      )
+      const [before] = await tx.select().from(enrollments).where(scope).for('update')
+      if (!before) return null
+      // Repetir o mesmo pedido não grava nada (a data da primeira autorização fica).
+      if ((before.muralConsentAt !== null) === consent) {
+        return { record: enrollmentRecord(before), changed: false }
+      }
+      const [row] = await tx
+        .update(enrollments)
+        .set({ muralConsentAt: consent ? sql`now()` : null, updatedAt: sql`now()` })
+        .where(scope)
+        .returning()
+      if (!row) return null
+      // A lista de participantes do mural mudou: o pedido de sincronização na mesma transação.
+      await markMuralSync(tx, null)
+      return { record: enrollmentRecord(row), changed: true }
     })
   }
 }

@@ -6,6 +6,7 @@ import {
   type InstitutionKind,
   type InstitutionStaffEntryView,
   type InstitutionView,
+  institutionMuralDefaultOn,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { InstitutionEnrollmentService } from '../../src/application/institution-enrollment.service'
@@ -49,9 +50,21 @@ export const silentLogger: Logger = {
   error: () => {},
 }
 
+/**
+ * Lote 17: o interruptor e a sincronização do mural de uma instituição (as colunas `mural_on`,
+ * `mural_sync_requested_at` e `mural_synced_at`, em ms).
+ */
+export interface FakeMuralState {
+  on: boolean
+  requestedAt: number
+  syncedAt: number | null
+}
+
 /** Repositório da equipe em memória (as regras do banco que importam aqui: slug e código únicos). */
 export class InMemoryStaffRepository implements StaffInstitutionRepository {
   readonly institutions = new Map<string, InstitutionView>()
+  /** Lote 17: o mural de cada instituição. */
+  readonly mural = new Map<string, FakeMuralState>()
   readonly codes = new Map<string, InstitutionCodeView & { institutionId: string }>()
   readonly entries: (InstitutionStaffEntryView & { institutionId: string })[] = []
   /** Slugs que fingem já existir (para provar a nova tentativa). */
@@ -63,6 +76,12 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
   private id(): string {
     this.seq += 1
     return `00000000-0000-4000-8000-${String(this.seq).padStart(12, '0')}`
+  }
+
+  /** O pedido de sincronização do mural (como o banco: agora, mas 1 ms depois do anterior). */
+  markMuralSync(institutionId: string): void {
+    const state = this.mural.get(institutionId)
+    if (state) state.requestedAt = Math.max(Date.now(), state.requestedAt + 1)
   }
 
   async createInstitution(input: NewInstitution): Promise<InstitutionView | null> {
@@ -81,6 +100,11 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
       updatedAt: now,
     }
     this.institutions.set(view.id, view)
+    this.mural.set(view.id, {
+      on: input.muralOn ?? institutionMuralDefaultOn(input.kind),
+      requestedAt: Date.now(),
+      syncedAt: null,
+    })
     return view
   }
 
@@ -110,6 +134,8 @@ export class InMemoryStaffRepository implements StaffInstitutionRepository {
     if (!found) return null
     const updated = { ...found, ...patch, updatedAt: new Date().toISOString() }
     this.institutions.set(id, updated)
+    // Lote 17: o nome e a situação vão ao mural (pedido de sincronização na mesma gravação).
+    if (patch.name !== undefined || patch.status !== undefined) this.markMuralSync(id)
     return updated
   }
 
@@ -322,6 +348,7 @@ type StudentLinkInput = Parameters<InstitutionsGateway['saveStudentLink']>[0]
 type CreateProfileInput = Parameters<InstitutionsGateway['createChildProfile']>[0]
 type GrantCourtesyInput = Parameters<InstitutionsGateway['grantCourtesy']>[0]
 type CheckLinkInput = Parameters<InstitutionsGateway['checkStaffLink']>[0]
+type WallSyncInput = Parameters<InstitutionsGateway['syncInstitutionWall']>[1]
 
 /** Um perfil de criança no auth de mentira. */
 export interface FakeProfile {
@@ -374,6 +401,16 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   grantStatus: number | null = null
   payersStatus: number | null = null
   linkActive = true
+  /**
+   * Lote 17: as sincronizações do mural pedidas ao hub, a versão guardada por instituição (como o
+   * hub: só aplica a versão maior), `hubDown`/`hubStatus` forçam a falha e `beforeWallSync` roda
+   * antes de responder (para montar a corrida de um pedido novo no meio do empurrão).
+   */
+  readonly wallSyncs: { institutionId: string; input: WallSyncInput }[] = []
+  readonly hubVersions = new Map<string, number>()
+  hubDown = false
+  hubStatus: number | null = null
+  beforeWallSync: (() => Promise<void>) | null = null
   private readonly deliveries = new Set<string>()
   private readonly byRequest = new Map<string, string>()
   private seq = 0
@@ -491,6 +528,25 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
     if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
     return { status: 200, body: { active: this.linkActive, links: [] } }
   }
+
+  async syncInstitutionWall(institutionId: string, input: WallSyncInput): Promise<GatewayResult> {
+    this.wallSyncs.push({
+      institutionId,
+      input: { ...input, participants: [...input.participants] },
+    })
+    if (this.beforeWallSync) {
+      const hook = this.beforeWallSync
+      this.beforeWallSync = null
+      await hook()
+    }
+    if (this.hubDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
+    if (this.hubStatus !== null) {
+      return { status: this.hubStatus, body: { error: { code: 'NOT_FOUND' } } }
+    }
+    const applied = input.version > (this.hubVersions.get(institutionId) ?? 0)
+    if (applied) this.hubVersions.set(institutionId, input.version)
+    return { status: 200, body: { applied, spaceSlug: `mural-${institutionId}` } }
+  }
 }
 
 // ── Inscrições pelo código (lote 14) ────────────────────────────────────────────────────────
@@ -532,6 +588,9 @@ function assertEnrollmentRules(row: EnrollmentRecord): void {
     throw new CheckViolation('enrollments_authorization_text_check')
   if (!/^(profile:[0-9a-f-]{36}|novo:[0-9a-f]{64})$/.test(row.childRef))
     throw new CheckViolation('enrollments_child_ref_check')
+  // Lote 17: a autorização do mural só na confirmada (com o perfil).
+  if (row.muralConsentAt !== null && !(row.status === 'confirmada' && row.profileId !== null))
+    throw new CheckViolation('enrollments_mural_consent_check')
 }
 
 /**
@@ -569,6 +628,7 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
           kind: found.kind,
           status: found.status,
           contractModes: [...found.contractModes],
+          muralOn: this.staff.mural.get(found.id)?.on ?? false,
         }
       : null
   }
@@ -833,6 +893,7 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
       endedBy: null,
       createdAt: now,
       updatedAt: now,
+      muralConsentAt: null,
     })
   }
 
@@ -877,11 +938,31 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
     const row = this.own(id, accountId)
     if (!row || !(['confirmada', 'aguardando_crianca'] as string[]).includes(row.status))
       return null
-    return this.store.write(row, {
+    const hadConsent = row.muralConsentAt !== null
+    const saved = this.store.write(row, {
       status: 'encerrada',
       endedAt: at.toISOString(),
       endedBy: 'familia',
+      // Lote 17: a autorização sai no mesmo UPDATE (o CHECK recusaria).
+      muralConsentAt: null,
     })
+    if (hadConsent) this.store.staff.markMuralSync(this.institutionId)
+    return saved
+  }
+
+  async setMuralConsent(
+    id: string,
+    accountId: string,
+    consent: boolean,
+  ): Promise<{ record: EnrollmentRecord; changed: boolean } | null> {
+    const row = this.own(id, accountId)
+    if (row?.status !== 'confirmada') return null
+    if ((row.muralConsentAt !== null) === consent) return { record: { ...row }, changed: false }
+    const record = this.store.write(row, {
+      muralConsentAt: consent ? new Date().toISOString() : null,
+    })
+    this.store.staff.markMuralSync(this.institutionId)
+    return { record, changed: true }
   }
 }
 

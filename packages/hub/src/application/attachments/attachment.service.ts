@@ -130,6 +130,7 @@ export class AttachmentService {
   private async assertCanSeeParent(actor: Actor, a: Attachment): Promise<void> {
     // Resolve o threadId (direto ou via comentário) e a visibilidade do comentário.
     let threadId = a.threadId
+    let commentAuthorId: string | null = null
     if (!threadId && a.commentId) {
       const comment = await this.threads.findCommentById(a.commentId)
       if (!comment) throw new AttachmentNotFoundError()
@@ -140,6 +141,7 @@ export class AttachmentService {
         (comment.status === 'pending' && (comment.authorId === actor.userId || actor.privileged))
       if (!commentVisible) throw new AttachmentNotFoundError()
       threadId = comment.threadId
+      commentAuthorId = comment.authorId
     }
     if (!threadId) throw new AttachmentNotFoundError()
 
@@ -155,5 +157,9 @@ export class AttachmentService {
     const space = await this.read.findActiveSpaceById(channel.spaceId)
     if (!space) throw new AttachmentNotFoundError()
     if (!(await this.access.canAccessChannel(actor, space, channel))) throw new AccessDeniedError()
+    // Clínica (lote 17): o anexo de quem deixou de participar some junto com o conteúdo.
+    for (const authorId of [thread.authorId, commentAuthorId])
+      if (authorId && !(await this.access.isAuthorVisible(actor, space, authorId)))
+        throw new AttachmentNotFoundError()
   }
 }

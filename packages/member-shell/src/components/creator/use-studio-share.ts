@@ -7,6 +7,7 @@ import { studioDescriptionInput } from '@sistemazero/member-shell/lib/studio-des
 import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
+  createStudioShareWalls,
 } from '@sistemazero/member-shell/lib/studio-publication-adapter'
 import type { EditableStudioProject, StudioShareAdapter } from '@sistemazero/studio'
 import { projectPublicationId } from '@sistemazero/studio/project-publication'
@@ -20,10 +21,14 @@ function adoptPlayId(project: EditableStudioProject): { adoptPlayId?: string } {
   return playId ? { adoptPlayId: playId } : {}
 }
 
-/** The same publication contract for the classic and Pro Kids hosts. */
+/**
+ * The same publication contract for the classic and Pro Kids hosts. `wallsEnabled` (lote 17, só o
+ * Kids) liga a escolha do mural no Compartilhar; sem ela, o diálogo e o pedido são os de antes.
+ */
 export function useStudioShare(
   challenge: { key: string; title: string } | null,
   descriptionAiEnabled = true,
+  wallsEnabled = false,
 ) {
   const adapter = useMemo<StudioShareAdapter>(
     () => ({
@@ -40,6 +45,8 @@ export function useStudioShare(
           : null,
       ),
       allowNewPost: true,
+      // Os murais da criança (lote 17): com dois ou mais, o diálogo mostra "Onde publicar".
+      ...(wallsEnabled ? { walls: createStudioShareWalls() } : {}),
       // Desafio do mês: liga o checkbox no ShareDialog (posse checada na página).
       ...(challenge ? { challenge } : {}),
       async generateDescription({ project, title }) {
@@ -80,9 +87,12 @@ export function useStudioShare(
         challengeKey,
         requestId,
         asNewPost,
+        wall,
       }) {
         const form = new FormData()
         if (asNewPost) form.set('asNewPost', '1')
+        // O mural escolhido (lote 17): só quando o diálogo tem escolha; ausente = o de sempre.
+        if (wall) form.set('wall', wall)
         const adopt = adoptPlayId(project).adoptPlayId
         if (adopt) form.set('adoptPlayId', adopt)
         form.set('title', title)
@@ -105,6 +115,8 @@ export function useStudioShare(
           playUrl?: string
           publicationId?: string
           updated?: boolean
+          moved?: boolean
+          notice?: unknown
         } | null
         if (!res.ok) throw new Error(showcaseErrorMessage(body))
         return {
@@ -112,10 +124,13 @@ export function useStudioShare(
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,
           ...(body?.updated ? { updated: true } : {}),
+          ...(body?.moved ? { moved: true } : {}),
+          // O aviso da troca sem a atualização do post (lote 17).
+          ...(typeof body?.notice === 'string' && body.notice ? { notice: body.notice } : {}),
         }
       },
     }),
-    [challenge],
+    [challenge, wallsEnabled],
   )
   return useMemo(
     () => (descriptionAiEnabled ? adapter : { ...adapter, generateDescription: undefined }),

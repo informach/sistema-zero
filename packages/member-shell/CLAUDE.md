@@ -1,5 +1,71 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O mural de cada instituição no BFF e no Compartilhar (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 4.5, 5.3, 12.1 e 15.3). As
+rotas do hub e da borda são do agente A (hub, borda); aqui só se repassa e escolhe.
+- **`lib/kids-walls.ts`** (puro, sem zod): `readWallFromForm(form, fallback)` (ausente/vazio = o
+  mural de sempre; fora de `isKidsWallSlug` = `null` → 400), `wallUrl(slug, threadId?)`
+  (`/mural-dos-criadores`, `/murais/<instituição>` ou `/<slug>` no adulto), `institutionWallPath`,
+  `readMyWallsView` (a resposta de `GET /hub/my-walls` conferida mural a mural; `creators` fora do
+  vocabulário = `null`), `institutionWallsOf` e `shareWallsOf` (só `canPublish`, nome
+  `wallNavLabel`, quem vê `wallShareAudience`, padrão do hub ou `defaultWallSlug`).
+- **`routes/studio.ts`** (4.5): os dois publish leem `wall` SÓ no Kids (`wallOf`; no adulto o campo é
+  ignorado) e mandam o slug como `spaceSlug` ao `prepare`, ao `update` e à finalização. Com
+  `existing.wall.slug` diferente do escolhido (`needsMove`; hub de antes sem `wall` nunca troca),
+  `updateExistingPublication({move: true, postText})` faz, NESTA ordem (revisão do code-review):
+  1) tudo o que recusa sem efeito (com o jogo MUDADO: o serviço de versões, `retained`, 503 "Atualizar
+  o jogo publicado ainda não está disponível neste ambiente.", e o tipo do jogo, 409
+  `SHOWCASE_KIND_CHANGED`); 2) a revisão do jogo (`publishRevision`, só com o jogo mudado); 3)
+  `hub.moveShowcase` (recusa passa com o código e a frase, `showcaseFailureBody`); 4) a capa e o
+  update do post. Com o jogo IGUAL não há `SHOWCASE_UNCHANGED` nem revisão, e o update do hub só vai
+  quando a descrição, o título (Estúdio livre) ou a capa mudaram em relação ao post
+  (`existing.thread`). Resposta `{…, updated: true, moved: true, muralUrl}`. ⚠️ Falha DEPOIS de
+  mover (update recusado ou rede) nunca vira erro: 200 com `moved: true` e
+  `notice` ("Seu jogo mudou de mural, mas a descrição e a capa novas não entraram agora. Tente de
+  novo mais tarde."), e a capa enviada é retirada. O Estúdio livre não manda `challengeKey` fora do
+  Mural dos Criadores. Todo
+  `muralUrl` (finalizado, criado, atualizado, status) sai de `wallUrl`; o `status` devolve `wall`
+  (o slug do `showcaseSource`, `null` com o hub de antes). O `hubShowcase` antigo fica só com o
+  Mural dos Criadores (nenhum cliente o chama).
+- **`routes/hub.ts`:** `hubMyWalls` (GET `/api/hub/my-walls`; no adulto, 404 sem ir ao hub) e
+  `hubChannelThreads` repassa `grade` (vocabulário do core) e `mine=1`; outro valor = 400 sem ir ao
+  hub.
+- **`server/clients.ts`:** `hub.myWalls()`, `hub.myWallsReadonly()` (`React.cache`, prazo de 1,5 s
+  como a entrada do Arquipélago), `hub.moveShowcase({playId, spaceSlug})`, `listThreads` com
+  `grade`/`mine`, `wall?` no `existing` do `prepare` e no `showcaseSource`. ⚠️ Não há client
+  `institutions`: a rota da inscrição usa o gateway direto, como as do lote 14 e 16.
+- **Inscrição:** `institutionEnrollmentMural` (POST `/api/codigo/inscricoes/:id/mural`, `{consent}`
+  estrito, a régua das outras escritas) e `KNOWN_ERRORS` com `MURAL_CONSENT_NOT_ALLOWED`. A guarda
+  `isInstitutionEnrollmentView` aceita `mural` ausente, `null` ou `{on, consent, consentAt}`
+  (`isEnrollmentMuralView`, `enrollmentMuralOf`, tipo `InstitutionEnrollmentWithMural`: o
+  `InstitutionEnrollmentView` do core ainda não tem o campo).
+- **Compartilhar:** `createStudioShareWalls()` (`lib/studio-publication-adapter.ts`, lê
+  `/api/hub/my-walls` e LANÇA na falha: o diálogo cai no de sempre) e `createStudioShareStatus` lê
+  `wall`. `useStudioShare(challenge, ai, wallsEnabled)`: o terceiro argumento liga os murais (o
+  `studio-full-client` e o `studio-pro-client` passam `audience === 'kids'`). O bloco Estúdio da aula
+  passa `walls` pela `LessonPlayerContextValue.shareWalls?` (só o player do Kids). Os dois mandam
+  `form.set('wall', wall)` só quando o diálogo escolheu, e repassam `moved` e `notice` (string não
+  vazia; o `ShareDialog` mostra o aviso na tela de sucesso).
+- **Avisos da equipe:** `MyModeratedView.removedBy?` (`HubMyModerationView.removed[]`) e
+  `removedByText` (`wallRemovedByPhrase` do core: "A escola tirou do ar."...); a instituição sem
+  motivo não mostra o "A equipe não escreveu um motivo.". A leitura confere a forma
+  (`isModerationView`): resposta torta = o botão some (antes quebrava o Clube).
+- `lib/types.ts`: `HubSpaceView.wall?`/`lockReason?: 'parent'`, `authorGrade?` nos tópicos e nos
+  comentários. `lib/kids-bff-policy.ts` não mudou (`/api/hub/*` da criança, `/api/codigo/*` do
+  responsável).
+- Testes: `tests/studio-wall-publish.test.ts` (sem `wall` o pedido de hoje, aula e Estúdio livre;
+  escola sem a tag do desafio; `wall` torto 400; adulto ignora; a troca com o jogo e o texto iguais
+  move sem `SHOWCASE_UNCHANGED` nem update; com a descrição e a capa novas (aula) ou o título novo
+  (Estúdio livre), o update vai ao mural novo depois do move; o jogo mudado sem o serviço de versões
+  não move nada (503); o update que falha depois de mover responde `moved` com o `notice`; recusa
+  do move; o `status` com `wall`), `tests/hub-my-walls-routes.test.ts`, `tests/kids-walls.test.ts`, os blocos "a autorização
+  do mural da clínica" e "o guarda da inscrição com o mural" em
+  `tests/institution-enrollment-routes.test.ts` (repasse só do `consent`, sessões recusadas, outra
+  origem, id torto, adulto 404, `MURAL_CONSENT_NOT_ALLOWED` com a frase, resposta torta 502, a
+  guarda) e as duas rotas novas em `tests/kids-bff-policy.test.ts`. A tela dos avisos é testada no
+  Kids (`tests/moderation-notices.test.tsx`).
+
 ## O aceite do plano de cortesia e a cortesia nos Planos (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 3.4, 3.9, 6.8, 12.2 e

@@ -1,5 +1,6 @@
 'use client'
 
+import type { WallRemovedBy } from '@sistemazero/core/institutions'
 import { AttachmentList } from '@sistemazero/member-shell/components/attachment-list'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { Badge } from '@sistemazero/ui/badge'
@@ -52,6 +53,24 @@ export function moderationTabFrom(value: string | null): ModerationTab {
   return value === 'denuncias' || value === 'recursos' || value === 'silenciados'
     ? value
     : 'aprovar'
+}
+
+/**
+ * Quem tirou do ar, no pedido de revisão (Famílias e Escolas, lote 17, seção 5.3). Valor que não
+ * está aqui (hub antigo sem o campo, ou vocabulário novo) não mostra a linha: melhor não dizer do
+ * que dizer errado.
+ */
+const REMOVED_BY_LABEL: Readonly<Record<WallRemovedBy, string>> = {
+  equipe: 'a equipe',
+  escola: 'a escola',
+  clinica: 'a clínica',
+  parceira: 'o projeto',
+}
+
+export function removedByLabel(by: unknown): string | null {
+  return typeof by === 'string' && Object.hasOwn(REMOVED_BY_LABEL, by)
+    ? REMOVED_BY_LABEL[by as WallRemovedBy]
+    : null
 }
 
 const CONTENT_STATUS_LABEL: Record<HubContentStatus, string> = {
@@ -812,6 +831,12 @@ export function ModerationClient({ currentRole }: { currentRole: string }) {
                     <span className="font-medium text-foreground">Motivo da remoção:</span>{' '}
                     {a.moderationReason ?? 'sem motivo escrito'}
                   </p>
+                  {removedByLabel(a.removedBy) ? (
+                    <p className="text-sm text-muted-foreground" data-testid="recurso-quem-tirou">
+                      <span className="font-medium text-foreground">Quem tirou do ar:</span>{' '}
+                      {removedByLabel(a.removedBy)}
+                    </p>
+                  ) : null}
                 </div>
                 {a.content ? (
                   <div className="space-y-1 rounded-xl border p-4 text-sm">

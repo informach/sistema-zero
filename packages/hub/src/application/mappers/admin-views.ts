@@ -1,5 +1,13 @@
+import type { WallKind, WallSegment } from '@sistemazero/core/institutions'
 import type { AccessConfig } from '../../domain/access/access-config'
-import type { Audience, Channel, PostingPolicy, Space, SpaceStatus } from '../../domain/space/space'
+import type {
+  Audience,
+  Channel,
+  PostingPolicy,
+  Space,
+  SpaceInstitution,
+  SpaceStatus,
+} from '../../domain/space/space'
 
 export interface SpaceView {
   id: string
@@ -14,6 +22,10 @@ export interface SpaceView {
   teaserWhenLocked: boolean
   sortOrder: number
   status: SpaceStatus
+  /** A marca do mural (lote 17). */
+  wallKind: WallKind | null
+  /** A instituição do mural (lote 17): o servidor muda só pelo Admin das instituições. */
+  institution: SpaceInstitution | null
   createdAt: string
   updatedAt: string
 }
@@ -30,6 +42,8 @@ export interface ChannelView {
   requiresApproval: boolean | null
   sortOrder: number
   status: SpaceStatus
+  /** O segmento do canal no mural da escola (lote 17). */
+  segment: WallSegment | null
   createdAt: string
   updatedAt: string
 }
@@ -53,6 +67,8 @@ export function toSpaceView(s: Space): SpaceView {
     teaserWhenLocked: s.teaserWhenLocked,
     sortOrder: s.sortOrder,
     status: s.status,
+    wallKind: s.wallKind,
+    institution: s.institution,
     createdAt: s.createdAt.toISOString(),
     updatedAt: s.updatedAt.toISOString(),
   }
@@ -71,6 +87,7 @@ export function toChannelView(c: Channel): ChannelView {
     requiresApproval: c.requiresApproval,
     sortOrder: c.sortOrder,
     status: c.status,
+    segment: c.segment,
     createdAt: c.createdAt.toISOString(),
     updatedAt: c.updatedAt.toISOString(),
   }

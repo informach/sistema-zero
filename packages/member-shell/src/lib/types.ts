@@ -1048,6 +1048,11 @@ export interface HubMyModerationView {
     reason: string | null
     moderatedAt: string
     canAppeal: boolean
+    /**
+     * Quem tirou do ar (lote 17): `equipe` ou o tipo da instituição dona do mural. Ausente com o
+     * hub de antes (a tela mostra o texto de sempre).
+     */
+    removedBy?: import('@sistemazero/core/institutions').WallRemovedBy
     appeal: {
       status: 'open' | 'accepted' | 'denied'
       createdAt: string
@@ -1809,6 +1814,13 @@ export interface HubSpaceView {
   locked: boolean
   /** Full community membership enables social actions; visitor entitlement is read-only. */
   canInteract: boolean
+  /**
+   * O espaço é um mural (lote 17): a instituição, o segmento, os anos com jogo e se está pausado.
+   * Ausente fora dos murais e com o hub de antes.
+   */
+  wall?: import('@sistemazero/core/institutions').HubWallInfo
+  /** O Clube fechado pela chave dos pais (lote 17, regra adotada 71): a tela neutra, sem compra. */
+  lockReason?: 'parent'
 }
 
 /** Canal (fórum) visto pelo aluno. `requiresApproval` é o efetivo (canal ?? space). */
@@ -1922,6 +1934,11 @@ export interface HubThreadView {
   editedAt: string | null
   /** Última atualização do jogo publicado pela criança (selo "Atualizado"); `null`/ausente = nunca. */
   gameUpdatedAt?: string | null
+  /**
+   * O ano do autor no mural da escola (lote 17: "de Sofia · 6º ano"); `null` fora da escola,
+   * ausente com o hub de antes.
+   */
+  authorGrade?: import('@sistemazero/core/institutions').InstitutionGrade | null
 }
 
 /** Payload autoritativo da vitrine (members) — o BFF monta o post a partir dele. */
@@ -2022,6 +2039,8 @@ export interface HubCommentView {
   authorLevel?: StudentLevelSlug | null
   /** Adulto: a etapa da jornada de quem mostra o perfil (o anel da cor). */
   authorJourney?: AdultJourneyBadgeView | null
+  /** O ano do autor no mural da escola (lote 17); `null` fora da escola. Ver `HubThreadView`. */
+  authorGrade?: import('@sistemazero/core/institutions').InstitutionGrade | null
   body: string
   status: HubContentStatus
   pending: boolean

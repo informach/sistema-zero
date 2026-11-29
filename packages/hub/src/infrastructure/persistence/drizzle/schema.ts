@@ -1,5 +1,19 @@
+import {
+  INSTITUTION_GRADES,
+  INSTITUTION_KINDS,
+  INSTITUTION_WALL_STATUSES,
+  type InstitutionGrade,
+  type InstitutionKind,
+  type InstitutionWallStatus,
+  WALL_KINDS,
+  WALL_MODERATION_SOURCES,
+  WALL_SEGMENTS,
+  type WallKind,
+  type WallModerationSource,
+  type WallSegment,
+} from '@sistemazero/core/institutions'
 import type { StudioReservationContext } from '@sistemazero/core/studio/publication-reservation'
-import { sql } from 'drizzle-orm'
+import { type SQL, sql } from 'drizzle-orm'
 import {
   bigint,
   boolean,
@@ -8,14 +22,29 @@ import {
   integer,
   jsonb,
   pgSchema,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
   uuid,
+  varchar,
 } from 'drizzle-orm/pg-core'
 import type { AccessConfig } from '../../../domain/access/access-config'
 import type { StudioPublicationEvent } from '../../../domain/ports/studio-event-repository.port'
-import type { ThreadStudioMeta } from '../../../domain/thread/thread'
+import {
+  COMMENT_MODERATION_SOURCES,
+  type CommentModerationSource,
+  type ThreadStudioMeta,
+} from '../../../domain/thread/thread'
+
+/**
+ * A lista de um vocabulário do core como literais SQL (`'a', 'b'`), para os CHECKs do texto com
+ * vocabulário (Famílias e Escolas: nada de `ALTER TYPE`). Os valores vêm de constantes do core
+ * (só letras, dígitos e hífen), então não há o que escapar; o teste do core trava as listas.
+ */
+function sqlLiterals(values: readonly string[]): SQL {
+  return sql.raw(values.map((value) => `'${value}'`).join(', '))
+}
 
 // Compartilha o MESMO Postgres do payments/auth/catalog/members/funnel, mas é dono
 // do schema `hub` (isolamento por `pgSchema`). Todo o DDL gerado fica em `hub.*`.
@@ -88,12 +117,47 @@ export const spaces = hub.table(
     teaserWhenLocked: boolean('teaser_when_locked').notNull().default(false),
     sortOrder: integer('sort_order').notNull().default(0),
     status: spaceStatusEnum('status').notNull().default('active'),
+    // ── O mural (Famílias e Escolas, lote 17) ──
+    // A marca: o espaço É um mural (o Mural dos Criadores ou o de uma instituição). O destino da
+    // vitrine Kids exige a marca (era a lista `SHOWCASE_WALL_SLUGS`).
+    wallKind: text('wall_kind').$type<WallKind>(),
+    // A projeção da instituição (o `institutions` é a fonte da verdade e empurra o estado pela
+    // sincronização). Com `institution_id`, o acesso é a regra do vínculo, não o `accessConfig`.
+    institutionId: uuid('institution_id'),
+    institutionKind: text('institution_kind').$type<InstitutionKind>(),
+    institutionName: varchar('institution_name', { length: 160 }),
+    institutionStatus: text('institution_status').$type<InstitutionWallStatus>(),
+    // A clínica desligada fecha para os alunos; escola e parceira ficam sempre ligadas.
+    wallOpen: boolean('wall_open').notNull().default(true),
+    // A última sincronização aplicada (ms do pedido no `institutions`); versão menor é ignorada.
+    institutionSyncVersion: bigint('institution_sync_version', { mode: 'number' }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('spaces_slug_uq').on(t.slug),
     index('spaces_audience_sort_idx').on(t.audience, t.sortOrder),
+    // Um servidor por instituição.
+    uniqueIndex('spaces_institution_uq')
+      .on(t.institutionId)
+      .where(sql`${t.institutionId} is not null`),
+    check(
+      'spaces_wall_kind_check',
+      sql`${t.wallKind} is null or ${t.wallKind} in (${sqlLiterals(WALL_KINDS)})`,
+    ),
+    check(
+      'spaces_institution_kind_check',
+      sql`${t.institutionKind} is null or ${t.institutionKind} in (${sqlLiterals(INSTITUTION_KINDS)})`,
+    ),
+    check(
+      'spaces_institution_status_check',
+      sql`${t.institutionStatus} is null or ${t.institutionStatus} in (${sqlLiterals(INSTITUTION_WALL_STATUSES)})`,
+    ),
+    // O mural de instituição tem a instituição inteira; nenhum outro espaço tem instituição.
+    check(
+      'spaces_institution_wall_check',
+      sql`(coalesce(${t.wallKind}, '') = 'instituicao') = (${t.institutionId} is not null) and (${t.institutionId} is null or (${t.institutionKind} is not null and ${t.institutionName} is not null and ${t.institutionStatus} is not null and ${t.institutionSyncVersion} is not null))`,
+    ),
   ],
 )
 
@@ -116,12 +180,18 @@ export const channels = hub.table(
     requiresApproval: boolean('requires_approval'),
     sortOrder: integer('sort_order').notNull().default(0),
     status: spaceStatusEnum('status').notNull().default('active'),
+    // O segmento do canal no mural da escola (lote 17); nulo nos demais canais.
+    segment: text('segment').$type<WallSegment>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('channels_space_slug_uq').on(t.spaceId, t.slug),
     index('channels_space_sort_idx').on(t.spaceId, t.sortOrder),
+    check(
+      'channels_segment_check',
+      sql`${t.segment} is null or ${t.segment} in (${sqlLiterals(WALL_SEGMENTS)})`,
+    ),
   ],
 )
 
@@ -181,6 +251,10 @@ export const threads = hub.table(
     // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.
     moderatedAt: timestamp('moderated_at', { withTimezone: true }),
     moderationReason: text('moderation_reason'),
+    // Quem tirou do ar (lote 17): `equipe` ou `instituicao`; nulo = equipe (linhas antigas).
+    moderationSource: text('moderation_source').$type<WallModerationSource>(),
+    // O ano do vínculo do autor, gravado só no mural da escola (lote 17: filtro e "de Sofia · 6º ano").
+    authorGrade: text('author_grade').$type<InstitutionGrade>(),
     lastActivityAt: timestamp('last_activity_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     editedAt: timestamp('edited_at', { withTimezone: true }),
@@ -221,6 +295,14 @@ export const threads = hub.table(
         t.id.desc().nullsFirst(),
       )
       .where(sql`${t.isShowcase} = true`),
+    check(
+      'threads_author_grade_check',
+      sql`${t.authorGrade} is null or ${t.authorGrade} in (${sqlLiterals(INSTITUTION_GRADES)})`,
+    ),
+    check(
+      'threads_moderation_source_check',
+      sql`${t.moderationSource} is null or ${t.moderationSource} in (${sqlLiterals(WALL_MODERATION_SOURCES)})`,
+    ),
   ],
 )
 
@@ -248,6 +330,9 @@ export const comments = hub.table(
     // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.
     moderatedAt: timestamp('moderated_at', { withTimezone: true }),
     moderationReason: text('moderation_reason'),
+    // Quem tirou do ar (lote 17): `equipe`, `instituicao` ou `troca` (a troca de mural do post,
+    // que não é moderação); nulo = equipe (linhas antigas).
+    moderationSource: text('moderation_source').$type<CommentModerationSource>(),
   },
   (t) => [
     // Listagem cronológica por thread (cursor por created_at,id).
@@ -255,7 +340,26 @@ export const comments = hub.table(
     index('comments_author_moderated_idx')
       .on(t.authorId, t.moderatedAt)
       .where(sql`${t.moderatedAt} is not null`),
+    check(
+      'comments_moderation_source_check',
+      sql`${t.moderationSource} is null or ${t.moderationSource} in (${sqlLiterals(COMMENT_MODERATION_SOURCES)})`,
+    ),
   ],
+)
+
+// ── Participantes do mural da clínica (lote 17) ──────────────────────────────
+// Projeção das autorizações das famílias (o `institutions` manda a lista inteira em cada
+// sincronização). Só a clínica tem linhas: na escola e na parceira o vínculo basta.
+export const wallParticipants = hub.table(
+  'wall_participants',
+  {
+    spaceId: uuid('space_id')
+      .notNull()
+      .references(() => spaces.id, { onDelete: 'cascade' }),
+    profileId: uuid('profile_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.spaceId, t.profileId] })],
 )
 
 // ── Anexos (UGC) ─────────────────────────────────────────────────────────────
@@ -576,6 +680,7 @@ export const schema = {
   studioPublicationReservations,
   studioPublicationEvents,
   studioReservationCleanups,
+  wallParticipants,
 }
 
 export type SpaceRow = typeof spaces.$inferSelect

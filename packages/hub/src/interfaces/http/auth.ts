@@ -1,6 +1,13 @@
 import { timingSafeEqual } from 'node:crypto'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import {
+  INSTITUTION_LINKS_HEADER,
+  type InstitutionKind,
+  isInstitutionWallStaffRole,
+  parseInstitutionLinksHeader,
+} from '@sistemazero/core/institutions'
 import type { Actor } from '../../application/access/access-resolution.service'
+import { KidsOnlyError, NotWallStaffError } from '../../domain/hub-errors'
 
 /**
  * Papéis com acesso ao painel admin. O RBAC REAL é do gateway (JWT + `authorize.roles`);
@@ -121,7 +128,50 @@ export function resolveActor(headers: Record<string, string | undefined>): Actor
     role: headers['x-auth-user-role'],
     status: headers['x-auth-user-status'],
     privileged: isPrivilegedActor(headers),
+    // Lote 17: os vínculos vêm do token (a borda escreve o cabeçalho e remove o do navegador).
+    institutions: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]),
   }
+}
+
+/**
+ * Sessão de perfil Kids (lote 17, `GET /hub/my-walls`): `x-auth-account-id` com
+ * `x-auth-kids-context: student`, ou a equipe num perfil da própria conta. O resto: 403 `KIDS_ONLY`.
+ */
+export function assertKidsProfileSession(headers: Record<string, string | undefined>): void {
+  const profileSession = Boolean(headers['x-auth-account-id']?.trim())
+  const student = headers['x-auth-kids-context'] === 'student'
+  if (profileSession && (student || isPrivilegedActor(headers))) return
+  throw new KidsOnlyError()
+}
+
+/**
+ * Quem cuida do mural da instituição (lote 17, seção 5.2): conta ATIVA, sem sessão de perfil, sem
+ * Kids, sem computador da escola e sem suporte; com o vínculo daquela instituição num papel de
+ * `INSTITUTION_WALL_STAFF_ROLES` (escola: gestão, coordenação, professor; clínica e parceira:
+ * coordenação). O vínculo é o do token (até 15 min), sem conferir na hora no auth: esconder volta
+ * pelo recurso. Fora disso, 403 `NOT_WALL_STAFF`.
+ */
+export function institutionWallStaff(
+  headers: Record<string, string | undefined>,
+  institutionId: string,
+): { userId: string; kind: InstitutionKind } {
+  const userId = headers['x-auth-user-id']?.trim()
+  if (
+    !userId ||
+    headers['x-auth-user-status'] !== 'active' ||
+    headers['x-auth-account-id'] ||
+    headers['x-auth-kids-context'] ||
+    headers['x-auth-desktop-device-id'] ||
+    headers['x-auth-impersonator-id']
+  )
+    throw new NotWallStaffError()
+  const id = institutionId.toLowerCase()
+  const link = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).find(
+    (claim) =>
+      claim.i === id && claim.r !== 'aluno' && isInstitutionWallStaffRole(claim.k, claim.r),
+  )
+  if (!link) throw new NotWallStaffError()
+  return { userId, kind: link.k }
 }
 
 /** Comparação em tempo constante (evita timing attack no token interno). */

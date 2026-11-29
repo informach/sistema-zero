@@ -469,7 +469,11 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
-  const accessCheck = new AccessCheckService(entitlements, clock)
+  // Lote 17: a chave dos pais do Clube (`profileId` no access-check). O `parentControls` nasce
+  // mais abaixo (depende do `authGateway`); a leitura só acontece por requisição, depois do boot.
+  const accessCheck = new AccessCheckService(entitlements, clock, {
+    forChild: (profileId) => parentControls.forChild(profileId),
+  })
   // Lote 16: as contas que pagam o plano pelo código (a contagem da cortesia do `institutions`).
   const codePlanPayers = new CodePlanPayersService(entitlements, clock)
   const cenariosRepo = new DrizzleCenariosRepository(db)

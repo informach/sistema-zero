@@ -1,3 +1,5 @@
+import type { FamilyTier } from '@sistemazero/core/family-tier'
+
 export interface CourseAccessResult {
   /** Subconjunto dos `courseRefs` pedidos em que o usuário tem matrícula ATIVA. */
   granted: string[]
@@ -13,6 +15,17 @@ export interface CourseAccessResult {
    * Ausente (members anterior ou falso de teste) = nada fecha (trava negativa).
    */
   fullPlan?: boolean
+  /**
+   * O degrau da família da CONTA (lote 12), lido pelo `GET /hub/my-walls` (lote 17): com
+   * `instituicao` ou `plano-pelo-codigo`, o Mural dos Criadores fica `not-in-plan`. Ausente
+   * (members anterior) = cai no `fullPlan`.
+   */
+  familyTier?: FamilyTier
+  /**
+   * A chave dos pais do Clube (lote 17, regra adotada 71), só quando o access-check foi com o
+   * `profileId`. Só o `false` explícito fecha: members anterior, sem o campo, vale ligado.
+   */
+  clube?: boolean
 }
 
 /** Argumentos da checagem de elegibilidade da vitrine (Mural). */
@@ -156,10 +169,15 @@ export interface MembersGateway {
     playId: string
     publicationToken: string
   }): Promise<{ eligible: boolean; title: string; audience?: 'adult' | 'kids' }>
+  /**
+   * `POST /members/internal/access-check`. `profileId` (lote 17) pede também a chave dos pais do
+   * Clube daquele perfil (`clube` na resposta). Erro/timeout → lança (quem chama decide).
+   */
   checkAccess(
     userId: string,
     courseRefs: string[],
     communityRefs?: string[],
+    profileId?: string,
   ): Promise<CourseAccessResult>
   /** `GET /members/internal/showcase-eligibility`. Erro/timeout → lança (fail-closed). */
   getShowcaseEligibility(args: ShowcaseEligibilityArgs): Promise<ShowcaseEligibilityResult>

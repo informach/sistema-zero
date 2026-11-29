@@ -26,11 +26,13 @@ import { canWriteRole } from '@/lib/types'
 import { InstitutionCodes } from './institution-codes'
 import { InstitutionCourtesy } from './institution-courtesy'
 import { InstitutionEntries } from './institution-entries'
+import { InstitutionMural } from './institution-mural'
 import { InstitutionPeople } from './institution-people'
 
 /**
  * A página de uma instituição (Famílias e Escolas, lote 11): o cabeçalho com o tipo e a situação,
- * os modos de contratação, os códigos, o plano de cortesia (lote 16, só com o modo `codigo`), as
+ * os modos de contratação, os códigos, o plano de cortesia (lote 16, só com o modo `codigo`), o
+ * mural (lote 17: o interruptor da clínica e o estado do mural da escola e do projeto), as
  * pessoas que trabalham nela (prancha A8, a parte da equipe) e as entradas da equipe do Sistema
  * Zero no espaço, sempre com o motivo.
  */
@@ -190,6 +192,8 @@ export function InstitutionDetailClient({
           onChanged={() => void load()}
         />
       ) : null}
+
+      <InstitutionMural institution={detail} canWrite={canWrite} onChanged={() => void load()} />
 
       <InstitutionPeople institution={detail} canWrite={canWrite} />
 

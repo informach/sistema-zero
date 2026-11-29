@@ -174,7 +174,11 @@ function StudioProClientSession({
     outline: taskOutline,
   })
   // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
-  const share = useStudioShare(challenge, audience === 'kids' ? !aiChatOff : zappyEnabled)
+  const share = useStudioShare(
+    challenge,
+    audience === 'kids' ? !aiChatOff : zappyEnabled,
+    audience === 'kids',
+  )
   const handleActivity = useStudioActivity(taskSession, false)
   const tutor = useKidsStudioTutor({
     viewerId,

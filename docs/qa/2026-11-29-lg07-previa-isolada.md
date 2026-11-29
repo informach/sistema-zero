@@ -1,6 +1,8 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-Estado em 2026-11-29T13:14:12.578Z: **telas Molda recebidas; integração 6322ad49a aprovada nos dez grupos dirigidos de perfil/consumidores e tipos (GitHub 46265669279). Candidata LG07 4ee6245d5 aprovada 13/13. CI canônico integral, publicação e aceites ainda pendentes; produção LG07 desligada e Python preservado.**
+**Estado atualizado — 2026-11-29T15:18:11.914Z**
+
+O CI 46271756573 de c3af84825 encerrou com 12 grupos aprovados e uma falha no job geral: a expectativa antiga de restauração citava Studio/Pinta, enquanto a implementação passou a admitir Molda. A própria sessão responsável corrigiu essa expectativa em 52d101474. A fonte integrada 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62 preserva LG07 e as entregas concorrentes; seu CI canônico 46276043006 está em andamento. Preflight independente 0ce2c195b antecipa os mesmos passos de banco real do CI e os tipos de todos os pacotes em quatro grupos no GitHub, sem dispensar o CI canônico. Provas dirigidas anteriores continuam históricas: 45+3 pacotes, gerados exatos e vagas de arte 3/3. Candidata de produção 4ee6245d5 segue aprovada 13/13. A LG07 ainda não foi ativada em produção; publicação de staging, endpoint real, aceites conectados e promoção continuam pendentes. Nenhum processo pesado local.
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -18,7 +20,7 @@ Estado em 2026-11-29T13:14:12.578Z: **telas Molda recebidas; integração 6322ad
 
 **Foco WebKit.** Na entrega entre origens diferentes, o listener canônico de foco e seu timer executavam, mas a engine recusava focar o jogo sem interação anterior. Timers, captura, callbacks síncronos e delegação antecipada não resolveram. A comparação real HTTPS comprovou que os mesmos bytes na origem do host recebem foco automaticamente e ArrowUp nativa/trusted. A solução escolhe a origem de entrega automaticamente, mantendo o executor, sandbox e protocolo existentes; não exige clique adicional do aluno.
 
-**Fronteira imutável.** Seleção por user-agent, headers e resposta pública fixa pertencem ao member-shell. Core src/studio e studio-runtime foram restaurados aos bytes exatos da main LG06. A checagem de perfil imutável passou sem regeneração, exclusão de arquivos da assinatura ou troca da imagem Python. A rota só serve a página pública fixa; fora de /api, não provoca rotação de sessão ou gates de mutação estudantil. Políticas das APIs permanecem intactas.
+**Fronteira imutável.** Seleção por user-agent, headers e resposta pública fixa pertencem ao member-shell. Na candidata de produção, Core src/studio e todo studio-runtime têm os bytes exatos da main LG06. Na staging, os bytes do engine (runtime/, src/, Dockerfile e Core src/studio) também estão preservados; duas diferenças anteriores ficam somente no script de qualificação Python e em seu teste. A checagem de perfil imutável passou sem regeneração, exclusão de arquivos da assinatura ou troca da imagem Python. A rota só serve a página pública fixa; fora de /api, não provoca rotação de sessão ou gates de mutação estudantil. Políticas das APIs permanecem intactas.
 
 **Preparação Ubuntu.** O preparador removia um espelho EC2 saudável; timeouts na origem substituta mantinham índices antigos e causavam libspeex1 404. A correção conserva o espelho/failover do runner e exige APT::Update::Error-Mode=any. Não relaxa assinaturas, chaves, TLS ou critérios de testes.
 
@@ -37,21 +39,39 @@ Os 131 contratos dirigidos cobrem Core 12, host 14, Worker 4, CSP 5, regional/pe
 
 O WebKit final usa fixture da página canônica no host: recibo HOST_SHELL_FIXTURE_PASSED, hostedShellQualifiedHere=false. Não é prova do endpoint ou aplicativo publicado. Chromium/Firefox já passaram na rota real do Worker em rodadas anteriores; a rodada pública final repetirá as três engines com as imagens novas. Firefox usa fission.webContentIsolationStrategy=1; teclado nativo é comprovado pelo caso WebDriver existente, não pelo Juggler da fixture pública.
 
+## Integração com as entregas concorrentes
+
+A staging preserva famílias/Instituições, A Tartaruga, Minha primeira peça e o bloco Molda recebido no Admin/comunidades. A confirmação da usuária de que a outra sessão ainda trabalhava nessa frente foi respeitada: aguardamos as telas, sem reimplementá-las. A fonte atual inclui também o ensaio Molda → jogo de 159c7f688/5cc082396.
+
+| Prova remota | Resultado e limite |
+| --- | --- |
+| [Instituições 46259650416](https://github.com/informach/sistema-zero/actions/runs/46259650416) | Reproduziu os três TS2345 da fonte anterior; correção passou tipos e 32 testes HTTP/Postgres real |
+| [Kids conta 46260246880](https://github.com/informach/sistema-zero/actions/runs/46260246880) | Typecheck e 22 testes aprovados, zero falha; guarda nula na normalização, mesma comparação |
+| [Instituições/Funnel 46262650629](https://github.com/informach/sistema-zero/actions/runs/46262650629) | Jobs Institutions e Funnel aprovados: tipos e 80/45 testes, zero falha. Workflow inteiro falhou somente no probe executado num pacote sem dependência Core; não chamá-lo de integralmente aprovado |
+| [Subpath 46262974560](https://github.com/informach/sistema-zero/actions/runs/46262974560) | Consumidor MemberShell real resolveu o subpath; uma implementação Molda, sem reexport no barrel antigo |
+| [Kids cortesia 46263158242](https://github.com/informach/sistema-zero/actions/runs/46263158242) | 16 testes aprovados, zero falha |
+| [Molda completo 46265669279](https://github.com/informach/sistema-zero/actions/runs/46265669279) | Integração 6322ad49a: dez grupos aprovados; perfil imutável sem regeneração, 18 fingerprints, 29 testes dos consumidores/BFF e tipos dos nove pacotes |
+| [Lint isolado 46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464) | Diagnóstico vermelho identificou somente a formatação de art-slots-course.test.ts:296; correção 9962ba075 muda só quebras de linha. Conferência leve desse único arquivo, com configuração exata, passou em 19 ms. CI integral seguinte obrigatório |
+
+O cálculo Molda adicionado pela outra frente alterava o bundle Python quando colocado no módulo compartilhado de fingerprints. O diagnóstico 46261656554 provou que restaurar somente esse módulo preservava os bytes; a tentativa anterior 46261388975 só com array não resolveu. Correção: módulo dedicado em @sistemazero/core/creations/molda-content-fingerprint, reutilizando canonicalJson/sha256Hex, sem alias no barrel. O módulo Studio/Pinta foi restaurado ao blob 9d7fd0863b6e4f505688dec3305cd4e8da004465. Três imports das telas recebidas usam o subpath único. Perfil, entradas, gerados e imagem não foram alterados.
+
+Outros ajustes de integração preservam as asserções: tipos completos de fixtures/cabeçalhos; cause no tipo já percorrido por pg-errors; retorno explícito da união do lock em schedulePlanChange; anotação da fixture de cortesia adotada da própria sessão responsável. Contratos, SQL, regras de compra e comportamento de cobrança mantidos. Não promovidos pela candidata isolada LG07.
+
+CIs falhados e substituídos só foram encerrados após comprovar a falha real, sucessora enfileirada, ancestralidade integral e ausência de implantação iniciada. Intenções/ACKs privados preservados. Nenhum deployment foi cancelado; nenhum gate foi dispensado.
+
 ## Fontes e publicação atual
 
 | Item | Fonte / estado |
 | --- | --- |
-| [PR 303](https://github.com/informach/sistema-zero/pull/303) | Candidata isolada 4ee6245d522fc887e5c8d9154e458a6b97954ec8, sobre main 7fe1073a8 |
+| [PR 303](https://github.com/informach/sistema-zero/pull/303) | Candidata isolada 4ee6245d522fc887e5c8d9154e458a6b97954ec8, sobre main 7fe1073a8; aberta e sem conflitos na leitura de 13:42 UTC |
 | [CI candidata 46252398620](https://github.com/informach/sistema-zero/actions/runs/46252398620) | Tentativa 1 concluída com sucesso, 13/13; job global 141313452007 aprovado |
 | [Plano Railway 46252398483](https://github.com/informach/sistema-zero/actions/runs/46252398483) | Aprovado para a candidata final |
-| [CI staging 46252401040](https://github.com/informach/sistema-zero/actions/runs/46252401040) | Integração 8e6ce29f12c7c7bb195620745efc0d9eba3a2bdb; tentativa 1 falhou no typecheck de Instituições (três TS2345, dois arquivos de teste). Outros 12 grupos aprovados; publicação recusada |
-| Outra sessão em staging | 3d321857c é descendente integral da LG07, preservada como base da correção. CI 46253036145 conserva os mesmos trechos com erro de tipos; não sobrescrever sua fonte |
+| [CI integração 46267585687](https://github.com/informach/sistema-zero/actions/runs/46267585687) | Fonte c52653a0c8d974f6897c9738c0bbaf74a36f7687, tentativa 1 bloqueada por timeout de wrapper e seletor ambíguo. Lint e perfil/imagem passaram; investigação e prova dirigida 46270018738 em execução |
+| [CI consolidada 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573) | Fonte c3af84825b051bf694f48ac90d90287cc05e1280, tentativa 1; CI integral e publicação pendentes |
 | Staging ainda publicada | e11323a5c; Community 3cdb9073… e Kids f705293b…, saudáveis. Chave 1/1; ainda contém o defeito do perfil conectado |
-| Produção atual | 7fe1073a8; Community 4c5f8c5c… e Kids 30c4dec6…, saudáveis. LG07 configurada 0/0, sem nova implantação. /login dos dois confirma dpl=7fe1073a8 |
+| Produção atual | 7fe1073a8; Community 4c5f8c5c… e Kids 30c4dec6…, saudáveis. LG07 configurada 0/0, sem implantação nova |
 
-A integração conserva famílias/Instituições anteriores. Duas correções pertencem só à staging: leitura opcional de enrollment no commerce.ts (TS18048 pré-existente), e espera da condição real de imagens na cena Kids de 320 px. O trace mostrou geometria correta e imagem 200 ainda não decodificada; a asserção agora aguarda prontidão e informa imagens pendentes, sem retries ou espera fixa. A candidata de produção não promove essas entregas concorrentes.
-
-CIs substituídos já falhados foram encerrados apenas após conferir ancestralidade, preservação da fonte e ausência de implantação iniciada. Nenhum deployment foi cancelado. Falha de perfil intermediária foi corrigida restaurando a fronteira imutável, sem contornar a verificação.
+A integração conserva ainda a leitura opcional de enrollment e a espera da condição real de decodificação da imagem no teste Kids de 320 px. O trace mostrou geometria correta e imagem 200 ainda não decodificada; não foram retiradas verificações de layout, adicionados retries ou espera fixa. A candidata de produção não promove essas entregas concorrentes.
 
 ## Preservação operacional
 
@@ -76,46 +96,58 @@ Downloads selados próprios foram conferidos e guardados privadamente em .cache/
 
 A reabertura sem dados locais usará contextos próprios, sem copiar IndexedDB/localStorage. Em sessões exclusivas, fechar o contexto antigo antes de transferir somente cookies em memória, evitando duplicar a família de refresh. O adulto de staging compartilha a sessão original: não cloná-la, encerrar a sessão ou fechar o contexto inteiro. Nunca recarregar a aba original do Pinta.
 
-## Critérios ainda pendentes
+## Critérios de fechamento
 
-- [ ] CI integral da candidata e staging; publicação canônica da fonte qualificada, saúde e predecessores conferidos.
-- [ ] Endpoint real das novas imagens em três engines no GitHub: página e headers exatos, métodos, seleção SSR por navegador e dpl correspondente; nenhuma interceptação da casca.
+- [x] Candidata de produção com CI integral 13/13 e plano Railway aprovados.
+- [x] Qualificação funcional dirigida nas três engines; perfil imutável preservado.
+- [ ] CI integral da staging e publicação canônica da fonte qualificada, saúde e predecessores conferidos.
+- [ ] Endpoints reais das novas imagens em três engines no GitHub: página/headers/métodos, seleção SSR e dpl exatos; nenhuma interceptação da casca.
 - [ ] Staging conectada no caminho novo: Rodar/Parar/recomeçar/teclado, salvar e reabrir; registrar STAGING_QUALIFIED com provas reais.
 - [ ] Baseline fresco, binding exclusivo do Worker e flags 1/1; merge e onda de produção só dos dois aplicativos, com recibos e readback.
-- [ ] Aceite público de produção nas três engines e conectado nas contas normais, incluindo reabertura sem armazenamento local.
-- [ ] Limpar só QA próprio após backup, comprovar preservação dos registros anteriores, Python e campanhas; fechar contextos próprios.
-- [ ] Atualizar plano/quadro com fontes, deployments e provas finais; marcar LG07 concluída somente então. Próxima frente ainda pendente depois dela: LG09; LG08 já concluída com LG06.
+- [ ] Aceite público de produção nas três engines e nas contas normais, incluindo reabertura sem armazenamento local.
+- [ ] Limpeza só dos quatro projetos próprios após backup; preservação dos registros anteriores, Python e campanhas; fechamento dos contextos próprios.
+- [ ] Atualizar plano/quadro com fontes, deployments e provas finais; encerrar LG07 somente então. Próxima frente pendente: LG09; LG08 concluída com LG06.
 
-## Retomada corretiva da integração
+### Diagnóstico da suíte e ensaio Molda — 2026-11-29T13:56:41.765Z
 
-A falha 46252401040 pertence às fixtures de Instituições, não à candidata LG07. PendingEnrollmentPatch exige codeId e childName; a fixture agora fornece o código real da inscrição e um nome de tentativa, mantendo as negativas por instituição/conta e a conferência de que a criança ficou intacta. A lista de cabeçalhos recusados recebe Record<string, string>[] explícito, sem relaxar o contrato ou fazer cast. Correção só da integração sobre 3d321857c; contrato, código produtivo, autorização e SQL intactos. Typecheck dirigido vermelho/verde, testes HTTP existentes e isolamento Postgres descartável serão executados no GitHub antes do CI integral da sucessora. Nenhum processo pesado local.
+CI staging 46267585687 bloqueado por dois testes: timeout de 15 s no wrapper de ajuda ao vivo (inalterado) e seletor ambíguo no novo ensaio Molda. Quatro comparações isoladas de 46269735834 passaram nas duas fontes, sem alterar prazos/asserts. Correção c89ee0fa3 usa o título exato do manifesto no seletor e preserva a atualização de gravidade recebida em 1a5970a23. Prova dirigida 46270018738 executa a suíte canônica de pacotes com rastreamento do filho e os três percursos reais de vagas de arte. Produção permanece LG07 desligada, candidata 4ee6245d5 aprovada 13/13.
 
-A prova dirigida [46259650416](https://github.com/informach/sistema-zero/actions/runs/46259650416) concluiu com sucesso: três erros reproduzidos na fonte anterior, typecheck corrigido e 32 testes HTTP/Postgres aprovados, zero falha. Outra asserção da entrega concorrente impedia o build Kids (job 141334437578 de 46253036145, TS2531 em conta-planos.test.tsx:325): a normalização do texto agora guarda o retorno nulo e mantém a comparação exata. Função produtiva e réguas de compra intactas; validação Kids dirigida e CI integral da fonte final ainda pendentes. Curso A Tartaruga recebido em a9fcfe12d preservado na integração; não promovido por esta etapa a produção.
+### Cabeçalho composto confirmado no artefato — 2026-11-29T14:01:33.169Z
 
-## Fonte final retomada — 2026-11-29T12:09:18.459Z
+A correção inicial c89ee0fa3 falhou na prova 46270018738, job 141368597731: o nome acessível completo é a aula, uma vírgula e o título da parte. Fonte b7cc8b8ab usa regex ancorada conferindo Conhecer o Molda e fazer a peça e Faça a sua peça, com espaços flexíveis apenas na separação. Sem first(), remoção de asserções ou alteração de prazos. Pinta passou nos dois percursos dessa rodada; Molda é repetido integralmente com eles em 46270468331. A prova de serviços/timeout da mesma rodada continua independente em execução.
 
-Integração 9dccdc991f79f83b5c7e178854d64a1c006738ea, CI 46260669589 (tentativa 1). Preserva integralmente a fonte concorrente 3d321857c, o curso A Tartaruga de a9fcfe12d e o bloco de aula Molda de f24bdf0c9. Somente staging recebe essas entregas. Candidata de produção 4ee6245d5 continua aprovada 13/13, sem diferença em runtime/Core src/studio, Funnel/Referrals ou Instituições. A prova Kids [46260246880](https://github.com/informach/sistema-zero/actions/runs/46260246880), job 141338024312, aprovou typecheck completo e 22 testes, zero falha. A validação 46253036145, já inelegível para deploy por falha comprovada, foi encerrada após conferir ancestralidade e provas dirigidas; intenção/ACK privados. Nenhum deployment foi cancelado. Aguarda-se CI integral e publicação da fonte final, sem alegar equivalência a aceite publicado.
+### Vagas de arte aprovadas e ordem de alternativas — 2026-11-29T14:06:40.583Z
 
-## Fronteira do módulo Molda e Python
+Os três ensaios reais Pinta/Molda → Estúdio passaram em 46270468331 (3/3, job 141370012811), com cabeçalho composto corrigido em b7cc8b8ab. O timeout de rascunhos não reapareceu nas quatro comparações nem na suíte instrumentada (Kids 1901/0; wrapper 761 ms). Essa suíte falhou no Core pela proporção de alternativas corretas após a revisão de gravidade (37/124). Fonte 352ce6226 conserva a alternativa correta na primeira posição da questão altura, com mesmos textos/explicação e fonte/manifesto correspondentes; verificação dos gerados e suíte canônica sem instrumentação em 46270940283. CI completo/publicação/aceites LG07 ainda pendentes. Produção segue desligada, candidata 4ee6245d5 aprovada 13/13. O ajuste de alternativas está restrito aos arquivos de autoria e manifesto; nenhuma aula foi importada, editada ou publicada no Admin. A proporção exigida e todas as asserções/prazos são mantidos. A instrumentação existiu somente no checkout de diagnóstico do runner, sem entrar na fonte do produto.
 
-[46261388975](https://github.com/informach/sistema-zero/actions/runs/46261388975): substituir só a coleção global por array não preservou o contrato; hipótese descartada, nenhum produto alterado por esse experimento. [46261656554](https://github.com/informach/sistema-zero/actions/runs/46261656554): restaurar somente content-fingerprint.ts aos bytes anteriores fez passar todo check:validation-profile, sem regeneração. Isso comprovou a fronteira do acoplamento.
+### Prova original e preparo corrigido do operador — 2026-11-29T14:14:43.055Z
 
-Correção real a3fc0c6b2ce86c555270d675caad8e195048d7c3, sobre 40bff7974 (lote 16 preservado): a função Molda tem uma única implementação em creations/molda-content-fingerprint.ts, subpath próprio, reaproveitando canonicalJson/sha256Hex. O módulo Studio/Pinta fica no blob exato anterior; nenhum arquivo gerado, critério ou imagem alterado. Atualizados consumidor de teste e documentação. A validação dirigida da fonte real e os tipos de 11 pacotes afetados rodam em runners separados antes de retomar o CI integral. Não equivale ainda a qualificação de staging/publicação.
+46270940283 confirmou gerados exatos, 11 testes de distribuição e 18 contratos da aula. No job de serviços, Kids 1901/0 (wrapper original 676 ms) e Core 3961/0 passaram; não há correção de produto ou prazo no wrapper. A parada em live-recorder foi executável Chromium ausente no workflow dirigido, omitido ao preparar essa prova. Operador 802a212c5, run 46271617889, inclui o Node 24 e o preparo canônico de mídia/Chromium, com sandbox mantido. O CI de produto já continha esse preparo. Nenhum deployment iniciado/cancelado por essas falhas; todas as fontes concorrentes preservadas.
 
-## Dependência externa confirmada
+### CI consolidada e substituição confirmada — 2026-11-29T14:18:36.138Z
 
-A usuária confirmou que outra sessão ainda conclui as telas do bloco Molda. Os erros de conformidade Admin/Kids e mapa do estado MOLDA_GATE_NOT_SUBMITTED pertencem a essa frente; não foram escondidos nem implementados em duplicidade. A candidata de produção LG07 permanece 4ee6245d5, aprovada 13/13. A integração corretiva b121159a4 fica disponível em branch própria, aguardando as telas antes do CI/publicação.
+Fonte consolidada `c3af84825b051bf694f48ac90d90287cc05e1280`, [CI integral 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573), tentativa 1. A predecessora 46268618767 falhou efetivamente no Core (37/124), conforme log do job 141369235974; encerrada somente após conferir fonte integral preservada, sucessora enfileirada, provas de conteúdo/fluxos e ausência de implantação iniciada. Intenção/ACK privados registrados; nenhum deployment cancelado.
 
-[46262650629](https://github.com/informach/sistema-zero/actions/runs/46262650629): Institutions job 141345573981 aprovou typecheck e 80 testes HTTP/SQL; Funnel 141345573728 aprovou Astro/typecheck e 45 testes de troca/ciclo. O workflow como um todo ficou vermelho por um probe de import no contexto errado; perfil/contratos exatos e 18 fingerprints já passaram. [Probe separado 46262974560](https://github.com/informach/sistema-zero/actions/runs/46262974560), job 141346573213, aprovado a partir do consumidor member-shell que declara Core; nova função tem um único ponto de importação. Sem novas imagens ou arquivos gerados. Fixture Kids final anotada com ReturnType do simulador: [46263158242](https://github.com/informach/sistema-zero/actions/runs/46263158242), job 141347145421, 16/16 e zero falha. O typecheck do pacote continua pendente das telas Molda; não tratar a prova isolada como aprovação do pacote.
+### Escopo da prova suplementar — 2026-11-29T14:32:24.798Z
 
-## Integração das telas recebida
+A prova dirigida 46271617889 aprovou 45 pacotes, incluindo os alterados, e falhou depois no studio-runtime: 426 testes passaram e 25 falharam porque runtime/node_modules não fora instalado no operador (Three, Vite e TypeScript ausentes). O CI canônico já contém npm ci pinado e instalação do Chromium próprio do executor. A prova complementar 393531c51 executa só studio-runtime, tui e ui com essas dependências, sem repetir os 45 pacotes, mudar versões ou desabilitar testes. Não chamar o workflow anterior inteiro de aprovado. A rodada canônica c3af84825/46271756573 continua obrigatória.
 
-Fonte 6322ad49a664a794ac39ee158583ce33f347b99a preserva até fffc5d54b, incluindo Admin/comunidades Molda e os cursos extras. Único conflito: anotação de uma fixture de cortesia; adotado o ajuste equivalente da sessão responsável. Três imports dos consumidores Molda passam ao módulo específico, sem duplicar a implementação ou mexer no contrato gerado. Qualificação dirigida e CI integral/publicação ainda pendentes; nenhum aceite global presumido pela simples chegada do código.
+### Provas dirigidas dos pacotes completadas — 2026-11-29T14:36:49.099Z
 
-### Integração completa no CI canônico — 2026-11-29T13:19:21.877Z
+Provas dirigidas da integração concluídas: 45 pacotes aprovados em 46271617889 e os três restantes em 46273293958 (runtime 451/0, TUI 7/0, UI 135/0; skips padrão preservados). O primeiro workflow inteiro permanece falhado por preparo incompleto do operador; não o contar como CI aprovado. Gerados exatos e 11+18 contratos em 46270940283; vagas de arte Pinta/Molda 3/3 em 46270468331. CI canônico 46271756573 da fonte c3af84825 continua em execução, com 12 grupos paralelos aprovados; o job geral está nos testes do Estúdio, sem falhas na leitura de 14:58 UTC. Publicação e aceites ainda pendentes. Candidata de produção 4ee6245d5 aprovada 13/13; LG07 desligada, campanhas e Python preservados. O resultado do runtime inclui 54 skips já definidos pelo escopo padrão; Docker, Python real, banco e plataformas são conferidos nos passos próprios do pipeline obrigatório, sem novos skips/relaxamentos.
 
-Fonte `aba6fa633d5ed131e095479e77e641f34b3027d8`, [CI 46266385789](https://github.com/informach/sistema-zero/actions/runs/46266385789), tentativa 1. Preserva fffc5d54b e todas as entregas concorrentes recebidas. Os dez grupos dirigidos de 46265669279 passaram. A validação substituída 46263978023 já falhara no perfil Python e no tipo de fixture da cortesia; foi encerrada apenas após confirmar sucessora enfileirada, ancestralidade integral e ausência de implantação. Ambos os pontos estão corrigidos e qualificados; nenhum deployment cancelado. Publicação de staging e produção continuam condicionadas ao CI integral e aceite real.
+### Encerramento do operador de tipos — 2026-11-29T15:22:42.212Z
 
-### Lint isolado e prova concorrente preservada — 2026-11-29T13:27:48.993Z
+Preflight de tipos: a primeira execução 46277608269 comprovou 13 scripts sem erro no grupo 3, mas o operador falhou ao interpretar seu terminador heredoc; não é workflow aprovado. O encerramento foi corrigido e conferido após roundtrip YAML em 0d3fda835. A execução 46278048051 repete somente os 52 scripts de tipos em quatro grupos, preservando a prova DB original em andamento e o CI canônico obrigatório. Nenhuma mudança de produto, asserção ou prazo.
 
-O CI 46266385789 bloqueou antes da publicação por um erro de formatação. Diagnóstico remoto [46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464), job 141359597897, identificou somente a asserção de art-slots-course.test.ts:296. Correção 9962ba075 altera apenas quebras de linha; comparação e regra mantidas. Conferência leve de um único arquivo, com biome.json e .gitignore exatos, aprovada em 19 ms; nenhuma suíte/build/typecheck local. Integração 5b1cd0084 preserva também a prova de navegador Molda → jogo recebida em 159c7f688/5cc082396. Nova rodada canônica integral obrigatória antes de qualquer publicação.
+### Bancos reais antecipados — 2026-11-29T15:27:14.300Z
+
+A sequência completa dos bancos reais do CI passou na fonte 2cb60e9ff, job 141392295335 da execução 46277608269: 1229 testes Bun e um ensaio Pensa nativo aprovados, zero falha, com os 100 skips padrão preservados. Members teve 598/0; a expectativa de restauração Molda está corrigida. Migrações, transações, isolamento de instituições, catálogo/pagamentos, Helpdesk, Marketing e Auth rodaram em PostgreSQL descartável no GitHub. O workflow inteiro não está aprovado: seus jobs de tipos pertencem ao operador com heredoc incorreto; a rodada corrigida 46278048051 é independente. CI canônico/publicação/aceites continuam obrigatórios.
+
+### Tipos antecipados: fixtures e capacidade do runner — 2026-11-29T15:36:55.209Z
+
+A antecipação de tipos encerrou em 46278048051: 50 dos 52 scripts passaram; Hub apontou três erros nas fixtures novas e Members excedeu o heap de 6 GiB do CI. Não chamar essa rodada de aprovada. Correção Hub 09907b9e4 usa tuplas literais, exige o mural parceiro criado e tipa os cinco cabeçalhos restritos; mesmas asserções e regras. Verificação leve apenas dos dois arquivos passou (40/26 ms); tipos e Postgres real estão no GitHub 46279331976. A medição Members compara c3af84825 e 2cb60e9ff com estatísticas do compilador e pico de memória; a prova anterior 46265669279 já usava 8 GiB, enquanto o CI canônico reserva 6 GiB. Medir antes de ajustar a capacidade; sem excluir arquivos, desativar verificação ou alterar testes.
+
+### Tipos e memória medidos — 2026-11-29T15:40:33.238Z
+
+46279331976 concluiu com sucesso: Hub 09907b9e4 passou typecheck, sete integrações e seis casos PostgreSQL real, sem falhas. Members passou integralmente nas fontes c3af84825 e 2cb60e9ff com estatísticas: RSS máximo 7.215.168/7.218.484 KiB, heap usado 7.031.193/7.025.967 KiB; 1,32 milhão de tipos e 5,36/5,38 milhões de instanciações. O diagnóstico usou teto 10 GiB para medir; a configuração canônica passa de 6 para 8 GiB (capacidade já usada em 46265669279), mantendo um compilador por vez no runner de 16 GB. Nenhuma exclusão, relaxamento de tipos, prazo ou asserção. O CI integral da fonte corrigida permanece obrigatório antes de publicar.

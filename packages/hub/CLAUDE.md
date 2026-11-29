@@ -1,5 +1,83 @@
 # CLAUDE.md — @sistemazero/hub
 
+## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 2 a 7, 9.1, 10.1 e 10.2).
+Tipos e réguas do core em `@sistemazero/core/institutions` (`walls.ts`).
+- **Migrations:** `0026_institution_walls` (gerada e reescrita com `IF NOT EXISTS`/`DO ... duplicate_object`;
+  sem drift) e `0027_walls_mark` (`--custom`, idempotente: marca `mural-dos-criadores` Kids e
+  `mural-dos-criadores-adulto` com `wall_kind = 'criadores'`). Colunas novas: `spaces.wall_kind`,
+  `institution_id|kind|name|status`, `wall_open`, `institution_sync_version` (CHECKs escritos das listas
+  do core pelo `sqlLiterals` do `schema.ts`, único parcial `spaces_institution_uq` e o
+  `spaces_institution_wall_check`), `channels.segment`, `threads.author_grade`,
+  `threads|comments.moderation_source` e a tabela `wall_participants` (PK espaço+perfil).
+  `0028_comment_move_source` (gerada, reescrita com `DROP CONSTRAINT IF EXISTS` + `DO`): o CHECK de
+  `comments.moderation_source` aceita também `troca` (vocabulário do hub, `COMMENT_MODERATION_SOURCES`
+  no `domain/thread/thread.ts`: os do core + `troca`; as linhas de hoje passam).
+  ⚠️ Antes do push: `select slug, wall_kind from hub.spaces where wall_kind is not null` na staging.
+- **A marca substitui a lista:** `SHOWCASE_WALL_SLUGS`/`showcaseWallSlugs` saíram. O destino Kids da
+  vitrine exige `space.wallKind` (`resolveShowcaseDestination`, FONTE ÚNICA da publicação e da troca):
+  `criadores` → `parede` + `assertNotVisitorOnly` (a guarda MUDOU para dentro do ramo; antes rodava
+  antes do destino e fecharia o mural da escola para o plano pelo código); `instituicao` → a regra do
+  vínculo (403 `WALL_CLOSED` igual para tudo, `WALL_GRADE_MISSING` na escola sem ano; slug de mural que
+  não existe também é `WALL_CLOSED`). A oficina ao vivo e a auto-publicação antiga só vão aos Criadores.
+  O `ShowcaseService` recebe o `AccessResolutionService` e `{channelSlug, adultWalls}`. O seed grava
+  `wallKind` e o fake da estrutura marca os dois slugs do Mural (espelho da `0027`).
+- **Um servidor por instituição** (`InstitutionWallService.sync`, `PUT /hub/internal/institution-walls/:id`,
+  `institution.routes.ts`): só o consumidor `institutions` pela borda (`x-consumer-id` + token interno).
+  Trava por instituição (`pg_advisory_xact_lock` + `FOR UPDATE`), versão menor ou igual ignorada,
+  nasce em `em_uso`/`pausada` (acesso gravado `role_gated` sem papel = ninguém; escola: três canais por
+  segmento; clínica/parceira: `parede`; todos `staff_only`), `encerrada` arquiva, `wall_open` = interruptor,
+  `wall_participants` trocada inteira (só clínica). Depois do commit apaga o micro-cache do participante.
+- **Acesso** (`domain/space/institution-wall.ts`, função pura; `AccessResolutionService.wallAccess`):
+  com `space.institution`, TODOS os pontos (`resolveSpaceVisibility`, `canAccess/InteractSpace`,
+  `decideSpaceAccess`, `canAccess/InteractChannel`, `filterVisibleChannels`) desviam para a regra do
+  vínculo ANTES do `accessConfig`. `Actor.institutions` vem do `x-auth-institutions`
+  (`parseInstitutionLinksHeader`); o vínculo precisa do tipo certo. Participante da clínica com o
+  micro-cache `wall:<espaço>:<perfil>`. Sem acesso, o detalhe e os canais do servidor = 404
+  `SPACE_NOT_FOUND`. Clínica: lista, detalhe, comentários, reação, denúncia e anexo só do participante
+  de agora (`participantsFilter`/`isAuthorVisible`; a equipe vê tudo). ⚠️ O comentário da equipe num
+  mural de clínica também some para as crianças (o filtro é por participante, como no contrato).
+- **`GET /hub/my-walls`** (`ReadCommunityService.myWalls`, só sessão de perfil Kids, senão 403
+  `KIDS_ONLY`): `creators` `open|not-in-plan|locked` (o `familyTier` do access-check), os murais e o
+  `defaultWall` do core. O detalhe do servidor ganha `wall` (anos com jogo pelo `distinct author_grade`).
+  A leitura do Mural e a guarda (`accountCommunityAccess`) pedem as MESMAS refs, em sequência, pelo
+  micro-cache do acesso: o layout do Kids lê `my-walls` em toda página (uma ida ao members por TTL).
+- **Lista de posts:** `grade` (só escola; fora, 400) e `mine=1`; `sort=plays` no mural da instituição = 400.
+  ⚠️ O `grade` é união de literais, NÃO `t.UnionEnum`: opcional na query, o `UnionEnum` do Elysia
+  preenche o PRIMEIRO valor quando o campo não vem (provado; o filtro `ef1` ligaria sozinho).
+- **Um jogo, um mural:** `existing` e `showcase-source` trazem `wall: {slug}`; `asNewPost` com o post
+  em outro mural = 409 `SHOWCASE_OTHER_WALL` (prepare e finalização); `POST /hub/internal/showcase-move`
+  (`moveShowcase` + `moveShowcaseThread`, na ordem de trava do `setThreadStatus`): o MESMO registro
+  muda de canal, `author_grade` do destino, sem desafio, sem fixado, `created_at`/`last_activity_at` =
+  agora, `comment_count = 0`; comentários `visible|pending` → `hidden` com `moderation_source = 'troca'`
+  e SEM `moderated_at` (`Comment.hiddenByMove`); reações do post e dos comentários apagadas; nada vai à
+  limpeza. Só post `visible` do próprio autor. A tag do desafio cai fora dos Criadores.
+  ⚠️ O comentário da troca NÃO é moderação: fica fora de "Avisos da equipe" (`listModeratedByAuthor`
+  filtra `troca`, mesmo com um `moderated_at` antigo) e o recurso é recusado na criação
+  (`ModerationFeedbackService.appeal`) e no aceite (`resolveAppeal`): voltar ao ar o poria no mural novo,
+  onde quem o escreveu pode não estar. Resta: o comentário que a EQUIPE já tinha escondido antes da
+  troca segue com o recurso de sempre.
+- **Moderação da instituição** (`POST /hub/institution/:institutionId/{threads|comments}/:id/hide`,
+  `institutionWallStaff` no `auth.ts`: conta ativa sem perfil, Kids, computador ou suporte, e o vínculo
+  de `INSTITUTION_WALL_STAFF_ROLES`): só esconder, alvo do próprio mural (senão 404), grava
+  `moderation_source = 'instituicao'`, sem recado. A equipe grava `equipe`. `removedBy` em
+  `GET /hub/my-moderation` e `GET /hub/admin/appeals`.
+- **Fora da vitrine pública:** `listShowcaseByAuthor(..., 'public')` (o perfil público) só lê murais sem
+  instituição; `listActiveSpaces` tira os murais de instituição. O Admin do hub responde 409
+  `INSTITUTION_WALL_MANAGED` a PATCH/DELETE do servidor e dos canais (e, acréscimo, a criar ou
+  reordenar canais nele).
+- **Clube (chave dos pais):** no `clube-dos-criadores` Kids, sessão Kids fora da equipe, o access-check
+  vai com o `profileId` (na chave do micro-cache); só `clube === false` fecha (detalhe = teaser com
+  `lockReason: 'parent'`, canais e escrita 403, `my-threads` sem o Clube); members fora = indisponível.
+  ⚠️ Na LISTA de espaços a chave vai numa ida À PARTE (`clubeClosed`, só as refs do Clube com o
+  perfil), nunca no lote: a falha ao ler as chaves dos pais fecha só o Clube, e o Mural dos Criadores
+  e os outros seguem com o access-check de sempre.
+- Testes: `tests/integration/institution-walls-{isolation,clinic,filters,admin}.test.ts`,
+  `showcase-one-wall`, `institution-moderation`, `clube-parent-control`, o bloco novo de
+  `showcase-family-tier`, `tests/unit/members-gateway.test.ts` e `tests/db/institution-walls-repository.test.ts`
+  (`TEST_DATABASE_URL`). Montagem comum em `tests/institution-walls.ts`.
+
 ## O degrau da família no Mural dos Criadores (29/11/2026, Famílias e Escolas, lote 12)
 
 `CourseAccessResult.fullPlan?` (o adaptador lê do access-check do members; só o `false` explícito

@@ -123,6 +123,8 @@ const FIXED_MESSAGES: Readonly<Record<string, string>> = {
   INSTITUTION_CODE_TAKEN:
     'Este código já está em uso. Escolha outro, ou deixe o campo vazio para o sistema propor um.',
   INSTITUTION_NOT_FOUND: 'Esta instituição não existe mais.',
+  // Lote 17: escola e projeto ficam sempre com o mural ligado.
+  MURAL_NOT_CLINIC: 'Só o mural da clínica liga e desliga.',
   VALIDATION_ERROR: 'Confira os campos e tente de novo.',
   FORBIDDEN: 'Só Admin pode fazer isto.',
   NOT_FOUND: 'As instituições ainda não estão ligadas neste ambiente.',

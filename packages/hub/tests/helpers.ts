@@ -6,6 +6,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from '../src/application/community-admin/community-admin.service'
+import { InstitutionWallService } from '../src/application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from '../src/application/moderation/feedback.service'
 import { ModerationService } from '../src/application/moderation/moderation.service'
 import { ReportService } from '../src/application/moderation/report.service'
@@ -28,6 +29,7 @@ import {
   FakeMembersGateway,
   InMemoryAttachmentRepository,
   InMemoryCommunityAdminRepository,
+  InMemoryInstitutionWallRepository,
   InMemoryModerationRepository,
   InMemoryProcessedWebhookRepository,
   InMemoryReactionRepository,
@@ -60,8 +62,6 @@ export function buildApp(
     /** Relógio injetável (testes de ordenação/cursor incrementam manualmente). */
     clock?: () => Date
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
-    /** Allowlist de paredes de vitrine; vazio = sem restrição (default dos testes). */
-    showcaseWallSlugs?: string[]
     /** Slug do canal da parede dentro do servidor de vitrine. */
     showcaseWallChannelSlug?: string
     /** Gateway de limpeza de R2 (moderação) — injetável p/ espiar a chamada no delete. */
@@ -78,6 +78,18 @@ export function buildApp(
     )?.audience
   const reactionRepo = new InMemoryReactionRepository()
   const readStateRepo = new InMemoryReadStateRepository()
+  // O mural de cada instituição (lote 17): a sincronização cria o servidor no fake da estrutura,
+  // e o fake dos tópicos lê os participantes da clínica e se o canal é de instituição.
+  const wallRepo = new InMemoryInstitutionWallRepository(repo)
+  threadRepo.wallParticipants = (spaceId) => wallRepo.participants.get(spaceId) ?? new Set()
+  threadRepo.institutionForChannel = (id) =>
+    Boolean(
+      repo.spaces.find(
+        (space) => space.id === repo.channels.find((channel) => channel.id === id)?.spaceId,
+      )?.institution,
+    )
+  threadRepo.reactions = reactionRepo
+  repo.threadsSource = () => threadRepo.threads
   const moderationRepo = new InMemoryModerationRepository(threadRepo, repo)
   const attachmentRepo = new InMemoryAttachmentRepository()
   // O create de tópico/comentário vincula anexos atomicamente (espelha o repo Drizzle).
@@ -91,8 +103,27 @@ export function buildApp(
     hasMasterKids: boolean
     communities: Set<string>
   }>(opts.accessCacheTtlMs ?? 0)
-  const access = new AccessResolutionService(members, cache)
+  const access = new AccessResolutionService(
+    members,
+    cache,
+    wallRepo,
+    new MicroCache<boolean>(opts.accessCacheTtlMs ?? 0),
+  )
   const clock = opts.clock ?? (() => new Date())
+  const showcaseService = () =>
+    new ShowcaseService(repo, threadRepo, members, clock, () => randomUUID(), access, {
+      channelSlug: opts.showcaseWallChannelSlug ?? 'parede',
+      adultWalls: new Set(['mural-dos-criadores-adulto']),
+    })
+  const moderationService = new ModerationService(
+    threadRepo,
+    moderationRepo,
+    attachmentRepo,
+    clock,
+    opts.studioArtifacts,
+    repo,
+    members,
+  )
   const limits = TEST_ATTACHMENT_LIMITS
   const env = { NODE_ENV: 'test', MAX_REQUEST_BODY_BYTES: 64 * 1024 } as unknown as Env
 
@@ -157,16 +188,7 @@ export function buildApp(
         clock,
       ),
       delivery: new GetShowcaseDeliveryService({ findStatus: async () => 'none' }),
-      showcase: new ShowcaseService(
-        repo,
-        threadRepo,
-        members,
-        clock,
-        () => randomUUID(),
-        new Set(opts.showcaseWallSlugs ?? []),
-        opts.showcaseWallChannelSlug ?? 'parede',
-        { walls: new Set(['mural-dos-criadores-adulto']), access },
-      ),
+      showcase: showcaseService(),
       internalToken,
     },
     admin: {
@@ -182,15 +204,7 @@ export function buildApp(
     moderation: {
       requireAdminEnabled: opts.requireAdmin ?? false,
       internalToken,
-      moderation: new ModerationService(
-        threadRepo,
-        moderationRepo,
-        attachmentRepo,
-        clock,
-        opts.studioArtifacts,
-        repo,
-        members,
-      ),
+      moderation: moderationService,
     },
     webhooks: {
       access,
@@ -199,18 +213,14 @@ export function buildApp(
       toleranceSeconds: 300,
     },
     internal: {
-      showcase: new ShowcaseService(
-        repo,
-        threadRepo,
-        members,
-        clock,
-        () => randomUUID(),
-        new Set(opts.showcaseWallSlugs ?? []),
-        opts.showcaseWallChannelSlug ?? 'parede',
-        { walls: new Set(['mural-dos-criadores-adulto']), access },
-      ),
+      showcase: showcaseService(),
       webhookSecret: TEST_WEBHOOK_SECRET,
       toleranceSeconds: 300,
+    },
+    institution: {
+      walls: new InstitutionWallService(wallRepo, access, clock, () => randomUUID()),
+      moderation: moderationService,
+      internalToken,
     },
   })
 
@@ -225,6 +235,7 @@ export function buildApp(
     processedWebhookRepo,
     members,
     access,
+    wallRepo,
   }
 }
 

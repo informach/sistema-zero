@@ -501,9 +501,10 @@ jobs:
         # continua falhando o job, mas não impede a conferência dos outros pacotes.
         run: bun run --sequential --no-exit-on-error --filter '*' typecheck
         env:
-          # Admin sem cache: ~5 GiB medidos; 4 GiB abortava. Um compilador por vez
+          # Members: ~6,9 GiB de RSS nas duas fontes medidas em 46279331976; 6 GiB
+          # de heap abortava. Um compilador por vez, como na qualificação de 8 GiB,
           # deixa margem para o sistema no runner público de 16 GB.
-          NODE_OPTIONS: --max-old-space-size=6144
+          NODE_OPTIONS: --max-old-space-size=8192
 
       - name: Evidências do Pensa integrado
         if: failure()

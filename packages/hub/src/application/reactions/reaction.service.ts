@@ -76,6 +76,7 @@ export class ReactionService {
       if (!thread) throw new ThreadNotFoundError()
       const space = await this.requireChannelAccess(actor, thread.channelId)
       this.assertContentVisible(actor, thread.status, thread.authorId)
+      await this.assertAuthorsVisible(actor, space, [thread.authorId])
       return { space, channelId: thread.channelId }
     }
     const comment = await this.threads.findCommentById(targetId)
@@ -84,7 +85,15 @@ export class ReactionService {
     if (!thread) throw new ThreadNotFoundError()
     const space = await this.requireChannelAccess(actor, thread.channelId)
     this.assertContentVisible(actor, comment.status, comment.authorId)
+    await this.assertAuthorsVisible(actor, space, [thread.authorId, comment.authorId])
     return { space, channelId: thread.channelId }
+  }
+
+  /** Clínica (lote 17): o conteúdo de quem deixou de participar some da vista (e das reações). */
+  private async assertAuthorsVisible(actor: Actor, space: Space, authorIds: string[]) {
+    for (const authorId of authorIds)
+      if (!(await this.access.isAuthorVisible(actor, space, authorId)))
+        throw new ThreadNotFoundError()
   }
 
   private async requireChannelAccess(actor: Actor, channelId: string): Promise<Space> {

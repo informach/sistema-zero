@@ -233,7 +233,12 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
 
   // 1. A Aula 1: a oficina abre (o palco 3D em WebGL), a criança junta uma caixa e um cone e envia.
   await page.goto('/?curso=peca&aula=1')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Faça a sua peça')
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: /^Conhecer o Molda e fazer a peça\s*,\s*Faça a sua peça$/,
+    }),
+  ).toBeVisible()
   const triangulos = page.getByText(/^\d+ de 2000 triângulos$/)
   await expect(triangulos).toHaveText('0 de 2000 triângulos', { timeout: 60_000 })
   await expect(page.locator('[data-molda-block] canvas').first()).toBeVisible()

@@ -70,9 +70,11 @@ export function internalRoutes(deps: InternalRoutesDeps) {
         },
         { body: t.Object({ ids: t.Array(t.String({ format: 'uuid' }), { maxItems: 200 }) }) },
       )
-      .post('/access-check', ({ body }) => deps.accessCheck.execute(body.userId, body.courseRefs), {
-        body: AccessCheckBody,
-      })
+      .post(
+        '/access-check',
+        ({ body }) => deps.accessCheck.execute(body.userId, body.courseRefs, body.profileId),
+        { body: AccessCheckBody },
+      )
       // Só para conta com a cerca de exclusão (409 sem ela, nada apagado): o worker
       // reaproveitado também limpa PLANOS do Pensa, e um worker antigo confundiria os dois.
       .post(

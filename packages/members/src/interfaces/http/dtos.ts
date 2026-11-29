@@ -468,6 +468,11 @@ export const GrantManualWebhookBody = t.Union([
 export const AccessCheckBody = t.Object({
   userId: UUID,
   courseRefs: t.Array(t.String({ minLength: 1, maxLength: 200 }), { maxItems: 200 }),
+  /**
+   * Lote 17: o perfil da criança em sessão Kids. Com ele, a resposta traz `clube` (a chave dos
+   * pais do Clube dos Criadores daquele perfil).
+   */
+  profileId: t.Optional(UUID),
 })
 
 /**

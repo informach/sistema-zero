@@ -1,5 +1,39 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 11).
+- **Config real** (`gateway.config.ts`, serviço `hub`, `hubInternalTransforms`): `hub-my-walls`
+  (GET `/hub/my-walls`, JWT de conta ativa, 300/min por principal; o layout do Kids lê uma vez por
+  página) e `hub-showcase-move` (POST `/hub/internal/showcase-move`, a régua das rotas de
+  publicação: `mode: 'all'`, `['jwt', 'hmac']`, `allowedConsumers: ['member-shell']`, conta ativa,
+  `SMALL_JSON_BODY_BYTES`, 30/min por principal; também na lista do
+  `tests/integration/studio-publication-provenance.test.ts`). As duas sobem para a produção.
+- **Módulo das instituições** (`institutions-routes.ts`; sem `INSTITUTIONS_URL`, nada disso
+  existe): `institutionsGatewayFromEnv(..., { hubTransforms })` (o `gateway.config.ts` passa os
+  `hubInternalTransforms`; sem o argumento as rotas do hub vão sem o token).
+  - `hub-internal-institution-wall-sync`: PUT `/hub/internal/institution-walls/:institutionId`,
+    `service: 'hub'`, HMAC só do consumidor `institutions` (entrou em
+    `INSTITUTIONS_CONSUMER_ROUTE_IDS`), o token interno do hub, 64 KB, 600/min por principal.
+  - `hub-institution-thread-hide` e `hub-institution-comment-hide`: POST
+    `/hub/institution/:institutionId/{threads|comments}/:id/hide`, `service: 'hub'`, JWT de conta
+    ativa SEM papel (o hub confere o vínculo do `x-auth-institutions`, que a borda escreve do token
+    em toda rota JWT, sem config por rota), 4 KB, 60/min, `audit: {}`, o token do hub.
+  - `institutions-enrollment-mural` (POST `/institutions/enrollments/:id/mural`, a escrita da
+    família com 10/min); `institutions-admin-mural-get` (GET `.../admin/institutions/:id/mural`,
+    equipe, 120/min) e `-set` (POST, admin, 4 KB, trilha); `institutions-space-mural-get` (GET
+    `/institutions/space/:institutionId/mural`, 120/min) e `-set` (POST, 10/min, 4 KB, trilha, 15 s).
+- **`kidsMayAccess`**: o aluno ganha `/hub/internal/showcase-move` na lista exata de POST e perde
+  `/hub/institution(/...)` (negado antes do `return` final: o prefixo `/hub/` liberaria; o caminho
+  é o canônico, então `//`, `%69` e maiúsculas não furam). `/hub/my-walls` passa pelo prefixo
+  `/hub/`. O responsável: o POST de `/institutions/enrollments/:id/` aceita
+  `(child|end|courtesy|mural)` e continua sem nada de `/hub/*`.
+- Testes: `tests/unit/institutions-config.test.ts` (as rotas do módulo, o `hubTransforms`, o
+  consumidor, a sincronização só do `institutions` com o token do hub e o `x-auth-institutions` do
+  token na moderação; as configs montadas no teste ganharam o serviço `hub`),
+  `tests/unit/route-registry.test.ts` (as colisões, real + módulo), `tests/unit/kids-access-policy.test.ts`
+  e `tests/integration/studio-publication-provenance.test.ts`.
+
 ## Instituições: o plano de cortesia (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seção 8). Tudo no módulo opcional

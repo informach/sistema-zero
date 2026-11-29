@@ -1,3 +1,4 @@
+import { INSTITUTION_GRADES } from '@sistemazero/core/institutions'
 import { t } from 'elysia'
 
 // Ids que vão a colunas `uuid` validam o FORMATO na borda — um id lixo chegaria
@@ -316,7 +317,28 @@ export const ThreadListQuery = t.Object({
   challenge: t.Optional(t.String({ pattern: '^m:\\d{4}-\\d{2}$' })),
   /** Ordem (filtros do Mural): ausente = `activity`, a de sempre. */
   sort: t.Optional(t.Union([t.Literal('activity'), t.Literal('recent'), t.Literal('plays')])),
+  /**
+   * Lote 17: só os jogos deste ano (vocabulário do core; só no mural da escola). União de literais,
+   * não `t.UnionEnum`: opcional na query, o `UnionEnum` do Elysia preenche o PRIMEIRO valor quando o
+   * campo não vem (o filtro `ef1` ligaria sozinho).
+   */
+  grade: t.Optional(t.Union(INSTITUTION_GRADES.map((grade) => t.Literal(grade)))),
+  /** Lote 17: "Os meus" (só os posts do próprio autor). */
+  mine: t.Optional(t.Literal('1')),
 })
+
+/** `POST /hub/internal/showcase-move` (lote 17): qual jogo do próprio autor e para qual mural. */
+export const ShowcaseMoveBody = t.Object(
+  {
+    playId: UUID,
+    spaceSlug: t.String({ minLength: 1, maxLength: 80, pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' }),
+  },
+  { additionalProperties: false },
+)
+
+/** As rotas da instituição (lote 17): o id da instituição e o do alvo. */
+export const InstitutionIdParams = t.Object({ institutionId: UUID })
+export const InstitutionTargetParams = t.Object({ institutionId: UUID, id: UUID })
 
 /** Query do resolve do /jogar: `count=1` = conta a jogada (hit fundido no UPDATE). */
 export const PlayResolveQuery = t.Object({
