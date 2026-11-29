@@ -1,0 +1,87 @@
+name: LG07 — qualificação dirigida dos tipos de Instituições
+on:
+  push:
+    branches: [ops/lg07-institutions-types-20261129]
+    paths: [.github/workflows/lg07-institutions-types.yml]
+permissions:
+  contents: read
+concurrency:
+  group: lg07-institutions-types
+  cancel-in-progress: false
+jobs:
+  baseline:
+    name: baseline-three-type-errors
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 3d321857c866ef16c043708b91b0b0ed0cad436a
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Reproduzir as três chamadas inválidas sem mudar contratos
+        shell: bash
+        run: |
+          set +e
+          bun run --cwd packages/institutions typecheck > "$RUNNER_TEMP/institutions-types-red.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/institutions-types-red.log"
+          test "$result" -eq 2
+          test "$(grep -c 'error TS2345:' "$RUNNER_TEMP/institutions-types-red.log")" -eq 3
+          grep -F 'codeId, childName' "$RUNNER_TEMP/institutions-types-red.log"
+          grep -F 'Record<string, string>' "$RUNNER_TEMP/institutions-types-red.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg07-institutions-types-red
+          path: ${{ runner.temp }}/institutions-types-red.log
+          if-no-files-found: error
+  fixed:
+    name: fixed-types-http-and-postgres
+    needs: baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: institutions_lg07_types
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 2f2c758e360be9c60e2e6842ecec609e7a4da886
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Typecheck completo do pacote corrigido
+        shell: bash
+        run: |
+          set -o pipefail
+          bun run --cwd packages/institutions typecheck 2>&1 | tee "$RUNNER_TEMP/institutions-types-green.log"
+      - name: Preservar recusas HTTP e isolamento real no Postgres descartável
+        working-directory: packages/institutions
+        env:
+          INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+          INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/institutions_lg07_types
+        shell: bash
+        run: |
+          set -o pipefail
+          bun test tests/db/isolation.test.ts tests/integration/enrollment-routes.test.ts 2>&1 | tee "$RUNNER_TEMP/institutions-types-tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg07-institutions-types-green
+          path: ${{ runner.temp }}/institutions-types-*.log
+          if-no-files-found: error
