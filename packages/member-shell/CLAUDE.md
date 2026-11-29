@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O placar geral fora do acesso da conta (29/11/2026, Famílias e Escolas, lote 12)
+
+`lib/scoreboard.ts`: `readScoreboard(res)` lê a resposta do `getRankingReadonly`/`getLeagueReadonly`
+(e do `getRanking`) em `ok` (200), `not-in-plan` (403 `RANKING_NOT_IN_PLAN` do members: a conta só
+tem matrículas da instituição e/ou do plano pelo código) ou `unavailable` (rede, 5xx, sessão
+vencida, a recusa de sempre: o `null` de antes). Os clients não mudaram: o motivo já vinha no corpo
+do 403. Desde a chave dos pais do ranking (mesmo lote), também `hidden-by-parent` (403
+`RANKING_HIDDEN_BY_PARENT`: os pais desligaram "Deixar <nome> aparecer no ranking"). A chave grava
+pela rota de sempre (`parentChildControls`, campo `ranking` da régua do core).
+`GamificationMeView.rankingNotInPlan?` (members): pediu o ranking e a posição nunca virá por causa
+do degrau (o "Meu perfil" do Kids troca o convite a praticar pelo recado neutro). Teste:
+`tests/scoreboard.test.ts`.
+
 ## Vínculos com instituições na sessão (28/11/2026, Famílias e Escolas, lote 10)
 
 `SessionUser.institutions?` (`InstitutionLinkClaim[]` do `@sistemazero/core/institutions`): o

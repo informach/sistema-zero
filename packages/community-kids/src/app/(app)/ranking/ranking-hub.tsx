@@ -107,6 +107,9 @@ export function RankingHub({
   header,
   initialRanking,
   league,
+  rankingOutside = false,
+  leagueOutside = false,
+  hiddenByParent = false,
   canPublish = false,
 }: {
   /** O cabeçalho da página (vem do servidor, que é dono do texto). As abas moram logo
@@ -114,6 +117,18 @@ export function RankingHub({
   header?: ReactNode
   initialRanking: RankingLeaderboardView | null
   league: LeagueMeView | null
+  /**
+   * O placar geral não faz parte do acesso desta conta (Famílias e Escolas, lote 12): não é
+   * falha, então a tela mostra um recado neutro, sem "Tentar de novo". Nunca fala de plano nem
+   * de compra com a criança.
+   */
+  rankingOutside?: boolean
+  leagueOutside?: boolean
+  /**
+   * Os pais desligaram "Deixar <nome> aparecer no ranking" (lote 12): a chave vale para o ranking
+   * geral e para a liga. Recado neutro, sem "Tentar de novo" e sem tom de castigo.
+   */
+  hiddenByParent?: boolean
   /** Pode abrir o Estúdio livre (posse + nível): só assim o jogo publicado vira fonte. */
   canPublish?: boolean
 }) {
@@ -164,14 +179,30 @@ export function RankingHub({
 
       <KidsBand tone="menta">
         {tab === 'general' ? (
-          <GeneralRanking
-            available={initialRanking !== null}
-            items={items}
-            me={initialRanking?.me ?? null}
-            total={total}
-            hasMore={nextCursor !== null}
-            loadingMore={loadingMore}
-            onLoadMore={loadMore}
+          rankingOutside ? (
+            <OutsideThisSpace title="O ranking geral não faz parte deste espaço" />
+          ) : hiddenByParent ? (
+            <OutsideThisSpace
+              title="O ranking está desligado para você agora"
+              description={RANKING_OFF_DESCRIPTION}
+            />
+          ) : (
+            <GeneralRanking
+              available={initialRanking !== null}
+              items={items}
+              me={initialRanking?.me ?? null}
+              total={total}
+              hasMore={nextCursor !== null}
+              loadingMore={loadingMore}
+              onLoadMore={loadMore}
+            />
+          )
+        ) : leagueOutside ? (
+          <OutsideThisSpace title="A liga da semana não faz parte deste espaço" />
+        ) : hiddenByParent ? (
+          <OutsideThisSpace
+            title="A liga da semana está desligada para você agora"
+            description={RANKING_OFF_DESCRIPTION}
           />
         ) : league ? (
           <LeagueBoard league={league} />
@@ -183,9 +214,13 @@ export function RankingHub({
         )}
       </KidsBand>
 
-      <KidsBand tone="lilas">
-        <HowToClimb canPublish={canPublish} />
-      </KidsBand>
+      {/* A faixa fala de subir no placar: some quando QUALQUER das leituras diz que a criança
+          está fora (do acesso da conta ou desligada pelos pais). */}
+      {rankingOutside || leagueOutside || hiddenByParent ? null : (
+        <KidsBand tone="lilas">
+          <HowToClimb canPublish={canPublish} />
+        </KidsBand>
+      )}
     </>
   )
 }
@@ -445,6 +480,28 @@ function Unavailable({ message, onRetry }: { message: string; onRetry: () => voi
       }
     />
   )
+}
+
+/**
+ * O ranking desligado pelos pais (lote 12): diz de quem é a escolha sem soar como castigo, e o XP
+ * continua valendo.
+ */
+const RANKING_OFF_DESCRIPTION =
+  'Essa é uma escolha da sua família. Você continua ganhando XP em cada aula e quiz, e ele conta na sua jornada.'
+
+/**
+ * O placar geral fora do acesso desta conta ou desligado pelos pais (lote 12): recado neutro, sem
+ * botão de tentar de novo (não é falha) e sem falar de plano nem de compra com a criança. O XP
+ * continua valendo na jornada.
+ */
+function OutsideThisSpace({
+  title,
+  description = 'Você continua ganhando XP em cada aula e quiz, e ele conta na sua jornada.',
+}: {
+  title: string
+  description?: string
+}) {
+  return <KidsEmptyState icon={Trophy} titleAs="h2" title={title} description={description} />
 }
 
 /** O fim da página: quanto vale cada coisa, com os números do servidor. */

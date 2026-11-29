@@ -109,6 +109,13 @@ export default async function ProfilePage() {
           <ProfileClient
             profile={profile}
             ranking={gamification?.ranking ?? null}
+            rankingOff={
+              gamification?.rankingNotInPlan
+                ? 'not-in-plan'
+                : gamification?.parentControls?.ranking === false
+                  ? 'hidden-by-parent'
+                  : null
+            }
             level={gamification?.level ?? null}
             levelHint={levelHint}
             avatarPhotoUrl={avatarPhotoUrl}

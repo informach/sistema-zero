@@ -1,5 +1,36 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Ranking e liga fora deste espaço (29/11/2026, Famílias e Escolas, lote 12)
+
+A página `/ranking` lê o ranking e a liga com `readScoreboard` (member-shell). Com `not-in-plan`
+(a conta só tem a instituição e/ou o plano pelo código), o `RankingHub` recebe `rankingOutside` /
+`leagueOutside` e mostra "O ranking geral não faz parte deste espaço" e "A liga da semana não faz
+parte deste espaço", com "Você continua ganhando XP em cada aula e quiz, e ele conta na sua
+jornada.", sem "Tentar de novo" e sem a faixa "XP é o que move o placar" (com os dois fora). ⚠️ Nada
+de plano, preço ou compra nessa tela (regra 7 das regras de negócio; o teste confere). A falha de
+verdade continua "Placar em pausa" com "Tentar de novo". O ranking e a liga só aparecem para a
+criança nesta página. Teste: `tests/ranking-hub.test.tsx`.
+
+**A chave dos pais "Deixar <nome> aparecer no ranking" (mesmo lote):**
+- Aba Limites (`child-limits.tsx`): seção "Ranking" com a chave, no molde das outras (grava ao
+  tocar, volta se não gravar, uma gravação por vez). Desligada, a criança sai do ranking geral e da
+  liga para as outras crianças, e o XP continua contando (regra do members).
+- `/ranking`: com `hidden-by-parent` em qualquer das duas leituras, o `RankingHub` recebe
+  `hiddenByParent` e mostra "O ranking está desligado para você agora" e "A liga da semana está
+  desligada para você agora", com "Essa é uma escolha da sua família. Você continua ganhando XP em
+  cada aula e quiz, e ele conta na sua jornada.", sem "Tentar de novo". Nada de castigo, plano ou
+  compra (o teste confere).
+- A faixa "XP é o que move o placar" some quando QUALQUER das duas leituras diz que a criança está
+  fora (fora do acesso da conta ou desligada pelos pais), não só quando as duas dizem.
+- Meu perfil: o `ProfileClient` recebe `rankingOff` (`'not-in-plan' | 'hidden-by-parent'`). Sem
+  posição por causa do degrau (`gamification.rankingNotInPlan`), a pílula diz "O ranking geral não
+  faz parte deste espaço"; pela chave dos pais (`parentControls.ranking === false`), "O ranking
+  está desligado para você agora". Os dois no lugar de "Continue praticando para entrar no
+  ranking!", que prometeria uma posição que não vem. O perfil público, o cartão da Jornada, a
+  Comunidade e a área dos pais já escondiam a posição nula.
+- Testes: `tests/child-limits.test.tsx`, `tests/ranking-hub.test.tsx` e o fim de
+  `tests/profile-nickname-edit.test.tsx`.
+
 ## Avisos da equipe no Clube e no Mural (28/11/2026, Famílias e Escolas, lote 7)
 
 `ModerationNotices` do member-shell no herói do Clube (pílula branca, ao lado dos Combinados) e ao lado

@@ -19,6 +19,12 @@ import type {
   ProfileAvatarView,
 } from '../avatar/get-avatars-by-profiles.service'
 import type { LeagueEntryView, LeagueMeView } from '../mappers/views'
+import {
+  assertShownInRanking,
+  type FamilyTierReader,
+  generalRankingRefusal,
+  type RankingVisibilityReader,
+} from './general-ranking-access'
 import { adultJourneysFor, badgeOf } from './get-ranking-leaderboard.service'
 
 /**
@@ -38,6 +44,10 @@ export class GetLeagueService {
     private readonly auth: AuthGateway | null,
     private readonly adultProfiles?: AdultProfileRepository,
     private readonly adultJourney?: Pick<AdultJourneyService, 'positions'>,
+    /** O degrau da família (lote 12): só para dar o motivo próprio da recusa. */
+    private readonly familyTier?: FamilyTierReader,
+    /** As chaves dos pais (lote 12): "Deixar <nome> aparecer no ranking". */
+    private readonly parentControls?: RankingVisibilityReader,
   ) {}
 
   /** Colocação 1-based de `userId` na coorte por XP da semana (empate → competition rank). */
@@ -81,9 +91,17 @@ export class GetLeagueService {
     privileged = false,
   ): Promise<LeagueMeView> {
     const now = this.clock()
-    if (privileged || !(await this.repo.hasActiveAudienceAccess(accountId, audience, now))) {
-      throw new AccessDeniedError('Você não tem matrícula ativa nesta vitrine')
+    if (privileged) throw new AccessDeniedError('Você não tem matrícula ativa nesta vitrine')
+    if (!(await this.repo.hasActiveAudienceAccess(accountId, audience, now))) {
+      throw await generalRankingRefusal({
+        familyTier: this.familyTier,
+        accountId,
+        wouldHaveAccess: () =>
+          this.repo.hasActiveAudienceAccess(accountId, audience, now, { ignoreFamilyTier: true }),
+      })
     }
+    // Antes do `ensureTier`: o perfil fora do ranking não ganha lugar na liga da semana.
+    await assertShownInRanking(this.parentControls, userId, audience)
     const today = localDateSaoPaulo(now)
     const weekKey = weeklyPeriodKey(today)
     const tier = await this.ensureTier(userId, accountId, audience, weekKey, now)

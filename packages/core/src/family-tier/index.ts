@@ -1,0 +1,141 @@
+/**
+ * O degrau da família (Famílias e Escolas, lote 12): de que tipo é o acesso de uma CONTA, lido das
+ * matrículas ativas dela. No Kids, o perfil herda o degrau da conta responsável.
+ *
+ * Os três degraus das regras de negócio (REGRAS-DE-NEGOCIO.md, seção 1): só a escola pagando,
+ * o plano pelo código (R$ 69,90) e o plano de R$ 97. Arquipélago, ranking geral e Mural dos
+ * Criadores são só do plano de R$ 97.
+ *
+ * ⚠️ A trava é NEGATIVA: as matrículas antigas não ganham chave nova sozinhas, então o que existe
+ * hoje continua abrindo tudo o que abria. A régua só FECHA para a conta que tem APENAS matrículas
+ * da instituição e/ou do plano pelo código. Qualquer outra matrícula ativa mantém tudo como antes.
+ *
+ * Função pura, sem banco: o Members lê as matrículas e decide aqui. A coorte do ranking repete a
+ * mesma régua em SQL (`gamification.repository.ts` do Members); mudou aqui, mude lá.
+ */
+
+/**
+ * Prefixo do `sourceId` das matrículas pagas pela instituição. Os lotes 16 (vagas) e 29 (grade)
+ * gravam `institution:<id da instituição>:...` (sempre com `sourceKind` `manual`).
+ */
+export const INSTITUTION_SOURCE_PREFIX = 'institution:'
+
+/**
+ * SKU do produto do plano pelo código. O produto nasce no lote 13, no catálogo, com ESTE SKU.
+ *
+ * ⚠️ O plano é um combo (chave-mestra Kids + Estúdio, Pensa, Pinta e Molda): cada componente vira
+ * uma matrícula com o SKU DO COMPONENTE no snapshot (`todos-os-cursos-kids`, `estudio-completo`...),
+ * os mesmos do plano de R$ 97. O que identifica o plano em todas elas é a OFERTA: o slug de toda
+ * oferta do plano começa por este SKU (`plano-familia-codigo-mensal`, `plano-familia-codigo-6-meses`,
+ * na convenção das ofertas da Comunidade). O SKU no snapshot também vale, para um plano sem combo.
+ */
+export const CODE_PLAN_PRODUCT_SKU = 'plano-familia-codigo'
+
+/** Toda oferta do plano pelo código tem slug igual ao SKU ou começando por `<SKU>-`. */
+export const CODE_PLAN_OFFER_SLUG_PREFIX = `${CODE_PLAN_PRODUCT_SKU}-`
+
+/**
+ * Matrículas NEUTRAS: não abrem nem fecham nada na régua. São as visitas ao Mural (só ver e jogar,
+ * nunca publicar), dadas para sempre no fim do presente e do Desafio de 30 dias. Hoje elas não
+ * abrem ranking, Arquipélago nem a publicação no Mural; contadas como "outra matrícula", dariam o
+ * degrau completo a quase toda família que já passou pelo presente ou pelo Desafio.
+ */
+export const FAMILY_TIER_NEUTRAL_COMMUNITY_REFS = [
+  'mural-dos-criadores-visitante',
+  'adult-mural-dos-criadores-visitante',
+] as const
+
+/**
+ * O degrau da conta:
+ * - `nenhum`: sem matrícula que conte (nenhuma ativa, ou só as neutras);
+ * - `instituicao`: só matrículas pagas pela instituição;
+ * - `plano-pelo-codigo`: o plano pelo código (com ou sem as da instituição);
+ * - `completo`: ao menos uma matrícula ativa de outro tipo (o plano de R$ 97, um curso avulso,
+ *   uma ferramenta, um presente, uma cortesia...). Nada fecha.
+ *
+ * Vale o maior degrau em que a família entrou, sem somar. Os ids viajam nas respostas internas do
+ * Members (`familyTier`): id nunca muda; valor novo é acréscimo.
+ */
+export const FAMILY_TIERS = ['nenhum', 'instituicao', 'plano-pelo-codigo', 'completo'] as const
+export type FamilyTier = (typeof FAMILY_TIERS)[number]
+
+export function isFamilyTier(value: unknown): value is FamilyTier {
+  return typeof value === 'string' && (FAMILY_TIERS as readonly string[]).includes(value)
+}
+
+/** O que a régua lê de cada matrícula ATIVA (quem chama já filtrou status e validade). */
+export interface FamilyTierEntitlement {
+  /** `accessType` da matrícula (`course`, `all_kids_courses`, `community`...). */
+  accessType: string
+  /** Origem da concessão (`institution:...`, id do pagamento, `scholarship:...`...). */
+  sourceId: string
+  /** `courseRef` da matrícula: o slug do curso, ou a chave da comunidade no `community`. */
+  courseRef: string | null
+  /** SKU do produto congelado no snapshot. */
+  productSku: string | null
+  /** Slug da oferta congelado no snapshot. */
+  offerSlug: string | null
+}
+
+/** De onde vem uma matrícula, para a régua. */
+export type FamilyTierOrigin = 'instituicao' | 'plano-pelo-codigo' | 'neutra' | 'outra'
+
+export function isInstitutionEntitlementSource(sourceId: string): boolean {
+  return sourceId.startsWith(INSTITUTION_SOURCE_PREFIX)
+}
+
+export function isCodePlanOfferSlug(offerSlug: string | null): boolean {
+  if (!offerSlug) return false
+  return offerSlug === CODE_PLAN_PRODUCT_SKU || offerSlug.startsWith(CODE_PLAN_OFFER_SLUG_PREFIX)
+}
+
+export function familyTierOrigin(entitlement: FamilyTierEntitlement): FamilyTierOrigin {
+  if (isInstitutionEntitlementSource(entitlement.sourceId)) return 'instituicao'
+  if (
+    entitlement.productSku === CODE_PLAN_PRODUCT_SKU ||
+    isCodePlanOfferSlug(entitlement.offerSlug)
+  )
+    return 'plano-pelo-codigo'
+  if (
+    entitlement.accessType === 'community' &&
+    entitlement.courseRef !== null &&
+    (FAMILY_TIER_NEUTRAL_COMMUNITY_REFS as readonly string[]).includes(entitlement.courseRef)
+  )
+    return 'neutra'
+  return 'outra'
+}
+
+/** O degrau da conta a partir das matrículas ATIVAS dela. */
+export function resolveFamilyTier(entitlements: readonly FamilyTierEntitlement[]): FamilyTier {
+  let codePlan = false
+  let institution = false
+  for (const entitlement of entitlements) {
+    const origin = familyTierOrigin(entitlement)
+    if (origin === 'outra') return 'completo'
+    if (origin === 'plano-pelo-codigo') codePlan = true
+    else if (origin === 'instituicao') institution = true
+  }
+  if (codePlan) return 'plano-pelo-codigo'
+  if (institution) return 'instituicao'
+  return 'nenhum'
+}
+
+/**
+ * O degrau deixa o Arquipélago, o ranking geral e o Mural dos Criadores como estavam? Só
+ * `instituicao` e `plano-pelo-codigo` fecham. `nenhum` também é `true`: sem matrícula, a régua
+ * não fecha nada (quem decide é a regra de sempre de cada lugar).
+ */
+export function isFullPlanTier(tier: FamilyTier): boolean {
+  return tier !== 'instituicao' && tier !== 'plano-pelo-codigo'
+}
+
+/** O degrau e o `fullPlan` das respostas internas do Members, numa leitura só. */
+export interface FamilyTierView {
+  familyTier: FamilyTier
+  fullPlan: boolean
+}
+
+export function familyTierView(entitlements: readonly FamilyTierEntitlement[]): FamilyTierView {
+  const familyTier = resolveFamilyTier(entitlements)
+  return { familyTier, fullPlan: isFullPlanTier(familyTier) }
+}

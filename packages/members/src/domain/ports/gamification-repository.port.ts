@@ -395,8 +395,16 @@ export interface GamificationRepository {
     audience: CourseAudience,
     now: Date,
   ): Promise<Map<string, number>>
-  /** A conta tem matrícula ativa que libera a vitrine informada? */
-  hasActiveAudienceAccess(accountId: string, audience: CourseAudience, now: Date): Promise<boolean>
+  /**
+   * A conta tem matrícula ativa que libera a vitrine informada (com a trava do degrau da família,
+   * lote 12)? `ignoreFamilyTier`: a mesma pergunta sem a trava (só para escolher o motivo da recusa).
+   */
+  hasActiveAudienceAccess(
+    accountId: string,
+    audience: CourseAudience,
+    now: Date,
+    options?: { ignoreFamilyTier?: boolean },
+  ): Promise<boolean>
   /**
    * Perfis de gamificação da audiência que pertencem À CONTA (`account_id`) entre os
    * `userIds` pedidos — AUTORIZA + traz xp/streak num só passo (resumo dos filhos na
@@ -472,7 +480,10 @@ export interface GamificationRepository {
     tier: string,
     now: Date,
   ): Promise<void>
-  /** userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. */
+  /**
+   * userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. A chave dos
+   * pais do ranking (lote 12) só vale na semana corrente de `now`: a semana fechada não muda.
+   */
   listLeagueCohort(
     audience: CourseAudience,
     weekKey: string,

@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
+
+O jogo fecha para a CONTA com APENAS matrículas da instituição e/ou do plano pelo código
+(`planoCompleto: false` de `GET /members/internal/arquipelago/degrau`, régua do
+`@sistemazero/core/family-tier`). A criança herda a conta (`contaId`); no adulto, a conta é a pessoa.
+- `Jogador.planoCompleto?` e `decidirAcesso`: `false` bloqueia com `MOTIVO_DO_DEGRAU`
+  (`publico-desligado`, depois de desligado, equipe e público; antes da lista). ⚠️ Motivo novo é
+  contrato do jogo compilado (ver o CLAUDE.md do contrato): por isso o reaproveitado.
+- `DegrauDaFamilia` (`application/degrau-da-familia.ts`, leitura `MembrosHttp.lerDegrau`, prazo
+  2 s): cache de 60 s por conta; ⚠️ falha ABERTA (Members desligado, fora, sem a rota ou com formato
+  estranho = abre, com `arquipelago.degrau.indisponivel` no log, e só tenta de novo 15 s depois).
+  A equipe nunca é consultada.
+- Onde vale: `ServicoDoJogo.acesso` (`/acesso` responde o motivo) e `lerLimiteDaFamilia` (o cartão
+  dos pais some), e a porta `exigirDegrau` (`interfaces/http/degrau.ts`, um `onBeforeHandle` no
+  servidor) antes de TODA outra rota de quem joga: 403 `ACESSO_BLOQUEADO` com o motivo. Fora da
+  porta: `/acesso`, `/cliente/*`, `/admin/*`, o responsável e a equipe; com o jogo já bloqueado pela
+  política, nada é lido no Members. Sem Members configurado, a porta não existe. O caminho é
+  comparado SEM a barra do fim (o Elysia casa `/acesso/` com `/acesso`).
+- Também na semana da família (`ServicoDaFamilia.semana`, dep `degrau.daConta`: a conta sem o
+  degrau completo não tem criança que "vê o jogo") e nas visitas de amigos
+  (`ServicoDasVisitasDeAmigos`, dep `degrau.planoCompleto`: a criança da conta anfitriã sem o degrau
+  não recebe convite nem tem a casa visitável; `veOJogo` virou assíncrono).
+- O formato da resposta (`DegrauDosMembrosSchema`) não é estrito: campo a mais não vira falha (que
+  abriria o jogo).
+- Testes: `tests/unit/acesso.test.ts` (bloco do degrau), `tests/unit/degrau-da-familia.test.ts`
+  (inclui o campo a mais), `tests/unit/degrau-familia-amigos.test.ts` (barra do fim, semana,
+  visitas) e `tests/integration/degrau.test.ts`.
+
 ## Planejamento editorial antes dos cursos, 02/11/2026
 
 O catálogo remoto só inclui cursos publicados. No adulto, ter somente o Cadê como extra

@@ -1,4 +1,10 @@
 import { randomUUID } from 'node:crypto'
+import {
+  CODE_PLAN_OFFER_SLUG_PREFIX,
+  CODE_PLAN_PRODUCT_SKU,
+  FAMILY_TIER_NEUTRAL_COMMUNITY_REFS,
+  INSTITUTION_SOURCE_PREFIX,
+} from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
 import {
   and,
@@ -12,6 +18,9 @@ import {
   isNotNull,
   isNull,
   lt,
+  ne,
+  notInArray,
+  notLike,
   or,
   sql,
   sum,
@@ -33,6 +42,7 @@ import {
   courseBadgeSlugs,
   liveCourseBadgeSlugs,
   liveEncounterBadgeSlugs,
+  localDateSaoPaulo,
   muralCommenterBadgeSlugs,
   pensaDefinitionBadgeSlugs,
   pensaProjectBadgeSlugs,
@@ -49,7 +59,7 @@ import {
   emptyQualifyingByTier,
   type QualifyingByTier,
 } from '../../../domain/gamification/levels'
-import type { MissionGoalType } from '../../../domain/gamification/missions'
+import { type MissionGoalType, weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
 import {
   type AwardInput,
@@ -86,6 +96,7 @@ import {
   leagueMembership,
   missionClaims,
   moradaHouses,
+  parentControls,
   roomInventory,
   userBadges,
   xpEvents,
@@ -115,7 +126,18 @@ function entitlementInAudience(audience: CourseAudience) {
   return and(eq(courses.slug, entitlements.courseRef), eq(courses.audience, audience))
 }
 
-function activeAudienceAccessPredicate(audience: CourseAudience, now: Date) {
+/**
+ * A coorte do ranking e da liga GERAIS: a matrícula ativa que dá acesso à audiência (curso da
+ * audiência ou a chave-mestra dela) E, desde o lote 12 (Famílias e Escolas), a CONTA com o degrau
+ * completo (`accountHasFullPlan`). O ranking da escola (lote 32) não passa por aqui.
+ * `ignoreFamilyTier` tira só a trava do degrau: é a pergunta "a conta teria acesso a esta vitrine
+ * sem a trava?", que escolhe entre `RANKING_NOT_IN_PLAN` e `ACCESS_DENIED`.
+ */
+function activeAudienceAccessPredicate(
+  audience: CourseAudience,
+  now: Date,
+  options: { ignoreFamilyTier?: boolean } = {},
+) {
   return and(
     eq(entitlements.status, 'active'),
     or(isNull(entitlements.expiresAt), gt(entitlements.expiresAt, now)),
@@ -123,7 +145,69 @@ function activeAudienceAccessPredicate(audience: CourseAudience, now: Date) {
       and(eq(entitlements.accessType, 'course'), isNotNull(courses.id)),
       eq(entitlements.accessType, masterAccessType(audience)),
     ),
+    options.ignoreFamilyTier ? undefined : accountHasFullPlan(entitlements.userId, now),
   )
+}
+
+/** Outra leitura da mesma tabela, para a régua do degrau dentro das consultas da coorte. */
+const FULL_PLAN_ALIAS = 'full_plan_entitlements'
+const fullPlanEntitlements = alias(entitlements, FULL_PLAN_ALIAS)
+
+/**
+ * ⚠️ ESPELHO SQL de `familyTierOrigin` (`@sistemazero/core/family-tier`): a matrícula conta como
+ * "outra" (o degrau fica completo, nada fecha) quando NÃO é paga pela instituição (`sourceId`
+ * `institution:...`), NÃO é do plano pelo código (SKU ou oferta do snapshot) e NÃO é uma visita
+ * neutra ao Mural. Mudou a régua no core, mude aqui; `tests/db/ranking-sql.test.ts` confere os dois.
+ */
+function countsAsOtherEntitlement(t: typeof fullPlanEntitlements) {
+  // Só o valor TEXTO conta, como no TypeScript (`typeof snapshot.sku === 'string'`): snapshot
+  // antigo com outro tipo (ou um snapshot que nem é objeto) vira '' e a matrícula conta como outra.
+  const textField = (field: 'sku' | 'offerSlug') =>
+    sql<string>`(case when jsonb_typeof(${t.snapshot} -> ${sql.raw(`'${field}'`)}) = 'string' then ${t.snapshot} ->> ${sql.raw(`'${field}'`)} else '' end)`
+  const sku = textField('sku')
+  const offerSlug = textField('offerSlug')
+  return and(
+    notLike(t.sourceId, `${INSTITUTION_SOURCE_PREFIX}%`),
+    sql<boolean>`${sku} <> ${CODE_PLAN_PRODUCT_SKU}`,
+    sql<boolean>`${offerSlug} <> ${CODE_PLAN_PRODUCT_SKU}`,
+    sql<boolean>`${offerSlug} not like ${`${CODE_PLAN_OFFER_SLUG_PREFIX}%`}`,
+    or(
+      ne(t.accessType, 'community'),
+      isNull(t.courseRef),
+      notInArray(t.courseRef, [...FAMILY_TIER_NEUTRAL_COMMUNITY_REFS]),
+    ),
+  )
+}
+
+/**
+ * A CONTA tem o degrau completo (trava NEGATIVA do lote 12): alguma matrícula ativa que conta
+ * como "outra". Só a conta com APENAS matrículas da instituição e/ou do plano pelo código sai da
+ * coorte; o perfil do Kids herda o degrau da conta (`gamification_profiles.account_id`).
+ */
+function accountHasFullPlan(accountId: typeof entitlements.userId, now: Date) {
+  // O alias dentro do `sql` cru sai só com o nome: o FROM escreve a tabela de verdade e o apelido.
+  return sql<boolean>`exists (select 1 from ${entitlements} as ${sql.identifier(FULL_PLAN_ALIAS)} where ${and(
+    eq(fullPlanEntitlements.userId, accountId),
+    eq(fullPlanEntitlements.status, 'active'),
+    or(isNull(fullPlanEntitlements.expiresAt), gt(fullPlanEntitlements.expiresAt, now)),
+    countsAsOtherEntitlement(fullPlanEntitlements),
+  )})`
+}
+
+/**
+ * A chave dos pais "Deixar <nome> aparecer no ranking" (29/11/2026, Famílias e Escolas, lote 12):
+ * o perfil Kids com `parent_controls.ranking = false` sai do ranking e da liga GERAIS (não aparece
+ * na lista de ninguém e não ocupa posição). Sem linha vale o padrão (aparece). Só no Kids: o
+ * perfil-padrão das contas antigas tem o id da própria conta, e a chave dele não pode tirar o
+ * adulto do ranking adulto. Subconsulta sem correlação: as colunas de dentro são de
+ * `parent_controls`, então o nome sem a tabela também se resolve nela.
+ */
+function shownInRanking(
+  profileId: typeof gamificationProfiles.userId | typeof leagueMembership.userId,
+  audience: CourseAudience,
+) {
+  if (audience !== 'kids') return undefined
+  return sql<boolean>`${profileId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking} = false)`
 }
 
 type AwardTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -1162,9 +1246,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           eq(gamificationProfiles.privileged, false),
           gt(gamificationProfiles.xp, 0),
           inArray(gamificationProfiles.accountId, accountsWithEntitlement),
+          shownInRanking(gamificationProfiles.userId, audience),
         )
 
-        // XP do PERFIL requester (0 se ainda não pontuou).
+        // XP do PERFIL requester (0 se ainda não pontuou). O perfil que os pais tiraram do
+        // ranking não tem posição (nem para ele, nem no perfil público, nem na área dos pais).
         const [profile] = await tx
           .select({ xp: gamificationProfiles.xp })
           .from(gamificationProfiles)
@@ -1172,6 +1258,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             and(
               eq(gamificationProfiles.userId, userId),
               eq(gamificationProfiles.audience, audience),
+              shownInRanking(gamificationProfiles.userId, audience),
             ),
           )
           .limit(1)
@@ -1223,6 +1310,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           eq(gamificationProfiles.audience, input.audience),
           eq(gamificationProfiles.privileged, false),
           inArray(gamificationProfiles.accountId, accountsWithEntitlement),
+          shownInRanking(gamificationProfiles.userId, input.audience),
         )
 
         const currentRanking = tx
@@ -1449,6 +1537,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
               eq(gamificationProfiles.privileged, false),
               gt(gamificationProfiles.xp, 0),
               inArray(gamificationProfiles.accountId, accountsWithEntitlement),
+              shownInRanking(gamificationProfiles.userId, audience),
             ),
           )
         const cohortXp = rows.map((r) => r.xp)
@@ -1471,12 +1560,18 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     accountId: string,
     audience: CourseAudience,
     now: Date,
+    options: { ignoreFamilyTier?: boolean } = {},
   ): Promise<boolean> {
     const [row] = await this.db
       .select({ id: entitlements.id })
       .from(entitlements)
       .leftJoin(courses, entitlementInAudience(audience))
-      .where(and(eq(entitlements.userId, accountId), activeAudienceAccessPredicate(audience, now)))
+      .where(
+        and(
+          eq(entitlements.userId, accountId),
+          activeAudienceAccessPredicate(audience, now, options),
+        ),
+      )
       .limit(1)
     return !!row
   }
@@ -1761,6 +1856,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           eq(leagueMembership.weekKey, weekKey),
           eq(leagueMembership.tier, tier),
           inArray(leagueMembership.accountId, accountsWithEntitlement),
+          // A chave dos pais só tira o perfil da liga da semana CORRENTE: a semana já fechada,
+          // refeita sob demanda pelo `ensureTier`, não muda quando os pais mexem depois.
+          weekKey === weeklyPeriodKey(localDateSaoPaulo(now))
+            ? shownInRanking(leagueMembership.userId, audience)
+            : undefined,
           or(isNull(gamificationProfiles.userId), eq(gamificationProfiles.privileged, false)),
         ),
       )

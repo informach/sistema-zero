@@ -1,3 +1,5 @@
+import type { FamilyTier, FamilyTierView } from '@sistemazero/core/family-tier'
+import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 
 export interface AccessCheckResult {
@@ -9,6 +11,16 @@ export interface AccessCheckResult {
   hasMasterKids: boolean
   /** Chaves de COMUNIDADE ativas (entitlement `community`; o `courseRef` guarda a chave). */
   communities: string[]
+  /**
+   * O degrau da CONTA (lote 12, Famílias e Escolas). O `execute` sempre preenche; opcional só no
+   * tipo, para quem consome no processo (Molda, Estúdio livre) não precisar dele.
+   */
+  familyTier?: FamilyTier
+  /**
+   * `false` = só matrículas da instituição e/ou do plano pelo código: o hub fecha a publicação no
+   * Mural dos Criadores. Campo novo na resposta S2S: o hub anterior o ignora.
+   */
+  fullPlan?: boolean
 }
 
 /**
@@ -57,6 +69,21 @@ export class AccessCheckService {
     const communities = [...new Set(refsByType('community'))]
     const wanted = new Set(courseRefs)
     const grants = [...wanted].filter((ref) => owned.has(ref))
-    return { grants, hasMaster, hasMasterKids, communities }
+    return {
+      grants,
+      hasMaster,
+      hasMasterKids,
+      communities,
+      ...familyTierOfEntitlements(active.map((e) => e.toSnapshot())),
+    }
+  }
+
+  /**
+   * O degrau da família da CONTA (`@sistemazero/core/family-tier`, lote 12), das matrículas
+   * ativas dela. No Kids, quem pergunta passa a conta responsável: o perfil herda o degrau.
+   */
+  async familyTier(accountId: string): Promise<FamilyTierView> {
+    const active = await this.entitlements.listActiveByUser(accountId, this.clock())
+    return familyTierOfEntitlements(active.map((e) => e.toSnapshot()))
   }
 }

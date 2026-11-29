@@ -1011,6 +1011,7 @@ export async function createApplication(env: Env): Promise<Application> {
     kidsJourneyProfiles,
     adultJourney,
     parentControls,
+    accessCheck,
   )
   const getAvatar = new GetAvatarService(avatarRepo, gamificationRepo)
   const getAvatarsByProfiles = new GetAvatarsByProfilesService(
@@ -1027,6 +1028,8 @@ export async function createApplication(env: Env): Promise<Application> {
     new EncryptedRankingCursorCodec(env.GATEWAY_HMAC_SECRET),
     adultProfileRepository,
     adultJourney,
+    accessCheck,
+    parentControls,
   )
   const buyAvatarPart = new BuyAvatarPartService(
     avatarRepo,
@@ -1112,6 +1115,8 @@ export async function createApplication(env: Env): Promise<Application> {
     authGateway,
     adultProfileRepository,
     adultJourney,
+    accessCheck,
+    parentControls,
   )
   const markComplete = new MarkLessonCompleteService(
     checkAccess,
@@ -1394,6 +1399,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ambiente: studioRuntimePolicy
         ? new ArquipelagoRuntimeService(studioRuntimePolicy)
         : undefined,
+      degrau: accessCheck,
       token: env.ARQUIPELAGO_MEMBERS_TOKEN,
     },
     liveMaterials,

@@ -235,6 +235,11 @@ export interface GamificationMeView {
    * adult/kids são separados. Ausente quando o caller não pediu.
    */
   ranking?: { position: number; totalStudents: number }
+  /**
+   * Pediu o ranking e a posição nunca virá por causa do degrau da família (Famílias e Escolas,
+   * lote 12): a conta só tem a instituição e/ou o plano pelo código. Ausente nos outros casos.
+   */
+  rankingNotInPlan?: true
 }
 
 /**

@@ -1073,6 +1073,11 @@ export interface GamificationMeView {
    * separados). Presente só quando pedido com `withRanking` (página de perfil).
    */
   ranking?: { position: number; totalStudents: number }
+  /**
+   * Pediu o ranking e a posição nunca virá: a conta só tem a instituição e/ou o plano pelo código
+   * (Famílias e Escolas, lote 12). A tela diz que o ranking geral não faz parte deste espaço.
+   */
+  rankingNotInPlan?: boolean
 }
 
 /**

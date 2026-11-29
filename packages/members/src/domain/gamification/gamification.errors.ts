@@ -76,3 +76,27 @@ export class StreakFreezeRetiredError extends DomainError {
     super(message)
   }
 }
+
+/**
+ * Ranking e liga GERAIS fora do acesso da conta (Famílias e Escolas, lote 12): a conta tem só
+ * matrículas da instituição e/ou do plano pelo código. Motivo PRÓPRIO, para a tela da criança
+ * mostrar um recado neutro em vez de "tente de novo" (não é falha). → 403.
+ */
+export class RankingNotInPlanError extends DomainError {
+  readonly code = 'RANKING_NOT_IN_PLAN'
+  constructor(message = 'O ranking geral não faz parte deste acesso') {
+    super(message)
+  }
+}
+
+/**
+ * Os pais desligaram "Deixar <nome> aparecer no ranking" (Famílias e Escolas, lote 12): o perfil
+ * está fora do ranking e da liga gerais. Motivo PRÓPRIO, para a tela da criança mostrar um recado
+ * neutro, sem "tente de novo" e sem tom de castigo (não é falha). → 403.
+ */
+export class RankingHiddenByParentError extends DomainError {
+  readonly code = 'RANKING_HIDDEN_BY_PARENT'
+  constructor(message = 'O ranking está desligado para este perfil') {
+    super(message)
+  }
+}

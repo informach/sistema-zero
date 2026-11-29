@@ -5,6 +5,18 @@ Estado canônico em [docs/arquipelago-estado-atual.md](../../docs/arquipelago-es
 Schemas históricos continuam imutáveis. Menções a V11, V18 e outras versões nas seções datadas
 explicam sua introdução, não a versão atual da resposta.
 
+## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
+
+`DegrauDosMembrosSchema` (`membros.ts`): `{degrau, planoCompleto}` de
+`GET /members/internal/arquipelago/degrau`, lido só pelo serviço do jogo. ⚠️ É `z.object`, NÃO
+estrito, de propósito (diferente dos outros formatos do Members): o serviço do jogo falha ABERTO
+quando a leitura não passa no formato, então um campo novo do Members reabriria o jogo para todos.
+Campo a mais é ignorado. `MotivoDeBloqueioSchema`
+NÃO mudou: o jogo compilado valida o `/acesso` com o enum estrito e tem uma frase por motivo, então
+um motivo novo derrubaria o jogo aberto num navegador antigo e pediria frase nova para a criança. O
+serviço reaproveita `publico-desligado` para quem não tem o degrau completo; um motivo próprio
+(por exemplo `plano`) exige frase aprovada nas duas vozes e publicar o bundle junto.
+
 ## Avatar do pack (13/11/2026)
 
 `AvatarDoJogo.slots` é encaixe → id da peça do pack (antes `{asset, color}`; `SlotDoAvatar` saiu).

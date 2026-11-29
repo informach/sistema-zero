@@ -3,7 +3,7 @@
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { BellRing, Clock, Flame, HeartHandshake, MessageCircle } from 'lucide-react'
+import { BellRing, Clock, Flame, HeartHandshake, MessageCircle, Trophy } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -11,7 +11,8 @@ import { toast } from 'sonner'
  * A aba Limites da página do filho (tela B12 da proposta Famílias e Escolas). As chaves valem só
  * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram. Lote 2: a conversa com o
  * Zappy. Lote 3: os dias seguidos e o recado de que a criança sabe que os pais acompanham. Lote 4:
- * o tempo de uso (os últimos 7 dias), o limite por dia e o aviso antes de o tempo acabar.
+ * o tempo de uso (os últimos 7 dias), o limite por dia e o aviso antes de o tempo acabar. Lote 12:
+ * aparecer no ranking (o geral e a liga da semana).
  */
 export function ChildLimits({ profileId, name }: { profileId: string; name: string }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
@@ -160,6 +161,20 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
           on={controls.streak}
           busy={saving !== null}
           onChange={(on) => void save({ streak: on }, 'streak')}
+        />
+      </section>
+
+      <section aria-labelledby="limites-ranking" className="flex flex-col gap-3">
+        <h2 id="limites-ranking" className="sz-display font-extrabold text-lg">
+          Ranking
+        </h2>
+        <LimitSwitch
+          icon={<Trophy className="size-4" aria-hidden="true" />}
+          label={`Deixar ${name} aparecer no ranking`}
+          hint={`Vale para o ranking geral e para a liga da semana. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando na jornada. A posição volta quando você ligar de novo.`}
+          on={controls.ranking}
+          busy={saving !== null}
+          onChange={(on) => void save({ ranking: on }, 'ranking')}
         />
       </section>
 

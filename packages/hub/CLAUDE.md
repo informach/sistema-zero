@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/hub
 
+## O degrau da família no Mural dos Criadores (29/11/2026, Famílias e Escolas, lote 12)
+
+`CourseAccessResult.fullPlan?` (o adaptador lê do access-check do members; só o `false` explícito
+fecha, members anterior sem o campo = `true`). `assertNotVisitorOnly` do `ShowcaseService` recusa
+(403 `PostingNotAllowedError`) a publicação Kids da conta com APENAS matrículas da instituição e/ou
+do plano pelo código, nas três rotas de vitrine (aula, Estúdio com aula e Estúdio livre, inclusive
+`prepare` e `update`). A equipe (`privileged`) passa; a publicação da oficina ao vivo
+(`liveWorkspace`) e a Mostra adulta não passam por esta guarda. Ler, comentar e reagir seguem o
+`accessConfig` do espaço. Testes: `tests/integration/showcase-family-tier.test.ts` e o caso novo em
+`tests/unit/members-gateway.test.ts`.
+
 ## Retorno da moderação e pedido de revisão (28/11/2026, Famílias e Escolas, lote 7; ECA Digital)
 
 - Migration `0025_moderation_feedback`: `moderated_at`/`moderation_reason` em `threads` e `comments`

@@ -59,6 +59,54 @@ describe('aba Limites', () => {
     expect((chave as HTMLInputElement).checked).toBe(true)
   })
 
+  test('ranking (lote 12): desliga ao tocar, uma gravação por vez, e volta se não gravar', async () => {
+    let resolvePut: (res: Response) => void = () => {}
+    const calls = serve((_url, init) =>
+      init?.method === 'PUT'
+        ? new Promise<Response>((resolve) => {
+            resolvePut = resolve
+          })
+        : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
+    )
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
+    const ranking = await screen.findByRole('switch', {
+      name: /Deixar Gabriel aparecer no ranking/,
+    })
+    expect((ranking as HTMLInputElement).checked).toBe(true)
+    expect(document.body.textContent).toContain('o XP continua contando na jornada')
+
+    fireEvent.click(ranking)
+    await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
+    const put = calls.find((call) => call.init?.method === 'PUT')
+    expect(put?.url).toBe(`/api/parents/children/${PERFIL}/controls`)
+    expect(JSON.parse(String(put?.init?.body))).toEqual({ ranking: false })
+    // Enquanto grava, as outras chaves esperam (uma gravação por vez).
+    const zappy = screen.getByRole('switch', { name: /conversar com o Zappy/ }) as HTMLInputElement
+    expect(zappy.disabled).toBe(true)
+    fireEvent.click(zappy)
+    expect(calls.filter((call) => call.init?.method === 'PUT')).toHaveLength(1)
+
+    // O servidor recusa: a chave volta a ligada.
+    resolvePut(Response.json({ error: { code: 'X' } }, { status: 503 }))
+    await waitFor(() => expect((ranking as HTMLInputElement).disabled === false).toBe(true))
+    expect((ranking as HTMLInputElement).checked).toBe(true)
+  })
+
+  test('ranking desligado na leitura aparece desligado e liga ao tocar', async () => {
+    const calls = serve((_url, init) =>
+      init?.method === 'PUT'
+        ? Response.json({ controls: DEFAULT_PARENT_CONTROLS })
+        : Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, ranking: false } }),
+    )
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
+    const ranking = await screen.findByRole('switch', { name: /aparecer no ranking/ })
+    expect((ranking as HTMLInputElement).checked).toBe(false)
+    fireEvent.click(ranking)
+    await waitFor(() => expect((ranking as HTMLInputElement).checked === true).toBe(true))
+    const put = calls.find((call) => call.init?.method === 'PUT')
+    expect(JSON.parse(String(put?.init?.body))).toEqual({ ranking: true })
+  })
+
   test('sem conseguir ler, diz que não abriu (não finge uma chave)', async () => {
     serve(() => Response.json({ error: { code: 'X' } }, { status: 503 }))
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)

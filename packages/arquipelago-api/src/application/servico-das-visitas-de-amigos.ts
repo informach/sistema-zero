@@ -23,6 +23,7 @@ import {
   type RepositorioDasVisitasDeAmigos,
   VisitasDeAmigosDesligadasError,
 } from '../domain/visitas-de-amigos.port'
+import type { DegrauDaFamilia } from './degrau-da-familia'
 import { AcessoBloqueadoError, IrmaoNaoEncontradoError, SomenteLeituraError } from './erros'
 import { obraEstendidaNaVisita } from './obra-na-visita'
 
@@ -45,6 +46,12 @@ export class ServicoDasVisitasDeAmigos {
       obras?: Pick<RepositorioDaObraEstendida, 'ler'> | null
       logger?: Logger
       agora?: () => Date
+      /**
+       * O degrau da família (lote 12): a criança da conta só com a instituição e/ou o plano pelo
+       * código não vê o jogo, então não recebe convite nem tem a casa visitável. Ausente, nada
+       * fecha por ele.
+       */
+      degrau?: Pick<DegrauDaFamilia, 'planoCompleto'>
     },
   ) {}
 
@@ -57,15 +64,20 @@ export class ServicoDasVisitasDeAmigos {
     return p.visitasDeOutrasCriancas
   }
 
-  /** A criança da conta, que vê o jogo pela mesma decisão de quando ela abre. */
-  private veOJogo(contaId: string, equipe: boolean, perfilId: string): boolean {
-    return decidirAcesso(this.deps.politica, {
+  /**
+   * A criança da conta, que vê o jogo pela mesma decisão de quando ela abre: a política e o degrau
+   * da família da conta (lote 12; a equipe nunca é consultada).
+   */
+  private async veOJogo(contaId: string, equipe: boolean, perfilId: string): Promise<boolean> {
+    const liberado = decidirAcesso(this.deps.politica, {
       id: perfilId,
       publico: 'kids',
       contaId,
       equipe,
       somenteLeitura: false,
     }).liberado
+    if (!liberado || equipe || !this.deps.degrau) return liberado
+    return this.deps.degrau.planoCompleto(contaId)
   }
 
   // ── A área dos pais ────────────────────────────────────────────────────────────────────────
@@ -87,7 +99,7 @@ export class ServicoDasVisitasDeAmigos {
     if (r.somenteLeitura) throw new SomenteLeituraError()
     if (!(await this.ligado(r.contaId))) throw new VisitasDeAmigosDesligadasError()
     const daConta = await this.deps.familia.perfisDaConta(r.contaId, [perfilId])
-    if (!daConta.includes(perfilId) || !this.veOJogo(r.contaId, r.equipe, perfilId))
+    if (!daConta.includes(perfilId) || !(await this.veOJogo(r.contaId, r.equipe, perfilId)))
       throw new IrmaoNaoEncontradoError()
     const codigo = randomBytes(24).toString('base64url')
     const ok = await this.deps.repo.gerarConvite(
@@ -148,7 +160,7 @@ export class ServicoDasVisitasDeAmigos {
     for (const c of casas) {
       if (!c.conviteAtivo || c.contaAnfitria === null) continue
       if (!(await this.ligado(c.contaAnfitria))) continue
-      if (!this.veOJogo(c.contaAnfitria, false, c.perfilAnfitriao)) continue
+      if (!(await this.veOJogo(c.contaAnfitria, false, c.perfilAnfitriao))) continue
       if (c.perfilAnfitriao === jogador.id) continue
       validas.push(c)
     }

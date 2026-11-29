@@ -7,6 +7,12 @@ export interface CourseAccessResult {
   hasMasterKids: boolean
   /** Chaves de COMUNIDADE ativas (entitlement `community`) — gatear `community_gated`. */
   communities: string[]
+  /**
+   * O degrau da família da CONTA (29/11/2026, Famílias e Escolas, lote 12). `false` = só
+   * matrículas da instituição e/ou do plano pelo código: publicar no Mural dos Criadores fecha.
+   * Ausente (members anterior ou falso de teste) = nada fecha (trava negativa).
+   */
+  fullPlan?: boolean
 }
 
 /** Argumentos da checagem de elegibilidade da vitrine (Mural). */

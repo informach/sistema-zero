@@ -1589,6 +1589,8 @@ export class FakeMembersGateway implements MembersGateway {
   mastersKids = new Set<string>()
   /** userId → chaves de comunidade ativas (entitlement `community`). */
   communitiesByUser = new Map<string, Set<string>>()
+  /** Contas SEM o degrau completo (lote 12: só instituição e/ou plano pelo código). */
+  withoutFullPlan = new Set<string>()
   calls = 0
   /** Elegibilidade da vitrine: default ELEGÍVEL/kids; sobrescreva por teste. */
   showcaseEligibility: ShowcaseEligibilityResult = {
@@ -1614,6 +1616,7 @@ export class FakeMembersGateway implements MembersGateway {
       hasMaster: this.masters.has(userId),
       hasMasterKids: this.mastersKids.has(userId),
       communities: [...(this.communitiesByUser.get(userId) ?? [])],
+      fullPlan: !this.withoutFullPlan.has(userId),
     }
   }
 

@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/core
 
+## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
+
+Subpath novo `@sistemazero/core/family-tier` (registrado no `package.json`): a régua PURA do
+degrau da CONTA a partir das matrículas ATIVAS (quem chama filtra status e validade).
+- Constantes: `INSTITUTION_SOURCE_PREFIX = 'institution:'` (o `sourceId` que os lotes 16 e 29
+  gravam, `institution:<id>:...`) e `CODE_PLAN_PRODUCT_SKU = 'plano-familia-codigo'` (o SKU que o
+  lote 13 dá ao produto do plano pelo código). ⚠️ O plano é um combo e cada componente leva o SKU
+  DELE no snapshot; o que marca o plano em todas as matrículas é a oferta: slug igual ao SKU ou
+  começando por `CODE_PLAN_OFFER_SLUG_PREFIX` (`plano-familia-codigo-mensal`, `-6-meses`).
+- `familyTierOrigin` (`instituicao`, `plano-pelo-codigo`, `neutra` = as visitas ao Mural de
+  `FAMILY_TIER_NEUTRAL_COMMUNITY_REFS`, ou `outra`), `resolveFamilyTier` → `FAMILY_TIERS`
+  (`nenhum`, `instituicao`, `plano-pelo-codigo`, `completo`; vale o maior, sem somar),
+  `isFullPlanTier` (só `instituicao` e `plano-pelo-codigo` fecham) e `familyTierView`
+  (`{familyTier, fullPlan}`, o formato das respostas internas do Members).
+- ⚠️ Trava NEGATIVA: qualquer matrícula ativa `outra` mantém tudo como antes. A coorte do ranking
+  repete a régua em SQL (`members/.../gamification.repository.ts`, `countsAsOtherEntitlement`): mudou
+  aqui, mude lá. As constantes não podem ter curinga de LIKE (o teste confere).
+- Teste: `tests/family-tier.test.ts`.
+
 ## Convites e pessoas da instituição (28/11/2026, Famílias e Escolas, lote 11)
 
 `@sistemazero/core/institutions` ganhou os tipos do contrato do lote 11

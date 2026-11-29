@@ -1,10 +1,12 @@
 import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { Trophy } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
+import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
   checkStudioAccessReadonly,
   getGamificationReadonly,
@@ -33,8 +35,12 @@ export default async function RankingPage() {
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
   ])
-  const ranking = rankingRes?.status === 200 ? (rankingRes.body ?? null) : null
-  const league = leagueRes?.status === 200 ? (leagueRes.body ?? null) : null
+  // Lote 12: "fora do acesso desta conta" e "os pais desligaram o ranking" são recados neutros,
+  // não "Placar em pausa".
+  const rankingRead = readScoreboard<RankingLeaderboardView>(rankingRes)
+  const leagueRead = readScoreboard<LeagueMeView>(leagueRes)
+  const ranking = rankingRead.state === 'ok' ? rankingRead.data : null
+  const league = leagueRead.state === 'ok' ? leagueRead.data : null
   const canPublish = canOpenFreeStudio(
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
     kidsJourneyAccess(gamRes?.status === 200 ? gamRes.body : null),
@@ -58,6 +64,11 @@ export default async function RankingPage() {
         }
         initialRanking={ranking}
         league={league}
+        rankingOutside={rankingRead.state === 'not-in-plan'}
+        leagueOutside={leagueRead.state === 'not-in-plan'}
+        hiddenByParent={
+          rankingRead.state === 'hidden-by-parent' || leagueRead.state === 'hidden-by-parent'
+        }
         canPublish={canPublish}
       />
     </>

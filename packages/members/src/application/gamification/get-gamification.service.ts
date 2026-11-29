@@ -15,6 +15,7 @@ import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query
 import { creatorStudentLevel, kidsStudentLevel } from '../kids-journey/kids-student-level'
 import type { GamificationMeView } from '../mappers/views'
 import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+import { type FamilyTierReader, outsideRankingByFamilyTier } from './general-ranking-access'
 
 /**
  * Perfil de gamificação do aluno NA VITRINE pedida (XP/streak/badges são
@@ -34,6 +35,8 @@ export class GetGamificationService {
     private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
     /** Chaves dos pais: sem elas (testes antigos), nada é filtrado. */
     private readonly parentControls?: Pick<ParentControlsService, 'forChild'>,
+    /** O degrau da família (lote 12): diz `rankingNotInPlan` quando a posição nunca virá. */
+    private readonly familyTier?: FamilyTierReader,
   ) {}
 
   async execute(
@@ -101,6 +104,20 @@ export class GetGamificationService {
         opts.audience === 'adult' ? this.adultJourney?.get(userId, opts.privileged) : null,
       ],
     )
+    // Sem posição: se é o degrau da família (a conta só com a instituição e/ou o plano pelo código),
+    // a tela do perfil diz que o ranking geral não faz parte deste espaço, sem convite a praticar.
+    const rankingAccount = wantsRanking && !ranking ? accountId : null
+    const rankingNotInPlan =
+      rankingAccount !== null
+        ? await outsideRankingByFamilyTier({
+            familyTier: this.familyTier,
+            accountId: rankingAccount,
+            wouldHaveAccess: () =>
+              this.repo.hasActiveAudienceAccess(rankingAccount, opts.audience, now, {
+                ignoreFamilyTier: true,
+              }),
+          })
+        : false
     const today = localDateSaoPaulo(now)
     const unlockedBySlug = new Map(badges.map((b) => [b.badgeSlug, b.unlockedAt]))
     const onVacation =
@@ -163,6 +180,7 @@ export class GetGamificationService {
       ...(journey ? { journey } : {}),
       ...(studioUnlockRevision ? { studioUnlockRevision } : {}),
       ...(ranking ? { ranking } : {}),
+      ...(rankingNotInPlan ? { rankingNotInPlan: true as const } : {}),
     }
   }
 }

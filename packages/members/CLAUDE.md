@@ -1,5 +1,81 @@
 # CLAUDE.md — @sistemazero/members
 
+## O degrau da família e as travas (29/11/2026, Famílias e Escolas, lote 12)
+
+A régua é a do core (`@sistemazero/core/family-tier`), sempre pela CONTA (o perfil Kids herda a
+conta responsável). Trava NEGATIVA: só a conta com APENAS matrículas da instituição
+(`sourceId` `institution:...`) e/ou do plano pelo código (oferta `plano-familia-codigo*`) perde o
+Arquipélago, o ranking/liga gerais e a publicação no Mural dos Criadores; qualquer outra matrícula
+ativa mantém tudo. A visita ao Mural (`mural-dos-criadores-visitante`) é neutra.
+- `domain/entitlement/family-tier.ts`: `familyTierEntitlementOf` (matrícula → o que a régua lê:
+  `accessType`, `sourceId`, `courseRef`, `snapshot.sku`, `snapshot.offerSlug`) e
+  `familyTierOfEntitlements`.
+- `AccessCheckService.execute` devolve também `familyTier` e `fullPlan` (o hub lê no
+  `/members/internal/access-check`; campos novos, opcionais no tipo) e ganhou `familyTier(conta)`.
+- `GET /members/internal/arquipelago/degrau?accountId=` (token `ARQUIPELAGO_MEMBERS_TOKEN`, dep
+  `degrau`; sem ela, 424) → `{degrau, planoCompleto}` (`DegrauDosMembrosSchema`). Rota nova, e não
+  campo no `/jogador`: aquele formato é estrito no serviço do jogo.
+- Coorte do ranking e da liga GERAIS (`activeAudienceAccessPredicate`, usado por `getRanking`,
+  `listRanking`, `rankProfiles`, `hasActiveAudienceAccess` e `listLeagueCohort`): além da matrícula
+  da audiência, `accountHasFullPlan` (EXISTS sobre `entitlements` com o apelido
+  `full_plan_entitlements`; ⚠️ dentro do `sql` cru o apelido sai só com o nome, por isso o FROM
+  escreve a tabela e o apelido). `countsAsOtherEntitlement` espelha `familyTierOrigin`: SKU e
+  oferta só valem quando o valor no snapshot é TEXTO (`jsonb_typeof(...) = 'string'`, como o
+  `typeof` do TypeScript; snapshot antigo com outro tipo, ou que nem é objeto, conta como outra). O
+  falso em memória (`accountHasActiveAudienceAccess`) aplica a mesma régua do core.
+- **Motivo próprio da recusa (revisão do lote):** `GetLeagueService` e
+  `GetRankingLeaderboardService` (dep nova `familyTier`, o `AccessCheckService`) respondem **403
+  `RANKING_NOT_IN_PLAN`** (`RankingNotInPlanError`) quando a conta está fora da coorte por causa do
+  degrau (`generalRankingRefusal`, `application/gamification/general-ranking-access.ts`); sem
+  matrícula segue `ACCESS_DENIED`. A tela da criança mostra um recado neutro em vez de "Placar em
+  pausa" (CLAUDE.md do Kids). Teste: `tests/integration/ranking-not-in-plan.test.ts`.
+  - ⚠️ `RANKING_NOT_IN_PLAN` só quando a conta TERIA acesso àquela vitrine sem a trava
+    (`outsideRankingByFamilyTier`: degrau não completo E `hasActiveAudienceAccess(..., {
+    ignoreFamilyTier: true })`, o predicado de sempre sem o `accountHasFullPlan`). A conta do plano
+    pelo código (Kids) pedindo o ranking adulto segue `ACCESS_DENIED` (revisão da chave do ranking).
+  - **"Meu perfil" (`/gamification/me?ranking=true`):** sem posição por causa do degrau, a leitura
+    devolve `rankingNotInPlan: true` (`GetGamificationService`, dep nova `familyTier` = o
+    `AccessCheckService`; só consulta quando pediu o ranking e ele veio nulo; falha = sem o campo).
+    A tela mostra o recado do `/ranking` em vez do convite a praticar.
+- Não regressão: `tests/fixtures/family-tier-cases.ts` grava cada tipo de matrícula de hoje pelos
+  serviços de produção (compra, assinatura, equipe, presente, legado) e os casos novos;
+  `tests/unit/family-tier-regression.test.ts` (rota do degrau, access-check e coorte em memória) e
+  o SQL real no fim de `tests/db/ranking-sql.test.ts` (`TEST_DATABASE_URL`).
+- **A chave dos pais "Deixar <nome> aparecer no ranking"** (`parent_controls.ranking`, do lote 2;
+  sem linha = aparece). Desligada, o PERFIL sai do ranking e da liga GERAIS para os outros:
+  `shownInRanking` (`gamification.repository.ts`, subconsulta sem correlação
+  `user_id not in (select user_id from parent_controls where ranking = false)`) entra em
+  `getRanking` (coorte E o próprio perfil: `null`), `listRanking`, `rankProfiles` e
+  `listLeagueCohort`; não aparece na lista de ninguém e não ocupa posição (quem estava atrás sobe).
+  ⚠️ Só no Kids: o perfil-padrão das contas antigas tem o id da conta, e a chave dele não pode tirar
+  o adulto do ranking adulto. O falso em memória espelha (`hiddenFromRanking`, lê o
+  `InMemoryParentControlsRepository` passado em `sources.parentControls`).
+  - Para a própria criança, `GetLeagueService` e `GetRankingLeaderboardService` (dep nova
+    `parentControls`, o `ParentControlsService`) respondem **403 `RANKING_HIDDEN_BY_PARENT`**
+    (`RankingHiddenByParentError`, `assertShownInRanking` em `general-ranking-access.ts`), depois da
+    conferência de acesso e, na liga, ANTES do `ensureTier` (o perfil fora não ganha lugar na liga).
+    Falha ao ler as chaves sobe (a tela tenta de novo), como na gamificação.
+  - Onde mais a posição some (decisão do lote): o perfil público e o "Meu perfil"
+    (`/gamification/me?ranking=true`) recebem `ranking` nulo (o `getRanking`); a área dos pais
+    (`children-stats`) devolve `rankingPosition: null` para essa criança. O ranking do Admin
+    (`/admin/gamification/ranking`) mostra o mesmo placar das crianças, sem ela. XP, sequência,
+    conquistas e moedas continuam iguais; ligar de novo devolve a posição na hora.
+  - **Liga: só a semana CORRENTE.** O `listLeagueCohort` aplica a chave só quando a semana pedida
+    é a corrente de `now` (`weeklyPeriodKey(localDateSaoPaulo(now))`). A semana já fechada, que o
+    `ensureTier` refaz sob demanda para promover/rebaixar, não muda quando os pais mexem depois
+    (quem resolvesse antes e depois da troca veria tamanhos e posições diferentes). O perfil que
+    estava na liga daquela semana conta nela; a matrícula da conta continua lida no `now`, como
+    antes do lote (deriva antiga, aceita).
+  - **Paginação do ranking geral: deriva aceita.** O cursor amarra o XP ao instantâneo MVCC da
+    primeira página, mas a coorte (matrículas, degrau e esta chave) é lida a cada página: os pais
+    ligarem ou desligarem entre a página 1 e a 2 desloca as posições, como uma matrícula que vence
+    no meio. Amarrar a visibilidade ao instantâneo pediria o histórico de `parent_controls`; não
+    vale o custo para uma lista que a criança relê ao voltar.
+  - Testes: `tests/integration/ranking-hidden-by-parent.test.ts` (inclui a semana fechada) e o
+    SQL real em `tests/db/ranking-sql.test.ts` ("chave dos pais no ranking e na liga gerais", com a
+    semana corrente e a anterior; o `ensureTables` aplica a `0177` e cria `league_membership`
+    quando faltam; no "degrau da família", `ignoreFamilyTier` = a régua de antes em cada caso).
+
 ## O Mapa de habilidades: a soma e a cobertura (28/11/2026, Famílias e Escolas, lote 6)
 
 - **Soma por criança:** `LearningRepository.skillFacts` lê as partes concluídas

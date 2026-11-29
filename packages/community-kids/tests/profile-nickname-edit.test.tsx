@@ -114,3 +114,36 @@ describe('Meu perfil: a criança edita o próprio apelido', () => {
     expect(screen.getByText(/Mural, no Clube e no ranking/)).toBeTruthy()
   })
 })
+
+describe('Meu perfil: o ranking desligado pelos pais (lote 12)', () => {
+  const montar = (rankingOff: 'not-in-plan' | 'hidden-by-parent' | null) =>
+    render(
+      <ProfileClient
+        profile={perfil()}
+        ranking={null}
+        rankingOff={rankingOff}
+        level={null}
+        levelHint={null}
+        avatarPhotoUrl={null}
+      />,
+    )
+
+  it('sem posição por causa da chave: recado neutro, sem o convite a praticar', () => {
+    montar('hidden-by-parent')
+    expect(screen.getByText('O ranking está desligado para você agora')).toBeTruthy()
+    expect(screen.queryByText('Continue praticando para entrar no ranking!') === null).toBe(true)
+  })
+
+  it('sem posição por falta de XP: o convite de sempre', () => {
+    montar(null)
+    expect(screen.getByText('Continue praticando para entrar no ranking!')).toBeTruthy()
+  })
+
+  it('fora do acesso da conta (só a instituição ou o código): o recado do /ranking, sem promessa', () => {
+    montar('not-in-plan')
+    expect(screen.getByText('O ranking geral não faz parte deste espaço')).toBeTruthy()
+    expect(screen.queryByText('Continue praticando para entrar no ranking!') === null).toBe(true)
+    const texto = document.body.textContent ?? ''
+    expect(/plano|assin|compr|R\$|pagar|oferta/i.test(texto)).toBe(false)
+  })
+})

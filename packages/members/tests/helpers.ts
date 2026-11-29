@@ -249,6 +249,9 @@ export function buildApp(
   const avatar = new InMemoryAvatarRepository()
   const room = new InMemoryRoomRepository()
   const studioUnlocks = new InMemoryStudioUnlockRepository()
+  // Chaves dos pais (lote 2 de Famílias e Escolas): a posse do perfil é semeada no teste. A
+  // gamificação lê a chave do ranking (lote 12), como o SQL lê `parent_controls`.
+  const parentControlsRepo = new InMemoryParentControlsRepository()
   // gamification recebe avatar/room p/ a compra ATÔMICA (spendCoins concede a posse junto).
   const gamification = new InMemoryGamificationRepository({
     entitlements,
@@ -256,6 +259,7 @@ export function buildApp(
     avatar,
     room,
     studioUnlocks,
+    parentControls: parentControlsRepo,
   })
   const adultProfileRepository = new InMemoryAdultProfileRepository()
   const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
@@ -297,8 +301,6 @@ export function buildApp(
   // Curso ao vivo: as vagas (grants) das oficinas, semeáveis por teste.
   const liveLessonAccess = new InMemoryLiveLessonAccess(courses)
   const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
-  // Chaves dos pais (lote 2 de Famílias e Escolas): a posse do perfil é semeada no teste.
-  const parentControlsRepo = new InMemoryParentControlsRepository()
   const parentControls = new ParentControlsService(parentControlsRepo, clock)
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()
@@ -423,6 +425,8 @@ export function buildApp(
     new EncryptedRankingCursorCodec(WEBHOOK_SECRET),
     adultProfileRepository,
     adultJourney,
+    accessCheck,
+    parentControls,
   )
 
   const env = {
@@ -708,6 +712,7 @@ export function buildApp(
         kidsJourneyProfiles,
         adultJourney,
         parentControls,
+        accessCheck,
       ),
       getChallenge: new GetChallengeService(gamification, challengeConfig, clock),
       getStudioUnlocks,
@@ -734,6 +739,8 @@ export function buildApp(
         authGateway,
         adultProfileRepository,
         adultJourney,
+        accessCheck,
+        parentControls,
       ),
       getRankingLeaderboard,
       childrenStats: new GetChildrenStatsService(

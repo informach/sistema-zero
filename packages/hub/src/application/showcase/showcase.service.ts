@@ -434,7 +434,15 @@ export class ShowcaseService {
     }
   }
 
-  /** O curso presenteado pode ser concluído, mas sua visita ao Mural não autoriza publicar. */
+  /**
+   * Quem pode publicar no Mural dos Criadores (Kids), além da elegibilidade do projeto:
+   * - o curso presenteado pode ser concluído, mas a visita ao Mural não autoriza publicar;
+   * - degrau da família (29/11/2026, Famílias e Escolas, lote 12): a conta com APENAS matrículas
+   *   da instituição e/ou do plano pelo código não publica (o Mural dos Criadores é do plano de
+   *   R$ 97). Trava negativa: `fullPlan` ausente (members anterior) não fecha nada.
+   * A equipe (`privileged`) passa; a publicação da oficina ao vivo (`liveWorkspace`) não chama
+   * esta guarda (a vaga da oficina é um produto à parte, por criança).
+   */
   private async assertNotVisitorOnly(
     actor: Actor,
     audience: 'adult' | 'kids' = 'kids',
@@ -458,6 +466,10 @@ export class ShowcaseService {
     )
       throw new PostingNotAllowedError(
         'O acesso de visitante permite ver e jogar, mas não publicar no Mural',
+      )
+    if (access.fullPlan === false)
+      throw new PostingNotAllowedError(
+        'Publicar no Mural dos Criadores não está disponível no acesso desta conta',
       )
   }
 

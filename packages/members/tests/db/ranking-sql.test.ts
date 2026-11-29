@@ -1,10 +1,25 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
+  CODE_PLAN_PRODUCT_SKU,
+  INSTITUTION_SOURCE_PREFIX,
+  isFullPlanTier,
+} from '@sistemazero/core/family-tier'
+import type { EntitlementState } from '../../src/domain/entitlement/entitlement.aggregate'
+import { familyTierOfEntitlements } from '../../src/domain/entitlement/family-tier'
+import { localDateSaoPaulo } from '../../src/domain/gamification/gamification'
+import { weeklyPeriodKey } from '../../src/domain/gamification/missions'
+import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import {
+  buildFamilyTierCases,
+  FAMILY_TIER_COURSES,
+  FAMILY_TIER_NOW,
+  type FamilyTierCase,
+} from '../fixtures/family-tier-cases'
 import { prepareTestDatabase } from './test-database'
 
 const testDatabaseUrl = await prepareTestDatabase()
@@ -372,4 +387,374 @@ async function ensureTables(conn: DbConnection) {
   await conn.sql.unsafe(
     'create unique index if not exists mission_claims_user_mission_period_uq on members.mission_claims (user_id, audience, mission_slug, period_key)',
   )
+
+  // A coorte do Kids lê a chave dos pais (lote 12): a tabela vem da migration de verdade.
+  const [parentControlsTable] =
+    await conn.sql`select to_regclass('members.parent_controls') as name`
+  if (!parentControlsTable?.name) {
+    const ddl = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0177_parent_controls.sql',
+        import.meta.url,
+      ),
+    ).text()
+    await conn.sql.unsafe(ddl.replaceAll('--> statement-breakpoint', ''))
+  }
+
+  await conn.sql.unsafe(
+    'create table if not exists members.league_membership (id uuid primary key)',
+  )
+  for (const column of [
+    'user_id uuid not null',
+    'account_id uuid not null',
+    "audience text not null default 'kids'",
+    "week_key text not null default ''",
+    "tier text not null default 'bronze'",
+    'created_at timestamptz not null default now()',
+  ]) {
+    await conn.sql.unsafe(
+      `alter table members.league_membership add column if not exists ${column}`,
+    )
+  }
 }
+
+describe.skipIf(!testDatabaseUrl)(
+  'chave dos pais no ranking e na liga gerais (lote 12, SQL real)',
+  () => {
+    const now = new Date('2026-11-29T12:00:00.000Z')
+    const at = now.toISOString()
+    const suffix = randomUUID().slice(0, 8)
+    // A chave só mexe na liga da semana CORRENTE; a semana anterior serve de semana fechada.
+    const weekKey = weeklyPeriodKey(localDateSaoPaulo(now))
+    const prevWeekKey = 'w:2026-11-16'
+    const kidsCourseId = randomUUID()
+    const adultCourseId = randomUUID()
+    const family = randomUUID()
+    const otherFamily = randomUUID()
+    const adultAccount = randomUUID()
+    const hidden = randomUUID()
+    const sibling = randomUUID()
+    const other = randomUUID()
+    const accounts = [family, otherFamily, adultAccount]
+    const profiles = [hidden, sibling, other, adultAccount]
+    let conn: DbConnection
+    let repo: DrizzleGamificationRepository
+
+    const setRanking = (userId: string, accountId: string, ranking: boolean) => conn.sql`
+    insert into members.parent_controls (user_id, account_id, ranking, updated_by, updated_at)
+    values (${userId}, ${accountId}, ${ranking}, ${accountId}, ${at})
+    on conflict (user_id) do update set ranking = excluded.ranking`
+    const positionIn = async (userId: string) => {
+      const page = await repo.listRanking({
+        audience: 'kids',
+        now,
+        limit: 10,
+        offset: 0,
+        userIds: [hidden, sibling, other],
+      })
+      return page.entries.find((entry) => entry.userId === userId)?.position ?? null
+    }
+
+    beforeAll(async () => {
+      conn = createDbConnection(testDatabaseUrl as string)
+      await conn.sql`create schema if not exists members`
+      await ensureTables(conn)
+      repo = new DrizzleGamificationRepository(conn.db)
+      for (const [id, audience] of [
+        [kidsCourseId, 'kids'],
+        [adultCourseId, 'adult'],
+      ] as const) {
+        await conn.sql`
+        insert into members.courses
+          (id, slug, title, status, audience, level, track, sequential_lock, created_at, updated_at)
+        values
+          (${id}, ${`chave-${audience}-${suffix}`}, 'Chave', 'published', ${audience}, 'iniciante',
+           '2d', true, ${at}, ${at})`
+      }
+      for (const [account, audience] of [
+        [family, 'kids'],
+        [otherFamily, 'kids'],
+        [adultAccount, 'adult'],
+      ] as const) {
+        await conn.sql`
+        insert into members.entitlements
+          (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
+           status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at,
+           updated_at)
+        values
+          (${randomUUID()}, 0, ${account}, ${randomUUID()}, 'course', 'course',
+           ${`chave-${audience}-${suffix}`}, ${JSON.stringify({ name: 'Chave' })}::jsonb, 'active',
+           'manual', ${randomUUID()}, ${at}, null, ${randomUUID()}, ${at}, ${at})`
+      }
+      for (const [userId, accountId, audience, xp] of [
+        [hidden, family, 'kids', 100],
+        [sibling, family, 'kids', 60],
+        [other, otherFamily, 'kids', 30],
+        [adultAccount, adultAccount, 'adult', 20],
+      ] as const) {
+        await conn.sql`
+        insert into members.gamification_profiles
+          (id, user_id, account_id, audience, xp, streak_current, streak_best,
+           last_activity_date, privileged, coin_balance, coins_earned_today,
+           lifetime_coins_earned, streak_freezes, created_at, updated_at)
+        values
+          (${randomUUID()}, ${userId}, ${accountId}, ${audience}, ${xp}, 1, 1, '2026-11-29', false,
+           0, 0, 0, 0, ${at}, ${at})`
+      }
+      for (const [userId, accountId] of [
+        [hidden, family],
+        [sibling, family],
+        [other, otherFamily],
+      ] as const) {
+        for (const week of [prevWeekKey, weekKey])
+          await conn.sql`
+          insert into members.league_membership (id, user_id, account_id, audience, week_key, tier, created_at)
+          values (${randomUUID()}, ${userId}, ${accountId}, 'kids', ${week}, 'bronze', ${at})`
+      }
+      // O irmão tem a linha gravada com a chave ligada; o colega nem tem linha (vale o padrão).
+      await setRanking(sibling, family, true)
+    })
+
+    afterAll(async () => {
+      if (!conn) return
+      await conn.sql`delete from members.parent_controls where user_id in ${conn.sql(profiles)}`
+      await conn.sql`delete from members.league_membership where user_id in ${conn.sql(profiles)}`
+      await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(profiles)}`
+      await conn.sql`delete from members.entitlements where user_id in ${conn.sql(accounts)}`
+      await conn.sql`delete from members.courses where id in ${conn.sql([kidsCourseId, adultCourseId])}`
+      await conn.close()
+    })
+
+    test('desligada: sai da lista, da posição dos outros, da liga e das posições dos pais', async () => {
+      await setRanking(hidden, family, true)
+      const siblingBefore = await positionIn(sibling)
+      const totalBefore = (await repo.getRanking(sibling, family, 'kids', now))?.totalStudents ?? 0
+      expect(await positionIn(hidden)).not.toBeNull()
+
+      await setRanking(hidden, family, false)
+      expect(await positionIn(hidden)).toBeNull()
+      // Quem estava atrás sobe um lugar: o perfil fora não ocupa posição.
+      expect(await positionIn(sibling)).toBe((siblingBefore ?? 0) - 1)
+      expect(await repo.getRanking(hidden, family, 'kids', now)).toBeNull()
+      expect((await repo.getRanking(sibling, family, 'kids', now))?.totalStudents).toBe(
+        totalBefore - 1,
+      )
+      const ranks = await repo.rankProfiles(family, [hidden, sibling], 'kids', now)
+      expect(ranks.has(hidden)).toBe(false)
+      expect(ranks.has(sibling)).toBe(true)
+      const cohort = await repo.listLeagueCohort('kids', weekKey, 'bronze', now)
+      expect([...cohort].sort()).toEqual([sibling, other].sort())
+      // A semana já fechada não muda: o fechamento refeito depois vê a mesma coorte.
+      expect([...(await repo.listLeagueCohort('kids', prevWeekKey, 'bronze', now))].sort()).toEqual(
+        [hidden, sibling, other].sort(),
+      )
+
+      // Ligar de novo devolve tudo, sem mexer em XP.
+      await setRanking(hidden, family, true)
+      expect(await positionIn(sibling)).toBe(siblingBefore)
+      expect([...(await repo.listLeagueCohort('kids', weekKey, 'bronze', now))].sort()).toEqual(
+        [hidden, sibling, other].sort(),
+      )
+    })
+
+    test('só vale no Kids: a chave do perfil-padrão antigo (id = conta) não tira o adulto', async () => {
+      await setRanking(adultAccount, adultAccount, false)
+      const page = await repo.listRanking({
+        audience: 'adult',
+        now,
+        limit: 10,
+        offset: 0,
+        userIds: [adultAccount],
+      })
+      expect(page.entries.map((entry) => entry.userId)).toEqual([adultAccount])
+      expect(await repo.getRanking(adultAccount, adultAccount, 'adult', now)).not.toBeNull()
+    })
+  },
+)
+
+describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, SQL real)', () => {
+  const now = FAMILY_TIER_NOW
+  const suffix = randomUUID().slice(0, 8)
+  const courseIds: string[] = []
+  const profileIds: string[] = []
+  const extraAccounts: string[] = []
+  let conn: DbConnection
+  let repo: DrizzleGamificationRepository
+  let cases: FamilyTierCase[] = []
+
+  // Os slugs dos cursos ganham um sufixo da rodada (o banco de teste é compartilhado); as chaves
+  // de comunidade ficam como são (a visita neutra é reconhecida pela chave).
+  const courseRef = (state: EntitlementState) =>
+    state.accessType === 'course' && state.courseRef
+      ? `${state.courseRef}-${suffix}`
+      : state.courseRef
+  const caseNamed = (prefix: string) => {
+    const found = cases.find((c) => c.name.startsWith(prefix))
+    if (!found) throw new Error(`caso ausente: ${prefix}`)
+    return found
+  }
+
+  beforeAll(async () => {
+    conn = createDbConnection(testDatabaseUrl as string)
+    await conn.sql`create schema if not exists members`
+    await ensureTables(conn)
+    repo = new DrizzleGamificationRepository(conn.db)
+    cases = await buildFamilyTierCases()
+    const at = now.toISOString()
+    for (const c of FAMILY_TIER_COURSES) {
+      const id = randomUUID()
+      courseIds.push(id)
+      await conn.sql`
+        insert into members.courses
+          (id, slug, title, status, audience, level, track, sequential_lock, created_at, updated_at)
+        values
+          (${id}, ${`${c.slug}-${suffix}`}, ${c.slug}, 'published', ${c.audience}, 'iniciante',
+           '2d', true, ${at}, ${at})`
+    }
+    for (const c of cases) {
+      for (const s of c.states) {
+        await conn.sql`
+          insert into members.entitlements
+            (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
+             status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at,
+             updated_at)
+          values
+            (${s.id}, 0, ${s.userId}, ${s.productId}, ${s.productKind}, ${s.accessType},
+             ${courseRef(s)}, ${JSON.stringify(s.snapshot)}::jsonb, ${s.status}, ${s.sourceKind},
+             ${s.sourceId}, ${s.grantedAt.toISOString()}, ${s.expiresAt?.toISOString() ?? null},
+             ${s.idempotencyKey}, ${at}, ${at})`
+      }
+    }
+  })
+
+  afterAll(async () => {
+    if (!conn) return
+    const accounts = [...cases.map((c) => c.accountId), ...extraAccounts]
+    if (profileIds.length > 0)
+      await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(profileIds)}`
+    if (accounts.length > 0)
+      await conn.sql`delete from members.entitlements where user_id in ${conn.sql(accounts)}`
+    if (courseIds.length > 0)
+      await conn.sql`delete from members.courses where id in ${conn.sql(courseIds)}`
+    await conn.close()
+  })
+
+  test('cada tipo de matrícula: a coorte SQL = a régua de antes E o degrau do core', async () => {
+    expect(cases.length).toBeGreaterThanOrEqual(30)
+    for (const c of cases) {
+      const active = c.states.filter(
+        (s) => s.status === 'active' && (s.expiresAt === null || s.expiresAt > now),
+      )
+      const full = familyTierOfEntitlements(active).fullPlan
+      expect({ caso: c.name, full }).toEqual({ caso: c.name, full: isFullPlanTier(c.tier) })
+      if (c.kind === 'existing') expect(full).toBe(true)
+      for (const audience of ['kids', 'adult'] as const) {
+        const inCohort = await repo.hasActiveAudienceAccess(c.accountId, audience, now)
+        // Sem a trava do degrau, a régua de antes (escolhe entre NOT_IN_PLAN e ACCESS_DENIED).
+        const withoutTier = await repo.hasActiveAudienceAccess(c.accountId, audience, now, {
+          ignoreFamilyTier: true,
+        })
+        expect({ caso: c.name, audience, withoutTier }).toEqual({
+          caso: c.name,
+          audience,
+          withoutTier: c.today[audience],
+        })
+        // Matrícula de hoje: igual a antes. Caso novo: fecha só sem o degrau completo.
+        expect({ caso: c.name, audience, inCohort }).toEqual({
+          caso: c.name,
+          audience,
+          inCohort: c.today[audience] && full,
+        })
+      }
+    }
+  })
+
+  test('ranking, posição e coorte dos pais: o perfil herda o degrau da conta', async () => {
+    const closed = caseNamed('só a instituição')
+    const open = caseNamed('instituição + Comunidade')
+    const closedProfile = randomUUID()
+    const openProfile = randomUUID()
+    profileIds.push(closedProfile, openProfile)
+    const at = now.toISOString()
+    for (const [profile, account] of [
+      [closedProfile, closed.accountId],
+      [openProfile, open.accountId],
+    ] as const) {
+      await conn.sql`
+        insert into members.gamification_profiles
+          (id, user_id, account_id, audience, xp, streak_current, streak_best,
+           last_activity_date, privileged, coin_balance, coins_earned_today,
+           lifetime_coins_earned, streak_freezes, created_at, updated_at)
+        values
+          (${randomUUID()}, ${profile}, ${account}, 'kids', 50, 1, 1, '2026-11-29', false, 0, 0,
+           0, 0, ${at}, ${at})`
+    }
+    const page = await repo.listRanking({
+      audience: 'kids',
+      now,
+      limit: 10,
+      offset: 0,
+      userIds: [closedProfile, openProfile],
+    })
+    expect(page.entries.map((entry) => entry.userId)).toEqual([openProfile])
+    expect(await repo.getRanking(closedProfile, closed.accountId, 'kids', now)).toBeNull()
+    expect(await repo.getRanking(openProfile, open.accountId, 'kids', now)).not.toBeNull()
+    const closedRanks = await repo.rankProfiles(closed.accountId, [closedProfile], 'kids', now)
+    expect(closedRanks.size).toBe(0)
+    const openRanks = await repo.rankProfiles(open.accountId, [openProfile], 'kids', now)
+    expect(openRanks.has(openProfile)).toBe(true)
+  })
+
+  test('snapshot antigo com SKU ou oferta que não é texto: o SQL concorda com o TypeScript', async () => {
+    const at = now.toISOString()
+    const institution: Pick<
+      EntitlementState,
+      'accessType' | 'sourceId' | 'courseRef' | 'snapshot'
+    > = {
+      accessType: 'all_kids_courses',
+      sourceId: `${INSTITUTION_SOURCE_PREFIX}${randomUUID()}:vaga`,
+      courseRef: null,
+      snapshot: { sku: '', offerSlug: '' } as unknown as EntitlementState['snapshot'],
+    }
+    // Cada caso: a matrícula da instituição + uma matrícula legada com o snapshot estranho.
+    const weird: { name: string; snapshot: unknown }[] = [
+      {
+        name: 'oferta numa lista',
+        snapshot: { sku: 7, offerSlug: [`${CODE_PLAN_PRODUCT_SKU}-x`] },
+      },
+      { name: 'SKU num objeto', snapshot: { sku: { valor: CODE_PLAN_PRODUCT_SKU } } },
+      { name: 'snapshot que nem é objeto', snapshot: `${CODE_PLAN_PRODUCT_SKU}-mensal` },
+      {
+        name: 'oferta do plano como texto',
+        snapshot: { offerSlug: `${CODE_PLAN_PRODUCT_SKU}-6-meses` },
+      },
+    ]
+    for (const c of weird) {
+      const accountId = randomUUID()
+      extraAccounts.push(accountId)
+      for (const [row, snapshot] of [
+        [institution, institution.snapshot],
+        [{ accessType: 'download', sourceId: randomUUID(), courseRef: null }, c.snapshot],
+      ] as const) {
+        await conn.sql`
+          insert into members.entitlements
+            (id, version, user_id, product_id, product_kind, access_type, course_ref, snapshot,
+             status, source_kind, source_id, granted_at, expires_at, idempotency_key, created_at,
+             updated_at)
+          values
+            (${randomUUID()}, 0, ${accountId}, ${randomUUID()}, 'course', ${row.accessType}, null,
+             ${JSON.stringify(snapshot)}::jsonb, 'active', 'manual', ${row.sourceId}, ${at}, null,
+             ${randomUUID()}, ${at}, ${at})`
+      }
+      const legacy = {
+        accessType: 'download' as const,
+        sourceId: 'legado',
+        courseRef: null,
+        snapshot: c.snapshot as EntitlementState['snapshot'],
+      }
+      const full = familyTierOfEntitlements([institution, legacy]).fullPlan
+      const inCohort = await repo.hasActiveAudienceAccess(accountId, 'kids', now)
+      expect({ caso: c.name, inCohort }).toEqual({ caso: c.name, inCohort: full })
+    }
+  })
+})
