@@ -1,6 +1,6 @@
 {
   "target": "staging",
-  "candidateSource": "a78c95097b4db4ee3ce3769c96044a7b21548185",
+  "candidateSource": "5869f91dedc1848db055234022e7a36938d7d6fd",
   "environments": {
     "staging": {
       "runtime": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
@@ -21,6 +21,6 @@
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
   },
-  "mode": "regression-red",
-  "purpose": "Reproduce logged-in profile scope disabling Classic shell; product code unchanged from a78c9509"
+  "mode": "diagnostic",
+  "purpose": "Green regression of scoped-profile shell and diagnosis of signed Ubuntu archive availability"
 }

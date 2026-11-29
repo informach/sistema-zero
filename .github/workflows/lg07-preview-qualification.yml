@@ -18,7 +18,7 @@ jobs:
       - id: read
         shell: bash
         run: |
-          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red'].includes(r.mode??'full'))throw Error('Invalid mode');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\n')"
+          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red','diagnostic'].includes(r.mode??'full'))throw Error('Invalid mode');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\n')"
   contracts:
     needs: request
     if: needs.request.outputs.target == 'staging'
@@ -46,9 +46,24 @@ jobs:
           for spec in PreviewIframe.regional.test.tsx PreviewIframe.test.tsx PreviewIframe.save.test.tsx runTripwire.test.ts prepareRun.test.ts; do
             bun --no-env-file test "src/components/preview/$spec"
           done
+  apt-origins:
+    needs: request
+    if: needs.request.outputs.mode == 'diagnostic'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Identificar transporte e disponibilidade dos arquivos assinados
+        shell: bash
+        run: |
+          cat /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt
+          for origin in https://azure.archive.ubuntu.com/ubuntu https://archive.ubuntu.com/ubuntu https://security.ubuntu.com/ubuntu https://us.archive.ubuntu.com/ubuntu; do
+            curl -4 --head --fail --show-error --connect-timeout 5 --max-time 12 "$origin/dists/noble/InRelease" || true
+          done
+      - name: Atualizar com recusa explícita de índices incompletos
+        run: sudo apt-get --error-on=any update
   browsers:
     needs: request
-    if: needs.request.outputs.mode != 'regression-red'
+    if: needs.request.outputs.mode == 'full'
     strategy:
       fail-fast: false
       matrix:
