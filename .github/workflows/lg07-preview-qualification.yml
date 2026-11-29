@@ -11,6 +11,7 @@ jobs:
     outputs:
       target: ${{ steps.read.outputs.target }}
       mode: ${{ steps.read.outputs.mode }}
+      browsers: ${{ steps.read.outputs.browsers }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -18,7 +19,7 @@ jobs:
       - id: read
         shell: bash
         run: |
-          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red','diagnostic','public'].includes(r.mode??'full'))throw Error('Invalid mode');if(r.mode==='public'&&!Number.isSafeInteger(r.localQualificationRun))throw Error('Previous local qualification run required');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\n')"
+          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red','diagnostic','public'].includes(r.mode??'full'))throw Error('Invalid mode');if(r.mode==='public'&&!Number.isSafeInteger(r.localQualificationRun))throw Error('Previous local qualification run required');const b=r.browserEngines??['chromium','firefox','webkit'];if(!Array.isArray(b)||b.length<1||b.some(x=>!['chromium','firefox','webkit'].includes(x)))throw Error('Invalid browser engines');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\nbrowsers='+JSON.stringify(b)+'\n')"
   contracts:
     needs: request
     if: needs.request.outputs.target == 'staging' && needs.request.outputs.mode != 'public'
@@ -81,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        browser: ${{ fromJson(needs.request.outputs.browsers) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:

@@ -261,6 +261,67 @@ try {
           browserName === 'firefox' ? 'preview-shell.spec.ts WebDriver case' : null,
       })
     } catch (error) {
+      const frames = []
+      for (const frame of page?.frames() ?? []) {
+        const info = await frame
+          .evaluate(() => ({
+            url: location.href,
+            hasFocus: document.hasFocus(),
+            ready: document.readyState,
+            active: {
+              tag: document.activeElement?.tagName,
+              title: document.activeElement?.getAttribute('title'),
+            },
+            userActivation: navigator.userActivation
+              ? {
+                  active: navigator.userActivation.isActive,
+                  had: navigator.userActivation.hasBeenActive,
+                }
+              : null,
+            children: Array.from(document.querySelectorAll('iframe')).map((x) => ({
+              title: x.title,
+              allow: x.allow,
+              sandbox: x.getAttribute('sandbox'),
+            })),
+          }))
+          .catch((error) => ({ unavailable: error.message }))
+        frames.push(info)
+      }
+      const probes = []
+      if (request.focusDiagnostic && browserName === 'webkit' && page) {
+        try {
+          const shellFrame = page.frames().find((x) => x.url() === shellUrl)
+          if (shellFrame) {
+            await shellFrame.evaluate(() => {
+              const frame = document.querySelector('iframe')
+              if (document.activeElement === frame) frame?.blur()
+              frame?.focus()
+            })
+            await page.waitForTimeout(100)
+            probes.push({
+              action: 'call-existing-inner-focus-directly',
+              state: await page.evaluate(() => window.lg07.state),
+            })
+            await page.keyboard.press('ArrowUp')
+            await page.waitForTimeout(100)
+            probes.push({
+              action: 'native-key-after-direct-focus',
+              state: await page.evaluate(() => window.lg07.state),
+            })
+            await page
+              .locator('iframe[title="Pré-visualização"]')
+              .click({ position: { x: 160, y: 120 }, timeout: 3000 })
+            await page.keyboard.press('ArrowDown')
+            await page.waitForTimeout(100)
+            probes.push({
+              action: 'native-click-on-game-and-key',
+              state: await page.evaluate(() => window.lg07.state),
+            })
+          }
+        } catch (diagnosticError) {
+          probes.push({ diagnosticError: diagnosticError.message })
+        }
+      }
       const state = await page
         ?.evaluate(() => ({
           state: window.lg07?.state,
@@ -282,6 +343,8 @@ try {
             parentOrigin,
             browserName,
             error: error.message,
+            frames,
+            probes,
             state,
             errors,
             consoleMessages,

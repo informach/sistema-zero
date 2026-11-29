@@ -22,6 +22,8 @@
     }
   },
   "mode": "public",
-  "purpose": "Targeted published-shell qualification with native Run/Stop gestures and focus diagnostics; product and local E2Es unchanged",
-  "localQualificationRun": 46246511053
+  "purpose": "Diagnose remaining WebKit focus against exact public Worker; controlled probes only after a recorded failed criterion, never counted as passing",
+  "localQualificationRun": 46246511053,
+  "browserEngines": ["webkit"],
+  "focusDiagnostic": true
 }
