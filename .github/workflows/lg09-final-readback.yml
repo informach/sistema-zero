@@ -1,0 +1,71 @@
+name: LG09 aceite final dos recibos simulados
+on:
+  push:
+    branches: ['ops/lg09-final-readback-20261129']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Aguardar o inventário de texturas sem repetir testes ou builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          let done=false;
+          for(let i=0;i<90;i++){
+            const response=await fetch('https://api.github.com/repos/informach/sistema-zero/actions/runs/46313645015',{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'}});
+            assert.equal(response.status,200);const r=await response.json();
+            assert.equal(r.head_sha,'7158c0a75783326628c0564e990125f4ec81f7a1');
+            if(r.status==='completed'){assert.equal(r.conclusion,'success');done=true;break}
+            console.log('Aguardando coleta original',r.status);
+            await new Promise(resolve=>setTimeout(resolve,20000));
+          }
+          assert.equal(done,true,'Coleta original não terminou no prazo');
+          NODE
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-texture-census-46313645015
+          run-id: 46313645015
+          github-token: ${{ github.token }}
+          path: .cache/lg09-readback/world
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-simulated-python2d-46311453655
+          run-id: 46311453655
+          github-token: ${{ github.token }}
+          path: .cache/lg09-readback/python2d
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-simulated-references-46311453655
+          run-id: 46311453655
+          github-token: ${{ github.token }}
+          path: .cache/lg09-readback/failed-references
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-simulated-references-46311940083
+          run-id: 46311940083
+          github-token: ${{ github.token }}
+          path: .cache/lg09-readback/references
+      - name: Conferir contagens, matriz, cobertura, bytes e fontes exatas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --test scripts/qa/lg09-simulated/texture-census.test.mjs
+          node scripts/qa/lg09-simulated/qualify-receipts.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-final-acceptance-${{ github.run_id }}
+          path: .cache/lg09-readback/qualified
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
