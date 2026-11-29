@@ -283,13 +283,14 @@ describe('convite pelo link', () => {
     expect(
       (await aceitar({ 'content-type': 'application/json', 'x-internal-token': TOKEN })).status,
     ).toBe(401)
-    for (const sessao of [
+    const sessoes: Record<string, string>[] = [
       { 'x-auth-account-id': PAULA_ID },
       { 'x-auth-kids-context': 'parent' },
       { 'x-auth-impersonator-id': ADMIN_ID },
       { 'x-auth-desktop-device-id': 'pc-1' },
       { 'x-auth-user-status': 'suspended' },
-    ]) {
+    ]
+    for (const sessao of sessoes) {
       expect((await aceitar(paula(sessao))).status).toBe(403)
     }
     expect(gateway.saves).toHaveLength(0)
