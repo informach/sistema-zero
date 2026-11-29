@@ -1,10 +1,15 @@
-import type {
-  LessonEvidenceLesson,
-  LessonEvidenceObjective,
-  LessonEvidenceRequest,
-  LessonEvidenceResponse,
-  ProfileLessonEvidence,
+import {
+  LESSON_EVIDENCE_TIMELINE_MAX,
+  type LessonEvidenceLesson,
+  type LessonEvidenceObjective,
+  type LessonEvidenceResponse,
+  type LessonEvidenceTimelineEvent,
+  type LessonEvidenceTimelineKind,
+  type ParsedLessonEvidenceRequest,
+  type ProfileEvidence,
+  type ProfileLessonEvidence,
 } from '@sistemazero/core/lesson-sets'
+import { SKILL_IDS, type SkillId } from '@sistemazero/core/skills'
 import { type LessonSetCourseRecord, lessonOnAir, lessonSetCourseEligible } from './lesson-set'
 
 /**
@@ -64,6 +69,27 @@ export interface LessonEvidenceFacts {
   opened: { profileId: string; lessonId: string }[]
 }
 
+/**
+ * Lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`, seção 6.2): um registro da
+ * linha do tempo como o leitor o devolve. Só a data, a aula, o tipo e um booleano: a verificação
+ * passou inteira (`bool_and` dos resultados), o quiz foi aprovado, a conclusão é sempre `true`.
+ */
+export interface LessonEvidenceTimelineRow {
+  at: Date
+  lessonId: string
+  kind: LessonEvidenceTimelineKind
+  passed: boolean
+}
+
+/**
+ * Lote 19: o que a montagem acrescenta ao perfil, só quando o pedido trouxe `timelineSince` ou
+ * `skillsSince`. `timeline.cut` diz que alguma das três leituras bateu no teto (havia mais).
+ */
+export interface LessonEvidenceExtras {
+  timeline?: { rows: readonly LessonEvidenceTimelineRow[]; cut: boolean }
+  skills?: readonly { skill: SkillId; times: number }[]
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -112,6 +138,65 @@ export function lessonEvidenceCourseAllowed(lessons: readonly LessonEvidenceLess
 
 const iso = (date: Date) => date.toISOString()
 
+/** A ordem do mesmo instante: a verificação antes da conclusão que ela causou, o quiz por último. */
+const TIMELINE_ORDER: Readonly<Record<LessonEvidenceTimelineKind, number>> = {
+  verificou: 0,
+  concluiu: 1,
+  quiz: 2,
+}
+
+/**
+ * Lote 19: a linha do tempo de UM perfil, pura. Só as aulas no ar do pedido e só o que aconteceu de
+ * `since` até `until` (as duas pontas incluídas); em ordem de tempo e, acima de
+ * `LESSON_EVIDENCE_TIMELINE_MAX`, os 200 mais novos, com `timelineTruncated`.
+ */
+export function lessonEvidenceTimeline(
+  rows: readonly LessonEvidenceTimelineRow[],
+  window: { since: string; until: string; lessonIds: readonly string[]; cut: boolean },
+): { timeline: LessonEvidenceTimelineEvent[]; timelineTruncated: boolean } {
+  const sinceMs = Date.parse(window.since)
+  const untilMs = Date.parse(window.until)
+  const lessons = new Set(window.lessonIds.map((id) => id.toLowerCase()))
+  const kept = rows
+    .filter((row) => {
+      const ms = row.at instanceof Date ? row.at.getTime() : Number.NaN
+      return (
+        Number.isFinite(ms) &&
+        ms >= sinceMs &&
+        ms <= untilMs &&
+        lessons.has(row.lessonId.toLowerCase())
+      )
+    })
+    .sort(
+      (a, b) =>
+        a.at.getTime() - b.at.getTime() ||
+        TIMELINE_ORDER[a.kind] - TIMELINE_ORDER[b.kind] ||
+        a.lessonId.localeCompare(b.lessonId),
+    )
+  return {
+    timeline: kept.slice(-LESSON_EVIDENCE_TIMELINE_MAX).map((row) => ({
+      at: iso(row.at),
+      lessonId: row.lessonId.toLowerCase(),
+      kind: row.kind,
+      passed: row.kind === 'concluiu' ? true : row.passed === true,
+    })),
+    timelineTruncated: window.cut || kept.length > LESSON_EVIDENCE_TIMELINE_MAX,
+  }
+}
+
+/** Lote 19: só as habilidades com pelo menos uma vez, da mais praticada (empate na ordem do Mapa). */
+function skillTimes(
+  counts: readonly { skill: SkillId; times: number }[],
+): { skill: SkillId; times: number }[] {
+  return counts
+    .filter(
+      (item) =>
+        SKILL_IDS.includes(item.skill) && Number.isSafeInteger(item.times) && item.times > 0,
+    )
+    .sort((a, b) => b.times - a.times || SKILL_IDS.indexOf(a.skill) - SKILL_IDS.indexOf(b.skill))
+    .map((item) => ({ skill: item.skill, times: item.times }))
+}
+
 function emptyProfileLesson(lessonId: string): ProfileLessonEvidence {
   return {
     lessonId,
@@ -134,10 +219,18 @@ function count(value: number): number {
  * pedido, cada perfil com uma entrada por aula. A aula que não existe mais volta `available:
  * false, title: null`; a indisponível volta zerada e com as listas vazias. Datas depois do corte
  * são descartadas também aqui (defesa: o repositório já corta).
+ *
+ * Lote 19: com `timelineSince` (um perfil só, a régua do core garante), o perfil ganha `timeline`
+ * e `timelineTruncated`; com `skillsSince`, `skills`. Sem os dois, a resposta é a do lote 18, chave
+ * por chave.
  */
 export function buildLessonEvidence(
-  rows: { lessons: readonly LessonEvidenceLessonRow[]; facts: LessonEvidenceFacts },
-  request: Required<LessonEvidenceRequest>,
+  rows: {
+    lessons: readonly LessonEvidenceLessonRow[]
+    facts: LessonEvidenceFacts
+    extras?: LessonEvidenceExtras
+  },
+  request: ParsedLessonEvidenceRequest,
 ): LessonEvidenceResponse {
   const untilMs = Date.parse(request.until)
   const within = (date: Date | null | undefined): date is Date =>
@@ -207,57 +300,76 @@ export function buildLessonEvidence(
   for (const row of rows.facts.quizzes) quizzes.set(key(row.profileId, row.blockId), row)
   const opened = new Set(rows.facts.opened.map((row) => key(row.profileId, row.lessonId)))
 
-  const profiles = request.profileIds.map((profileId) => ({
-    profileId,
-    lessons: lessons.map((lesson): ProfileLessonEvidence => {
-      if (!lesson.available) return emptyProfileLesson(lesson.lessonId)
-      const lessonKey = key(profileId, lesson.lessonId)
-      const completedAt = completions.get(lessonKey) ?? null
-      const verifications = lessonVerifications.get(lessonKey)
-      const objectives = lesson.objectives.map((objective) => {
-        const pass = passes.get(
-          key(profileId, lesson.lessonId, objective.sectionId, objective.checkId),
-        )
+  const onAir = lessons.filter((lesson) => lesson.available).map((lesson) => lesson.lessonId)
+  const profiles = request.profileIds.map(
+    (profileId): ProfileEvidence => ({
+      profileId,
+      lessons: lessons.map((lesson): ProfileLessonEvidence => {
+        if (!lesson.available) return emptyProfileLesson(lesson.lessonId)
+        const lessonKey = key(profileId, lesson.lessonId)
+        const completedAt = completions.get(lessonKey) ?? null
+        const verifications = lessonVerifications.get(lessonKey)
+        const objectives = lesson.objectives.map((objective) => {
+          const pass = passes.get(
+            key(profileId, lesson.lessonId, objective.sectionId, objective.checkId),
+          )
+          return {
+            sectionId: objective.sectionId,
+            checkId: objective.checkId,
+            passedAt: pass ? iso(pass.passedAt) : null,
+            tries: pass
+              ? pass.tries
+              : (sectionVerifications.get(key(profileId, lesson.lessonId, objective.sectionId)) ??
+                0),
+          }
+        })
+        let passed = 0
+        let scoreSum = 0
+        let attempts = 0
+        let lastPass: Date | null = null
+        for (const blockId of lesson.quizBlockIds) {
+          const quiz = quizzes.get(key(profileId, blockId))
+          if (!quiz) continue
+          attempts += count(quiz.attempts)
+          scoreSum += Math.min(100, count(quiz.best))
+          if (quiz.passed && within(quiz.firstPassedAt)) {
+            passed++
+            if (lastPass === null || quiz.firstPassedAt > lastPass) lastPass = quiz.firstPassedAt
+          }
+        }
+        const allPassed = lesson.quizBlockIds.length > 0 && passed === lesson.quizBlockIds.length
         return {
-          sectionId: objective.sectionId,
-          checkId: objective.checkId,
-          passedAt: pass ? iso(pass.passedAt) : null,
-          tries: pass
-            ? pass.tries
-            : (sectionVerifications.get(key(profileId, lesson.lessonId, objective.sectionId)) ?? 0),
+          lessonId: lesson.lessonId,
+          opened: opened.has(lessonKey),
+          completedAt: completedAt ? iso(completedAt) : null,
+          verifications: verifications?.count ?? 0,
+          lastVerificationAt: verifications?.lastAt ? iso(verifications.lastAt) : null,
+          objectives,
+          quiz: {
+            passed,
+            scoreSum,
+            attempts,
+            passedAt: allPassed && lastPass ? iso(lastPass) : null,
+          },
         }
-      })
-      let passed = 0
-      let scoreSum = 0
-      let attempts = 0
-      let lastPass: Date | null = null
-      for (const blockId of lesson.quizBlockIds) {
-        const quiz = quizzes.get(key(profileId, blockId))
-        if (!quiz) continue
-        attempts += count(quiz.attempts)
-        scoreSum += Math.min(100, count(quiz.best))
-        if (quiz.passed && within(quiz.firstPassedAt)) {
-          passed++
-          if (lastPass === null || quiz.firstPassedAt > lastPass) lastPass = quiz.firstPassedAt
-        }
-      }
-      const allPassed = lesson.quizBlockIds.length > 0 && passed === lesson.quizBlockIds.length
-      return {
-        lessonId: lesson.lessonId,
-        opened: opened.has(lessonKey),
-        completedAt: completedAt ? iso(completedAt) : null,
-        verifications: verifications?.count ?? 0,
-        lastVerificationAt: verifications?.lastAt ? iso(verifications.lastAt) : null,
-        objectives,
-        quiz: {
-          passed,
-          scoreSum,
-          attempts,
-          passedAt: allPassed && lastPass ? iso(lastPass) : null,
-        },
-      }
+      }),
     }),
-  }))
+  )
+
+  // Lote 19: os campos novos, só quando pedidos (a régua do core garante um perfil só).
+  const first = profiles[0]
+  const { timelineSince, skillsSince } = request
+  if (first && typeof timelineSince === 'string') {
+    const read = lessonEvidenceTimeline(rows.extras?.timeline?.rows ?? [], {
+      since: timelineSince,
+      until: request.until,
+      lessonIds: onAir,
+      cut: rows.extras?.timeline?.cut === true,
+    })
+    first.timeline = read.timeline
+    first.timelineTruncated = read.timelineTruncated
+  }
+  if (first && typeof skillsSince === 'string') first.skills = skillTimes(rows.extras?.skills ?? [])
 
   return {
     until: request.until,

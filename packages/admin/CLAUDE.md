@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Instituições: a entrada da equipe abre o espaço (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 11, 12.4 e 15.8; regra
+adotada 109). Nenhuma rota nova: o registro é o `POST …/entries` de sempre, e quem confere a visita
+de 2 horas é o serviço `institutions`.
+- `instituicoes/[id]/page.tsx` passa `communityUrl = getEnv().COMMUNITY_URL ?? null` (a env opcional
+  que o Admin já tinha) ao `InstitutionDetailClient`, que passa ao `InstitutionEntries` junto com o
+  tipo da instituição.
+- `institution-entries.tsx`: depois de registrar, numa clínica ou num projeto e com a URL,
+  "Entrada registrada." ganha o link "Abrir o espaço na comunidade" (`institutionSpaceHref`:
+  `<COMMUNITY_URL>/instituicao/<id>`, sem barra dupla, nova aba com `noopener noreferrer`) e a nota
+  "Abre na comunidade com a sua conta da equipe, só para olhar, por 2 horas.". Escola, ou sem a URL:
+  só "Entrada registrada.". A frase de que a área estava sendo preparada saiu.
+- Teste: `tests/institution-entries.test.tsx`.
+
 ## Conteúdo › Conjuntos e o bloco "Tarefas e planos" (29/11/2026, Famílias e Escolas, lote 18)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seções 2.7, 10, 12.1, 12.2 e 15.6).

@@ -1,5 +1,51 @@
 # CLAUDE.md — @sistemazero/core
 
+## A área das instituições, o cartão da criança e o acompanhamento da família (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6.2, 12 e 14.4 (nomes e
+assinaturas de lá; o `institutions`, o members, o auth, a borda, o member-shell, a comunidade
+adulta e o Kids programam contra eles).
+- Arquivo novo `src/institutions/area.ts`, reexportado pelo `index.ts` de
+  `@sistemazero/core/institutions`. ⚠️ Importa VALORES do `./index` (`institutionPhrase`,
+  `shortPersonName`, `normalizeInvitationEmail` e `assignmentProgressSentence`, que chega pelo
+  `export *`) e só os lê dentro das funções; do `./assignments`, da Jornada e dos conjuntos, só
+  TIPOS. Sem zod (o Kids e a comunidade importam valores no navegador). O teste lê o arquivo e
+  confere os imports. O Biome põe os três `export *` do fim em ordem alfabética (`area` antes de
+  `assignments` e `walls`): nenhum dos três lê valor de outro no nível do módulo.
+- Quem tem área (regras 90 a 93): `INSTITUTION_AREA_KINDS` (clínica e parceira),
+  `INSTITUTION_AREA_ROLES`, `institutionAreaLinks` (um por instituição, a coordenação vence, escola
+  e aluno fora), `AREA_MENU` e `areaMenuFor` (`null`, a visita, = o da coordenação). Constantes:
+  `STAFF_VISIT_WINDOW_MINUTES` 120, `AREA_CHILDREN_MAX` 200, `AREA_PROGRESS_MAX_GROUPS` 10,
+  `AREA_STOP_GAP_MINUTES` 30, `CHILD_PLAN_CACHE_MS` 60 s. `AREA_JOURNEY_LEVELS` é LITERAL (o
+  teste compara com `JOURNEY_LEVEL_SLUGS`): mudou a Jornada, mude aqui.
+- As vistas (`InstitutionSpaceSummaryView`, `…OverviewView`, `…ChildrenView` nas duas formas,
+  `…ChildFileView`, `…ProfessionalsView`, `ChildPlanCardView`, `EnrollmentFollowUpView`) e as
+  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response`,
+  `parseJourneyLevelsRequest/Response`: 1 a 60 uuids; perfil a mais, repetido ou faltando = `null`;
+  posto fora da lista recusa) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
+  ganhou `endedBy?` (opcional: o serviço antigo não manda).
+- Evidências (`@sistemazero/core/lesson-sets`): `parseLessonEvidenceRequest` devolve
+  `ParsedLessonEvidenceRequest` (era `Required<LessonEvidenceRequest>`), com `timelineSince` e
+  `skillsSince` `null` quando ausentes; os dois só com UM perfil, nunca depois do `until` nem mais
+  de 40 dias antes. `parseLessonEvidenceResponse(…, opts)` lê `timeline`/`timelineTruncated` e
+  `skills` só com `opts` e só quando vierem (sem `opts`, a resposta é a do lote 18); a linha do
+  tempo volta em ordem de tempo e, acima de 200, os 200 mais novos com `timelineTruncated`.
+  Acréscimo: `LESSON_EVIDENCE_TIMELINE_KINDS`.
+- Frases (sem artigo ou pronome para a criança e o profissional, sem travessão, dia e hora de São
+  Paulo): `institutionPhraseLower`, `areaKindNoun`, `areaGreeting`, `relativeDayText`,
+  `childSituationText`, `attendedPlanLine` (`detail` vazio = sem segunda linha),
+  `professionalRowStatusText`, `attentionText`, `planWeekFacts` (regra 100: uma frase por aula no
+  dia em que começou, "parou" = 30 min sem verificar depois de verificação que falhou; o quiz é
+  outra frase; a conclusão fecha a história), `planFocusSkills`, `planWeekSummaryText` (semana de
+  segunda a domingo) e o nome do arquivo, `childPlanLessonStates`, `childPlanCardTexts`,
+  `followUpTexts` e as fixas `AREA_TEXTS`, `FOLLOW_UP_TEXTS`, `CHILD_PLAN_TEXTS` (`as const`: as
+  chaves têm tipo). As únicas frases com "ele"/"ela" falam do plano ou da família (o teste lista).
+- Acréscimos ao contrato: `isInstitutionAreaRole`, `AreaJourneyLevel`, `areaClockText` ("14h05"),
+  `areaVisitText` (a faixa da visita), `followUpCardTexts` ("Quem acompanha"), `familyPlanTexts`
+  (o bloco da aba Progresso), `enrollmentEndedByInstitutionText` e, em `followUpTexts`,
+  `seesTitle`/`doesNotSeeTitle`. O nome curto que fecha a frase não ganha ponto dobrado.
+- Testes: `tests/institution-area.test.ts` e o bloco do lote 19 em `tests/lesson-sets.test.ts`.
+
 ## Conjuntos de aulas e o motor de tarefa e plano (29/11/2026, Famílias e Escolas, lote 18)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2 a 5, 12 e 14.3 (nomes e

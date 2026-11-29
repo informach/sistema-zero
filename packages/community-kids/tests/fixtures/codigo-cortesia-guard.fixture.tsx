@@ -40,6 +40,8 @@ mock.module('@/server/institution-enrollments', () => ({
   readInstitutionCode: record('readInstitutionCode'),
   readEnrollmentOptions: record('readEnrollmentOptions'),
   readEnrollment: record('readEnrollment'),
+  readEnrollmentFollowUp: record('readEnrollmentFollowUp'),
+  readChildPlans: record('readChildPlans'),
   listEnrollments: record('listEnrollments'),
   readFamilyPlan: record('readFamilyPlan'),
   readCodePlanOffers: record('readCodePlanOffers'),

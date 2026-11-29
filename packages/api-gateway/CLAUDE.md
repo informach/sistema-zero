@@ -1,5 +1,35 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seção 9). Tudo no módulo opcional
+`institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada disso existe); o `gateway.config.ts` não muda.
+- **O espaço** (molde `espaco`/`escritaDoEspaco`: JWT de conta ativa, sem papel na borda; o serviço
+  confere o vínculo do `x-auth-institutions`, o convite aceito no banco e, nas escritas, o vínculo de
+  novo no auth): `institutions-space-list` (GET `/institutions/space`, o exato),
+  `-space-get` (GET `/institutions/space/:institutionId`), `-space-overview`, `-space-children` e
+  `-space-child-get` (`…/children/:profileId`), os três com 15 s (idades, posto e evidências),
+  `-space-professionals`; as escritas `-space-invitations-create` e `-resend` (10/min),
+  `-revoke`, `-space-enrollment-professional` e `-space-enrollment-end` (10/min), com trilha.
+- **A criança e a família** (molde `familia`, 10 s pelas evidências): `institutions-child-plans`
+  (GET `/institutions/me/plans`) e `institutions-enrollment-follow-up` (GET
+  `/institutions/enrollments/:id/follow-up`).
+- **As internas novas** (HMAC só do `institutions`, as duas em `INSTITUTIONS_CONSUMER_ROUTE_IDS`):
+  `auth-internal-profiles-ages` (POST `/auth/internal/profiles/ages`, `vinculoNoAuth`, 300/min) e
+  `members-internal-journey-levels` (POST `/members/internal/journey-levels`, `leituraDoMembers`,
+  4 KB). A `members-internal-lesson-evidence` não muda (o corpo novo cabe nos 16 KB).
+- **`kidsMayAccess`:** o aluno ganha só o GET exato `/institutions/me/plans` (dentro do bloco
+  `student`, antes da negação de `admin|internal`); o GET do responsável passa a
+  `/^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36}(?:\/follow-up)?)?$/i`.
+  `/institutions/space*` continua fechado aos dois; o aluno não alcança o `follow-up` e o
+  responsável não alcança o `me/plans`.
+- Testes: os blocos do lote 19 em `tests/unit/institutions-config.test.ts` (rotas, moldes,
+  limites, corpos, prazos, o consumidor e a política), `tests/unit/route-registry.test.ts` (as
+  colisões da seção 9: o GET exato da lista com o `:institutionId` e as irmãs, `children` com
+  `children/:profileId`, os convites do espaço com `lookup|accept`, o `end` da coordenação com o da
+  família, o `follow-up` com o GET da inscrição e as `options`, as idades com o POST exato dos
+  perfis e o `ownership`, os postos com as outras internas) e `tests/unit/kids-access-policy.test.ts`.
+
 ## Conjuntos de aulas, tarefa e plano combinado (29/11/2026, Famílias e Escolas, lote 18)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seção 9).

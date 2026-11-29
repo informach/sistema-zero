@@ -5,6 +5,7 @@
 // copyright fecha. A Política de Privacidade é única (/privacidade); o Termo é o
 // da oferta da página (`termosHref`, um por oferta) ou o índice /termos. No kids,
 // o rodapé exibe o aviso legal infantil (ECA/CONANDA/LGPD).
+import { ENTRAR_TEXTOS } from '../content/entrar'
 import { AVISO_LEGAL_KIDS } from '../content/legal-kids'
 
 interface Props {
@@ -24,6 +25,12 @@ const ano = new Date().getFullYear()
       <nav aria-label="Recursos" class="shrink-0">
         <p class="text-sm font-bold text-ink">Recursos</p>
         <ul class="mt-3 flex flex-col gap-2 text-sm">
+          {/* Lote 19: o único caminho do site para a D6 (`/entrar`, escolher a área). */}
+          <li>
+            <a href="/entrar" class="text-muted transition hover:text-lime">
+              {ENTRAR_TEXTOS.rodapeDoSite}
+            </a>
+          </li>
           <li>
             <a href="/privacidade" class="text-muted transition hover:text-lime">
               Política de Privacidade

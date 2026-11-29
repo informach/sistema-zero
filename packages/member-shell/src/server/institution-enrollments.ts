@@ -6,12 +6,16 @@ import {
   COMMUNITY_KIDS_PRODUCT_SKU,
 } from '@sistemazero/core/family-tier'
 import {
+  type ChildPlanCardView,
+  type EnrollmentFollowUpView,
   type InstitutionCodePublicView,
   type InstitutionEnrollmentOptionsView,
   type InstitutionEnrollmentView,
   normalizeInstitutionCode,
 } from '@sistemazero/core/institutions'
 import {
+  isChildPlanCardView,
+  isEnrollmentFollowUpView,
   isInstitutionCodePublicView,
   isInstitutionEnrollmentOptionsView,
   isInstitutionEnrollmentView,
@@ -24,7 +28,9 @@ import type { GatewayModule, GatewayResponse } from './gateway'
  * As leituras do SERVIDOR para as páginas da inscrição pelo código no Kids (29/11/2026, Famílias e
  * Escolas, lote 14): a página pública do código, a da inscrição na área dos pais e a da situação
  * da inscrição. Só leitura (Server Component): nada aqui renova o token nem grava cookie. Falha de
- * leitura nunca vira "não existe": quem chama mostra "não conseguimos agora".
+ * leitura nunca vira "não existe": quem chama mostra "não conseguimos agora". Lote 19: o
+ * acompanhamento da família (B10, "Quem acompanha", aba Progresso) e o cartão do plano no Início da
+ * criança (`readEnrollmentFollowUp`, `readChildPlans`).
  */
 export interface InstitutionEnrollmentReadsDeps {
   gateway: Pick<GatewayModule, 'gatewayFetchReadonly'>
@@ -50,6 +56,15 @@ export interface CodePlanOffers {
 }
 
 export type InstitutionEnrollmentReads = ReturnType<typeof createInstitutionEnrollmentReads>
+
+/**
+ * Lote 19: prazos próprios das duas leituras novas. O cartão do plano entra no Início da criança, a
+ * página mais aberta do Kids: sem resposta em 2,5 s, a página segue sem ele (o serviço guarda as
+ * evidências por 60 s, então a visita seguinte costuma achar pronto). O acompanhamento da família
+ * mora em páginas da área dos pais e espera um pouco mais.
+ */
+const CHILD_PLANS_TIMEOUT_MS = 2500
+const FOLLOW_UP_TIMEOUT_MS = 5000
 
 /** Uma matrícula do `/members/commerce/access`, como o `activeFamilyPlan` do core a lê. */
 type AccessItem = {
@@ -144,6 +159,42 @@ export function createInstitutionEnrollmentReads(deps: InstitutionEnrollmentRead
     return { kind: 'unavailable' }
   }
 
+  /**
+   * Lote 19 (B10, "Quem acompanha" e a aba Progresso): o acompanhamento de uma inscrição
+   * confirmada de clínica ou projeto, com o JWT do responsável (o serviço filtra pela conta). Id
+   * fora do uuid nem vai à borda. 404 `ENROLLMENT_NOT_FOUND` = de outra conta ou inexistente; 409
+   * (não confirmada, ou de escola) e o resto (serviço antigo, rota ausente, resposta torta) =
+   * `unavailable`: quem chama mostra a B10 sem as pessoas e sem o plano.
+   */
+  async function readEnrollmentFollowUp(id: string): Promise<ServiceRead<EnrollmentFollowUpView>> {
+    if (!isUuid(id)) return { kind: 'not-found' }
+    const response = await read<unknown>(
+      `/institutions/enrollments/${encodeURIComponent(id)}/follow-up`,
+      { timeoutMs: FOLLOW_UP_TIMEOUT_MS },
+    )
+    if (response.status === 200 && isEnrollmentFollowUpView(response.body))
+      return { kind: 'ok', value: response.body }
+    if (response.status === 404 && upstreamError(response.body).code === 'ENROLLMENT_NOT_FOUND')
+      return { kind: 'not-found' }
+    return { kind: 'unavailable' }
+  }
+
+  /**
+   * Lote 19 (regra adotada 106): os planos combinados da criança para o cartão do Início. Só faz
+   * sentido na sessão de PERFIL: quem chama decide (esta fábrica não lê a sessão), e a borda e o
+   * serviço recusam a sessão da conta. Qualquer falha, ou um cartão fora do formato, = `null`, e o
+   * Início segue sem o cartão.
+   */
+  async function readChildPlans(): Promise<ChildPlanCardView[] | null> {
+    const response = await read<{ plans?: unknown }>('/institutions/me/plans', {
+      timeoutMs: CHILD_PLANS_TIMEOUT_MS,
+    })
+    const plans = response.body?.plans
+    return response.status === 200 && Array.isArray(plans) && plans.every(isChildPlanCardView)
+      ? plans
+      : null
+  }
+
   /** As inscrições da conta (mais novas primeiro); `null` = a leitura falhou. */
   async function listEnrollments(): Promise<InstitutionEnrollmentView[] | null> {
     const response = await read<{ enrollments?: unknown }>('/institutions/enrollments')
@@ -222,6 +273,8 @@ export function createInstitutionEnrollmentReads(deps: InstitutionEnrollmentRead
     readInstitutionCode,
     readEnrollmentOptions,
     readEnrollment,
+    readEnrollmentFollowUp,
+    readChildPlans,
     listEnrollments,
     readFamilyPlan,
     readCodePlanOffers,

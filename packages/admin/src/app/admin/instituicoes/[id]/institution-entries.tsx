@@ -1,7 +1,9 @@
 'use client'
 
 import {
+  type InstitutionKind,
   type InstitutionStaffEntryView,
+  isInstitutionAreaKind,
   normalizeStaffEntryReason,
 } from '@sistemazero/core/institutions'
 import { Button } from '@sistemazero/ui/button'
@@ -17,19 +19,43 @@ import { institutionErrorMessage } from '@/lib/institutions'
 const MAX_REASON = 500
 
 /**
+ * O endereço do espaço na comunidade adulta (lote 19): `<COMMUNITY_URL>/instituicao/<id>`, só numa
+ * clínica ou num projeto (a escola ainda não tem área) e com a URL da comunidade. Senão, `null`.
+ */
+export function institutionSpaceHref(input: {
+  communityUrl: string | null | undefined
+  kind: InstitutionKind | undefined
+  institutionId: string
+}): string | null {
+  const base = input.communityUrl?.trim().replace(/\/+$/, '')
+  if (!base || !isInstitutionAreaKind(input.kind)) return null
+  return `${base}/instituicao/${encodeURIComponent(input.institutionId)}`
+}
+
+/**
  * As entradas da equipe do Sistema Zero no espaço da instituição: toda entrada fica registrada,
- * sempre com o motivo (10 a 500 caracteres). A área das instituições chega num lote seguinte; por
- * ora, "Entrar no espaço" registra a entrada e diz que ela ficou registrada.
+ * sempre com o motivo (10 a 500 caracteres). Lote 19 (regra adotada 109): a entrada abre o espaço
+ * na comunidade. Depois de registrar, numa clínica ou num projeto e com o `COMMUNITY_URL`, o recado
+ * traz "Abrir o espaço na comunidade" (nova aba): a pessoa entra com a própria conta da equipe, só
+ * para olhar, por 2 horas (quem confere a visita é o serviço). Escola, ou sem a URL, só "Entrada
+ * registrada.".
  */
 export function InstitutionEntries({
   institutionId,
+  kind,
+  communityUrl = null,
   entries,
   onChanged,
 }: {
   institutionId: string
+  /** O tipo da instituição (só clínica e projeto têm área no lote 19). */
+  kind?: InstitutionKind
+  /** A base da comunidade adulta (`COMMUNITY_URL`); sem ela, o link não aparece. */
+  communityUrl?: string | null
   entries: InstitutionStaffEntryView[]
   onChanged: () => void
 }) {
+  const spaceHref = institutionSpaceHref({ communityUrl, kind, institutionId })
   const [reason, setReason] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -102,10 +128,27 @@ export function InstitutionEntries({
           </form>
           <div role="status" aria-live="polite">
             {recorded ? (
-              <p className="rounded-xl bg-success/15 px-4 py-3 text-sm text-success-foreground">
-                <b>Entrada registrada.</b> A área das instituições ainda está sendo preparada:
-                quando ela abrir, este botão leva direto ao espaço.
-              </p>
+              <div className="space-y-1 rounded-xl bg-success/15 px-4 py-3 text-sm text-success-foreground">
+                <p>
+                  <b>Entrada registrada.</b>
+                  {spaceHref ? (
+                    <>
+                      {' '}
+                      <a
+                        href={spaceHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline underline-offset-4"
+                      >
+                        Abrir o espaço na comunidade
+                      </a>
+                    </>
+                  ) : null}
+                </p>
+                {spaceHref ? (
+                  <p>Abre na comunidade com a sua conta da equipe, só para olhar, por 2 horas.</p>
+                ) : null}
+              </div>
             ) : null}
           </div>
           <div className="space-y-2 border-t pt-4">

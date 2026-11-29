@@ -14,6 +14,7 @@ import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createInstitutionEnrollmentRoutes } from './routes/institution-enrollment'
+import { createInstitutionSpaceRoutes } from './routes/institution-space'
 import { createLiveRoutes } from './routes/live'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
@@ -41,6 +42,7 @@ import {
 import { createFamilyPlanReads } from './server/family-plans'
 import { createGatewayModule, publicAuthPost } from './server/gateway'
 import { createInstitutionEnrollmentReads } from './server/institution-enrollments'
+import { createInstitutionSpaceReads } from './server/institution-space'
 import { createMediaModule } from './server/media'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
@@ -91,6 +93,9 @@ export function createShell(cfg: ShellConfig) {
     gateway,
     publicPost: publicAuthPost,
   })
+  // A área das instituições (lote 19): as leituras das páginas de `/instituicao` da comunidade
+  // adulta. No Kids nenhuma leitura vai à borda.
+  const institutionSpace = createInstitutionSpaceReads({ gateway, audience: cfg.audience })
   // A Conta e a tela Planos (lote 15): a leitura do funil para as páginas do Kids.
   const familyPlans = createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience })
   const routes = {
@@ -103,6 +108,8 @@ export function createShell(cfg: ShellConfig) {
       publicPost: publicAuthPost,
       audience: cfg.audience,
     }),
+    // A área das instituições (lote 19): as escritas e a exportação; no Kids, 404.
+    ...createInstitutionSpaceRoutes({ session, gateway, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),
@@ -161,6 +168,7 @@ export function createShell(cfg: ShellConfig) {
     hub,
     media,
     institutionEnrollments,
+    institutionSpace,
     familyPlans,
     routes,
   }

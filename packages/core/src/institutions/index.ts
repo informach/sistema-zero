@@ -424,6 +424,11 @@ export interface InvitationPublicView {
 export interface InvitationAcceptedView {
   institutionId: string
   institutionName: string
+  /**
+   * O tipo da instituição (revisão do lote 19): a tela do aceite decide por ele se mostra "Abrir a
+   * área da instituição". Opcional: o serviço de antes não manda.
+   */
+  institutionKind?: InstitutionKind
   role: InstitutionStaffRole
 }
 
@@ -782,6 +787,11 @@ export interface InstitutionEnrollmentView {
    * `null` nas outras). Ausente = serviço antigo.
    */
   mural?: EnrollmentMuralView | null
+  /**
+   * Lote 19: quem encerrou ou cancelou (`instituicao` = "Tirar do espaço"); `null` enquanto aberta.
+   * Ausente = serviço antigo.
+   */
+  endedBy?: InstitutionEnrollmentEndedBy | null
 }
 
 /** O que a página da inscrição precisa (`GET /institutions/enrollments/options?code=`). */
@@ -1369,9 +1379,12 @@ export function courtesyItemSentence(
   }
 }
 
-// ── O mural (lote 17) e a tarefa e o plano combinado (lote 18) ──────────────────────────────
-// Contratos em `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 15.3) e
-// `lote-18-tarefas.md` (seção 14.3). Moram em `walls.ts`, que lê deste arquivo só dentro das
-// funções, e em `assignments.ts`, que importa daqui só TIPOS: o ciclo de import é seguro.
+// ── O mural (lote 17), a tarefa e o plano combinado (lote 18) e a área (lote 19) ─────────────
+// Contratos em `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 15.3),
+// `lote-18-tarefas.md` (seção 14.3) e `lote-19-area.md` (seção 14.4). Moram em `walls.ts` e em
+// `area.ts`, que leem deste arquivo só dentro das funções, e em `assignments.ts`, que importa daqui
+// só TIPOS: o ciclo de import é seguro. O Biome põe as três linhas em ordem alfabética (o `area.ts`
+// é avaliado antes dos outros dois): nenhum deles lê valor de outro no nível do módulo.
+export * from './area'
 export * from './assignments'
 export * from './walls'

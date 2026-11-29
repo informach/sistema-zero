@@ -1,5 +1,6 @@
 'use client'
 
+import type { EnrollmentFollowUpView } from '@sistemazero/core/institutions'
 import type { LearningTopicSummary } from '@sistemazero/core/learning'
 import {
   creatorCurrentStage,
@@ -27,6 +28,7 @@ import { ChecklistPills, checklistItems } from '@/components/kids/creator-journe
 import { GameCardDialog } from '@/components/kids/game-card-dialog'
 import { levelInfo } from '@/lib/level-info'
 import type { ChildDashboardView, ChildWeekGameView } from '@/lib/types'
+import { ChildPlanBlock } from './child-plan-block'
 import { SkillsMonthCard } from './child-skills'
 import { LevelChip, SECONDARY_ACTION, StatTile, StatusChip } from './parent-ui'
 import { type ChildrenStats, statsFor } from './use-children-stats'
@@ -299,20 +301,27 @@ function TotalsCard({ child }: { child: ChildDashboardView }) {
 /**
  * O progresso de UMA criança: a semana, a jornada, as ferramentas e os números. É o mesmo na
  * página da criança e no Acompanhamento. `aside` recebe o que mora na coluna da direita além
- * disso (o resumo por e-mail, no Acompanhamento).
+ * disso (o resumo por e-mail, no Acompanhamento). Lote 19: `institutionPlans`, os planos
+ * combinados com a clínica ou o projeto (lidos no servidor), entre as habilidades do mês e a
+ * Jornada; eles não dependem das estatísticas, então aparecem também sem atividade.
  */
 export function ChildProgress({
   profileId,
   stats,
   aside,
+  institutionPlans = [],
 }: {
   profileId: string
   stats: ChildrenStats
   aside?: React.ReactNode
+  institutionPlans?: readonly EnrollmentFollowUpView[]
 }) {
   // O `aside` (o resumo por e-mail, no Acompanhamento) aparece em TODO estado: o e-mail manda
   // desligá-lo ali, e uma criança sem atividade ou uma consulta que falhou não podem escondê-lo.
   const child = stats.state === 'ready' ? statsFor(stats, profileId) : null
+  const plans = institutionPlans.map((view) => (
+    <ChildPlanBlock key={view.enrollmentId} view={view} />
+  ))
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div
@@ -340,6 +349,7 @@ export function ChildProgress({
           <>
             <WeekCard child={child} />
             <SkillsMonthCard child={child} />
+            {plans}
             <JourneyCard child={child} />
           </>
         ) : (
@@ -347,6 +357,8 @@ export function ChildProgress({
             O acompanhamento aparece quando a criança começa as atividades.
           </p>
         )}
+        {/* Sem as estatísticas (consulta falha ou criança sem atividade), o plano fica embaixo. */}
+        {stats.state !== 'loading' && !child ? plans : null}
       </div>
       <aside className="flex flex-col gap-4">
         {stats.state === 'loading' ? <Skeleton className="h-48 rounded-(--raio-carta)" /> : null}

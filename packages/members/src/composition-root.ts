@@ -88,6 +88,7 @@ import { KidsProfileAdmissionService } from './application/kids-journey/kids-pro
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
+import { JourneyLevelsService } from './application/lesson-sets/journey-levels.service'
 import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence.service'
 import { LessonSetAdminService } from './application/lesson-sets/lesson-set-admin.service'
 import { LessonSetCatalogService } from './application/lesson-sets/lesson-set-catalog.service'
@@ -216,7 +217,10 @@ import {
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
-import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
+import {
+  DrizzleJourneyLevelsRepository,
+  DrizzleLessonEvidenceRepository,
+} from './infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
@@ -1662,6 +1666,8 @@ export async function createApplication(env: Env): Promise<Application> {
       admin: new LessonSetAdminService(lessonSetRepository, clock, () => randomUUID()),
       catalog: new LessonSetCatalogService(lessonSetRepository),
       evidence: new LessonEvidenceService(new DrizzleLessonEvidenceRepository(db), clock, logger),
+      // Lote 19: o posto guardado de cada perfil, para a ficha do profissional (só leitura).
+      journeyLevels: new JourneyLevelsService(new DrizzleJourneyLevelsRepository(db), logger),
     },
     content: {
       requireAdminEnabled: env.REQUIRE_ADMIN,

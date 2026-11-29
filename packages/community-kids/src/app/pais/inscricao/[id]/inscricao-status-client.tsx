@@ -1,7 +1,12 @@
 'use client'
 
 import {
+  childFirstName,
+  type EnrollmentFollowUpView,
   type EnrollmentMuralView,
+  enrollmentEndedByInstitutionText,
+  FOLLOW_UP_TEXTS,
+  followUpTexts,
   type InstitutionEnrollmentView,
   institutionPhrase,
   muralConsentTexts,
@@ -13,6 +18,7 @@ import {
 } from '@sistemazero/member-shell/lib/institution-enrollment'
 import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
 import { Spinner } from '@sistemazero/ui/spinner'
+import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useState } from 'react'
@@ -22,6 +28,7 @@ import {
   codeEnrollmentHref,
   endFollowUpTexts,
   enrollmentErrorMessage,
+  followUpFromEnrollment,
   formatEnrollmentDate,
   type LastCodePlanEnrollment,
   whatInstitutionSees,
@@ -57,6 +64,17 @@ export interface InscricaoStatusProps {
    * o plano pelo código. A janela de encerrar ganha a frase. Ausente = a frase não entra.
    */
   lastCodePlan?: LastCodePlanEnrollment | null
+  /**
+   * Lote 19: o acompanhamento da inscrição confirmada de clínica ou projeto (quem atende, a
+   * coordenação e o plano). `null` (ou ausente) = a leitura falhou ou não se aplica: a B10 sai sem
+   * as pessoas com acesso e sem o link do plano.
+   */
+  followUp?: EnrollmentFollowUpView | null
+  /**
+   * Lote 19 (regra adotada 108): a família chegou da inscrição (`?pronto=1`). Na clínica e no
+   * projeto, os três passos da B4 aparecem antes da B10 só assim. A escola fica como era.
+   */
+  pronto?: boolean
 }
 
 /**
@@ -64,6 +82,8 @@ export interface InscricaoStatusProps {
  * 7.6 do contrato): "pronto" com os três passos, esperando o pagamento, esperando a criança,
  * cancelada ou encerrada. Encerrar o acompanhamento não mexe no plano da família. Lote 17: na
  * inscrição confirmada da clínica, o bloco do mural com a autorização da família (seção 13.4).
+ * Lote 19 (10.1): na confirmada de clínica ou projeto, a B10 ("O que a clínica vê"), com os
+ * passos do "pronto" só com `pronto`; a encerrada pela instituição diz quem encerrou.
  */
 export function InscricaoStatusClient({
   enrollment: initial,
@@ -72,6 +92,8 @@ export function InscricaoStatusClient({
   course,
   maxProfiles,
   lastCodePlan = null,
+  followUp = null,
+  pronto = false,
 }: InscricaoStatusProps) {
   const router = useRouter()
   const [enrollment, setEnrollment] = useState<InstitutionEnrollmentWithMural>(initial)
@@ -80,6 +102,9 @@ export function InscricaoStatusClient({
   const [chosen, setChosen] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // Escolher a criança da inscrição que esperava também termina a inscrição: os passos aparecem.
+  const [finished, setFinished] = useState(false)
+  const showSteps = pronto || finished
   const child = enrollment.child.name
   const atInstitution = institutionPhrase(enrollment.institutionName, 'em')
   const fromInstitution = institutionPhrase(enrollment.institutionName, 'de')
@@ -121,6 +146,7 @@ export function InscricaoStatusClient({
         { profileId: chosen },
       )
       setEnrollment(result.enrollment)
+      setFinished(true)
       router.refresh()
     } catch (failure) {
       failed(failure)
@@ -154,9 +180,12 @@ export function InscricaoStatusClient({
     return (
       <Frame enrollment={enrollment}>
         <h1 className="sz-display m-0 text-[clamp(1.8rem,3vw,2.3rem)] leading-tight">
-          {enrollment.endedAt
-            ? `O acompanhamento ${fromInstitution} foi encerrado em ${formatEnrollmentDate(enrollment.endedAt)}.`
-            : `O acompanhamento ${fromInstitution} foi encerrado.`}
+          {enrollment.endedBy === 'instituicao'
+            ? // Lote 19: "Tirar do espaço" (a alta pela instituição, regra adotada 97).
+              enrollmentEndedByInstitutionText(enrollment.institutionName, enrollment.endedAt)
+            : enrollment.endedAt
+              ? `O acompanhamento ${fromInstitution} foi encerrado em ${formatEnrollmentDate(enrollment.endedAt)}.`
+              : `O acompanhamento ${fromInstitution} foi encerrado.`}
         </h1>
       </Frame>
     )
@@ -261,14 +290,95 @@ export function InscricaoStatusClient({
       </Frame>
     )
 
-  // confirmada: a tela "pronto" (B4).
-  const profileId = enrollment.child.profileId
+  // confirmada: na escola (contraturno), a tela "pronto" (B4) como sempre; na clínica e no
+  // projeto, a B10 (lote 19), com os passos da B4 antes dela só quando a família chega da inscrição.
+  const b10 = followUpFromEnrollment(enrollment)
+  const steps = (
+    <ProntoSteps
+      enrollment={enrollment}
+      parentFirstName={parentFirstName}
+      course={course}
+      maxProfiles={maxProfiles}
+    />
+  )
   // O mural da clínica (lote 17): só a inscrição confirmada da clínica traz o bloco.
   const mural = enrollment.institutionKind === 'clinica' ? enrollmentMuralOf(enrollment) : null
+  const muralBlock = mural ? (
+    <MuralConsent
+      enrollment={enrollment}
+      mural={mural}
+      onSaved={(saved) => {
+        setEnrollment(saved)
+        router.refresh()
+      }}
+    />
+  ) : null
+  if (b10) {
+    // O acompanhamento lido é mais novo que a inscrição (a coordenação pode ter trocado quem
+    // atende); sem ele, vale o que a inscrição diz, sem as pessoas e sem o plano.
+    const view = followUp ?? b10
+    const texts = followUpTexts(view)
+    return (
+      <Frame enrollment={enrollment} back>
+        {showSteps ? steps : null}
+        <FollowUpSees view={view} read={followUp !== null} titleLevel={showSteps ? 'h2' : 'h1'} />
+        {muralBlock}
+        {errorBox}
+        <EndFollowUp
+          enrollment={enrollment}
+          lastCodePlan={lastCodePlan}
+          text={texts.endText}
+          open={confirming}
+          onOpen={() => setConfirming(true)}
+          onClose={() => setConfirming(false)}
+          onConfirm={end}
+        />
+      </Frame>
+    )
+  }
   return (
     <Frame enrollment={enrollment}>
+      {steps}
+      <section className="kids-carta flex flex-col gap-2 p-5">
+        <h2 className="m-0 font-extrabold text-base">O que {enrollment.institutionName} vê</h2>
+        <p className="m-0 text-sm">{whatInstitutionSees(enrollment)}</p>
+      </section>
+      {muralBlock}
+      {errorBox}
+      <EndFollowUp
+        enrollment={enrollment}
+        lastCodePlan={lastCodePlan}
+        open={confirming}
+        onOpen={() => setConfirming(true)}
+        onClose={() => setConfirming(false)}
+        onConfirm={end}
+      />
+    </Frame>
+  )
+}
+
+/**
+ * A tela "pronto" (B4, lote 14): o título, os três passos e o convite para inscrever outro filho.
+ * Na escola aparece sempre; na clínica e no projeto, só com `?pronto=1` (lote 19).
+ */
+function ProntoSteps({
+  enrollment,
+  parentFirstName,
+  course,
+  maxProfiles,
+}: {
+  enrollment: InstitutionEnrollmentView
+  parentFirstName: string
+  course: ParentEntryCourse
+  maxProfiles: number | null
+}) {
+  const child = enrollment.child.name
+  const profileId = enrollment.child.profileId
+  return (
+    <>
       <h1 className="sz-display m-0 text-[clamp(1.8rem,3vw,2.3rem)] leading-tight">
-        Pronto, {parentFirstName}. A inscrição de {child} {atInstitution} está feita.
+        Pronto, {parentFirstName}. A inscrição de {child}{' '}
+        {institutionPhrase(enrollment.institutionName, 'em')} está feita.
       </h1>
       <p className="m-0 text-[1.0625rem] text-muted-foreground">
         O que vem agora é com você, e leva poucos minutos.
@@ -317,36 +427,95 @@ export function InscricaoStatusClient({
           Inscrever outra criança
         </Link>
       </section>
-      <section className="kids-carta flex flex-col gap-2 p-5">
-        <h2 className="m-0 font-extrabold text-base">O que {enrollment.institutionName} vê</h2>
-        <p className="m-0 text-sm">{whatInstitutionSees(enrollment)}</p>
-      </section>
-      {mural ? (
-        <MuralConsent
-          enrollment={enrollment}
-          mural={mural}
-          onSaved={(saved) => {
-            setEnrollment(saved)
-            router.refresh()
-          }}
-        />
-      ) : null}
-      {errorBox}
-      <EndFollowUp
-        enrollment={enrollment}
-        lastCodePlan={lastCodePlan}
-        open={confirming}
-        onOpen={() => setConfirming(true)}
-        onClose={() => setConfirming(false)}
-        onConfirm={end}
-      />
-    </Frame>
+    </>
   )
 }
 
 /**
- * O mural da clínica na página da inscrição (lote 17, seção 13.4; a B10 inteira fica para o lote
- * 19): o estado do mural e a caixa da autorização. A autorização pode vir com o mural desligado e
+ * A B10 (lote 19, regras adotadas 107, 108 e 114; textos da 12.3): o que a clínica ou o projeto vê
+ * e não vê e quem são as pessoas com acesso. Só promete o que existe: sem recados (lote 20) e sem
+ * os projetos das aulas (lote 22). Sem o acompanhamento lido (`read` falso), sai sem as pessoas e
+ * sem o link do plano.
+ */
+function FollowUpSees({
+  view,
+  read,
+  titleLevel,
+}: {
+  view: EnrollmentFollowUpView
+  read: boolean
+  titleLevel: 'h1' | 'h2'
+}) {
+  const texts = followUpTexts(view)
+  const Title = titleLevel
+  const child = childFirstName(view.child.name) || view.child.name
+  return (
+    <>
+      <div className="flex flex-col gap-2">
+        <Title
+          className={cn(
+            'sz-display m-0 leading-tight',
+            titleLevel === 'h1' ? 'text-[clamp(1.8rem,3vw,2.3rem)]' : 'text-[1.5rem]',
+          )}
+        >
+          {texts.title}
+        </Title>
+        <p className="m-0 text-[1.0625rem] text-muted-foreground">{texts.subtitle}</p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <section aria-labelledby="b10-ve" className="kids-carta flex flex-col gap-2 p-5">
+          <h2 id="b10-ve" className="m-0 font-extrabold text-base">
+            {texts.seesTitle}
+          </h2>
+          <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-sm">
+            {texts.sees.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="b10-nao-ve" className="kids-carta flex flex-col gap-2 p-5">
+          <h2 id="b10-nao-ve" className="m-0 font-extrabold text-base">
+            {texts.doesNotSeeTitle}
+          </h2>
+          <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-sm">
+            {texts.doesNotSee.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      {read ? (
+        <section aria-labelledby="b10-pessoas" className="kids-carta flex flex-col gap-2 p-5">
+          <h2 id="b10-pessoas" className="m-0 font-extrabold text-base">
+            {FOLLOW_UP_TEXTS.peopleTitle}
+          </h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+            {view.professional === null ? <li>{FOLLOW_UP_TEXTS.noProfessional}</li> : null}
+            {texts.people.map((person) => (
+              <li key={`${person.role}:${person.name}`}>
+                <strong>{person.name}</strong> · {person.role}. {person.text}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {read && view.plan ? (
+        <p className="m-0">
+          <Link
+            href={childHref(view.child.profileId, 'progresso')}
+            className="font-bold text-sm underline"
+          >
+            Ver o plano combinado na página de {child}
+          </Link>
+        </p>
+      ) : null}
+    </>
+  )
+}
+
+/**
+ * O mural da clínica na página da inscrição (lote 17, seção 13.4; desde o lote 19 dentro da B10):
+ * o estado do mural e a caixa da autorização. A autorização pode vir com o mural desligado e
  * vale quando ele ligar. Quem confere a inscrição (da conta, da clínica, confirmada) é o serviço.
  */
 function MuralConsent({
@@ -449,13 +618,25 @@ function MuralConsent({
 
 function Frame({
   enrollment,
+  back = false,
   children,
 }: {
   enrollment: InstitutionEnrollmentView
+  /** Lote 19: a B10 começa com "← Início" (a volta ao Início dos pais). */
+  back?: boolean
   children: ReactNode
 }) {
   return (
     <div className="flex max-w-3xl flex-col gap-5">
+      {back ? (
+        <Link
+          href="/pais"
+          className="inline-flex min-h-11 w-fit items-center gap-1.5 font-bold text-primary text-sm"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {FOLLOW_UP_TEXTS.back}
+        </Link>
+      ) : null}
       <InstitutionSeal name={enrollment.institutionName} />
       {children}
     </div>
@@ -490,6 +671,7 @@ function NextStep({
 function EndFollowUp({
   enrollment,
   lastCodePlan,
+  text,
   open,
   onOpen,
   onClose,
@@ -497,19 +679,39 @@ function EndFollowUp({
 }: {
   enrollment: InstitutionEnrollmentView
   lastCodePlan: LastCodePlanEnrollment | null
+  /**
+   * Lote 19 (B10): a frase de quem deixa de ver e em quanto tempo. Com ela, o botão mora numa
+   * seção própria (`#encerrar`, o destino do cartão "Quem acompanha" do Início dos pais).
+   */
+  text?: string
   open: boolean
   onOpen: () => void
   onClose: () => void
   onConfirm: () => Promise<void>
 }) {
   const texts = endFollowUpTexts(enrollment, lastCodePlan)
+  const button = (
+    <button type="button" className={SECONDARY_ACTION} onClick={onOpen}>
+      {FOLLOW_UP_TEXTS.end}
+    </button>
+  )
   return (
     <>
-      <div>
-        <button type="button" className={SECONDARY_ACTION} onClick={onOpen}>
-          Encerrar o acompanhamento
-        </button>
-      </div>
+      {text ? (
+        <section
+          id="encerrar"
+          aria-labelledby="encerrar-titulo"
+          className="kids-carta flex scroll-mt-24 flex-col items-start gap-3 p-5"
+        >
+          <h2 id="encerrar-titulo" className="m-0 font-extrabold text-base">
+            {FOLLOW_UP_TEXTS.end}
+          </h2>
+          <p className="m-0 text-sm">{text}</p>
+          {button}
+        </section>
+      ) : (
+        <div>{button}</div>
+      )}
       <ConfirmDialog
         open={open}
         onClose={onClose}

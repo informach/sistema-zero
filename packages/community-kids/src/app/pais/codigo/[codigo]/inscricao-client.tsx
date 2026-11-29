@@ -238,7 +238,8 @@ export function InscricaoClient(props: InscricaoProps) {
       'POST',
       {},
     )
-    router.push(enrollmentHref(enrollmentId))
+    // Lote 19: a família termina a inscrição aqui, então a página abre com os três passos.
+    router.push(enrollmentHref(enrollmentId, { pronto: true }))
   }
 
   function showError(failure: unknown) {
@@ -262,7 +263,7 @@ export function InscricaoClient(props: InscricaoProps) {
   /** O aceite do plano de cortesia na inscrição já gravada; pronto, a tela vai aos próximos passos. */
   async function acceptCourtesy(enrollmentId: string) {
     await apiSend(`/api/codigo/inscricoes/${encodeURIComponent(enrollmentId)}/cortesia`, 'POST', {})
-    router.push(enrollmentHref(enrollmentId))
+    router.push(enrollmentHref(enrollmentId, { pronto: true }))
   }
 
   /** O erro do aceite, com as frases da cortesia (a inscrição gravada continua na conta). */

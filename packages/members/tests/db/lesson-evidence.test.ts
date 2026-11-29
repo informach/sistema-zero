@@ -14,13 +14,18 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleLessonEvidenceRepository } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
+import {
+  DrizzleJourneyLevelsRepository,
+  DrizzleLessonEvidenceRepository,
+} from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
 import {
   courses,
+  kidsJourneyEarned,
   lessonCompletions,
   lessonEvidence,
   lessonNavigation,
+  lessonSectionProgress,
   lessonStructures,
   lessons,
   modules,
@@ -467,6 +472,130 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     expect((refused as { code?: string } | null)?.code).toBe('LESSON_EVIDENCE_INVALID')
 
     // Nada mexeu no ledger, nas conquistas, nas matrículas nem nas evidências.
+    expect(await counts()).toEqual(before)
+  })
+
+  // Lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`, 6.1, 6.2 e 15.2).
+  test('lote 19: as três leituras da linha do tempo, o skillFactsInLessons e o journey-levels', async () => {
+    const { db } = conn
+    // A parte concluída de Ana (conta nenhuma filtra) e a de um perfil que ninguém pergunta.
+    await db.insert(lessonSectionProgress).values([
+      {
+        userId: ana,
+        accountId: randomUUID(),
+        lessonId: l2,
+        sectionId: s1,
+        revision: 'r2',
+        completedAt: day(6),
+      },
+      {
+        userId: other,
+        accountId: account,
+        lessonId: l2,
+        sectionId: s1,
+        revision: 'r2',
+        completedAt: day(6),
+      },
+    ])
+    await db.insert(kidsJourneyEarned).values({
+      userId: ana,
+      accountId: account,
+      level: 'hacker',
+      capabilities: [],
+      policyVersion: 1,
+      updatedAt: day(2),
+    })
+    const tables = [
+      'xp_events',
+      'coin_events',
+      'user_badges',
+      'gamification_profiles',
+      'entitlements',
+      'lesson_completions',
+      'lesson_evidence',
+      'lesson_section_progress',
+      'quiz_attempts',
+      'lesson_navigation',
+      'kids_journey_earned',
+    ]
+    const counts = async () =>
+      Promise.all(
+        tables.map(
+          async (table) =>
+            (await conn.sql.unsafe(`select count(*)::int as n from members.${table}`))[0]?.n,
+        ),
+      )
+    const before = await counts()
+
+    const request = {
+      institutionId: randomUUID(),
+      lessonIds: [l2, l1, l3],
+      profileIds: [ana],
+      timelineSince: day(4, 0).toISOString(),
+      skillsSince: day(1, 3).toISOString(),
+    }
+    const response = await evidence().read(request)
+    expect(
+      parseLessonEvidenceResponse(response, request, { timeline: true, skills: true }),
+    ).toEqual(response)
+    const profile = response.profiles[0]
+    const ev = (n: number, hour: number, lessonId: string, kind: string, passed: boolean) => ({
+      at: day(n, hour).toISOString(),
+      lessonId,
+      kind,
+      passed,
+    })
+    expect(profile?.timeline).toEqual([
+      ev(4, 9, l2, 'verificou', false),
+      // `results` que não é lista (a parte 1) e a parte 2 sem cumprir: os dois `false`.
+      ev(4, 10, l2, 'verificou', false),
+      ev(4, 10, l2, 'verificou', false),
+      // Um item que não é objeto derruba o `bool_and`.
+      ev(5, 10, l2, 'verificou', false),
+      ev(6, 10, l2, 'verificou', true),
+      ev(6, 10, l2, 'quiz', true),
+      // O texto "true" passa, como no `r ->> 'passed' = 'true'` do lote 18.
+      ev(8, 10, l2, 'verificou', true),
+      ev(9, 10, l3, 'concluiu', true),
+      ev(9, 10, l2, 'quiz', true),
+    ])
+    expect(profile?.timelineTruncated).toBe(false)
+    // A parte concluída no dia 6 (a parte marca `passos`); os objetivos não marcam habilidade.
+    expect(profile?.skills).toEqual([{ skill: 'passos', times: 1 }])
+    const json = JSON.stringify(response)
+    for (const secret of ['PROJETO-SECRETO', 'REGRA-SECRETA', 'RESPOSTA-SECRETA', other])
+      expect(json.includes(secret)).toBe(false)
+
+    // O teto: com `limit` 2, cada leitura traz no máximo 3 e marca o corte.
+    const reader = new DrizzleLessonEvidenceRepository(conn.db)
+    const tight = await reader.timeline({
+      profileId: ana,
+      lessonIds: [l2, l1, l3],
+      quizBlocks: [
+        { blockId: quizA, lessonId: l2 },
+        { blockId: quizB, lessonId: l2 },
+      ],
+      since: day(1),
+      until: NOW,
+      limit: 2,
+    })
+    expect(tight.cut).toBe(true)
+    expect(tight.rows.filter((row) => row.kind === 'verificou')).toHaveLength(3)
+
+    // O skillFactsInLessons só lê as aulas pedidas e só o perfil pedido.
+    const facts = await reader.skillFacts({
+      profileId: ana,
+      lessonIds: [l1],
+      since: day(1),
+      until: NOW,
+    })
+    expect(facts).toEqual({ lessons: [], completions: [], verifications: [], passedBefore: [] })
+
+    // O posto guardado, pela PK; perfil sem linha não volta.
+    const levels = await new DrizzleJourneyLevelsRepository(conn.db).levels([bia, ana])
+    expect(levels).toEqual([{ profileId: ana, level: 'hacker' }])
+
+    // Só leitura: nada mudou em nenhuma tabela.
     expect(await counts()).toEqual(before)
   })
 

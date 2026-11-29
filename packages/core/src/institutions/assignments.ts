@@ -313,7 +313,11 @@ type Issue = { ok: false; issue: string }
 type Read<T> = { ok: true; value: T } | Issue
 
 const issue = (text: string): Issue => ({ ok: false, issue: text })
-const good = <T>(value: T): { ok: true; value: T } => ({ ok: true, value })
+// Função comum, e não arrow genérica: o `scanImports` em modo TSX (o teste dos cards do mural no
+// Kids percorre o core) lê `<T>(` como JSX e recusa o arquivo.
+function good<T>(value: T): { ok: true; value: T } {
+  return { ok: true, value }
+}
 
 /** O dia opcional: `undefined`/`null` = `null`; fora do horizonte (hoje a hoje + 366) recusa. */
 function readHorizonDay(raw: unknown, today: string): Read<string | null> {

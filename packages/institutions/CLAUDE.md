@@ -18,8 +18,77 @@ Estado (29/11/2026, lote 18): tabelas `institutions`, `institution_codes`, `invi
 motivo, pessoas, convites e o plano de cortesia), as de quem foi convidado (consulta pública e
 aceite), as da inscrição da família pelo código (consulta do código, família, funil e o aceite da
 cortesia) e as primeiras do ESPAÇO da instituição (o plano de cortesia, pelo vínculo). Lote 17: o
-interruptor do mural, a autorização da família e a sincronização com o hub. A tela da área das
-instituições é do lote 19.
+interruptor do mural, a autorização da família e a sincronização com o hub. Lote 19: a API da área
+das instituições (a tela mora na comunidade adulta).
+
+## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 4, 5, 8,
+13 e 15.3/15.4). As vistas, as réguas dos corpos e as frases moram em
+`@sistemazero/core/institutions` (`area.ts`). **Nenhuma migration** (o espaço já tinha `UPDATE` em
+`enrollments` e lê `invitations`, `assignments`, `courtesies`, `courtesy_counts`,
+`institution_codes` e `staff_entries`); a lista `TABLES` da bateria não mudou.
+- **Identidade** (`auth.ts`): `areaActor` (vínculo de ÁREA do cabeçalho: clínica ou parceira,
+  coordenação ou profissional; com os dois papéis, a coordenação; recusa perfil, Kids, computador e,
+  na escrita, o suporte), `teamVisitor` (papel de `TEAM_ROLES` com a própria conta, sem perfil, Kids,
+  computador nem suporte), `areaViewer` (com vínculo, o membro; sem, a visita, que só lê),
+  `areaAccount` (`GET /space`) e `childProfileActor` (a sessão de perfil do Kids:
+  `x-auth-account-id` + `x-auth-kids-context: student`; os vínculos `aluno`).
+- **As duas conferências no banco:** toda leitura e escrita da área roda num `run` do espaço
+  (`AreaTenantRepository.run(member, work)`, uma transação de `withInstitution`) que confere ANTES
+  o convite `accepted` com a pessoa e o papel (`{ ok: false }` → 403 "Você não faz mais parte da
+  equipe desta instituição."): tirar da equipe vale na hora. A visita lê pelo papel da equipe a
+  entrada mais recente desta instituição com a pessoa nas últimas 2 horas
+  (`DrizzleAreaSystemRepository.recentStaffEntry`; filtro de AUTORIZAÇÃO) e só alcança o espaço, o
+  Início, as crianças e os profissionais. As escritas conferem ainda o vínculo no auth
+  (`checkStaffLink`; `active: false` → 403, auth fora → 502).
+- **Repositório** `area.repository.ts`: as leituras do espaço (`AreaTxReads`) não filtram por
+  `institution_id` (a política filtra); `professional_user_id`, papel e `accepted_user_id` são
+  filtros de AUTORIZAÇÃO. `assignmentRecord` passou a ser exportado do `assignment.repository.ts` (os
+  planos pela mesma régua); `lessonProgress` do serviço do lote 18 também.
+- **Serviço** `InstitutionAreaService` (nenhuma chamada HTTP dentro de transação; nenhum id de perfil
+  nem e-mail no log): `spaces`, `space`, `overview` (os números, as prévias de 3, os avisos de
+  "Precisa de você" na ordem do core, o código ativo mais antigo e as famílias pagantes só com
+  `codigo` e nunca na visita; `cortesia-livre` = vagas do lote 16 menos as abertas, com o código e a
+  instituição vendendo), `children` (coordenação e visita: até 200, com quem atende, `active:false`
+  de quem saiu, a fase do plano aberto e as opções dos ativos, uma por conta; profissional: só as
+  que ele atende, o andamento dos planos `ativa` em grupos do mesmo `lesson_ids`, até 10 grupos e 60
+  perfis por chamada), `childFile` (só o profissional da criança; a coordenação → 403 com a frase de
+  `Modelo.txt:214`; a visita → 403; a idade, o posto e as evidências com `timelineSince` = segunda
+  00:00 e `skillsSince` = dia 1º 00:00 de São Paulo, em paralelo depois do commit), `professionals`,
+  `invite`/`resend`/`revoke` (delegam ao `InstitutionPeopleService` com o papel FIXO `profissional`;
+  convite de outro papel → 404), `assignProfessional` (o convite aceito de profissional DESTA
+  instituição ou `null`; grava `professional_user_id` e o nome curto; o plano aberto não muda),
+  `endEnrollment` (delega a `InstitutionEnrollmentService.endByInstitution`), `childPlans` (cache em
+  memória de 60 s por perfil e plano, só a leitura que deu certo) e `followUp` (pela conta da sessão;
+  só a confirmada de clínica ou projeto; quem atende só se ainda está na equipe).
+- **Tirar do espaço** (`endByInstitution`): lê pelo espaço (encerrada devolve igual; `cancelada` →
+  409 "Esta inscrição já foi encerrada."; pendente e esperando a criança → 404, porque o espaço nunca
+  as mostra), encerra o vínculo `aluno` no auth ANTES (404 segue, 5xx → 502 e nada muda), grava
+  `ended_by = 'instituicao'` com a autorização do mural zerada e o pedido de sincronização no mesmo
+  UPDATE/transação (`DrizzleEnrollmentTenantRepository.endByInstitution`), e empurra o mural na
+  clínica depois do commit. A vista da inscrição da família ganhou `endedBy`.
+- **A borda pelo serviço:** `profileAges` (`POST /auth/internal/profiles/ages`) e `journeyLevels`
+  (`POST /members/internal/journey-levels`), até 60 por chamada, conferidos pelas guardas do core;
+  `lessonEvidence` manda `timelineSince`/`skillsSince` só quando vêm. Falha = dado ausente, nunca
+  erro; o cliente nulo responde 502.
+- **Rotas** (`area.routes.ts`, prefixo `/institutions`, token interno e `private, no-store`; ids
+  conferidos como uuid): `GET /space`, `GET /space/:institutionId[/overview|/children|/children/:profileId|/professionals]`,
+  `POST /space/:institutionId/invitations` (201), `…/invitations/:invitationId/resend|revoke`,
+  `…/enrollments/:enrollmentId/professional|end` e `GET /me/plans`; em `enrollment.routes.ts`, `GET
+  /enrollments/:id/follow-up`. Montadas só com o serviço (`HttpDeps.area`). Erros novos: 404
+  `CHILD_NOT_FOUND` e 400 `PROFESSIONAL_INVALID`; o resto reaproveitado (o e-mail torto no convite
+  pelo espaço é o 400 `INSTITUTION_INVALID` "E-mail inválido." do lote 11).
+- Testes: `tests/application/institution-area.service.test.ts` (o "pronto quando" com Camila e
+  Tânia, a visita, `spaces`, o Início, os convites, quem atende, tirar do espaço, o cartão e o
+  acompanhamento; falsos em `tests/fakes/in-memory-area.ts` sobre as lojas de `in-memory.ts`, que
+  ganharam `findInSpace`/`endByInstitution` e as idades e os postos da borda de mentira),
+  `tests/integration/area-routes.test.ts` (as sessões, a visita, o envelope e as chaves de cada
+  vista), o bloco do lote 19 em `tests/unit/gateway-client.test.ts` e seis casos novos na bateria
+  `tests/db/isolation.test.ts` (as leituras de B nunca trazem A, `setProfessional` e
+  `endByInstitution` de B não alcançam A, o convite de A não serve em B, a entrada da equipe, o fluxo
+  inteiro no SQL e a prova por mutação com a política aberta e o `or true` numa cópia da consulta):
+  rodada num Postgres 16 descartável em 29/11/2026, 45 de 45, duas vezes.
 
 ## A tarefa e o plano combinado (29/11/2026, Famílias e Escolas, lote 18)
 

@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
-import { randomBytes } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { InstitutionAreaService } from '../../src/application/institution-area.service'
 import { InstitutionAssignmentService } from '../../src/application/institution-assignment.service'
 import {
   familyCourtesyOffer,
@@ -17,9 +18,15 @@ import {
 } from '../../src/application/institution-enrollment.service'
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
+import { type AreaActor, ProfessionalInvalidError } from '../../src/domain/area'
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentConflictError, type PendingEnrollmentPatch } from '../../src/domain/enrollment'
 import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
+import {
+  areaTenantFactory,
+  DrizzleAreaSystemRepository,
+  DrizzleAreaTenantRepository,
+} from '../../src/infrastructure/persistence/drizzle/area.repository'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
@@ -2407,5 +2414,335 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     })
     expect(view?.items.map((i) => i.id)).toEqual([agendada, rascunho])
     expect(view?.items.map((i) => i.phase)).toEqual(['agendada', 'rascunho'])
+  })
+
+  // ── Lote 19: a área das instituições (contrato `lote-19-area.md`, seções 8 e 15.4) ──────────
+
+  /** Uma pessoa com o convite aceito (gravado pela equipe; o vínculo do auth é de mentira). */
+  async function membroAceito(
+    institutionId: string,
+    role: 'coordenacao' | 'profissional',
+    name: string,
+  ): Promise<{ userId: string; invitationId: string }> {
+    const userId = randomUUID()
+    const rows = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        insert into institutions.invitations (institution_id, email, role, token_hash, status,
+          invited_by, expires_at, accepted_at, accepted_user_id, accepted_name, auth_link_id)
+        values (${institutionId}, ${`${userId.slice(0, 8)}@exemplo.com`}, ${role}, ${hash()},
+          'accepted', ${ACTOR.id}, now() + interval '14 days', now(), ${userId}, ${name}, ${userId})
+        returning id`),
+    )
+    return { userId, invitationId: rows[0]?.id ?? '' }
+  }
+
+  /** A criança confirmada atendida por alguém (a inscrição confirmada do lote 14). */
+  async function atendida(
+    institutionId: string,
+    accountId: string,
+    childName: string,
+    professional: { userId: string; name: string } | null,
+  ): Promise<{ enrollmentId: string; profileId: string }> {
+    const profileId = randomUUID()
+    const enrollmentId = await confirmada(institutionId, accountId, profileId, childName)
+    if (professional)
+      await withStaff(connection.db, (tx) =>
+        tx.execute(sql`
+          update institutions.enrollments
+             set professional_user_id = ${professional.userId}, professional_name = ${professional.name}
+           where id = ${enrollmentId}`),
+      )
+    return { enrollmentId, profileId }
+  }
+
+  /** Um plano combinado em andamento da criança (gravado pela equipe). */
+  async function planoAtivo(institutionId: string, profileId: string): Promise<string> {
+    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
+    const rows = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
+          plan_profile_id, starts_at, passed_at, accept_late, objective)
+        values (${institutionId}, 'plano', 'ativa', ${ACTOR.id}, 'profissional', ${CONJUNTO}, 'Conjunto',
+          ${CURSO}, 'Curso', array[${AULA}]::uuid[], ${lessons}::jsonb, ${profileId},
+          now() - interval '1 day', now() - interval '1 day', false, 'Terminar o que começa')
+        returning id`),
+    )
+    return rows[0]?.id ?? ''
+  }
+
+  /** O serviço da área sobre os repositórios de verdade e a borda de mentira. */
+  function areaDeVerdade() {
+    const world = new FakeEvidenceWorld()
+    world.lesson(AULA)
+    const gateway = new FakeAssignmentsGateway(world)
+    const people = new InstitutionPeopleService({
+      tenant: tenantRepositoryFactory(connection.db),
+      lookup: new DrizzleInvitationLookupRepository(connection.db),
+      gateway,
+      communityUrl: 'https://comunidade.exemplo',
+      logger: silentLogger,
+    })
+    const enrollments = new InstitutionEnrollmentService({
+      repo: new DrizzleEnrollmentRepository(connection.db),
+      tenant: enrollmentTenantFactory(connection.db),
+      gateway,
+      logger: silentLogger,
+      syncMural: async () => {},
+    })
+    const area = new InstitutionAreaService({
+      tenant: areaTenantFactory(connection.db),
+      system: new DrizzleAreaSystemRepository(connection.db),
+      people,
+      enrollments,
+      gateway,
+      logger: silentLogger,
+    })
+    return { world, gateway, people, enrollments, area }
+  }
+
+  test('lote 19: as leituras da área no papel de B nunca trazem nada de A', async () => {
+    const profA = await membroAceito(A, 'profissional', 'Ana Prado')
+    const kidA = await atendida(A, FAMILIA_A, 'Ana Semente', {
+      userId: profA.userId,
+      name: 'Ana P.',
+    })
+    await planoAtivo(A, kidA.profileId)
+    const profB = await membroAceito(B, 'profissional', 'Camila Souza Lima')
+    const kidB = await atendida(B, FAMILIA_B, 'Theo Martins', {
+      userId: profB.userId,
+      name: 'Camila L.',
+    })
+    const planB = await planoAtivo(B, kidB.profileId)
+    const repoB = new DrizzleAreaTenantRepository(connection.db, B)
+    const result = await repoB.run(null, async (reads) => ({
+      institution: await reads.institution(),
+      counts: await reads.counts(new Date()),
+      children: await reads.children({ professionalUserId: null }, 200),
+      childA: await reads.child(kidA.profileId, profA.userId),
+      enrollmentA: await reads.enrollment(kidA.enrollmentId),
+      professionals: await reads.professionals(),
+      plansA: await reads.openPlansFor([kidA.profileId]),
+      plansB: await reads.openPlansFor([kidB.profileId]),
+      code: await reads.oldestActiveCode(),
+      latest: await reads.latestCount(),
+      acceptedA: await reads.acceptedProfessional(profA.invitationId),
+      invitationA: await reads.invitation(profA.invitationId),
+      childPlanA: await reads.childPlan(kidA.profileId),
+      memberA: await reads.activeMember(profA.userId, 'profissional'),
+    }))
+    if (!result.ok) throw new Error('sem membro, a leitura roda')
+    const v = result.value
+    expect(v.institution?.id).toBe(B)
+    expect(v.children.map((c) => c.enrollmentId)).toEqual([kidB.enrollmentId])
+    expect(v.children[0]?.professional?.invitationId).toBe(profB.invitationId)
+    expect(v.counts).toMatchObject({ children: 1, plansActive: 1, professionals: 1 })
+    expect(v.childA).toBeNull()
+    expect(v.enrollmentA).toBeNull()
+    expect(v.professionals.map((p) => p.invitationId)).not.toContain(profA.invitationId)
+    expect(v.professionals.find((p) => p.invitationId === profB.invitationId)).toMatchObject({
+      children: 1,
+      plansActive: 1,
+    })
+    expect(v.plansA).toEqual([])
+    expect(v.plansB.map((p) => p.id)).toEqual([planB])
+    expect(v.code).toBe('CLINICA-BBBB')
+    expect(v.latest?.countedOn).toBe('2000-01-01')
+    expect(v.acceptedA).toBeNull()
+    expect(v.invitationA).toBeNull()
+    expect(v.childPlanA).toBeNull()
+    expect(v.memberA).toBe(false)
+    // O membro de A pedindo pelo espaço de B: o convite aceito não está lá.
+    expect(await repoB.run({ userId: profA.userId, role: 'profissional' }, async () => 1)).toEqual({
+      ok: false,
+    })
+    // O filtro do profissional (AUTORIZAÇÃO) no papel de B: só as crianças dele.
+    const mine = await repoB.run({ userId: profB.userId, role: 'profissional' }, (reads) =>
+      reads.children({ professionalUserId: profB.userId }, 200),
+    )
+    expect(mine.ok && mine.value.map((c) => c.profileId)).toEqual([kidB.profileId])
+  })
+
+  test('lote 19: setProfessional e endByInstitution no papel de B não alcançam a inscrição de A', async () => {
+    const kidA = await atendida(A, FAMILIA_A, 'Ana Semente', null)
+    const profB = await membroAceito(B, 'profissional', 'Camila Souza Lima')
+    const changed = await new DrizzleAreaTenantRepository(connection.db, B).run(null, (reads) =>
+      reads.setProfessional(kidA.enrollmentId, { userId: profB.userId, name: 'Camila L.' }),
+    )
+    expect(changed).toEqual({ ok: true, value: null })
+    const ended = await new DrizzleEnrollmentTenantRepository(connection.db, B).endByInstitution(
+      kidA.enrollmentId,
+      new Date(),
+    )
+    expect(ended).toBeNull()
+    expect(
+      await new DrizzleEnrollmentTenantRepository(connection.db, B).findInSpace(kidA.enrollmentId),
+    ).toBeNull()
+    // O UPDATE cru no papel de B: 0 linhas.
+    const tocadas = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments set professional_user_id = ${profB.userId}, ended_by = 'instituicao'
+        where id = ${kidA.enrollmentId} returning id`),
+    )
+    expect(tocadas.length).toBe(0)
+    const [row] = await withStaff(connection.db, (tx) =>
+      tx.execute<{
+        status: string
+        professional_user_id: string | null
+        ended_by: string | null
+      }>(sql`
+        select status, professional_user_id, ended_by from institutions.enrollments where id = ${kidA.enrollmentId}`),
+    )
+    expect(row).toEqual({ status: 'confirmada', professional_user_id: null, ended_by: null })
+  })
+
+  test('lote 19: o convite aceito de A não serve como professionalRef numa inscrição de B', async () => {
+    const { area } = areaDeVerdade()
+    const coordB = await membroAceito(B, 'coordenacao', 'Sílvia Ramos')
+    const profA = await membroAceito(A, 'profissional', 'Ana Prado')
+    const kidB = await atendida(B, FAMILIA_B, 'Theo Martins', null)
+    const actor: AreaActor = { userId: coordB.userId, name: 'Sílvia Ramos', role: 'coordenacao' }
+    let refused: unknown = null
+    try {
+      await area.assignProfessional(
+        B,
+        kidB.enrollmentId,
+        { professionalRef: profA.invitationId },
+        actor,
+      )
+    } catch (error) {
+      refused = error
+    }
+    expect(refused).toBeInstanceOf(ProfessionalInvalidError)
+    // Direto no papel de B, o convite de A nem aparece.
+    const seen = await new DrizzleAreaTenantRepository(connection.db, B).run(null, (reads) =>
+      reads.acceptedProfessional(profA.invitationId),
+    )
+    expect(seen).toEqual({ ok: true, value: null })
+  })
+
+  test('lote 19: a entrada da equipe só pelo papel da equipe; no espaço, segue a permissão de hoje', async () => {
+    const system = new DrizzleAreaSystemRepository(connection.db)
+    const hourAgo = new Date(Date.now() - 60 * 60_000)
+    expect(await system.recentStaffEntry(A, ACTOR.id, hourAgo)).not.toBeNull()
+    // Outra pessoa, ou a janela que começa depois da entrada: nada.
+    expect(await system.recentStaffEntry(A, randomUUID(), hourAgo)).toBeNull()
+    expect(await system.recentStaffEntry(A, ACTOR.id, new Date(Date.now() + 60_000))).toBeNull()
+    // O espaço de B lê `staff_entries` (o SELECT de hoje), mas só as linhas dele.
+    const rows = await withInstitution(connection.db, B, (tx) =>
+      tx.execute<{ institution_id: string }>(
+        sql`select institution_id from institutions.staff_entries`,
+      ),
+    )
+    expect(rows.map((r) => r.institution_id)).toEqual([B])
+  })
+
+  test('lote 19: o fluxo inteiro no SQL: convidar, aceitar, quem atende, a ficha, tirar do espaço', async () => {
+    const { area, people, gateway } = areaDeVerdade()
+    const coordB = await membroAceito(B, 'coordenacao', 'Sílvia Ramos')
+    const coord: AreaActor = { userId: coordB.userId, name: 'Sílvia Ramos', role: 'coordenacao' }
+    // Convidar pelo espaço (o papel é sempre `profissional`) e aceitar pelo link do e-mail.
+    const invited = await area.invite(B, { email: 'camila@exemplo.com' }, coord)
+    expect(invited.person).toMatchObject({ role: 'profissional', status: 'pending' })
+    const link = gateway.emails.at(-1)?.input.variables.link ?? ''
+    const token = new URL(link).searchParams.get('token') ?? ''
+    const camilaId = randomUUID()
+    await people.accept(token, {
+      userId: camilaId,
+      email: 'camila@exemplo.com',
+      name: 'Camila Souza Lima',
+    })
+    const camila: AreaActor = { userId: camilaId, name: 'Camila Souza Lima', role: 'profissional' }
+    // Uma criança confirmada, com o mural autorizado, e o plano em andamento.
+    const kid = await atendida(B, FAMILIA_B, 'Theo Martins', null)
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.enrollments set mural_consent_at = now() where id = ${kid.enrollmentId}`,
+      ),
+    )
+    await planoAtivo(B, kid.profileId)
+    // Escolher quem atende.
+    const { child } = await area.assignProfessional(
+      B,
+      kid.enrollmentId,
+      { professionalRef: invited.person.invitationId },
+      coord,
+    )
+    expect(child.professional).toEqual({
+      ref: invited.person.invitationId,
+      shortName: 'Camila L.',
+      active: true,
+    })
+    expect(child.planPhase).toBe('em_andamento')
+    // Camila vê só esta criança e abre a ficha (a parte do banco: a inscrição e o plano).
+    const mine = await area.children(B, { kind: 'member', actor: camila })
+    expect(mine.role === 'profissional' && mine.children.map((c) => c.profileId)).toEqual([
+      kid.profileId,
+    ])
+    const file = await area.childFile(B, kid.profileId, { kind: 'member', actor: camila })
+    expect(file.child).toMatchObject({ enrollmentId: kid.enrollmentId, name: 'Theo M.' })
+    expect(file.plan?.assignment.objective).toBe('Terminar o que começa')
+    // Tirar do espaço: `ended_by`, a autorização do mural zerada e o pedido de sincronização.
+    const [before] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ requested: string }>(sql`
+        select to_char(mural_sync_requested_at, 'YYYY-MM-DD"T"HH24:MI:SS.US') as requested
+        from institutions.institutions where id = ${B}`),
+    )
+    const ended = await area.endEnrollment(B, kid.enrollmentId, coord)
+    const [row] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ status: string; ended_by: string; mural_consent_at: string | null }>(sql`
+        select status, ended_by, mural_consent_at from institutions.enrollments where id = ${kid.enrollmentId}`),
+    )
+    expect(row).toEqual({ status: 'encerrada', ended_by: 'instituicao', mural_consent_at: null })
+    const [after] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ requested: string }>(sql`
+        select to_char(mural_sync_requested_at, 'YYYY-MM-DD"T"HH24:MI:SS.US') as requested
+        from institutions.institutions where id = ${B}`),
+    )
+    expect((after?.requested ?? '') > (before?.requested ?? '')).toBe(true)
+    // Repetir devolve igual; Camila deixa de ver a criança.
+    expect(await area.endEnrollment(B, kid.enrollmentId, coord)).toEqual(ended)
+    const after2 = await area.children(B, { kind: 'member', actor: camila })
+    expect(after2.role === 'profissional' && after2.children).toEqual([])
+  })
+
+  test('lote 19: prova por mutação: o `or true` no filtro do profissional e a política aberta', async () => {
+    const profB = await membroAceito(B, 'profissional', 'Camila Souza Lima')
+    const outraB = await membroAceito(B, 'profissional', 'Tânia Moura')
+    await atendida(B, FAMILIA_B, 'Theo Martins', { userId: profB.userId, name: 'Camila L.' })
+    await atendida(B, LEAD, 'Davi Pereira', { userId: outraB.userId, name: 'Tânia M.' })
+    const kidA = await atendida(A, FAMILIA_A, 'Ana Semente', null)
+    // Uma CÓPIA da consulta das crianças do profissional, com e sem o `or true` no filtro.
+    const contar = (filtro: ReturnType<typeof sql>) =>
+      withInstitution(connection.db, B, (tx) =>
+        tx.execute<{ n: number }>(sql`
+          select count(*)::int as n from institutions.enrollments
+          where status = 'confirmada' and profile_id is not null and (${filtro})`),
+      )
+    expect((await contar(sql`professional_user_id = ${profB.userId}`))[0]?.n).toBe(1)
+    expect((await contar(sql`professional_user_id = ${profB.userId} or true`))[0]?.n).toBe(2)
+    // Abrir a política das inscrições (numa transação que volta atrás): B passa a ver a de A.
+    let visto: string[] = []
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe(
+          'alter policy enrollments_tenant_isolation on institutions.enrollments using (true)',
+        )
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        const rows =
+          await tx`select id from institutions.enrollments where status = 'confirmada' and id = ${kidA.enrollmentId}`
+        visto = rows.map((r) => String(r.id))
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(visto).toEqual([kidA.enrollmentId])
+    // A política voltou: o repositório de B não vê a inscrição de A.
+    const back = await new DrizzleAreaTenantRepository(connection.db, B).run(null, (reads) =>
+      reads.enrollment(kidA.enrollmentId),
+    )
+    expect(back).toEqual({ ok: true, value: null })
   })
 })

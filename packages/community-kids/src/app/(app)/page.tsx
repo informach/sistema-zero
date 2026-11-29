@@ -6,6 +6,11 @@ import Link from 'next/link'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { ChildGuide } from '@/components/kids/child-guide'
 import {
+  ChildPlanCards,
+  childPlanGreeting,
+  readsChildPlans,
+} from '@/components/kids/child-plan-card'
+import {
   ContinueHero,
   hasAnyCourseActivity,
   pickContinueCourse,
@@ -22,6 +27,7 @@ import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { MissionsPanel } from '@/components/kids/missions-panel'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
+import { readChildPlans } from '@/server/institution-enrollments'
 import {
   checkChallengeAccessReadonly,
   getAvatarReadonly,
@@ -56,6 +62,7 @@ export default async function HomePage() {
     challengeAccess,
     liveToday,
     walls,
+    childPlans,
   ] = await Promise.all([
     listMyCourses(),
     getGamificationReadonly({ withRanking: true }),
@@ -72,6 +79,9 @@ export default async function HomePage() {
     // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
     // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
     getMyWallsReadonly(),
+    // O plano combinado com a clínica ou o projeto (lote 19, regra adotada 106): só na sessão de
+    // perfil, melhor esforço (falha ou prazo = nenhum cartão).
+    readsChildPlans(user) ? readChildPlans().catch(() => null) : Promise.resolve(null),
   ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = body?.courses ?? []
@@ -117,6 +127,8 @@ export default async function HomePage() {
   // Tema do mês só é buscado quando o card vai aparecer (best-effort).
   const challengeRes = challengeEligible ? await getChallengeReadonly().catch(() => null) : null
   const challengeData = challengeRes?.status === 200 ? (challengeRes.body ?? null) : null
+  const planGreeting = childPlanGreeting(childPlans)
+  const planCards = <ChildPlanCards plans={childPlans} courses={courses} className="mt-6" />
 
   // A saudação das telas-modelo (11/09/2026): o Zappy num ladrilho amarelo, o "Olá" em
   // Baloo e a frase. Com o guia ligado, o "Como funciona?" fica à direita dela.
@@ -140,7 +152,8 @@ export default async function HomePage() {
           Olá{greetName ? `, ${greetName}` : ''}!
         </h1>
         <p className="mt-1.5 font-medium text-[1.0625rem] text-muted-foreground">
-          Vamos dar o próximo passo na sua criação?
+          {/* Lote 19 (C5): com plano combinado, a saudação diz com quem. */}
+          {planGreeting ?? 'Vamos dar o próximo passo na sua criação?'}
         </p>
       </div>
     </div>
@@ -166,12 +179,14 @@ export default async function HomePage() {
           >
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
+            {planCards}
           </ChildGuide>
         ) : (
           <>
             <div className="mb-6 md:mb-7">{saudacao}</div>
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
             <ContinueHero courses={courses} />
+            {planCards}
           </>
         )}
 

@@ -12,6 +12,9 @@
  *   devolve os fatos com as datas. Quem pergunta faz a conta do prazo e da semana.
  * - As frases seguem a regra 16 do vocabulário ("conjunto de aulas", "plano combinado", "parte"):
  *   nenhuma usa travessão nem a palavra Kids.
+ * - Lote 19 (`docs/familias-e-escolas/contratos/lote-19-area.md`, 6.2 e 14.4): o pedido ganha
+ *   `timelineSince` e `skillsSince`, opcionais e só com um perfil, e a resposta ganha a linha do
+ *   tempo e as vezes de cada habilidade, só quando pedidas. Sem eles, tudo é como no lote 18.
  *
  * ⚠️ Roda no navegador (o Admin importa VALORES daqui): sem zod. Importa só `../skills` e, como
  * TIPO, `LessonSection` de `../learning` (o teste lê o arquivo e confere).
@@ -459,12 +462,30 @@ export function lessonSetLessonLabel(lesson: {
 
 export const LESSON_EVIDENCE_MAX_PROFILES = 60
 export const LESSON_EVIDENCE_MAX_LESSONS = 12
+/** Lote 19: a linha do tempo guarda os 200 registros mais novos (`timelineTruncated` quando cortou). */
+export const LESSON_EVIDENCE_TIMELINE_MAX = 200
+/** Lote 19: `timelineSince` e `skillsSince` vão até 40 dias antes do `until`. */
+export const LESSON_EVIDENCE_WINDOW_MAX_DAYS = 40
 
 export interface LessonEvidenceRequest {
   institutionId: string
   lessonIds: string[]
   profileIds: string[]
   until?: string
+  /** Lote 19: a linha do tempo desde este instante. Só com UM perfil. */
+  timelineSince?: string
+  /** Lote 19: as vezes de cada habilidade desde este instante, só nas aulas pedidas. Só com UM perfil. */
+  skillsSince?: string
+}
+
+/** O pedido conferido: o corte sempre dito e os dois campos do lote 19 (`null` = não pedidos). */
+export interface ParsedLessonEvidenceRequest {
+  institutionId: string
+  lessonIds: string[]
+  profileIds: string[]
+  until: string
+  timelineSince: string | null
+  skillsSince: string | null
 }
 
 /** Uma lista de uuids de 1 a `max`, sem repetir (também em maiúsculas); devolve minúsculos. */
@@ -474,15 +495,35 @@ function uuidList(raw: unknown, max: number): string[] | null {
   return new Set(ids).size === ids.length ? ids : null
 }
 
+const EVIDENCE_WINDOW_MAX_MS = LESSON_EVIDENCE_WINDOW_MAX_DAYS * 24 * 60 * 60 * 1000
+
+/**
+ * Um dos dois começos do lote 19 (`timelineSince`, `skillsSince`): ausente ou `null` = não pedido;
+ * presente, instante ISO com fuso, nunca depois do corte nem mais de 40 dias antes dele. Devolve
+ * `undefined` quando recusa.
+ */
+function evidenceSince(raw: unknown, untilMs: number): string | null | undefined {
+  if (raw === undefined || raw === null) return null
+  if (!isIsoInstant(raw)) return undefined
+  const ms = Date.parse(raw)
+  if (ms > untilMs || ms < untilMs - EVIDENCE_WINDOW_MAX_MS) return undefined
+  return new Date(ms).toISOString()
+}
+
 /**
  * Recusa repetido, fora do teto, uuid torto; `until` ausente ou no futuro vira `now`. Devolve os
  * uuids minúsculos e o `until` em ISO (`toISOString`). `until` que não é instante ISO com fuso
  * recusa. Campo desconhecido é ignorado.
+ *
+ * Lote 19 (regras da 6.2): `timelineSince` e `skillsSince` são opcionais e independentes; cada um é
+ * um instante ISO com fuso, só vale com UM perfil, não vem depois do `until` (já cortado em agora)
+ * nem mais de `LESSON_EVIDENCE_WINDOW_MAX_DAYS` dias antes dele. Fora disso recusa. Ausentes, saem
+ * `null` (e o members responde como no lote 18).
  */
 export function parseLessonEvidenceRequest(
   input: unknown,
   now: Date,
-): Required<LessonEvidenceRequest> | null {
+): ParsedLessonEvidenceRequest | null {
   if (!isRecord(input) || !isUuid(input.institutionId)) return null
   const lessonIds = uuidList(input.lessonIds, LESSON_EVIDENCE_MAX_LESSONS)
   const profileIds = uuidList(input.profileIds, LESSON_EVIDENCE_MAX_PROFILES)
@@ -494,11 +535,17 @@ export function parseLessonEvidenceRequest(
     if (!isIsoInstant(input.until)) return null
     untilMs = Math.min(Date.parse(input.until), nowMs)
   }
+  const timelineSince = evidenceSince(input.timelineSince, untilMs)
+  const skillsSince = evidenceSince(input.skillsSince, untilMs)
+  if (timelineSince === undefined || skillsSince === undefined) return null
+  if ((timelineSince !== null || skillsSince !== null) && profileIds.length !== 1) return null
   return {
     institutionId: input.institutionId.toLowerCase(),
     lessonIds,
     profileIds,
     until: new Date(untilMs).toISOString(),
+    timelineSince,
+    skillsSince,
   }
 }
 
@@ -535,9 +582,26 @@ export interface ProfileLessonEvidence {
   quiz: { passed: number; scoreSum: number; attempts: number; passedAt: string | null }
 }
 
+/** Lote 19: os tipos de registro da linha do tempo (só as datas e um booleano; nunca o conteúdo). */
+export const LESSON_EVIDENCE_TIMELINE_KINDS = ['verificou', 'concluiu', 'quiz'] as const
+export type LessonEvidenceTimelineKind = (typeof LESSON_EVIDENCE_TIMELINE_KINDS)[number]
+
+export interface LessonEvidenceTimelineEvent {
+  at: string
+  lessonId: string
+  kind: LessonEvidenceTimelineKind
+  /** verificou: todos os resultados passaram; quiz: aprovado; concluiu: sempre `true`. */
+  passed: boolean
+}
+
 export interface ProfileEvidence {
   profileId: string
   lessons: ProfileLessonEvidence[]
+  /** Lote 19, só quando pedido: em ordem de tempo, os 200 mais novos. */
+  timeline?: LessonEvidenceTimelineEvent[]
+  timelineTruncated?: boolean
+  /** Lote 19, só quando pedido: só as habilidades com pelo menos uma vez. */
+  skills?: { skill: SkillId; times: number }[]
 }
 
 export interface LessonEvidenceResponse {
@@ -638,6 +702,61 @@ function inRequestedOrder<T>(
   return ordered
 }
 
+function isTimelineKind(value: unknown): value is LessonEvidenceTimelineKind {
+  return (
+    typeof value === 'string' &&
+    (LESSON_EVIDENCE_TIMELINE_KINDS as readonly string[]).includes(value)
+  )
+}
+
+/**
+ * A linha do tempo de um perfil (lote 19): cada registro com instante ISO, aula pedida, tipo do
+ * vocabulário e o booleano; um só fora da forma recusa (`null`). Volta em ordem de tempo e, acima
+ * do teto, só os 200 mais novos, com `truncated`.
+ */
+function readTimeline(
+  raw: unknown,
+  truncatedRaw: unknown,
+  lessonIds: readonly string[],
+): { timeline: LessonEvidenceTimelineEvent[]; timelineTruncated: boolean } | null {
+  if (!Array.isArray(raw)) return null
+  if (truncatedRaw !== undefined && typeof truncatedRaw !== 'boolean') return null
+  const events = readAll(raw, (item): LessonEvidenceTimelineEvent | null => {
+    if (!isRecord(item)) return null
+    const { at, lessonId, kind, passed } = item
+    if (!isIsoInstant(at) || typeof lessonId !== 'string' || !isTimelineKind(kind)) return null
+    if (typeof passed !== 'boolean') return null
+    const id = lessonId.toLowerCase()
+    if (!lessonIds.includes(id)) return null
+    return { at, lessonId: id, kind, passed }
+  })
+  if (events === null) return null
+  // `sort` é estável: o mesmo instante mantém a ordem que veio.
+  events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+  const cut = events.length > LESSON_EVIDENCE_TIMELINE_MAX
+  return {
+    timeline: cut ? events.slice(-LESSON_EVIDENCE_TIMELINE_MAX) : events,
+    timelineTruncated: cut || truncatedRaw === true,
+  }
+}
+
+/**
+ * As vezes de cada habilidade (lote 19): `{ skill, times }` com `times` inteiro ≥ 0. Habilidade
+ * desconhecida e zero ficam de fora (só as que apareceram); repetida ou forma torta recusa.
+ * Volta da mais praticada para a menos (empate na ordem do Mapa).
+ */
+function readSkillTimes(raw: unknown): { skill: SkillId; times: number }[] | null {
+  if (!Array.isArray(raw)) return null
+  const counts: Partial<Record<SkillId, number>> = {}
+  for (const item of raw) {
+    if (!isRecord(item) || typeof item.skill !== 'string' || !isCount(item.times)) return null
+    if (!isSkillId(item.skill)) continue
+    if (counts[item.skill] !== undefined) return null
+    counts[item.skill] = item.times
+  }
+  return sortSkillCounts(counts).map((item) => ({ skill: item.skill, times: item.count }))
+}
+
 /**
  * A guarda do fio do lado do `institutions` (perfis só os pedidos; aulas na ordem pedida).
  * - Um item por aula pedida e um perfil por perfil pedido, cada perfil com uma entrada por aula
@@ -645,20 +764,47 @@ function inRequestedOrder<T>(
  * - A resposta fora de ordem é reposta na ordem pedida; os ids saem minúsculos, como foram pedidos.
  * - Remonta campo a campo: campo a mais é ignorado (nunca passa adiante). Data que não é instante
  *   ISO, contagem que não é inteiro ≥ 0 ou tipo torto: `null`.
+ * - Lote 19, `opts`: com `timeline`/`skills`, lê os campos novos de cada perfil QUANDO vierem
+ *   (ausentes = o members antigo: o perfil sai sem eles, não `null`); vindo tortos, `null`. Sem
+ *   `opts`, os campos novos nunca passam (a resposta é a do lote 18).
  */
 export function parseLessonEvidenceResponse(
   input: unknown,
   request: Pick<LessonEvidenceRequest, 'lessonIds' | 'profileIds'>,
+  opts?: { timeline?: boolean; skills?: boolean },
 ): LessonEvidenceResponse | null {
   if (!isRecord(input) || !isIsoInstant(input.until)) return null
   const lessonIds = [...new Set(request.lessonIds.map((id) => id.toLowerCase()))]
   const profileIds = [...new Set(request.profileIds.map((id) => id.toLowerCase()))]
   const lessons = inRequestedOrder(input.lessons, lessonIds, 'lessonId', readEvidenceLesson)
   if (lessons === null) return null
-  const profiles = inRequestedOrder(input.profiles, profileIds, 'profileId', (item, id) => {
-    const profileLessons = inRequestedOrder(item.lessons, lessonIds, 'lessonId', readProfileLesson)
-    return profileLessons === null ? null : { profileId: id, lessons: profileLessons }
-  })
+  const profiles = inRequestedOrder(
+    input.profiles,
+    profileIds,
+    'profileId',
+    (item, id): ProfileEvidence | null => {
+      const profileLessons = inRequestedOrder(
+        item.lessons,
+        lessonIds,
+        'lessonId',
+        readProfileLesson,
+      )
+      if (profileLessons === null) return null
+      const profile: ProfileEvidence = { profileId: id, lessons: profileLessons }
+      if (opts?.timeline === true && item.timeline !== undefined) {
+        const read = readTimeline(item.timeline, item.timelineTruncated, lessonIds)
+        if (read === null) return null
+        profile.timeline = read.timeline
+        profile.timelineTruncated = read.timelineTruncated
+      }
+      if (opts?.skills === true && item.skills !== undefined) {
+        const skills = readSkillTimes(item.skills)
+        if (skills === null) return null
+        profile.skills = skills
+      }
+      return profile
+    },
+  )
   if (profiles === null) return null
   return { until: input.until, lessons, profiles }
 }

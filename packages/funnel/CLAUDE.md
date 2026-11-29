@@ -1,5 +1,23 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## `/entrar`: escolher a área (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 2.1, 12.1 e 15.8; tela D6).
+- **Página** `src/pages/entrar.astro` (`prerender = false`, `no-store`, `noindex`, tema Kids, a logo
+  no alto e o `Footer audience="kids"`): "Onde você quer entrar?", o cartão da área dos pais
+  (`KIDS_COMMUNITY_URL/login/responsavel`) e o da área da instituição
+  (`COMMUNITY_URL/login?voltar=%2Finstituicao`), o rodapé da página e a seção `#ajuda` (o link
+  "Preciso de ajuda para entrar" do alto leva até ela) com as duas ajudas (`/ajuda/entrar` de cada
+  app). Nenhuma variável nova.
+- **Textos e links** em `src/content/entrar.ts` (`ENTRAR_TEXTOS`, `entrarLinks`: as bases sem a
+  barra final, nunca `//login`). ⚠️ Regra adotada 110: o cartão do trabalho fala SÓ das
+  instituições parceiras; o texto da proposta com escola, turmas, tarefas, recados e formação volta
+  nos lotes 24, 25 e 27.
+- **Rodapé:** `Footer.astro` ganhou "Entrar" (`/entrar`) em "Recursos", antes da Política de
+  Privacidade (o único caminho do site para a D6). A página não chama a borda: fica fora do
+  `rate-limit-paths.ts` e do sitemap (`noindex`).
+- Teste: `tests/unit/entrar-page.test.ts` (textos, links, guardas de cópia, a página e o rodapé).
+
 ## O plano de cortesia na leitura do plano (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 3.9 e 9.2). Só leitura:

@@ -221,7 +221,20 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         lessonIds: [...input.lessonIds],
         profileIds: [...input.profileIds],
         until: input.until,
+        // Lote 19: os começos da linha do tempo e das habilidades, só quando vierem (sem eles, o
+        // corpo é o do lote 18 byte a byte).
+        ...(input.timelineSince ? { timelineSince: input.timelineSince } : {}),
+        ...(input.skillsSince ? { skillsSince: input.skillsSince } : {}),
       })
+    },
+
+    // ── Lote 19: a idade (auth) e o posto (members) para a área da instituição ──────────────
+    profileAges(profileIds) {
+      return post('/auth/internal/profiles/ages', { profileIds: [...profileIds] })
+    },
+
+    journeyLevels(profileIds) {
+      return post('/members/internal/journey-levels', { profileIds: [...profileIds] })
     },
   }
 }
@@ -229,7 +242,8 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
 /**
  * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
  * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
- * `progressUnavailable` e o ciclo deixa o resultado pendente.
+ * `progressUnavailable` e o ciclo deixa o resultado pendente. Lote 19: a idade e o posto saem
+ * `null` na área da instituição.
  */
 export function createNullInstitutionsGateway(): InstitutionsGateway {
   const unavailable: GatewayResult = {
@@ -250,5 +264,7 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     lessonSets: async () => unavailable,
     lessonSet: async () => unavailable,
     lessonEvidence: async () => unavailable,
+    profileAges: async () => unavailable,
+    journeyLevels: async () => unavailable,
   }
 }

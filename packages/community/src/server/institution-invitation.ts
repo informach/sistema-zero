@@ -1,6 +1,6 @@
 import 'server-only'
 import { publicAuthPost } from '@sistemazero/member-shell/server/gateway'
-import { gatewayFetch } from '@/server/gateway'
+import { gatewayFetch, tryRefresh } from '@/server/gateway'
 import { requireOwnAdultAccount } from '@/server/own-account'
 import { getSession, setSessionCookies } from '@/server/session'
 import { createInvitationBff } from './institution-invitation-bff'
@@ -15,4 +15,5 @@ export const { readInvitation, acceptInvitation, createInvitedAccount } = create
   gatewayFetch,
   publicAuthPost,
   requireOwnAdultAccount,
+  refreshSession: tryRefresh,
 })

@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/community
 
+## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 2.2, 3, 12.2 e 15.6). As
+leituras e o BFF moram no member-shell (`shell.institutionSpace`, `shell.routes.institutionSpace*`).
+- ⭐ **O aluno adulto sem vínculo de área não vê nada novo** (regra adotada 91): `lib/institution-area.ts`
+  (`shouldReadInstitutionSpaces`, `readInstitutionSpacesForLayout`). Sem vínculo de coordenação ou
+  profissional numa clínica ou num projeto (só escola, só aluno, nenhum), o `(app)/layout.tsx` nem
+  chama o serviço e o `CommunityFrame` recebe `institutionSpaces={undefined}`: o menu é byte a byte
+  o de antes (o teste compara o HTML). Com vínculo, `institutionNavItem` (`nav.ts`, ícone
+  `Building2`): uma área = o nome e `/instituicao/<id>`; mais de uma ou a leitura falha = "Área da
+  instituição" e `/instituicao`; lista vazia = nada. Logo abaixo do separador, antes de Recados; no
+  celular, no "Mais".
+- **`/instituicao`** (fora do grupo `(app)`, moldura própria; `'/instituicao'` nos
+  `protectedPrefixes`, com `loginReturnPrefixes` para o login voltar): `page.tsx` escolhe (uma área
+  entra direto pela sessão, sem chamar o serviço; mais de uma lista os cartões), "sem área" e a
+  equipe sem visita. `[institutionId]/layout.tsx` lê `readAreaSpace` (`server/institution-area.ts`,
+  `cache` do React: a moldura e a página numa ida só), recusa com a frase do serviço e "Voltar", a
+  falha com "Tentar de novo", e monta o `InstitutionFrame` (`components/institution/`): o menu
+  escuro de `areaMenuFor`, a marca, "Trocar de instituição", o cartão da pessoa, o botão "Menu"
+  abaixo do `lg` e as faixas da visita e da situação.
+- **Páginas** (`components/institution/`, telas puras que recebem as vistas; as páginas só leem):
+  Início (`CoordinationHome`, E2 com o preço do `readCodePlanOffers`; `ProfessionalHome`, o que pede
+  ação), Crianças (`CoordinationChildren` ou a E4 `AttendedChildren` + `ChildFile`), a ficha
+  (`criancas/[profileId]`), o E3 (`PlanEditor`, `criancas/[profileId]/plano`; o `requestId` nasce
+  na página; o plano aberto vem da ficha), Planos combinados (`PlansList`, `?aba=encerrados`),
+  Profissionais e Vagas (`CoordinationVagas`: quem entrou sai do Início da coordenação, junto com o
+  código). A página do outro papel é `notFound()`. Ações pelo navegador (`area-actions.ts`, sobre o
+  `apiSend`), recado na tela e `router.refresh()`; as janelas são o `ConfirmDialog` do `ui`.
+- **BFF:** 14 atalhos em `app/api/instituicao/[institutionId]/**/route.ts`.
+- **Login e aceite:** `safeReturnPath` aceita `/instituicao`, `/instituicao/…` e `/instituicao?…`
+  (nunca `/instituicaoX`); o login mostra o aviso da área (`AREA_TEXTS.loginNotice`). O aceite do
+  convite renova a sessão na hora (`refreshSession` = `tryRefresh` do gateway; falha não desfaz) e
+  devolve o `institutionId`; a tela troca "sendo preparado" por "Abrir a área da instituição" e "Ir
+  para a Comunidade" (clínica e projeto) ou só "Ir para o Início" (escola).
+- O layout RAIZ (`app/layout.tsx`) não mudou.
+- Testes: `tests/institution-area-nav.test.tsx`, `tests/institution-area-pages.test.tsx` (fixture
+  `tests/fixtures/institution-area.ts`) e o bloco do lote 19 em `tests/institution-invitation.test.tsx`.
+
 ## Convite para trabalhar numa instituição (28/11/2026, Famílias e Escolas, lote 11)
 
 `/convite/instituicao?token=` (`app/convite/instituicao/`, contrato em
@@ -14,7 +52,7 @@ mascarada pela MESMA `maskInvitationEmail` do core não bate, ou o aceite respon
 cancelado, retirado (`ended`), instituição pausada ou encerrada (`unavailable`, e o 409
 `INSTITUTION_UNAVAILABLE` do aceite com a frase do servidor), inexistente e link incompleto têm
 recado próprio, sem prometer acesso; o aceite termina em "Convite aceito"
-(o espaço da instituição está sendo preparado).
+(desde o lote 19, com a porta da área: ver a seção acima).
 - **Cadastro:** a comunidade não tinha cadastro aberto. O único é este, só com convite válido e
   com o e-mail que bate com a dica: `api/convite/instituicao/conta` → `POST /auth/register`
   (público na borda, `source: 'convite-instituicao'`), que grava a sessão; o aceite vem em seguida.
@@ -26,7 +64,7 @@ recado próprio, sem prometer acesso; o aceite termina em "Convite aceito"
   `server/institution-invitation.ts` (ligado ao shell). `api/convite/instituicao/aceitar` usa a régua
   `requireOwnAdultAccount` (sem suporte, perfil ou Kids) antes do gateway.
 - **Login com volta:** `/login?voltar=` passa por `safeReturnPath` (`lib/institution-invitation.ts`):
-  só caminhos internos e só a página do convite (lista `RETURN_PREFIXES`); com ela, o aviso "Entre
+  só caminhos internos e só a página do convite e a área das instituições (lista `RETURN_PREFIXES`); com o convite, o aviso "Entre
   com o e-mail que recebeu o convite" e, já logado, o redirect vai direto ao convite.
 - O texto evita "como <papel>" (o rótulo do core é substantivo: "como Gestão" não lê bem): o papel vai
   numa linha própria ("Papel: Coordenação") e o nome da instituição abre a frase sem artigo.

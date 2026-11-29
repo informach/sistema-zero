@@ -1,5 +1,61 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A B10, "Quem acompanha", o plano na aba Progresso e o cartão do plano no Início (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 10, 12.3 e 15.7). Frases e
+vistas do core (`@sistemazero/core/institutions`, `area.ts`: `followUpTexts`, `followUpCardTexts`,
+`familyPlanTexts`, `childPlanCardTexts`, `enrollmentEndedByInstitutionText`, `FOLLOW_UP_TEXTS`).
+Quem decide o que cada um vê é o serviço `institutions` (pela conta e pelo vínculo do token).
+- **Member-shell (as notas moram aqui, não no CLAUDE.md de lá):** `server/institution-enrollments.ts`
+  ganhou `readEnrollmentFollowUp(id)` (`GET /institutions/enrollments/:id/follow-up`, JWT do
+  responsável; id fora do uuid nem vai à borda; 404 `ENROLLMENT_NOT_FOUND` = `not-found`; 409, rota
+  ausente, 5xx e resposta torta = `unavailable`; prazo de 5 s) e `readChildPlans()` (`GET
+  /institutions/me/plans`; `null` em qualquer falha ou cartão torto; prazo de 2,5 s, porque entra
+  no Início). A fábrica NÃO lê a sessão: quem chama decide (só sessão de perfil). Guardas novas em
+  `lib/institution-enrollment.ts`: `isEnrollmentFollowUpView`, `isChildPlanCardView` (uuids,
+  contagens inteiras, estado da aula do vocabulário ou `null`) e `isInstitutionEnrollmentView`
+  aceita `endedBy` ausente, `null` ou de `INSTITUTION_ENROLLMENT_ENDED_BY`. Shim
+  `server/institution-enrollments.ts` daqui reexporta as duas. Teste:
+  `member-shell/tests/institution-follow-up-reads.test.ts`.
+- **B10** (`pais/inscricao/[id]`): na inscrição CONFIRMADA de clínica ou projeto (`hasFollowUp` em
+  `lib/codigo-inscricao.ts`) a página lê o acompanhamento (melhor esforço) e mostra "← Início", o
+  título ("O que a Clínica Girassol vê", h1), a linha de quem atende e da autorização, "A clínica
+  vê" e "A clínica não vê" (projeto: "O projeto vê"), "Quem são as pessoas com acesso" (o
+  profissional ou `FOLLOW_UP_TEXTS.noProfessional`, e a coordenação), "Ver o plano combinado na
+  página de <nome>" (só com plano; `childHref(profileId, 'progresso')`), o mural do lote 17 e
+  "Encerrar o acompanhamento" numa seção `#encerrar` com a frase nova e a janela de sempre (a frase
+  da regra 31 continua). O acompanhamento lido vence a inscrição (quem atende pode ter mudado). Sem
+  ele, `followUpFromEnrollment` monta a mesma vista com o que a inscrição diz, sem as pessoas e sem
+  o plano. A escola (contraturno) fica como era (B4 sempre e "O que a escola vê").
+- **O "pronto" (B4) só com `?pronto=1`** na clínica e no projeto: `enrollmentHref(id, {pronto:
+  true})` no "Ver os próximos passos" do mini checkout (`enrollment-checkout.tsx`) e nos dois
+  sucessos de `codigo/[codigo]/inscricao-client.tsx` (sem pagar e a cortesia). Com ele, os passos
+  (`ProntoSteps`) vêm antes da B10, que vira h2. ⚠️ Acréscimo: escolher a criança na inscrição que
+  esperava (`aguardando_crianca` → confirmada) também mostra os passos (estado `finished`), como
+  antes.
+- **Encerrada pela instituição** (`endedBy === 'instituicao'`): "A Clínica Girassol encerrou o
+  acompanhamento em 3 de outubro." no lugar da frase de sempre.
+- **"Quem acompanha"** no Início dos pais (`_components/institution-follow-up-card.tsx`), depois da
+  habilidade da semana: um cartão por inscrição confirmada de clínica ou projeto, montado por
+  `followUpCards(enrollments)` (sem chamada nova), com "O que <Camila L.> vê" (a B10) e "Encerrar o
+  acompanhamento" (`#encerrar`). Sem cartão, a seção some.
+- **Aba Progresso** (`pais/crianca/[id]`): a página lê as inscrições, filtra as da criança
+  (`childFollowUpEnrollments`) e lê o acompanhamento de cada; o `ChildProgress` recebe
+  `institutionPlans` e mostra `_components/child-plan-block.tsx` entre as habilidades do mês e a
+  Jornada (sem estatísticas, embaixo do recado). Leitura falha = o bloco some.
+- **Cartão do plano no Início da criança** (`components/kids/child-plan-card.tsx`): `(app)/page.tsx`
+  lê `readChildPlans()` no `Promise.all` só com `readsChildPlans(user)` (sessão de perfil); até 2
+  cartões logo depois do `ContinueHero`, com a origem, o objetivo, o ritmo, as aulas com o estado e
+  "Continuar a aula N" (`/cursos/<slug>/aulas/<id>`, o slug achado nos cursos da criança pelo
+  `course.id`; curso fora da lista = sem botão). Com plano, a frase da saudação vira "Você tem um
+  plano combinado com Camila L." (`childPlanGreeting`). ⚠️ Nada de oferta, preço ou compra (o teste
+  varre). Confira as frases do ritmo de 1 aula por semana do core ("O combinado é 1 aula por
+  semana.", "Você ainda não fez a aula desta semana.").
+- Testes: `tests/b10-follow-up.test.tsx`, `tests/parents-follow-up-card.test.tsx`,
+  `tests/child-plan-card.test.tsx`, `tests/inscricao-pronto.test.tsx` (com `pronto`) e os links com
+  `?pronto=1` em `codigo-inscricao.test.tsx` e `codigo-cortesia.test.tsx`. Os doubles do shim nas
+  fixtures `codigo-cortesia-guard` e `conta-planos-guard` ganharam as duas leituras.
+
 ## O mural de cada instituição, a autorização na inscrição e a chave do Clube (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 7, 8 e 13). O BFF, o

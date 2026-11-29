@@ -41,9 +41,12 @@ import { InstitutionPeople } from './institution-people'
 export function InstitutionDetailClient({
   institutionId,
   currentRole,
+  communityUrl = null,
 }: {
   institutionId: string
   currentRole: string
+  /** Lote 19: a base da comunidade adulta (o espaço que a entrada da equipe abre). */
+  communityUrl?: string | null
 }) {
   const canWrite = canWriteRole(currentRole)
   const [detail, setDetail] = useState<InstitutionDetailView | null>(null)
@@ -204,6 +207,8 @@ export function InstitutionDetailClient({
 
       <InstitutionEntries
         institutionId={detail.id}
+        kind={detail.kind}
+        communityUrl={communityUrl}
         entries={detail.staffEntries}
         onChanged={() => void load()}
       />

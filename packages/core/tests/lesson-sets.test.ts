@@ -373,12 +373,13 @@ describe('parseLessonEvidenceRequest', () => {
   const body = { institutionId: INST, lessonIds: [L1, L2], profileIds: [P1, P2] }
 
   test('o pedido certo, com o until ausente = agora', () => {
+    // Lote 19: sem os campos novos, eles saem `null` (o retorno passou a ser o pedido conferido).
     expect(
       parseLessonEvidenceRequest(
         { ...body, institutionId: INST.toUpperCase(), lessonIds: [L1.toUpperCase(), L2], extra: 1 },
         now,
       ),
-    ).toEqual({ ...body, until: now.toISOString() })
+    ).toEqual({ ...body, until: now.toISOString(), timelineSince: null, skillsSince: null })
   })
 
   test('o until: no futuro vira agora; no passado fica, normalizado; torto recusa', () => {
@@ -417,6 +418,59 @@ describe('parseLessonEvidenceRequest', () => {
     expect(
       parseLessonEvidenceRequest({ ...body, profileIds: profiles.slice(0, 60) }, now),
     ).not.toBeNull()
+  })
+
+  describe('lote 19: timelineSince e skillsSince', () => {
+    const one = { ...body, profileIds: [P1] }
+
+    test('um perfil passa; os dois são independentes e saem normalizados', () => {
+      expect(
+        parseLessonEvidenceRequest(
+          {
+            ...one,
+            timelineSince: '2026-12-07T00:00:00-03:00',
+            skillsSince: '2026-12-01T03:00:00Z',
+          },
+          now,
+        ),
+      ).toEqual({
+        ...one,
+        until: now.toISOString(),
+        timelineSince: '2026-12-07T03:00:00.000Z',
+        skillsSince: '2026-12-01T03:00:00.000Z',
+      })
+      const onlySkills = parseLessonEvidenceRequest(
+        { ...one, skillsSince: '2026-12-01T03:00:00Z', timelineSince: null },
+        now,
+      )
+      expect([onlySkills?.timelineSince, onlySkills?.skillsSince]).toEqual([
+        null,
+        '2026-12-01T03:00:00.000Z',
+      ])
+      // Exatamente 40 dias antes do corte ainda vale; o corte mesmo também.
+      const until = '2026-12-05T00:00:00.000Z'
+      expect(
+        parseLessonEvidenceRequest(
+          { ...one, until, timelineSince: '2026-10-26T00:00:00.000Z', skillsSince: until },
+          now,
+        ),
+      ).not.toBeNull()
+    })
+
+    test('dois perfis, depois do until, mais de 40 dias e instante sem fuso recusam', () => {
+      const bad: unknown[] = [
+        { ...body, timelineSince: '2026-12-07T03:00:00Z' },
+        { ...body, skillsSince: '2026-12-01T03:00:00Z' },
+        { ...one, until: '2026-12-05T00:00:00Z', timelineSince: '2026-12-05T00:00:01Z' },
+        { ...one, timelineSince: '2026-12-10T15:00:01Z' },
+        { ...one, skillsSince: '2026-10-31T14:59:59Z' },
+        { ...one, until: '2026-12-05T00:00:00Z', skillsSince: '2026-10-25T23:59:59Z' },
+        { ...one, timelineSince: '2026-12-07T00:00:00' },
+        { ...one, skillsSince: '2026-12-01' },
+        { ...one, timelineSince: 1765000000000 },
+      ]
+      for (const input of bad) expect(parseLessonEvidenceRequest(input, now)).toBeNull()
+    })
   })
 })
 
@@ -581,6 +635,123 @@ describe('parseLessonEvidenceResponse (a guarda do fio)', () => {
       available: false,
       objectives: [],
       quizzes: 0,
+    })
+  })
+
+  describe('lote 19: a linha do tempo e as habilidades', () => {
+    const single = { lessonIds: [L1, L2], profileIds: [P1] }
+    const event = (at: string, lessonId: string, kind: string, passed: unknown = true) => ({
+      at,
+      lessonId,
+      kind,
+      passed,
+    })
+    const withNew = (extra: Record<string, unknown>): Record<string, unknown> => ({
+      until: '2026-12-10T15:00:00.000Z',
+      lessons: [lesson(L1), lesson(L2)],
+      profiles: [{ profileId: P1, lessons: [progress(L1), progress(L2)], ...extra }],
+    })
+
+    test('em ordem de tempo, campo a mais apagado, ids minúsculos', () => {
+      const parsed = parseLessonEvidenceResponse(
+        withNew({
+          timeline: [
+            { ...event('2026-12-08T13:05:00.000Z', L2.toUpperCase(), 'quiz', false), score: 30 },
+            { ...event('2026-12-07T13:00:00.000Z', L1, 'verificou', false), results: [1] },
+            event('2026-12-07T13:01:00.000Z', L1, 'concluiu'),
+          ],
+          timelineTruncated: false,
+          skills: [
+            { skill: 'testar', times: 2 },
+            { skill: 'passos', times: 6, lessons: [L1] },
+            { skill: 'voar', times: 9 },
+            { skill: 'criar', times: 0 },
+          ],
+        }),
+        single,
+        { timeline: true, skills: true },
+      )
+      const profile = parsed?.profiles[0]
+      expect(Object.keys(profile ?? {}).sort()).toEqual([
+        'lessons',
+        'profileId',
+        'skills',
+        'timeline',
+        'timelineTruncated',
+      ])
+      expect(profile?.timeline).toEqual([
+        { at: '2026-12-07T13:00:00.000Z', lessonId: L1, kind: 'verificou', passed: false },
+        { at: '2026-12-07T13:01:00.000Z', lessonId: L1, kind: 'concluiu', passed: true },
+        { at: '2026-12-08T13:05:00.000Z', lessonId: L2, kind: 'quiz', passed: false },
+      ])
+      expect(profile?.timelineTruncated).toBe(false)
+      expect(profile?.skills).toEqual([
+        { skill: 'passos', times: 6 },
+        { skill: 'testar', times: 2 },
+      ])
+    })
+
+    test('o teto: acima de 200, os 200 mais novos e truncated', () => {
+      const many = Array.from({ length: 205 }, (_, i) =>
+        event(new Date(Date.UTC(2026, 11, 7, 12, i)).toISOString(), L1, 'verificou', i % 2 === 0),
+      )
+      const parsed = parseLessonEvidenceResponse(
+        withNew({ timeline: [...many].reverse() }),
+        single,
+        { timeline: true },
+      )
+      const timeline = parsed?.profiles[0]?.timeline ?? []
+      expect(timeline.length).toBe(200)
+      expect(timeline[0]?.at).toBe(many[5]?.at)
+      expect(timeline.at(-1)?.at).toBe(many[204]?.at)
+      expect(parsed?.profiles[0]?.timelineTruncated).toBe(true)
+    })
+
+    test('sem pedir, os campos novos nunca passam; pedidos e ausentes, o perfil sai sem eles', () => {
+      const full = withNew({
+        timeline: [event('2026-12-07T13:00:00.000Z', L1, 'verificou')],
+        timelineTruncated: false,
+        skills: [{ skill: 'passos', times: 1 }],
+      })
+      const old = parseLessonEvidenceResponse(full, single)
+      expect(Object.keys(old?.profiles[0] ?? {}).sort()).toEqual(['lessons', 'profileId'])
+      expect(JSON.stringify(old)).toBe(
+        JSON.stringify(parseLessonEvidenceResponse(withNew({}), single)),
+      )
+      const missing = parseLessonEvidenceResponse(withNew({}), single, {
+        timeline: true,
+        skills: true,
+      })
+      expect(Object.keys(missing?.profiles[0] ?? {}).sort()).toEqual(['lessons', 'profileId'])
+      const onlySkills = parseLessonEvidenceResponse(full, single, { skills: true })
+      expect(Object.keys(onlySkills?.profiles[0] ?? {}).sort()).toEqual([
+        'lessons',
+        'profileId',
+        'skills',
+      ])
+    })
+
+    test('linha do tempo ou habilidades tortas derrubam a resposta', () => {
+      const bad: Record<string, unknown>[] = [
+        { timeline: 'nada' },
+        { timeline: [event('ontem', L1, 'verificou')] },
+        { timeline: [event('2026-12-07T13:00:00.000Z', L3, 'verificou')] },
+        { timeline: [event('2026-12-07T13:00:00.000Z', L1, 'abriu')] },
+        { timeline: [event('2026-12-07T13:00:00.000Z', L1, 'quiz', 'sim')] },
+        { timeline: [], timelineTruncated: 'não' },
+        { skills: [{ skill: 'passos', times: 1.5 }] },
+        {
+          skills: [
+            { skill: 'passos', times: 1 },
+            { skill: 'passos', times: 2 },
+          ],
+        },
+        { skills: 'passos' },
+      ]
+      for (const extra of bad)
+        expect(
+          parseLessonEvidenceResponse(withNew(extra), single, { timeline: true, skills: true }),
+        ).toBeNull()
     })
   })
 })

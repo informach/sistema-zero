@@ -516,7 +516,8 @@ describe('POST /members/internal/lesson-evidence', () => {
     expect(read).toEqual([
       {
         message: 'members.lesson_evidence.read',
-        context: { institutionId, profiles: 2, lessons: 2 },
+        // Lote 19: o log diz se a linha do tempo e as habilidades foram pedidas (nunca ids).
+        context: { institutionId, profiles: 2, lessons: 2, timeline: false, skills: false },
       },
     ])
     expect(JSON.stringify(ctx.logs).includes(ana)).toBe(false)
@@ -530,5 +531,200 @@ describe('POST /members/internal/lesson-evidence', () => {
     })
     expect(res.status).toBe(200)
     expect(ctx.reader.calls.facts).toBe(0)
+  })
+
+  // ── Lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`, 6.2 e 15.2) ──────
+
+  const WEEK = day(7, 3).toISOString()
+  const MONTH = day(1, 3).toISOString()
+
+  /** As partes concluídas de Ana (o Mapa de habilidades conta parte e objetivo). */
+  function seedSkills() {
+    const { reader, lessons, s1, content } = ctx
+    const sections = content.sections.get(lessons.l2) ?? []
+    content.sections.set(
+      lessons.l2,
+      sections.map((section) =>
+        section.id === s1
+          ? {
+              ...section,
+              skills: ['passos'],
+              completion: section.completion
+                ? {
+                    ...section.completion,
+                    projectChecks: (section.completion.projectChecks ?? []).map((check) =>
+                      check.id === 'atira' ? { ...check, skills: ['testar' as const] } : check,
+                    ),
+                  }
+                : section.completion,
+            }
+          : section,
+      ),
+    )
+    reader.sectionCompletions.push({
+      userId: ana,
+      accountId: randomUUID(),
+      lessonId: lessons.l2,
+      sectionId: s1,
+      completedAt: day(6),
+    })
+  }
+
+  test('lote 19: a linha do tempo e as habilidades com um perfil, só nas aulas do pedido', async () => {
+    seedAna()
+    seedSkills()
+    const res = await post(ctx, {
+      institutionId,
+      lessonIds: [ctx.lessons.l2, ctx.lessons.l1],
+      profileIds: [ana],
+      timelineSince: WEEK,
+      skillsSince: MONTH,
+    })
+    expect(res.status).toBe(200)
+    const profile = (res.json as LessonEvidenceResponse).profiles[0]
+    // A semana desde o dia 7: a verificação do dia 8 (cumpriu tudo) e o quiz do dia 9.
+    expect(profile?.timeline).toEqual([
+      { at: day(8).toISOString(), lessonId: ctx.lessons.l2, kind: 'verificou', passed: true },
+      { at: day(9).toISOString(), lessonId: ctx.lessons.l2, kind: 'quiz', passed: true },
+    ])
+    expect(profile?.timelineTruncated).toBe(false)
+    // A parte concluída no dia 6 (passos) e o objetivo cumprido pela primeira vez no dia 5
+    // (testar), os dois no mês.
+    expect(profile?.skills).toEqual([
+      { skill: 'passos', times: 1 },
+      { skill: 'testar', times: 1 },
+    ])
+    // O fio do `institutions` aceita os campos novos quando pede.
+    expect(
+      parseLessonEvidenceResponse(
+        res.json,
+        { lessonIds: [ctx.lessons.l2, ctx.lessons.l1], profileIds: [ana] },
+        { timeline: true, skills: true },
+      ),
+    ).toEqual(res.json)
+    const log = ctx.logs.find((line) => line.message === 'members.lesson_evidence.read')
+    expect(log?.context).toEqual({
+      institutionId,
+      profiles: 1,
+      lessons: 2,
+      timeline: true,
+      skills: true,
+    })
+    expect(JSON.stringify(ctx.logs).includes(ana)).toBe(false)
+  })
+
+  test('lote 19: a verificação com resultado torto ou sem resultado não passa na linha do tempo', async () => {
+    seedAna()
+    const res = await post(ctx, {
+      institutionId,
+      lessonIds: [ctx.lessons.l2],
+      profileIds: [ana],
+      timelineSince: day(4, 0).toISOString(),
+      until: day(5, 23).toISOString(),
+    })
+    const timeline = (res.json as LessonEvidenceResponse).profiles[0]?.timeline ?? []
+    expect(timeline.filter((event) => event.kind === 'verificou')).toEqual([
+      { at: day(4, 9).toISOString(), lessonId: ctx.lessons.l2, kind: 'verificou', passed: false },
+      { at: day(4).toISOString(), lessonId: ctx.lessons.l2, kind: 'verificou', passed: false },
+      // `results` que não é lista vale vazio: `false`.
+      { at: day(4, 10).toISOString(), lessonId: ctx.lessons.l2, kind: 'verificou', passed: false },
+      // Um item que não é objeto (o 7) derruba o `bool_and`.
+      { at: day(5).toISOString(), lessonId: ctx.lessons.l2, kind: 'verificou', passed: false },
+    ])
+  })
+
+  test('lote 19: dois perfis, instante sem fuso, depois do corte ou mais de 40 dias antes: 400', async () => {
+    const base = { institutionId, lessonIds: [ctx.lessons.l2] }
+    for (const body of [
+      { ...base, profileIds: [ana, bia], timelineSince: WEEK },
+      { ...base, profileIds: [ana, bia], skillsSince: MONTH },
+      { ...base, profileIds: [ana], timelineSince: '2026-09-07T03:00:00' },
+      { ...base, profileIds: [ana], timelineSince: '2026-09-11T00:00:00.000Z' },
+      { ...base, profileIds: [ana], skillsSince: '2026-07-01T00:00:00.000Z' },
+      { ...base, profileIds: [ana], skillsSince: 'ontem' },
+    ]) {
+      const res = await post(ctx, body)
+      expect({ body, status: res.status, code: res.json?.error?.code }).toEqual({
+        body,
+        status: 400,
+        code: 'LESSON_EVIDENCE_INVALID',
+      })
+    }
+    expect(ctx.reader.calls.timeline).toBe(0)
+    expect(ctx.reader.calls.skillFacts).toBe(0)
+  })
+
+  test('lote 19: as chaves da resposta com os campos novos, uma a uma, nunca o conteúdo', async () => {
+    seedAna()
+    seedSkills()
+    const res = await post(ctx, {
+      institutionId,
+      lessonIds: [ctx.lessons.l2],
+      profileIds: [ana],
+      timelineSince: WEEK,
+      skillsSince: MONTH,
+    })
+    const profile = res.json.profiles[0] as Record<string, unknown>
+    expect(Object.keys(profile).sort()).toEqual([
+      'lessons',
+      'profileId',
+      'skills',
+      'timeline',
+      'timelineTruncated',
+    ])
+    for (const event of profile.timeline as Record<string, unknown>[])
+      expect(Object.keys(event).sort()).toEqual(['at', 'kind', 'lessonId', 'passed'])
+    for (const item of profile.skills as Record<string, unknown>[])
+      expect(Object.keys(item).sort()).toEqual(['skill', 'times'])
+    for (const forbidden of [
+      PROJECT_MARKER,
+      ANSWER_MARKER,
+      RULE_MARKER,
+      '"project"',
+      '"answers"',
+      '"checks"',
+      '"rule"',
+      '"hint"',
+      '"results"',
+      '"payload"',
+    ])
+      expect(res.text.includes(forbidden)).toBe(false)
+  })
+
+  test('lote 19: sem os campos novos, a resposta é a de antes, byte a byte', async () => {
+    seedAna()
+    const body = { institutionId, lessonIds: [ctx.lessons.l2, ctx.lessons.l1], profileIds: [ana] }
+    const before = await post(ctx, body)
+    // `null` vale como ausente (a régua do core): a mesma resposta.
+    const withNulls = await post(ctx, { ...body, timelineSince: null, skillsSince: null })
+    expect(withNulls.text).toBe(before.text)
+    expect(Object.keys(before.json.profiles[0]).sort()).toEqual(['lessons', 'profileId'])
+    expect(ctx.reader.calls.timeline).toBe(0)
+    expect(ctx.reader.calls.skillFacts).toBe(0)
+  })
+
+  test('lote 19: acima de 200 registros, os 200 mais novos e `timelineTruncated`', async () => {
+    const { reader, lessons, s1 } = ctx
+    for (let i = 0; i < 205; i++)
+      reader.evidence.push({
+        userId: ana,
+        lessonId: lessons.l2,
+        sectionId: s1,
+        kind: 'section_project',
+        createdAt: new Date(day(8, 0).getTime() + i * 60_000),
+        payload: { results: [{ checkId: 'atira', passed: false }] },
+      })
+    const res = await post(ctx, {
+      institutionId,
+      lessonIds: [lessons.l2],
+      profileIds: [ana],
+      timelineSince: WEEK,
+    })
+    const profile = (res.json as LessonEvidenceResponse).profiles[0]
+    expect(profile?.timeline).toHaveLength(200)
+    expect(profile?.timelineTruncated).toBe(true)
+    expect(profile?.timeline?.at(-1)?.at).toBe(
+      new Date(day(8, 0).getTime() + 204 * 60_000).toISOString(),
+    )
   })
 })

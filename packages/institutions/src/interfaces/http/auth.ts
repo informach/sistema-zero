@@ -3,14 +3,25 @@ import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   assignmentAccessFor,
   INSTITUTION_LINKS_HEADER,
+  type InstitutionAreaLink,
   type InstitutionLinkClaim,
+  institutionAreaLinks,
   isCourtesyStaffRole,
+  isInstitutionAreaKind,
+  isInstitutionAreaRole,
   isInstitutionStaffRole,
   isMuralToggleRole,
   normalizeInvitationEmail,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
 import { safeEqual } from '@sistemazero/core/security'
+import {
+  AREA_FORBIDDEN_MESSAGES,
+  type AreaActor,
+  type AreaViewer,
+  type ChildProfileActor,
+  type TeamVisitor,
+} from '../../domain/area'
 import { ASSIGNMENT_FORBIDDEN_MESSAGES, type AssignmentActor } from '../../domain/assignment'
 import type { InstitutionManager } from '../../domain/courtesy'
 import type { StaffActor } from '../../domain/institution'
@@ -251,6 +262,141 @@ export function assignmentActor(
   if (!isInstitutionStaffRole(role))
     throw new ForbiddenError(ASSIGNMENT_FORBIDDEN_MESSAGES.notAllowed)
   return { userId, name, role }
+}
+
+// ── A área da instituição (lote 19) ─────────────────────────────────────────────────────────
+
+/** Os vínculos de área (clínica e parceira; coordenação e profissional) do cabeçalho. */
+function areaLinksOf(headers: Headers): InstitutionLinkClaim[] {
+  return parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).filter(
+    (claim) => isInstitutionAreaKind(claim.k) && isInstitutionAreaRole(claim.r),
+  )
+}
+
+/**
+ * Lote 19: quem trabalha na instituição, pelo vínculo de ÁREA do cabeçalho (o id da URL só
+ * escolhe): papel de `INSTITUTION_AREA_ROLES` numa instituição de `INSTITUTION_AREA_KINDS`; com os
+ * dois papéis, `coordenacao` (regra adotada 93). Recusa sessão de perfil, Kids e computador e, com
+ * `write`, o suporte. O serviço confere ainda o convite aceito no banco (regra adotada 94).
+ */
+export function areaActor(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): AreaActor {
+  const { userId, name } = staffLinkFor(headers, institutionId, opts, {
+    accepts: (claim) => isInstitutionAreaKind(claim.k) && isInstitutionAreaRole(claim.r),
+    notAllowed: AREA_FORBIDDEN_MESSAGES.coordinationOnly,
+    supportWrite: AREA_FORBIDDEN_MESSAGES.supportWrite,
+  })
+  const target = institutionId.toLowerCase()
+  const roles = areaLinksOf(headers)
+    .filter((claim) => claim.i === target)
+    .map((claim) => claim.r)
+  return { userId, name, role: roles.includes('coordenacao') ? 'coordenacao' : 'profissional' }
+}
+
+/**
+ * Lote 19 (regra adotada 109): a pessoa da equipe do Sistema Zero com a PRÓPRIA conta: papel de
+ * `TEAM_ROLES`, conta ativa, sem sessão de perfil, Kids, computador nem suporte. `null` fora disso.
+ * Quem decide se a visita vale (a entrada com motivo nas últimas 2 horas) é o serviço.
+ */
+export function teamVisitor(headers: Headers): TeamVisitor | null {
+  const userId = headers['x-auth-user-id']
+  const role = headers['x-auth-user-role']
+  if (!userId || !UUID.test(userId) || !role || !TEAM.has(role)) return null
+  if (headers['x-auth-user-status'] !== 'active') return null
+  if (
+    headers['x-auth-account-id'] ||
+    headers['x-auth-kids-context'] ||
+    headers['x-auth-desktop-device-id'] ||
+    headers['x-auth-impersonator-id']
+  )
+    return null
+  const name = decodeIdentityHeader(headers['x-auth-user-name'])?.trim().slice(0, 160) || null
+  return { userId: userId.toLowerCase(), name }
+}
+
+/**
+ * Lote 19: quem lê uma parte da área. Com vínculo de área nesta instituição, o membro
+ * (`areaActor`); sem ele, a visita da equipe (`teamVisitor`), que só lê (escrita → 403); senão, a
+ * recusa do `areaActor`.
+ */
+export function areaViewer(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): AreaViewer {
+  const target = institutionId.toLowerCase()
+  const hasLink = areaLinksOf(headers).some((claim) => claim.i === target)
+  const visitor = hasLink ? null : teamVisitor(headers)
+  if (visitor) {
+    if (opts.write) throw new ForbiddenError(AREA_FORBIDDEN_MESSAGES.visitReadOnly)
+    return { kind: 'visitor', visitor }
+  }
+  return { kind: 'member', actor: areaActor(headers, institutionId, opts) }
+}
+
+/**
+ * Lote 19 (`GET /institutions/space`): a conta com os vínculos de área do cabeçalho (até 10, na
+ * ordem do cabeçalho; com os dois papéis, a coordenação). Conta ativa; recusa sessão de perfil,
+ * Kids e computador. Sem vínculo de área, a lista vazia.
+ */
+export function areaAccount(headers: Headers): {
+  userId: string
+  name: string | null
+  links: InstitutionAreaLink[]
+} {
+  const userId = headers['x-auth-user-id']
+  const status = headers['x-auth-user-status']
+  if (!userId || !UUID.test(userId) || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (
+    headers['x-auth-account-id'] ||
+    headers['x-auth-kids-context'] ||
+    headers['x-auth-desktop-device-id']
+  ) {
+    throw new ForbiddenError(AREA_FORBIDDEN_MESSAGES.coordinationOnly)
+  }
+  const name = decodeIdentityHeader(headers['x-auth-user-name'])?.trim().slice(0, 160) || null
+  return {
+    userId: userId.toLowerCase(),
+    name,
+    links: institutionAreaLinks(parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER])),
+  }
+}
+
+/**
+ * Lote 19 (`GET /institutions/me/plans`, regra adotada 106): a sessão de PERFIL da criança no Kids:
+ * `x-auth-account-id` (a conta do responsável), `x-auth-kids-context: student`, `x-auth-user-id` =
+ * o perfil, conta ativa. Devolve os vínculos `aluno` do cabeçalho. Outra sessão → 403.
+ */
+export function childProfileActor(headers: Headers): ChildProfileActor {
+  const profileId = headers['x-auth-user-id']
+  const status = headers['x-auth-user-status']
+  if (!profileId || !UUID.test(profileId) || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  const accountId = headers['x-auth-account-id']
+  if (
+    !accountId ||
+    !UUID.test(accountId) ||
+    headers['x-auth-kids-context'] !== 'student' ||
+    headers['x-auth-desktop-device-id'] ||
+    headers['x-auth-impersonator-id']
+  ) {
+    throw new ForbiddenError(AREA_FORBIDDEN_MESSAGES.childSession)
+  }
+  return {
+    profileId: profileId.toLowerCase(),
+    accountId: accountId.toLowerCase(),
+    links: parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).filter(
+      (claim) => claim.r === 'aluno',
+    ),
+  }
 }
 
 /**

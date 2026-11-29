@@ -68,6 +68,8 @@ const CODE_PLAN_CANDIDATES_LIMIT = 200
 const ATTEMPTS = 3
 /** O retrato do nome da criança cabe no `varchar(80)`. */
 const CHILD_NAME_COLUMN = 80
+/** Lote 19: o 409 `ENROLLMENT_UNAVAILABLE` de tirar do espaço (e de escolher quem atende) uma encerrada. */
+export const ENROLLMENT_ALREADY_ENDED_MESSAGE = 'Esta inscrição já foi encerrada.'
 
 const MESSAGES = {
   responsible: 'Confirme que você é responsável pela criança.',
@@ -208,6 +210,8 @@ export function enrollmentView(ctx: EnrollmentWithContext): InstitutionEnrollmen
     },
     confirmedAt: e.confirmedAt,
     endedAt: e.endedAt,
+    // Lote 19: quem encerrou (`instituicao` = "Tirar do espaço"; a família lê a frase dela).
+    endedBy: e.endedBy,
     createdAt: e.createdAt,
     mural: enrollmentMural(ctx),
   }
@@ -613,6 +617,56 @@ export class InstitutionEnrollmentService {
       return enrollmentView({ ...ctx, enrollment: finished })
     }
     return enrollmentView(await this.ownContext(enrollmentId, account))
+  }
+
+  /**
+   * Lote 19 ("Tirar do espaço", regra adotada 97), no molde do `end` da família: só a coordenação
+   * (quem chama confere o vínculo na hora e o convite aceito), só a inscrição `confirmada`.
+   * 1. lê pelo espaço: encerrada → devolve igual (idempotente); `cancelada` → 409 "Esta inscrição já
+   *    foi encerrada."; a pendente e a que espera a criança nunca aparecem no espaço → 404;
+   * 2. encerra o vínculo `aluno` no auth ANTES (404 segue; 5xx → 502 e nada muda);
+   * 3. `encerrada` com `ended_by = 'instituicao'`, a autorização do mural zerada e o pedido de
+   *    sincronização se havia autorização (`endByInstitution` do espaço);
+   * 4. depois do commit, na clínica, empurra o mural.
+   * O plano da família não muda; a cortesia daquela inscrição deixa de renovar pela régua do lote 16
+   * (`courtesyRenewalDecision` lê a situação da inscrição). Nenhum id de perfil no log.
+   */
+  async endByInstitution(
+    institutionId: string,
+    enrollmentId: string,
+    opts: { actorId: string; clinic: boolean },
+  ): Promise<{ enrollmentId: string; endedAt: string }> {
+    const tenant = this.deps.tenant(institutionId)
+    const log = { institutionId, enrollmentId, actorId: opts.actorId }
+    for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+      const e = await tenant.findInSpace(enrollmentId)
+      if (!e || e.status === 'aguardando_pagamento' || e.status === 'aguardando_crianca')
+        throw new EnrollmentNotFoundError()
+      if (e.status === 'encerrada' && e.endedAt) return { enrollmentId: e.id, endedAt: e.endedAt }
+      if (e.status !== 'confirmada')
+        throw new EnrollmentUnavailableError(ENROLLMENT_ALREADY_ENDED_MESSAGE)
+      if (e.authLinkId) {
+        const ended = await this.deps.gateway.endLink(e.authLinkId)
+        if (!isSuccess(ended) && ended.status !== 404) {
+          this.deps.logger.warn('institutions.enrollment.end_link_failed', {
+            ...log,
+            status: ended.status,
+          })
+          throw new UpstreamUnavailableError(
+            'Não foi possível tirar do espaço agora. Tente de novo em instantes.',
+          )
+        }
+      }
+      const finished = await tenant.endByInstitution(e.id, this.clock())
+      if (!finished) continue
+      this.deps.logger.info('institutions.enrollment.ended_by_institution', log)
+      if (opts.clinic) await this.deps.syncMural?.(institutionId)
+      return { enrollmentId: finished.id, endedAt: finished.endedAt ?? this.clock().toISOString() }
+    }
+    const last = await tenant.findInSpace(enrollmentId)
+    if (last?.status === 'encerrada' && last.endedAt)
+      return { enrollmentId: last.id, endedAt: last.endedAt }
+    throw new EnrollmentUnavailableError(ENROLLMENT_ALREADY_ENDED_MESSAGE)
   }
 
   /** A conferência do funil antes de cobrar (da conta; de outra → 404). */

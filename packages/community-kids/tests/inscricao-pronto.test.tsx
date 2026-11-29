@@ -100,6 +100,7 @@ function show(
   value: InstitutionEnrollmentView,
   profiles: { id: string; label: string }[] = [],
   maxProfiles: number | null = 2,
+  pronto = false,
 ) {
   return render(
     <InscricaoStatusClient
@@ -108,14 +109,15 @@ function show(
       profiles={profiles}
       course={course}
       maxProfiles={maxProfiles}
+      pronto={pronto}
     />,
   )
 }
 const page = () => document.body.textContent ?? ''
 
 describe('lote 14: a tela "pronto" (B4)', () => {
-  test('clínica com profissional: os três passos e os links', () => {
-    show(enrollment())
+  test('clínica com profissional e ?pronto=1: os três passos e os links, antes da B10', () => {
+    show(enrollment(), [], 2, true)
     expect(
       screen.getByRole('heading', {
         name: 'Pronto, Marina. A inscrição de Theo na Clínica Girassol está feita.',
@@ -139,9 +141,19 @@ describe('lote 14: a tela "pronto" (B4)', () => {
     expect(screen.getByRole('link', { name: 'Inscrever outra criança' }).getAttribute('href')).toBe(
       '/pais/codigo/GIRASSOL-CRIAR',
     )
-    expect(page()).toContain(
-      'Camila L. da Clínica Girassol vê o posto de Theo, o plano combinado com a sua família',
+    // Lote 19: a B10 vem depois dos passos, com o título num nível abaixo do "Pronto".
+    const b10 = screen.getByRole('heading', { name: 'O que a Clínica Girassol vê' })
+    expect(b10.tagName).toBe('H2')
+    const text = page()
+    expect(text.indexOf('Comece o seu curso') < text.indexOf('O que a Clínica Girassol vê')).toBe(
+      true,
     )
+  })
+  test('lote 19: sem ?pronto=1, a clínica abre direto na B10, sem os três passos', () => {
+    show(enrollment())
+    expect(screen.queryByRole('heading', { name: /^Pronto, Marina/ }) === null).toBe(true)
+    expect(screen.queryByRole('link', { name: 'Autorizar um aparelho' }) === null).toBe(true)
+    expect(screen.getByRole('heading', { name: 'O que a Clínica Girassol vê' }).tagName).toBe('H1')
   })
   test('sem o curso no catálogo: "Ver o curso", sem a frase das aulas', () => {
     render(
@@ -151,6 +163,7 @@ describe('lote 14: a tela "pronto" (B4)', () => {
         profiles={[]}
         course={{ ...course, lessons: null, firstLessonId: null }}
         maxProfiles={null}
+        pronto
       />,
     )
     expect(screen.getByRole('link', { name: 'Ver o curso' }).getAttribute('href')).toBe(
@@ -159,11 +172,12 @@ describe('lote 14: a tela "pronto" (B4)', () => {
     expect(page().includes('aulas curtas')).toBe(false)
     expect(page().includes('o plano cobre até')).toBe(false)
   })
-  test('clínica sem profissional: a equipe vê', () => {
+  test('clínica sem profissional: com a equipe', () => {
     show(enrollment({ professionalName: null }))
-    expect(page()).toContain('A equipe da Clínica Girassol vê o posto de Theo')
+    expect(page()).toContain('Theo, com a equipe da Clínica Girassol.')
+    expect(page()).toContain('A equipe da Clínica Girassol deixa de ver Theo em até 15 minutos.')
   })
-  test('escola: o que a escola vê', () => {
+  test('escola: o que a escola vê, com os passos de sempre (sem ?pronto=1)', () => {
     show(
       enrollment({
         institutionName: 'Escola Sol',
@@ -174,6 +188,12 @@ describe('lote 14: a tela "pronto" (B4)', () => {
     expect(page()).toContain(
       'A Escola Sol vê o posto de Theo e o que Theo fizer nas aulas do contraturno. O resto do que Theo criar em casa é só da família.',
     )
+    // A escola (contraturno) não muda no lote 19: nada da B10.
+    expect(
+      screen.queryByRole('heading', { name: /^Pronto, Marina\. A inscrição de Theo/ }) !== null,
+    ).toBe(true)
+    expect(page().includes('Quem são as pessoas com acesso')).toBe(false)
+    expect(document.getElementById('encerrar') === null).toBe(true)
   })
   test('encerrar pede confirmação, diz que o plano continua e grava', async () => {
     show(enrollment())

@@ -1030,3 +1030,90 @@ test('Famílias e Escolas, lote 18: os conjuntos, a tarefa e as evidências não
   for (const route of institutions.routes)
     if (route.service === 'members') expect(route.transforms).toEqual(membersToken)
 })
+
+test('Famílias e Escolas, lote 19: as rotas da área não colidem com as irmãs nem com as reais', () => {
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const ids = new Set(realConfig.routes.map((route) => route.id))
+  expect(institutions.routes.filter((route) => ids.has(route.id))).toEqual([])
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const espaco = `/institutions/space/${id}`
+  for (const [method, path, routeId] of [
+    // O GET exato da lista e o espaço com o id, e as irmãs de 3 e 4 segmentos.
+    ['GET', '/institutions/space', 'institutions-space-list'],
+    ['GET', espaco, 'institutions-space-get'],
+    ['GET', `${espaco}/overview`, 'institutions-space-overview'],
+    ['GET', `${espaco}/children`, 'institutions-space-children'],
+    ['GET', `${espaco}/professionals`, 'institutions-space-professionals'],
+    ['GET', `${espaco}/courtesy`, 'institutions-space-courtesy-get'],
+    ['GET', `${espaco}/mural`, 'institutions-space-mural-get'],
+    ['GET', `${espaco}/assignments`, 'institutions-space-assignments-list'],
+    ['GET', `${espaco}/assignments/options`, 'institutions-space-assignments-options'],
+    // As crianças e a ficha de uma.
+    ['GET', `${espaco}/children/${outro}`, 'institutions-space-child-get'],
+    // Os convites do espaço e os de quem foi convidado (outro segundo segmento).
+    ['POST', `${espaco}/invitations`, 'institutions-space-invitations-create'],
+    ['POST', `${espaco}/invitations/${outro}/resend`, 'institutions-space-invitations-resend'],
+    ['POST', `${espaco}/invitations/${outro}/revoke`, 'institutions-space-invitations-revoke'],
+    ['POST', '/institutions/invitations/lookup', 'institutions-invitation-lookup'],
+    ['POST', '/institutions/invitations/accept', 'institutions-invitation-accept'],
+    // Tirar do espaço (coordenação) e encerrar pela família.
+    ['POST', `${espaco}/enrollments/${outro}/end`, 'institutions-space-enrollment-end'],
+    [
+      'POST',
+      `${espaco}/enrollments/${outro}/professional`,
+      'institutions-space-enrollment-professional',
+    ],
+    ['POST', `/institutions/enrollments/${outro}/end`, 'institutions-enrollment-end'],
+    // O acompanhamento ao lado do GET da inscrição e das opções.
+    ['GET', `/institutions/enrollments/${outro}/follow-up`, 'institutions-enrollment-follow-up'],
+    ['GET', `/institutions/enrollments/${outro}`, 'institutions-enrollment-get'],
+    ['GET', '/institutions/enrollments/options', 'institutions-enrollment-options'],
+    ['GET', '/institutions/me/plans', 'institutions-child-plans'],
+    // As idades com o POST exato dos perfis e o dono.
+    ['POST', '/auth/internal/profiles/ages', 'auth-internal-profiles-ages'],
+    ['POST', '/auth/internal/profiles', 'auth-internal-profiles-create'],
+    ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
+    // Os postos com as outras internas do members.
+    ['POST', '/members/internal/journey-levels', 'members-internal-journey-levels'],
+    ['POST', '/members/internal/lesson-evidence', 'members-internal-lesson-evidence'],
+    ['GET', '/members/internal/lesson-sets', 'members-internal-lesson-sets-list'],
+    ['POST', '/members/internal/families/code-plan-payers', 'members-internal-code-plan-payers'],
+  ] as const)
+    expect({ method, path, id: registry.resolve(method, path, 'v1')?.route.id }).toEqual({
+      method,
+      path,
+      id: routeId,
+    })
+  expect(registry.resolve('GET', `${espaco}/children/${outro}`, 'v1')?.params).toMatchObject({
+    institutionId: id,
+    profileId: outro,
+  })
+  for (const [method, path] of [
+    ['POST', '/institutions/space'],
+    ['DELETE', espaco],
+    ['GET', `${espaco}/invitations/${outro}/resend`],
+    ['GET', `${espaco}/enrollments/${outro}/end`],
+    ['POST', `/institutions/enrollments/${outro}/follow-up`],
+    ['POST', '/institutions/me/plans'],
+    ['GET', '/institutions/me'],
+    ['GET', '/auth/internal/profiles/ages'],
+    ['GET', '/members/internal/journey-levels'],
+  ] as const)
+    expect({ method, path, route: registry.resolve(method, path, 'v1') }).toEqual({
+      method,
+      path,
+      route: undefined,
+    })
+})

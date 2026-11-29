@@ -652,6 +652,86 @@ export class DrizzleLearningRepository implements LearningRepository {
         .orderBy(desc(lessonEvidence.createdAt))
         .limit(SKILL_FACTS_LIMIT),
     ])
+    return this.skillFactsFrom({ userId, accountId }, completions, verifications, since)
+  }
+
+  /**
+   * Lote 19 (Famílias e Escolas, contrato `lote-19-area.md`, 6.2): a mesma leitura do Mapa de
+   * habilidades, só nas aulas pedidas (o `institutions` manda só as que estão no ar) e SEM o filtro
+   * da conta e da audiência: quem decidiu o perfil e as aulas foi o `institutions`, pela política de
+   * linha. Só leitura; o projeto guardado na evidência fica no banco (só sai `payload -> 'results'`).
+   */
+  async skillFactsInLessons(input: {
+    profileId: string
+    lessonIds: readonly string[]
+    since: Date
+    until: Date
+  }): Promise<SkillFacts> {
+    const lessonIds = [...input.lessonIds]
+    if (!lessonIds.length)
+      return { lessons: [], completions: [], verifications: [], passedBefore: [] }
+    const [completions, verifications] = await Promise.all([
+      this.db
+        .select({
+          lessonId: lessonSectionProgress.lessonId,
+          sectionId: lessonSectionProgress.sectionId,
+          completedAt: lessonSectionProgress.completedAt,
+        })
+        .from(lessonSectionProgress)
+        .where(
+          and(
+            eq(lessonSectionProgress.userId, input.profileId),
+            inArray(lessonSectionProgress.lessonId, lessonIds),
+            gte(lessonSectionProgress.completedAt, input.since),
+            lte(lessonSectionProgress.completedAt, input.until),
+          ),
+        )
+        .orderBy(desc(lessonSectionProgress.completedAt))
+        .limit(SKILL_FACTS_LIMIT),
+      this.db
+        .select({
+          lessonId: lessonEvidence.lessonId,
+          sectionId: lessonEvidence.sectionId,
+          createdAt: lessonEvidence.createdAt,
+          results: sql<unknown>`${lessonEvidence.payload} -> 'results'`,
+        })
+        .from(lessonEvidence)
+        .where(
+          and(
+            eq(lessonEvidence.userId, input.profileId),
+            inArray(lessonEvidence.lessonId, lessonIds),
+            eq(lessonEvidence.kind, 'section_project'),
+            gte(lessonEvidence.createdAt, input.since),
+            lte(lessonEvidence.createdAt, input.until),
+          ),
+        )
+        .orderBy(desc(lessonEvidence.createdAt))
+        .limit(SKILL_FACTS_LIMIT),
+    ])
+    return this.skillFactsFrom(
+      { userId: input.profileId, accountId: null },
+      completions,
+      verifications,
+      input.since,
+    )
+  }
+
+  /**
+   * O fim comum das duas leituras do Mapa: o "já tinha passado antes" (com a conta só quando ela
+   * filtra) e as estruturas das aulas lidas.
+   */
+  private async skillFactsFrom(
+    owner: { userId: string; accountId: string | null },
+    completions: { lessonId: string; sectionId: string; completedAt: Date | null }[],
+    verifications: {
+      lessonId: string
+      sectionId: string | null
+      createdAt: Date
+      results: unknown
+    }[],
+    since: Date,
+  ): Promise<SkillFacts> {
+    const { userId, accountId } = owner
     // Objetivo que já tinha passado antes do que foi lido não conta de novo. Só para as partes com
     // alguma aprovação lida; o corte é a verificação mais antiga lida (ou o começo do período).
     const passedPairs = new Map<string, { lessonId: string; sectionId: string }>()
@@ -673,7 +753,7 @@ export class DrizzleLearningRepository implements LearningRepository {
                   then e.payload -> 'results' else '[]'::jsonb end
               ) r
              where e.user_id = ${userId}::uuid
-               and e.account_id = ${accountId}::uuid
+               ${accountId === null ? sql`` : sql`and e.account_id = ${accountId}::uuid`}
                and e.kind = 'section_project'
                and e.created_at < ${before.toISOString()}::timestamptz
                and r ->> 'passed' = 'true'

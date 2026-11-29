@@ -4,11 +4,13 @@ import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
+import type { InstitutionAreaService } from '../../application/institution-area.service'
 import type { InstitutionAssignmentService } from '../../application/institution-assignment.service'
 import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
+import { ChildNotFoundError, ProfessionalInvalidError } from '../../domain/area'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -56,6 +58,7 @@ import {
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
+import { areaRoutes } from './area.routes'
 import { assignmentRoutes } from './assignment.routes'
 import { courtesyRoutes } from './courtesy.routes'
 import { enrollmentRoutes } from './enrollment.routes'
@@ -84,6 +87,11 @@ export interface HttpDeps {
    * de antes), essas rotas não existem.
    */
   assignments?: InstitutionAssignmentService
+  /**
+   * A área das instituições (lote 19): as leituras e escritas do espaço, o cartão do plano da
+   * criança e o acompanhamento da família. Sem ele (testes de antes), essas rotas não existem.
+   */
+  area?: InstitutionAreaService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -159,6 +167,14 @@ function assignmentEnvelope(error: unknown): { status: number; code: string } | 
   return null
 }
 
+/** O status e o código de cada erro da área (lote 19), ou `null`. */
+function areaEnvelope(error: unknown): { status: number; code: string } | null {
+  if (error instanceof ChildNotFoundError) return { status: 404, code: 'CHILD_NOT_FOUND' }
+  if (error instanceof ProfessionalInvalidError)
+    return { status: 400, code: 'PROFESSIONAL_INVALID' }
+  return null
+}
+
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
   const app = new Elysia({
@@ -201,6 +217,12 @@ export function createServer(deps: HttpDeps) {
       if (error instanceof MuralConsentNotAllowedError) {
         set.status = 409
         return envelope('MURAL_CONSENT_NOT_ALLOWED', error.message)
+      }
+      // A área (lote 19): códigos do contrato lote-19-area.md (seção 5.6).
+      const areaError = areaEnvelope(error)
+      if (areaError) {
+        set.status = areaError.status
+        return envelope(areaError.code, (error as Error).message)
       }
       // Tarefa e plano (lote 18): códigos do contrato lote-18-tarefas.md.
       const assignmentError = assignmentEnvelope(error)
@@ -252,6 +274,7 @@ export function createServer(deps: HttpDeps) {
         enrollments: deps.enrollments,
         courtesies: deps.courtesies,
         murals: deps.murals,
+        area: deps.area,
         internalToken: deps.internalToken,
       }),
     )
@@ -296,6 +319,10 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.internalToken,
       }),
     )
+  }
+
+  if (deps.area) {
+    app.use(areaRoutes({ area: deps.area, internalToken: deps.internalToken }))
   }
 
   const { metricsToken, countByStatus } = deps

@@ -1,5 +1,46 @@
 # CLAUDE.md — @sistemazero/members
 
+## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e
+sem escrita: tudo é `select` pelos índices de sempre.
+- **`POST /members/internal/journey-levels`** (`lesson-sets.routes.ts`, a guarda das leituras do
+  `institutions`: token interno e `x-consumer-id === 'institutions'`, `private, no-store`; sem o
+  serviço, 424): corpo `JourneyLevelsBody`, régua `parseJourneyLevelsRequest` do core (1 a 60 uuids
+  sem repetir; senão 400 `LESSON_EVIDENCE_INVALID` "Peça de 1 a 60 perfis."). `JourneyLevelsService`
+  + `DrizzleJourneyLevelsRepository` (porta `JourneyLevelsReader`) leem `user_id, level` de
+  `kids_journey_earned` pela PK; perfil sem linha → `level: null`, na ordem pedida. O
+  `KidsJourneyProfilesService` NÃO entra (ele pode gravar o posto ganho). Log
+  `members.journey_levels.read` só com `{profiles}`.
+- **Os campos novos das evidências:** ⚠️ `LessonEvidenceBody` declara `timelineSince` e
+  `skillsSince` (sem declarar, o Elysia apaga em silêncio). A régua é a do core
+  (`ParsedLessonEvidenceRequest`: os dois `null` quando ausentes; só com UM perfil; nunca depois do
+  `until` nem mais de 40 dias antes). Sem os dois, o pedido e a resposta são os do lote 18 byte a byte
+  (`buildLessonEvidence` só acrescenta chaves quando pedidas).
+  - `timelineSince` → `profiles[0].timeline` + `timelineTruncated`: o leitor
+    (`DrizzleLessonEvidenceRepository.timeline`) faz três leituras do perfil nas aulas NO AR do
+    pedido, de `since` a `until`, cada uma com os 201 mais novos: as verificações `section_project`
+    (`passed` = `bool_and` de `jsonb_typeof(r) = 'object' and r ->> 'passed' = 'true'` sobre o `case
+    jsonb_typeof(payload -> 'results')`; sem resultado, `false`), as conclusões
+    (`lesson_completions`) e o quiz dos blocos ativos. A montagem pura (`lessonEvidenceTimeline`)
+    junta, ordena (no mesmo instante: verificou, concluiu, quiz) e guarda os 200 mais novos;
+    `timelineTruncated` quando cortou ou quando uma leitura passou do teto. Só data, aula, tipo e o
+    booleano saem: nunca o projeto, as respostas, as regras ou a dica.
+  - `skillsSince` → `profiles[0].skills`: `DrizzleLearningRepository.skillFactsInLessons` (a mesma
+    leitura do `skillFacts` do lote 6, só nas aulas pedidas e SEM o filtro da conta e da audiência;
+    as duas dividem o fim em `skillFactsFrom`) e a soma de sempre (`childSkillsView`, com
+    `monthFrom = skillsSince`). Só as habilidades com pelo menos uma vez, da mais praticada.
+  - O log `members.lesson_evidence.read` ganhou `timeline` e `skills` (booleanos; nunca ids).
+- Testes: `tests/integration/journey-levels.test.ts`, o bloco do lote 19 em
+  `tests/integration/lesson-evidence.test.ts` (as chaves uma a uma, os 400, o teto, o byte a byte) e
+  em `tests/unit/lesson-evidence-build.test.ts`, e o caso do lote 19 em
+  `tests/db/lesson-evidence.test.ts` (as três leituras com o `results` torto, o corte do teto, o
+  `skillFactsInLessons`, o `journey-levels` e as contagens iguais antes e depois). Falsos:
+  `InMemoryLessonEvidenceReader.timeline/skillFacts` e `InMemoryJourneyLevelsReader`. O
+  `tests/helpers.ts` aceita `journeyLevels` no `lessonSets`. Rodados num Postgres 16 descartável em
+  29/11/2026 (com o caso `skill facts` de `tests/db/learning-migrations.test.ts`, que prova o
+  `skillFacts` de sempre depois da divisão).
+
 ## Conjuntos de aulas e as evidências de vários perfis (29/11/2026, Famílias e Escolas, lote 18)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2, 3, 7.1, 8.1 e 15.2.

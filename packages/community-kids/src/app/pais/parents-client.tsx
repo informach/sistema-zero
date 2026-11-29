@@ -11,7 +11,7 @@ import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { BookOpen, ChevronRight, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import type { EnrollmentAlert } from '@/lib/codigo-inscricao'
+import type { EnrollmentAlert, FollowUpCard } from '@/lib/codigo-inscricao'
 import {
   guideCourseDoneKey,
   guideCourseSeenKey,
@@ -31,6 +31,7 @@ import { FamilyAiCredits } from './_components/ai-credits-card'
 import { AttentionList, attentionItems } from './_components/attention-list'
 import { ChildSummaryRow } from './_components/child-card'
 import { SkillOfTheWeekCard } from './_components/child-skills'
+import { InstitutionFollowUpSection } from './_components/institution-follow-up-card'
 import { ParentShell } from './_components/parent-shell'
 import {
   ParentPageTitle,
@@ -185,6 +186,7 @@ export function ParentsClient({
   saleCourse = null,
   purpose = 'filhos',
   enrollmentAlerts = [],
+  followUps = [],
 }: {
   accountId: string
   parentName?: string
@@ -209,6 +211,8 @@ export function ParentsClient({
   purpose?: ParentPurpose
   /** As inscrições pelo código que esperam o responsável escolher a criança (lote 14). */
   enrollmentAlerts?: readonly EnrollmentAlert[]
+  /** "Quem acompanha" (lote 19): as inscrições confirmadas de clínica e projeto (`followUpCards`). */
+  followUps?: readonly FollowUpCard[]
 }) {
   const soCurso = purpose === 'curso'
   // Uma leitura das promoções para os dois recortes (o destaque e a lateral).
@@ -506,6 +510,8 @@ export function ParentsClient({
               ownedParentCourseSlugs={ownedParentCourseSlugs}
               parentLessonIds={parentLessonIds}
             />
+            {/* Lote 19: depois da habilidade da semana, como na tela (`Tela-Pais.txt`). */}
+            <InstitutionFollowUpSection cards={followUps} />
           </div>
         )}
         <aside className="flex flex-col gap-6">
