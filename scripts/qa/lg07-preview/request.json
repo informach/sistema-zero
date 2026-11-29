@@ -8,7 +8,7 @@
         "https://community-kids-staging.up.railway.app",
         "https://community-staging-66f2.up.railway.app"
       ],
-      "functionalSource": "c4f4f76b06f2bc51af1cf099412e3e00988d7e55"
+      "functionalSource": "6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2"
     },
     "production": {
       "runtime": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
@@ -34,7 +34,7 @@
     "firefox": 46250952796,
     "webkit": 46252067450
   },
-  "stagingCanonicalRun": 46279748756,
+  "stagingCanonicalRun": 46284221561,
   "directedIntegrationRuns": {
     "institutions": 46259650416,
     "kidsAccount": 46260246880,
@@ -61,5 +61,13 @@
     "membersExact8GiBPassed": true,
     "all52ScriptsProvenAcrossSeparateRuns": true,
     "fullCanonicalCiStillRequired": true
-  }
+  },
+  "currentIntegrationRuns": {
+    "restoreRedAndMembersPassed": 46284113807,
+    "completeDatabases": 46284957392,
+    "allPackageTypes": 46284368509,
+    "artSlots": 46284735282,
+    "coursesAndPalco": 46284273202
+  },
+  "currentIntegrationQualificationStatus": "Canonical and current directed DB/types/art still running; do not treat queued/running proof as success"
 }
