@@ -123,9 +123,10 @@ export function PreviewIframe(): JSX.Element {
   const locale = useT().locale
   // Casca em outro site (lote 3.2): o jogo roda num `srcdoc` dentro de uma página de outra
   // origem. Desligada sem `shellUrl`; nunca junto do adaptador de origem nem da sala isolada.
+  // O escopo identifica o perfil leitor, mesmo sem material regional. A admissão abaixo valida
+  // os materiais antes de compor o mesmo documento autossuficiente enviado à casca.
   const configuredShell = useMemo(() => {
     if (
-      regionalScope ||
       !execution.shellUrl ||
       execution.originAdapter ||
       execution.requireIsolatedPreview
@@ -138,7 +139,7 @@ export function PreviewIframe(): JSX.Element {
     } catch {
       return null
     }
-  }, [regionalScope, execution.shellUrl, execution.originAdapter, execution.requireIsolatedPreview])
+  }, [execution.shellUrl, execution.originAdapter, execution.requireIsolatedPreview])
   // A casca que não avisa que está pronta (rota sem as origens, origem barrada, rede) não pode
   // deixar o palco mudo com a barra dizendo "rodando" (revisão da missão, achado E5): depois de
   // `SHELL_READY_TIMEOUT_MS` a prévia volta ao documento direto e avisa no console do jogo.
