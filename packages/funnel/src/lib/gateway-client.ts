@@ -1,4 +1,5 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 
 // Cliente do funil → api-gateway (BFF). Assina por HMAC de borda exatamente como
@@ -31,6 +32,27 @@ const PAYMENT_CREATE_TIMEOUT_MS = 40_000
  * no meio (o lease de 90s ainda seguraria a retomada, mas o usuário via erro).
  */
 const REDEEM_TIMEOUT_MS = 45_000
+/**
+ * A confirmação da inscrição pelo código (lote 14) cria o perfil da criança e o vínculo no auth
+ * (até duas chamadas S2S de 5 s cada lá dentro). 15 s por inscrição, e as inscrições de uma compra
+ * são confirmadas em paralelo: o `status` do mini checkout cabe nos 45 s da rota `member-commerce`.
+ */
+export const INSTITUTION_CONFIRM_TIMEOUT_MS = 15_000
+/**
+ * O cancelamento da assinatura antiga na troca de plano (lote 15): o payments confirma na Efí
+ * dentro da chamada (o `CancelSubscriptionService`), e a borda dá 35 s à rota. Rede e tempo viram
+ * 502/504 (o ciclo da troca repete).
+ */
+export const PLAN_CHANGE_CANCEL_TIMEOUT_MS = 35_000
+/**
+ * O cancelamento da antiga DENTRO de uma requisição da família (o `schedule` e o `afterGrant` do
+ * `pay`/`status`, revisão do lote 15): prazo curto para caber nos 45 s da rota `member-commerce` da
+ * borda (a oferta, os fatos e a confirmação da inscrição já gastam parte). Estourou: a linha fica
+ * `pending` e o ciclo termina com o prazo cheio.
+ */
+export const PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS = 12_000
+/** A elegibilidade ao preço do código (lote 15): leitura curta antes de qualquer trava. */
+export const CODE_PLAN_ELIGIBILITY_TIMEOUT_MS = 5_000
 
 export interface GatewayResult<T = unknown> {
   status: number
@@ -146,6 +168,11 @@ export interface GrantMembersInput {
     durationValue: number | null
     durationUnit: 'days' | 'months' | null
   }
+  /**
+   * Lote 15 (renovação antecipada dos 6 meses): o members ancora o fim do período novo no fim do
+   * atual da MESMA oferta (política `fixed`), sem perder dia pago. Ausente = como sempre.
+   */
+  stackOnActiveSameOffer?: boolean
 }
 
 /** Corpo de `POST /subscriptions` (gateway → payments): assinatura de cartão. */
@@ -600,6 +627,100 @@ export function createGatewayClient(opts: GatewayClientOptions) {
         `${opts.baseUrl}${path}`,
         { method: 'PATCH', headers: buildHeaders('PATCH', path, rawBody), body: rawBody },
         timeoutMs,
+      )
+    },
+
+    // ── Instituições: o código e a inscrição da família (lote 14, via gateway) ──
+
+    /**
+     * POST /institutions/internal/codes/lookup — a consulta do código para o SSR de
+     * `/codigo/<código>` (HMAC `funnel`). 200 `{ code: InstitutionCodePublicView }`; 404
+     * `INSTITUTION_CODE_NOT_FOUND`. Sem o módulo das instituições na borda (produção), a rota
+     * não existe (404 `NOT_FOUND`): a página trata como fora do ar.
+     */
+    async lookupInstitutionCode(code: string): Promise<GatewayResult> {
+      const rawBody = JSON.stringify({ code })
+      const path = '/institutions/internal/codes/lookup'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /institutions/internal/enrollments/check — a conferência da inscrição ANTES de cobrar
+     * o plano pelo código (HMAC `funnel`). 200 `InstitutionEnrollmentCheckView`; 404
+     * `ENROLLMENT_NOT_FOUND` (inexistente ou de outra conta).
+     */
+    async checkInstitutionEnrollment(input: {
+      enrollmentId: string
+      accountId: string
+    }): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      const path = '/institutions/internal/enrollments/check'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /institutions/internal/enrollments/confirm — confirma a inscrição depois do plano
+     * (pagamento ou plano existente). Idempotente no serviço; 20 s de prazo.
+     */
+    async confirmInstitutionEnrollment(
+      input: ConfirmInstitutionEnrollmentInput,
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      const path = '/institutions/internal/enrollments/confirm'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        INSTITUTION_CONFIRM_TIMEOUT_MS,
+      )
+    },
+
+    // ── Conta e Planos (lote 15, via gateway) ───────────────────────────────
+
+    /**
+     * POST /institutions/internal/families/code-plan-eligibility — a conta tem inscrição
+     * `confirmada` ou `aguardando_crianca` numa instituição que vende o plano pelo código? (HMAC
+     * `funnel`, 5 s). 200 `CodePlanEligibilityView`. Sem o módulo das instituições na borda
+     * (produção), a rota não existe (404 genérico): quem lê trata como "desconhecido".
+     */
+    async getCodePlanEligibility(accountId: string): Promise<GatewayResult> {
+      const rawBody = JSON.stringify({ accountId })
+      const path = '/institutions/internal/families/code-plan-eligibility'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        CODE_PLAN_ELIGIBILITY_TIMEOUT_MS,
+      )
+    },
+
+    /**
+     * POST /subscriptions/:id/cancel — cancela a assinatura antiga na troca de plano (origem
+     * `PLAN_CHANGE`, escopada pelo consumidor no payments; idempotente: já cancelada devolve a view).
+     * 200 `SubscriptionView`; 404 `SUBSCRIPTION_NOT_FOUND`; 409 `SUBSCRIPTION_CANCELLATION_PENDING`
+     * (o worker de cancelamento do payments termina). Rede e tempo: 502/504.
+     */
+    async cancelSubscriptionForPlanChange(
+      id: string,
+      input: { accountId: string; planChangeId: string },
+      call?: { timeoutMs?: number },
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify({
+        origin: 'PLAN_CHANGE',
+        accountId: input.accountId,
+        planChangeId: input.planChangeId,
+      })
+      const path = `/subscriptions/${encodeURIComponent(id)}/cancel`
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        call?.timeoutMs ?? PLAN_CHANGE_CANCEL_TIMEOUT_MS,
       )
     },
 

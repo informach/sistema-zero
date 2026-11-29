@@ -1,3 +1,4 @@
+import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
 import type { DesktopSessionClaim, KidsSessionClaim } from '@sistemazero/core/security'
 import type { ImpersonationMode } from '../impersonation/impersonation-mode'
 import type { UserAggregate } from '../user/user.aggregate'
@@ -50,6 +51,11 @@ export interface AccessTokenClaims {
   act?: ActClaim
   /** Sessão de perfil (responsável agindo como um perfil de criança). `sub` = profileId. */
   pfl?: ProfileClaim
+  /**
+   * Vínculos ATIVOS e no prazo com instituições (Famílias e Escolas, lote 10), do SUJEITO da
+   * sessão: o perfil na sessão de perfil (aluno), senão a conta. Ausente = nenhum. No máximo 10.
+   */
+  inst?: InstitutionLinkClaim[]
 }
 
 /** Contexto opcional do access token: impersonação (`act`) e/ou sessão de perfil. */
@@ -65,6 +71,8 @@ export interface IssueAccessTokenOptions {
     nickname?: string
     pub?: boolean
   }
+  /** Vínculos com instituições: viram a claim `inst` só quando há algum (no máximo 10). */
+  institutions?: readonly InstitutionLinkClaim[]
 }
 
 /** Conjunto de chaves públicas (JWKS) para verificação externa (RS256). Vazio em HS256. */

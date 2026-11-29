@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { AuthAlert } from '@/components/community/auth/auth-fields'
 import { AuthAside, AuthSplitShell } from '@/components/community/auth-split-shell'
+import { INVITATION_PAGE, safeReturnPath } from '@/lib/institution-invitation'
 import { getSession } from '@/server/session'
 import { LoginForm } from './login-form'
 
@@ -9,11 +10,13 @@ export const dynamic = 'force-dynamic'
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string }>
+  searchParams: Promise<{ erro?: string; voltar?: string | string[] }>
 }) {
+  const { erro, voltar } = await searchParams
+  // Para onde voltar depois de entrar (hoje, só o convite de uma instituição; ver a régua).
+  const returnTo = safeReturnPath(typeof voltar === 'string' ? voltar : null)
   const user = await getSession()
-  if (user) redirect('/')
-  const { erro } = await searchParams
+  if (user) redirect(returnTo ?? '/')
   return (
     <AuthSplitShell
       aside={
@@ -40,11 +43,18 @@ export default async function LoginPage({
       }
     >
       <LoginForm
+        returnTo={returnTo ?? undefined}
         notice={
           // O link de acesso de suporte (gerado no painel) já foi usado ou venceu.
           erro === 'impersonacao' ? (
             <AuthAlert tone="error">
               <strong>Este link de acesso não vale mais.</strong> Gere um novo no painel da equipe.
+            </AuthAlert>
+          ) : returnTo?.startsWith(INVITATION_PAGE) ? (
+            // Veio do convite de uma instituição (Famílias e Escolas, lote 11).
+            <AuthAlert tone="info" live={false}>
+              <strong>Entre com o e-mail que recebeu o convite.</strong> Depois de entrar, você
+              volta ao convite para aceitar.
             </AuthAlert>
           ) : undefined
         }

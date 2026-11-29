@@ -1,3 +1,4 @@
+import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
 import { parseDesktopSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
 import { type JWTPayload, jwtVerify, SignJWT } from 'jose'
 import type {
@@ -76,6 +77,10 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
         pfl.pub = opts.profile.pub === true
         claims.pfl = pfl
       }
+      // Vínculos com instituições (claim `inst`): só quando há algum, já no formato e no teto
+      // de 10 do core. Vale também para o aluno (o lote 17 usa o vínculo da criança).
+      const inst = parseInstitutionLinkClaims(opts?.institutions ?? [])
+      if (inst.length > 0) claims.inst = inst
       const subject = opts?.profile?.profileId ?? user.id
 
       const header: { alg: string; kid?: string } = { alg: signing.alg }
@@ -139,6 +144,8 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
     return null
   if (payload.kids !== undefined && !kids) return null
   const pfl = toProfileClaim(payload.pfl)
+  // Entrada fora do formato sai; a claim nunca derruba o token (o Auth não autoriza por ela).
+  const inst = parseInstitutionLinkClaims(payload.inst)
   if (kids && ((kids.kind === 'student') !== Boolean(pfl) || payload.act)) return null
   // O aluno não traz a identidade do responsável (ver `issueAccessToken`): os campos ficam
   // vazios aqui e ninguém no Auth os lê numa sessão de aluno.
@@ -156,6 +163,7 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
     signupSource: student ? undefined : asString(payload.signupSource),
     act: toActClaim(payload.act),
     pfl,
+    ...(inst.length > 0 ? { inst } : {}),
     ...(kids ? { kids } : {}),
     ...(desktop ? { desktop } : {}),
   }

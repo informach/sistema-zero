@@ -268,6 +268,19 @@ const EnvSchema = z
     // existe e o boot do gateway não depende de um serviço que ainda não subiu.
     HELPDESK_HMAC_SECRET: optionalSecret,
     HELPDESK_ALLOWED_CIDRS: z.string().optional(),
+
+    // Instituições (@sistemazero/institutions), só no staging por enquanto. SEM default: sem a
+    // URL o serviço e as rotas não existem (gateway.config.ts). Fora do PROD_REQUIRED_SECRETS e do
+    // nonLoopbackProdUrls de propósito: a produção não tem o serviço nem as variáveis. O token tem
+    // o MESMO valor do INTERNAL_API_TOKEN do serviço; tamanho, URL e loopback são conferidos em
+    // `institutionsGatewayFromEnv`, que desliga só estas rotas (a borda nunca cai por elas).
+    INSTITUTIONS_URL: z.string().optional(),
+    INSTITUTIONS_INTERNAL_TOKEN: z.string().optional(),
+    // Lote 11: o consumidor HMAC `institutions` (vínculos no auth e e-mail do convite). O MESMO
+    // valor do INSTITUTIONS_HMAC_SECRET do serviço. Tamanho conferido em
+    // `institutionsGatewayFromEnv` (curto desliga só o consumidor, a borda nunca cai por ele).
+    INSTITUTIONS_HMAC_SECRET: z.string().optional(),
+    INSTITUTIONS_ALLOWED_CIDRS: z.string().optional(),
   })
   .refine((e) => e.STATE_BACKEND !== 'redis' || Boolean(e.REDIS_URL?.trim()), {
     message: 'REDIS_URL é obrigatória quando STATE_BACKEND=redis',

@@ -78,10 +78,33 @@ export const SUBSCRIPTION_ENDED_KIND = 'subscription_ended' as const
  * (`snapshot.advertisedAccessDays`); no fim do prazo divulgado, um e-mail avisa os dias a mais.
  */
 export const BONUS_DAYS_KIND = 'gift_bonus_days' as const
+/**
+ * Fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15): a mensal que encerrou
+ * (`code_plan_subscription_ended`) ou os 6 meses que venceram sem renovação (`code_plan_ended`).
+ * Mesmo dedupe (coluna text, sem migration).
+ */
+export const CODE_PLAN_ENDED_KINDS = ['code_plan_subscription_ended', 'code_plan_ended'] as const
+export type CodePlanEndedKind = (typeof CODE_PLAN_ENDED_KINDS)[number]
 export type AccessEndedKind =
   | GiftLifecycleKind
   | typeof SUBSCRIPTION_ENDED_KIND
   | typeof BONUS_DAYS_KIND
+  | CodePlanEndedKind
+
+/** As ofertas do plano pelo código (catálogo do lote 13; os slugs são contrato). */
+export const CODE_PLAN_MONTHLY_OFFER_SLUG = 'plano-familia-codigo-mensal'
+export const CODE_PLAN_SIX_MONTHS_OFFER_SLUG = 'plano-familia-codigo-6-meses'
+
+/** Uma matrícula do plano pelo código que acabou de terminar. */
+export interface EndedCodePlanEntitlement {
+  id: string
+  userId: string
+  /** Agrupa as matrículas da mesma compra: a assinatura (mensal) ou o pagamento (6 meses). */
+  groupId: string
+  messageKind: CodePlanEndedKind
+  /** Data-chave do dedupe: o fim da validade (ou quando venceu, sem validade). */
+  endedAt: Date
+}
 
 /** Uma matrícula de curso cujo prazo divulgado acabou e que ainda tem os dias de surpresa. */
 export interface BonusDaysEntitlement {
@@ -168,6 +191,20 @@ export interface AccessEndedMessagesRepository {
     windowMs: number,
     limit: number,
   ): Promise<BonusDaysEntitlement[]>
+  /**
+   * O plano pelo código que terminou nos últimos `windowMs` ms, sem aviso registrado (lote 15):
+   * - `code_plan_subscription_ended`: a assinatura `plano-familia-codigo-mensal` virou `expired`;
+   * - `code_plan_ended`: a compra `fixed` de `plano-familia-codigo-6-meses` venceu, sem outra
+   *   compra ativa da mesma oferta que vá mais longe (a renovação antecipada).
+   * As duas pulam a conta com a chave-mestra Kids (`all_kids_courses`) ativa FORA daquela origem
+   * (outro plano da família: a Comunidade, outra assinatura ou outra compra). `limit` conta
+   * grupos (conta + origem).
+   */
+  listEndedCodePlans(
+    now: Date,
+    windowMs: number,
+    limit: number,
+  ): Promise<EndedCodePlanEntitlement[]>
   markAccessEndedMessageSent(
     entitlementId: string,
     expiresOn: string,

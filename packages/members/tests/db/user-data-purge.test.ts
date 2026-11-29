@@ -119,6 +119,10 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
     await conn.sql`insert into members.ai_usage_daily (account_id, day, feature) values (${accountId}, '2026-07-24', 'pensa-chat')`
     await conn.sql`insert into members.parent_reports_sent (account_id, week_key, sent_at) values (${accountId}, 'w:2026-07-20', now())`
     await conn.sql`insert into members.parent_report_prefs (account_id, updated_at) values (${accountId}, now())`
+    // Famílias e Escolas: as chaves dos pais (lote 2) e o tempo de uso (lote 4).
+    await conn.sql`insert into members.parent_controls (user_id, account_id, updated_by, updated_at) values (${profileId}, ${accountId}, ${accountId}, now())`
+    await conn.sql`insert into members.usage_time_days (user_id, account_id, day, seconds, updated_at) values (${profileId}, ${accountId}, '2026-11-28', 600, now())`
+    await conn.sql`insert into members.usage_time_clocks (user_id, account_id, last_beat_at, updated_at) values (${profileId}, ${accountId}, now(), now())`
     await conn.sql`insert into members.renewal_reminders_sent (entitlement_id, expires_on) values (${entitlementId}, '2026-08-01')`
     // Jornada adulta da conta: capacidades congeladas e o piso da etapa (0138).
     await conn.sql`insert into members.adult_journey_grants (user_id, capability, policy_version, granted_at)
@@ -161,6 +165,9 @@ describe.skipIf(!target)('Purga de dados do usuário no Postgres real', () => {
       'ai_usage_daily',
       'parent_reports_sent',
       'parent_report_prefs',
+      'parent_controls',
+      'usage_time_days',
+      'usage_time_clocks',
       'renewal_reminders_sent',
       'adult_journey_grants',
       'adult_journey_reached',

@@ -194,6 +194,10 @@ export async function runtimeFixtureProject(
   if (isPintaPlatformFixture(name)) return pintaPlatformProject(name)
   const { isGameFixture, gameFixtureProject } = await import('./gameFixtures')
   if (isGameFixture(name)) return gameFixtureProject(name)
+  if (name === 'lg06-molda-full-classic' || name === 'lg06-molda-full-pro') {
+    const { moldaFullFixture } = await import('./moldaFullFixture')
+    return moldaFullFixture(name)
+  }
   const source = cases[name]
   if (source === undefined) throw new Error('Unknown runtime fixture')
   const project = documentFixture('python', 'pro')

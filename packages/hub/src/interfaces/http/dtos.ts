@@ -376,6 +376,23 @@ export const ResolveReportBody = t.Object({
   action: t.Union([t.Literal('resolve'), t.Literal('dismiss')]),
 })
 
+/** Pedido de revisão do autor (Famílias e Escolas, lote 7). */
+export const AppealBody = t.Object({ message: t.String({ minLength: 1, maxLength: 1000 }) })
+
+/** A equipe decide o pedido de revisão: aceitar volta ao ar; negar é final. */
+export const ResolveAppealBody = t.Object({
+  action: t.Union([t.Literal('accept'), t.Literal('deny')]),
+  note: t.Optional(t.String({ maxLength: 1000 })),
+})
+
+export const AppealsQuery = t.Object({
+  spaceId: t.Optional(UUID),
+  audience: t.Optional(AUDIENCE),
+  status: t.Optional(t.Union([t.Literal('open'), t.Literal('accepted'), t.Literal('denied')])),
+  limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
+  offset: t.Optional(t.Numeric({ minimum: 0, maximum: 1_000_000 })),
+})
+
 /** Fila de aprovação (admin). */
 export const PendingQuery = t.Object({
   spaceId: t.Optional(UUID),

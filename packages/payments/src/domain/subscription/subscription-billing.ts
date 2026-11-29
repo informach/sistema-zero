@@ -6,13 +6,24 @@ export interface SubscriptionScheduleObservation {
   nextExecution: string | null
   observedAt: string
 }
+/**
+ * A cobrança PAGA do ciclo em curso (a mesma linha do `paidPeriod`: PAID e com período
+ * verificado). Lote 15: o funil usa o valor pago (nunca o preço de tabela) no crédito da troca e
+ * o `paymentId` para notar que a assinatura renovou no meio da troca (`PLAN_CHANGE_STALE`).
+ */
+export interface SubscriptionPaidCycleView {
+  paymentId: string
+  amountInCents: number
+  paidAt: string | null
+}
 export interface SubscriptionBillingView {
   nextExecution: string | null
   scheduleObservedAt: string | null
   paidPeriod: BillingPeriod | null
+  paidCycle: SubscriptionPaidCycleView | null
 }
 export function emptySubscriptionBilling(): SubscriptionBillingView {
-  return { nextExecution: null, scheduleObservedAt: null, paidPeriod: null }
+  return { nextExecution: null, scheduleObservedAt: null, paidPeriod: null, paidCycle: null }
 }
 
 export function readScheduleObservation(

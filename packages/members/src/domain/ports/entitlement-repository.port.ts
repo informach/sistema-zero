@@ -72,6 +72,19 @@ export interface EntitlementRepository {
   ): Promise<EntitlementAggregate | null>
   /** Todas as matrículas ATIVAS do aluno (qualquer tipo). */
   listActiveByUser(userId: string, now: Date): Promise<EntitlementAggregate[]>
+  /**
+   * A âncora da renovação antecipada (lote 15, `stackOnActiveSameOffer`): o MAIOR `expiresAt` das
+   * matrículas ATIVAS (status e validade em `now`) da conta, de COMPRA (`sourceKind: 'payment'`,
+   * nunca assinatura), da mesma oferta (`snapshot.offerSlug`) e de prazo fixo
+   * (`snapshot.accessPolicy.mode = 'fixed'`). `excludeSourceId` tira as matrículas da própria
+   * compra (a reentrega do mesmo pagamento não empilha sobre si mesma). `null` = nenhuma.
+   */
+  latestActiveFixedExpiry(
+    userId: string,
+    offerSlug: string,
+    now: Date,
+    excludeSourceId?: string,
+  ): Promise<Date | null>
   /** TODAS as matrículas do aluno (qualquer status), mais recentes primeiro (admin). */
   listByUserId(userId: string): Promise<EntitlementAggregate[]>
   /**

@@ -1,5 +1,224 @@
 # CLAUDE.md — @sistemazero/members
 
+## Conta e Planos: renovação, lembrete e fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.4). Sem migration.
+- **Período que começa no fim do atual:** `GrantEntitlementCommand.stackOnActiveSameOffer?`
+  (corpo do `POST /members/webhooks/grant`, declarado no `GrantWebhookBody`; sem isso o Elysia
+  descarta). Com política `fixed`, o `execute` calcula UMA vez (antes de gravar qualquer item)
+  `âncora = max(grantedAt, EntitlementRepository.latestActiveFixedExpiry(conta, oferta, grantedAt,
+  paymentId))`: a maior validade ATIVA de COMPRA (`sourceKind: 'payment'`, nunca assinatura) da
+  mesma `snapshot.offerSlug` e de prazo fixo, sem as matrículas do próprio pagamento (a reentrega
+  e a falha parcial não empilham sobre si mesmas). A validade conta da âncora e o snapshot grava
+  `accessStartsAt`. O acesso vale desde a compra (as matrículas se sobrepõem). Sem o pedido, ou
+  fora do prazo fixo, tudo como antes. É a renovação antecipada dos 6 meses do plano pelo código.
+- **`commerceAccess`** (`/members/commerce/access` e a interna do funil): cada item ganha
+  `grantedAt` (ISO), só acréscimo (os 7 dias de arrependimento na tela Planos).
+- **Link do lembrete** (`renewalLink` em `send-renewal-reminders.service.ts`): oferta do plano
+  pelo código (`isCodePlanOfferSlug`) → `${KIDS_COMMUNITY_URL}/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`
+  (`kidsPlansLink`, em `send-access-ended-messages.service.ts`); o `/renovar` do funil recusa essa
+  oferta e caía na home. As outras ofertas seguem no `/renovar?oferta=`. O template não muda.
+- **Nada de lembrete para quem já renovou** (regra adotada 41): o CTE `eligible` do
+  `listExpiringTermEntitlements` ganhou o `not exists` de outra matrícula ATIVA da mesma conta e
+  mesma `snapshot->>'offerSlug'` que vá mais longe (`expires_at` maior, ou vitalícia). Vale para
+  todo prazo fixo (inclusive a Comunidade anual no Pix com a anual no cartão ativa). As irmãs da
+  mesma compra têm o mesmo fim e não se cortam.
+- **Fim do plano pelo código** (`code-plan-ended`, `nome` + `link` da tela Planos):
+  `AccessEndedMessagesRepository.listEndedCodePlans` (no mesmo ciclo dos avisos de fim do acesso,
+  janela de 72 h) com os kinds `code_plan_subscription_ended` (assinatura
+  `plano-familia-codigo-mensal` que virou `expired`) e `code_plan_ended` (compra `fixed` de
+  `plano-familia-codigo-6-meses` vencida, sem outra compra ativa da mesma oferta mais longa). Pula
+  a conta com a chave-mestra Kids ativa FORA daquela origem (`source_id` diferente: a Comunidade,
+  outra assinatura, outra compra). Um e-mail por conta + origem; dedupe em
+  `entitlement_lifecycle_messages_sent` (coluna text). Sem `KIDS_COMMUNITY_URL`, o grupo espera o
+  próximo ciclo (nada marcado).
+- Testes: `tests/integration/grant-stack.test.ts`, o fim de `tests/unit/renewal-reminder.test.ts`
+  e de `tests/unit/access-ended-messages.test.ts`, `tests/unit/message-templates-contract.test.ts`
+  e, no Postgres (`TEST_DATABASE_URL`, rodados num banco descartável em 29/11/2026),
+  `tests/db/renewal-reminder.repository.test.ts` (quem já renovou), o fim de
+  `tests/db/access-ended-messages.repository.test.ts` (os kinds novos) e de
+  `tests/db/expire-lapsed.test.ts` (a âncora). `tests/unit/profile-allowance.test.ts` sem mudança.
+
+## Perfil extra soma ao teto e é neutro no degrau (29/11/2026, Famílias e Escolas, lote 13)
+
+- `FulfillmentSpec.extraProfiles?` (`domain/entitlement/fulfillment.ts`, `extraProfilesOf`): vem do
+  catálogo (`content.extraProfiles` da oferta `perfil-extra-mensal`, injetado no item primário) e o
+  `catalog-http.gateway` só guarda inteiro positivo. Congelado no snapshot como o `maxProfiles`.
+- `GetProfileAllowanceService`: as matrículas ativas COM `extraProfiles` saem da regra de sempre
+  (MAX dos `maxProfiles`, padrão legado, curso para pais, assentos vivos) e SOMAM por cima:
+  `teto = base + Σ extraProfiles`. Comunidade (2) + um perfil extra = 3; dois = 4; legado 3 + 1 = 4;
+  perfil extra sozinho = 1 (a base sem matrícula Kids é 0). Expirada não conta.
+  `tests/unit/profile-allowance.test.ts` segue travando o teto da Comunidade.
+- Degrau: o SKU `perfil-extra` é neutro (`FAMILY_TIER_NEUTRAL_PRODUCT_SKUS` do core). O espelho SQL
+  do ranking (`countsAsOtherEntitlement`, `gamification.repository.ts`) ganhou o
+  `notInArray(sku, ...)`. Casos novos em `tests/fixtures/family-tier-cases.ts` (só perfil extra,
+  e junto do plano pelo código, da instituição e da Comunidade), conferidos também no Postgres real
+  por `tests/db/ranking-sql.test.ts`.
+- Comprar o SEGUNDO perfil extra hoje esbarra na trava de "mesmo produto" do mini checkout: a
+  quantidade é decisão do lote 15.
+
+## O degrau da família e as travas (29/11/2026, Famílias e Escolas, lote 12)
+
+A régua é a do core (`@sistemazero/core/family-tier`), sempre pela CONTA (o perfil Kids herda a
+conta responsável). Trava NEGATIVA: só a conta com APENAS matrículas da instituição
+(`sourceId` `institution:...`) e/ou do plano pelo código (oferta `plano-familia-codigo*`) perde o
+Arquipélago, o ranking/liga gerais e a publicação no Mural dos Criadores; qualquer outra matrícula
+ativa mantém tudo. A visita ao Mural (`mural-dos-criadores-visitante`) é neutra.
+- `domain/entitlement/family-tier.ts`: `familyTierEntitlementOf` (matrícula → o que a régua lê:
+  `accessType`, `sourceId`, `courseRef`, `snapshot.sku`, `snapshot.offerSlug`) e
+  `familyTierOfEntitlements`.
+- `AccessCheckService.execute` devolve também `familyTier` e `fullPlan` (o hub lê no
+  `/members/internal/access-check`; campos novos, opcionais no tipo) e ganhou `familyTier(conta)`.
+- `GET /members/internal/arquipelago/degrau?accountId=` (token `ARQUIPELAGO_MEMBERS_TOKEN`, dep
+  `degrau`; sem ela, 424) → `{degrau, planoCompleto}` (`DegrauDosMembrosSchema`). Rota nova, e não
+  campo no `/jogador`: aquele formato é estrito no serviço do jogo.
+- Coorte do ranking e da liga GERAIS (`activeAudienceAccessPredicate`, usado por `getRanking`,
+  `listRanking`, `rankProfiles`, `hasActiveAudienceAccess` e `listLeagueCohort`): além da matrícula
+  da audiência, `accountHasFullPlan` (EXISTS sobre `entitlements` com o apelido
+  `full_plan_entitlements`; ⚠️ dentro do `sql` cru o apelido sai só com o nome, por isso o FROM
+  escreve a tabela e o apelido). `countsAsOtherEntitlement` espelha `familyTierOrigin`: SKU e
+  oferta só valem quando o valor no snapshot é TEXTO (`jsonb_typeof(...) = 'string'`, como o
+  `typeof` do TypeScript; snapshot antigo com outro tipo, ou que nem é objeto, conta como outra). O
+  falso em memória (`accountHasActiveAudienceAccess`) aplica a mesma régua do core.
+- **Motivo próprio da recusa (revisão do lote):** `GetLeagueService` e
+  `GetRankingLeaderboardService` (dep nova `familyTier`, o `AccessCheckService`) respondem **403
+  `RANKING_NOT_IN_PLAN`** (`RankingNotInPlanError`) quando a conta está fora da coorte por causa do
+  degrau (`generalRankingRefusal`, `application/gamification/general-ranking-access.ts`); sem
+  matrícula segue `ACCESS_DENIED`. A tela da criança mostra um recado neutro em vez de "Placar em
+  pausa" (CLAUDE.md do Kids). Teste: `tests/integration/ranking-not-in-plan.test.ts`.
+  - ⚠️ `RANKING_NOT_IN_PLAN` só quando a conta TERIA acesso àquela vitrine sem a trava
+    (`outsideRankingByFamilyTier`: degrau não completo E `hasActiveAudienceAccess(..., {
+    ignoreFamilyTier: true })`, o predicado de sempre sem o `accountHasFullPlan`). A conta do plano
+    pelo código (Kids) pedindo o ranking adulto segue `ACCESS_DENIED` (revisão da chave do ranking).
+  - **"Meu perfil" (`/gamification/me?ranking=true`):** sem posição por causa do degrau, a leitura
+    devolve `rankingNotInPlan: true` (`GetGamificationService`, dep nova `familyTier` = o
+    `AccessCheckService`; só consulta quando pediu o ranking e ele veio nulo; falha = sem o campo).
+    A tela mostra o recado do `/ranking` em vez do convite a praticar.
+- Não regressão: `tests/fixtures/family-tier-cases.ts` grava cada tipo de matrícula de hoje pelos
+  serviços de produção (compra, assinatura, equipe, presente, legado) e os casos novos;
+  `tests/unit/family-tier-regression.test.ts` (rota do degrau, access-check e coorte em memória) e
+  o SQL real no fim de `tests/db/ranking-sql.test.ts` (`TEST_DATABASE_URL`).
+- **A chave dos pais "Deixar <nome> aparecer no ranking"** (`parent_controls.ranking`, do lote 2;
+  sem linha = aparece). Desligada, o PERFIL sai do ranking e da liga GERAIS para os outros:
+  `shownInRanking` (`gamification.repository.ts`, subconsulta sem correlação
+  `user_id not in (select user_id from parent_controls where ranking = false)`) entra em
+  `getRanking` (coorte E o próprio perfil: `null`), `listRanking`, `rankProfiles` e
+  `listLeagueCohort`; não aparece na lista de ninguém e não ocupa posição (quem estava atrás sobe).
+  ⚠️ Só no Kids: o perfil-padrão das contas antigas tem o id da conta, e a chave dele não pode tirar
+  o adulto do ranking adulto. O falso em memória espelha (`hiddenFromRanking`, lê o
+  `InMemoryParentControlsRepository` passado em `sources.parentControls`).
+  - Para a própria criança, `GetLeagueService` e `GetRankingLeaderboardService` (dep nova
+    `parentControls`, o `ParentControlsService`) respondem **403 `RANKING_HIDDEN_BY_PARENT`**
+    (`RankingHiddenByParentError`, `assertShownInRanking` em `general-ranking-access.ts`), depois da
+    conferência de acesso e, na liga, ANTES do `ensureTier` (o perfil fora não ganha lugar na liga).
+    Falha ao ler as chaves sobe (a tela tenta de novo), como na gamificação.
+  - Onde mais a posição some (decisão do lote): o perfil público e o "Meu perfil"
+    (`/gamification/me?ranking=true`) recebem `ranking` nulo (o `getRanking`); a área dos pais
+    (`children-stats`) devolve `rankingPosition: null` para essa criança. O ranking do Admin
+    (`/admin/gamification/ranking`) mostra o mesmo placar das crianças, sem ela. XP, sequência,
+    conquistas e moedas continuam iguais; ligar de novo devolve a posição na hora.
+  - **Liga: só a semana CORRENTE.** O `listLeagueCohort` aplica a chave só quando a semana pedida
+    é a corrente de `now` (`weeklyPeriodKey(localDateSaoPaulo(now))`). A semana já fechada, que o
+    `ensureTier` refaz sob demanda para promover/rebaixar, não muda quando os pais mexem depois
+    (quem resolvesse antes e depois da troca veria tamanhos e posições diferentes). O perfil que
+    estava na liga daquela semana conta nela; a matrícula da conta continua lida no `now`, como
+    antes do lote (deriva antiga, aceita).
+  - **Paginação do ranking geral: deriva aceita.** O cursor amarra o XP ao instantâneo MVCC da
+    primeira página, mas a coorte (matrículas, degrau e esta chave) é lida a cada página: os pais
+    ligarem ou desligarem entre a página 1 e a 2 desloca as posições, como uma matrícula que vence
+    no meio. Amarrar a visibilidade ao instantâneo pediria o histórico de `parent_controls`; não
+    vale o custo para uma lista que a criança relê ao voltar.
+  - Testes: `tests/integration/ranking-hidden-by-parent.test.ts` (inclui a semana fechada) e o
+    SQL real em `tests/db/ranking-sql.test.ts` ("chave dos pais no ranking e na liga gerais", com a
+    semana corrente e a anterior; o `ensureTables` aplica a `0177` e cria `league_membership`
+    quando faltam; no "degrau da família", `ignoreFamilyTier` = a régua de antes em cada caso).
+
+## O Mapa de habilidades: a soma e a cobertura (28/11/2026, Famílias e Escolas, lote 6)
+
+- **Soma por criança:** `LearningRepository.skillFacts` lê as partes concluídas
+  (`lesson_section_progress.completed_at`), as verificações do projeto (`lesson_evidence`
+  `section_project`, só `payload -> 'results'` sai do banco) e a estrutura PUBLICADA das aulas
+  citadas, dos cursos publicados da vitrine. `childSkillsView` (`domain/learning/skill-practice.ts`)
+  soma por habilidade: cada parte concluída e cada objetivo cumprido pela PRIMEIRA vez (`passedBefore`:
+  o que já tinha passado antes das verificações lidas não conta de novo, consulta com
+  `jsonb_array_elements` só para as partes com aprovação lida); as leituras ficam com as 2.000 linhas
+  MAIS NOVAS; quiz
+  não entra (post-it da B6). A marcação vem da estrutura de AGORA. O `GetChildrenStatsService`
+  devolve `skills` (semana, mês civil de SP e o fato da habilidade da semana); falha vira `null`.
+  O e-mail semanal (`childSummary`) diz "Praticou …", a habilidade da semana e a dica.
+- **Cobertura:** `GET /members/admin/skills/coverage?audience=` (equipe; borda
+  `members-admin-skills-coverage`; sem a leitura montada, 424) → `{courses}` com partes, objetivos e
+  questões marcados das aulas publicadas (`DrizzleSkillsCoverageRepository` +
+  `buildSkillsCoverage`, cursos `learner = child` fora do arquivo).
+- Testes: `tests/unit/skill-practice.test.ts`, `tests/unit/skills-coverage.test.ts`, o fim de
+  `tests/integration/children-stats.test.ts` e de `tests/unit/parent-report.test.ts`, e o SQL dos dois
+  em `tests/db/learning-migrations.test.ts` (`LEARNING_QA_DATABASE_URL`).
+
+## Habilidades nas aulas (28/11/2026, Famílias e Escolas, lote 5)
+
+`skills` (ids de `@sistemazero/core/skills`) declarado nos DTOs da parte, dos dois objetivos e da
+questão do quiz (sem isso o `normalize` do Elysia apagaria o campo do rascunho e a promoção para a
+produção o recusaria); a importação do manifesto leva o da parte; `validateQuizAuthoring` confere o
+da questão. ⚠️ As revisões não dependem da marcação: `quizGateFingerprint`, `blockRevisionFingerprint`
+(quiz) e a revisão da parte (`completionWithoutSkills` no `SectionProgressionService`) tiram
+`skills`, então marcar não apaga tentativas nem resultados guardados; sem marcação o JSON é o de
+antes. A view do aluno não leva o campo. Teste: `tests/integration/skills-marking.test.ts`.
+
+## Tempo de uso da área da criança (28/11/2026, Famílias e Escolas, lote 4)
+
+Tabelas `usage_time_days` (segundos por perfil e dia de São Paulo, teto 86400) e
+`usage_time_clocks` (o relógio de cada perfil: a hora do último batimento de qualquer aba e a aba
+que o mandou, `last_tab_id`; a linha também é a trava `FOR UPDATE`), migration `0178`. O batimento
+leva `tabId` (uma por página): só a pausa da aba que bateu por último para o relógio. A regra é pura no core
+(`advanceUsageClock`, `usageStatus`, `childUsageView` em `@sistemazero/core/usage-time`).
+`UsageTimeService`:
+- `POST /members/usage/heartbeat` `{action: beat|pause}` → `UsageStatus` (`todaySeconds`,
+  `limitMinutes`, `remainingSeconds`, `warn`, `blocked`, `counted`). Só conta a criança na sessão
+  dela (`x-auth-kids-context: student`, sem `x-auth-impersonator-id`, sem papel da equipe); o resto
+  recebe o estado neutro (nunca fecha). O limite e o aviso vêm de `parent_controls`.
+- `GET /members/usage/today`: o mesmo estado, sem contar (o layout do Kids).
+- `GET /members/parents/children/:profileId/usage` → `{usage: ChildUsageView}` (hoje e os 7 dias),
+  com a posse das chaves dos pais (`ParentControlsService.read`); sessão de perfil 403.
+- A exclusão de conta apaga as duas tabelas e `parent_controls` (por conta e por perfil).
+- Testes: `tests/integration/usage-time.test.ts` e o SQL em `tests/db/usage-time.repository.test.ts`
+  (`TEST_DATABASE_URL`) e no teste de purga.
+
+## O protetor de sequência não é mais vendido (28/11/2026, Famílias e Escolas, lote 3)
+
+O ECA Digital veda mecanismo pago que force o retorno da criança. `POST
+/members/gamification/streak-freeze/buy` responde **410 `STREAK_FREEZE_RETIRED`** para todos os
+públicos (a rota fica para o app antigo receber uma recusa clara); saíram o
+`BuyStreakFreezeService`, o `buyStreakFreeze` do repositório e do falso, o `STREAK_FREEZE_PRICE`
+e o `MaxFreezesError`. Os protetores já guardados seguem valendo e as moedas NÃO voltam (decisão
+registrada em `docs/familias-e-escolas/CONTROLE.md`). O protetor grátis do mês, o teto
+`MAX_STREAK_FREEZES` e as férias continuam. O enum `spend_streak_freeze` fica (histórico do
+extrato). A chave dos pais `streak` (de `parent_controls`) só esconde a sequência na tela; a
+contagem continua sendo gravada. Testes: `tests/integration/gamification.test.ts` e
+`tests/integration/privileged-coins.test.ts`.
+
+## Chaves dos pais por criança (28/11/2026, Famílias e Escolas, lote 2)
+
+Tabela `parent_controls` (migration `0177`): uma linha por PERFIL com as chaves da aba Limites da
+área dos pais (conversa com o Zappy, sequência, Clube, ranking, limite por dia, aviso antes do fim).
+Sem linha vale `DEFAULT_PARENT_CONTROLS` (`@sistemazero/core/parent-controls`): tudo ligado e sem
+limite, a plataforma de antes. `ParentControlsService`:
+- `GET|PUT /members/parents/children/:profileId/controls`: só a CONTA (sessão de perfil e
+  `x-auth-kids-context: student` recebem 403; suporte só lê); a posse é conferida em
+  `kids_journey_earned` (perfil + conta); perfil de outra família = 404. O perfil-padrão das contas
+  antigas (id = conta) também tem chaves.
+- `aiChatAllowed(actor)`: equipe e adulto passam; no Kids lê a chave do perfil. Aplicada em
+  `/ai-usage/consume` (recusa 200 `{allowed:false, scope:'parent'}`, sem consumir), na pergunta
+  nova ao Zappy (`/internal/zappy/questions`, 403), na reserva/despacho de `studio-ai/usage` (403)
+  e no `canGenerate` do Pensa Kids. Frase única `AI_CHAT_OFF_MESSAGE`.
+- `GetGamificationService` (Kids, não equipe) devolve `parentControls` junto e NÃO mexe nas
+  conquistas: o Zappy conquistado continua conquistado na Jornada (o review mostrou que tirar `ai`
+  das capacidades fazia a Jornada pedir de novo um prêmio já ganho). Quem usa IA confere a chave.
+  Falha ao ler as chaves derruba a leitura (nunca libera a IA por engano).
+- Posse do perfil: `kids_journey_earned` e, sem a linha (perfil criado sem a política publicada),
+  a reserva `AuthGateway.verifyProfileOwnership` (`POST /auth/internal/profiles/ownership`).
+- Testes: `tests/integration/parent-controls.test.ts`, `tests/unit/studio-ai-usage-parent-controls.test.ts`
+  e o SQL em `tests/db/parent-controls.repository.test.ts` (`TEST_DATABASE_URL`).
+
 ## Política aceita no resgate de presente (27/11/2026)
 
 `POST /members/webhooks/grant-manual`, `mode: offer` e `useOfferAccessPolicy: true`, aceita
@@ -2477,8 +2696,8 @@ estender o streak). Atividade ANTERIOR às migrations não tem marco retroativo
   e o mês **só é marcado quando o grátis ENTRA** (06/2026): aluno no teto (5) na 1ª
   atividade não tem o mês queimado — o grátis continua disponível numa atividade futura em
   que haja espaço (antes o marcador avançava com o +1 descartado pelo teto, perdendo o
-  benefício do mês). Compra de freeze via `buyStreakFreeze`
-  (`STREAK_FREEZE_PRICE`, teto `MAX_STREAK_FREEZES` = 5). `advanceStreak`/`effectiveStreak`/
+  benefício do mês). A compra de freeze com moedas SAIU em 28/11/2026 (410, ver o topo); o teto
+  `MAX_STREAK_FREEZES` = 5 segue valendo para o grátis do mês. `advanceStreak`/`effectiveStreak`/
   `freezesNeeded`/`inVacation` no domain puro consomem/projetam os protetores; `effectiveStreak`
   é o streak de EXIBIÇÃO (projeta 0 quando a cobertura acabou, sem zerar o persistido) — usado
   no `GET /gamification/me` E na área dos pais (`GetChildrenStatsService`, full review 06/2026:

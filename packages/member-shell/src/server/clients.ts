@@ -51,6 +51,7 @@ import type {
   HubAttachmentKind,
   HubChannelView,
   HubCommentView,
+  HubMyModerationView,
   HubMyThreadView,
   HubPage,
   HubResolvedAttachment,
@@ -79,7 +80,6 @@ import type {
   RoomEditorView,
   RoomStateView,
   ShowcasePayloadView,
-  StreakFreezeResult,
   StudioSubmissionResultView,
   StudioUnlocksView,
   SubscriptionCardConfigView,
@@ -461,6 +461,11 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
         query: { audience, ...(withRanking ? { ranking: 'true' } : {}) },
       }),
   )
+  // Tempo de uso de hoje (o layout do Kids pergunta se o limite dos pais chegou). Request-scoped.
+  const usageTodayReadonlyCached = cache(
+    (): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> =>
+      gw.gatewayFetchReadonly('/members/usage/today'),
+  )
   const missionsReadonlyCached = cache(
     (): Promise<GatewayResponse<MissionsMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/missions/me', { query: { audience } }),
@@ -836,13 +841,6 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
      */
     recordStudioActivityDay(): Promise<GatewayResponse<{ recorded: boolean }>> {
       return gw.gatewayFetch('/members/gamification/activity', {
-        method: 'POST',
-        query: { audience },
-      })
-    },
-    /** Compra 1 protetor de sequência com moedas (sem saldo → 402; máximo → 409). */
-    buyStreakFreeze(): Promise<GatewayResponse<StreakFreezeResult>> {
-      return gw.gatewayFetch('/members/gamification/streak-freeze/buy', {
         method: 'POST',
         query: { audience },
       })
@@ -1296,6 +1294,53 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     },
     enrollAmbassador(): Promise<GatewayResponse<AmbassadorEnrollmentView>> {
       return gw.gatewayFetch('/referrals/me/ambassador', { method: 'POST', body: {} })
+    },
+    /** Tempo de uso de um filho para os pais (aba Limites): hoje e os últimos 7 dias. */
+    getChildUsage(
+      profileId: string,
+    ): Promise<GatewayResponse<{ usage: import('@sistemazero/core/usage-time').ChildUsageView }>> {
+      return gw.gatewayFetch(`/members/parents/children/${encodeURIComponent(profileId)}/usage`)
+    },
+    /**
+     * Batimento do tempo de uso da área da criança (lote 4 de Famílias e Escolas). Devolve se o
+     * limite dos pais chegou.
+     */
+    usageHeartbeat(
+      action: import('@sistemazero/core/usage-time').UsageBeatAction,
+      tabId: string,
+    ): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> {
+      return gw.gatewayFetch('/members/usage/heartbeat', {
+        method: 'POST',
+        body: { action, tabId },
+      })
+    },
+    /** O tempo de hoje e o limite, sem contar (Server Component: o layout da área da criança). */
+    getUsageTodayReadonly(): Promise<
+      GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>
+    > {
+      return usageTodayReadonlyCached()
+    },
+    /** Chaves dos pais de UM filho (aba Limites) — atrás do portão dos pais. */
+    getChildControls(
+      profileId: string,
+    ): Promise<
+      GatewayResponse<{ controls: import('@sistemazero/core/parent-controls').ParentControls }>
+    > {
+      return gw.gatewayFetch(`/members/parents/children/${encodeURIComponent(profileId)}/controls`)
+    },
+    setChildControls(
+      profileId: string,
+      patch: import('@sistemazero/core/parent-controls').ParentControlsPatch,
+    ): Promise<
+      GatewayResponse<{ controls: import('@sistemazero/core/parent-controls').ParentControls }>
+    > {
+      return gw.gatewayFetch(
+        `/members/parents/children/${encodeURIComponent(profileId)}/controls`,
+        {
+          method: 'PUT',
+          body: patch,
+        },
+      )
     },
     setParentReportPrefs(disabled: boolean): Promise<GatewayResponse<ParentReportPrefsView>> {
       return gw.gatewayFetch('/members/parents/report-prefs', {
@@ -2076,6 +2121,24 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
       courseId: string,
     ): Promise<GatewayResponse<{ state: 'none' | 'pending' | 'delivered' }>> {
       return gw.gatewayFetchReadonly(`/hub/my-showcase-delivery/${enc(courseId)}`)
+    },
+    /** Retorno da moderação do PRÓPRIO aluno (lote 7). */
+    myModeration(): Promise<GatewayResponse<HubMyModerationView>> {
+      return gw.gatewayFetch('/hub/my-moderation')
+    },
+    myModerationSeen(): Promise<GatewayResponse<{ ok: true }>> {
+      return gw.gatewayFetch('/hub/my-moderation/seen', { method: 'POST', body: {} })
+    },
+    /** Pedido de revisão de uma publicação do próprio aluno tirada do ar. */
+    appeal(
+      target: 'thread' | 'comment',
+      id: string,
+      message: string,
+    ): Promise<GatewayResponse<{ ok: true }>> {
+      return gw.gatewayFetch(
+        `/hub/${target === 'thread' ? 'threads' : 'comments'}/${enc(id)}/appeal`,
+        { method: 'POST', body: { message } },
+      )
     },
     report(
       target: 'thread' | 'comment',

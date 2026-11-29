@@ -22,6 +22,14 @@ mock.module('../../src/lib/api', () => ({
     new Promise<CommerceView>((resolve, reject) => pending.push({ resolve, reject, body })),
   apiGet: async () => ({ items: [] }),
 }))
+// O cartão de teste da troca na hora (lote 15): a Efí de mentira, com a mesma forma do módulo real
+// (`loadEfi` e `tokenizeEfiCard`). Este arquivo roda num processo próprio (`commerce-card.test.ts`).
+mock.module('@sistemazero/ui/efi-card-token', () => ({
+  loadEfi: async () => ({
+    CreditCard: { setCardNumber: () => ({ verifyCardBrand: async () => 'visa' }) },
+  }),
+  tokenizeEfiCard: async () => ({ payment_token: 'token-de-teste' }),
+}))
 let refreshes = 0
 mock.module('next/navigation', () => ({
   useRouter: () => ({
@@ -220,6 +228,53 @@ test('destaque da Comunidade: perfis e garantia da oferta e os dois preços', as
   expect(text()).toContain('Até 3 perfis de criança na mesma conta, um para cada filho')
   expect(text()).toContain('R$ 97 por mês ou R$ 970 por ano')
   expect(text()).toContain('tem 7 dias de garantia')
+  expect(pending.length).toBe(0)
+})
+test('lote 13: o mensal ao lado do plano de 6 meses diz "6 meses por R$ 399", nunca "null"', async () => {
+  const codeMonthly: CommerceCatalogOffer = {
+    ...monthly,
+    id: '40000000-0000-4000-8000-000000000013',
+    slug: 'plano-familia-codigo-mensal',
+    priceCents: 6990,
+    product: { ...monthly.product, sku: 'plano-familia-codigo', name: 'Plano da família' },
+    content: {
+      maxProfiles: 2,
+      paymentMethods: ['card'],
+      altOffer: { slug: 'plano-familia-codigo-6-meses' },
+    },
+  }
+  const sixMonths: CommerceCatalogOffer = {
+    ...codeMonthly,
+    id: '40000000-0000-4000-8000-000000000014',
+    slug: 'plano-familia-codigo-6-meses',
+    priceCents: 39900,
+    pricingMode: 'one_time',
+    billingIntervalMonths: null,
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+    content: {
+      maxProfiles: 2,
+      paymentMethods: ['pix'],
+      altOffer: { slug: 'plano-familia-codigo-mensal' },
+    },
+  }
+  await act(async () =>
+    root.render(
+      <CommerceCard
+        origin={{ kind: 'promotion', offerRef: codeMonthly.slug }}
+        mode="purchase"
+        variant="community"
+        offer={codeMonthly}
+        plans={[codeMonthly, sixMonths]}
+        title="O plano da família"
+        buttonLabel="Assinar o plano da família"
+      />,
+    ),
+  )
+  expect(text()).toContain('R$ 69,90 por mês ou 6 meses por R$ 399')
+  expect(text()).not.toContain('null')
+  expect(text()).toContain('Até 2 perfis de criança na mesma conta')
   expect(pending.length).toBe(0)
 })
 test('cartão do curso: selo, preço e pagamento único', async () => {
@@ -496,4 +551,220 @@ test('revisão do Lote 7: a compra que virou "já tem" fica enquanto a janela de
   await act(async () => api?.updated())
   await act(async () => root.render(null))
   expect(refreshes).toBe(before + 2)
+})
+
+// Lote 14 (Famílias e Escolas, 29/11/2026): a inscrição pelo código no mini checkout.
+const codePlan: CommerceCatalogOffer = {
+  ...monthly,
+  id: '40000000-0000-4000-8000-000000000014',
+  slug: 'plano-familia-codigo-mensal',
+  name: 'Plano da família pelo código · Assinatura mensal',
+  priceCents: 6990,
+  product: {
+    ...monthly.product,
+    id: '50000000-0000-4000-8000-000000000014',
+    sku: 'plano-familia-codigo',
+    name: 'Plano da família pelo código',
+  },
+  content: { maxProfiles: 2, altOffer: { slug: 'plano-familia-codigo-6-meses' } },
+}
+const fromEnrollment = {
+  kind: 'institution-enrollment' as const,
+  enrollmentId: '70000000-0000-4000-8000-000000000014',
+}
+async function openEnrollment() {
+  await act(async () =>
+    root.render(
+      <CommercePurchaseButton
+        origin={fromEnrollment}
+        offer={codePlan}
+        label="Inscrever Theo e pagar"
+        next={{
+          href: '/pais/inscricao/70000000-0000-4000-8000-000000000014',
+          label: 'Ver os próximos passos',
+          text: 'O plano da família está ativo. Veja como ficou a inscrição de Theo.',
+        }}
+      />,
+    ),
+  )
+  await act(async () =>
+    [...host.querySelectorAll('button')]
+      .find((b) => b.textContent === 'Inscrever Theo e pagar')
+      ?.click(),
+  )
+}
+test('lote 14: com o plano da família, o botão do "já tem" diz "Inscrever sem pagar"', async () => {
+  await openEnrollment()
+  await act(async () =>
+    requestAt(0).resolve({
+      mode: 'manage',
+      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
+      message: 'Sua família já tem o plano da família. A inscrição não cobra nada a mais.',
+      manageLabel: 'Inscrever sem pagar',
+    }),
+  )
+  expect(text()).toContain('A inscrição não cobra nada a mais.')
+  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Inscrever sem pagar')
+  expect(link?.getAttribute('href')).toBe('/pais/codigo/GIRASSOL-CRIAR')
+  expect(text()).not.toContain('Ver meus acessos e compras')
+})
+test('lote 14: sem o rótulo, o "já tem" continua levando a Conta', async () => {
+  await openEnrollment()
+  await act(async () =>
+    requestAt(0).resolve({
+      mode: 'manage',
+      manageUrl: '/pais/conta',
+      message: 'Você já tem acesso ou uma assinatura deste produto.',
+    }),
+  )
+  expect(text()).toContain('Ver meus acessos e compras')
+})
+test('lote 14: o Pronto da assinatura do plano pelo código leva aos próximos passos da inscrição', async () => {
+  await openEnrollment()
+  await act(async () =>
+    requestAt(0).resolve(
+      purchase(codePlan, { origin: fromEnrollment, status: 'PAID', accessGranted: true }),
+    ),
+  )
+  expect(text()).toContain('O plano da família está ativo. Veja como ficou a inscrição de Theo.')
+  expect(text()).not.toMatch(/Comunidade|Mural/)
+  const link = [...host.querySelectorAll('a')].find(
+    (a) => a.textContent === 'Ver os próximos passos',
+  )
+  expect(link?.getAttribute('href')).toBe('/pais/inscricao/70000000-0000-4000-8000-000000000014')
+})
+
+// Lote 15 (Famílias e Escolas, 29/11/2026): a tela Planos no mini checkout.
+const planChange = {
+  changeId: null,
+  creditCents: 6990,
+  firstChargeCents: 2710,
+  listPriceCents: 9700,
+  recurringFrom: '2026-10-03',
+  fromOfferSlug: 'plano-familia-codigo-mensal',
+}
+const toCommunity = { kind: 'family-plan' as const, offerRef: monthly.slug }
+const cardConfig = {
+  available: true,
+  accountIdentifier: 'conta-efi',
+  environment: 'sandbox' as const,
+}
+async function typeInto(selector: string, value: string) {
+  const input = host.querySelector(selector) as HTMLInputElement | null
+  if (!input) throw new Error(`Campo ${selector} não está na tela`)
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, value)
+  await act(async () => input.dispatchEvent(new Event('input', { bubbles: true })))
+}
+async function flush() {
+  for (let i = 0; i < 5; i++) await act(async () => new Promise((r) => setTimeout(r, 0)))
+}
+async function openPlanos(
+  origin: typeof toCommunity | { kind: 'extra-profile'; slot: number },
+  next: Parameters<typeof CommercePurchaseButton>[0]['next'],
+) {
+  await act(async () =>
+    root.render(
+      <CommercePurchaseButton
+        origin={origin}
+        offer={monthly}
+        label="Continuar para o pagamento"
+        place="pais-planos"
+        next={next}
+      />,
+    ),
+  )
+  await act(async () =>
+    [...host.querySelectorAll('button')]
+      .find((b) => b.textContent === 'Continuar para o pagamento')
+      ?.click(),
+  )
+}
+const changeDone = {
+  href: '/pais/conta/planos',
+  label: 'Ver os planos',
+  title: 'Pronto. Seu plano agora é o plano de R$ 97.',
+  text: 'A assinatura de antes não renova mais.',
+}
+test('lote 15: a troca na hora mostra "Hoje" e "Depois" e paga a primeira cobrança no cartão', async () => {
+  await openPlanos(toCommunity, changeDone)
+  expect(requestAt(0).body).toMatchObject({
+    action: 'inspect',
+    origin: toCommunity,
+    place: 'pais-planos',
+  })
+  await act(async () =>
+    requestAt(0).resolve(
+      purchase(monthly, {
+        origin: toCommunity,
+        planChange,
+        cardConfig,
+        contact: {
+          nome: 'Ana Souza',
+          email: 'ana@example.invalid',
+          cpf: '52998224725',
+          telefone: '11988887777',
+        },
+      }),
+    ),
+  )
+  const summary = (
+    host.querySelector('aside[aria-label="Resumo do pedido"]')?.textContent ?? ''
+  ).replace(/ /g, ' ')
+  expect(summary).toContain('HojeR$ 27,10')
+  expect(summary).toContain('Com desconto de R$ 69,90 do seu plano atual.')
+  expect(summary).toContain('Depois: R$ 97 por mês, a partir de 3 de outubro')
+  // Só no cartão: o Pix fica desligado.
+  const pix = [...host.querySelectorAll('[role="radio"]')].find((b) => b.textContent === 'Pix')
+  expect((pix as HTMLButtonElement | undefined)?.disabled).toBe(true)
+  expect(text()).toContain('Assinar e pagar R$ 27,10 hoje')
+  await typeInto('input[autocomplete="cc-number"]', '4111111111111111')
+  await typeInto('input[autocomplete="cc-name"]', 'ANA SOUZA')
+  await typeInto('input[autocomplete="cc-exp"]', '12/2035')
+  await typeInto('input[autocomplete="cc-csc"]', '123')
+  await act(async () => (host.querySelector('input[type="checkbox"]') as HTMLInputElement).click())
+  await act(async () => {
+    host
+      .querySelector('form')
+      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+  })
+  await flush()
+  const pay = requestAt(1).body
+  expect(pay).toMatchObject({ action: 'pay', origin: toCommunity, offerRef: monthly.slug })
+  expect((pay?.data as Record<string, unknown>).expectedPriceCents).toBe(2710)
+  expect((pay?.data as Record<string, unknown>).method).toBe('card')
+})
+test('lote 15: o "Pronto" da troca é o da página, sem os passos da Comunidade', async () => {
+  await openPlanos(toCommunity, changeDone)
+  await act(async () =>
+    requestAt(0).resolve(
+      purchase(monthly, { origin: toCommunity, planChange, status: 'PAID', accessGranted: true }),
+    ),
+  )
+  expect(text()).toContain('Pronto. Seu plano agora é o plano de R$ 97.')
+  expect(text()).toContain('A assinatura de antes não renova mais.')
+  expect(text()).not.toContain('Em Família, crie o perfil')
+  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Ver os planos')
+  expect(link?.getAttribute('href')).toBe('/pais/conta/planos')
+})
+test('lote 15: o "Pronto" do perfil extra leva a adicionar a criança', async () => {
+  const extra: CommerceCatalogOffer = {
+    ...monthly,
+    slug: 'perfil-extra-mensal',
+    priceCents: 3990,
+    product: { ...monthly.product, sku: 'perfil-extra', name: 'Perfil extra' },
+    content: null,
+  }
+  const slot = { kind: 'extra-profile' as const, slot: 2 }
+  await openPlanos(slot, {
+    href: '/pais/nova-crianca',
+    label: 'Adicionar filho(a)',
+    title: 'Pronto. A sua família pode ter mais uma criança.',
+  })
+  expect(requestAt(0).body).toMatchObject({ origin: slot, place: 'pais-planos' })
+  await act(async () =>
+    requestAt(0).resolve(purchase(extra, { origin: slot, status: 'PAID', accessGranted: true })),
+  )
+  expect(text()).toContain('Pronto. A sua família pode ter mais uma criança.')
+  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Adicionar filho(a)')
+  expect(link?.getAttribute('href')).toBe('/pais/nova-crianca')
 })

@@ -127,6 +127,7 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
           subscription: body.subscription ?? null,
           accessPeriodMonths: body.accessPeriodMonths ?? null,
           accessPolicy: body.accessPolicy ?? null,
+          stackOnActiveSameOffer: body.stackOnActiveSameOffer === true,
         })
 
         // Oferta não resolvida no catálogo (404) → 502 SEM marcar a entrega: o

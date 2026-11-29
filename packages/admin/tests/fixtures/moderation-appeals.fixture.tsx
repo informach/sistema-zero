@@ -1,0 +1,154 @@
+import { afterEach, beforeEach, expect, mock, test } from 'bun:test'
+import { GlobalRegistrator } from '@happy-dom/global-registrator'
+
+if (typeof document === 'undefined') GlobalRegistrator.register()
+if (window.location.href === 'about:blank') {
+  ;(window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL(
+    'http://localhost/',
+  )
+}
+;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
+
+// Processo isolado (ver `moderation-appeals.test.ts`): trocar `next/navigation` aqui não vaza.
+let search = new URLSearchParams('aba=recursos')
+const navigation = await import('next/navigation')
+mock.module('next/navigation', () => ({
+  ...navigation,
+  useRouter: () => ({
+    back: () => {},
+    forward: () => {},
+    prefetch: () => {},
+    push: () => {},
+    refresh: () => {},
+    replace: () => {},
+  }),
+  useSearchParams: () => search,
+  usePathname: () => '/admin/comunidade/moderacao',
+}))
+
+const { act } = await import('react')
+const { createRoot } = await import('react-dom/client')
+const { PlatformProvider } = await import('../../src/components/admin/platform-provider')
+const { setPlatform } = await import('../../src/components/admin/platform-store')
+const { ModerationClient } = await import(
+  '../../src/app/admin/comunidade/moderacao/moderation-client'
+)
+
+// Famílias e Escolas, lote 7: a fila de pedidos de revisão e a decisão com recado.
+
+const APPEAL_ID = '66666666-6666-4666-8666-666666666666'
+const originalFetch = globalThis.fetch
+const sent: Array<{ path: string; body: unknown }> = []
+const close: Array<() => Promise<void>> = []
+
+beforeEach(() => {
+  setPlatform('kids')
+  search = new URLSearchParams('aba=recursos')
+  sent.length = 0
+  globalThis.fetch = Object.assign(
+    (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      const url = new URL(String(input), 'http://localhost')
+      if (init?.method === 'POST') {
+        sent.push({ path: url.pathname, body: init.body ? JSON.parse(String(init.body)) : null })
+        return Response.json({ ok: true })
+      }
+      if (url.pathname === '/api/hub/admin/spaces') return Response.json({ items: [], total: 0 })
+      if (url.pathname === '/api/hub/admin/appeals')
+        return Response.json({
+          items: [
+            {
+              id: APPEAL_ID,
+              targetType: 'thread',
+              targetId: '77777777-7777-4777-8777-777777777777',
+              spaceId: '88888888-8888-4888-8888-888888888888',
+              audience: 'kids',
+              authorId: '99999999-9999-4999-8999-999999999999',
+              authorAccountId: null,
+              authorDisplayName: 'Lia',
+              message: 'Era só uma dúvida sobre o laço.',
+              status: 'open',
+              resolvedAt: null,
+              resolutionNote: null,
+              createdAt: '2026-11-28T12:00:00.000Z',
+              moderationReason: 'Parecia propaganda.',
+              moderatedAt: '2026-11-27T12:00:00.000Z',
+              content: {
+                status: 'hidden',
+                title: 'Dúvida do laço',
+                body: 'Como repete?',
+                spaceName: 'Clube dos Criadores',
+                channelName: 'Geral',
+              },
+            },
+          ],
+          total: 1,
+          limit: 20,
+          offset: 0,
+        })
+      return Response.json({ items: [], total: 0, limit: 20, offset: 0 })
+    }) as typeof fetch,
+    { preconnect: originalFetch.preconnect },
+  )
+})
+
+afterEach(async () => {
+  for (const cleanup of close.splice(0)) await cleanup()
+  globalThis.fetch = originalFetch
+})
+
+async function settle() {
+  for (let i = 0; i < 5; i += 1) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+  }
+}
+
+async function mount(node: React.ReactNode) {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  await act(async () =>
+    root.render(<PlatformProvider initialPlatform="kids">{node}</PlatformProvider>),
+  )
+  await settle()
+  close.push(async () => {
+    await act(async () => root.unmount())
+    container.remove()
+  })
+  return container
+}
+
+const buttonsNamed = (root: ParentNode, label: string) =>
+  [...root.querySelectorAll('button')].filter((button) => button.textContent?.trim() === label)
+
+test('a fila mostra o pedido com o motivo da remoção; voltar ao ar manda a decisão e o recado', async () => {
+  const container = await mount(<ModerationClient currentRole="admin" />)
+  const text = container.textContent ?? ''
+  expect(text).toContain('Pedidos de revisão (1)')
+  expect(text).toContain('Era só uma dúvida sobre o laço.')
+  expect(text).toContain('Parecia propaganda.')
+  expect(text).toContain('Dúvida do laço')
+
+  const [acceptButton] = buttonsNamed(container, 'Voltar ao ar')
+  await act(async () => acceptButton?.click())
+  const dialog = document.querySelector('[role="dialog"]') as HTMLElement
+  expect(dialog.textContent).toContain('Recado para quem pediu (opcional)')
+  const note = dialog.querySelector('textarea') as HTMLTextAreaElement
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set?.call(
+      note,
+      'Pode voltar, obrigado por explicar.',
+    )
+    note.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  const [confirmButton] = buttonsNamed(dialog, 'Voltar ao ar')
+  await act(async () => confirmButton?.click())
+  await settle()
+  expect(sent).toEqual([
+    {
+      path: `/api/hub/admin/appeals/${APPEAL_ID}/resolve`,
+      body: { action: 'accept', note: 'Pode voltar, obrigado por explicar.' },
+    },
+  ])
+})

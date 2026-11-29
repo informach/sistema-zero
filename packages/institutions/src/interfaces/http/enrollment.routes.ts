@@ -1,0 +1,125 @@
+import { Elysia, t } from 'elysia'
+import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
+import { assertInternalCaller, familyAccount, requireFunnelConsumer } from './auth'
+
+const code = t.Object({ code: t.String({ minLength: 1, maxLength: 64 }) })
+const uuid = t.String({ minLength: 1, maxLength: 64 })
+
+/**
+ * Rotas da inscrição pelo código (lote 14), pelo gateway como todas (o `x-internal-token` em
+ * todas, também na consulta pública). Todas respondem `private, no-store`.
+ * - `POST /institutions/codes/lookup` `{code}`: pública na borda (limite por IP). Nunca devolve
+ *   ids nem pessoas; código desconhecido, desativado ou de formato impossível → 404.
+ * - `POST /institutions/internal/codes/lookup`: a mesma consulta, para o SSR do funil (consumidor
+ *   HMAC `funnel`, conferido pelo `x-consumer-id` que a borda re-injeta).
+ * - A família (JWT de conta ativa; `familyAccount`): `GET /enrollments/options?code=`,
+ *   `POST /enrollments` (201 criada, 200 pendente atualizada), `GET /enrollments`,
+ *   `GET /enrollments/:id`, `POST /enrollments/:id/child` `{profileId}` e
+ *   `POST /enrollments/:id/end` `{}`. As escritas recusam a sessão de suporte.
+ * - O funil (HMAC `funnel`): `POST /internal/enrollments/check` e `/confirm`; desde o lote 15,
+ *   `POST /internal/families/code-plan-eligibility` `{accountId}` (o preço do código da conta,
+ *   sempre só a conta pedida).
+ */
+export function enrollmentRoutes(deps: {
+  enrollments: InstitutionEnrollmentService
+  internalToken?: string
+}) {
+  return new Elysia({ prefix: '/institutions' })
+    .onTransform(({ headers, set, request }) => {
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      set.headers['cache-control'] = 'private, no-store'
+      // As internas são só do funil, conferido ANTES de validar o corpo.
+      if (new URL(request.url).pathname.startsWith('/institutions/internal/')) {
+        requireFunnelConsumer(headers, deps.internalToken)
+      }
+    })
+    .post(
+      '/codes/lookup',
+      async ({ body }) => ({
+        code: await deps.enrollments.lookupCode(body.code),
+      }),
+      { body: code },
+    )
+    .post(
+      '/internal/codes/lookup',
+      async ({ body }) => ({ code: await deps.enrollments.lookupCode(body.code) }),
+      { body: code },
+    )
+    .get(
+      '/enrollments/options',
+      ({ query, headers }) => deps.enrollments.options(query.code, familyAccount(headers)),
+      { query: code },
+    )
+    .get('/enrollments', async ({ headers }) => ({
+      enrollments: await deps.enrollments.list(familyAccount(headers)),
+    }))
+    .post(
+      '/enrollments',
+      async ({ body, headers, set }) => {
+        const { enrollment, created } = await deps.enrollments.create(
+          body,
+          familyAccount(headers, { write: true }),
+        )
+        set.status = created ? 201 : 200
+        return { enrollment }
+      },
+      {
+        body: t.Object({
+          code: t.String({ minLength: 1, maxLength: 64 }),
+          child: t.Union([
+            t.Object({ profileId: uuid }),
+            t.Object({
+              name: t.String({ maxLength: 200 }),
+              birthDate: t.String({ maxLength: 16 }),
+            }),
+          ]),
+          grade: t.Optional(t.Union([t.String({ maxLength: 16 }), t.Null()])),
+          professionalRef: t.Optional(t.Union([uuid, t.Null()])),
+          authorizationVersion: t.String({ maxLength: 64 }),
+          responsible: t.Boolean(),
+        }),
+      },
+    )
+    .get('/enrollments/:id', async ({ params, headers }) => ({
+      enrollment: await deps.enrollments.get(params.id, familyAccount(headers)),
+    }))
+    .post(
+      '/enrollments/:id/child',
+      async ({ params, body, headers }) => ({
+        enrollment: await deps.enrollments.chooseChild(
+          params.id,
+          body,
+          familyAccount(headers, { write: true }),
+        ),
+      }),
+      { body: t.Object({ profileId: uuid }) },
+    )
+    .post(
+      '/enrollments/:id/end',
+      async ({ params, headers }) => ({
+        enrollment: await deps.enrollments.end(params.id, familyAccount(headers, { write: true })),
+      }),
+      { body: t.Optional(t.Object({})) },
+    )
+    .post('/internal/enrollments/check', ({ body }) => deps.enrollments.check(body), {
+      body: t.Object({
+        enrollmentId: t.String({ format: 'uuid' }),
+        accountId: t.String({ format: 'uuid' }),
+      }),
+    })
+    .post(
+      '/internal/families/code-plan-eligibility',
+      ({ body }) => deps.enrollments.codePlanEligibility(body),
+      { body: t.Object({ accountId: t.String({ format: 'uuid' }) }) },
+    )
+    .post('/internal/enrollments/confirm', ({ body }) => deps.enrollments.confirm(body), {
+      body: t.Object({
+        enrollmentId: t.String({ format: 'uuid' }),
+        accountId: t.String({ format: 'uuid' }),
+        planSource: t.String({ maxLength: 32 }),
+        planSku: t.String({ maxLength: 64 }),
+        offerSlug: t.Union([t.String({ maxLength: 140 }), t.Null()]),
+        leadId: t.Union([t.String({ maxLength: 64 }), t.Null()]),
+      }),
+    })
+}

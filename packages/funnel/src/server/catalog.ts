@@ -1,3 +1,4 @@
+import { isOfferPaymentMethodList, type OfferPaymentMethod } from '@sistemazero/core/commerce'
 import type { GatewayClient } from '../lib/gateway-client'
 
 export type CatalogPricingMode = 'one_time' | 'subscription'
@@ -41,6 +42,12 @@ export interface CatalogOfferView {
    * `?oferta=` (além da principal e da irmã do alternador). Oferta de presente fica sem a marca.
    */
   pageSellable: boolean
+  /**
+   * `content.paymentMethods` (29/11/2026, Famílias e Escolas, lote 13): só estes meios de
+   * pagamento; `null` = todos os de hoje. Os handlers de cobrança conferem ANTES de criar a
+   * cobrança (página e mini checkout passam por eles).
+   */
+  paymentMethods: OfferPaymentMethod[] | null
   includes: { name: string; isPrimary: boolean }[]
 }
 
@@ -338,6 +345,13 @@ export function parseCatalogOffer(
     altRaw && typeof altRaw === 'object' && typeof altRaw.slug === 'string' && altRaw.slug
       ? { slug: altRaw.slug, label: typeof altRaw.label === 'string' ? altRaw.label : null }
       : null
+  // Lote 13: a lista de meios é regra de DINHEIRO. Ausente = todos (as ofertas de hoje); presente e
+  // fora do formato = a oferta não é lida (falha fechada: nunca cobrar num meio que ela recusa).
+  let paymentMethods: OfferPaymentMethod[] | null = null
+  if (content.paymentMethods !== undefined && content.paymentMethods !== null) {
+    if (!isOfferPaymentMethodList(content.paymentMethods)) return null
+    paymentMethods = [...content.paymentMethods]
+  }
   return {
     offerId: o.id,
     slug: typeof o.slug === 'string' ? o.slug : '',
@@ -356,6 +370,7 @@ export function parseCatalogOffer(
       typeof o.billingIntervalMonths === 'number' ? o.billingIntervalMonths : null,
     altOffer,
     pageSellable: content.pageSellable === true,
+    paymentMethods,
     includes: includesRaw.map((i) => ({
       name: typeof i.name === 'string' ? i.name : '',
       isPrimary: i.isPrimary === true,

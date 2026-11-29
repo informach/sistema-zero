@@ -321,6 +321,7 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.members.internalToken,
         accessCheck: deps.members.accessCheck,
         adultJourney: deps.members.adultJourney,
+        parentControls: deps.members.parentControls,
       }),
     )
     .use(learningRoutes(deps.learning))

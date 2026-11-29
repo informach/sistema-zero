@@ -6,6 +6,8 @@ import {
   ComprasDosMembrosSchema,
   type CurriculoDeBlocos,
   CurriculoDeBlocosSchema,
+  type DegrauDosMembros,
+  DegrauDosMembrosSchema,
   type JogadorDosMembros,
   JogadorDosMembrosSchema,
   type JornadaDosMembros,
@@ -31,6 +33,8 @@ import {
 export const TEMPO_DA_LEITURA_MS = 5_000
 /** Conferir roda o jogo no executor (o mesmo prazo das aulas, com folga). */
 export const TEMPO_DA_CONFERENCIA_MS = 160_000
+/** O degrau vale para todo pedido do jogo: prazo curto, e a falha não fecha nada (lote 12). */
+export const TEMPO_DO_DEGRAU_MS = 2_000
 
 /** Adaptador HTTP das rotas internas `/members/internal/arquipelago/*` (nunca pelo gateway). */
 export class MembrosHttp implements PortaDosMembros {
@@ -52,6 +56,17 @@ export class MembrosHttp implements PortaDosMembros {
     return validar(
       JogadorDosMembrosSchema,
       await this.ler(`/members/internal/arquipelago/jogador?${q}`, signal),
+    )
+  }
+
+  /** O degrau da família da CONTA (lote 12): fora da `PortaDosMembros`, lido pelo `DegrauDaFamilia`. */
+  async lerDegrau(contaId: string): Promise<DegrauDosMembros> {
+    const q = new URLSearchParams({ accountId: contaId })
+    return validar(
+      DegrauDosMembrosSchema,
+      await this.ler(`/members/internal/arquipelago/degrau?${q}`, undefined, {
+        tempo: TEMPO_DO_DEGRAU_MS,
+      }),
     )
   }
 

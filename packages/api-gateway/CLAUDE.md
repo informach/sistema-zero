@@ -1,5 +1,118 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Conta e Planos: as duas rotas S2S da troca de plano (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.8).
+- `member-checkout-subscription-cancel` (`gateway.config.ts`, ao lado do
+  `member-checkout-subscription-state`): POST `/subscriptions/:id/cancel`, HMAC
+  `allowedConsumers: ['funnel']`, `upstreamAuth: 'resign'`, `timeoutMs: 35_000` (o payments
+  confirma na Efí), 1 KB, 120/min por principal, sem `audit` (S2S; a trilha fica na auditoria de
+  cancelamento do payments). O `/cancel` é um segmento a mais: não colide com o GET `/:id`.
+- `institutions-internal-code-plan-eligibility` (módulo `institutions-routes.ts`, só com
+  `INSTITUTIONS_URL`; em produção não existe e o funil trata a elegibilidade como desconhecida): POST
+  `/institutions/internal/families/code-plan-eligibility`, o molde `doFunil` (HMAC `funnel`, token
+  interno, 4 KB), 1200/min por principal. Fora do `INSTITUTIONS_CONSUMER_ROUTE_IDS`.
+- As ações novas do funil (`plan-options`, `plan-change`) passam pela `member-commerce` de sempre.
+  `kids-access-policy.ts` não muda: o responsável e a criança não alcançam as duas rotas.
+- Testes: `route-registry.test.ts`, `institutions-config.test.ts` e `kids-access-policy.test.ts`.
+
+## Instituições: a inscrição pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+Tudo no módulo opcional `institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada novo). Contrato:
+`docs/familias-e-escolas/contratos/lote-14-codigo.md`. No `gateway.config.ts`, só o prazo da rota
+`member-commerce` (`/funnel/internal/commerce/:action`) subiu para `timeoutMs: 45_000` (acerto da
+revisão): o `enroll-existing-plan` e o `status` com a confirmação passam dos 15 s (teste em
+`config.test.ts`).
+- `institutions-code-lookup` (POST `/institutions/codes/lookup`, `public`, 20/min por IP, 4 KB) e
+  `institutions-internal-code-lookup` (POST `/institutions/internal/codes/lookup`, HMAC
+  `allowedConsumers: ['funnel']`, 3000/min por principal: o disjuntor do agregado, o limite por
+  visitante é o do funil).
+- Família (JWT, `statuses: ['active']`, sem papel, token interno): `institutions-enrollment-options`
+  (GET `…/enrollments/options`), `-list` (GET `…/enrollments`), `-get` (GET `…/:id`), 120/min; e as
+  escritas `-create` (POST `…/enrollments`, 20/min, 8 KB), `-child` (POST `…/:id/child`, 20/min) e
+  `-end` (POST `…/:id/end`, 10/min), com `audit: {}` e `timeoutMs: 15_000`. O literal `options`
+  vence o `:id` no GET.
+- Funil (HMAC `funnel`): `institutions-internal-enrollment-check` (1200/min) e `-confirm` (600/min,
+  `timeoutMs: 20_000`: a confirmação cria o perfil e o vínculo no auth).
+- Auth (HMAC só `institutions`, `authTransforms`): `auth-internal-profiles-create` (POST
+  `/auth/internal/profiles`, 120/min) e `auth-internal-profiles-ownership` (POST
+  `…/profiles/ownership`, 300/min), na lista `INSTITUTIONS_CONSUMER_ROUTE_IDS`. Não colidem com
+  `auth-internal-profile-public` (GET `…/profiles/:id/public`).
+- `kidsMayAccess`: o responsável alcança só as seis rotas da família (os padrões exatos do
+  contrato, id com 36 caracteres); o aluno, nenhuma; o resto de `/institutions/*` e as internas
+  continuam fechados. A consulta pública do código vai sem JWT e não passa pela política.
+- Testes: `institutions-config.test.ts` (rotas, consumidores, colisões, política Kids e as
+  requisições), `route-registry.test.ts` (colisões com a config real) e `kids-access-policy.test.ts`.
+
+## Instituições: pessoas, convite e o consumidor `institutions` (28/11/2026, Famílias e Escolas, lote 11)
+
+Tudo no módulo opcional `institutions-routes.ts`: só existe com `INSTITUTIONS_URL` (sem ela, nem
+rota, nem consumidor, nem as rotas internas do auth; `tests/unit/institutions-config.test.ts`
+confere na config real). Contrato: `docs/familias-e-escolas/contratos/lote-11-api.md`.
+- Equipe: `institutions-admin-people-list` (GET `…/:id/people`, `TEAM_ROLES`) e
+  `institutions-admin-invitations-{create,resend,revoke}` (POST `…/:id/invitations`,
+  `…/:invitationId/resend`, `…/:invitationId/revoke`; `TEAM_ADMIN_ROLES`, `audit: {}`, 16 KB).
+- Quem foi convidado: `institutions-invitation-lookup` (POST `/institutions/invitations/lookup`
+  `{token}`, `public`, 4 KB, 20/min por IP, com o `x-internal-token`; o token vai no corpo porque o
+  `gateway.access` grava o caminho, e a antiga GET `/:token` não existe mais) e
+  `institutions-invitation-accept` (POST `/institutions/invitations/accept`, JWT de conta ativa sem
+  papel, 4 KB, 10/min por principal, `audit: {}`: o aceite dá acesso ao espaço de uma instituição).
+  O Kids não alcança nenhuma das duas (`kidsMayAccess` não libera `/institutions/*`); o serviço
+  recusa a sessão de perfil, a do Kids e a de suporte pelos cabeçalhos.
+- Rotas internas do auth: `auth-internal-institution-links-{save,end,check}` (POST
+  `/auth/internal/institution-links`, POST `…/:id/end`, GET `…/check`), HMAC com
+  `allowedConsumers: ['institutions']` e o `authInternalTransforms` (passado pelo
+  `gateway.config.ts` no 4º argumento de `institutionsGatewayFromEnv`), 4 KB, 120/min.
+- Consumidor HMAC `institutions` (`INSTITUTIONS_HMAC_SECRET`, o MESMO do serviço;
+  `INSTITUTIONS_ALLOWED_CIDRS` opcional, aberto por padrão como o referrals): opcional também em
+  produção, fora do `PROD_REQUIRED_SECRETS`; ausente ou curto (<16) desliga só o consumidor, com
+  aviso. ⚠️ Diferente do referrals, tem `allowedRouteIds` (`INSTITUTIONS_CONSUMER_ROUTE_IDS`): só
+  as três rotas de vínculo, as duas de perfil do lote 14 e o `messaging-send`; sem isso ele alcançaria toda rota HMAC sem
+  `allowedConsumers` (ensure-buyer, password-tokens). O `messaging-send` continua sem
+  `allowedConsumers` (nada mudou nele).
+
+## Vínculos com instituições no cabeçalho (28/11/2026, Famílias e Escolas, lote 10)
+
+Cabeçalho de identidade novo `x-auth-institutions` (`IDENTITY_HEADERS.institutions`, o nome é o
+`INSTITUTION_LINKS_HEADER` do core): o que o navegador mandar com esse nome é removido (também em
+`passthrough`) e redigido no log. O `claims-user-resolver` lê a claim `inst` do token pelo
+`parseInstitutionLinkClaims` do core (`AuthenticatedUser.institutions`, só quando há algum) e o
+`injectIdentityHeaders` escreve `id:tipo:papel[:ano]` separados por vírgula
+(`formatInstitutionLinksHeader`). Vale também para o aluno do Kids (não há lista separada de
+cabeçalhos para a sessão Kids: `KIDS_IDENTITY_HEADERS` só dá nome aos dois do contexto); o mural da
+escola (lote 17) usa o vínculo da criança. Chamada HMAC não tem usuário, logo não tem o cabeçalho.
+As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) entraram no lote 11,
+no módulo opcional das instituições, com o consumidor `institutions` (seção acima). Teste:
+`tests/unit/institution-links-header.test.ts`.
+
+## Instituições (28/11/2026, Famílias e Escolas)
+
+`src/infrastructure/config/institutions-routes.ts` (`institutionsGatewayFromEnv`) só entra na config
+quando `INSTITUTIONS_URL` existe: o serviço nasce só no staging, e sem a variável a borda fica
+idêntica. URL inválida, ou produção sem `INSTITUTIONS_INTERNAL_TOKEN`, desliga só estas rotas com
+aviso. As duas variáveis ficam fora de `PROD_REQUIRED_SECRETS` e de `nonLoopbackProdUrls`; o token
+(≥16) vai ao serviço como `x-internal-token`. Rotas (JWT, conta ativa, limite por principal):
+GET `/institutions/admin/institutions[/:id]` para a equipe (`TEAM_ROLES`, 120/min); POST da lista,
+PATCH `/:id` e POST `/:id/codes` só admin (`TEAM_ADMIN_ROLES`); POST `/:id/entries` (a equipe
+registra a entrada com o motivo) para a equipe. As escritas têm `audit: {}`, corpo de 16 KB e
+60/min. O Kids não alcança (segmento `admin`). Teste: `tests/unit/institutions-config.test.ts`.
+
+## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
+
+`members-usage-heartbeat` (POST `/members/usage/heartbeat`, corpo pequeno, 60/min por principal),
+`members-usage-today` (GET `/members/usage/today`) e `members-parent-child-usage` (GET
+`/members/parents/children/:profileId/usage`): JWT de conta ativa e o token interno. A política
+Kids já deixa a criança só em `/members/usage/*` e o responsável só em `/members/parents/*`.
+Testes: `route-registry.test.ts` e `kids-access-policy.test.ts`.
+
+## Papéis pela lista do core (28/11/2026)
+
+`authorize.roles` usa as constantes de `@sistemazero/core/identity` (`[...TEAM_ROLES]`,
+`[...TEAM_ADMIN_ROLES]`, `[...SUPERADMIN_ONLY]`), nunca lista escrita à mão. O schema não valida o
+texto do papel; quem segura é `tests/unit/role-lists.test.ts` (nenhuma lista literal nos arquivos
+de rotas e todo papel citado existe em `USER_ROLES`). Frente Famílias e Escolas, lote 1
+(`docs/familias-e-escolas/`).
+
 ## Produto pelo SKU (25/11/2026)
 
 `catalog-product-by-sku` (`GET /catalog/products/by-sku/:sku`, pública, 600/min por IP): o funil

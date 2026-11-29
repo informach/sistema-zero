@@ -113,6 +113,8 @@ describe('números e textos', () => {
   })
   test('o lugar do botão tem nome; lugar novo aparece cru', () => {
     expect(placeLabel('pais-curso-fechado')).toBe('Área dos pais · curso fechado')
+    expect(placeLabel('pais-codigo')).toBe('Área dos pais · código da instituição')
+    expect(placeLabel('pais-planos')).toBe('Área dos pais · Planos')
     expect(placeLabel('crianca-curso-fechado')).toBe('Kids · curso fechado')
     expect(placeLabel('lugar-novo')).toBe('lugar-novo')
   })

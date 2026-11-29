@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto'
 import { isContentFingerprint } from '@sistemazero/core/creations'
+import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
+import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
@@ -7,6 +9,7 @@ import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createProfilePreferencesRoutes } from './profile-preferences'
+import { replaceSessionLogin } from './session-login'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
 import 'server-only'
@@ -354,19 +357,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   // ── Auth ──────────────────────────────────────────────────────────────────
 
-  async function replaceLogin(
-    tokens: import('../server/session').AuthTokens,
-  ): Promise<NextResponse | null> {
-    if (session.audience === 'kids') {
-      const previous = await session.getRefreshToken()
-      if (previous && !(await gateway.logoutRequest(previous))) {
-        await gateway.logoutRequest(tokens.refreshToken)
-        return NextResponse.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
-      }
-    }
-    await session.setSessionCookies(tokens)
-    return null
-  }
+  const replaceLogin = (tokens: import('../server/session').AuthTokens) =>
+    replaceSessionLogin(session, gateway, tokens)
 
   /**
    * Login do aluno: qualquer conta ATIVA entra (inclusive `customer` — diferente
@@ -1236,16 +1228,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** Compra 1 protetor de sequência com moedas (sem saldo → 402; no máximo → 409). */
-  const streakFreezeBuy = {
-    POST: async () => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { status, body } = await members.buyStreakFreeze()
-      return NextResponse.json(body ?? { ok: status === 200 }, { status })
-    },
-  }
-
   /** Agenda/limpa as férias (pausa a sequência sem culpa). */
   const vacationSet = {
     PUT: async (req: Request) => {
@@ -1366,6 +1348,84 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const { status, body } = await members.setParentReportPrefs(parsed.data.disabled)
       return NextResponse.json(body ?? { disabled: parsed.data.disabled }, { status })
     },
+  }
+
+  /**
+   * Chaves dos pais de UM filho (aba Limites da página do filho; Famílias e Escolas, lote 2).
+   * Tela EXCLUSIVA dos pais: o shim do KIDS gateia com `requireParentGateAccountOnly`. O id
+   * precisa ser de um perfil da PRÓPRIA conta (`profiles.list()`), e o members confere de novo.
+   */
+  const parentChildControls = {
+    GET: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const { id } = await ctx.params
+      const denied = await requireOwnChild(id)
+      if (denied) return denied
+      const { status, body } = await members.getChildControls(id)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+    PUT: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { id } = await ctx.params
+      const patch = parseParentControlsPatch(await req.json().catch(() => null))
+      if (!patch) {
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          { status: 400 },
+        )
+      }
+      const denied = await requireOwnChild(id)
+      if (denied) return denied
+      const { status, body } = await members.setChildControls(id, patch)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+  }
+
+  /** Tempo de uso de UM filho (aba Limites, lote 4): só o perfil da própria conta. */
+  const parentChildUsage = {
+    GET: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const { id } = await ctx.params
+      const denied = await requireOwnChild(id)
+      if (denied) return denied
+      const { status, body } = await members.getChildUsage(id)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+  }
+
+  /**
+   * Batimento do tempo de uso da área da criança (lote 4). Não passa pela régua de escrita: não
+   * mexe em dado da criança, e o members nem conta a sessão de suporte. Corpo `{ action }`.
+   */
+  const usageHeartbeat = {
+    POST: async (req: Request) => {
+      const input = (await req.json().catch(() => null)) as {
+        action?: unknown
+        tabId?: unknown
+      } | null
+      if ((input?.action !== 'beat' && input?.action !== 'pause') || !isUsageTabId(input.tabId)) {
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          { status: 400 },
+        )
+      }
+      const { status, body } = await members.usageHeartbeat(input.action, input.tabId)
+      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+    },
+  }
+
+  /** O perfil é da própria conta? Senão 404, sem dizer se ele existe em outra família. */
+  async function requireOwnChild(id: string): Promise<Response | null> {
+    const list = await profiles.list()
+    if (list.status !== 200) {
+      return NextResponse.json(list.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
+        status: list.status,
+      })
+    }
+    if ((list.body?.profiles ?? []).some((profile) => profile.id === id)) return null
+    return NextResponse.json(
+      { error: { code: 'NOT_FOUND', message: 'Perfil não encontrado.' } },
+      { status: 404 },
+    )
   }
 
   /**
@@ -1996,11 +2056,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     unitChestClaim,
     studioRemix,
     studioActivityDay,
-    streakFreezeBuy,
     vacationSet,
     childrenStats,
     familyAvatars,
     parentReportPrefs,
+    parentChildControls,
+    parentChildUsage,
+    usageHeartbeat,
     ambassadorMe,
     lessonPosition,
     quizAttempts,

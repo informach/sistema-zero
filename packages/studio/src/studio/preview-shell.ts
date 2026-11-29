@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 
 /**
- * A casca da prévia do Clássico em outro site, dada pelo HOST para todas as telas do editor de
+ * A casca canônica da prévia do Clássico, dada pelo HOST para todas as telas do editor de
  * uma vez (o layout raiz do app), sem passar `previewShellUrl` por cada uma. A propriedade, se
  * vier, continua mandando. Subcaminho leve (só React): entra no layout de toda página.
  */

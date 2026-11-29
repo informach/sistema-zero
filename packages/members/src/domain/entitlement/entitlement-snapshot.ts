@@ -41,6 +41,12 @@ export interface EntitlementSnapshot {
    * recalculado se o fim real mudar depois (extensão, nova compra, ajuste do admin).
    */
   advertisedEndsAt?: string
+  /**
+   * Início do período pago (ISO) quando a compra pediu o período novo no fim do atual (lote 15,
+   * `stackOnActiveSameOffer`: a renovação antecipada dos 6 meses do plano pelo código). A validade
+   * conta a partir daqui, e não de `grantedAt`: nenhum dia pago se perde. Ausente nas outras.
+   */
+  accessStartsAt?: string
 }
 
 /**

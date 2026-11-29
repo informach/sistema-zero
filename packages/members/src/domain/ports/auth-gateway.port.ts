@@ -30,6 +30,8 @@ export interface AuthGateway {
     profileId: string,
   ): Promise<{ fullName: string; confirmed: boolean } | null>
   getAccountIdentities(ids: string[]): Promise<AccountIdentity[]>
+  /** O perfil ATIVO é da conta ATIVA? (`/auth/internal/profiles/ownership`, sem cache). */
+  verifyProfileOwnership?(accountId: string, profileId: string): Promise<boolean>
   /** id do perfil → apelido público (só perfis ATIVOS; ausentes são omitidos). */
   getProfileNames(ids: string[]): Promise<Map<string, string>>
   /**

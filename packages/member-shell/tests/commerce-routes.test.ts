@@ -2,7 +2,12 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { CommerceBlock, CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { CommerceAccess } from '../src/lib/commerce-eligibility'
 import type { SessionUser } from '../src/lib/types'
-import { type CommerceRouteDeps, createCommerceRoutes } from '../src/routes/commerce'
+import {
+  type CommerceRouteDeps,
+  createCommerceRoutes,
+  FAMILY_PLAN_ACTIVE_MESSAGE,
+  PLAN_GROUP_MANAGE_MESSAGE,
+} from '../src/routes/commerce'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 import { clearPrimaryOfferCache } from '../src/server/page-sellable'
 
@@ -67,6 +72,13 @@ function setup() {
   let accessStatus = 200
   let access: CommerceAccess[] = []
   let recovery: { status: number; body: unknown } = { status: 404, body: null }
+  // Lote 14: a inscrição pelo código (`GET /institutions/enrollments/:id`) e a resposta do funil.
+  let enrollment: { status: number; body: unknown } = {
+    status: 404,
+    body: { error: { code: 'ENROLLMENT_NOT_FOUND' } },
+  }
+  let funnel: { status: number; body: unknown } | null = null
+  let audience: 'kids' | 'adult' = 'kids'
   const calls: { path: string; body: unknown }[] = []
   const reads: string[] = []
   const offers = new Map<string, CommerceCatalogOffer>()
@@ -75,7 +87,9 @@ function setup() {
     primaryOfferSlug: offer.slug,
   }
   const deps: CommerceRouteDeps = {
-    audience: 'kids',
+    get audience() {
+      return audience
+    },
     session: { getSession: async () => user },
     auth: { getMe: async () => reply({ user: buyer }, authStatus) },
     members: {
@@ -112,6 +126,8 @@ function setup() {
         if (path.startsWith('/catalog/products/by-sku/'))
           return reply<T>({ primaryOfferSlug: product.primaryOfferSlug }, product.status)
         if (path === '/catalog/member-promotions') return reply<T>({ items: [] })
+        if (path.startsWith('/institutions/enrollments/'))
+          return reply<T>(enrollment.body, enrollment.status)
         return reply<T>({ items: access }, accessStatus)
       },
       async gatewayFetchHmac<T>(path: string, options?: CallOpts) {
@@ -140,6 +156,7 @@ function setup() {
             state: 'active',
             kind: 'completed',
           })
+        if (funnel) return reply<T>(funnel.body, funnel.status)
         return reply<T>({ checkoutId: '60000000-0000-4000-8000-000000000001', status: 'READY' })
       },
     },
@@ -177,6 +194,15 @@ function setup() {
     },
     setAccess: (value: CommerceAccess[]) => {
       access = value
+    },
+    setEnrollment: (status: number, body: unknown) => {
+      enrollment = { status, body }
+    },
+    setFunnel: (status: number, body: unknown) => {
+      funnel = { status, body }
+    },
+    setAudience: (value: 'kids' | 'adult') => {
+      audience = value
     },
   }
 }
@@ -605,5 +631,459 @@ describe('mini checkout da área dos pais (Lote 5, 25/11/2026)', () => {
       data: { couponCode: 'PAIS10' },
     })
     expect(q.reads.some((r) => r.includes('/quote'))).toBe(false)
+  })
+})
+
+// Lote 13 (Famílias e Escolas, 29/11/2026): um plano da família por conta, conferido no BFF.
+describe('lote 13: grupo de planos no mini checkout da área dos pais', () => {
+  const codePlan: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000013',
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código',
+    priceCents: 6990,
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000013',
+      sku: 'plano-familia-codigo',
+    },
+    content: { maxProfiles: 2, paymentMethods: ['card'] },
+  }
+  const community: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000014',
+    slug: 'comunidade-dos-criadores-mensal',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000014',
+      sku: 'comunidade-dos-criadores',
+    },
+  }
+  const fromPage = { kind: 'offer', offerRef: codePlan.slug }
+  // A matrícula do combo leva o produto do componente (a chave-mestra) e o id da oferta comprada.
+  const componentAccess = (offerId: string): CommerceAccess => ({
+    productId: '50000000-0000-4000-8000-000000000099',
+    offerId,
+    kind: 'paid',
+    expiresAt: null,
+    accessType: 'all_kids_courses',
+  })
+  test('quem tem a Comunidade não abre a compra do plano pelo código: vai a Conta com o motivo', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.addOffer(community)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess(community.slug)])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      mode: 'manage',
+      manageUrl: '/pais/conta',
+      message: PLAN_GROUP_MANAGE_MESSAGE,
+    })
+    expect(q.reads).toContain(`/catalog/offers/${community.slug}`)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(false)
+  })
+  test('um acesso de outra oferta (fora do grupo) não segura o plano; a compra segue ao funil', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess('curso-avulso')])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(true)
+  })
+  test('revisão: o acesso do MESMO plano não vira "os dois planos"; a compra do período seguinte segue ao funil', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess(codePlan.slug)])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body.message).not.toBe(PLAN_GROUP_MANAGE_MESSAGE)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(true)
+  })
+  test('fora do grupo o BFF nem lê a oferta de cada acesso', async () => {
+    const q = setup()
+    q.addOffer(community)
+    q.setAccess([componentAccess('curso-avulso')])
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' } }),
+    )
+    expect(response.status).toBe(200)
+    expect(q.reads.some((r) => r === '/catalog/offers/curso-avulso')).toBe(false)
+  })
+})
+
+// Lote 14 (Famílias e Escolas, 29/11/2026): o plano pelo código só com a inscrição da instituição.
+describe('lote 14: a origem da inscrição pelo código', () => {
+  const enrollmentId = '70000000-0000-4000-8000-000000000014'
+  const fromEnrollment = { kind: 'institution-enrollment', enrollmentId }
+  const sixMonths: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000016',
+    slug: 'plano-familia-codigo-6-meses',
+    name: 'Plano da família pelo código · 6 meses',
+    priceCents: 39900,
+    pricingMode: 'one_time',
+    billingIntervalMonths: null,
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000015',
+      sku: 'plano-familia-codigo',
+    },
+    content: { maxProfiles: 2, altOffer: { slug: 'plano-familia-codigo-mensal' } },
+  }
+  const monthly: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000015',
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código · Assinatura mensal',
+    priceCents: 6990,
+    product: sixMonths.product,
+    content: { maxProfiles: 2, altOffer: { slug: sixMonths.slug } },
+  }
+  const community: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000017',
+    slug: 'comunidade-dos-criadores-mensal',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000017',
+      sku: 'comunidade-dos-criadores',
+    },
+  }
+  const view = (payable: boolean) => ({
+    enrollment: {
+      id: enrollmentId,
+      code: 'GIRASSOL-CRIAR',
+      institutionName: 'Clínica Girassol',
+      institutionKind: 'clinica',
+      status: 'aguardando_pagamento',
+      payable,
+      child: { profileId: null, name: 'Theo Lima' },
+      grade: null,
+      professionalName: 'Camila L.',
+      authorization: {
+        version: 'inscricao-2026-12-v1',
+        text: 'Autorizo Camila L., da Clínica Girassol, a ver o posto de Theo Lima.',
+        at: '2026-11-29T12:00:00.000Z',
+      },
+      confirmedAt: null,
+      endedAt: null,
+      createdAt: '2026-11-29T12:00:00.000Z',
+    },
+  })
+  const funnelCall = (q: ReturnType<typeof setup>, action: string) =>
+    q.calls.find((c) => c.path === `/funnel/internal/commerce/${action}`)?.body as
+      | Record<string, unknown>
+      | undefined
+  function withPlan() {
+    const q = setup()
+    q.addOffer(monthly)
+    q.addOffer(sixMonths)
+    q.addOffer(community)
+    q.setEnrollment(200, view(true))
+    return q
+  }
+  test('inscrição pagável: o funil recebe a oferta mensal, a origem e o lugar da área dos pais', async () => {
+    const q = withPlan()
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, place: 'pais-inicio' }),
+    )
+    expect(response.status).toBe(200)
+    expect(q.reads).toContain(`/institutions/enrollments/${enrollmentId}`)
+    expect(funnelCall(q, 'inspect')).toMatchObject({
+      origin: fromEnrollment,
+      offerRef: monthly.slug,
+      place: 'pais-codigo',
+    })
+    const body = (await response.json()) as { mode: string; plans: CommerceCatalogOffer[] }
+    expect(body.mode).toBe('purchase')
+    expect(body.plans.map((p) => p.slug)).toEqual([monthly.slug, sixMonths.slug])
+  })
+  test('o alternador troca só para a irmã de 6 meses', async () => {
+    const q = withPlan()
+    await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: sixMonths.slug }),
+    )
+    expect(funnelCall(q, 'inspect')?.offerRef).toBe(sixMonths.slug)
+    const other = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: community.slug }),
+    )
+    expect(other.status).toBe(404)
+  })
+  test('inscrição que não é pagável, ou que não é da conta, não abre a compra', async () => {
+    const q = withPlan()
+    q.setEnrollment(200, view(false))
+    const closed = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(closed.status).toBe(404)
+    q.setEnrollment(404, { error: { code: 'ENROLLMENT_NOT_FOUND' } })
+    const missing = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(missing.status).toBe(404)
+    expect(funnelCall(q, 'inspect')).toBeUndefined()
+    expect(funnelCall(q, 'pay')).toBeUndefined()
+  })
+  test('o serviço fora do ar: "tente de novo", sem cobrar', async () => {
+    const q = withPlan()
+    q.setEnrollment(503, { error: { code: 'SERVICE_UNAVAILABLE' } })
+    const response = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(response.status).toBe(503)
+    expect(funnelCall(q, 'pay')).toBeUndefined()
+  })
+  test('no app adulto a origem não existe: 404 antes de recuperar ou ler a inscrição', async () => {
+    const q = withPlan()
+    q.setAudience('adult')
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment }),
+    )
+    expect(response.status).toBe(404)
+    expect(q.calls).toEqual([])
+    expect(q.reads.some((r) => r.startsWith('/institutions/'))).toBe(false)
+  })
+  test('com a Comunidade ativa: "Inscrever sem pagar", de volta à página do código', async () => {
+    const q = withPlan()
+    q.setAccess([
+      {
+        productId: '50000000-0000-4000-8000-000000000099',
+        offerId: community.slug,
+        kind: 'paid',
+        expiresAt: null,
+        accessType: 'all_kids_courses',
+      },
+    ])
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      mode: 'manage',
+      message: FAMILY_PLAN_ACTIVE_MESSAGE,
+      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
+      manageLabel: 'Inscrever sem pagar',
+    })
+    expect(funnelCall(q, 'inspect')).toBeUndefined()
+  })
+  test('o 409 FAMILY_PLAN_ACTIVE do funil (o plano de 6 meses no combo) vira a mesma tela', async () => {
+    const q = withPlan()
+    q.setFunnel(409, {
+      error: { code: 'FAMILY_PLAN_ACTIVE', message: FAMILY_PLAN_ACTIVE_MESSAGE },
+    })
+    const response = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug, data: {} }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      mode: 'manage',
+      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
+      manageLabel: 'Inscrever sem pagar',
+    })
+  })
+  test('outro erro do funil passa com o código e a frase do servidor', async () => {
+    const q = withPlan()
+    const refused = {
+      error: {
+        code: 'INSTITUTION_CODE_UNAVAILABLE',
+        message: 'As inscrições por este código não estão abertas agora.',
+      },
+    }
+    q.setFunnel(409, refused)
+    const response = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug, data: {} }),
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual(refused)
+  })
+  test('o lugar da inscrição nunca vale para outra origem', async () => {
+    const q = setup()
+    q.addOffer(community)
+    await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' }, place: 'pais-codigo' }),
+    )
+    expect(funnelCall(q, 'inspect')?.place).toBe('pais-inicio')
+  })
+})
+
+// Lote 15 (Famílias e Escolas, 29/11/2026): a tela Planos no mini checkout.
+describe('lote 15: as origens da tela Planos', () => {
+  const codeMonthly: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000151',
+    slug: 'plano-familia-codigo-mensal',
+    priceCents: 6990,
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000151',
+      sku: 'plano-familia-codigo',
+    },
+    content: { maxProfiles: 2, altOffer: { slug: 'plano-familia-codigo-6-meses' } },
+  }
+  const communityMonthly: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000152',
+    slug: 'comunidade-dos-criadores-mensal',
+    priceCents: 9700,
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000152',
+      sku: 'comunidade-dos-criadores',
+    },
+    content: { maxProfiles: 2, altOffer: { slug: 'comunidade-dos-criadores-anual' } },
+  }
+  const extraProfile: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000153',
+    slug: 'perfil-extra-mensal',
+    priceCents: 3990,
+    product: { ...offer.product, id: '50000000-0000-4000-8000-000000000153', sku: 'perfil-extra' },
+  }
+  const toCommunity = { kind: 'family-plan', offerRef: communityMonthly.slug }
+  const slot2 = { kind: 'extra-profile', slot: 2 }
+  const funnelCall = (q: ReturnType<typeof setup>, action: string) =>
+    q.calls.find((c) => c.path === `/funnel/internal/commerce/${action}`)?.body as
+      | Record<string, unknown>
+      | undefined
+  function planos() {
+    const q = setup()
+    for (const value of [codeMonthly, communityMonthly, extraProfile]) q.addOffer(value)
+    // A conta TEM o outro plano: a régua local mandaria a "Conta"; aqui quem decide é o funil.
+    q.setAccess([
+      {
+        productId: '50000000-0000-4000-8000-000000000099',
+        offerId: codeMonthly.slug,
+        kind: 'paid',
+        expiresAt: null,
+        accessType: 'all_kids_courses',
+      },
+    ])
+    return q
+  }
+  test('troca para o outro plano: o funil decide, com a origem, a oferta e o lugar pais-planos', async () => {
+    const q = planos()
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: toCommunity, place: 'pais-inicio' }),
+    )
+    expect(response.status).toBe(200)
+    expect(funnelCall(q, 'inspect')).toMatchObject({
+      origin: toCommunity,
+      offerRef: communityMonthly.slug,
+      place: 'pais-planos',
+    })
+    // A elegibilidade local não roda e não há alternador.
+    expect(q.reads.includes('/members/commerce/access')).toBe(false)
+    expect((await response.json()).plans).toBeUndefined()
+  })
+  test('o valor da troca (planChange) e o erro do funil passam como vieram', async () => {
+    const q = planos()
+    const planChange = {
+      changeId: null,
+      creditCents: 6990,
+      firstChargeCents: 2710,
+      listPriceCents: 9700,
+      recurringFrom: '2026-10-03',
+      fromOfferSlug: codeMonthly.slug,
+    }
+    q.setFunnel(200, {
+      checkoutId: '60000000-0000-4000-8000-000000000015',
+      status: 'READY',
+      planChange,
+    })
+    const ok = await q.routes.commerce.POST(request({ action: 'inspect', origin: toCommunity }))
+    expect((await ok.json()).planChange).toEqual(planChange)
+    const stale = {
+      error: {
+        code: 'PLAN_CHANGE_STALE',
+        message: 'Seu plano mudou desde que você abriu esta tela. Confira o valor de novo.',
+      },
+    }
+    q.setFunnel(409, stale)
+    const refused = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: toCommunity, offerRef: communityMonthly.slug, data: {} }),
+    )
+    expect(refused.status).toBe(409)
+    expect(await refused.json()).toEqual(stale)
+  })
+  test('a compra do pedido guardado com a antiga ainda parando: 409 PLAN_CHANGE_BUSY passa com a frase', async () => {
+    const q = planos()
+    const ready = { ...toCommunity, changeId: 'a0000000-0000-4000-8000-000000000015' }
+    const busy = {
+      error: {
+        code: 'PLAN_CHANGE_BUSY',
+        message:
+          'Há uma cobrança ou alteração da sua assinatura em andamento. Tente de novo em alguns minutos.',
+      },
+    }
+    q.setFunnel(409, busy)
+    const inspect = await q.routes.commerce.POST(request({ action: 'inspect', origin: ready }))
+    expect(inspect.status).toBe(409)
+    expect(await inspect.json()).toEqual(busy)
+    expect(funnelCall(q, 'inspect')).toMatchObject({ origin: ready, place: 'pais-planos' })
+    const pay = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: ready, offerRef: communityMonthly.slug, data: {} }),
+    )
+    expect(pay.status).toBe(409)
+    expect(await pay.json()).toEqual(busy)
+  })
+  test('oferta fora do grupo, outro plano no corpo ou o app adulto: 404 sem cobrar', async () => {
+    const q = planos()
+    const outside = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'family-plan', offerRef: offer.slug } }),
+    )
+    expect(outside.status).toBe(404)
+    const sibling = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: toCommunity, offerRef: codeMonthly.slug }),
+    )
+    expect(sibling.status).toBe(404)
+    const adult = planos()
+    adult.setAudience('adult')
+    const blocked = await adult.routes.commerce.POST(
+      request({ action: 'inspect', origin: toCommunity }),
+    )
+    expect(blocked.status).toBe(404)
+    expect(adult.calls).toEqual([])
+    expect(funnelCall(q, 'inspect')).toBeUndefined()
+  })
+  test('perfil extra: a vaga vai ao funil com a oferta do perfil extra, sem a régua local', async () => {
+    const q = planos()
+    q.setAccess([
+      {
+        productId: extraProfile.product.id,
+        offerId: extraProfile.slug,
+        kind: 'paid',
+        expiresAt: null,
+      },
+    ])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: slot2 }))
+    expect(response.status).toBe(200)
+    expect(funnelCall(q, 'inspect')).toMatchObject({
+      origin: slot2,
+      offerRef: extraProfile.slug,
+      place: 'pais-planos',
+    })
+    expect(q.reads.includes('/members/commerce/access')).toBe(false)
+  })
+  test('perfil extra sem a oferta no catálogo (ou com outra): 404', async () => {
+    const q = setup()
+    // Sem `perfil-extra-mensal`, o catálogo falso devolve a oferta padrão (outro produto).
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: slot2 }))
+    expect(response.status).toBe(404)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(false)
+  })
+  test('o lugar pais-planos nunca vale para outra origem', async () => {
+    const q = setup()
+    await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' }, place: 'pais-planos' }),
+    )
+    expect(funnelCall(q, 'inspect')?.place).toBe('pais-inicio')
   })
 })

@@ -1,8 +1,10 @@
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
 import { requestedStudyDestination } from '@/lib/entry-destination'
+import { extraProfileOffer } from '@/lib/planos'
 import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
+import { readFamilyPlanOptions } from '@/server/family-plans'
 import {
   getProfileAllowanceReadonly,
   listAvatarsByProfileIdsReadonly,
@@ -27,10 +29,12 @@ export default async function FamilyPage({
   const session = await getSession()
   if (session?.kids?.kind !== 'parent') redirect('/login/responsavel')
   const params = await searchParams
-  const [profilesRes, allowanceRes, parentCourses] = await Promise.all([
+  const [profilesRes, allowanceRes, parentCourses, plans] = await Promise.all([
     listReadonly(),
     getProfileAllowanceReadonly(),
     listParentCourses().catch(() => null),
+    // Lote 15: o perfil extra no teto (melhor esforço; sem a leitura, o recado de antes).
+    readFamilyPlanOptions().catch(() => null),
   ])
   if (profilesRes.status !== 200) return <ProfilesUnavailable />
   const profiles = profilesRes.body?.profiles ?? []
@@ -62,6 +66,7 @@ export default async function FamilyPage({
       access={access}
       studentDestination={requestedStudyDestination(params.aluno) ?? undefined}
       semAreaDaCrianca={area.purpose === 'curso'}
+      extraProfile={extraProfileOffer(plans?.kind === 'ok' ? plans.value : null)}
     />
   )
 }

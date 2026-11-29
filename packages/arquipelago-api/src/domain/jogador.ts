@@ -13,6 +13,12 @@ export interface Jogador {
   equipe: boolean
   /** Suporte navegando como a pessoa sem permissão de escrita: só lê. */
   somenteLeitura: boolean
+  /**
+   * O degrau da família da conta (29/11/2026, Famílias e Escolas, lote 12): `false` = só
+   * matrículas da instituição e/ou do plano pelo código, e o jogo fecha. Ausente = não lido (sem
+   * Members, ou quem decide não precisou): não fecha nada.
+   */
+  planoCompleto?: boolean
 }
 
 export interface Responsavel {

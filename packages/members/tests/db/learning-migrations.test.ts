@@ -28,6 +28,7 @@ import {
   lessonBlocks,
   lessonCompletions,
   lessonDrafts,
+  lessonEvidence,
   lessonProgress,
   lessonSectionProgress,
   lessonStructures,
@@ -38,6 +39,7 @@ import {
   zappyKnowledgeChunks,
   zappyKnowledgeSources,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSkillsCoverageRepository } from '../../src/infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/studio-submission.repository'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { DrizzleVideoPositionRepository } from '../../src/infrastructure/persistence/drizzle/video-position.repository'
@@ -1312,6 +1314,254 @@ describe.skipIf(!url)(
       expect(
         await repo.weeklyTopics(reportOwner.accountId, reportOwner.userId, 'kids', since, until),
       ).toEqual([])
+    })
+
+    test('skill facts read completions, verification results and the published structure of the profile', async () => {
+      const { db } = get()
+      const repo = new DrizzleLearningRepository(db)
+      const owner = { userId: randomUUID(), accountId: randomUUID() }
+      const course = randomUUID(),
+        module = randomUUID(),
+        lesson = randomUUID(),
+        planSection = randomUUID(),
+        shipSection = randomUUID()
+      await db.insert(courses).values({
+        id: course,
+        slug: 'skills-map',
+        title: 'Mapa',
+        audience: 'kids',
+        status: 'published',
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(modules).values({
+        id: module,
+        courseId: course,
+        title: 'Módulo',
+        sortOrder: 0,
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(lessons).values({
+        id: lesson,
+        courseId: course,
+        moduleId: module,
+        title: 'A nave',
+        slug: 'nave',
+        sortOrder: 0,
+        isPublished: true,
+        createdAt: now,
+        updatedAt: now,
+      })
+      const sections = [
+        { id: planSection, title: 'Plano', skills: ['planejar'] },
+        { id: shipSection, title: 'Nave' },
+      ]
+      await db
+        .insert(lessonStructures)
+        .values({ lessonId: lesson, revision: randomUUID(), sections: sections as never })
+      await db.insert(lessonSectionProgress).values([
+        {
+          ...owner,
+          lessonId: lesson,
+          sectionId: planSection,
+          revision: 'r',
+          completedAt: new Date('2026-09-08T10:00:00Z'),
+        },
+        // Parte aberta (sem conclusão) não é fato.
+        { ...owner, lessonId: lesson, sectionId: shipSection, revision: 'r', completedAt: null },
+      ])
+      await db.insert(lessonEvidence).values([
+        {
+          id: randomUUID(),
+          ...owner,
+          lessonId: lesson,
+          blockId: null,
+          sectionId: shipSection,
+          kind: 'section_project',
+          revision: 'r',
+          payload: {
+            project: { muito: 'grande' },
+            results: [
+              { checkId: 'nave', passed: true, optional: false },
+              { checkId: 7, passed: 'sim' },
+            ],
+          },
+          createdAt: new Date('2026-09-08T11:00:00Z'),
+        },
+        {
+          id: randomUUID(),
+          ...owner,
+          lessonId: lesson,
+          blockId: null,
+          sectionId: shipSection,
+          kind: 'quiz',
+          revision: 'r',
+          payload: { results: [{ checkId: 'quiz', passed: true }] },
+          createdAt: new Date('2026-09-08T11:30:00Z'),
+        },
+        // Antes do período: "nave" já tinha passado (não conta de novo).
+        {
+          id: randomUUID(),
+          ...owner,
+          lessonId: lesson,
+          blockId: null,
+          sectionId: shipSection,
+          kind: 'section_project',
+          revision: 'r',
+          payload: {
+            results: [
+              { checkId: 'nave', passed: true },
+              { checkId: 'cor', passed: false },
+            ],
+          },
+          createdAt: new Date('2026-09-01T11:00:00Z'),
+        },
+      ])
+      const since = new Date('2026-09-07T03:00:00Z'),
+        until = new Date('2026-09-09T03:00:00Z')
+      const facts = await repo.skillFacts(owner.accountId, owner.userId, 'kids', since, until)
+      expect(facts.completions).toEqual([
+        { lessonId: lesson, sectionId: planSection, completedAt: new Date('2026-09-08T10:00:00Z') },
+      ])
+      expect(facts.verifications).toEqual([
+        {
+          lessonId: lesson,
+          sectionId: shipSection,
+          createdAt: new Date('2026-09-08T11:00:00Z'),
+          results: [{ checkId: 'nave', passed: true }],
+        },
+      ])
+      expect(facts.lessons).toEqual([
+        { lessonId: lesson, lessonTitle: 'A nave', sections: sections as never },
+      ])
+      expect(facts.passedBefore).toEqual([
+        { lessonId: lesson, sectionId: shipSection, checkId: 'nave' },
+      ])
+      // Outra conta, outro perfil, outro público, fora do período ou curso em rascunho: nada.
+      for (const other of [
+        await repo.skillFacts(randomUUID(), owner.userId, 'kids', since, until),
+        await repo.skillFacts(owner.accountId, randomUUID(), 'kids', since, until),
+        await repo.skillFacts(owner.accountId, owner.userId, 'adult', since, until),
+        await repo.skillFacts(owner.accountId, owner.userId, 'kids', until, until),
+      ])
+        expect(other).toEqual({ lessons: [], completions: [], verifications: [], passedBefore: [] })
+      await db.update(courses).set({ status: 'draft' }).where(eq(courses.id, course))
+      expect(await repo.skillFacts(owner.accountId, owner.userId, 'kids', since, until)).toEqual({
+        lessons: [],
+        completions: [],
+        verifications: [],
+        passedBefore: [],
+      })
+    })
+
+    test('skills coverage counts marked sections, objectives and quiz questions of published lessons', async () => {
+      const { db } = get()
+      const course = randomUUID(),
+        module = randomUUID(),
+        published = randomUUID(),
+        hidden = randomUUID()
+      await db.insert(courses).values({
+        id: course,
+        slug: 'skills-coverage',
+        title: 'Cobertura',
+        audience: 'adult',
+        status: 'draft',
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(modules).values({
+        id: module,
+        courseId: course,
+        title: 'Módulo',
+        sortOrder: 0,
+        createdAt: now,
+        updatedAt: now,
+      })
+      await db.insert(lessons).values([
+        {
+          id: published,
+          courseId: course,
+          moduleId: module,
+          title: 'Publicada',
+          slug: 'publicada',
+          sortOrder: 0,
+          isPublished: true,
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          id: hidden,
+          courseId: course,
+          moduleId: module,
+          title: 'Escondida',
+          slug: 'escondida',
+          sortOrder: 1,
+          isPublished: false,
+          createdAt: now,
+          updatedAt: now,
+        },
+      ])
+      await db.insert(lessonStructures).values([
+        {
+          lessonId: published,
+          revision: randomUUID(),
+          sections: [
+            { id: randomUUID(), title: 'A', skills: ['criar'] },
+            {
+              id: randomUUID(),
+              title: 'B',
+              completion: {
+                version: 1,
+                blockIds: [],
+                projectChecks: [{ id: 'x', skills: ['testar'] }],
+              },
+            },
+          ] as never,
+        },
+        {
+          lessonId: hidden,
+          revision: randomUUID(),
+          sections: [{ id: randomUUID(), skills: ['planejar'] }] as never,
+        },
+      ])
+      await db.insert(lessonBlocks).values([
+        {
+          id: randomUUID(),
+          lessonId: published,
+          kind: 'quiz',
+          content: { kind: 'quiz', questions: [{ id: 'q', skills: ['passos'] }, { id: 'r' }] },
+          sortOrder: 0,
+        },
+        {
+          id: randomUUID(),
+          lessonId: published,
+          kind: 'quiz',
+          content: { kind: 'quiz', questions: [{ id: 'z', skills: ['persistir'] }] },
+          sortOrder: 1,
+          archivedAt: now,
+        },
+        // O conteúdo do quiz de teste é parcial de propósito (só o que a cobertura lê).
+      ] as never)
+      const coverage = await new DrizzleSkillsCoverageRepository(db).coverage('adult')
+      const row = coverage.find((item) => item.courseId === course)
+      expect(row).toMatchObject({
+        title: 'Cobertura',
+        status: 'draft',
+        publishedLessons: 1,
+        sections: 2,
+        markedSections: 1,
+        objectives: 1,
+        markedObjectives: 1,
+        questions: 2,
+        markedQuestions: 1,
+        bySkill: { planejar: 0, dividir: 0, passos: 1, testar: 1, persistir: 0, criar: 1 },
+      })
+      expect(
+        (await new DrizzleSkillsCoverageRepository(db).coverage('kids')).some(
+          (item) => item.courseId === course,
+        ),
+      ).toBe(false)
     })
 
     test('account purge covers learning data and prevents later recreation', async () => {

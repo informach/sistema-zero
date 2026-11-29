@@ -89,3 +89,22 @@ test('required capabilities are captured before waiting for Members', async () =
   release()
   expect(await result).toBe('locked')
 })
+
+test('a chave dos pais fecha o que pede IA, sem mexer no resto (Famílias e Escolas, lote 2)', async () => {
+  const body = (aiChat: boolean) => ({
+    kidsJourney: pensaKidsJourney('hacker', ['ai', 'pensa', 'studio']),
+    parentControls: { aiChat },
+  })
+  expect(await readKidsCapabilities(members({ status: 200, body: body(false) }), ['ai'])).toBe(
+    'locked',
+  )
+  expect(
+    await readKidsCapabilities(members({ status: 200, body: body(false) }), ['pensa', 'ai']),
+  ).toBe('locked')
+  expect(await readKidsCapabilities(members({ status: 200, body: body(false) }), ['studio'])).toBe(
+    'allowed',
+  )
+  expect(await readKidsCapabilities(members({ status: 200, body: body(true) }), ['ai'])).toBe(
+    'allowed',
+  )
+})

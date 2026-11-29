@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, spyOn, test } from 'bun:test'
 import {
   parsePythonExecutionOptions,
   STAGING_PYTHON_RUNTIME_ORIGIN,
@@ -67,6 +67,7 @@ import {
 import { currentPythonDeployment } from '../../core/tests/fixtures/python-provided-release'
 import {
   createPythonExecutionRun,
+  PYTHON_EXECUTION_QUALIFICATION_LIMITS,
   pinPythonExecutionPlan,
   qualifyPythonExecution,
 } from '../scripts/qualify-python-execution'
@@ -668,4 +669,92 @@ test('caller cancellation after admission aborts work but uses independent await
   expect(h.run.receipt.apiQualified).toBe(false)
   expect(h.inputs.size).toBe(1)
   expect([...h.inputs.values()].every((input) => input.removed)).toBe(true)
+})
+
+test('final retirement can cross the work deadline inside its independent cleanup budget', async () => {
+  const h = await harness()
+  const work = new AbortController()
+  const originalTimeout = AbortSignal.timeout.bind(AbortSignal)
+  const timeout = spyOn(AbortSignal, 'timeout').mockImplementation((ms) =>
+    ms === PYTHON_EXECUTION_QUALIFICATION_LIMITS.workMs ? work.signal : originalTimeout(ms),
+  )
+  try {
+    const receipt = await h.execute({
+      fetchImpl: async (url, init) => {
+        const response = await h.fetchImpl(url, init)
+        if (
+          new URL(url).pathname === '/v1/python/inputs/remove' &&
+          h.run.receipt.cases.every((item) => item.oraclePassed)
+        )
+          work.abort(
+            new DOMException('Work deadline elapsed during final retirement', 'TimeoutError'),
+          )
+        return response
+      },
+    })
+    expect(work.signal.aborted).toBe(true)
+    expect(receipt.status).toBe('API_PASSED')
+    expect(receipt.logicalCleanupConfirmed).toBe(true)
+    expect(receipt.remoteOutcomeUnknown).toBe(false)
+    expect(receipt.failures).toEqual([])
+    expect(receipt.cases.map((item) => item.oraclePassed)).toEqual([true, true, true])
+    expect([...h.inputs.values()].every((item) => item.removed)).toBe(true)
+  } finally {
+    timeout.mockRestore()
+  }
+})
+
+test('work deadline before the final capture still fails and independently retires owned resources', async () => {
+  const h = await harness()
+  const work = new AbortController()
+  const originalTimeout = AbortSignal.timeout.bind(AbortSignal)
+  const timeout = spyOn(AbortSignal, 'timeout').mockImplementation((ms) =>
+    ms === PYTHON_EXECUTION_QUALIFICATION_LIMITS.workMs ? work.signal : originalTimeout(ms),
+  )
+  try {
+    await expect(
+      h.execute({
+        fetchImpl: async (url, init) => {
+          if (new URL(url).pathname.endsWith('/python-playtest.png'))
+            work.abort(new DOMException('Work deadline elapsed before capture', 'TimeoutError'))
+          return h.fetchImpl(url, init)
+        },
+      }),
+    ).rejects.toThrow()
+    expect(h.run.receipt.apiQualified).toBe(false)
+    expect(h.run.receipt.logicalCleanupConfirmed).toBe(true)
+    expect(h.run.receipt.cases[2]!.oraclePassed).toBe(false)
+    expect([...h.inputs.values()].every((item) => item.removed)).toBe(true)
+  } finally {
+    timeout.mockRestore()
+  }
+})
+
+test('total deadline during final retirement cannot qualify or invent cleanup acknowledgments', async () => {
+  const h = await harness()
+  const total = new AbortController()
+  const originalTimeout = AbortSignal.timeout.bind(AbortSignal)
+  const timeout = spyOn(AbortSignal, 'timeout').mockImplementation((ms) =>
+    ms === PYTHON_EXECUTION_QUALIFICATION_LIMITS.totalMs ? total.signal : originalTimeout(ms),
+  )
+  try {
+    await expect(
+      h.execute({
+        fetchImpl: async (url, init) => {
+          if (
+            new URL(url).pathname === '/v1/python/inputs/remove' &&
+            h.run.receipt.cases.every((item) => item.oraclePassed)
+          )
+            total.abort(new DOMException('Total deadline elapsed', 'TimeoutError'))
+          return h.fetchImpl(url, init)
+        },
+      }),
+    ).rejects.toThrow()
+    expect(h.run.receipt.apiQualified).toBe(false)
+    expect(h.run.receipt.logicalCleanupConfirmed).toBe(false)
+    expect(h.run.receipt.cases[2]!.inputRetirementConfirmed).toBe(false)
+    expect(h.calls.filter((call) => call.endsWith('/inputs/remove'))).toHaveLength(3)
+  } finally {
+    timeout.mockRestore()
+  }
 })

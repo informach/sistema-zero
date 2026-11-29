@@ -1,5 +1,6 @@
 import {
   CLASSIC_SHELL_LOAD,
+  CLASSIC_SHELL_PATH,
   classicShellLoadedSeq,
   isClassicShellLoaded,
   isClassicShellReady,
@@ -121,24 +122,27 @@ export function PreviewIframe(): JSX.Element {
   const devtoolsOn = measuring || investigating
   const ui = useUIStoreApi()
   const locale = useT().locale
-  // Casca em outro site (lote 3.2): o jogo roda num `srcdoc` dentro de uma página de outra
-  // origem. Desligada sem `shellUrl`; nunca junto do adaptador de origem nem da sala isolada.
+  // Casca canônica (lote 3.2/LG07): o jogo roda num srcdoc opaco. Entrega no Worker em outro
+  // site, ou na página fixa do host para WebKit. Desligada sem shellUrl; nunca junto do
+  // adaptador de origem nem da sala isolada.
+  // O escopo identifica o perfil leitor, mesmo sem material regional. A admissão abaixo valida
+  // os materiais antes de compor o mesmo documento autossuficiente enviado à casca.
   const configuredShell = useMemo(() => {
-    if (
-      regionalScope ||
-      !execution.shellUrl ||
-      execution.originAdapter ||
-      execution.requireIsolatedPreview
-    )
+    if (!execution.shellUrl || execution.originAdapter || execution.requireIsolatedPreview)
       return null
     if (typeof window === 'undefined') return null
     try {
-      const url = validateIsolatedPreviewUrl(execution.shellUrl, window.location.origin)
+      // Só esta página fixa confiável pode usar a origem do host (WebKit).
+      // URLs de publicação/autoria continuam exigindo outra origem no validador existente.
+      const url =
+        execution.shellUrl === CLASSIC_SHELL_PATH
+          ? new URL(CLASSIC_SHELL_PATH, window.location.origin).href
+          : validateIsolatedPreviewUrl(execution.shellUrl, window.location.origin)
       return { url, origin: new URL(url).origin }
     } catch {
       return null
     }
-  }, [regionalScope, execution.shellUrl, execution.originAdapter, execution.requireIsolatedPreview])
+  }, [execution.shellUrl, execution.originAdapter, execution.requireIsolatedPreview])
   // A casca que não avisa que está pronta (rota sem as origens, origem barrada, rede) não pode
   // deixar o palco mudo com a barra dizendo "rodando" (revisão da missão, achado E5): depois de
   // `SHELL_READY_TIMEOUT_MS` a prévia volta ao documento direto e avisa no console do jogo.

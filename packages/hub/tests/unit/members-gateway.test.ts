@@ -41,6 +41,26 @@ describe('members-http.gateway', () => {
     expect(res.hasMaster).toBe(false)
   })
 
+  test('degrau da família (lote 12): só o fullPlan false explícito fecha', async () => {
+    const respond = (body: Record<string, unknown>) =>
+      createMembersHttpGateway({
+        baseUrl: 'http://members:3004',
+        fetchImpl: (async () =>
+          new Response(JSON.stringify(body), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          })) as unknown as typeof fetch,
+      })
+    const closed = await respond({ familyTier: 'plano-pelo-codigo', fullPlan: false }).checkAccess(
+      'conta-1',
+      [],
+    )
+    expect(closed.fullPlan).toBe(false)
+    expect((await respond({ fullPlan: true }).checkAccess('conta-1', [])).fullPlan).toBe(true)
+    // Members anterior (sem o campo): nada fecha.
+    expect((await respond({}).checkAccess('conta-1', [])).fullPlan).toBe(true)
+  })
+
   test('resposta não-ok → lança (fail-closed)', async () => {
     const fetchImpl = (async () => new Response('nope', { status: 500 })) as unknown as typeof fetch
     const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })

@@ -18,7 +18,6 @@ import type { GetAvatarService } from '../../../application/avatar/get-avatar.se
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { SetAvatarPhotoService } from '../../../application/avatar/set-avatar-photo.service'
 import type { GetChildrenStatsService } from '../../../application/children-stats/get-children-stats.service'
-import type { BuyStreakFreezeService } from '../../../application/gamification/buy-streak-freeze.service'
 import type { ClaimMissionService } from '../../../application/gamification/claim-mission.service'
 import type { ClaimUnitChestService } from '../../../application/gamification/claim-unit-chest.service'
 import type { GetChallengeService } from '../../../application/gamification/get-challenge.service'
@@ -45,6 +44,10 @@ import type { IssueCertificateService } from '../../../application/issue-certifi
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
 import type { MarkLessonCompleteService } from '../../../application/mark-lesson-complete/mark-lesson-complete.service'
+import {
+  AI_CHAT_OFF_MESSAGE,
+  type ParentControlsService,
+} from '../../../application/parent-controls/parent-controls.service'
 import type { ParentReportPrefsService } from '../../../application/parent-report/report-prefs.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
 import type { GetPublicProfileService } from '../../../application/profiles/get-public-profile.service'
@@ -67,9 +70,11 @@ import type { GetStudioUnlocksService } from '../../../application/studio-unlock
 import type { SubmitQuizAttemptService } from '../../../application/submit-quiz-attempt/submit-quiz-attempt.service'
 import type { SubmitStudioProjectService } from '../../../application/submit-studio-project/submit-studio-project.service'
 import type { TeacherThreadsService } from '../../../application/teacher-threads/teacher-threads.service'
+import type { UsageTimeService } from '../../../application/usage-time/usage-time.service'
 import type { ZappyHistoryService } from '../../../application/zappy/zappy-history.service'
 import type { ZappyKnowledgeService } from '../../../application/zappy/zappy-knowledge.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
+import { StreakFreezeRetiredError } from '../../../domain/gamification/gamification.errors'
 import type { RoomState } from '../../../domain/room/room-catalog'
 import {
   assertInternalCaller,
@@ -101,6 +106,8 @@ import {
   LessonIdParams,
   MaterialDownloadBody,
   MissionSlugParams,
+  ParentChildParams,
+  ParentControlsBody,
   ParentReportPrefsBody,
   PintaSubmissionBody,
   PublicProfileParams,
@@ -124,6 +131,7 @@ import {
   TeacherThreadReplyBody,
   TeacherThreadsQuery,
   UnitChestParams,
+  UsageHeartbeatBody,
   VacationBody,
   VideoPositionBody,
   ZappyFeedbackBody,
@@ -133,11 +141,11 @@ import {
   ZappyQuestionParams,
 } from '../dtos'
 
-function idempotencyKey(headers: Record<string, string | undefined>): string | undefined {
-  return (headers['idempotency-key'] ?? headers['x-idempotency-key'])?.trim() || undefined
-}
-
 export interface MembersRoutesDeps {
+  /** Chaves dos pais por criança; sem elas (testes antigos), nada é desligado. */
+  parentControls?: ParentControlsService
+  /** Tempo de uso da área da criança (lote 4); sem ele, as rotas recusam. */
+  usageTime?: UsageTimeService
   moradaHouse?: MoradaHouseService
   buyMoradaPiece?: BuyMoradaPieceService
   adultJourney?: AdultJourneyService
@@ -184,7 +192,6 @@ export interface MembersRoutesDeps {
   claimUnitChest: ClaimUnitChestService
   recordRemix: RecordStudioRemixService
   recordStudioActivity: RecordStudioActivityDayService
-  buyStreakFreeze: BuyStreakFreezeService
   setVacation: SetVacationService
   getLeague: GetLeagueService
   getRankingLeaderboard: GetRankingLeaderboardService
@@ -257,6 +264,30 @@ export function membersRoutes(deps: MembersRoutesDeps) {
     if (headers['x-auth-impersonator-id']) {
       throw new AccessDeniedError('Impersonação não pode conversar com o Zappy')
     }
+  }
+  const requireParentControls = () => {
+    if (!deps.parentControls)
+      throw new AccessDeniedError('As chaves dos pais ainda não estão disponíveis.')
+    return deps.parentControls
+  }
+  const requireUsageTime = () => {
+    if (!deps.usageTime) throw new AccessDeniedError('O tempo de uso ainda não está disponível.')
+    return deps.usageTime
+  }
+  // Só a criança na própria sessão conta tempo: a equipe (passe livre, inclusive no perfil da
+  // própria conta) e o suporte (`x-auth-impersonator-id`) olham sem contar nem ser fechados.
+  const usageActor = (headers: Record<string, string | undefined>) => ({
+    userId: resolveUserId(headers),
+    accountId: resolveAccountId(headers),
+    counted:
+      headers['x-auth-kids-context'] === 'student' &&
+      !headers['x-auth-impersonator-id'] &&
+      !isPrivilegedActor(headers),
+  })
+  // Só a conta do responsável: o gateway manda `x-auth-account-id` apenas em sessão de perfil.
+  const assertParentSession = (headers: Record<string, string | undefined>) => {
+    if (headers['x-auth-account-id'] || headers['x-auth-kids-context'] === 'student')
+      throw new AccessDeniedError('Só os responsáveis mudam as chaves da criança.')
   }
   const zappyActorAccess = async (actor: {
     userId: string
@@ -410,6 +441,26 @@ export function membersRoutes(deps: MembersRoutesDeps) {
               body.feature.startsWith('pensa') ? 'pensa' : 'studio',
             )
           }
+          // Conversa com IA desligada pelos pais: recusa de DOMÍNIO, como a cota (o BFF mostra o
+          // recado e não chama o provedor). Nada é consumido.
+          if (
+            query.audience !== 'adult' &&
+            deps.parentControls &&
+            !(await deps.parentControls.aiChatAllowed({
+              userId: resolveUserId(headers),
+              accountId: resolveAccountId(headers),
+              privileged: isPrivilegedActor(headers),
+            }))
+          ) {
+            const credits = await deps.aiCredits.execute(resolveAccountId(headers), false)
+            return {
+              allowed: false,
+              scope: 'parent' as const,
+              usedDay: credits.dayLimit - credits.dayRemaining,
+              usedMonth: credits.monthLimit - credits.monthRemaining,
+              credits,
+            }
+          }
           return deps.consumeAiUsage.execute(
             resolveAccountId(headers),
             body.feature,
@@ -462,6 +513,9 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, body }) => {
           assertMemberShellConsumer(headers['x-consumer-id'])
           await zappyActorAccess(body.actor)
+          // Pergunta nova só com a conversa liberada pelos pais (completar a já aceita segue).
+          if (deps.parentControls && !(await deps.parentControls.aiChatAllowed(body.actor)))
+            throw new AccessDeniedError(AI_CHAT_OFF_MESSAGE)
           return zappy().reserve({
             userId: body.actor.userId,
             accountId: body.actor.accountId,
@@ -703,16 +757,14 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: AudienceQuery },
       )
-      // Compra 1 protetor de sequência com moedas (idempotente; 402 sem saldo; 409 no máximo).
+      // O protetor de sequência não é mais vendido (Famílias e Escolas, lote 3): a rota fica para
+      // o app antigo receber uma recusa clara (410) em vez de 404. Os já guardados seguem valendo
+      // (o protetor grátis do mês e as férias continuam).
       .post(
         '/gamification/streak-freeze/buy',
-        async ({ headers, query }) =>
-          deps.buyStreakFreeze.execute(
-            resolveUserId(headers),
-            query.audience ?? 'kids',
-            idempotencyKey(headers),
-            isPrivilegedActor(headers),
-          ),
+        () => {
+          throw new StreakFreezeRetiredError()
+        },
         { query: AudienceQuery },
       )
       // Agenda/limpa as férias (pausa a sequência sem culpa). `from=to=null` limpa.
@@ -995,6 +1047,53 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: ChildrenStatsQuery },
       )
+      // Chaves dos pais por criança (aba Limites da área dos pais). A conta vem do header
+      // confiável; sessão de perfil (a criança) é recusada; o serviço confere a posse do perfil.
+      .get(
+        '/parents/children/:profileId/controls',
+        async ({ headers, params }) => {
+          const parentControls = requireParentControls()
+          assertParentSession(headers)
+          return {
+            controls: await parentControls.read(resolveUserId(headers), params.profileId),
+          }
+        },
+        { params: ParentChildParams },
+      )
+      .put(
+        '/parents/children/:profileId/controls',
+        async ({ headers, params, body }) => {
+          const parentControls = requireParentControls()
+          assertParentSession(headers)
+          if (headers['x-auth-impersonator-id'])
+            throw new AccessDeniedError('A sessão de suporte permite somente consultar.')
+          const accountId = resolveUserId(headers)
+          return {
+            controls: await parentControls.save(accountId, params.profileId, body, accountId),
+          }
+        },
+        { params: ParentChildParams, body: ParentControlsBody },
+      )
+      // Tempo de uso da criança para os pais (aba Limites): hoje e os últimos 7 dias. Mesma régua
+      // de posse das chaves; sessão de perfil recusada; o suporte só lê.
+      .get(
+        '/parents/children/:profileId/usage',
+        async ({ headers, params }) => {
+          const usageTime = requireUsageTime()
+          assertParentSession(headers)
+          return { usage: await usageTime.childUsage(resolveUserId(headers), params.profileId) }
+        },
+        { params: ParentChildParams },
+      )
+      // Tempo de uso da área da criança (lote 4): o batimento soma e diz se o limite chegou; a
+      // leitura (layout) só lê. Quem não conta (equipe, suporte) recebe o estado neutro.
+      .post(
+        '/usage/heartbeat',
+        async ({ headers, body }) =>
+          requireUsageTime().heartbeat(usageActor(headers), body.action, body.tabId),
+        { body: UsageHeartbeatBody },
+      )
+      .get('/usage/today', async ({ headers }) => requireUsageTime().today(usageActor(headers)))
       // Preferência do REPORT SEMANAL dos pais (opt-out). Keyada na CONTA — em
       // sessão de perfil o userId é o perfil e não acha pref nenhuma (a criança
       // não desliga o report dos pais); o BFF gateia atrás do portão de senha.

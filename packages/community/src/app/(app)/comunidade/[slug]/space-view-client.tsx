@@ -5,6 +5,7 @@ import {
   AttachmentUploader,
   type UploadedAttachment,
 } from '@sistemazero/member-shell/components/attachment-uploader'
+import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
 import { comunidadeAdultoContinuarUrl } from '@sistemazero/member-shell/lib/adult-links'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
@@ -512,6 +513,7 @@ export function SpaceViewClient({
         back={{ href: '/comunidade', label: 'Comunidade' }}
         title={space.name}
         lead={space.description ?? undefined}
+        actions={<ModerationNotices />}
       />
       <PageBody className="pt-7">
         <div className="grid items-start gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[14rem_20rem_minmax(0,1fr)]">

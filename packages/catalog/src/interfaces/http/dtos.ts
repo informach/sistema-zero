@@ -1,7 +1,9 @@
+import { OFFER_PAYMENT_METHODS } from '@sistemazero/core/commerce'
 import { t } from 'elysia'
 import { COUPON_STATUSES } from '../../domain/coupon/coupon.status'
 import { COUPON_TYPES } from '../../domain/coupon/coupon.type'
 import { ACCESS_DURATION_UNITS, ACCESS_MODES } from '../../domain/offer/access-policy'
+import { MAX_EXTRA_PROFILES_PER_OFFER } from '../../domain/offer/offer.aggregate'
 import { OFFER_STATUSES } from '../../domain/offer/offer.status'
 import { PRICING_MODES } from '../../domain/offer/pricing-mode'
 import { PRODUCT_KINDS } from '../../domain/product/product.kind'
@@ -107,6 +109,17 @@ const OfferContentSchema = t.Object({
       label: t.Optional(t.String({ maxLength: 80 })),
     }),
   ),
+  // Lote 13 (Famílias e Escolas): só estes meios de pagamento (ausente = todos). O funil confere
+  // no servidor; o agregado confere a coerência com a assinatura.
+  paymentMethods: t.Optional(
+    t.Array(t.UnionEnum(OFFER_PAYMENT_METHODS), {
+      minItems: 1,
+      maxItems: OFFER_PAYMENT_METHODS.length,
+      uniqueItems: true,
+    }),
+  ),
+  // Lote 13: crianças que a oferta SOMA ao teto da conta (o perfil extra). Nunca com maxProfiles.
+  extraProfiles: t.Optional(t.Integer({ minimum: 1, maximum: MAX_EXTRA_PROFILES_PER_OFFER })),
 })
 
 const OfferItemSchema = t.Object({

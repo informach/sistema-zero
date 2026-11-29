@@ -73,6 +73,10 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
       .selectDistinctOn([payments.subscriptionId], {
         subscriptionId: payments.subscriptionId,
         access: payments.cycleAccess,
+        // Lote 15: a cobrança desse ciclo (o valor PAGO entra no crédito da troca de plano).
+        paymentId: payments.id,
+        amountInCents: payments.amountInCents,
+        paidAt: payments.paidAt,
       })
       .from(payments)
       .innerJoin(
@@ -96,6 +100,11 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
       const view = row.subscriptionId ? result.get(row.subscriptionId) : null
       if (view && row.access?.kind === 'VERIFIED_PERIOD') {
         view.paidPeriod = readBillingPeriod(row.access.period)
+        view.paidCycle = {
+          paymentId: row.paymentId,
+          amountInCents: Number(row.amountInCents),
+          paidAt: row.paidAt?.toISOString() ?? null,
+        }
         // A calendar observed before a newly ingested payment must not advertise that cycle again.
         if (
           view.nextExecution &&

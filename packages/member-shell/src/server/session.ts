@@ -1,4 +1,5 @@
 import 'server-only'
+import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, parseKidsSessionClaim, signHmac } from '@sistemazero/core/security'
 import {
   createRemoteJWKSet,
@@ -111,6 +112,9 @@ function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
   // Sessão de PERFIL (kids): a claim `pfl` traz a conta + nome do perfil ativo.
   const pfl = parseProfileClaim(payload.pfl)
   if (pfl) user.activeProfile = pfl
+  // Vínculos com instituições (claim `inst`, lote 10): lista vazia sem a claim; entrada fora
+  // do formato sai (a régua do core, a mesma da borda).
+  user.institutions = parseInstitutionLinkClaims(payload.inst)
   if (payload.kids !== undefined) {
     const kids = parseKidsSessionClaim(payload.kids)
     if (!kids || act || (kids.kind === 'student') !== Boolean(pfl)) return null

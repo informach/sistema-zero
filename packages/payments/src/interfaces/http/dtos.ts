@@ -100,6 +100,24 @@ export const CreateSubscriptionBody = t.Object({
   metadata: t.Optional(t.Record(t.String({ maxLength: 64 }), t.Unknown(), { maxProperties: 50 })),
 })
 
+const UUID_STRING = t.String({
+  pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+})
+
+/**
+ * Corpo de `POST /subscriptions/:id/cancel` (Famílias e Escolas, lote 15): a troca de plano da
+ * família cancela a assinatura antiga. Só a origem `PLAN_CHANGE` existe por aqui; `accountId` é o
+ * autor do pedido (a conta da família) e `planChangeId` o id da troca no funil (vai para o log).
+ */
+export const CancelSubscriptionForPlanChangeBody = t.Object(
+  {
+    origin: t.Literal('PLAN_CHANGE'),
+    accountId: UUID_STRING,
+    planChangeId: UUID_STRING,
+  },
+  { additionalProperties: false },
+)
+
 // ── Admin (painel @sistemazero/admin): leitura paginada + filtros. `t.Numeric`
 // coage a string da query para número; o handler ainda capa o `limit` (defesa).
 // As datas chegam como string ISO e são parseadas no handler (guarda contra NaN). ──

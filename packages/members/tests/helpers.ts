@@ -33,7 +33,6 @@ import {
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
-import { BuyStreakFreezeService } from '../src/application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
 import { ClaimMissionService } from '../src/application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from '../src/application/gamification/claim-unit-chest.service'
@@ -78,6 +77,7 @@ import { ListMyCoursesService } from '../src/application/list-my-courses/list-my
 import { LiveTeacherNotesService } from '../src/application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from '../src/application/manage-entitlement/manage-entitlement.service'
 import { MarkLessonCompleteService } from '../src/application/mark-lesson-complete/mark-lesson-complete.service'
+import { ParentControlsService } from '../src/application/parent-controls/parent-controls.service'
 import { ParentReportPrefsService } from '../src/application/parent-report/report-prefs.service'
 import { PensaProjectService } from '../src/application/pensa/project.service'
 import { PensaTeamService } from '../src/application/pensa/team.service'
@@ -103,6 +103,7 @@ import { SubmitQuizAttemptService } from '../src/application/submit-quiz-attempt
 import { SubmitStudioProjectService } from '../src/application/submit-studio-project/submit-studio-project.service'
 import { TeacherThreadsService } from '../src/application/teacher-threads/teacher-threads.service'
 import { GetMemberToolUsageService } from '../src/application/tool-usage/get-member-tool-usage.service'
+import { UsageTimeService } from '../src/application/usage-time/usage-time.service'
 import {
   RevokeCertificateService,
   ValidateCertificateService,
@@ -165,8 +166,10 @@ import { InMemoryKidsJourneySnapshots } from './fakes/kids-journey-in-memory'
 import { InMemoryLearningRepository } from './fakes/learning-in-memory'
 import { InMemoryLessonDraftRepository } from './fakes/lesson-draft-in-memory'
 import { InMemoryLiveLessonAccess } from './fakes/live-lesson-access-in-memory'
+import { InMemoryParentControlsRepository } from './fakes/parent-controls-in-memory'
 import { InMemoryStudioLessonBindingRepository } from './fakes/studio-lesson-binding-in-memory'
 import { InMemoryToolUsageRepository } from './fakes/tool-usage-in-memory'
+import { InMemoryUsageTimeRepository } from './fakes/usage-time-in-memory'
 
 export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
@@ -182,6 +185,7 @@ export function buildApp(
     aiLimits?: { daily: number; monthly: number }
     /** O leitor do "começaram o curso do presente" (Admin). */
     courseStarts?: import('../src/domain/ports/course-starts.port').CourseStartsReader
+    skillsCoverage?: import('../src/domain/learning/skills-coverage').SkillsCoverageReader
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>
     coursePromotion?: Parameters<typeof createServer>[0]['coursePromotion']
@@ -245,6 +249,9 @@ export function buildApp(
   const avatar = new InMemoryAvatarRepository()
   const room = new InMemoryRoomRepository()
   const studioUnlocks = new InMemoryStudioUnlockRepository()
+  // Chaves dos pais (lote 2 de Famílias e Escolas): a posse do perfil é semeada no teste. A
+  // gamificação lê a chave do ranking (lote 12), como o SQL lê `parent_controls`.
+  const parentControlsRepo = new InMemoryParentControlsRepository()
   // gamification recebe avatar/room p/ a compra ATÔMICA (spendCoins concede a posse junto).
   const gamification = new InMemoryGamificationRepository({
     entitlements,
@@ -252,6 +259,7 @@ export function buildApp(
     avatar,
     room,
     studioUnlocks,
+    parentControls: parentControlsRepo,
   })
   const adultProfileRepository = new InMemoryAdultProfileRepository()
   const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
@@ -293,6 +301,10 @@ export function buildApp(
   // Curso ao vivo: as vagas (grants) das oficinas, semeáveis por teste.
   const liveLessonAccess = new InMemoryLiveLessonAccess(courses)
   const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
+  const parentControls = new ParentControlsService(parentControlsRepo, clock)
+  // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
+  const usageTimeRepo = new InMemoryUsageTimeRepository()
+  const usageTime = new UsageTimeService(usageTimeRepo, parentControls, clock)
   const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneySnapshots)
   const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
   const checkAccess = new CheckAccessService(
@@ -413,6 +425,8 @@ export function buildApp(
     new EncryptedRankingCursorCodec(WEBHOOK_SECRET),
     adultProfileRepository,
     adultJourney,
+    accessCheck,
+    parentControls,
   )
 
   const env = {
@@ -670,6 +684,8 @@ export function buildApp(
       ),
       consumeAiUsage,
       aiCredits,
+      parentControls,
+      usageTime,
       zappy: opts.zappy,
       getCertificate: new GetCertificateService(
         checkAccess,
@@ -695,6 +711,8 @@ export function buildApp(
         kidsJourneyQuery,
         kidsJourneyProfiles,
         adultJourney,
+        parentControls,
+        accessCheck,
       ),
       getChallenge: new GetChallengeService(gamification, challengeConfig, clock),
       getStudioUnlocks,
@@ -713,7 +731,6 @@ export function buildApp(
         awardGamification,
         adultJourney,
       ),
-      buyStreakFreeze: new BuyStreakFreezeService(gamification, () => randomUUID(), clock),
       setVacation: new SetVacationService(gamification, clock),
       getLeague: new GetLeagueService(
         gamification,
@@ -722,6 +739,8 @@ export function buildApp(
         authGateway,
         adultProfileRepository,
         adultJourney,
+        accessCheck,
+        parentControls,
       ),
       getRankingLeaderboard,
       childrenStats: new GetChildrenStatsService(
@@ -822,8 +841,10 @@ export function buildApp(
           kidsJourneyQuery,
           kidsJourneyProfiles,
           adultJourney,
+          parentControls,
         ),
         credits: aiCredits,
+        parentControls,
         internalToken: opts.internalToken,
       }
     })(),
@@ -917,6 +938,7 @@ export function buildApp(
       listMemberCertificates: new ListMemberCertificatesService(certificates, courses),
       listMemberRatings: new ListMemberRatingsService(ratings, courses),
       ...(opts.courseStarts ? { courseStarts: opts.courseStarts } : {}),
+      ...(opts.skillsCoverage ? { skillsCoverage: opts.skillsCoverage } : {}),
       getGamification: new GetGamificationService(
         gamification,
         clock,
@@ -1007,6 +1029,8 @@ export function buildApp(
   })
 
   return {
+    parentControlsRepo,
+    usageTimeRepo,
     cenariosRepo,
     kidsJourneySnapshots,
     kidsJourneyProfiles,

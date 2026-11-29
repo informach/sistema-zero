@@ -663,6 +663,8 @@ export interface QuizQuestion {
   explanation?: string
   /** Pronúncia da pergunta e da explicação na voz do Zappy (core `voz-quiz.ts`). */
   zappySpeech?: QuizQuestionSpeech
+  /** As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca vê. */
+  skills?: import('@sistemazero/core/skills').SkillId[]
 }
 export interface QuizBlock {
   kind: 'quiz'
@@ -1608,4 +1610,20 @@ export interface HelpImportFile {
     position?: number
     draft: import('@sistemazero/core/help').HelpTutorialDocument
   }>
+}
+
+/** Cobertura do Mapa de habilidades num curso (Famílias e Escolas, lote 6; espelha o members). */
+export interface SkillsCoverageCourseView {
+  courseId: string
+  title: string
+  slug: string
+  status: 'draft' | 'published' | 'archived'
+  publishedLessons: number
+  sections: number
+  markedSections: number
+  objectives: number
+  markedObjectives: number
+  questions: number
+  markedQuestions: number
+  bySkill: Record<import('@sistemazero/core/skills').SkillId, number>
 }

@@ -14,6 +14,8 @@ import type { KidsJourneyProfilesService } from '../kids-journey/kids-journey-pr
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import { creatorStudentLevel, kidsStudentLevel } from '../kids-journey/kids-student-level'
 import type { GamificationMeView } from '../mappers/views'
+import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+import { type FamilyTierReader, outsideRankingByFamilyTier } from './general-ranking-access'
 
 /**
  * Perfil de gamificação do aluno NA VITRINE pedida (XP/streak/badges são
@@ -31,6 +33,10 @@ export class GetGamificationService {
     private readonly kidsJourney: Pick<KidsJourneyQueryService, 'get' | 'staffPreview'>,
     private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'>,
     private readonly adultJourney?: Pick<AdultJourneyService, 'get'>,
+    /** Chaves dos pais: sem elas (testes antigos), nada é filtrado. */
+    private readonly parentControls?: Pick<ParentControlsService, 'forChild'>,
+    /** O degrau da família (lote 12): diz `rankingNotInPlan` quando a posição nunca virá. */
+    private readonly familyTier?: FamilyTierReader,
   ) {}
 
   async execute(
@@ -51,8 +57,16 @@ export class GetGamificationService {
       const preview = await this.kidsJourney.staffPreview()
       return this.read(userId, accountId, captured, null, preview)
     }
-    const kids = await this.kidsJourney.get({ userId, accountId })
-    return this.read(userId, accountId, captured, kids)
+    // Uma falha ao ler as chaves dos pais derruba a leitura inteira: liberar a IA sem saber se
+    // os pais a desligaram seria pior do que a tela pedir para tentar de novo.
+    const [kids, controls] = await Promise.all([
+      this.kidsJourney.get({ userId, accountId }),
+      this.parentControls?.forChild(userId) ?? null,
+    ])
+    const view = await this.read(userId, accountId, captured, kids)
+    // As conquistas da Jornada ficam como são (o Zappy conquistado continua conquistado); quem
+    // usa IA confere `parentControls.aiChat` (BFF e telas) e o servidor confere de novo.
+    return controls ? { ...view, parentControls: controls } : view
   }
 
   /** Admin route has already authorized inspection; the profile owner comes from Members registry. */
@@ -90,6 +104,20 @@ export class GetGamificationService {
         opts.audience === 'adult' ? this.adultJourney?.get(userId, opts.privileged) : null,
       ],
     )
+    // Sem posição: se é o degrau da família (a conta só com a instituição e/ou o plano pelo código),
+    // a tela do perfil diz que o ranking geral não faz parte deste espaço, sem convite a praticar.
+    const rankingAccount = wantsRanking && !ranking ? accountId : null
+    const rankingNotInPlan =
+      rankingAccount !== null
+        ? await outsideRankingByFamilyTier({
+            familyTier: this.familyTier,
+            accountId: rankingAccount,
+            wouldHaveAccess: () =>
+              this.repo.hasActiveAudienceAccess(rankingAccount, opts.audience, now, {
+                ignoreFamilyTier: true,
+              }),
+          })
+        : false
     const today = localDateSaoPaulo(now)
     const unlockedBySlug = new Map(badges.map((b) => [b.badgeSlug, b.unlockedAt]))
     const onVacation =
@@ -152,6 +180,7 @@ export class GetGamificationService {
       ...(journey ? { journey } : {}),
       ...(studioUnlockRevision ? { studioUnlockRevision } : {}),
       ...(ranking ? { ranking } : {}),
+      ...(rankingNotInPlan ? { rankingNotInPlan: true as const } : {}),
     }
   }
 }

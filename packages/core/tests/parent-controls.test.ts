@@ -1,0 +1,65 @@
+import { describe, expect, test } from 'bun:test'
+import {
+  applyParentControlsPatch,
+  DEFAULT_PARENT_CONTROLS,
+  isParentDailyLimit,
+  parentShowsStreak,
+  parseParentControlsPatch,
+} from '../src/parent-controls'
+
+describe('chaves dos pais', () => {
+  test('o padrão reproduz a plataforma de antes: tudo ligado e sem limite', () => {
+    expect(DEFAULT_PARENT_CONTROLS).toEqual({
+      aiChat: true,
+      streak: true,
+      clube: true,
+      ranking: true,
+      dailyLimitMinutes: null,
+      limitWarning: true,
+    })
+    expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
+  })
+
+  test('limite por dia de 15 em 15 minutos, até 12 horas, ou sem limite', () => {
+    for (const ok of [null, 15, 60, 90, 720]) expect(isParentDailyLimit(ok)).toBe(true)
+    for (const ruim of [0, 10, 14, 61, 735, 1.5, -15, '60', undefined])
+      expect(isParentDailyLimit(ruim)).toBe(false)
+  })
+
+  test('o pedido aceita só chaves conhecidas com o tipo certo', () => {
+    expect(parseParentControlsPatch({ aiChat: false })).toEqual({ aiChat: false })
+    expect(parseParentControlsPatch({ dailyLimitMinutes: 60, limitWarning: false })).toEqual({
+      dailyLimitMinutes: 60,
+      limitWarning: false,
+    })
+    expect(parseParentControlsPatch({ dailyLimitMinutes: null })).toEqual({
+      dailyLimitMinutes: null,
+    })
+    for (const ruim of [
+      null,
+      [],
+      {},
+      'aiChat',
+      { aiChat: 'false' },
+      { aiChat: false, outra: true },
+      { dailyLimitMinutes: 61 },
+    ])
+      expect(parseParentControlsPatch(ruim)).toBeNull()
+  })
+
+  test('a sequência só some com a chave desligada; sem o campo, segue aparecendo', () => {
+    expect(parentShowsStreak({ parentControls: { streak: false } })).toBe(false)
+    expect(parentShowsStreak({ parentControls: { streak: true } })).toBe(true)
+    expect(parentShowsStreak({ parentControls: {} })).toBe(true)
+    expect(parentShowsStreak({})).toBe(true)
+    expect(parentShowsStreak(null)).toBe(true)
+    expect(parentShowsStreak(undefined)).toBe(true)
+  })
+
+  test('aplicar o pedido muda só o que veio', () => {
+    expect(applyParentControlsPatch(DEFAULT_PARENT_CONTROLS, { aiChat: false })).toEqual({
+      ...DEFAULT_PARENT_CONTROLS,
+      aiChat: false,
+    })
+  })
+})

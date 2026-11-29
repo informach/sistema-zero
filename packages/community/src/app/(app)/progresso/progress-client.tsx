@@ -17,7 +17,6 @@ import {
   Flame,
   type LucideIcon,
   Monitor,
-  ShieldCheck,
   Sparkles,
   Trophy,
   UserRound,
@@ -477,15 +476,6 @@ function StreakSection({
         </b>
         . Protetores disponíveis: <b>{streak.freezesAvailable ?? 0}</b>.
       </p>
-      <button
-        type="button"
-        className="sz-btn-outline max-w-full self-start whitespace-normal py-2 text-left"
-        disabled={busy || readOnly}
-        onClick={() => void mutate('/api/members/gamification/streak-freeze/buy', 'POST')}
-      >
-        <ShieldCheck aria-hidden />
-        Comprar protetor com moedas
-      </button>
       <form onSubmit={vacation} className="flex flex-col gap-3 border-border border-t pt-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <strong>Programar uma pausa</strong>

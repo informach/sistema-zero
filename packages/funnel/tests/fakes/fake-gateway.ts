@@ -1,3 +1,4 @@
+import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import type { GiftAudience } from '@sistemazero/core/referrals'
 import type {
   AuthTokens,
@@ -40,6 +41,8 @@ export interface FakeOfferConfig {
   productSku?: string
   /** `content.pageSellable`: pode ser vendida na página do produto pelo `?oferta=`. */
   pageSellable?: boolean
+  /** `content.paymentMethods` (lote 13): só estes meios de pagamento. */
+  paymentMethods?: unknown
 }
 
 export interface FakeGatewayState {
@@ -79,6 +82,18 @@ export interface FakeGatewayState {
     }>
     products: string[]
     redirects: number
+    /** Lote 14: as chamadas ao serviço `institutions`. */
+    institutionLookups: string[]
+    institutionChecks: Array<{ enrollmentId: string; accountId: string }>
+    institutionConfirms: Array<{ input: ConfirmInstitutionEnrollmentInput }>
+    /** Lote 15: a elegibilidade ao preço do código e o cancelamento da troca. */
+    codePlanEligibility: string[]
+    planChangeCancels: Array<{
+      id: string
+      input: { accountId: string; planChangeId: string }
+      /** O prazo pedido pela chamada (`undefined` = o cheio do cliente, 35 s). */
+      timeoutMs?: number
+    }>
   }
   /** Tokens válidos do auth falso (use p/ montar os cookies `admin_access`/`admin_refresh`). */
   auth: { access: string; refresh: string; password: string; email: string }
@@ -124,6 +139,33 @@ export interface FakeGatewayState {
   setLinkResult: (status: number, body?: unknown) => void
   /** Resposta de resolveCampaignRedirects (default 200 sem endereços). */
   setRedirectResult: (status: number, body?: unknown) => void
+  /** Resposta de lookupInstitutionCode (default 404 `INSTITUTION_CODE_NOT_FOUND`). */
+  setInstitutionCodeResult: (status: number, body?: unknown) => void
+  /**
+   * Resposta de checkInstitutionEnrollment. Default: 200 pagável, ecoando o id pedido (clínica,
+   * `aguardando_pagamento`). `null` volta ao default.
+   */
+  setInstitutionCheckResult: (result: { status: number; body?: unknown } | null) => void
+  /**
+   * Resposta de confirmInstitutionEnrollment. Default: 200 `{ outcome: 'confirmada', enrollment:
+   * null }`. `null` volta ao default.
+   */
+  setInstitutionConfirmResult: (result: { status: number; body?: unknown } | null) => void
+  /**
+   * Resposta de getCodePlanEligibility (lote 15). Default: 404 genérico da borda (a rota ausente,
+   * como em produção): quem lê trata como "desconhecido". `null` volta ao default.
+   */
+  setCodePlanEligibilityResult: (result: { status: number; body?: unknown } | null) => void
+  /**
+   * Resposta de cancelSubscriptionForPlanChange (lote 15). Default: 200 com a view `CANCELED` da
+   * assinatura pedida. `null` volta ao default.
+   */
+  setPlanChangeCancelResult: (
+    result:
+      | { status: number; body?: unknown }
+      | ((id: string) => { status: number; body?: unknown })
+      | null,
+  ) => void
 }
 
 /** Gateway falso em memória (não verifica HMAC; usado nos testes de checkout). */
@@ -163,6 +205,11 @@ export function createFakeGateway(): FakeGatewayState {
     links: [],
     products: [],
     redirects: 0,
+    institutionLookups: [],
+    institutionChecks: [],
+    institutionConfirms: [],
+    codePlanEligibility: [],
+    planChangeCancels: [],
   }
   let ensureBuyerStatus = 201
   let ensureBuyerBody: unknown = { userId: 'user-1', created: true }
@@ -201,6 +248,7 @@ export function createFakeGateway(): FakeGatewayState {
   }
   let pixResult: { status: number; body: unknown } = { status: 200, body: { ok: true } }
   const notFound = { error: { code: 'NOT_FOUND', message: 'Não encontrado' } }
+  const notFoundResult = (): GatewayResult => ({ status: 404, body: notFound })
   let linkResult: { status: number; body: unknown } = { status: 404, body: notFound }
   let redirectResult: { status: number; body: unknown } = { status: 200, body: { items: [] } }
   let offerPriceCents = 3700
@@ -208,6 +256,19 @@ export function createFakeGateway(): FakeGatewayState {
   const offerConfigs = new Map<string, FakeOfferConfig>() // slug → config (default one_time)
   const productPrimary = new Map<string, string | null>() // sku → slug da oferta principal
   let productStatus: number | null = null
+  let institutionCodeResult: { status: number; body: unknown } = {
+    status: 404,
+    body: {
+      error: { code: 'INSTITUTION_CODE_NOT_FOUND', message: 'Não encontramos este código.' },
+    },
+  }
+  let institutionCheckResult: { status: number; body?: unknown } | null = null
+  let institutionConfirmResult: { status: number; body?: unknown } | null = null
+  let codePlanEligibilityResult: { status: number; body?: unknown } | null = null
+  let planChangeCancelResult:
+    | { status: number; body?: unknown }
+    | ((id: string) => { status: number; body?: unknown })
+    | null = null
 
   // ── Auth falso (IdP) — login/me/refresh/logout do admin ──────────────────
   const AUTH_PASSWORD = 'segredo'
@@ -294,6 +355,7 @@ export function createFakeGateway(): FakeGatewayState {
           content: {
             ...(cfg?.altOffer ? { altOffer: cfg.altOffer } : {}),
             ...(cfg?.pageSellable ? { pageSellable: true } : {}),
+            ...(cfg?.paymentMethods !== undefined ? { paymentMethods: cfg.paymentMethods } : {}),
           },
           includes: [{ name: 'Curso de teste', isPrimary: true }],
         },
@@ -434,6 +496,58 @@ export function createFakeGateway(): FakeGatewayState {
       calls.pixUpdates.push({ token, pixKey })
       return pixResult
     },
+    async lookupInstitutionCode(code): Promise<GatewayResult> {
+      calls.institutionLookups.push(code)
+      return institutionCodeResult
+    },
+    async checkInstitutionEnrollment(input): Promise<GatewayResult> {
+      calls.institutionChecks.push(input)
+      if (institutionCheckResult)
+        return { status: institutionCheckResult.status, body: institutionCheckResult.body ?? null }
+      return {
+        status: 200,
+        body: {
+          enrollment: {
+            id: input.enrollmentId,
+            status: 'aguardando_pagamento',
+            institutionKind: 'clinica',
+          },
+          payable: true,
+          reason: null,
+        },
+      }
+    },
+    async confirmInstitutionEnrollment(input): Promise<GatewayResult> {
+      calls.institutionConfirms.push({ input })
+      if (institutionConfirmResult)
+        return {
+          status: institutionConfirmResult.status,
+          body: institutionConfirmResult.body ?? null,
+        }
+      return { status: 200, body: { outcome: 'confirmada', enrollment: null } }
+    },
+    async getCodePlanEligibility(accountId): Promise<GatewayResult> {
+      calls.codePlanEligibility.push(accountId)
+      if (codePlanEligibilityResult)
+        return {
+          status: codePlanEligibilityResult.status,
+          body: codePlanEligibilityResult.body ?? null,
+        }
+      return notFoundResult()
+    },
+    async cancelSubscriptionForPlanChange(id, input, opts): Promise<GatewayResult> {
+      calls.planChangeCancels.push({
+        id,
+        input,
+        ...(opts?.timeoutMs !== undefined ? { timeoutMs: opts.timeoutMs } : {}),
+      })
+      const result =
+        typeof planChangeCancelResult === 'function'
+          ? planChangeCancelResult(id)
+          : planChangeCancelResult
+      if (result) return { status: result.status, body: result.body ?? null }
+      return { status: 200, body: { id, status: 'CANCELED', cancelRequestedAt: null } }
+    },
   }
 
   return {
@@ -506,6 +620,21 @@ export function createFakeGateway(): FakeGatewayState {
     },
     setRedirectResult: (status: number, body?: unknown) => {
       redirectResult = { status, body: body ?? null }
+    },
+    setInstitutionCodeResult: (status: number, body?: unknown) => {
+      institutionCodeResult = { status, body: body ?? null }
+    },
+    setInstitutionCheckResult: (result) => {
+      institutionCheckResult = result
+    },
+    setInstitutionConfirmResult: (result) => {
+      institutionConfirmResult = result
+    },
+    setCodePlanEligibilityResult: (result) => {
+      codePlanEligibilityResult = result
+    },
+    setPlanChangeCancelResult: (result) => {
+      planChangeCancelResult = result
     },
   }
 }

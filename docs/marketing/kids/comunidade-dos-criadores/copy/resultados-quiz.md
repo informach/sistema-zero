@@ -16,13 +16,13 @@ Na hora de guardar os brinquedos, o começo ainda depende de você indicar a pri
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -39,7 +39,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -47,9 +47,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -65,13 +65,13 @@ A queda de uma torre pode interromper uma brincadeira que ela estava fazendo. Um
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -88,7 +88,7 @@ Num projeto, a dificuldade está no movimento; em outro, numa regra que não dis
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ela participe das decisões.
 
@@ -96,9 +96,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -114,13 +114,13 @@ Quando falta uma peça do modelo, continuar a montagem pede uma alternativa que 
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -137,7 +137,7 @@ Uma condição aparece na chave da aventura e pode aparecer de outra forma numa 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -145,9 +145,9 @@ O preço e as condições aparecem na próxima página para vocês conferirem se
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -163,13 +163,13 @@ O pedido de ajuda na montagem chega antes de ela conseguir mostrar onde ficou di
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -186,7 +186,7 @@ Cada criação traz outro assunto para explicar: uma escolha de personagem, uma 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ela participe das decisões.
 
@@ -194,9 +194,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -212,13 +212,13 @@ Na preparação para sair, cada etapa ainda costuma depender de um lembrete seu.
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de fazer algo com você oferece um ponto de partida: compartilhar a criação e deixar escolhas com ele enquanto vocês acompanham o resultado.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -235,7 +235,7 @@ Em uma aventura, ele confere se o personagem tem a chave. Em outro projeto, prec
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -243,9 +243,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -259,13 +259,13 @@ Há mais para conhecer na rotina de vocês antes de concentrar a atenção em um
 
 Ainda é cedo para concluir o que funciona ao longo dos dias. Conhecer uma proposta e observar a vontade de participar ajuda a decidir com mais clareza.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dela ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Um objetivo da Chave do Farol é levar o personagem até uma chave. Com a orientação da aula, vocês podem observar como ela participa ao montar e testar uma parte desse caminho. A própria tentativa mostra se quer escolher instruções, ver o resultado ou pedir ajuda. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -282,7 +282,7 @@ Antes de contratar uma assinatura, vale conhecer os projetos e observar se há i
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ela participe das decisões.
 
@@ -290,9 +290,9 @@ Vale mostrar a aventura e os exemplos da próxima página a ela e ouvir o que te
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
+Conheça a Comunidade e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -308,13 +308,13 @@ Na hora do dever, começar ainda depende de você indicar uma questão. Escolher
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -331,7 +331,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -339,9 +339,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -357,13 +357,13 @@ Quando a montagem não fica de pé, ela costuma largar as peças e querer parar.
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -380,7 +380,7 @@ Num projeto, a dificuldade está no movimento; em outro, numa regra que não dis
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -388,9 +388,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -406,13 +406,13 @@ Na escola, acompanhar um exemplo e usar a mesma ideia num exercício diferente a
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida.
 
@@ -429,7 +429,7 @@ Uma condição aparece na chave da aventura e pode aparecer de outra forma numa 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -437,9 +437,9 @@ O preço e as condições aparecem na próxima página para vocês conferirem se
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -455,13 +455,13 @@ Ao ensinar uma brincadeira, organizar a explicação das regras ainda pede sua p
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -478,7 +478,7 @@ Cada criação traz outro assunto para explicar: uma escolha de personagem, uma 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -486,9 +486,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -504,13 +504,13 @@ Conferir os materiais da mochila ainda depende de você lembrar o que vai ser us
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de fazer algo com você oferece um ponto de partida: compartilhar a criação e deixar escolhas com ele enquanto vocês acompanham o resultado.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa.
 
@@ -527,7 +527,7 @@ Em uma aventura, ele confere se o personagem tem a chave. Em outro projeto, prec
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -535,9 +535,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -551,13 +551,13 @@ Há mais para conhecer na rotina de vocês antes de concentrar a atenção em um
 
 Ainda é cedo para concluir o que funciona ao longo dos dias. Conhecer uma proposta e observar a vontade de participar ajuda a decidir com mais clareza.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dela ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Um objetivo da Chave do Farol é levar o personagem até uma chave. Com a orientação da aula, vocês podem observar como ela participa ao montar e testar uma parte desse caminho. A própria tentativa mostra se quer escolher instruções, ver o resultado ou pedir ajuda.
 
@@ -574,7 +574,7 @@ Antes de contratar uma assinatura, vale conhecer os projetos e observar se há i
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -582,9 +582,9 @@ Vale mostrar a aventura e os exemplos da próxima página a ela e ouvir o que te
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
+Conheça a Comunidade e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -600,13 +600,13 @@ O trabalho da escola chega com um objetivo, mas escolher por onde começar ainda
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -623,7 +623,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -631,9 +631,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -649,13 +649,13 @@ Quando o vídeo fica diferente do que imaginava, ela tende a deixar a edição d
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -672,7 +672,7 @@ Num projeto, a dificuldade está no movimento; em outro, numa regra que não dis
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -680,9 +680,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -698,13 +698,13 @@ A resolução vista na aula ajuda, mas usar o raciocínio num problema com outro
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida.
 
@@ -721,7 +721,7 @@ Uma condição aparece na chave da aventura e pode aparecer de outra forma numa 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -729,9 +729,9 @@ O preço e as condições aparecem na próxima página para vocês conferirem se
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -747,13 +747,13 @@ Nas combinações em família, dizer que não gostou vem antes de conseguir expl
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -770,7 +770,7 @@ Cada criação traz outro assunto para explicar: uma escolha de personagem, uma 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -778,9 +778,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -796,13 +796,13 @@ Preparar-se para uma atividade que ele escolheu ainda costuma depender de lembre
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de fazer algo com você oferece um ponto de partida: compartilhar a criação e deixar escolhas com ele enquanto vocês acompanham o resultado.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa.
 
@@ -819,7 +819,7 @@ Em uma aventura, ele confere se o personagem tem a chave. Em outro projeto, prec
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -827,9 +827,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -843,13 +843,13 @@ Há mais para conhecer na rotina de vocês antes de concentrar a atenção em um
 
 Ainda é cedo para concluir o que funciona ao longo dos dias. Conhecer uma proposta e observar a vontade de participar ajuda a decidir com mais clareza.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dela ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Um objetivo da Chave do Farol é levar o personagem até uma chave. Com a orientação da aula, vocês podem observar como ela participa ao montar e testar uma parte desse caminho. A própria tentativa mostra se quer escolher instruções, ver o resultado ou pedir ajuda.
 
@@ -866,7 +866,7 @@ Antes de contratar uma assinatura, vale conhecer os projetos e observar se há i
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -874,9 +874,9 @@ Vale mostrar a aventura e os exemplos da próxima página a ela e ouvir o que te
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
+Conheça a Comunidade e olhe os exemplos com sua filha. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -892,13 +892,13 @@ Ela já participa bem das situações que vocês têm acompanhado. Há espaço p
 
 Conhecer outros assuntos faz parte do interesse dela. Projetos diferentes podem dar novos motivos para praticar as mesmas habilidades.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -915,7 +915,7 @@ Cada criação traz outro assunto para explicar: uma escolha de personagem, uma 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -923,9 +923,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -941,13 +941,13 @@ Quando a montagem não fica de pé, ela costuma largar as peças e querer parar.
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -964,7 +964,7 @@ Num projeto, a dificuldade está no movimento; em outro, numa regra que não dis
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -972,9 +972,9 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -990,13 +990,13 @@ O trabalho da escola chega com um objetivo, mas escolher por onde começar ainda
 
 Ainda falta acompanhar o que se mantém de um dia para outro. Vale olhar o formato juntos e observar a vontade de retomar antes de assumir uma assinatura.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -1013,7 +1013,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1021,9 +1021,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -1039,13 +1039,13 @@ Na escola, acompanhar um exemplo e usar a mesma ideia num exercício diferente a
 
 Se a orientação precisa recomeçar a cada vez, o caminho precisa oferecer novas ocasiões de usar o que foi combinado e observar o que ela já consegue retomar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A vontade de desenhar, construir ou criar imagens oferece um ponto de partida: dar forma a uma ideia e decidir como ela vai funcionar.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Ao montar uma parte da Chave do Farol, sua filha escolhe uma regra e vê o efeito no jogo. Na hora de mostrar, tem algo concreto para apontar: “eu queria que acontecesse isto”, “mudei esta parte”, “aqui eu precisei de ajuda”. Ela pode falar, apontar ou demonstrar a tentativa.
 
@@ -1062,7 +1062,7 @@ Cada criação traz outro assunto para explicar: uma escolha de personagem, uma 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1070,9 +1070,9 @@ A próxima página mostra as etapas e os recursos para você avaliar como funcio
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -1088,13 +1088,13 @@ Na hora de guardar os brinquedos, o começo ainda depende de você indicar a pri
 
 Se a orientação precisa recomeçar a cada vez, o caminho precisa oferecer novas ocasiões de usar o que foi combinado e observar o que ele já consegue retomar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -1111,7 +1111,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, vocês fazem juntos. Você lê as instruções conforme necessário e ajusta a ajuda para que ele participe das decisões.
 
@@ -1119,9 +1119,9 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta
 
@@ -1137,13 +1137,13 @@ Na hora de guardar os brinquedos, o começo ainda depende de você indicar a pri
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ele.
 
@@ -1160,7 +1160,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, um responsável precisa permanecer ao lado, ler e acompanhar as orientações conforme necessário. Esse acompanhamento ainda precisa ser organizado na rotina de vocês antes da compra.
 
@@ -1168,7 +1168,7 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer a Comunidade para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1186,13 +1186,13 @@ A queda de uma torre pode interromper uma brincadeira que ela estava fazendo. Um
 
 Ela já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar. Você fica ao lado, ajuda a compreender as orientações e a usar o computador, deixando escolhas e tentativas com ela.
 
@@ -1209,7 +1209,7 @@ Num projeto, a dificuldade está no movimento; em outro, numa regra que não dis
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Para os menores de 9 anos, um responsável precisa permanecer ao lado, ler e acompanhar as orientações conforme necessário. Esse acompanhamento ainda precisa ser organizado na rotina de vocês antes da compra.
 
@@ -1217,7 +1217,7 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer a Comunidade para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1235,13 +1235,13 @@ A resolução vista na aula ajuda, mas usar o raciocínio num problema com outro
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 A curiosidade sobre como as coisas funcionam oferece um ponto de partida: mudar uma instrução, observar o efeito e investigar por que aconteceu.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, uma regra liga duas coisas: estar com a chave e poder acender o farol. Seu filho monta essa condição com blocos e testa a aventura. O resultado aparece na tela, permitindo conferir quando a regra funciona e o que muda quando a condição não foi cumprida.
 
@@ -1258,7 +1258,7 @@ Uma condição aparece na chave da aventura e pode aparecer de outra forma numa 
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1266,7 +1266,7 @@ A necessidade de professor individual ao vivo que você procura não é atendida
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer a Comunidade para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1284,13 +1284,13 @@ Na hora do dever, começar ainda depende de você indicar uma questão. Escolher
 
 Ele já retoma uma parte do que foi combinado. Isso oferece uma base para continuar: repetir a oportunidade em outros momentos e acrescentar decisões conforme conseguir participar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 O interesse dele por jogos oferece um ponto de partida: investigar como uma regra funciona e decidir o que um personagem consegue fazer.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na aventura A Chave do Farol, acender o farol é o objetivo. Antes, o personagem precisa chegar à chave. Seu filho organiza essa primeira parte com instruções em blocos, testa o movimento e confere se chegou ao lugar que queria. Há algo concreto para decidir antes de seguir.
 
@@ -1307,7 +1307,7 @@ Em uma aventura, ele organiza o caminho até uma chave. Em outra criação, orga
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ele chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1315,7 +1315,7 @@ O foco aqui é a prática de habilidades em projetos. A necessidade de correçã
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer a Comunidade para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1333,13 +1333,13 @@ Preparar-se para uma atividade que ele escolheu ainda costuma depender de lembre
 
 Já existe uma ajuda possível, mas ainda falta um momento para retomá-la. Para um caminho contínuo fazer sentido, esse espaço na rotina precisa ser combinado primeiro.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 Como os interesses dele ainda estão sendo descobertos, vale olhar possibilidades juntos e ouvir o que teria vontade de experimentar. Essa escolha faz parte da decisão.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Para acender o farol da aventura, o personagem precisa estar com a chave. Seu filho organiza e testa essa regra em blocos. Se o farol não acender, há uma condição para conferir antes de continuar: a chave já foi pega? O projeto dá um motivo concreto para checar uma etapa.
 
@@ -1356,7 +1356,7 @@ Em uma aventura, ele confere se o personagem tem a chave. Em outro projeto, prec
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Ainda é preciso combinar quem poderá ajudar quando ele precisar. Organizar esse apoio faz parte da decisão.
 
@@ -1364,7 +1364,7 @@ Quando ele disser que não conseguiu, vocês podem olhar o que tentou, rever a o
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
+Você pode conhecer a Comunidade para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.
 
 Botão: Conhecer o formato e os requisitos
 
@@ -1382,13 +1382,13 @@ Quando o vídeo fica diferente do que imaginava, ela tende a deixar a edição d
 
 O interesse que aparece no começo nem sempre se mantém nos dias seguintes. Variar os projetos pode oferecer novos motivos para participar, mas é preciso olhar o formato com ela e observar se quer voltar.
 
-### Um treinamento com escolhas, tentativas e orientação
+### Aprender a pensar com escolhas, tentativas e orientação
 
-Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
+Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.
 
 As histórias e personagens que interessam a ela oferecem um ponto de partida: imaginar o que deve acontecer e organizar as ações para dar forma à ideia.
 
-É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
+É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. Na Comunidade dos Criadores, projetos guiados de criação e programação oferecem novas oportunidades de praticar essas habilidades ao longo do tempo. A assinatura mantém o acesso aos cursos e ferramentas incluídos para seguir esse caminho; um dos projetos é A Chave do Farol.
 
 Na Chave do Farol, o personagem pode pegar a chave e o farol ainda não acender. A orientação ajuda sua filha a conferir a regra: o jogo guardou que a chave foi pega? Ela muda uma parte e executa novamente para observar o efeito. A próxima tentativa tem uma coisa específica para investigar.
 
@@ -1405,7 +1405,7 @@ Num projeto, a dificuldade está no movimento; em outro, numa regra que não dis
 
 ### Para participar em casa
 
-- **Como acontece:** Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.
+- **Como acontece:** As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.
 - **O que usar:** Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.
 - **O apoio do responsável:** Estar por perto quando ela chama permite ajudar a localizar uma dúvida e uma orientação para rever.
 
@@ -1413,8 +1413,8 @@ Ela pode pausar e rever as aulas, retomando em outro momento dentro do período 
 
 A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.
 
-Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
+Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.
 
-Botão: Conhecer o treinamento
+Botão: Conhecer a Comunidade
 
 Destino: /kids/comunidade-dos-criadores/oferta

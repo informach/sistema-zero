@@ -1,10 +1,10 @@
 import { renderedPalette } from '@sistemazero/core/palette'
-import { classicShellUrlFromEnv } from '@sistemazero/core/studio/classic-shell'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
+import { classicShellUrlForHost } from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import { GeistMono } from 'geist/font/mono'
 import type { Metadata, Viewport } from 'next'
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, Silkscreen } from 'next/font/google'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { Providers } from '@/components/providers'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { lessonBodyFont, lessonDisplayFont } from '@/lib/lesson-fonts'
@@ -74,7 +74,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         suppressHydrationWarning
         className="min-h-screen bg-background text-foreground antialiased"
       >
-        <Providers previewShellUrl={classicShellUrlFromEnv(process.env)}>{children}</Providers>
+        <Providers
+          previewShellUrl={classicShellUrlForHost(
+            process.env,
+            (await headers()).get('user-agent') ?? '',
+          )}
+        >
+          {children}
+        </Providers>
       </body>
     </html>
   )

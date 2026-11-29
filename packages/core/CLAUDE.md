@@ -1,5 +1,173 @@
 # CLAUDE.md — @sistemazero/core
 
+## Conta e Planos: o estado do plano, o crédito e a régua da troca (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 3, 8.1 e 11.3 (nomes e
+assinaturas de lá; o funil, o member-shell e o Kids programam contra eles).
+- Subpath novo **`@sistemazero/core/family-plan`** (registrado no `package.json`). ⚠️ SEM zod e sem
+  importar `../commerce`: o navegador importa VALORES dele (só `../family-tier` e `../time`; o teste
+  lê o arquivo e confere). Por isso `MAX_EXTRA_PROFILES_PER_ACCOUNT` (3) nasce aqui e o
+  `@sistemazero/core/commerce` o REEXPORTA (o contrato escrevia o contrário).
+- Constantes (`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS` 300, `PLAN_CHANGE_RENEWAL_MARGIN_DAYS` 2,
+  `CODE_PLAN_EARLY_RENEWAL_DAYS` 30, `PLAN_CHANGE_REMINDER_AFTER_DAYS` 2,
+  `PLAN_CHANGE_EXPIRES_AFTER_DAYS` 30, `EXTRA_PROFILE_OFFER_SLUG`), `isExtraProfileOffer` (SKU
+  `perfil-extra`), `familyPlanRank` (código 1, Comunidade 2), as listas que viram CHECK no funil
+  (`PLAN_CHANGE_STATUSES`, `_OPEN_STATUSES`, `OLD_PLAN_CANCEL_STATES`, `PLAN_TARGET_MODES`,
+  `PLAN_TARGET_REASONS`: valor novo exige migration lá) e os tipos (`FamilyPlanOfferSummary`,
+  `FamilyPlanCurrent`, `PlanTargetQuote`, `PlanChangeView`, `FamilyPlanOptionsView`,
+  `FamilyPlanCheckoutChange` e, acréscimo, `FamilyPlanAccessItem` e `FamilyPlanSubscriptionFacts`,
+  os itens e as assinaturas que `resolveFamilyPlanCurrent` lê).
+- **`planChangeCredit`**: dias de São Paulo, `⌈pago × faltam ÷ total⌉` (total ≥ 1, faltam ≥ 0),
+  nunca acima do pago; período ou valor inválido LANÇA `RangeError` (não se inventa crédito).
+- **`planTargetQuote`**: a régua da 3.4, a primeira linha que casa decide (o JSDoc lista as 11). O
+  dia do fim é o do `paidUntil` e nunca fica no passado (a carência vira hoje). Ordem e intervalo
+  iguais, ou intervalo desconhecido: lado seguro, `scheduled` (`downgrade`). Em `not-yet`, o
+  `availableOn` leva o dia em que a renovação abre. ⚠️ A anual da Comunidade aceita cartão e Pix: a
+  cotação da oferta como vem do catálogo é a do CARTÃO; a do Pix é a mesma oferta com
+  `paymentMethods: ['pix']` (alvo pago adiantado = `one_time` ou sem `card`).
+- **`resolveFamilyPlanCurrent`**: presente não conta; plano PAGO vence o manual (sem oferta e
+  `all_kids_courses`); vence a assinatura renovando, depois o que termina mais tarde (empate: o plano
+  maior). `overdue` = `ACTIVE` com o período pago terminado num dia ANTERIOR ao de hoje (no dia da
+  renovação a cobrança pode estar a caminho). `busy` = operação pendente, cancelamento sem confirmar
+  e, do lado seguro, status fora de `ACTIVE`/`CANCELED`/`EXPIRED`. Sem `paidPeriod`, o `paidUntil` é a
+  validade da matrícula (com a carência) e a troca na hora sai `period-unknown`. Leitura incompleta
+  (mapa de SKUs nulo, oferta não lida, resumo ausente, assinatura sem resposta, avulsa sem validade)
+  = `unknown`.
+- `@sistemazero/core/commerce`: origens `{kind: 'family-plan', offerRef, changeId?}` e
+  `{kind: 'extra-profile', slot}` (1 a 3). ⚠️ Os ramos por origem precisam dos casos (funil
+  `commerceOriginKey` e `store.recover`, member-shell `originConfig` e `placeFor`: o último ramo do
+  `originConfig` lê `origin.offerRef` e não compila sem o ramo do `extra-profile`).
+- `@sistemazero/core/institutions`: `InstitutionEnrollmentView.institutionSellsCodePlan` (obrigatório:
+  o serviço preenche no `list` e no `get`), `CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES` e
+  `CodePlanEligibilityView` (a rota interna da elegibilidade).
+- Testes: `tests/family-plan.test.ts` (cada linha da régua e a ordem, o crédito e a virada da
+  meia-noite, o estado) e os casos das origens em `src/commerce/commerce.test.ts`.
+
+## O código da instituição e a inscrição da família (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md`, seção 9.3 (nomes e assinaturas
+de lá; o serviço `institutions`, o funil, o member-shell e o Kids programam contra eles).
+- `@sistemazero/core/institutions` (só acréscimos no fim): `institutionSellsCodePlan` (em uso e com
+  `codigo`), `INSTITUTION_CODE_PUBLIC_STATES` e `institutionCodePublicState` (preparando, pausada e
+  encerrada pela situação; em uso sem `codigo` = `sem-plano`; senão `disponivel`),
+  `institutionCodeStateMessage` (as frases da 7.3), `InstitutionCodePublicView` (`kind:
+  'instituicao'`; o lote 28 acrescenta `'bilhete'`), as listas da inscrição
+  (`INSTITUTION_ENROLLMENT_STATUSES`, `_OPEN_STATUSES`, `_ENDED_BY`, `ENROLLMENT_PLAN_SOURCES`,
+  `ENROLLMENT_CONFIRM_OUTCOMES`, que viram CHECK no banco do serviço), as views e os corpos
+  (`InstitutionEnrollmentView`, `...OptionsView`, `CreateInstitutionEnrollmentInput`,
+  `...CheckView`, `ConfirmInstitutionEnrollmentInput`, `...ConfirmView`).
+- **Texto:** `institutionPhrase(nome, 'sujeito' | 'de' | 'em')` põe o artigo pela PRIMEIRA palavra
+  (sem acento, minúscula) numa tabela curta (clínica, escola… feminino; colégio, projeto…
+  masculino); fora dela, sem artigo. `enrollmentAuthorization` monta a caixa e o texto da
+  autorização (com profissional, com a equipe, ou o da escola) e roda NO SERVIDOR.
+  ⚠️ Nenhuma frase usa artigo ou pronome para a criança ou o profissional (o teste varre).
+  Mudou o texto? Suba `ENROLLMENT_AUTHORIZATION_VERSION` (`inscricao-2026-12-v1`): a inscrição grava
+  versão e texto, e o serviço recusa a versão antiga.
+- `shortPersonName` (`Camila Souza Lima` → `Camila L.`), `normalizeChildName` (NFC, aparado, sem
+  caractere de controle, de 3 a 60: a MESMA régua do `PROFILE_NAME` do auth, que a rota interna de
+  criar o perfil também usa; recusa em `CHILD_NAME_ISSUE`) e `childBirthDateIssue(valor, agora)` (a
+  régua do auth: data real, não futura, menos de 18 anos pelo dia civil de São Paulo; `null` = ok).
+  Mudou o teto do nome no auth? Mude `CHILD_NAME_MAX` junto.
+- `@sistemazero/core/family-tier`: `CODE_PLAN_DEFAULT_OFFER_SLUG` (`plano-familia-codigo-mensal`),
+  `FamilyPlanProductSku` e `isFamilyPlanProductSku`, `isCodePlanOffer(oferta)` (SKU do produto ou
+  slug) e `activeFamilyPlan(itens, skusDasOfertas)` → `none | active(sku) | unknown`: presente não
+  conta, a Comunidade vence o plano pelo código, e sem plano achado com oferta não lida (ou o mapa
+  `null`) é `unknown` (quem decide nunca libera no escuro). Acerto da revisão: o item aceita
+  `accessType?`, e a matrícula sem oferta (concedida à mão) com `accessType: 'all_kids_courses'`
+  conta como a Comunidade. ⚠️ No lote 29 as vagas pagas pela escola (`sourceId` `institution:`,
+  manual e `all_kids_courses`) precisam ficar de fora (o `/commerce/access` terá de expor a origem).
+- `@sistemazero/core/commerce`: origem `{kind: 'institution-enrollment', enrollmentId}` (uuid). ⚠️
+  Os `switch` na origem precisam do caso (funil `commerceOriginKey`, member-shell `originConfig`).
+- `@sistemazero/core/skills`: `PARENT_ENTRY_COURSE` (`{courseSlug, courseTitle}` do curso para pais
+  de entrada, o mesmo das dicas do Mapa), lido pela tela "pronto" (B4).
+- Testes: `tests/institutions-enrollments.test.ts`, blocos do lote 14 em `tests/family-tier.test.ts`
+  e `tests/skills.test.ts`, e o caso da origem em `src/commerce/commerce.test.ts`.
+
+## Catálogo e compra: grupo de planos, perfil extra e meio de pagamento (29/11/2026, Famílias e Escolas, lote 13)
+
+- `@sistemazero/core/family-tier`: `EXTRA_PROFILE_PRODUCT_SKU` (`perfil-extra`) e
+  `FAMILY_TIER_NEUTRAL_PRODUCT_SKUS`: o perfil extra é NEUTRO na régua (sozinho dá `NONE`, junto do
+  plano pelo código continua `plano-pelo-codigo`; não abre Arquipélago, ranking nem Mural). O
+  espelho SQL do members exclui os mesmos SKUs. O GRUPO de planos mora aqui, uma vez só:
+  `FAMILY_PLAN_GROUP` (`plano-da-familia`), `FAMILY_PLAN_PRODUCT_SKUS` (`comunidade-dos-criadores`
+  e `plano-familia-codigo`; o perfil extra fica fora) e `familyPlanGroupOf(sku)` (o grupo ou
+  `null`). Funil e member-shell travam por ele ("nunca dois planos"); trocar de plano é do lote 15.
+- `@sistemazero/core/commerce`: `OFFER_PAYMENT_METHODS` (`pix|card|boleto`),
+  `isOfferPaymentMethodList` (1 a 3, sem repetir, só conhecidos) e `offerAllowsPaymentMethod(lista,
+  meio)` (lista ausente = todos). `CommerceCatalogOfferSchema.content` ganhou `paymentMethods?` (sem
+  repetir, pela mesma `isOfferPaymentMethodList`) e `extraProfiles?` (1 a `OFFER_MAX_EXTRA_PROFILES`
+  = 10, o teto que o catálogo também usa). ⚠️ O navegador não importa VALOR deste subpath (o `commerce-copy` do member-shell
+  repete a régua só com tipos, para o zod não ir ao bundle).
+- Testes: `tests/family-tier.test.ts` (bloco do lote 13) e `tests/commerce-payment-methods.test.ts`.
+
+## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
+
+Subpath novo `@sistemazero/core/family-tier` (registrado no `package.json`): a régua PURA do
+degrau da CONTA a partir das matrículas ATIVAS (quem chama filtra status e validade).
+- Constantes: `INSTITUTION_SOURCE_PREFIX = 'institution:'` (o `sourceId` que os lotes 16 e 29
+  gravam, `institution:<id>:...`) e `CODE_PLAN_PRODUCT_SKU = 'plano-familia-codigo'` (o SKU que o
+  lote 13 dá ao produto do plano pelo código). ⚠️ O plano é um combo e cada componente leva o SKU
+  DELE no snapshot; o que marca o plano em todas as matrículas é a oferta: slug igual ao SKU ou
+  começando por `CODE_PLAN_OFFER_SLUG_PREFIX` (`plano-familia-codigo-mensal`, `-6-meses`).
+- `familyTierOrigin` (`instituicao`, `plano-pelo-codigo`, `neutra` = as visitas ao Mural de
+  `FAMILY_TIER_NEUTRAL_COMMUNITY_REFS`, ou `outra`), `resolveFamilyTier` → `FAMILY_TIERS`
+  (`nenhum`, `instituicao`, `plano-pelo-codigo`, `completo`; vale o maior, sem somar),
+  `isFullPlanTier` (só `instituicao` e `plano-pelo-codigo` fecham) e `familyTierView`
+  (`{familyTier, fullPlan}`, o formato das respostas internas do Members).
+- ⚠️ Trava NEGATIVA: qualquer matrícula ativa `outra` mantém tudo como antes. A coorte do ranking
+  repete a régua em SQL (`members/.../gamification.repository.ts`, `countsAsOtherEntitlement`): mudou
+  aqui, mude lá. As constantes não podem ter curinga de LIKE (o teste confere).
+- Teste: `tests/family-tier.test.ts`.
+
+## Convites e pessoas da instituição (28/11/2026, Famílias e Escolas, lote 11)
+
+`@sistemazero/core/institutions` ganhou os tipos do contrato do lote 11
+(`docs/familias-e-escolas/contratos/lote-11-api.md`), lidos pelo serviço `institutions`, pelo Admin
+e pela página do convite na comunidade adulta: `INSTITUTION_PERSON_STATUSES` (`pending`,
+`expired`, `active`, `ended`, `revoked`, com `INSTITUTION_PERSON_STATUS_LABELS`),
+`InstitutionPersonView`, `INVITATION_PUBLIC_STATES` (`valid`, `expired`, `used`, `revoked` e, desde
+os acertos da revisão, `ended` e `unavailable`), `institutionReceivesPeople` (só `preparando` e
+`em_uso` recebem pessoas),
+`InvitationPublicView`, `InvitationAcceptedView`, `INSTITUTION_INVITATION_TTL_DAYS = 14`,
+`normalizeInvitationEmail` (NFC, aparado e minúsculo; `null` quando não parece e-mail ou passa de
+254) e
+`maskInvitationEmail` (a dica `pa***@exemplo.com.br`: duas letras do nome, uma quando ele é curto, e
+o domínio inteiro). Só acréscimos no fim do arquivo. Teste: `tests/institutions-invitations.test.ts`.
+
+## Vínculos com a instituição (28/11/2026, Famílias e Escolas, lote 10)
+
+`@sistemazero/core/institutions` ganhou o vocabulário do vínculo (que mora no auth, vira a claim
+`inst` do token e o cabeçalho `x-auth-institutions` da borda): `INSTITUTION_LINK_ROLES` (os papéis
+da equipe + `aluno`, com rótulos e `linkRolesFor(kind)`), `INSTITUTION_GRADES` (`ef1`…`ef9`,
+`em1`…`em3`, com rótulos; só no aluno), `INSTITUTION_LINK_STATUSES` (`pending` = aluno antes do
+bilhete, `active`, `ended`), o tipo `InstitutionLinkClaim {i, k, r, g?}` (nomes curtos: viaja no
+token), `MAX_INSTITUTION_LINK_CLAIMS = 10`, `INSTITUTION_LINKS_HEADER` e as funções puras
+`parseInstitutionLinkClaims` (recusa o que não é lista, descarta a entrada fora do formato, junta a
+repetida por instituição e papel, corta em 10; nunca lança), `formatInstitutionLinksHeader`
+(`id:tipo:papel[:ano]` por vírgula) e `parseInstitutionLinksHeader` (tolerante). ⚠️ Os ids viram
+CHECK no banco do auth (gerados destas listas): valor novo exige migration lá. Teste:
+`tests/institutions.test.ts`.
+
+## O Mapa de habilidades para a família (28/11/2026, Famílias e Escolas, lote 6)
+
+`@sistemazero/core/skills` ganhou, em cada habilidade, a dica "Como apoiar" (`support`, sem
+pronome) e a aula do curso para pais que trata do assunto (`parentLesson`: slug e título do curso,
+número e título da aula), a vista `ChildSkillsView` (semana, mês e `SkillHighlight`) e as frases
+(`sortSkillCounts`, `skillPhrase`, `skillPracticeText`, `skillTimesLabel`, `skillHighlightSentence`,
+que usa o NOME da criança, nunca pronome). Teste: `tests/skills.test.ts`.
+
+## Habilidades e a marcação nas aulas (28/11/2026, Famílias e Escolas, lote 5)
+
+`@sistemazero/core/skills`: a lista ÚNICA das seis habilidades do Mapa (`SKILL_IDS`: `planejar`,
+`dividir`, `passos`, `testar`, `persistir`, `criar`; ids que nunca mudam), cada uma com as três
+faces e os códigos da BNCC Computação (`SKILLS`; Planejar e Persistir sem código), `isSkillList`
+(de 1 a 6, sem repetir) e `SKILL_LIST_ISSUE`. A marcação `skills?` é opcional na parte
+(`LessonSection`), no objetivo (JavaScript e o esquema estrito do Python) e na questão do quiz
+(`ManifestQuiz`), conferida por `validateLessonSections`, `isLearningManifest`, `isSectionCompletion`
+e `isManifestQuiz`; a exportação do manifesto leva a da parte (objetivos e questões viajam inteiros).
+A view do aluno nunca leva o campo (as projeções são campo a campo). Teste:
+`src/learning/skills-marking.test.ts` e `tests/skills.test.ts`.
+
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
 
 Caso real do Jardim Secreto em produção: a criança guardou `temRegador = verdadeiro` dentro de
@@ -507,6 +675,7 @@ por conveniência, mas prefira o subpath. Os subpaths são declarados no campo `
 
 | Subpath | O que mora | Arquivos |
 |---|---|---|
+| `/identity` | padrão de UUID das identidades e a **lista ÚNICA de papéis** (`USER_ROLES`, `TEAM_ROLES`, `TEAM_ADMIN_ROLES`, `SUPERADMIN_ONLY`, `isUserRole`, `isTeamRole`). A borda e o auth leem daqui; papel de instituição (gestão, professor…) NÃO entra: mora no vínculo | `index` |
 | `/security` | HMAC de borda, hash, comparação constante, IP do request, rate limiter | `hmac` · `hash` · `safe-equal` · `ip` · `rate-limiter` |
 | `/logging` | logger estruturado + serialização segura de erro (redige segredos) | `logger` · `serialize-error` |
 | `/errors` | hierarquia de erros de domínio compartilhada (base do `shared/errors` dos serviços) | `domain-errors` |
@@ -515,6 +684,7 @@ por conveniência, mas prefira o subpath. Os subpaths são declarados no campo `
 | `/time` | calendário civil compartilhado, sem converter data de negócio em instante UTC | `sao-paulo` |
 | `/learning/scene` | as **45** cenas de aula: ações, catálogo, motor, avaliação, **elenco** (`cast`: nomes E figura, `actorFigure`), **cenário** (`cenario`: qual JOGO a cena retrata — o fundo, o chão e o elenco de fábrica), **caso e missão** (`setup`) e o que a cena diz de si (`readout`). ⚠️ Cena nova: checklist em "Cenas de aula" abaixo (o TS reprova o que faltar, o palco do member-shell incluído) | `actions` · `state` · `engine` · `nucleo` · `atelie` · `pistas` · `pilha` · `catalog` · `evaluate` · `readout` · `cast` · `cenario` · `questions` · `session` · `index` |
 | `/creations` | contratos puros de identidade/armazenamento compartilhados por apps e serviços | `object-deletion` · `pinta-palette-library` · `storage-keys` |
+| `/usage-time` | **tempo de uso** da área da criança (Famílias e Escolas, lote 4): o relógio por perfil com o id da aba (`advanceUsageClock`, batimento de 15 s, concessão de 20 s; só a pausa da aba que bateu por último para o relógio), a divisão pela meia-noite de São Paulo, `usageStatus` (aviso e fecho pelo limite dos pais), os últimos 7 dias e `formatUsageDuration` | `index` |
 | `/journey` | **Jornada do Criador**: currículo compartilhado de sete postos com pares 2D/3D, Poderes por quorum e seis Maestrias; projeções Kids/adulto das políticas persistidas, direitos adquiridos, critérios e recibos imutáveis. As 49 posições e tiers antigos continuam apenas para políticas históricas sem `curriculum` (ver `docs/jornada-do-criador.md`). | `creator-curriculum` · `mastery-records` · `catalog` · `kids-policy` · `kids-projection` · `kids-validation` · `kids-tools` · `kids-seed` · `adult-policy` · `state` · `index` |
 
 ## Cenas de aula (`src/learning/scene/`)

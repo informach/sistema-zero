@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import realConfig from '../../gateway.config'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { institutionsGatewayFromEnv } from '../../src/infrastructure/config/institutions-routes'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 
 const r = (o: { id: string; methods: string[]; pathPattern: string }) =>
@@ -608,4 +609,160 @@ test('Lote 7: "começaram o curso do presente" é POST staff+ do members, com co
   expect(registry.resolve('GET', '/members/admin/course-starts', 'v1')?.route.id).not.toBe(
     'members-admin-course-starts',
   )
+})
+
+test('Famílias e Escolas, lote 2: chaves dos pais por criança, conta ativa e sem papel', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const path = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/controls'
+  const get = registry.resolve('GET', path, 'v1')
+  expect(get?.route).toMatchObject({
+    id: 'members-parent-child-controls-get',
+    service: 'members',
+    authorize: { statuses: ['active'] },
+  })
+  expect(get?.route.authorize?.roles).toBeUndefined()
+  expect(get?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
+  const put = registry.resolve('PUT', path, 'v1')?.route
+  expect(put).toMatchObject({ id: 'members-parent-child-controls-put', service: 'members' })
+  expect(put?.maxBodyBytes).toBeGreaterThan(0)
+  expect(registry.resolve('POST', path, 'v1')?.route.id).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 4: tempo de uso (batimento, leitura do dia e a dos pais)', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const heartbeat = registry.resolve('POST', '/members/usage/heartbeat', 'v1')?.route
+  expect(heartbeat).toMatchObject({ id: 'members-usage-heartbeat', service: 'members' })
+  expect(heartbeat?.authorize?.roles).toBeUndefined()
+  expect(heartbeat?.maxBodyBytes).toBeGreaterThan(0)
+  expect(registry.resolve('GET', '/members/usage/today', 'v1')?.route.id).toBe(
+    'members-usage-today',
+  )
+  const usage = '/members/parents/children/4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010/usage'
+  const parent = registry.resolve('GET', usage, 'v1')
+  expect(parent?.route.id).toBe('members-parent-child-usage')
+  expect(parent?.params.profileId).toBe('4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010')
+  expect(registry.resolve('PUT', usage, 'v1')?.route.id).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 6: a cobertura do Mapa de habilidades é da equipe e só leitura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const route = registry.resolve('GET', '/members/admin/skills/coverage', 'v1')?.route
+  expect(route).toMatchObject({
+    id: 'members-admin-skills-coverage',
+    service: 'members',
+    authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+  })
+  expect(registry.resolve('POST', '/members/admin/skills/coverage', 'v1')?.route.id).not.toBe(
+    'members-admin-skills-coverage',
+  )
+})
+
+test('Famílias e Escolas, lote 7: retorno da moderação e pedido de revisão, conta ativa e sem papel', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path, routeId] of [
+    ['GET', '/hub/my-moderation', 'hub-my-moderation'],
+    ['POST', '/hub/my-moderation/seen', 'hub-my-moderation-seen'],
+    ['POST', `/hub/threads/${id}/appeal`, 'hub-thread-appeal'],
+    ['POST', `/hub/comments/${id}/appeal`, 'hub-comment-appeal'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect(route).toMatchObject({
+      id: routeId,
+      service: 'hub',
+      authorize: { statuses: ['active'] },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+  }
+  // A fila dos pedidos cai nos curingas da equipe (ler staff+, decidir admin+).
+  expect(registry.resolve('GET', '/hub/admin/appeals', 'v1')?.route.id).toBe('hub-admin-read')
+  expect(registry.resolve('POST', `/hub/admin/appeals/${id}/resolve`, 'v1')?.route.id).toBe(
+    'hub-admin-write',
+  )
+})
+
+test('Famílias e Escolas, lote 15: cancelar da troca de plano não colide com a leitura da assinatura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const cancel = registry.resolve('POST', `/subscriptions/${id}/cancel`, 'v1')
+  expect(cancel?.route).toMatchObject({
+    id: 'member-checkout-subscription-cancel',
+    service: 'payments',
+    auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+    upstreamAuth: 'resign',
+    timeoutMs: 35_000,
+    rateLimit: { max: 120, by: 'principal' },
+  })
+  expect(cancel?.route.maxBodyBytes).toBeLessThanOrEqual(1024)
+  // S2S: a trilha fica na auditoria de cancelamento do payments, não no `audit` da borda.
+  expect(cancel?.route.audit).toBeUndefined()
+  expect(cancel?.params.id).toBe(id)
+  // A leitura continua no GET de sempre; o POST `/:id` e o GET `/:id/cancel` não existem.
+  expect(registry.resolve('GET', `/subscriptions/${id}`, 'v1')?.route.id).toBe(
+    'member-checkout-subscription-state',
+  )
+  expect(registry.resolve('GET', `/subscriptions/${id}/cancel`, 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', `/subscriptions/${id}`, 'v1')).toBeUndefined()
+  expect(registry.resolve('DELETE', `/subscriptions/${id}`, 'v1')).toBeUndefined()
+  // O checkout recorrente segue no POST exato.
+  expect(registry.resolve('POST', '/subscriptions', 'v1')?.route.id).toBe(
+    'payments-subscriptions-create',
+  )
+})
+
+test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não colidem com as reais', () => {
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path, routeId] of [
+    // O literal `options` vence o `:id` no GET.
+    ['GET', '/institutions/enrollments/options', 'institutions-enrollment-options'],
+    ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
+    ['GET', '/institutions/enrollments', 'institutions-enrollment-list'],
+    // O POST exato e os POST de `/:id/child|end`.
+    ['POST', '/institutions/enrollments', 'institutions-enrollment-create'],
+    ['POST', `/institutions/enrollments/${id}/child`, 'institutions-enrollment-child'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
+    ['POST', '/institutions/codes/lookup', 'institutions-code-lookup'],
+    ['POST', '/institutions/internal/codes/lookup', 'institutions-internal-code-lookup'],
+    ['POST', '/institutions/internal/enrollments/check', 'institutions-internal-enrollment-check'],
+    [
+      'POST',
+      '/institutions/internal/enrollments/confirm',
+      'institutions-internal-enrollment-confirm',
+    ],
+    // `/auth/internal/profiles` (POST exato) não colide com o perfil público (GET) nem com o dono.
+    ['POST', '/auth/internal/profiles', 'auth-internal-profiles-create'],
+    ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
+    ['GET', `/auth/internal/profiles/${id}/public`, 'auth-internal-profile-public'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  // O que não foi declarado continua sem rota.
+  for (const [method, path] of [
+    ['POST', '/institutions/enrollments/options'],
+    ['GET', `/institutions/enrollments/${id}/end`],
+    ['DELETE', `/institutions/enrollments/${id}`],
+    ['GET', '/auth/internal/profiles'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
 })

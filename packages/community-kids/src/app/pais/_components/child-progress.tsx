@@ -27,6 +27,7 @@ import { ChecklistPills, checklistItems } from '@/components/kids/creator-journe
 import { GameCardDialog } from '@/components/kids/game-card-dialog'
 import { levelInfo } from '@/lib/level-info'
 import type { ChildDashboardView, ChildWeekGameView } from '@/lib/types'
+import { SkillsMonthCard } from './child-skills'
 import { LevelChip, SECONDARY_ACTION, StatTile, StatusChip } from './parent-ui'
 import { type ChildrenStats, statsFor } from './use-children-stats'
 
@@ -338,6 +339,7 @@ export function ChildProgress({
         ) : child ? (
           <>
             <WeekCard child={child} />
+            <SkillsMonthCard child={child} />
             <JourneyCard child={child} />
           </>
         ) : (

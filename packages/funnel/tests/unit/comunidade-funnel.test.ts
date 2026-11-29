@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { COMPARTILHAMENTO } from '../../src/content/compartilhamento'
 import { COMUNIDADE_DOS_CRIADORES } from '../../src/funnels/comunidade-dos-criadores'
 import { COMUNIDADE_PRECO_FALLBACK } from '../../src/funnels/comunidade-dos-criadores/content'
 import { PAGINA_9A17 } from '../../src/funnels/comunidade-dos-criadores/oferta/pagina-9a17'
@@ -55,7 +56,18 @@ describe('registro do funil Comunidade dos Criadores', () => {
     expect(f.seoTitle).toBe(PAGINA_9A17.seoTitle)
     expect(f.seoDescription).toBe(PAGINA_9A17.description)
     expect(f.seoTitle).not.toMatch(/—|·/)
-    expect(f.seoTitle).toContain('habilidades cognitivas para a vida')
+    expect(f.seoTitle).toContain('aprender a pensar criando jogos')
+    expect(`${f.seoTitle} ${f.seoDescription}`).not.toMatch(
+      /cognitiv|funções executivas|treinamento|treino/i,
+    )
+    // O corpo inteiro da página e os textos de compartilhamento seguem a promessa nova (lote 8).
+    expect(JSON.stringify(PAGINA_9A17)).not.toMatch(
+      /cognitiv|funções executivas|treinamento|\btreinar\b|\btreino\b/i,
+    )
+    for (const texto of Object.values(COMPARTILHAMENTO))
+      expect(JSON.stringify(texto)).not.toMatch(
+        /cognitiv|funções executivas|treinamento|\btreinar\b|\btreino\b/i,
+      )
     expect(f.seoDescription).toContain('5 a 17 anos')
     // Preço é dinâmico no catálogo: nunca fixo em metadado estático.
     expect(f.seoDescription).not.toContain('R$')

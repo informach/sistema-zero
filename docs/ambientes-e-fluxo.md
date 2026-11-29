@@ -241,6 +241,21 @@ dele depois que o id do serviço entra no mapa `SVC_ID` de `ci.yml`. O serviço 
 merge que o declara (o gate do staging recusa criar), na ordem do
 `packages/palco-gravacao/README.md`.
 
+### Instituições (só no staging, por enquanto)
+
+`institutions` (28/11/2026, porta 3016, schema `institutions`) segue o mesmo caminho: definição em
+`.railway/staging-services/institutions.json`, variáveis do serviço em `.railway/variables.ts` e as
+do gateway (`INSTITUTIONS_URL`, `INSTITUTIONS_INTERNAL_TOKEN`) só na lista do staging. A produção
+não ganha o serviço nem as variáveis, e o gateway sem `INSTITUTIONS_URL` fica como era. Ordem: criar
+o serviço no painel do staging (repositório na branch `staging`, sem diretório raiz) com as
+variáveis listadas, criar as duas variáveis no `api-gateway` do staging e a variável de repositório
+`RAILWAY_INSTITUTIONS_SERVICE_ID` com o id do serviço, e só então integrar o commit que o declara.
+Desde o lote 11 (28/11/2026) o serviço também chama a borda como consumidor HMAC `institutions`
+(vínculos no auth e e-mail do convite): `GATEWAY_URL`, `INSTITUTIONS_HMAC_SECRET` e `COMMUNITY_URL`
+no serviço, e `INSTITUTIONS_HMAC_SECRET` (o mesmo valor) no `api-gateway` do staging, criadas antes
+do push.
+Com a variável de repositório vazia, o CI não faz deploy do serviço.
+
 ## Custo do staging
 
 O staging roda 24/7 (≈ dobra o uso do Railway). O recurso nativo de economia

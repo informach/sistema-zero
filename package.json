@@ -92,6 +92,8 @@
     "start:helpdesk-app": "bun run --filter @sistemazero/helpdesk-app start",
     "typecheck:helpdesk-app": "bun run --filter @sistemazero/helpdesk-app typecheck",
     "test:helpdesk-app": "bun run --filter @sistemazero/helpdesk-app test",
+    "dev:institutions": "bun run --filter @sistemazero/institutions dev",
+    "test:institutions": "bun run --filter @sistemazero/institutions test",
     "lesson-theme:gen": "bun packages/ui/scripts/lesson-theme.mjs packages/community/src/app/globals.css packages/community/src/app/globals.generated.css",
     "lesson-theme:check": "bun packages/ui/scripts/lesson-theme.mjs packages/community/src/app/globals.css packages/community/src/app/globals.generated.css --check"
   },

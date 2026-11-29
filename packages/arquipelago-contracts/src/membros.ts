@@ -234,6 +234,22 @@ export const SaldoDosMembrosSchema = z.strictObject({
 export type SaldoDosMembros = z.infer<typeof SaldoDosMembrosSchema>
 
 /**
+ * `GET /members/internal/arquipelago/degrau?accountId=` (29/11/2026, Famílias e Escolas, lote 12):
+ * o degrau da família da CONTA (`@sistemazero/core/family-tier`). `planoCompleto: false` = só
+ * matrículas da instituição e/ou do plano pelo código: o jogo fecha. Só o serviço do jogo lê
+ * (o jogo compilado não conhece este formato).
+ *
+ * ⚠️ `z.object`, NÃO estrito, de propósito: o serviço do jogo falha ABERTO quando a leitura não
+ * passa no formato, então um campo novo que o Members acrescente reabriria o jogo para todos.
+ * Campo a mais é ignorado; só a falta ou o tipo errado de `planoCompleto` conta como falha.
+ */
+export const DegrauDosMembrosSchema = z.object({
+  degrau: z.string().min(1).max(40),
+  planoCompleto: z.boolean(),
+})
+export type DegrauDosMembros = z.infer<typeof DegrauDosMembrosSchema>
+
+/**
  * `GET /members/internal/arquipelago/quarto?userId=&audience=` (29/10/2026): o quarto de UM perfil
  * como o Meu quarto dele mostra (o estado conferido contra o que ele tem), para a visita de um
  * irmão. Quem pode ver é o serviço do jogo que decide antes de perguntar.

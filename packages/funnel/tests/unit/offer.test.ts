@@ -140,3 +140,44 @@ describe('oferta da página: a principal do produto no catálogo (sem env, 25/11
     )
   })
 })
+
+describe('lote 14: o plano pelo código nunca abre no checkout público', () => {
+  test('o slug do plano não é cobrado nem abre pela página, nem marcado no Admin', async () => {
+    const gw = createFakeGateway()
+    gw.setProductPrimary('cade-todo-mundo', 'cade-1-ano')
+    gw.setOfferConfig('cade-1-ano', {
+      productSku: 'cade-todo-mundo',
+      altOffer: { slug: 'plano-familia-codigo-mensal' },
+    })
+    // Mesmo marcada para a página e com o SKU da página, a oferta com o slug do plano é recusada.
+    gw.setOfferConfig('plano-familia-codigo-mensal', {
+      productSku: 'cade-todo-mundo',
+      pageSellable: true,
+    })
+    expect(await isPageOffer(gw.gateway, CADE, 'plano-familia-codigo-mensal')).toBe(false)
+    expect(await isPageOffer(gw.gateway, CADE, 'plano-familia-codigo-6-meses')).toBe(false)
+    expect((await resolvePageOffer(gw.gateway, CADE, 'plano-familia-codigo-mensal'))?.slug).toBe(
+      'cade-1-ano',
+    )
+    expect(await pageForOffer(gw.gateway, 'plano-familia-codigo-mensal', 'kids')).toBeNull()
+  })
+
+  test('a oferta de outro slug com o SKU do plano pelo código também fica de fora', async () => {
+    const gw = createFakeGateway()
+    gw.setProductPrimary('cade-todo-mundo', 'cade-1-ano')
+    gw.setOfferConfig('cade-1-ano', { productSku: 'cade-todo-mundo' })
+    gw.setOfferConfig('plano-especial', {
+      productSku: 'plano-familia-codigo',
+      pageSellable: true,
+    })
+    expect(await isPageOffer(gw.gateway, CADE, 'plano-especial')).toBe(false)
+    expect(await pageForOffer(gw.gateway, 'plano-especial', 'kids')).toBeNull()
+  })
+
+  test('a principal do produto com o slug do plano: a página fica indisponível', async () => {
+    const gw = createFakeGateway()
+    gw.setProductPrimary('cade-todo-mundo', 'plano-familia-codigo-mensal')
+    expect(await resolvePageOffer(gw.gateway, CADE)).toBeNull()
+    expect(await isPageOffer(gw.gateway, CADE, 'plano-familia-codigo-mensal')).toBe(false)
+  })
+})

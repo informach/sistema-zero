@@ -1015,52 +1015,19 @@ describe('Missões — progresso derivado + claim', () => {
 })
 
 describe('Streak-freeze + férias', () => {
-  test('1ª atividade do mês dá 1 freeze grátis; comprar debita 80 e +1; sem saldo → 402', async () => {
+  test('1ª atividade do mês dá 1 freeze grátis; a compra com moedas foi aposentada (410)', async () => {
     const { app, gamification } = buildApp()
     await seedCoins(gamification, 100)
     const me = await readJson(await getMe(app))
     expect(me.streak.freezesAvailable).toBe(1) // grátis do mês
 
-    const buy = await readJson(await buyFreeze(app))
-    expect(buy).toEqual({ freezes: 2, balance: 20 }) // 100 - 80
-
-    // saldo 20 < 80 → 402
-    expect((await buyFreeze(app)).status).toBe(402)
-  })
-
-  test('compra continua possível quando um protetor comprado é consumido', async () => {
-    const { app, gamification } = buildApp()
-    await seedCoins(gamification, 200)
-    const key = `${USER}:adult`
-    const seeded = gamification.profiles.get(key)
-    gamification.profiles.set(key, { ...(seeded as NonNullable<typeof seeded>), coinBalance: 200 })
-
-    const first = await readJson(await buyFreeze(app))
-    expect(first).toEqual({ freezes: 2, balance: 120 })
-
-    const profile = gamification.profiles.get(key)
-    expect(profile?.streakFreezes).toBe(2)
-    gamification.profiles.set(key, {
-      ...(profile as NonNullable<typeof profile>),
-      streakFreezes: 1,
-    })
-
-    const second = await readJson(await buyFreeze(app))
-    expect(second).toEqual({ freezes: 2, balance: 40 })
-  })
-
-  test('idempotency-key explícita evita cobrança duplicada no retry da compra de freeze', async () => {
-    const { app, gamification } = buildApp()
-    await seedCoins(gamification, 200)
-    const key = `${USER}:adult`
-    const seeded = gamification.profiles.get(key)
-    gamification.profiles.set(key, { ...(seeded as NonNullable<typeof seeded>), coinBalance: 200 })
-
-    const first = await readJson(await buyFreeze(app, 'buy-freeze-click-1'))
-    expect(first).toEqual({ freezes: 2, balance: 120 })
-
-    const retry = await readJson(await buyFreeze(app, 'buy-freeze-click-1'))
-    expect(retry).toEqual({ freezes: 2, balance: 120 })
+    // Famílias e Escolas, lote 3: sem mecanismo pago que force o retorno (ECA Digital).
+    const res = await buyFreeze(app)
+    expect(res.status).toBe(410)
+    expect((await readJson(res)).error.code).toBe('STREAK_FREEZE_RETIRED')
+    const after = await readJson(await getMe(app))
+    expect(after.streak.freezesAvailable).toBe(1)
+    expect(after.coins.balance).toBe(me.coins.balance)
   })
 
   test('agendar férias reflete em onVacation/vacationUntil; null limpa; inválida → 400', async () => {

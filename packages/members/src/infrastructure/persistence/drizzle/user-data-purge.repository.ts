@@ -39,6 +39,7 @@ import {
   masterySubmissions,
   missionClaims,
   moradaHouses,
+  parentControls,
   parentReportPrefs,
   parentReportsSent,
   pensaExecutionEvents,
@@ -65,6 +66,8 @@ import {
   studioSubmissions,
   teacherBroadcastRecipients,
   teacherThreads,
+  usageTimeClocks,
+  usageTimeDays,
   userBadges,
   xpEvents,
   zappyConversations,
@@ -602,6 +605,19 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(pensaProviderUsage).where(eq(pensaProviderUsage.accountId, accountId))
       await tx.delete(parentReportsSent).where(eq(parentReportsSent.accountId, accountId))
       await tx.delete(parentReportPrefs).where(eq(parentReportPrefs.accountId, accountId))
+      // Famílias e Escolas: as chaves dos pais (lote 2) e o tempo de uso (lote 4), por conta e
+      // por perfil (o perfil-padrão das contas antigas tem o id da própria conta).
+      await tx
+        .delete(parentControls)
+        .where(or(eq(parentControls.accountId, accountId), inArray(parentControls.userId, userIds)))
+      await tx
+        .delete(usageTimeDays)
+        .where(or(eq(usageTimeDays.accountId, accountId), inArray(usageTimeDays.userId, userIds)))
+      await tx
+        .delete(usageTimeClocks)
+        .where(
+          or(eq(usageTimeClocks.accountId, accountId), inArray(usageTimeClocks.userId, userIds)),
+        )
     })
   }
 }

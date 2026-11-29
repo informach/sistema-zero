@@ -188,6 +188,32 @@ test('canonical timeline: the initial published policy retains the eight rank id
     expect(container.textContent).toContain(label)
 })
 
+test('cartão da Jornada: a sequência escondida pelos pais tira a frase e a pílula do fogo', () => {
+  const gam = gamification(journey())
+  const visible = render(<CreatorJourneyCard gamification={gam} />)
+  expect(visible.container.textContent).toContain('Fogo de hoje garantido')
+  expect(visible.container.textContent).toContain('1 dia')
+  visible.unmount()
+  const hidden = render(
+    <CreatorJourneyCard
+      gamification={{
+        ...gam,
+        parentControls: {
+          aiChat: true,
+          streak: false,
+          clube: true,
+          ranking: true,
+          dailyLimitMinutes: null,
+          limitWarning: true,
+        },
+      }}
+    />,
+  )
+  expect(hidden.container.textContent?.includes('Fogo de hoje')).toBe(false)
+  expect(hidden.container.textContent?.includes('1 dia')).toBe(false)
+  expect(hidden.container.textContent).toContain('25 XP')
+})
+
 test('canonical card: missing policy does not use the nullable badge fallback', () => {
   const { container } = render(<CreatorJourneyCard gamification={gamification(null)} />)
   expect(container.textContent).toContain('Não foi possível consultar sua jornada agora')

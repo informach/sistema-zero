@@ -14,19 +14,30 @@ import { json, jsonError, safeJson } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
 import { resolveCharge } from './catalog'
 import type { CheckoutDeps } from './checkout'
+import {
+  checkoutPlanChange,
+  type FamilyPlanDeps,
+  type FamilyPlanGuard,
+  familyPlanGuards,
+  handlePlanChange,
+  PlanChangeDataSchema,
+  planOptions,
+} from './family-plan'
+import { enrollExistingPlan, institutionOriginGuard } from './institution-enrollment'
 import { chargeMemberCheckout } from './member-commerce-charge'
 import { memberCheckoutState } from './member-commerce-state'
 import type { MemberCommerceStore } from './member-commerce-store'
 import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
 
+const accountSchema = z.strictObject({
+  userId: z.uuid(),
+  email: z.email(),
+  name: z.string().min(1).max(200),
+  phone: z.string().max(30).optional(),
+  audience: z.enum(['kids', 'adult']),
+})
 const inputSchema = z.strictObject({
-  account: z.strictObject({
-    userId: z.uuid(),
-    email: z.email(),
-    name: z.string().min(1).max(200),
-    phone: z.string().max(30).optional(),
-    audience: z.enum(['kids', 'adult']),
-  }),
+  account: accountSchema,
   origin: CommerceOriginSchema,
   offerRef: z
     .string()
@@ -37,6 +48,9 @@ const inputSchema = z.strictObject({
   place: z.string().max(48).optional(),
   data: z.record(z.string(), z.unknown()).optional(),
 })
+/** Lote 15: as ações da tela Planos têm corpo próprio (sem origem nem oferta). */
+const planOptionsSchema = z.strictObject({ account: accountSchema })
+const planChangeSchema = z.strictObject({ account: accountSchema, data: PlanChangeDataSchema })
 export interface MemberCommerceDeps {
   internalToken: string
   repo: FunnelRepo
@@ -46,6 +60,47 @@ export interface MemberCommerceDeps {
   funnelUrl: string
   termsForOffer: (offer: CommerceCatalogOffer, audience: 'kids' | 'adult') => CheckoutTerms | null
   defaultOfferRef?: (audience: 'kids' | 'adult') => string | undefined | Promise<string | undefined>
+  /** Lote 15: falha de dinheiro da troca de plano (erro alertável, acerto 3). Sem ele, vai ao log. */
+  alert?: (event: string, meta?: Record<string, unknown>) => void
+  /** Lote 15: o relógio da régua da troca (testes). */
+  now?: () => Date
+  /** Lote 15: o prazo total da leitura do plano da família (testes). */
+  familyPlanDeadlineMs?: number
+}
+
+function familyPlanDeps(deps: MemberCommerceDeps): FamilyPlanDeps {
+  return {
+    gateway: deps.gateway,
+    repo: deps.repo,
+    store: deps.store,
+    log: deps.checkout.log,
+    alert: deps.alert,
+    now: deps.now,
+    deadlineMs: deps.familyPlanDeadlineMs,
+  }
+}
+
+/**
+ * As ações da tela Planos (lote 15, seção 11.3), antes do esquema genérico: `plan-options` (a
+ * leitura) e `plan-change` (guardar, mudar ou desistir do pedido). Só na conta Kids (adulto: 404).
+ */
+async function handlePlanAction(
+  request: Request,
+  action: 'plan-options' | 'plan-change',
+  deps: MemberCommerceDeps,
+): Promise<Response> {
+  const body = await safeJson(request)
+  if (action === 'plan-options') {
+    const parsed = planOptionsSchema.safeParse(body)
+    if (!parsed.success) return jsonError('Pedido inválido.', 400, 'BAD_REQUEST')
+    if (parsed.data.account.audience !== 'kids')
+      return jsonError('Ação inválida.', 404, 'NOT_FOUND')
+    return json(await planOptions(familyPlanDeps(deps), parsed.data.account))
+  }
+  const parsed = planChangeSchema.safeParse(body)
+  if (!parsed.success) return jsonError('Pedido inválido.', 400, 'BAD_REQUEST')
+  if (parsed.data.account.audience !== 'kids') return jsonError('Ação inválida.', 404, 'NOT_FOUND')
+  return handlePlanChange(familyPlanDeps(deps), parsed.data.account, parsed.data.data)
 }
 
 /** Entrada S2S: identidade e oferta vêm do BFF, depois de conferir sessão e origem publicada. */
@@ -67,9 +122,16 @@ export async function handleMemberCommerce(
       'restart',
       'default-offer',
       'quote',
+      // Lote 14: a família com o plano da família ativo inscreve pelo código sem pagar.
+      'enroll-existing-plan',
+      // Lote 15: a tela Planos.
+      'plan-options',
+      'plan-change',
     ].includes(action)
   )
     return jsonError('Ação inválida.', 404, 'NOT_FOUND')
+  if (action === 'plan-options' || action === 'plan-change')
+    return handlePlanAction(request, action, deps)
   const parsed = inputSchema.safeParse(await safeJson(request))
   if (!parsed.success) return jsonError('Pedido inválido.', 400, 'BAD_REQUEST')
   const input = parsed.data
@@ -95,6 +157,16 @@ export async function handleMemberCommerce(
       parsedOffer.data.product.audience === input.account.audience
       ? json({ offer: parsedOffer.data })
       : jsonError('Oferta indisponível.', 503, 'OFFER_UNAVAILABLE')
+  }
+  if (action === 'enroll-existing-plan') {
+    // O plano pelo código é da área Kids: a inscrição não existe na conta adulta.
+    if (input.account.audience !== 'kids')
+      return jsonError('Inscrição não encontrada.', 404, 'NOT_FOUND')
+    return enrollExistingPlan(
+      deps.gateway,
+      { origin: input.origin, accountId: input.account.userId },
+      { log: deps.checkout.log },
+    )
   }
   const owned =
     action === 'recover'
@@ -134,6 +206,8 @@ export async function handleMemberCommerce(
       saved,
       checkoutDeps(checkout),
       deps.funnelUrl,
+      undefined,
+      await checkoutPlanChange(deps.store.planChanges, checkout),
     )
     // Poll/webhook podem concluir a entrega depois de uma falha local no despacho.
     // A confirmação completa permite remover o token sem reenviar a criação.
@@ -179,6 +253,31 @@ export async function handleMemberCommerce(
   const offer = offerParsed.data
   if (offer.product.audience !== input.account.audience || offer.product.status !== 'active')
     return jsonError('Oferta não disponível.', 404, 'OFFER_UNAVAILABLE')
+  // Lote 14 (seção 3.2): o plano pelo código só é vendido com uma inscrição pagável de
+  // instituição, e a inscrição só aceita esse plano. Tudo ANTES da cotação, dos termos, do
+  // `prepare` e da trava (`chargeMemberCheckout`): nenhuma chamada HTTP acontece lá dentro. O
+  // `pay` com `resume` (cobrança já despachada) e o `status` não passam aqui: o dinheiro já está
+  // em curso.
+  // Lote 15: as guardas da tela Planos e do perfil extra, também ANTES de tudo (leem o estado do
+  // plano da família, a elegibilidade e a cotação); a trava só grava o que elas decidiram.
+  let guard: FamilyPlanGuard | null = null
+  if (action !== 'status' && !(action === 'pay' && input.data?.resume === true)) {
+    const refused = await institutionOriginGuard(deps.gateway, {
+      origin: input.origin,
+      offer,
+      accountId: input.account.userId,
+    })
+    if (refused) return refused
+    const outcome = await familyPlanGuards(familyPlanDeps(deps), {
+      action,
+      origin: input.origin,
+      offer,
+      account: input.account,
+      data: input.data,
+    })
+    if ('refused' in outcome) return outcome.refused
+    guard = outcome.guard
+  }
   if (action === 'quote') return quoteMemberOffer(deps, offer, input.data?.couponCode)
   const terms = offer.content?.checkoutTerms ?? deps.termsForOffer(offer, input.account.audience)
   if (!terms)
@@ -238,9 +337,15 @@ export async function handleMemberCommerce(
           'SUBSCRIPTION_EXISTS',
         )
     }
+    // Lote 15: o pagamento encerrado devolve a troca desta compra (na hora: `canceled`; o pedido
+    // guardado volta a `scheduled`), para a nova tentativa gravar a sua.
+    if (guard?.kind === 'family-plan') await deps.store.planChanges.releasePaying(previous.id)
     replace = true
   } else if (action === 'inspect' && previous?.paidAt && previous.membersGrantedAt) {
-    if (previous.subscriptionId) {
+    // Lote 15: a renovação antecipada dos 6 meses e a vaga seguinte do perfil extra trocam o
+    // checkout pago mesmo com o acesso dele ainda valendo (a guarda já conferiu).
+    if (guard?.replacePaidCheckout) replace = true
+    else if (previous.subscriptionId) {
       const sub = await deps.gateway.getSubscription(previous.subscriptionId)
       const state = z.object({ status: z.string() }).safeParse(sub.body)
       replace =
@@ -267,6 +372,7 @@ export async function handleMemberCommerce(
         termsVersion: terms.version,
       },
       replaceCheckoutId: checkout.id,
+      ...(guard?.resetOriginKeys ? { resetOriginKeys: true } : {}),
     })
   }
   if (action === 'pay')
@@ -280,7 +386,12 @@ export async function handleMemberCommerce(
       deps.store,
       deps.funnelUrl,
       place,
+      guard,
     )
+  // Lote 15: a troca na hora já gravada (pagamento em curso) vence a cotação de agora.
+  const planChange =
+    (await checkoutPlanChange(deps.store.planChanges, checkout)) ??
+    (guard?.planChange?.kind === 'now' ? guard.planChange.checkout : null)
   return memberCheckoutState(
     checkout,
     contact,
@@ -288,6 +399,7 @@ export async function handleMemberCommerce(
     checkoutDeps(checkout),
     deps.funnelUrl,
     checkout.pendingRequest ? checkout.presentation : presentation,
+    planChange,
   )
 }
 

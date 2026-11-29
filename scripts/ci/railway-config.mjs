@@ -20,6 +20,8 @@ const applicationNames = new Set([
   'helpdesk',
   'helpdesk-app',
   'hub',
+  // Só no staging por enquanto (`.railway/staging-services/`).
+  'institutions',
   'marketing',
   'marketing-app',
   'members',

@@ -88,6 +88,76 @@ export interface CreateReportInput {
   now: Date
 }
 
+// ── Retorno da moderação e recurso (Famílias e Escolas, lote 7) ──
+export type AppealStatus = 'open' | 'accepted' | 'denied'
+
+/** Recurso de quem teve a publicação tirada do ar (um por publicação). */
+export interface AppealRecord {
+  id: string
+  targetType: ModeratableTarget
+  targetId: string
+  spaceId: string
+  spaceAudience: 'adult' | 'kids'
+  authorId: string
+  authorAccountId: string | null
+  authorDisplayName: string | null
+  message: string
+  status: AppealStatus
+  resolvedBy: string | null
+  resolvedAt: Date | null
+  resolutionNote: string | null
+  createdAt: Date
+  /** O conteúdo com o contexto (só na fila da equipe; null se sumiu). */
+  content: ReportedContent | null
+  /** O motivo e a data da remoção gravados no conteúdo. */
+  moderationReason: string | null
+  moderatedAt: Date | null
+}
+
+export interface CreateAppealInput {
+  targetType: ModeratableTarget
+  targetId: string
+  spaceId: string
+  spaceAudience: 'adult' | 'kids'
+  authorId: string
+  authorAccountId: string | null
+  authorDisplayName: string | null
+  message: string
+  now: Date
+}
+
+/** Uma denúncia vista por quem a fez: a própria razão e o estado do conteúdo de agora. */
+export interface ReporterReportRow {
+  id: string
+  targetType: ModeratableTarget
+  reason: string
+  status: ReportStatus
+  createdAt: Date
+  resolvedAt: Date | null
+  /** O que a equipe decidiu (null = aberta ou denúncia anterior ao lote 7). */
+  outcome: 'removed' | 'handled' | 'kept' | null
+  /** Estado de agora do conteúdo denunciado (null = não existe mais); reserva das antigas. */
+  contentStatus: ContentStatus | null
+}
+
+/** Uma publicação do próprio autor que a equipe moderou. */
+export interface AuthorModeratedRow {
+  targetType: ModeratableTarget
+  targetId: string
+  status: ContentStatus
+  title: string | null
+  body: string
+  isShowcase: boolean
+  moderatedAt: Date
+  moderationReason: string | null
+  appeal: {
+    status: AppealStatus
+    createdAt: Date
+    resolvedAt: Date | null
+    resolutionNote: string | null
+  } | null
+}
+
 export interface CreateMuteBanInput {
   userId: string
   spaceId: string
@@ -157,4 +227,51 @@ export interface ModerationRepository {
 
   // ── Auditoria ──
   logAction(input: ModerationActionInput): Promise<void>
+
+  // ── Retorno e recurso (lote 7) ──
+  /** Grava no conteúdo quando a equipe o moderou e o motivo (o autor lê). */
+  recordContentModeration(
+    target: ModeratableTarget,
+    id: string,
+    reason: string | null,
+    at: Date,
+  ): Promise<void>
+  /** Fecha as denúncias abertas do conteúdo (a equipe agiu sobre ele). Devolve quantas. */
+  resolveOpenReportsForTarget(
+    target: ModeratableTarget,
+    id: string,
+    resolvedBy: string,
+    at: Date,
+  ): Promise<number>
+  listReportsByReporter(reporterId: string, limit: number): Promise<ReporterReportRow[]>
+  listModeratedByAuthor(authorId: string, limit: number): Promise<AuthorModeratedRow[]>
+  /** `null` = a publicação já tem recurso (um por publicação). */
+  createAppeal(input: CreateAppealInput): Promise<AppealRecord | null>
+  listAppeals(opts: {
+    status?: AppealStatus
+    audience?: 'adult' | 'kids'
+    spaceId?: string
+    limit: number
+    offset: number
+  }): Promise<{ items: AppealRecord[]; total: number }>
+  findAppealById(id: string): Promise<AppealRecord | null>
+  /** Fecha (negado, sem nota) o pedido aberto do conteúdo apagado. */
+  closeOpenAppealForTarget(
+    target: ModeratableTarget,
+    id: string,
+    resolvedBy: string,
+    at: Date,
+  ): Promise<boolean>
+  /** Corrige um pedido já aceito que não pôde voltar ao ar (conteúdo apagado no meio). */
+  reviseAcceptedAppeal(id: string, status: 'denied', note: string | null): Promise<boolean>
+  /** Só um recurso aberto muda (condicional); `false` = já resolvido ou inexistente. */
+  resolveAppeal(
+    id: string,
+    status: 'accepted' | 'denied',
+    resolvedBy: string,
+    note: string | null,
+    at: Date,
+  ): Promise<boolean>
+  getModerationSeenAt(userId: string): Promise<Date | null>
+  markModerationSeen(userId: string, at: Date): Promise<void>
 }

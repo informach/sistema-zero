@@ -5,6 +5,10 @@ import {
   withStudioPublishedProCsp,
   withStudioPythonCsp,
 } from '@sistemazero/core/studio/runtime-csp'
+import {
+  CLASSIC_SHELL_HOST_PATH,
+  classicShellHostHeaders,
+} from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import type { NextConfig } from 'next'
 
 // Raiz do MONOREPO: o file tracing do standalone precisa enxergar o workspace
@@ -208,6 +212,12 @@ const nextConfig: NextConfig = {
         // Os nomes das artes exportadas incluem o hash dos próprios bytes.
         source: '/edisvg/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      // Última regra: somente a página fixa da casca aceita a própria origem.
+      // Não herdar a CSP das aulas: o jogo já traz a sua política no sandbox opaco.
+      {
+        source: CLASSIC_SHELL_HOST_PATH,
+        headers: Object.entries(classicShellHostHeaders()).map(([key, value]) => ({ key, value })),
       },
     ]
   },

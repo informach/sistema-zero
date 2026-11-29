@@ -1650,9 +1650,11 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     const path = '/auth/internal/profiles/ownership'
     const headers = { 'x-internal-token': INTERNAL_TOKEN }
     expect((await app.handle(post(path, { accountId, profileId }))).status).toBe(401)
+    // `name` é o nome público (as oficinas); `fullName`, o nome dos pais (lote 14, a inscrição).
     expect(await (await app.handle(post(path, { accountId, profileId }, headers))).json()).toEqual({
       valid: true,
       name: 'Criador(a)',
+      fullName: 'Alice',
     })
     expect(
       await (await app.handle(post(path, { accountId: otherId, profileId }, headers))).json(),
@@ -2016,6 +2018,26 @@ describe('Impersonação (rotas /auth/admin/users/:id/impersonate + /auth/impers
     ).toBe(403)
     expect((await app.handle(post(`/auth/admin/users/${targetId}/impersonate`, {}))).status).toBe(
       401,
+    )
+  })
+
+  test('motivo do "entrar como" (lote 10): opcional; sem corpo segue; fora de 10 a 500 → 400', async () => {
+    const { app, users } = buildApp()
+    const targetId = seedTarget(users)
+    const path = `/auth/admin/users/${targetId}/impersonate`
+    const noBody = await app.handle(
+      new Request(`http://localhost${path}`, { method: 'POST', headers: actorHeaders('admin') }),
+    )
+    expect(noBody.status).toBe(201)
+    expect(
+      (
+        await app.handle(
+          post(path, { reason: 'Ajudar a família com o acesso' }, actorHeaders('admin')),
+        )
+      ).status,
+    ).toBe(201)
+    expect((await app.handle(post(path, { reason: 'curto' }, actorHeaders('admin')))).status).toBe(
+      400,
     )
   })
 
@@ -3586,5 +3608,137 @@ describe('Kids: fala da criança (voz → texto), consentimento dos pais por cri
     const created = (await ok.json()) as { profile: { id: string; voiceInputEnabled: boolean } }
     expect(created.profile.voiceInputEnabled).toBe(true)
     expect(profilesRepo.byId.get(created.profile.id)?.voiceInputEnabledAt).toBeInstanceOf(Date)
+  })
+})
+
+// Famílias e Escolas, lote 14: o serviço `institutions` cria o perfil da criança inscrita pelo
+// código, depois do pagamento (`POST /auth/internal/profiles`, S2S pelo token interno).
+describe('Auth — perfil criado pela inscrição do código (rota interna)', () => {
+  const path = '/auth/internal/profiles'
+  const internal = { 'x-internal-token': INTERNAL_TOKEN }
+
+  function seed(
+    users: InMemoryUserRepository,
+    status: UserStatus = 'active',
+    role: UserRole = 'customer',
+  ) {
+    const id = randomUUID()
+    const now = new Date()
+    users.seed(
+      UserAggregate.restore({
+        id,
+        version: 0,
+        email: `familia-${id}@example.com`,
+        passwordHash: 'hashed:x',
+        firstName: 'Paula',
+        lastName: 'Lima',
+        passwordSetAt: null,
+        role,
+        status,
+        phone: null,
+        signupSource: null,
+        avatarUrl: null,
+        createdAt: now,
+        updatedAt: now,
+      }),
+    )
+    return id
+  }
+
+  const body = (accountId: string, over: Record<string, unknown> = {}) => ({
+    requestId: '0a0a0a0a-0a0a-4a0a-8a0a-0a0a0a0a0a0a',
+    accountId,
+    name: 'Theo Lima',
+    birthDate: '2017-04-10',
+    ...over,
+  })
+
+  async function code(res: Response): Promise<string | undefined> {
+    return ((await res.json()) as { error?: { code?: string } }).error?.code
+  }
+
+  test('sem o token interno → 401; com ele, cria dentro do teto, com consentimentos desligados', async () => {
+    const { app, users, allowance, profilesRepo } = buildApp()
+    const accountId = seed(users)
+    allowance.maxProfiles = 2
+    expect((await app.handle(post(path, body(accountId)))).status).toBe(401)
+    const res = await app.handle(post(path, body(accountId), internal))
+    expect(res.status).toBe(201)
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    const { profile } = (await res.json()) as { profile: { id: string; name: string } }
+    expect(profile.name).toBe('Theo Lima')
+    const stored = profilesRepo.byId.get(profile.id)
+    expect(stored).toMatchObject({
+      accountUserId: accountId,
+      name: 'Theo Lima',
+      birthDate: '2017-04-10',
+      publicProfileEnabled: false,
+      voiceInputEnabled: false,
+    })
+  })
+
+  test('repetir o mesmo requestId devolve o mesmo perfil (201); com outros dados → 409', async () => {
+    const { app, users, allowance, profilesRepo } = buildApp()
+    const accountId = seed(users)
+    allowance.maxProfiles = 2
+    const first = (await (await app.handle(post(path, body(accountId), internal))).json()) as {
+      profile: { id: string }
+    }
+    const again = await app.handle(post(path, body(accountId), internal))
+    expect(again.status).toBe(201)
+    expect(((await again.json()) as { profile: { id: string } }).profile.id).toBe(first.profile.id)
+    expect(
+      [...profilesRepo.byId.values()].filter((p) => p.accountUserId === accountId),
+    ).toHaveLength(1)
+    const other = await app.handle(post(path, body(accountId, { name: 'Outro Nome' }), internal))
+    expect([other.status, await code(other)]).toEqual([409, 'PROFILE_CREATION_CONFLICT'])
+  })
+
+  test('o teto do plano vale (também para conta da equipe: aqui não há privilégio)', async () => {
+    const { app, users, allowance } = buildApp()
+    const accountId = seed(users)
+    allowance.maxProfiles = 1
+    expect((await app.handle(post(path, body(accountId), internal))).status).toBe(201)
+    const second = await app.handle(
+      post(path, body(accountId, { requestId: randomUUID(), name: 'Lia Lima' }), internal),
+    )
+    expect([second.status, await code(second)]).toEqual([409, 'PROFILE_LIMIT_REACHED'])
+    const staff = seed(users, 'active', 'admin')
+    allowance.maxProfiles = 0
+    const res = await app.handle(post(path, body(staff, { requestId: randomUUID() }), internal))
+    expect([res.status, await code(res)]).toEqual([409, 'PROFILE_LIMIT_REACHED'])
+  })
+
+  test('conta inexistente → 404; conta inativa → 403', async () => {
+    const { app, users, allowance } = buildApp()
+    allowance.maxProfiles = 2
+    const missing = await app.handle(post(path, body(randomUUID()), internal))
+    expect([missing.status, await code(missing)]).toEqual([404, 'USER_NOT_FOUND'])
+    const blocked = seed(users, 'blocked')
+    const inativa = await app.handle(post(path, body(blocked), internal))
+    expect([inativa.status, await code(inativa)]).toEqual([403, 'USER_NOT_ACTIVE'])
+  })
+
+  test('a mesma régua do cadastro de sempre: nome de 3 a 60, data real e menos de 18 anos', async () => {
+    const { app, users, allowance } = buildApp()
+    const accountId = seed(users)
+    allowance.maxProfiles = 5
+    for (const over of [
+      { name: 'Lu' },
+      { name: 'a'.repeat(61) },
+      { requestId: 'nao-e-uuid' },
+      { birthDate: '10/04/2017' },
+      { birthDate: '2999-01-01' },
+      { birthDate: null },
+    ]) {
+      const res = await app.handle(
+        post(path, body(accountId, { requestId: randomUUID(), ...over }), internal),
+      )
+      expect(res.status).toBe(400)
+    }
+    const adult = await app.handle(
+      post(path, body(accountId, { requestId: randomUUID(), birthDate: '1990-01-01' }), internal),
+    )
+    expect([adult.status, await code(adult)]).toEqual([400, 'PROFILE_AGE_RESTRICTED'])
   })
 })

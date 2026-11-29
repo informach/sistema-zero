@@ -1,4 +1,5 @@
 import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { isSkillList, SKILL_IDS, SKILL_LIST_ISSUE } from '@sistemazero/core/skills'
 import type { BlockCatalogEntry } from '@sistemazero/studio'
 import { z } from 'zod'
 import type { QuizQuestion } from '@/lib/types'
@@ -80,6 +81,11 @@ const QuizQuestionImportSchema = z
     prompt: nonBlankMarkdown(5_000, 'Informe o enunciado.'),
     choices: z.array(QuizChoiceImportSchema).min(2, 'Adicione ao menos 2 alternativas.'),
     explanation: z.string().max(5_000, 'Use no máximo 5000 caracteres.').optional(),
+    // As habilidades da questão (Mapa de habilidades, lote 5 de Famílias e Escolas).
+    skills: z
+      .array(z.enum(SKILL_IDS, { error: SKILL_LIST_ISSUE }))
+      .refine(isSkillList, SKILL_LIST_ISSUE)
+      .optional(),
   })
   .refine((question) => question.choices.some((choice) => choice.correct), {
     path: ['choices'],
@@ -146,6 +152,7 @@ function humanPath(path: PropertyKey[]): string {
   const parts = [`Pergunta ${path[1] + 1}`]
   if (path[2] === 'prompt') parts.push('enunciado')
   if (path[2] === 'explanation') parts.push('explicação')
+  if (path[2] === 'skills') parts.push('habilidades')
   if (path[2] === 'choices') {
     if (typeof path[3] === 'number') {
       parts.push(`alternativa ${path[3] + 1}`)
@@ -193,6 +200,7 @@ export function parseQuizImport(text: string): ImportParseResult<ImportedQuizVal
         .filter((choice) => choice.correct)
         .map((choice) => choice.id),
       ...(question.explanation?.trim() ? { explanation: question.explanation } : {}),
+      ...(question.skills ? { skills: [...question.skills] } : {}),
     }
   })
 

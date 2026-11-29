@@ -1,3 +1,5 @@
+import { isSkillList } from '../skills'
+
 /** Same Markdown fields as the native lesson quiz; validated again by members on import. */
 export interface ManifestQuiz {
   kind: 'quiz'
@@ -55,6 +57,8 @@ export interface ManifestQuiz {
     choices: { id: string; label: string }[]
     correctChoiceIds: string[]
     explanation?: string
+    /** As habilidades que a questão pratica (Mapa de habilidades; nunca vai à criança). */
+    skills?: import('../skills').SkillId[]
   }>
 }
 const record = (v: unknown): v is Record<string, unknown> =>
@@ -200,7 +204,8 @@ export function isManifestQuiz(v: unknown): v is ManifestQuiz {
       q.choices.length > 20 ||
       !Array.isArray(q.correctChoiceIds) ||
       q.correctChoiceIds.length < 1 ||
-      (q.explanation !== undefined && !text(q.explanation, 5000))
+      (q.explanation !== undefined && !text(q.explanation, 5000)) ||
+      (q.skills !== undefined && !isSkillList(q.skills))
     )
       return false
     ids.add(q.id)

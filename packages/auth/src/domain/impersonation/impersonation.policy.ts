@@ -1,3 +1,4 @@
+import { normalizeStaffEntryReason } from '@sistemazero/core/institutions'
 import type { UserRole } from '../user/user.role'
 
 /** Papéis que um `admin` pode impersonar (`superadmin` pode qualquer um). */
@@ -13,4 +14,18 @@ const ADMIN_IMPERSONABLE_ROLES: ReadonlySet<UserRole> = new Set<UserRole>(['cust
 export function canImpersonate(actorRole: UserRole, targetRole: UserRole): boolean {
   if (actorRole === 'superadmin') return true
   return actorRole === 'admin' && ADMIN_IMPERSONABLE_ROLES.has(targetRole)
+}
+
+/**
+ * O MOTIVO do "entrar como" (Famílias e Escolas, lote 10): opcional por enquanto (o Admin passa
+ * a mandar no lote 11). Quando vem: aparado, espaços juntados, de 10 a 500 caracteres (a mesma régua
+ * do motivo da entrada da equipe no espaço da instituição). `undefined` = não veio; `null` = veio
+ * fora da régua.
+ */
+export function normalizeImpersonationReason(
+  raw: string | null | undefined,
+): string | null | undefined {
+  // Em branco vale como não enviado (o formulário do Admin manda o campo vazio).
+  if (raw === undefined || raw === null || raw.trim() === '') return undefined
+  return normalizeStaffEntryReason(raw)
 }

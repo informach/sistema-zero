@@ -197,6 +197,64 @@ export const CATALOG_SEED_PRODUCTS: readonly CatalogSeedProduct[] = [
       },
     ],
   },
+  // O PLANO PELO CÓDIGO (29/11/2026, Famílias e Escolas, lote 13; regras 3 e 8): o molde da
+  // Comunidade Kids sem o Clube e sem o Mural dos Criadores. A chave-mestra Kids é a principal e
+  // abre também os cursos para pais, como na Comunidade. O SKU é o `CODE_PLAN_PRODUCT_SKU` de
+  // `@sistemazero/core/family-tier`: a régua do degrau e o grupo de planos leem este nome.
+  {
+    audience: 'kids',
+    sku: 'plano-familia-codigo',
+    slug: 'plano-familia-codigo',
+    name: 'Plano da família pelo código',
+    kind: 'bundle',
+    status: 'active',
+    sellable: true,
+    description:
+      'O plano da família para quem chega pelo código de uma escola ou instituição parceira: todos os cursos kids, os cursos para pais e o kit de criação livre (Estúdio Completo, Pensa, Pinta e Molda).',
+    components: [
+      {
+        isPrimary: true,
+        sortOrder: 0,
+        productSku: 'todos-os-cursos-kids',
+      },
+      {
+        sortOrder: 1,
+        productSku: 'estudio-completo',
+      },
+      {
+        sortOrder: 2,
+        productSku: 'pensa',
+      },
+      {
+        sortOrder: 3,
+        productSku: 'pinta',
+      },
+      {
+        sortOrder: 4,
+        productSku: 'molda',
+      },
+    ],
+  },
+  // O PERFIL EXTRA (lote 13, regra 5): cada criança além das duas do plano. A oferta SOMA uma
+  // criança ao teto da conta (`content.extraProfiles`). A chave `perfil-extra` não abre curso,
+  // ferramenta nem espaço do hub; na régua do degrau o SKU é neutro (`EXTRA_PROFILE_PRODUCT_SKU`).
+  {
+    audience: 'kids',
+    sku: 'perfil-extra',
+    slug: 'perfil-extra',
+    name: 'Perfil extra',
+    kind: 'service',
+    status: 'active',
+    sellable: true,
+    description: 'Mais uma criança na conta da família, além das duas que o plano inclui.',
+    fulfillment: {
+      accessType: 'community',
+      courseRef: 'perfil-extra',
+      release: {
+        mode: 'immediate',
+      },
+    },
+  },
   {
     audience: 'adult',
     sku: 'todos-os-cursos-adultos',
@@ -709,5 +767,76 @@ export const CATALOG_SEED_OFFERS: readonly CatalogSeedOffer[] = [
       },
     ],
     productSku: 'cade-todo-mundo-adulto',
+  },
+  // O plano pelo código (29/11/2026, Famílias e Escolas, lote 13; regra 3): R$ 69,90 por mês no
+  // cartão OU 6 meses por R$ 399 no Pix, até 2 crianças, ligadas pelo alternador nos dois
+  // sentidos. ⚠️ Os slugs são contrato: a régua do degrau (lote 12) reconhece o plano pelo prefixo
+  // `plano-familia-codigo-` da OFERTA, porque cada componente do combo leva o SKU dele. Sem
+  // `pageSellable` e sem `memberPromotion`: a oferta só é vendida com um código válido (lote 14).
+  // `paymentMethods` limita o meio no SERVIDOR do funil; sem cupom (a regra não prevê).
+  {
+    code: 'plano-codigo-mensal',
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código · Assinatura mensal',
+    priceCents: 6990,
+    currency: 'BRL',
+    pricingMode: 'subscription',
+    billingIntervalMonths: 1,
+    guaranteeDays: 7,
+    status: 'active',
+    content: {
+      badge: 'O plano da família pelo código',
+      ctaLabel: 'Assinar o plano da família',
+      maxProfiles: 2,
+      paymentMethods: ['card'],
+      altOffer: {
+        slug: 'plano-familia-codigo-6-meses',
+        label: '6 meses no Pix',
+      },
+    },
+    productSku: 'plano-familia-codigo',
+  },
+  {
+    code: 'plano-codigo-6-meses',
+    slug: 'plano-familia-codigo-6-meses',
+    name: 'Plano da família pelo código · 6 meses',
+    priceCents: 39900,
+    currency: 'BRL',
+    pricingMode: 'one_time',
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+    guaranteeDays: 7,
+    status: 'active',
+    content: {
+      badge: 'O plano da família pelo código',
+      ctaLabel: 'Pagar 6 meses no Pix',
+      maxProfiles: 2,
+      paymentMethods: ['pix'],
+      altOffer: {
+        slug: 'plano-familia-codigo-mensal',
+        label: 'Prefiro o mensal no cartão',
+      },
+    },
+    productSku: 'plano-familia-codigo',
+  },
+  // O perfil extra (lote 13, regra 5): R$ 39,90 por mês no cartão, uma criança a mais no teto da
+  // conta por assinatura ativa. Sem `maxProfiles` (a oferta SOMA, não define o teto).
+  {
+    code: 'perfil-extra-mensal',
+    slug: 'perfil-extra-mensal',
+    name: 'Perfil extra · Assinatura mensal',
+    priceCents: 3990,
+    currency: 'BRL',
+    pricingMode: 'subscription',
+    billingIntervalMonths: 1,
+    guaranteeDays: 7,
+    status: 'active',
+    content: {
+      ctaLabel: 'Acrescentar uma criança',
+      extraProfiles: 1,
+      paymentMethods: ['card'],
+    },
+    productSku: 'perfil-extra',
   },
 ]

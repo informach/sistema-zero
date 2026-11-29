@@ -24,14 +24,6 @@ export class UnitNotCompletedError extends DomainError {
   }
 }
 
-/** Já tem o máximo de protetores de sequência. → 409. */
-export class MaxFreezesError extends DomainError {
-  readonly code = 'MAX_FREEZES'
-  constructor(message = 'Você já tem o máximo de protetores de sequência') {
-    super(message)
-  }
-}
-
 /** Janela de férias inválida (datas malformadas, invertidas ou longa demais). → 400. */
 export class VacationInvalidError extends DomainError {
   readonly code = 'VACATION_INVALID'
@@ -68,6 +60,43 @@ export class ChallengeThemeNotFoundError extends DomainError {
 export class ChallengeThemeArchivedError extends DomainError {
   readonly code = 'CHALLENGE_THEME_ARCHIVED'
   constructor(message = 'Esse tema está arquivado; reative-o para usá-lo') {
+    super(message)
+  }
+}
+
+/**
+ * O protetor de sequência não é mais vendido (Famílias e Escolas, lote 3: o ECA Digital veda
+ * mecanismo pago que force o retorno). Os protetores já guardados continuam valendo. → 410.
+ */
+export class StreakFreezeRetiredError extends DomainError {
+  readonly code = 'STREAK_FREEZE_RETIRED'
+  constructor(
+    message = 'O protetor da sequência não é mais vendido. Os que você já tem continuam valendo.',
+  ) {
+    super(message)
+  }
+}
+
+/**
+ * Ranking e liga GERAIS fora do acesso da conta (Famílias e Escolas, lote 12): a conta tem só
+ * matrículas da instituição e/ou do plano pelo código. Motivo PRÓPRIO, para a tela da criança
+ * mostrar um recado neutro em vez de "tente de novo" (não é falha). → 403.
+ */
+export class RankingNotInPlanError extends DomainError {
+  readonly code = 'RANKING_NOT_IN_PLAN'
+  constructor(message = 'O ranking geral não faz parte deste acesso') {
+    super(message)
+  }
+}
+
+/**
+ * Os pais desligaram "Deixar <nome> aparecer no ranking" (Famílias e Escolas, lote 12): o perfil
+ * está fora do ranking e da liga gerais. Motivo PRÓPRIO, para a tela da criança mostrar um recado
+ * neutro, sem "tente de novo" e sem tom de castigo (não é falha). → 403.
+ */
+export class RankingHiddenByParentError extends DomainError {
+  readonly code = 'RANKING_HIDDEN_BY_PARENT'
+  constructor(message = 'O ranking está desligado para este perfil') {
     super(message)
   }
 }

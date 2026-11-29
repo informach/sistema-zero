@@ -6,6 +6,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from './application/community-admin/community-admin.service'
+import { ModerationFeedbackService } from './application/moderation/feedback.service'
 import { ModerationService } from './application/moderation/moderation.service'
 import { ReportService } from './application/moderation/report.service'
 import { PurgeUserDataService } from './application/purge-user-data/purge-user-data.service'
@@ -247,6 +248,13 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     report: {
       report: reportService,
+      // Retorno da moderação e pedido de revisão (Famílias e Escolas, lote 7).
+      feedback: new ModerationFeedbackService(
+        communityRead,
+        threadRepo,
+        moderationRepo,
+        () => new Date(),
+      ),
       internalToken: env.INTERNAL_API_TOKEN,
     },
     showcase: {

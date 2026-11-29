@@ -1,5 +1,209 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Conta (B8) e Planos (B9) (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (textos da seção 9, com o acerto 2
+da revisão no pedido guardado). O BFF e a leitura moram no member-shell (seção de mesmo nome lá);
+quem cota e decide é o funil. Só o responsável chega às duas páginas (a criança vai ao login do
+responsável e nunca vê preço nem oferta; `tests/fixtures/conta-planos-guard.fixture.tsx` confere,
+num processo próprio).
+- **`/pais/conta`** (`page.tsx` lê, de melhor esforço: `readFamilyPlanOptions`, as inscrições, os
+  perfis, o teto, o `/auth/me` e o "até N filhos" das ofertas): "Você paga hoje"
+  (`_components/paying-today.tsx`: os estados da 9.1, os perfis extras, a troca guardada, "Ver os
+  planos" e, com a assinatura do plano renovando, "Trocar o cartão" e "Cancelar o plano"), "De onde
+  vem o acesso de cada filho" (`children-access.tsx`: inscrições confirmadas, por onde entra, o link
+  de cada inscrição, o recado de cobertura e o do perfil extra sem plano), "Minhas compras" (mesmo
+  título e mesmo conteúdo), "Se algo mudar" (`if-something-changes.tsx`), "Seus dados"
+  (`account-data.tsx`, o `PATCH /api/auth/me` de sempre) e o botão "Tenho um código"
+  (`code-dialog.tsx` → `POST /api/parents/codigo` → `/pais/codigo/<CÓDIGO>`).
+- **`/pais/conta/planos`** (`planos-client.tsx`): os dois cartões com os preços do catálogo e as
+  ações pela cotação de cada alvo (`planChoices`: "Mensal no cartão", "6 meses no Pix", "Anual no
+  cartão", "Anual no Pix"); compra comum abre o mini checkout direto; `now`, `scheduled` e
+  `renew-early` abrem a janela do valor (`changeWindowTexts`); o pedido guardado diz que a
+  assinatura de hoje deixa de renovar agora, até quando o plano vale, que o link chega nesse dia, que
+  sem assinar o acesso termina nessa data e que desistir não religa nada; o botão é "Guardar o pedido
+  e parar a renovação" (ou "Guardar o pedido" quando nada renova). A faixa do pedido (mudar a
+  escolha, desistir, "Sua troca está pronta" com "Assinar agora", que leva o `changeId`), "Cancelar o
+  plano" (`_components/cancel-plan-dialog.tsx`, o mesmo da Conta, com a caixa dos perfis extras) e o
+  perfil extra ("Incluir mais uma criança" com a vaga do `plan-options`, a lista e "Cancelar este
+  perfil extra" pela rota de sempre). Com pedido aberto, os cartões não vendem nada. O mini checkout
+  é `_components/planos-checkout.tsx` (lugar `pais-planos`; o "Pronto" da troca e o do perfil extra
+  vêm por `next.title`).
+- ⚠️ "Anual no Pix" é a MESMA oferta da anual. O `plan-options` traz só a cotação do cartão; a do
+  Pix sai do core na tela (`annualPixQuote`: `planTargetQuote` com `paymentMethods: ['pix']`, no
+  relógio do `checkedAt`, como o `familyPlanQuotes` do funil). A escolha aparece quando ela dá
+  `scheduled` ou `purchase`, também com a do cartão na hora; o funil aceita o `schedule` da anual
+  quando qualquer das duas dá `scheduled`.
+- **Recusas do funil:** a frase do servidor sempre aparece. As que dizem que a tela ficou para trás
+  (`PLAN_CHANGE_NOT_ALLOWED`, `_OPEN`, `_SCHEDULE_REQUIRED`, `_NOT_FOUND`, `CODE_PLAN_NOT_ELIGIBLE`,
+  `OFFER_UNAVAILABLE`, `FAMILY_PLAN_REQUIRED`, `EXTRA_PROFILE_LIMIT` e o 424
+  `PLAN_CHANGE_CANCEL_FAILED` do "Guardar o pedido", que fecha o pedido sem mudar nada) também
+  relêem as opções (`router.refresh()`); `PLAN_CHANGE_BUSY` e os 503 só mostram a frase (inclusive no
+  "Assinar agora" do pedido pronto enquanto a assinatura antiga ainda está parando: o painel mostra a
+  frase do funil e nada relê). `EXTRA_PROFILE_SLOT_TAKEN` no mini checkout (pelo `onRefused` do
+  painel) fecha a janela, mostra a frase, relê e oferece a vaga do `details.nextSlot`. "Cancelar o
+  plano" com uma troca em andamento (`paying`/`scheduling`) recebe 409 `PLAN_CHANGE_BUSY` do BFF antes
+  de cancelar qualquer coisa: a janela mostra a frase e a tela relê.
+- Textos e réguas em `lib/planos.ts` (puro; preços das ofertas da leitura, datas por extenso com
+  `longDayText`, `institutionPhrase` para a instituição, sem pronome para a criança).
+- **9.4 (a regra adotada 22 saiu):** `alreadyHasPlan` termina com `CODE_PLAN_SWITCH_TEXT` (a mesma
+  frase do funil) e o passo do pagamento com a Comunidade ativa mostra `CODE_PLAN_SWITCH_HINT` com o
+  link "Ver os planos". `profileLimitMessage(limite, perfis, canBuyExtraProfile)` só aponta o perfil
+  extra quando dá para comprá-lo agora (`canBuyExtraProfileNow` de `lib/planos.ts`: plano ativo,
+  `canBuy` e a oferta no `plan-options`; a página do código lê os planos só no teto); senão, "fale com
+  o Atendimento" (limite de 3, sem plano, sem a oferta, sem o módulo ou a leitura falhou). Encerrar a
+  última inscrição que dá o preço do código (`isLastCodePriceEnrollment`) com o plano pelo código ganha
+  a frase da regra adotada 31 (`lastCodePlanEnrollmentText`; a página da inscrição lê o plano pelo
+  `plan-options` com `lastCodePlanFrom`, senão pelo members): só a mensal que RENOVA "continua até
+  você cancelar"; a já cancelada e o plano adiantado (`kind: 'until'`) dizem até quando vale. O plano
+  nunca é cancelado ali.
+- **Teto na Família:** `ProfileAllowanceNote` com `extraProfile` (`extraProfileOffer`: plano ativo e
+  `canBuy`) diz o preço da oferta e "Incluir um perfil extra" (→ Planos).
+- Atalhos `app/api/parents/planos` (GET), `planos/troca`, `planos/cancelar` e `api/parents/codigo`,
+  atrás de `requireParentGateAccountOnly`. Shim `server/family-plans.ts`.
+- Testes: `tests/conta-planos.test.tsx`, `tests/planos-troca.test.tsx` (fixtures em
+  `tests/fixtures/family-plan-options.ts`) e os blocos do lote 15 em `tests/codigo-inscricao.test.tsx`
+  e `tests/inscricao-pronto.test.tsx`.
+
+## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (telas E1, B3 e B4; textos da
+seção 7). O BFF e as leituras moram no member-shell (seção de mesmo nome lá).
+- **`/codigo/[codigo]`** (`app/(auth)/codigo/[codigo]/`, pública, na moldura do login, fora dos
+  `protectedPrefixes`): a página decide e `codigo-publico.tsx` desenha. Código fora da forma
+  canônica → redireciona para ela; responsável logado → `/pais/codigo/<CÓDIGO>`; criança logada →
+  só "Esta página é para os responsáveis…" e "Sou o responsável" (o código nem é consultado:
+  nenhum preço, oferta ou instituição); sem sessão → o convite (7.2), "Já tenho conta no Sistema
+  Zero" (login do responsável com o `next`) e "Criar minha conta" (`codigo-conta.tsx`: nome
+  completo vira nome e sobrenome, senha de 10, e a entrada é por navegação de documento, os
+  cookies mudaram). Os estados da 7.3 vêm do `institutionCodeStateMessage` do core.
+- **`/pais/codigo/[codigo]`** (`inscricao-client.tsx`): quem atende (clínica) ou acompanha (projeto)
+  a criança, com "Ainda não sei"; a conta ("Não é você? Sair"); a criança (perfis com a idade pelo
+  dia de São Paulo, a já inscrita desligada com "Ver a inscrição", a que espera o pagamento, e
+  "Cadastrar outra criança", desligado acima do teto previsto `max(teto de hoje, maxProfiles da
+  oferta)`); o ano escolar na escola; a autorização (`enrollmentAuthorization` do core, a mesma do
+  servidor) e o pagamento. Sem plano: grava a inscrição e abre o mini checkout numa janela
+  (`_components/enrollment-checkout.tsx`: origem da inscrição, lugar `pais-codigo`, "Pronto" com
+  "Ver os próximos passos"); com o plano da família ativo (`readFamilyPlan`): "Inscrever <nome>"
+  grava e chama `plano-existente`, sem cobrar; inscrição esperando o pagamento: "Ver o pagamento"
+  (recupera a compra) sem gravar de novo. A página nunca abre sem as ofertas do plano no catálogo.
+- **`/pais/inscricao/[id]`** (`inscricao-status-client.tsx`): "pronto" (B4: os três passos com a aba
+  Aparelhos do filho, a área dos pais e o curso para pais `PARENT_ENTRY_COURSE` com o número de
+  aulas e a primeira, quando a conta já o tem), outro filho, o que a instituição vê e "Encerrar o
+  acompanhamento" (confirmação; o plano continua); esperando o pagamento ("Ver o pagamento",
+  "Cancelar a inscrição"); esperando a criança (escolher uma da conta; sem perfil, o Atendimento);
+  cancelada e encerrada.
+- **Início dos pais:** cada inscrição `aguardando_crianca` entra em "Precisa da sua atenção" ("A
+  inscrição de <nome> <na instituição> espera você.", `enrollmentAlerts`). Leitura de melhor esforço.
+- Textos e réguas em `lib/codigo-inscricao.ts` (preços, garantia e prazos das ofertas; o "R$ 97" da
+  principal da Comunidade, senão "o plano completo"). ⚠️ Nenhuma frase usa artigo ou pronome para
+  a criança ou o profissional. As frases de troca para o plano pelo código ("…em Conta, na tela
+  Planos") voltaram no lote 15 (seção de cima).
+- Atalhos `app/api/codigo/conta` (público) e `app/api/codigo/inscricoes/**` (atrás de
+  `requireParentGateAccountOnly`). Chamadas do navegador por `sessionFetch`/`apiSend`.
+- Testes: `tests/codigo-inscricao.test.tsx` e `tests/inscricao-pronto.test.tsx`.
+
+## Ranking e liga fora deste espaço (29/11/2026, Famílias e Escolas, lote 12)
+
+A página `/ranking` lê o ranking e a liga com `readScoreboard` (member-shell). Com `not-in-plan`
+(a conta só tem a instituição e/ou o plano pelo código), o `RankingHub` recebe `rankingOutside` /
+`leagueOutside` e mostra "O ranking geral não faz parte deste espaço" e "A liga da semana não faz
+parte deste espaço", com "Você continua ganhando XP em cada aula e quiz, e ele conta na sua
+jornada.", sem "Tentar de novo" e sem a faixa "XP é o que move o placar" (com os dois fora). ⚠️ Nada
+de plano, preço ou compra nessa tela (regra 7 das regras de negócio; o teste confere). A falha de
+verdade continua "Placar em pausa" com "Tentar de novo". O ranking e a liga só aparecem para a
+criança nesta página. Teste: `tests/ranking-hub.test.tsx`.
+
+**A chave dos pais "Deixar <nome> aparecer no ranking" (mesmo lote):**
+- Aba Limites (`child-limits.tsx`): seção "Ranking" com a chave, no molde das outras (grava ao
+  tocar, volta se não gravar, uma gravação por vez). Desligada, a criança sai do ranking geral e da
+  liga para as outras crianças, e o XP continua contando (regra do members).
+- `/ranking`: com `hidden-by-parent` em qualquer das duas leituras, o `RankingHub` recebe
+  `hiddenByParent` e mostra "O ranking está desligado para você agora" e "A liga da semana está
+  desligada para você agora", com "Essa é uma escolha da sua família. Você continua ganhando XP em
+  cada aula e quiz, e ele conta na sua jornada.", sem "Tentar de novo". Nada de castigo, plano ou
+  compra (o teste confere).
+- A faixa "XP é o que move o placar" some quando QUALQUER das duas leituras diz que a criança está
+  fora (fora do acesso da conta ou desligada pelos pais), não só quando as duas dizem.
+- Meu perfil: o `ProfileClient` recebe `rankingOff` (`'not-in-plan' | 'hidden-by-parent'`). Sem
+  posição por causa do degrau (`gamification.rankingNotInPlan`), a pílula diz "O ranking geral não
+  faz parte deste espaço"; pela chave dos pais (`parentControls.ranking === false`), "O ranking
+  está desligado para você agora". Os dois no lugar de "Continue praticando para entrar no
+  ranking!", que prometeria uma posição que não vem. O perfil público, o cartão da Jornada, a
+  Comunidade e a área dos pais já escondiam a posição nula.
+- Testes: `tests/child-limits.test.tsx`, `tests/ranking-hub.test.tsx` e o fim de
+  `tests/profile-nickname-edit.test.tsx`.
+
+## Avisos da equipe no Clube e no Mural (28/11/2026, Famílias e Escolas, lote 7)
+
+`ModerationNotices` do member-shell no herói do Clube (pílula branca, ao lado dos Combinados) e ao lado
+da ordem do Mural (`kids-space-sections.tsx`). O aviso de denúncia diz que o resultado aparece ali.
+Atalhos `api/hub/my-moderation[/seen]` e `api/hub/{threads,comments}/[id]/appeal`. Teste:
+`tests/moderation-notices.test.tsx`.
+
+## O Mapa de habilidades na área dos pais (28/11/2026, Famílias e Escolas, lote 6; telas B5 e B6)
+
+`app/pais/_components/child-skills.tsx`: `SkillOfTheWeekCard` no Início (o primeiro filho, na ordem
+da família, com um fato: o fato com o nome, "Como apoiar" e a aula do curso para pais, "do seu
+curso" quando a família o tem, pelos `courses` do `resolveParentArea`; o link abre a aula, com o id
+pelo número lido em `loadSkillLessonIds` na página do Início) e `SkillsMonthCard` na aba
+Progresso (barras do mês e "Este registro mostra o que <nome> fez, e não mede o quanto sabe.").
+`weekWithPractice` junta "Praticou …" à frase da semana do Início e da Família. Sem nada marcado
+praticado (ou com a leitura falha), os blocos somem. Teste: `tests/parent-skills.test.tsx`.
+
+## Tempo de uso com limite (28/11/2026, Famílias e Escolas, lote 4; tela B12)
+
+- **`components/kids/usage-guard.tsx`** (`UsageGuard`), montado pela peça de servidor
+  `usage-chrome.tsx` (`UsageChrome`, só sessão de criança e sem suporte) no `(app)/layout.tsx` e na
+  página dos jogos do Mural (`/jogar/[id]`, para a criança fechada por tempo não seguir jogando lá),
+  dentro de `<Suspense>`: batimento a cada 15 s com a área visível (`/api/usage/heartbeat`, com o id
+  da aba), pausa com `keepalive` ao esconder e no `pagehide`. Com o
+  limite dos pais, avisa uma vez por dia (`sessionStorage`) nos últimos 5 minutos e, quando o tempo
+  acaba (o servidor diz ou o relógio local chega, só com a aba à vista), abre "O tempo de hoje
+  acabou" num `<dialog>` com `showModal()` (acima de qualquer janela aberta; sai da tela cheia; Esc
+  não fecha e o diálogo reabre se o navegador o fechar). A página de baixo fica montada (os editores
+  salvam sozinhos), e a tela confere o dia a cada minuto e na volta da aba (a pausa não conta tempo).
+  A área dos pais e o Arquipélago não contam.
+- **Aba Limites:** "Tempo de uso" (os 7 dias e hoje, `formatUsageDuration`), "Limite por dia" (de
+  15 min a 12 h; o valor gravado fora da lista curta aparece) e "Avisar <nome> 5 minutos antes de o
+  tempo acabar". A leitura do tempo é à parte: se falhar, só a frase some.
+- O aviso para a criança passou a citar o tempo ("e quanto tempo você usa").
+- Testes: `tests/usage-time.test.tsx`.
+
+## Sequência sem compra, "Dias seguidos" e o aviso de que os pais acompanham (28/11/2026, lote 3)
+
+Famílias e Escolas, lote 3 (ECA Digital):
+- **Sem compra de protetor:** o `streak-protection.tsx` perdeu o "Comprar"; a rota
+  `api/members/gamification/streak-freeze/buy` e o `lib/gamification-prices.ts` foram apagados. O
+  cartão diz que faltar um dia não tira nada, fala do protetor de presente do mês e das férias.
+- **Sem aviso de perda:** no cartão da Jornada, "para manter o fogo aceso" virou "e o fogo ganha
+  mais um dia".
+- **Chave "Dias seguidos"** na aba Limites (`child-limits.tsx`: "Mostrar a sequência de dias para
+  <nome>"). Desligada (`parentShowsStreak` do core), somem o fogo do menu e da barra do celular
+  (`StreakWidget`), a frase e a pílula do cartão da Jornada, o recorde em Minhas conquistas, o
+  cartão do protetor e a frase dele no subtítulo de Meu cantinho, e os dias da comemoração da
+  aula (a página da aula lê a gamificação, mesma chave do `React.cache` do layout, e passa
+  `streakHidden`). As conquistas de dias seguidos (`isStreakBadge`) também saem da vitrine, da
+  comemoração e do quiz (o contexto do player leva `streakHidden`); ficam guardadas e voltam com a
+  chave. Na aba Limites, uma chave grava por vez (duas gravações juntas podiam mostrar o que não
+  foi salvo).
+- **Aviso para a criança** (`family-watch-notice.tsx`, tela C5): no Início, logo depois da
+  Jornada e só em sessão de perfil, "Seus responsáveis acompanham". A frase só cita o tempo de uso
+  quando ele for gravado (lote 4). Na aba Limites, "<nome> sabe que você acompanha".
+- Testes: `tests/parent-streak.test.tsx`, `tests/child-limits.test.tsx` e o cartão em
+  `tests/journey-canonical-ui.test.tsx`.
+
+## Aba Limites na página do filho (28/11/2026, Famílias e Escolas, lote 2)
+
+A página do filho ganhou a aba **Limites** (tela B12 da proposta), entre Aparelhos e No jogo
+(`?aba=limites`). `_components/child-limits.tsx` lê e grava as chaves pela rota fina
+`app/api/parents/children/[id]/controls` (`requireParentGateAccountOnly`); a chave grava ao tocar e
+volta ao que era se não gravar. No lote 2 só a "Conversa com o Zappy"; a sequência entrou no lote 3, e
+o tempo entra no lote 4 (ranking e Clube nos lotes 12 e 17). Perfil não encontrado (404) mostra um recado sem "tente de novo".
+Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
+recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
+Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
+
 ## Área dos pais: os cursos para pais à venda (25/11/2026, Lote 6)
 
 Canvas "pais-inicio", "pais-cursos" e "pais-curso-fechado" (frente de embaixadores).
@@ -3262,8 +3466,8 @@ A `<Canvas>` precisa de
   `lib/room-catalog.ts` + case em `furniture-models.tsx`. A APRESENTAÇÃO só reflete o que o backend
   manda (a lógica de cadência/gating/marcos vive no members — ver o CLAUDE.md de lá §Missões).
 - **Proteção de sequência — `streak-protection.tsx`** (no perfil): mostra/gerencia **férias**
-  (janela que não exige presença) e **protetores/freezes** (1 grátis por mês + compráveis com Zappy,
-  teto 5) — a sequência só QUEBRA quando NEM férias NEM freezes cobrem o gap.
+  (janela que não exige presença) e **protetores/freezes** (1 grátis por mês, teto 5; a compra com
+  Zappy saiu em 28/11/2026) — a sequência só QUEBRA quando NEM férias NEM freezes cobrem o gap.
 - **Liga semanal — `league-board.tsx`** (no perfil): ranking da coorte da semana (sobe/desce de
   divisão), a versão real do antigo backlog "ligas". **Rosto+nível+1º nome dos colegas (07/2026):**
   cada linha usa o `AvatarWithAura` (foto do avatar 3D + aura do nível) + o 1º nome do colega
@@ -3432,8 +3636,8 @@ acionáveis corrigidos; verde no typecheck/test/check dos 4 pacotes + `build:kid
   Google não lê um `noindex` de uma URL que não pode buscar → a URL linkada de fora podia ser
   indexada "às cegas"). Virou `Allow: /jogar/` + `Disallow: /`: o bot busca `/jogar` e honra o
   `noindex`; o resto (login-gated) segue barrado.
-- **Anti-drift dos catálogos:** preço do protetor centralizado em `lib/gamification-prices.ts`
-  (`STREAK_FREEZE_PRICE`); a conformidade kids×members de quarto/avatar/preço é TRAVADA por
+- **Anti-drift dos catálogos:** a conformidade kids×members de quarto/avatar (o preço do protetor
+  saiu com a compra, em 28/11/2026) é TRAVADA por
   `packages/members/tests/unit/catalog-conformance.test.ts` (kids não depende de members → o teste
   vive no members, que alcança o kids por caminho relativo). Drift → CI vermelho.
 - **member-shell (roda nos dois apps):** `watermarkCacheKey` agora usa `sha256(srcKey)` (injetivo —

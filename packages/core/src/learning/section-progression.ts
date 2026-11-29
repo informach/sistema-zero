@@ -1,4 +1,5 @@
 import { compareContentFingerprints } from '../creations/content-fingerprint'
+import { isSkillList, type SkillId } from '../skills'
 import type { ChangedGamePositionRule, CollectionMemoryRule } from './collection-memory'
 import { type GameCausalityRule, isGameCausalityRule } from './game-causality'
 import { isInteractiveBlock, type LessonSection } from './index'
@@ -97,6 +98,8 @@ export interface SectionJavaScriptProjectCheck {
    * objetivo é obrigatório para seguir (todos os objetivos anteriores a 18/10/2026).
    */
   optional?: true
+  /** As habilidades que o objetivo pratica (Mapa de habilidades; nunca vai à criança). */
+  skills?: SkillId[]
 }
 
 /**
@@ -493,6 +496,7 @@ export function isSectionCompletion(v: unknown): v is SectionCompletion {
         (c.hint !== undefined &&
           !(typeof c.hint === 'string' && c.hint.length <= PROJECT_CHECK_HINT_MAX)) ||
         (c.optional !== undefined && c.optional !== true) ||
+        (c.skills !== undefined && !isSkillList(c.skills)) ||
         !record(c.rule)
       )
         return false

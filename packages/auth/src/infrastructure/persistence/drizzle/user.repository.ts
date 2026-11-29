@@ -5,6 +5,7 @@ import { EmailAlreadyInUseError } from '../../../domain/user/user.errors'
 import type { Database } from './db'
 import {
   impersonationTokens,
+  institutionLinks,
   otpCodes,
   passwordResetTokens,
   profiles,
@@ -150,6 +151,14 @@ export class DrizzleUserRepository implements UserRepository {
       await tx
         .delete(impersonationTokens)
         .where(or(eq(impersonationTokens.targetUserId, id), eq(impersonationTokens.actorId, id)))
+      // Vínculos com instituições (Famílias e Escolas, lote 10): os da conta (equipe) e os dos
+      // perfis dela (aluno). Sem FK no sujeito (conta OU perfil), então saem aqui, na mesma
+      // transação. O perfil-padrão legado tem o id da conta: a lista já o cobre.
+      await tx
+        .delete(institutionLinks)
+        .where(
+          inArray(institutionLinks.subjectId, [id, ...ownedProfiles.map((profile) => profile.id)]),
+        )
       // A trilha do consentimento da fala (`profile_voice_input_events`, dado pessoal da
       // criança) sai junto pela FK `ON DELETE CASCADE` do `profile_id`.
       await tx.delete(profiles).where(eq(profiles.accountUserId, id))

@@ -16,6 +16,9 @@ import { LevelBadge } from '@/components/kids/level-badge'
 import { type ApiError, apiSend, CODIGO_SEM_ENVELOPE } from '@/lib/api'
 import type { ProfileView, StudentLevelView } from '@/lib/types'
 
+/** Por que o "Meu perfil" não mostra posição (lote 12), além de "ainda sem XP". */
+export type RankingOff = 'not-in-plan' | 'hidden-by-parent'
+
 /** Colocação no ranking kids (XP) — `null` = gamificação indisponível (esconde a linha). */
 export interface RankingInfo {
   position: number
@@ -49,12 +52,18 @@ function normalizeNickname(value: string): string {
 export function ProfileClient({
   profile,
   ranking,
+  rankingOff = null,
   level,
   levelHint,
   avatarPhotoUrl,
 }: {
   profile: ProfileView
   ranking: RankingInfo | null
+  /**
+   * Por que a posição não vem (lote 12): o ranking geral não faz parte do acesso desta conta, ou
+   * os pais desligaram "Deixar <nome> aparecer no ranking". Recado neutro, sem convite a praticar.
+   */
+  rankingOff?: RankingOff | null
   level: StudentLevelView | null
   /** Frase do próximo marco, JÁ limitada ao catálogo (montada no servidor com
    *  `canonicalJourneyProgress` — a mesma do mapa, para os dois números nunca divergirem). */
@@ -69,6 +78,7 @@ export function ProfileClient({
       <IdentityCard
         profile={profile}
         ranking={ranking}
+        rankingOff={rankingOff}
         level={level}
         levelHint={levelHint}
         avatarPhotoUrl={avatarPhotoUrl}
@@ -93,6 +103,7 @@ export function ProfileClient({
 function IdentityCard({
   profile,
   ranking,
+  rankingOff,
   level,
   levelHint,
   avatarPhotoUrl,
@@ -101,6 +112,7 @@ function IdentityCard({
 }: {
   profile: ProfileView
   ranking: RankingInfo | null
+  rankingOff: RankingOff | null
   level: StudentLevelView | null
   levelHint: string | null
   avatarPhotoUrl: string | null
@@ -173,6 +185,12 @@ function IdentityCard({
                 <span className="sz-display text-sm">{ranking.position}º lugar</span> no ranking
                 {ranking.totalStudents ? ` de ${ranking.totalStudents}` : ''}
               </span>
+            ) : rankingOff === 'not-in-plan' ? (
+              // Fora do acesso desta conta (lote 12): o convite a praticar mentiria.
+              <span>O ranking geral não faz parte deste espaço</span>
+            ) : rankingOff === 'hidden-by-parent' ? (
+              // A chave dos pais desligada (lote 12): idem.
+              <span>O ranking está desligado para você agora</span>
             ) : (
               // Sem colocação ainda (sem XP / vitrine sem ranking) → convite, não vazio.
               <span>Continue praticando para entrar no ranking!</span>

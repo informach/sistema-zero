@@ -1,3 +1,4 @@
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { Flame, Sparkles } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import type { GamificationMeView } from '../../lib/types'
@@ -13,6 +14,9 @@ import { ZappyCoin } from './zappy-coin'
  * No menu cada número é um CHIP separado, branco a 8% com o número em branco e o ícone
  * no amarelo da moeda, como no rodapé do Pen. As moedas não aparecem na imagem, mas são
  * conteúdo, e entram como um terceiro chip na linha de baixo, da largura do menu.
+ *
+ * Com a sequência desligada pelos pais (`parentControls.streak === false`, Famílias e Escolas,
+ * lote 3) o fogo some e ficam o XP e as moedas.
  */
 export function StreakWidget({
   gamification,
@@ -31,7 +35,8 @@ export function StreakWidget({
     coins === undefined
       ? ''
       : ` ${coinsUnlimited ? 'moedas Zappy ilimitadas' : `${coins} moedas Zappy`}.`
-  const ariaLabel = `${streakLabel}. ${xp} pontos de experiência.${coinsLabel}`
+  const showStreak = parentShowsStreak(gamification)
+  const ariaLabel = `${showStreak ? `${streakLabel}. ` : ''}${xp} pontos de experiência.${coinsLabel}`
   // Aceso = o amarelo da marca, CHEIO, que é o que diz "hoje já valeu" sem precisar de
   // texto; apagado = só o traço, no cinza do menu. O azul de ação dava 2,6:1 no chip escuro.
   const flameClass = streak.activeToday
@@ -51,11 +56,20 @@ export function StreakWidget({
         className="flex items-center gap-2.5 text-sm text-white"
         aria-label={ariaLabel}
       >
-        <span className="inline-flex items-center gap-1 font-bold">
-          <Flame className={cn('size-4', flameClass)} aria-hidden />
-          {streak.current}
-        </span>
-        <span className="hidden items-center gap-1 font-bold min-[430px]:inline-flex">
+        {showStreak ? (
+          <span className="inline-flex items-center gap-1 font-bold">
+            <Flame className={cn('size-4', flameClass)} aria-hidden />
+            {streak.current}
+          </span>
+        ) : null}
+        {/* Sem o fogo (sequência escondida pelos pais), o XP fica sempre, no lugar dele: a barra
+            estreita não pode ficar sem número nenhum. */}
+        <span
+          className={cn(
+            'items-center gap-1 font-bold',
+            showStreak ? 'hidden min-[430px]:inline-flex' : 'inline-flex',
+          )}
+        >
           <Sparkles className="size-4 text-(--sz-kids-amarelo)" aria-hidden />
           {xp}
         </span>
@@ -78,11 +92,13 @@ export function StreakWidget({
       className="grid grid-cols-2 gap-2 font-extrabold text-sm"
       aria-label={ariaLabel}
     >
-      <span className={chip}>
-        <Flame className={cn('size-4 shrink-0', flameClass)} aria-hidden />
-        {streak.current}
-      </span>
-      <span className={chip}>
+      {showStreak ? (
+        <span className={chip}>
+          <Flame className={cn('size-4 shrink-0', flameClass)} aria-hidden />
+          {streak.current}
+        </span>
+      ) : null}
+      <span className={cn(chip, !showStreak && 'col-span-2')}>
         <Sparkles className="size-4 shrink-0 text-(--sz-kids-amarelo)" aria-hidden />
         <span className="truncate">{xp} XP</span>
       </span>

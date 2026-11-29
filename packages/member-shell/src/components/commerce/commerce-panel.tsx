@@ -4,9 +4,10 @@ import { giftDurationLabel } from '@sistemazero/core/referrals'
 import { Button, buttonVariants } from '@sistemazero/ui/button'
 import { Check, CheckCircle2, Gift, LoaderCircle } from 'lucide-react'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
-import { apiSend } from '../../lib/api'
+import { type ApiError, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import type { CommerceView, PurchaseView } from '../../lib/commerce'
+import { readPlanChange } from '../../lib/family-plans'
 import { accountPlace, isCommunityProduct, isCourseProduct, isRecurring } from './commerce-copy'
 import { type CouponQuote, OrderSummary, PurchaseForm } from './purchase-form'
 
@@ -31,6 +32,12 @@ export interface CommerceNextStep {
   label: string
   /** A frase do "Pronto", sem o recibo (que o painel sempre acrescenta). */
   text?: string
+  /**
+   * O título do "Pronto" (lote 15: a troca de plano e o perfil extra da tela Planos). Com ele, o
+   * "Pronto" é inteiro da página: título, a frase (`text`, se houver) e o botão, sem os passos da
+   * Comunidade.
+   */
+  title?: string
 }
 
 /** O valor da cobrança aberta (com o cupom) para o resumo ao lado do Pix. */
@@ -53,6 +60,7 @@ function keep(next: CommerceView, current: PurchaseView): CommerceView {
         ...next,
         cardConfig: next.cardConfig ?? current.cardConfig,
         plans: next.plans ?? current.plans,
+        planChange: next.planChange ?? current.planChange,
       }
     : next
 }
@@ -66,6 +74,7 @@ export function CommercePanel({
   place,
   imageUrl,
   next: nextStep,
+  onRefused,
 }: {
   origin: CommerceOrigin
   checkoutId?: string
@@ -77,6 +86,12 @@ export function CommercePanel({
   place?: string
   imageUrl?: string
   next?: CommerceNextStep
+  /**
+   * Avisa a página quando o servidor recusa com um código (lote 15: `EXTRA_PROFILE_SLOT_TAKEN` com o
+   * `details.nextSlot` faz a tela Planos reler as opções e oferecer a vaga certa). O painel mostra a
+   * frase do servidor do mesmo jeito.
+   */
+  onRefused?: (error: ApiError) => void
 }) {
   const [view, setView] = useState<CommerceView | null>(null)
   const [error, setError] = useState('')
@@ -90,6 +105,13 @@ export function CommercePanel({
   // reabre ESTE plano, não a oferta principal.
   const chosenPlan = useRef<string | undefined>(undefined)
   const originKey = JSON.stringify(origin)
+  const onRefusedRef = useRef(onRefused)
+  onRefusedRef.current = onRefused
+  // Lê a ref: a página pode trocar o aviso sem a compra ser lida de novo.
+  const refused = useCallback((e: unknown) => {
+    if (typeof e === 'object' && e !== null && 'code' in e && typeof e.code === 'string')
+      onRefusedRef.current?.(e as ApiError)
+  }, [])
   const load = useCallback(
     async (signal?: AbortSignal) => {
       try {
@@ -120,10 +142,13 @@ export function CommercePanel({
           setError('')
         }
       } catch (e) {
-        if (!signal?.aborted && alive.current) setError(errorMessage(e))
+        if (!signal?.aborted && alive.current) {
+          setError(errorMessage(e))
+          refused(e)
+        }
       }
     },
-    [originKey, checkoutId, place],
+    [originKey, checkoutId, place, refused],
   )
   useEffect(() => {
     alive.current = true
@@ -270,7 +295,15 @@ export function CommercePanel({
         onUpdated?.()
     } catch (e) {
       if (alive.current) setError(errorMessage(e))
-      if (typeof e === 'object' && e && 'code' in e && e.code === 'OFFER_CHANGED') {
+      refused(e)
+      // A oferta mudou, ou o plano atual mudou desde a cotação da troca (lote 15): reabre com o
+      // valor novo e mantém a frase do servidor.
+      if (
+        typeof e === 'object' &&
+        e &&
+        'code' in e &&
+        (e.code === 'OFFER_CHANGED' || e.code === 'PLAN_CHANGE_STALE')
+      ) {
         await load()
         if (alive.current) setError(errorMessage(e))
         return
@@ -326,7 +359,7 @@ export function CommercePanel({
         <PurchaseSteps view={view} />
         {view.status === 'READY' ? (
           <PurchaseForm
-            key={`${view.checkoutId}:${view.termsVersion}:${view.offer.priceCents}`}
+            key={`${view.checkoutId}:${view.termsVersion}:${view.offer.priceCents}:${view.planChange?.firstChargeCents ?? ''}`}
             view={view}
             busy={busy}
             onPay={pay}
@@ -353,6 +386,7 @@ export function CommercePanel({
               method={view.payment?.pix ? 'pix' : 'card'}
               coupon={chargedQuote(view)}
               imageUrl={imageUrl}
+              planChange={readPlanChange(view.planChange)}
             />
           </div>
         )}
@@ -370,7 +404,7 @@ export function CommercePanel({
         <div className="flex flex-col gap-4">
           <p>{view.message}</p>
           <a href={view.manageUrl} className={buttonVariants()}>
-            Ver meus acessos e compras
+            {view.manageLabel ?? 'Ver meus acessos e compras'}
           </a>
         </div>
       ) : null}
@@ -648,6 +682,26 @@ function PurchaseDone({
       {label}
     </a>
   )
+  // O "Pronto" inteiro da página (lote 15: a troca de plano e o perfil extra da tela Planos).
+  if (next?.title)
+    return (
+      <div role="status" className="flex flex-col items-center gap-3.5 py-4 text-center">
+        <span className="flex size-[72px] items-center justify-center rounded-full bg-success/15 text-success">
+          <Check className="size-9" strokeWidth={2.6} aria-hidden="true" />
+        </span>
+        <h3 className="sz-display m-0 text-[28px] leading-tight">{next.title}</h3>
+        {next.text ? (
+          <p className="m-0 max-w-[30rem] text-base text-muted-foreground">{next.text}</p>
+        ) : null}
+        <p className="m-0 text-muted-foreground text-sm">
+          O recibo e a nota fiscal chegam no seu e-mail.
+        </p>
+        <Actions>
+          {close}
+          {go(next.href, next.label)}
+        </Actions>
+      </div>
+    )
   if (isRecurring(offer))
     return (
       <div role="status" className="flex flex-col items-center gap-3.5 py-4 text-center">
@@ -660,11 +714,15 @@ function PurchaseDone({
             : 'Sua assinatura está ativa'}
         </h3>
         <p className="m-0 max-w-[30rem] text-base text-muted-foreground">
-          {community
-            ? kids
-              ? 'Os cursos de criação de jogos, o Estúdio e o Mural já estão liberados para os seus filhos. E você ganhou todos os cursos para pais.'
-              : 'Os cursos, o Estúdio e o Mural já estão liberados na sua conta.'
-            : `O acesso a ${offer.product.name} já está liberado ${kids ? 'para os seus filhos' : 'na sua conta'}.`}
+          {/* A frase do próximo passo vale também na assinatura (lote 14: a inscrição pelo código
+              passa a dela); a da Comunidade fica como é. */}
+          {next?.text && !community
+            ? next.text
+            : community
+              ? kids
+                ? 'Os cursos de criação de jogos, o Estúdio e o Mural já estão liberados para os seus filhos. E você ganhou todos os cursos para pais.'
+                : 'Os cursos, o Estúdio e o Mural já estão liberados na sua conta.'
+              : `O acesso a ${offer.product.name} já está liberado ${kids ? 'para os seus filhos' : 'na sua conta'}.`}
         </p>
         {/* Os três passos e "Ir para Família" são da Comunidade Kids (perfis da criança e
             aparelho autorizado); outra assinatura Kids não promete isso. */}

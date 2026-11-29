@@ -67,6 +67,7 @@ import type { BlockView, LessonBlockContent, LessonContentView } from '@/lib/typ
 import { LessonBlockKindBadge } from './lesson-block-kind'
 import { SectionCompletionEditor } from './section-completion-editor'
 import { SectionProjectExamples } from './section-project-examples'
+import { SectionSkillsField } from './section-skills-field'
 import { TeacherNotesField } from './teacher-notes-field'
 
 const rejectExampleChange = () => false
@@ -639,6 +640,10 @@ export function LessonSectionAuthoring({
                     }
                   />
                 )}
+                <SectionSkillsField
+                  value={editing.skills ?? []}
+                  onChange={(skills) => patch(editing.id, { skills }, true)}
+                />
                 <label className="block space-y-2 text-sm">
                   Onde a criança cria
                   <Select

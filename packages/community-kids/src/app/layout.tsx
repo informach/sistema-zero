@@ -4,11 +4,11 @@ import { derive } from '@sistemazero/ui/tokens'
 import { GeistMono } from 'geist/font/mono'
 import type { Metadata, Viewport } from 'next'
 import { Baloo_2, Nunito } from 'next/font/google'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { Providers } from '@/components/providers'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import './globals.css'
-import { classicShellUrlFromEnv } from '@sistemazero/core/studio/classic-shell'
+import { classicShellUrlForHost } from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 
 // Tipografia kids: Baloo 2 (display arredondada/amigável, boa cobertura PT-BR)
 // + Nunito (corpo — x-height alto, legibilidade comprovada em material
@@ -60,7 +60,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         suppressHydrationWarning
         className="min-h-screen bg-background text-(--tinta) antialiased"
       >
-        <Providers previewShellUrl={classicShellUrlFromEnv(process.env)}>{children}</Providers>
+        <Providers
+          previewShellUrl={classicShellUrlForHost(
+            process.env,
+            (await headers()).get('user-agent') ?? '',
+          )}
+        >
+          {children}
+        </Providers>
       </body>
     </html>
   )

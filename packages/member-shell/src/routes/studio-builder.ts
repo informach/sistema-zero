@@ -174,7 +174,9 @@ export function createStudioBuilderRoutes(deps: {
               ? !learnerIdentity(user, 'adult') ||
                 !gamification.body?.journey?.capabilities.includes('ai') ||
                 !gamification.body.journey.capabilities.includes('pro')
-              : !isStudioZappyAllowed(user, kids) || !kids || !kidsStudioTier(kids, []).pro
+              : !isStudioZappyAllowed(user, kids, gamification.body) ||
+                !kids ||
+                !kidsStudioTier(kids, []).pro
           )
             return error('O construtor precisa do modo Pro e do Zappy liberados.', 403)
         }

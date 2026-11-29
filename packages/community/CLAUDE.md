@@ -1,5 +1,44 @@
 # CLAUDE.md — @sistemazero/community
 
+## Convite para trabalhar numa instituição (28/11/2026, Famílias e Escolas, lote 11)
+
+`/convite/instituicao?token=` (`app/convite/instituicao/`, contrato em
+`docs/familias-e-escolas/contratos/lote-11-api.md`): pública (fora dos `protectedPrefixes` do
+`proxy.ts`), na moldura `AuthSplitShell`. O servidor lê o convite (`POST
+/institutions/invitations/lookup` `{token}`: o token vai no corpo, porque o log da borda grava o
+caminho) e passa à tela só o e-mail da sessão e se ela é a conta adulta
+própria (`isOwnAdultAccountSession`). Sem sessão: "Entrar" (`/login?voltar=`, que volta para o
+convite) e "Criar minha conta". Com o e-mail certo: "Aceitar o convite". Com outro e-mail (a dica
+mascarada pela MESMA `maskInvitationEmail` do core não bate, ou o aceite responde
+`INVITATION_EMAIL_MISMATCH`): explica e oferece sair e entrar com o certo. Vencido, usado,
+cancelado, retirado (`ended`), instituição pausada ou encerrada (`unavailable`, e o 409
+`INSTITUTION_UNAVAILABLE` do aceite com a frase do servidor), inexistente e link incompleto têm
+recado próprio, sem prometer acesso; o aceite termina em "Convite aceito"
+(o espaço da instituição está sendo preparado).
+- **Cadastro:** a comunidade não tinha cadastro aberto. O único é este, só com convite válido e
+  com o e-mail que bate com a dica: `api/convite/instituicao/conta` → `POST /auth/register`
+  (público na borda, `source: 'convite-instituicao'`), que grava a sessão; o aceite vem em seguida.
+- ⚠️⚠️ **A consulta é POST PÚBLICO (`publicAuthPost` do member-shell), sem Bearer.** O
+  `gatewayFetchReadonly` da comunidade adulta responde 401 SEM ir ao gateway quando não há sessão (ou
+  ela venceu): com ele, o visitante nunca veria o convite e o cadastro sempre falharia.
+- **BFF só deste app** (não está no member-shell): `server/institution-invitation-bff.ts` (lógica,
+  com as dependências injetadas, para o teste não trocar módulos do member-shell) e
+  `server/institution-invitation.ts` (ligado ao shell). `api/convite/instituicao/aceitar` usa a régua
+  `requireOwnAdultAccount` (sem suporte, perfil ou Kids) antes do gateway.
+- **Login com volta:** `/login?voltar=` passa por `safeReturnPath` (`lib/institution-invitation.ts`):
+  só caminhos internos e só a página do convite (lista `RETURN_PREFIXES`); com ela, o aviso "Entre
+  com o e-mail que recebeu o convite" e, já logado, o redirect vai direto ao convite.
+- O texto evita "como <papel>" (o rótulo do core é substantivo: "como Gestão" não lê bem): o papel vai
+  numa linha própria ("Papel: Coordenação") e o nome da instituição abre a frase sem artigo.
+- Teste: `tests/institution-invitation.test.tsx` (réguas, BFF com o shell falso e as telas).
+
+## Sem compra de protetor de sequência (28/11/2026)
+
+A compra com moedas saiu do servidor para os dois públicos (Famílias e Escolas, lote 3; o members
+responde 410). Em Seu progresso, "Comprar protetor com moedas" e a rota
+`api/members/gamification/streak-freeze/buy` foram apagados; os protetores já guardados e a pausa
+continuam.
+
 ## Molda Cenários: a oficina de cenários 3D (16/11/2026)
 
 `/molda/cenarios` monta o mesmo `CenariosClient` do member-shell que o Kids (mundos, cenários e

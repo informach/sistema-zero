@@ -2,10 +2,12 @@ import { Elysia } from 'elysia'
 import type { ModerationService } from '../../../application/moderation/moderation.service'
 import { assertInternalCaller, requireAdmin, resolveDisplayName, resolveUserId } from '../auth'
 import {
+  AppealsQuery,
   IdParams,
   MuteBanBody,
   PendingQuery,
   ReportsQuery,
+  ResolveAppealBody,
   ResolveReportBody,
   SpaceIdQuery,
   UnMuteBanBody,
@@ -96,7 +98,8 @@ export function moderationRoutes(deps: ModerationRoutesDeps) {
       )
       .post(
         '/comments/:id/reject',
-        ({ headers, params }) => m.rejectComment(guardId(headers), params.id),
+        ({ headers, params, body }) =>
+          m.rejectComment(guardId(headers), params.id, reasonFromBody(body)),
         {
           params: IdParams,
         },
@@ -117,21 +120,24 @@ export function moderationRoutes(deps: ModerationRoutesDeps) {
       )
       .post(
         '/threads/:id/delete',
-        ({ headers, params }) => m.deleteThread(guardId(headers), params.id),
+        ({ headers, params, body }) =>
+          m.deleteThread(guardId(headers), params.id, reasonFromBody(body)),
         {
           params: IdParams,
         },
       )
       .post(
         '/comments/:id/hide',
-        ({ headers, params }) => m.hideComment(guardId(headers), params.id),
+        ({ headers, params, body }) =>
+          m.hideComment(guardId(headers), params.id, reasonFromBody(body)),
         {
           params: IdParams,
         },
       )
       .post(
         '/comments/:id/delete',
-        ({ headers, params }) => m.deleteComment(guardId(headers), params.id),
+        ({ headers, params, body }) =>
+          m.deleteComment(guardId(headers), params.id, reasonFromBody(body)),
         {
           params: IdParams,
         },
@@ -184,6 +190,27 @@ export function moderationRoutes(deps: ModerationRoutesDeps) {
         '/reports/:id/resolve',
         ({ headers, params, body }) => m.resolveReport(guardId(headers), params.id, body.action),
         { params: IdParams, body: ResolveReportBody },
+      )
+      // ── Pedidos de revisão (lote 7): a fila e a decisão da equipe ──
+      .get(
+        '/appeals',
+        ({ headers, query }) => {
+          guardId(headers)
+          return m.listAppeals({
+            spaceId: query.spaceId,
+            audience: query.audience,
+            status: query.status,
+            limit: clampLimit(query.limit),
+            offset: query.offset ?? 0,
+          })
+        },
+        { query: AppealsQuery },
+      )
+      .post(
+        '/appeals/:id/resolve',
+        ({ headers, params, body }) =>
+          m.resolveAppeal(guardId(headers), params.id, body.action, body.note),
+        { params: IdParams, body: ResolveAppealBody },
       )
       // ── Silenciar / banir ──
       .post('/mutes', ({ headers, body }) => m.createMuteBan(guardId(headers), 'mute', body), {

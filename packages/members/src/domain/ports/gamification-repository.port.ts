@@ -395,8 +395,16 @@ export interface GamificationRepository {
     audience: CourseAudience,
     now: Date,
   ): Promise<Map<string, number>>
-  /** A conta tem matrícula ativa que libera a vitrine informada? */
-  hasActiveAudienceAccess(accountId: string, audience: CourseAudience, now: Date): Promise<boolean>
+  /**
+   * A conta tem matrícula ativa que libera a vitrine informada (com a trava do degrau da família,
+   * lote 12)? `ignoreFamilyTier`: a mesma pergunta sem a trava (só para escolher o motivo da recusa).
+   */
+  hasActiveAudienceAccess(
+    accountId: string,
+    audience: CourseAudience,
+    now: Date,
+    options?: { ignoreFamilyTier?: boolean },
+  ): Promise<boolean>
   /**
    * Perfis de gamificação da audiência que pertencem À CONTA (`account_id`) entre os
    * `userIds` pedidos — AUTORIZA + traz xp/streak num só passo (resumo dos filhos na
@@ -438,9 +446,8 @@ export interface GamificationRepository {
    */
   claimMission(input: ClaimMissionInput): Promise<ClaimMissionResult>
 
-  // ── Proteção de sequência (streak-freeze + férias) ────────────────────────
-  /** Compra 1 protetor de sequência com moedas (idempotente por chave; máx por aluno). */
-  buyStreakFreeze(input: BuyStreakFreezeInput): Promise<BuyStreakFreezeResult>
+  // ── Proteção de sequência (protetor grátis do mês + férias) ───────────────
+  // A compra com moedas saiu em 28/11/2026 (Famílias e Escolas, lote 3; a rota responde 410).
   /** Define (ou limpa, com `from=to=null`) a janela de férias do perfil. */
   setVacation(
     userId: string,
@@ -473,7 +480,10 @@ export interface GamificationRepository {
     tier: string,
     now: Date,
   ): Promise<void>
-  /** userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. */
+  /**
+   * userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. A chave dos
+   * pais do ranking (lote 12) só vale na semana corrente de `now`: a semana fechada não muda.
+   */
   listLeagueCohort(
     audience: CourseAudience,
     weekKey: string,
@@ -528,14 +538,3 @@ export interface ClaimMissionResult {
 
 /** Teto de protetores acumuláveis (anti-hoarding) — espelha o plano. */
 export const MAX_STREAK_FREEZES = 5
-
-export interface BuyStreakFreezeInput {
-  userId: string
-  audience: CourseAudience
-  price: number
-  idempotencyKey: string
-  now: Date
-}
-export type BuyStreakFreezeResult =
-  | { ok: true; freezes: number; balance: number }
-  | { ok: false; code: 'INSUFFICIENT_BALANCE' | 'MAX_FREEZES'; freezes: number; balance: number }

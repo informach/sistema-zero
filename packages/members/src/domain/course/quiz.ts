@@ -4,6 +4,7 @@ import {
   type SceneVozes,
   vozesPublicasDoQuiz,
 } from '@sistemazero/core/learning/scene'
+import { isSkillList, SKILL_LIST_ISSUE } from '@sistemazero/core/skills'
 import { stableJson } from '../shared/stable-json'
 import type { LessonBlockContent, QuizBlock, QuizChoice } from './lesson-block'
 
@@ -52,6 +53,8 @@ export function validateQuizAuthoring(block: QuizBlock): string | null {
     if (q.correctChoiceIds.length === 0) {
       return `A questão ${q.id} precisa de ao menos uma alternativa correta`
     }
+    if (q.skills !== undefined && !isSkillList(q.skills))
+      return `A questão ${q.id}: ${SKILL_LIST_ISSUE}`
     for (const id of q.correctChoiceIds) {
       if (!choiceIds.has(id)) {
         return `A questão ${q.id} marca como correta uma alternativa inexistente (${id})`
@@ -177,11 +180,13 @@ export function toMemberFacingQuizContent(block: QuizBlock): MemberQuizContent {
  * ⚠️⚠️ A VOZ fica de fora: o dicionário (`vozes`) e a pronúncia (`zappySpeech`) não mudam o que
  * a criança respondeu. Com a pronúncia dentro, ajustar como o Zappy fala "Letra A" apagaria a
  * aprovação de todo mundo que já passou no quiz (e a aula voltaria a trancar a conclusão).
+ * As HABILIDADES também ficam de fora (Mapa de habilidades): marcar o que a questão pratica não muda
+ * a pergunta.
  */
 export function quizGateFingerprint(content: LessonBlockContent): string {
   if (content.kind !== 'quiz') return 'none'
   return stableJson({
-    questions: content.questions.map(({ zappySpeech: _voz, ...q }) => q),
+    questions: content.questions.map(({ zappySpeech: _voz, skills: _skills, ...q }) => q),
     passingScore: content.passingScore ?? null,
   })
 }

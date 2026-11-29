@@ -8,7 +8,11 @@ import {
   type AccessEndedKind,
   type AccessEndedMessagesRepository,
   type BonusDaysEntitlement,
+  CODE_PLAN_MONTHLY_OFFER_SLUG,
+  CODE_PLAN_SIX_MONTHS_OFFER_SLUG,
   COMMUNITY_SUBSCRIPTION_OFFER_SLUGS,
+  type CodePlanEndedKind,
+  type EndedCodePlanEntitlement,
   type EndedSubscriptionEntitlement,
   type ExpiringTermEntitlement,
   type FixedAccessLifecycleEntitlement,
@@ -78,6 +82,19 @@ export class DrizzleRenewalReminderRepository
             gte(entitlements.expiresAt, from),
             lte(entitlements.expiresAt, to),
             isNull(renewalRemindersSent.entitlementId),
+            // Lote 15 (regra adotada 41): quem JÁ renovou a mesma oferta (outra matrícula ativa,
+            // da mesma conta, que vai mais longe) não recebe o lembrete do período antigo. Vale
+            // para todo prazo fixo: os 6 meses renovados antes (o período novo começa no fim do
+            // atual) e a Comunidade anual no Pix comprada de novo. As matrículas irmãs da mesma
+            // compra têm o MESMO fim e não se cortam (`>` estrito).
+            sql`not exists (
+              select 1 from members.entitlements renewed
+               where renewed.user_id = ${entitlements.userId}
+                 and renewed.id <> ${entitlements.id}
+                 and renewed.status = 'active'
+                 and renewed.snapshot ->> 'offerSlug' = ${entitlements.snapshot} ->> 'offerSlug'
+                 and (renewed.expires_at is null or renewed.expires_at > ${entitlements.expiresAt})
+            )`,
           ),
         ),
     )
@@ -500,6 +517,92 @@ export class DrizzleRenewalReminderRepository
       audience: row.audience === 'adult' ? ('adult' as const) : ('kids' as const),
       endedAt: new Date(row.ended_at as string),
     }))
+  }
+
+  async listEndedCodePlans(
+    now: Date,
+    windowMs: number,
+    limit: number,
+  ): Promise<EndedCodePlanEntitlement[]> {
+    const nowIso = now.toISOString()
+    const sinceIso = new Date(now.getTime() - windowMs).toISOString()
+    const rows = await this.db.execute(sql`
+      with candidates as (
+        -- A mensal pelo código que encerrou agora (a assinatura venceu: validade + carência, ou
+        -- o sinal de expiração). Nada de avisar vencimentos antigos quando o job estreia.
+        select e.id, e.user_id, e.source_id, e.source_id as group_id,
+          coalesce(e.expires_at, e.updated_at) as ended_at,
+          'code_plan_subscription_ended' as message_kind
+          from members.entitlements e
+         where e.subscription_id is not null
+           and e.status::text = 'expired'
+           and e.updated_at > ${sinceIso}::timestamptz
+           and e.updated_at <= ${nowIso}::timestamptz
+           and e.snapshot ->> 'offerSlug' = ${CODE_PLAN_MONTHLY_OFFER_SLUG}
+        union all
+        -- Os 6 meses que venceram agora, sem a renovação: outra compra ativa da mesma oferta que
+        -- vá mais longe (a renovação antecipada começa no fim deste período).
+        select e.id, e.user_id, e.source_id, e.source_id as group_id,
+          e.expires_at as ended_at,
+          'code_plan_ended' as message_kind
+          from members.entitlements e
+         where e.subscription_id is null
+           and e.source_kind = 'payment'
+           and e.status::text in ('active', 'expired')
+           and e.expires_at is not null
+           and e.expires_at <= ${nowIso}::timestamptz
+           and e.expires_at > ${sinceIso}::timestamptz
+           and e.snapshot ->> 'offerSlug' = ${CODE_PLAN_SIX_MONTHS_OFFER_SLUG}
+           and e.snapshot -> 'accessPolicy' ->> 'mode' = 'fixed'
+           and not exists (
+             select 1 from members.entitlements renewed
+              where renewed.user_id = e.user_id
+                and renewed.source_id <> e.source_id
+                and renewed.status = 'active'
+                and renewed.snapshot ->> 'offerSlug' = ${CODE_PLAN_SIX_MONTHS_OFFER_SLUG}
+                and renewed.expires_at > e.expires_at
+           )
+      ), eligible as (
+        select c.* from candidates c
+         where not exists (
+             select 1 from members.entitlement_lifecycle_messages_sent sent
+              where sent.entitlement_id = c.id
+                and sent.expires_on = (c.ended_at at time zone 'UTC')::date
+                and sent.message_kind = c.message_kind
+           )
+           -- Outro plano da família ativo: a chave-mestra Kids FORA desta origem (a Comunidade,
+           -- outra assinatura, outra compra). A do próprio plano que acabou não conta.
+           and not exists (
+             select 1 from members.entitlements other
+              where other.user_id = c.user_id
+                and other.source_id <> c.source_id
+                and other.status = 'active'
+                and (other.expires_at is null or other.expires_at > ${nowIso}::timestamptz)
+                and other.access_type = 'all_kids_courses'
+           )
+      ), groups as (
+        select user_id, group_id, message_kind from eligible
+         group by user_id, group_id, message_kind
+         order by min(ended_at), user_id, group_id
+         limit ${limit}
+      )
+      select eligible.* from eligible
+        join groups using (user_id, group_id, message_kind)
+       order by eligible.ended_at, eligible.id
+    `)
+    return rows.flatMap((row) => {
+      const kind = row.message_kind
+      if (kind !== 'code_plan_subscription_ended' && kind !== 'code_plan_ended') return []
+      return [
+        {
+          id: String(row.id),
+          userId: String(row.user_id),
+          groupId: String(row.group_id),
+          messageKind: kind as CodePlanEndedKind,
+          endedAt: new Date(row.ended_at as string),
+        },
+      ]
+    })
   }
 
   async markAccessEndedMessageSent(

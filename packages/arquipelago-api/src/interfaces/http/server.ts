@@ -89,6 +89,7 @@ import {
   LimiteDeCasasError,
   VisitasDeAmigosDesligadasError,
 } from '../../domain/visitas-de-amigos.port'
+import { exigirDegrau, type PortaDoDegrau } from './degrau'
 import { rotasDaEquipe } from './rotas-da-equipe'
 import { rotasDaFamilia } from './rotas-da-familia'
 import { rotasDaGaleria } from './rotas-da-galeria'
@@ -139,6 +140,11 @@ export interface DependenciasHttp {
   /** Recordes da família e visitas (fase3-12); ausente, as rotas dos irmãos não existem. */
   visitas?: ServicoDasVisitas
   cliente: { dir: string; servirMapas: boolean }
+  /**
+   * A porta do degrau da família (lote 12), um `onBeforeHandle` antes de toda rota de quem joga
+   * (ver `degrau.ts`); ausente (sem Members), nenhuma rota fecha por ele.
+   */
+  degrau?: PortaDoDegrau
   tokenInterno?: string
   maxRequestBodyBytes?: number
   readiness: () => Promise<void>
@@ -423,6 +429,12 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
       deps.logger.error('unhandled.error', { error: serializeError(error) })
       return envelope('INTERNAL_ERROR', 'Erro interno')
     })
+    .onBeforeHandle(({ request, headers }) =>
+      exigirDegrau(new URL(request.url).pathname, headers, {
+        porta: deps.degrau,
+        tokenInterno: deps.tokenInterno,
+      }),
+    )
     .use(rotasDoCliente({ ...deps.cliente, tokenInterno: deps.tokenInterno }))
     .use(
       rotasDoJogo({ servico: deps.servico, cartas: deps.cartas, tokenInterno: deps.tokenInterno }),

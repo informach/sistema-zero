@@ -42,6 +42,7 @@ import {
   SPREAD_SHOT_DEVIATIONS,
   SYMMETRY_PIECES,
 } from '@sistemazero/core/learning/scene'
+import { SKILL_IDS } from '@sistemazero/core/skills'
 import { getSchemaValidator, t } from 'elysia'
 import {
   fieldAlternativesSchema,
@@ -1026,6 +1027,13 @@ function sectionCompletionSchema(rule: typeof SectionRule) {
                   label: t.String({ maxLength: 200 }),
                   hint: t.Optional(t.String({ maxLength: PROJECT_CHECK_HINT_MAX })),
                   optional: t.Optional(t.Literal(true)),
+                  skills: t.Optional(
+                    t.Array(t.UnionEnum(SKILL_IDS), {
+                      minItems: 1,
+                      maxItems: SKILL_IDS.length,
+                      uniqueItems: true,
+                    }),
+                  ),
                   programmingLanguage: t.Literal('python'),
                   profileId: t.String({ minLength: 1, maxLength: 128 }),
                   rule: t.Unknown(),
@@ -1044,6 +1052,14 @@ function sectionCompletionSchema(rule: typeof SectionRule) {
             // de extra em silêncio, e o objetivo extra viraria obrigatório no rascunho.
             hint: t.Optional(t.String({ maxLength: PROJECT_CHECK_HINT_MAX })),
             optional: t.Optional(t.Literal(true)),
+            // As habilidades do objetivo (Mapa de habilidades, lote 5 de Famílias e Escolas).
+            skills: t.Optional(
+              t.Array(t.UnionEnum(SKILL_IDS), {
+                minItems: 1,
+                maxItems: SKILL_IDS.length,
+                uniqueItems: true,
+              }),
+            ),
           }),
         ]),
         { maxItems: 20 },
@@ -1103,6 +1119,15 @@ export const LessonSectionSchema = t.Object({
   // `normalize` do Elysia tiraria o campo do rascunho em silêncio. Só a autoria e a rota da
   // professora as leem; a view do aluno NUNCA leva o campo (`GetLessonService`).
   teacherNotes: t.Optional(t.String({ maxLength: TEACHER_NOTES_MAX })),
+  // As habilidades da parte (Mapa de habilidades, lote 5 de Famílias e Escolas): só a autoria e as
+  // leituras dos adultos; a view do aluno NUNCA leva o campo (`GetLessonService`).
+  skills: t.Optional(
+    t.Array(t.UnionEnum(SKILL_IDS), {
+      minItems: 1,
+      maxItems: SKILL_IDS.length,
+      uniqueItems: true,
+    }),
+  ),
 })
 export const LearningStructureBody = t.Object({
   expectedRevision: t.Nullable(Id),

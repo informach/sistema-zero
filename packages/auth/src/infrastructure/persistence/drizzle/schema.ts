@@ -1,3 +1,9 @@
+import {
+  INSTITUTION_GRADES,
+  INSTITUTION_KINDS,
+  INSTITUTION_LINK_ROLES,
+  INSTITUTION_LINK_STATUSES,
+} from '@sistemazero/core/institutions'
 import type { DesktopSessionClaim, KidsSessionClaim } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
 import {
@@ -13,6 +19,7 @@ import {
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
+import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../../domain/institution-links/institution-link'
 
 // Este package compartilha o MESMO Postgres do payments/funnel, mas é dono do
 // schema `auth` (isolamento por `pgSchema`). Todo o DDL gerado fica em `auth.*`.
@@ -541,6 +548,76 @@ export const browserSessions = auth.table(
   ],
 )
 
+/** `'a','b'` para o CHECK, a partir da lista do core (uma fonte só do vocabulário). */
+function sqlList(values: readonly string[]) {
+  return sql.raw(values.map((value) => `'${value}'`).join(','))
+}
+
+/**
+ * VÍNCULO com uma instituição (Famílias e Escolas, lote 10): quem trabalha nela (a CONTA do
+ * adulto) ou o aluno (o PERFIL da criança). O serviço `institutions` grava e encerra pelas rotas
+ * internas; os ativos e no prazo entram no token (claim `inst`). Sem FK no sujeito (pode ser conta
+ * ou perfil): a exclusão da conta apaga os vínculos dela e dos perfis (`deleteById`). O
+ * vocabulário vem do `@sistemazero/core/institutions` e mora em texto com CHECK (nunca enum).
+ * Encerrado fica de histórico; só pode haver um não encerrado por sujeito, instituição e papel.
+ */
+export const institutionLinks = auth.table(
+  'institution_links',
+  {
+    id: uuid('id').primaryKey(),
+    /** A conta do adulto (`subject_kind = 'account'`) ou o perfil do aluno (`'profile'`). */
+    subjectId: uuid('subject_id').notNull(),
+    subjectKind: text('subject_kind', { enum: INSTITUTION_LINK_SUBJECT_KINDS }).notNull(),
+    institutionId: uuid('institution_id').notNull(),
+    institutionKind: text('institution_kind', { enum: INSTITUTION_KINDS }).notNull(),
+    role: text('role', { enum: INSTITUTION_LINK_ROLES }).notNull(),
+    /** Ano escolar, só no aluno (opcional). */
+    grade: text('grade', { enum: INSTITUTION_GRADES }),
+    status: text('status', { enum: INSTITUTION_LINK_STATUSES }).notNull(),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    // A leitura de cada emissão de token (login, renovação a cada 15 min).
+    index('institution_links_subject_idx').on(t.subjectId),
+    uniqueIndex('institution_links_open_uq')
+      .on(t.subjectId, t.institutionId, t.role)
+      .where(sql`status <> 'ended'`),
+    check(
+      'institution_links_subject_kind_ck',
+      sql`${t.subjectKind} in (${sqlList(INSTITUTION_LINK_SUBJECT_KINDS)})`,
+    ),
+    check(
+      'institution_links_institution_kind_ck',
+      sql`${t.institutionKind} in (${sqlList(INSTITUTION_KINDS)})`,
+    ),
+    check('institution_links_role_ck', sql`${t.role} in (${sqlList(INSTITUTION_LINK_ROLES)})`),
+    check(
+      'institution_links_status_ck',
+      sql`${t.status} in (${sqlList(INSTITUTION_LINK_STATUSES)})`,
+    ),
+    // O aluno é sempre um perfil; a equipe, sempre uma conta.
+    check(
+      'institution_links_subject_role_ck',
+      sql`(${t.role} = 'aluno') = (${t.subjectKind} = 'profile')`,
+    ),
+    // Ano escolar só no aluno, e só do vocabulário.
+    check(
+      'institution_links_grade_ck',
+      sql`${t.grade} is null or (${t.role} = 'aluno' and ${t.grade} in (${sqlList(INSTITUTION_GRADES)}))`,
+    ),
+    // Encerrado sempre tem a data do fim.
+    check('institution_links_ended_ck', sql`${t.status} <> 'ended' or ${t.endsAt} is not null`),
+    // O vínculo aberto termina depois de começar (o encerrado antes do início fica de fora).
+    check(
+      'institution_links_period_ck',
+      sql`${t.status} = 'ended' or ${t.endsAt} is null or ${t.endsAt} > ${t.startsAt}`,
+    ),
+  ],
+)
+
 export const schema = {
   browserSessions,
   desktopPairings,
@@ -561,4 +638,5 @@ export const schema = {
   profileVoiceInputEvents,
   profileAdultNotices,
   auditLogs,
+  institutionLinks,
 }

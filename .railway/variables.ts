@@ -497,6 +497,22 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
+  // Instituições (28/11/2026), só no staging por enquanto: a definição mora em
+  // `staging-services/` e o serviço não tem entrada em `extra.production`. Criar as variáveis no
+  // painel do staging antes do push que declara o serviço.
+  institutions: [
+    'APP_ENV',
+    // Lote 11 (28/11/2026): o link do e-mail do convite e a borda (consumidor HMAC `institutions`,
+    // o MESMO segredo do gateway). Criar no painel do staging antes do push.
+    'COMMUNITY_URL',
+    'DATABASE_URL',
+    'GATEWAY_URL',
+    'INSTITUTIONS_HMAC_SECRET',
+    'INTERNAL_API_TOKEN',
+    'METRICS_TOKEN',
+    'NODE_ENV',
+    'PORT',
+  ],
 }
 
 const extra: Record<string, Record<string, string[]>> = {
@@ -507,7 +523,10 @@ const extra: Record<string, Record<string, string[]>> = {
     catalog: [],
     referrals: [],
     payments: [],
-    'api-gateway': [],
+    // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno
+    // ficam fora da lista comum (a produção não tem as variáveis). Lote 11: o segredo do
+    // consumidor HMAC `institutions` (o MESMO do serviço).
+    'api-gateway': ['INSTITUTIONS_HMAC_SECRET', 'INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
     fiscal: [],
     marketing: [],
     auth: [],
@@ -520,12 +539,13 @@ const extra: Record<string, Record<string, string[]>> = {
     // 22/11/2026): só staging, até ela decidir a produção.
     community: ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     funnel: [],
-    // As regiões dos cenários 3D (lote 9 do Estúdio, 22/11/2026): ligadas só no staging.
+    // Cenários e regiões: controles independentes preservados nos dois ambientes (LG06).
     members: ['CENARIOS_MODO', 'CENARIOS_REGIOES', 'COURSE_PUBLICATION_PRODUCTION_ADMIN_URL'],
     'helpdesk-app': [],
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
+    institutions: [],
   },
   production: {
     'arquipelago-api': [],
@@ -545,6 +565,8 @@ const extra: Record<string, Record<string, string[]>> = {
     community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN'],
     funnel: ['CATALOG_OFFER_SLUG', 'SENTRY_DSN'],
     members: [
+      'CENARIOS_MODO',
+      'CENARIOS_REGIOES',
       'COURSE_PUBLICATION_STAGING_ADMIN_URL',
       'FUNNEL_INTERNAL_TOKEN',
       'RELEASE_MAINTENANCE_MODE',

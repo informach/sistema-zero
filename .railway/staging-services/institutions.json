@@ -1,0 +1,20 @@
+{
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "packages/institutions/Dockerfile",
+    "watchPatterns": [
+      "/packages/institutions/**",
+      "/packages/core/**",
+      "/bun.lock",
+      "/package.json",
+      "/.dockerignore",
+      "/.railway/**"
+    ]
+  },
+  "deploy": {
+    "preDeployCommand": ["bun run --filter @sistemazero/institutions db:migrate"],
+    "startCommand": "bun run --filter @sistemazero/institutions start",
+    "healthcheckPath": "/readyz",
+    "restartPolicyMaxRetries": 3
+  }
+}

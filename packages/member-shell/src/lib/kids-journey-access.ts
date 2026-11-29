@@ -40,6 +40,16 @@ export function kidsJourneyAccess(
   return view
 }
 
+/**
+ * A conversa com IA está liberada pelos pais? Só `aiChat === false` desliga: members antigo (sem
+ * o campo) e a equipe seguem como antes. Não mexe nas conquistas da Jornada.
+ */
+export function parentAllowsAiChat(
+  body: { parentControls?: { aiChat?: boolean } } | null | undefined,
+): boolean {
+  return body?.parentControls?.aiChat !== false
+}
+
 export function hasKidsCapability(
   view: KidsJourneyAccess,
   capability: KidsCreatorCapability,

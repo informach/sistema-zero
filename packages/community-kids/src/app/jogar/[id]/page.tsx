@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { PublicPlayer } from '@/components/kids/public-player'
+import { UsageChrome } from '@/components/kids/usage-chrome'
+import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,9 +23,22 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
  * FORA do grupo `(app)` (sem a sidebar/chrome kids e SEM o gate de sessão) — o
  * link é aberto por família/amigos. Mostra só o jogo + o título; nenhum dado da
  * criança. O id é o UUID público do artefato (`playId`); inválido → 404.
+ *
+ * Na sessão da criança, o tempo aqui conta no limite dos pais como na área dela (Famílias e
+ * Escolas, lote 4): sem isso, a criança fechada por tempo seguiria jogando os jogos do Mural.
  */
 export default async function JogarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (!UUID_RE.test(id)) notFound()
-  return <PublicPlayer id={id} />
+  const session = await getSession().catch(() => null)
+  return (
+    <>
+      <PublicPlayer id={id} />
+      {session ? (
+        <Suspense fallback={null}>
+          <UsageChrome session={session} />
+        </Suspense>
+      ) : null}
+    </>
+  )
 }

@@ -340,9 +340,10 @@ export function presenteKids(prazo: PrazoDoCade) {
     },
     habilidades: {
       etiqueta: 'O que essa prática exercita',
-      titulo: 'Enquanto faz o jogo funcionar, ele pratica habilidades cognitivas para a vida',
+      titulo:
+        'Enquanto faz o jogo funcionar, ele pratica um jeito de pensar que vocês podem retomar fora da tela',
       texto:
-        'Cada habilidade trabalha funções executivas importantes para lidar com os contextos da vida diária. Cada uma tem uma ação para ser praticada. Veja exemplos do curso e maneiras de fazer a conexão com situações que seu filho já conhece.',
+        'Cada parte do jogo pede uma ação: planejar, conferir ou mostrar o que fez. Veja exemplos do curso e maneiras de fazer a conexão com situações que seu filho já conhece.',
       cartoes: [
         {
           titulo: 'Planejar uma ação',
@@ -396,7 +397,7 @@ export function presenteKids(prazo: PrazoDoCade) {
       paragrafos: [
         'Você quer ver seu filho entender o que precisa fazer, escolher por onde começar e mostrar quando precisa de ajuda. Isso aparece ao separar o material da escola, seguir um enunciado ou conferir uma resposta.',
         'Essas atitudes precisam de situações em que ele possa praticar. A curiosidade por um personagem, por uma brincadeira ou por descobrir como algo funciona pode dar um motivo para se envolver.',
-        'Na proposta do Sistema Zero, criar jogos é uma forma de treinar habilidades cognitivas para a vida. A criança escolhe o que fazer e vê o efeito. Esse retorno permite comparar a intenção com o resultado, rever uma tentativa e pedir ajuda sobre uma dificuldade concreta.',
+        'Na proposta do Sistema Zero, a criança aprende a pensar criando jogos. Ela escolhe o que fazer e vê o efeito. Esse retorno permite comparar a intenção com o resultado, rever uma tentativa e pedir ajuda sobre uma dificuldade concreta.',
       ],
       imagem: {
         src: '/img/kids-aprender-criando/organizar-mochila.webp',

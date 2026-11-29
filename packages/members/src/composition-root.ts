@@ -49,7 +49,6 @@ import {
 } from './application/creations/creations.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
-import { BuyStreakFreezeService } from './application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from './application/gamification/challenge-admin.service'
 import { ClaimMissionService } from './application/gamification/claim-mission.service'
 import { ClaimUnitChestService } from './application/gamification/claim-unit-chest.service'
@@ -101,6 +100,7 @@ import { LiveTeacherNotesService } from './application/live-course/teacher-notes
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
 import { MarkLessonCompleteService } from './application/mark-lesson-complete/mark-lesson-complete.service'
 import { MasteryService } from './application/mastery/mastery.service'
+import { ParentControlsService } from './application/parent-controls/parent-controls.service'
 import { ParentReportPrefsService } from './application/parent-report/report-prefs.service'
 import { SendParentReportsService } from './application/parent-report/send-parent-reports.service'
 import { GetPensaFunnelService } from './application/pensa/pensa-funnel.service'
@@ -143,6 +143,7 @@ import { SubmitStudioProjectService } from './application/submit-studio-project/
 import { TeacherBroadcastsService } from './application/teacher-threads/teacher-broadcasts.service'
 import { TeacherThreadsService } from './application/teacher-threads/teacher-threads.service'
 import { GetMemberToolUsageService } from './application/tool-usage/get-member-tool-usage.service'
+import { UsageTimeService } from './application/usage-time/usage-time.service'
 import {
   RevokeCertificateService,
   ValidateCertificateService,
@@ -236,6 +237,7 @@ import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizz
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
 import { withSessionAdvisoryLock } from './infrastructure/persistence/drizzle/session-advisory-lock'
+import { DrizzleSkillsCoverageRepository } from './infrastructure/persistence/drizzle/skills-coverage.repository'
 import { DrizzleStudioAiAccountRepository } from './infrastructure/persistence/drizzle/studio-ai-account.repository'
 import { DrizzleStudioAiUsageRepository } from './infrastructure/persistence/drizzle/studio-ai-usage.repository'
 import { DrizzleStudioBuilderRepository } from './infrastructure/persistence/drizzle/studio-builder.repository'
@@ -927,6 +929,14 @@ export async function createApplication(env: Env): Promise<Application> {
   const roomRepo = new DrizzleRoomRepository(db)
   const preferencesRepository = new DrizzleProfilePreferencesRepository(db)
   const preferences = new ProfilePreferencesService(preferencesRepository, clock)
+  // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
+  const parentControls = new ParentControlsService(
+    new DrizzleParentControlsRepository(db),
+    clock,
+    authGateway?.verifyProfileOwnership?.bind(authGateway),
+  )
+  // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
+  const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)
   // "Guardado na sua conta" (índice das criações do Estúdio Completo/Pinta; blob no R2 via BFF).
   // Nasce aqui porque o "envio em dia" das seções lê os rascunhos da fase.
   const creationsRepo = new DrizzleCreationsRepository(db)
@@ -1000,6 +1010,8 @@ export async function createApplication(env: Env): Promise<Application> {
     kidsJourneyQuery,
     kidsJourneyProfiles,
     adultJourney,
+    parentControls,
+    accessCheck,
   )
   const getAvatar = new GetAvatarService(avatarRepo, gamificationRepo)
   const getAvatarsByProfiles = new GetAvatarsByProfilesService(
@@ -1016,6 +1028,8 @@ export async function createApplication(env: Env): Promise<Application> {
     new EncryptedRankingCursorCodec(env.GATEWAY_HMAC_SECRET),
     adultProfileRepository,
     adultJourney,
+    accessCheck,
+    parentControls,
   )
   const buyAvatarPart = new BuyAvatarPartService(
     avatarRepo,
@@ -1093,7 +1107,6 @@ export async function createApplication(env: Env): Promise<Application> {
     awardGamification,
     adultJourney,
   )
-  const buyStreakFreeze = new BuyStreakFreezeService(gamificationRepo, () => randomUUID(), clock)
   const setVacation = new SetVacationService(gamificationRepo, clock)
   const getLeague = new GetLeagueService(
     gamificationRepo,
@@ -1102,6 +1115,8 @@ export async function createApplication(env: Env): Promise<Application> {
     authGateway,
     adultProfileRepository,
     adultJourney,
+    accessCheck,
+    parentControls,
   )
   const markComplete = new MarkLessonCompleteService(
     checkAccess,
@@ -1384,6 +1399,7 @@ export async function createApplication(env: Env): Promise<Application> {
       ambiente: studioRuntimePolicy
         ? new ArquipelagoRuntimeService(studioRuntimePolicy)
         : undefined,
+      degrau: accessCheck,
       token: env.ARQUIPELAGO_MEMBERS_TOKEN,
     },
     liveMaterials,
@@ -1469,12 +1485,13 @@ export async function createApplication(env: Env): Promise<Application> {
       claimUnitChest,
       recordRemix,
       recordStudioActivity,
-      buyStreakFreeze,
       setVacation,
       getLeague,
       getRankingLeaderboard,
       childrenStats,
       parentReportPrefs,
+      parentControls,
+      usageTime,
       getAvatar,
       buyAvatarPart,
       equipAvatar,
@@ -1516,6 +1533,7 @@ export async function createApplication(env: Env): Promise<Application> {
       accessCheck,
       getGamification,
       credits: aiCredits,
+      parentControls,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     adultProfiles: { service: adultProfile, internalToken: env.INTERNAL_API_TOKEN },
@@ -1608,6 +1626,7 @@ export async function createApplication(env: Env): Promise<Application> {
       listMemberCertificates,
       listMemberRatings,
       courseStarts: new DrizzleCourseStartsRepository(db),
+      skillsCoverage: new DrizzleSkillsCoverageRepository(db),
       getGamification,
       ranking,
       analytics,
@@ -1876,4 +1895,6 @@ import { GalleryDeliveryService } from './application/learning/gallery-delivery.
 import { PlatformActionService } from './application/learning/platform-action.service'
 import { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import { ProfilePreferencesService } from './application/profile-preferences/profile-preferences.service'
+import { DrizzleParentControlsRepository } from './infrastructure/persistence/drizzle/parent-controls.repository'
 import { DrizzleProfilePreferencesRepository } from './infrastructure/persistence/drizzle/profile-preferences.repository'
+import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'

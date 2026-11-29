@@ -24,8 +24,14 @@ export const PARENT_SECTIONS: readonly { id: ParentSectionId; label: string; hre
 ]
 
 /** As abas da página de cada filho. Sem `aba`, abre no Progresso. */
-export type ChildTab = 'progresso' | 'aparelhos' | 'jogo' | 'perfil'
-export const CHILD_TABS: readonly ChildTab[] = ['progresso', 'aparelhos', 'jogo', 'perfil']
+export type ChildTab = 'progresso' | 'aparelhos' | 'limites' | 'jogo' | 'perfil'
+export const CHILD_TABS: readonly ChildTab[] = [
+  'progresso',
+  'aparelhos',
+  'limites',
+  'jogo',
+  'perfil',
+]
 
 export function childTabOf(value: string | null | undefined): ChildTab {
   // `acesso` era o nome da aba de aparelhos até 14/11/2026: links salvos continuam abrindo nela.

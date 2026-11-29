@@ -2,18 +2,25 @@ import { Elysia, t } from 'elysia'
 import type { EnsureBuyerService } from '../../../application/ensure-buyer/ensure-buyer.service'
 import type { WriteAuditLogService } from '../../../application/internal/write-audit-log/write-audit-log.service'
 import type { CreatePasswordTokenService } from '../../../application/password-reset/create-password-token.service'
+import type { CreateProfileService } from '../../../application/profiles/create-profile.service'
 import type { ProfileRepository } from '../../../domain/ports/profile-repository.port'
 import type { UserRepository } from '../../../domain/ports/user-repository.port'
-import { UserNotFoundError } from '../../../domain/user/user.errors'
+import { UserNotActiveError, UserNotFoundError } from '../../../domain/user/user.errors'
 import {
   BatchGetUsersBody,
   CreatePasswordTokenBody,
   EnsureBuyerBody,
+  InternalCreateProfileBody,
   WriteAuditBody,
 } from '../dtos'
 import { requireInternalToken } from '../internal-auth'
 
 export interface InternalRoutesDeps {
+  /**
+   * O MESMO serviço do `POST /auth/profiles` (teto do members, admissão e consentimento), para o
+   * `POST /auth/internal/profiles` do lote 14.
+   */
+  createProfile: Pick<CreateProfileService, 'execute'>
   createPasswordToken: CreatePasswordTokenService
   /** TTL (min) do token de 1º acesso pós-compra — LONGO (`INVITE_TOKEN_TTL_MINUTES`). */
   inviteTokenTtlMinutes: number
@@ -38,6 +45,36 @@ export interface InternalRoutesDeps {
 export function internalRoutes(deps: InternalRoutesDeps) {
   return (
     new Elysia({ prefix: '/auth/internal' })
+      // Lote 14 (Famílias e Escolas): o serviço `institutions` cria o perfil da criança inscrita
+      // pelo código, depois do pagamento. O MESMO `CreateProfileService` do `POST /auth/profiles`:
+      // teto do members (sem privilégio de equipe), admissão e consentimento de sempre (perfil
+      // público e fala nascem desligados). Idempotente pelo `requestId` (o id da inscrição):
+      // repetir devolve o mesmo perfil, 201 também; com outros dados → 409
+      // `PROFILE_CREATION_CONFLICT`.
+      .post(
+        '/profiles',
+        async ({ body, headers, set }) => {
+          requireInternalToken(headers, deps.internalToken)
+          set.headers['cache-control'] = 'private, no-store'
+          const [account] = await deps.users.listByIds([body.accountId])
+          if (!account) throw new UserNotFoundError()
+          // `USER_NOT_ACTIVE` (403): o institutions só trata como definitivo o código conhecido.
+          if (account.status !== 'active') {
+            throw new UserNotActiveError('A conta não pode mais criar perfis')
+          }
+          const profile = await deps.createProfile.execute({
+            requestId: body.requestId,
+            accountUserId: account.id,
+            privileged: false,
+            name: body.name,
+            birthDate: body.birthDate,
+            impersonatorId: null,
+          })
+          set.status = 201
+          return { profile: { id: profile.id, name: profile.fullName ?? body.name } }
+        },
+        { body: InternalCreateProfileBody },
+      )
       .post(
         '/staff-directory',
         async ({ body, headers, set }) => {
@@ -83,7 +120,9 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           if (body.profileId === null) return { valid: true, name: account.firstName }
           const [profile] = await deps.profiles.listActiveByIds([body.profileId])
           if (!profile || profile.accountUserId !== account.id) return { valid: false }
-          return { valid: true, name: profile.displayName }
+          // `name` segue o nome público (as oficinas); `fullName` é o nome que os pais cadastraram
+          // (lote 14: a inscrição pelo código mostra a criança pelo nome na autorização).
+          return { valid: true, name: profile.displayName, fullName: profile.name }
         },
         {
           body: t.Object({

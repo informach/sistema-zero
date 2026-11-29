@@ -31,8 +31,12 @@ import {
 type Intent = SubscriptionCardIntentView | SubscriptionRetryIntentView
 type OperationProps = { subscriptionId: string; onUpdated: () => void; className?: string }
 
-export function SubscriptionCardUpdate(props: OperationProps) {
-  return <SubscriptionCardOperation {...props} />
+/**
+ * `label` troca o texto do botão (lote 15: "Trocar o cartão" em "Você paga hoje", na Conta do
+ * Kids); sem ele, "Alterar cartão".
+ */
+export function SubscriptionCardUpdate({ label, ...props }: OperationProps & { label?: string }) {
+  return <SubscriptionCardOperation {...props} label={label} />
 }
 
 /** Visible independently of the payment history, including after its status becomes PAID. */
@@ -62,12 +66,13 @@ function SubscriptionCardOperation({
   onUpdated,
   className,
   retryPaymentId,
-}: OperationProps & { retryPaymentId?: string }) {
+  label,
+}: OperationProps & { retryPaymentId?: string; label?: string }) {
   const [open, setOpen] = useState(false)
   return (
     <>
       <Button variant="outline" className={className} onClick={() => setOpen(true)}>
-        {retryPaymentId ? 'Conferir regularização' : 'Alterar cartão'}
+        {retryPaymentId ? 'Conferir regularização' : (label ?? 'Alterar cartão')}
       </Button>
       <Dialog
         open={open}

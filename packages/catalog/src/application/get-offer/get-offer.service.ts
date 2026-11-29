@@ -73,13 +73,24 @@ export class GetOfferService {
     // fulfillment do entitlement PRIMÁRIO (e descarta qualquer valor legado vindo do
     // produto) → é o que o members congela no snapshot e o auth usa ao criar perfil.
     const offerMaxProfiles = offer.content?.maxProfiles
+    // Lote 13 (Famílias e Escolas): o perfil extra SOMA crianças ao teto; mesmo caminho do teto.
+    const offerExtraProfiles = offer.content?.extraProfiles
     let applied = false
+    let extraApplied = false
     const items = resolved.map(toEntitlementView).map((it) => {
       if (!it.fulfillment) return it
-      const { maxProfiles: _legacy, ...fulfillment } = it.fulfillment
-      if (it.isPrimary && offerMaxProfiles) {
-        applied = true
-        return { ...it, fulfillment: { ...fulfillment, maxProfiles: offerMaxProfiles } }
+      const { maxProfiles: _legacy, extraProfiles: _legacyExtra, ...fulfillment } = it.fulfillment
+      if (it.isPrimary && (offerMaxProfiles || offerExtraProfiles)) {
+        if (offerMaxProfiles) applied = true
+        if (offerExtraProfiles) extraApplied = true
+        return {
+          ...it,
+          fulfillment: {
+            ...fulfillment,
+            ...(offerMaxProfiles ? { maxProfiles: offerMaxProfiles } : {}),
+            ...(offerExtraProfiles ? { extraProfiles: offerExtraProfiles } : {}),
+          },
+        }
       }
       return { ...it, fulfillment }
     })
@@ -91,6 +102,13 @@ export class GetOfferService {
         offerId: offer.id,
         offerSlug: offer.slug,
         maxProfiles: offerMaxProfiles,
+      })
+    }
+    if (offerExtraProfiles && !extraApplied) {
+      this.logger.warn('catalog.extra_profiles_unapplied', {
+        offerId: offer.id,
+        offerSlug: offer.slug,
+        extraProfiles: offerExtraProfiles,
       })
     }
     return {

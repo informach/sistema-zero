@@ -17,10 +17,12 @@ import { and, asc, desc, eq, gte, inArray, lt, lte, or, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
 import { LessonNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
-import type {
-  LearningOwner,
-  LearningRepository,
-  SaveLearningProgress,
+import {
+  type LearningOwner,
+  type LearningRepository,
+  type SaveLearningProgress,
+  type SkillFacts,
+  verificationResults,
 } from '../../../domain/ports/learning-repository.port'
 import type { StudioAuthoringPolicy } from '../../../domain/studio/authoring-policy'
 import type { Database } from './db'
@@ -68,6 +70,9 @@ function attemptView(row: typeof learningAttempts.$inferSelect): LearningAttempt
     createdAt: row.createdAt.toISOString(),
   }
 }
+
+/** Teto de linhas por leitura do Mapa de habilidades (as mais novas ficam). */
+const SKILL_FACTS_LIMIT = 2000
 
 export class DrizzleLearningRepository implements LearningRepository {
   constructor(
@@ -588,6 +593,139 @@ export class DrizzleLearningRepository implements LearningRepository {
         ),
       )
     return rows.map((row) => row.accountId)
+  }
+  async skillFacts(
+    accountId: string,
+    userId: string,
+    audience: CourseAudience,
+    since: Date,
+    until: Date,
+  ): Promise<SkillFacts> {
+    const published = and(
+      eq(courses.audience, audience),
+      eq(courses.status, 'published'),
+      eq(lessons.isPublished, true),
+    )
+    const [completions, verifications] = await Promise.all([
+      this.db
+        .select({
+          lessonId: lessonSectionProgress.lessonId,
+          sectionId: lessonSectionProgress.sectionId,
+          completedAt: lessonSectionProgress.completedAt,
+        })
+        .from(lessonSectionProgress)
+        .innerJoin(lessons, eq(lessons.id, lessonSectionProgress.lessonId))
+        .innerJoin(courses, eq(courses.id, lessons.courseId))
+        .where(
+          and(
+            eq(lessonSectionProgress.userId, userId),
+            eq(lessonSectionProgress.accountId, accountId),
+            gte(lessonSectionProgress.completedAt, since),
+            lte(lessonSectionProgress.completedAt, until),
+            published,
+          ),
+        )
+        // As mais novas ficam quando passa do teto (a semana nunca some).
+        .orderBy(desc(lessonSectionProgress.completedAt))
+        .limit(SKILL_FACTS_LIMIT),
+      // Só o resultado de cada objetivo sai do banco (o projeto guardado na evidência fica lá).
+      this.db
+        .select({
+          lessonId: lessonEvidence.lessonId,
+          sectionId: lessonEvidence.sectionId,
+          createdAt: lessonEvidence.createdAt,
+          results: sql<unknown>`${lessonEvidence.payload} -> 'results'`,
+        })
+        .from(lessonEvidence)
+        .innerJoin(lessons, eq(lessons.id, lessonEvidence.lessonId))
+        .innerJoin(courses, eq(courses.id, lessons.courseId))
+        .where(
+          and(
+            eq(lessonEvidence.userId, userId),
+            eq(lessonEvidence.accountId, accountId),
+            eq(lessonEvidence.kind, 'section_project'),
+            gte(lessonEvidence.createdAt, since),
+            lte(lessonEvidence.createdAt, until),
+            published,
+          ),
+        )
+        .orderBy(desc(lessonEvidence.createdAt))
+        .limit(SKILL_FACTS_LIMIT),
+    ])
+    // Objetivo que já tinha passado antes do que foi lido não conta de novo. Só para as partes com
+    // alguma aprovação lida; o corte é a verificação mais antiga lida (ou o começo do período).
+    const passedPairs = new Map<string, { lessonId: string; sectionId: string }>()
+    for (const row of verifications)
+      if (row.sectionId && verificationResults(row.results).some((r) => r.passed))
+        passedPairs.set(`${row.lessonId}:${row.sectionId}`, {
+          lessonId: row.lessonId,
+          sectionId: row.sectionId,
+        })
+    const oldest = verifications.at(-1)?.createdAt
+    const before = verifications.length === SKILL_FACTS_LIMIT && oldest ? oldest : since
+    const passedBefore = passedPairs.size
+      ? [
+          ...(await this.db.execute(sql`
+            select distinct e.lesson_id, e.section_id, r ->> 'checkId' as check_id
+              from members.lesson_evidence e
+              cross join lateral jsonb_array_elements(
+                case when jsonb_typeof(e.payload -> 'results') = 'array'
+                  then e.payload -> 'results' else '[]'::jsonb end
+              ) r
+             where e.user_id = ${userId}::uuid
+               and e.account_id = ${accountId}::uuid
+               and e.kind = 'section_project'
+               and e.created_at < ${before.toISOString()}::timestamptz
+               and r ->> 'passed' = 'true'
+               and (e.lesson_id, e.section_id) in (${sql.join(
+                 [...passedPairs.values()].map(
+                   (pair) => sql`(${pair.lessonId}::uuid, ${pair.sectionId}::uuid)`,
+                 ),
+                 sql`, `,
+               )})
+          `)),
+        ].flatMap((row) => {
+          const r = row as { lesson_id?: unknown; section_id?: unknown; check_id?: unknown }
+          return typeof r.lesson_id === 'string' &&
+            typeof r.section_id === 'string' &&
+            typeof r.check_id === 'string'
+            ? [{ lessonId: r.lesson_id, sectionId: r.section_id, checkId: r.check_id }]
+            : []
+        })
+      : []
+    const lessonIds = [...new Set([...completions, ...verifications].map((row) => row.lessonId))]
+    const structures = lessonIds.length
+      ? await this.db
+          .select({
+            lessonId: lessons.id,
+            lessonTitle: lessons.title,
+            sections: lessonStructures.sections,
+          })
+          .from(lessonStructures)
+          .innerJoin(lessons, eq(lessons.id, lessonStructures.lessonId))
+          .where(inArray(lessons.id, lessonIds))
+      : []
+    return {
+      lessons: structures,
+      completions: completions.flatMap((row) =>
+        row.completedAt
+          ? [{ lessonId: row.lessonId, sectionId: row.sectionId, completedAt: row.completedAt }]
+          : [],
+      ),
+      verifications: verifications.flatMap((row) =>
+        row.sectionId
+          ? [
+              {
+                lessonId: row.lessonId,
+                sectionId: row.sectionId,
+                createdAt: row.createdAt,
+                results: verificationResults(row.results),
+              },
+            ]
+          : [],
+      ),
+      passedBefore,
+    }
   }
   async weeklyTopics(
     accountId: string,

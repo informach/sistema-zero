@@ -1,0 +1,314 @@
+# CLAUDE.md — @sistemazero/institutions
+
+> **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7** para Elysia,
+> Drizzle, Zod e Bun. Para pesquisa/exploração, use o MCP do Octocode.
+
+## O que é
+
+Serviço das **instituições** (escolas, clínicas e projetos parceiros) da frente Famílias e Escolas
+(plano e controle em `docs/familias-e-escolas/`). Porta **3016**, schema Postgres
+**`institutions`**, journal `institutions_migrations`. Runtime **Bun**, molde `packages/referrals`
+(DDD + Hexagonal, env Zod fail-fast, borda Elysia, testes em 4 camadas). O vocabulário (tipos,
+modos de contratação, situações, papéis, código, CNPJ) mora em `@sistemazero/core/institutions`.
+
+Estado (29/11/2026, lote 14): tabelas `institutions`, `institution_codes`, `invitations`,
+`staff_entries`, `enrollments` e `enrollment_plans`; rotas da EQUIPE do Sistema Zero (cadastro,
+códigos, entrada com motivo, pessoas e convites), as de quem foi convidado (consulta pública e
+aceite) e as da inscrição da família pelo código (consulta do código, família e funil). As rotas de
+quem trabalha na instituição (a área dela) chegam num lote seguinte.
+
+## O preço do código na tela Planos (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 7 e 8.5). Sem migration.
+- **`POST /institutions/internal/families/code-plan-eligibility`** `{accountId}` (só o funil:
+  `requireFunnelConsumer` das internas, token interno; borda
+  `institutions-internal-code-plan-eligibility`) → `CodePlanEligibilityView` do core
+  (`InstitutionEnrollmentService.codePlanEligibility`). Elegível = ao menos uma inscrição
+  `confirmada` ou `aguardando_crianca` (`CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES`) numa instituição
+  que vende pelo código AGORA (`institutionSellsCodePlan`: `em_uso` e `codigo`). O código
+  desativado depois NÃO tira o preço (a situação do código não entra; regra adotada 30).
+  Instituições e inscrições em ordem de confirmação (a mais antiga primeiro), cada instituição uma
+  vez. Conta fora do formato → 400 `VALIDATION_ERROR`.
+- ⚠️ **Filtro de AUTORIZAÇÃO:** `listCodePlanCandidates` lê pelo papel da equipe (`withStaff`)
+  SEMPRE com `account_id = <conta>` (teto de 200 linhas); sem ele, o funil veria as inscrições de
+  outra conta. A régua da instituição é aplicada no serviço, com a função do core.
+- **`InstitutionEnrollmentView.institutionSellsCodePlan`** (obrigatório no core) em toda view da
+  inscrição (`enrollmentView`): a Conta e a janela de encerrar a última inscrição elegível leem
+  daqui.
+- Testes: `tests/application/code-plan-eligibility.test.ts`, o caso "lote 15" em
+  `tests/integration/enrollment-routes.test.ts` e o fim de `tests/db/isolation.test.ts` (a consulta
+  de A nunca traz a inscrição de B; rodada num Postgres descartável em 29/11/2026: 22 de 22).
+
+## A inscrição da família pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-14-codigo.md`. Os tipos que
+viajam (views, corpos, estados, `enrollmentAuthorization`, `institutionPhrase`) moram em
+`@sistemazero/core/institutions`.
+- **Banco:** `0003_enrollments` (gerada pelo `db:generate`) e `0004_enrollments_rls` (`--custom`).
+  `enrollments` (a inscrição; o espaço da instituição tem `SELECT, INSERT, UPDATE`) e
+  `enrollment_plans` (de onde veio o plano; ⚠️ o espaço NÃO tem permissão nenhuma: lê-la no papel
+  do espaço dá 42501, também na própria instituição; a política existe por defesa em
+  profundidade). FORCE RLS e as duas políticas nas duas. Vocabulário com CHECK gerado das listas do
+  core (`sqlList` no `schema.ts`) e os CHECKs de regra (confirmada com perfil, vínculo e data;
+  esperando a criança com a data; data de fim só nas finais; nascimento só na pendente da criança
+  nova). Únicos parciais: uma inscrição ABERTA por criança (`institution_id, account_id, child_ref`)
+  e um `pagamento` por `lead_id` (um pagamento conta para UMA instituição).
+- **⚠️ As três portas** (`enrollment.repository.ts`): o espaço da instituição grava a inscrição
+  criada pela família e lê os profissionais (`withInstitution`, sem filtro de `institution_id`); a
+  família lê as PRÓPRIAS inscrições pelo papel da equipe (`withStaff`) SEMPRE com
+  `account_id = <conta>` na consulta: é filtro de AUTORIZAÇÃO, não de isolamento, e sem ele uma
+  conta leria a inscrição de outra; o sistema (S2S do funil) confere e confirma por id
+  (`withStaff`, grava `enrollments` e `enrollment_plans` na mesma transação). As escritas da
+  família (atualizar a pendente, escolher a criança, cancelar, encerrar) passam pelo espaço da
+  instituição E filtram pela conta e pelo estado esperado.
+- **⚠️ O que a instituição vê (lotes 16 e 19):** só `confirmada` e `encerrada`, e a contagem.
+  `aguardando_pagamento` e `cancelada` contariam quem ainda não pagou: ficam fora das rotas do
+  espaço. A contagem das famílias pagantes roda no papel da equipe e sai como número
+  (`enrollment_plans` com `plan_source = 'pagamento'`).
+- **Serviço** `InstitutionEnrollmentService`: `lookupCode` (código desconhecido, desativado ou de
+  formato impossível → 404, nem consulta o banco no último caso), `options` (profissionais pelo
+  nome curto, sem repetir a conta, só na clínica e na parceira e só com o código `disponivel`),
+  `create` (código disponível → versão da autorização → "sou responsável" → ano escolar só na
+  escola → profissional só da lista → dono da criança no auth, com o nome VINDO do auth
+  (`fullName` do `ownership`), ou nome e nascimento pelas réguas do core → pendente da mesma
+  criança é atualizada (200: profissional, ano, autorização e TAMBÉM o código do pedido novo e o
+  nome; acerto da revisão: com o código antigo desativado a família nunca mais pagaria; a resposta
+  sai da linha relida do banco), confirmada ou esperando a criança → 409 `CHILD_ALREADY_ENROLLED`;
+  duas abas caem no único parcial e relêem), `list`, `get`, `chooseChild`, `end` (pendente →
+  `cancelada`, com o nascimento apagado; confirmada → encerra o vínculo no auth ANTES, 404 do auth
+  segue, 5xx → 502 e nada muda), `check` e `confirm`. O texto da autorização é montado AQUI
+  (`enrollmentAuthorization`) com os nomes que o servidor conhece.
+- **Confirmar** (idempotente, nenhuma chamada HTTP dentro de transação): cancelada, encerrada, de
+  outra conta ou inexistente → `ignorada` (log `institutions.enrollment.confirm_ignored`, sem PII);
+  confirmada → `ja_confirmada` (garante a linha do plano); `plano-existente` exige a inscrição
+  pagável; sem perfil, `POST /auth/internal/profiles` com `requestId` = id da inscrição (a repetição
+  reaproveita o mesmo perfil); vínculo `aluno` (o ano só na escola); transação 5a. ⚠️ Recusa
+  DEFINITIVA (→ `aguardando_crianca`, 5b; no `chooseChild`, 400) só é o 4xx com um código CONHECIDO
+  do auth (`DEFINITIVE_AUTH_CODES`: `PROFILE_LIMIT_REACHED`, `PROFILE_CREATION_CONFLICT`,
+  `PROFILE_AGE_RESTRICTED`, `PROFILE_NOT_FOUND`, `USER_NOT_FOUND`, `USER_NOT_ACTIVE`,
+  `VALIDATION_ERROR`); 404 ou 403 sem um deles é da borda (rota que ainda não existe num deploy fora
+  de ordem, consumidor fora do `allowedRouteIds`) e vai, com 401, 408, 429 e 5xx, para o 502 (o
+  funil repete). Acerto da revisão: antes qualquer 4xx parava a inscrição paga para sempre.
+  Cancelada no meio: encerra o vínculo SÓ se este pedido o criou (`created: true`), com
+  `orphan_link` no log se o encerrar falhar. `pagamento` vence `plano-existente` na mesma inscrição;
+  o mesmo lead em duas inscrições deixa a segunda com `plano-existente` (`writePlan`: `ON CONFLICT
+  DO NOTHING` sem alvo cobre os dois únicos, e a troca para `pagamento` roda num ponto de
+  salvamento).
+- **Identidade** (`interfaces/http/auth.ts`): `familyAccount(headers, { write })` exige
+  `x-auth-user-id/-status`, recusa sessão de perfil, aluno do Kids e computador; com `write`,
+  também o suporte (a equipe entrando como a família lê, não escreve). `requireFunnelConsumer`:
+  as internas exigem `x-consumer-id: funnel` (a borda o re-injeta autenticado) e o token interno
+  configurado, conferidos no `onTransform` (antes de validar o corpo).
+- **Borda pelo serviço:** `profileOwnership`, `createChildProfile` e `saveStudentLink` no
+  `gateway.client.ts` (e no nulo, que dá 502); o consumidor `institutions` alcança as rotas de perfil
+  do auth pelo `allowedRouteIds` da borda.
+- Testes: `tests/application/institution-enrollment.service.test.ts` (fakes:
+  `InMemoryEnrollmentStore` com os CHECKs e os únicos parciais, `beforeCreate` para a corrida de
+  duas abas; `FakeInstitutionsGateway` com perfis, teto, `requestId` idempotente, vínculo de aluno e
+  `beforeStudentSave` para as corridas da confirmação), `tests/integration/enrollment-routes.test.ts`,
+  o bloco do lote 14 em `tests/unit/gateway-client.test.ts` e os casos novos da bateria
+  `tests/db/isolation.test.ts` (`STAFF_ONLY_TABLES`, B não lê nem grava a inscrição de A, o espaço não
+  lê o plano, os CHECKs e os únicos, o fluxo inteiro, o pagamento que vence, o teto e a instituição
+  pausada). Provada por mutação em 29/11/2026: abrir a política das inscrições e dar leitura do plano
+  ao espaço derruba 5 testes.
+
+## Pessoas, convites e aceite (28/11/2026, Famílias e Escolas, lote 11)
+
+Contrato (fonte da verdade, combinado com as telas do Admin e da comunidade adulta):
+`docs/familias-e-escolas/contratos/lote-11-api.md`. Os tipos moram em
+`@sistemazero/core/institutions` (`InstitutionPersonView`, `InvitationPublicView`,
+`InvitationAcceptedView`, `INSTITUTION_INVITATION_TTL_DAYS = 14`, `maskInvitationEmail`,
+`normalizeInvitationEmail`); as telas importam de lá.
+- **Serviço** `InstitutionPeopleService` (`application/institution-people.service.ts`): convidar,
+  reenviar, cancelar/retirar (equipe), `publicView` e `accept` (quem foi convidado). Token: 32 bytes
+  aleatórios em base64url (43 caracteres), só no link do e-mail; o banco guarda o SHA-256 hex.
+  Token de formato impossível nem consulta o banco (404).
+- **Banco (migration `0002_invitation_people`, gerada pelo `db:generate`):** colunas
+  `accepted_name` (o nome da conta no aceite), `auth_link_id` (o vínculo do auth, encerrado ao
+  retirar) e `ended_at`; estado `ended` no CHECK; `invitations_accepted_check` (aceito ou retirado
+  sempre com `accepted_at`, `accepted_user_id` e `auth_link_id`) e `invitations_ended_check`
+  (`ended_at` só no retirado). O único parcial virou `invitations_open_email_uq`: no máximo um
+  convite ABERTO (pendente, mesmo vencido, ou aceito) por e-mail em cada instituição. Sem tabela
+  nova: o espaço já tinha `SELECT, INSERT, UPDATE` em `invitations` (vale para as colunas novas).
+- **Situações** (`personView`): `pending` no prazo, `expired` (pendente vencido), `active`
+  (aceito), `ended` (retirado), `revoked` (cancelado). Na página pública: `valid`, `expired`,
+  `used` (aceito), `revoked`, `ended` (a pessoa foi retirada) e `unavailable` (pendente de
+  instituição pausada ou encerrada, vencido ou não).
+- **Portas:** tudo do lado da equipe passa pelo ESPAÇO da instituição (`withInstitution`,
+  `tenantRepositoryFactory`): convite de outra instituição é invisível e dá 404
+  `INVITATION_NOT_FOUND`, sem filtro na consulta. Achar o convite pelo token é do próprio serviço
+  (`DrizzleInvitationLookupRepository`, `withStaff`, só leitura com o nome e o tipo da
+  instituição); o aceite grava depois pelo espaço da instituição.
+- **Regras:** papel conferido com `staffRolesFor(kind)` (400 `INSTITUTION_INVALID` com a frase);
+  convite pendente (no prazo OU vencido) para o mesmo e-mail → 409 `INVITATION_EXISTS` (vencido:
+  a mensagem manda reenviar); pessoa ativa → 409 `PERSON_ALREADY_ACTIVE`; dois convites ao mesmo
+  tempo caem no único parcial (`InvitationConflictError` → 409). Reenviar só o pendente (token e
+  prazo novos; o antigo para de valer; senão 409 `INVITATION_UNAVAILABLE`). Retirar: encerra o
+  vínculo no auth ANTES (404 do auth = já não existe, segue); auth fora do ar → 502
+  `UPSTREAM_ERROR` e a pessoa continua ativa. Repetir é idempotente; se um aceite chegar enquanto
+  se cancela, o cancelar relê e retira. Cancelar e retirar recebem o ator (`staffActor`) e
+  registram `actorId` no log (`institutions.invitation.revoked`, `institutions.person.ended`).
+- **Instituição pausada ou encerrada** (`institutionReceivesPeople` do core: só `preparando` e
+  `em_uso` recebem): convidar, reenviar e aceitar dão 409 `INSTITUTION_UNAVAILABLE` ("Esta
+  instituição não está recebendo pessoas agora."); a consulta pública diz `unavailable`. Quem já
+  está ativo continua, e cancelar ou retirar nunca é bloqueado.
+- **Vínculo compartilhado:** o auth guarda UM vínculo aberto por conta, instituição e papel; a mesma
+  conta pode aceitar dois convites de e-mails diferentes (trocou de e-mail no meio) e os dois
+  apontam para o mesmo `auth_link_id`. Retirar só encerra o vínculo quando nenhum outro convite
+  aceito da instituição o usa (`otherAcceptedWithLink`); o convite vira `ended` de qualquer jeito.
+  Dois retirar ao mesmo tempo dos que dividem: quem marca por último confere de novo e encerra.
+  ⚠️ Resto conhecido: aceitar o segundo convite AO MESMO TEMPO em que se retira o primeiro pode
+  deixar o segundo aceito com o vínculo encerrado (janela de milissegundos, mesma conta).
+- **Aceite** (nenhuma chamada HTTP dentro de transação): lê pelo token, confere estado (aceito
+  pela MESMA conta → responde igual sem gravar; usado ou cancelado → 409
+  `INVITATION_UNAVAILABLE`), a instituição (409 `INSTITUTION_UNAVAILABLE`), prazo (410
+  `INVITATION_EXPIRED`) e e-mail sem diferença de
+  maiúsculas (409 `INVITATION_EMAIL_MISMATCH`, a dica do e-mail certo na mensagem); grava o vínculo
+  ATIVO no auth (`saveStaffLink`, sujeito `account`); só então `markAccepted` com o token AINDA
+  igual e o estado AINDA pendente. Corrida de dois aceites: o segundo não grava (vínculo do auth
+  idempotente) e responde como o primeiro se a conta for a mesma. Convite cancelado ou reenviado
+  no meio: o vínculo é encerrado SÓ se este aceite o criou (o auth responde 201 e `created: true`;
+  200 com `created: false` é o vínculo de outro convite aceito, que fica), com `orphan_link` no log
+  se o encerrar falhar, e 409.
+  Auth fora do ar → 502 e o convite continua pendente.
+- **Conta que aceita** (`inviteeAccount`, `interfaces/http/auth.ts`): `x-auth-user-id/-email/
+  -status` sempre exigidos (também no dev local); o e-mail chega URI-encoded quando tem caractere
+  fora do ASCII (regra da borda) e é decodificado, depois passa pelo `normalizeInvitationEmail`
+  (aparo, minúsculas e NFC) antes de comparar; 403 para sessão de perfil (`x-auth-account-id`),
+  suporte (`x-auth-impersonator-id`), Kids (`x-auth-kids-context`) e computador do Marketing.
+- **Borda pelo serviço** (`infrastructure/gateways/gateway.client.ts`, molde do referrals):
+  consumidor HMAC `institutions` chama `POST /auth/internal/institution-links`, `POST
+  …/:id/end` e `POST /messaging/send` (template `institutions-staff-invite`, variáveis
+  `instituicao`, `papel` = rótulo do core, `link` = `${COMMUNITY_URL}/convite/instituicao?token=`;
+  idempotência `institutions-staff-invite:<convite>:<16 hex do hash>`, uma por token). Rede e tempo
+  viram 502/504, nunca exceção. Sem `GATEWAY_URL` ou sem o segredo (só fora de produção), cliente
+  nulo: aceite e retirar dão 502, o convite sai com `emailSent: false`. Falha no e-mail nunca
+  desfaz o convite. Contrato do template conferido em `tests/unit/message-templates-contract.test.ts`.
+- **Env novas:** `GATEWAY_URL`, `INSTITUTIONS_HMAC_SECRET` (≥16, aparado; o MESMO do gateway),
+  `COMMUNITY_URL` (obrigatórias em produção, URLs sem loopback) e `S2S_TIMEOUT_MS` (5 s: o aceite
+  pode fazer duas chamadas e o gateway espera 15 s).
+- Testes: `tests/application/institution-people.service.test.ts` (fakes em
+  `tests/fakes/in-memory.ts`: `InMemoryInvitationStore` com as regras do banco e
+  `FakeInstitutionsGateway` com o vínculo idempotente e `beforeSave` para corridas),
+  `tests/integration/people-routes.test.ts`, `tests/unit/gateway-client.test.ts` e os casos novos
+  em `tests/db/isolation.test.ts` (B não acha, renova, aceita nem retira o convite de A; as regras
+  novas do banco; o fluxo inteiro num Postgres de verdade; a instituição encerrada).
+- Acertos da revisão (28/11/2026, seção no fim do contrato): instituição pausada ou encerrada,
+  consulta por POST, estados `ended` e `unavailable`, vínculo compartilhado, trilha e e-mail
+  decodificado.
+
+## ⚠️⚠️ Isolamento por instituição NO BANCO (a razão de este serviço existir)
+
+A especificação pede que o próprio banco recuse a leitura de outra instituição. Todos os serviços
+migram e rodam com a mesma conexão, e o dono das tabelas ignora as políticas de linha; por isso um
+schema à parte, com papéis próprios:
+
+- **Dois papéis sem login e sem posse** (migration `0001_tenant_isolation`, escrita à mão):
+  `institutions_tenant` (o espaço de UMA instituição: as políticas filtram por
+  `institution_id = nullif(current_setting('app.institution_id', true), '')::uuid`, em USING e WITH
+  CHECK; na `institutions`, pelo `id`) e `institutions_staff` (a equipe: `USING (true)`). O usuário
+  da aplicação recebe os dois.
+- **`ENABLE` + `FORCE ROW LEVEL SECURITY`** em toda tabela: sem um dos dois papéis, o dono (quando
+  não é superusuário) não vê nada. ⚠️ Superusuário ignora as políticas: no local, no CI e no
+  Railway (o usuário `postgres` é superusuário) o isolamento só vale DENTRO do papel.
+- **As duas portas** (`infrastructure/persistence/drizzle/tenant.ts`): `withInstitution(db, id, fn)`
+  abre a transação, marca a instituição (`set_config(..., true)`) e entra no papel do espaço
+  (`SET LOCAL ROLE`); `withStaff(db, fn)` entra no papel da equipe. Os dois são locais à transação:
+  o pool nunca fica preso numa instituição. Nenhuma chamada HTTP dentro delas. ⚠️ Repositório novo
+  usa uma das duas, nunca o `db` direto.
+- O repositório do espaço (`DrizzleTenantInstitutionRepository`) **não filtra por
+  `institution_id`** de propósito: quem filtra é a política. Um filtro na consulta esconderia uma
+  política furada.
+- **Permissões:** a equipe ganha leitura e escrita em toda tabela nova do schema
+  (`ALTER DEFAULT PRIVILEGES`); o espaço da instituição NÃO ganha nada automático (cada tabela nova
+  diz o que ele pode: esquecer dá "permission denied", nunca vazamento). Hoje o espaço lê tudo o
+  que é dele e só grava convites (inserir, renovar, cancelar, aceitar e retirar).
+- **Tabela nova:** `db:generate` para a tabela e, em seguida, `db:generate --custom` com o
+  `ENABLE`/`FORCE`, as duas políticas e o `GRANT` do espaço. O primeiro teste da bateria confere
+  `pg_class` e `pg_policies` de TODAS as tabelas do schema e reprova a que faltar (atualize também
+  a lista `TABLES` dele).
+- Os papéis são do servidor inteiro (não do banco): a migration os cria só se faltarem e tolera a
+  corrida de dois bancos migrando juntos.
+
+## Rotas (todas pelo gateway; módulo opcional `institutions-routes.ts` lá)
+
+Prefixo `/institutions/admin/institutions`. Defesa em profundidade: `x-internal-token`
+(`INTERNAL_API_TOKEN`) e os cabeçalhos `X-Auth-User-*` (fail-closed, `requireTeam`).
+- `GET ''` (`?kind=`) e `GET /:id` (com códigos, convites pendentes e as 20 últimas entradas da
+  equipe): equipe.
+- `POST ''` `{kind, name, contractModes, document?}`, `PATCH /:id` `{name?, status?,
+  contractModes?}`, `POST /:id/codes` `{code?}` (sem código, propõe um pelo nome): admin.
+- `POST /:id/entries` `{reason}` (10 a 500 caracteres): equipe. A equipe registra que entrou no
+  espaço da instituição.
+- Lote 11: `GET /:id/people` (equipe), `POST /:id/invitations` `{email, role}` (201),
+  `POST /:id/invitations/:invitationId/resend` e `/revoke` (admin).
+- Quem foi convidado (prefixo `/institutions/invitations`, `private, no-store`, só o token interno):
+  `POST /lookup` `{token}` (pública na borda; o token vai no corpo porque o log de acesso grava o
+  caminho, e a antiga `GET /:token` não existe mais) e `POST /accept` `{token}` (JWT de conta
+  ativa na borda, com `audit: {}`).
+- Lote 14 (prefixo `/institutions`, `private, no-store`, o token interno em todas):
+  `POST /codes/lookup` `{code}` (pública na borda) e `POST /internal/codes/lookup` (funil); da família
+  (JWT de conta ativa): `GET /enrollments/options?code=`, `POST /enrollments` (201 criada, 200
+  pendente atualizada), `GET /enrollments`, `GET /enrollments/:id`, `POST /enrollments/:id/child`
+  `{profileId}` e `POST /enrollments/:id/end`; do funil (HMAC `funnel`): `POST
+  /internal/enrollments/check` e `/confirm` e, desde o lote 15, `POST
+  /internal/families/code-plan-eligibility`. Erros: 404 `INSTITUTION_CODE_NOT_FOUND` e
+  `ENROLLMENT_NOT_FOUND`, 409 `INSTITUTION_CODE_UNAVAILABLE`, `AUTHORIZATION_CHANGED`,
+  `CHILD_ALREADY_ENROLLED` e `ENROLLMENT_UNAVAILABLE`, 400 `ENROLLMENT_INVALID` (a frase da regra)
+  e `VALIDATION_ERROR` (corpo do funil fora do contrato), 502 `UPSTREAM_ERROR`, 403 `FORBIDDEN`.
+- Erros: 400 `VALIDATION_ERROR` (envelope fixo) ou `INSTITUTION_INVALID` (frase da regra), 404
+  `INSTITUTION_NOT_FOUND`, 409 `INSTITUTION_CODE_TAKEN`; dos convites: 404 `INVITATION_NOT_FOUND`,
+  409 `INVITATION_EXISTS`, `PERSON_ALREADY_ACTIVE`, `INVITATION_UNAVAILABLE`,
+  `INVITATION_EMAIL_MISMATCH` e `INSTITUTION_UNAVAILABLE`, 410 `INVITATION_EXPIRED`, 403
+  `FORBIDDEN` (sessão que não aceita) e 502 `UPSTREAM_ERROR` (o auth pela borda).
+- `/healthz`, `/readyz` (select 1) e `/metrics` (só existe com `METRICS_TOKEN`).
+
+## Regras de negócio deste lote
+
+- A **grade** (a escola paga a sala de aula) só existe na escola: `contractModesFor` no core e o
+  CHECK `institutions_grade_only_school_check` no banco.
+- **Código** da instituição (o que a família digita): maiúsculas, números e hífen, 4 a 32, sem
+  hífen nas pontas nem repetido, único na plataforma (`normalizeInstitutionCode`).
+- **CNPJ** opcional, guardado sem pontuação e com os verificadores conferidos; aceita o CNPJ
+  alfanumérico da Receita (desde julho de 2026), por isso o CHECK é `^[0-9A-Z]{12}[0-9]{2}$`.
+- **Convite:** o token só existe no e-mail; o banco guarda o SHA-256 (hex). Um pendente por e-mail
+  em cada instituição.
+- **Entrada da equipe** no espaço sempre com motivo (CHECK de 10 caracteres no banco).
+
+## Comandos (de dentro de `packages/institutions`)
+
+`bun run dev|start` · `typecheck` (no CI) · `test` (sandbox off) · `db:generate|db:migrate` ·
+`check|check:fix`. Bateria de isolamento: `INSTITUTIONS_TEST_DATABASE_URL` apontando para um banco
+DESCARTÁVEL cujo nome começa com `institutions_` (o teste recusa outro nome); sem a variável, ela se
+pula calada (pulado não prova o SQL); no CI o passo leva `INSTITUTIONS_TEST_DATABASE_REQUIRED=1`,
+e aí a falta da URL reprova.
+
+## Testes
+
+`tests/unit` (env, journal), `tests/application` (serviço com o repositório em memória),
+`tests/integration` (Elysia por `app.handle`: token, papéis, envelope, 404/409, métricas) e
+`tests/db/isolation.test.ts` (a bateria: FORCE e políticas em todas as tabelas, papéis sem login e
+sem BYPASSRLS, B não lê nem grava A em nenhuma tabela, papel sem instituição marcada não vê nada na
+mesma conexão, papel qualquer sem política não vê nada, equipe vê tudo). Provada por mutação:
+abrir a política dos convites (`USING (true)`) derruba 5 testes. ⚠️ `expect(...).rejects` não
+funciona com o query builder do drizzle: use try/catch (`sqlState` do teste).
+
+## Deploy (Railway)
+
+⚠️ `.railway/staging-services/institutions.json`, NUNCA `.railway/services/` (essa pasta é a lista
+de PRODUÇÃO do `railway.ts`, e a produção não tem o serviço nem as variáveis). Dockerfile com
+contexto na raiz, preDeploy `db:migrate`, healthcheck `/readyz`. Serviço criado na staging do
+Railway em 28/11/2026 (`3c791a84-6eff-49a1-b282-8953447eab9b`, região us-west2, branch `staging`),
+com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub para o CI fazer o deploy. Variáveis no painel (a
+lista de `.railway/variables.ts` precisa ser IGUAL à do painel): `NODE_ENV=production`,
+`APP_ENV=staging`, `PORT=3016`, `DATABASE_URL` (referência ao Postgres), `INTERNAL_API_TOKEN` (=
+`INSTITUTIONS_INTERNAL_TOKEN` do gateway; os dois lados aparam) e `METRICS_TOKEN`; desde o lote 11
+também `GATEWAY_URL` (`http://api-gateway.railway.internal:3000`, como o referrals),
+`INSTITUTIONS_HMAC_SECRET` (= `INSTITUTIONS_HMAC_SECRET` do gateway) e `COMMUNITY_URL` (a comunidade
+adulta do staging), que o boot de produção exige. `SENTRY_DSN`
+é opcional e ainda não existe: ao criar no painel, entra também na lista. No gateway da staging:
+`INSTITUTIONS_URL=http://institutions.railway.internal:3016` e `INSTITUTIONS_INTERNAL_TOKEN` (fora
+de `PROD_REQUIRED_SECRETS`; URL ausente, inválida ou loopback, ou token curto, desligam só estas
+rotas, a borda nunca cai). A migration `0001` CRIA os papéis no servidor do banco: o usuário do
+`DATABASE_URL` precisa poder criar papel (no Railway é o `postgres`, superusuário). Produção quando
+a dona decidir.

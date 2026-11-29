@@ -8,6 +8,12 @@ import type { RankingCursorCodec } from '../../domain/ports/ranking-cursor.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import type { RankingEntryView, RankingLeaderboardView } from '../mappers/views'
+import {
+  assertShownInRanking,
+  type FamilyTierReader,
+  generalRankingRefusal,
+  type RankingVisibilityReader,
+} from './general-ranking-access'
 import type { ListRankingService } from './list-ranking.service'
 
 const AUTH_BATCH_SIZE = 100
@@ -51,6 +57,10 @@ export class GetRankingLeaderboardService {
     private readonly cursors: RankingCursorCodec,
     private readonly adultProfiles?: AdultProfileRepository,
     private readonly adultJourney?: Pick<AdultJourneyService, 'positions'>,
+    /** O degrau da família (lote 12): só para dar o motivo próprio da recusa. */
+    private readonly familyTier?: FamilyTierReader,
+    /** As chaves dos pais (lote 12): "Deixar <nome> aparecer no ranking". */
+    private readonly parentControls?: RankingVisibilityReader,
   ) {}
 
   async execute(
@@ -59,12 +69,18 @@ export class GetRankingLeaderboardService {
     input: { audience: CourseAudience; limit: number; cursor?: string; privileged?: boolean },
   ): Promise<RankingLeaderboardView> {
     const now = this.clock()
-    if (
-      input.privileged ||
-      !(await this.repo.hasActiveAudienceAccess(accountId, input.audience, now))
-    ) {
-      throw new AccessDeniedError('Você não tem matrícula ativa nesta vitrine')
+    if (input.privileged) throw new AccessDeniedError('Você não tem matrícula ativa nesta vitrine')
+    if (!(await this.repo.hasActiveAudienceAccess(accountId, input.audience, now))) {
+      throw await generalRankingRefusal({
+        familyTier: this.familyTier,
+        accountId,
+        wouldHaveAccess: () =>
+          this.repo.hasActiveAudienceAccess(accountId, input.audience, now, {
+            ignoreFamilyTier: true,
+          }),
+      })
     }
+    await assertShownInRanking(this.parentControls, userId, input.audience)
 
     const cursor = input.cursor ? this.cursors.decode(input.cursor) : null
     if (

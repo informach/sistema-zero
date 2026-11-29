@@ -1,5 +1,5 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
-import { Elysia } from 'elysia'
+import { Elysia, t } from 'elysia'
 import type { BatchGetProfilesService } from '../../../application/admin/batch-get-profiles/batch-get-profiles.service'
 import type { BatchGetUsersService } from '../../../application/admin/batch-get-users/batch-get-users.service'
 import type { CreateUserService } from '../../../application/admin/create-user/create-user.service'
@@ -20,6 +20,7 @@ import { type GatewayActor, resolveGatewayActor } from '../auth'
 import {
   BatchGetUsersBody,
   CreateUserBody,
+  ImpersonateBody,
   ListAuditQuery,
   ListUsersQuery,
   PlatformQuery,
@@ -230,7 +231,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
       // aponta p/ a rota `/impersonar` da community, que faz o exchange.
       .post(
         '/users/:id/impersonate',
-        async ({ headers, params, query, set }) => {
+        async ({ headers, params, query, body, set }) => {
           const actor = requireActor(headers, WRITE_ROLES)
           // `?platform=kids` → URL do app kids (a env ausente → 400, ANTES de
           // emitir o token — sem handoff órfão).
@@ -239,6 +240,8 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             actorId: actor.id,
             actorRole: actor.role,
             targetUserId: params.id,
+            // Motivo do "entrar como" (opcional por enquanto; o Admin manda no lote 11).
+            reason: body?.reason,
           })
           set.status = 201
           return {
@@ -247,7 +250,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
             communityUrl,
           }
         },
-        { params: UserIdParams, query: PlatformQuery },
+        { params: UserIdParams, query: PlatformQuery, body: t.Optional(ImpersonateBody) },
       )
       // Reenviar CONVITE (link de 1º acesso): cliente cujo link expirou / ainda não
       // definiu a senha. Regenera o token (TTL longo) + reenvia o e-mail welcome.

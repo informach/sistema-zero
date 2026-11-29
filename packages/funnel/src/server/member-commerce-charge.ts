@@ -1,4 +1,6 @@
+import { randomUUID } from 'node:crypto'
 import type { CommerceContact } from '@sistemazero/core/commerce'
+import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import { z } from 'zod'
 import type { PreparedMemberCharge } from '../db/member-commerce-types'
 import {
@@ -14,7 +16,9 @@ import { sameOrigin, sanitizeLeadOrigin } from '../lib/lead-origin'
 import { type CheckoutDeps, prepareCard, preparePix, prepareSubscription } from './checkout'
 import { executeCheckoutPlan } from './checkout-dispatch'
 import { runPostPayment } from './checkout-fulfillment'
+import { checkoutPlanChange, type FamilyPlanGuard, PLAN_CHANGE_MESSAGES } from './family-plan'
 import { canReleaseProductClaim } from './member-commerce-claim'
+import { commerceClaimKey, resolveAccessOfferSkus } from './member-commerce-plan-group'
 import { memberCheckoutState } from './member-commerce-state'
 import type { MemberCheckout, MemberCommerceStore, MemberCustomer } from './member-commerce-store'
 
@@ -28,10 +32,26 @@ export async function chargeMemberCheckout(
   store: MemberCommerceStore,
   funnelUrl: string,
   place: string | null = null,
+  /**
+   * Lote 15: o que as guardas da tela Planos e do perfil extra decidiram ANTES da trava (a troca, a
+   * reivindicação do plano trocado, a primeira cobrança com crédito, a renovação antecipada).
+   */
+  guard: FamilyPlanGuard | null = null,
 ): Promise<Response> {
+  // Lote 13: a trava e a reivindicação são do GRUPO de planos quando o produto é um plano da
+  // família (o plano pelo código e a Comunidade Kids nunca ficam em andamento juntos na conta).
+  // Lote 15: a do perfil extra é da VAGA (a origem do checkout).
+  const product = checkout.presentation.offer.product
+  const familyPlan = familyPlanGroupOf(product.sku) !== null
+  // O SKU da oferta de cada acesso da conta é lido AQUI, antes da trava (advisory lock + transação
+  // aberta), em paralelo e com prazo curto. Lá dentro só a consulta ao banco usa o resultado.
+  const offerSkus = familyPlan
+    ? ((await resolveAccessOfferSkus(deps.gateway, account.userId))?.skus ?? null)
+    : null
+  const planChange = guard?.planChange ?? null
   const selected = await store.withProductLock(
     account.userId,
-    checkout.presentation.offer.product.id,
+    commerceClaimKey(product, checkout.origin),
     async (unit) => {
       const current = await unit.owned(checkout.id)
       if (!current || current.leadId !== checkout.leadId)
@@ -41,19 +61,32 @@ export async function chargeMemberCheckout(
         unit.claim &&
         (unit.claim.checkoutId !== current.id || unit.claim.leadId !== current.leadId)
       ) {
-        if (
-          !(await canReleaseProductClaim(
-            unit,
-            deps.gateway,
-            account.userId,
-            checkout.presentation.offer.product.id,
-          ))
-        ) {
+        const release = await canReleaseProductClaim(
+          unit,
+          deps.gateway,
+          account.userId,
+          product,
+          offerSkus,
+          guard?.replacing ?? null,
+        )
+        // Sem saber se a conta tem o outro plano, nada é cobrado e a reivindicação fica.
+        if (release === 'unavailable')
+          return jsonError(
+            'Não conseguimos conferir os planos da sua conta agora. Tente de novo em instantes.',
+            503,
+            'CATALOG_UNAVAILABLE',
+          )
+        if (!release) {
           const prior = await unit.owned(unit.claim.checkoutId)
-          return prior?.leadId === unit.claim.leadId
+          // No grupo, a reivindicação pode ser do OUTRO plano: a tela só volta à compra que tem a
+          // vez quando ela é do MESMO produto, e as origens nunca passam de um produto ao outro.
+          const sameProduct = !familyPlan || prior?.presentation.offer.product.id === product.id
+          return prior?.leadId === unit.claim.leadId && sameProduct
             ? { checkout: await unit.registerOrigins(prior, checkout.originKeys), dispatch: false }
             : jsonError(
-                'Há uma compra deste produto em processamento. Confira sua conta.',
+                familyPlan
+                  ? 'Já existe um pagamento de plano em andamento nesta conta. Confira sua conta antes de pagar outro.'
+                  : 'Há uma compra deste produto em processamento. Confira sua conta.',
                 409,
                 'PAYMENT_IN_PROGRESS',
               )
@@ -118,6 +151,9 @@ export async function chargeMemberCheckout(
         data.method === 'card' && offer.pricingMode === 'subscription'
           ? 'subscription'
           : data.method
+      // Lote 15: a troca na hora é uma assinatura no cartão (a primeira cobrança leva o crédito).
+      if (planChange?.kind === 'now' && method !== 'subscription')
+        return jsonError('A troca na hora é paga no cartão.', 409, 'PAYMENT_METHOD_NOT_ALLOWED')
       const schema =
         method === 'pix'
           ? PixChargeSchema
@@ -145,6 +181,30 @@ export async function chargeMemberCheckout(
         if (!sameOrigin(wanted, sanitizeLeadOrigin(lead.origin)))
           await unit.repo.updateLead(lead.id, { origin: wanted })
       }
+      // Lote 15: a troca de plano desta compra, conferida NA TRAVA (só banco): no máximo um pedido
+      // aberto por conta. A troca na hora ganha o id agora (vai ao metadata da cobrança); a compra do
+      // pedido guardado usa o id da linha.
+      let planChangeId: string | undefined
+      let reuseOpen = false
+      if (planChange) {
+        const open = await unit.planChanges.open()
+        const ownPaying = open?.status === 'paying' && open.newLeadId === current.leadId
+        if (planChange.kind === 'now') {
+          if (open && !ownPaying) return planChangeOpenError(open.id)
+          planChangeId = open?.id ?? randomUUID()
+          reuseOpen = open !== null
+        } else {
+          if (!open || open.id !== planChange.changeId)
+            return jsonError(
+              PLAN_CHANGE_MESSAGES.PLAN_CHANGE_NOT_FOUND,
+              404,
+              'PLAN_CHANGE_NOT_FOUND',
+            )
+          if (open.status !== 'scheduled' && !ownPaying)
+            return jsonError(PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY, 409, 'PLAN_CHANGE_BUSY')
+          planChangeId = open.id
+        }
+      }
       const request: PreparedMemberCharge = {
         method,
         body: validated.data,
@@ -158,6 +218,12 @@ export async function chargeMemberCheckout(
         leadId: current.leadId,
         termsVersion: terms.version,
         expectedPriceCents: request.expectedPriceCents,
+        // Lote 15: a primeira cobrança com o crédito, o id da troca e a renovação antecipada.
+        ...(planChange?.kind === 'now' && typeof guard?.firstChargeCents === 'number'
+          ? { firstChargeCents: guard.firstChargeCents }
+          : {}),
+        ...(planChangeId ? { planChangeId } : {}),
+        ...(guard?.stack ? { stackOnActiveSameOffer: true } : {}),
         fulfill: undefined,
         grantMembers: undefined,
         sendWelcome: undefined,
@@ -173,6 +239,39 @@ export async function chargeMemberCheckout(
           ? prepareSubscription(http, chargeDeps)
           : prepareCard(http, chargeDeps))
       if (plan instanceof Response) return plan
+      // Lote 15: a linha da troca entra ANTES do plano de despacho, na mesma transação.
+      if (planChange?.kind === 'now' && planChangeId && !reuseOpen) {
+        const row = await unit.planChanges.insert({
+          ...planChange.values,
+          id: planChangeId,
+          status: 'paying',
+          newLeadId: current.leadId,
+        })
+        if (!row) return planChangeOpenError((await unit.planChanges.open())?.id ?? null)
+      }
+      // A própria linha `paying` reaproveitada leva a cotação de AGORA (a mesma da cobrança que sai),
+      // na mesma transação (revisão do lote 15).
+      if (planChange?.kind === 'now' && planChangeId && reuseOpen) {
+        const row = await unit.planChanges.transition(
+          planChangeId,
+          { status: ['paying'] },
+          {
+            creditCents: planChange.values.creditCents ?? 0,
+            firstChargeCents: planChange.values.firstChargeCents ?? null,
+            toPriceCents: planChange.values.toPriceCents,
+            fromPaidPaymentId: planChange.values.fromPaidPaymentId ?? null,
+          },
+        )
+        if (!row) return jsonError(PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY, 409, 'PLAN_CHANGE_BUSY')
+      }
+      if (planChange?.kind === 'scheduled' && planChangeId) {
+        const row = await unit.planChanges.transition(
+          planChangeId,
+          { status: ['scheduled', 'paying'] },
+          { status: 'paying', newLeadId: current.leadId },
+        )
+        if (!row) return jsonError(PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY, 409, 'PLAN_CHANGE_BUSY')
+      }
       const addressParsed = AddressSchema.safeParse(address)
       const birthParsed = BirthSchema.safeParse(birth)
       const prepared = await unit.savePlan(
@@ -214,5 +313,20 @@ export async function chargeMemberCheckout(
     await store.customer(account.userId),
     executionDeps,
     funnelUrl,
+    undefined,
+    await checkoutPlanChange(store.planChanges, fresh ?? target),
+  )
+}
+
+function planChangeOpenError(changeId: string | null): Response {
+  return json(
+    {
+      error: {
+        code: 'PLAN_CHANGE_OPEN',
+        message: PLAN_CHANGE_MESSAGES.PLAN_CHANGE_OPEN,
+        details: { changeId },
+      },
+    },
+    409,
   )
 }

@@ -1,0 +1,92 @@
+/**
+ * Chaves dos pais por criança (área dos pais, aba Limites da página do filho; tela B12 da proposta
+ * Famílias e Escolas). O members guarda; o BFF e as telas leem este contrato.
+ *
+ * Sem linha guardada vale `DEFAULT_PARENT_CONTROLS`, que reproduz a plataforma de antes das chaves:
+ * nada desligado e sem limite de tempo. Ligar de novo é sempre uma escolha válida.
+ */
+export interface ParentControls {
+  /** Conversa com o Zappy, o Pensa e a descrição do jogo feita por IA. As falas prontas das aulas não dependem desta chave. */
+  readonly aiChat: boolean
+  /** Mostrar à criança a sequência de dias. */
+  readonly streak: boolean
+  /** Participar do Clube dos Criadores. */
+  readonly clube: boolean
+  /** Aparecer no ranking. */
+  readonly ranking: boolean
+  /** Minutos por dia; `null` = sem limite. */
+  readonly dailyLimitMinutes: number | null
+  /** Avisar a criança `PARENT_LIMIT_WARNING_MINUTES` antes de o tempo acabar. */
+  readonly limitWarning: boolean
+}
+
+export type ParentControlsPatch = Partial<ParentControls>
+
+export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
+  aiChat: true,
+  streak: true,
+  clube: true,
+  ranking: true,
+  dailyLimitMinutes: null,
+  limitWarning: true,
+})
+
+/** Faixa do limite por dia, em minutos (de 15 em 15). */
+export const PARENT_DAILY_LIMIT = Object.freeze({ min: 15, max: 720, step: 15 })
+
+/** Quantos minutos antes do fim a criança é avisada. */
+export const PARENT_LIMIT_WARNING_MINUTES = 5
+
+const BOOLEAN_KEYS = ['aiChat', 'streak', 'clube', 'ranking', 'limitWarning'] as const
+
+export function isParentDailyLimit(value: unknown): value is number | null {
+  return (
+    value === null ||
+    (typeof value === 'number' &&
+      Number.isInteger(value) &&
+      value >= PARENT_DAILY_LIMIT.min &&
+      value <= PARENT_DAILY_LIMIT.max &&
+      value % PARENT_DAILY_LIMIT.step === 0)
+  )
+}
+
+/**
+ * Lê um pedido de mudança: só as chaves conhecidas, cada uma com o tipo certo, e pelo menos uma.
+ * Qualquer campo a mais ou fora da régua recusa o pedido inteiro (`null`).
+ */
+export function parseParentControlsPatch(input: unknown): ParentControlsPatch | null {
+  if (input === null || typeof input !== 'object' || Array.isArray(input)) return null
+  const entries = Object.entries(input as Record<string, unknown>)
+  if (entries.length === 0) return null
+  const patch: { -readonly [K in keyof ParentControls]?: ParentControls[K] } = {}
+  for (const [key, value] of entries) {
+    if ((BOOLEAN_KEYS as readonly string[]).includes(key)) {
+      if (typeof value !== 'boolean') return null
+      patch[key as (typeof BOOLEAN_KEYS)[number]] = value
+    } else if (key === 'dailyLimitMinutes') {
+      if (!isParentDailyLimit(value)) return null
+      patch.dailyLimitMinutes = value
+    } else {
+      return null
+    }
+  }
+  return patch
+}
+
+export function applyParentControlsPatch(
+  current: ParentControls,
+  patch: ParentControlsPatch,
+): ParentControls {
+  return { ...current, ...patch }
+}
+
+/**
+ * A tela mostra a sequência de dias à criança? Só `streak === false` esconde: members antigo (sem
+ * `parentControls`), a equipe e quem não mexeu na chave seguem vendo. Esconder não apaga nada: a
+ * contagem continua guardada e volta a aparecer quando os pais ligam de novo.
+ */
+export function parentShowsStreak(
+  body: { readonly parentControls?: { readonly streak?: boolean } } | null | undefined,
+): boolean {
+  return body?.parentControls?.streak !== false
+}

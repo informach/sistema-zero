@@ -44,6 +44,7 @@ import {
   EntitlementAggregate,
   type EntitlementState,
 } from '../../src/domain/entitlement/entitlement.aggregate'
+import { familyTierOfEntitlements } from '../../src/domain/entitlement/family-tier'
 import type { AccessType } from '../../src/domain/entitlement/fulfillment'
 import type { BadgeSlug } from '../../src/domain/gamification/badges'
 import {
@@ -77,7 +78,7 @@ import {
   emptyQualifyingByTier,
   type QualifyingByTier,
 } from '../../src/domain/gamification/levels'
-import type { MissionGoalType } from '../../src/domain/gamification/missions'
+import { type MissionGoalType, weeklyPeriodKey } from '../../src/domain/gamification/missions'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import type {
   AnalyticsRepository,
@@ -112,8 +113,6 @@ import {
   type AwardInput,
   type AwardResult,
   type AwardXpEventInput,
-  type BuyStreakFreezeInput,
-  type BuyStreakFreezeResult,
   type ClaimMissionInput,
   type ClaimMissionResult,
   type CourseMilestones,
@@ -300,6 +299,30 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
       .filter((s) => s.userId === userId)
       .sort((a, b) => b.grantedAt.getTime() - a.grantedAt.getTime())
       .map((s) => EntitlementAggregate.restore(cloneState(s)))
+  }
+
+  /** Mirror do SQL: compra ativa de prazo fixo da mesma oferta; o maior fim. */
+  async latestActiveFixedExpiry(
+    userId: string,
+    offerSlug: string,
+    now: Date,
+    excludeSourceId?: string,
+  ): Promise<Date | null> {
+    let latest: Date | null = null
+    for (const s of this.byId.values()) {
+      if (
+        s.userId !== userId ||
+        s.sourceKind !== 'payment' ||
+        s.expiresAt === null ||
+        !isActive(s, now) ||
+        s.snapshot.offerSlug !== offerSlug ||
+        s.snapshot.accessPolicy?.mode !== 'fixed' ||
+        (excludeSourceId !== undefined && s.sourceId === excludeSourceId)
+      )
+        continue
+      if (!latest || s.expiresAt > latest) latest = s.expiresAt
+    }
+    return latest ? new Date(latest) : null
   }
 
   /** Mirror do SQL: agrupa por user_id, filtra membership por HAVING, ordena/pagina. */
@@ -2514,8 +2537,15 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       // do prod, onde os repos partilham o `db`). Opcionais: testes de erro não os exigem.
       avatar?: InMemoryAvatarRepository
       room?: InMemoryRoomRepository
+      /** As chaves dos pais (lote 12): o perfil Kids com `ranking: false` sai do ranking. */
+      parentControls?: { readonly rows: ReadonlyMap<string, { readonly ranking: boolean }> }
     },
   ) {}
+
+  /** Mirror de `shownInRanking` (SQL): só no Kids, e sem linha o perfil aparece. */
+  private hiddenFromRanking(userId: string, audience: CourseAudience): boolean {
+    return audience === 'kids' && this.sources?.parentControls?.rows.get(userId)?.ranking === false
+  }
 
   private profileKey(userId: string, audience: CourseAudience): string {
     return `${userId}:${audience}`
@@ -2525,10 +2555,16 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     accountId: string,
     audience: CourseAudience,
     now: Date,
+    ignoreFamilyTier = false,
   ): boolean {
     const masterType = audience === 'adult' ? 'all_courses' : 'all_kids_courses'
-    for (const e of this.sources?.entitlements.byId.values() ?? []) {
-      if (e.userId !== accountId || !isActive(e, now)) continue
+    const active = [...(this.sources?.entitlements.byId.values() ?? [])].filter(
+      (e) => e.userId === accountId && isActive(e, now),
+    )
+    // Mirror do SQL (lote 12): a conta com APENAS matrículas da instituição e/ou do plano pelo
+    // código sai da coorte do ranking e da liga gerais (trava negativa, régua do core).
+    if (!ignoreFamilyTier && !familyTierOfEntitlements(active).fullPlan) return false
+    for (const e of active) {
       const course = this.sources?.courses.courses.find((c) => c.slug === e.courseRef)
       if (
         (e.accessType === 'course' && course?.audience === audience) ||
@@ -3182,8 +3218,10 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       const acc = this.accountIds.get(key)
       if (!acc || !accountsWithEntitlement.has(acc)) continue
       if (rec.xp <= 0) continue
+      if (this.hiddenFromRanking(rec.userId, audience)) continue
       cohortXp.push(rec.xp)
     }
+    if (this.hiddenFromRanking(userId, audience)) return null
     const myXp = this.profiles.get(this.profileKey(userId, audience))?.xp ?? 0
     if (myXp <= 0) return null
     const ahead = cohortXp.filter((xp) => xp > myXp).length
@@ -3213,6 +3251,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     for (const [key, profile] of this.profiles) {
       if (key !== this.profileKey(profile.userId, input.audience)) continue
       if (this.privilegedUsers.has(profile.userId) || profile.xp <= 0) continue
+      if (this.hiddenFromRanking(profile.userId, input.audience)) continue
       const accountId = this.accountIds.get(key)
       if (!accountId || !accountsWithEntitlement.has(accountId)) continue
       const snapshotXp =
@@ -3300,6 +3339,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       const acc = this.accountIds.get(key)
       if (!acc || !accountsWithEntitlement.has(acc)) continue
       if (rec.xp <= 0) continue
+      if (this.hiddenFromRanking(rec.userId, audience)) continue
       cohortXp.push(rec.xp)
       xpByUser.set(rec.userId, rec.xp)
     }
@@ -3316,8 +3356,14 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     accountId: string,
     audience: CourseAudience,
     now: Date,
+    options: { ignoreFamilyTier?: boolean } = {},
   ): Promise<boolean> {
-    return this.accountHasActiveAudienceAccess(accountId, audience, now)
+    return this.accountHasActiveAudienceAccess(
+      accountId,
+      audience,
+      now,
+      options.ignoreFamilyTier === true,
+    )
   }
 
   async countEventsInPeriod(
@@ -3494,41 +3540,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     return { claimed: true, xpAwarded: input.rewardXp, coinsAwarded, coinBalance }
   }
 
-  async buyStreakFreeze(input: BuyStreakFreezeInput): Promise<BuyStreakFreezeResult> {
-    const key = this.profileKey(input.userId, input.audience)
-    const profile = this.profiles.get(key)
-    const balance = profile?.coinBalance ?? 0
-    const freezes = profile?.streakFreezes ?? 0
-    if (freezes >= MAX_STREAK_FREEZES) return { ok: false, code: 'MAX_FREEZES', freezes, balance }
-    const existing = this.coinEvents.some(
-      (ce) =>
-        ce.userId === input.userId &&
-        ce.audience === input.audience &&
-        ce.sourceType === 'spend_streak_freeze' &&
-        ce.sourceId === input.idempotencyKey,
-    )
-    if (existing) return { ok: true, freezes, balance }
-    if (balance < input.price) return { ok: false, code: 'INSUFFICIENT_BALANCE', freezes, balance }
-    const balanceAfter = balance - input.price
-    this.coinEvents.push({
-      userId: input.userId,
-      audience: input.audience,
-      sourceType: 'spend_streak_freeze',
-      sourceId: input.idempotencyKey,
-      amount: -input.price,
-      balanceAfter,
-      createdAt: input.now,
-    })
-    if (profile) {
-      this.profiles.set(key, {
-        ...profile,
-        coinBalance: balanceAfter,
-        streakFreezes: freezes + 1,
-      })
-    }
-    return { ok: true, freezes: freezes + 1, balance: balanceAfter }
-  }
-
   async setVacation(
     userId: string,
     accountId: string,
@@ -3609,6 +3620,9 @@ export class InMemoryGamificationRepository implements GamificationRepository {
           x.weekKey === weekKey &&
           x.tier === tier &&
           this.accountHasActiveAudienceAccess(x.accountId, audience, now) &&
+          // Mirror do SQL: a chave dos pais só vale na semana corrente.
+          (weekKey !== weeklyPeriodKey(localDateSaoPaulo(now)) ||
+            !this.hiddenFromRanking(x.userId, audience)) &&
           !this.privilegedUsers.has(x.userId),
       )
       .map((x) => x.userId)

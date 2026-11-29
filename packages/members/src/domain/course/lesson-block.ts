@@ -183,6 +183,8 @@ export interface QuizQuestion {
   explanation?: string
   /** Pronúncia da pergunta e da explicação, presa ao texto falado (core `voz-quiz.ts`). */
   zappySpeech?: QuizQuestionSpeech
+  /** As habilidades da questão (Mapa de habilidades, lote 5); nunca vai à criança. */
+  skills?: import('@sistemazero/core/skills').SkillId[]
 }
 
 export interface QuizBlock {

@@ -1,20 +1,36 @@
 import { randomUUID } from 'node:crypto'
-import { and, asc, count, desc, eq, gt, isNull, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gt, inArray, isNull, or, type SQL, sql } from 'drizzle-orm'
 import type { MuteBan, MuteBanKind } from '../../../domain/moderation/mute-ban'
 import type {
+  AppealRecord,
+  AppealStatus,
+  AuthorModeratedRow,
+  CreateAppealInput,
   CreateMuteBanInput,
   CreateReportInput,
+  ModeratableTarget,
   ModerationActionInput,
   ModerationContext,
   ModerationExcerpt,
   ModerationRepository,
   PendingItem,
   ReportedContent,
+  ReporterReportRow,
   ReportRecord,
   ReportStatus,
 } from '../../../domain/ports/moderation-repository.port'
 import type { Database } from './db'
-import { moderationActions, mutesBans, reports, spaces } from './schema'
+import { isUniqueViolation } from './pg-errors'
+import {
+  appeals,
+  comments,
+  moderationActions,
+  moderationSeen,
+  mutesBans,
+  reports,
+  spaces,
+  threads,
+} from './schema'
 
 /** Linha crua da fila de aprovação (UNION ALL tópicos + comentários pendentes). */
 interface PendingRow {
@@ -197,7 +213,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
   }
 
   private async loadReportedContents(
-    reportRows: Array<typeof reports.$inferSelect>,
+    reportRows: Array<{ targetType: ModeratableTarget; targetId: string }>,
   ): Promise<Map<string, ReportedContent>> {
     const threadIds = reportRows.filter((r) => r.targetType === 'thread').map((r) => r.targetId)
     const commentIds = reportRows.filter((r) => r.targetType === 'comment').map((r) => r.targetId)
@@ -285,10 +301,309 @@ export class DrizzleModerationRepository implements ModerationRepository {
   ): Promise<boolean> {
     const rows = await this.db
       .update(reports)
-      .set({ status, resolvedBy, resolvedAt: now })
+      .set({
+        status,
+        resolvedBy,
+        resolvedAt: now,
+        outcome: status === 'dismissed' ? 'kept' : 'handled',
+      })
       .where(and(eq(reports.id, id), eq(reports.status, 'open')))
       .returning({ id: reports.id })
     return rows.length > 0
+  }
+
+  // ── Retorno da moderação e recurso (lote 7) ──
+  async recordContentModeration(
+    target: ModeratableTarget,
+    id: string,
+    reason: string | null,
+    at: Date,
+  ): Promise<void> {
+    if (target === 'thread')
+      await this.db
+        .update(threads)
+        .set({ moderatedAt: at, moderationReason: reason ?? sql`${threads.moderationReason}` })
+        .where(eq(threads.id, id))
+    else
+      await this.db
+        .update(comments)
+        .set({ moderatedAt: at, moderationReason: reason ?? sql`${comments.moderationReason}` })
+        .where(eq(comments.id, id))
+  }
+
+  async resolveOpenReportsForTarget(
+    target: ModeratableTarget,
+    id: string,
+    resolvedBy: string,
+    at: Date,
+  ): Promise<number> {
+    const rows = await this.db
+      .update(reports)
+      .set({ status: 'resolved', resolvedBy, resolvedAt: at, outcome: 'removed' })
+      .where(
+        and(eq(reports.targetType, target), eq(reports.targetId, id), eq(reports.status, 'open')),
+      )
+      .returning({ id: reports.id })
+    return rows.length
+  }
+
+  async listReportsByReporter(reporterId: string, limit: number): Promise<ReporterReportRow[]> {
+    const rows = await this.db
+      .select({
+        id: reports.id,
+        targetType: reports.targetType,
+        reason: reports.reason,
+        status: reports.status,
+        createdAt: reports.createdAt,
+        resolvedAt: reports.resolvedAt,
+        outcome: reports.outcome,
+        threadStatus: threads.status,
+        commentStatus: comments.status,
+      })
+      .from(reports)
+      .leftJoin(threads, and(eq(reports.targetType, 'thread'), eq(threads.id, reports.targetId)))
+      .leftJoin(comments, and(eq(reports.targetType, 'comment'), eq(comments.id, reports.targetId)))
+      .where(eq(reports.reporterId, reporterId))
+      .orderBy(desc(reports.createdAt))
+      .limit(limit)
+    return rows.map((row) => ({
+      id: row.id,
+      targetType: row.targetType,
+      reason: row.reason,
+      status: row.status,
+      createdAt: row.createdAt,
+      resolvedAt: row.resolvedAt,
+      outcome: row.outcome,
+      contentStatus: (row.targetType === 'thread' ? row.threadStatus : row.commentStatus) ?? null,
+    }))
+  }
+
+  async listModeratedByAuthor(authorId: string, limit: number): Promise<AuthorModeratedRow[]> {
+    const [threadRows, commentRows] = await Promise.all([
+      this.db
+        .select({
+          id: threads.id,
+          status: threads.status,
+          title: threads.title,
+          body: threads.body,
+          isShowcase: threads.isShowcase,
+          moderatedAt: threads.moderatedAt,
+          moderationReason: threads.moderationReason,
+          appeal: appeals,
+        })
+        .from(threads)
+        .leftJoin(appeals, and(eq(appeals.targetType, 'thread'), eq(appeals.targetId, threads.id)))
+        .where(and(eq(threads.authorId, authorId), sql`${threads.moderatedAt} is not null`))
+        .orderBy(desc(threads.moderatedAt))
+        .limit(limit),
+      this.db
+        .select({
+          id: comments.id,
+          status: comments.status,
+          body: comments.body,
+          moderatedAt: comments.moderatedAt,
+          moderationReason: comments.moderationReason,
+          appeal: appeals,
+        })
+        .from(comments)
+        .leftJoin(
+          appeals,
+          and(eq(appeals.targetType, 'comment'), eq(appeals.targetId, comments.id)),
+        )
+        .where(and(eq(comments.authorId, authorId), sql`${comments.moderatedAt} is not null`))
+        .orderBy(desc(comments.moderatedAt))
+        .limit(limit),
+    ])
+    const appealOf = (row: typeof appeals.$inferSelect | null) =>
+      row
+        ? {
+            status: row.status,
+            createdAt: row.createdAt,
+            resolvedAt: row.resolvedAt,
+            resolutionNote: row.resolutionNote,
+          }
+        : null
+    return [
+      ...threadRows.map((row) => ({
+        targetType: 'thread' as const,
+        targetId: row.id,
+        status: row.status,
+        title: row.title,
+        body: row.body,
+        isShowcase: row.isShowcase,
+        moderatedAt: row.moderatedAt as Date,
+        moderationReason: row.moderationReason,
+        appeal: appealOf(row.appeal),
+      })),
+      ...commentRows.map((row) => ({
+        targetType: 'comment' as const,
+        targetId: row.id,
+        status: row.status,
+        title: null,
+        body: row.body,
+        isShowcase: false,
+        moderatedAt: row.moderatedAt as Date,
+        moderationReason: row.moderationReason,
+        appeal: appealOf(row.appeal),
+      })),
+    ]
+      .sort((a, b) => b.moderatedAt.getTime() - a.moderatedAt.getTime())
+      .slice(0, limit)
+  }
+
+  async createAppeal(input: CreateAppealInput): Promise<AppealRecord | null> {
+    try {
+      const [row] = await this.db
+        .insert(appeals)
+        .values({
+          id: randomUUID(),
+          targetType: input.targetType,
+          targetId: input.targetId,
+          spaceId: input.spaceId,
+          spaceAudience: input.spaceAudience,
+          authorId: input.authorId,
+          authorAccountId: input.authorAccountId,
+          authorDisplayName: input.authorDisplayName,
+          message: input.message,
+          status: 'open',
+          createdAt: input.now,
+        })
+        .returning()
+      return row ? toAppeal(row, null, null, null) : null
+    } catch (error) {
+      if (isUniqueViolation(error)) return null
+      throw error
+    }
+  }
+
+  async listAppeals(opts: {
+    status?: AppealStatus
+    audience?: 'adult' | 'kids'
+    spaceId?: string
+    limit: number
+    offset: number
+  }): Promise<{ items: AppealRecord[]; total: number }> {
+    const where: SQL[] = []
+    if (opts.status) where.push(eq(appeals.status, opts.status))
+    if (opts.audience) where.push(eq(appeals.spaceAudience, opts.audience))
+    if (opts.spaceId) where.push(eq(appeals.spaceId, opts.spaceId))
+    const cond = where.length > 0 ? and(...where) : undefined
+    const [rows, [counted]] = await Promise.all([
+      this.db
+        .select()
+        .from(appeals)
+        .where(cond)
+        .orderBy(desc(appeals.createdAt))
+        .limit(opts.limit)
+        .offset(opts.offset),
+      this.db.select({ c: count() }).from(appeals).where(cond),
+    ])
+    const [contents, marks] = await Promise.all([
+      this.loadReportedContents(rows),
+      this.loadModerationMarks(rows),
+    ])
+    return {
+      items: rows.map((row) => {
+        const key = `${row.targetType}:${row.targetId}`
+        const mark = marks.get(key)
+        return toAppeal(row, contents.get(key) ?? null, mark?.reason ?? null, mark?.at ?? null)
+      }),
+      total: counted?.c ?? 0,
+    }
+  }
+
+  async findAppealById(id: string): Promise<AppealRecord | null> {
+    const [row] = await this.db.select().from(appeals).where(eq(appeals.id, id)).limit(1)
+    if (!row) return null
+    const marks = await this.loadModerationMarks([row])
+    const mark = marks.get(`${row.targetType}:${row.targetId}`)
+    return toAppeal(row, null, mark?.reason ?? null, mark?.at ?? null)
+  }
+
+  async resolveAppeal(
+    id: string,
+    status: 'accepted' | 'denied',
+    resolvedBy: string,
+    note: string | null,
+    at: Date,
+  ): Promise<boolean> {
+    const rows = await this.db
+      .update(appeals)
+      .set({ status, resolvedBy, resolvedAt: at, resolutionNote: note })
+      .where(and(eq(appeals.id, id), eq(appeals.status, 'open')))
+      .returning({ id: appeals.id })
+    return rows.length > 0
+  }
+
+  async closeOpenAppealForTarget(
+    target: ModeratableTarget,
+    id: string,
+    resolvedBy: string,
+    at: Date,
+  ): Promise<boolean> {
+    const rows = await this.db
+      .update(appeals)
+      .set({ status: 'denied', resolvedBy, resolvedAt: at })
+      .where(
+        and(eq(appeals.targetType, target), eq(appeals.targetId, id), eq(appeals.status, 'open')),
+      )
+      .returning({ id: appeals.id })
+    return rows.length > 0
+  }
+
+  async reviseAcceptedAppeal(id: string, status: 'denied', note: string | null): Promise<boolean> {
+    const rows = await this.db
+      .update(appeals)
+      .set({ status, resolutionNote: note })
+      .where(and(eq(appeals.id, id), eq(appeals.status, 'accepted')))
+      .returning({ id: appeals.id })
+    return rows.length > 0
+  }
+
+  async getModerationSeenAt(userId: string): Promise<Date | null> {
+    const [row] = await this.db
+      .select({ seenAt: moderationSeen.seenAt })
+      .from(moderationSeen)
+      .where(eq(moderationSeen.userId, userId))
+      .limit(1)
+    return row?.seenAt ?? null
+  }
+
+  async markModerationSeen(userId: string, at: Date): Promise<void> {
+    await this.db
+      .insert(moderationSeen)
+      .values({ userId, seenAt: at })
+      .onConflictDoUpdate({ target: moderationSeen.userId, set: { seenAt: at } })
+  }
+
+  /** O motivo e a data da remoção gravados nos conteúdos (tópicos e comentários). */
+  private async loadModerationMarks(
+    rows: Array<{ targetType: ModeratableTarget; targetId: string }>,
+  ): Promise<Map<string, { reason: string | null; at: Date | null }>> {
+    const threadIds = rows.filter((r) => r.targetType === 'thread').map((r) => r.targetId)
+    const commentIds = rows.filter((r) => r.targetType === 'comment').map((r) => r.targetId)
+    const [threadMarks, commentMarks] = await Promise.all([
+      threadIds.length
+        ? this.db
+            .select({ id: threads.id, reason: threads.moderationReason, at: threads.moderatedAt })
+            .from(threads)
+            .where(inArray(threads.id, threadIds))
+        : [],
+      commentIds.length
+        ? this.db
+            .select({
+              id: comments.id,
+              reason: comments.moderationReason,
+              at: comments.moderatedAt,
+            })
+            .from(comments)
+            .where(inArray(comments.id, commentIds))
+        : [],
+    ])
+    const marks = new Map<string, { reason: string | null; at: Date | null }>()
+    for (const m of threadMarks) marks.set(`thread:${m.id}`, { reason: m.reason, at: m.at })
+    for (const m of commentMarks) marks.set(`comment:${m.id}`, { reason: m.reason, at: m.at })
+    return marks
   }
 
   async createMuteBan(input: CreateMuteBanInput): Promise<MuteBan> {
@@ -490,6 +805,33 @@ function toReport(
     resolvedAt: r.resolvedAt,
     createdAt: r.createdAt,
     content,
+  }
+}
+
+function toAppeal(
+  r: typeof appeals.$inferSelect,
+  content: ReportedContent | null,
+  moderationReason: string | null,
+  moderatedAt: Date | null,
+): AppealRecord {
+  return {
+    id: r.id,
+    targetType: r.targetType,
+    targetId: r.targetId,
+    spaceId: r.spaceId,
+    spaceAudience: r.spaceAudience,
+    authorId: r.authorId,
+    authorAccountId: r.authorAccountId,
+    authorDisplayName: r.authorDisplayName,
+    message: r.message,
+    status: r.status,
+    resolvedBy: r.resolvedBy,
+    resolvedAt: r.resolvedAt,
+    resolutionNote: r.resolutionNote,
+    createdAt: r.createdAt,
+    content,
+    moderationReason,
+    moderatedAt,
   }
 }
 

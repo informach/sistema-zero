@@ -1,7 +1,7 @@
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
 import type { SubscriptionRepository } from '../../domain/ports/subscription-repository.port'
-import { DomainError } from '../../domain/shared/errors'
+import { DomainError, ValidationError } from '../../domain/shared/errors'
 import type { CancellationContext } from '../../domain/subscription/cancellation-record'
 import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
@@ -23,6 +23,8 @@ import {
 } from '../mappers/subscription-view'
 import type { RecoveryNoticeService } from '../subscription-recovery/recovery-notice.service'
 import type { RecoverySourceService } from '../subscription-recovery/recovery-source.service'
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 interface RecoveryCancellationAuthority {
   cases: Pick<SubscriptionRecoveryRepository, 'assertOwned'>
@@ -59,6 +61,50 @@ export class CancelSubscriptionService {
       throw new SubscriptionNotFoundError(id)
     }
     return this.cancel(subscription, { origin: 'CONSUMER', actorId: consumerId })
+  }
+
+  /**
+   * Cancelamento pela TROCA DE PLANO (Famílias e Escolas, lote 15): o funil cancela a assinatura
+   * antiga da família depois de a nova ser paga (troca na hora) ou no pedido guardado. Escopado
+   * pelo consumidor como o `execute` (assinatura de outro → 404); o autor do pedido é a CONTA da
+   * família, e o id da troca vai para o log (`funil.plan_changes`). Idempotente: já cancelada (ou
+   * expirada) devolve a view sem chamar a Efí; pedido sem confirmação da operadora → 409
+   * `SUBSCRIPTION_CANCELLATION_PENDING` (o worker de cancelamento termina).
+   */
+  async executeForPlanChange(
+    consumerId: string,
+    id: string,
+    accountId: string,
+    planChangeId: string,
+  ): Promise<SubscriptionView> {
+    if (!UUID.test(accountId) || !UUID.test(planChangeId))
+      throw new ValidationError('Troca de plano inválida')
+    const subscription = await this.subscriptions.findById(id)
+    if (!subscription || subscription.consumerId !== consumerId) {
+      throw new SubscriptionNotFoundError(id)
+    }
+    const log = {
+      subscriptionId: subscription.id,
+      consumerId,
+      accountId: accountId.toLowerCase(),
+      planChangeId: planChangeId.toLowerCase(),
+    }
+    this.logger.info('subscription.cancellation.plan_change', {
+      ...log,
+      status: subscription.status,
+    })
+    try {
+      return await this.cancel(subscription, { origin: 'PLAN_CHANGE', actorId: log.accountId })
+    } catch (error) {
+      // Acerto 3 do lote 15: a assinatura antiga que não fecha numa troca é dinheiro em risco
+      // (ela pode renovar). ERROR = o espelho do Sentry alerta; só ids, nenhum dado pessoal. O
+      // pedido durável fica gravado e o worker de cancelamento (e o ciclo do funil) repetem.
+      this.logger.error('subscription.cancellation.plan_change_failed', {
+        ...log,
+        code: error instanceof DomainError ? error.code : 'UNEXPECTED',
+      })
+      throw error
+    }
   }
 
   /** Cancelamento ADMIN (painel) — **cross-consumer** (não escopado). */

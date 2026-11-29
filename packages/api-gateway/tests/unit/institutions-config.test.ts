@@ -1,0 +1,855 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import { canonicalHmacMessage, type KidsSessionClaim, signHmac } from '@sistemazero/core/security'
+import { SignJWT } from 'jose'
+import realConfig from '../../gateway.config'
+import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
+import { type Application, createApplication } from '../../src/composition-root'
+import { loadEnv } from '../../src/infrastructure/config/env'
+import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import {
+  INSTITUTIONS_CONSUMER_ROUTE_IDS,
+  institutionsGatewayFromEnv,
+} from '../../src/infrastructure/config/institutions-routes'
+import { loadGatewayConfig } from '../../src/infrastructure/config/load-gateway-config'
+import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+import { fakeForwarder } from '../helpers'
+
+const TOKEN = 'institutions-internal-qa-token'
+const AUTH_TOKEN = 'auth-internal-qa-token-16'
+const HMAC_SECRET = 'institutions-hmac-qa-secret'
+const resilience = { timeoutMs: 15_000 }
+const env = {
+  INSTITUTIONS_URL: 'http://institutions.local:3016',
+  INSTITUTIONS_INTERNAL_TOKEN: TOKEN,
+  INSTITUTIONS_HMAC_SECRET: HMAC_SECRET,
+  NODE_ENV: 'production',
+}
+const authTransforms = [
+  { type: 'header-inject' as const, options: { headers: { 'x-internal-token': AUTH_TOKEN } } },
+]
+const base = '/institutions/admin/institutions'
+const ID = '11111111-1111-4111-8111-111111111111'
+const CONVITE = '22222222-2222-4222-8222-222222222222'
+const TOKEN_DO_CONVITE = 'a'.repeat(43)
+const VINCULO = '33333333-3333-4333-8333-333333333333'
+const inscricoes = '/institutions/enrollments'
+const INSCRICAO = '44444444-4444-4444-8444-444444444444'
+
+function montar() {
+  const montado = institutionsGatewayFromEnv(env, resilience, () => {}, { authTransforms })
+  if (!montado) throw new Error('com a URL e o token o serviço deveria existir')
+  return montado
+}
+
+function registroComReais() {
+  const montado = montar()
+  return new RouteRegistry(
+    [...realConfig.routes, ...montado.routes].map((r) => routeConfigSchema.parse(r)),
+  )
+}
+
+describe('Instituições no gateway', () => {
+  test('sem INSTITUTIONS_URL o gateway não ganha serviço, rota nem consumidor', () => {
+    // A config real só é conferida sem a variável no ambiente (um `.env` local pode ligá-la).
+    if (!process.env.INSTITUTIONS_URL) {
+      expect(realConfig.services.institutions).toBeUndefined()
+      expect(realConfig.routes.some((r) => r.pathPattern.startsWith('/institutions'))).toBe(false)
+      expect(realConfig.routes.some((r) => r.service === 'institutions')).toBe(false)
+      expect(realConfig.routes.some((r) => r.pathPattern.includes('institution-links'))).toBe(false)
+      expect(realConfig.consumers?.some((c) => c.id === 'institutions')).toBe(false)
+    }
+    expect(institutionsGatewayFromEnv({}, resilience)).toBeUndefined()
+    expect(institutionsGatewayFromEnv({ INSTITUTIONS_URL: '   ' }, resilience)).toBeUndefined()
+    // Só o segredo, sem a URL: nada (o consumidor também depende do serviço).
+    expect(
+      institutionsGatewayFromEnv({ INSTITUTIONS_HMAC_SECRET: HMAC_SECRET }, resilience),
+    ).toBeUndefined()
+  })
+
+  test('URL inválida ou produção sem o token desligam só estas rotas, com aviso', () => {
+    const avisos: string[] = []
+    const avisar = (mensagem: string) => avisos.push(mensagem)
+    expect(
+      institutionsGatewayFromEnv({ ...env, INSTITUTIONS_URL: 'nao-e-url' }, resilience, avisar),
+    ).toBeUndefined()
+    expect(
+      institutionsGatewayFromEnv({ ...env, INSTITUTIONS_INTERNAL_TOKEN: '' }, resilience, avisar),
+    ).toBeUndefined()
+    expect(
+      institutionsGatewayFromEnv(
+        { ...env, INSTITUTIONS_INTERNAL_TOKEN: 'curto' },
+        resilience,
+        avisar,
+      ),
+    ).toBeUndefined()
+    expect(
+      institutionsGatewayFromEnv(
+        { ...env, INSTITUTIONS_URL: 'http://localhost:3016' },
+        resilience,
+        avisar,
+      ),
+    ).toBeUndefined()
+    expect(avisos).toHaveLength(4)
+    // Fora de produção, sem o token, a rota existe mas não injeta nada (dev local).
+    const dev = institutionsGatewayFromEnv(
+      { INSTITUTIONS_URL: env.INSTITUTIONS_URL },
+      resilience,
+      avisar,
+    )
+    expect(dev?.routes.every((r) => r.transforms?.length === 0)).toBe(true)
+    expect(dev?.consumer).toBeUndefined()
+  })
+
+  test('as variáveis nunca são obrigatórias em produção nem derrubam o boot', () => {
+    // Produção sem nada: a lista do que falta não cita as variáveis novas.
+    let mensagem = ''
+    try {
+      loadEnv({ NODE_ENV: 'production', TRUST_PROXY: 'true' })
+    } catch (erro) {
+      mensagem = String(erro)
+    }
+    expect(mensagem).toContain('METRICS_TOKEN')
+    expect(mensagem).not.toContain('INSTITUTIONS')
+    // Token ou segredo curto não derrubam a borda: só desligam o que dependem deles.
+    expect(loadEnv({ INSTITUTIONS_INTERNAL_TOKEN: 'curto' }).INSTITUTIONS_INTERNAL_TOKEN).toBe(
+      'curto',
+    )
+    expect(loadEnv({ INSTITUTIONS_INTERNAL_TOKEN: TOKEN }).INSTITUTIONS_INTERNAL_TOKEN).toBe(TOKEN)
+    expect(loadEnv({ INSTITUTIONS_HMAC_SECRET: 'curto' }).INSTITUTIONS_HMAC_SECRET).toBe('curto')
+  })
+
+  test('o consumidor institutions só existe com o segredo e só alcança as rotas dele', () => {
+    const { consumer } = montar()
+    expect(consumer).toEqual({
+      id: 'institutions',
+      hmacSecret: HMAC_SECRET,
+      allowedCidrs: ['0.0.0.0/0', '::/0'],
+      allowedRouteIds: [
+        'auth-internal-institution-links-save',
+        'auth-internal-institution-links-end',
+        'auth-internal-institution-links-check',
+        'auth-internal-profiles-create',
+        'auth-internal-profiles-ownership',
+        'messaging-send',
+      ],
+    })
+    // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
+    const ids = new Set([...realConfig.routes, ...montar().routes].map((r) => r.id))
+    expect(INSTITUTIONS_CONSUMER_ROUTE_IDS.filter((id) => !ids.has(id))).toEqual([])
+
+    const avisos: string[] = []
+    const curto = institutionsGatewayFromEnv(
+      { ...env, INSTITUTIONS_HMAC_SECRET: 'curto' },
+      resilience,
+      (m) => avisos.push(m),
+    )
+    expect(curto?.consumer).toBeUndefined()
+    expect(curto?.routes.length).toBe(montar().routes.length)
+    const ausente = institutionsGatewayFromEnv(
+      { ...env, INSTITUTIONS_HMAC_SECRET: undefined },
+      resilience,
+      (m) => avisos.push(m),
+    )
+    expect(ausente?.consumer).toBeUndefined()
+    expect(avisos).toHaveLength(2)
+    const cidrs = institutionsGatewayFromEnv(
+      { ...env, INSTITUTIONS_ALLOWED_CIDRS: ' fd00::/8 , 10.0.0.0/8 ' },
+      resilience,
+      () => {},
+    )
+    expect(cidrs?.consumer?.allowedCidrs).toEqual(['fd00::/8', '10.0.0.0/8'])
+  })
+
+  test('com a URL, a config valida e cada rota resolve com o papel certo', async () => {
+    const montado = montar()
+    expect(montado.service.upstreamGroups.default).toEqual([
+      { url: env.INSTITUTIONS_URL, healthCheckPath: '/readyz' },
+    ])
+    // A config do serviço sozinha passa pelas mesmas validações do boot...
+    await loadGatewayConfig(loadEnv({ JWT_HS256_SECRET: 'j'.repeat(40) }), {
+      services: {
+        institutions: montado.service,
+        auth: { name: 'auth', upstreamGroups: { default: [{ url: 'http://auth.local' }] } },
+      },
+      routes: montado.routes,
+      consumers: montado.consumer ? [montado.consumer] : [],
+    })
+    // ...e, junto das rotas reais, não colide com nenhuma delas.
+    const ids = new Set(realConfig.routes.map((r) => r.id))
+    expect(montado.routes.filter((r) => ids.has(r.id))).toEqual([])
+    const registry = registroComReais()
+    const equipe = [...TEAM_ROLES]
+    const admins = [...TEAM_ADMIN_ROLES]
+    const esperado = [
+      ['GET', base, 'institutions-admin-list', equipe, false],
+      ['GET', `${base}/${ID}`, 'institutions-admin-get', equipe, false],
+      ['POST', base, 'institutions-admin-create', admins, true],
+      ['PATCH', `${base}/${ID}`, 'institutions-admin-update', admins, true],
+      ['POST', `${base}/${ID}/codes`, 'institutions-admin-codes-create', admins, true],
+      ['POST', `${base}/${ID}/entries`, 'institutions-admin-entries-create', equipe, true],
+      ['GET', `${base}/${ID}/people`, 'institutions-admin-people-list', equipe, false],
+      ['POST', `${base}/${ID}/invitations`, 'institutions-admin-invitations-create', admins, true],
+      [
+        'POST',
+        `${base}/${ID}/invitations/${CONVITE}/resend`,
+        'institutions-admin-invitations-resend',
+        admins,
+        true,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/invitations/${CONVITE}/revoke`,
+        'institutions-admin-invitations-revoke',
+        admins,
+        true,
+      ],
+    ] as const
+    for (const [metodo, caminho, id, papeis, escrita] of esperado) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ roles: [...papeis], statuses: ['active'] })
+      expect(rota?.rateLimit?.by).toBe('principal')
+      expect(rota?.transforms).toEqual([
+        { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+      ])
+      if (escrita) {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.maxBodyBytes).toBe(16 * 1024)
+      } else {
+        expect(rota?.audit).toBeUndefined()
+      }
+    }
+    for (const [metodo, caminho] of [
+      ['DELETE', `${base}/${ID}`],
+      ['PUT', `${base}/${ID}`],
+      ['GET', `${base}/${ID}/codes`],
+      ['GET', `${base}/${ID}/entries`],
+      ['PATCH', base],
+      ['GET', `${base}/${ID}/invitations`],
+      ['DELETE', `${base}/${ID}/invitations/${CONVITE}`],
+      ['GET', `${base}/${ID}/invitations/${CONVITE}/resend`],
+      ['POST', '/institutions/invitations'],
+      ['GET', '/institutions/invitations/accept/x'],
+      ['PUT', '/institutions/invitations/accept'],
+    ] as const)
+      expect(registry.resolve(metodo, caminho, 'v1')).toBeUndefined()
+  })
+
+  test('o convite pelo link: consulta pública por POST com limite por IP e aceite com trilha', () => {
+    const registry = registroComReais()
+    const publica = registry.resolve('POST', '/institutions/invitations/lookup', 'v1')
+    expect(publica?.route).toMatchObject({
+      id: 'institutions-invitation-lookup',
+      service: 'institutions',
+      auth: 'public',
+      maxBodyBytes: 4 * 1024,
+      rateLimit: { max: 20, by: 'ip' },
+      transforms: [{ type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } }],
+    })
+    expect(publica?.route.authorize).toBeUndefined()
+    // O token não vai mais no caminho: a consulta por GET deixou de existir.
+    expect(
+      registry.resolve('GET', `/institutions/invitations/${TOKEN_DO_CONVITE}`, 'v1'),
+    ).toBeUndefined()
+    expect(registry.resolve('GET', '/institutions/invitations/lookup', 'v1')).toBeUndefined()
+    const aceite = registry.resolve('POST', '/institutions/invitations/accept', 'v1')?.route
+    expect(aceite).toMatchObject({
+      id: 'institutions-invitation-accept',
+      service: 'institutions',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      maxBodyBytes: 4 * 1024,
+      rateLimit: { max: 10, by: 'principal' },
+    })
+    expect(aceite?.authorize?.roles).toBeUndefined()
+    expect(aceite?.audit).toBeDefined()
+  })
+
+  test('as rotas internas de vínculo do auth: HMAC só do institutions, token interno do auth', () => {
+    const registry = registroComReais()
+    for (const [metodo, caminho, id] of [
+      ['POST', '/auth/internal/institution-links', 'auth-internal-institution-links-save'],
+      [
+        'POST',
+        `/auth/internal/institution-links/${VINCULO}/end`,
+        'auth-internal-institution-links-end',
+      ],
+      ['GET', '/auth/internal/institution-links/check', 'auth-internal-institution-links-check'],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('auth')
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      })
+      expect(rota?.authorize).toBeUndefined()
+      expect(rota?.transforms).toEqual(authTransforms)
+      expect(rota?.rateLimit?.by).toBe('principal')
+    }
+    for (const [metodo, caminho] of [
+      ['GET', '/auth/internal/institution-links'],
+      ['DELETE', `/auth/internal/institution-links/${VINCULO}`],
+      ['GET', `/auth/internal/institution-links/${VINCULO}/end`],
+      ['POST', '/auth/internal/institution-links/check'],
+    ] as const)
+      expect(registry.resolve(metodo, caminho, 'v1')).toBeUndefined()
+    // O envio do Messaging que o consumidor usa não restringe consumidores (o allowedRouteIds do
+    // consumidor é que o limita).
+    const envio = registry.resolve('POST', '/messaging/send', 'v1')?.route
+    expect(envio?.id).toBe('messaging-send')
+    expect(envio?.auth).toMatchObject({ strategies: ['hmac'] })
+    expect((envio?.auth as { allowedConsumers?: string[] }).allowedConsumers).toBeUndefined()
+  })
+
+  test('lote 14: a inscrição pelo código, cada rota com a auth, o limite e o corpo do contrato', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const publica = registry.resolve('POST', '/institutions/codes/lookup', 'v1')?.route
+    expect(publica).toMatchObject({
+      id: 'institutions-code-lookup',
+      service: 'institutions',
+      auth: 'public',
+      maxBodyBytes: 4 * 1024,
+      rateLimit: { max: 20, by: 'ip' },
+      transforms: tokenInterno,
+    })
+    const familia = [
+      ['GET', `${inscricoes}/options`, 'institutions-enrollment-options', 120, undefined, false],
+      ['GET', inscricoes, 'institutions-enrollment-list', 120, undefined, false],
+      ['POST', inscricoes, 'institutions-enrollment-create', 20, 8 * 1024, true],
+      ['GET', `${inscricoes}/${INSCRICAO}`, 'institutions-enrollment-get', 120, undefined, false],
+      ['POST', `${inscricoes}/${INSCRICAO}/child`, 'institutions-enrollment-child', 20, 4096, true],
+      ['POST', `${inscricoes}/${INSCRICAO}/end`, 'institutions-enrollment-end', 10, 4096, true],
+    ] as const
+    for (const [metodo, caminho, id, max, corpo, escrita] of familia) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      if (escrita) {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.timeoutMs).toBe(15_000)
+      } else {
+        expect(rota?.audit).toBeUndefined()
+      }
+    }
+    const doFunil = [
+      ['/institutions/internal/codes/lookup', 'institutions-internal-code-lookup', 3000, undefined],
+      [
+        '/institutions/internal/enrollments/check',
+        'institutions-internal-enrollment-check',
+        1200,
+        undefined,
+      ],
+      [
+        '/institutions/internal/enrollments/confirm',
+        'institutions-internal-enrollment-confirm',
+        600,
+        20_000,
+      ],
+    ] as const
+    for (const [caminho, id, max, prazo] of doFunil) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel'],
+      })
+      expect(rota?.authorize).toBeUndefined()
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(4 * 1024)
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.timeoutMs).toBe(prazo)
+    }
+    for (const [caminho, id, max] of [
+      ['/auth/internal/profiles', 'auth-internal-profiles-create', 120],
+      ['/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership', 300],
+    ] as const) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('auth')
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      })
+      expect(rota?.transforms).toEqual(authTransforms)
+      expect(rota?.maxBodyBytes).toBe(4 * 1024)
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+    }
+    // O que não existe: outros métodos, a consulta por GET (o código vai no corpo) e o resto.
+    for (const [metodo, caminho] of [
+      ['GET', '/institutions/codes/lookup'],
+      ['GET', `/institutions/codes/${'GIRASSOL-CRIAR'}`],
+      ['PATCH', `${inscricoes}/${INSCRICAO}`],
+      ['DELETE', `${inscricoes}/${INSCRICAO}`],
+      ['GET', `${inscricoes}/${INSCRICAO}/child`],
+      ['POST', `${inscricoes}/options`],
+      ['GET', '/institutions/internal/enrollments/check'],
+      ['GET', '/auth/internal/profiles'],
+      ['GET', '/auth/internal/profiles/ownership'],
+    ] as const) {
+      const id = registry.resolve(metodo, caminho, 'v1')?.route.id ?? ''
+      expect({ metodo, caminho, novo: /^institutions-|^auth-internal-profiles-/.test(id) }).toEqual(
+        {
+          metodo,
+          caminho,
+          novo: false,
+        },
+      )
+    }
+  })
+
+  test('lote 14: as colisões resolvem para a rota certa', () => {
+    const registry = registroComReais()
+    // O literal `options` vence o `:id` no GET.
+    expect(registry.resolve('GET', `${inscricoes}/options`, 'v1')?.route.id).toBe(
+      'institutions-enrollment-options',
+    )
+    expect(registry.resolve('GET', `${inscricoes}/${INSCRICAO}`, 'v1')?.route.id).toBe(
+      'institutions-enrollment-get',
+    )
+    // POST exato e os POST de `/:id/child|end` não se confundem.
+    expect(registry.resolve('POST', inscricoes, 'v1')?.route.id).toBe(
+      'institutions-enrollment-create',
+    )
+    expect(registry.resolve('POST', `${inscricoes}/${INSCRICAO}/end`, 'v1')?.route.id).toBe(
+      'institutions-enrollment-end',
+    )
+    // `/auth/internal/profiles` (POST exato) não colide com o perfil público (GET) nem com o dono.
+    expect(
+      registry.resolve('GET', `/auth/internal/profiles/${INSCRICAO}/public`, 'v1')?.route.id,
+    ).toBe('auth-internal-profile-public')
+    expect(registry.resolve('POST', '/auth/internal/profiles/ownership', 'v1')?.route.id).toBe(
+      'auth-internal-profiles-ownership',
+    )
+    expect(registry.resolve('POST', '/auth/internal/profiles', 'v1')?.route.id).toBe(
+      'auth-internal-profiles-create',
+    )
+  })
+
+  test('lote 14: o responsável do Kids alcança só a inscrição; o aluno, nada', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const liberadas = [
+      ['GET', `${inscricoes}/options`],
+      ['GET', inscricoes],
+      ['POST', inscricoes],
+      ['GET', `${inscricoes}/${INSCRICAO}`],
+      ['POST', `${inscricoes}/${INSCRICAO}/child`],
+      ['POST', `${inscricoes}/${INSCRICAO}/end`],
+    ] as const
+    for (const [metodo, caminho] of liberadas) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(true)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+    for (const [metodo, caminho] of [
+      ['POST', `${inscricoes}/options`],
+      ['GET', `${inscricoes}/${INSCRICAO}/child`],
+      ['DELETE', `${inscricoes}/${INSCRICAO}`],
+      ['POST', `${inscricoes}/nao-e-uuid/end`],
+      ['POST', '/institutions/codes/lookup'],
+      ['POST', '/institutions/internal/codes/lookup'],
+      ['POST', '/institutions/internal/enrollments/check'],
+      ['POST', '/institutions/internal/enrollments/confirm'],
+      ['POST', '/auth/internal/profiles'],
+      ['POST', '/auth/internal/profiles/ownership'],
+      ['GET', `${inscricoes}x`],
+    ] as const) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
+  test('lote 15: a elegibilidade ao código é HMAC só do funil, com o token interno e corpo pequeno', () => {
+    const registry = registroComReais()
+    const caminho = '/institutions/internal/families/code-plan-eligibility'
+    const rota = registry.resolve('POST', caminho, 'v1')?.route
+    expect(rota).toMatchObject({
+      id: 'institutions-internal-code-plan-eligibility',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms: [{ type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } }],
+      maxBodyBytes: 4 * 1024,
+      rateLimit: { max: 1200, by: 'principal' },
+    })
+    expect(rota?.authorize).toBeUndefined()
+    expect(rota?.audit).toBeUndefined()
+    // Só o POST; o consumidor institutions não alcança (fora do `allowedRouteIds` dele).
+    for (const metodo of ['GET', 'PUT', 'DELETE'] as const)
+      expect(registry.resolve(metodo, caminho, 'v1')).toBeUndefined()
+    const consumerRoutes: readonly string[] = INSTITUTIONS_CONSUMER_ROUTE_IDS
+    expect(consumerRoutes.includes('institutions-internal-code-plan-eligibility')).toBe(false)
+    // Sem INSTITUTIONS_URL a rota não existe (produção: elegibilidade "desconhecida"). A config
+    // real só é conferida sem a variável no ambiente (um `.env` local pode ligá-la).
+    if (!process.env.INSTITUTIONS_URL)
+      expect(realConfig.routes.some((r) => r.pathPattern === caminho)).toBe(false)
+    // O responsável e o aluno do Kids nunca alcançam (é S2S).
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    expect(kidsMayAccess(responsavel, caminho, 'POST', 'pai')).toBe(false)
+    expect(kidsMayAccess(aluno, caminho, 'POST', 'crianca')).toBe(false)
+  })
+
+  test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    for (const caminho of [
+      base,
+      `${base}/${ID}`,
+      `${base}/${ID}/entries`,
+      `${base}/${ID}/people`,
+      `${base}/${ID}/invitations`,
+      '/institutions/invitations/lookup',
+      '/institutions/invitations/accept',
+      '/auth/internal/institution-links',
+    ]) {
+      for (const metodo of ['GET', 'POST']) {
+        expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+        expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+      }
+    }
+  })
+})
+
+describe('Instituições na requisição', () => {
+  const SECRET = 'institutions-hs256-qa-secret-32bytes!!'
+  const ISSUER = 'sistemazero-auth'
+  const AUDIENCE = 'sistemazero'
+  const OUTRO_CONSUMIDOR = 'outro-consumidor-hmac-qa'
+  const FUNIL_SEGREDO = 'funnel-hmac-qa-segredo-16'
+  let app: Application
+  let encaminhado: { path: string; headers: Headers; url: string } | undefined
+
+  function assinar(role: string, extra: Record<string, unknown> = {}): Promise<string> {
+    return new SignJWT({
+      email: 'equipe@example.com',
+      firstName: 'Equipe',
+      lastName: 'Teste',
+      role,
+      status: 'active',
+      ...extra,
+    })
+      .setProtectedHeader({ alg: 'HS256' })
+      .setSubject(`user-${role}`)
+      .setIssuer(ISSUER)
+      .setAudience(AUDIENCE)
+      .setIssuedAt()
+      .setExpirationTime('5m')
+      .sign(new TextEncoder().encode(SECRET))
+  }
+
+  async function pedir(
+    metodo: string,
+    caminho: string,
+    role?: string,
+    extra: Record<string, unknown> = {},
+  ) {
+    encaminhado = undefined
+    const headers: Record<string, string> = { 'x-internal-token': 'forjado-pelo-cliente' }
+    if (role) headers.authorization = `Bearer ${await assinar(role, extra)}`
+    if (metodo !== 'GET') headers['content-type'] = 'application/json'
+    return app.handle(
+      new Request(`http://gw.local${caminho}`, {
+        method: metodo,
+        headers,
+        body: metodo === 'GET' ? undefined : JSON.stringify({ motivo: 'conferência' }),
+      }),
+    )
+  }
+
+  /** Chamada assinada por um consumidor HMAC, como o cliente do serviço faz. */
+  function assinado(
+    consumidor: string,
+    segredo: string,
+    caminho: string,
+    corpo: string,
+    metodo = 'POST',
+    idempotencyKey?: string,
+  ) {
+    encaminhado = undefined
+    const ts = Math.floor(Date.now() / 1000)
+    const assinatura = signHmac(
+      segredo,
+      canonicalHmacMessage({ method: metodo, path: caminho, idempotencyKey, body: corpo }),
+      ts,
+    )
+    const headers: Record<string, string> = {
+      'content-type': 'application/json',
+      'x-consumer-id': consumidor,
+      'x-signature': `t=${ts},v1=${assinatura}`,
+      // O IP do cliente vem do X-Forwarded-For (TRUST_PROXY): o consumidor confere a faixa.
+      'x-forwarded-for': '203.0.113.7',
+    }
+    if (idempotencyKey) headers['idempotency-key'] = idempotencyKey
+    return app.handle(
+      new Request(`http://gw.local${caminho}`, {
+        method: metodo,
+        headers,
+        body: metodo === 'GET' ? undefined : corpo,
+      }),
+    )
+  }
+
+  beforeAll(async () => {
+    const montado = montar()
+    const envio = realConfig.routes.find((r) => r.id === 'messaging-send')
+    const comprador = realConfig.routes.find((r) => r.id === 'auth-internal-ensure-buyer')
+    if (!envio || !comprador) throw new Error('rotas reais ausentes')
+    app = await createApplication(
+      loadEnv({
+        JWT_HS256_SECRET: SECRET,
+        JWT_ISSUER: ISSUER,
+        JWT_AUDIENCE: AUDIENCE,
+        LOG_LEVEL: 'error',
+        TRUST_PROXY: 'true',
+        TRUSTED_PROXY_HOPS: '1',
+      }),
+      {
+        rawConfig: {
+          services: {
+            institutions: montado.service,
+            auth: { name: 'auth', upstreamGroups: { default: [{ url: 'http://auth.local' }] } },
+            messaging: {
+              name: 'messaging',
+              upstreamGroups: { default: [{ url: 'http://messaging.local' }] },
+            },
+          },
+          routes: [
+            ...montado.routes,
+            { ...envio, transforms: [] },
+            { ...comprador, transforms: [] },
+          ],
+          consumers: [
+            ...(montado.consumer ? [montado.consumer] : []),
+            { id: 'outro', hmacSecret: OUTRO_CONSUMIDOR },
+            { id: 'funnel', hmacSecret: FUNIL_SEGREDO },
+          ],
+        },
+        forwarder: fakeForwarder((req) => {
+          encaminhado = { path: req.path, headers: req.headers, url: req.target.baseUrl }
+          return new Response('{}', { headers: { 'content-type': 'application/json' } })
+        }),
+      },
+    )
+  })
+
+  afterAll(async () => {
+    await app.stop().catch(() => {})
+  })
+
+  test('a equipe lê e registra entrada; o token interno é o do gateway, nunca o do cliente', async () => {
+    for (const [metodo, caminho] of [
+      ['GET', base],
+      ['GET', `${base}/${ID}`],
+      ['POST', `${base}/${ID}/entries`],
+      ['GET', `${base}/${ID}/people`],
+    ] as const) {
+      const res = await pedir(metodo, caminho, 'staff')
+      expect(res.status).toBe(200)
+      expect(encaminhado?.path).toBe(caminho)
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-user-role')).toBe('staff')
+    }
+  })
+
+  test('cadastrar, editar, gerar código e mexer em convites é só do admin', async () => {
+    for (const [metodo, caminho] of [
+      ['POST', base],
+      ['PATCH', `${base}/${ID}`],
+      ['POST', `${base}/${ID}/codes`],
+      ['POST', `${base}/${ID}/invitations`],
+      ['POST', `${base}/${ID}/invitations/${CONVITE}/resend`],
+      ['POST', `${base}/${ID}/invitations/${CONVITE}/revoke`],
+    ] as const) {
+      expect((await pedir(metodo, caminho, 'staff')).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+      expect((await pedir(metodo, caminho, 'admin')).status).toBe(200)
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    }
+  })
+
+  test('cliente comum e quem não está logado não passam nas rotas da equipe', async () => {
+    expect((await pedir('GET', base, 'customer')).status).toBe(403)
+    expect((await pedir('GET', base)).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+  })
+
+  test('a consulta pública passa sem login e sem identidade; o aceite pede conta ativa', async () => {
+    const publica = await pedir('POST', '/institutions/invitations/lookup')
+    expect(publica.status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    expect(encaminhado?.headers.get('x-auth-user-id')).toBeNull()
+
+    expect((await pedir('POST', '/institutions/invitations/accept')).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+    const aceite = await pedir('POST', '/institutions/invitations/accept', 'customer')
+    expect(aceite.status).toBe(200)
+    expect(encaminhado?.headers.get('x-auth-user-email')).toBe('equipe@example.com')
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+
+    // A sessão do Kids é recusada na borda, antes de ir ao Auth.
+    const kids = await pedir('POST', '/institutions/invitations/accept', 'customer', {
+      kids: { kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1 },
+    })
+    expect(kids.status).toBe(403)
+    expect(encaminhado).toBeUndefined()
+  })
+
+  test('o consumidor institutions grava no auth e manda e-mail; outro consumidor não grava', async () => {
+    const corpo = JSON.stringify({ subjectId: ID })
+    const gravar = await assinado(
+      'institutions',
+      HMAC_SECRET,
+      '/auth/internal/institution-links',
+      corpo,
+    )
+    expect(gravar.status).toBe(200)
+    expect(encaminhado?.url).toBe('http://auth.local')
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(AUTH_TOKEN)
+    expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+
+    const encerrar = await assinado(
+      'institutions',
+      HMAC_SECRET,
+      `/auth/internal/institution-links/${VINCULO}/end`,
+      '{}',
+    )
+    expect(encerrar.status).toBe(200)
+
+    const email = await assinado(
+      'institutions',
+      HMAC_SECRET,
+      '/messaging/send',
+      JSON.stringify({ channel: 'email' }),
+      'POST',
+      'institutions-staff-invite:x:y',
+    )
+    expect(email.status).toBe(200)
+    expect(encaminhado?.url).toBe('http://messaging.local')
+    expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+
+    const outro = await assinado(
+      'outro',
+      OUTRO_CONSUMIDOR,
+      '/auth/internal/institution-links',
+      corpo,
+    )
+    expect(outro.status).toBe(403)
+    expect(encaminhado).toBeUndefined()
+
+    // Fora da lista dele, o consumidor institutions não passa (uma rota HMAC aberta a qualquer
+    // consumidor, como o ensure-buyer); outro consumidor passa ali.
+    const comprador = JSON.stringify({ email: 'x@y.com' })
+    expect(
+      (await assinado('institutions', HMAC_SECRET, '/auth/internal/ensure-buyer', comprador))
+        .status,
+    ).toBe(403)
+    expect(encaminhado).toBeUndefined()
+    expect(
+      (await assinado('outro', OUTRO_CONSUMIDOR, '/auth/internal/ensure-buyer', comprador)).status,
+    ).toBe(200)
+
+    const forjado = await assinado('institutions', 'segredo-errado-errado', '/messaging/send', '{}')
+    expect(forjado.status).toBe(401)
+  })
+
+  test('lote 14: o funil confere e confirma; os perfis do auth são só do institutions', async () => {
+    const corpo = JSON.stringify({ enrollmentId: INSCRICAO, accountId: ID })
+    for (const caminho of [
+      '/institutions/internal/codes/lookup',
+      '/institutions/internal/enrollments/check',
+      '/institutions/internal/enrollments/confirm',
+      // Lote 15: a elegibilidade ao preço do código.
+      '/institutions/internal/families/code-plan-eligibility',
+    ]) {
+      const ok = await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)
+      expect(ok.status).toBe(200)
+      expect(encaminhado?.url).toBe(env.INSTITUTIONS_URL)
+      expect(encaminhado?.headers.get('x-consumer-id')).toBe('funnel')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      for (const [consumidor, segredo] of [
+        ['outro', OUTRO_CONSUMIDOR],
+        ['institutions', HMAC_SECRET],
+      ] as const) {
+        expect((await assinado(consumidor, segredo, caminho, corpo)).status).toBe(403)
+        expect(encaminhado).toBeUndefined()
+      }
+    }
+    for (const caminho of ['/auth/internal/profiles', '/auth/internal/profiles/ownership']) {
+      const ok = await assinado('institutions', HMAC_SECRET, caminho, corpo)
+      expect(ok.status).toBe(200)
+      expect(encaminhado?.url).toBe('http://auth.local')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(AUTH_TOKEN)
+      expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+      expect((await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+  })
+
+  test('lote 14: a consulta do código é pública; a inscrição pede conta ativa; o aluno do Kids não passa', async () => {
+    const publica = await pedir('POST', '/institutions/codes/lookup')
+    expect(publica.status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    expect(encaminhado?.headers.get('x-auth-user-id')).toBeNull()
+
+    expect((await pedir('GET', inscricoes)).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+    for (const [metodo, caminho] of [
+      ['GET', `${inscricoes}/options?code=GIRASSOL-CRIAR`],
+      ['GET', inscricoes],
+      ['POST', inscricoes],
+      ['GET', `${inscricoes}/${INSCRICAO}`],
+      ['POST', `${inscricoes}/${INSCRICAO}/child`],
+      ['POST', `${inscricoes}/${INSCRICAO}/end`],
+    ] as const) {
+      const conta = await pedir(metodo, caminho, 'customer')
+      expect(conta.status).toBe(200)
+      expect(encaminhado?.headers.get('x-auth-user-id')).toBe('user-customer')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    }
+    // O aluno do Kids é recusado pela política, antes de ir ao Auth.
+    const aluno = await pedir('GET', inscricoes, 'customer', {
+      kids: {
+        kind: 'student',
+        sessionId: crypto.randomUUID(),
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
+      },
+    })
+    expect(aluno.status).toBe(403)
+    expect(encaminhado).toBeUndefined()
+    // O responsável passa pela política: coberto em kidsMayAccess (a conferência da sessão no Auth
+    // não existe neste app de teste).
+  })
+})

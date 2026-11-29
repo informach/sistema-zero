@@ -3,6 +3,7 @@ import { sql } from 'drizzle-orm'
 import {
   bigint,
   boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -177,6 +178,9 @@ export const threads = hub.table(
     showcaseSourceKey: text('showcase_source_key'),
     // Última atualização do jogo pela criança (selo "Atualizado"); não mexe na ordem.
     gameUpdatedAt: timestamp('game_updated_at', { withTimezone: true }),
+    // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.
+    moderatedAt: timestamp('moderated_at', { withTimezone: true }),
+    moderationReason: text('moderation_reason'),
     lastActivityAt: timestamp('last_activity_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     editedAt: timestamp('edited_at', { withTimezone: true }),
@@ -187,6 +191,10 @@ export const threads = hub.table(
     index('threads_channel_status_activity_idx').on(t.channelId, t.status, t.lastActivityAt),
     // Fila de aprovação por autor (ver os próprios pendentes).
     index('threads_author_status_idx').on(t.authorId, t.status),
+    // "Suas publicações tiradas do ar" (lote 7): só o que a equipe moderou.
+    index('threads_author_moderated_idx')
+      .on(t.authorId, t.moderatedAt)
+      .where(sql`${t.moderatedAt} is not null`),
     // Dedupe da auto-publicação da vitrine (NULL = posts normais, distintos).
     uniqueIndex('threads_showcase_key_uq').on(t.showcaseIdempotencyKey),
     uniqueIndex('threads_showcase_source_uq')
@@ -237,9 +245,17 @@ export const comments = hub.table(
     replyToId: uuid('reply_to_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     editedAt: timestamp('edited_at', { withTimezone: true }),
+    // Moderação (Famílias e Escolas, lote 7): quando a equipe tirou do ar e o motivo que o autor lê.
+    moderatedAt: timestamp('moderated_at', { withTimezone: true }),
+    moderationReason: text('moderation_reason'),
   },
-  // Listagem cronológica por thread (cursor por created_at,id).
-  (t) => [index('comments_thread_status_created_idx').on(t.threadId, t.status, t.createdAt, t.id)],
+  (t) => [
+    // Listagem cronológica por thread (cursor por created_at,id).
+    index('comments_thread_status_created_idx').on(t.threadId, t.status, t.createdAt, t.id),
+    index('comments_author_moderated_idx')
+      .on(t.authorId, t.moderatedAt)
+      .where(sql`${t.moderatedAt} is not null`),
+  ],
 )
 
 // ── Anexos (UGC) ─────────────────────────────────────────────────────────────
@@ -323,10 +339,55 @@ export const reports = hub.table(
     status: reportStatusEnum('status').notNull().default('open'),
     resolvedBy: uuid('resolved_by'),
     resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    // O que a equipe decidiu (lote 7): `removed` (tirou do ar), `handled` (cuidou sem tirar) ou
+    // `kept` (não vai contra as regras). Quem denunciou lê isto; null = denúncia antiga ou aberta.
+    outcome: text('outcome').$type<'removed' | 'handled' | 'kept'>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
-  (t) => [index('reports_space_status_created_idx').on(t.spaceId, t.status, t.createdAt)],
+  (t) => [
+    index('reports_space_status_created_idx').on(t.spaceId, t.status, t.createdAt),
+    check(
+      'reports_outcome_check',
+      sql`${t.outcome} is null or ${t.outcome} in ('removed', 'handled', 'kept')`,
+    ),
+    // "Suas denúncias" (lote 7): quem denunciou vê o desfecho.
+    index('reports_reporter_created_idx').on(t.reporterId, t.createdAt),
+  ],
 )
+
+// ── Moderação: recursos de quem teve a publicação tirada do ar (lote 7) ───────
+// Um recurso por publicação (aceito volta ao ar; negado é final). Texto com CHECK, sem enum novo.
+export const appeals = hub.table(
+  'appeals',
+  {
+    id: uuid('id').primaryKey(),
+    targetType: reportTargetEnum('target_type').notNull(),
+    targetId: uuid('target_id').notNull(),
+    spaceId: uuid('space_id').notNull(),
+    spaceAudience: audienceEnum('space_audience').notNull(),
+    authorId: uuid('author_id').notNull(),
+    authorAccountId: text('author_account_id'),
+    authorDisplayName: text('author_display_name'),
+    message: text('message').notNull(),
+    status: text('status').$type<'open' | 'accepted' | 'denied'>().notNull().default('open'),
+    resolvedBy: uuid('resolved_by'),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    resolutionNote: text('resolution_note'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('appeals_target_uq').on(t.targetType, t.targetId),
+    index('appeals_status_created_idx').on(t.status, t.createdAt),
+    index('appeals_author_created_idx').on(t.authorId, t.createdAt),
+    check('appeals_status_check', sql`${t.status} in ('open', 'accepted', 'denied')`),
+  ],
+)
+
+// ── Moderação: a última vez que a pessoa viu os avisos da equipe (lote 7) ─────
+export const moderationSeen = hub.table('moderation_seen', {
+  userId: uuid('user_id').primaryKey(),
+  seenAt: timestamp('seen_at', { withTimezone: true }).notNull(),
+})
 
 // ── Moderação: auditoria de ações ────────────────────────────────────────────
 export const moderationActions = hub.table(

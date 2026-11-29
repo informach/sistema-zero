@@ -15,6 +15,7 @@ import {
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
 } from '@sistemazero/core/learning'
+import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
 import { t } from 'elysia'
 import { MAX_SUBMISSION_MESSAGE_CHARS, PINTA_ASSET_KINDS } from '../../domain/course/lesson-block'
@@ -389,6 +390,9 @@ export const GrantWebhookBody = t.Object({
   ),
   accessPeriodMonths: t.Optional(t.Integer({ minimum: 1, maximum: 120 })),
   accessPolicy: t.Optional(PurchasedAccessPolicyBody),
+  // Lote 15: a renovação antecipada dos 6 meses (o período novo começa no fim do atual). Sem
+  // declarar aqui, o Elysia descarta o campo.
+  stackOnActiveSameOffer: t.Optional(t.Boolean()),
 })
 
 /**
@@ -503,6 +507,40 @@ export const ChildrenStatsQuery = t.Object({
   profileIds: t.Optional(t.String({ maxLength: 2000 })),
   audience: t.Optional(AUDIENCE),
 })
+
+/** `/members/parents/children/:profileId/controls`: o perfil da criança. */
+export const ParentChildParams = t.Object({ profileId: UUID })
+
+/**
+ * Corpo de `PUT /members/parents/children/:profileId/controls` (chaves dos pais). Só as chaves
+ * conhecidas e pelo menos uma; o serviço confere de novo pela régua do core.
+ */
+export const ParentControlsBody = t.Object(
+  {
+    aiChat: t.Optional(t.Boolean()),
+    streak: t.Optional(t.Boolean()),
+    clube: t.Optional(t.Boolean()),
+    ranking: t.Optional(t.Boolean()),
+    dailyLimitMinutes: t.Optional(
+      t.Union([t.Null(), t.Integer({ minimum: 15, maximum: 720, multipleOf: 15 })]),
+    ),
+    limitWarning: t.Optional(t.Boolean()),
+  },
+  { additionalProperties: false, minProperties: 1 },
+)
+
+/**
+ * Corpo de `POST /members/usage/heartbeat` (tempo de uso da área da criança, lote 4 de Famílias e
+ * Escolas): `beat` a cada 15 s com a área visível, `pause` quando ela some.
+ */
+export const UsageHeartbeatBody = t.Object(
+  {
+    action: t.Union([t.Literal('beat'), t.Literal('pause')]),
+    /** Uma por página aberta: só a pausa da aba que bateu por último para o relógio. */
+    tabId: t.String({ pattern: '^[A-Za-z0-9-]{1,64}$' }),
+  },
+  { additionalProperties: false },
+)
 
 /** Corpo de `PUT /members/parents/report-prefs` — opt-out do resumo semanal. */
 export const ParentReportPrefsBody = t.Object({
@@ -1096,6 +1134,14 @@ const QuizBlockSchema = t.Object({
         t.Object({
           question: t.Optional(ZappySpeechOverrideSchema),
           explanation: t.Optional(ZappySpeechOverrideSchema),
+        }),
+      ),
+      // As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca recebe.
+      skills: t.Optional(
+        t.Array(t.UnionEnum(SKILL_IDS), {
+          minItems: 1,
+          maxItems: SKILL_IDS.length,
+          uniqueItems: true,
         }),
       ),
     }),

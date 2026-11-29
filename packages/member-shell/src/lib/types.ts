@@ -74,6 +74,13 @@ export interface SessionUser {
   act?: ActClaim
   /** Sessão de PERFIL (kids): conta do responsável + nome do perfil ativo. Ausente = sessão da conta. */
   activeProfile?: ProfileClaim
+  /**
+   * Vínculos ATIVOS com instituições (claim `inst`, Famílias e Escolas, lote 10): os da conta
+   * (quem trabalha na instituição) ou, na sessão de perfil, os da criança (aluno). A sessão lida
+   * do cookie sempre preenche (lista vazia sem a claim). Informativo para a tela: quem autoriza
+   * é o serviço, pelo cabeçalho `x-auth-institutions` da borda.
+   */
+  institutions?: import('@sistemazero/core/institutions').InstitutionLinkClaim[]
 }
 
 /** Perfil (estilo Netflix) — a grade do responsável (view do `/auth/profiles`). */
@@ -984,6 +991,37 @@ export interface AvatarsBatchView {
   avatars: Record<string, ProfileAvatarView>
 }
 
+/**
+ * Retorno da moderação para quem aprende (Famílias e Escolas, lote 7): as próprias denúncias com o
+ * desfecho e as próprias publicações tiradas do ar, com o motivo e o pedido de revisão.
+ */
+export interface HubMyModerationView {
+  unseen: number
+  reports: Array<{
+    id: string
+    targetType: 'thread' | 'comment'
+    reason: string
+    createdAt: string
+    resolvedAt: string | null
+    outcome: 'open' | 'removed' | 'handled' | 'kept'
+  }>
+  removed: Array<{
+    targetType: 'thread' | 'comment'
+    targetId: string
+    status: 'pending' | 'visible' | 'hidden' | 'deleted' | 'rejected'
+    excerpt: string
+    reason: string | null
+    moderatedAt: string
+    canAppeal: boolean
+    appeal: {
+      status: 'open' | 'accepted' | 'denied'
+      createdAt: string
+      resolvedAt: string | null
+      note: string | null
+    } | null
+  }>
+}
+
 /** Item leve de `GET /hub/my-threads` — sino "novas respostas nas suas conversas". */
 export interface HubMyThreadView {
   id: string
@@ -1001,6 +1039,8 @@ export interface GamificationMeView {
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
+  /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
+  parentControls?: import('@sistemazero/core/parent-controls').ParentControls
   xp: number
   /** Revisão curta das ferramentas conquistadas; presente na vitrine kids. */
   studioUnlockRevision?: string
@@ -1033,6 +1073,11 @@ export interface GamificationMeView {
    * separados). Presente só quando pedido com `withRanking` (página de perfil).
    */
   ranking?: { position: number; totalStudents: number }
+  /**
+   * Pediu o ranking e a posição nunca virá: a conta só tem a instituição e/ou o plano pelo código
+   * (Famílias e Escolas, lote 12). A tela diz que o ranking geral não faz parte deste espaço.
+   */
+  rankingNotInPlan?: boolean
 }
 
 /**
@@ -1119,12 +1164,6 @@ export interface MissionClaimResult {
   xpAwarded: number
   coinsAwarded: number
   coinBalance: number
-}
-export interface StreakFreezeResult {
-  freezes: number
-  balance: number
-  /** `true` = equipe (passe livre): moedas virtuais ilimitadas — a UI mostra ∞. */
-  unlimited?: boolean
 }
 export interface VacationResult {
   vacationFrom: string | null
@@ -1365,6 +1404,11 @@ export interface ChildStatsView {
   week?: ChildWeekStatsView
   /** Jogos publicados no Mural na semana (`null` = hub indisponível, degrada). */
   games?: ChildWeekGameView[] | null
+  /**
+   * Mapa de habilidades da semana e do mês (Famílias e Escolas, lote 6). Ausente com members antigo;
+   * `null` = a leitura falhou (o bloco some).
+   */
+  skills?: import('@sistemazero/core/skills').ChildSkillsView | null
 }
 
 /** Preferência do report semanal dos pais (opt-out por CONTA). */
@@ -1434,7 +1478,8 @@ export interface AiCreditsView {
 
 export interface AiUsageConsumeView {
   allowed: boolean
-  scope?: 'day' | 'month'
+  /** `parent` = os pais desligaram a conversa com o Zappy para este perfil. */
+  scope?: 'day' | 'month' | 'parent'
   usedDay: number
   usedMonth: number
   unlimited?: boolean

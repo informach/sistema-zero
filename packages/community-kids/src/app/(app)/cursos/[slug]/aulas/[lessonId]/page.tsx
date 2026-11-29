@@ -1,3 +1,4 @@
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { notFound } from 'next/navigation'
 import { journeyLockReason, KidsLockedCourse } from '@/components/kids/kids-locked-course'
@@ -5,7 +6,12 @@ import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
 import { computeAgeFromBirthDate } from '@/lib/user-display'
-import { getAvatarReadonly, getLesson, getMyCourse } from '@/server/members'
+import {
+  getAvatarReadonly,
+  getGamificationReadonly,
+  getLesson,
+  getMyCourse,
+} from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
 import { LessonPlayer } from './lesson-player-client'
@@ -18,7 +24,7 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const { slug, lessonId } = await params
-  const [courseRes, lessonRes, session, avatar, profileRes] = await Promise.all([
+  const [courseRes, lessonRes, session, avatar, profileRes, gam] = await Promise.all([
     getMyCourse(slug),
     getLesson(slug, lessonId),
     getSession(),
@@ -29,6 +35,9 @@ export default async function LessonPage({
     // e-mail/nome do responsável). Pelo `/auth/me` da sessão de perfil: a lista da família
     // é da área dos pais e o Gateway a recusa para o aluno. Best-effort.
     shell.auth.getMyProfileReadonly(),
+    // As chaves dos pais (a sequência escondida tira o fogo da comemoração). Mesma chave do
+    // React.cache do layout (`withRanking: true`): não abre outra ida ao gateway.
+    getGamificationReadonly({ withRanking: true }).catch(() => null),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
   if (courseRes.status === 423)
@@ -64,6 +73,7 @@ export default async function LessonPage({
       course={course}
       lesson={lesson}
       nextLessonHref={nextLessonHref}
+      streakHidden={gam?.status === 200 && !parentShowsStreak(gam.body)}
       viewerWatermark={session?.id ? `Perfil ${session.id.slice(0, 8)}` : null}
       viewerId={session?.id ?? null}
       // O rascunho da aula guardado na conta: desligado pelo interruptor de emergência e na

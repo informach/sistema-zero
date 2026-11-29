@@ -20,6 +20,7 @@ import {
   InMemoryWebhookInbox,
   silentLogger,
 } from '../fakes/in-memory'
+import { InMemorySubscriptionBillingRepository } from '../fakes/subscription-billing-repository'
 import { InMemorySubscriptionOperationRepository } from '../fakes/subscription-operation-repository'
 
 const customer = {
@@ -329,7 +330,11 @@ describe('CancelSubscriptionService', () => {
   })
 
   test('GetSubscription é escopado por consumidor', async () => {
-    const get = new GetSubscriptionService(subscriptions)
+    const get = new GetSubscriptionService(
+      subscriptions,
+      new InMemorySubscriptionOperationRepository(),
+      new InMemorySubscriptionBillingRepository(),
+    )
     expect((await get.execute('sys-a', subId)).id).toBe(subId)
     await expect(get.execute('sys-b', subId)).rejects.toThrow()
   })

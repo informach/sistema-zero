@@ -149,6 +149,32 @@ export interface HubReportView {
   reporterIdentity?: HubModerationIdentity
 }
 
+/** Pedido de revisão de quem teve a publicação tirada do ar (Famílias e Escolas, lote 7). */
+export interface HubAppealView {
+  id: string
+  targetType: HubModeratableTarget
+  targetId: string
+  spaceId: string
+  audience: 'adult' | 'kids'
+  authorId: string
+  authorAccountId: string | null
+  authorDisplayName: string | null
+  message: string
+  status: 'open' | 'accepted' | 'denied'
+  resolvedAt: string | null
+  resolutionNote: string | null
+  createdAt: string
+  moderationReason: string | null
+  moderatedAt: string | null
+  content: {
+    status: string
+    title: string | null
+    body: string
+    spaceName: string
+    channelName: string
+  } | null
+}
+
 export interface HubMuteBanView {
   id: string
   userId: string

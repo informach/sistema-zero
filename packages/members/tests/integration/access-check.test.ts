@@ -54,6 +54,8 @@ test('consulta comercial usa direitos ativos da conta, sem bypass de equipe e se
       offerId: manual.toSnapshot().offerId,
       subscriptionId: null,
       expiresAt: null,
+      // Lote 15: quando a matrícula nasceu (os 7 dias de arrependimento na tela Planos).
+      grantedAt: manual.toSnapshot().grantedAt.toISOString(),
       kind: 'manual',
       accessType: 'course',
       courseRef: 'curso-manual',
@@ -63,6 +65,7 @@ test('consulta comercial usa direitos ativos da conta, sem bypass de equipe e se
       offerId: gift.toSnapshot().offerId,
       subscriptionId: null,
       expiresAt: null,
+      grantedAt: gift.toSnapshot().grantedAt.toISOString(),
       kind: 'gift',
       accessType: 'course',
       courseRef: 'curso-presente',

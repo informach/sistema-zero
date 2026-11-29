@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Conta e Planos (29/11/2026, Famílias e Escolas, lote 15)
+
+Dois e-mails (só e-mail), pelo `templates:seed` do deploy; copy da seção 9.5 de
+`docs/familias-e-escolas/contratos/lote-15-planos.md`:
+- `plan-change-ready` (consumer `funnel`, ciclo `plan-change-cycle`): a troca guardada está
+  pronta. Variáveis `nome`, `plano` (o nome do plano novo), `data` (o fim do período pago, já
+  formatado; vai no pré-cabeçalho, "Seu plano foi pago até {{data}}") e `link` (a tela Planos do
+  Kids). Idempotência `plan-change-ready:<troca>:1|2` (o primeiro e o lembrete 2 dias depois).
+- `code-plan-ended` (consumer `members`, `SendAccessEndedMessagesService`): o plano pelo código
+  terminou. Variáveis `nome` e `link` (a tela Planos do Kids).
+Nenhum valor em reais na copy (os preços vêm do catálogo). Seed DEPOIS do deploy do members e do
+funil. Teste: `tests/plans-copy.test.ts` (contrato, canal, textos, Light Copy na fonte).
+
+## Convite para a equipe de uma instituição (28/11/2026, Famílias e Escolas, lote 11)
+
+`institutions-staff-invite` (só e-mail), enviado pelo serviço `institutions` (consumer HMAC
+`institutions`, que na borda só alcança o `messaging-send` e as rotas de vínculo do auth) ao
+convidar e ao reenviar. Variáveis (contrato em `docs/familias-e-escolas/contratos/lote-11-api.md`):
+`instituicao` (nome), `papel` (rótulo do core: Gestão, Coordenação, Professor, Profissional) e
+`link` (`<COMMUNITY_URL>/convite/instituicao?token=`). O texto diz quem convidou, o que a pessoa
+vai fazer, que entra com a conta que já tem ou cria uma com o mesmo e-mail e o prazo de 14 dias;
+sem artigo antes do nome da instituição ("Colégio" e "Escola" pedem artigos diferentes).
+Idempotência `institutions-staff-invite:<convite>:<16 hex do hash do token>` (uma por token: o
+reenvio sai de novo). Entra pelo `templates:seed` do deploy; enquanto o seed não roda, o serviço
+recebe 404 `TEMPLATE_NOT_FOUND` e responde `emailSent: false` (o convite fica criado e dá para
+reenviar). Testes: `tests/institutions-copy.test.ts` (aqui) e
+`packages/institutions/tests/unit/message-templates-contract.test.ts` (lá).
+
 ## Delegação da equipe pelo auth (15/10/2026)
 
 `POST /messaging/staff/send` e `/status` recebem ator validado exclusivamente do consumer HMAC auth, com token interno obrigatório inclusive em desenvolvimento. AUTH_CONSUMER_ID deve coincidir com auth (gateway reserva auth). Mensagens usam consumerId staff:UUID para isolar recibos por usuário. A mesma intenção com payload diferente retorna IDEMPOTENCY_CONFLICT/409; a comparação vale também para consumidores S2S existentes e para a corrida da unique. Nenhuma alteração no transporte SendGrid/Evolution ou nas políticas do worker. O TUI jamais recebe segredo interno. Testes em staff-routes.test.ts e send-message.test.ts.

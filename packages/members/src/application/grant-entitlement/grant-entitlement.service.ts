@@ -41,6 +41,13 @@ export interface GrantEntitlementCommand {
   accessPeriodMonths?: number | null
   /** Contrato imutável aceito na compra; ausente somente em eventos legados. */
   accessPolicy?: PurchasedAccessPolicy | null
+  /**
+   * Lote 15 (renovação antecipada dos 6 meses do plano pelo código): com política `fixed`, o
+   * período novo começa no FIM do atual da mesma oferta (a maior validade ativa de compra, nunca
+   * assinatura), e não na hora da compra. Nenhum dia pago se perde (regra 7). Sem compra ativa da
+   * mesma oferta, conta da compra, como sempre. Ignorado nas outras políticas.
+   */
+  stackOnActiveSameOffer?: boolean
 }
 
 export interface GrantEntitlementDeps {
@@ -82,6 +89,15 @@ export class GrantEntitlementService {
       return { offerFound: false, granted: 0, itemsResolved: 0 }
     }
 
+    // A âncora do período (lote 15): calculada UMA vez para todos os itens da compra, antes de
+    // gravar qualquer um (senão o segundo item empilharia sobre o primeiro). Sem pedido de
+    // empilhar, ou fora do prazo fixo, é a hora da compra, como sempre.
+    const startsAt = await this.periodStart(cmd, offer.offerSlug, accessPolicy)
+    const fixedExpiry =
+      accessPolicy.mode === 'fixed'
+        ? computeFixedExpiry(startsAt, accessPolicy.durationValue, accessPolicy.durationUnit)
+        : null
+
     let granted = 0
     for (const item of offer.items) {
       const snapshot: EntitlementSnapshot = {
@@ -97,17 +113,11 @@ export class GrantEntitlementService {
         resolvedAt: cmd.grantedAt.toISOString(),
         accessPolicy,
         // Prazo divulgado (25/11/2026): o e-mail dos dias a mais sai no fim dele.
-        ...advertisedDaysFor(
-          offer.advertisedAccessDays,
-          accessPolicy,
-          accessPolicy.mode === 'fixed'
-            ? computeFixedExpiry(
-                cmd.grantedAt,
-                accessPolicy.durationValue,
-                accessPolicy.durationUnit,
-              )
-            : null,
-        ),
+        ...advertisedDaysFor(offer.advertisedAccessDays, accessPolicy, fixedExpiry),
+        // Lote 15: o período começa no fim do atual da mesma oferta (renovação antecipada).
+        ...(cmd.stackOnActiveSameOffer && accessPolicy.mode === 'fixed'
+          ? { accessStartsAt: startsAt.toISOString() }
+          : {}),
       }
       let applied: boolean
       if (accessPolicy.mode === 'billing_cycle') {
@@ -116,7 +126,7 @@ export class GrantEntitlementService {
         if (!subscription) throw new InvalidPurchasedAccessPolicyError()
         applied = await this.grantSubscription(cmd, item, snapshot, subscription, billingPeriod)
       } else {
-        applied = await this.grantOneTime(cmd, item, snapshot, accessPolicy)
+        applied = await this.grantOneTime(cmd, item, snapshot, fixedExpiry)
       }
       if (applied) granted += 1
     }
@@ -134,21 +144,37 @@ export class GrantEntitlementService {
   }
 
   /**
+   * Onde o período pago começa. Com `stackOnActiveSameOffer` e prazo fixo (lote 15):
+   * `max(grantedAt, maior validade ativa de compra da mesma oferta)`, sem contar as matrículas
+   * desta mesma compra (a reentrega não empilha sobre si mesma). Fora disso, a hora da compra.
+   */
+  private async periodStart(
+    cmd: GrantEntitlementCommand,
+    offerSlug: string,
+    accessPolicy: PurchasedAccessPolicy,
+  ): Promise<Date> {
+    if (!cmd.stackOnActiveSameOffer || accessPolicy.mode !== 'fixed') return cmd.grantedAt
+    const current = await this.deps.entitlements.latestActiveFixedExpiry(
+      cmd.userId,
+      offerSlug,
+      cmd.grantedAt,
+      cmd.paymentId,
+    )
+    return current && current.getTime() > cmd.grantedAt.getTime() ? current : cmd.grantedAt
+  }
+
+  /**
    * Compra única → matrícula VITALÍCIA (`expiresAt = null`) ou POR PERÍODO sem
    * carência de assinatura. Renovar é uma NOVA compra (paymentId novo → linha
-   * nova, sem tocar esta). Idempotente por pagamento+produto.
+   * nova, sem tocar esta). Idempotente por pagamento+produto. `expiresAt` já vem
+   * calculado da âncora do período (`execute`); vitalícia = `null`.
    */
   private async grantOneTime(
     cmd: GrantEntitlementCommand,
     item: ResolvedOfferItem,
     snapshot: EntitlementSnapshot,
-    accessPolicy: Exclude<PurchasedAccessPolicy, { mode: 'billing_cycle' }>,
+    expiresAt: Date | null,
   ): Promise<boolean> {
-    const expiresAt =
-      accessPolicy.mode === 'fixed'
-        ? computeFixedExpiry(cmd.grantedAt, accessPolicy.durationValue, accessPolicy.durationUnit)
-        : null
-
     const entitlement = EntitlementAggregate.grant({
       id: this.deps.newId(),
       userId: cmd.userId,

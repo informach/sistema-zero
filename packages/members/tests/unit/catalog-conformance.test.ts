@@ -2,7 +2,6 @@ import { describe, expect, test } from 'bun:test'
 // Apresentação (community-kids): rótulo/emoji/anim/URL do GLB. O kids NÃO depende do
 // @sistemazero/members (package.json), e os catálogos do kids são PUROS (sem imports),
 // então alcançamos por caminho relativo só nesta suíte.
-import { STREAK_FREEZE_PRICE as KIDS_STREAK_FREEZE_PRICE } from '../../../community-kids/src/lib/gamification-prices'
 import {
   TROPHY_BADGE_SLUGS as KIDS_TROPHY_BADGES,
   TROPHY_HINT as KIDS_TROPHY_HINT,
@@ -14,7 +13,6 @@ import {
   SURFACE_SLOTS,
 } from '../../../community-kids/src/lib/room-catalog'
 // Autoridade (members).
-import { STREAK_FREEZE_PRICE } from '../../src/domain/gamification/coins'
 import {
   ROOM_WALL_PALETTE as MEMBERS_WALL_PALETTE,
   ROOM_FLOORS,
@@ -130,8 +128,4 @@ describe('conformância de catálogo (kids apresentação × members autoridade)
 
   // O avatar não tem mais dois catálogos para conferir: tela e servidor leem o mesmo
   // `@sistemazero/core/avatar` (o pack Cute Characters, 13/11/2026).
-
-  test('preço do protetor de sequência: kids espelha o members', () => {
-    expect(KIDS_STREAK_FREEZE_PRICE).toBe(STREAK_FREEZE_PRICE)
-  })
 })

@@ -71,6 +71,19 @@ describe('áreas separadas no servidor', () => {
       }
     }
   })
+  test('lote 7: a criança vê o retorno da moderação e pede revisão; os pais não alcançam', () => {
+    const id = crypto.randomUUID()
+    for (const [path, method] of [
+      ['/hub/my-moderation', 'GET'],
+      ['/hub/my-moderation/seen', 'POST'],
+      [`/hub/threads/${id}/appeal`, 'POST'],
+      [`/hub/comments/${id}/appeal`, 'POST'],
+    ] as const) {
+      expect(kidsMayAccess(student, path, method, 'crianca')).toBe(true)
+      expect(kidsMayAccess(parent, path, method, 'responsavel')).toBe(false)
+    }
+    expect(kidsMayAccess(student, '/hub/admin/appeals', 'GET', 'crianca')).toBe(false)
+  })
   test('preserva perfil público e publicação no Mural, sem abrir outras rotas internas', () => {
     const publicProfile = `/auth/internal/profiles/${crypto.randomUUID()}/public`
     expect(kidsMayAccess(student, publicProfile, 'GET', 'andre')).toBe(true)
@@ -125,6 +138,19 @@ describe('áreas separadas no servidor', () => {
     expect(kidsMayAccess(parent, '/auth/profiles', 'POST', 'pai')).toBe(true)
     expect(kidsMayAccess(parent, '/members/parents/children-stats', 'GET', 'pai')).toBe(true)
     expect(kidsMayAccess(parent, '/payments/my', 'GET', 'pai')).toBe(true)
+    // Chaves dos pais por criança (Famílias e Escolas, lote 2): só o responsável.
+    const controls = '/members/parents/children/andre/controls'
+    for (const method of ['GET', 'PUT']) {
+      expect(kidsMayAccess(parent, controls, method, 'pai')).toBe(true)
+      expect(kidsMayAccess(student, controls, method, 'andre')).toBe(false)
+    }
+    // Tempo de uso (lote 4): o responsável lê o do filho; o batimento é só da criança.
+    const usage = '/members/parents/children/andre/usage'
+    expect(kidsMayAccess(parent, usage, 'GET', 'pai')).toBe(true)
+    expect(kidsMayAccess(student, usage, 'GET', 'andre')).toBe(false)
+    expect(kidsMayAccess(student, '/members/usage/heartbeat', 'POST', 'andre')).toBe(true)
+    expect(kidsMayAccess(student, '/members/usage/today', 'GET', 'andre')).toBe(true)
+    expect(kidsMayAccess(parent, '/members/usage/heartbeat', 'POST', 'pai')).toBe(false)
   })
   test('responsável faz os cursos para pais pelos endereços da aula', () => {
     for (const [method, path] of [
@@ -238,6 +264,53 @@ describe('Arquipélago Vagalume', () => {
     expect(kidsMayAccess(parent, '/arquipelago/familia/semana', 'PUT', 'responsavel')).toBe(false)
     expect(kidsMayAccess(parent, '/arquipelago/familia/outra', 'GET', 'responsavel')).toBe(false)
   })
+})
+
+test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo código; o aluno não alcança', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path] of [
+    ['GET', '/institutions/enrollments/options'],
+    ['GET', '/institutions/enrollments'],
+    ['POST', '/institutions/enrollments'],
+    ['GET', `/institutions/enrollments/${id}`],
+    ['POST', `/institutions/enrollments/${id}/child`],
+    ['POST', `/institutions/enrollments/${id}/end`],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(true)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+  // O resto de /institutions continua fechado ao responsável: equipe, convite, internas, outro
+  // método e caminho torto.
+  for (const [method, path] of [
+    ['GET', '/institutions/admin/institutions'],
+    ['POST', '/institutions/invitations/accept'],
+    ['POST', '/institutions/codes/lookup'],
+    ['POST', '/institutions/internal/enrollments/confirm'],
+    ['POST', '/auth/internal/profiles'],
+    ['PATCH', `/institutions/enrollments/${id}`],
+    ['GET', `/institutions/enrollments/${id}/child`],
+    ['POST', '/institutions/enrollments/options'],
+    ['POST', `/institutions/enrollments/${id}/end/x`],
+    ['GET', `/institutions/enrollments/${id}/../options`],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+})
+
+test('Famílias e Escolas, lote 15: as rotas S2S da troca de plano ficam fora do Kids; as leituras do responsável seguem', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  // As duas rotas novas são HMAC entre serviços: nem o responsável nem a criança alcançam.
+  for (const [method, path] of [
+    ['POST', `/subscriptions/${id}/cancel`],
+    ['POST', '/institutions/internal/families/code-plan-eligibility'],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+  // A política não mudou: o responsável continua lendo o que a conta comprou e as inscrições.
+  expect(kidsMayAccess(parent, '/members/commerce/access', 'GET', 'pai')).toBe(true)
+  expect(kidsMayAccess(parent, '/institutions/enrollments', 'GET', 'pai')).toBe(true)
 })
 
 test('responsável só pode pedir a execução Python de um minijogo pelo caminho familiar exato', () => {

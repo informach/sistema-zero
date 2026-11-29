@@ -1,3 +1,4 @@
+import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import {
@@ -69,6 +70,8 @@ export default async function ProfilePage() {
   // Sessão da conta (sem perfil) ou perfil sumido → volta à grade de seleção.
   if (!profile) redirect('/perfis')
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
+  // Os pais podem esconder a sequência (Famílias e Escolas, lote 3).
+  const showStreak = gamification !== null && parentShowsStreak(gamification)
   const avatarPhotoUrl =
     avatarRes.status === 200 && avatarRes.body ? (avatarRes.body.photoUrl ?? null) : null
   const showcaseStats = showcaseRes?.status === 200 ? (showcaseRes.body ?? null) : null
@@ -106,6 +109,13 @@ export default async function ProfilePage() {
           <ProfileClient
             profile={profile}
             ranking={gamification?.ranking ?? null}
+            rankingOff={
+              gamification?.rankingNotInPlan
+                ? 'not-in-plan'
+                : gamification?.parentControls?.ranking === false
+                  ? 'hidden-by-parent'
+                  : null
+            }
             level={gamification?.level ?? null}
             levelHint={levelHint}
             avatarPhotoUrl={avatarPhotoUrl}
@@ -137,10 +147,10 @@ export default async function ProfilePage() {
           <KidsSectionHeader
             id="meu-cantinho"
             title="Meu cantinho"
-            // A sequência só é citada quando ela está na tela: sem gamificação o cartão de
-            // proteger a sequência não aparece, e a frase prometia o que não tem.
+            // A sequência só é citada quando ela está na tela: sem gamificação, ou com a
+            // sequência escondida pelos pais, o cartão de proteger a sequência não aparece.
             subtitle={
-              gamification
+              showStreak
                 ? 'Deixe o seu espaço com a sua cara e cuide da sua sequência de dias.'
                 : 'Deixe o seu espaço com a sua cara.'
             }
@@ -174,7 +184,7 @@ export default async function ProfilePage() {
             initial={paletteEscolhida}
             readOnly={readOnly}
           />
-          {gamification ? (
+          {gamification && showStreak ? (
             <StreakProtection
               className="mt-4 md:mt-6"
               freezesAvailable={gamification.streak.freezesAvailable ?? 0}

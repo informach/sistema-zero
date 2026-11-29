@@ -63,6 +63,7 @@ Gateway. Cada serviço é um pacote em `packages/*`, deployável de forma indepe
 | [`@sistemazero/helpdesk`](packages/helpdesk) | 3013 | Help desk com IA para e-mail e portal (back-end): ingestão Gmail por polling, tickets, SLA interno e IA copiloto com revisão humana — DDD/Hexagonal |
 | [`@sistemazero/helpdesk-app`](packages/helpdesk-app) | 3014 | Front do help desk (Next.js 16, BFF via gateway): painel operacional, fila SLA, thread/resposta, base de conhecimento, configurações |
 | [`@sistemazero/arquipelago-api`](packages/arquipelago-api) | 3015 | Serviço do jogo Arquipélago Vagalume: acesso, salvamento por revisão, tempo livre do Kids, limite da família e publicação do cliente, com schema próprio |
+| [`@sistemazero/institutions`](packages/institutions) | 3016 | Instituições (escolas, clínicas e projetos parceiros), com isolamento por linha no banco — DDD/Hexagonal; por enquanto só no staging |
 | [`@sistemazero/funnel`](packages/funnel) | 4321 | Funil de vendas (Astro 6 + ilhas React): quiz → vendas → checkout (Pix/cartão/boleto) → admin |
 | [`@sistemazero/core`](packages/core) | — | Lib compartilhada (security/logging/errors/result/http), sem framework |
 | [`@sistemazero/member-shell`](packages/member-shell) | — | Shell compartilhado da área do aluno (route handlers, proxy anti-CSRF, componentes de domínio) — consumido por community/community-kids |
@@ -115,7 +116,8 @@ isolado por `pgSchema` no Drizzle:
 - `payments` → schema `payments` · `funnel` → schema `funil` · `auth` → schema `auth` ·
   `catalog` → schema `catalog` · `members` → schema `members` · `messaging` → schema `messaging` ·
   `fiscal` → schema `fiscal` · `hub` → schema `hub` · `marketing` → schema `marketing` ·
-  `helpdesk` → schema `helpdesk` · `arquipelago-api` → schema `arquipelago`.
+  `helpdesk` → schema `helpdesk` · `arquipelago-api` → schema `arquipelago` ·
+  `institutions` → schema `institutions`.
 - O gateway/admin/community/community-kids/core/tui **não** têm banco (admin/community/
   community-kids são BFFs do gateway; member-shell/studio/ui/core/tui são libs).
 - Cada serviço tem **journal de migrations próprio** (`<serviço>_migrations` no schema
@@ -138,6 +140,7 @@ bun run --filter @sistemazero/fiscal    db:migrate
 bun run --filter @sistemazero/hub       db:migrate
 bun run --filter @sistemazero/marketing db:migrate
 bun run --filter @sistemazero/helpdesk  db:migrate
+bun run --filter @sistemazero/institutions db:migrate
 ```
 
 ## Setup

@@ -1,15 +1,85 @@
 # LG05 — regras e projeções do Pinta
 
-**Staging concluída; integração pública do executor em correção — 2026-11-28T11:23:53.545Z**
+**Restrição operacional definida pela usuária — 2026-11-28T20:30:21.934Z**
+
+Não executar processos pesados na máquina local. Builds, suítes de testes, typecheck, Docker, geração de pacotes e medições pesadas devem rodar exclusivamente nos runners do GitHub Actions. O wrapper local `pesado.mjs` não torna a execução permitida. Localmente ficam apenas edição de arquivos, Git e consultas leves, leitura de recibos e aceite leve pela interface publicada. Compilações solicitadas pela interface executam no serviço hospedado. As próximas provas de aceitação do executor e qualquer empacotamento necessário à publicação serão encaminhados a workflows; preservar as candidatas de produção já aprovadas.
+
+As reproduções locais e a suíte de cinco aulas registradas abaixo ocorreram antes desta instrução e já encerraram. Seus resultados continuam históricos; não repetir localmente. A prévia local de layout foi encerrada.
+
+**LG05 concluído em produção — 2026-11-28T21:33:56.692Z**
+
+As PRs [299](https://github.com/informach/sistema-zero/pull/299) e [301](https://github.com/informach/sistema-zero/pull/301) foram promovidas em duas ondas. Fonte final `998851970b1da4ad707528a0fa8d759ca6667a0a`, onda [46190622754](https://github.com/informach/sistema-zero/actions/runs/46190622754) aprovada e Jornada publicada na versão 4. Os sete serviços desta entrega estão na fonte final, seus sete predecessores foram retirados e os nove serviços conferidos estão saudáveis. Funnel e Referrals mantêm os deployments das campanhas. Os 121 arquivos da fonte comercial `5400ea1d1` permanecem idênticos.
+
+O público usa integralmente o caminho novo: gravador causal 8 e formato nativo 9, sem seletor para produzir a versão substituída. Os leitores necessários à abertura e recuperação dos arquivos anteriores permanecem. O painel do Pinta foi conferido com margem e espaço entre cards de 12 px; celular de 390 px sem transbordamento. Conta, reabertura sem dados locais, livros, projeções e projeto Pro foram preservados no aceite de staging `766777e8c`.
+
+As três projeções reais, seus PNGs e o aquecimento passaram em produção na fonte final pelo GitHub [46190951736](https://github.com/informach/sistema-zero/actions/runs/46190951736), tentativa 1, perfil `7c1ad83a…`. A qualificação de staging e das duas candidatas passou integralmente em 13/13 grupos. Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641`, pools Pro 17/Three 10, imagem `8a7bef4a…`: cinco instâncias disponíveis em cada grupo, 100% da versão nova e nenhuma antiga. Configuração, vínculos, variáveis e cron preservados; os 19 gatilhos nativos continuam desabilitados. Nenhuma nova execução pesada local foi usada após a restrição da usuária.
+
+Limpeza de QA confirmada pela conta em contexto sem armazenamento local: seis materiais Pinta e dois projetos Studio próprios removidos após backup; os dez materiais anteriores preservados. Nenhum post, recado, curso ou progresso foi alterado. A próxima etapa é LG06, abertura controlada do Molda Cenários (equipe → grupo pequeno → público elegível); Regiões, prévia isolada e Python mantêm etapas próprias. LG03 continua parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos.
+
+**Primeira onda em produção concluída — 2026-11-28T21:14:50.771Z**
+
+PR 299 integrada em `a524132031ff7d6943694fd6667731f62c726680`. A onda [46188933802](https://github.com/informach/sistema-zero/actions/runs/46188933802) passou integralmente: sete serviços na fonte aprovada, predecessores retirados e Jornada publicada na versão 4. O Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641` usa a imagem exata `8a7bef4a…`, com dois grupos de cinco instâncias disponíveis, 100% da nova versão e nenhuma antiga. Configuração, vínculos e cron preservados.
+
+As três projeções reais e o aquecimento passaram em produção no GitHub [46189399475](https://github.com/informach/sistema-zero/actions/runs/46189399475), fonte M1 e perfil `7c1ad83a…`. Os 19 gatilhos nativos continuam desabilitados. A limpeza dos seis materiais Pinta e dois projetos Studio próprios de QA foi confirmada em sessão sem armazenamento local; os dez materiais anteriores permanecem. A segunda onda está sendo promovida a partir do gravador `43f7e60fe`, aprovado 13/13, preservando as campanhas. LG05 só será encerrado após o aceite dessa onda.
+
+**Aceite de staging concluído — 2026-11-28T20:50:06.783Z**
+
+Fonte `766777e8c`, CI [46175806892](https://github.com/informach/sistema-zero/actions/runs/46175806892): 13/13 grupos aprovados na tentativa 1; oito serviços saudáveis na fonte exata, oito predecessores retirados e barreira Jornada publicada na versão 3. Leitores `31aff7318` e gravador `43f7e60fe` permanecem aprovados 13/13 e preservam os 121 arquivos das campanhas.
+
+Aceite pela conta concluído: iframe hospedado desenhando o jogo, salvamento confirmado e reabertura sem armazenamento local com as 25 entradas da árvore (18 arquivos), materiais, extensão e motor preservados. As três projeções Pinta reabriram em formato nativo 9 com bytes idênticos; livros e projeções preservados. O testemunho nativo 8 é herdado de `cb94fd645`, com equivalência dos módulos conferida. Painel: 12 px de margem e espaço entre cards; celular 390 px sem transbordamento.
+
+A restrição de execução pesada somente no GitHub está aplicada. O workflow [46187408150](https://github.com/informach/sistema-zero/actions/runs/46187408150) aprovou novamente as três projeções e o aquecimento e empacotou o Worker do leitor exato. As etapas futuras de produção usarão pedidos no mesmo workflow; o Worker será transferido já compilado, com bundling local desabilitado. A prévia local foi encerrada.
+
+Faltam duas ondas de produção: leitores/Worker, provas hospedadas no GitHub e, depois, gravador único 8/nativo 9. A limpeza dos oito materiais/projetos próprios de QA pode ocorrer durante a espera do rollout, com backups e preservação dos demais dados. LG05 ainda não foi promovido.
+
+**Correção local aprovada — 2026-11-28T18:25:00.307Z**
+
+O caso reprovado foi reproduzido antes da correção e a aula `desafio-dia-2` passou inteira depois: 21/21 objetivos aprovados, incluindo dois de execução, sem referência alterada nem repetição automática. Os 55 testes do Palco passaram (720 expectativas), e Biome aprovou o arquivo corrigido. A mudança acrescenta somente a condição que impede a preservação do cabeçalho de prender o alvo no rodapé; as demais melhorias de gravação permanecem. A nova qualificação de staging precisa incorporar a fonte concorrente `5b5a4a9ba` e essa correção. As candidatas de produção não foram alteradas.
+
+**Regressão concorrente em correção — 2026-11-28T18:21:18.666Z**
+
+A rodada consolidada `dbe695aee` / `46172822181` reprovou no teste protegido `desafio-dia-2`: o gesto 8 não encontrou espaço abaixo de Ao iniciar. Reprodução local confirmou a mesma falha. A mudança de rolagem do Palco preservava o cabeçalho à custa de deixar o alvo no rodapé e tratava essa posição como centrada. A correção isolada mantém o cabeçalho quando isso ainda permite trabalhar perto do centro; está em validação real pela aula completa, sem regravar referências nem remover objetivos.
+
+A fonte concorrente já publicada `5b5a4a9ba` (incluindo o lote 1 de famílias/escolas) foi integrada por avanço simples na cópia isolada. Os arquivos ainda em edição por outras sessões permanecem intocados. Leitores e gravador final continuam aprovados 13/13; não mudaram. Produção LG05 ainda não foi iniciada.
+
+**Estado atual — 2026-11-28T18:07:41.428Z**
+
+Leitores `31aff7318` (PR 299, CI [46166447770](https://github.com/informach/sistema-zero/actions/runs/46166447770)) e gravador único `43f7e60fe` (PR 301, CI [46166452291](https://github.com/informach/sistema-zero/actions/runs/46166452291)) aprovados integralmente: 13/13 verificações na tentativa 1; plano Railway e Classic também aprovados. A sincronização do teste de iframe preservou o componente e passou em 50 testes/394 expectativas e 20 repetições.
+
+A onda anterior `46166460803` também concluiu os 13 checks, mas foi interrompida durante a implantação para preservar uma atualização concorrente do Palco. Apenas Members chegou à fonte `caac1cfd4`. A staging consolidada `dbe695aee` contém integralmente o LG05 e as alterações novas do Palco. A CI automática [46172822181](https://github.com/informach/sistema-zero/actions/runs/46172822181) está em andamento; essa rodada existente será acompanhada, sem disparo duplicado.
+
+Campanhas de `5400ea1d1` preservadas nas duas candidatas de produção. Imagem exata `8a7bef4a…` e Worker de staging permanecem qualificados; falta concluir a rodada consolidada, conferir o iframe visível, salvar e reabrir sem armazenamento local e executar as duas ondas de produção. A produção do LG05 permanece pendente. O escopo de produção é Members, Auth, Gateway, Hub, Admin, Community e Kids. O Palco tem atualização independente, que será preservada. O estado final deve ter um único gravador 8 e formato nativo 9.
+
+**Qualificação anterior da origem pública — 2026-11-28T16:03:01.218Z**
+
+O aceite `5d273b258` abriu o editor sem problemas de código e observou o POST público com metadados regionais preservados, HTTP 200 e artefato válido. O iframe foi bloqueado porque o BFF derivava `parentOrigin` da URL interna do proxy (`https://[::]:3007`). A correção usa exclusivamente `APP_PUBLIC_URL`, já conferida nos dois aplicativos de staging e produção; não aceita origem enviada no corpo ou nos cabeçalhos do cliente. Configuração ausente/inválida recusa o build antes de chamar o executor. O sandbox e a política de recursos continuam preservados.
+
+- Leitores PR 299: `5d539c237`; CI [46162841776](https://github.com/informach/sistema-zero/actions/runs/46162841776), plano `46162841848` e Classic `46162841762` em validação.
+- Gravador único PR 301: `f53f1745e`; CI [46162845133](https://github.com/informach/sistema-zero/actions/runs/46162845133), plano `46162845159` e Classic `46162845247` em validação.
+- Staging `184e92f05`: onda explícita dos oito serviços [46162858133](https://github.com/informach/sistema-zero/actions/runs/46162858133). A rodada automática desta própria fonte foi encerrada antes de operações; a onda anterior havia concluído integralmente.
+
+RED/GREEN do proxy realista confirmado. Após a correção: 16 testes/107 expectativas, incluindo a CSP do artefato servido, e tipos Member Shell aprovados. Os três arquivos alterados ficam fora do fechamento da imagem; Worker de staging, imagem `8a7bef4a…` e perfil `7c1ad83a…` continuam qualificados e idênticos. Campanhas: 121 arquivos idênticos nas duas candidatas de produção. Faltam validar as fontes novas, observar a prévia visível e a reabertura pela interface e concluir as duas ondas de produção. Nenhum deploy LG05 de produção foi realizado.
+
+**Qualificação anterior da admissão — 2026-11-28T15:32:41.580Z**
+
+O aceite da fonte `434fde8e0` encontrou a recusa `$.tree`: o transporte novo anunciava cotas do compilador durante a abertura do documento, antes da projeção regional. O teste reproduziu a mesma recusa; a correção preserva os limites documentais existentes e mantém as cotas do BFF após a projeção. São três arquivos alterados, fora do fechamento da imagem: 14 testes/95 expectativas e tipos Member Shell aprovados.
+
+- Leitores PR 299: `8f020f99f`; CI [46154392870](https://github.com/informach/sistema-zero/actions/runs/46154392870), plano `46154392875` e Classic `46154392872` aprovados; CI concluída integralmente, 13/13 checks na tentativa 1.
+- Gravador único PR 301: `669571418`; CI [46154398004](https://github.com/informach/sistema-zero/actions/runs/46154398004), plano `46154397972` e Classic `46154397853` aprovados; CI concluída integralmente, 13/13 checks na tentativa 1.
+- Staging candidata `5d273b258`: onda explícita dos oito serviços [46154408250](https://github.com/informach/sistema-zero/actions/runs/46154408250). Concluída integralmente: 13/13 checks na tentativa 1, oito serviços saudáveis, oito predecessores retirados e barreira publicada na versão 3. A rodada automática desta própria fonte foi encerrada antes de qualquer operação, para usar a seleção explícita; nenhuma onda concorrente foi cancelada.
+
+A fonte `434fde8e0` concluiu 13/13 checks, os oito serviços saudáveis, oito predecessores retirados e barreira Jornada publicada na versão 3. As três projeções reais preservaram PNGs e passaram tipos, build, execução e captura; aquecimento 3D passou. Esses recibos são da fonte anterior. A imagem `8a7bef4a…`/perfil `7c1ad83a…` permanece idêntica e qualificada; não requer novo Worker de staging. Falta qualificar as fontes novas, repetir o aceite real e concluir as duas ondas de produção. LG05 ainda não está em produção.
+
+**Qualificação anterior, antes da correção de admissão — 2026-11-28T14:00:52.259Z**
 
 A factory portátil agora é gerada a partir da única implementação de origem antes da minificação. As cópias publicadas pelo navegador foram verificadas contra o motor oficial e permanecem reconhecidas sem reescrever os projetos da conta. O projeto reproduzido passou de 1.983 diagnósticos internos para zero; erros autorais e motores alterados continuam sendo diagnosticados ou recusados. A assinatura variável foi reproduzida antes da correção em teste de bundle minificado.
 
 Verificações: 45 testes focados/324 expectativas, 21 contratos Core/195 expectativas e quatro integrações BFF/23 expectativas aprovados. Tipos de Studio, Core e Member Shell aprovados; formato e gerados conferidos nas três fontes isoladas. O gerador agora verifica também a integridade completa das equivalências e emite o formato canônico. Perfil novo do executor: `7c1ad83a48825f00a779bb09cb790fd9fcb91abe40c9c60d52654ab2e2994e3a`. O Worker de staging está na versão `68c4c1b4-cfc6-4359-b3ab-a6499e6efe1d`, com a imagem qualificada `8a7bef4a…`: Pro 48 e Three 25, cinco instâncias saudáveis em cada pool, 100% da versão nova e zero antigas.
 
-- Leitores PR 299: `8f5fcd810`; CI [46131966208](https://github.com/informach/sistema-zero/actions/runs/46131966208) aprovada integralmente, 13/13 na tentativa 1; plano `46131966216` e Classic `46131966261` aprovados. Escrita pública 7/teto 8 até terminar a primeira onda.
-- Gravador único PR 301: `6bd8aa9a3`; CI [46131969251](https://github.com/informach/sistema-zero/actions/runs/46131969251) aprovada integralmente, 13/13 na tentativa 1; plano `46131969186` e Classic `46131969195` aprovados. Escrita 8/teto 9 e espaçamento novo entram depois dos leitores. A união das duas árvores foi conferida e equivale exatamente à candidata final.
-- Staging: `3ac2e7d3f`, preserva integralmente os cursos concorrentes de `de0efffd0`; corrigido o texto vazio que reprovava o teste de copy desses cursos, três testes/9 expectativas aprovados. Onda [46132860134](https://github.com/informach/sistema-zero/actions/runs/46132860134) com 13/13 verificações aprovadas na tentativa 1; implantação canônica dos oito aplicativos em andamento. Imagem oficial [46129084968](https://github.com/informach/sistema-zero/actions/runs/46129084968) aprovada.
-- Campanhas de `5400ea1d1`: 121 arquivos idênticos nas duas candidatas de produção. Na staging, 120 idênticos; o DTO restante só acrescenta as opções dos novos cursos, sem alterar as campanhas.
+- Leitores PR 299: `7d65745b0`; CI [46140617053](https://github.com/informach/sistema-zero/actions/runs/46140617053) aprovada integralmente, 13/13 na tentativa 1; plano `46140617088` e Classic `46140616999` aprovados. A fonte anterior `8f5fcd810` passou 13/13, mas não incluía o transporte público corrigido. Escrita pública 7/teto 8 até terminar a primeira onda.
+- Gravador único PR 301: `7d184572b`; CI [46140620893](https://github.com/informach/sistema-zero/actions/runs/46140620893) aprovada integralmente, 13/13 na tentativa 1; plano `46140620797` e Classic `46140620869` aprovados. A fonte anterior `6bd8aa9a3` passou 13/13, antes da correção pública. Escrita 8/teto 9 e espaçamento novo entram depois dos leitores. A união das duas árvores foi conferida e equivale exatamente à candidata final.
+- Staging candidata `434fde8e0`: onda [46146098617](https://github.com/informach/sistema-zero/actions/runs/46146098617) concluída integralmente: 13/13 checks na tentativa 1, oito serviços saudáveis, oito predecessores retirados e barreira publicada na versão 3. A onda concorrente dos cursos `46134505952` concluiu integralmente; os oito predecessores saudáveis em `30c922f61` foram registrados antes da próxima implantação. A fonte preserva os cursos de `30c922f61` e a revisão visual do Admin `a64acc0fa`, com os três arquivos dessa revisão idênticos ao push concorrente. Os 14 arquivos da correção LG05 continuam idênticos às candidatas de produção. A versão predecessora `30c922f61` concluiu a onda dos oito aplicativos; a qualificação LG05 anterior `3ac2e7d3f` também havia concluído sua onda. A rodada pendente `46140665117` foi substituída automaticamente pelo novo push antes de testes ou operações; a rodada atual inclui as alterações novas, preservando a onda operacional concorrente. A imagem oficial `46129084968` permanece qualificada e idêntica no fechamento de todos os seus insumos.
+- Campanhas de `5400ea1d1`: 121 arquivos idênticos nas duas candidatas de produção. Na candidata de staging, 118 idênticos; duas diferenças são os recibos comerciais atualizados da própria implantação e a terceira é o DTO com opções adicionais dos cursos. As duas candidatas de produção mantêm os 121 arquivos idênticos.
 
 A rodada inicial de navegador recusou a importação JSON sem atributo no Node nativo. Corrigida a declaração `type: json`, com teste RED/GREEN e 12 testes/48 expectativas aprovados; descoberta dos 181 testes do shard 2 aprovada. As fontes foram atualizadas e as rodadas anteriores encerradas antes de qualquer implantação. Imagem permanece na fonte `05ec5d862`: perfil e fechamento de todos os seus insumos são idênticos às candidatas novas; a correção da importação não modifica seus bytes.
 
@@ -17,15 +87,15 @@ A imagem oficial `46129084968` foi aprovada na tentativa 1 e o artefato `1525726
 
 A comparação entre candidatas encontrou a correção de temporizadores 2D da staging (`d2b11b768`) ausente nas ondas de produção. Incorporados apenas o temporizador e seus testes às duas candidatas: 154 testes/488 expectativas e BFF aprovados. Isso alinha o motor completo ao que gerou o projeto salvo de teste; nenhum curso concorrente foi incluído nas candidatas de produção. Inventário e perfil continuam aprovados e inalterados.
 
-A rodada anterior da staging encerrou com 12/13 aprovações: todos os navegadores passaram, mas o teste novo de bundle usava uma URL de dados que excedeu o limite do resolvedor do Bun Linux. Reproduzido no container oficial Bun 1.3.11; corrigido apenas o teste para carregar um módulo temporário e removê-lo depois. RED/GREEN Linux confirmado; seis testes/24 expectativas em Windows e grupo completo de extensões com 44 testes/157 expectativas aprovados. Imagem, perfil e aplicação permanecem idênticos. As três novas candidatas completaram as 13 verificações na tentativa 1 nos SHAs e workflows acima.
+A rodada anterior da staging encerrou com 12/13 aprovações: todos os navegadores passaram, mas o teste novo de bundle usava uma URL de dados que excedeu o limite do resolvedor do Bun Linux. Reproduzido no container oficial Bun 1.3.11; corrigido apenas o teste para carregar um módulo temporário e removê-lo depois. RED/GREEN Linux confirmado; seis testes/24 expectativas em Windows e grupo completo de extensões com 44 testes/157 expectativas aprovados. Imagem, perfil e aplicação permanecem idênticos. A rodada anterior completou 13/13 na tentativa 1 nas fontes `8f5fcd810`, `6bd8aa9a3` e `3ac2e7d3f`. As candidatas com o transporte público corrigido seguem os estados do quadro atual acima.
 
 Também preservadas integralmente as 91 revisões adicionais dos cursos de `ce0d4b176`, incorporadas na staging consolidada. A validação anterior desses mesmos arquivos foi encerrada antes de operações; a rodada nova inclui todos eles e o teste corrigido. As candidatas de produção mantêm somente seu escopo LG05 e os 121 arquivos comerciais idênticos.
 
 Na integração documental seguinte, o Biome detectou cinco JSONs de paginação sem o formato canônico. Corrigida somente a formatação em `arma`, `chefao`, `escudo`, `inimigo` e `triplo`; todos os valores JSON conferidos idênticos. Biome completo aprovado nos 18.735 arquivos. As candidatas de produção e seus CIs permanecem os mesmos; somente a staging documental foi reenviada.
 
-A onda staging `46132860134` foi concluída: oito serviços saudáveis na fonte `3ac2e7d3f`, oito predecessores retirados, barreira Jornada publicada na versão 3. Três compilações reais hospedadas aprovadas (tipos, build, playtest, captura e PNG idêntico) e aquecimento 3D aprovado. Leitores, gravador e staging completaram 13/13 verificações na tentativa 1.
+A onda staging `46132860134` foi concluída: oito serviços saudáveis na fonte `3ac2e7d3f`, oito predecessores retirados, barreira Jornada publicada na versão 3. Três compilações reais hospedadas aprovadas (tipos, build, playtest, captura e PNG idêntico) e aquecimento 3D aprovado. Nessa rodada anterior, leitores `8f5fcd810`, gravador `6bd8aa9a3` e staging `3ac2e7d3f` completaram 13/13 verificações na tentativa 1.
 
-No aceite pela conta, o Pro abriu com zero diagnósticos internos, confirmou a edição na nuvem e reabriu em contexto sem armazenamento local com comentário, dependência, materiais e motor preservados. O HTML só recebeu formatação. A prova com biblioteca encontrou uma lacuna adicional: o editor Pro livre não fornece adaptador hospedado; o planejador local recusa o projeto e nenhum pedido de build sai. Em correção local: transporte público para o BFF e compilador existentes, com a mesma guarda de acesso do Pro; oito testes/60 expectativas aprovados, tipos em conferência. Produção LG05 continua sem promoção. É necessário requalificar as candidatas alteradas e repetir a prévia hospedada real antes das duas ondas de produção.
+No aceite pela conta, o Pro abriu com zero diagnósticos internos, confirmou a edição na nuvem e reabriu em contexto sem armazenamento local com comentário, dependência, materiais e motor preservados. O HTML só recebeu formatação. A prova com biblioteca encontrou uma lacuna adicional: o editor Pro livre não fornece adaptador hospedado; o planejador local recusa o projeto e nenhum pedido de build sai. Corrigido o transporte público para o BFF e compilador existentes, com a mesma guarda de acesso do Pro. A regressão regional também reproduziu a falta da identidade do motor no pedido: `installedExtensions` agora segue por um serializador comum na prévia pública, aula, desafio e preparação. Treze testes/89 expectativas aprovados, incluindo o transporte regional real do BFF e preservação da árvore/PNGs; tipos do Member Shell e dos dois aplicativos aprovados. A imagem não mudou. Produção LG05 continua sem promoção. É necessário requalificar as candidatas alteradas e repetir a prévia hospedada real antes das duas ondas de produção.
 
 <details>
 <summary>Estado da rodada anterior, antes do diagnóstico do motor</summary>
@@ -141,7 +211,7 @@ Os registros datados abaixo preservam a sequência e hipóteses substituídas; e
 - Manter a política do gravador legado (`PINTA_MAX_READ_FORMAT_VERSION`/`PINTA_MAP_WRITE_FORMAT_VERSION` 6): a LG05 usa o canal causal, não o canal legado.
 - Preservar nativo 8/nuvem 7 e a recusa dos clientes antigos; arquivos futuros/inválidos não podem gerar selo nem confirmação.
 - Não editar Molda Cenários nem os catálogos Python de áreas/raylib. Distribuição Python permanece na LG08; não declarar o destino Python projetado pronto sem sua qualificação.
-- Uma tarefa pesada por vez, pela trava `C:/Users/tocha/backup-pinta-codex-20261122/pesado.mjs`.
+- Processos pesados exclusivamente no GitHub Actions. A antiga orientação de serializar execuções locais pelo wrapper `pesado.mjs` foi substituída pela restrição da usuária em 28/11; não usar esse wrapper para builds, testes ou typecheck local.
 - Não publicar posts de QA, enviar recados, alterar cursos ou conceder progresso.
 
 ## Diagnóstico inicial
@@ -180,7 +250,7 @@ O bloqueio da conta está em três pontos: inventário causal com leitor máximo
 - [x] Executar tipos dos pacotes tocados, Biome e conferências dos gerados afetados.
 - [x] Executar guardas das aulas antes de integrar: `bun test docs/aulas-interativas-tecnico/qa`, `protected-lessons.spec.ts`, `ilha-do-farol-browser.ts`, pelos comandos oficiais do repositório. Cinco aulas e sete objetivos de execução aprovados no Chrome.
 - [x] Registrar o resultado real, limitações e código no plano gradual. Não marcar LG05 entregue nem anunciar o gravador 8.
-- [ ] Qualificar e implantar o leitor compatível antes de ativar a entrega B. Registrar fonte, serviços e retorno compatível; a implementação local não comprova deploy.
+- [x] Qualificar e implantar o leitor compatível antes de ativar a entrega B. Registrar fonte, serviços e retorno compatível; a implementação local não comprova deploy.
 
 ## Entrega B — autoria e destinos públicos
 
@@ -189,9 +259,9 @@ Depende da entrega A qualificada. Não é substituída pela elevação de consta
 - [x] Integrar abertura/edição dos mapas projetados à oficina com persistência transacional, desfazer/refazer, coordenadas e seleção próprias de cada projeção. Preservar livros e dependências.
 - [x] Qualificar captura, PNG 6/cena 5 e destinos compatíveis usando a mesma admissão integral; explicitar recusas dos destinos incompatíveis. Não achatar o material.
 - [x] Provar importar → editar → salvar → fechar → reabrir em contexto vazio → exportar → usar no Estúdio → publicar/atualizar no mesmo link com preservação autoral. Publicação pelo BFF/comandos reais com Hub/R2 controlados; imagem Linux e implantação hospedada conservam suas verificações pendentes.
-- [ ] Só então elevar o escritor causal a 8 e o teto público a 9, com retorno para o leitor A. Manter a distribuição Python na LG08.
-- [ ] Qualificar CI, staging e produção separadamente e atualizar LG05 no plano geral somente após observar a entrega.
-- [ ] Concluir a transição para o caminho novo único: remover gravadores/seletores/código substituídos e provar a migração e reabertura dos projetos existentes, sem descartar os leitores necessários à recuperação de arquivos antigos.
+- [x] Só então elevar o escritor causal a 8 e o teto público a 9, com retorno para o leitor A. Manter a distribuição Python na LG08.
+- [x] Qualificar CI, staging e produção separadamente e atualizar LG05 no plano geral somente após observar a entrega.
+- [x] Concluir a transição para o caminho novo único: remover gravadores/seletores/código substituídos e provar a migração e reabertura dos projetos existentes, sem descartar os leitores necessários à recuperação de arquivos antigos.
 
 ## Acompanhamento
 
@@ -254,7 +324,7 @@ Abordagens consideradas: acrescentar margens isoladas nos dois arquivos (repete 
 - [x] Coluna compartilhada em `components/editor/TilemapPanels.tsx`: `MapSidePanels({ children: ReactNode })` com a superfície/borda da coluna, `gap-3 p-3`, largura 17 rem em desktop e rolagem própria em tela estreita. Reusar em `RegionMapWorkspace.tsx`, `FocalRegionMapStage.tsx` e `ProjectedMapWorkspace.tsx`, sem alterar armazenamento ou gestos.
 - [x] Extrair o `SaveBadge` existente para `components/editor/EditorSaveBadge.tsx`; o editor comum e `FocalEditorScreen.tsx` passam a usar a mesma apresentação, mantendo `role=status`, textos e tratamento de falha. Aplicar `.pin-bar` e `.pin-bar-name` na janela focal.
 - [x] Verificar Biome, `bun test src/components/editor/editorBarUi.test.tsx src/components/editor/editorAreaUi.test.tsx src/components/workshopRegionsUi.test.tsx` e `bun run typecheck` no pacote Pinta. Conferir renderização real em desktop e 390 px, medir padding e distância dos painéis, abrir o editor completo e conferir os mapas projetados.
-- [ ] Requalificar a fonte com correção visual em CI/staging antes de promover o gravador.
+- [x] Requalificar a fonte com correção visual em CI/staging antes de promover o gravador.
 
 ## Correção visual verificada localmente — 2026-11-27T23:43:16.185Z
 

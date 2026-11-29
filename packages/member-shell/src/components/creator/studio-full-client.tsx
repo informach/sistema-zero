@@ -79,6 +79,7 @@ export function StudioFullClient({
   exampleFilesBaseUrl,
   showPythonCreation = false,
   zappyEnabled = false,
+  aiChatOff = false,
   aiCredits = null,
   taskId = null,
   initialProjectId = null,
@@ -115,6 +116,8 @@ export function StudioFullClient({
   showPythonCreation?: boolean
   /** Capacidade de oferta derivada no servidor; o BFF mantém o gate autoritativo. */
   zappyEnabled?: boolean
+  /** Os pais desligaram a conversa com o Zappy (Kids): sem a descrição com ajuda dele. */
+  aiChatOff?: boolean
   /** Saldo lido no Server Component. Nulo = não sei → o medidor não aparece. */
   aiCredits?: AiCreditsView | null
   /** Cartão de Criação aberto por `/estudio?missao=<id>`. */
@@ -569,7 +572,8 @@ export function StudioFullClient({
     outline: taskOutline,
   })
 
-  const share = useStudioShare(challenge, audience === 'kids' || zappyEnabled)
+  // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
+  const share = useStudioShare(challenge, audience === 'kids' ? !aiChatOff : zappyEnabled)
   const tutor = useKidsStudioTutor({
     viewerId,
     zappyEnabled,

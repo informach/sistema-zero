@@ -78,6 +78,7 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
       nextExecution: null,
       scheduleObservedAt: null,
       paidPeriod: null,
+      paidCycle: null,
     })
     const version = subscription.toSnapshot().version
     await billing.recordSchedule(observation())
@@ -127,20 +128,21 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
   test('pagamento atrasado preserva o fim original e não concede um período contado do recebimento', async () => {
     subscription.recordCharge('qa-late-paid', now)
     await subscriptions.save(subscription)
-    await payments.save(
-      buildCyclePayment({
-        subscription,
-        chargeId: 'qa-late-paid',
-        status: 'PAID',
-        paidAt: now,
-        cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
-      }),
-    )
+    const latePaid = buildCyclePayment({
+      subscription,
+      chargeId: 'qa-late-paid',
+      status: 'PAID',
+      paidAt: now,
+      cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
+    })
+    await payments.save(latePaid)
     await billing.recordSchedule(observation())
     expect(await read()).toEqual({
       nextExecution: '2026-11-16',
       scheduleObservedAt: now.toISOString(),
       paidPeriod: period,
+      // Lote 15: a cobrança desse período, com o valor PAGO (o crédito da troca de plano).
+      paidCycle: { paymentId: latePaid.id, amountInCents: 9700, paidAt: now.toISOString() },
     })
     expect((await subscriptions.findById(subscription.id))?.lastChargeAt?.toISOString()).toBe(
       now.toISOString(),
@@ -158,23 +160,23 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
         cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
       }),
     )
-    expect(await read()).toEqual({
+    expect(await read()).toMatchObject({
       nextExecution: null,
       scheduleObservedAt: null,
       paidPeriod: period,
+      paidCycle: { amountInCents: 9700, paidAt: now.toISOString() },
     })
   })
 
   test('recebimento fora de ordem não substitui o período original mais recente', async () => {
-    await payments.save(
-      buildCyclePayment({
-        subscription,
-        chargeId: 'qa-new-period',
-        status: 'PAID',
-        paidAt: new Date(now.getTime() - 1000),
-        cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
-      }),
-    )
+    const newPeriod = buildCyclePayment({
+      subscription,
+      chargeId: 'qa-new-period',
+      status: 'PAID',
+      paidAt: new Date(now.getTime() - 1000),
+      cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
+    })
+    await payments.save(newPeriod)
     await payments.save(
       buildCyclePayment({
         subscription,
@@ -189,6 +191,7 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
       }),
     )
     expect((await read())?.paidPeriod).toEqual(period)
+    expect((await read())?.paidCycle?.paymentId).toBe(newPeriod.id)
   })
 
   test('dinheiro pago com período em revisão não ganha prazo fictício na tela', async () => {
@@ -202,6 +205,7 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
       }),
     )
     expect((await read())?.paidPeriod).toBeNull()
+    expect((await read())?.paidCycle).toBeNull()
   })
 
   test('recibo de consumidor diferente e IDs não solicitados não contaminam a leitura', async () => {
@@ -219,6 +223,7 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
       }),
     )
     expect((await read())?.paidPeriod).toBeNull()
+    expect((await read())?.paidCycle).toBeNull()
     expect(await billing.readForSubscriptions([], now)).toEqual(new Map())
     expect(await billing.readForSubscriptions([crypto.randomUUID()], now)).toEqual(new Map())
   })

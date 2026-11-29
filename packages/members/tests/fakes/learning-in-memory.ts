@@ -9,11 +9,13 @@ import type {
 import { mergeVideoWatchAnswers } from '@sistemazero/core/learning'
 import type { CourseAudience } from '../../src/domain/course/course'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'
-import type {
-  LearningOwner,
-  LearningRepository,
-  LessonStructure,
-  SaveLearningProgress,
+import {
+  type LearningOwner,
+  type LearningRepository,
+  type LessonStructure,
+  type SaveLearningProgress,
+  type SkillFacts,
+  verificationResults,
 } from '../../src/domain/ports/learning-repository.port'
 
 const key = (owner: LearningOwner, id: string) => `${owner.accountId}:${owner.userId}:${id}`
@@ -79,6 +81,78 @@ export class InMemoryLearningRepository implements LearningRepository {
       else all.push(next)
     }
     this.sectionProgress.set(key(owner, lessonId), all)
+  }
+  /** Títulos das aulas para o Mapa de habilidades (sem título, o id). */
+  readonly lessonTitles = new Map<string, string>()
+  async skillFacts(
+    accountId: string,
+    userId: string,
+    _audience: CourseAudience,
+    since: Date,
+    until: Date,
+  ) {
+    const prefix = `${accountId}:${userId}:`
+    const within = (at: Date) => at >= since && at <= until
+    const completions: SkillFacts['completions'] = []
+    for (const [k, rows] of this.sectionProgress) {
+      if (!k.startsWith(prefix)) continue
+      const lessonId = k.slice(prefix.length)
+      for (const row of rows) {
+        const at = row.completedAt ? new Date(row.completedAt) : null
+        if (at && within(at))
+          completions.push({ lessonId, sectionId: row.sectionId, completedAt: at })
+      }
+    }
+    const verifications: SkillFacts['verifications'] = []
+    for (const [k, rows] of this.evidence) {
+      if (!k.startsWith(prefix)) continue
+      const lessonId = k.slice(prefix.length)
+      for (const row of rows) {
+        const at = new Date(row.createdAt)
+        if (row.kind !== 'section_project' || !row.sectionId || !within(at)) continue
+        verifications.push({
+          lessonId,
+          sectionId: row.sectionId,
+          createdAt: at,
+          results: verificationResults(
+            (row as { payload?: { results?: unknown } }).payload?.results,
+          ),
+        })
+      }
+    }
+    verifications.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+    const passedBefore: SkillFacts['passedBefore'] = []
+    for (const [k, rows] of this.evidence) {
+      if (!k.startsWith(prefix)) continue
+      const lessonId = k.slice(prefix.length)
+      for (const row of rows) {
+        if (row.kind !== 'section_project' || !row.sectionId || new Date(row.createdAt) >= since)
+          continue
+        for (const result of verificationResults(
+          (row as { payload?: { results?: unknown } }).payload?.results,
+        ))
+          if (result.passed)
+            passedBefore.push({ lessonId, sectionId: row.sectionId, checkId: result.checkId })
+      }
+    }
+    const ids = [...new Set([...completions, ...verifications].map((row) => row.lessonId))]
+    return {
+      lessons: ids.flatMap((lessonId) => {
+        const structure = this.structures.get(lessonId)
+        return structure
+          ? [
+              {
+                lessonId,
+                lessonTitle: this.lessonTitles.get(lessonId) ?? lessonId,
+                sections: structuredClone(structure.sections),
+              },
+            ]
+          : []
+      }),
+      completions,
+      verifications,
+      passedBefore,
+    }
   }
   readonly weeklyTopicRows: Array<
     LearningOwner & {

@@ -1,9 +1,19 @@
 import { randomBytes, randomUUID } from 'node:crypto'
 import {
+  type InstitutionLinkClaim,
+  MAX_INSTITUTION_LINK_CLAIMS,
+} from '@sistemazero/core/institutions'
+import { type Logger, serializeError } from '@sistemazero/core/logging'
+import {
   type DesktopSessionClaim,
   type KidsSessionClaim,
   sha256Hex,
 } from '@sistemazero/core/security'
+import {
+  type InstitutionLinkSubject,
+  toInstitutionLinkClaim,
+} from '../../domain/institution-links/institution-link'
+import type { InstitutionLinkRepository } from '../../domain/ports/institution-link-repository.port'
 import type { RefreshTokenRepository } from '../../domain/ports/refresh-token-repository.port'
 import type { ActClaim, ProfileClaim, TokenIssuer } from '../../domain/ports/token-issuer.port'
 import type { UserAggregate } from '../../domain/user/user.aggregate'
@@ -57,6 +67,13 @@ export interface AuthTokenServiceOptions {
    * para `refreshTtlDays`.
    */
   impersonationRefreshTtlSeconds: number
+  /**
+   * Vínculos com instituições (claim `inst`, Famílias e Escolas, lote 10). Ausente: o token
+   * sai sem a claim (os testes que não tratam de vínculo).
+   */
+  institutionLinks?: Pick<InstitutionLinkRepository, 'listInForce'>
+  /** Registra a falha da leitura dos vínculos (o token sai sem a claim, o login segue). */
+  logger?: Logger
 }
 
 /**
@@ -97,9 +114,18 @@ export class AuthTokenService {
           mode: ctx.impersonation.act.mode === 'write' ? ('write' as const) : ('readonly' as const),
         }
       : undefined
+    // O SUJEITO da sessão: o perfil na sessão de perfil (o aluno), senão a conta. ⚠️ A sessão de
+    // suporte (`act`) NÃO leva os vínculos do alvo: no modo escrita, quem entrou como a gestora da
+    // escola agiria com a autoridade dela, fora da entrada da equipe com motivo.
+    const institutions = act
+      ? undefined
+      : await this.institutionClaims(
+          profile ? { id: profile.profileId, kind: 'profile' } : { id: user.id, kind: 'account' },
+        )
     const issued = await this.tokenIssuer.issueAccessToken(user, {
       kids: ctx.kids,
       act,
+      institutions,
       profile: profile
         ? {
             profileId: profile.profileId,
@@ -114,6 +140,30 @@ export class AuthTokenService {
       accessToken: issued.token,
       tokenType: 'Bearer',
       expiresIn: issued.expiresInSeconds,
+    }
+  }
+
+  /**
+   * Os vínculos ATIVOS e no prazo do sujeito, relidos a CADA emissão (login, renovação, entrada
+   * da criança, troca de perfil, troca do modo de suporte): encerrar um vínculo some na renovação
+   * seguinte. ⚠️ Falha ao ler NUNCA derruba o login: o token sai sem a claim e fica o log de erro
+   * (espelhado no Sentry).
+   */
+  private async institutionClaims(
+    subject: InstitutionLinkSubject,
+  ): Promise<InstitutionLinkClaim[]> {
+    const reader = this.opts.institutionLinks
+    if (!reader) return []
+    try {
+      const links = await reader.listInForce(subject, new Date(), MAX_INSTITUTION_LINK_CLAIMS)
+      return links.map(toInstitutionLinkClaim)
+    } catch (error) {
+      this.opts.logger?.error('auth.institution_links.read_failed', {
+        subjectId: subject.id,
+        subjectKind: subject.kind,
+        error: serializeError(error),
+      })
+      return []
     }
   }
 

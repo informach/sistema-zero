@@ -8,6 +8,7 @@ import {
   type AccessEndedMessagesRepository,
   BONUS_DAYS_KIND,
   type BonusDaysEntitlement,
+  type EndedCodePlanEntitlement,
   type EndedSubscriptionEntitlement,
   expiresOnKey,
   type GiftLifecycleEntitlement,
@@ -59,6 +60,14 @@ export function accessEndedLink(
   url.searchParams.set('utm_campaign', campaign)
   if (content) url.searchParams.set('utm_content', content)
   return url.toString()
+}
+
+/** A tela Planos do Kids (lote 15): onde a família assina, troca e renova o plano. */
+export const KIDS_PLANS_PATH = '/pais/conta/planos'
+
+/** O link da tela Planos do Kids pelo login do responsável (`next` codificado). */
+export function kidsPlansLink(kidsUrl: string): string {
+  return `${kidsUrl.replace(/\/+$/, '')}/login/responsavel?next=${encodeURIComponent(KIDS_PLANS_PATH)}`
 }
 
 /** `dd/mm/aaaa` no calendário de São Paulo (igual aos avisos do Desafio). */
@@ -161,6 +170,14 @@ export class SendAccessEndedMessagesService {
     ))
       this.count(totals, await this.sendSubscriptionEnded(group))
 
+    // Fim do plano pelo código (lote 15): a mensal que encerrou ou os 6 meses que venceram.
+    const codePlans = await this.repository.listEndedCodePlans(now, windowMs, limit)
+    for (const group of groupBy(
+      codePlans,
+      (row) => `${row.userId}|${row.groupId}|${row.messageKind}`,
+    ))
+      this.count(totals, await this.sendCodePlanEnded(group))
+
     if (totals.sent > 0 || totals.failed > 0)
       this.logger.info('access_ended_messages.cycle', totals)
     return totals
@@ -260,6 +277,37 @@ export class SendAccessEndedMessagesService {
         kind: 'subscription_ended' as const,
       })),
       logContext: { entitlementId: first.id, messageKind: 'subscription_ended' },
+    })
+  }
+
+  /**
+   * `code-plan-ended` (lote 15), ao responsável: um e-mail por conta + origem (a assinatura da
+   * mensal ou o pagamento dos 6 meses), com o link da tela Planos do Kids. Sem a URL do app Kids
+   * não há para onde levar: o grupo espera o próximo ciclo (nada é marcado).
+   */
+  private async sendCodePlanEnded(group: EndedCodePlanEntitlement[]) {
+    const first = group[0]
+    if (!first) return 'skipped' as const
+    if (!this.opts.kidsAppUrl) {
+      this.logger.warn('access_ended_messages.kids_url_missing', {
+        entitlementId: first.id,
+        messageKind: first.messageKind,
+      })
+      return 'skipped' as const
+    }
+    const link = kidsPlansLink(this.opts.kidsAppUrl)
+    return this.deliver({
+      userId: first.userId,
+      templateKey: 'code-plan-ended',
+      fallbackName: 'Responsável',
+      variables: (nome) => ({ nome, link }),
+      idempotency: [first.userId, first.groupId, expiresOnKey(first.endedAt), first.messageKind],
+      marks: group.map((row) => ({
+        id: row.id,
+        expiresOn: expiresOnKey(row.endedAt),
+        kind: row.messageKind,
+      })),
+      logContext: { entitlementId: first.id, messageKind: first.messageKind },
     })
   }
 

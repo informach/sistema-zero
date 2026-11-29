@@ -1,5 +1,214 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Conta e Planos: as origens novas, o valor da troca e o BFF (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a
+área dos pais do Kids: no app adulto as origens novas e as rotas respondem 404. Quem cota, trava e
+recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui só se repassa.
+- **Mini checkout (`routes/commerce.ts`):** origens `{kind: 'family-plan', offerRef, changeId?}`
+  (a oferta precisa ser do grupo, `familyPlanGroupOf`) e `{kind: 'extra-profile', slot}` (a oferta é
+  sempre `EXTRA_PROFILE_OFFER_SLUG` com o SKU do perfil extra). As duas entram ANTES do último ramo
+  do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
+  (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
+  grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
+  origens (pedido em outra origem é ignorado, como o `pais-codigo`). Com a origem no adulto, 404
+  antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
+  `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
+- **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
+  (`FamilyPlanCheckoutChange`, lido por `readPlanChange` de `lib/family-plans.ts`). Com ele o
+  resumo diz "Hoje" (a primeira cobrança), "Com desconto de R$ Y do seu plano atual." e "Depois: R$
+  Z por mês, a partir de <dia>"; o Pix sai (troca na hora é no cartão), o cupom também, o botão é
+  "Assinar e pagar R$ X hoje" (`planChangePayButtonText`) e o pagamento manda `expectedPriceCents =
+  firstChargeCents`. `PLAN_CHANGE_STALE` recarrega como o `OFFER_CHANGED`. `CommerceNextStep.title`:
+  com ele, o "Pronto" é inteiro da página (título, `text` e o botão, sem os passos da Comunidade).
+  `longDayText` (`commerce-copy.ts`): "3 de outubro", com o ano só quando não é o de hoje.
+  `onRefused(error)` (opcional): o painel avisa a página da recusa com código no `inspect` e no
+  `pay` (a tela Planos usa para o `EXTRA_PROFILE_SLOT_TAKEN`), e continua mostrando a frase.
+  `ApiError.details` (`lib/api.ts`): os detalhes do envelope quando vêm como objeto (`nextSlot`,
+  `changeId`, `reason`, `mode`).
+- **BFF (`routes/family-plans.ts`):** `familyPlanOptions` (GET → funil `plan-options`; a sessão de
+  suporte LÊ), `familyPlanChange` (POST `{op: schedule|retarget|cancel, …}` → funil `plan-change`),
+  `familyPlanCancel` (POST `{extraProfiles}`: relê o `plan-options` para achar os ids, nunca aceita
+  id do navegador; com uma troca em andamento (`openChange` `paying` ou `scheduling`) recusa ANTES de
+  tudo com 409 `PLAN_CHANGE_BUSY` e `PLAN_CHANGE_IN_PROGRESS_MESSAGE` (cancelar ali deixaria a
+  assinatura nova paga e renovando); desiste do pedido guardado `scheduled` e, se isso falhar, para
+  sem cancelar nada;
+  cancela a assinatura do plano que ainda renova e, marcado, cada perfil extra que renova, pela rota
+  de sempre `DELETE /payments/my/subscriptions/:id`; responde `{plan, extras, change}` com
+  `canceled|pending|failed|none` por assinatura) e `parentCodeSubmit` (POST `{code}` →
+  `normalizeInstitutionCode` → `{next: '/pais/codigo/<CÓDIGO>'}` ou 400 `INVALID_CODE`). Escrita com
+  suporte (qualquer modo) = 403 `SUPPORT_SESSION`. Erros conhecidos do funil (9.3, mais
+  `OFFER_UNAVAILABLE` 404, `PAYMENT_METHOD_NOT_ALLOWED`, `EXTRA_PROFILE_SLOT_TAKEN`/`_LIMIT`, o 424
+  `PLAN_CHANGE_CANCEL_FAILED` do `schedule`, com `details.changeId`, e os 503
+  `CATALOG_`/`PAYMENTS_`/`INSTITUTIONS_UNAVAILABLE`) passam com o status, o código, a frase e os
+  `details`; funil antigo (404 sem código conhecido) e o resto viram 503 com "Não conseguimos conferir os
+  planos da sua conta agora…". As rotas moram em `/api/parents/*` (a política do BFF já é só do
+  responsável).
+- **Leitura do servidor (`server/family-plans.ts`, `shell.familyPlans.readFamilyPlanOptions`):**
+  `ServiceRead<FamilyPlanOptionsView>` pelo `/auth/me` somente leitura e a chamada assinada (sem
+  cookie): serve a Server Component. `lib/family-plans.ts` (sem zod): `isFamilyPlanOptionsView`,
+  `isPlanChangeView`, `readPlanChange` e as frases `FAMILY_PLAN_READ_FAILED`,
+  `SUPPORT_SESSION_MESSAGE`, `INVALID_CODE_MESSAGE`.
+- `lib/subscription-card.ts`: `MySubscriptionView.billing.paidCycle?` (opcional: payments antigo).
+  `SubscriptionCardUpdate` ganhou `label` ("Trocar o cartão" na Conta do Kids).
+- Testes: `tests/family-plans-routes.test.ts`, bloco do lote 15 em `tests/commerce-routes.test.ts` e
+  três casos na fixture `tests/fixtures/commerce-card.fixture.tsx` (24 casos; a Efí de mentira é
+  dela, num processo próprio).
+
+## LG07 — entrega da casca canônica no host (29/11/2026)
+
+lib/studio-classic-shell-host.ts é utilitário puro do HOST, sem React/Next/server-only. Usa
+buildClassicShellPage e classicShellUrlFromEnv do Core, que permanecem inalterados no perfil
+imutável do executor. classicShellUrlForHost escolhe o Worker para Chromium/Firefox e o mesmo
+caminho público /v1/classic-shell/1.html na própria origem para WebKit (também iOS). Não
+duplicar o script nem regenerar imagem Python por configuração do host. Header factory
+somente na regra exata de Next; a rota fina é pública, fora das APIs de conta, sem ler sessão,
+projeto ou corpo. GET/HEAD apenas, 404 desligada, origem pública TLS estrita. O jogo permanece
+opaco; URLs autorais continuam em outro site. Testes: studio-classic-shell-host.test.ts e
+classic-shell-csp.test.ts dos apps; aceite real publicado obrigatório.
+
+
+## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.1 e 9.3). Só a área
+dos pais do Kids: no app adulto as rotas novas respondem 404 e a origem nova não existe.
+- **Mini checkout (`routes/commerce.ts`):** origem `{kind: 'institution-enrollment', enrollmentId}`.
+  O `originConfig` lê `GET /institutions/enrollments/:id` com o JWT do responsável (404 ou
+  `payable: false` → `null`, 404 "Esta oferta não está disponível neste local."; 5xx →
+  `'unavailable'`, 503) e vende a oferta `CODE_PLAN_DEFAULT_OFFER_SLUG` (o `offerRef` do corpo troca
+  só para a irmã de 6 meses do alternador). ⚠️ O último ramo do `originConfig` usa `origin.offerRef`
+  (promoção): origem nova entra ANTES dele. Com a origem no adulto, 404 antes até do `recover`.
+  Lugar `pais-codigo` (`COMMERCE_PLACES.kids.codigo`), só para essa origem (pedido em outra origem
+  é ignorado). A decisão `manage` da elegibilidade e o 409 `FAMILY_PLAN_ACTIVE` do funil viram
+  `{mode: 'manage', message: FAMILY_PLAN_ACTIVE_MESSAGE, manageUrl: '/pais/codigo/<código>',
+  manageLabel: 'Inscrever sem pagar'}`; o `CommercePanel` usa `view.manageLabel ?? 'Ver meus
+  acessos e compras'`. Os outros erros do funil passam com o código e a frase dele. Quem recusa de
+  verdade é o funil. `createCommerceAccount(deps)` (quem compra) virou exportado.
+- **"Pronto" da assinatura:** com `next.text` e fora da Comunidade, a frase do próximo passo
+  substitui a padrão (a inscrição passa a dela).
+- **BFF da inscrição (`routes/institution-enrollment.ts`):** `institutionCodeSignup` (`POST
+  /api/codigo/conta`, PÚBLICA: confere o código `disponivel` no `/institutions/codes/lookup`, chama
+  `/auth/register` com `source: 'codigo-instituicao'` e o celular só com números, revoga a sessão
+  do registro (é da plataforma principal), entra com `/auth/login` `platform: 'kids'` e grava os
+  cookies por `replaceSessionLogin` (`routes/session-login.ts`, o mesmo do `authLogin` e do OTP);
+  201 `{next}`; sessão já aberta → 409 `ALREADY_SIGNED_IN` com o `next`; login que falha depois do
+  registro → `ACCOUNT_CREATED` com a frase para entrar). `institutionEnrollments` (GET lista, POST
+  criar com o código normalizado; `responsible` falso nem vai ao serviço), `institutionEnrollment`
+  (GET), `institutionEnrollmentChild`, `institutionEnrollmentEnd` e
+  `institutionEnrollmentExistingPlan` (repassa ao funil `enroll-existing-plan` por HMAC, com a conta
+  e a origem). Sessão de responsável sem perfil e sem suporte (a régua do
+  `requireParentGateAccountOnly`, repetida aqui); respostas conferidas pelas guardas de
+  `lib/institution-enrollment.ts` (fora do formato → 502). Erros conhecidos passam com o código e a
+  frase (`KNOWN_ERRORS`); `UPSTREAM_ERROR` e o resto viram `SERVICE_UNAVAILABLE` com "Não foi
+  possível concluir agora. Tente de novo em instantes."
+- **Leituras das páginas (`server/institution-enrollments.ts`, `shell.institutionEnrollments`):**
+  `readInstitutionCode` (público, pelo `publicAuthPost`; formato impossível nem vai à borda; 404 sem
+  `INSTITUTION_CODE_NOT_FOUND`, a rota ausente da produção, é "indisponível"), `readEnrollmentOptions`,
+  `readEnrollment`, `listEnrollments`, `readFamilyPlan` (`/members/commerce/access` + o SKU da
+  oferta de cada matrícula + `activeFamilyPlan` do core; sem leitura, `unknown`; ⚠️ todas as
+  matrículas vão ao core com o `accessType`: a Comunidade concedida à mão vem sem oferta, com a
+  chave-mestra `all_kids_courses`, e conta como o plano completo),
+  `readCodePlanOffers` (a mensal e a irmã pelo `altOffer`) e `readCommunityOffer` (a principal da
+  Comunidade Kids, o "R$ 97"). Só leitura (Server Component).
+- **`lib/kids-bff-policy.ts`:** `/api/codigo/*` é só do responsável (a criança recebe 403 na borda).
+- Testes: bloco do lote 14 em `tests/commerce-routes.test.ts`, `tests/institution-enrollment-routes.test.ts`,
+  `tests/institution-enrollment-reads.test.ts`, o fim de `tests/kids-bff-policy.test.ts` e três casos
+  na fixture `tests/fixtures/commerce-card.fixture.tsx` (21 casos).
+
+## Mini checkout: grupo de planos, prazo fixo e meio da oferta (29/11/2026, Famílias e Escolas, lote 13)
+
+- **Grupo de planos** (`lib/commerce-eligibility.ts`): com a oferta de um plano da família
+  (`familyPlanGroupOf` do core), a conta também não compra se já tem o OUTRO plano: assinatura em
+  andamento (`productSku` da oferta da assinatura) ou acesso que não é presente vindo de uma oferta
+  de plano (`accessOfferSkus`, o SKU pela oferta da matrícula: a matrícula leva o produto do
+  componente do combo). Decisão `{kind: 'manage', reason: 'plan-group'}`; o BFF responde com
+  `PLAN_GROUP_MANAGE_MESSAGE` e só lê as ofertas dos acessos quando o alvo é plano (leitura que
+  falha = 503, a compra espera). Perfil extra fora do grupo. Trocar de plano é do lote 15.
+  Revisão do lote 13: só um produto do grupo DIFERENTE do da oferta conta; o MESMO plano segue a
+  decisão de antes (o período seguinte do plano de 6 meses ou da Comunidade anual no Pix).
+- **Copy** (`commerce-copy.ts`): compra avulsa de prazo fixo vira "Plano de 6 meses"/"6 meses"
+  (`fixedTermLabel`, `planName`, `planShortName`; nunca "a cada null meses"), "Acesso por 6 meses,
+  sem renovação · só no Pix" na escolha (`planChoiceNote`), a escolha põe o mais longo primeiro
+  (`planMonths`) e aparece quando um dos planos é assinatura (`showPlanChoice`: duas compras avulsas
+  ligadas pelo alternador seguem sem ela, como antes; os cursos avulsos também têm prazo fixo). `pixAllowed`/`cardAllowed` respeitam
+  `content.paymentMethods`; `paymentMethodNote` ("Aqui o pagamento é só no Pix, à vista.", a frase
+  do mensal intacta); `pixNoteText` diz "O acesso abre" fora de curso. O formulário nunca fica com um
+  meio que a oferta não aceita. O cartão `community` diz "R$ 69,90 por mês ou 6 meses por R$ 399"
+  (`fixedTermPriceText`). Quem recusa de verdade é o funil.
+- Testes: blocos do lote 13 em `tests/commerce-eligibility.test.ts`,
+  `tests/commerce-purchase-form.test.tsx`, `tests/commerce-routes.test.ts` e na fixture
+  `tests/fixtures/commerce-card.fixture.tsx` (18 casos).
+
+## O placar geral fora do acesso da conta (29/11/2026, Famílias e Escolas, lote 12)
+
+`lib/scoreboard.ts`: `readScoreboard(res)` lê a resposta do `getRankingReadonly`/`getLeagueReadonly`
+(e do `getRanking`) em `ok` (200), `not-in-plan` (403 `RANKING_NOT_IN_PLAN` do members: a conta só
+tem matrículas da instituição e/ou do plano pelo código) ou `unavailable` (rede, 5xx, sessão
+vencida, a recusa de sempre: o `null` de antes). Os clients não mudaram: o motivo já vinha no corpo
+do 403. Desde a chave dos pais do ranking (mesmo lote), também `hidden-by-parent` (403
+`RANKING_HIDDEN_BY_PARENT`: os pais desligaram "Deixar <nome> aparecer no ranking"). A chave grava
+pela rota de sempre (`parentChildControls`, campo `ranking` da régua do core).
+`GamificationMeView.rankingNotInPlan?` (members): pediu o ranking e a posição nunca virá por causa
+do degrau (o "Meu perfil" do Kids troca o convite a praticar pelo recado neutro). Teste:
+`tests/scoreboard.test.ts`.
+
+## Vínculos com instituições na sessão (28/11/2026, Famílias e Escolas, lote 10)
+
+`SessionUser.institutions?` (`InstitutionLinkClaim[]` do `@sistemazero/core/institutions`): o
+`claimsToUser` (`server/session.ts`) lê a claim `inst` do token pelo `parseInstitutionLinkClaims`
+do core e sempre preenche (lista vazia sem a claim ou com ela quebrada; a sessão segue valendo). Na
+sessão de perfil são os vínculos da criança (aluno); na da conta, os de quem trabalha na
+instituição. É informativo para a tela: quem autoriza é o serviço, pelo cabeçalho
+`x-auth-institutions` da borda. Teste: `tests/session-institutions.test.ts`.
+
+## "Avisos da equipe": retorno da moderação (28/11/2026, Famílias e Escolas, lote 7)
+
+`routes/hub.ts`: `hubMyModeration` (GET), `hubMyModerationSeen` e `hubThreadAppeal`/`hubCommentAppeal`
+(POST, `requireWritableSession`, texto de 1 a 1000 aparado). `components/hub/moderation-notices.tsx`
+(`ModerationNotices`): o botão com a bolinha de novidade e a janela com as denúncias (o desfecho,
+`REPORT_OUTCOME_TEXT`) e as publicações tiradas do ar (motivo, pedido de revisão). Some sem nada a
+mostrar ou com a leitura falha. `buttonClassName` troca o desenho do botão. Teste do repasse:
+`tests/hub-moderation-feedback-routes.test.ts` (a tela é testada no Kids).
+
+## Mapa de habilidades nas estatísticas dos filhos (28/11/2026, Famílias e Escolas, lote 6)
+
+`ChildStatsView.skills?` (`ChildSkillsView` do `@sistemazero/core/skills`): a semana, o mês e o
+fato da habilidade da semana; ausente com members antigo, `null` quando a leitura falhou.
+
+## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
+
+`shell.routes.usageHeartbeat` (POST `{action: beat|pause}`, recusa outro corpo com 400; não passa
+pela régua de escrita: não mexe em dado da criança e o members nem conta o suporte) e
+`shell.routes.parentChildUsage` (GET, mesma conferência de perfil da própria conta das chaves).
+Clients `members.usageHeartbeat`, `getChildUsage` e `getUsageTodayReadonly` (React.cache). O
+contrato é o `@sistemazero/core/usage-time`. Teste: `tests/usage-time-routes.test.ts`.
+
+## A sequência sem compra e escondida pelos pais (28/11/2026, Famílias e Escolas, lote 3)
+
+- A compra do protetor saiu: `routes.streakFreezeBuy`, `members.buyStreakFreeze` e o tipo
+  `StreakFreezeResult` foram apagados (o members responde 410).
+- `parentShowsStreak(body)` (`@sistemazero/core/parent-controls`): só `parentControls.streak ===
+  false` esconde. O `StreakWidget` tira o fogo (o XP ocupa a linha inteira) e o rótulo falado
+  deixa de citar a sequência (no celular o XP fica no lugar do fogo, em qualquer largura); a
+  `LessonCelebration` ganhou `streakHidden` e tira a pílula dos dias e as conquistas de dias
+  seguidos (`isStreakBadge` em `lib/badge-info`); o `LessonPlayerContextValue.streakHidden` faz o
+  quiz também não anunciá-las.
+  As telas do Kids usam a mesma régua (CLAUDE.md de lá).
+
+## Chaves dos pais por criança (28/11/2026, Famílias e Escolas, lote 2)
+
+`shell.routes.parentChildControls` (GET/PUT): o BFF confere que o id é de um perfil da PRÓPRIA conta
+(`profiles.list()`, senão 404 sem chamar o members) e o PUT valida o pedido pela régua do core
+(`parseParentControlsPatch`). Clients `members.getChildControls`/`setChildControls`.
+`AiUsageConsumeView.scope` ganhou `'parent'` (os pais desligaram a conversa com o Zappy), e o
+`consumeAiQuota[Strict]` o devolve com a frase própria (`aiQuotaMessage('parent')`).
+**As portas de IA conferem a chave, não a Jornada:** `parentAllowsAiChat(body)` (`lib/kids-journey-access`,
+só `aiChat === false` desliga) entra em `readKidsCapabilities` (quando pede `ai`) e em
+`isStudioZappyAllowed(session, journey, body)` (rotas do Zappy e do construtor Pro). Os clientes do
+Estúdio ganharam `aiChatOff`: no Kids a descrição com o Zappy some com a chave desligada.
+Testes: `tests/parent-child-controls-route.test.ts`, `tests/parent-ai-chat-gates.test.ts` e o fim de
+`tests/creative-apps-access.test.ts`.
+
 ## LG05 — contrato único da oficina e destinos (27/11/2026)
 
 `lib/pinta-workshop-capabilities.ts` define leitor causal 8, gravador 8 e teto nativo 9. A montagem real do Pinta usa esse contrato em Kids, adulto e Arquipélago. O BFF verifica e sela as variantes sem perder dados. Não há flag nem gravador antigo paralelo; o canal legado 6 continua para os contextos isolados que o exigem. Leitura/importação e migração dos documentos anteriores ficam na autoridade comum. A implantação segue a ordem leitor compatível → imagem/serviços → gravador; fonte preparada não equivale a publicação.
@@ -2313,8 +2522,8 @@ memoizadas por request via `React.cache()` — dedup layout×página, sem refres
   `MissionView.cadence` virou `'daily'|'weekly'|'monthly'` — mirror do members. Passthrough puro (o
   BFF não mapeia); a cadência/gating/marcos vivem no members (ver o CLAUDE.md de lá §Missões). Só
   ESTRUTURAL aqui, sem lógica nova.
-- **Proteção de sequência:** `buyStreakFreeze()` (`POST …/streak-freeze/buy` — compra com moedas;
-  sem saldo → 402) + `setVacation(from,to)` (`POST …/vacation` — janela de férias; `null/null` limpa).
+- **Proteção de sequência:** `setVacation(from,to)` (`POST …/vacation` — janela de férias; `null/null`
+  limpa). A compra de protetor (`buyStreakFreeze`) saiu em 28/11/2026 (ver o topo).
 - **Liga semanal:** `getLeagueReadonly()` (`GET …/league/me`). **Board ENRIQUECIDO na vitrine kids
   (07/2026):** `LeagueEntryView` ganhou `photoUrl?`/`levelSlug?`/`firstName?`/`profileId?` (mirror do
   members) — o members hidrata rosto+nível+1º nome de cada colega; `profileId` só p/ perfil PÚBLICO

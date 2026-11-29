@@ -11,7 +11,7 @@ import { Spinner } from '@sistemazero/ui/spinner'
 import { ArrowLeft, Check, Sparkles, Timer, Trophy } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { type ApiError, apiSend } from '../../lib/api'
-import { badgeInfo } from '../../lib/badge-info'
+import { badgeInfo, isStreakBadge } from '../../lib/badge-info'
 import { cn } from '../../lib/cn'
 import type { QuizAttemptResultView, QuizBlock, QuizQuestion, QuizStateView } from '../../lib/types'
 import { ZappyStill } from './mascot'
@@ -171,7 +171,7 @@ function ClassicLessonQuiz({ blockId, content, quizState }: Props) {
               ) : null}
               {result.gamification.badgesUnlocked.map((b) => {
                 const info = badgeInfo(b.slug)
-                if (!info) return null
+                if (!info || (player?.streakHidden && isStreakBadge(b.slug))) return null
                 const Icon = info.icon
                 return (
                   <span

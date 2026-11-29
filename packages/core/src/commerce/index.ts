@@ -1,4 +1,12 @@
 import { z } from 'zod'
+import { MAX_EXTRA_PROFILES_PER_ACCOUNT } from '../family-plan'
+
+/**
+ * Perfis extras por conta pela tela Planos (lote 15, regra adotada 32), o teto da vaga da origem
+ * `extra-profile`. Nasce em `@sistemazero/core/family-plan` (sem zod, o navegador importa de lá) e é
+ * reexportado aqui: os dois subpaths dão o MESMO valor.
+ */
+export { MAX_EXTRA_PROFILES_PER_ACCOUNT }
 
 export const COMMERCE_REF_PATTERN = '^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$'
 export const CAMPAIGN_CODE_PATTERN = '^[a-z0-9-]{4,32}$'
@@ -77,6 +85,29 @@ export const CommerceOriginSchema = z.discriminatedUnion('kind', [
   // marcada "Pode ser vendida na página do produto". O lugar do botão (`place`) viaja AO LADO da
   // origem, nunca dentro dela: a origem identifica a compra, o lugar só alimenta a Origem das vendas.
   z.strictObject({ kind: z.literal('offer'), offerRef }),
+  // A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14): a oferta
+  // é a do plano pelo código (`CODE_PLAN_DEFAULT_OFFER_SLUG`, com a irmã de 6 meses), e o funil
+  // confere a inscrição no `institutions` antes de cobrar. Chave no funil:
+  // `institution-enrollment:<enrollmentId>`.
+  z.strictObject({ kind: z.literal('institution-enrollment'), enrollmentId: z.uuid() }),
+  // A tela Planos (29/11/2026, Famílias e Escolas, lote 15): comprar, trocar, voltar a assinar ou
+  // renovar um plano do grupo. Sem `changeId`, a troca na hora, a compra comum ou a renovação dos 6
+  // meses; com ele, a compra do pedido guardado (`funil.plan_changes`). O funil decide pela cotação
+  // (`planTargetQuote` de `@sistemazero/core/family-plan`). Chaves no funil: `family-plan:<offerRef>`
+  // e `family-plan:<offerRef>:<changeId>`.
+  z.strictObject({
+    kind: z.literal('family-plan'),
+    offerRef,
+    changeId: z.uuid().optional(),
+  }),
+  // O perfil extra (lote 15): a VAGA numerada (perfis extras ativos + 1, do `plan-options`). Duas
+  // abas na mesma vaga dividem a reivindicação e o checkout; aba velha recebe
+  // `EXTRA_PROFILE_SLOT_TAKEN`. A oferta é sempre `perfil-extra-mensal`. Chave no funil:
+  // `extra-profile:<slot>`.
+  z.strictObject({
+    kind: z.literal('extra-profile'),
+    slot: z.number().int().min(1).max(MAX_EXTRA_PROFILES_PER_ACCOUNT),
+  }),
 ])
 export type CommerceOrigin = z.infer<typeof CommerceOriginSchema>
 export interface CommerceContact {
@@ -97,6 +128,42 @@ export interface CommerceOffer {
   accessDurationValue: number | null
   accessDurationUnit: string | null
   maxProfiles: number | null
+}
+
+/**
+ * Os meios de pagamento que uma oferta pode limitar (lote 13, Famílias e Escolas): `content.
+ * paymentMethods` no catálogo. `card` vale para o cartão avulso E para a assinatura recorrente no
+ * cartão. Ausente = todos os meios de hoje (a régua de sempre do checkout: assinatura que não é
+ * anual só no cartão, boleto só na página do funil). Presente = só os listados, conferido no
+ * SERVIDOR do funil antes de qualquer cobrança (página e mini checkout).
+ */
+export const OFFER_PAYMENT_METHODS = ['pix', 'card', 'boleto'] as const
+export type OfferPaymentMethod = (typeof OFFER_PAYMENT_METHODS)[number]
+
+export function isOfferPaymentMethod(value: unknown): value is OfferPaymentMethod {
+  return typeof value === 'string' && (OFFER_PAYMENT_METHODS as readonly string[]).includes(value)
+}
+
+/** Lista válida do campo: de 1 a 3 meios conhecidos, sem repetir. */
+export function isOfferPaymentMethodList(value: unknown): value is OfferPaymentMethod[] {
+  return (
+    Array.isArray(value) &&
+    value.length >= 1 &&
+    value.length <= OFFER_PAYMENT_METHODS.length &&
+    value.every(isOfferPaymentMethod) &&
+    new Set(value).size === value.length
+  )
+}
+
+/** Quantas crianças uma oferta pode SOMAR ao teto da conta (`content.extraProfiles`, o perfil extra). */
+export const OFFER_MAX_EXTRA_PROFILES = 10
+
+/** A oferta aceita o meio? Sem a lista (oferta de hoje), aceita todos. */
+export function offerAllowsPaymentMethod(
+  methods: readonly OfferPaymentMethod[] | null | undefined,
+  method: OfferPaymentMethod,
+): boolean {
+  return !methods || methods.includes(method)
 }
 
 export const CommerceCatalogOfferSchema = z.object({
@@ -130,6 +197,15 @@ export const CommerceCatalogOfferSchema = z.object({
       altOffer: z.object({ slug: offerRef, label: z.string().optional() }).optional(),
       allowsCoupon: z.boolean().optional(),
       pageSellable: z.boolean().optional(),
+      /** Lote 13: só estes meios de pagamento (ausente = todos). */
+      paymentMethods: z
+        .array(z.enum(OFFER_PAYMENT_METHODS))
+        .min(1)
+        .max(OFFER_PAYMENT_METHODS.length)
+        .refine((list) => isOfferPaymentMethodList(list), 'Meio de pagamento repetido.')
+        .optional(),
+      /** Lote 13: crianças que a oferta SOMA ao teto da conta (o perfil extra), de 1 a 10. */
+      extraProfiles: z.number().int().min(1).max(OFFER_MAX_EXTRA_PROFILES).optional(),
     })
     .nullable(),
   includes: z.array(z.object({ productId: z.uuid(), name: z.string(), isPrimary: z.boolean() })),

@@ -1,6 +1,10 @@
 import 'server-only'
 import type { KidsCreatorCapability } from '@sistemazero/core/journey'
-import { hasKidsCapability, kidsJourneyAccess } from '../lib/kids-journey-access'
+import {
+  hasKidsCapability,
+  kidsJourneyAccess,
+  parentAllowsAiChat,
+} from '../lib/kids-journey-access'
 import type { MembersClient } from './clients'
 
 export type KidsCapabilityDecision = 'allowed' | 'locked' | 'unavailable'
@@ -16,6 +20,8 @@ export async function readKidsCapabilities(
     if (result.status !== 200) return 'unavailable'
     const journey = kidsJourneyAccess(result.body)
     if (!journey) return 'unavailable'
+    // A conversa com IA desligada pelos pais fecha o que pede `ai`, sem mexer na Jornada.
+    if (required.includes('ai') && !parentAllowsAiChat(result.body)) return 'locked'
     return required.every((capability) => hasKidsCapability(journey, capability))
       ? 'allowed'
       : 'locked'

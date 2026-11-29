@@ -6,9 +6,9 @@ Este documento orienta as próximas decisões de comunicação do Kids. Em caso 
 
 ## Decisão central
 
-O Sistema Zero Kids oferece **treinamento de habilidades para a vida por meio da criação de jogos**. Programação, jogos, desenho e demais ferramentas dão forma à prática. A conquista que orienta a comunicação é o desenvolvimento da criança; o projeto permite mostrar concretamente o que ela faz para praticar essas habilidades.
+No Sistema Zero Kids, **a criança aprende a pensar criando jogos** (promessa revista em 28/11/2026, na direção de Famílias e Escolas). Criar jogos é o meio; aprender a pensar é o fim. Cada jogo pede que ela planeje, divida um problema grande em partes, pense em passos, teste, corrija o que deu errado e mostre o que fez. A comunicação fala em praticar e em aprender a pensar, nunca em "treino cognitivo", "treinamento de habilidades", "funções executivas" ou ganho garantido: a pesquisa associa programação a essas habilidades, mas não permite prometer resultado para cada criança. Programação, jogos, desenho e demais ferramentas dão forma à prática. A conquista que orienta a comunicação é o desenvolvimento da criança; o projeto permite mostrar concretamente o que ela faz para praticar essas habilidades.
 
-As habilidades incluem autonomia, planejamento e organização, resolução de problemas, persistência diante de dificuldades, criatividade, comunicação e colaboração. Cada afirmação deve ser acompanhada de uma situação observável na experiência. A lista de habilidades não substitui a explicação do processo.
+As habilidades são as seis do Mapa de habilidades: planejar, dividir o problema, pensar em passos, testar e corrigir, persistir, criar e mostrar. Cada afirmação deve ser acompanhada de uma situação observável na experiência. A lista de habilidades não substitui a explicação do processo.
 
 ## Lógica da conversa com a família
 

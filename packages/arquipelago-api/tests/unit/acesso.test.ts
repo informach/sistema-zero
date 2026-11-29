@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { algumaCriancaVe, decidirAcesso, type PoliticaDeAcesso } from '../../src/domain/acesso'
+import {
+  algumaCriancaVe,
+  decidirAcesso,
+  MOTIVO_DO_DEGRAU,
+  type PoliticaDeAcesso,
+} from '../../src/domain/acesso'
 import type { Jogador } from '../../src/domain/jogador'
 
 const crianca: Jogador = {
@@ -88,5 +93,38 @@ describe('alguma criança da família vê o jogo (cartão dos pais)', () => {
   test('a família da equipe vê fora da lista, como os perfis dela no jogo', () => {
     const lista = politica({ modo: 'lista' })
     expect(algumaCriancaVe(lista, { ...familia, equipe: true })).toBe(true)
+  })
+})
+
+describe('degrau da família (lote 12)', () => {
+  test('só instituição e/ou plano pelo código fecha, com o motivo do contrato', () => {
+    expect(decidirAcesso(politica({}), { ...crianca, planoCompleto: false })).toEqual({
+      liberado: false,
+      motivo: MOTIVO_DO_DEGRAU,
+    })
+    expect(MOTIVO_DO_DEGRAU).toBe('publico-desligado')
+  })
+
+  test('degrau completo ou não lido (sem Members) abre como antes', () => {
+    expect(decidirAcesso(politica({}), { ...crianca, planoCompleto: true }).liberado).toBe(true)
+    expect(decidirAcesso(politica({}), crianca).liberado).toBe(true)
+  })
+
+  test('a equipe passa; desligado e lista seguem com os motivos deles', () => {
+    expect(
+      decidirAcesso(politica({}), { ...crianca, equipe: true, planoCompleto: false }).liberado,
+    ).toBe(true)
+    expect(
+      decidirAcesso(politica({ modo: 'desligado' }), { ...crianca, planoCompleto: false }).motivo,
+    ).toBe('desligado')
+  })
+
+  test('cartão dos pais: as crianças herdam o degrau da conta', () => {
+    const familia = { contaId: 'c1', equipe: false, perfis: ['p1', 'p2'] }
+    expect(algumaCriancaVe(politica({}), { ...familia, planoCompleto: false })).toBe(false)
+    expect(algumaCriancaVe(politica({}), { ...familia, planoCompleto: true })).toBe(true)
+    expect(algumaCriancaVe(politica({}), { ...familia, equipe: true, planoCompleto: false })).toBe(
+      true,
+    )
   })
 })

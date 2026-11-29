@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { SKILLS, skillHighlightSentence, skillPracticeText } from '@sistemazero/core/skills'
 import { localDateSaoPaulo } from '../../domain/gamification/gamification'
 import { weekBoundsUtc, weeklyPeriodKey } from '../../domain/gamification/missions'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
@@ -58,10 +59,20 @@ function childSummary(name: string, stats: ChildStatsView): string {
   for (const lesson of stats.learningTopics) {
     lines.push(`   • Explorou em "${lesson.lessonTitle}": ${lesson.topics.join('; ')}`)
   }
+  const practiced = stats.skills ? skillPracticeText(stats.skills.week) : null
+  if (practiced) lines.push(`   • Praticou ${practiced}.`)
   for (const game of stats.games ?? []) {
     lines.push(`   • 🎮 Publicou o jogo "${game.title}" no Mural!`)
   }
   if (lines.length === 1) lines.push('   • Semana tranquila, sem atividade registrada.')
+  const highlight = stats.skills?.highlight
+  if (highlight) {
+    const skill = SKILLS[highlight.skill]
+    lines.push(
+      `   Habilidade da semana: ${skill.title}. ${skillHighlightSentence(name, highlight)}`,
+    )
+    lines.push(`   Como apoiar: ${skill.support}`)
+  }
   if (stats.career?.pendingPublications.length) {
     lines.push('   Próximo passo: publicar os projetos dos cursos já concluídos:')
     for (const course of stats.career.pendingPublications) lines.push(`   • ${course.title}`)

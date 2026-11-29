@@ -13,7 +13,22 @@ const SRC = fileURLToPath(new URL('../../src/', import.meta.url))
 
 /** Chaves com forma de template nos arquivos que chamam o Messaging. */
 const TEMPLATE_LITERAL =
-  /'((?:kids|referrals|challenge|subscription)-[a-z0-9-]+|welcome|new-access)'/g
+  /'((?:kids|referrals|challenge|subscription|plan-change)-[a-z0-9-]+|welcome|new-access)'/g
+
+/**
+ * As chaves que o Funil manda SÓ por e-mail (lote 15: a troca de plano pronta, com o link para a
+ * tela Planos). As outras vão nos dois canais.
+ */
+const EMAIL_ONLY = new Set(['plan-change-ready'])
+
+/** As variáveis declaradas de um template no seed (o Messaging recusa a que faltar). */
+function seededVariables(source: string, key: string): string[] {
+  const start = source.indexOf(`key: '${key}'`)
+  if (start < 0) return []
+  const block = source.slice(start, source.indexOf('\n  },', start))
+  const list = /variables:\s*\[([^\]]*)\]/.exec(block)?.[1] ?? ''
+  return [...list.matchAll(/'([a-z_]+)'/g)].map((m) => m[1] as string)
+}
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -69,10 +84,23 @@ describe('templates do Messaging usados pelo Funil', () => {
 
   test('toda chave usada existe no seed, em e-mail E WhatsApp (o Funil envia nos dois)', () => {
     for (const key of used) {
+      if (EMAIL_ONLY.has(key)) continue
       expect({ key, channels: [...(channels.get(key) ?? [])].sort() }).toEqual({
         key,
         channels: ['email', 'whatsapp'],
       })
     }
+  })
+
+  test('lote 15: a troca de plano pronta só por e-mail, com as variáveis que o ciclo manda', () => {
+    expect(used).toContain('plan-change-ready')
+    for (const key of EMAIL_ONLY) expect(channels.get(key)?.has('email')).toBe(true)
+    // O ciclo (`plan-change-cycle.ts`) manda exatamente estas; o Messaging recusa a que faltar.
+    expect(seededVariables(seed, 'plan-change-ready').sort()).toEqual([
+      'data',
+      'link',
+      'nome',
+      'plano',
+    ])
   })
 })

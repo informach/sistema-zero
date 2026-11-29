@@ -1,0 +1,141 @@
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import { safeEqual } from '@sistemazero/core/security'
+import type { StaffActor } from '../../domain/institution'
+
+const TEAM = new Set<string>(TEAM_ROLES)
+const TEAM_ADMIN = new Set<string>(TEAM_ADMIN_ROLES)
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+/** Quem age sem gateway (dev local com `REQUIRE_ADMIN=false`). */
+const LOCAL_ACTOR_ID = '00000000-0000-0000-0000-000000000000'
+
+type Headers = Record<string, string | undefined>
+
+/**
+ * Defesa em profundidade das rotas da equipe. O RBAC real é do gateway (JWT + roles); aqui
+ * conferimos os `X-Auth-User-*` injetados. FAIL-CLOSED: papel e situação precisam estar
+ * PRESENTES (o gateway sempre injeta os dois; ausente = não passou pelo gateway).
+ */
+export function requireTeam(
+  headers: Headers,
+  requireAdminEnabled: boolean,
+  opts: { admin?: boolean } = {},
+): void {
+  if (!requireAdminEnabled) return
+  const role = headers['x-auth-user-role']
+  const status = headers['x-auth-user-status']
+  if (!role || !status) throw new UnauthorizedError('Autenticação necessária')
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (!(opts.admin ? TEAM_ADMIN : TEAM).has(role))
+    throw new ForbiddenError('Permissão insuficiente')
+}
+
+/** `x-auth-user-name` chega URI-encoded quando tem acento (regra do gateway). */
+export function decodeIdentityHeader(value: string | undefined): string | null {
+  if (!value) return null
+  try {
+    return value.includes('%') ? decodeURIComponent(value) : value
+  } catch {
+    return value
+  }
+}
+
+/** Quem da equipe agiu. Sem o id (só no dev local, sem a conferência) vale o id zerado. */
+export function staffActor(headers: Headers, requireAdminEnabled: boolean): StaffActor {
+  const id = headers['x-auth-user-id']
+  const name = decodeIdentityHeader(headers['x-auth-user-name'])?.slice(0, 160) ?? null
+  if (id && UUID.test(id)) return { id, name }
+  if (!requireAdminEnabled && !id) return { id: LOCAL_ACTOR_ID, name }
+  throw new UnauthorizedError('Autenticação necessária')
+}
+
+/**
+ * Sessões que NÃO aceitam convite (cabeçalhos de identidade que a borda injeta): a de perfil (a
+ * criança, `x-auth-account-id`), a de suporte (a equipe entrando como a pessoa,
+ * `x-auth-impersonator-id`), a do Kids (`x-auth-kids-context`) e a do computador do Marketing.
+ */
+const SESSIONS_THAT_CANNOT_ACCEPT = [
+  'x-auth-account-id',
+  'x-auth-impersonator-id',
+  'x-auth-kids-context',
+  'x-auth-desktop-device-id',
+] as const
+
+/**
+ * A conta que aceita o convite, dos `x-auth-user-*` da borda (JWT de conta ativa, qualquer papel).
+ * Sempre exigida, também no dev local: sem conta e e-mail não há o que aceitar. A borda já recusa
+ * a sessão do Kids; aqui a defesa em profundidade recusa as quatro.
+ */
+export function inviteeAccount(headers: Headers): {
+  userId: string
+  email: string
+  name: string | null
+} {
+  const userId = headers['x-auth-user-id']
+  const email = headers['x-auth-user-email']
+  const status = headers['x-auth-user-status']
+  if (!userId || !UUID.test(userId) || !email || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (SESSIONS_THAT_CANNOT_ACCEPT.some((name) => Boolean(headers[name]))) {
+    throw new ForbiddenError('Aceite o convite entrando com a sua própria conta.')
+  }
+  const name = decodeIdentityHeader(headers['x-auth-user-name'])?.trim().slice(0, 160) || null
+  // O e-mail chega URI-encoded quando tem caractere fora do ASCII (regra da borda, como o nome).
+  return { userId: userId.toLowerCase(), email: decodeIdentityHeader(email) ?? email, name }
+}
+
+/**
+ * A conta da família na inscrição pelo código (lote 14), dos `x-auth-user-*` da borda (JWT de
+ * conta ativa). Passam o responsável do Kids (`x-auth-kids-context: parent`) e a conta adulta.
+ * Recusa a sessão de perfil (`x-auth-account-id`), o aluno do Kids e o computador do Marketing;
+ * com `write`, também a sessão de suporte (a equipe entrando como a família só lê).
+ */
+export function familyAccount(
+  headers: Headers,
+  opts: { write?: boolean } = {},
+): { userId: string } {
+  const userId = headers['x-auth-user-id']
+  const status = headers['x-auth-user-status']
+  if (!userId || !UUID.test(userId) || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (
+    headers['x-auth-account-id'] ||
+    headers['x-auth-desktop-device-id'] ||
+    (headers['x-auth-kids-context'] && headers['x-auth-kids-context'] !== 'parent')
+  ) {
+    throw new ForbiddenError('A inscrição é feita pela conta do responsável.')
+  }
+  if (opts.write && headers['x-auth-impersonator-id']) {
+    throw new ForbiddenError('A sessão de suporte não faz a inscrição pela família.')
+  }
+  return { userId: userId.toLowerCase() }
+}
+
+/**
+ * As rotas internas da inscrição são do funil: a borda re-injeta o `x-consumer-id` AUTENTICADO
+ * (HMAC). Sem o token interno configurado, nenhum consumidor passa (molde do members em
+ * `/internal/commerce/access`).
+ */
+export function requireFunnelConsumer(headers: Headers, internalToken: string | undefined): void {
+  if (!internalToken || headers['x-consumer-id'] !== 'funnel') {
+    throw new ForbiddenError('Consumidor não permitido.')
+  }
+}
+
+/**
+ * Prova de origem do gateway (`x-internal-token`): sem ela, qualquer processo na rede interna
+ * forjaria um admin. Sem `expected` (dev/local) não confere nada.
+ */
+export function assertInternalCaller(
+  provided: string | undefined,
+  expected: string | undefined,
+): void {
+  if (!expected) return
+  if (!provided || !safeEqual(provided, expected)) {
+    throw new UnauthorizedError('Chamada não autorizada (token interno ausente/inválido)')
+  }
+}

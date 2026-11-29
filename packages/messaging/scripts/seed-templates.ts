@@ -1485,6 +1485,59 @@ export const seeds = [
         'Você recebeu este e-mail porque a sua assinatura da Comunidade dos Criadores terminou.',
     }),
   },
+  // Troca de plano pronta (29/11/2026, Famílias e Escolas, lote 15), enviada pelo FUNIL (consumer
+  // `funnel`) na manhã do dia em que o período pago termina e de novo 2 dias depois, para o pedido
+  // guardado na tela Planos. E-mail só. CONTRATO com o funil (`plan-change-cycle`): `nome`,
+  // `plano` (o nome do plano novo), `data` (o fim do período pago, por extenso) e `link` (a tela
+  // Planos do Kids, pelo login do responsável). Copy da seção 9.5 do contrato do lote 15.
+  {
+    key: 'plan-change-ready',
+    channel: 'email' as const,
+    name: 'Troca de plano pronta (e-mail)',
+    subject: 'Sua troca de plano está pronta, {{nome}}',
+    variables: ['nome', 'plano', 'data', 'link'],
+    body: emailLayout({
+      preheader: 'Seu plano foi pago até {{data}}. Assine o {{plano}} para continuar.',
+      title: 'Sua troca está pronta',
+      content: [
+        p(
+          'Olá, {{nome}}. Hoje termina o período pago do seu plano, como você pediu. Para continuar com o {{plano}}, assine pelo link.',
+        ),
+        p('Você digita o cartão de novo. Nos planos pagos no Pix, você gera o código na hora.'),
+        ctaButton('Assinar o {{plano}}', '{{link}}'),
+        divider,
+        small('Se você já assinou, pode ignorar este e-mail.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque pediu uma troca de plano na sua conta.',
+    }),
+  },
+  // Fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15), enviado pelo MEMBERS
+  // (consumer `members`, `SendAccessEndedMessagesService`) quando a mensal pelo código encerra ou
+  // quando os 6 meses vencem sem renovação. E-mail só. CONTRATO com o members: `nome` e `link` (a
+  // tela Planos do Kids, pelo login do responsável). Copy da seção 9.5 do contrato do lote 15.
+  {
+    key: 'code-plan-ended',
+    channel: 'email' as const,
+    name: 'Plano pelo código encerrado (e-mail)',
+    subject: 'O plano pelo código terminou, {{nome}}',
+    variables: ['nome', 'link'],
+    body: emailLayout({
+      preheader: 'O perfil, a Jornada, os projetos e os jogos publicados continuam na conta.',
+      title: 'O plano pelo código terminou',
+      content: [
+        p(
+          'Olá, {{nome}}. O perfil, o posto da Jornada, os projetos e os jogos publicados continuam na conta.',
+        ),
+        p(
+          'Para voltar, assine de novo em Conta, na tela Planos: com a inscrição numa escola ou instituição, pelo preço do código; sem ela, pelo plano completo.',
+        ),
+        ctaButton('Ver os planos', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque o plano pelo código terminou na sua conta.',
+    }),
+  },
   // Perfil Kids que fez 18 anos (20/10/2026), enviado pelo AUTH ao responsável. E-mail só.
   // CONTRATO: `nome` (primeiro nome do responsável), `nome_perfil` e `link` (área adulta).
   {
@@ -2146,6 +2199,42 @@ export const seeds = [
         fallbackLink('{{link}}'),
       ].join('\n'),
       footerNote: 'Você recebeu este e-mail porque abriu um chamado na Ajuda do Sistema Zero.',
+    }),
+  },
+  // Convite para a equipe de uma instituição (Famílias e Escolas, lote 11, 28/11/2026). Enviado
+  // pelo serviço `institutions` (consumer HMAC `institutions`) ao convidar e ao reenviar.
+  // CONTRATO de variáveis (docs/familias-e-escolas/contratos/lote-11-api.md): `instituicao`
+  // (nome), `papel` (rótulo do papel: Gestão, Coordenação, Professor, Profissional) e `link`
+  // (`<COMMUNITY_URL>/convite/instituicao?token=`). Sem artigo antes do nome da instituição
+  // ("Colégio" e "Escola" pedem artigos diferentes). O prazo de 14 dias é o do core.
+  {
+    key: 'institutions-staff-invite',
+    channel: 'email' as const,
+    name: 'Convite para a equipe de uma instituição (e-mail)',
+    subject: '{{instituicao}} convidou você para o Sistema Zero',
+    variables: ['instituicao', 'papel', 'link'],
+    body: emailLayout({
+      preheader: 'Aceite com a conta que você já tem ou crie uma. O convite vale por 14 dias.',
+      title: '{{instituicao}} convidou você',
+      content: [
+        p(
+          '<strong>{{instituicao}}</strong> convidou você para fazer parte da equipe dela no <strong>Sistema Zero</strong>.',
+        ),
+        p(
+          'Pela plataforma, você vai acompanhar as crianças que aprendem a criar jogos com a instituição. O seu papel na equipe: <strong>{{papel}}</strong>.',
+        ),
+        p(
+          'Para aceitar, entre com a conta que você já tem no Sistema Zero. Se ainda não tem, crie uma pelo mesmo botão. Use este e-mail nos dois casos.',
+        ),
+        ctaButton('Aceitar o convite', '{{link}}'),
+        divider,
+        small(
+          'O convite vale por 14 dias. Se não esperava por ele, pode ignorar este e-mail: sem o aceite, nada muda na sua conta.',
+        ),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque {{instituicao}} convidou este endereço para a equipe dela no Sistema Zero.',
     }),
   },
 ]

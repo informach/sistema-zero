@@ -20,6 +20,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleShowcaseDeliveryRepository } from '../../src/infrastructure/persistence/drizzle/showcase-delivery.repository'
 import { DrizzleThreadRepository } from '../../src/infrastructure/persistence/drizzle/thread.repository'
+import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 
 const TEST_DB_NAME = 'sistemazero_test'
 const FALLBACK_URL = 'postgres://postgres:postgres@localhost:5433/sistemazero'
@@ -363,6 +364,178 @@ describe.skipIf(!testDatabaseUrl)('moderação no Postgres real', () => {
     expect(adultLegacy.items).toEqual([
       expect.objectContaining({ id: legacyReportId, spaceAudience: 'unknown' }),
     ])
+  })
+
+  test('retorno da moderação e recurso (lote 7): marca, fecha denúncias, listas, recurso único e visto', async () => {
+    await conn.sql`truncate table hub.appeals, hub.moderation_seen`
+    const now = new Date('2026-11-28T12:00:00Z')
+    const spaceId = randomUUID()
+    const channelId = randomUUID()
+    const threadId = randomUUID()
+    const commentId = randomUUID()
+    const author = randomUUID()
+    const reporter = randomUUID()
+    await conn.db.insert(spaces).values({
+      id: spaceId,
+      slug: spaceId,
+      name: 'Clube',
+      audience: 'kids',
+      accessConfig: { visibility: 'public', courses: [], roles: [] },
+      createdAt: now,
+      updatedAt: now,
+    })
+    await conn.db.insert(channels).values({
+      id: channelId,
+      spaceId,
+      slug: channelId,
+      name: 'Geral',
+      createdAt: now,
+      updatedAt: now,
+    })
+    await conn.db.insert(threads).values({
+      id: threadId,
+      channelId,
+      authorId: author,
+      authorDisplayName: 'Lia',
+      title: 'Meu jogo',
+      slug: `thread-${threadId}`,
+      body: 'corpo',
+      status: 'visible',
+      lastActivityAt: now,
+      createdAt: now,
+    })
+    await conn.db.insert(comments).values({
+      id: commentId,
+      threadId,
+      authorId: author,
+      body: 'um comentário',
+      status: 'visible',
+      createdAt: now,
+    })
+    await moderation.createReport({
+      targetType: 'thread',
+      targetId: threadId,
+      spaceId,
+      spaceAudience: 'kids',
+      reporterId: reporter,
+      reporterAccountId: null,
+      reporterDisplayName: 'Bia',
+      reason: 'título feio',
+      now,
+    })
+    const later = new Date('2026-11-28T13:00:00Z')
+    expect(await threadRepo.setThreadStatus(threadId, 'hidden', ['visible'], later)).toBe('updated')
+    await moderation.recordContentModeration('thread', threadId, 'Palavra que não usamos.', later)
+    await moderation.recordContentModeration('comment', commentId, null, later)
+    expect(
+      await moderation.resolveOpenReportsForTarget('thread', threadId, randomUUID(), later),
+    ).toBe(1)
+    expect(
+      await moderation.resolveOpenReportsForTarget('thread', threadId, randomUUID(), later),
+    ).toBe(0)
+
+    const mine = await moderation.listReportsByReporter(reporter, 20)
+    expect(mine).toEqual([
+      expect.objectContaining({
+        reason: 'título feio',
+        status: 'resolved',
+        outcome: 'removed',
+        contentStatus: 'hidden',
+      }),
+    ])
+    // Sem motivo novo, o motivo dado antes fica.
+    await moderation.recordContentModeration('thread', threadId, null, later)
+    expect(mine[0]?.resolvedAt).toBeInstanceOf(Date)
+
+    const moderated = await moderation.listModeratedByAuthor(author, 20)
+    expect(moderated.map((row) => [row.targetType, row.moderationReason])).toEqual(
+      expect.arrayContaining([
+        ['thread', 'Palavra que não usamos.'],
+        ['comment', null],
+      ]),
+    )
+    expect(moderated[0]?.moderatedAt).toBeInstanceOf(Date)
+
+    const appeal = await moderation.createAppeal({
+      targetType: 'thread',
+      targetId: threadId,
+      spaceId,
+      spaceAudience: 'kids',
+      authorId: author,
+      authorAccountId: null,
+      authorDisplayName: 'Lia',
+      message: 'Era sem querer.',
+      now: later,
+    })
+    expect(appeal?.status).toBe('open')
+    expect(
+      await moderation.createAppeal({
+        targetType: 'thread',
+        targetId: threadId,
+        spaceId,
+        spaceAudience: 'kids',
+        authorId: author,
+        authorAccountId: null,
+        authorDisplayName: 'Lia',
+        message: 'de novo',
+        now: later,
+      }),
+    ).toBeNull()
+    const queue = await moderation.listAppeals({
+      status: 'open',
+      audience: 'kids',
+      limit: 10,
+      offset: 0,
+    })
+    expect(queue.total).toBe(1)
+    expect(queue.items[0]).toMatchObject({
+      message: 'Era sem querer.',
+      moderationReason: 'Palavra que não usamos.',
+      content: { id: threadId, title: 'Meu jogo', status: 'hidden' },
+    })
+    expect(
+      (await moderation.listModeratedByAuthor(author, 20)).find((r) => r.targetType === 'thread')
+        ?.appeal?.status,
+    ).toBe('open')
+    expect(
+      await moderation.resolveAppeal(appeal!.id, 'denied', randomUUID(), 'Não dá.', later),
+    ).toBe(true)
+    expect(await moderation.resolveAppeal(appeal!.id, 'accepted', randomUUID(), null, later)).toBe(
+      false,
+    )
+    expect((await moderation.findAppealById(appeal!.id))?.resolutionNote).toBe('Não dá.')
+    // Só um pedido ACEITO pode ser revisado (o negado não muda).
+    expect(await moderation.reviseAcceptedAppeal(appeal!.id, 'denied', 'x')).toBe(false)
+    expect(await moderation.closeOpenAppealForTarget('thread', threadId, randomUUID(), later)).toBe(
+      false,
+    )
+    const commentAppeal = await moderation.createAppeal({
+      targetType: 'comment',
+      targetId: commentId,
+      spaceId,
+      spaceAudience: 'kids',
+      authorId: author,
+      authorAccountId: null,
+      authorDisplayName: 'Lia',
+      message: 'volta',
+      now: later,
+    })
+    expect(
+      await moderation.closeOpenAppealForTarget('comment', commentId, randomUUID(), later),
+    ).toBe(true)
+    expect((await moderation.findAppealById(commentAppeal!.id))?.status).toBe('denied')
+
+    expect(await moderation.getModerationSeenAt(reporter)).toBeNull()
+    await moderation.markModerationSeen(reporter, later)
+    await moderation.markModerationSeen(reporter, new Date('2026-11-28T14:00:00Z'))
+    expect((await moderation.getModerationSeenAt(reporter))?.toISOString()).toBe(
+      '2026-11-28T14:00:00.000Z',
+    )
+    // A exclusão da conta leva os pedidos de revisão e a marca de "visto" da pessoa.
+    await moderation.markModerationSeen(author, later)
+    await new DrizzleUserDataPurgeRepository(conn.db).purgeForUser([author], randomUUID())
+    expect(await moderation.getModerationSeenAt(author)).toBeNull()
+    expect((await moderation.listAppeals({ limit: 10, offset: 0 })).total).toBe(0)
   })
 
   test('UPDATE condicional impede transição terminal concorrente no adapter Drizzle', async () => {
