@@ -422,7 +422,8 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       if (!source) return failure('Esta oferta não está disponível neste local.', 404)
       const { config } = source
       // O código da inscrição (lote 14): a volta do "Inscrever sem pagar".
-      const enrollmentCode = 'enrollment' in source ? source.enrollment.code : null
+      const enrollment = 'enrollment' in source ? source.enrollment : undefined
+      const enrollmentCode = enrollment?.code ?? null
       if (config.kind === 'gift') {
         if (input.action !== 'inspect' && input.action !== 'redeem')
           return failure('Ação inválida.', 400)
