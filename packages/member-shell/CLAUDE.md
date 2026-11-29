@@ -63,8 +63,9 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
   das criações ganhou `lesson-molda`.
 - Testes: `tests/molda-lesson.test.ts`, `tests/molda-submission-routes.test.ts`,
   `tests/molda-block.test.ts` (fixture `tests/fixtures/molda-block.fixture.tsx`, Molda falso),
-  `lesson-split.test.ts`; no Kids, o bloco Molda de `lesson-draft-cloud.test.ts`. ⚠️ Sem e2e no
-  navegador ainda: o GLB pelo worker e a oficina real na aula não foram exercitados. Medida com o
+  `lesson-split.test.ts`; no Kids, o bloco Molda de `lesson-draft-cloud.test.ts` e, no navegador,
+  o terceiro caso do `e2e:art-slots` (oficina real, envio, GLB pelo worker na aula seguinte e o
+  objetivo de execução no executor). Medida com o
   codificador real: ~100 bytes de GLB por triângulo sem pintura (a "árvore", 784 triângulos, dá 86
   KB), então o teto de 600 KB chega perto de 5 a 6 mil triângulos.
 

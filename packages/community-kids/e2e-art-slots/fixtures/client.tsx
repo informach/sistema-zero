@@ -1,26 +1,35 @@
 // A página do ensaio da vaga de arte: os componentes reais do player da aula e dos blocos de
-// Pinta e de Estúdio do member-shell, com a aula vinda do members (ver `serve.ts`).
+// Pinta, Molda e Estúdio do member-shell, com a aula vinda do members (ver `serve.ts`).
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { MaterialsBlockView } from '@sistemazero/member-shell/components/materials-block'
+import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda-block'
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { lessonStudioProjectId } from '@sistemazero/member-shell/lib/studio-project-id'
 import type {
   DialogueBlock,
   LessonBlockView,
   LessonDetailView,
   MaterialsBlock,
+  MoldaBlock,
   PintaBlock,
   StudioBlock,
 } from '@sistemazero/member-shell/lib/types'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 
-type Fixture = { slug: string; lessonId: string; viewerId: string }
+type Fixture = {
+  slug: string
+  lessonId: string
+  viewerId: string
+  /** As aulas do curso (só no extra "Minha primeira peça", que tem duas). */
+  lessons?: Record<string, string>
+}
 
 function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
   return blocks.map((block) => {
@@ -45,6 +54,15 @@ function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
           blockId={block.id}
           content={content as PintaBlock}
           pintaState={block.pintaState ?? null}
+        />
+      )
+    if (content.kind === 'molda')
+      return (
+        <MoldaBlockView
+          key={block.id}
+          blockId={block.id}
+          content={content as MoldaBlock}
+          moldaState={block.moldaState ?? null}
         />
       )
     if (content.kind === 'studio')
@@ -103,9 +121,105 @@ function Aula({ fixture }: { fixture: Fixture }) {
   )
 }
 
+/** O GLB de um `data:` em base64: o tamanho e os 4 bytes mágicos (`glTF`). */
+function glbDe(dataUrl: string | undefined) {
+  const base64 = dataUrl?.split(',')[1] ?? ''
+  const bytes = Uint8Array.from(atob(base64.slice(0, 8)), (c) => c.charCodeAt(0))
+  const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0
+  return {
+    bytes: (base64.length / 4) * 3 - padding,
+    magic: String.fromCharCode(...bytes.slice(0, 4)),
+  }
+}
+
+/**
+ * Atalhos do ensaio (só desta página), no banco LOCAL que o bloco de Estúdio usa:
+ * - `materiaisDoEstudio`: os materiais do projeto guardado (nome, tipo, origem e o GLB medido);
+ * - `blocosDoGabarito`: troca os BLOCOS do projeto guardado pelos do gabarito, mantendo os
+ *   materiais (o modelo da criança), no lugar de montar os blocos arrastando. Grava como o
+ *   rascunho da conta grava (`lesson-studio-draft.ts`: conferido e `replaceLocalProject`) e roda
+ *   numa página SEM o Estúdio montado (o salvamento dele gravaria por cima).
+ */
+function atalhosDoEnsaio(fixture: Fixture) {
+  const AULA = { namespace: '' } as const
+  async function projetoDaAula(aula: string) {
+    const lessonId = fixture.lessons?.[aula]
+    if (!lessonId) throw new Error(`Aula ausente: ${aula}`)
+    const res = await fetch(
+      `/api/members/courses/${encodeURIComponent(fixture.slug)}/lessons/${encodeURIComponent(lessonId)}`,
+    )
+    const lesson = (await res.json()) as LessonDetailView
+    const block = lesson.blocks.find((b) => (b.content as { kind: string }).kind === 'studio')
+    if (!block) throw new Error(`A ${aula} não tem bloco de Estúdio`)
+    const projectId = lessonStudioProjectId(block.id, fixture.viewerId)
+    const studio = await import('@sistemazero/studio')
+    return {
+      studio,
+      projectId,
+      atual: await studio.loadProjectSnapshotForCloud(projectId, AULA).catch(() => null),
+    }
+  }
+  return {
+    /** A entrega do bloco de Molda da aula aberta, como o members a guardou, lida pelo Molda. */
+    async entregaDoMolda() {
+      const res = await fetch(
+        `/api/members/courses/${encodeURIComponent(fixture.slug)}/lessons/${encodeURIComponent(fixture.lessonId)}`,
+      )
+      const lesson = (await res.json()) as LessonDetailView
+      const block = lesson.blocks.find((b) => (b.content as { kind: string }).kind === 'molda')
+      if (!block) throw new Error('A aula não tem bloco de Molda')
+      const { scene } = (await (
+        await fetch(
+          `/api/members/lessons/${encodeURIComponent(fixture.lessonId)}/blocks/${encodeURIComponent(block.id)}/molda-submission`,
+        )
+      ).json()) as { scene: unknown }
+      const { readSceneDocument, sceneTriangleCount } = await import(
+        '@sistemazero/molda/scene-document'
+      )
+      const read = readSceneDocument(scene)
+      return read.status === 'valid'
+        ? {
+            status: read.status,
+            name: read.document.name,
+            meshes: read.document.nodes.filter((n) => n.kind === 'mesh').length,
+            triangles: sceneTriangleCount(read.document),
+            submitted: block.moldaState?.submitted ?? false,
+          }
+        : { status: read.status }
+    },
+    async materiaisDoEstudio(aula: string) {
+      const { atual } = await projetoDaAula(aula)
+      return (atual?.assets ?? []).map((asset) => ({
+        name: asset.name,
+        kind: asset.kind,
+        source: asset.source ?? null,
+        originalFileName: asset.originalFileName ?? null,
+        dataUrl: asset.dataUrl,
+        ...(asset.kind === 'model3d' ? { glb: glbDe(asset.dataUrl) } : {}),
+      }))
+    },
+    async blocosDoGabarito(aula: string) {
+      const { studio, projectId, atual } = await projetoDaAula(aula)
+      if (!atual) throw new Error('O Estúdio da aula ainda não guardou o projeto neste navegador')
+      const gabarito = (await (await fetch('/gabarito-peca.json')).json()) as Record<
+        string,
+        unknown
+      >
+      const conferido = await studio.validateCloudProjectSnapshot(
+        { ...gabarito, id: projectId, name: atual.name, assets: atual.assets },
+        { expectedId: projectId },
+      )
+      await studio.replaceLocalProject(conferido.project, AULA)
+    },
+  }
+}
+
+export type AtalhosDoEnsaio = ReturnType<typeof atalhosDoEnsaio>
+
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
-const fixture = (await (await fetch('/fixture.json')).json()) as Fixture
+const fixture = (await (await fetch(`/fixture.json${window.location.search}`)).json()) as Fixture
+Object.assign(window, { __ensaio: atalhosDoEnsaio(fixture) })
 createRoot(root).render(
   <main className="kids-aula mx-auto max-w-[1400px] p-4">
     <LessonCopyProvider value={KIDS_LESSON_COPY}>
