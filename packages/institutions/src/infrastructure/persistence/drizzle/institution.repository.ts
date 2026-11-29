@@ -1,11 +1,13 @@
-import type {
-  InstitutionCodeView,
-  InstitutionDetailView,
-  InstitutionKind,
-  InstitutionStaffEntryView,
-  InstitutionView,
+import {
+  type InstitutionCodeView,
+  type InstitutionDetailView,
+  type InstitutionKind,
+  type InstitutionStaffEntryView,
+  type InstitutionView,
+  institutionMuralDefaultOn,
+  MAX_WALL_PARTICIPANTS,
 } from '@sistemazero/core/institutions'
-import { and, asc, count, desc, eq, inArray, ne, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, inArray, isNotNull, isNull, lt, ne, or, sql } from 'drizzle-orm'
 import {
   InstitutionCodeTakenError,
   type InstitutionPatch,
@@ -20,9 +22,16 @@ import {
   type StaffInstitutionRepository,
   type TenantInstitutionRepository,
 } from '../../../domain/institution'
+import type {
+  InstitutionMuralRecord,
+  MuralRepository,
+  MuralSyncSnapshot,
+  MuralTenantRepository,
+  MuralToggleResult,
+} from '../../../domain/mural'
 import type { Database } from './db'
 import { isUniqueViolation } from './pg-errors'
-import { institutionCodes, institutions, invitations, staffEntries } from './schema'
+import { enrollments, institutionCodes, institutions, invitations, staffEntries } from './schema'
 import { type Transaction, withInstitution, withStaff } from './tenant'
 
 type InstitutionRow = typeof institutions.$inferSelect
@@ -79,6 +88,225 @@ function invitationRecord(row: InvitationRow): InvitationRecord {
   }
 }
 
+// ── O mural (lote 17) ───────────────────────────────────────────────────────────────────────
+
+/**
+ * O próximo pedido de sincronização do mural: agora, mas pelo menos 1 ms depois do anterior. A
+ * `version` que vai ao hub é este instante em ms, e o hub ignora a versão igual ou menor que a
+ * guardada: dois pedidos no mesmo milissegundo perderiam o segundo. Colunas sem o nome da tabela:
+ * só entra em `UPDATE institutions.institutions`.
+ */
+export const NEXT_MURAL_SYNC_REQUEST = sql`greatest(now(), "mural_sync_requested_at" + interval '1 millisecond')`
+
+/**
+ * Marca o pedido de sincronização do mural NA transação de quem mudou algo que o mural projeta.
+ * Com `institutionId` (papel da equipe), só aquela instituição; com `null` (papel do ESPAÇO), sem
+ * filtro: a política de linha deixa ver só a própria instituição.
+ */
+export async function markMuralSync(tx: Transaction, institutionId: string | null): Promise<void> {
+  await tx
+    .update(institutions)
+    .set({ muralSyncRequestedAt: NEXT_MURAL_SYNC_REQUEST })
+    .where(institutionId === null ? undefined : eq(institutions.id, institutionId))
+}
+
+/** O hub ainda não recebeu o pedido mais novo. */
+const MURAL_PENDING = or(
+  isNull(institutions.muralSyncedAt),
+  lt(institutions.muralSyncedAt, institutions.muralSyncRequestedAt),
+)
+
+/**
+ * As famílias (contas distintas) com uma inscrição confirmada que autorizou o mural. ⚠️ Com nomes
+ * escritos: dentro de um `sql` no select, o drizzle escreve as colunas SEM a tabela, e o
+ * `institution_id = id` do subselect comparava a inscrição com ela mesma (a bateria pegou).
+ */
+const MURAL_CONSENTS = sql<number>`(select count(distinct e.account_id) from institutions.enrollments e where e.institution_id = "institutions"."id" and e.status = 'confirmada' and e.mural_consent_at is not null)`
+
+const muralStateColumns = {
+  institutionId: institutions.id,
+  kind: institutions.kind,
+  name: institutions.name,
+  status: institutions.status,
+  muralOn: institutions.muralOn,
+  syncedAt: institutions.muralSyncedAt,
+  pending: sql<boolean>`(${MURAL_PENDING})`.mapWith(Boolean),
+  consents: MURAL_CONSENTS.mapWith(Number),
+}
+
+type MuralStateRow = {
+  institutionId: string
+  kind: InstitutionMuralRecord['kind']
+  name: string
+  status: InstitutionMuralRecord['status']
+  muralOn: boolean
+  syncedAt: Date | null
+  pending: boolean
+  consents: number
+}
+
+function muralRecord(row: MuralStateRow): InstitutionMuralRecord {
+  return {
+    institutionId: row.institutionId,
+    kind: row.kind,
+    name: row.name,
+    status: row.status,
+    muralOn: row.muralOn,
+    consents: row.consents,
+    syncedAt: row.syncedAt?.toISOString() ?? null,
+    pendingSync: row.pending,
+  }
+}
+
+/**
+ * Liga ou desliga o mural (só a clínica), com o pedido de sincronização no MESMO UPDATE. O mesmo
+ * valor não grava nada (`changed: false`). `institutionId` nulo = papel do espaço (a política
+ * filtra).
+ */
+async function toggleMural(
+  tx: Transaction,
+  institutionId: string | null,
+  on: boolean,
+): Promise<MuralToggleResult | null> {
+  const scope = institutionId === null ? undefined : eq(institutions.id, institutionId)
+  const updated = await tx
+    .update(institutions)
+    .set({ muralOn: on, muralSyncRequestedAt: NEXT_MURAL_SYNC_REQUEST, updatedAt: sql`now()` })
+    .where(and(scope, eq(institutions.kind, 'clinica'), ne(institutions.muralOn, on)))
+    .returning({ id: institutions.id })
+  const [row] = await tx.select(muralStateColumns).from(institutions).where(scope).limit(1)
+  return row ? { record: muralRecord(row), changed: updated.length > 0 } : null
+}
+
+/**
+ * O instante do pedido como texto ISO com os microssegundos (independe do `DateStyle` e do fuso da
+ * sessão): volta igual ao `markMuralSynced`, sem o arredondamento do `Date` do JavaScript.
+ */
+const REQUESTED_AT_TEXT = sql<string>`to_char(${institutions.muralSyncRequestedAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
+
+/** O mesmo instante em ms (inteiro): a `version` que vai ao hub. */
+const REQUESTED_AT_MS = sql<number>`floor(extract(epoch from ${institutions.muralSyncRequestedAt}) * 1000)::bigint`
+
+/**
+ * A porta do mural pelo lado da equipe e do sistema (papel `institutions_staff`): o bloco do
+ * Admin, o interruptor pela equipe e a sincronização com o hub.
+ */
+export class DrizzleMuralRepository implements MuralRepository {
+  constructor(private readonly db: Database) {}
+
+  muralState(institutionId: string): Promise<InstitutionMuralRecord | null> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .select(muralStateColumns)
+        .from(institutions)
+        .where(eq(institutions.id, institutionId))
+        .limit(1)
+      return row ? muralRecord(row) : null
+    })
+  }
+
+  setMuralOn(institutionId: string, on: boolean): Promise<MuralToggleResult | null> {
+    return withStaff(this.db, (tx) => toggleMural(tx, institutionId, on))
+  }
+
+  muralSnapshot(institutionId: string): Promise<MuralSyncSnapshot | null> {
+    return withStaff(this.db, async (tx) => {
+      const [row] = await tx
+        .select({
+          institutionId: institutions.id,
+          kind: institutions.kind,
+          name: institutions.name,
+          status: institutions.status,
+          muralOn: institutions.muralOn,
+          requestedAt: REQUESTED_AT_TEXT,
+          version: REQUESTED_AT_MS.mapWith(Number),
+          pending: sql<boolean>`(${MURAL_PENDING})`.mapWith(Boolean),
+        })
+        .from(institutions)
+        .where(eq(institutions.id, institutionId))
+        .limit(1)
+      if (!row) return null
+      // Os participantes: perfis distintos das inscrições confirmadas com a autorização. Só a
+      // clínica tem participante (escola e parceira: o vínculo de aluno basta). Um a mais que o
+      // teto diz que a lista foi cortada.
+      const participants =
+        row.kind === 'clinica'
+          ? await tx
+              .selectDistinct({ profileId: enrollments.profileId })
+              .from(enrollments)
+              .where(
+                and(
+                  eq(enrollments.institutionId, institutionId),
+                  eq(enrollments.status, 'confirmada'),
+                  isNotNull(enrollments.muralConsentAt),
+                  isNotNull(enrollments.profileId),
+                ),
+              )
+              .orderBy(asc(enrollments.profileId))
+              .limit(MAX_WALL_PARTICIPANTS + 1)
+          : []
+      const ids = participants.flatMap((p) => (p.profileId ? [p.profileId.toLowerCase()] : []))
+      return {
+        ...row,
+        participants: ids.slice(0, MAX_WALL_PARTICIPANTS),
+        participantsOverflow: ids.length > MAX_WALL_PARTICIPANTS,
+      }
+    })
+  }
+
+  listPendingMuralSync(limit: number): Promise<string[]> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await tx
+        .select({ id: institutions.id })
+        .from(institutions)
+        .where(and(ne(institutions.status, 'preparando'), MURAL_PENDING))
+        .orderBy(asc(institutions.muralSyncRequestedAt), asc(institutions.id))
+        .limit(limit)
+      return rows.map((r) => r.id)
+    })
+  }
+
+  markMuralSynced(institutionId: string, requestedAt: string): Promise<void> {
+    return withStaff(this.db, async (tx) => {
+      await tx
+        .update(institutions)
+        .set({
+          muralSyncedAt: sql`greatest(coalesce("mural_synced_at", ${requestedAt}::timestamptz), ${requestedAt}::timestamptz)`,
+        })
+        .where(eq(institutions.id, institutionId))
+    })
+  }
+}
+
+/**
+ * O mural pelo ESPAÇO de UMA instituição (papel `institutions_tenant`): ler o bloco e ligar ou
+ * desligar. ⚠️ Sem filtro por `institution_id`: quem filtra é a política de linha. O espaço só
+ * escreve `mural_on`, `mural_sync_requested_at` e `updated_at` (permissão por coluna, `0008`).
+ */
+export class DrizzleMuralTenantRepository implements MuralTenantRepository {
+  constructor(
+    private readonly db: Database,
+    readonly institutionId: string,
+  ) {}
+
+  muralState(): Promise<InstitutionMuralRecord | null> {
+    return withInstitution(this.db, this.institutionId, async (tx) => {
+      const [row] = await tx.select(muralStateColumns).from(institutions).limit(1)
+      return row ? muralRecord(row) : null
+    })
+  }
+
+  setMuralOn(on: boolean): Promise<MuralToggleResult | null> {
+    return withInstitution(this.db, this.institutionId, (tx) => toggleMural(tx, null, on))
+  }
+}
+
+/** Fábrica do mural pelo espaço de cada instituição (uma instância por pedido). */
+export function muralTenantFactory(db: Database) {
+  return (institutionId: string): MuralTenantRepository =>
+    new DrizzleMuralTenantRepository(db, institutionId)
+}
+
 /** A porta da equipe do Sistema Zero: toda chamada no papel `institutions_staff`. */
 export class DrizzleStaffInstitutionRepository implements StaffInstitutionRepository {
   constructor(private readonly db: Database) {}
@@ -94,6 +322,8 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
           contractModes: input.contractModes,
           document: input.document,
           createdBy: input.createdBy,
+          // Lote 17: escola e parceira nascem com o mural ligado; a clínica, desligada.
+          muralOn: input.muralOn ?? institutionMuralDefaultOn(input.kind),
         })
         .onConflictDoNothing({ target: institutions.slug })
         .returning()
@@ -149,6 +379,10 @@ export class DrizzleStaffInstitutionRepository implements StaffInstitutionReposi
           ...(patch.name !== undefined ? { name: patch.name } : {}),
           ...(patch.status !== undefined ? { status: patch.status } : {}),
           ...(patch.contractModes !== undefined ? { contractModes: patch.contractModes } : {}),
+          // Lote 17: o nome e a situação vão ao mural do hub (pedido de sincronização junto).
+          ...(patch.name !== undefined || patch.status !== undefined
+            ? { muralSyncRequestedAt: NEXT_MURAL_SYNC_REQUEST }
+            : {}),
           updatedAt: sql`now()`,
         })
         .where(eq(institutions.id, id))

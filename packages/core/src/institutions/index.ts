@@ -7,6 +7,7 @@
 
 import { COURTESY_GRACE_DAYS, type FamilyPlanProductSku } from '../family-tier'
 import { saoPauloDayKey, saoPauloMidnight } from '../time/sao-paulo'
+import type { EnrollmentMuralView } from './walls'
 
 export const INSTITUTION_KINDS = ['escola', 'clinica', 'parceira'] as const
 export type InstitutionKind = (typeof INSTITUTION_KINDS)[number]
@@ -776,6 +777,11 @@ export interface InstitutionEnrollmentView {
   confirmedAt: string | null
   endedAt: string | null
   createdAt: string
+  /**
+   * Lote 17: o mural da clínica e a autorização da família (inscrição `confirmada` de clínica;
+   * `null` nas outras). Ausente = serviço antigo.
+   */
+  mural?: EnrollmentMuralView | null
 }
 
 /** O que a página da inscrição precisa (`GET /institutions/enrollments/options?code=`). */
@@ -1362,3 +1368,8 @@ export function courtesyItemSentence(
     }
   }
 }
+
+// ── O mural de cada instituição (lote 17) ───────────────────────────────────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 15.3). Mora em
+// `walls.ts`, que lê deste arquivo só dentro das funções (o ciclo de import é seguro).
+export * from './walls'

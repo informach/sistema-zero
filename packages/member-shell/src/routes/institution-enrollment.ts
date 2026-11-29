@@ -36,6 +36,10 @@ import { replaceSessionLogin } from './session-login'
  *   do plano de cortesia, repassado ao serviço com o JWT do responsável (o serviço acha a indicação
  *   pelo e-mail da sessão, que a borda injeta). Contrato em
  *   `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seções 3.4 e 6.8.
+ * - `institutionEnrollmentMural` (lote 17, `POST /api/codigo/inscricoes/:id/mural`): a família
+ *   autoriza (ou tira a autorização de) a criança no mural da clínica, `{consent: boolean}`. Quem
+ *   confere a inscrição (da conta, da clínica, confirmada) é o serviço. Contrato em
+ *   `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 10.3 e 12.1.
  * Os erros dos serviços passam com o código e a frase do servidor; o que não for conhecido vira
  * `SERVICE_UNAVAILABLE`. Os atalhos do app embrulham as rotas da inscrição com
  * `requireParentGateAccountOnly`; a mesma régua roda aqui (defesa em profundidade).
@@ -91,6 +95,8 @@ const KNOWN_ERRORS = new Set([
   // A indicação cancelada (ou vencida) no meio do aceite: tentar de novo não adianta.
   'COURTESY_STATE',
   'COURTESY_INVALID',
+  // A autorização do mural numa inscrição que ainda não pode (lote 17, seção 10.3).
+  'MURAL_CONSENT_NOT_ALLOWED',
 ])
 
 /** A resposta de erro de um serviço, como a tela a recebe. */
@@ -148,6 +154,8 @@ const CreateBody = z.object({
 })
 
 const ChildBody = z.object({ profileId: z.uuid() })
+
+const MuralBody = z.strictObject({ consent: z.boolean() })
 
 /** O celular só com os números (DDD incluído); vazio fica de fora. `null` = fora do formato. */
 function phoneDigits(raw: string | undefined): string | undefined | null {
@@ -400,6 +408,28 @@ export function createInstitutionEnrollmentRoutes(deps: InstitutionEnrollmentRou
     },
   }
 
+  /**
+   * A autorização da família no mural da clínica (lote 17, seção 13.4). Mesma régua das outras
+   * escritas: só o responsável, sem perfil e sem suporte, mesma origem, id em uuid.
+   */
+  const institutionEnrollmentMural = {
+    POST: async (req: Request, ctx: IdContext) => {
+      const denied = await family()
+      if (denied) return denied
+      if (!sameOrigin(req)) return fail(403, 'FORBIDDEN', 'Origem não permitida.')
+      const id = await idOf(ctx)
+      if (!id) return fail(404, 'ENROLLMENT_NOT_FOUND')
+      const parsed = MuralBody.safeParse(await readBody(req, 4096))
+      if (!parsed.success) return fail(400, 'INVALID_INPUT')
+      return enrollmentResponse(
+        await deps.gateway.gatewayFetch<{ enrollment?: unknown }>(
+          `/institutions/enrollments/${encodeURIComponent(id)}/mural`,
+          { method: 'POST', body: { consent: parsed.data.consent } },
+        ),
+      )
+    },
+  }
+
   return {
     institutionCodeSignup,
     institutionEnrollments,
@@ -408,5 +438,6 @@ export function createInstitutionEnrollmentRoutes(deps: InstitutionEnrollmentRou
     institutionEnrollmentEnd,
     institutionEnrollmentExistingPlan,
     institutionEnrollmentCourtesy,
+    institutionEnrollmentMural,
   }
 }

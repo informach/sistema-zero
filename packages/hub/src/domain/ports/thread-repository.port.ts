@@ -1,3 +1,4 @@
+import type { InstitutionGrade } from '@sistemazero/core/institutions'
 import type { CursorPos } from '../../application/cursor'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../thread/thread'
 import type { ShowcasePublishedArgs } from './members-gateway.port'
@@ -67,6 +68,19 @@ export interface CreateShowcaseThreadInput {
    * (é assim que "Publicar como jogo novo" passa o vínculo ao post novo).
    */
   showcaseSourceKey?: string | null
+  /** O ano do vínculo do autor, só no mural da escola (lote 17). */
+  authorGrade?: InstitutionGrade | null
+  now: Date
+}
+
+/** Trocar o post de mural (lote 17, seção 4.4): o MESMO registro muda de canal. */
+export interface MoveShowcaseThreadInput {
+  threadId: string
+  /** O post precisa ser do próprio autor (a troca nunca alcança post alheio). */
+  authorId: string
+  toChannelId: string
+  /** O ano do vínculo no mural de destino (só escola; nos outros, `null`). */
+  authorGrade: InstitutionGrade | null
   now: Date
 }
 
@@ -122,6 +136,15 @@ export interface ListThreadsOpts {
   challengeKey?: string | null
   /** Ordem da página; ausente = `activity` (o comportamento de sempre). */
   sort?: ThreadSort
+  /** Só os posts deste ano do autor (mural da escola, lote 17). */
+  grade?: InstitutionGrade | null
+  /** Só os posts deste autor ("Os meus", lote 17). */
+  authorId?: string | null
+  /**
+   * Clínica (lote 17): só os posts de quem é participante AGORA deste servidor. Tirar a
+   * autorização tira da vista os jogos daquela criança.
+   */
+  participantsOfSpace?: string | null
 }
 
 export interface ListCommentsOpts {
@@ -129,6 +152,8 @@ export interface ListCommentsOpts {
   includeAllPending: boolean
   after: CursorPos | null
   limit: number
+  /** Clínica (lote 17): só os comentários de quem é participante agora deste servidor. */
+  participantsOfSpace?: string | null
 }
 
 /**
@@ -222,6 +247,11 @@ export interface ThreadRepository {
     authorId: string,
     limit: number,
     audience?: 'adult' | 'kids',
+    /**
+     * `public` (lote 17, regra adotada 67): só os murais SEM instituição (o perfil público nunca
+     * mostra o jogo do mural da escola ou da clínica). Ausente = todos (os jogos do próprio perfil).
+     */
+    scope?: 'all' | 'public',
   ): Promise<
     Array<{
       title: string
@@ -231,6 +261,17 @@ export interface ThreadRepository {
     }>
   >
   findThreadById(id: string): Promise<Thread | null>
+  /** O post de vitrine do PRÓPRIO autor com aquele link de jogar (qualquer estado), ou `null`. */
+  findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null>
+  /**
+   * Troca o post de mural numa transação, na ordem de trava do `setThreadStatus` (reserva →
+   * conta do Estúdio → reserva → post): o MESMO registro muda de canal (id, `play_id`, capa,
+   * versões, jogadas, chave do projeto e reserva intactos; nada vai à fila de limpeza), entra no
+   * mural novo como novidade, perde a tag do desafio e o fixado; os comentários `visible` e
+   * `pending` viram `hidden` SEM `moderated_at` (ninguém tirou do ar) e as reações do post e dos
+   * comentários são apagadas. Só post `visible` do próprio autor; senão `null`.
+   */
+  moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null>
   /** Post de vitrine (não apagado/recusado) que hoje representa o projeto. */
   findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null>
   /**

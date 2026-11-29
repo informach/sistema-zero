@@ -20,6 +20,8 @@ import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { MissionsPanel } from '@/components/kids/missions-panel'
+import { showChallengeCard } from '@/lib/kids-walls-screens'
+import { getMyWallsReadonly } from '@/server/hub'
 import {
   checkChallengeAccessReadonly,
   getAvatarReadonly,
@@ -45,21 +47,32 @@ export default async function HomePage() {
   // layout (clients.ts memoiza por esse booleano) — uma ÚNICA ida ao gateway por
   // render nesta rota, a mais acessada. Missões antes vinham de um fetch client
   // pós-hidratação (waterfall); agora entram no Promise.all do servidor.
-  const [{ status, body }, gam, missions, avatarRes, showcaseRes, challengeAccess, liveToday] =
-    await Promise.all([
-      listMyCourses(),
-      getGamificationReadonly({ withRanking: true }),
-      getMissionsReadonly(),
-      // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
-      // com a busca do layout — segue 1 ida ao gateway por render).
-      getAvatarReadonly(),
-      // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
-      shell.hub.myShowcaseStatsReadonly().catch(() => null),
-      // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
-      checkChallengeAccessReadonly().catch(() => null),
-      // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
-      loadLiveTodayReadonly(shell.gateway),
-    ])
+  const [
+    { status, body },
+    gam,
+    missions,
+    avatarRes,
+    showcaseRes,
+    challengeAccess,
+    liveToday,
+    walls,
+  ] = await Promise.all([
+    listMyCourses(),
+    getGamificationReadonly({ withRanking: true }),
+    getMissionsReadonly(),
+    // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
+    // com a busca do layout — segue 1 ida ao gateway por render).
+    getAvatarReadonly(),
+    // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
+    shell.hub.myShowcaseStatsReadonly().catch(() => null),
+    // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
+    checkChallengeAccessReadonly().catch(() => null),
+    // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
+    loadLiveTodayReadonly(shell.gateway),
+    // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
+    // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
+    getMyWallsReadonly(),
+  ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = body?.courses ?? []
   // Home = superfície de AÇÃO: só cursos LIBERADOS pela jornada (os travados —
@@ -96,7 +109,8 @@ export default async function HomePage() {
     }).state === 'available' &&
     challengeAccess?.status === 200 &&
     challengeAccess.body?.access?.['clube-dos-criadores'] === true &&
-    challengeAccess.body?.access?.['estudio-completo'] === true
+    challengeAccess.body?.access?.['estudio-completo'] === true &&
+    showChallengeCard(walls)
   const hasCourseActivity = hasAnyCourseActivity(courses)
   const startAvailable = pickContinueCourse(courses) !== null
   const childGuideEnabled = Boolean(user?.activeProfile && user.id)

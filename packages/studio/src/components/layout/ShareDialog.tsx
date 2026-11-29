@@ -11,7 +11,14 @@ import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useStudioPersistence, useStudioRuntimeCapture } from '../../state/studioStores'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
-import type { StudioShareAdapter, StudioShareResult, StudioShareStatus } from '../../studio/share'
+import {
+  STUDIO_CREATORS_WALL_ID,
+  type StudioShareAdapter,
+  type StudioShareResult,
+  type StudioShareStatus,
+  type StudioShareWall,
+  type StudioShareWalls,
+} from '../../studio/share'
 import { Spinner } from './LoadingViews'
 import { ProPublicationHistory } from './ProPublicationHistory'
 
@@ -41,6 +48,31 @@ type Cover =
   | { kind: 'preset' }
   | { kind: 'verified' }
   | { kind: 'current' }
+
+/**
+ * A lista de murais que o host devolveu, conferida (lote 17). Forma estranha = `null`, que o
+ * diálogo trata como sem `walls` (o host publica no mural de sempre). Repetidos saem.
+ */
+function readShareWalls(value: unknown): StudioShareWalls | null {
+  if (typeof value !== 'object' || value === null) return null
+  const raw = (value as { walls?: unknown }).walls
+  if (!Array.isArray(raw)) return null
+  const walls: StudioShareWall[] = []
+  for (const entry of raw) {
+    if (typeof entry !== 'object' || entry === null) continue
+    const { id, name, audience } = entry as Record<string, unknown>
+    if (typeof id !== 'string' || !id || typeof name !== 'string' || !name.trim()) continue
+    if (walls.some((wall) => wall.id === id)) continue
+    walls.push({ id, name: name.trim(), audience: typeof audience === 'string' ? audience : '' })
+  }
+  const defaultWall = (value as { defaultWall?: unknown }).defaultWall
+  return { walls, defaultWall: typeof defaultWall === 'string' ? defaultWall : null }
+}
+
+/** Sem mural escolhido (o host sem `walls`) ou o Mural dos Criadores: os textos de sempre. */
+function isCreatorsWall(wall: StudioShareWall | null): boolean {
+  return wall === null || wall.id === STUDIO_CREATORS_WALL_ID
+}
 
 /**
  * Fluxo de COMPARTILHAR (publicar no Mural) — UX do Studio, I/O do host.
@@ -96,6 +128,11 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const [status, setStatus] = useState<StudioShareStatus | null>(null)
   const [statusLoading, setStatusLoading] = useState(false)
   const [asNewPost, setAsNewPost] = useState(false)
+  // Os murais em que a criança publica (lote 17): `null` = o host não passou `walls` ou a
+  // leitura falhou, e o diálogo é o de sempre. `pickedWall` = a escolha da criança.
+  const [walls, setWalls] = useState<StudioShareWalls | null>(null)
+  const [wallsLoading, setWallsLoading] = useState(false)
+  const [pickedWall, setPickedWall] = useState<string | null>(null)
 
   const fileRef = useRef<HTMLInputElement | null>(null)
   // Gera o rascunho da descrição UMA vez por abertura (quando não há preset).
@@ -141,6 +178,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     setJoinChallenge(false)
     setStatus(null)
     setAsNewPost(false)
+    setWalls(null)
+    setPickedWall(null)
     pendingPublish.current = null
     describeStartedRef.current = false
     publishingRef.current = false
@@ -176,6 +215,20 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
           setStatusLoading(false)
         })
     } else setStatusLoading(false)
+    const loadWalls = adapter?.walls
+    if (loadWalls) {
+      setWallsLoading(true)
+      loadWalls(abort.signal)
+        .then((value) => {
+          if (!abort.signal.aborted) setWalls(readShareWalls(value))
+        })
+        .catch(() => {
+          // Sem a lista, o diálogo é o de sempre e o host publica no mural de sempre.
+        })
+        .finally(() => {
+          if (!abort.signal.aborted) setWallsLoading(false)
+        })
+    } else setWallsLoading(false)
     return () => {
       abort.abort()
       lifecycle.current.open = false
@@ -189,6 +242,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     adapter?.presetDescription,
     adapter?.titleEditable,
     adapter?.status,
+    adapter?.walls,
     store,
   ])
 
@@ -233,7 +287,33 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const titleEditable = adapter.titleEditable ?? true
   /** O projeto já tem post e a criança não pediu um jogo novo: publicar ATUALIZA. */
   const updating = Boolean(status?.published) && !asNewPost
-  const gameUnchanged = updating && status?.unchanged === true
+  // ── Os murais (lote 17) ── `wallList` nulo = sem escolha (o diálogo de sempre).
+  const wallList = walls?.walls ?? null
+  const findWall = (id: string | null | undefined): StudioShareWall | null =>
+    (id ? wallList?.find((wall) => wall.id === id) : undefined) ?? null
+  const currentWallId = status?.published ? (status.wall ?? null) : null
+  // A escolha da criança; senão o mural do post de agora; senão o padrão do host; senão o 1º.
+  const chosenWall: StudioShareWall | null =
+    findWall(pickedWall) ??
+    findWall(currentWallId) ??
+    findWall(walls?.defaultWall) ??
+    wallList?.[0] ??
+    null
+  const noWalls = wallList !== null && wallList.length === 0
+  /** O post de agora está em outro mural: publicar aqui MUDA o jogo de mural. */
+  const wallDiffers =
+    chosenWall !== null && currentWallId !== null && chosenWall.id !== currentWallId
+  const moving = updating && wallDiffers
+  // Mudar de mural já é a mudança: o jogo igual não segura o botão.
+  const gameUnchanged = updating && status?.unchanged === true && !moving
+  const creatorsChosen = isCreatorsWall(chosenWall)
+  // Com uma lista de murais, o pedido diz qual; com só o Mural dos Criadores (e sem troca), vai
+  // o pedido de sempre, sem `wall` (os cursos gravados publicam como antes).
+  const wallForPublish =
+    chosenWall && wallList && (wallList.length > 1 || !creatorsChosen || moving)
+      ? chosenWall.id
+      : undefined
+  const challengeOffered = Boolean(adapter.challenge) && !updating && creatorsChosen
 
   const regenerate = () => {
     const generate = adapter.generateDescription
@@ -336,9 +416,10 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         useAdminCover: cover?.kind === 'preset',
         ...(updating && cover?.kind === 'current' ? { keepCover: true } : {}),
         ...(asNewPost ? { asNewPost: true } : {}),
-        ...(adapter.challenge && joinChallenge && !updating
+        ...(adapter.challenge && joinChallenge && challengeOffered
           ? { challengeKey: adapter.challenge.key }
           : {}),
+        ...(wallForPublish ? { wall: wallForPublish } : {}),
       }
       const identity = JSON.stringify(input)
       if (pendingPublish.current?.lifetime !== lifecycle.current) pendingPublish.current = null
@@ -403,11 +484,41 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     description.trim().length > 0 &&
     cover !== null &&
     !statusLoading &&
+    !wallsLoading &&
+    !noWalls &&
     !gameUnchanged
   // O link com versões: o do post (servidor) ou o guardado no projeto (Pro/Python).
   const publicationId =
     (status?.history ? status.playId : undefined) ?? projectPublicationId(project)
-  const primaryLabel = updating ? t('share.update.action') : t('share.publish')
+  const primaryLabel = moving
+    ? t('share.wall.moveAction')
+    : updating
+      ? t('share.update.action')
+      : t('share.publish')
+  // O título fala do mural escolhido; sem escolha ou nos Criadores, as frases de sempre.
+  const dialogTitle =
+    updating && !moving
+      ? creatorsChosen || !chosenWall
+        ? t('share.update.title')
+        : t('share.update.title.wall', { wall: chosenWall.name })
+      : creatorsChosen || !chosenWall
+        ? t('share.title')
+        : t('share.title.wall', { wall: chosenWall.name })
+  const fromWall = findWall(currentWallId)
+  const moveNote =
+    moving && chosenWall
+      ? fromWall
+        ? t('share.wall.moveNote', { from: fromWall.name, to: chosenWall.name })
+        : t('share.wall.moveNoteUnknown', { to: chosenWall.name })
+      : null
+  const chooseWall = (id: string) => {
+    setPickedWall(id)
+    // "Publicar como jogo novo" só vale no mural do post de agora (o hub recusaria).
+    if (asNewPost && currentWallId !== null && id !== currentWallId) {
+      setAsNewPost(false)
+      if (status?.coverUrl && cover === null) setCover({ kind: 'current' })
+    }
+  }
 
   // Rodapé: sucesso → Fechar; senão → Cancelar + Publicar (gated).
   const footer = result ? (
@@ -425,11 +536,13 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         disabled={!ready || publishing}
         onClick={() => void doPublish()}
         title={
-          gameUnchanged
-            ? (adapter.unchangedMessage ?? t('share.unchanged'))
-            : !ready
-              ? t('share.needAll')
-              : undefined
+          noWalls
+            ? t('share.wall.none')
+            : gameUnchanged
+              ? (adapter.unchangedMessage ?? t('share.unchanged'))
+              : !ready
+                ? t('share.needAll')
+                : undefined
         }
       >
         {publishing ? (
@@ -448,7 +561,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     <Modal
       open={open}
       onClose={publishing ? () => {} : onClose}
-      title={updating ? t('share.update.title') : t('share.title')}
+      title={dialogTitle}
       footer={footer}
     >
       {publicationId && adapter.publication && !asNewPost && (
@@ -462,9 +575,30 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         <div className="space-y-3">
           <p className="flex items-center gap-2 font-medium text-sz-fg">
             <IconCheckCircle className="text-sz-success" />
-            {result.updated ? t('share.success.updatedHeading') : t('share.success.heading')}
+            {result.moved
+              ? t('share.success.movedHeading')
+              : result.updated
+                ? t('share.success.updatedHeading')
+                : t('share.success.heading')}
           </p>
-          <p>{result.updated ? t('share.success.updatedBody') : t('share.success.body')}</p>
+          <p>
+            {result.moved
+              ? t('share.success.movedBody')
+              : result.updated
+                ? t('share.success.updatedBody')
+                : creatorsChosen || !chosenWall
+                  ? t('share.success.body')
+                  : t('share.success.body.wall', { wall: chosenWall.name })}
+          </p>
+          {/* O aviso do host (lote 17): a troca entrou, a atualização do post não. */}
+          {result.notice ? (
+            <p
+              role="status"
+              className="rounded-md border border-sz-warn/40 bg-sz-warn/10 px-3 py-2 text-sz-warn text-xs"
+            >
+              {result.notice}
+            </p>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             {result.muralUrl && (
               <a href={result.muralUrl} target="_blank" rel="noopener noreferrer">
@@ -492,9 +626,27 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         </div>
       ) : (
         <div className="space-y-4">
-          <p className="text-sz-fg-soft text-sm">
-            {updating ? t('share.update.intro') : t('share.intro')}
-          </p>
+          {moving ? null : (
+            <p className="text-sz-fg-soft text-sm">
+              {updating
+                ? t('share.update.intro')
+                : creatorsChosen || !chosenWall
+                  ? t('share.intro')
+                  : t('share.intro.wall', { wall: chosenWall.name })}
+            </p>
+          )}
+          {/* Um mural só, que não é o dos Criadores: quem vê aparece logo abaixo. */}
+          {wallList && wallList.length === 1 && chosenWall && !creatorsChosen && !moving ? (
+            <p className="text-sz-fg-mute text-xs">{chosenWall.audience}</p>
+          ) : null}
+          {noWalls ? (
+            <p
+              role="status"
+              className="rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sz-fg text-sm"
+            >
+              {t('share.wall.none')}
+            </p>
+          ) : null}
           {statusLoading ? (
             <p className="flex items-center gap-1.5 text-sz-fg-mute text-xs" role="status">
               <Spinner className="h-3.5 w-3.5" />
@@ -513,6 +665,37 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
             >
               {adapter.unchangedMessage ?? t('share.unchanged')}
             </p>
+          ) : null}
+
+          {/* Onde publicar (lote 17): só com dois murais ou mais. */}
+          {wallList && wallList.length > 1 ? (
+            <fieldset className="space-y-2">
+              <legend className="mb-1 block font-medium text-sz-fg-soft text-xs">
+                {t('share.wall.heading')}
+              </legend>
+              {wallList.map((wall) => (
+                <label
+                  key={wall.id}
+                  className="flex items-start gap-2 rounded-md border border-sz-border bg-sz-bg px-3 py-2"
+                >
+                  <input
+                    type="radio"
+                    name="share-wall"
+                    value={wall.id}
+                    checked={chosenWall?.id === wall.id}
+                    onChange={() => chooseWall(wall.id)}
+                    disabled={publishing}
+                    className="mt-0.5"
+                  />
+                  <span>
+                    <span className="block font-medium text-sm text-sz-fg">{wall.name}</span>
+                    {wall.audience ? (
+                      <span className="block text-sz-fg-mute text-xs">{wall.audience}</span>
+                    ) : null}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
           ) : null}
 
           {titleEditable ? (
@@ -694,7 +877,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
 
           {/* Desafio do mês (game jam) — só com adapter.challenge (posse Clube+Estúdio).
               Atualizar não muda o desafio: ele fica no mês da 1ª publicação. */}
-          {adapter.challenge && !updating ? (
+          {adapter.challenge && challengeOffered ? (
             <label className="flex items-start gap-2 rounded-md border border-sz-border bg-sz-bg px-3 py-2">
               <input
                 type="checkbox"
@@ -720,11 +903,12 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
             role="alert"
             className="rounded-md border border-sz-warn/40 bg-sz-warn/10 px-3 py-2 text-sz-warn text-xs"
           >
-            {updating ? t('share.update.keeps') : t('share.step.confirm.irreversible')}
+            {moveNote ??
+              (updating ? t('share.update.keeps') : t('share.step.confirm.irreversible'))}
           </p>
 
           {/* Opção escondida do Estúdio Completo: um post NOVO em vez de atualizar. */}
-          {adapter.allowNewPost && status?.published ? (
+          {adapter.allowNewPost && status?.published && !wallDiffers ? (
             <details className="text-sm">
               <summary className="cursor-pointer text-sz-fg-soft text-xs">
                 {t('share.newPost.more')}

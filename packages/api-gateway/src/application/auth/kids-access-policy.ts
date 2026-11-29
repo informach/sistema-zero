@@ -34,6 +34,8 @@ export function kidsMayAccess(
         '/hub/internal/showcase-thread-studio-standalone/update',
         '/hub/internal/showcase-thread-studio/touch',
         '/hub/internal/showcase-source',
+        // Lote 17: trocar o jogo de mural (o hub confere o destino pelo vínculo do token).
+        '/hub/internal/showcase-move',
       ].includes(pathname)
     )
       return true
@@ -81,12 +83,15 @@ export function kidsMayAccess(
         ['/catalog/member-promotions', '/members/commerce/access'].includes(pathname)) ||
       // A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14): o
       // responsável lê as opções, cria, lê, escolhe a criança e encerra; desde o lote 16, também
-      // aceita o plano de cortesia (`/:id/courtesy`). O resto de `/institutions/*` (equipe,
-      // convite, internas e o espaço da instituição) continua fechado; o aluno não alcança nada.
+      // aceita o plano de cortesia (`/:id/courtesy`) e, desde o lote 17, autoriza o mural da
+      // clínica (`/:id/mural`). O resto de `/institutions/*` (equipe, convite, internas e o espaço
+      // da instituição) continua fechado; o aluno não alcança nada.
       (method === 'GET' &&
         /^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36})?$/i.test(pathname)) ||
       (method === 'POST' &&
-        /^\/institutions\/enrollments(?:\/[0-9a-f-]{36}\/(?:child|end|courtesy))?$/i.test(pathname))
+        /^\/institutions\/enrollments(?:\/[0-9a-f-]{36}\/(?:child|end|courtesy|mural))?$/i.test(
+          pathname,
+        ))
     )
   }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false
@@ -99,6 +104,9 @@ export function kidsMayAccess(
       (method === 'GET' && pathname === '/auth/profile-session/siblings')
     )
   }
+  // Lote 17: a moderação do mural da instituição (`/hub/institution/:id/...`) é de quem trabalha
+  // nela, nunca da criança; o prefixo `/hub/` logo abaixo a liberaria.
+  if (/^\/hub\/institution(\/|$)/i.test(pathname)) return false
   return (
     pathname.startsWith('/members/') ||
     pathname.startsWith('/hub/') ||

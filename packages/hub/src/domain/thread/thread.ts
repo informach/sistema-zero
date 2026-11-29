@@ -1,3 +1,16 @@
+import { type InstitutionGrade, WALL_MODERATION_SOURCES } from '@sistemazero/core/institutions'
+
+/**
+ * Quem tirou um COMENTÁRIO do ar (`comments.moderation_source`, texto com CHECK escrito desta
+ * lista): a equipe, a instituição ou, só no hub, a TROCA de mural (lote 17, regra adotada 64). O
+ * comentário escondido pela troca não é moderação: não aparece em "Avisos da equipe" e não tem
+ * pedido de revisão (voltar ao ar o poria num mural onde quem o escreveu não está).
+ */
+export const COMMENT_MODERATION_SOURCES = [...WALL_MODERATION_SOURCES, 'troca'] as const
+export type CommentModerationSource = (typeof COMMENT_MODERATION_SOURCES)[number]
+/** O valor da troca de mural em `comments.moderation_source`. */
+export const COMMENT_HIDDEN_BY_MOVE = 'troca' satisfies CommentModerationSource
+
 export type ContentStatus = 'pending' | 'visible' | 'hidden' | 'deleted' | 'rejected'
 
 /**
@@ -47,6 +60,11 @@ export interface Thread {
    * `null` = nunca atualizado. Não muda `createdAt`, `lastActivityAt` nem a ordem do Mural.
    */
   gameUpdatedAt: Date | null
+  /**
+   * O ano do vínculo do autor (lote 17), gravado só no mural da escola, na criação e na troca de
+   * mural: alimenta o filtro por ano e "de Sofia · 6º ano". `null` fora da escola.
+   */
+  authorGrade: InstitutionGrade | null
   lastActivityAt: Date
   createdAt: Date
   editedAt: Date | null
@@ -67,6 +85,11 @@ export interface Comment {
   authorDisplayName: string | null
   /** Perfil do autor é PÚBLICO (opt-in dos pais, snapshot) — o nome vira link. */
   authorPublic: boolean
+  /**
+   * Escondido pela troca de mural do post (lote 17): não é moderação, não aparece em "Avisos da
+   * equipe" e não aceita pedido de revisão.
+   */
+  hiddenByMove: boolean
   createdAt: Date
   editedAt: Date | null
 }

@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Instituições: o mural e quem tirou do ar (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 5.3, 12.4 e 13.5). A E6
+("Mural da clínica") mora aqui até o Lote 19 (regra adotada 42).
+- **Bloco "Mural"** (`instituicoes/[id]/institution-mural.tsx`), na página da instituição depois
+  da cortesia e antes das pessoas, em TODO tipo. As frases são do core: `muralAdminTexts` (o
+  estado; na clínica com quantas famílias autorizaram, "Nenhuma família autorizou ainda." com
+  zero) e `MURAL_PENDING_SYNC_MESSAGE` ("O mural ainda está sendo preparado.") enquanto
+  `pendingSync`. Só com `toggleable` (o servidor diz: só a clínica) e `canWrite` (Admin) aparece o
+  botão do core ("Ligar o mural da Clínica Girassol" ou "Desligar o mural"), que abre o motivo de
+  10 a 500 (`normalizeStaffEntryReason`, a régua do "Entrar no espaço"; campo
+  `#inst-mural-motivo`, nunca o `#inst-motivo` das entradas). Mudar grava uma entrada da equipe:
+  o bloco chama o `onChanged` e a página relê as entradas. Escola e projeto: só a frase, sem
+  botão. Recusa do servidor mostra a frase e relê o bloco (a releitura pode tirar o botão).
+- **BFF** `api/admin/institutions/[id]/mural` (GET da equipe, POST de Admin; o gateway e o serviço
+  conferem o papel) sobre `server/institutions.ts` (`getInstitutionMural`, `setInstitutionMural`
+  com só `on` e `reason`). `MURAL_NOT_CLINIC` = "Só o mural da clínica liga e desliga."
+  (`FIXED_MESSAGES` em `lib/institutions.ts`).
+- **Moderação:** `HubAppealView.removedBy?` (`WallRemovedBy` do core); o pedido de revisão mostra
+  "Quem tirou do ar: a equipe | a escola | a clínica | o projeto" (`removedByLabel` em
+  `moderacao/moderation-client.tsx`). Campo ausente (hub antigo) ou fora do vocabulário NÃO mostra
+  a linha: melhor não dizer do que dizer "a equipe" sem saber.
+- Testes: `tests/institutions-mural.test.tsx`, o bloco do lote 17 em
+  `tests/institutions-bff.test.ts` e o caso do `removedBy` em
+  `tests/fixtures/moderation-appeals.fixture.tsx` (rodado por `tests/moderation-appeals.test.ts`).
+
 ## Instituições: o plano de cortesia (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 6.8, 10.2, 12.2 e 13.7).

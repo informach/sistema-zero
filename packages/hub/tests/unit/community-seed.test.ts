@@ -18,6 +18,7 @@ function fixture() {
       if (spaces.has(definition.slug)) return false
       spaces.set(definition.slug, {
         ...structuredClone(definition),
+        institution: null,
         sortOrder:
           definition.sortOrder ??
           Math.max(
@@ -40,6 +41,7 @@ function fixture() {
       if (channels.has(key)) return 'exists'
       channels.set(key, {
         ...structuredClone(definition),
+        segment: null,
         sortOrder:
           definition.sortOrder ??
           Math.max(
@@ -106,6 +108,15 @@ test('Hub creates the exact approved structure once and repeats without mutation
     accessConfig: { visibility: 'community_gated', communities: ['adult-mural-dos-criadores'] },
   })
   expect(JSON.stringify([...f.spaces.values()])).not.toContain('visitante')
+  // Lote 17: o seed grava a marca do mural nos dois Murais dos Criadores (e só neles).
+  expect(
+    Object.fromEntries([...f.spaces.values()].map((space) => [space.slug, space.wallKind])),
+  ).toEqual({
+    'clube-dos-criadores': null,
+    'mural-dos-criadores': 'criadores',
+    'mural-dos-criadores-adulto': 'criadores',
+    'clube-dos-criadores-adulto': null,
+  })
   expect(
     [...f.channels.values()].every(
       (channel) => channel.accessConfig === null && channel.requiresApproval === null,

@@ -16,6 +16,7 @@ import {
   NAV_ITEMS,
   type NavChild,
   type NavItem,
+  type NavWalls,
   navMatch,
   openGroupFor,
   visibleChildren,
@@ -162,6 +163,7 @@ export function AppSidebar({
   avatarPhotoUrl = null,
   tools = null,
   arquipelagoLiberado = false,
+  walls = null,
 }: {
   user: SessionUserWithAvatar
   gamification: GamificationMeView | null
@@ -170,6 +172,8 @@ export function AppSidebar({
   /** Ferramentas que a criança PODE abrir. `null` (dado indisponível) mostra todas. */
   tools?: CreativeToolId[] | null
   arquipelagoLiberado?: boolean
+  /** Os murais da criança (lote 17); `null` (leitura falha ou sem perfil) = o menu de hoje. */
+  walls?: NavWalls | null
 }) {
   const pathname = usePathname()
   // Modo foco da aula: o aluno pode esconder o menu p/ ganhar área útil (só em
@@ -217,7 +221,7 @@ export function AppSidebar({
         className="mt-6 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain"
       >
         {visibleNavItems(NAV_ITEMS, arquipelagoLiberado).map((item) => {
-          const filhos = visibleChildren(item, tools)
+          const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
           if (!filhos.length) return <NavLink key={item.href} item={item} active={active} />
           return (

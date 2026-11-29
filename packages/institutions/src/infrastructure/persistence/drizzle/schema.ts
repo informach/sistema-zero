@@ -26,6 +26,7 @@ import {
 } from '@sistemazero/core/institutions'
 import { sql } from 'drizzle-orm'
 import {
+  boolean,
   check,
   date,
   foreignKey,
@@ -72,6 +73,20 @@ export const institutions = institutionsSchema.table(
     createdBy: uuid().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    // ── O mural da instituição (lote 17) ──────────────────────────────────────────────────
+    /**
+     * O interruptor do mural. Escola e parceira nascem ligadas; a clínica, desligada (regra 10):
+     * `institutionMuralDefaultOn` do core, gravado na criação. Só a clínica liga e desliga.
+     */
+    muralOn: boolean().notNull().default(false),
+    /**
+     * O último pedido de sincronização com o hub: toda mudança do que o mural projeta (nome,
+     * situação, interruptor, autorizações) grava aqui, na mesma transação. Sobe pelo menos 1 ms a
+     * cada pedido (a `version` mandada ao hub é este instante em ms e só pode subir).
+     */
+    muralSyncRequestedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    /** O pedido mais novo que o hub já recebeu (`greatest`: nunca volta para trás). */
+    muralSyncedAt: timestamp({ withTimezone: true }),
   },
   (t) => [
     uniqueIndex('institutions_slug_uq').on(t.slug),
@@ -238,6 +253,11 @@ export const enrollments = institutionsSchema.table(
     endedBy: text().$type<InstitutionEnrollmentEndedBy>(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    /**
+     * Lote 17: a família autorizou a criança a participar do mural da clínica (regra 10). Só na
+     * inscrição confirmada (o CHECK); todo caminho que a tira de `confirmada` zera no mesmo UPDATE.
+     */
+    muralConsentAt: timestamp({ withTimezone: true }),
   },
   (t) => [
     index('enrollments_institution_idx').on(t.institutionId, t.createdAt),
@@ -284,6 +304,11 @@ export const enrollments = institutionsSchema.table(
     check(
       'enrollments_birth_check',
       sql`${t.childBirthDate} is null or (${t.status} = 'aguardando_pagamento' and ${t.profileId} is null)`,
+    ),
+    // Lote 17: a autorização do mural só existe na inscrição confirmada (com o perfil).
+    check(
+      'enrollments_mural_consent_check',
+      sql`${t.muralConsentAt} is null or (${t.status} = 'confirmada' and ${t.profileId} is not null)`,
     ),
   ],
 )

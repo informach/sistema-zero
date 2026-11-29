@@ -75,6 +75,13 @@ const EnvSchema = z
     KIDS_COMMUNITY_URL: z.string().url().optional(),
     /** O intervalo do ciclo da cortesia (contagem, aceites, liberações, renovação). `0` desliga. */
     COURTESY_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(900_000),
+
+    // ── O mural de cada instituição (lote 17) ────────────────────────────────────────────────
+    /**
+     * O intervalo do ciclo que empurra ao hub as instituições com a sincronização do mural
+     * pendente (5 min; `0` desliga). Tem padrão no código e não vai ao painel.
+     */
+    MURAL_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(300_000),
   })
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.APP_ENV), {
     message: 'APP_ENV (staging|production) é obrigatório quando NODE_ENV=production',

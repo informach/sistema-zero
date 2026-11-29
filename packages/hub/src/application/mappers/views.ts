@@ -1,3 +1,4 @@
+import type { HubWallInfo } from '@sistemazero/core/institutions'
 import type { Audience } from '../../domain/space/space'
 import {
   type Channel,
@@ -21,6 +22,10 @@ export interface SpacePublicView {
   locked: boolean
   /** Acesso completo permite publicar/comentar/reagir; visitante só lê e joga. */
   canInteract: boolean
+  /** O espaço é um mural (lote 17): o Mural dos Criadores ou o de uma instituição. */
+  wall?: HubWallInfo
+  /** O Clube fechado pela chave dos pais (lote 17, regra adotada 71); vem com `locked: true`. */
+  lockReason?: 'parent'
 }
 
 /** Canal visto pelo aluno. `requiresApproval` é o efetivo (canal ?? space). */

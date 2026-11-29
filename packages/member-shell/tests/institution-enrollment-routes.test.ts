@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  enrollmentMuralOf,
   isCourtesyOfferView,
+  isEnrollmentMuralView,
   isInstitutionEnrollmentOptionsView,
+  isInstitutionEnrollmentView,
 } from '../src/lib/institution-enrollment'
 import type { SessionUser } from '../src/lib/types'
 import {
@@ -594,6 +597,170 @@ describe('lote 16: o guarda das opções com a indicação da cortesia', () => {
     ]) {
       expect(isCourtesyOfferView(courtesy)).toBe(false)
       expect(isInstitutionEnrollmentOptionsView(optionsView({ courtesy }))).toBe(false)
+    }
+  })
+})
+
+describe('lote 17: a autorização do mural da clínica (POST /api/codigo/inscricoes/:id/mural)', () => {
+  const path = `/api/codigo/inscricoes/${enrollmentId}/mural`
+  const confirmed = {
+    ...enrollment,
+    status: 'confirmada',
+    payable: false,
+    child: { profileId, name: 'Theo Lima' },
+    confirmedAt: '2026-11-29T12:05:00.000Z',
+  }
+  const withConsent = {
+    ...confirmed,
+    mural: { on: true, consent: true, consentAt: '2026-11-29T13:00:00.000Z' },
+  }
+  test('repassa ao serviço só o `consent` e devolve a inscrição conferida, com o mural', async () => {
+    const q = setup()
+    q.answers.service = reply({ enrollment: withConsent })
+    const response = await q.routes.institutionEnrollmentMural.POST(
+      post(path, { consent: true }),
+      ctx(enrollmentId),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ enrollment: withConsent })
+    expect(q.fetches).toHaveLength(1)
+    expect(q.fetches[0]?.path).toBe(`/institutions/enrollments/${enrollmentId}/mural`)
+    expect(q.fetches[0]?.opts?.method).toBe('POST')
+    expect(q.fetches[0]?.opts?.body).toEqual({ consent: true })
+    // Tirar a autorização vai igual, com `false`.
+    q.answers.service = reply({
+      enrollment: { ...confirmed, mural: { on: true, consent: false, consentAt: null } },
+    })
+    const removed = await q.routes.institutionEnrollmentMural.POST(
+      post(path, { consent: false }),
+      ctx(enrollmentId),
+    )
+    expect(removed.status).toBe(200)
+    expect(q.fetches[1]?.opts?.body).toEqual({ consent: false })
+  })
+  test('corpo fora do formato não vai ao serviço', async () => {
+    const q = setup()
+    for (const body of [{}, { consent: 'sim' }, { consent: 1 }, { consent: true, extra: 1 }, []]) {
+      const response = await q.routes.institutionEnrollmentMural.POST(
+        post(path, body),
+        ctx(enrollmentId),
+      )
+      expect(response.status).toBe(400)
+      expect(await response.json()).toEqual({ error: { code: 'INVALID_INPUT' } })
+    }
+    expect(q.fetches).toEqual([])
+  })
+  test('MURAL_CONSENT_NOT_ALLOWED passa com o código e a frase do serviço', async () => {
+    const q = setup()
+    const message = 'Esta inscrição ainda não pode autorizar o mural.'
+    q.answers.service = reply({ error: { code: 'MURAL_CONSENT_NOT_ALLOWED', message } }, 409)
+    const response = await q.routes.institutionEnrollmentMural.POST(
+      post(path, { consent: true }),
+      ctx(enrollmentId),
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual({
+      error: { code: 'MURAL_CONSENT_NOT_ALLOWED', message },
+    })
+    // O resto vira "tente de novo", e a resposta fora do formato não chega à tela.
+    q.answers.service = reply({ error: { code: 'QUALQUER' } }, 500)
+    const odd = await q.routes.institutionEnrollmentMural.POST(
+      post(path, { consent: true }),
+      ctx(enrollmentId),
+    )
+    expect(odd.status).toBe(503)
+    q.answers.service = reply({ enrollment: { ...confirmed, mural: { on: 'sim' } } })
+    const torto = await q.routes.institutionEnrollmentMural.POST(
+      post(path, { consent: true }),
+      ctx(enrollmentId),
+    )
+    expect(torto.status).toBe(502)
+  })
+  test('sessão de perfil, da criança e de suporte, outra origem e id torto: recusados sem chamar o serviço', async () => {
+    const q = setup()
+    const sessions: SessionUser[] = [
+      { ...parent, activeProfile: { accountId, name: 'Theo' } },
+      { ...parent, kids: { kind: 'student', sessionId: 's', deviceId: 'd', grantId: 'g' } },
+      { ...parent, act: { sub: 'suporte', mode: 'readonly' } },
+      { ...parent, act: { sub: 'suporte', mode: 'write' } },
+    ]
+    for (const session of sessions) {
+      q.setUser(session)
+      const response = await q.routes.institutionEnrollmentMural.POST(
+        post(path, { consent: true }),
+        ctx(enrollmentId),
+      )
+      expect(response.status).toBe(403)
+    }
+    q.setUser(null)
+    expect(
+      (
+        await q.routes.institutionEnrollmentMural.POST(
+          post(path, { consent: true }),
+          ctx(enrollmentId),
+        )
+      ).status,
+    ).toBe(401)
+    q.setUser(parent)
+    expect(
+      (
+        await q.routes.institutionEnrollmentMural.POST(
+          post(path, { consent: true }, true),
+          ctx(enrollmentId),
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await q.routes.institutionEnrollmentMural.POST(
+          post(path, { consent: true }),
+          ctx('../admin'),
+        )
+      ).status,
+    ).toBe(404)
+    expect(q.fetches).toEqual([])
+    const adult = setup('adult')
+    expect(
+      (
+        await adult.routes.institutionEnrollmentMural.POST(
+          post(path, { consent: true }),
+          ctx(enrollmentId),
+        )
+      ).status,
+    ).toBe(404)
+  })
+})
+
+describe('lote 17: o guarda da inscrição com o mural', () => {
+  test('aceita o mural ausente (o serviço de antes), nulo ou o bloco da clínica', () => {
+    const mural = { on: false, consent: true, consentAt: '2026-11-29T13:00:00.000Z' }
+    expect(isInstitutionEnrollmentView(enrollment)).toBe(true)
+    expect(isInstitutionEnrollmentView({ ...enrollment, mural: null })).toBe(true)
+    const value: unknown = { ...enrollment, mural }
+    expect(isInstitutionEnrollmentView(value)).toBe(true)
+    if (isInstitutionEnrollmentView(value)) expect(enrollmentMuralOf(value)).toEqual(mural)
+    expect(
+      enrollmentMuralOf({
+        ...enrollment,
+        institutionKind: 'clinica',
+        status: 'confirmada',
+        institutionSellsCodePlan: false,
+        mural: null,
+      }),
+    ).toBeNull()
+  })
+  test('recusa o mural fora do formato', () => {
+    for (const mural of [
+      { on: 'sim', consent: false, consentAt: null },
+      { on: true, consent: 'nao', consentAt: null },
+      { on: true, consent: true },
+      { on: true, consent: true, consentAt: 123 },
+      'ligado',
+      [],
+      true,
+    ]) {
+      expect(isEnrollmentMuralView(mural)).toBe(false)
+      expect(isInstitutionEnrollmentView({ ...enrollment, mural })).toBe(false)
     }
   })
 })

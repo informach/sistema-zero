@@ -18,9 +18,10 @@ import type {
   HubSpaceView,
   HubThreadView,
 } from '@/lib/types'
+import type { InstitutionWallSetup } from './kids-institution-wall'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
-import { type MuralSort, sortQuery } from './mural-sort'
+import { type MuralSort, threadsQuery, WALL_FILTER_ALL, type WallFilter } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { useKidsSpaceReport } from './use-kids-space-report'
@@ -57,6 +58,8 @@ export function KidsSpaceViewClient({
   unavailableTitle,
   remixTier = null,
   challenge = null,
+  institutionWall = null,
+  parentOffView,
 }: {
   slug: string
   viewerId: string
@@ -92,6 +95,17 @@ export function KidsSpaceViewClient({
    * `router.refresh()` não re-dispararia a carga. Ausente → recado genérico.
    */
   unavailableTitle?: string
+  /**
+   * O mural de uma instituição (lote 17, tela C4): o cabeçalho e o fim da C4, os filtros por ano
+   * e "Os meus" (no lugar da ordem: sem "Mais jogados") e o cartão com o ano do autor e o "Novo".
+   * Ausente = o Mural dos Criadores e o Clube de sempre.
+   */
+  institutionWall?: InstitutionWallSetup | null
+  /**
+   * A tela quando os pais desligaram o espaço (o Clube, lote 17: `lockReason: 'parent'`). Vence
+   * o `lockedView` (que tem compra): o fechamento é uma escolha da família.
+   */
+  parentOffView?: ReactNode
 }) {
   const isWall = mode === 'wall'
   const [space, setSpace] = useState<HubSpaceView | null>(null)
@@ -125,8 +139,11 @@ export function KidsSpaceViewClient({
 
   // Paginação por cursor — espaços acumulam conversas/respostas além da 1ª página.
   const [sort, setSort] = useState<MuralSort>('activity') // filtros do Mural; recarrega a lista
+  // Os filtros do mural da instituição (lote 17); fora dele, nenhum (a URL de sempre).
+  const [wallFilter, setWallFilter] = useState<WallFilter>(WALL_FILTER_ALL)
+  const activeFilter = institutionWall ? wallFilter : null
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
-  const threadPages = useThreadPages(channel?.id ?? null, sort)
+  const threadPages = useThreadPages(channel?.id ?? null, sort, activeFilter)
   const { threads, restart: restartThreads, isTurn, showFirstPage } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
@@ -248,7 +265,7 @@ export function KidsSpaceViewClient({
       const stale = () => (isCurrent ? !isCurrent() : false) || !isTurn(turn)
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads${sortQuery(sort, '?')}`,
+          `/api/hub/channels/${enc(channelId)}/threads${threadsQuery(sort, activeFilter)}`,
         )
         if (stale()) return
         showFirstPage(page)
@@ -262,7 +279,7 @@ export function KidsSpaceViewClient({
         toast.error((err as ApiError).message ?? 'Falha ao carregar.')
       }
     },
-    [sort, restartThreads, isTurn, showFirstPage],
+    [sort, activeFilter, restartThreads, isTurn, showFirstPage],
   )
 
   // Busca DEDICADA da prateleira do Desafio: `?challenge=<key>` faz o hub devolver SÓ
@@ -475,6 +492,8 @@ export function KidsSpaceViewClient({
   // não liberado". `lockedView` é a tela específica do servidor (Clube/Mural); o
   // `KidsLockedSpace` (genérico) só serve quando há `space` (caso teaser). Vem ANTES do
   // "não encontrado" porque no 403 o `space` é null.
+  // Desligado pelos pais (o Clube, lote 17): a tela neutra, nunca o teaser com compra.
+  if (space?.lockReason === 'parent' && parentOffView) return <>{parentOffView}</>
   if (forbidden || space?.locked) {
     return (
       <>
@@ -497,6 +516,7 @@ export function KidsSpaceViewClient({
       viewerId,
       spaceChannelIds,
       onOpenThreadById: openThreadById,
+      institutionWall,
     },
     navigation: { channels, channel, onSelectChannel: selectChannel },
     discussion: {
@@ -547,6 +567,8 @@ export function KidsSpaceViewClient({
       challenge,
       sort,
       onSortChange: setSort,
+      wallFilter,
+      onWallFilterChange: setWallFilter,
       onOpenThread: openThread,
       threadsHasMore: threadPages.hasMore,
       loadingMoreThreads: threadPages.loadingMore,

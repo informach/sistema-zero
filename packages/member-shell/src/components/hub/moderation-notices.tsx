@@ -1,5 +1,6 @@
 'use client'
 
+import { wallRemovedByPhrase } from '@sistemazero/core/institutions'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { Textarea } from '@sistemazero/ui/textarea'
@@ -29,6 +30,22 @@ const STATUS_TEXT: Partial<Record<Removed['status'], string>> = {
 const day = (iso: string) => new Date(iso).toLocaleDateString('pt-BR')
 
 /**
+ * Quem tirou do ar, quando foi a instituição dona do mural (lote 17): "A escola tirou do ar.",
+ * "A clínica tirou do ar.", "O projeto tirou do ar." A equipe (ou o hub de antes, sem o campo)
+ * fica com o texto de sempre: `null`.
+ */
+export function removedByText(item: Pick<Removed, 'removedBy'>): string | null {
+  return item.removedBy ? wallRemovedByPhrase(item.removedBy) : null
+}
+
+/** A forma mínima que a janela lê (as duas listas); o resto vem do hub como sempre. */
+function isModerationView(value: unknown): value is HubMyModerationView {
+  if (typeof value !== 'object' || value === null) return false
+  const view = value as { reports?: unknown; removed?: unknown }
+  return Array.isArray(view.reports) && Array.isArray(view.removed)
+}
+
+/**
  * "Avisos da equipe" (lote 7): o botão abre as denúncias da pessoa com o desfecho e as publicações
  * dela que a equipe tirou do ar, com o motivo e o pedido de revisão. Some quando não há nada a
  * mostrar ou quando a leitura falha (o Clube e o Mural nunca quebram por causa dele). A bolinha diz
@@ -42,7 +59,11 @@ export function ModerationNotices({ buttonClassName }: { buttonClassName?: strin
     try {
       const res = await fetch('/api/hub/my-moderation', { cache: 'no-store' })
       if (!res.ok) return
-      setView((await res.json()) as HubMyModerationView)
+      const body: unknown = await res.json()
+      // Resposta fora do formato (hub antigo, um proxy no meio) = leitura falha: o botão some, e o
+      // Clube e o Mural nunca quebram por causa dele.
+      if (!isModerationView(body)) return
+      setView(body)
     } catch {
       // Sem os avisos, o botão só não aparece.
     }
@@ -139,6 +160,7 @@ function RemovedItem({ item, onDone }: { item: Removed; onDone: () => Promise<vo
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const fieldId = useId()
+  const byInstitution = removedByText(item)
 
   const send = async () => {
     const text = message.trim()
@@ -179,15 +201,14 @@ function RemovedItem({ item, onDone }: { item: Removed; onDone: () => Promise<vo
         {STATUS_TEXT[item.status] ?? 'Publicação'} em {day(item.moderatedAt)}
       </p>
       <p className="text-muted-foreground">“{item.excerpt}”</p>
-      <p>
-        {item.reason ? (
-          <>
-            <strong>Motivo:</strong> {item.reason}
-          </>
-        ) : (
-          'A equipe não escreveu um motivo.'
-        )}
-      </p>
+      {byInstitution ? <p>{byInstitution}</p> : null}
+      {item.reason ? (
+        <p>
+          <strong>Motivo:</strong> {item.reason}
+        </p>
+      ) : byInstitution ? null : (
+        <p>A equipe não escreveu um motivo.</p>
+      )}
       {item.appeal ? (
         <p>
           {item.appeal.status === 'open'

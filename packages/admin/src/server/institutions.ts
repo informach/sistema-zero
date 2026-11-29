@@ -5,6 +5,7 @@ import type {
   InstitutionCourtesyAdminView,
   InstitutionCourtesyItemView,
   InstitutionDetailView,
+  InstitutionMuralView,
   InstitutionPersonView,
   InstitutionStaffEntryView,
   InstitutionView,
@@ -194,4 +195,22 @@ export function stopInstitutionCourtesy(
     method: 'POST',
     body: {},
   })
+}
+
+// ── O mural da instituição (lote 17) ────────────────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 10.3, 12.4 e 13.5: a
+// leitura é da equipe; ligar e desligar o mural da clínica é de Admin, sempre com o motivo, que o
+// serviço grava como entrada da equipe (o gateway e o serviço conferem o papel).
+
+/** O interruptor do mural, quantas famílias autorizaram (clínica) e se a sincronização está pendente. */
+export function getInstitutionMural(id: string): Promise<GatewayResponse<InstitutionMuralView>> {
+  return gatewayFetch(path(id, '/mural'))
+}
+
+/** Liga ou desliga o mural da clínica, com o motivo (só `on` e `reason` seguem). */
+export function setInstitutionMural(
+  id: string,
+  body: unknown,
+): Promise<GatewayResponse<InstitutionMuralView>> {
+  return gatewayFetch(path(id, '/mural'), { method: 'POST', body: pick(body, ['on', 'reason']) })
 }

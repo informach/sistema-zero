@@ -35,9 +35,17 @@ const TOKEN_DO_CONVITE = 'a'.repeat(43)
 const VINCULO = '33333333-3333-4333-8333-333333333333'
 const inscricoes = '/institutions/enrollments'
 const INSCRICAO = '44444444-4444-4444-8444-444444444444'
+// Lote 17: o token interno do hub (a sincronização do mural e a moderação da instituição).
+const HUB_TOKEN = 'hub-internal-qa-token-16'
+const hubTransforms = [
+  { type: 'header-inject' as const, options: { headers: { 'x-internal-token': HUB_TOKEN } } },
+]
 
 function montar() {
-  const montado = institutionsGatewayFromEnv(env, resilience, () => {}, { authTransforms })
+  const montado = institutionsGatewayFromEnv(env, resilience, () => {}, {
+    authTransforms,
+    hubTransforms,
+  })
   if (!montado) throw new Error('com a URL e o token o serviço deveria existir')
   return montado
 }
@@ -134,6 +142,7 @@ describe('Instituições no gateway', () => {
         'messaging-send',
         'members-webhook-grant-manual',
         'members-internal-code-plan-payers',
+        'hub-internal-institution-wall-sync',
       ],
     })
     // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
@@ -178,6 +187,8 @@ describe('Instituições no gateway', () => {
           name: 'members',
           upstreamGroups: { default: [{ url: 'http://members.local' }] },
         },
+        // Lote 17: a sincronização do mural e a moderação da instituição vão ao hub.
+        hub: { name: 'hub', upstreamGroups: { default: [{ url: 'http://hub.local' }] } },
       },
       routes: montado.routes,
       consumers: montado.consumer ? [montado.consumer] : [],
@@ -693,6 +704,158 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('lote 17: as rotas do mural, cada uma com a auth, o limite e o corpo do contrato', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const equipe = [...TEAM_ROLES]
+    const admins = [...TEAM_ADMIN_ROLES]
+    // O bloco "Mural" da equipe: leitura da equipe; ligar e desligar só admin, com trilha.
+    const lerEquipe = registry.resolve('GET', `${base}/${ID}/mural`, 'v1')?.route
+    expect(lerEquipe).toMatchObject({
+      id: 'institutions-admin-mural-get',
+      service: 'institutions',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { roles: equipe, statuses: ['active'] },
+      rateLimit: { max: 120, by: 'principal' },
+      transforms: tokenInterno,
+    })
+    expect(lerEquipe?.audit).toBeUndefined()
+    const mudarEquipe = registry.resolve('POST', `${base}/${ID}/mural`, 'v1')?.route
+    expect(mudarEquipe).toMatchObject({
+      id: 'institutions-admin-mural-set',
+      service: 'institutions',
+      authorize: { roles: admins, statuses: ['active'] },
+      maxBodyBytes: 4 * 1024,
+      transforms: tokenInterno,
+    })
+    expect(mudarEquipe?.audit).toBeDefined()
+    // O espaço (a coordenação da clínica) e a autorização da família: conta ativa, sem papel.
+    for (const [metodo, caminho, id, max, corpo, prazo] of [
+      [
+        'GET',
+        `/institutions/space/${ID}/mural`,
+        'institutions-space-mural-get',
+        120,
+        undefined,
+        undefined,
+      ],
+      ['POST', `/institutions/space/${ID}/mural`, 'institutions-space-mural-set', 10, 4096, 15_000],
+      [
+        'POST',
+        `${inscricoes}/${INSCRICAO}/mural`,
+        'institutions-enrollment-mural',
+        10,
+        4096,
+        15_000,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      if (metodo === 'POST') expect(rota?.audit).toBeDefined()
+      else expect(rota?.audit).toBeUndefined()
+    }
+    // A sincronização: PUT, HMAC só do institutions, o token interno do HUB, 64 KB.
+    const sync = registry.resolve('PUT', `/hub/internal/institution-walls/${ID}`, 'v1')?.route
+    expect(sync).toMatchObject({
+      id: 'hub-internal-institution-wall-sync',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      },
+      maxBodyBytes: 64 * 1024,
+      rateLimit: { max: 600, by: 'principal' },
+    })
+    expect(sync?.transforms).toEqual(hubTransforms)
+    expect(sync?.authorize).toBeUndefined()
+    expect(INSTITUTIONS_CONSUMER_ROUTE_IDS).toContain('hub-internal-institution-wall-sync')
+    // A moderação da instituição no hub: JWT de conta ativa SEM papel (o hub confere o vínculo),
+    // 4 KB, 60/min, trilha, o token interno do hub.
+    for (const [caminho, id] of [
+      [`/hub/institution/${ID}/threads/${INSCRICAO}/hide`, 'hub-institution-thread-hide'],
+      [`/hub/institution/${ID}/comments/${INSCRICAO}/hide`, 'hub-institution-comment-hide'],
+    ] as const) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('hub')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.maxBodyBytes).toBe(4 * 1024)
+      expect(rota?.rateLimit).toMatchObject({ max: 60, by: 'principal' })
+      expect(rota?.transforms).toEqual(hubTransforms)
+      expect(rota?.audit).toBeDefined()
+    }
+    // Nada a mais: sem GET da sincronização, sem apagar nem aprovar pela instituição.
+    for (const [metodo, caminho] of [
+      ['GET', `/hub/internal/institution-walls/${ID}`],
+      ['POST', `/hub/internal/institution-walls/${ID}`],
+      ['POST', `/hub/institution/${ID}/threads/${INSCRICAO}/delete`],
+      ['POST', `/hub/institution/${ID}/comments/${INSCRICAO}/approve`],
+      ['GET', `/hub/institution/${ID}/threads/${INSCRICAO}/hide`],
+      ['GET', `${inscricoes}/${INSCRICAO}/mural`],
+    ] as const)
+      expect(registry.resolve(metodo, caminho, 'v1')).toBeUndefined()
+    // Sem o token do hub (chamada antiga, sem o 4º argumento), as rotas do hub não injetam nada.
+    const semHub = institutionsGatewayFromEnv(env, resilience, () => {}, { authTransforms })
+    for (const rota of semHub?.routes ?? [])
+      if (rota.service === 'hub') expect(rota.transforms).toEqual([])
+    // Sem INSTITUTIONS_URL, nada novo aparece (a config real só é conferida sem a variável).
+    if (!process.env.INSTITUTIONS_URL) {
+      for (const caminho of ['/hub/internal/institution-walls', '/hub/institution/'])
+        expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
+      expect(realConfig.routes.some((r) => r.pathPattern.endsWith('/mural'))).toBe(false)
+    }
+  })
+
+  test('lote 17: o responsável autoriza o mural; a criança não modera nem sincroniza', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const autorizar = `${inscricoes}/${INSCRICAO}/mural`
+    expect(kidsMayAccess(responsavel, autorizar, 'POST', 'pai')).toBe(true)
+    expect(kidsMayAccess(aluno, autorizar, 'POST', 'crianca')).toBe(false)
+    for (const [metodo, caminho] of [
+      ['GET', autorizar],
+      ['POST', `${inscricoes}/nao-e-uuid/mural`],
+      ['GET', `/institutions/space/${ID}/mural`],
+      ['POST', `/institutions/space/${ID}/mural`],
+      ['GET', `${base}/${ID}/mural`],
+      ['POST', `${base}/${ID}/mural`],
+      ['PUT', `/hub/internal/institution-walls/${ID}`],
+      ['POST', `/hub/institution/${ID}/threads/${INSCRICAO}/hide`],
+      ['POST', `/hub/institution/${ID}/comments/${INSCRICAO}/hide`],
+      ['POST', `/HUB/Institution/${ID}/threads/${INSCRICAO}/hide`],
+      ['POST', `/hub//institution/${ID}/threads/${INSCRICAO}/hide`],
+      ['POST', `/hub/%69nstitution/${ID}/threads/${INSCRICAO}/hide`],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -825,6 +988,7 @@ describe('Instituições na requisição', () => {
               name: 'members',
               upstreamGroups: { default: [{ url: 'http://members.local' }] },
             },
+            hub: { name: 'hub', upstreamGroups: { default: [{ url: 'http://hub.local' }] } },
           },
           routes: [
             ...montado.routes,
@@ -1032,5 +1196,61 @@ describe('Instituições na requisição', () => {
     expect(encaminhado).toBeUndefined()
     // O responsável passa pela política: coberto em kidsMayAccess (a conferência da sessão no Auth
     // não existe neste app de teste).
+  })
+
+  test('lote 17: só o consumidor institutions sincroniza o mural, com o token do hub', async () => {
+    const caminho = `/hub/internal/institution-walls/${ID}`
+    const corpo = JSON.stringify({
+      kind: 'escola',
+      name: 'Colégio Araucária',
+      status: 'em_uso',
+      muralOn: true,
+      participants: [],
+      version: 1,
+    })
+    const ok = await assinado('institutions', HMAC_SECRET, caminho, corpo, 'PUT')
+    expect(ok.status).toBe(200)
+    expect(encaminhado?.url).toBe('http://hub.local')
+    expect(encaminhado?.path).toBe(caminho)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(HUB_TOKEN)
+    expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+    for (const [consumidor, segredo] of [
+      ['outro', OUTRO_CONSUMIDOR],
+      ['funnel', FUNIL_SEGREDO],
+    ] as const) {
+      expect((await assinado(consumidor, segredo, caminho, corpo, 'PUT')).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+    // Um JWT de conta não sincroniza (a rota é só HMAC).
+    expect((await pedir('PUT', caminho, 'admin')).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+  })
+
+  test('lote 17: tirar do ar pela instituição leva o vínculo do token, nunca o do cliente', async () => {
+    const caminho = `/hub/institution/${ID}/threads/${INSCRICAO}/hide`
+    expect((await pedir('POST', caminho)).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+    const professor = await pedir('POST', caminho, 'customer', {
+      inst: [{ i: ID, k: 'escola', r: 'professor' }],
+    })
+    expect(professor.status).toBe(200)
+    expect(encaminhado?.url).toBe('http://hub.local')
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(HUB_TOKEN)
+    expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:professor`)
+    // Sem vínculo no token, o cabeçalho não vai (o hub responde 403 NOT_WALL_STAFF).
+    expect((await pedir('POST', caminho, 'customer')).status).toBe(200)
+    expect(encaminhado?.headers.get('x-auth-institutions')).toBeNull()
+    // O aluno do Kids é recusado pela política, antes de ir ao Auth.
+    const aluno = await pedir('POST', caminho, 'customer', {
+      inst: [{ i: ID, k: 'escola', r: 'aluno', g: 'ef6' }],
+      kids: {
+        kind: 'student',
+        sessionId: crypto.randomUUID(),
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
+      },
+    })
+    expect(aluno.status).toBe(403)
+    expect(encaminhado).toBeUndefined()
   })
 })

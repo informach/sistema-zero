@@ -20,7 +20,8 @@ type Service = GatewayConfigInput['services'][string]
  * internas de vínculo do auth, as duas de perfil do lote 14 (criar o perfil da criança inscrita e
  * conferir o dono), o envio de e-mail do Messaging e, desde o lote 16, a liberação de cada mês da
  * cortesia (`members-webhook-grant-manual`, da config real) e a contagem das famílias pagantes
- * pelo código (`members-internal-code-plan-payers`, daqui). Sem a lista, uma assinatura válida
+ * pelo código (`members-internal-code-plan-payers`, daqui) e, desde o lote 17, a sincronização do
+ * mural no hub (`hub-internal-institution-wall-sync`, daqui). Sem a lista, uma assinatura válida
  * dele alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer, password-tokens…).
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
@@ -32,6 +33,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'messaging-send',
   'members-webhook-grant-manual',
   'members-internal-code-plan-payers',
+  // Lote 17: o estado inteiro da instituição empurrado ao mural do hub.
+  'hub-internal-institution-wall-sync',
 ] as const
 
 /**
@@ -60,6 +63,12 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   (`/institutions/enrollments/:id/courtesy`, o responsável do Kids alcança) e a rota interna do
  *   members que conta as famílias pagantes pelo código (HMAC só do `institutions`, o token interno
  *   do members; mora aqui porque só existe com o serviço).
+ * - O mural de cada instituição (lote 17): o interruptor da equipe e do espaço, a autorização da
+ *   família (`/institutions/enrollments/:id/mural`), a sincronização com o hub
+ *   (`PUT /hub/internal/institution-walls/:institutionId`, HMAC só do `institutions`, o token
+ *   interno do hub) e a moderação da instituição no hub (`/hub/institution/:institutionId/...`,
+ *   JWT de conta ativa sem papel: o hub confere o vínculo do `x-auth-institutions`; o aluno do
+ *   Kids não alcança pelo `kidsMayAccess`). As do hub moram aqui porque só existem com o serviço.
  */
 export function institutionsGateway(opts: {
   url: string
@@ -69,6 +78,8 @@ export function institutionsGateway(opts: {
   authTransforms?: Route['transforms']
   /** Lote 16: o token interno do members (`membersInternalTransforms` da config real). */
   membersTransforms?: Route['transforms']
+  /** Lote 17: o token interno do hub (`hubInternalTransforms` da config real). */
+  hubTransforms?: Route['transforms']
 }): { service: Service; routes: Route[] } {
   const leituraDaEquipe = {
     service: 'institutions',
@@ -142,6 +153,17 @@ export function institutionsGateway(opts: {
     audit: {},
     timeoutMs: 15_000,
     rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  // A moderação do mural da instituição no hub (lote 17): qualquer conta ativa chega; o hub confere
+  // o vínculo do cabeçalho. Corpo `{reason?}` pequeno, com trilha.
+  const moderacaoDoMural = {
+    service: 'hub',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    transforms: opts.hubTransforms ?? [],
+    maxBodyBytes: 4 * 1024,
+    audit: {},
+    rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
   const base = '/institutions/admin/institutions'
   const convites = '/institutions/invitations'
@@ -446,6 +468,80 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 32 * 1024,
         rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
+      // ── O mural de cada instituição (lote 17) ──────────────────────────────────────────────
+      // A família autoriza a criança no mural da clínica (a escrita de sempre da família).
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-enrollment-mural',
+        methods: ['POST'],
+        pathPattern: `${inscricoes}/:id/mural`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      // A equipe lê o bloco "Mural" da instituição; liga e desliga o da clínica só o admin, com o
+      // motivo e a trilha.
+      {
+        ...leituraDaEquipe,
+        id: 'institutions-admin-mural-get',
+        methods: ['GET'],
+        pathPattern: `${base}/:id/mural`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-mural-set',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/mural`,
+        maxBodyBytes: 4 * 1024,
+      },
+      // A coordenação da clínica liga o mural pelo espaço (o serviço confere o vínculo na hora no
+      // auth, por isso o prazo maior).
+      {
+        ...espaco,
+        id: 'institutions-space-mural-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/mural`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-mural-set',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/mural`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      // A sincronização com o hub: o `institutions` empurra o estado inteiro da instituição (até
+      // 1000 perfis autorizados na clínica cabem em 64 KB). HMAC só do consumidor `institutions`,
+      // com o token interno do hub. O ciclo empurra cada instituição pendente: o teto é o
+      // disjuntor do agregado (o serviço é um principal só).
+      {
+        id: 'hub-internal-institution-wall-sync',
+        methods: ['PUT'],
+        pathPattern: '/hub/internal/institution-walls/:institutionId',
+        service: 'hub',
+        auth: {
+          required: true,
+          mode: 'any',
+          strategies: ['hmac'],
+          allowedConsumers: ['institutions'],
+        },
+        transforms: opts.hubTransforms ?? [],
+        maxBodyBytes: 64 * 1024,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // Quem cuida do mural da instituição tira do ar um post ou um comentário dele. JWT de conta
+      // ativa, sem papel na borda: o hub confere o vínculo (gestão, coordenação ou professor na
+      // escola; coordenação na clínica e na parceira) no `x-auth-institutions` e recusa a sessão de
+      // perfil, o Kids e o suporte. Trilha de auditoria (tirar do ar é moderação).
+      {
+        ...moderacaoDoMural,
+        id: 'hub-institution-thread-hide',
+        methods: ['POST'],
+        pathPattern: '/hub/institution/:institutionId/threads/:id/hide',
+      },
+      {
+        ...moderacaoDoMural,
+        id: 'hub-institution-comment-hide',
+        methods: ['POST'],
+        pathPattern: '/hub/institution/:institutionId/comments/:id/hide',
+      },
     ],
   }
 }
@@ -494,7 +590,12 @@ export function institutionsGatewayFromEnv(
   env: Record<string, string | undefined>,
   resilience: Omit<Service, 'name' | 'upstreamGroups'>,
   warn: (message: string) => void = console.warn,
-  extra: { authTransforms?: Route['transforms']; membersTransforms?: Route['transforms'] } = {},
+  extra: {
+    authTransforms?: Route['transforms']
+    membersTransforms?: Route['transforms']
+    /** Lote 17: o token interno do hub (a sincronização do mural e a moderação da instituição). */
+    hubTransforms?: Route['transforms']
+  } = {},
 ): { service: Service; routes: Route[]; consumer?: Consumer } | undefined {
   const url = env.INSTITUTIONS_URL?.trim() ?? ''
   if (!url) return undefined
@@ -531,6 +632,7 @@ export function institutionsGatewayFromEnv(
     resilience,
     authTransforms: extra.authTransforms,
     membersTransforms: extra.membersTransforms,
+    hubTransforms: extra.hubTransforms,
   })
   const consumer = institutionsConsumer(env, warn)
   return consumer ? { ...montado, consumer } : montado

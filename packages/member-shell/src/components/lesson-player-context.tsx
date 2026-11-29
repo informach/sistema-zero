@@ -81,6 +81,12 @@ export interface LessonPlayerContextValue {
    */
   voiceInput?: boolean
   /**
+   * Os murais em que a criança publica (Famílias e Escolas, lote 17): o Compartilhar do bloco
+   * Estúdio da aula mostra "Onde publicar" com dois ou mais. Só o player do Kids passa; sem ela, o
+   * diálogo e o pedido são os de antes (o adulto, o Admin, a oficina ao vivo).
+   */
+  shareWalls?: import('@sistemazero/studio').StudioShareAdapter['walls']
+  /**
    * Onde a resposta do "Preciso de ajuda" aparece. Ausente = os Recados (`/recados/<id>`); nos
    * cursos para pais do Kids (14/11/2026) é a Ajuda da área dos pais.
    */

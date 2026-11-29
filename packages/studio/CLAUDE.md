@@ -1,5 +1,34 @@
 # @sistemazero/studio
 
+## Compartilhar: a escolha do mural (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 4.6, 13.2 e 15.3.
+- **Adapter** (`studio/share.ts`): `walls?(signal)` → `StudioShareWalls {walls: StudioShareWall[]
+  ({id, name, audience}), defaultWall}` (tipos exportados no índice); `StudioSharePublishInput.wall?`,
+  `StudioShareStatus.wall?` (o mural do post de agora), `StudioShareResult.moved?` e
+  `StudioShareResult.notice?` (aviso pronto do host).
+  `STUDIO_CREATORS_WALL_ID` (`mural-dos-criadores`, interno) espelha o `CREATORS_WALL_SLUG` do core
+  (o teste confere: o pacote não importa `@sistemazero/core/institutions` no pedaço do editor).
+- **ShareDialog:** sem `adapter.walls` NADA muda (o adulto, a oficina ao vivo, os testes de antes).
+  Com ele, a lista carrega junto com o `status` (`readShareWalls` confere a forma; leitura que falha
+  ou forma torta = como sem `walls`) e o botão espera a lista. Zero murais: `share.wall.none` e o
+  botão desligado. Um mural: sem escolha; com só o Mural dos Criadores o diálogo e o pedido são os
+  de antes (`share.title`, `share.update.title`, `share.success.body`, sem `wall` no publish); outro
+  mural sozinho usa `share.title.wall`/`share.update.title.wall`/`share.success.body.wall`/
+  `share.intro.wall` e mostra quem vê. Dois ou mais: o `fieldset` "Onde publicar"
+  (`share.wall.heading`, rádio `share-wall` com nome e quem vê), começando no mural do post de agora,
+  senão no `defaultWall`, senão no primeiro; o `wall` vai no publish. O desafio do mês só aparece
+  com o Mural dos Criadores escolhido.
+- **Troca:** o post de agora (`status.wall`) num mural diferente do escolhido = a nota
+  `share.wall.moveNote` (ou `share.wall.moveNoteUnknown` quando o mural de agora não está na lista,
+  por exemplo a clínica que a criança deixou) no lugar do aviso amarelo, sem a intro de atualizar, o
+  botão `share.wall.moveAction` ("Mudar de mural"), o `share.unchanged` NÃO segura o botão e o
+  "Publicar como jogo novo" some (só vale no mural do post de agora; trocar de mural com ele marcado
+  o desmarca). Sucesso com `moved`: `share.success.movedHeading`/`movedBody`; com `notice` (a troca
+  entrou, a atualização do post não), a frase do host aparece embaixo, em `role="status"`.
+- Chaves novas em `pt-BR` e `en` (paridade em `core/i18n/index.test.ts`). Testes:
+  `ShareDialog.test.tsx`, bloco "onde publicar (lote 17)".
+
 ## LG07 — origem da casca e foco no WebKit (29/11/2026)
 
 A página/executor vem sempre de Core classic-shell. Os layouts usam o user-agent só para

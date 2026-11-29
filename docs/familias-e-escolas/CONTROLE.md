@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 16 no push; o próximo é o 17, mural da instituição.
+- **Lote atual:** 17 no push; o próximo é o 18, conjuntos de aulas e motor de tarefa e plano.
 - **Situação:** Lotes 0 a 11 na staging com o CI VERDE (run `46220919006`). Lote 12 no ar (`e76051e37`); o CI dele caiu SÓ num teste do Admin do Lote 11 (`institutions-bff.test.ts`), por vazamento de `mock.module` entre arquivos, consertado em `2b940d0f1`. Lote 13 revisado, indo para o push junto com este controle. O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. ⚠️ Os runs são cancelados quando chega outro push (inclusive de outras sessões): conferir o run do último sha. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).
-- **Próximo passo exato:** conferir o CI do push do Lote 16 (o primeiro a chegar ao fim do typecheck com os Lotes 14, 15 e 16; os anteriores foram cancelados por pushes de outras sessões); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`) e registrar aqui; depois o Lote 17 pela seção dele em `PLANO.md`. Segue pendente o teste de ponta a ponta na staging (convite do Lote 11, inscrição do Lote 14, Planos do Lote 15, cortesia do Lote 16).
-- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 16.
+- **Próximo passo exato:** conferir o CI do push do Lote 17 (que leva também os Lotes 14 a 16, ainda sem um typecheck completo por causa dos cancelamentos); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`) e conferir a marca do Mural dos Criadores depois da `0027`; depois o Lote 18 pela seção dele em `PLANO.md`. Segue pendente o teste de ponta a ponta na staging dos Lotes 11 e 14 a 17.
+- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 17.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -35,8 +35,8 @@
 | 13 | Catálogo e compra | push | `7ea8d54ef` | testes e e2e verdes; typecheck no push do Lote 14 | Nenhuma oferta de hoje mudou (o teste do seed congela as 13 anteriores). Run `46232644666`: suítes e e2e verdes; o typecheck recusou dois `toEqual` do `catalog-seed.test.ts`, consertados no push do Lote 14. Seed NÃO aplicado na staging (o deploy não roda seed). |
 | 14 | Página do código e inscrição (B1, B3, B4, E1) | push | `378b1a876` | testes verdes; typecheck a conferir | E1, B3 e B4; B1 fica para o Lote 28. Os testes passaram no run `46247189900` (no `94c46cf67`, que inclui o lote); os runs seguintes foram cancelados por pushes de outras sessões antes de o typecheck terminar. O build do Kids recusou um tipo do member-shell (`source.enrollment` opcional), consertado por outra sessão em `94c46cf67`. Bateria de isolamento verde em Postgres descartável. Termo do plano pelo código para a Helena conferir. |
 | 15 | Conta e Planos (B8, B9) | push | `3d321857c` | a conferir no push do Lote 16 | Lote de dinheiro. Troca na hora só para subir; o resto vira pedido guardado. O run `46253036145` foi cancelado nas suítes por pushes de outras sessões; o e2e do Kids recusou um tipo em `conta-planos.test.tsx`, consertado por outra sessão (`c51f0a8c6`). Termos do plano pelo código e do perfil extra para a Helena conferir. |
-| 16 | Cortesia e contagem (E6) | revisado | | | A instituição vê só o número de famílias que pagam pelo código. A cada 20, uma cortesia (o plano pelo código mensal, mês a mês). A tela mora no Admin até o Lote 19; a API da instituição fica pronta. Migrations `0005` e `0006` do `institutions`. `KIDS_COMMUNITY_URL` criada no `institutions` da staging. |
-| 17 | Mural da instituição (C4) | a fazer | | | |
+| 16 | Cortesia e contagem (E6) | push | `40bff7974` + `fffc5d54b` | a conferir no push do Lote 17 | A instituição vê só o número de famílias que pagam pelo código; a cada 20, uma cortesia. O run `46261705727` caiu no build do Kids por um tipo no `codigo-cortesia.test.tsx` (consertado em `fffc5d54b`) e por erros de outra sessão (bloco de aula do Molda: `MOLDA_GATE_NOT_SUBMITTED`, conformidade do Molda e o contrato Python do studio-runtime). Os runs seguintes foram cancelados por pushes de outras sessões. `KIDS_COMMUNITY_URL` criada no `institutions` da staging. |
+| 17 | Mural da instituição (C4) | revisado | | | Um servidor do hub por instituição, acesso pelo vínculo (segmento por ano na escola; clínica desligada e com autorização da família), um jogo em um mural só (trocar move o post), a instituição tira do ar, publicar conta para a Jornada, a chave dos pais do Clube no hub. Migrations `0026`/`0027`/`0028` (hub) e `0007`/`0008` (institutions). |
 | 18 | Conjuntos de aulas e motor de tarefa e plano | a fazer | | | |
 | 19 | Área das instituições (D6, E2–E5, B10) | a fazer | | | |
 | 20 | Recados da instituição (B11, C6, D5) | a fazer | | | |
@@ -420,12 +420,25 @@ Contrato em `contratos/lote-16-cortesia.md` (escrito por um agente, revisado aqu
 - [ ] Na staging (com o seed): uma clínica com 20 pagantes (ou a contagem forçada), indicar, aceitar pelo código, a renovação e o fim
 
 ### Lote 17: mural da instituição (C4)
-- [ ] Mural como marca do espaço
-- [ ] Chave dos pais "Deixar <nome> participar do Clube dos Criadores" na aba Limites (coluna `parent_controls.clube`, já criada no Lote 2), valendo no hub
-- [ ] Acesso pelo vínculo, também na publicação Kids
-- [ ] BFF e páginas sem o nome fixo
-- [ ] Trocar de mural
-- [ ] Professor e gestão tiram do ar; conta para a Jornada
+Contrato em `contratos/lote-17-mural.md` (escrito por um agente, revisado aqui). Implementado em três rodadas: o core primeiro, depois dois agentes em paralelo (A: hub, institutions, members e borda; B: member-shell, Kids, studio e Admin). Regras adotadas 58 a 72 em `REGRAS-DE-NEGOCIO.md`.
+- [x] Core: segmentos, slug, papéis, sincronização, murais da criança e os textos do mural (`@sistemazero/core/institutions` por `walls.ts`), `mural?` na vista da inscrição, a frase do Clube
+- [x] Hub: a marca do mural (`0026` gerada, `0027` `--custom`; a lista `SHOWCASE_WALL_SLUGS` em variável saiu), um servidor por instituição e a sincronização pelo `institutions`
+- [x] Hub: acesso pelo vínculo (segmento na escola, clínica com mural ligado e autorização), também na publicação; `GET /hub/my-walls`; fora do perfil público e do desafio
+- [x] Hub: trocar de mural move o post (mesmo link, jogadas, capa e versões; comentários escondidos com marca própria, que não volta por recurso); "jogo novo" só no mural de agora
+- [x] Hub: a instituição tira do ar; `removedBy` em "Avisos da equipe" e nos pedidos de revisão
+- [x] Members e hub: a chave dos pais do Clube valendo no hub (numa verificação separada: falha nas chaves só afeta o Clube)
+- [x] Instituições: interruptor e autorização (`0007` gerada, `0008` `--custom` com FORCE RLS), rotas da família, da equipe e do espaço, o ciclo de sincronização
+- [x] Borda: rotas novas, o módulo das instituições e a política Kids
+- [x] Member-shell e studio: o Compartilhar com a escolha do mural e a troca (sem murais de instituição, o diálogo é o de hoje); BFF sem o nome fixo
+- [x] Kids: a página do mural (C4), o menu, a Comunidade e o Início; a autorização na inscrição; a chave do Clube na aba Limites
+- [x] Admin: o bloco "Mural" e o `removedBy` nos pedidos
+- [x] Bateria de isolamento: o mural no hub caminho por caminho (12 casos, A contra B e C) e as colunas novas do `institutions` em banco de verdade (33 casos; a mutação pegou um defeito real no subselect das famílias autorizadas, corrigido)
+- [x] `code-review` em `high`: 4 importantes e 3 menores, corrigidos. Importantes: (1) trocar de mural com o jogo igual perdia o título, a descrição e a capa novos; (2) o comentário escondido na troca podia voltar por recurso no mural novo; (3) a troca acontecia antes de saber se a atualização daria certo (agora as recusas sem efeito vêm antes, e a falha depois da troca devolve `moved: true` com um aviso); (4) a falha ao ler as chaves dos pais trancava todos os espaços da criança. Menores: a leitura dos murais da criança fora do cache, o `removedBy` fixo na criação do recurso, a lista vazia com filtro
+- ⚠️ **Decisões para a Helena:** (a) regra 66: o `/jogar` do jogo publicado no mural da instituição continua abrindo para quem tem o link; (b) regra 72: o isolamento do mural é da aplicação do hub, provado pela bateria, e não de uma política do banco (a regra 14.2 pede que o banco recuse); (c) regra 64: os comentários não acompanham o jogo na troca de mural
+- ⚠️ Achado da implementação: no Elysia, `t.Optional(t.UnionEnum([...]))` em QUERY chega preenchido com o primeiro valor quando o campo não vem. A frente não usa esse padrão em query (os `UnionEnum` ficam dentro de `t.Array` em corpo, e os filtros de query usam união de literais), conferido em 29/11/2026
+- ⚠️ Resto da revisão: um comentário que a EQUIPE já tinha escondido antes da troca de mural continua com o recurso de sempre; se a equipe aceitar, ele volta no post, agora no mural novo (marcar esses também tiraria o aviso da criança). Migration `0028_comment_move_source` no hub (a marca `troca`).
+- ⚠️ Ressalvas do contrato (seção 18): a E6 e a B10 desenhadas (19); a tela de quem cuida do mural (19); "Ver os jogos do mural" (27); a turma no cartão (24); o Início C2 com o mural e o menu do espaço da escola, o Arquipélago e o Clube por degrau (25); o crachá (21); a auto-publicação antiga só com o Mural dos Criadores; cliente antigo sem `sourceProjectId` pode deixar o mesmo jogo em dois murais; trocar de mural um post da oficina ao vivo não é barrado; conferir na staging a marca do Mural dos Criadores depois da `0027`
+- [ ] Na staging: uma escola e uma clínica em uso, a criança de cada uma vendo só o seu mural, publicar, trocar de mural, a clínica com a autorização da família, a instituição tirando do ar
 
 ### Lote 18: conjuntos de aulas e motor de tarefa e plano
 - [ ] Conjuntos no Admin

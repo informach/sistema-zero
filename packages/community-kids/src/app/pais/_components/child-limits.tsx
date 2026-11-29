@@ -3,7 +3,15 @@
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { BellRing, Clock, Flame, HeartHandshake, MessageCircle, Trophy } from 'lucide-react'
+import {
+  BellRing,
+  Clock,
+  Flame,
+  HeartHandshake,
+  MessageCircle,
+  MessagesSquare,
+  Trophy,
+} from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -12,7 +20,8 @@ import { toast } from 'sonner'
  * para esta criança e gravam ao tocar; se não gravar, voltam ao que eram. Lote 2: a conversa com o
  * Zappy. Lote 3: os dias seguidos e o recado de que a criança sabe que os pais acompanham. Lote 4:
  * o tempo de uso (os últimos 7 dias), o limite por dia e o aviso antes de o tempo acabar. Lote 12:
- * aparecer no ranking (o geral e a liga da semana).
+ * aparecer no ranking (o geral e a liga da semana). Lote 17: participar do Clube dos Criadores
+ * (desligada, o hub fecha o Clube inteiro para esta criança, regra adotada 71).
  */
 export function ChildLimits({ profileId, name }: { profileId: string; name: string }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
@@ -175,6 +184,20 @@ export function ChildLimits({ profileId, name }: { profileId: string; name: stri
           on={controls.ranking}
           busy={saving !== null}
           onChange={(on) => void save({ ranking: on }, 'ranking')}
+        />
+      </section>
+
+      <section aria-labelledby="limites-clube" className="flex flex-col gap-3">
+        <h2 id="limites-clube" className="sz-display font-extrabold text-lg">
+          Clube dos Criadores
+        </h2>
+        <LimitSwitch
+          icon={<MessagesSquare className="size-4" aria-hidden="true" />}
+          label={`Deixar ${name} participar do Clube dos Criadores`}
+          hint={`Desligada, ${name} não vê o Clube nem escreve nele. O que ${name} já escreveu continua lá.`}
+          on={controls.clube}
+          busy={saving !== null}
+          onChange={(on) => void save({ clube: on }, 'clube')}
         />
       </section>
 

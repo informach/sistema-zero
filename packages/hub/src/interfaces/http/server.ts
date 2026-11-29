@@ -13,6 +13,7 @@ import { accountDeletionRoutes } from './routes/account-deletion.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { type AttachmentsRoutesDeps, attachmentsRoutes } from './routes/attachments.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
+import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institution.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
 import { type ModerationRoutesDeps, moderationRoutes } from './routes/moderation.routes'
 import { type ReactionsRoutesDeps, reactionsRoutes } from './routes/reactions.routes'
@@ -39,6 +40,8 @@ export interface HttpDeps {
   webhooks: WebhooksRoutesDeps
   /** S2S direto members→hub (HMAC) — report dos pais. */
   internal: InternalRoutesDeps
+  /** O mural de cada instituição (lote 17): a sincronização e a moderação da instituição. */
+  institution: InstitutionRoutesDeps
 }
 
 /**
@@ -122,4 +125,5 @@ export function createServer(deps: HttpDeps) {
     .use(moderationRoutes(deps.moderation))
     .use(webhooksRoutes(deps.webhooks))
     .use(internalRoutes(deps.internal))
+    .use(institutionRoutes(deps.institution))
 }

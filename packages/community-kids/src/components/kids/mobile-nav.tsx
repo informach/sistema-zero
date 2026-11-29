@@ -17,6 +17,7 @@ import {
   MOBILE_NAV_ITEMS,
   type NavChild,
   type NavItem,
+  type NavWalls,
   navMatch,
   visibleChildren,
   visibleNavItems,
@@ -138,9 +139,12 @@ function NavDrawer({
 export function MobileTabbar({
   tools = null,
   arquipelagoLiberado = false,
+  walls = null,
 }: {
   tools?: CreativeToolId[] | null
   arquipelagoLiberado?: boolean
+  /** Os murais da criança (lote 17); `null` (leitura falha ou sem perfil) = o menu de hoje. */
+  walls?: NavWalls | null
 }) {
   const pathname = usePathname()
   // A gaveta aberta (a aba com destinos por dentro). Fecha ao navegar: no celular a
@@ -167,7 +171,7 @@ export function MobileTabbar({
   }, [])
   const itens = visibleNavItems(MOBILE_NAV_ITEMS, arquipelagoLiberado)
   const aberta = itens.find((item) => item.href === gaveta) ?? null
-  const filhosAbertos = aberta ? visibleChildren(aberta, tools) : []
+  const filhosAbertos = aberta ? visibleChildren(aberta, tools, walls) : []
 
   return (
     <>
@@ -187,7 +191,7 @@ export function MobileTabbar({
         {/* `prefetch={false}`: mesmo motivo da sidebar — rotas `force-dynamic` + gateway numa réplica
           única não aguentam o prefetch de todos os itens a cada página (tempestade de 502/ERR_HTTP2). */}
         {itens.map((item) => {
-          const filhos = visibleChildren(item, tools)
+          const filhos = visibleChildren(item, tools, walls)
           const active = isNavActive(pathname, item.href, navMatch(item))
           const Icon = item.icon
           const conteudo = (

@@ -12,6 +12,8 @@ import {
 import { PublicationStatus } from '@/components/kids/publication-status'
 import { courseBadge } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
+import { courseMuralHref } from '@/lib/kids-walls-screens'
+import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getMyCourse } from '@/server/members'
 import { shell } from '@/server/shell'
 
@@ -48,6 +50,12 @@ export default async function CoursePage({
       ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
       : null
   const deliveryState = delivery?.status === 200 ? delivery.body?.state : null
+  // O "Abrir o Mural" do aviso de publicação (lote 17): o mural da instituição para quem não lê
+  // o Mural dos Criadores pelo degrau da conta. Só lido com o aviso na tela.
+  const muralHref =
+    deliveryState === 'pending' || deliveryState === 'delivered'
+      ? courseMuralHref(await getMyWallsReadonly())
+      : undefined
   const journey = kidsJourneyAccess(gamification?.status === 200 ? gamification.body : null)
   const back = resolveCourseBack(de, course, journey)
   return (
@@ -64,7 +72,7 @@ export default async function CoursePage({
       {/* A régua saiu: quem separa as partes agora é a troca de FAIXA. */}
       {pendingPublication && (deliveryState === 'pending' || deliveryState === 'delivered') ? (
         <KidsBand tone="amarelo">
-          <PublicationStatus state={deliveryState} />
+          <PublicationStatus state={deliveryState} muralHref={muralHref} />
         </KidsBand>
       ) : pendingPublication ? (
         <KidsBand tone="amarelo">

@@ -97,6 +97,14 @@ describe('env', () => {
     expect(dev.KIDS_COMMUNITY_URL).toBeUndefined()
   })
 
+  test('o ciclo do mural tem padrão de 5 min; 0 desliga; negativo não sobe (lote 17)', () => {
+    expect(loadEnv(prodEnv()).MURAL_SYNC_INTERVAL_MS).toBe(300_000)
+    expect(loadEnv(prodEnv({ MURAL_SYNC_INTERVAL_MS: '0' })).MURAL_SYNC_INTERVAL_MS).toBe(0)
+    expect(() => loadEnv(prodEnv({ MURAL_SYNC_INTERVAL_MS: '-1' }))).toThrow(
+      /MURAL_SYNC_INTERVAL_MS/,
+    )
+  })
+
   test('sem DATABASE_URL não sobe', () => {
     expect(() => loadEnv(prodEnv({ DATABASE_URL: '' }))).toThrow(/DATABASE_URL/)
   })

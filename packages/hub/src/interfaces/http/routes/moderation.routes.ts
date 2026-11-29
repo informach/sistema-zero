@@ -24,7 +24,7 @@ const clampLimit = (l: number | undefined) =>
  * obrigatório quebraria os chamadores existentes); trim + teto de 1000 (espelha o
  * members). Corpo ausente/sem `reason` = moderação silenciosa (comportamento antigo).
  */
-function reasonFromBody(body: unknown): string | undefined {
+export function reasonFromBody(body: unknown): string | undefined {
   if (typeof body !== 'object' || body === null) return undefined
   const raw = (body as { reason?: unknown }).reason
   if (typeof raw !== 'string') return undefined

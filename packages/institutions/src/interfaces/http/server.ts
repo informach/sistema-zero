@@ -6,6 +6,7 @@ import { Elysia } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
 import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
+import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import {
   CourtesyCountBusyError,
@@ -42,11 +43,13 @@ import {
   PersonAlreadyActiveError,
   UpstreamUnavailableError,
 } from '../../domain/invitation'
+import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { adminRoutes } from './admin.routes'
 import { courtesyRoutes } from './courtesy.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
+import { muralRoutes } from './mural.routes'
 
 export interface HttpDeps {
   logger: Logger
@@ -60,6 +63,11 @@ export interface HttpDeps {
    * família. Sem ele (testes de antes), essas rotas não existem.
    */
   courtesies?: InstitutionCourtesyService
+  /**
+   * O mural de cada instituição (lote 17): o interruptor (equipe e espaço) e a autorização da
+   * família. Sem ele (testes de antes), essas rotas não existem.
+   */
+  murals?: InstitutionMuralService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -154,6 +162,15 @@ export function createServer(deps: HttpDeps) {
         set.status = enrollmentError.status
         return envelope(enrollmentError.code, (error as Error).message)
       }
+      // Mural (lote 17): códigos do contrato lote-17-mural.md.
+      if (error instanceof MuralNotClinicError) {
+        set.status = 409
+        return envelope('MURAL_NOT_CLINIC', error.message)
+      }
+      if (error instanceof MuralConsentNotAllowedError) {
+        set.status = 409
+        return envelope('MURAL_CONSENT_NOT_ALLOWED', error.message)
+      }
       // Plano de cortesia (lote 16): códigos do contrato lote-16-cortesia.md.
       const courtesyError = courtesyEnvelope(error)
       if (courtesyError) {
@@ -197,6 +214,7 @@ export function createServer(deps: HttpDeps) {
       enrollmentRoutes({
         enrollments: deps.enrollments,
         courtesies: deps.courtesies,
+        murals: deps.murals,
         internalToken: deps.internalToken,
       }),
     )
@@ -216,6 +234,16 @@ export function createServer(deps: HttpDeps) {
     app.use(
       courtesyRoutes({
         courtesies: deps.courtesies,
+        requireAdminEnabled: deps.requireAdminEnabled ?? true,
+        internalToken: deps.internalToken,
+      }),
+    )
+  }
+
+  if (deps.murals) {
+    app.use(
+      muralRoutes({
+        murals: deps.murals,
         requireAdminEnabled: deps.requireAdminEnabled ?? true,
         internalToken: deps.internalToken,
       }),
