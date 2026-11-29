@@ -18,6 +18,9 @@ function extensaoEnsinada(
 ): 'game-2d' | 'game-3d' | 'python-turtle' {
   // A Tartaruga (extra do Construtor, 29/11/2026) é o primeiro curso em Python, com a Turtle.
   if (courseSlug === 'jornada-construtor-extra-2') return 'python-turtle'
+  // Minha primeira peça (extra do Construtor, 29/11/2026): a peça do Molda num jogo 3D (só a aula-2
+  // tem Estúdio; a aula-1 é o bloco de Molda).
+  if (courseSlug === 'jornada-construtor-extra-3') return 'game-3d'
   // A Patrulha Espacial (base 3D do Construtor, 24/11/2026) é toda em 3D.
   if (courseSlug === 'jornada-faisca-base-3d' || courseSlug === 'jornada-construtor-base-3d')
     return 'game-3d'
@@ -73,6 +76,7 @@ test('lesson Studio projects retain their initial blocks and the extension taugh
     'ilha-aula-2.manifesto.json',
     'ilha-aula-3.manifesto.json',
     'inimigo-aula-2.manifesto.json',
+    'minha-peca-aula-2.manifesto.json',
     'moedas-aula-2.manifesto.json',
     'patrulha-espacial-aula-1.manifesto.json',
     'patrulha-espacial-aula-2.manifesto.json',

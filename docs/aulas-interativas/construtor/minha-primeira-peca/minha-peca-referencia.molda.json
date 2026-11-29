@@ -1,0 +1,197 @@
+{
+  "id": "minha-peca-referencia",
+  "name": "minha-peca",
+  "createdAt": 1795953600000,
+  "updatedAt": 1795953600000,
+  "kind": "model",
+  "formatVersion": 2,
+  "paletteId": "arcade",
+  "settings": {
+    "texelsPerUnit": 1,
+    "snap": 1,
+    "mirrorX": false
+  },
+  "nodes": [
+    {
+      "id": "foguete-001",
+      "name": "Corpo",
+      "parentId": null,
+      "transform": {
+        "kind": "trs",
+        "translation": [0, 1.6, 0],
+        "rotation": [0, 0, 0, 1],
+        "scale": [0.6, 1.2, 0.6]
+      },
+      "hidden": false,
+      "locked": false,
+      "pivot": [0, -1, 0],
+      "kind": "mesh",
+      "geometryId": "foguete-002",
+      "materialId": "foguete-003"
+    },
+    {
+      "id": "foguete-004",
+      "name": "Ponta",
+      "parentId": null,
+      "transform": {
+        "kind": "trs",
+        "translation": [0, 3.4, 0],
+        "rotation": [0, 0, 0, 1],
+        "scale": [0.6, 0.6, 0.6]
+      },
+      "hidden": false,
+      "locked": false,
+      "pivot": [0, -1, 0],
+      "kind": "mesh",
+      "geometryId": "foguete-005",
+      "materialId": "foguete-006"
+    },
+    {
+      "id": "foguete-007",
+      "name": "Janela",
+      "parentId": null,
+      "transform": {
+        "kind": "trs",
+        "translation": [0, 2.1, 0.5],
+        "rotation": [0, 0, 0, 1],
+        "scale": [0.25, 0.25, 0.25]
+      },
+      "hidden": false,
+      "locked": false,
+      "pivot": [0, -1, 0],
+      "kind": "mesh",
+      "geometryId": "foguete-008",
+      "materialId": "foguete-009"
+    },
+    {
+      "id": "foguete-010",
+      "name": "Aleta",
+      "parentId": null,
+      "transform": {
+        "kind": "trs",
+        "translation": [0.8, 0.6, 0],
+        "rotation": [0, 0, 0, 1],
+        "scale": [0.2, 0.6, 0.4]
+      },
+      "hidden": false,
+      "locked": false,
+      "pivot": [0, -1, 0],
+      "kind": "mesh",
+      "geometryId": "foguete-011",
+      "materialId": "foguete-012"
+    },
+    {
+      "id": "foguete-013",
+      "name": "Aleta 2",
+      "parentId": null,
+      "transform": {
+        "kind": "trs",
+        "translation": [-0.8, 0.6, 0],
+        "rotation": [0, 1, 0, 0],
+        "scale": [0.2, 0.6, 0.4]
+      },
+      "hidden": false,
+      "locked": false,
+      "pivot": [0, -1, 0],
+      "kind": "mesh",
+      "geometryId": "foguete-014",
+      "materialId": "foguete-015"
+    }
+  ],
+  "geometries": [
+    {
+      "id": "foguete-002",
+      "from": [-1, -1, -1],
+      "to": [1, 1, 1],
+      "surfaces": {},
+      "kind": "cylinder"
+    },
+    {
+      "id": "foguete-005",
+      "from": [-1, -1, -1],
+      "to": [1, 1, 1],
+      "surfaces": {},
+      "kind": "cone"
+    },
+    {
+      "id": "foguete-008",
+      "from": [-1, -1, -1],
+      "to": [1, 1, 1],
+      "surfaces": {},
+      "kind": "sphere"
+    },
+    {
+      "id": "foguete-011",
+      "from": [-1, -1, -1],
+      "to": [1, 1, 1],
+      "surfaces": {},
+      "kind": "wedge"
+    },
+    {
+      "id": "foguete-014",
+      "from": [-1, -1, -1],
+      "to": [1, 1, 1],
+      "surfaces": {},
+      "kind": "wedge"
+    }
+  ],
+  "materials": [
+    {
+      "id": "foguete-003",
+      "name": "Corpo",
+      "baseColor": {
+        "kind": "palette",
+        "index": 1
+      },
+      "roughness": 1,
+      "metalness": 0,
+      "doubleSided": false
+    },
+    {
+      "id": "foguete-006",
+      "name": "Ponta",
+      "baseColor": {
+        "kind": "palette",
+        "index": 2
+      },
+      "roughness": 1,
+      "metalness": 0,
+      "doubleSided": false
+    },
+    {
+      "id": "foguete-009",
+      "name": "Janela",
+      "baseColor": {
+        "kind": "palette",
+        "index": 9
+      },
+      "roughness": 1,
+      "metalness": 0,
+      "doubleSided": false
+    },
+    {
+      "id": "foguete-012",
+      "name": "Aleta",
+      "baseColor": {
+        "kind": "palette",
+        "index": 2
+      },
+      "roughness": 1,
+      "metalness": 0,
+      "doubleSided": false
+    },
+    {
+      "id": "foguete-015",
+      "name": "Aleta 2",
+      "baseColor": {
+        "kind": "palette",
+        "index": 2
+      },
+      "roughness": 1,
+      "metalness": 0,
+      "doubleSided": false
+    }
+  ],
+  "images": [],
+  "mirrors": []
+}

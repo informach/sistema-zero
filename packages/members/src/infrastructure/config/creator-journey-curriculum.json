@@ -353,18 +353,45 @@
         {
           "title": "O Jogo do Meu Jeito",
           "purpose": "Arte, pixel art e animação no Pinta para usar na nave. Evidência para Arte 2D para Jogos, sem substituir missão ou Poder.",
-          "origin": "Curso existente · 8 aulas"
+          "origin": "Curso existente · 8 aulas",
+          "authoredSource": {
+            "courseSlug": "o-jogo-do-meu-jeito",
+            "directory": "docs/aulas-interativas/construtor/o-jogo-do-meu-jeito",
+            "lessons": [
+              "aula-01",
+              "aula-02",
+              "aula-03",
+              "aula-04",
+              "aula-05",
+              "aula-06",
+              "aula-07",
+              "aula-08"
+            ],
+            "note": "Acervo anterior, preservado fora da reautoria das bases. O seed reaproveita o curso existente pelo slug (sem criar outro); importar cada manifesto na sua aula, preservando IDs."
+          }
         },
         {
           "title": "A Tartaruga",
           "purpose": "Primeiro contato opcional com Python: ler, prever, alterar e criar desenhos. Sua linguagem é ensinada do início.",
-          "origin": "Exemplos Turtle Race, Starry e Spinner"
+          "origin": "Exemplos Turtle Race, Starry e Spinner",
+          "authoredSource": {
+            "courseSlug": "jornada-construtor-extra-2",
+            "directory": "docs/aulas-interativas/construtor/a-tartaruga",
+            "lessons": ["aula-1", "aula-2"],
+            "note": "Autoria local completa, em Python com a extensão Turtle (modo Ponte). O seed reserva só a aula-1: criar a aula-2 no Admin antes de importar. Outline do seed conservado para manter o hash. Mídia e publicação pendentes."
+          }
         },
         {
           "title": "Minha primeira peça",
           "track": "3d",
           "purpose": "Conhecer Molda, salvar um modelo e importá-lo em uma cena preparada.",
-          "origin": "Molda + Meu Herói do Molda"
+          "origin": "Molda + Meu Herói do Molda",
+          "authoredSource": {
+            "courseSlug": "jornada-construtor-extra-3",
+            "directory": "docs/aulas-interativas/construtor/minha-primeira-peca",
+            "lessons": ["aula-1", "aula-2"],
+            "note": "Autoria local completa: o bloco de Molda da aula-1 preenche a vaga de arte minha-peca, que o Estúdio 3D da aula-2 importa. O seed reserva só a aula-1: criar a aula-2 no Admin antes de importar e publicar a aula-1 antes da aula-2. Outline do seed conservado para manter o hash. Mídia e publicação pendentes."
+          }
         }
       ],
       "unlocks": [

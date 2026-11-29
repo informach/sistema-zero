@@ -1,0 +1,292 @@
+{
+  "curso": "Minha primeira peça",
+  "capa": {
+    "linha1": "Minha primeira",
+    "linha2": "Peça",
+    "frase": "Todos os passos para conhecer o Molda e fazer a sua peça 3D.",
+    "fraseBaixo": "Da oficina 3D até o jogo."
+  },
+  "cenas": {
+    "foguete": "O foguete feito no Molda: corpo branco, ponta vermelha, janela azul e duas aletas vermelhas",
+    "jogo": "A cena 3D do jogo: o herói na grama e o foguete em cima da base dourada"
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "kicker": "Passo a passo do projeto",
+      "title": "Minha primeira peça",
+      "subtitle": "Faça a sua peça no Molda e coloque a peça num jogo 3D.",
+      "items": [
+        {
+          "kind": "views",
+          "images": [
+            { "scene": "foguete", "caption": "Aula 1: a sua peça no Molda" },
+            { "scene": "jogo", "caption": "Aula 2: a peça no jogo" }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "O Molda é a oficina 3D da plataforma. Nele, toda criação começa com peças: você escolhe uma forma, muda o lugar, gira, muda o tamanho e dá uma cor, como num brinquedo de montar. Depois, a sua peça vai para um jogo 3D, ao lado de um herói."
+        },
+        {
+          "kind": "box",
+          "title": "Use quando precisar",
+          "text": "Este é o seu Passo a passo do projeto! Nele estão os passos das duas aulas, com as ferramentas do Molda e os blocos do Estúdio que você vai usar. Se esquecer algum passo, é só voltar aqui. Se quiser, leia aqui mesmo. E, se preferir, clique em <b>Baixar</b> para guardar e consultar onde quiser.",
+          "tone": "note"
+        },
+        {
+          "kind": "index",
+          "title": "O que você vai fazer",
+          "text": "No alto de cada página estão a aula e a parte, como na tela da aula.",
+          "days": [
+            {
+              "kicker": "Aula 1 · Conhecer o Molda",
+              "title": "Conhecer o Molda e fazer a peça",
+              "text": "Conheça as ferramentas do Molda, adivinhe o que cada uma faz e monte a sua primeira peça.",
+              "pages": "Páginas {{pagina:ferramentas}} a {{pagina:envio-peca}}",
+              "scene": "foguete"
+            },
+            {
+              "kicker": "Aula 2 · A peça no jogo",
+              "title": "A peça no jogo",
+              "text": "Coloque a sua peça em cima da base dourada, num jogo 3D com o herói do Molda.",
+              "pages": "Páginas {{pagina:colocar}} a {{pagina:envio-jogo}}",
+              "scene": "jogo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferramentas",
+      "secao": "abertura",
+      "aula": "aula-1",
+      "scene": "foguete",
+      "kicker": "Aula 1 · Parte 1 · As ferramentas do Molda",
+      "title": "Peças e ferramentas",
+      "subtitle": "Clique numa peça para escolher. Depois, use a ferramenta.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. Adicionar",
+          "text": "Escolha uma forma: <b>Caixa</b>, <b>Rampa</b>, <b>Cilindro</b>, <b>Bola</b> ou <b>Cone</b>. Ela aparece no meio da oficina."
+        },
+        {
+          "kind": "step",
+          "title": "2. Mover",
+          "text": "Puxe uma das setas. Cada seta leva a peça para um lado: para os lados, para cima ou para a frente."
+        },
+        {
+          "kind": "step",
+          "title": "3. Girar",
+          "text": "Arraste um dos anéis. A peça gira no lugar, sem sair de onde estava."
+        },
+        {
+          "kind": "step",
+          "title": "4. Tamanho",
+          "text": "Puxe uma alça. A peça fica mais alta, mais larga ou mais funda, e continua com a mesma forma."
+        },
+        {
+          "kind": "step",
+          "title": "5. Cor",
+          "text": "Com a peça escolhida, escolha uma cor para ela."
+        },
+        {
+          "kind": "step",
+          "title": "6. Desfazer e Guardar agora",
+          "text": "<b>Desfazer</b> volta o último passo. <b>Guardar agora</b> guarda o seu modelo."
+        },
+        {
+          "kind": "box",
+          "title": "Os triângulos",
+          "text": "Por dentro, todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa. O número fica acima da oficina, e a sua peça precisa caber no limite.",
+          "tone": "test"
+        }
+      ]
+    },
+    {
+      "id": "conhecer",
+      "secao": "conhecer",
+      "aula": "aula-1",
+      "scene": "foguete",
+      "kicker": "Aula 1 · Parte 3 · Adivinhe o que cada ferramenta faz",
+      "title": "Antes de montar, pense",
+      "subtitle": "Cada ferramenta muda só a peça escolhida.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. Tamanho não troca a forma",
+          "text": "Uma caixa alta ainda é uma caixa. Quem leva a peça para outro lugar é o Mover."
+        },
+        {
+          "kind": "step",
+          "title": "2. Só a peça escolhida muda",
+          "text": "A outra peça fica onde estava. Para mexer nas duas, escolha as duas."
+        },
+        {
+          "kind": "step",
+          "title": "3. Meia volta vira para o outro lado",
+          "text": "Uma rampa que sobe para a direita, depois de meia volta, sobe para a esquerda. É assim que a segunda aleta do foguete fica espelhada."
+        },
+        {
+          "kind": "box",
+          "title": "No quiz",
+          "text": "Escolha uma resposta e clique em <b>Responder</b>. Leia a explicação. Você pode tentar de novo. Quando terminar, clique em <b>Próxima parte</b>.",
+          "tone": "experience"
+        }
+      ]
+    },
+    {
+      "id": "fazer",
+      "secao": "fazer",
+      "aula": "aula-1",
+      "scene": "foguete",
+      "kicker": "Aula 1 · Parte 4 · Faça a sua peça",
+      "title": "A sua primeira peça",
+      "subtitle": "Pode ser o que você quiser: um foguete, um troféu, um robô, uma árvore.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. Abra o Molda grande",
+          "text": "Clique em <b>Expandir</b>, em cima do Molda, para ele ocupar a tela toda."
+        },
+        {
+          "kind": "step",
+          "title": "2. O corpo",
+          "text": "Clique em <b>Adicionar</b> e escolha <b>Cilindro</b>. Com <b>Tamanho</b>, deixe o cilindro alto e fino."
+        },
+        {
+          "kind": "step",
+          "title": "3. A ponta e a janela",
+          "text": "Adicione um <b>Cone</b> e leve até o alto do corpo com <b>Mover</b>. Escolha o vermelho.<br/>Adicione uma <b>Bola</b>, deixe pequena e leve para a frente do corpo: é a janela."
+        },
+        {
+          "kind": "step",
+          "title": "4. As aletas",
+          "text": "Adicione uma <b>Rampa</b>, deixe pequena e leve para um lado do pé do foguete. Clique em <b>Duplicar</b>, gire a cópia meia volta com <b>Girar</b> e leve para o outro lado."
+        },
+        {
+          "kind": "box",
+          "title": "E se a minha peça ficar torta?",
+          "text": "Dá para arrumar. Escolha a peça e use <b>Mover</b>, <b>Girar</b> ou <b>Tamanho</b> de novo. Se algo der errado, clique em <b>Desfazer</b>."
+        }
+      ]
+    },
+    {
+      "id": "envio-peca",
+      "secao": "fazer",
+      "aula": "aula-1",
+      "scene": "foguete",
+      "kicker": "Aula 1 · Parte 4 · Guarde e envie",
+      "title": "Guarde e envie a sua peça",
+      "subtitle": "O nome do seu modelo é minha-peca. É assim que o jogo acha a sua peça.",
+      "items": [
+        {
+          "kind": "box",
+          "title": "Teste",
+          "text": "Olhe o número de triângulos, acima da oficina. A sua peça precisa caber no limite. Se passar, tire uma peça ou troque uma bola por uma caixa.",
+          "tone": "test"
+        },
+        {
+          "kind": "box",
+          "title": "Se não funcionar",
+          "text": "Se uma ferramenta não mexer em nada, clique na peça para escolher. Se o envio não foi, clique em <b>Enviar meu modelo</b> de novo."
+        },
+        {
+          "kind": "delivery",
+          "title": "Entrega",
+          "text": "Clique em <b>Guardar agora</b> e depois em <b>Reduzir</b>. Clique em <b>Enviar meu modelo</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Modelo enviado!</b>, clique em <b>Concluir aula</b>."
+        }
+      ]
+    },
+    {
+      "id": "colocar",
+      "secao": "colocar",
+      "aula": "aula-2",
+      "scene": "jogo",
+      "kicker": "Aula 2 · Parte 2 · A peça em cima da base",
+      "title": "A sua peça no jogo",
+      "subtitle": "Um bloco cria o objeto peca com o seu modelo, e outro coloca o objeto em cima da base dourada.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. Encontre o lugar",
+          "text": "Clique em <b>Expandir</b>, em cima do Estúdio. Na área Ao iniciar, encontre o bloco <b>Colocar o objeto base</b>."
+        },
+        {
+          "kind": "step",
+          "title": "2. Crie o objeto",
+          "text": "Abra <b>Jogo 3D &gt; Objetos &gt; Criar</b> e arraste <b>Criar o objeto com o modelo</b> para logo abaixo. Clique em nave e escreva peca, sem cedilha. Escolha o modelo minha-peca e troque o tamanho 1 por 2."
+        },
+        {
+          "kind": "step",
+          "title": "3. Coloque em cima da base",
+          "text": "Abra <b>Jogo 3D &gt; Objetos &gt; Posição, giro e tamanho</b> e arraste <b>Colocar o objeto</b> para logo abaixo do bloco da peça. Escolha peca e escreva 4 no x, 1 no y e -3 no z."
+        },
+        {
+          "kind": "drawing",
+          "name": "colocar",
+          "title": "Confira se ficou assim"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "secao": "colocar",
+      "aula": "aula-2",
+      "scene": "jogo",
+      "kicker": "Aula 2 · Parte 2 · Desafio extra",
+      "title": "O herói acha a peça",
+      "subtitle": "Quando o herói encosta na peça, a mensagem do canto muda.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. O encontro",
+          "text": "Abra <b>Jogo 3D &gt; Encostar</b> e arraste <b>Quando encostar</b> para a área Quando acontecer. Escolha heroi no primeiro nome e peca no segundo."
+        },
+        {
+          "kind": "step",
+          "title": "2. A mensagem",
+          "text": "Abra <b>Jogo 3D &gt; Placar, vida e telas &gt; Na tela</b> e arraste <b>Escrever na tela</b> para dentro do encontro. Deixe o canto de cima, à esquerda, e escreva uma mensagem sua."
+        },
+        {
+          "kind": "drawing",
+          "name": "extra",
+          "title": "O encontro do herói com a peça"
+        }
+      ]
+    },
+    {
+      "id": "envio-jogo",
+      "secao": "colocar",
+      "aula": "aula-2",
+      "scene": "jogo",
+      "kicker": "Aula 2 · Parte 2 · Teste e envie",
+      "title": "Teste e envie o jogo",
+      "subtitle": "Leve o herói até a sua peça com as setas.",
+      "items": [
+        {
+          "kind": "box",
+          "title": "Teste",
+          "text": "Clique em <b>Rodar de novo</b>: a sua peça aparece em cima da base dourada. Leve o herói até ela com as setas. Depois clique em <b>Verificar projeto</b>.",
+          "tone": "test"
+        },
+        {
+          "kind": "box",
+          "title": "Se não funcionar",
+          "text": "Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em <b>Enviar meu modelo</b> e abra esta aula de novo."
+        },
+        {
+          "kind": "box",
+          "title": "E se eu mudar a minha peça no Molda?",
+          "text": "Pode mudar! Volte à aula anterior, mude a peça e clique em <b>Enviar de novo</b>. Na próxima vez que você abrir esta aula, o jogo já vem com a peça nova."
+        },
+        {
+          "kind": "delivery",
+          "title": "Entrega",
+          "text": "Clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Enviar meu projeto</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    }
+  ]
+}
