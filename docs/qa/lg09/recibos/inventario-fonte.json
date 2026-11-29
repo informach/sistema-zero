@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-29T20:27:04.920Z",
+  "status": "PRODUCTION_SOURCE_INVENTORIED",
+  "productSource": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "operatorSource": "23d6700010a51a499483605761226b01404dea6d",
+  "productsUnchanged": true,
+  "records": [
+    {
+      "path": "packages/studio/src/examples/jogoEArquivo.generated.ts",
+      "name": "jogo-e/df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6.json",
+      "sha256": "df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6",
+      "bytes": 20020616,
+      "metadataSha256": "c03ecc8d57f281e18e0ebebb5d7a099e87e5e58ef5330d0b77d87afd0f8aa99d",
+      "assetRemoteAvailabilityNotProvedHere": true
+    },
+    {
+      "path": "packages/studio/src/examples/mundo2kmArquivo.generated.ts",
+      "name": "mundo-2km/61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c.json",
+      "sha256": "61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c",
+      "bytes": 13743099,
+      "metadataSha256": "475d60a6955ea68b1fff64f5d7c022847642f9296a894c50b6ecc7f2f03a57f7",
+      "assetRemoteAvailabilityNotProvedHere": true
+    },
+    {
+      "path": "packages/member-shell/src/components/creator/world-measurement-file.generated.ts",
+      "name": "medida-mundos/8049fdcf02cf78278f664088292ce76dea409e59f5e8a747cc54e47972fab0dc.json",
+      "sha256": "8049fdcf02cf78278f664088292ce76dea409e59f5e8a747cc54e47972fab0dc",
+      "bytes": 13741319,
+      "metadataSha256": "ff4f77370e1e016e5eb6b859f2ba5094be522ede16f3b7f563b082f5202524ad",
+      "assetRemoteAvailabilityNotProvedHere": true
+    }
+  ],
+  "physicalAcceptance": false,
+  "localHeavyExecution": false
+}

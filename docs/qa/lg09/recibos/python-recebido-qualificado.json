@@ -1,0 +1,22 @@
+{
+  "status": "LG09_REMOTE_RECEIPTS_QUALIFIED",
+  "productSource": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "originalRun": 46306510922,
+  "originalConclusion": "failure",
+  "operatorCountFailurePreserved": true,
+  "python": {
+    "executions": 6,
+    "uniqueCases": 2,
+    "projects": [
+      "chrome",
+      "edge",
+      "chromium"
+    ]
+  },
+  "worldProfiles": 2,
+  "physicalAcceptance": false,
+  "providerMutations": false,
+  "at": "2026-11-29T20:37:04.619Z",
+  "readbackRun": 46307414272,
+  "readbackSource": "6fbdd4856aa450f402c59cb79891b785207a09b0"
+}

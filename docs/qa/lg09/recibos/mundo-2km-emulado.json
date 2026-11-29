@@ -1,0 +1,133 @@
+{
+  "workflow": 46306510922,
+  "operator": "23d6700010a51a499483605761226b01404dea6d",
+  "productSource": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "scope": "Coleta remota de90s por perfil; não é homologação física nem rota completa pelas16regiões",
+  "at": "2026-11-29T20:32:36.836Z",
+  "status": "REMOTE_COLLECTION_PASSED",
+  "tests": 2,
+  "profiles": [
+    {
+      "mundo": "mundo-2km-ci",
+      "pagina": "regioes.html",
+      "perfil": {
+        "nome": "nativo",
+        "largura": 1280,
+        "altura": 720,
+        "cpu": 1
+      },
+      "vsync": false,
+      "medidoEm": "2026-11-29T20:30:50.262Z",
+      "sha": "23d6700010a51a499483605761226b01404dea6d",
+      "sujo": false,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "duracaoMs": 90000,
+      "quadros": 292,
+      "fpsMediano": 3.4,
+      "quadroMs": {
+        "p50": 293.59999999999854,
+        "p95": 500.3999999999978,
+        "p99": 527.7000000000007,
+        "maximo": 534.4000000000015
+      },
+      "desenhos": {
+        "p50": 47,
+        "p95": 54,
+        "maximo": 63
+      },
+      "triangulos": {
+        "p50": 71746,
+        "p95": 81962,
+        "maximo": 89642
+      },
+      "entradas": [
+        {
+          "regiao": "Floresta",
+          "quadros": 8,
+          "acima100": 8,
+          "acima200": 8,
+          "piorMs": 286.1999999999971
+        }
+      ],
+      "regioesVisitadas": [
+        "Vila",
+        "Floresta"
+      ],
+      "memoria": {
+        "heapJs": 107851875,
+        "geometrias": 102,
+        "texturas": 4,
+        "programas": 7,
+        "bytesDeTexturas": 0
+      },
+      "rota": {
+        "pontos": 18,
+        "metros": 9216,
+        "voltas": 0.08
+      },
+      "erros": []
+    },
+    {
+      "mundo": "mundo-2km-ci",
+      "pagina": "regioes.html",
+      "perfil": {
+        "nome": "notebook",
+        "largura": 1366,
+        "altura": 768,
+        "cpu": 4
+      },
+      "vsync": false,
+      "medidoEm": "2026-11-29T20:32:36.274Z",
+      "sha": "23d6700010a51a499483605761226b01404dea6d",
+      "sujo": false,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "duracaoMs": 90000,
+      "quadros": 229,
+      "fpsMediano": 2.6,
+      "quadroMs": {
+        "p50": 379.1000000000058,
+        "p95": 528,
+        "p99": 569.6999999999971,
+        "maximo": 606.3000000000029
+      },
+      "desenhos": {
+        "p50": 47,
+        "p95": 54,
+        "maximo": 63
+      },
+      "triangulos": {
+        "p50": 71746,
+        "p95": 81962,
+        "maximo": 89642
+      },
+      "entradas": [
+        {
+          "regiao": "Floresta",
+          "quadros": 6,
+          "acima100": 6,
+          "acima200": 6,
+          "piorMs": 381.79999999999563
+        }
+      ],
+      "regioesVisitadas": [
+        "Vila",
+        "Floresta"
+      ],
+      "memoria": {
+        "heapJs": 106123034,
+        "geometrias": 104,
+        "texturas": 4,
+        "programas": 7,
+        "bytesDeTexturas": 0
+      },
+      "rota": {
+        "pontos": 18,
+        "metros": 9216,
+        "voltas": 0.08
+      },
+      "erros": []
+    }
+  ],
+  "physicalAcceptance": false,
+  "localHeavyExecution": false
+}

@@ -1,5 +1,8 @@
 # Mundos de 2 km no Molda Cenários e no Estúdio
 
+> **Atualização operacional LG09 —29/11/2026:** as receitas locais de GPU, geradores, builds e suítes abaixo são históricas. A usuária proibiu processos pesados nesta estação; toda execução automatizada pesada deve ocorrer no GitHub Actions. Homologação física fica para os aparelhos escolhidos, sem usar esta estação. A preparação atual e os limites das provas estão no [plano LG09](../superpowers/plans/2026-11-29-lg09-aparelhos-e-exemplos.md) e no [roteiro físico](../qa/lg09/roteiro-aparelhos.md).
+
+
 Plano aprovado pela Helena em 23/11/2026. O estado dos lotes fica no fim do arquivo.
 
 ## Contexto

@@ -1,0 +1,549 @@
+{
+  "at": "2026-11-29T21:00:16.398Z",
+  "workflow": 46306176829,
+  "job": 141481899896,
+  "productSource": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "conclusion": "success",
+  "enginesCasesPassed": 14,
+  "jogoDCasesPassed": 7,
+  "logSummaries": [
+    "2026-11-29T20:47:58.1057655Z   14 passed (23.1m)",
+    "2026-11-29T20:58:50.3064836Z   7 passed (10.9m)"
+  ],
+  "gpuCycles": [
+    {
+      "engine": "Jogo 3D",
+      "game": "Cubo girando",
+      "quality": null,
+      "cycles": 10,
+      "opened": {
+        "contexts": 1,
+        "buffers": 4,
+        "textures": 7,
+        "programs": 2,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 2,
+        "created_buffers": 4,
+        "created_textures": 7,
+        "created_programs": 2,
+        "created_shaders": 4,
+        "created_framebuffers": 4,
+        "created_renderbuffers": 0,
+        "created_vertexArrays": 2
+      },
+      "last": {
+        "contexts": 1,
+        "buffers": 4,
+        "textures": 7,
+        "programs": 2,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 2,
+        "created_buffers": 44,
+        "created_textures": 77,
+        "created_programs": 22,
+        "created_shaders": 44,
+        "created_framebuffers": 44,
+        "created_renderbuffers": 0,
+        "created_vertexArrays": 22
+      },
+      "errors": []
+    },
+    {
+      "engine": "Jogo 3D",
+      "game": "Meu herói do Molda",
+      "quality": null,
+      "cycles": 10,
+      "opened": {
+        "contexts": 1,
+        "buffers": 17,
+        "textures": 11,
+        "programs": 6,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 8,
+        "created_buffers": 17,
+        "created_textures": 13,
+        "created_programs": 6,
+        "created_shaders": 12,
+        "created_framebuffers": 5,
+        "created_renderbuffers": 0,
+        "created_vertexArrays": 8
+      },
+      "last": {
+        "contexts": 1,
+        "buffers": 16,
+        "textures": 11,
+        "programs": 7,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 7,
+        "created_buffers": 177,
+        "created_textures": 123,
+        "created_programs": 76,
+        "created_shaders": 152,
+        "created_framebuffers": 45,
+        "created_renderbuffers": 0,
+        "created_vertexArrays": 78
+      },
+      "errors": []
+    },
+    {
+      "engine": "Mundo 3D",
+      "game": "Meu Mundo",
+      "quality": "alta",
+      "cycles": 10,
+      "opened": {
+        "contexts": 1,
+        "buffers": 92,
+        "textures": 21,
+        "programs": 16,
+        "shaders": 0,
+        "framebuffers": 15,
+        "renderbuffers": 3,
+        "vertexArrays": 109,
+        "created_buffers": 92,
+        "created_textures": 21,
+        "created_programs": 16,
+        "created_shaders": 32,
+        "created_framebuffers": 15,
+        "created_renderbuffers": 3,
+        "created_vertexArrays": 109
+      },
+      "last": {
+        "contexts": 1,
+        "buffers": 92,
+        "textures": 21,
+        "programs": 16,
+        "shaders": 0,
+        "framebuffers": 15,
+        "renderbuffers": 3,
+        "vertexArrays": 109,
+        "created_buffers": 92,
+        "created_textures": 21,
+        "created_programs": 16,
+        "created_shaders": 32,
+        "created_framebuffers": 15,
+        "created_renderbuffers": 3,
+        "created_vertexArrays": 109
+      },
+      "errors": []
+    },
+    {
+      "engine": "Mundo 3D",
+      "game": "Meu Mundo",
+      "quality": "desempenho",
+      "cycles": 10,
+      "opened": {
+        "contexts": 1,
+        "buffers": 88,
+        "textures": 11,
+        "programs": 18,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 133,
+        "created_buffers": 97,
+        "created_textures": 24,
+        "created_programs": 23,
+        "created_shaders": 46,
+        "created_framebuffers": 16,
+        "created_renderbuffers": 3,
+        "created_vertexArrays": 139
+      },
+      "last": {
+        "contexts": 1,
+        "buffers": 88,
+        "textures": 11,
+        "programs": 18,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 133,
+        "created_buffers": 97,
+        "created_textures": 24,
+        "created_programs": 23,
+        "created_shaders": 46,
+        "created_framebuffers": 16,
+        "created_renderbuffers": 3,
+        "created_vertexArrays": 139
+      },
+      "errors": []
+    },
+    {
+      "engine": "Jogo 3D Avançado",
+      "game": "Defesa da Torre Profissional",
+      "quality": null,
+      "cycles": 10,
+      "opened": {
+        "contexts": 1,
+        "buffers": 15,
+        "textures": 20,
+        "programs": 8,
+        "shaders": 0,
+        "framebuffers": 15,
+        "renderbuffers": 3,
+        "vertexArrays": 9,
+        "created_buffers": 15,
+        "created_textures": 20,
+        "created_programs": 8,
+        "created_shaders": 16,
+        "created_framebuffers": 15,
+        "created_renderbuffers": 3,
+        "created_vertexArrays": 9
+      },
+      "last": {
+        "contexts": 1,
+        "buffers": 29,
+        "textures": 10,
+        "programs": 6,
+        "shaders": 0,
+        "framebuffers": 4,
+        "renderbuffers": 0,
+        "vertexArrays": 14,
+        "created_buffers": 73,
+        "created_textures": 22,
+        "created_programs": 22,
+        "created_shaders": 44,
+        "created_framebuffers": 16,
+        "created_renderbuffers": 3,
+        "created_vertexArrays": 41
+      },
+      "errors": []
+    }
+  ],
+  "jogoD": {
+    "session": {
+      "duracaoMs": 601281,
+      "voltas": 55,
+      "passagens": 770,
+      "piorPassagemMs": 12.5,
+      "memoria": [
+        3738540,
+        3840752,
+        3837520,
+        3838700,
+        3854224,
+        3856872,
+        3859464,
+        3862488,
+        3724768,
+        3864616,
+        3981576,
+        3873284,
+        3892928,
+        3893984,
+        3893360,
+        3884260,
+        3884716,
+        3886972,
+        3894232,
+        3892980,
+        3892904,
+        3897584,
+        3897688,
+        3876864,
+        3882912,
+        3914452,
+        3917388,
+        4031340,
+        3917824,
+        3923196,
+        3923676,
+        4037864,
+        3923608,
+        3924760,
+        3925868,
+        4039532,
+        4080596,
+        4081260,
+        3967536,
+        3968024,
+        3971084,
+        3971400,
+        4085760,
+        3972700,
+        4085684,
+        3971632,
+        3980128,
+        3978832,
+        3979004,
+        3978804,
+        4093096,
+        3978876,
+        4093092,
+        4216540,
+        4093108
+      ],
+      "imagens": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "comecos": 1
+    },
+    "performance": {
+      "andouPx": 3351,
+      "quadros": 1208,
+      "p50": 0.9000000001396984,
+      "p95": 1.2999999998137355,
+      "p99": 1.8000000000465661,
+      "maximo": 6.5,
+      "acimaDe20ms": 0,
+      "intervaloP50": 16.699999999999818
+    }
+  },
+  "regions": {
+    "medidoEm": "2026-11-29T20:47:57.656Z",
+    "sha": "f45209fca800525e6e819ce1102ead68dc14278d",
+    "sujo": false,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "gpuEmulada": true,
+    "nota": "placa de vídeo emulada: os tempos não reprovam",
+    "linhas": {
+      "regioes": {
+        "voltas": 10,
+        "quadro": {
+          "p50": 166.60000000000218,
+          "p95": 216.70000000001164,
+          "maximo": 400,
+          "fpsMediano": 6
+        },
+        "desenhosPorRegiao": {
+          "Vila": 29,
+          "Floresta": 30,
+          "Caverna": 25
+        },
+        "memoriaJs": 109000000,
+        "gpuNaUltimaVolta": {
+          "buffers": 85,
+          "textures": 9,
+          "programs": 7,
+          "vertexArrays": 85
+        },
+        "entradas": {
+          "Vila": 11,
+          "Floresta": 20,
+          "Caverna": 10
+        },
+        "erros": []
+      },
+      "inteiro": {
+        "voltas": 10,
+        "quadro": {
+          "p50": 150.09999999999854,
+          "p95": 233.40000000000146,
+          "maximo": 583.2999999999993,
+          "fpsMediano": 6.7
+        },
+        "desenhosPorRegiao": {
+          "Vila": 28,
+          "Floresta": 28,
+          "Caverna": 24
+        },
+        "memoriaJs": 123000000,
+        "gpuNaUltimaVolta": {
+          "buffers": 89,
+          "textures": 8,
+          "programs": 6,
+          "vertexArrays": 69
+        },
+        "entradas": {},
+        "erros": []
+      }
+    }
+  },
+  "devtools": [
+    {
+      "engine": "Jogo 2D",
+      "game": "Pegue a moeda",
+      "judged": true,
+      "costs": {
+        "desempenho": {
+          "percentP50": 0.11,
+          "perRoundPercent": [
+            -0.12,
+            0.11,
+            0.17
+          ]
+        },
+        "investigar": {
+          "percentP50": 0.09,
+          "perRoundPercent": [
+            0.09,
+            -0.09,
+            0.2
+          ]
+        }
+      }
+    },
+    {
+      "engine": "Jogo 2D Avançado",
+      "game": "Pong Profissional",
+      "judged": true,
+      "costs": {
+        "desempenho": {
+          "percentP50": 0.69,
+          "perRoundPercent": [
+            0.69,
+            0.9,
+            0.54
+          ]
+        },
+        "investigar": {
+          "percentP50": 0.75,
+          "perRoundPercent": [
+            1.13,
+            0.75,
+            0.6
+          ]
+        }
+      }
+    },
+    {
+      "engine": "Jogo 3D",
+      "game": "Desvie dos blocos",
+      "judged": false,
+      "costs": {
+        "desempenho": {
+          "percentP50": 1.34,
+          "perRoundPercent": [
+            22.3,
+            1.34,
+            -1.99
+          ]
+        },
+        "investigar": {
+          "percentP50": 0.86,
+          "perRoundPercent": [
+            0.86,
+            3.55,
+            -2.26
+          ]
+        }
+      }
+    },
+    {
+      "engine": "Mundo 3D",
+      "game": "Meu Mundo",
+      "judged": false,
+      "costs": {
+        "desempenho": {
+          "percentP50": 16.71,
+          "perRoundPercent": [
+            -7.83,
+            16.71,
+            53.71
+          ]
+        },
+        "investigar": {
+          "percentP50": -13.01,
+          "perRoundPercent": [
+            -13.01,
+            11.33,
+            -18.27
+          ]
+        }
+      }
+    },
+    {
+      "engine": "Jogo 3D Avançado",
+      "game": "Defesa da Torre Profissional",
+      "judged": false,
+      "costs": {
+        "desempenho": {
+          "percentP50": 1.12,
+          "perRoundPercent": [
+            1.28,
+            -0.76,
+            1.12
+          ]
+        },
+        "investigar": {
+          "percentP50": 4.27,
+          "perRoundPercent": [
+            4.27,
+            0.79,
+            5.62
+          ]
+        }
+      }
+    },
+    {
+      "engine": "Pro (JavaScript)",
+      "game": "jogo de canvas sintético com a ponte da prévia do Pro",
+      "judged": null,
+      "costs": {
+        "desempenho": {
+          "percentP50": 0.04,
+          "perRoundPercent": [
+            0.02,
+            0.47,
+            0.04,
+            0.44,
+            -0.17
+          ]
+        }
+      }
+    }
+  ],
+  "physicalAcceptance": false,
+  "localHeavyExecution": false
+}
