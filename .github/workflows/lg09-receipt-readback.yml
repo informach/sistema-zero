@@ -1,0 +1,48 @@
+name: LG09 qualificar recibos existentes
+on:
+  push:
+    branches: ['ops/lg09-receipt-readback-20261129']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-contracts-46306510922
+          run-id: 46306510922
+          github-token: ${{ github.token }}
+          path: .cache/lg09/original/contracts
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-world2km-46306510922
+          run-id: 46306510922
+          github-token: ${{ github.token }}
+          path: .cache/lg09/original/world
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-python3d-46306510922
+          run-id: 46306510922
+          github-token: ${{ github.token }}
+          path: .cache/lg09/original/python
+      - name: Guardar contagem e recusar matriz incompleta ou adulterada
+        run: node --test scripts/qa/lg09/receipt-guard.test.mjs
+      - name: Qualificar recibos reais sem repetir geração ou navegador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/qa/lg09/receipt-readback.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-receipt-readback-${{ github.run_id }}
+          path: .cache/lg09/receipt-readback-qualified.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

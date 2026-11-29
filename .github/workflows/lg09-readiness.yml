@@ -127,8 +127,8 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('.cache/lg09/python3d-report.json','utf8'));
-          assert.equal(r.stats.expected,2);assert.equal(r.stats.unexpected,0);assert.equal(r.stats.skipped,0);assert.equal(r.stats.flaky,0);assert.equal(r.errors?.length??0,0);
-          fs.writeFileSync('.cache/lg09/python3d-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'PYTHON_REGIONS_AND_RELIEF_PASSED',tests:2,scenarioMeters:1600,routeMeters:2000,physicalAcceptance:false})+'\n');
+          assert.equal(r.stats.expected,6);assert.equal(r.stats.unexpected,0);assert.equal(r.stats.skipped,0);assert.equal(r.stats.flaky,0);assert.equal(r.errors?.length??0,0);
+          fs.writeFileSync('.cache/lg09/python3d-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'PYTHON_REGIONS_AND_RELIEF_PASSED',tests:6,uniqueCases:2,projects:["chrome","edge","chromium"],scenarioMeters:1600,routeMeters:2000,physicalAcceptance:false})+'\n');
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
