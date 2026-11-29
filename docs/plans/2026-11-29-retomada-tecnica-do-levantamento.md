@@ -29,10 +29,10 @@ CT05 é um achado técnico posterior, registrado no QA da LG09; não é apresent
 
 ## CT01 e CT02 — integrar o código que já existe
 
-- [ ] Ler a implementação da staging e seus contratos completos; comparar com as versões efetivamente publicadas.
-- [ ] Preparar uma candidata isolada que preserve a main e o trabalho concorrente necessário, sem promover a staging inteira.
-- [ ] Conferir o apelido público de 2–40 caracteres, papéis, troca de perfil, resposta/renovação da sessão e preservação de nome privado e certificados.
-- [ ] Qualificar o gerador com fornecedor simulado e HTTP reais em ambiente descartável: concorrência máxima, respostas 429, cache parcial, retomada e duração da rota. Não usar conteúdo real de aulas nem gerar cobranças no provedor para esse teste.
+- [x] Ler a implementação da staging e seus contratos completos; comparar com as versões efetivamente publicadas.
+- [x] Preparar uma candidata isolada que preserve a main e o trabalho concorrente necessário, sem promover a staging inteira.
+- [x] Conferir o apelido público de 2–40 caracteres, papéis, troca de perfil, resposta/renovação da sessão e preservação de nome privado e certificados.
+- [x] Qualificar o gerador com fornecedor simulado e HTTP reais em ambiente descartável: concorrência máxima, respostas 429, cache parcial, retomada e duração da rota. Não usar conteúdo real de aulas nem gerar cobranças no provedor para esse teste.
 - [ ] Executar testes, tipos, builds e CI nos workflows GitHub apropriados.
 - [ ] Fazer o merge protegido e a promoção canônica da candidata qualificada, apenas nos serviços necessários, preservando campanhas, configurações e Python ativo.
 - [ ] Conferir o comportamento publicado, registrar fontes/deployments e retirar os predecessores conforme o fluxo canônico.
@@ -41,7 +41,7 @@ CT05 é um achado técnico posterior, registrado no QA da LG09; não é apresent
 
 Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host e os contratos de rascunho/entrega precisam transportar um documento regional completo e suas dependências sem perda.
 
-- [ ] Inventariar fronteiras Admin → configuração do bloco → PintaLesson → persistência do bloco → rascunho da conta → entrega/revisão → retomada.
+- [x] Inventariar fronteiras Admin → configuração do bloco → PintaLesson → persistência do bloco → rascunho da conta → entrega/revisão → retomada.
 - [ ] Reutilizar leitor, escritor, capturas e persistência regionais existentes. Manter um único caminho novo de autoria, com leitura compatível para os dados anteriores.
 - [ ] Preservar isolamento por bloco, perfil e público; idempotência, referências às peças/mapas e confirmação antes de substituir dados locais.
 - [ ] Qualificar tamanho, versões, integridade e leitura em outro contexto sem dados locais, sem ampliar tetos apenas para fazer o caso passar.
@@ -52,9 +52,9 @@ Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host
 
 ## CT04 e CT05 — concluir a entrega técnica dos exemplos
 
-- [ ] Conferir o manifesto e os hashes dos exemplos atuais já qualificados; aproveitar os artefatos existentes quando forem os mesmos, sem repetir builds pesados sem motivo.
+- [x] Conferir o manifesto e os hashes dos exemplos atuais já qualificados; aproveitar os artefatos existentes quando forem os mesmos, sem repetir builds pesados sem motivo.
 - [ ] Preparar a origem pública técnica de arquivos e sua configuração declarada, com leitura/autorização e integridade pelos caminhos existentes.
-- [ ] Corrigir a contagem no medidor canônico, incluindo samplers compilados, fundo/ambiente, sombras, deduplicação, tipos e mipmaps; expor limites de cobertura em vez de aprovar zeros parciais.
+- [x] Corrigir a contagem no medidor canônico, incluindo samplers compilados, fundo/ambiente, sombras, deduplicação, tipos e mipmaps; expor limites de cobertura em vez de aprovar zeros parciais.
 - [ ] Provar equipe autorizada, anônimo/aluno recusados conforme a regra vigente, arquivo ausente/incompatível e a abertura dos exemplos atuais.
 - [ ] Usar workloads remotos para a medição. Não iniciar a página pesada na estação compartilhada.
 - [ ] Publicar código/configuração compatíveis e verificar o caminho real em produção.
@@ -120,7 +120,7 @@ Candidata isolada fix/ct05-medidor-texturas-20261129, fonte atual 85c8c0ac7 (man
 
 A qualificação 46320666839 passou inteira: 24 testes, tipos, formatação e prova de 95 s no navegador remoto com o novo artefato. O gerador emitiu fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88 (13.745.468 bytes). Os materiais ficaram idênticos, hash 8a41b0ec460c4063da840274c29184ad8f2a5b0686012e30b6fa6a6c92afc079. O medidor contou 4/4 texturas, 83.888.132 bytes lógicos ao final; isso não mede pico nem VRAM física.
 
-O manifesto exato foi extraído e aplicado pelo patch do runner. O arquivo grande permanece no GitHub; só recibo e patch pequenos foram baixados na estação. Ainda não há PR, ativação ou publicação em produção. A candidata deve incluir o manifesto gerado antes de ser promovida.
+O manifesto exato foi extraído e aplicado pelo patch do runner. O arquivo grande permanece no GitHub; só recibo e patch pequenos foram baixados na estação. O manifesto novo já está integrado no [PR 305](https://github.com/informach/sistema-zero/pull/305), ainda em rascunho. A candidata incorpora a primeira onda 90a6aae9f para preservá-la na promoção seguinte e declara o nome da origem nos dois apps. A fonte aa4e42a74 passou na qualificação dirigida 46323778181; o CI completo apontou a ordem de imports do script de prova. O patch indicado foi aplicado em 1c03de3d7, com o script incluído na checagem dirigida; a nova rodada 46324923662 e o CI 46324927886 estão em andamento. Sem ativação nem implantação desta onda.
 
 Desenho e passos: [CT05 — desenho](2026-11-29-ct05-medidor-design.md) e [implementação](2026-11-29-ct05-medidor-implementation.md).
 
@@ -128,7 +128,9 @@ Desenho e passos: [CT05 — desenho](2026-11-29-ct05-medidor-design.md) e [imple
 
 Consultas públicas HEAD em 29/11 confirmaram os três arquivos declarados em staging, com tamanho correspondente ao manifesto; todos retornaram 404 no CDN de produção. A origem STUDIO_EXAMPLES_ORIGIN está ausente dos dois apps de produção. HEAD não comprova integridade: o executor remoto ainda deve conferir bytes e hashes antes da cópia. Os recibos públicos estão em .cache/code-first-20261129/examples-public-head.json e examples-config-public.json; nenhum segredo é retido.
 
-Sequência: concluir a promoção CT01/CT02; preparar a declaração da variável nos dois apps; conferir os hashes dos dois exemplos atuais e do novo medidor; publicar somente os objetos imutáveis previstos; provisionar a origem sem disparar deploy automático; obter plano/CI compatíveis; promover a nova fonte no controlador canônico e provar acesso de equipe/recusa dos demais. Provisionar agora uma variável não declarada invalidaria o plano da primeira onda. Uma origem apontada para arquivos inexistentes ou para o medidor antigo não encerra CT04/CT05.
+A preparação remota 46324143695, fonte 41d74d8e2, aprovou os hashes/tamanhos dos três objetos e a abertura/reabertura dos dois exemplos pelo carregador, construtor e renderer canônicos. Ambos renderizaram em Chromium com zero erro; recibo e capturas foram revisados. O pedido operacional mudou sozinho para publish em 0c9dfba1d, ancorado nessa preparação; a publicação 46324942010 está em andamento. Isso só cria os objetos imutáveis e não altera configuração ou deployments.
+
+Sequência restante: concluir a promoção CT01/CT02; verificar o recibo dos objetos; provisionar a origem já declarada no PR305 sem disparar deploy automático; obter plano/CI compatíveis; promover a nova fonte no controlador canônico e provar acesso de equipe/recusa dos demais. Provisionar agora uma variável não declarada invalidaria o plano da primeira onda. Uma origem apontada para arquivos inexistentes ou para o medidor antigo não encerra CT04/CT05.
 
 ### CT03 — integração regional na aula
 
