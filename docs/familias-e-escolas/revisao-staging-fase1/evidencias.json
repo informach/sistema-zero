@@ -213,6 +213,13 @@
       "pass": 5,
       "fail": 0,
       "assertions": 242839
+    },
+    {
+      "log": "D:\\sistema-zero-review-fase1-20261129-evidencias\\review001-clock-full49.log",
+      "sha256": "24dda0794a7f75bfc6423bf716b58bfcfd641e36dae2b54ec48b890f4cf646b0",
+      "pass": 49,
+      "fail": 0,
+      "assertions": 454
     }
   ],
   "ci": {
@@ -241,5 +248,13 @@
     "iacPlanChanges": 0,
     "iacSourceTree": "cbc97f4ea41936975f58a5e08ecc33e4d78b9846",
     "productionChanged": false
+  },
+  "clockFixtureCorrection": {
+    "scope": "Somente fixture SQL; produção inalterada",
+    "futureBoundaryMicroseconds": 500,
+    "provedFutureExcluded": true,
+    "provedExactInstantEligible": true,
+    "cycles": 1,
+    "sameSourceAndVersionEndConfirmed": true
   }
 }

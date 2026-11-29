@@ -1,0 +1,145 @@
+# Retorno SQL antecipado, somente no GitHub. Não substitui o CI global obrigatório.
+# Contratos de comando/URLs: .github/workflows/ci.yml; PostgreSQL16 descartável por job.
+# Não há deploy, cancelamento de execuções anteriores, typecheck ou build nesta bateria.
+# Auth: marketing_review_tests é exigido por browser/desktop. O harness cria sozinho
+# kids_journey_auth_admission_ci, que precisa ser NOVO; não pré-criar esse banco.
+# Members: os harnesses criam seus kids_journey_*/pensa_*/studio_test_*/cenarios_*.
+# Só os opt-ins já declarados no CI canônico são habilitados. A pasta completa não
+# significa cobertura dos opt-ins legados ainda ausentes daquele contrato.
+# Hub usa a pasta SQL completa: TEST_DATABASE_URL cobre os adapters; a variável própria
+# HUB_MODERATION_TEST_DATABASE_URL habilita moderation-wall-races.test.ts.
+name: Famílias e Escolas — SQL
+'on':
+  push:
+    branches:
+    - staging
+    paths:
+    - packages/auth/**
+    - packages/institutions/**
+    - packages/hub/**
+    - packages/members/**
+    - packages/payments/**
+    - packages/funnel/**
+    - packages/core/**
+    - .github/workflows/familias-escolas-sql.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: familias-escolas-sql-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  sql:
+    name: SQL / ${{ matrix.service }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - service: Auth
+          package: packages/auth
+          port: '15439'
+          databases: marketing_review_tests
+          command: |-
+            bun run db:migrate
+            bun test tests/db
+          database_env:
+            DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+            MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+            PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
+        - service: Institutions
+          package: packages/institutions
+          port: '55432'
+          databases: institutions_ci
+          command: bun test tests/db
+          database_env:
+            INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
+            INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+        - service: Hub
+          package: packages/hub
+          port: '55432'
+          databases: hub_review_ci
+          command: bun test tests/db
+          database_env:
+            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+            HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+        - service: Members
+          package: packages/members
+          port: '55432'
+          databases: sz_aulas_qa_ci studio_pro_review studio_test_zappy_135
+          command: bun test tests/db
+          database_env:
+            TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+            PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+            LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
+            PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
+            STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
+            STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
+            ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
+            KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
+            ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
+            KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
+            CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
+            CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
+            MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
+            MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
+            MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
+            PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
+            PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
+            PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
+            PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
+            PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
+            STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
+            COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
+            CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci
+        - service: Payments
+          package: packages/payments
+          port: '55432'
+          databases: payments_financial_ci payments_audience_test
+          command: bun test tests/db
+          database_env:
+            TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/payments_financial_ci
+            BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
+        - service: Funnel
+          package: packages/funnel
+          port: '55432'
+          databases: funnel_extra_review_ci
+          command: bun test tests/integration/extra-profile-slots-postgres.test.ts
+          database_env:
+            MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+        - ${{ matrix.port }}:5432
+        options: --health-cmd "pg_isready -U postgres -d sistemazero" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+    - uses: actions/checkout@v5
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.11
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - name: Instalar dependências com lockfile congelado
+      timeout-minutes: 8
+      run: bun install --frozen-lockfile
+    - name: Criar bancos descartáveis dos contratos canônicos
+      env:
+        PGPASSWORD: postgres
+        SQL_PORT: ${{ matrix.port }}
+        SQL_DATABASES: ${{ matrix.databases }}
+      run: |-
+        for database_name in $SQL_DATABASES; do
+          psql -h 127.0.0.1 -p "$SQL_PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -c "CREATE DATABASE \"$database_name\""
+        done
+    - name: Executar uma suíte SQL no PostgreSQL real
+      working-directory: ${{ matrix.package }}
+      env: ${{ matrix.database_env }}
+      run: ${{ matrix.command }}
