@@ -115,6 +115,8 @@ Esse domínio institucional não estava na main produtiva de referência; a muda
 
 ## Limites e liberação
 
+A bateria SQL antecipada do commit `5897f9dda25e58801226c4bd3c14652e6c092516` aprovou Institutions, Auth, Members, Payments e Funnel. No Hub, 51 dos 52 testes passaram; a expectativa HTTP do teste Python, herdada da main, ainda esperava o nome do snapshot em vez da identidade pública atual. Foi corrigido somente esse teste: o SQL conserva o snapshot, mas a resposta usa o apelido público atual e retorna `Criador(a)` quando Members está indisponível. A reprodução falhou antes e o arquivo completo passou depois, com 2 testes e 25 verificações, inclusive nova prova independente. Isso não muda o comportamento produtivo nem acrescenta um achado aos 13 já documentados; o resultado global do commit seguinte deve continuar sendo consultado no CI.
+
 Revisão de código, regressões e SQL cobrem as invariantes descritas; não constituem uma garantia matemática de ausência de qualquer defeito. A apresentação visual do leitor deste levantamento foi conferida no navegador. A homologação visual/funcional completa de todos os aplicativos e aparelhos, a operação externa de mídia e a homologação financeira/fiscal da oferta nova permanecem gates explícitos de P1, não resultados desta revisão.
 
 Não foi implementada a fase 1 inteira, ativada biblioteca nova, alterado preço real, retirada área de responsáveis ou encerrado acesso adulto. Nenhuma mensagem a compradores ou operação de pagamento real foi enviada. O objetivo seguinte está especificado no delta P1; sua execução começa pela base corrigida/homologada e pelos contratos, preservando identidade visual e direitos em vigor.
