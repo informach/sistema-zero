@@ -1,0 +1,257 @@
+{
+  "kind": "python-visual-authoring",
+  "analyzer": {
+    "pythonVersion": "3.14.2",
+    "pyodideVersion": "314.0.7",
+    "distributionSha256": "6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31",
+    "analyzerSha256": "030eee7115db46c8c19831372a0948f71bbda0a8ad751235d4da889ed68bdf9b"
+  },
+  "authoringRuntime": {
+    "profileId": "python-browser",
+    "releaseId": "2026-11-28-cenarios-1",
+    "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e"
+  },
+  "authoringRuntimeFeatures": [
+    "turtle-compound-shapes",
+    "project-missions-v1",
+    "pinta-map-world-v1",
+    "pinta-scene-physics-v1",
+    "pinta-scene-regions-v1",
+    "molda-scene-assets-v1",
+    "python-background-focus-v1",
+    "molda-scene-regions-v1",
+    "molda-scene-relevo-v1"
+  ],
+  "authoringLoader": "loadPythonAuthoring",
+  "extension": "python-pgzero",
+  "codecOrderSha256": "aecfa91dd0738f6c154008ce2737d2f53e8e5f1eac448d67708dbb746e943cda",
+  "sourceSha256": "da429bb9cdafa30f58989adb40c916bae8619782b85a91d59ef02955f0b0b911",
+  "generatedSha256": "ce91c81fc5a654cf741a90a170f5dfd48b3415864cb4d8dfac91e6588bfa4ac1",
+  "opaqueCount": 0,
+  "blockCount": 553,
+  "referencedBlocks": [
+    {
+      "id": "sz_py_and",
+      "count": 1
+    },
+    {
+      "id": "sz_py_arithmetic",
+      "count": 42
+    },
+    {
+      "id": "sz_py_assign",
+      "count": 64
+    },
+    {
+      "id": "sz_py_compare",
+      "count": 23
+    },
+    {
+      "id": "sz_py_def",
+      "count": 6
+    },
+    {
+      "id": "sz_py_float",
+      "count": 5
+    },
+    {
+      "id": "sz_py_global",
+      "count": 3
+    },
+    {
+      "id": "sz_py_if",
+      "count": 18
+    },
+    {
+      "id": "sz_py_import_one",
+      "count": 1
+    },
+    {
+      "id": "sz_py_int",
+      "count": 2
+    },
+    {
+      "id": "sz_py_integer",
+      "count": 87
+    },
+    {
+      "id": "sz_py_max",
+      "count": 2
+    },
+    {
+      "id": "sz_py_min",
+      "count": 2
+    },
+    {
+      "id": "sz_py_negative",
+      "count": 2
+    },
+    {
+      "id": "sz_py_or",
+      "count": 4
+    },
+    {
+      "id": "sz_py_pgzero_actor",
+      "count": 2
+    },
+    {
+      "id": "sz_py_pgzero_actor_draw",
+      "count": 2
+    },
+    {
+      "id": "sz_py_pgzero_actor_property",
+      "count": 5
+    },
+    {
+      "id": "sz_py_pgzero_draw",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_draw_text",
+      "count": 5
+    },
+    {
+      "id": "sz_py_pgzero_go",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_height",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_image_get_at",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_keyboard",
+      "count": 4
+    },
+    {
+      "id": "sz_py_pgzero_keys",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_on_key_down",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_screen_blit",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_screen_fill",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_sound_play",
+      "count": 3
+    },
+    {
+      "id": "sz_py_pgzero_title",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_update",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_width",
+      "count": 1
+    },
+    {
+      "id": "sz_py_return",
+      "count": 8
+    },
+    {
+      "id": "sz_py_run",
+      "count": 3
+    },
+    {
+      "id": "sz_py_run_value",
+      "count": 13
+    },
+    {
+      "id": "sz_py_str",
+      "count": 2
+    },
+    {
+      "id": "sz_py_subscript",
+      "count": 8
+    },
+    {
+      "id": "sz_py_text",
+      "count": 38
+    },
+    {
+      "id": "sz_py_tuple",
+      "count": 15
+    },
+    {
+      "id": "sz_py_variable",
+      "count": 172
+    }
+  ],
+  "approvedBlockIdsSha256": "63fadd6421811c4bd5de63016f9cd19cc9d4b817ecc71a2ac3bee3f7cf94f031",
+  "fullWorkspaceRoundtrip": true,
+  "initialWorkspaceSha256": "f9ebfe997a4b817d451a18e909e117e88371fa49f52b6bde2a9cc9ca9b07ed88",
+  "editedWorkspaceSha256": "0f45ff259f1f724b7f088f3e06244e5ba98ff4a4eb821ecbbd54bbc0d17899af",
+  "canonicalRenderReanalysis": true,
+  "runtimeCapabilitiesQualified": false,
+  "browserInteractionQualified": false,
+  "edits": [
+    {
+      "label": "width",
+      "path": {
+        "body": 1,
+        "inputs": [
+          {
+            "name": "value",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_integer",
+      "field": "NUMBER",
+      "before": "600",
+      "after": "610",
+      "beforeSourceSha256": "50e821d468e53ff8191194bb63118b47abdc49b6cfac1755ab87af2661abc703",
+      "afterSourceSha256": "ec1ac09daed9fcd667b580ae77e3ba6e4ed44e4b6f4df9b6b26d0708e93f5365"
+    },
+    {
+      "label": "height",
+      "path": {
+        "body": 2,
+        "inputs": [
+          {
+            "name": "value",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_integer",
+      "field": "NUMBER",
+      "before": "600",
+      "after": "610",
+      "beforeSourceSha256": "ec1ac09daed9fcd667b580ae77e3ba6e4ed44e4b6f4df9b6b26d0708e93f5365",
+      "afterSourceSha256": "c9a99b9107269692f9b2cb6cb291be5bbc636fd053efec85088df0eb515c60dd"
+    },
+    {
+      "label": "title",
+      "path": {
+        "body": 3,
+        "inputs": [
+          {
+            "name": "value",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_text",
+      "field": "TEXT",
+      "before": "Bolinha Rolante",
+      "after": "Bolinha Rolante!",
+      "beforeSourceSha256": "c9a99b9107269692f9b2cb6cb291be5bbc636fd053efec85088df0eb515c60dd",
+      "afterSourceSha256": "ce91c81fc5a654cf741a90a170f5dfd48b3415864cb4d8dfac91e6588bfa4ac1"
+    }
+  ]
+}

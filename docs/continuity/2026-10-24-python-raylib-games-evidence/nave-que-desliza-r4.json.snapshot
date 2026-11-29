@@ -1,0 +1,227 @@
+{
+  "kind": "python-visual-authoring",
+  "analyzer": {
+    "pythonVersion": "3.14.2",
+    "pyodideVersion": "314.0.7",
+    "distributionSha256": "6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31",
+    "analyzerSha256": "030eee7115db46c8c19831372a0948f71bbda0a8ad751235d4da889ed68bdf9b"
+  },
+  "authoringRuntime": {
+    "profileId": "python-browser",
+    "releaseId": "2026-11-28-cenarios-1",
+    "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e"
+  },
+  "authoringRuntimeFeatures": [
+    "turtle-compound-shapes",
+    "project-missions-v1",
+    "pinta-map-world-v1",
+    "pinta-scene-physics-v1",
+    "pinta-scene-regions-v1",
+    "molda-scene-assets-v1",
+    "python-background-focus-v1",
+    "molda-scene-regions-v1",
+    "molda-scene-relevo-v1"
+  ],
+  "authoringLoader": "loadPythonAuthoring",
+  "extension": "python-raylib-2d",
+  "codecOrderSha256": "f4213cde60b0015ddab6fcf10a6d5265c105d5d3d8a2616c5c1f7004619d9ab1",
+  "sourceSha256": "95da9ee1255f273c2c30b556a36aaa1c3dd4d54d76dcf66d6cd28be3389a0844",
+  "generatedSha256": "025468dd316ba6bb3ce858ecaabdfd0757c5a241ec9b758d64b4e60bbb473d8c",
+  "opaqueCount": 0,
+  "blockCount": 347,
+  "referencedBlocks": [
+    {
+      "id": "sz_py_arithmetic",
+      "count": 26
+    },
+    {
+      "id": "sz_py_assign",
+      "count": 35
+    },
+    {
+      "id": "sz_py_compare",
+      "count": 4
+    },
+    {
+      "id": "sz_py_format_value",
+      "count": 2
+    },
+    {
+      "id": "sz_py_if",
+      "count": 6
+    },
+    {
+      "id": "sz_py_import_all",
+      "count": 1
+    },
+    {
+      "id": "sz_py_int",
+      "count": 4
+    },
+    {
+      "id": "sz_py_integer",
+      "count": 58
+    },
+    {
+      "id": "sz_py_interpolation",
+      "count": 2
+    },
+    {
+      "id": "sz_py_max",
+      "count": 2
+    },
+    {
+      "id": "sz_py_min",
+      "count": 2
+    },
+    {
+      "id": "sz_py_negative",
+      "count": 2
+    },
+    {
+      "id": "sz_py_rl2d_begin_drawing",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_check_collision_circle_rec",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_check_collision_recs",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_clear_background",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_close_window",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_color",
+      "count": 6
+    },
+    {
+      "id": "sz_py_rl2d_draw_text",
+      "count": 3
+    },
+    {
+      "id": "sz_py_rl2d_draw_texture_ex",
+      "count": 3
+    },
+    {
+      "id": "sz_py_rl2d_end_drawing",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_field",
+      "count": 32
+    },
+    {
+      "id": "sz_py_rl2d_get_frame_time",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_get_random_value",
+      "count": 4
+    },
+    {
+      "id": "sz_py_rl2d_init_window",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_is_key_down",
+      "count": 4
+    },
+    {
+      "id": "sz_py_rl2d_key",
+      "count": 4
+    },
+    {
+      "id": "sz_py_rl2d_load_texture",
+      "count": 3
+    },
+    {
+      "id": "sz_py_rl2d_Rectangle",
+      "count": 2
+    },
+    {
+      "id": "sz_py_rl2d_set_target_fps",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_Vector2",
+      "count": 9
+    },
+    {
+      "id": "sz_py_rl2d_vector2_normalize",
+      "count": 1
+    },
+    {
+      "id": "sz_py_rl2d_window_loop",
+      "count": 1
+    },
+    {
+      "id": "sz_py_text",
+      "count": 7
+    },
+    {
+      "id": "sz_py_tuple",
+      "count": 1
+    },
+    {
+      "id": "sz_py_update",
+      "count": 6
+    },
+    {
+      "id": "sz_py_variable",
+      "count": 108
+    }
+  ],
+  "approvedBlockIdsSha256": "d98548c7f2e0871f4f3c242efc3d51875c2d75f1d5d71a08ac9a9cb12573ed2e",
+  "fullWorkspaceRoundtrip": true,
+  "initialWorkspaceSha256": "325929e53d595a47776e542eb0c4cf40c9ec7447520447c0338cf959bf47be1c",
+  "editedWorkspaceSha256": "c43a90c8fd3b99076b031b0b00f8f43ff4d2f99fcf4e7386f48fced0b4e8a5e3",
+  "canonicalRenderReanalysis": true,
+  "runtimeCapabilitiesQualified": false,
+  "browserInteractionQualified": false,
+  "edits": [
+    {
+      "label": "velocidade da nave",
+      "path": {
+        "body": 3,
+        "inputs": [
+          {
+            "name": "VALUE",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_integer",
+      "field": "NUMBER",
+      "before": "300",
+      "after": "320",
+      "beforeSourceSha256": "da476a6fe9c746d21202461bdb12d76b2b6c3a87c0bc9d87e006aed90314f44b",
+      "afterSourceSha256": "04dd46201372c2279aaf582836e82d90b06e1bccb7035554920365af7455f6b8"
+    },
+    {
+      "label": "velocidade da pedra",
+      "path": {
+        "body": 4,
+        "inputs": [
+          {
+            "name": "VALUE",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_integer",
+      "field": "NUMBER",
+      "before": "220",
+      "after": "240",
+      "beforeSourceSha256": "04dd46201372c2279aaf582836e82d90b06e1bccb7035554920365af7455f6b8",
+      "afterSourceSha256": "025468dd316ba6bb3ce858ecaabdfd0757c5a241ec9b758d64b4e60bbb473d8c"
+    }
+  ]
+}

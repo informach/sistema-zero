@@ -1,0 +1,249 @@
+{
+  "kind": "python-visual-authoring",
+  "analyzer": {
+    "pythonVersion": "3.14.2",
+    "pyodideVersion": "314.0.7",
+    "distributionSha256": "6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31",
+    "analyzerSha256": "030eee7115db46c8c19831372a0948f71bbda0a8ad751235d4da889ed68bdf9b"
+  },
+  "authoringRuntime": {
+    "profileId": "python-browser",
+    "releaseId": "2026-11-28-cenarios-1",
+    "manifestSha256": "cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e"
+  },
+  "authoringRuntimeFeatures": [
+    "turtle-compound-shapes",
+    "project-missions-v1",
+    "pinta-map-world-v1",
+    "pinta-scene-physics-v1",
+    "pinta-scene-regions-v1",
+    "molda-scene-assets-v1",
+    "python-background-focus-v1",
+    "molda-scene-regions-v1",
+    "molda-scene-relevo-v1"
+  ],
+  "authoringLoader": "loadPythonAuthoring",
+  "extension": "python-pgzero",
+  "codecOrderSha256": "aecfa91dd0738f6c154008ce2737d2f53e8e5f1eac448d67708dbb746e943cda",
+  "sourceSha256": "aec1a9e8cb70651692810a328d7bf8b1f0c59079ffca70c690fa9a68f1fa872f",
+  "generatedSha256": "c99bf8ea10868db9cd458af150191bcae9332cbf8e4e4d7c8e425e9c896937c6",
+  "opaqueCount": 0,
+  "blockCount": 254,
+  "referencedBlocks": [
+    {
+      "id": "sz_py_and",
+      "count": 5
+    },
+    {
+      "id": "sz_py_arithmetic",
+      "count": 16
+    },
+    {
+      "id": "sz_py_assign",
+      "count": 20
+    },
+    {
+      "id": "sz_py_boolean",
+      "count": 3
+    },
+    {
+      "id": "sz_py_compare",
+      "count": 6
+    },
+    {
+      "id": "sz_py_def",
+      "count": 2
+    },
+    {
+      "id": "sz_py_float",
+      "count": 4
+    },
+    {
+      "id": "sz_py_global",
+      "count": 3
+    },
+    {
+      "id": "sz_py_if",
+      "count": 9
+    },
+    {
+      "id": "sz_py_import_one",
+      "count": 2
+    },
+    {
+      "id": "sz_py_integer",
+      "count": 44
+    },
+    {
+      "id": "sz_py_pgzero_actor",
+      "count": 2
+    },
+    {
+      "id": "sz_py_pgzero_actor_draw",
+      "count": 2
+    },
+    {
+      "id": "sz_py_pgzero_actor_property",
+      "count": 16
+    },
+    {
+      "id": "sz_py_pgzero_clock_schedule_interval",
+      "count": 2
+    },
+    {
+      "id": "sz_py_pgzero_clock_unschedule",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_colliderect",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_draw",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_draw_filled_rect",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_draw_text",
+      "count": 5
+    },
+    {
+      "id": "sz_py_pgzero_go",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_height",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_keyboard",
+      "count": 4
+    },
+    {
+      "id": "sz_py_pgzero_keys",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_on_key_down",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_rect",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_screen_blit",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_sound_play",
+      "count": 2
+    },
+    {
+      "id": "sz_py_pgzero_title",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_update",
+      "count": 1
+    },
+    {
+      "id": "sz_py_pgzero_width",
+      "count": 1
+    },
+    {
+      "id": "sz_py_random_randint",
+      "count": 2
+    },
+    {
+      "id": "sz_py_return",
+      "count": 1
+    },
+    {
+      "id": "sz_py_run",
+      "count": 3
+    },
+    {
+      "id": "sz_py_str",
+      "count": 3
+    },
+    {
+      "id": "sz_py_text",
+      "count": 17
+    },
+    {
+      "id": "sz_py_tuple",
+      "count": 11
+    },
+    {
+      "id": "sz_py_variable",
+      "count": 57
+    }
+  ],
+  "approvedBlockIdsSha256": "63fadd6421811c4bd5de63016f9cd19cc9d4b817ecc71a2ac3bee3f7cf94f031",
+  "fullWorkspaceRoundtrip": true,
+  "initialWorkspaceSha256": "0292193026fb1582ebe291f5c8d7a39076b3f719688a4b3c1cd2ed0cad9b807c",
+  "editedWorkspaceSha256": "7e586cdfefcb428a53a51851a6e052d9ee010e36735306445e6e76216988ace9",
+  "canonicalRenderReanalysis": true,
+  "runtimeCapabilitiesQualified": false,
+  "browserInteractionQualified": false,
+  "edits": [
+    {
+      "label": "width",
+      "path": {
+        "body": 2,
+        "inputs": [
+          {
+            "name": "value",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_integer",
+      "field": "NUMBER",
+      "before": "640",
+      "after": "650",
+      "beforeSourceSha256": "3576876f6594d3a3f5dafdb1097d914593de174ce01495d5b785a5cbda4e1217",
+      "afterSourceSha256": "51c9d8d24328111cafda1481ad670212e6715f74235b963da105fa8450dc6d50"
+    },
+    {
+      "label": "height",
+      "path": {
+        "body": 3,
+        "inputs": [
+          {
+            "name": "value",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_integer",
+      "field": "NUMBER",
+      "before": "480",
+      "after": "490",
+      "beforeSourceSha256": "51c9d8d24328111cafda1481ad670212e6715f74235b963da105fa8450dc6d50",
+      "afterSourceSha256": "b65d34c9d924cdddf94c53aba9fea47cc834c968f55939b7feba29452d6bad95"
+    },
+    {
+      "label": "title",
+      "path": {
+        "body": 4,
+        "inputs": [
+          {
+            "name": "value",
+            "index": 0
+          }
+        ]
+      },
+      "codecId": "sz_py_text",
+      "field": "TEXT",
+      "before": "Raposa Caça-Moedas",
+      "after": "Raposa Caça-Moedas!",
+      "beforeSourceSha256": "b65d34c9d924cdddf94c53aba9fea47cc834c968f55939b7feba29452d6bad95",
+      "afterSourceSha256": "c99bf8ea10868db9cd458af150191bcae9332cbf8e4e4d7c8e425e9c896937c6"
+    }
+  ]
+}
