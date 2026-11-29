@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 /** Qualify the actual downloaded gallery files through the existing loader, constructor and preview. */
 export async function proveExamples(items, root) {
   assert.equal(process.env.GITHUB_ACTIONS, 'true')
+  const nativeFetch = globalThis.fetch.bind(globalThis)
   const require = createRequire(new URL('../../packages/studio/package.json', import.meta.url))
   const { GlobalRegistrator } = require('@happy-dom/global-registrator')
   GlobalRegistrator.register({ settings: { disableIframePageLoading: true } })
@@ -24,16 +25,22 @@ export async function proveExamples(items, root) {
   const server = await servirPasta(resolve(root))
   const browser = await chromium.launch({ headless: true })
   const proofs = []
+  let stage = 'gallery-load'
+  let currentItem = null
   try {
     for (const item of items) {
+      currentItem = item.id
+      stage = 'gallery-load'
       const loaded = await carregarArquivoDoExemplo(server.base + '/files', {
         caminho: item.path, sha256: item.sha256, bytes: item.bytes,
-      })
+      }, nativeFetch)
+      stage = 'gallery-construction'
       const project = buildProjectFromKitEntry({ key: item.id, name: item.name,
         description: '', experience: 'game', emoji: '🎮', ...loaded })
       const assetsHash = createHash('sha256').update(JSON.stringify(loaded.assets)).digest('hex')
       assert.equal(createHash('sha256').update(JSON.stringify(project.assets)).digest('hex'), assetsHash)
       assert.ok(project.installedExtensions.some(extension => extension.id === 'game-3d'))
+      stage = 'strict-reopening'
       await gravarDocumentosDoMotor(resolve(root, 'pages'), item.id, project)
       const context = await browser.newContext({ viewport: { width: 960, height: 600 } })
       const page = await context.newPage()
@@ -54,6 +61,7 @@ export async function proveExamples(items, root) {
         }
       })
       try {
+        stage = 'browser-preview'
         await page.goto(server.base + '/pages/' + item.id + '.html')
         await page.waitForFunction(() => window.__ct04Draws >= 20, undefined, { timeout: 90000 })
         await page.waitForTimeout(1500)
@@ -79,5 +87,8 @@ export async function proveExamples(items, root) {
       } finally { await context.close() }
     }
     return proofs
+  } catch (error) {
+    await fs.writeFile(resolve(root, 'gallery-error.json'), JSON.stringify({ stage, item: currentItem, name: error?.name, message: String(error), stack: error?.stack }, null, 2) + '\n')
+    throw error
   } finally { await browser.close(); await server.fechar() }
 }

@@ -25,6 +25,7 @@ const files = [
 ].map(item => ({ ...item, path: item.id + '/' + item.sha256 + '.json' }))
 const sha = value => createHash('sha256').update(value).digest('hex')
 const git = args => execFileSync('git', args, { encoding: 'utf8', timeout: 5000 }).trim()
+let activeClient
 let record = { at: new Date().toISOString(), state: 'PREPARING', files: [], deploymentsChanged: false, variablesChanged: false }
 async function save() { await fs.writeFile(root + '/receipt.json', JSON.stringify(record, null, 2) + '\n') }
 function checkBytes(bytes, item) {
@@ -115,6 +116,7 @@ async function main() {
     throw Error('PUBLIC_STORAGE_TARGET_DIFFERS')
   const client = new S3Client({ region: 'auto', endpoint: 'https://' + raw.R2_ACCOUNT_ID + '.r2.cloudflarestorage.com',
     credentials: { accessKeyId: raw.R2_ACCESS_KEY_ID, secretAccessKey: raw.R2_SECRET_ACCESS_KEY }, maxAttempts: 1, requestHandler: { connectionTimeout: 5000, requestTimeout: 60000 } })
+  activeClient = client
   async function stored(item) {
     try {
       const result = await client.send(new GetObjectCommand({ Bucket: allowed.bucket, Key: 'estudio-exemplos/' + item.path }))
@@ -170,7 +172,6 @@ async function main() {
     row.state = 'PUBLIC_BYTES_VERIFIED'
     await save()
   }
-  client.destroy()
   record.state = request.mode === 'publish' ? 'STATIC_FILES_PUBLISHED_NOT_ACTIVATED' : 'READY_FOR_PUBLICATION'
   await save()
   console.log(JSON.stringify({ state: record.state, files: record.files.map(({ id, sha256, bytes, state }) => ({ id, sha256, bytes, state })) }))
@@ -183,4 +184,4 @@ main().catch(async error => {
   await save()
   console.error(JSON.stringify({ state: 'CT04_REFUSED', errorName: record.errorName, phase: record.phase, safeCode: record.safeCode, files: record.files.map(({ id, state }) => ({ id, state })) }))
   process.exitCode = 1
-})
+}).finally(() => { activeClient?.destroy() })
