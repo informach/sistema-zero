@@ -45,7 +45,7 @@ import {
 import { sanitizeProjectForHost } from '../../../packages/studio/src/state/projectValidation'
 import { avatarDaAula } from './avatares-video'
 import { gravarArquivo } from './gravar-arquivo'
-import { minhaPecaAulas } from './minha-peca-conteudo'
+import { minhaPecaAjuda, minhaPecaAulas } from './minha-peca-conteudo'
 import { minhaPecaChecks } from './minha-peca-criterios'
 import {
   BLOCO_DO_MOLDA,
@@ -359,6 +359,15 @@ describe('Minha primeira peça: roteiros', () => {
         expect(`${t.key}: ${t.text}`).not.toMatch(/\bSalvo\b/)
         expect(`${t.key}: ${t.ponte}`).not.toMatch(/\bSalvo\b/)
       }
+  })
+
+  test('nenhum passo manda clicar em Guardar agora (o Molda guarda sozinho; o envio guarda antes)', () => {
+    const textos = [
+      ...minhaPecaAulas.flatMap((a) => a.trechos.flatMap((t) => [t.text, t.ponte, t.screen])),
+      ...minhaPecaAjuda.flatMap((h) => [h.idea, ...h.steps, h.test, h.correction]),
+      ler('passo-a-passo.md'),
+    ]
+    for (const texto of textos) expect(texto).not.toContain('Guardar agora')
   })
 
   test('as partes do Molda são gravadas à mão: só os gestos de página levam colchetes', () => {

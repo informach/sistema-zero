@@ -1,670 +1,634 @@
-import { expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+/**
+ * "O Jogo do Meu Jeito" (reescrito em 29/11/2026): a fonte editorial, os manifestos que o gerador
+ * monta e, quando a pasta do curso já foi gerada no formato novo, os arquivos dela. Os projetos e os
+ * objetivos têm o teste próprio (`meu-jeito-projeto.test.ts`).
+ *
+ * Enquanto a plataforma não tem as cenas `jeito-*`, os manifestos são validados com as cenas trocadas
+ * por cenas conhecidas (`comCenasConhecidas`), e o teste confere que a única coisa que falta é o
+ * catálogo das cenas. Molde: `arma.test.ts` e `meu-desenho.test.ts`.
+ */
+import { describe, expect, test } from 'bun:test'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
-  evaluateLearning,
-  gradeLearningQuiz,
   isLearningManifest,
+  type LearningManifest,
+  type LessonSection,
 } from '../../../packages/core/src/learning'
+import { artSlotCourseIssues } from '../../../packages/core/src/learning/art-slots'
+import { remapStudioExampleSections } from '../../../packages/core/src/learning/authoring-manifest-projection'
+import { isManifestQuiz } from '../../../packages/core/src/learning/manifest-quiz'
+import { sceneGoalIds } from '../../../packages/core/src/learning/scene/catalog'
+import { discoverySpeechSteps } from '../../../packages/core/src/learning/scene/discovery-guidance'
+import { readManifestStudioProjectExamples } from '../../../packages/core/src/learning/studio-project-examples'
+import { agir } from '../../../packages/palco-gravacao/src/lib/verbos'
+import { pintaAssetFromWire } from '../../../packages/pinta/src/assets/wire'
+import { COPY } from '../../../packages/pinta/src/core/copy'
+import { sanitizePintaAsset } from '../../../packages/pinta/src/core/project'
+import { PINTA_TOOL_PRESETS } from '../../../packages/pinta/src/core/toolCuration'
+import { studioSectionCompletionIssues } from '../../../packages/studio/src/blockly/projectCheckAuthoring'
+import { GAME_TWO_D_PALETTE } from '../../../packages/studio/src/official-extensions/game-2d/palette'
+import { avatarDaAula } from './avatares-video'
 import {
-  initialExperiment,
-  packExperiment,
-  type SceneAction,
-  sceneStart,
-  stepExperiment,
-} from '../../../packages/core/src/learning/scene'
-import { participacoes } from './avatares-video'
-import { conteudoBloco, problemasPedagogicos, temEntregaExterna } from './diretrizes-pedagogicas'
-import {
-  aulasMeuJeito,
-  EXPERIENCIAS_DO_BLOCO,
-  falasSecao,
-  gerarManifestoMeuJeito,
-  type SecaoMeuJeito,
-  telaSecao,
+  ARQUIVO_DA_AULA,
+  cenasPendentes,
+  comCenasConhecidas,
+  jeitoAulas,
+  manifestoDoJeito,
+  PASTA_MEU_JEITO,
+  paletaDoJeito,
+  roteiroDoJeito,
+  validarManifestoDoJeito,
 } from './gerar-meu-jeito'
-import { etapasMeuJeito, projetoMeuJeito } from './meu-jeito-etapas'
-import { courseProjects } from './meu-jeito-projetos-qa'
-import { GUIA_PESSOA, PALAVRAS_DA_ESCOLA } from './palavras-da-escola'
+import { GESTO_NA_TELA } from './gestos-na-tela'
+import { VAGA_NAVE, VAGA_PEDRA } from './meu-jeito-arte'
+import { FECHO_DA_EXPERIENCIA, type JeitoTrecho } from './meu-jeito-editorial'
+import {
+  blocoDaExperiencia,
+  cenaRegistrada,
+  JEITO_CENAS_DE_EXPERIENCIA,
+  JEITO_EXPERIENCIAS,
+} from './meu-jeito-experiencias'
+import { JEITO_CENAS_DE_PREVISAO, JEITO_QUIZZES } from './meu-jeito-quiz'
+import { concordanciasErradas, guiasPessoa, PALAVRAS_DA_ESCOLA } from './palavras-da-escola'
+import { extrairPartesElevenLabs, semTags } from './roteiro-elevenlabs'
 
-const manifests = aulasMeuJeito.map((lesson) => {
-  const m = JSON.parse(
-    readFileSync(
-      resolve(
-        import.meta.dir,
-        `../../aulas-interativas/construtor/o-jogo-do-meu-jeito/meu-jeito-${lesson.slug}.manifesto.json`,
-      ),
-      'utf8',
-    ),
-  )
-  if (!isLearningManifest(m)) throw new Error(`Manifesto inválido: ${lesson.slug}`)
-  return m
-})
-for (const [index, manifest] of manifests.entries())
-  test(`${manifest.lessonSlug}: geração, pedagogia e entrega externa`, () => {
-    expect(gerarManifestoMeuJeito(aulasMeuJeito[index]!)).toEqual(manifest)
-    expect(problemasPedagogicos(manifest, true)).toEqual([])
-    const delivery = conteudoBloco(manifest.blocks.find((b) => b.key === 'entrega-galeria-v6'))
-    if (delivery?.kind !== 'pinta' && delivery?.kind !== 'studio')
-      throw new Error('Galeria ausente')
-    expect(delivery.kind).toBe(index >= 1 && index <= 4 ? 'pinta' : 'studio')
-    expect(delivery.gallery).toEqual({
-      minItems: index === 4 ? 2 : 1,
-      maxItems: index === 4 ? 2 : 1,
-    })
-    expect(manifest.sections.at(-1)?.completion?.blockIds).toContain('entrega-galeria-v6')
-    expect(manifest.sections.every((s) => !s.workspaceKey)).toBe(true)
-    const script = readFileSync(
-      resolve(
-        import.meta.dir,
-        `../../aulas-interativas/construtor/o-jogo-do-meu-jeito/meu-jeito-${manifest.lessonSlug}.roteiro.md`,
-      ),
-      'utf8',
-    )
-    for (const [i, section] of manifest.sections.entries()) {
-      expect(script).toContain(aulasMeuJeito[index]!.sections[i]!.bridge)
-      if (section.externalTool) {
-        expect(temEntregaExterna(manifest, i)).toBe(true)
-        expect(section.completion?.platformAction).toBeUndefined()
-        expect(section.completion?.projectChecks).toBeUndefined()
-        expect(falasSecao(aulasMeuJeito[index]!.sections[i]!).join(' ')).toMatch(/confira|compare/i)
-      }
+const aulas = jeitoAulas()
+const paleta = paletaDoJeito()
+const pendentes = cenasPendentes()
+const manifestos = aulas.map((a) => manifestoDoJeito(a, paleta))
+const validavel = (m: (typeof manifestos)[number]) => (pendentes.length ? comCenasConhecidas(m) : m)
+
+/** Como o validador de roteiros (`validar-roteiros.py`) dobra o texto para achar uma citação. */
+const dobrar = (t: string) =>
+  ` ${t
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[\W_]+/g, ' ')
+    .trim()} `
+/** As citações do Na tela ("No "…"", "Do "…" até o "…""), como o EdiAula as acha. */
+function citacoes(tela: string): string[] {
+  const semGestos = tela.replace(/\[[^\]\n]*\]/g, ' ')
+  const achadas: string[] = []
+  for (const m of semGestos.matchAll(/(?:^|[.!?]\s+)(No|Do)\s+"([^"]+)"/g)) {
+    achadas.push(m[2] as string)
+    if (m[1] === 'Do') {
+      const resto = semGestos.slice((m.index ?? 0) + m[0].length)
+      const ate = /^[^.]*?até o\s+"([^"]+)"/.exec(resto)
+      if (ate) achadas.push(ate[1] as string)
     }
-    // As aplicações externas não usam a verificação da aula (antes Verificar projeto).
-    expect(script).not.toMatch(
-      /Dia 5|Desafio do Primeiro Jogo|Verificar esta (?:etapa|parte)|Meu jogo novo/,
+  }
+  return achadas
+}
+
+/** O manifesto como a aula publicada o enxerga (ids = chaves), para as réguas de publicação. */
+function comoAula(m: LearningManifest) {
+  const uuid = (n: number) => `00000000-0000-4000-8000-${String(n + 1).padStart(12, '0')}`
+  const ids = new Map(m.sections.map((s, i) => [s.key, uuid(i)]))
+  const sections = m.sections.map((s) => ({
+    ...s,
+    id: ids.get(s.key)!,
+    blockIds: s.blockKeys,
+    workspaceBlockId: s.workspaceKey,
+  })) as unknown as LessonSection[]
+  const blocks = m.blocks.map((b) => ({
+    id: b.key,
+    content: !('content' in b)
+      ? { kind: 'video' }
+      : 'projectExamples' in b.content
+        ? {
+            ...b.content,
+            projectExamples: remapStudioExampleSections(
+              (() => {
+                const read = readManifestStudioProjectExamples(b.content.projectExamples)
+                if (read.kind !== 'valid') throw Error('Exemplos inválidos')
+                return read.value
+              })(),
+              (key) => ids.get(key),
+            ),
+          }
+        : b.content,
+  }))
+  return { sections, blocks }
+}
+
+const bloco = (m: (typeof manifestos)[number], key: string) => {
+  const b = m.blocks.find((x) => x.key === key)
+  if (!b || !('content' in b)) throw Error(`Bloco ausente: ${key}`)
+  return b.content as Record<string, any>
+}
+
+/** Todos os textos de um valor, menos os projetos e os ids (o que a criança lê ou a equipe grava). */
+function textos(v: unknown, chave = ''): string[] {
+  if (typeof v === 'string') return [v]
+  if (!v || typeof v !== 'object') return []
+  if (['initialProject', 'project', 'projectExamples', 'initialAsset', 'rule'].includes(chave))
+    return []
+  return Object.entries(v).flatMap(([k, x]) => textos(x, k))
+}
+
+describe('O Jogo do Meu Jeito: estrutura das oito aulas', () => {
+  test('oito aulas, aula-01 a aula-08, com o Estúdio nas 1, 6, 7 e 8 e o Pinta nas outras', () => {
+    expect(aulas.map((a) => a.slug as string)).toEqual(
+      Array.from({ length: 8 }, (_, i) => `aula-0${i + 1}`),
     )
-    if (index === 7) {
-      expect(script).toContain('Seu jogo está no Mural!') // A ferramenta externa usa sua própria confirmação.
-      expect(script).toContain('Abrir o jogo')
-      expect(script).not.toContain('Espere aparecer Publicado!') // O rótulo de confirmação agora é comum.
+    expect(aulas.map((a) => a.ferramenta as string)).toEqual([
+      'estudio',
+      'pinta',
+      'pinta',
+      'pinta',
+      'pinta',
+      'estudio',
+      'estudio',
+      'estudio',
+    ])
+  })
+
+  test('as partes de cada aula, na ordem', () => {
+    expect(manifestos.map((m) => m.sections.map((s) => s.key))).toEqual([
+      ['abertura', 'material', 'experiencia', 'cenario', 'titulo', 'revisao'],
+      ['abertura', 'experiencia', 'contorno', 'cores', 'luz', 'envio', 'revisao'],
+      ['abertura', 'experiencia', 'primeiro-fogo', 'segundo-quadro', 'ritmo', 'revisao'],
+      ['abertura', 'experiencia', 'forma', 'curvas', 'crateras', 'revisao'],
+      ['abertura', 'experiencia', 'chama', 'segundo-quadro', 'ritmo', 'revisao'],
+      ['abertura', 'experiencia', 'trocar-nave', 'folha-nave', 'animar-nave', 'revisao'],
+      [
+        'abertura',
+        'experiencia',
+        'folha-pedra',
+        'trocar-pedra',
+        'animar-pedra',
+        'caixa-pedra',
+        'revisao',
+      ],
+      ['abertura', 'experiencia', 'descricao', 'teste-completo', 'revisao', 'compartilhar'],
+    ])
+  })
+
+  test.each(
+    manifestos.map((m) => [m.lessonSlug, m] as const),
+  )('%s: o manifesto passa no validador do core e a importação cabe em 2 MiB', (_, m) => {
+    expect(() => validarManifestoDoJeito(m, { cenasPendentes: pendentes.length > 0 })).not.toThrow()
+    expect(m.courseSlug).toBe('o-jogo-do-meu-jeito')
+  })
+
+  test('o que falta na plataforma são só as cenas novas; a aula com tudo registrado já vale de verdade', () => {
+    const nossas = new Set([...JEITO_CENAS_DE_EXPERIENCIA, ...JEITO_CENAS_DE_PREVISAO])
+    for (const p of pendentes) expect(nossas.has(p.split('#')[0]!), p).toBe(true)
+    for (const [i, m] of manifestos.entries()) {
+      const exp = JEITO_EXPERIENCIAS[(i + 1) as 1]
+      const daAula = [
+        exp.cena,
+        ...JEITO_QUIZZES[(i + 1) as 1].questions.flatMap((q) => q.predictionScene ?? []),
+      ]
+      const falta = pendentes.some((p) => daAula.includes(p.split('#')[0]!))
+      expect(isLearningManifest(m), m.lessonSlug).toBe(!falta)
     }
   })
 
-test('a entrega precisa ser obrigatória, posterior e da mesma ferramenta', () => {
-  const original = manifests[1]!
-  const external = original.sections.findIndex((s) => s.externalTool)
-  for (const change of ['omit', 'optional', 'wrong-tool', 'earlier'] as const) {
-    const m = structuredClone(original)
-    const last = m.sections.at(-1)!
-    if (change === 'omit') m.blocks = m.blocks.filter((b) => b.key !== 'entrega-galeria-v6')
-    if (change === 'optional')
-      last.completion!.blockIds = last.completion!.blockIds.filter(
-        (key) => key !== 'entrega-galeria-v6',
-      )
-    if (change === 'wrong-tool') {
-      const block = m.blocks.find((b) => b.key === 'entrega-galeria-v6')!
-      if (!('content' in block)) throw new Error('Entrega ausente')
-      block.content = structuredClone(
-        conteudoBloco(manifests[0]!.blocks.find((b) => b.key === block.key))!,
-      )
-    }
-    if (change === 'earlier') m.sections.unshift(m.sections.pop()!)
-    expect(temEntregaExterna(m, external + (change === 'earlier' ? 1 : 0)), change).toBe(false)
-    expect(
-      problemasPedagogicos(m).some((p) => p.includes('galeria da mesma ferramenta')),
-      change,
-    ).toBe(true)
-  }
-})
-
-test('os marcos de código preservam a referência e o jogo de abertura tem as folhas corretas', () => {
-  const stages = etapasMeuJeito(),
-    original = courseProjects()
-  for (let n = 1; n <= 8; n++) expect(stages[n]).toEqual(original[n < 6 ? 1 : n])
-  const first = manifests[0]!
-  const play = conteudoBloco(first.blocks.find((b) => b.key === 'jogo-pronto'))
-  if (play?.kind !== 'interactive' || play.activity.type !== 'project-play')
-    throw new Error('Abertura ausente')
-  expect(play.activity.project).toEqual(projetoMeuJeito(8))
-  expect(play.activity.completion).toBe('participation')
-  expect(projetoMeuJeito(8).assets.map((a) => a.sprite)).toEqual([
-    {
-      frameW: 32,
-      frameH: 32,
-      animations: [{ name: 'voando', from: 0, to: 1, fps: 8, loop: true }],
-    },
-    {
-      frameW: 64,
-      frameH: 64,
-      animations: [{ name: 'girando', from: 0, to: 1, fps: 8, loop: true }],
-    },
-  ])
-  expect(first.sections[1]!.blockKeys).toContain('materiais-caderno')
-  expect(first.sections[1]!.completion?.blockIds).not.toContain('materiais-caderno')
-  expect(
-    manifests.flatMap((m) => m.blocks).filter((b) => conteudoBloco(b)?.kind === 'materials'),
-  ).toHaveLength(1)
-})
-
-test('quatro quizzes isolados corrigem cada alternativa errada com explicação', () => {
-  const lessons: number[] = []
-  for (const [i, m] of manifests.entries())
-    for (const b of m.blocks) {
-      const q = conteudoBloco(b)
-      if (q?.kind !== 'quiz') continue
-      lessons.push(i + 1)
-      expect(m.sections.find((s) => s.blockKeys.includes(b.key))?.blockKeys).toHaveLength(2)
-      const answers = Object.fromEntries(
-        q.questions.map((question) => [question.id, question.correctChoiceIds]),
-      )
-      expect(gradeLearningQuiz(q, answers).passed).toBe(true)
-      for (const question of q.questions) {
-        expect(question.explanation?.length).toBeGreaterThan(40)
-        for (const choice of question.choices.filter(
-          (c) => !question.correctChoiceIds.includes(c.id),
-        ))
-          expect(gradeLearningQuiz(q, { ...answers, [question.id]: [choice.id] }).passed).toBe(
-            false,
-          )
-      }
-    }
-  expect(lessons).toEqual([3, 5, 7, 8])
-})
-
-const seconds = (n: number): SceneAction[] =>
-  Array.from({ length: n }, () => ({ type: 'advance', seconds: 1 }))
-// Percursos independentes da fonte editorial: gestos que o texto pede nos controles reais.
-const routes: Record<string, SceneAction[]> = {
-  'same-rules-new-skin': [
-    { type: 'play-move', direction: 1 },
-    { type: 'play-shoot' },
-    { type: 'skin', theme: 'road' },
-    { type: 'skin', theme: 'sea' },
-    { type: 'rule-toggle', enabled: false },
-    { type: 'play-shoot' },
-    ...seconds(1),
-    { type: 'rule-toggle', enabled: true },
-  ],
-  'copy-vs-original': [
-    { type: 'export-file' },
-    { type: 'import-file' },
-    { type: 'recolor', side: 'studio', color: 'rosa' },
-  ],
-  'pixel-vector': [
-    { type: 'inspect', kind: 'pixel', zoom: 6 },
-    { type: 'inspect', kind: 'pixel', zoom: 1 },
-  ],
-  symmetry: [
-    { type: 'mirror-mode', mode: 'off' },
-    { type: 'trace', piece: 'asa' },
-    { type: 'mirror-mode', mode: 'x' },
-    { type: 'trace', piece: 'asa' },
-    { type: 'mirror-mode', mode: 'y' },
-    { type: 'trace', piece: 'ponta' },
-    { type: 'mirror-mode', mode: 'x' },
-    { type: 'fill' },
-  ],
-  shading: [
-    { type: 'shade', on: true },
-    { type: 'shade', on: false },
-    { type: 'shade', on: true },
-    { type: 'light', side: 'right' },
-  ],
-  frames: [
-    { type: 'frame', index: 1 },
-    { type: 'frame', index: 2 },
-    { type: 'rate', perSecond: 2 },
-    { type: 'play', on: true },
-    ...seconds(1),
-    { type: 'rate', perSecond: 8 },
-    ...seconds(1),
-    { type: 'play', on: false },
-    { type: 'play', on: true },
-    { type: 'same-frames', on: true },
-    ...seconds(1),
-  ],
-  'onion-skin': [
-    { type: 'frame', index: 2 },
-    { type: 'shift', offset: 40 },
-    { type: 'onion', on: true },
-    { type: 'shift', offset: 20 },
-  ],
-  'fill-stroke': [
-    { type: 'ink', part: 'stroke', on: false },
-    { type: 'ink', part: 'stroke', on: true },
-    { type: 'ink', part: 'fill', on: false },
-    { type: 'ink', part: 'fill', on: true },
-  ],
-  layers: [
-    { type: 'layer', front: true },
-    { type: 'layer', front: false },
-    { type: 'layer', front: true },
-  ],
-  // Na exploração livre a Prévia abre PARADA (`openScene`): o texto pede Tocar a Prévia.
-  'motion-amount': [
-    { type: 'play', on: true },
-    { type: 'nudge', piece: 'crater', amount: 0 },
-    { type: 'nudge', piece: 'body', amount: 0 },
-    ...seconds(1),
-    { type: 'nudge', piece: 'crater', amount: 4 },
-    ...seconds(1),
-    { type: 'nudge', piece: 'body', amount: 10 },
-    ...seconds(1),
-  ],
-  // O relógio começa parado: o texto pede o Tempo para a nave voar na prévia.
-  'unique-names': [
-    ...seconds(1),
-    { type: 'toggle-block', present: false },
-    { type: 'toggle-block', present: true },
-    { type: 'name-field', name: 'nave' },
-    { type: 'name-field', name: 'folha-nave' },
-  ],
-  'sheet-vs-sprite': [
-    { type: 'crop', width: 64 },
-    { type: 'crop', width: 16 },
-    { type: 'crop', width: 32 },
-    { type: 'cut', cell: 1 },
-    { type: 'cut', cell: 2 },
-    { type: 'sprite', size: 80 },
-  ],
-  // Na exploração livre, `reset` é o Recomeçar da experiência e apaga as descobertas; o "Voltar
-  // ao começo" da tela é o `restart-case`, que guarda os relógios (02/11/2026).
-  'two-clocks': [
-    { type: 'rate', perSecond: 8 },
-    { type: 'birth-every', frames: 20 },
-    { type: 'restart-case' },
-    ...seconds(2),
-    { type: 'birth-every', frames: 40 },
-    { type: 'rate', perSecond: 16 },
-    { type: 'restart-case' },
-    ...seconds(3),
-  ],
-  'published-copy': [
-    { type: 'publish' },
-    { type: 'recolor', side: 'project', color: 'rosa' },
-    { type: 'publish' },
-  ],
-}
-for (const m of manifests)
-  for (const b of m.blocks) {
-    const c = conteudoBloco(b)
-    if (c?.kind !== 'interactive' || c.activity.type !== 'experimentation') continue
-    test(`${m.lessonSlug}/${b.key}: a instrução conclui a experiência sem perguntas`, () => {
-      if (c.activity.type !== 'experimentation') throw new Error('Cena ausente')
-      expect(c.prediction).toBeUndefined()
-      expect(c.checkpoint).toBeUndefined()
-      expect(c.semPerguntaFinal).toBe(true)
-      // Exploração livre com o Zappy (02/11/2026): três pistas, do aberto ao direto.
-      expect(c.activity.setup?.freeExploration).toBe(true)
-      expect(c.hints).toHaveLength(3)
-      expect(evaluateLearning(c, {}).passed).toBe(false)
-      const start = sceneStart(c.activity)
-      let session = initialExperiment(start)
-      const actions = routes[c.activity.scene]
-      if (!actions) throw new Error(`Percurso ausente: ${c.activity.scene}`)
-      for (const action of actions) session = stepExperiment(start, session, action).session
-      const result = evaluateLearning(c, {
-        sceneCheckpoint: packExperiment(c.activity.scene, session),
-      })
-      expect(result.passed, JSON.stringify(result)).toBe(true)
-    })
-  }
-/** O fim do convite do vídeo da experiência (convite à investigação, 02/11/2026). */
-const CONVITE =
-  'O Zappy vai te mostrando o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.'
-/** A pergunta do avatar que anteciparia uma descoberta vira um teste da experiência. */
-const VAI_TESTAR = 'O que você acha? Isso você vai testar na experiência.'
-/**
- * Começo de frase que dá ordem a quem assiste. Ficam de fora os chamados de atenção ("Olha aqui:",
- * "Olha só:", "Repare:", "Tá vendo?"): no vídeo da experiência, a ordem só vem no convite final.
- */
-const ORDEM =
-  /^(Clique|Mude|Observe|Escolha|Ligue|Desligue|Coloque|Deixe|Aumente|Compare|Troque|Faça|Olhe|Use|Toque|Pinte|Volte|Experimente|Confira|Aproxime|Marque|Ajuste|Traga|Tente|Mexa)\b/
-const frases = (paragrafos: string[]) => paragrafos.join(' ').split(/(?<=[.!?:])\s+/)
-/**
- * A experiência trabalha só a IDEIA (01/11/2026): sem blocos, áreas do Estúdio, regra nem código no
- * vídeo, na instrução, nas pistas, nos pedidos e na ponte. Exceção da responsável (02/11/2026): nas
- * Aulas 6 e 7 o conceito é o próprio bloco (`EXPERIENCIAS_DO_BLOCO`).
- */
-const PROGRAMACAO =
-  /\b(?:blocos?|regras?|código|comandos?|Ao iniciar|Quando acontecer|Enquanto estiver rodando|Exportar)\b/i
-test('as experiências convidam a investigar: ideia, controles, sem resultado antes do teste', () => {
-  const experiencias = aulasMeuJeito.flatMap((a) => a.sections.filter((s) => s.activity))
-  // Cada comparação do dia a dia tem o meme ilustrado descrito na nota de tela.
-  const comparacoesComIlustracao = new Set([
-    'aparencia-e-regras',
-    'copias',
-    'bordas',
-    'espelho',
-    'luz',
-    'quadros',
-    'fantasma',
-    'preenchimento-contorno',
-    'camadas',
-    'mudanca-pequena',
-    'nomes',
-    'recorte',
-    'dois-relogios',
-    'copia-publicada',
-  ])
-  expect(experiencias).toHaveLength(14)
-  for (const s of experiencias) {
-    const fala = falasSecao(s)
-    const atividade = s.activity!
-    // Molde do Cadê (02/11/2026): conceito, analogia, o conceito no jogo dela, a pergunta e UM
-    // convite de uma frase com o fecho. Sem tour pelos controles nem sequência de testes: quem
-    // acompanha cada teste é o Zappy, dentro da experiência.
-    const falaToda = fala.join(' ')
-    expect(falaToda, s.key).not.toMatch(/Olha aqui|nesta experiência|aqui você/i)
-    expect(falaToda, s.key).not.toMatch(
-      /\b(?:este|estes|esta|estas|esse|esses|essa|essas|outro|último) (?:botão|botões|campo|campos|lista|listas|régua|controle|controles|número|números)\b/i,
-    )
-    expect(falaToda, s.key).not.toMatch(
-      /\bnas duas vezes\b|\bteste mais\b|\bdepois (?:teste|faça|clique|mude|ligue|desligue)\b|\bRepare em (?:duas|três) coisas\b|\bClique em (?!Próxima parte)/i,
-    )
-    expect(fala.at(-1)?.startsWith('Agora você vai investigar '), s.key).toBe(true)
-    expect(fala.at(-1)?.endsWith(CONVITE), s.key).toBe(true)
-    // O convite tem uma frase só antes do fecho.
-    expect(frases([fala.at(-1)!]), s.key).toHaveLength(frases([CONVITE]).length + 1)
-    expect(fala.at(-2), s.key).toEndWith(VAI_TESTAR)
-    expect(
-      frases(fala.slice(0, -1)).filter((f) => ORDEM.test(f)),
-      s.key,
-    ).toEqual([])
-    expect(fala.join(' '), s.key).not.toMatch(/Vou te mostrar|mexa e veja|eu clico|eu escolho|—/i)
-    // A pergunta do avatar não é respondida no vídeo: ela vira um teste da experiência.
-    if (participacoes(s).length) expect(fala, s.key).toContain(VAI_TESTAR)
-    const ideia = [
-      ...fala,
-      s.bridge,
-      atividade.instructions,
-      ...atividade.hints,
-      ...Object.values(
-        atividade.activity.type === 'experimentation'
-          ? (atividade.activity.setup?.goalCopy ?? {})
-          : {},
-      ).flatMap((c) => [c.label ?? '', c.pedido ?? '']),
-    ]
-    if (!EXPERIENCIAS_DO_BLOCO.has(s.key))
-      for (const texto of ideia) expect(texto, s.key).not.toMatch(PROGRAMACAO)
-    expect(Boolean(s.meme), s.key).toBe(comparacoesComIlustracao.has(s.key))
-    const tela = telaSecao(s)
-    expect(tela, s.key).not.toContain('primeira pessoa')
-    for (const gesto of [
-      '[ampliar experiência]',
-      '[apontar zappy]',
-      '[voltar à aula]',
-      '[próxima parte]',
+  test.each(
+    manifestos.map((m) => [m.lessonSlug, m] as const),
+  )('%s: uma entrega com envio em dia, e depois dela só fechamentos', (_, m) => {
+    const s = m.sections
+    const entrega = s.findIndex((x) => x.intent === 'delivery')
+    expect(s.filter((x) => x.intent === 'delivery')).toHaveLength(1)
+    expect(s.slice(entrega + 1).every((x) => x.intent === 'closing')).toBe(true)
+    expect(s.filter((x) => x.completion?.submissionUpToDate).map((x) => x.key)).toEqual([
+      s[entrega]!.key,
     ])
-      expect(tela, s.key).toContain(gesto)
-    if (s.meme) expect(tela, s.key).toContain('[na edição: meme')
-    // Na tela, o vídeo só amplia a cena parada: nada de apontar um controle da experiência.
-    expect(tela, s.key).not.toMatch(/\[apontar (?!zappy\])/)
-    expect(tela, s.key).toContain('No "Agora você vai investigar", ampliar a experiência')
-    // A instrução e a ponte convidam; as pistas vão do aberto (o que observar) ao direto (a sequência).
-    // A instrução tem o que comparar e a liberdade de ordem, sem cliques nem sequência (02/11/2026).
-    expect(
-      atividade.instructions.endsWith(
-        ' O Zappy te mostra o que testar, e você pode repetir quando quiser.',
-      ),
-      s.key,
-    ).toBe(true)
-    expect(frases([atividade.instructions]), s.key).toHaveLength(2)
-    // "antes e depois de" compara dois estados; "depois" sozinho encadeia testes.
-    expect(atividade.instructions, s.key).not.toMatch(
-      /\bclique em\b|(?<!antes e )\bdepois\b|\bpor último\b/i,
-    )
-    expect(atividade.hints, s.key).toHaveLength(3)
-    expect(atividade.hints[2]!.length, s.key).toBeGreaterThan(atividade.hints[0]!.length)
-    if (atividade.activity.type === 'experimentation') {
-      const metas = atividade.activity.setup?.goals ?? []
-      const copia = atividade.activity.setup?.goalCopy ?? {}
-      for (const meta of metas) expect(copia[meta]?.pedido, `${s.key}/${meta}`).toBeTruthy()
-    }
-    expect(s.bridge, s.key).not.toBe(atividade.instructions)
-    expect(s.bridge.startsWith('Sua vez! Investigue '), s.key).toBe(true)
-    expect(
-      s.bridge.endsWith(
-        ' O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte.',
-      ),
-      s.key,
-    ).toBe(true)
-  }
-})
-test('o jogo pronto apresenta o jogo, mostra um exemplo e só passa a vez no fim', () => {
-  const jogo = aulasMeuJeito[0]!.sections.find((s) => s.play)!
-  const fala = falasSecao(jogo)
-  // A abertura é da criança e o convite é junto (Diretrizes, seção 6, três vozes): "Oi! Você vai
-  // criar…", e só então "vamos ver como… nesta versão pronta". O exemplo mostra o objetivo.
-  expect(fala[0]?.startsWith('Oi! Você vai criar ')).toBe(true)
-  expect(fala[0]).toMatch(/Antes de [^.]*, vamos ver como [^.]*nesta versão pronta\.$/)
-  expect(fala[1]?.startsWith('Olha aqui: ')).toBe(true)
-  expect(fala[1]).toContain('O objetivo é')
-  expect(fala.at(-1)?.startsWith('Agora é a sua vez: jogue')).toBe(true)
-  expect(fala.at(-1)).toMatch(/Quando terminar, clique em Próxima parte\.$/)
-  expect(frases(fala.slice(0, -1)).filter((f) => ORDEM.test(f))).toEqual([])
-})
-// Vocabulário do curso (Diretrizes, seção 6, 06/10/2026). O validador de roteiros e o teste
-// `vocabulario-crianca` barram as palavras da escola na narração e nos manifestos; aqui a fonte
-// também não pode falar de tarefa escolar nem dizer o que é opcional como negação.
-const ESCOLA_E_TAREFA = PALAVRAS_DA_ESCOLA
+    expect(s.at(-1)?.intent).toBe('closing')
+  })
 
-/**
- * "Guia" não é pessoa nem ferramenta na fala. O Fantasma do Pinta era "a guia" que mostrava o quadro
- * anterior, e "guia" também era quem recebia o projeto: com os dois sentidos, a criança procurava
- * uma pessoa. Desde a noite de 06/10/2026 quem recebe é a equipe (Diretrizes, seção 6), e a
- * pessoa é barrada pela régua comum `GUIA_PESSOA` (`palavras-da-escola.ts`).
- */
-const GUIA_QUE_NAO_E_PESSOA = /\b(?:a|uma|da|na|pela|essa|esta)\s+guia\b|\bcomo guia\b/i
-/**
- * "Clique em" nos botões e "toque em" no jogo, nunca "aperte" nem "apertar" (Diretrizes, seção 6).
- * Só ficam de fora os rótulos que a criança lê na tela, com maiúscula, como na tela: o bloco Quando
- * apertar a tecla e a dica "Aperte Enter para…", que ela mesma escreve no jogo.
- */
-const ROTULOS_COM_APERTAR = /\bQuando apertar a tecla\b|\bAperte Enter para\b/g
-const APERTAR = /\bapert(?:e|em|o|a|am|ar|ando|ou|ei)\b/i
-// Três vozes (Diretrizes, seção 6): "a gente" e "o seu jogo", nunca o "nós" de sala de aula.
-const NOS_DE_SALA = /\b(?:nós|nosso|nossa|nossos|nossas|montamos)\b/i
-/**
- * O que a criança ouve no vídeo além da professora: a fala do avatar e a resposta curta da
- * professora a ele (`reply`). Os guardas de fala valem para esses trechos também (revisão de
- * 10/10/2026: "como guia" tinha passado só na voz do avatar).
- */
-const falasDosAvatares = (s: SecaoMeuJeito): string[] =>
-  participacoes(s).flatMap((a) => [a.speech, ...(a.reply ? [a.reply] : [])])
-const textos = (valor: unknown): string[] =>
-  typeof valor === 'string'
-    ? [valor]
-    : Array.isArray(valor)
-      ? valor.flatMap(textos)
-      : valor && typeof valor === 'object'
-        ? Object.values(valor).flatMap(textos)
-        : []
-test('o conteúdo visível usa curso, aula, parte e Passo a passo do projeto', () => {
-  for (const lesson of aulasMeuJeito) {
-    const visiveis = [
-      lesson.title,
-      ...lesson.sections.flatMap((s) => [
-        s.title,
-        s.bridge,
-        ...falasSecao(s),
-        ...falasSecao(s, 'mapa'),
-        // A fala do avatar e a resposta da professora a ele também são ouvidas (10/10/2026).
-        ...falasDosAvatares(s),
-        ...textos(s.activity),
-        ...textos(s.questions),
-        s.meme ?? '',
-      ]),
-    ]
-    for (const texto of visiveis) {
-      expect(texto, lesson.slug).not.toMatch(ESCOLA_E_TAREFA)
-      expect(texto, lesson.slug).not.toMatch(/não precisa|Próxima seção|Concluir fase/i)
-      expect(texto, lesson.slug).not.toMatch(GUIA_QUE_NAO_E_PESSOA)
-      expect(texto, lesson.slug).not.toMatch(GUIA_PESSOA)
-      // O curso encaixa blocos dentro do Se jogando: "então" não faz papel de ligação na fala.
-      expect(texto, lesson.slug).not.toMatch(/\bentão\b/i)
-      expect(texto, lesson.slug).not.toMatch(/—|\baperte\b/i)
-      expect(texto.replace(ROTULOS_COM_APERTAR, ''), lesson.slug).not.toMatch(APERTAR)
-      expect(texto, lesson.slug).not.toMatch(NOS_DE_SALA)
-    }
-  }
-  // Envio pela galeria: os rótulos novos, na ordem em que aparecem na tela (a janela da galeria,
-  // o campo "Recado (opcional)", o botão "Enviar (1)" e a confirmação "Recebido!").
-  for (const [index, lesson] of aulasMeuJeito.entries()) {
-    const envio = falasSecao(lesson.sections.at(-1)!).join(' ')
-    const tool = index >= 1 && index <= 4 ? 'Pinta' : 'Estúdio'
-    let desde = 0
-    for (const rotulo of [
-      `Escolher no ${tool}`,
-      `Minhas criações do ${tool}`,
-      'no campo Recado',
-      `Enviar (${index === 4 ? 2 : 1})`,
-      'Recebido!',
-      'Concluir aula.',
-    ]) {
-      const onde = envio.indexOf(rotulo, desde)
-      expect(onde, `${lesson.slug}: ${rotulo}`).toBeGreaterThan(-1)
-      desde = onde
-    }
-  }
+  test.each(
+    manifestos.map((m) => [m.lessonSlug, m] as const),
+  )('%s: as conclusões passam nas réguas de publicação do core e do Estúdio', (_, m) => {
+    const { sections, blocks } = comoAula(validavel(m) as LearningManifest)
+    expect(studioSectionCompletionIssues(sections, blocks)).toEqual([])
+  })
+
+  test.each(
+    manifestos.map((m) => [m.lessonSlug, m] as const),
+  )('%s: retireBlockKeys = as chaves antigas congeladas que não voltam', (slug, m) => {
+    const legado = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, 'meu-jeito-legado.json'), 'utf8'),
+    ).aulas[slug] as { blocos: string[]; retiradas: string[] }
+    const novas = new Set(m.blocks.map((b) => b.key))
+    expect(m.retireBlockKeys).toEqual(
+      [...new Set([...legado.blocos, ...legado.retiradas])].filter((k) => !novas.has(k)),
+    )
+    expect(m.retireBlockKeys.length).toBeLessThanOrEqual(200)
+    expect(m.retireBlockKeys.some((k) => novas.has(k))).toBe(false)
+  })
 })
-test('o Passo a passo do projeto é apresentado à criança, com ler e baixar como convite', () => {
-  const secao = aulasMeuJeito[0]!.sections.find((s) => s.materials)!
-  expect(secao.title).toBe('Seu passo a passo do projeto')
-  const fala = falasSecao(secao)
-  expect(fala[0]?.startsWith('Olha, aqui está o Passo a passo do projeto.')).toBe(true)
-  expect(fala).toContain(
-    'Se quiser, você pode ler aqui mesmo. E, se preferir, também pode clicar em Baixar para guardar o material e consultar onde quiser.',
-  )
-  expect(secao.bridge).toBe(
-    'Este é o seu Passo a passo do projeto! Quando precisar de um passo, você pode ler aqui mesmo ou baixar para guardar. Para continuar, clique em Próxima parte.',
-  )
-  const material = conteudoBloco(manifests[0]!.blocks.find((b) => b.key === 'materiais-caderno'))
-  expect(material?.kind === 'materials' ? material.title : undefined).toBe(
-    'Passo a passo do projeto: O Jogo do Meu Jeito',
-  )
-})
-// Revisão de 06/10/2026 (Diretrizes, seção 6): as regras de fala que dá para conferir por máquina.
-// O resto (conversa que soa natural, um chamado por momento importante) é leitura humana.
-test('a ponte do Zappy convida e termina na ação real de saída', () => {
-  for (const [index, lesson] of aulasMeuJeito.entries())
-    for (const s of lesson.sections) {
-      const id = `${lesson.slug}/${s.key}`
-      // A ponte do Mapa é a mesma do Cadê e do Farol, aprovada como está (teste acima).
-      if (s.materials) continue
-      expect(s.bridge, id).toMatch(
-        s.activity || s.play ? /^Sua vez! / : /^(?:Agora|Hora de)\b[^.?!]*!/,
+
+describe('O Jogo do Meu Jeito: Estúdio, Pinta e vagas de arte', () => {
+  test('os blocos de Estúdio: cadeia, nível, paleta, projeto inicial sem a arte e exemplos válidos', () => {
+    for (const [i, m] of manifestos.entries()) {
+      if (aulas[i]!.ferramenta !== 'estudio') continue
+      const studio = bloco(m, 'projeto')
+      expect(studio).toMatchObject({
+        kind: 'studio',
+        purpose: 'submission',
+        chain: 'o-jogo-do-meu-jeito',
+        level: 'iniciante-2d',
+        allowedModes: ['blocks'],
+        allowLevelReveal: false,
+      })
+      expect(studio.allowBlocks).toEqual(paleta)
+      for (const t of ['sz_g2d_load_spritesheet', 'sz_g2d_animate_sprite', 'sz_g2d_random_between'])
+        expect(studio.allowBlocks).toContain(t)
+      expect(readManifestStudioProjectExamples(studio.projectExamples).kind).toBe('valid')
+      const nomes = (studio.initialProject.assets as { name: string; source?: string }[]).map(
+        (a) => a.name,
       )
-      if (s.final) {
-        const tool = index >= 1 && index <= 4 ? 'Pinta' : 'Estúdio'
-        expect(s.bridge, id).toMatch(/^Hora de enviar /)
-        expect(s.bridge, id).toContain(`Escolher no ${tool}`)
-        expect(s.bridge, id).toContain(`Enviar (${index === 4 ? 2 : 1})`)
-        expect(s.bridge, id).toMatch(/Quando aparecer Recebido!, clique em Concluir aula\.$/)
-      } else expect(s.bridge, id).toMatch(/clique em Próxima parte\.$/)
-      // A aplicação diz quando sair: o salvamento da ferramenta, ou o arquivo baixado.
-      if (s.externalTool && !s.final && s.key !== 'compartilhar' && s.key !== 'exportar')
-        expect(s.bridge, id).toContain(
-          `Quando aparecer ${s.externalTool === 'pinta' ? 'Guardado na sua conta' : 'Salvo'}, volte a esta aba e clique em Próxima parte.`,
-        )
-    }
-})
-/**
- * A retomada é uma ponte curta (Diretrizes, seção 2, "Primeiro o problema, depois a lembrança" e
- * "A retomada é uma ponte", 06/10/2026, à noite): o teste no trabalho da criança com o porquê,
- * quando há o que testar; a lembrança da experiência, dizendo onde ela foi feita; e o anúncio, uma
- * vez só e no fim, colado ao primeiro passo. Até umas 50 palavras, sem a comparação do vídeo.
- */
-const TETO_DA_RETOMADA = 50
-/**
- * Aplicações que vêm logo depois de uma experiência mas resolvem a falta com uma experiência MAIS
- * ATRÁS na aula, que a fala nomeia pela parte (Diretrizes, seção 2). Revisão independente de
- * 02/11/2026: no criador da nave da Aula 6, a falta é a imagem, e o que a resolve é a experiência
- * dos nomes (primeira parte), não a do recorte (parte anterior).
- */
-const RETOMA_PARTE_MAIS_ATRAS = new Set(['aula-06/trocar-nave'])
-test('a retomada é uma ponte curta: problema, lembrança e um anúncio colado ao passo', () => {
-  let retomadas = 0
-  for (const lesson of aulasMeuJeito)
-    lesson.sections.forEach((s, i) => {
-      const abertura = falasSecao(s)[0] ?? ''
-      const id = `${lesson.slug}/${s.key}`
-      const logoDepois =
-        s.kind === 'application' &&
-        Boolean(lesson.sections[i - 1]?.activity) &&
-        !RETOMA_PARTE_MAIS_ATRAS.has(id)
-      if (!logoDepois && !abertura.includes('Lembra da experiência')) return
-      retomadas++
-      // Diz onde a experiência foi feita, sem mandar clicar em Anterior.
-      const lembra = abertura.indexOf(
-        logoDepois ? 'Lembra da experiência da parte anterior? ' : 'Lembra da experiência da ',
-      )
-      expect(lembra, id).toBeGreaterThan(-1)
-      if (!logoDepois) expect(abertura, id).toMatch(/Lembra da experiência da [^?]+ desta aula\? /)
-      expect(falasSecao(s).join(' '), id).not.toMatch(/Anterior/)
-      // O problema vem antes da lembrança: "Tá vendo?" com o porquê na mesma frase.
-      const teste = abertura.indexOf('Tá vendo?')
-      if (teste > -1) {
-        expect(teste, id).toBeLessThan(lembra)
-        expect(abertura, id).toMatch(/Tá vendo\? [^.!?]*\bporque\b/)
-      } else expect(lembra, id).toBe(0)
-      expect(abertura, id).toMatch(/\b(?:porque|por isso|é que|ou seja)\b/i)
-      // Um anúncio só, na última frase, colado ao primeiro passo do parágrafo seguinte.
+      expect(nomes).not.toContain(VAGA_NAVE)
+      expect(nomes).not.toContain(VAGA_PEDRA)
       expect(
-        falasSecao(s)
-          .join(' ')
-          .match(/\bagora a gente vai\b/gi)?.length,
-        id,
-      ).toBe(1)
-      const frases = abertura.split(/(?<=[.!?])\s+/)
-      expect(frases.at(-1), id).toMatch(/\bagora a gente vai\b/i)
-      expect(abertura, id).not.toMatch(/vamos fazer isso|Sabe |É como /i)
-      // Ponte, não segundo vídeo da experiência.
-      expect(abertura.split(/\s+/).length, id).toBeLessThanOrEqual(TETO_DA_RETOMADA)
-    })
-  // A parte Importar da Aula 1 ganhou a retomada da experiência da cópia (02/11/2026).
-  expect(retomadas).toBe(15)
+        (studio.initialProject.assets as { source?: string }[]).some(
+          (a) => a.source === 'lesson-art',
+        ),
+      ).toBe(false)
+    }
+    expect(bloco(manifestos[0]!, 'projeto').artSlots).toBeUndefined()
+    expect(bloco(manifestos[5]!, 'projeto').artSlots).toEqual([{ name: VAGA_NAVE, mode: 'add' }])
+    for (const i of [6, 7])
+      expect(bloco(manifestos[i]!, 'projeto').artSlots).toEqual([
+        { name: VAGA_NAVE, mode: 'add' },
+        { name: VAGA_PEDRA, mode: 'add' },
+      ])
+  })
+
+  test('os blocos de Pinta: nave em pixel 32 e pedra em vetor 64, cadeias, ferramentas reais e as vagas', () => {
+    const esperado = {
+      2: {
+        kind: 'pixel-sprite',
+        lado: 32,
+        cadeia: 'meu-jeito-nave',
+        anim: 'voando',
+        vaga: undefined,
+      },
+      3: {
+        kind: 'pixel-sprite',
+        lado: 32,
+        cadeia: 'meu-jeito-nave',
+        anim: 'voando',
+        vaga: { name: VAGA_NAVE, replaces: 'nave-falcao-azul' },
+      },
+      4: {
+        kind: 'vector-sprite',
+        lado: 64,
+        cadeia: 'meu-jeito-pedra',
+        anim: 'girando',
+        vaga: undefined,
+      },
+      5: {
+        kind: 'vector-sprite',
+        lado: 64,
+        cadeia: 'meu-jeito-pedra',
+        anim: 'girando',
+        vaga: { name: VAGA_PEDRA, replaces: 'asteroide-rocha-lunar' },
+      },
+    } as const
+    const conhecidas = new Set<string>(PINTA_TOOL_PRESETS.livre)
+    for (const n of [2, 3, 4, 5] as const) {
+      const pinta = bloco(manifestos[n - 1]!, 'desenho')
+      const e = esperado[n]
+      expect(pinta.purpose).toBe('submission')
+      expect(pinta.chain).toBe(e.cadeia)
+      expect(pinta.artSlot).toEqual(e.vaga)
+      for (const t of pinta.allowTools as string[]) expect(conhecidas.has(t), t).toBe(true)
+      const asset = sanitizePintaAsset(pintaAssetFromWire(pinta.initialAsset))
+      expect(asset?.kind).toBe(e.kind)
+      if (asset?.kind !== 'pixel-sprite' && asset?.kind !== 'vector-sprite') continue
+      expect([asset.frameWidth, asset.frameHeight]).toEqual([e.lado, e.lado])
+      expect(asset.animations.map((a) => [a.name, a.frames.length])).toEqual([[e.anim, 2]])
+    }
+    expect(bloco(manifestos[1]!, 'desenho').allowTools).toContain('mirror')
+  })
+
+  test('a vaga de cada desenho chega ao jogo sem nenhum problema de curso', () => {
+    const blocos = manifestos.flatMap((m, aula) =>
+      m.blocks.flatMap((b, i): Record<string, unknown>[] => {
+        if (!('content' in b)) return []
+        const c = b.content as Record<string, any>
+        const order = [0, aula, m.sections.findIndex((s) => s.blockKeys.includes(b.key)), i]
+        const base = { lessonId: m.lessonSlug, lessonTitle: m.title, blockId: b.key, order }
+        if (c.kind === 'pinta' && c.artSlot)
+          return [{ ...base, kind: 'pinta' as const, slot: c.artSlot }]
+        if (c.kind === 'studio' && c.artSlots)
+          return [
+            {
+              ...base,
+              kind: 'studio' as const,
+              slots: c.artSlots,
+              imageNames: (c.initialProject.assets as { kind: string; name: string }[])
+                .filter((a) => a.kind === 'image')
+                .map((a) => a.name),
+            },
+          ]
+        return []
+      }),
+    )
+    expect(blocos.map((b) => `${b.lessonId}/${b.kind}`)).toEqual([
+      'aula-03/pinta',
+      'aula-05/pinta',
+      'aula-06/studio',
+      'aula-07/studio',
+      'aula-08/studio',
+    ])
+    expect(artSlotCourseIssues(blocos as never)).toEqual([])
+  })
+
+  test('as partes de Estúdio citam categorias que existem na paleta do Jogo 2D', () => {
+    const caminhos = new Set(
+      GAME_TWO_D_PALETTE.flatMap((c) => c.sections.map((s) => `Jogo 2D > ${c.name} > ${s.name}`)),
+    )
+    for (const a of aulas)
+      for (const t of a.trechos)
+        for (const [, caminho] of t.screen.matchAll(/\[abrir categoria (Jogo 2D > [^\]]+)\]/g))
+          expect(caminhos.has(caminho!), `${a.slug}/${t.key}: ${caminho}`).toBe(true)
+  })
+
+  test('as ferramentas do Pinta que o caderno cita são rótulos reais do Pinta', () => {
+    const rotulos = new Set<string>()
+    const juntar = (v: unknown) => {
+      if (typeof v === 'string') rotulos.add(v.replace(/\s*\(.*\)$/, ''))
+      else if (v && typeof v === 'object') Object.values(v).forEach(juntar)
+    }
+    juntar(COPY)
+    for (const a of aulas)
+      for (const t of a.trechos)
+        for (const f of t.ferramentas ?? [])
+          expect(rotulos.has(f), `${a.slug}/${t.key}: ${f}`).toBe(true)
+  })
 })
-test('a conferência aparece uma vez, depois do teste, com o gatilho genérico', () => {
-  for (const lesson of aulasMeuJeito)
-    for (const s of lesson.sections) {
-      if (s.kind !== 'application') continue
-      const fala = (s.speech ?? []).join(' ')
-      const id = `${lesson.slug}/${s.key}`
-      // A lista entra como caminho da correção, depois do resultado esperado, e termina no
-      // teste de novo (no Estúdio) ou é a última frase do parágrafo (no Pinta).
-      for (const m of fala.matchAll(
-        /Se no seu (jogo|desenho) não (?:aconteceu isso|ficou assim)/g,
-      )) {
-        expect(m[1], id).toBe(s.externalTool === 'pinta' ? 'desenho' : 'jogo')
-        expect(fala.slice(0, m.index), id).toMatch(
-          /Olha só:|Tá vendo\?|troque entre|aparece|comece (?:a|uma) partida/,
-        )
-        if (m[1] === 'jogo')
-          expect(fala.slice(m.index), id).toContain('Depois de corrigir, teste de novo.')
+
+describe('O Jogo do Meu Jeito: experiências e quizzes', () => {
+  test('oito experiências com as cenas jeito-*, exploração livre, metas com texto e sem a pergunta do fim', () => {
+    expect(JEITO_CENAS_DE_EXPERIENCIA).toEqual([
+      'jeito-aparencia-regra',
+      'jeito-pixel-grade',
+      'jeito-quadros',
+      'jeito-vetor-formas',
+      'jeito-camadas',
+      'jeito-folha-quadros',
+      'jeito-pedras-animadas',
+      'jeito-versao-publicada',
+    ])
+    for (const [i, m] of manifestos.entries()) {
+      const exp = bloco(m, 'experiencia')
+      const e = JEITO_EXPERIENCIAS[(i + 1) as 1]
+      expect(exp).toMatchObject({ kind: 'interactive', required: true, semPerguntaFinal: true })
+      expect(exp.activity).toMatchObject({
+        type: 'experimentation',
+        scene: e.cena,
+        cenario: 'nave',
+      })
+      expect(exp.activity.setup.freeExploration).toBe(true)
+      expect(Object.keys(exp.activity.setup.goalCopy)).toEqual(exp.activity.setup.goals)
+      for (const c of Object.values(exp.activity.setup.goalCopy) as {
+        label: string
+        pedido: string
+      }[]) {
+        expect(c.label.length).toBeLessThanOrEqual(120)
+        expect(c.pedido.length).toBeLessThanOrEqual(240)
       }
-      expect(fala, id).not.toMatch(/Confira se ficou assim:/)
+      expect(exp.hints).toHaveLength(3)
     }
-})
-test('cada montagem diz o porquê de algum resultado, e o Mapa não manda pausar', () => {
-  for (const lesson of aulasMeuJeito)
-    for (const s of lesson.sections) {
-      if (s.kind !== 'application' && s.kind !== 'delivery') continue
-      const id = `${lesson.slug}/${s.key}`
-      // Só a fala da parte: o fecho comum já tem um porquê e deixaria o teste vazio.
-      expect((s.speech ?? []).join(' '), id).toMatch(/\b(?:porque|por isso|é que|ou seja)\b/)
-      const mapa = falasSecao(s, 'mapa').join(' ')
-      expect(mapa, id).not.toMatch(/Pause aqui|esta aba/)
-      expect(mapa, id).toMatch(/clique em (?:Próxima parte|Concluir aula)\./)
+  })
+
+  test('as cenas que a plataforma já tem: as metas na ordem do catálogo e as falas do Zappy', () => {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8] as const) {
+      const e = JEITO_EXPERIENCIAS[n]
+      if (!cenaRegistrada(e.cena)) continue
+      const catalogo = sceneGoalIds(e.cena)
+      expect(
+        e.metas
+          .map((m) => catalogo.indexOf(m))
+          .every((x, i, a) => x >= 0 && (i === 0 || x > a[i - 1]!)),
+        e.cena,
+      ).toBe(true)
+      const setup = blocoDaExperiencia(n).activity.setup
+      expect(discoverySpeechSteps(e.cena, setup as never).length, e.cena).toBeGreaterThan(0)
     }
-  // O PDF não tem vídeo para apontar: o Mapa sai sem "Olha aqui", "Olha só", "Repare" e "Tá vendo?".
-  const chamado = /(?<!\p{L})(?:olha aqui|olha só|repare|tá vendo)(?!\p{L})/iu
-  for (const lesson of aulasMeuJeito)
-    for (const s of lesson.sections)
-      if (!s.activity)
-        expect(falasSecao(s, 'mapa').join(' '), `${lesson.slug}/${s.key}`).not.toMatch(chamado)
-  expect(falasSecao(aulasMeuJeito[0]!.sections[0]!, 'mapa').join(' ')).not.toMatch(/Olha|eu clico/)
+  })
+
+  test('o vídeo da experiência: a ideia, a pergunta, o pedido de previsão novo e o convite, sem tour', () => {
+    const TOUR =
+      /Olha aqui|\bnesta (?:experiência|atividade)\b|\b(?:este|esta|estes|estas|esse|essa) (?:botão|botões|campo|campos|lista|régua|controle|controles|marca|tabela|deslizante|caixa)\b|\baqui (?:você (?:vê|escolhe|muda)|fica)\b|Repare em (?:duas|três|quatro) coisas/i
+    const SEQUENCIA =
+      /\bprimeiro\b|\bdepois (?:clique|teste|faça|compare|mude|pegue|toque|tente|encoste|ligue|desligue)\b|Nas duas vezes|\bteste mais\b|\bPor (?:último|fim)\b|\bFaça [^.]* e depois\b/i
+    for (const a of aulas) {
+      const t = a.trechos.find((x) => x.kind === 'experience')!
+      const fala = semTags(t.text)
+      expect(fala.endsWith(FECHO_DA_EXPERIENCIA), a.slug).toBe(true)
+      expect(fala.slice(0, -FECHO_DA_EXPERIENCIA.length)).toMatch(
+        /(?:^|[.!?] )Agora você vai investigar [^.!?]+\. $/,
+      )
+      expect(fala).toContain('pense na sua resposta e diga em voz alta')
+      expect(fala).not.toContain('Isso você vai testar na experiência')
+      expect(fala).not.toMatch(TOUR)
+      expect(fala).not.toMatch(SEQUENCIA)
+      expect(fala).not.toMatch(/\bclique em (?!Próxima parte)/i)
+      expect(t.screen).not.toMatch(GESTO_NA_TELA)
+      const exp = JEITO_EXPERIENCIAS[a.numero]
+      expect(
+        exp.instrucao.endsWith(
+          'O Zappy te mostra o que testar, e você pode repetir quando quiser.',
+        ),
+      ).toBe(true)
+      expect((exp.instrucao.match(/[.!?](?:\s|$)/g) ?? []).length).toBeLessThanOrEqual(2)
+      expect(exp.instrucao).not.toMatch(/\bDepois\b|\bPor (?:último|fim)\b|\bclique\b/i)
+      expect(t.ponte).toMatch(
+        /^Sua vez! Investigue [^.!?]+\. O Zappy te mostra o que testar, e você pode repetir quando quiser\. Quando terminar, clique em Próxima parte\.$/,
+      )
+    }
+  })
+
+  test('os quizzes: três previsões com cena e uma sem, nota 100, explicação em todas e a certa mudando de lugar', () => {
+    expect(JEITO_CENAS_DE_PREVISAO).toHaveLength(24)
+    expect(new Set(JEITO_CENAS_DE_PREVISAO).size).toBe(24)
+    expect(JEITO_CENAS_DE_PREVISAO.every((c) => c.startsWith('jeito-'))).toBe(true)
+    const certas: string[] = []
+    for (const [i, m] of manifestos.entries()) {
+      const quiz = bloco(validavel(m), 'quiz')
+      expect(isManifestQuiz(quiz)).toBe(true)
+      const original = JEITO_QUIZZES[(i + 1) as 1]
+      expect(original.passingScore).toBe(100)
+      expect(original.questions).toHaveLength(4)
+      expect(original.questions.filter((q) => q.predictionScene)).toHaveLength(3)
+      expect(original.questions.at(-1)?.predictionScene).toBeUndefined()
+      for (const q of original.questions) {
+        expect(q.explanation.trim().length).toBeGreaterThan(20)
+        certas.push(q.correctChoiceIds[0])
+      }
+      const quizSection = m.sections.find((s) => s.key === 'revisao')!
+      expect(quizSection.blockKeys).toEqual(['ponte-revisao', 'quiz'])
+    }
+    for (const letra of ['a', 'b', 'c'])
+      expect(certas.filter((c) => c === letra).length).toBeGreaterThan(5)
+  })
 })
-test('todos os percursos de experiência estão cobertos', () => {
-  const scenes = manifests
-    .flatMap((m) => m.blocks)
-    .flatMap((b) => {
-      const content = conteudoBloco(b)
-      return content?.kind === 'interactive' && content.activity.type === 'experimentation'
-        ? [content.activity.scene]
-        : []
+
+describe('O Jogo do Meu Jeito: falas, gravação e o padrão dos cursos', () => {
+  const trechos = aulas.flatMap((a) => a.trechos.map((t) => [a.slug, t] as const))
+
+  test.each(
+    trechos.filter(([, t]) => t.text).map(([s, t]) => [`${s}/${t.key}`, t] as const),
+  )('%s: o Na tela só cita frases que estão na fala', (_, t: JeitoTrecho) => {
+    const fala = dobrar(semTags(t.text))
+    for (const c of citacoes(t.screen)) expect(fala.includes(dobrar(c)), c).toBe(true)
+  })
+
+  test('os gestos do Estúdio são do palco ou da página; o Pinta é em prosa, sem gestos', () => {
+    const pagina = [
+      /^(?:clicar|apontar|passar o mouse|clique duplo|clique direito) ["“][^"”]+["”]$/i,
+      /^tecla (?:[A-Za-z][A-Za-z0-9+_-]*|[0-9])$/i,
+      /^segurar tecla [A-Za-z][A-Za-z0-9+_-]* por \d+(?:[.,]\d+)? s$/i,
+      /^na edição: .+$/i,
+    ]
+    const desconhecidos: string[] = []
+    for (const [slug, t] of trechos) {
+      if (t.kind === 'desenho' || t.kind === 'entrega-desenho') {
+        expect(t.screen, `${slug}/${t.key}`).not.toMatch(/\[[^\]]+\]/)
+        expect(t.screen.startsWith('Gravação à mão')).toBe(true)
+        continue
+      }
+      for (const m of t.screen.matchAll(/\[([^\]\n]+)\]/g)) {
+        const gesto = m[1]!
+        if (pagina.some((r) => r.test(gesto))) continue
+        try {
+          agir(gesto, [{ stage: { width: 800, height: 480 }, targets: [] }])
+        } catch (error) {
+          const msg = String((error as Error).message)
+          if (
+            msg === 'Este gesto precisa da página do palco aberta.' ||
+            msg.startsWith('A pré-visualização do Estúdio não está na tela.')
+          )
+            continue
+          desconhecidos.push(`${slug}/${t.key}: [${gesto}] ${msg}`)
+        }
+      }
+    }
+    expect(desconhecidos).toEqual([])
+  })
+
+  test.each(
+    aulas.map((a, i) => [a.slug, i] as const),
+  )('%s: a Debinha (ímpares) ou o Dedé (pares) nas frases marcadas e na tabela do roteiro', (_, i) => {
+    const aula = aulas[i]!
+    const marcadas = aula.trechos.flatMap((t) => (t.kids ?? []).map((f) => [`video-${t.key}`, f]))
+    expect(marcadas.length).toBeGreaterThan(1)
+    const trocas = extrairPartesElevenLabs(roteiroDoJeito(aula, manifestos[i]!)).flatMap(
+      (p) => p.intervencoes,
+    )
+    expect(trocas.map((t) => [t.clipe, t.falaPersonagem])).toEqual(marcadas)
+    expect(new Set(trocas.map((t) => t.personagem))).toEqual(
+      new Set([i % 2 === 0 ? 'Debinha' : 'Dedé']),
+    )
+    expect(avatarDaAula(i)).toBe(i % 2 === 0 ? 'Debinha' : 'Dedé')
+  })
+
+  test('as montagens do Estúdio abrem o Estúdio, verificam e enviam em dois cliques', () => {
+    for (const a of aulas) {
+      const montagens = a.trechos.filter((t) => t.kind === 'build' || t.kind === 'delivery')
+      for (const t of montagens) {
+        expect(t.screen, `${a.slug}/${t.key}`).toContain('[expandir estúdio]')
+        expect(t.text).toMatch(
+          /(Funcionou\?|Agora) clique em Verificar projeto\. Se faltar alguma coisa, corrija os blocos e clique novamente\./i,
+        )
+        expect(t.text).toContain('Quando aparecer Objetivo cumprido!, clique em')
+      }
+      const envio = montagens.at(-1)
+      if (!envio) continue
+      expect(envio.kind).toBe('delivery')
+      expect(envio.screen).toContain('[clicar "Enviar meu projeto"]')
+      expect(envio.screen).toContain('[clicar "Enviar"]')
+      expect(envio.screen).toMatch(/\[(encaixar|escolher|soltar|abrir campo|mover|trocar) /)
+    }
+  })
+
+  test('as partes do Pinta saem pelo Reduzir; a entrega envia o desenho', () => {
+    for (const a of aulas) {
+      const partes = a.trechos.filter((t) => t.kind === 'desenho' || t.kind === 'entrega-desenho')
+      if (a.ferramenta === 'estudio') {
+        expect(partes).toEqual([])
+        continue
+      }
+      expect(partes.at(-1)?.kind).toBe('entrega-desenho')
+      for (const t of partes) {
+        expect(t.text).toContain('Clique em Expandir')
+        expect(t.text).toContain('clique em Reduzir')
+      }
+      expect(partes.at(-1)!.text).toContain(
+        'Depois clique em Enviar meu desenho, aqui em cima do Pinta, e confirme em Enviar.',
+      )
+      expect(partes.at(-1)!.text).toContain(
+        'Quando aparecer Desenho enviado!, clique em Próxima parte.',
+      )
+    }
+  })
+
+  test('nenhuma fala nem recado espera o "Salvo", e os recados cabem na página', () => {
+    for (const [slug, t] of trechos) {
+      expect(`${slug}/${t.key}: ${t.text}`).not.toMatch(/\bSalvo\b/)
+      expect(`${slug}/${t.key}: ${t.ponte}`).not.toMatch(/\bSalvo\b/)
+      expect(t.ponte.length, `${slug}/${t.key}`).toBeLessThanOrEqual(400)
+    }
+  })
+
+  test('o texto público usa os rótulos de hoje, com a concordância certa', () => {
+    const problemas = manifestos.flatMap((m) =>
+      textos(m).flatMap((t) => [
+        ...(PALAVRAS_DA_ESCOLA.test(t) ? [`${m.lessonSlug}: ${t}`] : []),
+        ...concordanciasErradas(t).map((x) => `${m.lessonSlug}: ${x}`),
+        ...guiasPessoa(t).map((x) => `${m.lessonSlug}: ${x}`),
+      ]),
+    )
+    expect(problemas).toEqual([])
+  })
+
+  test('a Aula 8 fecha com o compartilhar opcional, sem enfraquecer a entrega', () => {
+    const m = manifestos[7]!
+    const fecho = m.sections.at(-1)!
+    expect(fecho.key).toBe('compartilhar')
+    expect(fecho.objective).toContain('escolha')
+    expect(fecho.completion?.blockIds).toEqual(['video-compartilhar'])
+    expect(
+      m.blocks.some(
+        (b) =>
+          'content' in b &&
+          (b.content as { text?: string }).text?.includes('continuar a jornada sem publicar'),
+      ),
+    ).toBe(true)
+  })
+})
+
+/** A pasta do curso, depois de gerada no formato novo (antes disso, o acervo antigo fica lá). */
+const gerada = existsSync(resolve(PASTA_MEU_JEITO, 'meu-jeito-inicio.szproject.json'))
+describe.skipIf(!gerada)('O Jogo do Meu Jeito: a pasta do curso', () => {
+  test.each(
+    aulas.map((a) => [a.slug] as const),
+  )('%s: o manifesto gravado é o que o gerador monta, válido na plataforma', (slug) => {
+    const m = JSON.parse(
+      readFileSync(resolve(PASTA_MEU_JEITO, `${ARQUIVO_DA_AULA(slug)}.manifesto.json`), 'utf8'),
+    )
+    expect(isLearningManifest(m)).toBe(true)
+    expect(m.sections.map((s: { key: string }) => s.key)).toEqual(
+      manifestos.find((x) => x.lessonSlug === slug)!.sections.map((s) => s.key),
+    )
+  })
+
+  test('as falas do Zappy das oito experiências, a paleta e os projetos', () => {
+    const zappy = JSON.parse(readFileSync(resolve(PASTA_MEU_JEITO, 'zappy-etapas.json'), 'utf8'))
+    expect(Object.keys(zappy.experiences)).toEqual(aulas.map((a) => `${a.slug}/experiencia`))
+    for (const falas of Object.values(zappy.experiences) as unknown[][])
+      expect(falas.length).toBeGreaterThan(0)
+    expect(JSON.parse(readFileSync(resolve(PASTA_MEU_JEITO, 'blocos.json'), 'utf8'))).toEqual({
+      '2d': paleta,
     })
-  expect(scenes).toHaveLength(14)
-  expect(Object.keys(routes).sort()).toEqual([...scenes].sort())
+    expect(existsSync(resolve(PASTA_MEU_JEITO, 'meu-jeito.szproject.json'))).toBe(true)
+    expect(existsSync(resolve(PASTA_MEU_JEITO, 'projeto-final.szproject.json'))).toBe(false)
+  })
 })
