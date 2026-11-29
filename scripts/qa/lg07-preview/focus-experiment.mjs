@@ -18,6 +18,10 @@ export async function runFocusExperiment({
   assert.equal(bytes.split(timer).length, 2, 'Canonical focus scheduling changed')
   const variants = [
     { name: 'published-network-control', body: null },
+    { name: 'native-early-delegation', body: bytes, earlyDelegation: true },
+    { name: 'native-early-synchronous-focus', body: bytes.replace(timer, 'if (cascaComFoco) focarJogo();'), earlyDelegation: true },
+    { name: 'native-early-microtask-focus', body: bytes.replace(timer, 'queueMicrotask(() => { if (cascaComFoco) focarJogo(); });'), earlyDelegation: true },
+    { name: 'same-origin-canonical-shell', body: bytes, sameOrigin: true },
     { name: 'fulfilled-unchanged-control', body: bytes },
     {
       name: 'dom-guard-same-timer',
@@ -59,6 +63,9 @@ export async function runFocusExperiment({
   const fixture = parentOrigin + '/__lg07_qa__/focus-experiment'
   try {
     for (const variant of variants) {
+      const variantUrl = variant.sameOrigin ? parentOrigin + '/__lg07_qa__/same-origin-shell' : shellUrl
+      let variantHost = hostHtml.replaceAll(JSON.stringify(shellUrl), JSON.stringify(variantUrl))
+      if (variant.earlyDelegation) variantHost = variantHost.replace('window.lg07.load(pending.doc, pending.seq)', 'frame.focus(); window.lg07.load(pending.doc, pending.seq)')
       const context = await browser.newContext()
       const errors = []
       let page
@@ -73,9 +80,9 @@ export async function runFocusExperiment({
                 'cross-origin-opener-policy': 'same-origin',
                 'cache-control': 'no-store',
               },
-              body: hostHtml,
+              body: variantHost,
             })
-          if (url === shellUrl)
+          if (url === variantUrl)
             return variant.body === null
               ? route.continue()
               : route.fulfill({

@@ -22,9 +22,11 @@
     }
   },
   "mode": "public",
-  "purpose": "Controlled WebKit focus experiment: published/fulfilled controls and four scheduling/listener variants; never production acceptance",
+  "purpose": "WebKit focus gate proof: native early delegation, synchronous/microtask listeners, and identical canonical shell on host origin; experiment only",
   "localQualificationRun": 46246511053,
-  "browserEngines": ["webkit"],
+  "browserEngines": [
+    "webkit"
+  ],
   "focusDiagnostic": false,
   "focusExperiment": true
 }
