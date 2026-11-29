@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { MAX_EXTRA_PROFILES_PER_ACCOUNT as COMMERCE_MAX_EXTRA_PROFILES } from '../src/commerce'
 import {
   CODE_PLAN_EARLY_RENEWAL_DAYS,
+  courtesyPlanEnding,
   EXTRA_PROFILE_OFFER_SLUG,
   type FamilyPlanAccessItem,
   type FamilyPlanCurrent,
@@ -1049,5 +1050,250 @@ describe('resolveFamilyPlanCurrent: o plano da família da conta agora', () => {
     })
     expect(quote(current, C_M).reason).toBe('same-plan')
     expect(quote(current, C_6).reason).toBe('pix-target')
+  })
+})
+
+// ── A cortesia da instituição no estado do plano (lote 16, seção 3.9) ───────────────────────
+
+describe('lote 16: a cortesia no estado do plano', () => {
+  const SUB_CODE = '30000000-0000-4000-8000-0000000000c1'
+  const offerSkus = new Map<string, string | null>([
+    [C_M.id, CODE_PLAN_PRODUCT_SKU],
+    [C_6.id, CODE_PLAN_PRODUCT_SKU],
+    [K_M.id, COMMUNITY_KIDS_PRODUCT_SKU],
+    [K_A.id, COMMUNITY_KIDS_PRODUCT_SKU],
+  ])
+  const offers = new Map([C_M, C_6, K_M, K_A].map((offer) => [offer.id, offer]))
+  /** O mês de dezembro da cortesia vale até 00:00 de 3/1 (o fim do mês e a folga). */
+  const DECEMBER_UNTIL = '2027-01-03T03:00:00.000Z'
+  const NOVEMBER_UNTIL = '2026-12-03T03:00:00.000Z'
+
+  const item = (over: Partial<FamilyPlanAccessItem> = {}): FamilyPlanAccessItem => ({
+    productId: '50000000-0000-4000-8000-000000000001',
+    offerId: null,
+    subscriptionId: null,
+    expiresAt: '2026-10-06T15:00:00.000Z',
+    grantedAt: '2026-09-03T15:00:00.000Z',
+    kind: 'paid',
+    accessType: 'all_kids_courses',
+    ...over,
+  })
+  /** As matrículas da cortesia: o combo do plano pelo código mensal, `manual`, pela instituição. */
+  const courtesy = (expiresAt: string | null = DECEMBER_UNTIL): FamilyPlanAccessItem[] => [
+    item({ offerId: C_M.id, kind: 'manual', origin: 'institution-courtesy', expiresAt }),
+    item({
+      productId: '50000000-0000-4000-8000-000000000002',
+      offerId: C_M.id,
+      kind: 'manual',
+      origin: 'institution-courtesy',
+      accessType: 'tool',
+      expiresAt,
+    }),
+  ]
+  const facts = (over: Partial<FamilyPlanSubscriptionFacts> = {}): FamilyPlanSubscriptionFacts => ({
+    status: 'ACTIVE',
+    cancelRequestedAt: null,
+    amountCents: 6990,
+    intervalMonths: 1,
+    card: { brand: 'mastercard', last4: '4321' },
+    paidPeriod: { startsAt: '2026-12-03T15:00:00.000Z', endsAt: '2027-01-03T15:00:00.000Z' },
+    paidCycle: { paymentId: '40000000-0000-4000-8000-000000000001', amountCents: 6990 },
+    nextExecution: '2027-01-03',
+    pendingOperation: false,
+    ...over,
+  })
+  const DEC = at('2026-12-10')
+  const resolve = (
+    items: FamilyPlanAccessItem[],
+    subscriptions: [string, FamilyPlanSubscriptionFacts | null][] = [],
+    over: { offerSkus?: ReadonlyMap<string, string | null> | null } = {},
+  ): FamilyPlanCurrent =>
+    resolveFamilyPlanCurrent({
+      items,
+      offerSkus: over.offerSkus === undefined ? offerSkus : over.offerSkus,
+      offers,
+      subscriptions: new Map(subscriptions),
+      now: DEC,
+    })
+  const COURTESY_CURRENT: FamilyPlanCurrent = {
+    state: 'manual',
+    sku: CODE_PLAN_PRODUCT_SKU,
+    courtesy: { accessUntil: DECEMBER_UNTIL },
+  }
+
+  test('a cortesia sozinha é o plano pelo código liberado, com a validade', () => {
+    expect(resolve(courtesy())).toEqual(COURTESY_CURRENT)
+  })
+
+  test('dois meses (a folga) ou duas instituições: vale a maior validade', () => {
+    expect(resolve([...courtesy(NOVEMBER_UNTIL), ...courtesy(DECEMBER_UNTIL)])).toEqual(
+      COURTESY_CURRENT,
+    )
+  })
+
+  test('não precisa da leitura da oferta (o SKU vem do contrato); sem o members, unknown', () => {
+    expect(resolve(courtesy(), [], { offerSkus: new Map() })).toEqual(COURTESY_CURRENT)
+    expect(resolve(courtesy(), [], { offerSkus: null })).toEqual({ state: 'unknown' })
+  })
+
+  test('o plano pago vence: a assinatura renovando e os 6 meses', () => {
+    expect(
+      resolve(
+        [...courtesy(), item({ offerId: C_M.id, subscriptionId: SUB_CODE })],
+        [[SUB_CODE, facts()]],
+      ),
+    ).toMatchObject({
+      state: 'active',
+      sku: CODE_PLAN_PRODUCT_SKU,
+      offerId: C_M.id,
+      billing: { kind: 'subscription', renewing: true },
+    })
+    expect(
+      resolve([...courtesy(), item({ offerId: C_6.id, expiresAt: '2027-05-10T15:00:00.000Z' })]),
+    ).toMatchObject({ state: 'active', offerId: C_6.id, billing: { kind: 'one-time' } })
+  })
+
+  test('a Comunidade concedida à mão vence a cortesia', () => {
+    expect(resolve([...courtesy(), item({ kind: 'manual', expiresAt: null })])).toEqual({
+      state: 'manual',
+      sku: COMMUNITY_KIDS_PRODUCT_SKU,
+    })
+  })
+
+  test("o item 'institution' (a vaga da escola do lote 29) é ignorado", () => {
+    const schoolSeat = item({ kind: 'manual', origin: 'institution', expiresAt: null })
+    expect(resolve([schoolSeat])).toEqual({ state: 'none' })
+    expect(resolve([schoolSeat, item({ ...schoolSeat, offerId: C_6.id })])).toEqual({
+      state: 'none',
+    })
+    expect(resolve([schoolSeat, ...courtesy()])).toEqual(COURTESY_CURRENT)
+  })
+
+  test('cortesia sem validade: unknown quando é ela que decide', () => {
+    expect(resolve(courtesy(null))).toEqual({ state: 'unknown' })
+    expect(resolve([...courtesy(DECEMBER_UNTIL), ...courtesy(null)])).toEqual({ state: 'unknown' })
+    // Com o plano pago, a cortesia não decide.
+    expect(
+      resolve(
+        [...courtesy(null), item({ offerId: C_M.id, subscriptionId: SUB_CODE })],
+        [[SUB_CODE, facts()]],
+      ),
+    ).toMatchObject({ state: 'active', offerId: C_M.id })
+  })
+
+  test('sem origem (o members antigo ou uma compra), tudo como antes', () => {
+    const paid = item({ offerId: C_M.id, subscriptionId: SUB_CODE })
+    const before = resolve([paid], [[SUB_CODE, facts()]])
+    expect(resolve([{ ...paid, origin: null }], [[SUB_CODE, facts()]])).toEqual(before)
+    expect(before).toMatchObject({ state: 'active', offerId: C_M.id })
+  })
+
+  test('na tela Planos, todo alvo é not-allowed/manual-plan (a troca é pelo Atendimento)', () => {
+    const current = resolve(courtesy())
+    for (const target of [C_M, C_6, K_M, K_A, K_A_PIX])
+      expect(quote(current, target, 'yes', DEC)).toMatchObject({
+        mode: 'not-allowed',
+        reason: 'manual-plan',
+      })
+  })
+})
+
+describe('lote 16 (revisão): a cortesia que não renovou deixa comprar antes de vencer', () => {
+  const ALL = [C_M, C_6, K_M, K_A, K_A_PIX]
+  /** A cortesia de dezembro, sem renovar: vale até 00:00 de 3/1 (o fim do mês e a folga). */
+  const december: FamilyPlanCurrent = {
+    state: 'manual',
+    sku: CODE_PLAN_PRODUCT_SKU,
+    courtesy: { accessUntil: '2027-01-03T03:00:00.000Z' },
+  }
+  /** A mesma cortesia renovada na janela: a validade passou para o mês seguinte. */
+  const renewed: FamilyPlanCurrent = {
+    state: 'manual',
+    sku: CODE_PLAN_PRODUCT_SKU,
+    courtesy: { accessUntil: '2027-02-03T03:00:00.000Z' },
+  }
+  const modes = (
+    current: FamilyPlanCurrent,
+    now: Date,
+    codeEligibility: 'yes' | 'no' | 'unknown' = 'yes',
+  ) =>
+    ALL.map((target) => {
+      const result = quote(current, target, codeEligibility, now)
+      return `${target.slug}:${result.mode}:${result.reason ?? ''}`
+    })
+  const purchaseAll = ALL.map((target) => `${target.slug}:purchase:`)
+  const manualAll = ALL.map((target) => `${target.slug}:not-allowed:manual-plan`)
+
+  test('no meio do mês e na véspera do último dia: manual-plan', () => {
+    expect(modes(december, at('2026-12-10'))).toEqual(manualAll)
+    expect(modes(december, at('2026-12-30', '23:59'))).toEqual(manualAll)
+    // 02:30 UTC de 31/12 ainda é 30/12 em São Paulo.
+    expect(modes(december, new Date('2026-12-31T02:30:00.000Z'))).toEqual(manualAll)
+    expect(courtesyPlanEnding(december, at('2026-12-30', '23:59'))).toBe(false)
+  })
+
+  test('do último dia sem renovar até vencer: a resposta de quem não tem plano', () => {
+    for (const now of [
+      at('2026-12-31', '00:00'),
+      at('2026-12-31', '23:59'),
+      at('2027-01-02', '23:59'),
+    ]) {
+      expect(courtesyPlanEnding(december, now)).toBe(true)
+      expect(modes(december, now)).toEqual(purchaseAll)
+      // Igual à linha "sem plano", campo a campo.
+      for (const target of ALL)
+        expect(quote(december, target, 'yes', now)).toEqual(
+          quote({ state: 'none' }, target, 'yes', now),
+        )
+    }
+  })
+
+  test('sem a elegibilidade, o código tem a recusa de sempre; a Comunidade segue comprável', () => {
+    const now = at('2026-12-31')
+    expect(quote(december, C_M, 'no', now)).toMatchObject({
+      mode: 'not-allowed',
+      reason: 'not-eligible',
+    })
+    expect(quote(december, C_6, 'unknown', now)).toMatchObject({
+      mode: 'not-allowed',
+      reason: 'eligibility-unknown',
+    })
+    expect(quote(december, K_M, 'no', now)).toMatchObject({ mode: 'purchase', reason: null })
+  })
+
+  test('renovada (validade no mês seguinte): manual-plan no último dia e no mês novo', () => {
+    expect(modes(renewed, at('2026-12-31'))).toEqual(manualAll)
+    expect(modes(renewed, at('2027-01-15'))).toEqual(manualAll)
+    expect(courtesyPlanEnding(renewed, at('2026-12-31'))).toBe(false)
+    // No último dia do mês novo, sem renovar de novo, abre a compra.
+    expect(modes(renewed, at('2027-01-31'))).toEqual(purchaseAll)
+  })
+
+  test('o mês sai da validade mesmo com um desvio pequeno; fevereiro tem 28 dias', () => {
+    for (const accessUntil of [
+      '2027-01-03T03:00:00.001Z', // um instante depois
+      '2027-01-03T02:59:59.999Z', // um instante antes
+      '2027-01-02T03:00:00.000Z', // um dia de folga a menos
+      '2027-01-04T03:00:00.000Z', // um dia a mais
+    ]) {
+      const current: FamilyPlanCurrent = { ...december, courtesy: { accessUntil } }
+      expect(courtesyPlanEnding(current, at('2026-12-30', '23:59'))).toBe(false)
+      expect(courtesyPlanEnding(current, at('2026-12-31', '00:00'))).toBe(true)
+    }
+    const february: FamilyPlanCurrent = {
+      ...december,
+      courtesy: { accessUntil: '2027-03-03T03:00:00.000Z' },
+    }
+    expect(courtesyPlanEnding(february, at('2027-02-27', '23:59'))).toBe(false)
+    expect(courtesyPlanEnding(february, at('2027-02-28', '00:00'))).toBe(true)
+  })
+
+  test('a Comunidade manual e a validade ilegível ficam no manual-plan (lado seguro)', () => {
+    const community: FamilyPlanCurrent = { state: 'manual', sku: COMMUNITY_KIDS_PRODUCT_SKU }
+    expect(modes(community, at('2026-12-31'))).toEqual(manualAll)
+    const unreadable: FamilyPlanCurrent = { ...december, courtesy: { accessUntil: 'ontem' } }
+    expect(modes(unreadable, at('2027-01-02'))).toEqual(manualAll)
+    expect(courtesyPlanEnding({ state: 'none' }, at('2026-12-31'))).toBe(false)
+    expect(courtesyPlanEnding(community, at('2026-12-31'))).toBe(false)
   })
 })

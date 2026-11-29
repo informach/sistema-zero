@@ -1,13 +1,15 @@
+import { CODE_PLAN_DEFAULT_OFFER_SLUG } from '@sistemazero/core/family-tier'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
- * cliente do referrals: mensagem canônica `<MÉTODO>.<path>.<idempotencyKey>.<corpo>` assinada com
- * o horário (`x-signature: t=,v1=`); a borda confere, injeta o token interno do destino (auth ou
- * messaging) e re-injeta o `x-consumer-id` autenticado. O consumidor só alcança as rotas dele
- * (`allowedRouteIds` na borda). Rede e tempo esgotado NUNCA lançam: viram 502 GATEWAY_UNREACHABLE
- * e 504 GATEWAY_TIMEOUT (quem chama trata pelo status).
+ * cliente do referrals: mensagem canônica `<MÉTODO>.<path>.<idempotencyKey>.<corpo>` (com o
+ * `x-delivery-id` quando há um) assinada com o horário (`x-signature: t=,v1=`); a borda confere,
+ * injeta o token interno do destino (auth, members ou messaging) e re-injeta o `x-consumer-id`
+ * autenticado. O consumidor só alcança as rotas dele (`allowedRouteIds` na borda). Rede e tempo
+ * esgotado NUNCA lançam: viram 502 GATEWAY_UNREACHABLE e 504 GATEWAY_TIMEOUT (quem chama trata pelo
+ * status).
  */
 export interface GatewayClientOptions {
   baseUrl: string
@@ -30,13 +32,24 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
   const doFetch = opts.fetchImpl ?? fetch
   const baseUrl = opts.baseUrl.replace(/\/+$/, '')
 
-  async function post(path: string, body: unknown, idempotencyKey?: string) {
-    const rawBody = JSON.stringify(body)
+  async function send(
+    method: 'GET' | 'POST',
+    path: string,
+    url: string,
+    rawBody: string,
+    signing: { idempotencyKey?: string; deliveryId?: string } = {},
+  ): Promise<GatewayResult> {
     const ts = Math.floor(Date.now() / 1000)
     // O path assinado é o MESMO da URL (pathname, sem query).
     const signature = signHmac(
       opts.hmacSecret,
-      canonicalHmacMessage({ method: 'POST', path, idempotencyKey, body: rawBody }),
+      canonicalHmacMessage({
+        method,
+        path,
+        idempotencyKey: signing.idempotencyKey,
+        deliveryId: signing.deliveryId,
+        body: rawBody,
+      }),
       ts,
     )
     const headers: Record<string, string> = {
@@ -44,7 +57,8 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
       'x-consumer-id': CONSUMER_ID,
       'x-signature': `t=${ts},v1=${signature}`,
     }
-    if (idempotencyKey) headers['idempotency-key'] = idempotencyKey
+    if (signing.idempotencyKey) headers['idempotency-key'] = signing.idempotencyKey
+    if (signing.deliveryId) headers['x-delivery-id'] = signing.deliveryId
 
     const controller = new AbortController()
     // AbortController + clearTimeout (NÃO AbortSignal.timeout): o timer de fábrica não é
@@ -54,13 +68,13 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
       opts.timeoutMs,
     )
     try {
-      const res = await doFetch(`${baseUrl}${path}`, {
-        method: 'POST',
+      const res = await doFetch(url, {
+        method,
         headers,
-        body: rawBody,
+        ...(method === 'POST' ? { body: rawBody } : {}),
         signal: controller.signal,
       })
-      return { status: res.status, body: await readBody(res) } satisfies GatewayResult
+      return { status: res.status, body: await readBody(res) }
     } catch (err) {
       const timedOut = err instanceof DOMException && err.name === 'TimeoutError'
       return {
@@ -71,10 +85,24 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
             message: err instanceof Error ? err.message : String(err),
           },
         },
-      } satisfies GatewayResult
+      }
     } finally {
       clearTimeout(timer)
     }
+  }
+
+  function post(
+    path: string,
+    body: unknown,
+    signing?: { idempotencyKey?: string; deliveryId?: string },
+  ) {
+    return send('POST', path, `${baseUrl}${path}`, JSON.stringify(body), signing)
+  }
+
+  /** GET assinado: o pathname SEM a query e o corpo vazio (a régua da borda). */
+  function get(path: string, query: Record<string, string>) {
+    const search = new URLSearchParams(query).toString()
+    return send('GET', path, `${baseUrl}${path}${search ? `?${search}` : ''}`, '')
   }
 
   return {
@@ -102,7 +130,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
           recipient: input.recipient,
           variables: input.variables,
         },
-        idempotencyKey,
+        { idempotencyKey },
       )
     },
 
@@ -134,6 +162,33 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         ...(input.grade ? { grade: input.grade } : {}),
       })
     },
+
+    grantCourtesy(input) {
+      return post(
+        '/members/webhooks/grant-manual',
+        {
+          mode: 'offer',
+          userId: input.accountId,
+          offerRef: CODE_PLAN_DEFAULT_OFFER_SLUG,
+          expiresAt: input.expiresAt,
+          sourceId: input.sourceId,
+        },
+        { deliveryId: input.deliveryId },
+      )
+    },
+
+    codePlanPayers(accountIds) {
+      return post('/members/internal/families/code-plan-payers', { accountIds: [...accountIds] })
+    },
+
+    checkStaffLink(input) {
+      return get('/auth/internal/institution-links/check', {
+        subjectId: input.userId,
+        institutionId: input.institutionId,
+        role: input.role,
+        subjectKind: 'account',
+      })
+    },
   }
 }
 
@@ -150,5 +205,8 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     profileOwnership: async () => unavailable,
     createChildProfile: async () => unavailable,
     saveStudentLink: async () => unavailable,
+    grantCourtesy: async () => unavailable,
+    codePlanPayers: async () => unavailable,
+    checkStaffLink: async () => unavailable,
   }
 }

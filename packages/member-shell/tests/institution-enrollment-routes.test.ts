@@ -1,4 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import {
+  isCourtesyOfferView,
+  isInstitutionEnrollmentOptionsView,
+} from '../src/lib/institution-enrollment'
 import type { SessionUser } from '../src/lib/types'
 import {
   createInstitutionEnrollmentRoutes,
@@ -445,5 +449,151 @@ describe('lote 14: a inscrição na área dos pais', () => {
   test('no app adulto as rotas não existem', async () => {
     const q = setup('adult')
     expect((await q.routes.institutionEnrollments.GET()).status).toBe(404)
+  })
+})
+
+describe('lote 16: o aceite do plano de cortesia (POST /api/codigo/inscricoes/:id/cortesia)', () => {
+  const path = `/api/codigo/inscricoes/${enrollmentId}/cortesia`
+  test('repassa ao serviço sem nada do navegador no corpo e devolve a inscrição conferida', async () => {
+    const q = setup()
+    const confirmed = { ...enrollment, status: 'confirmada', child: { profileId, name: 'Theo' } }
+    q.answers.service = reply({ enrollment: confirmed })
+    const response = await q.routes.institutionEnrollmentCourtesy.POST(
+      post(path, { accountId: 'forjado', courtesyId: 'forjado' }),
+      ctx(enrollmentId),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ enrollment: confirmed })
+    expect(q.fetches).toEqual([
+      {
+        path: `/institutions/enrollments/${enrollmentId}/courtesy`,
+        opts: { method: 'POST', body: {} },
+      },
+    ])
+  })
+  test('os erros da cortesia passam com o código e a frase do serviço', async () => {
+    const q = setup()
+    for (const [status, code, message] of [
+      [
+        404,
+        'COURTESY_NOT_FOUND',
+        'Não encontramos um plano de cortesia para o seu e-mail na Clínica Girassol. Confira se você entrou com o e-mail que a Clínica Girassol usou na indicação.',
+      ],
+      [
+        409,
+        'COURTESY_TAKEN',
+        'Esta cortesia já está na inscrição de outra criança da sua família.',
+      ],
+      [
+        409,
+        'COURTESY_UNAVAILABLE',
+        'A Clínica Girassol não está oferecendo o plano pelo código agora.',
+      ],
+      [409, 'ENROLLMENT_UNAVAILABLE', 'Esta inscrição foi cancelada.'],
+      // Revisão do lote 16: a indicação cancelada ou vencida no meio do aceite, o corpo recusado
+      // e a liberação recusada de vez pelo members passam com a frase (nunca "tente de novo").
+      [409, 'COURTESY_STATE', 'Esta indicação já foi aceita ou encerrada.'],
+      [400, 'COURTESY_INVALID', 'Confira o e-mail do responsável.'],
+      [
+        409,
+        'COURTESY_UNAVAILABLE',
+        'Não foi possível liberar a cortesia. Fale com a Clínica Girassol.',
+      ],
+    ] as const) {
+      q.answers.service = reply({ error: { code, message } }, status)
+      const response = await q.routes.institutionEnrollmentCourtesy.POST(
+        post(path, {}),
+        ctx(enrollmentId),
+      )
+      expect(response.status).toBe(status)
+      expect(await response.json()).toEqual({ error: { code, message } })
+    }
+  })
+  test('a liberação que falhou (502) vira "tente de novo" com a frase da cortesia', async () => {
+    const q = setup()
+    q.answers.service = reply({ error: { code: 'UPSTREAM_ERROR', message: 'members fora' } }, 502)
+    const response = await q.routes.institutionEnrollmentCourtesy.POST(
+      post(path, {}),
+      ctx(enrollmentId),
+    )
+    expect(response.status).toBe(502)
+    expect(await response.json()).toEqual({
+      error: {
+        code: 'SERVICE_UNAVAILABLE',
+        message: 'Não foi possível liberar a cortesia agora. Tente de novo em instantes.',
+      },
+    })
+    // Resposta fora do formato também não chega à tela.
+    q.answers.service = reply({ enrollment: { id: enrollmentId } })
+    const odd = await q.routes.institutionEnrollmentCourtesy.POST(post(path, {}), ctx(enrollmentId))
+    expect(odd.status).toBe(502)
+  })
+  test('sessão de perfil, da criança e de suporte, outra origem e id torto: recusados sem chamar o serviço', async () => {
+    const q = setup()
+    const sessions: SessionUser[] = [
+      { ...parent, activeProfile: { accountId, name: 'Theo' } },
+      { ...parent, kids: { kind: 'student', sessionId: 's', deviceId: 'd', grantId: 'g' } },
+      { ...parent, act: { sub: 'suporte', mode: 'readonly' } },
+      { ...parent, act: { sub: 'suporte', mode: 'write' } },
+    ]
+    for (const session of sessions) {
+      q.setUser(session)
+      const response = await q.routes.institutionEnrollmentCourtesy.POST(
+        post(path, {}),
+        ctx(enrollmentId),
+      )
+      expect(response.status).toBe(403)
+    }
+    q.setUser(null)
+    expect(
+      (await q.routes.institutionEnrollmentCourtesy.POST(post(path, {}), ctx(enrollmentId))).status,
+    ).toBe(401)
+    q.setUser(parent)
+    expect(
+      (await q.routes.institutionEnrollmentCourtesy.POST(post(path, {}, true), ctx(enrollmentId)))
+        .status,
+    ).toBe(403)
+    expect(
+      (await q.routes.institutionEnrollmentCourtesy.POST(post(path, {}), ctx('../admin'))).status,
+    ).toBe(404)
+    expect(q.fetches).toEqual([])
+    const adult = setup('adult')
+    expect(
+      (await adult.routes.institutionEnrollmentCourtesy.POST(post(path, {}), ctx(enrollmentId)))
+        .status,
+    ).toBe(404)
+  })
+})
+
+describe('lote 16: o guarda das opções com a indicação da cortesia', () => {
+  const courtesyId = '90000000-0000-4000-8000-000000000016'
+  const optionsView = (extra: Record<string, unknown> = {}) => ({
+    ...codeView('disponivel'),
+    professionals: [{ ref: 'convite-camila', shortName: 'Camila L.' }],
+    asksGrade: false,
+    authorizationVersion: 'inscricao-2026-12-v1',
+    enrollments: [enrollment],
+    ...extra,
+  })
+  test('aceita a indicação ausente (o serviço de antes), nula ou válida', () => {
+    expect(isInstitutionEnrollmentOptionsView(optionsView())).toBe(true)
+    expect(isInstitutionEnrollmentOptionsView(optionsView({ courtesy: null }))).toBe(true)
+    expect(
+      isInstitutionEnrollmentOptionsView(
+        optionsView({ courtesy: { id: courtesyId, childName: 'Theo Lima' } }),
+      ),
+    ).toBe(true)
+  })
+  test('recusa a indicação fora do formato', () => {
+    for (const courtesy of [
+      { id: 'nao-e-uuid', childName: 'Theo' },
+      { id: courtesyId },
+      { id: courtesyId, childName: '   ' },
+      'Theo',
+      [],
+    ]) {
+      expect(isCourtesyOfferView(courtesy)).toBe(false)
+      expect(isInstitutionEnrollmentOptionsView(optionsView({ courtesy }))).toBe(false)
+    }
   })
 })

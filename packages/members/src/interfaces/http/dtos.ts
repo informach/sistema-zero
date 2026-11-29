@@ -410,6 +410,14 @@ export const GrantWebhookBody = t.Object({
  */
 const GiftAudienceField = t.Optional(t.Union([t.Literal('kids'), t.Literal('adult')]))
 
+/**
+ * Corpo de `POST /members/internal/families/code-plan-payers` (Famílias e Escolas, lote 16): as
+ * contas de uma página da contagem do `institutions` (até 500, o teto da rota).
+ */
+export const CodePlanPayersBody = t.Object({
+  accountIds: t.Array(t.String({ format: 'uuid' }), { minItems: 1, maxItems: 500 }),
+})
+
 /** Query de `GET /members/webhooks/gift-course/:slug`: `audience` ausente = `kids`. */
 export const GiftCourseQuery = t.Object({ audience: GiftAudienceField })
 

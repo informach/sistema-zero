@@ -1,5 +1,55 @@
 # CLAUDE.md — @sistemazero/core
 
+## O plano de cortesia e a contagem das famílias pagantes (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seções 2, 3, 10 e 12.3 (nomes e
+assinaturas de lá; o `institutions`, o members, o funil, o Admin, o member-shell e o Kids programam
+contra eles).
+- `@sistemazero/core/time`: `saoPauloMidnight(AAAA-MM-DD)` (00:00 de São Paulo pela base de fusos;
+  dia que não é data LANÇA `RangeError`).
+- `@sistemazero/core/family-tier`: o `sourceId` de cada mês da cortesia
+  (`institution:<instituição>:cortesia:<cortesia>:<AAAA-MM>`, 102 caracteres:
+  `INSTITUTION_COURTESY_SOURCE_PATTERN`, `institutionCourtesySourceId`, que LANÇA com id ou mês
+  torto, e `parseInstitutionCourtesySourceId`); `INSTITUTION_ENTITLEMENT_ORIGINS` e
+  `institutionEntitlementOrigin` (a `origin` que o `/members/commerce/access` expõe; o lote 29
+  distingue a vaga da escola por ela); `isPaidCodePlanEntitlement` (a régua 2.1 da família pagante
+  pelo código: `payment`/`subscription`, slug do plano em texto, sem `institution:`). ⚠️ Espelho
+  SQL na rota `code-plan-payers` do members: mudou aqui, mude lá. `activeFamilyPlan` aceita
+  `origin`: matrícula de instituição sem oferta nunca é a Comunidade manual (a cortesia conta pelo
+  SKU da oferta).
+- `@sistemazero/core/family-plan` (continua sem zod e sem `../commerce`): `FamilyPlanAccessItem.origin`
+  e o `manual` com `courtesy?: { accessUntil }`. `resolveFamilyPlanCurrent` tira a cortesia
+  (`origin: 'institution-courtesy'`) dos planos pagos sem ler a oferta; plano pago vence, a
+  Comunidade manual vence a cortesia, senão `{state: 'manual', sku: 'plano-familia-codigo',
+  courtesy: {accessUntil: maior validade}}`. Cortesia sem validade, quando decide, = `unknown`.
+  Item `institution` é ignorado. Revisão: `courtesyPlanEnding(current, now)` = a cortesia que não
+  renovou (o dia de São Paulo de hoje ≥ o último dia do mês liberado, tirado da validade; a
+  renovação dos últimos 5 dias já teria movido a validade para o mês seguinte). Daí até vencer, o
+  `planTargetQuote` cota como `none` (`purchase`, com a elegibilidade ao código ainda exigida): o
+  e-mail de fim manda a família à tela Planos, e sem isso ela perdia o acesso antes de poder
+  comprar. `COURTESY_GRACE_DAYS` nasce no `family-tier` (o `family-plan` lê) e o `institutions` a
+  reexporta.
+- `@sistemazero/core/institutions`: `ENROLLMENT_PLAN_SOURCES` ganhou `cortesia` (o CHECK do serviço
+  muda: migration lá) e nasceu `FUNNEL_ENROLLMENT_PLAN_SOURCES` (o
+  `ConfirmInstitutionEnrollmentInput.planSource` ficou com ele: a cortesia nunca vem do funil). As
+  constantes (`COURTESY_PAYERS_PER_SLOT` 20, `_MAX_SLOTS` 50, `_RENEWAL_WINDOW_DAYS` 5,
+  `_GRACE_DAYS` 2, `_INVITE_TTL_DAYS` 30), as listas que viram CHECK no `institutions`
+  (`COURTESY_STATUSES`, `_OPEN_STATUSES`, `_END_REASONS`, `_INDICATED_VIA`, `_GRANT_STATUSES`) e
+  `COURTESY_STAFF_ROLES`. Réguas: `courtesySlots` (`min(floor(n/20), 50)`), o mês e a validade
+  (`courtesyMonthOf`, `courtesyLastDay`, `courtesyAccessUntil` = 00:00 de São Paulo do dia 3 do mês
+  seguinte, `courtesyRenewalWindowOpen`), `attributeCodePlanPayers` (cada conta para UMA
+  instituição: onde pagou, senão a inscrição elegível mais antiga) e `courtesyRenewalDecision` (o
+  JSDoc lista a ordem; motivos `parada`, `instituicao`, `inscricao`, `contagem`, também em
+  `courtesyNoRenewalReason`, o `renews` das views). Nada encerra antes da validade.
+  ⚠️ Acréscimo ao contrato: `InstitutionCourtesyItemView.rank` (a posição entre as ativas; `null`
+  fora da `ativa`), porque `courtesyItemSentence(item, COURTESY_PAYERS_PER_SLOT)` escreve
+  "enquanto houver <20·k>" e a vista não dava o k.
+- Frases (sem artigo ou pronome para a criança, sem travessão): `courtesyDayLabel` (dia civil ou
+  instante lido em São Paulo, `3 de dezembro`, `1º de dezembro`; serve ao e-mail de fim),
+  `courtesyCountSentence` (a contagem e o dia), `COURTESY_COUNT_FOOTNOTE` e `courtesyItemSentence`.
+- Testes: `tests/institutions-courtesy.test.ts`, blocos do lote 16 em `tests/family-tier.test.ts` e
+  `tests/family-plan.test.ts`, e `src/time/sao-paulo.test.ts`.
+
 ## Conta e Planos: o estado do plano, o crédito e a régua da troca (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 3, 8.1 e 11.3 (nomes e

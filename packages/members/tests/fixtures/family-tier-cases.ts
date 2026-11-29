@@ -550,6 +550,24 @@ const SPECS: CaseSpec[] = [
     tier: 'plano-pelo-codigo',
   },
   {
+    name: 'cortesia do lote 16 (institution:<inst>:cortesia:<cortesia>:<mês>)',
+    source:
+      'lote 16: o institutions libera cada mês pelo grant-manual (oferta do plano pelo código); o prefixo institution: vem primeiro',
+    kind: 'new',
+    steps: [
+      ({ accountId, manual }) =>
+        manual.execute({
+          mode: 'offer',
+          userId: accountId,
+          offerRef: `${CODE_PLAN_PRODUCT_SKU}-mensal`,
+          sourceId: `${INSTITUTION_SOURCE_PREFIX}${randomUUID()}:cortesia:${randomUUID()}:2026-06`,
+          expiresAt: new Date(GRANTED_AT.getTime() + 30 * DAY),
+        }),
+    ],
+    today: KIDS,
+    tier: 'instituicao',
+  },
+  {
     name: 'instituição + plano pelo código',
     source: 'a família da escola que assina pelo código (vale o maior, sem somar)',
     kind: 'new',

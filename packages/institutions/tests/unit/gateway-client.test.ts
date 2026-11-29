@@ -211,3 +211,105 @@ describe('lote 14: perfis e o vínculo do aluno pela borda', () => {
     expect(vinculo.status).toBe(502)
   })
 })
+
+describe('lote 16: a cortesia no members e a checagem do vínculo', () => {
+  const COURTESY = '66666666-6666-4666-8666-666666666666'
+  const SOURCE = `institution:${INSTITUTION}:cortesia:${COURTESY}:2026-12`
+  const DELIVERY = `institution-courtesy:${COURTESY}:2026-12`
+
+  test('libera o mês no grant-manual com o x-delivery-id dentro da assinatura', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({ ok: true, granted: 9 }))
+    const res = await client.grantCourtesy({
+      accountId: USER,
+      sourceId: SOURCE,
+      expiresAt: '2027-01-03T03:00:00.000Z',
+      deliveryId: DELIVERY,
+    })
+    expect(res.status).toBe(200)
+    const [pedido] = pedidos
+    expect(new URL(pedido?.url ?? '').pathname).toBe('/members/webhooks/grant-manual')
+    expect(pedido?.headers['x-delivery-id']).toBe(DELIVERY)
+    expect(pedido?.headers['x-consumer-id']).toBe('institutions')
+    expect(JSON.parse(pedido?.body ?? '{}')).toEqual({
+      mode: 'offer',
+      userId: USER,
+      offerRef: 'plano-familia-codigo-mensal',
+      expiresAt: '2027-01-03T03:00:00.000Z',
+      sourceId: SOURCE,
+    })
+    const confere = (deliveryId?: string) =>
+      verifyHmacSignature({
+        secret: SECRET,
+        body: canonicalHmacMessage({
+          method: 'POST',
+          path: '/members/webhooks/grant-manual',
+          deliveryId,
+          body: pedido?.body ?? '',
+        }),
+        signatureHeader: pedido?.headers['x-signature'],
+        nowSeconds: Math.floor(Date.now() / 1000),
+        toleranceSeconds: 300,
+      }).valid
+    expect(confere(DELIVERY)).toBe(true)
+    // Trocar o x-delivery-id quebraria a assinatura (o dedupe do members é coberto por ela).
+    expect(confere()).toBe(false)
+    expect(confere('outro')).toBe(false)
+  })
+
+  test('pergunta os pagantes pelo código ao members', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({ payers: [USER] }))
+    const res = await client.codePlanPayers([USER, COURTESY])
+    expect(res.body).toEqual({ payers: [USER] })
+    const [pedido] = pedidos
+    expect(new URL(pedido?.url ?? '').pathname).toBe('/members/internal/families/code-plan-payers')
+    expect(JSON.parse(pedido?.body ?? '{}')).toEqual({ accountIds: [USER, COURTESY] })
+    expect(pedido && assinaturaValida(pedido)).toBe(true)
+  })
+
+  test('a checagem do vínculo é um GET assinado sem a query no caminho', async () => {
+    const metodos: string[] = []
+    const { client, pedidos } = cliente(async (init) => {
+      metodos.push(String(init.method))
+      return Response.json({ active: true, links: [] })
+    })
+    await client.checkStaffLink({ userId: USER, institutionId: INSTITUTION, role: 'coordenacao' })
+    const [pedido] = pedidos
+    const url = new URL(pedido?.url ?? '')
+    expect(metodos).toEqual(['GET'])
+    expect(url.pathname).toBe('/auth/internal/institution-links/check')
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      subjectId: USER,
+      institutionId: INSTITUTION,
+      role: 'coordenacao',
+      subjectKind: 'account',
+    })
+    const assinatura = (path: string) =>
+      verifyHmacSignature({
+        secret: SECRET,
+        body: canonicalHmacMessage({ method: 'GET', path, body: '' }),
+        signatureHeader: pedido?.headers['x-signature'],
+        nowSeconds: Math.floor(Date.now() / 1000),
+        toleranceSeconds: 300,
+      }).valid
+    expect(assinatura('/auth/internal/institution-links/check')).toBe(true)
+    expect(assinatura(`${url.pathname}${url.search}`)).toBe(false)
+  })
+
+  test('o cliente nulo responde 502 nos três', async () => {
+    const nulo = createNullInstitutionsGateway()
+    const grant = await nulo.grantCourtesy({
+      accountId: USER,
+      sourceId: SOURCE,
+      expiresAt: '2027-01-03T03:00:00.000Z',
+      deliveryId: DELIVERY,
+    })
+    expect(grant.status).toBe(502)
+    expect((await nulo.codePlanPayers([USER])).status).toBe(502)
+    const check = await nulo.checkStaffLink({
+      userId: USER,
+      institutionId: INSTITUTION,
+      role: 'gestao',
+    })
+    expect(check.status).toBe(502)
+  })
+})

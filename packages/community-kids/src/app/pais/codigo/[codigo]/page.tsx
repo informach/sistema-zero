@@ -1,3 +1,4 @@
+import type { FamilyPlanOptionsView } from '@sistemazero/core/family-plan'
 import {
   institutionCodeStateMessage,
   normalizeInstitutionCode,
@@ -44,7 +45,8 @@ const UNAVAILABLE = 'Não conseguimos conferir o código agora. Tente de novo em
  * A inscrição pelo código na área dos pais (29/11/2026, Famílias e Escolas, lote 14; seções 2.2 a
  * 2.4 e 7.5 do contrato). A criança nunca chega aqui (é `/pais`). O servidor lê o código com as
  * opções da conta, os perfis, o teto, o plano da família e as ofertas do plano pelo código (a página
- * nunca abre sem preço).
+ * nunca abre sem preço). Lote 16: as opções trazem a indicação para o plano de cortesia, quando há
+ * uma para o e-mail da conta.
  */
 export default async function PaisCodigoPage({ params }: { params: Promise<{ codigo: string }> }) {
   const session = await getSession()
@@ -97,9 +99,15 @@ export default async function PaisCodigoPage({ params }: { params: Promise<{ cod
   })
   const limit = predictedProfileLimit(allowance, prices.maxProfiles)
   const canAddChild = profiles.length < limit
-  // No teto, o recado só aponta o perfil extra quando dá para comprá-lo agora (lote 15). Melhor
-  // esforço: sem a leitura dos planos, fica o Atendimento.
-  const canBuyExtraProfile = canAddChild ? false : await readCanBuyExtraProfile()
+  // Os planos da conta (`plan-options`), lidos só quando servem, de melhor esforço:
+  // - no teto, o recado só aponta o perfil extra quando dá para comprá-lo agora (lote 15); sem a
+  //   leitura, fica o Atendimento;
+  // - com a cortesia (lote 16), a família que já paga o plano da família ganha o aviso de que pode
+  //   cancelar o pago em Planos (regra adotada 53); sem a leitura, o aviso não aparece.
+  const courtesy = view.courtesy ?? null
+  const plans = !canAddChild || courtesy ? await readPlans() : null
+  const canBuyExtraProfile = canAddChild ? false : canBuyExtraProfileNow(plans)
+  const paidPlan = courtesy !== null && plans?.current.state === 'active'
   return frame(
     <InscricaoClient
       code={view.code}
@@ -117,13 +125,15 @@ export default async function PaisCodigoPage({ params }: { params: Promise<{ cod
       alreadyHasPlan={alreadyHasPlan(view.code.institutionKind, community, true)}
       parent={{ firstName: session.firstName, email: session.email }}
       today={today}
+      courtesy={courtesy}
+      paidPlan={paidPlan}
     />,
   )
 }
 
-async function readCanBuyExtraProfile(): Promise<boolean> {
+async function readPlans(): Promise<FamilyPlanOptionsView | null> {
   const options = await readFamilyPlanOptions().catch(() => null)
-  return canBuyExtraProfileNow(options?.kind === 'ok' ? options.value : null)
+  return options?.kind === 'ok' ? options.value : null
 }
 
 function Problem({ text, role = 'alert' }: { text: string; role?: 'alert' | 'status' }) {

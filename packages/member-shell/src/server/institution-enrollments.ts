@@ -52,21 +52,33 @@ export interface CodePlanOffers {
 export type InstitutionEnrollmentReads = ReturnType<typeof createInstitutionEnrollmentReads>
 
 /** Uma matrícula do `/members/commerce/access`, como o `activeFamilyPlan` do core a lê. */
-type AccessItem = { offerId: string | null; kind: string; accessType: string | null }
+type AccessItem = {
+  offerId: string | null
+  kind: string
+  accessType: string | null
+  origin: string | null
+}
 
 /**
  * A matrícula lida do members. O `accessType` (a chave-mestra, `all_kids_courses`) vai junto: a
  * Comunidade concedida à mão pela equipe vem SEM oferta, e o core a reconhece por ele (revisão do
- * lote 14).
+ * lote 14). Lote 16: a `origin` de instituição também (`institution-courtesy` ou `institution`;
+ * ausente no members antigo = `null`): a matrícula da instituição sem oferta nunca é a Comunidade.
  */
 const accessItem = (value: unknown): AccessItem | null => {
   if (typeof value !== 'object' || value === null) return null
-  const item = value as { offerId?: unknown; kind?: unknown; accessType?: unknown }
+  const item = value as {
+    offerId?: unknown
+    kind?: unknown
+    accessType?: unknown
+    origin?: unknown
+  }
   if (typeof item.kind !== 'string') return null
   return {
     offerId: typeof item.offerId === 'string' ? item.offerId : null,
     kind: item.kind,
     accessType: typeof item.accessType === 'string' ? item.accessType : null,
+    origin: typeof item.origin === 'string' ? item.origin : null,
   }
 }
 

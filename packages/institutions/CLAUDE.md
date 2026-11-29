@@ -11,11 +11,136 @@ Serviço das **instituições** (escolas, clínicas e projetos parceiros) da fre
 (DDD + Hexagonal, env Zod fail-fast, borda Elysia, testes em 4 camadas). O vocabulário (tipos,
 modos de contratação, situações, papéis, código, CNPJ) mora em `@sistemazero/core/institutions`.
 
-Estado (29/11/2026, lote 14): tabelas `institutions`, `institution_codes`, `invitations`,
-`staff_entries`, `enrollments` e `enrollment_plans`; rotas da EQUIPE do Sistema Zero (cadastro,
-códigos, entrada com motivo, pessoas e convites), as de quem foi convidado (consulta pública e
-aceite) e as da inscrição da família pelo código (consulta do código, família e funil). As rotas de
-quem trabalha na instituição (a área dela) chegam num lote seguinte.
+Estado (29/11/2026, lote 16): tabelas `institutions`, `institution_codes`, `invitations`,
+`staff_entries`, `enrollments`, `enrollment_plans` e, desde o lote 16, `courtesy_counts`,
+`courtesies` e `courtesy_grants`; rotas da EQUIPE do Sistema Zero (cadastro, códigos, entrada com
+motivo, pessoas, convites e o plano de cortesia), as de quem foi convidado (consulta pública e
+aceite), as da inscrição da família pelo código (consulta do código, família, funil e o aceite da
+cortesia) e as primeiras do ESPAÇO da instituição (o plano de cortesia, pelo vínculo). A tela da
+área das instituições é do lote 19.
+
+## O plano de cortesia e a contagem das famílias pagantes (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-16-cortesia.md`. As listas,
+as réguas (vagas, mês de São Paulo, validade, renovação, atribuição) e as views moram em
+`@sistemazero/core/institutions`; o `sourceId` e a régua do pagante, em `@sistemazero/core/family-tier`.
+- **Banco:** `0005_courtesies` (`db:generate`, `when` 1795952443107) e `0006_courtesies_rls`
+  (`--custom`, `when` 1795952458884), acima da `0004` (1795935867556). ⚠️ O `drizzle-kit` gerou o
+  UNIQUE `enrollments_id_institution_uq (id, institution_id)` DEPOIS da FK composta que depende
+  dele (o Postgres recusaria a FK): a instrução foi movida para antes das FKs no SQL gerado (só a
+  ordem; o `db:generate` seguinte responde "No schema changes"). Ao gerar outra FK composta, confira
+  a ordem. `enrollment_plans_source_check` ganhou `cortesia` (só drop e add do CHECK; as linhas de
+  antes passam). Tabelas:
+  - `courtesy_counts` (um número por instituição e o dia de São Paulo; o espaço só LÊ);
+  - `courtesies` (o espaço tem `SELECT, INSERT, UPDATE`): FK composta `(enrollment_id,
+    institution_id)` → `enrollments (id, institution_id)` (a cortesia de A nunca aponta para a
+    inscrição de B, também no papel da equipe: FK ignora RLS); únicos parciais das ABERTAS
+    (`indicada`, `ativa`): vaga, e-mail, conta e inscrição; CHECKs de regra (a `ativa` com conta,
+    inscrição, aceite, mês e validade; mês e validade juntos; formato do mês; vaga de 1 a 50).
+    ⚠️ `courtesies_ended_check` confere a data E o motivo SEPARADOS contra a situação final (o
+    texto do contrato juntava os dois e deixava uma aberta com só a data: a bateria pegou);
+  - `courtesy_grants` (cada mês liberado; PK `(courtesy_id, month)`). ⚠️ O espaço NÃO tem
+    permissão: lê-la no papel do espaço dá 42501, como `enrollment_plans`.
+- **⚠️ As duas portas** (`courtesy.repository.ts`): o repositório do espaço
+  (`DrizzleCourtesyTenantRepository`, `withInstitution`) NÃO filtra por `institution_id`: quem
+  filtra é a política (molde do lote 9). O da equipe e do sistema (`DrizzleCourtesyRepository`,
+  `withStaff`): a contagem, o ciclo, o Admin e a família. ⚠️ A leitura da família
+  (`findOpenFor`) filtra SEMPRE por `institution_id` e pelo e-mail da sessão: é filtro de
+  AUTORIZAÇÃO. A posição na vaga (`rank`) é `dense_rank() over (partition by institution_id,
+  status order by slot)`, só na `ativa`.
+- **Indicar** (`InstitutionCourtesyService.indicate` pelo espaço, `staffIndicate` pela equipe com
+  o motivo gravado como entrada da equipe): e-mail e nome pelas réguas do core, instituição em uso
+  com `codigo`, código ativo (o link do e-mail é o MAIS ANTIGO), vaga livre (abertas < vagas), um
+  aberto por e-mail. A vaga é o menor número livre na transação; duas indicações ao mesmo tempo
+  caem no único parcial (`CourtesyConflictError`), a segunda relê e recebe `COURTESY_NO_SLOT`.
+  E-mail `institutions-courtesy-invite` depois da transação (idempotência
+  `institutions-courtesy-invite:<cortesia>`); falhou: `emailSent: false` e a indicação fica.
+- **Identidade do espaço** (`institutionManager`, `auth.ts`): conta ativa, sem sessão de perfil,
+  Kids ou computador (e sem suporte nas escritas), com o vínculo `gestao`/`coordenacao` da
+  instituição no `x-auth-institutions` (o id da URL sozinho nunca autoriza: 403). As escritas
+  conferem o vínculo NA HORA no auth (`GET /auth/internal/institution-links/check`, sujeito
+  `account`): `active: false` → 403; auth fora → 502. `familyAccount` devolve também o e-mail
+  (`x-auth-user-email` decodificado e normalizado), que acha a indicação.
+- **O aceite** (`accept`, `POST /institutions/enrollments/:id/courtesy`; idempotente, nenhuma
+  chamada HTTP dentro de transação): a inscrição da conta (cancelada/encerrada → 409), a cortesia
+  da instituição DELA para o e-mail da sessão (senão 404 com a frase da família), a instituição
+  vendendo (409), prender (`bind`; presa a outra inscrição → `COURTESY_TAKEN`), liberar o mês
+  corrente (`grantCourtesy` → `grant-manual` modo `offer`, `sourceId`
+  `institution:<inst>:cortesia:<cortesia>:<AAAA-MM>`, `x-delivery-id`
+  `institution-courtesy:<cortesia>:<AAAA-MM>` dentro da assinatura), confirmar a inscrição nova pelo
+  `confirmWithPlan` com `{source: 'cortesia'}` (perfil e vínculo `aluno` do lote 14) e marcar
+  `ativa`. 5xx ou rede na liberação: 502 e a cortesia fica presa (o ciclo termina).
+- **Inscrição:** `confirm` (do funil) virou `plan()` + `confirmWithPlan`; o funil nunca manda
+  `cortesia` (`isFunnelEnrollmentPlanSource` → 400). `writePlan`: a `cortesia` entra como o
+  `plano-existente` (`on conflict do nothing`) e o `pagamento` vence as duas. As opções trazem
+  `courtesy: {id, childName}` (só com o código `disponivel`, só para o e-mail da conta).
+- **O ciclo** (`InstitutionCourtesyService.runCycle` + `startCourtesyCycle` em
+  `application/courtesy-cycle.ts`): 30 s depois do boot e a cada `COURTESY_CYCLE_INTERVAL_MS` (15
+  min; `0` desliga; não sobe com `NODE_ENV=test`), uma volta por vez, temporizadores `unref()`, o
+  `stop()` espera a volta em voo antes de fechar a conexão. Lock de SESSÃO numa conexão reservada
+  (`session-advisory-lock.ts`, cópia do members, chave `1616000000000016`). Passos, cada um no
+  próprio `try`: (1) contagem do dia (só quando o `counted_on` mais recente é anterior a hoje:
+  inscrições elegíveis em páginas de 500 contas, o members para cada página, `attributeCodePlanPayers`,
+  `writeCounts`; falha aborta e fica a de ontem; ⚠️ os ids das contas que pagam vivem só na
+  memória e NUNCA vão ao log: o `institutions.courtesy.counted` leva só `{institutions,
+  payingFamilies}`); (2) indicações vencidas sem nenhum mês liberado (também a presa cujo aceite
+  nunca liberou) → `cancelada` (`prazo`); (3) aceites pendentes (indicada presa) a partir da
+  liberação, ou `cancelada` (`inscricao`); (4) liberações `pendente` da renovação de novo, com a
+  régua refeita; (5) `courtesyRenewalDecision` nas `ativa`: renovar (uma chamada por mês: a PK, o
+  `attempted` da volta e a idempotência do members), avisar no último dia
+  (`institutions-courtesy-ending`, uma vez por mês liberado: `ending_notified_at`, zerado a cada mês
+  novo) e encerrar depois da validade. Nada é revogado.
+  "Contar de novo agora" (`recount`) usa o mesmo lock: ocupado → 409 `COURTESY_COUNT_BUSY`;
+  members fora → 502.
+- **Consertos da revisão (code-review em high, 29/11/2026):**
+  1. o mês `pendente` da renovação só é liberado de novo se a régua ainda deixa renovar HOJE
+     (`courtesyNoRenewalReason` no passo 4): parada, instituição, inscrição ou contagem abaixo, ou o
+     mês já superado (outro liberado depois, ou o mês que passou), e a linha é DESCARTADA
+     (`discardPendingGrant`; se a régua voltar, uma linha nova nasce);
+  2. o mês recusado pelo members (409, alguém revogou a matrícula daquele mês no Admin do members):
+     o erro `institutions.courtesy.grant_refused` sai UMA vez (quando a linha vira `recusada`) e a
+     `ativa` tem a renovação parada pelo SISTEMA (`stopRenewalBySystem`: `renewal_stopped_at` sem
+     `renewal_stopped_by`), então segue o caminho do fim com o motivo existente mais próximo,
+     `parada` (aviso no último dia, `encerrada` depois da validade). No aceite, a recusa é
+     definitiva: 409 `COURTESY_UNAVAILABLE` "Não foi possível liberar a cortesia. Fale com a
+     instituição." e a cortesia fecha (`cancelada`, motivo `cancelada`; a vaga volta);
+  3. a indicação presa a uma conta cujo aceite nunca liberou um mês (o `OFFER_UNRESOLVED` sem o
+     seed, o members fora) vence pelo prazo como a sem conta (`expireInvites`: `granted_month`
+     nulo e nenhuma linha `liberada`); as opções e o aceite recusam a vencida (o aceite com
+     `COURTESY_UNAVAILABLE` "Esta indicação do plano de cortesia venceu. Fale com … para receber
+     uma nova.");
+  4. `writeCounts` grava TODAS as instituições (sem o modo `codigo`, zero): quem perde o modo não
+     guarda o número antigo, e o dia da contagem avança mesmo sem nenhuma com `codigo`;
+  5. a entrada da equipe da indicação pela equipe é gravada DEPOIS da inserção (a recusada, sem
+     vaga ou repetida, não deixa entrada; a falha da entrada vai ao log e a indicação fica);
+  6. no máximo `COURTESY_GRANTS_PER_CYCLE` (100) liberações por volta (a rota do `grant-manual`
+     tem 120/min por principal na borda); o resto fica para a volta seguinte
+     (`institutions.courtesy.grants_deferred`). O 429 encerra as liberações da volta e NÃO conta
+     tentativa (`markGrant` com `countAttempt: false`): o `grant_failing` (erro) só vem da 3ª
+     falha que não é 429.
+- **Rotas** (`courtesy.routes.ts`; o token interno e `private, no-store` em todas): equipe
+  (`/institutions/admin/institutions/:id/courtesy` GET da equipe; `…/courtesies`,
+  `…/courtesies/:courtesyId/cancel|stop` e `…/courtesy/recount` POST só admin) e espaço
+  (`/institutions/space/:institutionId/courtesy` GET, `…/courtesies` POST e
+  `…/courtesies/:courtesyId/cancel|stop`). A vista do espaço só tem as chaves da
+  `InstitutionCourtesyView` (nunca conta, plano ou pagamento; o teste lista as chaves).
+- **Erros:** 400 `COURTESY_INVALID`, 409 `COURTESY_NO_SLOT`, `COURTESY_EXISTS`,
+  `COURTESY_UNAVAILABLE`, `COURTESY_TAKEN`, `COURTESY_STATE`, `COURTESY_COUNT_BUSY`, 404
+  `COURTESY_NOT_FOUND` (frase da família ou "Não encontramos esta cortesia."), sempre com a frase
+  do serviço.
+- **Env nova:** `KIDS_COMMUNITY_URL` (obrigatória e sem loopback em produção e na staging; fora
+  dela, sem a variável, a indicação sai com `emailSent: false` e o aviso de fim espera) e
+  `COURTESY_CYCLE_INTERVAL_MS` (padrão 900000, não vai ao painel).
+- Testes: `tests/application/institution-courtesy.service.test.ts` (fakes em
+  `tests/fakes/in-memory-courtesy.ts`: o banco da cortesia com os únicos, os CHECKs e a FK; a
+  trava; o logger que grava), `tests/integration/courtesy-routes.test.ts`, o bloco do lote 16 em
+  `tests/unit/gateway-client.test.ts`, `tests/unit/env.test.ts`,
+  `tests/unit/message-templates-contract.test.ts` e a bateria `tests/db/isolation.test.ts` (as três
+  tabelas nas listas, B não lê nem grava a cortesia de A, a FK composta também na equipe, os únicos,
+  os CHECKs, a PK do mês, o fluxo inteiro com contagem, aceite, renovação e fim no SQL de verdade,
+  e os consertos da revisão: o prazo da presa, a contagem de todas, descartar, parar pelo sistema
+  e o 429): rodada num Postgres 16 descartável em 29/11/2026, 28 de 28; provada por mutação (abrir
+  a política das cortesias e dar leitura dos meses ao espaço derruba 4 testes).
 
 ## O preço do código na tela Planos (29/11/2026, Famílias e Escolas, lote 15)
 
@@ -305,7 +430,8 @@ lista de `.railway/variables.ts` precisa ser IGUAL à do painel): `NODE_ENV=prod
 `INSTITUTIONS_INTERNAL_TOKEN` do gateway; os dois lados aparam) e `METRICS_TOKEN`; desde o lote 11
 também `GATEWAY_URL` (`http://api-gateway.railway.internal:3000`, como o referrals),
 `INSTITUTIONS_HMAC_SECRET` (= `INSTITUTIONS_HMAC_SECRET` do gateway) e `COMMUNITY_URL` (a comunidade
-adulta do staging), que o boot de produção exige. `SENTRY_DSN`
+adulta do staging), e desde o lote 16 `KIDS_COMMUNITY_URL` (o Kids do staging), que o boot de
+produção exige. `SENTRY_DSN`
 é opcional e ainda não existe: ao criar no painel, entra também na lista. No gateway da staging:
 `INSTITUTIONS_URL=http://institutions.railway.internal:3016` e `INSTITUTIONS_INTERNAL_TOKEN` (fora
 de `PROD_REQUIRED_SECRETS`; URL ausente, inválida ou loopback, ou token curto, desligam só estas
