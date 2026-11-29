@@ -89,7 +89,7 @@ import {
 import { isPythonMaterialPath, isScene3DAssetKind } from '../core/scene3d/assets'
 import type { PlanoDeImportacaoDeCena3D } from '../core/scene3d/importar'
 import { cenasQueUsamAsset, scene3DResourceChangeIssue } from '../core/scene3d/referencias'
-import { hasMultiplayerReferences } from '../extensions/multiplayerReferences'
+import { multiplayerRemovalNeedsReview } from '../extensions/multiplayerReferences'
 import type { StudioPersistenceAdapter } from '../persistence/types'
 import {
   emptyPythonWorkspaceState,
@@ -1279,10 +1279,7 @@ export function createProjectStore(
             composition.diagnostics.map((issue) => issue.message).join(' '),
             '$.installedExtensions',
           )
-        if (
-          id === 'multiplayer' &&
-          (p.bridgeCodeAhead || p.kind === 'pro' || hasMultiplayerReferences(p))
-        ) {
+        if (id === 'multiplayer' && multiplayerRemovalNeedsReview(p)) {
           throw new ProjectDocumentError(
             'invalid-document',
             'Confira o código e remova as referências de Multiplayer antes de retirar a extensão. Seu projeto foi preservado.',

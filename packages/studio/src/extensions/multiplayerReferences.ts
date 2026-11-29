@@ -1,30 +1,47 @@
+import { STUDIO_PROJECT_JSON_LIMITS } from '@sistemazero/core/studio/project-json'
 import type { Project } from '#core'
-import { behaviorStatements, statementIsExtension } from '#ir'
 import { projectBlockTypes } from '../core/projectDocument'
-import {
-  programmingChildBodyEntries,
-  programmingEmbeddedBodyEntries,
-} from '../ir/programmingExecution'
 
-/** Declaração instalada não equivale a uso: conferir nós, inclusive callbacks aninhados. */
-export function hasMultiplayerReferences(project: Pick<Project, 'ir' | 'blocksState'>): boolean {
+/** Uso ou fonte ainda não verificável exige revisão; nunca apaga código para desinstalar. */
+export function multiplayerRemovalNeedsReview(
+  project: Pick<
+    Project,
+    'ir' | 'blocksState' | 'files' | 'extraFiles' | 'kind' | 'bridgeCodeAhead'
+  >,
+): boolean {
+  if (project.bridgeCodeAhead || project.kind === 'pro') return true
+  if (project.extraFiles?.some((file) => file.language !== 'css')) return true
   if (projectBlockTypes(project.blocksState).some((type) => type.startsWith('multiplayer_')))
     return true
-  if (!project.ir) return false
-  const pending = [...behaviorStatements(project.ir)]
+  if (!project.ir) return Object.values(project.files).some((source) => source.trim().length > 0)
+  // Percorre também expressões: `const rede = SZMultiplayer` é referência sem bloco mp:.
+  // Código avançado e acesso dinâmico ao global aguardam a análise semântica do MP-44.
+  const pending: unknown[] = [project.ir]
   const seen = new Set<object>()
+  let budget = STUDIO_PROJECT_JSON_LIMITS.nodes
   while (pending.length) {
-    const statement = pending.pop()
-    if (!statement) continue
-    if (seen.has(statement))
-      throw new Error('A estrutura dos blocos precisa ser conferida antes de remover a extensão.')
-    seen.add(statement)
-    if (statementIsExtension(statement, 'multiplayer')) return true
-    for (const entry of [
-      ...programmingChildBodyEntries(statement),
-      ...programmingEmbeddedBodyEntries(statement),
-    ]) {
-      pending.push(...entry.body)
+    if (--budget < 0) return true
+    const value = pending.pop()
+    if (!value || typeof value !== 'object') continue
+    if (seen.has(value)) return true
+    seen.add(value)
+    if ('type' in value && typeof value.type === 'string') {
+      if (value.type.startsWith('mp:') || value.type === 'rawJS' || value.type === 'rawHTML')
+        return true
+      if (
+        (value.type === 'var' || value.type === 'call') &&
+        'name' in value &&
+        typeof value.name === 'string' &&
+        (['SZMultiplayer', 'window', 'globalThis', 'self', 'eval', 'Function'].includes(
+          value.name,
+        ) ||
+          value.name.startsWith('SZMultiplayer.'))
+      )
+        return true
+    }
+    for (const child of Object.values(value)) {
+      if (pending.length >= budget) return true
+      pending.push(child)
     }
   }
   return false

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { createEmptyProject } from '../core/project'
 import { findExtension } from '../official-extensions'
+import { parseProjectFilesFromParts } from '../parsers'
 import { changePythonExtension, pythonExtensionCodeCheck } from '../python/extensions/operations'
 import { resolveJavaScriptClassicExtensions } from '../runtime/javascript/classicDocument'
 import { documentFixture } from '../state/fixtures/projectDocuments'
@@ -8,7 +9,7 @@ import { createProjectStore } from '../state/projectStore'
 import { sanitizeImportedExtensions } from '../state/projectValidation'
 import { findExtensionConflict } from './compatibility'
 import { lifecycleContractForExtensions } from './lifecycle'
-import { hasMultiplayerReferences } from './multiplayerReferences'
+import { multiplayerRemovalNeedsReview } from './multiplayerReferences'
 
 test('importação conflitante não escolhe um motor nem altera a declaração original', () => {
   const source = [
@@ -117,9 +118,9 @@ test('não deixa Multiplayer órfão nem apaga blocos em uso para desinstalar', 
 
 test('referências em sombras também impedem remoção', () => {
   const project = createEmptyProject('referencias', 'Meu jogo')
-  expect(hasMultiplayerReferences(project)).toBe(false)
+  expect(multiplayerRemovalNeedsReview(project)).toBe(false)
   expect(
-    hasMultiplayerReferences({
+    multiplayerRemovalNeedsReview({
       ...project,
       blocksState: {
         blocks: {
@@ -136,6 +137,45 @@ test('referências em sombras também impedem remoção', () => {
     }),
   ).toBe(true)
   expect(pythonExtensionCodeCheck([], { id: 'multiplayer' }, 'remove')).toBe('multiplayer')
+})
+
+test('referência indireta e código avançado não são confundidos com extensão sem uso', () => {
+  const project = createEmptyProject('fonte', 'Meu jogo')
+  const indirect = parseProjectFilesFromParts({
+    html: [],
+    cssSource: '',
+    jsSource: 'const rede = SZMultiplayer; rede.playerNumber();',
+  }).ir
+  expect(multiplayerRemovalNeedsReview({ ...project, ir: indirect })).toBe(true)
+  const advanced = {
+    ...project.ir!,
+    version: 2 as const,
+    html: [],
+    css: [],
+    extensions: [],
+    behavior: {
+      start: [
+        { type: 'rawJS' as const, code: 'window[chave].sendAction();', advanced: true as const },
+      ],
+      events: [],
+      loops: [],
+    },
+  }
+  expect(multiplayerRemovalNeedsReview({ ...project, ir: advanced })).toBe(true)
+  expect(
+    multiplayerRemovalNeedsReview({
+      ...project,
+      extraFiles: [
+        { name: 'rede.js', language: 'javascript', content: 'window[chave].sendAction();' },
+      ],
+    }),
+  ).toBe(true)
+  const commentOnly = parseProjectFilesFromParts({
+    html: [],
+    cssSource: '',
+    jsSource: '// SZMultiplayer',
+  }).ir
+  expect(multiplayerRemovalNeedsReview({ ...project, ir: commentOnly })).toBe(false)
 })
 
 test('remoção Python não deixa complemento órfão nem muda a fonte', async () => {
