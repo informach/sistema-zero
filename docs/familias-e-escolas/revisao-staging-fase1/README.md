@@ -4,6 +4,8 @@ Abra [index.html](index.html) para navegar pelas 21 tarefas. O [relatório](rela
 
 Os planos originais continuam baseados na main registrada em sua elaboração. Este adendo incorpora a autorização posterior de usar staging como ponto de partida. Presença de código antigo não equivale a tarefa nova concluída. Não executar o lote 20 antigo em substituição à fase 1.
 
+A [consulta final da main](atualizacao-main.md) registra a atualização posterior da outra frente e o que P1-01 precisa preservar/reconciliar. Os arquivos de execução dessa entrega observada já são equivalentes na staging.
+
 As correções foram integradas em staging. Aprovação de tipos, CI completo e implantação são verificações distintas; o relatório aponta os respectivos resultados e links. Nenhum resultado local representa homologação de produção. A implantação da nova fase 1 é o trabalho seguinte, com seu aceite completo.
 
 Regeneração documental leve, a partir de um checkout atualizado da staging revisada, com dependências locais instaladas:

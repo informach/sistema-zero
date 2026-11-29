@@ -18,6 +18,8 @@ A nova proposta não pode ser entregue simplesmente executando os treze lotes re
 
 As regras comerciais antigas foram usadas para entender o que cada lote pretendia entregar. Diferença deliberada em relação à nova proposta foi registrada como trabalho futuro; não foi rotulada automaticamente como bug da implementação anterior. O problema 009 é herdado da main e aparece aqui por afetar a integridade financeira dos fluxos revisados.
 
+A consulta final de `origin/main` encontrou `f45209fca800525e6e819ce1102ead68dc14278d`, posterior à referência original `7fe1073a8`. A [comparação detalhada](atualizacao-main.md) registrou 27 caminhos alterados: 21 já equivalentes à staging e 6 diferenças de registro de configuração/documentação. Os arquivos de execução observados já coincidem. P1-01 deve consolidar os registros preservando as duas frentes e renovar a fotografia antes da implementação; o plano histórico não foi reescrito e nenhuma promoção de produção foi feita.
+
 ## Achados e correções
 
 | ID | Gravidade | Situação comprovada | Correção implementada e prova exigida |

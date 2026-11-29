@@ -2,7 +2,7 @@
   "version": "1.0",
   "scope": "Levantamento sobre staging; não é implementação da fase 1",
   "reviewBase": "becc5f75f6099e5795555d1204afce04ca7bf6c6",
-  "inspectedHead": "b5ccf4c9db93c18320e1ad90d8c9b537a879c366",
+  "inspectedHead": "2442ab49d0b0c6532f633c60f4036f1a1a6b245d",
   "sourcePlanBaseline": {
     "ref": "origin/main",
     "commit": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
@@ -10,6 +10,7 @@
     "worktreeClean": true
   },
   "sourcePlanSha256": "d85622175e59e028a736e24e78a26f6d48cb0c9e87c921d407b734d16566c0b9",
+  "productionComparison": "comparacao-main.json",
   "corrections": ".compozy/tasks/familias-escolas-staging-fase1/reviews-001",
   "tasks": [
     {

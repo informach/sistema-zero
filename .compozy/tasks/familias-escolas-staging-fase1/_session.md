@@ -65,3 +65,8 @@ Durante a gravação, C: chegou a0bytes; somente issue011 foi truncada. A versã
 ## Sintaxe do leitor documental
 
 O CI1fb parou no lint por cor CSS inválida no leitorHTML: formatador de prosa inseriu espaço em e9af35. Corrigido na fonte; o HTML montado agora é escrito sem revisão textual sobre CSS/JS. A regra genérica de parágrafos precede a específica; Biome focado dos quatro artefatosHTML/JSON fica no verificadorleve. Regeneração/verificação passou21tarefas/89caminhos, Biome4/4limpo e navegador820semoverflow,21cartões, foco3pxrgb233/175/53. Esses são documentos, não aplicativos. NovoCI final deve incluir essa correção e o testeSQLb5. Não cancelarjobsativos.
+
+
+## Consulta final de main
+
+origin/main atualizada por leitura para f45209fca800525e6e819ce1102ead68dc14278d. Desde o plano7fe1073a8, LG07 alterou27paths; comparação direta mostra21jáequivalentes na staging, incluindo runtime/rotas/Next/testes/fontesUbuntu. Só6diferenças: registro .railway/variables.ts (produção declara STUDIO_CLASSIC_SHELL_ENABLED, staging tem as adições Institutions) e5documentos. Nenhuma implementaçãoLG07 faltante foi inventada. Não integrar main automaticamente; registrar P1-01 reconciliar registros e revalidar SHAs antes da nova implantação. Artefatosatualizacao-main.md/comparacao-main.json ligados ao leitor, matriz e relatório. Planomainoriginal intocado. Fontepreçostambémintocada. Tiposb5CI46308440807 success nos4grupos, repetindo aprovação14pacotes após expectativaSQL. Sem novas mudanças de aplicações.

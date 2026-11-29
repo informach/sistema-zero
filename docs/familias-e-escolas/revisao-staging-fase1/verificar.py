@@ -12,6 +12,10 @@ source_file = ROOT / 'docs/familias-e-escolas/planos-implementacao/matriz.json'
 source = json.loads(source_file.read_text(encoding='utf-8'))
 original = {task['id']: task for task in source['tasks'] if task['id'].startswith('P1-')}
 assert matrix['sourcePlanSha256'] == hashlib.sha256(source_file.read_bytes()).hexdigest()
+comparison = json.loads((HERE / matrix['productionComparison']).read_text(encoding='utf-8'))
+assert comparison['historicalPlanMain'] == source['codeBaseline']['commit']
+assert len(comparison['observedMain']) == 40
+assert len({item['path'] for item in comparison['changedPaths']}) == 27
 assert len(matrix['tasks']) == 21
 assert {task['id'] for task in matrix['tasks']} == set(original)
 for task in matrix['tasks']:
@@ -24,7 +28,7 @@ html = (HERE / 'index.html').read_text(encoding='utf-8')
 for link in re.findall(r'href="([^"]+)"', html):
     assert (HERE / link).exists(), link
 assert len(re.findall(r'<details id="P1-', html)) == 21
-for document in ['relatorio.md', 'levantamento-fase1.md']:
+for document in ['relatorio.md', 'levantamento-fase1.md', 'atualizacao-main.md']:
     text = (HERE / document).read_text(encoding='utf-8')
     for link in re.findall(r'\]\(([^\)]+)\)', text):
         if link.startswith(('https://', '#')):
@@ -37,6 +41,6 @@ for package in ['auth', 'institutions', 'hub', 'payments']:
     assert all((migrations / f"{entry['tag']}.sql").exists() for entry in entries), package
 subprocess.run([
     'bun', str(ROOT / 'node_modules/@biomejs/biome/bin/biome'), 'check',
-    *[str(HERE / name) for name in ['index.html', 'matriz-fase1.json', 'inventario-lotes.json', 'evidencias.json']],
+    *[str(HERE / name) for name in ['index.html', 'matriz-fase1.json', 'inventario-lotes.json', 'evidencias.json', 'comparacao-main.json']],
 ], check=True, cwd=ROOT)
 print('Adendo válido:21 tarefas, contratos/rastreabilidade preservados,89 caminhos, links e sintaxe HTML/JSON conferidos.')

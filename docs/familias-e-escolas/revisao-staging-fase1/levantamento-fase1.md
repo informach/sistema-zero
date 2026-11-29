@@ -13,6 +13,8 @@ A base tem mecanismos úteis de identidade, cobrança, controles, aprendizagem e
 
 O plano original continua histórico e não foi reescrito para parecer que já analisava staging. Este levantamento é o complemento de execução: onde o plano diz inventariar somente main, a nova autorização exige conferir também staging corrigida e preservar os direitos efetivamente produtivos. A documentação de lotes antigos permanece como descrição daquele trabalho, sem prevalecer sobre os contratos atuais.
 
+A [consulta final da main](atualizacao-main.md) registra a entrega LG07 posterior à referência original: 27 caminhos alterados, 21 já equivalentes na staging e 6 diferenças de configuração/documentação. Os arquivos de execução observados já coincidem. P1-01 reconcilia os registros e confirma novamente os SHAs antes da implantação, preservando as alterações de ambas as frentes.
+
 ## Decisões que mudam a implementação
 
 | Tema | Direção para a fase 1 |
