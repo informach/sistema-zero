@@ -1,4 +1,4 @@
-name: LG07 restore constraint red-green and complete DB qualification
+name: LG07 complete DB qualification with exact executor browser
 on:
   push:
     branches:
@@ -8,58 +8,6 @@ on:
 permissions:
   contents: read
 jobs:
-  red-old-ordinal:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: members_restore_red_ci
-        ports:
-          - 55432:5432
-        options: --health-cmd "pg_isready -U postgres -d members_restore_red_ci"
-          --health-interval 10s --health-timeout 5s --health-retries 5
-    env:
-      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/members_restore_red_ci
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: c4f4f76b06f2bc51af1cf099412e3e00988d7e55
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.11
-      - run: bun install --frozen-lockfile
-      - name: Reproduce old occupied ordinal with the production partial unique index
-        run: |
-          node --input-type=module <<'LG07_RESTORE_RED'
-          import fs from 'node:fs';
-          import { spawnSync } from 'node:child_process';
-          import assert from 'node:assert/strict';
-          const filename='packages/members/tests/db/studio-submission-restore.test.ts';
-          let source=fs.readFileSync(filename,'utf8');
-          assert.ok(source.includes("values (${outroBloco}, ${lessonId}, 'studio', 3,"));
-          const anchor="    await conn.sql.unsafe(\n      'create unique index if not exists studio_submissions_user_block_uq";
-          assert.ok(source.includes(anchor));
-          const ddl="    await conn.sql.unsafe('alter table members.lesson_blocks add column if not exists archived_at timestamptz')\n"+"    await conn.sql.unsafe('create unique index if not exists lesson_blocks_lesson_sort_order_uq on members.lesson_blocks (lesson_id, sort_order) where archived_at is null')\n";
-          fs.writeFileSync(filename,source.replace(anchor,ddl+anchor));
-          const r=spawnSync('bun',['test','tests/db/studio-submission-restore.test.ts','-t','herda o account_id'],{cwd:'packages/members',env:process.env,encoding:'utf8',maxBuffer:4e6});
-          const log=(r.stdout??'')+(r.stderr??'');
-          process.stdout.write(log);
-          fs.writeFileSync(process.env.RUNNER_TEMP+'/restore-constraint-red.log',log);
-          assert.ok(r.status!==null&&r.status!==0,'Old fixture must fail with the real active-block constraint');
-          assert.ok(log.includes('lesson_blocks_lesson_sort_order_uq')&&log.includes('23505')&&log.includes('1 fail'),'Unexpected failure mechanism');
-          console.log('RESTORE_DUPLICATE_ORDINAL_REPRODUCED');
-          LG07_RESTORE_RED
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: lg07-restore-constraint-red-${{ github.run_id }}
-          path: ${{ runner.temp }}/restore-constraint-red.log
-          if-no-files-found: warn
-          retention-days: 7
   complete-canonical-databases:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -94,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ba43f5c79f6580ca1a125104427f210e0dc57634
+          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -107,6 +55,9 @@ jobs:
           packages/studio-runtime/runtime
       - name: Prepare signed Ubuntu sources
         run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Preparar o Chromium exato do executor Pro fora da imagem
+        run: node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js
+          install --with-deps chromium --only-shell
       - name: Preparar testes de mídia das oficinas
         working-directory: packages/live-recorder
         run: >
