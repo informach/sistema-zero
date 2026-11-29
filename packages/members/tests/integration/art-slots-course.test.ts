@@ -126,7 +126,7 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
       await publicar(app, aulas[0].id, estudio([{ name: 'minha-chave', mode: 'add' }])),
     )
     expect(message).toContain('"Aula 1"')
-    expect(message).toContain('nenhum desenho do curso preenche')
+    expect(message).toContain('nenhum desenho ou modelo 3D do curso preenche')
   })
 
   test('duas aulas preenchendo a mesma vaga → 409 nomeando as duas', async () => {
@@ -293,7 +293,7 @@ describe('vaga de arte no curso: o "Conferir" avisa antes de publicar', () => {
     })
     expect(res.status).toBe(200)
     const issues: { message: string }[] = await readJson(res)
-    expect(issues.some((i) => i.message.includes('nenhum desenho do curso preenche'))).toBe(true)
+    expect(issues.some((i) => i.message.includes('nenhum desenho ou modelo 3D do curso preenche'))).toBe(true)
   })
 })
 

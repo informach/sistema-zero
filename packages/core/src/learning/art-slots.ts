@@ -223,7 +223,7 @@ export function artSlotCourseIssues(blocks: readonly ArtSlotCourseBlock[]): ArtS
       if (!filler) {
         issues.push({
           key: `missing:${block.blockId}:${slot.name}`,
-          message: `${game} importa a vaga de arte "${slot.name}", mas nenhum desenho do curso preenche essa vaga.`,
+          message: `${game} importa a vaga de arte "${slot.name}", mas nenhum desenho ou modelo 3D do curso preenche essa vaga.`,
         })
         continue
       }
