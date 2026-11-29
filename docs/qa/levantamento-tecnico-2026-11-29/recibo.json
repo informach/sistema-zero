@@ -1,0 +1,154 @@
+{
+  "at": "2026-11-29T22:15:16.320Z",
+  "scope": "Read-only traceability of original audit and later inventory; no production mutations",
+  "repositorySource": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "deployments": [
+    {
+      "service": "community-kids",
+      "id": "1d67a438-b059-4ee1-9300-9ae03346565f",
+      "sha": "f45209fca800525e6e819ce1102ead68dc14278d",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T19:54:20.531Z"
+    },
+    {
+      "service": "community",
+      "id": "3fbeb220-36cd-4493-8141-7f1036c8824c",
+      "sha": "f45209fca800525e6e819ce1102ead68dc14278d",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T19:54:19.244Z"
+    },
+    {
+      "service": "members",
+      "id": "1c0583b1-3952-48d1-9d97-2c995e856475",
+      "sha": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T05:20:39.818Z"
+    },
+    {
+      "service": "admin",
+      "id": "911eadf8-cb87-4a1f-8db3-9b84c9753da2",
+      "sha": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T01:59:08.219Z"
+    },
+    {
+      "service": "hub",
+      "id": "52056bbc-bb89-4d1d-844a-b564e235d172",
+      "sha": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T01:59:06.781Z"
+    },
+    {
+      "service": "api-gateway",
+      "id": "3abc7900-b589-4690-8c3d-181734ec7d7a",
+      "sha": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T01:59:05.214Z"
+    },
+    {
+      "service": "auth",
+      "id": "86fc6129-e8af-45f2-bf5c-09b35a9f6a95",
+      "sha": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-29T01:56:28.860Z"
+    },
+    {
+      "service": "funnel",
+      "id": "6ca19265-8499-4835-9536-f51baa9c0580",
+      "sha": "5400ea1d105390390a376444c2aecf9adc7ffa99",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-27T20:28:51.758Z"
+    },
+    {
+      "service": "referrals",
+      "id": "40819834-0d4e-422e-8156-8bf2b56f7d63",
+      "sha": "5400ea1d105390390a376444c2aecf9adc7ffa99",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-27T20:25:06.749Z"
+    }
+  ],
+  "variables": [
+    {
+      "at": "2026-11-29T22:13:43.917Z",
+      "service": {
+        "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+        "name": "community"
+      },
+      "environment": {
+        "id": "19c212a5-85c0-493c-9630-a7a0569e8412",
+        "name": "production"
+      },
+      "valuesRedacted": true,
+      "exampleOriginPresent": false,
+      "classicShellPresent": true
+    },
+    {
+      "at": "2026-11-29T22:13:44.691Z",
+      "service": {
+        "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+        "name": "community-kids"
+      },
+      "environment": {
+        "id": "19c212a5-85c0-493c-9630-a7a0569e8412",
+        "name": "production"
+      },
+      "valuesRedacted": true,
+      "exampleOriginPresent": false,
+      "classicShellPresent": true
+    }
+  ],
+  "confirmedGaps": [
+    {
+      "id": "CT01",
+      "feature": "Child edits public nickname",
+      "kind": "integrate-and-promote-existing-code",
+      "candidate": "3372f2498",
+      "inMain": false,
+      "inStaging": true,
+      "sourceEvidence": "Main ProfileSchema still name3-60 +whatsapp; candidate implements nickname2-40 and explicit profile authorization."
+    },
+    {
+      "id": "CT02",
+      "feature": "Voice generation concurrency",
+      "kind": "integrate-qualify-and-promote-existing-code",
+      "candidate": "b16928a4d10ffe49b31e506e3a18a52ba19c5f9a",
+      "inMain": false,
+      "inStaging": true,
+      "sourceEvidence": "Admin live source7fe1073a8 definesCONCORRENCIA=8; candidate defines4."
+    },
+    {
+      "id": "CT03",
+      "feature": "Regional Pinta in lesson blocks",
+      "kind": "implement-integration",
+      "sourceEvidence": "workshopRegionsUi.test explicitlyrejects giantworld inlesson; PintaBlockView callscreatePintaPersistence; lesson-pinta-draft useslegacy PintaAsset/single drawing."
+    },
+    {
+      "id": "CT04",
+      "feature": "Current large examples for team in production",
+      "kind": "artifacts-and-configuration",
+      "sourceEvidence": "STUDIO_EXAMPLES_ORIGIN absent inbothproductionapps; studioExampleFilesBase() returnsundefined withoutit. Teamrole remains unchanged."
+    },
+    {
+      "id": "CT05",
+      "feature": "Published texture estimator",
+      "kind": "code-correction-discovered-during-LG09",
+      "sourceEvidence": "mundoGrande.ts enumerates directmaterialproperties only; missingcompiledshader uniforms andshadowtargets. QA inventory proves6/6handles and84.02MiBlogicalbytesat sampledhomepoints."
+    }
+  ],
+  "nonGaps": [
+    {
+      "feature": "Regional personal library export",
+      "sourceEvidence": "exportAssetForStudio already usescaptureWorkshopPintaAssetForImage andstructured regionalbundle; LG04/LG05 receipt applies."
+    },
+    {
+      "feature": "Room scrolling",
+      "sourceEvidence": "Equivalent relativecontainers already inMain despite originalcommit53fc30329 notbeingancestor; PR296 laterpromotionconfirmed."
+    }
+  ],
+  "preserved": {
+    "production": true,
+    "campaigns": true,
+    "pintaTabs": true,
+    "localHeavyProcesses": false
+  }
+}
