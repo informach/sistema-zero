@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { Layers } from 'lucide-react'
 import {
   activeHref,
   canAccessSection,
@@ -32,6 +33,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Oficinas',
       'Jornada',
       'Desafio do mês',
+      'Conjuntos',
       'Mapa de habilidades',
       'Jogo',
       'Cenários 3D',
@@ -211,6 +213,28 @@ describe('nav — "Como fazer" (biblioteca de ajuda das comunidades)', () => {
   test('staff também vê (a equipe consulta; quem publica é o admin, e o gateway decide)', () => {
     const labels = visibleGroups('staff').flatMap((group) => group.items.map((item) => item.label))
     expect(labels).toContain('Como fazer')
+  })
+})
+
+describe('nav — Conjuntos (Famílias e Escolas, lote 18)', () => {
+  test('mora em Conteúdo, logo antes do Mapa de habilidades, como na prancha A1', () => {
+    const conteudo = NAV_GROUPS.find((g) => g.id === 'conteudo')
+    const items = conteudo?.items ?? []
+    const index = items.findIndex((i) => i.label === 'Conjuntos')
+    expect(items[index]?.href).toBe('/admin/conjuntos')
+    expect(items[index + 1]?.label).toBe('Mapa de habilidades')
+    expect(items[index]?.icon).toBe(Layers)
+    expect(sectionForPath('/admin/conjuntos')).toBe('conteudo')
+    expect(activeHref('/admin/conjuntos')).toBe('/admin/conjuntos')
+  })
+
+  test('é da equipe inteira: staff vê e entra (quem monta e publica é Admin, pela borda)', () => {
+    const labels = visibleGroups('staff').flatMap((group) => group.items.map((item) => item.label))
+    expect(labels).toContain('Conjuntos')
+    expect(pathIsRoleRestricted('/admin/conjuntos')).toBe(false)
+    expect(canAccessSection('staff', '/admin/conjuntos')).toBe(true)
+    // Os conjuntos são sempre da comunidade das crianças: a tela não segue a lente.
+    expect(pathIsPlatformScoped('/admin/conjuntos')).toBe(false)
   })
 })
 

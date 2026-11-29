@@ -169,6 +169,30 @@ export interface InstitutionsGateway {
     institutionId: string,
     input: InstitutionWallSyncInput,
   ): Promise<GatewayResult>
+  /**
+   * Lote 18. `GET /members/internal/lesson-sets`: os conjuntos de aulas USÁVEIS (publicados, com as
+   * aulas e o curso no ar). 200 `{sets: LessonSetOption[]}`.
+   */
+  lessonSets(): Promise<GatewayResult>
+  /**
+   * Lote 18. `GET /members/internal/lesson-sets/:id`: 200 `{set, usable}`; 404 para o inexistente
+   * e o rascunho (o retrato da tarefa sai daqui).
+   */
+  lessonSet(lessonSetId: string): Promise<GatewayResult>
+  /**
+   * Lote 18. `POST /members/internal/lesson-evidence` (só leitura): as evidências das aulas pedidas
+   * para os perfis pedidos, até `until`. 200 `LessonEvidenceResponse` (o serviço confere o fio com
+   * `parseLessonEvidenceResponse`).
+   */
+  lessonEvidence(input: LessonEvidenceCall): Promise<GatewayResult>
+}
+
+/** O corpo da leitura das evidências (`LessonEvidenceRequest` do core, com o corte sempre dito). */
+export interface LessonEvidenceCall {
+  institutionId: string
+  lessonIds: readonly string[]
+  profileIds: readonly string[]
+  until: string
 }
 
 export function isSuccess(result: GatewayResult): boolean {

@@ -1369,7 +1369,9 @@ export function courtesyItemSentence(
   }
 }
 
-// ── O mural de cada instituição (lote 17) ───────────────────────────────────────────────────
-// Contrato em `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 15.3). Mora em
-// `walls.ts`, que lê deste arquivo só dentro das funções (o ciclo de import é seguro).
+// ── O mural (lote 17) e a tarefa e o plano combinado (lote 18) ──────────────────────────────
+// Contratos em `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 15.3) e
+// `lote-18-tarefas.md` (seção 14.3). Moram em `walls.ts`, que lê deste arquivo só dentro das
+// funções, e em `assignments.ts`, que importa daqui só TIPOS: o ciclo de import é seguro.
+export * from './assignments'
 export * from './walls'

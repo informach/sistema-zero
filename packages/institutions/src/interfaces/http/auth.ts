@@ -1,14 +1,17 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import {
+  assignmentAccessFor,
   INSTITUTION_LINKS_HEADER,
   type InstitutionLinkClaim,
   isCourtesyStaffRole,
+  isInstitutionStaffRole,
   isMuralToggleRole,
   normalizeInvitationEmail,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
 import { safeEqual } from '@sistemazero/core/security'
+import { ASSIGNMENT_FORBIDDEN_MESSAGES, type AssignmentActor } from '../../domain/assignment'
 import type { InstitutionManager } from '../../domain/courtesy'
 import type { StaffActor } from '../../domain/institution'
 import type { MuralManager } from '../../domain/mural'
@@ -213,6 +216,41 @@ export function institutionMuralManager(
   })
   if (link.r !== 'coordenacao') throw new ForbiddenError(NOT_A_MURAL_MANAGER)
   return { userId, name, role: link.r }
+}
+
+/** A ordem do vínculo quando a pessoa tem mais de um na instituição: o de maior alcance vence. */
+function assignmentReachRank(claim: InstitutionLinkClaim): number {
+  const access = assignmentAccessFor(claim.k, claim.r)
+  if (!access) return -1
+  return (access.create ? 2 : 0) + (access.scope === 'todas' ? 1 : 0)
+}
+
+/**
+ * Lote 18: quem passa a tarefa, combina o plano ou vê a lista, pelo vínculo do cabeçalho
+ * `x-auth-institutions` (o id da URL só escolhe, nunca autoriza): um vínculo daquela instituição
+ * cujo papel tenha acesso (`assignmentAccessFor`; o aluno, a família, o Kids e o computador, nunca).
+ * Conta ativa; recusa a sessão de perfil, o Kids, o computador e, nas escritas, o suporte. Com mais
+ * de um vínculo, vale o de maior alcance. O serviço recalcula o acesso com o tipo do banco e, nas
+ * escritas, confere o vínculo de novo na hora, no auth.
+ */
+export function assignmentActor(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): AssignmentActor {
+  const { userId, name, link } = staffLinkFor(headers, institutionId, opts, {
+    accepts: (claim) => assignmentReachRank(claim) >= 0,
+    notAllowed: ASSIGNMENT_FORBIDDEN_MESSAGES.notAllowed,
+    supportWrite: ASSIGNMENT_FORBIDDEN_MESSAGES.supportWrite,
+  })
+  const target = institutionId.toLowerCase()
+  const best = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER])
+    .filter((claim) => claim.i === target && assignmentReachRank(claim) >= 0)
+    .sort((a, b) => assignmentReachRank(b) - assignmentReachRank(a))[0]
+  const role = (best ?? link).r
+  if (!isInstitutionStaffRole(role))
+    throw new ForbiddenError(ASSIGNMENT_FORBIDDEN_MESSAGES.notAllowed)
+  return { userId, name, role }
 }
 
 /**

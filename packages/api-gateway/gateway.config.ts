@@ -4219,6 +4219,32 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Conjuntos de aulas (Famílias e Escolas, lote 18): a tela "Conteúdo › Conjuntos" do Admin.
+    // Molde da autoria dos cursos: LEITURA da equipe, ESCRITA só admin (com trilha e corpo pequeno).
+    // O curinga cobre também a lista e a criação (cauda vazia), `courses` e `:id`; o literal
+    // `lesson-sets` não colide com `lessons/*`. O members repete o `requireAdmin`.
+    {
+      id: 'members-admin-lesson-sets-read',
+      methods: ['GET'],
+      pathPattern: '/members/admin/lesson-sets/*',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-admin-lesson-sets-write',
+      methods: ['POST', 'PATCH', 'DELETE'],
+      pathPattern: '/members/admin/lesson-sets/*',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
     // Leitura admin de blocos (GET `/members/admin/blocks/:id/studio-submissions[/:userId]`):
     // acompanhamento das entregas do Estúdio pelo professor (LEITURA staff+).
     {
@@ -5683,6 +5709,8 @@ if (ARQUIPELAGO_URL) {
 // (só existe com o serviço) e leva o token interno do members.
 // Lote 17: a sincronização do mural (`PUT /hub/internal/institution-walls/:id`) e a moderação
 // da instituição (`/hub/institution/:id/...`) também moram no módulo, com o token interno do hub.
+// Lote 18: as leituras internas do members para a tarefa e o plano (os conjuntos usáveis e as
+// evidências de vários perfis) moram no módulo, com o token interno do members.
 const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
   authTransforms: authInternalTransforms,
   membersTransforms: membersInternalTransforms,

@@ -1,5 +1,53 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Conteúdo › Conjuntos e o bloco "Tarefas e planos" (29/11/2026, Famílias e Escolas, lote 18)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seções 2.7, 10, 12.1, 12.2 e 15.6).
+Todos os textos, réguas e tipos são do core (`@sistemazero/core/lesson-sets` e
+`@sistemazero/core/institutions`, o `assignments.ts`); aqui fica só o que é da tela.
+- **Menu:** "Conjuntos" (`/admin/conjuntos`, ícone `Layers`) em Conteúdo, logo antes do "Mapa de
+  habilidades" (prancha A1). Da equipe inteira; não segue a lente (os conjuntos são sempre de cursos
+  gravados para crianças: o selo diz "Comunidade dos Criadores").
+- **Lista** (`conjuntos/lesson-sets-client.tsx`): filtro por estado ("Todos", `LESSON_SET_STATUS_LABELS`)
+  e por curso (os cursos de `/api/members/lesson-sets/courses`), colunas Nome, Curso, Aulas, Estado,
+  Avisos (`lessonSetIssueText`) e Resumo (`lessonSetSummary(..., 'turma')`). Só a resposta do pedido
+  mais recente vale. Leitura da equipe; "Novo conjunto" e o formulário que muda são de Admin
+  (`canWriteRole`, faixa `ReadOnlyNotice`); staff abre o conjunto com o `fieldset` desligado e só "Fechar".
+- **Formulário** (`conjuntos/lesson-set-form.tsx`): o curso (só na criação; depois não muda), as aulas
+  em caixas na ordem do curso (`lessonSetLessonLabel`: "Aula 3 · ... · fora do ar"; com 12
+  marcadas, as outras se desligam), o nome sugerido (`lessonSetSuggestedTitle`, segue as aulas até
+  a pessoa digitar; "Usar o nome sugerido" volta), a descrição e os encontros. A régua é a `parseLessonSetInput` do core, e cada
+  recusa cai no campo dela (`lessonSetIssueField`). ⚠️ As aulas vão SEMPRE na ordem do curso
+  (`lessonIdsInOrder`): não há reordenar. Editar manda só o que mudou (`lessonSetChanges`; "Salvar as
+  mudanças" fica apagado sem mudança). As ações de estado (`lessonSetActions`: rascunho = "Publicar" e
+  "Apagar o rascunho" com `useConfirm`; em uso = "Arquivar"; arquivado = "Voltar a usar") mandam
+  `PATCH { ...mudanças, status }`: o que não foi salvo vai junto (a tela avisa). `LESSON_SET_STATE` mostra a
+  frase do members e relê o conjunto (`GET /api/members/lesson-sets/:id`) sem perder o formulário. O
+  aviso (`current.issues`) e a nota `LESSON_SET_EDIT_NOTE` (fora do rascunho) ficam no topo.
+  ⚠️ A prévia das habilidades só aparece com as aulas GUARDADAS (`sameLessonsAsSaved`): elas saem da
+  marcação das aulas, que o members lê, e `LessonSetCourseOption` não traz as partes. Antes de salvar a
+  tela diz que aparecem depois de salvar.
+- **BFF** `api/members/lesson-sets` (GET com `courseId` uuid e `status` do vocabulário, o resto cai;
+  POST), `…/[id]` (GET, PATCH, DELETE; id fora do uuid = 404 `LESSON_SET_NOT_FOUND` sem ir ao gateway)
+  e `…/courses` sobre `server/members.ts` (`listLessonSets`, `getLessonSet`, `listLessonSetCourses`,
+  `createLessonSet` com só curso, nome, descrição, encontros e aulas; `updateLessonSet` com só nome,
+  descrição, encontros, aulas e estado; `deleteLessonSet`). ⚠️ O DELETE devolve o 204 com
+  `new NextResponse(null, {status: 204})`: `forwardUpstream` (`NextResponse.json`) LANÇA com 204. Os
+  recados moram em `lib/lesson-sets.ts` (`lessonSetErrorMessage`: `LESSON_SET_INVALID`, `_STATE` e
+  `_NOT_FOUND` com a frase do members; 424 e o 404 genérico da borda = "Os conjuntos ainda não estão
+  ligados neste ambiente.").
+- **Bloco "Tarefas e planos"** (`instituicoes/[id]/institution-assignments.tsx`), depois do Mural, em
+  todo tipo, só leitura: a contagem por fase (só as fases com algo), uma linha por item
+  (`assignmentAdminRowText`), "Mostrando N de M" quando a lista corta, o vazio
+  (`ASSIGNMENT_ADMIN_EMPTY_MESSAGE`) e o rodapé (`ASSIGNMENT_ADMIN_FOOTNOTE`). Nunca nome de criança,
+  objetivo do plano nem fatos (regra adotada 86). BFF `api/admin/institutions/[id]/assignments` (GET)
+  sobre `getInstitutionAssignments` (`server/institutions.ts`), que REMONTA a vista campo a campo
+  (`institutionAssignmentsAdminViewOf` em `lib/institutions.ts`): campo a mais nunca chega à tela, e
+  item fora da forma vira 502 `UPSTREAM_ERROR` (fase ausente nas contagens conta 0).
+- Testes: `tests/lesson-sets.test.tsx`, `tests/lesson-sets-bff.test.ts`,
+  `tests/institutions-assignments.test.tsx`, o bloco do lote 18 em `tests/institutions-bff.test.ts` e
+  `tests/nav.test.ts`.
+
 ## Instituições: o mural e quem tirou do ar (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 5.3, 12.4 e 13.5). A E6

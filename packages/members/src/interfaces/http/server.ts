@@ -51,6 +51,7 @@ import { type InternalRoutesDeps, internalRoutes } from './routes/internal.route
 import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
 import { type LearningRoutesDeps, learningRoutes } from './routes/learning.routes'
+import { type LessonSetsRoutesDeps, lessonSetsRoutes } from './routes/lesson-sets.routes'
 import { type LiveRoutesDeps, liveRoutes } from './routes/live.routes'
 import { type LiveCourseRoutesDeps, liveCourseRoutes } from './routes/live-course.routes'
 import { liveMaterialsRoutes } from './routes/live-materials.routes'
@@ -108,6 +109,11 @@ export interface HttpDeps {
   cenarios: CenariosRoutesDeps
   webhooks: WebhooksRoutesDeps
   admin: AdminRoutesDeps
+  /**
+   * Conjuntos de aulas e evidências (Famílias e Escolas, lote 18). Ausente: as rotas existem e
+   * respondem 424 (sem os repositórios montados), com as mesmas guardas.
+   */
+  lessonSets?: LessonSetsRoutesDeps
   content: ContentRoutesDeps
   coursePublication?: CoursePublicationRoutesDependencies
   coursePromotion?: Parameters<typeof coursePromotionPeerRoutes>[0]
@@ -366,6 +372,14 @@ export function createServer(deps: HttpDeps) {
     )
     .use(webhooksRoutes(deps.webhooks))
     .use(adminRoutes(deps.admin))
+    .use(
+      lessonSetsRoutes(
+        deps.lessonSets ?? {
+          requireAdminEnabled: deps.admin.requireAdminEnabled,
+          internalToken: deps.admin.internalToken,
+        },
+      ),
+    )
     .use(contentRoutes(deps.content))
     .use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
     .use(internalRoutes(deps.internal))

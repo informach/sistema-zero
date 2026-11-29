@@ -4,10 +4,20 @@ import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
+import type { InstitutionAssignmentService } from '../../application/institution-assignment.service'
 import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
+import {
+  AssignmentGradingNotAllowedError,
+  AssignmentInstitutionUnavailableError,
+  AssignmentInvalidError,
+  AssignmentNotFoundError,
+  AssignmentStateError,
+  LessonSetUnavailableError,
+  PlanAlreadyOpenError,
+} from '../../domain/assignment'
 import {
   CourtesyCountBusyError,
   CourtesyExistsError,
@@ -45,7 +55,8 @@ import {
 } from '../../domain/invitation'
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
-import { adminRoutes } from './admin.routes'
+import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
+import { assignmentRoutes } from './assignment.routes'
 import { courtesyRoutes } from './courtesy.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
@@ -68,6 +79,11 @@ export interface HttpDeps {
    * família. Sem ele (testes de antes), essas rotas não existem.
    */
   murals?: InstitutionMuralService
+  /**
+   * A tarefa e o plano combinado (lote 18): as rotas do espaço e o bloco do Admin. Sem ele (testes
+   * de antes), essas rotas não existem.
+   */
+  assignments?: InstitutionAssignmentService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -128,6 +144,21 @@ function courtesyEnvelope(error: unknown): { status: number; code: string } | nu
   return null
 }
 
+/** O status e o código de cada erro da tarefa e do plano (lote 18), ou `null`. */
+function assignmentEnvelope(error: unknown): { status: number; code: string } | null {
+  if (error instanceof AssignmentInvalidError) return { status: 400, code: 'ASSIGNMENT_INVALID' }
+  if (error instanceof AssignmentNotFoundError) return { status: 404, code: 'ASSIGNMENT_NOT_FOUND' }
+  if (error instanceof AssignmentStateError) return { status: 409, code: 'ASSIGNMENT_STATE' }
+  if (error instanceof PlanAlreadyOpenError) return { status: 409, code: 'PLAN_ALREADY_OPEN' }
+  if (error instanceof AssignmentGradingNotAllowedError)
+    return { status: 409, code: 'ASSIGNMENT_GRADING_NOT_ALLOWED' }
+  if (error instanceof LessonSetUnavailableError)
+    return { status: 409, code: 'LESSON_SET_UNAVAILABLE' }
+  if (error instanceof AssignmentInstitutionUnavailableError)
+    return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
+  return null
+}
+
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
 export function createServer(deps: HttpDeps) {
   const app = new Elysia({
@@ -170,6 +201,12 @@ export function createServer(deps: HttpDeps) {
       if (error instanceof MuralConsentNotAllowedError) {
         set.status = 409
         return envelope('MURAL_CONSENT_NOT_ALLOWED', error.message)
+      }
+      // Tarefa e plano (lote 18): códigos do contrato lote-18-tarefas.md.
+      const assignmentError = assignmentEnvelope(error)
+      if (assignmentError) {
+        set.status = assignmentError.status
+        return envelope(assignmentError.code, (error as Error).message)
       }
       // Plano de cortesia (lote 16): códigos do contrato lote-16-cortesia.md.
       const courtesyError = courtesyEnvelope(error)
@@ -244,6 +281,17 @@ export function createServer(deps: HttpDeps) {
     app.use(
       muralRoutes({
         murals: deps.murals,
+        requireAdminEnabled: deps.requireAdminEnabled ?? true,
+        internalToken: deps.internalToken,
+      }),
+    )
+  }
+
+  if (deps.assignments) {
+    app.use(assignmentRoutes({ assignments: deps.assignments, internalToken: deps.internalToken }))
+    app.use(
+      adminAssignmentRoutes({
+        assignments: deps.assignments,
         requireAdminEnabled: deps.requireAdminEnabled ?? true,
         internalToken: deps.internalToken,
       }),
