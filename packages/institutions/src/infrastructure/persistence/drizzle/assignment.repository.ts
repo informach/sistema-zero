@@ -75,7 +75,8 @@ function lessonsOf(raw: unknown): AssignmentLessonRef[] {
   })
 }
 
-function assignmentRecord(row: AssignmentRow): AssignmentRecord {
+/** A linha de `assignments` como registro (lote 19: a área lê os planos pela mesma régua). */
+export function assignmentRecord(row: AssignmentRow): AssignmentRecord {
   return {
     id: row.id,
     institutionId: row.institutionId,

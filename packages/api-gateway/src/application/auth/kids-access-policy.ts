@@ -39,6 +39,10 @@ export function kidsMayAccess(
       ].includes(pathname)
     )
       return true
+    // Lote 19: o cartão do plano combinado no Início da criança (o serviço confere a sessão de
+    // perfil e os vínculos `aluno` do token). Só o GET exato: o resto de `/institutions/*` fica
+    // fechado ao aluno.
+    if (method === 'GET' && pathname === '/institutions/me/plans') return true
   }
   if (/(^|\/)(admin|internal)(\/|$)/i.test(pathname)) return false
   if (
@@ -85,9 +89,12 @@ export function kidsMayAccess(
       // responsável lê as opções, cria, lê, escolhe a criança e encerra; desde o lote 16, também
       // aceita o plano de cortesia (`/:id/courtesy`) e, desde o lote 17, autoriza o mural da
       // clínica (`/:id/mural`). O resto de `/institutions/*` (equipe, convite, internas e o espaço
-      // da instituição) continua fechado; o aluno não alcança nada.
+      // da instituição) continua fechado; o aluno não alcança nada. Lote 19: o acompanhamento
+      // que a família vê (`GET /:id/follow-up`, a B10 e a aba Progresso).
       (method === 'GET' &&
-        /^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36})?$/i.test(pathname)) ||
+        /^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36}(?:\/follow-up)?)?$/i.test(
+          pathname,
+        )) ||
       (method === 'POST' &&
         /^\/institutions\/enrollments(?:\/[0-9a-f-]{36}\/(?:child|end|courtesy|mural))?$/i.test(
           pathname,

@@ -153,6 +153,8 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-sets-list',
         'members-internal-lesson-set-get',
         'members-internal-lesson-evidence',
+        'auth-internal-profiles-ages',
+        'members-internal-journey-levels',
       ],
     })
     // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
@@ -1029,6 +1031,205 @@ describe('Instituições no gateway', () => {
         crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
       }).toEqual({ metodo, caminho, crianca: false })
     }
+  })
+
+  test('lote 19: as rotas da área, cada uma com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}`
+    const PERFIL = '77777777-7777-4777-8777-777777777777'
+    // O espaço: qualquer conta ativa chega (o serviço confere o vínculo, o convite aceito e, nas
+    // escritas, o vínculo de novo no auth), sem papel na borda.
+    for (const [metodo, caminho, id, max, corpo, prazo] of [
+      ['GET', '/institutions/space', 'institutions-space-list', 120, undefined, undefined],
+      ['GET', espaco, 'institutions-space-get', 120, undefined, undefined],
+      ['GET', `${espaco}/overview`, 'institutions-space-overview', 120, undefined, 15_000],
+      ['GET', `${espaco}/children`, 'institutions-space-children', 120, undefined, 15_000],
+      [
+        'GET',
+        `${espaco}/children/${PERFIL}`,
+        'institutions-space-child-get',
+        120,
+        undefined,
+        15_000,
+      ],
+      [
+        'GET',
+        `${espaco}/professionals`,
+        'institutions-space-professionals',
+        120,
+        undefined,
+        undefined,
+      ],
+      ['POST', `${espaco}/invitations`, 'institutions-space-invitations-create', 10, 4096, 15_000],
+      [
+        'POST',
+        `${espaco}/invitations/${CONVITE}/resend`,
+        'institutions-space-invitations-resend',
+        10,
+        4096,
+        15_000,
+      ],
+      [
+        'POST',
+        `${espaco}/invitations/${CONVITE}/revoke`,
+        'institutions-space-invitations-revoke',
+        20,
+        4096,
+        15_000,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${INSCRICAO}/professional`,
+        'institutions-space-enrollment-professional',
+        20,
+        4096,
+        15_000,
+      ],
+      [
+        'POST',
+        `${espaco}/enrollments/${INSCRICAO}/end`,
+        'institutions-space-enrollment-end',
+        10,
+        4096,
+        15_000,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, windowMs: 60_000, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    expect(registry.resolve('GET', `${espaco}/children/${PERFIL}`, 'v1')?.params.profileId).toBe(
+      PERFIL,
+    )
+    // A criança e a família: conta ativa, sem papel, 10 s (as evidências no members).
+    for (const [caminho, id] of [
+      ['/institutions/me/plans', 'institutions-child-plans'],
+      [`${inscricoes}/${INSCRICAO}/follow-up`, 'institutions-enrollment-follow-up'],
+    ] as const) {
+      const rota = registry.resolve('GET', caminho, 'v1')?.route
+      expect({ caminho, id: rota?.id }).toEqual({ caminho, id })
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.timeoutMs).toBe(10_000)
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.audit).toBeUndefined()
+    }
+    // As internas: HMAC só do institutions; a idade com o token do auth, o posto com o do members.
+    const idades = registry.resolve('POST', '/auth/internal/profiles/ages', 'v1')?.route
+    expect(idades).toMatchObject({
+      id: 'auth-internal-profiles-ages',
+      service: 'auth',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      },
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 4 * 1024,
+      transforms: authTransforms,
+    })
+    const postos = registry.resolve('POST', '/members/internal/journey-levels', 'v1')?.route
+    expect(postos).toMatchObject({
+      id: 'members-internal-journey-levels',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      },
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 4 * 1024,
+      transforms: membersTransforms,
+    })
+    for (const id of ['auth-internal-profiles-ages', 'members-internal-journey-levels'])
+      expect(INSTITUTIONS_CONSUMER_ROUTE_IDS).toContain(id)
+    // A rota das evidências não muda (o corpo novo cabe nos 16 KB; o limite do agregado fica).
+    expect(
+      registry.resolve('POST', '/members/internal/lesson-evidence', 'v1')?.route,
+    ).toMatchObject({ maxBodyBytes: 16 * 1024, rateLimit: { max: 600 } })
+    // Nada a mais.
+    for (const [metodo, caminho] of [
+      ['POST', '/institutions/space'],
+      ['POST', espaco],
+      ['POST', `${espaco}/overview`],
+      ['POST', `${espaco}/children`],
+      ['DELETE', `${espaco}/children/${PERFIL}`],
+      ['GET', `${espaco}/invitations`],
+      ['GET', `${espaco}/enrollments/${INSCRICAO}/end`],
+      ['POST', '/institutions/me/plans'],
+      ['POST', `${inscricoes}/${INSCRICAO}/follow-up`],
+      ['GET', '/auth/internal/profiles/ages'],
+      ['GET', '/members/internal/journey-levels'],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    // Sem INSTITUTIONS_URL, nada novo aparece (a config real só é conferida sem a variável).
+    if (!process.env.INSTITUTIONS_URL) {
+      for (const caminho of [
+        '/institutions/space',
+        '/institutions/me/plans',
+        '/auth/internal/profiles/ages',
+        '/members/internal/journey-levels',
+      ])
+        expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
+    }
+  })
+
+  test('lote 19: o aluno lê só o cartão do plano; o responsável, só o acompanhamento', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}`
+    const followUp = `${inscricoes}/${INSCRICAO}/follow-up`
+    expect(kidsMayAccess(responsavel, followUp, 'GET', 'pai')).toBe(true)
+    expect(kidsMayAccess(aluno, '/institutions/me/plans', 'GET', 'crianca')).toBe(true)
+    for (const [metodo, caminho] of [
+      ['GET', '/institutions/me/plans'],
+      ['POST', followUp],
+      ['GET', '/institutions/space'],
+      ['GET', espaco],
+      ['GET', `${espaco}/children`],
+      ['POST', `${espaco}/enrollments/${INSCRICAO}/end`],
+    ] as const)
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+    for (const [metodo, caminho] of [
+      ['POST', '/institutions/me/plans'],
+      ['GET', followUp],
+      ['GET', '/institutions/space'],
+      ['GET', espaco],
+      ['GET', `${espaco}/overview`],
+      ['GET', '/auth/internal/profiles/ages'],
+      ['POST', '/members/internal/journey-levels'],
+    ] as const)
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
   })
 
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {

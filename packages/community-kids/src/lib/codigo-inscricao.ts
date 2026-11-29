@@ -2,9 +2,12 @@ import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { FamilyPlanCurrent } from '@sistemazero/core/family-plan'
 import {
   COURTESY_PAYERS_PER_SLOT,
+  type EnrollmentFollowUpView,
+  followUpCardTexts,
   type InstitutionEnrollmentView,
   type InstitutionKind,
   institutionPhrase,
+  isInstitutionAreaKind,
 } from '@sistemazero/core/institutions'
 import {
   cardAllowed,
@@ -493,8 +496,14 @@ export function openEnrollmentFor(
   )
 }
 
-export function enrollmentHref(id: string): string {
-  return `/pais/inscricao/${encodeURIComponent(id)}`
+/**
+ * A página da inscrição. Lote 19 (regra adotada 108): com `pronto`, `?pronto=1`, e a página mostra
+ * os três passos da B4 antes da B10. Só quem termina a inscrição usa (o mini checkout pago, a
+ * inscrição sem pagar e o aceite da cortesia); os outros links levam à página sem os passos.
+ */
+export function enrollmentHref(id: string, opts: { pronto?: boolean } = {}): string {
+  const base = `/pais/inscricao/${encodeURIComponent(id)}`
+  return opts.pronto ? `${base}?pronto=1` : base
 }
 export function codeEnrollmentHref(code: string): string {
   return `/pais/codigo/${encodeURIComponent(code)}`
@@ -626,4 +635,87 @@ export function enrollmentAlerts(
       title: `A inscrição de ${item.child.name} ${institutionPhrase(item.institutionName, 'em')} espera você.`,
       href: enrollmentHref(item.id),
     }))
+}
+
+/**
+ * Lote 19: a inscrição tem o acompanhamento de um profissional (a B10, "Quem acompanha" e o plano
+ * na aba Progresso)? Só a confirmada de clínica ou de projeto; a escola (contraturno) fica como era.
+ */
+export function hasFollowUp(enrollment: InstitutionEnrollmentView): boolean {
+  return enrollment.status === 'confirmada' && isInstitutionAreaKind(enrollment.institutionKind)
+}
+
+/** As inscrições com acompanhamento de uma criança (a aba Progresso lê o `follow-up` de cada). */
+export function childFollowUpEnrollments(
+  enrollments: readonly InstitutionEnrollmentView[] | null,
+  profileId: string,
+): InstitutionEnrollmentView[] {
+  return (enrollments ?? []).filter(
+    (item) => hasFollowUp(item) && item.child.profileId === profileId,
+  )
+}
+
+/**
+ * A B10 sem a leitura do `follow-up` (serviço fora ou antigo): o que a inscrição já diz, sem as
+ * pessoas com acesso e sem o plano. Serve às frases fixas de `followUpTexts`. `null` fora da
+ * inscrição confirmada de clínica ou projeto.
+ */
+export function followUpFromEnrollment(
+  enrollment: InstitutionEnrollmentView,
+): EnrollmentFollowUpView | null {
+  const kind = enrollment.institutionKind
+  if (!hasFollowUp(enrollment) || !isInstitutionAreaKind(kind)) return null
+  return {
+    enrollmentId: enrollment.id,
+    institution: { name: enrollment.institutionName, kind },
+    child: { profileId: enrollment.child.profileId ?? '', name: enrollment.child.name },
+    professional: enrollment.professionalName ? { shortName: enrollment.professionalName } : null,
+    coordination: [],
+    authorizedAt: enrollment.authorization.at,
+    plan: null,
+  }
+}
+
+/** Um cartão de "Quem acompanha" no Início dos pais (12.3), montado com a inscrição. */
+export interface FollowUpCard {
+  id: string
+  initials: string
+  title: string
+  subtitle: string
+  text: string
+  seeLink: string
+  /** "O que <Camila L.> vê": a página da inscrição (a B10). */
+  href: string
+  /** "Encerrar o acompanhamento": a mesma página, na seção de encerrar. */
+  endHref: string
+}
+
+/**
+ * Os cartões de "Quem acompanha" (10.2): um por inscrição confirmada de clínica ou projeto, com as
+ * frases de `followUpCardTexts` do core. Nenhuma chamada nova: a lista de inscrições que o Início
+ * já lê basta. Sem a leitura (`null`), nenhum cartão.
+ */
+export function followUpCards(
+  enrollments: readonly InstitutionEnrollmentView[] | null,
+): FollowUpCard[] {
+  return (enrollments ?? []).flatMap((item) => {
+    const kind = item.institutionKind
+    if (!hasFollowUp(item) || !isInstitutionAreaKind(kind)) return []
+    const texts = followUpCardTexts({
+      institutionName: item.institutionName,
+      institutionKind: kind,
+      childName: item.child.name,
+      professionalName: item.professionalName,
+      authorizedAt: item.authorization.at,
+    })
+    return [
+      {
+        id: item.id,
+        initials: institutionInitials(item.institutionName),
+        ...texts,
+        href: enrollmentHref(item.id),
+        endHref: `${enrollmentHref(item.id)}#encerrar`,
+      },
+    ]
+  })
 }

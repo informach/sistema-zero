@@ -411,8 +411,9 @@ describe('lote 14: a inscrição na área dos pais', () => {
     await waitFor(() =>
       expect(screen.queryByRole('link', { name: 'Ver os próximos passos' }) !== null).toBe(true),
     )
+    // Lote 19: depois do pagamento, a página da inscrição abre com os três passos.
     expect(screen.getByRole('link', { name: 'Ver os próximos passos' }).getAttribute('href')).toBe(
-      `/pais/inscricao/${ENROLLMENT_ID}`,
+      `/pais/inscricao/${ENROLLMENT_ID}?pronto=1`,
     )
   })
   test('sem escolher quem atende, a frase do serviço e nada é gravado', async () => {
@@ -489,7 +490,7 @@ describe('lote 14: a inscrição na área dos pais', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Inscrever Bia' }))
     })
-    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}`]))
+    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}?pronto=1`]))
     expect(calls.map((c) => c.path)).toEqual([
       '/api/codigo/inscricoes',
       `/api/codigo/inscricoes/${ENROLLMENT_ID}/plano-existente`,

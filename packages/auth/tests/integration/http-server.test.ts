@@ -3742,3 +3742,98 @@ describe('Auth — perfil criado pela inscrição do código (rota interna)', ()
     expect([adult.status, await code(adult)]).toEqual([400, 'PROFILE_AGE_RESTRICTED'])
   })
 })
+
+// Famílias e Escolas, lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`,
+// seções 7 e 15.2): a idade em anos de cada perfil, para a área da instituição.
+describe('Auth — idades dos perfis (rota interna)', () => {
+  const path = '/auth/internal/profiles/ages'
+  const internal = { 'x-internal-token': INTERNAL_TOKEN }
+  const today = saoPauloDayKey(new Date())
+  // Dez anos antes, em 1º de janeiro: dez anos completos em qualquer dia do ano.
+  const tenYearsAgo = `${Number(today.slice(0, 4)) - 10}-01-01`
+
+  function seedProfile(
+    profilesRepo: ReturnType<typeof buildApp>['profilesRepo'],
+    over: { birthDate?: string | null; status?: 'active' | 'archived' } = {},
+  ): string {
+    const id = randomUUID()
+    const now = new Date()
+    profilesRepo.byId.set(id, {
+      id,
+      accountUserId: randomUUID(),
+      name: 'Theo Lima',
+      avatarUrl: null,
+      whatsapp: null,
+      birthDate: over.birthDate === undefined ? tenYearsAgo : over.birthDate,
+      publicProfileEnabled: false,
+      voiceInputEnabled: false,
+      voiceInputEnabledAt: null,
+      status: over.status ?? 'active',
+      admissionState: 'ready',
+      sortOrder: 0,
+      createdAt: now,
+      updatedAt: now,
+    })
+    return id
+  }
+
+  test('sem o token interno → 401; com ele, só `profileId` e `age`, na ordem pedida', async () => {
+    const { app, profilesRepo } = buildApp()
+    const theo = seedProfile(profilesRepo)
+    const lia = seedProfile(profilesRepo, { birthDate: `${Number(today.slice(0, 4)) - 7}-01-01` })
+    expect((await app.handle(post(path, { profileIds: [theo] }))).status).toBe(401)
+    const res = await app.handle(post(path, { profileIds: [lia, theo.toUpperCase()] }, internal))
+    expect(res.status).toBe(200)
+    expect(res.headers.get('cache-control')).toBe('private, no-store')
+    const json = (await res.json()) as { ages: Record<string, unknown>[] }
+    expect(json).toEqual({
+      ages: [
+        { profileId: lia, age: 7 },
+        { profileId: theo, age: 10 },
+      ],
+    })
+    for (const row of json.ages) expect(Object.keys(row).sort()).toEqual(['age', 'profileId'])
+    // Nunca a data, o nome, a conta ou o apelido.
+    const text = JSON.stringify(json)
+    for (const secret of [tenYearsAgo, 'Theo', 'accountUserId', 'birthDate', 'name'])
+      expect(text.includes(secret)).toBe(false)
+  })
+
+  test('arquivado, inexistente ou sem nascimento → `null`', async () => {
+    const { app, profilesRepo } = buildApp()
+    const archived = seedProfile(profilesRepo, { status: 'archived' })
+    const noBirth = seedProfile(profilesRepo, { birthDate: null })
+    const missing = randomUUID()
+    const res = await app.handle(post(path, { profileIds: [archived, noBirth, missing] }, internal))
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({
+      ages: [
+        { profileId: archived, age: null },
+        { profileId: noBirth, age: null },
+        { profileId: missing, age: null },
+      ],
+    })
+  })
+
+  test('de 1 a 60 uuids sem repetir; fora disso → 400 VALIDATION_ERROR', async () => {
+    const { app, profilesRepo } = buildApp()
+    const theo = seedProfile(profilesRepo)
+    for (const body of [
+      { profileIds: [] },
+      { profileIds: Array.from({ length: 61 }, () => randomUUID()) },
+      { profileIds: [theo, theo.toUpperCase()] },
+      { profileIds: ['perfil'] },
+      {},
+    ]) {
+      const res = await app.handle(post(path, body, internal))
+      expect(res.status).toBe(400)
+      expect(((await res.json()) as { error: { code: string } }).error.code).toBe(
+        'VALIDATION_ERROR',
+      )
+    }
+    const atLimit = await app.handle(
+      post(path, { profileIds: Array.from({ length: 60 }, () => randomUUID()) }, internal),
+    )
+    expect(atLimit.status).toBe(200)
+  })
+})

@@ -1,12 +1,20 @@
-import { and, eq, inArray, isNull, lte, sql } from 'drizzle-orm'
+import type { JourneyLevelSlug } from '@sistemazero/core/journey'
+import { and, desc, eq, gte, inArray, isNull, lte, sql } from 'drizzle-orm'
 import type {
   LessonEvidenceFacts,
   LessonEvidenceLessonRow,
+  LessonEvidenceTimelineRow,
 } from '../../../domain/lesson-sets/lesson-evidence'
-import type { LessonEvidenceReader } from '../../../domain/ports/lesson-evidence-reader.port'
+import type { SkillFacts } from '../../../domain/ports/learning-repository.port'
+import type {
+  JourneyLevelsReader,
+  LessonEvidenceReader,
+} from '../../../domain/ports/lesson-evidence-reader.port'
 import type { Database } from './db'
+import { DrizzleLearningRepository } from './learning.repository'
 import {
   courses,
+  kidsJourneyEarned,
   lessonBlocks,
   lessonCompletions,
   lessonEvidence,
@@ -41,6 +49,114 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  */
 export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
   constructor(private readonly db: Database) {}
+
+  /**
+   * Lote 19 (`timelineSince`): três leituras de UM perfil, cada uma com os `limit + 1` mais novos
+   * entre `since` e `until`, pelos índices de sempre (`lesson_evidence_owner_idx`,
+   * `lesson_completions_user_lesson_uq`, `quiz_attempts_user_block_idx`). Da verificação só sai o
+   * `bool_and` dos resultados (`payload -> 'results'`, com o `case jsonb_typeof` do `skillFacts`;
+   * sem resultado ou com item que não é objeto, `false`): o projeto, as regras e a dica ficam no
+   * banco. Do quiz, só a data e se passou (as respostas ficam).
+   */
+  async timeline(input: {
+    profileId: string
+    lessonIds: readonly string[]
+    quizBlocks: readonly { blockId: string; lessonId: string }[]
+    since: Date
+    until: Date
+    limit: number
+  }): Promise<{ rows: LessonEvidenceTimelineRow[]; cut: boolean }> {
+    const lessonIds = [...input.lessonIds]
+    if (!lessonIds.length) return { rows: [], cut: false }
+    const take = input.limit + 1
+    const blockLesson = new Map(input.quizBlocks.map((b) => [b.blockId, b.lessonId]))
+    const blockIds = [...blockLesson.keys()]
+    const results = sql`case when jsonb_typeof(${lessonEvidence.payload} -> 'results') = 'array' then ${lessonEvidence.payload} -> 'results' else '[]'::jsonb end`
+    const [verifications, completions, quizzes] = await Promise.all([
+      this.db
+        .select({
+          lessonId: lessonEvidence.lessonId,
+          at: lessonEvidence.createdAt,
+          passed: sql<boolean>`coalesce((select bool_and(jsonb_typeof(r) = 'object' and r ->> 'passed' = 'true') from jsonb_array_elements(${results}) as r), false)`,
+        })
+        .from(lessonEvidence)
+        .where(
+          and(
+            eq(lessonEvidence.userId, input.profileId),
+            inArray(lessonEvidence.lessonId, lessonIds),
+            eq(lessonEvidence.kind, 'section_project'),
+            gte(lessonEvidence.createdAt, input.since),
+            lte(lessonEvidence.createdAt, input.until),
+          ),
+        )
+        .orderBy(desc(lessonEvidence.createdAt))
+        .limit(take),
+      this.db
+        .select({ lessonId: lessonCompletions.lessonId, at: lessonCompletions.completedAt })
+        .from(lessonCompletions)
+        .where(
+          and(
+            eq(lessonCompletions.userId, input.profileId),
+            inArray(lessonCompletions.lessonId, lessonIds),
+            gte(lessonCompletions.completedAt, input.since),
+            lte(lessonCompletions.completedAt, input.until),
+          ),
+        )
+        .orderBy(desc(lessonCompletions.completedAt))
+        .limit(take),
+      blockIds.length
+        ? this.db
+            .select({
+              blockId: quizAttempts.blockId,
+              at: quizAttempts.createdAt,
+              passed: quizAttempts.passed,
+            })
+            .from(quizAttempts)
+            .where(
+              and(
+                eq(quizAttempts.userId, input.profileId),
+                inArray(quizAttempts.blockId, blockIds),
+                gte(quizAttempts.createdAt, input.since),
+                lte(quizAttempts.createdAt, input.until),
+              ),
+            )
+            .orderBy(desc(quizAttempts.createdAt))
+            .limit(take)
+        : Promise.resolve([]),
+    ])
+    const rows: LessonEvidenceTimelineRow[] = [
+      ...verifications.map((row) => ({
+        at: row.at,
+        lessonId: row.lessonId,
+        kind: 'verificou' as const,
+        passed: row.passed === true,
+      })),
+      ...completions.map((row) => ({
+        at: row.at,
+        lessonId: row.lessonId,
+        kind: 'concluiu' as const,
+        passed: true,
+      })),
+      ...quizzes.flatMap((row) => {
+        const lessonId = blockLesson.get(row.blockId)
+        return lessonId
+          ? [{ at: row.at, lessonId, kind: 'quiz' as const, passed: row.passed === true }]
+          : []
+      }),
+    ]
+    const cut = [verifications, completions, quizzes].some((list) => list.length > input.limit)
+    return { rows, cut }
+  }
+
+  /** Lote 19 (`skillsSince`): a variante do Mapa de habilidades só nas aulas pedidas. */
+  skillFacts(input: {
+    profileId: string
+    lessonIds: readonly string[]
+    since: Date
+    until: Date
+  }): Promise<SkillFacts> {
+    return new DrizzleLearningRepository(this.db).skillFactsInLessons(input)
+  }
 
   async lessons(lessonIds: readonly string[]): Promise<LessonEvidenceLessonRow[]> {
     if (!lessonIds.length) return []
@@ -247,5 +363,25 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         },
       ]
     })
+  }
+}
+
+/**
+ * Lote 19 (`POST /members/internal/journey-levels`): `select user_id, level from
+ * members.kids_journey_earned where user_id = any(...)`, pela PK. SÓ LEITURA: o posto ganho e
+ * guardado; nada é calculado nem gravado.
+ */
+export class DrizzleJourneyLevelsRepository implements JourneyLevelsReader {
+  constructor(private readonly db: Database) {}
+
+  async levels(
+    profileIds: readonly string[],
+  ): Promise<{ profileId: string; level: JourneyLevelSlug }[]> {
+    if (!profileIds.length) return []
+    const rows = await this.db
+      .select({ profileId: kidsJourneyEarned.userId, level: kidsJourneyEarned.level })
+      .from(kidsJourneyEarned)
+      .where(inArray(kidsJourneyEarned.userId, [...profileIds]))
+    return rows
   }
 }

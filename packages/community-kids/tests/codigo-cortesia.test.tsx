@@ -349,7 +349,7 @@ describe('lote 16: o passo "Plano de cortesia" na inscrição', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Inscrever Theo Lima com a cortesia' }))
     })
-    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}`]))
+    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}?pronto=1`]))
     expect(calls.map((c) => [c.path, c.method, c.body])).toEqual([
       [
         '/api/codigo/inscricoes',
@@ -397,7 +397,7 @@ describe('lote 16: o passo "Plano de cortesia" na inscrição', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Inscrever Bia com a cortesia' }))
     })
-    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}`]))
+    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}?pronto=1`]))
     expect(calls.map((c) => c.path)).toEqual([courtesyPath(ENROLLMENT_ID)])
   })
 
@@ -426,7 +426,7 @@ describe('lote 16: o passo "Plano de cortesia" na inscrição', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Usar a cortesia na inscrição de Caio' }))
     })
-    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLED_ID}`]))
+    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLED_ID}?pronto=1`]))
     expect(calls).toEqual([{ path: courtesyPath(ENROLLED_ID), method: 'POST', body: {} }])
   })
 
@@ -532,7 +532,7 @@ describe('lote 16: o passo "Plano de cortesia" na inscrição', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Inscrever Theo Souza com a cortesia' }))
     })
-    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}`]))
+    await waitFor(() => expect(pushes).toEqual([`/pais/inscricao/${ENROLLMENT_ID}?pronto=1`]))
     const creates = calls.filter((c) => c.path === '/api/codigo/inscricoes')
     expect(creates).toHaveLength(2)
     expect(creates[1]?.body).toMatchObject({

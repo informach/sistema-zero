@@ -310,6 +310,7 @@ describe('consulta pública e aceite', () => {
     expect(aceito).toEqual({
       institutionId: escola,
       institutionName: 'Colégio Araucária',
+      institutionKind: 'escola',
       role: 'professor',
     })
     expect(gateway.saves).toEqual([

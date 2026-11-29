@@ -6,6 +6,7 @@ import {
   maskInvitationEmail,
   normalizeInvitationEmail,
 } from '@sistemazero/core/institutions'
+import { INSTITUTION_AREA_PATH } from './institution-area'
 
 /**
  * As réguas puras da página de aceite do convite para trabalhar numa instituição
@@ -65,9 +66,16 @@ export function emailMatchesHint(email: string, hint: string): boolean {
 /**
  * Para onde o login volta depois de entrar (`/login?voltar=`). Só caminhos internos desta página:
  * nada de outro site, `//`, barra invertida ou caractere de controle, e só os prefixos da lista
- * (hoje, o convite), para o "voltar" não virar atalho para outra rota do app.
+ * (o convite e, desde o lote 19, a área das instituições: `/instituicao` exato, `/instituicao/…`
+ * e `/instituicao?…`, nunca `/instituicaoX`), para o "voltar" não virar atalho para outra rota.
  */
-const RETURN_PREFIXES = [`${INVITATION_PAGE}?`, `${INVITATION_PAGE}/`] as const
+const RETURN_PREFIXES = [
+  `${INVITATION_PAGE}?`,
+  `${INVITATION_PAGE}/`,
+  `${INSTITUTION_AREA_PATH}/`,
+  `${INSTITUTION_AREA_PATH}?`,
+] as const
+const RETURN_EXACT: readonly string[] = [INSTITUTION_AREA_PATH]
 
 export function safeReturnPath(raw: string | null | undefined): string | null {
   if (!raw || raw.length > 512) return null
@@ -82,7 +90,9 @@ export function safeReturnPath(raw: string | null | undefined): string | null {
   }
   if (url.origin !== 'https://comunidade.invalid') return null
   const path = `${url.pathname}${url.search}`
-  return RETURN_PREFIXES.some((prefix) => path.startsWith(prefix)) ? path : null
+  return RETURN_EXACT.includes(path) || RETURN_PREFIXES.some((prefix) => path.startsWith(prefix))
+    ? path
+    : null
 }
 
 /** O login que volta para o convite. */

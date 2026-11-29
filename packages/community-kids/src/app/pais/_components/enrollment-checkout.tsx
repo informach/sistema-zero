@@ -50,7 +50,8 @@ export function EnrollmentCheckout({
             paid.current = true
           }}
           next={{
-            href: enrollmentHref(target.enrollmentId),
+            // Lote 19: depois do pagamento, a página da inscrição abre com os três passos.
+            href: enrollmentHref(target.enrollmentId, { pronto: true }),
             label: 'Ver os próximos passos',
             text: `O plano da família está ativo. Veja como ficou a inscrição de ${target.childName}.`,
           }}

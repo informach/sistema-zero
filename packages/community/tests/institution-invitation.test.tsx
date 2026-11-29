@@ -16,6 +16,8 @@ const gatewayFetch = mock()
 // O POST público serve a consulta do convite (sem Bearer: o visitante não entrou) e o cadastro.
 const lookup = mock()
 const register = mock()
+// A renovação na hora depois do aceite (lote 19, regra adotada 111).
+const refreshSession = mock(async () => 'novo-access')
 const LOOKUP = '/institutions/invitations/lookup'
 const publicAuthPost = mock(async (path: string, body: unknown) => {
   if (path === LOOKUP) return lookup(body)
@@ -36,6 +38,7 @@ const bff = createInvitationBff({
   gatewayFetch,
   publicAuthPost,
   requireOwnAdultAccount,
+  refreshSession,
 })
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
@@ -54,6 +57,7 @@ const invitation = (over: Partial<InvitationPublicView> = {}): InvitationPublicV
 })
 const account = { id: 'u1', email: 'paula@girassol.com.br', firstName: 'Paula', lastName: 'S' }
 const UNAVAILABLE_PHRASE = 'Esta instituição não está recebendo pessoas agora.'
+const INST_ID = '11111111-1111-4111-8111-111111111111'
 
 function post(url: string, body: unknown) {
   return new Request(`https://comunidade.test${url}`, {
@@ -142,19 +146,46 @@ describe('BFF: ler e aceitar o convite', () => {
     expect(gatewayFetch).not.toHaveBeenCalled()
   })
 
-  test('aceite: repassa o token e devolve a instituição e o papel', async () => {
+  test('aceite: repassa o token, renova a sessão na hora e devolve a instituição e o papel', async () => {
     getSession.mockResolvedValue(account)
+    refreshSession.mockClear()
     gatewayFetch.mockResolvedValueOnce({
       status: 200,
       body: { institutionId: 'i1', institutionName: 'Clínica Girassol', role: 'profissional' },
     })
     const res = await bff.acceptInvitation(post('/a', { token: TOKEN, extra: 1 }), {})
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ institutionName: 'Clínica Girassol', role: 'profissional' })
+    expect(await res.json()).toEqual({
+      institutionId: 'i1',
+      institutionName: 'Clínica Girassol',
+      role: 'profissional',
+    })
     expect(gatewayFetch.mock.calls[0]).toEqual([
       '/institutions/invitations/accept',
       { method: 'POST', body: { token: TOKEN } },
     ])
+    // Lote 19: a claim `inst` volta com o vínculo novo sem esperar os 15 minutos do token.
+    expect(refreshSession).toHaveBeenCalledTimes(1)
+  })
+
+  test('aceite: a renovação que falha não desfaz o aceite; o aceite recusado não renova', async () => {
+    getSession.mockResolvedValue(account)
+    refreshSession.mockClear()
+    refreshSession.mockImplementationOnce(async () => {
+      throw new Error('auth fora')
+    })
+    gatewayFetch.mockResolvedValueOnce({
+      status: 200,
+      body: { institutionId: 'i1', institutionName: 'Clínica Girassol', role: 'profissional' },
+    })
+    const res = await bff.acceptInvitation(post('/a', { token: TOKEN }), {})
+    expect(res.status).toBe(200)
+    gatewayFetch.mockResolvedValueOnce({
+      status: 410,
+      body: { error: { code: 'INVITATION_EXPIRED', message: 'Venceu.' } },
+    })
+    expect((await bff.acceptInvitation(post('/a', { token: TOKEN }), {})).status).toBe(410)
+    expect(refreshSession).toHaveBeenCalledTimes(1)
   })
 
   test('aceite: os erros do contrato passam com a frase; falha do auth vira tentar de novo', async () => {
@@ -352,8 +383,14 @@ describe('as telas do convite', () => {
     }
   })
 
-  test('sessão do e-mail certo: aceitar leva ao recado de pronto', async () => {
-    mockFetch(() => Response.json({ institutionName: 'Clínica Girassol', role: 'profissional' }))
+  test('sessão do e-mail certo: aceitar leva à porta da área (clínica)', async () => {
+    mockFetch(() =>
+      Response.json({
+        institutionId: INST_ID,
+        institutionName: 'Clínica Girassol',
+        role: 'profissional',
+      }),
+    )
     const { root } = await mount(
       <InvitationAcceptance token={TOKEN} read={ok} viewer={{ email: account.email, own: true }} />,
     )
@@ -363,8 +400,53 @@ describe('as telas do convite', () => {
       expect(calls).toEqual([{ url: '/api/convite/instituicao/aceitar', body: { token: TOKEN } }])
       expect(document.querySelector('h1')?.textContent).toBe('Convite aceito')
       expect(text()).toContain('com o papel Profissional')
-      expect(text()).toContain('O espaço da instituição está sendo preparado.')
-      expect(text()).toContain('O convite ficou registrado na sua conta')
+      // Lote 19: a frase "sendo preparado" nunca mais; a área já existe.
+      expect(text().includes('sendo preparado')).toBe(false)
+      const links = [...document.querySelectorAll('a')]
+      const open = links.find((a) => a.textContent === 'Abrir a área da instituição')
+      expect(open?.getAttribute('href')).toBe(`/instituicao/${INST_ID}`)
+      expect(
+        links.find((a) => a.textContent === 'Ir para a Comunidade')?.getAttribute('href'),
+      ).toBe('/')
+      expect(links.some((a) => a.textContent === 'Ir para o Início')).toBe(false)
+    } finally {
+      await act(async () => root.unmount())
+    }
+  })
+
+  test('escola: o aceite diz só que a pessoa entrou na equipe, com "Ir para o Início"', async () => {
+    mockFetch(() =>
+      Response.json({
+        institutionId: INST_ID,
+        institutionName: 'Escola Aurora',
+        role: 'professor',
+      }),
+    )
+    const school = {
+      kind: 'ok' as const,
+      invitation: invitation({
+        institutionName: 'Escola Aurora',
+        institutionKind: 'escola',
+        role: 'professor',
+      }),
+    }
+    const { root } = await mount(
+      <InvitationAcceptance
+        token={TOKEN}
+        read={school}
+        viewer={{ email: account.email, own: true }}
+      />,
+    )
+    try {
+      await click(button('Aceitar o convite'))
+      expect(document.querySelector('h1')?.textContent).toBe('Convite aceito')
+      expect(text()).toContain('Você agora faz parte da equipe de Escola Aurora no Sistema Zero')
+      const links = [...document.querySelectorAll('a')]
+      expect(links.some((a) => a.textContent === 'Abrir a área da instituição')).toBe(false)
+      expect(links.find((a) => a.textContent === 'Ir para o Início')?.getAttribute('href')).toBe(
+        '/',
+      )
+      expect(text().includes('sendo preparado')).toBe(false)
     } finally {
       await act(async () => root.unmount())
     }

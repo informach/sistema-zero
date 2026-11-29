@@ -1,10 +1,13 @@
 'use client'
 
 import {
+  AREA_TEXTS,
   INSTITUTION_INVITATION_TTL_DAYS,
   INSTITUTION_KIND_LABELS,
   INSTITUTION_STAFF_ROLE_LABELS,
+  type InstitutionKind,
   type InstitutionStaffRole,
+  isInstitutionAreaKind,
 } from '@sistemazero/core/institutions'
 import { Check, Clock, LinkIcon, RefreshCw, Unlink } from 'lucide-react'
 import Link from 'next/link'
@@ -17,6 +20,7 @@ import {
   TextButton,
 } from '@/components/community/auth/auth-fields'
 import { AuthHeading, AuthHelpLink } from '@/components/community/auth-split-shell'
+import { areaHref, INSTITUTION_AREA_PATH } from '@/lib/institution-area'
 import {
   emailMatchesHint,
   type InvitationRead,
@@ -52,7 +56,14 @@ type Screen =
   /** `message`: a frase do servidor, quando o aceite explicou o motivo. */
   | { kind: 'end'; end: EndScreen; message?: string }
   | { kind: 'valid' }
-  | { kind: 'accepted'; institutionName: string; role: InstitutionStaffRole }
+  | {
+      kind: 'accepted'
+      institutionName: string
+      role: InstitutionStaffRole
+      /** O id que o aceite devolve (lote 19); `null` com o serviço de antes. */
+      institutionId: string | null
+      institutionKind: InstitutionKind
+    }
 
 /** O estado público do convite (fora o `valid`) → a tela de fim dele. */
 const END_BY_STATE: Readonly<Record<string, EndScreen>> = {
@@ -85,8 +96,7 @@ async function errorOf(res: Response): Promise<{ code: string; message?: string 
  * `docs/familias-e-escolas/contratos/lote-11-api.md`). Sem sessão: entrar (o login volta para cá)
  * ou criar a conta com o e-mail do convite. Com a sessão do e-mail certo: aceitar. Com outro
  * e-mail: explica e oferece sair e entrar com o certo. Vencido, usado e cancelado têm recado
- * próprio, e o aceite termina num recado de pronto (a área das instituições chega num lote
- * seguinte).
+ * próprio, e o aceite termina em "Convite aceito" com a porta da área (clínica e projeto, lote 19).
  */
 export function InvitationAcceptance({
   token,
@@ -130,14 +140,24 @@ export function InvitationAcceptance({
       const res = await postJson('/api/convite/instituicao/aceitar', { token })
       if (res.ok) {
         const body = (await res.json().catch(() => null)) as {
+          institutionId?: string
           institutionName?: string
+          institutionKind?: InstitutionKind
           role?: InstitutionStaffRole
         } | null
+        const role = body?.role ?? invitation?.role ?? 'professor'
         setAnnouncement('Convite aceito.')
         setScreen({
           kind: 'accepted',
           institutionName: body?.institutionName ?? invitation?.institutionName ?? '',
-          role: body?.role ?? invitation?.role ?? 'professor',
+          role,
+          institutionId: typeof body?.institutionId === 'string' ? body.institutionId : null,
+          // A resposta do aceite manda o tipo (revisão do lote 19); sem ela, o convite lido e,
+          // por fim, o papel (o profissional só existe na clínica e no projeto).
+          institutionKind:
+            body?.institutionKind ??
+            invitation?.institutionKind ??
+            (role === 'profissional' ? 'clinica' : 'escola'),
         })
         return
       }
@@ -200,7 +220,12 @@ export function InvitationAcceptance({
   if (screen.kind === 'accepted') {
     return (
       <>
-        <AcceptedCard institutionName={screen.institutionName} role={screen.role} />
+        <AcceptedCard
+          institutionName={screen.institutionName}
+          role={screen.role}
+          institutionId={screen.institutionId}
+          institutionKind={screen.institutionKind}
+        />
         <LiveMessage message={announcement} />
       </>
     )
@@ -495,14 +520,24 @@ function EndCard({
   )
 }
 
+/**
+ * O fim do aceite (lote 19, seção 3.7). Clínica e projeto: "Abrir a área da instituição" (link de
+ * documento: a sessão acabou de ser renovada com o vínculo novo, ou nasceu aqui) e "Ir para a
+ * Comunidade". Escola: só "Ir para o Início" (a área da escola é de outro lote).
+ */
 function AcceptedCard({
   institutionName,
   role,
+  institutionId,
+  institutionKind,
 }: {
   institutionName: string
   role: InstitutionStaffRole
+  institutionId: string | null
+  institutionKind: InstitutionKind
 }) {
   const heading = useFocusOnMount()
+  const area = isInstitutionAreaKind(institutionKind)
   return (
     <div className="flex flex-col gap-6">
       <section aria-labelledby="convite-aceito" className="flex flex-col gap-4">
@@ -513,20 +548,31 @@ function AcceptedCard({
           <Check className="size-8" strokeWidth={2.6} />
         </span>
         <h1 id="convite-aceito" ref={heading} tabIndex={-1} className="sz-h1-sm outline-none">
-          Convite aceito
+          {AREA_TEXTS.acceptTitle}
         </h1>
         <p className="m-0">
           Você agora faz parte da equipe de <strong>{institutionName}</strong> no Sistema Zero, com
           o papel {INSTITUTION_STAFF_ROLE_LABELS[role]}.
         </p>
-        <p className="m-0">
-          O espaço da instituição está sendo preparado. O convite ficou registrado na sua conta, e o
-          espaço aparece para você assim que abrir.
-        </p>
-        {/* Link de documento: a sessão pode ter acabado de nascer (conta criada aqui). */}
-        <a href="/" className="sz-btn min-h-[3rem] w-full">
-          Ir para o Início
-        </a>
+        {/* Links de documento: a sessão pode ter acabado de nascer (conta criada aqui) ou de ser
+            renovada com o vínculo novo. */}
+        {area ? (
+          <>
+            <a
+              href={institutionId ? areaHref(institutionId) : INSTITUTION_AREA_PATH}
+              className="sz-btn min-h-[3rem] w-full"
+            >
+              {AREA_TEXTS.acceptOpenArea}
+            </a>
+            <a href="/" className="sz-link self-center">
+              {AREA_TEXTS.acceptGoCommunity}
+            </a>
+          </>
+        ) : (
+          <a href="/" className="sz-btn min-h-[3rem] w-full">
+            {AREA_TEXTS.acceptGoHome}
+          </a>
+        )}
       </section>
       <AuthHelpLink>Precisa de ajuda? Veja a ajuda para entrar</AuthHelpLink>
     </div>

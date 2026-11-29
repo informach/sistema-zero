@@ -1,6 +1,8 @@
+import { AREA_TEXTS } from '@sistemazero/core/institutions'
 import { redirect } from 'next/navigation'
 import { AuthAlert } from '@/components/community/auth/auth-fields'
 import { AuthAside, AuthSplitShell } from '@/components/community/auth-split-shell'
+import { isInstitutionAreaPath } from '@/lib/institution-area'
 import { INVITATION_PAGE, safeReturnPath } from '@/lib/institution-invitation'
 import { getSession } from '@/server/session'
 import { LoginForm } from './login-form'
@@ -13,7 +15,8 @@ export default async function LoginPage({
   searchParams: Promise<{ erro?: string; voltar?: string | string[] }>
 }) {
   const { erro, voltar } = await searchParams
-  // Para onde voltar depois de entrar (hoje, só o convite de uma instituição; ver a régua).
+  // Para onde voltar depois de entrar (o convite de uma instituição e a área das instituições;
+  // ver a régua).
   const returnTo = safeReturnPath(typeof voltar === 'string' ? voltar : null)
   const user = await getSession()
   if (user) redirect(returnTo ?? '/')
@@ -49,6 +52,11 @@ export default async function LoginPage({
           erro === 'impersonacao' ? (
             <AuthAlert tone="error">
               <strong>Este link de acesso não vale mais.</strong> Gere um novo no painel da equipe.
+            </AuthAlert>
+          ) : isInstitutionAreaPath(returnTo) ? (
+            // Veio da área das instituições (o `/entrar` do site; Famílias e Escolas, lote 19).
+            <AuthAlert tone="info" live={false}>
+              {AREA_TEXTS.loginNotice}
             </AuthAlert>
           ) : returnTo?.startsWith(INVITATION_PAGE) ? (
             // Veio do convite de uma instituição (Famílias e Escolas, lote 11).

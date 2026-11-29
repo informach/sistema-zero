@@ -1952,10 +1952,21 @@ export const LessonSetUpdateBody = t.Object({
   status: t.Optional(t.Unknown()),
 })
 
-/** Corpo de `POST /members/internal/lesson-evidence` (`LessonEvidenceRequest` do core). */
+/**
+ * Corpo de `POST /members/internal/lesson-evidence` (`LessonEvidenceRequest` do core). ⚠️ Lote 19:
+ * `timelineSince` e `skillsSince` PRECISAM estar declarados aqui: campo não declarado o Elysia apaga
+ * em silêncio (lição do lote 5), e a régua do core nunca os veria.
+ */
 export const LessonEvidenceBody = t.Object({
   institutionId: t.Optional(t.Unknown()),
   lessonIds: t.Optional(t.Unknown()),
   profileIds: t.Optional(t.Unknown()),
   until: t.Optional(t.Unknown()),
+  timelineSince: t.Optional(t.Unknown()),
+  skillsSince: t.Optional(t.Unknown()),
+})
+
+/** Corpo de `POST /members/internal/journey-levels` (lote 19, `JourneyLevelsRequest` do core). */
+export const JourneyLevelsBody = t.Object({
+  profileIds: t.Optional(t.Unknown()),
 })

@@ -318,6 +318,7 @@ describe('convite pelo link', () => {
     expect(await ok.json()).toEqual({
       institutionId: escola,
       institutionName: 'Colégio Araucária',
+      institutionKind: 'escola',
       role: 'professor',
     })
     const [pessoa] = (

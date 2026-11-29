@@ -41,6 +41,9 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'members-internal-lesson-sets-list',
   'members-internal-lesson-set-get',
   'members-internal-lesson-evidence',
+  // Lote 19: a idade em anos (auth) e o posto guardado (members) para a área da instituição.
+  'auth-internal-profiles-ages',
+  'members-internal-journey-levels',
 ] as const
 
 /**
@@ -83,6 +86,14 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   HMAC só do `institutions`, o token interno do members; moram aqui porque só existem com o
  *   serviço). O Kids não alcança nada disso: `/institutions/space/*` fica fechado aos dois e os
  *   segmentos `admin` e `internal` são sempre negados.
+ * - A área da instituição (lote 19): as leituras e escritas do espaço
+ *   (`/institutions/space[/:institutionId[/overview|children[/:profileId]|professionals]]`, os
+ *   convites, quem atende e tirar do espaço: JWT de conta ativa, sem papel na borda; o serviço
+ *   confere o vínculo do `x-auth-institutions`, o convite aceito no banco e, nas escritas, o vínculo
+ *   de novo no auth), o cartão do plano da criança (`GET /institutions/me/plans`, o aluno do Kids
+ *   alcança) e o acompanhamento que a família vê (`GET /institutions/enrollments/:id/follow-up`, o
+ *   responsável alcança), e as leituras internas da idade (`POST /auth/internal/profiles/ages`) e
+ *   do posto (`POST /members/internal/journey-levels`), HMAC só do `institutions`.
  */
 export function institutionsGateway(opts: {
   url: string
@@ -662,6 +673,115 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 16 * 1024,
         timeoutMs: 10_000,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // ── A área da instituição (lote 19) ───────────────────────────────────────────────────
+      // As leituras: a lista das áreas (o GET exato), o espaço, o Início da coordenação, as
+      // crianças, a ficha e os profissionais. O início, as crianças e a ficha chamam o auth (as
+      // idades) e o members (o posto e as evidências): 15 s.
+      {
+        ...espaco,
+        id: 'institutions-space-list',
+        methods: ['GET'],
+        pathPattern: '/institutions/space',
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-get',
+        methods: ['GET'],
+        pathPattern: espacoBase,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-overview',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/overview`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-children',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/children`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-child-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/children/:profileId`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-professionals',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/professionals`,
+      },
+      // As escritas da coordenação (o vínculo de novo no auth antes de gravar; convidar e reenviar
+      // mandam o e-mail).
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-invitations-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/invitations`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-invitations-resend',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/invitations/:invitationId/resend`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-invitations-revoke',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/invitations/:invitationId/revoke`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-enrollment-professional',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/enrollments/:enrollmentId/professional`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-enrollment-end',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/enrollments/:enrollmentId/end`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      // O cartão do plano no Início da criança (a sessão de perfil; o aluno do Kids alcança) e o
+      // acompanhamento que a família vê (o responsável alcança). As duas leem as evidências.
+      {
+        ...familia,
+        id: 'institutions-child-plans',
+        methods: ['GET'],
+        pathPattern: '/institutions/me/plans',
+        timeoutMs: 10_000,
+      },
+      {
+        ...familia,
+        id: 'institutions-enrollment-follow-up',
+        methods: ['GET'],
+        pathPattern: `${inscricoes}/:id/follow-up`,
+        timeoutMs: 10_000,
+      },
+      // As leituras internas da idade (auth) e do posto (members): HMAC só do `institutions`.
+      {
+        ...vinculoNoAuth,
+        id: 'auth-internal-profiles-ages',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/profiles/ages',
+        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-journey-levels',
+        methods: ['POST'],
+        pathPattern: '/members/internal/journey-levels',
+        maxBodyBytes: 4 * 1024,
       },
     ],
   }

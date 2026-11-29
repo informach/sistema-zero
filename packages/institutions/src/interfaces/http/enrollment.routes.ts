@@ -1,4 +1,5 @@
 import { Elysia, t } from 'elysia'
+import type { InstitutionAreaService } from '../../application/institution-area.service'
 import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import type { InstitutionMuralService } from '../../application/institution-mural.service'
@@ -27,11 +28,15 @@ const uuid = t.String({ minLength: 1, maxLength: 64 })
  * - Lote 17 (com o serviço do mural): a inscrição traz `mural` (só a confirmada da clínica) e
  *   `POST /enrollments/:id/mural` `{consent}` autoriza ou tira a autorização do mural da clínica
  *   (200 `{enrollment}`; a escrita recusa o suporte).
+ * - Lote 19 (com o serviço da área): a inscrição traz `endedBy`, e `GET /enrollments/:id/follow-up`
+ *   devolve o acompanhamento (`EnrollmentFollowUpView`).
  */
 export function enrollmentRoutes(deps: {
   enrollments: InstitutionEnrollmentService
   courtesies?: InstitutionCourtesyService
   murals?: InstitutionMuralService
+  /** Lote 19: o acompanhamento da família (`GET /enrollments/:id/follow-up`). */
+  area?: InstitutionAreaService
   internalToken?: string
 }) {
   const routes = new Elysia({ prefix: '/institutions' })
@@ -140,6 +145,16 @@ export function enrollmentRoutes(deps: {
       ({ params, headers }) =>
         courtesies.accept(params.id, familyAccount(headers, { write: true })),
       { body: t.Optional(t.Object({})) },
+    )
+  }
+  const area = deps.area
+  // Lote 19 (regra adotada 107): o acompanhamento que a família vê (a B10 e a aba Progresso). A
+  // leitura da família (o suporte lê); de outra conta → 404; não confirmada ou de escola → 409.
+  if (area) {
+    routes.get(
+      '/enrollments/:id/follow-up',
+      ({ params, headers }) => area.followUp(params.id, familyAccount(headers)),
+      { params: t.Object({ id: t.String({ format: 'uuid' }) }) },
     )
   }
   const murals = deps.murals

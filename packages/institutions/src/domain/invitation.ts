@@ -185,14 +185,29 @@ export interface InstitutionsGateway {
    * `parseLessonEvidenceResponse`).
    */
   lessonEvidence(input: LessonEvidenceCall): Promise<GatewayResult>
+  /**
+   * Lote 19. `POST /auth/internal/profiles/ages` `{profileIds}` (1 a 60): 200
+   * `ProfileAgesResponse` (só `profileId` e `age`; o serviço confere com `parseProfileAgesResponse`).
+   */
+  profileAges(profileIds: readonly string[]): Promise<GatewayResult>
+  /**
+   * Lote 19. `POST /members/internal/journey-levels` `{profileIds}` (1 a 60): 200
+   * `JourneyLevelsResponse` (o posto guardado; o serviço confere com `parseJourneyLevelsResponse`).
+   */
+  journeyLevels(profileIds: readonly string[]): Promise<GatewayResult>
 }
 
-/** O corpo da leitura das evidências (`LessonEvidenceRequest` do core, com o corte sempre dito). */
+/**
+ * O corpo da leitura das evidências (`LessonEvidenceRequest` do core, com o corte sempre dito).
+ * Lote 19: `timelineSince` e `skillsSince` só vão quando vierem (a ficha, um perfil só).
+ */
 export interface LessonEvidenceCall {
   institutionId: string
   lessonIds: readonly string[]
   profileIds: readonly string[]
   until: string
+  timelineSince?: string
+  skillsSince?: string
 }
 
 export function isSuccess(result: GatewayResult): boolean {

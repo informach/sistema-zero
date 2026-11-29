@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A idade dos perfis para a área da instituição (29/11/2026, Famílias e Escolas, lote 19)
+
+- **`POST /auth/internal/profiles/ages`** (`internal.routes.ts`, ao lado do `/ownership`,
+  `requireInternalToken`, `private, no-store`): corpo `{ profileIds }` pela régua
+  `parseProfileAgesRequest` do core (1 a 60 uuids sem repetir; senão 400 `VALIDATION_ERROR` "Peça de
+  1 a 60 perfis."). Lê com o `deps.profiles.listActiveByIds` de sempre (pela PK); a idade é
+  `ageOnDay(birthDate, saoPauloDayKey(agora))` do core. Arquivado, inexistente ou sem nascimento →
+  `age: null`. Resposta `{ ages: [{ profileId, age }] }` na ordem pedida. ⚠️ Nunca a data, o nome, a
+  conta ou o apelido. Sem migration e sem índice novo.
+- Na borda, só o consumidor `institutions` (módulo opcional das instituições do gateway,
+  `auth-internal-profiles-ages`, 300/min por principal). Contrato:
+  `docs/familias-e-escolas/contratos/lote-19-area.md`, seção 7. Teste: bloco "idades dos perfis"
+  em `tests/integration/http-server.test.ts`.
+
 ## O perfil da criança inscrita pelo código (29/11/2026, Famílias e Escolas, lote 14)
 
 - **`POST /auth/internal/profiles`** (`internal.routes.ts`, `requireInternalToken`, `private,

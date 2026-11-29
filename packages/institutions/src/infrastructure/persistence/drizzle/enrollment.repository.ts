@@ -556,6 +556,47 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
     })
   }
 
+  findInSpace(enrollmentId: string): Promise<EnrollmentRecord | null> {
+    return this.run(async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(enrollments)
+        .where(eq(enrollments.id, enrollmentId))
+        .limit(1)
+      return row ? enrollmentRecord(row) : null
+    })
+  }
+
+  endByInstitution(enrollmentId: string, at: Date): Promise<EnrollmentRecord | null> {
+    return this.run(async (tx) => {
+      // O molde do `end` da família, sem o filtro da conta (o espaço não o tem): a política de
+      // linha mantém a inscrição nesta instituição, e o estado esperado fica na consulta.
+      const scope = and(eq(enrollments.id, enrollmentId), eq(enrollments.status, 'confirmada'))
+      const [before] = await tx
+        .select({ muralConsentAt: enrollments.muralConsentAt })
+        .from(enrollments)
+        .where(scope)
+        .for('update')
+      if (!before) return null
+      const [row] = await tx
+        .update(enrollments)
+        .set({
+          status: 'encerrada',
+          endedAt: at,
+          endedBy: 'instituicao',
+          // A autorização só existe na confirmada (CHECK `enrollments_mural_consent_check`).
+          muralConsentAt: null,
+          updatedAt: sql`now()`,
+        })
+        .where(scope)
+        .returning()
+      if (!row) return null
+      // A criança autorizada sai do mural da clínica: o pedido de sincronização na mesma transação.
+      if (before.muralConsentAt !== null) await markMuralSync(tx, null)
+      return enrollmentRecord(row)
+    })
+  }
+
   setMuralConsent(
     enrollmentId: string,
     accountId: string,

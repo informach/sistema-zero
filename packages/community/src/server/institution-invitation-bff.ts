@@ -1,5 +1,5 @@
 import 'server-only'
-import type { InvitationAcceptedView } from '@sistemazero/core/institutions'
+import { type InvitationAcceptedView, isInstitutionKind } from '@sistemazero/core/institutions'
 import type { GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import type { AuthTokens } from '@sistemazero/member-shell/server/session'
 import { NextResponse } from 'next/server'
@@ -41,6 +41,12 @@ export interface InvitationBffDeps {
   publicAuthPost: <T>(path: string, body: unknown) => Promise<GatewayResponse<T>>
   /** A régua da conta adulta própria (`server/own-account.ts`). */
   requireOwnAdultAccount: (handler: Handler) => Handler
+  /**
+   * Renova a sessão AGORA, com o refresh do cookie, e grava os cookies novos (o `tryRefresh` do
+   * gateway; lote 19, regra adotada 111): a claim `inst` volta com o vínculo recém-aceito e a
+   * área aparece sem esperar os 15 minutos do token. Falha não desfaz o aceite.
+   */
+  refreshSession: () => Promise<unknown>
 }
 
 type Envelope = { error: { code: string; message?: string } }
@@ -107,7 +113,9 @@ export function createInvitationBff(deps: InvitationBffDeps) {
   /**
    * `POST /api/convite/instituicao/aceitar` `{token}` → `POST /institutions/invitations/accept`.
    * Só a conta adulta própria (sem suporte, sem perfil, sem Kids): a mesma régua do serviço, aqui
-   * antes do gateway. Os erros do contrato passam com o código e a frase do servidor.
+   * antes do gateway. Os erros do contrato passam com o código e a frase do servidor. Depois do
+   * aceite, a sessão é renovada na hora e a resposta leva também o `institutionId` (o botão "Abrir
+   * a área da instituição" da tela; lote 19, seção 3.7).
    */
   const acceptInvitation = deps.requireOwnAdultAccount(async (req: Request) => {
     const parsed = TokenBody.safeParse(await req.json().catch(() => null))
@@ -120,7 +128,16 @@ export function createInvitationBff(deps: InvitationBffDeps) {
     )
     if (status === 200 || status === 201) {
       const accepted = body as InvitationAcceptedView
+      // A renovação na hora (lote 19): o aceite já valeu; sem ela, a área aparece na seguinte.
+      await deps.refreshSession().catch(() => null)
       return NextResponse.json({
+        ...(typeof accepted.institutionId === 'string'
+          ? { institutionId: accepted.institutionId }
+          : {}),
+        // O tipo decide o botão da área na tela (revisão do lote 19); o serviço de antes não manda.
+        ...(isInstitutionKind(accepted.institutionKind)
+          ? { institutionKind: accepted.institutionKind }
+          : {}),
         institutionName: accepted.institutionName,
         role: accepted.role,
       })

@@ -1,20 +1,27 @@
 import { randomUUID } from 'node:crypto'
+import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import type { LessonSection } from '@sistemazero/core/learning'
 import type { LessonSetStatus } from '@sistemazero/core/lesson-sets'
 import type { Logger } from '@sistemazero/core/logging'
+import { JourneyLevelsService } from '../../src/application/lesson-sets/journey-levels.service'
 import { LessonEvidenceService } from '../../src/application/lesson-sets/lesson-evidence.service'
 import { LessonSetAdminService } from '../../src/application/lesson-sets/lesson-set-admin.service'
 import { LessonSetCatalogService } from '../../src/application/lesson-sets/lesson-set-catalog.service'
 import type {
   LessonEvidenceFacts,
   LessonEvidenceLessonRow,
+  LessonEvidenceTimelineRow,
 } from '../../src/domain/lesson-sets/lesson-evidence'
 import type {
   LessonSetCourseRecord,
   LessonSetOutlineLesson,
   LessonSetRecord,
 } from '../../src/domain/lesson-sets/lesson-set'
-import type { LessonEvidenceReader } from '../../src/domain/ports/lesson-evidence-reader.port'
+import type { SkillFacts } from '../../src/domain/ports/learning-repository.port'
+import type {
+  JourneyLevelsReader,
+  LessonEvidenceReader,
+} from '../../src/domain/ports/lesson-evidence-reader.port'
 import type {
   LessonSetChanges,
   LessonSetRepository,
@@ -258,15 +265,170 @@ function resultsOf(payload: unknown): { checkId: string; passed: boolean }[] {
   })
 }
 
+/**
+ * Lote 19: o `bool_and` do SQL sobre os resultados da verificação: lista com pelo menos um item,
+ * cada item um objeto com `passed` verdadeiro (o booleano ou o texto "true"). Sem resultado,
+ * `results` que não é lista ou item que não é objeto: `false`.
+ */
+function verificationPassed(payload: unknown): boolean {
+  const results =
+    typeof payload === 'object' && payload !== null && 'results' in payload
+      ? (payload as { results: unknown }).results
+      : null
+  if (!Array.isArray(results) || results.length === 0) return false
+  return results.every(
+    (item) =>
+      typeof item === 'object' &&
+      item !== null &&
+      !Array.isArray(item) &&
+      ((item as { passed?: unknown }).passed === true ||
+        (item as { passed?: unknown }).passed === 'true'),
+  )
+}
+
 export class InMemoryLessonEvidenceReader implements LessonEvidenceReader {
   readonly completions: { userId: string; lessonId: string; completedAt: Date }[] = []
   readonly evidence: FakeEvidenceRow[] = []
   readonly quizAttempts: FakeQuizAttempt[] = []
   readonly navigation: { userId: string; lessonId: string }[] = []
+  /** Lote 19: as partes concluídas (`lesson_section_progress`), para o Mapa de habilidades. */
+  readonly sectionCompletions: {
+    userId: string
+    accountId: string
+    lessonId: string
+    sectionId: string
+    completedAt: Date
+  }[] = []
   /** Quantas vezes cada leitura rodou (o serviço não lê fatos sem aula no ar). */
-  readonly calls = { lessons: 0, facts: 0 }
+  readonly calls = { lessons: 0, facts: 0, timeline: 0, skillFacts: 0 }
 
   constructor(readonly content: LessonSetsContent) {}
+
+  /** Lote 19: as três leituras da linha do tempo, cada uma com os `limit + 1` mais novos. */
+  async timeline(input: {
+    profileId: string
+    lessonIds: readonly string[]
+    quizBlocks: readonly { blockId: string; lessonId: string }[]
+    since: Date
+    until: Date
+    limit: number
+  }): Promise<{ rows: LessonEvidenceTimelineRow[]; cut: boolean }> {
+    this.calls.timeline++
+    const lessons = new Set(input.lessonIds)
+    const blocks = new Map(input.quizBlocks.map((b) => [b.blockId, b.lessonId]))
+    const inWindow = (at: Date) =>
+      at.getTime() >= input.since.getTime() && at.getTime() <= input.until.getTime()
+    const newest = <T extends { at: Date }>(rows: T[]) =>
+      rows.sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, input.limit + 1)
+    const verifications = newest(
+      this.evidence
+        .filter(
+          (row) =>
+            row.userId === input.profileId &&
+            lessons.has(row.lessonId) &&
+            row.kind === 'section_project' &&
+            inWindow(row.createdAt),
+        )
+        .map((row) => ({
+          at: row.createdAt,
+          lessonId: row.lessonId,
+          kind: 'verificou' as const,
+          passed: verificationPassed(row.payload),
+        })),
+    )
+    const completions = newest(
+      this.completions
+        .filter(
+          (row) =>
+            row.userId === input.profileId &&
+            lessons.has(row.lessonId) &&
+            inWindow(row.completedAt),
+        )
+        .map((row) => ({
+          at: row.completedAt,
+          lessonId: row.lessonId,
+          kind: 'concluiu' as const,
+          passed: true,
+        })),
+    )
+    const quizzes = newest(
+      this.quizAttempts
+        .filter(
+          (row) =>
+            row.userId === input.profileId && blocks.has(row.blockId) && inWindow(row.createdAt),
+        )
+        .map((row) => ({
+          at: row.createdAt,
+          lessonId: blocks.get(row.blockId) as string,
+          kind: 'quiz' as const,
+          passed: row.passed,
+        })),
+    )
+    return {
+      rows: [...verifications, ...completions, ...quizzes],
+      cut: [verifications, completions, quizzes].some((list) => list.length > input.limit),
+    }
+  }
+
+  /** Lote 19: o Mapa de habilidades só nas aulas pedidas, sem a conta (a variante do SQL). */
+  async skillFacts(input: {
+    profileId: string
+    lessonIds: readonly string[]
+    since: Date
+    until: Date
+  }): Promise<SkillFacts> {
+    this.calls.skillFacts++
+    const lessons = new Set(input.lessonIds)
+    const inWindow = (at: Date) =>
+      at.getTime() >= input.since.getTime() && at.getTime() <= input.until.getTime()
+    const completions = this.sectionCompletions
+      .filter(
+        (row) =>
+          row.userId === input.profileId && lessons.has(row.lessonId) && inWindow(row.completedAt),
+      )
+      .map((row) => ({
+        lessonId: row.lessonId,
+        sectionId: row.sectionId,
+        completedAt: row.completedAt,
+      }))
+    const mine = this.evidence.filter(
+      (row) =>
+        row.userId === input.profileId &&
+        lessons.has(row.lessonId) &&
+        row.kind === 'section_project' &&
+        row.sectionId !== null,
+    )
+    const verifications = mine
+      .filter((row) => inWindow(row.createdAt))
+      .map((row) => ({
+        lessonId: row.lessonId,
+        sectionId: row.sectionId as string,
+        createdAt: row.createdAt,
+        results: resultsOf(row.payload),
+      }))
+    const passedBefore = mine
+      .filter((row) => row.createdAt.getTime() < input.since.getTime())
+      .flatMap((row) =>
+        resultsOf(row.payload)
+          .filter((result) => result.passed)
+          .map((result) => ({
+            lessonId: row.lessonId,
+            sectionId: row.sectionId as string,
+            checkId: result.checkId,
+          })),
+      )
+    const read = new Set([...completions, ...verifications].map((row) => row.lessonId))
+    return {
+      lessons: [...read].map((lessonId) => ({
+        lessonId,
+        lessonTitle: this.content.lessons.get(lessonId)?.title ?? '',
+        sections: this.content.sections.get(lessonId) ?? [],
+      })),
+      completions,
+      verifications,
+      passedBefore,
+    }
+  }
 
   async lessons(lessonIds: readonly string[]): Promise<LessonEvidenceLessonRow[]> {
     this.calls.lessons++
@@ -393,17 +555,39 @@ export class InMemoryLessonEvidenceReader implements LessonEvidenceReader {
   }
 }
 
-/** Os três serviços das rotas do lote 18 sobre os falsos (o `lessonSets` do `buildApp`). */
+/**
+ * Lote 19: o posto guardado de cada perfil (`kids_journey_earned`). Só leitura: a porta não tem
+ * escrita, e o teste confere que o mapa não muda.
+ */
+export class InMemoryJourneyLevelsReader implements JourneyLevelsReader {
+  readonly earned = new Map<string, JourneyLevelSlug>()
+  readonly calls: string[][] = []
+
+  async levels(profileIds: readonly string[]) {
+    this.calls.push([...profileIds])
+    return profileIds.flatMap((profileId) => {
+      const level = this.earned.get(profileId)
+      return level ? [{ profileId, level }] : []
+    })
+  }
+}
+
+/** Os serviços das rotas dos lotes 18 e 19 sobre os falsos (o `lessonSets` do `buildApp`). */
 export function lessonSetsServices(
   content: LessonSetsContent,
   reader: InMemoryLessonEvidenceReader,
-  opts: { clock?: () => Date; logger?: Logger } = {},
+  opts: { clock?: () => Date; logger?: Logger; levels?: InMemoryJourneyLevelsReader } = {},
 ) {
   const repo = new InMemoryLessonSetRepository(content)
   const clock = opts.clock ?? (() => new Date('2026-09-10T12:00:00.000Z'))
+  const logger = opts.logger ?? silentLogger
   return {
     admin: new LessonSetAdminService(repo, clock, () => randomUUID()),
     catalog: new LessonSetCatalogService(repo),
-    evidence: new LessonEvidenceService(reader, clock, opts.logger ?? silentLogger),
+    evidence: new LessonEvidenceService(reader, clock, logger),
+    journeyLevels: new JourneyLevelsService(
+      opts.levels ?? new InMemoryJourneyLevelsReader(),
+      logger,
+    ),
   }
 }

@@ -561,6 +561,44 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   async lessonEvidence(_input: LessonEvidenceCall): Promise<GatewayResult> {
     return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
   }
+
+  /**
+   * Lote 19: as idades (o auth: perfil → anos; ausente = `null`) e os postos guardados (o members).
+   * `down` derruba o auth e `membersDown` o members; `agesStatus`/`levelsStatus` forçam a resposta.
+   */
+  readonly ages = new Map<string, number | null>()
+  readonly levels = new Map<string, string | null>()
+  readonly ageCalls: string[][] = []
+  readonly levelCalls: string[][] = []
+  agesStatus: number | null = null
+  levelsStatus: number | null = null
+
+  async profileAges(profileIds: readonly string[]): Promise<GatewayResult> {
+    this.ageCalls.push([...profileIds])
+    if (this.down) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
+    if (this.agesStatus !== null) return { status: this.agesStatus, body: null }
+    return {
+      status: 200,
+      body: {
+        ages: profileIds.map((profileId) => ({ profileId, age: this.ages.get(profileId) ?? null })),
+      },
+    }
+  }
+
+  async journeyLevels(profileIds: readonly string[]): Promise<GatewayResult> {
+    this.levelCalls.push([...profileIds])
+    if (this.membersDown) return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
+    if (this.levelsStatus !== null) return { status: this.levelsStatus, body: null }
+    return {
+      status: 200,
+      body: {
+        levels: profileIds.map((profileId) => ({
+          profileId,
+          level: this.levels.get(profileId) ?? null,
+        })),
+      },
+    }
+  }
 }
 
 // ── Inscrições pelo código (lote 14) ────────────────────────────────────────────────────────
@@ -977,6 +1015,31 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
     })
     this.store.staff.markMuralSync(this.institutionId)
     return { record, changed: true }
+  }
+
+  /** Lote 19: a inscrição pelo id, só desta instituição (a política de linha), sem a conta. */
+  private inSpace(id: string): EnrollmentRecord | undefined {
+    return this.store.rows.find((r) => r.id === id && r.institutionId === this.institutionId)
+  }
+
+  async findInSpace(id: string): Promise<EnrollmentRecord | null> {
+    const row = this.inSpace(id)
+    return row ? { ...row } : null
+  }
+
+  async endByInstitution(id: string, at: Date): Promise<EnrollmentRecord | null> {
+    const row = this.inSpace(id)
+    if (row?.status !== 'confirmada') return null
+    const hadConsent = row.muralConsentAt !== null
+    const saved = this.store.write(row, {
+      status: 'encerrada',
+      endedAt: at.toISOString(),
+      endedBy: 'instituicao',
+      // A autorização sai no mesmo UPDATE (o CHECK recusaria).
+      muralConsentAt: null,
+    })
+    if (hadConsent) this.store.staff.markMuralSync(this.institutionId)
+    return saved
   }
 }
 

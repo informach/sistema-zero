@@ -190,7 +190,7 @@ export function buildApp(
     /** Conjuntos de aulas e evidências (lote 18); sem eles, as rotas respondem 424. */
     lessonSets?: Pick<
       import('../src/interfaces/http/routes/lesson-sets.routes').LessonSetsRoutesDeps,
-      'admin' | 'catalog' | 'evidence'
+      'admin' | 'catalog' | 'evidence' | 'journeyLevels'
     >
     /** Probe do /readyz (default: pronto). */
     readiness?: () => Promise<{ ready: boolean; checks: Record<string, string> }>

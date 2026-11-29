@@ -2,6 +2,7 @@ import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { type AssignmentCycleHandle, startAssignmentCycle } from './application/assignment-cycle'
 import { type CourtesyCycleHandle, startCourtesyCycle } from './application/courtesy-cycle'
 import { InstitutionAdminService } from './application/institution-admin.service'
+import { InstitutionAreaService } from './application/institution-area.service'
 import { InstitutionAssignmentService } from './application/institution-assignment.service'
 import {
   familyCourtesyOffer,
@@ -17,6 +18,10 @@ import {
   createNullInstitutionsGateway,
 } from './infrastructure/gateways/gateway.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import {
+  areaTenantFactory,
+  DrizzleAreaSystemRepository,
+} from './infrastructure/persistence/drizzle/area.repository'
 import {
   assignmentTenantFactory,
   DrizzleAssignmentSystemRepository,
@@ -138,6 +143,18 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
+  // Lote 19: a área das instituições (o espaço na comunidade adulta, a visita da equipe, o cartão
+  // do plano da criança e o acompanhamento da família). Os convites delegam ao `people` e tirar do
+  // espaço ao `enrollments`; a idade, o posto e as evidências vêm pela borda.
+  const area = new InstitutionAreaService({
+    tenant: areaTenantFactory(connection.db),
+    system: new DrizzleAreaSystemRepository(connection.db),
+    people,
+    enrollments,
+    gateway,
+    logger,
+  })
+
   const app = createServer({
     logger,
     service,
@@ -146,6 +163,7 @@ export function createApplication(env: Env): Application {
     courtesies,
     murals,
     assignments,
+    area,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

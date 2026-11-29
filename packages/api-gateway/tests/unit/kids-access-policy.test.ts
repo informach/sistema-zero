@@ -450,3 +450,48 @@ test('Famílias e Escolas, lote 18: a tarefa, o plano e os conjuntos ficam fora 
   expect(kidsMayAccess(student, '/members/courses', 'GET', 'crianca')).toBe(true)
   expect(kidsMayAccess(parent, '/institutions/enrollments', 'GET', 'pai')).toBe(true)
 })
+
+test('Famílias e Escolas, lote 19: o cartão do plano é do aluno; o acompanhamento, do responsável', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const inscricao = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const followUp = `/institutions/enrollments/${inscricao}/follow-up`
+  // O responsável lê o acompanhamento (só GET) e continua sem o espaço e sem o cartão da criança.
+  expect(kidsMayAccess(parent, followUp, 'GET', 'pai')).toBe(true)
+  expect(kidsMayAccess(parent, `/institutions/enrollments/${inscricao}`, 'GET', 'pai')).toBe(true)
+  for (const [method, path] of [
+    ['POST', followUp],
+    ['GET', `${followUp}/x`],
+    ['GET', '/institutions/enrollments/nao-e-uuid/follow-up'],
+    ['GET', '/institutions/me/plans'],
+    ['GET', '/institutions/space'],
+    ['GET', `/institutions/space/${id}`],
+    ['GET', `/institutions/space/${id}/children`],
+    ['POST', `/institutions/space/${id}/enrollments/${inscricao}/end`],
+  ] as const)
+    expect({ path, method, pai: kidsMayAccess(parent, path, method, 'pai') }).toEqual({
+      path,
+      method,
+      pai: false,
+    })
+  // O aluno lê só o GET exato do cartão do plano: nada do espaço, do acompanhamento nem das
+  // internas novas (também em caminho torto).
+  expect(kidsMayAccess(student, '/institutions/me/plans', 'GET', 'crianca')).toBe(true)
+  for (const [method, path] of [
+    ['POST', '/institutions/me/plans'],
+    ['GET', '/institutions/me/plans/x'],
+    ['GET', '/institutions/me'],
+    ['GET', followUp],
+    ['GET', '/institutions/space'],
+    ['GET', `/institutions/space/${id}`],
+    ['GET', `/institutions/space/${id}/overview`],
+    ['GET', `/institutions//space/${id}`],
+    ['POST', '/auth/internal/profiles/ages'],
+    ['POST', '/members/internal/journey-levels'],
+    ['POST', '/members//internal/journey-levels'],
+  ] as const)
+    expect({ path, method, crianca: kidsMayAccess(student, path, method, 'crianca') }).toEqual({
+      path,
+      method,
+      crianca: false,
+    })
+})

@@ -437,3 +437,62 @@ describe('lote 18: os conjuntos e as evidências no members', () => {
     expect(evidence.status).toBe(502)
   })
 })
+
+describe('lote 19: as idades, os postos e os campos novos das evidências', () => {
+  const LESSON = '55555555-5555-4555-8555-555555555555'
+  const PROFILE = '66666666-6666-4666-8666-666666666666'
+
+  test('as idades no auth e os postos no members: POST assinados como institutions', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({ ok: true }))
+    expect((await client.profileAges([PROFILE])).status).toBe(200)
+    expect((await client.journeyLevels([PROFILE])).status).toBe(200)
+    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
+      '/auth/internal/profiles/ages',
+      '/members/internal/journey-levels',
+    ])
+    for (const pedido of pedidos) {
+      expect(JSON.parse(pedido.body)).toEqual({ profileIds: [PROFILE] })
+      expect(pedido.headers['x-consumer-id']).toBe('institutions')
+      expect(assinaturaValida(pedido)).toBe(true)
+    }
+  })
+
+  test('as evidências levam `timelineSince` e `skillsSince` só quando vêm', async () => {
+    const { client, pedidos } = cliente(async () => Response.json({}))
+    const base = {
+      institutionId: INSTITUTION,
+      lessonIds: [LESSON],
+      profileIds: [PROFILE],
+      until: '2026-11-25T15:00:00.000Z',
+    }
+    await client.lessonEvidence(base)
+    await client.lessonEvidence({
+      ...base,
+      timelineSince: '2026-11-23T03:00:00.000Z',
+      skillsSince: '2026-11-01T03:00:00.000Z',
+    })
+    // Sem os campos, o corpo é o do lote 18, chave por chave.
+    expect(Object.keys(JSON.parse(pedidos[0]?.body ?? '{}')).sort()).toEqual([
+      'institutionId',
+      'lessonIds',
+      'profileIds',
+      'until',
+    ])
+    expect(JSON.parse(pedidos[1]?.body ?? '{}')).toEqual({
+      ...base,
+      timelineSince: '2026-11-23T03:00:00.000Z',
+      skillsSince: '2026-11-01T03:00:00.000Z',
+    })
+    for (const pedido of pedidos) expect(assinaturaValida(pedido)).toBe(true)
+  })
+
+  test('a rede fora vira 502 e o cliente nulo responde 502 nas duas', async () => {
+    const { client } = cliente(async () => {
+      throw new TypeError('rede fora')
+    })
+    expect((await client.profileAges([PROFILE])).status).toBe(502)
+    const nulo = createNullInstitutionsGateway()
+    expect((await nulo.profileAges([PROFILE])).status).toBe(502)
+    expect((await nulo.journeyLevels([PROFILE])).status).toBe(502)
+  })
+})

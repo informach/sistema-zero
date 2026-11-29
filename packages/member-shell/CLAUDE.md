@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A área das instituições na comunidade adulta (29/11/2026, Famílias e Escolas, lote 19)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 3.3, 3.6, 14.4 e 15.6). As
+rotas do serviço e da borda são do agente A; aqui só se lê, repassa e confere. Só o app adulto.
+- **Leituras (`server/institution-space.ts`, `shell.institutionSpace`):** `listSpaces` (o item do
+  menu; prazo de 1,5 s, `null` na falha, na resposta torta, no Kids e no prazo), `readSpace`,
+  `readOverview`, `readChildren` (as duas formas), `readChildFile`, `readProfessionals`,
+  `readPlanOptions`, `readPlans(id, 'abertas'|'encerradas')`, `readPlan`, `readCourtesy` e
+  `readMural`, todas `SpaceRead<T>` (`ok`, `forbidden` com a frase do serviço, `not-found`,
+  `unavailable`). Só leitura (Server Component). ⚠️ O 404 só é `not-found` com um código "não
+  encontrado" do serviço (`CHILD_NOT_FOUND`, `ASSIGNMENT_NOT_FOUND`...); o 404 sem código é a rota
+  ausente do serviço antigo e vira `unavailable` ("Não foi possível abrir agora."). Id que não é
+  uuid nem vai à borda. No Kids nenhuma leitura vai à borda.
+- **BFF (`routes/institution-space.ts`, 14 rotas da 3.6, espalhadas no `routes`):** convites
+  (criar, reenviar, cancelar; "Tirar da equipe" é o mesmo `revoke` do convite aceito), quem atende,
+  tirar do espaço, planos (criar, `PATCH`, combinar, encerrar), cortesias (indicar, cancelar,
+  parar), mural e `institutionSpaceChildSummary` (GET, o resumo da semana em `.txt` montado por
+  `planWeekSummaryText` do core com o posto de `CREATOR_POST_LABELS`; sem plano `ativa`, 409
+  `NO_ACTIVE_PLAN`; nada gravado). Régua: conta adulta (perfil e Kids 403 `OWN_ACCOUNT_REQUIRED`),
+  suporte em qualquer modo 403 `IMPERSONATION_FORBIDDEN`, mesma origem (no GET de download também
+  passa o `sec-fetch-site: none`), id torto 404 sem borda, corpo remontado (o convite leva só o
+  e-mail, o plano só os campos do plano: nada de datas, atraso ou nota), erros conhecidos com a
+  frase e o resto `SERVICE_UNAVAILABLE` ("Não foi possível concluir agora…"). A resposta 2xx passa
+  por uma guarda (fora da forma, 502). No Kids, 404.
+- **Guardas (`lib/institution-space.ts`, sem zod):** as vistas do core (`isInstitutionSpaceSummaryView`,
+  `…OverviewView`, `…ChildrenView`, `…ChildFileView`, `…ProfessionalsView`, `isAssignmentView`,
+  `…SummaryView`, `…DetailView`, `…OptionsView`, a cortesia e o mural do lote 16 e 17), `spacesOf` e
+  `assignmentItemsOf`. Conferem a forma que as telas leem, não a regra.
+- **Proxy:** `createMemberProxy({ loginReturnPrefixes })` (opcional, só o adulto): sem sessão, o
+  caminho desses prefixos vai a `/login?voltar=<caminho>` (a comunidade passa `['/instituicao']`).
+- **Lado Kids (agente C, nas leituras de `server/institution-enrollments.ts`):**
+  `readEnrollmentFollowUp(id)` (a B10 da inscrição) e `readChildPlans()` (o cartão do plano no Início
+  da criança), com as guardas em `lib/institution-enrollment.ts`; as notas moram no CLAUDE.md do Kids.
+- Testes: `tests/institution-space-reads.test.ts`, `tests/institution-space-routes.test.ts` (as 14
+  rotas com cada recusa, o corpo remontado, os erros e a exportação) e o caso do `voltar` em
+  `tests/proxy-palette.test.ts`. Fixture: `tests/fixtures/institution-area-views.ts`.
+
 ## O mural de cada instituição no BFF e no Compartilhar (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 4.5, 5.3, 12.1 e 15.3). As

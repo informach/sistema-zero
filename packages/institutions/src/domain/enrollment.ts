@@ -281,4 +281,16 @@ export interface EnrollmentTenantRepository {
     accountId: string,
     consent: boolean,
   ): Promise<{ record: EnrollmentRecord; changed: boolean } | null>
+  /**
+   * Lote 19: a inscrição pelo id, no espaço desta instituição (sem o filtro da conta: quem pede é a
+   * coordenação). De outra instituição → `null` (a política de linha).
+   */
+  findInSpace(enrollmentId: string): Promise<EnrollmentRecord | null>
+  /**
+   * Lote 19 ("Tirar do espaço", regra adotada 97): `confirmada` → `encerrada` com
+   * `ended_by = 'instituicao'`, no molde do `end` da família sem o filtro da conta. Zera a
+   * autorização do mural no MESMO UPDATE e, quando havia, marca a sincronização do mural na mesma
+   * transação. `null` quando a inscrição não estava mais confirmada (quem chama relê).
+   */
+  endByInstitution(enrollmentId: string, at: Date): Promise<EnrollmentRecord | null>
 }

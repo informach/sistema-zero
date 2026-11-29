@@ -1,9 +1,12 @@
+import type { EnrollmentFollowUpView } from '@sistemazero/core/institutions'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
+import { childFollowUpEnrollments } from '@/lib/codigo-inscricao'
 import { requestedStudyDestination } from '@/lib/entry-destination'
 import { familyAccessReady } from '@/lib/study-access-view'
 import { listFamilyGrantsReadonly } from '@/server/family-access'
+import { listEnrollments, readEnrollmentFollowUp } from '@/server/institution-enrollments'
 import { listAvatarsByProfileIdsReadonly } from '@/server/members'
 import { listReadonly } from '@/server/profiles'
 import { getSession } from '@/server/session'
@@ -31,9 +34,10 @@ export default async function ChildPage({
   // Criança de outra família (ou removida): de volta à Família, sem dizer se o perfil existe.
   if (!profile) redirect(familyHref(studentDestination))
   const ids = profiles.map((item) => item.id)
-  const [avatars, access] = await Promise.all([
+  const [avatars, access, institutionPlans] = await Promise.all([
     listAvatarsByProfileIdsReadonly([profile.id]).catch(() => null),
     listFamilyGrantsReadonly(ids),
+    readInstitutionPlans(profile.id),
   ])
   const photoUrl =
     avatars?.status === 200 ? (avatars.body?.avatars?.[profile.id]?.photoUrl ?? null) : null
@@ -50,6 +54,22 @@ export default async function ChildPage({
       familyReady={familyReady}
       voiceAvailable={isVoiceInputConfigured()}
       studentDestination={studentDestination}
+      institutionPlans={institutionPlans}
     />
   )
+}
+
+/**
+ * Lote 19 (10.3): o acompanhamento de cada inscrição confirmada de clínica ou projeto desta
+ * criança (costuma ser uma). Melhor esforço: sem a lista, ou sem a leitura de uma delas, o bloco
+ * daquela inscrição some.
+ */
+async function readInstitutionPlans(profileId: string): Promise<EnrollmentFollowUpView[]> {
+  const enrollments = await listEnrollments().catch(() => null)
+  const reads = await Promise.all(
+    childFollowUpEnrollments(enrollments, profileId).map((item) =>
+      readEnrollmentFollowUp(item.id).catch(() => null),
+    ),
+  )
+  return reads.flatMap((read) => (read?.kind === 'ok' ? [read.value] : []))
 }

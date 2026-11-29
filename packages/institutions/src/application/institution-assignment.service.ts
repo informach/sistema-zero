@@ -193,8 +193,11 @@ function resultView(result: AssignmentResultRecord): AssignmentRecipientView['re
   return view
 }
 
-/** As aulas de UMA criança, objetivo por objetivo (só as do retrato; o resto da evidência some). */
-function lessonProgress(
+/**
+ * As aulas de UMA criança, objetivo por objetivo (só as do retrato; o resto da evidência some).
+ * Lote 19: a ficha da criança na área da instituição usa a mesma.
+ */
+export function lessonProgress(
   a: AssignmentRecord,
   evidence: LessonEvidenceResponse,
   profileId: string,

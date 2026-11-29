@@ -1,12 +1,18 @@
 import {
+  CHILD_PLAN_LESSON_STATES,
+  type ChildPlanCardView,
   type CourtesyOfferView,
+  type EnrollmentFollowUpView,
   type EnrollmentMuralView,
+  type FamilyPlanView,
   INSTITUTION_CODE_PATTERN,
   INSTITUTION_CODE_PUBLIC_STATES,
+  INSTITUTION_ENROLLMENT_ENDED_BY,
   type InstitutionCodePublicView,
   type InstitutionEnrollmentConfirmView,
   type InstitutionEnrollmentOptionsView,
   type InstitutionEnrollmentView,
+  isInstitutionAreaKind,
   isInstitutionEnrollmentStatus,
   isInstitutionGrade,
   isInstitutionKind,
@@ -27,6 +33,11 @@ function record(value: unknown): Record<string, unknown> | null {
 }
 const text = (value: unknown): value is string => typeof value === 'string'
 const textOrNull = (value: unknown): value is string | null => value === null || text(value)
+const filled = (value: unknown): value is string => text(value) && value.trim() !== ''
+/** Contagem: inteiro de 0 para cima. */
+const count = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+const countOrNull = (value: unknown): value is number | null => value === null || count(value)
 
 export function isUuid(value: unknown): value is string {
   return typeof value === 'string' && UUID.test(value)
@@ -106,7 +117,101 @@ export function isInstitutionEnrollmentView(
     textOrNull(v.endedAt) &&
     text(v.createdAt) &&
     // Lote 17: ausente (serviço antigo), `null` ou o bloco do mural da clínica.
-    (v.mural === undefined || v.mural === null || isEnrollmentMuralView(v.mural))
+    (v.mural === undefined || v.mural === null || isEnrollmentMuralView(v.mural)) &&
+    // Lote 19: ausente (serviço antigo), `null` (aberta) ou quem encerrou.
+    (v.endedBy === undefined ||
+      v.endedBy === null ||
+      (INSTITUTION_ENROLLMENT_ENDED_BY as readonly unknown[]).includes(v.endedBy))
+  )
+}
+
+/** O plano combinado como a família o lê (lote 19, `FamilyPlanView`). */
+function isFamilyPlanView(value: unknown): value is FamilyPlanView {
+  const v = record(value)
+  return (
+    v !== null &&
+    isUuid(v.id) &&
+    text(v.objective) &&
+    text(v.lessonSetTitle) &&
+    countOrNull(v.weeklyLessons) &&
+    text(v.passedAt) &&
+    textOrNull(v.reviewOn) &&
+    countOrNull(v.lessonsTotal) &&
+    countOrNull(v.lessonsDone) &&
+    countOrNull(v.lessonsThisWeek) &&
+    typeof v.progressUnavailable === 'boolean'
+  )
+}
+
+/**
+ * O acompanhamento da inscrição para a família (lote 19, `GET
+ * /institutions/enrollments/:id/follow-up`; contrato `docs/familias-e-escolas/contratos/lote-19-area.md`,
+ * seções 5.3 e 10): a instituição (só clínica ou projeto), a criança, quem atende, a coordenação
+ * pelo nome curto e o plano combinado em andamento.
+ */
+export function isEnrollmentFollowUpView(value: unknown): value is EnrollmentFollowUpView {
+  const v = record(value)
+  if (!v) return false
+  const institution = record(v.institution)
+  const child = record(v.child)
+  const professional = record(v.professional)
+  return (
+    isUuid(v.enrollmentId) &&
+    institution !== null &&
+    filled(institution.name) &&
+    isInstitutionAreaKind(institution.kind) &&
+    child !== null &&
+    isUuid(child.profileId) &&
+    filled(child.name) &&
+    (v.professional === null || (professional !== null && filled(professional.shortName))) &&
+    Array.isArray(v.coordination) &&
+    v.coordination.every((person) => filled(record(person)?.shortName)) &&
+    text(v.authorizedAt) &&
+    (v.plan === null || isFamilyPlanView(v.plan))
+  )
+}
+
+const LESSON_STATES: readonly unknown[] = CHILD_PLAN_LESSON_STATES
+
+/** Uma aula do cartão do plano: o id, o número, o título e o estado (`null` sem as evidências). */
+function isChildPlanLesson(value: unknown): boolean {
+  const v = record(value)
+  return (
+    v !== null &&
+    isUuid(v.id) &&
+    (v.number === null || (count(v.number) && v.number > 0)) &&
+    text(v.title) &&
+    (v.state === null || LESSON_STATES.includes(v.state))
+  )
+}
+
+/**
+ * O cartão do plano combinado no Início da criança (lote 19, `GET /institutions/me/plans`, regra
+ * adotada 106). Nada de preço, oferta ou compra viaja aqui: só a origem, o objetivo, o ritmo e as
+ * aulas com o estado.
+ */
+export function isChildPlanCardView(value: unknown): value is ChildPlanCardView {
+  const v = record(value)
+  if (!v) return false
+  const institution = record(v.institution)
+  const course = record(v.course)
+  return (
+    isUuid(v.planId) &&
+    institution !== null &&
+    filled(institution.name) &&
+    isInstitutionAreaKind(institution.kind) &&
+    textOrNull(v.professionalShortName) &&
+    text(v.objective) &&
+    text(v.lessonSetTitle) &&
+    course !== null &&
+    isUuid(course.id) &&
+    text(course.title) &&
+    countOrNull(v.weeklyLessons) &&
+    Array.isArray(v.lessons) &&
+    v.lessons.every(isChildPlanLesson) &&
+    (v.nextLessonId === null || isUuid(v.nextLessonId)) &&
+    countOrNull(v.lessonsThisWeek) &&
+    typeof v.progressUnavailable === 'boolean'
   )
 }
 

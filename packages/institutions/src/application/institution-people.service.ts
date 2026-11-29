@@ -351,6 +351,8 @@ export class InstitutionPeopleService {
     const accepted: InvitationAcceptedView = {
       institutionId: institution.id,
       institutionName: institution.name,
+      // A tela do aceite decide por ele se mostra "Abrir a área da instituição" (revisão do lote 19).
+      institutionKind: institution.kind,
       role: invitation.role,
     }
     if (invitation.status === 'accepted' && invitation.acceptedUserId === account.userId) {

@@ -1,13 +1,19 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { defaultLessonSection, type LessonSection } from '@sistemazero/core/learning'
-import { parseLessonEvidenceResponse } from '@sistemazero/core/lesson-sets'
+import {
+  LESSON_EVIDENCE_TIMELINE_MAX,
+  type ParsedLessonEvidenceRequest,
+  parseLessonEvidenceResponse,
+} from '@sistemazero/core/lesson-sets'
 import {
   buildLessonEvidence,
   type LessonEvidenceFacts,
   type LessonEvidenceLessonRow,
+  type LessonEvidenceTimelineRow,
   lessonEvidenceCourseAllowed,
   lessonEvidenceObjectives,
+  lessonEvidenceTimeline,
 } from '../../src/domain/lesson-sets/lesson-evidence'
 
 // Famílias e Escolas, lote 18 (contrato `docs/familias-e-escolas/contratos/lote-18-tarefas.md`,
@@ -56,11 +62,13 @@ describe('buildLessonEvidence', () => {
   const sectionA = randomUUID()
   const sectionB = randomUUID()
   const [quiz1, quiz2] = [randomUUID(), randomUUID()]
-  const request = {
+  const request: ParsedLessonEvidenceRequest = {
     institutionId: randomUUID(),
     lessonIds: [lessonB, deleted, lessonA],
     profileIds: [bia, ana],
     until: UNTIL,
+    timelineSince: null,
+    skillsSince: null,
   }
   const lessons: LessonEvidenceLessonRow[] = [
     lessonRow({
@@ -325,5 +333,127 @@ describe('lessonEvidenceObjectives e o curso das aulas', () => {
     expect(lessonEvidenceCourseAllowed([row({ audience: 'adult' })])).toBe(false)
     expect(lessonEvidenceCourseAllowed([row({ learner: 'parents' })])).toBe(false)
     expect(lessonEvidenceCourseAllowed([row({ modality: 'live' })])).toBe(false)
+  })
+})
+
+// Famílias e Escolas, lote 19 (contrato `docs/familias-e-escolas/contratos/lote-19-area.md`, 6.2 e
+// 15.2): a linha do tempo e as habilidades, só quando pedidas, montadas PURAS.
+describe('lote 19: a linha do tempo e as habilidades na montagem', () => {
+  const [onAir, offline] = [randomUUID(), randomUUID()]
+  const ana = randomUUID()
+  const lessons = [lessonRow({ id: onAir }), lessonRow({ id: offline, isPublished: false })]
+  const base: ParsedLessonEvidenceRequest = {
+    institutionId: randomUUID(),
+    lessonIds: [onAir, offline],
+    profileIds: [ana],
+    until: UNTIL,
+    timelineSince: null,
+    skillsSince: null,
+  }
+  const row = (
+    iso: string,
+    kind: LessonEvidenceTimelineRow['kind'],
+    passed: boolean,
+    lessonId = onAir,
+  ): LessonEvidenceTimelineRow => ({ at: at(iso), lessonId, kind, passed })
+
+  test('sem os campos novos, o perfil sai com as mesmas chaves do lote 18', () => {
+    const response = buildLessonEvidence(
+      {
+        lessons,
+        facts: NO_FACTS,
+        extras: { timeline: { rows: [row(UNTIL, 'concluiu', true)], cut: false }, skills: [] },
+      },
+      base,
+    )
+    expect(Object.keys(response.profiles[0] ?? {}).sort()).toEqual(['lessons', 'profileId'])
+  })
+
+  test('a linha do tempo: em ordem, só a janela e as aulas no ar; a conclusão sempre passa', () => {
+    const response = buildLessonEvidence(
+      {
+        lessons,
+        facts: NO_FACTS,
+        extras: {
+          timeline: {
+            rows: [
+              row('2026-09-09T10:00:00.000Z', 'concluiu', false),
+              row('2026-09-09T10:00:00.000Z', 'verificou', true),
+              row('2026-09-08T09:00:00.000Z', 'verificou', false),
+              row('2026-09-09T11:00:00.000Z', 'quiz', true),
+              // Antes da janela, depois do corte e da aula fora do ar: ficam de fora.
+              row('2026-09-01T09:00:00.000Z', 'verificou', true),
+              row('2026-09-11T09:00:00.000Z', 'verificou', true),
+              row('2026-09-09T09:00:00.000Z', 'verificou', true, offline),
+            ],
+            cut: false,
+          },
+        },
+      },
+      { ...base, timelineSince: '2026-09-07T03:00:00.000Z' },
+    )
+    const profile = response.profiles[0]
+    expect(profile?.timeline).toEqual([
+      { at: '2026-09-08T09:00:00.000Z', lessonId: onAir, kind: 'verificou', passed: false },
+      // O mesmo instante: a verificação antes da conclusão que ela causou.
+      { at: '2026-09-09T10:00:00.000Z', lessonId: onAir, kind: 'verificou', passed: true },
+      { at: '2026-09-09T10:00:00.000Z', lessonId: onAir, kind: 'concluiu', passed: true },
+      { at: '2026-09-09T11:00:00.000Z', lessonId: onAir, kind: 'quiz', passed: true },
+    ])
+    expect(profile?.timelineTruncated).toBe(false)
+    expect(profile?.skills).toBeUndefined()
+    // Só as quatro chaves de cada registro (nunca o projeto nem as respostas).
+    for (const event of profile?.timeline ?? [])
+      expect(Object.keys(event).sort()).toEqual(['at', 'kind', 'lessonId', 'passed'])
+    // O fio do `institutions` aceita a resposta com a linha do tempo.
+    expect(parseLessonEvidenceResponse(response, base, { timeline: true })).toEqual(response)
+  })
+
+  test('o teto: os 200 mais novos e `timelineTruncated`; o corte do leitor também marca', () => {
+    const start = Date.parse('2026-09-08T00:00:00.000Z')
+    const rows = Array.from({ length: LESSON_EVIDENCE_TIMELINE_MAX + 5 }, (_, i) =>
+      row(new Date(start + i * 60_000).toISOString(), 'verificou', false),
+    )
+    const window = { since: '2026-09-07T03:00:00.000Z', until: UNTIL, lessonIds: [onAir] }
+    const cut = lessonEvidenceTimeline(rows, { ...window, cut: false })
+    expect(cut.timeline).toHaveLength(LESSON_EVIDENCE_TIMELINE_MAX)
+    expect(cut.timelineTruncated).toBe(true)
+    // Os mais novos ficam: o primeiro guardado é o sexto da lista.
+    expect(cut.timeline[0]?.at).toBe(rows[5]?.at.toISOString())
+    const fromReader = lessonEvidenceTimeline(rows.slice(0, 3), { ...window, cut: true })
+    expect(fromReader.timeline).toHaveLength(3)
+    expect(fromReader.timelineTruncated).toBe(true)
+    // Pedida e sem nenhuma aula no ar: lista vazia, não ausente.
+    const empty = buildLessonEvidence(
+      { lessons: [lessonRow({ id: offline, isPublished: false })], facts: NO_FACTS },
+      { ...base, lessonIds: [offline], timelineSince: '2026-09-07T03:00:00.000Z' },
+    )
+    expect(empty.profiles[0]?.timeline).toEqual([])
+    expect(empty.profiles[0]?.timelineTruncated).toBe(false)
+  })
+
+  test('as habilidades: só as com pelo menos uma vez, da mais praticada', () => {
+    const response = buildLessonEvidence(
+      {
+        lessons,
+        facts: NO_FACTS,
+        extras: {
+          skills: [
+            { skill: 'testar', times: 2 },
+            { skill: 'passos', times: 6 },
+            { skill: 'criar', times: 0 },
+            { skill: 'dividir', times: 2 },
+          ],
+        },
+      },
+      { ...base, skillsSince: '2026-09-01T03:00:00.000Z' },
+    )
+    expect(response.profiles[0]?.skills).toEqual([
+      { skill: 'passos', times: 6 },
+      { skill: 'dividir', times: 2 },
+      { skill: 'testar', times: 2 },
+    ])
+    expect(response.profiles[0]?.timeline).toBeUndefined()
+    expect(parseLessonEvidenceResponse(response, base, { skills: true })).toEqual(response)
   })
 })

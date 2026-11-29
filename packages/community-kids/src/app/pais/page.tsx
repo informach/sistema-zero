@@ -4,7 +4,7 @@ import { lessonNumbers } from '@sistemazero/member-shell/lib/course-outline'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/openrouter-transcribe'
 import { redirect } from 'next/navigation'
 import { ProfilesNotIncluded, ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
-import { enrollmentAlerts } from '@/lib/codigo-inscricao'
+import { enrollmentAlerts, followUpCards } from '@/lib/codigo-inscricao'
 import { requestedStudyDestination } from '@/lib/entry-destination'
 import { resolveProfileAllowance } from '@/lib/profile-allowance'
 import type { CatalogCourseView } from '@/lib/types'
@@ -103,6 +103,7 @@ export default async function ParentsPage({
       saleCourse={saleCourse}
       purpose={purpose}
       enrollmentAlerts={enrollmentAlerts(enrollments)}
+      followUps={followUpCards(enrollments)}
     />
   )
 }
