@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { mkdtemp, rmdir, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   codigoDaMedida,
   gpuEmulada,
@@ -226,7 +226,7 @@ describe('a medida na página', () => {
     const pagina = paginaFalsa({ shader: true })
     restaurar = pagina.restaurar
     const build = await Bun.build({
-      entrypoints: [new URL('./mundoGrande.ts', import.meta.url).pathname],
+      entrypoints: [fileURLToPath(new URL('./mundoGrande.ts', import.meta.url))],
       target: 'browser',
       minify: true,
     })
