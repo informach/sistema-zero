@@ -12,7 +12,7 @@
 
 ## Situação atual
 
-Atualizado em 2026-11-29T13:14:12.578Z: as telas Molda chegaram (Admin 71542e817, comunidades 1336eadb2), preservadas até fffc5d54b. Integração 6322ad49a reúne essa entrega com as correções independentes qualificadas; três imports passam ao subpath único do fingerprint, mantendo perfil/contratos Python sem regeneração. A única sobreposição de fixture adota a anotação equivalente já publicada pela sessão responsável. Qualificação dirigida [46265669279](https://github.com/informach/sistema-zero/actions/runs/46265669279) concluída com sucesso nos dez grupos: perfil imutável sem regeneração, 18 testes de fingerprint, 29 testes de consumidores e tipos dos nove pacotes. Depois: CI canônico completo, staging publicada e aceite real, antes de merge/ativação LG07. Candidata de produção 4ee6245d5 continua aprovada 13/13, campanhas/Python preservados, produção desligada.
+Atualizado em 2026-11-29T14:14:43.055Z: Integração funcional 352ce6226 com seletor composto e ordem de alternativas corrigidos, preservando também 65ff0fe82 (chaves legadas de Meu Jeito). Vagas de arte Pinta/Molda aprovadas 3/3 em 46270468331; gerados exatos e 11+18 contratos de conteúdo em 46270940283. A suíte original aprovou Kids 1901 e Core 3961, incluindo o wrapper em 676 ms; a prova dirigida parou depois por falta de Chromium no ambiente preparado por esta sessão. Operador corrigido espelha Node/mídia do CI canônico e executa a suíte em 46271617889. Nova rodada canônica integral será vinculada à integração completa; publicações e aceites seguem pendentes. Candidata de produção 4ee6245d5 aprovada 13/13, LG07 desligada e campanhas/Python preservados.
 
 ## Restrições globais
 
@@ -112,7 +112,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 
 ## Próxima ação
 
-Concluir a qualificação dirigida da integração recebida 6322ad49a; depois integrar os últimos commits preservados e executar CI canônico completo/publicação de staging. Validar endpoints nas três engines e contas normais; somente então binding/flags guardados, merge da candidata LG07 e onda Community/Kids, aceite de produção, limpeza dos quatro projetos próprios e fechamento. A candidata continua aprovada 13/13; produção LG07 desligada.
+Acompanhar a prova de serviços com ambiente canônico em 46271617889 e o CI integral da integração completa; gerados e vagas de arte já aprovados. Incorporar os últimos commits preservados e executar CI canônico integral/publicação de staging. Validar endpoints nas três engines e contas normais; somente então binding/flags guardados, merge da candidata LG07, onda Community/Kids, aceite de produção, limpeza dos quatro projetos próprios e fechamento. A candidata continua aprovada 13/13; produção LG07 desligada.
 
 ### Diagnóstico consolidado — 10:01 UTC
 
@@ -204,3 +204,19 @@ Fonte `aba6fa633d5ed131e095479e77e641f34b3027d8`, [CI 46266385789](https://githu
 ### Lint isolado e prova concorrente preservada — 2026-11-29T13:27:48.991Z
 
 O CI 46266385789 bloqueou antes da publicação por um erro de formatação. Diagnóstico remoto [46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464), job 141359597897, identificou somente a asserção de art-slots-course.test.ts:296. Correção 9962ba075 altera apenas quebras de linha; comparação e regra mantidas. Conferência leve de um único arquivo, com biome.json e .gitignore exatos, aprovada em 19 ms; nenhuma suíte/build/typecheck local. Integração 5b1cd0084 preserva também a prova de navegador Molda → jogo recebida em 159c7f688/5cc082396. Nova rodada canônica integral obrigatória antes de qualquer publicação.
+
+### Diagnóstico da suíte e ensaio Molda — 2026-11-29T13:56:41.765Z
+
+CI staging 46267585687 bloqueado por dois testes: timeout de 15 s no wrapper de ajuda ao vivo (inalterado) e seletor ambíguo no novo ensaio Molda. Quatro comparações isoladas de 46269735834 passaram nas duas fontes, sem alterar prazos/asserts. Correção c89ee0fa3 usa o título exato do manifesto no seletor e preserva a atualização de gravidade recebida em 1a5970a23. Prova dirigida 46270018738 executa a suíte canônica de pacotes com rastreamento do filho e os três percursos reais de vagas de arte. Produção permanece LG07 desligada, candidata 4ee6245d5 aprovada 13/13.
+
+### Cabeçalho composto confirmado no artefato — 2026-11-29T14:01:33.168Z
+
+A correção inicial c89ee0fa3 falhou na prova 46270018738, job 141368597731: o nome acessível completo é a aula, uma vírgula e o título da parte. Fonte b7cc8b8ab usa regex ancorada conferindo Conhecer o Molda e fazer a peça e Faça a sua peça, com espaços flexíveis apenas na separação. Sem first(), remoção de asserções ou alteração de prazos. Pinta passou nos dois percursos dessa rodada; Molda é repetido integralmente com eles em 46270468331. A prova de serviços/timeout da mesma rodada continua independente em execução.
+
+### Vagas de arte aprovadas e ordem de alternativas — 2026-11-29T14:06:40.583Z
+
+Os três ensaios reais Pinta/Molda → Estúdio passaram em 46270468331 (3/3, job 141370012811), com cabeçalho composto corrigido em b7cc8b8ab. O timeout de rascunhos não reapareceu nas quatro comparações nem na suíte instrumentada (Kids 1901/0; wrapper 761 ms). Essa suíte falhou no Core pela proporção de alternativas corretas após a revisão de gravidade (37/124). Fonte 352ce6226 conserva a alternativa correta na primeira posição da questão altura, com mesmos textos/explicação e fonte/manifesto correspondentes; verificação dos gerados e suíte canônica sem instrumentação em 46270940283. CI completo/publicação/aceites LG07 ainda pendentes. Produção segue desligada, candidata 4ee6245d5 aprovada 13/13. O ajuste de alternativas está restrito aos arquivos de autoria e manifesto; nenhuma aula foi importada, editada ou publicada no Admin. A proporção exigida e todas as asserções/prazos são mantidos. A instrumentação existiu somente no checkout de diagnóstico do runner, sem entrar na fonte do produto.
+
+### Prova original e preparo corrigido do operador — 2026-11-29T14:14:43.055Z
+
+46270940283 confirmou gerados exatos, 11 testes de distribuição e 18 contratos da aula. No job de serviços, Kids 1901/0 (wrapper original 676 ms) e Core 3961/0 passaram; não há correção de produto ou prazo no wrapper. A parada em live-recorder foi executável Chromium ausente no workflow dirigido, omitido ao preparar essa prova. Operador 802a212c5, run 46271617889, inclui o Node 24 e o preparo canônico de mídia/Chromium, com sandbox mantido. O CI de produto já continha esse preparo. Nenhum deployment iniciado/cancelado por essas falhas; todas as fontes concorrentes preservadas.
