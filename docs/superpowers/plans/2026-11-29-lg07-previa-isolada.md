@@ -4,7 +4,7 @@
 
 **Goal:** ativar a casca existente da prévia do Clássico nos apps adulto e infantil, com runtime/origens alinhados, qualificação dos navegadores atendidos e continuidade dos projetos e aulas.
 
-**Architecture:** reutilizar `classicShellUrlFromEnv`, `StudioPreviewShellProvider`, `PreviewIframe` e a rota `/v1/classic-shell/1.html` do Worker existente. O host entrega o documento à casca por mensagens; o jogo continua no sandbox sem allow-same-origin. Não introduzir outro executor nem alterar o documento autoral.
+**Architecture:** reutilizar `classicShellUrlFromEnv`, `StudioPreviewShellProvider`, `PreviewIframe` e a página canônica do Core. Chromium/Firefox recebem `/v1/classic-shell/1.html` do Worker existente; WebKit recebe os mesmos bytes pelo caminho fixo `/api/studio/classic-shell` do host, devido à política de foco da engine. O host entrega o documento à casca por mensagens; o jogo continua no sandbox sem allow-same-origin. Não introduzir outro executor nem alterar o documento autoral.
 
 **Tech Stack:** Bun 1.3.11 e Playwright nos runners GitHub, Next.js/member-shell, Core, Cloudflare Worker e Railway.
 
@@ -94,6 +94,46 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 - CIs de PR substituídos são cancelados automaticamente pelo controlador. O CI anterior de staging 46241936215, de outra frente, continua ativo; a integração LG07 aguarda a fila, sem interrompê-lo.
 - Relatório vivo: [QA LG07](../../qa/2026-11-29-lg07-previa-isolada.md). Produção ainda com chave 0/0 e sem deploy LG07.
 
+- Fila canônica: o CI anterior 46241936215 já tinha pelo menos seis dependências falhadas e nenhum job de publicação iniciado/possível. Após provar ancestralidade e preservar toda a fonte 378b1a876 na integração 9a91db6d5, foi solicitado encerrar somente essa validação falhada, para executar o CI completo da sucessora com o APT corrigido. Intenção/ACK guardados; nenhuma implantação foi cancelada.
+
+### Situação posterior — 09:41 UTC
+
+- Candidata de produção 41b34cdf0: CI 46246319949 com 12/13 jobs aprovados; global ainda em testes. Plano Railway 46246319911 aprovado. Campanhas: nenhuma diferença em Funnel/Referrals contra main LG06 e fonte comercial 5400ea1d1 preservada como ancestral.
+- A integração de staging revelou TS18048 no código pré-existente de inscrições (lote 14, commerce.ts:425). Correção mínima só em staging 94c46cf67: capturar enrollment opcional e ler seu código com encadeamento opcional; nenhuma alteração dessa frente na candidata de produção. A sucessora roda CI completo 46247189900. A validação 46246321406 já falhada foi encerrada sem implantação iniciada.
+- Fonte funcional local da casca qualificada em 46246511053: Chromium e Firefox completos, WebKit nos dois casos de render/teclado/Parar. Prova pública 46247305038 aprovada em Chromium/Firefox. WebKit publicado continua vermelho: host e casca têm foco, mas o jogo não. Documento, sandbox, entrada por mensagens e rejeição de ciclo forjado funcionam.
+- Diagnóstico remoto 46248024258 preserva o Worker real. Chamar diretamente a função equivalente de foco no iframe interno faz ArrowUp nativa/trusted funcionar; clique real no palco também funciona. Portanto a pendência é a transferência automática do foco; não remover o critério nem exigir clique extra do aluno. Operador 34a01a8e6 coleta a ordem nativa de focus/blur, antes de alterar a autoridade Core. Qualquer ajuste necessário no runtime exigirá atualizar este plano e qualificar/publicar os bytes novos, preservando a imagem Python e as demais configurações.
+- Usuário indicou administradora e cliente. Sessão de suporte criada em contexto separado para a conta cliente e perfil já Construtor; sem concessão ou edição de progresso. Baseline privado: dez projetos anteriores, nenhum QA infantil criado ainda. Conta administradora: QA próprio continua guardado e os 22 anteriores preservados. Aba Pinta original intocada.
+- Operador de ativação do binding preparado, nunca executado; exige aprovação efetiva da staging e baseline fresco. Se o Core mudar, revisar suas premissas de código imutável antes de usar.
+
 ## Próxima ação
 
-Obter a falha vermelha remota do perfil conectado, corrigir a seleção da casca sem mudar a admissão dos materiais e qualificar a fonte corrigida no GitHub. Publicar essa mesma fonte em staging, concluir o aceite e só então ativar produção.
+Concluir a investigação do foco do WebKit na rota HTTPS real, sem confundir a aprovação local com o aceite publicado. Encerrar CI canônico e publicação de staging, conferir as contas administradora/cliente indicadas e então ativar produção com os mesmos bytes qualificados.
+
+### Diagnóstico consolidado — 10:01 UTC
+
+- Instrumentação remota 46249290822: listener original de focus executado e timer 0 disparado; ainda assim o WebKit deixa BODY ativo. Não se trata de listener ausente ou timeout não executado.
+- Experimento controlado 46249907943: rede publicada, resposta interceptada idêntica e quatro alternativas (estado DOM, requestAnimationFrame, MessageChannel, captura) falharam igualmente. Recibo FOCUS_EXPERIMENT_ONLY não é aceite nem ativação. Nenhum byte do Worker foi alterado.
+- Causa compatível com a implementação oficial do WebKit: Element::focus recusa frames de outra origem sem interação anterior ou gesto em processamento; navigator.userActivation e foco do documento não bastam. Referência: [Element.cpp](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/dom/Element.cpp), função Element::focus; [posição do WebKit](https://github.com/WebKit/standards-positions/issues/406). Nova comparação remota testa delegação nativa antecipada/síncrona e entrega dos mesmos bytes canônicos na origem do host. A decisão de correção aguarda esse resultado; sem remover o requisito de teclado.
+- CI staging 46247189900: typecheck/build Kids aprovados; 270 de 271 cenas passaram. A falha 320px não encontrou colisão ou overflow: a asserção síncrona de img.complete/naturalWidth rodou antes de terminar o carregamento. Trace guardado; alteração mínima preparada só em staging para aguardar a condição real e listar imagens pendentes, mantendo todas as verificações de geometria e sem retries/espera fixa.
+- A sessão de suporte do cliente elegível não representa autenticação estudantil normal para free-options (403 pelo contrato de identidade Members). Não relaxar o contrato. Nenhuma edição, concessão ou ativação de dispositivo realizada. Os dez projetos do cliente e 22 anteriores da administradora permanecem preservados.
+- Produção segue chave 0/0, sem deploy LG07. CI da candidata 46246319949 continua 12/13; job global avançou para banco real. Campanhas e runtime Python permanecem inalterados.
+
+### Ajuste escolhido para WebKit — 10:06 UTC
+
+A comparação 46250229516 confirmou a restrição da engine: nove casos na outra origem falharam, inclusive delegação antecipada no gesto nativo e callbacks síncrono/microtask. Os mesmos bytes canônicos na origem do host receberam foco em 64 ms e ArrowUp isTrusted=true, sem intervenção no foco por protocolo. Isso é prova de desenho em fixture, ainda não aceite publicado.
+
+Decisão: manter uma única página/executor canônicos do Core. No WebKit (incluindo navegadores iOS), o host entrega a página fixa em /api/studio/classic-shell; Chromium/Firefox conservam a origem do Worker, necessária ao isolamento de CPU. O jogo continua em srcdoc opaco, sem allow-same-origin, e usa as mesmas mensagens, sequência, admissão e gravação. Não criar seletor, formato de projeto ou cópia da implementação. A origem é escolha automática de compatibilidade, não alegação de isolamento de CPU em WebKit.
+
+Alternativas descartadas pela prova: alterar timers/listeners não remove a regra da engine; exigir clique adicional quebra o teclado após Rodar; conservar execução direta só no WebKit manteria dois percursos de execução. A entrega local usa a mesma função buildClassicShellPage e a chave operacional existente; o endpoint só aceita GET/HEAD, fica 404 com a chave desligada, e aceita ser embutido somente pela própria origem. CSP/COEP específicos ficam estritamente nessa página fixa, sem mudar aulas/vídeos ou os adaptadores de publicação isolada obrigatória.
+
+Arquivos adicionais: Core (seleção de origem/cabeçalhos/resposta fixa e contratos), layouts e rota fina dos dois apps, regra exata de headers nos next.config, validação somente do caminho fixo no PreviewIframe, testes do componente/CSP e documentação. A validação de URLs autorais continua exigindo outra origem. Nenhuma mudança nos bytes da página Worker, imagem/pools Python ou catálogo. A operação de binding de produção mantém sua premissa de código Worker imutável.
+
+Qualificação: vermelho de seleção por engine no GitHub; contratos verdes de URL/métodos/origem/cabeçalhos e rejeição de URL local arbitrária; navegador remoto com página canônica e gesto nativo, rodar/parar/recomeçar; endpoint real dos dois apps após staging publicada; CI canônico completo antes da produção. Todos os processos pesados permanecem no GitHub.
+
+### Correção qualificada em fixture — 10:15 UTC
+
+- Run 46250952796: 131 contratos aprovados (Core 26, Worker 4, CSP 5, regional/perfil 13, prévia 50, gravação 15, tripwire 7, preparação 11); Ubuntu 11/11.
+- WebKit job 141309037139 aprovado: dois E2Es anteriores e a mesma casca canônica pela entrega local nos dois hosts de QA, com render/Parar/recomeçar, ArrowUp nativa/trusted, entrada, sandbox opaco e recusa de ciclo forjado. Recibo HOST_SHELL_FIXTURE_PASSED, hostedShellQualifiedHere=false: ainda exige endpoint e apps publicados em staging antes de produção.
+- Chromium/Firefox da rodada completa ainda executam; a página Worker não mudou. Correção Core só acrescenta seleção de entrega e resposta fixa do host; script canônico/bytes da casca remota permanecem idênticos.
+- A tentativa de QA infantil pela sessão de suporte foi recusada. Nenhum projeto próprio com o nome LG07 foi encontrado no servidor; modo de edição desativado, confirmado somente leitura. A sessão de suporte não substitui autenticação estudantil normal e não foi usada para alterar produto/progresso/perfil.
+- Consolidação em candidata isolada e staging: incluir só a LG07; preservar inscrições/famílias preexistentes da staging e a correção de tipo já publicada no Git. Ajuste de espera de imagens pertence somente à staging. Nenhuma edição da frente de campanhas/famílias em produção. Todos os processos pesados continuam exclusivamente no GitHub.

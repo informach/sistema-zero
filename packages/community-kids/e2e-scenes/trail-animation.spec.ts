@@ -42,16 +42,25 @@ for (const width of [320, 390, 430, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/trail-animation')
     await assertClear(page)
-    expect(
-      await page
-        .locator('img')
-        .evaluateAll((images) =>
-          images.every(
-            (image) =>
-              image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+    // A geometria pronta não significa que o navegador já terminou de decodificar as imagens.
+    await expect
+      .poll(() =>
+        page
+          .locator('img')
+          .evaluateAll((images) =>
+            images
+              .filter(
+                (image) =>
+                  !(image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0),
+              )
+              .map((image) =>
+                image instanceof HTMLImageElement
+                  ? { src: image.currentSrc || image.src, complete: image.complete }
+                  : { tag: image.tagName },
+              ),
           ),
-        ),
-    ).toBe(true)
+      )
+      .toEqual([])
     const art = await page.locator('[data-trail-art]').first().boundingBox()
     expect(art).not.toBeNull()
     if (width > 640) expect(art!.width).toBe(250)

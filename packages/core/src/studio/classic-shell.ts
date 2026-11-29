@@ -19,6 +19,8 @@
 import { CLASSIC_GAME_FRAME_ALLOW } from './frame-permissions'
 
 export const CLASSIC_SHELL_PATH = '/v1/classic-shell/1.html'
+/** Mesma casca canônica, entregue pelo host para a política de foco do WebKit. */
+export const CLASSIC_SHELL_HOST_PATH = '/api/studio/classic-shell'
 /** O mesmo sandbox da prévia direta (`PreviewIframe`): nunca `allow-same-origin`. */
 export const CLASSIC_SHELL_GAME_SANDBOX = 'allow-scripts allow-modals allow-pointer-lock'
 
@@ -178,7 +180,10 @@ export function classicShellHeaders(parentOrigins: readonly string[]): Record<st
  * libera a origem do runtime pelo `withStudioPublishedProCsp` (travado em
  * `community-kids/tests/classic-shell-csp.test.ts`).
  */
-export function classicShellUrlFromEnv(env: Record<string, string | undefined>): string | null {
+export function classicShellUrlFromEnv(
+  env: Record<string, string | undefined>,
+  userAgent = '',
+): string | null {
   if (env.STUDIO_CLASSIC_SHELL_ENABLED?.trim() !== '1') return null
   const runtime = env.STUDIO_PRO_RUNTIME_URL?.trim().replace(/\/+$/, '')
   if (!runtime) return null
@@ -187,8 +192,46 @@ export function classicShellUrlFromEnv(env: Record<string, string | undefined>):
     const local = url.hostname === '127.0.0.1' || url.hostname === 'localhost'
     if (url.protocol !== 'https:' && !(local && url.protocol === 'http:')) return null
     if (url.username || url.password || url.search || url.hash) return null
-    return url.href
+    // WebKit bloqueia Element.focus em frames de outra origem sem interação prévia.
+    // A página e o sandbox continuam os mesmos; não há promessa de isolamento de CPU ali.
+    const webkit =
+      /AppleWebKit/i.test(userAgent) && !/(?:Chrome|Chromium|Edg|OPR)\/|Android/i.test(userAgent)
+    return webkit ? CLASSIC_SHELL_HOST_PATH : url.href
   } catch {
     return null
   }
+}
+
+/** Política só da página fixa confiável; nunca aplicar ao host ou ao documento autoral. */
+export function classicShellHostHeaders(): Record<string, string> {
+  return {
+    ...classicShellHeaders([]),
+    'content-security-policy': "frame-ancestors 'self'",
+    'cross-origin-resource-policy': 'same-origin',
+    'x-frame-options': 'SAMEORIGIN',
+  }
+}
+
+/**
+ * Entrega os mesmos bytes do Core, sem ler sessão, projeto ou corpo da requisição.
+ * O proxy TLS do host já usa forwarded-host/proto; valores não canônicos são recusados.
+ */
+export function classicShellHostResponse(
+  request: Request,
+  env: Record<string, string | undefined>,
+): Response {
+  const headers = classicShellHostHeaders()
+  if (!classicShellUrlFromEnv(env)) return new Response(null, { status: 404, headers })
+  if (request.method !== 'GET' && request.method !== 'HEAD')
+    return new Response(null, { status: 405, headers: { ...headers, allow: 'GET, HEAD' } })
+  const url = new URL(request.url)
+  if (url.pathname !== CLASSIC_SHELL_HOST_PATH) return new Response(null, { status: 404, headers })
+  const protocol = request.headers.get('x-forwarded-proto') ?? url.protocol.slice(0, -1)
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? url.host
+  const origins = parseClassicShellParentOrigins(protocol + '://' + host)
+  if (origins.length !== 1 || origins[0] !== protocol + '://' + host)
+    return new Response(null, { status: 400, headers })
+  return new Response(request.method === 'HEAD' ? null : buildClassicShellPage(origins), {
+    headers,
+  })
 }

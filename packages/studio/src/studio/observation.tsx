@@ -6,7 +6,7 @@ export interface StudioExecutionPolicy extends PrivateRegionalProjectReadOptions
   editingAccess: 'author' | 'observer'
   autoRun: boolean
   originAdapter?: StudioPlayerOriginAdapter
-  /** Casca da prévia do Clássico em outro site; ver `StudioCommonProps.previewShellUrl`. */
+  /** Casca canônica da prévia do Clássico; ver `StudioCommonProps.previewShellUrl`. */
   shellUrl?: string
   requireIsolatedPreview: boolean
   muted: boolean
