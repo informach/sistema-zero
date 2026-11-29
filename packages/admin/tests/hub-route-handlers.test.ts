@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { normalizeUpstreamError } from '@/lib/upstream'
 
 mock.module('server-only', () => ({}))
 
@@ -32,9 +33,11 @@ mock.module('@/server/hub-moderation', () => ({
     items.map((item) => ({ ...item, hydrated: 'report' })),
 }))
 
+// O double do forward segue o real (erro normalizado): o mock.module vaza para os outros arquivos
+// do mesmo processo, e um repasse cru quebrava quem testa a normalização (institutions-bff).
 mock.module('@/server/forward', () => ({
   forwardUpstream: ({ status, body }: { status: number; body: unknown }) =>
-    Response.json(body, { status }),
+    Response.json(status < 400 ? body : normalizeUpstreamError(body), { status }),
 }))
 
 // Módulo real espalhado — mesma armadilha descrita no mock de `@/server/media` abaixo.
