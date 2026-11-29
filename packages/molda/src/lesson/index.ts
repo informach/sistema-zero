@@ -11,6 +11,7 @@
  * módulos, com teste-guarda em `assets/purity.test.ts`.
  */
 
+export { readLessonSceneDraft, replaceLessonSceneDraft } from './lessonStore'
 export type { MoldaLessonHandle, MoldaLessonProps } from './MoldaLesson'
 export { MoldaLesson } from './MoldaLesson'
 // Reexportado por conveniência do navegador. Quem está no servidor importa de `/scene-document`.

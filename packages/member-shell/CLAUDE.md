@@ -1,5 +1,45 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Bloco de aula do MOLDA (`molda`, 29/11/2026)
+
+O irmão do bloco `pinta` para modelagem 3D (core `molda-block.ts`, members `molda-submission`,
+pacote `@sistemazero/molda/lesson`). `MoldaBlockView` (`components/molda/molda-block.tsx`, ligado no
+`lesson-blocks.tsx` e no `lesson-ui/blocks.tsx` com o chip "Modele") monta o `<MoldaLesson>` carregado
+sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela).
+- **Ordem da semente**: o banco do bloco (`moldaLessonNamespace` = `aula-<bloco>-<perfil>`, a
+  identidade `moldaLessonDocumentId` = `aula-<bloco>`, estável) vence tudo (semeadura condicional do
+  pacote); banco vazio → a entrega (`GET …/molda-submission`, com a identidade do bloco) → o começo
+  do professor (`createLessonSceneDocument`). Pura em `lib/molda-lesson.ts`
+  (`resolveMoldaLessonSeed`).
+- **Rascunho na conta** (`lesson-molda-draft.ts`, molde do Pinta, tool `lesson-molda`, formato 2):
+  `prepareMoldaLessonDraft` (a mesma `decideLessonDraftSeed`), produtor, "Outra versão"
+  (`<namespace>-outra`) e conflito. O banco é lido/gravado por `readLessonSceneDraft`/
+  `replaceLessonSceneDraft` do pacote. ⚠️ Gravar no banco do bloco SÓ com a oficina desmontada
+  (`comOficinaParada`: flush, desmonta, grava, remonta), senão o salvamento dela vira conflito.
+  `LessonDraftCloud.molda` é OPCIONAL (o coordenador tolera a falta); o Kids cria a fila em
+  `lesson-draft-transport.ts`. `LessonDraftTool` = `studio | pinta | molda`.
+- **Envio** (`prepareMoldaSubmission`): `handle.flush()` (`null` = não envia, `molda.naoSalvou`),
+  JSON ≤ `MOLDA_LESSON_JSON_MAX_CHARS` (1,8 M) e, só com `artSlot`, o GLB ≤
+  `MOLDA_LESSON_GLB_MAX_BYTES` (600 KB, porque ele vai para o projeto do Estúdio da aula seguinte),
+  medido por `lib/molda-lesson-glb.ts` (o `exportLoadedSceneForStudio` do "Trazer do Molda", com o
+  aceite automático do `needs-review` pelo token). Corpo `{scene, message?, messageSpoken?,
+  fingerprint}` (`moldaContentFingerprint`). Recusa `VALIDATION_ERROR` mostra a frase do members só
+  quando ela fala com a criança (`O modelo…`/`Atualize a página`); o resto vira `molda.recusado`.
+- **Sem a trava da Jornada** (`toolAccess`): a faixa é a do professor (`allowTools`).
+- **Vaga de arte 3D**: `ArtSlotView.assetKind`; `loadLessonArt` converte `model3d` com
+  `convertMoldaScene` (GLB no navegador, nos tetos acima) e liga `failedModel` →
+  `copy.estudio.modeloNaoVeio`; `applyLessonArt` grava `kind: 'model3d'` (`originalFileName`
+  `<vaga>.glb`) e `same()` compara o tipo; arquivo de outro tipo com o mesmo nome fica de fora.
+- BFF `moldaSubmit`/`moldaSubmissionGet` (clients `submitMoldaModel`/`getOwnMoldaSubmission`),
+  atalhos `route.ts` nos dois apps; `ehEditorDeSecao`/`isExperimentBlock` contam o Molda; a `Tool`
+  das criações ganhou `lesson-molda`.
+- Testes: `tests/molda-lesson.test.ts`, `tests/molda-submission-routes.test.ts`,
+  `tests/molda-block.test.ts` (fixture `tests/fixtures/molda-block.fixture.tsx`, Molda falso),
+  `lesson-split.test.ts`; no Kids, o bloco Molda de `lesson-draft-cloud.test.ts`. ⚠️ Sem e2e no
+  navegador ainda: o GLB pelo worker e a oficina real na aula não foram exercitados. Medida com o
+  codificador real: ~100 bytes de GLB por triângulo sem pintura (a "árvore", 784 triângulos, dá 86
+  KB), então o teto de 600 KB chega perto de 5 a 6 mil triângulos.
+
 ## Conta e Planos: as origens novas, o valor da troca e o BFF (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a

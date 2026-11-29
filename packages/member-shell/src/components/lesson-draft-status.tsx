@@ -7,6 +7,7 @@ import type {
   LessonDraftCloud,
   LessonDraftEditor,
   LessonDraftState,
+  LessonDraftTool,
 } from '../lib/lesson-draft-cloud'
 import { useLessonCopy } from './lesson-copy-context'
 
@@ -20,7 +21,7 @@ const notSaving = () => false
 export function useLessonDraftEditor(
   cloud: LessonDraftCloud | null | undefined,
   lessonId: string,
-  tool: 'studio' | 'pinta',
+  tool: LessonDraftTool,
   blockId: string,
   editor: LessonDraftEditor,
 ): boolean {

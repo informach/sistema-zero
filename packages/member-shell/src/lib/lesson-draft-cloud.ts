@@ -27,6 +27,12 @@ export interface LessonDraftState {
   outdated?: boolean
 }
 
+/**
+ * O documento do bloco de Molda é sempre o da geração 2 (`sceneToJson`, `formatVersion: 2`): é o
+ * que esta página escreve e o mais novo que ela lê. Literal aqui para a fila não importar o Molda.
+ */
+export const LESSON_MOLDA_FORMAT_VERSION = 2
+
 /** O código da falha que só uma página nova resolve (o mesmo do servidor para o cliente antigo). */
 export const LESSON_DRAFT_OUTDATED = 'CREATION_CLIENT_OUTDATED'
 
@@ -132,10 +138,13 @@ export interface LessonDraftEditor {
   matchesSubmission(context: { saved: boolean }): Promise<boolean>
 }
 
+/** As ferramentas com rascunho de aula na conta (uma fila por ferramenta). */
+export type LessonDraftTool = 'studio' | 'pinta' | 'molda'
+
 export interface LessonDraftCoordinator {
   registerEditor(
     lessonId: string,
-    tool: 'studio' | 'pinta',
+    tool: LessonDraftTool,
     blockId: string,
     editor: LessonDraftEditor,
   ): () => void
@@ -157,6 +166,11 @@ export interface LessonDraftCoordinator {
 export interface LessonDraftCloud extends LessonDraftCoordinator {
   studio: LessonDraftChannel
   pinta: LessonDraftChannel
+  /**
+   * O rascunho do bloco de Molda (`lesson-molda`, 29/11/2026). Opcional: quem implementa o contrato
+   * sem ele deixa o bloco de Molda só com o rascunho deste aparelho.
+   */
+  molda?: LessonDraftChannel
   /** Melhor esforço para saída da página; não confirma que é seguro avançar/concluir. */
   flushAll(timeoutMs?: number): Promise<void>
 }
@@ -235,11 +249,11 @@ function comPrazo<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 /** A fila só conhece o disco. Antes de avançar, ela precisa receber também a edição na tela. */
 export function createLessonDraftCoordinator(
-  channels: Pick<LessonDraftCloud, 'studio' | 'pinta'>,
+  channels: Pick<LessonDraftCloud, 'studio' | 'pinta' | 'molda'>,
 ): LessonDraftCoordinator {
   const editors = new Set<{
     lessonId: string
-    tool: 'studio' | 'pinta'
+    tool: LessonDraftTool
     blockId: string
     editor: LessonDraftEditor
   }>()
@@ -265,14 +279,19 @@ export function createLessonDraftCoordinator(
       (async () => {
         await Promise.allSettled(loose.map((entry) => comPrazo(entry.editor.save(), timeoutMs)))
         const tools = new Set(loose.map((entry) => entry.tool))
-        await Promise.allSettled([...tools].map((tool) => channels[tool].flush(PRAZO_TENTATIVA_MS)))
+        await Promise.allSettled(
+          [...tools].map((tool) => channels[tool]?.flush(PRAZO_TENTATIVA_MS)),
+        )
       })(),
       ...strict.map(async (entry) => {
         let saved = false
         try {
           await comPrazo(entry.editor.save(), timeoutMs)
           saved = true
-          await channels[entry.tool].confirm(entry.blockId, timeoutMs)
+          const channel = channels[entry.tool]
+          // Sem a fila desta ferramenta não há o que confirmar: decide a conferência com o envio.
+          if (!channel) throw new Error('Sem rascunho na conta para esta ferramenta')
+          await channel.confirm(entry.blockId, timeoutMs)
         } catch (cause) {
           if ((cause as { code?: string } | null)?.code === 'VIEWER_MISMATCH')
             throw new LessonDraftSaveError(cause)

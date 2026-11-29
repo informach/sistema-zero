@@ -9,18 +9,31 @@ import type { EditableStudioProject } from '@sistemazero/studio'
 
 /** A imagem pronta para o Estúdio (o payload do `exportLoadedAssetForStudio` do Pinta). */
 export interface LessonArtImage {
+  kind?: 'image'
   dataUrl: string
   width: number
   height: number
   sprite?: unknown
 }
 
+/**
+ * O modelo 3D pronto para o Estúdio (29/11/2026): o GLB que o navegador gerou a partir da entrega
+ * do bloco de Molda da vaga (`molda-lesson-glb.ts`).
+ */
+export interface LessonArtModel {
+  kind: 'model3d'
+  dataUrl: string
+  originalFileName: string
+}
+
+export type LessonArtFile = LessonArtImage | LessonArtModel
+
 export interface LessonArtSlot {
   name: string
   mode: ArtSlotImportMode
   replaces: string | null
-  /** `null`: a vaga está vazia (sem entrega, ou o desenho não pôde ser convertido). */
-  image: LessonArtImage | null
+  /** `null`: a vaga está vazia (sem entrega, ou o arquivo não pôde ser convertido). */
+  image: LessonArtFile | null
 }
 
 type Asset = NonNullable<EditableStudioProject['assets']>[number]
@@ -35,7 +48,16 @@ export const STUDIO_ASSETS_TOTAL_CHARS = 33_000_000
 /** O teto de quantidade de materiais (`MAX_ASSETS_COUNT` do Estúdio), pelo mesmo motivo. */
 export const STUDIO_ASSETS_MAX_COUNT = 128
 
-function drawing(base: Pick<Asset, 'id' | 'name'>, image: LessonArtImage): Asset {
+function drawing(base: Pick<Asset, 'id' | 'name'>, image: LessonArtFile): Asset {
+  if (image.kind === 'model3d')
+    return {
+      id: base.id,
+      name: base.name,
+      kind: 'model3d',
+      dataUrl: image.dataUrl,
+      originalFileName: image.originalFileName,
+      source: 'lesson-art',
+    }
   return {
     id: base.id,
     name: base.name,
@@ -49,18 +71,22 @@ function drawing(base: Pick<Asset, 'id' | 'name'>, image: LessonArtImage): Asset
 }
 
 const same = (a: Asset, b: Asset) =>
+  a.kind === b.kind &&
   a.dataUrl === b.dataUrl &&
+  a.originalFileName === b.originalFileName &&
   a.width === b.width &&
   a.height === b.height &&
   a.source === b.source &&
   JSON.stringify(a.sprite ?? null) === JSON.stringify(b.sprite ?? null)
 
 /**
- * Põe cada desenho no lugar da vaga:
+ * Põe cada desenho (ou modelo 3D, vaga de bloco de Molda) no lugar da vaga:
  * - `add`: a imagem com o nome da vaga entra (ou é atualizada) nos materiais. Uma imagem da
  *   CRIANÇA com o mesmo nome (enviada por ela) nunca é trocada.
  * - `replace`: a imagem `replaces` passa a mostrar o desenho, com o mesmo id e nome; os blocos
  *   que já a usavam mostram o desenho sem nenhuma troca.
+ * Um arquivo só entra no lugar de outro do MESMO tipo (imagem por imagem, modelo por modelo): um
+ * modelo 3D com o nome de uma imagem do jogo fica de fora, como a autoria já avisa.
  * Vaga vazia não tira nada: o desenho que já entrou numa abertura anterior fica (os blocos podem
  * estar usando), e no `replace` a imagem original segue. Sem mudança, o MESMO objeto volta (o
  * projeto não vira "alterado" só por abrir). Projeto Pro ou Python fica como está.
@@ -82,6 +108,7 @@ export function applyLessonArt<Project extends EditableStudioProject>(
     const index = assets.findIndex((asset) => asset.name === target)
     const current = index === -1 ? undefined : assets[index]
     if (slot.mode === 'add' && current && current.source !== 'lesson-art') continue
+    if (current && current.kind !== (slot.image.kind ?? 'image')) continue
     const next = drawing(current ?? { id: `lesson-art-${slot.name}`, name: slot.name }, slot.image)
     if (current && same(current, next)) continue
     const grows = next.dataUrl.length - (current?.dataUrl?.length ?? 0)

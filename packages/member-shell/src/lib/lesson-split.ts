@@ -91,9 +91,11 @@ export function resolveLessonSplit({
  */
 export type SplitBlock = { id: string; kind: string; content?: unknown; gallery?: boolean }
 
-/** O editor embarcado: Estúdio e Pinta. É o único que fica MONTADO entre as partes. */
+/** O editor embarcado: Estúdio, Pinta e Molda. É o único que fica MONTADO entre as partes. */
 export function ehEditorDeSecao(block: SplitBlock): boolean {
-  return (block.kind === 'studio' || block.kind === 'pinta') && !block.gallery
+  return (
+    (block.kind === 'studio' || block.kind === 'pinta' || block.kind === 'molda') && !block.gallery
+  )
 }
 
 /**

@@ -12,6 +12,8 @@ import type {
   ImageBlock,
   LessonBlockView,
   MaterialsBlock,
+  MoldaBlock,
+  MoldaStateView,
   PintaBlock,
   PintaStateView,
   QuizBlock,
@@ -29,6 +31,7 @@ import { InteractiveLessonBlock } from './learning-activity'
 import { useLessonPlayer } from './lesson-player-context'
 import { LessonVideo } from './lesson-video'
 import { MaterialsBlockView } from './materials-block'
+import { MoldaBlockView } from './molda/molda-block'
 import { PintaBlockView } from './pinta/pinta-block'
 import { QuizBlockView } from './quiz-block'
 import { StudioBlockView } from './studio/studio-block'
@@ -137,6 +140,14 @@ function BlockRenderer({
           blockId={block.id}
           content={content as unknown as PintaBlock}
           pintaState={(block.pintaState as PintaStateView | null | undefined) ?? null}
+        />
+      )
+    case 'molda':
+      return (
+        <MoldaBlockView
+          blockId={block.id}
+          content={content as unknown as MoldaBlock}
+          moldaState={(block.moldaState as MoldaStateView | null | undefined) ?? null}
         />
       )
     case 'coming_soon':

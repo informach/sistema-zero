@@ -1,11 +1,12 @@
 /**
- * O rascunho do Estúdio e do Pinta DENTRO da aula, guardado na conta (10/10/2026). Implementa o
- * contrato `LessonDraftCloud` do member-shell com o mesmo transporte das criações livres
- * (`createCreationsCloud`): reserva no BFF → PUT direto no R2 → commit, um item por BLOCO.
+ * O rascunho do Estúdio, do Pinta e do Molda (29/11/2026) DENTRO da aula, guardado na conta
+ * (10/10/2026). Implementa o contrato `LessonDraftCloud` do member-shell com o mesmo transporte
+ * das criações livres (`createCreationsCloud`): reserva no BFF → PUT direto no R2 → commit, um
+ * item por BLOCO.
  *
- * Duas filas (uma por ferramenta, `lesson-studio` e `lesson-pinta`) e as marcas de sempre em
- * `localStorage` (`sz:creations-synced:lesson-<ferramenta>:<perfil>`): o que este aparelho
- * confirmou com a conta, que vira a `baseRevision` da próxima subida.
+ * Uma fila por ferramenta (`lesson-studio`, `lesson-pinta` e `lesson-molda`) e as marcas de
+ * sempre em `localStorage` (`sz:creations-synced:lesson-<ferramenta>:<perfil>`): o que este
+ * aparelho confirmou com a conta, que vira a `baseRevision` da próxima subida.
  *
  * Conflito na subida (outro computador subiu antes, 409 `CREATION_STALE_BASE`): a versão da conta
  * vira a "outra versão" deste navegador (o bloco guarda), a revisão dela passa a ser a base e a
@@ -32,6 +33,7 @@ import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
 import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
+  LESSON_MOLDA_FORMAT_VERSION,
   type LessonDraftChannel,
   type LessonDraftCloud,
   type LessonDraftConflictOutcome,
@@ -45,9 +47,15 @@ import {
   type StudioProjectLike,
 } from './studio-cloud'
 
-type Ferramenta = 'studio' | 'pinta'
+type Ferramenta = 'studio' | 'pinta' | 'molda'
 
-const IDLE_MS: Readonly<Record<Ferramenta, number>> = { studio: 2000, pinta: 1500 }
+const IDLE_MS: Readonly<Record<Ferramenta, number>> = { studio: 2000, pinta: 1500, molda: 1500 }
+
+const TOOL: Readonly<Record<Ferramenta, 'lesson-studio' | 'lesson-pinta' | 'lesson-molda'>> = {
+  studio: 'lesson-studio',
+  pinta: 'lesson-pinta',
+  molda: 'lesson-molda',
+}
 
 function estado(state: CloudItemState): LessonDraftState {
   return {
@@ -174,8 +182,9 @@ export function createLessonDraftCloud(options: {
 }): KidsLessonDraftCloud {
   const nuvem = (ferramenta: Ferramenta) =>
     createCreationsCloud({
-      tool: ferramenta === 'studio' ? 'lesson-studio' : 'lesson-pinta',
+      tool: TOOL[ferramenta],
       ...(ferramenta === 'pinta' ? { maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION } : {}),
+      ...(ferramenta === 'molda' ? { maxFormatVersion: LESSON_MOLDA_FORMAT_VERSION } : {}),
       viewerId: options.viewerId,
       idleMs: IDLE_MS[ferramenta],
       ...(options.fetch ? { fetch: options.fetch } : {}),
@@ -187,19 +196,23 @@ export function createLessonDraftCloud(options: {
     )
   const studioCloud = nuvem('studio')
   const pintaCloud = nuvem('pinta')
+  const moldaCloud = nuvem('molda')
   const studio = canal(studioCloud, marcas('studio'), 'studio')
   const pinta = canal(pintaCloud, marcas('pinta'), 'pinta')
+  const molda = canal(moldaCloud, marcas('molda'), 'molda')
   return {
     studio,
     pinta,
-    ...createLessonDraftCoordinator({ studio, pinta }),
+    molda,
+    ...createLessonDraftCoordinator({ studio, pinta, molda }),
     async flushAll(timeoutMs) {
-      await Promise.all([studio.flush(timeoutMs), pinta.flush(timeoutMs)])
+      await Promise.all([studio.flush(timeoutMs), pinta.flush(timeoutMs), molda.flush(timeoutMs)])
     },
     async dispose() {
-      await Promise.all([studio.flush(5000), pinta.flush(5000)]).catch(() => {})
+      await Promise.all([studio.flush(5000), pinta.flush(5000), molda.flush(5000)]).catch(() => {})
       studioCloud.dispose()
       pintaCloud.dispose()
+      moldaCloud.dispose()
     },
   }
 }

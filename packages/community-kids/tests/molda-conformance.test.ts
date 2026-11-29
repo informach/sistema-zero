@@ -20,11 +20,31 @@ import {
 const ROOT = join(import.meta.dir, '..', '..')
 const read = (relative: string) => readFileSync(join(ROOT, relative), 'utf8')
 const MIGRATIONS = 'members/src/infrastructure/persistence/drizzle/migrations'
+/** Os literais de um union de tipo (`export type X = 'a' | 'b'`), em uma linha ou quebrado pelo Biome. */
+const unionOf = (source: string, name: string) =>
+  [
+    ...(
+      new RegExp(`export type ${name} =([^;]*?)\\n\\n`).exec(`${source}\n\n`)?.[1] ?? ''
+    ).matchAll(/'([^']+)'/g),
+  ].map((match) => match[1])
+/** Os literais do `z.enum([...])` da ferramenta, em uma linha ou quebrado pelo Biome. */
+const toolEnumOf = (source: string) =>
+  [...(/const Tool = z\.enum\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? '').matchAll(/'([^']+)'/g)].map(
+    (match) => match[1],
+  )
 
 describe('a tool `molda` no members (fonte)', () => {
   test('a lista só cresce no FIM (o enum do Postgres) e o Molda exige o produto `molda`', () => {
-    // `lesson-*` (10/10/2026): os rascunhos do Estúdio e do Pinta dentro da aula.
-    expect(CREATION_TOOLS).toEqual(['studio', 'pinta', 'molda', 'lesson-studio', 'lesson-pinta'])
+    // `lesson-*` (10/10/2026): os rascunhos do Estúdio e do Pinta dentro da aula; `lesson-molda`
+    // (29/11/2026, migration 0179) o do bloco de Molda.
+    expect(CREATION_TOOLS).toEqual([
+      'studio',
+      'pinta',
+      'molda',
+      'lesson-studio',
+      'lesson-pinta',
+      'lesson-molda',
+    ])
     expect(CREATION_ACCESS_REF.molda).toBe('molda')
     expect(Object.keys(emptyCountByTool())).toEqual([...CREATION_TOOLS])
   })
@@ -32,8 +52,10 @@ describe('a tool `molda` no members (fonte)', () => {
   test('schema, DTO e migrations 0072/0100 com ADD VALUE IF NOT EXISTS (no journal)', () => {
     const schema = read('members/src/infrastructure/persistence/drizzle/schema.ts')
     const enumText = /members\.enum\('creation_tool', \[([^\]]*)\]\)/.exec(schema)?.[1] ?? ''
+    // Só os literais: o array pode ter comentário entre os valores.
     expect(
       enumText
+        .replace(/\/\/[^\n]*/g, '')
         .split(',')
         .map((v) => v.trim().replace(/'/g, ''))
         .filter(Boolean),
@@ -46,6 +68,9 @@ describe('a tool `molda` no members (fonte)', () => {
     )
     expect(dosRascunhos).toContain(
       `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-pinta';`,
+    )
+    expect(read(`${MIGRATIONS}/0179_molda_block.sql`)).toContain(
+      `ALTER TYPE "members"."creation_tool" ADD VALUE IF NOT EXISTS 'lesson-molda';`,
     )
     const files = readdirSync(join(ROOT, MIGRATIONS)).filter((f) => f.endsWith('.sql'))
     const withMolda = files.filter((f) =>
@@ -86,19 +111,16 @@ describe('a tool `molda` no members (fonte)', () => {
 
 describe('os espelhos fora do members', () => {
   test('core (chaves do R2), member-shell (BFF) e kids (fila) conhecem a tool', () => {
-    const uniao = CREATION_TOOLS.map((tool) => `'${tool}'`).join(' | ')
-    expect(read('core/src/creations/storage-keys.ts')).toContain(
-      `export type CreationStorageTool = ${uniao}`,
-    )
-    expect(read('member-shell/src/routes/creations.ts')).toContain(
-      `z.enum([${CREATION_TOOLS.map((tool) => `'${tool}'`).join(', ')}])`,
-    )
-    expect(read('member-shell/src/lib/types.ts')).toContain(
-      `export type CreationToolView = ${uniao}`,
-    )
-    expect(read('member-shell/src/lib/creations-cloud.ts')).toContain(
-      `export type CreationTool = ${uniao}`,
-    )
+    expect(unionOf(read('core/src/creations/storage-keys.ts'), 'CreationStorageTool')).toEqual([
+      ...CREATION_TOOLS,
+    ])
+    expect(toolEnumOf(read('member-shell/src/routes/creations.ts'))).toEqual([...CREATION_TOOLS])
+    expect(unionOf(read('member-shell/src/lib/types.ts'), 'CreationToolView')).toEqual([
+      ...CREATION_TOOLS,
+    ])
+    expect(unionOf(read('member-shell/src/lib/creations-cloud.ts'), 'CreationTool')).toEqual([
+      ...CREATION_TOOLS,
+    ])
   })
 
   test('o host do Molda liga a fila com a tool certa, o espelho e o selo; rota, proxy e prefixo embarcado', () => {
