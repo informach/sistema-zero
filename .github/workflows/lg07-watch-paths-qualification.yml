@@ -1,0 +1,75 @@
+name: LG07 reconciliação segura dos caminhos
+on:
+  push:
+    branches:
+      - ops/lg07-watch-paths-20261129
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lg07-watch-paths-reconciliation
+  cancel-in-progress: false
+jobs:
+  verify-and-reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_API: https://backboard.railway.com/graphql/v2
+      RAILWAY_PROJECT_ID: 415d5a1c-5f75-432c-8445-b395d0977ce3
+      STAGING_ENV_ID: f634cff6-aafb-4804-8b69-172fad4e946e
+      HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
+      HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
+      LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
+      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: operator
+          persist-credentials: false
+          sparse-checkout: |-
+            scripts/ci/staging-watch-paths.mjs
+            scripts/ci/staging-watch-paths.test.ts
+            scripts/qa/lg07-watch-paths
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - name: Reproduzir a falta do Members na fonte canônica imutável
+        shell: bash
+        run: |-
+          mkdir -p .cache/lg07/watch-paths-recovery
+          cp operator/scripts/ci/staging-watch-paths.test.ts scripts/ci/staging-watch-paths.test.ts
+          if bun test scripts/ci/staging-watch-paths.test.ts --test-name-pattern 'Members inclui Molda' > .cache/lg07/watch-paths-recovery/red.log 2>&1; then
+            echo 'A fonte anterior deveria recusar o Members' >&2
+            exit 1
+          fi
+          grep -F 'Plano de caminhos não é exclusivo, conhecido ou atual' .cache/lg07/watch-paths-recovery/red.log
+          printf 'MEMBERS_WATCH_PATHS_REPRODUCED\n' > .cache/lg07/watch-paths-recovery/red-reproduced.txt
+      - name: Provar a correção e todos os guards existentes
+        shell: bash
+        run: |-
+          cp operator/scripts/ci/staging-watch-paths.mjs scripts/ci/staging-watch-paths.mjs
+          bun test scripts/ci/staging-watch-paths.test.ts
+          node --check scripts/ci/staging-watch-paths.mjs
+      - uses: ./.github/actions/setup-railway
+      - name: Revisar plano real e reconciliar apenas se o modo aprovado autorizar
+        shell: bash
+        run: |-
+          mkdir -p scripts/qa/lg07-watch-paths
+          cp operator/scripts/qa/lg07-watch-paths/verify-plan.mjs scripts/qa/lg07-watch-paths/verify-plan.mjs
+          node scripts/ci/railway-config.mjs plan staging "$RUNNER_TEMP/lg07-watch-paths-plan.json"
+          node scripts/qa/lg07-watch-paths/verify-plan.mjs "$RUNNER_TEMP/lg07-watch-paths-plan.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg07-watch-paths-${{ github.run_id }}
+          path: .cache/lg07/watch-paths-recovery/
+          if-no-files-found: error
+          retention-days: 30
