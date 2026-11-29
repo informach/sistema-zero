@@ -21,7 +21,8 @@
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
   },
-  "mode": "regression-red",
-  "purpose": "Red contract: WebKit canonical same-origin delivery while Chromium/Firefox retain other-site isolation",
-  "localQualificationRun": 46246511053
+  "mode": "full",
+  "purpose": "Green contracts and all engines: same canonical host delivery for WebKit; published Worker unchanged for Chromium/Firefox. Host fixture is not published acceptance.",
+  "localQualificationRun": 46246511053,
+  "hostShellFixture": true
 }

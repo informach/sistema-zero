@@ -139,13 +139,17 @@ describe('PreviewIframe com cenário regional do Pinta', () => {
 
 // The real hosts pass a profile scope even for an empty project. Admission owns material
 // validation; the outer shell only transports the resulting document to its sandbox.
-async function showShell(scope: ReturnType<typeof getProjectStorageScope>) {
-  const origin = 'https://casca.exemplo.test'
+async function showShell(
+  scope: ReturnType<typeof getProjectStorageScope>,
+  address = 'https://casca.exemplo.test/v1/classic-shell/1.html',
+) {
+  const resolved = new URL(address, 'http://localhost:5173')
+  const origin = resolved.origin
   shellPreviousURL = window.location.href
   happyDOM?.setURL('http://localhost:5173/estudio')
-  showPreview(scope, origin + '/v1/classic-shell/1.html')
+  showPreview(scope, address)
   const frame = screen.getByTitle('Pré-visualização') as HTMLIFrameElement
-  expect(frame.getAttribute('src')).toBe(origin + '/v1/classic-shell/1.html')
+  expect(frame.getAttribute('src')).toBe(resolved.href)
   expect(frame.getAttribute('srcdoc')).toBeNull()
   const documents: string[] = []
   const port = new MessageChannel().port1
@@ -231,4 +235,39 @@ describe('casca no perfil conectado', () => {
       ),
     ).toBe(false)
   })
+})
+
+describe('casca canônica do WebKit na origem do host', () => {
+  it('entrega o documento pela mesma ponte na página fixa, com perfil conectado', async () => {
+    useProjectStore.setState({
+      project: {
+        ...createEmptyProject('lg07-webkit', 'LG07'),
+        files: { 'index.html': '<p>LG07 WebKit</p>', 'style.css': '', 'script.js': '' },
+      },
+      isDirty: false,
+      saveError: null,
+    })
+    const documents = await showShell(
+      getProjectStorageScope('lg07-webkit'),
+      '/api/studio/classic-shell',
+    )
+    await waitFor(() => expect(documents.at(-1)).toContain('LG07 WebKit'))
+  })
+  for (const address of [
+    'http://localhost:5173/qualquer-html',
+    '/qualquer-html',
+    '/api/studio/classic-shell?document=html',
+  ]) {
+    it('não concede confiança a URL local arbitrária: ' + address, async () => {
+      shellPreviousURL = window.location.href
+      happyDOM?.setURL('http://localhost:5173/estudio')
+      useProjectStore.setState({
+        project: createEmptyProject('lg07-refuse-local', 'LG07'),
+        isDirty: false,
+        saveError: null,
+      })
+      showPreview(getProjectStorageScope('lg07-refuse-local'), address)
+      expect(screen.getByTitle('Pré-visualização').getAttribute('src')).toBeNull()
+    })
+  }
 })

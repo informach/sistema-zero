@@ -1,5 +1,6 @@
 import {
   CLASSIC_SHELL_LOAD,
+  CLASSIC_SHELL_HOST_PATH,
   classicShellLoadedSeq,
   isClassicShellLoaded,
   isClassicShellReady,
@@ -130,7 +131,12 @@ export function PreviewIframe(): JSX.Element {
       return null
     if (typeof window === 'undefined') return null
     try {
-      const url = validateIsolatedPreviewUrl(execution.shellUrl, window.location.origin)
+      // Só esta página fixa confiável pode usar a origem do host (WebKit).
+      // URLs de publicação/autoria continuam exigindo outra origem no validador existente.
+      const url =
+        execution.shellUrl === CLASSIC_SHELL_HOST_PATH
+          ? new URL(CLASSIC_SHELL_HOST_PATH, window.location.origin).href
+          : validateIsolatedPreviewUrl(execution.shellUrl, window.location.origin)
       return { url, origin: new URL(url).origin }
     } catch {
       return null

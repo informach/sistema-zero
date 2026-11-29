@@ -104,14 +104,18 @@ function game(seq) {
     parent.postMessage({ type: 'lg07:key', seq, key: event.key, trusted: event.isTrusted }, '*'),
   )
 }
-const hostHtml =
-  '<!doctype html><meta charset="utf-8"><title>LG07 fixture</title><body><script>(' +
-  bootstrap.toString() +
-  ')(' +
-  JSON.stringify(shellUrl) +
-  ',' +
-  JSON.stringify(core.CLASSIC_GAME_FRAME_ALLOW) +
-  ');</script></body>'
+function hostHtmlFor(address) {
+  return (
+    '<!doctype html><meta charset="utf-8"><title>LG07 fixture</title><body><script>(' +
+    bootstrap.toString() +
+    ')(' +
+    JSON.stringify(address) +
+    ',' +
+    JSON.stringify(core.CLASSIC_GAME_FRAME_ALLOW) +
+    ');</script></body>'
+  )
+}
+const hostHtml = hostHtmlFor(shellUrl)
 function program(seq) {
   return (
     '<!doctype html><meta charset="utf-8"><body><script>(' +
@@ -157,6 +161,29 @@ const cases = []
 try {
   for (const parentOrigin of config.origins) {
     const fixtureUrl = parentOrigin + '/__lg07_qa__/preview'
+    const frameUrl =
+      browserName === 'webkit' ? parentOrigin + core.CLASSIC_SHELL_HOST_PATH : shellUrl
+    if (browserName === 'webkit' && !request.hostShellFixture) {
+      const actual = await fetch(frameUrl, {
+        signal: AbortSignal.timeout(15000),
+        redirect: 'error',
+      })
+      assert.equal(actual.status, 200)
+      assert.equal(
+        await actual.text(),
+        core.buildClassicShellPage([parentOrigin]),
+        'Host shell differs from canonical Core',
+      )
+      for (const [key, value] of Object.entries(core.classicShellHostHeaders()))
+        assert.equal(actual.headers.get(key), value, 'Host ' + key)
+      const hostHead = await fetch(frameUrl, { method: 'HEAD', signal: AbortSignal.timeout(15000) })
+      assert.equal(hostHead.status, 200)
+      assert.equal(await hostHead.text(), '')
+      const hostPost = await fetch(frameUrl, { method: 'POST', signal: AbortSignal.timeout(15000) })
+      assert.equal(hostPost.status, 405)
+      assert.equal(hostPost.headers.get('allow'), 'GET, HEAD')
+      await hostPost.arrayBuffer()
+    }
     const context = await browser.newContext()
     if (request.focusDiagnostic) {
       await context.addInitScript(() => {
@@ -246,9 +273,21 @@ try {
               'cross-origin-opener-policy': 'same-origin',
               'cache-control': 'no-store',
             },
-            body: hostHtml,
+            body: hostHtmlFor(frameUrl),
           })
-        if (url === shellUrl) return route.continue()
+        if (url === frameUrl) {
+          if (browserName !== 'webkit' || !request.hostShellFixture) return route.continue()
+          assert.equal(target, 'staging', 'Fixture cannot qualify production')
+          const answer = core.classicShellHostResponse(
+            new Request(frameUrl, { method: route.request().method() }),
+            { STUDIO_CLASSIC_SHELL_ENABLED: '1', STUDIO_PRO_RUNTIME_URL: config.runtime },
+          )
+          return route.fulfill({
+            status: answer.status,
+            headers: Object.fromEntries(answer.headers),
+            body: await answer.text(),
+          })
+        }
         return route.abort()
       })
       page = await context.newPage()
@@ -331,6 +370,9 @@ try {
       assert.deepEqual(errors, [])
       cases.push({
         parentOrigin,
+        frameUrl,
+        canonicalHostDelivery: browserName === 'webkit',
+        shellResponseIntercepted: browserName === 'webkit' && Boolean(request.hostShellFixture),
         renderStopRestart: true,
         inputRoundTrip: true,
         opaqueSandbox: true,
@@ -446,7 +488,10 @@ try {
 }
 const receipt = {
   at: new Date().toISOString(),
-  status: 'PUBLIC_SHELL_PASSED',
+  status:
+    browserName === 'webkit' && request.hostShellFixture
+      ? 'HOST_SHELL_FIXTURE_PASSED'
+      : 'PUBLIC_SHELL_PASSED',
   target,
   browserName,
   workflow: Number(process.env.GITHUB_RUN_ID),
@@ -463,6 +508,7 @@ const receipt = {
   headPassed: true,
   cases,
   hostFixtureIntercepted: true,
+  hostedShellQualifiedHere: !(browserName === 'webkit' && request.hostShellFixture),
   hostedLoggedAppQualifiedHere: false,
   realCoursesChanged: false,
   remoteProjectMutation: false,
