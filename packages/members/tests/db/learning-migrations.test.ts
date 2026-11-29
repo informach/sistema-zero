@@ -9,10 +9,12 @@ import {
   type LearningManifest,
   videoWatchedFraction,
 } from '@sistemazero/core/learning'
+import type { SkillId } from '@sistemazero/core/skills'
 import { eq } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { LearningImportService } from '../../src/application/learning/learning-import.service'
+import type { QuizQuestion } from '../../src/domain/course/lesson-block'
 import { stableJson } from '../../src/domain/shared/stable-json'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -1525,23 +1527,34 @@ describe.skipIf(!url)(
           sections: [{ id: randomUUID(), skills: ['planejar'] }] as never,
         },
       ])
-      await db.insert(lessonBlocks).values([
+      const question = (id: string, skills?: SkillId[]): QuizQuestion => ({
+        id,
+        prompt: `Questão ${id}`,
+        choices: [
+          { id: 'a', label: 'A' },
+          { id: 'b', label: 'B' },
+        ],
+        correctChoiceIds: ['a'],
+        ...(skills ? { skills } : {}),
+      })
+      const coverageBlocks: (typeof lessonBlocks.$inferInsert)[] = [
         {
           id: randomUUID(),
           lessonId: published,
           kind: 'quiz',
-          content: { kind: 'quiz', questions: [{ id: 'q', skills: ['passos'] }, { id: 'r' }] },
+          content: { kind: 'quiz', questions: [question('q', ['passos']), question('r')] },
           sortOrder: 0,
         },
         {
           id: randomUUID(),
           lessonId: published,
           kind: 'quiz',
-          content: { kind: 'quiz', questions: [{ id: 'z', skills: ['persistir'] }] },
+          content: { kind: 'quiz', questions: [question('z', ['persistir'])] },
           sortOrder: 1,
           archivedAt: now,
         },
-      ])
+      ]
+      await db.insert(lessonBlocks).values(coverageBlocks)
       const coverage = await new DrizzleSkillsCoverageRepository(db).coverage('adult')
       const row = coverage.find((item) => item.courseId === course)
       expect(row).toMatchObject({

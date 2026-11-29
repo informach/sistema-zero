@@ -91,7 +91,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 **Interfaces:** merge commit aprovado → workflow `deploy-production.yml`, SHA completo/CSV explícito, Members/Auth juntos e barreira canônica.
 
-- [ ] Conferir main atual, campanhas preservadas, baseline Python/Worker, todos os toggles nativos desligados e ausência de onda concorrente.
+- [x] Conferir main atual, campanhas preservadas, baseline Python/Worker, todos os toggles nativos desligados e ausência de onda concorrente: gate oficial de `46213194827` aprovado antes do primeiro deploy; flags e catálogo antigo reconferidos no Members novo. A ativação funcional continua pendente.
 - [ ] Promover os leitores/runtime/Python alinhados antes de habilitar as ferramentas que dependem deles. Transferir Worker pré-compilado no GitHub com bundling local desabilitado quando necessário.
 - [ ] Executar uma única onda canônica por fonte, preservando ACKs e sem repetir POST de resultado desconhecido.
 - [ ] Confirmar fonte, saúde, retirada de predecessores, catálogo/hosts/origens, modo aberto para alunos elegíveis e restrições da equipe.
@@ -99,7 +99,7 @@ As entradas Python, os exportadores Pinta e os contratos Core relevantes são id
 
 ## Próxima ação
 
-Repetir o CI oficial da staging com o fixture corrigido e CSV explícito dos 16 serviços, preservando a frente de Instituições sem redeploy dela. A causa da parada anterior foi reproduzida e corrigida no GitHub (Kids 1.792/1.792). Main contém o PR 302 em `7fe1073a8`, idêntico à candidata aprovada; produção ainda não foi implantada nem aberta. Depois: onda canônica, ativação Python/Cenários e aceite público, staging antes de produção.
+Qualificar no GitHub as correções de tipos da staging, preservando todas as suítes, asserções e as entregas concorrentes. A rodada `46213048402` passou nos testes, mas foi recusada pelo typecheck; nenhum deploy staging iniciado. Depois da prova antecipada: CI oficial e onda canônica dos 16 serviços, ativação e aceite staging, então ativação de Python/Cenários em produção. O código de produção `7fe1073a8` já está saudável em sete serviços (`46213194827`); recursos novos continuam fechados.
 
 ## Qualificação — 28/11/2026
 
@@ -171,3 +171,21 @@ A execução geral aprovada da candidata levou 89min55s; o typecheck sequencial 
 
 
 **2026-11-29 01:54 UTC — contrato de orçamento corrigido:** a rodada `46212363473` recusou a barreira inicial de manutenção porque a expectativa de `staging-deploy-workflow.test.ts` ainda fixava 90 minutos, enquanto o workflow foi atualizado para 120. Ajuste somente do valor esperado para o novo orçamento já documentado; todos os deadlines individuais e demais asserções permanecem. A falha ocorreu antes do deploy. A expectativa será validada no primeiro passo da nova rodada oficial; nenhum teste pesado local.
+
+
+**2026-11-29 — preparação de código em paralelo, abertura ainda condicionada à staging:** a onda de produção de sete serviços pode antecipar exclusivamente as imagens da main `7fe1073a8`, árvore da candidata `8735519b4` aprovada em 13/13 gates. O diff com a produção LG05 contém provas/recibos, metadados de exemplos, catálogos inativos e preservação dos nomes de configuração; não muda as implementações de autorização/armazenamento dos serviços. Permanecem `CENARIOS_MODO=desligado`, `CENARIOS_REGIOES=false`, catálogo/hosts Members e seletores Worker anteriores. Essa preparação substitui a espera pela staging somente para o código já qualificado; a ativação funcional nova, Worker/Python e abertura aos alunos exigem aceite da staging. O controlador oficial continua exigindo SHA exato, plano sem deriva, triggers desligados, Members/Auth juntos, V1 e retirada dos predecessores. Funnel/Referrals não entram nesta onda; campanhas preservadas. Não há build local.
+
+
+**2026-11-29 01:59 UTC — preparação de produção em andamento:** workflow `46213194827`, fonte main `7fe1073a8`, publicou Members `92def714-2782-48d2-a259-ced0f580814b`; predecessor LG05 observado `REMOVED`. Leitura SSH readonly confirmou fonte/deployment, arquivo da política nova `1d2224e2…` e seu SHA, mas seletor efetivo continua `022e5b54…`, modo `desligado` e regiões `false`. Nenhuma ativação Python/Cenários. Auth e aplicativos seguem pela barreira canônica, sem POST manual adicional. A staging `46213048402` aprovou a barreira de manutenção corrigida e prossegue nas suítes completas.
+
+
+**2026-11-29 02:12 UTC — código em produção concluído:** `46213194827` aprovado, estado `PRODUCTION_WAVE_PASSED`, Jornada versão 4 preservada. Sete serviços conferidos por metadados nativos: fonte exata `7fe1073a8`, `SUCCESS`, predecessor de cada um `REMOVED`; sem alterações de configuração pendentes. Funnel/Referrals conservam os mesmos deployments. Members continua com seletor `022e5b54…`, dois hosts, `desligado`/`false`, sem lista. A API publicada confirma `{aberto:false,regioes:false}`. Worker sem deriva nos dois ambientes e pools saudáveis. **LG06 continua incompleto:** faltam CI/deploy/aceite da staging e a ativação coordenada e aceite de produção.
+
+
+**2026-11-29 02:18 UTC — staging 12/13:** o workflow oficial `46213048402` concluiu os 12 gates paralelos e a suíte geral de pacotes web/serviços, agora sem a falha do fixture de moderação. O job geral continua nos testes do Studio e nas verificações finais; nenhum deploy staging foi iniciado. A definição nativa do serviço Instituições também foi comparada à declaração atual: build/deploy/source correspondentes, saudável e sem configuração pendente. Produção de código permanece concluída e fechada funcionalmente.
+
+
+**2026-11-29 02:34 UTC — somente tipos restantes:** staging `46213048402` concluiu testes Studio, fontes/exports dos kits, autorizações Python e Members com PostgreSQL, Pensa integrado e sessões Auth/desktop/navegador. Job geral no typecheck de todos os pacotes, mantendo compiladores sequenciais e 6 GiB; demais 12 gates aprovados. Ainda sem deploy staging ou ativação nova. Nenhuma suíte/build/typecheck local.
+
+
+**2026-11-29 03:06 UTC — tipos bloquearam a staging:** `46213048402` terminou em 12/13, sem job de deploy. Todas as suítes passaram; o typecheck encontrou incompatibilidades das entregas integradas de habilidades, moderação, uso de tempo e Instituições. Correção isolada: enum de habilidades a partir da lista canônica (sem inferir `never[]`), fixture de moderação derivado da porta real, tuplas/índices/headers tipados, linhas SQL comparadas como valores, quiz completo tipado pelo esquema e validação real do quiz importado. O caso intencionalmente inválido de habilidades continua negativo e explícito. Nenhuma regra de acesso, asserção ou deadline removida. Conferir tipos dos seis pacotes afetados, HTTP/fixtures e SQL descartável no GitHub antes da próxima rodada oficial. Produção continua saudável, com catálogo anterior e Cenários fechado.

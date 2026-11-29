@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LessonDraftDocument } from '@sistemazero/core/learning'
-import { projectLessonManifestDraft } from '@sistemazero/core/learning'
+import { isManifestQuiz, projectLessonManifestDraft } from '@sistemazero/core/learning'
 import { blockRevisionFingerprint } from '../../src/domain/course/block-revision'
 import type { LessonBlockContent } from '../../src/domain/course/lesson-block'
 import { quizGateFingerprint, validateQuizAuthoring } from '../../src/domain/course/quiz'
@@ -93,9 +93,9 @@ describe('habilidades no manifesto', () => {
     const draft = await readDraft(env.app, lessonId)
     expect(draft.document.sections[0]?.skills).toEqual(['passos'])
     const draftQuiz = draft.document.blocks.find((block) => block.content.kind === 'quiz')
-    expect(
-      (draftQuiz?.content as { questions: Array<{ skills?: string[] }> }).questions[0]?.skills,
-    ).toEqual(['passos', 'testar'])
+    if (!draftQuiz || !isManifestQuiz(draftQuiz.content))
+      throw new Error('A importação não guardou um quiz válido no rascunho')
+    expect(draftQuiz.content.questions[0]?.skills).toEqual(['passos', 'testar'])
 
     const published = await publishDraft(env.app, lessonId)
     expect(published.status, await published.clone().text()).toBe(200)

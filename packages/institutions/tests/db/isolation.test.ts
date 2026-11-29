@@ -160,7 +160,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     >`
       select rolname, rolcanlogin, rolsuper, rolbypassrls from pg_roles
       where rolname in (${TENANT_ROLE}, ${STAFF_ROLE}) order by rolname`
-    expect(roles).toEqual([
+    expect([...roles]).toEqual([
       { rolname: STAFF_ROLE, rolcanlogin: false, rolsuper: false, rolbypassrls: false },
       { rolname: TENANT_ROLE, rolcanlogin: false, rolsuper: false, rolbypassrls: false },
     ])

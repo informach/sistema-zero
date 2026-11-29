@@ -74,9 +74,10 @@ test('o objetivo em JavaScript aceita a marcação e recusa a inválida', () => 
   expect(isSectionCompletion(check(['voar']))).toBe(false)
   expect(isSectionCompletion(check([]))).toBe(false)
 
-  // Na parte, quem monta a aula lê o recado das habilidades, não "critérios inválidos".
+  // Entrada deliberadamente inválida: quem monta a aula lê o recado das habilidades,
+  // não "critérios inválidos". O cast permite testar o limite que recebe dados externos.
   const blocks = [{ id: blockId, kind: 'rich_text' }]
-  expect(validateLessonSections([section({ completion: check(['voar']) })], blocks)).toBe(
+  expect(validateLessonSections([section({ completion: check(['voar']) as never })], blocks)).toBe(
     SKILL_LIST_ISSUE,
   )
 })

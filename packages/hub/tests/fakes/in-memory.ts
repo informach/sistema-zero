@@ -1467,12 +1467,9 @@ export class InMemoryModerationRepository implements ModerationRepository {
     return { ...appeal }
   }
 
-  async listAppeals(opts: {
-    status?: AppealStatus
-    audience?: 'adult' | 'kids'
-    limit: number
-    offset: number
-  }): Promise<{ items: AppealRecord[]; total: number }> {
+  async listAppeals(
+    opts: Parameters<ModerationRepository['listAppeals']>[0],
+  ): Promise<{ items: AppealRecord[]; total: number }> {
     const all = this.appeals
       .filter(
         (a) =>

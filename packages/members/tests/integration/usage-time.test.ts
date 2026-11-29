@@ -90,10 +90,11 @@ describe('tempo de uso: o batimento', () => {
   test('a equipe e o suporte não contam nem são fechados', async () => {
     const ctx = buildApp({ internalToken: TOKEN, now: NOW })
     const { accountId, profileId } = ids()
-    for (const extra of [
+    const contexts: Record<string, string>[] = [
       { 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' },
       { 'x-auth-impersonator-id': randomUUID() },
-    ]) {
+    ]
+    for (const extra of contexts) {
       const res = await beat(ctx, childHeaders(profileId, accountId, extra))
       expect(await res.json()).toMatchObject({ counted: false, blocked: false, limitMinutes: null })
     }
