@@ -1,0 +1,83 @@
+name: LG07 current course integration contracts
+on:
+  push:
+    branches:
+      - ops/lg07-institutions-types-20261129
+    paths:
+      - .github/workflows/lg07-current-course-contracts.yml
+permissions:
+  contents: read
+jobs:
+  canonical-course-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: c4f4f76b06f2bc51af1cf099412e3e00988d7e55
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: bun install --frozen-lockfile
+      - name: Canonical runtime dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix
+          packages/studio-runtime/runtime
+      - name: Prepare signed Ubuntu sources
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Preparar testes de mídia das oficinas
+        working-directory: packages/live-recorder
+        run: >
+          sudo apt-get update
+
+          # Speech models and GPU driver recommendations are not used by these
+          tests.
+
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+          bunx playwright install --with-deps chromium
+
+          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do
+          sistema.
+
+          # Autorizar somente o Chromium instalado pelo Playwright mantém seu
+          sandbox ativo.
+
+          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
+
+          abi <abi/4.0>,
+
+          include <tunables/global>
+
+          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome"
+          flags=(unconfined) {
+            userns,
+          }
+
+          profile sistemazero-playwright-headless
+          "$HOME/.cache/ms-playwright/**/chrome-headless-shell"
+          flags=(unconfined) {
+            userns,
+          }
+
+          EOF
+
+          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
+      - name: Preparar navegadores das provas de persistência do Studio
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Manifestos das aulas interativas
+        run: |
+          bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts
+      - name: Falas ElevenLabs atualizadas
+        run: bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check
+      - name: Roteiros das aulas interativas
+        run: python3 docs/aulas-interativas-tecnico/validar-roteiros.py
+      - name: Testes dos cursos e guardas de vocabulário
+        run: bun test docs/aulas-interativas-tecnico/qa
+      - name: Tutoriais do Como Fazer
+        run: bun docs/como-fazer/validar.ts
+      - run: git diff --exit-code
