@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { isCodePlanOfferSlug } from '@sistemazero/core/family-tier'
 import type { Logger } from '@sistemazero/core/logging'
 import { challengeAudience } from '../../domain/entitlement/challenge-courses'
 import type { AuthGateway } from '../../domain/ports/auth-gateway.port'
@@ -10,7 +11,7 @@ import {
   type RenewalReminderRepository,
 } from '../../domain/ports/renewal-reminder-repository.port'
 
-import { accessEndedLink } from './send-access-ended-messages.service'
+import { accessEndedLink, kidsPlansLink } from './send-access-ended-messages.service'
 
 export interface RenewalReminderOptions {
   /** Janela: lembra quando faltam ≤ N dias p/ o vencimento (default 7). */
@@ -50,6 +51,21 @@ function lifecycleIdempotencyKey(
 function ddmmyyyy(expiresAt: Date): string {
   const key = expiresOnKey(expiresAt)
   return `${key.slice(8, 10)}/${key.slice(5, 7)}/${key.slice(0, 4)}`
+}
+
+/**
+ * O link do lembrete de renovação. O plano pelo código (lote 15) renova SÓ pela tela Planos do
+ * Kids (a origem `family-plan` confere a elegibilidade); o `/renovar` do funil recusa essa oferta e
+ * caía na home. As outras ofertas seguem no `/renovar?oferta=` de sempre.
+ */
+export function renewalLink(
+  opts: Pick<RenewalReminderOptions, 'funnelUrl' | 'kidsUrl'>,
+  offerSlug: string | null,
+): string {
+  if (isCodePlanOfferSlug(offerSlug)) return kidsPlansLink(opts.kidsUrl)
+  return offerSlug
+    ? `${opts.funnelUrl}/renovar?oferta=${encodeURIComponent(offerSlug)}`
+    : `${opts.funnelUrl}/renovar`
 }
 
 function ddmmyyyySaoPaulo(expiresAt: Date): string {
@@ -121,9 +137,7 @@ export class SendRenewalRemindersService {
         const nome = identity.firstName || 'Aluno(a)'
         const produto = first.productName ?? 'seu plano'
         const oferta = first.offerSlug
-        const link = oferta
-          ? `${this.opts.funnelUrl}/renovar?oferta=${encodeURIComponent(oferta)}`
-          : `${this.opts.funnelUrl}/renovar`
+        const link = renewalLink(this.opts, oferta)
 
         await this.messaging.sendEmail({
           templateKey: 'renewal-reminder',

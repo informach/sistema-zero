@@ -47,6 +47,7 @@
     "./skills": "./src/skills/index.ts",
     "./institutions": "./src/institutions/index.ts",
     "./family-tier": "./src/family-tier/index.ts",
+    "./family-plan": "./src/family-plan/index.ts",
     "./profiles": "./src/profiles/index.ts",
     "./morada": "./src/morada/index.ts",
     "./morada/schema": "./src/morada/schema.ts"

@@ -204,6 +204,12 @@ export interface EnrollmentRepository {
   /** Por id, sem filtro de conta (o S2S do funil confere a conta depois). */
   findWithContext(enrollmentId: string): Promise<EnrollmentWithContext | null>
   /**
+   * O preço do código (lote 15): as inscrições `confirmada` ou `aguardando_crianca` DESTA conta
+   * (filtro de autorização), com a instituição, em ordem de confirmação (a mais antiga primeiro).
+   * Quem chama confere se a instituição vende o plano pelo código.
+   */
+  listCodePlanCandidates(accountId: string, limit: number): Promise<EnrollmentWithContext[]>
+  /**
    * Confirma (passo 5a): `aguardando_pagamento` ou `aguardando_crianca` → `confirmada`, com o
    * perfil, o vínculo, `child_ref = profile:<id>` e o nascimento apagado, mais a linha do plano, na
    * mesma transação. `null` quando a inscrição não estava num desses estados (quem chama relê).

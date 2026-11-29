@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { subscriptionPlan } from './fixtures/family-plan-options'
 
 /**
  * A situação da inscrição pelo código e a tela "pronto" (Famílias e Escolas, lote 14; tela B4 e a
@@ -28,6 +29,7 @@ mock.module('next/navigation', () => ({
 const { InscricaoStatusClient } = await import(
   '../src/app/pais/inscricao/[id]/inscricao-status-client'
 )
+const { lastCodePlanFrom } = await import('../src/lib/codigo-inscricao')
 
 const ENROLLMENT_ID = '70000000-0000-4000-8000-000000000014'
 const PROFILE_ID = '80000000-0000-4000-8000-000000000014'
@@ -46,6 +48,7 @@ function enrollment(over: Partial<InstitutionEnrollmentView> = {}): InstitutionE
     institutionKind: 'clinica',
     status: 'confirmada',
     payable: false,
+    institutionSellsCodePlan: true,
     child: { profileId: PROFILE_ID, name: 'Theo' },
     grade: null,
     professionalName: 'Camila L.',
@@ -277,5 +280,55 @@ describe('lote 14: as outras situações da inscrição', () => {
       screen.queryByText('O acompanhamento da Clínica Girassol foi encerrado em 30/11/2026.') !==
         null,
     ).toBe(true)
+  })
+})
+
+describe('lote 15: encerrar a última inscrição com o plano pelo código', () => {
+  test('a janela ganha a frase da regra adotada 31; o plano não é cancelado', () => {
+    render(
+      <InscricaoStatusClient
+        enrollment={enrollment()}
+        parentFirstName="Marina"
+        profiles={[]}
+        course={course}
+        maxProfiles={2}
+        lastCodePlan={{ kind: 'subscription' }}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar o acompanhamento' }))
+    const dialog = screen.getByRole('dialog', {
+      name: 'Encerrar o acompanhamento da Clínica Girassol?',
+    })
+    const text = dialog.textContent ?? ''
+    expect(text).toContain('O plano da família continua como está')
+    expect(text).toContain(
+      'Sem outra inscrição, você não consegue assinar de novo nem renovar pelo preço do código. A mensal continua até você cancelar, em Conta.',
+    )
+  })
+  test('a mensal do código já cancelada: "vale até <data>", nunca "continua até você cancelar"', () => {
+    render(
+      <InscricaoStatusClient
+        enrollment={enrollment()}
+        parentFirstName="Marina"
+        profiles={[]}
+        course={course}
+        maxProfiles={2}
+        lastCodePlan={lastCodePlanFrom(subscriptionPlan('code', { renewing: false }))}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar o acompanhamento' }))
+    const dialog = screen.getByRole('dialog', {
+      name: 'Encerrar o acompanhamento da Clínica Girassol?',
+    })
+    const text = dialog.textContent ?? ''
+    expect(text).toContain(
+      'Sem outra inscrição, você não consegue assinar de novo nem renovar pelo preço do código. O plano pago vale até 3 de outubro de 2026.',
+    )
+    expect(text.includes('A mensal continua até você cancelar')).toBe(false)
+  })
+  test('sem ser a última (ou sem o plano pelo código), a janela fica como era', () => {
+    show(enrollment())
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar o acompanhamento' }))
+    expect(page().includes('Sem outra inscrição')).toBe(false)
   })
 })

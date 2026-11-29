@@ -5,11 +5,18 @@ import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { createFunnelRepo } from '../../src/db/repo'
-import { schema } from '../../src/db/schema'
+import { planChanges, schema } from '../../src/db/schema'
 import { clearOfferCache } from '../../src/server/catalog'
+import { makeCompletePlanChanges } from '../../src/server/family-plan'
 import { handleMemberCommerce, type MemberCommerceDeps } from '../../src/server/member-commerce'
 import { FAMILY_PLAN_CLAIM_KEY } from '../../src/server/member-commerce-plan-group'
-import { createMemberCommerceStore } from '../../src/server/member-commerce-store'
+import {
+  createMemberCommerceStore,
+  createPlanChangeStore,
+  type NewPlanChange,
+} from '../../src/server/member-commerce-store'
+import { makeGrantMembers } from '../../src/server/members-grant'
+import { clearPrimaryOfferCache } from '../../src/server/page-offer'
 import { createFakeGateway } from '../fakes/fake-gateway'
 
 // Somente banco isolado explicitamente fornecido, nunca DATABASE_URL da aplicação.
@@ -566,4 +573,511 @@ describe.skipIf(!url)('comércio autenticado com PostgreSQL real e pool de uma c
     const [row] = await sql`select origin from funil.leads where id = ${id}`
     expect(row?.origin).toEqual({ version: 1, code: null, place: 'pais-curso-fechado' })
   })
+  // ── Lote 15: a troca de plano (`funil.plan_changes`) ─────────────────────────────────────────
+
+  const planRow = (accountId: string, over: Partial<NewPlanChange> = {}): NewPlanChange => ({
+    accountId,
+    status: 'scheduled' as const,
+    mode: 'scheduled' as const,
+    reason: 'downgrade' as const,
+    fromSku: 'comunidade-dos-criadores' as const,
+    toSku: 'plano-familia-codigo' as const,
+    fromOfferSlug: 'comunidade-dos-criadores-mensal',
+    toOfferSlug: 'plano-familia-codigo-mensal',
+    toOfferId: crypto.randomUUID(),
+    fromKind: 'subscription' as const,
+    fromSubscriptionId: crypto.randomUUID(),
+    fromPaidUntil: new Date('2026-10-03T03:00:00.000Z'),
+    toPriceCents: 6990,
+    availableOn: '2026-10-03',
+    oldCancel: 'confirmed' as const,
+    contactName: 'Ana Souza',
+    contactEmail: 'pg-plano@example.test',
+    ...over,
+  })
+
+  test('lote 15: o índice único parcial (um pedido aberto por conta) e os CHECKs do vocabulário', async () => {
+    const store = createMemberCommerceStore(db)
+    const accountId = crypto.randomUUID()
+    const first = await store.withProductLock(accountId, FAMILY_PLAN_CLAIM_KEY, (unit) =>
+      unit.planChanges.insert(planRow(accountId)),
+    )
+    expect(first?.status).toBe('scheduled')
+    // O segundo aberto da mesma conta: o índice recusa (ON CONFLICT DO NOTHING → null).
+    const second = await store.withProductLock(accountId, FAMILY_PLAN_CLAIM_KEY, (unit) =>
+      unit.planChanges.insert(planRow(accountId, { status: 'paying' })),
+    )
+    expect(second).toBeNull()
+    // Encerrado não conta: depois de desistir, outro pedido entra.
+    expect(
+      await store.planChanges.transition(
+        first?.id ?? '',
+        { status: ['scheduled'] },
+        { status: 'canceled' },
+      ),
+    ).not.toBeNull()
+    const third = await store.withProductLock(accountId, FAMILY_PLAN_CLAIM_KEY, (unit) =>
+      unit.planChanges.insert(planRow(accountId, { status: 'scheduling' })),
+    )
+    expect(third?.status).toBe('scheduling')
+    expect((await store.planChanges.open(accountId))?.id).toBe(third?.id ?? '')
+    // Duas réplicas ao mesmo tempo, conta nova: um pedido só.
+    const racing = crypto.randomUUID()
+    const raced = await Promise.all([
+      createMemberCommerceStore(db).withProductLock(racing, FAMILY_PLAN_CLAIM_KEY, (unit) =>
+        unit.planChanges.insert(planRow(racing)),
+      ),
+      createMemberCommerceStore(replicaDb).withProductLock(racing, FAMILY_PLAN_CLAIM_KEY, (unit) =>
+        unit.planChanges.insert(planRow(racing)),
+      ),
+    ])
+    expect(raced.filter((row) => row !== null)).toHaveLength(1)
+    // Os CHECKs: vocabulário, 1ª cobrança só na troca na hora (≥ R$ 3 e < preço com crédito) e o dia
+    // só no pedido guardado.
+    const bad = [
+      { status: 'perdido' },
+      { reason: 'qualquer' },
+      { toSku: 'curso' },
+      { oldCancel: 'talvez' },
+      { mode: 'now', availableOn: null },
+      {
+        mode: 'now',
+        availableOn: null,
+        firstChargeCents: 200,
+        creditCents: 6790,
+        toPriceCents: 6990,
+      },
+      {
+        mode: 'now',
+        availableOn: null,
+        firstChargeCents: 6990,
+        creditCents: 10,
+        toPriceCents: 6990,
+      },
+      { availableOn: null },
+      { firstChargeCents: 500 },
+      { creditCents: 100 },
+    ]
+    for (const over of bad) {
+      const values = planRow(crypto.randomUUID(), {
+        status: 'canceled',
+        ...over,
+      } as unknown as Partial<NewPlanChange>)
+      let refused = false
+      try {
+        await db.insert(planChanges).values(values as typeof planChanges.$inferInsert)
+      } catch {
+        refused = true
+      }
+      expect({ over, refused }).toEqual({ over, refused: true })
+    }
+    const ok = await db
+      .insert(planChanges)
+      .values(
+        planRow(crypto.randomUUID(), {
+          status: 'paying',
+          mode: 'now',
+          reason: 'upgrade',
+          availableOn: null,
+          firstChargeCents: 2710,
+          creditCents: 6990,
+          toPriceCents: 9700,
+          oldCancel: 'pending',
+        }) as typeof planChanges.$inferInsert,
+      )
+      .returning()
+    expect(ok[0]?.firstChargeCents).toBe(2710)
+  }, 30_000)
+
+  test('lote 15: transições condicionais, conclusão atômica por lead e a devolução da compra parada', async () => {
+    const store = createMemberCommerceStore(db)
+    const accountId = crypto.randomUUID()
+    const leadNow = crypto.randomUUID()
+    const [now] = await db
+      .insert(planChanges)
+      .values(
+        planRow(accountId, {
+          status: 'paying',
+          mode: 'now',
+          reason: 'upgrade',
+          availableOn: null,
+          firstChargeCents: 2710,
+          creditCents: 6990,
+          toPriceCents: 9700,
+          oldCancel: 'pending',
+          newLeadId: leadNow,
+        }) as typeof planChanges.$inferInsert,
+      )
+      .returning()
+    // Revisão do lote 15: a própria linha `paying` reaproveitada recebe a cotação de agora; os
+    // CHECKs seguem valendo na atualização (1ª cobrança ≥ R$ 3 e < preço com crédito).
+    expect(
+      await store.planChanges.transition(
+        now?.id ?? '',
+        { status: ['paying'] },
+        { creditCents: 6757, firstChargeCents: 2943, toPriceCents: 9700 },
+      ),
+    ).toMatchObject({ creditCents: 6757, firstChargeCents: 2943 })
+    let refusedUpdate = false
+    try {
+      await store.planChanges.transition(
+        now?.id ?? '',
+        { status: ['paying'] },
+        { creditCents: 9500, firstChargeCents: 200 },
+      )
+    } catch {
+      refusedUpdate = true
+    }
+    expect(refusedUpdate).toBe(true)
+    // Duas conclusões ao mesmo tempo (o webhook e a consulta da tela): só uma vence.
+    const done = await Promise.all([
+      createPlanChangeStore(db).completeForLead(leadNow, new Date()),
+      createPlanChangeStore(replicaDb).completeForLead(leadNow, new Date()),
+    ])
+    expect(done.filter((row) => row !== null)).toHaveLength(1)
+    expect((await store.planChanges.get(now?.id ?? '', accountId))?.status).toBe('completed')
+    // A transição só vale no estado pedido.
+    expect(
+      await store.planChanges.transition(
+        now?.id ?? '',
+        { status: ['scheduled'] },
+        { status: 'canceled' },
+      ),
+    ).toBeNull()
+    expect(
+      await store.planChanges.transition(
+        now?.id ?? '',
+        { oldCancel: ['pending'] },
+        { oldCancel: 'confirmed', cancelAttempts: 1 },
+      ),
+    ).toMatchObject({ oldCancel: 'confirmed', cancelAttempts: 1 })
+    // Só soltar a reivindicação não mexe em `updated_at` (o relógio das esperas do ciclo).
+    const before = (await store.planChanges.get(now?.id ?? '', accountId))?.updatedAt.getTime()
+    await store.planChanges.transition(now?.id ?? '', {}, { leaseUntil: null })
+    expect((await store.planChanges.get(now?.id ?? '', accountId))?.updatedAt.getTime()).toBe(
+      before,
+    )
+    // A compra que não sai: a troca na hora fecha (a antiga fica), o pedido guardado volta.
+    const other = crypto.randomUUID()
+    const leadA = crypto.randomUUID()
+    const leadB = crypto.randomUUID()
+    const [a] = await db
+      .insert(planChanges)
+      .values(
+        planRow(other, {
+          status: 'paying',
+          mode: 'now',
+          reason: 'upgrade',
+          availableOn: null,
+          firstChargeCents: 2710,
+          creditCents: 6990,
+          toPriceCents: 9700,
+          oldCancel: 'pending',
+          newLeadId: leadA,
+        }) as typeof planChanges.$inferInsert,
+      )
+      .returning()
+    const [b] = await db
+      .insert(planChanges)
+      .values(
+        planRow(crypto.randomUUID(), {
+          status: 'paying',
+          oldCancel: 'requested',
+          newLeadId: leadB,
+        }),
+      )
+      .returning()
+    await store.planChanges.releasePaying(leadA)
+    await store.planChanges.releasePaying(leadB)
+    const rows =
+      await sql`select id, status, old_cancel, new_lead_id from funil.plan_changes where id in (${a?.id ?? ''}, ${b?.id ?? ''})`
+    const byId = new Map(rows.map((row) => [row.id, row]))
+    expect(byId.get(a?.id)).toMatchObject({
+      status: 'canceled',
+      old_cancel: 'not-needed',
+      new_lead_id: leadA,
+    })
+    expect(byId.get(b?.id)).toMatchObject({
+      status: 'scheduled',
+      old_cancel: 'requested',
+      new_lead_id: leadB,
+    })
+    expect((await store.planChanges.byNewLead(leadA))?.id).toBe(a?.id ?? '')
+  }, 30_000)
+
+  test('lote 15: o ciclo reivindica com FOR UPDATE SKIP LOCKED e lease; o lembrete pelo dia de São Paulo; o pedido vence', async () => {
+    const store = createPlanChangeStore(db)
+    const accountId = crypto.randomUUID()
+    const [ready] = await db
+      .insert(planChanges)
+      .values(planRow(accountId, { availableOn: '2026-10-03' }))
+      .returning()
+    const input = {
+      now: new Date('2026-10-03T12:00:00.000Z'),
+      today: '2026-10-03',
+      emailsDue: true,
+      leaseMs: 300_000,
+      schedulingStaleMs: 120_000,
+      payingStaleMs: 1_800_000,
+      limit: 500,
+    }
+    const mine = (rows: { id: string }[]) => rows.filter((row) => row.id === ready?.id)
+    // Outra réplica segura a linha numa transação: a reivindicação PULA a linha, sem esperar.
+    let skipped: { id: string }[] = []
+    await replicaSql.begin(async (tx) => {
+      await tx`select id from funil.plan_changes where id = ${ready?.id ?? ''} for update`
+      skipped = await store.claimForCycle(input)
+    })
+    expect(mine(skipped)).toHaveLength(0)
+    // Livre: reivindica e grava o lease; a volta seguinte (dentro do lease) não pega de novo.
+    const claimed = await store.claimForCycle(input)
+    expect(mine(claimed)).toHaveLength(1)
+    expect(mine(await store.claimForCycle(input))).toHaveLength(0)
+    const [leased] =
+      await sql`select lease_until from funil.plan_changes where id = ${ready?.id ?? ''}`
+    expect(new Date(leased?.lease_until).toISOString()).toBe('2026-10-03T12:05:00.000Z')
+    // Sem os e-mails (antes das 8 h), a linha sem outro trabalho não é reivindicada.
+    await store.transition(ready?.id ?? '', {}, { leaseUntil: null })
+    expect(mine(await store.claimForCycle({ ...input, emailsDue: false }))).toHaveLength(0)
+    // O lembrete: notificado em 3/10 às 23 h de São Paulo (4/10 02 h UTC) → sai em 5/10, não em 4/10.
+    await store.transition(
+      ready?.id ?? '',
+      {},
+      { notifiedAt: new Date('2026-10-04T02:00:00.000Z'), leaseUntil: null },
+    )
+    expect(
+      mine(
+        await store.claimForCycle({
+          ...input,
+          now: new Date('2026-10-04T15:00:00.000Z'),
+          today: '2026-10-04',
+        }),
+      ),
+    ).toHaveLength(0)
+    expect(
+      mine(
+        await store.claimForCycle({
+          ...input,
+          now: new Date('2026-10-05T12:00:00.000Z'),
+          today: '2026-10-05',
+        }),
+      ),
+    ).toHaveLength(1)
+    // Vence quando o dia passou do limite (o ciclo manda hoje − 30): o próprio dia ainda vale.
+    expect(await store.expireScheduled('2026-10-03', new Date())).toBeGreaterThanOrEqual(0)
+    expect((await store.get(ready?.id ?? '', accountId))?.status).toBe('scheduled')
+    expect(await store.expireScheduled('2026-10-04', new Date())).toBeGreaterThanOrEqual(1)
+    expect((await store.get(ready?.id ?? '', accountId))?.status).toBe('expired')
+  }, 30_000)
+
+  test('lote 15: a troca na hora com pool de uma conexão; a linha entra na trava, a antiga cancelada depois', async () => {
+    clearOfferCache()
+    clearPrimaryOfferCache()
+    const gw = createFakeGateway()
+    const product = (sku: string) => ({
+      id: crypto.randomUUID(),
+      sku,
+      name: sku,
+      audience: 'kids' as const,
+      status: 'active',
+    })
+    const codeMonthly: CommerceCatalogOffer = {
+      id: crypto.randomUUID(),
+      slug: 'plano-familia-codigo-mensal',
+      name: 'Plano pelo código',
+      status: 'active',
+      isAvailable: true,
+      priceCents: 6990,
+      pricingMode: 'subscription',
+      billingIntervalMonths: 1,
+      installmentsMax: null,
+      accessMode: 'billing_cycle',
+      accessDurationValue: null,
+      accessDurationUnit: null,
+      product: product('plano-familia-codigo'),
+      content: { paymentMethods: ['card'] },
+      includes: [],
+    }
+    const community: CommerceCatalogOffer = {
+      ...codeMonthly,
+      id: crypto.randomUUID(),
+      slug: 'comunidade-dos-criadores-mensal',
+      name: 'Comunidade',
+      priceCents: 9700,
+      product: product('comunidade-dos-criadores'),
+      content: null,
+    }
+    const byRef = new Map(
+      [codeMonthly, community].flatMap((offer) => [
+        [offer.slug, offer],
+        [offer.id, offer],
+      ]),
+    )
+    gw.gateway.getOffer = async (ref) =>
+      byRef.has(ref) ? { status: 200, body: byRef.get(ref) } : { status: 404, body: null }
+    for (const offer of [codeMonthly, community])
+      gw.setOfferConfig(offer.slug, {
+        priceCents: offer.priceCents,
+        pricingMode: 'subscription',
+        billingIntervalMonths: 1,
+        productSku: offer.product.sku,
+      })
+    const account = {
+      userId: crypto.randomUUID(),
+      email: 'pg-troca@example.test',
+      name: 'Ana Souza',
+      audience: 'kids',
+    }
+    const oldSub = crypto.randomUUID()
+    const paidPayment = crypto.randomUUID()
+    gw.gateway.getCommerceAccess = async () => ({
+      status: 200,
+      body: {
+        items: [
+          {
+            productId: crypto.randomUUID(),
+            offerId: codeMonthly.id,
+            subscriptionId: oldSub,
+            expiresAt: '2026-10-06T03:00:00.000Z',
+            grantedAt: '2026-09-03T03:00:00.000Z',
+            accessType: 'all_kids_courses',
+            kind: 'paid',
+          },
+        ],
+      },
+    })
+    gw.gateway.getSubscription = async (id) =>
+      id === oldSub
+        ? {
+            status: 200,
+            body: {
+              id: oldSub,
+              status: 'ACTIVE',
+              intervalMonths: 1,
+              amountInCents: '6990',
+              card: { brand: 'visa', last4: '4321' },
+              cancelRequestedAt: null,
+              billing: {
+                nextExecution: '2026-10-03',
+                scheduleObservedAt: null,
+                paidPeriod: {
+                  startsAt: '2026-09-03T03:00:00.000Z',
+                  endsAt: '2026-10-03T03:00:00.000Z',
+                },
+                paidCycle: { paymentId: paidPayment, amountInCents: 6990, paidAt: null },
+              },
+              pendingOperation: null,
+            },
+          }
+        : { status: 404, body: null }
+    let subs = 0
+    gw.gateway.createSubscription = async (input, idempotencyKey) => {
+      gw.calls.createSubscription.push({ input, idempotencyKey })
+      subs++
+      return {
+        status: 201,
+        body: {
+          id: `sub-pg-${subs}`,
+          status: 'ACTIVE',
+          firstPayment: { id: `c1000000-0000-4000-8000-00000000000${subs}`, status: 'PAID' },
+        },
+      }
+    }
+    const repo = createFunnelRepo(db)
+    // A compra antiga: o lead dono da reivindicação do grupo.
+    const { id: oldLead } = await repo.createLead('kids/member-commerce')
+    await repo.updateLead(oldLead, {
+      buyerUserId: account.userId,
+      offerRef: codeMonthly.slug,
+      subscriptionId: oldSub,
+      paymentId: paidPayment,
+      paidAt: new Date('2026-09-03T03:00:00.000Z'),
+      membersGrantedAt: new Date('2026-09-03T03:00:01.000Z'),
+    })
+    await sql`insert into funil.member_product_claims (account_id, product_id, checkout_id, lead_id) values (${account.userId}, ${FAMILY_PLAN_CLAIM_KEY}, ${crypto.randomUUID()}, ${oldLead})`
+    const store = createMemberCommerceStore(db)
+    const grantMembers = makeGrantMembers({
+      gateway: gw.gateway,
+      resolveOffer: () => null,
+      repo,
+      afterGrant: makeCompletePlanChanges({
+        gateway: gw.gateway,
+        store,
+        now: () => new Date('2026-09-03T15:00:00.000Z'),
+      }),
+    })
+    const deps: MemberCommerceDeps = {
+      internalToken: 'test',
+      store,
+      repo,
+      gateway: gw.gateway,
+      checkout: { grantMembers },
+      funnelUrl: 'https://example.test',
+      termsForOffer: () => ({ url: 'https://example.test/termos', version: 'pg' }),
+      now: () => new Date('2026-09-03T15:00:00.000Z'),
+    }
+    const call = async (body: Record<string, unknown>, action: string) =>
+      handleMemberCommerce(
+        new Request('http://localhost', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-internal-token': 'test' },
+          body: JSON.stringify({ account, ...body }),
+        }),
+        action,
+        deps,
+      )
+    const origin = { kind: 'family-plan', offerRef: community.slug }
+    const opened = await (await call({ origin, offerRef: community.slug }, 'inspect')).json()
+    expect(opened.planChange).toMatchObject({ firstChargeCents: 2710, creditCents: 6990 })
+    const paid = await call(
+      {
+        origin,
+        offerRef: community.slug,
+        checkoutId: opened.checkoutId,
+        data: {
+          method: 'card',
+          acceptedTerms: true,
+          termsVersion: 'pg',
+          token: 'token',
+          brand: 'visa',
+          last4: '1111',
+          contact: { cpf: '52998224725', telefone: '11988887777' },
+          birth: '1990-05-10',
+          address: {
+            street: 'Rua das Flores',
+            number: '100',
+            neighborhood: 'Centro',
+            zipcode: '01001000',
+            city: 'São Paulo',
+            state: 'SP',
+          },
+          expectedPriceCents: 2710,
+        },
+      },
+      'pay',
+    )
+    expect(paid.status).toBe(200)
+    expect(subs).toBe(1)
+    expect(gw.calls.createSubscription[0]?.input).toMatchObject({
+      amountInCents: 9700,
+      firstChargeAmountInCents: 2710,
+    })
+    const rows =
+      await sql`select status, mode, old_cancel, credit_cents, first_charge_cents, from_subscription_id, from_lead_id from funil.plan_changes where account_id = ${account.userId}`
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      status: 'completed',
+      mode: 'now',
+      old_cancel: 'confirmed',
+      credit_cents: 6990,
+      first_charge_cents: 2710,
+      from_subscription_id: oldSub,
+      from_lead_id: oldLead,
+    })
+    expect(gw.calls.planChangeCancels.map((c) => c.id)).toEqual([oldSub])
+    // A reivindicação do grupo passou à compra nova.
+    const claims =
+      await sql`select checkout_id from funil.member_product_claims where account_id = ${account.userId}`
+    expect(claims.map((row) => row.checkout_id)).toEqual([opened.checkoutId])
+  }, 30_000)
 })

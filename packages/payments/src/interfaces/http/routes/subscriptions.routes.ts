@@ -7,7 +7,7 @@ import { ValidationError } from '../../../domain/shared/errors'
 import { sha256Hex } from '../../../infrastructure/security/hash'
 import type { RateLimiter } from '../../../infrastructure/security/rate-limiter'
 import { type AuthDeps, authenticateConsumer } from '../auth'
-import { CreateSubscriptionBody } from '../dtos'
+import { CancelSubscriptionForPlanChangeBody, CreateSubscriptionBody } from '../dtos'
 import { PayloadTooLargeError, TooManyRequestsError } from '../errors'
 import { getRawBody, isOversizeBody } from '../raw-body'
 
@@ -24,6 +24,11 @@ const UUID_PATTERN = '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 /**
  * Rotas de assinatura. Mesmo `derive` de autenticação das rotas de pagamento
  * (IP allowlist + HMAC) — só sistemas autorizados chegam aqui.
+ *
+ * Lote 15 (Famílias e Escolas): `POST /:id/cancel` é a troca de plano da família cancelando a
+ * assinatura antiga (origem `PLAN_CHANGE`). Escopada pelo consumidor (404 de outro); 409
+ * `SUBSCRIPTION_CANCELLATION_PENDING` enquanto a operadora não confirma; já cancelada devolve a
+ * view (idempotente).
  */
 export function subscriptionsRoutes(deps: SubscriptionsRoutesDeps) {
   return new Elysia({ prefix: '/subscriptions' })
@@ -68,5 +73,19 @@ export function subscriptionsRoutes(deps: SubscriptionsRoutesDeps) {
       '/:id',
       ({ params, consumer }) => deps.cancelSubscription.execute(consumer.id, params.id),
       { params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }) },
+    )
+    .post(
+      '/:id/cancel',
+      ({ params, body, consumer }) =>
+        deps.cancelSubscription.executeForPlanChange(
+          consumer.id,
+          params.id,
+          body.accountId,
+          body.planChangeId,
+        ),
+      {
+        params: t.Object({ id: t.String({ pattern: UUID_PATTERN }) }),
+        body: CancelSubscriptionForPlanChangeBody,
+      },
     )
 }

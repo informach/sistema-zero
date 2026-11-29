@@ -2,6 +2,9 @@ import { createHash } from 'node:crypto'
 import { isFamilyPlanProductSku } from '@sistemazero/core/family-tier'
 import {
   CHILD_NAME_ISSUE,
+  CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
+  type CodePlanEligibilityView,
+  type CodePlanEligibleEnrollmentStatus,
   childBirthDateIssue,
   ENROLLMENT_AUTHORIZATION_VERSION,
   enrollmentAuthorization,
@@ -10,6 +13,7 @@ import {
   type InstitutionEnrollmentCheckView,
   type InstitutionEnrollmentConfirmView,
   type InstitutionEnrollmentOptionsView,
+  type InstitutionEnrollmentStatus,
   type InstitutionEnrollmentView,
   type InstitutionGrade,
   institutionCodePublicState,
@@ -53,6 +57,11 @@ import {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 /** A lista da família (`GET /institutions/enrollments`): as mais novas, até 50. */
 const LIST_LIMIT = 50
+/**
+ * Teto de inscrições lidas para o preço do código (lote 15). Uma conta tem poucas (uma aberta por
+ * criança em cada instituição); o teto só impede uma leitura sem fim.
+ */
+const CODE_PLAN_CANDIDATES_LIMIT = 200
 /** Quantas vezes uma ação relê a inscrição quando outro pedido a mudou no meio. */
 const ATTEMPTS = 3
 /** O retrato do nome da criança cabe no `varchar(80)`. */
@@ -67,6 +76,16 @@ const MESSAGES = {
   child: 'Escolha uma das crianças da sua conta.',
   upstream: 'Não foi possível concluir agora. Tente de novo em instantes.',
 } as const
+
+const CODE_PLAN_ELIGIBLE: ReadonlySet<string> = new Set<string>(
+  CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
+)
+
+function isCodePlanEligibleStatus(
+  status: InstitutionEnrollmentStatus,
+): status is CodePlanEligibleEnrollmentStatus {
+  return CODE_PLAN_ELIGIBLE.has(status)
+}
 
 /** A conta da família (responsável do Kids ou conta adulta), como a borda a injeta. */
 export interface FamilyAccount {
@@ -133,6 +152,7 @@ export function enrollmentView(ctx: EnrollmentWithContext): InstitutionEnrollmen
     institutionKind: ctx.institution.kind,
     status: e.status,
     payable: checkReason(ctx) === null,
+    institutionSellsCodePlan: institutionSellsCodePlan(ctx.institution),
     child: { profileId: e.profileId, name: e.childName },
     grade: e.grade,
     professionalName: e.professionalName,
@@ -557,6 +577,42 @@ export class InstitutionEnrollmentService {
       payable: reason === null,
       reason,
     }
+  }
+
+  /**
+   * O preço do código na tela Planos (lote 15, regra adotada 30): a conta é elegível com ao menos
+   * uma inscrição `confirmada` ou `aguardando_crianca` numa instituição que vende o plano pelo
+   * código agora (`institutionSellsCodePlan`: em uso e com `codigo`). O código desativado depois
+   * NÃO tira o preço (a situação do código não entra). Só a conta pedida: a leitura filtra por ela.
+   */
+  async codePlanEligibility(input: { accountId: string }): Promise<CodePlanEligibilityView> {
+    if (!UUID.test(input.accountId)) throw new EnrollmentRequestError()
+    const candidates = await this.deps.repo.listCodePlanCandidates(
+      input.accountId.toLowerCase(),
+      CODE_PLAN_CANDIDATES_LIMIT,
+    )
+    const institutions: CodePlanEligibilityView['institutions'] = []
+    const enrollments: CodePlanEligibilityView['enrollments'] = []
+    const seen = new Set<string>()
+    for (const ctx of candidates) {
+      const e = ctx.enrollment
+      if (!isCodePlanEligibleStatus(e.status) || !institutionSellsCodePlan(ctx.institution))
+        continue
+      enrollments.push({
+        id: e.id,
+        institutionId: e.institutionId,
+        status: e.status,
+        profileId: e.profileId,
+      })
+      if (seen.has(ctx.institution.id)) continue
+      seen.add(ctx.institution.id)
+      institutions.push({
+        id: ctx.institution.id,
+        name: ctx.institution.name,
+        kind: ctx.institution.kind,
+      })
+    }
+    return { eligible: enrollments.length > 0, institutions, enrollments }
   }
 
   private plan(input: ConfirmEnrollmentRequest): EnrollmentPlanInput {

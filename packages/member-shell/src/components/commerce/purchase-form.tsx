@@ -1,5 +1,6 @@
 'use client'
 import type { CommerceCatalogOffer, CommerceContact } from '@sistemazero/core/commerce'
+import type { FamilyPlanCheckoutChange } from '@sistemazero/core/family-plan'
 import { Button } from '@sistemazero/ui/button'
 import {
   cardLengthFor,
@@ -18,6 +19,7 @@ import { Check, CreditCard, Lock, ShieldCheck, Users } from 'lucide-react'
 import { type FormEvent, type ReactNode, useId, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
 import type { CommerceAddress, PurchaseView } from '../../lib/commerce'
+import { readPlanChange } from '../../lib/family-plans'
 import {
   accessText,
   annualSavingsCents,
@@ -25,12 +27,14 @@ import {
   guaranteeText,
   intervalText,
   isRecurring,
+  longDayText,
   money,
   oneTimeItemLabel,
   payButtonText,
   paymentMethodNote,
   pixAllowed,
   pixNoteText,
+  planChangePayButtonText,
   planChoiceNote,
   planMonths,
   planName,
@@ -100,21 +104,25 @@ export function SectionTitle({ children, id }: { children: ReactNode; id?: strin
 
 /**
  * O resumo ao lado do formulário (Canvas: "Resumo" na assinatura, "Você está comprando" no curso).
- * Preço, garantia, prazo e perfis vêm todos da oferta.
+ * Preço, garantia, prazo e perfis vêm todos da oferta. Na troca na hora da tela Planos (lote 15),
+ * "Hoje" é a primeira cobrança que o funil calculou (o preço menos o crédito do plano atual) e
+ * "Depois" é a recorrente cheia, a partir de `recurringFrom`.
  */
 export function OrderSummary({
   offer,
   method,
   coupon,
   imageUrl,
+  planChange,
 }: {
   offer: CommerceCatalogOffer
   method: 'pix' | 'card'
   coupon?: CouponQuote | null
   imageUrl?: string
+  planChange?: FamilyPlanCheckoutChange | null
 }) {
   const recurring = isRecurring(offer)
-  const total = coupon?.finalPriceCents ?? offer.priceCents
+  const total = planChange?.firstChargeCents ?? coupon?.finalPriceCents ?? offer.priceCents
   const access = accessText(offer)
   const guarantee = guaranteeText(offer)
   const profiles = profilesText(offer)
@@ -167,10 +175,28 @@ export function OrderSummary({
             )}
           </div>
         ) : null}
-        <div className="flex justify-between gap-3 border-border border-t pt-2.5 font-extrabold text-lg">
-          <span>{recurring ? 'Total hoje' : 'Total'}</span>
-          <span>{money(total)}</span>
-        </div>
+        {planChange ? (
+          <>
+            <div className="flex justify-between gap-3 border-border border-t pt-2.5 font-extrabold text-lg">
+              <span>Hoje</span>
+              <span>{money(total)}</span>
+            </div>
+            {planChange.creditCents > 0 ? (
+              <span className="text-muted-foreground text-[13px]">
+                Com desconto de {money(planChange.creditCents)} do seu plano atual.
+              </span>
+            ) : null}
+            <span className="font-bold text-[15px]">
+              Depois: {money(planChange.listPriceCents)} {intervalText(offer)}, a partir de{' '}
+              {longDayText(planChange.recurringFrom)}
+            </span>
+          </>
+        ) : (
+          <div className="flex justify-between gap-3 border-border border-t pt-2.5 font-extrabold text-lg">
+            <span>{recurring ? 'Total hoje' : 'Total'}</span>
+            <span>{money(total)}</span>
+          </div>
+        )}
         <span className="text-muted-foreground text-[13px]">{renewalText(offer, method)}</span>
       </div>
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm leading-snug">
@@ -246,7 +272,9 @@ export function PurchaseForm({
   const id = useId()
   const offer = view.offer
   const recurring = isRecurring(offer)
-  const canPix = pixAllowed(offer)
+  // A troca na hora (lote 15) é só no cartão: a assinatura nova sai com a primeira cobrança menor.
+  const planChange = readPlanChange(view.planChange)
+  const canPix = pixAllowed(offer) && !planChange
   // Lote 13: a oferta pode limitar o meio (o plano de 6 meses só no Pix). O servidor confere.
   const canCard = cardAllowed(offer)
   const paymentNote = paymentMethodNote(offer)
@@ -272,7 +300,8 @@ export function PurchaseForm({
   const [couponError, setCouponError] = useState('')
   const [applying, setApplying] = useState(false)
   const submitting = useRef(false)
-  const total = coupon?.finalPriceCents ?? offer.priceCents
+  // Na troca na hora, o valor de hoje é a primeira cobrança do funil (vai como `expectedPriceCents`).
+  const total = planChange?.firstChargeCents ?? coupon?.finalPriceCents ?? offer.priceCents
   // O plano mais longo primeiro (o anual antes do mensal, os 6 meses antes do mensal).
   const plans = [...(view.plans ?? [])].sort((a, b) => planMonths(b) - planMonths(a))
   // A escolha é de PLANO: só aparece quando um dos dois é assinatura (o mensal e o anual, ou o mensal
@@ -280,7 +309,8 @@ export function PurchaseForm({
   // como antes do lote 13 (os cursos avulsos também têm prazo fixo, por isso o prazo não decide).
   const showPlanChoice = plans.length > 1 && plans.some(isRecurring)
   const savings = annualSavingsCents(plans)
-  const allowsCoupon = !recurring && offer.content?.allowsCoupon === true && Boolean(onQuote)
+  const allowsCoupon =
+    !recurring && !planChange && offer.content?.allowsCoupon === true && Boolean(onQuote)
   const installmentsMax = offer.installmentsMax ?? 1
   const missing = (key: keyof typeof contactLabels) =>
     key === 'cpf'
@@ -816,10 +846,20 @@ export function PurchaseForm({
           disabled={working || !accepted}
           className="h-[52px] w-full rounded-full font-extrabold text-base"
         >
-          {busy || tokenizing ? 'Processando…' : payButtonText(offer, method, total)}
+          {busy || tokenizing
+            ? 'Processando…'
+            : planChange
+              ? planChangePayButtonText(total)
+              : payButtonText(offer, method, total)}
         </Button>
       </form>
-      <OrderSummary offer={offer} method={method} coupon={coupon} imageUrl={imageUrl} />
+      <OrderSummary
+        offer={offer}
+        method={method}
+        coupon={coupon}
+        imageUrl={imageUrl}
+        planChange={planChange}
+      />
     </div>
   )
 }

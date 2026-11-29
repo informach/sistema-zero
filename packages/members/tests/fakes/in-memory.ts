@@ -301,6 +301,30 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
       .map((s) => EntitlementAggregate.restore(cloneState(s)))
   }
 
+  /** Mirror do SQL: compra ativa de prazo fixo da mesma oferta; o maior fim. */
+  async latestActiveFixedExpiry(
+    userId: string,
+    offerSlug: string,
+    now: Date,
+    excludeSourceId?: string,
+  ): Promise<Date | null> {
+    let latest: Date | null = null
+    for (const s of this.byId.values()) {
+      if (
+        s.userId !== userId ||
+        s.sourceKind !== 'payment' ||
+        s.expiresAt === null ||
+        !isActive(s, now) ||
+        s.snapshot.offerSlug !== offerSlug ||
+        s.snapshot.accessPolicy?.mode !== 'fixed' ||
+        (excludeSourceId !== undefined && s.sourceId === excludeSourceId)
+      )
+        continue
+      if (!latest || s.expiresAt > latest) latest = s.expiresAt
+    }
+    return latest ? new Date(latest) : null
+  }
+
   /** Mirror do SQL: agrupa por user_id, filtra membership por HAVING, ordena/pagina. */
   async listMembers(filter: ListMembersFilter, now: Date): Promise<ListMembersResult> {
     const groups = new Map<string, EntitlementState[]>()

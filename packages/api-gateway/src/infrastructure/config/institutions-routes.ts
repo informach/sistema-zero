@@ -302,6 +302,16 @@ export function institutionsGateway(opts: {
         timeoutMs: 20_000,
         rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
+      // Lote 15: o preço do código da conta (tela Planos e a cobrança pela origem `family-plan`).
+      // O funil lê a cada `plan-options` e confere de novo antes de cobrar: o teto é o disjuntor do
+      // agregado (o funil é um principal só).
+      {
+        ...doFunil,
+        id: 'institutions-internal-code-plan-eligibility',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/families/code-plan-eligibility',
+        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      },
       // Os perfis no auth (lote 14): criar o da criança inscrita (dentro do teto do plano) e
       // conferir o dono. Só o consumidor `institutions`, com o token interno do auth.
       {

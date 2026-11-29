@@ -1,4 +1,5 @@
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
+import type { FamilyPlanCurrent } from '@sistemazero/core/family-plan'
 import {
   type InstitutionEnrollmentView,
   type InstitutionKind,
@@ -185,10 +186,20 @@ export function planCardItems(input: {
 }
 
 /**
- * "Já tem o plano da família?" (clínica e projeto) ou "Já paga os R$ 97?" (escola). Sem a frase da
- * troca para o plano pelo código ("…em Conta, na tela Planos"): a troca é do lote 15, e a tela só
- * mostra o que existe (a mesma decisão da página do funil). `signedIn`: na área dos pais o
- * responsável já entrou, e o "Entre com a sua conta" sai.
+ * A troca para o plano pelo código (lote 15, seção 9.4: a regra adotada 22 do lote 14 saiu). A
+ * mesma frase do funil (E1 e B3), no fim dos dois textos de "Já tem o plano da família?".
+ */
+export const CODE_PLAN_SWITCH_TEXT =
+  'Se preferir, pode trocar para o plano pelo código, em Conta, na tela Planos. A troca acontece no fim do período pago.'
+
+/** O passo do pagamento com a Comunidade ativa (7.5), com o link para a tela Planos. */
+export const CODE_PLAN_SWITCH_HINT =
+  'Se preferir o plano pelo código, a troca fica em Conta, na tela Planos, e acontece no fim do período pago.'
+
+/**
+ * "Já tem o plano da família?" (clínica e projeto) ou "Já paga os R$ 97?" (escola), com a frase da
+ * troca para o plano pelo código (lote 15). `signedIn`: na área dos pais o responsável já entrou, e
+ * o "Entre com a sua conta" sai.
  */
 export function alreadyHasPlan(
   kind: InstitutionKind,
@@ -200,18 +211,18 @@ export function alreadyHasPlan(
     return price
       ? {
           title: `Já paga os ${price}?`,
-          text: `Você continua nos ${price}, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais.`,
+          text: `Você continua nos ${price}, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais. ${CODE_PLAN_SWITCH_TEXT}`,
         }
       : {
           title: 'Já paga o plano completo?',
-          text: 'Você continua no plano completo, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais.',
+          text: `Você continua no plano completo, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais. ${CODE_PLAN_SWITCH_TEXT}`,
         }
   const stays = price
     ? `Quem paga ${price} continua nos ${price} e não paga nada a mais.`
     : 'Quem paga o plano completo continua nele e não paga nada a mais.'
   return {
     title: 'Já tem o plano da família?',
-    text: `${signedIn ? '' : 'Entre com a sua conta. '}Quem já tem o plano pelo código de uma escola ou instituição não paga de novo. ${stays}`,
+    text: `${signedIn ? '' : 'Entre com a sua conta. '}Quem já tem o plano pelo código de uma escola ou instituição não paga de novo. ${stays} ${CODE_PLAN_SWITCH_TEXT}`,
   }
 }
 
@@ -281,10 +292,21 @@ const ORDINAL_FEMININE: Readonly<Record<number, string>> = {
   5: 'quinta',
 }
 
-/** O recado do teto atingido (7.5). */
-export function profileLimitMessage(limit: number, profilesCount: number): string {
+/**
+ * O recado do teto atingido (7.5). Desde o lote 15 a criança a mais entra com um perfil extra, mas
+ * só quando a família pode comprá-lo agora (`canBuyExtraProfile`: plano ativo, abaixo do limite de
+ * 3, com a oferta no catálogo, pelo `plan-options`); senão, o Atendimento de antes.
+ */
+export function profileLimitMessage(
+  limit: number,
+  profilesCount: number,
+  canBuyExtraProfile: boolean,
+): string {
   const next = ORDINAL_FEMININE[limit + 1]
-  return `O plano cobre até ${limit} ${limit === 1 ? 'criança' : 'crianças'}, e a sua família já tem ${profilesCount} ${profilesCount === 1 ? 'perfil' : 'perfis'}. Escolha uma delas. ${next ? `Para uma ${next} criança` : 'Para mais uma criança'}, fale com o Atendimento.`
+  const way = canBuyExtraProfile
+    ? 'inclua um perfil extra em Conta, na tela Planos'
+    : 'fale com o Atendimento'
+  return `O plano cobre até ${limit} ${limit === 1 ? 'criança' : 'crianças'}, e a sua família já tem ${profilesCount} ${profilesCount === 1 ? 'perfil' : 'perfis'}. Escolha uma delas. ${next ? `Para uma ${next} criança` : 'Para mais uma criança'}, ${way}.`
 }
 
 /** O passo do pagamento conforme o plano da família da conta (7.5). */
@@ -357,8 +379,63 @@ export function whatInstitutionSees(enrollment: InstitutionEnrollmentView): stri
   return `${who} ${institutionPhrase(enrollment.institutionName, 'de')} vê o posto de ${child}, o plano combinado com a sua família, as aulas desse plano, com os projetos delas, e as habilidades praticadas nessas aulas. Não vê pagamentos, tempo de uso nem recados, e não conversa com ${child} pela plataforma.`
 }
 
-/** A janela de encerrar o acompanhamento (7.6). */
-export function endFollowUpTexts(enrollment: InstitutionEnrollmentView): {
+/**
+ * O plano pelo código da conta quando a inscrição é a ÚLTIMA que dá o preço do código (lote 15,
+ * regra adotada 31): a mensal que ainda renova (assinatura), o plano que vale até uma data e não
+ * renova (pago adiantado, ou a mensal já cancelada) ou o plano pelo código sem saber qual (a
+ * leitura dos planos falhou).
+ */
+export type LastCodePlanEnrollment =
+  | { kind: 'subscription' }
+  | { kind: 'until'; paidUntil: string }
+  | { kind: 'unknown' }
+
+/**
+ * O plano pelo código lido no `plan-options` (o `current`). Só a mensal que RENOVA continua "até
+ * você cancelar"; a já cancelada (`renewing: false`) vale até o fim do período pago, como o plano
+ * pago adiantado. Sem o plano pelo código ativo, `null` (a frase não entra).
+ */
+export function lastCodePlanFrom(current: FamilyPlanCurrent): LastCodePlanEnrollment | null {
+  if (current.state !== 'active' || current.sku !== 'plano-familia-codigo') return null
+  if (current.billing.kind === 'subscription' && current.billing.renewing)
+    return { kind: 'subscription' }
+  return { kind: 'until', paidUntil: current.paidUntil }
+}
+
+/** As inscrições que dão o preço do código (regra adotada 30). */
+export function givesCodePrice(enrollment: InstitutionEnrollmentView): boolean {
+  return (
+    enrollment.institutionSellsCodePlan &&
+    (enrollment.status === 'confirmada' || enrollment.status === 'aguardando_crianca')
+  )
+}
+
+/** Esta inscrição é a última da conta que dá o preço do código? */
+export function isLastCodePriceEnrollment(
+  enrollment: InstitutionEnrollmentView,
+  all: readonly InstitutionEnrollmentView[],
+): boolean {
+  return (
+    givesCodePrice(enrollment) &&
+    !all.some((other) => other.id !== enrollment.id && givesCodePrice(other))
+  )
+}
+
+/** A frase da regra adotada 31 na janela de encerrar a última inscrição (9.4). */
+export function lastCodePlanEnrollmentText(plan: LastCodePlanEnrollment): string {
+  const first =
+    'Sem outra inscrição, você não consegue assinar de novo nem renovar pelo preço do código.'
+  if (plan.kind === 'subscription') return `${first} A mensal continua até você cancelar, em Conta.`
+  if (plan.kind === 'until')
+    return `${first} O plano pago vale até ${formatLongDay(plan.paidUntil)}.`
+  return first
+}
+
+/** A janela de encerrar o acompanhamento (7.6; com a frase da regra adotada 31 desde o lote 15). */
+export function endFollowUpTexts(
+  enrollment: InstitutionEnrollmentView,
+  lastCodePlan: LastCodePlanEnrollment | null = null,
+): {
   title: string
   text: string
 } {
@@ -366,10 +443,23 @@ export function endFollowUpTexts(enrollment: InstitutionEnrollmentView): {
     enrollment.institutionKind === 'escola'
       ? institutionPhrase(enrollment.institutionName, 'sujeito')
       : (enrollment.professionalName ?? 'A equipe')
+  const base = `${who} deixa de ver o que ${enrollment.child.name} faz. O plano da família continua como está: para cancelar o plano, use Minhas compras, em Conta.`
   return {
     title: `Encerrar o acompanhamento ${institutionPhrase(enrollment.institutionName, 'de')}?`,
-    text: `${who} deixa de ver o que ${enrollment.child.name} faz. O plano da família continua como está: para cancelar o plano, use Minhas compras, em Conta.`,
+    text: lastCodePlan ? `${base} ${lastCodePlanEnrollmentText(lastCodePlan)}` : base,
   }
+}
+
+/** "3 de março de 2027" no fuso de São Paulo (o ano sempre: a frase fica numa janela de aviso). */
+function formatLongDay(iso: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return iso
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'America/Sao_Paulo',
+  }).format(date)
 }
 
 /** "29/11/2026" no fuso de São Paulo. */

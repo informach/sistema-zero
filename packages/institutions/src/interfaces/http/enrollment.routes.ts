@@ -16,7 +16,9 @@ const uuid = t.String({ minLength: 1, maxLength: 64 })
  *   `POST /enrollments` (201 criada, 200 pendente atualizada), `GET /enrollments`,
  *   `GET /enrollments/:id`, `POST /enrollments/:id/child` `{profileId}` e
  *   `POST /enrollments/:id/end` `{}`. As escritas recusam a sessão de suporte.
- * - O funil (HMAC `funnel`): `POST /internal/enrollments/check` e `/confirm`.
+ * - O funil (HMAC `funnel`): `POST /internal/enrollments/check` e `/confirm`; desde o lote 15,
+ *   `POST /internal/families/code-plan-eligibility` `{accountId}` (o preço do código da conta,
+ *   sempre só a conta pedida).
  */
 export function enrollmentRoutes(deps: {
   enrollments: InstitutionEnrollmentService
@@ -105,6 +107,11 @@ export function enrollmentRoutes(deps: {
         accountId: t.String({ format: 'uuid' }),
       }),
     })
+    .post(
+      '/internal/families/code-plan-eligibility',
+      ({ body }) => deps.enrollments.codePlanEligibility(body),
+      { body: t.Object({ accountId: t.String({ format: 'uuid' }) }) },
+    )
     .post('/internal/enrollments/confirm', ({ body }) => deps.enrollments.confirm(body), {
       body: t.Object({
         enrollmentId: t.String({ format: 'uuid' }),

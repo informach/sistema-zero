@@ -9,6 +9,7 @@ import type { SendEmailInput } from '../../src/domain/ports/messaging-gateway.po
 import {
   type AccessEndedMessagesRepository,
   type BonusDaysEntitlement,
+  type EndedCodePlanEntitlement,
   type EndedSubscriptionEntitlement,
   expiresOnKey,
   type GiftLifecycleEntitlement,
@@ -22,9 +23,11 @@ function fakeRepo(
   gifts: GiftLifecycleEntitlement[],
   ended: EndedSubscriptionEntitlement[],
   bonus: BonusDaysEntitlement[] = [],
+  codePlans: EndedCodePlanEntitlement[] = [],
 ) {
   const sent = new Set<string>()
   const windows: number[] = []
+  const codePlanWindows: number[] = []
   const repo: AccessEndedMessagesRepository = {
     async listGiftLifecycleEntitlements(_now, windowMs) {
       windows.push(windowMs)
@@ -43,11 +46,17 @@ function fakeRepo(
         (row) => !sent.has(`${row.id}|${expiresOnKey(row.expiresAt)}|gift_bonus_days`),
       )
     },
+    async listEndedCodePlans(_now, windowMs) {
+      codePlanWindows.push(windowMs)
+      return codePlans.filter(
+        (row) => !sent.has(`${row.id}|${expiresOnKey(row.endedAt)}|${row.messageKind}`),
+      )
+    },
     async markAccessEndedMessageSent(id, expiresOn, kind) {
       sent.add(`${id}|${expiresOn}|${kind}`)
     },
   }
-  return { repo, sent, windows }
+  return { repo, sent, windows, codePlanWindows }
 }
 
 function fakeAuth(identities: Record<string, AccountIdentity>): AuthGateway {
@@ -328,5 +337,78 @@ describe('SendAccessEndedMessagesService', () => {
       variables: { link: 'https://app.test/cursos' },
     })
     expect(sent.has(`e-1|${expiresOnKey(expiresAt)}|gift_bonus_days`)).toBe(true)
+  })
+})
+
+describe('fim do plano pelo código (lote 15)', () => {
+  const endedAt = new Date('2026-10-20T03:00:00Z')
+  const kids = 'https://kids.test/'
+  function run(rows: EndedCodePlanEntitlement[], kidsAppUrl: string | null = kids) {
+    const fake = fakeRepo([], [], [], rows)
+    const messaging = fakeMessaging()
+    const svc = new SendAccessEndedMessagesService(
+      fake.repo,
+      fakeAuth({ u1: identity('u1'), u2: identity('u2', '') }),
+      messaging.gateway,
+      () => NOW,
+      silentLogger,
+      { funnelUrl: FUNNEL, kidsAppUrl: kidsAppUrl ?? undefined },
+    )
+    return { ...fake, messaging, svc }
+  }
+
+  test('a mensal e os 6 meses: um e-mail por conta e origem, com o link da tela Planos', async () => {
+    const { svc, messaging, sent, codePlanWindows } = run([
+      // A mensal (os itens do plano vêm juntos: a chave-mestra e o kit).
+      {
+        id: 'm1',
+        userId: 'u1',
+        groupId: 'sub-codigo',
+        messageKind: 'code_plan_subscription_ended',
+        endedAt,
+      },
+      {
+        id: 'm2',
+        userId: 'u1',
+        groupId: 'sub-codigo',
+        messageKind: 'code_plan_subscription_ended',
+        endedAt,
+      },
+      { id: 's1', userId: 'u2', groupId: 'pix-6m', messageKind: 'code_plan_ended', endedAt },
+    ])
+    expect(await svc.runCycle()).toEqual({ sent: 2, skipped: 0, failed: 0 })
+    expect(messaging.sent.map((email) => email.templateKey)).toEqual([
+      'code-plan-ended',
+      'code-plan-ended',
+    ])
+    expect(messaging.sent[0]?.variables).toEqual({
+      nome: 'Ana',
+      link: 'https://kids.test/login/responsavel?next=%2Fpais%2Fconta%2Fplanos',
+    })
+    // Sem o primeiro nome, o responsável.
+    expect(messaging.sent[1]?.variables?.nome).toBe('Responsável')
+    expect(messaging.sent[0]?.idempotencyKey).toMatch(/^code-plan-ended:[a-f0-9]{32}$/)
+    expect(messaging.sent[0]?.idempotencyKey).not.toBe(messaging.sent[1]?.idempotencyKey)
+    expect(sent).toEqual(
+      new Set([
+        'm1|2026-10-20|code_plan_subscription_ended',
+        'm2|2026-10-20|code_plan_subscription_ended',
+        's1|2026-10-20|code_plan_ended',
+      ]),
+    )
+    expect(codePlanWindows).toEqual([ACCESS_ENDED_WINDOW_MS])
+    // Dedupe: o segundo ciclo não manda de novo.
+    expect(await svc.runCycle()).toEqual({ sent: 0, skipped: 0, failed: 0 })
+    expect(messaging.sent).toHaveLength(2)
+  })
+
+  test('sem a URL do app Kids: nada sai e nada é marcado (o próximo ciclo tenta)', async () => {
+    const { svc, messaging, sent } = run(
+      [{ id: 's1', userId: 'u1', groupId: 'pix-6m', messageKind: 'code_plan_ended', endedAt }],
+      null,
+    )
+    expect(await svc.runCycle()).toEqual({ sent: 0, skipped: 1, failed: 0 })
+    expect(messaging.sent).toHaveLength(0)
+    expect(sent.size).toBe(0)
   })
 })

@@ -63,6 +63,17 @@ export interface CheckoutDeps {
   leadId?: string
   termsVersion?: string
   expectedPriceCents?: number
+  /**
+   * Lote 15 (troca na hora, mini checkout da conta): a PRIMEIRA cobrança da assinatura nova, já com
+   * o crédito do período pago do plano trocado (`planTargetQuote` do core). Só no
+   * `prepareSubscription`: recusa cupom, confere o `expectedPriceCents` contra ela e manda
+   * `firstChargeAmountInCents` só quando é menor que o preço (o payments exige estritamente menor).
+   */
+  firstChargeCents?: number
+  /** Lote 15: o id da troca (`funil.plan_changes`), no metadata da cobrança (`planChangeId`). */
+  planChangeId?: string
+  /** Lote 15 (renovação antecipada dos 6 meses, no Pix ou no cartão): vai ao retrato da compra. */
+  stackOnActiveSameOffer?: boolean
   repo: FunnelRepo
   gateway: GatewayClient
   /**
@@ -488,6 +499,8 @@ export async function preparePix(
   const offerSnapshot = createPurchasedOfferSnapshot(charge, {
     termsVersion: deps.termsVersion ?? termsVersionForFunnel(lead.funnel),
     annualUpfront,
+    // Lote 15: a renovação antecipada dos 6 meses (o members ancora o período novo no fim do atual).
+    ...(deps.stackOnActiveSameOffer && !annualUpfront ? { stackOnActiveSameOffer: true } : {}),
   })
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
@@ -697,6 +710,9 @@ export async function prepareCard(
   }
   const offerSnapshot = createPurchasedOfferSnapshot(charge, {
     termsVersion: deps.termsVersion ?? termsVersionForFunnel(lead.funnel),
+    // Lote 15: a renovação antecipada dos 6 meses também no cartão (a oferta pode ganhar o cartão
+    // pelo Admin): o members ancora o período novo no fim do atual.
+    ...(deps.stackOnActiveSameOffer ? { stackOnActiveSameOffer: true } : {}),
   })
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
@@ -788,10 +804,23 @@ export async function prepareSubscription(
   const methodError = paymentMethodError(offer, 'card', deps.log)
   if (methodError) return methodError
 
+  // Lote 15: a troca na hora não aceita cupom (a primeira cobrança já leva o crédito do plano
+  // trocado, e o desconto do cupom viraria o valor de outro ciclo).
+  const planChange = deps.firstChargeCents !== undefined
+  if (planChange && c.couponCode)
+    return jsonError('Esta oferta não aceita cupom.', 422, 'COUPON_NOT_ALLOWED')
+
   // Quote authorizes the first charge. Recurrence always receives the undiscounted price.
   const charge = await resolveCharge(deps.gateway, offerSlug, c.couponCode)
   if (!charge.ok) return jsonError(charge.message, charge.status, charge.code)
-  if (deps.expectedPriceCents !== undefined && charge.amountInCents !== deps.expectedPriceCents)
+  // Na troca, a primeira cobrança é a da cotação da troca (preço da oferta menos o crédito).
+  const firstCharge = deps.firstChargeCents ?? charge.amountInCents
+  if (
+    planChange &&
+    (!Number.isSafeInteger(firstCharge) || firstCharge <= 0 || firstCharge > charge.amountInCents)
+  )
+    return jsonError('O preço mudou. Confira a oferta antes de confirmar.', 409, 'OFFER_CHANGED')
+  if (deps.expectedPriceCents !== undefined && firstCharge !== deps.expectedPriceCents)
     return jsonError('O preço mudou. Confira a oferta antes de confirmar.', 409, 'OFFER_CHANGED')
   const contractError = checkoutContractError(offerContract, charge, deps.log)
   if (contractError) return contractError
@@ -799,16 +828,22 @@ export async function prepareSubscription(
     return jsonError('Esta oferta não é uma assinatura.', 409, 'NOT_SUBSCRIPTION')
   }
   const authoritativeInterval = charge.billingIntervalMonths
+  const creditCents = planChange ? charge.amountInCents - firstCharge : 0
   const offerSnapshot = createPurchasedOfferSnapshot(charge, {
     termsVersion: deps.termsVersion ?? termsVersionForFunnel(lead.funnel),
+    ...(creditCents > 0 ? { planChangeCreditCents: creditCents } : {}),
   })
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
   // Nonce por tentativa (como o cartão avulso): recusa pode re-tentar sem replay.
   const idempotencyKey = `funil-${lead.id}-sub-${c.attemptId}`
+  const metadata = leadMetadata(lead, productSku, charge)
+  if (deps.planChangeId) metadata.planChangeId = deps.planChangeId
   const input = {
     amountInCents: charge.listPriceCents,
-    ...(charge.discountCents > 0 ? { firstChargeAmountInCents: charge.amountInCents } : {}),
+    // A primeira cobrança diferente da recorrente: o cupom (checkout público) ou o crédito da troca
+    // (lote 15). Só quando é MENOR que o preço; crédito zero vai pelo preço cheio.
+    ...(firstCharge < charge.listPriceCents ? { firstChargeAmountInCents: firstCharge } : {}),
     intervalMonths: authoritativeInterval,
     description: productName,
     customer: {
@@ -820,7 +855,7 @@ export async function prepareSubscription(
       address: cleanAddress(c.address),
     },
     card: { token: c.token, brand: c.brand, last4: c.last4 },
-    metadata: leadMetadata(lead, productSku, charge),
+    metadata,
   }
 
   return {

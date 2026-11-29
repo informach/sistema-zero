@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 14 no push; o próximo é o 15, Conta e Planos.
+- **Lote atual:** 15 no push; o próximo é o 16, cortesia e contagem.
 - **Situação:** Lotes 0 a 11 na staging com o CI VERDE (run `46220919006`). Lote 12 no ar (`e76051e37`); o CI dele caiu SÓ num teste do Admin do Lote 11 (`institutions-bff.test.ts`), por vazamento de `mock.module` entre arquivos, consertado em `2b940d0f1`. Lote 13 revisado, indo para o push junto com este controle. O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. ⚠️ Os runs são cancelados quando chega outro push (inclusive de outras sessões): conferir o run do último sha. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).
-- **Próximo passo exato:** conferir o CI do push do Lote 13 (que também confere o conserto `2b940d0f1` do Admin); com ele verde, aplicar o seed do catálogo na staging (`bun run --filter @sistemazero/catalog db:seed plan` com o `DATABASE_URL` da staging e, sem bloqueio, `apply`; o apply só cria o que falta) e registrar aqui o resultado; depois o Lote 14 pela seção dele em `PLANO.md`. Segue pendente o teste de ponta a ponta do convite na staging (convidar → e-mail → entrar ou criar a conta → aceitar; o e-mail só sai depois de o deploy do Messaging rodar o seed).
-- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 13.
+- **Próximo passo exato:** conferir o CI do push do Lote 15 (que também é o primeiro a mostrar o typecheck do Lote 14 inteiro); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`; o apply só cria o que falta) e registrar aqui; depois o Lote 16 pela seção dele em `PLANO.md` (a contagem de pagantes passa a ser pela conta: plano pelo código ativo + inscrição elegível, ressalva do Lote 15). Segue pendente o teste de ponta a ponta na staging (convite do Lote 11, inscrição do Lote 14, Planos do Lote 15).
+- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 15.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -33,8 +33,8 @@
 | 11 | Admin, grupo Instituições (A1, A8) | push | `1866412f1` | verde | Bateria verde em Postgres descartável; typecheck, suítes e e2e ficam com o CI. O e-mail do convite só sai depois do deploy do Messaging rodar o seed. Telas não conferidas no navegador (staging). |
 | 12 | Degrau da família e travas | push | `e76051e37` + `2b940d0f1` | testes verdes; typecheck no push do Lote 14 | Trava negativa (ninguém perde acesso: 24 tipos de matrícula no teste). Os testes passaram no run `46232644666` (inclui o conserto `2b940d0f1` do Admin); o typecheck recusou um tipo no `ranking-not-in-plan.test.ts`, consertado no push do Lote 14. Telas do Kids ainda mostram Arquipélago e Mural (recusa no clique; lotes 15 e 17). |
 | 13 | Catálogo e compra | push | `7ea8d54ef` | testes e e2e verdes; typecheck no push do Lote 14 | Nenhuma oferta de hoje mudou (o teste do seed congela as 13 anteriores). Run `46232644666`: suítes e e2e verdes; o typecheck recusou dois `toEqual` do `catalog-seed.test.ts`, consertados no push do Lote 14. Seed NÃO aplicado na staging (o deploy não roda seed). |
-| 14 | Página do código e inscrição (B1, B3, B4, E1) | revisado | | | E1, B3 e B4; B1 fica para o Lote 28. Bateria de isolamento verde em Postgres descartável (21 casos). Typecheck e suítes ficam com o CI. Termo do plano pelo código para a Helena conferir. Renovar o plano pelo código não tem caminho até o Lote 15. |
-| 15 | Conta e Planos (B8, B9) | a fazer | | | |
+| 14 | Página do código e inscrição (B1, B3, B4, E1) | push | `378b1a876` | testes verdes; typecheck a conferir | E1, B3 e B4; B1 fica para o Lote 28. Os testes passaram no run `46247189900` (no `94c46cf67`, que inclui o lote); os runs seguintes foram cancelados por pushes de outras sessões antes de o typecheck terminar. O build do Kids recusou um tipo do member-shell (`source.enrollment` opcional), consertado por outra sessão em `94c46cf67`. Bateria de isolamento verde em Postgres descartável. Termo do plano pelo código para a Helena conferir. |
+| 15 | Conta e Planos (B8, B9) | revisado | | | Lote de dinheiro. Troca na hora só para subir (cartão, crédito proporcional); o resto vira pedido guardado com o link no fim do período pago. Migrations `0029` (payments) e `0025` (funil). Typecheck e suítes ficam com o CI. Termos do plano pelo código e do perfil extra para a Helena conferir. |
 | 16 | Cortesia e contagem (E6) | a fazer | | | |
 | 17 | Mural da instituição (C4) | a fazer | | | |
 | 18 | Conjuntos de aulas e motor de tarefa e plano | a fazer | | | |
@@ -387,10 +387,21 @@ Contrato em `contratos/lote-14-codigo.md` (escrito por um agente, revisado aqui,
 - [ ] Na staging (depois do CI e do seed do Lote 13): clínica `em_uso` com código e uma profissional, escola com `codigo`; família nova até a B4 no Pix e no cartão; família com a Comunidade inscrevendo sem pagar; conferir no banco o vínculo `aluno` e a linha do plano
 
 ### Lote 15: Conta e Planos (B8, B9)
-- [ ] Conta: de onde vem o acesso de cada filho, preço, bilhete ou código
-- [ ] Tela Planos com os três degraus
-- [ ] Troca de plano a pedido (nova com desconto, depois encerra a antiga)
-- [ ] Perfil extra na área dos pais
+Contrato em `contratos/lote-15-planos.md` (escrito por um agente, revisado aqui, com os "Acertos da revisão" no fim). Implementado em quatro rodadas de agentes: o core primeiro, depois três em paralelo sem arquivos em comum (A1: payments, institutions, members, borda e messaging; A2: funil; B: member-shell, Kids e uma linha do Admin). Regras adotadas 23 a 41 em `REGRAS-DE-NEGOCIO.md` (a 22 foi aposentada: as frases da troca voltaram).
+- [x] Core: origens novas `family-plan` e `extra-profile` e a régua da troca (`@sistemazero/core/family-plan`: `resolveFamilyPlanCurrent`, `planTargetQuote`, `planChangeCredit`, 71 testes)
+- [x] Payments: origem `PLAN_CHANGE` (migration `0029`, só troca o CHECK), `POST /subscriptions/:id/cancel` só do funil, e `billing` (ciclo pago) e `pendingOperation` na leitura da assinatura
+- [x] Funil: `plan_changes` (migration `0025`, índice único parcial de um pedido aberto por conta), ações `plan-options` e `plan-change`, guardas antes da trava, troca na hora (a nova paga primeiro, a antiga cancelada depois), pedido guardado e o ciclo de 10 em 10 min (`FOR UPDATE SKIP LOCKED` com lease, provado em Postgres), renovação antecipada dos 6 meses (empilha o período), perfil extra por vaga numerada, termos do perfil extra e do plano pelo código
+- [x] Members: período que começa no fim do atual (`stackOnActiveSameOffer`), `grantedAt` no `/commerce/access`, o lembrete dos 6 meses leva à tela Planos (antes ia à página inicial: defeito que já existia), lembrete cortado para quem já renovou, aviso `code-plan-ended`
+- [x] Institutions: elegibilidade ao preço do código (rota interna do funil) e `institutionSellsCodePlan` na view da inscrição
+- [x] Borda: rota de cancelar da troca e a de elegibilidade (política Kids sem mudança)
+- [x] Messaging: `plan-change-ready` e `code-plan-ended`
+- [x] Member-shell: origens no mini checkout, BFF de Planos e do código, valor da troca no painel
+- [x] Kids: Conta (B8), Planos (B9, com "Anual no Pix" calculada pela régua do core), frases de troca de volta, perfil extra no teto, a frase da regra 31 ao encerrar a última inscrição
+- [x] `code-review` em `high`: 6 importantes e 2 menores, todos corrigidos. (1) a compra do pedido guardado passava com o cancelamento da antiga só pedido (cobrança dobrada): agora espera a confirmação; (2) falha definitiva ao parar a renovação devolvia "pedido guardado" com a antiga cobrando: agora fecha o pedido e responde 424 `PLAN_CHANGE_CANCEL_FAILED` (424 e não 502: 5xx conta no disjuntor da borda); (3) prazos: o cancelar da troca dentro da requisição tem 12 s e, se estourar, o ciclo termina; (4) "Cancelar o plano" com uma troca em pagamento deixava a nova renovando: agora recusa com `PLAN_CHANGE_BUSY`; (5) a renovação antecipada no cartão não empilhava o período; (6) a linha da troca reaproveitada guardava os valores antigos. Menores: a frase da mensal já cancelada e o recado do teto que mandava comprar perfil extra sem poder
+- ⚠️ **Decisão para a Helena (regra adotada 31):** encerrar a última inscrição NÃO cancela a mensal do plano pelo código (a regra 6 vence a 4.6); fica com o Lote 19
+- ⚠️ **Melhoria possível para a Helena decidir:** a Efí aceita `trial_days` na assinatura no cartão (https://dev.efipay.com.br/docs/api-cobrancas/assinatura); com ele, o pedido guardado poderia virar uma assinatura que começa sozinha no fim do período pago, sem a família precisar clicar no link. Não usado agora (mexeria no ciclo inteiro da primeira cobrança)
+- ⚠️ Ressalvas do contrato (seção 14): seed do catálogo ainda não aplicado na staging; Lote 16 conta pagantes pela conta; Lote 19 (fim do vínculo com o plano, a instituição tirando a família, a frase do contraturno, filtrar pelo plano ativo); Lote 28 (bilhete no botão da Conta); Lote 29 (cobertura por criança, vagas da escola, a origem da matrícula no `/commerce/access`); o Admin sem campo para `paymentMethods`/`extraProfiles`; o checkout público da Comunidade sem trava de grupo (já existia); a janela de segundos entre pagar a nova e cancelar a antiga (o ciclo grava `old_renewed_after_switch` como erro); termos para a Helena conferir
+- [ ] Na staging (com o seed): B8 e B9 no navegador, a troca na hora com o crédito, o pedido guardado com os textos do acerto 2, "Assinar agora", o perfil extra nas vagas 1 e 2, cancelar com e sem os perfis extras
 
 ### Lote 16: cortesia e contagem (E6)
 - [ ] Contagem das famílias pagantes por instituição

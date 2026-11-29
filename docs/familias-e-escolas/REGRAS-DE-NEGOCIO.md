@@ -196,7 +196,26 @@ Decididas no planejamento, sem confirmação explícita da Helena. Cada uma est�
 19. **Família com o plano da família ativo inscreve sem pagar:** (Lote 14) a Comunidade ou o plano pelo código, também o de outra instituição e o de 6 meses ainda valendo. Presente não conta.
 20. **Pago e sem como cadastrar a criança** (Lote 14) (teto do plano): a inscrição fica "falta escolher quem vai participar", e o responsável escolhe uma criança da conta.
 21. **O plano pelo código vem com termo próprio** (Lote 14) em `/termos/plano-pelo-codigo` (texto para a Helena conferir).
-22. **A tela só fala da troca de plano quando ela existir** (Lote 14). As frases "pode trocar para o plano pelo código, em Conta" e "a troca fica em Conta, na tela Planos" das pranchas E1 e B3 ficam fora até o Lote 15.
+22. **A tela só fala da troca de plano quando ela existir** (Lote 14). As frases "pode trocar para o plano pelo código, em Conta" e "a troca fica em Conta, na tela Planos" das pranchas E1 e B3 ficam fora até o Lote 15. **Aposentada no Lote 15:** as frases da troca voltaram às telas, porque a troca passou a existir.
+23. **Crédito da troca:** (Lote 15) proporcional aos dias que faltam no ciclo pago (dias de São Paulo), sobre o valor que a família pagou, arredondado a favor dela.
+24. **Troca na hora só para subir:** (Lote 15) para o plano de R$ 97, ou de mensal para anual, numa assinatura no cartão, com a primeira cobrança de pelo menos R$ 3 e, com a assinatura atual renovando, pelo menos 2 dias até a próxima cobrança dela. Descer de plano, ir para o Pix ou sair de plano pago adiantado acontece no fim do período pago. Assim a família nunca usa o plano maior nos dias que já foram descontados.
+25. **Pedido guardado:** (Lote 15) a assinatura atual deixa de renovar na hora, com aviso na tela. O link chega por e-mail na manhã do dia em que o período pago termina, de novo 2 dias depois, e o pedido vence 30 dias depois. Cancelar na hora evita depender de uma rotina acertar o dia da renovação.
+26. **Desistir do pedido guardado** (Lote 15) não desfaz o cancelamento da assinatura antiga (a Efí não reativa); a família assina de novo quando quiser.
+27. **Plano com pagamento em aberto:** (Lote 15) o pedido guardado encerra a assinatura antiga primeiro e libera o link na hora.
+28. **Renovação antecipada dos 6 meses:** (Lote 15) nos últimos 30 dias, com o período novo começando no fim do atual.
+29. **Voltar a assinar a mensal cancelada que ainda vale:** (Lote 15) é a troca para o mesmo plano, com o crédito dos dias pagos.
+30. **Preço do código:** (Lote 15) comprar, renovar ou trocar pelo código pede inscrição confirmada (ou esperando a criança) numa instituição em uso que vende pelo código. O código desativado depois não tira o preço de quem já entrou.
+31. **Encerrar a última inscrição não cancela a mensal do código** (Lote 15) (regra 6 vence): só impede assinar de novo e renovar os 6 meses pelo código. **Decisão para a Helena:** a regra 4.6 pede o fim no período pago.
+32. **Perfil extra:** (Lote 15) só com o plano da família ativo, até 3 por conta pela tela; mais que isso, pelo Atendimento. O limite evita assinaturas por engano.
+33. **Perfil extra que acaba:** (Lote 15) nenhum perfil é apagado e o acesso das crianças não muda até o Lote 29; só fica bloqueado criar perfil acima do teto.
+34. **Cancelar o plano não cancela os perfis extras** (Lote 15), a menos que a família marque na mesma janela.
+35. **Plano liberado à mão pela equipe** (Lote 15) não troca pela tela: é pelo Atendimento.
+36. **O botão da Conta é "Tenho um código"** (Lote 15) até o bilhete existir (Lote 28), e o cartão "Só com a escola" só aparece com vaga paga pela escola (Lote 29). A tela só fala do que existe.
+37. **Arrependimento de uma troca nos 7 dias** (Lote 15) é pelo Atendimento; o plano antigo não volta sozinho.
+38. **A instituição do "preço do código"** (Lote 15) é a da inscrição da criança; na frase geral, a da inscrição confirmada mais antiga, e com mais de uma, todas.
+39. **"Se você cancelar, <nome> sai do contraturno"** (Lote 15) fica fora até o Lote 19 decidir o fim do vínculo junto com o plano.
+40. **A Comunidade anual no Pix renova pelo lembrete de sempre** (Lote 15) (fora da tela Planos), como hoje.
+41. **Nenhum lembrete de renovação para quem já renovou** (Lote 15) a mesma oferta (vale para todo prazo fixo).
 
 ## 18. Calendário de referência
 

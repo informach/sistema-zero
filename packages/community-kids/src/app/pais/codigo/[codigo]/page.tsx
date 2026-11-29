@@ -17,7 +17,9 @@ import {
   predictedProfileLimit,
   profileLimitMessage,
 } from '@/lib/codigo-inscricao'
+import { canBuyExtraProfileNow } from '@/lib/planos'
 import { resolveProfileAllowance } from '@/lib/profile-allowance'
+import { readFamilyPlanOptions } from '@/server/family-plans'
 import {
   readCodePlanOffers,
   readCommunityOffer,
@@ -95,6 +97,9 @@ export default async function PaisCodigoPage({ params }: { params: Promise<{ cod
   })
   const limit = predictedProfileLimit(allowance, prices.maxProfiles)
   const canAddChild = profiles.length < limit
+  // No teto, o recado só aponta o perfil extra quando dá para comprá-lo agora (lote 15). Melhor
+  // esforço: sem a leitura dos planos, fica o Atendimento.
+  const canBuyExtraProfile = canAddChild ? false : await readCanBuyExtraProfile()
   return frame(
     <InscricaoClient
       code={view.code}
@@ -104,7 +109,9 @@ export default async function PaisCodigoPage({ params }: { params: Promise<{ cod
       enrollments={view.enrollments}
       profiles={profiles}
       canAddChild={canAddChild}
-      limitMessage={canAddChild ? null : profileLimitMessage(limit, profiles.length)}
+      limitMessage={
+        canAddChild ? null : profileLimitMessage(limit, profiles.length, canBuyExtraProfile)
+      }
       familyPlanSku={plan.state === 'active' ? plan.sku : null}
       prices={prices}
       alreadyHasPlan={alreadyHasPlan(view.code.institutionKind, community, true)}
@@ -112,6 +119,11 @@ export default async function PaisCodigoPage({ params }: { params: Promise<{ cod
       today={today}
     />,
   )
+}
+
+async function readCanBuyExtraProfile(): Promise<boolean> {
+  const options = await readFamilyPlanOptions().catch(() => null)
+  return canBuyExtraProfileNow(options?.kind === 'ok' ? options.value : null)
 }
 
 function Problem({ text, role = 'alert' }: { text: string; role?: 'alert' | 'status' }) {

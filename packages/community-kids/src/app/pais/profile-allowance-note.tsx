@@ -14,17 +14,30 @@ const OFFER_LINK =
   'font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2'
 
 /**
+ * O perfil extra que a família pode incluir agora (lote 15): o preço da oferta do catálogo, só com
+ * o plano da família ativo e abaixo do limite de perfis extras (o `plan-options` do funil diz).
+ */
+export interface ExtraProfileOffer {
+  /** "R$ 39,90 por mês" (da oferta). */
+  priceText: string
+}
+
+/**
  * O limite de perfis do plano, dito com clareza na área dos pais (a trava real é o servidor).
  * Volta o que a grade antiga mostrava: "Perfis ilimitados", a chamada para ampliar o acesso no
- * limite e o "Tentar de novo" quando a consulta falhou. A chamada só aparece quando a Comunidade
- * de fato aumenta o limite (`comunidadeRaisesLimit`); no teto dela, o caminho é o Atendimento.
+ * limite e o "Tentar de novo" quando a consulta falhou. No teto com o plano da família ativo, a
+ * criança a mais entra com um perfil extra (lote 15: o link vai à tela Planos, com o preço da
+ * oferta). Sem o perfil extra, a chamada só aparece quando a Comunidade de fato aumenta o limite
+ * (`comunidadeRaisesLimit`); no teto dela, o caminho é o Atendimento.
  */
 export function ProfileAllowanceNote({
   allowance,
   profilesCount,
+  extraProfile = null,
 }: {
   allowance: ProfileAllowance
   profilesCount: number
+  extraProfile?: ExtraProfileOffer | null
 }) {
   if (allowance.kind === 'unlimited')
     return <p className="mt-3 text-sm text-muted-foreground">Perfis ilimitados neste acesso.</p>
@@ -34,7 +47,15 @@ export function ProfileAllowanceNote({
     return (
       <p className="mt-3 text-sm text-muted-foreground">
         {profilesCount >= max ? (
-          comunidadeRaisesLimit(max) ? (
+          extraProfile ? (
+            <>
+              Você usou todos os <strong>{max}</strong> {word} do seu plano. Cada criança a mais
+              entra com um perfil extra, por {extraProfile.priceText}.{' '}
+              <Link href="/pais/conta/planos" className={OFFER_LINK}>
+                Incluir um perfil extra
+              </Link>
+            </>
+          ) : comunidadeRaisesLimit(max) ? (
             <>
               Você usou todos os <strong>{max}</strong> {word} do seu plano. Para liberar mais,{' '}
               <a href={OFFER_HREF} target="_blank" rel="noopener noreferrer" className={OFFER_LINK}>

@@ -10,6 +10,7 @@ import { createCenariosRoutes } from './routes/cenarios'
 import { createCertificateRoutes } from './routes/certificate'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
+import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createInstitutionEnrollmentRoutes } from './routes/institution-enrollment'
@@ -37,6 +38,7 @@ import {
   createProfilesClient,
   type MembersAudience,
 } from './server/clients'
+import { createFamilyPlanReads } from './server/family-plans'
 import { createGatewayModule, publicAuthPost } from './server/gateway'
 import { createInstitutionEnrollmentReads } from './server/institution-enrollments'
 import { createMediaModule } from './server/media'
@@ -89,8 +91,11 @@ export function createShell(cfg: ShellConfig) {
     gateway,
     publicPost: publicAuthPost,
   })
+  // A Conta e a tela Planos (lote 15): a leitura do funil para as páginas do Kids.
+  const familyPlans = createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience })
   const routes = {
     ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
+    ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createInstitutionEnrollmentRoutes({
       session,
       gateway,
@@ -156,6 +161,7 @@ export function createShell(cfg: ShellConfig) {
     hub,
     media,
     institutionEnrollments,
+    familyPlans,
     routes,
   }
 }

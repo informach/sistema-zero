@@ -5,6 +5,7 @@ import type {
   CommerceOrigin,
   MemberPromotion,
 } from '@sistemazero/core/commerce'
+import type { FamilyPlanCheckoutChange } from '@sistemazero/core/family-plan'
 import type { ReferralGiftOfferView } from '@sistemazero/core/referrals'
 import type { SubscriptionCardConfigView } from './subscription-card'
 
@@ -54,6 +55,12 @@ export interface PurchaseView {
   cardConfig?: SubscriptionCardConfigView
   /** Os dois planos do mesmo produto (mensal e anual), quando a oferta tem o alternador. */
   plans?: CommerceCatalogOffer[]
+  /**
+   * A troca na hora da tela Planos (lote 15): o funil manda o crédito do período pago e a primeira
+   * cobrança. Com ele, o resumo mostra "Hoje" e "Depois", e o pagamento manda a primeira cobrança
+   * como `expectedPriceCents`. Ausente (ou `null`) em qualquer outra compra.
+   */
+  planChange?: FamilyPlanCheckoutChange | null
   termsUrl: string
   privacyUrl: string
   termsVersion: string

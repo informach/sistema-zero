@@ -209,7 +209,7 @@ describe('a E1 (clínica e parceira) e a B3 (escola) da 7.2', () => {
     expect(view.jaTemPlano).toEqual({
       titulo: 'Já tem o plano da família?',
       texto:
-        'Entre com a sua conta. Quem já tem o plano pelo código de uma escola ou instituição não paga de novo. Quem paga R$ 97 continua nos R$ 97 e não paga nada a mais.',
+        'Entre com a sua conta. Quem já tem o plano pelo código de uma escola ou instituição não paga de novo. Quem paga R$ 97 continua nos R$ 97 e não paga nada a mais. Se preferir, pode trocar para o plano pelo código, em Conta, na tela Planos. A troca acontece no fim do período pago.',
       link: {
         href: 'https://kids.example/login/responsavel?next=%2Fpais%2Fcodigo%2FGIRASSOL-CRIAR',
         label: 'Entrar com a minha conta',
@@ -248,7 +248,7 @@ describe('a E1 (clínica e parceira) e a B3 (escola) da 7.2', () => {
     expect(view.cartao.itens[2]).toBe('O encontro semanal na escola e o uso em casa')
     expect(view.jaTemPlano.titulo).toBe('Já paga os R$ 97?')
     expect(view.jaTemPlano.texto).toBe(
-      'Você continua nos R$ 97, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais.',
+      'Você continua nos R$ 97, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais. Se preferir, pode trocar para o plano pelo código, em Conta, na tela Planos. A troca acontece no fim do período pago.',
     )
     expect(view.pagamento.texto).toBe(
       'O pagamento é feito ao Sistema Zero. A Escola Monteiro Lobato não recebe nenhum valor pela sua inscrição.',
@@ -414,6 +414,18 @@ describe('POST /api/codigo', () => {
   })
 })
 
+describe('lote 15: as frases da troca voltam (seção 9.4)', () => {
+  test('E1 e B3 dizem que a troca para o plano pelo código fica em Conta e acontece no fim do período pago', () => {
+    const frase =
+      'Se preferir, pode trocar para o plano pelo código, em Conta, na tela Planos. A troca acontece no fim do período pago.'
+    expect(disponivel(page(found('clinica'))).jaTemPlano.texto.endsWith(frase)).toBe(true)
+    expect(disponivel(page(found('parceira'))).jaTemPlano.texto.endsWith(frase)).toBe(true)
+    expect(disponivel(page(found('escola'))).jaTemPlano.texto.endsWith(frase)).toBe(true)
+    const semPreco = disponivel(page(found('escola'), { communityMonthlyCents: null }))
+    expect(semPreco.jaTemPlano.texto.endsWith(frase)).toBe(true)
+  })
+})
+
 describe('o termo do plano pelo código (acerto 2)', () => {
   const texto = JSON.stringify(TERMOS_PLANO_CODIGO)
 
@@ -431,8 +443,26 @@ describe('o termo do plano pelo código (acerto 2)', () => {
       expect(texto).toContain(trecho)
   })
 
-  test('não promete o preço pelo vínculo, o fim do vínculo nem a troca de plano', () => {
-    for (const proibido of ['enquanto durar', 'vínculo', 'trocar de plano', 'troca de plano', 'R$'])
-      expect(texto).not.toContain(proibido)
+  test('não promete o preço "enquanto durar" nem escreve valor à mão', () => {
+    for (const proibido of ['enquanto durar', 'R$']) expect(texto).not.toContain(proibido)
+  })
+
+  test('lote 15: a compra pela tela Planos, a troca, o crédito, o pedido guardado e a renovação', () => {
+    for (const trecho of [
+      'pela tela Planos',
+      'Encerrar a Inscrição não cancela a assinatura mensal em andamento',
+      'Nenhuma troca acontece sem o pedido do Responsável.',
+      'a primeira cobrança do plano novo desconta a parte do valor já pago',
+      'arredondada a favor do Responsável',
+      'A assinatura anterior é cancelada assim que esse pagamento é confirmado',
+      'por pedido guardado',
+      'a assinatura atual deixa de renovar na hora',
+      'Se o Responsável não assinar, o acesso termina no fim do período pago.',
+      'desfazer o pedido não reativa a assinatura anterior',
+      'Sem compra, o pedido vence 30 (trinta) dias depois do dia da troca.',
+      'O período novo começa no fim do período atual, sem perder nenhum dia já pago.',
+      'Numa troca de plano, a garantia vale para o valor cobrado pela troca.',
+    ])
+      expect(texto).toContain(trecho)
   })
 })

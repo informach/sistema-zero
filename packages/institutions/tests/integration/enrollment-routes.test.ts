@@ -355,6 +355,55 @@ describe('o funil', () => {
     expect([invalido.status, await codigo(invalido)]).toEqual([400, 'VALIDATION_ERROR'])
   })
 
+  test('lote 15: a elegibilidade ao código é só do funnel e só da conta pedida', async () => {
+    const { server, clinica } = await montar()
+    const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)
+    const { enrollment } = (await criada.json()) as { enrollment: { id: string } }
+    const caminho = '/institutions/internal/families/code-plan-eligibility'
+    const antes = await call(server, 'POST', caminho, funil(), { accountId: FAMILIA })
+    expect(antes.status).toBe(200)
+    expect(antes.headers.get('cache-control')).toBe('private, no-store')
+    expect(await antes.json()).toEqual({ eligible: false, institutions: [], enrollments: [] })
+    await call(server, 'POST', '/institutions/internal/enrollments/confirm', funil(), {
+      enrollmentId: enrollment.id,
+      accountId: FAMILIA,
+      planSource: 'pagamento',
+      planSku: 'plano-familia-codigo',
+      offerSlug: 'plano-familia-codigo-mensal',
+      leadId: LEAD,
+    })
+    const depois = await call(server, 'POST', caminho, funil(), { accountId: FAMILIA })
+    expect(await depois.json()).toMatchObject({
+      eligible: true,
+      institutions: [{ id: clinica, name: 'Clínica Girassol', kind: 'clinica' }],
+      enrollments: [{ id: enrollment.id, institutionId: clinica, status: 'confirmada' }],
+    })
+    const outra = await call(server, 'POST', caminho, funil(), { accountId: OUTRA })
+    expect(((await outra.json()) as { eligible: boolean }).eligible).toBe(false)
+    // A família lê o próprio estado pela view da inscrição, nunca por esta rota.
+    const lida = await call(server, 'GET', `/institutions/enrollments/${enrollment.id}`, familia())
+    expect(
+      ((await lida.json()) as { enrollment: { institutionSellsCodePlan: boolean } }).enrollment
+        .institutionSellsCodePlan,
+    ).toBe(true)
+    for (const headers of [funil('member-shell'), familia()]) {
+      const res = await call(server, 'POST', caminho, headers, { accountId: FAMILIA })
+      expect(res.status).toBe(403)
+    }
+    const semToken = await call(
+      server,
+      'POST',
+      caminho,
+      { 'content-type': 'application/json', 'x-consumer-id': 'funnel' },
+      { accountId: FAMILIA },
+    )
+    expect(semToken.status).toBe(401)
+    for (const corpo of [{ accountId: 'nao-e-uuid' }, {}, { accountId: 7 }]) {
+      const res = await call(server, 'POST', caminho, funil(), corpo)
+      expect([res.status, await codigo(res)]).toEqual([400, 'VALIDATION_ERROR'])
+    }
+  })
+
   test('auth fora na confirmação → 502 UPSTREAM_ERROR; plano existente com a instituição pausada → 409', async () => {
     const { server, gateway, staff, clinica } = await montar()
     const criada = await call(server, 'POST', '/institutions/enrollments', familia(), inscricao)

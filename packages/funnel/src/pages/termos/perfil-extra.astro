@@ -1,0 +1,20 @@
+---
+// O Termo do perfil extra (lote 15). SSR pelo mesmo motivo das outras páginas legais (security
+// headers); conteúdo estático, cache curto. O perfil extra é comprado na tela Planos do app Kids.
+import Footer from '../../components/Footer.astro'
+import LegalDocument from '../../components/LegalDocument.astro'
+import { EXTRA_PROFILE_TERMS_PATH, TERMOS_PERFIL_EXTRA } from '../../content/termos-perfil-extra'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+export const prerender = false
+Astro.response.headers.set('cache-control', 'public, max-age=300, stale-while-revalidate=3600')
+---
+
+<BaseLayout
+  title={`${TERMOS_PERFIL_EXTRA.titulo} | Sistema Zero Kids`}
+  description={TERMOS_PERFIL_EXTRA.descricao}
+  htmlClass="theme-kids"
+>
+  <LegalDocument doc={TERMOS_PERFIL_EXTRA} voltarHref="/codigo" />
+  <Footer audience="kids" termosHref={EXTRA_PROFILE_TERMS_PATH} />
+</BaseLayout>

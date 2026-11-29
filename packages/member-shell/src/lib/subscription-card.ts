@@ -21,6 +21,11 @@ export interface MySubscriptionView {
     nextExecution: string | null
     scheduleObservedAt: string | null
     paidPeriod: { startsAt: string; endsAt: string } | null
+    /**
+     * A cobrança paga do ciclo em curso (lote 15: o payments passou a mandar; a troca de plano
+     * calcula o crédito sobre o valor pago). Opcional: o payments antigo não traz.
+     */
+    paidCycle?: { paymentId: string; amountInCents: number; paidAt: string | null } | null
   }
 }
 

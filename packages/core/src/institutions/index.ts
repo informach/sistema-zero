@@ -749,6 +749,11 @@ export interface InstitutionEnrollmentView {
   status: InstitutionEnrollmentStatus
   /** aguardando_pagamento + instituição vendendo o plano pelo código + código ativo. */
   payable: boolean
+  /**
+   * A instituição vende o plano pelo código agora (`institutionSellsCodePlan`: em uso e com
+   * `codigo`)? Lote 15: a Conta e a janela de encerrar a última inscrição elegível leem daqui.
+   */
+  institutionSellsCodePlan: boolean
   child: { profileId: string | null; name: string }
   grade: InstitutionGrade | null
   professionalName: string | null
@@ -809,4 +814,33 @@ export interface ConfirmInstitutionEnrollmentInput {
 export interface InstitutionEnrollmentConfirmView {
   outcome: EnrollmentConfirmOutcome
   enrollment: InstitutionEnrollmentView | null
+}
+
+// ── O preço do código na tela Planos (lote 15) ──────────────────────────────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 7 e 8.5).
+
+/**
+ * As inscrições que dão o preço do código à conta (regra adotada 30): `confirmada` ou
+ * `aguardando_crianca`, numa instituição que vende o plano pelo código
+ * (`institutionSellsCodePlan`). O código desativado depois não tira o preço de quem já entrou.
+ */
+export const CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES = ['confirmada', 'aguardando_crianca'] as const
+export type CodePlanEligibleEnrollmentStatus =
+  (typeof CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES)[number]
+
+/**
+ * A elegibilidade da conta ao preço do código (`POST
+ * /institutions/internal/families/code-plan-eligibility`, só o funil, sempre com a conta pedida).
+ * `eligible` = ao menos uma inscrição elegível.
+ */
+export interface CodePlanEligibilityView {
+  eligible: boolean
+  /** As instituições das inscrições elegíveis, em ordem de confirmação (a mais antiga primeiro). */
+  institutions: { id: string; name: string; kind: InstitutionKind }[]
+  enrollments: {
+    id: string
+    institutionId: string
+    status: CodePlanEligibleEnrollmentStatus
+    profileId: string | null
+  }[]
 }

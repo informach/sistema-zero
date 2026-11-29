@@ -233,3 +233,31 @@ export function payButtonText(
 /** Onde a pessoa confere compras e assinaturas em cada app. */
 export const accountPlace = (audience: 'kids' | 'adult') =>
   audience === 'kids' ? 'em Conta, em Compras em andamento' : 'em Compras'
+
+/**
+ * Um dia por extenso no fuso de São Paulo: "3 de outubro" (com o ano só quando não é o ano de
+ * hoje: "3 de setembro de 2027"). Aceita `AAAA-MM-DD` (o dia civil, sem passar pela meia-noite UTC)
+ * ou um instante ISO. Fora do formato, o texto de entrada.
+ */
+export function longDayText(value: string, now: Date = new Date()): string {
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? new Date(`${value}T12:00:00.000Z`)
+    : new Date(value)
+  if (!Number.isFinite(date.getTime())) return value
+  const year = (d: Date) =>
+    new Intl.DateTimeFormat('pt-BR', { year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(d)
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: 'numeric',
+    month: 'long',
+    ...(year(date) === year(now) ? {} : { year: 'numeric' }),
+    timeZone: 'America/Sao_Paulo',
+  }).format(date)
+}
+
+/**
+ * O botão de pagar da troca na hora (lote 15): o valor de hoje é a primeira cobrança, e a
+ * recorrente cheia vem depois (o resumo diz quando).
+ */
+export function planChangePayButtonText(firstChargeCents: number): string {
+  return `Assinar e pagar ${money(firstChargeCents)} hoje`
+}

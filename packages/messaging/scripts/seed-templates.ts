@@ -1485,6 +1485,59 @@ export const seeds = [
         'Você recebeu este e-mail porque a sua assinatura da Comunidade dos Criadores terminou.',
     }),
   },
+  // Troca de plano pronta (29/11/2026, Famílias e Escolas, lote 15), enviada pelo FUNIL (consumer
+  // `funnel`) na manhã do dia em que o período pago termina e de novo 2 dias depois, para o pedido
+  // guardado na tela Planos. E-mail só. CONTRATO com o funil (`plan-change-cycle`): `nome`,
+  // `plano` (o nome do plano novo), `data` (o fim do período pago, por extenso) e `link` (a tela
+  // Planos do Kids, pelo login do responsável). Copy da seção 9.5 do contrato do lote 15.
+  {
+    key: 'plan-change-ready',
+    channel: 'email' as const,
+    name: 'Troca de plano pronta (e-mail)',
+    subject: 'Sua troca de plano está pronta, {{nome}}',
+    variables: ['nome', 'plano', 'data', 'link'],
+    body: emailLayout({
+      preheader: 'Seu plano foi pago até {{data}}. Assine o {{plano}} para continuar.',
+      title: 'Sua troca está pronta',
+      content: [
+        p(
+          'Olá, {{nome}}. Hoje termina o período pago do seu plano, como você pediu. Para continuar com o {{plano}}, assine pelo link.',
+        ),
+        p('Você digita o cartão de novo. Nos planos pagos no Pix, você gera o código na hora.'),
+        ctaButton('Assinar o {{plano}}', '{{link}}'),
+        divider,
+        small('Se você já assinou, pode ignorar este e-mail.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque pediu uma troca de plano na sua conta.',
+    }),
+  },
+  // Fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15), enviado pelo MEMBERS
+  // (consumer `members`, `SendAccessEndedMessagesService`) quando a mensal pelo código encerra ou
+  // quando os 6 meses vencem sem renovação. E-mail só. CONTRATO com o members: `nome` e `link` (a
+  // tela Planos do Kids, pelo login do responsável). Copy da seção 9.5 do contrato do lote 15.
+  {
+    key: 'code-plan-ended',
+    channel: 'email' as const,
+    name: 'Plano pelo código encerrado (e-mail)',
+    subject: 'O plano pelo código terminou, {{nome}}',
+    variables: ['nome', 'link'],
+    body: emailLayout({
+      preheader: 'O perfil, a Jornada, os projetos e os jogos publicados continuam na conta.',
+      title: 'O plano pelo código terminou',
+      content: [
+        p(
+          'Olá, {{nome}}. O perfil, o posto da Jornada, os projetos e os jogos publicados continuam na conta.',
+        ),
+        p(
+          'Para voltar, assine de novo em Conta, na tela Planos: com a inscrição numa escola ou instituição, pelo preço do código; sem ela, pelo plano completo.',
+        ),
+        ctaButton('Ver os planos', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote: 'Você recebeu este e-mail porque o plano pelo código terminou na sua conta.',
+    }),
+  },
   // Perfil Kids que fez 18 anos (20/10/2026), enviado pelo AUTH ao responsável. E-mail só.
   // CONTRATO: `nome` (primeiro nome do responsável), `nome_perfil` e `link` (área adulta).
   {

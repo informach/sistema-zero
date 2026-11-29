@@ -296,6 +296,10 @@ export function codigoPage(input: {
     alternativa: `ou ${plural(prices.pixMonths, 'mês', 'meses')} por ${formatarPreco(prices.pixCents)} no Pix`,
   }
   const entrar = { href: links.entrar, label: 'Entrar com a minha conta' }
+  // Lote 15 (seção 9.4; a regra adotada 22 do lote 14 saiu): a troca para o plano pelo código existe,
+  // na tela Planos, e acontece no fim do período pago.
+  const troca =
+    'Se preferir, pode trocar para o plano pelo código, em Conta, na tela Planos. A troca acontece no fim do período pago.'
   if (escola)
     return {
       ...comum,
@@ -315,8 +319,8 @@ export function codigoPage(input: {
       jaTemPlano: {
         titulo: p97 ? `Já paga os ${p97}?` : 'Já paga o plano completo?',
         texto: p97
-          ? `Você continua nos ${p97}, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais.`
-          : 'Você continua no plano completo, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais.',
+          ? `Você continua nos ${p97}, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais. ${troca}`
+          : `Você continua no plano completo, com o Mural e o Clube dos Criadores, e inscreve o filho sem pagar nada a mais. ${troca}`,
         link: entrar,
       },
     }
@@ -345,7 +349,7 @@ export function codigoPage(input: {
         p97
           ? `Quem paga ${p97} continua nos ${p97} e não paga nada a mais.`
           : 'Quem paga o plano completo continua nele e não paga nada a mais.'
-      }`,
+      } ${troca}`,
       link: entrar,
     },
   }

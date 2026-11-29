@@ -11,6 +11,13 @@ export function commerceOriginKey(origin: CommerceOrigin): string {
   // ⚠️ Antes do fallback: sem este ramo a compra do código recuperaria a da Comunidade.
   if (origin.kind === 'institution-enrollment')
     return `${INSTITUTION_ENROLLMENT_KEY_PREFIX}${origin.enrollmentId}`
+  // Lote 15, também ANTES do fallback: a tela Planos (com o pedido guardado, a chave leva o id
+  // dele) e a vaga do perfil extra.
+  if (origin.kind === 'family-plan')
+    return origin.changeId
+      ? `family-plan:${origin.offerRef}:${origin.changeId}`
+      : `family-plan:${origin.offerRef}`
+  if (origin.kind === 'extra-profile') return `extra-profile:${origin.slot}`
   return 'community'
 }
 

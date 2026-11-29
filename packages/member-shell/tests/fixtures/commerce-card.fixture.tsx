@@ -22,6 +22,14 @@ mock.module('../../src/lib/api', () => ({
     new Promise<CommerceView>((resolve, reject) => pending.push({ resolve, reject, body })),
   apiGet: async () => ({ items: [] }),
 }))
+// O cartão de teste da troca na hora (lote 15): a Efí de mentira, com a mesma forma do módulo real
+// (`loadEfi` e `tokenizeEfiCard`). Este arquivo roda num processo próprio (`commerce-card.test.ts`).
+mock.module('@sistemazero/ui/efi-card-token', () => ({
+  loadEfi: async () => ({
+    CreditCard: { setCardNumber: () => ({ verifyCardBrand: async () => 'visa' }) },
+  }),
+  tokenizeEfiCard: async () => ({ payment_token: 'token-de-teste' }),
+}))
 let refreshes = 0
 mock.module('next/navigation', () => ({
   useRouter: () => ({
@@ -624,4 +632,139 @@ test('lote 14: o Pronto da assinatura do plano pelo código leva aos próximos p
     (a) => a.textContent === 'Ver os próximos passos',
   )
   expect(link?.getAttribute('href')).toBe('/pais/inscricao/70000000-0000-4000-8000-000000000014')
+})
+
+// Lote 15 (Famílias e Escolas, 29/11/2026): a tela Planos no mini checkout.
+const planChange = {
+  changeId: null,
+  creditCents: 6990,
+  firstChargeCents: 2710,
+  listPriceCents: 9700,
+  recurringFrom: '2026-10-03',
+  fromOfferSlug: 'plano-familia-codigo-mensal',
+}
+const toCommunity = { kind: 'family-plan' as const, offerRef: monthly.slug }
+const cardConfig = {
+  available: true,
+  accountIdentifier: 'conta-efi',
+  environment: 'sandbox' as const,
+}
+async function typeInto(selector: string, value: string) {
+  const input = host.querySelector(selector) as HTMLInputElement | null
+  if (!input) throw new Error(`Campo ${selector} não está na tela`)
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, value)
+  await act(async () => input.dispatchEvent(new Event('input', { bubbles: true })))
+}
+async function flush() {
+  for (let i = 0; i < 5; i++) await act(async () => new Promise((r) => setTimeout(r, 0)))
+}
+async function openPlanos(
+  origin: typeof toCommunity | { kind: 'extra-profile'; slot: number },
+  next: Parameters<typeof CommercePurchaseButton>[0]['next'],
+) {
+  await act(async () =>
+    root.render(
+      <CommercePurchaseButton
+        origin={origin}
+        offer={monthly}
+        label="Continuar para o pagamento"
+        place="pais-planos"
+        next={next}
+      />,
+    ),
+  )
+  await act(async () =>
+    [...host.querySelectorAll('button')]
+      .find((b) => b.textContent === 'Continuar para o pagamento')
+      ?.click(),
+  )
+}
+const changeDone = {
+  href: '/pais/conta/planos',
+  label: 'Ver os planos',
+  title: 'Pronto. Seu plano agora é o plano de R$ 97.',
+  text: 'A assinatura de antes não renova mais.',
+}
+test('lote 15: a troca na hora mostra "Hoje" e "Depois" e paga a primeira cobrança no cartão', async () => {
+  await openPlanos(toCommunity, changeDone)
+  expect(requestAt(0).body).toMatchObject({
+    action: 'inspect',
+    origin: toCommunity,
+    place: 'pais-planos',
+  })
+  await act(async () =>
+    requestAt(0).resolve(
+      purchase(monthly, {
+        origin: toCommunity,
+        planChange,
+        cardConfig,
+        contact: {
+          nome: 'Ana Souza',
+          email: 'ana@example.invalid',
+          cpf: '52998224725',
+          telefone: '11988887777',
+        },
+      }),
+    ),
+  )
+  const summary = (
+    host.querySelector('aside[aria-label="Resumo do pedido"]')?.textContent ?? ''
+  ).replace(/ /g, ' ')
+  expect(summary).toContain('HojeR$ 27,10')
+  expect(summary).toContain('Com desconto de R$ 69,90 do seu plano atual.')
+  expect(summary).toContain('Depois: R$ 97 por mês, a partir de 3 de outubro')
+  // Só no cartão: o Pix fica desligado.
+  const pix = [...host.querySelectorAll('[role="radio"]')].find((b) => b.textContent === 'Pix')
+  expect((pix as HTMLButtonElement | undefined)?.disabled).toBe(true)
+  expect(text()).toContain('Assinar e pagar R$ 27,10 hoje')
+  await typeInto('input[autocomplete="cc-number"]', '4111111111111111')
+  await typeInto('input[autocomplete="cc-name"]', 'ANA SOUZA')
+  await typeInto('input[autocomplete="cc-exp"]', '12/2035')
+  await typeInto('input[autocomplete="cc-csc"]', '123')
+  await act(async () => (host.querySelector('input[type="checkbox"]') as HTMLInputElement).click())
+  await act(async () => {
+    host
+      .querySelector('form')
+      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+  })
+  await flush()
+  const pay = requestAt(1).body
+  expect(pay).toMatchObject({ action: 'pay', origin: toCommunity, offerRef: monthly.slug })
+  expect((pay?.data as Record<string, unknown>).expectedPriceCents).toBe(2710)
+  expect((pay?.data as Record<string, unknown>).method).toBe('card')
+})
+test('lote 15: o "Pronto" da troca é o da página, sem os passos da Comunidade', async () => {
+  await openPlanos(toCommunity, changeDone)
+  await act(async () =>
+    requestAt(0).resolve(
+      purchase(monthly, { origin: toCommunity, planChange, status: 'PAID', accessGranted: true }),
+    ),
+  )
+  expect(text()).toContain('Pronto. Seu plano agora é o plano de R$ 97.')
+  expect(text()).toContain('A assinatura de antes não renova mais.')
+  expect(text()).not.toContain('Em Família, crie o perfil')
+  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Ver os planos')
+  expect(link?.getAttribute('href')).toBe('/pais/conta/planos')
+})
+test('lote 15: o "Pronto" do perfil extra leva a adicionar a criança', async () => {
+  const extra: CommerceCatalogOffer = {
+    ...monthly,
+    slug: 'perfil-extra-mensal',
+    priceCents: 3990,
+    product: { ...monthly.product, sku: 'perfil-extra', name: 'Perfil extra' },
+    content: null,
+  }
+  const slot = { kind: 'extra-profile' as const, slot: 2 }
+  await openPlanos(slot, {
+    href: '/pais/nova-crianca',
+    label: 'Adicionar filho(a)',
+    title: 'Pronto. A sua família pode ter mais uma criança.',
+  })
+  expect(requestAt(0).body).toMatchObject({ origin: slot, place: 'pais-planos' })
+  await act(async () =>
+    requestAt(0).resolve(purchase(extra, { origin: slot, status: 'PAID', accessGranted: true })),
+  )
+  expect(text()).toContain('Pronto. A sua família pode ter mais uma criança.')
+  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Adicionar filho(a)')
+  expect(link?.getAttribute('href')).toBe('/pais/nova-crianca')
 })

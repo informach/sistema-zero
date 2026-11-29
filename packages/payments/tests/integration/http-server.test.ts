@@ -83,6 +83,7 @@ function buildApp(opts: BuildOpts = {}) {
   const repo = new InMemoryPaymentRepository()
   const subscriptionRepo = new InMemorySubscriptionRepository()
   const subscriptionOperations = new InMemorySubscriptionOperationRepository()
+  const subscriptionBilling = new InMemorySubscriptionBillingRepository()
   const recoveryPolicies = new InMemoryRecoveryPolicyRepository()
   const planRegistry = new InMemorySubscriptionPlanRegistry()
   const gateway = new FakePixGateway()
@@ -280,7 +281,11 @@ function buildApp(opts: BuildOpts = {}) {
       { idempotencyTtlSeconds: 3600, idempotencyInFlightTtlSeconds: 120 },
       silentLogger,
     ),
-    getSubscription: new GetSubscriptionService(subscriptionRepo),
+    getSubscription: new GetSubscriptionService(
+      subscriptionRepo,
+      subscriptionOperations,
+      subscriptionBilling,
+    ),
     retrySubscriptionCharge: new RetrySubscriptionChargeService(
       subscriptionsMyRead,
       subscriptionRepo,
@@ -355,11 +360,19 @@ function buildApp(opts: BuildOpts = {}) {
     listMySubscriptions: new ListMySubscriptionsService(
       subscriptionsMyRead,
       subscriptionOperations,
-      new InMemorySubscriptionBillingRepository(),
+      subscriptionBilling,
     ),
   })
 
-  return { app, repo, subscriptionRepo, gateway, recoveryPolicies, paidOfferQueries }
+  return {
+    app,
+    repo,
+    subscriptionRepo,
+    subscriptionBilling,
+    gateway,
+    recoveryPolicies,
+    paidOfferQueries,
+  }
 }
 
 describe('Admin: política de regularização autenticada e auditada', () => {
@@ -1316,6 +1329,135 @@ describe('HTTP server', () => {
       new Request(`http://localhost/subscriptions/${id}`, { method: 'DELETE', headers: getSig }),
     )
     expect(replay.status).toBe(401)
+  })
+
+  describe('lote 15: a troca de plano da família', () => {
+    const ACCOUNT = '22222222-2222-4222-8222-222222222222'
+    const CHANGE = '33333333-3333-4333-8333-333333333333'
+    async function criar(app: ReturnType<typeof buildApp>['app'], key: string) {
+      const created = await app.handle(
+        new Request('http://localhost/subscriptions', {
+          method: 'POST',
+          headers: postHeaders(SUB_BODY, { key, path: '/subscriptions' }),
+          body: SUB_BODY,
+        }),
+      )
+      return (await created.json()) as { id: string; providerSubscriptionId: string }
+    }
+    function cancelar(
+      app: ReturnType<typeof buildApp>['app'],
+      id: string,
+      body: unknown,
+      who: { consumerId?: string; secret?: string } = {},
+    ) {
+      const raw = JSON.stringify(body)
+      return app.handle(
+        new Request(`http://localhost/subscriptions/${id}/cancel`, {
+          method: 'POST',
+          headers: postHeaders(raw, { ...who, key: '', path: `/subscriptions/${id}/cancel` }),
+          body: raw,
+        }),
+      )
+    }
+
+    test('POST /subscriptions/:id/cancel cancela com PLAN_CHANGE; outro consumidor → 404', async () => {
+      const { app, gateway, subscriptionRepo } = buildApp()
+      const { id, providerSubscriptionId } = await criar(app, 'idem-sub-plan-1')
+      const body = { origin: 'PLAN_CHANGE', accountId: ACCOUNT, planChangeId: CHANGE }
+      const other = await cancelar(app, id, body, { consumerId: 'sys-b', secret: 'secret-b' })
+      expect(other.status).toBe(404)
+      expect(((await other.json()) as { error: { code: string } }).error.code).toBe(
+        'SUBSCRIPTION_NOT_FOUND',
+      )
+      expect(gateway.canceledSubscriptionIds).toHaveLength(0)
+      const res = await cancelar(app, id, body)
+      expect(res.status).toBe(200)
+      expect(((await res.json()) as { status: string }).status).toBe('CANCELED')
+      expect(gateway.canceledSubscriptionIds).toEqual([providerSubscriptionId])
+      expect((await subscriptionRepo.findById(id))?.cancellationRecord).toMatchObject({
+        origin: 'PLAN_CHANGE',
+        actorId: ACCOUNT,
+      })
+      // Repetir é idempotente: 200 com a mesma view, sem outra chamada à Efí.
+      const again = await cancelar(app, id, body)
+      expect(again.status).toBe(200)
+      expect(gateway.canceledSubscriptionIds).toHaveLength(1)
+    })
+
+    test('operadora sem confirmação → 409 SUBSCRIPTION_CANCELLATION_PENDING', async () => {
+      const { app, gateway } = buildApp()
+      const { id } = await criar(app, 'idem-sub-plan-2')
+      gateway.cancelSubscription = async () => {}
+      gateway.subscriptionStatus = 'ACTIVE'
+      const res = await cancelar(app, id, {
+        origin: 'PLAN_CHANGE',
+        accountId: ACCOUNT,
+        planChangeId: CHANGE,
+      })
+      expect(res.status).toBe(409)
+      expect(((await res.json()) as { error: { code: string } }).error.code).toBe(
+        'SUBSCRIPTION_CANCELLATION_PENDING',
+      )
+    })
+
+    test('corpo fora do contrato → 400, sem cancelar; a rota não colide com o GET', async () => {
+      const { app, gateway } = buildApp()
+      const { id } = await criar(app, 'idem-sub-plan-3')
+      for (const body of [
+        { origin: 'CUSTOMER', accountId: ACCOUNT, planChangeId: CHANGE },
+        { origin: 'PLAN_CHANGE', accountId: 'nao-e-uuid', planChangeId: CHANGE },
+        { origin: 'PLAN_CHANGE', accountId: ACCOUNT },
+      ]) {
+        const res = await cancelar(app, id, body)
+        expect(res.status).toBe(400)
+      }
+      expect(gateway.canceledSubscriptionIds).toHaveLength(0)
+      // A assinatura de um GET do mesmo recurso não vale no POST de cancelar (método+path).
+      const getSig = getHeaders({ path: `/subscriptions/${id}/cancel` })
+      const replay = await app.handle(
+        new Request(`http://localhost/subscriptions/${id}/cancel`, {
+          method: 'POST',
+          headers: { ...getSig, 'content-type': 'application/json' },
+          body: JSON.stringify({ origin: 'PLAN_CHANGE', accountId: ACCOUNT, planChangeId: CHANGE }),
+        }),
+      )
+      expect(replay.status).toBe(401)
+      const read = await app.handle(
+        new Request(`http://localhost/subscriptions/${id}`, {
+          headers: getHeaders({ path: `/subscriptions/${id}` }),
+        }),
+      )
+      expect(((await read.json()) as { status: string }).status).toBe('ACTIVE')
+    })
+
+    test('GET /subscriptions/:id traz billing.paidCycle e pendingOperation', async () => {
+      const { app, subscriptionBilling } = buildApp()
+      const { id } = await criar(app, 'idem-sub-plan-4')
+      const read = async () =>
+        (await (
+          await app.handle(
+            new Request(`http://localhost/subscriptions/${id}`, {
+              headers: getHeaders({ path: `/subscriptions/${id}` }),
+            }),
+          )
+        ).json()) as { billing: unknown; pendingOperation: unknown }
+      expect(await read()).toMatchObject({
+        billing: { paidPeriod: null, paidCycle: null },
+        pendingOperation: null,
+      })
+      const paid = {
+        nextExecution: '2026-10-03',
+        scheduleObservedAt: '2026-09-03T15:00:00.000Z',
+        paidPeriod: { startsAt: '2026-09-03T12:00:00.000Z', endsAt: '2026-10-03T12:00:00.000Z' },
+        paidCycle: {
+          paymentId: '44444444-4444-4444-8444-444444444444',
+          amountInCents: 6990,
+          paidAt: '2026-09-03T12:00:05.000Z',
+        },
+      }
+      subscriptionBilling.views.set(id, paid)
+      expect((await read()).billing).toEqual(paid)
+    })
   })
 
   test('webhook de assinatura cria o pagamento de um ciclo recorrente', async () => {

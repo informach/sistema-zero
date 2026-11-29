@@ -689,6 +689,37 @@ test('Famílias e Escolas, lote 7: retorno da moderação e pedido de revisão, 
   )
 })
 
+test('Famílias e Escolas, lote 15: cancelar da troca de plano não colide com a leitura da assinatura', () => {
+  const registry = new RouteRegistry(
+    realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const cancel = registry.resolve('POST', `/subscriptions/${id}/cancel`, 'v1')
+  expect(cancel?.route).toMatchObject({
+    id: 'member-checkout-subscription-cancel',
+    service: 'payments',
+    auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+    upstreamAuth: 'resign',
+    timeoutMs: 35_000,
+    rateLimit: { max: 120, by: 'principal' },
+  })
+  expect(cancel?.route.maxBodyBytes).toBeLessThanOrEqual(1024)
+  // S2S: a trilha fica na auditoria de cancelamento do payments, não no `audit` da borda.
+  expect(cancel?.route.audit).toBeUndefined()
+  expect(cancel?.params.id).toBe(id)
+  // A leitura continua no GET de sempre; o POST `/:id` e o GET `/:id/cancel` não existem.
+  expect(registry.resolve('GET', `/subscriptions/${id}`, 'v1')?.route.id).toBe(
+    'member-checkout-subscription-state',
+  )
+  expect(registry.resolve('GET', `/subscriptions/${id}/cancel`, 'v1')).toBeUndefined()
+  expect(registry.resolve('POST', `/subscriptions/${id}`, 'v1')).toBeUndefined()
+  expect(registry.resolve('DELETE', `/subscriptions/${id}`, 'v1')).toBeUndefined()
+  // O checkout recorrente segue no POST exato.
+  expect(registry.resolve('POST', '/subscriptions', 'v1')?.route.id).toBe(
+    'payments-subscriptions-create',
+  )
+})
+
 test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não colidem com as reais', () => {
   const institutions = institutionsGatewayFromEnv(
     {

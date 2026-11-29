@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Conta e Planos (29/11/2026, Famílias e Escolas, lote 15)
+
+Dois e-mails (só e-mail), pelo `templates:seed` do deploy; copy da seção 9.5 de
+`docs/familias-e-escolas/contratos/lote-15-planos.md`:
+- `plan-change-ready` (consumer `funnel`, ciclo `plan-change-cycle`): a troca guardada está
+  pronta. Variáveis `nome`, `plano` (o nome do plano novo), `data` (o fim do período pago, já
+  formatado; vai no pré-cabeçalho, "Seu plano foi pago até {{data}}") e `link` (a tela Planos do
+  Kids). Idempotência `plan-change-ready:<troca>:1|2` (o primeiro e o lembrete 2 dias depois).
+- `code-plan-ended` (consumer `members`, `SendAccessEndedMessagesService`): o plano pelo código
+  terminou. Variáveis `nome` e `link` (a tela Planos do Kids).
+Nenhum valor em reais na copy (os preços vêm do catálogo). Seed DEPOIS do deploy do members e do
+funil. Teste: `tests/plans-copy.test.ts` (contrato, canal, textos, Light Copy na fonte).
+
 ## Convite para a equipe de uma instituição (28/11/2026, Famílias e Escolas, lote 11)
 
 `institutions-staff-invite` (só e-mail), enviado pelo serviço `institutions` (consumer HMAC

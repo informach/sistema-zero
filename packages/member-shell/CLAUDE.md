@@ -1,5 +1,60 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Conta e Planos: as origens novas, o valor da troca e o BFF (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a
+área dos pais do Kids: no app adulto as origens novas e as rotas respondem 404. Quem cota, trava e
+recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui só se repassa.
+- **Mini checkout (`routes/commerce.ts`):** origens `{kind: 'family-plan', offerRef, changeId?}`
+  (a oferta precisa ser do grupo, `familyPlanGroupOf`) e `{kind: 'extra-profile', slot}` (a oferta é
+  sempre `EXTRA_PROFILE_OFFER_SLUG` com o SKU do perfil extra). As duas entram ANTES do último ramo
+  do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
+  (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
+  grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
+  origens (pedido em outra origem é ignorado, como o `pais-codigo`). Com a origem no adulto, 404
+  antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
+  `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
+- **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
+  (`FamilyPlanCheckoutChange`, lido por `readPlanChange` de `lib/family-plans.ts`). Com ele o
+  resumo diz "Hoje" (a primeira cobrança), "Com desconto de R$ Y do seu plano atual." e "Depois: R$
+  Z por mês, a partir de <dia>"; o Pix sai (troca na hora é no cartão), o cupom também, o botão é
+  "Assinar e pagar R$ X hoje" (`planChangePayButtonText`) e o pagamento manda `expectedPriceCents =
+  firstChargeCents`. `PLAN_CHANGE_STALE` recarrega como o `OFFER_CHANGED`. `CommerceNextStep.title`:
+  com ele, o "Pronto" é inteiro da página (título, `text` e o botão, sem os passos da Comunidade).
+  `longDayText` (`commerce-copy.ts`): "3 de outubro", com o ano só quando não é o de hoje.
+  `onRefused(error)` (opcional): o painel avisa a página da recusa com código no `inspect` e no
+  `pay` (a tela Planos usa para o `EXTRA_PROFILE_SLOT_TAKEN`), e continua mostrando a frase.
+  `ApiError.details` (`lib/api.ts`): os detalhes do envelope quando vêm como objeto (`nextSlot`,
+  `changeId`, `reason`, `mode`).
+- **BFF (`routes/family-plans.ts`):** `familyPlanOptions` (GET → funil `plan-options`; a sessão de
+  suporte LÊ), `familyPlanChange` (POST `{op: schedule|retarget|cancel, …}` → funil `plan-change`),
+  `familyPlanCancel` (POST `{extraProfiles}`: relê o `plan-options` para achar os ids, nunca aceita
+  id do navegador; com uma troca em andamento (`openChange` `paying` ou `scheduling`) recusa ANTES de
+  tudo com 409 `PLAN_CHANGE_BUSY` e `PLAN_CHANGE_IN_PROGRESS_MESSAGE` (cancelar ali deixaria a
+  assinatura nova paga e renovando); desiste do pedido guardado `scheduled` e, se isso falhar, para
+  sem cancelar nada;
+  cancela a assinatura do plano que ainda renova e, marcado, cada perfil extra que renova, pela rota
+  de sempre `DELETE /payments/my/subscriptions/:id`; responde `{plan, extras, change}` com
+  `canceled|pending|failed|none` por assinatura) e `parentCodeSubmit` (POST `{code}` →
+  `normalizeInstitutionCode` → `{next: '/pais/codigo/<CÓDIGO>'}` ou 400 `INVALID_CODE`). Escrita com
+  suporte (qualquer modo) = 403 `SUPPORT_SESSION`. Erros conhecidos do funil (9.3, mais
+  `OFFER_UNAVAILABLE` 404, `PAYMENT_METHOD_NOT_ALLOWED`, `EXTRA_PROFILE_SLOT_TAKEN`/`_LIMIT`, o 424
+  `PLAN_CHANGE_CANCEL_FAILED` do `schedule`, com `details.changeId`, e os 503
+  `CATALOG_`/`PAYMENTS_`/`INSTITUTIONS_UNAVAILABLE`) passam com o status, o código, a frase e os
+  `details`; funil antigo (404 sem código conhecido) e o resto viram 503 com "Não conseguimos conferir os
+  planos da sua conta agora…". As rotas moram em `/api/parents/*` (a política do BFF já é só do
+  responsável).
+- **Leitura do servidor (`server/family-plans.ts`, `shell.familyPlans.readFamilyPlanOptions`):**
+  `ServiceRead<FamilyPlanOptionsView>` pelo `/auth/me` somente leitura e a chamada assinada (sem
+  cookie): serve a Server Component. `lib/family-plans.ts` (sem zod): `isFamilyPlanOptionsView`,
+  `isPlanChangeView`, `readPlanChange` e as frases `FAMILY_PLAN_READ_FAILED`,
+  `SUPPORT_SESSION_MESSAGE`, `INVALID_CODE_MESSAGE`.
+- `lib/subscription-card.ts`: `MySubscriptionView.billing.paidCycle?` (opcional: payments antigo).
+  `SubscriptionCardUpdate` ganhou `label` ("Trocar o cartão" na Conta do Kids).
+- Testes: `tests/family-plans-routes.test.ts`, bloco do lote 15 em `tests/commerce-routes.test.ts` e
+  três casos na fixture `tests/fixtures/commerce-card.fixture.tsx` (24 casos; a Efí de mentira é
+  dela, num processo próprio).
+
 ## LG07 — entrega da casca canônica no host (29/11/2026)
 
 lib/studio-classic-shell-host.ts é utilitário puro do HOST, sem React/Next/server-only. Usa

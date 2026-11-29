@@ -1,5 +1,21 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Conta e Planos: as duas rotas S2S da troca de plano (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.8).
+- `member-checkout-subscription-cancel` (`gateway.config.ts`, ao lado do
+  `member-checkout-subscription-state`): POST `/subscriptions/:id/cancel`, HMAC
+  `allowedConsumers: ['funnel']`, `upstreamAuth: 'resign'`, `timeoutMs: 35_000` (o payments
+  confirma na Efí), 1 KB, 120/min por principal, sem `audit` (S2S; a trilha fica na auditoria de
+  cancelamento do payments). O `/cancel` é um segmento a mais: não colide com o GET `/:id`.
+- `institutions-internal-code-plan-eligibility` (módulo `institutions-routes.ts`, só com
+  `INSTITUTIONS_URL`; em produção não existe e o funil trata a elegibilidade como desconhecida): POST
+  `/institutions/internal/families/code-plan-eligibility`, o molde `doFunil` (HMAC `funnel`, token
+  interno, 4 KB), 1200/min por principal. Fora do `INSTITUTIONS_CONSUMER_ROUTE_IDS`.
+- As ações novas do funil (`plan-options`, `plan-change`) passam pela `member-commerce` de sempre.
+  `kids-access-policy.ts` não muda: o responsável e a criança não alcançam as duas rotas.
+- Testes: `route-registry.test.ts`, `institutions-config.test.ts` e `kids-access-policy.test.ts`.
+
 ## Instituições: a inscrição pelo código (29/11/2026, Famílias e Escolas, lote 14)
 
 Tudo no módulo opcional `institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada novo). Contrato:

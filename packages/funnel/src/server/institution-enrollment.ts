@@ -123,8 +123,9 @@ export async function readFamilyPlan(
  * As guardas da seção 3.2, ANTES da trava (`chargeMemberCheckout` abre advisory lock e transação):
  * nenhuma chamada HTTP acontece lá dentro. Rodam em `inspect`, `pay` sem `resume`, `restart` e
  * `quote`. `null` = pode seguir.
- * 1. plano pelo código por origem que não é a inscrição → 403 (fecha `community`, `promotion`,
- *    `offer` e `lesson`, mesmo que alguém marque a oferta no Admin);
+ * 1. plano pelo código por origem que não é a inscrição nem a tela Planos (`family-plan`, lote 15)
+ *    → 403 (fecha `community`, `promotion`, `offer`, `lesson` e `extra-profile`, mesmo que alguém
+ *    marque a oferta no Admin);
  * 2. origem da inscrição com outra oferta → 403;
  * 3. a inscrição pagável no `institutions` (404, 409 ou 503: nada é cobrado);
  * 4. a conta sem plano da família ativo (409 `FAMILY_PLAN_ACTIVE`; leitura incompleta 503).
@@ -140,7 +141,9 @@ export async function institutionOriginGuard(
 ): Promise<Response | null> {
   const codePlan = isCodePlanOffer(input.offer)
   const enrollment = input.origin.kind === 'institution-enrollment' ? input.origin : null
-  if (codePlan && !enrollment)
+  // Lote 15: a tela Planos (origem `family-plan`) também vende, renova e troca para o plano pelo
+  // código; quem confere a elegibilidade da conta é a guarda dela (`familyPlanOriginGuard`).
+  if (codePlan && !enrollment && input.origin.kind !== 'family-plan')
     return jsonError(
       INSTITUTION_COMMERCE_MESSAGES.CODE_PLAN_REQUIRES_INSTITUTION,
       403,

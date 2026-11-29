@@ -17,6 +17,28 @@ códigos, entrada com motivo, pessoas e convites), as de quem foi convidado (con
 aceite) e as da inscrição da família pelo código (consulta do código, família e funil). As rotas de
 quem trabalha na instituição (a área dela) chegam num lote seguinte.
 
+## O preço do código na tela Planos (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 7 e 8.5). Sem migration.
+- **`POST /institutions/internal/families/code-plan-eligibility`** `{accountId}` (só o funil:
+  `requireFunnelConsumer` das internas, token interno; borda
+  `institutions-internal-code-plan-eligibility`) → `CodePlanEligibilityView` do core
+  (`InstitutionEnrollmentService.codePlanEligibility`). Elegível = ao menos uma inscrição
+  `confirmada` ou `aguardando_crianca` (`CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES`) numa instituição
+  que vende pelo código AGORA (`institutionSellsCodePlan`: `em_uso` e `codigo`). O código
+  desativado depois NÃO tira o preço (a situação do código não entra; regra adotada 30).
+  Instituições e inscrições em ordem de confirmação (a mais antiga primeiro), cada instituição uma
+  vez. Conta fora do formato → 400 `VALIDATION_ERROR`.
+- ⚠️ **Filtro de AUTORIZAÇÃO:** `listCodePlanCandidates` lê pelo papel da equipe (`withStaff`)
+  SEMPRE com `account_id = <conta>` (teto de 200 linhas); sem ele, o funil veria as inscrições de
+  outra conta. A régua da instituição é aplicada no serviço, com a função do core.
+- **`InstitutionEnrollmentView.institutionSellsCodePlan`** (obrigatório no core) em toda view da
+  inscrição (`enrollmentView`): a Conta e a janela de encerrar a última inscrição elegível leem
+  daqui.
+- Testes: `tests/application/code-plan-eligibility.test.ts`, o caso "lote 15" em
+  `tests/integration/enrollment-routes.test.ts` e o fim de `tests/db/isolation.test.ts` (a consulta
+  de A nunca traz a inscrição de B; rodada num Postgres descartável em 29/11/2026: 22 de 22).
+
 ## A inscrição da família pelo código (29/11/2026, Famílias e Escolas, lote 14)
 
 Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-14-codigo.md`. Os tipos que
@@ -229,7 +251,8 @@ Prefixo `/institutions/admin/institutions`. Defesa em profundidade: `x-internal-
   (JWT de conta ativa): `GET /enrollments/options?code=`, `POST /enrollments` (201 criada, 200
   pendente atualizada), `GET /enrollments`, `GET /enrollments/:id`, `POST /enrollments/:id/child`
   `{profileId}` e `POST /enrollments/:id/end`; do funil (HMAC `funnel`): `POST
-  /internal/enrollments/check` e `/confirm`. Erros: 404 `INSTITUTION_CODE_NOT_FOUND` e
+  /internal/enrollments/check` e `/confirm` e, desde o lote 15, `POST
+  /internal/families/code-plan-eligibility`. Erros: 404 `INSTITUTION_CODE_NOT_FOUND` e
   `ENROLLMENT_NOT_FOUND`, 409 `INSTITUTION_CODE_UNAVAILABLE`, `AUTHORIZATION_CHANGED`,
   `CHILD_ALREADY_ENROLLED` e `ENROLLMENT_UNAVAILABLE`, 400 `ENROLLMENT_INVALID` (a frase da regra)
   e `VALIDATION_ERROR` (corpo do funil fora do contrato), 502 `UPSTREAM_ERROR`, 403 `FORBIDDEN`.

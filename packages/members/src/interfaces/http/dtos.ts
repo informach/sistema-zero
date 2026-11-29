@@ -390,6 +390,9 @@ export const GrantWebhookBody = t.Object({
   ),
   accessPeriodMonths: t.Optional(t.Integer({ minimum: 1, maximum: 120 })),
   accessPolicy: t.Optional(PurchasedAccessPolicyBody),
+  // Lote 15: a renovação antecipada dos 6 meses (o período novo começa no fim do atual). Sem
+  // declarar aqui, o Elysia descarta o campo.
+  stackOnActiveSameOffer: t.Optional(t.Boolean()),
 })
 
 /**

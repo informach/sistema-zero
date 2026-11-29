@@ -1,5 +1,124 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Conta e Planos: troca, pedido guardado, renovação e perfil extra (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 3, 4, 5, 6, 8.3, 9.4, 10 e
+os acertos da revisão). O funil DECIDE e COBRA; a régua é a do core (`@sistemazero/core/family-plan`:
+`resolveFamilyPlanCurrent`, `planTargetQuote`, `planChangeCredit`). ⚠️ Dinheiro: nenhuma chamada HTTP
+dentro da trava (`withProductLock`) nem dentro de transação. As guardas leem tudo ANTES; a trava só
+grava no banco. O ciclo reivindica em transação curta e chama fora.
+- **Tabela `funil.plan_changes`** (migration `0025_plan_changes`, por `db:generate`): uma linha por
+  pedido; vocabulário em texto com CHECK das listas do core (`PLAN_CHANGE_STATUSES`,
+  `PLAN_TARGET_REASONS`, `OLD_PLAN_CANCEL_STATES`, os SKUs do grupo: valor novo exige migration);
+  `first_charge_cents` só na troca na hora (com crédito: ≥ 300 e < preço); `available_on` só no
+  pedido guardado. Índice ÚNICO PARCIAL `plan_changes_open_uq (account_id) where status in
+  ('scheduling','scheduled','paying')`: um pedido aberto por conta (o `insert` usa `ON CONFLICT DO
+  NOTHING` e devolve `null`). A loja (`member-commerce-store.ts`) tem `store.planChanges` (fora da
+  trava: `open`, `get`, `byNewLead`, `transition` condicional `where status = …`,
+  `completeForLead` atômico, `releasePaying`, `claimForCycle`, `expireScheduled`) e
+  `unit.planChanges` (na trava: `open`, `insert`, `transition`). ⚠️ `transition` que só solta o
+  `lease_until` NÃO mexe em `updated_at` (é o relógio das esperas do ciclo).
+- **Leitura do estado** (`server/family-plan.ts`, `readFamilyPlanFacts`, prazo TOTAL de 3 s): os
+  acessos ativos do members (o zod guarda `productId`, `subscriptionId`, `expiresAt`, `grantedAt`),
+  o SKU e o resumo de cada oferta (catálogo), `GET /subscriptions/:id` de cada assinatura do grupo e
+  do perfil extra (precisa de `billing` com `paidPeriod`/`paidCycle` e de `pendingOperation`: sem os
+  dois, a assinatura conta como sem resposta) e `POST
+  /institutions/internal/families/code-plan-eligibility` em paralelo (`getCodePlanEligibility`; 404
+  genérico em produção = `unknown`). Leitura incompleta = `unknown` (503 com o código da fonte:
+  `CATALOG_UNAVAILABLE`, `PAYMENTS_UNAVAILABLE` ou `INSTITUTIONS_UNAVAILABLE`).
+- **Guardas do mini checkout** (`familyPlanGuards`, em `member-commerce.ts` logo depois do
+  `institutionOriginGuard`, nas mesmas ações): perfil extra por outra origem → 403
+  `EXTRA_PROFILE_REQUIRES_PLANOS`; origem `extra-profile` (`extraProfileOriginGuard`: oferta certa,
+  plano ativo ou manual, menos de 3 ativos, `slot` = ativos + 1 → senão `ORIGIN_OFFER_MISMATCH`,
+  `FAMILY_PLAN_REQUIRED`, `EXTRA_PROFILE_LIMIT`, `EXTRA_PROFILE_SLOT_TAKEN`); origem `family-plan`
+  (`familyPlanOriginGuard`): `purchase` passa pelo preço cheio; `now` monta a troca (no `pay`, a
+  cotação de agora tem de bater com o `expectedPriceCents`, senão 409 `PLAN_CHANGE_STALE`);
+  `renew-early` (os 6 meses nos últimos 30 dias) liga `stackOnActiveSameOffer`; `scheduled` → 409
+  `PLAN_CHANGE_SCHEDULE_REQUIRED`; `not-allowed` → a recusa do motivo (seção 9.3). Com `changeId`:
+  a compra do pedido guardado (linha da conta, `scheduled` ou `paying` desta compra, alvo igual,
+  `available_on` ≤ hoje, elegibilidade de novo no código; a antiga ainda RENOVANDO segura a compra
+  com `PLAN_CHANGE_BUSY`; outro plano renovando, `PLAN_CHANGE_STALE`). ⚠️ A anual da Comunidade tem
+  duas cotações: a do catálogo é a do cartão; a do Pix é a mesma oferta com `paymentMethods:
+  ['pix']` (`familyPlanQuotes`); no `pay` o meio escolhe, sem o meio vale a que deixa seguir. O
+  `institutionOriginGuard` aceita o plano pelo código pela origem `family-plan`.
+- **Troca na hora** (`member-commerce-charge.ts`): a reivindicação do grupo é liberada se for da
+  compra do plano trocado (`canReleaseProductClaim(…, replacing)`: o lead pago e concedido, achado
+  pelo `findLeadBySubscription` ou pela oferta que ele comprou; só banco). Na trava: um pedido aberto
+  de outra compra → 409 `PLAN_CHANGE_OPEN`; `prepareSubscription` recebe `firstChargeCents` (recusa
+  cupom, compara com o `expectedPriceCents`, manda `firstChargeAmountInCents` só se < preço, põe
+  `metadata.planChangeId`) e a linha `paying` entra ANTES do `savePlan`, na mesma transação. A troca
+  na hora é só no cartão (409 `PAYMENT_METHOD_NOT_ALLOWED` no Pix). Recusa antes de criar a cobrança
+  (`rejectPlan` → `finish`) fecha a linha (`canceled`, `old_cancel = 'not-needed'`; o pedido
+  guardado volta a `scheduled`). O retrato da compra leva `planChangeCreditCents` (`chargedPriceCents
+  = lista − desconto − crédito`, só na assinatura) e o estado do checkout leva `planChange`
+  (`FamilyPlanCheckoutChange`: da cotação no `inspect`, da linha depois do `pay`; só com chave
+  `family-plan:`).
+- **`afterGrant`** = `composeAfterGrant(confirmInstitutionEnrollments, completePlanChanges)`
+  (`members-grant.ts`: todos rodam, o primeiro erro é relançado), em `[action].ts` e no webhook.
+  `makeCompletePlanChanges`: `completeForLead` (atômico) e, na troca na hora, cancela a antiga
+  (`POST /subscriptions/:id/cancel`, `cancelSubscriptionForPlanChange`, 35 s, corpo `{origin:
+  'PLAN_CHANGE', accountId, planChangeId}`): 200 `CANCELED`/`EXPIRED` → `confirmed` (e confere se a
+  antiga renovou no meio: `funnel.plan_change.old_renewed_after_switch`); 409
+  `SUBSCRIPTION_CANCELLATION_PENDING` → `requested`; rede/5xx/408/429 → `pending` com espera; 404 e
+  outros 4xx → `failed`. ⚠️ Falha ao cancelar NÃO lança (a família não fica presa); sai como erro
+  alertável (acerto 3) e o ciclo repete. Pagamento que chega depois de a troca ter sido devolvida
+  conclui pela compra do lead (`funnel.plan_change.late_payment`).
+- **Pedido guardado** (ação `plan-change`, `schedule`): a cotação (cartão OU Pix na anual) tem de
+  ser `scheduled`; na trava do grupo, a linha `scheduling` (409 `PLAN_CHANGE_OPEN` com
+  `details.changeId`); FORA da trava, a antiga que renova (ou com cobrança em aberto) é cancelada NA
+  HORA, e a linha vira `scheduled`. `retarget` troca o alvo e mantém o dia; `cancel` só em
+  `scheduled` e não chama o payments (desistir não religa a antiga). Em andamento → 409
+  `PLAN_CHANGE_BUSY`; encerrado ou de outra conta → 404 `PLAN_CHANGE_NOT_FOUND`.
+- **Ação `plan-options`**: `FamilyPlanOptionsView` (estado, elegibilidade, as cinco ofertas do
+  catálogo, uma cotação por oferta do grupo, o pedido aberto e os perfis extras com
+  `nextSlot`/`canBuy`/`reason`). As duas ações têm esquema próprio, antes do genérico; só a conta
+  Kids (adulto 404).
+- **Ciclo** (`server/plan-change-cycle.ts`, `startPlanChangeCycle` em `getDeps()`, a cada 10 min,
+  uma volta por vez no processo): `claimForCycle` com `FOR UPDATE SKIP LOCKED` + `lease_until`
+  (transação curta) e as chamadas fora; `scheduling` > 2 min repete o cancelamento; `old_cancel`
+  pendente repete com espera de 10 min dobrando até 2 h e vira `failed` depois de 48 h
+  (`funnel.plan_change.old_cancel_failed`); ⚠️ a troca na hora em `paying` NUNCA tem a antiga
+  cancelada; `paying` parado: concluída se paga e concedida, devolvida se o pagamento encerrou ou
+  passou de 26 h; o e-mail `plan-change-ready` (`nome`, `plano`, `data`, `link` =
+  `KIDS_COMMUNITY_URL/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`, idempotência
+  `plan-change-ready:<id>:1` e `:2`) a partir das 8 h de São Paulo e 2 dias depois; o pedido vence
+  30 dias depois do dia.
+- **Perfil extra**: a reivindicação é por VAGA (`commerceClaimKey(produto, origem)` →
+  `extraProfileClaimKey(n)`, `00000000-0000-4000-8000-0000000e00<n em hex>`); a vaga seguinte troca o
+  checkout pago (`prepare` com `replaceCheckoutId` e `resetOriginKeys`: as chaves recomeçam só com
+  `extra-profile:<n>`). O perfil extra por outra origem antes do lote 15 segue com a chave do produto.
+- **Chaves de origem**: `family-plan:<offerRef>`, `family-plan:<offerRef>:<changeId>`,
+  `extra-profile:<n>` (antes do fallback `community`); o `store.recover` também casa o `offerRef` da
+  origem `family-plan`.
+- **Termos**: `/termos/perfil-extra` (`content/termos-perfil-extra.ts`,
+  `EXTRA_PROFILE_TERMS_VERSION = 'perfil-extra-2026-12-15'`, `extraProfileTermsFor` no
+  `termsForOffer`); o termo do plano pelo código subiu para `plano-codigo-2026-12-15` (compra e
+  renovação pela tela Planos com inscrição elegível, a troca a pedido com crédito proporcional, o
+  pedido guardado e a renovação antecipada). Textos para a Helena conferir.
+- **Página do código** (seção 9.4): E1 e B3 ganharam "Se preferir, pode trocar para o plano pelo
+  código, em Conta, na tela Planos. A troca acontece no fim do período pago." (a regra adotada 22
+  saiu).
+- `deps.ts` ganhou `alert` (stderr e Sentry SEMPRE, qualquer nome de evento; o `log` só espelha
+  `*_error`/`*_failed`).
+- **Consertos da revisão (code-review em high):** (1) a compra do pedido guardado também espera
+  (`PLAN_CHANGE_BUSY`) com o `old_cancel` da linha `pending`/`requested` ou a assinatura atual `busy`
+  (o `renewing` já fica falso só com o PEDIDO de cancelamento); (2) no `schedule`, falha DEFINITIVA
+  ao cancelar a antiga (404, 4xx) fecha a linha (`canceled`, `old_cancel_failed` com `closed`) e
+  responde 424 `PLAN_CHANGE_CANCEL_FAILED` (424 e não 502: todo 5xx do funil conta no disjuntor da borda); o `scheduling` parado no ciclo faz o mesmo; (3) dentro de
+  requisição (o `schedule` e o `afterGrant` do `pay`/`status`) o cancelar da troca usa
+  `PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS` (12 s, `cancelSubscriptionForPlanChange(id, corpo, {
+  timeoutMs })`) para caber nos 45 s da borda; estourou, fica `pending` e o ciclo termina com os 35 s;
+  (4) o `prepareCard` também grava `stackOnActiveSameOffer` no retrato (renovação antecipada no
+  cartão); (5) a própria linha `paying` reaproveitada na trava recebe a cotação de agora (crédito, 1ª
+  cobrança, preço e o ciclo pago).
+- Testes: `tests/integration/family-plan-change.test.ts`, `tests/unit/plan-change-cycle.test.ts`,
+  `tests/unit/family-plan-funnel.test.ts`, blocos do lote 15 em `member-commerce-origin.test.ts`,
+  `codigo-page.test.ts`, `gateway-client.test.ts`, `message-templates-contract.test.ts` e
+  `member-commerce-postgres.test.ts` (opt-in: índice único parcial, CHECKs, transições, conclusão
+  atômica, SKIP LOCKED e lease, a troca na hora com pool de uma conexão). O gateway falso ganhou
+  `setCodePlanEligibilityResult`/`setPlanChangeCancelResult` (padrões: 404 genérico e 200
+  `CANCELED`) e a loja falsa, `createFakePlanChangeStore` (fiel à real).
+
 ## O código da instituição e o plano pelo código (29/11/2026, Famílias e Escolas, lote 14)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.2, 5, 7.1 a 7.3 e os
@@ -21,11 +140,9 @@ inscrição pagável de instituição.
   o `accessType` (revisão do lote 14): a Comunidade concedida à mão pela equipe vem do members SEM
   oferta, com a chave-mestra `all_kids_courses`, e o core a conta como o plano completo (o zod
   descartaria o campo não declarado).
-- ⚠️ **Consequência para o lote 15:** com o plano pelo código ativo (mensal ou 6 meses), o mini
-  checkout responde 409 `FAMILY_PLAN_ACTIVE` antes da trava, também ao pedido de renovar; e uma
-  inscrição já confirmada não abre outro pagamento. Renovar o plano pelo código (o de 6 meses que
-  vence, a mensal cancelada) ainda não tem caminho: fica para o lote 15 (troca e renovação de
-  plano).
+- Com o plano pelo código ativo, a origem da inscrição responde 409 `FAMILY_PLAN_ACTIVE` antes
+  da trava; renovar e voltar a assinar passam pela origem `family-plan` da tela Planos (lote 15,
+  acima).
 - **Chave da origem:** `commerceOriginKey` dá `institution-enrollment:<id>` ANTES do fallback
   `'community'` (sem isso a compra do código recuperaria a da Comunidade). O `store.recover` casa
   pela chave e pelo JSON, sem ramo novo.
@@ -80,7 +197,7 @@ inscrição pagável de instituição.
   conseguimos conferir" (nunca abre sem preço); `kind` desconhecido = "não encontramos"; nada de
   pessoas. Os botões levam ao app Kids (`KIDS_COMMUNITY_URL/codigo/<CÓDIGO>` e
   `/login/responsavel?next=/pais/codigo/<CÓDIGO>`). As frases "Se preferir, pode trocar para o plano
-  pelo código, em Conta…" ficaram FORA: a troca é do lote 15 e a tela não promete o que não existe.
+  pelo código, em Conta…" ficaram fora no lote 14 e voltaram no lote 15 (seção acima).
   `/codigo` entrou no teto de GET por IP (`rate-limit-paths.ts`).
 - **Cliente da borda:** `lookupInstitutionCode`, `checkInstitutionEnrollment` e
   `confirmInstitutionEnrollment` (15 s, `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel`. No fake: `setInstitutionCodeResult`,

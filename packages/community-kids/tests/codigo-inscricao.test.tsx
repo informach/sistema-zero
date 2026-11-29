@@ -5,6 +5,7 @@ import type {
   InstitutionEnrollmentView,
 } from '@sistemazero/core/institutions'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { CODE_SIX_MONTHS, OFFERS, options, subscriptionPlan } from './fixtures/family-plan-options'
 
 /**
  * A inscrição pelo código no Kids (Famílias e Escolas, lote 14; contrato
@@ -34,6 +35,7 @@ mock.module('next/navigation', () => ({
 }))
 
 const lib = await import('../src/lib/codigo-inscricao')
+const { canBuyExtraProfileNow } = await import('../src/lib/planos')
 const { InscricaoClient } = await import('../src/app/pais/codigo/[codigo]/inscricao-client')
 const { CodigoPublico } = await import('../src/app/(auth)/codigo/[codigo]/codigo-publico')
 
@@ -110,6 +112,7 @@ function enrollment(over: Partial<InstitutionEnrollmentView> = {}): InstitutionE
     institutionKind: 'clinica',
     status: 'aguardando_pagamento',
     payable: true,
+    institutionSellsCodePlan: true,
     child: { profileId: null, name: 'Theo Lima' },
     grade: null,
     professionalName: 'Camila L.',
@@ -172,7 +175,7 @@ function purchase(enrollmentId: string) {
     payment: { status: 'PAID' },
     termsUrl: '/termos',
     privacyUrl: '/privacidade',
-    termsVersion: 'plano-codigo-2026-12-01',
+    termsVersion: 'plano-codigo-2026-12-15',
     config: { kind: 'purchase', offerRef: monthly.slug },
   }
 }
@@ -239,9 +242,19 @@ describe('lote 14: os textos da inscrição pelo código', () => {
     expect(lib.alreadyHasPlan('escola', null).title).toBe('Já paga o plano completo?')
   })
   test('o teto, a idade e o aviso da área dos pais', () => {
-    expect(lib.profileLimitMessage(2, 2)).toBe(
+    // Com o perfil extra à venda agora (plan-options com canBuy e a oferta), o recado aponta Planos.
+    expect(lib.profileLimitMessage(2, 2, true)).toBe(
+      'O plano cobre até 2 crianças, e a sua família já tem 2 perfis. Escolha uma delas. Para uma terceira criança, inclua um perfil extra em Conta, na tela Planos.',
+    )
+    // Sem como comprar (limite de 3, sem plano ativo, sem a oferta, sem o módulo): o Atendimento.
+    expect(lib.profileLimitMessage(2, 2, false)).toBe(
       'O plano cobre até 2 crianças, e a sua família já tem 2 perfis. Escolha uma delas. Para uma terceira criança, fale com o Atendimento.',
     )
+    expect(
+      lib
+        .profileLimitMessage(5, 5, false)
+        .endsWith('Para mais uma criança, fale com o Atendimento.'),
+    ).toBe(true)
     expect(lib.predictedProfileLimit({ kind: 'none' }, 2)).toBe(2)
     expect(lib.predictedProfileLimit({ kind: 'limited', maxProfiles: 3 }, 2)).toBe(3)
     expect(lib.childAgeLabel('Bia', '2025-11-29', '2026-11-29')).toBe('Bia, 1 ano')
@@ -432,7 +445,7 @@ describe('lote 14: a inscrição na área dos pais', () => {
     )
   })
   test('teto atingido: "Cadastrar outra criança" desligado com o recado', () => {
-    const message = lib.profileLimitMessage(2, 2)
+    const message = lib.profileLimitMessage(2, 2, false)
     renderClient({
       profiles: [
         { id: '80000000-0000-4000-8000-000000000001', name: 'Bia', label: 'Bia, 7 anos' },
@@ -525,5 +538,101 @@ describe('lote 14: a inscrição na área dos pais', () => {
       ).toBe(true),
     )
     expect(refreshes).toBe(1)
+  })
+})
+
+describe('lote 15: as frases de troca que voltam (9.4) e a última inscrição', () => {
+  test('"Já tem o plano da família?" e "Já paga os R$ 97?" ganham a frase da troca', () => {
+    for (const kind of ['clinica', 'escola'] as const)
+      expect(
+        lib.alreadyHasPlan(kind, community, true).text.endsWith(lib.CODE_PLAN_SWITCH_TEXT),
+      ).toBe(true)
+    expect(lib.CODE_PLAN_SWITCH_TEXT).toBe(
+      'Se preferir, pode trocar para o plano pelo código, em Conta, na tela Planos. A troca acontece no fim do período pago.',
+    )
+  })
+  test('com a Comunidade ativa, o passo do pagamento aponta a troca na tela Planos', () => {
+    renderClient({
+      familyPlanSku: 'comunidade-dos-criadores',
+      profiles: [{ id: '80000000-0000-4000-8000-000000000001', name: 'Bia', label: 'Bia, 7 anos' }],
+    })
+    expect(screen.queryByText(new RegExp(`^${lib.CODE_PLAN_SWITCH_HINT}`)) !== null).toBe(true)
+    expect(screen.getByRole('link', { name: 'Ver os planos' }).getAttribute('href')).toBe(
+      '/pais/conta/planos',
+    )
+    cleanup()
+    renderClient({
+      familyPlanSku: 'plano-familia-codigo',
+      profiles: [{ id: '80000000-0000-4000-8000-000000000001', name: 'Bia', label: 'Bia, 7 anos' }],
+    })
+    expect(screen.queryByRole('link', { name: 'Ver os planos' }) === null).toBe(true)
+  })
+  test('a última inscrição que dá o preço do código e a frase da regra adotada 31', () => {
+    const confirmed = enrollment({ status: 'confirmada' })
+    const other = enrollment({ id: 'outra-inscricao', status: 'confirmada' })
+    expect(lib.isLastCodePriceEnrollment(confirmed, [confirmed])).toBe(true)
+    expect(lib.isLastCodePriceEnrollment(confirmed, [confirmed, other])).toBe(false)
+    // A outra não dá o preço (a instituição não vende pelo código, ou foi encerrada).
+    expect(
+      lib.isLastCodePriceEnrollment(confirmed, [
+        confirmed,
+        { ...other, institutionSellsCodePlan: false },
+        enrollment({ id: 'encerrada', status: 'encerrada' }),
+      ]),
+    ).toBe(true)
+    expect(lib.isLastCodePriceEnrollment(enrollment(), [enrollment()])).toBe(false)
+    expect(lib.lastCodePlanEnrollmentText({ kind: 'subscription' })).toBe(
+      'Sem outra inscrição, você não consegue assinar de novo nem renovar pelo preço do código. A mensal continua até você cancelar, em Conta.',
+    )
+    expect(
+      lib.lastCodePlanEnrollmentText({ kind: 'until', paidUntil: '2027-03-03T15:00:00.000Z' }),
+    ).toBe(
+      'Sem outra inscrição, você não consegue assinar de novo nem renovar pelo preço do código. O plano pago vale até 3 de março de 2027.',
+    )
+    expect(lib.endFollowUpTexts(confirmed).text.includes('Sem outra inscrição')).toBe(false)
+  })
+  test('o teto aponta o perfil extra só quando o plan-options deixa comprar', () => {
+    const extras = options().extraProfiles
+    expect(canBuyExtraProfileNow(options())).toBe(true)
+    // No limite de 3, sem plano ativo, sem a oferta no catálogo ou sem a leitura (módulo fora).
+    const blocked = [
+      options({
+        extraProfiles: { ...extras, active: 3, nextSlot: null, canBuy: false, reason: 'limit' },
+      }),
+      options({
+        current: { state: 'none' },
+        extraProfiles: { ...extras, canBuy: false, reason: 'no-plan' },
+      }),
+      options({ offers: { ...OFFERS, extraProfile: null } }),
+      options({ extraProfiles: { ...extras, canBuy: false, reason: 'no-offer' } }),
+      null,
+    ]
+    for (const view of blocked) {
+      expect(canBuyExtraProfileNow(view)).toBe(false)
+      expect(
+        lib
+          .profileLimitMessage(2, 2, canBuyExtraProfileNow(view))
+          .endsWith('fale com o Atendimento.'),
+      ).toBe(true)
+    }
+  })
+  test('o plano lido nos planos: só a mensal que renova continua "até você cancelar"', () => {
+    expect(lib.lastCodePlanFrom(subscriptionPlan('code'))).toEqual({ kind: 'subscription' })
+    // A mensal do código já cancelada vale até o fim do período pago, como o plano de 6 meses.
+    const canceled = lib.lastCodePlanFrom(subscriptionPlan('code', { renewing: false }))
+    expect(canceled).toEqual({ kind: 'until', paidUntil: '2026-10-03T15:00:00.000Z' })
+    const canceledText = lib.lastCodePlanEnrollmentText(canceled ?? { kind: 'unknown' })
+    expect(canceledText).toBe(
+      'Sem outra inscrição, você não consegue assinar de novo nem renovar pelo preço do código. O plano pago vale até 3 de outubro de 2026.',
+    )
+    expect(canceledText.includes('A mensal continua')).toBe(false)
+    expect(lib.lastCodePlanFrom(CODE_SIX_MONTHS)).toEqual({
+      kind: 'until',
+      paidUntil: CODE_SIX_MONTHS.paidUntil,
+    })
+    // Sem o plano pelo código ativo, a frase não entra.
+    expect(lib.lastCodePlanFrom(subscriptionPlan('community'))).toBe(null)
+    expect(lib.lastCodePlanFrom({ state: 'none' })).toBe(null)
+    expect(lib.lastCodePlanFrom({ state: 'manual', sku: 'plano-familia-codigo' })).toBe(null)
   })
 })

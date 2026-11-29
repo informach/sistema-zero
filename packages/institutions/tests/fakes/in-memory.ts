@@ -1,4 +1,5 @@
 import {
+  CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
   INSTITUTION_ENROLLMENT_OPEN_STATUSES,
   type InstitutionCodeView,
   type InstitutionDetailView,
@@ -658,6 +659,21 @@ export class InMemoryEnrollmentStore implements EnrollmentRepository {
   async findWithContext(id: string): Promise<EnrollmentWithContext | null> {
     const row = this.rows.find((r) => r.id === id)
     return row ? this.context(row) : null
+  }
+
+  async listCodePlanCandidates(accountId: string, limit: number): Promise<EnrollmentWithContext[]> {
+    const eligible = new Set<string>(CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES)
+    return this.rows
+      .filter((r) => r.accountId === accountId && eligible.has(r.status))
+      .sort(
+        (a, b) =>
+          (a.confirmedAt ?? '').localeCompare(b.confirmedAt ?? '') || a.id.localeCompare(b.id),
+      )
+      .flatMap((row) => {
+        const ctx = this.context(row)
+        return ctx ? [ctx] : []
+      })
+      .slice(0, limit)
   }
 
   async confirm(input: {

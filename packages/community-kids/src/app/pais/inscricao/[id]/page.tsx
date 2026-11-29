@@ -1,10 +1,24 @@
+import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 import { PARENT_ENTRY_COURSE } from '@sistemazero/core/skills'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { lessonNumbers } from '@sistemazero/member-shell/lib/course-outline'
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
-import { childAgeLabel, codePlanPrices, enrollmentHref } from '@/lib/codigo-inscricao'
-import { readCodePlanOffers, readEnrollment } from '@/server/institution-enrollments'
+import {
+  childAgeLabel,
+  codePlanPrices,
+  enrollmentHref,
+  isLastCodePriceEnrollment,
+  type LastCodePlanEnrollment,
+  lastCodePlanFrom,
+} from '@/lib/codigo-inscricao'
+import { readFamilyPlanOptions } from '@/server/family-plans'
+import {
+  listEnrollments,
+  readCodePlanOffers,
+  readEnrollment,
+  readFamilyPlan,
+} from '@/server/institution-enrollments'
 import { getMyCourseReadonly } from '@/server/members'
 import { listReadonly } from '@/server/profiles'
 import { getSession } from '@/server/session'
@@ -40,10 +54,11 @@ export default async function InscricaoPage({ params }: { params: Promise<{ id: 
       </ParentShell>
     )
   const enrollment = read.value
-  const [course, profiles, offers] = await Promise.all([
+  const [course, profiles, offers, lastCodePlan] = await Promise.all([
     readParentCourse(),
     enrollment.status === 'aguardando_crianca' ? readProfiles() : Promise.resolve([]),
     enrollment.status === 'confirmada' ? readCodePlanOffers() : Promise.resolve(null),
+    readLastCodePlan(enrollment),
   ])
   return (
     <ParentShell active={null} parentName={session.firstName}>
@@ -53,9 +68,31 @@ export default async function InscricaoPage({ params }: { params: Promise<{ id: 
         profiles={profiles}
         course={course}
         maxProfiles={offers ? codePlanPrices(offers).maxProfiles : null}
+        lastCodePlan={lastCodePlan}
       />
     </ParentShell>
   )
+}
+
+/**
+ * Lote 15 (regra adotada 31): a inscrição é a última que dá o preço do código e a família tem o
+ * plano pelo código? Então a janela de encerrar avisa que, sem outra inscrição, não dá para assinar
+ * de novo nem renovar pelo preço do código (o plano NÃO é cancelado). Melhor esforço: sem a lista
+ * das inscrições, a frase não entra; sem a leitura dos planos, vale o plano lido no members.
+ */
+async function readLastCodePlan(
+  enrollment: InstitutionEnrollmentView,
+): Promise<LastCodePlanEnrollment | null> {
+  if (enrollment.status !== 'confirmada' && enrollment.status !== 'aguardando_crianca') return null
+  const all = await listEnrollments().catch(() => null)
+  if (!all || !isLastCodePriceEnrollment(enrollment, all)) return null
+  const options = await readFamilyPlanOptions().catch(() => null)
+  // A mensal já cancelada não "continua até você cancelar": vale até o fim do período pago.
+  if (options?.kind === 'ok') return lastCodePlanFrom(options.value.current)
+  const plan = await readFamilyPlan().catch(() => null)
+  return plan?.state === 'active' && plan.sku === 'plano-familia-codigo'
+    ? { kind: 'unknown' }
+    : null
 }
 
 /**

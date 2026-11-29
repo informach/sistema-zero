@@ -1,6 +1,17 @@
 import type { CommerceContact, CommerceOrigin } from '@sistemazero/core/commerce'
 import {
+  OLD_PLAN_CANCEL_STATES,
+  PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS,
+  PLAN_CHANGE_OPEN_STATUSES,
+  PLAN_CHANGE_STATUSES,
+  PLAN_TARGET_REASONS,
+} from '@sistemazero/core/family-plan'
+import { FAMILY_PLAN_PRODUCT_SKUS } from '@sistemazero/core/family-tier'
+import { type SQL, sql } from 'drizzle-orm'
+import {
   boolean,
+  check,
+  date,
   index,
   integer,
   jsonb,
@@ -10,6 +21,7 @@ import {
   timestamp,
   uniqueIndex,
   uuid,
+  varchar,
 } from 'drizzle-orm/pg-core'
 import type { AnalyticsEnvironment, QuizDefinition } from '../analytics/types'
 import type { AddressFormInput } from '../lib/checkout-schema'
@@ -357,10 +369,98 @@ export const memberProductClaims = funil.table(
   (t) => [primaryKey({ columns: [t.accountId, t.productId] })],
 )
 
+/** `'a', 'b'` para um CHECK `in (...)` a partir de uma lista fixa do core (sem entrada do usuário). */
+function sqlList(values: readonly string[]): SQL {
+  return sql.raw(values.map((value) => `'${value.replace(/'/g, "''")}'`).join(', '))
+}
+
+/**
+ * A troca de plano da família (29/11/2026, Famílias e Escolas, lote 15; contrato
+ * `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 4 e 8.3). Uma linha por pedido:
+ * a troca na hora (`mode = 'now'`, a nova cobrada primeiro e a antiga cancelada depois) ou o pedido
+ * guardado (`mode = 'scheduled'`, a antiga deixa de renovar na hora e a compra nova abre no
+ * `available_on`). No máximo UM pedido aberto por conta (o índice único parcial). O vocabulário é
+ * texto com CHECK, das listas do `@sistemazero/core/family-plan`: valor novo exige migration aqui.
+ */
+export const planChanges = funil.table(
+  'plan_changes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    accountId: uuid('account_id').notNull(),
+    status: text('status').$type<(typeof PLAN_CHANGE_STATUSES)[number]>().notNull(),
+    mode: text('mode').$type<'now' | 'scheduled'>().notNull(),
+    reason: text('reason').$type<(typeof PLAN_TARGET_REASONS)[number]>().notNull(),
+    fromSku: text('from_sku').$type<(typeof FAMILY_PLAN_PRODUCT_SKUS)[number]>().notNull(),
+    toSku: text('to_sku').$type<(typeof FAMILY_PLAN_PRODUCT_SKUS)[number]>().notNull(),
+    fromOfferSlug: varchar('from_offer_slug', { length: 140 }).notNull(),
+    toOfferSlug: varchar('to_offer_slug', { length: 140 }).notNull(),
+    toOfferId: uuid('to_offer_id').notNull(),
+    fromKind: text('from_kind').$type<'subscription' | 'one-time'>().notNull(),
+    fromSubscriptionId: uuid('from_subscription_id'),
+    /** O lead da compra do plano atual (`findLeadBySubscription`); nulo no plano avulso. */
+    fromLeadId: uuid('from_lead_id'),
+    /** A cobrança paga do ciclo em curso, usada no crédito (a troca na hora). */
+    fromPaidPaymentId: uuid('from_paid_payment_id'),
+    fromPaidUntil: timestamp('from_paid_until', { withTimezone: true }).notNull(),
+    toPriceCents: integer('to_price_cents').notNull(),
+    creditCents: integer('credit_cents').notNull().default(0),
+    firstChargeCents: integer('first_charge_cents'),
+    /** O dia (São Paulo) em que o pedido guardado fica pronto. */
+    availableOn: date('available_on', { mode: 'string' }),
+    oldCancel: text('old_cancel')
+      .$type<(typeof OLD_PLAN_CANCEL_STATES)[number]>()
+      .notNull()
+      .default('not-needed'),
+    cancelAttempts: integer('cancel_attempts').notNull().default(0),
+    /** O lead da compra do plano novo (o mini checkout), achado no `afterGrant`. */
+    newLeadId: uuid('new_lead_id'),
+    contactName: varchar('contact_name', { length: 200 }).notNull(),
+    contactEmail: varchar('contact_email', { length: 254 }).notNull(),
+    notifiedAt: timestamp('notified_at', { withTimezone: true }),
+    remindedAt: timestamp('reminded_at', { withTimezone: true }),
+    /** A reivindicação do ciclo (`FOR UPDATE SKIP LOCKED`) e a espera até a próxima tentativa. */
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('plan_changes_open_uq')
+      .on(t.accountId)
+      .where(sql`${t.status} in (${sqlList(PLAN_CHANGE_OPEN_STATUSES)})`),
+    index('plan_changes_cycle_idx').on(t.status, t.availableOn),
+    index('plan_changes_new_lead_idx').on(t.newLeadId),
+    check('plan_changes_status_check', sql`${t.status} in (${sqlList(PLAN_CHANGE_STATUSES)})`),
+    check('plan_changes_mode_check', sql`${t.mode} in ('now', 'scheduled')`),
+    check('plan_changes_reason_check', sql`${t.reason} in (${sqlList(PLAN_TARGET_REASONS)})`),
+    check(
+      'plan_changes_from_sku_check',
+      sql`${t.fromSku} in (${sqlList(FAMILY_PLAN_PRODUCT_SKUS)})`,
+    ),
+    check('plan_changes_to_sku_check', sql`${t.toSku} in (${sqlList(FAMILY_PLAN_PRODUCT_SKUS)})`),
+    check('plan_changes_from_kind_check', sql`${t.fromKind} in ('subscription', 'one-time')`),
+    check(
+      'plan_changes_old_cancel_check',
+      sql`${t.oldCancel} in (${sqlList(OLD_PLAN_CANCEL_STATES)})`,
+    ),
+    check('plan_changes_credit_check', sql`${t.creditCents} >= 0`),
+    check('plan_changes_to_price_check', sql`${t.toPriceCents} > 0`),
+    check(
+      'plan_changes_first_charge_check',
+      sql`((${t.mode} = 'now') = (${t.firstChargeCents} is not null)) and (${t.creditCents} = 0 or (${t.mode} = 'now' and ${t.firstChargeCents} >= ${sql.raw(String(PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS))} and ${t.firstChargeCents} < ${t.toPriceCents}))`,
+    ),
+    check(
+      'plan_changes_available_on_check',
+      sql`(${t.mode} = 'scheduled') = (${t.availableOn} is not null)`,
+    ),
+  ],
+)
+
 export const schema = {
   memberCustomers,
   memberCheckouts,
   memberProductClaims,
+  planChanges,
   leads,
   funnelEvents,
   processedWebhooks,

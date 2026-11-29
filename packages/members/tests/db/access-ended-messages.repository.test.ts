@@ -20,7 +20,7 @@ describe.skipIf(!url)('fim do acesso: consultas no Postgres real', () => {
   const NOW = new Date('2031-03-10T15:00:00Z') // 12:00 em São Paulo
   const HOUR = 3_600_000
   const WINDOW = ACCESS_ENDED_WINDOW_MS
-  const users: string[] = Array.from({ length: 30 }, () => randomUUID())
+  const users: string[] = Array.from({ length: 45 }, () => randomUUID())
   const mine = new Set(users)
   const u = (index: number) => users[index] as string
 
@@ -363,6 +363,104 @@ describe.skipIf(!url)('fim do acesso: consultas no Postgres real', () => {
       (await repo.listEndedCommunitySubscriptions(NOW, WINDOW, 50)).filter((row) =>
         mine.has(row.userId),
       ),
+    ).toEqual([])
+  })
+
+  test('lote 15: fim do plano pelo código (a mensal e os 6 meses), sem outro plano ativo', async () => {
+    const recent = new Date(NOW.getTime() - 2 * HOUR)
+    const SIX = { accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' } }
+    // A mensal: a assinatura venceu agora (os itens do plano juntos: a chave-mestra e o kit).
+    const monthly = (userId: string, sub: string, extra: Partial<Parameters<typeof insert>[0]>) =>
+      insert({
+        userId,
+        subscriptionId: sub,
+        sourceKind: 'subscription',
+        sourceId: sub,
+        offerSlug: 'plano-familia-codigo-mensal',
+        status: 'expired',
+        expiresAt: new Date(NOW.getTime() - 3 * HOUR),
+        updatedAt: recent,
+        ...extra,
+      })
+    // Os 6 meses: compra de prazo fixo que venceu agora.
+    const sixMonths = (
+      userId: string,
+      payment: string,
+      extra: Partial<Parameters<typeof insert>[0]>,
+    ) =>
+      insert({
+        userId,
+        sourceKind: 'payment',
+        sourceId: payment,
+        offerSlug: 'plano-familia-codigo-6-meses',
+        snapshot: SIX,
+        status: 'active',
+        expiresAt: new Date(NOW.getTime() - 5 * HOUR),
+        ...extra,
+      })
+
+    const mensal = [
+      await monthly(u(30), 'sub-30', { accessType: 'all_kids_courses' }),
+      await monthly(u(30), 'sub-30', { accessType: 'community', courseRef: 'pinta' }),
+    ]
+    const seis = await sixMonths(u(31), 'pix-31', { accessType: 'all_kids_courses' })
+    // Venceu há mais que a janela: nada (sem aviso histórico na estreia).
+    await monthly(u(32), 'sub-32', { updatedAt: new Date(NOW.getTime() - 80 * HOUR) })
+    await sixMonths(u(33), 'pix-33', { expiresAt: new Date(NOW.getTime() - 80 * HOUR) })
+    // Renovou os 6 meses antes (outra compra da mesma oferta que vai mais longe): nada.
+    await sixMonths(u(34), 'pix-34a', {})
+    await sixMonths(u(34), 'pix-34b', {
+      accessType: 'community',
+      expiresAt: new Date('2031-09-10T15:00:00Z'),
+    })
+    // Outro plano da família ativo (a Comunidade, chave-mestra Kids de outra origem): nada.
+    await monthly(u(35), 'sub-35', { accessType: 'all_kids_courses' })
+    await insert({
+      userId: u(35),
+      accessType: 'all_kids_courses',
+      sourceKind: 'subscription',
+      sourceId: 'sub-comunidade',
+      subscriptionId: 'sub-comunidade',
+      offerSlug: 'comunidade-dos-criadores-mensal',
+      expiresAt: new Date('2031-04-10T00:00:00Z'),
+    })
+    // A chave-mestra do PRÓPRIO plano que acabou não é outro plano: as linhas da mesma compra
+    // saem juntas, num grupo só.
+    const ownKey = await sixMonths(u(36), 'pix-36', {})
+    const ownKeySibling = await insert({
+      userId: u(36),
+      accessType: 'all_kids_courses',
+      sourceKind: 'payment',
+      sourceId: 'pix-36',
+      offerSlug: 'plano-familia-codigo-6-meses',
+      snapshot: SIX,
+      status: 'expired',
+      expiresAt: new Date(NOW.getTime() - 5 * HOUR),
+    })
+    // Revogada (estorno) e a Comunidade vencida não são plano pelo código que terminou.
+    await sixMonths(u(37), 'pix-37', { status: 'revoked' })
+    await monthly(u(38), 'sub-38', { offerSlug: 'comunidade-dos-criadores-mensal' })
+
+    const listed = (await repo.listEndedCodePlans(NOW, WINDOW, 50)).filter((row) =>
+      mine.has(row.userId),
+    )
+    const byId = new Map(listed.map((row) => [row.id, row]))
+    expect(new Set(byId.keys())).toEqual(new Set([...mensal, seis, ownKey, ownKeySibling]))
+    expect(byId.get(ownKeySibling)?.groupId).toBe(byId.get(ownKey)?.groupId)
+    expect(mensal.every((id) => byId.get(id)?.messageKind === 'code_plan_subscription_ended')).toBe(
+      true,
+    )
+    expect(byId.get(mensal[0] as string)?.groupId).toBe('sub-30')
+    expect(byId.get(seis)).toMatchObject({ messageKind: 'code_plan_ended', groupId: 'pix-31' })
+
+    // O limite conta grupos: a mensal inteira sai junto.
+    const one = await repo.listEndedCodePlans(NOW, WINDOW, 1)
+    expect(new Set(one.map((row) => `${row.userId}|${row.groupId}`)).size).toBe(1)
+
+    for (const row of listed)
+      await repo.markAccessEndedMessageSent(row.id, expiresOnKey(row.endedAt), row.messageKind, NOW)
+    expect(
+      (await repo.listEndedCodePlans(NOW, WINDOW, 50)).filter((row) => mine.has(row.userId)),
     ).toEqual([])
   })
 })

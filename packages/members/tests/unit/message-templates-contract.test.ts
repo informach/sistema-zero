@@ -13,7 +13,7 @@ const SEED = readFileSync(
   'utf8',
 )
 const SRC = fileURLToPath(new URL('../../src/', import.meta.url))
-const KEY = /'((?:gift|subscription|challenge|renewal|weekly|course)-[a-z0-9-]+)'/g
+const KEY = /'((?:gift|subscription|challenge|renewal|weekly|course|code-plan)-[a-z0-9-]+)'/g
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -35,6 +35,8 @@ test('cada template de e-mail do Members existe no seed do Messaging', () => {
     'gift-expired',
     'subscription-ended-kids',
     'subscription-ended-adult',
+    // Lote 15: o fim do plano pelo código.
+    'code-plan-ended',
   ])
     expect(keys).toContain(key)
   for (const key of keys) expect(SEED).toMatch(new RegExp(`key: '${key}',\\s*channel: 'email'`))

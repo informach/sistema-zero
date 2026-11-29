@@ -7,9 +7,16 @@ export type CancellationOrigin =
   | 'NONPAYMENT'
   | 'EXTERNAL'
   | 'SCHEDULE_COMPLETED'
+  /**
+   * A família trocou de plano na tela Planos (Famílias e Escolas, lote 15): o funil cancela a
+   * assinatura antiga depois de a nova ser paga (troca na hora) ou no pedido guardado. É um
+   * PEDIDO (`requestedAt` obrigatório), e o autor é o id da CONTA da família (uuid).
+   */
+  | 'PLAN_CHANGE'
 export type CancellationContext =
   | { origin: 'CUSTOMER' | 'ADMIN' | 'CONSUMER'; actorId: string }
   | { origin: 'NONPAYMENT'; actorId: 'system:subscription-recovery'; recoveryCaseId: string }
+  | { origin: 'PLAN_CHANGE'; actorId: string }
 export interface CancellationRecordSnapshot {
   id: string
   origin: CancellationOrigin
@@ -32,6 +39,7 @@ const origins: readonly CancellationOrigin[] = [
   'NONPAYMENT',
   'EXTERNAL',
   'SCHEDULE_COMPLETED',
+  'PLAN_CHANGE',
 ]
 const validDate = (value: Date) => value instanceof Date && Number.isFinite(value.getTime())
 const validActor = (value: string | null) =>
@@ -115,6 +123,8 @@ export class CancellationRecord {
           snapshot.requestedAt > snapshot.recordedAt
         : snapshot.requestedAt !== null) ||
       (snapshot.origin === 'EXTERNAL' && snapshot.actorId !== null) ||
+      // A troca de plano sempre diz qual conta pediu (o id da conta, nunca um rótulo do sistema).
+      (snapshot.origin === 'PLAN_CHANGE' && !uuid.test(snapshot.actorId ?? '')) ||
       (snapshot.origin === 'SCHEDULE_COMPLETED' &&
         (snapshot.actorId !== 'system:subscription-schedule' ||
           snapshot.endedStatus !== 'EXPIRED')) ||

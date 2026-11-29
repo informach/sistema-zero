@@ -1,4 +1,7 @@
-import { INSTITUTION_ENROLLMENT_OPEN_STATUSES } from '@sistemazero/core/institutions'
+import {
+  CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
+  INSTITUTION_ENROLLMENT_OPEN_STATUSES,
+} from '@sistemazero/core/institutions'
 import { and, asc, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm'
 import {
   type CodeWithInstitution,
@@ -247,6 +250,24 @@ export class DrizzleEnrollmentRepository implements EnrollmentRepository {
     return withStaff(this.db, async (tx) => {
       const [row] = await withContext(tx).where(eq(enrollments.id, enrollmentId)).limit(1)
       return row ? contextOf(row) : null
+    })
+  }
+
+  /** ⚠️ `account_id = <conta>` é a autorização: sem ele, o funil veria a inscrição de outra conta. */
+  listCodePlanCandidates(accountId: string, limit: number): Promise<EnrollmentWithContext[]> {
+    return withStaff(this.db, async (tx) => {
+      const rows = await withContext(tx)
+        .where(
+          and(
+            eq(enrollments.accountId, accountId),
+            inArray(enrollments.status, [...CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES]),
+          ),
+        )
+        // As duas têm `confirmed_at` (CHECKs `enrollments_confirmed_check` e
+        // `enrollments_waiting_child_check`): a ordem de confirmação é a dele.
+        .orderBy(asc(enrollments.confirmedAt), asc(enrollments.id))
+        .limit(limit)
+      return rows.map(contextOf)
     })
   }
 

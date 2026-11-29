@@ -53,6 +53,17 @@ export interface SubscriptionView {
    * posteriores — os ciclos são consultáveis via `payment.paid`.
    */
   firstPayment?: { id: string; status: string; paidAt: string | null } | null
+  /**
+   * Lote 15: o período pago, a cobrança paga do ciclo em curso e a próxima cobrança observada
+   * (`GET /subscriptions/:id`; o funil lê o plano da família antes de cotar a troca). Ausente na
+   * criação e no cancelamento.
+   */
+  billing?: SubscriptionBillingView
+  /**
+   * Lote 15: troca de cartão ou nova tentativa de cobrança em andamento (`GET
+   * /subscriptions/:id`). Com ela, o funil não troca o plano (`busy`). Ausente na criação.
+   */
+  pendingOperation?: PendingSubscriptionOperationView | null
 }
 
 /**

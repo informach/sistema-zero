@@ -44,6 +44,9 @@ export class AccessCheckService {
         offerId: e.offerId,
         subscriptionId: e.subscriptionId,
         expiresAt: e.expiresAt?.toISOString() ?? null,
+        // Lote 15 (só acréscimo): quando a matrícula nasceu. A tela Planos conta os 7 dias de
+        // arrependimento do plano pago adiantado por ele.
+        grantedAt: e.grantedAt.toISOString(),
         accessType: e.accessType,
         courseRef: e.courseRef,
         kind: e.sourceId.startsWith('scholarship:')

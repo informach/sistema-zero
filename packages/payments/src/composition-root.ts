@@ -268,12 +268,17 @@ export function createApplication(env: Env): Application {
     logger,
     firstChargeSetup,
   )
-  const getSubscription = new GetSubscriptionService(subscriptions)
   // A leitura por e-mail habilita o cancelamento SELF-SERVICE do
   // assinante (executeForEmail — "minhas assinaturas").
   const subscriptionsMyRead = new DrizzleSubscriptionMyReadRepository(db)
   const subscriptionOperations = new DrizzleSubscriptionOperationRepository(db)
   const subscriptionBilling = new DrizzleSubscriptionBillingRepository(db)
+  // Lote 15: a leitura do funil traz o período pago, a cobrança do ciclo e a operação pendente.
+  const getSubscription = new GetSubscriptionService(
+    subscriptions,
+    subscriptionOperations,
+    subscriptionBilling,
+  )
   const recoveryCases = new DrizzleSubscriptionRecoveryRepository(db)
   const recoveryAdmissions = new DrizzleRecoveryAdmissionRepository(db)
   const reviewedAdmissions = new DrizzleReviewedAdmissionRepository(db)

@@ -86,6 +86,14 @@ export interface FakeGatewayState {
     institutionLookups: string[]
     institutionChecks: Array<{ enrollmentId: string; accountId: string }>
     institutionConfirms: Array<{ input: ConfirmInstitutionEnrollmentInput }>
+    /** Lote 15: a elegibilidade ao preço do código e o cancelamento da troca. */
+    codePlanEligibility: string[]
+    planChangeCancels: Array<{
+      id: string
+      input: { accountId: string; planChangeId: string }
+      /** O prazo pedido pela chamada (`undefined` = o cheio do cliente, 35 s). */
+      timeoutMs?: number
+    }>
   }
   /** Tokens válidos do auth falso (use p/ montar os cookies `admin_access`/`admin_refresh`). */
   auth: { access: string; refresh: string; password: string; email: string }
@@ -143,6 +151,21 @@ export interface FakeGatewayState {
    * null }`. `null` volta ao default.
    */
   setInstitutionConfirmResult: (result: { status: number; body?: unknown } | null) => void
+  /**
+   * Resposta de getCodePlanEligibility (lote 15). Default: 404 genérico da borda (a rota ausente,
+   * como em produção): quem lê trata como "desconhecido". `null` volta ao default.
+   */
+  setCodePlanEligibilityResult: (result: { status: number; body?: unknown } | null) => void
+  /**
+   * Resposta de cancelSubscriptionForPlanChange (lote 15). Default: 200 com a view `CANCELED` da
+   * assinatura pedida. `null` volta ao default.
+   */
+  setPlanChangeCancelResult: (
+    result:
+      | { status: number; body?: unknown }
+      | ((id: string) => { status: number; body?: unknown })
+      | null,
+  ) => void
 }
 
 /** Gateway falso em memória (não verifica HMAC; usado nos testes de checkout). */
@@ -185,6 +208,8 @@ export function createFakeGateway(): FakeGatewayState {
     institutionLookups: [],
     institutionChecks: [],
     institutionConfirms: [],
+    codePlanEligibility: [],
+    planChangeCancels: [],
   }
   let ensureBuyerStatus = 201
   let ensureBuyerBody: unknown = { userId: 'user-1', created: true }
@@ -223,6 +248,7 @@ export function createFakeGateway(): FakeGatewayState {
   }
   let pixResult: { status: number; body: unknown } = { status: 200, body: { ok: true } }
   const notFound = { error: { code: 'NOT_FOUND', message: 'Não encontrado' } }
+  const notFoundResult = (): GatewayResult => ({ status: 404, body: notFound })
   let linkResult: { status: number; body: unknown } = { status: 404, body: notFound }
   let redirectResult: { status: number; body: unknown } = { status: 200, body: { items: [] } }
   let offerPriceCents = 3700
@@ -238,6 +264,11 @@ export function createFakeGateway(): FakeGatewayState {
   }
   let institutionCheckResult: { status: number; body?: unknown } | null = null
   let institutionConfirmResult: { status: number; body?: unknown } | null = null
+  let codePlanEligibilityResult: { status: number; body?: unknown } | null = null
+  let planChangeCancelResult:
+    | { status: number; body?: unknown }
+    | ((id: string) => { status: number; body?: unknown })
+    | null = null
 
   // ── Auth falso (IdP) — login/me/refresh/logout do admin ──────────────────
   const AUTH_PASSWORD = 'segredo'
@@ -495,6 +526,28 @@ export function createFakeGateway(): FakeGatewayState {
         }
       return { status: 200, body: { outcome: 'confirmada', enrollment: null } }
     },
+    async getCodePlanEligibility(accountId): Promise<GatewayResult> {
+      calls.codePlanEligibility.push(accountId)
+      if (codePlanEligibilityResult)
+        return {
+          status: codePlanEligibilityResult.status,
+          body: codePlanEligibilityResult.body ?? null,
+        }
+      return notFoundResult()
+    },
+    async cancelSubscriptionForPlanChange(id, input, opts): Promise<GatewayResult> {
+      calls.planChangeCancels.push({
+        id,
+        input,
+        ...(opts?.timeoutMs !== undefined ? { timeoutMs: opts.timeoutMs } : {}),
+      })
+      const result =
+        typeof planChangeCancelResult === 'function'
+          ? planChangeCancelResult(id)
+          : planChangeCancelResult
+      if (result) return { status: result.status, body: result.body ?? null }
+      return { status: 200, body: { id, status: 'CANCELED', cancelRequestedAt: null } }
+    },
   }
 
   return {
@@ -576,6 +629,12 @@ export function createFakeGateway(): FakeGatewayState {
     },
     setInstitutionConfirmResult: (result) => {
       institutionConfirmResult = result
+    },
+    setCodePlanEligibilityResult: (result) => {
+      codePlanEligibilityResult = result
+    },
+    setPlanChangeCancelResult: (result) => {
+      planChangeCancelResult = result
     },
   }
 }

@@ -1,5 +1,70 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Conta (B8) e Planos (B9) (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (textos da seção 9, com o acerto 2
+da revisão no pedido guardado). O BFF e a leitura moram no member-shell (seção de mesmo nome lá);
+quem cota e decide é o funil. Só o responsável chega às duas páginas (a criança vai ao login do
+responsável e nunca vê preço nem oferta; `tests/fixtures/conta-planos-guard.fixture.tsx` confere,
+num processo próprio).
+- **`/pais/conta`** (`page.tsx` lê, de melhor esforço: `readFamilyPlanOptions`, as inscrições, os
+  perfis, o teto, o `/auth/me` e o "até N filhos" das ofertas): "Você paga hoje"
+  (`_components/paying-today.tsx`: os estados da 9.1, os perfis extras, a troca guardada, "Ver os
+  planos" e, com a assinatura do plano renovando, "Trocar o cartão" e "Cancelar o plano"), "De onde
+  vem o acesso de cada filho" (`children-access.tsx`: inscrições confirmadas, por onde entra, o link
+  de cada inscrição, o recado de cobertura e o do perfil extra sem plano), "Minhas compras" (mesmo
+  título e mesmo conteúdo), "Se algo mudar" (`if-something-changes.tsx`), "Seus dados"
+  (`account-data.tsx`, o `PATCH /api/auth/me` de sempre) e o botão "Tenho um código"
+  (`code-dialog.tsx` → `POST /api/parents/codigo` → `/pais/codigo/<CÓDIGO>`).
+- **`/pais/conta/planos`** (`planos-client.tsx`): os dois cartões com os preços do catálogo e as
+  ações pela cotação de cada alvo (`planChoices`: "Mensal no cartão", "6 meses no Pix", "Anual no
+  cartão", "Anual no Pix"); compra comum abre o mini checkout direto; `now`, `scheduled` e
+  `renew-early` abrem a janela do valor (`changeWindowTexts`); o pedido guardado diz que a
+  assinatura de hoje deixa de renovar agora, até quando o plano vale, que o link chega nesse dia, que
+  sem assinar o acesso termina nessa data e que desistir não religa nada; o botão é "Guardar o pedido
+  e parar a renovação" (ou "Guardar o pedido" quando nada renova). A faixa do pedido (mudar a
+  escolha, desistir, "Sua troca está pronta" com "Assinar agora", que leva o `changeId`), "Cancelar o
+  plano" (`_components/cancel-plan-dialog.tsx`, o mesmo da Conta, com a caixa dos perfis extras) e o
+  perfil extra ("Incluir mais uma criança" com a vaga do `plan-options`, a lista e "Cancelar este
+  perfil extra" pela rota de sempre). Com pedido aberto, os cartões não vendem nada. O mini checkout
+  é `_components/planos-checkout.tsx` (lugar `pais-planos`; o "Pronto" da troca e o do perfil extra
+  vêm por `next.title`).
+- ⚠️ "Anual no Pix" é a MESMA oferta da anual. O `plan-options` traz só a cotação do cartão; a do
+  Pix sai do core na tela (`annualPixQuote`: `planTargetQuote` com `paymentMethods: ['pix']`, no
+  relógio do `checkedAt`, como o `familyPlanQuotes` do funil). A escolha aparece quando ela dá
+  `scheduled` ou `purchase`, também com a do cartão na hora; o funil aceita o `schedule` da anual
+  quando qualquer das duas dá `scheduled`.
+- **Recusas do funil:** a frase do servidor sempre aparece. As que dizem que a tela ficou para trás
+  (`PLAN_CHANGE_NOT_ALLOWED`, `_OPEN`, `_SCHEDULE_REQUIRED`, `_NOT_FOUND`, `CODE_PLAN_NOT_ELIGIBLE`,
+  `OFFER_UNAVAILABLE`, `FAMILY_PLAN_REQUIRED`, `EXTRA_PROFILE_LIMIT` e o 424
+  `PLAN_CHANGE_CANCEL_FAILED` do "Guardar o pedido", que fecha o pedido sem mudar nada) também
+  relêem as opções (`router.refresh()`); `PLAN_CHANGE_BUSY` e os 503 só mostram a frase (inclusive no
+  "Assinar agora" do pedido pronto enquanto a assinatura antiga ainda está parando: o painel mostra a
+  frase do funil e nada relê). `EXTRA_PROFILE_SLOT_TAKEN` no mini checkout (pelo `onRefused` do
+  painel) fecha a janela, mostra a frase, relê e oferece a vaga do `details.nextSlot`. "Cancelar o
+  plano" com uma troca em andamento (`paying`/`scheduling`) recebe 409 `PLAN_CHANGE_BUSY` do BFF antes
+  de cancelar qualquer coisa: a janela mostra a frase e a tela relê.
+- Textos e réguas em `lib/planos.ts` (puro; preços das ofertas da leitura, datas por extenso com
+  `longDayText`, `institutionPhrase` para a instituição, sem pronome para a criança).
+- **9.4 (a regra adotada 22 saiu):** `alreadyHasPlan` termina com `CODE_PLAN_SWITCH_TEXT` (a mesma
+  frase do funil) e o passo do pagamento com a Comunidade ativa mostra `CODE_PLAN_SWITCH_HINT` com o
+  link "Ver os planos". `profileLimitMessage(limite, perfis, canBuyExtraProfile)` só aponta o perfil
+  extra quando dá para comprá-lo agora (`canBuyExtraProfileNow` de `lib/planos.ts`: plano ativo,
+  `canBuy` e a oferta no `plan-options`; a página do código lê os planos só no teto); senão, "fale com
+  o Atendimento" (limite de 3, sem plano, sem a oferta, sem o módulo ou a leitura falhou). Encerrar a
+  última inscrição que dá o preço do código (`isLastCodePriceEnrollment`) com o plano pelo código ganha
+  a frase da regra adotada 31 (`lastCodePlanEnrollmentText`; a página da inscrição lê o plano pelo
+  `plan-options` com `lastCodePlanFrom`, senão pelo members): só a mensal que RENOVA "continua até
+  você cancelar"; a já cancelada e o plano adiantado (`kind: 'until'`) dizem até quando vale. O plano
+  nunca é cancelado ali.
+- **Teto na Família:** `ProfileAllowanceNote` com `extraProfile` (`extraProfileOffer`: plano ativo e
+  `canBuy`) diz o preço da oferta e "Incluir um perfil extra" (→ Planos).
+- Atalhos `app/api/parents/planos` (GET), `planos/troca`, `planos/cancelar` e `api/parents/codigo`,
+  atrás de `requireParentGateAccountOnly`. Shim `server/family-plans.ts`.
+- Testes: `tests/conta-planos.test.tsx`, `tests/planos-troca.test.tsx` (fixtures em
+  `tests/fixtures/family-plan-options.ts`) e os blocos do lote 15 em `tests/codigo-inscricao.test.tsx`
+  e `tests/inscricao-pronto.test.tsx`.
+
 ## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (telas E1, B3 e B4; textos da
@@ -32,8 +97,8 @@ seção 7). O BFF e as leituras moram no member-shell (seção de mesmo nome lá
   inscrição de <nome> <na instituição> espera você.", `enrollmentAlerts`). Leitura de melhor esforço.
 - Textos e réguas em `lib/codigo-inscricao.ts` (preços, garantia e prazos das ofertas; o "R$ 97" da
   principal da Comunidade, senão "o plano completo"). ⚠️ Nenhuma frase usa artigo ou pronome para
-  a criança ou o profissional. ⚠️ As frases de troca para o plano pelo código ("…em Conta, na tela
-  Planos") ficaram de fora: a troca é do lote 15 (a mesma decisão da página do funil).
+  a criança ou o profissional. As frases de troca para o plano pelo código ("…em Conta, na tela
+  Planos") voltaram no lote 15 (seção de cima).
 - Atalhos `app/api/codigo/conta` (público) e `app/api/codigo/inscricoes/**` (atrás de
   `requireParentGateAccountOnly`). Chamadas do navegador por `sessionFetch`/`apiSend`.
 - Testes: `tests/codigo-inscricao.test.tsx` e `tests/inscricao-pronto.test.tsx`.

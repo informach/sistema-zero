@@ -546,6 +546,22 @@ const config: GatewayConfigInput = {
       upstreamAuth: 'resign',
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
+    // Famílias e Escolas, lote 15: a troca de plano da família cancela a assinatura antiga
+    // (origem `PLAN_CHANGE`; corpo `{origin, accountId, planChangeId}`). Só o funil; o payments
+    // confirma na Efí (por isso o prazo do `payments-create`). Sem `audit`: é S2S, e a trilha fica
+    // na auditoria de cancelamento do payments. Não colide com o GET `/subscriptions/:id` (o
+    // `/cancel` é um segmento a mais).
+    {
+      id: 'member-checkout-subscription-cancel',
+      methods: ['POST'],
+      pathPattern: '/subscriptions/:id/cancel',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      timeoutMs: 35_000,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // ── Admin de pagamentos (painel @sistemazero/admin) ──────────────────────
     // LEITURA + ações (estorno/cancelar) para o dono operar. JWT + RBAC no gateway
     // (admin/staff); o payments confere os X-Auth-* (requireAdmin, defesa em

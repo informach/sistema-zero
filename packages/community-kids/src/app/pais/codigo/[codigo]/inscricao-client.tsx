@@ -23,6 +23,7 @@ import { type ReactNode, useState } from 'react'
 import { InstitutionSeal } from '@/components/kids/institution-seal'
 import { cn } from '@/lib/cn'
 import {
+  CODE_PLAN_SWITCH_HINT,
   type CodePlanPrices,
   codeHeadline,
   codeIntro,
@@ -41,6 +42,7 @@ import {
   professionalFieldLabel,
   stepTitles,
 } from '@/lib/codigo-inscricao'
+import { PLANOS_HREF } from '@/lib/planos'
 import {
   EnrollmentCheckout,
   type EnrollmentCheckoutTarget,
@@ -443,7 +445,18 @@ export function InscricaoClient(props: InscricaoProps) {
             {pending && !familyPlanSku ? (
               <p className="m-0">A inscrição de {pending.child.name} espera o pagamento.</p>
             ) : familyPlanSku ? (
-              <p className="m-0">{existingPlanText(familyPlanSku, childName || 'a criança')}</p>
+              <>
+                <p className="m-0">{existingPlanText(familyPlanSku, childName || 'a criança')}</p>
+                {/* Lote 15 (9.4): a troca para o plano pelo código voltou, com o link. */}
+                {familyPlanSku === 'comunidade-dos-criadores' ? (
+                  <p className="m-0 text-sm">
+                    {CODE_PLAN_SWITCH_HINT}{' '}
+                    <Link href={PLANOS_HREF} className="font-bold underline">
+                      Ver os planos
+                    </Link>
+                  </p>
+                ) : null}
+              </>
             ) : (
               <ul className="m-0 flex list-none flex-col gap-1 p-0">
                 {paymentLines(prices).map((line) => (

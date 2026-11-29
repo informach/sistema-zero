@@ -1,4 +1,12 @@
 import { z } from 'zod'
+import { MAX_EXTRA_PROFILES_PER_ACCOUNT } from '../family-plan'
+
+/**
+ * Perfis extras por conta pela tela Planos (lote 15, regra adotada 32), o teto da vaga da origem
+ * `extra-profile`. Nasce em `@sistemazero/core/family-plan` (sem zod, o navegador importa de lá) e é
+ * reexportado aqui: os dois subpaths dão o MESMO valor.
+ */
+export { MAX_EXTRA_PROFILES_PER_ACCOUNT }
 
 export const COMMERCE_REF_PATTERN = '^[a-zA-Z0-9][a-zA-Z0-9-]{0,139}$'
 export const CAMPAIGN_CODE_PATTERN = '^[a-z0-9-]{4,32}$'
@@ -82,6 +90,24 @@ export const CommerceOriginSchema = z.discriminatedUnion('kind', [
   // confere a inscrição no `institutions` antes de cobrar. Chave no funil:
   // `institution-enrollment:<enrollmentId>`.
   z.strictObject({ kind: z.literal('institution-enrollment'), enrollmentId: z.uuid() }),
+  // A tela Planos (29/11/2026, Famílias e Escolas, lote 15): comprar, trocar, voltar a assinar ou
+  // renovar um plano do grupo. Sem `changeId`, a troca na hora, a compra comum ou a renovação dos 6
+  // meses; com ele, a compra do pedido guardado (`funil.plan_changes`). O funil decide pela cotação
+  // (`planTargetQuote` de `@sistemazero/core/family-plan`). Chaves no funil: `family-plan:<offerRef>`
+  // e `family-plan:<offerRef>:<changeId>`.
+  z.strictObject({
+    kind: z.literal('family-plan'),
+    offerRef,
+    changeId: z.uuid().optional(),
+  }),
+  // O perfil extra (lote 15): a VAGA numerada (perfis extras ativos + 1, do `plan-options`). Duas
+  // abas na mesma vaga dividem a reivindicação e o checkout; aba velha recebe
+  // `EXTRA_PROFILE_SLOT_TAKEN`. A oferta é sempre `perfil-extra-mensal`. Chave no funil:
+  // `extra-profile:<slot>`.
+  z.strictObject({
+    kind: z.literal('extra-profile'),
+    slot: z.number().int().min(1).max(MAX_EXTRA_PROFILES_PER_ACCOUNT),
+  }),
 ])
 export type CommerceOrigin = z.infer<typeof CommerceOriginSchema>
 export interface CommerceContact {

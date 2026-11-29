@@ -298,6 +298,21 @@ test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo códig
   }
 })
 
+test('Famílias e Escolas, lote 15: as rotas S2S da troca de plano ficam fora do Kids; as leituras do responsável seguem', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  // As duas rotas novas são HMAC entre serviços: nem o responsável nem a criança alcançam.
+  for (const [method, path] of [
+    ['POST', `/subscriptions/${id}/cancel`],
+    ['POST', '/institutions/internal/families/code-plan-eligibility'],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+  // A política não mudou: o responsável continua lendo o que a conta comprou e as inscrições.
+  expect(kidsMayAccess(parent, '/members/commerce/access', 'GET', 'pai')).toBe(true)
+  expect(kidsMayAccess(parent, '/institutions/enrollments', 'GET', 'pai')).toBe(true)
+})
+
 test('responsável só pode pedir a execução Python de um minijogo pelo caminho familiar exato', () => {
   const path =
     '/arquipelago/familia/minijogos/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/ambiente'

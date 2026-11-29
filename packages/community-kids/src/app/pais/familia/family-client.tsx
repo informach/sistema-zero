@@ -9,7 +9,7 @@ import { ParentShell } from '../_components/parent-shell'
 import { ParentPageTitle, ParentSection } from '../_components/parent-ui'
 import { useChildrenStats } from '../_components/use-children-stats'
 import { studentEntryFor } from '../parent-routes'
-import { ProfileAllowanceNote } from '../profile-allowance-note'
+import { type ExtraProfileOffer, ProfileAllowanceNote } from '../profile-allowance-note'
 
 /**
  * A Família (redesenho de 14/11/2026): os cartões dos filhos, com o acesso, os números e a
@@ -23,6 +23,7 @@ export function FamilyClient({
   access,
   studentDestination,
   semAreaDaCrianca = false,
+  extraProfile = null,
 }: {
   parentName?: string
   profiles: ProfileView[]
@@ -34,6 +35,8 @@ export function FamilyClient({
   studentDestination?: string
   /** Quem comprou só um curso para pais: sem área da criança para abrir. */
   semAreaDaCrianca?: boolean
+  /** O perfil extra que a família pode incluir agora (lote 15); `null` = não pode ou não se sabe. */
+  extraProfile?: ExtraProfileOffer | null
 }) {
   const stats = useChildrenStats()
   const canCreateProfile = canAddProfile(profileAllowance, profiles.length)
@@ -69,7 +72,11 @@ export function FamilyClient({
         {/* O limite do plano já mora no cartão de adicionar; o recado só aparece no limite,
             ilimitado ou quando a consulta falhou. */}
         {!canCreateProfile || !limited ? (
-          <ProfileAllowanceNote allowance={profileAllowance} profilesCount={profiles.length} />
+          <ProfileAllowanceNote
+            allowance={profileAllowance}
+            profilesCount={profiles.length}
+            extraProfile={extraProfile}
+          />
         ) : null}
       </ParentSection>
       <ArquipelagoLimitCard />

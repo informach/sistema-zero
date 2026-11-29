@@ -6,6 +6,7 @@ import {
   CommerceOriginSchema,
   memberPromotionSchema,
 } from '@sistemazero/core/commerce'
+import { EXTRA_PROFILE_OFFER_SLUG, isExtraProfileOffer } from '@sistemazero/core/family-plan'
 import { CODE_PLAN_DEFAULT_OFFER_SLUG, familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 import type { ReferralGiftOfferView } from '@sistemazero/core/referrals'
@@ -20,6 +21,7 @@ import {
 } from '../lib/commerce-eligibility'
 import { isSameOriginRequest } from '../lib/csrf'
 import { isInstitutionEnrollmentView, upstreamError } from '../lib/institution-enrollment'
+import type { UserView } from '../lib/types'
 import type { AuthClient, MembersClient, PaymentsClient } from '../server/clients'
 import type { GatewayModule } from '../server/gateway'
 import { pageSellableStatus, primaryOfferSlugFor } from '../server/page-sellable'
@@ -57,6 +59,8 @@ export const COMMERCE_PLACES = {
     curso: 'pais-curso-fechado',
     // A inscrição pelo código de uma instituição (lote 14): quem decide é a origem.
     codigo: 'pais-codigo',
+    // A tela Planos, em Conta (lote 15): as origens `family-plan` e `extra-profile`.
+    planos: 'pais-planos',
   },
   adult: { inicio: 'inicio', cursos: 'cursos', curso: 'curso-fechado' },
 } as const
@@ -98,6 +102,22 @@ export interface CommerceActor {
   phone?: string
   audience: 'kids' | 'adult'
 }
+/** A conta do `/auth/me` no formato que o funil recebe (também a tela Planos, lote 15). */
+export function commerceActorOf(
+  user: Pick<UserView, 'id' | 'email' | 'firstName' | 'lastName' | 'phone'>,
+  audience: 'kids' | 'adult',
+): CommerceActor {
+  return {
+    userId: user.id,
+    email: user.email,
+    name: `${user.firstName} ${user.lastName}`.trim().slice(0, 120),
+    phone: typeof user.phone === 'string' ? user.phone : undefined,
+    audience,
+  }
+}
+/** As origens da tela Planos (lote 15): só a área dos pais, e o funil decide sozinho. */
+const isPlanosOrigin = (origin: CommerceOrigin) =>
+  origin.kind === 'family-plan' || origin.kind === 'extra-profile'
 /**
  * Quem compra: a própria conta (sem suporte, sem perfil; no Kids, o responsável), revalidada no
  * `/auth/me`. `null` = não pode comprar aqui. Também serve à inscrição pelo código
@@ -122,24 +142,21 @@ export function createCommerceAccount(
     const user = response.body?.user
     if (response.status !== 200 || !user || user.id !== session.id || user.status !== 'active')
       return null
-    return {
-      userId: user.id,
-      email: user.email,
-      name: `${user.firstName} ${user.lastName}`.trim().slice(0, 120),
-      phone: typeof user.phone === 'string' ? user.phone : undefined,
-      audience: deps.audience,
-    }
+    return commerceActorOf(user, deps.audience)
   }
 }
 export function createCommerceRoutes(deps: CommerceRouteDeps) {
   function placeFor(origin: CommerceOrigin, requested: string | undefined) {
     if (origin.kind === 'lesson') return 'aula'
     if (origin.kind === 'institution-enrollment') return COMMERCE_PLACES.kids.codigo
+    if (isPlanosOrigin(origin)) return COMMERCE_PLACES.kids.planos
     const places = COMMERCE_PLACES[deps.audience]
-    // O lugar da inscrição pelo código é só da origem dela (a Origem das vendas não se confunde).
+    // O lugar da inscrição pelo código e o da tela Planos são só das origens deles (a Origem das
+    // vendas não se confunde).
     if (
       requested &&
       requested !== COMMERCE_PLACES.kids.codigo &&
+      requested !== COMMERCE_PLACES.kids.planos &&
       (Object.values(places) as string[]).includes(requested)
     )
       return requested
@@ -206,6 +223,31 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         config: { kind: 'purchase' as const, offerRef: CODE_PLAN_DEFAULT_OFFER_SLUG },
         expectedOfferId: null,
         enrollment,
+      }
+    }
+    if (origin.kind === 'family-plan') {
+      // Lote 15: a tela Planos compra, troca, volta a assinar ou renova um plano do GRUPO. Sem a
+      // escolha de plano (o alternador): cada alvo tem o seu botão e a sua cotação. A elegibilidade
+      // local não roda (quem decide é o funil, pela cotação, antes da trava).
+      if (deps.audience !== 'kids') return null
+      const target = await offer(origin.offerRef)
+      if (!target || !familyPlanGroupOf(target.product.sku)) return null
+      return {
+        config: { kind: 'purchase' as const, offerRef: target.slug },
+        expectedOfferId: target.id,
+        planos: true as const,
+      }
+    }
+    if (origin.kind === 'extra-profile') {
+      // Lote 15: o perfil extra, a vaga numerada. A oferta é sempre a do perfil extra; a vaga, o
+      // plano ativo e o limite são do funil.
+      if (deps.audience !== 'kids') return null
+      const target = await offer(EXTRA_PROFILE_OFFER_SLUG)
+      if (!target || !isExtraProfileOffer(target)) return null
+      return {
+        config: { kind: 'purchase' as const, offerRef: target.slug },
+        expectedOfferId: target.id,
+        planos: true as const,
       }
     }
     if (origin.kind === 'lesson') {
@@ -354,8 +396,12 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       const parsed = bodySchema.safeParse(await request.json().catch(() => null))
       if (!parsed.success) return failure('Pedido inválido.', 400)
       const input = parsed.data
-      // A inscrição pelo código só existe na área dos pais (antes até de recuperar uma compra).
-      if (input.origin.kind === 'institution-enrollment' && deps.audience !== 'kids')
+      // A inscrição pelo código (lote 14) e a tela Planos (lote 15) só existem na área dos pais
+      // (antes até de recuperar uma compra).
+      if (
+        (input.origin.kind === 'institution-enrollment' || isPlanosOrigin(input.origin)) &&
+        deps.audience !== 'kids'
+      )
         return failure('Esta oferta não está disponível neste local.', 404)
       if (input.action === 'inspect' && !input.checkoutId && !input.offerRef) {
         // Recuperar uma operação própria precede regras de NOVAS vendas e a leitura
@@ -424,6 +470,8 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       // O código da inscrição (lote 14): a volta do "Inscrever sem pagar".
       const enrollment = 'enrollment' in source ? source.enrollment : undefined
       const enrollmentCode = enrollment?.code ?? null
+      // A tela Planos (lote 15): sem alternador e sem a elegibilidade local (decide o funil).
+      const planos = 'planos' in source
       if (config.kind === 'gift') {
         if (input.action !== 'inspect' && input.action !== 'redeem')
           return failure('Ação inválida.', 400)
@@ -509,18 +557,22 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       if (!base) return failure('Não foi possível consultar esta oferta.')
       let target = base
       if (input.offerRef && input.offerRef !== base.slug) {
-        // Trocar de plano: só a irmã do alternador, do mesmo produto e do mesmo público.
-        const chosen = await offer(input.offerRef)
+        // Trocar de plano: só a irmã do alternador, do mesmo produto e do mesmo público. Na tela
+        // Planos cada alvo é uma origem própria: nunca troca aqui.
+        const chosen = planos ? null : await offer(input.offerRef)
         if (!chosen || !siblingOffers(base, chosen))
           return failure('Este plano não está disponível aqui.', 404)
         target = chosen
       }
       let plans: CommerceCatalogOffer[] | undefined
-      if (input.action === 'inspect') {
+      if (input.action === 'inspect' && !planos) {
         const other = await otherPlan(target, target.id === base.id ? undefined : base)
         if (other) plans = [target, other]
       }
-      if (input.action === 'inspect' || input.action === 'pay' || input.action === 'restart') {
+      if (
+        !planos &&
+        (input.action === 'inspect' || input.action === 'pay' || input.action === 'restart')
+      ) {
         const decision = await eligibility(target)
         if (!decision)
           return failure('Não foi possível conferir seus acessos e assinaturas. Tente novamente.')

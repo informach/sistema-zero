@@ -481,6 +481,41 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('lote 15: a elegibilidade ao código é HMAC só do funil, com o token interno e corpo pequeno', () => {
+    const registry = registroComReais()
+    const caminho = '/institutions/internal/families/code-plan-eligibility'
+    const rota = registry.resolve('POST', caminho, 'v1')?.route
+    expect(rota).toMatchObject({
+      id: 'institutions-internal-code-plan-eligibility',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms: [{ type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } }],
+      maxBodyBytes: 4 * 1024,
+      rateLimit: { max: 1200, by: 'principal' },
+    })
+    expect(rota?.authorize).toBeUndefined()
+    expect(rota?.audit).toBeUndefined()
+    // Só o POST; o consumidor institutions não alcança (fora do `allowedRouteIds` dele).
+    for (const metodo of ['GET', 'PUT', 'DELETE'] as const)
+      expect(registry.resolve(metodo, caminho, 'v1')).toBeUndefined()
+    const consumerRoutes: readonly string[] = INSTITUTIONS_CONSUMER_ROUTE_IDS
+    expect(consumerRoutes.includes('institutions-internal-code-plan-eligibility')).toBe(false)
+    // Sem INSTITUTIONS_URL a rota não existe (produção: elegibilidade "desconhecida"). A config
+    // real só é conferida sem a variável no ambiente (um `.env` local pode ligá-la).
+    if (!process.env.INSTITUTIONS_URL)
+      expect(realConfig.routes.some((r) => r.pathPattern === caminho)).toBe(false)
+    // O responsável e o aluno do Kids nunca alcançam (é S2S).
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    expect(kidsMayAccess(responsavel, caminho, 'POST', 'pai')).toBe(false)
+    expect(kidsMayAccess(aluno, caminho, 'POST', 'crianca')).toBe(false)
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -755,6 +790,8 @@ describe('Instituições na requisição', () => {
       '/institutions/internal/codes/lookup',
       '/institutions/internal/enrollments/check',
       '/institutions/internal/enrollments/confirm',
+      // Lote 15: a elegibilidade ao preço do código.
+      '/institutions/internal/families/code-plan-eligibility',
     ]) {
       const ok = await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)
       expect(ok.status).toBe(200)

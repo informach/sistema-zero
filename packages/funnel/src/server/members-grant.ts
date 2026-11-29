@@ -20,11 +20,39 @@ export interface GrantMembersDeps {
   /**
    * O passo depois da concessão (29/11/2026, Famílias e Escolas, lote 14): chamado depois do
    * 200/201 do members e ANTES de `setMembersGranted`. Hoje é a confirmação das inscrições pelo
-   * código (`makeConfirmInstitutionEnrollments`). Erro dentro dele vira `GrantRetryError(502)`: o
+   * código (`makeConfirmInstitutionEnrollments`) composta com a conclusão da troca de plano (lote
+   * 15, `makeCompletePlanChanges`), por `composeAfterGrant`. Erro dentro dele vira `GrantRetryError(502)`: o
    * `membersGrantedAt` não é gravado e o webhook (502 → reentrega) ou a consulta da tela repetem
    * o grant (idempotente no members) e o passo. Só na 1ª concessão, nunca no ciclo de renovação.
    */
   afterGrant?: (lead: Lead) => Promise<void>
+}
+
+/**
+ * Os passos depois da concessão, em ordem (lote 15: a confirmação das inscrições pelo código e a
+ * conclusão da troca de plano). Todos rodam, mesmo que um falhe antes: a troca de plano cancela a
+ * assinatura antiga assim que a nova é paga, sem esperar a inscrição. O primeiro erro é relançado
+ * depois (o grant repete; os passos são idempotentes).
+ */
+export function composeAfterGrant(
+  ...steps: ReadonlyArray<((lead: Lead) => Promise<void>) | undefined>
+): (lead: Lead) => Promise<void> {
+  return async (lead) => {
+    let failure: unknown = null
+    let failed = false
+    for (const step of steps) {
+      if (!step) continue
+      try {
+        await step(lead)
+      } catch (error) {
+        if (!failed) {
+          failure = error
+          failed = true
+        }
+      }
+    }
+    if (failed) throw failure
+  }
 }
 
 /** Falha (transitória) na concessão → o chamador (webhook) deve permitir retry. */
@@ -68,6 +96,8 @@ async function buildGrantInput(
       durationValue: purchased.accessDurationValue,
       durationUnit: purchased.accessDurationUnit,
     }
+    // Lote 15: a renovação antecipada dos 6 meses ancora o período novo no fim do atual.
+    if (purchased.stackOnActiveSameOffer === true) input.stackOnActiveSameOffer = true
   }
   if (lead.subscriptionId) {
     // ASSINATURA recorrente: o members cria/estende com validade = ciclo + carência.

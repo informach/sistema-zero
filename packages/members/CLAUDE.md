@@ -1,5 +1,44 @@
 # CLAUDE.md — @sistemazero/members
 
+## Conta e Planos: renovação, lembrete e fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.4). Sem migration.
+- **Período que começa no fim do atual:** `GrantEntitlementCommand.stackOnActiveSameOffer?`
+  (corpo do `POST /members/webhooks/grant`, declarado no `GrantWebhookBody`; sem isso o Elysia
+  descarta). Com política `fixed`, o `execute` calcula UMA vez (antes de gravar qualquer item)
+  `âncora = max(grantedAt, EntitlementRepository.latestActiveFixedExpiry(conta, oferta, grantedAt,
+  paymentId))`: a maior validade ATIVA de COMPRA (`sourceKind: 'payment'`, nunca assinatura) da
+  mesma `snapshot.offerSlug` e de prazo fixo, sem as matrículas do próprio pagamento (a reentrega
+  e a falha parcial não empilham sobre si mesmas). A validade conta da âncora e o snapshot grava
+  `accessStartsAt`. O acesso vale desde a compra (as matrículas se sobrepõem). Sem o pedido, ou
+  fora do prazo fixo, tudo como antes. É a renovação antecipada dos 6 meses do plano pelo código.
+- **`commerceAccess`** (`/members/commerce/access` e a interna do funil): cada item ganha
+  `grantedAt` (ISO), só acréscimo (os 7 dias de arrependimento na tela Planos).
+- **Link do lembrete** (`renewalLink` em `send-renewal-reminders.service.ts`): oferta do plano
+  pelo código (`isCodePlanOfferSlug`) → `${KIDS_COMMUNITY_URL}/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`
+  (`kidsPlansLink`, em `send-access-ended-messages.service.ts`); o `/renovar` do funil recusa essa
+  oferta e caía na home. As outras ofertas seguem no `/renovar?oferta=`. O template não muda.
+- **Nada de lembrete para quem já renovou** (regra adotada 41): o CTE `eligible` do
+  `listExpiringTermEntitlements` ganhou o `not exists` de outra matrícula ATIVA da mesma conta e
+  mesma `snapshot->>'offerSlug'` que vá mais longe (`expires_at` maior, ou vitalícia). Vale para
+  todo prazo fixo (inclusive a Comunidade anual no Pix com a anual no cartão ativa). As irmãs da
+  mesma compra têm o mesmo fim e não se cortam.
+- **Fim do plano pelo código** (`code-plan-ended`, `nome` + `link` da tela Planos):
+  `AccessEndedMessagesRepository.listEndedCodePlans` (no mesmo ciclo dos avisos de fim do acesso,
+  janela de 72 h) com os kinds `code_plan_subscription_ended` (assinatura
+  `plano-familia-codigo-mensal` que virou `expired`) e `code_plan_ended` (compra `fixed` de
+  `plano-familia-codigo-6-meses` vencida, sem outra compra ativa da mesma oferta mais longa). Pula
+  a conta com a chave-mestra Kids ativa FORA daquela origem (`source_id` diferente: a Comunidade,
+  outra assinatura, outra compra). Um e-mail por conta + origem; dedupe em
+  `entitlement_lifecycle_messages_sent` (coluna text). Sem `KIDS_COMMUNITY_URL`, o grupo espera o
+  próximo ciclo (nada marcado).
+- Testes: `tests/integration/grant-stack.test.ts`, o fim de `tests/unit/renewal-reminder.test.ts`
+  e de `tests/unit/access-ended-messages.test.ts`, `tests/unit/message-templates-contract.test.ts`
+  e, no Postgres (`TEST_DATABASE_URL`, rodados num banco descartável em 29/11/2026),
+  `tests/db/renewal-reminder.repository.test.ts` (quem já renovou), o fim de
+  `tests/db/access-ended-messages.repository.test.ts` (os kinds novos) e de
+  `tests/db/expire-lapsed.test.ts` (a âncora). `tests/unit/profile-allowance.test.ts` sem mudança.
+
 ## Perfil extra soma ao teto e é neutro no degrau (29/11/2026, Famílias e Escolas, lote 13)
 
 - `FulfillmentSpec.extraProfiles?` (`domain/entitlement/fulfillment.ts`, `extraProfilesOf`): vem do

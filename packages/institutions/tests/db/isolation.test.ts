@@ -977,4 +977,59 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     )
     expect(cancelada).toEqual({ child_birth_date: null, ended_by: 'familia' })
   })
+
+  // ── Lote 15: o preço do código na tela Planos ─────────────────────────────────────────────
+
+  test('a elegibilidade ao código da família de A nunca traz a inscrição de B', async () => {
+    await staff.updateInstitution(A, { status: 'em_uso' })
+    await staff.updateInstitution(B, { status: 'em_uso' })
+    const repo = new DrizzleEnrollmentRepository(connection.db)
+    const service = new InstitutionEnrollmentService({
+      repo,
+      tenant: enrollmentTenantFactory(connection.db),
+      gateway: new FakeInstitutionsGateway(),
+      logger: silentLogger,
+    })
+    // Antes de confirmar, a pendente do pagamento não dá o preço a ninguém.
+    expect((await service.codePlanEligibility({ accountId: FAMILIA_A })).eligible).toBe(false)
+    const pagar = (enrollmentId: string, accountId: string, leadId: string) =>
+      service.confirm({
+        enrollmentId,
+        accountId,
+        planSource: 'pagamento',
+        planSku: 'plano-familia-codigo',
+        offerSlug: 'plano-familia-codigo-mensal',
+        leadId,
+      })
+    expect((await pagar(inscricaoA, FAMILIA_A, LEAD)).outcome).toBe('confirmada')
+    expect(
+      (await pagar(inscricaoB, FAMILIA_B, '0c0c0c0c-0c0c-4c0c-8c0c-0c0c0c0c0c0d')).outcome,
+    ).toBe('confirmada')
+    const deA = await service.codePlanEligibility({ accountId: FAMILIA_A })
+    expect(deA).toMatchObject({
+      eligible: true,
+      institutions: [{ id: A, name: 'Escola A', kind: 'escola' }],
+      enrollments: [{ id: inscricaoA, institutionId: A, status: 'confirmada' }],
+    })
+    expect(deA.enrollments).toHaveLength(1)
+    const deB = await service.codePlanEligibility({ accountId: FAMILIA_B })
+    expect(deB.institutions.map((i) => i.id)).toEqual([B])
+    expect(deB.enrollments.map((e) => e.id)).toEqual([inscricaoB])
+    // A leitura do repositório filtra pela conta no SQL (a equipe vê tudo; sem o filtro, vazaria).
+    const linhas = await repo.listCodePlanCandidates(FAMILIA_A, 50)
+    expect(linhas.map((l) => l.enrollment.accountId)).toEqual([FAMILIA_A])
+    const ninguem = await service.codePlanEligibility({
+      accountId: '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0e',
+    })
+    expect(ninguem).toEqual({ eligible: false, institutions: [], enrollments: [] })
+    // A instituição pausada deixa de dar o preço; o código desativado, não.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.institution_codes set status = 'disabled', disabled_at = now() where code = 'CLINICA-BBBB'`,
+      ),
+    )
+    expect((await service.codePlanEligibility({ accountId: FAMILIA_B })).eligible).toBe(true)
+    await staff.updateInstitution(B, { status: 'pausada' })
+    expect((await service.codePlanEligibility({ accountId: FAMILIA_B })).eligible).toBe(false)
+  })
 })

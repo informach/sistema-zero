@@ -14,6 +14,7 @@ import {
   endFollowUpTexts,
   enrollmentErrorMessage,
   formatEnrollmentDate,
+  type LastCodePlanEnrollment,
   whatInstitutionSees,
 } from '@/lib/codigo-inscricao'
 import {
@@ -41,6 +42,11 @@ export interface InscricaoStatusProps {
   course: ParentEntryCourse
   /** Quantas crianças o plano cobre (`content.maxProfiles` da oferta; sem ela, a frase sai). */
   maxProfiles: number | null
+  /**
+   * Lote 15 (regra adotada 31): esta é a última inscrição que dá o preço do código e a família tem
+   * o plano pelo código. A janela de encerrar ganha a frase. Ausente = a frase não entra.
+   */
+  lastCodePlan?: LastCodePlanEnrollment | null
 }
 
 /**
@@ -54,6 +60,7 @@ export function InscricaoStatusClient({
   profiles,
   course,
   maxProfiles,
+  lastCodePlan = null,
 }: InscricaoStatusProps) {
   const router = useRouter()
   const [enrollment, setEnrollment] = useState(initial)
@@ -234,6 +241,7 @@ export function InscricaoStatusClient({
         )}
         <EndFollowUp
           enrollment={enrollment}
+          lastCodePlan={lastCodePlan}
           open={confirming}
           onOpen={() => setConfirming(true)}
           onClose={() => setConfirming(false)}
@@ -303,6 +311,7 @@ export function InscricaoStatusClient({
       {errorBox}
       <EndFollowUp
         enrollment={enrollment}
+        lastCodePlan={lastCodePlan}
         open={confirming}
         onOpen={() => setConfirming(true)}
         onClose={() => setConfirming(false)}
@@ -354,18 +363,20 @@ function NextStep({
 
 function EndFollowUp({
   enrollment,
+  lastCodePlan,
   open,
   onOpen,
   onClose,
   onConfirm,
 }: {
   enrollment: InstitutionEnrollmentView
+  lastCodePlan: LastCodePlanEnrollment | null
   open: boolean
   onOpen: () => void
   onClose: () => void
   onConfirm: () => Promise<void>
 }) {
-  const texts = endFollowUpTexts(enrollment)
+  const texts = endFollowUpTexts(enrollment, lastCodePlan)
   return (
     <>
       <div>

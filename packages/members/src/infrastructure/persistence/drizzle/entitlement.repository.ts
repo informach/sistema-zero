@@ -192,6 +192,34 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
     return rows.map(fromRow)
   }
 
+  async latestActiveFixedExpiry(
+    userId: string,
+    offerSlug: string,
+    now: Date,
+    excludeSourceId?: string,
+  ): Promise<Date | null> {
+    const [row] = await this.db
+      .select({
+        latest: sql<Date | null>`max(${entitlements.expiresAt})`.mapWith(entitlements.expiresAt),
+      })
+      .from(entitlements)
+      .where(
+        and(
+          eq(entitlements.userId, userId),
+          eq(entitlements.status, 'active'),
+          // Nunca uma assinatura: a renovação antecipada é só da compra de prazo fixo.
+          eq(entitlements.sourceKind, 'payment'),
+          isNotNull(entitlements.expiresAt),
+          gt(entitlements.expiresAt, now),
+          sql`${entitlements.snapshot} ->> 'offerSlug' = ${offerSlug}`,
+          sql`${entitlements.snapshot} -> 'accessPolicy' ->> 'mode' = 'fixed'`,
+          excludeSourceId ? ne(entitlements.sourceId, excludeSourceId) : undefined,
+        ),
+      )
+    const latest = row?.latest
+    return latest ? new Date(latest) : null
+  }
+
   async listByUserId(userId: string): Promise<EntitlementAggregate[]> {
     const rows = await this.db
       .select()

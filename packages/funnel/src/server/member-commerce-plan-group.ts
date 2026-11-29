@@ -1,4 +1,9 @@
-import { FAMILY_PLAN_PRODUCT_SKUS, familyPlanGroupOf } from '@sistemazero/core/family-tier'
+import type { CommerceOrigin } from '@sistemazero/core/commerce'
+import {
+  EXTRA_PROFILE_PRODUCT_SKU,
+  FAMILY_PLAN_PRODUCT_SKUS,
+  familyPlanGroupOf,
+} from '@sistemazero/core/family-tier'
 import { z } from 'zod'
 import type { GatewayClient } from '../lib/gateway-client'
 
@@ -20,9 +25,30 @@ export const FAMILY_PLAN_CLAIM_KEY = '00000000-0000-4000-8000-00000000fa01'
 /** Os SKUs do grupo, para a loja achar a reivindicação antiga pelo produto da compra. */
 export const FAMILY_PLAN_SKUS: readonly string[] = FAMILY_PLAN_PRODUCT_SKUS
 
-/** A chave da trava e da reivindicação: a do grupo de planos ou a do próprio produto. */
-export function commerceClaimKey(product: { id: string; sku: string }): string {
-  return familyPlanGroupOf(product.sku) ? FAMILY_PLAN_CLAIM_KEY : product.id
+/**
+ * A chave da VAGA do perfil extra (lote 15, seção 6.3): um uuid fixo por vaga,
+ * `00000000-0000-4000-8000-0000000e00<vaga em hexadecimal>`. Duas abas na mesma vaga dividem a
+ * reivindicação (uma cobrança só); a vaga seguinte é outra intenção, e a conta pode ter até
+ * `MAX_EXTRA_PROFILES_PER_ACCOUNT` assinaturas do perfil extra.
+ */
+export function extraProfileClaimKey(slot: number): string {
+  return `00000000-0000-4000-8000-0000000e00${slot.toString(16).padStart(2, '0')}`
+}
+
+/**
+ * A chave da trava e da reivindicação: a do grupo de planos, a da vaga do perfil extra (só pela
+ * origem `extra-profile`, lote 15) ou a do próprio produto. O perfil extra comprado por outra
+ * origem antes do lote 15 continua com a chave do produto (a recusa do despacho e o `savePlan` o
+ * acham).
+ */
+export function commerceClaimKey(
+  product: { id: string; sku: string },
+  origin?: CommerceOrigin | null,
+): string {
+  if (familyPlanGroupOf(product.sku)) return FAMILY_PLAN_CLAIM_KEY
+  if (product.sku === EXTRA_PROFILE_PRODUCT_SKU && origin?.kind === 'extra-profile')
+    return extraProfileClaimKey(origin.slot)
+  return product.id
 }
 
 /** O SKU do produto da oferta de cada matrícula, pelo id da oferta (`null` = o catálogo não a tem). */
@@ -40,12 +66,27 @@ const accessSchema = z.object({
       // vem SEM oferta, e o `activeFamilyPlan` do core a reconhece por aqui (revisão do lote 14). O
       // zod descartaria o campo não declarado.
       accessType: z.string().nullable().optional(),
+      // Lote 15: o estado do plano da família (`resolveFamilyPlanCurrent` do core) lê a assinatura,
+      // a validade, o produto e a data da concessão (`grantedAt`, campo novo do members: ausente no
+      // members anterior) de cada matrícula.
+      productId: z.string().nullable().optional(),
+      subscriptionId: z.string().nullable().optional(),
+      expiresAt: z.string().nullable().optional(),
+      grantedAt: z.string().nullable().optional(),
     }),
   ),
 })
 const offerSkuSchema = z.object({ product: z.object({ sku: z.string() }) })
 
-type AccessItem = { offerId?: string | null; kind: string; accessType?: string | null }
+export type AccessItem = {
+  offerId?: string | null
+  kind: string
+  accessType?: string | null
+  productId?: string | null
+  subscriptionId?: string | null
+  expiresAt?: string | null
+  grantedAt?: string | null
+}
 
 /**
  * A leitura de antes da trava: os acessos (ATIVOS) da conta e o SKU da oferta de cada um. Os itens
@@ -114,12 +155,14 @@ export async function resolveAccessOfferSkus(
  * DIFERENTE do da compra? O mesmo plano não conta (renovar ou comprar o período seguinte antes de
  * vencer segue a regra de antes). Cada matrícula leva o produto do COMPONENTE do combo, então o
  * plano sai da OFERTA da matrícula (`skus`, lido antes da trava). `null` = não dá para saber (sem a
- * leitura, ou uma matrícula cuja oferta não foi lida).
+ * leitura, ou uma matrícula cuja oferta não foi lida). `ignoreSku` (lote 15): o plano que a troca
+ * está substituindo não conta (o acesso dele segue até o fim do período pago).
  */
 export function otherFamilyPlanInAccess(
   items: readonly AccessItem[],
   skus: AccessOfferSkus | null,
   productSku: string,
+  ignoreSku?: string | null,
 ): boolean | null {
   const group = familyPlanGroupOf(productSku)
   if (!group) return false
@@ -130,7 +173,8 @@ export function otherFamilyPlanInAccess(
       continue
     }
     const sku = skus.get(offerId)
-    if (sku && sku !== productSku && familyPlanGroupOf(sku) === group) return true
+    if (sku && sku !== productSku && sku !== ignoreSku && familyPlanGroupOf(sku) === group)
+      return true
   }
   return unknown ? null : false
 }

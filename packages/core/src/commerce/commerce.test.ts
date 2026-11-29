@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test'
+import { MAX_EXTRA_PROFILES_PER_ACCOUNT as FAMILY_PLAN_MAX_EXTRA_PROFILES } from '../family-plan'
 import {
   CommerceBlockSchema,
   CommerceCatalogOfferSchema,
   CommerceOriginSchema,
+  MAX_EXTRA_PROFILES_PER_ACCOUNT,
   memberPromotionSchema,
 } from './index'
 
@@ -62,6 +64,52 @@ describe('configuração comercial na plataforma', () => {
       { kind: 'institution-enrollment', enrollmentId: 'inscricao-1' },
       { kind: 'institution-enrollment', enrollmentId, offerRef: 'plano-familia-codigo-mensal' },
       { kind: 'institution-enrollment', enrollmentId, place: 'pais-codigo' },
+    ])
+      expect(CommerceOriginSchema.safeParse(origin).success).toBe(false)
+  })
+  test('lote 15: a origem da tela Planos leva a oferta e, no pedido guardado, o id da troca', () => {
+    const changeId = '6f1c0f0e-0000-4000-8000-000000000015'
+    expect(
+      CommerceOriginSchema.parse({
+        kind: 'family-plan',
+        offerRef: 'comunidade-dos-criadores-mensal',
+      }),
+    ).toEqual({ kind: 'family-plan', offerRef: 'comunidade-dos-criadores-mensal' })
+    expect(
+      CommerceOriginSchema.parse({
+        kind: 'family-plan',
+        offerRef: 'plano-familia-codigo-mensal',
+        changeId,
+      }),
+    ).toEqual({ kind: 'family-plan', offerRef: 'plano-familia-codigo-mensal', changeId })
+    // Sem a oferta, com oferta fora do padrão, troca que não é uuid ou campo a mais: recusa.
+    for (const origin of [
+      { kind: 'family-plan' },
+      { kind: 'family-plan', offerRef: '../outra' },
+      { kind: 'family-plan', offerRef: 'plano-familia-codigo-mensal', changeId: 'troca-1' },
+      { kind: 'family-plan', offerRef: 'plano-familia-codigo-mensal', changeId: null },
+      { kind: 'family-plan', offerRef: 'plano-familia-codigo-mensal', place: 'pais-planos' },
+      { kind: 'family-plan', offerRef: 'plano-familia-codigo-mensal', creditCents: 6990 },
+    ])
+      expect(CommerceOriginSchema.safeParse(origin).success).toBe(false)
+  })
+  test('lote 15: a origem do perfil extra leva só a vaga, de 1 ao teto da conta', () => {
+    expect(MAX_EXTRA_PROFILES_PER_ACCOUNT).toBe(3)
+    // O mesmo número nos dois subpaths (nasce no family-plan, sem zod).
+    expect(MAX_EXTRA_PROFILES_PER_ACCOUNT).toBe(FAMILY_PLAN_MAX_EXTRA_PROFILES)
+    for (let slot = 1; slot <= MAX_EXTRA_PROFILES_PER_ACCOUNT; slot++)
+      expect(CommerceOriginSchema.parse({ kind: 'extra-profile', slot })).toEqual({
+        kind: 'extra-profile',
+        slot,
+      })
+    for (const origin of [
+      { kind: 'extra-profile' },
+      { kind: 'extra-profile', slot: 0 },
+      { kind: 'extra-profile', slot: MAX_EXTRA_PROFILES_PER_ACCOUNT + 1 },
+      { kind: 'extra-profile', slot: 1.5 },
+      { kind: 'extra-profile', slot: '1' },
+      { kind: 'extra-profile', slot: 1, offerRef: 'perfil-extra-mensal' },
+      { kind: 'extra-profile', slot: 1, place: 'pais-planos' },
     ])
       expect(CommerceOriginSchema.safeParse(origin).success).toBe(false)
   })

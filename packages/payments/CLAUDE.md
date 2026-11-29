@@ -12,6 +12,42 @@
 
 Guia operacional para trabalhar neste package. Leia antes de editar.
 
+## Troca de plano da família (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 8.2 e 11.3).
+- **Origem `PLAN_CHANGE`** (`cancellation-record.ts`): o funil cancela a assinatura antiga da
+  família na troca de plano (depois de a nova ser paga, ou no pedido guardado). É um PEDIDO
+  (`requestedAt` obrigatório) e o autor é o id da CONTA (uuid; o `restore` recusa outro formato).
+  Pedido da própria família já em andamento não é trocado (o `requestCancellation` de sempre).
+- **Migration `0029_plan_change_cancellation_origin`** (gerada pelo `db:generate`, `when`
+  1795943637529): só o drop e add do `subscription_cancellation_audit_origin_check`, mais largo
+  (as linhas antigas passam). Os outros CHECKs do audit já tratam qualquer origem fora de
+  `EXTERNAL`/`SCHEDULE_COMPLETED`/`NONPAYMENT` como pedido com autor.
+- **`POST /subscriptions/:id/cancel`** `{origin: 'PLAN_CHANGE', accountId, planChangeId}`
+  (consumidor HMAC; na borda só o `funnel`, rota `member-checkout-subscription-cancel`):
+  `CancelSubscriptionService.executeForPlanChange`, escopado pelo consumidor (404 de outro), log
+  `subscription.cancellation.plan_change` com o id da troca, a conta e a assinatura (sem dado
+  pessoal). Idempotente (já cancelada devolve a view); operadora sem confirmação → 409
+  `SUBSCRIPTION_CANCELLATION_PENDING` (o worker de cancelamento termina). Qualquer falha sai também
+  como ERROR `subscription.cancellation.plan_change_failed` (só ids e o `code`; o espelho do
+  Sentry alerta: a antiga que não fecha pode renovar).
+- **`GET /subscriptions/:id`** (`GetSubscriptionService`) anexa `billing` (o
+  `SubscriptionBillingRepository.readForSubscriptions`) e `pendingOperation` (troca de cartão,
+  nova tentativa ou cancelamento em andamento). `billing.paidCycle {paymentId, amountInCents,
+  paidAt}` = a cobrança PAID com período verificado do ciclo em curso (a mesma linha do
+  `paidPeriod`): o funil usa o valor PAGO no crédito da troca e o `paymentId` para notar a
+  renovação no meio (`PLAN_CHANGE_STALE`). Vale também no `MySubscriptionView.billing`. Campos
+  opcionais na `SubscriptionView` (a criação e o cancelamento não os trazem).
+- **Assinatura agendada (melhoria possível, não usada):** o port NÃO usa `trial_days`. A Efí aceita
+  `trial_days` na assinatura no cartão ("período de teste gratuito", só `credit_card`,
+  https://dev.efipay.com.br/docs/api-cobrancas/assinatura; a página não dá tipo nem limites). Fica
+  como possível "assinatura agendada" futura no lugar do pedido guardado, decisão da dona; mexeria
+  na primeira cobrança inteira (`FirstChargeSetupService`, confirmação de 24 h, reconciliação).
+- Testes: `tests/application/cancel-plan-change.test.ts`, o bloco "lote 15" em
+  `tests/integration/http-server.test.ts`, `tests/unit/cancellation-record.test.ts` e, no Postgres
+  (`TEST_DATABASE_URL`), `tests/db/subscription-cancellation-audit.test.ts` (o CHECK) e
+  `tests/db/subscription-billing.test.ts` (o `paidCycle`).
+
 ## Entrega das renovações pagas (21/11/2026)
 
 O limite de tentativas do `WebhookDeliveryWorker` não encerra `payment.paid` com

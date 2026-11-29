@@ -1,4 +1,48 @@
 # CLAUDE.md — @sistemazero/core
+
+## Conta e Planos: o estado do plano, o crédito e a régua da troca (29/11/2026, Famílias e Escolas, lote 15)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md`, seções 3, 8.1 e 11.3 (nomes e
+assinaturas de lá; o funil, o member-shell e o Kids programam contra eles).
+- Subpath novo **`@sistemazero/core/family-plan`** (registrado no `package.json`). ⚠️ SEM zod e sem
+  importar `../commerce`: o navegador importa VALORES dele (só `../family-tier` e `../time`; o teste
+  lê o arquivo e confere). Por isso `MAX_EXTRA_PROFILES_PER_ACCOUNT` (3) nasce aqui e o
+  `@sistemazero/core/commerce` o REEXPORTA (o contrato escrevia o contrário).
+- Constantes (`PLAN_CHANGE_MIN_FIRST_CHARGE_CENTS` 300, `PLAN_CHANGE_RENEWAL_MARGIN_DAYS` 2,
+  `CODE_PLAN_EARLY_RENEWAL_DAYS` 30, `PLAN_CHANGE_REMINDER_AFTER_DAYS` 2,
+  `PLAN_CHANGE_EXPIRES_AFTER_DAYS` 30, `EXTRA_PROFILE_OFFER_SLUG`), `isExtraProfileOffer` (SKU
+  `perfil-extra`), `familyPlanRank` (código 1, Comunidade 2), as listas que viram CHECK no funil
+  (`PLAN_CHANGE_STATUSES`, `_OPEN_STATUSES`, `OLD_PLAN_CANCEL_STATES`, `PLAN_TARGET_MODES`,
+  `PLAN_TARGET_REASONS`: valor novo exige migration lá) e os tipos (`FamilyPlanOfferSummary`,
+  `FamilyPlanCurrent`, `PlanTargetQuote`, `PlanChangeView`, `FamilyPlanOptionsView`,
+  `FamilyPlanCheckoutChange` e, acréscimo, `FamilyPlanAccessItem` e `FamilyPlanSubscriptionFacts`,
+  os itens e as assinaturas que `resolveFamilyPlanCurrent` lê).
+- **`planChangeCredit`**: dias de São Paulo, `⌈pago × faltam ÷ total⌉` (total ≥ 1, faltam ≥ 0),
+  nunca acima do pago; período ou valor inválido LANÇA `RangeError` (não se inventa crédito).
+- **`planTargetQuote`**: a régua da 3.4, a primeira linha que casa decide (o JSDoc lista as 11). O
+  dia do fim é o do `paidUntil` e nunca fica no passado (a carência vira hoje). Ordem e intervalo
+  iguais, ou intervalo desconhecido: lado seguro, `scheduled` (`downgrade`). Em `not-yet`, o
+  `availableOn` leva o dia em que a renovação abre. ⚠️ A anual da Comunidade aceita cartão e Pix: a
+  cotação da oferta como vem do catálogo é a do CARTÃO; a do Pix é a mesma oferta com
+  `paymentMethods: ['pix']` (alvo pago adiantado = `one_time` ou sem `card`).
+- **`resolveFamilyPlanCurrent`**: presente não conta; plano PAGO vence o manual (sem oferta e
+  `all_kids_courses`); vence a assinatura renovando, depois o que termina mais tarde (empate: o plano
+  maior). `overdue` = `ACTIVE` com o período pago terminado num dia ANTERIOR ao de hoje (no dia da
+  renovação a cobrança pode estar a caminho). `busy` = operação pendente, cancelamento sem confirmar
+  e, do lado seguro, status fora de `ACTIVE`/`CANCELED`/`EXPIRED`. Sem `paidPeriod`, o `paidUntil` é a
+  validade da matrícula (com a carência) e a troca na hora sai `period-unknown`. Leitura incompleta
+  (mapa de SKUs nulo, oferta não lida, resumo ausente, assinatura sem resposta, avulsa sem validade)
+  = `unknown`.
+- `@sistemazero/core/commerce`: origens `{kind: 'family-plan', offerRef, changeId?}` e
+  `{kind: 'extra-profile', slot}` (1 a 3). ⚠️ Os ramos por origem precisam dos casos (funil
+  `commerceOriginKey` e `store.recover`, member-shell `originConfig` e `placeFor`: o último ramo do
+  `originConfig` lê `origin.offerRef` e não compila sem o ramo do `extra-profile`).
+- `@sistemazero/core/institutions`: `InstitutionEnrollmentView.institutionSellsCodePlan` (obrigatório:
+  o serviço preenche no `list` e no `get`), `CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES` e
+  `CodePlanEligibilityView` (a rota interna da elegibilidade).
+- Testes: `tests/family-plan.test.ts` (cada linha da régua e a ordem, o crédito e a virada da
+  meia-noite, o estado) e os casos das origens em `src/commerce/commerce.test.ts`.
+
 ## O código da instituição e a inscrição da família (29/11/2026, Famílias e Escolas, lote 14)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md`, seção 9.3 (nomes e assinaturas

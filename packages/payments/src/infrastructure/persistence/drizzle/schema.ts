@@ -739,7 +739,7 @@ export const subscriptionCancellationAudit = paymentsSchema.table(
     index('subscription_cancellation_audit_case_idx').on(t.recoveryCaseId),
     check(
       'subscription_cancellation_audit_origin_check',
-      sql`${t.origin} in ('CUSTOMER','ADMIN','CONSUMER','NONPAYMENT','EXTERNAL','SCHEDULE_COMPLETED')`,
+      sql`${t.origin} in ('CUSTOMER','ADMIN','CONSUMER','NONPAYMENT','EXTERNAL','SCHEDULE_COMPLETED','PLAN_CHANGE')`,
     ),
     check(
       'subscription_cancellation_audit_actor_check',
