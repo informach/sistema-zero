@@ -1,8 +1,8 @@
 <!-- Espelho gerado da copy tipada em packages/funnel/src/funnels/desafio-primeiro-jogo/oferta/ e desafio-adulto/oferta/. Edite o código e rode `bun scripts/espelho-copy-desafio.ts` (em packages/funnel). -->
 
-**seoTitle**: Desafio do Primeiro Jogo: habilidades cognitivas para a vida | Sistema Zero
+**seoTitle**: Desafio do Primeiro Jogo: aprender a pensar criando jogos | Sistema Zero
 
-**description**: Ajude seu filho a praticar planejamento, resolução de problemas e comunicação para a escola e a vida. Treinamento guiado com criação de jogos e programação em blocos. 5 a 17 anos; abaixo de 9, com acompanhante.
+**description**: Seu filho aprende a pensar criando o primeiro jogo dele, em 3 etapas guiadas com programação em blocos: planeja, testa e corrige o que deu errado. 5 a 17 anos; abaixo de 9, com acompanhante.
 
 **cta**: Quero ajudar meu filho
 
@@ -20,15 +20,15 @@
 
 **topo.links[1].label**: Como acompanhar
 
-**topo.cta**: Conhecer o treinamento
+**topo.cta**: Conhecer o Desafio
 
-**hero.selo**: Habilidades cognitivas para a vida · 5 a 17 anos, abaixo de 9 com acompanhante
+**hero.selo**: Aprender a pensar criando jogos · 5 a 17 anos, abaixo de 9 com acompanhante
 
 **hero.titulo**: Ajude seu filho a resolver problemas e fazer escolhas
 
 **hero.destaque**: com mais autonomia, na escola e na vida.
 
-**hero.texto**: Desenvolver habilidades fica mais significativo quando seu filho pode praticá-las em algo que desperta seu interesse. No Desafio do Primeiro Jogo, ele exercita planejamento, raciocínio e persistência de forma lúdica, criando uma aventura com escolhas próprias e orientação.
+**hero.texto**: No Desafio do Primeiro Jogo, seu filho aprende a pensar criando uma aventura. Para o jogo funcionar, ele planeja o que vem primeiro, testa e corrige o que deu errado, com orientação e com escolhas que são dele.
 
 **hero.beneficios[0]**: Dividir uma tarefa em passos que consegue executar
 
@@ -40,7 +40,7 @@
 
 **hero.imagem.alt**: A Chave do Farol: o personagem na trilha, a chave dourada e o farol listrado na ilha
 
-**hero.legenda**: A Chave do Farol: a aventura usada neste treinamento
+**hero.legenda**: A Chave do Farol: a aventura que seu filho cria no Desafio
 
 **hero.faixa**: 6 meses de acesso
 
@@ -62,9 +62,9 @@
 
 **jeitos.frase**: É por isso que usamos a programação de jogos: ela transforma uma ideia em instruções que a criança pode testar. O interesse dá uma razão para começar; o resultado visível ajuda a escolher o próximo passo; a orientação organiza o percurso. A curiosidade pode vir da história, dos personagens ou da criação. Ter o hábito de jogar não é requisito.
 
-**farol.tag**: O jogo é a ferramenta do treinamento
+**farol.tag**: O jogo é o meio para aprender a pensar
 
-**farol.titulo**: Esse treinamento ganha forma numa aventura construída uma parte de cada vez.
+**farol.titulo**: Seu filho divide a aventura em partes e constrói uma de cada vez.
 
 **farol.etapas[0].rotulo**: Etapa 1
 
@@ -128,11 +128,11 @@
 
 **aula.nota**: Capturas reais da Chave do Farol: experiência interativa, Estúdio, objetivos do projeto e jogo em execução. Toque nas imagens para ampliar.
 
-**treina.tag**: Do treinamento para outras situações
+**treina.tag**: Do jogo para outras situações
 
-**treina.titulo**: Enquanto constrói o jogo, ele pratica habilidades cognitivas para a vida, que você pode retomar fora da tela.
+**treina.titulo**: Enquanto constrói o jogo, ele pratica um jeito de pensar que você pode retomar fora da tela.
 
-**treina.texto**: Cada habilidade trabalha funções executivas importantes para lidar com os contextos da vida diária.
+**treina.texto**: Cada parte do jogo pede um jeito de pensar que também aparece na rotina: na mochila, na lição de casa e na hora de explicar uma dúvida.
 
 **treina.habilidades[0].titulo**: Planejar antes de agir
 
@@ -194,7 +194,7 @@
 
 **responsavel.itens[4]**: Abaixo de 9 anos, fique ao lado durante as atividades: ajude na leitura e nos controles e deixe que ele escolha e teste com você.
 
-**oferta.titulo**: Comece por um treinamento guiado, com um projeto que seu filho pode construir e mostrar.
+**oferta.titulo**: Comece por um projeto guiado, que seu filho pode construir, testar e mostrar.
 
 **oferta.selo**: Desafio do Primeiro Jogo
 
@@ -214,7 +214,7 @@
 
 **oferta.inclui[5]**: Certificado ao cumprir as atividades de conclusão
 
-**oferta.incluiLabel**: Como o treinamento acontece
+**oferta.incluiLabel**: Como o Desafio acontece
 
 **oferta.garantia**: 7 dias de garantia para solicitar reembolso. Pagamento único, sem renovação automática.
 
@@ -252,7 +252,7 @@
 
 **faqTitulo**: Para escolher e começar com clareza
 
-**faq[0].pergunta**: Por que usar a programação de jogos para esse treinamento?
+**faq[0].pergunta**: Por que usar a programação de jogos para aprender a pensar?
 
 **faq[0].resposta**: Porque a criança pode colocar uma intenção em prática e observar a consequência. Ela organiza instruções, testa uma hipótese e revê o que não funcionou. A aventura oferece um objetivo; os blocos permitem construir as regras; as orientações ajudam a fazer uma parte de cada vez. Planejamento, raciocínio e comunicação são praticados durante esse percurso.
 
@@ -270,7 +270,7 @@
 
 **faq[4].pergunta**: Precisa saber programar? Quanto devo acompanhar?
 
-**faq[4].resposta**: O treinamento começa com orientação para os blocos usados no projeto e não exige conhecimento prévio. Acompanhe o primeiro acesso e ajuste sua presença ao apoio de que seu filho precisa. Alguns seguem partes com mais autonomia; outros precisam de companhia durante as atividades. Há Caderno do Aluno e orientação por mensagens na plataforma; as respostas podem levar um tempo.
+**faq[4].resposta**: O Desafio começa com orientação para os blocos usados no projeto e não exige conhecimento prévio. Acompanhe o primeiro acesso e ajuste sua presença ao apoio de que seu filho precisa. Alguns seguem partes com mais autonomia; outros precisam de companhia durante as atividades. Há Caderno do Aluno e orientação por mensagens na plataforma; as respostas podem levar um tempo.
 
 **faq[5].pergunta**: E se ele se frustrar ou quiser parar?
 
@@ -290,7 +290,7 @@
 
 **faq[9].pergunta**: É o mesmo presente Cadê Todo Mundo?
 
-**faq[9].resposta**: São experiências diferentes. O presente usa o Cadê Todo Mundo, com 7 dias desde o resgate. Este treinamento usa A Chave do Farol, com compra separada e 6 meses de acesso. A Comunidade reúne outros projetos por assinatura. Comprar o Desafio não reinicia o presente nem contrata a Comunidade.
+**faq[9].resposta**: São experiências diferentes. O presente usa o Cadê Todo Mundo, com 7 dias desde o resgate. Este Desafio usa A Chave do Farol, com compra separada e 6 meses de acesso. A Comunidade reúne outros projetos por assinatura. Comprar o Desafio não reinicia o presente nem contrata a Comunidade.
 
 **fim.titulo**: Dê ao seu filho espaço para pensar, tentar e descobrir do que é capaz.
 

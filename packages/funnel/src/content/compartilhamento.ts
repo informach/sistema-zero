@@ -24,7 +24,7 @@ export const COMPARTILHAMENTO: Readonly<Record<string, TextoDeCompartilhamento>>
   'kids/desafio-primeiro-jogo': {
     titulo: 'Desafio do Primeiro Jogo: seu filho cria o primeiro jogo dele em casa',
     descricao:
-      'Para crianças e adolescentes de 5 a 17 anos. Em 3 etapas guiadas, ele planeja, programa e testa A Chave do Farol, praticando habilidades para a vida.',
+      'Para crianças e adolescentes de 5 a 17 anos. Em 3 etapas guiadas, ele planeja, programa e testa A Chave do Farol e aprende a pensar criando o próprio jogo.',
   },
   'pro/desafio-primeiro-jogo': {
     titulo: 'Desafio do Primeiro Jogo: crie o seu primeiro jogo',
@@ -42,9 +42,9 @@ export const COMPARTILHAMENTO: Readonly<Record<string, TextoDeCompartilhamento>>
       'Em duas aulas curtas, você cria um jogo de esconde-esconde que funciona no navegador e publica no Mural.',
   },
   'kids/comunidade-dos-criadores': {
-    titulo: 'Comunidade dos Criadores: seu filho criando jogos com orientação',
+    titulo: 'Comunidade dos Criadores: seu filho aprende a pensar criando jogos',
     descricao:
-      'Cursos, Estúdio e Mural para crianças e adolescentes de 5 a 17 anos praticarem planejamento, lógica e persistência criando os próprios jogos.',
+      'Cursos, Estúdio e Mural para crianças e adolescentes de 5 a 17 anos. Cada jogo pede que seu filho divida o problema em partes, teste e corrija o que deu errado, com orientação.',
   },
   'pro/comunidade-dos-criadores': {
     titulo: 'Comunidade dos Criadores: tire suas ideias de jogo do papel',
@@ -54,7 +54,7 @@ export const COMPARTILHAMENTO: Readonly<Record<string, TextoDeCompartilhamento>>
   bio: {
     titulo: 'Helena e Júlio: criação de jogos para a família',
     descricao:
-      'Ajudamos pais a transformar parte do tempo de tela dos filhos em oportunidades de desenvolver habilidades cognitivas para a vida, por meio da criação de jogos.',
+      'Ajudamos pais a transformar parte do tempo de tela dos filhos em tempo de aprender a pensar criando jogos: planejar, testar e corrigir o que deu errado.',
   },
 }
 

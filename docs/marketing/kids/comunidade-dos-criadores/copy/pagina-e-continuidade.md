@@ -2,7 +2,7 @@
 
 **seoTitle**: Continue na Comunidade dos Criadores Kids | Sistema Zero
 
-**description**: Habilidades cognitivas para a vida com criação de jogos e projetos orientados. De 5 a 17 anos; abaixo de 9, com acompanhante. Assinatura mensal ou anual.
+**description**: Seu filho aprende a pensar criando jogos em projetos orientados: planeja, testa e corrige o que deu errado. De 5 a 17 anos; abaixo de 9, com acompanhante. Assinatura mensal ou anual.
 
 **topo.pular**: Ir para o conteúdo
 
@@ -24,7 +24,7 @@
 
 **hero.destaque**: na escola e na vida.
 
-**hero.description**: Na Comunidade dos Criadores, seu filho pratica habilidades cognitivas para a vida: planejar, investigar uma dificuldade, rever uma tentativa e explicar suas ideias. A criação de jogos dá um motivo para começar; novos projetos trazem outras oportunidades de fazer escolhas, testar e continuar com orientação.
+**hero.description**: Na Comunidade dos Criadores, seu filho aprende a pensar criando jogos. Cada projeto pede que ele planeje uma parte, teste, corrija o que deu errado e explique o que fez. O jogo dá um motivo para começar; novos projetos trazem outras oportunidades de fazer escolhas e continuar praticando com orientação.
 
 **hero.benefits[0]**: Planejar um passo e conferir o resultado
 
@@ -52,11 +52,11 @@
 
 **sections[0].tag**: O que você deseja para ele
 
-**sections[0].title**: Habilidades cognitivas para a vida, praticadas uma parte de cada vez.
+**sections[0].title**: Aprender a pensar, uma parte de cada vez.
 
 **sections[0].intro**: Começar uma tarefa, conferir uma resposta e explicar uma dúvida são situações da escola e de casa. Seu filho encontra oportunidades de praticar essas ações com orientação, respeitando seu ritmo e o apoio de que precisa.
 
-**sections[0].paras[0]**: Planejar, testar uma hipótese e rever uma tentativa oferecem oportunidades de exercitar funções executivas usadas nos contextos da vida diária. A criação de jogos reúne um objetivo, escolhas e resultados que ele consegue observar. O interesse pode começar pela história, pelos personagens ou pela vontade de criar algo próprio.
+**sections[0].paras[0]**: Planejar, dividir um problema em partes e corrigir uma tentativa são jeitos de pensar que ele também usa na escola e em casa. A criação de jogos reúne um objetivo, escolhas e resultados que ele consegue observar. O interesse pode começar pela história, pelos personagens ou pela vontade de criar algo próprio.
 
 **sections[0].visual.image.alt**: Zappy e os mascotes exploram um caminho com passos e escolhas.
 

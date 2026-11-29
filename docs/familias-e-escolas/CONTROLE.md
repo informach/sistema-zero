@@ -27,7 +27,7 @@
 | 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
 | 6 | Soma e habilidades da semana (B5, B6) | push | `a311e925f` | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
 | 7 | Moderação com retorno e recurso | push | `ba002a14f` | | Suítes inteiras, typecheck e e2e ficam com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 8 | Promessa nova nas páginas | a fazer | | | |
+| 8 | Promessa nova nas páginas | revisado | | | Só texto. Testes de navegador e typecheck ficam com o CI. Páginas não conferidas no navegador. |
 | 9 | Serviço `institutions`, isolamento e bateria | a fazer | | | |
 | 10 | Vínculos, claim e cabeçalho | a fazer | | | |
 | 11 | Admin, grupo Instituições (A1, A8) | a fazer | | | |
@@ -245,8 +245,17 @@ comunidade adulta, os mesmos atalhos e `comunidade/[slug]/space-view-client.tsx`
 `CLAUDE.md`, `tests/moderation-appeals.test.ts` e `tests/fixtures/moderation-appeals.fixture.tsx` (novos).
 
 ### Lote 8: promessa nova nas páginas
-- [ ] Textos do funil com "aprender a pensar criando jogos"
-- [ ] Guardas de copy do funil verdes
+- [x] Textos do funil com "aprender a pensar criando jogos" (escritos pelo agente `copywriter` com as regras do lote, revisados aqui): home (subtítulo e meta) e compartilhamento; Desafio Kids (SEO, selo, subtítulo, seções do Farol e das habilidades, título da oferta, dúvidas, botão "Conhecer o Desafio"); Comunidade Kids (SEO, subtítulo, "Aprender a pensar, uma parte de cada vez."); presente; leitura do resultado do quiz (título "Aprender a pensar com escolhas, tentativas e orientação", botão pelo produto, frases sem "treinamento"; os 58 resultados conferidos por hash: desfazendo só essas trocas, cada um volta ao hash antigo); `docs/marketing/kids/posicionamento.md` (a promessa e as seis habilidades); `packages/funnel/CLAUDE.md`. Os h1 das ofertas e a copy adulta não mudaram
+- [x] Guardas de copy do funil verdes (rodados aqui um arquivo por vez: `bio`, `comunidade-funnel`, `comunidade-offer-copy`, `desafio-offer-copy`, `referral-gift-copy`, `share-image`, `copy-vocabulario`, `copy-jornada`, `kids-vida`, `desafio-quiz`, `comunidade-quiz`); espelhos em Markdown regenerados; os testes de navegador ficam com o CI
+- [x] `code-review` em `high`: nenhum bug; 4 menores corrigidos: sobrava "treinar a previsão" num resultado da Comunidade (virou "praticar"); `kids-vida` passou a reprovar a promessa antiga na leitura do resultado; `comunidade-funnel` passou a conferir o corpo inteiro da página e todos os textos de compartilhamento; a nota do `CLAUDE.md` do funil descreve a troca inteira e perdeu a frase antiga "continuam 9 a 17"
+- [ ] Commit e push
+Levantamento (28/11/2026): a promessa antiga ("desenvolver/treinar habilidades cognitivas", "treinamento",
+"funções executivas") aparece em ~30 pontos da copy Kids: home e compartilhamento, ofertas do Desafio e da
+Comunidade, presente, leitura do resultado do quiz e `docs/marketing/kids/posicionamento.md:9`. Os h1 das
+ofertas (autonomia, resolver problemas) ficam; a copy ADULTA não muda; nos 58 resultados aprovados do quiz sai
+todo "treinamento/treinar/treino" (título da seção, botão, frases do formato e do fim), e o resto fica igual. Testes que fixam as frases antigas: `bio`,
+`comunidade-funnel`, `desafio-offer-copy`, `referral-gift-copy` e os de navegador `comunidade-oferta` e
+`presente`; espelhos em Markdown regenerados pelos scripts do funil.
 
 ### Lote 9: serviço `institutions`, isolamento e bateria
 - [ ] Pacote no molde do `referrals` (package, Dockerfile, drizzle.config, schema, composition-root, CLAUDE.md)

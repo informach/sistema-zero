@@ -92,8 +92,9 @@ describe('copy do presente: as regras de voz valem nos dois públicos', () => {
 describe('página Kids', () => {
   test('conversa com o responsável sobre o filho e diz o que o presente inclui', () => {
     const texto = JSON.stringify(PRESENTE_KIDS)
-    expect(texto).toContain('treinar habilidades cognitivas para a vida')
-    expect(texto).toContain('funções executivas')
+    expect(texto).toContain('a criança aprende a pensar criando jogos')
+    expect(texto).toContain('Cada parte do jogo pede uma ação')
+    expect(texto).not.toMatch(/cognitiv|funções executivas|treinar|treino/i)
     expect(texto).toContain('causa e consequência')
     expect(texto).toContain('O primeiro passo é do responsável')
     expect(texto).toContain('7 dias de acesso ao curso e ao Mural')

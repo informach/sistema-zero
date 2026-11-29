@@ -46,7 +46,7 @@ describe('a página da bio', () => {
     for (const texto of [
       'Helena e Júlio',
       '@criecomhelenaejulio',
-      'Ajudamos pais a transformar parte do tempo de tela dos filhos em oportunidades de desenvolver habilidades cognitivas para a vida, por meio da criação de jogos.',
+      'Ajudamos pais a transformar parte do tempo de tela dos filhos em tempo de aprender a pensar criando jogos: planejar, testar e corrigir o que deu errado.',
       'De presente para você',
       'Para você, mãe ou pai',
       'Guia Transformando o vilão em aliado',

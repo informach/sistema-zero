@@ -57,6 +57,24 @@ Estas regras vêm da Helena e valem para qualquer sessão desta frente.
   # testes focados dos pacotes desses commits + bun run ci
   git push origin $alvo:refs/heads/staging
   ```
+- **Staging remota à frente da local** (commits de outras sessões que esta árvore não tem, às vezes
+  com documentos delas sem commit aqui que esses commits também mudam): não faça merge, rebase,
+  `reset --mixed` nem `reset --keep` na árvore. Faça o commit local por caminho e monte o mesmo
+  conteúdo sobre a remota com um índice temporário, sem tocar em arquivo:
+  ```bash
+  git fetch origin staging -q; BASE=$(git rev-parse origin/staging)
+  GIT_INDEX_FILE=/tmp/idx git read-tree $BASE
+  # para cada arquivo do commit local (git diff --name-status <pai> <commit>):
+  #   git update-index --add --cacheinfo <modo>,<blob do commit local>,<caminho>   (ou --remove)
+  TREE=$(GIT_INDEX_FILE=/tmp/idx git write-tree); A=$(git commit-tree $TREE -p $BASE -F <mensagem>)
+  git diff --name-only <commit local> $A    # nenhum arquivo do lote pode aparecer aqui
+  git push origin $A:refs/heads/staging      # só se origin/staging ainda é o pai de A
+  ```
+  Antes, confira que nenhum arquivo do lote está entre os que a remota mudou
+  (`git diff --name-only staging origin/staging`); se estiver, junte as duas versões no arquivo antes.
+  A staging local fica com os commits equivalentes desta frente; registre o sha montado no controle.
+  ⚠️ Texto com crase (`) nunca vai dentro de aspas duplas num comando do bash: o bash executa o que
+  está entre crases. Escreva o script num arquivo e rode com o node.
 - O push publica no ambiente de staging do Railway e roda as migrations de lá.
 - **Staging é sua; produção, não.** A sessão implanta e configura a staging inteira, inclusive criar serviço, variáveis e banco no Railway pela CLI e pelos MCPs (decisão da Helena, 28/11/2026). Para a produção não sobe nada desta frente até tudo estar muito bem testado na staging e a Helena decidir a promoção.
 - Só entra no commit o que funciona inteiro. Nada de "o teste eu conserto no próximo lote".

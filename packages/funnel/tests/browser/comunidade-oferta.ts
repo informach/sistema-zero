@@ -279,8 +279,9 @@ try {
       }
       assert.match(copy, /5 a 17 anos/)
       assert.match(copy, /abaixo de 9, com acompanhante/)
-      assert.match(copy, /habilidades cognitivas para a vida/)
-      assert.match(copy, /funções executivas/)
+      assert.match(copy, /aprende a pensar criando jogos/)
+      assert.match(copy, /dividir um problema em partes/)
+      assert.doesNotMatch(copy, /cognitiv|funções executivas/i)
       assert.match(copy, /causa e consequência/)
       assert.match(copy, /tolerância à frustração/)
       assert.equal(await page.locator('footer').count(), 1)

@@ -104,6 +104,10 @@ for (const mode of modes)
             expect(text).toContain('computador com internet, mouse e teclado')
             expect(text).toContain('aulas gravadas e orientação por mensagens')
             expect(lintLightCopy(text)).toEqual([])
+            // Promessa nova (Famílias e Escolas, lote 8): aprender a pensar, nunca treino.
+            expect(text).not.toMatch(
+              /cognitiv|funções executivas|treinamento|\btreinar\b|\btreino\b/i,
+            )
             for (const bloco of result.blocos)
               if (bloco.tipo === 'cta')
                 for (const field of [bloco.termos, bloco.nota])

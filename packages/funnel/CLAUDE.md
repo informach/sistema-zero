@@ -298,7 +298,9 @@ ao resgate); `/bolsa` só desenha corpo para curso sem página de venda. `prazoD
 
 ## Comunidade Kids: oferta única de 5 a 17 anos (19/11/2026)
 
-A dona confirmou a unificação da oferta Kids: `/kids/comunidade-dos-criadores/oferta` cobre 5 a 17 anos, com acompanhante abaixo de 9. A copy destaca habilidades cognitivas para a vida, funções executivas, escolhas com causa e consequência e tolerância à frustração, mantendo exemplos observáveis e apoio conforme a criança. `pagina-9a17.ts` e `Comunidade917Body` mantêm os nomes internos históricos; a continuidade compartilha a copy e muda somente a headline.
+A dona confirmou a unificação da oferta Kids: `/kids/comunidade-dos-criadores/oferta` cobre 5 a 17 anos, com acompanhante abaixo de 9. A copy destaca escolhas com causa e consequência e tolerância à frustração, mantendo exemplos observáveis e apoio conforme a criança.
+
+**Promessa nova da copy Kids (28/11/2026, Famílias e Escolas, lote 8):** "aprender a pensar criando jogos" (criar jogos é o meio; aprender a pensar é o fim). Cada jogo pede as seis habilidades do Mapa: Planejar, Dividir o problema, Pensar em passos, Testar e corrigir, Persistir, Criar e mostrar; a copy cita uma ou duas por frase, numa situação do jogo. A copy fala em praticar e em aprender a pensar, nunca em "habilidades cognitivas para a vida", "funções executivas", "treino cognitivo", "treinamento de habilidades" nem ganho garantido. Vale para a bio, o compartilhamento, as ofertas do Desafio e da Comunidade, o presente e a leitura do resultado do quiz (nos 58 resultados aprovados saiu todo "treinamento/treinar/treino": o título da seção virou "Aprender a pensar com escolhas, tentativas e orientação", o botão "Conhecer o Desafio" ou "Conhecer a Comunidade", e as frases do formato e do fim trocaram o "treinamento" pelo nome do produto; o resto de cada resultado ficou igual, e o fixture `kids-vida-approved.json` guarda os hashes novos). Guardas: `bio`, `comunidade-funnel` (SEO, o corpo inteiro da página e todos os textos de compartilhamento), `desafio-offer-copy`, `referral-gift-copy` e `kids-vida` (a leitura do resultado) reprovam a promessa antiga; os h1 das ofertas (autonomia, resolver problemas, escolhas) e a copy adulta não mudaram. Fonte: `docs/familias-e-escolas/especificacao/Main.txt` e `docs/marketing/kids/posicionamento.md`. `pagina-9a17.ts` e `Comunidade917Body` mantêm os nomes internos históricos; a continuidade compartilha a copy e muda somente a headline.
 
 `/oferta/criar-junto` é endereço antigo: 301 à principal, com a query intacta (cupom e atribuição). Saiu do sitemap, do despacho de corpos e dos novos destinos dos quizzes. O corpo, a copy tipada e o CSS separados foram retirados; o espelho anterior está em `docs/marketing/kids/comunidade-dos-criadores/copy/historico/2026-11-19-criar-junto/`. Os dois espelhos ativos são gerados por `bun scripts/espelho-copy-comunidade.ts`.
 
@@ -375,11 +377,14 @@ A prévia do Admin (`/bolsa/previa`) não recebe a oferta e mostra a página do 
 Por decisão da dona, a faixa do presente Kids passou a ser **5 a 17 anos; abaixo de 9, com
 acompanhante**, sempre nessa ordem (nunca "menores também podem"). Vale para a página do presente,
 `/kids/embaixadores`, o painel do embaixador, a mensagem de WhatsApp, os cartões "Seja embaixador",
-o Admin e o e-mail de convite. As ofertas da Comunidade e do Desafio continuam 9 a 17. Na página do
-presente: o topo diz "7 dias de acesso ao curso e ao Mural" (sem "contados do cadastro"),
-"habilidades cognitivas para a vida", a frase das funções executivas nas habilidades e a das escolhas
-(causa e consequência, tolerância à frustração) no fim da seção da aula. Canvas da aprovação:
-https://claude.ai/artifact/VdLE8MeHMQk6yvf9m7GUH3.
+o Admin e o e-mail de convite. Na página do
+presente: o topo diz "7 dias de acesso ao curso e ao Mural" (sem "contados do cadastro") e a
+frase das escolhas (causa e consequência, tolerância à frustração) fica no fim da seção da aula.
+Canvas da aprovação: https://claude.ai/artifact/VdLE8MeHMQk6yvf9m7GUH3. Desde 28/11/2026
+(Famílias e Escolas, lote 8) a seção das habilidades diz "ele pratica um jeito de pensar que vocês
+podem retomar fora da tela" e "a criança aprende a pensar criando jogos", no lugar de "habilidades
+cognitivas para a vida" e da frase das funções executivas (ver a promessa nova na seção da
+Comunidade Kids de 19/11/2026).
 
 **Desafio Kids numa página só (13/11/2026, Canvas https://claude.ai/artifact/PswwnM7AETQC17mHf57hWk):**
 a `/kids/desafio-primeiro-jogo/oferta` passou a ser de 5 a 17 anos (abaixo de 9, com acompanhante) e a

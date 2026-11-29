@@ -79,11 +79,11 @@ const ATTEMPT_TEXT: Record<KidsMode, Record<string, Record<string, string>>> = {
   desafio: {
     difficulty: {
       parte:
-        'A ajuda por partes já abre espaço para ele participar. Um treinamento deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.',
+        'A ajuda por partes já abre espaço para ele participar. Uma prática guiada deve preservar isso: oferecer uma orientação e deixar uma decisão real nas mãos dele.',
       repetir:
-        'Quando a orientação precisa ser repetida a cada vez, vale criar oportunidades de ele usar uma parte dela, observar o resultado e voltar a tentar com apoio. O treino precisa incluir essa participação.',
+        'Quando a orientação precisa ser repetida a cada vez, vale criar oportunidades de ele usar uma parte dela, observar o resultado e voltar a tentar com apoio. A prática precisa incluir essa participação.',
       assumir:
-        'Assumir uma parte pode fazer a rotina andar naquele momento. Para treinar a habilidade, também precisamos reservar uma decisão ou tentativa que ele possa realizar, com a ajuda necessária.',
+        'Assumir uma parte pode fazer a rotina andar naquele momento. Para praticar a habilidade, também precisamos reservar uma decisão ou tentativa que ele possa realizar, com a ajuda necessária.',
       variar:
         'Vocês já experimentaram ajudas diferentes. O próximo passo é observar qual delas permite que ele participe e quanto apoio precisa, usando tentativas pequenas que possam ser comparadas.',
       observar:
@@ -261,12 +261,12 @@ export function buildNarrative(mode: KidsMode, a: CompleteAnswers) {
   }
   paragraphs.push(
     ATTEMPT_TEXT[mode][branch]![a.tentativas]! +
-      ' Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Treiná-las envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.',
+      ' Habilidades como autonomia, resolução de problemas e comunicação precisam de oportunidades para serem praticadas. Isso envolve fazer escolhas, observar o resultado, ajustar uma tentativa e voltar a experimentar, com orientação.',
   )
 
   let offer =
     INTEREST_BRIDGE[a.interesse]! +
-    ' É nessa ligação entre interesse e prática que o Sistema Zero organiza seu treinamento de habilidades para a vida. '
+    ' É nessa ligação entre interesse e prática que o Sistema Zero ajuda a criança a aprender a pensar criando jogos. '
   offer +=
     mode === 'desafio'
       ? 'No Desafio do Primeiro Jogo, a programação de uma aventura é a ferramenta para exercitar escolhas, raciocínio, tentativas e comunicação. Seu filho cria A Chave do Farol em etapas guiadas, usando instruções em blocos.'
@@ -295,7 +295,7 @@ export function buildNarrative(mode: KidsMode, a: CompleteAnswers) {
   const needsOrganize = !young && ['organizar', 'sozinho'].includes(a.apoio)
   const differentNeed = ['ao_vivo', 'escola'].includes(a.condicao)
   const format =
-    'Esse treinamento acontece no navegador, com aulas gravadas e orientação por mensagens na plataforma.'
+    'As atividades acontecem no navegador, com aulas gravadas e orientação por mensagens na plataforma.'
   const equipment =
     'Para criar, é preciso computador com internet, mouse e teclado; o celular não substitui esse equipamento.'
   let support: string
@@ -340,13 +340,15 @@ export function buildNarrative(mode: KidsMode, a: CompleteAnswers) {
       ? 'O Desafio tem pagamento único, 6 meses de acesso desde a aprovação do pagamento e 7 dias de garantia.'
       : 'A Comunidade tem planos mensal e anual, até dois perfis Kids e 7 dias para pedir reembolso integral. O acesso acompanha o período contratado.'
   const ready = !(needsSupport || needsOrganize || differentNeed)
+  // O produto do resultado, com artigo: "o Desafio" ou "a Comunidade" (promessa de 28/11/2026, sem "treinamento").
+  const produto = mode === 'desafio' ? 'o Desafio' : 'a Comunidade'
   const close = ready
     ? goal === 'explorar' || a.interesse === 'descobrir'
-      ? 'Conheça o treinamento e olhe os exemplos com seu filho. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.'
+      ? `Conheça ${produto} e olhe os exemplos com seu filho. Essa conversa pode ajudar a decidir se esse é um caminho que vocês querem experimentar.`
       : mode === 'desafio'
-        ? 'Conheça o treinamento para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.'
-        : 'Conheça o treinamento e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.'
-    : 'Você pode conhecer o treinamento para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.'
+        ? 'Conheça o Desafio para ver como essa prática ganha forma na Chave do Farol e avaliar se esse é o próximo passo para vocês.'
+        : 'Conheça a Comunidade e os projetos para avaliar se esse caminho de prática pode fazer parte da rotina de vocês.'
+    : `Você pode conhecer ${produto} para entender os exemplos e o formato. Antes de comprar, é necessário resolver as condições de acompanhamento ou buscar uma proposta que atenda à necessidade específica de vocês.`
   paragraphs.push(terms + ' ' + close)
   const title =
     goal === 'explorar'
@@ -378,7 +380,11 @@ export function buildNarrative(mode: KidsMode, a: CompleteAnswers) {
     reading: flexReading(reading, a),
     attention: differentNeed,
     figureAfter: 4,
-    cta: ready ? 'Conhecer o treinamento' : 'Conhecer o formato e os requisitos',
+    cta: ready
+      ? mode === 'desafio'
+        ? 'Conhecer o Desafio'
+        : 'Conhecer a Comunidade'
+      : 'Conhecer o formato e os requisitos',
     // Cada produto Kids tem uma oferta única; o acompanhamento é explicado na mesma página.
     href:
       mode === 'desafio'

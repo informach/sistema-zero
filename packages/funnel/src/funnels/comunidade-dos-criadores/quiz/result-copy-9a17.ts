@@ -252,7 +252,7 @@ export const SCHOOL_CHANGE_REPLACE: Record<string, string> = {
 /** Contas, "vai bem" e reforço acrescentam uma frase ao parágrafo do número. */
 export const SCHOOL_CHANGE_ADD: Record<string, string> = {
   matematica:
-    'E dá para treinar a previsão: antes de mudar quanto vale um ponto ou quantas vidas o personagem tem, ele diz o que vai acontecer no placar, depois joga e confere se acertou.',
+    'E dá para praticar a previsão: antes de mudar quanto vale um ponto ou quantas vidas o personagem tem, ele diz o que vai acontecer no placar, depois joga e confere se acertou.',
   vai_bem:
     'E a conta da escola ganha um uso: quanto vale cada estrela, quantos passos o personagem anda, quantas vidas sobram.',
   reforco:

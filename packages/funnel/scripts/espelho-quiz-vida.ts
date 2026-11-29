@@ -47,7 +47,7 @@ export function espelhoResultadosVida(mode: KidsMode): string {
       ...(c.payoff ? [`**${c.payoff}**`] : []),
       c.context,
       c.attempt,
-      '### Um treinamento com escolhas, tentativas e orientação',
+      '### Aprender a pensar com escolhas, tentativas e orientação',
       c.purpose,
       c.interest,
       c.offer,
