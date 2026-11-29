@@ -1,0 +1,19 @@
+name: LG07 comparação operacional do Worker
+on:
+  push:
+    branches:
+      - ops/lg07-worker-metadata-20261129
+permissions:
+  contents: read
+jobs:
+  worker-metadata-guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test scripts/qa/lg07-worker-metadata/guard.test.mjs
