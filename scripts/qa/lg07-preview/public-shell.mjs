@@ -163,6 +163,41 @@ try {
     const fixtureUrl = parentOrigin + '/__lg07_qa__/preview'
     const frameUrl =
       browserName === 'webkit' ? parentOrigin + core.CLASSIC_SHELL_HOST_PATH : shellUrl
+    let hostDocument = null
+    if (!request.hostShellFixture) {
+      const agent =
+        browserName === 'webkit'
+          ? 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.6 Safari/605.1.15'
+          : browserName === 'firefox'
+            ? 'Mozilla/5.0 (X11; Linux x86_64; rv:142.0) Gecko/20100101 Firefox/142.0'
+            : 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/142.0.0.0 Safari/537.36'
+      const root = await fetch(parentOrigin + '/login', {
+        headers: { 'user-agent': agent },
+        redirect: 'error',
+        signal: AbortSignal.timeout(15000),
+      })
+      assert.equal(root.status, 200)
+      const html = await root.text()
+      const delivered = browserName === 'webkit' ? core.CLASSIC_SHELL_HOST_PATH : shellUrl
+      const marker = '"previewShellUrl":' + JSON.stringify(delivered)
+      assert.ok(
+        html.includes(marker) || html.includes(JSON.stringify(marker).slice(1, -1)),
+        'Published layout chose the wrong shell for ' + browserName,
+      )
+      const sources = [...new Set([...html.matchAll(/[?&]dpl=([a-f0-9]{40})/g)].map((x) => x[1]))]
+      assert.deepEqual(
+        sources,
+        [config.functionalSource],
+        'Host HTML/assets differ from the qualified source',
+      )
+      hostDocument = {
+        path: '/login',
+        status: root.status,
+        serializedShell: delivered,
+        deploymentId: sources[0],
+        anonymous: true,
+      }
+    }
     if (browserName === 'webkit' && !request.hostShellFixture) {
       const actual = await fetch(frameUrl, {
         signal: AbortSignal.timeout(15000),
@@ -371,6 +406,7 @@ try {
       cases.push({
         parentOrigin,
         frameUrl,
+        hostDocument,
         canonicalHostDelivery: browserName === 'webkit',
         shellResponseIntercepted: browserName === 'webkit' && Boolean(request.hostShellFixture),
         renderStopRestart: true,
@@ -498,7 +534,9 @@ const receipt = {
   workflowSource: process.env.GITHUB_SHA,
   candidateSource: request.candidateSource,
   localFunctionalQualificationRun:
-    request.localQualificationRun ?? Number(process.env.GITHUB_RUN_ID),
+    request.localQualificationRuns?.[browserName] ??
+    request.localQualificationRun ??
+    Number(process.env.GITHUB_RUN_ID),
   mode: request.mode,
   functionalSource: config.functionalSource,
   shellSha256: createHash('sha256').update(bytes).digest('hex'),

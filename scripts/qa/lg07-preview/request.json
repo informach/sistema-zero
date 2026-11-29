@@ -1,6 +1,6 @@
 {
   "target": "staging",
-  "candidateSource": "3107d15b2afff58b229265995eed6770772656a3",
+  "candidateSource": "4ee6245d522fc887e5c8d9154e458a6b97954ec8",
   "environments": {
     "staging": {
       "runtime": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
@@ -8,7 +8,7 @@
         "https://community-kids-staging.up.railway.app",
         "https://community-staging-66f2.up.railway.app"
       ],
-      "functionalSource": "e11323a5c9cc9f957c3997c56f0798979f14f6bf"
+      "functionalSource": "8e6ce29f12c7c7bb195620745efc0d9eba3a2bdb"
     },
     "production": {
       "runtime": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
@@ -21,11 +21,17 @@
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
   },
-  "mode": "full",
-  "purpose": "Qualify host-only configuration, unchanged immutable runtime profile, and final public shell path in WebKit fixture. Chromium/Firefox qualification retained separately.",
+  "mode": "public",
+  "purpose": "Real published staging acceptance after canonical CI/deployment: exact host SSR choice/source, live Worker or host canonical page, native controls/keys; shell is never intercepted",
   "localQualificationRun": 46250952796,
-  "hostShellFixture": true,
   "browserEngines": [
+    "chromium",
+    "firefox",
     "webkit"
-  ]
+  ],
+  "localQualificationRuns": {
+    "chromium": 46250952796,
+    "firefox": 46250952796,
+    "webkit": 46252067450
+  }
 }
