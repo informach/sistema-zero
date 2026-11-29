@@ -1,12 +1,12 @@
 // Read-only artifact migration and browser proof. No provider mutation or local heavy execution.
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import { gravarDocumentosDoMotor } from '../../packages/studio/playground/cenarios-integration/documentos-do-motor'
 import { servirPasta } from '../../packages/studio/e2e/helpers/servirPasta'
+import { gravarDocumentosDoMotor } from '../../packages/studio/playground/cenarios-integration/documentos-do-motor'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Run browser qualification in GitHub Actions')
 const require = createRequire(new URL('../../packages/studio/package.json', import.meta.url))

@@ -51,7 +51,7 @@ jobs:
         if: success() || failure()
         run: |
           status=0
-          bunx biome check --write packages/studio/src/medida/texturas.ts packages/studio/src/medida/texturas.test.ts packages/studio/src/medida/mundoGrande.ts packages/studio/src/medida/mundoGrande.test.ts packages/member-shell/src/lib/world-measurement.ts packages/member-shell/src/routes/studio-world-measurement.ts packages/member-shell/tests/studio-world-measurement.test.ts || status=$?
+          bunx biome check --write packages/studio/src/medida/texturas.ts packages/studio/src/medida/texturas.test.ts packages/studio/src/medida/mundoGrande.ts packages/studio/src/medida/mundoGrande.test.ts packages/member-shell/src/lib/world-measurement.ts packages/member-shell/src/routes/studio-world-measurement.ts packages/member-shell/tests/studio-world-measurement.test.ts scripts/qa/ct05-world.mjs || status=$?
           git diff --binary > .cache/ct05/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct05/formatter.patch
