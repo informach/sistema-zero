@@ -1541,7 +1541,8 @@ describe.skipIf(!url)(
           sortOrder: 1,
           archivedAt: now,
         },
-      ])
+        // O conteúdo do quiz de teste é parcial de propósito (só o que a cobertura lê).
+      ] as never)
       const coverage = await new DrizzleSkillsCoverageRepository(db).coverage('adult')
       const row = coverage.find((item) => item.courseId === course)
       expect(row).toMatchObject({

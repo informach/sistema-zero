@@ -94,7 +94,8 @@ describe('habilidades no manifesto', () => {
     expect(draft.document.sections[0]?.skills).toEqual(['passos'])
     const draftQuiz = draft.document.blocks.find((block) => block.content.kind === 'quiz')
     expect(
-      (draftQuiz?.content as { questions: Array<{ skills?: string[] }> }).questions[0]?.skills,
+      (draftQuiz?.content as unknown as { questions: Array<{ skills?: string[] }> }).questions[0]
+        ?.skills,
     ).toEqual(['passos', 'testar'])
 
     const published = await publishDraft(env.app, lessonId)

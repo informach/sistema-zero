@@ -1028,7 +1028,7 @@ function sectionCompletionSchema(rule: typeof SectionRule) {
                   hint: t.Optional(t.String({ maxLength: PROJECT_CHECK_HINT_MAX })),
                   optional: t.Optional(t.Literal(true)),
                   skills: t.Optional(
-                    t.Array(t.Union(SKILL_IDS.map((id) => t.Literal(id))), {
+                    t.Array(t.UnionEnum(SKILL_IDS), {
                       minItems: 1,
                       maxItems: SKILL_IDS.length,
                       uniqueItems: true,
@@ -1054,7 +1054,7 @@ function sectionCompletionSchema(rule: typeof SectionRule) {
             optional: t.Optional(t.Literal(true)),
             // As habilidades do objetivo (Mapa de habilidades, lote 5 de Famílias e Escolas).
             skills: t.Optional(
-              t.Array(t.Union(SKILL_IDS.map((id) => t.Literal(id))), {
+              t.Array(t.UnionEnum(SKILL_IDS), {
                 minItems: 1,
                 maxItems: SKILL_IDS.length,
                 uniqueItems: true,
@@ -1122,7 +1122,7 @@ export const LessonSectionSchema = t.Object({
   // As habilidades da parte (Mapa de habilidades, lote 5 de Famílias e Escolas): só a autoria e as
   // leituras dos adultos; a view do aluno NUNCA leva o campo (`GetLessonService`).
   skills: t.Optional(
-    t.Array(t.Union(SKILL_IDS.map((id) => t.Literal(id))), {
+    t.Array(t.UnionEnum(SKILL_IDS), {
       minItems: 1,
       maxItems: SKILL_IDS.length,
       uniqueItems: true,

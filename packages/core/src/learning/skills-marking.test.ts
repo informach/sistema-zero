@@ -8,7 +8,7 @@ import {
   type LessonSection,
   validateLessonSections,
 } from './index'
-import { isSectionCompletion } from './section-progression'
+import { isSectionCompletion, type SectionCompletion } from './section-progression'
 
 // Mapa de habilidades (Famílias e Escolas, lote 5): a marcação `skills` na parte, no objetivo e na
 // questão é opcional, conferida pela lista do core, e viaja no manifesto exportado.
@@ -62,13 +62,20 @@ test('o manifesto exportado leva as habilidades da parte, e o validador do manif
 })
 
 test('o objetivo em JavaScript aceita a marcação e recusa a inválida', () => {
-  const check = (skills?: unknown) => ({
-    version: 1 as const,
-    blockIds: [],
-    projectChecks: [
-      { id: 'a', label: 'Use um laço', rule: { type: 'usesLoop' }, ...(skills ? { skills } : {}) },
-    ],
-  })
+  // `as unknown as SectionCompletion`: a marcação inválida (['voar'], []) é de propósito.
+  const check = (skills?: unknown) =>
+    ({
+      version: 1 as const,
+      blockIds: [],
+      projectChecks: [
+        {
+          id: 'a',
+          label: 'Use um laço',
+          rule: { type: 'usesLoop' },
+          ...(skills ? { skills } : {}),
+        },
+      ],
+    }) as unknown as SectionCompletion
   expect(isSectionCompletion(check())).toBe(true)
   expect(isSectionCompletion(check(['passos']))).toBe(true)
   expect(isSectionCompletion(check(['voar']))).toBe(false)

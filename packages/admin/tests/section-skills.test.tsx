@@ -137,7 +137,7 @@ test('a tela do Mapa mostra as seis habilidades e a marcação de cada curso', a
     // A comunidade é a escolhida no painel (a guardada por outro teste pode ser a dos adultos).
     expect(pedidos).toHaveLength(1)
     expect(['kids', 'adult'].map((p) => `/api/members/skills/marcacao?audience=${p}`)).toContain(
-      pedidos[0],
+      pedidos[0] ?? '',
     )
   } finally {
     await act(async () => root.unmount())

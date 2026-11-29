@@ -78,7 +78,7 @@ describe('áreas separadas no servidor', () => {
       ['/hub/my-moderation/seen', 'POST'],
       [`/hub/threads/${id}/appeal`, 'POST'],
       [`/hub/comments/${id}/appeal`, 'POST'],
-    ]) {
+    ] as const) {
       expect(kidsMayAccess(student, path, method, 'crianca')).toBe(true)
       expect(kidsMayAccess(parent, path, method, 'responsavel')).toBe(false)
     }

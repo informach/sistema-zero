@@ -1470,6 +1470,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
   async listAppeals(opts: {
     status?: AppealStatus
     audience?: 'adult' | 'kids'
+    spaceId?: string
     limit: number
     offset: number
   }): Promise<{ items: AppealRecord[]; total: number }> {
