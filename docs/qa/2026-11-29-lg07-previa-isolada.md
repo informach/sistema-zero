@@ -111,3 +111,11 @@ A usuária confirmou que outra sessão ainda conclui as telas do bloco Molda. Os
 ## Integração das telas recebida
 
 Fonte 6322ad49a664a794ac39ee158583ce33f347b99a preserva até fffc5d54b, incluindo Admin/comunidades Molda e os cursos extras. Único conflito: anotação de uma fixture de cortesia; adotado o ajuste equivalente da sessão responsável. Três imports dos consumidores Molda passam ao módulo específico, sem duplicar a implementação ou mexer no contrato gerado. Qualificação dirigida e CI integral/publicação ainda pendentes; nenhum aceite global presumido pela simples chegada do código.
+
+### Integração completa no CI canônico — 2026-11-29T13:19:21.877Z
+
+Fonte `aba6fa633d5ed131e095479e77e641f34b3027d8`, [CI 46266385789](https://github.com/informach/sistema-zero/actions/runs/46266385789), tentativa 1. Preserva fffc5d54b e todas as entregas concorrentes recebidas. Os dez grupos dirigidos de 46265669279 passaram. A validação substituída 46263978023 já falhara no perfil Python e no tipo de fixture da cortesia; foi encerrada apenas após confirmar sucessora enfileirada, ancestralidade integral e ausência de implantação. Ambos os pontos estão corrigidos e qualificados; nenhum deployment cancelado. Publicação de staging e produção continuam condicionadas ao CI integral e aceite real.
+
+### Lint isolado e prova concorrente preservada — 2026-11-29T13:27:48.993Z
+
+O CI 46266385789 bloqueou antes da publicação por um erro de formatação. Diagnóstico remoto [46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464), job 141359597897, identificou somente a asserção de art-slots-course.test.ts:296. Correção 9962ba075 altera apenas quebras de linha; comparação e regra mantidas. Conferência leve de um único arquivo, com biome.json e .gitignore exatos, aprovada em 19 ms; nenhuma suíte/build/typecheck local. Integração 5b1cd0084 preserva também a prova de navegador Molda → jogo recebida em 159c7f688/5cc082396. Nova rodada canônica integral obrigatória antes de qualquer publicação.
