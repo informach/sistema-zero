@@ -1,39 +1,51 @@
-# Estado da revisão · 29/11/2026
+# Continuidade da revisão · 29/11/2026
 
-Objetivo: revisar os19 lotes antigos, corrigir os achados e entregar levantamento da staging corrigida→21tarefasP1. Não implementar a fase1 inteira nem promoverprodução.
+Objetivo autorizado: revisar/corrigir os 19 lotes antigos e levantar as alterações necessárias para a fase 1 completa. Não executar o lote 20 antigo nem implementar toda a fase 1. Não promover produção.
 
-Checkout isolado: C:/Users/tocha/projects/sistema-zero-review-fase1-20261129, HEADdetached a6ac0178fea00254c57fc3c69c2173152eec8ee3. Workspaceoriginalcompartilhado C:/Users/tocha/projects/sistema-zero permanece preservado. Base inicial BECC dos lotes18/19 já incorporada. Sem push ainda. Somente staging canônica pode receber integração; não criar PR/branch remota. Não repetir a ideia antiga de CI em branchreview: LEIA-PRIMEIRO exige apenasstaging/main.
+## Workspace e integração
 
-10issues na rodada001:001/009críticas;002/004/005altas;003/006/007/008/010médias. Nove reproduções comportamentais RED noBECC,010TS2353 identificado noCIa6ac. Correções implementadas e focadas verdes, com complementos abaixo. Statusvalid até gates finais.
+Checkout isolado: `C:/Users/tocha/projects/sistema-zero-review-fase1-20261129`, HEAD detached. Workspace original compartilhado preservado. Só staging/main existem como destinos; nenhuma branch remota/PR foi criada.
 
-Equipe:
-- Identidade:001/008, protocolo preparado→confirmação local→ativo, fonte versionada, fila/tombstone, sem APIsS2S antigas. Complementos: legadoAna→Bia põe matrícula aguardando novoaceite/históricoprofileNULL; perfil arquivado duranteactive vira tombstone/aguardandocrianca com plano preservado. Dois REDsSQL→2verdes/16asserts. Reexecuta regressãoInstitutions completa49casos após complemento; encerraráformato/imports/docs.
-- Financeiro:002/003 jáverdes;009refundintegralCASúnico+GETestrito+workerpaginação+UIpolling todosverdes. NOVAintegração descobre que cicloPAIDcomrefundpending não pode alimentar crédito de troca. Root AUTORIZOU cercaCAS no MESMOPayment entre reserva decrédito da troca e refund. Desenho emexecução: minimizarprotocolo usando comando createSubscription existente se possível; nãoimplementarrazão parcialuniversal. Não basta SQLfilterporquequote→refund→chargeainda correria. Pedidas provas ambasordens eUNKNOWN/retry/desfazimentoda cadeia.
-- Aprendizagem:004–007 finalizados;revisouindependentemente009 e001/008, achados enviadoscorrigidos. Semediçãoagora.
+Base oficial dos lotes 18/19: `becc5f75f6099e5795555d1204afce04ca7bf6c6`, após correção 18 em `618c2ce37`. Foram preservados os commits independentes a6ac0178, 894982469 e b04a8d27b. Nosso código publicado em staging:
 
-Provas recentes:
--002/003:39family-plan-change,6unitresolvedor,1SQLFunnel,0fail.
--004–006:6SQLreal,23asserts, repetido apóscleanup/envHUB_MODERATION_TEST_DATABASE_URL, semwarning.8arquivosregressãoHub=48testes,0fail.
--007:1SQLfocadoverde; rodararquivo completo nofechamento.
--001/008: People27,Enrollment41,Auth13;AuthSQL9/45asserts;InstitutionsSQL47/436antes2complementos;2complementosSQLverdes/16. Gateway31,cliente18,matriculaHTTP10,pessoasHTTP8,BFF31,UI13.
--009final:10novos33asserts,10refund26,3parser4,3SQL13(batch1/2ticks),1AdminReact6. Regressões21Efígateway+15client+21process+27subscription+27Paymentaggregate,0fail. Novofinancial-creditclaim ainda precisaRED/green.
--010: readsChildPlans usa InstitutionLinkClaimCore;10testesKidsverdes;build/typesaguardamCI.
-- Logs originais emroot/.tmp/review-19-lotes/testes/, preservarvermelhos/attempts.
+- `6d2df72f7c8a402e6fce930ef7a2e35dbbae12c9`: identidade, moderação, evidências, migrations e coordenação do deploy.
+- `ed7b7303f774b9622e4e8a374e009c717e40fcc1`: proteção financeira, estorno e reserva do crédito da troca.
+- `611cd7b3c46a84bc350ed6e1e8b701448afbdb0f`: integração de contratos revelada pelo CI.
+- `dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b`: DTO e fixture Admin revelados pelo CI de interfaces.
 
-Infra:
-- PostgresEXCLUSIVOcontainer sz-review-19-lotes-20261129,127.0.0.1:15479,review/review-local-only (credencialsintética). Bancos institutions_review,auth_review_001,payments_review_009,hub_review_round001,funnel_extra_review eMembersauto. Não tocar informach-*.
-- Apenasfocadoslocais serializados; SEMtypecheck/build/fullsuite/globalBiomelocal. HeavyCIcanônicoGithub. KidsCWDpacote paraDOMnormal.
-- MigrationsAuth0029+0030,Institutions0012+0013,Hub0029,Payments0030 geradasDrizzleclockreal/ordemmonotônica conferida. Custom0013recebeuquarentena nominal. VariávelIDENTITY_SYNC_INTERVAL_MS=30000 criadaSOMENTEInstitutionsstaging,skipDeploys=true viaRailwayMCP; semdeploydessaalteração ainda.
-- CIymlrecebeupassosSQLisoladosAuth/Hub/Funnel;Hubtesteusaenvprópriaevita TEST_DATABASE_URLgenéricadomarcomonorepo. Nãoadicionarflagsqueignoremchecks. CIbase46298084911a6ac aindaexecutando;KidsE2EfalhouTS2353(010),demaischecksemprogresso. NenhumCIde nossas correçõesdisparado ainda.
+Antes de qualquer push, conferir origin/staging e SHA exato. Se outra frente avançar, integrar somente nossos caminhos em árvore Git temporária; nunca reset/stash/clean ou editar o índice/HEAD original.
 
-Documentos:
-- docs/familias-e-escolas/revisao-staging-fase1/{delta.py,gerar.py,levantamento-fase1.md,matriz-fase1.json,index.html,inventariar.py,inventario-lotes.json,relatorio.md,verificar.py} criados.
--21tarefas/89caminhos, casos/interfaces/refs/deps preservados da matriz original, fontesmain-only intactas. Inventáriocanônico889paths. Verificadorpassou,linksconferidos. LeitorHTMLdesktopvistoe expandir/recolher21funcionam;medidatablet820semoverflow. TentativacapturascreenshotMCPposteriortravou/terminada, nãoébugapp.
-- Relatóriotemestado provisório e contagensantigasa atualizarnofechamento;corrigirHub45→48. Proseformat foi corrigidopara nãomudarhrefs/códigos (gerador). Não incluir __pycache emcommit.
+## Revisão e evidências
 
-Próximo:
-1.Terminarreserva créditodetroca009 e prova;terminarregressões001/008;revisardiffs finais.
-2.Testesfocados finais/casosSQLmudados;Biome sóarquivosmodificados;gitdiff--check.
-3.Integrarstagingatualizadasemalteraroriginais;commitporcaminhos,conferirSHApush. Evitarpublicarfontesdocumentaisdeoutrasfrentes semrevisão: cópiasproposta/planos estão untrackednoisolado. Código+reviewdocs podem sercommits próprios;relatórioslocaisfinalespelhadosoriginal.
-4.CIcanônicopesado e acompanhartodosfalhos, nenhumaalegaçãogreenantesprova. Deploystagingautorizadopelasregras,produçãoNÃO. ProtocoloAuth/Institutionsprecisaonda coordenada/cuidadocomcutover.
-5.Atualizarissues/meta/relatório/evidências/matrizSHA;espelharentregáveisoriginais;entregarlinksconcisosPortuguês. Manterevidências/limiteshonestos. Removersócontainerdescartávelpróprioaoencerrar.
+11 achados documentados: 001/009 críticos; 002/004/005/011 altos; 003/006/007/008/010 médios. Código das onze correções integrado. Não confundir código corrigido com aprovação global/deploy. O achado 009 é herdado da main.
+
+001/008: protocolo por fonte preparado→confirmação→ativo, tombstones e reconciliação durável; perfis arquivados e quarentena nominal legada tratados. Área passou a testar o protocolo atual; retirada já encerrada ainda finaliza Mural em retry. Auth SQL 9/45, Institutions SQL 49/452, inscrições 41, área 13, todos sem falhas.
+
+004–007: contexto atômico de moderação, proveniência imutável, ordem única de locks e bool_and com NULL seguro. Hub 6 SQL/23 verificações e 48 regressões; Members arquivo SQL completo 7/62, sem falhas.
+
+002/003/009/011: cancelamento de origem comprovado; slot extra por fonte; refund com CAS e UNKNOWN sem reenviar; reserva específica de crédito no mesmo Payment que o refund. Geração, destino e execução congelados; liberação só com prova; worker fecha apenas rascunho comprovadamente sem execução. Não é a razão financeira geral futura P1-07. Funnel 40/281, crédito 21/70, refund 10/33, primeira cobrança 8/54, SQL Payments 16/70, HTTP 93/337; Admin refund 2/12, todos sem falhas.
+
+010 e ajustes de tipos: claims canônicas, readonly, fixtures reais e valores financeiros obrigatórios. O job Kids E2E da primeira integração foi verde. A compilação posterior encontrou duplicação version no Admin e fixture alargada; dac9 corrige ambas. Novos focados Admin 22/99 e 2/12 verdes. Nenhum typecheck/build local.
+
+Logs completos: `C:/Users/tocha/projects/sistema-zero/.tmp/review-19-lotes/testes/`; seleção com hashes em `docs/familias-e-escolas/revisao-staging-fase1/evidencias.json`. Logs dos ajustes Admin em `.tmp/ci-adminfix-*.log` no checkout isolado. Não somar execuções sobrepostas como testes únicos.
+
+## CI e infraestrutura
+
+CI canônico 46304683598 (ed7) em acompanhamento; Kids falhou na duplicação Admin já corrigida. CI seguinte aguarda o grupo canônico; push posterior pode substituir apenas pending automaticamente. Não cancelar CI/deploy ativo. Tipos auxiliares 46305412345 (611) aprovaram identidade/aprendizagem/financeiro; interfaces ainda em fechamento naquela fotografia. Novo auxiliar 46306415376 (dac9) valida o conserto. Consultar estados reais por gh, com saída resumida. O auxiliar não substitui CI canônico.
+
+Pesado exclusivamente GitHub. Local só focados leves, serializados; nunca bun x tsc/typecheck/build/E2E/lint global local. CI tem SQL descartável dedicado Auth/Hub/Funnel e as provas DB existentes. Deploy ordena Gateway antes Auth/Institutions; Payments antes Funnel. Não reabrir APIs S2S antigas.
+
+Postgres exclusivo: container `sz-review-19-lotes-20261129`, porta 15479, credencial sintética review/review-local-only. Remover somente esse container ao terminar; não tocar informach-*.
+
+Railway staging: Institutions `IDENTITY_SYNC_INTERVAL_MS=30000` criada com skipDeploys:true. Consulta READONLY contou zero plan_changes, vínculos Auth, inscrições e instituições. Não houve operação real de dinheiro nem escrita em produção. A configuração da variável não prova deploy; conferir migrações/saúde depois do CI.
+
+## Entregáveis e próximo passo
+
+Leitor, relatório, matriz e delta em `docs/familias-e-escolas/revisao-staging-fase1/`. As 21 tarefas P1 preservam requisitos, dependências, casos/interfaces do plano original; 89 caminhos de evidência conferidos. Inventário: 19 lotes, 889 caminhos únicos; não significa leitura integral de todos. Leitor desktop conferido; medida tablet 820 sem overflow. Isso não homologa os aplicativos.
+
+Fontes das propostas/planos anteriores também são trabalho autorizado desta conversa, não documentos da frente antiga. Foram preservadas como fontes da rastreabilidade. Main original continua 7fe1073a8; formatação de matriz/contratos não mudou regras, valores ou conteúdo semântico. Adendo é a atualização de execução sobre staging. Não rodar verificadores integrados antigos localmente: geram PDFs/TypeScript/build e são pesados.
+
+1. Versionar documentos por caminhos explícitos (sem pycache), gerar/verificar apenas o adendo leve e espelhar os entregáveis no workspace original sem sobrescrever fonte de aplicativos.
+2. Acompanhar os tipos e o CI completo; corrigir qualquer falha real antes de concluir. Não repetir suítes locais já verdes sem mudança relevante.
+3. Confirmar deploy/migrations/saúde de staging; atualizar a evidência de liberação. Não publicar produção.
+4. Fechar status das issues e entregar links ao relatório/levantamento com o estado real dos gates. Nenhuma tarefa P1 é declarada implementada por esta revisão.
