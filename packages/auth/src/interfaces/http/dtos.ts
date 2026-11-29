@@ -1,4 +1,10 @@
+import {
+  INSTITUTION_GRADES,
+  INSTITUTION_KINDS,
+  INSTITUTION_LINK_ROLES,
+} from '@sistemazero/core/institutions'
 import { t } from 'elysia'
+import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../domain/institution-links/institution-link'
 import { USER_ROLES } from '../../domain/user/user.role'
 import { USER_STATUSES } from '../../domain/user/user.status'
 
@@ -139,6 +145,15 @@ export const ListUsersQuery = t.Object({
 /** Params das rotas admin `/auth/admin/users/:id` (uuid — 400 na borda, não 500 no banco). */
 export const UserIdParams = t.Object({
   id: t.String({ pattern: UUID_PATTERN }),
+})
+
+/**
+ * Corpo (opcional) de `POST /auth/admin/users/:id/impersonate`: o MOTIVO do "entrar como"
+ * (Famílias e Escolas, lote 10). Opcional por enquanto; quem chama sem corpo segue igual. A régua
+ * de 10 a 500 caracteres aparados é do serviço (`normalizeImpersonationReason`).
+ */
+export const ImpersonateBody = t.Object({
+  reason: t.Optional(t.String({ maxLength: 1000 })),
 })
 
 /** Corpo de `POST /auth/admin/users/batch` — hidratação de identidade em lote (≤100 ids). */
@@ -293,4 +308,35 @@ export const SelectProfileSessionBody = t.Object({
 export const ExitProfileSessionBody = t.Object({
   password: t.String({ minLength: 1, maxLength: 200 }),
   refreshToken: t.Optional(t.String({ minLength: 1, maxLength: 512 })),
+})
+
+// ── Vínculos com instituições (S2S, Famílias e Escolas, lote 10) ─────────────────────────────
+// O vocabulário vem do core: valor fora da lista é 400 na borda.
+const literals = <T extends string>(values: readonly T[]) =>
+  t.Union(values.map((v) => t.Literal(v)))
+const INSTITUTION_LINK_UUID = t.String({ pattern: UUID_PATTERN })
+
+/** Corpo de `POST /auth/internal/institution-links` (gravar: cria ou atualiza o não encerrado). */
+export const SaveInstitutionLinkBody = t.Object({
+  subjectId: INSTITUTION_LINK_UUID,
+  subjectKind: literals(INSTITUTION_LINK_SUBJECT_KINDS),
+  institutionId: INSTITUTION_LINK_UUID,
+  institutionKind: literals(INSTITUTION_KINDS),
+  role: literals(INSTITUTION_LINK_ROLES),
+  grade: t.Optional(t.Union([literals(INSTITUTION_GRADES), t.Null()])),
+  status: t.Optional(literals(['pending', 'active'] as const)),
+  startsAt: t.Optional(t.Union([t.String({ format: 'date-time' }), t.Null()])),
+  endsAt: t.Optional(t.Union([t.String({ format: 'date-time' }), t.Null()])),
+})
+
+/** Params de `POST /auth/internal/institution-links/:id/end`. */
+export const InstitutionLinkIdParams = t.Object({ id: INSTITUTION_LINK_UUID })
+
+/** Query de `GET /auth/internal/institution-links/check`. */
+export const CheckInstitutionLinkQuery = t.Object({
+  subjectId: INSTITUTION_LINK_UUID,
+  institutionId: INSTITUTION_LINK_UUID,
+  role: t.Optional(literals(INSTITUTION_LINK_ROLES)),
+  // O perfil-padrão legado tem o id da conta: sem o tipo, a checagem olha os dois.
+  subjectKind: t.Optional(literals(INSTITUTION_LINK_SUBJECT_KINDS)),
 })

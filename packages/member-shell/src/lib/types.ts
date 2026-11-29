@@ -74,6 +74,13 @@ export interface SessionUser {
   act?: ActClaim
   /** Sessão de PERFIL (kids): conta do responsável + nome do perfil ativo. Ausente = sessão da conta. */
   activeProfile?: ProfileClaim
+  /**
+   * Vínculos ATIVOS com instituições (claim `inst`, Famílias e Escolas, lote 10): os da conta
+   * (quem trabalha na instituição) ou, na sessão de perfil, os da criança (aluno). A sessão lida
+   * do cookie sempre preenche (lista vazia sem a claim). Informativo para a tela: quem autoriza
+   * é o serviço, pelo cabeçalho `x-auth-institutions` da borda.
+   */
+  institutions?: import('@sistemazero/core/institutions').InstitutionLinkClaim[]
 }
 
 /** Perfil (estilo Netflix) — a grade do responsável (view do `/auth/profiles`). */

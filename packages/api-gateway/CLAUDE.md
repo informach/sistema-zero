@@ -1,5 +1,19 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Vínculos com instituições no cabeçalho (28/11/2026, Famílias e Escolas, lote 10)
+
+Cabeçalho de identidade novo `x-auth-institutions` (`IDENTITY_HEADERS.institutions`, o nome é o
+`INSTITUTION_LINKS_HEADER` do core): o que o navegador mandar com esse nome é removido (também em
+`passthrough`) e redigido no log. O `claims-user-resolver` lê a claim `inst` do token pelo
+`parseInstitutionLinkClaims` do core (`AuthenticatedUser.institutions`, só quando há algum) e o
+`injectIdentityHeaders` escreve `id:tipo:papel[:ano]` separados por vírgula
+(`formatInstitutionLinksHeader`). Vale também para o aluno do Kids (não há lista separada de
+cabeçalhos para a sessão Kids: `KIDS_IDENTITY_HEADERS` só dá nome aos dois do contexto); o mural da
+escola (lote 17) usa o vínculo da criança. Chamada HMAC não tem usuário, logo não tem o cabeçalho.
+⚠️ As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) ainda NÃO estão na
+config: entram no lote 11 com o consumidor `institutions`. Teste:
+`tests/unit/institution-links-header.test.ts`.
+
 ## Instituições (28/11/2026, Famílias e Escolas)
 
 `src/infrastructure/config/institutions-routes.ts` (`institutionsGatewayFromEnv`) só entra na config

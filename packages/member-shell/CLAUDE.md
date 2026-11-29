@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Vínculos com instituições na sessão (28/11/2026, Famílias e Escolas, lote 10)
+
+`SessionUser.institutions?` (`InstitutionLinkClaim[]` do `@sistemazero/core/institutions`): o
+`claimsToUser` (`server/session.ts`) lê a claim `inst` do token pelo `parseInstitutionLinkClaims`
+do core e sempre preenche (lista vazia sem a claim ou com ela quebrada; a sessão segue valendo). Na
+sessão de perfil são os vínculos da criança (aluno); na da conta, os de quem trabalha na
+instituição. É informativo para a tela: quem autoriza é o serviço, pelo cabeçalho
+`x-auth-institutions` da borda. Teste: `tests/session-institutions.test.ts`.
+
 ## "Avisos da equipe": retorno da moderação (28/11/2026, Famílias e Escolas, lote 7)
 
 `routes/hub.ts`: `hubMyModeration` (GET), `hubMyModerationSeen` e `hubThreadAppeal`/`hubCommentAppeal`

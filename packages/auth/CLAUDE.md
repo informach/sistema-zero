@@ -1,5 +1,56 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Vínculos com instituições, claim `inst` e motivo do "entrar como" (28/11/2026, Famílias e Escolas, lote 10)
+
+- **Tabela `auth.institution_links`** (migration `0028_institution_links`, tabela nova com os
+  índices no mesmo arquivo): `subject_id` + `subject_kind` (`account` = quem trabalha na
+  instituição; `profile` = o aluno), `institution_id`, `institution_kind`, `role`, `grade` (só aluno),
+  `status` (`pending|active|ended`), `starts_at`, `ends_at`. Vocabulário do
+  `@sistemazero/core/institutions` em texto com CHECK gerado das listas do core (`sqlList`), mais
+  os CHECKs de regra: aluno ⇔ perfil, ano só no aluno, encerrado com `ends_at` e o aberto que
+  termina depois de começar (`institution_links_period_ck`; o repositório o traduz em 400). Índice por
+  `subject_id`; único parcial (`subject_id`, `institution_id`, `role`) com `status <> 'ended'`.
+  Sem FK no sujeito (pode ser conta ou perfil). ⚠️ O perfil-padrão legado tem o MESMO id da conta:
+  toda leitura filtra por id E tipo (`InstitutionLinkSubject`).
+- **Claim `inst`**: `AuthTokenService.issueAccessForUser` (login, renovação, entrada da criança,
+  troca de perfil, sessão de navegador; o desktop NÃO leva) lê `listInForce` do SUJEITO (o
+  perfil na sessão de perfil, senão a conta) e passa `institutions` ao emissor, que grava a claim só quando
+  há algum (no máximo 10, `parseInstitutionLinkClaims` do core). `toClaims` devolve `inst`; entrada
+  fora do formato sai e a claim nunca derruba o token. Encerrar some na renovação seguinte (até
+  15 min). ⚠️ A sessão de SUPORTE (`act`, em qualquer modo) NÃO leva vínculos: no modo escrita
+  quem entrou como a gestora agiria com a autoridade dela na escola, fora da entrada da equipe com
+  motivo do serviço `institutions` (revisão de 28/11/2026). ⚠️ Falha ao ler os vínculos não derruba
+  o login: o token sai sem a claim e fica o log
+  `auth.institution_links.read_failed` (erro, espelhado no Sentry). Sem `institutionLinks` nas
+  opções (os testes antigos), nada é lido.
+- **Rotas internas** (`interfaces/http/routes/institution-links.routes.ts`,
+  `InstitutionLinksService`), mesma guarda das `/auth/internal/*` e `private, no-store`:
+  `POST /auth/internal/institution-links` grava (201 criou, 200 atualizou o não encerrado; um INSERT
+  com `ON CONFLICT ... WHERE status <> 'ended'` e `xmax = 0`). ⚠️ Regravar conserva o que NÃO veio
+  (estado, ano, início e fim); `null` apaga o ano e o fim. Sem isso, regravar o ano de um aluno
+  pendente o ativava antes do bilhete, e regravar o tipo tirava o fim do contrato; `POST …/:id/end` encerra
+  (idempotente, `INSTITUTION_LINK_NOT_FOUND` → 404); `GET …/check?subjectId=&institutionId=
+  [&role=][&subjectKind=]` responde `{active, links}` na hora, só de sujeito que ainda pode usar o
+  vínculo (conta ativa, perfil não arquivado). Conta inexistente → 404
+  `USER_NOT_FOUND`; perfil inexistente ou arquivado → 404 `PROFILE_NOT_FOUND`; aluno com conta,
+  equipe com perfil, papel fora do tipo (`linkRolesFor`), ano fora do aluno ou fim no passado →
+  400. Campo desconhecido no corpo some (normalize do Elysia), não dá 400. ⚠️ AINDA NÃO estão no
+  `gateway.config.ts`: o consumidor (o serviço `institutions`, por HMAC) nasce no lote 11, junto
+  com a entrada na borda.
+- **Exclusão da conta**: `deleteById` apaga, na mesma transação, os vínculos da conta e dos perfis
+  dela. **Arquivar o perfil** (`archiveOwned`) encerra os vínculos dele na mesma transação.
+- **"Entrar como" com motivo**: `POST /auth/admin/users/:id/impersonate` aceita o corpo opcional
+  `{reason?}` (`ImpersonateBody`); sem corpo segue igual. Régua `normalizeImpersonationReason`
+  (a mesma `normalizeStaffEntryReason` do core: espaços juntados, aparado, 10 a 500); fora dela →
+  400 antes de emitir o bilhete; em branco vale como não enviado. O TEXTO não vai ao log (a equipe
+  costuma citar a família; os logs são sem PII): o `auth.impersonation.requested` leva só
+  `reasonLength`. ⚠️ Guardar o texto pede um lugar próprio na auditoria (a linha que a borda grava
+  em `audit_logs` não tem campo de texto livre): pendência do lote 11, quando o Admin passa a mandar.
+- Testes: `tests/unit/institution-links.test.ts` (serviço, claim, rotas e motivo; fake em
+  `tests/fakes/institution-links.ts`), o caso do motivo em `tests/integration/http-server.test.ts`
+  e `tests/db/institution-links.test.ts` (Postgres real no CI: único parcial com pedidos
+  simultâneos, CHECKs, leitura por id e tipo, exclusão da conta).
+
 ## Irmãos da sessão de perfil (Arquipélago, fase3-12, 29/10/2026)
 
 `GET /auth/profile-session/siblings` (`ListSiblingsService`): só na sessão de PERFIL

@@ -1,4 +1,4 @@
-import { and, asc, eq, ilike, inArray, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, eq, ilike, inArray, ne, or, type SQL, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type {
   CreateProfileOutcome,
@@ -20,7 +20,13 @@ import {
   profileDetailsState,
 } from '../../../domain/profile/profile-details'
 import type { Database } from './db'
-import { profileAdmissions, profiles, profileVoiceInputEvents, users } from './schema'
+import {
+  institutionLinks,
+  profileAdmissions,
+  profiles,
+  profileVoiceInputEvents,
+  users,
+} from './schema'
 
 type Row = typeof profiles.$inferSelect
 const OwnerSchema = z.strictObject({ profileId: z.uuid(), accountUserId: z.uuid() })
@@ -377,6 +383,17 @@ export class DrizzleProfileRepository implements ProfileRepository {
           and(
             eq(profileAdmissions.profileId, owner.profileId),
             eq(profileAdmissions.status, 'pending'),
+          ),
+        )
+      // Os vínculos do perfil com instituições acabam junto (Famílias e Escolas, lote 10).
+      await tx
+        .update(institutionLinks)
+        .set({ status: 'ended', endsAt: now, updatedAt: now })
+        .where(
+          and(
+            eq(institutionLinks.subjectId, owner.profileId),
+            eq(institutionLinks.subjectKind, 'profile'),
+            ne(institutionLinks.status, 'ended'),
           ),
         )
       return true

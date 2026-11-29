@@ -20,6 +20,7 @@ import { ChangeImpersonationModeService } from './application/impersonation/chan
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
+import { InstitutionLinksService } from './application/institution-links/institution-links.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
@@ -66,6 +67,7 @@ import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/dr
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
+import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
@@ -141,6 +143,7 @@ export async function createApplication(env: Env): Promise<Application> {
   const impersonationTokens = new DrizzleImpersonationTokenRepository(db)
   const profilesRepo = new DrizzleProfileRepository(db)
   const auditLogs = new DrizzleAuditLogRepository(db)
+  const institutionLinksRepo = new DrizzleInstitutionLinkRepository(db)
   const hasher = createBunPasswordHasher()
   const impersonationSessions = new ImpersonationSessionValidator(users)
 
@@ -187,6 +190,9 @@ export async function createApplication(env: Env): Promise<Application> {
   const authTokens = new AuthTokenService(tokenIssuer, refreshTokens, {
     refreshTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
     impersonationRefreshTtlSeconds: env.IMPERSONATION_REFRESH_TTL_SECONDS,
+    // Vínculos com instituições na claim `inst` (lote 10), relidos a cada emissão.
+    institutionLinks: institutionLinksRepo,
+    logger,
   })
   const studyAccess = new StudyAccessService(studyAccessRepository, profilesRepo, users, authTokens)
   const desktopSessions = new DesktopSessionService(desktopSessionRepository, users, authTokens)
@@ -412,6 +418,15 @@ export async function createApplication(env: Env): Promise<Application> {
     browserSessions,
     desktopSessions,
     studyAccess,
+    // Vínculos com instituições (S2S; o serviço `institutions` passa a chamar no lote 11).
+    institutionLinks: new InstitutionLinksService(
+      institutionLinksRepo,
+      users,
+      profilesRepo,
+      () => new Date(),
+      () => randomUUID(),
+      logger,
+    ),
     env,
     logger,
     readiness,

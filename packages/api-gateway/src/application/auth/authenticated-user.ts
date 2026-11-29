@@ -1,3 +1,4 @@
+import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
 import type { Principal } from './auth-strategy.port'
 
 /**
@@ -50,6 +51,12 @@ export interface AuthenticatedUser {
   readonly kidsContext?: 'parent' | 'student'
   /** Só do responsável: `authenticatedAt` (segundos) → `x-auth-kids-auth-time`. */
   readonly kidsAuthTime?: number
+  /**
+   * Vínculos ATIVOS com instituições (claim `inst`, Famílias e Escolas, lote 10): os da conta
+   * (equipe) ou, na sessão de perfil, os da criança (aluno). Vira `x-auth-institutions`.
+   * Ausente = nenhum.
+   */
+  readonly institutions?: readonly InstitutionLinkClaim[]
 }
 
 /**

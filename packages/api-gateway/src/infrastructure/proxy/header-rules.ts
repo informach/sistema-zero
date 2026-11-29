@@ -1,3 +1,8 @@
+import {
+  formatInstitutionLinksHeader,
+  INSTITUTION_LINKS_HEADER,
+  type InstitutionLinkClaim,
+} from '@sistemazero/core/institutions'
 import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 
 /**
@@ -88,6 +93,10 @@ export const IDENTITY_HEADERS = {
   kidsContext: KIDS_IDENTITY_HEADERS.context,
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
+  // Vínculos ATIVOS com instituições (claim `inst`, lote 10), no formato do core
+  // (`id:tipo:papel[:ano]` separados por vírgula). Presente só quando há algum, também no
+  // aluno do Kids. De IDENTIDADE: o que o navegador mandar é removido antes da injeção.
+  institutions: INSTITUTION_LINKS_HEADER,
 } as const
 
 const IDENTITY_HEADER_NAMES = Object.values(IDENTITY_HEADERS)
@@ -109,6 +118,7 @@ export interface IdentityHeaderInput {
   kidsContext?: 'parent' | 'student'
   desktopDeviceId?: string
   kidsAuthTime?: number
+  institutions?: readonly InstitutionLinkClaim[]
 }
 
 /** Remove quaisquer headers de identidade da entrada (anti-spoof do cliente). */
@@ -176,6 +186,9 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
   if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
     headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))
+  // Vínculos com instituições: só quando há algum (o formato do core já descarta o inválido).
+  const institutions = formatInstitutionLinksHeader(user.institutions ?? [])
+  if (institutions) headers.set(IDENTITY_HEADERS.institutions, institutions)
 }
 
 /**

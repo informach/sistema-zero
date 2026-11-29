@@ -2019,6 +2019,26 @@ describe('Impersonação (rotas /auth/admin/users/:id/impersonate + /auth/impers
     )
   })
 
+  test('motivo do "entrar como" (lote 10): opcional; sem corpo segue; fora de 10 a 500 → 400', async () => {
+    const { app, users } = buildApp()
+    const targetId = seedTarget(users)
+    const path = `/auth/admin/users/${targetId}/impersonate`
+    const noBody = await app.handle(
+      new Request(`http://localhost${path}`, { method: 'POST', headers: actorHeaders('admin') }),
+    )
+    expect(noBody.status).toBe(201)
+    expect(
+      (
+        await app.handle(
+          post(path, { reason: 'Ajudar a família com o acesso' }, actorHeaders('admin')),
+        )
+      ).status,
+    ).toBe(201)
+    expect((await app.handle(post(path, { reason: 'curto' }, actorHeaders('admin')))).status).toBe(
+      400,
+    )
+  })
+
   test('fluxo completo: admin emite handoff → exchange devolve sessão do alvo com act', async () => {
     const { app, users, tokenIssuer } = buildApp()
     const adminId = crypto.randomUUID()

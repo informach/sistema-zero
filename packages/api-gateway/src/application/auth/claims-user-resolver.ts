@@ -1,3 +1,4 @@
+import { parseInstitutionLinkClaims } from '@sistemazero/core/institutions'
 import { parseDesktopSessionClaim, parseKidsSessionClaim } from '@sistemazero/core/security'
 import type { AuthenticatedUser, UserResolver } from './authenticated-user'
 
@@ -52,6 +53,10 @@ export function createClaimsUserResolver(): UserResolver {
       const impersonationMode =
         impersonatorId && (act as Record<string, unknown>).mode === 'write' ? 'write' : 'readonly'
 
+      // Vínculos com instituições (claim `inst`): só o que está no formato, no máximo 10. O
+      // aluno também leva (o mural da escola, no lote 17, usa o vínculo da criança).
+      const institutions = parseInstitutionLinkClaims(claims.inst)
+
       const user: AuthenticatedUser = {
         ...(desktop ? { desktopDeviceId: desktop.deviceId } : {}),
         id,
@@ -69,6 +74,7 @@ export function createClaimsUserResolver(): UserResolver {
         ...(profilePublic !== undefined ? { profilePublic } : {}),
         ...(impersonatorId ? { impersonatorId } : {}),
         ...(impersonatorId ? { impersonationMode } : {}),
+        ...(institutions.length > 0 ? { institutions } : {}),
       }
       return user
     },

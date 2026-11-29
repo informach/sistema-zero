@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/core
 
+## Vínculos com a instituição (28/11/2026, Famílias e Escolas, lote 10)
+
+`@sistemazero/core/institutions` ganhou o vocabulário do vínculo (que mora no auth, vira a claim
+`inst` do token e o cabeçalho `x-auth-institutions` da borda): `INSTITUTION_LINK_ROLES` (os papéis
+da equipe + `aluno`, com rótulos e `linkRolesFor(kind)`), `INSTITUTION_GRADES` (`ef1`…`ef9`,
+`em1`…`em3`, com rótulos; só no aluno), `INSTITUTION_LINK_STATUSES` (`pending` = aluno antes do
+bilhete, `active`, `ended`), o tipo `InstitutionLinkClaim {i, k, r, g?}` (nomes curtos: viaja no
+token), `MAX_INSTITUTION_LINK_CLAIMS = 10`, `INSTITUTION_LINKS_HEADER` e as funções puras
+`parseInstitutionLinkClaims` (recusa o que não é lista, descarta a entrada fora do formato, junta a
+repetida por instituição e papel, corta em 10; nunca lança), `formatInstitutionLinksHeader`
+(`id:tipo:papel[:ano]` por vírgula) e `parseInstitutionLinksHeader` (tolerante). ⚠️ Os ids viram
+CHECK no banco do auth (gerados destas listas): valor novo exige migration lá. Teste:
+`tests/institutions.test.ts`.
+
 ## O Mapa de habilidades para a família (28/11/2026, Famílias e Escolas, lote 6)
 
 `@sistemazero/core/skills` ganhou, em cada habilidade, a dica "Como apoiar" (`support`, sem

@@ -20,6 +20,7 @@ import type { GetOwnProfileService } from '../../application/get-me/get-own-prof
 import type { ChangeImpersonationModeService } from '../../application/impersonation/change-impersonation-mode.service'
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
+import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -49,6 +50,7 @@ import { browserRoutes } from './routes/browser.routes'
 import { desktopRoutes } from './routes/desktop.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { impersonationRoutes } from './routes/impersonation.routes'
+import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
@@ -60,6 +62,8 @@ export interface HttpDeps {
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
   studyAccess?: StudyAccessService
+  /** Vínculos com instituições (rotas internas, lote 10). Ausente: as rotas não existem. */
+  institutionLinks?: InstitutionLinksService
   env: Env
   logger: Logger
   /** Probe do `/readyz` (banco alcançável) — montado no composition-root. */
@@ -211,6 +215,14 @@ export function createServer(deps: HttpDeps) {
         profiles: deps.profilesRepo,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
+    )
+    .use(
+      deps.institutionLinks
+        ? institutionLinksRoutes({
+            service: deps.institutionLinks,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
     )
     .use(
       impersonationRoutes({

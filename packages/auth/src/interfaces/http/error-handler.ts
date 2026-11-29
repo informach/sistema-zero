@@ -42,6 +42,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   DEVICE_OTHER_FAMILY: 409,
   KIDS_CONTEXT_FORBIDDEN: 403,
   KIDS_SESSION_INVALID: 401,
+  // Vínculos com instituições (rotas internas, lote 10).
+  INSTITUTION_LINK_NOT_FOUND: 404,
 }
 
 /**

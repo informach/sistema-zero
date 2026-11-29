@@ -177,3 +177,158 @@ export function normalizeStaffEntryReason(raw: string): string | null {
   const reason = raw.replace(/\s+/g, ' ').trim()
   return reason.length >= 10 && reason.length <= 500 ? reason : null
 }
+
+// ── Vínculos com a instituição (lote 10) ────────────────────────────────────────────────────
+// O vínculo mora no Auth (`auth.institution_links`), entra no token como a claim `inst` e chega
+// aos serviços no cabeçalho `x-auth-institutions`. Quem grava e encerra é o serviço
+// `institutions`, pelas rotas internas do Auth.
+
+/** Os papéis de um vínculo: a equipe da instituição e o aluno. */
+export const INSTITUTION_LINK_ROLES = [...INSTITUTION_STAFF_ROLES, 'aluno'] as const
+export type InstitutionLinkRole = (typeof INSTITUTION_LINK_ROLES)[number]
+
+export const INSTITUTION_LINK_ROLE_LABELS: Readonly<Record<InstitutionLinkRole, string>> = {
+  ...INSTITUTION_STAFF_ROLE_LABELS,
+  aluno: 'Aluno',
+}
+
+/** Os papéis que cabem em cada tipo de instituição: os da equipe dela e o aluno. */
+export function linkRolesFor(kind: InstitutionKind): readonly InstitutionLinkRole[] {
+  return [...staffRolesFor(kind), 'aluno']
+}
+
+export function isInstitutionLinkRole(value: unknown): value is InstitutionLinkRole {
+  return typeof value === 'string' && (INSTITUTION_LINK_ROLES as readonly string[]).includes(value)
+}
+
+/** Ano escolar do aluno (só no vínculo de aluno, opcional): ensino fundamental e médio. */
+export const INSTITUTION_GRADES = [
+  'ef1',
+  'ef2',
+  'ef3',
+  'ef4',
+  'ef5',
+  'ef6',
+  'ef7',
+  'ef8',
+  'ef9',
+  'em1',
+  'em2',
+  'em3',
+] as const
+export type InstitutionGrade = (typeof INSTITUTION_GRADES)[number]
+
+export const INSTITUTION_GRADE_LABELS: Readonly<Record<InstitutionGrade, string>> = {
+  ef1: '1º ano',
+  ef2: '2º ano',
+  ef3: '3º ano',
+  ef4: '4º ano',
+  ef5: '5º ano',
+  ef6: '6º ano',
+  ef7: '7º ano',
+  ef8: '8º ano',
+  ef9: '9º ano',
+  em1: '1ª série do ensino médio',
+  em2: '2ª série do ensino médio',
+  em3: '3ª série do ensino médio',
+}
+
+export function isInstitutionGrade(value: unknown): value is InstitutionGrade {
+  return typeof value === 'string' && (INSTITUTION_GRADES as readonly string[]).includes(value)
+}
+
+/**
+ * Estado do vínculo: `pending` (o aluno antes do bilhete do primeiro acesso: não entra no
+ * token), `active` (vale enquanto estiver no prazo) e `ended` (encerrado; fica de histórico).
+ */
+export const INSTITUTION_LINK_STATUSES = ['pending', 'active', 'ended'] as const
+export type InstitutionLinkStatus = (typeof INSTITUTION_LINK_STATUSES)[number]
+
+export function isInstitutionLinkStatus(value: unknown): value is InstitutionLinkStatus {
+  return (
+    typeof value === 'string' && (INSTITUTION_LINK_STATUSES as readonly string[]).includes(value)
+  )
+}
+
+/**
+ * Um vínculo como viaja no token (claim `inst`), com nomes curtos para o token não crescer:
+ * `i` = id da instituição, `k` = tipo, `r` = papel, `g` = ano escolar (só no aluno).
+ */
+export interface InstitutionLinkClaim {
+  i: string
+  k: InstitutionKind
+  r: InstitutionLinkRole
+  g?: InstitutionGrade
+}
+
+/** No máximo 10 vínculos no token (e no cabeçalho); o resto fica de fora. */
+export const MAX_INSTITUTION_LINK_CLAIMS = 10
+
+/**
+ * Cabeçalho de identidade com os vínculos da sessão (borda → serviço). A borda o REMOVE do que
+ * o navegador mandar e o preenche a partir da claim `inst`, no formato de
+ * `formatInstitutionLinksHeader`.
+ */
+export const INSTITUTION_LINKS_HEADER = 'x-auth-institutions'
+
+const LINK_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+function toLinkClaim(i: unknown, k: unknown, r: unknown, g: unknown): InstitutionLinkClaim | null {
+  if (typeof i !== 'string' || !LINK_ID_PATTERN.test(i)) return null
+  if (!isInstitutionKind(k) || !isInstitutionLinkRole(r)) return null
+  if (g === undefined) return { i: i.toLowerCase(), k, r }
+  // O ano escolar só existe no vínculo de aluno.
+  if (r !== 'aluno' || !isInstitutionGrade(g)) return null
+  return { i: i.toLowerCase(), k, r, g }
+}
+
+function collectLinkClaims(candidates: Iterable<InstitutionLinkClaim | null>) {
+  const out: InstitutionLinkClaim[] = []
+  const seen = new Set<string>()
+  for (const claim of candidates) {
+    if (!claim) continue
+    const key = `${claim.i}:${claim.r}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(claim)
+    if (out.length === MAX_INSTITUTION_LINK_CLAIMS) break
+  }
+  return out
+}
+
+/**
+ * Lê a claim `inst` do token: recusa o que não for uma lista, descarta a entrada fora do formato
+ * (id que não é uuid, tipo ou papel fora do vocabulário, ano escolar fora do aluno), junta a
+ * repetida (mesma instituição e papel) e corta em 10. Nunca lança.
+ */
+export function parseInstitutionLinkClaims(value: unknown): InstitutionLinkClaim[] {
+  if (!Array.isArray(value)) return []
+  return collectLinkClaims(
+    value.map((entry) => {
+      if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) return null
+      const c = entry as Record<string, unknown>
+      return toLinkClaim(c.i, c.k, c.r, c.g)
+    }),
+  )
+}
+
+/** O cabeçalho: `id:tipo:papel[:ano]`, separados por vírgula (`''` sem vínculo). */
+export function formatInstitutionLinksHeader(claims: readonly InstitutionLinkClaim[]): string {
+  return parseInstitutionLinkClaims(claims)
+    .map((c) => (c.g ? `${c.i}:${c.k}:${c.r}:${c.g}` : `${c.i}:${c.k}:${c.r}`))
+    .join(',')
+}
+
+/** Lê o cabeçalho, tolerante: ignora a entrada inválida, junta a repetida e corta em 10. */
+export function parseInstitutionLinksHeader(
+  value: string | null | undefined,
+): InstitutionLinkClaim[] {
+  if (!value) return []
+  return collectLinkClaims(
+    value.split(',').map((entry) => {
+      const parts = entry.trim().split(':')
+      if (parts.length < 3 || parts.length > 4) return null
+      return toLinkClaim(parts[0], parts[1], parts[2], parts[3])
+    }),
+  )
+}
