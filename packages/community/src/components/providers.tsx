@@ -16,7 +16,7 @@ export function Providers({
   previewShellUrl = null,
 }: {
   children: React.ReactNode
-  /** A casca canônica da prévia do Clássico, com entrega escolhida pelo servidor (`classicShellUrlFromEnv`). */
+  /** A casca canônica da prévia do Clássico, com entrega escolhida pelo servidor (`classicShellUrlForHost`). */
   previewShellUrl?: string | null
 }) {
   return (

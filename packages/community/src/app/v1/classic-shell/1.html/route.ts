@@ -1,4 +1,4 @@
-import { classicShellHostResponse } from '@sistemazero/core/studio/classic-shell'
+import { classicShellHostResponse } from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 
 export const dynamic = 'force-dynamic'
 
