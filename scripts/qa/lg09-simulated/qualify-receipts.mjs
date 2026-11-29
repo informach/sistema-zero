@@ -38,7 +38,8 @@ function passed(report,expected,projects){
  assert.equal(report.stats.expected,expected)
  for(const k of ['unexpected','skipped','flaky'])assert.equal(report.stats[k],0)
  assert.equal(report.errors?.length??0,0)
- assert.deepEqual(report.config.projects.map(p=>p.name).sort(),[...projects].sort())
+ // Playwright reports all declared projects in config even when --project selects a subset; the executed matrix is checked below for every spec.
+ assert.ok(projects.every(name=>report.config.projects.some(p=>p.name===name)))
  let executions=0
  for(const s of flat(report)){
   assert.equal(s.ok,true);assert.deepEqual(s.tests.map(t=>t.projectName).sort(),[...projects].sort())
