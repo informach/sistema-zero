@@ -27,8 +27,10 @@ type Fixture = {
   slug: string
   lessonId: string
   viewerId: string
-  /** As aulas do curso (só no extra "Minha primeira peça", que tem duas). */
+  /** As aulas do curso (nos extras de várias aulas, abertos com `?curso=`). */
   lessons?: Record<string, string>
+  /** O gabarito do bloco de Estúdio do curso (o projeto inteiro, com os blocos certos). */
+  gabarito?: string
 }
 
 function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
@@ -140,15 +142,42 @@ function glbDe(dataUrl: string | undefined) {
  *   rascunho da conta grava (`lesson-studio-draft.ts`: conferido e `replaceLocalProject`) e roda
  *   numa página SEM o Estúdio montado (o salvamento dele gravaria por cima).
  */
+/**
+ * Um desenho do Pinta como ele viaja (`pintaAssetToWire`), resumido para o teste: o tamanho do
+ * quadro e, por animação, os pixels de cada quadro (as camadas, uma lista de números por camada).
+ */
+function resumoDoDesenho(asset: unknown) {
+  const a = asset as {
+    name: string
+    kind: string
+    frameWidth: number
+    frameHeight: number
+    animations: { name: string; frames: { data: number[] }[][] }[]
+  }
+  return {
+    name: a.name,
+    kind: a.kind,
+    frameWidth: a.frameWidth,
+    frameHeight: a.frameHeight,
+    animations: a.animations.map((animation) => ({
+      name: animation.name,
+      frames: animation.frames.map((camadas) => camadas.map((cel) => cel.data.join(',')).join('|')),
+    })),
+  }
+}
+
 function atalhosDoEnsaio(fixture: Fixture) {
   const AULA = { namespace: '' } as const
-  async function projetoDaAula(aula: string) {
+  async function aulaDoCurso(aula: string) {
     const lessonId = fixture.lessons?.[aula]
     if (!lessonId) throw new Error(`Aula ausente: ${aula}`)
     const res = await fetch(
       `/api/members/courses/${encodeURIComponent(fixture.slug)}/lessons/${encodeURIComponent(lessonId)}`,
     )
-    const lesson = (await res.json()) as LessonDetailView
+    return { lessonId, lesson: (await res.json()) as LessonDetailView }
+  }
+  async function projetoDaAula(aula: string) {
+    const { lesson } = await aulaDoCurso(aula)
     const block = lesson.blocks.find((b) => (b.content as { kind: string }).kind === 'studio')
     if (!block) throw new Error(`A ${aula} não tem bloco de Estúdio`)
     const projectId = lessonStudioProjectId(block.id, fixture.viewerId)
@@ -187,6 +216,18 @@ function atalhosDoEnsaio(fixture: Fixture) {
           }
         : { status: read.status }
     },
+    /** A entrega do bloco de Pinta de uma aula do curso, como o members a guardou. */
+    async entregaDoPinta(aula: string) {
+      const { lessonId, lesson } = await aulaDoCurso(aula)
+      const block = lesson.blocks.find((b) => (b.content as { kind: string }).kind === 'pinta')
+      if (!block) throw new Error(`A ${aula} não tem bloco de Pinta`)
+      const { asset } = (await (
+        await fetch(
+          `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(block.id)}/pinta-submission`,
+        )
+      ).json()) as { asset: unknown | null }
+      return asset ? resumoDoDesenho(asset) : null
+    },
     async materiaisDoEstudio(aula: string) {
       const { atual } = await projetoDaAula(aula)
       return (atual?.assets ?? []).map((asset) => ({
@@ -195,16 +236,18 @@ function atalhosDoEnsaio(fixture: Fixture) {
         source: asset.source ?? null,
         originalFileName: asset.originalFileName ?? null,
         dataUrl: asset.dataUrl,
+        width: asset.width ?? null,
+        height: asset.height ?? null,
+        sprite: asset.sprite ?? null,
         ...(asset.kind === 'model3d' ? { glb: glbDe(asset.dataUrl) } : {}),
       }))
     },
     async blocosDoGabarito(aula: string) {
       const { studio, projectId, atual } = await projetoDaAula(aula)
       if (!atual) throw new Error('O Estúdio da aula ainda não guardou o projeto neste navegador')
-      const gabarito = (await (await fetch('/gabarito-peca.json')).json()) as Record<
-        string,
-        unknown
-      >
+      const gabarito = (await (
+        await fetch(fixture.gabarito ?? '/gabarito-peca.json')
+      ).json()) as Record<string, unknown>
       const conferido = await studio.validateCloudProjectSnapshot(
         { ...gabarito, id: projectId, name: atual.name, assets: atual.assets },
         { expectedId: projectId },

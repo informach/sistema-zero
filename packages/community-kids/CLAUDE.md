@@ -469,6 +469,23 @@ de Pinta da aula entra no jogo do bloco de Estúdio, com o extra "Meu primeiro d
   desafio extra é conferido de propósito: foi este caso que achou a peça larga flutuando acima
   da base (o Jogo 3D centra o modelo no y escrito), e o curso passou a fazer a peça cair na base
   com a gravidade (`proposta.md` do extra, "A peça cai na base").
+- **Quarto caso (29/11/2026, "O Jogo do Meu Jeito" reescrito):** curso `o-jogo-do-meu-jeito` com as
+  Aulas 1 a 6 importadas e PUBLICADAS em ordem (a conferência das vagas recusa a 6 antes da 3); a
+  página abre `/?curso=jeito&aula=02|03|06` (`CURSOS` no `serve.ts`; o `semearCurso` copia a última
+  aula do helper quando o curso tem mais de duas). Além de vídeos e quiz, o `serve.ts` tira dos
+  `projectExamples` do Estúdio as partes que saíram (o manifesto recusa exemplo de parte ausente e
+  exemplo órfão). Cada aula passa pelo jogo pronto e pela experiência de verdade (o teste segue o
+  gesto em destaque, `[data-tom="gesto"]`, até "N de N descobertas"). Aula 2: Lápis no quadro 1 da
+  nave em pixel art, enviado (a entrega tem `voando` com 2 quadros, só o 1 pintado). Aula 3: o
+  quadro 2 desenhado; a entrega traz o quadro 1 IGUAL ao da Aula 2, pixel a pixel (a cadeia
+  `meu-jeito-nave`; a criança não tocou nele). Aula 6: `minha-nave` em Imagens e no projeto como
+  `image` `lesson-art` 64×32 com `sprite` 32×32 e a animação `voando` (0 a 1, 8 qps); o projeto de
+  entrada dá 5 de 9 (reprova a troca, a folha, a animação e "a nave anima…" no executor; a caixa de
+  75% passa); com os blocos do gabarito, 9 de 9, e o envio leva a folha da criança. O gabarito é a
+  solução da parte `animar-nave` nos `projectExamples` do próprio manifesto da Aula 6
+  (`/gabarito-jeito.json`; o `blocosDoGabarito` lê o `fixture.gabarito`). Atalhos novos do
+  `window.__ensaio`: `entregaDoPinta(aula)` (a entrega resumida: quadro, animações, pixels por
+  quadro) e, em `materiaisDoEstudio`, `width`/`height`/`sprite`.
 
 ## Arquipélago Vagalume: a página do jogo (27/10/2026)
 

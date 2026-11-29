@@ -368,3 +368,194 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
   expect(errors).toEqual([])
 })
+
+// ── O extra do Construtor "O Jogo do Meu Jeito" (reescrito em 29/11/2026) ─────────────────────
+// A nave nasce no Pinta da Aula 2 (pixel art, quadro 32 × 32, dois quadros na animação `voando`),
+// a Aula 3 continua o mesmo desenho pela cadeia `meu-jeito-nave` e preenche a vaga `minha-nave`,
+// e o Estúdio da Aula 6 recebe a nave como folha de quadros (vaga em `add`) e a anima no jogo.
+
+/** O jogo pronto da parte de abertura: uma entrada de verdade no jogo conta a participação. */
+async function jogarOJogoPronto(page: Page) {
+  const proxima = page.getByRole('button', { name: 'Próxima parte' })
+  await page.frameLocator('iframe').first().locator('canvas').first().click()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('ArrowRight')
+  await expect(proxima).toBeEnabled({ timeout: 30_000 })
+  await proxima.click()
+}
+
+/**
+ * A experiência da aula ("O Zappy te mostra o que testar"): segue o gesto em destaque, o que a fala
+ * do Zappy pede, até as descobertas liberarem a próxima parte.
+ */
+async function fazerAsDescobertas(page: Page) {
+  const proxima = page.getByRole('button', { name: 'Próxima parte' })
+  const gesto = page.locator('[data-tom="gesto"]')
+  await expect(page.getByText(/^0 de \d+ descobertas$/)).toBeVisible({ timeout: 30_000 })
+  for (let i = 0; i < 20 && !(await proxima.isEnabled()); i++) {
+    if (await gesto.count()) await gesto.first().click()
+    await page.waitForTimeout(400)
+  }
+  await expect(page.getByText(/^(\d+) de \1 descobertas$/)).toBeVisible()
+  await expect(proxima).toBeEnabled({ timeout: 30_000 })
+  await proxima.click()
+}
+
+/** Quantos pixels de um quadro (as camadas juntas, como o resumo do ensaio as traz) têm tinta. */
+const pintados = (quadro: string | undefined) =>
+  (quadro ?? '').split(/[|,]/).filter((v) => v !== '' && v !== '0').length
+
+test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const enviarODesenho = async () => {
+    const envio = page.waitForResponse(
+      (r) => r.url().includes('/pinta-submission') && r.request().method() === 'POST',
+      { timeout: 30_000 },
+    )
+    await page.getByRole('button', { name: 'Enviar meu desenho' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
+    expect((await envio).ok()).toBe(true)
+    await expect(page.getByText(/^Desenho enviado!/)).toBeVisible({ timeout: 30_000 })
+  }
+  const abrirOPinta = async () => {
+    await expect(page.getByRole('button', { name: 'Enviar meu desenho' })).toBeVisible({
+      timeout: 30_000,
+    })
+    const entendi = page.getByRole('button', { name: 'Entendi!' })
+    if (await entendi.isVisible()) await entendi.click()
+    await page.getByRole('button', { name: 'Expandir' }).click()
+    await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
+  }
+
+  // 1. A Aula 2: o jogo pronto, a grade de pixels e a nave desenhada a Lápis no quadro 1.
+  await page.goto('/?curso=jeito&aula=02')
+  await jogarOJogoPronto(page)
+  await fazerAsDescobertas(page)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Confira e envie a nave')
+  await abrirOPinta()
+  await expect(page.getByRole('button', { name: 'voando: quadro 2' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'voando: quadro 1' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.getByRole('button', { name: 'Lápis', exact: true }).click()
+  await arrastar(page, [0.3, 0.2], [0.5, 0.8])
+  await arrastar(page, [0.5, 0.8], [0.7, 0.2])
+  await page.screenshot({ path: '.cache/art-slots-12.png' })
+  await page.getByRole('button', { name: 'Reduzir' }).click()
+  await enviarODesenho()
+  const aula2 = await ensaio(page, 'entregaDoPinta', 'aula-02')
+  expect(aula2).toMatchObject({ name: 'minha-nave', kind: 'pixel-sprite', frameWidth: 32 })
+  expect(aula2?.animations.map((a) => [a.name, a.frames.length])).toEqual([['voando', 2]])
+  const [quadro1, quadro2] = aula2?.animations[0]?.frames ?? []
+  expect(pintados(quadro1)).toBeGreaterThan(10)
+  expect(pintados(quadro2)).toBe(0)
+
+  // 2. A Aula 3: o Pinta continua a nave da Aula 2 (a cadeia), e a criança desenha o quadro 2.
+  await page.goto('/?curso=jeito&aula=03')
+  await jogarOJogoPronto(page)
+  await fazerAsDescobertas(page)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('O ritmo do motor')
+  await abrirOPinta()
+  await page.getByRole('button', { name: 'voando: quadro 2' }).click()
+  await expect(page.getByRole('button', { name: 'voando: quadro 2' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.getByRole('button', { name: 'Lápis', exact: true }).click()
+  await arrastar(page, [0.2, 0.6], [0.8, 0.6])
+  await page.screenshot({ path: '.cache/art-slots-13.png' })
+  await page.getByRole('button', { name: 'Reduzir' }).click()
+  await enviarODesenho()
+  const aula3 = await ensaio(page, 'entregaDoPinta', 'aula-03')
+  expect(aula3?.animations.map((a) => [a.name, a.frames.length])).toEqual([['voando', 2]])
+  const [fogo1, fogo2] = aula3?.animations[0]?.frames ?? []
+  // O quadro 1 é o da Aula 2, pixel a pixel (a criança não mexeu nele nesta aula): a cadeia trouxe.
+  expect(fogo1).toBe(quadro1)
+  expect(pintados(fogo2)).toBeGreaterThan(10)
+  expect(fogo2).not.toBe(fogo1)
+
+  // 3. A Aula 6: a nave chega aos materiais do jogo como folha de dois quadros, com a animação.
+  await page.goto('/?curso=jeito&aula=06')
+  await jogarOJogoPronto(page)
+  await fazerAsDescobertas(page)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('A nave animada')
+  await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
+  await page.getByRole('button', { name: 'Mais opções' }).click()
+  await page.getByRole('menuitem', { name: 'Imagens' }).click()
+  const materiais = page.getByRole('dialog')
+  await expect(materiais.getByText('Seu desenho da aula')).toBeVisible()
+  await expect(materiais.getByText('minha-nave', { exact: true })).toBeVisible()
+  await page.screenshot({ path: '.cache/art-slots-14.png' })
+  await materiais.getByRole('button', { name: 'Fechar' }).click()
+  await expect(materiais).toHaveCount(0)
+  const naveNoProjeto = async () =>
+    (await ensaio(page, 'materiaisDoEstudio', 'aula-06')).find((a) => a.name === 'minha-nave')
+  await expect.poll(async () => (await naveNoProjeto())?.kind, { timeout: 30_000 }).toBe('image')
+  const nave = await naveNoProjeto()
+  expect(nave).toMatchObject({
+    source: 'lesson-art',
+    width: 64,
+    height: 32,
+    sprite: {
+      frameW: 32,
+      frameH: 32,
+      animations: [{ name: 'voando', from: 0, to: 1, fps: 8, loop: true }],
+    },
+  })
+  expect(nave?.dataUrl).toMatch(/^data:image\//)
+
+  // 4. O projeto de entrada ainda cria a nave com a imagem do jogo, sem folha nem animação: o
+  // executor reprova a nave animada, e os objetivos de blocos reprovam a troca, a folha e a animação.
+  const objetivo = (texto: string) => page.getByRole('listitem').filter({ hasText: texto })
+  const OBJETIVOS_DA_NAVE = [
+    'Crie a nave com a imagem minha-nave, do mesmo tamanho: 56 por 64.',
+    'Conserve a área de colisão de 75% da nave.',
+    'Carregue a folha folhaNave da imagem minha-nave, com quadros de 32 por 32.',
+    'Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.',
+    'No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.',
+  ]
+  const [usaANave, caixa, folha, anima, naveAnimada] = OBJETIVOS_DA_NAVE.map(objetivo)
+  await page.getByRole('button', { name: 'Verificar projeto' }).click()
+  // O "0 de 9" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
+  await expect(naveAnimada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
+  for (const item of [usaANave, folha, anima])
+    await expect(item).toHaveAttribute('data-state', 'failed')
+  // A caixa de 75% já vem do jogo base, e o resto do jogo (abertura, borda, laser e pedra) roda.
+  await expect(caixa).toHaveAttribute('data-state', 'passed')
+  await expect(page.getByText('5 de 9 cumpridos')).toBeVisible()
+
+  // 5. Os blocos do gabarito com os materiais da criança, numa página sem o Estúdio montado.
+  await page.goto('/?curso=jeito&aula=03')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30_000 })
+  await ensaio(page, 'blocosDoGabarito', 'aula-06')
+  await page.goto('/?curso=jeito&aula=06')
+  await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
+  await page.getByRole('button', { name: 'Verificar projeto' }).click()
+  await expect(page.getByText('9 de 9 cumpridos')).toBeVisible({ timeout: 180_000 })
+  // Com tudo cumprido, o cartão se recolhe: abre-se para ler a lista.
+  await page.getByRole('button', { name: 'Objetivos do projeto 9 de 9 cumpridos' }).click()
+  for (const item of [usaANave, caixa, folha, anima, naveAnimada])
+    await expect(item).toHaveAttribute('data-state', 'passed')
+  await page.screenshot({ path: '.cache/art-slots-15.png' })
+
+  // 6. O envio leva a folha da criança (a mesma da vaga) dentro do projeto.
+  const envioDoProjeto = page.waitForRequest(
+    (r) => r.url().includes('/studio-submission') && r.method() === 'POST',
+    { timeout: 30_000 },
+  )
+  await page.getByRole('button', { name: 'Enviar meu projeto' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
+  const enviado = (await envioDoProjeto).postDataJSON() as {
+    project: { assets: { name: string; kind: string; dataUrl: string; sprite?: unknown }[] }
+  }
+  expect(enviado.project.assets.find((a) => a.name === 'minha-nave')).toMatchObject({
+    kind: 'image',
+    dataUrl: nave?.dataUrl,
+    sprite: nave?.sprite,
+  })
+  await expect(page.getByText(/^Projeto enviado!/)).toBeVisible({ timeout: 30_000 })
+  expect(errors).toEqual([])
+})
