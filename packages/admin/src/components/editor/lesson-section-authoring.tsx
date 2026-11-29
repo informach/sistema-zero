@@ -72,6 +72,20 @@ import { TeacherNotesField } from './teacher-notes-field'
 
 const rejectExampleChange = () => false
 
+/**
+ * O aviso de duplicar um bloco de projeto, por tipo. A cópia não leva a cadeia nem a vaga de arte
+ * (`copyLessonContent`): cada vaga recebe uma criação só no curso. O Molda não tem projeto inicial
+ * nem cadeia, só a configuração.
+ */
+const DUPLICATE_MESSAGE: Record<'studio' | 'pinta' | 'molda', string> = {
+  studio:
+    'A cópia mantém o projeto inicial e as configurações, com identidade própria e sem a cadeia entre aulas. Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
+  pinta:
+    'A cópia mantém o desenho inicial e as configurações, com identidade própria, sem a cadeia entre aulas e sem a vaga de arte do jogo (cada vaga recebe um desenho só no curso). Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
+  molda:
+    'A cópia mantém as configurações (como o modelo começa, ferramentas e limite de triângulos), com identidade própria e sem a vaga de arte do jogo (cada vaga recebe uma criação só no curso). Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
+}
+
 export interface SectionAuthoringProps {
   draftRevision?: string
   lesson: LessonContentView
@@ -318,8 +332,7 @@ export function LessonSectionAuthoring({
     if (block.kind === 'studio' || block.kind === 'pinta' || block.kind === 'molda')
       confirm({
         title: 'Duplicar como projeto independente',
-        message:
-          'A cópia mantém o projeto inicial e as configurações, com identidade própria e sem a cadeia entre aulas. Para continuar o mesmo trabalho, use “Onde a criança cria” na parte.',
+        message: DUPLICATE_MESSAGE[block.kind],
         confirmText: 'Criar cópia independente',
         onConfirm: duplicate,
       })

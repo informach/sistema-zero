@@ -230,7 +230,11 @@ export function newAuthoringSection(id = crypto.randomUUID()): LessonSection {
   return { ...defaultLessonSection(id, 'Nova parte', []), completion: { version: 1, blockIds: [] } }
 }
 
-/** Only authoring identities are regenerated; media and project-internal connections survive. */
+/**
+ * Only authoring identities are regenerated; media and project-internal connections survive.
+ * The copy of a Pinta or Molda block leaves its art slot behind: a slot takes one creation per
+ * course, so keeping it would make the course check flag the copy as a repeated slot.
+ */
 export function copyLessonContent(
   content: LessonBlockContent,
   id = () => crypto.randomUUID(),
@@ -241,6 +245,9 @@ export function copyLessonContent(
     delete copy.chain
   } else if (copy.kind === 'pinta') {
     delete copy.chain
+    delete copy.artSlot
+  } else if (copy.kind === 'molda') {
+    delete copy.artSlot
   } else if (copy.kind === 'interactive' || copy.kind === 'quiz') {
     const ids = new Map<string, string>()
     const collect = (value: unknown) => {

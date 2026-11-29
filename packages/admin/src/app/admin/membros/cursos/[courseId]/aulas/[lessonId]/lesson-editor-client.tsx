@@ -105,9 +105,9 @@ import { useStudioAuthoringPalette } from '@/components/studio/use-studio-author
 import type { StudioAuthoringRuntimeScope } from '@/components/studio/use-studio-authoring-runtime'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import {
+  importingGameAssetClash,
   lessonArtSlots,
   lessonGameImageNames,
-  lessonGameModelNames,
   normalizeArtSlotName,
   studioArtSlotsFormIssue,
 } from '@/lib/art-slot-authoring'
@@ -2477,6 +2477,10 @@ function LessonEditorSession({
                         name={blockForm.pintaArtSlotName}
                         replaces={blockForm.pintaArtSlotReplaces}
                         gameImages={lessonGameImageNames(draft?.document.blocks ?? [])}
+                        clash={importingGameAssetClash(
+                          draft?.document.blocks ?? [],
+                          blockForm.pintaArtSlotName,
+                        )}
                         onChange={({ name, replaces }) =>
                           setBlockForm((f) => ({
                             ...f,
@@ -2519,7 +2523,7 @@ function LessonEditorSession({
                       <Field
                         label="Nome do modelo"
                         htmlFor="molda-model-name"
-                        hint="Só letras minúsculas, números e hífen. É o nome que o modelo leva para os jogos."
+                        hint="Só letras minúsculas, números e hífen. É o nome do modelo que a criança abre no Molda. Num jogo, o modelo entra nos materiais com o nome da vaga (em &quot;Modelo para o jogo&quot;), não com este."
                       >
                         <Input
                           id="molda-model-name"
@@ -2582,7 +2586,10 @@ function LessonEditorSession({
                       <MoldaArtSlotFields
                         name={blockForm.moldaArtSlotName}
                         modelName={blockForm.moldaModelName}
-                        gameModels={lessonGameModelNames(draft?.document.blocks ?? [])}
+                        clash={importingGameAssetClash(
+                          draft?.document.blocks ?? [],
+                          blockForm.moldaArtSlotName,
+                        )}
                         onChange={(name) => setBlockForm((f) => ({ ...f, moldaArtSlotName: name }))}
                       />
                     ) : null}

@@ -186,13 +186,14 @@ test('a prévia do rascunho mostra o cartão do Molda no lugar do bloco', async 
   }
 })
 
-test('Molda: ligar a vaga sugere o nome do modelo e avisa colisão com um modelo do jogo', async () => {
+test('Molda: ligar a vaga sugere o nome do modelo e avisa colisão com o jogo que a importa', async () => {
   let nome = ''
+  let clash: 'image' | 'model3d' | null = null
   const render = () =>
     React.createElement(MoldaArtSlotFields, {
       name: nome,
       modelName: 'Minha Nave',
-      gameModels: ['minha-nave'],
+      clash,
       onChange: (next: string) => {
         nome = next
       },
@@ -203,7 +204,14 @@ test('Molda: ligar a vaga sugere o nome do modelo e avisa colisão com um modelo
     await act(async () => caixa.click())
     expect(nome).toBe('minha-nave')
     await act(async () => tela.root.render(render()))
+    expect(tela.container.textContent?.includes('Dê outro nome à vaga')).toBe(false)
+    clash = 'model3d'
+    await act(async () => tela.root.render(render()))
     expect(tela.container.textContent).toContain('já tem um modelo 3D chamado "minha-nave"')
+    // Uma IMAGEM de mesmo nome no jogo também colide (o asset entra com o nome da vaga).
+    clash = 'image'
+    await act(async () => tela.root.render(render()))
+    expect(tela.container.textContent).toContain('já tem uma imagem chamada "minha-nave"')
   } finally {
     await tela.desmontar()
   }
@@ -235,6 +243,36 @@ test('Estúdio: a vaga de um modelo 3D só entra nos materiais', async () => {
     await act(async () => tela.root.render(render()))
     expect(tela.container.textContent).toContain('Nos materiais do jogo')
   } finally {
+    await tela.desmontar()
+  }
+})
+
+test('Estúdio: a mesma vaga vinda de dois blocos vira uma linha só, e a de outra aula avisa quem confere', async () => {
+  const erros: unknown[] = []
+  const originalError = console.error
+  console.error = (...args: unknown[]) => {
+    erros.push(args)
+  }
+  const tela = await montar(
+    React.createElement(StudioArtSlotsFields, {
+      value: [{ name: 'vaga-longe', mode: 'add' as const }],
+      candidates: [
+        { name: 'meu-heroi', replaces: 'heroi', assetKind: 'image' as const },
+        { name: 'meu-heroi', assetKind: 'model3d' as const },
+      ],
+      onChange: () => {},
+    }),
+  )
+  try {
+    const nomes = [...tela.container.querySelectorAll('li .font-mono')].map((el) => el.textContent)
+    expect(nomes).toEqual(['meu-heroi', 'vaga-longe'])
+    const texto = tela.container.textContent ?? ''
+    expect(texto).toContain('substitui heroi')
+    expect(texto).toContain('de outra aula')
+    expect(texto).toContain('é conferido no "Conferir" do curso')
+    expect(erros.some((e) => String(e).includes('same key'))).toBe(false)
+  } finally {
+    console.error = originalError
     await tela.desmontar()
   }
 })

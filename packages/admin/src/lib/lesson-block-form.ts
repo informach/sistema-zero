@@ -619,7 +619,7 @@ export function validateBlock(f: LessonFormSnapshot<BlockForm>): string | null {
       if (teto && !/^\d+$/.test(teto))
         return 'O limite de triângulos precisa ser um número inteiro.'
       if (teto && (Number(teto) < 1 || Number(teto) > MOLDA_LESSON_MAX_TRIANGLES))
-        return `O limite de triângulos vai de 1 a ${MOLDA_LESSON_MAX_TRIANGLES}.`
+        return `O limite de triângulos vai de 1 a ${MOLDA_LESSON_MAX_TRIANGLES.toLocaleString('pt-BR')}.`
       // Nome fora da régua não pode sumir calado do payload (o mesmo cuidado da vaga do Pinta).
       if (
         f.toolPurpose !== 'experiment' &&

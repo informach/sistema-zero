@@ -7,6 +7,8 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { useId, useState } from 'react'
 import {
+  type ArtSlotFillerKind,
+  assetClashIssue,
   type LessonArtSlot,
   MAX_STUDIO_ART_SLOTS,
   normalizeArtSlotName,
@@ -21,7 +23,9 @@ import {
  * substitui); no bloco de Molda, "Modelo para o jogo" (a vaga que o modelo 3D preenche); no bloco
  * de Estúdio, "Desenhos da criança" (quais vagas o jogo importa e como).
  * As opções vêm do rascunho desta aula; vaga de outra aula entra pelo nome. Quem confere o curso
- * inteiro (vaga repetida, fora de ordem, imagem que o jogo não tem) é o "Conferir" e a publicação.
+ * inteiro (vaga repetida, fora de ordem, imagem que o jogo não tem, o tipo de uma vaga de outra
+ * aula) é o "Conferir" e a publicação. O aviso de colisão de nome (`clash`) só olha os jogos desta
+ * aula que importam a vaga "Nos materiais" (`importingGameAssetClash`).
  */
 
 const OUTRA = '__outra__'
@@ -30,9 +34,11 @@ export function PintaArtSlotFields(props: {
   name: string
   replaces: string
   gameImages: readonly string[]
+  /** O material de mesmo nome num jogo desta aula que importa a vaga "Nos materiais". */
+  clash?: ArtSlotFillerKind | null
   onChange: (next: { name: string; replaces: string }) => void
 }) {
-  const { name, replaces, gameImages, onChange } = props
+  const { name, replaces, gameImages, clash = null, onChange } = props
   const [on, setOn] = useState(Boolean(name || replaces))
   const [typing, setTyping] = useState(Boolean(replaces) && !gameImages.includes(replaces))
   const checkId = useId()
@@ -95,6 +101,7 @@ export function PintaArtSlotFields(props: {
           <Field
             label="Nome da vaga"
             hint="Vira o nome da imagem nos materiais do jogo. Só letras minúsculas, números e hífen. Cada vaga tem um desenho só no curso."
+            error={name && clash ? assetClashIssue(name, clash) : undefined}
           >
             <Input
               value={name}
@@ -118,14 +125,13 @@ export function MoldaArtSlotFields(props: {
   name: string
   /** O nome do modelo do bloco, a sugestão da vaga quando a caixa é marcada. */
   modelName: string
-  /** Os modelos 3D que os jogos desta aula já têm: a vaga não pode repetir um deles. */
-  gameModels: readonly string[]
+  /** O material de mesmo nome num jogo desta aula que importa a vaga "Nos materiais". */
+  clash?: ArtSlotFillerKind | null
   onChange: (name: string) => void
 }) {
-  const { name, modelName, gameModels, onChange } = props
+  const { name, modelName, clash = null, onChange } = props
   const [on, setOn] = useState(Boolean(name))
   const checkId = useId()
-  const collides = Boolean(name) && gameModels.includes(name)
   return (
     <section aria-label="Modelo para o jogo" className="flex flex-col gap-3 rounded-lg border p-3">
       <div className="flex items-start gap-2">
@@ -151,11 +157,7 @@ export function MoldaArtSlotFields(props: {
         <Field
           label="Nome da vaga"
           hint="Vira o nome do modelo nos materiais do jogo. Só letras minúsculas, números e hífen. Cada vaga recebe uma criação só no curso."
-          error={
-            collides
-              ? `O jogo desta aula já tem um modelo 3D chamado "${name}". Dê outro nome à vaga.`
-              : undefined
-          }
+          error={name && clash ? assetClashIssue(name, clash) : undefined}
         >
           <Input
             value={name}
@@ -184,8 +186,12 @@ export function StudioArtSlotsFields(props: {
 }) {
   const { value, candidates, onChange } = props
   const [typed, setTyped] = useState('')
-  const known = new Set(candidates.map((c) => c.name))
-  const models = new Set(candidates.filter((c) => c.assetKind === 'model3d').map((c) => c.name))
+  // Uma linha por vaga: a mesma vaga em dois blocos vale pelo primeiro (sem chave repetida).
+  const unique = candidates.filter(
+    (c, i) => candidates.findIndex((other) => other.name === c.name) === i,
+  )
+  const known = new Set(unique.map((c) => c.name))
+  const models = new Set(unique.filter((c) => c.assetKind === 'model3d').map((c) => c.name))
   const others = value.filter((slot) => !known.has(slot.name))
   const find = (name: string) => value.find((slot) => slot.name === name)
   const toggle = (name: string, on: boolean) =>
@@ -254,7 +260,7 @@ export function StudioArtSlotsFields(props: {
         </p>
       </div>
       <ul className="flex flex-col gap-2">
-        {candidates.map((c) =>
+        {unique.map((c) =>
           row(
             c.name,
             c.assetKind === 'model3d'
@@ -266,14 +272,17 @@ export function StudioArtSlotsFields(props: {
         )}
         {others.map((slot) => row(slot.name, 'de outra aula'))}
       </ul>
-      {candidates.length === 0 && others.length === 0 ? (
+      {unique.length === 0 && others.length === 0 ? (
         <p className="text-xs text-muted-foreground">
           Nenhum bloco de Pinta ou de Molda desta aula preenche uma vaga. Vaga de outra aula entra
           pelo nome.
         </p>
       ) : null}
       <div className="flex flex-wrap items-end gap-2">
-        <Field label="Vaga de outra aula (nome)">
+        <Field
+          label="Vaga de outra aula (nome)"
+          hint="O tipo de uma vaga de outra aula é conferido no &quot;Conferir&quot; do curso: se ela recebe um modelo 3D do Molda, escolha &quot;Nos materiais&quot;."
+        >
           <Input
             value={typed}
             maxLength={48}

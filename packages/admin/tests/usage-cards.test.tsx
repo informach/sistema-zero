@@ -83,5 +83,23 @@ describe('cartão do Molda na ficha do aluno', () => {
       />,
     )
     expect(html).toContain('2 criações na nuvem')
+    // Members anterior às entregas do bloco de Molda: sem a contagem, e sem "undefined".
+    expect(html).not.toContain('entrega')
+    expect(html).not.toContain('undefined')
+  })
+
+  test('com as entregas do bloco de aula, o cartão as mostra como o do Pinta', () => {
+    const html = renderToStaticMarkup(
+      <ToolUsageGrid
+        usage={{ ...learner, molda: { creations: 2, deliveries: 1, lastActivityAt: null } }}
+        owned={[{ kind: 'molda', name: 'Molda' }]}
+      />,
+    )
+    expect(html).toContain('2 criações na nuvem')
+    expect(html).toContain('· 1 entrega')
+    const many = renderToStaticMarkup(
+      <MoldaUsageCard name="Molda" usage={{ creations: 0, deliveries: 3, lastActivityAt: null }} />,
+    )
+    expect(many).toContain('3 entregas')
   })
 })

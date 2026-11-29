@@ -336,4 +336,56 @@ describe('entrega do bloco de Molda (29/11/2026)', () => {
       container.remove()
     }
   })
+
+  test('um modelo de uma versão futura do Molda não abre como projeto do Estúdio', async () => {
+    const future = { kind: 'model', formatVersion: 3, name: 'nave-futura' }
+    const originalFetch = globalThis.fetch
+    globalThis.fetch = Object.assign(
+      async (input: URL | RequestInfo) => {
+        const path = String(input)
+        if (path === '/api/members/blocks/bloco-1/studio-submissions/aluno-1') {
+          return Response.json({
+            project: future,
+            submittedAt: '2026-11-29T12:00:00.000Z',
+            score: null,
+            results: null,
+            checkedAt: null,
+            passed: false,
+            message: null,
+            reviewedAt: null,
+            reviewed: false,
+          })
+        }
+        throw new Error(`Fetch inesperado: ${path}`)
+      },
+      { preconnect: () => {} },
+    ) as typeof fetch
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    try {
+      await act(async () => {
+        root.render(
+          <StudioSubmissionViewer
+            open
+            onClose={() => {}}
+            blockId="bloco-1"
+            userId="aluno-1"
+            studentName="Aluno"
+            audience="kids"
+            courseId="curso-1"
+            lessonId="aula-1"
+            lessonTitle="Aula 1"
+          />,
+        )
+      })
+      await waitForElement(() => buttonWithText('Baixar modelo (.json)'))
+      expect(document.body.textContent).toContain('outra versão do Molda (3)')
+      expect(document.querySelector('[data-testid="studio-project"]') === null).toBe(true)
+    } finally {
+      globalThis.fetch = originalFetch
+      await act(async () => root.unmount())
+      container.remove()
+    }
+  })
 })

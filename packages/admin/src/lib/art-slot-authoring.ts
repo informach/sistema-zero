@@ -78,18 +78,24 @@ export interface LessonArtSlot {
   assetKind: ArtSlotFillerKind
 }
 
-/** As vagas que os blocos de Pinta e de Molda desta aula preenchem (fora o bloco em edição). */
+/**
+ * As vagas que os blocos de Pinta e de Molda desta aula preenchem (fora o bloco em edição), uma por
+ * nome. Dois blocos na mesma vaga (um Pinta e um Molda, ou dois iguais) valem pelo PRIMEIRO na
+ * ordem da aula, como na conferência do curso (que acusa a repetição); a lista não repete o nome.
+ */
 export function lessonArtSlots(
   blocks: readonly DraftBlock[],
   excludeBlockId?: string,
 ): LessonArtSlot[] {
   const out: LessonArtSlot[] = []
+  const seen = new Set<string>()
   for (const block of blocks) {
     if (block.id === excludeBlockId || !record(block.content)) continue
     const kind = block.content.kind
     if ((kind !== 'pinta' && kind !== 'molda') || !record(block.content.artSlot)) continue
     const { name, replaces } = block.content.artSlot
-    if (typeof name !== 'string' || !isArtSlotName(name)) continue
+    if (typeof name !== 'string' || !isArtSlotName(name) || seen.has(name)) continue
+    seen.add(name)
     if (kind === 'molda') out.push({ name, assetKind: 'model3d' })
     else
       out.push({
@@ -101,18 +107,43 @@ export function lessonArtSlots(
   return out
 }
 
-/** Os modelos 3D dos jogos dos blocos de Estúdio desta aula (o espelho do `modelNames` do core). */
-export function lessonGameModelNames(blocks: readonly DraftBlock[]): string[] {
-  const names = new Set<string>()
+/**
+ * A vaga colide com um material de um jogo DESTA aula que a importa "Nos materiais"? Devolve o tipo
+ * do material de mesmo nome (`image` ou `model3d`), ou `null`. É o espelho do `add-collision` do
+ * core: a criação entra nos materiais com o nome da VAGA, e o jogo não pode ter outro material com
+ * esse nome (imagem ou modelo 3D). Só olha os jogos que importam a vaga em `add`; jogo de outra
+ * aula fica com o "Conferir" do curso.
+ */
+export function importingGameAssetClash(
+  blocks: readonly DraftBlock[],
+  slotName: string,
+): ArtSlotFillerKind | null {
+  if (!slotName) return null
   for (const block of blocks) {
     if (!record(block.content) || block.content.kind !== 'studio') continue
+    const slots = block.content.artSlots
+    const imports =
+      Array.isArray(slots) &&
+      slots.some((slot) => record(slot) && slot.name === slotName && slot.mode === 'add')
+    if (!imports) continue
     const assets = record(block.content.initialProject) ? block.content.initialProject.assets : null
     if (!Array.isArray(assets)) continue
     for (const asset of assets)
-      if (record(asset) && asset.kind === 'model3d' && typeof asset.name === 'string')
-        names.add(asset.name)
+      if (
+        record(asset) &&
+        asset.name === slotName &&
+        (asset.kind === 'image' || asset.kind === 'model3d')
+      )
+        return asset.kind
   }
-  return [...names].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  return null
+}
+
+/** A frase da colisão de `importingGameAssetClash`, na voz do formulário. */
+export function assetClashIssue(name: string, kind: ArtSlotFillerKind): string {
+  const what =
+    kind === 'model3d' ? `um modelo 3D chamado "${name}"` : `uma imagem chamada "${name}"`
+  return `O jogo desta aula que importa esta vaga já tem ${what} nos materiais. Dê outro nome à vaga.`
 }
 
 /** A frase do problema `replace-model:<jogo>:<vaga>` do core, na voz do formulário. */
@@ -123,7 +154,8 @@ export function replaceModelIssue(name: string): string {
 /**
  * O primeiro problema das vagas que o bloco de Estúdio importa, ou `null`. Com as vagas desta aula
  * (`candidates`), também recusa trocar uma imagem por um modelo 3D (o problema
- * `replace-model:<jogo>:<vaga>` da conferência do curso, antes de chegar lá).
+ * `replace-model:<jogo>:<vaga>` da conferência do curso, antes de chegar lá). Vaga de outra aula
+ * não está nos candidatos: o tipo dela só a conferência do curso sabe.
  */
 export function studioArtSlotsFormIssue(
   slots: readonly StudioArtSlotForm[],
@@ -131,7 +163,7 @@ export function studioArtSlotsFormIssue(
     Partial<Pick<LessonArtSlot, 'assetKind'>>)[] = [],
 ): string | null {
   if (slots.length > MAX_STUDIO_ART_SLOTS)
-    return `O jogo importa no máximo ${MAX_STUDIO_ART_SLOTS} desenhos.`
+    return `O jogo importa no máximo ${MAX_STUDIO_ART_SLOTS} criações (desenhos ou modelos 3D).`
   const seen = new Set<string>()
   const models = new Set(candidates.filter((c) => c.assetKind === 'model3d').map((c) => c.name))
   for (const slot of slots) {

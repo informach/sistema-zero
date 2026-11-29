@@ -12,12 +12,13 @@ const record = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
 /**
- * O payload é um modelo do Molda? Discrimina pelo envelope (`kind: 'model'` + `formatVersion: 2`),
- * sem validar tudo: um desenho do Pinta tem `kind` num dos tipos dele, e um projeto do Estúdio tem
- * `kind` `blocks`/`pro`.
+ * O payload é um modelo do Molda? Discrimina pelo envelope (`kind: 'model'` + um `formatVersion`
+ * numérico), sem validar tudo: um desenho do Pinta tem `kind` num dos tipos dele, e um projeto do
+ * Estúdio tem `kind` `blocks`/`pro`. QUALQUER versão conta: um modelo de uma versão futura do Molda
+ * abre o cartão com "outra versão do Molda" (`readMoldaSubmission`), e não como projeto do Estúdio.
  */
 export function isMoldaSceneLike(value: unknown): boolean {
-  return record(value) && value.kind === 'model' && value.formatVersion === 2
+  return record(value) && value.kind === 'model' && typeof value.formatVersion === 'number'
 }
 
 export interface MoldaSubmissionSummary {

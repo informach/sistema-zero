@@ -7,12 +7,14 @@ import {
 } from '@sistemazero/core/learning'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import {
+  assetClashIssue,
+  importingGameAssetClash,
   lessonArtSlots,
-  lessonGameModelNames,
   studioArtSlotsFormIssue,
 } from '../src/lib/art-slot-authoring'
 import {
   completionBlockLabel,
+  copyLessonContent,
   lessonContentLabel,
   sectionCompletionCandidates,
 } from '../src/lib/lesson-authoring'
@@ -97,9 +99,11 @@ describe('formulário do bloco de Molda', () => {
   test('avisa nome, teto e vaga fora da régua em vez de salvar um bloco recusado', () => {
     expect(validateBlock(molda({ moldaModelName: '' }))).toContain('nome ao modelo')
     expect(validateBlock(molda({ moldaModelName: 'Meu Carro' }))).toContain('letras minúsculas')
-    expect(validateBlock(molda({ moldaMaxTriangles: '0' }))).toContain('de 1 a 20000')
-    expect(validateBlock(molda({ moldaMaxTriangles: '20001' }))).toContain('de 1 a 20000')
+    expect(validateBlock(molda({ moldaMaxTriangles: '0' }))).toContain('de 1 a 20.000')
+    expect(validateBlock(molda({ moldaMaxTriangles: '20001' }))).toContain('de 1 a 20.000')
     expect(validateBlock(molda({ moldaMaxTriangles: '12.5' }))).toContain('número inteiro')
+    // O campo numérico do navegador aceita notação científica; a régua não.
+    expect(validateBlock(molda({ moldaMaxTriangles: '1e3' }))).toContain('número inteiro')
     expect(validateBlock(molda({ moldaArtSlotName: 'Nave Nova' }))).toContain('vaga do modelo')
     expect(
       validateBlock(molda({ toolPurpose: 'experiment', moldaArtSlotName: 'Nave Nova' })),
@@ -145,7 +149,58 @@ describe('vagas de arte com modelo 3D', () => {
       { name: 'minha-chave', replaces: 'chave', assetKind: 'image' },
     ])
     expect(lessonArtSlots(blocks, 'm1').map((s) => s.name)).toEqual(['minha-chave'])
-    expect(lessonGameModelNames(blocks)).toEqual(['nave-pronta'])
+  })
+
+  test('a mesma vaga num Pinta e num Molda aparece uma vez, pelo primeiro bloco da aula', () => {
+    const twice = [
+      { id: 'p1', content: { kind: 'pinta', artSlot: { name: 'meu-heroi', replaces: 'heroi' } } },
+      { id: 'm1', content: { kind: 'molda', artSlot: { name: 'meu-heroi' } } },
+      { id: 'p2', content: { kind: 'pinta', artSlot: { name: 'meu-heroi' } } },
+    ]
+    expect(lessonArtSlots(twice)).toEqual([
+      { name: 'meu-heroi', replaces: 'heroi', assetKind: 'image' },
+    ])
+    // Editando o primeiro, o próximo preenchedor na ordem é quem vale.
+    expect(lessonArtSlots(twice, 'p1')).toEqual([{ name: 'meu-heroi', assetKind: 'model3d' }])
+  })
+
+  test('colisão de nome: só o jogo desta aula que importa a vaga "Nos materiais", imagem ou modelo', () => {
+    const game = (artSlots: unknown) => ({
+      id: 's2',
+      content: {
+        kind: 'studio',
+        initialProject: {
+          assets: [
+            { name: 'minha-nave', kind: 'image' },
+            { name: 'nave-pronta', kind: 'model3d' },
+            { name: 'som-nave', kind: 'sound' },
+          ],
+        },
+        artSlots,
+      },
+    })
+    // O jogo não importa a vaga: nada a avisar, mesmo com o nome repetido.
+    expect(importingGameAssetClash([game([])], 'minha-nave')).toBeNull()
+    expect(importingGameAssetClash([game(undefined)], 'minha-nave')).toBeNull()
+    // Importa "Nos materiais": a imagem de mesmo nome colide (para o Molda também).
+    expect(
+      importingGameAssetClash([game([{ name: 'minha-nave', mode: 'add' }])], 'minha-nave'),
+    ).toBe('image')
+    expect(
+      importingGameAssetClash([game([{ name: 'nave-pronta', mode: 'add' }])], 'nave-pronta'),
+    ).toBe('model3d')
+    // Trocando a imagem, o nome da vaga não vira material; outros tipos de material não contam.
+    expect(
+      importingGameAssetClash([game([{ name: 'minha-nave', mode: 'replace' }])], 'minha-nave'),
+    ).toBeNull()
+    expect(
+      importingGameAssetClash([game([{ name: 'som-nave', mode: 'add' }])], 'som-nave'),
+    ).toBeNull()
+    expect(importingGameAssetClash([game([{ name: 'minha-nave', mode: 'add' }])], '')).toBeNull()
+    expect(assetClashIssue('nave-pronta', 'model3d')).toContain(
+      'um modelo 3D chamado "nave-pronta"',
+    )
+    expect(assetClashIssue('minha-nave', 'image')).toContain('uma imagem chamada "minha-nave"')
   })
 
   test('trocar uma imagem por um modelo 3D é recusado antes da conferência do curso', () => {
@@ -160,6 +215,36 @@ describe('vagas de arte com modelo 3D', () => {
     ).toBeNull()
     // Sem as vagas desta aula (outra aula), quem confere é o "Conferir" do curso.
     expect(studioArtSlotsFormIssue([{ name: 'minha-nave', mode: 'replace' }])).toBeNull()
+  })
+
+  test('o limite de vagas do jogo fala de criações, não só de desenhos', () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ name: `vaga-${i}`, mode: 'add' as const }))
+    expect(studioArtSlotsFormIssue(many)).toContain('8 criações')
+  })
+})
+
+describe('duplicar um bloco que preenche uma vaga', () => {
+  test('a cópia do Pinta e a do Molda saem sem a vaga (e o Pinta sem a cadeia)', () => {
+    const pinta = copyLessonContent({
+      kind: 'pinta',
+      initialAsset: null,
+      chain: 'heroi',
+      artSlot: { name: 'meu-heroi', replaces: 'heroi' },
+    })
+    expect(pinta).toEqual({ kind: 'pinta', initialAsset: null })
+    const moldaCopy = copyLessonContent({
+      kind: 'molda',
+      start: { kind: 'empty' },
+      modelName: 'nave',
+      maxTriangles: 1500,
+      artSlot: { name: 'minha-nave' },
+    })
+    expect(moldaCopy).toEqual({
+      kind: 'molda',
+      start: { kind: 'empty' },
+      modelName: 'nave',
+      maxTriangles: 1500,
+    })
   })
 })
 
@@ -226,7 +311,37 @@ describe('entrega do bloco de Molda', () => {
     expect(isMoldaSceneLike(wire)).toBe(true)
     expect(isMoldaSceneLike({ kind: 'pixel-sprite' })).toBe(false)
     expect(isMoldaSceneLike({ kind: 'blocks', files: {} })).toBe(false)
-    expect(isMoldaSceneLike({ kind: 'model', formatVersion: 1 })).toBe(false)
+    // Qualquer versão numérica é do Molda: a futura não pode abrir como projeto do Estúdio.
+    expect(isMoldaSceneLike({ kind: 'model', formatVersion: 3 })).toBe(true)
+    expect(isMoldaSceneLike({ kind: 'model', formatVersion: '2' })).toBe(false)
+    expect(isMoldaSceneLike({ kind: 'model' })).toBe(false)
+  })
+
+  test('um modelo de outra versão do Molda diz isso, e o arquivo continua baixável', () => {
+    const future = { kind: 'model', formatVersion: 3, name: 'nave-futura' }
+    expect(readMoldaSubmission(future)).toEqual({
+      status: 'invalid',
+      message: 'Este modelo é de outra versão do Molda (3) e não dá para resumir aqui.',
+    })
+    expect(prepareMoldaDownload(future)?.filename).toBe('nave-futura.molda.json')
+  })
+
+  test('a miniatura só passa como data URL de PNG, JPEG ou WebP', () => {
+    const withThumb = (thumb: string) => {
+      const read = readMoldaSubmission({ ...wire, thumb })
+      if (read.status !== 'valid') throw new Error('o modelo pronto deveria ser legível')
+      return read.summary.thumb
+    }
+    expect(withThumb('data:image/png;base64,AAAA')).toBe('data:image/png;base64,AAAA')
+    expect(withThumb('data:image/webp;base64,AAAA')).toBe('data:image/webp;base64,AAAA')
+    // O Molda aceita qualquer `data:image/`; o cartão não põe SVG (nem GIF) num <img>.
+    expect(withThumb('data:image/svg+xml;base64,PHN2Zz4=')).toBeNull()
+    expect(withThumb('data:image/gif;base64,AAAA')).toBeNull()
+    // O que nem é data URL de imagem a régua do pacote já recusa: nada de miniatura.
+    expect(readMoldaSubmission({ ...wire, thumb: 'javascript:alert(1)' }).status).toBe('invalid')
+    expect(readMoldaSubmission({ ...wire, thumb: 'https://exemplo.com/m.png' }).status).toBe(
+      'invalid',
+    )
   })
 
   test('o resumo traz nome, peças e triângulos pela régua do Molda', () => {

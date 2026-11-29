@@ -4,7 +4,7 @@ import { type GallerySubmission, isGallerySubmission } from '@sistemazero/core/l
 /**
  * A entrega do Pinta, a do Molda e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a
  * linha não carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do
- * Pinta; modelo do Molda tem `kind: 'model'` e `formatVersion: 2` (`isMoldaSceneLike`); projeto do
+ * Pinta; modelo do Molda tem `kind: 'model'` e um `formatVersion` numérico (`isMoldaSceneLike`); projeto do
  * Estúdio tem `files`. A régua vem do PACOTE (`isPintaAssetLike`) — copiar a lista
  * aqui seria a terceira cópia dos mesmos 7 nomes.
  */

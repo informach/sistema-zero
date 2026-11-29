@@ -44,25 +44,37 @@ O bloco `molda` (modelo 3D na aula; forma e régua no core, `moldaLessonBlockIss
   `moldaToolTier` (vazio = sem curadoria; faixas cumulativas, `MOLDA_TOOL_TIER_OPTIONS`),
   `moldaMaxTriangles` (texto; vazio sai do payload) e `moldaArtSlotName` (só fora da exploração).
   `moldaFormFromContent` é a hidratação (ida e volta testada); o `validateBlock` termina na régua do
-  core. No editor, `MoldaArtSlotFields` ("Modelo para o jogo", sugere o nome do modelo e avisa
-  colisão com um modelo 3D do jogo desta aula, `lessonGameModelNames`).
+  core. No editor, `MoldaArtSlotFields` ("Modelo para o jogo") sugere o nome do modelo para a vaga.
+  O "Nome do modelo" é só o do arquivo no Molda: no jogo o modelo entra com o nome da VAGA.
 - **Vagas** (`lib/art-slot-authoring.ts`): `lessonArtSlots` traz Pinta E Molda com `assetKind`
-  (`image`/`model3d`). No Estúdio a vaga de modelo não tem seletor de modo ("Nos materiais do
-  jogo"); um `replace` antigo mostra o problema e o botão "Usar \"Nos materiais\"", e
-  `studioArtSlotsFormIssue(slots, candidates)` recusa (o `replace-model:<jogo>:<vaga>` do core antes
-  do "Conferir"; o editor junta isso ao `validateBlock` em `blockFormIssue`).
+  (`image`/`model3d`), uma por nome (a mesma vaga em dois blocos vale pelo PRIMEIRO na ordem da
+  aula; a repetição é a conferência do curso que acusa). No Estúdio a vaga de modelo não tem seletor
+  de modo ("Nos materiais do jogo"); um `replace` antigo mostra o problema e o botão "Usar \"Nos
+  materiais\"", e `studioArtSlotsFormIssue(slots, candidates)` recusa (o `replace-model:<jogo>:<vaga>`
+  do core antes do "Conferir"; o editor junta isso ao `validateBlock` em `blockFormIssue`). Essa
+  pré-checagem só conhece as vagas DESTA aula: a linha "de outra aula" mantém o seletor, e a dica do
+  campo diz que o tipo dela é conferido no "Conferir" do curso (o `GET …/art-slots` do members, que
+  devolve `assetKind`, não chega ao editor).
+- **Colisão de nome** (`importingGameAssetClash`, nos campos de vaga do Pinta E do Molda): espelha o
+  `add-collision` do core, que confere a vaga contra QUALQUER material (imagem ou modelo 3D) do jogo
+  que a importa em `add`. Só avisa pelos jogos desta aula que importam a vaga "Nos materiais"; jogo
+  de outra aula fica com o "Conferir".
+- **Duplicar**: `copyLessonContent` tira a `artSlot` da cópia do Pinta e do Molda (cada vaga recebe
+  uma criação só no curso), e o aviso do diálogo é por tipo (`DUPLICATE_MESSAGE`; o do Molda não
+  fala de projeto inicial nem de cadeia).
 - **Parte**: o Molda é espaço de trabalho ("Continuar um projeto da aula"), entra nos candidatos de
   conclusão e na estrutura inicial só como projeto NOVO (sem `externalTool` nem galeria).
 - **Prévia, ensaio e sala ao vivo**: `components/editor/molda-activity-card.tsx` descreve a
   atividade (sem a oficina 3D: WebGL e banco por perfil são do app da criança); no ensaio o envio é
   a "Simular confirmação da ação externa".
 - **Manifesto**: viaja como conteúdo (só a configuração).
-- **Entrega** (`studio-submission-viewer.tsx`): payload com `kind: 'model'` e `formatVersion: 2`
-  (`isMoldaSceneLike`, `lib/molda-submission.ts`) abre `MoldaSubmissionCard` (nome, peças,
-  triângulos pela `sceneTriangleCount` e a miniatura) e "Baixar modelo (.json)" (`.molda.json`, o
-  JSON canônico guardado). Única dependência nova: `@sistemazero/molda` (só o subpath puro
-  `scene-document`), em `dependencies` e no `transpilePackages`. ⚠️ Falta `/packages/molda/**` nos
-  `watchPatterns` de `.railway/services/admin.json`.
+- **Entrega** (`studio-submission-viewer.tsx`): payload com `kind: 'model'` e um `formatVersion`
+  numérico, QUALQUER versão (`isMoldaSceneLike`, `lib/molda-submission.ts`), abre
+  `MoldaSubmissionCard` (nome, peças, triângulos pela `sceneTriangleCount` e a miniatura, só data URL
+  PNG/JPEG/WebP) e "Baixar modelo (.json)" (`.molda.json`, o JSON canônico guardado). Versão que o
+  pacote não lê mostra "outra versão do Molda (N)" no cartão, e não abre como projeto do Estúdio.
+  Única dependência nova: `@sistemazero/molda` (só o subpath puro `scene-document`), em
+  `dependencies`, no `transpilePackages` e nos `watchPatterns` de `.railway/services/admin.json`.
 - Testes: `tests/molda-block-authoring.test.ts`, `tests/molda-block-ui.test.tsx` e o cenário Molda
   de `tests/fixtures/studio-submission-viewer.fixture.tsx`.
 
@@ -1253,10 +1265,11 @@ chip é "Conta (responsável)"). Seções: "Cursos de <criança>" com `CoursePro
 `lastActivityAt` relativo + badge da plataforma; o members v2 só manda cursos REAIS: ferramenta
 não vira mais "curso 0%") e "Ferramentas e comunidades de <criança>" com os cartões de USO
 (`components/members/usage-cards.tsx`, PUROS — a futura ficha da criança reusa): Pensa
-(projetos/projetos concluídos), Pinta (desenhos na nuvem/entregas), **Molda (criações na nuvem: modelos,
-texturas e céus; as entregas do bloco de aula do Molda, de 29/11/2026, ainda não entram na contagem, que pede o campo no members — 06/09/2026, sku `molda`, entre Pinta e
-Estúdio na ordem da jornada; `LearnerToolUsageView.molda` é OPCIONAL: members antigo sem o campo
-→ "Indisponível agora", testado em `tests/usage-cards.test.tsx`)**, Estúdio (jogos na
+(projetos/projetos concluídos), Pinta (desenhos na nuvem/entregas), **Molda** (06/09/2026, sku
+`molda`, entre Pinta e Estúdio na ordem da jornada: criações na nuvem, isto é, modelos, texturas e
+céus, e as entregas do bloco de aula do Molda de 29/11/2026, como no Pinta. Os dois campos são
+OPCIONAIS: members sem `LearnerToolUsageView.molda` → "Indisponível agora"; sem `molda.deliveries`
+→ só as criações. Testado em `tests/usage-cards.test.tsx`), Estúdio (jogos na
 nuvem/entregas), Clube (conversas/comentários) e Mural (jogos publicados/jogadas); Clube/Mural
 `null` = hub indisponível → "Indisponível agora" (≠ zeros). Quais cartões aparecem = `ownedToolCards` em
 `lib/tool-usage.ts` (matrículas `productKind` tool/community da família, identidade pelo `sku`
