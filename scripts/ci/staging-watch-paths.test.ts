@@ -44,6 +44,48 @@ function fixture() {
   }
 }
 
+test('Members inclui Molda nos caminhos de build sem iniciar deployment', () => {
+  const { plan } = fixture()
+  const serviceId = 'aa282801-ffba-477c-af6d-394b2f4f9af9'
+  const change = plan.changeSet.changes[0]
+  if (!change) throw new Error('Fixture vazia')
+  const previous = {
+    builder: 'DOCKERFILE',
+    dockerfilePath: 'packages/members/Dockerfile',
+    watchPatterns: ['/packages/members/**', '/packages/core/**'],
+  }
+  const desired = { ...previous, watchPatterns: [...previous.watchPatterns, '/packages/molda/**'] }
+  plan.changeSet.changes = [
+    {
+      ...change,
+      address: 'service.members',
+      before: previous,
+      after: desired,
+    },
+  ]
+  const config = { services: { [serviceId]: { build: previous } } }
+  expect(watchPathsPatch(plan, config, tree)).toEqual({
+    services: { [serviceId]: { build: { watchPatterns: desired.watchPatterns } } },
+  })
+  for (const unexpected of [
+    { ...change, after: { ...desired, builder: 'RAILPACK' } },
+    { ...change, after: { ...desired, dockerfilePath: 'other/Dockerfile' } },
+    { ...change, field: 'deploy', details: ['deploy.startCommand (a → b)'] },
+    { ...change, details: ['build.watchPatterns (old → new)', 'build.builder (a → b)'] },
+  ]) {
+    expect(() =>
+      watchPathsPatch(
+        {
+          ...plan,
+          changeSet: { ...plan.changeSet, changes: [unexpected] },
+        },
+        config,
+        tree,
+      ),
+    ).toThrow()
+  }
+})
+
 test('reconcilia os caminhos do gateway e do Arquipélago na mesma fase sem deployment', () => {
   const { plan } = fixture()
   const consumers = [
