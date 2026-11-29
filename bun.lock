@@ -33,6 +33,7 @@
         "@sistemazero/edisvg": "workspace:*",
         "@sistemazero/helpdesk-contracts": "workspace:*",
         "@sistemazero/member-shell": "workspace:*",
+        "@sistemazero/molda": "workspace:*",
         "@sistemazero/pinta": "workspace:*",
         "@sistemazero/studio": "workspace:*",
         "@sistemazero/ui": "workspace:*",

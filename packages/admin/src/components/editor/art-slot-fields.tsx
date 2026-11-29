@@ -7,8 +7,10 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { useId, useState } from 'react'
 import {
+  type LessonArtSlot,
   MAX_STUDIO_ART_SLOTS,
   normalizeArtSlotName,
+  replaceModelIssue,
   type StudioArtSlotForm,
   suggestArtSlotName,
 } from '@/lib/art-slot-authoring'
@@ -16,7 +18,8 @@ import {
 /**
  * Os campos da vaga de arte (etapa 6 de `docs/plans/2026-10-29-desenho-da-crianca-no-jogo-design.md`):
  * no bloco de Pinta, "Desenho para o jogo" (qual vaga o desenho preenche e qual imagem do jogo ele
- * substitui); no bloco de Estúdio, "Desenhos da criança" (quais vagas o jogo importa e como).
+ * substitui); no bloco de Molda, "Modelo para o jogo" (a vaga que o modelo 3D preenche); no bloco
+ * de Estúdio, "Desenhos da criança" (quais vagas o jogo importa e como).
  * As opções vêm do rascunho desta aula; vaga de outra aula entra pelo nome. Quem confere o curso
  * inteiro (vaga repetida, fora de ordem, imagem que o jogo não tem) é o "Conferir" e a publicação.
  */
@@ -107,6 +110,66 @@ export function PintaArtSlotFields(props: {
   )
 }
 
+/**
+ * Bloco de Molda (29/11/2026): o modelo 3D que a criança enviar entra nos MATERIAIS do jogo com o
+ * nome da vaga. Sem "imagem que substitui": trocar um modelo do jogo fica para uma versão futura.
+ */
+export function MoldaArtSlotFields(props: {
+  name: string
+  /** O nome do modelo do bloco, a sugestão da vaga quando a caixa é marcada. */
+  modelName: string
+  /** Os modelos 3D que os jogos desta aula já têm: a vaga não pode repetir um deles. */
+  gameModels: readonly string[]
+  onChange: (name: string) => void
+}) {
+  const { name, modelName, gameModels, onChange } = props
+  const [on, setOn] = useState(Boolean(name))
+  const checkId = useId()
+  const collides = Boolean(name) && gameModels.includes(name)
+  return (
+    <section aria-label="Modelo para o jogo" className="flex flex-col gap-3 rounded-lg border p-3">
+      <div className="flex items-start gap-2">
+        <input
+          id={checkId}
+          type="checkbox"
+          className="mt-0.5 size-4 accent-primary"
+          checked={on}
+          onChange={(e) => {
+            setOn(e.target.checked)
+            onChange(e.target.checked ? name || normalizeArtSlotName(modelName) : '')
+          }}
+        />
+        <label htmlFor={checkId} className="text-sm">
+          <span className="font-medium">Este modelo entra num jogo do curso</span>
+          <span className="block text-xs text-muted-foreground">
+            O modelo 3D que a criança enviar aparece nos materiais do jogo de um bloco de Estúdio
+            (em "Desenhos da criança" daquele bloco, sempre "Nos materiais").
+          </span>
+        </label>
+      </div>
+      {on ? (
+        <Field
+          label="Nome da vaga"
+          hint="Vira o nome do modelo nos materiais do jogo. Só letras minúsculas, números e hífen. Cada vaga recebe uma criação só no curso."
+          error={
+            collides
+              ? `O jogo desta aula já tem um modelo 3D chamado "${name}". Dê outro nome à vaga.`
+              : undefined
+          }
+        >
+          <Input
+            value={name}
+            maxLength={48}
+            placeholder="ex.: minha-nave"
+            onChange={(e) => onChange(e.target.value)}
+            onBlur={() => onChange(normalizeArtSlotName(name))}
+          />
+        </Field>
+      ) : null}
+    </section>
+  )
+}
+
 const MODE_LABEL: Record<ArtSlotImportMode, string> = {
   add: 'Nos materiais (a criança faz a troca nos blocos)',
   replace: 'Trocando a imagem do jogo sozinho',
@@ -114,13 +177,15 @@ const MODE_LABEL: Record<ArtSlotImportMode, string> = {
 
 export function StudioArtSlotsFields(props: {
   value: readonly StudioArtSlotForm[]
-  /** As vagas que os blocos de Pinta desta aula preenchem. */
-  candidates: readonly { name: string; replaces?: string }[]
+  /** As vagas que os blocos de Pinta e de Molda desta aula preenchem. */
+  candidates: readonly (Pick<LessonArtSlot, 'name' | 'replaces'> &
+    Partial<Pick<LessonArtSlot, 'assetKind'>>)[]
   onChange: (next: StudioArtSlotForm[]) => void
 }) {
   const { value, candidates, onChange } = props
   const [typed, setTyped] = useState('')
   const known = new Set(candidates.map((c) => c.name))
+  const models = new Set(candidates.filter((c) => c.assetKind === 'model3d').map((c) => c.name))
   const others = value.filter((slot) => !known.has(slot.name))
   const find = (name: string) => value.find((slot) => slot.name === name)
   const toggle = (name: string, on: boolean) =>
@@ -149,7 +214,23 @@ export function StudioArtSlotsFields(props: {
           <span className="font-mono">{name}</span>
           {detail ? <span className="text-xs text-muted-foreground">{detail}</span> : null}
         </label>
-        {slot ? (
+        {slot && models.has(name) ? (
+          slot.mode === 'replace' ? (
+            <span className="flex flex-wrap items-center gap-2 text-xs text-destructive">
+              {replaceModelIssue(name)}
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setMode(name, 'add')}
+              >
+                Usar "Nos materiais"
+              </Button>
+            </span>
+          ) : (
+            <span className="text-xs text-muted-foreground">Nos materiais do jogo</span>
+          )
+        ) : slot ? (
           <Select
             aria-label={`Como o desenho ${name} entra no jogo`}
             value={slot.mode}
@@ -168,17 +249,27 @@ export function StudioArtSlotsFields(props: {
       <div>
         <p className="text-sm font-medium">Desenhos da criança</p>
         <p className="text-xs text-muted-foreground">
-          O desenho que a criança enviou num bloco de Pinta (a vaga) entra neste jogo a cada vez que
-          ela abre a aula. Redesenhou e enviou de novo? A versão nova chega sozinha.
+          O desenho (Pinta) ou o modelo 3D (Molda) que a criança enviou numa vaga entra neste jogo a
+          cada vez que ela abre a aula. Refez e enviou de novo? A versão nova chega sozinha.
         </p>
       </div>
       <ul className="flex flex-col gap-2">
-        {candidates.map((c) => row(c.name, c.replaces ? `substitui ${c.replaces}` : null))}
+        {candidates.map((c) =>
+          row(
+            c.name,
+            c.assetKind === 'model3d'
+              ? 'modelo 3D do Molda'
+              : c.replaces
+                ? `substitui ${c.replaces}`
+                : null,
+          ),
+        )}
         {others.map((slot) => row(slot.name, 'de outra aula'))}
       </ul>
       {candidates.length === 0 && others.length === 0 ? (
         <p className="text-xs text-muted-foreground">
-          Nenhum bloco de Pinta desta aula preenche uma vaga. Vaga de outra aula entra pelo nome.
+          Nenhum bloco de Pinta ou de Molda desta aula preenche uma vaga. Vaga de outra aula entra
+          pelo nome.
         </p>
       ) : null}
       <div className="flex flex-wrap items-end gap-2">

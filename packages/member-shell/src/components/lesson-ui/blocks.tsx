@@ -6,6 +6,7 @@ import { EbookBlockView } from '@sistemazero/member-shell/components/ebook/ebook
 import { useLessonPlayer } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonVideo } from '@sistemazero/member-shell/components/lesson-video'
 import { MaterialsBlockView } from '@sistemazero/member-shell/components/materials-block'
+import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda-block'
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import type { StudioShareResult } from '@sistemazero/studio'
@@ -13,6 +14,7 @@ import {
   Award,
   Backpack,
   BookOpenText,
+  Box,
   Clapperboard,
   Code2,
   Gamepad2,
@@ -176,6 +178,17 @@ function BlockRenderer({
             blockId={block.id}
             content={content}
             pintaState={block.pintaState ?? null}
+          />
+        </div>
+      )
+    case 'molda':
+      return (
+        <div className="kids-unit-verde flex flex-col gap-3">
+          <BlockChip icon={Box} label="Modele" themeClass="kids-unit-verde" />
+          <MoldaBlockView
+            blockId={block.id}
+            content={content}
+            moldaState={block.moldaState ?? null}
           />
         </div>
       )

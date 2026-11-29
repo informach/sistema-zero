@@ -1,5 +1,6 @@
 import {
   ART_SLOT_NAME_MAX_CHARS,
+  type ArtSlotAssetKind,
   type ArtSlotImportMode,
   isArtSlotName,
   MAX_STUDIO_ART_SLOTS,
@@ -64,31 +65,80 @@ export function lessonGameImageNames(blocks: readonly DraftBlock[]): string[] {
   return [...names].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 }
 
-/** As vagas que os blocos de Pinta desta aula preenchem (fora o bloco em edição). */
+/**
+ * O tipo do que preenche a vaga: `image` (desenho de um bloco de Pinta) ou `model3d` (modelo de um
+ * bloco de Molda, 29/11/2026). É o mesmo `assetKind` que o members devolve em `GET …/art-slots`.
+ */
+export type ArtSlotFillerKind = ArtSlotAssetKind
+
+export interface LessonArtSlot {
+  name: string
+  /** A imagem do jogo que o desenho substitui (só nas vagas de Pinta). */
+  replaces?: string
+  assetKind: ArtSlotFillerKind
+}
+
+/** As vagas que os blocos de Pinta e de Molda desta aula preenchem (fora o bloco em edição). */
 export function lessonArtSlots(
   blocks: readonly DraftBlock[],
   excludeBlockId?: string,
-): { name: string; replaces?: string }[] {
-  const out: { name: string; replaces?: string }[] = []
+): LessonArtSlot[] {
+  const out: LessonArtSlot[] = []
   for (const block of blocks) {
     if (block.id === excludeBlockId || !record(block.content)) continue
-    if (block.content.kind !== 'pinta' || !record(block.content.artSlot)) continue
+    const kind = block.content.kind
+    if ((kind !== 'pinta' && kind !== 'molda') || !record(block.content.artSlot)) continue
     const { name, replaces } = block.content.artSlot
     if (typeof name !== 'string' || !isArtSlotName(name)) continue
-    out.push({ name, ...(typeof replaces === 'string' ? { replaces } : {}) })
+    if (kind === 'molda') out.push({ name, assetKind: 'model3d' })
+    else
+      out.push({
+        name,
+        ...(typeof replaces === 'string' ? { replaces } : {}),
+        assetKind: 'image',
+      })
   }
   return out
 }
 
-/** O primeiro problema das vagas que o bloco de Estúdio importa, ou `null`. */
-export function studioArtSlotsFormIssue(slots: readonly StudioArtSlotForm[]): string | null {
+/** Os modelos 3D dos jogos dos blocos de Estúdio desta aula (o espelho do `modelNames` do core). */
+export function lessonGameModelNames(blocks: readonly DraftBlock[]): string[] {
+  const names = new Set<string>()
+  for (const block of blocks) {
+    if (!record(block.content) || block.content.kind !== 'studio') continue
+    const assets = record(block.content.initialProject) ? block.content.initialProject.assets : null
+    if (!Array.isArray(assets)) continue
+    for (const asset of assets)
+      if (record(asset) && asset.kind === 'model3d' && typeof asset.name === 'string')
+        names.add(asset.name)
+  }
+  return [...names].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+}
+
+/** A frase do problema `replace-model:<jogo>:<vaga>` do core, na voz do formulário. */
+export function replaceModelIssue(name: string): string {
+  return `A vaga "${name}" recebe um modelo 3D, que entra nos materiais do jogo: escolha "Nos materiais".`
+}
+
+/**
+ * O primeiro problema das vagas que o bloco de Estúdio importa, ou `null`. Com as vagas desta aula
+ * (`candidates`), também recusa trocar uma imagem por um modelo 3D (o problema
+ * `replace-model:<jogo>:<vaga>` da conferência do curso, antes de chegar lá).
+ */
+export function studioArtSlotsFormIssue(
+  slots: readonly StudioArtSlotForm[],
+  candidates: readonly (Pick<LessonArtSlot, 'name'> &
+    Partial<Pick<LessonArtSlot, 'assetKind'>>)[] = [],
+): string | null {
   if (slots.length > MAX_STUDIO_ART_SLOTS)
     return `O jogo importa no máximo ${MAX_STUDIO_ART_SLOTS} desenhos.`
   const seen = new Set<string>()
+  const models = new Set(candidates.filter((c) => c.assetKind === 'model3d').map((c) => c.name))
   for (const slot of slots) {
     if (!isArtSlotName(slot.name))
       return `"${slot.name}" não é um nome de vaga válido: use só letras minúsculas, números e hífen.`
     if (seen.has(slot.name)) return `A vaga "${slot.name}" aparece duas vezes.`
+    if (slot.mode === 'replace' && models.has(slot.name)) return replaceModelIssue(slot.name)
     seen.add(slot.name)
   }
   return null

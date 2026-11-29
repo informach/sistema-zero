@@ -125,6 +125,7 @@ test.each([
   'ilha-farol',
   'jardim-secreto',
   'meu-primeiro-desenho',
+  'minha-primeira-peca',
   'moedas-no-caminho',
   'o-bau-dos-simbolos',
   'o-segredo-da-cabana',

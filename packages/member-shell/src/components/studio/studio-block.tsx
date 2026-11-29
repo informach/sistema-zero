@@ -387,6 +387,8 @@ function LessonStudioBlockView({
   }, [])
   // O desenho de uma vaga de arte não chegou nesta abertura (o jogo abriu sem ele).
   const [artNote, setArtNote] = useState(false)
+  // O modelo 3D de uma vaga (bloco de Molda) não chegou: o recado é outro (29/11/2026).
+  const [modelNote, setModelNote] = useState(false)
   const [seed, setSeed] = useState<Project | null>(null)
   const lessonRuntime = useLessonRuntime({
     project: seed,
@@ -700,8 +702,16 @@ function LessonStudioBlockView({
         if (!active) return
         lessonArtRef.current = art.slots
         let tooBig = false
-        project = applyLessonArt(project, art.slots, { onTooBig: () => (tooBig = true) })
+        let modelTooBig = false
+        project = applyLessonArt(project, art.slots, {
+          onTooBig: (slot) => {
+            const file = art.slots.find((item) => item.name === slot)?.image
+            if (file?.kind === 'model3d') modelTooBig = true
+            else tooBig = true
+          },
+        })
         setArtNote(art.failed || tooBig)
+        setModelNote(Boolean(art.failedModel) || modelTooBig)
       }
       if (admission && !resumeOffline)
         await confirmStudioLessonContext({
@@ -1269,6 +1279,11 @@ function LessonStudioBlockView({
       {artNote ? (
         <p role="status" className="text-sm text-muted-foreground">
           {estudio.desenhoNaoVeio}
+        </p>
+      ) : null}
+      {modelNote ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          {estudio.modeloNaoVeio}
         </p>
       ) : null}
 

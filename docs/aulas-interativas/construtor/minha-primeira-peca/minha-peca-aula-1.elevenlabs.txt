@@ -1,0 +1,57 @@
+[upbeat, welcoming voice] Oi! Hoje você vai conhecer o Molda, a oficina 3D da plataforma.
+
+[interested, animated voice] Olha este foguete aqui. Ele foi feito no Molda só com formas simples: um cilindro no corpo, um cone na ponta, uma bola na janela e duas rampas nas aletas.
+
+[curious] Dá para fazer qualquer coisa no Molda?
+
+[reassuring, encouraging voice] Dá para fazer muita coisa! Uma casa, um robô, uma árvore, um troféu. No Molda, toda criação começa com peças, como num brinquedo de montar.
+
+[confident, clear, unhurried voice] Clique numa peça para escolher. Depois, use as ferramentas. Mover leva a peça para outro lugar. Girar vira a peça no lugar. Tamanho estica ou encolhe a peça, sem mudar a forma dela.
+
+[upbeat, encouraging voice] E dá para trocar a cor da peça.
+
+[reassuring, encouraging voice] Se errar, não tem problema: Desfazer volta o último passo. E Guardar agora guarda o modelo.
+
+[interested, animated voice] Repare neste número aqui em cima: são os triângulos. Por dentro, todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa.
+
+[curious] E essa peça vai para um jogo?
+
+[engaging, energetic, conversational voice] Vai, sim! Nesta aula, você faz e envia a sua peça. Na próxima, ela entra num jogo 3D, ao lado de um herói.
+
+[upbeat, encouraging voice] Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Olha, aqui está o Passo a passo do projeto. Nele estão os passos para conhecer o Molda, fazer a sua peça e colocar a peça no jogo, com as ferramentas e os blocos que você vai usar nas duas aulas. Por isso, se você esquecer algum passo, é só voltar aqui e abrir o material.
+
+[upbeat, encouraging voice] Se quiser, você pode ler aqui mesmo. E, se preferir, também pode clicar em Baixar para guardar o material e consultar onde quiser.
+
+[confident, clear, unhurried voice] Agora clique em Próxima parte.
+
+[long pause]
+
+[upbeat, welcoming voice] Agora é a sua vez de criar uma peça! Eu vou fazer um foguete, mas a sua peça pode ser o que você quiser: um troféu, um robô, uma árvore, um baú.
+
+[confident, clear, unhurried voice] Primeiro, clique em Expandir, para o Molda ocupar a tela toda.
+
+[confident, clear, unhurried voice] O corpo do foguete é um cilindro. Então clique em Adicionar e escolha Cilindro. Depois clique em Tamanho e puxe a alça de cima, até o cilindro ficar alto e fino.
+
+[confident, clear, unhurried voice] Agora clique em Adicionar e escolha Cone. Com o cone escolhido, clique em Mover e puxe a seta de cima, até o cone ficar em cima do corpo. Para a cor, escolha o vermelho.
+
+[engaging, energetic, conversational voice] Para a janela, adicione uma Bola. Deixe a bola pequena com Tamanho, leve para a frente do corpo com Mover e escolha o azul.
+
+[engaging, energetic, conversational voice] Agora as aletas. Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e dê meia volta, e leve a cópia para o outro lado.
+
+[curious] E se a minha peça ficar torta?
+
+[reassuring, encouraging voice] Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique em Desfazer.
+
+[interested, animated voice] Olhe o número de triângulos, acima da oficina. A sua peça precisa caber no limite. Se passar, tire uma peça ou troque uma bola por uma caixa.
+
+[confident, clear, unhurried voice] Quando gostar da sua peça, clique em Guardar agora. Depois clique em Reduzir, para voltar à aula.
+
+[confident, clear, unhurried voice] Agora clique em Enviar meu modelo e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua primeira peça está feita!
+
+[engaging, energetic, conversational voice] Quando aparecer Modelo enviado!, clique em Concluir aula.

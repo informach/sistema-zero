@@ -3,6 +3,7 @@
 import {
   Award,
   BookOpen,
+  Box,
   Brush,
   Clock,
   Code2,
@@ -28,6 +29,7 @@ const kinds: Record<LessonBlockContent['kind'], { label: string; icon: LucideIco
   interactive: { label: 'Exploração interativa', icon: FlaskConical },
   studio: { label: 'Estúdio', icon: Code2 },
   pinta: { label: 'Pinta', icon: Brush },
+  molda: { label: 'Molda', icon: Box },
   quiz: { label: 'Quiz', icon: ListChecks },
   ebook: { label: 'Livro 3D / PDF', icon: BookOpen },
   image: { label: 'Imagem', icon: ImageIcon },

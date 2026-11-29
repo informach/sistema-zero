@@ -1,4 +1,5 @@
-import type { LessonArtImage, LessonArtSlot } from './lesson-art-slots'
+import type { LessonArtImage, LessonArtModel, LessonArtSlot } from './lesson-art-slots'
+import { moldaSceneWireToGlb } from './molda-lesson-glb'
 import type { ArtSlotsView } from './types'
 
 /**
@@ -7,13 +8,30 @@ import type { ArtSlotsView } from './types'
  * vetor saem em PNG, dentro dos tetos do Estúdio). Nada aqui derruba o bloco: leitura que falha
  * ou desenho que não converte deixam a vaga vazia e marcam `failed`, para o bloco dar um recado
  * curto e abrir o jogo com as imagens dele.
+ *
+ * Vaga preenchida por um bloco de Molda (`assetKind: 'model3d'`, 29/11/2026): a entrega é o
+ * documento do modelo e o GLB nasce aqui, no navegador, pelo caminho do "Trazer do Molda"
+ * (`moldaSceneWireToGlb`). `failedModel` liga o recado do modelo (`copy.estudio.modeloNaoVeio`).
  */
 export interface LessonArtLoad {
   slots: LessonArtSlot[]
   failed: boolean
+  /** Algum modelo 3D não chegou (o recado é outro: o jogo abriu sem ele). */
+  failedModel?: boolean
 }
 
 export type LessonArtConvert = (wire: unknown) => Promise<LessonArtImage | null>
+export type LessonArtModelConvert = (
+  scene: unknown,
+  slotName: string,
+) => Promise<LessonArtModel | null>
+
+/** A conversão de verdade (navegador): a entrega do Molda → GLB nos tetos do Estúdio e da aula. */
+export const convertMoldaScene: LessonArtModelConvert = async (scene, slotName) => {
+  const glb = await moldaSceneWireToGlb(scene)
+  if (!glb?.ok) return null
+  return { kind: 'model3d', dataUrl: glb.dataUrl, originalFileName: `${slotName}.glb` }
+}
 
 /** A conversão de verdade (navegador): o desenho guardado → `PintaAsset` → imagem do Estúdio. */
 export const convertPintaWire: LessonArtConvert = async (wire) => {
@@ -32,6 +50,7 @@ export const convertPintaWire: LessonArtConvert = async (wire) => {
 export async function loadLessonArt(
   read: () => Promise<ArtSlotsView>,
   convert: LessonArtConvert = convertPintaWire,
+  convertModel: LessonArtModelConvert = convertMoldaScene,
 ): Promise<LessonArtLoad> {
   let view: ArtSlotsView
   try {
@@ -40,15 +59,21 @@ export async function loadLessonArt(
     return { slots: [], failed: true }
   }
   let failed = false
+  let failedModel = false
   const slots = await Promise.all(
     (view?.slots ?? []).map(async (slot): Promise<LessonArtSlot> => {
       if (slot.asset == null) return { ...base(slot), image: null }
+      if (slot.assetKind === 'model3d') {
+        const model = await convertModel(slot.asset, slot.name).catch(() => null)
+        if (!model) failedModel = true
+        return { ...base(slot), image: model }
+      }
       const image = await convert(slot.asset).catch(() => null)
       if (!image) failed = true
       return { ...base(slot), image }
     }),
   )
-  return { slots, failed }
+  return { slots, failed, ...(failedModel ? { failedModel } : {}) }
 }
 
 const base = (slot: ArtSlotsView['slots'][number]) => ({

@@ -3403,6 +3403,30 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Entrega do MODELO 3D do Molda (bloco de aula, 29/11/2026): espelho da entrega do Pinta. O
+    // corpo leva o documento inteiro (`sceneToJson`) e cabe no global de 2 MB; o members reforça
+    // o teto de negócio (1,8 milhão de caracteres) e o de triângulos do bloco, com mensagem.
+    {
+      id: 'members-molda-submission',
+      methods: ['POST'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/molda-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    // GET do MESMO path: o modelo que a criança já enviou (retomar num navegador novo).
+    {
+      id: 'members-molda-submission-get',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/molda-submission',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
     // Carrega o projeto da aula contínua anterior (mesma cadeia) p/ semear o editor —
     // GET lazy chamado SÓ na 1ª abertura sem rascunho local; a resposta pode trazer o
     // projeto inteiro (cabe na resposta em streaming, sem teto de corpo de requisição).

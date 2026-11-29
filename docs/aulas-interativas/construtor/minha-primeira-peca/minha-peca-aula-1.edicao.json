@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": ["video-abertura", "video-material", "video-fazer"],
+  "intervencoes": [
+    {
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "no Molda só com formas simples: um cilindro no corpo, um cone na ponta, uma bola na janela e duas rampas nas aletas.",
+      "ancoraDepois": "Dá para fazer muita coisa! Uma casa, um robô, uma árvore, um troféu. No Molda, toda criação começa com peças, como num",
+      "falaPrincipal": "Dá para fazer qualquer coisa no Molda?",
+      "falaPersonagem": "Dá para fazer qualquer coisa no Molda?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-abertura-K2",
+      "clipe": "video-abertura",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "todo modelo 3D é feito de triângulos bem pequenos. As formas redondas, como a bola, usam mais triângulos que a caixa.",
+      "ancoraDepois": "Vai, sim! Nesta aula, você faz e envia a sua peça. Na próxima, ela entra num jogo 3D, ao lado de um herói. Quando",
+      "falaPrincipal": "E essa peça vai para um jogo?",
+      "falaPersonagem": "E essa peça vai para um jogo?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-fazer-K1",
+      "clipe": "video-fazer",
+      "personagem": "Debinha",
+      "ocorrencia": 1,
+      "ancoraAntes": "Para fazer a outra igual, clique em Duplicar. Depois clique em Girar e dê meia volta, e leve a cópia para o outro lado.",
+      "ancoraDepois": "Dá para arrumar. Escolha a peça e use Mover, Girar ou Tamanho de novo. Se algo der errado, clique em Desfazer. Olhe o",
+      "falaPrincipal": "E se a minha peça ficar torta?",
+      "falaPersonagem": "E se a minha peça ficar torta?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

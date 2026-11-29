@@ -126,6 +126,8 @@ const nextConfig: NextConfig = {
     '@sistemazero/ui',
     '@sistemazero/studio',
     '@sistemazero/pinta',
+    // Só o subpath puro `scene-document` (o resumo da entrega do bloco de Molda).
+    '@sistemazero/molda',
     '@sistemazero/member-shell',
     '@sistemazero/avatar-quarto',
   ],

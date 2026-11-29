@@ -1,0 +1,57 @@
+[upbeat, welcoming voice] Oi! Na aula passada, você fez a sua primeira peça no Molda. Hoje ela vai entrar num jogo 3D.
+
+[interested, animated voice] Olha este jogo aqui. Este é o herói do Molda, um boneco que anda com as setas e pula com o Espaço.
+
+[engaging, energetic, conversational voice] E ali está o foguete, a peça que eu fiz no Molda, em cima de uma base dourada.
+
+[curious] Como a minha peça sai do Molda e chega no jogo?
+
+[engaging, energetic, conversational voice] Quando você enviou a peça, ela foi para os materiais deste jogo com o nome minha-peca. No jogo, um bloco cria um objeto com esse modelo, e outro bloco coloca o objeto no lugar.
+
+[curious] E o herói consegue encostar nela?
+
+[upbeat, encouraging voice] Consegue! Olha só: quando o herói encosta no foguete, a mensagem do canto muda. Esse é o desafio extra da aula.
+
+[engaging, energetic, conversational voice] Na próxima parte, você coloca a sua peça no jogo, bloco por bloco. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[upbeat, welcoming voice] Olha só: esta é a cena do herói do Molda, com a base dourada esperando, e a sua peça já chegou aqui!
+
+[confident, clear, unhurried voice] Clique no menu de três pontinhos, lá em cima, e depois em Modelos 3D.
+
+[interested, animated voice] Tá vendo? A sua peça está aqui, com o nome minha-peca. Clique em Fechar.
+
+[confident, clear, unhurried voice] Agora clique em Expandir, para o Estúdio ocupar a tela toda.
+
+[engaging, energetic, conversational voice] A peça entra no jogo pela área Ao iniciar. Encontre essa área. O bloco novo vai logo abaixo do bloco que coloca a base no lugar.
+
+[confident, clear, unhurried voice] Abra Jogo 3D, depois Objetos, e depois Criar. Arraste Criar o objeto com o modelo e solte logo abaixo desse bloco.
+
+[confident, clear, unhurried voice] Clique em nave e escreva peca, sem cedilha. Esse é o nome do objeto no jogo. Depois clique em modelo e escolha minha-peca, a peça que você fez.
+
+[confident, clear, unhurried voice] Clique no 1 do tamanho e troque por 2.
+
+[engaging, energetic, conversational voice] Agora a peça precisa ir para cima da base. Abra Jogo 3D, depois Objetos, e depois Posição, giro e tamanho. Arraste Colocar o objeto e solte logo abaixo do bloco da peça. Clique em caixa e escolha peca.
+
+[confident, clear, unhurried voice] No x, escreva 4, no y, 1, e no z, menos 3. É ali que a base está.
+
+[curious] E se eu mudar a minha peça no Molda?
+
+[reassuring, encouraging voice] Pode mudar! Volte à aula anterior, mude a peça e clique em Enviar de novo. Na próxima vez que você abrir esta aula, o jogo já vem com a peça nova.
+
+[upbeat, encouraging voice] Agora teste: clique em Rodar de novo, no alto do Estúdio. Olha só: a sua peça está em cima da base. Use as setas e leve o herói até a peça.
+
+[engaging, energetic, conversational voice] Quer um desafio extra? O Passo a passo mostra como mudar a mensagem quando o herói encosta na peça.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Ao iniciar, o objeto peca nasce com o modelo minha-peca e vai para x 4, y 1 e z menos 3.
+
+[reassuring, encouraging voice] Depois de corrigir, teste de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a sua peça agora está num jogo!
+
+[engaging, energetic, conversational voice] Quando aparecer Projeto enviado!, clique em Próxima parte.

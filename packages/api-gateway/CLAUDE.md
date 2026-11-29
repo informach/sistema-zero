@@ -30,6 +30,14 @@ Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seção 8). T
   `tests/unit/route-registry.test.ts` (as colisões e o `grant-manual` com os dois consumidores) e
   `tests/unit/kids-access-policy.test.ts`.
 
+## Entrega do bloco de Molda (29/11/2026)
+
+`members-molda-submission` (POST, 30/min) e `members-molda-submission-get` (GET, 120/min) em
+`/members/lessons/:lessonId/blocks/:blockId/molda-submission`: espelho exato das rotas do Pinta (JWT
+de conta ativa, `membersInternalTransforms`, teto de corpo global). `kidsMayAccess` não muda (o aluno
+alcança `/members/*`; o responsável, `/members/lessons/*` como no Pinta). Testes: `config.test.ts`
+e `kids-access-policy.test.ts`.
+
 ## Conta e Planos: as duas rotas S2S da troca de plano (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.8).

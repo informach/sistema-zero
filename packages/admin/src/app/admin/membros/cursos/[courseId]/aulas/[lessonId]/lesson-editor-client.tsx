@@ -16,6 +16,7 @@ import {
   LESSON_SECTION_TEMPLATES,
   type LessonDraft,
   type LessonDraftIssue,
+  MOLDA_LESSON_MAX_TRIANGLES,
 } from '@sistemazero/core/learning'
 import {
   reconciliarVozesDoZappy,
@@ -62,7 +63,11 @@ import { toast } from 'sonner'
 import { AdminHeader } from '@/components/admin/admin-header'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { useSortableItem } from '@/components/dnd/use-sortable-item'
-import { PintaArtSlotFields, StudioArtSlotsFields } from '@/components/editor/art-slot-fields'
+import {
+  MoldaArtSlotFields,
+  PintaArtSlotFields,
+  StudioArtSlotsFields,
+} from '@/components/editor/art-slot-fields'
 import { CommerceBlockFields } from '@/components/editor/commerce-block-fields'
 import { HtmlCodeEditor } from '@/components/editor/html-code-editor'
 import { LearningBuilder } from '@/components/editor/learning-builder'
@@ -99,7 +104,13 @@ import { useStudioAuthoringOptions } from '@/components/studio/use-studio-author
 import { useStudioAuthoringPalette } from '@/components/studio/use-studio-authoring-palette'
 import type { StudioAuthoringRuntimeScope } from '@/components/studio/use-studio-authoring-runtime'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
-import { lessonArtSlots, lessonGameImageNames } from '@/lib/art-slot-authoring'
+import {
+  lessonArtSlots,
+  lessonGameImageNames,
+  lessonGameModelNames,
+  normalizeArtSlotName,
+  studioArtSlotsFormIssue,
+} from '@/lib/art-slot-authoring'
 import { studentLessonLink } from '@/lib/course-modality'
 import { EMPTY_LEARNING } from '@/lib/learning-form-defaults'
 import {
@@ -112,7 +123,11 @@ import {
   buildContent,
   EMPTY_BLOCK,
   EMPTY_MATERIALS,
+  MOLDA_START_OPTIONS,
+  MOLDA_TOOL_TIER_OPTIONS,
+  type MoldaStartChoice,
   materialsFromContent,
+  moldaFormFromContent,
   validateBlock,
   validateQuiz,
 } from '@/lib/lesson-block-form'
@@ -614,6 +629,7 @@ function LessonEditorSession({
       pintaChain: c.kind === 'pinta' ? (c.chain ?? '') : '',
       pintaArtSlotName: c.kind === 'pinta' ? (c.artSlot?.name ?? '') : '',
       pintaArtSlotReplaces: c.kind === 'pinta' ? (c.artSlot?.replaces ?? '') : '',
+      ...(c.kind === 'molda' ? moldaFormFromContent(c) : {}),
     })
     if (c.kind === 'studio') {
       const projectKind = (c.initialProject as { kind?: string } | undefined)?.kind
@@ -667,8 +683,8 @@ function LessonEditorSession({
       )
       if (
         isNew &&
-        (content.kind === 'studio' || content.kind === 'pinta') &&
-        !content.gallery &&
+        (((content.kind === 'studio' || content.kind === 'pinta') && !content.gallery) ||
+          content.kind === 'molda') &&
         blockSectionId
       ) {
         const section = before.sections.find((s) => s.id === blockSectionId)
@@ -679,7 +695,9 @@ function LessonEditorSession({
           !before.blocks.some(
             (b) =>
               section.blockIds.includes(b.id) &&
-              (b.content.kind === 'studio' || b.content.kind === 'pinta'),
+              (b.content.kind === 'studio' ||
+                b.content.kind === 'pinta' ||
+                b.content.kind === 'molda'),
           )
         ) {
           const current = session.getSnapshot().draft?.document
@@ -796,6 +814,21 @@ function LessonEditorSession({
     setRoteiroPedido(null)
   }, [roteiroPedido, area])
 
+  /**
+   * O primeiro problema do bloco aberto. Além do `validateBlock` (puro, só o form), o Estúdio
+   * confere as vagas contra os blocos desta aula: um modelo 3D do Molda só entra "Nos materiais".
+   */
+  function blockFormIssue(): string | null {
+    return (
+      validateBlock(blockForm) ??
+      (blockForm.kind === 'studio' && !blockForm.galleryEnabled
+        ? studioArtSlotsFormIssue(
+            blockForm.studioArtSlots,
+            lessonArtSlots(draft?.document.blocks ?? [], editingBlock?.id),
+          )
+        : null)
+    )
+  }
   async function captureEditors() {
     const captureExample = exampleCapture.current
     const owner = currentCapture.current
@@ -1025,8 +1058,11 @@ function LessonEditorSession({
       const existing = current.document.blocks.find((b) => b.id === options.workspaceBlockId)
       if (
         options.project === 'existing' &&
-        (!existing || !['studio', 'pinta'].includes(existing.content.kind))
+        (!existing || !['studio', 'pinta', 'molda'].includes(existing.content.kind))
       )
+        return
+      // Molda não tem galeria nem ferramenta completa fora da aula: só começa um projeto NOVO.
+      if (options.tool === 'molda' && options.project !== 'new' && options.project !== 'existing')
         return
       add(
         seed(
@@ -1040,13 +1076,15 @@ function LessonEditorSession({
       )
       if (intent === 'application') {
         if (options.project === 'existing') section.workspaceBlockId = options.workspaceBlockId
-        else if (options.project === 'external')
+        else if (options.project === 'external' && options.tool !== 'molda')
           section.externalTool = options.tool === 'studio' ? 'estudio' : 'pinta'
         else section.workspaceBlockId = add(seed(options.tool))
       } else if (
         options.project === 'existing' &&
         existing &&
-        (existing.content.kind === 'studio' || existing.content.kind === 'pinta')
+        (existing.content.kind === 'studio' ||
+          existing.content.kind === 'pinta' ||
+          existing.content.kind === 'molda')
       ) {
         // Delivery moves the existing block; all references to that workspace stay intact.
         created.push({ id: existing.id, content: { ...existing.content, purpose: 'submission' } })
@@ -1062,7 +1100,7 @@ function LessonEditorSession({
               }
             : {}),
         }))
-      } else add(seed(options.tool, true))
+      } else if (options.tool !== 'molda') add(seed(options.tool, true))
     } else if (intent === 'exploration') {
       add({
         ...EMPTY_LEARNING,
@@ -1767,12 +1805,12 @@ function LessonEditorSession({
             </div>
             <fieldset disabled={!canWrite || busy || draftState.status === 'conflict'}>
               <div className="flex flex-col gap-4">
-                {(validateBlock(blockForm) ||
+                {(blockFormIssue() ||
                   (blockForm.kind === 'interactive' &&
                     !isInteractiveBlock(blockForm.interactive)) ||
                   (blockForm.kind === 'quiz' && validateQuiz(blockForm.quiz))) && (
                   <p className="text-sm text-muted-foreground">
-                    {validateBlock(blockForm) ??
+                    {blockFormIssue() ??
                       (blockForm.kind === 'quiz'
                         ? validateQuiz(blockForm.quiz)
                         : 'Complete os campos da descoberta antes de publicar.')}
@@ -1853,7 +1891,9 @@ function LessonEditorSession({
                     </p>
                   </div>
                 )}
-                {(blockForm.kind === 'studio' || blockForm.kind === 'pinta') &&
+                {(blockForm.kind === 'studio' ||
+                  blockForm.kind === 'pinta' ||
+                  blockForm.kind === 'molda') &&
                   !blockForm.galleryEnabled && (
                     <Field label="Papel desta ferramenta" htmlFor="tool-purpose">
                       <Select
@@ -2444,6 +2484,106 @@ function LessonEditorSession({
                             pintaArtSlotReplaces: replaces,
                           }))
                         }
+                      />
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {blockForm.kind === 'molda' ? (
+                  <div className="flex flex-col gap-4">
+                    {/* Sem editor embutido de propósito: o bloco não guarda modelo. A criança abre a
+                  oficina com o ponto de partida escolhido aqui, e o modelo nasce no navegador dela. */}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Field
+                        label="Como o modelo começa"
+                        htmlFor="molda-start"
+                        hint="Vazio para modelar do zero, ou um modelo pronto do Molda para a criança transformar."
+                      >
+                        <Select
+                          id="molda-start"
+                          value={blockForm.moldaStart}
+                          onChange={(e) =>
+                            setBlockForm((f) => ({
+                              ...f,
+                              moldaStart: e.target.value as MoldaStartChoice,
+                            }))
+                          }
+                        >
+                          {MOLDA_START_OPTIONS.map((o) => (
+                            <option key={o.value} value={o.value}>
+                              {o.label}
+                            </option>
+                          ))}
+                        </Select>
+                      </Field>
+                      <Field
+                        label="Nome do modelo"
+                        htmlFor="molda-model-name"
+                        hint="Só letras minúsculas, números e hífen. É o nome que o modelo leva para os jogos."
+                      >
+                        <Input
+                          id="molda-model-name"
+                          value={blockForm.moldaModelName}
+                          maxLength={48}
+                          placeholder="ex.: minha-nave"
+                          onChange={(e) =>
+                            setBlockForm((f) => ({ ...f, moldaModelName: e.target.value }))
+                          }
+                          onBlur={() =>
+                            setBlockForm((f) => ({
+                              ...f,
+                              moldaModelName: normalizeArtSlotName(f.moldaModelName),
+                            }))
+                          }
+                        />
+                      </Field>
+                      <Field
+                        label="Ferramentas liberadas"
+                        htmlFor="molda-tools"
+                        hint="As faixas se somam: as intermediárias vêm com as básicas."
+                      >
+                        <Select
+                          id="molda-tools"
+                          value={blockForm.moldaToolTier}
+                          onChange={(e) =>
+                            setBlockForm((f) => ({
+                              ...f,
+                              moldaToolTier: e.target.value as BlockForm['moldaToolTier'],
+                            }))
+                          }
+                        >
+                          {MOLDA_TOOL_TIER_OPTIONS.map((o) => (
+                            <option key={o.value || 'host'} value={o.value}>
+                              {o.label}
+                            </option>
+                          ))}
+                        </Select>
+                      </Field>
+                      <Field
+                        label="Limite de triângulos"
+                        htmlFor="molda-max-triangles"
+                        hint={`Opcional, de 1 a ${MOLDA_LESSON_MAX_TRIANGLES.toLocaleString('pt-BR')}. Vazio: o limite do próprio Molda. Um modelo acima do limite não é enviado.`}
+                      >
+                        <Input
+                          id="molda-max-triangles"
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          max={MOLDA_LESSON_MAX_TRIANGLES}
+                          value={blockForm.moldaMaxTriangles}
+                          placeholder="ex.: 2000"
+                          onChange={(e) =>
+                            setBlockForm((f) => ({ ...f, moldaMaxTriangles: e.target.value }))
+                          }
+                        />
+                      </Field>
+                    </div>
+                    {blockForm.toolPurpose !== 'experiment' ? (
+                      <MoldaArtSlotFields
+                        name={blockForm.moldaArtSlotName}
+                        modelName={blockForm.moldaModelName}
+                        gameModels={lessonGameModelNames(draft?.document.blocks ?? [])}
+                        onChange={(name) => setBlockForm((f) => ({ ...f, moldaArtSlotName: name }))}
                       />
                     ) : null}
                   </div>

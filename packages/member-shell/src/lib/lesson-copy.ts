@@ -112,6 +112,8 @@ export interface LessonCopy {
     erroAoAbrir: string
     /** O desenho da vaga de arte não chegou (leitura ou conversão falhou): o jogo abre sem ele. */
     desenhoNaoVeio: string
+    /** O modelo 3D da vaga de arte (bloco de Molda) não chegou: o jogo abre sem ele. */
+    modeloNaoVeio: string
   }
   pinta: {
     enviar: string
@@ -126,6 +128,31 @@ export interface LessonCopy {
     vaiVer: string
     vaiVerDeNovo: string
   }
+  /** O bloco de Molda (modelo 3D na aula, 29/11/2026): o irmão do bloco de Pinta. */
+  molda: {
+    enviar: string
+    confirmarEnviar: string
+    confirmarReenviar: string
+    enviado: (quando: string | null) => string
+    visto: string
+    paraConcluir: string
+    continueModelando: string
+    vaiVer: string
+    vaiVerDeNovo: string
+    abrindo: string
+    naoAbriu: string
+    naoEnviou: string
+    /** O modelo ainda não terminou de salvar (o `flush` não confirmou): nada foi enviado. */
+    naoSalvou: string
+    /** O modelo passou do tamanho que a aula aceita (o JSON ou o GLB que vai para o Estúdio). */
+    grandeDemais: string
+    /**
+     * O servidor recusou o modelo sem uma frase própria (as dele, de modelo inválido, outra
+     * geração ou acima do teto de triângulos, já falam com a criança e aparecem no lugar).
+     */
+    recusado: string
+    placeholderRecado: string
+  }
   /**
    * O rascunho do Estúdio e do Pinta da fase guardado na conta (10/10/2026): a pílula do bloco, o
    * aviso de que o projeto mudou depois do envio e a troca pela "outra versão" (a que ficou
@@ -138,6 +165,7 @@ export interface LessonCopy {
     erro: string
     mudouProjeto: string
     mudouDesenho: string
+    mudouModelo: string
     outraVersao: string
     outraVersaoTitulo: string
     outraVersaoExplica: string
@@ -240,11 +268,15 @@ function itemPendente(item: SectionPendingItem): string {
       return 'Envie o seu projeto'
     case 'PINTA_GATE_NOT_SUBMITTED':
       return 'Envie o seu desenho'
-    // "Envio em dia": o rótulo do botão no Kids é "Enviar de novo" (Estúdio e Pinta).
+    case 'MOLDA_GATE_NOT_SUBMITTED':
+      return 'Envie o seu modelo 3D'
+    // "Envio em dia": o rótulo do botão no Kids é "Enviar de novo" (Estúdio, Pinta e Molda).
     case 'submission-outdated':
       return /desenho/i.test(item.text)
         ? 'Você mudou o desenho depois de enviar. Clique em Enviar de novo'
-        : 'Você mudou o projeto depois de enviar. Clique em Enviar de novo'
+        : /modelo/i.test(item.text)
+          ? 'Você mudou o modelo 3D depois de enviar. Clique em Enviar de novo'
+          : 'Você mudou o projeto depois de enviar. Clique em Enviar de novo'
     case 'LESSON_COMING_SOON':
       return 'Espere a aula ficar pronta'
     case 'locked':
@@ -275,6 +307,7 @@ const ERRO_DO_SERVIDOR: Record<string, string> = {
   QUIZ_GATE_NOT_PASSED: 'Passe no quiz desta aula para concluir.',
   STUDIO_GATE_NOT_SUBMITTED: 'Envie o seu projeto para concluir a aula.',
   PINTA_GATE_NOT_SUBMITTED: 'Envie o seu desenho para concluir a aula.',
+  MOLDA_GATE_NOT_SUBMITTED: 'Envie o seu modelo 3D para concluir a aula.',
   CERTIFICATE_GATE_NOT_ISSUED: 'Baixe o seu certificado para concluir a aula.',
   LESSON_COMING_SOON: 'Esta aula ainda está sendo preparada.',
   LESSON_LOCKED: 'Esta aula abre quando a anterior for concluída.',
@@ -388,6 +421,8 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     erroAoAbrir: 'Não conseguimos abrir o seu projeto. O que você fez não foi substituído.',
     desenhoNaoVeio:
       'Não consegui trazer o seu desenho agora. O jogo abriu com as imagens dele. Abra a aula de novo daqui a pouco.',
+    modeloNaoVeio:
+      'Não consegui trazer o seu modelo 3D agora. O jogo abriu sem ele. Abra a aula de novo daqui a pouco.',
   },
   pinta: {
     enviar: 'Enviar meu desenho',
@@ -400,6 +435,25 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     vaiVer: 'A equipe vai ver o seu desenho do jeito que ele está agora.',
     vaiVerDeNovo: 'A equipe vai ver esta versão no lugar da anterior.',
   },
+  molda: {
+    enviar: 'Enviar meu modelo',
+    confirmarEnviar: 'Enviar o seu modelo 3D?',
+    confirmarReenviar: 'Enviar o seu modelo 3D de novo?',
+    enviado: (quando) => (quando ? `Modelo enviado! Foi em ${quando}.` : 'Modelo enviado!'),
+    visto: 'A equipe já viu o seu modelo.',
+    paraConcluir: 'Envie o seu modelo 3D para concluir a aula.',
+    continueModelando: 'Continue modelando. Você envia o modelo no fim da aula.',
+    vaiVer: 'A equipe vai ver o seu modelo do jeito que ele está agora.',
+    vaiVerDeNovo: 'A equipe vai ver esta versão no lugar da anterior.',
+    abrindo: 'Abrindo o seu modelo...',
+    naoAbriu: 'Não consegui abrir o seu modelo.',
+    naoEnviou: 'Não consegui enviar o seu modelo. Tente de novo.',
+    naoSalvou: 'O seu modelo ainda está salvando. Espere um pouquinho e tente de novo.',
+    grandeDemais:
+      'Seu modelo ficou grande demais para enviar. Tente usar menos peças ou menos pintura.',
+    recusado: 'Não deu para enviar o seu modelo. Confira e tente de novo.',
+    placeholderRecado: 'Ex.: fiz a minha nave com asas azuis!',
+  },
   rascunho: {
     guardando: 'Salvando na sua conta…',
     guardado: 'Guardado na sua conta',
@@ -409,6 +463,8 @@ export const COMMON_LESSON_COPY: LessonCopy = {
       'Você mudou o projeto depois de enviar. Clique em Enviar de novo para a equipe ver a versão nova.',
     mudouDesenho:
       'Você mudou o desenho depois de enviar. Clique em Enviar de novo para a equipe ver a versão nova.',
+    mudouModelo:
+      'Você mudou o modelo depois de enviar. Clique em Enviar de novo para a equipe ver a versão nova.',
     outraVersao: 'Outra versão',
     outraVersaoTitulo: 'Trazer a outra versão?',
     outraVersaoExplica:

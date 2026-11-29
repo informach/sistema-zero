@@ -1,0 +1,66 @@
+# Passo a passo do projeto: Minha primeira peça
+
+Extra do Construtor. Aqui estão as montagens das duas aulas: conhecer as ferramentas do Molda, fazer a sua peça e colocar a peça num jogo 3D. Você pode consultar quantas vezes quiser.
+
+## 1. As ferramentas do Molda (Aula 1)
+
+**Relembre:** No Molda, toda criação começa com peças. Cada ferramenta muda a peça escolhida: Mover troca o lugar, Girar vira a peça e Tamanho estica ou encolhe, sem mudar a forma.
+
+1. Adicionar: escolha uma forma (Caixa, Rampa, Cilindro, Bola ou Cone). Ela aparece no meio da oficina.
+2. Mover: puxe uma das setas. Cada seta leva a peça para um lado: para os lados, para cima ou para a frente.
+3. Girar: arraste um dos anéis. A peça gira no lugar, sem sair de onde estava.
+4. Tamanho: puxe uma alça. A peça fica mais alta, mais larga ou mais funda.
+5. Cor: com a peça escolhida, escolha uma cor para ela.
+6. Desfazer volta o último passo. Guardar agora guarda o seu modelo.
+
+**Teste:** Adicione uma Caixa, use Mover, Girar e Tamanho e dê uma cor. Depois clique em Desfazer e veja a peça voltar.
+
+**Se não funcionar:** Se uma ferramenta não mexer em nada, clique na peça para escolher. Se a peça sumir da vista, use Enquadrar para olhar o modelo inteiro.
+
+## 2. Faça a sua peça (Aula 1)
+
+**Relembre:** A sua peça pode ser o que você quiser: um foguete, um troféu, um robô, uma árvore. Ela vai para o jogo da próxima aula com o nome minha-peca.
+
+1. Clique em Expandir, em cima do Molda, para ele ocupar a tela toda.
+2. Clique em Adicionar e escolha Cilindro. Com Tamanho, deixe o cilindro alto e fino: é o corpo do foguete.
+3. Adicione um Cone. Com Mover, leve o cone até o alto do corpo e escolha o vermelho.
+4. Adicione uma Bola, deixe pequena com Tamanho e leve para a frente do corpo: é a janela.
+5. Adicione uma Rampa, deixe pequena e leve para um lado do pé do foguete. Clique em Duplicar, gire a cópia meia volta e leve para o outro lado.
+6. Olhe o número de triângulos, acima da oficina. Se passar do limite, tire uma peça ou troque uma bola por uma caixa.
+7. Clique em Guardar agora e depois em Reduzir. Clique em Enviar meu modelo e confirme em Enviar.
+
+**Teste:** A sua peça cabe no limite de triângulos, e aparece a mensagem Modelo enviado!
+
+**Se não funcionar:** Se uma peça ficou torta, escolha a peça e use Mover, Girar ou Tamanho de novo. Se o envio não foi, clique em Enviar meu modelo de novo.
+
+## 3. A peça em cima da base (Aula 2)
+
+**Relembre:** A peça chega aos materiais do jogo com o nome minha-peca. Um bloco cria o objeto peca com esse modelo, e outro coloca o objeto em cima da base dourada.
+
+1. Se quiser ver a peça, abra o menu de três pontinhos e depois Modelos 3D: a minha-peca está lá. Clique em Fechar.
+2. Clique em Expandir, em cima do Estúdio. Encontre a área Ao iniciar e o bloco Colocar o objeto base.
+3. Abra Jogo 3D, depois Objetos e depois Criar. Arraste Criar o objeto com o modelo para logo abaixo de Colocar o objeto base.
+4. Clique em nave e escreva peca, sem cedilha. Clique em modelo e escolha minha-peca. Troque o tamanho 1 por 2.
+5. Abra Jogo 3D, depois Objetos e depois Posição, giro e tamanho. Arraste Colocar o objeto para logo abaixo do bloco da peça.
+6. Clique em caixa e escolha peca. Escreva 4 no x, 1 no y e -3 no z.
+
+**Teste:** Clique em Rodar de novo: a sua peça aparece em cima da base dourada. Leve o herói até ela com as setas. Depois clique em Verificar projeto.
+
+**Se não funcionar:** Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em Enviar meu modelo e abra esta aula de novo.
+
+## 4. Desafio extra: o herói acha a peça (Aula 2)
+
+**Relembre:** Um encontro faz alguma coisa quando dois objetos se encostam. Aqui, quando o herói encosta na peça, a mensagem do canto muda.
+
+1. Abra Jogo 3D e depois Encostar. Arraste Quando encostar para a área Quando acontecer.
+2. No primeiro nome, escolha heroi. No segundo, escolha peca.
+3. Abra Jogo 3D, depois Placar, vida e telas, e depois Na tela. Arraste Escrever na tela para dentro do encontro.
+4. Deixe o canto de cima, à esquerda, e escreva uma mensagem sua, como Achei a minha peça!
+
+**Teste:** Clique em Rodar de novo e leve o herói até a peça: a mensagem do canto muda.
+
+**Se não funcionar:** Se a mensagem não mudar, confira se os nomes do encontro são heroi e peca, e se o Escrever na tela está dentro do encontro.
+
+## Entrega
+
+Na Aula 1, clique em Guardar agora, em Enviar meu modelo e confirme em Enviar. Quando aparecer Modelo enviado!, clique em Concluir aula. Na Aula 2, teste o jogo e clique em Verificar projeto. Corrija o que faltar, clique em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, siga para a próxima parte. Quer outra peça? Volte à Aula 1, mude a peça e clique em Enviar de novo: na próxima vez que você abrir a Aula 2, o jogo vem com a peça nova.

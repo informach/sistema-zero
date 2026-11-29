@@ -101,8 +101,8 @@ test('quem recebe e responde é a equipe também nas notas e nos planos de víde
 })
 
 describe('linguagem comum nos cursos', () => {
-  test('as 68 aulas usam os mesmos rótulos de tela para os dois públicos', () => {
-    expect(manifestos.length).toBe(68)
+  test('as 70 aulas usam os mesmos rótulos de tela para os dois públicos', () => {
+    expect(manifestos.length).toBe(70)
     const antigos = manifestos.flatMap(({ nome, manifesto }) =>
       textosVisiveis(manifesto)
         .filter(({ texto }) => PALAVRAS_DA_ESCOLA.test(texto))

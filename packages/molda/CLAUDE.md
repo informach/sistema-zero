@@ -29,6 +29,10 @@ modelo, a faixa de ferramentas e o teto de triângulos; o documento nasce no nav
   `readOnly` = todas as famílias trancadas (a trava de autoria, não um visualizador). O contador
   "N de M triângulos" e o aviso de teto ficam acima da oficina; quem recusa é o servidor.
 - `SceneWorkshopHost` ganhou `exitable?` (default `true`) e `onEditorChange?`.
+- `./lesson` também exporta `readLessonSceneDraft(namespace, id)` e
+  `replaceLessonSceneDraft(namespace, document)` (`src/lesson/lessonStore.ts`): o host (rascunho da
+  conta, "outra versão") lê e troca o modelo do banco do bloco. ⚠️ Só com o `<MoldaLesson>` daquele
+  banco desmontado. Teste: `lesson/lessonStore.test.ts`.
 - Testes: `lesson/sceneDocument.test.ts`, `lesson/MoldaLesson.test.tsx` (fake-indexeddb, sem
   WebGL) e `lesson/core-conformance.test.ts` (as cópias do core, lidas por caminho relativo).
   `src/lesson` está no lote `test:3`.

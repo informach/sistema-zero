@@ -63,8 +63,10 @@ import type {
   LessonDetailView,
   MissionClaimResult,
   MissionsMeView,
+  MoldaSubmissionResultView,
   MyCourseView,
   MySubscriptionView,
+  OwnMoldaSubmissionView,
   OwnPintaSubmissionView,
   Paginated,
   ParentReportPrefsView,
@@ -1564,6 +1566,41 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
     ): Promise<GatewayResponse<OwnPintaSubmissionView>> {
       return gw.gatewayFetch(
         `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/pinta-carryover`,
+        { method: 'GET' },
+      )
+    },
+
+    /** Entrega o MODELO 3D do bloco de Molda (`sceneToJson`, com recado opcional). */
+    submitMoldaModel(
+      lessonId: string,
+      blockId: string,
+      scene: unknown,
+      message?: string,
+      fingerprint?: string,
+      /** O recado veio da fala transcrita (o Admin mostra o chip "falado"). */
+      messageSpoken?: boolean,
+    ): Promise<GatewayResponse<MoldaSubmissionResultView>> {
+      return gw.gatewayFetch(
+        `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/molda-submission`,
+        {
+          method: 'POST',
+          body: {
+            scene,
+            ...(message ? { message } : {}),
+            ...(message && messageSpoken ? { messageSpoken: true } : {}),
+            ...(fingerprint ? { fingerprint } : {}),
+          },
+        },
+      )
+    },
+
+    /** Modelo que a criança ENVIOU neste bloco de Molda. `null` se nunca enviou. */
+    getOwnMoldaSubmission(
+      lessonId: string,
+      blockId: string,
+    ): Promise<GatewayResponse<OwnMoldaSubmissionView>> {
+      return gw.gatewayFetch(
+        `/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/molda-submission`,
         { method: 'GET' },
       )
     },

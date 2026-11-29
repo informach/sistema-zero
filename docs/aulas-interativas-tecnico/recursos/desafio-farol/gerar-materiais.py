@@ -27,6 +27,8 @@ def main():
         'jardim-secreto': 'docs/aulas-interativas/faisca/o-jardim-secreto/passo-a-passo-do-projeto.pdf',
         # O extra do Construtor "A Tartaruga" (29/11/2026), o primeiro curso em Python.
         'a-tartaruga': 'docs/aulas-interativas/construtor/a-tartaruga/passo-a-passo-do-projeto.pdf',
+        # O extra do Construtor "Minha primeira peça" (29/11/2026), o primeiro contato com o Molda.
+        'minha-primeira-peca': 'docs/aulas-interativas/construtor/minha-primeira-peca/passo-a-passo-do-projeto.pdf',
     }
     if curso != 'desafio-farol' and curso not in outros:
         raise SystemExit(f'Curso desconhecido: {curso}')

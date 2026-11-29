@@ -1,0 +1,646 @@
+{
+  "formatVersion": 2,
+  "projectTools": [],
+  "id": "minha-peca-inicio",
+  "name": "Minha peça no jogo",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "mode": "blocks",
+  "files": {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Minha peça no jogo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+    "style.css": "",
+    "script.js": "SZGame3D.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame3D.restart());\n  // Ao iniciar\n  const cena = SZGame3D.createFullscreenScene(\"#7dd3fc\");\n  const chao = SZGame3D.createBlock(cena, { width: 20, height: 1, depth: 14, color: \"#4ade80\" });\n  SZGame3D.setPosition(chao, 0, -0.5, 0);\n  const base = SZGame3D.createBlock(cena, { width: 2.4, height: 0.1, depth: 2.4, color: \"#fbbf24\" });\n  SZGame3D.setPosition(base, 4, 0.05, -3);\n  const heroi = SZGame3D.createModelFile(cena, \"heroi-do-molda\", 2);\n  SZGame3D.setPosition(heroi, 0, 1.5, 0);\n  SZGame3D.walkArea(heroi, -9.5, 9.5, -6.5, 6.5);\n  SZGame3D.walkAnimations(heroi, \"Acenar\", \"Esticar\");\n  SZGame3D.frameScene(cena, 20, 6, 14);\n  SZGame3D.hudText(\"top-left\", \"Setas ou WASD: andar. Espaço: pular.\");\n  // Quando acontecer\n  SZGame3D.onKey(\"Space\", () => {\n    SZGame3D.jump(heroi, 6);\n    SZGame3D.playEffect(\"jump\");\n  });\n  // Enquanto estiver rodando\n  SZGame3D.animate(cena, () => {\n    SZGame3D.topDown(heroi, 4);\n    SZGame3D.applyGravity(heroi, chao);\n  });\n});\n"
+  },
+  "extraFiles": [],
+  "assets": [
+    {
+      "id": "example-heroi-do-molda",
+      "name": "heroi-do-molda",
+      "kind": "model3d",
+      "dataUrl": "data:model/gltf-binary;base64,Z2xURgIAAAAsKQAAfCYAAEpTT057ImFzc2V0Ijp7InZlcnNpb24iOiIyLjAiLCJnZW5lcmF0b3IiOiJNb2xkYSJ9LCJzY2VuZSI6MCwic2NlbmVzIjpbeyJuYW1lIjoiUGVyc29uYWdlbSBjb20gcGVzb3MiLCJub2RlcyI6WzAsOSwxOF19XSwibm9kZXMiOlt7Im5hbWUiOiJFc3F1ZWxldG9zIiwidHJhbnNsYXRpb24iOlswLDAsMF0sInJvdGF0aW9uIjpbMCwwLDAsMV0sInNjYWxlIjpbMSwxLDFdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJtb2xkYS1zdHVkaW8tc2tpbi1jb250cmFjdCIsInJvbGUiOiJza2luLXJvb3QifX0sImNoaWxkcmVuIjpbMV19LHsibmFtZSI6IkNvcnBvIFtiYXNlIDFdIiwidHJhbnNsYXRpb24iOlszLDIsLTFdLCJyb3RhdGlvbiI6Wy0wLjAwNTM0MjE2NjE0MTkzNjU1MjUsLTAuMDE2Mzg3MDQ0ODQwNzE2NTczLDAuMDgwMTAwMDQ3NDA1NzIwOTgsMC45OTY2Mzc4MDIwMjYzNDM4XSwic2NhbGUiOlstMi4wMjUyOTYxODE2NzAzNDYsMS40ODM3NTUxNDg0Mjc0NDU2LDAuOTk4MzIxNjA5NTE1OTc1Nl0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InJpZyIsInJvbGUiOiJiYXNlIn19LCJjaGlsZHJlbiI6WzJdfSx7Im5hbWUiOiJDb3JwbyIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAuMDA2Mjk5MzcyOTAwNDQ2MjMxLC0wLjAzMzEwNzIyNzUyODY4MzQyLDAuMTA4Mzk3NTU5MjQ5OTIyNjMsMC45OTM1MzYyMDg5NzAzMDQ1XSwic2NhbGUiOlsxLDEsMV0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InJpZyIsInJvbGUiOiJub2RlIn19LCJjaGlsZHJlbiI6WzMsNV19LHsibmFtZSI6ImNvcnBvIFtiYXNlIDFdIiwidHJhbnNsYXRpb24iOlsxLC0yLDNdLCJyb3RhdGlvbiI6WzAuMDMzNDA4MjI0MDQyNDYxMzQsLTAuNDU0MTg0MDM3NjUxNDIyOTYsLTAuMDk1MTI0MzEwNDg1NjE2MjUsMC44ODUxODQ3OTIwNDI2NjQ5XSwic2NhbGUiOlswLjk3NDc2NjUzODk1NDM3MjUsMS41MzE3MTA3MTg3NDIwMjU0LDEuMDA0NjQ3OTMyNjczNzgyXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoicGFydC0wIiwicm9sZSI6ImJhc2UifX0sImNoaWxkcmVuIjpbNF19LHsibmFtZSI6ImNvcnBvIiwidHJhbnNsYXRpb24iOlswLDAsMF0sInJvdGF0aW9uIjpbLTAuMDc5ODQwMzg5NzgxMTIyMTIsMC40NDY4Mzg2NDMyMDU3NDk2LDAuMDkxMDkyNzQ3NDY2MzU4OCwwLjg4NjM3NjI0NjU1NDg1NTRdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoicGFydC0wIiwicm9sZSI6Im5vZGUifX0sImNoaWxkcmVuIjpbMjddfSx7Im5hbWUiOiJCcmHDp28gW2Jhc2UgMV0iLCJ0cmFuc2xhdGlvbiI6WzAsMSwwXSwicm90YXRpb24iOlswLDAsMCwxXSwic2NhbGUiOlsxLDEsMV0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InVwcGVyIiwicm9sZSI6ImJhc2UifX0sImNoaWxkcmVuIjpbNl19LHsibmFtZSI6IkJyYcOnbyIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoidXBwZXIiLCJyb2xlIjoibm9kZSJ9fSwiY2hpbGRyZW4iOls3XX0seyJuYW1lIjoiQW50ZWJyYcOnbyBbYmFzZSAxXSIsInRyYW5zbGF0aW9uIjpbMCwxLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoibG93ZXIiLCJyb2xlIjoiYmFzZSJ9fSwiY2hpbGRyZW4iOls4XX0seyJuYW1lIjoiQW50ZWJyYcOnbyIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoibG93ZXIiLCJyb2xlIjoibm9kZSJ9fX0seyJuYW1lIjoiRXNwZWxobyIsInRyYW5zbGF0aW9uIjpbNCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6Wy0xLDEsMV0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6Im1pcnJvci14Iiwicm9sZSI6InJlZmxlY3Rpb24ifX0sImNoaWxkcmVuIjpbMTBdfSx7Im5hbWUiOiJDb3JwbyBbYmFzZSAxXSIsInRyYW5zbGF0aW9uIjpbMywyLC0xXSwicm90YXRpb24iOlstMC4wMDUzNDIxNjYxNDE5MzY1NTI1LC0wLjAxNjM4NzA0NDg0MDcxNjU3MywwLjA4MDEwMDA0NzQwNTcyMDk4LDAuOTk2NjM3ODAyMDI2MzQzOF0sInNjYWxlIjpbLTIuMDI1Mjk2MTgxNjcwMzQ2LDEuNDgzNzU1MTQ4NDI3NDQ1NiwwLjk5ODMyMTYwOTUxNTk3NTZdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJyaWciLCJyb2xlIjoiYmFzZSJ9fSwiY2hpbGRyZW4iOlsxMV19LHsibmFtZSI6IkNvcnBvIiwidHJhbnNsYXRpb24iOlswLDAsMF0sInJvdGF0aW9uIjpbMC4wMDYyOTkzNzI5MDA0NDYyMzEsLTAuMDMzMTA3MjI3NTI4NjgzNDIsMC4xMDgzOTc1NTkyNDk5MjI2MywwLjk5MzUzNjIwODk3MDMwNDVdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoicmlnIiwicm9sZSI6Im1pcnJvci1hbmNlc3RvciJ9fSwiY2hpbGRyZW4iOlsxMiwxNl19LHsibmFtZSI6IkJyYcOnbyBbYmFzZSAxXSIsInRyYW5zbGF0aW9uIjpbMCwxLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoidXBwZXIiLCJyb2xlIjoiYmFzZSJ9fSwiY2hpbGRyZW4iOlsxM119LHsibmFtZSI6IkJyYcOnbyIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoidXBwZXIiLCJyb2xlIjoibWlycm9yLWFuY2VzdG9yIn19LCJjaGlsZHJlbiI6WzE0XX0seyJuYW1lIjoiQW50ZWJyYcOnbyBbYmFzZSAxXSIsInRyYW5zbGF0aW9uIjpbMCwxLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoibG93ZXIiLCJyb2xlIjoiYmFzZSJ9fSwiY2hpbGRyZW4iOlsxNV19LHsibmFtZSI6IkFudGVicmHDp28iLCJ0cmFuc2xhdGlvbiI6WzAsMCwwXSwicm90YXRpb24iOlswLDAsMCwxXSwic2NhbGUiOlsxLDEsMV0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6Imxvd2VyIiwicm9sZSI6Im1pcnJvci1hbmNlc3RvciJ9fX0seyJuYW1lIjoiY29ycG8gW2Jhc2UgMV0iLCJ0cmFuc2xhdGlvbiI6WzEsLTIsM10sInJvdGF0aW9uIjpbMC4wMzM0MDgyMjQwNDI0NjEzNCwtMC40NTQxODQwMzc2NTE0MjI5NiwtMC4wOTUxMjQzMTA0ODU2MTYyNSwwLjg4NTE4NDc5MjA0MjY2NDldLCJzY2FsZSI6WzAuOTc0NzY2NTM4OTU0MzcyNSwxLjUzMTcxMDcxODc0MjAyNTQsMS4wMDQ2NDc5MzI2NzM3ODJdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJwYXJ0LTAiLCJyb2xlIjoiYmFzZSJ9fSwiY2hpbGRyZW4iOlsxN119LHsibmFtZSI6ImNvcnBvIiwidHJhbnNsYXRpb24iOlswLDAsMF0sInJvdGF0aW9uIjpbLTAuMDc5ODQwMzg5NzgxMTIyMTIsMC40NDY4Mzg2NDMyMDU3NDk2LDAuMDkxMDkyNzQ3NDY2MzU4OCwwLjg4NjM3NjI0NjU1NDg1NTRdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoicGFydC0wIiwicm9sZSI6Im1pcnJvci1hbmNlc3RvciJ9fSwiY2hpbGRyZW4iOlsyOF19LHsibmFtZSI6IkVzcGVsaG8iLCJ0cmFuc2xhdGlvbiI6WzAsMCwtMl0sInJvdGF0aW9uIjpbMCwwLDAsMV0sInNjYWxlIjpbMSwxLC0xXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoibWlycm9yLXoiLCJyb2xlIjoicmVmbGVjdGlvbiJ9fSwiY2hpbGRyZW4iOlsxOV19LHsibmFtZSI6IkNvcnBvIFtiYXNlIDFdIiwidHJhbnNsYXRpb24iOlszLDIsLTFdLCJyb3RhdGlvbiI6Wy0wLjAwNTM0MjE2NjE0MTkzNjU1MjUsLTAuMDE2Mzg3MDQ0ODQwNzE2NTczLDAuMDgwMTAwMDQ3NDA1NzIwOTgsMC45OTY2Mzc4MDIwMjYzNDM4XSwic2NhbGUiOlstMi4wMjUyOTYxODE2NzAzNDYsMS40ODM3NTUxNDg0Mjc0NDU2LDAuOTk4MzIxNjA5NTE1OTc1Nl0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InJpZyIsInJvbGUiOiJiYXNlIn19LCJjaGlsZHJlbiI6WzIwXX0seyJuYW1lIjoiQ29ycG8iLCJ0cmFuc2xhdGlvbiI6WzAsMCwwXSwicm90YXRpb24iOlswLjAwNjI5OTM3MjkwMDQ0NjIzMSwtMC4wMzMxMDcyMjc1Mjg2ODM0MiwwLjEwODM5NzU1OTI0OTkyMjYzLDAuOTkzNTM2MjA4OTcwMzA0NV0sInNjYWxlIjpbMSwxLDFdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJyaWciLCJyb2xlIjoibWlycm9yLWFuY2VzdG9yIn19LCJjaGlsZHJlbiI6WzIxLDI1XX0seyJuYW1lIjoiQnJhw6dvIFtiYXNlIDFdIiwidHJhbnNsYXRpb24iOlswLDEsMF0sInJvdGF0aW9uIjpbMCwwLDAsMV0sInNjYWxlIjpbMSwxLDFdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJ1cHBlciIsInJvbGUiOiJiYXNlIn19LCJjaGlsZHJlbiI6WzIyXX0seyJuYW1lIjoiQnJhw6dvIiwidHJhbnNsYXRpb24iOlswLDAsMF0sInJvdGF0aW9uIjpbMCwwLDAsMV0sInNjYWxlIjpbMSwxLDFdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJ1cHBlciIsInJvbGUiOiJtaXJyb3ItYW5jZXN0b3IifX0sImNoaWxkcmVuIjpbMjNdfSx7Im5hbWUiOiJBbnRlYnJhw6dvIFtiYXNlIDFdIiwidHJhbnNsYXRpb24iOlswLDEsMF0sInJvdGF0aW9uIjpbMCwwLDAsMV0sInNjYWxlIjpbMSwxLDFdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJsb3dlciIsInJvbGUiOiJiYXNlIn19LCJjaGlsZHJlbiI6WzI0XX0seyJuYW1lIjoiQW50ZWJyYcOnbyIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoibG93ZXIiLCJyb2xlIjoibWlycm9yLWFuY2VzdG9yIn19fSx7Im5hbWUiOiJjb3JwbyBbYmFzZSAxXSIsInRyYW5zbGF0aW9uIjpbMSwtMiwzXSwicm90YXRpb24iOlswLjAzMzQwODIyNDA0MjQ2MTM0LC0wLjQ1NDE4NDAzNzY1MTQyMjk2LC0wLjA5NTEyNDMxMDQ4NTYxNjI1LDAuODg1MTg0NzkyMDQyNjY0OV0sInNjYWxlIjpbMC45NzQ3NjY1Mzg5NTQzNzI1LDEuNTMxNzEwNzE4NzQyMDI1NCwxLjAwNDY0NzkzMjY3Mzc4Ml0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InBhcnQtMCIsInJvbGUiOiJiYXNlIn19LCJjaGlsZHJlbiI6WzI2XX0seyJuYW1lIjoiY29ycG8iLCJ0cmFuc2xhdGlvbiI6WzAsMCwwXSwicm90YXRpb24iOlstMC4wNzk4NDAzODk3ODExMjIxMiwwLjQ0NjgzODY0MzIwNTc0OTYsMC4wOTEwOTI3NDc0NjYzNTg4LDAuODg2Mzc2MjQ2NTU0ODU1NF0sInNjYWxlIjpbMSwxLDFdLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJwYXJ0LTAiLCJyb2xlIjoibWlycm9yLWFuY2VzdG9yIn19LCJjaGlsZHJlbiI6WzI5XX0seyJuYW1lIjoiY29ycG8iLCJ0cmFuc2xhdGlvbiI6WzAsMCwwXSwicm90YXRpb24iOlswLDAsMCwxXSwic2NhbGUiOlsxLDEsMV0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InBhcnQtMCIsInJvbGUiOiJza2luLWRyYXcifX0sIm1lc2giOjAsInNraW4iOjB9LHsibmFtZSI6IkVzcGVsaG8gWCIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoicGFydC0wIiwicm9sZSI6InNraW4tZHJhdyIsIm1pcnJvcklkIjoibWlycm9yLXgifX0sIm1lc2giOjAsInNraW4iOjF9LHsibmFtZSI6IkVzcGVsaG8gWiIsInRyYW5zbGF0aW9uIjpbMCwwLDBdLCJyb3RhdGlvbiI6WzAsMCwwLDFdLCJzY2FsZSI6WzEsMSwxXSwiZXh0cmFzIjp7Im1vbGRhIjp7InNvdXJjZUlkIjoicGFydC0wIiwicm9sZSI6InNraW4tZHJhdyIsIm1pcnJvcklkIjoibWlycm9yLXoifX0sIm1lc2giOjAsInNraW4iOjJ9XSwibWVzaGVzIjpbeyJuYW1lIjoiY29ycG8iLCJwcmltaXRpdmVzIjpbeyJhdHRyaWJ1dGVzIjp7IlBPU0lUSU9OIjowLCJOT1JNQUwiOjEsIlRFWENPT1JEXzAiOjIsIkpPSU5UU18wIjo1LCJXRUlHSFRTXzAiOjZ9LCJpbmRpY2VzIjozLCJtYXRlcmlhbCI6MCwibW9kZSI6NH1dfV0sInNraW5zIjpbeyJuYW1lIjoiQnJhw6dvIG1hY2lvIiwiam9pbnRzIjpbNiw4XSwic2tlbGV0b24iOjAsImludmVyc2VCaW5kTWF0cmljZXMiOjQsImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InNraW4ifX19LHsibmFtZSI6IkJyYcOnbyBtYWNpbyIsImpvaW50cyI6WzEzLDE1XSwic2tlbGV0b24iOjksImludmVyc2VCaW5kTWF0cmljZXMiOjQsImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InNraW4ifX19LHsibmFtZSI6IkJyYcOnbyBtYWNpbyIsImpvaW50cyI6WzIyLDI0XSwic2tlbGV0b24iOjE4LCJpbnZlcnNlQmluZE1hdHJpY2VzIjo0LCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJza2luIn19fV0sImFuaW1hdGlvbnMiOlt7Im5hbWUiOiJBY2VuYXIiLCJjaGFubmVscyI6W3sic2FtcGxlciI6MCwidGFyZ2V0Ijp7Im5vZGUiOjYsInBhdGgiOiJ0cmFuc2xhdGlvbiJ9fSx7InNhbXBsZXIiOjAsInRhcmdldCI6eyJub2RlIjoxMywicGF0aCI6InRyYW5zbGF0aW9uIn19LHsic2FtcGxlciI6MCwidGFyZ2V0Ijp7Im5vZGUiOjIyLCJwYXRoIjoidHJhbnNsYXRpb24ifX0seyJzYW1wbGVyIjoxLCJ0YXJnZXQiOnsibm9kZSI6OCwicGF0aCI6InJvdGF0aW9uIn19LHsic2FtcGxlciI6MSwidGFyZ2V0Ijp7Im5vZGUiOjE1LCJwYXRoIjoicm90YXRpb24ifX0seyJzYW1wbGVyIjoxLCJ0YXJnZXQiOnsibm9kZSI6MjQsInBhdGgiOiJyb3RhdGlvbiJ9fV0sInNhbXBsZXJzIjpbeyJpbnB1dCI6Nywib3V0cHV0Ijo4LCJpbnRlcnBvbGF0aW9uIjoiQ1VCSUNTUExJTkUifSx7ImlucHV0Ijo5LCJvdXRwdXQiOjEwLCJpbnRlcnBvbGF0aW9uIjoiTElORUFSIn1dLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJ3YXZlIiwiZHVyYXRpb24iOjEsImZwcyI6MzAsImxvb3AiOmZhbHNlLCJzcGFjZSI6ImxvY2FsLWRlbHRhIn19fSx7Im5hbWUiOiJFc3RpY2FyIiwiY2hhbm5lbHMiOlt7InNhbXBsZXIiOjAsInRhcmdldCI6eyJub2RlIjo1LCJwYXRoIjoidHJhbnNsYXRpb24ifX0seyJzYW1wbGVyIjowLCJ0YXJnZXQiOnsibm9kZSI6MTIsInBhdGgiOiJ0cmFuc2xhdGlvbiJ9fSx7InNhbXBsZXIiOjAsInRhcmdldCI6eyJub2RlIjoyMSwicGF0aCI6InRyYW5zbGF0aW9uIn19LHsic2FtcGxlciI6MSwidGFyZ2V0Ijp7Im5vZGUiOjcsInBhdGgiOiJzY2FsZSJ9fSx7InNhbXBsZXIiOjEsInRhcmdldCI6eyJub2RlIjoxNCwicGF0aCI6InNjYWxlIn19LHsic2FtcGxlciI6MSwidGFyZ2V0Ijp7Im5vZGUiOjIzLCJwYXRoIjoic2NhbGUifX1dLCJzYW1wbGVycyI6W3siaW5wdXQiOjExLCJvdXRwdXQiOjEyLCJpbnRlcnBvbGF0aW9uIjoiTElORUFSIn0seyJpbnB1dCI6MTMsIm91dHB1dCI6MTQsImludGVycG9sYXRpb24iOiJMSU5FQVIifV0sImV4dHJhcyI6eyJtb2xkYSI6eyJzb3VyY2VJZCI6InN0cmV0Y2giLCJkdXJhdGlvbiI6MSwiZnBzIjoyNCwibG9vcCI6dHJ1ZSwic3BhY2UiOiJsb2NhbCJ9fX1dLCJtYXRlcmlhbHMiOlt7Im5hbWUiOiJNYXRlcmlhbCIsInBick1ldGFsbGljUm91Z2huZXNzIjp7ImJhc2VDb2xvckZhY3RvciI6WzAuMDMzMTA0NzY2NTcwODg1MDU1LDAuMTMyODY4MzIxNTUzODE3OTgsMC42MDM4MjczMzg4NTUzMzc4LDFdLCJtZXRhbGxpY0ZhY3RvciI6MCwicm91Z2huZXNzRmFjdG9yIjoxfSwiYWxwaGFNb2RlIjoiT1BBUVVFIiwiZG91YmxlU2lkZWQiOmZhbHNlfV0sImFjY2Vzc29ycyI6W3siYnVmZmVyVmlldyI6MCwiY29tcG9uZW50VHlwZSI6NTEyNiwidHlwZSI6IlZFQzMiLCJjb3VudCI6NiwibWluIjpbMCwwLDBdLCJtYXgiOlswLjI1LDAuMjUsMF19LHsiYnVmZmVyVmlldyI6MSwiY29tcG9uZW50VHlwZSI6NTEyNiwidHlwZSI6IlZFQzMiLCJjb3VudCI6Nn0seyJidWZmZXJWaWV3IjoyLCJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiVkVDMiIsImNvdW50Ijo2fSx7ImJ1ZmZlclZpZXciOjMsImNvbXBvbmVudFR5cGUiOjUxMjMsInR5cGUiOiJTQ0FMQVIiLCJjb3VudCI6Nn0seyJidWZmZXJWaWV3Ijo0LCJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiTUFUNCIsImNvdW50IjoyfSx7ImJ1ZmZlclZpZXciOjUsImNvbXBvbmVudFR5cGUiOjUxMjMsInR5cGUiOiJWRUM0IiwiY291bnQiOjZ9LHsiYnVmZmVyVmlldyI6NiwiY29tcG9uZW50VHlwZSI6NTEyNiwidHlwZSI6IlZFQzQiLCJjb3VudCI6Nn0seyJidWZmZXJWaWV3Ijo3LCJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiU0NBTEFSIiwiY291bnQiOjIsIm1pbiI6WzBdLCJtYXgiOlsxXX0seyJidWZmZXJWaWV3Ijo4LCJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiVkVDMyIsImNvdW50Ijo2fSx7ImJ1ZmZlclZpZXciOjksImNvbXBvbmVudFR5cGUiOjUxMjYsInR5cGUiOiJTQ0FMQVIiLCJjb3VudCI6MiwibWluIjpbMF0sIm1heCI6WzFdfSx7ImJ1ZmZlclZpZXciOjEwLCJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiVkVDNCIsImNvdW50IjoyfSx7ImJ1ZmZlclZpZXciOjExLCJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiU0NBTEFSIiwiY291bnQiOjIsIm1pbiI6WzBdLCJtYXgiOlsxXX0seyJidWZmZXJWaWV3IjoxMiwiY29tcG9uZW50VHlwZSI6NTEyNiwidHlwZSI6IlZFQzMiLCJjb3VudCI6Mn0seyJidWZmZXJWaWV3IjoxMywiY29tcG9uZW50VHlwZSI6NTEyNiwidHlwZSI6IlNDQUxBUiIsImNvdW50IjoyLCJtaW4iOlswXSwibWF4IjpbMV19LHsiYnVmZmVyVmlldyI6MTQsImNvbXBvbmVudFR5cGUiOjUxMjYsInR5cGUiOiJWRUMzIiwiY291bnQiOjJ9XSwiYnVmZmVyVmlld3MiOlt7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6MCwiYnl0ZUxlbmd0aCI6NzIsInRhcmdldCI6MzQ5NjJ9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0Ijo3MiwiYnl0ZUxlbmd0aCI6NzIsInRhcmdldCI6MzQ5NjJ9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0IjoxNDQsImJ5dGVMZW5ndGgiOjQ4LCJ0YXJnZXQiOjM0OTYyfSx7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6MTkyLCJieXRlTGVuZ3RoIjoxMiwidGFyZ2V0IjozNDk2M30seyJidWZmZXIiOjAsImJ5dGVPZmZzZXQiOjIwNCwiYnl0ZUxlbmd0aCI6MTI4fSx7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6MzMyLCJieXRlTGVuZ3RoIjo0OCwidGFyZ2V0IjozNDk2Mn0seyJidWZmZXIiOjAsImJ5dGVPZmZzZXQiOjM4MCwiYnl0ZUxlbmd0aCI6OTYsInRhcmdldCI6MzQ5NjJ9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0Ijo0NzYsImJ5dGVMZW5ndGgiOjh9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0Ijo0ODQsImJ5dGVMZW5ndGgiOjcyfSx7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6NTU2LCJieXRlTGVuZ3RoIjo4fSx7ImJ1ZmZlciI6MCwiYnl0ZU9mZnNldCI6NTY0LCJieXRlTGVuZ3RoIjozMn0seyJidWZmZXIiOjAsImJ5dGVPZmZzZXQiOjU5NiwiYnl0ZUxlbmd0aCI6OH0seyJidWZmZXIiOjAsImJ5dGVPZmZzZXQiOjYwNCwiYnl0ZUxlbmd0aCI6MjR9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0Ijo2MjgsImJ5dGVMZW5ndGgiOjh9LHsiYnVmZmVyIjowLCJieXRlT2Zmc2V0Ijo2MzYsImJ5dGVMZW5ndGgiOjI0fV0sImJ1ZmZlcnMiOlt7ImJ5dGVMZW5ndGgiOjY2MH1dLCJleHRyYXMiOnsibW9sZGEiOnsic291cmNlSWQiOiJtb2xkYS1zdHVkaW8tc2tpbi1jb250cmFjdCIsImZvcm1hdFZlcnNpb24iOjJ9fX2UAgAAQklOAAAAAAAAAAAAAAAAAAAAgD4AAAAAAAAAAAAAgD4AAIA+AAAAAAAAAAAAAAAAAAAAAAAAgD4AAIA+AAAAAAAAAAAAAIA+AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAAQACAAMABAAFAAAAgD8AAAAAAAAAAAAAAAAAAAA+AADAPwAAAAAAAAAAAAAAI83MTD4AAIA/AAAAAAAAgD8AAEDAAABAQAAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAPgAAwD8AAAAAAAAAAAAAACPNzEw+AACAPwAAAAAAAIA/AACAwAAAQEAAAIA/AAABAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAgD8AAAAAAAAAAKuqqj6rqio/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAAACrqio/q6qqPgAAAAAAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAPwAAgL4AAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8aALM+SO2MPrcpS75rkF8/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIC/AAAAQAAAgD8AAAAAAACAPwAAgD8AAIA/AACAPwAAAAAAAMA/AACAPw==",
+      "originalFileName": "heroi-do-molda.glb",
+      "source": "library",
+      "libId": "example-heroi-do-molda"
+    }
+  ],
+  "ir": {
+    "version": 2,
+    "html": [],
+    "css": [],
+    "behavior": {
+      "start": [
+        {
+          "type": "g3d:createFullscreenScene",
+          "varName": "cena",
+          "bg": "#7dd3fc"
+        },
+        {
+          "type": "g3d:createBlock",
+          "varName": "chao",
+          "worldVar": "cena",
+          "width": {
+            "type": "num",
+            "value": 20
+          },
+          "height": {
+            "type": "num",
+            "value": 1
+          },
+          "depth": {
+            "type": "num",
+            "value": 14
+          },
+          "color": "#4ade80"
+        },
+        {
+          "type": "g3d:setPosition",
+          "objVar": "chao",
+          "x": {
+            "type": "num",
+            "value": 0
+          },
+          "y": {
+            "type": "num",
+            "value": -0.5
+          },
+          "z": {
+            "type": "num",
+            "value": 0
+          }
+        },
+        {
+          "type": "g3d:createBlock",
+          "varName": "base",
+          "worldVar": "cena",
+          "width": {
+            "type": "num",
+            "value": 2.4
+          },
+          "height": {
+            "type": "num",
+            "value": 0.1
+          },
+          "depth": {
+            "type": "num",
+            "value": 2.4
+          },
+          "color": "#fbbf24"
+        },
+        {
+          "type": "g3d:setPosition",
+          "objVar": "base",
+          "x": {
+            "type": "num",
+            "value": 4
+          },
+          "y": {
+            "type": "num",
+            "value": 0.05
+          },
+          "z": {
+            "type": "num",
+            "value": -3
+          }
+        },
+        {
+          "type": "g3d:createModelFile",
+          "varName": "heroi",
+          "worldVar": "cena",
+          "asset": "heroi-do-molda",
+          "size": {
+            "type": "num",
+            "value": 2
+          }
+        },
+        {
+          "type": "g3d:setPosition",
+          "objVar": "heroi",
+          "x": {
+            "type": "num",
+            "value": 0
+          },
+          "y": {
+            "type": "num",
+            "value": 1.5
+          },
+          "z": {
+            "type": "num",
+            "value": 0
+          }
+        },
+        {
+          "type": "g3d:walkArea",
+          "objVar": "heroi",
+          "minX": {
+            "type": "num",
+            "value": -9.5
+          },
+          "maxX": {
+            "type": "num",
+            "value": 9.5
+          },
+          "minZ": {
+            "type": "num",
+            "value": -6.5
+          },
+          "maxZ": {
+            "type": "num",
+            "value": 6.5
+          }
+        },
+        {
+          "type": "g3d:walkAnimations",
+          "objVar": "heroi",
+          "idle": "Acenar",
+          "walking": "Esticar"
+        },
+        {
+          "type": "g3d:frameScene",
+          "worldVar": "cena",
+          "width": {
+            "type": "num",
+            "value": 20
+          },
+          "height": {
+            "type": "num",
+            "value": 6
+          },
+          "depth": {
+            "type": "num",
+            "value": 14
+          }
+        },
+        {
+          "type": "g3d:cornerText",
+          "corner": "top-left",
+          "text": {
+            "type": "str",
+            "value": "Setas ou WASD: andar. Espaço: pular."
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "g3d:onGame",
+          "event": "tecla",
+          "key": "Space",
+          "body": [
+            {
+              "type": "g3d:jump",
+              "objVar": "heroi",
+              "force": {
+                "type": "num",
+                "value": 6
+              }
+            },
+            {
+              "type": "g3d:playEffect",
+              "kind": "jump"
+            }
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "type": "g3d:animate",
+          "worldVar": "cena",
+          "body": [
+            {
+              "type": "g3d:topDown",
+              "objVar": "heroi",
+              "speed": {
+                "type": "num",
+                "value": 4
+              }
+            },
+            {
+              "type": "g3d:applyGravity",
+              "objVar": "heroi",
+              "groundVar": "chao"
+            }
+          ]
+        }
+      ]
+    },
+    "extensions": [
+      {
+        "extensionId": "game-3d"
+      }
+    ]
+  },
+  "blocksState": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "sz_frame_start",
+          "inputs": {
+            "CHILDREN": {
+              "block": {
+                "type": "sz_g3d_create_fullscreen_scene",
+                "fields": {
+                  "NAME": "cena",
+                  "BG": "#7dd3fc"
+                },
+                "next": {
+                  "block": {
+                    "type": "sz_g3d_create_block",
+                    "fields": {
+                      "NAME": "chao",
+                      "WORLD": "cena",
+                      "COLOR": "#4ade80"
+                    },
+                    "inputs": {
+                      "W": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 20
+                          }
+                        }
+                      },
+                      "H": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 1
+                          }
+                        }
+                      },
+                      "D": {
+                        "shadow": {
+                          "type": "sz_val_number",
+                          "fields": {
+                            "NUM": 14
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "sz_g3d_set_position",
+                        "fields": {
+                          "OBJ": "chao"
+                        },
+                        "inputs": {
+                          "X": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 0
+                              }
+                            }
+                          },
+                          "Y": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": -0.5
+                              }
+                            }
+                          },
+                          "Z": {
+                            "shadow": {
+                              "type": "sz_val_number",
+                              "fields": {
+                                "NUM": 0
+                              }
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "sz_g3d_create_block",
+                            "fields": {
+                              "NAME": "base",
+                              "WORLD": "cena",
+                              "COLOR": "#fbbf24"
+                            },
+                            "inputs": {
+                              "W": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 2.4
+                                  }
+                                }
+                              },
+                              "H": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 0.1
+                                  }
+                                }
+                              },
+                              "D": {
+                                "shadow": {
+                                  "type": "sz_val_number",
+                                  "fields": {
+                                    "NUM": 2.4
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "sz_g3d_set_position",
+                                "fields": {
+                                  "OBJ": "base"
+                                },
+                                "inputs": {
+                                  "X": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 4
+                                      }
+                                    }
+                                  },
+                                  "Y": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": 0.05
+                                      }
+                                    }
+                                  },
+                                  "Z": {
+                                    "shadow": {
+                                      "type": "sz_val_number",
+                                      "fields": {
+                                        "NUM": -3
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "sz_g3d_create_model_file",
+                                    "fields": {
+                                      "NAME": "heroi",
+                                      "MODEL": "heroi-do-molda",
+                                      "WORLD": "cena"
+                                    },
+                                    "inputs": {
+                                      "SIZE": {
+                                        "shadow": {
+                                          "type": "sz_val_number",
+                                          "fields": {
+                                            "NUM": 2
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "sz_g3d_set_position",
+                                        "fields": {
+                                          "OBJ": "heroi"
+                                        },
+                                        "inputs": {
+                                          "X": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          },
+                                          "Y": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": 1.5
+                                              }
+                                            }
+                                          },
+                                          "Z": {
+                                            "shadow": {
+                                              "type": "sz_val_number",
+                                              "fields": {
+                                                "NUM": 0
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "sz_g3d_walk_area",
+                                            "fields": {
+                                              "OBJ": "heroi"
+                                            },
+                                            "inputs": {
+                                              "MINX": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": -9.5
+                                                  }
+                                                }
+                                              },
+                                              "MAXX": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 9.5
+                                                  }
+                                                }
+                                              },
+                                              "MINZ": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": -6.5
+                                                  }
+                                                }
+                                              },
+                                              "MAXZ": {
+                                                "shadow": {
+                                                  "type": "sz_val_number",
+                                                  "fields": {
+                                                    "NUM": 6.5
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "sz_g3d_walk_animations",
+                                                "fields": {
+                                                  "OBJ": "heroi",
+                                                  "IDLE": "Acenar",
+                                                  "WALK": "Esticar"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "sz_g3d_frame_scene",
+                                                    "fields": {
+                                                      "WORLD": "cena"
+                                                    },
+                                                    "inputs": {
+                                                      "W": {
+                                                        "shadow": {
+                                                          "type": "sz_val_number",
+                                                          "fields": {
+                                                            "NUM": 20
+                                                          }
+                                                        }
+                                                      },
+                                                      "H": {
+                                                        "shadow": {
+                                                          "type": "sz_val_number",
+                                                          "fields": {
+                                                            "NUM": 6
+                                                          }
+                                                        }
+                                                      },
+                                                      "D": {
+                                                        "shadow": {
+                                                          "type": "sz_val_number",
+                                                          "fields": {
+                                                            "NUM": 14
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "sz_g3d_hud_text",
+                                                        "fields": {
+                                                          "CORNER": "top-left"
+                                                        },
+                                                        "inputs": {
+                                                          "TEXT": {
+                                                            "shadow": {
+                                                              "type": "sz_val_text",
+                                                              "fields": {
+                                                                "TEXT": "Setas ou WASD: andar. Espaço: pular."
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": 32,
+          "y": 392
+        },
+        {
+          "type": "sz_frame_events",
+          "inputs": {
+            "CHILDREN": {
+              "block": {
+                "type": "sz_g3d_on_key",
+                "fields": {
+                  "KEY": "Space"
+                },
+                "inputs": {
+                  "BODY": {
+                    "block": {
+                      "type": "sz_g3d_jump",
+                      "fields": {
+                        "OBJ": "heroi"
+                      },
+                      "inputs": {
+                        "FORCE": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "fields": {
+                              "NUM": 6
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_g3d_play_effect",
+                          "fields": {
+                            "KIND": "jump"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": 792,
+          "y": 392
+        },
+        {
+          "type": "sz_frame_loops",
+          "inputs": {
+            "CHILDREN": {
+              "block": {
+                "type": "sz_g3d_animate",
+                "fields": {
+                  "WORLD": "cena"
+                },
+                "inputs": {
+                  "BODY": {
+                    "block": {
+                      "type": "sz_g3d_top_down",
+                      "fields": {
+                        "OBJ": "heroi"
+                      },
+                      "inputs": {
+                        "SPEED": {
+                          "shadow": {
+                            "type": "sz_val_number",
+                            "fields": {
+                              "NUM": 4
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "sz_g3d_apply_gravity",
+                          "fields": {
+                            "OBJ": "heroi",
+                            "GROUND": "chao"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x": 1552,
+          "y": 392
+        }
+      ]
+    }
+  },
+  "installedExtensions": [
+    {
+      "id": "game-3d",
+      "version": "0.33.0",
+      "installedAt": 0
+    }
+  ]
+}

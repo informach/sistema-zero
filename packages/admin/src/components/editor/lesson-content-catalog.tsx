@@ -11,6 +11,7 @@ const descriptions: Record<LessonBlockKind, string> = {
   interactive: 'Escolher uma cena para explorar, demonstrar ou resolver uma atividade.',
   studio: 'Criar um jogo na aula ou receber um projeto da galeria.',
   pinta: 'Desenhar na aula ou receber desenhos da galeria.',
+  molda: 'Modelar um objeto 3D na aula, do zero ou a partir de um modelo pronto.',
   rich_text: 'Escrever e formatar texto, com imagens e links.',
   ebook: 'Ler o livro 3D (para baixar, inclua o PDF num bloco de materiais).',
   quiz: 'Criar perguntas, respostas, comentários e nota de aprovação.',
@@ -32,7 +33,7 @@ const descriptions: Record<LessonBlockKind, string> = {
 export function catalogKinds(audience: 'kids' | 'adult', live = false): LessonBlockKind[] {
   const preferred: LessonBlockKind[] =
     audience === 'kids'
-      ? ['video', 'dialogue', 'interactive', 'studio', 'pinta']
+      ? ['video', 'dialogue', 'interactive', 'studio', 'pinta', 'molda']
       : ['rich_text', 'video', 'interactive', 'studio', 'pinta']
   const ordered = [...preferred, ...LESSON_BLOCK_KINDS.filter((kind) => !preferred.includes(kind))]
   return live ? ordered.filter((kind) => kind !== 'video') : ordered
