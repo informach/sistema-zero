@@ -1,6 +1,6 @@
 {
   "target": "staging",
-  "candidateSource": "2b302de1a7801ffcbc14bbe3fa526fc3bf570eb6",
+  "candidateSource": "41b34cdf06301122f8806133df4fb627414ba54e",
   "environments": {
     "staging": {
       "runtime": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
@@ -22,5 +22,5 @@
     }
   },
   "mode": "full",
-  "purpose": "Green profile regression, signed APT policy and full three-engine/public-shell qualification"
+  "purpose": "Exact host iframe permissions/focus and protected-course executor; qualify unchanged product files from canonical candidate"
 }

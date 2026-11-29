@@ -1,172 +1,267 @@
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
-import fs from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
+import fs from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 
-assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Browser qualification runs only in GitHub Actions');
-const require = createRequire(new URL('../../../packages/studio/package.json', import.meta.url));
-const engines = require('@playwright/test');
-const core = await import('../../../.cache/lg07/operators/classic-shell.mjs');
-const request = JSON.parse(await fs.readFile(new URL('./request.json', import.meta.url), 'utf8'));
-const browserName = process.argv[2];
-assert.ok(['chromium', 'firefox', 'webkit'].includes(browserName));
-const target = request.target;
-assert.ok(['staging', 'production'].includes(target));
-const config = request.environments[target];
-const shellUrl = config.runtime + '/v1/classic-shell/1.html';
-const response = await fetch(shellUrl, { signal: AbortSignal.timeout(15000), redirect: 'error' });
-assert.equal(response.status, 200);
-const bytes = await response.text();
-assert.equal(bytes, core.buildClassicShellPage(config.origins), 'Published shell differs from canonical Core');
+assert.equal(
+  process.env.GITHUB_ACTIONS,
+  'true',
+  'Browser qualification runs only in GitHub Actions',
+)
+const require = createRequire(new URL('../../../packages/studio/package.json', import.meta.url))
+const engines = require('@playwright/test')
+const core = await import('../../../.cache/lg07/operators/classic-shell.mjs')
+const request = JSON.parse(await fs.readFile(new URL('./request.json', import.meta.url), 'utf8'))
+const browserName = process.argv[2]
+assert.ok(['chromium', 'firefox', 'webkit'].includes(browserName))
+const target = request.target
+assert.ok(['staging', 'production'].includes(target))
+const config = request.environments[target]
+const shellUrl = config.runtime + '/v1/classic-shell/1.html'
+const response = await fetch(shellUrl, { signal: AbortSignal.timeout(15000), redirect: 'error' })
+assert.equal(response.status, 200)
+const bytes = await response.text()
+assert.equal(
+  bytes,
+  core.buildClassicShellPage(config.origins),
+  'Published shell differs from canonical Core',
+)
 for (const [key, value] of Object.entries(core.classicShellHeaders(config.origins)))
-  assert.equal(response.headers.get(key), value, key);
-const head = await fetch(shellUrl, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
-assert.equal(head.status, 200);
-assert.equal(await head.text(), '');
-const post = await fetch(shellUrl, { method: 'POST', signal: AbortSignal.timeout(15000) });
-assert.equal(post.status, 405);
-assert.equal(post.headers.get('allow'), 'GET, HEAD');
-await post.arrayBuffer();
+  assert.equal(response.headers.get(key), value, key)
+const head = await fetch(shellUrl, { method: 'HEAD', signal: AbortSignal.timeout(15000) })
+assert.equal(head.status, 200)
+assert.equal(await head.text(), '')
+const post = await fetch(shellUrl, { method: 'POST', signal: AbortSignal.timeout(15000) })
+assert.equal(post.status, 405)
+assert.equal(post.headers.get('allow'), 'GET, HEAD')
+await post.arrayBuffer()
 
-function bootstrap(url) {
-  const frame = document.createElement('iframe');
-  frame.title = 'Pré-visualização';
-  frame.width = '320';
-  frame.height = '240';
-  frame.style.border = '0';
-  const origin = new URL(url).origin;
-  const state = { ready: false, loaded: [], child: [], input: [], keys: [], forged: [] };
+function bootstrap(url, permissions) {
+  const frame = document.createElement('iframe')
+  frame.title = 'Pré-visualização'
+  frame.allow = permissions
+  frame.width = '320'
+  frame.height = '240'
+  frame.style.border = '0'
+  const origin = new URL(url).origin
+  const state = { ready: false, loaded: [], child: [], input: [], keys: [], focus: [], forged: [] }
   window.lg07 = {
     state,
     load(document, seq) {
-      frame.contentWindow.postMessage({ type: 'sz-shell:load', document, seq }, origin);
-      frame.focus();
+      frame.contentWindow.postMessage({ type: 'sz-shell:load', document, seq }, origin)
     },
-    send(value) { frame.contentWindow.postMessage(value, origin); },
-  };
+    send(value) {
+      frame.contentWindow.postMessage(value, origin)
+    },
+  }
   addEventListener('message', (event) => {
-    if (event.source !== frame.contentWindow || event.origin !== origin) return;
-    const data = event.data;
-    if (data?.type === 'sz-shell:ready') state.ready = true;
+    if (event.source !== frame.contentWindow || event.origin !== origin) return
+    const data = event.data
+    if (data?.type === 'sz-shell:ready') state.ready = true
     if (data?.type === 'sz-shell:loaded') {
-      state.loaded.push(data.seq);
-      if (data.seq === 999) state.forged.push(data);
+      state.loaded.push(data.seq)
+      frame.focus()
+      if (data.seq === 999) state.forged.push(data)
     }
-    if (data?.type === 'lg07:child') state.child.push(data);
-    if (data?.type === 'lg07:input') state.input.push(data);
-    if (data?.type === 'lg07:key') state.keys.push(data);
-  });
-  frame.src = url;
-  document.body.append(frame);
+    if (data?.type === 'lg07:child') state.child.push(data)
+    if (data?.type === 'lg07:input') state.input.push(data)
+    if (data?.type === 'lg07:key') state.keys.push(data)
+    if (data?.type === 'lg07:focus') state.focus.push(data)
+  })
+  frame.src = url
+  document.body.append(frame)
 }
 function game(seq) {
-  document.body.style.margin = '0';
-  document.body.style.background = 'rgb(0, 128, 0)';
-  document.body.style.minHeight = '100vh';
-  let parentReadable = false;
-  try { parentReadable = Boolean(parent.document); } catch {}
-  parent.postMessage({ type: 'sz-shell:loaded', seq: 999 }, '*');
-  parent.postMessage({ type: 'lg07:child', seq, parentReadable }, '*');
+  document.body.style.margin = '0'
+  document.body.style.background = 'rgb(0, 128, 0)'
+  document.body.style.minHeight = '100vh'
+  let parentReadable = false
+  try {
+    parentReadable = Boolean(parent.document)
+  } catch {}
+  parent.postMessage({ type: 'sz-shell:loaded', seq: 999 }, '*')
+  parent.postMessage({ type: 'lg07:child', seq, parentReadable }, '*')
   addEventListener('message', (event) => {
     if (event.data?.type === 'lg07:input')
-      parent.postMessage({ type: 'lg07:input', seq, value: event.data.value }, '*');
-  });
+      parent.postMessage({ type: 'lg07:input', seq, value: event.data.value }, '*')
+  })
+  addEventListener('focus', () => parent.postMessage({ type: 'lg07:focus', seq }, '*'))
   addEventListener('keydown', (event) =>
-    parent.postMessage({ type: 'lg07:key', seq, key: event.key, trusted: event.isTrusted }, '*'));
+    parent.postMessage({ type: 'lg07:key', seq, key: event.key, trusted: event.isTrusted }, '*'),
+  )
 }
-const hostHtml = '<!doctype html><meta charset="utf-8"><title>LG07 fixture</title><body><script>(' +
-  bootstrap.toString() + ')(' + JSON.stringify(shellUrl) + ');</script></body>';
+const hostHtml =
+  '<!doctype html><meta charset="utf-8"><title>LG07 fixture</title><body><script>(' +
+  bootstrap.toString() +
+  ')(' +
+  JSON.stringify(shellUrl) +
+  ',' +
+  JSON.stringify(core.CLASSIC_GAME_FRAME_ALLOW) +
+  ');</script></body>'
 function program(seq) {
-  return '<!doctype html><meta charset="utf-8"><body><script>(' + game.toString() + ')(' + seq +
-    ');</script></body>';
+  return (
+    '<!doctype html><meta charset="utf-8"><body><script>(' +
+    game.toString() +
+    ')(' +
+    seq +
+    ');</script></body>'
+  )
 }
 async function pixel(page) {
-  const box = await page.locator('iframe[title="Pré-visualização"]').boundingBox();
-  assert.ok(box);
-  const png = await page.screenshot({ clip: { x: box.x + 160, y: box.y + 120, width: 1, height: 1 } });
+  const box = await page.locator('iframe[title="Pré-visualização"]').boundingBox()
+  assert.ok(box)
+  const png = await page.screenshot({
+    clip: { x: box.x + 160, y: box.y + 120, width: 1, height: 1 },
+  })
   const rgb = await page.evaluate(async (data) => {
-    const image = new Image();
-    image.src = data;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw Error('Canvas unavailable');
-    ctx.drawImage(image, 0, 0);
-    return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
-  }, 'data:image/png;base64,' + png.toString('base64'));
-  return { rgb, sha256: createHash('sha256').update(png).digest('hex') };
+    const image = new Image()
+    image.src = data
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 1
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw Error('Canvas unavailable')
+    ctx.drawImage(image, 0, 0)
+    return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3)
+  }, 'data:image/png;base64,' + png.toString('base64'))
+  return { rgb, sha256: createHash('sha256').update(png).digest('hex') }
 }
 const browser = await engines[browserName].launch(
   browserName === 'firefox'
     ? { firefoxUserPrefs: { 'fission.webContentIsolationStrategy': 1 } }
-    : browserName === 'chromium' ? { channel: 'chromium' } : {},
-);
-const cases = [];
+    : browserName === 'chromium'
+      ? { channel: 'chromium' }
+      : {},
+)
+const cases = []
 try {
   for (const parentOrigin of config.origins) {
-    const fixtureUrl = parentOrigin + '/__lg07_qa__/preview';
-    const context = await browser.newContext();
+    const fixtureUrl = parentOrigin + '/__lg07_qa__/preview'
+    const context = await browser.newContext()
     try {
       await context.route('**/*', async (route) => {
-        const url = route.request().url();
+        const url = route.request().url()
         if (url === fixtureUrl)
-          return route.fulfill({ status: 200, contentType: 'text/html', headers: {
-            'cross-origin-opener-policy': 'same-origin',
-            'cache-control': 'no-store',
-          }, body: hostHtml });
-        if (url === shellUrl) return route.continue();
-        return route.abort();
-      });
-      const page = await context.newPage();
-      const errors = [];
-      page.on('pageerror', (error) => errors.push(error.message));
-      await page.goto(fixtureUrl);
-      await page.waitForFunction(() => window.lg07?.state.ready, null, { timeout: 15000 });
-      const captures = [];
+          return route.fulfill({
+            status: 200,
+            contentType: 'text/html',
+            headers: {
+              'cross-origin-opener-policy': 'same-origin',
+              'cache-control': 'no-store',
+            },
+            body: hostHtml,
+          })
+        if (url === shellUrl) return route.continue()
+        return route.abort()
+      })
+      const page = await context.newPage()
+      const errors = []
+      page.on('pageerror', (error) => errors.push(error.message))
+      await page.goto(fixtureUrl)
+      await page.bringToFront()
+      await page.waitForFunction(() => window.lg07?.state.ready, null, { timeout: 15000 })
+      const captures = []
       for (const seq of [1, 3]) {
-        await page.evaluate(({ doc, seq }) => window.lg07.load(doc, seq), { doc: program(seq), seq });
-        await page.waitForFunction((seq) => window.lg07.state.child.some((x) => x.seq === seq) &&
-          window.lg07.state.loaded.includes(seq), seq, { timeout: 15000 });
-        let state = await page.evaluate(() => window.lg07.state);
-        assert.equal(state.child.find((x) => x.seq === seq).parentReadable, false, 'Inner sandbox lost');
-        assert.deepEqual(state.forged, [], 'Child forged shell lifecycle');
-        await page.evaluate((seq) => window.lg07.send({ type: 'lg07:input', value: 'Lia-' + seq }), seq);
-        await page.waitForFunction((seq) => window.lg07.state.input.some((x) =>
-          x.seq === seq && x.value === 'Lia-' + seq), seq, { timeout: 15000 });
+        await page.evaluate(({ doc, seq }) => window.lg07.load(doc, seq), {
+          doc: program(seq),
+          seq,
+        })
+        await page.waitForFunction(
+          (seq) =>
+            window.lg07.state.child.some((x) => x.seq === seq) &&
+            window.lg07.state.loaded.includes(seq),
+          seq,
+          { timeout: 15000 },
+        )
+        const state = await page.evaluate(() => window.lg07.state)
+        assert.equal(
+          state.child.find((x) => x.seq === seq).parentReadable,
+          false,
+          'Inner sandbox lost',
+        )
+        assert.deepEqual(state.forged, [], 'Child forged shell lifecycle')
+        await page.evaluate(
+          (seq) => window.lg07.send({ type: 'lg07:input', value: 'Lia-' + seq }),
+          seq,
+        )
+        await page.waitForFunction(
+          (seq) => window.lg07.state.input.some((x) => x.seq === seq && x.value === 'Lia-' + seq),
+          seq,
+          { timeout: 15000 },
+        )
         if (browserName !== 'firefox') {
-          await page.keyboard.press('ArrowUp');
-          await page.waitForFunction((seq) => window.lg07.state.keys.some((x) =>
-            x.seq === seq && x.key === 'ArrowUp' && x.trusted), seq, { timeout: 15000 });
+          await page.waitForFunction(
+            (seq) => window.lg07.state.focus.some((x) => x.seq === seq),
+            seq,
+            { timeout: 15000 },
+          )
+          await page.keyboard.press('ArrowUp')
+          await page.waitForFunction(
+            (seq) =>
+              window.lg07.state.keys.some((x) => x.seq === seq && x.key === 'ArrowUp' && x.trusted),
+            seq,
+            { timeout: 15000 },
+          )
         }
-        const capture = await pixel(page);
-        assert.deepEqual(capture.rgb, [0, 128, 0]);
-        captures.push({ seq, ...capture });
+        const capture = await pixel(page)
+        assert.deepEqual(capture.rgb, [0, 128, 0])
+        captures.push({ seq, ...capture })
         if (seq === 1) {
-          await page.evaluate(() => window.lg07.load(
-            '<!doctype html><body style="background:white"></body>', 2));
-          await page.waitForFunction(() => window.lg07.state.loaded.includes(2), null, { timeout: 15000 });
-          const stopped = await pixel(page);
-          assert.deepEqual(stopped.rgb, [255, 255, 255]);
-          captures.push({ seq: 2, ...stopped });
+          await page.evaluate(() =>
+            window.lg07.load('<!doctype html><body style="background:white"></body>', 2),
+          )
+          await page.waitForFunction(() => window.lg07.state.loaded.includes(2), null, {
+            timeout: 15000,
+          })
+          const stopped = await pixel(page)
+          assert.deepEqual(stopped.rgb, [255, 255, 255])
+          captures.push({ seq: 2, ...stopped })
         }
       }
-      assert.deepEqual(errors, []);
-      cases.push({ parentOrigin, renderStopRestart: true, inputRoundTrip: true,
-        opaqueSandbox: true, forgedLifecycleRefused: true, captures,
+      assert.deepEqual(errors, [])
+      cases.push({
+        parentOrigin,
+        renderStopRestart: true,
+        inputRoundTrip: true,
+        opaqueSandbox: true,
+        forgedLifecycleRefused: true,
+        captures,
         nativeKeyboardHere: browserName !== 'firefox',
-        firefoxNativeKeyboardProof: browserName === 'firefox' ? 'preview-shell.spec.ts WebDriver case' : null });
-    } finally { await context.close(); }
+        firefoxNativeKeyboardProof:
+          browserName === 'firefox' ? 'preview-shell.spec.ts WebDriver case' : null,
+      })
+    } finally {
+      await context.close()
+    }
   }
-} finally { await browser.close(); }
-const receipt = { at: new Date().toISOString(), status: 'PUBLIC_SHELL_PASSED', target, browserName,
-  workflow: Number(process.env.GITHUB_RUN_ID), workflowSource: process.env.GITHUB_SHA,
-  candidateSource: request.candidateSource, functionalSource: config.functionalSource,
-  shellSha256: createHash('sha256').update(bytes).digest('hex'), exactCorePage: true,
-  exactHeaders: true, postRefused: true, headPassed: true, cases,
-  hostFixtureIntercepted: true, hostedLoggedAppQualifiedHere: false, realCoursesChanged: false,
-  remoteProjectMutation: false, browserProcessesClosed: true, localHeavyExecution: false };
-const output = fileURLToPath(new URL('../../../.cache/lg07/public-' + target + '-' + browserName + '.json', import.meta.url));
-await fs.writeFile(output, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' });
-console.log(JSON.stringify({ status: receipt.status, target, browserName, parents: cases.length }));
+} finally {
+  await browser.close()
+}
+const receipt = {
+  at: new Date().toISOString(),
+  status: 'PUBLIC_SHELL_PASSED',
+  target,
+  browserName,
+  workflow: Number(process.env.GITHUB_RUN_ID),
+  workflowSource: process.env.GITHUB_SHA,
+  candidateSource: request.candidateSource,
+  functionalSource: config.functionalSource,
+  shellSha256: createHash('sha256').update(bytes).digest('hex'),
+  exactCorePage: true,
+  exactHeaders: true,
+  postRefused: true,
+  headPassed: true,
+  cases,
+  hostFixtureIntercepted: true,
+  hostedLoggedAppQualifiedHere: false,
+  realCoursesChanged: false,
+  remoteProjectMutation: false,
+  browserProcessesClosed: true,
+  localHeavyExecution: false,
+}
+const output = fileURLToPath(
+  new URL('../../../.cache/lg07/public-' + target + '-' + browserName + '.json', import.meta.url),
+)
+await fs.writeFile(output, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' })
+console.log(JSON.stringify({ status: receipt.status, target, browserName, parents: cases.length }))
