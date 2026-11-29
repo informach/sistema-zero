@@ -256,6 +256,11 @@ jobs:
       - name: Testes dos pacotes web e serviços
         run: node scripts/ci/test-service-packages.mjs
 
+      # O WASM precisa ser construído da fonte atual antes das suítes. O passo
+      # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
+      - name: Multiplayer (toolchain, transporte real e contratos)
+        run: bun --no-env-file scripts/multiplayer/test-foundation.ts
+
       # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
       # `areas.transaction`) usam o analisador do Estúdio, que chama `ast.parse(..., optimize=0)`
       # (Python 3.13, o do Pyodide). Sem o 3.13 elas pulam; aqui elas rodam (22/11/2026).

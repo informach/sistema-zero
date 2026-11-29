@@ -1,0 +1,21 @@
+[package]
+name = "sistemazero-multiplayer-sim"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100.1"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rapier2d = { version = "=0.36.1", default-features = false, features = ["dim2", "f32", "enhanced-determinism", "serde-serialize"] }
+rapier3d = { version = "=0.36.1", default-features = false, features = ["dim3", "f32", "enhanced-determinism", "serde-serialize"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

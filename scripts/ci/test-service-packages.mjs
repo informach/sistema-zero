@@ -11,6 +11,8 @@ const separate = new Set([
   '@sistemazero/marketing-desktop',
   '@sistemazero/molda',
   '@sistemazero/studio',
+  '@sistemazero/multiplayer',
+  '@sistemazero/multiplayer-sim',
 ])
 const root = JSON.parse(readFileSync('package.json', 'utf8'))
 if (JSON.stringify(root.workspaces) !== JSON.stringify(['packages/*']))

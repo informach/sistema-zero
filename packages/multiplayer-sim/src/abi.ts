@@ -1,0 +1,32 @@
+export const MULTIPLAYER_ABI_VERSION = 1
+export const MULTIPLAYER_MEMORY_BYTES = 32 * 1024 * 1024
+
+export async function verifyKernelArtifact(bytes: Uint8Array): Promise<void> {
+  const module = await WebAssembly.compile(bytes)
+  if (WebAssembly.Module.imports(module).length !== 0) {
+    throw new Error('O kernel não pode importar capacidades do host.')
+  }
+  const instance = await WebAssembly.instantiate(module)
+  const version = instance.exports.sz_abi_version
+  if (typeof version !== 'function' || version() !== MULTIPLAYER_ABI_VERSION) {
+    throw new Error('Versão ABI do kernel incompatível.')
+  }
+  const dimensions = instance.exports.sz_dimension_mask
+  if (typeof dimensions !== 'function' || dimensions() !== 12) {
+    throw new Error('Os backends compilados não correspondem às dimensões 2D e 3D.')
+  }
+  const memory = instance.exports.memory
+  if (
+    !(memory instanceof WebAssembly.Memory) ||
+    memory.buffer.byteLength !== MULTIPLAYER_MEMORY_BYTES
+  ) {
+    throw new Error('Memória inicial do kernel incompatível.')
+  }
+  try {
+    memory.grow(1)
+  } catch (error) {
+    if (error instanceof RangeError) return
+    throw error
+  }
+  throw new Error('O kernel permitiu crescer memória durante a execução.')
+}
