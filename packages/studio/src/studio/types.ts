@@ -67,7 +67,7 @@ export interface StudioCommonProps {
   requireIsolatedPreview?: boolean
   /**
    * Casca canônica do Clássico: URL em outro site (Worker) ou o caminho fixo
-   * /api/studio/classic-shell do host para WebKit. O jogo fica em srcdoc opaco dentro dela.
+   * /v1/classic-shell/1.html do host para WebKit. O jogo fica em srcdoc opaco dentro dela.
    * A entrega em outro site conserva o isolamento qualificado do Firefox; a entrega WebKit
    * preserva o foco do teclado, sem isolamento de CPU. A mesma página/confirmação em ambos.
    * Ignorada quando há previewOriginAdapter ou requireIsolatedPreview.

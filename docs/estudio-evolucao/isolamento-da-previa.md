@@ -372,7 +372,7 @@ igualmente recusadas. Comparação 46250229516: a mesma página na origem do hos
 64 ms e ArrowUp nativa/trusted; rede/bytes inalterados na outra origem permaneceram vermelhos.
 Não contar esse experimento como aceite publicado.
 
-A entrega selecionada automaticamente pelo layout é /api/studio/classic-shell para WebKit,
+A entrega selecionada automaticamente pelo layout é /v1/classic-shell/1.html para WebKit,
 incluindo os navegadores iOS. A rota usa os mesmos bytes, mensagens e sandbox opaco do Core;
 não é o percurso direto anterior. Chromium/Firefox conservam o Worker em outro site, necessário
 ao isolamento de CPU. A limitação de CPU em WebKit permanece, conforme B4. Não há seletor de

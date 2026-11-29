@@ -4,7 +4,7 @@
 
 A página/executor vem sempre de Core classic-shell. Os layouts usam o user-agent só para
 escolher a entrega: WebKit (também CriOS/FxiOS) recebe o caminho fixo
-/api/studio/classic-shell da própria origem; Chromium/Firefox conservam o Worker em outro
+/v1/classic-shell/1.html da própria origem; Chromium/Firefox conservam o Worker em outro
 site. WebKit recusa Element.focus na casca de outro domínio sem interação anterior; mudar
 timers não remove a regra. Prova remota 46250229516: bytes idênticos na origem do host,
 foco em 64 ms e ArrowUp nativa/trusted, sem clicar no jogo. Isso não oferece isolamento de CPU

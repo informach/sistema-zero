@@ -202,7 +202,7 @@ describe('a origem da casca acompanha as capacidades do navegador', () => {
   ]
   for (const userAgent of webkits) {
     it('WebKit recebe a página fixa na origem do host: ' + userAgent, () => {
-      expect(classicShellUrlFromEnv(env, userAgent)).toBe('/api/studio/classic-shell')
+      expect(classicShellUrlFromEnv(env, userAgent)).toBe('/v1/classic-shell/1.html')
       expect(
         classicShellUrlFromEnv({ ...env, STUDIO_CLASSIC_SHELL_ENABLED: '0' }, userAgent),
       ).toBeNull()
@@ -229,7 +229,7 @@ describe('entrega local da mesma casca canônica', () => {
     STUDIO_CLASSIC_SHELL_ENABLED: '1',
     STUDIO_PRO_RUNTIME_URL: 'https://runtime.example.test',
   }
-  const address = 'https://kids.example.test/api/studio/classic-shell'
+  const address = 'https://kids.example.test/v1/classic-shell/1.html'
   it('GET devolve os bytes do Core e HEAD não devolve documento', async () => {
     const get = classicShellHostResponse(new Request(address), env)
     expect(get.status).toBe(200)
@@ -243,7 +243,7 @@ describe('entrega local da mesma casca canônica', () => {
     expect(Object.fromEntries(head.headers)).toEqual(classicShellHostHeaders())
   })
   it('resolve o TLS do Railway e mantém a origem pública exata na ponte', async () => {
-    const request = new Request('http://localhost:8080/api/studio/classic-shell', {
+    const request = new Request('http://localhost:8080/v1/classic-shell/1.html', {
       headers: { 'x-forwarded-host': 'kids.example.test', 'x-forwarded-proto': 'https' },
     })
     expect(await classicShellHostResponse(request, env).text()).toBe(
