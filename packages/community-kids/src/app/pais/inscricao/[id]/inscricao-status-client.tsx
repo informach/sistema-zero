@@ -1,7 +1,16 @@
 'use client'
 
-import { type InstitutionEnrollmentView, institutionPhrase } from '@sistemazero/core/institutions'
+import {
+  type EnrollmentMuralView,
+  type InstitutionEnrollmentView,
+  institutionPhrase,
+  muralConsentTexts,
+} from '@sistemazero/core/institutions'
 import { type ApiError, apiSend } from '@sistemazero/member-shell/lib/api'
+import {
+  enrollmentMuralOf,
+  type InstitutionEnrollmentWithMural,
+} from '@sistemazero/member-shell/lib/institution-enrollment'
 import { ConfirmDialog } from '@sistemazero/ui/confirm-dialog'
 import { Spinner } from '@sistemazero/ui/spinner'
 import Link from 'next/link'
@@ -35,7 +44,8 @@ export interface ParentEntryCourse {
 }
 
 export interface InscricaoStatusProps {
-  enrollment: InstitutionEnrollmentView
+  /** Lote 17: na inscrição confirmada da clínica, `mural` traz o mural e a autorização. */
+  enrollment: InstitutionEnrollmentWithMural
   parentFirstName: string
   /** As crianças da conta, para a inscrição que espera a escolha de uma delas. */
   profiles: { id: string; label: string }[]
@@ -52,7 +62,8 @@ export interface InscricaoStatusProps {
 /**
  * A situação da inscrição pelo código (29/11/2026, Famílias e Escolas, lote 14; tela B4 e a seção
  * 7.6 do contrato): "pronto" com os três passos, esperando o pagamento, esperando a criança,
- * cancelada ou encerrada. Encerrar o acompanhamento não mexe no plano da família.
+ * cancelada ou encerrada. Encerrar o acompanhamento não mexe no plano da família. Lote 17: na
+ * inscrição confirmada da clínica, o bloco do mural com a autorização da família (seção 13.4).
  */
 export function InscricaoStatusClient({
   enrollment: initial,
@@ -63,7 +74,7 @@ export function InscricaoStatusClient({
   lastCodePlan = null,
 }: InscricaoStatusProps) {
   const router = useRouter()
-  const [enrollment, setEnrollment] = useState(initial)
+  const [enrollment, setEnrollment] = useState<InstitutionEnrollmentWithMural>(initial)
   const [confirming, setConfirming] = useState(false)
   const [checkout, setCheckout] = useState<EnrollmentCheckoutTarget | null>(null)
   const [chosen, setChosen] = useState('')
@@ -252,6 +263,8 @@ export function InscricaoStatusClient({
 
   // confirmada: a tela "pronto" (B4).
   const profileId = enrollment.child.profileId
+  // O mural da clínica (lote 17): só a inscrição confirmada da clínica traz o bloco.
+  const mural = enrollment.institutionKind === 'clinica' ? enrollmentMuralOf(enrollment) : null
   return (
     <Frame enrollment={enrollment}>
       <h1 className="sz-display m-0 text-[clamp(1.8rem,3vw,2.3rem)] leading-tight">
@@ -308,6 +321,16 @@ export function InscricaoStatusClient({
         <h2 className="m-0 font-extrabold text-base">O que {enrollment.institutionName} vê</h2>
         <p className="m-0 text-sm">{whatInstitutionSees(enrollment)}</p>
       </section>
+      {mural ? (
+        <MuralConsent
+          enrollment={enrollment}
+          mural={mural}
+          onSaved={(saved) => {
+            setEnrollment(saved)
+            router.refresh()
+          }}
+        />
+      ) : null}
       {errorBox}
       <EndFollowUp
         enrollment={enrollment}
@@ -318,6 +341,109 @@ export function InscricaoStatusClient({
         onConfirm={end}
       />
     </Frame>
+  )
+}
+
+/**
+ * O mural da clínica na página da inscrição (lote 17, seção 13.4; a B10 inteira fica para o lote
+ * 19): o estado do mural e a caixa da autorização. A autorização pode vir com o mural desligado e
+ * vale quando ele ligar. Quem confere a inscrição (da conta, da clínica, confirmada) é o serviço.
+ */
+function MuralConsent({
+  enrollment,
+  mural,
+  onSaved,
+}: {
+  enrollment: InstitutionEnrollmentView
+  mural: EnrollmentMuralView
+  onSaved: (enrollment: InstitutionEnrollmentWithMural) => void
+}) {
+  const texts = muralConsentTexts({
+    childName: enrollment.child.name,
+    institutionName: enrollment.institutionName,
+    on: mural.on,
+  })
+  const [checked, setChecked] = useState(mural.consent)
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+  const changed = checked !== mural.consent
+
+  async function save() {
+    if (!changed || busy) return
+    const consent = checked
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const result = await apiSend<{ enrollment: InstitutionEnrollmentWithMural }>(
+        `/api/codigo/inscricoes/${encodeURIComponent(enrollment.id)}/mural`,
+        'POST',
+        { consent },
+      )
+      const saved = enrollmentMuralOf(result.enrollment)
+      setChecked(saved ? saved.consent : consent)
+      setNotice(consent ? texts.saved : texts.removed)
+      onSaved(result.enrollment)
+    } catch (failure) {
+      const refused = failure as Partial<ApiError>
+      setError(
+        refused.code === 'MURAL_CONSENT_NOT_ALLOWED' && refused.message
+          ? refused.message
+          : refused.status === 429
+            ? 'Muitas tentativas. Aguarde um minuto e tente de novo.'
+            : 'Não foi possível salvar agora. Tente de novo em instantes.',
+      )
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section aria-labelledby="inscricao-mural" className="kids-carta flex flex-col gap-3 p-5">
+      <h2 id="inscricao-mural" className="m-0 font-extrabold text-base">
+        {texts.heading}
+      </h2>
+      <p className="m-0 text-sm">{texts.status}</p>
+      <label className="flex cursor-pointer items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          name="mural-autorizacao"
+          className="mt-0.5 size-4 shrink-0"
+          checked={checked}
+          disabled={busy}
+          onChange={(event) => {
+            setChecked(event.target.checked)
+            setNotice('')
+          }}
+        />
+        <span>{texts.label}</span>
+      </label>
+      {error ? (
+        <p
+          role="alert"
+          className="m-0 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-destructive text-sm"
+        >
+          {error}
+        </p>
+      ) : null}
+      {notice ? (
+        <p role="status" className="m-0 font-bold text-sm">
+          {notice}
+        </p>
+      ) : null}
+      <div>
+        <button
+          type="button"
+          className={SECONDARY_ACTION}
+          disabled={!changed || busy}
+          onClick={save}
+        >
+          {busy ? <Spinner /> : null}
+          Salvar
+        </button>
+      </div>
+    </section>
   )
 }
 

@@ -40,11 +40,14 @@ const APPEAL_ID = '66666666-6666-4666-8666-666666666666'
 const originalFetch = globalThis.fetch
 const sent: Array<{ path: string; body: unknown }> = []
 const close: Array<() => Promise<void>> = []
+// Lote 17: campos a mais no pedido (o `removedBy`); vazio = o hub antigo, sem o campo.
+let appealExtra: Record<string, unknown> = {}
 
 beforeEach(() => {
   setPlatform('kids')
   search = new URLSearchParams('aba=recursos')
   sent.length = 0
+  appealExtra = {}
   globalThis.fetch = Object.assign(
     (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
       const url = new URL(String(input), 'http://localhost')
@@ -79,6 +82,7 @@ beforeEach(() => {
                 spaceName: 'Clube dos Criadores',
                 channelName: 'Geral',
               },
+              ...appealExtra,
             },
           ],
           total: 1,
@@ -151,4 +155,30 @@ test('a fila mostra o pedido com o motivo da remoção; voltar ao ar manda a dec
       body: { action: 'accept', note: 'Pode voltar, obrigado por explicar.' },
     },
   ])
+})
+
+test('lote 17: o pedido diz quem tirou do ar; sem o campo (hub antigo), a linha não aparece', async () => {
+  let container = await mount(<ModerationClient currentRole="admin" />)
+  expect(container.querySelector('[data-testid="recurso-quem-tirou"]') === null).toBe(true)
+  expect((container.textContent ?? '').includes('Quem tirou do ar')).toBe(false)
+  for (const cleanup of close.splice(0)) await cleanup()
+
+  for (const [removedBy, label] of [
+    ['equipe', 'a equipe'],
+    ['escola', 'a escola'],
+    ['clinica', 'a clínica'],
+    ['parceira', 'o projeto'],
+  ] as const) {
+    appealExtra = { removedBy }
+    container = await mount(<ModerationClient currentRole="admin" />)
+    expect(container.querySelector('[data-testid="recurso-quem-tirou"]')?.textContent).toBe(
+      `Quem tirou do ar: ${label}`,
+    )
+    for (const cleanup of close.splice(0)) await cleanup()
+  }
+
+  // Valor fora do vocabulário: melhor não dizer do que dizer errado.
+  appealExtra = { removedBy: 'diretoria' }
+  container = await mount(<ModerationClient currentRole="admin" />)
+  expect(container.querySelector('[data-testid="recurso-quem-tirou"]') === null).toBe(true)
 })

@@ -37,6 +37,15 @@ const DOMAIN_STATUS: Record<string, number> = {
   INVALID_MODERATION_STATE: 409,
   DUPLICATE_SLUG: 409,
   CONCURRENCY_CONFLICT: 409,
+  // O mural de cada instituição (lote 17).
+  WALL_CLOSED: 403,
+  WALL_GRADE_MISSING: 403,
+  NOT_WALL_STAFF: 403,
+  KIDS_ONLY: 403,
+  SHOWCASE_NOT_FOUND: 404,
+  SHOWCASE_OTHER_WALL: 409,
+  SHOWCASE_MOVE_NOT_ALLOWED: 409,
+  INSTITUTION_WALL_MANAGED: 409,
 }
 
 /** Traduz qualquer erro num par status + corpo padronizado. */

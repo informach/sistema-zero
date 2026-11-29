@@ -1,4 +1,14 @@
 import { randomUUID } from 'node:crypto'
+import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import type { FamilyTier } from '@sistemazero/core/family-tier'
+import {
+  INSTITUTION_GRADES,
+  type InstitutionGrade,
+  isInstitutionKind,
+  type WallKind,
+  type WallModerationSource,
+  type WallRemovedBy,
+} from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import type { Attachment } from '../../src/domain/attachment/attachment'
 import {
@@ -20,6 +30,13 @@ import type {
 } from '../../src/domain/ports/community-admin-repository.port'
 import type { CommunityReadRepository } from '../../src/domain/ports/community-read-repository.port'
 import type {
+  CreateInstitutionWallInput,
+  InstitutionWallRecord,
+  InstitutionWallRepository,
+  InstitutionWallTransaction,
+  UpdateInstitutionWallInput,
+} from '../../src/domain/ports/institution-wall-repository.port'
+import type {
   ChallengeEntryArgs,
   ClubContributionArgs,
   CourseAccessResult,
@@ -34,7 +51,6 @@ import type {
 } from '../../src/domain/ports/members-gateway.port'
 import type {
   AppealRecord,
-  AppealStatus,
   AuthorModeratedRow,
   CreateAppealInput,
   CreateMuteBanInput,
@@ -68,6 +84,7 @@ import type {
   CreateThreadInput,
   ListCommentsOpts,
   ListThreadsOpts,
+  MoveShowcaseThreadInput,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../src/domain/ports/thread-repository.port'
@@ -81,12 +98,25 @@ export const silentLogger: Logger = {
   error: () => {},
 }
 
+/**
+ * A marca do Mural dos Criadores que a migration `0027` (e o seed) gravam (lote 17): o fake marca
+ * pelo slug quando o teste não diz a marca, como o banco depois da migration.
+ */
+function creatorsWallMark(fields: Pick<SpaceFields, 'slug' | 'audience'>): WallKind | null {
+  return (fields.slug === CREATOR_SHOWCASE_SLUGS.kids && fields.audience === 'kids') ||
+    (fields.slug === CREATOR_SHOWCASE_SLUGS.adult && fields.audience === 'adult')
+    ? 'criadores'
+    : null
+}
+
 /** Fake in-memory de `CommunityAdminRepository` + `CommunityReadRepository`. */
 export class InMemoryCommunityAdminRepository
   implements CommunityAdminRepository, CommunityReadRepository
 {
   spaces: Space[] = []
   channels: Channel[] = []
+  /** Os posts (para `wallGrades`); o helper liga ao fake de tópicos. */
+  threadsSource: () => Thread[] = () => []
 
   async listSpacesAdmin(filter: ListSpacesAdminFilter): Promise<{ items: Space[]; total: number }> {
     let items = [...this.spaces]
@@ -113,11 +143,14 @@ export class InMemoryCommunityAdminRepository
     const maxOrder = this.spaces
       .filter((s) => s.audience === fields.audience)
       .reduce((m, s) => Math.max(m, s.sortOrder + 1), 0)
+    const { wallKind, ...rest } = fields
     const space: Space = {
       id: randomUUID(),
       version: 0,
-      ...fields,
+      ...rest,
       sortOrder: maxOrder,
+      wallKind: wallKind === undefined ? creatorsWallMark(fields) : wallKind,
+      institution: null,
       createdAt: now,
       updatedAt: now,
     }
@@ -180,6 +213,7 @@ export class InMemoryCommunityAdminRepository
       spaceId,
       ...fields,
       sortOrder: maxOrder,
+      segment: null,
       createdAt: now,
       updatedAt: now,
     }
@@ -224,7 +258,7 @@ export class InMemoryCommunityAdminRepository
   // ── CommunityReadRepository (status='active') ───────────────────────────────
   async listActiveSpaces(audience: Audience): Promise<Space[]> {
     return this.spaces
-      .filter((s) => s.audience === audience && s.status === 'active')
+      .filter((s) => s.audience === audience && s.status === 'active' && !s.institution)
       .sort((a, b) => a.sortOrder - b.sortOrder)
   }
 
@@ -245,6 +279,124 @@ export class InMemoryCommunityAdminRepository
   async findActiveChannelById(id: string): Promise<Channel | null> {
     return this.channels.find((c) => c.id === id && c.status === 'active') ?? null
   }
+
+  async findSpaceByChannelId(channelId: string): Promise<Space | null> {
+    const channel = this.channels.find((c) => c.id === channelId)
+    return channel ? (this.spaces.find((s) => s.id === channel.spaceId) ?? null) : null
+  }
+
+  async listInstitutionWalls(institutionIds: readonly string[]): Promise<Space[]> {
+    return this.spaces
+      .filter(
+        (s) => s.status === 'active' && s.institution && institutionIds.includes(s.institution.id),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name))
+  }
+
+  async wallGrades(channelId: string): Promise<InstitutionGrade[]> {
+    const present = new Set(
+      this.threadsSource()
+        .filter((t) => t.channelId === channelId && t.status === 'visible' && t.authorGrade)
+        .map((t) => t.authorGrade),
+    )
+    return INSTITUTION_GRADES.filter((grade) => present.has(grade))
+  }
+}
+
+/**
+ * Fake de `InstitutionWallRepository` (lote 17) sobre o fake da estrutura: o servidor da
+ * instituição, os canais e os participantes da clínica.
+ */
+export class InMemoryInstitutionWallRepository implements InstitutionWallRepository {
+  readonly participants = new Map<string, Set<string>>()
+  readonly versions = new Map<string, number>()
+  constructor(private readonly structure: InMemoryCommunityAdminRepository) {}
+
+  async inTransaction<T>(
+    _institutionId: string,
+    work: (tx: InstitutionWallTransaction) => Promise<T>,
+  ): Promise<T> {
+    const structure = this.structure
+    const participants = this.participants
+    const versions = this.versions
+    const tx: InstitutionWallTransaction = {
+      async findByInstitution(institutionId): Promise<InstitutionWallRecord | null> {
+        const space = structure.spaces.find((s) => s.institution?.id === institutionId)
+        return space
+          ? { spaceId: space.id, slug: space.slug, syncVersion: versions.get(space.id) ?? 0 }
+          : null
+      },
+      async createWall(input: CreateInstitutionWallInput) {
+        if (structure.spaces.some((s) => s.slug === input.slug)) throw new DuplicateSlugError()
+        structure.spaces.push({
+          id: input.spaceId,
+          version: 0,
+          slug: input.slug,
+          name: input.name,
+          description: null,
+          iconUrl: null,
+          audience: 'kids',
+          accessConfig: { visibility: 'role_gated', courses: [], communities: [], roles: [] },
+          requiresApproval: true,
+          teaserWhenLocked: false,
+          sortOrder: structure.spaces.length,
+          status: 'active',
+          wallKind: 'instituicao',
+          institution: {
+            id: input.institutionId,
+            kind: input.kind,
+            name: input.name,
+            status: input.status,
+            open: input.open,
+          },
+          createdAt: input.now,
+          updatedAt: input.now,
+        })
+        versions.set(input.spaceId, input.version)
+        for (const [index, channel] of input.channels.entries())
+          structure.channels.push({
+            id: channel.id,
+            version: 0,
+            spaceId: input.spaceId,
+            slug: channel.slug,
+            name: channel.name,
+            topic: null,
+            accessConfig: null,
+            postingPolicy: 'staff_only',
+            requiresApproval: null,
+            sortOrder: index,
+            status: 'active',
+            segment: channel.segment,
+            createdAt: input.now,
+            updatedAt: input.now,
+          })
+      },
+      async updateWall(input: UpdateInstitutionWallInput) {
+        const space = structure.spaces.find((s) => s.id === input.spaceId)
+        if (!space?.institution) return
+        space.name = input.name
+        space.status = input.status === 'encerrada' ? 'archived' : 'active'
+        space.institution = {
+          ...space.institution,
+          kind: input.kind,
+          name: input.name,
+          status: input.status,
+          open: input.open,
+        }
+        space.version += 1
+        space.updatedAt = input.now
+        versions.set(space.id, input.version)
+      },
+      async replaceParticipants(spaceId, profileIds) {
+        participants.set(spaceId, new Set(profileIds))
+      },
+    }
+    return work(tx)
+  }
+
+  async isParticipant(spaceId: string, profileId: string): Promise<boolean> {
+    return this.participants.get(spaceId)?.has(profileId) ?? false
+  }
 }
 
 /** `(t,id) < (t2,id2)` lexicográfico (timestamp, depois id). */
@@ -256,6 +408,12 @@ function ltPos(aT: Date, aId: string, bT: Date, bId: string): boolean {
 /** Fake in-memory de `ThreadRepository`. */
 export class InMemoryThreadRepository implements ThreadRepository {
   audienceForChannel?: (channelId: string) => 'adult' | 'kids' | undefined
+  /** O canal é de um mural de instituição? (lote 17: o perfil público não lê esses murais). */
+  institutionForChannel?: (channelId: string) => boolean
+  /** Os participantes do mural da clínica (lote 17); o helper liga ao fake do mural. */
+  wallParticipants?: (spaceId: string) => ReadonlySet<string>
+  /** As reações (lote 17: trocar de mural apaga as do post e dos comentários). */
+  reactions: InMemoryReactionRepository | null = null
   threads: Thread[] = []
   comments: Comment[] = []
   /** Wireado pelo helper de teste: o vínculo de anexos é atômico com o create. */
@@ -284,6 +442,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       challengeKey: null,
       studioMeta: null,
       gameUpdatedAt: null,
+      authorGrade: null,
       lastActivityAt: input.now,
       createdAt: input.now,
       editedAt: null,
@@ -523,6 +682,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       challengeKey: input.challengeKey ?? null,
       studioMeta: input.studioMeta ?? null,
       gameUpdatedAt: null,
+      authorGrade: input.authorGrade ?? null,
       lastActivityAt: input.now,
       createdAt: input.now,
       editedAt: null,
@@ -661,6 +821,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
     authorId: string,
     limit: number,
     audience?: 'adult' | 'kids',
+    scope: 'all' | 'public' = 'all',
   ): Promise<
     Array<{ title: string; playId: string | null; coverImageUrl: string | null; createdAt: Date }>
   > {
@@ -673,7 +834,8 @@ export class InMemoryThreadRepository implements ThreadRepository {
           (audience === undefined ||
             (this.audienceForChannel
               ? this.audienceForChannel(t.channelId) === audience
-              : audience === 'kids')),
+              : audience === 'kids')) &&
+          (scope === 'all' || !this.institutionForChannel?.(t.channelId)),
       )
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
       .slice(0, limit)
@@ -689,6 +851,42 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return this.threads.find((t) => t.id === id) ?? null
   }
 
+  async findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null> {
+    return (
+      this.threads
+        .filter((t) => t.authorId === authorId && t.playId === playId && t.isShowcase)
+        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0] ?? null
+    )
+  }
+
+  async moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null> {
+    const t = this.threads.find(
+      (x) => x.id === input.threadId && x.authorId === input.authorId && x.isShowcase,
+    )
+    if (t?.status !== 'visible') return null
+    const commentIds = new Set(this.comments.filter((c) => c.threadId === t.id).map((c) => c.id))
+    if (this.reactions)
+      this.reactions.rows = this.reactions.rows.filter(
+        (r) =>
+          !(r.target === 'thread' && r.targetId === t.id) &&
+          !(r.target === 'comment' && commentIds.has(r.targetId)),
+      )
+    for (const c of this.comments)
+      if (c.threadId === t.id && (c.status === 'visible' || c.status === 'pending')) {
+        c.status = 'hidden'
+        c.hiddenByMove = true
+      }
+    t.channelId = input.toChannelId
+    t.authorGrade = input.authorGrade
+    t.challengeKey = null
+    t.isPinned = false
+    t.commentCount = 0
+    t.createdAt = input.now
+    t.lastActivityAt = input.now
+    t.version += 1
+    return { thread: t }
+  }
+
   async listThreads(
     channelId: string,
     opts: ListThreadsOpts,
@@ -698,11 +896,17 @@ export class InMemoryThreadRepository implements ThreadRepository {
       (t.status === 'pending' && (opts.includeAllPending || t.authorId === opts.viewerId))
     const byActivityDesc = (a: Thread, b: Thread) =>
       b.lastActivityAt.getTime() - a.lastActivityAt.getTime() || (a.id < b.id ? 1 : -1)
+    const participants = opts.participantsOfSpace
+      ? (this.wallParticipants?.(opts.participantsOfSpace) ?? new Set<string>())
+      : null
     const all = this.threads.filter(
       (t) =>
         t.channelId === channelId &&
         visible(t) &&
-        (!opts.challengeKey || t.challengeKey === opts.challengeKey),
+        (!opts.challengeKey || t.challengeKey === opts.challengeKey) &&
+        (!opts.grade || t.authorGrade === opts.grade) &&
+        (!opts.authorId || t.authorId === opts.authorId) &&
+        (!participants || participants.has(t.authorId)),
     )
     const sort = opts.sort ?? 'activity'
     if (sort !== 'activity') {
@@ -828,6 +1032,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
       authorAccountId: input.authorAccountId,
       authorDisplayName: input.authorDisplayName,
       authorPublic: input.authorPublic,
+      hiddenByMove: false,
       body: input.body,
       status: input.status,
       replyToId: input.replyToId,
@@ -859,8 +1064,14 @@ export class InMemoryThreadRepository implements ThreadRepository {
     const visible = (c: Comment) =>
       c.status === 'visible' ||
       (c.status === 'pending' && (opts.includeAllPending || c.authorId === opts.viewerId))
+    const participants = opts.participantsOfSpace
+      ? (this.wallParticipants?.(opts.participantsOfSpace) ?? new Set<string>())
+      : null
     let rows = this.comments
-      .filter((c) => c.threadId === threadId && visible(c))
+      .filter(
+        (c) =>
+          c.threadId === threadId && visible(c) && (!participants || participants.has(c.authorId)),
+      )
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1))
     if (opts.after) {
       const a = opts.after
@@ -1335,8 +1546,22 @@ export class InMemoryModerationRepository implements ModerationRepository {
 
   // ── Retorno da moderação e recurso (lote 7) ──
   appeals: AppealRecord[] = []
-  /** O motivo e a data da remoção de cada conteúdo (`thread:<id>` | `comment:<id>`). */
-  readonly marks = new Map<string, { reason: string | null; at: Date }>()
+  /** O motivo, a data e quem tirou do ar (`thread:<id>` | `comment:<id>`). */
+  readonly marks = new Map<
+    string,
+    { reason: string | null; at: Date; source: WallModerationSource }
+  >()
+
+  /** Quem tirou do ar (lote 17): a instituição dona do mural do conteúdo, ou a equipe. */
+  private removedBy(target: ModeratableTarget, id: string): WallRemovedBy {
+    if (this.marks.get(`${target}:${id}`)?.source !== 'instituicao') return 'equipe'
+    const threadId =
+      target === 'thread' ? id : this.threads.comments.find((c) => c.id === id)?.threadId
+    const channelId = this.threads.threads.find((t) => t.id === threadId)?.channelId
+    const spaceId = this.structure.channels.find((c) => c.id === channelId)?.spaceId
+    const kind = this.structure.spaces.find((s) => s.id === spaceId)?.institution?.kind
+    return isInstitutionKind(kind) ? kind : 'equipe'
+  }
   readonly seen = new Map<string, Date>()
   /** O que a equipe decidiu em cada denúncia (`reports.outcome`). */
   readonly outcomes = new Map<string, 'removed' | 'handled' | 'kept'>()
@@ -1352,9 +1577,10 @@ export class InMemoryModerationRepository implements ModerationRepository {
     id: string,
     reason: string | null,
     at: Date,
+    source: WallModerationSource = 'equipe',
   ): Promise<void> {
     const key = `${target}:${id}`
-    this.marks.set(key, { reason: reason ?? this.marks.get(key)?.reason ?? null, at })
+    this.marks.set(key, { reason: reason ?? this.marks.get(key)?.reason ?? null, at, source })
   }
 
   async resolveOpenReportsForTarget(
@@ -1417,12 +1643,14 @@ export class InMemoryModerationRepository implements ModerationRepository {
         isShowcase: Boolean(t.isShowcase),
         moderatedAt: mark.at,
         moderationReason: mark.reason,
+        removedBy: this.removedBy('thread', t.id),
         appeal: appealOf('thread', t.id),
       })
     }
     for (const c of this.threads.comments) {
       const mark = this.marks.get(`comment:${c.id}`)
-      if (c.authorId !== authorId || !mark) continue
+      // O comentário escondido pela troca de mural (lote 17) não é moderação.
+      if (c.authorId !== authorId || !mark || c.hiddenByMove) continue
       rows.push({
         targetType: 'comment',
         targetId: c.id,
@@ -1432,6 +1660,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
         isShowcase: false,
         moderatedAt: mark.at,
         moderationReason: mark.reason,
+        removedBy: this.removedBy('comment', c.id),
         appeal: appealOf('comment', c.id),
       })
     }
@@ -1462,6 +1691,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       content: null,
       moderationReason: mark?.reason ?? null,
       moderatedAt: mark?.at ?? null,
+      removedBy: this.removedBy(input.targetType, input.targetId),
     }
     this.appeals.push(appeal)
     return { ...appeal }
@@ -1591,6 +1821,14 @@ export class FakeMembersGateway implements MembersGateway {
   communitiesByUser = new Map<string, Set<string>>()
   /** Contas SEM o degrau completo (lote 12: só instituição e/ou plano pelo código). */
   withoutFullPlan = new Set<string>()
+  /** O degrau da conta (lote 17, `not-in-plan`); ausente = members anterior (sem o campo). */
+  familyTiers = new Map<string, FamilyTier>()
+  /** A chave dos pais do Clube por perfil (lote 17); ausente = o campo não vem (ligado). */
+  clubeByProfile = new Map<string, boolean>()
+  /** Perfis em que o access-check com `profileId` falha (members fora). */
+  failingProfiles = new Set<string>()
+  /** Os `profileId` recebidos (o hub só manda no Clube Kids). */
+  profileCalls: string[] = []
   calls = 0
   /** Elegibilidade da vitrine: default ELEGÍVEL/kids; sobrescreva por teste. */
   showcaseEligibility: ShowcaseEligibilityResult = {
@@ -1608,15 +1846,24 @@ export class FakeMembersGateway implements MembersGateway {
     userId: string,
     courseRefs: string[],
     _communityRefs: string[] = [],
+    profileId?: string,
   ): Promise<CourseAccessResult> {
     this.calls++
+    if (profileId) {
+      this.profileCalls.push(profileId)
+      if (this.failingProfiles.has(profileId)) throw new Error('members fora')
+    }
     const owned = this.grantsByUser.get(userId) ?? new Set<string>()
+    const tier = this.familyTiers.get(userId)
+    const clube = profileId ? this.clubeByProfile.get(profileId) : undefined
     return {
       granted: courseRefs.filter((c) => owned.has(c)),
       hasMaster: this.masters.has(userId),
       hasMasterKids: this.mastersKids.has(userId),
       communities: [...(this.communitiesByUser.get(userId) ?? [])],
       fullPlan: !this.withoutFullPlan.has(userId),
+      ...(tier ? { familyTier: tier } : {}),
+      ...(clube === undefined ? {} : { clube }),
     }
   }
 

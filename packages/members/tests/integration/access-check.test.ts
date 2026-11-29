@@ -204,3 +204,89 @@ describe('POST /members/internal/access-check', () => {
     expect(body.communities).toEqual(['vip'])
   })
 })
+
+describe('lote 17: a chave dos pais do Clube no access-check', () => {
+  test('com profileId, o clube reflete a chave do perfil (sem linha = true)', async () => {
+    const { app, parentControlsRepo } = buildApp({ internalToken: TOKEN })
+    const accountId = randomUUID()
+    const semLinha = randomUUID()
+    const desligado = randomUUID()
+    const ligado = randomUUID()
+    const now = new Date()
+    await parentControlsRepo.save(
+      { userId: desligado, accountId },
+      { clube: false },
+      accountId,
+      now,
+    )
+    await parentControlsRepo.save({ userId: ligado, accountId }, { clube: true }, accountId, now)
+    const clubeOf = async (profileId: string) => {
+      const res = await app.handle(
+        post({ userId: accountId, courseRefs: [], profileId }, { 'x-internal-token': TOKEN }),
+      )
+      expect(res.status).toBe(200)
+      return ((await res.json()) as { clube?: boolean }).clube
+    }
+    expect(await clubeOf(semLinha)).toBe(true)
+    expect(await clubeOf(desligado)).toBe(false)
+    expect(await clubeOf(ligado)).toBe(true)
+  })
+
+  test('sem profileId, a resposta é a de antes (sem o campo clube)', async () => {
+    const { app, entitlements, parentControlsRepo } = buildApp({ internalToken: TOKEN })
+    const accountId = randomUUID()
+    grantCommunity(entitlements, { userId: accountId, communityKey: 'clube-dos-criadores' })
+    await parentControlsRepo.save(
+      { userId: accountId, accountId },
+      { clube: false },
+      accountId,
+      new Date(),
+    )
+    const res = await app.handle(
+      post({ userId: accountId, courseRefs: [] }, { 'x-internal-token': TOKEN }),
+    )
+    expect(res.status).toBe(200)
+    const body = (await res.json()) as Record<string, unknown>
+    expect('clube' in body).toBe(false)
+    expect(Object.keys(body).sort()).toEqual(
+      ['communities', 'familyTier', 'fullPlan', 'grants', 'hasMaster', 'hasMasterKids'].sort(),
+    )
+    expect(body.communities).toEqual(['clube-dos-criadores'])
+  })
+
+  test('campo desconhecido no corpo não quebra a consulta', async () => {
+    const { app } = buildApp({ internalToken: TOKEN })
+    const res = await app.handle(
+      post(
+        { userId: randomUUID(), courseRefs: [], profileId: randomUUID(), outraCoisa: 1 },
+        { 'x-internal-token': TOKEN },
+      ),
+    )
+    expect(res.status).toBe(200)
+    expect(((await res.json()) as { clube?: boolean }).clube).toBe(true)
+  })
+
+  test('profileId que não é uuid: 4xx, nunca a resposta sem a chave', async () => {
+    const { app } = buildApp({ internalToken: TOKEN })
+    const res = await app.handle(
+      post(
+        { userId: randomUUID(), courseRefs: [], profileId: 'nao-e-uuid' },
+        { 'x-internal-token': TOKEN },
+      ),
+    )
+    expect(res.status).toBeGreaterThanOrEqual(400)
+    expect(res.status).toBeLessThan(500)
+  })
+
+  test('falha ao ler as chaves sobe como 5xx (o hub fecha), nunca vira true', async () => {
+    const { app, parentControlsRepo } = buildApp({ internalToken: TOKEN })
+    parentControlsRepo.failReads = true
+    const res = await app.handle(
+      post(
+        { userId: randomUUID(), courseRefs: [], profileId: randomUUID() },
+        { 'x-internal-token': TOKEN },
+      ),
+    )
+    expect(res.status).toBeGreaterThanOrEqual(500)
+  })
+})

@@ -313,3 +313,56 @@ describe('lote 16: a cortesia no members e a checagem do vínculo', () => {
     expect(check.status).toBe(502)
   })
 })
+
+describe('lote 17: a sincronização do mural no hub', () => {
+  const PROFILE = '77777777-7777-4777-8777-777777777777'
+  const input = {
+    kind: 'clinica' as const,
+    name: 'Clínica Girassol',
+    status: 'em_uso' as const,
+    muralOn: true,
+    participants: [PROFILE],
+    version: 1_795_958_809_506,
+  }
+
+  test('é um PUT assinado como institutions, com o estado inteiro no corpo', async () => {
+    const metodos: string[] = []
+    const { client, pedidos } = cliente(async (init) => {
+      metodos.push(String(init.method))
+      return Response.json({ applied: true, spaceSlug: `mural-${INSTITUTION}` })
+    })
+    const res = await client.syncInstitutionWall(INSTITUTION, input)
+    expect(res).toEqual({ status: 200, body: { applied: true, spaceSlug: `mural-${INSTITUTION}` } })
+    const [pedido] = pedidos
+    expect(metodos).toEqual(['PUT'])
+    expect(new URL(pedido?.url ?? '').pathname).toBe(
+      `/hub/internal/institution-walls/${INSTITUTION}`,
+    )
+    expect(pedido?.headers['x-consumer-id']).toBe('institutions')
+    expect(JSON.parse(pedido?.body ?? '{}')).toEqual(input)
+    const confere = (method: string) =>
+      verifyHmacSignature({
+        secret: SECRET,
+        body: canonicalHmacMessage({
+          method,
+          path: `/hub/internal/institution-walls/${INSTITUTION}`,
+          body: pedido?.body ?? '',
+        }),
+        signatureHeader: pedido?.headers['x-signature'],
+        nowSeconds: Math.floor(Date.now() / 1000),
+        toleranceSeconds: 300,
+      }).valid
+    expect(confere('PUT')).toBe(true)
+    // O método entra na assinatura: o mesmo corpo num POST não confere.
+    expect(confere('POST')).toBe(false)
+  })
+
+  test('a rede fora vira 502 e o cliente nulo responde 502', async () => {
+    const { client } = cliente(async () => {
+      throw new TypeError('rede fora')
+    })
+    expect((await client.syncInstitutionWall(INSTITUTION, input)).status).toBe(502)
+    const nulo = createNullInstitutionsGateway()
+    expect((await nulo.syncInstitutionWall(INSTITUTION, input)).status).toBe(502)
+  })
+})

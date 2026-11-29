@@ -26,6 +26,8 @@ export const proxy = createMemberProxy({
     '/crianca',
     '/clube-dos-criadores',
     '/mural-dos-criadores',
+    // O mural de cada instituição (lote 17): `/murais/<instituição>`, só com a sessão de perfil.
+    '/murais',
     '/estudio',
     '/pensa',
     // Pinta não tem `/api/pinta` (dados locais ao navegador) — só a página é gateada.

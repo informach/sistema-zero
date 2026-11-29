@@ -6,7 +6,7 @@ import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../d
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
  * cliente do referrals: mensagem canônica `<MÉTODO>.<path>.<idempotencyKey>.<corpo>` (com o
  * `x-delivery-id` quando há um) assinada com o horário (`x-signature: t=,v1=`); a borda confere,
- * injeta o token interno do destino (auth, members ou messaging) e re-injeta o `x-consumer-id`
+ * injeta o token interno do destino (auth, members, messaging ou hub) e re-injeta o `x-consumer-id`
  * autenticado. O consumidor só alcança as rotas dele (`allowedRouteIds` na borda). Rede e tempo
  * esgotado NUNCA lançam: viram 502 GATEWAY_UNREACHABLE e 504 GATEWAY_TIMEOUT (quem chama trata pelo
  * status).
@@ -33,7 +33,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
   const baseUrl = opts.baseUrl.replace(/\/+$/, '')
 
   async function send(
-    method: 'GET' | 'POST',
+    method: 'GET' | 'POST' | 'PUT',
     path: string,
     url: string,
     rawBody: string,
@@ -71,7 +71,7 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
       const res = await doFetch(url, {
         method,
         headers,
-        ...(method === 'POST' ? { body: rawBody } : {}),
+        ...(method === 'GET' ? {} : { body: rawBody }),
         signal: controller.signal,
       })
       return { status: res.status, body: await readBody(res) }
@@ -97,6 +97,11 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
     signing?: { idempotencyKey?: string; deliveryId?: string },
   ) {
     return send('POST', path, `${baseUrl}${path}`, JSON.stringify(body), signing)
+  }
+
+  /** PUT assinado (lote 17, a sincronização do mural no hub): o corpo inteiro na assinatura. */
+  function put(path: string, body: unknown) {
+    return send('PUT', path, `${baseUrl}${path}`, JSON.stringify(body))
   }
 
   /** GET assinado: o pathname SEM a query e o corpo vazio (a régua da borda). */
@@ -189,10 +194,24 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         subjectKind: 'account',
       })
     },
+
+    syncInstitutionWall(institutionId, input) {
+      return put(`/hub/internal/institution-walls/${encodeURIComponent(institutionId)}`, {
+        kind: input.kind,
+        name: input.name,
+        status: input.status,
+        muralOn: input.muralOn,
+        participants: [...input.participants],
+        version: input.version,
+      })
+    },
   }
 }
 
-/** Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai. */
+/**
+ * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
+ * sincronização do mural fica pendente.
+ */
 export function createNullInstitutionsGateway(): InstitutionsGateway {
   const unavailable: GatewayResult = {
     status: 502,
@@ -208,5 +227,6 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     grantCourtesy: async () => unavailable,
     codePlanPayers: async () => unavailable,
     checkStaffLink: async () => unavailable,
+    syncInstitutionWall: async () => unavailable,
   }
 }

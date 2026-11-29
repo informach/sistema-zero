@@ -1,3 +1,8 @@
+import type {
+  InstitutionKind,
+  WallModerationSource,
+  WallRemovedBy,
+} from '@sistemazero/core/institutions'
 import {
   AppealNotAllowedError,
   AppealNotFoundError,
@@ -35,6 +40,13 @@ import {
   toPendingItemView,
   toReportView,
 } from '../mappers/moderation-views'
+
+/** Quem cuida do mural da instituição (lote 17): o vínculo do token, conferido na rota. */
+export interface InstitutionModerator {
+  userId: string
+  institutionId: string
+  kind: InstitutionKind
+}
 
 export interface MuteBanCommand {
   userId: string
@@ -326,6 +338,57 @@ export class ModerationService {
     return { ok: true }
   }
 
+  // ── A instituição tira do ar (Famílias e Escolas, lote 17, regra adotada 68) ──
+
+  /**
+   * O mesmo esconder da equipe (`visible` → `hidden`, motivo, denúncias fechadas, trilha em
+   * `moderation_actions`), com `moderation_source = 'instituicao'`. Só no mural daquela
+   * instituição (fora dele, 404: não revela). NÃO manda o recado à criança (as conversas da
+   * instituição são do lote 20, e na clínica o profissional nunca fala com a criança). Apagar e
+   * aprovar continuam da equipe.
+   */
+  async hideThreadAsInstitution(
+    moderator: InstitutionModerator,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
+    const thread = await this.threads.findThreadById(id)
+    if (!thread || !(await this.inInstitutionWall(thread.channelId, moderator)))
+      throw new ThreadNotFoundError()
+    this.assertThreadTransition(
+      await this.threads.setThreadStatus(id, 'hidden', ['visible'], this.clock()),
+    )
+    await this.log('hide', moderator.userId, id)
+    await this.afterRemoval('thread', id, moderator.userId, reason, false, 'instituicao')
+    return { ok: true }
+  }
+
+  async hideCommentAsInstitution(
+    moderator: InstitutionModerator,
+    id: string,
+    reason?: string | null,
+  ): Promise<{ ok: true }> {
+    const comment = await this.threads.findCommentById(id)
+    const thread = comment ? await this.threads.findThreadById(comment.threadId) : null
+    if (!thread || !(await this.inInstitutionWall(thread.channelId, moderator)))
+      throw new CommentNotFoundError()
+    this.assertCommentTransition(
+      await this.threads.setCommentStatus(id, 'hidden', ['visible'], this.clock()),
+    )
+    await this.log('hide', moderator.userId, id)
+    await this.afterRemoval('comment', id, moderator.userId, reason, false, 'instituicao')
+    return { ok: true }
+  }
+
+  /** O canal é do servidor daquela instituição (e do mesmo tipo do vínculo)? */
+  private async inInstitutionWall(channelId: string, moderator: InstitutionModerator) {
+    const space = await this.community?.findSpaceByChannelId(channelId)
+    return (
+      space?.institution?.id === moderator.institutionId.toLowerCase() &&
+      space.institution.kind === moderator.kind
+    )
+  }
+
   // ── Recursos de quem teve a publicação tirada do ar (Famílias e Escolas, lote 7) ──
   async listAppeals(opts: {
     status?: AppealStatus
@@ -362,6 +425,8 @@ export class ModerationService {
         throw new AppealNotAllowedError()
       if ('isShowcase' in current && current.isShowcase && current.status === 'rejected')
         throw new AppealNotAllowedError()
+      // Lote 17: o comentário escondido pela troca de mural do post nunca volta ao ar.
+      if ('hiddenByMove' in current && current.hiddenByMove) throw new AppealNotAllowedError()
       neverPublished = current.status === 'rejected'
     }
     // O pedido é reservado ANTES de o conteúdo mudar (condicional em `open`): duas decisões quase
@@ -417,10 +482,18 @@ export class ModerationService {
     moderatorId: string,
     reason?: string | null,
     deleted = false,
+    /** Quem tirou do ar (lote 17): a equipe (padrão) ou a instituição. */
+    source: WallModerationSource = 'equipe',
   ): Promise<void> {
     const now = this.clock()
     try {
-      await this.mod.recordContentModeration(target, id, normalizeModerationNote(reason), now)
+      await this.mod.recordContentModeration(
+        target,
+        id,
+        normalizeModerationNote(reason),
+        now,
+        source,
+      )
     } catch {
       // Sem o registro, o autor só não vê o motivo; o conteúdo já saiu do ar.
     }
@@ -626,6 +699,8 @@ export interface AppealView {
   createdAt: string
   moderationReason: string | null
   moderatedAt: string | null
+  /** Quem tirou do ar (lote 17): `equipe` ou o tipo da instituição dona do mural. */
+  removedBy: WallRemovedBy
   content: {
     status: string
     title: string | null
@@ -652,6 +727,7 @@ function toAppealView(a: AppealRecord): AppealView {
     createdAt: a.createdAt.toISOString(),
     moderationReason: a.moderationReason,
     moderatedAt: a.moderatedAt?.toISOString() ?? null,
+    removedBy: a.removedBy,
     content: a.content
       ? {
           status: a.content.status,

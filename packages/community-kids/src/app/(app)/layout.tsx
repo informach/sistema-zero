@@ -16,6 +16,7 @@ import { KidsLessonCopy } from '@/components/kids/kids-lesson-copy'
 import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-completion-refresh'
 import { MainContainer } from '@/components/kids/main-container'
 import { MobileTabbar, MobileTopbar } from '@/components/kids/mobile-nav'
+import { navWallsOf } from '@/components/kids/nav'
 import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-notice'
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
@@ -23,6 +24,7 @@ import { actorLabel } from '@/lib/act'
 import { getEnv } from '@/lib/env'
 import { getMeReadonly } from '@/server/auth'
 import { getCreativeTools } from '@/server/creator-journey'
+import { getMyWallsReadonly } from '@/server/hub'
 import {
   checkMoldaAccessReadonly,
   checkStudioAccessReadonly,
@@ -97,11 +99,8 @@ const jogoLiberado = cache(async (): Promise<boolean> => {
 })
 
 async function SidebarChrome({ session }: { session: Session }) {
-  const [{ user, gamification, avatarPhotoUrl }, tools, arquipelagoLiberado] = await Promise.all([
-    loadChrome(session),
-    menuTools(),
-    jogoLiberado(),
-  ])
+  const [{ user, gamification, avatarPhotoUrl }, tools, arquipelagoLiberado, walls] =
+    await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
   return (
     <AppSidebar
       user={user}
@@ -109,13 +108,24 @@ async function SidebarChrome({ session }: { session: Session }) {
       avatarPhotoUrl={avatarPhotoUrl}
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
+      walls={navWallsOf(walls)}
     />
   )
 }
 
 async function TabbarChrome() {
-  const [tools, arquipelagoLiberado] = await Promise.all([menuTools(), jogoLiberado()])
-  return <MobileTabbar tools={tools} arquipelagoLiberado={arquipelagoLiberado} />
+  const [tools, arquipelagoLiberado, walls] = await Promise.all([
+    menuTools(),
+    jogoLiberado(),
+    getMyWallsReadonly(),
+  ])
+  return (
+    <MobileTabbar
+      tools={tools}
+      arquipelagoLiberado={arquipelagoLiberado}
+      walls={navWallsOf(walls)}
+    />
+  )
 }
 
 async function TopbarChrome({ session }: { session: Session }) {

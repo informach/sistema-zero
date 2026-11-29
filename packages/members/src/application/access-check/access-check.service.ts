@@ -5,6 +5,10 @@ import {
 } from '@sistemazero/core/family-tier'
 import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
+import type { ParentControlsService } from '../parent-controls/parent-controls.service'
+
+/** Quem lê as chaves dos pais da criança (lote 17: a chave `clube`). */
+export type AccessCheckParentControls = Pick<ParentControlsService, 'forChild'>
 
 export interface AccessCheckResult {
   /** Subconjunto de `courseRefs` em que o usuário tem matrícula ATIVA específica (de CURSO). */
@@ -25,6 +29,12 @@ export interface AccessCheckResult {
    * Mural dos Criadores. Campo novo na resposta S2S: o hub anterior o ignora.
    */
   fullPlan?: boolean
+  /**
+   * Lote 17 (regra adotada 71): a chave dos pais "Deixar participar do Clube dos Criadores" do
+   * PERFIL pedido. Só vem quando o hub manda o `profileId`; sem linha guardada vale o padrão
+   * (ligada). O hub fecha o Clube Kids só com `false`: o members anterior, sem o campo, = ligado.
+   */
+  clube?: boolean
 }
 
 /**
@@ -37,6 +47,11 @@ export class AccessCheckService {
   constructor(
     private readonly entitlements: EntitlementRepository,
     private readonly clock: () => Date,
+    /**
+     * As chaves dos pais (lote 17). Opcional só para quem usa o serviço no processo (Molda,
+     * Estúdio livre), que nunca passa `profileId`; a rota S2S recebe sempre.
+     */
+    private readonly parentControls?: AccessCheckParentControls,
   ) {}
 
   async commerceAccess(userId: string) {
@@ -67,7 +82,17 @@ export class AccessCheckService {
     })
   }
 
-  async execute(userId: string, courseRefs: string[]): Promise<AccessCheckResult> {
+  /**
+   * Com `profileId` (lote 17), a resposta ganha `clube`: a chave dos pais daquele perfil. Falha
+   * ao ler as chaves SOBE (5xx): o hub trata como "não consegui verificar", nunca como ligada.
+   * Sem `profileId`, a resposta é a de antes (sem o campo).
+   */
+  async execute(
+    userId: string,
+    courseRefs: string[],
+    profileId?: string,
+  ): Promise<AccessCheckResult> {
+    const clube = profileId === undefined ? undefined : await this.clubeOf(profileId)
     const active = await this.entitlements.listActiveByUser(userId, this.clock())
     const hasMaster = active.some((e) => e.accessType === 'all_courses')
     const hasMasterKids = active.some((e) => e.accessType === 'all_kids_courses')
@@ -87,7 +112,14 @@ export class AccessCheckService {
       hasMasterKids,
       communities,
       ...familyTierOfEntitlements(active.map((e) => e.toSnapshot())),
+      ...(clube === undefined ? {} : { clube }),
     }
+  }
+
+  private async clubeOf(profileId: string): Promise<boolean> {
+    // Sem quem leia as chaves, a pergunta não tem resposta: falha (5xx), nunca "ligada".
+    if (!this.parentControls) throw new Error('access-check: chaves dos pais indisponíveis')
+    return (await this.parentControls.forChild(profileId)).clube
   }
 
   /**

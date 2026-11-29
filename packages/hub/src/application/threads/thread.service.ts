@@ -1,3 +1,4 @@
+import type { InstitutionGrade } from '@sistemazero/core/institutions'
 import type { Attachment, AttachmentLimits } from '../../domain/attachment/attachment'
 import {
   AccessDeniedError,
@@ -18,9 +19,14 @@ import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import type { ModerationRepository } from '../../domain/ports/moderation-repository.port'
 import type { ReactionRepository } from '../../domain/ports/reaction-repository.port'
 import type { ThreadRepository, ThreadSort } from '../../domain/ports/thread-repository.port'
+import { ValidationError } from '../../domain/shared/errors'
 import { type Channel, effectiveRequiresApproval, type Space } from '../../domain/space/space'
 import type { Comment, Thread } from '../../domain/thread/thread'
-import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
+import {
+  type AccessResolutionService,
+  type Actor,
+  CLUBE_KIDS_SLUG,
+} from '../access/access-resolution.service'
 import type { CursorPos } from '../cursor'
 import {
   type CommentView,
@@ -57,6 +63,14 @@ export interface MyThreadView {
   /** Referência a um jogo do Mural, se a conversa apontar p/ um `/jogar/<id>`. */
   playId: string | null
 }
+/** Os filtros do mural da instituição na lista de posts (lote 17). */
+export interface ThreadListFilters {
+  /** Só os jogos deste ano (só no mural da escola). */
+  grade?: InstitutionGrade | null
+  /** "Os meus": só os posts do próprio autor. */
+  mine?: boolean
+}
+
 export interface CreateCommentCommand {
   body: string
   replyToId?: string | null
@@ -184,11 +198,19 @@ export class ThreadService {
     challengeKey: string | null = null,
     /** Ordem da listagem (filtros do Mural); o padrão é a de sempre. */
     sort: ThreadSort = 'activity',
+    /** Os filtros do mural da instituição (lote 17): o ano e "Os meus". */
+    filters: ThreadListFilters = {},
   ): Promise<Page<ThreadView>> {
     // Cursor de outra ordem pularia ou repetiria itens: a chave de posição dele não é
     // a desta listagem. Recusa em vez de devolver uma página errada em silêncio.
     if (cursor && (cursor.s ?? 'activity') !== sort) throw new CursorSortMismatchError()
     const { space } = await this.requireChannelAccess(actor, channelId)
+    // O mural da instituição não tem "Mais jogados" (regra adotada 69: não há classificação nem
+    // liga), e o filtro por ano só existe no mural da escola.
+    if (space.institution && sort === 'plays')
+      throw new ValidationError('Este mural não tem a ordem "Mais jogados".')
+    if (filters.grade && space.institution?.kind !== 'escola')
+      throw new ValidationError('O filtro por ano só existe no mural da escola.')
     const { items, hasMore } = await this.threads.listThreads(channelId, {
       viewerId: actor.userId,
       includeAllPending: actor.privileged,
@@ -196,6 +218,10 @@ export class ThreadService {
       limit,
       challengeKey,
       sort,
+      grade: filters.grade ?? null,
+      authorId: filters.mine ? actor.userId : null,
+      // Clínica: só os jogos de quem participa agora.
+      participantsOfSpace: this.access.participantsFilter(actor, space),
     })
     const ids = items.map((t) => t.id)
     const [reactions, attachments] = await Promise.all([
@@ -217,7 +243,13 @@ export class ThreadService {
    * compara `commentCount` com um baseline local p/ acender o pontinho.
    */
   async listMyThreads(actor: Actor, limit = 30): Promise<{ items: MyThreadView[] }> {
-    const rows = await this.threads.listByAuthor(actor.userId, limit)
+    let rows = await this.threads.listByAuthor(actor.userId, limit)
+    // A chave dos pais do Clube desligada (lote 17): o Clube sai do sino de respostas.
+    const clube = await this.read.findActiveSpaceBySlug(CLUBE_KIDS_SLUG)
+    if (clube && (await this.access.clubeClosed(actor, clube))) {
+      const clubeChannels = new Set((await this.read.listActiveChannels(clube.id)).map((c) => c.id))
+      rows = rows.filter((t) => !clubeChannels.has(t.channelId))
+    }
     return {
       items: rows.map((t) => ({
         id: t.id,
@@ -333,6 +365,8 @@ export class ThreadService {
       includeAllPending: actor.privileged,
       after,
       limit,
+      // Clínica: só os comentários de quem participa agora (regra adotada 61).
+      participantsOfSpace: this.access.participantsFilter(actor, space),
     })
     const ids = items.map((c) => c.id)
     const [reactions, attachments] = await Promise.all([
@@ -406,6 +440,9 @@ export class ThreadService {
       thread.status === 'visible' ||
       (thread.status === 'pending' && (thread.authorId === actor.userId || actor.privileged))
     if (!visible) throw new ThreadNotFoundError()
+    // Clínica (lote 17): o jogo de quem deixou de participar some da vista (detalhe e comentários).
+    if (!(await this.access.isAuthorVisible(actor, space, thread.authorId)))
+      throw new ThreadNotFoundError()
     return { thread, space, channel }
   }
 }

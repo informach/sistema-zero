@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
+import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { Spinner } from '@sistemazero/ui/spinner'
@@ -79,6 +80,12 @@ const PARENT_HELP_THREAD: NonNullable<LessonPlayerContextValue['helpThread']> = 
   href: parentDoubtHref,
   label: PARENT_DOUBTS_LABEL,
 }
+
+/**
+ * Os murais em que a criança publica (lote 17): o Compartilhar do bloco Estúdio mostra "Onde
+ * publicar" com dois ou mais. Uma leitura por abertura do diálogo; a função é estável.
+ */
+const SHARE_WALLS = createStudioShareWalls()
 
 export function LessonPlayer(props: Props) {
   return (
@@ -238,6 +245,7 @@ function ResumedLessonPlayer({
       viewerWatermark,
       viewerId,
       voiceInput,
+      shareWalls: SHARE_WALLS,
       helpThread,
       helpLinks,
       initialPositionSeconds: lesson.positionSeconds,

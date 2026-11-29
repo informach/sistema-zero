@@ -5,12 +5,23 @@ import {
   creativeToolAccessRef,
   creatorCommunityAccessRef,
 } from '@sistemazero/core/creations'
+import {
+  INSTITUTION_WALL_CHANNEL,
+  type InstitutionGrade,
+  parseInstitutionWallSlug,
+  type WallKind,
+} from '@sistemazero/core/institutions'
 import { StudioPublicProjectMetadataSchema } from '@sistemazero/core/studio/public-metadata'
 import {
   AccessUnavailableError,
   ChannelNotFoundError,
   PostingNotAllowedError,
+  ShowcaseMoveNotAllowedError,
+  ShowcaseNotFoundError,
+  ShowcaseOtherWallError,
   SpaceNotFoundError,
+  WallClosedError,
+  WallGradeMissingError,
 } from '../../domain/hub-errors'
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { MembersGateway } from '../../domain/ports/members-gateway.port'
@@ -24,8 +35,9 @@ import type {
   ThreadRepository,
 } from '../../domain/ports/thread-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
-import type { Channel } from '../../domain/space/space'
-import type { ThreadStudioMeta } from '../../domain/thread/thread'
+import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
+import type { Channel, Space } from '../../domain/space/space'
+import type { Thread, ThreadStudioMeta } from '../../domain/thread/thread'
 import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
 import { type ThreadView, toThreadView } from '../mappers/thread-views'
 import { PublicAuthorIdentities } from '../public-author-identities'
@@ -164,6 +176,29 @@ export type ShowcaseSourceQuery =
 
 type PublishMode = 'prepare' | 'finalize' | 'update'
 
+/** Trocar de mural (lote 17, seção 4.4): qual jogo do próprio autor e para qual mural. */
+export interface MoveShowcaseCommand {
+  playId: string
+  spaceSlug: string
+}
+
+/** O destino resolvido da vitrine (lote 17: a marca do mural decide tudo do destino Kids). */
+interface ShowcaseDestination {
+  space: Space
+  channel: Channel
+  /** A marca do espaço (`criadores`, `instituicao`; `null` só na Mostra adulta sem marca). */
+  wall: WallKind | null
+  /** O ano do vínculo, só no mural da escola. */
+  authorGrade: InstitutionGrade | null
+}
+
+interface DestinationOptions {
+  /** A oficina ao vivo e a auto-publicação antiga só vão ao Mural dos Criadores (regra adotada 63). */
+  creatorsOnly?: boolean
+  /** A oficina ao vivo não passa pela guarda do Mural dos Criadores (a vaga é por criança). */
+  skipCreatorsGuard?: boolean
+}
+
 /**
  * Auto-publicação de um post de PROJETO no Mural dos Criadores.
  *
@@ -188,19 +223,21 @@ export class ShowcaseService {
     private readonly members: MembersGateway,
     private readonly clock: () => Date,
     private readonly newId: () => string,
-    /**
-     * Slugs dos servidores que SÃO paredes de vitrine (ex.: `mural-dos-criadores`).
-     * Restringe o destino a uma parede designada — não basta ser kids + `staff_only`
-     * (um futuro space curado kids seria alvo de injeção). Vazio = sem allowlist
-     * (fallback p/ a heurística antiga; em prod o composition-root sempre injeta).
-     */
-    private readonly showcaseWallSlugs: ReadonlySet<string> = new Set(),
-    /** Slug do canal que recebe os posts de vitrine dentro do servidor designado. */
-    private readonly showcaseChannelSlug = 'parede',
-    private readonly adult?: { walls: ReadonlySet<string>; access: AccessResolutionService },
+    /** Acesso: o publicar do mural da instituição (lote 17) e o interagir da Mostra adulta. */
+    private readonly access: AccessResolutionService,
+    options: {
+      /** Slug do canal que recebe os posts de vitrine no Mural dos Criadores (`parede`). */
+      channelSlug?: string
+      /** Slugs das Mostras ADULTAS (destino adulto). */
+      adultWalls?: ReadonlySet<string>
+    } = {},
   ) {
     this.identities = new PublicAuthorIdentities(members)
+    this.showcaseChannelSlug = options.channelSlug ?? 'parede'
+    this.adultWalls = options.adultWalls ?? new Set()
   }
+  private readonly showcaseChannelSlug: string
+  private readonly adultWalls: ReadonlySet<string>
 
   private reservationInput(
     actor: Actor,
@@ -318,13 +355,13 @@ export class ShowcaseService {
         blockId: query.blockId,
         privileged: actor.privileged,
       })
-      if (!elig.eligible) return { thread: null }
+      if (!elig.eligible) return { thread: null, wall: null }
       const found = await this.existingSource(
         actor,
         this.lessonSourceKey(actor, elig.courseId, elig.chain ?? query.blockId),
         { context: this.lessonContext(query.lessonId, query.blockId) },
       )
-      return { thread: found?.thread ?? null }
+      return { thread: found?.thread ?? null, wall: found?.wall ?? null }
     }
     if (query.kind === 'live') {
       const found = await this.existingSource(
@@ -332,15 +369,67 @@ export class ShowcaseService {
         this.liveSourceKey(actor, query.workspaceId),
         {},
       )
-      return { thread: found?.thread ?? null }
+      return { thread: found?.thread ?? null, wall: found?.wall ?? null }
     }
-    const audience: 'adult' | 'kids' = this.adult?.walls.has(query.spaceSlug) ? 'adult' : 'kids'
+    const audience: 'adult' | 'kids' = this.adultWalls.has(query.spaceSlug) ? 'adult' : 'kids'
     const found = await this.existingSource(
       actor,
       this.freeSourceKey(actor, audience, query.projectId),
       { playId: query.adoptPlayId ?? undefined },
     )
-    return { thread: found?.thread ?? null }
+    return { thread: found?.thread ?? null, wall: found?.wall ?? null }
+  }
+
+  /**
+   * Trocar o jogo de mural (lote 17, seção 4.4; regra adotada 64). O destino passa pela MESMA
+   * régua da publicação (`resolveShowcaseDestination`), sem exigir acesso ao mural de origem: a
+   * criança tira o jogo de um mural que deixou de ver. O MESMO post muda de canal (o link de
+   * jogar, as jogadas, a capa e as versões vão junto); os comentários e as reações ficam para trás.
+   * Nenhum aviso ao members: o marco da Jornada já foi gravado na primeira publicação.
+   */
+  async moveShowcase(actor: Actor, cmd: MoveShowcaseCommand) {
+    const thread = await this.threads.findShowcaseByAuthorPlayId(actor.userId, cmd.playId)
+    if (!thread) throw new ShowcaseNotFoundError()
+    const from = await this.read.findSpaceByChannelId(thread.channelId)
+    if (from?.audience !== 'kids')
+      throw new ShowcaseMoveNotAllowedError('Este jogo não pode mudar de mural.')
+    // Só post no ar: trocar de mural não pode ser um jeito de fugir da moderação.
+    if (thread.status !== 'visible') throw new ShowcaseMoveNotAllowedError()
+    const destination = await this.resolveShowcaseDestination(cmd.spaceSlug, 'kids', actor)
+    const wall = { slug: destination.space.slug }
+    if (destination.channel.id === thread.channelId)
+      return { moved: false, thread: await this.view(thread, 'kids'), wall }
+    const result = await this.threads.moveShowcaseThread({
+      threadId: thread.id,
+      authorId: actor.userId,
+      toChannelId: destination.channel.id,
+      authorGrade: destination.authorGrade,
+      now: this.clock(),
+    })
+    if (!result) throw new ShowcaseMoveNotAllowedError()
+    return { moved: true, thread: await this.view(result.thread, 'kids'), wall }
+  }
+
+  private async view(thread: Thread, audience: 'adult' | 'kids') {
+    return toThreadView(await this.identities.one(thread, audience))
+  }
+
+  /** O mural (slug do servidor) de um post; o servidor existe sempre (FK em cascata). */
+  private async wallOf(thread: Pick<Thread, 'channelId'>): Promise<{ slug: string }> {
+    const space = await this.read.findSpaceByChannelId(thread.channelId)
+    if (!space) throw new Error('O post de vitrine não tem servidor.')
+    return { slug: space.slug }
+  }
+
+  /**
+   * "Publicar como jogo novo" só no mural do post de agora (lote 17, seção 4.3): com o post em
+   * outro mural, o mesmo jogo ficaria em dois murais.
+   */
+  private async assertNewPostSameWall(actor: Actor, sourceKey: string, destination: Space) {
+    const current = await this.threads.findShowcaseBySourceKey(sourceKey)
+    if (!current || current.authorId !== actor.userId) return
+    const wall = await this.read.findSpaceByChannelId(current.channelId)
+    if (wall && wall.id !== destination.id) throw new ShowcaseOtherWallError()
   }
 
   /** Restaurar uma versão antiga do jogo também conta como atualização (selo). */
@@ -381,7 +470,13 @@ export class ShowcaseService {
     if (!thread && adopt.playId)
       thread = await this.threads.adoptShowcaseSource(actor.userId, adopt.playId, sourceKey)
     if (!thread?.playId || thread.authorId !== actor.userId) return null
-    return { state: 'existing' as const, playId: thread.playId, thread: toThreadView(thread) }
+    return {
+      state: 'existing' as const,
+      playId: thread.playId,
+      thread: toThreadView(thread),
+      // Lote 17: o mural do post de agora (o BFF troca de mural quando a criança escolhe outro).
+      wall: await this.wallOf(thread),
+    }
   }
 
   private async applyUpdate(
@@ -425,6 +520,7 @@ export class ShowcaseService {
       role: 'customer',
       status: 'active',
       kidsContext: false,
+      institutions: [],
     }
     try {
       await this.resolveShowcaseDestination(CREATOR_SHOWCASE_SLUGS.adult, 'adult', actor)
@@ -492,35 +588,88 @@ export class ShowcaseService {
     return state
   }
 
+  /**
+   * O destino da vitrine (FONTE ÚNICA de todas as publicações e da troca de mural). Kids (lote 17):
+   * a marca do espaço decide tudo, e um espaço Kids curado sem a marca segue recusado.
+   * - `criadores`: o canal `parede` `staff_only` e a guarda do Mural dos Criadores
+   *   (`assertNotVisitorOnly`, que antes rodava ANTES do destino e fecharia o mural da instituição
+   *   para a criança do plano pelo código);
+   * - `instituicao`: `institutionWallAccess(...).publish` pelo vínculo do token; recusa com o mesmo
+   *   `WALL_CLOSED` para outra instituição, mural desligado, pausado ou sem autorização; escola sem
+   *   ano, `WALL_GRADE_MISSING`; o canal é o do segmento (escola) ou `parede`.
+   * Adulto: a Mostra configurada, como antes.
+   * ⚠️ Esta é a invariante de segurança do destino — NÃO afrouxar.
+   */
   private async resolveShowcaseDestination(
     spaceSlug: string,
     audience: 'adult' | 'kids',
     actor: Actor,
-  ): Promise<Channel> {
+    options: DestinationOptions = {},
+  ): Promise<ShowcaseDestination> {
     const space = await this.read.findActiveSpaceBySlug(spaceSlug)
-    if (!space) throw new SpaceNotFoundError()
-    // allowlist: não basta ser kids + staff_only.
+    if (!space) {
+      // O mural de instituição que não existe (ou já saiu do ar) responde como o mural fechado:
+      // nem a existência de outro mural se confirma.
+      if (audience === 'kids' && parseInstitutionWallSlug(spaceSlug)) throw new WallClosedError()
+      throw new SpaceNotFoundError()
+    }
     if (audience === 'adult') {
       this.assertAdultActor(actor)
-      if (!this.adult?.walls.has(space.slug))
+      if (!this.adultWalls.has(space.slug))
         throw new PostingNotAllowedError('Destino adulto não configurado')
-    } else if (this.showcaseWallSlugs.size > 0 && !this.showcaseWallSlugs.has(space.slug)) {
-      throw new PostingNotAllowedError('Destino não é uma parede de vitrine')
+      if (space.audience !== audience)
+        throw new PostingNotAllowedError(
+          'O projeto e o destino precisam pertencer ao mesmo público',
+        )
+      const channel = await this.curatedChannel(space)
+      if (!(await this.access.canInteractChannel(actor, space, channel)))
+        throw new PostingNotAllowedError('Sem acesso para publicar nesta mostra adulta')
+      return { space, channel, wall: space.wallKind, authorGrade: null }
     }
-    if (space.audience !== audience) {
+    // A marca do mural no lugar da lista em variável: não basta ser kids + staff_only.
+    if (!space.wallKind) throw new PostingNotAllowedError('Destino não é uma parede de vitrine')
+    if (space.audience !== audience)
       throw new PostingNotAllowedError('O projeto e o destino precisam pertencer ao mesmo público')
+    if (space.wallKind === 'criadores') {
+      if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, audience)
+      return {
+        space,
+        channel: await this.curatedChannel(space),
+        wall: 'criadores',
+        authorGrade: null,
+      }
     }
+    if (options.creatorsOnly)
+      throw new PostingNotAllowedError('Esta publicação só vai ao Mural dos Criadores')
+    const institution = space.institution
+    const link = studentWallLink(space, actor.institutions)
+    if (!institution || !link) throw new WallClosedError()
+    if (!(await this.access.wallAccess(actor, space)).publish) throw new WallClosedError()
+    const segment = institution.kind === 'escola' ? studentWallSegment(link) : null
+    if (institution.kind === 'escola' && !segment) throw new WallGradeMissingError()
+    const channels = await this.read.listActiveChannels(space.id)
+    const channel =
+      institution.kind === 'escola'
+        ? channels.find((c) => c.segment === segment)
+        : channels.find((c) => c.slug === INSTITUTION_WALL_CHANNEL && c.segment === null)
+    if (channel?.postingPolicy !== 'staff_only') throw new WallClosedError()
+    if (!(await this.access.wallAccess(actor, space, channel)).publish) throw new WallClosedError()
+    return {
+      space,
+      channel,
+      wall: 'instituicao',
+      authorGrade: institution.kind === 'escola' ? (link.g ?? null) : null,
+    }
+  }
+
+  /** O canal curado (`parede`, `staff_only`) do Mural dos Criadores e da Mostra adulta. */
+  private async curatedChannel(space: Space): Promise<Channel> {
     const channels = await this.read.listActiveChannels(space.id)
     const channel = channels.find((c) => c.slug === this.showcaseChannelSlug)
     if (!channel) throw new ChannelNotFoundError()
     if (channel.postingPolicy !== 'staff_only') {
       throw new PostingNotAllowedError('A vitrine só publica na parede curada (staff_only)')
     }
-    if (
-      audience === 'adult' &&
-      !(await this.adult?.access.canInteractChannel(actor, space, channel))
-    )
-      throw new PostingNotAllowedError('Sem acesso para publicar nesta mostra adulta')
     return channel
   }
 
@@ -539,10 +688,12 @@ export class ShowcaseService {
       privileged: actor.privileged,
     })
     if (!elig.eligible) throw new PostingNotAllowedError('Projeto não elegível para o Mural')
-    await this.assertNotVisitorOnly(actor, elig.audience)
 
-    // Destino: parede curada do Mural (kids + staff_only + allowlist) — ver helper.
-    const channel = await this.resolveShowcaseDestination(cmd.spaceSlug, elig.audience, actor)
+    // Destino: a auto-publicação antiga (ressalva do lote 17) só vai ao Mural dos Criadores, com a
+    // guarda dele dentro do destino (ver helper).
+    const { channel } = await this.resolveShowcaseDestination(cmd.spaceSlug, elig.audience, actor, {
+      creatorsOnly: true,
+    })
 
     const title = elig.title.trim()
     const body = elig.summary.trim()
@@ -713,7 +864,8 @@ export class ShowcaseService {
   ): Promise<
     Array<{ title: string; playId: string | null; coverImageUrl: string | null; createdAt: Date }>
   > {
-    return this.threads.listShowcaseByAuthor(authorId, limit, audience)
+    // Lote 17 (regra adotada 67): o perfil público só lê murais SEM instituição.
+    return this.threads.listShowcaseByAuthor(authorId, limit, audience, 'public')
   }
 
   /**
@@ -760,10 +912,11 @@ export class ShowcaseService {
     if (!elig.eligible) throw new PostingNotAllowedError('Projeto não elegível para o Mural')
     if (cmd.publisher.audience !== elig.audience)
       throw new PostingNotAllowedError('Audiência da publicação divergente')
-    await this.assertNotVisitorOnly(actor, elig.audience)
 
-    // Destino: parede curada do Mural (mesmas guardas de `create`) — ver helper.
-    const channel = await this.resolveShowcaseDestination(cmd.spaceSlug, elig.audience, actor)
+    // Destino (lote 17): o Mural dos Criadores (com a guarda dele) ou o mural da instituição pelo
+    // vínculo. A elegibilidade da aula vale para qualquer mural.
+    const destination = await this.resolveShowcaseDestination(cmd.spaceSlug, elig.audience, actor)
+    const channel = destination.channel
 
     // Título AUTORITATIVO do admin; corpo = descrição da criança (limitada).
     const title = elig.title.trim()
@@ -811,6 +964,7 @@ export class ShowcaseService {
       },
       idempotencyKey,
       showcaseSourceKey: this.lessonSourceKey(actor, elig.courseId, elig.chain ?? cmd.blockId),
+      authorGrade: destination.authorGrade,
       now: this.clock(),
     }
     const sourceKey = candidate.showcaseSourceKey as string
@@ -883,7 +1037,7 @@ export class ShowcaseService {
     // Elegibilidade = posse do produto do Estúdio (acesso pela CONTA). Fail-closed:
     // um erro transitório no members NÃO libera a publicação (o gateway re-entrega).
     // Com tag de DESAFIO, a MESMA chamada também resolve a posse do Clube (1 ida).
-    const audience: 'adult' | 'kids' = this.adult?.walls.has(cmd.spaceSlug) ? 'adult' : 'kids'
+    const audience: 'adult' | 'kids' = this.adultWalls.has(cmd.spaceSlug) ? 'adult' : 'kids'
     if (
       cmd.publisher.authorId !== actor.userId ||
       cmd.publisher.accountId !== actor.accountId ||
@@ -943,14 +1097,25 @@ export class ShowcaseService {
       )
         throw new PostingNotAllowedError('A jornada adulta ainda não libera este projeto')
     }
-    if (!cmd.liveWorkspace) await this.assertNotVisitorOnly(actor, audience)
+    // Destino (lote 17): a oficina ao vivo só vai ao Mural dos Criadores e não passa pela guarda
+    // dele (a vaga da oficina é por criança); o resto, o Mural dos Criadores (com a guarda) ou o
+    // mural da instituição pelo vínculo.
+    const destination = await this.resolveShowcaseDestination(
+      cmd.spaceSlug,
+      audience,
+      actor,
+      cmd.liveWorkspace ? { creatorsOnly: true, skipCreatorsGuard: true } : {},
+    )
+    const channel = destination.channel
 
     // Tag do desafio: formato + mês CORRENTE (SP, recomputado aqui — o corpo não
     // dita o mês) + posse do Clube. Reprovada → post SEM a tag (drop SILENCIOSO:
     // a publicação da criança nunca falha por causa do desafio).
     // O desafio é do mês da 1ª publicação: atualizar nunca entra, sai ou troca de mês.
+    // Lote 17: a prateleira é do Mural dos Criadores; no mural da instituição a tag cai calada.
     const challengeKey =
       mode !== 'update' &&
+      destination.wall !== 'instituicao' &&
       wantsChallenge &&
       cmd.challengeKey &&
       CHALLENGE_KEY_RE.test(cmd.challengeKey) &&
@@ -958,9 +1123,6 @@ export class ShowcaseService {
       ownsClub
         ? cmd.challengeKey
         : null
-
-    // Destino: parede curada do Mural (mesmas guardas das outras publicações) — ver helper.
-    const channel = await this.resolveShowcaseDestination(cmd.spaceSlug, audience, actor)
 
     // Sem aula → título E corpo são da criança (limitados). O nome do autor vem do header.
     const title = cmd.title.trim()
@@ -1035,6 +1197,7 @@ export class ShowcaseService {
         : cmd.sourceProjectId
           ? this.freeSourceKey(actor, audience, cmd.sourceProjectId)
           : null,
+      authorGrade: destination.authorGrade,
       now: this.clock(),
     }
     const sourceKey = candidate.showcaseSourceKey
@@ -1049,6 +1212,9 @@ export class ShowcaseService {
       })
     }
     const prepare = mode === 'prepare'
+    // "Publicar como jogo novo" só no mural do post de agora (lote 17), no prepare e na finalização.
+    if (sourceKey && cmd.asNewPost)
+      await this.assertNewPostSameWall(actor, sourceKey, destination.space)
     if (prepare && sourceKey && !cmd.asNewPost) {
       const existing = await this.existingSource(actor, sourceKey, {
         playId: cmd.adoptPlayId ?? undefined,

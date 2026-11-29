@@ -4731,6 +4731,24 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
+    // Lote 17: trocar o jogo de mural (o MESMO post muda de canal). A régua das rotas de
+    // publicação: o BFF assina e a criança vai no JWT; o hub confere o destino pelo vínculo.
+    {
+      id: 'hub-showcase-move',
+      methods: ['POST'],
+      pathPattern: '/hub/internal/showcase-move',
+      service: 'hub',
+      auth: {
+        required: true,
+        mode: 'all',
+        strategies: ['jwt', 'hmac'],
+        allowedConsumers: ['member-shell'],
+      },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     {
       id: 'hub-showcase-create-studio-standalone',
       methods: ['POST'],
@@ -4846,6 +4864,19 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: hubInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    // Lote 17 (Famílias e Escolas): os murais da criança (o Mural dos Criadores e o de cada
+    // instituição em que ela tem vínculo de aluno, lido do `x-auth-institutions` do token). O
+    // layout do Kids lê uma vez por página. Literal de 2 segmentos, como `/hub/my-threads`.
+    {
+      id: 'hub-my-walls',
+      methods: ['GET'],
+      pathPattern: '/hub/my-walls',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'hub-comment-edit',
@@ -5650,9 +5681,12 @@ if (ARQUIPELAGO_URL) {
 // PROD_REQUIRED_SECRETS) e as rotas internas de vínculo do auth, com o token interno do auth.
 // Lote 16: a rota interna do members que conta as famílias pagantes pelo código mora no módulo
 // (só existe com o serviço) e leva o token interno do members.
+// Lote 17: a sincronização do mural (`PUT /hub/internal/institution-walls/:id`) e a moderação
+// da instituição (`/hub/institution/:id/...`) também moram no módulo, com o token interno do hub.
 const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
   authTransforms: authInternalTransforms,
   membersTransforms: membersInternalTransforms,
+  hubTransforms: hubInternalTransforms,
 })
 if (institutions) {
   config.services.institutions = institutions.service

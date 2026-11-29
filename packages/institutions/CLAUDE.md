@@ -11,13 +11,97 @@ Serviço das **instituições** (escolas, clínicas e projetos parceiros) da fre
 (DDD + Hexagonal, env Zod fail-fast, borda Elysia, testes em 4 camadas). O vocabulário (tipos,
 modos de contratação, situações, papéis, código, CNPJ) mora em `@sistemazero/core/institutions`.
 
-Estado (29/11/2026, lote 16): tabelas `institutions`, `institution_codes`, `invitations`,
+Estado (29/11/2026, lote 17): tabelas `institutions`, `institution_codes`, `invitations`,
 `staff_entries`, `enrollments`, `enrollment_plans` e, desde o lote 16, `courtesy_counts`,
 `courtesies` e `courtesy_grants`; rotas da EQUIPE do Sistema Zero (cadastro, códigos, entrada com
 motivo, pessoas, convites e o plano de cortesia), as de quem foi convidado (consulta pública e
 aceite), as da inscrição da família pelo código (consulta do código, família, funil e o aceite da
-cortesia) e as primeiras do ESPAÇO da instituição (o plano de cortesia, pelo vínculo). A tela da
-área das instituições é do lote 19.
+cortesia) e as primeiras do ESPAÇO da instituição (o plano de cortesia, pelo vínculo). Lote 17: o
+interruptor do mural, a autorização da família e a sincronização com o hub. A tela da área das
+instituições é do lote 19.
+
+## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 2.4, 9.2,
+10.3 e 16.3). O mural mora no HUB (um servidor por instituição); este serviço é a fonte da verdade
+do interruptor e das autorizações e EMPURRA o estado ao hub. Os tipos e as réguas
+(`InstitutionWallSyncInput`, `InstitutionMuralView`, `EnrollmentMuralView`,
+`institutionMuralDefaultOn`, `institutionMuralToggleable`, `isMuralToggleRole`,
+`MAX_WALL_PARTICIPANTS`) moram em `@sistemazero/core/institutions` (`walls.ts`).
+- **Banco:** `0007_mural` (`db:generate`, `when` 1795958809506; sem drift) e `0008_mural_rls`
+  (`--custom`, `when` 1795958821945), acima da `0006` (1795952458884).
+  - `institutions.mural_on` (padrão `false`), `mural_sync_requested_at` (`now()`) e
+    `mural_synced_at`; `enrollments.mural_consent_at` com o CHECK `enrollments_mural_consent_check`
+    (só na `confirmada` com perfil). ⚠️ TODO caminho que tira a inscrição de `confirmada` zera a
+    autorização no MESMO UPDATE (hoje só o `end` da família; a bateria prova que sair sem zerar dá
+    23514).
+  - A `0008` liga escola e parceira (a clínica começa desligada, regra 10) com `SET ROLE
+    institutions_staff` / `RESET ROLE` em volta do UPDATE (com FORCE RLS um dono que não é
+    superusuário não veria linha nenhuma; `SET LOCAL` não serve porque o migrador roda todas as
+    migrations numa transação só) e dá ao espaço `UPDATE (mural_on, mural_sync_requested_at,
+    updated_at)` em `institutions`: a coordenação liga o mural pelo espaço, e nome, situação, tipo e
+    `mural_synced_at` continuam 42501. Nenhuma tabela nova (a lista da bateria não muda).
+- **O pedido de sincronização** (`markMuralSync`, `NEXT_MURAL_SYNC_REQUEST` em
+  `institution.repository.ts`): toda mudança grava `mural_sync_requested_at = greatest(now(),
+  anterior + 1 ms)` NA MESMA transação (criar a instituição pelo padrão da coluna; mudar nome ou
+  situação; ligar ou desligar; autorizar ou tirar; encerrar uma inscrição autorizada). O +1 ms é
+  porque a `version` mandada ao hub é esse instante em ms e o hub ignora a versão igual ou menor.
+  O retrato (`muralSnapshot`) lê o pedido como texto ISO com os microssegundos (`to_char ... US`) e o
+  `markMuralSynced` o devolve igual (`greatest(coalesce(synced, pedido), pedido)`): o `Date` do
+  JavaScript arredondaria para ms e a instituição ficaria pendente para sempre. Pendente =
+  `mural_synced_at` nulo ou anterior ao pedido; um pedido novo no meio do empurrão continua pendente.
+- ⚠️ **`sql` dentro do select:** o drizzle escreve as colunas SEM a tabela; o subselect das famílias
+  que autorizaram (`MURAL_CONSENTS`) usa nomes escritos (`e.institution_id = "institutions"."id"`),
+  senão compara a inscrição com ela mesma (a bateria pegou com 0 famílias).
+- **Serviço** `InstitutionMuralService` (`application/institution-mural.service.ts`):
+  - `syncNow(id)` (melhor esforço, nunca lança): retrato; fora de `preparando` e pendente, `PUT
+    /hub/internal/institution-walls/:id` pela borda (`syncInstitutionWall`, consumidor HMAC
+    `institutions`, assinado com o método `PUT`); qualquer 2xx com `applied` booleano (também o
+    `applied: false` do hub que já tem versão igual ou maior) marca sincronizado; o resto (404 do hub
+    antigo, 5xx, rede) fica pendente com `institutions.mural.sync_failed` no log. Participantes só na
+    clínica (perfis distintos das confirmadas com a autorização, até `MAX_WALL_PARTICIPANTS`; acima,
+    `institutions.mural.participants_overflow`); vão também com o mural desligado (a autorização
+    espera ele ligar).
+  - `adminView`/`staffSet` (equipe; `{on, reason}`, motivo de 10 a 500 pela régua da entrada,
+    gravado como entrada da equipe DEPOIS da mudança; o mesmo valor não grava nem empurra), e
+    `spaceView`/`spaceSet` (a coordenação da clínica; a escrita confere o vínculo NA HORA no auth com
+    `checkStaffLink`, papel `coordenacao`: `active: false` → 403; auth fora → 502). Escola e
+    parceira: 409 `MURAL_NOT_CLINIC`. A resposta sai relida depois do empurrão (`pendingSync`).
+  - `familySetConsent` (a família, na inscrição `confirmada` da clínica; outra conta → 404
+    `ENROLLMENT_NOT_FOUND`; senão 409 `MURAL_CONSENT_NOT_ALLOWED`; idempotente, a data da primeira
+    autorização fica). Grava pelo ESPAÇO da instituição (`setMuralConsent`, filtrando pela conta e
+    pelo estado, com `select ... for update`).
+  - Ganchos: `InstitutionAdminService` (o `create` grava `institutionMuralDefaultOn(kind)`; o
+    `update` com nome ou situação empurra depois do commit, `opts.syncMural`) e
+    `InstitutionEnrollmentService.end` (o repositório zera a autorização e, se havia, marca o pedido;
+    na clínica, o serviço empurra depois, `deps.syncMural`).
+- **Ciclo** (`application/mural-sync-cycle.ts`, molde do da cortesia): 30 s depois do boot e a cada
+  `MURAL_SYNC_INTERVAL_MS` (padrão 300000 no código, `0` desliga, não vai ao painel; não sobe com
+  `NODE_ENV=test`); `runCycle` sob o lock de SESSÃO com a chave **`1717000000000017`**
+  (`MURAL_SYNC_LOCK_KEY`; a da cortesia é `1616000000000016`; conferido com `git grep`), até
+  `MURAL_SYNC_BATCH` (200) instituições por volta, o pedido mais antigo primeiro, uma falha no log por
+  instituição a cada volta. O `stop()` espera a volta em voo.
+- **Vistas:** a inscrição da família ganha `mural: EnrollmentMuralView | null` (`enrollmentMural`:
+  só a `confirmada` de clínica, com o interruptor de agora; a escola e a parceira, `null`), em todas
+  as respostas da família. O campo é o `mural?` do `InstitutionEnrollmentView` do core;
+  `InstitutionEnrollmentMuralView` só o torna obrigatório (o serviço sempre preenche).
+- **Rotas** (o token interno e `private, no-store`): `POST /institutions/enrollments/:id/mural`
+  `{consent}` (família, `familyAccount(headers, {write: true})`, em `enrollment.routes.ts`) →
+  `{enrollment}`; `GET|POST /institutions/admin/institutions/:id/mural` (leitura da equipe, escrita
+  admin, `{on, reason}`) e `GET|POST /institutions/space/:institutionId/mural`
+  (`institutionMuralManager`: o `institutionManager` com `isMuralToggleRole`, a coordenação da
+  clínica pelo vínculo do cabeçalho; suporte só lê), `{on}` → `InstitutionMuralView`, em
+  `mural.routes.ts`. Erros novos: 409 `MURAL_NOT_CLINIC` e `MURAL_CONSENT_NOT_ALLOWED`.
+- Testes: `tests/integration/mural.test.ts` (fakes: `tests/fakes/in-memory-mural.ts` sobre as lojas
+  de `in-memory.ts`, que ganharam o estado do mural, o CHECK da autorização, o `setMuralConsent` e a
+  sincronização de mentira com a versão do hub), os blocos do lote 17 em
+  `tests/unit/gateway-client.test.ts` e `tests/unit/env.test.ts`, e a bateria
+  `tests/db/isolation.test.ts` (B não muda o mural de A; A muda o próprio e não muda nome, situação,
+  tipo nem a marca do hub; B não lê nem muda a autorização de A; os CHECKs; a `0008` sobre linhas de
+  antes, rodada duas vezes; o fluxo inteiro com o retrato, a versão, o `greatest` e o ciclo com o
+  lock de verdade): rodada num Postgres 16 descartável em 29/11/2026, 33 de 33; provada por mutação
+  (dar `UPDATE (name)` ao espaço derruba 4 testes; o próprio teste da mutação faz o GRANT numa
+  transação que volta atrás).
 
 ## O plano de cortesia e a contagem das famílias pagantes (29/11/2026, Famílias e Escolas, lote 16)
 

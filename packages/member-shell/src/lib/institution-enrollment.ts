@@ -1,5 +1,6 @@
 import {
   type CourtesyOfferView,
+  type EnrollmentMuralView,
   INSTITUTION_CODE_PATTERN,
   INSTITUTION_CODE_PUBLIC_STATES,
   type InstitutionCodePublicView,
@@ -49,8 +50,38 @@ export function isInstitutionCodePublicView(value: unknown): value is Institutio
   )
 }
 
+/**
+ * A inscrição com o bloco do mural (lote 17; contrato em
+ * `docs/familias-e-escolas/contratos/lote-17-mural.md`, seção 10.3): `mural` vem só na inscrição
+ * confirmada da clínica; `null` nas outras; ausente com o serviço de antes. O tipo do core ainda
+ * não tem o campo, por isso o acréscimo mora aqui.
+ */
+export type InstitutionEnrollmentWithMural = InstitutionEnrollmentView & {
+  mural?: EnrollmentMuralView | null
+}
+
+/** O estado do mural da clínica e a autorização da família (`{on, consent, consentAt}`). */
+export function isEnrollmentMuralView(value: unknown): value is EnrollmentMuralView {
+  const v = record(value)
+  return (
+    v !== null &&
+    typeof v.on === 'boolean' &&
+    typeof v.consent === 'boolean' &&
+    textOrNull(v.consentAt)
+  )
+}
+
+/** O bloco do mural de uma inscrição (`null` quando não há: escola, projeto, serviço antigo). */
+export function enrollmentMuralOf(
+  view: InstitutionEnrollmentWithMural,
+): EnrollmentMuralView | null {
+  return view.mural ?? null
+}
+
 /** A inscrição como a família a lê (`GET /institutions/enrollments/:id` e a lista). */
-export function isInstitutionEnrollmentView(value: unknown): value is InstitutionEnrollmentView {
+export function isInstitutionEnrollmentView(
+  value: unknown,
+): value is InstitutionEnrollmentWithMural {
   const v = record(value)
   if (!v) return false
   const child = record(v.child)
@@ -73,7 +104,9 @@ export function isInstitutionEnrollmentView(value: unknown): value is Institutio
     text(authorization.at) &&
     textOrNull(v.confirmedAt) &&
     textOrNull(v.endedAt) &&
-    text(v.createdAt)
+    text(v.createdAt) &&
+    // Lote 17: ausente (serviço antigo), `null` ou o bloco do mural da clínica.
+    (v.mural === undefined || v.mural === null || isEnrollmentMuralView(v.mural))
   )
 }
 

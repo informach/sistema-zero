@@ -7,6 +7,7 @@ import { assertInternalCaller, resolveActor } from '../auth'
 import {
   PlayIdParams,
   PlayResolveQuery,
+  ShowcaseMoveBody,
   ShowcaseSourceBody,
   ShowcaseThreadBody,
   ShowcaseThreadStudioBody,
@@ -100,6 +101,17 @@ export function showcaseRoutes(deps: ShowcaseRoutesDeps) {
         return deps.showcase.showcaseSource(resolveActor(headers), body)
       },
       { body: ShowcaseSourceBody },
+    )
+    .post(
+      // Lote 17 (seção 4.4): trocar o jogo de mural. O MESMO post muda de canal; o destino passa
+      // pela mesma régua da publicação. Recusas: 404 `SHOWCASE_NOT_FOUND`, 409
+      // `SHOWCASE_MOVE_NOT_ALLOWED`, 403 `WALL_CLOSED`/`WALL_GRADE_MISSING`.
+      '/hub/internal/showcase-move',
+      async ({ headers, body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.showcase.moveShowcase(resolveActor(headers), body)
+      },
+      { body: ShowcaseMoveBody },
     )
     .post(
       '/hub/internal/showcase-thread-studio/touch',

@@ -154,3 +154,73 @@ export class InvalidModerationStateError extends DomainError {
     super(message)
   }
 }
+
+// ── O mural de cada instituição (Famílias e Escolas, lote 17) ──────────────────
+/**
+ * Publicar no mural da instituição recusado (403). O MESMO código e a mesma frase para outra
+ * instituição, mural desligado, pausado ou sem autorização: nada se revela.
+ */
+export class WallClosedError extends DomainError {
+  readonly code = 'WALL_CLOSED'
+  constructor(message = 'Este mural não está aberto para publicar agora.') {
+    super(message)
+  }
+}
+
+/** Escola sem o ano no vínculo da criança (regra adotada 60). → 403. */
+export class WallGradeMissingError extends DomainError {
+  readonly code = 'WALL_GRADE_MISSING'
+  constructor(message = 'Para publicar no mural da escola, a escola precisa informar o seu ano.') {
+    super(message)
+  }
+}
+
+/** "Publicar como jogo novo" com o post em outro mural (um jogo fica em um mural só). → 409. */
+export class ShowcaseOtherWallError extends DomainError {
+  readonly code = 'SHOWCASE_OTHER_WALL'
+  constructor(
+    message = 'Este jogo já está em outro mural. Escolha esse mural para atualizar, ou mude o jogo de mural.',
+  ) {
+    super(message)
+  }
+}
+
+/** Trocar de mural: o post do próprio autor não existe. → 404. */
+export class ShowcaseNotFoundError extends DomainError {
+  readonly code = 'SHOWCASE_NOT_FOUND'
+  constructor(message = 'Publicação não encontrada') {
+    super(message)
+  }
+}
+
+/** Trocar de mural: post fora do ar, pendente ou de mural adulto. → 409. */
+export class ShowcaseMoveNotAllowedError extends DomainError {
+  readonly code = 'SHOWCASE_MOVE_NOT_ALLOWED'
+  constructor(message = 'Este jogo está fora do ar e não pode mudar de mural agora.') {
+    super(message)
+  }
+}
+
+/** O mural da instituição não muda pelo Admin do hub. → 409. */
+export class InstitutionWallManagedError extends DomainError {
+  readonly code = 'INSTITUTION_WALL_MANAGED'
+  constructor(message = 'Este mural é da instituição: muda pelo Admin das instituições.') {
+    super(message)
+  }
+}
+
+/** As rotas de quem cuida do mural da instituição (tirar do ar). → 403. */
+export class NotWallStaffError extends DomainError {
+  readonly code = 'NOT_WALL_STAFF'
+  constructor(message = 'Esta parte é de quem cuida do mural da instituição.') {
+    super(message)
+  }
+}
+
+/** `GET /hub/my-walls` é só da sessão de perfil Kids. → 403. */
+export class KidsOnlyError extends DomainError {
+  readonly code = 'KIDS_ONLY'
+  constructor(message = 'Esta parte é só da área da criança.') {
+    super(message)
+  }
+}

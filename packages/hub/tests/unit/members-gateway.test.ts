@@ -61,6 +61,42 @@ describe('members-http.gateway', () => {
     expect((await respond({}).checkAccess('conta-1', [])).fullPlan).toBe(true)
   })
 
+  test('lote 17: o profileId vai só quando pedido; familyTier e clube voltam lidos', async () => {
+    const bodies: unknown[] = []
+    const gw = (response: Record<string, unknown>) =>
+      createMembersHttpGateway({
+        baseUrl: 'http://members:3004',
+        fetchImpl: (async (_url: string, init?: RequestInit) => {
+          bodies.push(JSON.parse(String(init?.body)))
+          return new Response(JSON.stringify(response), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          })
+        }) as unknown as typeof fetch,
+      })
+    const off = await gw({ familyTier: 'instituicao', clube: false }).checkAccess(
+      'conta-1',
+      [],
+      ['clube-dos-criadores'],
+      'perfil-1',
+    )
+    expect(off).toMatchObject({ familyTier: 'instituicao', clube: false })
+    expect(bodies[0]).toEqual({
+      userId: 'conta-1',
+      courseRefs: [],
+      communityRefs: ['clube-dos-criadores'],
+      profileId: 'perfil-1',
+    })
+    // Sem perfil, o corpo é o de sempre; members anterior (sem os campos) não inventa nada.
+    const old = await gw({ grants: [] }).checkAccess('conta-1', [])
+    expect(bodies[1]).toEqual({ userId: 'conta-1', courseRefs: [], communityRefs: [] })
+    expect('clube' in old).toBe(false)
+    expect('familyTier' in old).toBe(false)
+    // Valor fora do vocabulário é ignorado.
+    const odd = await gw({ familyTier: 'premium', clube: 'nao' }).checkAccess('conta-1', [])
+    expect('clube' in odd || 'familyTier' in odd).toBe(false)
+  })
+
   test('resposta não-ok → lança (fail-closed)', async () => {
     const fetchImpl = (async () => new Response('nope', { status: 500 })) as unknown as typeof fetch
     const gw = createMembersHttpGateway({ baseUrl: 'http://members:3004', fetchImpl })

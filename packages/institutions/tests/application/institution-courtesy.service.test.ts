@@ -633,6 +633,7 @@ describe('o ciclo', () => {
       endedBy: null,
       createdAt: input.confirmedAt,
       updatedAt: input.confirmedAt,
+      muralConsentAt: null,
     })
     t.enrollmentStore.plans.push({
       enrollmentId: id,

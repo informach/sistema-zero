@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
+import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
 import type { CreatorMasteriesResponse, CreatorMasteryEvidenceResponse } from '../lib/mastery'
 import 'server-only'
@@ -114,14 +115,24 @@ export type StudioPublicationPreparation =
   | { state: 'reserved'; reservationId: string; playId: string; snapshotHash: string }
   | { state: 'finalized'; thread: HubThreadView; deduped: true }
   | { state: 'retired'; playId: string; thread: HubThreadView | null }
-  /** O projeto já tem post no Mural: a publicação ATUALIZA este (sem reserva). */
-  | { state: 'existing'; playId: string; thread: HubThreadView }
+  /**
+   * O projeto já tem post no Mural: a publicação ATUALIZA este (sem reserva). `wall` = o mural do
+   * post de agora (lote 17; ausente com o hub de antes, que só conhecia o Mural dos Criadores).
+   */
+  | { state: 'existing'; playId: string; thread: HubThreadView; wall?: { slug: string } }
 
 /** Resultado de atualizar o post do projeto (`previousCoverUrl` = capa substituída). */
 export type StudioPublicationUpdate = {
   thread: HubThreadView
   previousCoverUrl: string | null
   updated: true
+}
+
+/** A troca de mural (lote 17, `POST /hub/internal/showcase-move`): o post do próprio autor. */
+export type StudioShowcaseMove = {
+  moved: boolean
+  thread: HubThreadView
+  wall: { slug: string }
 }
 
 /** Qual projeto o botão Compartilhar consulta (o hub devolve só post do próprio ator). */
@@ -1854,6 +1865,12 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
  */
 export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudience }) {
   const { audience } = opts
+  // O layout do Kids, a página do mural e a do curso perguntam no mesmo render: uma ida só, com
+  // o prazo curto do menu (1,5 s, como a entrada do Arquipélago): leitura lenta = o menu de hoje.
+  const myWallsReadonly = cache(
+    (): Promise<GatewayResponse<MyWallsView>> =>
+      gw.gatewayFetchReadonly('/hub/my-walls', { timeoutMs: 1500 }),
+  )
   return {
     listSpaces(): Promise<GatewayResponse<{ items: HubSpaceView[] }>> {
       return gw.gatewayFetch('/hub/spaces', { query: { audience } })
@@ -1879,6 +1896,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         challenge?: string
         /** Filtros do Mural: `recent` (Novidades) e `plays` (Mais jogados); ausente = padrão. */
         sort?: HubThreadSort
+        /** O ano do autor (só no mural da escola, lote 17). */
+        grade?: InstitutionGrade
+        /** Só os jogos do próprio autor ("Os meus", lote 17). */
+        mine?: boolean
       } = {},
     ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
@@ -1888,9 +1909,20 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           limit: params.limit,
           challenge: params.challenge,
           sort: params.sort,
+          grade: params.grade,
+          mine: params.mine ? '1' : undefined,
         },
       })
     },
+    /**
+     * Os murais da criança (lote 17, `GET /hub/my-walls`): o Mural dos Criadores e o de cada
+     * vínculo de aluno, e o padrão do Compartilhar. Só sessão de perfil Kids (o hub recusa o resto).
+     */
+    myWalls(): Promise<GatewayResponse<MyWallsView>> {
+      return gw.gatewayFetch('/hub/my-walls')
+    },
+    /** O mesmo para Server Component (sem refresh nem cookie), uma ida por requisição. */
+    myWallsReadonly,
     createThread(
       channelId: string,
       body: {
@@ -2096,11 +2128,24 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         body,
       })
     },
-    /** O post que hoje representa o projeto do próprio ator (ou `null`). */
+    /**
+     * O post que hoje representa o projeto do próprio ator (ou `null`). `wall` = o mural do post
+     * (lote 17; ausente com o hub de antes).
+     */
     showcaseSource(
       body: StudioShowcaseSourceQuery,
-    ): Promise<GatewayResponse<{ thread: HubThreadView | null }>> {
+    ): Promise<GatewayResponse<{ thread: HubThreadView | null; wall?: { slug: string } | null }>> {
       return gw.gatewayFetchDual('/hub/internal/showcase-source', { method: 'POST', body })
+    },
+    /**
+     * Leva o post do próprio autor para outro mural (lote 17, regra adotada 64). O hub confere o
+     * destino como numa publicação (`WALL_CLOSED`, `SHOWCASE_MOVE_NOT_ALLOWED`...).
+     */
+    moveShowcase(body: {
+      playId: string
+      spaceSlug: string
+    }): Promise<GatewayResponse<StudioShowcaseMove>> {
+      return gw.gatewayFetchDual('/hub/internal/showcase-move', { method: 'POST', body })
     },
     /** Restaurar uma versão do jogo carimba o selo "Atualizado" do post. */
     touchShowcase(playId: string): Promise<GatewayResponse<{ touched: boolean }>> {

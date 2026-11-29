@@ -1,5 +1,62 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O mural de cada instituição, a autorização na inscrição e a chave do Clube (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 7, 8 e 13). O BFF, o
+`lib/kids-walls.ts` e o Compartilhar moram no member-shell (seção de mesmo nome lá); quem decide o
+acesso é o hub, pelo vínculo do token.
+- **Leitura:** `server/hub.ts` (`getMyWallsReadonly`, `cache`, só sessão de perfil, prazo de 1,5 s;
+  qualquer falha = `null` e as telas de hoje). Réguas puras das telas em `lib/kids-walls-screens.ts`
+  (`creatorsNotInPlan`, `communityHeroFor`, `courseMuralHref`, `showChallengeCard`).
+- **Menu** (`nav.ts`): `navWallsOf(view)` → `NavWalls {hideCreators, walls}`; `visibleChildren(item,
+  tools, walls)` põe um filho por mural de instituição (`/murais/<id>`, `wallNavLabel`, `Sparkles`)
+  logo depois do Mural dos Criadores, que sai SÓ com `creators === 'not-in-plan'`; `navMatch` da
+  Comunidade inclui `/murais` (acende e dá a setinha de volta). O layout lê os murais uma vez e passa
+  ao `AppSidebar` e ao `MobileTabbar` (`walls`); leitura falha = o menu de hoje.
+- **Comunidade:** `CommunityHeroBlock` (`components/kids/community-hero.tsx`): o herói do Mural dos
+  Criadores; com `not-in-plan`, o do primeiro mural de instituição (rótulo do menu, "Abrir o mural");
+  sem mural, nenhum. **Início:** o `ChallengeCard` some com `not-in-plan`. **Curso:** o
+  `PublicationStatus` recebe `muralHref` (`null` tira o link).
+- **Página `/murais/[instituicao]`** (`page.tsx` e `loading.tsx`, `'/murais'` no `proxy.ts`): id que
+  não é uuid ou fora da lista da criança = `notFound()`; leitura falha = `KidsAccessUnavailable`.
+  Monta o `KidsSpaceViewClient` com `slug = institutionWallSlug(id)`, `mode="wall"`, `challenge={null}`,
+  o `remixTier` de `server/remix-tier.ts` (`loadRemixTier`, a MESMA régua que o Mural dos Criadores
+  passou a usar) e `institutionWall = {wall, label, publishHref}` ("Publicar um jogo" leva a `/criar`
+  só com o Estúdio no menu, pela régua do `menuTools`).
+- **A C4** (`components/kids/kids-institution-wall.tsx`): `InstitutionWallHeader` (título, subtítulo
+  `wallSubtitle` com os anos do `space.wall.grades`, "Publicar um jogo" com o mural aberto, os
+  recados de pausado e de sem ano, os filtros e os Avisos da equipe), `InstitutionWallEmpty` (com o
+  filtro ligado a frase fala dele, `wallEmptyText`: "Nenhum jogo seu aqui ainda." com o convite, ou
+  "Nenhum jogo do 6º ano aqui ainda." sem ele),
+  `InstitutionWallNoGrade` e `InstitutionWallClosing` ("Quem cuida deste mural"). No
+  `KidsSpaceViewClient` a prop `institutionWall` troca o cabeçalho, o vazio e o fim, e os chips viram
+  os filtros (`WallFilter` em `mural-sort.ts`: "Todos os jogos", um por ano na escola, "Os meus"; a
+  lista manda `grade`/`mine=1` por `threadsQuery`/`wallFilterQuery`, também no "Carregar mais"; não
+  há "Mais jogados" nem "Novidades", como na tela). O `ShowcaseCard` com `wallCard` diz "de Sofia · 6º
+  ano" (`wallAuthorLine`) e mostra o selo "Novo" (`isNewWallPost`). `pickInitialChannel` no mural
+  escolhe `parede` ou o primeiro canal (o hub só devolve o segmento da criança).
+- **Compartilhar:** o player da aula passa `shareWalls` (`createStudioShareWalls`) e o Estúdio livre
+  liga os murais no `useStudioShare`. Atalho `app/api/hub/my-walls`.
+- **Página da inscrição** (`inscricao-status-client.tsx`): só na inscrição confirmada de clínica com
+  `mural` (`enrollmentMuralOf`) o bloco "Mural <da clínica>" com os textos de `muralConsentTexts`. A
+  caixa "Deixar <nome> participar do mural da clínica…" e o "Salvar" (desligado sem mudança) chamam
+  `POST /api/codigo/inscricoes/<id>/mural {consent}`, e a inscrição que volta vira o estado; depois,
+  "Autorização guardada." ou "<nome> não participa mais do mural da clínica.".
+  `MURAL_CONSENT_NOT_ALLOWED` mostra a frase do servidor. Nada na escola, no projeto ou com o serviço
+  de antes. Atalho `app/api/codigo/inscricoes/[id]/mural` (`requireParentGateAccountOnly`).
+- **Aba Limites:** "Deixar <nome> participar do Clube dos Criadores" (campo `clube` da régua do core).
+- **Clube desligado pelos pais:** `/clube-dos-criadores` lê o espaço no servidor (sessão de perfil, de
+  melhor esforço) e, com `lockReason === 'parent'`, mostra `KidsClubeOffByParent`
+  (`components/kids/kids-clube-off.tsx`, `CLUBE_OFF_BY_PARENT_MESSAGE`, "Ver os meus cursos", sem
+  compra); o `KidsSpaceViewClient` também recebe `parentOffView`, que vence o `lockedView` (com compra)
+  quando a leitura do cliente traz o motivo.
+- Testes: `tests/institution-wall-page.test.tsx` (os textos, os filtros, "Os meus", o "Novo", pausado,
+  sem ano, e a página num processo próprio: `tests/fixtures/institution-wall-page.fixture.tsx`),
+  `tests/kids-nav-walls.test.ts`, `tests/comunidade-walls.test.tsx`, `tests/clube-parent-off.test.tsx`,
+  `tests/inscricao-mural.test.tsx` e os avisos com `removedBy` em `tests/moderation-notices.test.tsx`.
+  ⚠️ `tests/kids-space-content.test.tsx` conta só as idas do sino (desde o lote 7 o cabeçalho do Clube
+  também pede os avisos), e `nav-back`/`space-channel` seguem a régua nova.
+
 ## O plano de cortesia da instituição (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (textos das seções 10.3 e

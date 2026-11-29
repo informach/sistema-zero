@@ -2,13 +2,16 @@ import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import {
   INSTITUTION_LINKS_HEADER,
+  type InstitutionLinkClaim,
   isCourtesyStaffRole,
+  isMuralToggleRole,
   normalizeInvitationEmail,
   parseInstitutionLinksHeader,
 } from '@sistemazero/core/institutions'
 import { safeEqual } from '@sistemazero/core/security'
 import type { InstitutionManager } from '../../domain/courtesy'
 import type { StaffActor } from '../../domain/institution'
+import type { MuralManager } from '../../domain/mural'
 
 const TEAM = new Set<string>(TEAM_ROLES)
 const TEAM_ADMIN = new Set<string>(TEAM_ADMIN_ROLES)
@@ -131,18 +134,22 @@ export function familyAccount(
 const NOT_A_MANAGER = 'Esta parte é da gestão ou da coordenação da instituição.'
 
 /**
- * As rotas do espaço da instituição (lote 16, a E6): quem trabalha nela, com o vínculo de
- * `gestao` (escola) ou `coordenacao` (clínica e parceira) no cabeçalho `x-auth-institutions`, que
- * a borda REMOVE do que o navegador mandar e preenche a partir do token (o espaço vem do vínculo,
- * nunca do navegador: o id da URL sozinho nunca autoriza). Exige conta ativa; recusa a sessão de
- * perfil, o Kids, o computador do Marketing e, com `write`, o suporte. As escritas conferem o
- * vínculo de novo na hora, no auth (o serviço).
+ * A identidade de quem trabalha na instituição, pelo vínculo do cabeçalho `x-auth-institutions`
+ * (que a borda REMOVE do que o navegador mandar e preenche a partir do token: o espaço vem do
+ * vínculo, nunca do navegador; o id da URL sozinho nunca autoriza). Exige conta ativa; recusa a
+ * sessão de perfil, o Kids, o computador do Marketing e, com `write`, o suporte. `accepts` diz
+ * que vínculo daquela instituição vale.
  */
-export function institutionManager(
+function staffLinkFor(
   headers: Headers,
   institutionId: string,
-  opts: { write?: boolean } = {},
-): InstitutionManager {
+  opts: { write?: boolean },
+  rule: {
+    accepts: (claim: InstitutionLinkClaim) => boolean
+    notAllowed: string
+    supportWrite: string
+  },
+): { userId: string; name: string | null; link: InstitutionLinkClaim } {
   const userId = headers['x-auth-user-id']
   const status = headers['x-auth-user-status']
   if (!userId || !UUID.test(userId) || !status) {
@@ -154,18 +161,58 @@ export function institutionManager(
     headers['x-auth-kids-context'] ||
     headers['x-auth-desktop-device-id']
   ) {
-    throw new ForbiddenError(NOT_A_MANAGER)
+    throw new ForbiddenError(rule.notAllowed)
   }
   if (opts.write && headers['x-auth-impersonator-id']) {
-    throw new ForbiddenError('A sessão de suporte não mexe no plano de cortesia.')
+    throw new ForbiddenError(rule.supportWrite)
   }
   const target = institutionId.toLowerCase()
   const link = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).find(
-    (claim) => claim.i === target && isCourtesyStaffRole(claim.r),
+    (claim) => claim.i === target && rule.accepts(claim),
   )
-  if (!link || !isCourtesyStaffRole(link.r)) throw new ForbiddenError(NOT_A_MANAGER)
+  if (!link) throw new ForbiddenError(rule.notAllowed)
   const name = decodeIdentityHeader(headers['x-auth-user-name'])?.trim().slice(0, 160) || null
-  return { userId: userId.toLowerCase(), name, role: link.r }
+  return { userId: userId.toLowerCase(), name, link }
+}
+
+/**
+ * As rotas do espaço da instituição (lote 16, a E6): quem trabalha nela, com o vínculo de
+ * `gestao` (escola) ou `coordenacao` (clínica e parceira). As escritas conferem o vínculo de novo
+ * na hora, no auth (o serviço).
+ */
+export function institutionManager(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): InstitutionManager {
+  const { userId, name, link } = staffLinkFor(headers, institutionId, opts, {
+    accepts: (claim) => isCourtesyStaffRole(claim.r),
+    notAllowed: NOT_A_MANAGER,
+    supportWrite: 'A sessão de suporte não mexe no plano de cortesia.',
+  })
+  if (!isCourtesyStaffRole(link.r)) throw new ForbiddenError(NOT_A_MANAGER)
+  return { userId, name, role: link.r }
+}
+
+const NOT_A_MURAL_MANAGER = 'Esta parte é da coordenação da clínica.'
+
+/**
+ * Lote 17: o mural da clínica pelo espaço dela (ligar e desligar). O `institutionManager` com o
+ * papel de `isMuralToggleRole` (a coordenação de uma clínica; escola e parceira têm o mural sempre
+ * ligado). As escritas conferem o vínculo de novo na hora, no auth (o serviço).
+ */
+export function institutionMuralManager(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): MuralManager {
+  const { userId, name, link } = staffLinkFor(headers, institutionId, opts, {
+    accepts: (claim) => isMuralToggleRole(claim.k, claim.r),
+    notAllowed: NOT_A_MURAL_MANAGER,
+    supportWrite: 'A sessão de suporte não mexe no mural.',
+  })
+  if (link.r !== 'coordenacao') throw new ForbiddenError(NOT_A_MURAL_MANAGER)
+  return { userId, name, role: link.r }
 }
 
 /**
