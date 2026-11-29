@@ -388,7 +388,8 @@ function LessonStudioBlockView({
   // O desenho de uma vaga de arte não chegou nesta abertura (o jogo abriu sem ele).
   const [artNote, setArtNote] = useState(false)
   // O modelo 3D de uma vaga (bloco de Molda) não chegou: o recado é outro (29/11/2026).
-  const [modelNote, setModelNote] = useState(false)
+  // O modelo 3D da vaga não entrou: passageiro (abrir de novo) ou definitivo (enviar outro no Molda).
+  const [modelNote, setModelNote] = useState<'temporary' | 'permanent' | null>(null)
   const [seed, setSeed] = useState<Project | null>(null)
   const lessonRuntime = useLessonRuntime({
     project: seed,
@@ -711,7 +712,7 @@ function LessonStudioBlockView({
           },
         })
         setArtNote(art.failed || tooBig)
-        setModelNote(Boolean(art.failedModel) || modelTooBig)
+        setModelNote(modelTooBig ? 'permanent' : (art.failedModel ?? null))
       }
       if (admission && !resumeOffline)
         await confirmStudioLessonContext({
@@ -1283,7 +1284,7 @@ function LessonStudioBlockView({
       ) : null}
       {modelNote ? (
         <p role="status" className="text-sm text-muted-foreground">
-          {estudio.modeloNaoVeio}
+          {modelNote === 'permanent' ? estudio.modeloNaoServe : estudio.modeloNaoVeio}
         </p>
       ) : null}
 

@@ -1023,6 +1023,10 @@ describe('gateway.config.ts (configuração real)', () => {
     // Mesmo teto de corpo e mesmas transformações (token interno) da entrega do Pinta.
     const pintaPost = registry.resolve('POST', pinta, 'v1')?.route
     expect(post?.maxBodyBytes).toBe(pintaPost?.maxBodyBytes)
+    // Teto PRÓPRIO (o global é 9 MB): o documento de 1,8 milhão de caracteres mais o recado,
+    // abaixo dos 2 MiB que o members aceita (acima disso a recusa seria um 413 de transporte).
+    expect(post?.maxBodyBytes).toBe(2_032_768)
+    expect(pintaPost?.maxBodyBytes).toBe(2_032_768)
     expect(post?.transforms).toEqual(pintaPost?.transforms)
     expect(get?.transforms).toEqual(pintaPost?.transforms)
     expect(registry.resolve('DELETE', path, 'v1')).toBeFalsy()

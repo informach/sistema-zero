@@ -11,25 +11,32 @@ import type { ArtSlotsView } from './types'
  *
  * Vaga preenchida por um bloco de Molda (`assetKind: 'model3d'`, 29/11/2026): a entrega é o
  * documento do modelo e o GLB nasce aqui, no navegador, pelo caminho do "Trazer do Molda"
- * (`moldaSceneWireToGlb`). `failedModel` liga o recado do modelo (`copy.estudio.modeloNaoVeio`).
+ * (`moldaSceneWireToGlb`). `failedModel` liga o recado do modelo: `'temporary'` (a leitura ou o
+ * worker falhou: `copy.estudio.modeloNaoVeio`, abrir de novo resolve) ou `'permanent'` (o modelo
+ * enviado nunca vira GLB nos tetos: `copy.estudio.modeloNaoServe`, só um envio novo no Molda
+ * resolve).
  */
 export interface LessonArtLoad {
   slots: LessonArtSlot[]
   failed: boolean
-  /** Algum modelo 3D não chegou (o recado é outro: o jogo abriu sem ele). */
-  failedModel?: boolean
+  /** Algum modelo 3D não chegou (o recado é outro: o jogo abriu sem ele). Definitivo vence. */
+  failedModel?: 'temporary' | 'permanent'
 }
 
 export type LessonArtConvert = (wire: unknown) => Promise<LessonArtImage | null>
+/**
+ * `'unusable'` = o modelo nunca vai virar GLB (documento que não abre, teto, codificador recusou);
+ * `null` ou exceção = falha passageira.
+ */
 export type LessonArtModelConvert = (
   scene: unknown,
   slotName: string,
-) => Promise<LessonArtModel | null>
+) => Promise<LessonArtModel | 'unusable' | null>
 
 /** A conversão de verdade (navegador): a entrega do Molda → GLB nos tetos do Estúdio e da aula. */
 export const convertMoldaScene: LessonArtModelConvert = async (scene, slotName) => {
   const glb = await moldaSceneWireToGlb(scene)
-  if (!glb?.ok) return null
+  if (!glb.ok) return 'unusable'
   return { kind: 'model3d', dataUrl: glb.dataUrl, originalFileName: `${slotName}.glb` }
 }
 
@@ -59,14 +66,15 @@ export async function loadLessonArt(
     return { slots: [], failed: true }
   }
   let failed = false
-  let failedModel = false
+  let failedModel: LessonArtLoad['failedModel']
   const slots = await Promise.all(
     (view?.slots ?? []).map(async (slot): Promise<LessonArtSlot> => {
       if (slot.asset == null) return { ...base(slot), image: null }
       if (slot.assetKind === 'model3d') {
         const model = await convertModel(slot.asset, slot.name).catch(() => null)
-        if (!model) failedModel = true
-        return { ...base(slot), image: model }
+        if (model === 'unusable') failedModel = 'permanent'
+        else if (!model && failedModel !== 'permanent') failedModel = 'temporary'
+        return { ...base(slot), image: model === 'unusable' ? null : model }
       }
       const image = await convert(slot.asset).catch(() => null)
       if (!image) failed = true

@@ -12,6 +12,11 @@ import { MOLDA_LESSON_GLB_MAX_BYTES } from './molda-lesson'
  */
 export type MoldaLessonGlb =
   | { ok: true; dataUrl: string; bytes: number }
+  /**
+   * Recusas DEFINITIVAS do modelo (repetir não muda nada): `'too-big'` passou de um teto (o do
+   * Estúdio ou o da aula), `'failed'` o codificador não fez o GLB (modelo vazio, ou grande demais
+   * para o worker). A falha passageira (o chunk do Molda não baixou, o worker caiu) LANÇA.
+   */
   | { ok: false; reason: 'too-big' | 'failed' }
 
 /** Cache de exportação do Molda por este namespace (não é a galeria de ninguém). */
@@ -32,21 +37,27 @@ export async function exportMoldaLessonGlb(document: unknown): Promise<MoldaLess
   return { ok: true, dataUrl: result.asset.dataUrl, bytes: result.asset.bytes }
 }
 
-/** A régua do envio (`prepareMoldaSubmission`): o tamanho, `'too-big'`, ou `null` quando não mediu. */
-export async function measureMoldaLessonGlb(document: unknown): Promise<number | 'too-big' | null> {
+/**
+ * A régua do envio (`prepareMoldaSubmission`): o tamanho; `'too-big'` ou `'failed'` quando o modelo
+ * nunca vai abrir no Estúdio (definitivo); `null` quando não deu para medir agora (passageiro).
+ */
+export async function measureMoldaLessonGlb(
+  document: unknown,
+): Promise<number | 'too-big' | 'failed' | null> {
   const glb = await exportMoldaLessonGlb(document).catch(() => null)
   if (!glb) return null
   if (glb.ok) return glb.bytes
-  return glb.reason === 'too-big' ? 'too-big' : null
+  return glb.reason
 }
 
 /**
- * A entrega guardada (o JSON de `sceneToJson`) → GLB. `null` quando o documento não abre (outra
- * geração, inválido) ou não vira GLB dentro dos tetos.
+ * A entrega guardada (o JSON de `sceneToJson`) → GLB. O documento que não abre (outra geração,
+ * inválido) é recusa definitiva (`'failed'`), como o que não vira GLB dentro dos tetos; a falha
+ * passageira lança.
  */
-export async function moldaSceneWireToGlb(wire: unknown): Promise<MoldaLessonGlb | null> {
+export async function moldaSceneWireToGlb(wire: unknown): Promise<MoldaLessonGlb> {
   const { readSceneDocument } = await import('@sistemazero/molda/scene-document')
   const read = readSceneDocument(wire)
-  if (read.status !== 'valid') return null
+  if (read.status !== 'valid') return { ok: false, reason: 'failed' }
   return exportMoldaLessonGlb(read.document)
 }

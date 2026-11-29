@@ -238,10 +238,27 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   await expect(triangulos).toHaveText('0 de 2000 triângulos', { timeout: 60_000 })
   await expect(page.locator('[data-molda-block] canvas').first()).toBeVisible()
   await page.getByRole('button', { name: 'Expandir' }).click()
+  // A contagem acompanha o SALVO (o autosave é adiado): cada leitura só vale depois de assentar.
+  const lerTriangulos = async () => Number((await triangulos.textContent())?.split(' ')[0])
   await page.getByRole('button', { name: 'Caixa', exact: true }).click()
-  await page.getByRole('button', { name: 'Cone', exact: true }).click()
   await expect(triangulos).not.toHaveText('0 de 2000 triângulos')
-  const naTela = Number((await triangulos.textContent())?.split(' ')[0])
+  const soCaixa = await lerTriangulos()
+  await page.getByRole('button', { name: 'Cone', exact: true }).click()
+  await expect.poll(lerTriangulos, { timeout: 30_000 }).toBeGreaterThan(soCaixa)
+  // E parou de mudar: duas leituras seguidas iguais.
+  let anterior = -1
+  await expect
+    .poll(
+      async () => {
+        const agora = await lerTriangulos()
+        const assentou = agora === anterior
+        anterior = agora
+        return assentou
+      },
+      { timeout: 30_000, intervals: [250] },
+    )
+    .toBe(true)
+  const naTela = await lerTriangulos()
   await page.screenshot({ path: '.cache/art-slots-09.png' })
   await page.getByRole('button', { name: 'Reduzir' }).click()
   // O envio grava a oficina (`flush`), mede o GLB da vaga e só então manda o modelo.

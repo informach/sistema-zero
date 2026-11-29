@@ -105,6 +105,20 @@ describe('preparar o envio', () => {
     })
     expect(cabe.ok).toBe(true)
   })
+
+  test('o GLB que o codificador não fez nunca abriria no Estúdio: não vai à rede', async () => {
+    const json = JSON.stringify(documento)
+    expect(
+      await prepareMoldaSubmission(handle(json), { measureGlb: async () => 'failed' }),
+    ).toEqual({ ok: false, reason: 'glb-failed' })
+    // A medida que LANÇA é falha passageira: segue, como sem medida.
+    const lancou = await prepareMoldaSubmission(handle(json), {
+      measureGlb: async () => {
+        throw new Error('worker caiu')
+      },
+    })
+    expect(lancou.ok).toBe(true)
+  })
 })
 
 test('o módulo do Molda é carregado sob demanda e a falha do chunk vira resultado', async () => {
@@ -392,17 +406,42 @@ describe('o modelo 3D da vaga entra no jogo', () => {
     ])
   })
 
-  test('o modelo que não converte (ou passou do teto) deixa a vaga vazia e liga o recado do modelo', async () => {
+  test('o modelo que não chegou agora deixa a vaga vazia e liga o recado passageiro', async () => {
+    const vaga = { name: 'nave', mode: 'add' as const, replaces: null, asset: {} }
     const art = await loadLessonArt(
-      async () => ({
-        slots: [{ name: 'nave', mode: 'add', replaces: null, asset: {}, assetKind: 'model3d' }],
-      }),
+      async () => ({ slots: [{ ...vaga, assetKind: 'model3d' }] }),
       async () => null,
       async () => null,
     )
     expect(art.slots[0]?.image).toBe(null)
     expect(art.failed).toBe(false)
-    expect(art.failedModel).toBe(true)
+    expect(art.failedModel).toBe('temporary')
+    // A conversão que LANÇA (o chunk do Molda não baixou, o worker caiu) também é passageira.
+    const lancou = await loadLessonArt(
+      async () => ({ slots: [{ ...vaga, assetKind: 'model3d' }] }),
+      async () => null,
+      async () => {
+        throw new Error('rede')
+      },
+    )
+    expect(lancou.failedModel).toBe('temporary')
+  })
+
+  test('o modelo que nunca vira GLB (teto, codificador, documento que não abre) é definitivo e vence', async () => {
+    const vaga = (name: string) => ({
+      name,
+      mode: 'add' as const,
+      replaces: null,
+      asset: { name },
+      assetKind: 'model3d' as const,
+    })
+    const art = await loadLessonArt(
+      async () => ({ slots: [vaga('passageira'), vaga('grande')] }),
+      async () => null,
+      async (scene) => ((scene as { name: string }).name === 'grande' ? 'unusable' : null),
+    )
+    expect(art.slots.map((slot) => slot.image)).toEqual([null, null])
+    expect(art.failedModel).toBe('permanent')
   })
 
   test('add: o modelo entra como model3d com o nome da vaga, marcado como da aula', () => {

@@ -44,20 +44,42 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
   (`<namespace>-outra`) e conflito. O banco é lido/gravado por `readLessonSceneDraft`/
   `replaceLessonSceneDraft` do pacote. ⚠️ Gravar no banco do bloco SÓ com a oficina desmontada
   (`comOficinaParada`: flush, desmonta, grava, remonta), senão o salvamento dela vira conflito.
+  Com edição que o armazenamento não confirmou ela NÃO para (`OficinaNaoSalvouError`): a troca
+  pela "outra" mostra `molda.naoSalvou`; o conflito do primeiro contato guarda a da conta como a
+  "outra" e avisa `molda.contaFicouNaOutra`. A pausa é um CONTADOR (`pausasRef`): duas gravações
+  que se cruzam só remontam quando a última termina. Conflito durante o ENVIO (`enviandoRef`) não
+  troca o modelo da tela: a da conta fica como a "outra". Depois de um `opened` (e da troca), o
+  `currentFingerprint` relê o banco ("mudou depois do envio" compara com o modelo aberto).
+- **Oficina aberta ou não (`lerOficina`)**: antes de abrir, o `getDocument` do `<MoldaLesson>`
+  devolve o documento INICIAL (com banco cheio, o começo do professor) e o `flush` dá `null`. O
+  bloco só confia no `flush`; sem ele, tela igual à semente = "fechada" (a verdade é o banco do
+  bloco) e tela diferente = edição recusada. `save` com a oficina fechada não falha; o
+  `matchesSubmission` fechado compara o BANCO com o envio, nunca a semente. (Um `isOpen()` no
+  handle do pacote tiraria a heurística.) O Esc do modo expandido ignora `defaultPrevented` e o
+  que nasce dentro de `[data-molda-lesson]`.
+- **Modelo guardado que não abre** (`onUnreadableDraft` do `<MoldaLesson>`, que mostra o recado
+  dele): o bloco mostra "Começar de novo" (com `'unsupported'`, versão mais nova do Molda, antes o
+  "Atualizar" da página, e o diálogo diz para atualizar primeiro). Confirmado: com a oficina parada,
+  `replaceLessonSceneDraft(namespace, createLessonSceneDocument({start, modelName, id}), {force:
+  true})` e remonta com `key` nova (`geracao`). Copy `molda.comecarDeNovo*`.
   `LessonDraftCloud.molda` é OPCIONAL (o coordenador tolera a falta); o Kids cria a fila em
   `lesson-draft-transport.ts`. `LessonDraftTool` = `studio | pinta | molda`.
 - **Envio** (`prepareMoldaSubmission`): `handle.flush()` (`null` = não envia, `molda.naoSalvou`),
   JSON ≤ `MOLDA_LESSON_JSON_MAX_CHARS` (1,8 M) e, só com `artSlot`, o GLB ≤
-  `MOLDA_LESSON_GLB_MAX_BYTES` (600 KB, porque ele vai para o projeto do Estúdio da aula seguinte),
+  `MOLDA_LESSON_GLB_MAX_BYTES` (600 KB, porque ele vai para o projeto do Estúdio da aula seguinte;
+  o codificador que não fez o GLB, `'failed'`, também recusa, com `molda.naoVirouArquivo`: o modelo
+  nunca abriria no Estúdio; só a medida que LANÇA, passageira, deixa seguir),
   medido por `lib/molda-lesson-glb.ts` (o `exportLoadedSceneForStudio` do "Trazer do Molda", com o
   aceite automático do `needs-review` pelo token). Corpo `{scene, message?, messageSpoken?,
   fingerprint}` (`moldaContentFingerprint`, import direto de
   `@sistemazero/core/creations/molda-content-fingerprint`). Recusa `VALIDATION_ERROR` mostra a frase do members só
-  quando ela fala com a criança (`O modelo…`/`Atualize a página`); o resto vira `molda.recusado`.
+  quando ela fala com a criança (`^O modelo passou`/`^Atualize a página`); o resto vira `molda.recusado`.
 - **Sem a trava da Jornada** (`toolAccess`): a faixa é a do professor (`allowTools`).
 - **Vaga de arte 3D**: `ArtSlotView.assetKind`; `loadLessonArt` converte `model3d` com
-  `convertMoldaScene` (GLB no navegador, nos tetos acima) e liga `failedModel` →
-  `copy.estudio.modeloNaoVeio`; `applyLessonArt` grava `kind: 'model3d'` (`originalFileName`
+  `convertMoldaScene` (GLB no navegador, nos tetos acima) e liga `failedModel`: `'temporary'`
+  (leitura/worker falhou → `copy.estudio.modeloNaoVeio`, "abra de novo") ou `'permanent'` (o
+  modelo nunca vira GLB: documento que não abre, teto, codificador; ou o `onTooBig` do modelo →
+  `copy.estudio.modeloNaoServe`, "envie um modelo menor ou novo na aula do Molda"); `applyLessonArt` grava `kind: 'model3d'` (`originalFileName`
   `<vaga>.glb`) e `same()` compara o tipo; arquivo de outro tipo com o mesmo nome fica de fora.
 - BFF `moldaSubmit`/`moldaSubmissionGet` (clients `submitMoldaModel`/`getOwnMoldaSubmission`),
   atalhos `route.ts` nos dois apps; `ehEditorDeSecao`/`isExperimentBlock` contam o Molda; a `Tool`

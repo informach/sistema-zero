@@ -60,8 +60,12 @@ type MoldaHandle = import('@sistemazero/molda/lesson').MoldaLessonHandle
 
 const MESSAGE_MAX = 1000
 
-/** As frases do servidor que já falam com a criança (o resto vira o recado genérico). */
-const FRASE_DO_SERVIDOR = /^(O modelo|Atualize a página)/
+/**
+ * As frases do servidor que já falam com a criança (o resto vira o recado genérico): o teto de
+ * triângulos ("O modelo passou de…") e a página de outra geração ("Atualize a página…"). Só o
+ * começo exato: "O modelo é inválido em /nodes/3" é recado técnico e não pode ir para a tela.
+ */
+const FRASE_DO_SERVIDOR = /^(O modelo passou|Atualize a página)/
 
 /**
  * "Expandir" sobrevive ao `router.refresh()` que o envio dispara (mesma solução do Pinta e do
@@ -71,6 +75,66 @@ const expandedByBlock = new Map<string, boolean>()
 
 /** Deixa o React desmontar a oficina antes de gravar no banco dela. */
 const proximoQuadro = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
+/** A oficina tem edição que o armazenamento não confirmou: parar agora a perderia. */
+class OficinaNaoSalvouError extends Error {
+  constructor() {
+    super('O modelo da oficina ainda não foi salvo')
+  }
+}
+
+/** A impressão do que o banco do bloco guarda (depois de trocar o modelo de lá). */
+async function lerImpressaoDoBanco(store: MoldaDraftDeps['store']): Promise<string | null> {
+  const guardado = await store.read().catch(() => null)
+  return guardado ? await moldaContentFingerprint(guardado.wire) : null
+}
+
+/**
+ * O que a oficina mostra agora. Fechada = ainda abrindo, parada para gravar no banco ou sem módulo:
+ * a tela não diz nada (antes de abrir, o `getDocument` devolve o documento INICIAL, que pode ser o
+ * começo do professor) e a verdade é o banco do bloco. Aberta: `confirmado` diz se o
+ * armazenamento confirmou o que está na tela (o `flush`).
+ */
+type EstadoDaOficina =
+  | { aberta: false }
+  | { aberta: true; confirmado: boolean; fingerprint: string }
+
+/** A impressão de um JSON que trafega (o texto do `flush`, como no envio). */
+async function impressaoDoTexto(json: string): Promise<string | null> {
+  try {
+    return await moldaContentFingerprint(JSON.parse(json))
+  } catch {
+    return null
+  }
+}
+
+/** A impressão de um documento já lido (o `getDocument` da oficina). */
+async function impressaoDoDocumento(
+  mod: MoldaLessonModule,
+  document: Parameters<MoldaLessonModule['sceneToJson']>[0] | null | undefined,
+): Promise<string | null> {
+  try {
+    return document ? await moldaContentFingerprint(mod.sceneToJson(document)) : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * A impressão do documento INICIAL como a oficina o lê (o `getDocument` de antes de abrir devolve
+ * exatamente essa leitura).
+ */
+async function impressaoDaSemente(
+  mod: MoldaLessonModule,
+  initial: unknown,
+): Promise<string | null> {
+  try {
+    const read = mod.readSceneDocument(initial)
+    return read.status === 'valid' ? await impressaoDoDocumento(mod, read.document) : null
+  } catch {
+    return null
+  }
+}
 
 export function MoldaBlockView({
   blockId,
@@ -110,7 +174,11 @@ export function MoldaBlockView({
   const [voiceBusy, setVoiceBusy] = useState(false)
   const [expanded, setExpanded] = useState(() => expandedByBlock.get(blockId) ?? false)
   // A oficina sai da tela enquanto o banco do bloco recebe outro modelo (conta, "outra versão").
+  // Contador: duas gravações que se cruzam só remontam a oficina quando a última termina.
   const [paused, setPaused] = useState(false)
+  const pausasRef = useRef(0)
+  // Durante o envio a versão da conta não troca o modelo da tela (ver `conflitoRef`).
+  const enviandoRef = useRef(false)
   const [draftDeps, setDraftDeps] = useState<MoldaDraftDeps | null>(null)
   const [hasOther, setHasOther] = useState(false)
   const [otherOpen, setOtherOpen] = useState(false)
@@ -123,20 +191,63 @@ export function MoldaBlockView({
     moldaState?.contentFingerprint ?? null,
   )
   const [currentFingerprint, setCurrentFingerprint] = useState<string | null>(null)
+  // O banco do bloco guarda um modelo que esta página não lê (`onUnreadableDraft` da oficina).
+  const [ilegivel, setIlegivel] = useState<'unsupported' | 'invalid' | null>(null)
+  const [recomecoOpen, setRecomecoOpen] = useState(false)
+  const [recomecando, setRecomecando] = useState(false)
+  const [recomecoNote, setRecomecoNote] = useState<string | null>(null)
+  // Remonta a oficina com uma `key` nova depois de recomeçar.
+  const [geracao, setGeracao] = useState(0)
 
   const handleRef = useRef<MoldaHandle | null>(null)
+  const modRef = useRef<MoldaLessonModule | null>(null)
+  modRef.current = mod
+  const initialDocumentRef = useRef<unknown>(null)
+  initialDocumentRef.current = initialDocument
 
-  /** Grava no banco do bloco com a oficina DESMONTADA (o salvamento dela recusaria a revisão). */
-  const comOficinaParada = useCallback(async <T,>(work: () => Promise<T>): Promise<T> => {
-    await handleRef.current?.flush().catch(() => null)
-    setPaused(true)
-    await proximoQuadro()
-    try {
-      return await work()
-    } finally {
-      setPaused(false)
+  /**
+   * Lê a oficina sem confiar no `getDocument` de antes de ela abrir. O `flush` confirma o que está
+   * na tela; sem confirmação, a tela igual ao documento inicial quer dizer "ainda abrindo" (ou
+   * nada mudou), e só uma tela diferente dele é edição que o armazenamento recusou.
+   */
+  const lerOficina = useCallback(async (): Promise<EstadoDaOficina> => {
+    const handle = handleRef.current
+    const loaded = modRef.current
+    if (!handle || !loaded) return { aberta: false }
+    const flushed = await handle.flush().catch(() => null)
+    if (flushed) {
+      const fingerprint = await impressaoDoTexto(flushed.json)
+      if (fingerprint) return { aberta: true, confirmado: true, fingerprint }
     }
+    const [tela, semente] = await Promise.all([
+      impressaoDoDocumento(loaded, handle.getDocument()),
+      impressaoDaSemente(loaded, initialDocumentRef.current),
+    ])
+    if (!tela || tela === semente) return { aberta: false }
+    return { aberta: true, confirmado: false, fingerprint: tela }
   }, [])
+
+  /**
+   * Grava no banco do bloco com a oficina DESMONTADA (o salvamento dela recusaria a revisão). Com
+   * edição que o armazenamento não confirmou, NÃO para (lança `OficinaNaoSalvouError`): desmontar
+   * agora jogaria fora o que a criança acabou de fazer.
+   */
+  const comOficinaParada = useCallback(
+    async <T,>(work: () => Promise<T>): Promise<T> => {
+      const oficina = await lerOficina()
+      if (oficina.aberta && !oficina.confirmado) throw new OficinaNaoSalvouError()
+      pausasRef.current += 1
+      setPaused(true)
+      await proximoQuadro()
+      try {
+        return await work()
+      } finally {
+        pausasRef.current -= 1
+        if (pausasRef.current === 0) setPaused(false)
+      }
+    },
+    [lerOficina],
+  )
 
   const conflitoRef = useRef<
     (
@@ -146,23 +257,42 @@ export function MoldaBlockView({
     ) => Promise<LessonDraftConflictOutcome | undefined>
   >(async () => undefined)
   conflitoRef.current = async (deps, remote, firstContact) => {
-    if (firstContact) {
+    // Durante o envio a criança está mandando o que vê: a versão da conta fica como a "outra" (o
+    // botão "Outra versão" traz depois) em vez de trocar o modelo da tela no meio do envio.
+    const abrir = firstContact && !enviandoRef.current
+    if (abrir) {
       trazendoRef.current = true
       setTrazendoDaConta(true)
     }
     try {
       // Fora do primeiro contato só o banco da "outra" muda: a oficina pode seguir montada.
-      const desfecho = firstContact
-        ? await comOficinaParada(() => resolveMoldaConflict(deps, remote, true))
-        : await resolveMoldaConflict(deps, remote, false)
+      let desfecho: Awaited<ReturnType<typeof resolveMoldaConflict>>
+      if (abrir) {
+        try {
+          desfecho = await comOficinaParada(() => resolveMoldaConflict(deps, remote, true))
+        } catch (error) {
+          if (!(error instanceof OficinaNaoSalvouError)) throw error
+          // A tela tem edição sem salvar: ela fica aberta e a versão da conta vai para a "outra".
+          desfecho = await resolveMoldaConflict(deps, remote, false)
+          if (desfecho.kept) setContaNote(molda.contaFicouNaOutra)
+        }
+      } else {
+        desfecho = await resolveMoldaConflict(deps, remote, false)
+      }
       if (desfecho.kept) setHasOther(true)
-      if (desfecho.opened) setContaNote(rascunho.trouxeDaConta)
+      if (desfecho.opened) {
+        setContaNote(rascunho.trouxeDaConta)
+        // A oficina reabre com o modelo da conta: "mudou depois do envio" compara com ELE.
+        setCurrentFingerprint(await lerImpressaoDoBanco(deps.store))
+      }
       return desfecho.adoptedAt === null
         ? undefined
         : { adopted: { updatedAt: desfecho.adoptedAt } }
     } finally {
-      trazendoRef.current = false
-      setTrazendoDaConta(false)
+      if (abrir) {
+        trazendoRef.current = false
+        setTrazendoDaConta(false)
+      }
     }
   }
   const aoConflitar = useCallback(
@@ -289,7 +419,10 @@ export function MoldaBlockView({
   useEffect(() => {
     if (!expanded) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      // O Esc dentro da oficina é dela (soltar a ferramenta, desfazer a seleção, fechar um
+      // painel): só recolhe o modo expandido o Esc que nasce fora dela.
+      if ((e.target as Element | null)?.closest?.('[data-molda-lesson]')) return
       if (document.querySelector('[role="menu"],[role="dialog"]')) return
       setExpanded(false)
     }
@@ -307,6 +440,7 @@ export function MoldaBlockView({
   const submit = useCallback(async () => {
     const handle = handleRef.current
     if (!handle) return
+    enviandoRef.current = true
     setSubmitting(true)
     setError(null)
     try {
@@ -316,7 +450,13 @@ export function MoldaBlockView({
         ...(content.artSlot ? { measureGlb: measureMoldaLessonGlb } : {}),
       })
       if (!prepared.ok) {
-        setError(prepared.reason === 'too-big' ? molda.grandeDemais : molda.naoSalvou)
+        setError(
+          prepared.reason === 'too-big'
+            ? molda.grandeDemais
+            : prepared.reason === 'glb-failed'
+              ? molda.naoVirouArquivo
+              : molda.naoSalvou,
+        )
         return
       }
       const fingerprint = await moldaContentFingerprint(prepared.scene)
@@ -356,6 +496,7 @@ export function MoldaBlockView({
             : molda.naoEnviou,
       )
     } finally {
+      enviandoRef.current = false
       setSubmitting(false)
     }
   }, [lessonId, blockId, player, message, messageSpoken, channel, content.artSlot, molda])
@@ -373,13 +514,46 @@ export function MoldaBlockView({
       }
       setContaNote(null)
       setOtherOpen(false)
+      setCurrentFingerprint(await lerImpressaoDoBanco(draftDeps.store))
       subirRef.current()
-    } catch {
-      setOtherNote(rascunho.outraVersaoFalhou)
+    } catch (error) {
+      setOtherNote(
+        error instanceof OficinaNaoSalvouError ? molda.naoSalvou : rascunho.outraVersaoFalhou,
+      )
     } finally {
       setSwapping(false)
     }
-  }, [draftDeps, comOficinaParada, rascunho.outraVersaoFalhou])
+  }, [draftDeps, comOficinaParada, rascunho.outraVersaoFalhou, molda.naoSalvou])
+
+  /**
+   * Recomeçar um modelo que não abre: com a oficina desmontada, o começo do professor entra no
+   * banco do bloco APAGANDO o registro ilegível (`force`), e a oficina remonta com `key` nova. Só
+   * depois da confirmação da criança (destrói o que estava guardado neste aparelho).
+   */
+  const recomecar = useCallback(async () => {
+    const loaded = modRef.current
+    if (!loaded) return
+    setRecomecando(true)
+    setRecomecoNote(null)
+    try {
+      const comeco = loaded.createLessonSceneDocument({
+        start: content.start,
+        modelName: content.modelName,
+        id: moldaLessonDocumentId(blockId),
+      })
+      await comOficinaParada(async () => {
+        await loaded.replaceLessonSceneDraft(namespace, comeco, { force: true })
+        setGeracao((g) => g + 1)
+      })
+      setIlegivel(null)
+      setRecomecoOpen(false)
+      setCurrentFingerprint(await impressaoDoDocumento(loaded, comeco))
+    } catch {
+      setRecomecoNote(molda.comecarDeNovoFalhou)
+    } finally {
+      setRecomecando(false)
+    }
+  }, [blockId, content.start, content.modelName, namespace, comOficinaParada, molda])
 
   const mudouDepoisDoEnvio = useMemo(
     () =>
@@ -400,17 +574,23 @@ export function MoldaBlockView({
     'molda',
     blockId,
     {
+      // Oficina fechada (abrindo ou parada): nada na tela para gravar, e o banco é o que já sobe.
+      // Só a edição que o armazenamento recusou é falha de salvar.
       save: async () => {
-        if (!ready || !handleRef.current) return
-        if (!(await handleRef.current.flush())) throw new Error('Não foi possível salvar o modelo')
+        const oficina = await lerOficina()
+        if (!oficina.aberta) return
+        if (!oficina.confirmado) throw new Error('Não foi possível salvar o modelo')
         subirRef.current()
       },
+      // Sem envio, o servidor pede o envio; envio sem impressão passa. Com a oficina aberta, a tela
+      // decide (a régua do envio, mesmo com o salvar falhando); fechada, o banco do bloco decide.
+      // NUNCA o documento inicial de antes de a oficina abrir (o começo do professor diria "mudou").
       matchesSubmission: async () => {
         if (!submitted || !sentFingerprint) return true
-        const handle = handleRef.current
-        if (!handle || !mod) return false
-        const scene = mod.sceneToJson(handle.getDocument())
-        return (await moldaContentFingerprint(scene)) === sentFingerprint
+        const oficina = await lerOficina()
+        if (oficina.aberta) return oficina.fingerprint === sentFingerprint
+        if (!draftDeps) return false
+        return (await lerImpressaoDoBanco(draftDeps.store)) === sentFingerprint
       },
     },
   )
@@ -494,12 +674,14 @@ export function MoldaBlockView({
           </div>
         ) : ready && MoldaLesson ? (
           <MoldaLesson
+            key={geracao}
             handleRef={handleRef}
             initialDocument={initialDocument}
             namespace={namespace}
             {...(content.allowTools ? { allowTools: content.allowTools } : {})}
             {...(content.maxTriangles ? { maxTriangles: content.maxTriangles } : {})}
             onChange={() => subirRef.current()}
+            onUnreadableDraft={setIlegivel}
           />
         ) : (
           <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
@@ -507,6 +689,28 @@ export function MoldaBlockView({
           </div>
         )}
       </div>
+
+      {ilegivel ? (
+        // A oficina já mostra o recado dela; aqui ficam as saídas (versão nova: atualizar antes).
+        <div className="flex flex-wrap items-center gap-2">
+          {ilegivel === 'unsupported' ? (
+            <Button size="sm" onClick={() => window.location.reload()}>
+              {rascunho.atualizarPagina}
+            </Button>
+          ) : null}
+          <Button
+            size="sm"
+            variant={ilegivel === 'unsupported' ? 'outline' : 'default'}
+            onClick={() => {
+              setRecomecoNote(null)
+              setRecomecoOpen(true)
+            }}
+            disabled={recomecando}
+          >
+            {molda.comecarDeNovo}
+          </Button>
+        </div>
+      ) : null}
 
       {error ? (
         <p role="alert" className="text-sm text-destructive">
@@ -523,7 +727,6 @@ export function MoldaBlockView({
           {mudouDepoisDoEnvio ? (
             <p className="sz-lesson-draft-outdated text-sm font-medium">{rascunho.mudouModelo}</p>
           ) : null}
-          {contaNote ? <p className="text-sm text-muted-foreground">{contaNote}</p> : null}
           {reviewed ? (
             <p className="flex items-center gap-2 text-sm text-success">
               <CheckCheck className="size-4" />
@@ -538,6 +741,8 @@ export function MoldaBlockView({
             : molda.paraConcluir}
         </p>
       )}
+      {/* A versão da conta (aberta ou guardada em "Outra versão") vale com ou sem envio. */}
+      {contaNote ? <p className="text-sm text-muted-foreground">{contaNote}</p> : null}
 
       <Dialog
         open={otherOpen}
@@ -562,6 +767,33 @@ export function MoldaBlockView({
       >
         <p className="text-sm text-muted-foreground">{rascunho.outraVersaoExplica}</p>
         {otherNote ? <p className="mt-2 text-sm text-destructive">{otherNote}</p> : null}
+      </Dialog>
+
+      <Dialog
+        open={recomecoOpen}
+        onClose={() => setRecomecoOpen(false)}
+        title={molda.comecarDeNovoTitulo}
+        footer={
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setRecomecoOpen(false)}
+              disabled={recomecando}
+            >
+              Cancelar
+            </Button>
+            <Button size="sm" onClick={() => void recomecar()} disabled={recomecando}>
+              {recomecando ? <Spinner /> : null}
+              {molda.comecarDeNovo}
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-muted-foreground">
+          {ilegivel === 'unsupported' ? molda.comecarDeNovoVersaoNova : molda.comecarDeNovoExplica}
+        </p>
+        {recomecoNote ? <p className="mt-2 text-sm text-destructive">{recomecoNote}</p> : null}
       </Dialog>
 
       <Dialog

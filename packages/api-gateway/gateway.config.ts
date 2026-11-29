@@ -258,9 +258,14 @@ const sharedResilience = {
 }
 
 // Teto de corpo p/ rotas públicas de JSON pequeno (login/OTP/quote/webhooks de
-// pagamento): AFINA o teto global de 2 MB (necessário só p/ os lotes da SendGrid)
-// — 64 KB já é generoso p/ esses payloads e corta abuso barato em rota sem auth.
+// pagamento): AFINA o teto global (`MAX_REQUEST_BODY_BYTES`, 9 MB por causa do lote do
+// relevo dos cenários) — 64 KB já é generoso p/ esses payloads e corta abuso barato em
+// rota sem auth.
 const SMALL_JSON_BODY_BYTES = 64 * 1024
+// Entrega do bloco de Pinta e do de Molda: o documento inteiro (o members recusa acima de 1,8
+// milhão de caracteres, com mensagem) mais o recado. 2 MB + 32 KB, o mesmo teto das outras rotas
+// de projeto grande (`maxBffRequestBytes` do Pro), abaixo dos 2 MiB que o members aceita.
+const LESSON_ART_SUBMISSION_BODY_BYTES = 2_032_768
 // Arquipélago Vagalume (@sistemazero/arquipelago-api). SEM default de propósito: sem
 // ARQUIPELAGO_URL o serviço e as rotas não existem (o jogo é um rollout à parte). O token
 // interno DEVE bater com o INTERNAL_API_TOKEN do serviço.
@@ -3258,8 +3263,9 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     // Entrega do projeto do Estúdio (mesmo JSON do "Exportar projeto"). Corpo maior
-    // que os JSONs pequenos do aluno (o projeto inteiro) — cabe no teto global (2 MB);
-    // o members reforça o próprio teto. Baixa frequência (envio manual) → 30/min.
+    // que os JSONs pequenos do aluno (o projeto inteiro): sem teto próprio, vale o global
+    // (9 MB) e o members barra acima de 2 MiB (`MAX_STUDIO_BODY_BYTES`) e reforça o próprio
+    // teto de negócio. Baixa frequência (envio manual) → 30/min.
     {
       id: 'members-studio-submission',
       timeoutMs: 55_000,
@@ -3379,9 +3385,10 @@ const config: GatewayConfigInput = {
       // Separate from execution: a sync/completion must not spend its quota.
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
-    // Entrega do DESENHO do Pinta (bloco de aula). Mesma forma da entrega do Estúdio — inclusive
-    // o teto: o corpo carrega o desenho inteiro e cabe no global de 2 MB (o members reforça um
-    // teto de negócio mais apertado, p/ a recusa vir com mensagem em vez de 413).
+    // Entrega do DESENHO do Pinta (bloco de aula). Mesma forma da entrega do Estúdio. O corpo
+    // carrega o desenho inteiro: o teto da rota (`LESSON_ART_SUBMISSION_BODY_BYTES`) AFINA o
+    // global (9 MB, o do lote do relevo dos cenários) e fica abaixo do teto do members (2 MiB); o
+    // members reforça um teto de negócio mais apertado, p/ a recusa vir com mensagem em vez de 413.
     {
       id: 'members-pinta-submission',
       methods: ['POST'],
@@ -3390,6 +3397,7 @@ const config: GatewayConfigInput = {
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
+      maxBodyBytes: LESSON_ART_SUBMISSION_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
     // GET do MESMO path: o desenho que a criança já enviou (retomar num navegador novo).
@@ -3403,9 +3411,9 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
-    // Entrega do MODELO 3D do Molda (bloco de aula, 29/11/2026): espelho da entrega do Pinta. O
-    // corpo leva o documento inteiro (`sceneToJson`) e cabe no global de 2 MB; o members reforça
-    // o teto de negócio (1,8 milhão de caracteres) e o de triângulos do bloco, com mensagem.
+    // Entrega do MODELO 3D do Molda (bloco de aula, 29/11/2026): espelho da entrega do Pinta,
+    // com o mesmo teto de corpo. O corpo leva o documento inteiro (`sceneToJson`); o members
+    // reforça o teto de negócio (1,8 milhão de caracteres) e o de triângulos do bloco, com mensagem.
     {
       id: 'members-molda-submission',
       methods: ['POST'],
@@ -3414,6 +3422,7 @@ const config: GatewayConfigInput = {
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
       transforms: membersInternalTransforms,
+      maxBodyBytes: LESSON_ART_SUBMISSION_BODY_BYTES,
       rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
     },
     // GET do MESMO path: o modelo que a criança já enviou (retomar num navegador novo).
@@ -4368,7 +4377,7 @@ const config: GatewayConfigInput = {
     // valida a assinatura ECDSA (SendGrid) / o `?token=` (Evolution). O corpo é
     // repassado intacto (a assinatura é sobre o corpo bruto). Teto de 2 MB
     // EXPLÍCITO: os lotes de evento da SendGrid chegam a ~768 KB+ e o messaging
-    // os aceita até 2 MB — é por causa destas rotas que o teto GLOBAL é 2 MB.
+    // os aceita até 2 MB (o teto GLOBAL, 9 MB, é maior por causa dos cenários).
     {
       id: 'messaging-webhook-sendgrid',
       methods: ['POST'],

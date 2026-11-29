@@ -112,8 +112,13 @@ export interface LessonCopy {
     erroAoAbrir: string
     /** O desenho da vaga de arte não chegou (leitura ou conversão falhou): o jogo abre sem ele. */
     desenhoNaoVeio: string
-    /** O modelo 3D da vaga de arte (bloco de Molda) não chegou: o jogo abre sem ele. */
+    /** O modelo 3D da vaga de arte (bloco de Molda) não chegou agora: o jogo abre sem ele. */
     modeloNaoVeio: string
+    /**
+     * O modelo 3D enviado nunca vai entrar no jogo (passou do teto ou não vira GLB): abrir de novo
+     * não adianta, só um modelo novo enviado na aula do Molda.
+     */
+    modeloNaoServe: string
   }
   pinta: {
     enviar: string
@@ -146,6 +151,27 @@ export interface LessonCopy {
     naoSalvou: string
     /** O modelo passou do tamanho que a aula aceita (o JSON ou o GLB que vai para o Estúdio). */
     grandeDemais: string
+    /**
+     * Bloco com vaga de arte: o modelo não virou o arquivo 3D do jogo da aula seguinte (vazio, ou
+     * pesado demais para o codificador). Enviado assim, ele nunca abriria no Estúdio.
+     */
+    naoVirouArquivo: string
+    /**
+     * A versão da conta não pôde abrir porque o modelo da tela ainda não tinha salvado: a da conta
+     * ficou guardada em "Outra versão" e a da tela continua aberta.
+     */
+    contaFicouNaOutra: string
+    /**
+     * O banco do bloco guarda um modelo que esta página não lê (o `<MoldaLesson>` já mostra o
+     * recado dele): o bloco oferece recomeçar pelo começo da aula, com confirmação.
+     */
+    comecarDeNovo: string
+    comecarDeNovoTitulo: string
+    /** Registro com defeito: recomeçar é o único caminho. */
+    comecarDeNovoExplica: string
+    /** Gravado por uma versão mais nova: atualizar a página primeiro (nada se perde). */
+    comecarDeNovoVersaoNova: string
+    comecarDeNovoFalhou: string
     /**
      * O servidor recusou o modelo sem uma frase própria (as dele, de modelo inválido, outra
      * geração ou acima do teto de triângulos, já falam com a criança e aparecem no lugar).
@@ -423,6 +449,8 @@ export const COMMON_LESSON_COPY: LessonCopy = {
       'Não consegui trazer o seu desenho agora. O jogo abriu com as imagens dele. Abra a aula de novo daqui a pouco.',
     modeloNaoVeio:
       'Não consegui trazer o seu modelo 3D agora. O jogo abriu sem ele. Abra a aula de novo daqui a pouco.',
+    modeloNaoServe:
+      'O seu modelo 3D ficou grande demais ou não abriu, então o jogo abriu sem ele. Volte à aula do Molda e envie um modelo menor ou um novo.',
   },
   pinta: {
     enviar: 'Enviar meu desenho',
@@ -445,12 +473,23 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     continueModelando: 'Continue modelando. Você envia o modelo no fim da aula.',
     vaiVer: 'A equipe vai ver o seu modelo do jeito que ele está agora.',
     vaiVerDeNovo: 'A equipe vai ver esta versão no lugar da anterior.',
-    abrindo: 'Abrindo o seu modelo...',
+    abrindo: 'Abrindo o seu modelo…',
     naoAbriu: 'Não consegui abrir o seu modelo.',
     naoEnviou: 'Não consegui enviar o seu modelo. Tente de novo.',
     naoSalvou: 'O seu modelo ainda está salvando. Espere um pouquinho e tente de novo.',
     grandeDemais:
       'Seu modelo ficou grande demais para enviar. Tente usar menos peças ou menos pintura.',
+    naoVirouArquivo:
+      'Não consegui preparar o seu modelo para o jogo da próxima aula. Confira se ele tem peças e, se estiver muito grande, use menos peças. Depois envie de novo.',
+    contaFicouNaOutra:
+      'O seu modelo ainda estava salvando, então ele continua aberto. A versão da sua conta ficou em Outra versão.',
+    comecarDeNovo: 'Começar de novo',
+    comecarDeNovoTitulo: 'Começar o modelo de novo?',
+    comecarDeNovoExplica:
+      'O modelo guardado neste aparelho não abre mais. Começar de novo abre o modelo do começo da aula, e o que estava guardado aqui será apagado.',
+    comecarDeNovoVersaoNova:
+      'Este modelo foi guardado por uma versão mais nova do Molda. Atualize a página primeiro: assim ele abre e nada se perde. Só comece de novo se ele continuar sem abrir, porque o que estava guardado aqui será apagado.',
+    comecarDeNovoFalhou: 'Não consegui começar de novo agora. Tente de novo.',
     recusado: 'Não deu para enviar o seu modelo. Confira e tente de novo.',
     placeholderRecado: 'Ex.: fiz a minha nave com asas azuis!',
   },

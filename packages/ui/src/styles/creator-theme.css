@@ -1958,6 +1958,7 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     [data-kind="LEARNING_GATE_INCOMPLETE"],
     [data-kind="STUDIO_GATE_NOT_SUBMITTED"],
     [data-kind="PINTA_GATE_NOT_SUBMITTED"],
+    [data-kind="MOLDA_GATE_NOT_SUBMITTED"],
     [data-kind="submission-outdated"],
     [data-kind="project-check"]
   )

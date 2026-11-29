@@ -20,8 +20,15 @@ const bancos = new Map<string, Doc>()
 let props: Record<string, unknown> | null = null
 let montagens = 0
 let flushResult: (() => { document: unknown; json: string } | null) | null = null
-let medida: number | 'too-big' | null = 1000
+let medida: number | 'too-big' | 'failed' | null = 1000
 let medidas = 0
+/** A oficina ainda abrindo: o `flush` não confirma e o `getDocument` devolve o documento INICIAL. */
+let abrindo = false
+/** Segura as gravações no banco do bloco até o teste soltar (pausas que se cruzam). */
+let portaoDeGravacao: Promise<void> | null = null
+/** O banco do bloco guarda um registro que esta página não lê (por `namespace`). */
+const ilegiveis = new Map<string, 'unsupported' | 'invalid'>()
+let gravacoesForcadas = 0
 
 const sceneToJson = (doc: Doc) => structuredClone(doc)
 const readSceneDocument = (raw: unknown) => {
@@ -47,21 +54,41 @@ mock.module('../../src/components/molda/molda-loader', () => ({
           bancos.set(ns, seed)
           return seed
         })
+        // Conta MONTAGENS (a oficina remontada), não renders.
         useEffect(() => {
           montagens++
+          const motivo = ilegiveis.get(ns)
+          if (motivo) (p.onUnreadableDraft as ((r: string) => void) | undefined)?.(motivo)
+        }, [])
+        useEffect(() => {
           props = p
         }, [p])
         useImperativeHandle(p.handleRef as never, () => ({
-          getDocument: () => bancos.get(ns) ?? doc,
+          getDocument: () => {
+            if (abrindo) {
+              const read = readSceneDocument(p.initialDocument)
+              return read.status === 'valid' ? read.document : p.initialDocument
+            }
+            return bancos.get(ns) ?? doc
+          },
           flush: async () => {
+            if (abrindo) return null
             if (flushResult) return flushResult()
             const atual = bancos.get(ns) ?? doc
             return atual ? { document: atual, json: JSON.stringify(atual) } : null
           },
         }))
         return (
-          <div data-molda-fake="" data-name={doc?.name ?? ''} data-id={doc?.id ?? ''}>
+          <div
+            data-molda-lesson=""
+            data-molda-fake=""
+            data-name={doc?.name ?? ''}
+            data-id={doc?.id ?? ''}
+          >
             {doc ? 'Oficina' : 'Recado de autoria'}
+            <button type="button" data-molda-ferramenta="">
+              Ferramenta
+            </button>
           </div>
         )
       },
@@ -84,7 +111,17 @@ mock.module('../../src/components/molda/molda-loader', () => ({
         const doc = bancos.get(namespace)
         return doc && doc.id === id ? structuredClone(doc) : null
       },
-      replaceLessonSceneDraft: async (namespace: string, doc: Doc) => {
+      replaceLessonSceneDraft: async (
+        namespace: string,
+        doc: Doc,
+        options: { force?: boolean } = {},
+      ) => {
+        if (portaoDeGravacao) await portaoDeGravacao
+        if (ilegiveis.has(namespace)) {
+          if (!options.force) throw new Error('registro ilegível')
+          gravacoesForcadas++
+          ilegiveis.delete(namespace)
+        }
         bancos.set(namespace, structuredClone(doc))
       },
       readSceneDocument,
@@ -105,6 +142,9 @@ const { LessonCopyProvider } = await import('../../src/components/lesson-copy-co
 const { LessonPlayerProvider } = await import('../../src/components/lesson-player-context')
 const { MoldaBlockView } = await import('../../src/components/molda/molda-block')
 const { KIDS_LESSON_COPY } = await import('../../src/lib/lesson-copy-kids')
+const { moldaContentFingerprint } = await import(
+  '@sistemazero/core/creations/molda-content-fingerprint'
+)
 const { MOLDA_LESSON_JSON_MAX_CHARS, moldaLessonDocumentId, moldaLessonNamespace } = await import(
   '../../src/lib/molda-lesson'
 )
@@ -127,6 +167,11 @@ beforeEach(() => {
   flushResult = null
   medida = 1000
   medidas = 0
+  abrindo = false
+  portaoDeGravacao = null
+  ilegiveis.clear()
+  gravacoesForcadas = 0
+  editores = []
   pedidos = []
   respostas = {}
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -358,19 +403,34 @@ test('experimentação não tem botão de enviar', async () => {
   expect(botao(container, KIDS_LESSON_COPY.molda.enviar) === undefined).toBe(true)
 })
 
+type AoConflitar = (
+  remote: unknown,
+  context: { firstContact: boolean },
+) => Promise<{ adopted?: { updatedAt: number } } | undefined>
+
 function canal(remote: unknown) {
   const enfileirados: string[] = []
+  const conflitos: AoConflitar[] = []
   const marcas = new Map<string, { revision: number; updatedAt: number }>()
+  const ganchos: { aoSubir: (() => Promise<void>) | null } = { aoSubir: null }
   return {
     enfileirados,
+    conflitos,
     marcas,
+    ganchos,
     channel: {
       supported: true,
       mark: (id: string) => marcas.get(id) ?? null,
       setMark: (id: string, mark: { revision: number; updatedAt: number }) => marcas.set(id, mark),
       peek: async () => remote,
-      enqueue: (id: string) => enfileirados.push(id),
-      flush: async () => {},
+      enqueue: (id: string, _produce: unknown, onConflict?: AoConflitar) => {
+        enfileirados.push(id)
+        if (onConflict) conflitos.push(onConflict)
+      },
+      // A subida do envio: o teste decide o que acontece nela (um conflito, por exemplo).
+      flush: async () => {
+        await ganchos.aoSubir?.()
+      },
       confirm: async () => {},
       getState: () => ({ status: 'idle', message: null }),
       subscribe: () => () => {},
@@ -378,11 +438,22 @@ function canal(remote: unknown) {
   }
 }
 
+type EditorDaAula = {
+  save(): Promise<void>
+  matchesSubmission(context: { saved: boolean }): Promise<boolean>
+}
+let editores: EditorDaAula[] = []
+
 const drafts = (channel: unknown) => ({
   studio: channel,
   pinta: channel,
   molda: channel,
-  registerEditor: () => () => {},
+  registerEditor: (_lesson: string, _tool: string, _block: string, editor: EditorDaAula) => {
+    editores.push(editor)
+    return () => {
+      editores = editores.filter((e) => e !== editor)
+    }
+  },
   withSavedDrafts: async (_: string, action: () => Promise<unknown>) => action(),
   isSaving: () => false,
   subscribeSaving: () => () => {},
@@ -434,4 +505,282 @@ test('app sem a fila do Molda (adulto): segue só com o rascunho local', async (
   const { container } = await montar({ player: { lessonDrafts: semMolda } })
   await esperar(() => oficina(container) !== null)
   expect(oficina(container)?.dataset.name).toBe('so-local')
+})
+
+// ── Revisão de 29/11/2026 ──────────────────────────────────────────────────────────────────────
+
+const tecla = () => new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+
+test('Esc: o da oficina (ou já tratado) não recolhe o modo expandido; o de fora recolhe', async () => {
+  const { container } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  await act(async () => botao(container, 'Expandir')?.click())
+  expect(botao(container, 'Reduzir') === undefined).toBe(false)
+  const ferramenta = container.querySelector<HTMLElement>('[data-molda-ferramenta]')
+  expect(ferramenta === null).toBe(false)
+  // Nasceu dentro da oficina: é dela.
+  await act(async () => {
+    ferramenta?.dispatchEvent(tecla())
+  })
+  expect(botao(container, 'Reduzir') === undefined).toBe(false)
+  // A oficina tratou (preventDefault) mesmo fora dela: também não recolhe.
+  await act(async () => {
+    const evento = tecla()
+    evento.preventDefault()
+    document.body.dispatchEvent(evento)
+  })
+  expect(botao(container, 'Reduzir') === undefined).toBe(false)
+  // Fora da oficina e sem dono: recolhe.
+  await act(async () => {
+    document.body.dispatchEvent(tecla())
+  })
+  expect(botao(container, 'Expandir') === undefined).toBe(false)
+})
+
+test('GLB que o codificador não fez (vaga de arte): recusa com recado, sem ir à rede', async () => {
+  medida = 'failed'
+  const { container } = await montar({ content: conteudo({ artSlot: { name: 'nave' } }) })
+  await esperar(() => oficina(container) !== null)
+  await enviar(container)
+  await esperar(
+    () => container.textContent?.includes(KIDS_LESSON_COPY.molda.naoVirouArquivo) === true,
+  )
+  expect(pedidos.some((p) => p.method === 'POST')).toBe(false)
+})
+
+test('GLB que não deu para medir agora (falha passageira): o envio segue', async () => {
+  medida = null
+  respostas[`POST ${ROTA}`] = () => Response.json({ submittedAt: '2026-11-29T12:00:00.000Z' })
+  const { container } = await montar({ content: conteudo({ artSlot: { name: 'nave' } }) })
+  await esperar(() => oficina(container) !== null)
+  await enviar(container)
+  await esperar(() => pedidos.some((p) => p.method === 'POST'))
+})
+
+test('recusa que só COMEÇA com "O modelo" (recado técnico) vira o recado da criança', async () => {
+  respostas[`POST ${ROTA}`] = () =>
+    Response.json(
+      { error: { code: 'VALIDATION_ERROR', message: 'O modelo é inválido em /nodes/3' } },
+      { status: 400 },
+    )
+  const { container } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  await enviar(container)
+  await esperar(() => container.textContent?.includes(KIDS_LESSON_COPY.molda.recusado) === true)
+  expect(container.textContent?.includes('/nodes/3')).toBe(false)
+})
+
+/** O bloco com a conta e uma "outra versão" guardada neste navegador. */
+async function montarComOutra(moldaState: Record<string, unknown> | null = null) {
+  bancos.set(NS, modelo('atual', Date.now()))
+  bancos.set(`${NS}-outra`, modelo('outra', Date.now()))
+  const fila = canal(null)
+  const view = await montar({ moldaState, player: { lessonDrafts: drafts(fila.channel) } })
+  await esperar(() => oficina(view.container) !== null)
+  expect(oficina(view.container)?.dataset.name).toBe('atual')
+  return { ...view, fila }
+}
+
+test('trocar pela outra versão com edição sem salvar: não para a oficina e pede para esperar', async () => {
+  const { container } = await montarComOutra()
+  flushResult = () => null
+  await act(async () => botao(container, KIDS_LESSON_COPY.rascunho.outraVersao)?.click())
+  await act(async () => botao(container, KIDS_LESSON_COPY.rascunho.trazer)?.click())
+  await esperar(
+    () => document.body.textContent?.includes(KIDS_LESSON_COPY.molda.naoSalvou) === true,
+  )
+  expect(montagens).toBe(1)
+  expect(bancos.get(NS)?.name).toBe('atual')
+  expect(bancos.get(`${NS}-outra`)?.name).toBe('outra')
+})
+
+test('conflito no primeiro contato com edição sem salvar: a tela fica, a da conta vai para a outra', async () => {
+  const { container, fila } = await montarComOutra()
+  // A oficina avisa uma gravação: o bloco põe a subida na fila (e o tratamento de conflito).
+  await act(async () => (props?.onChange as () => void)())
+  expect(fila.conflitos.length > 0).toBe(true)
+  flushResult = () => null
+  const daConta = modelo('da-conta', Date.now() + 1000)
+  const desfecho = await act(async () =>
+    fila.conflitos.at(-1)?.(
+      { revision: 4, fingerprint: 'v1:conta', load: async () => daConta },
+      { firstContact: true },
+    ),
+  )
+  expect(desfecho === undefined).toBe(true)
+  expect(montagens).toBe(1)
+  expect(oficina(container)?.dataset.name).toBe('atual')
+  expect(bancos.get(NS)?.name).toBe('atual')
+  expect(bancos.get(`${NS}-outra`)?.name).toBe('da-conta')
+  await esperar(
+    () => container.textContent?.includes(KIDS_LESSON_COPY.molda.contaFicouNaOutra) === true,
+  )
+})
+
+test('conflito "opened" fora do envio: a oficina reabre com a da conta e o aviso de mudança confere com ela', async () => {
+  const local = modelo('atual', Date.now())
+  const sent = await moldaContentFingerprint(structuredClone(local))
+  const { container, fila } = await montarComOutra({
+    submitted: true,
+    submittedAt: '2020-01-01T00:00:00.000Z',
+    contentFingerprint: sent,
+  })
+  expect(container.textContent?.includes(KIDS_LESSON_COPY.rascunho.mudouModelo)).toBe(false)
+  await act(async () => (props?.onChange as () => void)())
+  const daConta = modelo('da-conta', Date.now() + 1000)
+  // Começa dentro de um act e termina fora dele: o React precisa desenhar a oficina parada.
+  let conflito: Promise<unknown> | undefined
+  await act(async () => {
+    conflito = fila.conflitos.at(-1)?.(
+      { revision: 4, fingerprint: 'v1:conta', load: async () => daConta },
+      { firstContact: true },
+    )
+  })
+  await esperar(() => oficina(container)?.dataset.name === 'da-conta')
+  await act(async () => {
+    await conflito
+  })
+  expect(montagens).toBe(2)
+  await esperar(
+    () => container.textContent?.includes(KIDS_LESSON_COPY.rascunho.mudouModelo) === true,
+  )
+})
+
+test('conflito no primeiro contato DURANTE o envio: o modelo da tela não troca e é ele que vai', async () => {
+  respostas[`POST ${ROTA}`] = () => Response.json({ submittedAt: '2026-11-29T12:00:00.000Z' })
+  const { container, fila } = await montarComOutra()
+  bancos.delete(`${NS}-outra`)
+  const daConta = modelo('da-conta', Date.now() + 1000)
+  fila.ganchos.aoSubir = async () => {
+    await fila.conflitos.at(-1)?.(
+      { revision: 4, fingerprint: 'v1:conta', load: async () => daConta },
+      { firstContact: true },
+    )
+  }
+  await enviar(container)
+  await esperar(() => pedidos.some((p) => p.method === 'POST'))
+  const body = pedidos.find((p) => p.method === 'POST')?.body as { scene: Doc }
+  expect(body.scene.name).toBe('atual')
+  await esperar(() => container.textContent?.includes('Modelo enviado!') === true)
+  expect(montagens).toBe(1)
+  expect(oficina(container)?.dataset.name).toBe('atual')
+  expect(bancos.get(NS)?.name).toBe('atual')
+  // A da conta não se perdeu: está em "Outra versão".
+  expect(bancos.get(`${NS}-outra`)?.name).toBe('da-conta')
+  expect(container.textContent?.includes(KIDS_LESSON_COPY.rascunho.mudouModelo)).toBe(false)
+})
+
+test('duas gravações que se cruzam só remontam a oficina quando a última termina', async () => {
+  const { container, fila } = await montarComOutra()
+  await act(async () => (props?.onChange as () => void)())
+  let soltarTroca: () => void = () => {}
+  portaoDeGravacao = new Promise<void>((resolve) => {
+    soltarTroca = resolve
+  })
+  // 1ª: a troca pela outra versão (presa na gravação).
+  await act(async () => botao(container, KIDS_LESSON_COPY.rascunho.outraVersao)?.click())
+  await act(async () => botao(container, KIDS_LESSON_COPY.rascunho.trazer)?.click())
+  await esperar(() => oficina(container) === null)
+  // 2ª: o conflito do primeiro contato, presa num portão próprio.
+  let soltarConflito: () => void = () => {}
+  const portaoDoConflito = new Promise<void>((resolve) => {
+    soltarConflito = resolve
+  })
+  const daConta = modelo('da-conta', Date.now() + 1000)
+  let conflito: Promise<unknown> = Promise.resolve()
+  await act(async () => {
+    conflito = fila.conflitos[0]?.(
+      {
+        revision: 4,
+        fingerprint: 'v1:conta',
+        load: async () => {
+          await portaoDoConflito
+          return daConta
+        },
+      },
+      { firstContact: true },
+    ) as Promise<unknown>
+  })
+  // A troca termina; o conflito ainda grava: a oficina NÃO volta.
+  portaoDeGravacao = null
+  soltarTroca()
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 30))
+  })
+  expect(oficina(container) === null).toBe(true)
+  soltarConflito()
+  await act(async () => {
+    await conflito
+  })
+  await esperar(() => oficina(container) !== null)
+  expect(montagens).toBe(2)
+})
+
+test('antes de a oficina abrir: salvar não falha e a conferência lê o banco, não o começo do professor', async () => {
+  const enviado = modelo('enviado', Date.now())
+  const sent = await moldaContentFingerprint(structuredClone(enviado))
+  bancos.set(NS, enviado)
+  abrindo = true
+  const fila = canal(null)
+  const { container } = await montar({
+    moldaState: {
+      submitted: true,
+      submittedAt: '2020-01-01T00:00:00.000Z',
+      contentFingerprint: sent,
+    },
+    player: { lessonDrafts: drafts(fila.channel) },
+  })
+  await esperar(() => oficina(container) !== null)
+  await esperar(() => editores.length > 0)
+  const editor = editores.at(-1) as EditorDaAula
+  // O `getDocument` da oficina abrindo é o começo do professor ("minha-nave"): não vale.
+  await editor.save()
+  expect(await editor.matchesSubmission({ saved: false })).toBe(true)
+  // O banco mudou (outro modelo guardado): agora não confere.
+  bancos.set(NS, modelo('outro', Date.now()))
+  expect(await editor.matchesSubmission({ saved: true })).toBe(false)
+  // Aberta, a tela decide.
+  abrindo = false
+  bancos.set(NS, enviado)
+  expect(await editor.matchesSubmission({ saved: true })).toBe(true)
+})
+
+test('modelo guardado com defeito: "Começar de novo" confirma, apaga e reabre o começo da aula', async () => {
+  // O banco tem um registro que esta página não lê (a semeadura do falso o pula: a oficina avisa).
+  bancos.set(NS, modelo('quebrado'))
+  ilegiveis.set(NS, 'invalid')
+  const { container } = await montar({})
+  await esperar(() => botao(container, KIDS_LESSON_COPY.molda.comecarDeNovo) !== undefined)
+  // Defeito não se conserta atualizando: sem o botão de atualizar.
+  expect(botao(container, KIDS_LESSON_COPY.rascunho.atualizarPagina) === undefined).toBe(true)
+  await act(async () => botao(container, KIDS_LESSON_COPY.molda.comecarDeNovo)?.click())
+  expect(document.body.textContent?.includes(KIDS_LESSON_COPY.molda.comecarDeNovoExplica)).toBe(
+    true,
+  )
+  // Cancelar não apaga nada.
+  await act(async () => botao(container, 'Cancelar')?.click())
+  expect(gravacoesForcadas).toBe(0)
+  await act(async () => botao(container, KIDS_LESSON_COPY.molda.comecarDeNovo)?.click())
+  const confirmar = [
+    ...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button'),
+  ].find((b) => b.textContent?.trim() === KIDS_LESSON_COPY.molda.comecarDeNovo)
+  await act(async () => confirmar?.click())
+  await esperar(() => gravacoesForcadas === 1)
+  await esperar(() => oficina(container)?.dataset.name === 'minha-nave')
+  expect(bancos.get(NS)?.nodes).toEqual(['nave'])
+  expect(montagens).toBe(2)
+  await esperar(() => botao(container, KIDS_LESSON_COPY.molda.comecarDeNovo) === undefined)
+})
+
+test('modelo de uma versão mais nova: oferece atualizar a página primeiro e explica antes de recomeçar', async () => {
+  bancos.set(NS, modelo('do-futuro'))
+  ilegiveis.set(NS, 'unsupported')
+  const { container } = await montar({})
+  await esperar(() => botao(container, KIDS_LESSON_COPY.rascunho.atualizarPagina) !== undefined)
+  expect(botao(container, KIDS_LESSON_COPY.molda.comecarDeNovo) === undefined).toBe(false)
+  await act(async () => botao(container, KIDS_LESSON_COPY.molda.comecarDeNovo)?.click())
+  expect(document.body.textContent?.includes(KIDS_LESSON_COPY.molda.comecarDeNovoVersaoNova)).toBe(
+    true,
+  )
+  expect(gravacoesForcadas).toBe(0)
 })

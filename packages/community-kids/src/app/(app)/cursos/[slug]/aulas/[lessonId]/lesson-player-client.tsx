@@ -32,6 +32,7 @@ import { useLessonCompletionRefresh } from '@/components/kids/lesson-completion-
 import { KidsMascotAnimated, prefetchZappyAnimation } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
+import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
@@ -131,9 +132,6 @@ function ResumedLessonPlayer({
     learningProgress: learning.progress,
   })
   const missing = (reason: string) => requirements.some((r) => !r.complete && r.reason === reason)
-  const blockedByLearning =
-    missing('LEARNING_GATE_INCOMPLETE') || missing('SECTION_GATE_INCOMPLETE')
-  const blockedByPinta = missing('PINTA_GATE_NOT_SUBMITTED')
 
   const { outlineCollapsed, toggleOutline } = useFocusMode()
   // Onde a criança está no percurso. Quem sabe é o `LessonSections` (o índice muda no
@@ -170,8 +168,6 @@ function ResumedLessonPlayer({
   // Numeração global da aula nos círculos da mini-trilha.
   const flatLessons = useMemo(() => course.modules.flatMap((m) => m.lessons), [course.modules])
 
-  const blockedByQuiz = missing('QUIZ_GATE_NOT_PASSED')
-  const blockedByStudioNotSubmitted = missing('STUDIO_GATE_NOT_SUBMITTED')
   const blockedByComingSoon = missing('LESSON_COMING_SOON')
 
   const completeBlocked = requirements.some((r) => !r.complete)
@@ -301,21 +297,11 @@ function ResumedLessonPlayer({
       Concluir aula
     </button>
   )
-  // Em TEXTO, na voz da criança: vira um item da faixa "o que falta para seguir" do rodapé
-  // (`LessonSectionStatus`), só quando a parte não tem itens próprios (aula legada, equipe).
-  const completionMessage = lesson.completed
-    ? null
-    : blockedByLearning
-      ? 'Termine as experiências desta aula para concluir'
-      : blockedByPinta
-        ? 'Envie o seu desenho para concluir a aula'
-        : blockedByComingSoon
-          ? `Essa aula ainda está sendo preparada${nextLessonLocked ? '. Quando ela ficar pronta, você termina e as próximas abrem' : ''}`
-          : blockedByQuiz
-            ? 'Passe no quiz da aula para concluir'
-            : blockedByStudioNotSubmitted
-              ? 'Envie o seu projeto para concluir a aula'
-              : null
+  // O recado do rodapé (o que falta para concluir), na voz da criança.
+  const completionMessage = kidsLessonCompletionMessage(requirements, {
+    completed: lesson.completed,
+    nextLessonLocked,
+  })
 
   return (
     <LessonPlayerProvider value={playerContext}>

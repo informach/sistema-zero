@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: eec8da41c2cc4be5cc7efeb876886cf9a69b2e6cac03ebe8d89e542875170211
+ * Fontes SHA-256: d51eed7a177e0517b29adadd58a2062dc57ade94f6614fc729662c042003a712
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -3677,6 +3677,7 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     [data-kind="LEARNING_GATE_INCOMPLETE"],
     [data-kind="STUDIO_GATE_NOT_SUBMITTED"],
     [data-kind="PINTA_GATE_NOT_SUBMITTED"],
+    [data-kind="MOLDA_GATE_NOT_SUBMITTED"],
     [data-kind="submission-outdated"],
     [data-kind="project-check"]
   )

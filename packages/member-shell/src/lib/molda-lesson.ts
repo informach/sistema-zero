@@ -66,14 +66,16 @@ export interface ConfirmableMoldaHandle {
 }
 
 /**
- * O tamanho do GLB do modelo: `'too-big'` = passou do teto (não envia); `null` = não deu para
- * medir (sem Worker, modelo vazio): a entrega segue, quem decide o modelo é o servidor.
+ * O tamanho do GLB do modelo: `'too-big'` = passou do teto (não envia); `'failed'` = o codificador
+ * não fez o GLB (modelo vazio ou pesado demais para ele): enviado assim, o modelo NUNCA abriria no
+ * Estúdio da aula seguinte, então também não envia; `null` = não deu para medir agora (o chunk do
+ * Molda não baixou, sem Worker): falha passageira, a entrega segue e quem decide é o servidor.
  */
-export type MoldaGlbMeasure = (document: unknown) => Promise<number | 'too-big' | null>
+export type MoldaGlbMeasure = (document: unknown) => Promise<number | 'too-big' | 'failed' | null>
 
 export type PreparedMoldaSubmission =
   | { ok: true; scene: Record<string, unknown>; json: string; document: unknown }
-  | { ok: false; reason: 'not-saved' | 'too-big' }
+  | { ok: false; reason: 'not-saved' | 'too-big' | 'glb-failed' }
 
 /**
  * Só envia o modelo CONFIRMADO no armazenamento (o autosave da oficina é adiado: sem o `flush`, a
@@ -97,6 +99,7 @@ export async function prepareMoldaSubmission(
     const bytes = await options.measureGlb(flushed.document).catch(() => null)
     if (bytes === 'too-big' || (typeof bytes === 'number' && bytes > MOLDA_LESSON_GLB_MAX_BYTES))
       return { ok: false, reason: 'too-big' }
+    if (bytes === 'failed') return { ok: false, reason: 'glb-failed' }
   }
   return { ok: true, scene, json: flushed.json, document: flushed.document }
 }
