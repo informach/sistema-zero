@@ -40,7 +40,7 @@ import { FakeInstitutionsGateway, silentLogger } from '../fakes/in-memory'
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
  * gravar as linhas da A, tabela por tabela, no papel `institutions_tenant` de verdade.
  *
- * ! No local e no CI o usuário do banco é superusuário, que ignora as políticas. Por isso tudo
+ * ⚠️ No local e no CI o usuário do banco é superusuário, que ignora as políticas. Por isso tudo
  * aqui roda dentro de `withInstitution`/`withStaff` (o `SET LOCAL ROLE`); fora deles o teste não
  * provaria nada.
  *
