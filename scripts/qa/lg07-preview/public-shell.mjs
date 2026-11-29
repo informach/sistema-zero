@@ -152,6 +152,31 @@ try {
   for (const parentOrigin of config.origins) {
     const fixtureUrl = parentOrigin + '/__lg07_qa__/preview'
     const context = await browser.newContext()
+    if (request.focusDiagnostic) {
+      await context.addInitScript(() => {
+        window.__lg07FocusEvents = []
+        for (const type of ['focus', 'blur']) {
+          addEventListener(
+            type,
+            (event) => {
+              if (window.__lg07FocusEvents.length >= 50) return
+              window.__lg07FocusEvents.push({
+                type,
+                at: Date.now(),
+                trusted: event.isTrusted,
+                windowTarget: event.target === window,
+                target: event.target?.tagName ?? 'window',
+                ready: document.readyState,
+                hasFocus: document.hasFocus(),
+                active: document.activeElement?.tagName,
+                activeTitle: document.activeElement?.getAttribute('title'),
+              })
+            },
+            true,
+          )
+        }
+      })
+    }
     let page
     const errors = []
     const consoleMessages = []
@@ -268,6 +293,7 @@ try {
             url: location.href,
             hasFocus: document.hasFocus(),
             ready: document.readyState,
+            events: window.__lg07FocusEvents,
             active: {
               tag: document.activeElement?.tagName,
               title: document.activeElement?.getAttribute('title'),

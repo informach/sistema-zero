@@ -22,8 +22,10 @@
     }
   },
   "mode": "public",
-  "purpose": "Diagnose remaining WebKit focus against exact public Worker; controlled probes only after a recorded failed criterion, never counted as passing",
+  "purpose": "Record native focus/blur ordering before changing production code; prior direct-inner-focus probe proved native keys work",
   "localQualificationRun": 46246511053,
-  "browserEngines": ["webkit"],
+  "browserEngines": [
+    "webkit"
+  ],
   "focusDiagnostic": true
 }
