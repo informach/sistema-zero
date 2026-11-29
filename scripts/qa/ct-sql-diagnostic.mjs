@@ -12,16 +12,18 @@ const folder = resolve('.cache/ct-sql')
 await fs.mkdir(folder, { recursive: true })
 const results = []
 const cases = [
-  { id: 'solo', host: 'localhost', db: 'arquipelago_test_ct_solo', path: './tests/db/obra-estendida.test.ts' },
-  { id: 'suite', host: 'localhost', db: 'arquipelago_test_ct_all', path: './tests/db' },
-  { id: 'suite-ipv4', host: '127.0.0.1', db: 'arquipelago_test_ct_ipv4', path: './tests/db' },
+  { id: 'solo', host: 'localhost', path: './tests/db/obra-estendida.test.ts' },
+  { id: 'suite', host: 'localhost', path: './tests/db' },
+  { id: 'suite-ipv4', host: '127.0.0.1', path: './tests/db' },
 ]
-for (const item of cases) {
-  assert.match(item.db, /^arquipelago_test_ct_[a-z]+$/)
+const selected = cases.filter(item => item.id === process.argv[2])
+assert.equal(selected.length, 1, 'Choose one explicit matrix case')
+for (const selectedCase of selected) {
+  const item = { ...selectedCase, db: 'arquipelago_test' }
   const args = ['-h', '127.0.0.1', '-p', '55432', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1']
   const env = { ...process.env, PGPASSWORD: 'postgres' }
-  const create = spawnSync('psql', [...args, '-c', 'CREATE DATABASE ' + item.db], { encoding: 'utf8', env })
-  assert.equal(create.status, 0, create.stderr)
+  const ready = spawnSync('psql', [...args, '-At', '-c', 'SELECT 1'], { encoding: 'utf8', env })
+  assert.equal(ready.status, 0, ready.stderr)
   const output = createWriteStream(folder + '/' + item.id + '.log')
   const activity = createWriteStream(folder + '/' + item.id + '-activity.log')
   const start = Date.now()
