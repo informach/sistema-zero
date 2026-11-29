@@ -20,7 +20,11 @@ const base: SessionUser = {
 const child: SessionUser = { ...base, activeProfile: { accountId: 'parent', name: 'Fada Azul' } }
 const parent: SessionUser = { ...base, id: 'parent' }
 
-function setup(user: SessionUser, upstreamStatus = 200, renewal: 'renewed' | 'unavailable' = 'renewed') {
+function setup(
+  user: SessionUser,
+  upstreamStatus = 200,
+  renewal: 'renewed' | 'unavailable' = 'renewed',
+) {
   let refreshes = 0
   const profiles = createProfilesClient({
     gatewayFetch: async () => ({ status: upstreamStatus, body: { profile: { id: CHILD } } }),
