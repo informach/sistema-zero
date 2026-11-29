@@ -38,10 +38,11 @@ concurrency:
 jobs:
   ci:
     name: ci
-    # CI 41497950279 atingiu 60 min no typecheck global, após as provas passarem.
-    # Dê margem ao monorepo sem ampliar os deadlines individuais ou do produto.
+    # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
+    # typecheck sequencial. Reserve margem para a carga maior da staging, mantendo
+    # todas as suítes e os deadlines individuais/do produto. Execução só no GitHub.
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     services:
       marketing-postgres:
         image: postgres:16

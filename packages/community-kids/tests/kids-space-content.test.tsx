@@ -4,7 +4,12 @@ import {
   KidsSpaceContent,
   type KidsSpaceContentProps,
 } from '../src/components/kids/kids-space-content'
-import type { HubChannelView, HubCommentView, HubMyModerationView, HubThreadView } from '../src/lib/types'
+import type {
+  HubChannelView,
+  HubCommentView,
+  HubMyModerationView,
+  HubThreadView,
+} from '../src/lib/types'
 
 const originalFetch = globalThis.fetch
 
