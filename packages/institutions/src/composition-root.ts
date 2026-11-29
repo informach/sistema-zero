@@ -1,6 +1,8 @@
 import { createLogger, type Logger } from '@sistemazero/core/logging'
+import { type AssignmentCycleHandle, startAssignmentCycle } from './application/assignment-cycle'
 import { type CourtesyCycleHandle, startCourtesyCycle } from './application/courtesy-cycle'
 import { InstitutionAdminService } from './application/institution-admin.service'
+import { InstitutionAssignmentService } from './application/institution-assignment.service'
 import {
   familyCourtesyOffer,
   InstitutionCourtesyService,
@@ -15,6 +17,10 @@ import {
   createNullInstitutionsGateway,
 } from './infrastructure/gateways/gateway.client'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import {
+  assignmentTenantFactory,
+  DrizzleAssignmentSystemRepository,
+} from './infrastructure/persistence/drizzle/assignment.repository'
 import {
   courtesyTenantFactory,
   DrizzleCourtesyRepository,
@@ -32,6 +38,7 @@ import {
   tenantRepositoryFactory,
 } from './infrastructure/persistence/drizzle/institution.repository'
 import {
+  ASSIGNMENT_CYCLE_LOCK_KEY,
   COURTESY_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
@@ -121,6 +128,16 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
+  // Lote 18: a tarefa e o plano combinado (o espaço da instituição, o andamento lido das
+  // evidências no members e o resultado no fim do prazo pelo ciclo, sob o lock de SESSÃO).
+  const assignments = new InstitutionAssignmentService({
+    tenant: assignmentTenantFactory(connection.db),
+    system: new DrizzleAssignmentSystemRepository(connection.db),
+    gateway,
+    lock: (work) => withSessionAdvisoryLock(connection.sql, ASSIGNMENT_CYCLE_LOCK_KEY, work),
+    logger,
+  })
+
   const app = createServer({
     logger,
     service,
@@ -128,6 +145,7 @@ export function createApplication(env: Env): Application {
     enrollments,
     courtesies,
     murals,
+    assignments,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,
@@ -141,6 +159,7 @@ export function createApplication(env: Env): Application {
   let server: ReturnType<typeof app.listen> | null = null
   let courtesyCycle: CourtesyCycleHandle | null = null
   let muralCycle: MuralSyncCycleHandle | null = null
+  let assignmentCycle: AssignmentCycleHandle | null = null
 
   return {
     logger,
@@ -160,11 +179,17 @@ export function createApplication(env: Env): Application {
           intervalMs: env.MURAL_SYNC_INTERVAL_MS,
           logger,
         })
+        // Lote 18: o ciclo da tarefa e do plano (`ASSIGNMENT_CYCLE_INTERVAL_MS=0` o desliga).
+        assignmentCycle = startAssignmentCycle({
+          run: () => assignments.runCycle(),
+          intervalMs: env.ASSIGNMENT_CYCLE_INTERVAL_MS,
+          logger,
+        })
       }
     },
     async stop() {
       // Os ciclos primeiro: nenhuma volta nova começa e a que está em voo termina antes da conexão.
-      await Promise.all([courtesyCycle?.stop(), muralCycle?.stop()])
+      await Promise.all([courtesyCycle?.stop(), muralCycle?.stop(), assignmentCycle?.stop()])
       await server?.stop()
       await connection.close()
     },

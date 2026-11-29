@@ -205,12 +205,31 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         version: input.version,
       })
     },
+
+    // ── Lote 18: as leituras internas dos conjuntos e das evidências (só leitura) ─────────────
+    lessonSets() {
+      return get('/members/internal/lesson-sets', {})
+    },
+
+    lessonSet(lessonSetId) {
+      return get(`/members/internal/lesson-sets/${encodeURIComponent(lessonSetId)}`, {})
+    },
+
+    lessonEvidence(input) {
+      return post('/members/internal/lesson-evidence', {
+        institutionId: input.institutionId,
+        lessonIds: [...input.lessonIds],
+        profileIds: [...input.profileIds],
+        until: input.until,
+      })
+    },
   }
 }
 
 /**
  * Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai e a
- * sincronização do mural fica pendente.
+ * sincronização do mural fica pendente. Lote 18: criar a tarefa responde 502, o andamento sai com
+ * `progressUnavailable` e o ciclo deixa o resultado pendente.
  */
 export function createNullInstitutionsGateway(): InstitutionsGateway {
   const unavailable: GatewayResult = {
@@ -228,5 +247,8 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     codePlanPayers: async () => unavailable,
     checkStaffLink: async () => unavailable,
     syncInstitutionWall: async () => unavailable,
+    lessonSets: async () => unavailable,
+    lessonSet: async () => unavailable,
+    lessonEvidence: async () => unavailable,
   }
 }

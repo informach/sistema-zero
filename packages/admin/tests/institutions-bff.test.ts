@@ -46,6 +46,7 @@ const courtesyStop = await import(
   '../src/app/api/admin/institutions/[id]/courtesies/[courtesyId]/stop/route'
 )
 const muralRoute = await import('../src/app/api/admin/institutions/[id]/mural/route')
+const assignmentsRoute = await import('../src/app/api/admin/institutions/[id]/assignments/route')
 const lib = await import('../src/lib/institutions')
 
 const ID = '3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f'
@@ -489,5 +490,89 @@ describe('lote 17: o BFF do mural da instituição', () => {
     expect(
       lib.institutionErrorMessage({ status: 409, code: 'MURAL_NOT_CLINIC', message: 'x' }),
     ).toBe('Só o mural da clínica liga e desliga.')
+  })
+})
+
+describe('lote 18: o BFF das tarefas e planos da instituição', () => {
+  const counts = { rascunho: 1, agendada: 0, em_andamento: 2, prazo_encerrado: 0, encerrada: 0 }
+  const item = {
+    id: 'a1',
+    kind: 'tarefa',
+    lessonSetTitle: 'Nave Contra Asteroides, aulas 1 a 3',
+    recipients: 28,
+    phase: 'em_andamento',
+    startsAt: '2026-09-03T03:00:00.000Z',
+    dueAt: '2026-09-15T03:00:00.000Z',
+    resultsRecordedAt: null,
+    createdByRole: 'professor',
+  }
+
+  test('lê o caminho do contrato e remonta a vista: nome, objetivo e fatos nunca passam', async () => {
+    reply = {
+      status: 200,
+      body: {
+        counts: { ...counts, extra: 9 },
+        items: [
+          {
+            ...item,
+            childName: 'Theo Lima',
+            recipientsList: [{ profileId: 'p1', childName: 'Theo Lima' }],
+            objective: 'Ganhar confiança',
+            facts: { lessonsDone: 2 },
+          },
+        ],
+        children: ['Theo Lima'],
+      },
+    }
+    const res = await assignmentsRoute.GET(req('/x'), ctx(ID))
+    expect(calls.map((c) => [c.method, c.path, c.body])).toEqual([
+      ['GET', `${BASE}/${ID}/assignments`, undefined],
+    ])
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ counts, items: [item] })
+  })
+
+  test('id fora do formato para no BFF com 404, sem ir ao gateway', async () => {
+    const res = await assignmentsRoute.GET(req('/x'), ctx('../members'))
+    expect(res.status).toBe(404)
+    expect(((await res.json()) as { error: { code: string } }).error.code).toBe(
+      'INSTITUTION_NOT_FOUND',
+    )
+    expect(calls).toHaveLength(0)
+  })
+
+  test('o erro do serviço chega com o código e a frase; a vista fora da forma vira 502', async () => {
+    reply = {
+      status: 404,
+      body: { error: { code: 'INSTITUTION_NOT_FOUND', message: 'Instituição não encontrada.' } },
+    }
+    let res = await assignmentsRoute.GET(req('/x'), ctx(ID))
+    expect(res.status).toBe(404)
+    expect(await res.json()).toEqual({
+      error: { code: 'INSTITUTION_NOT_FOUND', message: 'Instituição não encontrada.' },
+    })
+    reply = { status: 200, body: { counts, items: [{ ...item, phase: 'aberta' }] } }
+    res = await assignmentsRoute.GET(req('/x'), ctx(ID))
+    expect(res.status).toBe(502)
+    expect(((await res.json()) as { error: { code: string } }).error.code).toBe('UPSTREAM_ERROR')
+  })
+
+  test('a guarda da vista: a fase ausente conta zero; item ou contagem torta recusam tudo', () => {
+    const view = lib.institutionAssignmentsAdminViewOf
+    expect(view({ counts: { em_andamento: 2 }, items: [] })).toEqual({
+      counts: { rascunho: 0, agendada: 0, em_andamento: 2, prazo_encerrado: 0, encerrada: 0 },
+      items: [],
+    })
+    expect(view({ counts, items: [{ ...item, kind: 'plano', dueAt: null }] })?.items).toEqual([
+      { ...item, kind: 'plano', dueAt: null },
+    ])
+    expect(view({ counts: { ...counts, rascunho: -1 }, items: [] })).toBeNull()
+    expect(view({ counts, items: [{ ...item, recipients: '28' }] })).toBeNull()
+    expect(view({ counts, items: [{ ...item, kind: 'curso' }] })).toBeNull()
+    expect(view({ counts, items: [{ ...item, startsAt: 'ontem' }] })).toBeNull()
+    expect(view({ counts, items: [{ ...item, createdByRole: 'aluno' }] })).toBeNull()
+    expect(view({ counts })).toBeNull()
+    expect(view(null)).toBeNull()
+    expect(lib.assignmentsTotal(counts)).toBe(3)
   })
 })

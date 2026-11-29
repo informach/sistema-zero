@@ -16,6 +16,9 @@ export interface Rolagem {
   falta?: true
 }
 
+/** O estado de uma categoria na caixa de categorias (ver `PaginaDoPalco.categoria`). */
+export type EstadoDaCategoria = 'aberta' | 'fechada' | 'marcada'
+
 export interface PaginaDoPalco {
   /** O tamanho da pré-visualização do jogo no Estúdio, ou nulo quando ela não está na tela. */
   previa(): { width: number; height: number } | null
@@ -49,9 +52,11 @@ export interface PaginaDoPalco {
   temBotao(texto: string): boolean
   /**
    * Uma categoria da caixa de categorias pelo nome (sem o emoji): aberta (a de dentro à mostra,
-   * ou a folha escolhida, com a paleta dela aberta), fechada, ou nula quando não está à vista.
+   * ou a folha escolhida, com a paleta dela aberta), marcada (a folha ainda escolhida depois que a
+   * paleta fechou, num encaixe: um clique nela só a desmarca), fechada, ou nula quando não está à
+   * vista.
    */
-  categoria(nome: string): 'aberta' | 'fechada' | null
+  categoria(nome: string): EstadoDaCategoria | null
   /**
    * As categorias de um caminho ("Jogo 3D > Encostar > Encostar"), do começo até a última que
    * está à vista: a primeira em qualquer nível (a mais de fora), cada uma das outras dentro da
@@ -60,7 +65,7 @@ export interface PaginaDoPalco {
    */
   categoriaNoCaminho(
     caminho: readonly string[],
-  ): { estado: 'aberta' | 'fechada'; alvo: Alvo; repetida: boolean }[]
+  ): { estado: EstadoDaCategoria; alvo: Alvo; repetida: boolean }[]
   /**
    * Um bloco pelo começo do texto dele, como aparece na tela ("Deixar o sprite" acha "Deixar o
    * sprite jogador com 50% de visibilidade"): na paleta, pego pela borda esquerda, ou na área de
@@ -1269,7 +1274,7 @@ export function paginaDe(doc: Document): PaginaDoPalco {
       const rotulos = [...caixa.querySelectorAll('.blocklyToolboxCategoryLabel,.blocklyTreeLabel')]
       const nomes = new Map<string, number>()
       for (const r of rotulos) nomes.set(fold(texto(r)), (nomes.get(fold(texto(r))) ?? 0) + 1)
-      const niveis: { estado: 'aberta' | 'fechada'; alvo: Alvo; repetida: boolean }[] = []
+      const niveis: { estado: EstadoDaCategoria; alvo: Alvo; repetida: boolean }[] = []
       let pai: Element | null = null
       for (const [i, nome] of caminho.entries()) {
         const wanted = fold(nome)
@@ -1299,13 +1304,24 @@ export function paginaDe(doc: Document): PaginaDoPalco {
   }
 }
 
-/** Uma categoria com outras dentro mostra o ícone aberto ou fechado (Blockly 12). */
-function estadoDaCategoria(linha: Element): 'aberta' | 'fechada' {
+/**
+ * Uma categoria com outras dentro mostra o ícone aberto ou fechado (Blockly 12). A folha está
+ * aberta quando está escolhida e a paleta dela está à mostra. Escolhida com a paleta fechada (a
+ * paleta fecha sozinha num encaixe e a linha pode continuar marcada) é "marcada": apontar não
+ * reabre a paleta, e o bloco seguinte não era achado (Ilha A3P4, 29/11/2026: o segundo "Lógica &
+ * Se" seguido, para pegar o não, só apontava a categoria).
+ */
+function estadoDaCategoria(linha: Element): EstadoDaCategoria {
   const icone = linha.querySelector('.blocklyToolboxCategoryIcon')
   if (icone?.classList.contains('blocklyToolboxCategoryIconOpen')) return 'aberta'
   if (icone?.classList.contains('blocklyToolboxCategoryIconClosed')) return 'fechada'
-  return linha.classList.contains('blocklyToolboxSelected') ? 'aberta' : 'fechada'
+  if (!linha.classList.contains('blocklyToolboxSelected')) return 'fechada'
+  return paletaAberta(linha.ownerDocument) ? 'aberta' : 'marcada'
 }
+
+/** A paleta (flyout) do Blockly à mostra. */
+const paletaAberta = (doc: Document): boolean =>
+  [...doc.querySelectorAll('.blocklyFlyout')].some((paleta) => visivel(paleta))
 
 /** A caixa da categoria (a linha dela e as categorias de dentro). */
 const categoriaDe = (el: Element | null): Element | null =>

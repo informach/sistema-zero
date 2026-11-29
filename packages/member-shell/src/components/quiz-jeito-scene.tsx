@@ -1,8 +1,10 @@
 'use client'
 import { isJeitoPredictionScene, type JeitoPredictionScene } from '@sistemazero/core/learning'
 import type { ComponentType } from 'react'
+import { JeitoAparenciaQuizScene } from './quiz-jeito-aparencia-scene'
 import { JeitoFolhaQuizScene } from './quiz-jeito-folha-scene'
 import { JeitoPixelQuizScene } from './quiz-jeito-pixel-scene'
+import { JeitoPublicadaQuizScene } from './quiz-jeito-publicada-scene'
 import { JeitoQuadrosQuizScene } from './quiz-jeito-quadros-scene'
 
 /**
@@ -21,6 +23,14 @@ const CENAS_DE_PREVISAO_DO_JEITO: Readonly<Record<JeitoPredictionScene, CenaDePr
   'jeito-folha-espremida': JeitoFolhaQuizScene,
   'jeito-quadro-errado': JeitoFolhaQuizScene,
   'jeito-caixa-da-nave': JeitoFolhaQuizScene,
+  // Aula 1, "Um jogo do seu jeito".
+  'jeito-troca-nave': JeitoAparenciaQuizScene,
+  'jeito-troca-titulo': JeitoAparenciaQuizScene,
+  'jeito-meta-menor': JeitoAparenciaQuizScene,
+  // Aula 8, "Teste e compartilhe".
+  'jeito-publicada-antiga': JeitoPublicadaQuizScene,
+  'jeito-republicar': JeitoPublicadaQuizScene,
+  'jeito-reinicio': JeitoPublicadaQuizScene,
   // Aula 2, "A sua nave em pixel art".
   'jeito-espelho': JeitoPixelQuizScene,
   'jeito-balde-vaza': JeitoPixelQuizScene,

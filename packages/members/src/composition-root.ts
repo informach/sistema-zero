@@ -88,6 +88,9 @@ import { KidsProfileAdmissionService } from './application/kids-journey/kids-pro
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
+import { LessonEvidenceService } from './application/lesson-sets/lesson-evidence.service'
+import { LessonSetAdminService } from './application/lesson-sets/lesson-set-admin.service'
+import { LessonSetCatalogService } from './application/lesson-sets/lesson-set-catalog.service'
 import { ListCatalogService } from './application/list-catalog/list-catalog.service'
 import { ListMemberCertificatesService } from './application/list-member-certificates/list-member-certificates.service'
 import { ListMemberRatingsService } from './application/list-member-ratings/list-member-ratings.service'
@@ -213,6 +216,8 @@ import {
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonDraftRepository } from './infrastructure/persistence/drizzle/lesson-draft.repository'
+import { DrizzleLessonEvidenceRepository } from './infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonSetRepository } from './infrastructure/persistence/drizzle/lesson-set.repository'
 import { DrizzleLiveRepository } from './infrastructure/persistence/drizzle/live.repository'
 import { DrizzleLiveBenefitsRepository } from './infrastructure/persistence/drizzle/live-benefits.repository'
 import { DrizzleLiveCourseRepository } from './infrastructure/persistence/drizzle/live-course.repository'
@@ -1362,6 +1367,7 @@ export async function createApplication(env: Env): Promise<Application> {
   // rotas causais e a galeria da aula leem o MESMO repositório. As rotas internas continuam
   // exigindo o token do gateway e o consumidor `member-shell`.
   const pintaCausal = new DrizzlePintaCausalRepository(db, clock)
+  const lessonSetRepository = new DrizzleLessonSetRepository(db)
   const server = createServer({
     coursePromotion:
       sourcePeer && env.COURSE_PUBLICATION_PEER_TOKEN
@@ -1648,6 +1654,14 @@ export async function createApplication(env: Env): Promise<Application> {
       purgeUserData,
       creationCleanup,
       hub,
+    },
+    // Conjuntos de aulas e evidências de vários perfis (Famílias e Escolas, lote 18).
+    lessonSets: {
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+      internalToken: env.INTERNAL_API_TOKEN,
+      admin: new LessonSetAdminService(lessonSetRepository, clock, () => randomUUID()),
+      catalog: new LessonSetCatalogService(lessonSetRepository),
+      evidence: new LessonEvidenceService(new DrizzleLessonEvidenceRepository(db), clock, logger),
     },
     content: {
       requireAdminEnabled: env.REQUIRE_ADMIN,

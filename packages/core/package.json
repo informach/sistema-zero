@@ -47,6 +47,7 @@
     "./usage-time": "./src/usage-time/index.ts",
     "./skills": "./src/skills/index.ts",
     "./institutions": "./src/institutions/index.ts",
+    "./lesson-sets": "./src/lesson-sets/index.ts",
     "./family-tier": "./src/family-tier/index.ts",
     "./family-plan": "./src/family-plan/index.ts",
     "./profiles": "./src/profiles/index.ts",

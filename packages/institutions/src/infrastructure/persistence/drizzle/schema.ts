@@ -1,5 +1,18 @@
 import { FAMILY_PLAN_PRODUCT_SKUS, type FamilyPlanProductSku } from '@sistemazero/core/family-tier'
 import {
+  ASSIGNMENT_END_REASONS,
+  ASSIGNMENT_FOCUS_SKILLS_MAX,
+  ASSIGNMENT_KINDS,
+  ASSIGNMENT_MAX_RECIPIENTS,
+  ASSIGNMENT_OBJECTIVE_MAX,
+  ASSIGNMENT_OBJECTIVE_MIN,
+  ASSIGNMENT_OPEN_STATUSES,
+  ASSIGNMENT_STATUSES,
+  ASSIGNMENT_WEEKLY_LESSONS_MAX,
+  type AssignmentEndReason,
+  type AssignmentKind,
+  type AssignmentLessonRef,
+  type AssignmentStatus,
   COURTESY_END_REASONS,
   COURTESY_GRANT_STATUSES,
   COURTESY_INDICATED_VIA,
@@ -16,6 +29,7 @@ import {
   INSTITUTION_ENROLLMENT_OPEN_STATUSES,
   INSTITUTION_ENROLLMENT_STATUSES,
   INSTITUTION_GRADES,
+  INSTITUTION_STAFF_ROLES,
   type InstitutionContractMode,
   type InstitutionEnrollmentEndedBy,
   type InstitutionEnrollmentStatus,
@@ -24,6 +38,8 @@ import {
   type InstitutionStaffRole,
   type InstitutionStatus,
 } from '@sistemazero/core/institutions'
+import { LESSON_SET_MAX_LESSONS } from '@sistemazero/core/lesson-sets'
+import { SKILL_IDS, type SkillId } from '@sistemazero/core/skills'
 import { sql } from 'drizzle-orm'
 import {
   boolean,
@@ -32,6 +48,8 @@ import {
   foreignKey,
   index,
   integer,
+  jsonb,
+  numeric,
   pgSchema,
   primaryKey,
   smallint,
@@ -531,6 +549,253 @@ export const courtesyGrants = institutionsSchema.table(
   ],
 )
 
+// ── A tarefa e o plano combinado (lote 18) ──────────────────────────────────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seção 7.2). Políticas de
+// linha e permissões do espaço na migration `0010_assignments_rls` (escrita à mão). O vocabulário
+// vai em texto com CHECK (nenhum `ALTER TYPE`).
+
+/**
+ * A tarefa (escola) ou o plano combinado (clínica e parceira), um motor só. O espaço da instituição
+ * lê, cria, passa, muda e encerra (`SELECT, INSERT, UPDATE`; nunca apaga). Guarda o RETRATO do
+ * conjunto do momento em que foi passado (o id e o nome do conjunto e do curso e as aulas
+ * `{id, number, title}`): mudar o conjunto depois não muda o que já foi passado. No rascunho, as
+ * crianças ficam em `draft_profile_ids`, sem linha em `assignment_recipients`.
+ */
+export const assignments = institutionsSchema.table(
+  'assignments',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    kind: text().$type<AssignmentKind>().notNull(),
+    status: text().$type<AssignmentStatus>().notNull().default('rascunho'),
+    endedReason: text().$type<AssignmentEndReason>(),
+    /** A idempotência de criar (o mesmo pedido repetido devolve a mesma tarefa). */
+    requestId: uuid(),
+    createdBy: uuid().notNull(),
+    createdByName: varchar({ length: 160 }),
+    createdByRole: text().$type<InstitutionStaffRole>().notNull(),
+    /** O conjunto mora no members (sem FK). */
+    lessonSetId: uuid().notNull(),
+    lessonSetTitle: varchar({ length: 120 }).notNull(),
+    courseId: uuid().notNull(),
+    courseTitle: varchar({ length: 160 }).notNull(),
+    lessonIds: uuid().array().notNull(),
+    /** O retrato das aulas `[{id, number, title}]`, na ordem do conjunto. */
+    lessons: jsonb().$type<AssignmentLessonRef[]>().notNull(),
+    draftProfileIds: uuid().array().notNull().default(sql`'{}'::uuid[]`),
+    /** A criança do plano combinado (desde o rascunho): o único do plano aberto usa a coluna. */
+    planProfileId: uuid(),
+    startsAt: timestamp({ withTimezone: true }),
+    /** O prazo, exclusivo: a 00:00 de São Paulo do dia SEGUINTE ao da entrega. */
+    dueAt: timestamp({ withTimezone: true }),
+    passedAt: timestamp({ withTimezone: true }),
+    acceptLate: boolean().notNull().default(true),
+    grading: boolean().notNull().default(false),
+    objective: varchar({ length: 120 }),
+    weeklyLessons: smallint(),
+    reviewOn: date({ mode: 'string' }),
+    focusSkills: text().array().$type<SkillId[]>().notNull().default(sql`'{}'::text[]`),
+    endedAt: timestamp({ withTimezone: true }),
+    endedBy: uuid(),
+    /** Quando o resultado foi gravado (o prazo, o encerrar ou o "sem prazo"). */
+    resultsRecordedAt: timestamp({ withTimezone: true }),
+    /** Quando o resultado parou de mudar (fim da janela do atraso, ou na gravação). */
+    closedAt: timestamp({ withTimezone: true }),
+    /** As tentativas de gravar o resultado que falharam (o members fora). */
+    resultAttempts: integer().notNull().default(0),
+    /**
+     * Revisão do lote 18: a próxima tentativa de gravar o resultado depois de uma falha (a espera
+     * cresce a cada tentativa). Nulo = pode tentar já. A tarefa que falha sempre sai da frente.
+     */
+    resultNextAttemptAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    // O alvo das FKs compostas dos destinatários e dos resultados (a linha de A nunca aponta para a
+    // tarefa de B, nem pelo papel da equipe: a FK ignora as políticas de linha).
+    unique('assignments_id_institution_uq').on(t.id, t.institutionId),
+    uniqueIndex('assignments_request_uq')
+      .on(t.institutionId, t.requestId)
+      .where(sql`${t.requestId} is not null`),
+    uniqueIndex('assignments_open_plan_uq')
+      .on(t.institutionId, t.planProfileId)
+      .where(sql`${t.kind} = 'plano' and ${t.status} in (${sqlList(ASSIGNMENT_OPEN_STATUSES)})`),
+    index('assignments_institution_idx').on(t.institutionId, t.createdAt),
+    index('assignments_cycle_idx').on(t.status, t.dueAt).where(sql`${t.resultsRecordedAt} is null`),
+    check('assignments_kind_check', sql`${t.kind} in (${sqlList(ASSIGNMENT_KINDS)})`),
+    check('assignments_status_check', sql`${t.status} in (${sqlList(ASSIGNMENT_STATUSES)})`),
+    check(
+      'assignments_ended_reason_check',
+      sql`${t.endedReason} is null or ${t.endedReason} in (${sqlList(ASSIGNMENT_END_REASONS)})`,
+    ),
+    check(
+      'assignments_created_by_role_check',
+      sql`${t.createdByRole} in (${sqlList(INSTITUTION_STAFF_ROLES)})`,
+    ),
+    check(
+      'assignments_lesson_ids_check',
+      sql`cardinality(${t.lessonIds}) between 1 and ${sql.raw(String(LESSON_SET_MAX_LESSONS))}`,
+    ),
+    // O plano é sempre de uma criança (guardada desde o rascunho); a tarefa nunca tem a coluna.
+    check(
+      'assignments_plan_profile_check',
+      sql`(${t.kind} = 'plano') = (${t.planProfileId} is not null)`,
+    ),
+    // O plano não tem prazo, nota nem atraso.
+    check(
+      'assignments_plan_check',
+      sql`${t.kind} <> 'plano' or (${t.dueAt} is null and ${t.grading} = false and ${t.acceptLate} = false)`,
+    ),
+    // A tarefa não tem objetivo, ritmo, "rever em" nem habilidades em foco.
+    check(
+      'assignments_task_check',
+      sql`${t.kind} <> 'tarefa' or (${t.objective} is null and ${t.weeklyLessons} is null and ${t.reviewOn} is null and cardinality(${t.focusSkills}) = 0)`,
+    ),
+    check(
+      'assignments_objective_check',
+      sql`${t.objective} is null or (char_length(${t.objective}) between ${sql.raw(String(ASSIGNMENT_OBJECTIVE_MIN))} and ${sql.raw(String(ASSIGNMENT_OBJECTIVE_MAX))} and ${t.objective} = btrim(${t.objective}))`,
+    ),
+    check(
+      'assignments_weekly_lessons_check',
+      sql`${t.weeklyLessons} is null or ${t.weeklyLessons} between 1 and ${sql.raw(String(ASSIGNMENT_WEEKLY_LESSONS_MAX))}`,
+    ),
+    check(
+      'assignments_focus_skills_check',
+      sql`cardinality(${t.focusSkills}) <= ${sql.raw(String(ASSIGNMENT_FOCUS_SKILLS_MAX))} and ${t.focusSkills} <@ array[${sqlList(SKILL_IDS)}]::text[]`,
+    ),
+    check(
+      'assignments_due_check',
+      sql`${t.dueAt} is null or ${t.startsAt} is null or ${t.dueAt} > ${t.startsAt}`,
+    ),
+    // O rascunho nunca foi passado; a ativa sempre foi, com o começo. (A descartada é encerrada sem
+    // ter sido passada.)
+    check('assignments_draft_check', sql`${t.status} <> 'rascunho' or ${t.passedAt} is null`),
+    check(
+      'assignments_active_check',
+      sql`${t.status} <> 'ativa' or (${t.passedAt} is not null and ${t.startsAt} is not null)`,
+    ),
+    check(
+      'assignments_draft_profiles_check',
+      sql`(cardinality(${t.draftProfileIds}) = 0 or ${t.status} = 'rascunho') and cardinality(${t.draftProfileIds}) <= ${sql.raw(String(ASSIGNMENT_MAX_RECIPIENTS))}`,
+    ),
+    // A data e o motivo do fim, cada um conferido sozinho contra a situação (a lição do
+    // `courtesies_ended_check`: com o par junto, uma aberta aceitaria só um dos dois).
+    check(
+      'assignments_ended_at_check',
+      sql`(${t.status} = 'encerrada') = (${t.endedAt} is not null)`,
+    ),
+    check(
+      'assignments_ended_reason_presence_check',
+      sql`(${t.status} = 'encerrada') = (${t.endedReason} is not null)`,
+    ),
+    check(
+      'assignments_closed_check',
+      sql`${t.closedAt} is null or ${t.resultsRecordedAt} is not null`,
+    ),
+    check('assignments_result_attempts_check', sql`${t.resultAttempts} >= 0`),
+  ],
+)
+
+/**
+ * As crianças da tarefa ou do plano, gravadas ao PASSAR (nunca mudam: o espaço tem `SELECT,
+ * INSERT`). A FK composta da inscrição garante que nenhuma linha de A aponta para a inscrição de B
+ * (também pelo papel da equipe). "Ativo" é lido na hora, pela inscrição: nada é escrito na saída.
+ */
+export const assignmentRecipients = institutionsSchema.table(
+  'assignment_recipients',
+  {
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    profileId: uuid().notNull(),
+    enrollmentId: uuid().notNull(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_recipients_pk', columns: [t.assignmentId, t.profileId] }),
+    foreignKey({
+      name: 'assignment_recipients_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'assignment_recipients_enrollment_fk',
+      columns: [t.enrollmentId, t.institutionId],
+      foreignColumns: [enrollments.id, enrollments.institutionId],
+    }).onDelete('cascade'),
+    index('assignment_recipients_profile_idx').on(t.institutionId, t.profileId),
+  ],
+)
+
+/**
+ * O resultado de cada criança, gravado pelo SISTEMA (o ciclo, pelo papel da equipe) no fim do prazo,
+ * ao encerrar ou no "sem prazo". ⚠️ O espaço só LÊ (`SELECT`): a instituição não forja resultado.
+ * Só fatos, nenhum campo livre ("a plataforma não guarda anotação clínica").
+ */
+export const assignmentResults = institutionsSchema.table(
+  'assignment_results',
+  {
+    assignmentId: uuid().notNull(),
+    institutionId: uuid().notNull(),
+    profileId: uuid().notNull(),
+    /** O corte da leitura das evidências (o prazo, ou o instante de encerrar). */
+    cutoffAt: timestamp({ withTimezone: true }).notNull(),
+    recordedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    lessonsTotal: smallint().notNull(),
+    lessonsDone: smallint().notNull(),
+    objectivesTotal: smallint().notNull(),
+    objectivesPassed: smallint().notNull(),
+    quizzesTotal: smallint().notNull(),
+    quizzesPassed: smallint().notNull(),
+    quizBestScore: smallint(),
+    verifications: integer().notNull(),
+    lessonsDoneAt: timestamp({ withTimezone: true }),
+    objectivesMetAt: timestamp({ withTimezone: true }),
+    didLessons: boolean().notNull(),
+    metObjectives: boolean(),
+    onTime: boolean(),
+    doneBeforeStart: boolean().notNull(),
+    grade: numeric({ precision: 3, scale: 1 }),
+  },
+  (t) => [
+    primaryKey({ name: 'assignment_results_pk', columns: [t.assignmentId, t.profileId] }),
+    foreignKey({
+      name: 'assignment_results_assignment_fk',
+      columns: [t.assignmentId, t.institutionId],
+      foreignColumns: [assignments.id, assignments.institutionId],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'assignment_results_recipient_fk',
+      columns: [t.assignmentId, t.profileId],
+      foreignColumns: [assignmentRecipients.assignmentId, assignmentRecipients.profileId],
+    }).onDelete('cascade'),
+    check(
+      'assignment_results_counts_check',
+      sql`${t.lessonsDone} between 0 and ${t.lessonsTotal} and ${t.objectivesPassed} between 0 and ${t.objectivesTotal} and ${t.quizzesPassed} between 0 and ${t.quizzesTotal} and ${t.verifications} >= 0`,
+    ),
+    check(
+      'assignment_results_quiz_score_check',
+      sql`(${t.quizBestScore} is null) = (${t.quizzesTotal} = 0) and (${t.quizBestScore} is null or ${t.quizBestScore} between 0 and 100)`,
+    ),
+    check('assignment_results_grade_check', sql`${t.grade} is null or ${t.grade} between 0 and 10`),
+    check(
+      'assignment_results_did_lessons_check',
+      sql`${t.didLessons} = (${t.lessonsTotal} > 0 and ${t.lessonsDone} = ${t.lessonsTotal})`,
+    ),
+    check(
+      'assignment_results_met_objectives_check',
+      sql`(${t.metObjectives} is null) = (${t.objectivesTotal} = 0)`,
+    ),
+    check(
+      'assignment_results_dates_check',
+      sql`(${t.lessonsDoneAt} is null or ${t.didLessons}) and (${t.objectivesMetAt} is null or ${t.metObjectives} = true)`,
+    ),
+  ],
+)
+
 export const schema = {
   institutions,
   institutionCodes,
@@ -541,4 +806,7 @@ export const schema = {
   courtesyCounts,
   courtesies,
   courtesyGrants,
+  assignments,
+  assignmentRecipients,
+  assignmentResults,
 }

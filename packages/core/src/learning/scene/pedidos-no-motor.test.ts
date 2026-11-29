@@ -148,6 +148,29 @@ const ateATela = (m: Maos, tela: 'start' | 'playing' | 'end') => {
 const passarCinco = (m: Maos, unit: number) =>
   m.faz({ type: 'sample', kind: 'velocity', unit, guided: false })
 
+/* ── Os gestos das cenas `jeito-*` das Aulas 1 e 8 (29/11/2026) ───────────────────────────────── */
+/** `jeito-aparencia-regra`: o Enter até a partida (do resultado, volta ao início e começa). */
+const naPartidaDaAparencia = (m: Maos) => {
+  for (let t = 0; t < 2 && m.estado.jeitoAparenciaRegra.tela !== 'jogando'; t++)
+    m.faz({ type: 'jeito-aparencia-enter' })
+  expect(m.estado.jeitoAparenciaRegra.tela).toBe('jogando')
+}
+/** A próxima nave da lista, diferente da de agora. */
+const outraNave = (m: Maos) => {
+  const naves = ['falcao', 'exploradora', 'arraia', 'cometa'] as const
+  return naves[(naves.indexOf(m.estado.jeitoAparenciaRegra.nave) + 1) % naves.length] ?? 'arraia'
+}
+/** `jeito-versao-publicada`: uma frase diferente da do projeto e da do Mural. */
+const outraFrase = (m: Maos) => {
+  const v = m.estado.jeitoVersaoPublicada
+  const frases = [
+    'Boa viagem, comandante!',
+    'Voei com a minha nave do meu jeito!',
+    'Rota livre, até a próxima!',
+  ] as const
+  return frases.find((f) => f !== v.frase && f !== v.mural) ?? frases[1]
+}
+
 const CENAS: Record<SceneId, Cena> = {
   'island-3d': {
     pedidos: {
@@ -2846,6 +2869,107 @@ const CENAS: Record<SceneId, Cena> = {
     // A resposta da previsão: como imagem simples, a nave mostra a imagem inteira (as duas naves).
     mostra: (s) =>
       s.jeitoFolhaQuadros.imagem === 'simples' && s.jeitoFolhaQuadros.last === 'simples',
+  },
+  // A aparência e a regra (Aula 1): os botões da tela livre.
+  'jeito-aparencia-regra': {
+    pedidos: {
+      'skin-keeps-rules': {
+        texto:
+          'Na partida, clique em Acertar uma pedra, troque a nave e acerte outra pedra. Compare a velocidade, as vidas e os acertos.',
+        faz: (m) => {
+          naPartidaDaAparencia(m)
+          m.faz({ type: 'jeito-aparencia-acertar' })
+          m.faz({ type: 'jeito-aparencia-nave', nave: outraNave(m) })
+          m.faz({ type: 'jeito-aparencia-acertar' })
+        },
+      },
+      'same-box': {
+        texto: 'Clique em Mostrar caixa e troque a nave. Compare o tamanho da caixa.',
+        faz: (m) => {
+          if (!m.estado.jeitoAparenciaRegra.caixa)
+            m.faz({ type: 'jeito-aparencia-caixa', on: true })
+          m.faz({ type: 'jeito-aparencia-nave', nave: outraNave(m) })
+        },
+      },
+      'title-only-screen': {
+        texto:
+          'Na tela de início, troque o título e clique em Enter. Compare a tela de início com a partida.',
+        faz: (m) => {
+          // Fora da tela de início, a tela livre destaca o "Recomeçar o jogo".
+          if (m.estado.jeitoAparenciaRegra.tela !== 'inicio')
+            m.faz({ type: 'jeito-aparencia-recomecar' })
+          const atual = m.estado.jeitoAparenciaRegra.titulo
+          m.faz({
+            type: 'jeito-aparencia-titulo',
+            titulo: atual === 'ROTA DO MEU JEITO' ? 'PEDRAS DO ESPAÇO' : 'ROTA DO MEU JEITO',
+          })
+          m.faz({ type: 'jeito-aparencia-enter' })
+        },
+      },
+      'rule-changes-game': {
+        texto:
+          'Clique em Meta 5 ou em Meta 10 e jogue até a vitória com Acertar uma pedra. Conte os acertos.',
+        faz: (m) => {
+          const a = () => m.estado.jeitoAparenciaRegra
+          // Numa tela de resultado, o Enter volta ao início (a tela livre destaca o Enter).
+          if (a().tela === 'vitoria' || a().tela === 'derrota')
+            m.faz({ type: 'jeito-aparencia-enter' })
+          m.faz({ type: 'jeito-aparencia-meta', meta: 5 })
+          for (let t = 0; t < 30 && a().tela !== 'vitoria'; t++)
+            m.faz(
+              a().tela === 'jogando'
+                ? { type: 'jeito-aparencia-acertar' }
+                : { type: 'jeito-aparencia-enter' },
+            )
+        },
+      },
+    },
+    // A resposta da previsão: jogando com a segunda nave, os números continuaram os mesmos.
+    mostra: (s) =>
+      s.jeitoAparenciaRegra.jogouCom.length >= 2 &&
+      (s.jeitoAparenciaRegra.last === 'acerto' || s.jeitoAparenciaRegra.last === 'batida'),
+  },
+  // A versão publicada (Aula 8): os botões da tela livre.
+  'jeito-versao-publicada': {
+    pedidos: {
+      snapshot: {
+        texto: 'Clique em Publicar e compare o projeto com o Mural.',
+        faz: (m) => m.faz({ type: 'jeito-publicada-publicar' }),
+      },
+      'change-not-published': {
+        texto: 'Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural.',
+        faz: (m) => {
+          if (m.estado.jeitoVersaoPublicada.mural === null)
+            m.faz({ type: 'jeito-publicada-publicar' })
+          m.faz({ type: 'jeito-publicada-frase', frase: outraFrase(m) })
+        },
+      },
+      'republish-updates': {
+        texto:
+          'Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo.',
+        faz: (m) => {
+          const v = () => m.estado.jeitoVersaoPublicada
+          if (v().mural === null) m.faz({ type: 'jeito-publicada-publicar' })
+          if (v().mural === v().frase)
+            m.faz({ type: 'jeito-publicada-frase', frase: outraFrase(m) })
+          m.faz({ type: 'jeito-publicada-publicar' })
+        },
+      },
+      'full-test-path': {
+        texto: 'Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo.',
+        faz: (m) => {
+          const v = () => m.estado.jeitoVersaoPublicada
+          if (v().tela === 'inicio') m.faz({ type: 'jeito-publicada-enter' })
+          for (let t = 0; t < 5 && v().tela === 'jogando'; t++)
+            m.faz({ type: 'jeito-publicada-batida' })
+          m.faz({ type: 'jeito-publicada-enter' })
+        },
+      },
+    },
+    // A resposta da previsão: a frase mudou no projeto, e o Mural continuou com a de antes.
+    mostra: (s) =>
+      s.jeitoVersaoPublicada.mural !== null &&
+      s.jeitoVersaoPublicada.mural !== s.jeitoVersaoPublicada.frase,
   },
   // A grade de pixels (Aula 2): os botões da tela livre.
   'jeito-pixel-grade': {

@@ -12,6 +12,10 @@ export const JEITO_SCENE_IDS = [
   // Aula 6, "A sua nave no jogo": imagem simples ou folha de quadros, o tamanho do quadro, a
   // animação e a caixa de colisão que fica em 75%.
   'jeito-folha-quadros',
+  // Aula 1, "Um jogo do seu jeito": a aparência (nave, cenário, título) e a regra (a meta).
+  'jeito-aparencia-regra',
+  // Aula 8, "Teste e compartilhe": a cópia do Mural, a mudança que não chega e a partida inteira.
+  'jeito-versao-publicada',
   // Aula 2, "A sua nave em pixel art": o Espelho lado a lado, o Balde de tinta numa forma fechada e
   // numa com buraco, e a nave de 32 × 32 no tamanho do jogo.
   'jeito-pixel-grade',

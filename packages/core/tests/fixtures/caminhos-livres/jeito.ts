@@ -18,6 +18,43 @@ export const pararAnimacao: SceneAction = { type: 'jeito-folha-animar', on: fals
 export const mostrarCaixa: SceneAction = { type: 'jeito-folha-caixa', on: true }
 export const esconderCaixa: SceneAction = { type: 'jeito-folha-caixa', on: false }
 
+/* ── jeito-aparencia-regra (Aula 1) ───────────────────────────────────────────────────────────── */
+export const aparenciaEnter: SceneAction = { type: 'jeito-aparencia-enter' }
+export const aparenciaAcertar: SceneAction = { type: 'jeito-aparencia-acertar' }
+export const aparenciaBatida: SceneAction = { type: 'jeito-aparencia-batida' }
+export const aparenciaRecomecar: SceneAction = { type: 'jeito-aparencia-recomecar' }
+export const aparenciaCaixa: SceneAction = { type: 'jeito-aparencia-caixa', on: true }
+export const aparenciaSemCaixa: SceneAction = { type: 'jeito-aparencia-caixa', on: false }
+export const naveFalcao: SceneAction = { type: 'jeito-aparencia-nave', nave: 'falcao' }
+export const naveArraia: SceneAction = { type: 'jeito-aparencia-nave', nave: 'arraia' }
+export const naveCometa: SceneAction = { type: 'jeito-aparencia-nave', nave: 'cometa' }
+export const cenarioNebulosa: SceneAction = { type: 'jeito-aparencia-cenario', cenario: 'nebulosa' }
+export const tituloRota: SceneAction = {
+  type: 'jeito-aparencia-titulo',
+  titulo: 'ROTA DO MEU JEITO',
+}
+export const tituloOriginal: SceneAction = {
+  type: 'jeito-aparencia-titulo',
+  titulo: 'NAVE CONTRA ASTEROIDES',
+}
+export const meta5: SceneAction = { type: 'jeito-aparencia-meta', meta: 5 }
+export const meta10: SceneAction = { type: 'jeito-aparencia-meta', meta: 10 }
+export const meta20: SceneAction = { type: 'jeito-aparencia-meta', meta: 20 }
+const acertos = (n: number): SceneAction[] => Array.from({ length: n }, () => aparenciaAcertar)
+
+/* ── jeito-versao-publicada (Aula 8) ──────────────────────────────────────────────────────────── */
+export const publicar: SceneAction = { type: 'jeito-publicada-publicar' }
+export const fraseNova: SceneAction = {
+  type: 'jeito-publicada-frase',
+  frase: 'Voei com a minha nave do meu jeito!',
+}
+export const fraseOriginal: SceneAction = {
+  type: 'jeito-publicada-frase',
+  frase: 'Boa viagem, comandante!',
+}
+export const publicadaEnter: SceneAction = { type: 'jeito-publicada-enter' }
+export const publicadaAcertar: SceneAction = { type: 'jeito-publicada-acertar' }
+export const publicadaBatida: SceneAction = { type: 'jeito-publicada-batida' }
 /* ── jeito-pixel-grade (Aula 2) ───────────────────────────────────────────────────────────────── */
 export const espelhoLigado: SceneAction = { type: 'jeito-pixel-espelho', on: true }
 export const espelhoDesligado: SceneAction = { type: 'jeito-pixel-espelho', on: false }
@@ -50,6 +87,32 @@ export const CAMINHOS_DO_JEITO: Record<JeitoSceneId, SceneAction[]> = {
     mostrarCaixa,
     imagemSimples,
   ],
+  // Jogar com a Falcão e com a Arraia; a caixa em duas naves; o título novo e o Enter; a meta 5
+  // até a vitória.
+  'jeito-aparencia-regra': [
+    aparenciaEnter,
+    aparenciaAcertar,
+    naveArraia,
+    aparenciaAcertar,
+    aparenciaCaixa,
+    naveCometa,
+    aparenciaRecomecar,
+    tituloRota,
+    aparenciaEnter,
+    meta5,
+    ...acertos(5),
+  ],
+  // Publicar, mudar a frase, publicar de novo e a partida inteira (fim de jogo e recomeço).
+  'jeito-versao-publicada': [
+    publicar,
+    fraseNova,
+    publicar,
+    publicadaEnter,
+    publicadaBatida,
+    publicadaBatida,
+    publicadaBatida,
+    publicadaEnter,
+  ],
   // O espelho e a asa, o balde na forma fechada, o buraco e o balde de novo, e o tamanho do jogo.
   'jeito-pixel-grade': [
     espelhoLigado,
@@ -74,6 +137,30 @@ export const CAMINHOS_LIVRES_JEITO: Partial<Record<SceneId, SceneAction[]>> = {
     quadro32,
     mostrarCaixa,
     imagemSimples,
+  ],
+  // Na ordem do Zappy, trocando o cenário no meio (aparência que não é meta).
+  'jeito-aparencia-regra': [
+    aparenciaEnter,
+    aparenciaAcertar,
+    naveArraia,
+    cenarioNebulosa,
+    aparenciaBatida,
+    aparenciaCaixa,
+    naveFalcao,
+    aparenciaRecomecar,
+    tituloRota,
+    aparenciaEnter,
+    meta10,
+    ...acertos(10),
+  ],
+  // Na ordem do Zappy, com a vitória de 20 acertos no teste da partida.
+  'jeito-versao-publicada': [
+    publicar,
+    fraseNova,
+    publicar,
+    publicadaEnter,
+    ...Array.from({ length: 20 }, () => publicadaAcertar),
+    publicadaEnter,
   ],
   // Na ordem do Zappy, com uma asa pintada SEM o espelho antes (a cópia aparece ao ligar e pintar).
   'jeito-pixel-grade': [
