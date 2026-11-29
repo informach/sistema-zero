@@ -74,7 +74,8 @@ export interface PromotionCardView {
   origin?: CommerceOrigin
   offerRef: string
   promotion: MemberPromotion
-  decision: { kind: string; giftEndsAt?: string | null; manageUrl?: string }
+  /** `reason: 'plan-group'` (lote 13): a conta já tem o OUTRO plano da família. */
+  decision: { kind: string; giftEndsAt?: string | null; manageUrl?: string; reason?: string }
   /** A oferta do cartão (preço, perfis e garantia) e, na assinatura, os dois planos. */
   offer?: CommerceCatalogOffer
   plans?: CommerceCatalogOffer[]

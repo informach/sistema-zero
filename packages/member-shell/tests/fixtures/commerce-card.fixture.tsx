@@ -222,6 +222,53 @@ test('destaque da Comunidade: perfis e garantia da oferta e os dois preços', as
   expect(text()).toContain('tem 7 dias de garantia')
   expect(pending.length).toBe(0)
 })
+test('lote 13: o mensal ao lado do plano de 6 meses diz "6 meses por R$ 399", nunca "null"', async () => {
+  const codeMonthly: CommerceCatalogOffer = {
+    ...monthly,
+    id: '40000000-0000-4000-8000-000000000013',
+    slug: 'plano-familia-codigo-mensal',
+    priceCents: 6990,
+    product: { ...monthly.product, sku: 'plano-familia-codigo', name: 'Plano da família' },
+    content: {
+      maxProfiles: 2,
+      paymentMethods: ['card'],
+      altOffer: { slug: 'plano-familia-codigo-6-meses' },
+    },
+  }
+  const sixMonths: CommerceCatalogOffer = {
+    ...codeMonthly,
+    id: '40000000-0000-4000-8000-000000000014',
+    slug: 'plano-familia-codigo-6-meses',
+    priceCents: 39900,
+    pricingMode: 'one_time',
+    billingIntervalMonths: null,
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+    content: {
+      maxProfiles: 2,
+      paymentMethods: ['pix'],
+      altOffer: { slug: 'plano-familia-codigo-mensal' },
+    },
+  }
+  await act(async () =>
+    root.render(
+      <CommerceCard
+        origin={{ kind: 'promotion', offerRef: codeMonthly.slug }}
+        mode="purchase"
+        variant="community"
+        offer={codeMonthly}
+        plans={[codeMonthly, sixMonths]}
+        title="O plano da família"
+        buttonLabel="Assinar o plano da família"
+      />,
+    ),
+  )
+  expect(text()).toContain('R$ 69,90 por mês ou 6 meses por R$ 399')
+  expect(text()).not.toContain('null')
+  expect(text()).toContain('Até 2 perfis de criança na mesma conta')
+  expect(pending.length).toBe(0)
+})
 test('cartão do curso: selo, preço e pagamento único', async () => {
   await act(async () =>
     root.render(

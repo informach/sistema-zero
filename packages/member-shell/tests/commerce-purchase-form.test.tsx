@@ -217,3 +217,99 @@ describe('formulário do mini checkout', () => {
     }
   })
 })
+
+// Lote 13 (Famílias e Escolas, 29/11/2026): o plano pelo código mensal (só no cartão) e o de 6
+// meses (compra avulsa de prazo fixo, só no Pix), irmãos pelo alternador.
+describe('lote 13: o plano de 6 meses e o meio de pagamento da oferta', () => {
+  const codeProduct = {
+    id: '30000000-0000-4000-8000-000000000013',
+    sku: 'plano-familia-codigo',
+    name: 'Plano da família pelo código',
+    audience: 'kids' as const,
+    status: 'active' as const,
+    kind: 'bundle' as const,
+  }
+  const monthly = offer(1, {
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código, mensal',
+    priceCents: 6990,
+    product: codeProduct,
+    guaranteeDays: 7,
+    content: {
+      maxProfiles: 2,
+      paymentMethods: ['card'],
+      altOffer: { slug: 'plano-familia-codigo-6-meses' },
+    },
+  })
+  const sixMonths = offer(null, {
+    slug: 'plano-familia-codigo-6-meses',
+    name: 'Plano da família pelo código, 6 meses',
+    priceCents: 39900,
+    installmentsMax: null,
+    accessDurationValue: 6,
+    product: codeProduct,
+    guaranteeDays: 7,
+    content: {
+      maxProfiles: 2,
+      paymentMethods: ['pix'],
+      altOffer: { slug: 'plano-familia-codigo-mensal' },
+    },
+  })
+  const markup = (v: PurchaseView) =>
+    renderToStaticMarkup(<PurchaseForm view={v} busy={false} onPay={async () => {}} />)
+
+  test('os 6 meses: nome do plano, prazo sem renovação, só no Pix e nunca "null"', () => {
+    const html = form(view(sixMonths))
+    expect(html).not.toContain('null')
+    expect(html).toContain('Aqui o pagamento é só no Pix, à vista.')
+    expect(html).toContain('O acesso abre assim que o Pix cair')
+    expect(html).toContain('Gerar o Pix')
+    const summary = text(renderToStaticMarkup(<OrderSummary offer={sixMonths} method="pix" />))
+    expect(summary).toContain('Acesso por 6 meses')
+    expect(summary).toContain('Pagamento único, sem assinatura.')
+    expect(summary).toContain('R$ 399')
+    expect(summary).toContain('Até 2 perfis de criança na mesma conta')
+    expect(summary).not.toMatch(/null|por mês|a cada (?:\d|null)|Renova/)
+  })
+  test('os 6 meses: o cartão fica desligado (o servidor também recusa)', () => {
+    const html = markup(view(sixMonths))
+    const card = html.match(/<button[^>]*>(?:(?!<\/button>).)*Cartão de crédito/)?.[0] ?? ''
+    expect(card).toContain('disabled')
+    const pix = html.match(/<button[^>]*>(?:(?!<\/button>).)*Pix<\/button>/)?.[0] ?? ''
+    expect(pix).not.toContain('disabled=""')
+    expect(pix).toContain('aria-checked="true"')
+  })
+  test('o mensal no cartão: o Pix desligado com a frase de sempre', () => {
+    const html = form(view(monthly))
+    expect(html).toContain('No plano mensal o pagamento é só no cartão')
+    expect(html).toContain('Assinar por R$ 69,90 ao mês')
+  })
+  test('revisão: duas compras avulsas ligadas pelo alternador seguem sem a escolha de plano, como antes', () => {
+    const first = offer(null, {
+      slug: 'curso-6-meses',
+      accessDurationValue: 6,
+      content: { altOffer: { slug: 'curso-1-ano' } },
+    })
+    const second = offer(null, {
+      slug: 'curso-1-ano',
+      accessDurationValue: 12,
+      content: { altOffer: { slug: 'curso-6-meses' } },
+    })
+    const html = form(view(first, { plans: [first, second] }))
+    expect(html).not.toContain('Escolha o plano')
+    const lifetime = offer(null, { accessMode: 'lifetime', accessDurationValue: null })
+    expect(form(view(lifetime, { plans: [lifetime, first] }))).not.toContain('Escolha o plano')
+  })
+  test('escolha entre o mensal e os 6 meses: os 6 meses primeiro, com o prazo e o meio', () => {
+    const html = form(view(monthly, { plans: [monthly, sixMonths] }))
+    expect(html).toContain('Escolha o plano')
+    expect(html.indexOf('6 meses')).toBeLessThan(html.indexOf('Mensal'))
+    expect(html).toContain('R$ 399')
+    expect(html).toContain('Acesso por 6 meses, sem renovação · só no Pix')
+    expect(html).toContain('Renovação automática no cartão')
+    expect(html).not.toContain('null')
+    expect(html).not.toContain('Economize')
+    expect(html).not.toContain('!')
+    expect(html).not.toContain('—')
+  })
+})

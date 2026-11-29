@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Mini checkout: grupo de planos, prazo fixo e meio da oferta (29/11/2026, Famílias e Escolas, lote 13)
+
+- **Grupo de planos** (`lib/commerce-eligibility.ts`): com a oferta de um plano da família
+  (`familyPlanGroupOf` do core), a conta também não compra se já tem o OUTRO plano: assinatura em
+  andamento (`productSku` da oferta da assinatura) ou acesso que não é presente vindo de uma oferta
+  de plano (`accessOfferSkus`, o SKU pela oferta da matrícula: a matrícula leva o produto do
+  componente do combo). Decisão `{kind: 'manage', reason: 'plan-group'}`; o BFF responde com
+  `PLAN_GROUP_MANAGE_MESSAGE` e só lê as ofertas dos acessos quando o alvo é plano (leitura que
+  falha = 503, a compra espera). Perfil extra fora do grupo. Trocar de plano é do lote 15.
+  Revisão do lote 13: só um produto do grupo DIFERENTE do da oferta conta; o MESMO plano segue a
+  decisão de antes (o período seguinte do plano de 6 meses ou da Comunidade anual no Pix).
+- **Copy** (`commerce-copy.ts`): compra avulsa de prazo fixo vira "Plano de 6 meses"/"6 meses"
+  (`fixedTermLabel`, `planName`, `planShortName`; nunca "a cada null meses"), "Acesso por 6 meses,
+  sem renovação · só no Pix" na escolha (`planChoiceNote`), a escolha põe o mais longo primeiro
+  (`planMonths`) e aparece quando um dos planos é assinatura (`showPlanChoice`: duas compras avulsas
+  ligadas pelo alternador seguem sem ela, como antes; os cursos avulsos também têm prazo fixo). `pixAllowed`/`cardAllowed` respeitam
+  `content.paymentMethods`; `paymentMethodNote` ("Aqui o pagamento é só no Pix, à vista.", a frase
+  do mensal intacta); `pixNoteText` diz "O acesso abre" fora de curso. O formulário nunca fica com um
+  meio que a oferta não aceita. O cartão `community` diz "R$ 69,90 por mês ou 6 meses por R$ 399"
+  (`fixedTermPriceText`). Quem recusa de verdade é o funil.
+- Testes: blocos do lote 13 em `tests/commerce-eligibility.test.ts`,
+  `tests/commerce-purchase-form.test.tsx`, `tests/commerce-routes.test.ts` e na fixture
+  `tests/fixtures/commerce-card.fixture.tsx` (18 casos).
+
 ## O placar geral fora do acesso da conta (29/11/2026, Famílias e Escolas, lote 12)
 
 `lib/scoreboard.ts`: `readScoreboard(res)` lê a resposta do `getRankingReadonly`/`getLeagueReadonly`

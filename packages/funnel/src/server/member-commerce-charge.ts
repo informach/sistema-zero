@@ -1,4 +1,5 @@
 import type { CommerceContact } from '@sistemazero/core/commerce'
+import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import { z } from 'zod'
 import type { PreparedMemberCharge } from '../db/member-commerce-types'
 import {
@@ -15,6 +16,7 @@ import { type CheckoutDeps, prepareCard, preparePix, prepareSubscription } from 
 import { executeCheckoutPlan } from './checkout-dispatch'
 import { runPostPayment } from './checkout-fulfillment'
 import { canReleaseProductClaim } from './member-commerce-claim'
+import { commerceClaimKey, resolveAccessOfferSkus } from './member-commerce-plan-group'
 import { memberCheckoutState } from './member-commerce-state'
 import type { MemberCheckout, MemberCommerceStore, MemberCustomer } from './member-commerce-store'
 
@@ -29,9 +31,16 @@ export async function chargeMemberCheckout(
   funnelUrl: string,
   place: string | null = null,
 ): Promise<Response> {
+  // Lote 13: a trava e a reivindicação são do GRUPO de planos quando o produto é um plano da
+  // família (o plano pelo código e a Comunidade Kids nunca ficam em andamento juntos na conta).
+  const product = checkout.presentation.offer.product
+  const familyPlan = familyPlanGroupOf(product.sku) !== null
+  // O SKU da oferta de cada acesso da conta é lido AQUI, antes da trava (advisory lock + transação
+  // aberta), em paralelo e com prazo curto. Lá dentro só a consulta ao banco usa o resultado.
+  const offerSkus = familyPlan ? await resolveAccessOfferSkus(deps.gateway, account.userId) : null
   const selected = await store.withProductLock(
     account.userId,
-    checkout.presentation.offer.product.id,
+    commerceClaimKey(product),
     async (unit) => {
       const current = await unit.owned(checkout.id)
       if (!current || current.leadId !== checkout.leadId)
@@ -41,19 +50,31 @@ export async function chargeMemberCheckout(
         unit.claim &&
         (unit.claim.checkoutId !== current.id || unit.claim.leadId !== current.leadId)
       ) {
-        if (
-          !(await canReleaseProductClaim(
-            unit,
-            deps.gateway,
-            account.userId,
-            checkout.presentation.offer.product.id,
-          ))
-        ) {
+        const release = await canReleaseProductClaim(
+          unit,
+          deps.gateway,
+          account.userId,
+          product,
+          offerSkus,
+        )
+        // Sem saber se a conta tem o outro plano, nada é cobrado e a reivindicação fica.
+        if (release === 'unavailable')
+          return jsonError(
+            'Não conseguimos conferir os planos da sua conta agora. Tente de novo em instantes.',
+            503,
+            'CATALOG_UNAVAILABLE',
+          )
+        if (!release) {
           const prior = await unit.owned(unit.claim.checkoutId)
-          return prior?.leadId === unit.claim.leadId
+          // No grupo, a reivindicação pode ser do OUTRO plano: a tela só volta à compra que tem a
+          // vez quando ela é do MESMO produto, e as origens nunca passam de um produto ao outro.
+          const sameProduct = !familyPlan || prior?.presentation.offer.product.id === product.id
+          return prior?.leadId === unit.claim.leadId && sameProduct
             ? { checkout: await unit.registerOrigins(prior, checkout.originKeys), dispatch: false }
             : jsonError(
-                'Há uma compra deste produto em processamento. Confira sua conta.',
+                familyPlan
+                  ? 'Já existe um pagamento de plano em andamento nesta conta. Confira sua conta antes de pagar outro.'
+                  : 'Há uma compra deste produto em processamento. Confira sua conta.',
                 409,
                 'PAYMENT_IN_PROGRESS',
               )

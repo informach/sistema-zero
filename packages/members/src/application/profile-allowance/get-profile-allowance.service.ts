@@ -1,4 +1,5 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { extraProfilesOf, type FulfillmentSpec } from '../../domain/entitlement/fulfillment'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LiveBenefitsPort } from '../../domain/ports/live-benefits.port'
@@ -32,6 +33,12 @@ export interface GetProfileAllowanceOptions {
  * para pais é do responsável, não da criança. Ela não libera perfil de filho nem cai no teto do
  * legado: quem comprou só isso fica com 0 perfis (a área dos pais mostra o curso e o convite para
  * a Comunidade). A chave dos cursos Kids e as outras compras seguem a régua acima.
+ *
+ * PERFIL EXTRA (29/11/2026, Famílias e Escolas, lote 13; regra 5): a matrícula com
+ * `snapshot.fulfillment.extraProfiles` SOMA esse número ao teto, uma vez por matrícula ativa (cada
+ * assinatura do perfil extra é uma matrícula), por cima do resultado da régua acima. Ela fica FORA
+ * da régua acima: não conta como "tem matrícula" (não dispara o teto do legado) nem entra no maior.
+ * Assim o plano de 2 com um perfil extra dá 3, com dois dá 4; só o perfil extra, sem plano, dá 1.
  */
 export class GetProfileAllowanceService {
   constructor(
@@ -44,21 +51,40 @@ export class GetProfileAllowanceService {
 
   async execute(accountId: string): Promise<ProfileAllowance> {
     const now = this.clock()
-    const [active, liveProfiles] = await Promise.all([
+    const [all, liveProfiles] = await Promise.all([
       this.entitlements.listActiveByUser(accountId, now),
       this.live?.maxProfiles(accountId, now) ?? 0,
     ])
-    if (active.length === 0) return { maxProfiles: liveProfiles }
+    // O perfil extra SOMA por cima de tudo; o resto segue a régua de sempre, sem ele.
+    let extra = 0
+    const active = all.filter((e) => {
+      const add = extraProfilesOf(e.snapshot.fulfillment)
+      extra += add
+      return add === 0
+    })
+    return { maxProfiles: (await this.baseAllowance(active, liveProfiles)) + extra }
+  }
+
+  /** A régua de antes do lote 13: o MAIOR teto entre as matrículas, as vagas e o legado. */
+  private async baseAllowance(
+    active: readonly {
+      accessType: string
+      courseRef: string | null
+      snapshot: { fulfillment: FulfillmentSpec | null }
+    }[],
+    liveProfiles: number,
+  ): Promise<number> {
+    if (active.length === 0) return liveProfiles
     let max = 0
     for (const e of active) {
       const m = e.snapshot.fulfillment?.maxProfiles
       if (typeof m === 'number' && m > max) max = m
     }
-    if (max > 0) return { maxProfiles: Math.max(liveProfiles, max) }
+    if (max > 0) return Math.max(liveProfiles, max)
     // Nenhuma compra define o teto. Só agora importa se elas são todas de curso para pais: aí
     // não há perfil de filho a liberar (e o teto do legado não vale).
-    if (await this.onlyParentsCourses(active)) return { maxProfiles: liveProfiles }
-    return { maxProfiles: Math.max(liveProfiles, this.opts.defaultMaxProfiles) }
+    if (await this.onlyParentsCourses(active)) return liveProfiles
+    return Math.max(liveProfiles, this.opts.defaultMaxProfiles)
   }
 
   /**

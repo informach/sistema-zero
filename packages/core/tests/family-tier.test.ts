@@ -2,9 +2,15 @@ import { describe, expect, test } from 'bun:test'
 import {
   CODE_PLAN_OFFER_SLUG_PREFIX,
   CODE_PLAN_PRODUCT_SKU,
+  COMMUNITY_KIDS_PRODUCT_SKU,
+  EXTRA_PROFILE_PRODUCT_SKU,
+  FAMILY_PLAN_GROUP,
+  FAMILY_PLAN_PRODUCT_SKUS,
   FAMILY_TIER_NEUTRAL_COMMUNITY_REFS,
+  FAMILY_TIER_NEUTRAL_PRODUCT_SKUS,
   FAMILY_TIERS,
   type FamilyTierEntitlement,
+  familyPlanGroupOf,
   familyTierOrigin,
   familyTierView,
   INSTITUTION_SOURCE_PREFIX,
@@ -49,6 +55,13 @@ const visitor = entitlement({
   productSku: 'mural-dos-criadores-visitante',
   offerSlug: '',
 })
+const extraProfile = entitlement({
+  accessType: 'community',
+  sourceId: 'assinatura-perfil-extra',
+  courseRef: 'perfil-extra',
+  productSku: 'perfil-extra',
+  offerSlug: 'perfil-extra-mensal',
+})
 
 describe('constantes do degrau (lote 12)', () => {
   test('prefixo da instituição e SKU do plano pelo código', () => {
@@ -63,8 +76,28 @@ describe('constantes do degrau (lote 12)', () => {
       INSTITUTION_SOURCE_PREFIX,
       CODE_PLAN_PRODUCT_SKU,
       ...FAMILY_TIER_NEUTRAL_COMMUNITY_REFS,
+      ...FAMILY_TIER_NEUTRAL_PRODUCT_SKUS,
     ])
       expect(/[%_\\]/.test(value)).toBe(false)
+  })
+
+  test('lote 13: o SKU do perfil extra e o grupo de planos da família', () => {
+    expect(EXTRA_PROFILE_PRODUCT_SKU).toBe('perfil-extra')
+    expect(FAMILY_TIER_NEUTRAL_PRODUCT_SKUS).toEqual(['perfil-extra'])
+    expect(FAMILY_PLAN_PRODUCT_SKUS).toEqual(['comunidade-dos-criadores', 'plano-familia-codigo'])
+    expect(familyPlanGroupOf(COMMUNITY_KIDS_PRODUCT_SKU)).toBe(FAMILY_PLAN_GROUP)
+    expect(familyPlanGroupOf(CODE_PLAN_PRODUCT_SKU)).toBe(FAMILY_PLAN_GROUP)
+    // O perfil extra não é plano; a Comunidade adulta é outro público; o componente não é o plano.
+    for (const sku of [
+      EXTRA_PROFILE_PRODUCT_SKU,
+      'comunidade-dos-criadores-adulto',
+      'todos-os-cursos-kids',
+      'estudio-completo',
+      '',
+      null,
+      undefined,
+    ])
+      expect(familyPlanGroupOf(sku)).toBeNull()
   })
 
   test('isFamilyTier', () => {
@@ -114,6 +147,53 @@ describe('origem de cada matrícula', () => {
 
   test('snapshot antigo sem SKU nem oferta conta como outra matrícula', () => {
     expect(familyTierOrigin(entitlement({ productSku: null, offerSlug: null }))).toBe('outra')
+  })
+
+  test('lote 13: o perfil extra é neutro pelo SKU do snapshot', () => {
+    expect(familyTierOrigin(extraProfile)).toBe('neutra')
+    // Pelo SKU, não pela oferta nem pela chave: outra oferta do mesmo produto também é neutra.
+    expect(familyTierOrigin({ ...extraProfile, offerSlug: 'perfil-extra-anual' })).toBe('neutra')
+    // Um curso com uma chave parecida não é o perfil extra.
+    expect(
+      familyTierOrigin(entitlement({ courseRef: 'perfil-extra', productSku: 'outro-curso' })),
+    ).toBe('outra')
+  })
+})
+
+describe('lote 13: o perfil extra sozinho ou junto do plano pelo código não abre nada', () => {
+  test('sozinho: nenhum (a régua não fecha nem abre)', () => {
+    expect(resolveFamilyTier([extraProfile])).toBe('nenhum')
+    expect(resolveFamilyTier([extraProfile, visitor])).toBe('nenhum')
+  })
+
+  test('com o plano pelo código: continua o plano pelo código (Arquipélago, ranking e Mural fechados)', () => {
+    expect(resolveFamilyTier([codePlanMaster, codePlanStudio, extraProfile])).toBe(
+      'plano-pelo-codigo',
+    )
+    expect(familyTierView([codePlanMaster, extraProfile])).toEqual({
+      familyTier: 'plano-pelo-codigo',
+      fullPlan: false,
+    })
+  })
+
+  test('com a instituição: continua a instituição', () => {
+    expect(resolveFamilyTier([institution, extraProfile])).toBe('instituicao')
+  })
+
+  test('com a Comunidade de R$ 97 (ou qualquer outra matrícula): completo, como antes', () => {
+    expect(resolveFamilyTier([extraProfile, entitlement()])).toBe('completo')
+    expect(
+      resolveFamilyTier([
+        codePlanMaster,
+        extraProfile,
+        entitlement({
+          accessType: 'all_kids_courses',
+          courseRef: null,
+          productSku: 'todos-os-cursos-kids',
+          offerSlug: 'comunidade-dos-criadores-mensal',
+        }),
+      ]),
+    ).toBe('completo')
   })
 })
 

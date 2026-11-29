@@ -3,6 +3,7 @@ import {
   CODE_PLAN_OFFER_SLUG_PREFIX,
   CODE_PLAN_PRODUCT_SKU,
   FAMILY_TIER_NEUTRAL_COMMUNITY_REFS,
+  FAMILY_TIER_NEUTRAL_PRODUCT_SKUS,
   INSTITUTION_SOURCE_PREFIX,
 } from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -156,8 +157,9 @@ const fullPlanEntitlements = alias(entitlements, FULL_PLAN_ALIAS)
 /**
  * ⚠️ ESPELHO SQL de `familyTierOrigin` (`@sistemazero/core/family-tier`): a matrícula conta como
  * "outra" (o degrau fica completo, nada fecha) quando NÃO é paga pela instituição (`sourceId`
- * `institution:...`), NÃO é do plano pelo código (SKU ou oferta do snapshot) e NÃO é uma visita
- * neutra ao Mural. Mudou a régua no core, mude aqui; `tests/db/ranking-sql.test.ts` confere os dois.
+ * `institution:...`), NÃO é do plano pelo código (SKU ou oferta do snapshot), NÃO é uma visita
+ * neutra ao Mural e NÃO é de um produto neutro pelo SKU (o perfil extra, lote 13). Mudou a régua
+ * no core, mude aqui; `tests/db/ranking-sql.test.ts` confere os dois.
  */
 function countsAsOtherEntitlement(t: typeof fullPlanEntitlements) {
   // Só o valor TEXTO conta, como no TypeScript (`typeof snapshot.sku === 'string'`): snapshot
@@ -176,6 +178,8 @@ function countsAsOtherEntitlement(t: typeof fullPlanEntitlements) {
       isNull(t.courseRef),
       notInArray(t.courseRef, [...FAMILY_TIER_NEUTRAL_COMMUNITY_REFS]),
     ),
+    // O SKU não-texto vira '' e fica fora da lista: conta como outra, como no TypeScript.
+    notInArray(sku, [...FAMILY_TIER_NEUTRAL_PRODUCT_SKUS]),
   )
 }
 

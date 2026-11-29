@@ -1,3 +1,9 @@
+import {
+  isOfferPaymentMethodList,
+  OFFER_MAX_EXTRA_PROFILES,
+  type OfferPaymentMethod,
+  offerAllowsPaymentMethod,
+} from '@sistemazero/core/commerce'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
 import { type Currency, Money } from '../value-objects/money'
@@ -63,6 +69,19 @@ export interface OfferContent {
    * funil usa um default por intervalo). Autorado no admin, nos DOIS sentidos.
    */
   altOffer?: { slug: string; label?: string }
+  /**
+   * MEIOS DE PAGAMENTO aceitos (29/11/2026, Famílias e Escolas, lote 13): `['pix']` faz a oferta
+   * ser paga só no Pix (o plano pelo código de 6 meses). Ausente = todos os meios de hoje. Quem
+   * cobra a regra é o SERVIDOR do funil (página e mini checkout), antes de criar a cobrança; a tela
+   * só esconde o meio. Vocabulário em `@sistemazero/core/commerce` (`OFFER_PAYMENT_METHODS`).
+   */
+  paymentMethods?: OfferPaymentMethod[]
+  /**
+   * PERFIS EXTRAS (lote 13): crianças que esta oferta SOMA ao teto da conta (o perfil extra, 1).
+   * Injetado no `fulfillment` resolvido em `/entitlements`, como o `maxProfiles`; o members soma
+   * um por matrícula ativa por cima do MAIOR `maxProfiles`. Nunca junto do `maxProfiles`.
+   */
+  extraProfiles?: number
 }
 
 /** Estado serializável da oferta (ida/volta ao banco). */
@@ -232,6 +251,7 @@ export class OfferAggregate extends AggregateRoot<string> {
     })
     assertSubscriptionInterval(offer.props)
     assertAdvertisedAccessDays(offer.props)
+    assertProfilesAndPaymentMethods(offer.props)
     offer.addEvent(
       new OfferCreatedEvent(
         offer.id,
@@ -311,6 +331,9 @@ export class OfferAggregate extends AggregateRoot<string> {
     // Sobre o estado CONSOLIDADO: trocar a política (de 15 para 7 dias, por exemplo) também
     // invalida um prazo divulgado que deixou de ser menor que o real.
     assertAdvertisedAccessDays(this.props)
+    // Também consolidado: virar a mensal em compra única (ou o contrário) muda o que a lista de
+    // meios de pagamento pode dizer.
+    assertProfilesAndPaymentMethods(this.props)
     this.touch(details.now)
     this.addEvent(new OfferUpdatedEvent(this.id, 'details'))
   }
@@ -500,6 +523,49 @@ function assertAdvertisedAccessDays(props: OfferProps): void {
     throw new ValidationError('Prazo divulgado só vale para oferta com prazo fixo em dias')
   if (advertised >= props.accessDurationValue)
     throw new ValidationError('Prazo divulgado precisa ser menor que o prazo real da oferta')
+}
+
+/** Teto do perfil extra por oferta (o DTO repete o número). */
+export const MAX_EXTRA_PROFILES_PER_OFFER = OFFER_MAX_EXTRA_PROFILES
+
+/**
+ * Lote 13 (Famílias e Escolas), sobre o estado CONSOLIDADO:
+ * - `paymentMethods`: de 1 a 3 meios conhecidos, sem repetir. Assinatura que não é anual só se paga
+ *   no cartão (a régua de sempre do funil), então uma lista sem o cartão a deixaria sem nenhum meio:
+ *   recusa na autoria em vez de uma oferta que ninguém consegue pagar;
+ * - `extraProfiles`: inteiro de 1 a 10, e nunca junto do `maxProfiles` (uma oferta define o teto
+ *   OU soma ao teto; o members trata a matrícula com `extraProfiles` só como soma).
+ */
+function assertProfilesAndPaymentMethods(props: OfferProps): void {
+  const methods = props.content?.paymentMethods
+  if (methods !== undefined && methods !== null) {
+    if (!isOfferPaymentMethodList(methods))
+      throw new ValidationError(
+        'Meios de pagamento: escolha de 1 a 3 entre Pix, cartão e boleto, sem repetir',
+      )
+    // Só boleto não se paga em tela nenhuma (o checkout e o mini checkout oferecem Pix e cartão).
+    if (!offerAllowsPaymentMethod(methods, 'pix') && !offerAllowsPaymentMethod(methods, 'card'))
+      throw new ValidationError('Meios de pagamento: inclua o Pix ou o cartão')
+    if (
+      props.pricingMode === 'subscription' &&
+      props.billingIntervalMonths !== 12 &&
+      !offerAllowsPaymentMethod(methods, 'card')
+    )
+      throw new ValidationError(
+        'Assinatura que não é anual só se paga no cartão: inclua o cartão nos meios de pagamento',
+      )
+  }
+  const extra = props.content?.extraProfiles
+  if (extra !== undefined && extra !== null) {
+    if (!Number.isInteger(extra) || extra < 1 || extra > MAX_EXTRA_PROFILES_PER_OFFER)
+      throw new ValidationError(
+        `Perfis extras devem ser um número inteiro de 1 a ${MAX_EXTRA_PROFILES_PER_OFFER}`,
+      )
+    if (props.content?.maxProfiles !== undefined && props.content.maxProfiles !== null)
+      throw new ValidationError(
+        'Uma oferta define o teto de perfis ou soma perfis ao teto, não os dois',
+      )
+  }
 }
 
 function accessPolicyOf(props: OfferProps): OfferAccessPolicy {

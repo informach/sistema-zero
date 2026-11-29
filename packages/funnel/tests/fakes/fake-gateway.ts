@@ -40,6 +40,8 @@ export interface FakeOfferConfig {
   productSku?: string
   /** `content.pageSellable`: pode ser vendida na página do produto pelo `?oferta=`. */
   pageSellable?: boolean
+  /** `content.paymentMethods` (lote 13): só estes meios de pagamento. */
+  paymentMethods?: unknown
 }
 
 export interface FakeGatewayState {
@@ -294,6 +296,7 @@ export function createFakeGateway(): FakeGatewayState {
           content: {
             ...(cfg?.altOffer ? { altOffer: cfg.altOffer } : {}),
             ...(cfg?.pageSellable ? { pageSellable: true } : {}),
+            ...(cfg?.paymentMethods !== undefined ? { paymentMethods: cfg.paymentMethods } : {}),
           },
           includes: [{ name: 'Curso de teste', isPrimary: true }],
         },

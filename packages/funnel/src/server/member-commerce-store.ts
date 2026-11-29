@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { CommerceContact, CommerceOrigin } from '@sistemazero/core/commerce'
-import { and, desc, eq, or, sql } from 'drizzle-orm'
+import { and, desc, eq, inArray, ne, or, sql } from 'drizzle-orm'
 import type { Database } from '../db/client'
 import type { MemberCheckoutPresentation, PreparedMemberCharge } from '../db/member-commerce-types'
 import { createFunnelRepo, type FunnelRepo } from '../db/repo'
@@ -14,6 +14,11 @@ import {
 import type { AddressFormInput } from '../lib/checkout-schema'
 import type { CheckoutPlan } from './checkout-plan'
 import { commerceOriginKey } from './member-commerce-origin'
+import {
+  commerceClaimKey,
+  FAMILY_PLAN_CLAIM_KEY,
+  FAMILY_PLAN_SKUS,
+} from './member-commerce-plan-group'
 
 export type MemberCheckout = typeof memberCheckouts.$inferSelect
 export type MemberCustomer = typeof memberCustomers.$inferSelect
@@ -55,6 +60,10 @@ export interface MemberCommerceStore {
     audience: 'kids' | 'adult',
     origin: CommerceOrigin,
   ): Promise<MemberCheckout | null>
+  /**
+   * A trava da conta. `productId` é a CHAVE da trava (`commerceClaimKey`): o id do produto ou,
+   * para os planos da família, o uuid fixo do grupo (lote 13).
+   */
   withProductLock<T>(
     accountId: string,
     productId: string,
@@ -73,6 +82,33 @@ async function owned(db: MemberSql, id: string, accountId: string) {
         .where(and(eq(memberCheckouts.id, id), eq(memberCheckouts.accountId, accountId)))
         .limit(1)
     )[0] ?? null
+  )
+}
+/**
+ * Transição do lote 13 (revisão): a reivindicação de um plano da família gravada ANTES do deploy
+ * ficou com o id do produto (a chave de então). Sob a chave do grupo, sem reivindicação nova, a
+ * loja ainda enxerga a antiga pelo produto da compra que a gravou. O `savePlan` e a recusa do
+ * despacho (`finish`) a apagam.
+ */
+async function legacyFamilyPlanClaim(db: MemberSql, accountId: string) {
+  return (
+    (
+      await db
+        .select({ claim: memberProductClaims })
+        .from(memberProductClaims)
+        .innerJoin(memberCheckouts, eq(memberCheckouts.id, memberProductClaims.checkoutId))
+        .where(
+          and(
+            eq(memberProductClaims.accountId, accountId),
+            ne(memberProductClaims.productId, FAMILY_PLAN_CLAIM_KEY),
+            inArray(sql`${memberCheckouts.presentation}->'offer'->'product'->>'sku'`, [
+              ...FAMILY_PLAN_SKUS,
+            ]),
+          ),
+        )
+        .orderBy(desc(memberProductClaims.createdAt))
+        .limit(1)
+    )[0]?.claim ?? null
   )
 }
 function pendingForAccount(accountId: string, audience: 'kids' | 'adult') {
@@ -97,7 +133,10 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
   const finish = async (id: string, accountId: string, planId: string, rejected: boolean) => {
     const initial = await owned(db, id, accountId)
     if (!initial) return
-    await lock(accountId, initial.presentation.offer.product.id, async (tx) => {
+    const claimKey = commerceClaimKey(initial.presentation.offer.product)
+    // A chave do grupo e, na transição, a antiga (o id do produto) da mesma compra.
+    const claimKeys = [...new Set([claimKey, initial.presentation.offer.product.id])]
+    await lock(accountId, claimKey, async (tx) => {
       const current = await owned(tx, id, accountId)
       if (current?.dispatchPlan?.id !== planId) return
       await tx
@@ -115,7 +154,7 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
           .where(
             and(
               eq(memberProductClaims.accountId, accountId),
-              eq(memberProductClaims.productId, current.presentation.offer.product.id),
+              inArray(memberProductClaims.productId, claimKeys),
               eq(memberProductClaims.checkoutId, id),
               eq(memberProductClaims.leadId, current.leadId),
             ),
@@ -135,73 +174,77 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
       )
     },
     async prepare(input) {
-      return lock(input.accountId, input.presentation.offer.product.id, async (tx) => {
-        const existing = (
-          await tx
-            .select()
-            .from(memberCheckouts)
-            .where(
-              and(
-                eq(memberCheckouts.accountId, input.accountId),
-                eq(memberCheckouts.offerId, input.offerId),
-              ),
-            )
-            .limit(1)
-        )[0]
-        const originKeys = [
-          ...new Set([...(existing?.originKeys ?? []), commerceOriginKey(input.origin)]),
-        ]
-        if (existing && input.replaceCheckoutId !== existing.id) {
-          const [updated] = await tx
-            .update(memberCheckouts)
-            .set({ originKeys })
-            .where(eq(memberCheckouts.id, existing.id))
-            .returning()
-          return updated ?? existing
-        }
-        const [lead] = await tx
-          .insert(leads)
-          .values({
-            funnel: `${input.context.audience}/member-commerce`,
-            nome: input.contact.nome,
-            email: input.contact.email,
-            telefone: input.contact.telefone,
-            document: input.contact.cpf || null,
-            offerRef: input.offerRef,
-            buyerUserId: input.accountId,
-            buyerIsNew: false,
-            buyerRegisteredAt: new Date(),
-            memberContext: input.context,
-          })
-          .returning({ id: leads.id })
-        if (!lead) throw new Error('Não foi possível iniciar a compra.')
-        const values = {
-          accountId: input.accountId,
-          offerId: input.offerId,
-          offerRef: input.offerRef,
-          leadId: lead.id,
-          origin: input.origin,
-          originKeys,
-          presentation: input.presentation,
-        }
-        const [checkout] = existing
-          ? await tx
+      return lock(
+        input.accountId,
+        commerceClaimKey(input.presentation.offer.product),
+        async (tx) => {
+          const existing = (
+            await tx
+              .select()
+              .from(memberCheckouts)
+              .where(
+                and(
+                  eq(memberCheckouts.accountId, input.accountId),
+                  eq(memberCheckouts.offerId, input.offerId),
+                ),
+              )
+              .limit(1)
+          )[0]
+          const originKeys = [
+            ...new Set([...(existing?.originKeys ?? []), commerceOriginKey(input.origin)]),
+          ]
+          if (existing && input.replaceCheckoutId !== existing.id) {
+            const [updated] = await tx
               .update(memberCheckouts)
-              .set({
-                ...values,
-                id: randomUUID(),
-                cardAttemptId: randomUUID(),
-                pendingRequest: null,
-                dispatchPlan: null,
-                attemptPhase: 'ready',
-                createdAt: new Date(),
-              })
+              .set({ originKeys })
               .where(eq(memberCheckouts.id, existing.id))
               .returning()
-          : await tx.insert(memberCheckouts).values(values).returning()
-        if (!checkout) throw new Error('Não foi possível registrar a compra.')
-        return checkout
-      })
+            return updated ?? existing
+          }
+          const [lead] = await tx
+            .insert(leads)
+            .values({
+              funnel: `${input.context.audience}/member-commerce`,
+              nome: input.contact.nome,
+              email: input.contact.email,
+              telefone: input.contact.telefone,
+              document: input.contact.cpf || null,
+              offerRef: input.offerRef,
+              buyerUserId: input.accountId,
+              buyerIsNew: false,
+              buyerRegisteredAt: new Date(),
+              memberContext: input.context,
+            })
+            .returning({ id: leads.id })
+          if (!lead) throw new Error('Não foi possível iniciar a compra.')
+          const values = {
+            accountId: input.accountId,
+            offerId: input.offerId,
+            offerRef: input.offerRef,
+            leadId: lead.id,
+            origin: input.origin,
+            originKeys,
+            presentation: input.presentation,
+          }
+          const [checkout] = existing
+            ? await tx
+                .update(memberCheckouts)
+                .set({
+                  ...values,
+                  id: randomUUID(),
+                  cardAttemptId: randomUUID(),
+                  pendingRequest: null,
+                  dispatchPlan: null,
+                  attemptPhase: 'ready',
+                  createdAt: new Date(),
+                })
+                .where(eq(memberCheckouts.id, existing.id))
+                .returning()
+            : await tx.insert(memberCheckouts).values(values).returning()
+          if (!checkout) throw new Error('Não foi possível registrar a compra.')
+          return checkout
+        },
+      )
     },
     owned: (id, accountId) => owned(db, id, accountId),
     pending: (accountId, audience) =>
@@ -236,7 +279,7 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
     },
     async withProductLock(accountId, productId, task) {
       return lock(accountId, productId, async (tx) => {
-        const claim =
+        const current =
           (
             await tx
               .select()
@@ -249,6 +292,11 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
               )
               .limit(1)
           )[0] ?? null
+        const legacy =
+          !current && productId === FAMILY_PLAN_CLAIM_KEY
+            ? await legacyFamilyPlanClaim(tx, accountId)
+            : null
+        const claim = current ?? legacy
         return task({
           repo: createFunnelRepo(tx),
           claim,
@@ -268,7 +316,7 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
           async savePlan(checkout, pendingRequest, dispatchPlan, customer) {
             if (
               checkout.accountId !== accountId ||
-              checkout.presentation.offer.product.id !== productId
+              commerceClaimKey(checkout.presentation.offer.product) !== productId
             )
               throw new Error('Compra incompatível com o produto.')
             const [saved] = await tx
@@ -291,6 +339,16 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
                 target: [memberProductClaims.accountId, memberProductClaims.productId],
                 set: { checkoutId: saved.id, leadId: saved.leadId, createdAt: new Date() },
               })
+            // A reivindicação antiga (de antes do lote 13) foi liberada ou era desta compra.
+            if (legacy)
+              await tx
+                .delete(memberProductClaims)
+                .where(
+                  and(
+                    eq(memberProductClaims.accountId, accountId),
+                    eq(memberProductClaims.productId, legacy.productId),
+                  ),
+                )
             await tx
               .insert(memberCustomers)
               .values({ accountId, ...customer })

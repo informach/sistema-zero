@@ -59,3 +59,32 @@ describe('catalog-http.gateway — prazo divulgado', () => {
     expect((await gateway.resolveOfferEntitlements('oferta'))?.advertisedAccessDays).toBe(7)
   })
 })
+
+describe('catalog-http.gateway — perfis (lote 13)', () => {
+  it('guarda o maxProfiles e o extraProfiles do primário; lixo vira sem o campo', async () => {
+    const item = (fulfillment: Record<string, unknown>) => ({
+      productId: 'p-1',
+      sku: 'perfil-extra',
+      name: 'Perfil extra',
+      kind: 'service',
+      isPrimary: true,
+      fulfillment: { accessType: 'community', courseRef: 'perfil-extra', ...fulfillment },
+    })
+    const resolve = async (fulfillment: Record<string, unknown>) => {
+      const body = JSON.stringify({
+        offerId: 'of-1',
+        offerSlug: 'perfil-extra-mensal',
+        items: [item(fulfillment)],
+      })
+      const gateway = createCatalogHttpGateway({
+        baseUrl: 'http://catalog:3003',
+        fetchImpl: (async () => new Response(body, { status: 200 })) as unknown as typeof fetch,
+      })
+      return (await gateway.resolveOfferEntitlements('perfil-extra-mensal'))?.items[0]?.fulfillment
+    }
+    expect((await resolve({ extraProfiles: 1 }))?.extraProfiles).toBe(1)
+    expect((await resolve({ maxProfiles: 2 }))?.maxProfiles).toBe(2)
+    for (const extraProfiles of [0, -1, 1.5, '1'])
+      expect((await resolve({ extraProfiles }))?.extraProfiles).toBeUndefined()
+  })
+})

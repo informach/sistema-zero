@@ -99,6 +99,42 @@ export interface CommerceOffer {
   maxProfiles: number | null
 }
 
+/**
+ * Os meios de pagamento que uma oferta pode limitar (lote 13, Famílias e Escolas): `content.
+ * paymentMethods` no catálogo. `card` vale para o cartão avulso E para a assinatura recorrente no
+ * cartão. Ausente = todos os meios de hoje (a régua de sempre do checkout: assinatura que não é
+ * anual só no cartão, boleto só na página do funil). Presente = só os listados, conferido no
+ * SERVIDOR do funil antes de qualquer cobrança (página e mini checkout).
+ */
+export const OFFER_PAYMENT_METHODS = ['pix', 'card', 'boleto'] as const
+export type OfferPaymentMethod = (typeof OFFER_PAYMENT_METHODS)[number]
+
+export function isOfferPaymentMethod(value: unknown): value is OfferPaymentMethod {
+  return typeof value === 'string' && (OFFER_PAYMENT_METHODS as readonly string[]).includes(value)
+}
+
+/** Lista válida do campo: de 1 a 3 meios conhecidos, sem repetir. */
+export function isOfferPaymentMethodList(value: unknown): value is OfferPaymentMethod[] {
+  return (
+    Array.isArray(value) &&
+    value.length >= 1 &&
+    value.length <= OFFER_PAYMENT_METHODS.length &&
+    value.every(isOfferPaymentMethod) &&
+    new Set(value).size === value.length
+  )
+}
+
+/** Quantas crianças uma oferta pode SOMAR ao teto da conta (`content.extraProfiles`, o perfil extra). */
+export const OFFER_MAX_EXTRA_PROFILES = 10
+
+/** A oferta aceita o meio? Sem a lista (oferta de hoje), aceita todos. */
+export function offerAllowsPaymentMethod(
+  methods: readonly OfferPaymentMethod[] | null | undefined,
+  method: OfferPaymentMethod,
+): boolean {
+  return !methods || methods.includes(method)
+}
+
 export const CommerceCatalogOfferSchema = z.object({
   id: z.uuid(),
   slug: offerRef,
@@ -130,6 +166,15 @@ export const CommerceCatalogOfferSchema = z.object({
       altOffer: z.object({ slug: offerRef, label: z.string().optional() }).optional(),
       allowsCoupon: z.boolean().optional(),
       pageSellable: z.boolean().optional(),
+      /** Lote 13: só estes meios de pagamento (ausente = todos). */
+      paymentMethods: z
+        .array(z.enum(OFFER_PAYMENT_METHODS))
+        .min(1)
+        .max(OFFER_PAYMENT_METHODS.length)
+        .refine((list) => isOfferPaymentMethodList(list), 'Meio de pagamento repetido.')
+        .optional(),
+      /** Lote 13: crianças que a oferta SOMA ao teto da conta (o perfil extra), de 1 a 10. */
+      extraProfiles: z.number().int().min(1).max(OFFER_MAX_EXTRA_PROFILES).optional(),
     })
     .nullable(),
   includes: z.array(z.object({ productId: z.uuid(), name: z.string(), isPrimary: z.boolean() })),

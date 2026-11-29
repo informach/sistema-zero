@@ -18,9 +18,13 @@ export function toEntitlementItemView(r: ResolvedEntitlement): EntitlementItemVi
  * Fulfillment ENTREGUE (fio/snapshot) — é o `FulfillmentSpec` do produto MAIS o
  * `maxProfiles` (teto de perfis kids), que NÃO vive no produto: a OFERTA o injeta aqui
  * na resolução de `/entitlements` (`GetOfferService.getEntitlements`). O members congela
- * isto no snapshot do grant e o `auth` usa ao criar perfil.
+ * isto no snapshot do grant e o `auth` usa ao criar perfil. Desde o lote 13 (Famílias e
+ * Escolas) também o `extraProfiles` (o perfil extra: crianças SOMADAS ao teto da conta).
  */
-export type EntitlementFulfillment = FulfillmentSpec & { maxProfiles?: number }
+export type EntitlementFulfillment = FulfillmentSpec & {
+  maxProfiles?: number
+  extraProfiles?: number
+}
 
 /** View completa do entitlement (inclui o `fulfillment` — para a área de membros). */
 export interface EntitlementView extends EntitlementItemView {

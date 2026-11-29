@@ -11,15 +11,21 @@ let seq = 0
 function grant(opts: {
   userId: string
   maxProfiles?: number
+  extraProfiles?: number
   expiresAt?: Date | null
   courseRef?: string
 }): EntitlementAggregate {
   seq += 1
   const courseRef = opts.courseRef ?? 'kids-curso'
   const fulfillment: FulfillmentSpec | null =
-    opts.maxProfiles === undefined
+    opts.maxProfiles === undefined && opts.extraProfiles === undefined
       ? null
-      : { accessType: 'course', courseRef, maxProfiles: opts.maxProfiles }
+      : {
+          accessType: 'course',
+          courseRef,
+          ...(opts.maxProfiles !== undefined ? { maxProfiles: opts.maxProfiles } : {}),
+          ...(opts.extraProfiles !== undefined ? { extraProfiles: opts.extraProfiles } : {}),
+        }
   return EntitlementAggregate.grant({
     id: `e${seq}`,
     userId: opts.userId,
@@ -146,6 +152,69 @@ describe('GetProfileAllowanceService', () => {
       legado.seed(grant({ userId: 'pai', courseRef: 'curso-pais' }))
       legado.seed(grant({ userId: 'pai' }))
       expect(await comCursos(legado).execute('pai')).toEqual({ maxProfiles: 3 })
+    })
+  })
+
+  // Lote 13 (Famílias e Escolas, regra 5): o perfil extra SOMA uma criança por assinatura ativa,
+  // por cima do MAIOR teto. O resto da régua (o maior, o legado, os cursos para pais) não muda.
+  describe('perfil extra (extraProfiles)', () => {
+    const extra = (over: { expiresAt?: Date | null } = {}) =>
+      grant({ userId: 'pai', extraProfiles: 1, courseRef: 'perfil-extra', ...over })
+
+    test('plano de 2 + um perfil extra = 3; + dois = 4', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(grant({ userId: 'pai', maxProfiles: 2 }))
+      repo.seed(extra())
+      expect(await service(repo).execute('pai')).toEqual({ maxProfiles: 3 })
+      repo.seed(extra())
+      expect(await service(repo).execute('pai')).toEqual({ maxProfiles: 4 })
+    })
+
+    test('soma por cima do MAIOR (planos de 2 e 4 + um extra = 5), nunca soma os planos', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(grant({ userId: 'pai', maxProfiles: 2 }))
+      repo.seed(grant({ userId: 'pai', maxProfiles: 4 }))
+      repo.seed(extra())
+      expect(await service(repo).execute('pai')).toEqual({ maxProfiles: 5 })
+    })
+
+    test('o perfil extra vencido não soma', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(grant({ userId: 'pai', maxProfiles: 2 }))
+      repo.seed(extra({ expiresAt: T('2026-01-10') }))
+      expect(await service(repo).execute('pai')).toEqual({ maxProfiles: 2 })
+    })
+
+    test('só o perfil extra, sem plano: soma 1 ao zero (não dispara o teto do legado)', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(extra())
+      expect(await service(repo, 3).execute('pai')).toEqual({ maxProfiles: 1 })
+    })
+
+    test('com o legado (sem teto): o legado de sempre + 1', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(grant({ userId: 'pai' }))
+      repo.seed(extra())
+      expect(await service(repo, 3).execute('pai')).toEqual({ maxProfiles: 4 })
+    })
+
+    test('com as vagas das oficinas: o maior entre plano e vagas + o extra', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(extra())
+      const live = new GetProfileAllowanceService(
+        repo,
+        () => NOW,
+        { defaultMaxProfiles: 1 },
+        { maxProfiles: async () => 2 },
+      )
+      expect(await live.execute('pai')).toEqual({ maxProfiles: 3 })
+    })
+
+    test('o perfil extra de outra conta não vaza', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(grant({ userId: 'pai', maxProfiles: 2 }))
+      repo.seed(grant({ userId: 'outro-pai', extraProfiles: 1 }))
+      expect(await service(repo).execute('pai')).toEqual({ maxProfiles: 2 })
     })
   })
 

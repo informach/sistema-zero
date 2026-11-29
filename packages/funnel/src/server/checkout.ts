@@ -1,3 +1,4 @@
+import { type OfferPaymentMethod, offerAllowsPaymentMethod } from '@sistemazero/core/commerce'
 import {
   PAYMENT_ORIGIN_CODE_KEY,
   PAYMENT_ORIGIN_PLACE_KEY,
@@ -359,6 +360,35 @@ function checkoutContractError(
   return jsonError('Esta oferta está temporariamente indisponível.', 503, 'OFFER_CONTRACT_MISMATCH')
 }
 
+const PAYMENT_METHOD_NAMES: Record<OfferPaymentMethod, string> = {
+  pix: 'no Pix',
+  card: 'no cartão',
+  boleto: 'no boleto',
+}
+
+/**
+ * Lote 13 (Famílias e Escolas): a oferta limita o meio de pagamento (`content.paymentMethods`)?
+ * Conferido AQUI, no servidor, antes de cotar e de criar qualquer cobrança: a página do funil e o
+ * mini checkout da conta passam por estes handlers, e o payments não conhece a oferta. Oferta sem a
+ * lista (todas as de hoje) aceita todos os meios, como antes.
+ */
+export function paymentMethodError(
+  offer: Pick<CatalogOfferView, 'slug' | 'paymentMethods'>,
+  method: OfferPaymentMethod,
+  log?: CheckoutDeps['log'],
+): Response | null {
+  if (offerAllowsPaymentMethod(offer.paymentMethods, method)) return null
+  log?.('checkout.payment_method_not_allowed', { offerSlug: offer.slug, method })
+  const only = offer.paymentMethods?.length === 1 ? offer.paymentMethods[0] : undefined
+  return jsonError(
+    only
+      ? `Esta compra é paga só ${PAYMENT_METHOD_NAMES[only]}.`
+      : `Esta compra não aceita pagamento ${PAYMENT_METHOD_NAMES[method]}.`,
+    409,
+    'PAYMENT_METHOD_NOT_ALLOWED',
+  )
+}
+
 /** A oferta escolhida é uma ASSINATURA (recorrente) com intervalo conhecido? */
 function subscriptionInterval(offer: CatalogOfferView | null): number | null {
   if (offer?.pricingMode !== 'subscription') return null
@@ -434,6 +464,8 @@ export async function preparePix(
   if (!chosen.ok) return chosen.response
   const { offerSlug, productName, productSku, offer, offerContract } = chosen
   if (!offer) return jsonError('Não foi possível validar a oferta.', 502, 'CATALOG_ERROR')
+  const methodError = paymentMethodError(offer, 'pix', deps.log)
+  if (methodError) return methodError
 
   // Assinatura à vista (Pix) SÓ existe no ANUAL: 12 meses de acesso pagos de uma
   // vez + lembrete de renovação. Mensal via Pix seria renovação manual todo mês
@@ -550,6 +582,8 @@ export async function startBoleto(request: Request, deps: CheckoutDeps): Promise
   if (!chosen.ok) return chosen.response
   const { offerSlug, productName, productSku, offer, offerContract } = chosen
   if (!offer) return jsonError('Não foi possível validar a oferta.', 502, 'CATALOG_ERROR')
+  const methodError = paymentMethodError(offer, 'boleto', deps.log)
+  if (methodError) return methodError
   const interval = subscriptionInterval(offer)
   if (offer.pricingMode === 'subscription' && interval !== 12) {
     return jsonError('Assinatura mensal é só no cartão.', 409, 'SUBSCRIPTION_CARD_ONLY')
@@ -649,6 +683,8 @@ export async function prepareCard(
   if (activeOffer.pricingMode === 'subscription') {
     return jsonError('Esta oferta é uma assinatura recorrente.', 409, 'USE_SUBSCRIPTION')
   }
+  const methodError = paymentMethodError(activeOffer, 'card', deps.log)
+  if (methodError) return methodError
 
   const charge = await resolveCharge(deps.gateway, offerSlug, c.couponCode)
   if (!charge.ok) return jsonError(charge.message, charge.status, charge.code)
@@ -748,6 +784,9 @@ export async function prepareSubscription(
   if (!interval) {
     return jsonError('Esta oferta não é uma assinatura.', 409, 'NOT_SUBSCRIPTION')
   }
+  // A assinatura recorrente é cobrada no cartão: a lista da oferta precisa aceitar o cartão.
+  const methodError = paymentMethodError(offer, 'card', deps.log)
+  if (methodError) return methodError
 
   // Quote authorizes the first charge. Recurrence always receives the undiscounted price.
   const charge = await resolveCharge(deps.gateway, offerSlug, c.couponCode)

@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { CommerceBlock, CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import type { CommerceAccess } from '../src/lib/commerce-eligibility'
 import type { SessionUser } from '../src/lib/types'
-import { type CommerceRouteDeps, createCommerceRoutes } from '../src/routes/commerce'
+import {
+  type CommerceRouteDeps,
+  createCommerceRoutes,
+  PLAN_GROUP_MANAGE_MESSAGE,
+} from '../src/routes/commerce'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 import { clearPrimaryOfferCache } from '../src/server/page-sellable'
 
@@ -605,5 +609,87 @@ describe('mini checkout da área dos pais (Lote 5, 25/11/2026)', () => {
       data: { couponCode: 'PAIS10' },
     })
     expect(q.reads.some((r) => r.includes('/quote'))).toBe(false)
+  })
+})
+
+// Lote 13 (Famílias e Escolas, 29/11/2026): um plano da família por conta, conferido no BFF.
+describe('lote 13: grupo de planos no mini checkout da área dos pais', () => {
+  const codePlan: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000013',
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código',
+    priceCents: 6990,
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000013',
+      sku: 'plano-familia-codigo',
+    },
+    content: { maxProfiles: 2, paymentMethods: ['card'] },
+  }
+  const community: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000014',
+    slug: 'comunidade-dos-criadores-mensal',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000014',
+      sku: 'comunidade-dos-criadores',
+    },
+  }
+  const fromPage = { kind: 'offer', offerRef: codePlan.slug }
+  // A matrícula do combo leva o produto do componente (a chave-mestra) e o id da oferta comprada.
+  const componentAccess = (offerId: string): CommerceAccess => ({
+    productId: '50000000-0000-4000-8000-000000000099',
+    offerId,
+    kind: 'paid',
+    expiresAt: null,
+    accessType: 'all_kids_courses',
+  })
+  test('quem tem a Comunidade não abre a compra do plano pelo código: vai a Conta com o motivo', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.addOffer(community)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess(community.slug)])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      mode: 'manage',
+      manageUrl: '/pais/conta',
+      message: PLAN_GROUP_MANAGE_MESSAGE,
+    })
+    expect(q.reads).toContain(`/catalog/offers/${community.slug}`)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(false)
+  })
+  test('um acesso de outra oferta (fora do grupo) não segura o plano; a compra segue ao funil', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess('curso-avulso')])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(true)
+  })
+  test('revisão: o acesso do MESMO plano não vira "os dois planos"; a compra do período seguinte segue ao funil', async () => {
+    const q = setup()
+    q.addOffer(codePlan)
+    q.setProduct(200, codePlan.slug)
+    q.setAccess([componentAccess(codePlan.slug)])
+    const response = await q.routes.commerce.POST(request({ action: 'inspect', origin: fromPage }))
+    expect(response.status).toBe(200)
+    const body = await response.json()
+    expect(body.message).not.toBe(PLAN_GROUP_MANAGE_MESSAGE)
+    expect(q.calls.some((c) => c.path === '/funnel/internal/commerce/inspect')).toBe(true)
+  })
+  test('fora do grupo o BFF nem lê a oferta de cada acesso', async () => {
+    const q = setup()
+    q.addOffer(community)
+    q.setAccess([componentAccess('curso-avulso')])
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' } }),
+    )
+    expect(response.status).toBe(200)
+    expect(q.reads.some((r) => r === '/catalog/offers/curso-avulso')).toBe(false)
   })
 })

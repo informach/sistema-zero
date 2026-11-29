@@ -1,20 +1,33 @@
+import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import { z } from 'zod'
 import type { GatewayClient } from '../lib/gateway-client'
+import { type AccessOfferSkus, otherFamilyPlanInAccess } from './member-commerce-plan-group'
 import type { MemberCommerceUnit } from './member-commerce-store'
 
 const stateSchema = z.object({ status: z.string() })
 const accessSchema = z.object({
   items: z.array(
-    z.object({ productId: z.string().nullable(), kind: z.enum(['gift', 'manual', 'paid']) }),
+    z.object({
+      productId: z.string().nullable(),
+      offerId: z.string().nullable().optional(),
+      kind: z.enum(['gift', 'manual', 'paid']),
+    }),
   ),
 })
-/** Executado sob lock de conta/produto. Falha de leitura conserva a reivindicação. */
+/**
+ * Executado sob lock de conta/produto (ou de conta/GRUPO de planos, lote 13). Falha de leitura
+ * conserva a reivindicação. No grupo de planos, a reivindicação também fica enquanto a conta tem
+ * acesso vindo do OUTRO plano do grupo (o mesmo plano segue a regra de antes). O SKU da oferta de
+ * cada acesso chega PRONTO em `offerSkus` (`resolveAccessOfferSkus`, lido antes da trava: nada de
+ * catálogo aqui dentro). Sem como saber, `'unavailable'`: quem chama não cobra e não libera.
+ */
 export async function canReleaseProductClaim(
   unit: MemberCommerceUnit,
   gateway: GatewayClient,
   accountId: string,
-  productId: string,
-): Promise<boolean> {
+  product: { id: string; sku: string },
+  offerSkus: AccessOfferSkus | null = null,
+): Promise<boolean | 'unavailable'> {
   if (!unit.claim) return true
   const lead = await unit.repo.getLead(unit.claim.leadId)
   if (!lead || lead.buyerUserId !== accountId) return false
@@ -38,9 +51,13 @@ export async function canReleaseProductClaim(
     return false
   const facts = await gateway.getCommerceAccess(accountId)
   const access = accessSchema.safeParse(facts.body)
-  return (
-    facts.status === 200 &&
-    access.success &&
-    !access.data.items.some((item) => item.productId === productId && item.kind !== 'gift')
-  )
+  if (facts.status !== 200 || !access.success) return false
+  if (access.data.items.some((item) => item.productId === product.id && item.kind !== 'gift'))
+    return false
+  if (familyPlanGroupOf(product.sku)) {
+    const other = otherFamilyPlanInAccess(access.data.items, offerSkus, product.sku)
+    if (other === null) return 'unavailable'
+    return !other
+  }
+  return true
 }

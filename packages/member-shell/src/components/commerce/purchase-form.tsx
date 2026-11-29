@@ -21,14 +21,18 @@ import type { CommerceAddress, PurchaseView } from '../../lib/commerce'
 import {
   accessText,
   annualSavingsCents,
+  cardAllowed,
   guaranteeText,
   intervalText,
   isRecurring,
   money,
   oneTimeItemLabel,
   payButtonText,
-  perMonthCents,
+  paymentMethodNote,
   pixAllowed,
+  pixNoteText,
+  planChoiceNote,
+  planMonths,
   planName,
   planShortName,
   profilesText,
@@ -243,7 +247,13 @@ export function PurchaseForm({
   const offer = view.offer
   const recurring = isRecurring(offer)
   const canPix = pixAllowed(offer)
-  const [method, setMethod] = useState<'pix' | 'card'>(canPix ? 'pix' : 'card')
+  // Lote 13: a oferta pode limitar o meio (o plano de 6 meses só no Pix). O servidor confere.
+  const canCard = cardAllowed(offer)
+  const paymentNote = paymentMethodNote(offer)
+  const [chosenMethod, setMethod] = useState<'pix' | 'card'>(canPix ? 'pix' : 'card')
+  // Nunca fica escolhido um meio que esta oferta não aceita (o Pix no mensal, o cartão nos 6 meses).
+  const method: 'pix' | 'card' =
+    chosenMethod === 'pix' ? (canPix ? 'pix' : 'card') : canCard ? 'card' : 'pix'
   const [contact, setContact] = useState(view.contact)
   const [birth, setBirth] = useState(view.birth)
   const [address, setAddress] = useState(view.address ?? emptyAddress)
@@ -263,9 +273,12 @@ export function PurchaseForm({
   const [applying, setApplying] = useState(false)
   const submitting = useRef(false)
   const total = coupon?.finalPriceCents ?? offer.priceCents
-  const plans = [...(view.plans ?? [])].sort(
-    (a, b) => (b.billingIntervalMonths ?? 0) - (a.billingIntervalMonths ?? 0),
-  )
+  // O plano mais longo primeiro (o anual antes do mensal, os 6 meses antes do mensal).
+  const plans = [...(view.plans ?? [])].sort((a, b) => planMonths(b) - planMonths(a))
+  // A escolha é de PLANO: só aparece quando um dos dois é assinatura (o mensal e o anual, ou o mensal
+  // e os 6 meses do plano pelo código). Duas compras avulsas ligadas pelo alternador seguem sem ela,
+  // como antes do lote 13 (os cursos avulsos também têm prazo fixo, por isso o prazo não decide).
+  const showPlanChoice = plans.length > 1 && plans.some(isRecurring)
   const savings = annualSavingsCents(plans)
   const allowsCoupon = !recurring && offer.content?.allowsCoupon === true && Boolean(onQuote)
   const installmentsMax = offer.installmentsMax ?? 1
@@ -416,7 +429,7 @@ export function PurchaseForm({
         onSubmit={submit}
         className="flex min-w-0 flex-[999_1_440px] flex-col gap-[22px] px-7 py-6 max-[480px]:px-4"
       >
-        {recurring && plans.length > 1 ? (
+        {showPlanChoice ? (
           <div className="flex flex-col gap-2.5">
             <SectionTitle id={`${id}-plano`}>Escolha o plano</SectionTitle>
             <div
@@ -449,9 +462,7 @@ export function PurchaseForm({
                       <span className="text-muted-foreground"> {intervalText(plan)}</span>
                     </span>
                     <span className="text-muted-foreground text-[13px]">
-                      {annual
-                        ? `${money(perMonthCents(plan))} por mês · Pix à vista ou cartão`
-                        : 'Renovação automática no cartão'}
+                      {planChoiceNote(plan)}
                     </span>
                   </ChoiceButton>
                 )
@@ -546,7 +557,7 @@ export function PurchaseForm({
             </ChoiceButton>
             <ChoiceButton
               checked={method === 'card'}
-              disabled={working}
+              disabled={!canCard || working}
               onClick={() => setMethod('card')}
               className="h-[52px]"
             >
@@ -554,16 +565,12 @@ export function PurchaseForm({
               Cartão de crédito
             </ChoiceButton>
           </div>
-          {!canPix ? (
-            <p className="m-0 text-muted-foreground text-[13px]">
-              No plano mensal o pagamento é só no cartão, porque a renovação é automática.
-            </p>
+          {paymentNote ? (
+            <p className="m-0 text-muted-foreground text-[13px]">{paymentNote}</p>
           ) : null}
           {method === 'pix' ? (
             <p className="m-0 rounded-2xl border border-border border-dashed px-3.5 py-3 text-muted-foreground text-sm">
-              {recurring
-                ? 'O QR Code aparece no próximo passo. No anual pelo Pix, você paga o ano à vista, sem renovação automática.'
-                : 'O QR Code aparece no próximo passo. O curso abre assim que o Pix cair, em poucos segundos.'}
+              {pixNoteText(offer)}
             </p>
           ) : (
             <div className="flex flex-col gap-2.5">

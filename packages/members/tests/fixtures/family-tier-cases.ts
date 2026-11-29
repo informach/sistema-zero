@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import {
   CODE_PLAN_PRODUCT_SKU,
+  EXTRA_PROFILE_PRODUCT_SKU,
   type FamilyTier,
   INSTITUTION_SOURCE_PREFIX,
 } from '@sistemazero/core/family-tier'
@@ -166,6 +167,14 @@ function offers(): ResolvedOffer[] {
     // Lote 13: as duas ofertas do plano pelo código seguem a convenção `<SKU>-<período>`.
     offer(`${CODE_PLAN_PRODUCT_SKU}-mensal`, codePlan()),
     offer(`${CODE_PLAN_PRODUCT_SKU}-6-meses`, codePlan()),
+    // Lote 13: o perfil extra (o seed do catálogo: produto `service`, chave `perfil-extra`, SOMA 1).
+    offer('perfil-extra-mensal', [
+      item(
+        EXTRA_PROFILE_PRODUCT_SKU,
+        { accessType: 'community', courseRef: 'perfil-extra', extraProfiles: 1 },
+        { primary: true, kind: 'service' },
+      ),
+    ]),
   ]
 }
 
@@ -220,6 +229,8 @@ const codePlanMonthly: Step = ({ buy }) =>
   buy(`${CODE_PLAN_PRODUCT_SKU}-mensal`, { subscription: { intervalMonths: 1 } })
 const kidsCommunityMonthly: Step = ({ buy }) =>
   buy('comunidade-dos-criadores-mensal', { subscription: { intervalMonths: 1 } })
+const extraProfileMonthly: Step = ({ buy }) =>
+  buy('perfil-extra-mensal', { subscription: { intervalMonths: 1 } })
 
 interface CaseSpec {
   name: string
@@ -588,6 +599,39 @@ const SPECS: CaseSpec[] = [
         buy('comunidade-dos-criadores-adulto-mensal', { subscription: { intervalMonths: 1 } }),
     ],
     today: { kids: true, adult: true },
+    tier: 'completo',
+  },
+  // ── Lote 13: o perfil extra é NEUTRO (soma uma criança e não abre nada) ──────────────────
+  {
+    name: 'só o perfil extra (sem plano)',
+    source: 'lote 13: perfil-extra-mensal (produto service, chave perfil-extra, extraProfiles 1)',
+    kind: 'new',
+    steps: [extraProfileMonthly],
+    today: NONE,
+    tier: 'nenhum',
+  },
+  {
+    name: 'plano pelo código + perfil extra (o terceiro filho não abre Arquipélago, ranking nem Mural)',
+    source: 'lote 13: regra 5 com o plano pelo código',
+    kind: 'new',
+    steps: [codePlanMonthly, extraProfileMonthly],
+    today: KIDS,
+    tier: 'plano-pelo-codigo',
+  },
+  {
+    name: 'instituição + perfil extra',
+    source: 'lote 13: o perfil extra não muda o degrau da instituição',
+    kind: 'new',
+    steps: [institution, extraProfileMonthly],
+    today: KIDS,
+    tier: 'instituicao',
+  },
+  {
+    name: 'Comunidade de R$ 97 + perfil extra (continua completo)',
+    source: 'lote 13: regra 5 com o plano de R$ 97',
+    kind: 'new',
+    steps: [kidsCommunityMonthly, extraProfileMonthly],
+    today: KIDS,
     tier: 'completo',
   },
   {

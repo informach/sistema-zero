@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/members
 
+## Perfil extra soma ao teto e é neutro no degrau (29/11/2026, Famílias e Escolas, lote 13)
+
+- `FulfillmentSpec.extraProfiles?` (`domain/entitlement/fulfillment.ts`, `extraProfilesOf`): vem do
+  catálogo (`content.extraProfiles` da oferta `perfil-extra-mensal`, injetado no item primário) e o
+  `catalog-http.gateway` só guarda inteiro positivo. Congelado no snapshot como o `maxProfiles`.
+- `GetProfileAllowanceService`: as matrículas ativas COM `extraProfiles` saem da regra de sempre
+  (MAX dos `maxProfiles`, padrão legado, curso para pais, assentos vivos) e SOMAM por cima:
+  `teto = base + Σ extraProfiles`. Comunidade (2) + um perfil extra = 3; dois = 4; legado 3 + 1 = 4;
+  perfil extra sozinho = 1 (a base sem matrícula Kids é 0). Expirada não conta.
+  `tests/unit/profile-allowance.test.ts` segue travando o teto da Comunidade.
+- Degrau: o SKU `perfil-extra` é neutro (`FAMILY_TIER_NEUTRAL_PRODUCT_SKUS` do core). O espelho SQL
+  do ranking (`countsAsOtherEntitlement`, `gamification.repository.ts`) ganhou o
+  `notInArray(sku, ...)`. Casos novos em `tests/fixtures/family-tier-cases.ts` (só perfil extra,
+  e junto do plano pelo código, da instituição e da Comunidade), conferidos também no Postgres real
+  por `tests/db/ranking-sql.test.ts`.
+- Comprar o SEGUNDO perfil extra hoje esbarra na trava de "mesmo produto" do mini checkout: a
+  quantidade é decisão do lote 15.
+
 ## O degrau da família e as travas (29/11/2026, Famílias e Escolas, lote 12)
 
 A régua é a do core (`@sistemazero/core/family-tier`), sempre pela CONTA (o perfil Kids herda a

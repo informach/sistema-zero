@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import { clearOfferCache } from '../../src/server/catalog'
 import { handleMemberCommerce, type MemberCommerceDeps } from '../../src/server/member-commerce'
+import { commerceClaimKey } from '../../src/server/member-commerce-plan-group'
 import type {
   MemberCheckout,
   MemberCommerceStore,
@@ -181,7 +182,7 @@ function setup() {
       c.dispatchPlan = null
       c.attemptPhase = 'rejected'
       c.cardAttemptId = crypto.randomUUID()
-      const key = `${account}:${c.presentation.offer.product.id}`
+      const key = `${account}:${commerceClaimKey(c.presentation.offer.product)}`
       if (claims.get(key)?.checkoutId === id) claims.delete(key)
     },
     async clearRecordedPlan(id, account, planId) {
@@ -1150,5 +1151,285 @@ describe('mini checkout da área dos pais (Lote 5, 25/11/2026)', () => {
     expect(second.checkoutId).not.toBe(first.checkoutId)
     const again = await (await handleMemberCommerce(request(fromCourse), 'inspect', deps)).json()
     expect(again.checkoutId).toBe(first.checkoutId)
+  })
+})
+
+// Lote 13 (Famílias e Escolas, 29/11/2026): a trava da compra da conta é do GRUPO de planos (o plano
+// pelo código e a Comunidade Kids nunca ficam em andamento juntos) e o meio de pagamento da oferta
+// vale no servidor também pelo mini checkout.
+describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => {
+  beforeEach(() => clearOfferCache())
+  const ADDRESS = {
+    street: 'Rua das Flores',
+    number: '100',
+    neighborhood: 'Centro',
+    zipcode: '01001000',
+    city: 'São Paulo',
+    state: 'SP',
+  }
+  const contactData = { cpf: '52998224725', telefone: '11988887777' }
+  const pixData = { method: 'pix', acceptedTerms: true, termsVersion: 'qa', contact: contactData }
+  const cardSubscriptionData = {
+    method: 'card',
+    acceptedTerms: true,
+    termsVersion: 'qa',
+    token: 'token',
+    brand: 'visa',
+    last4: '1111',
+    contact: contactData,
+    birth: '1990-05-10',
+    address: ADDRESS,
+  }
+  const codePlan: CommerceCatalogOffer = {
+    ...offer,
+    id: '20000000-0000-4000-8000-000000000013',
+    slug: 'plano-familia-codigo-6-meses',
+    name: 'Plano da família pelo código · 6 meses',
+    priceCents: 39900,
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+    product: {
+      ...offer.product,
+      id: '30000000-0000-4000-8000-000000000013',
+      sku: 'plano-familia-codigo',
+      kind: 'bundle',
+    },
+    content: { paymentMethods: ['pix'], maxProfiles: 2 },
+  }
+  const community: CommerceCatalogOffer = {
+    ...offer,
+    id: '20000000-0000-4000-8000-000000000014',
+    slug: 'comunidade-dos-criadores-mensal',
+    name: 'Comunidade dos Criadores',
+    priceCents: 9700,
+    pricingMode: 'subscription',
+    billingIntervalMonths: 1,
+    accessMode: 'billing_cycle',
+    accessDurationValue: null,
+    accessDurationUnit: null,
+    product: {
+      ...offer.product,
+      id: '30000000-0000-4000-8000-000000000014',
+      sku: 'comunidade-dos-criadores',
+      kind: 'bundle',
+    },
+    content: { maxProfiles: 2 },
+  }
+  const asInput = (target: CommerceCatalogOffer) => ({
+    ...input,
+    offerRef: target.slug,
+    origin: { kind: 'promotion', offerRef: target.slug },
+  })
+  function plansSetup() {
+    const ctx = setup()
+    const byRef = new Map<string, CommerceCatalogOffer>()
+    for (const target of [codePlan, community]) {
+      byRef.set(target.slug, target)
+      byRef.set(target.id, target)
+    }
+    const failing = new Set<string>()
+    ctx.gw.gateway.getOffer = async (ref) =>
+      failing.has(ref)
+        ? { status: 503, body: null }
+        : byRef.has(ref)
+          ? { status: 200, body: byRef.get(ref) }
+          : { status: 404, body: null }
+    ctx.gw.setOfferConfig(codePlan.slug, {
+      priceCents: 39900,
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
+    })
+    ctx.gw.setOfferConfig(community.slug, {
+      priceCents: 9700,
+      pricingMode: 'subscription',
+      billingIntervalMonths: 1,
+    })
+    return { ...ctx, failing }
+  }
+  async function inspect(deps: MemberCommerceDeps, target: CommerceCatalogOffer) {
+    return (await handleMemberCommerce(request(asInput(target)), 'inspect', deps)).json()
+  }
+  function pay(
+    deps: MemberCommerceDeps,
+    target: CommerceCatalogOffer,
+    checkoutId: string,
+    data: Record<string, unknown>,
+  ) {
+    return handleMemberCommerce(request({ ...asInput(target), checkoutId, data }), 'pay', deps)
+  }
+
+  test('o Pix do plano pelo código em andamento segura a Comunidade com 409, sem devolver a compra do outro plano', async () => {
+    const { deps, gw } = plansSetup()
+    const a = await inspect(deps, codePlan)
+    const b = await inspect(deps, community)
+    expect((await pay(deps, codePlan, a.checkoutId, pixData)).status).toBe(200)
+    expect(gw.calls.create).toHaveLength(1)
+    const originsBefore = (await deps.store.owned(a.checkoutId, accountId))?.originKeys
+    // A Comunidade acha a compra do OUTRO plano em andamento: nada é cobrado, a resposta é um 409
+    // simples e o checkout do plano pelo código não volta à tela nem ganha a origem da Comunidade.
+    const blocked = await pay(deps, community, b.checkoutId, cardSubscriptionData)
+    expect(blocked.status).toBe(409)
+    const body = (await blocked.json()) as { checkoutId?: string; error: { code: string } }
+    expect(body.error.code).toBe('PAYMENT_IN_PROGRESS')
+    expect(body.checkoutId).toBeUndefined()
+    expect(gw.calls.createSubscription).toHaveLength(0)
+    expect((await deps.store.owned(a.checkoutId, accountId))?.originKeys).toEqual(originsBefore)
+    expect(originsBefore?.some((key) => key.includes(community.slug))).toBe(false)
+    // O Pix venceu: a trava sai e a Comunidade é cobrada.
+    gw.setStatus('EXPIRED')
+    expect((await pay(deps, community, b.checkoutId, cardSubscriptionData)).status).toBe(200)
+    expect(gw.calls.createSubscription).toHaveLength(1)
+  })
+
+  test('o MESMO produto em andamento continua devolvendo a compra que tem a vez, como antes do lote', async () => {
+    const { deps, gw } = plansSetup()
+    const sixMonths = codePlan
+    const monthly: CommerceCatalogOffer = {
+      ...codePlan,
+      id: '20000000-0000-4000-8000-000000000015',
+      slug: 'plano-familia-codigo-mensal',
+      priceCents: 6990,
+      pricingMode: 'subscription',
+      billingIntervalMonths: 1,
+      accessMode: 'billing_cycle',
+      accessDurationValue: null,
+      accessDurationUnit: null,
+      content: { paymentMethods: ['card'], maxProfiles: 2 },
+    }
+    const byRef = new Map<string, CommerceCatalogOffer>(
+      [sixMonths, monthly, community].flatMap((o) => [
+        [o.slug, o],
+        [o.id, o],
+      ]),
+    )
+    gw.gateway.getOffer = async (ref) =>
+      byRef.has(ref) ? { status: 200, body: byRef.get(ref) } : { status: 404, body: null }
+    gw.setOfferConfig(monthly.slug, {
+      priceCents: 6990,
+      pricingMode: 'subscription',
+      billingIntervalMonths: 1,
+    })
+    const a = await inspect(deps, sixMonths)
+    const b = await inspect(deps, monthly)
+    expect((await pay(deps, sixMonths, a.checkoutId, pixData)).status).toBe(200)
+    const back = await pay(deps, monthly, b.checkoutId, cardSubscriptionData)
+    expect(await back.json()).toMatchObject({ checkoutId: a.checkoutId })
+    expect(gw.calls.createSubscription).toHaveLength(0)
+    // As origens das ofertas do mesmo produto se juntam na compra que tem a vez (como antes).
+    const keys = (await deps.store.owned(a.checkoutId, accountId))?.originKeys ?? []
+    expect(keys.some((key) => key.includes(monthly.slug))).toBe(true)
+  })
+
+  test('o mesmo plano pago e entregue não segura o período seguinte (6 meses no Pix, depois o mensal)', async () => {
+    const { deps, gw, state } = plansSetup()
+    const monthly: CommerceCatalogOffer = {
+      ...codePlan,
+      id: '20000000-0000-4000-8000-000000000016',
+      slug: 'plano-familia-codigo-mensal',
+      priceCents: 6990,
+      pricingMode: 'subscription',
+      billingIntervalMonths: 1,
+      accessMode: 'billing_cycle',
+      accessDurationValue: null,
+      accessDurationUnit: null,
+      content: { paymentMethods: ['card'], maxProfiles: 2 },
+    }
+    const byRef = new Map<string, CommerceCatalogOffer>(
+      [codePlan, monthly, community].flatMap((o) => [
+        [o.slug, o],
+        [o.id, o],
+      ]),
+    )
+    gw.gateway.getOffer = async (ref) =>
+      byRef.has(ref) ? { status: 200, body: byRef.get(ref) } : { status: 404, body: null }
+    gw.setOfferConfig(monthly.slug, {
+      priceCents: 6990,
+      pricingMode: 'subscription',
+      billingIntervalMonths: 1,
+    })
+    const a = await inspect(deps, codePlan)
+    const b = await inspect(deps, monthly)
+    await pay(deps, codePlan, a.checkoutId, pixData)
+    gw.setStatus('PAID')
+    const lead = [...state.leads.values()].find((l) => l.paymentId)
+    if (!lead) throw new Error('lead sem pagamento')
+    lead.paidAt = new Date()
+    lead.membersGrantedAt = new Date()
+    // A matrícula do plano de 6 meses (produto do componente, oferta do MESMO plano).
+    gw.gateway.getCommerceAccess = async () => ({
+      status: 200,
+      body: {
+        items: [
+          { productId: '30000000-0000-4000-8000-0000000000aa', offerId: codePlan.id, kind: 'paid' },
+        ],
+      },
+    })
+    expect((await pay(deps, monthly, b.checkoutId, cardSubscriptionData)).status).toBe(200)
+    expect(gw.calls.createSubscription).toHaveLength(1)
+  })
+
+  test('com o plano pago e entregue, a trava só sai quando a conta não tem mais plano do grupo', async () => {
+    const { deps, gw, state, failing } = plansSetup()
+    const a = await inspect(deps, codePlan)
+    const b = await inspect(deps, community)
+    await pay(deps, codePlan, a.checkoutId, pixData)
+    gw.setStatus('PAID')
+    const lead = [...state.leads.values()].find((l) => l.paymentId)
+    if (!lead) throw new Error('lead sem pagamento')
+    lead.paidAt = new Date()
+    lead.membersGrantedAt = new Date()
+    // A matrícula do plano leva o produto do COMPONENTE (a chave-mestra); o plano vem da oferta.
+    const component = '30000000-0000-4000-8000-0000000000aa'
+    gw.gateway.getCommerceAccess = async () => ({
+      status: 200,
+      body: { items: [{ productId: component, offerId: codePlan.id, kind: 'paid' }] },
+    })
+    const other = await pay(deps, community, b.checkoutId, cardSubscriptionData)
+    expect(other.status).toBe(409)
+    expect(((await other.json()) as { error: { code: string } }).error.code).toBe(
+      'PAYMENT_IN_PROGRESS',
+    )
+    // Catálogo fora: a reivindicação fica e nada é cobrado (503, falha fechada).
+    failing.add(codePlan.id)
+    const dark = await pay(deps, community, b.checkoutId, cardSubscriptionData)
+    expect(dark.status).toBe(503)
+    expect(((await dark.json()) as { error: { code: string } }).error.code).toBe(
+      'CATALOG_UNAVAILABLE',
+    )
+    expect(gw.calls.createSubscription).toHaveLength(0)
+    failing.delete(codePlan.id)
+    // A matrícula de um presente não segura; sem plano na conta, a Comunidade é cobrada.
+    gw.gateway.getCommerceAccess = async () => ({
+      status: 200,
+      body: { items: [{ productId: component, offerId: codePlan.id, kind: 'gift' }] },
+    })
+    expect((await pay(deps, community, b.checkoutId, cardSubscriptionData)).status).toBe(200)
+    expect(gw.calls.createSubscription).toHaveLength(1)
+  })
+
+  test('a oferta de 6 meses só no Pix recusa o cartão pelo mini checkout, sem cobrança nem reivindicação', async () => {
+    const { deps, gw } = plansSetup()
+    const a = await inspect(deps, codePlan)
+    const card = {
+      method: 'card',
+      acceptedTerms: true,
+      termsVersion: 'qa',
+      token: 'token',
+      brand: 'visa',
+      last4: '1111',
+      installments: 1,
+      contact: contactData,
+    }
+    const refused = await pay(deps, codePlan, a.checkoutId, card)
+    expect(refused.status).toBe(409)
+    expect(((await refused.json()) as { error: { code: string } }).error.code).toBe(
+      'PAYMENT_METHOD_NOT_ALLOWED',
+    )
+    expect(gw.calls.create).toHaveLength(0)
+    // Nada ficou preso: o Pix da mesma compra passa.
+    expect((await pay(deps, codePlan, a.checkoutId, pixData)).status).toBe(200)
+    expect(gw.calls.create).toHaveLength(1)
   })
 })

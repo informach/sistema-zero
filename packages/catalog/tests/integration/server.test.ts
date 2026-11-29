@@ -191,6 +191,118 @@ describe('catalog HTTP', () => {
     expect(await pub.json()).toMatchObject({ content: { pageSellable: true } })
   })
 
+  // Lote 13 (Famílias e Escolas): meio de pagamento limitado e o perfil extra que SOMA ao teto.
+  describe('lote 13: meios de pagamento e perfil extra na oferta', () => {
+    async function productWith(built: ReturnType<typeof build>) {
+      return built.createProduct.execute({
+        audience: 'kids',
+        kind: 'ebook',
+        status: 'active',
+        sku: 'meios-pagamento',
+        slug: 'meios-pagamento',
+        name: 'Plano',
+        fulfillment: { accessType: 'all_kids_courses' },
+      })
+    }
+    const offerBody = (productId: string, over: Record<string, unknown> = {}) => ({
+      productId,
+      code: 'meios-6m',
+      slug: 'meios-6m',
+      name: 'Plano 6 meses',
+      priceCents: 39900,
+      pricingMode: 'one_time',
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
+      status: 'active',
+      ...over,
+    })
+
+    it('o campo sobrevive ao DTO e volta na leitura pública; meio desconhecido é 400', async () => {
+      const built = build()
+      const product = await productWith(built)
+      const created = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: offerBody(product.id, { content: { paymentMethods: ['pix'], maxProfiles: 2 } }),
+        }),
+      )
+      expect(created.status).toBe(201)
+      const pub = await built.app.handle(req('GET', '/catalog/offers/meios-6m'))
+      expect(await pub.json()).toMatchObject({
+        content: { paymentMethods: ['pix'], maxProfiles: 2 },
+      })
+      for (const paymentMethods of [['dinheiro'], [], ['pix', 'pix']]) {
+        const bad = await built.app.handle(
+          req('POST', '/catalog/offers', {
+            headers: ADMIN,
+            body: offerBody(product.id, {
+              code: 'meios-x',
+              slug: 'meios-x',
+              content: { paymentMethods },
+            }),
+          }),
+        )
+        expect(bad.status).toBe(400)
+      }
+    })
+
+    it('assinatura mensal sem o cartão na lista é recusada (ninguém conseguiria pagar)', async () => {
+      const built = build()
+      const product = await productWith(built)
+      const res = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: {
+            productId: product.id,
+            code: 'meios-mensal',
+            slug: 'meios-mensal',
+            name: 'Mensal',
+            priceCents: 6990,
+            pricingMode: 'subscription',
+            billingIntervalMonths: 1,
+            status: 'active',
+            content: { paymentMethods: ['pix'] },
+          },
+        }),
+      )
+      expect(res.status).toBe(400)
+    })
+
+    it('extraProfiles vai ao fulfillment do primário; junto do maxProfiles é recusado', async () => {
+      const built = build()
+      const product = await productWith(built)
+      const ok = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: offerBody(product.id, { content: { extraProfiles: 1 } }),
+        }),
+      )
+      expect(ok.status).toBe(201)
+      const ent = await built.app.handle(req('GET', '/catalog/offers/meios-6m/entitlements'))
+      const { items } = (await ent.json()) as {
+        items: {
+          isPrimary: boolean
+          fulfillment: { extraProfiles?: number; maxProfiles?: number }
+        }[]
+      }
+      const primary = items.find((i) => i.isPrimary)
+      expect(primary?.fulfillment.extraProfiles).toBe(1)
+      expect(primary?.fulfillment.maxProfiles).toBeUndefined()
+      const both = await built.app.handle(
+        req('POST', '/catalog/offers', {
+          headers: ADMIN,
+          body: offerBody(product.id, {
+            code: 'meios-ambos',
+            slug: 'meios-ambos',
+            content: { extraProfiles: 1, maxProfiles: 2 },
+          }),
+        }),
+      )
+      expect(both.status).toBe(400)
+    })
+  })
+
   it('cards do Início respeitam público, disponibilidade, publicação e local configurado', async () => {
     const { app, createProduct, createOffer } = build()
     for (const audience of ['kids', 'adult'] as const) {

@@ -46,6 +46,43 @@ export const FAMILY_TIER_NEUTRAL_COMMUNITY_REFS = [
 ] as const
 
 /**
+ * SKU do PERFIL EXTRA (lote 13): a assinatura de R$ 39,90 por mês que soma uma criança ao teto da
+ * conta (regra 5). O produto não é combo, então toda matrícula dele leva este SKU no snapshot.
+ */
+export const EXTRA_PROFILE_PRODUCT_SKU = 'perfil-extra'
+
+/**
+ * Produtos NEUTROS na régua, pelo SKU do snapshot (lote 13). O perfil extra só soma uma criança ao
+ * teto: sozinho ou junto do plano pelo código, ele não abre Arquipélago, ranking geral nem Mural.
+ * Contado como "outra matrícula", daria o degrau completo a quem tem o plano pelo código e um
+ * terceiro filho.
+ */
+export const FAMILY_TIER_NEUTRAL_PRODUCT_SKUS = [EXTRA_PROFILE_PRODUCT_SKU] as const
+
+/** SKU do plano de R$ 97 (a Comunidade dos Criadores Kids). */
+export const COMMUNITY_KIDS_PRODUCT_SKU = 'comunidade-dos-criadores'
+
+/**
+ * O GRUPO DE PLANOS da família (lote 13, regra 1: "nunca dois planos"). A conta compra um produto
+ * do grupo por vez, com qualquer oferta dele (mensal, anual, 6 meses): o funil e o mini checkout
+ * travam a compra pelo grupo, não pelo produto. O perfil extra não é plano e fica fora. Trocar de
+ * plano (cancelar um e assinar o outro) é do lote 15.
+ */
+export const FAMILY_PLAN_GROUP = 'plano-da-familia'
+export type FamilyPlanGroup = typeof FAMILY_PLAN_GROUP
+
+/** Os produtos do grupo, pelo SKU do produto da OFERTA (o combo, nunca o componente). */
+export const FAMILY_PLAN_PRODUCT_SKUS = [COMMUNITY_KIDS_PRODUCT_SKU, CODE_PLAN_PRODUCT_SKU] as const
+
+/** O grupo de planos do produto, ou `null` quando o produto não é um plano da família. */
+export function familyPlanGroupOf(productSku: string | null | undefined): FamilyPlanGroup | null {
+  return typeof productSku === 'string' &&
+    (FAMILY_PLAN_PRODUCT_SKUS as readonly string[]).includes(productSku)
+    ? FAMILY_PLAN_GROUP
+    : null
+}
+
+/**
  * O degrau da conta:
  * - `nenhum`: sem matrícula que conte (nenhuma ativa, ou só as neutras);
  * - `instituicao`: só matrículas pagas pela instituição;
@@ -100,6 +137,11 @@ export function familyTierOrigin(entitlement: FamilyTierEntitlement): FamilyTier
     entitlement.accessType === 'community' &&
     entitlement.courseRef !== null &&
     (FAMILY_TIER_NEUTRAL_COMMUNITY_REFS as readonly string[]).includes(entitlement.courseRef)
+  )
+    return 'neutra'
+  if (
+    entitlement.productSku !== null &&
+    (FAMILY_TIER_NEUTRAL_PRODUCT_SKUS as readonly string[]).includes(entitlement.productSku)
   )
     return 'neutra'
   return 'outra'

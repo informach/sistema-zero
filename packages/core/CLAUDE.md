@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/core
 
+## Catálogo e compra: grupo de planos, perfil extra e meio de pagamento (29/11/2026, Famílias e Escolas, lote 13)
+
+- `@sistemazero/core/family-tier`: `EXTRA_PROFILE_PRODUCT_SKU` (`perfil-extra`) e
+  `FAMILY_TIER_NEUTRAL_PRODUCT_SKUS`: o perfil extra é NEUTRO na régua (sozinho dá `NONE`, junto do
+  plano pelo código continua `plano-pelo-codigo`; não abre Arquipélago, ranking nem Mural). O
+  espelho SQL do members exclui os mesmos SKUs. O GRUPO de planos mora aqui, uma vez só:
+  `FAMILY_PLAN_GROUP` (`plano-da-familia`), `FAMILY_PLAN_PRODUCT_SKUS` (`comunidade-dos-criadores`
+  e `plano-familia-codigo`; o perfil extra fica fora) e `familyPlanGroupOf(sku)` (o grupo ou
+  `null`). Funil e member-shell travam por ele ("nunca dois planos"); trocar de plano é do lote 15.
+- `@sistemazero/core/commerce`: `OFFER_PAYMENT_METHODS` (`pix|card|boleto`),
+  `isOfferPaymentMethodList` (1 a 3, sem repetir, só conhecidos) e `offerAllowsPaymentMethod(lista,
+  meio)` (lista ausente = todos). `CommerceCatalogOfferSchema.content` ganhou `paymentMethods?` (sem
+  repetir, pela mesma `isOfferPaymentMethodList`) e `extraProfiles?` (1 a `OFFER_MAX_EXTRA_PROFILES`
+  = 10, o teto que o catálogo também usa). ⚠️ O navegador não importa VALOR deste subpath (o `commerce-copy` do member-shell
+  repete a régua só com tipos, para o zod não ir ao bundle).
+- Testes: `tests/family-tier.test.ts` (bloco do lote 13) e `tests/commerce-payment-methods.test.ts`.
+
 ## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
 
 Subpath novo `@sistemazero/core/family-tier` (registrado no `package.json`): a régua PURA do

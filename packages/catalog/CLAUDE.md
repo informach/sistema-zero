@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Plano pelo código, perfil extra e meio de pagamento da oferta (29/11/2026, Famílias e Escolas, lote 13)
+
+- **Seed** (`scripts/catalog-seed-definitions.ts`, 22 produtos e 16 ofertas): combo
+  `plano-familia-codigo` (kids, molde da Comunidade Kids: chave-mestra `todos-os-cursos-kids`
+  `isPrimary` + Estúdio, Pensa, Pinta e Molda; SEM Clube e SEM Mural; os cursos para pais vêm pela
+  chave-mestra) com as irmãs `plano-familia-codigo-mensal` (assinatura R$ 69,90/mês,
+  `maxProfiles: 2`, `paymentMethods: ['card']`) e `plano-familia-codigo-6-meses` (avulsa R$ 399,
+  `fixed` 6 meses, `maxProfiles: 2`, `paymentMethods: ['pix']`), ligadas por `altOffer`, garantia 7.
+  Produto `perfil-extra` (kids, `kind: 'service'`, entrega `community` courseRef `perfil-extra`) e a
+  oferta `perfil-extra-mensal` (assinatura R$ 39,90/mês, `extraProfiles: 1`, `paymentMethods:
+  ['card']`). Nenhuma tem `pageSellable` nem é principal de produto: nada as vende até o lote 14. O
+  seed só cria o que falta (as ofertas de hoje ficam iguais; `catalog-seed.test.ts` congela preço,
+  intervalo, perfis e meios das 13 ofertas anteriores e os 7 componentes da Comunidade).
+- **`content.paymentMethods`** (opcional, JSONB, sem migração): limita o meio de pagamento; ausente =
+  todos. O agregado (`assertProfilesAndPaymentMethods`, no create e no `updateDetails` consolidado)
+  recusa lista inválida, lista sem Pix nem cartão (só boleto não se paga em tela nenhuma) e
+  assinatura não anual sem `card` (a renovação é no cartão). DTO:
+  `t.UnionEnum(OFFER_PAYMENT_METHODS)`. Quem COBRA a regra é o funil (`paymentMethodError`).
+- **`content.extraProfiles`** (1..`MAX_EXTRA_PROFILES_PER_OFFER` = `OFFER_MAX_EXTRA_PROFILES` do
+  core = 10, nunca junto de `maxProfiles`):
+  o `getEntitlements` injeta no fulfillment do item primário, como o `maxProfiles`
+  (`EntitlementFulfillment`), e loga `catalog.extra_profiles_unapplied` sem item primário.
+- ⚠️ **Staging/produção:** o seed NÃO roda no deploy. Rodar `bun run db:seed plan` e, sem bloqueio,
+  `apply` no ambiente (ou criar pelo Admin). Componente com drift bloqueia o combo novo
+  (`dependency-drift`).
+
 ## Oferta principal da página de venda (25/11/2026)
 
 `products.primary_offer_id` (uuid, nulo; migration `0013_product_primary_offer`, sem FK porque

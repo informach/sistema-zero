@@ -14,6 +14,7 @@ import type { CommerceView, PromotionCardView } from '../../lib/commerce'
 import { useLessonPlayer } from '../lesson-player-context'
 import { useLessonPreview } from '../lesson-preview-context'
 import {
+  fixedTermPriceText,
   intervalText,
   isCommunityProduct,
   isRecurring,
@@ -53,6 +54,16 @@ function PriceLine({
         <strong className="text-xl">{money(monthly.priceCents)}</strong> por mês ou{' '}
         <strong className="text-xl">{money(annual.priceCents)}</strong> por ano{' '}
         <span className="text-muted-foreground">({money(perMonthCents(annual))} por mês)</span>
+      </p>
+    )
+  // O mensal ao lado do plano de prazo fixo (o plano pelo código, lote 13): "R$ 69,90 por mês ou
+  // 6 meses por R$ 399". Sem a irmã, a linha de sempre.
+  const fixedTerm = plans?.find((p) => !isRecurring(p) && fixedTermPriceText(p) !== null)
+  if (monthly && fixedTerm)
+    return (
+      <p className="m-0 mt-0.5 text-[15px]">
+        <strong className="text-xl">{money(monthly.priceCents)}</strong> por mês ou{' '}
+        {fixedTermPriceText(fixedTerm)}
       </p>
     )
   return (

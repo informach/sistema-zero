@@ -1,5 +1,37 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Meio de pagamento da oferta e trava por grupo de planos (29/11/2026, Famílias e Escolas, lote 13)
+
+- **Meio de pagamento conferido no servidor.** `CatalogOfferView.paymentMethods` (`server/catalog.ts`:
+  ausente = `null`, todos os meios; lista malformada = oferta recusada, falha fechada) e
+  `paymentMethodError(offer, meio, log)` (`server/checkout.ts`): 409 `PAYMENT_METHOD_NOT_ALLOWED`
+  ("Esta compra é paga só no Pix."), evento `checkout.payment_method_not_allowed`. Chamado em
+  `preparePix` (pix), `startBoleto` (boleto), `prepareCard` e `prepareSubscription` (card), antes de
+  cotar e cobrar. A página do funil e o mini checkout da conta passam pelos mesmos handlers; o
+  payments não conhece a oferta. A tela pública do checkout não esconde o meio recusado (o plano
+  pelo código não está em página nenhuma); a do mini checkout esconde.
+- **Trava por GRUPO de planos** (`server/member-commerce-plan-group.ts`): para os SKUs do grupo do
+  core (`familyPlanGroupOf`: Comunidade Kids e plano pelo código) o advisory lock e a
+  `member_product_claims` usam `FAMILY_PLAN_CLAIM_KEY` (uuid fixo) no lugar do id do produto
+  (`commerceClaimKey`): as duas réplicas que cobram os dois planos ao mesmo tempo despacham UMA
+  cobrança. A liberação da reivindicação (`canReleaseProductClaim`) também olha os acessos que vêm do
+  OUTRO plano do grupo (`otherFamilyPlanInAccess`; o mesmo plano segue a regra de antes, então o
+  período seguinte se compra antes de vencer). Revisão do lote 13:
+  - o SKU da oferta de cada matrícula é lido ANTES da trava (`resolveAccessOfferSkus`: members e
+    catálogo em paralelo, cada oferta uma vez, prazo total de 3 s); dentro da trava só o mapa decide.
+    Sem resposta a tempo, 503 `CATALOG_UNAVAILABLE` ("Não conseguimos conferir os planos…"): nada é
+    cobrado e a reivindicação fica;
+  - a compra que tem a vez só volta à tela (e junta as origens) quando é do MESMO produto; a do
+    outro plano dá 409 `PAYMENT_IN_PROGRESS` ("Já existe um pagamento de plano em andamento…");
+  - a reivindicação de um plano gravada antes do deploy (com o id do produto) ainda é lida sob a
+    chave do grupo (`legacyFamilyPlanClaim`, pelo SKU da compra que a gravou) e sai no `savePlan`
+    seguinte ou na recusa do despacho. ⚠️ O advisory lock antigo (pelo id do produto) não é tomado:
+    só uma réplica antiga no meio do deploy escaparia.
+  O checkout público da página não tem conta: lá não há trava de grupo.
+- Testes: `tests/integration/checkout-payment-methods.test.ts`, `tests/unit/member-commerce-plan-group.test.ts`,
+  o bloco do lote 13 de `tests/integration/member-commerce.test.ts` e o de
+  `member-commerce-postgres.test.ts` (opt-in, `MEMBER_COMMERCE_TEST_DATABASE_URL`).
+
 ## Prévia ao compartilhar (WhatsApp e redes, 26/11/2026)
 
 Regra única no `BaseLayout`: toda página manda `og:image` ABSOLUTA (sem `ogImage`, o cartão do site

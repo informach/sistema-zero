@@ -6,6 +6,7 @@ import {
   CommerceOriginSchema,
   memberPromotionSchema,
 } from '@sistemazero/core/commerce'
+import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import type { ReferralGiftOfferView } from '@sistemazero/core/referrals'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -60,6 +61,10 @@ function siblingOffers(a: CommerceCatalogOffer, b: CommerceCatalogOffer) {
     (a.content?.altOffer?.slug === b.slug || b.content?.altOffer?.slug === a.slug)
   )
 }
+const OFFER_PRODUCT_SKU = z.object({ product: z.object({ sku: z.string() }) })
+/** A conta já tem um plano da família e tentou o outro (lote 13; a troca é do lote 15). */
+export const PLAN_GROUP_MANAGE_MESSAGE =
+  'Sua família já tem o outro plano. Os dois planos não valem juntos: confira o seu em Conta.'
 function failure(message: string, status = 503) {
   return NextResponse.json({ error: { code: 'COMMERCE_UNAVAILABLE', message } }, { status })
 }
@@ -222,17 +227,51 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
     const resolved = await Promise.all(
       subscriptions.body.items.map(async (subscription) => {
         const relevant = hasOngoingSubscription(subscription)
-        if (!subscription.offerId) return { subscription, productId: null, unresolved: relevant }
+        if (!subscription.offerId)
+          return { subscription, productId: null, productSku: null, unresolved: relevant }
         const bought = await offer(subscription.offerId)
         return {
           subscription,
           productId: bought?.product.id ?? null,
+          productSku: bought?.product.sku ?? null,
           unresolved: relevant && !bought,
         }
       }),
     )
     if (resolved.some((s) => s.unresolved)) return null
-    return commerceEligibility(target, access.body.items, resolved)
+    // Lote 13: plano da família? Então cada acesso (que não é presente) diz pela OFERTA se é de um
+    // plano do grupo. Só nesse caso o catálogo é lido; sem resposta, a compra espera.
+    const accessOfferSkus = new Map<string, string>()
+    if (familyPlanGroupOf(target.product.sku)) {
+      const offerIds = [
+        ...new Set(
+          access.body.items.flatMap((a) =>
+            a.kind !== 'gift' && typeof a.offerId === 'string' && a.offerId ? [a.offerId] : [],
+          ),
+        ),
+      ]
+      const skus = await Promise.all(offerIds.map(offerProductSku))
+      for (const [index, read] of skus.entries()) {
+        const offerId = offerIds[index]
+        if (!read.ok) return null
+        if (offerId && read.sku) accessOfferSkus.set(offerId, read.sku)
+      }
+    }
+    return commerceEligibility(target, access.body.items, resolved, new Date(), accessOfferSkus)
+  }
+  /**
+   * O SKU do produto de uma oferta pelo id (qualquer público). `sku: null` = o catálogo não a tem
+   * (não é plano); `ok: false` = sem resposta (quem chama não decide sem ela).
+   */
+  async function offerProductSku(
+    ref: string,
+  ): Promise<{ ok: true; sku: string | null } | { ok: false }> {
+    const found = await deps.gateway.gatewayFetch(`/catalog/offers/${encodeURIComponent(ref)}`)
+    if (found.status === 404) return { ok: true, sku: null }
+    const parsed = OFFER_PRODUCT_SKU.safeParse(found.body)
+    return found.status === 200 && parsed.success
+      ? { ok: true, sku: parsed.data.product.sku }
+      : { ok: false }
   }
   const commerce = {
     POST: async (request: Request) => {
@@ -424,7 +463,10 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           return NextResponse.json({
             mode: 'manage',
             manageUrl: deps.audience === 'kids' ? '/pais/conta' : '/compras',
-            message: 'Você já tem acesso ou uma assinatura deste produto.',
+            message:
+              'reason' in decision && decision.reason === 'plan-group'
+                ? PLAN_GROUP_MANAGE_MESSAGE
+                : 'Você já tem acesso ou uma assinatura deste produto.',
           })
       }
       const response = await deps.gateway.gatewayFetchHmac(
