@@ -1,0 +1,23 @@
+name: LG07 — fixture Kids de resposta da cortesia
+on:
+  push:
+    branches: [ops/lg07-institutions-types-20261129]
+    paths: [.github/workflows/lg07-kids-courtesy-fixture.yml]
+permissions:
+  contents: read
+jobs:
+  fixture:
+    name: kids-courtesy-existing-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: b121159a4e6cf3814e774a7dbb6685df8ed7d04a
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Erro, sucesso, retomada e recusas existentes, somente BFF falso
+        working-directory: packages/community-kids
+        run: bun test tests/codigo-cortesia.test.tsx
