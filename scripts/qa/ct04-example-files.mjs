@@ -7,6 +7,8 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { proveExamples } from './ct04-example-proof.mjs'
 
+// Keep real HTTP at provider boundaries after the gallery proof installs a DOM.
+const nativeFetch = globalThis.fetch
 const root = resolve('.cache/ct04')
 const requestFile = 'docs/operations/ct04-example-files-request.json'
 const allowed = {
@@ -43,7 +45,7 @@ async function boundedBody(body, limit) {
   return Buffer.concat(parts)
 }
 async function publicRead(origin, item, allowMissing = false) {
-  const response = await fetch(origin + '/estudio-exemplos/' + item.path, { signal: AbortSignal.timeout(30000) })
+  const response = await nativeFetch(origin + '/estudio-exemplos/' + item.path, { signal: AbortSignal.timeout(30000) })
   if (allowMissing && response.status === 404) { await response.body?.cancel(); return null }
   assert.equal(response.status, 200, 'Public artifact unavailable')
   const bytes = await boundedBody(response.body, item.bytes)
@@ -51,7 +53,7 @@ async function publicRead(origin, item, allowMissing = false) {
   return bytes
 }
 async function github(path) {
-  const response = await fetch('https://api.github.com/repos/informach/sistema-zero' + path, {
+  const response = await nativeFetch('https://api.github.com/repos/informach/sistema-zero' + path, {
     headers: { authorization: 'Bearer ' + process.env.GH_TOKEN, accept: 'application/vnd.github+json' },
     signal: AbortSignal.timeout(15000),
   })
