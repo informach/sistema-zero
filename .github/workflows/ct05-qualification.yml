@@ -68,3 +68,33 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
+
+  artifact:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: oven-sh/setup-bun@v2
+        with: {bun-version: '1.3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Regenerar somente a medida e provar no renderer real simulado
+        run: bun --no-env-file scripts/qa/ct05-world.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct05-world-${{ github.run_id }}
+          path: |
+            .cache/ct05-world/receipt.json
+            .cache/ct05-world/error.json
+            .cache/ct05-world/generated.patch
+            .cache/ct05-world/estudio-exemplos
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

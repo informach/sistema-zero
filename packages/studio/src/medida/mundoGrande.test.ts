@@ -1,8 +1,8 @@
-import { mkdtemp, writeFile, unlink, rmdir } from 'node:fs/promises'
+import { afterEach, describe, expect, test } from 'bun:test'
+import { mkdtemp, rmdir, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { afterEach, describe, expect, test } from 'bun:test'
 import {
   codigoDaMedida,
   gpuEmulada,
@@ -90,7 +90,12 @@ function paginaFalsa(opcoes: { lento?: (quadro: number) => number; shader?: bool
     { id: 'r1', nome: 'Vila', caixa: { x0: -128, x1: 0, z0: -64, z1: 64 } },
     { id: 'r2', nome: 'Floresta', caixa: { x0: 0, x1: 128, z0: -64, z1: 64 } },
   ]
-  const mapa = { isTexture: true, type: 1009, image: { width: 64, height: 32 }, generateMipmaps: true }
+  const mapa = {
+    isTexture: true,
+    type: 1009,
+    image: { width: 64, height: 32 },
+    generateMipmaps: true,
+  }
   const material = opcoes.shader ? {} : { map: mapa, cor: 1 }
   const handle = {}
   const janela = {
@@ -110,10 +115,15 @@ function paginaFalsa(opcoes: { lento?: (quadro: number) => number; shader?: bool
           },
         },
         renderer: {
-          properties: { get(o: unknown) {
-            return o === mapa ? { __webglTexture: handle } :
-              o === material ? { uniforms: { mcnSolo: { value: mapa } } } : {}
-          } },
+          properties: {
+            get(o: unknown) {
+              return o === mapa
+                ? { __webglTexture: handle }
+                : o === material
+                  ? { uniforms: { mcnSolo: { value: mapa } } }
+                  : {}
+            },
+          },
           getContext: () => ({
             getExtension: () => ({ UNMASKED_RENDERER_WEBGL: 1 }),
             getParameter: () => 'Placa de Teste',
@@ -197,7 +207,6 @@ describe('a medida na página', () => {
     })
   })
 
-
   test('conta o solo nos uniforms compilados na função enviada à página', async () => {
     const pagina = paginaFalsa({ shader: true })
     restaurar = pagina.restaurar
@@ -205,21 +214,32 @@ describe('a medida na página', () => {
       `return ${codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 })}`,
     )()) as MedidaDoMundo
     expect(medida.memoria.bytesDeTexturas).toBe(10924)
-    expect(medida.memoria.coberturaDeTexturas).toEqual({ completa: true, contadas: 1, alocadas: 1, problemas: [] })
+    expect(medida.memoria.coberturaDeTexturas).toEqual({
+      completa: true,
+      contadas: 1,
+      alocadas: 1,
+      problemas: [],
+    })
   })
-
 
   test('as ajudantes da medida conservam suas chaves após minificação do host', async () => {
     const pagina = paginaFalsa({ shader: true })
     restaurar = pagina.restaurar
-    const build = await Bun.build({ entrypoints: [new URL('./mundoGrande.ts', import.meta.url).pathname], target: 'browser', minify: true })
-    if (!build.success || !build.outputs[0]) throw new Error('Não compilou o medidor: ' + build.logs.join('\n'))
+    const build = await Bun.build({
+      entrypoints: [new URL('./mundoGrande.ts', import.meta.url).pathname],
+      target: 'browser',
+      minify: true,
+    })
+    if (!build.success || !build.outputs[0])
+      throw new Error('Não compilou o medidor: ' + build.logs.join('\n'))
     const pasta = await mkdtemp(join(tmpdir(), 'sz-medida-'))
     const arquivo = join(pasta, 'medidor.mjs')
     try {
       await writeFile(arquivo, await build.outputs[0].text())
       const modulo = await import(pathToFileURL(arquivo).href)
-      const medida = await new Function('return ' + modulo.codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 }))()
+      const medida = await new Function(
+        'return ' + modulo.codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 }),
+      )()
       expect(medida.memoria.bytesDeTexturas).toBe(10924)
       expect(medida.memoria.coberturaDeTexturas.completa).toBe(true)
     } finally {

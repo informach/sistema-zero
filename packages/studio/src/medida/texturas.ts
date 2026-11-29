@@ -14,8 +14,7 @@ export interface CensoDeTexturas {
  * são uma borda desconhecida; sem elas ou com recursos não enumerados, a cobertura é parcial.
  */
 export function contarTexturas(cena: unknown, renderer: unknown): CensoDeTexturas {
-  const objeto = (v: unknown): v is Record<string, unknown> =>
-    typeof v === 'object' && v !== null
+  const objeto = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
   const inteiro = (v: unknown): v is number =>
     typeof v === 'number' && Number.isSafeInteger(v) && v >= 0
   const problemas = new Set<string>()
@@ -81,8 +80,18 @@ export function contarTexturas(cena: unknown, renderer: unknown): CensoDeTextura
           continue
         }
         const tamanhos = new Map([
-          [1009, 1], [1010, 1], [1011, 2], [1012, 2], [1013, 4], [1014, 4],
-          [1015, 4], [1016, 2], [1017, 2], [1018, 2], [1019, 2], [1020, 4],
+          [1009, 1],
+          [1010, 1],
+          [1011, 2],
+          [1012, 2],
+          [1013, 4],
+          [1014, 4],
+          [1015, 4],
+          [1016, 2],
+          [1017, 2],
+          [1018, 2],
+          [1019, 2],
+          [1020, 4],
         ])
         const componente = typeof t.type === 'number' ? tamanhos.get(t.type) : undefined
         const imagens = Array.isArray(t.image) ? t.image : [t.image]
@@ -92,20 +101,27 @@ export function contarTexturas(cena: unknown, renderer: unknown): CensoDeTextura
         }
         for (const imagem of imagens) {
           if (
-            !objeto(imagem) || !inteiro(imagem.width) || imagem.width === 0 ||
-            !inteiro(imagem.height) || imagem.height === 0 ||
+            !objeto(imagem) ||
+            !inteiro(imagem.width) ||
+            imagem.width === 0 ||
+            !inteiro(imagem.height) ||
+            imagem.height === 0 ||
             (imagem.depth !== undefined && imagem.depth !== 1)
           ) {
             problemas.add('Dimensões de textura indisponíveis')
             continue
           }
-          let largura = imagem.width, altura = imagem.height, texels = largura * altura
-          const mipmaps = t.generateMipmaps === true || (Array.isArray(t.mipmaps) && t.mipmaps.length > 1)
-          if (mipmaps) while (largura > 1 || altura > 1) {
-            largura = Math.max(1, Math.floor(largura / 2))
-            altura = Math.max(1, Math.floor(altura / 2))
-            texels += largura * altura
-          }
+          let largura = imagem.width,
+            altura = imagem.height,
+            texels = largura * altura
+          const mipmaps =
+            t.generateMipmaps === true || (Array.isArray(t.mipmaps) && t.mipmaps.length > 1)
+          if (mipmaps)
+            while (largura > 1 || altura > 1) {
+              largura = Math.max(1, Math.floor(largura / 2))
+              altura = Math.max(1, Math.floor(altura / 2))
+              texels += largura * altura
+            }
           const tamanho = texels * 4 * componente
           if (!Number.isSafeInteger(tamanho) || !Number.isSafeInteger(bytes + tamanho))
             problemas.add('Tamanho de textura fora da faixa segura')

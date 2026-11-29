@@ -93,9 +93,7 @@ export function aceiteDaMedida(m: MedidaRecebida): ItemDoAceite[] {
         ? `${um(m.memoria.bytesDeTexturas / MIB)} MiB`
         : 'contagem incompleta',
       meta: 'até 96 MiB; não mede pico ou VRAM física',
-      ok: m.memoria.coberturaDeTexturas?.completa
-        ? m.memoria.bytesDeTexturas <= 96 * MIB
-        : null,
+      ok: m.memoria.coberturaDeTexturas?.completa ? m.memoria.bytesDeTexturas <= 96 * MIB : null,
     },
     {
       nome: 'Memória do JavaScript',

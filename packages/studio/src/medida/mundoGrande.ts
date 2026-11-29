@@ -1,4 +1,4 @@
-import { contarTexturas, type CensoDeTexturas } from './texturas'
+import { type CensoDeTexturas, contarTexturas } from './texturas'
 
 /**
  * A medida de um mundo grande numa placa de vídeo de verdade (plano "Mundos de 2 km", lote 0,
@@ -343,7 +343,14 @@ export async function medirNoNavegador(
 
 /** A expressão que roda `medirNoNavegador` na página, com as ajudantes por texto. */
 export function codigoDaMedida(opcoes: OpcoesDaMedida): string {
-  const ajudantes = Object.entries({ rotaPelasRegioes, rotaPeloTerreno, pontoNaRota, metrosDaRota, quantil, contarTexturas })
+  const ajudantes = Object.entries({
+    rotaPelasRegioes,
+    rotaPeloTerreno,
+    pontoNaRota,
+    metrosDaRota,
+    quantil,
+    contarTexturas,
+  })
     .map(([nome, f]) => `${nome}: ${f.toString()}`)
     .join(',\n')
   return `(${medirNoNavegador.toString()})(${JSON.stringify(opcoes)}, {\n${ajudantes}\n})`
