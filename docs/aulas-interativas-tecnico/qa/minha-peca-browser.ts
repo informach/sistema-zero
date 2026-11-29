@@ -3,11 +3,14 @@
 // Uso: bun docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts [cenário]
 // Cenários:
 // - correto: o gabarito (o foguete do Molda em cima da base dourada; o extra muda a mensagem). Tudo passa.
+// - peca-larga: o gabarito com uma peça larga e baixa (Caixa e Cone lado a lado, como a oficina
+//   monta). Tudo passa: a peça cai até a base, então o encontro não depende da forma.
 // - sem-peca: o projeto de entrada, com o modelo minha-peca nos materiais (a vaga de arte o põe
 //   na aula da criança): nenhum objeto peca, então os dois objetivos de execução reprovam.
 // - outro-modelo: a peça criada com o modelo do herói. O modelo carrega, mas não é o da vaga:
-//   o ponto de conferência do nome reprova o objetivo da peça (e o extra também: a caixa rasa do
-//   herói, posta em y 1, fica acima dos pés do herói que anda, e o encontro não acontece).
+//   o ponto de conferência do nome reprova o objetivo da peça. O extra passa: com a gravidade, a
+//   peça pousa na base, seja qual for o modelo, e o herói encosta nela (antes, a caixa rasa do
+//   herói ficava parada em y 1, acima dos pés de quem anda).
 // - sem-extra: o gabarito sem o encontro do herói com a peça: só o extra reprova.
 // Usa o Chromium de `SZ_CHECK_CHROMIUM` (padrão: o do Playwright instalado).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -41,8 +44,9 @@ const root = resolve(import.meta.dirname, '../../..'),
 const scenario = process.argv[2] ?? 'correto'
 const REPROVA: Record<string, string[]> = {
   correto: [],
+  'peca-larga': [],
   'sem-peca': ['peca-carregada', 'achei-a-peca'],
-  'outro-modelo': ['peca-carregada', 'achei-a-peca'],
+  'outro-modelo': ['peca-carregada'],
   'sem-extra': ['achei-a-peca'],
 }
 if (!REPROVA[scenario]) throw Error(`Cenário desconhecido: ${scenario}`)
@@ -85,14 +89,12 @@ if (scenario === 'sem-extra')
     ),
     '',
   )
-if (!['correto', 'sem-peca'].includes(scenario) && js === p.files['script.js'])
+if (!['correto', 'sem-peca', 'peca-larga'].includes(scenario) && js === p.files['script.js'])
   throw Error(`Mutação não aplicada: ${scenario}`)
 // Na aula da criança o modelo está nos materiais nos DOIS casos (a vaga de arte o põe): o que muda
 // é se o jogo cria o objeto com ele.
-const exemplo = await pecaDeExemplo()
-const assets = (p.assets ?? []).some((a) => a.name === VAGA_PECA)
-  ? (p.assets ?? [])
-  : [...(p.assets ?? []), exemplo]
+const exemplo = await pecaDeExemplo(scenario === 'peca-larga' ? 'larga' : 'foguete')
+const assets = [...(p.assets ?? []).filter((a) => a.name !== VAGA_PECA), exemplo]
 const scope = '__sz0123456789abcdef01234567'
 writeFileSync(
   resolve(dir, 'game.html'),

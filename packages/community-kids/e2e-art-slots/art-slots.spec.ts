@@ -296,12 +296,12 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   const objetivo = (texto: string) => page.getByRole('listitem').filter({ hasText: texto })
   const pecaCarregada = objetivo('No jogo, a peca aparece com a forma que você fez no Molda.')
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
-  // O "0 de 3" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
+  // O "0 de 4" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
   await expect(pecaCarregada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
-  await expect(page.getByText('0 de 3 cumpridos')).toBeVisible()
+  await expect(page.getByText('0 de 4 cumpridos')).toBeVisible()
 
-  // 4. Os blocos do gabarito (a peça criada e posta em cima da base), com os materiais da
-  // criança. Numa página sem o Estúdio montado, para o salvamento dele não gravar por cima.
+  // 4. Os blocos do gabarito (a peça criada acima da base, caindo nela com a gravidade), com os
+  // materiais da criança. Numa página sem o Estúdio montado, para o salvamento dele não gravar por cima.
   await page.goto('/?curso=peca&aula=1')
   await expect(triangulos).toBeVisible({ timeout: 60_000 })
   await ensaio(page, 'blocosDoGabarito', 'aula-2')
@@ -314,10 +314,19 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
       .first(),
   ).toBeVisible()
 
-  // 5. O executor de verdade roda o jogo: a peca nasce com o modelo minha-peca CARREGADO.
+  // 5. O executor de verdade roda o jogo: a peca nasce com o modelo minha-peca CARREGADO. E o
+  // desafio extra passa com a peça da criança: a Caixa e o Cone lado a lado formam uma peça larga
+  // e baixa, que parada em y 1 flutuava acima da base, fora do alcance do herói; com a gravidade
+  // ela pousa na base e o herói encosta nela.
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
-  await expect(page.getByText('3 de 3 cumpridos')).toBeVisible({ timeout: 180_000 })
+  await expect(page.getByText('4 de 4 cumpridos')).toBeVisible({ timeout: 180_000 })
+  // Com tudo cumprido, inclusive o extra (+35 XP), o cartão se recolhe: abre-se para ler a lista.
+  await expect(page.getByText('+35 XP')).toBeVisible()
+  await page.getByRole('button', { name: 'Objetivos do projeto 4 de 4 cumpridos' }).click()
   await expect(pecaCarregada).toHaveAttribute('data-state', 'passed')
+  await expect(
+    objetivo('Extra: quando o herói encosta na peça, a mensagem do canto muda.'),
+  ).toHaveAttribute('data-state', 'passed')
   await page.screenshot({ path: '.cache/art-slots-11.png' })
 
   // 6. O envio leva o modelo da criança dentro do projeto.

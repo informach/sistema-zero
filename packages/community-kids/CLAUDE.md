@@ -346,14 +346,16 @@ de Pinta da aula entra no jogo do bloco de Estúdio, com o extra "Meu primeiro d
   `readSceneDocument`); na Aula 2 a peça está em "Modelos 3D" como `minha-peca.glb` (`model3d`,
   `lesson-art`, GLB com `glTF`, de alguns KB e diferente do foguete do gabarito); o projeto de
   entrada reprova "a peca aparece com a forma que você fez no Molda" e, com os blocos do gabarito e
-  os materiais da criança, o executor dá 3 de 3, e o envio leva o modelo dela. Peças do ensaio:
+  os materiais da criança, o executor dá 4 de 4 e o desafio extra passa com a caixa e o cone, e o
+  envio leva o modelo dela. Peças do ensaio:
   os workers do Molda viram bundles sob demanda (`/<nome>.worker.ts`: o `Bun.build` não empacota
   `new Worker(new URL(...))`), o executor usa o three PINADO do Estúdio (o patch do
   `createImageThreeModuleResolver`, como no `minha-peca-browser.ts`), e `window.__ensaio` (só nesta
   página) lê a entrega do Molda e os materiais do Estúdio e troca os blocos pelos do gabarito
   (`validateCloudProjectSnapshot` + `replaceLocalProject`, numa página sem o Estúdio montado). O
-  desafio extra (opcional) não é conferido: com a caixa e o cone ele reprova, porque depende da
-  forma do modelo.
+  desafio extra é conferido de propósito: foi este caso que achou a peça larga flutuando acima
+  da base (o Jogo 3D centra o modelo no y escrito), e o curso passou a fazer a peça cair na base
+  com a gravidade (`proposta.md` do extra, "A peça cai na base").
 
 ## Arquipélago Vagalume: a página do jogo (27/10/2026)
 

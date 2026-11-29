@@ -6,7 +6,7 @@
 
 [curious] Como a minha peça sai do Molda e chega no jogo?
 
-[engaging, energetic, conversational voice] Quando você enviou a peça, ela foi para os materiais deste jogo com o nome minha-peca. No jogo, um bloco cria um objeto com esse modelo, e outro bloco coloca o objeto no lugar.
+[engaging, energetic, conversational voice] Quando você enviou a peça, ela foi para os materiais deste jogo com o nome minha-peca. No jogo, um bloco cria um objeto com esse modelo, outro coloca o objeto no lugar, e a gravidade faz a peça descer até a base.
 
 [curious] E o herói consegue encostar nela?
 
@@ -34,17 +34,21 @@
 
 [engaging, energetic, conversational voice] Agora a peça precisa ir para cima da base. Abra Jogo 3D, depois Objetos, e depois Posição, giro e tamanho. Arraste Colocar o objeto e solte logo abaixo do bloco da peça. Clique em caixa e escolha peca.
 
-[confident, clear, unhurried voice] No x, escreva 4, no y, 1, e no z, menos 3. É ali que a base está.
+[confident, clear, unhurried voice] No x, escreva 4, no y, 2, e no z, menos 3. É ali, um pouco acima da base.
+
+[engaging, energetic, conversational voice] A sua peça pode ser alta, baixinha ou larga. Para qualquer peça ficar apoiada na base, ela vai cair com a gravidade, igual ao herói. Encontre a área Enquanto estiver rodando. Dentro de A cada quadro da cena, o bloco Mover heroi com gravidade faz o herói cair até o chão.
+
+[confident, clear, unhurried voice] Abra Jogo 3D, depois Movimento, e depois Andar com o teclado. Arraste Mover com gravidade e solte logo abaixo desse bloco. Clique em jogador e escolha peca. Depois clique em chao e escolha base. Agora o chão da peça é a base dourada.
 
 [curious] E se eu mudar a minha peça no Molda?
 
 [reassuring, encouraging voice] Pode mudar! Volte à aula anterior, mude a peça e clique em Enviar de novo. Na próxima vez que você abrir esta aula, o jogo já vem com a peça nova.
 
-[upbeat, encouraging voice] Agora teste: clique em Rodar de novo, no alto do Estúdio. Olha só: a sua peça está em cima da base. Use as setas e leve o herói até a peça.
+[upbeat, encouraging voice] Agora teste: clique em Rodar de novo, no alto do Estúdio. Olha só: a sua peça cai e fica em cima da base. Use as setas e leve o herói até a peça.
 
 [engaging, energetic, conversational voice] Quer um desafio extra? O Passo a passo mostra como mudar a mensagem quando o herói encosta na peça.
 
-[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Ao iniciar, o objeto peca nasce com o modelo minha-peca e vai para x 4, y 1 e z menos 3.
+[reassuring, encouraging voice] Se algo não funcionou no seu jogo, volte aos blocos e confira se ficou assim: em Ao iniciar, o objeto peca nasce com o modelo minha-peca e vai para x 4, y 2 e z menos 3, e em A cada quadro ela cai com a gravidade até a base.
 
 [reassuring, encouraging voice] Depois de corrigir, teste de novo.
 

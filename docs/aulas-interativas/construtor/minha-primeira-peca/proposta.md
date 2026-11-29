@@ -37,8 +37,9 @@ jogo.
    mensagem que muda quando o herói encosta. O Dedé pergunta como a peça sai do Molda e se o herói
    consegue encostar nela.
 2. **A peça em cima da base** (entrega no Estúdio): ver `minha-peca` em Modelos 3D; em Ao iniciar,
-   **Criar o objeto peca com o modelo minha-peca tamanho 2** e **Colocar o objeto peca em x 4 y 1
-   z -3**; testar com o herói. O desafio extra (o encontro do herói com a peça muda a mensagem) fica
+   **Criar o objeto peca com o modelo minha-peca tamanho 2** e **Colocar o objeto peca em x 4 y 2
+   z -3**; em A cada quadro, **Mover peca com gravidade (chão: base)**, que faz qualquer peça
+   (alta, baixinha ou larga) pousar na base, na altura do herói; testar com o herói. O desafio extra (o encontro do herói com a peça muda a mensagem) fica
    no Passo a passo. Verificar e enviar.
 3. **O que a sua peça faz no jogo** (fechamento, quiz): o que é o `minha-peca`, a altura (y), o
    tamanho e o reenvio do modelo.
@@ -94,8 +95,13 @@ execução, com o modelo do herói reprova a peça, sem o encontro reprova só o
   `validar-roteiros.py` e pelos testes comuns.
 - **A ferramenta antes do raciocínio.** A Aula 1 não tem experiência: as ferramentas são mostradas
   no vídeo e o quiz pede previsões sobre elas antes de a criança montar.
-- **Números inteiros** na Aula 2 (tamanho 2, x 4, y 1, z -3): sem vírgula nem ponto para a criança
+- **Números inteiros** na Aula 2 (tamanho 2, x 4, y 2, z -3): sem vírgula nem ponto para a criança
   digitar.
+- **A peça cai na base (29/11/2026).** O Jogo 3D encaixa o modelo pelo lado maior e põe o CENTRO
+  dele no ponto do "Colocar o objeto": parada em y 1, só uma peça tão alta quanto larga encostava
+  no chão. Uma peça larga (Caixa e Cone lado a lado) flutuava acima da base e o herói, de caixa
+  rasa, nunca a alcançava, então o desafio extra reprovava. Com a gravidade (chão: base), qualquer
+  forma pousa na base (objetivo `peca-na-base`; cenário `peca-larga` do `minha-peca-browser.ts`).
 - **Os rótulos do envio do Molda** (Enviar meu modelo, Modelo enviado!) são os do bloco de Molda do
   member-shell (`lesson-copy.ts`).
 

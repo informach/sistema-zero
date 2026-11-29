@@ -4,7 +4,9 @@
  * bloco de Molda), e quem confere o teto de triângulos é o servidor.
  *
  * - Montagem (blocos): em Ao iniciar, o objeto `peca` nasce com o modelo `minha-peca` (a vaga de
- *   arte) e vai para algum lugar com "Colocar o objeto peca em x y z".
+ *   arte) e vai para algum lugar com "Colocar o objeto peca em x y z"; em A cada quadro, "Mover
+ *   peca com gravidade (chão: base)" a faz pousar na base, qualquer que seja a forma (o porquê
+ *   está no `LUGAR_DA_PECA` de `minha-peca-projeto.ts`).
  * - Execução (o executor de verdade, Chromium com WebGL): o objeto `peca` aparece com o modelo
  *   `minha-peca` CARREGADO (`userData.sz.modelLoaded`, que o Jogo 3D só liga quando o GLB vira a
  *   forma do objeto; antes disso ele é o cubo de reserva). O executor só começa depois de os
@@ -16,7 +18,7 @@
  * inclusive o extra (`minha-peca.test.ts` na estrutura; `minha-peca-browser.ts` na execução).
  */
 import type { SectionProjectCheck } from '../../../packages/core/src/learning/section-progression'
-import { CHAO_3D, DICA_DO_CANTO, OBJETO_PECA, VAGA_PECA } from './minha-peca-projeto'
+import { CHAO_3D, DICA_DO_CANTO, LUGAR_DA_PECA, OBJETO_PECA, VAGA_PECA } from './minha-peca-projeto'
 
 export const pecaCriada: SectionProjectCheck = {
   id: 'peca-criada',
@@ -33,12 +35,24 @@ export const pecaCriada: SectionProjectCheck = {
 export const pecaNoLugar: SectionProjectCheck = {
   id: 'peca-no-lugar',
   label: `Em Ao iniciar, o bloco Colocar o objeto põe a ${OBJETO_PECA} no lugar.`,
-  hint: `Abra Jogo 3D, Objetos e Posição, giro e tamanho, e encaixe Colocar o objeto logo abaixo da criação da ${OBJETO_PECA}. Escolha ${OBJETO_PECA} e escreva x 4, y 1 e z -3.`,
+  hint: `Abra Jogo 3D, Objetos e Posição, giro e tamanho, e encaixe Colocar o objeto logo abaixo da criação da ${OBJETO_PECA}. Escolha ${OBJETO_PECA} e escreva x ${LUGAR_DA_PECA.x}, y ${LUGAR_DA_PECA.y} e z ${LUGAR_DA_PECA.z}.`,
   rule: {
     type: 'usesBlock',
     blockType: 'sz_g3d_set_position',
     area: 'start',
     fields: { OBJ: OBJETO_PECA },
+  },
+}
+
+export const pecaNaBase: SectionProjectCheck = {
+  id: 'peca-na-base',
+  label: `Em A cada quadro, a ${OBJETO_PECA} cai com a gravidade até a base.`,
+  hint: `Abra Jogo 3D, Movimento e Andar com o teclado, e encaixe Mover com gravidade em A cada quadro da cena, abaixo do bloco do herói. Escolha ${OBJETO_PECA} no primeiro nome e base no chão.`,
+  rule: {
+    type: 'usesBlock',
+    blockType: 'sz_g3d_apply_gravity',
+    area: 'loops',
+    fields: { OBJ: OBJETO_PECA, GROUND: 'base' },
   },
 }
 
@@ -71,7 +85,7 @@ export const acheiAPeca: SectionProjectCheck = {
   id: 'achei-a-peca',
   optional: true,
   label: 'Extra: quando o herói encosta na peça, a mensagem do canto muda.',
-  hint: `Abra Jogo 3D e Encostar, e encaixe Quando encostar em Quando acontecer. Escolha heroi e ${OBJETO_PECA}, e dentro dele escreva uma mensagem nova no canto de cima, à esquerda.`,
+  hint: `Abra Jogo 3D e Encostar, e encaixe Quando encostar em Quando acontecer. Escolha heroi e ${OBJETO_PECA}, e dentro dele escreva uma mensagem nova no canto de cima, à esquerda. A ${OBJETO_PECA} precisa cair até a base.`,
   rule: {
     type: 'behavior',
     steps: [
@@ -91,6 +105,7 @@ export const acheiAPeca: SectionProjectCheck = {
 export const minhaPecaChecks: SectionProjectCheck[] = [
   pecaCriada,
   pecaNoLugar,
+  pecaNaBase,
   pecaCarregada,
   acheiAPeca,
 ]

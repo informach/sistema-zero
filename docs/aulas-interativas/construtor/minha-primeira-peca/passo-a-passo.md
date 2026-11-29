@@ -35,18 +35,20 @@ Extra do Construtor. Aqui estão as montagens das duas aulas: conhecer as ferram
 
 ## 3. A peça em cima da base (Aula 2)
 
-**Relembre:** A peça chega aos materiais do jogo com o nome minha-peca. Um bloco cria o objeto peca com esse modelo, e outro coloca o objeto em cima da base dourada.
+**Relembre:** A peça chega aos materiais do jogo com o nome minha-peca. Um bloco cria o objeto peca com esse modelo, outro coloca o objeto acima da base dourada, e a gravidade faz a peça cair e ficar apoiada na base, seja ela alta, baixinha ou larga.
 
 1. Se quiser ver a peça, abra o menu de três pontinhos e depois Modelos 3D: a minha-peca está lá. Clique em Fechar.
 2. Clique em Expandir, em cima do Estúdio. Encontre a área Ao iniciar e o bloco Colocar o objeto base.
 3. Abra Jogo 3D, depois Objetos e depois Criar. Arraste Criar o objeto com o modelo para logo abaixo de Colocar o objeto base.
 4. Clique em nave e escreva peca, sem cedilha. Clique em modelo e escolha minha-peca. Troque o tamanho 1 por 2.
 5. Abra Jogo 3D, depois Objetos e depois Posição, giro e tamanho. Arraste Colocar o objeto para logo abaixo do bloco da peça.
-6. Clique em caixa e escolha peca. Escreva 4 no x, 1 no y e -3 no z.
+6. Clique em caixa e escolha peca. Escreva 4 no x, 2 no y e -3 no z.
+7. Encontre a área Enquanto estiver rodando e o bloco Mover heroi com gravidade, dentro de A cada quadro da cena.
+8. Abra Jogo 3D, depois Movimento e depois Andar com o teclado. Arraste Mover com gravidade para logo abaixo do bloco do herói. Clique em jogador e escolha peca. Clique em chao e escolha base.
 
-**Teste:** Clique em Rodar de novo: a sua peça aparece em cima da base dourada. Leve o herói até ela com as setas. Depois clique em Verificar projeto.
+**Teste:** Clique em Rodar de novo: a sua peça cai e fica em cima da base dourada. Leve o herói até ela com as setas. Depois clique em Verificar projeto.
 
-**Se não funcionar:** Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em Enviar meu modelo e abra esta aula de novo.
+**Se não funcionar:** Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em Enviar meu modelo e abra esta aula de novo. Se a peça ficar no ar, confira se o bloco da gravidade tem peca e base.
 
 ## 4. Desafio extra: o herói acha a peça (Aula 2)
 
@@ -59,7 +61,7 @@ Extra do Construtor. Aqui estão as montagens das duas aulas: conhecer as ferram
 
 **Teste:** Clique em Rodar de novo e leve o herói até a peça: a mensagem do canto muda.
 
-**Se não funcionar:** Se a mensagem não mudar, confira se os nomes do encontro são heroi e peca, e se o Escrever na tela está dentro do encontro.
+**Se não funcionar:** Se a mensagem não mudar, confira se os nomes do encontro são heroi e peca, e se o Escrever na tela está dentro do encontro. A peca também precisa cair com a gravidade até a base: no ar, o herói não alcança.
 
 ## Entrega
 

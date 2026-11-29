@@ -6,7 +6,7 @@
  *
  * ⚠️ Os objetivos que RODAM o jogo (a peça carregada e o extra do herói) são conferidos no executor
  * de verdade, num Chromium com WebGL: `bun docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts`
- * (cenários correto, sem-peca, outro-modelo e sem-extra). Aqui só a forma e o prazo deles.
+ * (cenários correto, peca-larga, sem-peca, outro-modelo e sem-extra). Aqui só a forma e o prazo deles.
  */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
@@ -301,7 +301,7 @@ describe('Minha primeira peça: o modelo de exemplo e os objetivos', () => {
     const estrutura = minhaPecaChecks.filter((c) => !isExecutionRule(c.rule)) as Parameters<
       typeof evaluateStudioSectionProject
     >[0]
-    expect(estrutura.map((c) => c.id)).toEqual(['peca-criada', 'peca-no-lugar'])
+    expect(estrutura.map((c) => c.id)).toEqual(['peca-criada', 'peca-no-lugar', 'peca-na-base'])
     const inicial = await montarProjetoMinhaPeca('inicio')
     const gabarito = await montarProjetoMinhaPeca('gabarito')
     expect(evaluateStudioSectionProject(estrutura, gabarito, inicial).every((r) => r.passed)).toBe(

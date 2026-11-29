@@ -6,26 +6,26 @@
   "blocks": [
     {
       "key": "video-abertura",
-      "plannedVideo": "Título: A sua peça num jogo 3D\n\nMaster integral da professora. Roteiro: minha-peca-aula-2.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"Como a minha peça sai do Molda e chega no jogo?\",\"falaPersonagem\":\"Como a minha peça sai do Molda e chega no jogo?\",\"ancoraAntes\":\"anda com as setas e pula com o Espaço. E ali está o foguete, a peça que eu fiz no Molda, em cima de uma base dourada.\",\"ancoraDepois\":\"Quando você enviou a peça, ela foi para os materiais deste jogo com o nome minha-peca. No jogo, um bloco cria um objeto\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E o herói consegue encostar nela?\",\"falaPersonagem\":\"E o herói consegue encostar nela?\",\"ancoraAntes\":\"jogo com o nome minha-peca. No jogo, um bloco cria um objeto com esse modelo, e outro bloco coloca o objeto no lugar.\",\"ancoraDepois\":\"Consegue! Olha só: quando o herói encosta no foguete, a mensagem do canto muda. Esse é o desafio extra da aula. Na\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "plannedVideo": "Título: A sua peça num jogo 3D\n\nMaster integral da professora. Roteiro: minha-peca-aula-2.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"Como a minha peça sai do Molda e chega no jogo?\",\"falaPersonagem\":\"Como a minha peça sai do Molda e chega no jogo?\",\"ancoraAntes\":\"anda com as setas e pula com o Espaço. E ali está o foguete, a peça que eu fiz no Molda, em cima de uma base dourada.\",\"ancoraDepois\":\"Quando você enviou a peça, ela foi para os materiais deste jogo com o nome minha-peca. No jogo, um bloco cria um objeto\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E o herói consegue encostar nela?\",\"falaPersonagem\":\"E o herói consegue encostar nela?\",\"ancoraAntes\":\"um bloco cria um objeto com esse modelo, outro coloca o objeto no lugar, e a gravidade faz a peça descer até a base.\",\"ancoraDepois\":\"Consegue! Olha só: quando o herói encosta no foguete, a mensagem do canto muda. Esse é o desafio extra da aula. Na\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-abertura",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Na próxima parte, você coloca a sua peça em cima da base dourada, com dois blocos. Quando terminar o vídeo, clique em Próxima parte."
+        "text": "Na próxima parte, você coloca a sua peça em cima da base dourada, com três blocos. Quando terminar o vídeo, clique em Próxima parte."
       }
     },
     {
       "key": "video-colocar",
-      "plannedVideo": "Título: A peça em cima da base\n\nMaster integral da professora. Roteiro: minha-peca-aula-2.roteiro.md, clipe video-colocar. Substituições kids: [{\"id\":\"video-colocar-K1\",\"clipe\":\"video-colocar\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se eu mudar a minha peça no Molda?\",\"falaPersonagem\":\"E se eu mudar a minha peça no Molda?\",\"ancoraAntes\":\"do bloco da peça. Clique em caixa e escolha peca. No x, escreva 4, no y, 1, e no z, menos 3. É ali que a base está.\",\"ancoraDepois\":\"Pode mudar! Volte à aula anterior, mude a peça e clique em Enviar de novo. Na próxima vez que você abrir esta aula, o\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "plannedVideo": "Título: A peça em cima da base\n\nMaster integral da professora. Roteiro: minha-peca-aula-2.roteiro.md, clipe video-colocar. Substituições kids: [{\"id\":\"video-colocar-K1\",\"clipe\":\"video-colocar\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se eu mudar a minha peça no Molda?\",\"falaPersonagem\":\"E se eu mudar a minha peça no Molda?\",\"ancoraAntes\":\"bloco. Clique em jogador e escolha peca. Depois clique em chao e escolha base. Agora o chão da peça é a base dourada.\",\"ancoraDepois\":\"Pode mudar! Volte à aula anterior, mude a peça e clique em Enviar de novo. Na próxima vez que você abrir esta aula, o\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-colocar",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora coloque a sua peça no jogo! Clique em Expandir. Em Ao iniciar, crie o objeto peca com o modelo minha-peca, tamanho 2, e coloque em x 4, y 1 e z -3. Teste no jogo. Depois clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte."
+        "text": "Agora coloque a sua peça no jogo! Clique em Expandir. Em Ao iniciar, crie o objeto peca com o modelo minha-peca, tamanho 2, em x 4, y 2 e z -3. Em A cada quadro, faça a peca cair com gravidade até a base. Teste, clique em Verificar projeto e envie. Quando aparecer Projeto enviado!, clique em Próxima parte."
       }
     },
     {
@@ -64,23 +64,23 @@
           },
           {
             "id": "altura",
-            "prompt": "A peça está em `x 4, y 1, z -3`. Se você trocar o **y** por **5** e rodar de novo, o que acontece?",
+            "prompt": "A peça começa em `x 4, y 2, z -3` e cai com a gravidade até a base. Se você trocar o **y** por **5** e rodar de novo, o que acontece?",
             "choices": [
               {
                 "id": "a",
-                "label": "A peça fica mais alta, flutuando acima da base."
+                "label": "A peça fica no ar, flutuando acima da base."
               },
               {
                 "id": "b",
-                "label": "A peça vai para o lado."
+                "label": "A peça começa mais alto e cai até ficar em cima da base."
               },
               {
                 "id": "c",
                 "label": "A peça fica maior."
               }
             ],
-            "correctChoiceIds": ["a"],
-            "explanation": "O y é a altura. Com 5, a peça sobe e fica no ar, longe da base. O x leva para os lados, e o tamanho fica no outro bloco."
+            "correctChoiceIds": ["b"],
+            "explanation": "O y é a altura de onde a peça começa. Com 5, ela começa mais alto, e a gravidade puxa a peça para baixo até ela encostar na base, o chão dela. Sem a gravidade, ela ficaria no ar."
           },
           {
             "id": "tamanho",
@@ -1467,7 +1467,7 @@
               "files": {
                 "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Minha peça no jogo</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
                 "style.css": "",
-                "script.js": "SZGame3D.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame3D.restart());\n  // Ao iniciar\n  const cena = SZGame3D.createFullscreenScene(\"#7dd3fc\");\n  const chao = SZGame3D.createBlock(cena, { width: 20, height: 1, depth: 14, color: \"#4ade80\" });\n  SZGame3D.setPosition(chao, 0, -0.5, 0);\n  const base = SZGame3D.createBlock(cena, { width: 2.4, height: 0.1, depth: 2.4, color: \"#fbbf24\" });\n  SZGame3D.setPosition(base, 4, 0.05, -3);\n  const peca = SZGame3D.createModelFile(cena, \"minha-peca\", 2);\n  SZGame3D.setPosition(peca, 4, 1, -3);\n  const heroi = SZGame3D.createModelFile(cena, \"heroi-do-molda\", 2);\n  SZGame3D.setPosition(heroi, 0, 1.5, 0);\n  SZGame3D.walkArea(heroi, -9.5, 9.5, -6.5, 6.5);\n  SZGame3D.walkAnimations(heroi, \"Acenar\", \"Esticar\");\n  SZGame3D.frameScene(cena, 20, 6, 14);\n  SZGame3D.hudText(\"top-left\", \"Setas ou WASD: andar. Espaço: pular.\");\n  // Quando acontecer\n  SZGame3D.onKey(\"Space\", () => {\n    SZGame3D.jump(heroi, 6);\n    SZGame3D.playEffect(\"jump\");\n  });\n  SZGame3D.onTouch(heroi, peca, () => {\n    SZGame3D.hudText(\"top-left\", \"Achei a minha peça!\");\n  });\n  // Enquanto estiver rodando\n  SZGame3D.animate(cena, () => {\n    SZGame3D.topDown(heroi, 4);\n    SZGame3D.applyGravity(heroi, chao);\n  });\n});\n"
+                "script.js": "SZGame3D.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame3D.restart());\n  // Ao iniciar\n  const cena = SZGame3D.createFullscreenScene(\"#7dd3fc\");\n  const chao = SZGame3D.createBlock(cena, { width: 20, height: 1, depth: 14, color: \"#4ade80\" });\n  SZGame3D.setPosition(chao, 0, -0.5, 0);\n  const base = SZGame3D.createBlock(cena, { width: 2.4, height: 0.1, depth: 2.4, color: \"#fbbf24\" });\n  SZGame3D.setPosition(base, 4, 0.05, -3);\n  const peca = SZGame3D.createModelFile(cena, \"minha-peca\", 2);\n  SZGame3D.setPosition(peca, 4, 2, -3);\n  const heroi = SZGame3D.createModelFile(cena, \"heroi-do-molda\", 2);\n  SZGame3D.setPosition(heroi, 0, 1.5, 0);\n  SZGame3D.walkArea(heroi, -9.5, 9.5, -6.5, 6.5);\n  SZGame3D.walkAnimations(heroi, \"Acenar\", \"Esticar\");\n  SZGame3D.frameScene(cena, 20, 6, 14);\n  SZGame3D.hudText(\"top-left\", \"Setas ou WASD: andar. Espaço: pular.\");\n  // Quando acontecer\n  SZGame3D.onKey(\"Space\", () => {\n    SZGame3D.jump(heroi, 6);\n    SZGame3D.playEffect(\"jump\");\n  });\n  SZGame3D.onTouch(heroi, peca, () => {\n    SZGame3D.hudText(\"top-left\", \"Achei a minha peça!\");\n  });\n  // Enquanto estiver rodando\n  SZGame3D.animate(cena, () => {\n    SZGame3D.topDown(heroi, 4);\n    SZGame3D.applyGravity(heroi, chao);\n    SZGame3D.applyGravity(peca, base);\n  });\n});\n"
               },
               "extraFiles": [],
               "assets": [
@@ -1587,7 +1587,7 @@
                       },
                       "y": {
                         "type": "num",
-                        "value": 1
+                        "value": 2
                       },
                       "z": {
                         "type": "num",
@@ -1724,6 +1724,11 @@
                           "type": "g3d:applyGravity",
                           "objVar": "heroi",
                           "groundVar": "chao"
+                        },
+                        {
+                          "type": "g3d:applyGravity",
+                          "objVar": "peca",
+                          "groundVar": "base"
                         }
                       ]
                     }
@@ -1918,7 +1923,7 @@
                                                         "shadow": {
                                                           "type": "sz_val_number",
                                                           "fields": {
-                                                            "NUM": 1
+                                                            "NUM": 2
                                                           }
                                                         }
                                                       },
@@ -2211,6 +2216,15 @@
                                       "fields": {
                                         "OBJ": "heroi",
                                         "GROUND": "chao"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "sz_g3d_apply_gravity",
+                                          "fields": {
+                                            "OBJ": "peca",
+                                            "GROUND": "base"
+                                          }
+                                        }
                                       }
                                     }
                                   }
@@ -2290,13 +2304,27 @@
           {
             "id": "peca-no-lugar",
             "label": "Em Ao iniciar, o bloco Colocar o objeto põe a peca no lugar.",
-            "hint": "Abra Jogo 3D, Objetos e Posição, giro e tamanho, e encaixe Colocar o objeto logo abaixo da criação da peca. Escolha peca e escreva x 4, y 1 e z -3.",
+            "hint": "Abra Jogo 3D, Objetos e Posição, giro e tamanho, e encaixe Colocar o objeto logo abaixo da criação da peca. Escolha peca e escreva x 4, y 2 e z -3.",
             "rule": {
               "type": "usesBlock",
               "blockType": "sz_g3d_set_position",
               "area": "start",
               "fields": {
                 "OBJ": "peca"
+              }
+            }
+          },
+          {
+            "id": "peca-na-base",
+            "label": "Em A cada quadro, a peca cai com a gravidade até a base.",
+            "hint": "Abra Jogo 3D, Movimento e Andar com o teclado, e encaixe Mover com gravidade em A cada quadro da cena, abaixo do bloco do herói. Escolha peca no primeiro nome e base no chão.",
+            "rule": {
+              "type": "usesBlock",
+              "blockType": "sz_g3d_apply_gravity",
+              "area": "loops",
+              "fields": {
+                "OBJ": "peca",
+                "GROUND": "base"
               }
             }
           },
@@ -2339,7 +2367,7 @@
             "id": "achei-a-peca",
             "optional": true,
             "label": "Extra: quando o herói encosta na peça, a mensagem do canto muda.",
-            "hint": "Abra Jogo 3D e Encostar, e encaixe Quando encostar em Quando acontecer. Escolha heroi e peca, e dentro dele escreva uma mensagem nova no canto de cima, à esquerda.",
+            "hint": "Abra Jogo 3D e Encostar, e encaixe Quando encostar em Quando acontecer. Escolha heroi e peca, e dentro dele escreva uma mensagem nova no canto de cima, à esquerda. A peca precisa cair até a base.",
             "rule": {
               "type": "behavior",
               "steps": [

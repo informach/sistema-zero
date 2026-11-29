@@ -89,6 +89,7 @@ for (const audience of ['kids', 'adult'] as const)
           expect(checks.map((c) => c.id)).toEqual([
             'peca-criada',
             'peca-no-lugar',
+            'peca-na-base',
             'peca-carregada',
             'achei-a-peca',
           ])

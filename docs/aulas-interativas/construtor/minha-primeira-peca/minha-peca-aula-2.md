@@ -24,6 +24,7 @@ A peça em cima da base.
 
 - Em Ao iniciar, o objeto peca é criado com o modelo minha-peca.
 - Em Ao iniciar, o bloco Colocar o objeto põe a peca no lugar.
+- Em A cada quadro, a peca cai com a gravidade até a base.
 - No jogo, a peca aparece com a forma que você fez no Molda.
 - Extra: quando o herói encosta na peça, a mensagem do canto muda.
 

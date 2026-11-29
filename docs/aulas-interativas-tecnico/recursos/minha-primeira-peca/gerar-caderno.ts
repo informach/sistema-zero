@@ -238,6 +238,22 @@ const drawings: Record<string, { area: string; corpo: () => string }> = {
           B.pronto('Os blocos que criam o herói e mostram a cena', corDoInicio()),
       ),
   },
+  gravidade: {
+    area: 'Enquanto estiver rodando',
+    corpo: () =>
+      B.area(
+        'Enquanto estiver rodando',
+        B.comBoca(
+          'sz_g3d_animate',
+          `A cada quadro da cena ${B.campo('cena', { lista: true })}`,
+          B.pronto('Os blocos que fazem o herói andar e cair até o chão', B.cor('sz_g3d_animate')) +
+            B.bloco(
+              'sz_g3d_apply_gravity',
+              `Mover ${destaque(B.campo(OBJETO_PECA, { lista: true }))} com gravidade (chão: ${destaque(B.campo('base', { lista: true }))})`,
+            ),
+        ),
+      ),
+  },
   extra: {
     area: 'Quando acontecer',
     corpo: () =>

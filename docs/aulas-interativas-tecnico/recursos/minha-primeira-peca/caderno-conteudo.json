@@ -206,7 +206,7 @@
       "scene": "jogo",
       "kicker": "Aula 2 · Parte 2 · A peça em cima da base",
       "title": "A sua peça no jogo",
-      "subtitle": "Um bloco cria o objeto peca com o seu modelo, e outro coloca o objeto em cima da base dourada.",
+      "subtitle": "Um bloco cria o objeto peca com o seu modelo, e outro coloca o objeto um pouco acima da base dourada.",
       "items": [
         {
           "kind": "step",
@@ -220,12 +220,38 @@
         },
         {
           "kind": "step",
-          "title": "3. Coloque em cima da base",
-          "text": "Abra <b>Jogo 3D &gt; Objetos &gt; Posição, giro e tamanho</b> e arraste <b>Colocar o objeto</b> para logo abaixo do bloco da peça. Escolha peca e escreva 4 no x, 1 no y e -3 no z."
+          "title": "3. Coloque acima da base",
+          "text": "Abra <b>Jogo 3D &gt; Objetos &gt; Posição, giro e tamanho</b> e arraste <b>Colocar o objeto</b> para logo abaixo do bloco da peça. Escolha peca e escreva 4 no x, 2 no y e -3 no z."
         },
         {
           "kind": "drawing",
           "name": "colocar",
+          "title": "Confira se ficou assim"
+        }
+      ]
+    },
+    {
+      "id": "gravidade",
+      "secao": "colocar",
+      "aula": "aula-2",
+      "scene": "jogo",
+      "kicker": "Aula 2 · Parte 2 · A peça cai na base",
+      "title": "A peça cai na base",
+      "subtitle": "A gravidade puxa a peça para baixo até ela ficar apoiada na base, seja ela alta, baixinha ou larga.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. Encontre o bloco do herói",
+          "text": "Na área Enquanto estiver rodando, dentro de <b>A cada quadro da cena</b>, encontre o bloco <b>Mover heroi com gravidade</b>. É ele que faz o herói cair até o chão."
+        },
+        {
+          "kind": "step",
+          "title": "2. Faça a peça cair",
+          "text": "Abra <b>Jogo 3D &gt; Movimento &gt; Andar com o teclado</b> e arraste <b>Mover com gravidade</b> para logo abaixo do bloco do herói. Clique em jogador e escolha peca. Clique em chao e escolha base."
+        },
+        {
+          "kind": "drawing",
+          "name": "gravidade",
           "title": "Confira se ficou assim"
         }
       ]
@@ -268,13 +294,13 @@
         {
           "kind": "box",
           "title": "Teste",
-          "text": "Clique em <b>Rodar de novo</b>: a sua peça aparece em cima da base dourada. Leve o herói até ela com as setas. Depois clique em <b>Verificar projeto</b>.",
+          "text": "Clique em <b>Rodar de novo</b>: a sua peça cai e fica em cima da base dourada. Leve o herói até ela com as setas. Depois clique em <b>Verificar projeto</b>.",
           "tone": "test"
         },
         {
           "kind": "box",
           "title": "Se não funcionar",
-          "text": "Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em <b>Enviar meu modelo</b> e abra esta aula de novo."
+          "text": "Se aparecer um cubo cinza no lugar da peça, confira se o modelo do bloco é minha-peca. Se minha-peca não estiver na lista, volte à aula anterior, clique em <b>Enviar meu modelo</b> e abra esta aula de novo. Se a peça ficar no ar, confira se o bloco da gravidade tem peca e base."
         },
         {
           "kind": "box",

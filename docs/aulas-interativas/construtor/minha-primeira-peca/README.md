@@ -19,7 +19,8 @@ Extra opcional, não conta para subir de posto. Sem certificado e sem publicaç�
    entrega a criança monta a sua peça no bloco de Molda (começa vazio, faixa básica, até 2000
    triângulos) e envia o modelo.
 2. **[A peça no jogo](minha-peca-aula-2.md)** (3D): na cena do herói, a criança cria o objeto
-   `peca` com o modelo `minha-peca` e o põe em cima da base dourada; o desafio extra muda a
+   `peca` com o modelo `minha-peca`, o põe acima da base dourada e o faz cair nela com a
+   gravidade (qualquer forma pousa na base, na altura do herói); o desafio extra muda a
    mensagem quando o herói encosta na peça; o quiz fecha a aula.
 
 ## Arquivos de produção
