@@ -53,7 +53,9 @@ const FORMATO = 'mp3_44100_64'
 export { MAX_TEXTOS_POR_PEDIDO } from '@/lib/voz-zappy-limites'
 
 /** Quantas frases são geradas ao mesmo tempo. Ver o aviso do teto acima. */
-const CONCORRENCIA = 8
+// O plano do ElevenLabs aceita 5 pedidos ao mesmo tempo; com 8, as frases além do limite voltavam com 429
+// (concurrent_limit_exceeded) e a aula ficava sem parte das vozes (O Jardim Secreto, 24/11/2026).
+const CONCORRENCIA = 4
 /**
  * Teto de FORMA (o que o dicionário aceita como chave). É o da autoria, não o do bom senso.
  * @see MAX_CARACTERES_PARA_GRAVAR
@@ -121,9 +123,8 @@ async function sintetizar(
       method: 'POST',
       headers: { 'xi-api-key': cfg.apiKey, 'content-type': 'application/json' },
       body: JSON.stringify(payloadDaSinteseDoZappy(roteiro, MODELO)),
-      // ⚠⚠ O teto por frase entra na CONTA da rota inteira: 24 falas em ondas de 8 são 3 ondas, e a
-      // 20 s cada o pior caso fica em ~60 s — abaixo do corte de ~100 s do Cloudflare, que devolveria
-      // um 524 sem mensagem. Uma frase de verdade leva ~3 s.
+      // Limite individual da síntese. O lote usa quatro chamadas simultâneas;
+      // esse prazo não representa um orçamento global para todas as falas.
       signal: AbortSignal.timeout(20_000),
     },
   )
