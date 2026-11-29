@@ -1,5 +1,5 @@
 {
-  "target": "staging",
+  "target": "production",
   "candidateSource": "4ee6245d522fc887e5c8d9154e458a6b97954ec8",
   "environments": {
     "staging": {
@@ -18,11 +18,11 @@
         "https://community-production-4149.up.railway.app",
         "https://community-kids-production.up.railway.app"
       ],
-      "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
+      "functionalSource": "f45209fca800525e6e819ce1102ead68dc14278d"
     }
   },
   "mode": "public",
-  "purpose": "Real published staging acceptance after canonical CI/deployment: exact host SSR choice/source, live Worker or host canonical page, native controls/keys; shell is never intercepted",
+  "purpose": "Real published production acceptance: exact SSR source and enabled shell, canonical live Worker/host delivery, native controls and input; no student credentials and no shell interception",
   "localQualificationRun": 46250952796,
   "browserEngines": [
     "chromium",
@@ -70,7 +70,7 @@
     "coursesAndPalco": 46284273202,
     "sharedScenes": 46286280769
   },
-  "currentIntegrationQualificationStatus": "13canonical validations passed source606; all21deployed services qualified by readonly owner-cohort proof46299659680, preserving newer independentInstitutions. Historicalcanonical deployment remainsfailure. Actual public browser and normalaccount acceptance pending.",
+  "currentIntegrationQualificationStatus": "Staging qualified:13canonical validations,21services owner-qualified preserving newer Institutions,3public engines and actual normaladult/Kids account acceptance passed. Production2-app deployment in progress; publicproduction verification pending.",
   "currentIntegrationProof": {
     "typesScripts": 52,
     "dbBunPassed": 1229,
@@ -116,5 +116,25 @@
     "all21SingleActive": true,
     "appPredecessorsRemoved": true,
     "originalDeadline": "2026-11-29T19:50:04Z"
+  },
+  "productionCanonicalRun": 46303384020,
+  "stagingPublicQualification": {
+    "run": 46300083020,
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "passed": true
+  },
+  "stagingActualAccountQualification": {
+    "adult": true,
+    "kids": true,
+    "cloudRevisions": [
+      4,
+      2
+    ],
+    "kidsColdReopen": true,
+    "adultSharedContextPreserved": true
   }
 }

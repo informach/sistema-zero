@@ -126,6 +126,9 @@ jobs:
             specs+=(e2e/preview-resource-release.spec.ts e2e/protected-lessons.spec.ts e2e/run-save-revision.spec.ts e2e/preview-focus-policy.spec.ts)
           fi
           bunx playwright test "${specs[@]}" --project="$BROWSER" --retries=0 --trace=off
+      - name: Aguardar somente a fonte qualificada nos quatro endereços de produção
+        if: needs.request.outputs.target == 'production' && needs.request.outputs.mode == 'public'
+        run: node scripts/qa/lg07-preview/wait-public-source.mjs
       - name: Compilar somente o contrato canônico para a prova pública
         run: |
           mkdir -p .cache/lg07/operators

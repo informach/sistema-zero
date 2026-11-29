@@ -1,5 +1,9 @@
 # LG07 — ativação da prévia isolada do Estúdio
 
+**LG07 — Publicação dos aplicativos em andamento — 2026-11-29T19:53 UTC**
+
+Staging está qualificada na fonte `6062c44f2`: 13 grupos de código, provas públicas nas três engines e percursos reais adulto/Kids aprovados. A PR303 foi integrada em `f45209fca800525e6e819ce1102ead68dc14278d`, com árvore idêntica à candidata `4ee6245d5` aprovada em 13/13. Worker de produção `b2905d22-9cf7-481b-93b7-d04a0b9e7cb4` conferido: página e cabeçalhos aprovados, código, imagem, bindings anteriores e pools preservados. As duas chaves de configuração estão em1, aguardando os contêineres da nova implantação. A publicação usa somente Community e Kids, pelo workflow canônico. Uma entrada antiga de8/11, sem jobs, foi isolada após o GitHub recusar cancelamento comum e forçado com409; qualquer outra execução ativa continua bloqueando o disparo, e a serialização canônica permanece. Campanhas e a entrega independente de Instituições preservadas. Faltam implantação, provas públicas de produção, aceites nas contas e limpeza dos quatro projetos próprios. [Plano LG07](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [QA LG07](../qa/2026-11-29-lg07-previa-isolada.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Execução nesta sessão principal, sem delegação.
 
 **Goal:** ativar a casca existente da prévia do Clássico nos apps adulto e infantil, com runtime/origens alinhados, qualificação dos navegadores atendidos e continuidade dos projetos e aulas.
@@ -12,7 +16,7 @@
 
 ## Situação atual
 
-Atualizado em 2026-11-29T19:17 UTC: Os dois aplicativos de staging estão saudáveis na fonte 6062c44f2, com a prévia nova habilitada. Os 13 grupos de testes dessa fonte passaram. A tentativa 2 de publicação terminou em falha porque outra sessão substituiu o deployment de Instituições; esse erro histórico continua registrado. Para preservar a publicação mais nova, o workflow de leitura 46299659680 conferiu os 20 deployments próprios na fonte aprovada e o serviço independente de Instituições na fonte a6ac0178f, descendente da integração. Todos os 21 estão saudáveis, com uma única instância ativa por serviço e predecessores dos apps retirados. Nenhum deployment foi repetido por essa conferência. O aceite público nas três engines e os aceites nas contas estão em andamento. Produção permanece com LG07 desligada; a candidata 4ee6245d5 continua aprovada em 13/13 e preserva as campanhas.
+Atualizado em 2026-11-29T19:57 UTC: PR303 integrada em `f45209fca800525e6e819ce1102ead68dc14278d`; Worker `b2905d22-9cf7-481b-93b7-d04a0b9e7cb4` com readback completo aprovado. O workflow canônico [46303384020](https://github.com/informach/sistema-zero/actions/runs/46303384020) iniciou somente Community `3fbeb220-36cd-4493-8141-7f1036c8824c` e Kids `1d67a438-b059-4ee1-9300-9ae03346565f`, na fonte f452, com chave1. Ambos em build remoto. Staging e aceites reais qualificados; seus dois projetos próprios já receberam backup e exclusão pela interface, confirmados por lápide e download404. Os40 registros alheios anteriores foram preservados; a listagem inclui lápides de sincronização, portanto ausência se refere à biblioteca viva. Aba original do Pinta intocada. Faltam saúde/retirada de predecessores, três engines públicas de produção, duas contas reais e limpeza dos dois QA próprios de produção.
 
 ## Restrições globais
 
@@ -46,7 +50,7 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 - [x] Preservar essa chave também em extra.production de community/community-kids; não copiar variáveis das entregas concorrentes.
 - [x] Abrir PR 303 da candidata isolada e acompanhar o plano Railway (46243476358 aprovado).
 - [x] Incorporar as correções funcionais e aprovar integralmente a candidata (13/13, CI 46252398620 e plano Railway 46252398483).
-- [ ] Qualificar as novas imagens publicadas de staging antes da promoção; configuração e fixture sozinhas não encerram LG07.
+- [x] Qualificar as novas imagens publicadas de staging antes da promoção; configuração e fixture sozinhas não encerram LG07.
 
 ## Tarefa 2 — qualificação remota do caminho existente
 
@@ -57,7 +61,7 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 - [x] Executar no GitHub contratos de configuração, CSP, origem/mensagens e ciclo/gravação, fixando a fonte (job contracts de 46245749957 aprovado); aulas protegidas seguem na qualificação de navegador.
 - [x] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
 - [x] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos nos runners; aceite das novas imagens publicadas permanece pendente.
-- [ ] Conferir o endpoint real de staging em navegador remoto e fazer aceite leve no app conectado; não executar programas hostis localmente.
+- [x] Conferir o endpoint real de staging em navegador remoto e fazer aceite leve no app conectado; não executar programas hostis localmente.
 - [x] Reproduzir e corrigir as falhas funcionais na autoridade existente, com prova vermelha/verde no GitHub, sem relaxar CSP, sandbox, tetos ou critérios.
 
 ## Tarefa 3 — ativação coordenada de produção
@@ -68,9 +72,9 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 
 Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com.br`, `https://kids.sistemazero.com.br`, `https://community-production-4149.up.railway.app`, `https://community-kids-production.up.railway.app`.
 
-- [ ] Capturar Worker/configuração/imagem/pools/cron/subdomínio/seletores Python; conferir imediatamente antes da alteração.
-- [ ] Configurar exclusivamente o binding das quatro origens no Worker de produção, pelo mecanismo de secret já usado em staging; sem bundling/Docker local ou alteração dos seletores Python.
-- [ ] Confirmar 200, cabeçalhos e lista exata; métodos/embutimento não autorizado continuam recusados.
+- [x] Capturar Worker/configuração/imagem/pools/cron/subdomínio/seletores Python; conferir imediatamente antes da alteração.
+- [x] Configurar exclusivamente o binding das quatro origens no Worker de produção, pelo mecanismo de secret já usado em staging; sem bundling/Docker local ou alteração dos seletores Python.
+- [x] Confirmar 200, cabeçalhos e lista exata; métodos/embutimento não autorizado continuam recusados.
 - [ ] Após staging qualificada, promover a fonte corrigida e qualificada pelo pipeline canônico, com a chave `1` em cada app e nova imagem correspondente. Reler configuração, fonte e ausência de alteração concorrente imediatamente antes de publicar.
 - [ ] Confirmar fonte/saúde/retirada de predecessores e declaração incorporada em main; nenhuma onda de backend ou de campanhas.
 - Contingência, somente em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
@@ -112,7 +116,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 
 ## Próxima ação
 
-Acompanhar o CI integral 46271756573 da fonte consolidada c3af84825; gerados, vagas de arte e os 48 pacotes nas provas dirigidas já concluídos. Após CI integral, conferir a publicação canônica de staging. Validar endpoints nas três engines e contas normais; somente então binding/flags guardados, merge da candidata LG07, onda Community/Kids, aceite de produção, limpeza dos quatro projetos próprios e fechamento. A candidata continua aprovada 13/13; produção LG07 desligada.
+Concluir a onda canônica de produção46303384020; reler fonte/configuração carregadas nos dois aplicativos e retirada dos predecessores. Executar o aceite público nas três engines e os percursos nas duas contas normais; depois backup e exclusão apenas dos dois QA próprios restantes, conferência final de preservação e encerramento documentado.
 
 ### Diagnóstico consolidado — 10:01 UTC
 
