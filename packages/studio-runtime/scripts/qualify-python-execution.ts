@@ -799,12 +799,14 @@ export async function qualifyPythonExecution(input: {
       // The final oracle finishes within workMs; its retirement owns the separate cleanup budget.
       // Earlier retirements still precede admitting another case under the work deadline.
       const lastCase = item === cases[cases.length - 1]
-      const retirementScope = lastCase
-        ? (finalCleanup = AbortSignal.any([
-            total,
-            AbortSignal.timeout(PYTHON_EXECUTION_QUALIFICATION_LIMITS.cleanupMs),
-          ]))
-        : work
+      let retirementScope = work
+      if (lastCase) {
+        finalCleanup = AbortSignal.any([
+          total,
+          AbortSignal.timeout(PYTHON_EXECUTION_QUALIFICATION_LIMITS.cleanupMs),
+        ])
+        retirementScope = finalCleanup
+      }
       await retire(resource)
       await persist(retirementScope)
       assert.equal(failures.length, 0, 'Cleanup failed; no further case will be admitted.')

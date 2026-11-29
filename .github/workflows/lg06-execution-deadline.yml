@@ -33,12 +33,18 @@ jobs:
           cp .cache/lg06/deadline-proof/fixed.ts packages/studio-runtime/scripts/qualify-python-execution.ts
           cat .cache/lg06/deadline-proof/red.log
           test "$result" -ne 0
+          grep -q "Work deadline elapsed during final retirement" .cache/lg06/deadline-proof/red.log
       - name: Conferir todos os contratos com a correção e contraprovas
         run: |
           bun --no-env-file test packages/studio-runtime/tests/python-execution-qualifier.test.ts 2>&1 | tee .cache/lg06/deadline-proof/green.log
+          set +e
           bun --no-env-file x biome check --write packages/studio-runtime/scripts/qualify-python-execution.ts packages/studio-runtime/tests/python-execution-qualifier.test.ts
+          format_status=$?
+          set -e
           git diff -- packages/studio-runtime/scripts/qualify-python-execution.ts packages/studio-runtime/tests/python-execution-qualifier.test.ts > .cache/lg06/deadline-proof/format.patch
           sha256sum packages/studio-runtime/scripts/qualify-python-execution.ts packages/studio-runtime/tests/python-execution-qualifier.test.ts > .cache/lg06/deadline-proof/sha256.txt
+          test "$format_status" -eq 0
+          bun --no-env-file test packages/studio-runtime/tests/python-execution-qualifier.test.ts 2>&1 | tee .cache/lg06/deadline-proof/green-formatted.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
