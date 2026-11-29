@@ -1,0 +1,21 @@
+name: LG07 staging lint diagnostic
+on:
+  push:
+    branches: ['ops/lg07-institutions-types-20261129']
+permissions:
+  contents: read
+jobs:
+  lint-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: aba6fa633d5ed131e095479e77e641f34b3027d8
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Report exact blocking errors without changing rules
+        run: bunx biome check . --diagnostic-level=error --max-diagnostics=none
