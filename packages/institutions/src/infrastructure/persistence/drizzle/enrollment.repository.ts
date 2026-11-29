@@ -97,9 +97,10 @@ function contextOf(row: {
 /**
  * Grava a linha do plano, idempotente (uma por inscrição). Com `pagamento`: um pagamento conta
  * para UMA instituição só (o único parcial por `lead_id`); se o lead já conta para outra
- * inscrição, esta fica com `plano-existente`. Uma linha `plano-existente` desta inscrição vira
- * `pagamento` quando o lead ainda está livre (o pagamento vence o "inscrever sem pagar").
- * `ON CONFLICT DO NOTHING` sem alvo cobre os dois únicos (a chave e o parcial do lead).
+ * inscrição, esta fica com `plano-existente`. Uma linha `plano-existente` ou `cortesia` (lote
+ * 16) desta inscrição vira `pagamento` quando o lead ainda está livre (o pagamento vence o
+ * "inscrever sem pagar" e a cortesia: a família que paga depois volta a contar pela instituição
+ * onde pagou). `ON CONFLICT DO NOTHING` sem alvo cobre os dois únicos (a chave e o parcial do lead).
  */
 async function writePlan(
   tx: Transaction,
@@ -114,10 +115,10 @@ async function writePlan(
     offerSlug: plan.offerSlug,
     leadId: plan.leadId,
   }
-  if (plan.source === 'plano-existente') {
+  if (plan.source === 'plano-existente' || plan.source === 'cortesia') {
     await tx
       .insert(enrollmentPlans)
-      .values({ ...values, planSource: 'plano-existente' })
+      .values({ ...values, planSource: plan.source })
       .onConflictDoNothing()
     return
   }
@@ -155,7 +156,7 @@ async function writePlan(
         .where(
           and(
             eq(enrollmentPlans.enrollmentId, enrollment.id),
-            eq(enrollmentPlans.planSource, 'plano-existente'),
+            inArray(enrollmentPlans.planSource, ['plano-existente', 'cortesia']),
           ),
         )
     })

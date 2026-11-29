@@ -2237,6 +2237,67 @@ export const seeds = [
         'Você recebeu este e-mail porque {{instituicao}} convidou este endereço para a equipe dela no Sistema Zero.',
     }),
   },
+  // O plano de cortesia (Famílias e Escolas, lote 16, 29/11/2026). Enviados pelo serviço
+  // `institutions` (consumer HMAC `institutions`). CONTRATO de variáveis
+  // (docs/familias-e-escolas/contratos/lote-16-cortesia.md, seção 10.4):
+  // - indicação: `instituicao` (a FORMA DE SUJEITO, com o artigo: "A Clínica Girassol"),
+  //   `crianca` (o nome que a instituição escreveu), `email` (o do responsável) e `link`
+  //   (`<KIDS_COMMUNITY_URL>/codigo/<CÓDIGO>`, o código ativo mais antigo);
+  // - fim: `de_instituicao` ("da Clínica Girassol"), `crianca`, `data` ("31 de dezembro", o último
+  //   dia do mês liberado) e `link` (`<KIDS_COMMUNITY_URL>/login/responsavel?next=%2Fpais%2Fconta%2Fplanos`).
+  // "Olá!" sem nome: o serviço não lê o nome da pessoa no auth. A indicação vale 30 dias (o core).
+  {
+    key: 'institutions-courtesy-invite',
+    channel: 'email' as const,
+    name: 'Indicação para o plano de cortesia de uma instituição (e-mail)',
+    subject: '{{instituicao}} indicou a sua família para um plano de cortesia',
+    variables: ['instituicao', 'crianca', 'email', 'link'],
+    body: emailLayout({
+      preheader: 'Faça a inscrição pelo link, no lugar do pagamento. A indicação vale por 30 dias.',
+      title: 'Um plano de cortesia para a sua família',
+      content: [
+        p(
+          'Olá! {{instituicao}} indicou a sua família para um plano de cortesia do <strong>Sistema Zero</strong>, para <strong>{{crianca}}</strong>.',
+        ),
+        p(
+          'A criança aprende a pensar criando os próprios jogos, com o plano da família pelo código, sem pagar.',
+        ),
+        p(
+          'Para usar, abra o link, entre com a sua conta ou crie uma com este e-mail: <strong>{{email}}</strong>. Na inscrição, no lugar do pagamento, aparece a cortesia.',
+        ),
+        ctaButton('Fazer a inscrição', '{{link}}'),
+        divider,
+        small('A indicação vale por 30 dias.'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque {{instituicao}} indicou este endereço para um plano de cortesia do Sistema Zero.',
+    }),
+  },
+  {
+    key: 'institutions-courtesy-ending',
+    channel: 'email' as const,
+    name: 'Fim do plano de cortesia de uma instituição (e-mail)',
+    subject: 'O plano de cortesia {{de_instituicao}} termina em {{data}}',
+    variables: ['de_instituicao', 'crianca', 'data', 'link'],
+    body: emailLayout({
+      preheader: 'Nada é cobrado, e tudo o que foi criado continua guardado.',
+      title: 'O plano de cortesia termina em {{data}}',
+      content: [
+        p(
+          'Olá! O plano de cortesia {{de_instituicao}} vale até <strong>{{data}}</strong> e não será renovado. Nada é cobrado.',
+        ),
+        p('Tudo o que <strong>{{crianca}}</strong> criou continua guardado.'),
+        p(
+          'Para continuar com Estúdio, Pinta, Pensa e Molda livres, você pode assinar o plano pelo código em Conta, na tela Planos.',
+        ),
+        ctaButton('Ver os planos', '{{link}}'),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque a sua família usa um plano de cortesia de uma instituição no Sistema Zero.',
+    }),
+  },
 ]
 
 // ── Upsert ────────────────────────────────────────────────────────────────────

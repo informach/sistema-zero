@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O aceite do plano de cortesia e a cortesia nos Planos (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 3.4, 3.9, 6.8, 12.2 e
+13.8). Só a área dos pais do Kids (no adulto a rota responde 404).
+- **BFF (`routes/institution-enrollment.ts`):** `institutionEnrollmentCourtesy` (`POST
+  /api/codigo/inscricoes/:id/cortesia` → `POST /institutions/enrollments/:id/courtesy` com `{}` e o
+  JWT do responsável; o serviço acha a indicação pelo e-mail da sessão, que a borda injeta, e nada
+  do navegador vai no corpo). Mesma régua das outras escritas: só o responsável, sem perfil e sem
+  suporte (qualquer modo), mesma origem, id em uuid; a resposta `{enrollment}` passa pela guarda.
+  `KNOWN_ERRORS` ganhou `COURTESY_NOT_FOUND`, `COURTESY_TAKEN`, `COURTESY_UNAVAILABLE` (também a
+  recusa definitiva da liberação no members), `COURTESY_STATE` (a indicação cancelada ou vencida no
+  meio do aceite) e `COURTESY_INVALID` (passam com o código e a frase: viravam 503 "tente de novo"
+  e a família repetia sem fim); o 502 (`UPSTREAM_ERROR`: a liberação no members falhou, a cortesia fica presa
+  e o ciclo do serviço termina) vira `SERVICE_UNAVAILABLE` com "Não foi possível liberar a cortesia
+  agora. Tente de novo em instantes." (`relayError`/`enrollmentResponse` aceitam a frase).
+- **Guardas:** `isInstitutionEnrollmentOptionsView` aceita `courtesy` ausente (serviço antigo),
+  `null` ou `{id: uuid, childName}` (`isCourtesyOfferView`); fora disso a leitura toda é recusada.
+  `isFamilyPlanOptionsView` (`lib/family-plans.ts`): o `manual` precisa do `sku` e, quando traz
+  `courtesy`, do `accessUntil` em data ISO (a cortesia na tela Planos, regra adotada 54).
+- **Leitura (`server/institution-enrollments.ts`):** o `readFamilyPlan` passa a `origin` de cada
+  matrícula do `/members/commerce/access` ao `activeFamilyPlan` do core (members antigo = `null`):
+  a cortesia conta como plano pelo código pela oferta; a matrícula da instituição sem oferta nunca
+  é a Comunidade (lote 29).
+- `lib/kids-bff-policy.ts` não mudou: `/api/codigo/*` já é só do responsável (o teste cobre a rota).
+- Testes: blocos do lote 16 em `tests/institution-enrollment-routes.test.ts` (repasse, erros,
+  sessões recusadas e a guarda das opções), `tests/institution-enrollment-reads.test.ts`,
+  `tests/family-plans-routes.test.ts` e `tests/kids-bff-policy.test.ts`.
+
 ## Conta e Planos: as origens novas, o valor da troca e o BFF (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a

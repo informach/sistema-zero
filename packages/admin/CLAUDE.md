@@ -1,5 +1,37 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Instituições: o plano de cortesia (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 6.8, 10.2, 12.2 e 13.7).
+A tela E6 da instituição mora aqui até o Lote 19 (regra adotada 42).
+- **Bloco "Plano de cortesia"** (`instituicoes/[id]/institution-courtesy.tsx`), na página da
+  instituição depois dos códigos, SÓ com o modo `codigo` (sem ele não há cortesia nem contagem).
+  A contagem do dia (`courtesyCountSentence` + `COURTESY_COUNT_FOOTNOTE` do core: o NÚMERO de
+  famílias que pagam pelo código, nunca quem paga), as vagas livres ("Bolsista ainda não
+  indicado.", `courtesyFreeSlotsText`), o bloqueio (`indicateBlocked`: instituição fora do código ou
+  sem código ativo), "Contar de novo agora" (contorno; `COURTESY_COUNT_BUSY` mostra a frase e a
+  contagem de antes fica), "Indicar o bolsista" (e-mail do responsável, como a criança é chamada e
+  o motivo de 10 a 500, conferidos no cliente pelas réguas do core; "Indicar e mandar o e-mail";
+  com `emailSent: false` o recado diz o código ATIVO MAIS ANTIGO, `oldestActiveCode`, regra adotada
+  56) e a lista: cada cortesia pela `courtesyItemSentence(item, COURTESY_PAYERS_PER_SLOT)` (o
+  `rank` vem preenchido na `ativa`), "Cancelar a indicação" na `indicada` (direto, sem janela, como
+  o contrato) e "Parar a renovação" na `ativa` que ainda renova, com a janela
+  (`courtesyStopDialog`). Só no Admin: quem indicou (`courtesyIndicatedByText`), os meses
+  liberados (`courtesyGrantsText`) e a última falha (`courtesyGrantIssue`: pendente depois de
+  tentar = "O members não respondeu na última tentativa."; recusada = o mês recusado). Indicar
+  grava uma entrada da equipe: o bloco chama o `onChanged` e a página relê as entradas. Os erros
+  que dizem que a lista ficou para trás (`COURTESY_STATE`, `_NOT_FOUND`, `_NO_SLOT`,
+  `_UNAVAILABLE`) relêem o bloco. Leitura da equipe; as ações são de Admin (`canWrite`).
+- **BFF** `api/admin/institutions/[id]/courtesy` (GET), `…/courtesy/recount`, `…/courtesies`,
+  `…/courtesies/[courtesyId]/cancel` e `…/stop` sobre `server/institutions.ts`
+  (`getInstitutionCourtesy`, `recountInstitutionCourtesy`, `indicateInstitutionCourtesy` com só
+  `email`, `childName` e `reason`, `cancelInstitutionCourtesy`, `stopInstitutionCourtesy`; os POST
+  vão com `{}`). Id da cortesia fora do uuid = 404 `COURTESY_NOT_FOUND` sem ir ao gateway
+  (`courtesyNotFoundResponse`). Os erros `COURTESY_*` mostram a frase do servidor, com a do
+  contrato de reserva (`SERVER_PHRASE_CODES` em `lib/institutions.ts`).
+- Testes: `tests/institutions-courtesy.test.tsx` e o bloco do lote 16 em
+  `tests/institutions-bff.test.ts`.
+
 ## Instituições: Escolas e parceiras (28/11/2026, Famílias e Escolas, lote 11)
 
 Grupo novo do menu, **Instituições** (`nav.ts`, id `instituicoes`, entre Conteúdo e Negócio como na

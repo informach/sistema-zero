@@ -175,6 +175,8 @@ const accessSchema = z.object({
       grantedAt: z.string().nullable().optional(),
       kind: z.enum(['gift', 'manual', 'paid']),
       accessType: z.string().nullable().optional(),
+      // Lote 16: a origem de instituição (a cortesia vira o estado `manual` com `courtesy`).
+      origin: z.string().nullable().optional(),
     }),
   ),
 })
@@ -307,6 +309,7 @@ async function readPlan(
     grantedAt: item.grantedAt ?? null,
     kind: item.kind,
     accessType: item.accessType ?? null,
+    origin: item.origin ?? null,
   }))
   const offerIds = [
     ...new Set(

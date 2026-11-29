@@ -18,8 +18,10 @@ type Service = GatewayConfigInput['services'][string]
 /**
  * O que o consumidor HMAC `institutions` alcança, e nada mais (`allowedRouteIds`): as três rotas
  * internas de vínculo do auth, as duas de perfil do lote 14 (criar o perfil da criança inscrita e
- * conferir o dono) e o envio de e-mail do Messaging. Sem a lista, uma assinatura válida dele
- * alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer, password-tokens…).
+ * conferir o dono), o envio de e-mail do Messaging e, desde o lote 16, a liberação de cada mês da
+ * cortesia (`members-webhook-grant-manual`, da config real) e a contagem das famílias pagantes
+ * pelo código (`members-internal-code-plan-payers`, daqui). Sem a lista, uma assinatura válida
+ * dele alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer, password-tokens…).
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-institution-links-save',
@@ -28,6 +30,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-profiles-create',
   'auth-internal-profiles-ownership',
   'messaging-send',
+  'members-webhook-grant-manual',
+  'members-internal-code-plan-payers',
 ] as const
 
 /**
@@ -49,6 +53,13 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   do Kids alcança só estas pelo `kidsMayAccess`, o aluno nenhuma) e as internas do funil
  *   (conferir e confirmar, HMAC `funnel`). As de perfil do auth (`/auth/internal/profiles` e
  *   `/ownership`), por HMAC só do consumidor `institutions`.
+ * - O plano de cortesia (lote 16): o bloco da equipe (leitura da equipe, escrita só admin, com
+ *   trilha), as rotas do espaço da instituição (`/institutions/space/:institutionId/*`: JWT de
+ *   conta ativa; quem confere o vínculo de gestão ou coordenação, pelo `x-auth-institutions` que a
+ *   borda injeta do token, é o serviço; o Kids não alcança), o aceite da família
+ *   (`/institutions/enrollments/:id/courtesy`, o responsável do Kids alcança) e a rota interna do
+ *   members que conta as famílias pagantes pelo código (HMAC só do `institutions`, o token interno
+ *   do members; mora aqui porque só existe com o serviço).
  */
 export function institutionsGateway(opts: {
   url: string
@@ -56,6 +67,8 @@ export function institutionsGateway(opts: {
   resilience: Omit<Service, 'name' | 'upstreamGroups'>
   /** O mesmo transform das outras rotas internas do auth (`authInternalTransforms`). */
   authTransforms?: Route['transforms']
+  /** Lote 16: o token interno do members (`membersInternalTransforms` da config real). */
+  membersTransforms?: Route['transforms']
 }): { service: Service; routes: Route[] } {
   const leituraDaEquipe = {
     service: 'institutions',
@@ -114,10 +127,27 @@ export function institutionsGateway(opts: {
     transforms: opts.transforms,
     maxBodyBytes: 4 * 1024,
   } satisfies Partial<Route>
+  // O espaço da instituição (lote 16): qualquer conta ativa chega; o serviço confere o vínculo de
+  // gestão ou coordenação do cabeçalho e, nas escritas, de novo no auth (por isso o prazo maior).
+  const espaco = {
+    service: 'institutions',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    transforms: opts.transforms,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  const escritaDoEspaco = {
+    ...espaco,
+    maxBodyBytes: 4 * 1024,
+    audit: {},
+    timeoutMs: 15_000,
+    rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
   const base = '/institutions/admin/institutions'
   const convites = '/institutions/invitations'
   const vinculos = '/auth/internal/institution-links'
   const inscricoes = '/institutions/enrollments'
+  const espacoBase = '/institutions/space/:institutionId'
   return {
     service: {
       name: 'institutions',
@@ -327,6 +357,95 @@ export function institutionsGateway(opts: {
         pathPattern: '/auth/internal/profiles/ownership',
         rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
+      // ── O plano de cortesia (lote 16) ──────────────────────────────────────────────────────
+      // A equipe: o bloco da página da instituição no Admin.
+      {
+        ...leituraDaEquipe,
+        id: 'institutions-admin-courtesy-get',
+        methods: ['GET'],
+        pathPattern: `${base}/:id/courtesy`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-courtesy-indicate',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/courtesies`,
+        // A indicação manda o e-mail pela borda antes de responder.
+        timeoutMs: 15_000,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-courtesy-cancel',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/courtesies/:courtesyId/cancel`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-courtesy-stop',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/courtesies/:courtesyId/stop`,
+      },
+      {
+        ...escritaDaEquipe,
+        id: 'institutions-admin-courtesy-recount',
+        methods: ['POST'],
+        pathPattern: `${base}/:id/courtesy/recount`,
+        // "Contar de novo agora" pergunta ao members em páginas de 500 contas.
+        timeoutMs: 30_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      // O espaço da instituição (a E6 do lote 19 desenha a tela sobre estas rotas).
+      {
+        ...espaco,
+        id: 'institutions-space-courtesy-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/courtesy`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-courtesy-indicate',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/courtesies`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-courtesy-cancel',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/courtesies/:courtesyId/cancel`,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-courtesy-stop',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/courtesies/:courtesyId/stop`,
+      },
+      // O aceite da família: libera o mês no members, cria o perfil e grava o vínculo no auth.
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-enrollment-courtesy',
+        methods: ['POST'],
+        pathPattern: `${inscricoes}/:id/courtesy`,
+        timeoutMs: 25_000,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      // A contagem das famílias pagantes pelo código: HMAC só do consumidor `institutions`, com o
+      // token interno do members. A lista de até 500 contas cabe em 32 KB.
+      {
+        id: 'members-internal-code-plan-payers',
+        methods: ['POST'],
+        pathPattern: '/members/internal/families/code-plan-payers',
+        service: 'members',
+        auth: {
+          required: true,
+          mode: 'any',
+          strategies: ['hmac'],
+          allowedConsumers: ['institutions'],
+        },
+        transforms: opts.membersTransforms ?? [],
+        maxBodyBytes: 32 * 1024,
+        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+      },
     ],
   }
 }
@@ -375,7 +494,7 @@ export function institutionsGatewayFromEnv(
   env: Record<string, string | undefined>,
   resilience: Omit<Service, 'name' | 'upstreamGroups'>,
   warn: (message: string) => void = console.warn,
-  extra: { authTransforms?: Route['transforms'] } = {},
+  extra: { authTransforms?: Route['transforms']; membersTransforms?: Route['transforms'] } = {},
 ): { service: Service; routes: Route[]; consumer?: Consumer } | undefined {
   const url = env.INSTITUTIONS_URL?.trim() ?? ''
   if (!url) return undefined
@@ -411,6 +530,7 @@ export function institutionsGatewayFromEnv(
       : [],
     resilience,
     authTransforms: extra.authTransforms,
+    membersTransforms: extra.membersTransforms,
   })
   const consumer = institutionsConsumer(env, warn)
   return consumer ? { ...montado, consumer } : montado

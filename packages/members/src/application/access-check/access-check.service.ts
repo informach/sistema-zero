@@ -1,4 +1,8 @@
-import type { FamilyTier, FamilyTierView } from '@sistemazero/core/family-tier'
+import {
+  type FamilyTier,
+  type FamilyTierView,
+  institutionEntitlementOrigin,
+} from '@sistemazero/core/family-tier'
 import { familyTierOfEntitlements } from '../../domain/entitlement/family-tier'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 
@@ -54,6 +58,11 @@ export class AccessCheckService {
           : e.sourceKind === 'manual'
             ? ('manual' as const)
             : ('paid' as const),
+        // Lote 16 (só acréscimo; o `kind` NÃO ganha valor novo, o zod do funil o recusaria): a
+        // origem de instituição da matrícula, `institution-courtesy` (a cortesia),
+        // `institution` (as vagas do lote 29) ou `null`. A tela Planos trata a cortesia como
+        // plano liberado.
+        origin: institutionEntitlementOrigin(e.sourceId),
       }
     })
   }

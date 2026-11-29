@@ -3590,14 +3590,16 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/members/webhooks/grant-manual',
       service: 'members',
-      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) chama.
-      // Sem a allowlist, qualquer consumer HMAC do registry (auth/fiscal/members/
-      // marketing, que só mandam e-mail) alcançaria a concessão com assinatura válida.
+      // allowedConsumers: rota que CONCEDE ACESSO — só o referrals (bolsa) e, desde o lote 16
+      // de Famílias e Escolas, o institutions (cada mês do plano de cortesia) chamam. Sem a
+      // allowlist, qualquer consumer HMAC do registry (auth/fiscal/members/marketing, que só
+      // mandam e-mail) alcançaria a concessão com assinatura válida. A borda não confere se o
+      // consumidor existe: na produção, sem o consumidor `institutions`, nada muda.
       auth: {
         required: true,
         mode: 'any',
         strategies: ['hmac'],
-        allowedConsumers: ['referrals'],
+        allowedConsumers: ['referrals', 'institutions'],
       },
       upstreamAuth: 'resign',
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
@@ -5613,8 +5615,11 @@ if (ARQUIPELAGO_URL) {
 // tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Lote 11: o
 // consumidor HMAC `institutions` (INSTITUTIONS_HMAC_SECRET, o MESMO do serviço; opcional, fora do
 // PROD_REQUIRED_SECRETS) e as rotas internas de vínculo do auth, com o token interno do auth.
+// Lote 16: a rota interna do members que conta as famílias pagantes pelo código mora no módulo
+// (só existe com o serviço) e leva o token interno do members.
 const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
   authTransforms: authInternalTransforms,
+  membersTransforms: membersInternalTransforms,
 })
 if (institutions) {
   config.services.institutions = institutions.service

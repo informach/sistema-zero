@@ -1,6 +1,13 @@
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
+import {
+  INSTITUTION_LINKS_HEADER,
+  isCourtesyStaffRole,
+  normalizeInvitationEmail,
+  parseInstitutionLinksHeader,
+} from '@sistemazero/core/institutions'
 import { safeEqual } from '@sistemazero/core/security'
+import type { InstitutionManager } from '../../domain/courtesy'
 import type { StaffActor } from '../../domain/institution'
 
 const TEAM = new Set<string>(TEAM_ROLES)
@@ -90,12 +97,14 @@ export function inviteeAccount(headers: Headers): {
  * A conta da família na inscrição pelo código (lote 14), dos `x-auth-user-*` da borda (JWT de
  * conta ativa). Passam o responsável do Kids (`x-auth-kids-context: parent`) e a conta adulta.
  * Recusa a sessão de perfil (`x-auth-account-id`), o aluno do Kids e o computador do Marketing;
- * com `write`, também a sessão de suporte (a equipe entrando como a família só lê).
+ * com `write`, também a sessão de suporte (a equipe entrando como a família só lê). Lote 16:
+ * devolve também o e-mail da conta (`x-auth-user-email`, decodificado e normalizado; `null` sem
+ * ele), que acha a indicação do plano de cortesia. O token do aluno não leva e-mail.
  */
 export function familyAccount(
   headers: Headers,
   opts: { write?: boolean } = {},
-): { userId: string } {
+): { userId: string; email: string | null } {
   const userId = headers['x-auth-user-id']
   const status = headers['x-auth-user-status']
   if (!userId || !UUID.test(userId) || !status) {
@@ -112,7 +121,51 @@ export function familyAccount(
   if (opts.write && headers['x-auth-impersonator-id']) {
     throw new ForbiddenError('A sessão de suporte não faz a inscrição pela família.')
   }
-  return { userId: userId.toLowerCase() }
+  const rawEmail = decodeIdentityHeader(headers['x-auth-user-email'])
+  return {
+    userId: userId.toLowerCase(),
+    email: rawEmail ? normalizeInvitationEmail(rawEmail) : null,
+  }
+}
+
+const NOT_A_MANAGER = 'Esta parte é da gestão ou da coordenação da instituição.'
+
+/**
+ * As rotas do espaço da instituição (lote 16, a E6): quem trabalha nela, com o vínculo de
+ * `gestao` (escola) ou `coordenacao` (clínica e parceira) no cabeçalho `x-auth-institutions`, que
+ * a borda REMOVE do que o navegador mandar e preenche a partir do token (o espaço vem do vínculo,
+ * nunca do navegador: o id da URL sozinho nunca autoriza). Exige conta ativa; recusa a sessão de
+ * perfil, o Kids, o computador do Marketing e, com `write`, o suporte. As escritas conferem o
+ * vínculo de novo na hora, no auth (o serviço).
+ */
+export function institutionManager(
+  headers: Headers,
+  institutionId: string,
+  opts: { write?: boolean } = {},
+): InstitutionManager {
+  const userId = headers['x-auth-user-id']
+  const status = headers['x-auth-user-status']
+  if (!userId || !UUID.test(userId) || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (
+    headers['x-auth-account-id'] ||
+    headers['x-auth-kids-context'] ||
+    headers['x-auth-desktop-device-id']
+  ) {
+    throw new ForbiddenError(NOT_A_MANAGER)
+  }
+  if (opts.write && headers['x-auth-impersonator-id']) {
+    throw new ForbiddenError('A sessão de suporte não mexe no plano de cortesia.')
+  }
+  const target = institutionId.toLowerCase()
+  const link = parseInstitutionLinksHeader(headers[INSTITUTION_LINKS_HEADER]).find(
+    (claim) => claim.i === target && isCourtesyStaffRole(claim.r),
+  )
+  if (!link || !isCourtesyStaffRole(link.r)) throw new ForbiddenError(NOT_A_MANAGER)
+  const name = decodeIdentityHeader(headers['x-auth-user-name'])?.trim().slice(0, 160) || null
+  return { userId: userId.toLowerCase(), name, role: link.r }
 }
 
 /**

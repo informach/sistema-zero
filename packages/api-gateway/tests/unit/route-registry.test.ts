@@ -720,6 +720,70 @@ test('Famílias e Escolas, lote 15: cancelar da troca de plano não colide com a
   )
 })
 
+test('Famílias e Escolas, lote 16: o grant-manual aceita o institutions e as rotas da cortesia não colidem', () => {
+  const grantManual = realConfig.routes.find((route) => route.id === 'members-webhook-grant-manual')
+  expect((grantManual?.auth as { allowedConsumers?: string[] }).allowedConsumers).toEqual([
+    'referrals',
+    'institutions',
+  ])
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const base = '/institutions/admin/institutions'
+  for (const [method, path, routeId] of [
+    // `/:id/courtesy` (GET) não colide com `/:id/courtesies` (POST) nem com o recount.
+    ['GET', `${base}/${id}/courtesy`, 'institutions-admin-courtesy-get'],
+    ['POST', `${base}/${id}/courtesies`, 'institutions-admin-courtesy-indicate'],
+    ['POST', `${base}/${id}/courtesy/recount`, 'institutions-admin-courtesy-recount'],
+    ['POST', `${base}/${id}/courtesies/${outro}/cancel`, 'institutions-admin-courtesy-cancel'],
+    ['POST', `${base}/${id}/courtesies/${outro}/stop`, 'institutions-admin-courtesy-stop'],
+    // As de antes da equipe continuam onde estavam.
+    ['GET', `${base}/${id}`, 'institutions-admin-get'],
+    ['GET', `${base}/${id}/people`, 'institutions-admin-people-list'],
+    // O espaço da instituição (o literal `space` no segundo segmento) e a família.
+    ['GET', `/institutions/space/${id}/courtesy`, 'institutions-space-courtesy-get'],
+    ['POST', `/institutions/space/${id}/courtesies`, 'institutions-space-courtesy-indicate'],
+    [
+      'POST',
+      `/institutions/space/${id}/courtesies/${outro}/cancel`,
+      'institutions-space-courtesy-cancel',
+    ],
+    [
+      'POST',
+      `/institutions/space/${id}/courtesies/${outro}/stop`,
+      'institutions-space-courtesy-stop',
+    ],
+    ['POST', `/institutions/enrollments/${id}/courtesy`, 'institutions-enrollment-courtesy'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
+    ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
+    // A interna dos pagantes não colide com as outras internas do members.
+    ['POST', '/members/internal/families/code-plan-payers', 'members-internal-code-plan-payers'],
+    ['GET', '/members/internal/commerce/access', 'member-commerce-internal-access'],
+    ['POST', '/members/webhooks/grant-manual', 'members-webhook-grant-manual'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  for (const [method, path] of [
+    ['GET', `${base}/${id}/courtesies`],
+    ['POST', `${base}/${id}/courtesy`],
+    ['GET', `/institutions/space/${id}/courtesies`],
+    ['POST', `/institutions/space/${id}/courtesy`],
+    ['GET', `/institutions/enrollments/${id}/courtesy`],
+    ['GET', '/members/internal/families/code-plan-payers'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+})
+
 test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não colidem com as reais', () => {
   const institutions = institutionsGatewayFromEnv(
     {

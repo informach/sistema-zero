@@ -1,5 +1,15 @@
 import { FAMILY_PLAN_PRODUCT_SKUS, type FamilyPlanProductSku } from '@sistemazero/core/family-tier'
 import {
+  COURTESY_END_REASONS,
+  COURTESY_GRANT_STATUSES,
+  COURTESY_INDICATED_VIA,
+  COURTESY_MAX_SLOTS,
+  COURTESY_OPEN_STATUSES,
+  COURTESY_STATUSES,
+  type CourtesyEndReason,
+  type CourtesyGrantStatus,
+  type CourtesyIndicatedVia,
+  type CourtesyStatus,
   ENROLLMENT_PLAN_SOURCES,
   type EnrollmentPlanSource,
   INSTITUTION_ENROLLMENT_ENDED_BY,
@@ -18,10 +28,15 @@ import { sql } from 'drizzle-orm'
 import {
   check,
   date,
+  foreignKey,
   index,
+  integer,
   pgSchema,
+  primaryKey,
+  smallint,
   text,
   timestamp,
+  unique,
   uniqueIndex,
   uuid,
   varchar,
@@ -227,6 +242,9 @@ export const enrollments = institutionsSchema.table(
   (t) => [
     index('enrollments_institution_idx').on(t.institutionId, t.createdAt),
     index('enrollments_account_idx').on(t.accountId, t.createdAt),
+    // Lote 16: o alvo da FK composta da cortesia (a cortesia de A nunca aponta para a inscrição de
+    // B, nem pelo papel da equipe: a FK ignora as políticas de linha, por isso é composta).
+    unique('enrollments_id_institution_uq').on(t.id, t.institutionId),
     uniqueIndex('enrollments_open_child_uq')
       .on(t.institutionId, t.accountId, t.childRef)
       .where(sql`${t.status} in (${sqlList(INSTITUTION_ENROLLMENT_OPEN_STATUSES)})`),
@@ -275,6 +293,8 @@ export const enrollments = institutionsSchema.table(
  * espaço dela não tem permissão (o banco recusa), e a contagem das famílias pagantes (lote 16) roda
  * no papel da equipe e sai só como número. Um pagamento conta para uma instituição só (o único
  * parcial por `lead_id`): as outras inscrições do mesmo checkout ficam com `plano-existente`.
+ * Lote 16: `cortesia` (o aceite do plano de cortesia, gravado pelo próprio serviço; o funil nunca
+ * a manda). O `pagamento` vence a `plano-existente` e a `cortesia` na mesma inscrição.
  */
 export const enrollmentPlans = institutionsSchema.table(
   'enrollment_plans',
@@ -313,6 +333,179 @@ export const enrollmentPlans = institutionsSchema.table(
   ],
 )
 
+// ── O plano de cortesia (lote 16) ───────────────────────────────────────────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seção 5). Políticas de
+// linha e permissões do espaço na migration `0006_courtesies_rls` (escrita à mão).
+
+/** O formato `AAAA-MM` do mês liberado (o mês de São Paulo). */
+const MONTH_PATTERN = "'^[0-9]{4}-(0[1-9]|1[0-2])$'"
+
+/**
+ * A contagem do dia das famílias pagantes pelo código (um número por instituição, sem histórico).
+ * Quem grava é a equipe (o ciclo diário); o espaço da instituição só LÊ.
+ */
+export const courtesyCounts = institutionsSchema.table(
+  'courtesy_counts',
+  {
+    institutionId: uuid()
+      .primaryKey()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    payingFamilies: integer().notNull().default(0),
+    /** O dia de São Paulo da contagem. */
+    countedOn: date({ mode: 'string' }).notNull(),
+    countedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [check('courtesy_counts_paying_families_check', sql`${t.payingFamilies} >= 0`)],
+)
+
+/**
+ * Cada plano de cortesia (a indicação e o que vem depois). O espaço da instituição lê, indica,
+ * cancela e para a renovação (`SELECT, INSERT, UPDATE`). A FK composta da inscrição garante que a
+ * cortesia de A nunca aponta para a inscrição de B. Os únicos parciais das ABERTAS (`indicada` e
+ * `ativa`) seguram a vaga, o e-mail, a conta e a inscrição: nenhuma cortesia é dada duas vezes.
+ */
+export const courtesies = institutionsSchema.table(
+  'courtesies',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    slot: smallint().notNull(),
+    status: text().$type<CourtesyStatus>().notNull().default('indicada'),
+    /** O e-mail do responsável (normalizado: aparado e minúsculo). */
+    email: varchar({ length: 254 }).notNull(),
+    /** O nome da criança que a instituição escreveu na indicação. */
+    childName: varchar({ length: 80 }).notNull(),
+    indicatedVia: text().$type<CourtesyIndicatedVia>().notNull(),
+    /** A conta de quem indicou (da instituição ou da equipe). */
+    indicatedBy: uuid().notNull(),
+    indicatedByName: varchar({ length: 160 }),
+    indicatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    inviteExpiresAt: timestamp({ withTimezone: true }).notNull(),
+    /** A conta da família, presa no aceite. */
+    accountId: uuid(),
+    /** A inscrição da criança, presa no aceite (FK composta com a instituição). */
+    enrollmentId: uuid(),
+    acceptedAt: timestamp({ withTimezone: true }),
+    /** O último mês liberado (`AAAA-MM`). */
+    grantedMonth: varchar({ length: 7 }),
+    /** A validade do último mês liberado (`courtesyAccessUntil`). */
+    accessUntil: timestamp({ withTimezone: true }),
+    renewalStoppedAt: timestamp({ withTimezone: true }),
+    renewalStoppedBy: uuid(),
+    endingNotifiedAt: timestamp({ withTimezone: true }),
+    endedAt: timestamp({ withTimezone: true }),
+    endedReason: text().$type<CourtesyEndReason>(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'courtesies_enrollment_fk',
+      columns: [t.enrollmentId, t.institutionId],
+      foreignColumns: [enrollments.id, enrollments.institutionId],
+    }).onDelete('cascade'),
+    uniqueIndex('courtesies_open_slot_uq')
+      .on(t.institutionId, t.slot)
+      .where(sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)})`),
+    uniqueIndex('courtesies_open_email_uq')
+      .on(t.institutionId, t.email)
+      .where(sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)})`),
+    uniqueIndex('courtesies_open_account_uq')
+      .on(t.institutionId, t.accountId)
+      .where(
+        sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)}) and ${t.accountId} is not null`,
+      ),
+    uniqueIndex('courtesies_open_enrollment_uq')
+      .on(t.enrollmentId)
+      .where(
+        sql`${t.status} in (${sqlList(COURTESY_OPEN_STATUSES)}) and ${t.enrollmentId} is not null`,
+      ),
+    index('courtesies_institution_idx').on(t.institutionId, t.indicatedAt),
+    index('courtesies_cycle_idx').on(t.status, t.accessUntil),
+    check(
+      'courtesies_slot_check',
+      sql`${t.slot} between 1 and ${sql.raw(String(COURTESY_MAX_SLOTS))}`,
+    ),
+    check('courtesies_status_check', sql`${t.status} in (${sqlList(COURTESY_STATUSES)})`),
+    check(
+      'courtesies_email_check',
+      sql`${t.email} = lower(${t.email}) and position('@' in ${t.email}) > 1`,
+    ),
+    check('courtesies_child_name_check', sql`char_length(btrim(${t.childName})) >= 3`),
+    check(
+      'courtesies_indicated_via_check',
+      sql`${t.indicatedVia} in (${sqlList(COURTESY_INDICATED_VIA)})`,
+    ),
+    check(
+      'courtesies_granted_month_check',
+      sql`${t.grantedMonth} is null or ${t.grantedMonth} ~ ${sql.raw(MONTH_PATTERN)}`,
+    ),
+    check(
+      'courtesies_ended_reason_check',
+      sql`${t.endedReason} is null or ${t.endedReason} in (${sqlList(COURTESY_END_REASONS)})`,
+    ),
+    // A `ativa` sempre com a conta, a inscrição, a data do aceite e o mês liberado.
+    check(
+      'courtesies_active_check',
+      sql`${t.status} <> 'ativa' or (${t.accountId} is not null and ${t.enrollmentId} is not null and ${t.acceptedAt} is not null and ${t.grantedMonth} is not null and ${t.accessUntil} is not null)`,
+    ),
+    // A data e o motivo do fim existem só nas finais (e a final sempre com os dois). Cada coluna é
+    // conferida sozinha: com o par junto, uma aberta aceitaria só a data ou só o motivo.
+    check(
+      'courtesies_ended_check',
+      sql`(${t.status} in ('encerrada','cancelada')) = (${t.endedAt} is not null) and (${t.status} in ('encerrada','cancelada')) = (${t.endedReason} is not null)`,
+    ),
+    // O mês liberado e a validade andam juntos.
+    check(
+      'courtesies_granted_check',
+      sql`(${t.grantedMonth} is null) = (${t.accessUntil} is null)`,
+    ),
+  ],
+)
+
+/**
+ * Cada mês liberado no members (`grant-manual`). ⚠️ Só a equipe: o espaço da instituição não tem
+ * permissão nenhuma (como `enrollment_plans`). A PK `(courtesy_id, month)` faz cada mês ser
+ * liberado uma vez só, também entre réplicas.
+ */
+export const courtesyGrants = institutionsSchema.table(
+  'courtesy_grants',
+  {
+    courtesyId: uuid()
+      .notNull()
+      .references(() => courtesies.id, { onDelete: 'cascade' }),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    month: varchar({ length: 7 }).notNull(),
+    /** O `sourceId` mandado ao members (`institution:<inst>:cortesia:<cortesia>:<AAAA-MM>`). */
+    sourceId: varchar({ length: 120 }).notNull(),
+    deliveryId: varchar({ length: 120 }).notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    status: text().$type<CourtesyGrantStatus>().notNull().default('pendente'),
+    attempts: integer().notNull().default(0),
+    /** O último status HTTP da borda. */
+    lastStatus: integer(),
+    grantedAt: timestamp({ withTimezone: true }),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'courtesy_grants_pk', columns: [t.courtesyId, t.month] }),
+    check('courtesy_grants_month_check', sql`${t.month} ~ ${sql.raw(MONTH_PATTERN)}`),
+    check(
+      'courtesy_grants_status_check',
+      sql`${t.status} in (${sqlList(COURTESY_GRANT_STATUSES)})`,
+    ),
+    check(
+      'courtesy_grants_granted_check',
+      sql`(${t.status} = 'liberada') = (${t.grantedAt} is not null)`,
+    ),
+  ],
+)
+
 export const schema = {
   institutions,
   institutionCodes,
@@ -320,4 +513,7 @@ export const schema = {
   staffEntries,
   enrollments,
   enrollmentPlans,
+  courtesyCounts,
+  courtesies,
+  courtesyGrants,
 }

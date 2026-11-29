@@ -72,10 +72,24 @@ function isOfferSummary(value: unknown): boolean {
   )
 }
 
-/** A forma do plano atual: o estado e, no `active`, a cobrança que a tela desenha. */
+/**
+ * A forma do plano atual: o estado e, no `active`, a cobrança que a tela desenha. Lote 16: o
+ * `manual` traz o `sku` (a tela marca o cartão do plano) e, na cortesia da instituição,
+ * `courtesy.accessUntil` (o fim do acesso, com a folga).
+ */
 function isCurrent(value: unknown): boolean {
   const v = record(value)
   if (!v || !CURRENT_STATES.includes(v.state)) return false
+  if (v.state === 'manual') {
+    const courtesy = v.courtesy === undefined ? null : record(v.courtesy)
+    return (
+      text(v.sku) &&
+      (v.courtesy === undefined ||
+        (courtesy !== null &&
+          text(courtesy.accessUntil) &&
+          Number.isFinite(Date.parse(courtesy.accessUntil))))
+    )
+  }
   if (v.state !== 'active') return true
   const billing = record(v.billing)
   if (!text(v.sku) || !text(v.offerId) || !text(v.offerSlug) || !text(v.paidUntil) || !billing)

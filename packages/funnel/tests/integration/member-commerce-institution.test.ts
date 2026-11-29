@@ -673,6 +673,47 @@ describe('lote 14 (revisão): a mesma régua do plano, a Comunidade sem oferta e
     })
   })
 
+  // Lote 16: a cortesia (o grant-manual da oferta do plano pelo código, com a origem).
+  const courtesy = {
+    productId: 'componente',
+    offerId: monthly.id,
+    kind: 'manual',
+    accessType: 'all_kids_courses',
+    expiresAt: '2026-12-03T03:00:00.000Z',
+    origin: 'institution-courtesy',
+  }
+
+  test('lote 16: com a cortesia ativa, a inscrição pelo código recebe FAMILY_PLAN_ACTIVE', async () => {
+    const ctx = setup()
+    ctx.gw.gateway.getCommerceAccess = async () => ({ status: 200, body: { items: [courtesy] } })
+    const response = await inspect(ctx, monthly)
+    expect(response.status).toBe(409)
+    expect(await errorOf(response)).toBe('FAMILY_PLAN_ACTIVE')
+    expect(ctx.gw.calls.create).toHaveLength(0)
+    // O `enroll-existing-plan` inscreve o outro filho pela cortesia (o SKU do plano pelo código).
+    const existing = await ctx.call('enroll-existing-plan', { origin: enrollment() })
+    expect(existing.status).toBe(200)
+    expect(ctx.gw.calls.institutionConfirms[0]?.input).toMatchObject({
+      planSource: 'plano-existente',
+      planSku: 'plano-familia-codigo',
+    })
+  })
+
+  test('lote 16: a origem passa pelo zod (a vaga da escola sem oferta não é a Comunidade manual)', async () => {
+    const seat = { ...manualCommunity, origin: 'institution' }
+    const ctx = setup()
+    ctx.gw.gateway.getCommerceAccess = async () => ({ status: 200, body: { items: [seat] } })
+    const response = await inspect(ctx, monthly)
+    expect(response.status).toBe(200)
+    // Sem a origem (o members anterior), a mesma linha continua sendo a Comunidade manual.
+    const before = setup()
+    before.gw.gateway.getCommerceAccess = async () => ({
+      status: 200,
+      body: { items: [manualCommunity] },
+    })
+    expect(await errorOf(await inspect(before, monthly))).toBe('FAMILY_PLAN_ACTIVE')
+  })
+
   test('as inscrições do mesmo pagamento são confirmadas ao mesmo tempo', async () => {
     const lead = {
       id: '60000000-0000-4000-8000-0000000000b1',

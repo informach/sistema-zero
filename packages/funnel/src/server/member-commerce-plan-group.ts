@@ -3,6 +3,7 @@ import {
   EXTRA_PROFILE_PRODUCT_SKU,
   FAMILY_PLAN_PRODUCT_SKUS,
   familyPlanGroupOf,
+  type InstitutionEntitlementOrigin,
 } from '@sistemazero/core/family-tier'
 import { z } from 'zod'
 import type { GatewayClient } from '../lib/gateway-client'
@@ -54,6 +55,9 @@ export function commerceClaimKey(
 /** O SKU do produto da oferta de cada matrícula, pelo id da oferta (`null` = o catálogo não a tem). */
 export type AccessOfferSkus = ReadonlyMap<string, string | null>
 
+/** A origem da matrícula da cortesia (lote 16, `institutionEntitlementOrigin` do core). */
+const COURTESY_ORIGIN: InstitutionEntitlementOrigin = 'institution-courtesy'
+
 /** O prazo TOTAL para ler os acessos e as ofertas antes da trava (revisão do lote 13). */
 export const ACCESS_OFFER_SKUS_DEADLINE_MS = 3_000
 
@@ -73,6 +77,11 @@ const accessSchema = z.object({
       subscriptionId: z.string().nullable().optional(),
       expiresAt: z.string().nullable().optional(),
       grantedAt: z.string().nullable().optional(),
+      // Lote 16 (só acréscimo do members; ausente no members anterior): a origem de instituição da
+      // matrícula (`institution-courtesy` = a cortesia, `institution` = a vaga da escola do lote
+      // 29). Texto livre: um valor novo nunca derruba a leitura. O `activeFamilyPlan` e o estado do
+      // plano do core a leem; o zod descartaria o campo não declarado.
+      origin: z.string().nullable().optional(),
     }),
   ),
 })
@@ -86,6 +95,8 @@ export type AccessItem = {
   subscriptionId?: string | null
   expiresAt?: string | null
   grantedAt?: string | null
+  /** Lote 16: a origem de instituição da matrícula (`institutionEntitlementOrigin` do core). */
+  origin?: string | null
 }
 
 /**
@@ -156,7 +167,9 @@ export async function resolveAccessOfferSkus(
  * vencer segue a regra de antes). Cada matrícula leva o produto do COMPONENTE do combo, então o
  * plano sai da OFERTA da matrícula (`skus`, lido antes da trava). `null` = não dá para saber (sem a
  * leitura, ou uma matrícula cuja oferta não foi lida). `ignoreSku` (lote 15): o plano que a troca
- * está substituindo não conta (o acesso dele segue até o fim do período pago).
+ * está substituindo não conta (o acesso dele segue até o fim do período pago). Lote 16: a cortesia
+ * (`origin: 'institution-courtesy'`) não é um plano pago e não segura a reivindicação: quem decide
+ * se a conta pode comprar (o fim do mês da cortesia) é a régua do core.
  */
 export function otherFamilyPlanInAccess(
   items: readonly AccessItem[],
@@ -167,7 +180,8 @@ export function otherFamilyPlanInAccess(
   const group = familyPlanGroupOf(productSku)
   if (!group) return false
   let unknown = false
-  for (const offerId of countedOfferIds(items)) {
+  const paidItems = items.filter((item) => item.origin !== COURTESY_ORIGIN)
+  for (const offerId of countedOfferIds(paidItems)) {
     if (!skus?.has(offerId)) {
       unknown = true
       continue
