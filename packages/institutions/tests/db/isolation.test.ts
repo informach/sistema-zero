@@ -9,7 +9,7 @@ import {
   InstitutionEnrollmentService,
 } from '../../src/application/institution-enrollment.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
-import { EnrollmentConflictError } from '../../src/domain/enrollment'
+import { EnrollmentConflictError, type PendingEnrollmentPatch } from '../../src/domain/enrollment'
 import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
 import {
   createDbConnection,
@@ -40,7 +40,7 @@ import { FakeInstitutionsGateway, silentLogger } from '../fakes/in-memory'
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
  * gravar as linhas da A, tabela por tabela, no papel `institutions_tenant` de verdade.
  *
- * ⚠️ No local e no CI o usuário do banco é superusuário, que ignora as políticas. Por isso tudo
+ * ! No local e no CI o usuário do banco é superusuário, que ignora as políticas. Por isso tudo
  * aqui roda dentro de `withInstitution`/`withStaff` (o `SET LOCAL ROLE`); fora deles o teste não
  * provaria nada.
  *
@@ -662,7 +662,13 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ),
     ).toBe('42501')
     // Pelo repositório do espaço de B, nenhuma escrita da família alcança a inscrição de A.
-    const patch = {
+    const original = await new DrizzleEnrollmentRepository(connection.db).findWithContext(
+      inscricaoA,
+    )
+    if (!original) throw new Error('seed')
+    const patch: PendingEnrollmentPatch = {
+      codeId: original.enrollment.codeId,
+      childName: 'Outro nome',
       grade: null,
       professionalUserId: null,
       professionalName: null,

@@ -312,3 +312,12 @@ de `PROD_REQUIRED_SECRETS`; URL ausente, inválida ou loopback, ou token curto, 
 rotas, a borda nunca cai). A migration `0001` CRIA os papéis no servidor do banco: o usuário do
 `DATABASE_URL` precisa poder criar papel (no Railway é o `postgres`, superusuário). Produção quando
 a dona decidir.
+
+## Contratos dos testes na integração LG07 (29/11/2026)
+
+A fixture de isolamento de updatePending deve usar PendingEnrollmentPatch completo, inclusive
+codeId e childName. Use o código real da inscrição semeada; manter as recusas entre instituições
+e entre contas e a conferência da criança intacta. Listas heterogêneas de cabeçalhos de identidade
+recebem Record<string, string>[] explícito, sem cast que esconda undefined. Correção só dos testes,
+sem alterar contratos, autorização ou políticas SQL. Typecheck e provas com Postgres descartável
+rodam exclusivamente no GitHub Actions; não executar localmente.

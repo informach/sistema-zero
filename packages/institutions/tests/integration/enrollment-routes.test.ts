@@ -217,12 +217,13 @@ describe('a família', () => {
     const adulta = familia()
     delete adulta['x-auth-kids-context']
     expect((await call(server, 'GET', '/institutions/enrollments', adulta)).status).toBe(200)
-    for (const extra of [
+    const restrictedHeaders: Record<string, string>[] = [
       { 'x-auth-account-id': FAMILIA },
       { 'x-auth-kids-context': 'student' },
       { 'x-auth-desktop-device-id': 'pc-1' },
       { 'x-auth-user-status': 'blocked' },
-    ]) {
+    ]
+    for (const extra of restrictedHeaders) {
       const res = await call(server, 'GET', '/institutions/enrollments', familia(extra))
       expect(res.status).toBe(403)
     }
