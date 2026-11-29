@@ -70,7 +70,7 @@
     "coursesAndPalco": 46284273202,
     "sharedScenes": 46286280769
   },
-  "currentIntegrationQualificationStatus": "All13 canonical validation groups passed in46284221561 attempt1; Stage deployment wave141439802446 active. Full workflow success and actual endpoint/account acceptance still required.",
+  "currentIntegrationQualificationStatus": "All13 validations passed source606; canonical deployment attempt2 active after corrected watch-path reconciliation0diff. Whole Stage wave and actual account acceptance remain mandatory.",
   "currentIntegrationProof": {
     "typesScripts": 52,
     "dbBunPassed": 1229,
@@ -86,10 +86,23 @@
   },
   "canonicalValidation": {
     "run": 46284221561,
-    "attempt": 1,
+    "originalValidationAttempt": 1,
+    "currentAttempt": 2,
     "groupsPassed": 13,
-    "deploymentJob": 141439802446,
+    "deploymentJob": 141449201798,
     "deploymentStatus": "in_progress",
-    "wholeWorkflowPassed": false
+    "wholeWorkflowPassed": false,
+    "failedAttempt1Documented": true,
+    "onlyDeploymentRetried": true
+  },
+  "stagingConfigurationRecovery": {
+    "verificationRun": 46294006996,
+    "reconciliationRun": 46294244821,
+    "exactTestFileProofRun": 46294847406,
+    "distinctTests": 8,
+    "failures": 0,
+    "remainingPlanChanges": 0,
+    "skipDeploys": true,
+    "permanentFixStageSource": "a2f6f85025076bb5ee517693ce85666853c4d688"
   }
 }
