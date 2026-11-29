@@ -252,6 +252,7 @@ describe('reenviar e cancelar', () => {
     )
     await service.accept(tokenDoEmail(gateway), PAULA)
     const [linkId] = [...gateway.links.keys()]
+    if (linkId === undefined) throw new Error('O aceite não gravou o vínculo esperado')
 
     gateway.down = true
     expect(await falha(() => service.revoke(escola, person.invitationId, ACTOR))).toBeInstanceOf(
@@ -264,7 +265,7 @@ describe('reenviar e cancelar', () => {
     expect(retirada).toMatchObject({ status: 'ended', userId: PAULA.userId, name: PAULA.name })
     expect(retirada.endedAt).not.toBeNull()
     expect(gateway.ends).toEqual([linkId, linkId])
-    expect(gateway.links.get(linkId ?? '')?.ended).toBe(true)
+    expect(gateway.links.get(linkId)?.ended).toBe(true)
 
     await service.revoke(escola, person.invitationId, ACTOR)
     expect(gateway.ends).toHaveLength(2)
@@ -410,8 +411,9 @@ describe('consulta pública e aceite', () => {
       InvitationUnavailableError,
     )
     const [linkId] = [...gateway.links.keys()]
+    if (linkId === undefined) throw new Error('O aceite não gravou o vínculo esperado')
     expect(gateway.ends).toEqual([linkId])
-    expect(gateway.links.get(linkId ?? '')?.ended).toBe(true)
+    expect(gateway.links.get(linkId)?.ended).toBe(true)
     expect((await service.people(escola))[0]?.status).toBe('revoked')
   })
 
@@ -491,13 +493,14 @@ describe('acertos da revisão (28/11/2026)', () => {
     await service.accept(tokenDoEmail(gateway), { ...PAULA, email: 'b@x.com' })
     expect(gateway.links.size).toBe(1)
     const [linkId] = [...gateway.links.keys()]
+    if (linkId === undefined) throw new Error('O aceite não gravou o vínculo esperado')
     const pessoas = await service.people(escola)
     expect(pessoas.map((p) => p.status)).toEqual(['active', 'active'])
 
     const retiradaA = await service.revoke(escola, a.person.invitationId, ACTOR)
     expect(retiradaA.person.status).toBe('ended')
     expect(gateway.ends).toEqual([])
-    expect(gateway.links.get(linkId ?? '')?.ended).toBe(false)
+    expect(gateway.links.get(linkId)?.ended).toBe(false)
     expect(
       (await service.people(escola)).find((p) => p.invitationId === b.person.invitationId)?.status,
     ).toBe('active')
@@ -505,7 +508,7 @@ describe('acertos da revisão (28/11/2026)', () => {
     // O último convite que usa o vínculo encerra.
     await service.revoke(escola, b.person.invitationId, ACTOR)
     expect(gateway.ends).toEqual([linkId])
-    expect(gateway.links.get(linkId ?? '')?.ended).toBe(true)
+    expect(gateway.links.get(linkId)?.ended).toBe(true)
   })
 
   test('na corrida do aceite, o vínculo que já existia (de outro convite) não é encerrado', async () => {
@@ -513,6 +516,7 @@ describe('acertos da revisão (28/11/2026)', () => {
     await service.invite(escola, { email: 'a@x.com', role: 'professor' }, ACTOR)
     await service.accept(tokenDoEmail(gateway), { ...PAULA, email: 'a@x.com' })
     const [linkId] = [...gateway.links.keys()]
+    if (linkId === undefined) throw new Error('O aceite não gravou o vínculo esperado')
     const b = await service.invite(escola, { email: 'b@x.com', role: 'professor' }, ACTOR)
     const tokenB = tokenDoEmail(gateway)
     // B é cancelado enquanto o aceite grava: o auth só ATUALIZOU o vínculo de A (200).
@@ -524,7 +528,7 @@ describe('acertos da revisão (28/11/2026)', () => {
       await falha(() => service.accept(tokenB, { ...PAULA, email: 'b@x.com' })),
     ).toBeInstanceOf(InvitationUnavailableError)
     expect(gateway.ends).toEqual([])
-    expect(gateway.links.get(linkId ?? '')?.ended).toBe(false)
+    expect(gateway.links.get(linkId)?.ended).toBe(false)
     expect((await service.people(escola)).map((p) => p.status)).toEqual(['revoked', 'active'])
   })
 
