@@ -2,9 +2,10 @@
 
 import { type GallerySubmission, isGallerySubmission } from '@sistemazero/core/learning'
 /**
- * A entrega do Pinta e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a linha não
- * carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do Pinta;
- * projeto do Estúdio tem `files`. A régua vem do PACOTE (`isPintaAssetLike`) — copiar a lista
+ * A entrega do Pinta, a do Molda e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a
+ * linha não carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do
+ * Pinta; modelo do Molda tem `kind: 'model'` e `formatVersion: 2` (`isMoldaSceneLike`); projeto do
+ * Estúdio tem `files`. A régua vem do PACOTE (`isPintaAssetLike`) — copiar a lista
  * aqui seria a terceira cópia dos mesmos 7 nomes.
  */
 import { isPintaAssetLike } from '@sistemazero/pinta/assets'
@@ -30,8 +31,10 @@ import { SpokenChip } from '@/components/admin/spoken-chip'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { PintaEmbed } from '@/components/pinta/pinta-embed'
 import { GallerySubmissionViewer } from '@/components/professor/gallery-submission-viewer'
+import { MoldaSubmissionCard } from '@/components/professor/molda-submission-card'
 import { StudioEmbed } from '@/components/studio/studio-embed'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { isMoldaSceneLike, prepareMoldaDownload } from '@/lib/molda-submission'
 import { preparePintaDownload } from '@/lib/pinta-download'
 import type { StudioSubmissionDetailView, StudioSubmissionPreviousView } from '@/lib/types'
 import { TeacherThreadPanel } from './teacher-thread-panel'
@@ -41,6 +44,24 @@ function downloadPintaJson(asset: unknown): void {
   const download = preparePintaDownload(asset)
   if (!download) {
     toast.error('Este envio não tem um desenho do Pinta que dê para baixar.')
+    return
+  }
+  const blob = new Blob([download.content], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = download.filename
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  URL.revokeObjectURL(url)
+}
+
+/** Baixa o modelo 3D entregue como `.molda.json` (o JSON canônico que o members guardou). */
+function downloadMoldaJson(scene: unknown): void {
+  const download = prepareMoldaDownload(scene)
+  if (!download) {
+    toast.error('Este envio não tem um modelo do Molda que dê para baixar.')
     return
   }
   const blob = new Blob([download.content], { type: 'application/json' })
@@ -194,6 +215,7 @@ export function StudioSubmissionViewer({
       )
       if (isGallerySubmission(prev.project)) setPreviousGallery(prev.project)
       else if (isPintaAssetLike(prev.project)) downloadPintaJson(prev.project)
+      else if (isMoldaSceneLike(prev.project)) downloadMoldaJson(prev.project)
       else downloadProjectJson(prev.project)
     } catch (err) {
       toast.error((err as ApiError).message ?? 'Não conseguimos abrir a versão anterior.')
@@ -283,6 +305,14 @@ export function StudioSubmissionViewer({
                   onClick={() => downloadPintaJson(detail.project)}
                 >
                   <Download className="size-4" /> Baixar o arquivo do desenho
+                </Button>
+              ) : isMoldaSceneLike(detail.project) ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadMoldaJson(detail.project)}
+                >
+                  <Download className="size-4" /> Baixar modelo (.json)
                 </Button>
               ) : (
                 <Button
@@ -374,6 +404,11 @@ export function StudioSubmissionViewer({
               initialAsset={detail.project as never}
               handleRef={pintaViewerRef}
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
+            />
+          ) : isMoldaSceneLike(detail.project) ? (
+            <MoldaSubmissionCard
+              key={`${userId}:${blockId}:${detail.submittedAt}`}
+              project={detail.project}
             />
           ) : (
             <StudioEmbed

@@ -2,6 +2,7 @@
 
 import {
   isLegacyLessonLayout,
+  isMoldaLessonBlock,
   type LessonDraftDocument,
   type LessonSection,
 } from '@sistemazero/core/learning'
@@ -23,6 +24,7 @@ import { sanitizePintaAsset } from '@sistemazero/pinta/assets'
 import type { PintaHandle } from '@sistemazero/pinta/lesson'
 import { StickyNote } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { MoldaActivityCard } from '@/components/editor/molda-activity-card'
 import { PintaEmbed } from '@/components/pinta/pinta-embed'
 import { apiGet } from '@/lib/api'
 
@@ -145,6 +147,9 @@ function TeacherLesson({
         ) : null
       }
       if (block.kind === 'pinta') return <PintaPreview key={block.id} block={block} />
+      // O bloco de Molda não abre a oficina 3D no painel: o cartão descreve a atividade.
+      if (block.kind === 'molda' && isMoldaLessonBlock(block.content))
+        return <MoldaActivityCard key={block.id} block={block.content} />
       return <LessonBlocks key={item.id} blocks={[item]} />
     })
   return (

@@ -220,7 +220,9 @@ export function LessonSectionAuthoring({
   }, [area])
   const blocks = new Map(lesson.blocks.map((b) => [b.id, b]))
   const tools = lesson.blocks.filter(
-    (b) => (b.kind === 'studio' || b.kind === 'pinta') && !isGalleryBlock(b.content),
+    (b) =>
+      (b.kind === 'studio' || b.kind === 'pinta' || b.kind === 'molda') &&
+      !isGalleryBlock(b.content),
   )
   const localIssues: LessonDraftIssue[] = sectionCompletionIssues(doc.sections, doc.blocks)
   if (live) localIssues.push(...liveLessonCompletionIssues(doc.blocks, doc.sections))
@@ -313,7 +315,7 @@ export function LessonSectionAuthoring({
           true,
         )
     }
-    if (block.kind === 'studio' || block.kind === 'pinta')
+    if (block.kind === 'studio' || block.kind === 'pinta' || block.kind === 'molda')
       confirm({
         title: 'Duplicar como projeto independente',
         message:
@@ -675,8 +677,8 @@ export function LessonSectionAuthoring({
                   </Select>
                 </label>
                 <p className="text-sm text-muted-foreground">
-                  Para começar outro projeto, adicione um conteúdo Estúdio ou Pinta. Para continuar
-                  o trabalho, selecione o projeto pelo nome e pela parte de origem.
+                  Para começar outro projeto, adicione um conteúdo Estúdio, Pinta ou Molda. Para
+                  continuar o trabalho, selecione o projeto pelo nome e pela parte de origem.
                 </p>
                 <Button
                   variant="outline"
@@ -1110,11 +1112,16 @@ export function LessonSectionAuthoring({
               aria-label="Projeto da estrutura inicial"
               value={starterOptions.project}
               onChange={(e) =>
-                setStarterOptions((o) => ({
-                  ...o,
-                  project: e.target.value as SectionStarterOptions['project'],
-                  workspaceBlockId: '',
-                }))
+                setStarterOptions((o) => {
+                  const project = e.target.value as SectionStarterOptions['project']
+                  return {
+                    ...o,
+                    project,
+                    // Molda só começa um projeto novo: fora da aula volta ao Estúdio.
+                    tool: o.tool === 'molda' && project !== 'new' ? 'studio' : o.tool,
+                    workspaceBlockId: '',
+                  }
+                })
               }
             >
               {starterIntent === 'application' && (
@@ -1148,11 +1155,15 @@ export function LessonSectionAuthoring({
                 aria-label="Ferramenta da estrutura inicial"
                 value={starterOptions.tool}
                 onChange={(e) =>
-                  setStarterOptions((o) => ({ ...o, tool: e.target.value as 'studio' | 'pinta' }))
+                  setStarterOptions((o) => ({
+                    ...o,
+                    tool: e.target.value as SectionStarterOptions['tool'],
+                  }))
                 }
               >
                 <option value="studio">Estúdio</option>
                 <option value="pinta">Pinta</option>
+                {starterOptions.project === 'new' && <option value="molda">Molda</option>}
               </Select>
             )}
             {starterIntent === 'delivery' && starterOptions.project === 'existing' && (
