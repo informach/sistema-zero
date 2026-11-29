@@ -2,6 +2,8 @@
 import { isJeitoPredictionScene, type JeitoPredictionScene } from '@sistemazero/core/learning'
 import type { ComponentType } from 'react'
 import { JeitoFolhaQuizScene } from './quiz-jeito-folha-scene'
+import { JeitoPixelQuizScene } from './quiz-jeito-pixel-scene'
+import { JeitoQuadrosQuizScene } from './quiz-jeito-quadros-scene'
 
 /**
  * ⭐ O REGISTRO das cenas de previsão de O Jogo do Meu Jeito reescrito (29/11/2026). O
@@ -19,6 +21,14 @@ const CENAS_DE_PREVISAO_DO_JEITO: Readonly<Record<JeitoPredictionScene, CenaDePr
   'jeito-folha-espremida': JeitoFolhaQuizScene,
   'jeito-quadro-errado': JeitoFolhaQuizScene,
   'jeito-caixa-da-nave': JeitoFolhaQuizScene,
+  // Aula 2, "A sua nave em pixel art".
+  'jeito-espelho': JeitoPixelQuizScene,
+  'jeito-balde-vaza': JeitoPixelQuizScene,
+  'jeito-ampliada': JeitoPixelQuizScene,
+  // Aula 3, "O motor que pulsa".
+  'jeito-quadros-iguais': JeitoQuadrosQuizScene,
+  'jeito-corpo-mexeu': JeitoQuadrosQuizScene,
+  'jeito-fps-dobro': JeitoQuadrosQuizScene,
   // ⭐ As da próxima aula AQUI.
 }
 

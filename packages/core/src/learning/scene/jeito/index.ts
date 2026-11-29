@@ -6,6 +6,14 @@ import {
 } from './folha-quadros'
 import { GUIA_JEITO_FOLHA_QUADROS } from './folha-quadros-guia'
 import { isJeitoSceneId, JEITO_SCENE_IDS, type JeitoSceneId } from './ids'
+import {
+  CENA_JEITO_PIXEL_GRADE,
+  type JeitoPixelGradeAction,
+  type SceneJeitoPixelGrade,
+} from './pixel-grade'
+import { GUIA_JEITO_PIXEL_GRADE } from './pixel-grade-guia'
+import { CENA_JEITO_QUADROS, type JeitoQuadrosAction, type SceneJeitoQuadros } from './quadros'
+import { GUIA_JEITO_QUADROS } from './quadros-guia'
 import type { JeitoCena, JeitoObserva } from './tipos'
 
 /**
@@ -40,19 +48,27 @@ import type { JeitoCena, JeitoObserva } from './tipos'
 // ⭐ Um grupo de estado por cena (o nome vira chave de `SceneState` e formato gravado).
 export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
+  jeitoPixelGrade: SceneJeitoPixelGrade
+  jeitoQuadros: SceneJeitoQuadros
 }
 
 // ⭐ As ações de todas as cenas `jeito-*`.
-export type JeitoSceneAction = JeitoFolhaQuadrosAction
+export type JeitoSceneAction = JeitoFolhaQuadrosAction | JeitoPixelGradeAction | JeitoQuadrosAction
 
 // ⭐ Uma linha por cena.
 export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
+  'jeito-pixel-grade': { ...CENA_JEITO_PIXEL_GRADE, guia: GUIA_JEITO_PIXEL_GRADE },
+  'jeito-quadros': { ...CENA_JEITO_QUADROS, guia: GUIA_JEITO_QUADROS },
 }
 
 export * from './folha-quadros'
 export * from './folha-quadros-guia'
 export * from './ids'
+export * from './pixel-grade'
+export * from './pixel-grade-guia'
+export * from './quadros'
+export * from './quadros-guia'
 export type { JeitoCena, JeitoObserva } from './tipos'
 
 /** As cenas na ordem de `JEITO_SCENE_IDS`. */

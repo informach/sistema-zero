@@ -24,6 +24,9 @@ import {
   ENEMY_FIRE_SHIP_XS,
   JEITO_FOLHA_QPS,
   JEITO_FOLHA_QUADROS,
+  JEITO_PIXEL_TAMANHOS,
+  JEITO_QUADROS_FPS,
+  JEITO_QUADROS_QUADRO2,
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
   LIGHTHOUSE_WALK_SPEEDS,
@@ -152,6 +155,26 @@ const SceneActionSchema = t.Union([
     qps: t.Union(JEITO_FOLHA_QPS.map((q) => t.Literal(q))),
   }),
   t.Object({ type: t.Literal('jeito-folha-caixa'), on: t.Boolean() }),
+  // A grade de pixels (Aula 2).
+  t.Object({ type: t.Literal('jeito-pixel-espelho'), on: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-pixel-pintar') }),
+  t.Object({ type: t.Literal('jeito-pixel-limpar') }),
+  t.Object({ type: t.Literal('jeito-pixel-borda'), buraco: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-pixel-balde') }),
+  t.Object({
+    type: t.Literal('jeito-pixel-tamanho'),
+    tamanho: t.Union(JEITO_PIXEL_TAMANHOS.map((v) => t.Literal(v))),
+  }),
+  // Os quadros da animação (Aula 3).
+  t.Object({
+    type: t.Literal('jeito-quadros-quadro2'),
+    quadro2: t.Union(JEITO_QUADROS_QUADRO2.map((v) => t.Literal(v))),
+  }),
+  t.Object({ type: t.Literal('jeito-quadros-tocar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-quadros-fps'),
+    fps: t.Union(JEITO_QUADROS_FPS.map((v) => t.Literal(v))),
+  }),
   t.Object({ type: t.Literal('remember-collection'), enabled: t.Boolean() }),
   t.Object({ type: t.Literal('collect-key') }),
   t.Object({ type: t.Literal('leave-key') }),

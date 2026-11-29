@@ -14,6 +14,14 @@ export const JEITO_PREDICTION_SCENES = {
   'jeito-folha-espremida': 'Meu Jeito, Aula 6: a imagem de dois quadros sem folha',
   'jeito-quadro-errado': 'Meu Jeito, Aula 6: a folha com o quadro de 16',
   'jeito-caixa-da-nave': 'Meu Jeito, Aula 6: a caixa de colisão com o desenho novo',
+  // Aula 2, "A sua nave em pixel art" (motor `jeito-pixel-grade`).
+  'jeito-espelho': 'Meu Jeito, Aula 2: o espelho lado a lado na asa',
+  'jeito-balde-vaza': 'Meu Jeito, Aula 2: o balde de tinta com um buraco na borda',
+  'jeito-ampliada': 'Meu Jeito, Aula 2: a nave de 32 por 32 ampliada no jogo',
+  // Aula 3, "O motor que pulsa" (motor `jeito-quadros`).
+  'jeito-quadros-iguais': 'Meu Jeito, Aula 3: a Prévia com os dois quadros iguais',
+  'jeito-corpo-mexeu': 'Meu Jeito, Aula 3: a nave inteira para o lado no quadro 2',
+  'jeito-fps-dobro': 'Meu Jeito, Aula 3: a velocidade de 8 para 16 quadros por segundo',
   // ⭐ Acrescente as cenas de previsão da próxima aula AQUI, no fim.
 } as const
 export type JeitoPredictionScene = keyof typeof JEITO_PREDICTION_SCENES

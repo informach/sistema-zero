@@ -18,6 +18,27 @@ export const pararAnimacao: SceneAction = { type: 'jeito-folha-animar', on: fals
 export const mostrarCaixa: SceneAction = { type: 'jeito-folha-caixa', on: true }
 export const esconderCaixa: SceneAction = { type: 'jeito-folha-caixa', on: false }
 
+/* ── jeito-pixel-grade (Aula 2) ───────────────────────────────────────────────────────────────── */
+export const espelhoLigado: SceneAction = { type: 'jeito-pixel-espelho', on: true }
+export const espelhoDesligado: SceneAction = { type: 'jeito-pixel-espelho', on: false }
+export const pintarAsa: SceneAction = { type: 'jeito-pixel-pintar' }
+export const limparGrade: SceneAction = { type: 'jeito-pixel-limpar' }
+export const abrirBuraco: SceneAction = { type: 'jeito-pixel-borda', buraco: true }
+export const fecharBuraco: SceneAction = { type: 'jeito-pixel-borda', buraco: false }
+export const baldeDeTinta: SceneAction = { type: 'jeito-pixel-balde' }
+export const tamanhoDoJogo: SceneAction = { type: 'jeito-pixel-tamanho', tamanho: 'jogo' }
+export const tamanhoDoDesenho: SceneAction = { type: 'jeito-pixel-tamanho', tamanho: 'desenho' }
+
+/* ── jeito-quadros (Aula 3) ───────────────────────────────────────────────────────────────────── */
+export const quadrosIguais: SceneAction = { type: 'jeito-quadros-quadro2', quadro2: 'igual' }
+export const mudarSoOFogo: SceneAction = { type: 'jeito-quadros-quadro2', quadro2: 'fogo' }
+export const mudarANaveInteira: SceneAction = { type: 'jeito-quadros-quadro2', quadro2: 'corpo' }
+export const tocarPrevia: SceneAction = { type: 'jeito-quadros-tocar', on: true }
+export const pararPrevia: SceneAction = { type: 'jeito-quadros-tocar', on: false }
+export const fps4: SceneAction = { type: 'jeito-quadros-fps', fps: 4 }
+export const fps8: SceneAction = { type: 'jeito-quadros-fps', fps: 8 }
+export const fps16: SceneAction = { type: 'jeito-quadros-fps', fps: 16 }
+
 export const CAMINHOS_DO_JEITO: Record<JeitoSceneId, SceneAction[]> = {
   // A imagem simples, o Quadro 32, o 16, o 32 de novo e Animar, e a caixa em dois desenhos.
   'jeito-folha-quadros': [
@@ -29,6 +50,17 @@ export const CAMINHOS_DO_JEITO: Record<JeitoSceneId, SceneAction[]> = {
     mostrarCaixa,
     imagemSimples,
   ],
+  // O espelho e a asa, o balde na forma fechada, o buraco e o balde de novo, e o tamanho do jogo.
+  'jeito-pixel-grade': [
+    espelhoLigado,
+    pintarAsa,
+    baldeDeTinta,
+    abrirBuraco,
+    baldeDeTinta,
+    tamanhoDoJogo,
+  ],
+  // A Prévia com os quadros iguais, o fogo e a nave inteira com ela tocando, e a velocidade dobrada.
+  'jeito-quadros': [tocarPrevia, mudarSoOFogo, mudarANaveInteira, fps16],
   // ⭐ A próxima cena `jeito-*` AQUI.
 }
 
@@ -42,6 +74,26 @@ export const CAMINHOS_LIVRES_JEITO: Partial<Record<SceneId, SceneAction[]>> = {
     quadro32,
     mostrarCaixa,
     imagemSimples,
+  ],
+  // Na ordem do Zappy, com uma asa pintada SEM o espelho antes (a cópia aparece ao ligar e pintar).
+  'jeito-pixel-grade': [
+    pintarAsa,
+    espelhoLigado,
+    pintarAsa,
+    baldeDeTinta,
+    abrirBuraco,
+    baldeDeTinta,
+    tamanhoDoJogo,
+  ],
+  // Na ordem do Zappy, parando a Prévia entre os testes e trocando a velocidade com o fogo tocando.
+  'jeito-quadros': [
+    tocarPrevia,
+    pararPrevia,
+    mudarSoOFogo,
+    tocarPrevia,
+    mudarANaveInteira,
+    mudarSoOFogo,
+    fps16,
   ],
   // ⭐ A próxima cena `jeito-*` AQUI.
 }
