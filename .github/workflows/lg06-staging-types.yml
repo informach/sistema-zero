@@ -1,0 +1,78 @@
+name: LG06 contratos integrados de staging
+on:
+  push:
+    branches: ['ops/lg06-staging-types-20261129']
+    paths: ['.github/workflows/lg06-staging-types.yml', 'packages/**']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sz_aulas_qa_lg06_types
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Formatar e guardar somente a correção isolada
+        run: |
+          mkdir -p .cache/lg06/types-contract-proof
+          ./node_modules/.bin/biome check --write packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts
+          git diff --binary -- packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts > .cache/lg06/types-contract-proof/format.patch
+      - name: Conferir os seis pacotes afetados sem sobrepor compiladores
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          status=0
+          for pkg in core api-gateway hub institutions members admin; do
+            (cd packages/"$pkg" && bun run typecheck) > .cache/lg06/types-contract-proof/typecheck-"$pkg".log 2>&1 || status=1
+            tail -n 35 .cache/lg06/types-contract-proof/typecheck-"$pkg".log
+          done
+          exit "$status"
+      - name: Conferir validadores HTTP e fixtures nas suítes reais
+        run: |
+          (cd packages/core && bun test src/learning/skills-marking.test.ts)
+          (cd packages/api-gateway && bun test tests/unit/kids-access-policy.test.ts)
+          (cd packages/admin && bun test tests/section-skills.test.tsx)
+          (cd packages/hub && bun test tests/integration/moderation-feedback.test.ts tests/integration/moderation.test.ts)
+          (cd packages/members && bun test tests/integration/skills-marking.test.ts tests/integration/usage-time.test.ts)
+      - name: Conferir migrations e isolamento em bancos descartáveis
+        env:
+          PGPASSWORD: postgres
+          LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/sz_aulas_qa_lg06_types
+          INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/institutions_lg06_types
+          INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+        run: |
+          psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE institutions_lg06_types'
+          (cd packages/members && bun test tests/db/learning-migrations.test.ts)
+          (cd packages/institutions && bun test tests/db/isolation.test.ts)
+      - name: Fixar os bytes efetivamente conferidos
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const files=["packages/members/src/interfaces/http/learning.dtos.ts","packages/admin/tests/section-skills.test.tsx","packages/core/src/learning/skills-marking.test.ts","packages/members/tests/db/learning-migrations.test.ts","packages/members/tests/integration/skills-marking.test.ts","packages/members/tests/integration/usage-time.test.ts","packages/hub/tests/fakes/in-memory.ts","packages/institutions/tests/db/isolation.test.ts","packages/api-gateway/tests/unit/kids-access-policy.test.ts"];
+          const hashes=Object.fromEntries(files.map(p=>[p,createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));
+          fs.writeFileSync('.cache/lg06/types-contract-proof/receipt.json',JSON.stringify({workflow:Number(process.env.GITHUB_RUN_ID),workflowSource:process.env.GITHUB_SHA,fixSource:'ec352fada67fbc4716383099879373111902ed52',state:'TYPE_CONTRACTS_PASSED',sequentialPackages:6,hashes,productionChanged:false,localHeavyExecution:false},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-types-contracts-${{ github.run_id }}
+          path: .cache/lg06/types-contract-proof/
+          include-hidden-files: true
+          retention-days: 14
