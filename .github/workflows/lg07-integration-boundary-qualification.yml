@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: a3fc0c6b2ce86c555270d675caad8e195048d7c3
+          ref: 29c1113f88dc1261cb92bce89f723416b533388e
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -24,26 +24,55 @@ jobs:
         working-directory: packages/core
         run: bun test tests/submission-up-to-date.test.ts
       - name: Novo subpath único do cálculo Molda
+        working-directory: packages/molda
         run: bun -e 'import { moldaContentFingerprint } from "@sistemazero/core/creations/molda-content-fingerprint"; if (typeof moldaContentFingerprint !== "function") throw new Error("Subpath ausente")'
       - name: Nenhum material gerado alterado
         run: git diff --exit-code -- packages/studio-runtime packages/core/src/studio
-  types:
-    name: types (${{ matrix.package }})
+  institutions:
+    name: institutions-types-and-real-isolation
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [core, members, molda, studio, member-shell, community, community-kids, admin, institutions, api-gateway, funnel]
-    env:
-      NODE_OPTIONS: --max-old-space-size=8192
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: institutions_lg07_courtesy
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: a3fc0c6b2ce86c555270d675caad8e195048d7c3
+          ref: 29c1113f88dc1261cb92bce89f723416b533388e
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
-      - name: Checar o pacote afetado antes da suíte canônica longa
-        run: bun run --cwd packages/${{ matrix.package }} typecheck
+      - run: bun run --cwd packages/institutions typecheck
+      - name: Recusas, cortesia e isolamento com Postgres descartável
+        working-directory: packages/institutions
+        env:
+          INSTITUTIONS_TEST_DATABASE_REQUIRED: '1'
+          INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/institutions_lg07_courtesy
+        run: bun test tests/db/isolation.test.ts tests/integration/courtesy-routes.test.ts tests/integration/enrollment-routes.test.ts tests/application/institution-courtesy.service.test.ts
+  funnel:
+    name: funnel-types-and-plan-change-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 29c1113f88dc1261cb92bce89f723416b533388e
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/funnel typecheck
+      - name: Pedido guardado e ciclo sem cobrança real
+        working-directory: packages/funnel
+        run: bun test tests/integration/family-plan-change.test.ts tests/unit/plan-change-cycle.test.ts
