@@ -1,0 +1,141 @@
+# Multiplayer completo: plano técnico de implementação
+
+> **Para execução por agentes:** aplicar a skill `executing-plans`, executar as tarefas pelas dependências e registrar evidências antes de marcar as caixas. Este documento planeja a versão completa; a divisão em lotes serve para revisão e implantação segura.
+
+**Objetivo:** entregar a extensão Multiplayer nos dez motores do Estúdio, com cooperação, turnos e ação competitiva, regras autoritativas, segurança infantil, exportação, operação e política de hospedagem completas.
+
+**Arquitetura:** contratos comuns em Core; simulação determinística em um kernel WebAssembly; Colyseus em serviço dedicado; rede mediada por hosts confiáveis; Members resolve direitos; Auth identifica pessoas e dispositivos; Hub preserva visibilidade e autoria. Postgres controla cotas, durabilidade e versões; Redis participa de presença e roteamento, sem decidir direitos financeiros.
+
+**Tecnologias:** TypeScript, Bun, Elysia, Zod, Drizzle/Postgres, Colyseus, Redis, Rust/WebAssembly, Rapier 2D/3D e Wasmtime para Python nativo. Reutilizar os padrões reais do monorepo, sem introduzir outro framework de domínio.
+
+**Especificação:** [proposta de produto](../../estudio-evolucao/multiplayer/README.md), [arquitetura](../../estudio-evolucao/multiplayer/arquitetura-e-contratos.md), [pesquisa e custos](../../estudio-evolucao/multiplayer/pesquisa-custos-e-entrega.md) e [contratos executáveis deste plano](2026-11-29-multiplayer-completo/00-contratos-e-decisoes.md).
+
+## Restrições globais
+
+- Uma extensão principal por projeto; Multiplayer é o único complemento permitido. Não confundir bibliotecas npm ou recursos internos com extensões principais.
+- Três salas simultâneas por perfil autor, somadas entre todas as suas publicações. Quatro pessoas por sala, incluindo o anfitrião. Um anfitrião pode ser outra pessoa autorizada e o autor pode estar ausente.
+- Mesmos blocos visíveis e contrato semântico; adaptações próprias para cinco motores JavaScript e cinco Python. Uma partida usa uma revisão, linguagem e motor determinados.
+- Blocos, Ponte, Código e Pro, onde o modo existe, são parte da entrega. Não inventar um modo Pro Python para declarar uma matriz artificialmente simétrica.
+- Multiplayer para no encerramento efetivo do direito do autor. Cancelar renovação preserva o período já pago. Jogos individuais hospedados têm mais doze meses de calendário.
+- Fontes, publicação, capa e URL sobrevivem ao adormecimento. Renovação permite novas salas, sem ressuscitar uma sala encerrada.
+- Identidade, vínculo, permissão do espaço e supervisão são cumulativos. Convite não concede assinatura, visibilidade de outro Mural nem licença para adulto desconhecido entrar em sala Kids.
+- Sem chat livre, voz, câmera, mensagens privadas ou lista pública de salas. Reações prontas têm limite e podem ser silenciadas.
+- Rede não é liberada no sandbox. Nunca executar JavaScript/Python arbitrário do aluno no processo de partidas.
+- Não remover fontes, blocos ou extensões silenciosamente para normalizar importações. Não criar compra fictícia para admitir convidado.
+- Nenhuma tarefa termina só com teste de um exemplo. Os contratos, negativas, concorrência e recuperação relevantes acompanham a implementação.
+- Não usar `db:push` em produção, editar migration gerada à mão, instalar dependências com `latest` ou publicar pelo sucesso aparente de um deploy sem verificar seu SHA.
+- UI e documentação em português claro, sem travessão. Criança recebe orientação; cobrança e contratação aparecem para o responsável.
+
+## 1. O que esta entrega inclui
+
+A entrega abrange a proposta inteira, incluindo itens antes tratados como expansão: ingresso patrocinado de familiares/colegas sem acesso pago próprio, recuperação de processo, múltiplas réplicas, SDK desktop autenticado e homologação de todos os motores. Não há autorização para implementar ou publicar sistemas neste ato; este é o plano que orienta esse trabalho.
+
+O produto não promete transformar qualquer programa existente em um jogo autoritativo com um clique. O autor define entidades, entradas e regras compartilhadas pelos blocos ou SDK oficiais. Código local continua disponível para desenho e apresentação. Comandos que tentem usar física nativa ou código livre como autoridade recebem diagnóstico preservando o projeto. Isso é uma fronteira de segurança e de semântica, não uma funcionalidade incompleta.
+
+Matchmaking público, MMO, chat livre, partidas assíncronas de vários dias e execução de código livre no servidor permanecem fora do produto definido. Todos os três modos de jogo solicitados, inclusive competição de ação, estão dentro.
+
+## 2. Organização e ordem de leitura
+
+| Documento | Conteúdo | Tarefas |
+| --- | --- | --- |
+| [00 · Contratos e decisões](2026-11-29-multiplayer-completo/00-contratos-e-decisoes.md) | Tipos, limites, ABI, regras, APIs, dados e políticas normativas. | Referência comum |
+| [01 · Core e simulação](2026-11-29-multiplayer-completo/01-core-regras-e-simulacao.md) | Composição, protocolo, compilação e kernel determinístico. | MP-01 a MP-08 |
+| [02 · Direitos e identidade](2026-11-29-multiplayer-completo/02-dados-direitos-e-identidade.md) | Dados, autoria, pagamentos, família, instituições, convidados e dispositivos. | MP-09 a MP-16 |
+| [03 · Salas, borda e recuperação](2026-11-29-multiplayer-completo/03-servidor-borda-e-recuperacao.md) | Cotas, servidor, WSS, pontes, recuperação e revogação. | MP-17 a MP-25 |
+| [04 · Editor e publicações](2026-11-29-multiplayer-completo/04-editor-publicacao-e-mural.md) | Todos os players, legado, blocos, formato e simulador. | MP-26 a MP-33 |
+| [05 · Motores JavaScript](2026-11-29-multiplayer-completo/05-adaptadores-javascript.md) | Uma tarefa verificável por motor. | MP-34 a MP-38 |
+| [06 · Motores Python](2026-11-29-multiplayer-completo/06-adaptadores-python.md) | Uma tarefa verificável por motor e seus módulos fornecidos. | MP-39 a MP-43 |
+| [07 · Produto e distribuição](2026-11-29-multiplayer-completo/07-produto-desktop-e-conteudo.md) | Pro, telas, convidados, supervisão, Admin, exportação e ensino. | MP-44 a MP-53 |
+| [08 · Operação e entrega](2026-11-29-multiplayer-completo/08-operacao-qualidade-e-entrega.md) | Custo, abuso, testes integrados, infraestrutura, CI, migração e rollback. | MP-54 a MP-64 |
+| [09 · Cobertura e aceite](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md) | Rastreabilidade da proposta, matriz de suporte e condições de conclusão. | Gate final |
+
+Os caminhos de código existentes foram inspecionados na staging local em 29/11/2026, após `645db4665`. Arquivos indicados como novos ainda não existem. A implementação deve comparar novamente o HEAD homologado e respeitar alterações paralelas, especialmente família/escolas. Números de migrations serão gerados na execução, pois os journals já avançam em outras frentes.
+
+## 3. Arquitetura de destino
+
+```mermaid
+flowchart TD
+  S[Estúdio: blocos, código, Pro] --> C[Compilador de regras e manifesto imutável]
+  C --> A[Artefatos por revisão no runtime]
+  B[Browser: host confiável] --> G[Gateway HTTPS e WSS]
+  D[Desktop: broker oficial autenticado] --> G
+  G --> M[Multiplayer: salas Colyseus]
+  M --> K[Kernel WASM autoritativo]
+  B --> P[Kernel WASM de previsão]
+  D --> N[Mesmo WASM no Wasmtime Python]
+  M --> Q[Postgres: slots, journal, checkpoint, outbox]
+  M --> R[Redis: presença e roteamento]
+  G --> E[Members: execução e controles]
+  E --> U[Auth, Hub, direitos comerciais]
+  H[Admin e responsáveis] --> G
+```
+
+O kernel mantém física e regras compartilhadas na mesma fonte. Usar Rust apenas para colisão e reimplementar placar, turnos ou controladores em JavaScript e Python deixaria divergências. Regras, relógio de simulação, ordem de comandos e estado canônico pertencem ao kernel; renderização e efeitos audiovisuais continuam em cada motor.
+
+Colyseus fornece o transporte e o ciclo de sala. Sua reconexão não substitui checkpoint, eleição de processo e recuperação. O serviço da plataforma mantém os três slots de cada autor e uma geração de posse que impede dois processos de aceitar comandos para a mesma sala.
+
+No desktop Python, um broker empacotado usa o SDK JavaScript oficial, com protocolo limitado por stdio. O SDK nativo Python fornece a API pedagógica e usa Wasmtime para previsão. Isso evita reimplementar informalmente o protocolo interno do Colyseus ou abrir um servidor HTTP local acessível a terceiros. Assinatura, atualização e testes dos binários são entregáveis obrigatórios.
+
+## 4. Caminho crítico e paralelismo seguro
+
+```mermaid
+flowchart LR
+  A[MP-01 a 04: contratos] --> B[MP-05 a 08: kernel e compilador]
+  A --> C[MP-09 a 16: dados e identidade]
+  B --> D[MP-17 a 25: servidor e borda]
+  C --> D
+  B --> E[MP-26 a 33: editor e publicação]
+  D --> E
+  E --> F[MP-34 a 43: dez motores]
+  F --> G[MP-44 a 53: produto e SDKs]
+  G --> H[MP-54 a 64: homologação completa]
+```
+
+O diagrama resume lotes, não impõe uma barreira artificial: dependências exatas estão nas tarefas. Observabilidade, infraestrutura de teste, conteúdo e UI podem começar com contratos estabilizados. Homologação final usa as dez integrações reais. Não liberar só 2D como se isso encerrasse este plano.
+
+Cada MP é uma unidade revisável que pode conter commits menores. As caixas internas separam teste negativo, implementação e prova de aceite. Um MP de motor ou recuperação não cabe em cinco minutos; os passos de edição devem ser quebrados pelo executor em ciclos pequenos sem reduzir o entregável. Só marcar a tarefa após sua evidência completa.
+
+## 5. Protocolo de execução e evidências
+
+1. Ler proposta, contratos e subplano da tarefa. Criar checkout de trabalho isolado a partir do HEAD apropriado, sem carregar mudanças de outra sessão.
+2. Rodar o teste novo e registrar a falha esperada. Se já passar, investigar se há implementação existente e testar a propriedade que ainda falta; não produzir teste que sempre passa.
+3. Implementar por interfaces públicas, com relógio e portas injetados. Nenhuma política financeira no componente React e nenhum token no documento do aluno.
+4. Rodar o comando da tarefa, typecheck dos consumidores e verificações de arquivos gerados afetados. Verificar o diff e comitar somente os arquivos daquele MP.
+5. Guardar evidência em `docs/qa/multiplayer/MP-XX.md`: SHA, plataforma, comando, resultado, métricas, limitações resolvidas e revisão. Dados sintéticos devem ser identificados e removidos de staging ao concluir; testes automatizados não usam produção.
+
+Os comandos marcados como **novos** são scripts a criar pela tarefa indicada, com contrato de saída definido. Não são apresentados como ferramentas já disponíveis. `MP_TEST_DATABASE_URL` e `MP_TEST_REDIS_URL` devem apontar a instâncias descartáveis verificadas por um guard; o runner remove `DATABASE_URL` herdada e recusa host real antes de chamar testes dos pacotes. O guard cobre também os testes antigos que usam `DATABASE_URL` como fallback.
+
+## 6. Marcos de integração da versão completa
+
+| Marco | Prova para encerrar | Ainda não é conclusão do produto |
+| --- | --- | --- |
+| A · Fundamentos | Contratos, versões pinadas, equivalência WASM e autorização temporal. | Nenhum anúncio de suporte multiplayer ao público. |
+| B · Infraestrutura funcional | Dois processos, WSS real, cotas concorrentes, perda de processo e revogação. | Não basta uma sala local ou um exemplo 2D. |
+| C · Matriz completa | Dez motores × três modos, Blocos/Ponte/Código, Pro aplicável e exportação. | Não basta cobrir só motores JavaScript. |
+| D · Produto completo | Convites patrocinados, responsáveis, escola, Admin, acessibilidade, Zappy e suporte. | Não basta a API funcionar sem jornada infantil. |
+| E · Publicação | Carga, segurança, custo, transição legada, rollback e CI obrigatório aprovados. | Produto só concluído com MP-64 e matriz sem pendências. |
+
+Feature flags controlam a abertura durante a implantação e preservam reversibilidade. Não substituem entregáveis: a abertura geral exige todos os motores e modos homologados. Uma flag para impedir novas salas não pode impedir a equipe de encerrar salas nem invalidar o acesso aos fontes guardados.
+
+## 7. Estimativa e alocação
+
+Esta é uma mudança de plataforma. Para planejamento inicial, reservar **60 a 90 semanas-pessoa de engenharia**, incluindo dez integrações, novo kernel, SDKs nativos, testes e operação, além de QA dedicado e revisão pedagógica/privacidade. Com quatro engenheiros experientes, QA e participação contínua de produto, uma janela inicial razoável é **seis a nove meses**, ajustada pelos resultados de MP-01, MP-05/06, MP-20 e MP-49. Não é orçamento fechado nem compromisso de prazo.
+
+| Frente | Referência de alocação |
+| --- | --- |
+| Simulação, protocolo e motores | Um responsável por kernel e um por integrações; revisão cruzada de determinismo. |
+| Direitos, identidade e dados | Um responsável com domínio de Members/Auth/Payments e apoio de instituições. |
+| Rede, operação e clientes | Um responsável por gateway, salas, recuperação e distribuição, com apoio de frontend. |
+| Qualidade | QA desde os contratos, dispositivos reais e validação infantil acompanhada, sem dados de crianças em logs. |
+
+O custo mensal de hospedagem será preenchido com medição no MP-54/58, usando tarifas verificadas na época, e não por multiplicação de uma hipótese por toda a base. A cota de três salas não equivale a reserva de capacidade física para três salas de cada perfil ao mesmo tempo.
+
+## 8. Condição para chamar a entrega de concluída
+
+- [ ] MP-01 a MP-64 implementados, revisados e com evidências ligadas ao mesmo conjunto de SHAs da release.
+- [ ] Nenhuma linha da matriz de motores, modos, segurança, recuperação, pagamentos ou exportação sem prova.
+- [ ] Nenhuma regressão conhecida em cursos, exportação individual, publicação existente, jornadas escolares ou cancelamento de assinatura.
+- [ ] Manifesto da release, migrações, configuração, artefatos WASM/desktop e código em execução conferidos em staging e produção.
+- [ ] Transição comercial de publicações legadas aprovada e comunicada, capacidade medida e suporte preparado.
+
+**Estado deste documento:** planejamento. Nenhuma dessas caixas representa uma implementação já feita. O registro das verificações do próprio plano está na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md).

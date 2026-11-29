@@ -1,0 +1,191 @@
+# Multiplayer: implementação do editor, publicações e Mural
+
+> **Para execução por agentes:** aplicar `executing-plans`; testar todos os caminhos de execução hospedada, não somente o cartão principal do Mural.
+
+**Objetivo:** oferecer autoria coerente e proteger a execução em todos os players, preservando projetos e URLs.
+
+**Arquitetura:** política comum em Members, manifesto por revisão, runtime autorizado e compilação canônica em Studio.
+
+**Tecnologias:** TypeScript, React, Blockly, parsers/IR existentes, Python codecs e Cloudflare runtime.
+
+**Especificação:** [contratos](00-contratos-e-decisoes.md) e [plano principal](../2026-11-29-multiplayer-completo.md).
+
+## Restrições globais
+
+Aplicam-se as restrições do plano principal. Não contornar hibernação com URL antiga, revisão retida, cache, export hospedado ou fallback do player. Adormecimento não apaga fonte e não invalida o endereço. Arquivos gerados são alterados pelo gerador dono.
+
+## MP-26 · Autorização comum em todos os players hospedados
+
+**Depende de:** MP-10, MP-11, MP-21, MP-25. **Produz:** `authorizeHostedPlay(input):Promise<HostedPlayDecision>`, com `{allowed,binding,execution,artifactAccess,displayState}`; `artifactAccess` é capacidade curta, interna ao host.
+
+**Arquivos:** criar `packages/member-shell/src/server/studio-hosted-play.ts`, `tests/studio-hosted-play.test.ts`; modificar `packages/member-shell/src/routes/studio.ts`, `studio-public-runtime.ts`, `server/studio-public-python.ts`, `studio-publication.ts`, `server/clients.ts`, `components/creator/{public-player,public-stage}.tsx`, `packages/community-kids/src/app/jogar/[id]/page.tsx`, `components/kids/public-player.tsx`, `packages/community/src/app/jogar/[id]/page.tsx`; ampliar integração da autorização em Members.
+
+- [ ] Testar indisponibilidade financeira em fallback e link direto:
+
+```ts
+test('falha de versões não executa snapshot sem direito', async () => {
+  const response = await publicPlayFixture({ expired: true, versionsUnavailable: true })
+    .request('/jogar/play-1')
+  expect(response.body).not.toContain('executable-game-source')
+  expect(response.body).toContain('guardado')
+})
+```
+
+Fixture usa os handlers reais e um snapshot sintético com marcador único. Conferir também ausência de bootstrap executável e chamada runtime autorizada.
+- [ ] Rodar testes novos em member-shell; inserir política antes de qualquer artefato executável ou fallback classic/Python/Pro. Resolver revisão, visibilidade e dono uma vez pelo contrato confiável; contar visita/jogada apenas após autorização correspondente. Não exigir assinatura do visitante para jogo de autor autorizado.
+- [ ] Integrar estado guardado, retorno de acesso e ações do responsável. Artefato protegido não usa cache público que sobreviva ao direito; shell/capa podem ter cache sem executar código. Tokens de execução curtos e revalidação controlam players já abertos, inclusive individuais no fim de T+12 meses.
+- [ ] Rodar testes de publicação, Python público e public-player Kids/adulto, cobrindo link antigo, URL direta, preview de capa e visitante. Verificar fontes acessíveis ao autor conforme sua política de guarda, sem confundir isso com hospedagem ilimitada. Registrar MP-26 e comitar.
+
+## MP-27 · Revisão retida e autorização de artefatos no Worker
+
+**Depende de:** MP-18, MP-23, MP-26. **Produz:** `authorizeArtifact({playId,revision,roomId,generation,rightsEpoch,capability}):Promise<ArtifactDecision>`; decisão só permite a revisão precisa autorizada.
+
+**Arquivos:** modificar `packages/studio-runtime/src/{index,worker,publications,classic-shell,python-distributions}.ts`, `packages/member-shell/src/server/studio-publication-snapshot.ts`, `studio-publication-cleanup.ts`; criar `packages/studio-runtime/tests/retained-room-revision.test.ts` e referências duráveis de revisão em Multiplayer.
+
+- [ ] Testar publicação de r2 enquanto sala continua em r1:
+
+```ts
+test('somente a sala válida conserva acesso à revisão antiga', async () => {
+  const f = await retainedRevisionFixture({ active: 'r2', roomRevision: 'r1' })
+  expect((await f.fetchAsAdmittedRoom('r1')).status).toBe(200)
+  expect((await f.fetchWithoutRoomCapability('r1')).status).toBe(403)
+  await f.closeRoom()
+  expect((await f.fetchAsAdmittedRoom('r1')).status).toBe(403)
+})
+```
+
+Matcher de status é helper de teste definido no rig, comparando `Response.status`; não propriedade de fetch nativo.
+- [ ] Rodar testes Worker; substituir autorização booleana limitada a activeRevision por contexto tipado e validação S2S em endpoint fixo sem redirects/cookies. Revisão retida precisa de referência de sala válida e direitos atuais; não liberar histórico inteiro.
+- [ ] Persistir pin de artefato por sala e remover idempotentemente no encerramento. GC só apaga revisão sem sala, export/rollback retido ou publicação ativa; recibo e fontes seguem sua política própria. R2/worker não expõem bucket executável público como caminho alternativo.
+- [ ] Rodar `publications`, `classic-publications`, `python-publications` e novo teste; invalidar cache após direito/visibilidade e validar corrida close/GC/restore. Gerar e conferir `validation-profile` se formato admitido mudou. Registrar MP-27 e comitar.
+
+## MP-28 · Migração do legado sem apagar ou adormecer retroativamente
+
+**Depende de:** MP-10 a MP-13, MP-26, MP-27. **Produz:** plano de migração idempotente, dry-run e aplicação condicionada ao hash do plano.
+
+**Arquivos:** criar `scripts/multiplayer/{plan-legacy-hosting,apply-legacy-hosting,verify-legacy-hosting}.ts`, `packages/members/tests/db/legacy-hosting-migration.test.ts`, `docs/operacao/multiplayer/transicao-legado.md`; consumir inventário MP-10, sem reescrever contratos anteriores.
+
+- [ ] Testar reexecução preservando data original:
+
+```ts
+test('rodar a migração novamente não reinicia os doze meses', async () => {
+  await applyLegacyHosting(approvedPlan)
+  const first = await readLegacyGraceEnd('old-play')
+  await applyLegacyHosting(approvedPlan)
+  expect(await readLegacyGraceEnd('old-play')).toBe(first)
+})
+```
+
+`approvedPlan` é fixture assinada/hashada, com política, lista de IDs, activationAt e decisão comercial registradas.
+- [ ] Rodar teste protegido; implementar fases inventário/prova de autoria/política/aviso/backfill/verificação. Casos ambíguos não recebem prazo fabricado. Plano não pode alterar acesso comprado ou apagar publicação. Guardar recibo por linha e checkpoint do lote, com concorrência limitada.
+- [ ] Atualizar textos comerciais/termos de visita ao Mural, separando ver acervo, jogar jogos disponíveis e hospedar criações próprias. A data de início da transição e comunicação ao legado precisam da decisão comercial documentada; não usar este plano como permissão automática de alteração retroativa.
+- [ ] Ensaiar base representativa descartável com duplicados, contas sem perfil, publicações órfãs e direitos sobrepostos. Comparar contagem/hashes/fontes/URLs; exigir zero perda e relatório de exceções com responsável antes de habilitar política. Registrar MP-28 e comitar.
+
+## MP-29 · Paleta, blocos e ida/volta JavaScript
+
+**Depende de:** MP-02, MP-03, MP-08. **Produz:** as cinco subcategorias e os 31 IDs do contrato §5.1; geração e parsing reverso sem perda, com modalidades combináveis.
+
+**Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/{manifest,blocks,blockContracts,classicIR,classicCodec,toolbox}.ts`, `blocks.test.ts`; modificar `blockly/blocks/index.ts`, `blockly/types.ts`, `buildIR.ts`, `blockCatalog.ts`, `blockContracts.ts`, `toolbox.ts`, `paletteEntries.ts`, `ir/schema.ts`, `runtimeDependencies.ts`, `generators/{js,expr,project}.ts`, `parsers/{js,project}.ts`.
+
+- [ ] Criar teste de roundtrip sem mudar regras:
+
+```ts
+test('bloco, código e bloco preservam entidade e ação compartilhada', () => {
+  const project = multiplayerBlocksFixture('cooperative')
+  const source = generateProject(project)
+  const parsed = parseGeneratedProject(source)
+  expect(canonicalRulesBytes(compileSuccess(parsed).rules))
+    .toEqual(canonicalRulesBytes(compileSuccess(project).rules))
+})
+```
+
+Helpers chamam geradores/parsers reais e recusam diagnóstico inesperado; não normalizam perda de blocos.
+- [ ] Rodar runner Studio; registrar cada bloco no catálogo canônico, tipos de conexão e contratos de linguagem. Separar declarar regra compartilhada de callback local de efeito. Blocos de turno/ação aparecem por subcategoria e ajuda progressiva sem quebrar documentos que já os usam.
+- [ ] Implementar gerador, parsing reverso, IR e dependências; assinaturas correspondem à API do contrato §5. Número de jogador é 1..4. Edição em Ponte/Código incompatível com bloco mostra diagnóstico e preserva fonte; não transforma função arbitrária em regra de servidor.
+- [ ] Rodar suite Studio, check de catálogo/contratos e fixtures nos três modos. Testar instalar/remover extensão, undo/redo e abertura de arquivo em computador sem consentimento. Registrar MP-29 e comitar.
+
+## MP-30 · Catálogo e codecs Python completos
+
+**Depende de:** MP-08, MP-22, MP-29. **Produz:** PythonBlockCodec e módulo autoral de multiplayer com equivalência de IR.
+
+**Arquivos:** criar `packages/studio/src/python/blocks/multiplayerCodec.ts`, `multiplayerCodec.test.ts`; modificar `python/blocks/{contract,catalog,apiCallCodec,codecIndex,structuralCodec,syntaxCatalog}.ts`, `python/language/types.ts`, `python/extensions/{catalog,operations}.ts`, `runtime/python/canvasExtensionContract.ts`.
+
+- [ ] Testar que codec genérico não absorve chamada multiplayer:
+
+```ts
+test('a chamada fornecida retorna ao bloco específico', () => {
+  const result = parsePythonFixture('sz.multiplayer.send_action("collect", [7])')
+  expect(result.blocks[0].type).toBe('multiplayer_request_action')
+  expect(result.diagnostics).toEqual([])
+})
+```
+
+Helper usa provider/parser real da linguagem e alias de import declarado no fixture; testar também `import ... as ...` e chamada qualificada.
+- [ ] Rodar runner Studio; adicionar ownership de blocos para o complemento, ordem de codecs antes dos genéricos e catálogo de assinaturas/tipos. Não inventar um `python/blocks/generator.ts` que não faz parte desta arquitetura.
+- [ ] Implementar as mesmas primitivas de regra e apresentação das categorias JS, source maps e mensagens Python. Instalação exige um dos cinco motores compatíveis e respeita composição única; importação sem adapter não perde nós.
+- [ ] Rodar catálogo/roundtrip/compilador e lint Python; comparar artefatos semânticos entre linguagens. Gerar fontes Python pelo gerador dono, conferir diff e checks. Registrar MP-30 e comitar.
+
+## MP-31 · Formato do projeto e publicação imutável
+
+**Depende de:** MP-02, MP-08, MP-27, MP-29, MP-30. **Produz:** migração de formato que guarda MultiplayerManifest/configuração sem segredos e pipeline publish que revalida compilação.
+
+**Arquivos:** modificar `packages/studio/src/core/{project,projectDocument,projectPublication}.ts`, `projects/importSnapshot.ts`, `state/projectValidation.ts`, `state/pythonProjectValidation.ts`, `project-migrations/index.ts`; criar `project-migrations/multiplayer.ts`, `core/multiplayer-project.test.ts`; modificar snapshots e publicação em member-shell/runtime.
+
+- [ ] Testar export/import sem credenciais:
+
+```ts
+test('documento guardado não transfere sessão de rede', () => {
+  const saved = serializeProject(activeMultiplayerProjectFixture())
+  expect(saved).not.toMatch(/upgradeTicket|reconnectionToken|inviteToken|refreshToken/)
+  expect(readProject(saved).multiplayer?.rulesHash).toBe(expectedRulesHash)
+})
+```
+
+Se serialização existente usa outro nome público, adaptar helper local para esse nome, sem criar serializador paralelo de produção.
+- [ ] Rodar runner Studio; versionar esquema por migration canônica, manter backup antes da migração e rejeitar formato futuro preservando bytes originais. Configuração contém modo, descritor, regras e parâmetros pedagógicos permitidos; nunca pode aumentar limites globais.
+- [ ] Vincular revisão publicada a hashes de engine, adapter, kernel, regras, colisão e artefatos. Servidor recompila e valida antes de emitir recibo. Troca de motor exige migração explícita das referências; publicar r2 não altera salas r1. Migrar IDs de entidade de forma estável e detectável.
+- [ ] Rodar fixtures classic/Python/Pro atuais e novas, publicação com corrida de revisão e hash adulterado. Verificar salvar/nuvem/duplicar/download/upload e que cópia do arquivo não herda autoria. Registrar MP-31 e comitar.
+
+## MP-32 · Simulador local de quatro jogadores
+
+**Depende de:** MP-07, MP-21, MP-22, MP-31. **Produz:** `createLocalRoom(config):LocalRoomController`, com `join(slot)`, `injectNetwork(profile)`, `step`, `reset`, `dispose`; utiliza mesmo kernel e regras.
+
+**Arquivos:** criar `packages/studio/src/official-extensions/multiplayer/simulator/{controller,transport,panel}.tsx` separando arquivos TS puros de UI, `simulator.test.ts`; integrar no preview e controles do Estúdio; criar `packages/studio/e2e/multiplayer-simulator.spec.ts`.
+
+- [ ] Testar corrida local com o mesmo replay do servidor:
+
+```ts
+test('simulação local e servidor produzem o mesmo resultado', async () => {
+  const local = await runLocalFixture('four-player-race')
+  const remote = await runServerFixture('four-player-race')
+  expect(local.confirmedResult).toEqual(remote.confirmedResult)
+  expect(local.stateHash).toBe(remote.stateHash)
+})
+```
+
+Fixtures alimentam entradas fixas, não uma implementação alternativa das regras.
+- [ ] Rodar teste; implementar quatro instâncias de jogador/viewport ou foco alternável com teclas e toque mapeados, identificação acessível e perfis de RTT/perda. Cooperação, turno oculto e ação são simuláveis; cartas privadas não aparecem na janela de outro jogador.
+- [ ] Integrar pausa/reset e reload ao lifecycle; simulação local não consome slot nem requer pagamento ou internet, mas não envia ações a sala remota. Mostrar claramente que é teste local e que publicar/jogar online exige autorização.
+- [ ] Rodar E2E novo, teclado/toque e comparação de replay; testar consumo de memória em cem resets e troca de motor. Registrar MP-32 e comitar.
+
+## MP-33 · Harness comum de homologação de adaptadores
+
+**Depende de:** MP-05 a MP-08, MP-18, MP-21, MP-22, MP-32. **Produz:** `verifyAdapter(engineId,mode,target):Promise<AdapterEvidence>` e runner `test:multiplayer-adapters` do Studio.
+
+**Arquivos:** criar `packages/studio/tests/multiplayer/{adapter-harness,fixtures,contract}.ts`, `adapter-harness.test.ts`, `scripts/test-multiplayer-adapters.ts`, `src/official-extensions/multiplayer/adapter-runtime-contract.ts`; modificar scripts do Studio. `target='browser'|'native-python'|'web-export'|'pro'` e `AdapterEvidence={engineId,mode,target,passed,stateHashes,checks,artifactHashes}`.
+
+- [ ] Criar adapter propositalmente defeituoso só em fixture para provar a capacidade da suíte de detectar erro:
+
+```ts
+test('o harness detecta prêmio duplicado e descarte incompleto', async () => {
+  const evidence = await verifyFixtureAdapter('duplicates-effect-and-leaks')
+  expect(evidence.passed).toBe(false)
+  expect(evidence.checks.filter(c => !c.passed).map(c => c.name))
+    .toEqual(expect.arrayContaining(['unique-effect', 'dispose']))
+})
+```
+
+`verifyFixtureAdapter` injeta somente adapter local de teste; runner de release não aceita fixtures como adapter oficial.
+- [ ] Rodar teste; implementar cenários compartilhados: jogador/dono, coleta concorrente, vez inválida, estado privado, colisão, reconnect, spawn/despawn, sala encerrada, reset e dispose. Incluir cenário híbrido cooperação/turno/ação em cada motor, valores choice/entity-ref/player-ref e entrada por ponto seguro. Capturar estado do kernel e apresentação observável, não só screenshot nem só import do módulo.
+- [ ] Gerar `adapter-support.json` a partir de resultados assinados por SHA/hash. Catálogo só expõe combinação homologada; manifesto desconhecido falha fechado sem destruir arquivo. Três modos por motor são obrigatórios no gate final, e Pro/native só nos alvos aplicáveis.
+- [ ] Rodar harness negativo e pelo menos um adapter real inicial; registrar contrato da saída JSON e CI exit nonzero em qualquer check reprovada. As tarefas MP-34 a MP-43 completam o catálogo. Registrar MP-33 e comitar.

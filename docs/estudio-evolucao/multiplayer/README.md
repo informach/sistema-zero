@@ -10,6 +10,7 @@ Este arquivo apresenta o funcionamento completo do produto. Os detalhes compleme
 
 - [Arquitetura, contratos e critérios de aceite](arquitetura-e-contratos.md).
 - [Pesquisa, custos, riscos e sequência de entrega](pesquisa-custos-e-entrega.md).
+- [Plano técnico de implementação da versão completa](../../superpowers/plans/2026-11-29-multiplayer-completo.md), com contratos, 64 tarefas, matriz dos dez motores, exportação nativa, recuperação e aceite integrado. O plano cobre também os itens antes descritos como expansão, sem reduzir a entrega ao piloto.
 
 ## 1. Decisões consolidadas da conversa
 
