@@ -139,7 +139,7 @@ describe('PreviewIframe com cenário regional do Pinta', () => {
 
 // The real hosts pass a profile scope even for an empty project. Admission owns material
 // validation; the outer shell only transports the resulting document to its sandbox.
-function showShell(scope: ReturnType<typeof getProjectStorageScope>) {
+async function showShell(scope: ReturnType<typeof getProjectStorageScope>) {
   const origin = 'https://casca.exemplo.test'
   shellPreviousURL = window.location.href
   happyDOM?.setURL('http://localhost:5173/estudio')
@@ -149,14 +149,28 @@ function showShell(scope: ReturnType<typeof getProjectStorageScope>) {
   expect(frame.getAttribute('srcdoc')).toBeNull()
   const documents: string[] = []
   const port = new MessageChannel().port1
-  port.postMessage = (data: { type?: string; document?: string }) => {
-    if (data.type === 'sz-shell:load' && data.document) documents.push(data.document)
+  let sequence: number | undefined
+  port.postMessage = (data: { type?: string; seq?: number; document?: string }) => {
+    if (data.type === 'sz-shell:load' && data.document) {
+      documents.push(data.document)
+      sequence = data.seq
+    }
   }
   Object.defineProperty(frame, 'contentWindow', { configurable: true, get: () => port })
   act(() => {
     const ready = new MessageEvent('message', { origin, data: { type: 'sz-shell:ready' } })
     Object.defineProperty(ready, 'source', { value: port })
     window.dispatchEvent(ready)
+  })
+  await waitFor(() => expect(documents.length).toBeGreaterThan(0))
+  // A real shell acknowledges its initial blank document before auto-run can commit the game.
+  act(() => {
+    const loaded = new MessageEvent('message', {
+      origin,
+      data: { type: 'sz-shell:loaded', seq: sequence },
+    })
+    Object.defineProperty(loaded, 'source', { value: port })
+    window.dispatchEvent(loaded)
   })
   return documents
 }
@@ -176,7 +190,7 @@ describe('casca no perfil conectado', () => {
         isDirty: false,
         saveError: null,
       })
-      const documents = showShell(scope)
+      const documents = await showShell(scope)
       await waitFor(() => expect(documents.at(-1)).toContain('LG07 documento validado'))
     })
 
@@ -187,7 +201,7 @@ describe('casca no perfil conectado', () => {
         isDirty: false,
         saveError: null,
       })
-      const documents = showShell(getProjectStorageScope('lg07-regional-' + manifest.id))
+      const documents = await showShell(getProjectStorageScope('lg07-regional-' + manifest.id))
       await waitFor(
         () => {
           expect(documents.at(-1)).toContain('_pintaRegionFactory')
@@ -209,7 +223,7 @@ describe('casca no perfil conectado', () => {
       isDirty: false,
       saveError: null,
     })
-    const documents = showShell(getProjectStorageScope('lg07-corrupt'))
+    const documents = await showShell(getProjectStorageScope('lg07-corrupt'))
     expect(await screen.findByRole('alert', undefined, { timeout: 8000 })).toBeTruthy()
     expect(
       documents.some(
