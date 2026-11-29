@@ -1,7 +1,6 @@
 name: LG07 staging lint diagnostic
 on:
-  push:
-    branches: ['ops/lg07-institutions-types-20261129']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,66 @@
+name: LG07 integration directed preflight
+on:
+  push:
+    branches: ['ops/lg07-institutions-types-20261129']
+    paths: ['.github/workflows/lg07-integration-directed-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  service-suites-with-live-trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: c89ee0fa3a6527ad7e7f59f469311f5c5d641da3
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Observe child output without changing assertions or deadlines
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const p = 'packages/community-kids/tests/live-workspace-review.test.tsx'
+          let s = fs.readFileSync(p, 'utf8')
+          const marker = '  const [exitCode, stdout, stderr] = await Promise.all(['
+          if (!s.includes(marker)) throw Error('Diagnostic marker changed')
+          s = s.replace(marker, "  const { TransformStream } = await import('node:stream/web')\n  const tap = (stream: ReadableStream, label: string) => stream.pipeThrough(new TransformStream({\n    transform(chunk, controller) {\n      console.error('[LG07 child ' + label + ']', new TextDecoder().decode(chunk))\n      controller.enqueue(chunk)\n    },\n  }))\n  console.error('[LG07 child spawned]', process.pid)\n  void process.exited.then(code => console.error('[LG07 child exit]', code))\n" + marker)
+          s = s.replace('new Response(process.stdout).text()', "new Response(tap(process.stdout, 'stdout')).text()")
+          s = s.replace('new Response(process.stderr).text()', "new Response(tap(process.stderr, 'stderr')).text()")
+          fs.writeFileSync(p, s)
+          NODE
+      - name: Full canonical web and service package suite
+        run: node scripts/ci/test-service-packages.mjs
+  art-slots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: c89ee0fa3a6527ad7e7f59f469311f5c5d641da3
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Prepare signed Ubuntu sources
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - name: Install actual Chromium revisions
+        run: |
+          (cd packages/community-kids && bunx playwright install --with-deps chromium)
+          node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Full Pinta and Molda to Studio browser flow
+        working-directory: packages/community-kids
+        run: bun run e2e:art-slots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg07-art-slots-directed-${{ github.run_id }}
+          path: |
+            packages/community-kids/.cache/art-slots-results
+            packages/community-kids/.cache/art-slots-*.png
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
