@@ -1,6 +1,6 @@
 import { renderedPalette } from '@sistemazero/core/palette'
-import { classicShellUrlFromEnv } from '@sistemazero/core/studio/classic-shell'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
+import { classicShellUrlForHost } from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import { GeistMono } from 'geist/font/mono'
 import type { Metadata, Viewport } from 'next'
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, Silkscreen } from 'next/font/google'
@@ -75,7 +75,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         className="min-h-screen bg-background text-foreground antialiased"
       >
         <Providers
-          previewShellUrl={classicShellUrlFromEnv(
+          previewShellUrl={classicShellUrlForHost(
             process.env,
             (await headers()).get('user-agent') ?? '',
           )}

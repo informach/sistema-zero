@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## LG07 — entrega da casca canônica no host (29/11/2026)
+
+lib/studio-classic-shell-host.ts é utilitário puro do HOST, sem React/Next/server-only. Usa
+buildClassicShellPage e classicShellUrlFromEnv do Core, que permanecem inalterados no perfil
+imutável do executor. classicShellUrlForHost escolhe o Worker para Chromium/Firefox e o mesmo
+caminho público /v1/classic-shell/1.html na própria origem para WebKit (também iOS). Não
+duplicar o script nem regenerar imagem Python por configuração do host. Header factory
+somente na regra exata de Next; a rota fina é pública, fora das APIs de conta, sem ler sessão,
+projeto ou corpo. GET/HEAD apenas, 404 desligada, origem pública TLS estrita. O jogo permanece
+opaco; URLs autorais continuam em outro site. Testes: studio-classic-shell-host.test.ts e
+classic-shell-csp.test.ts dos apps; aceite real publicado obrigatório.
+
 ## LG05 — contrato único da oficina e destinos (27/11/2026)
 
 `lib/pinta-workshop-capabilities.ts` define leitor causal 8, gravador 8 e teto nativo 9. A montagem real do Pinta usa esse contrato em Kids, adulto e Arquipélago. O BFF verifica e sela as variantes sem perder dados. Não há flag nem gravador antigo paralelo; o canal legado 6 continua para os contextos isolados que o exigem. Leitura/importação e migração dos documentos anteriores ficam na autoridade comum. A implantação segue a ordem leitor compatível → imagem/serviços → gravador; fonte preparada não equivale a publicação.

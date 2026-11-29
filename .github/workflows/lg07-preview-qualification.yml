@@ -36,9 +36,13 @@ jobs:
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
+      - name: Conferir o perfil imutável do executor sem regenerar a imagem
+        working-directory: packages/studio-runtime
+        run: bun run check:validation-profile
       - name: Contratos canônicos de configuração, origem e CSP
         run: |
           (cd packages/core && bun --no-env-file test src/studio/classic-shell.test.ts)
+          (cd packages/member-shell && bun --no-env-file test tests/studio-classic-shell-host.test.ts)
           (cd packages/studio-runtime && bun --no-env-file test tests/classic-shell.test.ts)
           (cd packages/community-kids && bun --no-env-file test tests/classic-shell-csp.test.ts)
       - name: Ciclo da prévia, gravação antes de executar e proteção de reinício

@@ -1,6 +1,6 @@
 {
   "target": "staging",
-  "candidateSource": "41b34cdf06301122f8806133df4fb627414ba54e",
+  "candidateSource": "3107d15b2afff58b229265995eed6770772656a3",
   "environments": {
     "staging": {
       "runtime": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
@@ -22,7 +22,10 @@
     }
   },
   "mode": "full",
-  "purpose": "Green contracts and all engines: same canonical host delivery for WebKit; published Worker unchanged for Chromium/Firefox. Host fixture is not published acceptance.",
-  "localQualificationRun": 46246511053,
-  "hostShellFixture": true
+  "purpose": "Qualify host-only configuration, unchanged immutable runtime profile, and final public shell path in WebKit fixture. Chromium/Firefox qualification retained separately.",
+  "localQualificationRun": 46250952796,
+  "hostShellFixture": true,
+  "browserEngines": [
+    "webkit"
+  ]
 }

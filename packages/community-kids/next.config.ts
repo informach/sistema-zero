@@ -7,9 +7,9 @@ import {
   withStudioPythonCsp,
 } from '@sistemazero/core/studio/runtime-csp'
 import {
-  classicShellHostHeaders,
   CLASSIC_SHELL_HOST_PATH,
-} from '@sistemazero/core/studio/classic-shell'
+  classicShellHostHeaders,
+} from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import type { NextConfig } from 'next'
 
 // Raiz do MONOREPO: o file tracing do standalone precisa enxergar o workspace

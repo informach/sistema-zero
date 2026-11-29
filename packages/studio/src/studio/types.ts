@@ -66,10 +66,11 @@ export interface StudioCommonProps {
   previewOriginAdapter?: StudioPlayerOriginAdapter
   requireIsolatedPreview?: boolean
   /**
-   * Casca da prévia do Clássico em outro site (`/v1/classic-shell/1.html` do studio-runtime).
-   * Opcional e desligada por padrão: com ela, o jogo roda num `srcdoc` DENTRO da casca, o que
-   * isola o editor no Firefox (medido). Precisa de COOP/COEP na página do host e da origem do
-   * host na lista da casca. Ignorada quando há `previewOriginAdapter` ou `requireIsolatedPreview`.
+   * Casca canônica do Clássico: URL em outro site (Worker) ou o caminho fixo
+   * /v1/classic-shell/1.html do host para WebKit. O jogo fica em srcdoc opaco dentro dela.
+   * A entrega em outro site conserva o isolamento qualificado do Firefox; a entrega WebKit
+   * preserva o foco do teclado, sem isolamento de CPU. A mesma página/confirmação em ambos.
+   * Ignorada quando há previewOriginAdapter ou requireIsolatedPreview.
    */
   previewShellUrl?: string
   /** Project audio only; independent of the classroom microphone. */

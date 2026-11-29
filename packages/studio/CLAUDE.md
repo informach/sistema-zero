@@ -1,5 +1,23 @@
 # @sistemazero/studio
 
+## LG07 — origem da casca e foco no WebKit (29/11/2026)
+
+A página/executor vem sempre de Core classic-shell. Os layouts usam o user-agent só para
+escolher a entrega: WebKit (também CriOS/FxiOS) recebe o caminho fixo
+/v1/classic-shell/1.html da própria origem; Chromium/Firefox conservam o Worker em outro
+site. WebKit recusa Element.focus na casca de outro domínio sem interação anterior; mudar
+timers não remove a regra. Prova remota 46250229516: bytes idênticos na origem do host,
+foco em 64 ms e ArrowUp nativa/trusted, sem clicar no jogo. Isso não oferece isolamento de CPU
+em WebKit. Não duplicar o script nem criar seletor.
+
+PreviewIframe só aceita a exceção local quando shellUrl é EXATAMENTE esse caminho fixo.
+O validador de URL autoral/publicação continua exigindo outra origem, inclusive em WebKit;
+originAdapter/requireIsolatedPreview continuam prevalecendo. O jogo interno conserva
+sandbox sem allow-same-origin, admissão e gravação canônicas. A rota responde 404 com chave
+desligada e 405 fora de GET/HEAD. CSP de embutimento self e X-Frame-Options SAMEORIGIN ficam
+nessa rota exata; aulas/vídeos não recebem COEP global. Aceite definitivo só com endpoint
+publicado e fonte/CI qualificados; experimento interceptado não substitui isso.
+
 ## LG07 — casca no perfil conectado (29/11/2026)
 
 `PRIVATE_REGIONAL_PROJECT` é a identidade/capacidade de leitura do perfil, fornecida também a

@@ -249,14 +249,14 @@ describe('casca canônica do WebKit na origem do host', () => {
     })
     const documents = await showShell(
       getProjectStorageScope('lg07-webkit'),
-      '/api/studio/classic-shell',
+      '/v1/classic-shell/1.html',
     )
     await waitFor(() => expect(documents.at(-1)).toContain('LG07 WebKit'))
   })
   for (const address of [
     'http://localhost:5173/qualquer-html',
     '/qualquer-html',
-    '/api/studio/classic-shell?document=html',
+    '/v1/classic-shell/1.html?document=html',
   ]) {
     it('não concede confiança a URL local arbitrária: ' + address, async () => {
       shellPreviousURL = window.location.href
