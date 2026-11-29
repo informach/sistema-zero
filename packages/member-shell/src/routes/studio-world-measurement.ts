@@ -46,6 +46,21 @@ function faixa(v: unknown): Faixa | null | undefined {
   return { p50: v.p50, p95: v.p95, maximo: v.maximo }
 }
 
+function conferirCobertura(v: unknown): MedidaRecebida['memoria']['coberturaDeTexturas'] | null {
+  if (!objeto(v) || typeof v.completa !== 'boolean' ||
+      !numero(v.contadas) || !Number.isSafeInteger(v.contadas) ||
+      !(v.alocadas === null || (numero(v.alocadas) && Number.isSafeInteger(v.alocadas))) ||
+      !Array.isArray(v.problemas) || v.problemas.length > 24) return null
+  const problemas: string[] = []
+  for (const problema of v.problemas) {
+    const t = texto(problema, 120)
+    if (!t) return null
+    problemas.push(t)
+  }
+  if (v.completa && (v.alocadas === null || v.contadas !== v.alocadas || problemas.length > 0)) return null
+  return { completa: v.completa, contadas: v.contadas, alocadas: v.alocadas, problemas }
+}
+
 /** Confere a forma da medida (a de `medirNoNavegador`, `studio/src/medida/mundoGrande.ts`). */
 export function conferirMedida(v: unknown): MedidaRecebida | null {
   if (!objeto(v)) return null
@@ -79,6 +94,8 @@ export function conferirMedida(v: unknown): MedidaRecebida | null {
     !numero(r.voltas)
   )
     return null
+  const cobertura = m.coberturaDeTexturas === undefined ? undefined : conferirCobertura(m.coberturaDeTexturas)
+  if (cobertura === null || (cobertura?.completa && cobertura.alocadas !== m.texturas)) return null
   const memoria = {
     heapJs: numeroOuNulo(m.heapJs),
     geometrias: numeroOuNulo(m.geometrias),
@@ -128,6 +145,7 @@ export function conferirMedida(v: unknown): MedidaRecebida | null {
       texturas: memoria.texturas ?? null,
       programas: memoria.programas ?? null,
       bytesDeTexturas: m.bytesDeTexturas,
+      ...(cobertura ? { coberturaDeTexturas: cobertura } : {}),
     },
     rota: { pontos: r.pontos, metros: r.metros, voltas: r.voltas },
   }

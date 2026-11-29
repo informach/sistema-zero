@@ -71,7 +71,7 @@ describe('a rota da medida', () => {
 })
 
 /** Uma página falsa do jogo E: duas regiões em fila, um relógio de quadros de 20 ms. */
-function paginaFalsa(opcoes: { lento?: (quadro: number) => number } = {}) {
+function paginaFalsa(opcoes: { lento?: (quadro: number) => number; shader?: boolean } = {}) {
   const global = globalThis as unknown as Record<string, unknown>
   const antes = {
     window: global.window,
@@ -86,7 +86,9 @@ function paginaFalsa(opcoes: { lento?: (quadro: number) => number } = {}) {
     { id: 'r1', nome: 'Vila', caixa: { x0: -128, x1: 0, z0: -64, z1: 64 } },
     { id: 'r2', nome: 'Floresta', caixa: { x0: 0, x1: 128, z0: -64, z1: 64 } },
   ]
-  const mapa = { isTexture: true, image: { width: 64, height: 32 }, generateMipmaps: true }
+  const mapa = { isTexture: true, type: 1009, image: { width: 64, height: 32 }, generateMipmaps: true }
+  const material = opcoes.shader ? {} : { map: mapa, cor: 1 }
+  const handle = {}
   const janela = {
     SZGame3D: {
       setPosition(o: typeof heroi, x: number, y: number, z: number) {
@@ -99,18 +101,22 @@ function paginaFalsa(opcoes: { lento?: (quadro: number) => number } = {}) {
       cena: {
         scene: {
           traverse(f: (o: unknown) => void) {
-            f({ material: { map: mapa, cor: 1 } })
-            f({ material: [{ map: mapa }] })
+            f({ material })
+            f({ material: [material] })
           },
         },
         renderer: {
+          properties: { get(o: unknown) {
+            return o === mapa ? { __webglTexture: handle } :
+              o === material ? { uniforms: { mcnSolo: { value: mapa } } } : {}
+          } },
           getContext: () => ({
             getExtension: () => ({ UNMASKED_RENDERER_WEBGL: 1 }),
             getParameter: () => 'Placa de Teste',
           }),
           info: {
             render: { calls: 7, triangles: 1000 },
-            memory: { geometries: 3, textures: 2 },
+            memory: { geometries: 3, textures: 1 },
             programs: [1, 2],
           },
         },
@@ -180,10 +186,35 @@ describe('a medida na página', () => {
     expect(medida.memoria).toEqual({
       heapJs: null,
       geometrias: 3,
-      texturas: 2,
+      texturas: 1,
       programas: 2,
-      bytesDeTexturas: Math.round(64 * 32 * 4 * (4 / 3)),
+      bytesDeTexturas: 10924,
+      coberturaDeTexturas: { completa: true, contadas: 1, alocadas: 1, problemas: [] },
     })
+  })
+
+
+  test('conta o solo nos uniforms compilados na função enviada à página', async () => {
+    const pagina = paginaFalsa({ shader: true })
+    restaurar = pagina.restaurar
+    const medida = (await new Function(
+      `return ${codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 })}`,
+    )()) as MedidaDoMundo
+    expect(medida.memoria.bytesDeTexturas).toBe(10924)
+    expect(medida.memoria.coberturaDeTexturas).toEqual({ completa: true, contadas: 1, alocadas: 1, problemas: [] })
+  })
+
+
+  test('as ajudantes da medida conservam suas chaves após minificação do host', async () => {
+    const pagina = paginaFalsa({ shader: true })
+    restaurar = pagina.restaurar
+    const build = await Bun.build({ entrypoints: [new URL('./mundoGrande.ts', import.meta.url).pathname], target: 'browser', minify: true, write: false })
+    if (!build.success || !build.outputs[0]) throw new Error('Não compilou o medidor: ' + build.logs.join('\n'))
+    const source = await build.outputs[0].text()
+    const modulo = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'))
+    const medida = await new Function('return ' + modulo.codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 }))()
+    expect(medida.memoria.bytesDeTexturas).toBe(10924)
+    expect(medida.memoria.coberturaDeTexturas.completa).toBe(true)
   })
 
   test('os quadros lentos depois de entrar numa região aparecem na entrada', async () => {

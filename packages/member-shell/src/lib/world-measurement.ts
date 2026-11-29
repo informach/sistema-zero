@@ -28,6 +28,13 @@ export interface MedidaRecebida {
     texturas: number | null
     programas: number | null
     bytesDeTexturas: number
+    /** Ausente nos recibos anteriores: cobertura desconhecida, nunca aceite implícito. */
+    coberturaDeTexturas?: {
+      completa: boolean
+      contadas: number
+      alocadas: number | null
+      problemas: string[]
+    }
   }
   rota: { pontos: number; metros: number; voltas: number }
 }
@@ -81,10 +88,14 @@ export function aceiteDaMedida(m: MedidaRecebida): ItemDoAceite[] {
       ok: m.triangulos ? m.triangulos.p95 <= 400_000 : null,
     },
     {
-      nome: 'Texturas na placa de vídeo',
-      valor: `${um(m.memoria.bytesDeTexturas / MIB)} MiB`,
-      meta: 'até 96 MiB',
-      ok: m.memoria.bytesDeTexturas <= 96 * MIB,
+      nome: 'Texturas ao final (estimativa lógica)',
+      valor: m.memoria.coberturaDeTexturas?.completa
+        ? `${um(m.memoria.bytesDeTexturas / MIB)} MiB`
+        : 'contagem incompleta',
+      meta: 'até 96 MiB; não mede pico ou VRAM física',
+      ok: m.memoria.coberturaDeTexturas?.completa
+        ? m.memoria.bytesDeTexturas <= 96 * MIB
+        : null,
     },
     {
       nome: 'Memória do JavaScript',

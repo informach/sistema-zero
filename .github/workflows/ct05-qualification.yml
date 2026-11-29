@@ -1,0 +1,68 @@
+name: CT05 medidor canônico de texturas
+on:
+  push:
+    branches: ['fix/ct05-medidor-texturas-20261129']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: oven-sh/setup-bun@v2
+        with: {bun-version: '1.3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - name: Reproduzir solo omitido no medidor publicado
+        run: |
+          mkdir -p .cache/ct05
+          target=packages/studio/src/medida/mundoGrande.ts
+          cp "$target" .cache/ct05/medidor-candidato.ts
+          trap 'cp .cache/ct05/medidor-candidato.ts "$target"' EXIT
+          git show f45209fca800525e6e819ce1102ead68dc14278d:"$target" > "$target"
+          if bun --no-env-file test ./packages/studio/src/medida/mundoGrande.test.ts -t 'conta o solo nos uniforms' > .cache/ct05/red.log 2>&1; then
+            echo 'O medidor antigo passou inesperadamente'
+            exit 1
+          fi
+          cp .cache/ct05/medidor-candidato.ts "$target"
+          trap - EXIT
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const log=fs.readFileSync('.cache/ct05/red.log','utf8').replace(/\u001b\[[0-9;]*m/g,'');
+          assert.match(log,/Expected:\s*10924[\s\S]*Received:\s*0/);
+          fs.writeFileSync('.cache/ct05/red-qualified.json',JSON.stringify({source:'f45209fca800525e6e819ce1102ead68dc14278d',expected:10924,observed:0})+'\n');
+          NODE
+      - name: Contagem e código enviado à página
+        run: bun --no-env-file test ./packages/studio/src/medida 2>&1 | tee .cache/ct05/studio.log
+      - name: Recibo, autorização e aceite sem falsos zeros
+        working-directory: packages/member-shell
+        run: bun --no-env-file test ./tests/studio-world-measurement.test.ts 2>&1 | tee ../../.cache/ct05/host.log
+      - name: Formatação e análise das fontes alteradas
+        run: |
+          status=0
+          bunx biome check --write packages/studio/src/medida/texturas.ts packages/studio/src/medida/texturas.test.ts packages/studio/src/medida/mundoGrande.ts packages/studio/src/medida/mundoGrande.test.ts packages/member-shell/src/lib/world-measurement.ts packages/member-shell/src/routes/studio-world-measurement.ts packages/member-shell/tests/studio-world-measurement.test.ts || status=$?
+          git diff --binary > .cache/ct05/formatter.patch
+          test "$status" = 0
+          test ! -s .cache/ct05/formatter.patch
+      - name: Tipos dos produtores e consumidores
+        if: success() || failure()
+        run: |
+          bun run --cwd packages/studio typecheck 2>&1 | tee .cache/ct05/studio-types.log
+          bun run --cwd packages/member-shell typecheck 2>&1 | tee .cache/ct05/host-types.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct05-qualification-${{ github.run_id }}
+          path: .cache/ct05
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
