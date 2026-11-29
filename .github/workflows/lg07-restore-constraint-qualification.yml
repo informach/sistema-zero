@@ -1,0 +1,297 @@
+name: LG07 restore constraint red-green and complete DB qualification
+on:
+  push:
+    branches:
+      - ops/lg07-institutions-types-20261129
+    paths:
+      - .github/workflows/lg07-restore-constraint-qualification.yml
+permissions:
+  contents: read
+jobs:
+  red-old-ordinal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: members_restore_red_ci
+        ports:
+          - 55432:5432
+        options: --health-cmd "pg_isready -U postgres -d members_restore_red_ci"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/members_restore_red_ci
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: c4f4f76b06f2bc51af1cf099412e3e00988d7e55
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Reproduce old occupied ordinal with the production partial unique index
+        run: |
+          node --input-type=module <<'LG07_RESTORE_RED'
+          import fs from 'node:fs';
+          import { spawnSync } from 'node:child_process';
+          import assert from 'node:assert/strict';
+          const filename='packages/members/tests/db/studio-submission-restore.test.ts';
+          let source=fs.readFileSync(filename,'utf8');
+          assert.ok(source.includes("values (${outroBloco}, ${lessonId}, 'studio', 3,"));
+          const anchor="    await conn.sql.unsafe(\n      'create unique index if not exists studio_submissions_user_block_uq";
+          assert.ok(source.includes(anchor));
+          const ddl="    await conn.sql.unsafe('alter table members.lesson_blocks add column if not exists archived_at timestamptz')\n"+"    await conn.sql.unsafe('create unique index if not exists lesson_blocks_lesson_sort_order_uq on members.lesson_blocks (lesson_id, sort_order) where archived_at is null')\n";
+          fs.writeFileSync(filename,source.replace(anchor,ddl+anchor));
+          const r=spawnSync('bun',['test','tests/db/studio-submission-restore.test.ts','-t','herda o account_id'],{cwd:'packages/members',env:process.env,encoding:'utf8',maxBuffer:4e6});
+          const log=(r.stdout??'')+(r.stderr??'');
+          process.stdout.write(log);
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/restore-constraint-red.log',log);
+          assert.ok(r.status!==null&&r.status!==0,'Old fixture must fail with the real active-block constraint');
+          assert.ok(log.includes('lesson_blocks_lesson_sort_order_uq')&&log.includes('23505')&&log.includes('1 fail'),'Unexpected failure mechanism');
+          console.log('RESTORE_DUPLICATE_ORDINAL_REPRODUCED');
+          LG07_RESTORE_RED
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg07-restore-constraint-red-${{ github.run_id }}
+          path: ${{ runner.temp }}/restore-constraint-red.log
+          if-no-files-found: warn
+          retention-days: 7
+  complete-canonical-databases:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      marketing-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review
+        ports:
+          - 15439:5432
+        options: --health-cmd "pg_isready -U postgres -d marketing_review"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+      engagement-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review
+        ports:
+          - 15465:5432
+        options: --health-cmd "pg_isready -U postgres -d marketing_review"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+      fiscal-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+          - 55432:5432
+        options: --health-cmd "pg_isready -U postgres -d sistemazero" --health-interval
+          10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ba43f5c79f6580ca1a125104427f210e0dc57634
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: bun install --frozen-lockfile
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix
+          packages/studio-runtime/runtime
+      - name: Prepare signed Ubuntu sources
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Preparar testes de mídia das oficinas
+        working-directory: packages/live-recorder
+        run: >
+          sudo apt-get update
+
+          # Speech models and GPU driver recommendations are not used by these
+          tests.
+
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+          bunx playwright install --with-deps chromium
+
+          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do
+          sistema.
+
+          # Autorizar somente o Chromium instalado pelo Playwright mantém seu
+          sandbox ativo.
+
+          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
+
+          abi <abi/4.0>,
+
+          include <tunables/global>
+
+          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome"
+          flags=(unconfined) {
+            userns,
+          }
+
+          profile sistemazero-playwright-headless
+          "$HOME/.cache/ms-playwright/**/chrome-headless-shell"
+          flags=(unconfined) {
+            userns,
+          }
+
+          EOF
+
+          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
+      - name: Preparar navegadores das provas de persistência do Studio
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Testes DB fiscal (Postgres real)
+        run: cd packages/fiscal && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+      - name: Criar bancos descartáveis de Payments e Messaging
+        run: >
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres
+          -v ON_ERROR_STOP=1 -c "CREATE DATABASE payments_financial_ci"
+
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres
+          -v ON_ERROR_STOP=1 -c "CREATE DATABASE messaging_recovery_ci_test"
+      - name: Testes DB payments (Postgres real)
+        working-directory: packages/payments
+        run: bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/payments_financial_ci
+      - name: Testes DB messaging (Postgres real)
+        working-directory: packages/messaging
+        run: bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/messaging_recovery_ci_test
+      - name: Criar banco descartável para upgrade das aulas
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE sz_aulas_qa_ci"
+      - name: Criar banco descartável para ledger e revisões do Studio
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE studio_pro_review"
+      - name: Criar banco descartável para entregas e builder Python
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE sz_gallery_qa_ci"
+      - name: Criar banco descartável para a migração de linguagem do Zappy
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE studio_test_zappy_135"
+      - name: Entregas e autorizações Python com PostgreSQL real
+        working-directory: packages/members
+        run: >
+          # A primeira prova aplica o histórico real antes das provas do
+          builder.
+
+          bun test ./tests/db/gallery-copy.repository.test.ts
+
+          bun test ./tests/db/python-builder-authorization.test.ts
+
+          bun test ./tests/integration/python-builder-ack.test.ts
+        env:
+          GALLERY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_gallery_qa_ci
+          STUDIO_BUILDER_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_gallery_qa_ci
+      - name: Testes DB members (Postgres real)
+        run: cd packages/members && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+          LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
+          PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
+          STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
+          STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
+          ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
+          KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
+          ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
+          KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
+          CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
+          CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
+          MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
+          MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
+          MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
+          PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
+          PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
+          PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
+          PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
+          PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
+          STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
+          COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
+          CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci
+      - name: Pensa integrado com API e PostgreSQL reais
+        working-directory: packages/pensa
+        run: |
+          bun run typecheck:e2e
+          bun run e2e:native
+        env:
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+      - name: Testes DB referrals (Postgres real)
+        run: cd packages/referrals && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+      - name: Criar banco descartável de Instituições
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE institutions_ci"
+      - name: Testes DB institutions (Postgres real)
+        working-directory: packages/institutions
+        run: bun test tests/db
+        env:
+          INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
+          INSTITUTIONS_TEST_DATABASE_REQUIRED: "1"
+      - name: Migração do preço anual (Postgres isolado)
+        working-directory: packages/catalog
+        run: bun test tests/application/annual-price-migration.db.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+      - name: Separação comercial Kids e Adultos (Postgres isolado)
+        run: >
+          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres
+          -v ON_ERROR_STOP=1 -c "CREATE DATABASE catalog_audience_test"
+
+          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres
+          -v ON_ERROR_STOP=1 -c "CREATE DATABASE payments_audience_test"
+
+          bun test --cwd packages/catalog
+          tests/application/catalog-audience.db.test.ts
+
+          bun test --cwd packages/payments tests/db/business-audience.test.ts
+        env:
+          CATALOG_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/catalog_audience_test
+          BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
+      - name: Criar banco descartável do Helpdesk
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE helpdesk_test"
+      - name: Testes DB helpdesk (Postgres real)
+        working-directory: packages/helpdesk
+        run: |
+          bun run db:migrate
+          bun test tests/integration/drizzle-*.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+          HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+      - name: Testes DB marketing (Postgres real)
+        run: |
+          cd packages/marketing
+          bun run db:migrate
+          bun test tests/*.postgres.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
+          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
+          ENGAGEMENT_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15465/marketing_review
+      - name: Criar banco isolado das sessões de autenticação
+        run: PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -v
+          ON_ERROR_STOP=1 -c "CREATE DATABASE marketing_review_tests"
+      - name: Testes DB auth, sessões desktop e navegador (Postgres real)
+        working-directory: packages/auth
+        run: |
+          bun run db:migrate
+          bun test tests/db
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
+      - run: git diff --exit-code
