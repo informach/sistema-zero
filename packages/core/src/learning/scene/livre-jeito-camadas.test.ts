@@ -6,7 +6,7 @@ import {
   escolherPedra,
   paraAFrente,
   paraOFundo,
-  pararPrevia,
+  pararPreviaDaPedra,
   quadro2Detalhes,
   quadro2Inteira,
   quadro2Nada,
@@ -84,7 +84,7 @@ describe('as camadas: o motor', () => {
   test('o mesmo gesto duas vezes não muda nada', () => {
     const aberta = openScene(start)
     // A chama já está no alto e já está escolhida; a Prévia já está parada; o quadro 2 já é igual.
-    for (const gesto of [paraAFrente, escolherChama, pararPrevia, quadro2Nada])
+    for (const gesto of [paraAFrente, escolherChama, pararPreviaDaPedra, quadro2Nada])
       expect(stepScene(start, aberta, gesto)).toBe(aberta)
     for (const gesto of [paraOFundo, reproduzir, quadro2Detalhes]) {
       const uma = jogar([gesto])
@@ -116,9 +116,9 @@ describe('as camadas: o motor', () => {
     // Ligando a Prévia com o quadro 2 mudado, ou mudando o quadro 2 com ela tocando.
     expect(metas(jogar([quadro2Detalhes, reproduzir]))).toEqual(['details-flicker'])
     expect(metas(jogar([reproduzir, quadro2Inteira]))).toEqual(['whole-jumps'])
-    expect(metas(jogar([quadro2Inteira, reproduzir, pararPrevia, quadro2Detalhes]))).toEqual([
-      'whole-jumps',
-    ])
+    expect(metas(jogar([quadro2Inteira, reproduzir, pararPreviaDaPedra, quadro2Detalhes]))).toEqual(
+      ['whole-jumps'],
+    )
   })
 
   test('a legenda conta o gesto, sem a regra', () => {

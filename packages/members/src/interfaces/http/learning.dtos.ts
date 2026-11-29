@@ -30,7 +30,10 @@ import {
   JEITO_CAMADAS_MUDANCAS,
   JEITO_FOLHA_QPS,
   JEITO_FOLHA_QUADROS,
+  JEITO_PIXEL_TAMANHOS,
   JEITO_PUBLICADA_FRASES,
+  JEITO_QUADROS_FPS,
+  JEITO_QUADROS_QUADRO2,
   JEITO_VETOR_CONTORNOS,
   JEITO_VETOR_NUMEROS,
   JEITO_VETOR_PREENCHIMENTOS,
@@ -194,6 +197,26 @@ const SceneActionSchema = t.Union([
   t.Object({ type: t.Literal('jeito-publicada-enter') }),
   t.Object({ type: t.Literal('jeito-publicada-acertar') }),
   t.Object({ type: t.Literal('jeito-publicada-batida') }),
+  // A grade de pixels (Aula 2).
+  t.Object({ type: t.Literal('jeito-pixel-espelho'), on: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-pixel-pintar') }),
+  t.Object({ type: t.Literal('jeito-pixel-limpar') }),
+  t.Object({ type: t.Literal('jeito-pixel-borda'), buraco: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-pixel-balde') }),
+  t.Object({
+    type: t.Literal('jeito-pixel-tamanho'),
+    tamanho: t.Union(JEITO_PIXEL_TAMANHOS.map((v) => t.Literal(v))),
+  }),
+  // Os quadros da animação (Aula 3).
+  t.Object({
+    type: t.Literal('jeito-quadros-quadro2'),
+    quadro2: t.Union(JEITO_QUADROS_QUADRO2.map((v) => t.Literal(v))),
+  }),
+  t.Object({ type: t.Literal('jeito-quadros-tocar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-quadros-fps'),
+    fps: t.Union(JEITO_QUADROS_FPS.map((v) => t.Literal(v))),
+  }),
   // A pedra de vetor (Aula 4).
   t.Object({
     type: t.Literal('jeito-vetor-ponto'),

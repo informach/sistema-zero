@@ -421,8 +421,8 @@ export const CENA_JEITO_VETOR_FORMAS = {
     explain: {
       prompt: 'Com o caminho aberto, por que a pedra ficou sem a cor de dentro?',
       choices: [
-        { id: 'fechada', label: 'A cor de dentro só existe numa forma fechada.' },
         { id: 'apagou', label: 'Abrir o caminho trocou o Preenchimento para Sem cor.' },
+        { id: 'fechada', label: 'A cor de dentro só existe numa forma fechada.' },
       ],
       correctChoiceId: 'fechada',
       explanation:

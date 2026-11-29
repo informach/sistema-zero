@@ -240,6 +240,32 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
   })
 
   test.each([
+    { type: 'jeito-pixel-espelho' },
+    { type: 'jeito-pixel-espelho', on: 'sim' },
+    { type: 'jeito-pixel-borda', buraco: 1 },
+    { type: 'jeito-pixel-tamanho', tamanho: 'grande' },
+    { type: 'jeito-pixel-tamanho' },
+    { type: 'jeito-pixel-inventada' },
+  ])('recusa ação da grade de pixels fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('jeito-pixel-grade', [action as unknown as SceneAction]))).toBe(
+      false,
+    )
+  })
+
+  test.each([
+    { type: 'jeito-quadros-quadro2', quadro2: 'meio' },
+    { type: 'jeito-quadros-quadro2' },
+    { type: 'jeito-quadros-fps', fps: 12 },
+    { type: 'jeito-quadros-fps', fps: '8' },
+    { type: 'jeito-quadros-tocar', on: 'sim' },
+    { type: 'jeito-quadros-inventada' },
+  ])('recusa ação dos quadros da animação fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('jeito-quadros', [action as unknown as SceneAction]))).toBe(
+      false,
+    )
+  })
+
+  test.each([
     { type: 'jeito-vetor-ponto', ponto: 7 },
     { type: 'jeito-vetor-ponto', ponto: '2' },
     { type: 'jeito-vetor-curva' },

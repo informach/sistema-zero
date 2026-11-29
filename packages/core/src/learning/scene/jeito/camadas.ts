@@ -310,13 +310,13 @@ export const CENA_JEITO_CAMADAS = {
         'A chama está no alto da lista Camadas, cobrindo um pedaço da pedra. Se a chama for para o fim da lista, o que aparece?',
       choices: [
         {
-          id: 'atras',
-          label: 'A chama fica atrás da pedra, e a pedra cobre a ponta de baixo da chama',
-        },
-        {
           id: 'frente',
           label: 'A chama continua na frente da pedra',
           shows: 'A chama foi para trás, e a pedra passou a cobrir a ponta de baixo da chama.',
+        },
+        {
+          id: 'atras',
+          label: 'A chama fica atrás da pedra, e a pedra cobre a ponta de baixo da chama',
         },
       ],
       correctChoiceId: 'atras',
@@ -325,12 +325,12 @@ export const CENA_JEITO_CAMADAS = {
     explain: {
       prompt: 'Com a pedra inteira em outro lugar no quadro 2, por que a pedra pulou na Prévia?',
       choices: [
-        { id: 'rapida', label: 'A Prévia ficou rápida demais.' },
         {
           id: 'troca',
           label:
             'A Prévia mostra um quadro e depois o outro, e a pedra está num lugar diferente em cada um.',
         },
+        { id: 'rapida', label: 'A Prévia ficou rápida demais.' },
       ],
       correctChoiceId: 'troca',
       explanation:

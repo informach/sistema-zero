@@ -22,6 +22,14 @@ export const JEITO_PREDICTION_SCENES = {
   'jeito-publicada-antiga': 'Meu Jeito, Aula 8: o Mural depois de mudar o projeto',
   'jeito-republicar': 'Meu Jeito, Aula 8: o Mural depois de publicar de novo',
   'jeito-reinicio': 'Meu Jeito, Aula 8: o Enter na tela do resultado',
+  // Aula 2, "A sua nave em pixel art" (motor `jeito-pixel-grade`).
+  'jeito-espelho': 'Meu Jeito, Aula 2: o espelho lado a lado na asa',
+  'jeito-balde-vaza': 'Meu Jeito, Aula 2: o balde de tinta com um buraco na borda',
+  'jeito-ampliada': 'Meu Jeito, Aula 2: a nave de 32 por 32 ampliada no jogo',
+  // Aula 3, "O motor que pulsa" (motor `jeito-quadros`).
+  'jeito-quadros-iguais': 'Meu Jeito, Aula 3: a Prévia com os dois quadros iguais',
+  'jeito-corpo-mexeu': 'Meu Jeito, Aula 3: a nave inteira para o lado no quadro 2',
+  'jeito-fps-dobro': 'Meu Jeito, Aula 3: a velocidade de 8 para 16 quadros por segundo',
   // Aula 4, "Um asteroide com formas" (motor `jeito-vetor-formas`).
   'jeito-caminho-aberto': 'Meu Jeito, Aula 4: o caminho da pedra aberto',
   'jeito-sem-contorno': 'Meu Jeito, Aula 4: o contorno da pedra em Sem cor',

@@ -55,6 +55,27 @@ export const fraseOriginal: SceneAction = {
 export const publicadaEnter: SceneAction = { type: 'jeito-publicada-enter' }
 export const publicadaAcertar: SceneAction = { type: 'jeito-publicada-acertar' }
 export const publicadaBatida: SceneAction = { type: 'jeito-publicada-batida' }
+/* ── jeito-pixel-grade (Aula 2) ───────────────────────────────────────────────────────────────── */
+export const espelhoLigado: SceneAction = { type: 'jeito-pixel-espelho', on: true }
+export const espelhoDesligado: SceneAction = { type: 'jeito-pixel-espelho', on: false }
+export const pintarAsa: SceneAction = { type: 'jeito-pixel-pintar' }
+export const limparGrade: SceneAction = { type: 'jeito-pixel-limpar' }
+export const abrirBuraco: SceneAction = { type: 'jeito-pixel-borda', buraco: true }
+export const fecharBuraco: SceneAction = { type: 'jeito-pixel-borda', buraco: false }
+export const baldeDeTinta: SceneAction = { type: 'jeito-pixel-balde' }
+export const tamanhoDoJogo: SceneAction = { type: 'jeito-pixel-tamanho', tamanho: 'jogo' }
+export const tamanhoDoDesenho: SceneAction = { type: 'jeito-pixel-tamanho', tamanho: 'desenho' }
+
+/* ── jeito-quadros (Aula 3) ───────────────────────────────────────────────────────────────────── */
+export const quadrosIguais: SceneAction = { type: 'jeito-quadros-quadro2', quadro2: 'igual' }
+export const mudarSoOFogo: SceneAction = { type: 'jeito-quadros-quadro2', quadro2: 'fogo' }
+export const mudarANaveInteira: SceneAction = { type: 'jeito-quadros-quadro2', quadro2: 'corpo' }
+export const tocarPrevia: SceneAction = { type: 'jeito-quadros-tocar', on: true }
+export const pararPrevia: SceneAction = { type: 'jeito-quadros-tocar', on: false }
+export const fps4: SceneAction = { type: 'jeito-quadros-fps', fps: 4 }
+export const fps8: SceneAction = { type: 'jeito-quadros-fps', fps: 8 }
+export const fps16: SceneAction = { type: 'jeito-quadros-fps', fps: 16 }
+
 /* ── jeito-vetor-formas (Aula 4) ──────────────────────────────────────────────────────────────── */
 export const ponto2: SceneAction = { type: 'jeito-vetor-ponto', ponto: 2 }
 export const ponto3: SceneAction = { type: 'jeito-vetor-ponto', ponto: 3 }
@@ -84,7 +105,7 @@ export const quadro2Nada: SceneAction = { type: 'jeito-camadas-quadro2', mudanca
 export const quadro2Detalhes: SceneAction = { type: 'jeito-camadas-quadro2', mudanca: 'detalhes' }
 export const quadro2Inteira: SceneAction = { type: 'jeito-camadas-quadro2', mudanca: 'inteira' }
 export const reproduzir: SceneAction = { type: 'jeito-camadas-previa', on: true }
-export const pararPrevia: SceneAction = { type: 'jeito-camadas-previa', on: false }
+export const pararPreviaDaPedra: SceneAction = { type: 'jeito-camadas-previa', on: false }
 
 export const CAMINHOS_DO_JEITO: Record<JeitoSceneId, SceneAction[]> = {
   // A imagem simples, o Quadro 32, o 16, o 32 de novo e Animar, e a caixa em dois desenhos.
@@ -123,6 +144,17 @@ export const CAMINHOS_DO_JEITO: Record<JeitoSceneId, SceneAction[]> = {
     publicadaBatida,
     publicadaEnter,
   ],
+  // O espelho e a asa, o balde na forma fechada, o buraco e o balde de novo, e o tamanho do jogo.
+  'jeito-pixel-grade': [
+    espelhoLigado,
+    pintarAsa,
+    baldeDeTinta,
+    abrirBuraco,
+    baldeDeTinta,
+    tamanhoDoJogo,
+  ],
+  // A Prévia com os quadros iguais, o fogo e a nave inteira com ela tocando, e a velocidade dobrada.
+  'jeito-quadros': [tocarPrevia, mudarSoOFogo, mudarANaveInteira, fps16],
   // O ponto 2 em curva, o caminho aberto e fechado, as duas cores e a pedra ampliada.
   'jeito-vetor-formas': [
     ponto2,
@@ -181,6 +213,26 @@ export const CAMINHOS_LIVRES_JEITO: Partial<Record<SceneId, SceneAction[]>> = {
     ...Array.from({ length: 20 }, () => publicadaAcertar),
     publicadaEnter,
   ],
+  // Na ordem do Zappy, com uma asa pintada SEM o espelho antes (a cópia aparece ao ligar e pintar).
+  'jeito-pixel-grade': [
+    pintarAsa,
+    espelhoLigado,
+    pintarAsa,
+    baldeDeTinta,
+    abrirBuraco,
+    baldeDeTinta,
+    tamanhoDoJogo,
+  ],
+  // Na ordem do Zappy, parando a Prévia entre os testes e trocando a velocidade com o fogo tocando.
+  'jeito-quadros': [
+    tocarPrevia,
+    pararPrevia,
+    mudarSoOFogo,
+    tocarPrevia,
+    mudarANaveInteira,
+    mudarSoOFogo,
+    fps16,
+  ],
   // Na ordem do Zappy, com o Contorno trocado antes do Preenchimento e a Prévia parada no meio.
   'jeito-vetor-formas': [
     ponto3,
@@ -198,7 +250,7 @@ export const CAMINHOS_LIVRES_JEITO: Partial<Record<SceneId, SceneAction[]>> = {
     paraOFundo,
     quadro2Detalhes,
     reproduzir,
-    pararPrevia,
+    pararPreviaDaPedra,
     quadro2Inteira,
     reproduzir,
   ],

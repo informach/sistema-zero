@@ -16,6 +16,12 @@ export const JEITO_SCENE_IDS = [
   'jeito-aparencia-regra',
   // Aula 8, "Teste e compartilhe": a cópia do Mural, a mudança que não chega e a partida inteira.
   'jeito-versao-publicada',
+  // Aula 2, "A sua nave em pixel art": o Espelho lado a lado, o Balde de tinta numa forma fechada e
+  // numa com buraco, e a nave de 32 × 32 no tamanho do jogo.
+  'jeito-pixel-grade',
+  // Aula 3, "O motor que pulsa": os dois quadros da animação (iguais, só o fogo, a nave inteira) e a
+  // velocidade da Prévia.
+  'jeito-quadros',
   // Aula 4, "Um asteroide com formas": a pedra de vetor, com pontos, curvas, o caminho aberto, o
   // preenchimento e o contorno e a pedra ampliada.
   'jeito-vetor-formas',

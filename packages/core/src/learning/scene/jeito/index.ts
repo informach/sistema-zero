@@ -14,6 +14,14 @@ import {
 } from './folha-quadros'
 import { GUIA_JEITO_FOLHA_QUADROS } from './folha-quadros-guia'
 import { isJeitoSceneId, JEITO_SCENE_IDS, type JeitoSceneId } from './ids'
+import {
+  CENA_JEITO_PIXEL_GRADE,
+  type JeitoPixelGradeAction,
+  type SceneJeitoPixelGrade,
+} from './pixel-grade'
+import { GUIA_JEITO_PIXEL_GRADE } from './pixel-grade-guia'
+import { CENA_JEITO_QUADROS, type JeitoQuadrosAction, type SceneJeitoQuadros } from './quadros'
+import { GUIA_JEITO_QUADROS } from './quadros-guia'
 import type { JeitoCena, JeitoObserva } from './tipos'
 import {
   CENA_JEITO_VERSAO_PUBLICADA,
@@ -62,6 +70,8 @@ export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
   jeitoAparenciaRegra: SceneJeitoAparenciaRegra
   jeitoVersaoPublicada: SceneJeitoVersaoPublicada
+  jeitoPixelGrade: SceneJeitoPixelGrade
+  jeitoQuadros: SceneJeitoQuadros
   jeitoVetorFormas: SceneJeitoVetorFormas
   jeitoCamadas: SceneJeitoCamadas
 }
@@ -71,6 +81,8 @@ export type JeitoSceneAction =
   | JeitoFolhaQuadrosAction
   | JeitoAparenciaRegraAction
   | JeitoVersaoPublicadaAction
+  | JeitoPixelGradeAction
+  | JeitoQuadrosAction
   | JeitoVetorFormasAction
   | JeitoCamadasAction
 
@@ -79,6 +91,8 @@ export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
   'jeito-aparencia-regra': { ...CENA_JEITO_APARENCIA_REGRA, guia: GUIA_JEITO_APARENCIA_REGRA },
   'jeito-versao-publicada': { ...CENA_JEITO_VERSAO_PUBLICADA, guia: GUIA_JEITO_VERSAO_PUBLICADA },
+  'jeito-pixel-grade': { ...CENA_JEITO_PIXEL_GRADE, guia: GUIA_JEITO_PIXEL_GRADE },
+  'jeito-quadros': { ...CENA_JEITO_QUADROS, guia: GUIA_JEITO_QUADROS },
   'jeito-vetor-formas': { ...CENA_JEITO_VETOR_FORMAS, guia: GUIA_JEITO_VETOR_FORMAS },
   'jeito-camadas': { ...CENA_JEITO_CAMADAS, guia: GUIA_JEITO_CAMADAS },
 }
@@ -91,6 +105,10 @@ export * from './folha-quadros'
 export * from './folha-quadros-guia'
 export * from './ids'
 export * from './partida-nave'
+export * from './pixel-grade'
+export * from './pixel-grade-guia'
+export * from './quadros'
+export * from './quadros-guia'
 export type { JeitoCena, JeitoObserva } from './tipos'
 export * from './versao-publicada'
 export * from './versao-publicada-guia'

@@ -3,6 +3,8 @@ import type { ComponentType } from 'react'
 import { LivreJeitoAparenciaRegra } from './jeito-aparencia-regra'
 import { LivreJeitoCamadas } from './jeito-camadas'
 import { LivreJeitoFolhaQuadros } from './jeito-folha-quadros'
+import { LivreJeitoPixelGrade } from './jeito-pixel-grade'
+import { LivreJeitoQuadros } from './jeito-quadros'
 import { LivreJeitoVersaoPublicada } from './jeito-versao-publicada'
 import { LivreJeitoVetorFormas } from './jeito-vetor-formas'
 
@@ -14,6 +16,8 @@ export const TELAS_LIVRES_DO_JEITO: Readonly<Record<JeitoSceneId, ComponentType>
   'jeito-folha-quadros': LivreJeitoFolhaQuadros,
   'jeito-aparencia-regra': LivreJeitoAparenciaRegra,
   'jeito-versao-publicada': LivreJeitoVersaoPublicada,
+  'jeito-pixel-grade': LivreJeitoPixelGrade,
+  'jeito-quadros': LivreJeitoQuadros,
   'jeito-vetor-formas': LivreJeitoVetorFormas,
   'jeito-camadas': LivreJeitoCamadas,
   // ⭐ A próxima cena `jeito-*` AQUI.
