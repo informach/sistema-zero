@@ -60,3 +60,8 @@ Auxiliar 46306415376/dac9 terminou success nos quatro grupos (14 pacotes). Os 11
 CI ed7 concluiu: falha esperada Kids/Admin anterior ao dac9, e falha nova no teste de calendário financeiro que não declarava fundingBusy:false da projeção011. Corrigida apenas expectativa exata, sem mudar implementação. SQL focal do arquivo completo passou9/0/21, log .tmp/ci-fix011-subscription-billing.log. Novo CI1fb está ativo, antecede esse ajuste de teste e poderá reproduzir a mesma falha; não cancelar. Disparar correção/acompanhar versão seguinte.
 
 Durante a gravação, C: chegou a0bytes; somente issue011 foi truncada. A versão integral foi restaurada deHEAD e conferida; nenhuma perda de código. Log global de12MB transferido sem perda para D:/sistema-zero-review-fase1-20261129-evidencias/ci-ed7-global.log, fora doGit. Depois a unidade voltou a ter espaço. Não alterar caches globais ou trabalho de outras frentes. Banco descartável próprio foi reiniciado para a provaSQL9/0; encerrar no fechamento.
+
+
+## Sintaxe do leitor documental
+
+O CI1fb parou no lint por cor CSS inválida no leitorHTML: formatador de prosa inseriu espaço em e9af35. Corrigido na fonte; o HTML montado agora é escrito sem revisão textual sobre CSS/JS. A regra genérica de parágrafos precede a específica; Biome focado dos quatro artefatosHTML/JSON fica no verificadorleve. Regeneração/verificação passou21tarefas/89caminhos, Biome4/4limpo e navegador820semoverflow,21cartões, foco3pxrgb233/175/53. Esses são documentos, não aplicativos. NovoCI final deve incluir essa correção e o testeSQLb5. Não cancelarjobsativos.

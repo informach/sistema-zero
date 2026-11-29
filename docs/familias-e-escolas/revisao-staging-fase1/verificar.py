@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,4 +35,8 @@ for package in ['auth', 'institutions', 'hub', 'payments']:
     entries = json.loads((migrations / 'meta/_journal.json').read_text(encoding='utf-8'))['entries']
     assert all(a['when'] < b['when'] for a, b in zip(entries, entries[1:])), package
     assert all((migrations / f"{entry['tag']}.sql").exists() for entry in entries), package
-print('Adendo válido:21 tarefas, contratos/rastreabilidade preservados,89 caminhos e links conferidos.')
+subprocess.run([
+    'bun', str(ROOT / 'node_modules/@biomejs/biome/bin/biome'), 'check',
+    *[str(HERE / name) for name in ['index.html', 'matriz-fase1.json', 'inventario-lotes.json', 'evidencias.json']],
+], check=True, cwd=ROOT)
+print('Adendo válido:21 tarefas, contratos/rastreabilidade preservados,89 caminhos, links e sintaxe HTML/JSON conferidos.')

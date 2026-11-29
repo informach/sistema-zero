@@ -2,7 +2,7 @@
   "version": "1.0",
   "scope": "Levantamento sobre staging; não é implementação da fase 1",
   "reviewBase": "becc5f75f6099e5795555d1204afce04ca7bf6c6",
-  "inspectedHead": "dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b",
+  "inspectedHead": "b5ccf4c9db93c18320e1ad90d8c9b537a879c366",
   "sourcePlanBaseline": {
     "ref": "origin/main",
     "commit": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
