@@ -1,5 +1,38 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Conjuntos de aulas, tarefa e plano combinado (29/11/2026, Famílias e Escolas, lote 18)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md` (seção 9).
+- **Config real** (`gateway.config.ts`, molde da autoria dos cursos, ao lado de
+  `members-admin-lessons-*`): `members-admin-lesson-sets-read` (GET `/members/admin/lesson-sets/*`,
+  `TEAM_ROLES`, 300/min) e `members-admin-lesson-sets-write` (POST, PATCH, DELETE, mesmo curinga,
+  `TEAM_ADMIN_ROLES`, 120/min, `SMALL_JSON_BODY_BYTES`, `audit: {}`), as duas com
+  `membersInternalTransforms`. O curinga cobre a lista e a criação (cauda vazia), o literal
+  `courses` e o `:id`; o literal `lesson-sets` não colide com `lessons/*`. Sobem para a produção
+  (a tela "Conjuntos" do Admin).
+- **Módulo das instituições** (`institutions-routes.ts`; sem `INSTITUTIONS_URL`, nada disso existe):
+  - o espaço, molde `espaco`/`escritaDoEspaco` (JWT de conta ativa, sem papel; o serviço confere
+    o vínculo do `x-auth-institutions`): `institutions-space-assignments-options` (GET
+    `/institutions/space/:institutionId/assignments/options`, 15 s), `-assignments-list` (GET
+    `…/assignments`), `-assignment-get` (GET `…/:assignmentId`, 15 s), `-assignment-create` (POST
+    `…/assignments`, 8 KB, 20/min, 20 s), `-assignment-update` (PATCH `…/:assignmentId`, 4 KB,
+    20 s, porque mudar o rascunho encadeia o auth e o members), `-assignment-pass` e `-assignment-end` (POST `…/:assignmentId/pass|end`, 20 s). As
+    escritas têm trilha. O literal `options` vence o `:assignmentId` no GET.
+  - a equipe: `institutions-admin-assignments-get` (GET `/institutions/admin/institutions/:id/assignments`,
+    `leituraDaEquipe`, 120/min), sem colidir com `courtesy`, `mural` e `people`.
+  - as leituras internas do members (`leituraDoMembers`: `service: 'members'`, HMAC só do
+    consumidor `institutions`, o `membersTransforms`): `members-internal-lesson-sets-list` (GET
+    `/members/internal/lesson-sets`, 300/min), `members-internal-lesson-set-get` (GET `…/:id`,
+    300/min) e `members-internal-lesson-evidence` (POST `/members/internal/lesson-evidence`, 16 KB,
+    600/min por principal, o agregado do serviço, `timeoutMs: 10_000`). As três entraram em
+    `INSTITUTIONS_CONSUMER_ROUTE_IDS`.
+- **`kids-access-policy.ts` não muda:** `/institutions/space/*` já é fechado aos dois, e os
+  segmentos `admin` e `internal` são sempre negados (também em maiúsculas, `//` e `%69`).
+- Testes: o bloco do lote 18 em `tests/unit/institutions-config.test.ts` (papéis, limites, corpos,
+  prazos, o token do members nas internas, o consumidor, a política Kids e as requisições: só o
+  `institutions` lê as evidências; o espaço leva o vínculo do token), `tests/unit/route-registry.test.ts`
+  (as colisões, real + módulo) e `tests/unit/kids-access-policy.test.ts`.
+
 ## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seção 11).

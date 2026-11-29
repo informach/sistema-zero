@@ -408,3 +408,45 @@ test('bloco de Molda da aula: a política trata a entrega do modelo como a do de
     )
   }
 })
+
+test('Famílias e Escolas, lote 18: a tarefa, o plano e os conjuntos ficam fora do Kids', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const tarefa = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const espaco = `/institutions/space/${id}/assignments`
+  // O espaço (a API de quem passa a tarefa), a autoria dos conjuntos no Admin e as leituras
+  // internas do members: fechados para os dois, em qualquer método e em caminho torto.
+  for (const path of [
+    espaco,
+    `${espaco}/options`,
+    `${espaco}/${tarefa}`,
+    `${espaco}/${tarefa}/pass`,
+    `${espaco}/${tarefa}/end`,
+    `/institutions/admin/institutions/${id}/assignments`,
+    '/members/admin/lesson-sets',
+    '/members/admin/lesson-sets/courses',
+    `/members/admin/lesson-sets/${id}`,
+    '/members/internal/lesson-sets',
+    `/members/internal/lesson-sets/${id}`,
+    '/members/internal/lesson-evidence',
+    '/Members/Admin/lesson-sets',
+    '/members//internal/lesson-evidence',
+    '/members/%69nternal/lesson-sets',
+    `/institutions//space/${id}/assignments`,
+  ]) {
+    for (const method of ['GET', 'POST', 'PATCH', 'DELETE']) {
+      expect({ path, method, pai: kidsMayAccess(parent, path, method, 'pai') }).toEqual({
+        path,
+        method,
+        pai: false,
+      })
+      expect({ path, method, crianca: kidsMayAccess(student, path, method, 'crianca') }).toEqual({
+        path,
+        method,
+        crianca: false,
+      })
+    }
+  }
+  // A política não mudou: a criança segue nas aulas e o responsável nas inscrições.
+  expect(kidsMayAccess(student, '/members/courses', 'GET', 'crianca')).toBe(true)
+  expect(kidsMayAccess(parent, '/institutions/enrollments', 'GET', 'pai')).toBe(true)
+})

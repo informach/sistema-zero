@@ -1,5 +1,54 @@
 # CLAUDE.md — @sistemazero/core
 
+## Conjuntos de aulas e o motor de tarefa e plano (29/11/2026, Famílias e Escolas, lote 18)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2 a 5, 12 e 14.3 (nomes e
+assinaturas de lá; o members, o `institutions`, a borda e o Admin programam contra eles).
+- Subpath novo **`@sistemazero/core/lesson-sets`** (registrado no `package.json`). ⚠️ Sem zod: o
+  Admin importa VALORES no navegador. Só `../skills` e o TIPO `LessonSection` de `../learning` (o
+  teste lê o arquivo). `LESSON_SET_STATUSES` vira CHECK no members (o publicado se lê "Em uso").
+  `parseLessonSetInput` (sobrecarga por modo; frases em `LESSON_SET_INPUT_ISSUES`; nome contado
+  como o `char_length`), `lessonSetStatusTransitionIssue` (o mesmo estado devolve `null`),
+  `lessonSetSuggestedTitle` (sempre cabe em 120), `lessonSetSkills` (partes e objetivos; empate
+  pela ordem de `SKILL_IDS`), `lessonSetSummary`, `lessonSetIssueText` e, acréscimos,
+  `lessonSetIssuesFor`, `lessonSetUsable`, `lessonSetLessonLabel`, `LESSON_SET_ADMIN_TEXTS` (12.1)
+  e `LESSON_SET_STATE_ISSUES`.
+- Evidências: `parseLessonEvidenceRequest` (uuids minúsculos, sem repetir, tetos 12 e 60; `until`
+  ausente ou no futuro = agora, só ISO com fuso) e `parseLessonEvidenceResponse`, a guarda do
+  `institutions`: perfil ou aula não pedidos, repetidos ou faltando = `null`; fora de ordem volta na
+  ordem pedida; remonta campo a campo (campo a mais nunca passa adiante).
+- `src/institutions/assignments.ts`, reexportado no FIM do `index.ts` junto do `walls.ts`. ⚠️ Só
+  importa TIPOS do `./index`. Listas que viram CHECK no `institutions`: `ASSIGNMENT_KINDS`,
+  `_STATUSES`, `_END_REASONS` e, acréscimos, `_OPEN_STATUSES` (o único do plano aberto) e
+  `ASSIGNMENT_LIST_STATES` (o `?state=`).
+- Datas (regra 81): `assignmentDayStart` = 00:00 de São Paulo do dia; `assignmentDueAt` = 00:00 do
+  dia SEGUINTE (exclusivo); acréscimos `assignmentDueDay` (o dia que a tela mostra) e
+  `assignmentReviewDue`; `assignmentWeekStart` = segunda 00:00 de São Paulo.
+- Réguas: `parseAssignmentInput` (frases da 12.3 em `ASSIGNMENT_INPUT_ISSUES`; o plano é de UMA
+  criança também no rascunho, porque o banco guarda `plan_profile_id`; os campos do plano numa
+  tarefa são ignorados; a nota sem a grade devolve `ASSIGNMENT_GRADING_NOT_ALLOWED_MESSAGE`, que o
+  serviço compara por igualdade para o 409), `parseAssignmentPatch` (a tabela da 4.6, `state: true`
+  com `ASSIGNMENT_STATE_ISSUES`; acréscimo `ctx.currentStartsAt` para comparar a entrega com o
+  começo guardado do rascunho) e, acréscimo, `assignmentPassCheck` (passar o rascunho: o começo
+  nunca antes de agora).
+- Fatos (regras 76, 77, 82 e 85): `assignmentRecipientFacts` só conta aula do RETRATO que a
+  evidência traz `available`; data depois de `until` é ignorada; `lessonsDoneAt` e
+  `objectivesMetAt` só com o fato verdadeiro; `currentLessonId` = a primeira sem conclusão ou com
+  objetivo obrigatório por cumprir; `quizBestScore` inteiro (quiz sem tentativa vale 0).
+  `assignmentGrade` conta em inteiros (4,85 dá 4,9). `assignmentSituation`, `assignmentSituationText`,
+  `assignmentProgressSentence` (no plano sem aula no ar, "deste plano combinado") e o acréscimo
+  `assignmentDone` (o `done` das listas).
+- Resultado e atraso (acréscimos, regras 83 e 84): `assignmentResultFromFacts` (o que o ciclo grava,
+  com a nota), `assignmentLateUntil` (o prazo + 30 dias civis, exclusivo), `assignmentLateWindowOpen`
+  e `assignmentLateResult` (atualiza contagens, "fez", "cumpriu" e as datas; "no prazo", "já tinha
+  feito", a nota e o corte ficam).
+- `restrictAssignmentSummary`: conjunto e curso com id e nome vazios (o tipo pede o campo), sem
+  aulas, objetivo, ritmo, revisão, habilidades, resultado, fechamento e `done`.
+- ⚠️ `saoPauloMidnight` LANÇA no dia em que a meia-noite não existe (início do horário de verão, como
+  em 4/11/2018). Hoje São Paulo não tem horário de verão; se voltar, o `assignmentDueAt` da véspera
+  do início lança.
+- Testes: `tests/lesson-sets.test.ts` e `tests/institution-assignments.test.ts`.
+
 ## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 2, 3, 13 e 15.3 (nomes e

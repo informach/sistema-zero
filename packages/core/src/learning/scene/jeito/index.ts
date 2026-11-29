@@ -1,4 +1,10 @@
 import type { SceneState } from '../state'
+import {
+  CENA_JEITO_APARENCIA_REGRA,
+  type JeitoAparenciaRegraAction,
+  type SceneJeitoAparenciaRegra,
+} from './aparencia-regra'
+import { GUIA_JEITO_APARENCIA_REGRA } from './aparencia-regra-guia'
 import { CENA_JEITO_CAMADAS, type JeitoCamadasAction, type SceneJeitoCamadas } from './camadas'
 import { GUIA_JEITO_CAMADAS } from './camadas-guia'
 import {
@@ -9,6 +15,12 @@ import {
 import { GUIA_JEITO_FOLHA_QUADROS } from './folha-quadros-guia'
 import { isJeitoSceneId, JEITO_SCENE_IDS, type JeitoSceneId } from './ids'
 import type { JeitoCena, JeitoObserva } from './tipos'
+import {
+  CENA_JEITO_VERSAO_PUBLICADA,
+  type JeitoVersaoPublicadaAction,
+  type SceneJeitoVersaoPublicada,
+} from './versao-publicada'
+import { GUIA_JEITO_VERSAO_PUBLICADA } from './versao-publicada-guia'
 import {
   CENA_JEITO_VETOR_FORMAS,
   type JeitoVetorFormasAction,
@@ -48,26 +60,40 @@ import { GUIA_JEITO_VETOR_FORMAS } from './vetor-formas-guia'
 // ⭐ Um grupo de estado por cena (o nome vira chave de `SceneState` e formato gravado).
 export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
+  jeitoAparenciaRegra: SceneJeitoAparenciaRegra
+  jeitoVersaoPublicada: SceneJeitoVersaoPublicada
   jeitoVetorFormas: SceneJeitoVetorFormas
   jeitoCamadas: SceneJeitoCamadas
 }
 
 // ⭐ As ações de todas as cenas `jeito-*`.
-export type JeitoSceneAction = JeitoFolhaQuadrosAction | JeitoVetorFormasAction | JeitoCamadasAction
+export type JeitoSceneAction =
+  | JeitoFolhaQuadrosAction
+  | JeitoAparenciaRegraAction
+  | JeitoVersaoPublicadaAction
+  | JeitoVetorFormasAction
+  | JeitoCamadasAction
 
 // ⭐ Uma linha por cena.
 export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
+  'jeito-aparencia-regra': { ...CENA_JEITO_APARENCIA_REGRA, guia: GUIA_JEITO_APARENCIA_REGRA },
+  'jeito-versao-publicada': { ...CENA_JEITO_VERSAO_PUBLICADA, guia: GUIA_JEITO_VERSAO_PUBLICADA },
   'jeito-vetor-formas': { ...CENA_JEITO_VETOR_FORMAS, guia: GUIA_JEITO_VETOR_FORMAS },
   'jeito-camadas': { ...CENA_JEITO_CAMADAS, guia: GUIA_JEITO_CAMADAS },
 }
 
+export * from './aparencia-regra'
+export * from './aparencia-regra-guia'
 export * from './camadas'
 export * from './camadas-guia'
 export * from './folha-quadros'
 export * from './folha-quadros-guia'
 export * from './ids'
+export * from './partida-nave'
 export type { JeitoCena, JeitoObserva } from './tipos'
+export * from './versao-publicada'
+export * from './versao-publicada-guia'
 export * from './vetor-formas'
 export * from './vetor-formas-guia'
 

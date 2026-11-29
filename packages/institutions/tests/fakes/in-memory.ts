@@ -40,6 +40,7 @@ import {
 import type {
   GatewayResult,
   InstitutionsGateway,
+  LessonEvidenceCall,
   SendEmailInput,
 } from '../../src/domain/invitation'
 
@@ -546,6 +547,19 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
     const applied = input.version > (this.hubVersions.get(institutionId) ?? 0)
     if (applied) this.hubVersions.set(institutionId, input.version)
     return { status: 200, body: { applied, spaceSlug: `mural-${institutionId}` } }
+  }
+
+  /** Lote 18: o members sem conjuntos (o `FakeAssignmentsGateway` os programa). */
+  async lessonSets(): Promise<GatewayResult> {
+    return { status: 200, body: { sets: [] } }
+  }
+
+  async lessonSet(_lessonSetId: string): Promise<GatewayResult> {
+    return { status: 404, body: { error: { code: 'LESSON_SET_NOT_FOUND' } } }
+  }
+
+  async lessonEvidence(_input: LessonEvidenceCall): Promise<GatewayResult> {
+    return { status: 502, body: { error: { code: 'GATEWAY_UNREACHABLE' } } }
   }
 }
 

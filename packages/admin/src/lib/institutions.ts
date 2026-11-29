@@ -1,8 +1,11 @@
 import {
+  ASSIGNMENT_PHASES,
+  type AssignmentPhase,
   COURTESY_INVITE_TTL_DAYS,
   COURTESY_PAYERS_PER_SLOT,
   type CourtesyGrantStatus,
   courtesyDayLabel,
+  type InstitutionAssignmentsAdminView,
   type InstitutionCodeView,
   type InstitutionCourtesyAdminView,
   type InstitutionCourtesyItemView,
@@ -13,6 +16,8 @@ import {
   type InstitutionStaffRole,
   type InstitutionStatus,
   institutionPhrase,
+  isAssignmentKind,
+  isInstitutionStaffRole,
 } from '@sistemazero/core/institutions'
 
 /**
@@ -303,4 +308,89 @@ export function courtesyStopDialog(
     title: `Parar a renovação do plano de cortesia de ${name}?`,
     message: `O plano vale até ${last ?? 'o fim do mês'} e não é renovado. Depois disso, a vaga volta e dá para indicar outra família.`,
   }
+}
+
+// ── Tarefas e planos (lote 18) ──────────────────────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 4.7, 10 e 12.2. A equipe
+// vê só a lista: sem nomes de crianças, sem o objetivo do plano e sem fatos (regra adotada 86). As
+// frases da linha, do vazio e do rodapé saem do core (`assignmentAdminRowText`,
+// `ASSIGNMENT_ADMIN_EMPTY_MESSAGE`, `ASSIGNMENT_ADMIN_FOOTNOTE`).
+
+type AdminAssignmentItem = InstitutionAssignmentsAdminView['items'][number]
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+}
+
+function isInstantOrNull(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && Number.isFinite(Date.parse(value)))
+}
+
+function isAssignmentPhase(value: unknown): value is AssignmentPhase {
+  return typeof value === 'string' && (ASSIGNMENT_PHASES as readonly string[]).includes(value)
+}
+
+function adminAssignmentItemOf(raw: unknown): AdminAssignmentItem | null {
+  if (!isRecord(raw)) return null
+  const { id, kind, lessonSetTitle, recipients, phase, startsAt, dueAt } = raw
+  const { resultsRecordedAt, createdByRole } = raw
+  if (typeof id !== 'string' || !isAssignmentKind(kind) || typeof lessonSetTitle !== 'string')
+    return null
+  if (!isCount(recipients) || !isAssignmentPhase(phase)) return null
+  if (!isInstantOrNull(startsAt) || !isInstantOrNull(dueAt) || !isInstantOrNull(resultsRecordedAt))
+    return null
+  if (!isInstitutionStaffRole(createdByRole)) return null
+  return {
+    id,
+    kind,
+    lessonSetTitle,
+    recipients,
+    phase,
+    startsAt,
+    dueAt,
+    resultsRecordedAt,
+    createdByRole,
+  }
+}
+
+/**
+ * A vista do bloco "Tarefas e planos" remontada campo a campo: o BFF guarda a regra adotada 86
+ * também do lado do Admin. Passam só as contagens por fase (a fase ausente conta 0) e, de cada
+ * item, o tipo, o nome do conjunto, quantas crianças, a fase, as datas e o papel de quem passou.
+ * Campo a mais (um nome, o objetivo, os fatos) nunca chega à tela; item ou contagem fora da forma
+ * recusa a vista inteira (`null`, que o BFF devolve como 502).
+ */
+export function institutionAssignmentsAdminViewOf(
+  body: unknown,
+): InstitutionAssignmentsAdminView | null {
+  if (!isRecord(body) || !Array.isArray(body.items)) return null
+  const rawCounts = isRecord(body.counts) ? body.counts : {}
+  const counts: Record<AssignmentPhase, number> = {
+    rascunho: 0,
+    agendada: 0,
+    em_andamento: 0,
+    prazo_encerrado: 0,
+    encerrada: 0,
+  }
+  for (const phase of ASSIGNMENT_PHASES) {
+    const value = rawCounts[phase] ?? 0
+    if (!isCount(value)) return null
+    counts[phase] = value
+  }
+  const items: AdminAssignmentItem[] = []
+  for (const raw of body.items) {
+    const item = adminAssignmentItemOf(raw)
+    if (item === null) return null
+    items.push(item)
+  }
+  return { counts, items }
+}
+
+/** Quantas tarefas e planos a instituição tem, somando as fases (o rascunho conta). */
+export function assignmentsTotal(counts: Readonly<Record<AssignmentPhase, number>>): number {
+  return ASSIGNMENT_PHASES.reduce((total, phase) => total + counts[phase], 0)
 }

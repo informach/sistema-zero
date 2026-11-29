@@ -47,3 +47,11 @@ export const COURTESY_CYCLE_LOCK_KEY = '1616000000000016'
  * esperar). Nenhuma outra trava do monorepo usa este número (conferido com `git grep`).
  */
 export const MURAL_SYNC_LOCK_KEY = '1717000000000017'
+
+/**
+ * A chave do ciclo da tarefa e do plano (lote 18): gravar o resultado no fim do prazo e das
+ * encerradas, e reler o atraso. Diferente das outras duas (os três ciclos rodam ao mesmo tempo sem
+ * se esperar). Lock de transação não serve: o ciclo chama o members. Nenhuma outra trava do monorepo
+ * usa este número (conferido com `git grep`).
+ */
+export const ASSIGNMENT_CYCLE_LOCK_KEY = '1818000000000018'

@@ -32,4 +32,12 @@ describe('journal de migrations', () => {
       [...entries].sort((a, b) => a.when - b.when).map((e) => e.idx),
     )
   })
+  it('lote 18: a 0009 (gerada) e a 0010 (as políticas) vêm logo depois da 0008', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0009_assignments')).toBe(at('0008_mural_rls') + 1)
+    expect(at('0010_assignments_rls')).toBe(at('0009_assignments') + 1)
+    // Revisão do lote 18: a espera entre as tentativas de gravar o resultado (só a coluna).
+    expect(at('0011_assignment_retry')).toBe(at('0010_assignments_rls') + 1)
+  })
 })

@@ -366,3 +366,74 @@ describe('lote 17: a sincronização do mural no hub', () => {
     expect((await nulo.syncInstitutionWall(INSTITUTION, input)).status).toBe(502)
   })
 })
+
+describe('lote 18: os conjuntos e as evidências no members', () => {
+  const SET = '44444444-4444-4444-8444-444444444444'
+  const LESSON = '55555555-5555-4555-8555-555555555555'
+  const PROFILE = '66666666-6666-4666-8666-666666666666'
+
+  function confere(pedido: Captured | undefined, method: string, body: string): boolean {
+    return verifyHmacSignature({
+      secret: SECRET,
+      body: canonicalHmacMessage({ method, path: new URL(pedido?.url ?? '').pathname, body }),
+      signatureHeader: pedido?.headers['x-signature'],
+      nowSeconds: Math.floor(Date.now() / 1000),
+      toleranceSeconds: 300,
+    }).valid
+  }
+
+  test('a lista e o conjunto são GET assinados como institutions, com o corpo vazio', async () => {
+    const metodos: string[] = []
+    const { client, pedidos } = cliente(async (init) => {
+      metodos.push(String(init.method))
+      return Response.json({ sets: [] })
+    })
+    expect(await client.lessonSets()).toEqual({ status: 200, body: { sets: [] } })
+    await client.lessonSet(SET)
+    expect(metodos).toEqual(['GET', 'GET'])
+    expect(pedidos.map((p) => new URL(p.url).pathname)).toEqual([
+      '/members/internal/lesson-sets',
+      `/members/internal/lesson-sets/${SET}`,
+    ])
+    for (const pedido of pedidos) {
+      expect(pedido.headers['x-consumer-id']).toBe('institutions')
+      expect(new URL(pedido.url).search).toBe('')
+      expect(confere(pedido, 'GET', '')).toBe(true)
+    }
+  })
+
+  test('as evidências são um POST assinado com o corpo inteiro (o corte incluso)', async () => {
+    const { client, pedidos } = cliente(async () =>
+      Response.json({ until: '2026-09-03T03:00:00.000Z', lessons: [], profiles: [] }),
+    )
+    const input = {
+      institutionId: INSTITUTION,
+      lessonIds: [LESSON],
+      profileIds: [PROFILE],
+      until: '2026-09-03T03:00:00.000Z',
+    }
+    const res = await client.lessonEvidence(input)
+    expect(res.status).toBe(200)
+    const [pedido] = pedidos
+    expect(new URL(pedido?.url ?? '').pathname).toBe('/members/internal/lesson-evidence')
+    expect(JSON.parse(pedido?.body ?? '{}')).toEqual(input)
+    expect(confere(pedido, 'POST', pedido?.body ?? '')).toBe(true)
+  })
+
+  test('a rede fora vira 502 e o cliente nulo responde 502 nas três', async () => {
+    const { client } = cliente(async () => {
+      throw new TypeError('rede fora')
+    })
+    expect((await client.lessonSets()).status).toBe(502)
+    const nulo = createNullInstitutionsGateway()
+    expect((await nulo.lessonSets()).status).toBe(502)
+    expect((await nulo.lessonSet(SET)).status).toBe(502)
+    const evidence = await nulo.lessonEvidence({
+      institutionId: INSTITUTION,
+      lessonIds: [LESSON],
+      profileIds: [PROFILE],
+      until: '2026-09-03T03:00:00.000Z',
+    })
+    expect(evidence.status).toBe(502)
+  })
+})

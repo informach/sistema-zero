@@ -19,6 +19,7 @@ import {
   MOLDA_LESSON_TEMPLATE_IDS,
   MOLDA_LESSON_TOOL_TIERS,
 } from '@sistemazero/core/learning'
+import { LESSON_SET_STATUSES } from '@sistemazero/core/lesson-sets'
 import { SKILL_IDS } from '@sistemazero/core/skills'
 import { STUDIO_READABLE_PROJECT_ID_PATTERN } from '@sistemazero/core/studio/project-format'
 import { t } from 'elysia'
@@ -1919,3 +1920,42 @@ export const HelpAdminListQuery = t.Object({
   q: t.Optional(t.String({ maxLength: 200 })),
 })
 export const HelpSlugParams = t.Object({ slug: HELP_SLUG })
+
+// ── Conjuntos de aulas e evidências (Famílias e Escolas, lote 18) ───────────
+// Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2.6 e 3. Os corpos
+// declaram os campos (o `normalize` do Elysia apaga o que não está aqui), mas a régua de verdade é
+// a do core (`parseLessonSetInput`, `parseLessonEvidenceRequest`): com `t.Unknown()` o tipo torto
+// chega a ela e volta com a frase dela (400 `LESSON_SET_INVALID` / `LESSON_EVIDENCE_INVALID`).
+
+/** ⚠️ União de literais, nunca `t.Optional(t.UnionEnum(...))`: na QUERY o Elysia preencheria o
+ * UnionEnum ausente com o primeiro valor (achado do Lote 17). */
+const LESSON_SET_STATUS = t.Union(LESSON_SET_STATUSES.map((status) => t.Literal(status)))
+
+export const LessonSetListQuery = t.Object({
+  courseId: t.Optional(UUID),
+  status: t.Optional(LESSON_SET_STATUS),
+})
+
+export const LessonSetCreateBody = t.Object({
+  courseId: t.Optional(t.Unknown()),
+  title: t.Optional(t.Unknown()),
+  description: t.Optional(t.Unknown()),
+  meetings: t.Optional(t.Unknown()),
+  lessonIds: t.Optional(t.Unknown()),
+})
+
+export const LessonSetUpdateBody = t.Object({
+  title: t.Optional(t.Unknown()),
+  description: t.Optional(t.Unknown()),
+  meetings: t.Optional(t.Unknown()),
+  lessonIds: t.Optional(t.Unknown()),
+  status: t.Optional(t.Unknown()),
+})
+
+/** Corpo de `POST /members/internal/lesson-evidence` (`LessonEvidenceRequest` do core). */
+export const LessonEvidenceBody = t.Object({
+  institutionId: t.Optional(t.Unknown()),
+  lessonIds: t.Optional(t.Unknown()),
+  profileIds: t.Optional(t.Unknown()),
+  until: t.Optional(t.Unknown()),
+})

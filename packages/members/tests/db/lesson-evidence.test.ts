@@ -1,0 +1,541 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { resolve } from 'node:path'
+import { defaultLessonSection, type LessonSection } from '@sistemazero/core/learning'
+import { parseLessonEvidenceResponse } from '@sistemazero/core/lesson-sets'
+import { readMigrationFiles } from 'drizzle-orm/migrator'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import postgres from 'postgres'
+import { LessonEvidenceService } from '../../src/application/lesson-sets/lesson-evidence.service'
+import { LessonSetAdminService } from '../../src/application/lesson-sets/lesson-set-admin.service'
+import { LessonSetCatalogService } from '../../src/application/lesson-sets/lesson-set-catalog.service'
+import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleLessonEvidenceRepository } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
+import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
+import {
+  courses,
+  lessonCompletions,
+  lessonEvidence,
+  lessonNavigation,
+  lessonStructures,
+  lessons,
+  modules,
+  quizAttempts,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { silentLogger } from '../fakes/in-memory'
+
+/**
+ * Famílias e Escolas, lote 18 (contrato `docs/familias-e-escolas/contratos/lote-18-tarefas.md`,
+ * seção 15.2): a migration `0180_lesson_sets` sobre um banco com cursos que já existem, o SQL das
+ * leituras das evidências com evidências de verdade, a FK em cascata pelo `deleteLesson` de hoje, a
+ * aula arquivada como a sincronização faz e o ledger da gamificação intocado pelas leituras.
+ *
+ * O `TEST_DATABASE_URL` só aponta o SERVIDOR: este arquivo cria e usa um banco PRÓPRIO
+ * (`members_lesson_sets_test`), refeito do zero a cada volta, para nunca mexer no banco compartilhado
+ * dos outros arquivos de `tests/db` (que montam tabelas esparsas à mão). Só com Postgres local.
+ */
+const serverUrl = process.env.TEST_DATABASE_URL
+const DB_NAME = 'members_lesson_sets_test'
+if (serverUrl && !['localhost', '127.0.0.1'].includes(new URL(serverUrl).hostname))
+  throw new Error('O teste dos conjuntos de aulas só roda num Postgres local descartável.')
+
+const MIGRATIONS = resolve(
+  import.meta.dir,
+  '../../src/infrastructure/persistence/drizzle/migrations',
+)
+const NOW = new Date('2026-09-10T12:00:00.000Z')
+const day = (n: number, hour = 10) =>
+  new Date(`2026-09-${String(n).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00.000Z`)
+
+const existingCourse = randomUUID()
+const naveId = randomUUID()
+const naveModule = randomUUID()
+const [l1, l2, l3] = [randomUUID(), randomUUID(), randomUUID()]
+const adultCourse = randomUUID()
+const adultLesson = randomUUID()
+const [s1, s2] = [randomUUID(), randomUUID()]
+const [quizA, quizB] = [randomUUID(), randomUUID()]
+const [ana, bia, other] = [randomUUID(), randomUUID(), randomUUID()]
+const account = randomUUID()
+const ADMIN = randomUUID()
+
+function section(id: string, checks: NonNullable<LessonSection['completion']>['projectChecks']) {
+  return {
+    ...defaultLessonSection(id, 'Parte', []),
+    skills: ['passos' as const],
+    completion: { version: 1 as const, blockIds: [], projectChecks: checks },
+  }
+}
+
+describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real', () => {
+  let conn: DbConnection
+
+  beforeAll(async () => {
+    const admin = postgres(serverUrl as string, { max: 1, onnotice: () => {} })
+    try {
+      await admin.unsafe(`CREATE DATABASE ${DB_NAME}`)
+    } catch (error) {
+      if ((error as { code?: string }).code !== '42P04') throw error
+    } finally {
+      await admin.end({ timeout: 1 })
+    }
+    const target = new URL(serverUrl as string)
+    target.pathname = `/${DB_NAME}`
+    conn = createDbConnection(target.toString(), { max: 4 })
+    await conn.sql.unsafe('drop schema if exists members cascade')
+    await conn.sql.unsafe('drop schema if exists drizzle cascade')
+
+    // O histórico real até a 0179, comando a comando (os `ADD VALUE` de enum se confirmam antes do
+    // uso, como em produção, onde cada lote antigo já foi aplicado).
+    const migrations = readMigrationFiles({ migrationsFolder: MIGRATIONS })
+    const index0180 = migrations.findIndex((m) => m.sql.join('').includes('"lesson_sets"'))
+    expect(index0180).toBe(180)
+    for (const migration of migrations.slice(0, index0180))
+      for (const statement of migration.sql) if (statement.trim()) await conn.sql.unsafe(statement)
+
+    // Os cursos que já existem antes da 0180.
+    const { db } = conn
+    const stamp = { createdAt: day(1), updatedAt: day(1) }
+    await db.insert(courses).values([
+      {
+        id: existingCourse,
+        slug: `antigo-${existingCourse}`,
+        title: 'Curso antigo',
+        audience: 'kids',
+        ...stamp,
+      },
+      {
+        id: naveId,
+        slug: `nave-${naveId}`,
+        title: 'Nave Contra Asteroides',
+        audience: 'kids',
+        status: 'published',
+        ...stamp,
+      },
+      {
+        id: adultCourse,
+        slug: `adulto-${adultCourse}`,
+        title: 'Curso adulto',
+        audience: 'adult',
+        status: 'published',
+        ...stamp,
+      },
+    ])
+    const adultModule = randomUUID()
+    await db.insert(modules).values([
+      { id: naveModule, courseId: naveId, title: 'Unidade', sortOrder: 0, ...stamp },
+      { id: adultModule, courseId: adultCourse, title: 'Unidade', sortOrder: 0, ...stamp },
+    ])
+    await db.insert(lessons).values([
+      {
+        id: l1,
+        moduleId: naveModule,
+        courseId: naveId,
+        slug: 'a1',
+        title: 'A nave se move',
+        sortOrder: 0,
+        isPublished: true,
+        ...stamp,
+      },
+      {
+        id: l2,
+        moduleId: naveModule,
+        courseId: naveId,
+        slug: 'a2',
+        title: 'A nave atira',
+        sortOrder: 1,
+        isPublished: true,
+        ...stamp,
+      },
+      {
+        id: l3,
+        moduleId: naveModule,
+        courseId: naveId,
+        slug: 'a3',
+        title: 'A nave acelera',
+        sortOrder: 2,
+        isPublished: true,
+        ...stamp,
+      },
+      {
+        id: adultLesson,
+        moduleId: adultModule,
+        courseId: adultCourse,
+        slug: 'b1',
+        title: 'Adulto',
+        sortOrder: 0,
+        isPublished: true,
+        ...stamp,
+      },
+    ])
+    await db.insert(lessonStructures).values({
+      lessonId: l2,
+      revision: randomUUID(),
+      sections: [
+        section(s1, [
+          {
+            id: 'atira',
+            label: 'A nave atira com o espaço',
+            rule: { type: 'usesLoop' },
+            hint: 'DICA-SECRETA',
+          },
+          { id: 'pontos', label: 'Conta os pontos', rule: { type: 'declaresVariable', name: 'p' } },
+        ]),
+        section(s2, [
+          { id: 'extra', label: 'Tiro duplo', rule: { type: 'usesLoop' }, optional: true },
+        ]),
+      ],
+    })
+    // Os blocos em SQL cru (o conteúdo do quiz não importa aqui; só o tipo e o arquivo).
+    const quizContent = JSON.stringify({ kind: 'quiz', questions: [], passingScore: 70 })
+    await conn.sql`insert into members.lesson_blocks (id, lesson_id, kind, sort_order, content, archived_at)
+      values (${quizA}, ${l2}, 'quiz', 0, ${quizContent}::jsonb, null),
+             (${quizB}, ${l2}, 'quiz', 1, ${quizContent}::jsonb, null),
+             (${randomUUID()}, ${l2}, 'quiz', 2, ${quizContent}::jsonb, ${day(1).toISOString()})`
+
+    // Evidências de verdade de Ana (e de um perfil que ninguém pergunta).
+    await db.insert(lessonCompletions).values([
+      { id: randomUUID(), userId: ana, lessonId: l1, courseId: naveId, completedAt: day(3) },
+      { id: randomUUID(), userId: other, lessonId: l1, courseId: naveId, completedAt: day(3) },
+      { id: randomUUID(), userId: ana, lessonId: l3, courseId: naveId, completedAt: day(9) },
+    ])
+    await db.insert(lessonNavigation).values({
+      userId: ana,
+      accountId: account,
+      lessonId: l2,
+      sectionId: s1,
+      updatedAt: day(4),
+    })
+    const verification = (
+      createdAt: Date,
+      sectionId: string,
+      results: unknown,
+      revision = 'r1',
+    ) => ({
+      id: randomUUID(),
+      userId: ana,
+      accountId: account,
+      lessonId: l2,
+      blockId: null,
+      sectionId,
+      kind: 'section_project' as const,
+      revision,
+      payload: {
+        project: { code: 'PROJETO-SECRETO' },
+        checks: [{ rule: 'REGRA-SECRETA' }],
+        results,
+      },
+      createdAt,
+    })
+    await db.insert(lessonEvidence).values([
+      verification(day(4, 9), s1, [
+        { checkId: 'atira', passed: false },
+        { checkId: 'pontos', passed: false },
+      ]),
+      // `results` que não é lista vale como vazio (e a verificação ainda conta como tentativa).
+      verification(day(4, 10), s1, { atira: true }),
+      // A parte mudou de revisão: o cumprido vale do mesmo jeito (por parte e objetivo).
+      verification(
+        day(5),
+        s1,
+        [{ checkId: 'atira', passed: true }, 7, 'x', { checkId: 3, passed: true }],
+        'r2',
+      ),
+      verification(day(6), s1, [{ checkId: 'atira', passed: true }], 'r2'),
+      verification(day(8), s1, [{ checkId: 'pontos', passed: 'true' }], 'r2'),
+      verification(day(4), s2, [{ checkId: 'extra', passed: false }]),
+      {
+        ...verification(day(5), s1, [{ checkId: 'atira', passed: true }]),
+        kind: 'studio' as const,
+        sectionId: null,
+      },
+    ])
+    const attempt = (blockId: string, score: number, passed: boolean, createdAt: Date) => ({
+      id: randomUUID(),
+      userId: ana,
+      lessonId: l2,
+      blockId,
+      courseId: naveId,
+      score,
+      passed,
+      answers: { q: ['RESPOSTA-SECRETA'] },
+      createdAt,
+    })
+    await db
+      .insert(quizAttempts)
+      .values([
+        attempt(quizA, 40, false, day(2)),
+        attempt(quizA, 90, true, day(3)),
+        attempt(quizB, 60, true, day(6)),
+        attempt(quizB, 100, true, day(9)),
+      ])
+
+    // A 0180 pelo migrador de produção, a partir da marca d'água da 0179.
+    const baseline = migrations[index0180 - 1]
+    if (!baseline) throw new Error('Sem a 0179')
+    await conn.sql`create schema if not exists drizzle`
+    await conn.sql`create table drizzle.members_migrations (id serial primary key, hash text not null, created_at bigint)`
+    await conn.sql`insert into drizzle.members_migrations (hash, created_at) values (${baseline.hash}, ${baseline.folderMillis})`
+    await migrate(conn.db, { migrationsFolder: MIGRATIONS, migrationsTable: 'members_migrations' })
+  }, 120_000)
+
+  afterAll(async () => {
+    await conn?.close()
+  })
+
+  const repo = () => new DrizzleLessonSetRepository(conn.db)
+  const admin = () =>
+    new LessonSetAdminService(
+      repo(),
+      () => NOW,
+      () => randomUUID(),
+    )
+  const evidence = () =>
+    new LessonEvidenceService(new DrizzleLessonEvidenceRepository(conn.db), () => NOW, silentLogger)
+
+  test('a 0180 cria só as duas tabelas, com os CHECKs, e não mexe nos cursos que existiam', async () => {
+    const applied = await conn.sql`select count(*)::int as n from drizzle.members_migrations`
+    expect(applied[0]?.n).toBe(2)
+    const tables = await conn.sql`select table_name from information_schema.tables
+      where table_schema = 'members' and table_name like 'lesson_set%' order by table_name`
+    expect(tables.map((row) => row.table_name)).toEqual(['lesson_set_items', 'lesson_sets'])
+    const checks = await conn.sql`select conname from pg_constraint
+      where conrelid in ('members.lesson_sets'::regclass, 'members.lesson_set_items'::regclass)
+        and contype = 'c' order by conname`
+    expect(checks.map((row) => row.conname)).toEqual([
+      'lesson_set_items_position_check',
+      'lesson_sets_meetings_check',
+      'lesson_sets_status_check',
+      'lesson_sets_title_check',
+    ])
+    const existing = await conn.sql`select count(*)::int as n from members.courses`
+    expect(existing[0]?.n).toBe(3)
+    // Os CHECKs recusam o que a régua recusa.
+    const now = NOW.toISOString()
+    const bad = async (query: Promise<unknown>) => {
+      try {
+        await query
+        return null
+      } catch (error) {
+        return (error as { code?: string }).code ?? 'erro'
+      }
+    }
+    expect(
+      await bad(conn.sql`insert into members.lesson_sets (id, course_id, title, status, created_by, updated_by, created_at, updated_at)
+        values (${randomUUID()}, ${naveId}, 'Ok', 'apagado', ${ADMIN}, ${ADMIN}, ${now}, ${now})`),
+    ).toBe('23514')
+    expect(
+      await bad(conn.sql`insert into members.lesson_sets (id, course_id, title, created_by, updated_by, created_at, updated_at)
+        values (${randomUUID()}, ${naveId}, '  a  ', ${ADMIN}, ${ADMIN}, ${now}, ${now})`),
+    ).toBe('23514')
+    expect(
+      await bad(conn.sql`insert into members.lesson_sets (id, course_id, title, meetings, created_by, updated_by, created_at, updated_at)
+        values (${randomUUID()}, ${naveId}, 'Conjunto', 21, ${ADMIN}, ${ADMIN}, ${now}, ${now})`),
+    ).toBe('23514')
+  })
+
+  test('o SQL do conjunto: criar, publicar, ler pelo institutions e as posições na ordem da equipe', async () => {
+    const created = await admin().create(
+      { courseId: naveId, title: 'Nave, aulas 1 a 3', lessonIds: [l3, l1, l2], meetings: 2 },
+      ADMIN,
+    )
+    expect(created.lessons.map((l) => [l.id, l.number])).toEqual([
+      [l3, 3],
+      [l1, 1],
+      [l2, 2],
+    ])
+    expect(created.skills).toEqual(['passos'])
+    const published = await admin().update(created.id, { status: 'publicado' }, ADMIN)
+    expect(published.usable).toBe(true)
+    const items = await conn.sql`select lesson_id, position from members.lesson_set_items
+      where set_id = ${created.id} order by position`
+    expect(items.map((row) => row.lesson_id)).toEqual([l3, l1, l2])
+    const reordered = await admin().update(created.id, { lessonIds: [l1, l2] }, ADMIN)
+    expect(reordered.lessons.map((l) => l.id)).toEqual([l1, l2])
+    const catalog = new LessonSetCatalogService(repo())
+    expect((await catalog.usable()).map((set) => set.id)).toContain(created.id)
+    expect((await catalog.get(created.id)).usable).toBe(true)
+    const draft = await admin().create(
+      { courseId: naveId, title: 'Rascunho', lessonIds: [l1] },
+      ADMIN,
+    )
+    await admin().remove(draft.id)
+    expect(await repo().find(draft.id)).toBeNull()
+    // Os cursos Kids gravados para crianças fora do arquivo (o adulto fica de fora).
+    const options = await admin().courses()
+    expect(options.map((course) => course.title)).toEqual([
+      'Curso antigo',
+      'Nave Contra Asteroides',
+    ])
+    expect(options[1]?.lessons.map((lesson) => lesson.number)).toEqual([1, 2, 3])
+  })
+
+  test('as leituras das evidências com evidências de verdade, só pelo perfil e até o corte', async () => {
+    const tables = [
+      'xp_events',
+      'coin_events',
+      'user_badges',
+      'gamification_profiles',
+      'entitlements',
+      'lesson_completions',
+      'lesson_evidence',
+      'quiz_attempts',
+      'lesson_navigation',
+      'kids_journey_earned',
+    ]
+    const counts = async () =>
+      Promise.all(
+        tables.map(
+          async (table) =>
+            (await conn.sql.unsafe(`select count(*)::int as n from members.${table}`))[0]?.n,
+        ),
+      )
+    const before = await counts()
+
+    const request = { institutionId: randomUUID(), lessonIds: [l2, l1, l3], profileIds: [bia, ana] }
+    const response = await evidence().read(request)
+    expect(parseLessonEvidenceResponse(response, request)).toEqual(response)
+    expect(response.lessons[0]).toEqual({
+      lessonId: l2,
+      title: 'A nave atira',
+      available: true,
+      objectives: [
+        { sectionId: s1, checkId: 'atira', label: 'A nave atira com o espaço', optional: false },
+        { sectionId: s1, checkId: 'pontos', label: 'Conta os pontos', optional: false },
+        { sectionId: s2, checkId: 'extra', label: 'Tiro duplo', optional: true },
+      ],
+      quizzes: 2,
+    })
+    const [biaFacts, anaFacts] = response.profiles
+    expect(biaFacts?.lessons.every((l) => l.completedAt === null && l.verifications === 0)).toBe(
+      true,
+    )
+    expect(anaFacts?.lessons[0]).toEqual({
+      lessonId: l2,
+      opened: true,
+      completedAt: null,
+      verifications: 6,
+      lastVerificationAt: day(8).toISOString(),
+      objectives: [
+        { sectionId: s1, checkId: 'atira', passedAt: day(5).toISOString(), tries: 3 },
+        { sectionId: s1, checkId: 'pontos', passedAt: day(8).toISOString(), tries: 5 },
+        { sectionId: s2, checkId: 'extra', passedAt: null, tries: 1 },
+      ],
+      quiz: { passed: 2, scoreSum: 190, attempts: 4, passedAt: day(6).toISOString() },
+    })
+    expect(anaFacts?.lessons[1]?.completedAt).toBe(day(3).toISOString())
+    expect(anaFacts?.lessons[2]?.completedAt).toBe(day(9).toISOString())
+    const json = JSON.stringify(response)
+    for (const secret of [
+      'PROJETO-SECRETO',
+      'REGRA-SECRETA',
+      'RESPOSTA-SECRETA',
+      'DICA-SECRETA',
+      other,
+    ])
+      expect(json.includes(secret)).toBe(false)
+
+    // O corte no dia 7: a verificação e a conclusão de depois ficam de fora.
+    const cut = await evidence().read({ ...request, until: day(7).toISOString() })
+    const anaCut = cut.profiles[1]
+    expect(anaCut?.lessons[0]?.verifications).toBe(5)
+    expect(anaCut?.lessons[0]?.objectives[1]).toEqual({
+      sectionId: s1,
+      checkId: 'pontos',
+      passedAt: null,
+      tries: 4,
+    })
+    expect(anaCut?.lessons[0]?.quiz).toEqual({
+      passed: 2,
+      scoreSum: 150,
+      attempts: 3,
+      passedAt: day(6).toISOString(),
+    })
+    expect(anaCut?.lessons[2]?.completedAt).toBeNull()
+
+    // Aula de curso adulto no pedido: recusa antes de ler qualquer fato.
+    let refused: unknown = null
+    try {
+      await evidence().read({ ...request, lessonIds: [l2, adultLesson] })
+    } catch (error) {
+      refused = error
+    }
+    expect((refused as { code?: string } | null)?.code).toBe('LESSON_EVIDENCE_INVALID')
+
+    // Nada mexeu no ledger, nas conquistas, nas matrículas nem nas evidências.
+    expect(await counts()).toEqual(before)
+  })
+
+  test('a aula arquivada como a sincronização faz e a aula apagada pelo deleteLesson de hoje', async () => {
+    const set = await admin().create(
+      { courseId: naveId, title: 'Para apagar', lessonIds: [l1, l3] },
+      ADMIN,
+    )
+    await admin().update(set.id, { status: 'publicado' }, ADMIN)
+
+    // A sincronização arquiva: `archived_at`, `is_published = false` (`course-sync.ts`).
+    await conn.sql`update members.lessons set archived_at = ${NOW.toISOString()}, is_published = false where id = ${l3}`
+    const archived = await admin().get(set.id)
+    expect(archived.lessons).toEqual([
+      { id: l1, number: 1, title: 'A nave se move', available: true },
+      { id: l3, number: null, title: 'A nave acelera', available: false },
+    ])
+    expect(archived.issues).toEqual(['aula-fora-do-ar'])
+    expect(archived.usable).toBe(false)
+    const offline = await evidence().read({
+      institutionId: randomUUID(),
+      lessonIds: [l3],
+      profileIds: [ana],
+    })
+    expect(offline.lessons[0]).toMatchObject({
+      lessonId: l3,
+      title: 'A nave acelera',
+      available: false,
+    })
+    expect(offline.profiles[0]?.lessons[0]?.completedAt).toBeNull()
+
+    // Apagar a aula pelo caminho de hoje não é recusado: a FK leva o item do conjunto junto.
+    const deleted = await new DrizzleContentAdminRepository(conn.db).deleteLesson(l3)
+    expect(deleted).toBe(true)
+    const items =
+      await conn.sql`select lesson_id from members.lesson_set_items where set_id = ${set.id}`
+    expect(items.map((row) => row.lesson_id)).toEqual([l1])
+    expect((await admin().get(set.id)).usable).toBe(true)
+    const gone = await evidence().read({
+      institutionId: randomUUID(),
+      lessonIds: [l3],
+      profileIds: [ana],
+    })
+    expect(gone.lessons[0]).toEqual({
+      lessonId: l3,
+      title: null,
+      available: false,
+      objectives: [],
+      quizzes: 0,
+    })
+  })
+  test('revisão: a aula de um módulo arquivado sai do ar no conjunto e nas evidências (a mesma régua)', async () => {
+    const set = await admin().create(
+      { courseId: naveId, title: 'Módulo arquivado', lessonIds: [l1] },
+      ADMIN,
+    )
+    await conn.sql`update members.modules set archived_at = ${NOW.toISOString()} where id = ${naveModule}`
+    try {
+      const view = await admin().get(set.id)
+      expect(view.lessons[0]?.available).toBe(false)
+      expect(view.issues).toContain('aula-fora-do-ar')
+      const read = await evidence().read({
+        institutionId: randomUUID(),
+        lessonIds: [l1],
+        profileIds: [ana],
+      })
+      expect(read.lessons[0]).toMatchObject({ lessonId: l1, available: false, objectives: [] })
+    } finally {
+      await conn.sql`update members.modules set archived_at = null where id = ${naveModule}`
+    }
+  })
+})

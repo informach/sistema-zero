@@ -5,6 +5,7 @@ import {
 } from '@sistemazero/core/institutions'
 import { Elysia, t } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
+import type { InstitutionAssignmentService } from '../../application/institution-assignment.service'
 import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import { assertInternalCaller, requireTeam, staffActor } from './auth'
 
@@ -154,4 +155,26 @@ export function adminRoutes(deps: {
         ),
       { params: invitationParams },
     )
+}
+
+/**
+ * Lote 18: o bloco "Tarefas e planos" da página da instituição no Admin (`GET /:id/assignments`,
+ * leitura da equipe, a mesma defesa das rotas de cima, com `private, no-store`): a contagem por fase
+ * e as 50 mais novas, sem nomes de crianças, sem o objetivo do plano e sem fatos (regra adotada 86).
+ * Montada só com o serviço da tarefa (os testes de antes não a têm).
+ */
+export function adminAssignmentRoutes(deps: {
+  assignments: InstitutionAssignmentService
+  requireAdminEnabled: boolean
+  internalToken?: string
+}) {
+  return new Elysia({ prefix: '/institutions/admin/institutions' })
+    .onTransform(({ headers, request, set }) => {
+      assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+      set.headers['cache-control'] = 'private, no-store'
+      requireTeam(headers, deps.requireAdminEnabled, { admin: needsAdmin(request) })
+    })
+    .get('/:id/assignments', ({ params }) => deps.assignments.adminView(params.id.toLowerCase()), {
+      params: idParams,
+    })
 }

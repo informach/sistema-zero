@@ -1,5 +1,62 @@
 # CLAUDE.md — @sistemazero/members
 
+## Conjuntos de aulas e as evidências de vários perfis (29/11/2026, Famílias e Escolas, lote 18)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-18-tarefas.md`, seções 2, 3, 7.1, 8.1 e 15.2.
+⚠️ Não confundir com `conjuntos.repository.ts` (`cenario_conjuntos`, do Molda Cenários).
+- **Banco (migration gerada `0180_lesson_sets`, `when` 1795966503690):** `lesson_sets` (curso em
+  cascata, `title` varchar(120) com CHECK `char_length(btrim) >= 3`, `description` varchar(300),
+  `meetings` 1 a 20, `status` texto com CHECK de `LESSON_SET_STATUSES` do core, `created_by`,
+  `updated_by`) e `lesson_set_items` (PK `(set_id, lesson_id)`, único `(set_id, position)`,
+  `position` 1 a 12, FK da aula EM CASCATA: apagar a aula pelo `deleteLesson` de hoje leva o item
+  junto e nunca é recusado). Nenhuma tabela de hoje mudou; sem dado de criança (a exclusão de conta
+  não muda). O `db:generate` saiu limpo (só as duas tabelas, as FKs e os índices).
+- **Domínio:** `domain/lesson-sets/lesson-set.ts` (erros `LESSON_SET_NOT_FOUND` 404,
+  `LESSON_SET_INVALID` 400 com a frase do core, `LESSON_SET_STATE` 409, `LESSON_EVIDENCE_INVALID`
+  400; e as vistas PURAS: `lessonNumbers` = módulos e aulas em ordem, fora do arquivo, de 1;
+  `lessonSetView`, `lessonSetCourseOption`, `lessonSetOption`) e `lesson-evidence.ts`
+  (`buildLessonEvidence`, `lessonEvidenceObjectives`, `lessonEvidenceCourseAllowed`). Portas
+  `lesson-set-repository.port.ts` e `lesson-evidence-reader.port.ts`.
+  - A régua ÚNICA da aula no ar é `lessonPublished` (publicada, fora do arquivo e num MÓDULO fora do
+    arquivo; revisão do lote 18): a vista, o publicar, o usável e as evidências (`lessonOnAir`, que
+    soma o curso publicado) leem a mesma; a leitura das evidências traz o `moduleArchived` (left join
+    em `modules`).
+  - Na vista do CONJUNTO, o `available` da aula diz só dela (publicada e fora do arquivo); o curso
+    fora do ar é o aviso próprio `curso-fora-do-ar`. Nas EVIDÊNCIAS, `available` inclui o curso
+    publicado (3.3).
+- **Autoria** (`LessonSetAdminService`, `requireAdmin`; a borda separa leitura e escrita):
+  `GET|POST /members/admin/lesson-sets` (`?courseId=&status=`, status como união de literais),
+  `GET /members/admin/lesson-sets/courses` (Kids, para crianças, gravados, fora do arquivo; as aulas
+  com número), `GET|PATCH|DELETE /members/admin/lesson-sets/:id`. Criar exige o curso elegível e
+  fora do arquivo e as aulas DO curso, fora do arquivo (a despublicada entra, com "fora do ar");
+  publicar (do rascunho ou de volta do arquivo) exige ao menos uma aula, todas publicadas e o curso
+  publicado; apagar só o rascunho. O `created_by` vem do `x-auth-user-id`.
+- **Leituras do `institutions`** (`LessonSetCatalogService`; guarda do `code-plan-payers`: token
+  interno configurado e `x-consumer-id === 'institutions'`, senão 403; `private, no-store`):
+  `GET /members/internal/lesson-sets` (só os usáveis, por curso e nome) e `GET
+  /members/internal/lesson-sets/:id` (`{set, usable}`; o rascunho e o inexistente são 404).
+- **Evidências** (`POST /members/internal/lesson-evidence`, mesma guarda; `LessonEvidenceService` +
+  `DrizzleLessonEvidenceRepository`, SÓ `select`): o pedido pela régua do core (1 a 12 aulas, 1 a
+  60 perfis, `until` ausente ou no futuro = agora); as aulas que existem precisam ser de UM curso
+  Kids de crianças, gravado (senão 400). Só as aulas no ar têm os fatos lidos: conclusões, as
+  verificações `section_project` agregadas no SQL (quantas, a última, e por parte e objetivo a
+  primeira aprovação e as tentativas até ela, inclusive; sem cumprir, todas as da parte), o quiz por
+  bloco ativo (melhor nota, aprovação, primeira aprovação, tentativas) e a navegação ("abriu", sem
+  corte). Do `payload` só sai `payload -> 'results'` (o `case jsonb_typeof` do `skillFacts`); o
+  projeto, as regras, as dicas e as respostas nunca saem. ⚠️ O driver do drizzle não converte datas
+  no SQL cru: as datas agregadas vão por `.mapWith(coluna)` ou `to_char` ISO. O log
+  `members.lesson_evidence.read` leva só `{institutionId, profiles, lessons}`.
+- Sem os serviços montados (`HttpDeps.lessonSets` ausente), as rotas respondem 424
+  `LESSON_SETS_UNAVAILABLE`, com as mesmas guardas.
+- Testes: `tests/unit/lesson-evidence-build.test.ts`, `tests/integration/lesson-sets-admin.test.ts`,
+  `tests/integration/lesson-evidence.test.ts` (falsos em `tests/fakes/lesson-sets-in-memory.ts`, o
+  leitor guarda as linhas cruas e agrega como o SQL) e `tests/db/lesson-evidence.test.ts`
+  (`TEST_DATABASE_URL` só aponta o servidor local: o arquivo cria o banco próprio
+  `members_lesson_sets_test`, aplica o histórico real até a 0179, grava cursos e evidências e roda a
+  0180 pelo migrador; confere o SQL das leituras, a cascata do `deleteLesson`, a aula arquivada como
+  a sincronização faz e o ledger, as conquistas e as matrículas com a mesma contagem). Rodados num
+  Postgres 16 descartável em 29/11/2026.
+
 ## A chave dos pais do Clube no access-check (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 7 e 10.4. Sem migration.

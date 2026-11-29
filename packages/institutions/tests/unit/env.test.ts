@@ -105,6 +105,15 @@ describe('env', () => {
     )
   })
 
+  test('o ciclo da tarefa tem padrão de 5 min; 0 desliga; negativo não sobe (lote 18)', () => {
+    expect(loadEnv(prodEnv()).ASSIGNMENT_CYCLE_INTERVAL_MS).toBe(300_000)
+    const off = loadEnv(prodEnv({ ASSIGNMENT_CYCLE_INTERVAL_MS: '0' }))
+    expect(off.ASSIGNMENT_CYCLE_INTERVAL_MS).toBe(0)
+    expect(() => loadEnv(prodEnv({ ASSIGNMENT_CYCLE_INTERVAL_MS: '-1' }))).toThrow(
+      /ASSIGNMENT_CYCLE_INTERVAL_MS/,
+    )
+  })
+
   test('sem DATABASE_URL não sobe', () => {
     expect(() => loadEnv(prodEnv({ DATABASE_URL: '' }))).toThrow(/DATABASE_URL/)
   })

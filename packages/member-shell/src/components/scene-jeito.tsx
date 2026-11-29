@@ -7,8 +7,16 @@ import type {
   SceneState,
 } from '@sistemazero/core/learning/scene'
 import type { ComponentType } from 'react'
+import {
+  JeitoAparenciaRegraControls,
+  JeitoAparenciaRegraStage,
+} from './scene-jeito-aparencia-regra'
 import { JeitoCamadasControls, JeitoCamadasStage } from './scene-jeito-camadas'
 import { JeitoFolhaQuadrosControls, JeitoFolhaQuadrosStage } from './scene-jeito-folha-quadros'
+import {
+  JeitoVersaoPublicadaControls,
+  JeitoVersaoPublicadaStage,
+} from './scene-jeito-versao-publicada'
 import { JeitoVetorFormasControls, JeitoVetorFormasStage } from './scene-jeito-vetor-formas'
 
 /**
@@ -30,6 +38,14 @@ export interface TelaDoJeito {
 
 export const TELAS_DO_JEITO: Readonly<Record<JeitoSceneId, TelaDoJeito>> = {
   'jeito-folha-quadros': { Palco: JeitoFolhaQuadrosStage, Bancada: JeitoFolhaQuadrosControls },
+  'jeito-aparencia-regra': {
+    Palco: JeitoAparenciaRegraStage,
+    Bancada: JeitoAparenciaRegraControls,
+  },
+  'jeito-versao-publicada': {
+    Palco: JeitoVersaoPublicadaStage,
+    Bancada: JeitoVersaoPublicadaControls,
+  },
   'jeito-vetor-formas': { Palco: JeitoVetorFormasStage, Bancada: JeitoVetorFormasControls },
   'jeito-camadas': { Palco: JeitoCamadasStage, Bancada: JeitoCamadasControls },
   // ⭐ A próxima cena `jeito-*` AQUI.
