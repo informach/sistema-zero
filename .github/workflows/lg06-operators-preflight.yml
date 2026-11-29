@@ -1,0 +1,47 @@
+name: LG06 operadores publicos preflight
+on:
+  push:
+    branches: ['ops/lg06-operators-preflight-20261128']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.0'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/qualified
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-promotion-plans-46197668114
+          run-id: 46197668114
+          github-token: ${{ github.token }}
+          path: .cache/lg06/promotion
+      - name: Compilar operadores como no aceite publico
+        run: |
+          mkdir -p .cache/lg06/operators
+          bun --no-env-file build packages/studio-runtime/scripts/qualify-python-delivery.ts --target=node --format=esm --outfile=.cache/lg06/operators/delivery.mjs
+          bun --no-env-file build packages/studio-runtime/scripts/qualify-python-execution.ts --target=node --format=esm --outfile=.cache/lg06/operators/execution.mjs
+      - name: Provar preflight dos dois planos sem credencial e sem ativacao
+        run: node scripts/qa/lg06-qualification/operators-preflight.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-operators-preflight-${{ github.run_id }}
+          path: .cache/lg06/operators-preflight/
+          retention-days: 14
