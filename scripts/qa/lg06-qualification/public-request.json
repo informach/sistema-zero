@@ -1,9 +1,9 @@
 {
   "targets": [
-    "staging"
+    "production"
   ],
   "sources": {
     "staging": "e11323a5c9cc9f957c3997c56f0798979f14f6bf",
-    "production": "PENDING_QUALIFIED_MAIN_DEPLOYMENT"
+    "production": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
   }
 }
