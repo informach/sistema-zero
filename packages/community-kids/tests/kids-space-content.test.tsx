@@ -1,10 +1,10 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   KidsSpaceContent,
   type KidsSpaceContentProps,
 } from '../src/components/kids/kids-space-content'
-import type { HubChannelView, HubCommentView, HubThreadView } from '../src/lib/types'
+import type { HubChannelView, HubCommentView, HubMyModerationView, HubThreadView } from '../src/lib/types'
 
 const originalFetch = globalThis.fetch
 
@@ -143,20 +143,36 @@ function contentProps(): KidsSpaceContentProps {
 }
 
 function installActivityFetch() {
-  const activityFetch = mock(async () => Response.json({ items: [] }))
-  globalThis.fetch = Object.assign(activityFetch, { preconnect: originalFetch.preconnect })
+  const activityFetch = mock(async (_input: RequestInfo | URL, _init?: RequestInit) =>
+    Response.json({ items: [] }),
+  )
+  const moderation: HubMyModerationView = { unseen: 0, reports: [], removed: [] }
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = input instanceof Request ? input.url : String(input)
+      if (new URL(url, 'https://kids.test').pathname === '/api/hub/my-moderation')
+        return Response.json(moderation)
+      return activityFetch(input, init)
+    },
+    { preconnect: originalFetch.preconnect },
+  )
   localStorage.setItem('sz:kids:clube:onboarded:profile-1', '1')
   return activityFetch
 }
 
+let activityFetch: ReturnType<typeof installActivityFetch>
+beforeEach(() => {
+  activityFetch = installActivityFetch()
+})
+
 afterEach(() => {
+  cleanup()
   globalThis.fetch = originalFetch
   localStorage.clear()
 })
 
 describe('KidsSpaceContent — comportamento do boundary de apresentação', () => {
   test('encaminha navegação, abertura, composição e paginação do fórum', async () => {
-    const activityFetch = installActivityFetch()
     const props = contentProps()
     const onSelectChannel = mock(() => {})
     const onOpenThread = mock(() => {})
@@ -185,7 +201,6 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
   })
 
   test('encaminha motivo, cancelamento e envio do aviso ao professor', async () => {
-    const activityFetch = installActivityFetch()
     const props = contentProps()
     const onReportReasonChange = mock(() => {})
     const onCloseReport = mock(() => {})
@@ -370,7 +385,6 @@ describe('KidsSpaceContent — o Clube no celular não rola de lado', () => {
   // e o "com novidades" (sr-only, absoluto) escapava do recorte da fileira. happy-dom não
   // faz layout: travam-se as duas classes que resolvem.
   test('a coluna dos canais encolhe e a fileira contém o que é absoluto dentro dela', async () => {
-    installActivityFetch()
     await act(async () => {
       render(<KidsSpaceContent {...contentProps()} />)
     })
