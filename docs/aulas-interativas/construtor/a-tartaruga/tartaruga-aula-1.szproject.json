@@ -35,7 +35,7 @@
   "ir": null,
   "blocksState": null,
   "files": {
-    "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 7\nTAMANHO = 150\nCOR = \"deeppink\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nt.dot(30)\nt.circle(40)\nturtle.done()\n",
+    "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 7\nTAMANHO = 150\nCOR = \"deeppink\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nt.dot(30)\nt.circle(40)\nturtle.done()\n",
     "requirements.txt": ""
   }
 }

@@ -12,8 +12,9 @@ da galeria do Estúdio. Extra opcional: não conta para subir de posto, e o Expl
 pressupõe.
 
 A criança já monta jogos com os blocos do Estúdio. Aqui ela conhece outra linguagem sem largar os
-blocos: o Estúdio fica no **modo Ponte**, com os blocos Python à esquerda e o `main.py` à direita.
-Cada bloco é uma linha do programa, e mudar um bloco muda a linha.
+blocos: o Estúdio fica no **modo Ponte**, com os blocos Python e o `main.py` à vista juntos (abaixo de
+1024 px viram as abas Blocos e Código Python, então a fala nomeia os painéis, sem dizer o lado).
+Cada bloco de comando é uma linha do programa, e mudar um bloco muda a linha.
 
 ## 2. Duas aulas
 
@@ -26,16 +27,21 @@ Cada bloco é uma linha do programa, e mudar um bloco muda a linha.
 2. **O seu Passo a passo do projeto** (material).
 3. **Adivinhe antes de rodar** (explicação, quiz): sete pontas, metade do tamanho, qual linha é o
    **andar para frente**, e a cor. A previsão vem antes da mudança.
-4. **Mude a estrela** (entrega): PONTAS ímpar diferente de 5, a cor se quiser, e **desenhar ponto**
-   logo abaixo do repetir. Verificar, enviar e Concluir aula.
+4. **Mude a estrela** (entrega): PONTAS ímpar maior que 5, a cor se quiser (em inglês; um nome em
+   português dá o erro `bad color`, e a fala e a dica mandam voltar para gold), **desenhar ponto**
+   logo abaixo do repetir e, se quiser, TAMANHO 50 para conferir o palpite do quiz. Verificar,
+   enviar e Concluir aula.
 
 **Aula 2 · O meu spinner (criar).**
 
 1. **Um spinner feito de repetições** (explicação): o spinner pronto, um braço (andar, ponto,
    voltar) e a virada `360 / REPETICOES`. O Dedé pergunta por que dividir 360 e se dá para ter
-   mais braços.
+   mais braços. Gravada no projeto de demonstração (o spinner como a criança monta, sem a função
+   `braco` da referência).
 2. **Monte o seu spinner** (entrega): de um começo mínimo (só a tartaruga e `REPETICOES = 1`), a
-   criança monta o repetir com a variável, o braço e a virada com o calcular. O desafio extra (o
+   criança monta o repetir com a variável, o braço e a virada com o calcular. O bloco variável
+   chega com `valor` e o definir a função e o chamar com `minha_funcao`: a fala diz em que clicar e
+   o que escrever, com letras maiúsculas, e a dica cobre o `NameError` de um nome mal escrito. O desafio extra (o
    braço numa função `braco`) fica no Passo a passo. Verificar e enviar.
 3. **O que o seu spinner faz** (fechamento, quiz): os 60 graus, oito braços e por que voltar ao
    centro.
@@ -53,10 +59,13 @@ bloco (nada fica como código solto).
 
 ## 4. Objetivos (projeto Python, no servidor)
 
-- **Aula 1:** `PONTAS` diferente de 5 (roda o programa e lê a variável); o programa chama `t.dot`;
-  extra: chama `t.circle`. Envio em dia.
-- **Aula 2:** usa repetição; chama `t.forward` e `t.left`; `REPETICOES` maior que 2 (roda e lê);
-  extra: define a função `braco`. Envio em dia.
+- **Aula 1:** `PONTAS` maior que 5 (roda o programa e lê a variável; recusa o 5 da entrada, o 1 e
+  o 3, que vira um triângulo; o "ímpar" fica na fala, porque nenhuma regra confere); o programa
+  chama `t.dot` (a regra não sabe a ordem: a dica diz que o ponto fica abaixo do repetir); extra:
+  chama `t.circle`. Envio em dia.
+- **Aula 2:** usa repetição; chama `t.forward`, `t.dot` e `t.back` (um quadrado não passa);
+  `REPETICOES` maior que 2 (roda e lê); extra: define a função `braco`. A virada não é objetivo:
+  `t.left` recusaria quem vira com `t.right`, que também faz o spinner. Envio em dia.
 
 O projeto de entrada não cumpre nenhum obrigatório; a referência cumpre todos, inclusive o extra
 (`qa/tartaruga.test.ts`, com os fatos de estrutura do analisador CPython do Estúdio e uma execução
@@ -75,6 +84,10 @@ local com uma tartaruga de mentira). A execução real é a do executor: **Testa
   acabou de ler, e a conferência é rodar de novo.
 - **Cores em inglês** (`gold`, `deeppink`, `deepskyblue`): o Turtle só entende nomes em inglês ou
   códigos; o vídeo traduz cada uma.
+- **A tartaruga com forma de tartaruga e a caneta grossa.** `turtle.Turtle(shape="turtle")` (sem
+  ela, o Turtle desenha uma seta) e `t.pensize(3)` nos projetos de entrada, para a estrela dourada
+  aparecer no fundo branco.
+- **O caderno não responde o quiz.** A página da parte "Adivinhe antes de rodar" só pergunta.
 
 ## 6. Fora do escopo
 

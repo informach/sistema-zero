@@ -22,17 +22,17 @@
 
 [confident, clear, unhurried voice] Em Configurações, REPETICOES guarda um. Agora clique no um e escreva seis: o seu spinner vai ter seis braços.
 
-[engaging, energetic, conversational voice] Agora o repetir. Abra Programação e depois Repetições, e arraste o repetir para logo abaixo de cores da caneta.
+[engaging, energetic, conversational voice] Agora o repetir. Abra Programação e depois Repetições, e arraste o repetir para logo abaixo de espessura da caneta.
 
-[confident, clear, unhurried voice] O repetir vem com um número. Abra Programação e depois Variáveis, e coloque a variável REPETICOES em cima desse número. Assim, ele repete REPETICOES vezes.
+[confident, clear, unhurried voice] O repetir vem com o número quatro. Abra Programação e depois Variáveis, e arraste o bloco variável para cima desse quatro. Repare que ele chega com a palavra valor. Clique em valor e escreva REPETICOES, com letras maiúsculas, igualzinho ao de Configurações. Assim, ele repete REPETICOES vezes.
 
-[engaging, energetic, conversational voice] Agora o braço, dentro do repetir. Abra Turtle e depois Movimento, e arraste andar para frente para dentro do repetir. Depois, troque o cem pela variável TAMANHO.
+[engaging, energetic, conversational voice] Agora o braço, dentro do repetir. Abra Turtle e depois Movimento, e arraste andar para frente para dentro do repetir. Depois, arraste outra variável para cima do cem, clique em valor e escreva TAMANHO, também com letras maiúsculas.
 
 [confident, clear, unhurried voice] Abra Caneta e cores, e arraste desenhar ponto para logo abaixo do andar para frente. Troque o dez por trinta.
 
-[confident, clear, unhurried voice] Volte a Movimento e arraste andar para trás para logo abaixo do ponto, também com TAMANHO. Assim, a tartaruga volta ao centro.
+[confident, clear, unhurried voice] Volte a Movimento e arraste andar para trás para logo abaixo do ponto. No cem dele, coloque outra variável com TAMANHO. Assim, a tartaruga volta ao centro.
 
-[engaging, energetic, conversational voice] Por último, arraste virar à esquerda para o fim do repetir. Abra Números e matemática e coloque o calcular em cima do noventa. Escreva 360, escolha a divisão e coloque REPETICOES do outro lado. Repare na linha t.left, que divide 360 por REPETICOES.
+[engaging, energetic, conversational voice] Por último, arraste virar à esquerda para o fim do repetir. Abra Números e matemática e coloque o calcular em cima do noventa. Clique no um e escreva 360. No sinal de mais, escolha o sinal de dividir. No lugar do dois, coloque outra variável com REPETICOES. Repare na linha t.left, que divide 360 por REPETICOES.
 
 [curious] E se os braços ficarem tortos?
 
@@ -40,9 +40,11 @@
 
 [upbeat, encouraging voice] Agora teste: clique em Rodar de novo, no alto do Estúdio. Tá vendo? A tartaruga desenha os seis braços, um de cada vez.
 
+[reassuring, encouraging voice] Se aparecer um erro com a palavra NameError, o Python não achou um nome: confira se REPETICOES e TAMANHO estão escritos igualzinho, com letras maiúsculas.
+
 [upbeat, encouraging voice] Troque o seis por oito e rode de novo. Olha só: oito braços, e a virada se ajustou sozinha.
 
-[engaging, energetic, conversational voice] Quer um desafio extra? O Passo a passo mostra como transformar o braço numa função chamada braco.
+[engaging, energetic, conversational voice] Quer um desafio extra? O Passo a passo do projeto mostra como transformar o braço numa função chamada braco. Ele fica na Aula 1, na parte O seu Passo a passo do projeto.
 
 [reassuring, encouraging voice] Se algo não funcionou no seu desenho, volte aos blocos e confira se ficou assim: REPETICOES guarda um número maior que dois, e dentro do repetir estão andar para frente, desenhar ponto, andar para trás e virar à esquerda.
 

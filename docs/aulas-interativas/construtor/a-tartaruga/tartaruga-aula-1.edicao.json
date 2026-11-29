@@ -14,8 +14,8 @@
       "clipe": "video-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "e à direita está o Python. Repare: cada bloco é uma linha do programa. Quando você muda um bloco, a linha muda junto.",
-      "ancoraDepois": "Vai, sim! Você monta com os blocos, que já conhece, e vai lendo o Python ao lado. Vamos ler este programa de cima para",
+      "ancoraAntes": "mesmo programa. Repare: cada bloco de comando é uma linha do programa. Quando você muda um bloco, a linha muda junto.",
+      "ancoraDepois": "Vai, sim! Você monta com os blocos, que já conhece, e vai lendo o Python junto. Vamos ler este programa de cima para",
       "falaPrincipal": "Mas eu nunca escrevi Python. Vou conseguir?",
       "falaPersonagem": "Mas eu nunca escrevi Python. Vou conseguir?",
       "tags": ["[curious]"]
@@ -36,8 +36,8 @@
       "clipe": "video-mudar",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "dá. Agora clique no gold do bloco guardar COR e escreva o nome de uma cor em inglês, como deeppink, que é rosa forte.",
-      "ancoraDepois": "Sem problema: é só voltar o número e rodar de novo. Use números ímpares, como cinco, sete ou nove: com eles, a estrela",
+      "ancoraAntes": "um erro com as palavras bad color, o Python não conhece essa cor: escreva o nome em inglês, ou volte para gold.",
+      "ancoraDepois": "Sem problema: é só voltar o número e rodar de novo. Use números ímpares maiores que cinco, como sete ou nove: com eles,",
       "falaPrincipal": "E se o desenho ficar esquisito?",
       "falaPersonagem": "E se o desenho ficar esquisito?",
       "tags": ["[curious]"]

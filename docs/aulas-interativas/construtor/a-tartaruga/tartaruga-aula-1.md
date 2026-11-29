@@ -1,6 +1,6 @@
 # A estrela da tartaruga
 
-Extra do Construtor · A Tartaruga · 2D · Python com a extensão Turtle, nos blocos com o Python ao lado (modo Ponte). Ajuda livre no Passo a passo do projeto; sem certificado e sem publicação obrigatória. Na edição kids, Debinha diz as frases das tabelas de substituição do roteiro.
+Extra do Construtor · A Tartaruga · 2D · Python com a extensão Turtle, nos blocos com o código Python junto (modo Ponte). Ajuda livre no Passo a passo do projeto; sem certificado e sem publicação obrigatória. Na edição kids, Debinha diz as frases das tabelas de substituição do roteiro.
 
 ## Parte 1. Uma tartaruga que desenha
 
@@ -44,8 +44,8 @@ Mude a estrela.
 - Espaço de trabalho: projeto.
 - Conclusão: video-mudar, projeto; envio atualizado.
 
-- Em Configurações, PONTAS guarda um número diferente de 5.
-- Depois de repetir, a tartaruga desenha um ponto.
+- Em Configurações, PONTAS guarda um número maior que 5.
+- A tartaruga desenha um ponto com o bloco desenhar ponto.
 - Extra: a tartaruga também desenha um círculo.
 
 [Fala integral](tartaruga-aula-1.roteiro.md) · [Passo a passo](passo-a-passo.md).

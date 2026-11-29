@@ -23,8 +23,15 @@ export const EXTENSAO_TURTLE = 'python-turtle'
 const arquivo = (...linhas: string[]) => `${linhas.join('\n')}\n`
 
 /**
+ * A tartaruga nasce com a forma de tartaruga (sem `shape`, o Turtle desenha uma seta) e a caneta de
+ * espessura 3, para a linha dourada aparecer no fundo branco do Estúdio.
+ */
+const NOVA_TARTARUGA = ['t = turtle.Turtle(shape="turtle")', 't.color(COR)', 't.pensize(3)']
+
+/**
  * Aula 1, o ponto de partida: uma estrela pronta. A virada de cada ponta (180 − 180 ÷ PONTAS)
- * fecha a estrela para qualquer número ímpar de pontas: com 5 são 144 graus, com 7 são uns 154.
+ * fecha o desenho para qualquer número ímpar de pontas (com 5 são 144 graus, com 7 são uns 154):
+ * com 3 sai um triângulo, e de 5 em diante, uma estrela. Com um número par, o desenho não fecha.
  */
 export const ESTRELA_INICIO = arquivo(
   '# 📦 Bibliotecas',
@@ -36,8 +43,7 @@ export const ESTRELA_INICIO = arquivo(
   'COR = "gold"',
   '',
   '# ⚙️ Ao iniciar',
-  't = turtle.Turtle()',
-  't.color(COR)',
+  ...NOVA_TARTARUGA,
   'for _ in range(PONTAS):',
   '    t.forward(TAMANHO)',
   '    t.right(180 - 180 / PONTAS)',
@@ -55,8 +61,7 @@ export const ESTRELA_GABARITO = arquivo(
   'COR = "deeppink"',
   '',
   '# ⚙️ Ao iniciar',
-  't = turtle.Turtle()',
-  't.color(COR)',
+  ...NOVA_TARTARUGA,
   'for _ in range(PONTAS):',
   '    t.forward(TAMANHO)',
   '    t.right(180 - 180 / PONTAS)',
@@ -76,8 +81,31 @@ export const SPINNER_INICIO = arquivo(
   'COR = "deepskyblue"',
   '',
   '# ⚙️ Ao iniciar',
-  't = turtle.Turtle()',
-  't.color(COR)',
+  ...NOVA_TARTARUGA,
+  'turtle.done()',
+)
+
+/**
+ * Aula 2, a demonstração: o spinner como a criança monta na Parte 2, com o braço dentro do repetir
+ * e sem a função do desafio extra. É o projeto em que a abertura da Aula 2 é gravada (a referência
+ * tem a função `braco`, que a criança ainda não viu).
+ */
+export const SPINNER_DEMONSTRACAO = arquivo(
+  '# 📦 Bibliotecas',
+  'import turtle',
+  '',
+  '# 🎛️ Configurações',
+  'REPETICOES = 6',
+  'TAMANHO = 100',
+  'COR = "deepskyblue"',
+  '',
+  '# ⚙️ Ao iniciar',
+  ...NOVA_TARTARUGA,
+  'for _ in range(REPETICOES):',
+  '    t.forward(TAMANHO)',
+  '    t.dot(30)',
+  '    t.back(TAMANHO)',
+  '    t.left(360 / REPETICOES)',
   'turtle.done()',
 )
 
@@ -101,9 +129,7 @@ export const SPINNER_GABARITO = arquivo(
   '    t.back(TAMANHO)',
   '',
   '# ⚙️ Ao iniciar',
-  't = turtle.Turtle()',
-  't.color(COR)',
-  't.pensize(4)',
+  ...NOVA_TARTARUGA,
   'for _ in range(REPETICOES):',
   '    braco()',
   '    t.left(360 / REPETICOES)',
@@ -136,16 +162,22 @@ export const PROJETOS_DA_TARTARUGA = {
 
 export type AulaDaTartaruga = keyof typeof PROJETOS_DA_TARTARUGA
 
+/** O projeto em que a abertura da Aula 2 é gravada (não entra no manifesto). */
+export const DEMONSTRACAO_DO_SPINNER = {
+  id: 'tartaruga-spinner-demonstracao',
+  nome: 'O meu spinner',
+  fonte: SPINNER_DEMONSTRACAO,
+} as const
+
 /** O projeto Python clássico do Estúdio (formato 3, modo Ponte), com a extensão Turtle. */
+const projetoPython = (p: { id: string; nome: string; fonte: string }) =>
+  projetoPythonClassico({ id: p.id, nome: p.nome, fonte: p.fonte, extensao: EXTENSAO_TURTLE })
+
 export function projetoTartaruga(aula: AulaDaTartaruga, qual: 'inicio' | 'gabarito') {
-  const p = PROJETOS_DA_TARTARUGA[aula][qual]
-  return projetoPythonClassico({
-    id: p.id,
-    nome: p.nome,
-    fonte: p.fonte,
-    extensao: EXTENSAO_TURTLE,
-  })
+  return projetoPython(PROJETOS_DA_TARTARUGA[aula][qual])
 }
+
+export const projetoDemonstracaoDoSpinner = () => projetoPython(DEMONSTRACAO_DO_SPINNER)
 
 /**
  * A paleta de cada aula: só os blocos que a aula usa e os poucos que a criança pode querer para

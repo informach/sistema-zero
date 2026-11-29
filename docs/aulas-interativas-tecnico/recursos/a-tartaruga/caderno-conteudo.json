@@ -33,7 +33,7 @@
         },
         {
           "kind": "text",
-          "text": "A tartaruga anda, vira e deixa uma linha por onde passa, como uma caneta. Quem manda nela é um programa em Python, uma linguagem que muita gente usa no mundo todo. Você monta com os blocos, e o Python aparece ao lado: cada bloco é uma linha do programa."
+          "text": "A tartaruga anda, vira e deixa uma linha por onde passa, como uma caneta. Quem manda nela é um programa em Python, uma linguagem que muita gente usa no mundo todo. Você monta com os blocos, e o Python aparece junto: cada bloco de comando é uma linha do programa."
         },
         {
           "kind": "box",
@@ -71,12 +71,12 @@
       "scene": "estrela5",
       "kicker": "Aula 1 · Parte 1 · O Estúdio na Ponte",
       "title": "Blocos e Python lado a lado",
-      "subtitle": "No modo Ponte, os blocos ficam à esquerda e o Python à direita.",
+      "subtitle": "No modo Ponte, o Estúdio mostra os blocos e o código Python juntos.",
       "items": [
         {
           "kind": "box",
-          "title": "Cada bloco é uma linha",
-          "text": "Quando você muda um bloco, a linha do Python muda junto. Você não precisa escrever o Python: é só ler o que aparece ao lado.",
+          "title": "Cada bloco de comando é uma linha",
+          "text": "Quando você muda um bloco, a linha do Python muda junto. Você não precisa escrever o Python: é só ler o código, na aba <b>main.py</b>.",
           "tone": "note"
         },
         {
@@ -136,23 +136,23 @@
       "aula": "aula-1",
       "scene": "estrela5",
       "kicker": "Aula 1 · Parte 3 · Adivinhe antes de rodar",
-      "title": "O que cada ajuste faz",
+      "title": "O que cada ajuste faz?",
       "subtitle": "Antes de mudar o programa, pense no que vai acontecer.",
       "items": [
         {
           "kind": "step",
           "title": "1. PONTAS",
-          "text": "O repetir roda PONTAS vezes, e a virada também usa PONTAS. Mudou o número, muda quantas pontas a estrela tem."
+          "text": "O repetir roda PONTAS vezes, e a virada também usa PONTAS. Se PONTAS guardar 7 em vez de 5, o que você acha que a tartaruga desenha?"
         },
         {
           "kind": "step",
           "title": "2. TAMANHO",
-          "text": "É quantos passos a tartaruga anda em cada ponta. Mais passos, estrela maior. Menos passos, estrela menor."
+          "text": "TAMANHO guarda 150. Se guardar 50, o que muda no desenho?"
         },
         {
           "kind": "step",
           "title": "3. COR",
-          "text": "É a cor da linha. Use o nome de uma cor em inglês, como gold (dourado), deeppink (rosa forte), red (vermelho) ou green (verde)."
+          "text": "COR guarda gold, que é dourado em inglês. Se você trocar por deeppink, o que muda no desenho?"
         },
         {
           "kind": "box",
@@ -174,12 +174,12 @@
         {
           "kind": "step",
           "title": "1. Mude as pontas",
-          "text": "Clique no 5 do bloco <b>guardar PONTAS</b> e escreva outro número ímpar, como 7 ou 9. Clique fora do bloco: a linha PONTAS do Python muda junto."
+          "text": "Clique no 5 do bloco <b>guardar PONTAS</b> e escreva um número ímpar maior que 5, como 7 ou 9. Clique fora do bloco: a linha PONTAS do Python muda junto."
         },
         {
           "kind": "step",
           "title": "2. Se quiser, mude a cor",
-          "text": "Clique no gold do bloco <b>guardar COR</b> e escreva outra cor em inglês, como deeppink."
+          "text": "Clique no gold do bloco <b>guardar COR</b> e escreva outra cor em inglês, como deeppink. O Python só entende o nome em inglês."
         },
         {
           "kind": "step",
@@ -205,13 +205,13 @@
         {
           "kind": "box",
           "title": "Teste",
-          "text": "Clique em <b>Rodar de novo</b>, no alto do Estúdio. A estrela aparece com o novo número de pontas e termina com um ponto. Se quiser, arraste também <b>desenhar círculo</b> e veja onde ele aparece: é o desafio extra.",
+          "text": "Clique em <b>Rodar de novo</b>, no alto do Estúdio. A estrela aparece com o novo número de pontas e termina com um ponto. Quer conferir um palpite do quiz? Troque o 150 de TAMANHO por 50, rode e depois volte para 150. Se quiser, arraste também <b>desenhar círculo</b> e veja onde ele aparece: é o desafio extra.",
           "tone": "test"
         },
         {
           "kind": "box",
           "title": "Se não funcionar",
-          "text": "Se a estrela não fechar, use um número ímpar. Se aparecer um ponto em cada ponta, o desenhar ponto ficou dentro do repetir: arraste para logo abaixo dele.",
+          "text": "Se a estrela não fechar, use um número ímpar maior que 5: com 3 sai um triângulo. Se aparecer um erro com <b>bad color</b>, escreva a cor em inglês, ou volte para gold. Se aparecer um ponto em cada ponta, o desenhar ponto ficou dentro do repetir: arraste para logo abaixo dele.",
           "tone": "note"
         },
         {
@@ -244,17 +244,17 @@
         {
           "kind": "step",
           "title": "2. O repetir",
-          "text": "Abra <b>🐍 Programação &gt; Repetições</b> e arraste <b>repetir</b> para logo abaixo de cores da caneta. Em <b>🐍 Programação &gt; Variáveis</b>, coloque REPETICOES em cima do número do repetir."
+          "text": "Abra <b>🐍 Programação &gt; Repetições</b> e arraste <b>repetir</b> para logo abaixo de espessura da caneta. Em <b>🐍 Programação &gt; Variáveis</b>, arraste <b>variável</b> para cima do 4. Ela chega com <b>valor</b>: clique e escreva REPETICOES, com letras maiúsculas."
         },
         {
           "kind": "step",
           "title": "3. O braço",
-          "text": "Dentro do repetir: <b>andar para frente</b> com TAMANHO, <b>desenhar ponto</b> com 30 e <b>andar para trás</b> com TAMANHO."
+          "text": "Dentro do repetir: <b>andar para frente</b>, <b>desenhar ponto</b> com 30 e <b>andar para trás</b>. No 100 de cada andar, uma variável com TAMANHO."
         },
         {
           "kind": "step",
           "title": "4. A virada",
-          "text": "No fim do repetir, <b>virar à esquerda</b>. Em <b>🐍 Programação &gt; Números e matemática</b>, coloque <b>calcular</b> em cima do 90: 360, a divisão e REPETICOES."
+          "text": "No fim do repetir, <b>virar à esquerda</b>. Em <b>🐍 Programação &gt; Números e matemática</b>, coloque <b>calcular</b> em cima do 90: troque o 1 por 360, escolha <b>÷</b> no lugar do + e, no lugar do 2, uma variável com REPETICOES."
         },
         {
           "kind": "box",
@@ -281,12 +281,12 @@
         {
           "kind": "step",
           "title": "1. Defina a função",
-          "text": "Abra <b>🐍 Programação &gt; Funções</b> e arraste <b>definir a função</b> para a área Meus moldes. Dê o nome braco, sem acento, e leve para dentro dela os três blocos do braço."
+          "text": "Abra <b>🐍 Programação &gt; Funções</b> e arraste <b>definir a função</b> para a área Meus moldes. Clique em <b>minha_funcao</b> e escreva braco, sem acento. Leve para dentro dela os três blocos do braço."
         },
         {
           "kind": "step",
           "title": "2. Chame a função",
-          "text": "Dentro do repetir, antes do virar à esquerda, coloque <b>chamar braco</b>. O spinner continua igual."
+          "text": "Dentro do repetir, antes do virar à esquerda, coloque <b>chamar</b>, clique em <b>minha_funcao</b> e escreva braco. O spinner continua igual."
         }
       ]
     },
@@ -308,7 +308,7 @@
         {
           "kind": "box",
           "title": "Se não funcionar",
-          "text": "Se os braços ficarem tortos, confira se o virar à esquerda está dentro do repetir, depois do andar para trás. Se aparecer um erro na função, confira se o nome é braco nos dois blocos.",
+          "text": "Se aparecer um erro com <b>NameError</b>, confira se REPETICOES e TAMANHO estão escritos igualzinho, com letras maiúsculas. Se os braços ficarem tortos, confira se o virar à esquerda está dentro do repetir, depois do andar para trás. Na função, o nome é braco nos dois blocos.",
           "tone": "note"
         },
         {

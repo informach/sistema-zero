@@ -18,14 +18,14 @@
     },
     {
       "key": "video-criar",
-      "plannedVideo": "Título: Monte o seu spinner\n\nMaster integral da professora. Roteiro: tartaruga-aula-2.roteiro.md, clipe video-criar. Substituições kids: [{\"id\":\"video-criar-K1\",\"clipe\":\"video-criar\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se os braços ficarem tortos?\",\"falaPersonagem\":\"E se os braços ficarem tortos?\",\"ancoraAntes\":\"360, escolha a divisão e coloque REPETICOES do outro lado. Repare na linha t.left, que divide 360 por REPETICOES.\",\"ancoraDepois\":\"Confira se o virar à esquerda está dentro do repetir, depois do andar para trás. A tartaruga precisa voltar ao centro\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "plannedVideo": "Título: Monte o seu spinner\n\nMaster integral da professora. Roteiro: tartaruga-aula-2.roteiro.md, clipe video-criar. Substituições kids: [{\"id\":\"video-criar-K1\",\"clipe\":\"video-criar\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se os braços ficarem tortos?\",\"falaPersonagem\":\"E se os braços ficarem tortos?\",\"ancoraAntes\":\"No lugar do dois, coloque outra variável com REPETICOES. Repare na linha t.left, que divide 360 por REPETICOES.\",\"ancoraDepois\":\"Confira se o virar à esquerda está dentro do repetir, depois do andar para trás. A tartaruga precisa voltar ao centro\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-criar",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora monte o seu spinner! Clique em Expandir. Faça REPETICOES guardar 6 e monte o repetir com andar para frente, desenhar ponto, andar para trás e virar à esquerda 360 dividido por REPETICOES. Rode de novo. Depois clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte."
+        "text": "Agora monte o seu spinner! Faça REPETICOES guardar 6 e monte o repetir com andar para frente, desenhar ponto, andar para trás e virar à esquerda 360 ÷ REPETICOES. Nos nomes, use uma variável: clique em valor e escreva o nome em maiúsculas. Rode de novo, clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte."
       }
     },
     {
@@ -171,7 +171,7 @@
           "ir": null,
           "blocksState": null,
           "files": {
-            "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nturtle.done()\n",
+            "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nturtle.done()\n",
             "requirements.txt": ""
           }
         },
@@ -215,7 +215,7 @@
               "ir": null,
               "blocksState": null,
               "files": {
-                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nturtle.done()\n",
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nturtle.done()\n",
                 "requirements.txt": ""
               }
             },
@@ -256,7 +256,7 @@
               "ir": null,
               "blocksState": null,
               "files": {
-                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 6\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# 🧩 Meus moldes\ndef braco():\n    t.forward(TAMANHO)\n    t.dot(30)\n    t.back(TAMANHO)\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nt.pensize(4)\nfor _ in range(REPETICOES):\n    braco()\n    t.left(360 / REPETICOES)\nturtle.done()\n",
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 6\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# 🧩 Meus moldes\ndef braco():\n    t.forward(TAMANHO)\n    t.dot(30)\n    t.back(TAMANHO)\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nfor _ in range(REPETICOES):\n    braco()\n    t.left(360 / REPETICOES)\nturtle.done()\n",
                 "requirements.txt": ""
               }
             }
@@ -302,7 +302,7 @@
           {
             "id": "usa-repetir",
             "label": "O programa usa o bloco repetir.",
-            "hint": "Abra Programação e Repetições e encaixe repetir em Ao iniciar, acima de manter a janela aberta.",
+            "hint": "Abra Programação e Repetições e encaixe repetir em Ao iniciar, logo abaixo de espessura da caneta e acima de manter a janela aberta.",
             "programmingLanguage": "python",
             "profileId": "python-browser",
             "rule": {
@@ -312,7 +312,7 @@
           {
             "id": "anda",
             "label": "A tartaruga anda para frente.",
-            "hint": "Abra Turtle e Movimento e encaixe andar para frente dentro do repetir.",
+            "hint": "Abra Turtle e Movimento e encaixe andar para frente dentro do repetir. Arraste uma variável para cima do 100, clique em valor e escreva TAMANHO, com letras maiúsculas.",
             "programmingLanguage": "python",
             "profileId": "python-browser",
             "rule": {
@@ -321,20 +321,31 @@
             }
           },
           {
-            "id": "vira",
-            "label": "A tartaruga vira à esquerda.",
-            "hint": "Abra Turtle e Movimento e encaixe virar à esquerda dentro do repetir, depois de voltar ao centro.",
+            "id": "ponto",
+            "label": "A tartaruga desenha um ponto na ponta do braço.",
+            "hint": "Abra Turtle e Caneta e cores e encaixe desenhar ponto dentro do repetir, logo abaixo do andar para frente.",
             "programmingLanguage": "python",
             "profileId": "python-browser",
             "rule": {
               "type": "callsFunction",
-              "name": "t.left"
+              "name": "t.dot"
+            }
+          },
+          {
+            "id": "volta",
+            "label": "A tartaruga anda para trás, de volta ao centro.",
+            "hint": "Abra Turtle e Movimento e encaixe andar para trás logo abaixo do desenhar ponto. Arraste uma variável para cima do 100, clique em valor e escreva TAMANHO, com letras maiúsculas.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "callsFunction",
+              "name": "t.back"
             }
           },
           {
             "id": "bracos",
             "label": "Em Configurações, REPETICOES guarda um número maior que 2.",
-            "hint": "Clique no 1 do bloco guardar REPETICOES e escreva quantos braços o seu spinner vai ter, como 6.",
+            "hint": "Clique no 1 do bloco guardar REPETICOES e escreva quantos braços o seu spinner vai ter, como 6. Se aparecer um erro com a palavra NameError, confira se REPETICOES e TAMANHO estão escritos igualzinho, com letras maiúsculas.",
             "programmingLanguage": "python",
             "profileId": "python-browser",
             "rule": {
@@ -358,7 +369,7 @@
           {
             "id": "braco-extra",
             "label": "Extra: o braço virou a função braco.",
-            "hint": "Em Meus moldes, defina a função braco com andar para frente, desenhar ponto e andar para trás. No repetir, chame braco.",
+            "hint": "Em Meus moldes, coloque definir a função, clique em minha_funcao e escreva braco. Leve para dentro dela os três blocos do braço. No repetir, coloque chamar, clique em minha_funcao e escreva braco.",
             "optional": true,
             "programmingLanguage": "python",
             "profileId": "python-browser",

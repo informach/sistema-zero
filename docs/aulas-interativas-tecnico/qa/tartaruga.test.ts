@@ -69,13 +69,15 @@ import {
   EXTENSOES_DA_RELEASE_C02,
 } from '../../desafios-do-jogo/ambiente-python'
 import { gravarArquivo } from './gravar-arquivo'
-import { tartarugaAulas } from './tartaruga-conteudo'
+import { tartarugaAjuda, tartarugaAulas } from './tartaruga-conteudo'
 import { TARTARUGA_CHECKS } from './tartaruga-criterios'
 import {
   type AulaDaTartaruga,
+  DEMONSTRACAO_DO_SPINNER,
   EXTENSAO_TURTLE,
   PALETA_DA_TARTARUGA,
   PROJETOS_DA_TARTARUGA,
+  projetoDemonstracaoDoSpinner,
   projetoTartaruga,
   TARTARUGA_CURSO,
 } from './tartaruga-projeto'
@@ -442,12 +444,29 @@ function rodar(fonte: string) {
 }
 
 describe.skipIf(!PYTHON)('A Tartaruga: os projetos no CPython do Estúdio', () => {
-  test.each(
-    AULAS.flatMap((aula) => (['inicio', 'gabarito'] as const).map((q) => [aula, q] as const)),
-  )('%s %s: o main.py vai aos blocos e volta inteiro, sem o Estúdio reescrever', (aula, qual) => {
-    const fonte = PROJETOS_DA_TARTARUGA[aula][qual].fonte
+  test.each([
+    ...AULAS.flatMap((aula) =>
+      (['inicio', 'gabarito'] as const).map(
+        (qual) =>
+          [
+            aula,
+            qual,
+            PROJETOS_DA_TARTARUGA[aula][qual].fonte,
+            projetoTartaruga(aula, qual).files['main.py'],
+          ] as const,
+      ),
+    ),
+    [
+      'aula-2',
+      'demonstracao',
+      DEMONSTRACAO_DO_SPINNER.fonte,
+      projetoDemonstracaoDoSpinner().files['main.py'],
+    ] as const,
+  ])('%s %s: o main.py vai aos blocos e volta inteiro, sem o Estúdio reescrever', (aula, _qual, fonte, arquivo) => {
     expect(fonte).not.toContain('\r')
-    expect(projetoTartaruga(aula, qual).files['main.py']).toBe(fonte)
+    expect(arquivo).toBe(fonte)
+    // A tartaruga tem a forma de tartaruga (sem ela, o Turtle desenha uma seta) e a caneta grossa.
+    expect(fonte).toContain('t = turtle.Turtle(shape="turtle")\nt.color(COR)\nt.pensize(3)\n')
     const parsed = servico({ operation: 'parse', path: 'main.py', source: fonte, compilable: true })
     expect(parsed.diagnostics).toEqual([])
     const document = {
@@ -509,6 +528,24 @@ describe.skipIf(!PYTHON)('A Tartaruga: os projetos no CPython do Estúdio', () =
     }
   })
 
+  test('aula-2: a demonstração cumpre os obrigatórios, e um quadrado ou a virada à direita não mudam isso', () => {
+    const fatos = (fonte: string) => StudioPythonStructureFactsSchema.parse(estrutura(fonte))
+    const obrigatorias = TARTARUGA_CHECKS['aula-2'].filter(
+      (c) => !c.optional && c.rule.type !== 'behavior' && c.rule.type !== 'functionReturns',
+    )
+    const passa = (fonte: string) => obrigatorias.every((c) => cumpre(fatos(fonte), c.rule))
+    expect(passa(DEMONSTRACAO_DO_SPINNER.fonte)).toBe(true)
+    // Virar para o outro lado também faz o spinner: a virada não é objetivo.
+    expect(passa(DEMONSTRACAO_DO_SPINNER.fonte.replace('t.left(', 't.right('))).toBe(true)
+    // Um quadrado (andar e virar no repetir) não passa: falta voltar ao centro e o ponto.
+    const quadrado = PROJETOS_DA_TARTARUGA['aula-2'].inicio.fonte.replace(
+      't.pensize(3)\n',
+      't.pensize(3)\nfor _ in range(4):\n    t.forward(TAMANHO)\n    t.left(90)\n',
+    )
+    expect(quadrado).toContain('range(4)')
+    expect(passa(quadrado)).toBe(false)
+  })
+
   test.each(
     AULAS,
   )('%s: rodando com uma tartaruga de mentira, a execução reprova a entrada e aprova a referência', (aula) => {
@@ -538,13 +575,82 @@ describe.skipIf(!PYTHON)('A Tartaruga: os projetos no CPython do Estúdio', () =
     const sete = rodar(PROJETOS_DA_TARTARUGA['aula-1'].gabarito.fonte)
     expect([sete.segments, sete.dots]).toEqual([7, 1])
     expect(Math.abs(sete.end[0]) + Math.abs(sete.end[1])).toBeLessThan(1e-3)
-    const spinner = rodar(PROJETOS_DA_TARTARUGA['aula-2'].gabarito.fonte)
-    expect([spinner.segments, spinner.dots]).toEqual([12, 6])
-    expect(spinner.end.map((v) => Math.abs(v) % 360 < 1e-3 || Math.abs(v - 360) < 1e-3)).toEqual([
-      true,
-      true,
-      true,
-    ])
+    for (const fonte of [
+      PROJETOS_DA_TARTARUGA['aula-2'].gabarito.fonte,
+      DEMONSTRACAO_DO_SPINNER.fonte,
+    ]) {
+      const spinner = rodar(fonte)
+      expect([spinner.segments, spinner.dots]).toEqual([12, 6])
+      expect(spinner.end.map((v) => Math.abs(v) % 360 < 1e-3 || Math.abs(v - 360) < 1e-3)).toEqual([
+        true,
+        true,
+        true,
+      ])
+    }
+  })
+
+  test('PONTAS: os ímpares maiores que 5 fecham a estrela e passam; 3, 5 e os pares não', () => {
+    const regra = TARTARUGA_CHECKS['aula-1'].find((c) => c.id === 'pontas-mudou')!.rule
+    for (const pontas of [3, 4, 5, 6, 7, 8, 9, 11]) {
+      const run = rodar(
+        PROJETOS_DA_TARTARUGA['aula-1'].inicio.fonte.replace('PONTAS = 5', `PONTAS = ${pontas}`),
+      )
+      const fecha = Math.abs(run.end[0]) + Math.abs(run.end[1]) < 1e-3
+      expect(fecha, `PONTAS = ${pontas}`).toBe(pontas % 2 === 1)
+      const passou = judgeExecutionObservation(
+        regra as Parameters<typeof judgeExecutionObservation>[0],
+        {
+          id: 'pontas-mudou',
+          type: 'behavior',
+          final: { found: true, value: pontas },
+        },
+      ).passed
+      expect(passou, `PONTAS = ${pontas}`).toBe(pontas > 5)
+    }
+  })
+})
+
+describe('A Tartaruga: o texto da tela', () => {
+  const CADERNO = fileURLToPath(
+    new URL('../recursos/a-tartaruga/caderno-conteudo.json', import.meta.url),
+  )
+  const caderno = JSON.parse(readFileSync(CADERNO, 'utf8')) as {
+    paginas: { id: string; items: { kind: string; title?: string; text?: string }[] }[]
+  }
+
+  test('os painéis têm nome, nunca "à esquerda" ou "à direita" (os blocos virar são nomes)', () => {
+    const textos = [
+      ...AULAS.flatMap((a) => [
+        ler(`tartaruga-${a}.roteiro.md`),
+        ler(`tartaruga-${a}.manifesto.json`),
+      ]),
+      ler('passo-a-passo.md'),
+      readFileSync(CADERNO, 'utf8'),
+    ]
+    for (const texto of textos) {
+      const semBlocos = texto.replace(/virar? (?:à|a) (?:esquerda|direita)|virada à direita/g, '')
+      expect(semBlocos.match(/à (?:esquerda|direita)|Python ao lado/g)).toBeNull()
+    }
+  })
+
+  test('a fala diz em que clicar nos blocos que chegam com valor e minha_funcao', () => {
+    const criar = tartarugaAulas[1]!.trechos.find((t) => t.key === 'criar')!
+    expect(criar.text).toContain('Clique em valor e escreva REPETICOES, com letras maiúsculas')
+    expect(criar.text).toContain('clique em valor e escreva TAMANHO')
+    expect(criar.text).toContain('escolha o sinal de dividir')
+    expect(criar.text).toContain('NameError')
+    const extra = tartarugaAjuda.find((h) => h.key === 'extra')!
+    expect(extra.steps.filter((s) => s.includes('minha_funcao')).length).toBe(2)
+  })
+
+  test('a página do caderno antes do quiz só pergunta: as respostas ficam para o quiz', () => {
+    const prever = caderno.paginas.find((p) => p.id === 'prever')!
+    const passos = prever.items.filter((i) => i.kind === 'step')
+    expect(passos.length).toBeGreaterThan(0)
+    for (const passo of passos) {
+      expect(passo.text?.trim().endsWith('?'), passo.title).toBe(true)
+      expect(passo.text).not.toMatch(/menor|maior|cor da linha|7 pontas|sete pontas|rosa/i)
+    }
   })
 })
 
@@ -555,6 +661,9 @@ describe('A Tartaruga: arquivos gerados', () => {
         'passo-a-passo.md',
         'modulos.md',
         'blocos.json',
+        'tartaruga-aula-1.debinha.elevenlabs.txt',
+        'tartaruga-aula-2.dede.elevenlabs.txt',
+        'tartaruga-aula-2-demonstracao.szproject.json',
         ...AULAS.flatMap((a) => [
           `tartaruga-${a}.manifesto.json`,
           `tartaruga-${a}.roteiro.md`,
@@ -576,5 +685,16 @@ describe('A Tartaruga: arquivos gerados', () => {
     for (const [nome, texto] of antes)
       if (ler(nome) !== texto) gravarArquivo(`${dir}${nome}`, texto)
     expect(mudaram, 'rode bun docs/aulas-interativas-tecnico/qa/gerar-tartaruga.ts').toEqual([])
+  }, 60_000)
+
+  // O caderno confere o caderno-conteudo.json contra a aula real (aula e parte de cada folha, a
+  // saída de cada envio) e que cada linha dos programas tem o nome de um bloco do Estúdio. Ele só
+  // escreve em tmp/ (fora do git); o PDF é o render à parte, com o Chrome.
+  test('o caderno-conteudo.json acompanha a aula e os programas', () => {
+    const result = Bun.spawnSync(
+      ['bun', fileURLToPath(new URL('../recursos/a-tartaruga/gerar-caderno.ts', import.meta.url))],
+      { stdout: 'pipe', stderr: 'pipe' },
+    )
+    expect(result.exitCode, result.stderr.toString()).toBe(0)
   }, 60_000)
 })

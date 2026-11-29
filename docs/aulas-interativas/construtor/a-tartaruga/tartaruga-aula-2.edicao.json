@@ -36,7 +36,7 @@
       "clipe": "video-criar",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "360, escolha a divisão e coloque REPETICOES do outro lado. Repare na linha t.left, que divide 360 por REPETICOES.",
+      "ancoraAntes": "No lugar do dois, coloque outra variável com REPETICOES. Repare na linha t.left, que divide 360 por REPETICOES.",
       "ancoraDepois": "Confira se o virar à esquerda está dentro do repetir, depois do andar para trás. A tartaruga precisa voltar ao centro",
       "falaPrincipal": "E se os braços ficarem tortos?",
       "falaPersonagem": "E se os braços ficarem tortos?",

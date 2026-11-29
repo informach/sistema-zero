@@ -35,7 +35,7 @@
   "ir": null,
   "blocksState": null,
   "files": {
-    "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nturtle.done()\n",
+    "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nturtle.done()\n",
     "requirements.txt": ""
   }
 }

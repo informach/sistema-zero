@@ -35,7 +35,7 @@
   "ir": null,
   "blocksState": null,
   "files": {
-    "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 6\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# 🧩 Meus moldes\ndef braco():\n    t.forward(TAMANHO)\n    t.dot(30)\n    t.back(TAMANHO)\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nt.pensize(4)\nfor _ in range(REPETICOES):\n    braco()\n    t.left(360 / REPETICOES)\nturtle.done()\n",
+    "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 6\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# 🧩 Meus moldes\ndef braco():\n    t.forward(TAMANHO)\n    t.dot(30)\n    t.back(TAMANHO)\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nfor _ in range(REPETICOES):\n    braco()\n    t.left(360 / REPETICOES)\nturtle.done()\n",
     "requirements.txt": ""
   }
 }

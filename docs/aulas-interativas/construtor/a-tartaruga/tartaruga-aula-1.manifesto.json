@@ -6,14 +6,14 @@
   "blocks": [
     {
       "key": "video-abertura",
-      "plannedVideo": "Título: Uma tartaruga que desenha\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Mas eu nunca escrevi Python. Vou conseguir?\",\"falaPersonagem\":\"Mas eu nunca escrevi Python. Vou conseguir?\",\"ancoraAntes\":\"e à direita está o Python. Repare: cada bloco é uma linha do programa. Quando você muda um bloco, a linha muda junto.\",\"ancoraDepois\":\"Vai, sim! Você monta com os blocos, que já conhece, e vai lendo o Python ao lado. Vamos ler este programa de cima para\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu mudar esse cinco?\",\"falaPersonagem\":\"E se eu mudar esse cinco?\",\"ancoraAntes\":\"a tartaruga vira 144 graus, e a estrela fecha certinho. Por último, manter a janela aberta deixa o desenho na tela.\",\"ancoraDepois\":\"Boa pergunta! Antes de testar, você vai tentar adivinhar o que acontece. Quando terminar, clique em Próxima parte.\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "plannedVideo": "Título: Uma tartaruga que desenha\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Mas eu nunca escrevi Python. Vou conseguir?\",\"falaPersonagem\":\"Mas eu nunca escrevi Python. Vou conseguir?\",\"ancoraAntes\":\"mesmo programa. Repare: cada bloco de comando é uma linha do programa. Quando você muda um bloco, a linha muda junto.\",\"ancoraDepois\":\"Vai, sim! Você monta com os blocos, que já conhece, e vai lendo o Python junto. Vamos ler este programa de cima para\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu mudar esse cinco?\",\"falaPersonagem\":\"E se eu mudar esse cinco?\",\"ancoraAntes\":\"a tartaruga vira 144 graus, e a estrela fecha certinho. Por último, manter a janela aberta deixa o desenho na tela.\",\"ancoraDepois\":\"Boa pergunta! Antes de testar, você vai tentar adivinhar o que acontece. Quando terminar, clique em Próxima parte.\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-abertura",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Nesta aventura, a tartaruga desenha o que o programa manda. Cada bloco é uma linha de Python. Quando terminar o vídeo, clique em Próxima parte."
+        "text": "Nesta aventura, a tartaruga desenha o que o programa manda. Cada bloco de comando é uma linha de Python. Quando terminar o vídeo, clique em Próxima parte."
       }
     },
     {
@@ -120,21 +120,21 @@
               }
             ],
             "correctChoiceIds": ["b"],
-            "explanation": "O bloco cores da caneta usa COR. Com deeppink, a tartaruga desenha a mesma estrela, com a linha rosa forte."
+            "explanation": "O bloco cores da caneta e do preenchimento usa COR. Com deeppink, a tartaruga desenha a mesma estrela, com a linha rosa forte."
           }
         ]
       }
     },
     {
       "key": "video-mudar",
-      "plannedVideo": "Título: Mude a estrela\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-mudar. Substituições kids: [{\"id\":\"video-mudar-K1\",\"clipe\":\"video-mudar\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se o desenho ficar esquisito?\",\"falaPersonagem\":\"E se o desenho ficar esquisito?\",\"ancoraAntes\":\"dá. Agora clique no gold do bloco guardar COR e escreva o nome de uma cor em inglês, como deeppink, que é rosa forte.\",\"ancoraDepois\":\"Sem problema: é só voltar o número e rodar de novo. Use números ímpares, como cinco, sete ou nove: com eles, a estrela\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "plannedVideo": "Título: Mude a estrela\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-mudar. Substituições kids: [{\"id\":\"video-mudar-K1\",\"clipe\":\"video-mudar\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se o desenho ficar esquisito?\",\"falaPersonagem\":\"E se o desenho ficar esquisito?\",\"ancoraAntes\":\"um erro com as palavras bad color, o Python não conhece essa cor: escreva o nome em inglês, ou volte para gold.\",\"ancoraDepois\":\"Sem problema: é só voltar o número e rodar de novo. Use números ímpares maiores que cinco, como sete ou nove: com eles,\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-mudar",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Agora mude a estrela! Clique em Expandir e rode o programa. Troque o 5 de PONTAS por outro número ímpar e coloque desenhar ponto logo abaixo do repetir. Rode de novo. Depois clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Concluir aula."
+        "text": "Agora mude a estrela! Clique em Expandir e rode o programa. Troque o 5 de PONTAS por um número ímpar maior que 5 e coloque desenhar ponto logo abaixo do repetir. Rode de novo. Depois clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Concluir aula."
       }
     },
     {
@@ -246,7 +246,7 @@
           "ir": null,
           "blocksState": null,
           "files": {
-            "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 5\nTAMANHO = 150\nCOR = \"gold\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nturtle.done()\n",
+            "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 5\nTAMANHO = 150\nCOR = \"gold\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nturtle.done()\n",
             "requirements.txt": ""
           }
         },
@@ -290,7 +290,7 @@
               "ir": null,
               "blocksState": null,
               "files": {
-                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 5\nTAMANHO = 150\nCOR = \"gold\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nturtle.done()\n",
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 5\nTAMANHO = 150\nCOR = \"gold\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nturtle.done()\n",
                 "requirements.txt": ""
               }
             },
@@ -331,7 +331,7 @@
               "ir": null,
               "blocksState": null,
               "files": {
-                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 7\nTAMANHO = 150\nCOR = \"deeppink\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nt.dot(30)\nt.circle(40)\nturtle.done()\n",
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 7\nTAMANHO = 150\nCOR = \"deeppink\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle(shape=\"turtle\")\nt.color(COR)\nt.pensize(3)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nt.dot(30)\nt.circle(40)\nturtle.done()\n",
                 "requirements.txt": ""
               }
             }
@@ -404,8 +404,8 @@
         "projectChecks": [
           {
             "id": "pontas-mudou",
-            "label": "Em Configurações, PONTAS guarda um número diferente de 5.",
-            "hint": "Clique no 5 do bloco guardar PONTAS e escreva outro número ímpar, como 7 ou 9. Depois, rode de novo.",
+            "label": "Em Configurações, PONTAS guarda um número maior que 5.",
+            "hint": "Clique no 5 do bloco guardar PONTAS, escreva um número ímpar maior que 5, como 7 ou 9, e rode de novo. Se aparecer um erro com as palavras bad color, escreva o nome da cor em inglês, ou volte para gold.",
             "programmingLanguage": "python",
             "profileId": "python-browser",
             "rule": {
@@ -421,15 +421,15 @@
                   "kind": "value",
                   "path": "PONTAS"
                 },
-                "compare": "notEquals",
+                "compare": "greaterThan",
                 "value": 5
               }
             }
           },
           {
             "id": "ponto-no-fim",
-            "label": "Depois de repetir, a tartaruga desenha um ponto.",
-            "hint": "Abra Turtle e Caneta e cores e encaixe desenhar ponto logo abaixo do repetir, fora dele.",
+            "label": "A tartaruga desenha um ponto com o bloco desenhar ponto.",
+            "hint": "Abra Turtle e Caneta e cores e encaixe desenhar ponto logo abaixo do repetir, fora dele, para o ponto ficar no fim do desenho.",
             "programmingLanguage": "python",
             "profileId": "python-browser",
             "rule": {

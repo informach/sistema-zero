@@ -2,8 +2,8 @@
 
 **Extra do Construtor. Autoria implementada localmente em 29/11/2026.** O primeiro contato da
 criança com Python, opcional e ensinado do começo: uma tartaruga que anda, vira e deixa uma linha
-por onde passa (a extensão Turtle do Estúdio). A criança trabalha nos blocos, com o Python ao lado
-(o modo Ponte): cada bloco é uma linha do programa. Inspirado nos exemplos Spinner, Céu Estrelado e
+por onde passa (a extensão Turtle do Estúdio). A criança trabalha nos blocos, com o código Python junto
+(o modo Ponte): cada bloco de comando é uma linha do programa. Inspirado nos exemplos Spinner, Céu Estrelado e
 Corrida das Tartarugas da galeria do Estúdio. Manifestos, projetos, roteiros, derivados de voz e
 caderno disponíveis. Gravação, escuta de voz e publicação ainda são etapas de produção.
 
@@ -24,7 +24,7 @@ Extra opcional, não conta para subir de posto. Sem certificado e sem publicaç�
 - Aula 1: [manifesto](tartaruga-aula-1.manifesto.json) · [roteiro](tartaruga-aula-1.roteiro.md) · [fala](tartaruga-aula-1.elevenlabs.txt) · [Debinha](tartaruga-aula-1.debinha.elevenlabs.txt) · [edição](tartaruga-aula-1.edicao.json).
 - Aula 2: [manifesto](tartaruga-aula-2.manifesto.json) · [roteiro](tartaruga-aula-2.roteiro.md) · [fala](tartaruga-aula-2.elevenlabs.txt) · [Dedé](tartaruga-aula-2.dede.elevenlabs.txt) · [edição](tartaruga-aula-2.edicao.json).
 - [Passo a passo em PDF](passo-a-passo-do-projeto.pdf) · [versão textual](passo-a-passo.md).
-- Projetos portáteis: Aula 1 [entrada](tartaruga-aula-1-inicio.szproject.json) e [referência](tartaruga-aula-1.szproject.json); Aula 2 [entrada](tartaruga-aula-2-inicio.szproject.json) e [referência](tartaruga-aula-2.szproject.json).
+- Projetos portáteis: Aula 1 [entrada](tartaruga-aula-1-inicio.szproject.json) e [referência](tartaruga-aula-1.szproject.json); Aula 2 [entrada](tartaruga-aula-2-inicio.szproject.json), [referência](tartaruga-aula-2.szproject.json) e [demonstração](tartaruga-aula-2-demonstracao.szproject.json) (o spinner sem a função `braco`, em que a abertura da Aula 2 é gravada; fica fora do manifesto).
 - [Organização do curso](modulos.md) · [paleta de cada aula](blocos.json).
 
 Os nomes dos arquivos têm o prefixo `tartaruga-` porque os validadores acham cada aula pelo
@@ -46,14 +46,17 @@ ajuda e a gravação são comuns.
 os valores lá, regenere e rode os testes de novo. O teste de importação do Members usa a política
 desse catálogo publicado e aceita a release, a Turtle, o nível 1, os modos e a paleta.
 
-⚠️ **Os objetivos que rodam o programa** (PONTAS diferente de 5 na Aula 1, REPETICOES maior que 2
+⚠️ **Os objetivos que rodam o programa** (PONTAS maior que 5 na Aula 1, REPETICOES maior que 2
 na Aula 2) precisam do executor do Estúdio: antes de publicar, use **Testar agora** no Admin com a
 referência de cada aula (os exemplos do bloco). O teste local roda o `main.py` com uma tartaruga de
 mentira, não com o executor.
 
 Os vídeos estão como `plannedVideo`: grave e anexe a mídia real antes de publicar. O palco de
 gravação ainda não monta blocos Python: as partes com o Estúdio são gravadas à mão (o Na tela é
-prosa, com as deixas da fala), como a parte do desenho do "Meu primeiro desenho no Pinta". Anexe o
+prosa, com as deixas da fala), como a parte do desenho do "Meu primeiro desenho no Pinta". Grave
+com o Estúdio expandido numa janela de 1400 px ou mais (abaixo disso o seletor de modo perde o
+nome Ponte; abaixo de 1024 px, os blocos e o código viram abas). A abertura da Aula 2 é gravada no
+projeto de demonstração, não na referência (que tem a função do desafio extra). Anexe o
 PDF ao bloco de materiais da Parte 2 da Aula 1. Gere a voz do Zappy no Admin depois de importar.
 
 **Pendências de produção:** gerar a voz da professora (`.elevenlabs.txt`) e a de cada personagem

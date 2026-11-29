@@ -274,10 +274,18 @@ const TITULOS = new Set(
 function blocoDaLinha(linha: string): string {
   const regras: [RegExp, string, (m: RegExpMatchArray) => string][] = [
     [/^import turtle$/, 'usar o módulo', () => 'usar o módulo turtle'],
-    [/^t = turtle\.Turtle\(\)$/, 'nova tartaruga', () => 'guardar t: nova tartaruga'],
+    [
+      /^t = turtle\.Turtle\(shape="(\w+)"\)$/,
+      'nova tartaruga',
+      (m) => `guardar t: nova tartaruga, forma ${m[1]}`,
+    ],
     [/^([A-Z]+) = (.+)$/, 'guardar', (m) => `guardar ${m[1]} ${m[2]!.replaceAll('"', '')}`],
     [/^for _ in range\((\w+)\):$/, 'repetir', (m) => `repetir ${m[1]} vezes`],
-    [/^t\.color\((\w+)\)$/, 'cores da caneta e do preenchimento', (m) => `cores da caneta ${m[1]}`],
+    [
+      /^t\.color\((\w+)\)$/,
+      'cores da caneta e do preenchimento',
+      (m) => `cores da caneta e do preenchimento ${m[1]}`,
+    ],
     [/^t\.forward\((.+)\)$/, 'andar para frente', (m) => `andar para frente ${m[1]}`],
     [/^t\.back\((.+)\)$/, 'andar para trás', (m) => `andar para trás ${m[1]}`],
     [/^t\.right\((.+)\)$/, 'virar à direita', (m) => `virar à direita ${m[1]}`],
@@ -426,7 +434,7 @@ body { --fundo: #fbfaf4; --tinta: #13213d; --texto: #3d4658; --destaque: #b07a00
 .indice-dia p { font-size: 10.2pt; font-weight: 600; line-height: 1.4; }
 .indice-dia .indice-paginas { margin-top: 1.6mm; font-weight: 800; color: var(--destaque); }
 .indice-desenho { width: 24mm; height: 24mm; flex: none; border-radius: 12px; }
-/* O quadro "blocos e Python": o bloco à esquerda, a linha à direita, como no modo Ponte. */
+/* O quadro "blocos e Python": o bloco e a linha dele, lado a lado. */
 .ponte { background: #fff; border: 1px solid #e6e2d4; border-radius: 14px; padding: 3mm 4mm; display: flex; flex-direction: column; gap: 1mm; }
 .ponte-topo { display: grid; grid-template-columns: 1fr 1fr; font-size: 8.6pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8a94a6; margin: 1mm 0; }
 .ponte-area { font-family: 'Baloo 2', Arial, sans-serif; font-weight: 800; font-size: 10.4pt; color: var(--tinta); margin-top: 1.4mm; }
