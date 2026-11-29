@@ -770,7 +770,7 @@ function readSkillTimes(raw: unknown): { skill: SkillId; times: number }[] | nul
  */
 export function parseLessonEvidenceResponse(
   input: unknown,
-  request: Pick<LessonEvidenceRequest, 'lessonIds' | 'profileIds'>,
+  request: { lessonIds: readonly string[]; profileIds: readonly string[] },
   opts?: { timeline?: boolean; skills?: boolean },
 ): LessonEvidenceResponse | null {
   if (!isRecord(input) || !isIsoInstant(input.until)) return null

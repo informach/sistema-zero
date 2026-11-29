@@ -177,7 +177,7 @@ export class InMemoryAreaWorld {
       confirmedAt?: string
       muralConsent?: boolean
     },
-  ): EnrollmentRecord {
+  ): EnrollmentRecord & { profileId: string } {
     const profileId = input.profileId ?? id('cccccccc')
     const linkId = id('bbbbbbbb')
     this.gateway.links.set(linkId, { key: `${profileId}:${institutionId}:aluno`, ended: false })
@@ -249,7 +249,7 @@ export class InMemoryAreaWorld {
     })
     const link = this.gateway.links.get(linkId)
     if (link) link.active = true
-    return enrollment
+    return { ...enrollment, profileId }
   }
 
   /** Um plano combinado (rascunho ou em andamento) de uma criança, no formato do lote 18. */

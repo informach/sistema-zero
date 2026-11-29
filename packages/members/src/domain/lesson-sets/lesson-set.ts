@@ -84,7 +84,9 @@ export interface LessonSetRecord {
 }
 
 /** Curso que pode ter conjunto: Kids, para crianças, gravado (2.2). */
-export function lessonSetCourseEligible(course: LessonSetCourseRecord): boolean {
+export function lessonSetCourseEligible(
+  course: Pick<LessonSetCourseRecord, 'audience' | 'learner' | 'modality'>,
+): boolean {
   return course.audience === 'kids' && course.learner === 'child' && course.modality === 'recorded'
 }
 

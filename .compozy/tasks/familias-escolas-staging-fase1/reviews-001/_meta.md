@@ -7,5 +7,5 @@ created_at: 2026-11-29T18:41:52.828791+00:00
 
 ## Summary
 - Total: 11
-- Resolved: 6
-- Unresolved: 5
+- Resolved: 7
+- Unresolved: 4

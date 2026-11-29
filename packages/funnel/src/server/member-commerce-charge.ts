@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { CommerceContact } from '@sistemazero/core/commerce'
+import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
 import { z } from 'zod'
 import type { PreparedMemberCharge } from '../db/member-commerce-types'
@@ -227,6 +228,20 @@ export async function chargeMemberCheckout(
         expectedPriceCents:
           typeof data.expectedPriceCents === 'number' ? data.expectedPriceCents : offer.priceCents,
       }
+      let planChangeCredit: PlanChangeCreditInput | undefined
+      if (planChange?.kind === 'now' && planChange.values.creditCents > 0) {
+        // Crédito positivo exige fonte e operação explícitas; não enviar desconto sem a reserva.
+        if (!planChangeId || !planChange.values.fromPaidPaymentId)
+          return jsonError(PLAN_CHANGE_MESSAGES.PLAN_CHANGE_STALE, 409, 'PLAN_CHANGE_STALE')
+        planChangeCredit = {
+          sourcePaymentId: planChange.values.fromPaidPaymentId,
+          changeId: planChangeId,
+          accountId: account.userId,
+          accountEmail: account.email,
+          targetLeadId: current.leadId,
+          creditCents: planChange.values.creditCents,
+        }
+      }
       const chargeDeps = {
         ...deps,
         repo: unit.repo,
@@ -238,21 +253,7 @@ export async function chargeMemberCheckout(
           ? { firstChargeCents: guard.firstChargeCents }
           : {}),
         ...(planChangeId ? { planChangeId } : {}),
-        ...(planChange?.kind === 'now' &&
-        planChangeId &&
-        planChange.values.creditCents > 0 &&
-        planChange.values.fromPaidPaymentId
-          ? {
-              planChangeCredit: {
-                sourcePaymentId: planChange.values.fromPaidPaymentId,
-                changeId: planChangeId,
-                accountId: account.userId,
-                accountEmail: account.email,
-                targetLeadId: current.leadId,
-                creditCents: planChange.values.creditCents,
-              },
-            }
-          : {}),
+        ...(planChangeCredit ? { planChangeCredit } : {}),
         ...(guard?.stack ? { stackOnActiveSameOffer: true } : {}),
         fulfill: undefined,
         grantMembers: undefined,
@@ -286,8 +287,8 @@ export async function chargeMemberCheckout(
           planChangeId,
           { status: ['paying'] },
           {
-            creditCents: planChange.values.creditCents ?? 0,
-            firstChargeCents: planChange.values.firstChargeCents ?? null,
+            creditCents: planChange.values.creditCents,
+            firstChargeCents: planChange.values.firstChargeCents,
             toPriceCents: planChange.values.toPriceCents,
             fromPaidPaymentId: planChange.values.fromPaidPaymentId ?? null,
           },

@@ -1152,8 +1152,11 @@ describe('Instituições no gateway', () => {
       maxBodyBytes: 4 * 1024,
       transforms: membersTransforms,
     })
-    for (const id of ['auth-internal-profiles-ages', 'members-internal-journey-levels'])
-      expect(INSTITUTIONS_CONSUMER_ROUTE_IDS).toContain(id)
+    const readRouteIds: readonly (typeof INSTITUTIONS_CONSUMER_ROUTE_IDS)[number][] = [
+      'auth-internal-profiles-ages',
+      'members-internal-journey-levels',
+    ]
+    for (const id of readRouteIds) expect(INSTITUTIONS_CONSUMER_ROUTE_IDS).toContain(id)
     // A rota das evidências não muda (o corpo novo cabe nos 16 KB; o limite do agregado fica).
     expect(
       registry.resolve('POST', '/members/internal/lesson-evidence', 'v1')?.route,

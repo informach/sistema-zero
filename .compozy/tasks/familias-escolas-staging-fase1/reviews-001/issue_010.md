@@ -1,5 +1,5 @@
 ---
-status: valid
+status: resolved
 file: packages/community-kids/src/components/kids/child-plan-card.tsx
 line: 31
 severity: medium
@@ -21,3 +21,8 @@ A entrada é uma lista de claims de sessão; usar `readonly InstitutionLinkClaim
 
 - Decision: `VALID`
 - Notes: Revelado pela validação pesada da base mais recente, depois da reprodução dos nove achados comportamentais. A correção será verificada pelo teste focado e pelo build/E2E no CI, sem typecheck local.
+
+
+## Verificação
+
+O teste focado do cartão passou10/10. No CI46301850494 do SHA6d2df72f7, o job community-kids-e2e concluiu success, incluindo compilação, smoke e experiências ampliadas/responsivas. O CI geral daquela execução falhou por outra regressão da área institucional, corrigida no conjunto seguinte; não se declara o workflow inteiro verde por esse job.

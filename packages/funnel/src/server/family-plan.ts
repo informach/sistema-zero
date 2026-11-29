@@ -534,7 +534,25 @@ function quoteRefusal(quote: PlanTargetQuote, facts: FamilyPlanFacts, today: str
 // ── As guardas do mini checkout (antes da trava) ────────────────────────────────────────────
 
 /** A linha a gravar na trava na troca na hora (o resto vem da compra: id, `paying`, lead). */
-export type NowPlanChangeValues = Omit<NewPlanChange, 'id' | 'status' | 'newLeadId'>
+export type NowPlanChangeValues = Omit<
+  NewPlanChange,
+  | 'id'
+  | 'status'
+  | 'newLeadId'
+  | 'mode'
+  | 'fromKind'
+  | 'fromSubscriptionId'
+  | 'fromPaidPaymentId'
+  | 'creditCents'
+  | 'firstChargeCents'
+> & {
+  mode: 'now'
+  fromKind: 'subscription'
+  fromSubscriptionId: string
+  fromPaidPaymentId: string
+  creditCents: number
+  firstChargeCents: number
+}
 
 /**
  * O que as guardas do lote 15 decidiram para esta compra (lido ANTES da trava). A trava só grava.

@@ -57,8 +57,10 @@ describe('RefundPaymentService', () => {
 
     expect(view.status).toBe('REFUNDED')
     expect(view.refundedAt).not.toBeNull()
-    expect(view.providerRefundId).toBe(view.refundOperation?.providerRefundId)
-    expect(view.refundOperation?.state).toBe('SUCCEEDED')
+    const operation = view.refundOperation
+    if (!operation) throw new Error('O estorno confirmado exige uma operação financeira')
+    expect(view.providerRefundId).toBe(operation.providerRefundId)
+    expect(operation.state).toBe('SUCCEEDED')
     expect(gateway.refundedPix).toHaveLength(1)
     expect(gateway.refundedPix[0]).toMatchObject({ txid: 'txidpix01', amountInCents: 1000n })
     expect((await repo.findById(id))?.status).toBe('REFUNDED')

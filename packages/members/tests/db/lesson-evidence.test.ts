@@ -2,7 +2,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { defaultLessonSection, type LessonSection } from '@sistemazero/core/learning'
-import { parseLessonEvidenceResponse } from '@sistemazero/core/lesson-sets'
+import {
+  type LessonEvidenceTimelineKind,
+  parseLessonEvidenceResponse,
+} from '@sistemazero/core/lesson-sets'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
@@ -539,7 +542,13 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
       parseLessonEvidenceResponse(response, request, { timeline: true, skills: true }),
     ).toEqual(response)
     const profile = response.profiles[0]
-    const ev = (n: number, hour: number, lessonId: string, kind: string, passed: boolean) => ({
+    const ev = (
+      n: number,
+      hour: number,
+      lessonId: string,
+      kind: LessonEvidenceTimelineKind,
+      passed: boolean,
+    ) => ({
       at: day(n, hour).toISOString(),
       lessonId,
       kind,

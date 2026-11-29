@@ -514,6 +514,18 @@ describe('parseLessonEvidenceResponse (a guarda do fio)', () => {
     secret: true,
   })
 
+  test('aceita IDs imutáveis sem alterar o pedido nem depender de arrays mutáveis', () => {
+    const immutableRequest = Object.freeze({
+      lessonIds: Object.freeze([L1, L2]),
+      profileIds: Object.freeze([P1, P2]),
+    })
+    const parsed = parseLessonEvidenceResponse(response(), immutableRequest)
+    expect(parsed?.lessons.map((lesson) => lesson.lessonId)).toEqual([L1, L2])
+    expect(parsed?.profiles.map((profile) => profile.profileId)).toEqual([P1, P2])
+    expect(immutableRequest.lessonIds).toEqual([L1, L2])
+    expect(immutableRequest.profileIds).toEqual([P1, P2])
+  })
+
   test('remonta campo a campo: campo a mais é ignorado', () => {
     const parsed = parseLessonEvidenceResponse(response(), request)
     expect(parsed).not.toBeNull()
