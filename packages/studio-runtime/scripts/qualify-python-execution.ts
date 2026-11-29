@@ -794,16 +794,28 @@ export async function qualifyPythonExecution(input: {
         }
       }
       state.oraclePassed = true
-      await retire(resource)
       await persist()
-      assert.equal(failures.length, 0, 'Cleanup failed; no further case will be admitted.')
       work.throwIfAborted()
+      // The final oracle finishes within workMs; its retirement owns the separate cleanup budget.
+      // Earlier retirements still precede admitting another case under the work deadline.
+      const lastCase = item === cases[cases.length - 1]
+      const retirementScope = lastCase
+        ? (finalCleanup = AbortSignal.any([
+            total,
+            AbortSignal.timeout(PYTHON_EXECUTION_QUALIFICATION_LIMITS.cleanupMs),
+          ]))
+        : work
+      await retire(resource)
+      await persist(retirementScope)
+      assert.equal(failures.length, 0, 'Cleanup failed; no further case will be admitted.')
+      if (!lastCase) work.throwIfAborted()
+      input.signal?.throwIfAborted()
     }
   } catch (error) {
     failures.push(error)
     receipt.failures.push({ phase: receipt.phase, kind: 'operation' })
   } finally {
-    finalCleanup = AbortSignal.any([
+    finalCleanup ??= AbortSignal.any([
       total,
       AbortSignal.timeout(PYTHON_EXECUTION_QUALIFICATION_LIMITS.cleanupMs),
     ])
