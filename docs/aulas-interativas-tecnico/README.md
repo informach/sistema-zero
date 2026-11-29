@@ -49,8 +49,9 @@ bun docs/aulas-interativas-tecnico/recursos/cade-todo-mundo/gerar-caderno.ts
 python docs/aulas-interativas-tecnico/recursos/desafio-farol/gerar-materiais.py
 python docs/aulas-interativas-tecnico/recursos/nave-contra-asteroides/gerar-materiais.py
 python docs/aulas-interativas-tecnico/recursos/corre-dino/gerar-materiais.py
-python docs/aulas-interativas-tecnico/recursos/meu-jeito/gerar-materiais.py
 ```
+
+O Jogo do Meu Jeito tem o pipeline próprio, com os prints do Pinta da aula: [recursos/meu-jeito](recursos/meu-jeito/README.md).
 
 **Visual:** todo Passo a passo do projeto, novo ou refeito, segue a [receita do Passo a passo](recursos/caderno-visual/README.md), aprovada em 14/11/2026 no Cadê Todo Mundo? e no A Chave do Farol. Ela define a capa, as cores, os cards, os passos e os blocos desenhados como no Estúdio, e o texto fica num `caderno-conteudo.json`.
 

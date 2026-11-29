@@ -28,6 +28,11 @@ import { sanitizePintaAsset } from '../../../packages/pinta/src/core/project'
 import { PINTA_TOOL_PRESETS } from '../../../packages/pinta/src/core/toolCuration'
 import { studioSectionCompletionIssues } from '../../../packages/studio/src/blockly/projectCheckAuthoring'
 import { GAME_TWO_D_PALETTE } from '../../../packages/studio/src/official-extensions/game-2d/palette'
+import {
+  ARQUIVO_DO_CONTEUDO,
+  conteudoDoCaderno,
+  FERRAMENTAS,
+} from '../recursos/meu-jeito/montar-caderno'
 import { avatarDaAula } from './avatares-video'
 import {
   ARQUIVO_DA_AULA,
@@ -305,6 +310,9 @@ describe('O Jogo do Meu Jeito: Estúdio, Pinta e vagas de arte', () => {
       expect(asset.animations.map((a) => [a.name, a.frames.length])).toEqual([[e.anim, 2]])
     }
     expect(bloco(manifestos[1]!, 'desenho').allowTools).toContain('mirror')
+    // "Confira e envie a nave" sobe a nave com o Selecionar e mover (o `select` da caixa do pixel).
+    for (const m of [manifestos[1]!, manifestos[2]!])
+      expect(bloco(m, 'desenho').allowTools).toContain('select')
   })
 
   test('a vaga de cada desenho chega ao jogo sem nenhum problema de curso', () => {
@@ -348,6 +356,21 @@ describe('O Jogo do Meu Jeito: Estúdio, Pinta e vagas de arte', () => {
       for (const t of a.trechos)
         for (const [, caminho] of t.screen.matchAll(/\[abrir categoria (Jogo 2D > [^\]]+)\]/g))
           expect(caminhos.has(caminho!), `${a.slug}/${t.key}: ${caminho}`).toBe(true)
+  })
+
+  test('o Passo a passo visual é o que a aula monta hoje, com um card para cada ferramenta', () => {
+    // Mudou a aula: `bun recursos/meu-jeito/montar-caderno.ts` e regere o PDF (README da pasta).
+    expect(JSON.parse(readFileSync(ARQUIVO_DO_CONTEUDO, 'utf8'))).toEqual(
+      JSON.parse(JSON.stringify(conteudoDoCaderno())),
+    )
+    for (const a of aulas)
+      for (const t of a.trechos)
+        for (const f of t.ferramentas ?? []) expect(FERRAMENTAS[f], `${a.slug}: ${f}`).toBeDefined()
+    for (const f of Object.values(FERRAMENTAS))
+      if (f.image)
+        expect(existsSync(resolve(import.meta.dir, '../recursos/meu-jeito/telas', f.image))).toBe(
+          true,
+        )
   })
 
   test('as ferramentas do Pinta que o caderno cita são rótulos reais do Pinta', () => {

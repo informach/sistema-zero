@@ -1,0 +1,2052 @@
+{
+  "curso": "O Jogo do Meu Jeito",
+  "capa": {
+    "linha1": "O Jogo do",
+    "linha2": "Meu Jeito",
+    "frase": "Todos os passos para desenhar a sua nave e as suas pedras e levar os desenhos para o jogo.",
+    "fraseBaixo": "Do primeiro quadradinho ao jogo com a sua cara."
+  },
+  "cenas": {
+    "jogo-trilha": "A Nave Contra Asteroides da trilha, com a nave azul e as pedras cinzentas",
+    "jogo-nave": "O jogo com a nave desenhada no Pinta e as pedras da trilha",
+    "jogo-meu-jeito": "O jogo com a nave e as pedras desenhadas no Pinta",
+    "nave": "A nave em pixel art no quadro do Pinta",
+    "nave-fogo": "A nave em pixel art com o fogo do motor, no quadro do Pinta",
+    "pedra": "A pedra de vetor com três crateras, no quadro do Pinta",
+    "pedra-chama": "A pedra de vetor com a chama atrás, no quadro do Pinta"
+  },
+  "paginas": [
+    {
+      "id": "abertura",
+      "kicker": "Passo a passo do projeto",
+      "title": "O Jogo do Meu Jeito",
+      "subtitle": "A Nave Contra Asteroides com a sua nave e as suas pedras.",
+      "items": [
+        {
+          "kind": "views",
+          "images": [
+            {
+              "scene": "jogo-trilha",
+              "caption": "Antes: a nave e as pedras da trilha"
+            },
+            {
+              "scene": "jogo-meu-jeito",
+              "caption": "Depois: a sua nave e as suas pedras"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "Em oito aulas, a Nave Contra Asteroides fica do seu jeito: você desenha a nave e a pedra no Pinta, dentro da aula, e leva os desenhos para o jogo no Estúdio. A aparência muda; as regras continuam as mesmas."
+        },
+        {
+          "kind": "box",
+          "tone": "note",
+          "title": "Use quando precisar",
+          "text": "Este é o seu Passo a passo do projeto! Nele estão os passos de cada parte, com as ferramentas do Pinta e os blocos do Estúdio que você vai usar. Quando precisar de um passo, você pode ler aqui mesmo ou clicar em <b>Baixar</b> para guardar."
+        },
+        {
+          "kind": "note",
+          "text": "No alto de cada página estão a aula e a parte, como na tela da aula. As páginas de cada aula estão na página {{pagina:encontre}}."
+        }
+      ]
+    },
+    {
+      "id": "encontre",
+      "kicker": "Seu passo a passo do projeto",
+      "title": "Encontre seu passo",
+      "subtitle": "Cada aula abre com o jogo pronto e uma experiência, tem as montagens e termina com o quiz.",
+      "items": [
+        {
+          "kind": "index",
+          "days": [
+            {
+              "kicker": "Aula 1 · Estúdio",
+              "title": "Um jogo do seu jeito",
+              "text": "O cenário do seu jogo · O nome do seu jogo",
+              "pages": "Páginas {{pagina:aula-1-experiencia}} a {{ultima-pagina:aula-1-titulo}}"
+            },
+            {
+              "kicker": "Aula 2 · Pinta",
+              "title": "A sua nave em pixel art",
+              "text": "A borda da nave com o espelho · As cores da nave com o balde · Um toque de luz · Confira e envie a nave",
+              "pages": "Páginas {{pagina:aula-2-experiencia}} a {{ultima-pagina:aula-2-envio}}"
+            },
+            {
+              "kicker": "Aula 3 · Pinta",
+              "title": "O motor que pulsa",
+              "text": "O fogo do quadro 1 · O quadro 2 com o Fantasma · O ritmo do motor",
+              "pages": "Páginas {{pagina:aula-3-experiencia}} a {{ultima-pagina:aula-3-ritmo}}"
+            },
+            {
+              "kicker": "Aula 4 · Pinta",
+              "title": "Um asteroide com formas",
+              "text": "A forma da pedra com a Caneta · Curvas na pedra · As crateras da pedra",
+              "pages": "Páginas {{pagina:aula-4-experiencia}} a {{ultima-pagina:aula-4-crateras}}"
+            },
+            {
+              "kicker": "Aula 5 · Pinta",
+              "title": "Chamas atrás, crateras que mudam",
+              "text": "A chama atrás da pedra · O quadro 2 da pedra · O ritmo da pedra",
+              "pages": "Páginas {{pagina:aula-5-experiencia}} a {{ultima-pagina:aula-5-ritmo}}"
+            },
+            {
+              "kicker": "Aula 6 · Estúdio",
+              "title": "A sua nave no jogo",
+              "text": "A sua nave no lugar da nave · A folha de quadros da nave · A nave animada",
+              "pages": "Páginas {{pagina:aula-6-experiencia}} a {{ultima-pagina:aula-6-animar-nave}}"
+            },
+            {
+              "kicker": "Aula 7 · Estúdio",
+              "title": "As suas pedras nascem animadas",
+              "text": "A folha de quadros da pedra · A sua pedra no relógio · A pedra nasce animada · A caixa da pedra",
+              "pages": "Páginas {{pagina:aula-7-experiencia}} a {{ultima-pagina:aula-7-caixa-pedra}}"
+            },
+            {
+              "kicker": "Aula 8 · Estúdio",
+              "title": "Teste e compartilhe",
+              "text": "A descrição do seu jogo · A partida inteira · Mostre o seu jogo, se quiser",
+              "pages": "Páginas {{pagina:aula-8-experiencia}} a {{ultima-pagina:aula-8-compartilhar}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aula-1-experiencia",
+      "aula": 1,
+      "secao": "experiencia",
+      "scene": "jogo-trilha",
+      "kicker": "Aula 1 · Parte 3 · Experiência",
+      "title": "A aparência e a regra",
+      "subtitle": "Um jogo tem a aparência, que é o que você vê, e as regras, que dizem o que acontece. Trocar a nave, o cenário ou o título muda a aparência; a caixa, as vidas e a meta continuam as mesmas. Mudar uma regra, como a meta, muda o jogo.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "Trocar a nave muda só a aparência",
+            "A caixa de colisão é a mesma em todas as naves",
+            "O título aparece só na tela de início",
+            "Mudar a meta muda o jogo"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue o que muda quando você troca a nave, o título e a meta. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-1-cenario",
+      "aula": 1,
+      "secao": "cenario",
+      "scene": "jogo-trilha",
+      "kicker": "Aula 1 · Parte 4 · Estúdio",
+      "title": "O cenário do seu jogo",
+      "subtitle": "Trocar o cenário do jogo por um dos outros três, sem mexer nas regras.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Clique em Expandir, em cima do Estúdio. Encontre a área Ao iniciar; se ela não estiver aparecendo, arraste um espaço vazio entre os blocos até ela aparecer."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Procure o bloco Pôr o cenário atrás de tudo."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique em cenario-aurora e escolha outro cenário: cenario-orbita, cenario-nebulosa ou cenario-estacao."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "nave",
+          "after": "cenario",
+          "focus": ["sz_g2d_set_backdrop"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "O jogo abre com o cenário novo.",
+            "Depois do Enter, as pedras caem e a nave dispara como antes."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Teste no seu jogo e clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-1-titulo",
+      "aula": 1,
+      "secao": "titulo",
+      "scene": "jogo-trilha",
+      "kicker": "Aula 1 · Parte 5 · Estúdio",
+      "title": "O nome do seu jogo",
+      "subtitle": "Escrever o título do seu jogo na tela de início, no lugar de NAVE CONTRA ASTEROIDES.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Encontre a área Enquanto estiver rodando e siga até Se o estado do jogo é inicio."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "No Escrever maior, em y 182, clique em NAVE CONTRA ASTEROIDES e escreva o nome do seu jogo. Ele não pode ficar vazio."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "cenario",
+          "after": "titulo",
+          "focus": ["sz_g2d_draw_label", "sz_g2d_scene_is"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "A abertura mostra o seu título.",
+            "Depois do Enter, o título some e a partida funciona como antes: um laser por toque e as pedras nascendo."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e enviar",
+          "text": "Clique em <b>Verificar projeto</b>, envie o projeto e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-2-experiencia",
+      "aula": 2,
+      "secao": "experiencia",
+      "scene": "nave",
+      "kicker": "Aula 2 · Parte 2 · Experiência",
+      "title": "A grade de pixels",
+      "subtitle": "Pixel é cada quadradinho da grade. O espelho repete do outro lado o que você desenha, o balde de tinta pinta de uma vez uma área fechada e escapa por qualquer buraco da borda, e a nave ampliada fica maior, com os quadradinhos maiores, sem ficar mais lisa.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "O espelho repete o traço do outro lado",
+            "O balde pinta só dentro da forma fechada",
+            "Com um buraco na borda, a tinta escapa",
+            "Ampliada, a nave fica maior, não mais lisa"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue o espelho, o balde de tinta e a nave ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "pinta-pixel",
+      "scene": "nave",
+      "kicker": "Aulas 2 e 3 · O Pinta em pixel",
+      "title": "A sua nave no Pinta",
+      "subtitle": "A nave é desenhada numa grade de 32 por 32 quadradinhos, em dois quadros da animação voando.",
+      "items": [
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "lado",
+          "screens": [
+            {
+              "image": "pinta-pixel.jpg",
+              "caption": "O Pinta ocupando a tela toda, com a nave desenhada.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "reduzir",
+                  "text": "<b>Expandir</b> e <b>Reduzir</b>"
+                },
+                {
+                  "n": "2",
+                  "alvo": "ferramentas",
+                  "text": "A caixa de ferramentas"
+                },
+                {
+                  "n": "3",
+                  "alvo": "cores",
+                  "text": "As cores"
+                },
+                {
+                  "n": "4",
+                  "alvo": "quadros",
+                  "text": "Os quadros, na faixa <b>Spritesheet</b>"
+                },
+                {
+                  "n": "5",
+                  "alvo": "enviar",
+                  "text": "<b>Enviar meu desenho</b>"
+                },
+                {
+                  "n": "6",
+                  "alvo": "desfazer",
+                  "text": "<b>Desfazer</b>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "Os botões do bloco do Pinta",
+          "tools": [
+            {
+              "image": "botao-expandir.png",
+              "title": "Expandir",
+              "text": "O Pinta ocupa a tela toda."
+            },
+            {
+              "image": "botao-reduzir.png",
+              "title": "Reduzir",
+              "text": "O Pinta volta ao tamanho da aula."
+            },
+            {
+              "image": "botao-enviar-meu-desenho.png",
+              "title": "Enviar meu desenho",
+              "text": "Envia o desenho. Confirme em <b>Enviar</b>."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Se aparecer a janela <b>Dicas rápidas</b>, clique em <b>Entendi!</b>. O Pinta guarda o seu desenho sozinho. Se alguma coisa saiu diferente do que você queria, clique em <b>Desfazer</b> e tente de novo."
+        }
+      ]
+    },
+    {
+      "id": "aula-2-contorno",
+      "aula": 2,
+      "secao": "contorno",
+      "scene": "nave",
+      "kicker": "Aula 2 · Parte 3 · Pinta",
+      "title": "A borda da nave com o espelho",
+      "subtitle": "Desenhar a borda da nave com o Lápis e o Espelho lado a lado, fechada, deixando as quatro linhas de baixo vazias.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Se aparecer a janela Dicas rápidas, clique em Entendi!. Clique em Expandir, em cima do Pinta."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Na faixa Spritesheet, embaixo, deixe o quadro 1 da animação voando escolhido."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique no Espelho lado a lado, na caixa de ferramentas."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Clique no Lápis, escolha uma cor escura e desenhe a borda de metade da nave, do bico até a asa: o espelho faz a outra metade."
+        },
+        {
+          "kind": "step",
+          "number": 5,
+          "text": "Feche a borda embaixo da nave. Deixe as quatro linhas de baixo da grade vazias."
+        },
+        {
+          "kind": "step",
+          "number": 6,
+          "text": "Errou um quadradinho? Use a Borracha."
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-espelho.png",
+              "title": "Espelho lado a lado",
+              "text": "Repete do outro lado o que você desenha."
+            },
+            {
+              "image": "botao-lapis.png",
+              "title": "Lápis",
+              "text": "Pinta um quadradinho de cada vez."
+            },
+            {
+              "image": "botao-borracha.png",
+              "title": "Borracha",
+              "text": "Apaga o quadradinho que saiu errado."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["A borda está fechada, sem buracos, e as quatro linhas de baixo estão vazias."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-2-cores",
+      "aula": 2,
+      "secao": "cores",
+      "scene": "nave",
+      "kicker": "Aula 2 · Parte 4 · Pinta",
+      "title": "As cores da nave com o balde",
+      "subtitle": "Pintar o corpo da nave com o Balde de tinta e fazer a janela com o Retângulo.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Clique no Balde de tinta, escolha a cor do corpo e clique dentro da nave."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Se a tinta escapar, clique em Desfazer, feche o buraco da borda com o Lápis e use o balde de novo."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique no Retângulo, escolha outra cor e desenhe a janela no meio do corpo."
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-balde.png",
+              "title": "Balde de tinta",
+              "text": "Pinta de uma vez uma área fechada."
+            },
+            {
+              "image": "botao-retangulo.png",
+              "title": "Retângulo",
+              "text": "Desenha um retângulo: é só arrastar."
+            },
+            {
+              "image": "botao-lapis.png",
+              "title": "Lápis",
+              "text": "Pinta um quadradinho de cada vez."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["O corpo está todo pintado, e o lado de fora da nave continua vazio."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-2-luz",
+      "aula": 2,
+      "secao": "luz",
+      "scene": "nave",
+      "kicker": "Aula 2 · Parte 5 · Pinta",
+      "title": "Um toque de luz",
+      "subtitle": "Pegar a cor da nave com o Conta-gotas e pintar a luz com um tom mais claro, com o Lápis ou a Linha.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Clique no Conta-gotas e clique no corpo da nave."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Escolha um tom mais claro dessa cor e, com o Lápis, pinte uma faixa de luz no alto das asas."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Se quiser, use a Linha para um risco reto de luz no corpo."
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-conta-gotas.png",
+              "title": "Conta-gotas",
+              "text": "Pega uma cor que já está no desenho."
+            },
+            {
+              "image": "botao-lapis.png",
+              "title": "Lápis",
+              "text": "Pinta um quadradinho de cada vez."
+            },
+            {
+              "image": "botao-linha.png",
+              "title": "Linha",
+              "text": "Faz um risco reto: é só arrastar."
+            },
+            {
+              "image": "botao-espelho.png",
+              "title": "Espelho lado a lado",
+              "text": "Repete do outro lado o que você desenha."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["A nave tem uma luz mais clara, e a borda continua escura."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-2-envio",
+      "aula": 2,
+      "secao": "envio",
+      "scene": "nave",
+      "kicker": "Aula 2 · Parte 6 · Pinta",
+      "title": "Confira e envie a nave",
+      "subtitle": "Conferir as quatro linhas de baixo vazias, subir a nave com Selecionar e mover se precisar, e enviar o desenho.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Conte as quatro linhas de baixo da grade: elas ficam vazias."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Se a nave encostou nelas, clique em Selecionar e mover, marque a nave inteira e arraste para cima. Clique fora para soltar."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique em Reduzir. Depois clique em Enviar meu desenho, em cima do Pinta, e confirme em Enviar."
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-selecionar-e-mover.png",
+              "title": "Selecionar e mover",
+              "text": "Marca uma parte do desenho para arrastar para outro lugar."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["As quatro linhas de baixo estão vazias, e aparece a mensagem Desenho enviado!"]
+        },
+        {
+          "kind": "delivery",
+          "title": "Enviar o desenho",
+          "text": "Clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Desenho enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-3-experiencia",
+      "aula": 3,
+      "secao": "experiencia",
+      "scene": "nave",
+      "kicker": "Aula 3 · Parte 2 · Experiência",
+      "title": "Os quadros da animação",
+      "subtitle": "Uma animação é uma sequência de quadros que passam bem rápido. Quadros iguais não mostram movimento; uma mudança pequena, como o fogo do motor, faz o desenho pulsar; mudar a nave inteira de lugar faz a nave tremer. Mais quadros por segundo deixam a animação mais rápida.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "Com quadros iguais, nada se mexe",
+            "Uma mudança pequena faz o motor pulsar",
+            "Mudar a nave inteira faz a nave tremer",
+            "Mais quadros por segundo, animação mais rápida"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue quadros iguais, quadros com uma mudança pequena e a velocidade da animação. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-3-primeiro-fogo",
+      "aula": 3,
+      "secao": "primeiro-fogo",
+      "scene": "nave-fogo",
+      "kicker": "Aula 3 · Parte 3 · Pinta",
+      "title": "O fogo do quadro 1",
+      "subtitle": "Desenhar o fogo curto do motor no quadro 1, com o Lápis, em duas das quatro linhas vazias.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "O Pinta abre com a nave da aula passada. Clique em Expandir."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Na faixa Spritesheet, deixe o quadro 1 da animação voando escolhido."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique no Lápis e desenhe, em laranja, um fogo curto embaixo do motor, com duas linhas de altura. Pinte o meio de amarelo."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "faixa",
+          "screens": [
+            {
+              "image": "pinta-quadros.jpg",
+              "caption": "A faixa Spritesheet, embaixo do Pinta, com a animação voando.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "quadro1",
+                  "text": "O quadro 1, escolhido"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-lapis.png",
+              "title": "Lápis",
+              "text": "Pinta um quadradinho de cada vez."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "O quadro 1 tem um fogo curto, e as duas últimas linhas da grade continuam vazias."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-3-segundo-quadro",
+      "aula": 3,
+      "secao": "segundo-quadro",
+      "scene": "nave-fogo",
+      "kicker": "Aula 3 · Parte 4 · Pinta",
+      "title": "O quadro 2 com o Fantasma",
+      "subtitle": "Trocar o quadro 2 vazio por uma cópia do quadro 1 e, com o Fantasma, deixar só o fogo mais comprido.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Na faixa Spritesheet, clique no quadro 2, que está vazio, e em Apagar quadro."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Clique no quadro 1 e em Duplicar quadro: o quadro 2 novo é uma cópia do 1."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Com o quadro 2 escolhido, clique em Fantasma do quadro anterior."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Com o Lápis, deixe o fogo do quadro 2 mais comprido, nas quatro linhas. Não mexa no corpo da nave."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "faixa",
+          "screens": [
+            {
+              "image": "pinta-quadros.jpg",
+              "caption": "Os botões dos quadros ficam na mesma faixa, à direita.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "quadro2",
+                  "text": "O quadro 2"
+                },
+                {
+                  "n": "2",
+                  "alvo": "apagar",
+                  "text": "<b>Apagar quadro</b>"
+                },
+                {
+                  "n": "3",
+                  "alvo": "duplicar",
+                  "text": "<b>Duplicar quadro</b>"
+                },
+                {
+                  "n": "4",
+                  "alvo": "fantasma",
+                  "text": "<b>Fantasma do quadro anterior</b>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-apagar-quadro.png",
+              "title": "Apagar quadro",
+              "text": "Tira da animação o quadro escolhido."
+            },
+            {
+              "image": "botao-duplicar-quadro.png",
+              "title": "Duplicar quadro",
+              "text": "Faz uma cópia do quadro escolhido, logo depois dele."
+            },
+            {
+              "image": "botao-fantasma.png",
+              "title": "Fantasma do quadro anterior",
+              "text": "Mostra o quadro de antes, bem clarinho, por baixo do quadro escolhido."
+            },
+            {
+              "image": "botao-lapis.png",
+              "title": "Lápis",
+              "text": "Pinta um quadradinho de cada vez."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["Os dois quadros têm a mesma nave; só o fogo do quadro 2 é mais comprido."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-3-ritmo",
+      "aula": 3,
+      "secao": "ritmo",
+      "scene": "nave-fogo",
+      "kicker": "Aula 3 · Parte 5 · Pinta",
+      "title": "O ritmo do motor",
+      "subtitle": "Tocar a Prévia, conferir que só o fogo pulsa, escolher a Velocidade e enviar o desenho.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Na Prévia, clique em Reproduzir e confira que só o fogo pulsa."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Se quiser, clique em Configurações da animação e mude a Velocidade."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar: o desenho fica guardado com o nome minha-nave, para a Aula 6."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "dois",
+          "screens": [
+            {
+              "image": "pinta-previa.jpg",
+              "caption": "A Prévia, no alto, à direita.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "reproduzir",
+                  "text": "<b>Reproduzir</b>"
+                },
+                {
+                  "n": "2",
+                  "alvo": "configuracoes",
+                  "text": "<b>Configurações da animação</b>"
+                }
+              ]
+            },
+            {
+              "image": "pinta-velocidade.jpg",
+              "caption": "A janela das Configurações da animação.",
+              "marks": [
+                {
+                  "n": "3",
+                  "alvo": "velocidade",
+                  "text": "<b>Velocidade</b>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aula-3-ritmo-continua",
+      "aula": 3,
+      "secao": "ritmo",
+      "scene": "nave-fogo",
+      "kicker": "Aula 3 · Parte 5 · Pinta · continuação",
+      "title": "O ritmo do motor",
+      "subtitle": "Tocar a Prévia, conferir que só o fogo pulsa, escolher a Velocidade e enviar o desenho.",
+      "items": [
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-previa.png",
+              "title": "Prévia",
+              "text": "Mostra a animação do jeito que ela vai ficar."
+            },
+            {
+              "image": "botao-reproduzir.png",
+              "title": "Reproduzir",
+              "text": "Toca a animação na Prévia."
+            },
+            {
+              "image": "botao-configuracoes.png",
+              "title": "Configurações da animação",
+              "text": "Abre a janela da animação, com a Velocidade."
+            },
+            {
+              "image": "botao-velocidade.png",
+              "title": "Velocidade",
+              "text": "Deixa a animação mais lenta ou mais rápida."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "Na Prévia, o motor pulsa e a nave fica parada.",
+            "Aparece a mensagem Desenho enviado!"
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Enviar o desenho",
+          "text": "Clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Desenho enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-4-experiencia",
+      "aula": 4,
+      "secao": "experiencia",
+      "scene": "pedra",
+      "kicker": "Aula 4 · Parte 2 · Experiência",
+      "title": "Formas de vetor",
+      "subtitle": "No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Uma curva arredonda o canto, um caminho aberto não tem cor de dentro, o preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "Uma curva arredonda o canto",
+            "Caminho aberto não tem cor de dentro",
+            "Preenchimento é dentro, contorno é a borda",
+            "Ampliado, o vetor continua liso"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue os pontos, as curvas, as duas cores e a pedra ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "pinta-vetor",
+      "scene": "pedra",
+      "kicker": "Aulas 4 e 5 · O Pinta em vetor",
+      "title": "A sua pedra no Pinta",
+      "subtitle": "A pedra é feita de formas, num quadro de 64 por 64, em dois quadros da animação girando.",
+      "items": [
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "lado",
+          "screens": [
+            {
+              "image": "pinta-vetor.jpg",
+              "caption": "O Pinta ocupando a tela toda, com a pedra desenhada.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "reduzir",
+                  "text": "<b>Expandir</b> e <b>Reduzir</b>"
+                },
+                {
+                  "n": "2",
+                  "alvo": "ferramentas",
+                  "text": "A caixa de ferramentas"
+                },
+                {
+                  "n": "3",
+                  "alvo": "cor",
+                  "text": "<b>Preenchimento</b> e <b>Contorno</b>"
+                },
+                {
+                  "n": "4",
+                  "alvo": "cores",
+                  "text": "As cores, com <b>Sem cor</b>"
+                },
+                {
+                  "n": "5",
+                  "alvo": "enviar",
+                  "text": "<b>Enviar meu desenho</b>"
+                },
+                {
+                  "n": "6",
+                  "alvo": "desfazer",
+                  "text": "<b>Desfazer</b>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "Os botões do bloco do Pinta",
+          "tools": [
+            {
+              "image": "botao-expandir.png",
+              "title": "Expandir",
+              "text": "O Pinta ocupa a tela toda."
+            },
+            {
+              "image": "botao-reduzir.png",
+              "title": "Reduzir",
+              "text": "O Pinta volta ao tamanho da aula."
+            },
+            {
+              "image": "botao-enviar-meu-desenho.png",
+              "title": "Enviar meu desenho",
+              "text": "Envia o desenho. Confirme em <b>Enviar</b>."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Se aparecer a janela <b>Dicas rápidas</b>, clique em <b>Entendi!</b>. O Pinta guarda o seu desenho sozinho. Se alguma coisa saiu diferente do que você queria, clique em <b>Desfazer</b> e tente de novo."
+        }
+      ]
+    },
+    {
+      "id": "aula-4-forma",
+      "aula": 4,
+      "secao": "forma",
+      "scene": "pedra",
+      "kicker": "Aula 4 · Parte 3 · Pinta",
+      "title": "A forma da pedra com a Caneta",
+      "subtitle": "Marcar os pontos da pedra com a Caneta, na parte de baixo do quadro, e fechar a forma no ponto do começo.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Se aparecer a janela Dicas rápidas, clique em Entendi!. Clique em Expandir."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Clique no Preenchimento, o quadradinho cheio embaixo da caixa de ferramentas, e escolha a cor da pedra. Deixe o Contorno escuro."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique na Caneta e marque uns oito pontos em volta da pedra, na parte de baixo do quadro."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Clique de novo no ponto do começo para fechar a forma."
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-preenchimento.png",
+              "title": "Preenchimento",
+              "text": "A cor de dentro da forma."
+            },
+            {
+              "image": "botao-contorno.png",
+              "title": "Contorno",
+              "text": "A cor da borda da forma."
+            },
+            {
+              "image": "botao-caneta.png",
+              "title": "Caneta",
+              "text": "Marca os pontos da forma, um clique por ponto."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "A pedra está fechada, com a cor de dentro, e a parte de cima do quadro está livre."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-4-curvas",
+      "aula": 4,
+      "secao": "curvas",
+      "scene": "pedra",
+      "kicker": "Aula 4 · Parte 4 · Pinta",
+      "title": "Curvas na pedra",
+      "subtitle": "Arredondar alguns cantos da pedra com Editar os pontos e Transformar em curva.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Clique em Editar os pontos e clique na pedra."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Escolha um ponto e clique em Transformar em curva, na barra de cima. Faça o mesmo em alguns pontos, não em todos."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Arraste pontos para fora ou para dentro para mudar a forma. Se o quadro ficar grande demais, clique em Ajustar."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "lado",
+          "screens": [
+            {
+              "image": "pinta-pontos.jpg",
+              "caption": "Com Editar os pontos, a pedra mostra os pontos, e a barra de cima muda.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "ponto",
+                  "text": "O ponto escolhido"
+                },
+                {
+                  "n": "2",
+                  "alvo": "curva",
+                  "text": "<b>Transformar em curva</b>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-editar-pontos.png",
+              "title": "Editar os pontos",
+              "text": "Mostra os pontos da forma, para escolher e arrastar."
+            },
+            {
+              "image": "botao-transformar-curva.png",
+              "title": "Transformar em curva",
+              "text": "Arredonda o canto do ponto escolhido."
+            },
+            {
+              "image": "botao-ajustar.png",
+              "title": "Ajustar",
+              "text": "Mostra o quadro inteiro de novo."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["A pedra tem curvas e algumas pontas, e continua fechada, com a cor de dentro."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-4-crateras",
+      "aula": 4,
+      "secao": "crateras",
+      "scene": "pedra",
+      "kicker": "Aula 4 · Parte 5 · Pinta",
+      "title": "As crateras da pedra",
+      "subtitle": "Desenhar as crateras com o Círculo, num tom mais escuro e sem contorno, e enviar o desenho.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Clique no Círculo e escolha, no Preenchimento, um tom mais escuro. No Contorno, escolha Sem cor."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Desenhe três crateras de tamanhos diferentes dentro da pedra."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com o Polígono."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar."
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-circulo.png",
+              "title": "Círculo",
+              "text": "Desenha um círculo: é só arrastar."
+            },
+            {
+              "image": "botao-contorno.png",
+              "title": "Contorno",
+              "text": "A cor da borda da forma."
+            },
+            {
+              "image": "botao-sem-cor.png",
+              "title": "Sem cor",
+              "text": "Deixa a forma sem aquela cor."
+            },
+            {
+              "image": "botao-selecionar.png",
+              "title": "Selecionar",
+              "text": "Escolhe uma forma para mover."
+            },
+            {
+              "image": "botao-poligono.png",
+              "title": "Polígono",
+              "text": "Desenha uma forma de lados retos."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "A pedra tem três crateras escuras, sem contorno, e a parte de cima do quadro continua livre.",
+            "Aparece a mensagem Desenho enviado!"
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Enviar o desenho",
+          "text": "Clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Desenho enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-5-experiencia",
+      "aula": 5,
+      "secao": "experiencia",
+      "scene": "pedra",
+      "kicker": "Aula 5 · Parte 2 · Experiência",
+      "title": "Camadas e crateras",
+      "subtitle": "As formas ficam empilhadas: a de cima da lista Camadas aparece na frente, e a chama levada para o fundo fica atrás da pedra. Numa animação, mudar só os detalhes (crateras e pontas das chamas) dá vida à pedra; mudar a pedra inteira de lugar faz a pedra pular.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "A forma do alto da lista aparece na frente",
+            "A chama no fundo fica atrás da pedra",
+            "Mudar só os detalhes faz a pedra viver",
+            "Mudar a pedra inteira faz a pedra pular"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue a ordem das formas e o que muda de um quadro para o outro. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-5-chama",
+      "aula": 5,
+      "secao": "chama",
+      "scene": "pedra-chama",
+      "kicker": "Aula 5 · Parte 3 · Pinta",
+      "title": "A chama atrás da pedra",
+      "subtitle": "Desenhar a chama com a Caneta e levar a chama para o fundo da pilha, atrás da pedra, com o painel Camadas.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "O Pinta abre com a pedra da aula passada. Clique em Expandir."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Clique na Caneta. No Preenchimento, escolha laranja; no Contorno, Sem cor."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Marque os pontos de uma chama com três pontas, saindo de cima da pedra, e feche no ponto do começo."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "lado",
+          "screens": [
+            {
+              "image": "pinta-camadas.jpg",
+              "caption": "A chama escolhida, já levada para o fundo da pilha.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "fundo",
+                  "text": "<b>Levar bem para o fundo</b>"
+                },
+                {
+                  "n": "2",
+                  "alvo": "frente",
+                  "text": "<b>Uma camada para a frente</b>"
+                },
+                {
+                  "n": "3",
+                  "alvo": "chama",
+                  "text": "A chama, no fim da lista <b>Camadas</b>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aula-5-chama-continua",
+      "aula": 5,
+      "secao": "chama",
+      "scene": "pedra-chama",
+      "kicker": "Aula 5 · Parte 3 · Pinta · continuação",
+      "title": "A chama atrás da pedra",
+      "subtitle": "Desenhar a chama com a Caneta e levar a chama para o fundo da pilha, atrás da pedra, com o painel Camadas.",
+      "items": [
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-caneta.png",
+              "title": "Caneta",
+              "text": "Marca os pontos da forma, um clique por ponto."
+            },
+            {
+              "image": "botao-preenchimento.png",
+              "title": "Preenchimento",
+              "text": "A cor de dentro da forma."
+            },
+            {
+              "image": "botao-sem-cor.png",
+              "title": "Sem cor",
+              "text": "Deixa a forma sem aquela cor."
+            },
+            {
+              "image": "botao-camadas.png",
+              "title": "Camadas",
+              "text": "A lista das formas: a do alto da lista aparece na frente."
+            },
+            {
+              "image": "botao-levar-fundo.png",
+              "title": "Levar bem para o fundo",
+              "text": "Leva a forma escolhida para trás de todas as outras."
+            },
+            {
+              "image": "botao-uma-camada-frente.png",
+              "title": "Uma camada para a frente",
+              "text": "Traz a forma escolhida um passo para a frente."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["A chama aparece atrás da pedra, e a pedra cobre a ponta de baixo da chama."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-5-segundo-quadro",
+      "aula": 5,
+      "secao": "segundo-quadro",
+      "scene": "pedra-chama",
+      "kicker": "Aula 5 · Parte 4 · Pinta",
+      "title": "O quadro 2 da pedra",
+      "subtitle": "Trocar o quadro 2 vazio por uma cópia do quadro 1 e mudar só as crateras e as pontas das chamas.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Na faixa Spritesheet, clique no quadro 2, que está vazio, e em Apagar quadro. Clique no quadro 1 e em Duplicar quadro."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "No quadro 2 novo, clique em Fantasma do quadro anterior."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Com Selecionar, arraste cada cratera um pouquinho para o lado."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Com Editar os pontos, puxe as pontas da chama um pouco para cima. Não mexa na pedra inteira."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "faixa",
+          "screens": [
+            {
+              "image": "pinta-quadros-pedra.jpg",
+              "caption": "A faixa Spritesheet, com a animação girando.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "quadro2",
+                  "text": "O quadro 2"
+                },
+                {
+                  "n": "2",
+                  "alvo": "apagar",
+                  "text": "<b>Apagar quadro</b>"
+                },
+                {
+                  "n": "3",
+                  "alvo": "duplicar",
+                  "text": "<b>Duplicar quadro</b>"
+                },
+                {
+                  "n": "4",
+                  "alvo": "fantasma",
+                  "text": "<b>Fantasma do quadro anterior</b>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-apagar-quadro.png",
+              "title": "Apagar quadro",
+              "text": "Tira da animação o quadro escolhido."
+            },
+            {
+              "image": "botao-duplicar-quadro.png",
+              "title": "Duplicar quadro",
+              "text": "Faz uma cópia do quadro escolhido, logo depois dele."
+            },
+            {
+              "image": "botao-fantasma.png",
+              "title": "Fantasma do quadro anterior",
+              "text": "Mostra o quadro de antes, bem clarinho, por baixo do quadro escolhido."
+            },
+            {
+              "image": "botao-selecionar.png",
+              "title": "Selecionar",
+              "text": "Escolhe uma forma para mover."
+            },
+            {
+              "image": "botao-editar-pontos.png",
+              "title": "Editar os pontos",
+              "text": "Mostra os pontos da forma, para escolher e arrastar."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["No quadro 2, a pedra está no mesmo lugar; só as crateras e as pontas mudaram."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Guardar e continuar",
+          "text": "Quando gostar, clique em <b>Reduzir</b> e em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-5-ritmo",
+      "aula": 5,
+      "secao": "ritmo",
+      "scene": "pedra-chama",
+      "kicker": "Aula 5 · Parte 5 · Pinta",
+      "title": "O ritmo da pedra",
+      "subtitle": "Tocar a Prévia, conferir que a pedra não pula e enviar o desenho, que vai para o jogo como minha-pedra.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Na Prévia, clique em Reproduzir: as crateras e as chamas mexem, e a pedra fica no lugar."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Se a pedra pular, volte ao quadro 2 e arraste a pedra de volta, com o Fantasma ligado."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar: o desenho fica guardado com o nome minha-pedra, para a Aula 7."
+        },
+        {
+          "kind": "screens",
+          "title": "Veja como é na tela",
+          "layout": "lado",
+          "screens": [
+            {
+              "image": "pinta-previa-vetor.jpg",
+              "caption": "A Prévia, no alto, à direita. Se ela estiver fechada, clique no nome dela.",
+              "marks": [
+                {
+                  "n": "1",
+                  "alvo": "reproduzir",
+                  "text": "<b>Reproduzir</b>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aula-5-ritmo-continua",
+      "aula": 5,
+      "secao": "ritmo",
+      "scene": "pedra-chama",
+      "kicker": "Aula 5 · Parte 5 · Pinta · continuação",
+      "title": "O ritmo da pedra",
+      "subtitle": "Tocar a Prévia, conferir que a pedra não pula e enviar o desenho, que vai para o jogo como minha-pedra.",
+      "items": [
+        {
+          "kind": "tools",
+          "title": "As ferramentas desta parte",
+          "tools": [
+            {
+              "image": "botao-previa.png",
+              "title": "Prévia",
+              "text": "Mostra a animação do jeito que ela vai ficar."
+            },
+            {
+              "image": "botao-reproduzir.png",
+              "title": "Reproduzir",
+              "text": "Toca a animação na Prévia."
+            },
+            {
+              "image": "botao-fantasma.png",
+              "title": "Fantasma do quadro anterior",
+              "text": "Mostra o quadro de antes, bem clarinho, por baixo do quadro escolhido."
+            }
+          ]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["Na Prévia, a pedra anima sem pular.", "Aparece a mensagem Desenho enviado!"]
+        },
+        {
+          "kind": "delivery",
+          "title": "Enviar o desenho",
+          "text": "Clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Desenho enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-6-experiencia",
+      "aula": 6,
+      "secao": "experiencia",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 6 · Parte 2 · Experiência",
+      "title": "A folha de quadros",
+      "subtitle": "O Pinta manda a animação para o jogo como uma folha de quadros: os quadros lado a lado numa imagem só. Sem recortar, a nave aparece espremida; recortada no tamanho de um quadro (32 por 32), aparece inteira; num tamanho errado, sai cortada. A animação passa os quadros, e a caixa de colisão da nave continua a mesma.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "Como imagem simples, as duas naves aparecem espremidas",
+            "Com o quadro de 32, cada quadro tem uma nave inteira",
+            "Com o tamanho errado, os cortes saem errados",
+            "Animar troca os quadros, e o fogo pulsa",
+            "A caixa de colisão fica do mesmo tamanho com qualquer desenho"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue a folha inteira, o recorte certo, o recorte errado e a caixa da nave. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-6-trocar-nave",
+      "aula": 6,
+      "secao": "trocar-nave",
+      "scene": "jogo-nave",
+      "kicker": "Aula 6 · Parte 3 · Estúdio",
+      "title": "A sua nave no lugar da nave",
+      "subtitle": "Trocar a imagem do sprite nave por minha-nave, o seu desenho, com o mesmo tamanho e a mesma caixa.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Se quiser ver o desenho, abra o menu de três pontinhos e Imagens, e role até o fim: a minha-nave tem o selo Seu desenho da aula. Clique em Fechar."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Clique em Expandir. Encontre a área Ao iniciar e procure o bloco Criar sprite nave."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique em nave-falcao-azul e escolha minha-nave. Largura 56 e altura 64 continuam."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "titulo",
+          "after": "nave-imagem",
+          "focus": ["sz_g2d_create_image_sprite", "sz_g2d_set_hitbox_scale"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "A nave aparece com o seu desenho, ainda espremida, e voa até a borda direita.",
+            "O bloco Usar área de colisão de 75% da nave continua logo abaixo."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Teste no seu jogo e clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-6-folha-nave",
+      "aula": 6,
+      "secao": "folha-nave",
+      "scene": "jogo-nave",
+      "kicker": "Aula 6 · Parte 4 · Estúdio",
+      "title": "A folha de quadros da nave",
+      "subtitle": "Carregar a folha folhaNave da imagem minha-nave, com quadros de 32 por 32, o tamanho de um quadro do desenho.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Em Ao iniciar, logo abaixo de Usar área de colisão de 75% da nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação)."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "No nome, escreva folhaNave. Na imagem, escolha minha-nave. Os quadros ficam com 32 por 32."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "nave-imagem",
+          "after": "folha-nave",
+          "focus": ["sz_g2d_load_spritesheet"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["O jogo continua igual: a folha só fica preparada."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-6-animar-nave",
+      "aula": 6,
+      "secao": "animar-nave",
+      "scene": "jogo-nave",
+      "kicker": "Aula 6 · Parte 5 · Estúdio",
+      "title": "A nave animada",
+      "subtitle": "Animar a nave com a folha folhaNave, do quadro 0 ao 1, conservando a caixa de colisão de 75%.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Logo abaixo de Carregar folha de quadros folhaNave: Animar sprite (Jogo 2D → Sprites → Animação)."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Troque heroi por nave e andar por folhaNave. Na animação, escolha voando: os quadros ficam do 0 ao 1."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "folha-nave",
+          "after": "nave-animada",
+          "focus": ["sz_g2d_animate_sprite", "sz_g2d_load_spritesheet"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "A nave aparece inteira, no tamanho de sempre, com o motor pulsando.",
+            "A nave voa até a borda, dispara um laser por toque, e as pedras nascem só depois do Enter."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e enviar",
+          "text": "Clique em <b>Verificar projeto</b>, envie o projeto e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-7-experiencia",
+      "aula": 7,
+      "secao": "experiencia",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 7 · Parte 2 · Experiência",
+      "title": "Pedras que nascem animadas",
+      "subtitle": "Há dois relógios: o de nascer decide quantas pedras aparecem, e a velocidade da animação decide quantos desenhos por segundo cada pedra mostra. Cada pedra nova precisa ganhar a animação, e a caixa de 100% é a pedra inteira, seja qual for o desenho.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "O relógio de nascer muda quantas pedras aparecem",
+            "A velocidade da animação muda o giro",
+            "Cada pedra precisa ganhar a animação",
+            "A caixa de 100% é a pedra inteira"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue os dois relógios, a animação de cada pedra e a caixa da pedra. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-7-folha-pedra",
+      "aula": 7,
+      "secao": "folha-pedra",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 7 · Parte 3 · Estúdio",
+      "title": "A folha de quadros da pedra",
+      "subtitle": "Carregar a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação)."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "No nome, escreva folhaPedra. Na imagem, escolha minha-pedra. Nos quadros, troque os dois 32 por 64."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "nave-animada",
+          "after": "folha-pedra",
+          "focus": ["sz_g2d_load_spritesheet"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["O jogo continua igual: a folha da pedra só fica preparada."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-7-trocar-pedra",
+      "aula": 7,
+      "secao": "trocar-pedra",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 7 · Parte 4 · Estúdio",
+      "title": "A sua pedra no relógio",
+      "subtitle": "No relógio de 1,5 segundo, criar cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Encontre a área Enquanto estiver rodando e siga até o relógio A cada 1.5 segundos."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Dentro do Se jogando, no bloco No grupo asteroides criar um sprite: depois de chamado, escreva pedra."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "No fim do bloco, troque asteroide-rocha-lunar por minha-pedra. Largura e altura continuam 48."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "folha-pedra",
+          "after": "pedra-imagem",
+          "focus": ["sz_g2d_spawn_image_in_group", "sz_g2d_every_seconds"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "Antes do Enter, nenhuma pedra nasce; na partida, as pedras nascem com o seu desenho, ainda espremidas."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Teste no seu jogo e clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-7-animar-pedra",
+      "aula": 7,
+      "secao": "animar-pedra",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 7 · Parte 5 · Estúdio",
+      "title": "A pedra nasce animada",
+      "subtitle": "Logo depois de criar a pedra, animar pedra com a folha folhaPedra, do quadro 0 ao 1.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Logo abaixo do bloco que cria a pedra, no mesmo Se jogando: Animar sprite (Jogo 2D → Sprites → Animação)."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Troque heroi por pedra e andar por folhaPedra. Na animação, escolha girando."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "pedra-imagem",
+          "after": "pedra-animada",
+          "focus": ["sz_g2d_animate_sprite"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["Cada pedra nasce animada, no tamanho de sempre, só depois do Enter."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Teste no seu jogo e clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-7-caixa-pedra",
+      "aula": 7,
+      "secao": "caixa-pedra",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 7 · Parte 6 · Estúdio",
+      "title": "A caixa da pedra",
+      "subtitle": "Dar a cada pedra a área de colisão de 100%: a pedra inteira, de 48 por 48, seja qual for o desenho.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Logo abaixo de Animar sprite pedra, no mesmo Se jogando: Usar área de colisão (Jogo 2D → Colisões → Área de contato)."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Troque 80 por 100 e jogador por pedra."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "pedra-animada",
+          "after": "caixa-pedra",
+          "focus": ["sz_g2d_set_hitbox_scale"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "Os tiros acertam as suas pedras, e uma pedra que bate tira uma vida.",
+            "A nave continua animada, com a caixa de 75%, e voa até a borda."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e enviar",
+          "text": "Clique em <b>Verificar projeto</b>, envie o projeto e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-8-experiencia",
+      "aula": 8,
+      "secao": "experiencia",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 8 · Parte 2 · Experiência",
+      "title": "A versão publicada",
+      "subtitle": "Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; só publicar de novo atualiza a cópia. Por isso, vale testar a partida inteira antes de publicar.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "experience",
+          "title": "O que investigar",
+          "list": [
+            "Publicar guarda uma cópia do jogo daquele instante",
+            "Mudar o projeto não muda o Mural",
+            "Publicar de novo atualiza o Mural",
+            "A partida inteira mostra se tudo funciona junto"
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "Sua vez! Investigue a cópia do Mural, o projeto e a partida inteira. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-8-descricao",
+      "aula": 8,
+      "secao": "descricao",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 8 · Parte 3 · Estúdio",
+      "title": "A descrição do seu jogo",
+      "subtitle": "Trocar a descrição para leitor de tela pela do seu jogo, falando da sua nave e das suas pedras.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Encontre a área Ao iniciar e procure o bloco Descrever o jogo para leitor de tela."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Clique no texto e escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga. Tire o nome Nave Contra Asteroides."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "caixa-pedra",
+          "after": "descricao",
+          "focus": ["sz_g2d_set_stage_description"]
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": ["A descrição fala da sua nave e das suas pedras, com o nome do seu jogo."]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e continuar",
+          "text": "Clique em <b>Verificar projeto</b>. Quando aparecer <b>Objetivo cumprido!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-8-teste-completo",
+      "aula": 8,
+      "secao": "teste-completo",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 8 · Parte 4 · Estúdio",
+      "title": "A partida inteira",
+      "subtitle": "Escrever a frase da vitória e testar a partida inteira: a abertura parada, a partida, um resultado e o recomeço.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Encontre a área Enquanto estiver rodando e siga até Se o estado do jogo é vitoria."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "No Escrever do meio, em y 232, troque Boa viagem, comandante! pela sua frase da vitória."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem girando; jogue até um resultado e aperte Enter."
+        },
+        {
+          "kind": "drawing",
+          "title": "Confira se ficou assim",
+          "before": "descricao",
+          "after": "final",
+          "focus": ["sz_g2d_draw_label", "sz_g2d_scene_is"]
+        }
+      ]
+    },
+    {
+      "id": "aula-8-teste-completo-continua",
+      "aula": 8,
+      "secao": "teste-completo",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 8 · Parte 4 · Estúdio · continuação",
+      "title": "A partida inteira",
+      "subtitle": "Escrever a frase da vitória e testar a partida inteira: a abertura parada, a partida, um resultado e o recomeço.",
+      "items": [
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "A abertura espera o Enter, com zero acertos, três vidas e meta 20.",
+            "Na partida, a nave voa até a borda, cada Espaço cria um laser e as pedras nascem animadas.",
+            "Depois do resultado, o Enter volta à abertura."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Verificar e enviar",
+          "text": "Clique em <b>Verificar projeto</b>, envie o projeto e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Próxima parte</b>."
+        }
+      ]
+    },
+    {
+      "id": "aula-8-compartilhar",
+      "aula": 8,
+      "secao": "compartilhar",
+      "scene": "jogo-meu-jeito",
+      "kicker": "Aula 8 · Parte 6 · Mural",
+      "title": "Mostre o seu jogo, se quiser",
+      "subtitle": "Seu projeto já foi enviado! Se quiser, compartilhe o jogo no Mural e copie o link para mostrar à sua família. Você também pode continuar a jornada sem publicar. Quando terminar, clique em Concluir aula.",
+      "items": [
+        {
+          "kind": "step",
+          "number": 1,
+          "text": "Opcional: clique em Compartilhar, confira o título e a descrição, gere e confira a capa."
+        },
+        {
+          "kind": "step",
+          "number": 2,
+          "text": "Se quiser publicar, clique em Publicar e espere a confirmação. Copie o link de jogar para mostrar a quem você escolher."
+        },
+        {
+          "kind": "step",
+          "number": 3,
+          "text": "Mudou o jogo depois? Envie a versão nova e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou."
+        },
+        {
+          "kind": "step",
+          "number": 4,
+          "text": "Você também pode concluir sem publicar. Feche a janela e clique em Concluir aula."
+        },
+        {
+          "kind": "tests",
+          "title": "Teste",
+          "list": [
+            "O projeto já foi enviado na parte anterior; compartilhar não é uma nova entrega nem uma condição para concluir."
+          ]
+        },
+        {
+          "kind": "delivery",
+          "title": "Concluir aula",
+          "text": "Quando terminar, clique em <b>Concluir aula</b>."
+        }
+      ]
+    },
+    {
+      "id": "entregas",
+      "scene": "jogo-meu-jeito",
+      "kicker": "O Jogo do Meu Jeito",
+      "title": "Entregas e quiz",
+      "subtitle": "Cada aula tem uma entrega, e o quiz vem depois dela.",
+      "items": [
+        {
+          "kind": "box",
+          "tone": "note",
+          "title": "Como enviar",
+          "text": "Nas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em <b>Verificar projeto</b>, corrija o que faltar e, quando aparecer <b>Objetivo cumprido!</b>, clique em Enviar meu projeto e confirme em <b>Enviar</b>. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em <b>Concluir aula</b>."
+        },
+        {
+          "kind": "note",
+          "text": "Este curso não concede certificado, e publicar no Mural é opcional."
+        }
+      ]
+    }
+  ]
+}

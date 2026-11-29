@@ -4,10 +4,10 @@
  * (`applyLessonArt` em `packages/member-shell/src/lib/lesson-art-slots.ts`: id `lesson-art-<vaga>`,
  * nome da vaga, `source: 'lesson-art'` e o `sprite` que o Pinta exporta com a folha).
  *
- * Os desenhos são os de `recursos/meu-jeito/artes-referencia.ts` (os exemplos que o curso antigo
- * mostrava), com o nome e a origem das vagas novas. Cada um leva a caixa de colisão que o Pinta
- * mede no desenho (`pixelSpriteHitbox`/`vectorSpriteHitbox`: a união do que tem tinta em todos os
- * quadros, em fração do quadro, três casas). Ela é MENOR que o quadro de propósito: o jogo usa a
+ * Os desenhos são os exemplos que o curso antigo mostrava, com o nome e a origem das vagas novas.
+ * Cada um leva a caixa de colisão que o Pinta mede no desenho (`pixelSpriteHitbox`/
+ * `vectorSpriteHitbox`: a união do que tem tinta em todos os quadros, em fração do quadro, três
+ * casas). Ela é MENOR que o quadro de propósito: o jogo usa a
  * caixa medida quando ninguém escolheu outra, e os testes provam que a caixa de 75% da nave e a de
  * 100% da pedra (o bloco "usar área de colisão", que marca a escolha da criança) vencem a medida.
  *

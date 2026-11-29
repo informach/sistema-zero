@@ -3357,7 +3357,7 @@
             }
           ]
         },
-        "allowTools": ["pencil", "eraser", "fill", "line", "rect", "picker", "mirror"],
+        "allowTools": ["pencil", "eraser", "fill", "line", "rect", "picker", "mirror", "select"],
         "chain": "meu-jeito-nave",
         "artSlot": {
           "name": "minha-nave",

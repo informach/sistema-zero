@@ -6,6 +6,7 @@ Extra do posto Construtor(a), em oito aulas, reescrito em 29/11/2026 no padrão 
 | --- | --- |
 | Título, descrições, módulos e aulas | [Módulos](modulos.md) |
 | Passo a passo do projeto (texto do caderno) | [Passo a passo](passo-a-passo.md) |
+| Passo a passo do projeto (caderno visual, anexado na Aula 1) | [PDF](passo-a-passo-do-projeto.pdf) |
 | Paleta do Estúdio | [blocos.json](blocos.json) |
 | Falas do Zappy nas experiências | [zappy-etapas.json](zappy-etapas.json) |
 | Jogo inicial e jogo final, para importar no Estúdio | [Início](meu-jeito-inicio.szproject.json) · [Final](meu-jeito.szproject.json) |

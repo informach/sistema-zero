@@ -1,0 +1,428 @@
+{
+  "botao-expandir.png": {
+    "largura": 101.9375,
+    "altura": 34,
+    "caixas": {}
+  },
+  "pinta-pixel.jpg": {
+    "largura": 1280,
+    "altura": 766,
+    "caixas": {
+      "reduzir": {
+        "x": 81.7,
+        "y": 3.3,
+        "w": 6.9,
+        "h": 3.7
+      },
+      "ferramentas": {
+        "x": 5.1,
+        "y": 45.2,
+        "w": 6.9,
+        "h": 31.5
+      },
+      "cores": {
+        "x": 88.4,
+        "y": 73.6,
+        "w": 19,
+        "h": 11.2
+      },
+      "quadros": {
+        "x": 14.5,
+        "y": 94.1,
+        "w": 6.7,
+        "h": 5.2
+      },
+      "enviar": {
+        "x": 92.4,
+        "y": 3.4,
+        "w": 13.3,
+        "h": 3.7
+      },
+      "desfazer": {
+        "x": 15.2,
+        "y": 10.2,
+        "w": 3.1,
+        "h": 5.2
+      }
+    }
+  },
+  "cena-nave.jpg": {
+    "largura": 420,
+    "altura": 276,
+    "caixas": {}
+  },
+  "botao-lapis.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-borracha.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-balde.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-linha.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-retangulo.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-conta-gotas.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-espelho.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-selecionar-e-mover.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-reduzir.png": {
+    "largura": 92.578125,
+    "altura": 32,
+    "caixas": {}
+  },
+  "botao-enviar-meu-desenho.png": {
+    "largura": 174.4375,
+    "altura": 32,
+    "caixas": {}
+  },
+  "cena-nave-fogo.jpg": {
+    "largura": 420,
+    "altura": 276,
+    "caixas": {}
+  },
+  "pinta-quadros.jpg": {
+    "largura": 1233,
+    "altura": 68,
+    "caixas": {
+      "quadro1": {
+        "x": 11.1,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "quadro2": {
+        "x": 14.8,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "duplicar": {
+        "x": 71.5,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "apagar": {
+        "x": 82.2,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "fantasma": {
+        "x": 85.8,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      }
+    }
+  },
+  "pinta-previa.jpg": {
+    "largura": 270,
+    "altura": 237.703125,
+    "caixas": {
+      "reproduzir": {
+        "x": 31.3,
+        "y": 85.7,
+        "w": 14.8,
+        "h": 16.8
+      },
+      "configuracoes": {
+        "x": 68.3,
+        "y": 85.7,
+        "w": 14.8,
+        "h": 16.8
+      }
+    }
+  },
+  "botao-apagar-quadro.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-duplicar-quadro.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-fantasma.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-reproduzir.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-configuracoes.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-previa.png": {
+    "largura": 68.1875,
+    "altura": 30.390625,
+    "caixas": {}
+  },
+  "pinta-velocidade.jpg": {
+    "largura": 460,
+    "altura": 358,
+    "caixas": {
+      "velocidade": {
+        "x": 47,
+        "y": 38,
+        "w": 80,
+        "h": 12.3
+      }
+    }
+  },
+  "botao-velocidade.png": {
+    "largura": 380.03125,
+    "altura": 56,
+    "caixas": {}
+  },
+  "pinta-vetor.jpg": {
+    "largura": 1280,
+    "altura": 766,
+    "caixas": {
+      "reduzir": {
+        "x": 81.7,
+        "y": 3.3,
+        "w": 6.9,
+        "h": 3.7
+      },
+      "ferramentas": {
+        "x": 5.2,
+        "y": 38.4,
+        "w": 5.7,
+        "h": 31.5
+      },
+      "cor": {
+        "x": 8.2,
+        "y": 61.6,
+        "w": 6.9,
+        "h": 8.4
+      },
+      "cores": {
+        "x": 88.4,
+        "y": 53.8,
+        "w": 19,
+        "h": 23.2
+      },
+      "enviar": {
+        "x": 92.4,
+        "y": 3.4,
+        "w": 13.3,
+        "h": 3.7
+      },
+      "desfazer": {
+        "x": 15.8,
+        "y": 10.2,
+        "w": 3.1,
+        "h": 5.2
+      }
+    }
+  },
+  "cena-pedra.jpg": {
+    "largura": 420,
+    "altura": 276,
+    "caixas": {}
+  },
+  "botao-selecionar.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-editar-pontos.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-caneta.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-circulo.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-poligono.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-ajustar.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-sem-cor.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-preenchimento-contorno.png": {
+    "largura": 96,
+    "altura": 72,
+    "caixas": {}
+  },
+  "botao-preenchimento.png": {
+    "largura": 52,
+    "altura": 52,
+    "caixas": {}
+  },
+  "botao-contorno.png": {
+    "largura": 52,
+    "altura": 52,
+    "caixas": {}
+  },
+  "pinta-pontos.jpg": {
+    "largura": 977,
+    "altura": 450,
+    "caixas": {
+      "curva": {
+        "x": 13.7,
+        "y": 5.6,
+        "w": 4.1,
+        "h": 8.9
+      },
+      "ponto": {
+        "x": 67.7,
+        "y": 72.4,
+        "w": 1.6,
+        "h": 3.6
+      }
+    }
+  },
+  "botao-transformar-curva.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "cena-pedra-chama.jpg": {
+    "largura": 420,
+    "altura": 276,
+    "caixas": {}
+  },
+  "pinta-camadas.jpg": {
+    "largura": 1280,
+    "altura": 766,
+    "caixas": {
+      "fundo": {
+        "x": 54.9,
+        "y": 17.6,
+        "w": 3.1,
+        "h": 5.2
+      },
+      "frente": {
+        "x": 48,
+        "y": 17.6,
+        "w": 3.1,
+        "h": 5.2
+      },
+      "camadas": {
+        "x": 81.9,
+        "y": 30.8,
+        "w": 5.6,
+        "h": 1.9
+      },
+      "chama": {
+        "x": 89.8,
+        "y": 56.8,
+        "w": 8.4,
+        "h": 5.7
+      }
+    }
+  },
+  "botao-levar-fundo.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-uma-camada-frente.png": {
+    "largura": 44,
+    "altura": 44,
+    "caixas": {}
+  },
+  "botao-camadas.png": {
+    "largura": 87.78125,
+    "altura": 30.390625,
+    "caixas": {}
+  },
+  "pinta-quadros-pedra.jpg": {
+    "largura": 1233,
+    "altura": 68,
+    "caixas": {
+      "quadro1": {
+        "x": 11.1,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "quadro2": {
+        "x": 14.8,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "duplicar": {
+        "x": 71.5,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "apagar": {
+        "x": 82.2,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      },
+      "fantasma": {
+        "x": 85.8,
+        "y": 50,
+        "w": 3.2,
+        "h": 58.8
+      }
+    }
+  },
+  "pinta-previa-vetor.jpg": {
+    "largura": 270,
+    "altura": 240.203125,
+    "caixas": {
+      "reproduzir": {
+        "x": 31.3,
+        "y": 85.8,
+        "w": 14.8,
+        "h": 16.7
+      }
+    }
+  }
+}

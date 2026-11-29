@@ -87,8 +87,21 @@ export function jeitoAulas(): JeitoAula[] {
   return [...jeitoAulas1a4(), ...jeitoAulas5a8()]
 }
 
-/** As ferramentas de cada bloco de Pinta (ids reais de `packages/pinta`, `toolCuration.ts`). */
-export const FERRAMENTAS_DA_NAVE = ['pencil', 'eraser', 'fill', 'line', 'rect', 'picker', 'mirror']
+/**
+ * As ferramentas de cada bloco de Pinta (ids reais de `packages/pinta`, `toolCuration.ts`). A nave
+ * leva o `select` (Selecionar e mover): a entrega da Aula 2 sobe a nave que encostou nas quatro
+ * linhas de baixo.
+ */
+export const FERRAMENTAS_DA_NAVE = [
+  'pencil',
+  'eraser',
+  'fill',
+  'line',
+  'rect',
+  'picker',
+  'mirror',
+  'select',
+]
 export const FERRAMENTAS_DA_PEDRA = [
   'select',
   'reshape',
@@ -586,7 +599,7 @@ export function modulosDoJeito(aulas: JeitoAula[]): string {
 }
 
 function readmeDoJeito(aulas: JeitoAula[]): string {
-  return `# ${MEU_JEITO_NOME}\n\nExtra do posto Construtor(a), em oito aulas, reescrito em 29/11/2026 no padrão dos Poderes: tudo dentro da aula, com blocos de Pinta para desenhar e um bloco de Estúdio para o jogo. O jogo é a Nave Contra Asteroides pronta da trilha, levada de aula em aula (cadeia \`${MEU_JEITO_CADEIA_ESTUDIO}\`). Autoria local; mídia, importação e publicação pendentes.\n\n| Material | Arquivo |\n| --- | --- |\n| Título, descrições, módulos e aulas | [Módulos](modulos.md) |\n| Passo a passo do projeto (texto do caderno) | [Passo a passo](passo-a-passo.md) |\n| Paleta do Estúdio | [blocos.json](blocos.json) |\n| Falas do Zappy nas experiências | [zappy-etapas.json](zappy-etapas.json) |\n| Jogo inicial e jogo final, para importar no Estúdio | [Início](meu-jeito-inicio.szproject.json) · [Final](meu-jeito.szproject.json) |\n\n| Aula | Ferramenta | Conteúdo | Roteiro | Manifesto | Fala ElevenLabs |\n| --- | --- | --- | --- | --- | --- |\n${aulas
+  return `# ${MEU_JEITO_NOME}\n\nExtra do posto Construtor(a), em oito aulas, reescrito em 29/11/2026 no padrão dos Poderes: tudo dentro da aula, com blocos de Pinta para desenhar e um bloco de Estúdio para o jogo. O jogo é a Nave Contra Asteroides pronta da trilha, levada de aula em aula (cadeia \`${MEU_JEITO_CADEIA_ESTUDIO}\`). Autoria local; mídia, importação e publicação pendentes.\n\n| Material | Arquivo |\n| --- | --- |\n| Título, descrições, módulos e aulas | [Módulos](modulos.md) |\n| Passo a passo do projeto (texto do caderno) | [Passo a passo](passo-a-passo.md) |\n| Passo a passo do projeto (caderno visual, anexado na Aula 1) | [PDF](passo-a-passo-do-projeto.pdf) |\n| Paleta do Estúdio | [blocos.json](blocos.json) |\n| Falas do Zappy nas experiências | [zappy-etapas.json](zappy-etapas.json) |\n| Jogo inicial e jogo final, para importar no Estúdio | [Início](meu-jeito-inicio.szproject.json) · [Final](meu-jeito.szproject.json) |\n\n| Aula | Ferramenta | Conteúdo | Roteiro | Manifesto | Fala ElevenLabs |\n| --- | --- | --- | --- | --- | --- |\n${aulas
     .map((a) => {
       const f = ARQUIVO_DA_AULA(a.slug)
       return `| ${a.numero}. ${a.title} | ${a.ferramenta === 'estudio' ? 'Estúdio' : 'Pinta'} | [Abrir](${f}.md) | [Abrir](${f}.roteiro.md) | [JSON](${f}.manifesto.json) | [TXT](${f}.elevenlabs.txt) |`
