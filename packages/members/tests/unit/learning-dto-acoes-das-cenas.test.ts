@@ -216,6 +216,30 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
   })
 
   test.each([
+    { type: 'jeito-aparencia-nave', nave: 'disco' },
+    { type: 'jeito-aparencia-nave' },
+    { type: 'jeito-aparencia-cenario', cenario: 'praia' },
+    { type: 'jeito-aparencia-titulo', titulo: 'MEU TÍTULO LIVRE' },
+    { type: 'jeito-aparencia-meta', meta: 15 },
+    { type: 'jeito-aparencia-meta', meta: '5' },
+    { type: 'jeito-aparencia-caixa', on: 'sim' },
+  ])('recusa ação da aparência e regra fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-aparencia-regra', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-publicada-frase', frase: 'Qualquer frase' },
+    { type: 'jeito-publicada-frase' },
+    { type: 'jeito-publicada-inventada' },
+  ])('recusa ação da versão publicada fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-versao-publicada', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
     { type: 'jeito-pedras-nascer', segundos: 2 },
     { type: 'jeito-pedras-nascer', segundos: '3' },
     { type: 'jeito-pedras-nascer' },

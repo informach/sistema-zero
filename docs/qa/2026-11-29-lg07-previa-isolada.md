@@ -1,8 +1,8 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-**Estado atualizado — 2026-11-29T15:18:11.914Z**
+**Estado atualizado — 2026-11-29T16:28:31.033Z**
 
-O CI 46271756573 de c3af84825 encerrou com 12 grupos aprovados e uma falha no job geral: a expectativa antiga de restauração citava Studio/Pinta, enquanto a implementação passou a admitir Molda. A própria sessão responsável corrigiu essa expectativa em 52d101474. A fonte integrada 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62 preserva LG07 e as entregas concorrentes; seu CI canônico 46276043006 está em andamento. Preflight independente 0ce2c195b antecipa os mesmos passos de banco real do CI e os tipos de todos os pacotes em quatro grupos no GitHub, sem dispensar o CI canônico. Provas dirigidas anteriores continuam históricas: 45+3 pacotes, gerados exatos e vagas de arte 3/3. Candidata de produção 4ee6245d5 segue aprovada 13/13. A LG07 ainda não foi ativada em produção; publicação de staging, endpoint real, aceites conectados e promoção continuam pendentes. Nenhum processo pesado local.
+O CI 46279748756 encerrou com 12 grupos paralelos aprovados e uma falha no DB Members: a fixture acrescentada pelo Molda ocupa sort_order=3, mas o caso de herança do responsável ainda tentava criar outro bloco ativo na mesma posição. Erro real 23505 em lesson_blocks_lesson_sort_order_uq, antes de executar a restauração. A prova DB antecipada passara porque o banco compartilhado nem sempre tinha esse índice naquele ponto; a ordem dos arquivos não é contrato. Correção ba43f5c79 muda o bloco adicional para posição 5 e reproduz na própria preparação o índice parcial real da migration 0081 (archived_at is null), com a coluna nullable correspondente. Sem alteração no serviço, migration, banco remoto ou asserções. Workflow dirigido de vermelho/verde e sequência DB inteira usa PostgreSQL descartável no GitHub; nova CI canônica obrigatória. Candidata de produção 4ee6245d5 continua 13/13 e desligada; nenhuma publicação de staging/produção pela LG07.
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -67,7 +67,9 @@ CIs falhados e substituídos só foram encerrados após comprovar a falha real, 
 | [CI candidata 46252398620](https://github.com/informach/sistema-zero/actions/runs/46252398620) | Tentativa 1 concluída com sucesso, 13/13; job global 141313452007 aprovado |
 | [Plano Railway 46252398483](https://github.com/informach/sistema-zero/actions/runs/46252398483) | Aprovado para a candidata final |
 | [CI integração 46267585687](https://github.com/informach/sistema-zero/actions/runs/46267585687) | Fonte c52653a0c8d974f6897c9738c0bbaf74a36f7687, tentativa 1 bloqueada por timeout de wrapper e seletor ambíguo. Lint e perfil/imagem passaram; investigação e prova dirigida 46270018738 em execução |
-| [CI consolidada 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573) | Fonte c3af84825b051bf694f48ac90d90287cc05e1280, tentativa 1; CI integral e publicação pendentes |
+| [CI anterior 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573) | c3af84825, tentativa 1, falhou na expectativa antiga do teste DB de restauração; corrigida pela sessão responsável em 52d101474. Nenhuma publicação |
+| [CI substituída 46276043006](https://github.com/informach/sistema-zero/actions/runs/46276043006) | 2cb60e9ff, encerrada após prova antecipada de erros de tipos na mesma fonte e sucessora preservando tudo. Doze grupos paralelos passaram; job geral cancelado antes dos tipos. Job deploy-staging cancelado com steps=[]; nenhum deploy de provedor executado |
+| [CI 46279748756](https://github.com/informach/sistema-zero/actions/runs/46279748756) | c4f4f76b0, tentativa 1, falhou em DB Members por posição 3 repetida na fixture; 12 grupos paralelos aprovados. Deploy skipped. Correção ba43f5c79 + prova do índice real; nova CI integral pendente |
 | Staging ainda publicada | e11323a5c; Community 3cdb9073… e Kids f705293b…, saudáveis. Chave 1/1; ainda contém o defeito do perfil conectado |
 | Produção atual | 7fe1073a8; Community 4c5f8c5c… e Kids 30c4dec6…, saudáveis. LG07 configurada 0/0, sem implantação nova |
 
@@ -151,3 +153,23 @@ A antecipação de tipos encerrou em 46278048051: 50 dos 52 scripts passaram; Hu
 ### Tipos e memória medidos — 2026-11-29T15:40:33.238Z
 
 46279331976 concluiu com sucesso: Hub 09907b9e4 passou typecheck, sete integrações e seis casos PostgreSQL real, sem falhas. Members passou integralmente nas fontes c3af84825 e 2cb60e9ff com estatísticas: RSS máximo 7.215.168/7.218.484 KiB, heap usado 7.031.193/7.025.967 KiB; 1,32 milhão de tipos e 5,36/5,38 milhões de instanciações. O diagnóstico usou teto 10 GiB para medir; a configuração canônica passa de 6 para 8 GiB (capacidade já usada em 46265669279), mantendo um compilador por vez no runner de 16 GB. Nenhuma exclusão, relaxamento de tipos, prazo ou asserção. O CI integral da fonte corrigida permanece obrigatório antes de publicar.
+
+### Nova validação canônica após prova antecipada — 2026-11-29T15:42:01.839Z
+
+Nova fonte c4f4f76b06f2bc51af1cf099412e3e00988d7e55, CI canônico 46279748756: contém todos os commits de 2cb60e9ff, fixtures Hub 09907b9e4 aprovadas e capacidade medida do runner (8 GiB). A execução anterior 46276043006 foi encerrada apenas após comprovar os três erros de tipos na mesma fonte pelo preflight 46278048051, sucessora enfileirada, ancestralidade integral e ausência de deployment iniciado. Não houve falha canônica de tipos nessa rodada anterior: ela foi substituída antes desse passo; o erro foi antecipado na prova equivalente. Intenção/ACK privados registrados. Nenhum deployment cancelado e nenhum gate dispensado.
+
+### Comando exato do Members aprovado — 2026-11-29T15:45:22.011Z
+
+O comando exato do Members, sem flags diagnósticas, passou na fonte c4f4f76b0 com o heap canônico de 8 GiB: 46279875909, job 141399390848, conclusão success. Assim os 52 scripts de tipos têm provas dirigidas aprovadas (50 de 2cb60e9ff, Hub corrigido e Members c4); são provas em rodadas distintas e não substituem o CI integral de c4. O workflow 46278048051 continua falhado no registro histórico. Novas revisões das telas e cursos recebidas em 2cb motivam repetição dirigida dos três percursos de arte e dos cinco passos canônicos de conteúdo, sempre nos runners.
+
+### Procedimento do Worker revisado — 2026-11-29T15:46:56.693Z
+
+Procedimento Cloudflare conferido com a skill cloudflare e a referência oficial vigente: PUT /accounts/{account_id}/workers/scripts/{script_name}/secrets cria uma nova versão com um único secret_text e retorna name/type. Referência: https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/secrets/methods/update/ . Será alterado somente STUDIO_CLASSIC_SHELL_PARENT_ORIGINS após staging real aprovada; conferir imediatamente versão, hash de código/configuração, pools/imagem e cron antes e depois. Nenhuma mutação de produção executada nesta conferência.
+
+### Fluxos e conteúdos da fonte atual aprovados — 2026-11-29T15:48:51.866Z
+
+Fonte c4f4f76b0: 46280070776 (job 141400003561) aprovou novamente os três percursos reais Pinta/Molda → Studio após o full review das telas. 46280150461 (job 141400255919) aprovou os cinco passos de cursos copiados exatamente do CI: manifestos, falas ElevenLabs --check, roteiros, testes/guardas e tutoriais. Mesmos preparos de navegador/mídia e asserções. São provas dirigidas em fixtures/arquivos versionados; não são aceite do aplicativo publicado. Nenhuma aula importada/publicada, nenhum curso/progresso real alterado. CI canônico 46279748756 segue obrigatório.
+
+### Conflito de posição na fixture real — 2026-11-29T16:28:31.033Z
+
+O CI 46279748756 encerrou com 12 grupos paralelos aprovados e uma falha no DB Members: a fixture acrescentada pelo Molda ocupa sort_order=3, mas o caso de herança do responsável ainda tentava criar outro bloco ativo na mesma posição. Erro real 23505 em lesson_blocks_lesson_sort_order_uq, antes de executar a restauração. A prova DB antecipada passara porque o banco compartilhado nem sempre tinha esse índice naquele ponto; a ordem dos arquivos não é contrato. Correção ba43f5c79 muda o bloco adicional para posição 5 e reproduz na própria preparação o índice parcial real da migration 0081 (archived_at is null), com a coluna nullable correspondente. Sem alteração no serviço, migration, banco remoto ou asserções. Workflow dirigido de vermelho/verde e sequência DB inteira usa PostgreSQL descartável no GitHub; nova CI canônica obrigatória. Candidata de produção 4ee6245d5 continua 13/13 e desligada; nenhuma publicação de staging/produção pela LG07.

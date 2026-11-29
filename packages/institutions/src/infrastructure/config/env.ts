@@ -82,6 +82,13 @@ const EnvSchema = z
      * pendente (5 min; `0` desliga). Tem padrão no código e não vai ao painel.
      */
     MURAL_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(300_000),
+
+    // ── A tarefa e o plano combinado (lote 18) ─────────────────────────────────────────────────
+    /**
+     * O intervalo do ciclo que grava o resultado no fim do prazo, ao encerrar e no atraso (5 min;
+     * `0` desliga). Tem padrão no código e não vai ao painel.
+     */
+    ASSIGNMENT_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(300_000),
   })
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.APP_ENV), {
     message: 'APP_ENV (staging|production) é obrigatório quando NODE_ENV=production',

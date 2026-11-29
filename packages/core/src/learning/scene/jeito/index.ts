@@ -1,5 +1,11 @@
 import type { SceneState } from '../state'
 import {
+  CENA_JEITO_APARENCIA_REGRA,
+  type JeitoAparenciaRegraAction,
+  type SceneJeitoAparenciaRegra,
+} from './aparencia-regra'
+import { GUIA_JEITO_APARENCIA_REGRA } from './aparencia-regra-guia'
+import {
   CENA_JEITO_FOLHA_QUADROS,
   type JeitoFolhaQuadrosAction,
   type SceneJeitoFolhaQuadros,
@@ -13,6 +19,12 @@ import {
 } from './pedras-animadas'
 import { GUIA_JEITO_PEDRAS_ANIMADAS } from './pedras-animadas-guia'
 import type { JeitoCena, JeitoObserva } from './tipos'
+import {
+  CENA_JEITO_VERSAO_PUBLICADA,
+  type JeitoVersaoPublicadaAction,
+  type SceneJeitoVersaoPublicada,
+} from './versao-publicada'
+import { GUIA_JEITO_VERSAO_PUBLICADA } from './versao-publicada-guia'
 
 /**
  * ⭐⭐ O REGISTRO das cenas de O Jogo do Meu Jeito reescrito (29/11/2026).
@@ -46,24 +58,37 @@ import type { JeitoCena, JeitoObserva } from './tipos'
 // ⭐ Um grupo de estado por cena (o nome vira chave de `SceneState` e formato gravado).
 export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
+  jeitoAparenciaRegra: SceneJeitoAparenciaRegra
+  jeitoVersaoPublicada: SceneJeitoVersaoPublicada
   jeitoPedrasAnimadas: SceneJeitoPedrasAnimadas
 }
 
 // ⭐ As ações de todas as cenas `jeito-*`.
-export type JeitoSceneAction = JeitoFolhaQuadrosAction | JeitoPedrasAnimadasAction
+export type JeitoSceneAction =
+  | JeitoFolhaQuadrosAction
+  | JeitoAparenciaRegraAction
+  | JeitoVersaoPublicadaAction
+  | JeitoPedrasAnimadasAction
 
 // ⭐ Uma linha por cena.
 export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
+  'jeito-aparencia-regra': { ...CENA_JEITO_APARENCIA_REGRA, guia: GUIA_JEITO_APARENCIA_REGRA },
+  'jeito-versao-publicada': { ...CENA_JEITO_VERSAO_PUBLICADA, guia: GUIA_JEITO_VERSAO_PUBLICADA },
   'jeito-pedras-animadas': { ...CENA_JEITO_PEDRAS_ANIMADAS, guia: GUIA_JEITO_PEDRAS_ANIMADAS },
 }
 
+export * from './aparencia-regra'
+export * from './aparencia-regra-guia'
 export * from './folha-quadros'
 export * from './folha-quadros-guia'
 export * from './ids'
+export * from './partida-nave'
 export * from './pedras-animadas'
 export * from './pedras-animadas-guia'
 export type { JeitoCena, JeitoObserva } from './tipos'
+export * from './versao-publicada'
+export * from './versao-publicada-guia'
 
 /** As cenas na ordem de `JEITO_SCENE_IDS`. */
 const cenas = () => JEITO_SCENE_IDS.map((id) => JEITO_CENAS[id])

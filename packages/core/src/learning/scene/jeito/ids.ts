@@ -12,6 +12,10 @@ export const JEITO_SCENE_IDS = [
   // Aula 6, "A sua nave no jogo": imagem simples ou folha de quadros, o tamanho do quadro, a
   // animação e a caixa de colisão que fica em 75%.
   'jeito-folha-quadros',
+  // Aula 1, "Um jogo do seu jeito": a aparência (nave, cenário, título) e a regra (a meta).
+  'jeito-aparencia-regra',
+  // Aula 8, "Teste e compartilhe": a cópia do Mural, a mudança que não chega e a partida inteira.
+  'jeito-versao-publicada',
   // Aula 7, "As suas pedras nascem animadas": o relógio de nascer, a velocidade da animação, a
   // animação de cada pedra nova e a caixa de 100%.
   'jeito-pedras-animadas',

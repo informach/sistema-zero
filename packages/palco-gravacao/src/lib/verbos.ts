@@ -675,11 +675,13 @@ export function agir(acao: string, jogos: readonly JogoDaAula[], pagina?: Pagina
     const caminho = [primeira, ...resto]
     const niveis = pagina?.categoriaNoCaminho(caminho) ?? []
     if (niveis.some((n) => n.repetida)) {
-      const fechada = niveis.findIndex((n) => n.estado === 'fechada')
+      const fechada = niveis.findIndex((n) => n.estado !== 'aberta')
       if (fechada >= 0)
         return [
           { fazer: 'clicar', alvo: niveis[fechada]!.alvo },
-          ...(fechada < caminho.length - 1
+          // Marcada (a folha escolhida com a paleta fechada), o clique pode só desmarcar: o caminho
+          // é perguntado de novo, e a próxima volta clica outra vez se ela continuar fechada.
+          ...(fechada < caminho.length - 1 || niveis[fechada]!.estado === 'marcada'
             ? [{ fazer: 'continuar' as const, acao: `abrir categoria ${caminho.join(' > ')}` }]
             : []),
         ]
@@ -698,8 +700,17 @@ export function agir(acao: string, jogos: readonly JogoDaAula[], pagina?: Pagina
     // Aberta, com outra dentro: a mão vai direto à de dentro, como no caminho com nome repetido.
     // Apontar a de fora antes custava uns 2 s, e o clique da de dentro caía depois da palavra
     // dela (Moedas A2, 27/11/2026: "Abra Programação e depois Lógica e Se", 2 s atrasado).
-    if (pagina?.categoria(primeira) === 'aberta')
+    const estado = pagina?.categoria(primeira)
+    if (estado === 'aberta')
       return depois.length ? depois : [{ fazer: 'apontar', alvo, exato: true }]
+    // Marcada: a folha continua escolhida, mas a paleta fechou num encaixe anterior. O clique pode
+    // só desmarcar (no Blockly, clicar na escolhida a recolhe); a mesma ação é perguntada de novo, e
+    // aí ela está fechada e o clique seguinte abre a paleta (Ilha A3P4, 29/11/2026).
+    if (estado === 'marcada')
+      return [
+        { fazer: 'clicar', alvo },
+        { fazer: 'continuar', acao: `abrir categoria ${[primeira, ...resto].join(' > ')}` },
+      ]
     return [{ fazer: 'clicar', alvo }, ...depois]
   }
 

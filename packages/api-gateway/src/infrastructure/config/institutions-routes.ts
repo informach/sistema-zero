@@ -20,9 +20,11 @@ type Service = GatewayConfigInput['services'][string]
  * internas de vínculo do auth, as duas de perfil do lote 14 (criar o perfil da criança inscrita e
  * conferir o dono), o envio de e-mail do Messaging e, desde o lote 16, a liberação de cada mês da
  * cortesia (`members-webhook-grant-manual`, da config real) e a contagem das famílias pagantes
- * pelo código (`members-internal-code-plan-payers`, daqui) e, desde o lote 17, a sincronização do
- * mural no hub (`hub-internal-institution-wall-sync`, daqui). Sem a lista, uma assinatura válida
- * dele alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer, password-tokens…).
+ * pelo código (`members-internal-code-plan-payers`, daqui), desde o lote 17, a sincronização do
+ * mural no hub (`hub-internal-institution-wall-sync`, daqui) e, desde o lote 18, as três leituras
+ * do members para a tarefa e o plano (os conjuntos usáveis, um conjunto e as evidências). Sem a
+ * lista, uma assinatura válida dele alcançaria qualquer rota HMAC sem `allowedConsumers`
+ * (ensure-buyer, password-tokens…).
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-institution-links-save',
@@ -35,6 +37,10 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'members-internal-code-plan-payers',
   // Lote 17: o estado inteiro da instituição empurrado ao mural do hub.
   'hub-internal-institution-wall-sync',
+  // Lote 18: os conjuntos de aulas usáveis e as evidências de vários perfis (só leitura).
+  'members-internal-lesson-sets-list',
+  'members-internal-lesson-set-get',
+  'members-internal-lesson-evidence',
 ] as const
 
 /**
@@ -69,6 +75,14 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   interno do hub) e a moderação da instituição no hub (`/hub/institution/:institutionId/...`,
  *   JWT de conta ativa sem papel: o hub confere o vínculo do `x-auth-institutions`; o aluno do
  *   Kids não alcança pelo `kidsMayAccess`). As do hub moram aqui porque só existem com o serviço.
+ * - A tarefa e o plano combinado (lote 18): as rotas do espaço
+ *   (`/institutions/space/:institutionId/assignments*`: JWT de conta ativa, sem papel na borda; o
+ *   serviço confere o vínculo do `x-auth-institutions` e, nas escritas, de novo no auth), a lista da
+ *   equipe (`/institutions/admin/institutions/:id/assignments`, só leitura) e as leituras internas
+ *   do members (`/members/internal/lesson-sets[/:id]` e `POST /members/internal/lesson-evidence`,
+ *   HMAC só do `institutions`, o token interno do members; moram aqui porque só existem com o
+ *   serviço). O Kids não alcança nada disso: `/institutions/space/*` fica fechado aos dois e os
+ *   segmentos `admin` e `internal` são sempre negados.
  */
 export function institutionsGateway(opts: {
   url: string
@@ -76,7 +90,10 @@ export function institutionsGateway(opts: {
   resilience: Omit<Service, 'name' | 'upstreamGroups'>
   /** O mesmo transform das outras rotas internas do auth (`authInternalTransforms`). */
   authTransforms?: Route['transforms']
-  /** Lote 16: o token interno do members (`membersInternalTransforms` da config real). */
+  /**
+   * Lotes 16 e 18: o token interno do members (`membersInternalTransforms` da config real), nas
+   * rotas internas dos pagantes, dos conjuntos e das evidências.
+   */
   membersTransforms?: Route['transforms']
   /** Lote 17: o token interno do hub (`hubInternalTransforms` da config real). */
   hubTransforms?: Route['transforms']
@@ -164,6 +181,20 @@ export function institutionsGateway(opts: {
     maxBodyBytes: 4 * 1024,
     audit: {},
     rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  // As leituras internas do members para a tarefa e o plano (lote 18): só o consumidor
+  // `institutions`, com o token interno do members. O teto é o disjuntor do agregado (o serviço é
+  // um principal só).
+  const leituraDoMembers = {
+    service: 'members',
+    auth: {
+      required: true,
+      mode: 'any',
+      strategies: ['hmac'],
+      allowedConsumers: ['institutions'],
+    },
+    transforms: opts.membersTransforms ?? [],
+    rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
   const base = '/institutions/admin/institutions'
   const convites = '/institutions/invitations'
@@ -541,6 +572,96 @@ export function institutionsGateway(opts: {
         id: 'hub-institution-comment-hide',
         methods: ['POST'],
         pathPattern: '/hub/institution/:institutionId/comments/:id/hide',
+      },
+      // ── A tarefa e o plano combinado (lote 18) ─────────────────────────────────────────────
+      // O espaço: quem passa a tarefa ou combina o plano (o vínculo vem do cabeçalho). ⚠️ O literal
+      // `options` (GET) vence o `:assignmentId` (GET) no registro. As opções e o detalhe chamam o
+      // members (os conjuntos e as evidências), por isso o prazo maior.
+      {
+        ...espaco,
+        id: 'institutions-space-assignments-options',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/assignments/options`,
+        timeoutMs: 15_000,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-assignments-list',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/assignments`,
+      },
+      {
+        ...espaco,
+        id: 'institutions-space-assignment-get',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/assignments/:assignmentId`,
+        timeoutMs: 15_000,
+      },
+      // Criar confere o vínculo no auth e lê o conjunto no members antes de gravar: 20 s. O corpo
+      // leva até 60 crianças (uuids), por isso 8 KB.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-assignment-create',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/assignments`,
+        maxBodyBytes: 8 * 1024,
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-assignment-update',
+        methods: ['PATCH'],
+        pathPattern: `${espacoBase}/assignments/:assignmentId`,
+        // Mudar o rascunho pode encadear o vínculo no auth, o conjunto e as evidências no members
+        // (três chamadas de até 5 s cada no serviço): o mesmo prazo do criar.
+        timeoutMs: 20_000,
+      },
+      // Passar relê o conjunto e tira o retrato de novo; encerrar grava o resultado do instante.
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-assignment-pass',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/assignments/:assignmentId/pass`,
+        timeoutMs: 20_000,
+      },
+      {
+        ...escritaDoEspaco,
+        id: 'institutions-space-assignment-end',
+        methods: ['POST'],
+        pathPattern: `${espacoBase}/assignments/:assignmentId/end`,
+        timeoutMs: 20_000,
+      },
+      // A equipe: o bloco "Tarefas e planos" da página da instituição (sem nomes nem fatos).
+      {
+        ...leituraDaEquipe,
+        id: 'institutions-admin-assignments-get',
+        methods: ['GET'],
+        pathPattern: `${base}/:id/assignments`,
+      },
+      // As leituras internas do members: os conjuntos usáveis, um conjunto (o retrato da tarefa) e
+      // as evidências de vários perfis (POST: a lista de perfis não cabe numa query). A de
+      // evidências tem o teto do agregado do serviço (o detalhe e o ciclo) e até 60 perfis e 12
+      // aulas no corpo (16 KB).
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-lesson-sets-list',
+        methods: ['GET'],
+        pathPattern: '/members/internal/lesson-sets',
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-lesson-set-get',
+        methods: ['GET'],
+        pathPattern: '/members/internal/lesson-sets/:id',
+      },
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-lesson-evidence',
+        methods: ['POST'],
+        pathPattern: '/members/internal/lesson-evidence',
+        maxBodyBytes: 16 * 1024,
+        timeoutMs: 10_000,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
       },
     ],
   }

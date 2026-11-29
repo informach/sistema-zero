@@ -40,11 +40,18 @@ const HUB_TOKEN = 'hub-internal-qa-token-16'
 const hubTransforms = [
   { type: 'header-inject' as const, options: { headers: { 'x-internal-token': HUB_TOKEN } } },
 ]
+// Lote 18: o token interno do members (os conjuntos e as evidências para a tarefa e o plano).
+const MEMBERS_TOKEN = 'members-internal-qa-token-16'
+const membersTransforms = [
+  { type: 'header-inject' as const, options: { headers: { 'x-internal-token': MEMBERS_TOKEN } } },
+]
+const TAREFA = '66666666-6666-4666-8666-666666666666'
 
 function montar() {
   const montado = institutionsGatewayFromEnv(env, resilience, () => {}, {
     authTransforms,
     hubTransforms,
+    membersTransforms,
   })
   if (!montado) throw new Error('com a URL e o token o serviço deveria existir')
   return montado
@@ -143,6 +150,9 @@ describe('Instituições no gateway', () => {
         'members-webhook-grant-manual',
         'members-internal-code-plan-payers',
         'hub-internal-institution-wall-sync',
+        'members-internal-lesson-sets-list',
+        'members-internal-lesson-set-get',
+        'members-internal-lesson-evidence',
       ],
     })
     // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
@@ -856,6 +866,171 @@ describe('Instituições no gateway', () => {
     }
   })
 
+  test('lote 18: as rotas da tarefa e do plano, cada uma com a auth, o limite, o corpo e o prazo', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const espaco = `/institutions/space/${ID}/assignments`
+    // O espaço: qualquer conta ativa chega (o serviço confere o vínculo do cabeçalho), sem papel
+    // na borda. As opções e o detalhe chamam o members (15 s); criar, passar e encerrar, o auth e
+    // o members (20 s).
+    for (const [metodo, caminho, id, max, corpo, prazo] of [
+      [
+        'GET',
+        `${espaco}/options`,
+        'institutions-space-assignments-options',
+        120,
+        undefined,
+        15_000,
+      ],
+      ['GET', espaco, 'institutions-space-assignments-list', 120, undefined, undefined],
+      ['GET', `${espaco}/${TAREFA}`, 'institutions-space-assignment-get', 120, undefined, 15_000],
+      ['POST', espaco, 'institutions-space-assignment-create', 20, 8 * 1024, 20_000],
+      ['PATCH', `${espaco}/${TAREFA}`, 'institutions-space-assignment-update', 20, 4096, 20_000],
+      ['POST', `${espaco}/${TAREFA}/pass`, 'institutions-space-assignment-pass', 20, 4096, 20_000],
+      ['POST', `${espaco}/${TAREFA}/end`, 'institutions-space-assignment-end', 20, 4096, 20_000],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, windowMs: 60_000, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      if (metodo === 'GET') expect(rota?.audit).toBeUndefined()
+      else expect(rota?.audit).toBeDefined()
+    }
+    // O literal `options` vence o `:assignmentId`; o id da tarefa chega como parâmetro.
+    expect(registry.resolve('GET', `${espaco}/${TAREFA}`, 'v1')?.params.assignmentId).toBe(TAREFA)
+    // A equipe: só a lista do bloco "Tarefas e planos", leitura da equipe, sem trilha.
+    const equipe = registry.resolve('GET', `${base}/${ID}/assignments`, 'v1')?.route
+    expect(equipe).toMatchObject({
+      id: 'institutions-admin-assignments-get',
+      service: 'institutions',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      rateLimit: { max: 120, by: 'principal' },
+      transforms: tokenInterno,
+    })
+    expect(equipe?.audit).toBeUndefined()
+    expect(equipe?.timeoutMs).toBeUndefined()
+    // As leituras internas do members: HMAC só do institutions, o token interno do MEMBERS.
+    for (const [metodo, caminho, id, max, corpo, prazo] of [
+      [
+        'GET',
+        '/members/internal/lesson-sets',
+        'members-internal-lesson-sets-list',
+        300,
+        undefined,
+        undefined,
+      ],
+      [
+        'GET',
+        `/members/internal/lesson-sets/${ID}`,
+        'members-internal-lesson-set-get',
+        300,
+        undefined,
+        undefined,
+      ],
+      [
+        'POST',
+        '/members/internal/lesson-evidence',
+        'members-internal-lesson-evidence',
+        600,
+        16 * 1024,
+        10_000,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect({ caminho, metodo, id: rota?.id }).toEqual({ caminho, metodo, id })
+      expect(rota?.service).toBe('members')
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      })
+      expect(rota?.authorize).toBeUndefined()
+      expect(rota?.transforms).toEqual(membersTransforms)
+      expect(rota?.rateLimit).toMatchObject({ max, windowMs: 60_000, by: 'principal' })
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      expect(rota?.audit).toBeUndefined()
+      expect(INSTITUTIONS_CONSUMER_ROUTE_IDS).toContain(id)
+    }
+    // Nada a mais: sem apagar, sem trocar por PUT, sem ler pass/end, sem escrever nos conjuntos
+    // pela interna, sem ler as evidências por GET, sem escrever pela rota da equipe.
+    for (const [metodo, caminho] of [
+      ['DELETE', `${espaco}/${TAREFA}`],
+      ['PUT', `${espaco}/${TAREFA}`],
+      ['GET', `${espaco}/${TAREFA}/pass`],
+      ['GET', `${espaco}/${TAREFA}/end`],
+      ['POST', `${espaco}/options`],
+      ['PATCH', espaco],
+      ['POST', `${base}/${ID}/assignments`],
+      ['POST', '/members/internal/lesson-sets'],
+      ['PATCH', `/members/internal/lesson-sets/${ID}`],
+      ['GET', '/members/internal/lesson-evidence'],
+    ] as const)
+      expect({ metodo, caminho, rota: registry.resolve(metodo, caminho, 'v1') }).toEqual({
+        metodo,
+        caminho,
+        rota: undefined,
+      })
+    // Sem o token do members (chamada antiga, sem o argumento), as internas não injetam nada.
+    const semMembers = institutionsGatewayFromEnv(env, resilience, () => {}, { authTransforms })
+    for (const rota of semMembers?.routes ?? [])
+      if (rota.service === 'members') expect(rota.transforms).toEqual([])
+    // Sem INSTITUTIONS_URL, nada novo aparece (a config real só é conferida sem a variável); a
+    // autoria dos conjuntos é da config real e existe sempre.
+    if (!process.env.INSTITUTIONS_URL) {
+      for (const caminho of ['/members/internal/lesson-sets', '/members/internal/lesson-evidence'])
+        expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
+      expect(realConfig.routes.some((r) => r.pathPattern.includes('/assignments'))).toBe(false)
+    }
+    expect(realConfig.routes.map((r) => r.id)).toEqual(
+      expect.arrayContaining(['members-admin-lesson-sets-read', 'members-admin-lesson-sets-write']),
+    )
+  })
+
+  test('lote 18: o aluno e o responsável não alcançam a tarefa, o plano nem os conjuntos', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const espaco = `/institutions/space/${ID}/assignments`
+    for (const [metodo, caminho] of [
+      ['GET', espaco],
+      ['POST', espaco],
+      ['GET', `${espaco}/options`],
+      ['GET', `${espaco}/${TAREFA}`],
+      ['PATCH', `${espaco}/${TAREFA}`],
+      ['POST', `${espaco}/${TAREFA}/pass`],
+      ['POST', `${espaco}/${TAREFA}/end`],
+      ['GET', `${base}/${ID}/assignments`],
+      ['GET', '/members/internal/lesson-sets'],
+      ['GET', `/members/internal/lesson-sets/${ID}`],
+      ['POST', '/members/internal/lesson-evidence'],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect({
+        metodo,
+        caminho,
+        crianca: kidsMayAccess(aluno, caminho, metodo, 'crianca'),
+      }).toEqual({ metodo, caminho, crianca: false })
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -1252,5 +1427,76 @@ describe('Instituições na requisição', () => {
     })
     expect(aluno.status).toBe(403)
     expect(encaminhado).toBeUndefined()
+  })
+
+  test('lote 18: só o consumidor institutions lê os conjuntos e as evidências, com o token do members', async () => {
+    const corpo = JSON.stringify({
+      institutionId: ID,
+      lessonIds: [TAREFA],
+      profileIds: [INSCRICAO],
+    })
+    for (const [metodo, caminho, enviado] of [
+      ['GET', '/members/internal/lesson-sets', ''],
+      ['GET', `/members/internal/lesson-sets/${TAREFA}`, ''],
+      ['POST', '/members/internal/lesson-evidence', corpo],
+    ] as const) {
+      const ok = await assinado('institutions', HMAC_SECRET, caminho, enviado, metodo)
+      expect({ caminho, status: ok.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.url).toBe('http://members.local')
+      expect(encaminhado?.path).toBe(caminho)
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(MEMBERS_TOKEN)
+      expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+      // Outro consumidor HMAC (o funil, um qualquer) não lê as evidências de criança nenhuma.
+      for (const [consumidor, segredo] of [
+        ['outro', OUTRO_CONSUMIDOR],
+        ['funnel', FUNIL_SEGREDO],
+      ] as const) {
+        expect((await assinado(consumidor, segredo, caminho, enviado, metodo)).status).toBe(403)
+        expect(encaminhado).toBeUndefined()
+      }
+      // Um JWT de conta, mesmo da equipe, não chega (a rota é só HMAC).
+      expect((await pedir(metodo, caminho, 'admin')).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+    }
+  })
+
+  test('lote 18: o espaço leva o vínculo do token; a lista da equipe é da equipe', async () => {
+    const espaco = `/institutions/space/${ID}/assignments`
+    for (const [metodo, caminho] of [
+      ['GET', `${espaco}/options`],
+      ['GET', `${espaco}?state=abertas`],
+      ['POST', espaco],
+      ['GET', `${espaco}/${TAREFA}?profileId=${INSCRICAO}`],
+      ['PATCH', `${espaco}/${TAREFA}`],
+      ['POST', `${espaco}/${TAREFA}/pass`],
+      ['POST', `${espaco}/${TAREFA}/end`],
+    ] as const) {
+      expect((await pedir(metodo, caminho)).status).toBe(401)
+      expect(encaminhado).toBeUndefined()
+      const professor = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'professor' }],
+      })
+      expect({ caminho, status: professor.status }).toEqual({ caminho, status: 200 })
+      expect(encaminhado?.url).toBe(env.INSTITUTIONS_URL)
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      expect(encaminhado?.headers.get('x-auth-institutions')).toBe(`${ID}:escola:professor`)
+      // O aluno do Kids é recusado pela política, antes de ir ao Auth.
+      const aluno = await pedir(metodo, caminho, 'customer', {
+        inst: [{ i: ID, k: 'escola', r: 'aluno', g: 'ef6' }],
+        kids: {
+          kind: 'student',
+          sessionId: crypto.randomUUID(),
+          deviceId: crypto.randomUUID(),
+          grantId: crypto.randomUUID(),
+        },
+      })
+      expect(aluno.status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+    const lista = `${base}/${ID}/assignments`
+    expect((await pedir('GET', lista, 'customer')).status).toBe(403)
+    expect(encaminhado).toBeUndefined()
+    expect((await pedir('GET', lista, 'staff')).status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
   })
 })

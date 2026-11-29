@@ -693,6 +693,23 @@ describe('verbos do palco', () => {
     ])
   })
 
+  test('abrir categoria clica de novo a folha marcada com a paleta fechada', () => {
+    const toolbox = (texto: string) => ({ bloco: { texto, area: 'toolbox' as const } })
+    // Ilha A3P4: depois do Se, "Lógica & Se" continua escolhida, mas a paleta fechou no encaixe.
+    // Só apontar deixava a paleta fechada e o não não era achado.
+    const marcada = pagina({
+      categoria: (nome) =>
+        nome === 'Programação' ? 'aberta' : nome === 'Lógica & Se' ? 'marcada' : 'fechada',
+    })
+    expect(agir('abrir categoria Lógica & Se', jogos, marcada)).toEqual([
+      { fazer: 'clicar', alvo: toolbox('Lógica & Se') },
+      { fazer: 'continuar', acao: 'abrir categoria Lógica & Se' },
+    ])
+    expect(agir('abrir categoria Programação > Lógica & Se', jogos, marcada)).toEqual([
+      { fazer: 'continuar', acao: 'abrir categoria Lógica & Se' },
+    ])
+  })
+
   test('apontar abaixo de traz antes o lugar fora da vista, num arrasto do fundo', () => {
     const texto = 'apontar abaixo de "Quando personagem encostar em farol"'
     expect(agir(texto, jogos, pagina())).toEqual([

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import realConfig from '../../gateway.config'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
 import { institutionsGatewayFromEnv } from '../../src/infrastructure/config/institutions-routes'
@@ -911,4 +912,121 @@ test('Famílias e Escolas, lote 17: as rotas do mural na config real e no módul
     ['DELETE', `/hub/institution/${id}/threads/${outro}/hide`],
   ] as const)
     expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+})
+
+test('Famílias e Escolas, lote 18: os conjuntos, a tarefa e as evidências não colidem com as reais', () => {
+  const membersToken = [
+    {
+      type: 'header-inject' as const,
+      options: { headers: { 'x-internal-token': 'm'.repeat(20) } },
+    },
+  ]
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+    { membersTransforms: membersToken },
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const ids = new Set(realConfig.routes.map((route) => route.id))
+  expect(institutions.routes.filter((route) => ids.has(route.id))).toEqual([])
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  const espaco = `/institutions/space/${id}/assignments`
+  const base = '/institutions/admin/institutions'
+  for (const [method, path, routeId] of [
+    // A autoria dos conjuntos (config real): o curinga cobre a lista e a criação (cauda vazia), o
+    // literal `courses` e o `:id`, e não invade `lessons/*`, `courses/*` nem `blocks/*`.
+    ['GET', '/members/admin/lesson-sets', 'members-admin-lesson-sets-read'],
+    ['GET', '/members/admin/lesson-sets/courses', 'members-admin-lesson-sets-read'],
+    ['GET', `/members/admin/lesson-sets/${id}`, 'members-admin-lesson-sets-read'],
+    ['POST', '/members/admin/lesson-sets', 'members-admin-lesson-sets-write'],
+    ['PATCH', `/members/admin/lesson-sets/${id}`, 'members-admin-lesson-sets-write'],
+    ['DELETE', `/members/admin/lesson-sets/${id}`, 'members-admin-lesson-sets-write'],
+    ['GET', `/members/admin/lessons/${id}`, 'members-admin-lessons-read'],
+    ['POST', `/members/admin/lessons/${id}/blocks`, 'members-admin-lessons-write'],
+    ['GET', '/members/admin/courses', 'members-admin-courses-read'],
+    ['PATCH', `/members/admin/courses/${id}`, 'members-admin-courses-write'],
+    ['GET', `/members/admin/blocks/${id}/studio-submissions`, 'members-admin-blocks-read'],
+    ['GET', '/members/admin/skills/coverage', 'members-admin-skills-coverage'],
+    // As internas do members (módulo): a lista, o `:id` e as evidências são rotas distintas, e
+    // não colidem com as outras internas.
+    ['GET', '/members/internal/lesson-sets', 'members-internal-lesson-sets-list'],
+    ['GET', `/members/internal/lesson-sets/${id}`, 'members-internal-lesson-set-get'],
+    ['POST', '/members/internal/lesson-evidence', 'members-internal-lesson-evidence'],
+    ['POST', '/members/internal/families/code-plan-payers', 'members-internal-code-plan-payers'],
+    ['GET', '/members/internal/commerce/access', 'member-commerce-internal-access'],
+    // O espaço: o literal `options` vence o `:assignmentId` no GET.
+    ['GET', `${espaco}/options`, 'institutions-space-assignments-options'],
+    ['GET', espaco, 'institutions-space-assignments-list'],
+    ['POST', espaco, 'institutions-space-assignment-create'],
+    ['GET', `${espaco}/${outro}`, 'institutions-space-assignment-get'],
+    ['PATCH', `${espaco}/${outro}`, 'institutions-space-assignment-update'],
+    ['POST', `${espaco}/${outro}/pass`, 'institutions-space-assignment-pass'],
+    ['POST', `${espaco}/${outro}/end`, 'institutions-space-assignment-end'],
+    ['GET', `/institutions/space/${id}/courtesy`, 'institutions-space-courtesy-get'],
+    ['GET', `/institutions/space/${id}/mural`, 'institutions-space-mural-get'],
+    // A lista da equipe não colide com as irmãs (`courtesy`, `mural`, `people`).
+    ['GET', `${base}/${id}/assignments`, 'institutions-admin-assignments-get'],
+    ['GET', `${base}/${id}/courtesy`, 'institutions-admin-courtesy-get'],
+    ['GET', `${base}/${id}/mural`, 'institutions-admin-mural-get'],
+    ['GET', `${base}/${id}/people`, 'institutions-admin-people-list'],
+    ['GET', `${base}/${id}`, 'institutions-admin-get'],
+  ] as const)
+    expect({ method, path, id: registry.resolve(method, path, 'v1')?.route.id }).toEqual({
+      method,
+      path,
+      id: routeId,
+    })
+  expect(registry.resolve('GET', `${espaco}/${outro}`, 'v1')?.params.assignmentId).toBe(outro)
+  expect(registry.resolve('GET', `/members/internal/lesson-sets/${id}`, 'v1')?.params.id).toBe(id)
+  // O que não foi declarado continua sem rota.
+  for (const [method, path] of [
+    ['PUT', `/members/admin/lesson-sets/${id}`],
+    ['DELETE', `${espaco}/${outro}`],
+    ['POST', `${espaco}/options`],
+    ['GET', `${espaco}/${outro}/pass`],
+    ['POST', `${base}/${id}/assignments`],
+    ['POST', '/members/internal/lesson-sets'],
+    ['GET', '/members/internal/lesson-evidence'],
+  ] as const)
+    expect({ method, path, route: registry.resolve(method, path, 'v1') }).toEqual({
+      method,
+      path,
+      route: undefined,
+    })
+  // A config real: a leitura é da equipe; a escrita, só admin, com trilha e corpo de 64 KB.
+  const read = realConfig.routes.find((route) => route.id === 'members-admin-lesson-sets-read')
+  const write = realConfig.routes.find((route) => route.id === 'members-admin-lesson-sets-write')
+  expect(read).toMatchObject({
+    methods: ['GET'],
+    pathPattern: '/members/admin/lesson-sets/*',
+    service: 'members',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+    rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
+  })
+  expect(read?.audit).toBeUndefined()
+  expect(write).toMatchObject({
+    methods: ['POST', 'PATCH', 'DELETE'],
+    pathPattern: '/members/admin/lesson-sets/*',
+    service: 'members',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    maxBodyBytes: 64 * 1024,
+    audit: {},
+  })
+  // O token interno do members, como as outras rotas de autoria.
+  const courses = realConfig.routes.find((route) => route.id === 'members-admin-courses-write')
+  expect(read?.transforms).toEqual(courses?.transforms)
+  expect(write?.transforms).toEqual(courses?.transforms)
+  for (const route of institutions.routes)
+    if (route.service === 'members') expect(route.transforms).toEqual(membersToken)
 })

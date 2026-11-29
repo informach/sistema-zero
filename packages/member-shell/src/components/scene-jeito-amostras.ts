@@ -21,6 +21,31 @@ export const AMOSTRAS_DO_JEITO: Readonly<
       'A folha está cortada em quadros de 32 por 32: 2 quadros. A animação está ligada, com 12 quadros por segundo. A caixa de colisão aparece: 42 por 48.',
     ],
   },
+  'jeito-aparencia-regra': {
+    readouts: [
+      { label: 'acertos', value: '19 de 20', tone: 'a' },
+      { label: 'vidas', value: '3', tone: 'b' },
+      { label: 'velocidade da nave', value: '5', tone: 'plain' },
+    ],
+    situations: [
+      'O jogo está na tela de início, com o título NAVE CONTRA ASTEROIDES. A nave é a Falcão Azul, no cenário Aurora.',
+      'A partida está em andamento. A nave é a Exploradora Coral, no cenário Nebulosa. 19 acertos de 20, 1 vida. A caixa de colisão aparece: 42 por 48.',
+      'O título agora é PEDRAS DO ESPAÇO, mas a tela de agora não mostra título.',
+      'A meta virou 5, e os acertos já chegaram nela: a vitória apareceu.',
+    ],
+  },
+  'jeito-versao-publicada': {
+    readouts: [
+      { label: 'acertos', value: '20 de 20', tone: 'a' },
+      { label: 'vidas', value: '3', tone: 'b' },
+      { label: 'versão no Mural', value: 'nenhuma', tone: 'plain' },
+    ],
+    situations: [
+      'A frase da vitória no projeto é "Boa viagem, comandante!". O Mural ainda não tem o jogo. O projeto está na tela de início.',
+      'A frase da vitória no projeto é "Voei com a minha nave do meu jeito!". O Mural mostra a versão 12, com a frase "Rota livre, até a próxima!". O projeto está na tela de fim de jogo: 19 acertos, 0 vidas.',
+      'O jogo foi publicado de novo: a cópia do Mural trocou pela versão de agora.',
+    ],
+  },
   'jeito-pedras-animadas': {
     readouts: [
       { label: 'relógio de nascer', value: 'a cada 1,5 segundo', tone: 'a' },

@@ -23,6 +23,7 @@ import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { formatCnpj, INSTITUTION_STATUS_TONE, institutionErrorMessage } from '@/lib/institutions'
 import { canWriteRole } from '@/lib/types'
+import { InstitutionAssignments } from './institution-assignments'
 import { InstitutionCodes } from './institution-codes'
 import { InstitutionCourtesy } from './institution-courtesy'
 import { InstitutionEntries } from './institution-entries'
@@ -33,8 +34,9 @@ import { InstitutionPeople } from './institution-people'
  * A página de uma instituição (Famílias e Escolas, lote 11): o cabeçalho com o tipo e a situação,
  * os modos de contratação, os códigos, o plano de cortesia (lote 16, só com o modo `codigo`), o
  * mural (lote 17: o interruptor da clínica e o estado do mural da escola e do projeto), as
- * pessoas que trabalham nela (prancha A8, a parte da equipe) e as entradas da equipe do Sistema
- * Zero no espaço, sempre com o motivo.
+ * tarefas e os planos combinados (lote 18: só a lista, sem nomes nem fatos), as pessoas que
+ * trabalham nela (prancha A8, a parte da equipe) e as entradas da equipe do Sistema Zero no
+ * espaço, sempre com o motivo.
  */
 export function InstitutionDetailClient({
   institutionId,
@@ -194,6 +196,9 @@ export function InstitutionDetailClient({
       ) : null}
 
       <InstitutionMural institution={detail} canWrite={canWrite} onChanged={() => void load()} />
+
+      {/* Lote 18: só a lista, sem nomes de crianças, sem objetivo e sem fatos (regra adotada 86). */}
+      <InstitutionAssignments institutionId={detail.id} />
 
       <InstitutionPeople institution={detail} canWrite={canWrite} />
 

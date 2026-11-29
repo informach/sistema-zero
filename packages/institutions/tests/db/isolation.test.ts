@@ -3,8 +3,10 @@ import { randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { InstitutionAssignmentService } from '../../src/application/institution-assignment.service'
 import {
   familyCourtesyOffer,
   InstitutionCourtesyService,
@@ -15,8 +17,14 @@ import {
 } from '../../src/application/institution-enrollment.service'
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
+import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentConflictError, type PendingEnrollmentPatch } from '../../src/domain/enrollment'
 import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
+import {
+  assignmentTenantFactory,
+  DrizzleAssignmentSystemRepository,
+  DrizzleAssignmentTenantRepository,
+} from '../../src/infrastructure/persistence/drizzle/assignment.repository'
 import {
   courtesyTenantFactory,
   DrizzleCourtesyRepository,
@@ -43,6 +51,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
 import {
+  ASSIGNMENT_CYCLE_LOCK_KEY,
   COURTESY_CYCLE_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
@@ -55,6 +64,11 @@ import {
   withStaff,
 } from '../../src/infrastructure/persistence/drizzle/tenant'
 import { FakeInstitutionsGateway, silentLogger } from '../fakes/in-memory'
+import {
+  FakeAssignmentsGateway,
+  FakeEvidenceWorld,
+  lessonSetOption,
+} from '../fakes/in-memory-assignments'
 
 /**
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
@@ -84,6 +98,9 @@ const TABLES = [
   'courtesy_counts',
   'courtesies',
   'courtesy_grants',
+  'assignments',
+  'assignment_recipients',
+  'assignment_results',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê (lote 14): sem permissão, ler dá 42501 também na
@@ -96,6 +113,12 @@ const ACTOR = { id: '11111111-1111-4111-8111-111111111111', name: 'Equipe' }
 const FAMILIA_A = '0a0a0a0a-0a0a-4a0a-8a0a-0a0a0a0a0a0a'
 const FAMILIA_B = '0b0b0b0b-0b0b-4b0b-8b0b-0b0b0b0b0b0b'
 const LEAD = '0c0c0c0c-0c0c-4c0c-8c0c-0c0c0c0c0c0c'
+/** Lote 18: o conjunto, a aula e os perfis das sementes da tarefa (A) e do plano (B). */
+const CONJUNTO = '0d0d0d0d-0d0d-4d0d-8d0d-0d0d0d0d0d0d'
+const CURSO = '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e'
+const AULA = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f'
+const PERFIL_SEMENTE_A = '1c1c1c1c-1c1c-4c1c-8c1c-1c1c1c1c1c1c'
+const PERFIL_SEMENTE_B = '1d1d1d1d-1d1d-4d1d-8d1d-1d1d1d1d1d1d'
 
 function hash(): string {
   return randomBytes(32).toString('hex')
@@ -121,6 +144,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   /** As cortesias semeadas de A e de B (lote 16). */
   let cortesiaA: string
   let cortesiaB: string
+  /** A tarefa semeada de A e o plano semeado de B (lote 18). */
+  let tarefaA: string
+  let planoB: string
 
   beforeAll(async () => {
     const dbName = new URL(url!).pathname.replace(/^\//, '')
@@ -143,7 +169,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.courtesy_grants, institutions.courtesies, institutions.courtesy_counts, institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
+    await connection.sql`truncate institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.courtesy_grants, institutions.courtesies, institutions.courtesy_counts, institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
     const a = await staff.createInstitution({
       kind: 'escola',
       name: 'Escola A',
@@ -232,6 +258,34 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         values (${cortesiaA}, ${A}, '2026-11', 'semente-a', 'semente-a', now()),
                (${cortesiaB}, ${B}, '2026-11', 'semente-b', 'semente-b', now())`),
     )
+    // Lote 18: uma tarefa passada em A e um plano em andamento em B, cada um com um destinatário
+    // (a inscrição semeada da própria instituição) e um resultado, gravados pela equipe.
+    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
+    const tarefas = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string; institution_id: string }>(sql`
+        insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
+          plan_profile_id, starts_at, passed_at, accept_late, objective)
+        values (${A}, 'tarefa', 'ativa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Semente A', ${CURSO}, 'Curso',
+                array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null),
+               (${B}, 'plano', 'ativa', ${ACTOR.id}, 'profissional', ${CONJUNTO}, 'Semente B', ${CURSO}, 'Curso',
+                array[${AULA}]::uuid[], ${lessons}::jsonb, ${PERFIL_SEMENTE_B}, now() - interval '1 day', now() - interval '1 day', false, 'Treinar passos')
+        returning id, institution_id`),
+    )
+    tarefaA = tarefas.find((r) => r.institution_id === A)?.id ?? ''
+    planoB = tarefas.find((r) => r.institution_id === B)?.id ?? ''
+    await withStaff(connection.db, async (tx) => {
+      await tx.execute(sql`
+        insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+        values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, ${inscricaoA}),
+               (${planoB}, ${B}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`)
+      await tx.execute(sql`
+        insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
+          lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
+          verifications, lessons_done_at, did_lessons, done_before_start)
+        values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
+               (${planoB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false)`)
+    })
   })
 
   test('toda tabela do schema tem FORCE ROW LEVEL SECURITY e as duas políticas', async () => {
@@ -401,6 +455,9 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         enrollments: 0,
         courtesy_counts: 0,
         courtesies: 0,
+        assignments: 0,
+        assignment_recipients: 0,
+        assignment_results: 0,
       })
     } finally {
       await single.close()
@@ -1862,5 +1919,493 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(entradas.map((e) => e.reason)).toContain('A clínica pediu para ligar o mural.')
     // A escola em preparação nunca foi empurrada.
     expect(gateway.wallSyncs.some((s) => s.institutionId === A)).toBe(false)
+  })
+
+  // ── Lote 18: a tarefa e o plano combinado ──────────────────────────────────────────────────
+
+  /** Uma inscrição confirmada gravada pela equipe (a criança que a instituição atende). */
+  async function confirmada(
+    institutionId: string,
+    accountId: string,
+    profileId: string,
+    childName: string,
+  ): Promise<string> {
+    const rows = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        insert into institutions.enrollments (institution_id, code_id, account_id, profile_id, child_name,
+          child_ref, status, authorization_version, authorization_text, authorized_at, auth_link_id, confirmed_at)
+        select ${institutionId}, c.id, ${accountId}, ${profileId}, ${childName}, ${`profile:${profileId}`},
+          'confirmada', ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto da autorização.', now(), ${profileId}, now()
+        from institutions.institution_codes c where c.institution_id = ${institutionId} limit 1
+        returning id`),
+    )
+    return rows[0]?.id ?? ''
+  }
+
+  test('lote 18: no papel de B, a tarefa de A não é lida, gravada nem mudada', async () => {
+    const repoB = new DrizzleAssignmentTenantRepository(connection.db, B)
+    expect(await repoB.find(tarefaA)).toBeNull()
+    const list = await repoB.list({ scope: 'todas' }, 'abertas', 100)
+    expect(list.map((x) => x.assignment.id)).toEqual([planoB])
+    // B não grava tarefa com o institution_id de A (WITH CHECK).
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`
+            insert into institutions.assignments (institution_id, kind, created_by, created_by_role,
+              lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons)
+            values (${A}, 'tarefa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Intrusa', ${CURSO}, 'Curso',
+              array[${AULA}]::uuid[], '[]'::jsonb)`),
+        ),
+      ),
+    ).toBe('42501')
+    // B não grava destinatário na tarefa de A: pela política (o institution_id de A) e pela FK
+    // composta (com o institution_id de B, a tarefa de A não existe).
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`
+            insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+            values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_B}, ${inscricaoA})`),
+        ),
+      ),
+    ).toBe('42501')
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`
+            insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+            values (${tarefaA}, ${B}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`),
+        ),
+      ),
+    ).toBe('23503')
+    // Atualizar a tarefa de A no papel de B não alcança nada; o repositório de B também não.
+    const tocadas = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`update institutions.assignments set accept_late = false where id = ${tarefaA} returning id`,
+      ),
+    )
+    expect(tocadas.length).toBe(0)
+    expect(await repoB.end(tarefaA, ACTOR.id, new Date())).toBeNull()
+    expect(await repoB.updateActive(tarefaA, { acceptLate: false })).toBeNull()
+    const a = await new DrizzleAssignmentSystemRepository(connection.db).findById(tarefaA)
+    expect([a?.status, a?.acceptLate]).toEqual(['ativa', true])
+  })
+
+  test('lote 18: o espaço não grava nem muda resultado (também o próprio) e não apaga nada', async () => {
+    for (const statement of [
+      sql`insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
+            lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
+            verifications, did_lessons, done_before_start)
+          values (${planoB}, ${B}, ${PERFIL_SEMENTE_B}, now(), 0, 0, 0, 0, 0, 0, 0, false, false)`,
+      sql`update institutions.assignment_results set lessons_done = 0 where institution_id = ${B}`,
+      sql`update institutions.assignment_recipients set profile_id = ${PERFIL_SEMENTE_A} where institution_id = ${B}`,
+      sql`delete from institutions.assignment_results where institution_id = ${B}`,
+      sql`delete from institutions.assignment_recipients where institution_id = ${B}`,
+      sql`delete from institutions.assignments where institution_id = ${B}`,
+    ]) {
+      expect(
+        await sqlState(() => withInstitution(connection.db, B, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    }
+    // O próprio resultado continua lido pelo espaço (SELECT).
+    const lidos = await withInstitution(connection.db, B, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.assignment_results`,
+      ),
+    )
+    expect(lidos[0]?.n).toBe(1)
+  })
+
+  test('lote 18: as regras do banco: a FK da inscrição também na equipe, os únicos e os CHECKs', async () => {
+    // O destinatário de A com a inscrição de B: a FK composta recusa também no papel da equipe.
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(sql`
+            insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+            values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_B}, ${inscricaoB})`),
+        ),
+      ),
+    ).toBe('23503')
+    const novo = (input: {
+      kind: 'tarefa' | 'plano'
+      planProfile?: string | null
+      requestId?: string | null
+      due?: boolean
+      objective?: string | null
+    }) =>
+      withInstitution(connection.db, B, (tx) =>
+        tx.execute(sql`
+          insert into institutions.assignments (institution_id, kind, request_id, created_by, created_by_role,
+            lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons, plan_profile_id,
+            due_at, objective, accept_late)
+          values (${B}, ${input.kind}, ${input.requestId ?? null}, ${ACTOR.id}, 'profissional', ${CONJUNTO},
+            'Nova', ${CURSO}, 'Curso', array[${AULA}]::uuid[], '[]'::jsonb, ${input.planProfile ?? null},
+            ${input.due ? sql`now() + interval '2 days'` : null}, ${input.objective ?? null},
+            ${input.kind === 'tarefa'})`),
+      )
+    // Um plano aberto por criança (o semeado de B está em andamento para a mesma criança).
+    expect(
+      await sqlState(() =>
+        novo({ kind: 'plano', planProfile: PERFIL_SEMENTE_B, objective: 'Treinar passos' }),
+      ),
+    ).toBe('23505')
+    // O mesmo requestId duas vezes.
+    const pedido = '2c2c2c2c-2c2c-4c2c-8c2c-2c2c2c2c2c2c'
+    expect(await sqlState(() => novo({ kind: 'tarefa', requestId: pedido }))).toBeNull()
+    expect(await sqlState(() => novo({ kind: 'tarefa', requestId: pedido }))).toBe('23505')
+    // Plano com prazo e tarefa com objetivo.
+    const outra = '2d2d2d2d-2d2d-4d2d-8d2d-2d2d2d2d2d2d'
+    expect(
+      await sqlState(() =>
+        novo({ kind: 'plano', planProfile: outra, due: true, objective: 'Treinar' }),
+      ),
+    ).toBe('23514')
+    expect(await sqlState(() => novo({ kind: 'tarefa', objective: 'Treinar passos' }))).toBe(
+      '23514',
+    )
+    expect(await sqlState(() => novo({ kind: 'tarefa', planProfile: outra }))).toBe('23514')
+    // As faixas e os fatos coerentes do resultado (pela equipe, que é quem grava).
+    const resultado = (
+      lessonsTotal: number,
+      lessonsDone: number,
+      did: boolean,
+      met: boolean | null,
+    ) =>
+      withStaff(connection.db, (tx) =>
+        tx.execute(sql`
+          insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
+            lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
+            verifications, did_lessons, met_objectives, done_before_start)
+          values (${tarefaA}, ${A}, ${PERFIL_SEMENTE_A}, now(), ${lessonsTotal}, ${lessonsDone}, 0, 0, 0, 0, 0,
+            ${did}, ${met}, false)`),
+      )
+    expect(await sqlState(() => resultado(1, 2, false, null))).toBe('23514')
+    expect(await sqlState(() => resultado(1, 1, false, null))).toBe('23514')
+    expect(await sqlState(() => resultado(1, 0, false, true))).toBe('23514')
+    // Coerente, mas a PK do destinatário já tem o resultado: o primeiro fica.
+    expect(await sqlState(() => resultado(1, 0, false, null))).toBe('23505')
+  })
+
+  test('lote 18: o fluxo inteiro no SQL de verdade, o ciclo com o lock de verdade em duas chamadas, o atraso e o fechamento', async () => {
+    await staff.updateInstitution(A, { status: 'em_uso' })
+    const ana = '2a2a2a2a-2a2a-4a2a-8a2a-2a2a2a2a2a2a'
+    const bia = '2b2b2b2b-2b2b-4b2b-8b2b-2b2b2b2b2b2b'
+    await confirmada(A, FAMILIA_A, ana, 'Ana')
+    await confirmada(A, LEAD, bia, 'Bia')
+    const world = new FakeEvidenceWorld()
+    world.lesson(AULA)
+    const gateway = new FakeAssignmentsGateway(world)
+    gateway.sets.set(CONJUNTO, { set: lessonSetOption(CONJUNTO, [AULA]), usable: true })
+    let offset = 0
+    const system = new DrizzleAssignmentSystemRepository(connection.db)
+    const service = new InstitutionAssignmentService({
+      tenant: assignmentTenantFactory(connection.db),
+      system,
+      gateway,
+      lock: (work) => withSessionAdvisoryLock(connection.sql, ASSIGNMENT_CYCLE_LOCK_KEY, work),
+      logger: silentLogger,
+      clock: () => new Date(Date.now() + offset),
+    })
+    const gestao: AssignmentActor = { userId: ACTOR.id, name: 'Gestora', role: 'gestao' }
+    const today = saoPauloDayKey(new Date())
+
+    // Criar o rascunho (as crianças em draft_profile_ids) e passar (os destinatários gravados).
+    const draft = await service.create(
+      A,
+      { lessonSetId: CONJUNTO, profileIds: [ana, bia], pass: false, dueOn: today },
+      gestao,
+    )
+    expect(draft.created).toBe(true)
+    const id = draft.assignment.id
+    const passed = await service.pass(A, id, gestao)
+    expect(passed.assignment.status).toBe('ativa')
+    const destinatarios = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(
+        sql`select count(*)::int as n from institutions.assignment_recipients where assignment_id = ${id}`,
+      ),
+    )
+    expect(destinatarios[0]?.n).toBe(2)
+    // O espaço de B não alcança a tarefa nova.
+    expect(await new DrizzleAssignmentTenantRepository(connection.db, B).find(id)).toBeNull()
+
+    // Ana fez a aula antes do prazo; Bia ainda não.
+    world.complete(ana, AULA, new Date(Date.now() - 60_000).toISOString())
+    const detail = await service.get(A, id, gestao)
+    expect(detail.recipients.map((r) => [r.childName, r.facts?.didLessons])).toEqual([
+      ['Ana', true],
+      ['Bia', false],
+    ])
+
+    // O prazo vence. Duas voltas do ciclo ao mesmo tempo: só uma pega a trava de sessão.
+    offset = 2 * 86_400_000
+    let release: () => void = () => {}
+    let entered: () => void = () => {}
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const inside = new Promise<void>((resolve) => {
+      entered = resolve
+    })
+    gateway.beforeEvidence = async () => {
+      entered()
+      await held
+    }
+    const first = service.runCycle()
+    await inside
+    const second = await service.runCycle()
+    expect(second.ran).toBe(false)
+    release()
+    const firstRun = await first
+    gateway.beforeEvidence = null
+    expect(firstRun).toMatchObject({ ran: true, recorded: 1 })
+    const gravada = await system.findById(id)
+    // O resultado foi lido com o corte no prazo (o passo do atraso, na mesma volta, relê com agora).
+    expect(gateway.evidenceCalls.some((c) => c.until === gravada?.dueAt)).toBe(true)
+    expect(gravada?.resultsRecordedAt).not.toBeNull()
+    expect(gravada?.closedAt).toBeNull() // o atraso nasce ligado
+    const lerResultados = () =>
+      withStaff(connection.db, (tx) =>
+        tx.execute<{ profile_id: string; did_lessons: boolean; on_time: boolean | null }>(sql`
+          select profile_id, did_lessons, on_time from institutions.assignment_results
+          where assignment_id = ${id} order by profile_id`),
+      )
+    expect([...(await lerResultados())]).toEqual([
+      { profile_id: ana, did_lessons: true, on_time: true },
+      { profile_id: bia, did_lessons: false, on_time: false },
+    ])
+
+    // Gravar de novo não muda nada (ON CONFLICT DO NOTHING) e a marca só vale se ainda nula.
+    const [pendente] = await system.lateTargets(id)
+    if (!pendente) throw new Error('resultado')
+    expect(
+      await system.recordResults({ id, institutionId: A }, [
+        { ...pendente, didLessons: true, lessonsDone: 1 },
+      ]),
+    ).toBe(0)
+    expect(await system.markRecorded(id, true, new Date())).toBe(false)
+    expect((await system.findById(id))?.closedAt).toBeNull()
+
+    // O atraso: Bia termina depois do prazo; "fez as aulas" muda e "no prazo" fica.
+    world.complete(bia, AULA, new Date(Date.now() + 25 * 3_600_000).toISOString())
+    expect((await service.runCycle()).late).toBe(1)
+    expect([...(await lerResultados())]).toEqual([
+      { profile_id: ana, did_lessons: true, on_time: true },
+      { profile_id: bia, did_lessons: true, on_time: false },
+    ])
+    // Passados os 30 dias, fecha.
+    offset = 40 * 86_400_000
+    expect((await service.runCycle()).closed).toBe(1)
+    expect((await system.findById(id))?.closedAt).not.toBeNull()
+    // O Admin vê a lista sem nomes.
+    const admin = await service.adminView(A)
+    expect(admin.counts.prazo_encerrado).toBe(1)
+    expect(JSON.stringify(admin)).not.toContain('Ana')
+  })
+
+  test('lote 18: prova por mutação: abrir a política dos resultados ou dar INSERT ao espaço derruba os casos', async () => {
+    const lerDeA = () =>
+      withInstitution(connection.db, B, (tx) =>
+        tx.execute<{ n: number }>(
+          sql`select count(*)::int as n from institutions.assignment_results where institution_id = ${A}`,
+        ),
+      )
+    expect((await lerDeA())[0]?.n).toBe(0)
+    let visto = -1
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe(
+          'alter policy assignment_results_tenant_isolation on institutions.assignment_results using (true)',
+        )
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        const rows =
+          await tx`select count(*)::int as n from institutions.assignment_results where institution_id = ${A}`
+        visto = Number(rows[0]?.n ?? -1)
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(visto).toBe(1)
+    expect((await lerDeA())[0]?.n).toBe(0)
+
+    const novoPerfil = '2e2e2e2e-2e2e-4e2e-8e2e-2e2e2e2e2e2e'
+    const gravarProprio = async (tx: { unsafe: (q: string) => Promise<unknown> }) => {
+      await tx.unsafe(
+        `insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id) values ('${planoB}', '${B}', '${novoPerfil}', '${inscricaoB}')`,
+      )
+      await tx.unsafe(
+        `insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at, lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed, verifications, did_lessons, done_before_start) values ('${planoB}', '${B}', '${novoPerfil}', now(), 1, 1, 0, 0, 0, 0, 0, true, false)`,
+      )
+    }
+    let gravou = false
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe('grant insert on institutions.assignment_results to institutions_tenant')
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        await gravarProprio(tx)
+        gravou = true
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(gravou).toBe(true)
+    // A permissão voltou atrás com a transação: o mesmo caminho dá 42501.
+    let estado: string | null = null
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx`select set_config('app.institution_id', ${B}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        await gravarProprio(tx)
+      })
+    } catch (error) {
+      estado = pgErrorCode(error)
+    }
+    expect(estado).toBe('42501')
+  })
+  test('lote 18 (revisão): a guarda do prazo na gravação, a espera, quem sai e volta, o rascunho e a contagem do Admin', async () => {
+    const system = new DrizzleAssignmentSystemRepository(connection.db)
+    const tenantA = new DrizzleAssignmentTenantRepository(connection.db, A)
+    const caio = '3a3a3a3a-3a3a-4a3a-8a3a-3a3a3a3a3a3a'
+    const primeira = await confirmada(A, FAMILIA_A, caio, 'Caio')
+    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula 1' }])
+    const novaTarefa = async (
+      status: 'ativa' | 'rascunho',
+      extra: { due?: string; starts?: string; draft?: string[] } = {},
+    ) => {
+      const rows = await withStaff(connection.db, (tx) =>
+        tx.execute<{ id: string }>(sql`
+          insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+            lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons, draft_profile_ids,
+            starts_at, passed_at, due_at)
+          values (${A}, 'tarefa', ${status}, ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Revisão', ${CURSO}, 'Curso',
+            array[${AULA}]::uuid[], ${lessons}::jsonb, ${`{${(extra.draft ?? []).join(',')}}`}::uuid[],
+            ${status === 'ativa' ? sql`${extra.starts ?? new Date(Date.now() - 2 * 86_400_000).toISOString()}::timestamptz` : null},
+            ${status === 'ativa' ? sql`now() - interval '2 days'` : null},
+            ${extra.due ? sql`${extra.due}::timestamptz` : null})
+          returning id`),
+      )
+      return rows[0]?.id ?? ''
+    }
+    const vencida = await novaTarefa('ativa', {
+      due: new Date(Date.now() - 3_600_000).toISOString(),
+    })
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+        values (${vencida}, ${A}, ${caio}, ${primeira})`),
+    )
+    const tarefa = await system.findById(vencida)
+    if (!tarefa) throw new Error('tarefa')
+    const resultado = {
+      profileId: caio,
+      recordedAt: new Date().toISOString(),
+      cutoffAt: tarefa.dueAt ?? '',
+      updatedAt: new Date().toISOString(),
+      lessonsTotal: 1,
+      lessonsDone: 0,
+      lessonsDoneAt: null,
+      objectivesTotal: 0,
+      objectivesPassed: 0,
+      objectivesMetAt: null,
+      quizzesTotal: 0,
+      quizzesPassed: 0,
+      quizBestScore: null,
+      verifications: 0,
+      didLessons: false,
+      metObjectives: null,
+      onTime: false,
+      doneBeforeStart: false,
+      grade: null,
+    }
+    const contar = async () =>
+      (
+        await withStaff(connection.db, (tx) =>
+          tx.execute<{ n: number }>(
+            sql`select count(*)::int as n from institutions.assignment_results where assignment_id = ${vencida}`,
+          ),
+        )
+      )[0]?.n
+
+    // Item 1: o prazo mudou enquanto o ciclo esperava o members (outro `due_at`): nada é gravado.
+    const outroPrazo = '2000-01-01T00:00:00.000Z'
+    expect(
+      await system.recordResultsOnce(tarefa, [resultado], {
+        close: false,
+        at: new Date(),
+        expectedDueAt: outroPrazo,
+      }),
+    ).toBe('stale')
+    expect(await contar()).toBe(0)
+    expect((await system.findById(vencida))?.resultsRecordedAt).toBeNull()
+
+    // Item 2: a espera depois de uma falha tira a tarefa da fila até vencer.
+    const ids = async (at: Date) => (await system.pendingDue(at, 50)).map((x) => x.id)
+    expect(await ids(new Date())).toContain(vencida)
+    expect(await system.addResultAttempt(vencida, new Date(Date.now() + 3_600_000))).toBe(1)
+    expect(await ids(new Date())).not.toContain(vencida)
+    expect(await ids(new Date(Date.now() + 2 * 3_600_000))).toContain(vencida)
+
+    // Item 4: Caio sai e volta (inscrição nova confirmada): continua ativo na tarefa.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments set status = 'encerrada', ended_at = ${new Date(Date.now() - 60_000).toISOString()}::timestamptz, ended_by = 'familia'
+        where id = ${primeira}`),
+    )
+    expect(await system.recipientsAt(vencida, new Date())).toEqual([])
+    await confirmada(A, FAMILIA_A, caio, 'Caio Novo')
+    expect(await system.recipientsAt(vencida, new Date(Date.now() + 60_000))).toEqual([caio])
+    const visto = await tenantA.find(vencida)
+    expect(visto?.recipients.map((r) => [r.childName, r.active])).toEqual([['Caio Novo', true]])
+
+    // Item 1 (o caminho certo): com o prazo da leitura grava uma vez; a segunda é `already`.
+    const certo = { close: false, at: new Date(), expectedDueAt: tarefa.dueAt }
+    expect(await system.recordResultsOnce(tarefa, [resultado], certo)).toBe('recorded')
+    expect(await system.recordResultsOnce(tarefa, [resultado], certo)).toBe('already')
+    expect(await contar()).toBe(1)
+    const gravada = await system.findById(vencida)
+    expect([gravada?.resultNextAttemptAt, gravada?.closedAt]).toEqual([null, null])
+    expect((await system.lateTargets(vencida)).map((r) => r.profileId)).toEqual([caio])
+
+    // Item 5: o rascunho nunca mostra a inscrição pendente (nem a cancelada) do perfil.
+    const dora = '3b3b3b3b-3b3b-4b3b-8b3b-3b3b3b3b3b3b'
+    const doraConfirmada = await confirmada(A, LEAD, dora, 'Dora')
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments set status = 'encerrada', ended_at = ${new Date(Date.now() - 60_000).toISOString()}::timestamptz, ended_by = 'familia'
+        where id = ${doraConfirmada}`),
+    )
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.enrollments (institution_id, code_id, account_id, profile_id, child_name,
+          child_ref, grade, status, authorization_version, authorization_text, authorized_at)
+        select ${A}, c.id, ${LEAD}, ${dora}, 'Nome Pendente', ${`profile:${dora}`}, 'ef9',
+          'aguardando_pagamento', ${ENROLLMENT_AUTHORIZATION_VERSION}, 'Texto da autorização.', now()
+        from institutions.institution_codes c where c.institution_id = ${A} limit 1`),
+    )
+    const rascunho = await novaTarefa('rascunho', { draft: [dora] })
+    const doRascunho = await tenantA.find(rascunho)
+    expect(doRascunho?.recipients.map((r) => [r.childName, r.grade, r.active])).toEqual([
+      ['Dora', null, false],
+    ])
+
+    // Item 6: a contagem por fase no SQL e o limite na consulta dos itens.
+    const agendada = await novaTarefa('ativa', {
+      starts: new Date(Date.now() + 2 * 86_400_000).toISOString(),
+    })
+    const view = await system.adminList(A, new Date(), 2)
+    expect(view?.counts).toEqual({
+      rascunho: 1,
+      agendada: 1,
+      em_andamento: 1, // a tarefa semeada de A, sem prazo
+      prazo_encerrado: 1, // a vencida
+      encerrada: 0,
+    })
+    expect(view?.items.map((i) => i.id)).toEqual([agendada, rascunho])
+    expect(view?.items.map((i) => i.phase)).toEqual(['agendada', 'rascunho'])
   })
 })
