@@ -1,0 +1,38 @@
+name: LG09 inventário lógico de texturas e mundo completo
+on:
+  push:
+    branches: ['ops/lg09-texture-census-20261129']
+permissions:
+  contents: read
+jobs:
+  world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: oven-sh/setup-bun@v2
+        with: {bun-version: '1.3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - name: Contratos de dimensões, mipmaps e recusa de dados inválidos
+        run: node --test scripts/qa/lg09-simulated/texture-census.test.mjs
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium chrome
+      - run: bash scripts/qa/lg09/prepare-worlds.sh
+      - name: Cinco percursos completos e estimativa lógica com cobertura do renderer
+        run: bun scripts/qa/lg09-simulated/full-world.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-texture-census-${{ github.run_id }}
+          path: |
+            .cache/lg09-simulated
+            .cache/lg09/inventory.json
+            .cache/lg09/oficina.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

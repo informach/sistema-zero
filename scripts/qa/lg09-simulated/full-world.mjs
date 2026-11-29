@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import {resolve} from 'node:path'
 import {createRequire} from 'node:module'
 import {execFileSync} from 'node:child_process'
+import{textureCensus,logicalTextureBytes}from'./texture-census.mjs'
 import {servirPasta} from '../../../packages/studio/e2e/helpers/servirPasta'
 assert.equal(process.env.GITHUB_ACTIONS,'true','Heavy browser qualification runs only in GitHub')
 const require=createRequire(new URL('../../../packages/studio/package.json',import.meta.url))
@@ -14,21 +15,16 @@ const browser=await chromium.launch({headless:true,args:['--enable-precise-memor
 const server=await servirPasta(resolve('output/cenarios-reforma/mundo-2km'))
 const context=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1})
 const page=await context.newPage()
-const session=await browser.newBrowserCDPSession()
-const events=[]
-session.on('Tracing.dataCollected',chunk=>events.push(...chunk.value))
 const errors=[]
 page.on('pageerror',error=>errors.push(error.message))
-const dumps=[],rounds=[]
-let traceStarted=false,traceFinished=false
-async function stopTrace(){
-  if(!traceStarted||traceFinished)return
-  const finished=new Promise(resolve=>session.once('Tracing.tracingComplete',resolve))
-  await session.send('Tracing.end')
-  const complete=await finished
-  traceFinished=true
-  await fs.writeFile(output+'/trace-memory.json',JSON.stringify({traceEvents:events,complete}))
-  assert.equal(complete.dataLossOccurred,false,'Trace lost memory events')
+const rounds=[],censuses=[]
+async function census(label){
+ const report=await page.evaluate('('+textureCensus.toString()+')('+logicalTextureBytes.toString()+')')
+ censuses.push({label,...report})
+ await fs.writeFile(output+'/texture-inventory.json',JSON.stringify(censuses,null,2)+'\n')
+ assert.equal(report.complete,true,'Texture inventory incomplete: '+report.issues.join(';'))
+ assert.ok(report.estimatedLogicalUpperBoundBytes<=96*1024*1024,'Logical texture budget exceeds96MiB')
+ return report
 }
 async function ready(regionId){
   await page.waitForFunction(id=>{
@@ -56,11 +52,6 @@ async function stableHome(homeId){
   },homeId,{timeout:180000})
 }
 try{
-  await session.send('Tracing.start',{transferMode:'ReportEvents',traceConfig:{
-    includedCategories:['disabled-by-default-memory-infra'],
-    recordMode:'recordAsMuchAsPossible',traceBufferSizeInKb:131072,memoryDumpConfig:{}
-  }})
-  traceStarted=true
   await page.goto(server.base+'/regioes.html')
   await page.waitForFunction(()=>!!window.__qaJogoE?.cena?._sceneHandle,undefined,{timeout:180000})
   const regions=await page.evaluate(()=>window.__qaJogoE.cena._sceneHandle.dados.regioes.map(r=>({id:r.id,name:r.nome,box:r.caixa})))
@@ -71,6 +62,8 @@ try{
     return String(gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER))
   })
   assert.match(renderer,/swiftshader|llvmpipe|software|basic render/i)
+  await stableHome(regions[0].id)
+  await census('initial-home')
   const visited=new Set()
   for(let round=0;round<5;round++){
     const crossings=[]
@@ -98,26 +91,24 @@ try{
       const q=window.__qaJogoE,h=q.cena._sceneHandle,info=q.cena.renderer.info,s=h.estadoDasRegioes()
       return {geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??0,loaded:[...s.carregadas].sort()}
     })
-    const dump=await session.send('Tracing.requestMemoryDump',{deterministic:true,levelOfDetail:'detailed'})
-    assert.equal(dump.success,true,'Official memory dump failed')
-    dumps.push({round,dumpGuid:dump.dumpGuid,resources})
-    rounds.push({round,crossings,resources})
-    console.log(JSON.stringify({status:'ROUND_COMPLETE',round,regions:crossings.length,resources,dumpGuid:dump.dumpGuid}))
+    const textureInventory=await census('home-round-'+round)
+    rounds.push({round,crossings,resources,textureInventory})
+    console.log(JSON.stringify({status:'ROUND_COMPLETE',round,regions:crossings.length,resources,textureBytes:textureInventory.estimatedLogicalUpperBoundBytes}))
   }
   assert.equal(visited.size,16)
   assert.deepEqual(errors,[])
   const warm=rounds.slice(-4).map(r=>JSON.stringify(r.resources))
   assert.equal(new Set(warm).size,1,'Resources grew or changed across the four warm rounds at the same location')
-  await stopTrace()
-  const receipt={at:new Date().toISOString(),status:'FULL_WORLD_AND_MEMORY_TRACE_COLLECTED',source,
+  assert.equal(new Set(rounds.slice(-4).map(r=>r.textureInventory.estimatedLogicalUpperBoundBytes)).size,1,'Logical texture bytes changed across four warm rounds')
+  const receipt={at:new Date().toISOString(),status:'FULL_WORLD_AND_TEXTURE_CENSUS_QUALIFIED',source,
     productSource:'f45209fca800525e6e819ce1102ead68dc14278d',browser:browser.version(),renderer,
-    viewport:{width:1366,height:768,dpr:1},regions,visited:[...visited],rounds,dumps,errors,
-    warmResourcesStable:true,traceEventCount:events.length,physicalAcceptance:false,localHeavyExecution:false}
+    viewport:{width:1366,height:768,dpr:1},regions,visited:[...visited],rounds,censuses,errors,
+    warmResourcesStable:true,physicalVramQualified:false,method:'Read-only logical texture inventory, including compiled shader uniforms; exact equality with renderer texture handle count required',physicalAcceptance:false,localHeavyExecution:false}
   await fs.writeFile(output+'/full-world.json',JSON.stringify(receipt,null,2)+'\n')
-  console.log(JSON.stringify({status:receipt.status,regions:visited.size,rounds:rounds.length,traceEvents:events.length}))
+  console.log(JSON.stringify({status:receipt.status,regions:visited.size,rounds:rounds.length,logicalTextureBytes:Math.max(...censuses.map(c=>c.estimatedLogicalUpperBoundBytes))}))
 }catch(error){
-  await fs.writeFile(output+'/probe-error.json',JSON.stringify({at:new Date().toISOString(),message:String(error),rounds,dumps,errors},null,2)+'\n')
+  await fs.writeFile(output+'/probe-error.json',JSON.stringify({at:new Date().toISOString(),message:String(error),rounds,censuses,errors},null,2)+'\n')
   throw error
 }finally{
-  try{await stopTrace()}finally{await browser.close();await server.fechar()}
+  await browser.close();await server.fechar()
 }
