@@ -44,9 +44,11 @@ jobs:
       - name: Contagem e código enviado à página
         run: bun --no-env-file test ./packages/studio/src/medida 2>&1 | tee .cache/ct05/studio.log
       - name: Recibo, autorização e aceite sem falsos zeros
+        if: success() || failure()
         working-directory: packages/member-shell
         run: bun --no-env-file test ./tests/studio-world-measurement.test.ts 2>&1 | tee ../../.cache/ct05/host.log
       - name: Formatação e análise das fontes alteradas
+        if: success() || failure()
         run: |
           status=0
           bunx biome check --write packages/studio/src/medida/texturas.ts packages/studio/src/medida/texturas.test.ts packages/studio/src/medida/mundoGrande.ts packages/studio/src/medida/mundoGrande.test.ts packages/member-shell/src/lib/world-measurement.ts packages/member-shell/src/routes/studio-world-measurement.ts packages/member-shell/tests/studio-world-measurement.test.ts || status=$?

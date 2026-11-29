@@ -1,3 +1,7 @@
+import { mkdtemp, writeFile, unlink, rmdir } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, test } from 'bun:test'
 import {
   codigoDaMedida,
@@ -208,13 +212,20 @@ describe('a medida na página', () => {
   test('as ajudantes da medida conservam suas chaves após minificação do host', async () => {
     const pagina = paginaFalsa({ shader: true })
     restaurar = pagina.restaurar
-    const build = await Bun.build({ entrypoints: [new URL('./mundoGrande.ts', import.meta.url).pathname], target: 'browser', minify: true, write: false })
+    const build = await Bun.build({ entrypoints: [new URL('./mundoGrande.ts', import.meta.url).pathname], target: 'browser', minify: true })
     if (!build.success || !build.outputs[0]) throw new Error('Não compilou o medidor: ' + build.logs.join('\n'))
-    const source = await build.outputs[0].text()
-    const modulo = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'))
-    const medida = await new Function('return ' + modulo.codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 }))()
-    expect(medida.memoria.bytesDeTexturas).toBe(10924)
-    expect(medida.memoria.coberturaDeTexturas.completa).toBe(true)
+    const pasta = await mkdtemp(join(tmpdir(), 'sz-medida-'))
+    const arquivo = join(pasta, 'medidor.mjs')
+    try {
+      await writeFile(arquivo, await build.outputs[0].text())
+      const modulo = await import(pathToFileURL(arquivo).href)
+      const medida = await new Function('return ' + modulo.codigoDaMedida({ velocidade: 8, aquecimentoMs: 0, duracaoMs: 20 }))()
+      expect(medida.memoria.bytesDeTexturas).toBe(10924)
+      expect(medida.memoria.coberturaDeTexturas.completa).toBe(true)
+    } finally {
+      await unlink(arquivo)
+      await rmdir(pasta)
+    }
   })
 
   test('os quadros lentos depois de entrar numa região aparecem na entrada', async () => {
