@@ -1,0 +1,31 @@
+name: LG09 leitura do esquema MemoryInfra
+on:
+  push:
+    branches: ['ops/lg09-memory-schema-20261129']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg09-memory-calibration-46312585657
+          run-id: 46312585657
+          github-token: ${{ github.token }}
+          path: .cache/calibration
+      - name: Identificar esquema dos eventos e unidades sem repetir o navegador
+        run: node scripts/qa/lg09-simulated/inspect-trace.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lg09-memory-schema-${{ github.run_id }}
+          path: .cache/calibration/schema.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
