@@ -126,11 +126,7 @@ export function PreviewIframe(): JSX.Element {
   // O escopo identifica o perfil leitor, mesmo sem material regional. A admissão abaixo valida
   // os materiais antes de compor o mesmo documento autossuficiente enviado à casca.
   const configuredShell = useMemo(() => {
-    if (
-      !execution.shellUrl ||
-      execution.originAdapter ||
-      execution.requireIsolatedPreview
-    )
+    if (!execution.shellUrl || execution.originAdapter || execution.requireIsolatedPreview)
       return null
     if (typeof window === 'undefined') return null
     try {
