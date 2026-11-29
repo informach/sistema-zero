@@ -12,7 +12,7 @@
 
 ## Situação atual
 
-Atualizado em 2026-11-29T16:47:48.471Z: A fonte integrada 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2 está no CI canônico 46284221561. Provas dirigidas atuais concluídas no GitHub: 52 scripts de tipos (46284368509), sequência DB inteira com 1229 testes e Pensa nativo (46284957392), arte Pinta/Molda 3/3 (46284735282) e cursos/Palco 1186 testes (46284273202); zero falha nessas quatro rodadas, skips padrão registrados no QA. A fixture de restauração foi corrigida com posição livre e o índice parcial real, sem mudar serviço ou migration. Os workflows anteriores falhados continuam documentados como tais. Candidata de produção 4ee6245d5 aprovada em 13/13; campanhas e runtime idênticos à main na leitura de 16:45. LG07 ainda desligada em produção. Faltam CI integral, implantação e aceites reais de staging, promoção dos dois apps e aceite/limpeza finais. Nenhum processo pesado local.
+Atualizado em 2026-11-29T18:01 UTC: A fonte integrada 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2 passou os 13 grupos de validação do CI canônico 46284221561, tentativa 1. O job geral concluiu todas as suítes, bancos e o typecheck sequencial dos 52 pacotes. A onda automática de implantação em staging iniciou no job 141439802446; o workflow inteiro ainda está em andamento e não deve ser marcado como sucesso antes de terminar a publicação. Provas dirigidas atuais também aprovadas: tipos 52, bancos 1229 + Pensa nativo, arte 3/3, cursos/Palco 1186 e cenas compartilhadas 32. Candidata de produção 4ee6245d5 aprovada em 13/13, base main 7fe1073a8 reconferida às 17:57 UTC. LG07 ainda desligada em produção. Faltam publicação e aceites reais de staging, promoção dos dois apps e aceite/limpeza finais. Nenhum processo pesado local.
 
 ## Restrições globais
 
@@ -277,3 +277,8 @@ Fonte 6062c44f2: todos os 52 scripts de tipos passaram em 46284368509 (quatro gr
 ### Tipos finais canônicos — 2026-11-29T17:28 UTC
 
 O CI canônico 46284221561 passou todas as etapas de banco, incluindo a restauração Members corrigida e o Pensa com API/PostgreSQL reais; o job geral está no typecheck final de todos os pacotes, sequencial e com 8 GiB, e os outros 12 grupos estão aprovados. A prova dirigida adicional de cenas compartilhadas passou 32/32 em 46286280769. Leitura somente de produção às 17:26 UTC confirmou Cenários aberto, Regiões ligadas e uma única distribuição Python ativa (2026-11-28-cenarios-1), catálogo 1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d. Publicação e aceites reais da LG07 ainda pendentes; nenhum processo pesado local.
+
+
+### Validação integral aprovada, publicação iniciada — 2026-11-29T18:01 UTC
+
+A fonte integrada 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2 passou os 13 grupos de validação do CI canônico 46284221561, tentativa 1. O job geral concluiu todas as suítes, bancos e o typecheck sequencial dos 52 pacotes. A onda automática de implantação em staging iniciou no job 141439802446; o workflow inteiro ainda está em andamento e não deve ser marcado como sucesso antes de terminar a publicação. Provas dirigidas atuais também aprovadas: tipos 52, bancos 1229 + Pensa nativo, arte 3/3, cursos/Palco 1186 e cenas compartilhadas 32. Candidata de produção 4ee6245d5 aprovada em 13/13, base main 7fe1073a8 reconferida às 17:57 UTC. LG07 ainda desligada em produção. Faltam publicação e aceites reais de staging, promoção dos dois apps e aceite/limpeza finais. Nenhum processo pesado local.

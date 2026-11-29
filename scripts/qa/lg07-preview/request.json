@@ -70,7 +70,7 @@
     "coursesAndPalco": 46284273202,
     "sharedScenes": 46286280769
   },
-  "currentIntegrationQualificationStatus": "All current-source directed workflows passed: all52 types, exact complete DB sequence, art3/3, courses/Palco, sharedscenes32. Canonical CI remains mandatory: final all-package sequential types running; actual Stage deployment and account acceptance pending.",
+  "currentIntegrationQualificationStatus": "All13 canonical validation groups passed in46284221561 attempt1; Stage deployment wave141439802446 active. Full workflow success and actual endpoint/account acceptance still required.",
   "currentIntegrationProof": {
     "typesScripts": 52,
     "dbBunPassed": 1229,
@@ -83,5 +83,13 @@
     "failures": 0,
     "hostedAppsQualifiedHere": false,
     "localHeavyExecution": false
+  },
+  "canonicalValidation": {
+    "run": 46284221561,
+    "attempt": 1,
+    "groupsPassed": 13,
+    "deploymentJob": 141439802446,
+    "deploymentStatus": "in_progress",
+    "wholeWorkflowPassed": false
   }
 }
