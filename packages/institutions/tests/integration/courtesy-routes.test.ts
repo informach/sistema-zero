@@ -241,11 +241,12 @@ describe('rotas do plano de cortesia', () => {
       expect(await codigo(res)).toBe('FORBIDDEN')
     }
     // A sessão de perfil, a do Kids e o computador do Marketing: 403 também com o vínculo.
-    for (const extra of [
+    const restrictedContexts: Record<string, string>[] = [
       { 'x-auth-account-id': FAMILIA },
       { 'x-auth-kids-context': 'parent' },
       { 'x-auth-desktop-device-id': 'computador-1' },
-    ]) {
+    ]
+    for (const extra of restrictedContexts) {
       expect(
         (await call(t.server, 'GET', path, espaco(t.clinica, 'coordenacao', extra))).status,
       ).toBe(403)

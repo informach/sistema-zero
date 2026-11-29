@@ -447,3 +447,11 @@ e entre contas e a conferência da criança intacta. Listas heterogêneas de cab
 recebem Record<string, string>[] explícito, sem cast que esconda undefined. Correção só dos testes,
 sem alterar contratos, autorização ou políticas SQL. Typecheck e provas com Postgres descartável
 rodam exclusivamente no GitHub Actions; não executar localmente.
+
+## Tipos do lote 16 na integração LG07 (29/11/2026)
+
+uniqueConstraintName declara cause?: unknown no objeto examinado, como a caminhada já fazia
+em runtime. Cabeçalhos heterogêneos recusados em courtesy-routes usam Record<string, string>[]
+explícito; manter todas as recusas do vínculo/perfil/Kids/computador. Ajustes de tipos somente,
+sem mudança de autorização, SQL ou ordem das operações. Verificação no GitHub com Postgres
+descartável, sem processos pesados locais.

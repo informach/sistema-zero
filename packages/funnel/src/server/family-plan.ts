@@ -1355,7 +1355,7 @@ export async function schedulePlanChange(
   const saved = await deps.store.withProductLock(
     account.userId,
     FAMILY_PLAN_CLAIM_KEY,
-    async (unit) => {
+    async (unit): Promise<{ row: PlanChangeRow } | { conflict: string | null }> => {
       const open = await unit.planChanges.open()
       if (open) return { conflict: open.id }
       const row = await unit.planChanges.insert(values)
