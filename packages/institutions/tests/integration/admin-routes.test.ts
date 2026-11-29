@@ -1,16 +1,30 @@
 import { describe, expect, test } from 'bun:test'
 import { InstitutionAdminService } from '../../src/application/institution-admin.service'
+import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { createServer } from '../../src/interfaces/http/server'
-import { InMemoryStaffRepository, silentLogger } from '../fakes/in-memory'
+import {
+  FakeInstitutionsGateway,
+  InMemoryInvitationStore,
+  InMemoryStaffRepository,
+  silentLogger,
+} from '../fakes/in-memory'
 
 const TOKEN = 'token-interno-de-teste-123'
 const ADMIN_ID = '11111111-1111-4111-8111-111111111111'
 
 function app(opts: { metricsToken?: string } = {}) {
   const repo = new InMemoryStaffRepository()
+  const store = new InMemoryInvitationStore(repo)
   const server = createServer({
     logger: silentLogger,
     service: new InstitutionAdminService(repo),
+    people: new InstitutionPeopleService({
+      tenant: (id) => store.tenant(id),
+      lookup: store,
+      gateway: new FakeInstitutionsGateway(),
+      communityUrl: null,
+      logger: silentLogger,
+    }),
     requireAdminEnabled: true,
     internalToken: TOKEN,
     metricsToken: opts.metricsToken,

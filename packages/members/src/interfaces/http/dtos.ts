@@ -1135,7 +1135,7 @@ const QuizBlockSchema = t.Object({
       ),
       // As habilidades da questão (Mapa de habilidades, lote 5); a criança nunca recebe.
       skills: t.Optional(
-        t.Array(t.Union(SKILL_IDS.map((id) => t.Literal(id))), {
+        t.Array(t.UnionEnum(SKILL_IDS), {
           minItems: 1,
           maxItems: SKILL_IDS.length,
           uniqueItems: true,

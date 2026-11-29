@@ -502,7 +502,12 @@ const common: Record<string, string[]> = {
   // painel do staging antes do push que declara o serviço.
   institutions: [
     'APP_ENV',
+    // Lote 11 (28/11/2026): o link do e-mail do convite e a borda (consumidor HMAC `institutions`,
+    // o MESMO segredo do gateway). Criar no painel do staging antes do push.
+    'COMMUNITY_URL',
     'DATABASE_URL',
+    'GATEWAY_URL',
+    'INSTITUTIONS_HMAC_SECRET',
     'INTERNAL_API_TOKEN',
     'METRICS_TOKEN',
     'NODE_ENV',
@@ -519,8 +524,9 @@ const extra: Record<string, Record<string, string[]>> = {
     referrals: [],
     payments: [],
     // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno
-    // ficam fora da lista comum (a produção não tem as variáveis).
-    'api-gateway': ['INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
+    // ficam fora da lista comum (a produção não tem as variáveis). Lote 11: o segredo do
+    // consumidor HMAC `institutions` (o MESMO do serviço).
+    'api-gateway': ['INSTITUTIONS_HMAC_SECRET', 'INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
     fiscal: [],
     marketing: [],
     auth: [],

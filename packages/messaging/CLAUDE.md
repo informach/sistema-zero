@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Convite para a equipe de uma instituição (28/11/2026, Famílias e Escolas, lote 11)
+
+`institutions-staff-invite` (só e-mail), enviado pelo serviço `institutions` (consumer HMAC
+`institutions`, que na borda só alcança o `messaging-send` e as rotas de vínculo do auth) ao
+convidar e ao reenviar. Variáveis (contrato em `docs/familias-e-escolas/contratos/lote-11-api.md`):
+`instituicao` (nome), `papel` (rótulo do core: Gestão, Coordenação, Professor, Profissional) e
+`link` (`<COMMUNITY_URL>/convite/instituicao?token=`). O texto diz quem convidou, o que a pessoa
+vai fazer, que entra com a conta que já tem ou cria uma com o mesmo e-mail e o prazo de 14 dias;
+sem artigo antes do nome da instituição ("Colégio" e "Escola" pedem artigos diferentes).
+Idempotência `institutions-staff-invite:<convite>:<16 hex do hash do token>` (uma por token: o
+reenvio sai de novo). Entra pelo `templates:seed` do deploy; enquanto o seed não roda, o serviço
+recebe 404 `TEMPLATE_NOT_FOUND` e responde `emailSent: false` (o convite fica criado e dá para
+reenviar). Testes: `tests/institutions-copy.test.ts` (aqui) e
+`packages/institutions/tests/unit/message-templates-contract.test.ts` (lá).
+
 ## Delegação da equipe pelo auth (15/10/2026)
 
 `POST /messaging/staff/send` e `/status` recebem ator validado exclusivamente do consumer HMAC auth, com token interno obrigatório inclusive em desenvolvimento. AUTH_CONSUMER_ID deve coincidir com auth (gateway reserva auth). Mensagens usam consumerId staff:UUID para isolar recibos por usuário. A mesma intenção com payload diferente retorna IDEMPOTENCY_CONFLICT/409; a comparação vale também para consumidores S2S existentes e para a corrida da unique. Nenhuma alteração no transporte SendGrid/Evolution ou nas políticas do worker. O TUI jamais recebe segredo interno. Testes em staff-routes.test.ts e send-message.test.ts.

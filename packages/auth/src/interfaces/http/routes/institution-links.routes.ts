@@ -10,8 +10,9 @@ import { requireInternalToken } from '../internal-auth'
 /**
  * Vínculos com instituições (Famílias e Escolas, lote 10), S2S como as outras
  * `/auth/internal/*`: mesma guarda (`x-internal-token` = `AUTH_INTERNAL_TOKEN`, obrigatório em
- * produção) e resposta `private, no-store`. ⚠️ Ainda NÃO estão na borda: o consumidor (o serviço
- * `institutions`, por HMAC) nasce no lote 11, junto com a entrada em `gateway.config.ts`.
+ * produção) e resposta `private, no-store`. Na borda desde o lote 11, no módulo opcional das
+ * instituições do gateway: HMAC só do consumidor `institutions` (o aceite do convite grava, o
+ * retirar da equipe encerra).
  *
  * - `POST /auth/internal/institution-links`: grava (cria ou atualiza o vínculo não encerrado do
  *   mesmo sujeito, instituição e papel). 201 criou, 200 atualizou. Conta ou perfil inexistente

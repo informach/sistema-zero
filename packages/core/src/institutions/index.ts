@@ -332,3 +332,115 @@ export function parseInstitutionLinksHeader(
     }),
   )
 }
+
+// ── Convites e pessoas da instituição (lote 11) ─────────────────────────────────────────────
+// Contrato da API em `docs/familias-e-escolas/contratos/lote-11-api.md`: o serviço
+// `institutions` responde nestes formatos e as telas (Admin e comunidade adulta) os leem.
+
+/**
+ * A instituição recebe pessoas (convidar, reenviar e aceitar)? Só preparando ou em uso; pausada ou
+ * encerrada, não. Quem já está ativo continua (pausar ou encerrar não retira ninguém).
+ */
+export function institutionReceivesPeople(status: InstitutionStatus): boolean {
+  return status === 'preparando' || status === 'em_uso'
+}
+
+/** Prazo do convite para trabalhar na instituição, em dias (também no reenvio). */
+export const INSTITUTION_INVITATION_TTL_DAYS = 14
+
+/**
+ * A situação de cada pessoa convidada, como o Admin a lê:
+ * - `pending`: convite enviado, ainda não aceito e no prazo;
+ * - `expired`: convite pendente com o prazo vencido;
+ * - `active`: aceito, vínculo ativo no auth;
+ * - `ended`: aceito e depois retirado da instituição;
+ * - `revoked`: convite cancelado antes do aceite.
+ */
+export const INSTITUTION_PERSON_STATUSES = [
+  'pending',
+  'expired',
+  'active',
+  'ended',
+  'revoked',
+] as const
+export type InstitutionPersonStatus = (typeof INSTITUTION_PERSON_STATUSES)[number]
+
+export const INSTITUTION_PERSON_STATUS_LABELS: Readonly<Record<InstitutionPersonStatus, string>> = {
+  pending: 'Convite enviado',
+  expired: 'Convite vencido',
+  active: 'Ativa',
+  ended: 'Retirada',
+  revoked: 'Convite cancelado',
+}
+
+/** Uma pessoa convidada para a equipe da instituição (`GET …/:id/people`). */
+export interface InstitutionPersonView {
+  invitationId: string
+  /** O e-mail convidado (minúsculo). */
+  email: string
+  role: InstitutionStaffRole
+  status: InstitutionPersonStatus
+  /** A conta que aceitou. */
+  userId: string | null
+  /** O nome da conta no aceite (retrato daquele momento). */
+  name: string | null
+  invitedAt: string
+  expiresAt: string
+  acceptedAt: string | null
+  endedAt: string | null
+}
+
+/**
+ * A situação do convite para quem abriu o link: `valid` (pendente e no prazo), `expired` (pendente
+ * vencido), `used` (aceito), `revoked` (cancelado antes do aceite), `ended` (a pessoa foi retirada
+ * da instituição: o convite não vale mais) e `unavailable` (pendente, mas a instituição está
+ * pausada ou encerrada). Cada um tem recado próprio na página de aceite.
+ */
+export const INVITATION_PUBLIC_STATES = [
+  'valid',
+  'expired',
+  'used',
+  'revoked',
+  'ended',
+  'unavailable',
+] as const
+export type InvitationPublicState = (typeof INVITATION_PUBLIC_STATES)[number]
+
+/** O convite como a página pública o lê: nunca o e-mail inteiro nem ids. */
+export interface InvitationPublicView {
+  institutionName: string
+  institutionKind: InstitutionKind
+  role: InstitutionStaffRole
+  /** E-mail mascarado: `pa***@exemplo.com.br`. */
+  emailHint: string
+  state: InvitationPublicState
+}
+
+/** O que o aceite devolve. */
+export interface InvitationAcceptedView {
+  institutionId: string
+  institutionName: string
+  role: InstitutionStaffRole
+}
+
+/**
+ * O e-mail do convite como é guardado e comparado: aparado e minúsculo. Devolve `null` quando não
+ * parece um e-mail (um `@` com algo antes e um domínio com ponto depois, sem espaço, até 254).
+ */
+export function normalizeInvitationEmail(raw: string): string | null {
+  const email = raw.normalize('NFC').trim().toLowerCase()
+  if (email.length > 254) return null
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null
+}
+
+/**
+ * A dica do e-mail do convite: as duas primeiras letras do nome (uma só quando o nome é curto),
+ * três asteriscos e o domínio inteiro (`paula@exemplo.com.br` vira `pa***@exemplo.com.br`).
+ */
+export function maskInvitationEmail(email: string): string {
+  const at = email.lastIndexOf('@')
+  if (at < 1) return '***'
+  const local = email.slice(0, at)
+  const visible = local.length > 2 ? 2 : 1
+  return `${local.slice(0, visible)}***${email.slice(at)}`
+}

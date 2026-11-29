@@ -4,17 +4,31 @@ import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
+import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import {
   InstitutionCodeTakenError,
   InstitutionNotFoundError,
   InstitutionValidationError,
 } from '../../domain/institution'
+import {
+  InstitutionUnavailableError,
+  InvitationEmailMismatchError,
+  InvitationExistsError,
+  InvitationExpiredError,
+  InvitationNotFoundError,
+  InvitationUnavailableError,
+  PersonAlreadyActiveError,
+  UpstreamUnavailableError,
+} from '../../domain/invitation'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { adminRoutes } from './admin.routes'
+import { invitationRoutes } from './invitation.routes'
 
 export interface HttpDeps {
   logger: Logger
   service: InstitutionAdminService
+  /** Pessoas, convites e aceite (lote 11). */
+  people: InstitutionPeopleService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -25,6 +39,23 @@ export interface HttpDeps {
   maxRequestBodyBytes?: number
   /** Probe de readiness (select 1). */
   readiness: () => Promise<void>
+}
+
+/** O status e o código de cada erro dos convites (lote 11), ou `null`. */
+function invitationEnvelope(error: unknown): { status: number; code: string } | null {
+  if (error instanceof InvitationNotFoundError) return { status: 404, code: 'INVITATION_NOT_FOUND' }
+  if (error instanceof InvitationExistsError) return { status: 409, code: 'INVITATION_EXISTS' }
+  if (error instanceof PersonAlreadyActiveError)
+    return { status: 409, code: 'PERSON_ALREADY_ACTIVE' }
+  if (error instanceof InvitationUnavailableError)
+    return { status: 409, code: 'INVITATION_UNAVAILABLE' }
+  if (error instanceof InvitationEmailMismatchError)
+    return { status: 409, code: 'INVITATION_EMAIL_MISMATCH' }
+  if (error instanceof InvitationExpiredError) return { status: 410, code: 'INVITATION_EXPIRED' }
+  if (error instanceof InstitutionUnavailableError)
+    return { status: 409, code: 'INSTITUTION_UNAVAILABLE' }
+  if (error instanceof UpstreamUnavailableError) return { status: 502, code: 'UPSTREAM_ERROR' }
+  return null
 }
 
 /** Borda HTTP do institutions: tudo chega pelo gateway (JWT e papéis lá; o token interno aqui). */
@@ -48,6 +79,12 @@ export function createServer(deps: HttpDeps) {
       if (error instanceof InstitutionValidationError) {
         set.status = 400
         return envelope('INSTITUTION_INVALID', error.message)
+      }
+      // Convites e pessoas (lote 11): códigos do contrato lote-11-api.md.
+      const invitationError = invitationEnvelope(error)
+      if (invitationError) {
+        set.status = invitationError.status
+        return envelope(invitationError.code, (error as Error).message)
       }
       if (error instanceof InvalidInstitutionIdError) {
         set.status = 400
@@ -76,10 +113,12 @@ export function createServer(deps: HttpDeps) {
     .use(
       adminRoutes({
         service: deps.service,
+        people: deps.people,
         requireAdminEnabled: deps.requireAdminEnabled ?? true,
         internalToken: deps.internalToken,
       }),
     )
+    .use(invitationRoutes({ people: deps.people, internalToken: deps.internalToken }))
     .get('/healthz', () => ({ status: 'ok' }))
     .get('/readyz', async ({ set }) => {
       try {
