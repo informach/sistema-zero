@@ -286,3 +286,119 @@ test('real Node CLI refuses an unprepared push without producing a selector', ()
     rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('staging confere o autodeploy nativo real antes de configurar e antes de publicar', () => {
+  const deployment = Bun.YAML.parse(workflow).jobs['deploy-staging']
+  const steps = deployment.steps as Array<{ name?: string; run?: string }>
+  const guards = steps.flatMap((step, index) =>
+    step.run?.includes('staging-native-autodeploy-guard.mjs') ? [index] : [],
+  )
+  expect(guards).toHaveLength(2)
+  const applyIndex = steps.findIndex((step) => step.run?.includes('railway-config.mjs apply'))
+  const deployIndex = steps.findIndex(
+    (step) => step.name === 'Calcular serviços afetados e deployar',
+  )
+  expect(guards[0]).toBeLessThan(applyIndex)
+  expect(guards[1]).toBe(deployIndex)
+  const deployShell = steps[deployIndex]!.run!
+  const secondGuard = deployShell.indexOf('node scripts/ci/staging-native-autodeploy-guard.mjs')
+  for (const mutator of [
+    'gql() {',
+    'disparar api-gateway',
+    'kids-journey-rollout.mjs deploy',
+    'COMMERCIAL=()',
+  ])
+    expect(secondGuard).toBeLessThan(deployShell.indexOf(mutator))
+  expect(deployment.env.STAGING_ENV_ID).toBe('f634cff6-aafb-4804-8b69-172fad4e946e')
+})
+
+test.each([
+  'success',
+  'first-enabled',
+  'first-unknown',
+  'first-read-error',
+  'second-enabled',
+  'second-unknown',
+  'second-read-error',
+])('as duas guardas usam o shell do workflow e bloqueiam as mutações seguintes: %s', (scenario) => {
+  const deployment = Bun.YAML.parse(workflow).jobs['deploy-staging']
+  const firstGuard = deployment.steps.find(
+    (step: { run?: string }) =>
+      step.run?.trim() === 'node scripts/ci/staging-native-autodeploy-guard.mjs',
+  )?.run
+  const apply = deployment.steps.find((step: { run?: string }) =>
+    step.run?.includes('railway-config.mjs apply'),
+  )?.run
+  const publish = deployment.steps.find(
+    (step: { name?: string }) => step.name === 'Calcular serviços afetados e deployar',
+  )?.run
+  const secondGuard = publish
+    ?.split('\n')
+    .find((line: string) => line.includes('node scripts/ci/staging-native-autodeploy-guard.mjs'))
+    ?.trim()
+  if (!firstGuard || !apply || !secondGuard)
+    throw new Error('Guardas/aplicação ausentes do workflow')
+  const start = deploy.indexOf('          # Corte institucional:')
+  const end = deploy.indexOf('          # O wrapper é a barreira canônica:', start)
+  const barrier = deploy.slice(start, end)
+  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+  const child = spawnSync(
+    shell,
+    [
+      '--noprofile',
+      '--norc',
+      '-c',
+      `
+set -euo pipefail
+checks=0
+node() {
+  if [ "$1" = scripts/ci/staging-native-autodeploy-guard.mjs ]; then
+    checks=$((checks+1))
+    echo "CHECK-$checks"
+    if [ "$checks" -eq 1 ] && [[ "$CASE" == first-* ]]; then return 1; fi
+    if [ "$checks" -eq 2 ] && [[ "$CASE" == second-* ]]; then return 1; fi
+  elif [ "$1" = scripts/ci/staging-watch-paths.mjs ]; then echo POST-WATCH;
+  elif [ "$1" = scripts/ci/railway-config.mjs ] && [ "$2" = apply ]; then echo POST-APPLY;
+  elif [ "$1" = scripts/ci/railway-config.mjs ] || [ "$1" = scripts/ci/kids-journey-rollout.mjs ]; then echo READ-PLAN;
+  else return 1; fi
+}
+declare -A WANT=([api-gateway]=1 [auth]=1 [institutions]=1)
+declare -A DEP=()
+disparar() { echo "POST-$1"; DEP[$1]="$1-id"; }
+esperar() { echo "REMOVED-$1"; }
+${firstGuard}
+${apply}
+${secondGuard}
+${barrier}
+echo POST-auth
+echo POST-institutions
+`,
+    ],
+    {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: 10_000,
+      env: { ...process.env, CASE: scenario, RUNNER_TEMP: '/tmp', GITHUB_SHA: 'a'.repeat(40) },
+    },
+  )
+  expect(child.error).toBeUndefined()
+  const events = child.stdout.trim().split(/\r?\n/)
+  expect(events[0]).toBe('CHECK-1')
+  if (scenario.startsWith('first-')) {
+    expect(child.status).toBe(1)
+    expect(events.some((event) => event.startsWith('POST-'))).toBe(false)
+  } else if (scenario.startsWith('second-')) {
+    expect(child.status).toBe(1)
+    expect(events).toContain('POST-APPLY')
+    expect(events).toContain('CHECK-2')
+    for (const service of ['api-gateway', 'auth', 'institutions'])
+      expect(events).not.toContain(`POST-${service}`)
+  } else {
+    expect(child.status, child.stderr).toBe(0)
+    expect(events.indexOf('CHECK-1')).toBeLessThan(events.indexOf('POST-WATCH'))
+    expect(events.indexOf('POST-APPLY')).toBeLessThan(events.indexOf('CHECK-2'))
+    expect(events.indexOf('CHECK-2')).toBeLessThan(events.indexOf('POST-api-gateway'))
+    expect(events.indexOf('REMOVED-api-gateway')).toBeLessThan(events.indexOf('POST-auth'))
+    expect(events).toContain('POST-institutions')
+  }
+})
