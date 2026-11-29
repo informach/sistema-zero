@@ -103,3 +103,46 @@ Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host
 Cada CT só conclui quando sua implementação está integrada à fonte qualificada, a fonte correspondente está em produção e o comportamento foi conferido no caminho real, com preservação dos dados e campanhas. Código na staging, testes isolados ou uma flag sozinha não equivalem a entrega.
 
 Toda carga pesada fica no GitHub. A estação local serve para edição, Git, consultas leves e leitura de recibos. As abas originais do Pinta permanecem preservadas.
+
+## Execução em andamento
+
+### CT01/CT02 — primeira onda
+
+[PR 304](https://github.com/informach/sistema-zero/pull/304), candidata release/ct01-ct02-codigo-20261129, baseada na main f45209fca. Apelido integrado de 3372f2498 em 600a9602b; voz de b16928a4d em 091828de4. Campanhas e runtime/core do Estúdio permanecem sem alterações. A fonte 441ab0a25 passou na qualificação dirigida 46318215470, com 143 casos principais (8 Admin, 125 Auth, 5 sessão, 5 Kids), incluindo fornecedor HTTP descartável, limite 4, 429, cache e retomada e contraprova da fonte publicada que disparava 8.
+
+A rodada completa 46318405686 teve timeouts de preparação SQL. O diagnóstico 46321227444 reproduziu DataFileImmediateSync sem bloqueadores; o controle 46321550138 aprovou o caso isolado em 341 ms e a suíte em 2546 ms usando tmpfs, mantendo fsync/full_page_writes/synchronous_commit ligados e migrations/assertions/timeouts originais. A correção restrita ao banco descartável de CI foi integrada em 90a6aae9f. Nenhuma configuração de produção foi modificada.
+
+A fonte atual 90a6aae9f já passou na qualificação dirigida 46321779194 e no plano 46321784993. O CI completo 46321785035 está em andamento; sua preparação SQL já passou. Ainda não houve merge ou implantação desta onda.
+
+### CT05 — medidor existente
+
+Candidata isolada fix/ct05-medidor-texturas-20261129, fonte atual 85c8c0ac7 (manifesto gerado integrado; nova conferência em andamento). O contador e o artefato foram qualificados na fonte c8b46c39b. A correção conta handles usados pelo renderer, uniforms compilados, fundo/ambiente e sombras, com deduplicação, tipos/mipmaps e cobertura explícita. O recibo antigo continua legível, mas uma contagem desconhecida ou parcial não aprova o orçamento. As chaves das ajudantes serializadas resistem à minificação.
+
+A qualificação 46320666839 passou inteira: 24 testes, tipos, formatação e prova de 95 s no navegador remoto com o novo artefato. O gerador emitiu fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88 (13.745.468 bytes). Os materiais ficaram idênticos, hash 8a41b0ec460c4063da840274c29184ad8f2a5b0686012e30b6fa6a6c92afc079. O medidor contou 4/4 texturas, 83.888.132 bytes lógicos ao final; isso não mede pico nem VRAM física.
+
+O manifesto exato foi extraído e aplicado pelo patch do runner. O arquivo grande permanece no GitHub; só recibo e patch pequenos foram baixados na estação. Ainda não há PR, ativação ou publicação em produção. A candidata deve incluir o manifesto gerado antes de ser promovida.
+
+Desenho e passos: [CT05 — desenho](2026-11-29-ct05-medidor-design.md) e [implementação](2026-11-29-ct05-medidor-implementation.md).
+
+### CT04 — entrega técnica dos exemplos para a equipe
+
+Consultas públicas HEAD em 29/11 confirmaram os três arquivos declarados em staging, com tamanho correspondente ao manifesto; todos retornaram 404 no CDN de produção. A origem STUDIO_EXAMPLES_ORIGIN está ausente dos dois apps de produção. HEAD não comprova integridade: o executor remoto ainda deve conferir bytes e hashes antes da cópia. Os recibos públicos estão em .cache/code-first-20261129/examples-public-head.json e examples-config-public.json; nenhum segredo é retido.
+
+Sequência: concluir a promoção CT01/CT02; preparar a declaração da variável nos dois apps; conferir os hashes dos dois exemplos atuais e do novo medidor; publicar somente os objetos imutáveis previstos; provisionar a origem sem disparar deploy automático; obter plano/CI compatíveis; promover a nova fonte no controlador canônico e provar acesso de equipe/recusa dos demais. Provisionar agora uma variável não declarada invalidaria o plano da primeira onda. Uma origem apontada para arquivos inexistentes ou para o medidor antigo não encerra CT04/CT05.
+
+### CT03 — integração regional na aula
+
+Ainda sem código novo. A conferência identificou quatro bordas que precisam acompanhar o editor: rascunho local/conta e raiz com dependências; desenho inicial na autoria; entrega ao professor; restauração/cadeia. SubmitStudioProjectService e canonicalizeBlockContent usam pintaAssetFromWire/pintaAssetToWire, a régua antiga de mapa e JSON limitado; studio-submission-restore também relê essa forma. O transporte de rascunhos já tem reserva → PUT direto no R2 → commit, mas o produtor envia um asset isolado. Não resolver apenas removendo a guarda, aumentando tetos ou escolhendo a raiz pela data das dependências.
+
+### Evidências intermediárias preservadas
+
+| Rodada | Resultado e limite |
+| --- | --- |
+| CT01/02 46317607248 e 46317942524 | Funcionalidade aprovada; workflows falharam pela formatação das novas provas. Patch aplicado exatamente. |
+| CT01/02 46318215470 | Qualificação dirigida verde, fonte 441ab0a25. CI completo e implantação ainda pendentes. |
+| CT05 46319335333 | Contraprova antiga reproduziu zero; teste de minificação tinha importação longa/opção Bun inválida e foi corrigido. |
+| CT05 46319844011 | 14 testes do medidor, 10 do host e ambos os typechecks passaram; workflow falhou somente por formatação. Patch aplicado. |
+| SQL diagnóstico 46320910418 | Caso isolado 4/4; harness de suíte usou nomes que as guardas recusam. Corrigido para serviços isolados com arquipelago_test, sem mudar os testes. |
+| SQL diagnóstico 46321227444 | Timeout isolado reproduzido em espera de sincronização de arquivos; suíte e IPv4 passaram. Controle tmpfs aprovado na rodada 46321550138. |
+
+Conteúdo/LG03 e Arquipélago/LG10 continuam adiados. Toda carga pesada fica no GitHub; as abas originais do Pinta permanecem preservadas.

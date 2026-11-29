@@ -91,11 +91,11 @@ Entregas exclusivamente técnicas avançam primeiro, sem esperar LG03 ou LG10. L
 
 | ID / ordem | Funcionalidade | Falta confirmada | Entrega necessária |
 | --- | --- | --- | --- |
-| CT01 — primeira onda | Criança editar o apelido público | Implementação 3372f2498 na staging, fora da main e da tela publicada | Integrar e qualificar Auth/Kids/renovação de sessão; publicar preservando nome privado e certificados |
-| CT02 — primeira onda | Gerador de voz com concorrência adequada | Produção ainda usa 8; correção b16928a4d usa 4 e ficou na staging | Integrar, qualificar concorrência/429/retomada e publicar código; sem produzir aulas |
+| CT01 — primeira onda | Criança editar o apelido público | Integrada na candidata do PR 304; qualificação dirigida verde, CI completo em andamento; ainda fora da produção | Integrar e qualificar Auth/Kids/renovação de sessão; publicar preservando nome privado e certificados |
+| CT02 — primeira onda | Gerador de voz com concorrência adequada | Correção para 4 integrada no PR 304 e qualificada; produção ainda usa 8 | Integrar, qualificar concorrência/429/retomada e publicar código; sem produzir aulas |
 | CT03 — implementação | Pinta regional nos blocos de aula | Bloco e rascunho ainda legados; teste atual recusa mundo gigante | Completar editor, persistência, conta, reabertura, entrega e retomada com dependências regionais; provar com fixtures técnicas |
-| CT04 — entrega técnica | Exemplos grandes atuais e medição para a equipe em produção | Origem dos arquivos ausente nos dois apps publicados | Publicar/conferir artefatos e configurar os caminhos existentes; manter a restrição de equipe |
-| CT05 — correção técnica posterior | Medidor de texturas da página existente | Contagem parcial de materiais; uniforms/sombras omitidos | Corrigir o medidor canônico, qualificar a estimativa lógica e publicar |
+| CT04 — entrega técnica | Exemplos grandes atuais e medição para a equipe em produção | Origem ausente nos dois apps; três arquivos declarados retornam 404 no CDN de produção | Publicar/conferir artefatos e configurar os caminhos existentes; manter a restrição de equipe |
+| CT05 — correção em curso | Medidor de texturas da página existente | Correção e artefato novo qualificados no GitHub; manifesto preparado; ainda sem produção | Integrar o manifesto qualificado, publicar o artefato novo e promover o medidor canônico junto da CT04 |
 
 O fechamento do mundo regional da oficina livre nas LG04/LG05 não incluiu o bloco de aula CT03. A qualificação simulada LG09 não entregou a infraestrutura de produção CT04 nem corrigiu o medidor CT05. Essas lacunas técnicas não dependem da criação de aulas ou do Arquipélago.
 
