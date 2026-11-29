@@ -98,12 +98,18 @@ async function main() {
   const { S3Client, GetObjectCommand, PutObjectCommand } = require('@aws-sdk/client-s3')
   // CLI output stays in memory; no environment values or credentials are logged/retained.
   let raw
+  const cliEnv = { ...process.env, RAILWAY_API_TOKEN: process.env.RAILWAY_API_TOKEN ?? process.env.RAILWAY_TOKEN }
+  delete cliEnv.RAILWAY_TOKEN
   try {
     raw = JSON.parse(execFileSync('railway', ['variable', 'list', '--project', allowed.project,
       '--environment', allowed.environment, '--service', allowed.service, '--json'], {
-      encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
+      encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024, env: cliEnv, stdio: ['ignore', 'pipe', 'pipe'],
     }))
-  } catch { throw Error('PUBLIC_STORAGE_CONFIGURATION_UNAVAILABLE') }
+  } catch (error) {
+    const stderr = String(error?.stderr ?? '')
+    record.cliFailure = { status: error?.status ?? null, kind: /unauthorized|invalid.*token/i.test(stderr) ? 'AUTHENTICATION' : /unexpected argument|unrecognized/i.test(stderr) ? 'ARGUMENTS' : 'OTHER' }
+    throw Error('PUBLIC_STORAGE_CONFIGURATION_UNAVAILABLE')
+  }
   if (raw.R2_BUCKET !== allowed.bucket || raw.R2_PUBLIC_URL?.replace(/\/+$/, '') !== allowed.publicOrigin ||
       !/^[a-f0-9]{32}$/.test(raw.R2_ACCOUNT_ID ?? '') || !raw.R2_ACCESS_KEY_ID || !raw.R2_SECRET_ACCESS_KEY || raw.R2_S3_ENDPOINT)
     throw Error('PUBLIC_STORAGE_TARGET_DIFFERS')
