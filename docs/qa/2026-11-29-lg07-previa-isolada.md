@@ -1,12 +1,12 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-**LG07 — Publicação dos aplicativos em andamento — 2026-11-29T19:53 UTC**
+**LG07 concluída em produção — 2026-11-29T20:09:45.019Z**
 
-Staging está qualificada na fonte `6062c44f2`: 13 grupos de código, provas públicas nas três engines e percursos reais adulto/Kids aprovados. A PR303 foi integrada em `f45209fca800525e6e819ce1102ead68dc14278d`, com árvore idêntica à candidata `4ee6245d5` aprovada em 13/13. Worker de produção `b2905d22-9cf7-481b-93b7-d04a0b9e7cb4` conferido: página e cabeçalhos aprovados, código, imagem, bindings anteriores e pools preservados. As duas chaves de configuração estão em1, aguardando os contêineres da nova implantação. A publicação usa somente Community e Kids, pelo workflow canônico. Uma entrada antiga de8/11, sem jobs, foi isolada após o GitHub recusar cancelamento comum e forçado com409; qualquer outra execução ativa continua bloqueando o disparo, e a serialização canônica permanece. Campanhas e a entrega independente de Instituições preservadas. Faltam implantação, provas públicas de produção, aceites nas contas e limpeza dos quatro projetos próprios. [Plano LG07](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [QA LG07](../qa/2026-11-29-lg07-previa-isolada.md).
+LG07 concluída em produção na fonte `f45209fca800525e6e819ce1102ead68dc14278d` (PR303). A [onda canônica 46303384020](https://github.com/informach/sistema-zero/actions/runs/46303384020) terminou com sucesso: Community e Kids saudáveis, chave1 carregada e os dois predecessores retirados. A [prova pública 46304194646](https://github.com/informach/sistema-zero/actions/runs/46304194646) passou em Chromium, Firefox e WebKit nos quatro endereços. As contas normais adulta e Kids salvaram, executaram, pararam, reiniciaram e reabriram os mesmos projetos pela nuvem em contextos novos, sem armazenamento local copiado; teclado nativo aprovado no adulto. Há um único caminho novo padrão, sem seletor de versão. Campanhas, Python único ativo, Cenários e configurações preservados. Os quatro projetos próprios de QA foram removidos pela interface após backup; os 53 registros alheios anteriores e as quatro abas originais, inclusive Pinta, permanecem preservados. Testes pesados somente no GitHub. Próxima etapa técnica: LG09 (aparelhos reais); LG03 permanece parcial conforme a última leitura registrada.
 
-**Estado atualizado — 2026-11-29T19:57 UTC**
+**Estado final — 2026-11-29T20:09:45.019Z**
 
-Atualizado em 2026-11-29T19:57 UTC: PR303 integrada em `f45209fca800525e6e819ce1102ead68dc14278d`; Worker `b2905d22-9cf7-481b-93b7-d04a0b9e7cb4` com readback completo aprovado. O workflow canônico [46303384020](https://github.com/informach/sistema-zero/actions/runs/46303384020) iniciou somente Community `3fbeb220-36cd-4493-8141-7f1036c8824c` e Kids `1d67a438-b059-4ee1-9300-9ae03346565f`, na fonte f452, com chave1. Ambos em build remoto. Staging e aceites reais qualificados; seus dois projetos próprios já receberam backup e exclusão pela interface, confirmados por lápide e download404. Os40 registros alheios anteriores foram preservados; a listagem inclui lápides de sincronização, portanto ausência se refere à biblioteca viva. Aba original do Pinta intocada. Faltam saúde/retirada de predecessores, três engines públicas de produção, duas contas reais e limpeza dos dois QA próprios de produção.
+LG07 concluída em produção na fonte `f45209fca800525e6e819ce1102ead68dc14278d` (PR303). A [onda canônica 46303384020](https://github.com/informach/sistema-zero/actions/runs/46303384020) terminou com sucesso: Community e Kids saudáveis, chave1 carregada e os dois predecessores retirados. A [prova pública 46304194646](https://github.com/informach/sistema-zero/actions/runs/46304194646) passou em Chromium, Firefox e WebKit nos quatro endereços. As contas normais adulta e Kids salvaram, executaram, pararam, reiniciaram e reabriram os mesmos projetos pela nuvem em contextos novos, sem armazenamento local copiado; teclado nativo aprovado no adulto. Há um único caminho novo padrão, sem seletor de versão. Campanhas, Python único ativo, Cenários e configurações preservados. Os quatro projetos próprios de QA foram removidos pela interface após backup; os 53 registros alheios anteriores e as quatro abas originais, inclusive Pinta, permanecem preservados. Testes pesados somente no GitHub. Próxima etapa técnica: LG09 (aparelhos reais); LG03 permanece parcial conforme a última leitura registrada.
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -16,7 +16,7 @@ Atualizado em 2026-11-29T19:57 UTC: PR303 integrada em `f45209fca800525e6e819ce1
 - Uma página/executor canônicos do Core, sem seletor de versão. Chromium/Firefox recebem a página pelo Worker; WebKit, incluindo navegadores iOS, recebe os mesmos bytes no caminho fixo /v1/classic-shell/1.html do host. O jogo continua no sandbox opaco, sem allow-same-origin.
 - WebKit qualificado funcionalmente para renderização, teclado e Parar; iframe não oferece isolamento completo de CPU nessa engine. Não houve homologação de aparelhos físicos: pertence à LG09.
 - Sem COEP global, mudança de política de aulas/vídeos, formato de projeto, catálogo ou distribuição Python. A entrega do host usa a chave operacional existente, não outra opção autoral.
-- Nenhum curso, post, mensagem, acesso, perfil ou progresso alterado. Só quatro projetos próprios de QA, com backup; limpeza final pendente. Aba original do Pinta preservada.
+- Nenhum curso, post, mensagem, concessão de acesso, perfil ou progresso alterado diretamente. Só quatro projetos próprios de QA, com backup e limpeza final confirmados. Aba original do Pinta preservada.
 
 ## Correções comprovadas
 
@@ -228,3 +228,24 @@ PUT único confirmado201 às19:37:12, nova versão b2905d22, código etag396d8ff
 A API GitHub listava a execução42515719650 de8/11 como queued, sem nenhum job. Cancelamento comum e force-cancel retornaram409 com a mesma mensagem: Cannot cancel a workflow run that has not been queued yet. Não houve ACK de cancelamento. O disparador excluiu somente esse ID/fonte/data/tentativa exatos após releitura de jobs vazios e ambos os409; qualquer outra execução ativa mantém o bloqueio. O workflow canônico conserva concurrency deploy-production com cancel-in-progress:false e o gate da fonte atual. Disparo único reconhecido às19:53:17Z; nova execução46303384020 efetivamente in_progress e dois deployments identificados, sem republicar backend ou campanhas.
 
 Limpeza de staging: backups atuais adulto revisão4 e Kids revisão2 guardados privadamente antes da exclusão pelos menus canônicos. A API de sincronização retém lápides deletedAt, por contrato; ambos ausentes da lista viva e download404. Todos os40 IDs anteriores alheios continuam no índice. Fechados somente página/contexto exclusivos de QA; quatro abas originais preservadas, inclusive Pinta. Nenhuma segunda exclusão foi enviada após observar a lápide. Uma sondagem com query desconhecida retornou400 e foi descartada; não conta como prova de ausência.
+
+
+## Fechamento de produção — 2026-11-29T20:09:45.019Z
+
+| Verificação | Evidência final |
+| --- | --- |
+| Fonte e candidata | PR303 integrada em f45209fca800525e6e819ce1102ead68dc14278d; árvore igual à4ee6245d5 aprovada em 13/13 (46252398620) |
+| Onda canônica | 46303384020, job141473145906, success; somente Community e Kids |
+| Community | 3fbeb220-36cd-4493-8141-7f1036c8824c SUCCESS/f452; predecessor4c5f8c5c REMOVED; chave1/endereço do runtime carregados |
+| Kids | 1d67a438-b059-4ee1-9300-9ae03346565f SUCCESS/f452; predecessor30c4dec6 REMOVED; chave1/endereço do runtime carregados |
+| Worker | b2905d22-9cf7-481b-93b7-d04a0b9e7cb4; GET/HEAD200, POST405, quatro origens exatas; código/imagem/configuração/pools preservados, cinco instâncias saudáveis em cada grupo |
+| Público real | 46304194646, operador12522a164, success; três engines × quatro origens, fonte f452 real, bytes Core/cabeçalhos exatos, sem interceptar a casca, render/Parar/recomeçar/entrada/sandbox opaco/mensagens forjadas recusadas |
+| Conta adulta | Programa JavaScript salvo na revisão3; marcador production, ArrowUp nativa, Parar/recomeçar e reabertura em contexto novo só com cookies. Sem IndexedDB/localStorage copiados |
+| Conta Kids | Mesmo projeto renomeado e salvo na revisão2, executar/Parar/recomeçar e reabertura em contexto novo só com cookies; perfil Construtor, sem concessão. Aviso inicial de novidades fechado pelo botão Continuar |
+| Limpeza própria | Quatro projetos com backup antes da exclusão canônica, todos com deletedAt e download404; ausentes da biblioteca viva. API conserva lápides para sincronização. Os 53 IDs anteriores alheios permanecem no índice, incluindo suas lápides anteriores |
+| Preservação | Funnel6ca19265 e Referrals40819834 permanecem SUCCESS na fonte5400ea1d1; Members conserva7fe1073a8, Cenários aberto, Regiões true e somente Python2026-11-28-cenarios-1 ativo; nenhum patch de produção pendente |
+| Navegador local | Encerrados somente página/contextos próprios de QA; quatro abas originais preservadas, inclusive Pinta sem recarga |
+
+Os recibos públicos provam a casca publicada, usando uma página hospedeira mínima de QA: hostedLoggedAppQualifiedHere=false é intencional. O aceite de contas publicado foi realizado separadamente e está nos recibos privados. Teclado nativo público nesta rodada comprovado em Chromium/WebKit; Firefox usa a prova WebDriver46250952796 da mesma implementação funcional. Não declarar homologação física nem isolamento completo de CPU no WebKit: LG09 permanece própria. Nenhum teste/build/typecheck pesado foi executado localmente.
+
+A leitura de limpeza adulta de produção encontrou lápide revisão4 após backup da revisão3 observado antes da exclusão; o arquivo com marcador foi preservado nesse backup. Não restaurar/recriar QA nem apagar lápides para forçar ausência física no índice. O critério de exclusão é ausência da biblioteca viva e download404, confirmado nos quatro casos.
