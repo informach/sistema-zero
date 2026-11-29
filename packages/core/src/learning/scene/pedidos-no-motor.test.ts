@@ -2847,6 +2847,108 @@ const CENAS: Record<SceneId, Cena> = {
     mostra: (s) =>
       s.jeitoFolhaQuadros.imagem === 'simples' && s.jeitoFolhaQuadros.last === 'simples',
   },
+  // A pedra de vetor (Aula 4): os botões e os grupos de escolha da tela livre.
+  'jeito-vetor-formas': {
+    pedidos: {
+      'curve-rounds': {
+        texto: 'Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes.',
+        faz: (m) => {
+          const f = m.estado.jeitoVetorFormas
+          const ponto = ([2, 3, 4, 5] as const).find((p) => !f.curvas.includes(p)) ?? 2
+          if (f.curvas.includes(ponto)) {
+            m.faz({ type: 'jeito-vetor-ponto', ponto })
+            m.faz({ type: 'jeito-vetor-curva', on: false })
+          }
+          m.faz({ type: 'jeito-vetor-ponto', ponto })
+          m.faz({ type: 'jeito-vetor-curva', on: true })
+        },
+      },
+      'open-no-fill': {
+        texto: 'Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro.',
+        faz: (m) => {
+          if (m.estado.jeitoVetorFormas.aberto)
+            m.faz({ type: 'jeito-vetor-caminho', aberto: false })
+          if (m.estado.jeitoVetorFormas.preenchimento === 'sem-cor')
+            m.faz({ type: 'jeito-vetor-preenchimento', cor: 'cinza' })
+          m.faz({ type: 'jeito-vetor-caminho', aberto: true })
+        },
+      },
+      'fill-vs-stroke': {
+        texto:
+          'Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
+        faz: (m) => {
+          if (m.estado.jeitoVetorFormas.aberto)
+            m.faz({ type: 'jeito-vetor-caminho', aberto: false })
+          const f = m.estado.jeitoVetorFormas
+          m.faz({
+            type: 'jeito-vetor-preenchimento',
+            cor: f.preenchimento === 'marrom' ? 'cinza' : 'marrom',
+          })
+          m.faz({
+            type: 'jeito-vetor-contorno',
+            cor: f.contorno === 'sem-cor' ? 'escuro' : 'sem-cor',
+          })
+        },
+      },
+      'vector-scales-smooth': {
+        texto: 'Escolha um tamanho maior que 64 e olhe a borda de perto.',
+        faz: (m) => {
+          if (m.estado.jeitoVetorFormas.contorno === 'sem-cor')
+            m.faz({ type: 'jeito-vetor-contorno', cor: 'escuro' })
+          if (m.estado.jeitoVetorFormas.tamanho > 64)
+            m.faz({ type: 'jeito-vetor-tamanho', tamanho: 64 })
+          m.faz({ type: 'jeito-vetor-tamanho', tamanho: 192 })
+        },
+      },
+    },
+    // A resposta da previsão: com o caminho aberto, a cor de dentro some.
+    mostra: (s) =>
+      s.jeitoVetorFormas.aberto &&
+      s.jeitoVetorFormas.last === 'abrir' &&
+      s.jeitoVetorFormas.preenchimento !== 'sem-cor',
+  },
+  // As camadas e o quadro 2 da pedra (Aula 5): os botões e os grupos de escolha da tela livre.
+  'jeito-camadas': {
+    pedidos: {
+      'top-in-front': {
+        texto:
+          'Escolha uma forma que não está no alto da lista Camadas e clique em Trazer bem para a frente. Olhe o desenho.',
+        faz: (m) => {
+          const forma = m.estado.jeitoCamadas.ordem[1] ?? 'pedra'
+          m.faz({ type: 'jeito-camadas-escolher', forma })
+          m.faz({ type: 'jeito-camadas-frente' })
+        },
+      },
+      'flame-behind': {
+        texto: 'Escolha a Chama e clique em Levar bem para o fundo. Olhe a pedra.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-camadas-escolher', forma: 'chama' })
+          const ordem = m.estado.jeitoCamadas.ordem
+          if (ordem[ordem.length - 1] === 'chama') m.faz({ type: 'jeito-camadas-frente' })
+          m.faz({ type: 'jeito-camadas-fundo' })
+        },
+      },
+      'details-flicker': {
+        texto:
+          'No quadro 2, escolha Só as crateras e as pontas e clique em Reproduzir. Olhe a Prévia.',
+        faz: (m) => {
+          if (m.estado.jeitoCamadas.previa) m.faz({ type: 'jeito-camadas-previa', on: false })
+          m.faz({ type: 'jeito-camadas-quadro2', mudanca: 'detalhes' })
+          m.faz({ type: 'jeito-camadas-previa', on: true })
+        },
+      },
+      'whole-jumps': {
+        texto: 'No quadro 2, escolha A pedra inteira e clique em Reproduzir. Olhe a Prévia.',
+        faz: (m) => {
+          if (m.estado.jeitoCamadas.previa) m.faz({ type: 'jeito-camadas-previa', on: false })
+          m.faz({ type: 'jeito-camadas-quadro2', mudanca: 'inteira' })
+          m.faz({ type: 'jeito-camadas-previa', on: true })
+        },
+      },
+    },
+    // A resposta da previsão: no fim da lista, a chama fica atrás da pedra.
+    mostra: (s) => s.jeitoCamadas.ordem[s.jeitoCamadas.ordem.length - 1] === 'chama',
+  },
 }
 
 function startForGoal(scene: SceneId, goal: string): SceneStart {

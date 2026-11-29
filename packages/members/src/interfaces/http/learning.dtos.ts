@@ -22,8 +22,14 @@ import {
   CHEST_RULES,
   ENEMY_FIRE_ORIGINS,
   ENEMY_FIRE_SHIP_XS,
+  JEITO_CAMADAS_FORMAS,
+  JEITO_CAMADAS_MUDANCAS,
   JEITO_FOLHA_QPS,
   JEITO_FOLHA_QUADROS,
+  JEITO_VETOR_CONTORNOS,
+  JEITO_VETOR_NUMEROS,
+  JEITO_VETOR_PREENCHIMENTOS,
+  JEITO_VETOR_TAMANHOS,
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
   LIGHTHOUSE_WALK_SPEEDS,
@@ -152,6 +158,37 @@ const SceneActionSchema = t.Union([
     qps: t.Union(JEITO_FOLHA_QPS.map((q) => t.Literal(q))),
   }),
   t.Object({ type: t.Literal('jeito-folha-caixa'), on: t.Boolean() }),
+  // A pedra de vetor (Aula 4).
+  t.Object({
+    type: t.Literal('jeito-vetor-ponto'),
+    ponto: t.Union(JEITO_VETOR_NUMEROS.map((p) => t.Literal(p))),
+  }),
+  t.Object({ type: t.Literal('jeito-vetor-curva'), on: t.Boolean() }),
+  t.Object({ type: t.Literal('jeito-vetor-caminho'), aberto: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-vetor-preenchimento'),
+    cor: t.Union(JEITO_VETOR_PREENCHIMENTOS.map((c) => t.Literal(c))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-vetor-contorno'),
+    cor: t.Union(JEITO_VETOR_CONTORNOS.map((c) => t.Literal(c))),
+  }),
+  t.Object({
+    type: t.Literal('jeito-vetor-tamanho'),
+    tamanho: t.Union(JEITO_VETOR_TAMANHOS.map((n) => t.Literal(n))),
+  }),
+  // As camadas e o quadro 2 da pedra (Aula 5).
+  t.Object({
+    type: t.Literal('jeito-camadas-escolher'),
+    forma: t.Union(JEITO_CAMADAS_FORMAS.map((f) => t.Literal(f))),
+  }),
+  t.Object({ type: t.Literal('jeito-camadas-frente') }),
+  t.Object({ type: t.Literal('jeito-camadas-fundo') }),
+  t.Object({
+    type: t.Literal('jeito-camadas-quadro2'),
+    mudanca: t.Union(JEITO_CAMADAS_MUDANCAS.map((m) => t.Literal(m))),
+  }),
+  t.Object({ type: t.Literal('jeito-camadas-previa'), on: t.Boolean() }),
   t.Object({ type: t.Literal('remember-collection'), enabled: t.Boolean() }),
   t.Object({ type: t.Literal('collect-key') }),
   t.Object({ type: t.Literal('leave-key') }),

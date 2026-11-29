@@ -246,4 +246,45 @@ describe('⚠️⚠️ duas opções da mesma cena nunca têm a mesma identidade
       false,
     )
   })
+  test('a pedra de vetor e as camadas (Aulas 4 e 5 do Meu Jeito): os botões da tela da criança', () => {
+    expect(sceneActionChoices('jeito-vetor-formas').map((c) => c.label)).toEqual([
+      'Ponto 1',
+      'Ponto 2',
+      'Ponto 3',
+      'Ponto 4',
+      'Ponto 5',
+      'Ponto 6',
+      'Transformar em curva',
+      'Transformar em reta',
+      'Abrir o caminho',
+      'Fechar o caminho',
+      'Preenchimento cinza',
+      'Preenchimento marrom',
+      'Preenchimento Sem cor',
+      'Contorno escuro',
+      'Contorno laranja',
+      'Contorno Sem cor',
+      'Tamanho 48',
+      'Tamanho 64',
+      'Tamanho 128',
+      'Tamanho 192',
+      'Restaurar a cena',
+    ])
+    expect(sceneActionChoices('jeito-camadas').map((c) => c.label)).toEqual([
+      'Escolher a chama',
+      'Escolher as crateras',
+      'Escolher a pedra',
+      'Trazer bem para a frente',
+      'Levar bem para o fundo',
+      'Quadro 2: Nada',
+      'Quadro 2: Só as crateras e as pontas',
+      'Quadro 2: A pedra inteira',
+      'Reproduzir',
+      'Parar a Prévia',
+      'Restaurar a cena',
+    ])
+    expect(
+      rotuloDaAcaoIncompativel({ type: 'jeito-vetor-contorno', cor: 'sem-cor' }, 'jeito-camadas'),
+    ).toBe('Contorno Sem cor · não vale nesta cena')
+  })
 })

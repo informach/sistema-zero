@@ -1,4 +1,6 @@
 import type { SceneState } from '../state'
+import { CENA_JEITO_CAMADAS, type JeitoCamadasAction, type SceneJeitoCamadas } from './camadas'
+import { GUIA_JEITO_CAMADAS } from './camadas-guia'
 import {
   CENA_JEITO_FOLHA_QUADROS,
   type JeitoFolhaQuadrosAction,
@@ -7,6 +9,12 @@ import {
 import { GUIA_JEITO_FOLHA_QUADROS } from './folha-quadros-guia'
 import { isJeitoSceneId, JEITO_SCENE_IDS, type JeitoSceneId } from './ids'
 import type { JeitoCena, JeitoObserva } from './tipos'
+import {
+  CENA_JEITO_VETOR_FORMAS,
+  type JeitoVetorFormasAction,
+  type SceneJeitoVetorFormas,
+} from './vetor-formas'
+import { GUIA_JEITO_VETOR_FORMAS } from './vetor-formas-guia'
 
 /**
  * ⭐⭐ O REGISTRO das cenas de O Jogo do Meu Jeito reescrito (29/11/2026).
@@ -40,20 +48,28 @@ import type { JeitoCena, JeitoObserva } from './tipos'
 // ⭐ Um grupo de estado por cena (o nome vira chave de `SceneState` e formato gravado).
 export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
+  jeitoVetorFormas: SceneJeitoVetorFormas
+  jeitoCamadas: SceneJeitoCamadas
 }
 
 // ⭐ As ações de todas as cenas `jeito-*`.
-export type JeitoSceneAction = JeitoFolhaQuadrosAction
+export type JeitoSceneAction = JeitoFolhaQuadrosAction | JeitoVetorFormasAction | JeitoCamadasAction
 
 // ⭐ Uma linha por cena.
 export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
+  'jeito-vetor-formas': { ...CENA_JEITO_VETOR_FORMAS, guia: GUIA_JEITO_VETOR_FORMAS },
+  'jeito-camadas': { ...CENA_JEITO_CAMADAS, guia: GUIA_JEITO_CAMADAS },
 }
 
+export * from './camadas'
+export * from './camadas-guia'
 export * from './folha-quadros'
 export * from './folha-quadros-guia'
 export * from './ids'
 export type { JeitoCena, JeitoObserva } from './tipos'
+export * from './vetor-formas'
+export * from './vetor-formas-guia'
 
 /** As cenas na ordem de `JEITO_SCENE_IDS`. */
 const cenas = () => JEITO_SCENE_IDS.map((id) => JEITO_CENAS[id])

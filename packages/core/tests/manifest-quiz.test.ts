@@ -96,6 +96,15 @@ test('as cenas de previsão do Meu Jeito: o prefixo, o nome no admin e a régua'
   expect(JEITO_PREDICTION_SCENE_IDS).toContain('jeito-folha-espremida')
   expect(JEITO_PREDICTION_SCENE_IDS).toContain('jeito-quadro-errado')
   expect(JEITO_PREDICTION_SCENE_IDS).toContain('jeito-caixa-da-nave')
+  for (const id of [
+    'jeito-caminho-aberto',
+    'jeito-sem-contorno',
+    'jeito-vetor-ampliado',
+    'jeito-chama-na-frente',
+    'jeito-so-pontas',
+    'jeito-pedra-pula',
+  ])
+    expect(JEITO_PREDICTION_SCENE_IDS).toContain(id as never)
   for (const id of JEITO_PREDICTION_SCENE_IDS) {
     expect(id.startsWith('jeito-')).toBe(true)
     expect(JEITO_PREDICTION_SCENES[id].length).toBeGreaterThan(10)

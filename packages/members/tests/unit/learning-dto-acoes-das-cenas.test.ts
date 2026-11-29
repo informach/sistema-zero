@@ -215,6 +215,32 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
     ).toBe(false)
   })
 
+  test.each([
+    { type: 'jeito-vetor-ponto', ponto: 7 },
+    { type: 'jeito-vetor-ponto', ponto: '2' },
+    { type: 'jeito-vetor-curva' },
+    { type: 'jeito-vetor-caminho', aberto: 'sim' },
+    { type: 'jeito-vetor-preenchimento', cor: 'roxo' },
+    { type: 'jeito-vetor-contorno', cor: 'cinza' },
+    { type: 'jeito-vetor-tamanho', tamanho: 100 },
+  ])('recusa ação da pedra de vetor fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-vetor-formas', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-camadas-escolher', forma: 'nave' },
+    { type: 'jeito-camadas-escolher' },
+    { type: 'jeito-camadas-quadro2', mudanca: 'tudo' },
+    { type: 'jeito-camadas-previa', on: 1 },
+    { type: 'jeito-camadas-inventada' },
+  ])('recusa ação das camadas fora do contrato: %j', (action) => {
+    expect(validador.Check(blocoCom('jeito-camadas', [action as unknown as SceneAction]))).toBe(
+      false,
+    )
+  })
+
   test('as ações de cada cena jeito-* atravessam a borda', () => {
     for (const scene of JEITO_SCENE_IDS) {
       const botoes = JEITO_CENAS[scene].botoes

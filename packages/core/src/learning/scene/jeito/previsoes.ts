@@ -14,6 +14,14 @@ export const JEITO_PREDICTION_SCENES = {
   'jeito-folha-espremida': 'Meu Jeito, Aula 6: a imagem de dois quadros sem folha',
   'jeito-quadro-errado': 'Meu Jeito, Aula 6: a folha com o quadro de 16',
   'jeito-caixa-da-nave': 'Meu Jeito, Aula 6: a caixa de colisão com o desenho novo',
+  // Aula 4, "Um asteroide com formas" (motor `jeito-vetor-formas`).
+  'jeito-caminho-aberto': 'Meu Jeito, Aula 4: o caminho da pedra aberto',
+  'jeito-sem-contorno': 'Meu Jeito, Aula 4: o contorno da pedra em Sem cor',
+  'jeito-vetor-ampliado': 'Meu Jeito, Aula 4: a pedra de vetor ampliada',
+  // Aula 5, "Chamas atrás, crateras que mudam" (motor `jeito-camadas`).
+  'jeito-chama-na-frente': 'Meu Jeito, Aula 5: a chama no alto da lista Camadas',
+  'jeito-so-pontas': 'Meu Jeito, Aula 5: o quadro 2 com só as crateras e as pontas',
+  'jeito-pedra-pula': 'Meu Jeito, Aula 5: o quadro 2 com a pedra inteira em outro lugar',
   // ⭐ Acrescente as cenas de previsão da próxima aula AQUI, no fim.
 } as const
 export type JeitoPredictionScene = keyof typeof JEITO_PREDICTION_SCENES
