@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict'
+const expectedNames=["admin","api-gateway","arquipelago-api","auth","catalog","community","community-kids","fiscal","funnel","helpdesk","helpdesk-app","hub","live-recorder","marketing","marketing-app","members","messaging","palco-gravacao","payments","referrals"]
+export function assertStagingDeploymentQualification(ci,receipt,proofRun,source){
+ assert.equal(ci.sha,source);assert.equal(ci.status,'completed')
+ if(ci.conclusion==='success')return
+ assert.equal(ci.conclusion,'failure');assert.equal(ci.id,46284221561);assert.equal(ci.attempt,2);assert.equal(ci.passed,13)
+ assert.equal(ci.jobs.length,1);assert.equal(ci.jobs[0].name,'deploy-staging');assert.deepEqual(ci.jobs[0].failed,['Calcular serviços afetados e deployar'])
+ assert.equal(receipt.status,'STAGING_WAVE_OWNER_READBACK_PASSED');assert.equal(receipt.source,source);assert.equal(receipt.target,'staging');assert.equal(receipt.projectId,'415d5a1c-5f75-432c-8445-b395d0977ce3');assert.equal(receipt.environmentId,'f634cff6-aafb-4804-8b69-172fad4e946e')
+ assert.equal(receipt.originalRun,ci.id);assert.equal(receipt.originalAttempt,2);assert.equal(receipt.originalJob,141449201798);assert.equal(receipt.originalFailure,'Staging deployment failed: institutions');assert.equal(receipt.validationGroupsPassed,13);assert.equal(receipt.backendPublishedVersion,3);assert.equal(receipt.providerMutations,false);assert.equal(receipt.appPredecessorsRemoved,true);assert.equal(receipt.onlyOneActiveDeploymentPerService,true)
+ assert.equal(receipt.ownEntries.length,20);assert.deepEqual(receipt.ownEntries.map(x=>x.service).sort(),expectedNames);assert.equal(new Set(receipt.ownEntries.map(x=>x.id)).size,20);for(const e of receipt.ownEntries){assert.equal(e.source,source);assert.equal(e.status,'SUCCESS')}
+ const foreign=receipt.independent;assert.equal(foreign.service,'institutions');assert.equal(foreign.serviceId,'3c791a84-6eff-49a1-b282-8953447eab9b');assert.equal(foreign.originalId,'f97d736e-dffc-4545-8dac-1b1a88688cb5');assert.notEqual(foreign.id,foreign.originalId);assert.equal(foreign.originalStatus,'REMOVED');assert.equal(foreign.status,'SUCCESS');assert.equal(foreign.descendsFromQualifiedSource,true);assert.match(foreign.source,/^[a-f0-9]{40}$/);assert.notEqual(foreign.source,source)
+ assert.equal(proofRun.id,receipt.qualifierRun);assert.equal(proofRun.sha,receipt.qualifierSource);assert.equal(proofRun.attempt,1);assert.equal(proofRun.status,'completed');assert.equal(proofRun.conclusion,'success');assert.equal(proofRun.path,'.github/workflows/lg07-stage-wave-readback.yml');assert.equal(proofRun.branch,'ops/lg07-stage-wave-readback-20261129')
+}

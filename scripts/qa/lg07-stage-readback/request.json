@@ -1,0 +1,132 @@
+{
+  "target": "staging",
+  "qualifiedSource": "6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2",
+  "originalRun": 46284221561,
+  "originalAttempt": 2,
+  "originalJob": 141449201798,
+  "originalFailure": "Staging deployment failed: institutions",
+  "deadline": "2026-11-29T19:50:04.000Z",
+  "ownEntries": [
+    {
+      "service": "arquipelago-api",
+      "id": "4d81c648-eec5-49a3-a25d-6bcf0f17ad26",
+      "serviceId": "ee19a264-7708-471a-adf9-c9db1cfdb9a2"
+    },
+    {
+      "service": "catalog",
+      "id": "3d3269bb-d17d-43d4-a31a-40802dc9a1dc",
+      "serviceId": "0e59f903-6bd8-4c3e-8792-34ea7479c13c"
+    },
+    {
+      "service": "payments",
+      "id": "fb0f1a4e-95d9-41d0-b1cb-3ef72417d46a",
+      "serviceId": "1d2455ac-05cd-436b-a39d-3f07392713f3"
+    },
+    {
+      "service": "referrals",
+      "id": "00d51f40-26e3-4d3c-8490-89bada818e51",
+      "serviceId": "1ad1c5ce-977c-4d7d-95a4-b8b08f2dc258"
+    },
+    {
+      "service": "hub",
+      "id": "0eca42fb-d965-46a2-b52a-ae084ab108e1",
+      "serviceId": "00b27b18-0587-460b-ba90-b6b24c423e45"
+    },
+    {
+      "service": "palco-gravacao",
+      "id": "773259db-818c-49c8-8a9a-c68a704257f4",
+      "serviceId": "a9c67d3c-9880-4707-bb16-22a5e7a52c30"
+    },
+    {
+      "service": "api-gateway",
+      "id": "fa869efb-585c-4dd6-8944-63ec905a3d04",
+      "serviceId": "2b7748bc-d3e3-4aff-bd94-3f514b53c44f"
+    },
+    {
+      "service": "marketing",
+      "id": "234dd594-91f9-49ce-b780-ae2df6665c7e",
+      "serviceId": "7b8a87e6-a92f-4a5c-adc1-c4d2fe23b737"
+    },
+    {
+      "service": "helpdesk",
+      "id": "28cfdebe-f76a-42c1-aaba-afb2b26ae876",
+      "serviceId": "9afe3810-715b-48a8-9772-108d576293b4"
+    },
+    {
+      "service": "live-recorder",
+      "id": "2f846936-2989-4c4e-b9d0-4c478186b817",
+      "serviceId": "a4e0c11a-03be-4ada-bd79-d8f4cdf8d3fd"
+    },
+    {
+      "service": "community-kids",
+      "id": "8ca9e5e9-54e5-4708-9800-0960ff210ab7",
+      "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f"
+    },
+    {
+      "service": "helpdesk-app",
+      "id": "5cdcba93-d9a6-4442-9cbd-b1d94fa047e5",
+      "serviceId": "dfa706a7-bebf-44c8-96bb-1248ca685b4e"
+    },
+    {
+      "service": "funnel",
+      "id": "5bbfa4ce-9384-4280-97e7-e5a3baee6985",
+      "serviceId": "a617f2d2-6a58-46a2-8669-2eaf192712f0"
+    },
+    {
+      "service": "messaging",
+      "id": "1812f59e-b22d-41da-aaa5-6de00340f5d4",
+      "serviceId": "93fb9f5c-3d08-43da-a3cb-4c0207bd2ee0"
+    },
+    {
+      "service": "marketing-app",
+      "id": "311face4-479f-4d28-ac70-e95e5d893d02",
+      "serviceId": "95f3752d-95f7-45ab-a52a-19aa126d77ab"
+    },
+    {
+      "service": "fiscal",
+      "id": "e77dab59-2837-4b2d-b854-d55ed472b92e",
+      "serviceId": "2ea11afd-bdfd-4736-b400-c3db13fd8a0e"
+    },
+    {
+      "service": "admin",
+      "id": "7033031d-3225-43f9-a5fe-a8f77cccf286",
+      "serviceId": "e00eca0b-5323-4424-9b58-fdb073cfce82"
+    },
+    {
+      "service": "community",
+      "id": "d6337197-83a3-4fde-b156-7d0e81ebb2f9",
+      "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d"
+    },
+    {
+      "service": "members",
+      "id": "d3e35184-0dd0-4889-939c-d89ef7078fd1",
+      "serviceId": "aa282801-ffba-477c-af6d-394b2f4f9af9"
+    },
+    {
+      "service": "auth",
+      "id": "522c6463-5e3c-4e41-bec7-614de25ea579",
+      "serviceId": "8c57d71d-3a8e-48f1-9627-63f1528b9a48"
+    }
+  ],
+  "independent": {
+    "service": "institutions",
+    "serviceId": "3c791a84-6eff-49a1-b282-8953447eab9b",
+    "originalId": "f97d736e-dffc-4545-8dac-1b1a88688cb5",
+    "preservedId": "6f247e01-f84b-4ac5-8d19-159639712d73",
+    "preservedSource": "a6ac0178fea00254c57fc3c69c2173152eec8ee3"
+  },
+  "appPredecessors": [
+    {
+      "service": "community",
+      "serviceId": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+      "id": "3cdb9073-3b90-405e-b0ba-0d05aea83fc5"
+    },
+    {
+      "service": "community-kids",
+      "serviceId": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+      "id": "f705293b-af28-44e7-bd06-c3db99e01312"
+    }
+  ],
+  "providerMutations": false,
+  "scope": "Qualify all21 services by their actual owners, preserve newer Institutions; never change historical failed CI conclusion"
+}
