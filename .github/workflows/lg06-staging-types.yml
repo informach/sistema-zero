@@ -33,23 +33,26 @@ jobs:
           mkdir -p .cache/lg06/types-contract-proof
           ./node_modules/.bin/biome check --write packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts
           git diff --binary -- packages/members/src/interfaces/http/learning.dtos.ts packages/admin/tests/section-skills.test.tsx packages/core/src/learning/skills-marking.test.ts packages/members/tests/db/learning-migrations.test.ts packages/members/tests/integration/skills-marking.test.ts packages/members/tests/integration/usage-time.test.ts packages/hub/tests/fakes/in-memory.ts packages/institutions/tests/db/isolation.test.ts packages/api-gateway/tests/unit/kids-access-policy.test.ts > .cache/lg06/types-contract-proof/format.patch
-      - name: Conferir os seis pacotes afetados sem sobrepor compiladores
+      - name: Conferir os nove pacotes afetados sem sobrepor compiladores
         env:
           NODE_OPTIONS: --max-old-space-size=6144
         run: |
           status=0
-          for pkg in core api-gateway hub institutions members admin; do
+          for pkg in core api-gateway hub institutions members admin community auth messaging; do
             (cd packages/"$pkg" && bun run typecheck) > .cache/lg06/types-contract-proof/typecheck-"$pkg".log 2>&1 || status=1
             tail -n 35 .cache/lg06/types-contract-proof/typecheck-"$pkg".log
           done
           exit "$status"
       - name: Conferir validadores HTTP e fixtures nas suítes reais
         run: |
-          (cd packages/core && bun test src/learning/skills-marking.test.ts)
-          (cd packages/api-gateway && bun test tests/unit/kids-access-policy.test.ts)
-          (cd packages/admin && bun test tests/section-skills.test.tsx)
+          (cd packages/core && bun test src/learning/skills-marking.test.ts tests/institutions-invitations.test.ts)
+          (cd packages/api-gateway && bun test tests/unit/kids-access-policy.test.ts tests/unit/institutions-config.test.ts)
+          (cd packages/admin && bun test tests/section-skills.test.tsx tests/institutions-bff.test.ts tests/institutions-screens.test.tsx tests/nav.test.ts)
           (cd packages/hub && bun test tests/integration/moderation-feedback.test.ts tests/integration/moderation.test.ts)
           (cd packages/members && bun test tests/integration/skills-marking.test.ts tests/integration/usage-time.test.ts)
+          (cd packages/community && bun test tests/institution-invitation.test.tsx)
+          (cd packages/institutions && bun test tests/application tests/unit tests/integration)
+          (cd packages/messaging && bun test tests/institutions-copy.test.ts)
       - name: Conferir migrations e isolamento em bancos descartáveis
         env:
           PGPASSWORD: postgres
@@ -67,7 +70,7 @@ jobs:
           import {createHash} from 'node:crypto';
           const files=["packages/members/src/interfaces/http/learning.dtos.ts","packages/admin/tests/section-skills.test.tsx","packages/core/src/learning/skills-marking.test.ts","packages/members/tests/db/learning-migrations.test.ts","packages/members/tests/integration/skills-marking.test.ts","packages/members/tests/integration/usage-time.test.ts","packages/hub/tests/fakes/in-memory.ts","packages/institutions/tests/db/isolation.test.ts","packages/api-gateway/tests/unit/kids-access-policy.test.ts"];
           const hashes=Object.fromEntries(files.map(p=>[p,createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));
-          fs.writeFileSync('.cache/lg06/types-contract-proof/receipt.json',JSON.stringify({workflow:Number(process.env.GITHUB_RUN_ID),workflowSource:process.env.GITHUB_SHA,fixSource:'ec352fada67fbc4716383099879373111902ed52',state:'TYPE_CONTRACTS_PASSED',sequentialPackages:6,hashes,productionChanged:false,localHeavyExecution:false},null,2));
+          fs.writeFileSync('.cache/lg06/types-contract-proof/receipt.json',JSON.stringify({workflow:Number(process.env.GITHUB_RUN_ID),workflowSource:process.env.GITHUB_SHA,fixSource:'b406ac8ebc6135246b3cc75c233ec4e837cd6a76',state:'TYPE_CONTRACTS_PASSED',sequentialPackages:9,hashes,productionChanged:false,localHeavyExecution:false},null,2));
           JS
       - uses: actions/upload-artifact@v4
         if: always()
