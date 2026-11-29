@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## LG07 — entrega da casca canônica no host (29/11/2026)
+
+lib/studio-classic-shell-host.ts é utilitário puro do HOST, sem React/Next/server-only. Usa
+buildClassicShellPage e classicShellUrlFromEnv do Core, que permanecem inalterados no perfil
+imutável do executor. classicShellUrlForHost escolhe o Worker para Chromium/Firefox e o mesmo
+caminho público /v1/classic-shell/1.html na própria origem para WebKit (também iOS). Não
+duplicar o script nem regenerar imagem Python por configuração do host. Header factory
+somente na regra exata de Next; a rota fina é pública, fora das APIs de conta, sem ler sessão,
+projeto ou corpo. GET/HEAD apenas, 404 desligada, origem pública TLS estrita. O jogo permanece
+opaco; URLs autorais continuam em outro site. Testes: studio-classic-shell-host.test.ts e
+classic-shell-csp.test.ts dos apps; aceite real publicado obrigatório.
+
+
 ## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.1 e 9.3). Só a área

@@ -2,14 +2,14 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  CLASSIC_SHELL_HOST_PATH,
-  classicShellHostHeaders,
-} from '@sistemazero/core/studio/classic-shell'
-import {
   studioPythonCspOrigins,
   withStudioPublishedProCsp,
   withStudioPythonCsp,
 } from '@sistemazero/core/studio/runtime-csp'
+import {
+  CLASSIC_SHELL_HOST_PATH,
+  classicShellHostHeaders,
+} from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import type { NextConfig } from 'next'
 
 // Raiz do MONOREPO: o file tracing do standalone precisa enxergar o workspace
