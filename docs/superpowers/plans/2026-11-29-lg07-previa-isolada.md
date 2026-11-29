@@ -12,7 +12,7 @@
 
 ## Situação atual
 
-Atualizado em 2026-11-29T16:37:28.495Z: A fonte 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2 está no CI canônico 46284221561 e preserva as entregas concorrentes recebidas até bfe1d98b7. A fonte anterior c4f4f76b0 aprovou os 12 grupos paralelos e falhou numa posição repetida da fixture de restauração. Correção ba43f5c79 mantém todas as asserções e exige o índice parcial real em qualquer ordem dos arquivos. Reprodução 46284113807 confirmou o 23505; a pasta Members corrigida passou 598/0 (95 skips padrão). Esse workflow auxiliar falhou depois por faltar Chromium1248 no preparo do Pensa; o CI canônico já contém a instalação. Sequência DB corrigida em 46284957392; tipos completos da fonte atual em 46284368509 e arte em 46284735282, em andamento. Cursos atuais e tipos do Palco passaram em 46284273202 (1186 testes, 21 skips padrão, zero falha). Candidata de produção 4ee6245d5 continua aprovada 13/13; LG07 desligada e nenhuma promoção iniciada. Publicação e aceites reais continuam obrigatórios.
+Atualizado em 2026-11-29T16:47:48.471Z: A fonte integrada 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2 está no CI canônico 46284221561. Provas dirigidas atuais concluídas no GitHub: 52 scripts de tipos (46284368509), sequência DB inteira com 1229 testes e Pensa nativo (46284957392), arte Pinta/Molda 3/3 (46284735282) e cursos/Palco 1186 testes (46284273202); zero falha nessas quatro rodadas, skips padrão registrados no QA. A fixture de restauração foi corrigida com posição livre e o índice parcial real, sem mudar serviço ou migration. Os workflows anteriores falhados continuam documentados como tais. Candidata de produção 4ee6245d5 aprovada em 13/13; campanhas e runtime idênticos à main na leitura de 16:45. LG07 ainda desligada em produção. Faltam CI integral, implantação e aceites reais de staging, promoção dos dois apps e aceite/limpeza finais. Nenhum processo pesado local.
 
 ## Restrições globais
 
@@ -268,3 +268,12 @@ O CI 46279748756 encerrou com 12 grupos paralelos aprovados e uma falha no DB Me
 ### Retomada canônica e preparo completo do executor — 2026-11-29T16:37:28.495Z
 
 A cópia exata da fixture inválida também estava em bfe1d98b7. Após prova 23505 isolada, sucessora 6062c44f2 enfileirada, ancestralidade integral e ausência de deployment de provedor, a validação 46282583753 foi encerrada; intenção/ACK privados preservados. A nova CI 46284221561 iniciou. A pasta DB Members passou 598/0 com o índice real; o workflow inteiro 46284113807 falhou depois porque o operador omitiu a revisão Chromium1248 do Pensa. Instalação copiada exatamente do passo canônico Preparar o Chromium exato do executor Pro fora da imagem; nova sequência completa 46284957392, sem alterar produto, deadline ou asserção. Novas cenas Meu Jeito/Palco recebidas motivam tipos 52/4 grupos e arte na fonte606; cursos/Palco passaram1186/0 com21 skips já definidos.
+
+### Provas dirigidas atuais concluídas — 2026-11-29T16:46:55.321Z
+
+Fonte 6062c44f2: todos os 52 scripts de tipos passaram em 46284368509 (quatro grupos, heap8GiB, mesmos checks). A sequência DB inteira passou em 46284957392: 1229 testes Bun e Pensa nativo1, zero falha, 100 skips padrão; Members598/0 com índice real garantido. Arte3/3 passou em 46284735282 e cursos/Palco em 46284273202 (1186/0,21 skips padrão). Todos são workflows concluídos com success na fonte atual. O workflow anterior 46284113807 segue falhado por omissão do Chromium exato no operador, embora Members já estivesse verde; não apagar esse resultado. CI canônico46284221561, implantação e aceites de endpoint/conta continuam obrigatórios, separados dessas provas dirigidas.
+
+
+### Tipos finais canônicos — 2026-11-29T17:28 UTC
+
+O CI canônico 46284221561 passou todas as etapas de banco, incluindo a restauração Members corrigida e o Pensa com API/PostgreSQL reais; o job geral está no typecheck final de todos os pacotes, sequencial e com 8 GiB, e os outros 12 grupos estão aprovados. A prova dirigida adicional de cenas compartilhadas passou 32/32 em 46286280769. Leitura somente de produção às 17:26 UTC confirmou Cenários aberto, Regiões ligadas e uma única distribuição Python ativa (2026-11-28-cenarios-1), catálogo 1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d. Publicação e aceites reais da LG07 ainda pendentes; nenhum processo pesado local.

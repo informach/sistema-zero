@@ -67,7 +67,21 @@
     "completeDatabases": 46284957392,
     "allPackageTypes": 46284368509,
     "artSlots": 46284735282,
-    "coursesAndPalco": 46284273202
+    "coursesAndPalco": 46284273202,
+    "sharedScenes": 46286280769
   },
-  "currentIntegrationQualificationStatus": "Canonical and current directed DB/types/art still running; do not treat queued/running proof as success"
+  "currentIntegrationQualificationStatus": "All current-source directed workflows passed: all52 types, exact complete DB sequence, art3/3, courses/Palco, sharedscenes32. Canonical CI remains mandatory: final all-package sequential types running; actual Stage deployment and account acceptance pending.",
+  "currentIntegrationProof": {
+    "typesScripts": 52,
+    "dbBunPassed": 1229,
+    "nativePensaPassed": 1,
+    "dbDefaultSkips": 100,
+    "artPassed": 3,
+    "coursesPassed": 1186,
+    "coursesDefaultSkips": 21,
+    "sharedScenesPassed": 32,
+    "failures": 0,
+    "hostedAppsQualifiedHere": false,
+    "localHeavyExecution": false
+  }
 }
