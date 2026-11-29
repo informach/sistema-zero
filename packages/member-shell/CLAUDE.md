@@ -51,7 +51,8 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
   `MOLDA_LESSON_GLB_MAX_BYTES` (600 KB, porque ele vai para o projeto do Estúdio da aula seguinte),
   medido por `lib/molda-lesson-glb.ts` (o `exportLoadedSceneForStudio` do "Trazer do Molda", com o
   aceite automático do `needs-review` pelo token). Corpo `{scene, message?, messageSpoken?,
-  fingerprint}` (`moldaContentFingerprint`). Recusa `VALIDATION_ERROR` mostra a frase do members só
+  fingerprint}` (`moldaContentFingerprint`, import direto de
+  `@sistemazero/core/creations/molda-content-fingerprint`). Recusa `VALIDATION_ERROR` mostra a frase do members só
   quando ela fala com a criança (`O modelo…`/`Atualize a página`); o resto vira `molda.recusado`.
 - **Sem a trava da Jornada** (`toolAccess`): a faixa é a do professor (`allowTools`).
 - **Vaga de arte 3D**: `ArtSlotView.assetKind`; `loadLessonArt` converte `model3d` com

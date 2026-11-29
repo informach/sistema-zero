@@ -15,7 +15,7 @@
  * faixa do professor (`allowTools`).
  */
 
-import { moldaContentFingerprint } from '@sistemazero/core/creations'
+import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'

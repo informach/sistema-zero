@@ -46,7 +46,7 @@ export async function sha256Hex(text: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-/** Studio v1/v2, Pinta v1 and Molda v1. Versions describe the hashing rule, not the document format. */
+/** Studio v1/v2 and Pinta v1. Versions describe the hashing rule, not the document format. */
 export const CONTENT_FINGERPRINT_PATTERN = /^v[12]:[a-f0-9]{64}$/
 
 export function isContentFingerprint(value: unknown): value is string {
@@ -175,22 +175,4 @@ export async function pintaContentFingerprint(wireAsset: unknown): Promise<strin
     if (!PINTA_IDENTITY_FIELDS.has(key)) content[key] = value
   }
   return `v1:${await sha256Hex(canonicalJson({ v: 1, pinta: content }))}`
-}
-
-/** Campos do modelo 3D que não são o modelo: quem é, quando foi mexido e a foto da galeria. */
-const MOLDA_IDENTITY_FIELDS = new Set(['id', 'name', 'createdAt', 'updatedAt', 'thumb'])
-
-/**
- * A impressão de um modelo do Molda no formato de transporte (o `sceneToJson` de
- * `@sistemazero/molda/scene-document`, 29/11/2026). Renomear, abrir de novo ou a foto da galeria
- * mudar não pede reenvio; mexer numa peça, numa pintura ou num movimento, sim. Só documentos da
- * geração 2 (`formatVersion: 2`): outro formato não tem impressão comparável.
- */
-export async function moldaContentFingerprint(sceneJson: unknown): Promise<string | null> {
-  if (!record(sceneJson) || sceneJson.formatVersion !== 2 || !canHash()) return null
-  const content: Record<string, unknown> = {}
-  for (const [key, value] of Object.entries(sceneJson)) {
-    if (!MOLDA_IDENTITY_FIELDS.has(key)) content[key] = value
-  }
-  return `v1:${await sha256Hex(canonicalJson({ v: 1, molda: content }))}`
 }

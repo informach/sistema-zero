@@ -1,6 +1,6 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-Estado em 2026-11-29T11:54:00.543Z: **candidata de produção aprovada 13/13; integração de staging bloqueada por três erros de tipos em dois testes preexistentes de Instituições; LG07 ainda desligada em produção**. Correção mínima preparada sobre a sucessora concorrente, com provas dirigidas/CI completo pendentes. Nenhuma imagem nova LG07 foi publicada.
+Estado em 2026-11-29T13:14:12.578Z: **telas Molda recebidas; integração 6322ad49a aprovada nos dez grupos dirigidos de perfil/consumidores e tipos (GitHub 46265669279). Candidata LG07 4ee6245d5 aprovada 13/13. CI canônico integral, publicação e aceites ainda pendentes; produção LG07 desligada e Python preservado.**
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -89,3 +89,25 @@ A reabertura sem dados locais usará contextos próprios, sem copiar IndexedDB/l
 ## Retomada corretiva da integração
 
 A falha 46252401040 pertence às fixtures de Instituições, não à candidata LG07. PendingEnrollmentPatch exige codeId e childName; a fixture agora fornece o código real da inscrição e um nome de tentativa, mantendo as negativas por instituição/conta e a conferência de que a criança ficou intacta. A lista de cabeçalhos recusados recebe Record<string, string>[] explícito, sem relaxar o contrato ou fazer cast. Correção só da integração sobre 3d321857c; contrato, código produtivo, autorização e SQL intactos. Typecheck dirigido vermelho/verde, testes HTTP existentes e isolamento Postgres descartável serão executados no GitHub antes do CI integral da sucessora. Nenhum processo pesado local.
+
+A prova dirigida [46259650416](https://github.com/informach/sistema-zero/actions/runs/46259650416) concluiu com sucesso: três erros reproduzidos na fonte anterior, typecheck corrigido e 32 testes HTTP/Postgres aprovados, zero falha. Outra asserção da entrega concorrente impedia o build Kids (job 141334437578 de 46253036145, TS2531 em conta-planos.test.tsx:325): a normalização do texto agora guarda o retorno nulo e mantém a comparação exata. Função produtiva e réguas de compra intactas; validação Kids dirigida e CI integral da fonte final ainda pendentes. Curso A Tartaruga recebido em a9fcfe12d preservado na integração; não promovido por esta etapa a produção.
+
+## Fonte final retomada — 2026-11-29T12:09:18.459Z
+
+Integração 9dccdc991f79f83b5c7e178854d64a1c006738ea, CI 46260669589 (tentativa 1). Preserva integralmente a fonte concorrente 3d321857c, o curso A Tartaruga de a9fcfe12d e o bloco de aula Molda de f24bdf0c9. Somente staging recebe essas entregas. Candidata de produção 4ee6245d5 continua aprovada 13/13, sem diferença em runtime/Core src/studio, Funnel/Referrals ou Instituições. A prova Kids [46260246880](https://github.com/informach/sistema-zero/actions/runs/46260246880), job 141338024312, aprovou typecheck completo e 22 testes, zero falha. A validação 46253036145, já inelegível para deploy por falha comprovada, foi encerrada após conferir ancestralidade e provas dirigidas; intenção/ACK privados. Nenhum deployment foi cancelado. Aguarda-se CI integral e publicação da fonte final, sem alegar equivalência a aceite publicado.
+
+## Fronteira do módulo Molda e Python
+
+[46261388975](https://github.com/informach/sistema-zero/actions/runs/46261388975): substituir só a coleção global por array não preservou o contrato; hipótese descartada, nenhum produto alterado por esse experimento. [46261656554](https://github.com/informach/sistema-zero/actions/runs/46261656554): restaurar somente content-fingerprint.ts aos bytes anteriores fez passar todo check:validation-profile, sem regeneração. Isso comprovou a fronteira do acoplamento.
+
+Correção real a3fc0c6b2ce86c555270d675caad8e195048d7c3, sobre 40bff7974 (lote 16 preservado): a função Molda tem uma única implementação em creations/molda-content-fingerprint.ts, subpath próprio, reaproveitando canonicalJson/sha256Hex. O módulo Studio/Pinta fica no blob exato anterior; nenhum arquivo gerado, critério ou imagem alterado. Atualizados consumidor de teste e documentação. A validação dirigida da fonte real e os tipos de 11 pacotes afetados rodam em runners separados antes de retomar o CI integral. Não equivale ainda a qualificação de staging/publicação.
+
+## Dependência externa confirmada
+
+A usuária confirmou que outra sessão ainda conclui as telas do bloco Molda. Os erros de conformidade Admin/Kids e mapa do estado MOLDA_GATE_NOT_SUBMITTED pertencem a essa frente; não foram escondidos nem implementados em duplicidade. A candidata de produção LG07 permanece 4ee6245d5, aprovada 13/13. A integração corretiva b121159a4 fica disponível em branch própria, aguardando as telas antes do CI/publicação.
+
+[46262650629](https://github.com/informach/sistema-zero/actions/runs/46262650629): Institutions job 141345573981 aprovou typecheck e 80 testes HTTP/SQL; Funnel 141345573728 aprovou Astro/typecheck e 45 testes de troca/ciclo. O workflow como um todo ficou vermelho por um probe de import no contexto errado; perfil/contratos exatos e 18 fingerprints já passaram. [Probe separado 46262974560](https://github.com/informach/sistema-zero/actions/runs/46262974560), job 141346573213, aprovado a partir do consumidor member-shell que declara Core; nova função tem um único ponto de importação. Sem novas imagens ou arquivos gerados. Fixture Kids final anotada com ReturnType do simulador: [46263158242](https://github.com/informach/sistema-zero/actions/runs/46263158242), job 141347145421, 16/16 e zero falha. O typecheck do pacote continua pendente das telas Molda; não tratar a prova isolada como aprovação do pacote.
+
+## Integração das telas recebida
+
+Fonte 6322ad49a664a794ac39ee158583ce33f347b99a preserva até fffc5d54b, incluindo Admin/comunidades Molda e os cursos extras. Único conflito: anotação de uma fixture de cortesia; adotado o ajuste equivalente da sessão responsável. Três imports dos consumidores Molda passam ao módulo específico, sem duplicar a implementação ou mexer no contrato gerado. Qualificação dirigida e CI integral/publicação ainda pendentes; nenhum aceite global presumido pela simples chegada do código.

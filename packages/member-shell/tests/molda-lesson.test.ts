@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test'
-import { moldaContentFingerprint } from '@sistemazero/core/creations'
+import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
 import type { Project } from '@sistemazero/studio'
 import {
   type MoldaLessonStore,

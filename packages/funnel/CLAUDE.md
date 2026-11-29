@@ -2121,3 +2121,11 @@ posterior usa evento separado e encaminha `billingPeriod` ao Members sem repetir
 financeiro. Renovação de comprador já pago não refaz aquisição/boas-vindas. `paidAt` é
 preservado e o período antigo nunca é calculado a partir da data tardia do pagamento.
 Deploy consumidor primeiro: Members, depois Funnel, só então produtor Payments.
+
+## Tipos do retorno da trava de schedulePlanChange (integração LG07, 29/11/2026)
+
+O callback da trava declara Promise<{row: PlanChangeRow} | {conflict: string | null}>.
+A inferência dos objetos de retorno introduzia row opcional no ramo conflict: testar só a
+presença da chave não estreitava seu valor. A união explícita mantém o percurso e os erros
+existentes, sem casts, nova chamada ou alteração de cobrança. Qualificar Astro/typecheck e
+family-plan-change no GitHub; a candidata LG07 de produção não inclui este código comercial.
