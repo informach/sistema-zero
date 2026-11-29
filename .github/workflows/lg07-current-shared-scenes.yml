@@ -1,0 +1,31 @@
+name: LG07 current shared scene regression
+on:
+  push:
+    branches:
+      - ops/lg07-institutions-types-20261129
+    paths:
+      - .github/workflows/lg07-current-shared-scenes.yml
+permissions:
+  contents: read
+jobs:
+  shared-scenes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: bun install --frozen-lockfile
+      - name: Actual changed shared scene tests with canonical assertions
+        working-directory: packages/member-shell
+        run: bun test tests/quiz-cenas-do-manifesto.test.ts
+          tests/quiz-jeito-scene.test.tsx tests/scene-figures.test.tsx
+          tests/scene-livre-jeito-folha-quadros.test.tsx
+      - run: git diff --exit-code
