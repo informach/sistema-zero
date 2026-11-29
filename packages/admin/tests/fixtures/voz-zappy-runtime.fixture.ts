@@ -91,7 +91,9 @@ test('retoma após 429 e reaproveita somente os áudios confirmados no cache', a
     }
     return mp3()
   })
-  spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => originalFetch(endpoint, init))
+  spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) =>
+    originalFetch(endpoint, init),
+  )
   const input = [speech('Primeira frase.'), speech('Segunda frase.')]
   const first = await gerarVozes(input)
   expect(first.geradas).toBe(1)
@@ -109,7 +111,9 @@ test('recusa falha total de síntese em vez de devolver geração pronta', async
   const endpoint = provider(() =>
     Response.json({ detail: 'concurrent_limit_exceeded' }, { status: 429 }),
   )
-  spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) => originalFetch(endpoint, init))
+  spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) =>
+    originalFetch(endpoint, init),
+  )
   await expect(gerarVozes([speech('Falha sem áudio.')])).rejects.toThrow(
     'Nenhuma frase pôde ser gerada',
   )
