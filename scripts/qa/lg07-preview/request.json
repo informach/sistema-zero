@@ -1,6 +1,6 @@
 {
   "target": "staging",
-  "candidateSource": "5869f91dedc1848db055234022e7a36938d7d6fd",
+  "candidateSource": "2b302de1a7801ffcbc14bbe3fa526fc3bf570eb6",
   "environments": {
     "staging": {
       "runtime": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
