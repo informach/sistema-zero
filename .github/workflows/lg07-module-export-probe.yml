@@ -1,0 +1,33 @@
+name: LG07 — import público único do fingerprint Molda
+on:
+  push:
+    branches: [ops/lg07-institutions-types-20261129]
+    paths: [.github/workflows/lg07-module-export-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    name: declared-consumer-module-export
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 29c1113f88dc1261cb92bce89f723416b533388e
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Resolver o subpath a partir de dependente declarado
+        working-directory: packages/member-shell
+        shell: bash
+        run: |
+          bun -e '
+          const manifest = await Bun.file("package.json").json();
+          if (manifest.dependencies?.["@sistemazero/core"] !== "workspace:*") throw new Error("Consumidor sem dependência Core");
+          const module = await import("@sistemazero/core/creations/molda-content-fingerprint");
+          if (typeof module.moldaContentFingerprint !== "function") throw new Error("Subpath ausente");
+          const shared = await import("@sistemazero/core/creations");
+          if ("moldaContentFingerprint" in shared) throw new Error("Cálculo Molda ainda exportado no barrel compartilhado");
+          console.log(JSON.stringify({status:"MODULE_EXPORT_PROBE_PASSED",singleImplementation:true,consumer:manifest.name}));
+          '
