@@ -442,6 +442,21 @@ jobs:
           INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
           INSTITUTIONS_TEST_DATABASE_REQUIRED: "1"
 
+      # Revisão dos lotes1–19: bancos separados para locks de mural e fontes Auth.
+      # O teste geral sem essas URLs não comprova SQL e concorrência.
+      - name: Criar bancos descartáveis da revisão Famílias e Escolas
+        run: |
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE auth_review_ci"
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE hub_review_ci"
+
+      - name: Fontes institucionais e moderação no PostgreSQL
+        run: |
+          bun test --cwd packages/auth tests/db/institution-links.test.ts
+          bun test --cwd packages/hub tests/db/moderation-wall-races.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/auth_review_ci
+          HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+
       - name: Migração do preço anual (Postgres isolado)
         working-directory: packages/catalog
         run: bun test tests/application/annual-price-migration.db.test.ts
@@ -1247,6 +1262,16 @@ jobs:
             done
             RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$GITHUB_SHA"
           }
+
+          # Corte institucional: retirar a borda que aceita as mutações S2S antigas ANTES
+          # da migração Auth. O produtor antigo recebe indisponibilidade e pode repetir;
+          # não consegue recriar autoridade sem fonte durante a troca. Institutions novo
+          # só entra na onda restante, depois de Auth/Members estarem verificados.
+          if [ -n "${WANT[institutions]:-}" ] && [ -n "${WANT[auth]:-}" ] && [ -n "${WANT[api-gateway]:-}" ]; then
+            disparar api-gateway
+            esperar api-gateway
+            unset 'WANT[api-gateway]' 'DEP[api-gateway]'
+          fi
 
           # O wrapper é a barreira canônica: migrations/V0 -> Auth novo e antigos
           # REMOVED -> captura/baseline/V1. /readyz sozinho não libera os apps.

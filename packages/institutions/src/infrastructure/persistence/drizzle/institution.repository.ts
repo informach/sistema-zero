@@ -30,6 +30,7 @@ import type {
   MuralToggleResult,
 } from '../../../domain/mural'
 import type { Database } from './db'
+import { endIdentityIntents } from './identity-intent-transitions'
 import { isUniqueViolation } from './pg-errors'
 import { enrollments, institutionCodes, institutions, invitations, staffEntries } from './schema'
 import { type Transaction, withInstitution, withStaff } from './tenant'
@@ -555,6 +556,7 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
         .set({ tokenHash, expiresAt })
         .where(and(eq(invitations.id, invitationId), eq(invitations.status, 'pending')))
         .returning()
+      if (row) await endIdentityIntents(tx, 'invitation', row.id)
       return row ? invitationRecord(row) : null
     })
   }
@@ -566,6 +568,7 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
         .set({ status: 'revoked' })
         .where(and(eq(invitations.id, invitationId), eq(invitations.status, 'pending')))
         .returning()
+      if (row) await endIdentityIntents(tx, 'invitation', row.id)
       return row ? invitationRecord(row) : null
     })
   }
@@ -604,6 +607,7 @@ export class DrizzleTenantInstitutionRepository implements TenantInstitutionRepo
         .set({ status: 'ended', endedAt })
         .where(and(eq(invitations.id, invitationId), eq(invitations.status, 'accepted')))
         .returning()
+      if (row) await endIdentityIntents(tx, 'invitation', row.id)
       return row ? invitationRecord(row) : null
     })
   }

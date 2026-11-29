@@ -1,8 +1,4 @@
-import {
-  INSTITUTION_GRADES,
-  INSTITUTION_KINDS,
-  INSTITUTION_LINK_ROLES,
-} from '@sistemazero/core/institutions'
+import { INSTITUTION_LINK_ROLES } from '@sistemazero/core/institutions'
 import { t } from 'elysia'
 import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../domain/institution-links/institution-link'
 import { USER_ROLES } from '../../domain/user/user.role'
@@ -327,22 +323,6 @@ export const ExitProfileSessionBody = t.Object({
 const literals = <T extends string>(values: readonly T[]) =>
   t.Union(values.map((v) => t.Literal(v)))
 const INSTITUTION_LINK_UUID = t.String({ pattern: UUID_PATTERN })
-
-/** Corpo de `POST /auth/internal/institution-links` (gravar: cria ou atualiza o não encerrado). */
-export const SaveInstitutionLinkBody = t.Object({
-  subjectId: INSTITUTION_LINK_UUID,
-  subjectKind: literals(INSTITUTION_LINK_SUBJECT_KINDS),
-  institutionId: INSTITUTION_LINK_UUID,
-  institutionKind: literals(INSTITUTION_KINDS),
-  role: literals(INSTITUTION_LINK_ROLES),
-  grade: t.Optional(t.Union([literals(INSTITUTION_GRADES), t.Null()])),
-  status: t.Optional(literals(['pending', 'active'] as const)),
-  startsAt: t.Optional(t.Union([t.String({ format: 'date-time' }), t.Null()])),
-  endsAt: t.Optional(t.Union([t.String({ format: 'date-time' }), t.Null()])),
-})
-
-/** Params de `POST /auth/internal/institution-links/:id/end`. */
-export const InstitutionLinkIdParams = t.Object({ id: INSTITUTION_LINK_UUID })
 
 /** Query de `GET /auth/internal/institution-links/check`. */
 export const CheckInstitutionLinkQuery = t.Object({

@@ -11,6 +11,7 @@ import {
   InMemoryStaffRepository,
   silentLogger,
 } from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 // Rotas do lote 14 por `app.handle` (contrato em docs/familias-e-escolas/contratos/lote-14-codigo.md).
 const TOKEN = 'token-interno-de-teste-123'
@@ -29,6 +30,7 @@ async function montar(opts: { internalToken?: string } = { internalToken: TOKEN 
     logger: silentLogger,
     service: new InstitutionAdminService(staff),
     people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(invitations, gateway, clock),
       tenant: (id) => invitations.tenant(id),
       lookup: invitations,
       gateway,
@@ -36,6 +38,7 @@ async function montar(opts: { internalToken?: string } = { internalToken: TOKEN 
       logger: silentLogger,
     }),
     enrollments: new InstitutionEnrollmentService({
+      identity: inMemoryIdentity(store, gateway, clock),
       repo: store,
       tenant: (id) => store.tenant(id),
       gateway,
@@ -279,7 +282,12 @@ describe('a família', () => {
       'POST',
       `/institutions/enrollments/${enrollment.id}/child`,
       familia(),
-      { profileId: maya },
+      {
+        profileId: maya,
+        responsible: true,
+        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
+        authorizationContext: 'a'.repeat(64),
+      },
     )
     expect([escolha.status, await codigo(escolha)]).toEqual([409, 'ENROLLMENT_UNAVAILABLE'])
     const fim = await call(

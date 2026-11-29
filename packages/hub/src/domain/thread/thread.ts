@@ -86,8 +86,8 @@ export interface Comment {
   /** Perfil do autor é PÚBLICO (opt-in dos pais, snapshot) — o nome vira link. */
   authorPublic: boolean
   /**
-   * Escondido pela troca de mural do post (lote 17): não é moderação, não aparece em "Avisos da
-   * equipe" e não aceita pedido de revisão.
+   * Separado de sua origem por troca de mural. Bloqueia republicação/edição; comentários que
+   * já tinham moderação preservam motivo e recurso, sem poder voltar ao ar no outro contexto.
    */
   hiddenByMove: boolean
   createdAt: Date

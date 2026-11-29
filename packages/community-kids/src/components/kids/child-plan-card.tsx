@@ -1,6 +1,7 @@
 import {
   type ChildPlanCardView,
   childPlanCardTexts,
+  type InstitutionLinkClaim,
   isInstitutionAreaKind,
 } from '@sistemazero/core/institutions'
 import { ArrowRight, HeartHandshake } from 'lucide-react'
@@ -27,7 +28,7 @@ export function readsChildPlans(
   session:
     | {
         activeProfile?: unknown
-        institutions?: readonly { k: string; r: string }[] | undefined
+        institutions?: readonly InstitutionLinkClaim[] | undefined
       }
     | null
     | undefined,

@@ -1,4 +1,4 @@
-import type { InstitutionGrade } from '@sistemazero/core/institutions'
+import type { InstitutionGrade, InstitutionKind } from '@sistemazero/core/institutions'
 import type { CursorPos } from '../../application/cursor'
 import type { Comment, ContentStatus, Thread, ThreadStudioMeta } from '../thread/thread'
 import type { ShowcasePublishedArgs } from './members-gateway.port'
@@ -9,6 +9,17 @@ import type {
 } from './studio-reservation-repository.port'
 
 export type ContentTransitionOutcome = 'updated' | 'not_found' | 'invalid_state'
+
+/** Contexto já autorizado pelo serviço; revalidado com o post travado, nunca pelo navegador. */
+export type ContentMutationScope =
+  | { kind: 'channel'; channelId: string }
+  | { kind: 'space'; spaceId: string }
+  | {
+      kind: 'institution'
+      institutionId: string
+      institutionKind: InstitutionKind
+      channelId: string
+    }
 
 export interface CreateThreadInput {
   id: string
@@ -86,6 +97,7 @@ export interface MoveShowcaseThreadInput {
 
 /** Atualização do post de vitrine pela própria criança (republicar o mesmo projeto). */
 export interface UpdateShowcaseThreadInput {
+  expectedChannelId: string
   authorId: string
   sourceKey: string
   playId: string
@@ -101,6 +113,8 @@ export interface UpdateShowcaseThreadInput {
 export interface CreateCommentInput {
   id: string
   threadId: string
+  expectedChannelId: string
+  allowLocked: boolean
   authorId: string
   /** Conta do responsável (snapshot) — chave de coorte p/ a recompensa dada na aprovação. */
   authorAccountId: string | null
@@ -315,6 +329,7 @@ export interface ThreadRepository {
     fromStatuses: readonly ContentStatus[],
     now: Date,
     bumpActivity?: boolean,
+    scope?: ContentMutationScope,
   ): Promise<ContentTransitionOutcome>
   /** Fixar/desafixar tópico. */
   setThreadPinned(id: string, pinned: boolean): Promise<boolean>
@@ -329,6 +344,7 @@ export interface ThreadRepository {
     status: ContentStatus,
     fromStatuses: readonly ContentStatus[],
     now: Date,
+    scope?: ContentMutationScope,
   ): Promise<ContentTransitionOutcome>
 
   /** Cria o comentário E (mesma transação) incrementa commentCount + lastActivityAt do tópico. */
@@ -338,5 +354,5 @@ export interface ThreadRepository {
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }>
-  updateComment(comment: Comment): Promise<boolean>
+  updateComment(comment: Comment, expectedChannelId: string): Promise<boolean>
 }

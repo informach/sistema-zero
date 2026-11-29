@@ -356,7 +356,12 @@ export class ModerationService {
     if (!thread || !(await this.inInstitutionWall(thread.channelId, moderator)))
       throw new ThreadNotFoundError()
     this.assertThreadTransition(
-      await this.threads.setThreadStatus(id, 'hidden', ['visible'], this.clock()),
+      await this.threads.setThreadStatus(id, 'hidden', ['visible'], this.clock(), false, {
+        kind: 'institution',
+        institutionId: moderator.institutionId,
+        institutionKind: moderator.kind,
+        channelId: thread.channelId,
+      }),
     )
     await this.log('hide', moderator.userId, id)
     await this.afterRemoval('thread', id, moderator.userId, reason, false, 'instituicao')
@@ -373,7 +378,12 @@ export class ModerationService {
     if (!thread || !(await this.inInstitutionWall(thread.channelId, moderator)))
       throw new CommentNotFoundError()
     this.assertCommentTransition(
-      await this.threads.setCommentStatus(id, 'hidden', ['visible'], this.clock()),
+      await this.threads.setCommentStatus(id, 'hidden', ['visible'], this.clock(), {
+        kind: 'institution',
+        institutionId: moderator.institutionId,
+        institutionKind: moderator.kind,
+        channelId: thread.channelId,
+      }),
     )
     await this.log('hide', moderator.userId, id)
     await this.afterRemoval('comment', id, moderator.userId, reason, false, 'instituicao')
@@ -448,12 +458,14 @@ export class ModerationService {
               ['hidden', 'rejected'],
               now,
               neverPublished,
+              { kind: 'space', spaceId: appeal.spaceId },
             )
           : await this.threads.setCommentStatus(
               appeal.targetId,
               'visible',
               ['hidden', 'rejected'],
               now,
+              { kind: 'space', spaceId: appeal.spaceId },
             )
       if (outcome !== 'updated') {
         // O conteúdo mudou entre a conferência e a decisão (foi apagado): o pedido fica negado.

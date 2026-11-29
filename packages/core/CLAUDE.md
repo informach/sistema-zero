@@ -1420,3 +1420,7 @@ Acréscimos não usados também mudam composição/minificação, como demonstro
 reutiliza canonicalJson/sha256Hex; mantém v1 e a exclusão de id/nome/datas/miniatura. O teste de
 Envio em dia importa a função pelo arquivo próprio. Qualificar perfil sem regeneração e as
 impressões digitais no GitHub; não excluir entradas da assinatura nem trocar imagem por acaso.
+
+### Identidade institucional versionada (revisão 001, 29/11/2026)
+
+`institutions/identity-sync.ts` exporta os schemas `InstitutionIdentityCommand`, `InstitutionIdentityReceipt` e a prévia `EnrollmentChildAuthorizationPreview`. Referência estável identifica origem e sujeito; versões positivas de inteiro PostgreSQL controlam `prepared|active|ended`. Preparação não significa autorização; tombstone vence versões antigas. Auth possui o ledger e a projeção; Institutions possui a confirmação canônica e sua fila de entregas. Não derivar autoridade de um convite pendente ou da mera criação de perfil.

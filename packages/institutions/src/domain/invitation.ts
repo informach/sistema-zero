@@ -1,6 +1,4 @@
 import {
-  type InstitutionGrade,
-  type InstitutionKind,
   type InstitutionPersonView,
   type InstitutionStaffRole,
   type InstitutionStatus,
@@ -9,6 +7,7 @@ import {
   institutionReceivesPeople,
   maskInvitationEmail,
 } from '@sistemazero/core/institutions'
+import type { IdentityGateway } from './identity-sync'
 import type { InvitationRecord } from './institution'
 
 // Convites, pessoas e aceite (Famílias e Escolas, lote 11). Contrato das rotas, tipos e erros em
@@ -97,16 +96,7 @@ export interface SendEmailInput {
  * O que o serviço chama pela borda (HMAC de consumidor `institutions`): os vínculos e os perfis do
  * auth e o e-mail do Messaging. Rede e tempo esgotado nunca lançam: viram 502/504 no `status`.
  */
-export interface InstitutionsGateway {
-  /** `POST /auth/internal/institution-links`: grava (ou regrava) o vínculo ATIVO da conta. */
-  saveStaffLink(input: {
-    userId: string
-    institutionId: string
-    institutionKind: InstitutionKind
-    role: InstitutionStaffRole
-  }): Promise<GatewayResult>
-  /** `POST /auth/internal/institution-links/:id/end`: encerra (idempotente; 404 = não existe). */
-  endLink(linkId: string): Promise<GatewayResult>
+export interface InstitutionsGateway extends IdentityGateway {
   /** `POST /messaging/send`, sempre e-mail. */
   sendEmail(input: SendEmailInput, idempotencyKey: string): Promise<GatewayResult>
   /**
@@ -123,16 +113,6 @@ export interface InstitutionsGateway {
     accountId: string
     name: string
     birthDate: string | null
-  }): Promise<GatewayResult>
-  /**
-   * Lote 14. `POST /auth/internal/institution-links`: o vínculo ATIVO do ALUNO (sujeito `profile`,
-   * papel `aluno`; o ano escolar só na escola). Idempotente como o da equipe.
-   */
-  saveStudentLink(input: {
-    profileId: string
-    institutionId: string
-    institutionKind: InstitutionKind
-    grade: InstitutionGrade | null
   }): Promise<GatewayResult>
   /**
    * Lote 16. `POST /members/webhooks/grant-manual` (modo `offer`, a oferta do plano pelo código
@@ -212,22 +192,6 @@ export interface LessonEvidenceCall {
 
 export function isSuccess(result: GatewayResult): boolean {
   return result.status >= 200 && result.status < 300
-}
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-/**
- * O vínculo na resposta do auth (`{ link: { id }, created }`; 201 criou, 200 atualizou o aberto do
- * mesmo par conta, instituição e papel), ou `null`. `created` diz se ESTE pedido o criou: só então
- * o aceite pode encerrá-lo numa corrida (o atualizado pode ser de outro convite aceito).
- */
-export function savedLinkFrom(result: GatewayResult): { id: string; created: boolean } | null {
-  if (!isSuccess(result)) return null
-  const body = result.body as { link?: { id?: unknown }; created?: unknown } | null
-  const id = body?.link?.id
-  if (typeof id !== 'string' || !UUID.test(id)) return null
-  const created = typeof body?.created === 'boolean' ? body.created : result.status === 201
-  return { id: id.toLowerCase(), created }
 }
 
 function isExpired(invitation: InvitationRecord, now: Date): boolean {

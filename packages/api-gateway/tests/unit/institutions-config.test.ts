@@ -141,8 +141,7 @@ describe('Instituições no gateway', () => {
       hmacSecret: HMAC_SECRET,
       allowedCidrs: ['0.0.0.0/0', '::/0'],
       allowedRouteIds: [
-        'auth-internal-institution-links-save',
-        'auth-internal-institution-links-end',
+        'auth-internal-institution-link-sources-apply',
         'auth-internal-institution-links-check',
         'auth-internal-profiles-create',
         'auth-internal-profiles-ownership',
@@ -301,11 +300,10 @@ describe('Instituições no gateway', () => {
   test('as rotas internas de vínculo do auth: HMAC só do institutions, token interno do auth', () => {
     const registry = registroComReais()
     for (const [metodo, caminho, id] of [
-      ['POST', '/auth/internal/institution-links', 'auth-internal-institution-links-save'],
       [
         'POST',
-        `/auth/internal/institution-links/${VINCULO}/end`,
-        'auth-internal-institution-links-end',
+        '/auth/internal/institution-link-sources/apply',
+        'auth-internal-institution-link-sources-apply',
       ],
       ['GET', '/auth/internal/institution-links/check', 'auth-internal-institution-links-check'],
     ] as const) {
@@ -1248,7 +1246,7 @@ describe('Instituições no gateway', () => {
       `${base}/${ID}/invitations`,
       '/institutions/invitations/lookup',
       '/institutions/invitations/accept',
-      '/auth/internal/institution-links',
+      '/auth/internal/institution-link-sources/apply',
     ]) {
       for (const metodo of ['GET', 'POST']) {
         expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
@@ -1452,7 +1450,7 @@ describe('Instituições na requisição', () => {
     const gravar = await assinado(
       'institutions',
       HMAC_SECRET,
-      '/auth/internal/institution-links',
+      '/auth/internal/institution-link-sources/apply',
       corpo,
     )
     expect(gravar.status).toBe(200)
@@ -1463,7 +1461,7 @@ describe('Instituições na requisição', () => {
     const encerrar = await assinado(
       'institutions',
       HMAC_SECRET,
-      `/auth/internal/institution-links/${VINCULO}/end`,
+      '/auth/internal/institution-link-sources/apply',
       '{}',
     )
     expect(encerrar.status).toBe(200)
@@ -1483,7 +1481,7 @@ describe('Instituições na requisição', () => {
     const outro = await assinado(
       'outro',
       OUTRO_CONSUMIDOR,
-      '/auth/internal/institution-links',
+      '/auth/internal/institution-link-sources/apply',
       corpo,
     )
     expect(outro.status).toBe(403)

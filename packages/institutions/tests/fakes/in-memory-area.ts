@@ -38,6 +38,7 @@ import {
   FakeEvidenceWorld,
   recordingLogger,
 } from './in-memory-assignments'
+import { inMemoryIdentity } from './in-memory-identity'
 
 // Falsos do lote 19 (seção 15.3 do contrato `lote-19-area.md`): a área sobre as lojas de sempre
 // (`in-memory.ts`: instituições, códigos, entradas da equipe, convites e inscrições com os CHECKs)
@@ -626,6 +627,7 @@ export function areaHarness(startIso = '2026-11-25T15:00:00.000Z') {
   const log = recordingLogger()
   const syncs: string[] = []
   const people = new InstitutionPeopleService({
+    identity: inMemoryIdentity(area.invitations, gateway, clock.now),
     tenant: (institutionId) => area.invitations.tenant(institutionId),
     lookup: area.invitations,
     gateway,
@@ -634,6 +636,7 @@ export function areaHarness(startIso = '2026-11-25T15:00:00.000Z') {
     clock: clock.now,
   })
   const enrollments = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(area.enrollments, gateway, clock.now),
     repo: area.enrollments,
     tenant: (institutionId) => area.enrollments.tenant(institutionId),
     gateway,

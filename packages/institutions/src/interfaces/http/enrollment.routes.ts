@@ -100,14 +100,25 @@ export function enrollmentRoutes(deps: {
     }))
     .post(
       '/enrollments/:id/child',
-      async ({ params, body, headers }) => ({
-        enrollment: await deps.enrollments.chooseChild(
-          params.id,
-          body,
-          familyAccount(headers, { write: true }),
-        ),
-      }),
-      { body: t.Object({ profileId: uuid }) },
+      async ({ params, body, headers }) => {
+        const account = familyAccount(headers, { write: true })
+        if ('preview' in body)
+          return {
+            preview: await deps.enrollments.childAuthorization(params.id, body.profileId, account),
+          }
+        return { enrollment: await deps.enrollments.chooseChild(params.id, body, account) }
+      },
+      {
+        body: t.Union([
+          t.Object({ profileId: uuid, preview: t.Literal(true) }),
+          t.Object({
+            profileId: uuid,
+            authorizationVersion: t.String({ maxLength: 64 }),
+            authorizationContext: t.String({ pattern: '^[0-9a-f]{64}$' }),
+            responsible: t.Literal(true),
+          }),
+        ]),
+      },
     )
     .post(
       '/enrollments/:id/end',

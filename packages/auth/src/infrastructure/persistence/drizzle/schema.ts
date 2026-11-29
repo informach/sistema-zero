@@ -618,6 +618,37 @@ export const institutionLinks = auth.table(
   ],
 )
 
+/** Recibos e tombstones por origem. Não são apagados quando termina o vínculo agregado. */
+export const institutionLinkSources = auth.table(
+  'institution_link_sources',
+  {
+    sourceRef: text('source_ref').primaryKey(),
+    version: integer('version').notNull(),
+    state: text('state', { enum: ['prepared', 'active', 'ended'] }).notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectKind: text('subject_kind', { enum: INSTITUTION_LINK_SUBJECT_KINDS }).notNull(),
+    institutionId: uuid('institution_id').notNull(),
+    institutionKind: text('institution_kind', { enum: INSTITUTION_KINDS }).notNull(),
+    role: text('role', { enum: INSTITUTION_LINK_ROLES }).notNull(),
+    grade: text('grade', { enum: INSTITUTION_GRADES }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('institution_link_sources_scope_idx').on(
+      t.subjectId,
+      t.subjectKind,
+      t.institutionId,
+      t.role,
+    ),
+    check('institution_link_sources_version_ck', sql`${t.version} > 0`),
+    check('institution_link_sources_state_ck', sql`${t.state} in ('prepared','active','ended')`),
+    check(
+      'institution_link_sources_subject_ck',
+      sql`(${t.role} = 'aluno') = (${t.subjectKind} = 'profile')`,
+    ),
+  ],
+)
+
 export const schema = {
   browserSessions,
   desktopPairings,
@@ -639,4 +670,5 @@ export const schema = {
   profileAdultNotices,
   auditLogs,
   institutionLinks,
+  institutionLinkSources,
 }

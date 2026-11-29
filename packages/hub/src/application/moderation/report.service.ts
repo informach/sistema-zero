@@ -32,6 +32,7 @@ export class ReportService {
       targetType: target,
       targetId,
       spaceId: space.id,
+      expectedChannelId: space.channelId,
       spaceAudience: space.audience,
       reporterId: actor.userId,
       reporterAccountId: actor.accountId,
@@ -47,7 +48,7 @@ export class ReportService {
     actor: Actor,
     target: ModeratableTarget,
     targetId: string,
-  ): Promise<{ id: string; audience: 'adult' | 'kids' }> {
+  ): Promise<{ id: string; audience: 'adult' | 'kids'; channelId: string }> {
     const { channelId, authorIds } =
       target === 'thread' ? await this.threadTarget(targetId) : await this.commentTarget(targetId)
     const channel = await this.read.findActiveChannelById(channelId)
@@ -59,7 +60,7 @@ export class ReportService {
     for (const authorId of authorIds)
       if (!(await this.access.isAuthorVisible(actor, space, authorId)))
         throw new ThreadNotFoundError()
-    return { id: space.id, audience: space.audience }
+    return { id: space.id, audience: space.audience, channelId }
   }
 
   private async threadTarget(id: string) {

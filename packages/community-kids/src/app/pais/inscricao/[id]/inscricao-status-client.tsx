@@ -2,6 +2,7 @@
 
 import {
   childFirstName,
+  type EnrollmentChildAuthorizationPreview,
   type EnrollmentFollowUpView,
   type EnrollmentMuralView,
   enrollmentEndedByInstitutionText,
@@ -100,6 +101,9 @@ export function InscricaoStatusClient({
   const [confirming, setConfirming] = useState(false)
   const [checkout, setCheckout] = useState<EnrollmentCheckoutTarget | null>(null)
   const [chosen, setChosen] = useState('')
+  const [childAuthorization, setChildAuthorization] =
+    useState<EnrollmentChildAuthorizationPreview | null>(null)
+  const [childResponsible, setChildResponsible] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   // Escolher a criança da inscrição que esperava também termina a inscrição: os passos aparecem.
@@ -140,10 +144,26 @@ export function InscricaoStatusClient({
     setError('')
     setBusy(true)
     try {
+      if (!childAuthorization || childAuthorization.profileId !== chosen) {
+        const { preview } = await apiSend<{ preview: EnrollmentChildAuthorizationPreview }>(
+          `/api/codigo/inscricoes/${encodeURIComponent(enrollment.id)}/crianca`,
+          'POST',
+          { profileId: chosen, preview: true },
+        )
+        setChildAuthorization(preview)
+        setChildResponsible(false)
+        return
+      }
+      if (!childResponsible) return
       const result = await apiSend<{ enrollment: InstitutionEnrollmentView }>(
         `/api/codigo/inscricoes/${encodeURIComponent(enrollment.id)}/crianca`,
         'POST',
-        { profileId: chosen },
+        {
+          profileId: chosen,
+          authorizationVersion: childAuthorization.authorization.version,
+          authorizationContext: childAuthorization.authorization.context,
+          responsible: true,
+        },
       )
       setEnrollment(result.enrollment)
       setFinished(true)
@@ -233,8 +253,8 @@ export function InscricaoStatusClient({
           Falta escolher quem vai participar
         </h1>
         <p className="m-0 text-[1.0625rem] text-muted-foreground">
-          O plano da família já está ativo, mas não conseguimos cadastrar {child}: a sua família já
-          está no limite de perfis do plano. Escolha uma das crianças da conta para a inscrição.
+          O plano da família continua ativo. Falta escolher uma criança da conta e conferir a
+          autorização para concluir o acompanhamento.
         </p>
         {profiles.length === 0 ? (
           <p className="m-0">
@@ -261,21 +281,38 @@ export function InscricaoStatusClient({
                     name="inscricao-crianca"
                     className="size-4"
                     checked={chosen === profile.id}
-                    onChange={() => setChosen(profile.id)}
+                    onChange={() => {
+                      setChosen(profile.id)
+                      setChildAuthorization(null)
+                      setChildResponsible(false)
+                    }}
                   />
                   {profile.label}
                 </label>
               ))}
             </fieldset>
+            {childAuthorization ? (
+              <div className="flex flex-col gap-3 rounded-xl border p-4">
+                <p className="m-0 text-sm">{childAuthorization.authorization.text}</p>
+                <label className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={childResponsible}
+                    onChange={(event) => setChildResponsible(event.target.checked)}
+                  />
+                  Sou responsável por esta criança e autorizo o acompanhamento descrito acima.
+                </label>
+              </div>
+            ) : null}
             {errorBox}
             <button
               type="button"
               className={PRIMARY_ACTION}
-              disabled={!chosen || busy}
+              disabled={!chosen || busy || Boolean(childAuthorization && !childResponsible)}
               onClick={chooseChild}
             >
               {busy ? <Spinner /> : null}
-              Inscrever
+              {childAuthorization ? 'Autorizar e inscrever' : 'Revisar autorização'}
             </button>
           </>
         )}

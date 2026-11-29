@@ -20,6 +20,7 @@ import {
   type InstitutionGrade,
   institutionCodePublicState,
   institutionCodeStateMessage,
+  institutionIdentitySourceRef,
   institutionPhrase,
   institutionSellsCodePlan,
   isFunnelEnrollmentPlanSource,
@@ -52,9 +53,9 @@ import {
   type GatewayResult,
   type InstitutionsGateway,
   isSuccess,
-  savedLinkFrom,
   UpstreamUnavailableError,
 } from '../domain/invitation'
+import type { InstitutionIdentityService } from './institution-identity.service'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 /** A lista da família (`GET /institutions/enrollments`): as mais novas, até 50. */
@@ -126,6 +127,7 @@ export interface EnrollmentServiceDeps {
   repo: EnrollmentRepository
   /** O espaço de UMA instituição (`withInstitution`). */
   tenant: (institutionId: string) => EnrollmentTenantRepository
+  identity: InstitutionIdentityService
   gateway: InstitutionsGateway
   logger: Logger
   clock?: () => Date
@@ -314,18 +316,6 @@ export class InstitutionEnrollmentService {
     return name.slice(0, CHILD_NAME_COLUMN)
   }
 
-  /** Encerra o vínculo criado por este pedido sem derrubá-lo (a falha vira erro no log). */
-  private async endLinkQuietly(linkId: string, log: Record<string, unknown>): Promise<void> {
-    const ended = await this.deps.gateway.endLink(linkId)
-    if (isSuccess(ended) || ended.status === 404) return
-    this.deps.logger.error('institutions.enrollment.orphan_link', {
-      ...log,
-      authLinkId: linkId,
-      status: ended.status,
-    })
-  }
-
-  /** A consulta pública do código (funil e Kids sem login): nunca ids nem pessoas. */
   async lookupCode(raw: string): Promise<InstitutionCodePublicView> {
     return codeView(await this.code(raw))
   }
@@ -506,29 +496,94 @@ export class InstitutionEnrollmentService {
 
   /** As inscrições da conta, mais novas primeiro (até 50). */
   async list(account: FamilyAccount): Promise<InstitutionEnrollmentMuralView[]> {
+    const entries = await this.deps.repo.listForAccount(account.userId, LIST_LIMIT)
+    for (const entry of entries)
+      await this.deps.identity.synchronizeEntity('enrollment', entry.enrollment.id)
     return (await this.deps.repo.listForAccount(account.userId, LIST_LIMIT)).map(enrollmentView)
   }
 
   async get(enrollmentId: string, account: FamilyAccount): Promise<InstitutionEnrollmentMuralView> {
+    await this.deps.identity.synchronizeEntity(
+      'enrollment',
+      (await this.ownContext(enrollmentId, account)).enrollment.id,
+    )
     return enrollmentView(await this.ownContext(enrollmentId, account))
   }
 
   /**
    * O plano foi confirmado, mas a criança não pôde ser cadastrada (`aguardando_crianca`): a
-   * família escolhe uma criança da conta. Dono conferido no auth, vínculo gravado ANTES de marcar.
+   * família escolhe uma criança da conta, confere a prévia e aceita a autorização nominal.
+   * O Auth prepara sem autoridade; a confirmação local antecede a ativação versionada.
    */
+  async childAuthorization(enrollmentId: string, profileId: string, account: FamilyAccount) {
+    const ctx = await this.ownContext(enrollmentId, account)
+    if (ctx.enrollment.status !== 'aguardando_crianca') throw new EnrollmentUnavailableError()
+    const name = await this.ownedChildName(account.userId, profileId)
+    const authorization = enrollmentAuthorization({
+      institutionKind: ctx.institution.kind,
+      institutionName: ctx.institution.name,
+      childName: name,
+      professionalName: ctx.enrollment.professionalName,
+    })
+    return {
+      profileId,
+      authorization: {
+        version: ENROLLMENT_AUTHORIZATION_VERSION,
+        text: authorization.text,
+        context: this.childAuthorizationContext(ctx, profileId, authorization.text),
+      },
+    }
+  }
+
+  private childAuthorizationContext(
+    ctx: EnrollmentWithContext,
+    profileId: string,
+    text: string,
+  ): string {
+    const e = ctx.enrollment
+    return createHash('sha256')
+      .update(
+        JSON.stringify([
+          e.id,
+          e.accountId,
+          profileId,
+          e.authorizationText,
+          e.grade,
+          e.professionalUserId,
+          ENROLLMENT_AUTHORIZATION_VERSION,
+          text,
+        ]),
+      )
+      .digest('hex')
+  }
+
   async chooseChild(
     enrollmentId: string,
-    input: { profileId: string },
+    input: {
+      profileId: string
+      authorizationVersion: string
+      authorizationContext: string
+      responsible: boolean
+    },
     account: FamilyAccount,
   ): Promise<InstitutionEnrollmentMuralView> {
     const ctx = await this.ownContext(enrollmentId, account)
     const e = ctx.enrollment
     const profileId = input.profileId.toLowerCase()
     if (!UUID.test(profileId)) throw new EnrollmentInvalidError(MESSAGES.child)
-    // Repetir o mesmo pedido depois de dar certo responde igual.
-    if (e.status === 'confirmada' && e.profileId === profileId) return enrollmentView(ctx)
+    if (e.status === 'confirmada' && e.profileId === profileId) {
+      await this.deps.identity.synchronizeEntity('enrollment', e.id)
+      return enrollmentView(await this.ownContext(enrollmentId, account))
+    }
     if (e.status !== 'aguardando_crianca') throw new EnrollmentUnavailableError()
+    const preview = await this.childAuthorization(enrollmentId, profileId, account)
+    if (!input.responsible)
+      throw new EnrollmentInvalidError('Confirme que você é responsável pela criança.')
+    if (
+      input.authorizationVersion !== preview.authorization.version ||
+      input.authorizationContext !== preview.authorization.context
+    )
+      throw new AuthorizationChangedError()
     const name = await this.ownedChildName(account.userId, profileId)
     const other = await this.deps.repo.findOpenByChild(
       e.institutionId,
@@ -536,82 +591,73 @@ export class InstitutionEnrollmentService {
       childRefForProfile(profileId),
     )
     if (other && other.id !== e.id) throw childAlreadyEnrolled(name, ctx.institution)
-
-    const saved = await this.deps.gateway.saveStudentLink({
-      profileId,
-      institutionId: e.institutionId,
-      institutionKind: ctx.institution.kind,
-      grade: ctx.institution.kind === 'escola' ? e.grade : null,
-    })
-    const link = savedLinkFrom(saved)
-    const log = { institutionId: e.institutionId, enrollmentId: e.id }
-    if (!link) {
-      if (isDefinitiveRefusal(saved)) throw new EnrollmentInvalidError(MESSAGES.child)
-      this.deps.logger.warn('institutions.enrollment.link_failed', {
-        ...log,
-        status: saved.status,
-        code: authErrorCode(saved),
-      })
-      throw new UpstreamUnavailableError(MESSAGES.upstream)
-    }
-    const tenant = this.deps.tenant(e.institutionId)
-    let chosen: EnrollmentRecord | null
-    try {
-      chosen = await tenant.chooseChild(e.id, account.userId, {
+    const intent = await this.deps.identity.begin({
+      sourceRef: institutionIdentitySourceRef('enrollment', e.id, profileId),
+      entityKind: 'enrollment',
+      entityId: e.id,
+      scope: {
+        subjectId: profileId,
+        subjectKind: 'profile',
+        institutionId: e.institutionId,
+        institutionKind: ctx.institution.kind,
+        role: 'aluno',
+        grade: ctx.institution.kind === 'escola' ? e.grade : null,
+      },
+      payload: {
+        kind: 'enrollment',
+        accountId: account.userId,
         profileId,
-        name,
-        authLinkId: link.id,
-      })
-    } catch (error) {
-      if (!(error instanceof EnrollmentConflictError)) throw error
-      if (link.created) await this.endLinkQuietly(link.id, log)
-      throw childAlreadyEnrolled(name, ctx.institution)
-    }
-    if (chosen) {
-      this.deps.logger.info('institutions.enrollment.child_chosen', log)
-      return enrollmentView({ ...ctx, enrollment: chosen })
-    }
-    const now = await this.deps.repo.findForAccount(e.id, account.userId)
-    if (now?.enrollment.status === 'confirmada' && now.enrollment.profileId === profileId) {
-      return enrollmentView(now)
-    }
-    if (link.created) await this.endLinkQuietly(link.id, log)
+        childName: name,
+        expectedAuthorizationText: e.authorizationText,
+        plan: null,
+        authorization: {
+          version: preview.authorization.version,
+          text: preview.authorization.text,
+          at: this.clock().toISOString(),
+          actorId: account.userId,
+        },
+      },
+    })
+    if (!intent) throw new EnrollmentUnavailableError()
+    const settled = await this.deps.identity.synchronize(intent.sourceRef)
+    const current = await this.ownContext(enrollmentId, account)
+    if (
+      settled?.state === 'active' &&
+      current.enrollment.status === 'confirmada' &&
+      current.enrollment.profileId === profileId
+    )
+      return enrollmentView(current)
+    if (settled?.state === 'ended' && current.enrollment.status === 'aguardando_crianca')
+      throw new EnrollmentInvalidError(MESSAGES.child)
     throw new EnrollmentUnavailableError()
   }
 
   /**
-   * A família cancela (pendente → `cancelada`) ou encerra (confirmada ou esperando a criança →
-   * `encerrada`, com o vínculo do auth encerrado ANTES; auth fora → 502 e nada muda). O plano não
-   * muda. Repetir é idempotente. Lote 17: encerrar zera a autorização do mural (no repositório, com
-   * o pedido de sincronização na mesma transação) e, na clínica, empurra o mural depois do commit.
+   * A retirada canônica e o tombstone são gravados juntos antes da RPC. Sem recibo Auth,
+   * responde pendência; repetir e o reconciliador retomam a mesma geração, sem desfazer a retirada.
+   * O plano não muda. O mural perde a autorização na transação e sincroniza depois do commit.
    */
   async end(enrollmentId: string, account: FamilyAccount): Promise<InstitutionEnrollmentMuralView> {
     for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
       const ctx = await this.ownContext(enrollmentId, account)
       const e = ctx.enrollment
-      if (e.status === 'cancelada' || e.status === 'encerrada') return enrollmentView(ctx)
+      if (e.status === 'cancelada' || e.status === 'encerrada') {
+        await this.deps.identity.synchronizeEntity('enrollment', e.id)
+        return enrollmentView(ctx)
+      }
       const tenant = this.deps.tenant(e.institutionId)
       const log = { institutionId: e.institutionId, enrollmentId: e.id }
       if (e.status === 'aguardando_pagamento') {
         const cancelled = await tenant.cancel(e.id, account.userId, this.clock())
         if (!cancelled) continue
+        await this.deps.identity.synchronizeEntity('enrollment', e.id)
         this.deps.logger.info('institutions.enrollment.cancelled', log)
         return enrollmentView({ ...ctx, enrollment: cancelled })
       }
-      if (e.authLinkId) {
-        const ended = await this.deps.gateway.endLink(e.authLinkId)
-        if (!isSuccess(ended) && ended.status !== 404) {
-          this.deps.logger.warn('institutions.enrollment.end_link_failed', {
-            ...log,
-            status: ended.status,
-          })
-          throw new UpstreamUnavailableError(
-            'Não foi possível encerrar o acompanhamento agora. Tente de novo em instantes.',
-          )
-        }
-      }
+
       const finished = await tenant.end(e.id, account.userId, this.clock())
       if (!finished) continue
+      await this.deps.identity.synchronizeEntity('enrollment', e.id)
       this.deps.logger.info('institutions.enrollment.ended', log)
       if (ctx.institution.kind === 'clinica') await this.deps.syncMural?.(e.institutionId)
       return enrollmentView({ ...ctx, enrollment: finished })
@@ -619,18 +665,7 @@ export class InstitutionEnrollmentService {
     return enrollmentView(await this.ownContext(enrollmentId, account))
   }
 
-  /**
-   * Lote 19 ("Tirar do espaço", regra adotada 97), no molde do `end` da família: só a coordenação
-   * (quem chama confere o vínculo na hora e o convite aceito), só a inscrição `confirmada`.
-   * 1. lê pelo espaço: encerrada → devolve igual (idempotente); `cancelada` → 409 "Esta inscrição já
-   *    foi encerrada."; a pendente e a que espera a criança nunca aparecem no espaço → 404;
-   * 2. encerra o vínculo `aluno` no auth ANTES (404 segue; 5xx → 502 e nada muda);
-   * 3. `encerrada` com `ended_by = 'instituicao'`, a autorização do mural zerada e o pedido de
-   *    sincronização se havia autorização (`endByInstitution` do espaço);
-   * 4. depois do commit, na clínica, empurra o mural.
-   * O plano da família não muda; a cortesia daquela inscrição deixa de renovar pela régua do lote 16
-   * (`courtesyRenewalDecision` lê a situação da inscrição). Nenhum id de perfil no log.
-   */
+  /** A coordenação encerra a matrícula e persiste o tombstone; falha externa permanece retomável. */
   async endByInstitution(
     institutionId: string,
     enrollmentId: string,
@@ -642,23 +677,16 @@ export class InstitutionEnrollmentService {
       const e = await tenant.findInSpace(enrollmentId)
       if (!e || e.status === 'aguardando_pagamento' || e.status === 'aguardando_crianca')
         throw new EnrollmentNotFoundError()
-      if (e.status === 'encerrada' && e.endedAt) return { enrollmentId: e.id, endedAt: e.endedAt }
+      if (e.status === 'encerrada' && e.endedAt) {
+        await this.deps.identity.synchronizeEntity('enrollment', e.id)
+        return { enrollmentId: e.id, endedAt: e.endedAt }
+      }
       if (e.status !== 'confirmada')
         throw new EnrollmentUnavailableError(ENROLLMENT_ALREADY_ENDED_MESSAGE)
-      if (e.authLinkId) {
-        const ended = await this.deps.gateway.endLink(e.authLinkId)
-        if (!isSuccess(ended) && ended.status !== 404) {
-          this.deps.logger.warn('institutions.enrollment.end_link_failed', {
-            ...log,
-            status: ended.status,
-          })
-          throw new UpstreamUnavailableError(
-            'Não foi possível tirar do espaço agora. Tente de novo em instantes.',
-          )
-        }
-      }
+
       const finished = await tenant.endByInstitution(e.id, this.clock())
       if (!finished) continue
+      await this.deps.identity.synchronizeEntity('enrollment', e.id)
       this.deps.logger.info('institutions.enrollment.ended_by_institution', log)
       if (opts.clinic) await this.deps.syncMural?.(institutionId)
       return { enrollmentId: finished.id, endedAt: finished.endedAt ?? this.clock().toISOString() }
@@ -789,10 +817,19 @@ export class InstitutionEnrollmentService {
       return { outcome: 'ignorada', enrollment: enrollmentView(ctx) }
     }
     if (e.status === 'confirmada' || e.status === 'aguardando_crianca') {
+      await this.deps.identity.synchronizeEntity('enrollment', e.id)
+      const current = await this.deps.repo.findWithContext(e.id)
+      if (!current) return { outcome: 'ignorada', enrollment: null }
       await this.deps.repo.ensurePlan(e.id, plan)
+      const status = current.enrollment.status
       return {
-        outcome: e.status === 'confirmada' ? 'ja_confirmada' : 'aguardando_crianca',
-        enrollment: enrollmentView(ctx),
+        outcome:
+          status === 'confirmada'
+            ? 'ja_confirmada'
+            : status === 'aguardando_crianca'
+              ? 'aguardando_crianca'
+              : 'ignorada',
+        enrollment: enrollmentView(current),
       }
     }
     // Sem dinheiro envolvido, a instituição precisa estar vendendo. Com o pagamento, não: o
@@ -827,62 +864,38 @@ export class InstitutionEnrollmentService {
       }
     }
 
-    const saved = await this.deps.gateway.saveStudentLink({
-      profileId,
-      institutionId: e.institutionId,
-      institutionKind: ctx.institution.kind,
-      grade: ctx.institution.kind === 'escola' ? e.grade : null,
-    })
-    const link = savedLinkFrom(saved)
-    if (!link) {
-      if (isDefinitiveRefusal(saved)) {
-        return this.waitForChild(ctx, plan, {
-          reason: 'link_refused',
-          status: saved.status,
-          code: authErrorCode(saved),
-        })
-      }
-      this.deps.logger.warn('institutions.enrollment.link_failed', { ...log, status: saved.status })
-      throw new UpstreamUnavailableError(MESSAGES.upstream)
-    }
-
-    let confirmed: EnrollmentRecord | null
-    try {
-      confirmed = await this.deps.repo.confirm({
-        enrollmentId: e.id,
-        profileId,
-        authLinkId: link.id,
-        plan,
-      })
-    } catch (error) {
-      if (!(error instanceof EnrollmentConflictError)) throw error
-      // A criança já tem outra inscrição aberta aqui: o vínculo criado agora não pode ficar.
-      if (link.created) await this.endLinkQuietly(link.id, log)
-      return this.waitForChild(ctx, plan, { reason: 'child_already_enrolled', status: 409 })
-    }
-    if (confirmed) {
-      this.deps.logger.info('institutions.enrollment.confirmed', {
-        ...log,
+    const intent = await this.deps.identity.begin({
+      sourceRef: institutionIdentitySourceRef('enrollment', e.id, profileId),
+      entityKind: 'enrollment',
+      entityId: e.id,
+      scope: {
+        subjectId: profileId,
+        subjectKind: 'profile',
         institutionId: e.institutionId,
-        linkCreated: link.created,
-      })
-      return {
-        outcome: 'confirmada',
-        enrollment: enrollmentView({ ...ctx, enrollment: confirmed }),
-      }
-    }
-    const now = await this.deps.repo.findWithContext(e.id)
-    if (now?.enrollment.status === 'confirmada') {
-      await this.deps.repo.ensurePlan(e.id, plan)
-      return { outcome: 'ja_confirmada', enrollment: enrollmentView(now) }
-    }
-    // Cancelada no meio: o vínculo criado por ESTE pedido é encerrado (o que já existia fica).
-    if (link.created) await this.endLinkQuietly(link.id, log)
-    this.deps.logger.info('institutions.enrollment.confirm_ignored', {
-      ...log,
-      reason: now?.enrollment.status ?? 'not_found',
+        institutionKind: ctx.institution.kind,
+        role: 'aluno',
+        grade: ctx.institution.kind === 'escola' ? e.grade : null,
+      },
+      payload: {
+        kind: 'enrollment',
+        accountId,
+        profileId,
+        childName: e.childName,
+        expectedAuthorizationText: e.authorizationText,
+        plan,
+        authorization: null,
+      },
     })
-    return { outcome: 'ignorada', enrollment: now ? enrollmentView(now) : null }
+    if (!intent) return this.waitForChild(ctx, plan, { reason: 'source_changed', status: 409 })
+    const settled = await this.deps.identity.synchronize(intent.sourceRef)
+    const current = await this.deps.repo.findWithContext(e.id)
+    if (settled?.state === 'active' && current?.enrollment.status === 'confirmada')
+      return { outcome: 'confirmada', enrollment: enrollmentView(current) }
+    if (current?.enrollment.status === 'aguardando_crianca')
+      return { outcome: 'aguardando_crianca', enrollment: enrollmentView(current) }
+    if (current?.enrollment.status === 'aguardando_pagamento')
+      return this.waitForChild(current, plan, { reason: 'child_already_enrolled', status: 409 })
+    return { outcome: 'ignorada', enrollment: current ? enrollmentView(current) : null }
   }
 
   /** Passo 5b: o plano vale, mas a criança fica para a família escolher. */

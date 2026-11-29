@@ -78,6 +78,7 @@ export interface ReportRecord {
 }
 
 export interface CreateReportInput {
+  expectedChannelId?: string
   targetType: ModeratableTarget
   targetId: string
   spaceId: string
@@ -145,6 +146,7 @@ export interface ReporterReportRow {
 
 /** Uma publicação do próprio autor que a equipe moderou. */
 export interface AuthorModeratedRow {
+  hiddenByMove: boolean
   targetType: ModeratableTarget
   targetId: string
   status: ContentStatus

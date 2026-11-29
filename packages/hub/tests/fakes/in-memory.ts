@@ -79,6 +79,7 @@ import type {
 } from '../../src/domain/ports/studio-reservation-repository.port'
 import type {
   AuthorActivity,
+  ContentMutationScope,
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
@@ -407,6 +408,26 @@ function ltPos(aT: Date, aId: string, bT: Date, bId: string): boolean {
 
 /** Fake in-memory de `ThreadRepository`. */
 export class InMemoryThreadRepository implements ThreadRepository {
+  scopeForChannel?: (channelId: string) => Pick<Space, 'id' | 'institution'> | undefined
+  readonly movedWhileModerated = new Set<string>()
+
+  targetScopeMatches(target: 'thread' | 'comment', id: string, scope: ContentMutationScope) {
+    const comment = target === 'comment' ? this.comments.find((item) => item.id === id) : null
+    if (target === 'comment' && (!comment || comment.hiddenByMove)) return false
+    const thread = this.threads.find((item) => item.id === (comment?.threadId ?? id))
+    return Boolean(thread && this.matchesScope(thread, scope))
+  }
+
+  private matchesScope(thread: Thread, scope?: ContentMutationScope) {
+    if (!scope) return true
+    if ('channelId' in scope && scope.channelId !== thread.channelId) return false
+    if (scope.kind === 'channel') return true
+    const space = this.scopeForChannel?.(thread.channelId)
+    return scope.kind === 'space'
+      ? space?.id === scope.spaceId
+      : space?.institution?.id === scope.institutionId.toLowerCase() &&
+          space.institution.kind === scope.institutionKind
+  }
   audienceForChannel?: (channelId: string) => 'adult' | 'kids' | undefined
   /** O canal é de um mural de instituição? (lote 17: o perfil público não lê esses murais). */
   institutionForChannel?: (channelId: string) => boolean
@@ -504,6 +525,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
         this.sourceKeys.get(x.id) === input.sourceKey &&
         x.authorId === input.authorId &&
         x.playId === input.playId &&
+        x.channelId === input.expectedChannelId &&
         this.linkable(x),
     )
     if (!t) return null
@@ -872,9 +894,12 @@ export class InMemoryThreadRepository implements ThreadRepository {
           !(r.target === 'comment' && commentIds.has(r.targetId)),
       )
     for (const c of this.comments)
-      if (c.threadId === t.id && (c.status === 'visible' || c.status === 'pending')) {
-        c.status = 'hidden'
+      if (c.threadId === t.id) {
+        if (!c.hiddenByMove && (c.status === 'hidden' || c.status === 'rejected'))
+          this.movedWhileModerated.add(c.id)
+        if (c.status === 'visible' || c.status === 'pending') c.status = 'hidden'
         c.hiddenByMove = true
+        c.version += 1
       }
     t.channelId = input.toChannelId
     t.authorGrade = input.authorGrade
@@ -961,7 +986,9 @@ export class InMemoryThreadRepository implements ThreadRepository {
   }
 
   async updateThread(thread: Thread): Promise<boolean> {
-    const idx = this.threads.findIndex((t) => t.id === thread.id && t.version === thread.version)
+    const idx = this.threads.findIndex(
+      (t) => t.id === thread.id && t.version === thread.version && t.channelId === thread.channelId,
+    )
     if (idx === -1) return false
     this.threads[idx] = { ...thread, version: thread.version + 1 }
     return true
@@ -973,9 +1000,10 @@ export class InMemoryThreadRepository implements ThreadRepository {
     fromStatuses: readonly Thread['status'][],
     now: Date,
     bumpActivity = false,
+    scope?: ContentMutationScope,
   ): Promise<'updated' | 'not_found' | 'invalid_state'> {
     const t = this.threads.find((x) => x.id === id)
-    if (!t) return 'not_found'
+    if (!t || !this.matchesScope(t, scope)) return 'not_found'
     if (!fromStatuses.includes(t.status)) return 'invalid_state'
     t.status = status
     if (status === 'deleted' || status === 'rejected') this.sourceKeys.delete(id)
@@ -1005,13 +1033,16 @@ export class InMemoryThreadRepository implements ThreadRepository {
     status: Comment['status'],
     fromStatuses: readonly Comment['status'][],
     now: Date,
+    scope?: ContentMutationScope,
   ): Promise<'updated' | 'not_found' | 'invalid_state'> {
     const c = this.comments.find((x) => x.id === id)
     if (!c) return 'not_found'
+    const thread = this.threads.find((t) => t.id === c.threadId)
+    if (!thread || !this.matchesScope(thread, scope)) return 'not_found'
     if (!fromStatuses.includes(c.status)) return 'invalid_state'
+    if (status === 'visible' && c.hiddenByMove) return 'invalid_state'
     const prev = c.status
     c.status = status
-    const thread = this.threads.find((t) => t.id === c.threadId)
     if (thread) {
       if (status === 'visible' && prev !== 'visible') {
         thread.commentCount += 1
@@ -1024,6 +1055,14 @@ export class InMemoryThreadRepository implements ThreadRepository {
   }
 
   async createComment(input: CreateCommentInput): Promise<Comment> {
+    const parent = this.threads.find((t) => t.id === input.threadId)
+    if (
+      !parent ||
+      parent.channelId !== input.expectedChannelId ||
+      parent.status !== 'visible' ||
+      (parent.isLocked && !input.allowLocked)
+    )
+      throw new ConcurrencyConflictError()
     const comment: Comment = {
       id: input.id,
       version: 0,
@@ -1070,7 +1109,10 @@ export class InMemoryThreadRepository implements ThreadRepository {
     let rows = this.comments
       .filter(
         (c) =>
-          c.threadId === threadId && visible(c) && (!participants || participants.has(c.authorId)),
+          c.threadId === threadId &&
+          visible(c) &&
+          !c.hiddenByMove &&
+          (!participants || participants.has(c.authorId)),
       )
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1))
     if (opts.after) {
@@ -1082,9 +1124,11 @@ export class InMemoryThreadRepository implements ThreadRepository {
     return { items: slice.slice(0, opts.limit), hasMore }
   }
 
-  async updateComment(comment: Comment): Promise<boolean> {
+  async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {
+    const thread = this.threads.find((t) => t.id === comment.threadId)
+    if (!thread || thread.channelId !== expectedChannelId) return false
     const idx = this.comments.findIndex((c) => c.id === comment.id && c.version === comment.version)
-    if (idx === -1) return false
+    if (idx === -1 || this.comments[idx]?.hiddenByMove) return false
     this.comments[idx] = { ...comment, version: comment.version + 1 }
     return true
   }
@@ -1168,6 +1212,7 @@ export class InMemoryAttachmentRepository implements AttachmentRepository {
 
 /** Fake in-memory de `ReactionRepository`. */
 export class InMemoryReactionRepository implements ReactionRepository {
+  scopeAllowed?: (target: ReactionTarget, targetId: string, scope: ContentMutationScope) => boolean
   rows: Array<{
     target: ReactionTarget
     targetId: string
@@ -1180,7 +1225,10 @@ export class InMemoryReactionRepository implements ReactionRepository {
     targetId: string,
     userId: string,
     emoji: string,
+    _now?: Date,
+    scope?: ContentMutationScope,
   ): Promise<void> {
+    if (scope && !this.scopeAllowed?.(target, targetId, scope)) throw new ConcurrencyConflictError()
     const exists = this.rows.some(
       (r) =>
         r.target === target && r.targetId === targetId && r.userId === userId && r.emoji === emoji,
@@ -1193,7 +1241,9 @@ export class InMemoryReactionRepository implements ReactionRepository {
     targetId: string,
     userId: string,
     emoji: string,
+    scope?: ContentMutationScope,
   ): Promise<boolean> {
+    if (scope && !this.scopeAllowed?.(target, targetId, scope)) throw new ConcurrencyConflictError()
     const before = this.rows.length
     this.rows = this.rows.filter(
       (r) =>
@@ -1332,6 +1382,14 @@ export class InMemoryModerationRepository implements ModerationRepository {
   }
 
   async createReport(input: CreateReportInput): Promise<void> {
+    if (
+      input.expectedChannelId &&
+      !this.threads.targetScopeMatches(input.targetType, input.targetId, {
+        kind: 'channel',
+        channelId: input.expectedChannelId,
+      })
+    )
+      throw new ConcurrencyConflictError()
     this.reports.push({
       id: randomUUID(),
       targetType: input.targetType,
@@ -1636,6 +1694,7 @@ export class InMemoryModerationRepository implements ModerationRepository {
       if (t.authorId !== authorId || !mark) continue
       rows.push({
         targetType: 'thread',
+        hiddenByMove: false,
         targetId: t.id,
         status: t.status,
         title: t.title,
@@ -1650,9 +1709,15 @@ export class InMemoryModerationRepository implements ModerationRepository {
     for (const c of this.threads.comments) {
       const mark = this.marks.get(`comment:${c.id}`)
       // O comentário escondido pela troca de mural (lote 17) não é moderação.
-      if (c.authorId !== authorId || !mark || c.hiddenByMove) continue
+      if (
+        c.authorId !== authorId ||
+        !mark ||
+        (c.hiddenByMove && !this.threads.movedWhileModerated.has(c.id))
+      )
+        continue
       rows.push({
         targetType: 'comment',
+        hiddenByMove: c.hiddenByMove,
         targetId: c.id,
         status: c.status,
         title: null,

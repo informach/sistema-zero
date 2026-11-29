@@ -77,7 +77,7 @@ export class DrizzleLessonEvidenceRepository implements LessonEvidenceReader {
         .select({
           lessonId: lessonEvidence.lessonId,
           at: lessonEvidence.createdAt,
-          passed: sql<boolean>`coalesce((select bool_and(jsonb_typeof(r) = 'object' and r ->> 'passed' = 'true') from jsonb_array_elements(${results}) as r), false)`,
+          passed: sql<boolean>`coalesce((select bool_and(coalesce(jsonb_typeof(r) = 'object' and r ->> 'passed' = 'true', false)) from jsonb_array_elements(${results}) as r), false)`,
         })
         .from(lessonEvidence)
         .where(

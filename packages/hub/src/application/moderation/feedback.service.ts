@@ -82,9 +82,9 @@ export function reportOutcome(
 
 /** Só escondida ou recusada (post de vitrine recusado não volta: o jogo já foi aposentado). */
 export function canAppealModerated(
-  row: Pick<AuthorModeratedRow, 'status' | 'isShowcase' | 'appeal'>,
+  row: Pick<AuthorModeratedRow, 'status' | 'isShowcase' | 'appeal'> & { hiddenByMove?: boolean },
 ) {
-  if (row.appeal) return false
+  if (row.appeal || row.hiddenByMove) return false
   return row.status === 'hidden' || (row.status === 'rejected' && !row.isShowcase)
 }
 

@@ -9,6 +9,7 @@ import {
   inMemoryEnrollments,
   silentLogger,
 } from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 const TOKEN = 'token-interno-de-teste-123'
 const ADMIN_ID = '11111111-1111-4111-8111-111111111111'
@@ -20,6 +21,7 @@ function app(opts: { metricsToken?: string } = {}) {
     logger: silentLogger,
     service: new InstitutionAdminService(repo),
     people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(store, new FakeInstitutionsGateway()),
       tenant: (id) => store.tenant(id),
       lookup: store,
       gateway: new FakeInstitutionsGateway(),

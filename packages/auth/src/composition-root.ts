@@ -424,7 +424,6 @@ export async function createApplication(env: Env): Promise<Application> {
       users,
       profilesRepo,
       () => new Date(),
-      () => randomUUID(),
       logger,
     ),
     env,

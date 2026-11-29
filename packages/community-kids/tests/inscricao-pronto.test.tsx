@@ -261,20 +261,46 @@ describe('lote 14: as outras situações da inscrição', () => {
     expect(
       screen.getByRole('heading', { name: 'Falta escolher quem vai participar' }) !== null,
     ).toBe(true)
-    expect(page()).toContain('não conseguimos cadastrar Theo')
-    answer = () => ({
+    expect(page()).toContain('Falta escolher uma criança da conta e conferir a')
+    const authorization = {
+      version: 'inscricao-2026-12-v1',
+      text: 'Autorizo a equipe a ver o posto de Bia.',
+      context: 'a'.repeat(64),
+    }
+    answer = ({ body }) => ({
       status: 200,
-      body: { enrollment: enrollment({ child: { profileId: PROFILE_ID, name: 'Bia' } }) },
+      body: (body as { preview?: boolean })?.preview
+        ? { preview: { profileId: PROFILE_ID, authorization } }
+        : { enrollment: enrollment({ child: { profileId: PROFILE_ID, name: 'Bia' } }) },
     })
     fireEvent.click(screen.getByRole('radio', { name: 'Bia, 7 anos' }))
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Inscrever' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Revisar autorização' }))
     })
     await waitFor(() => expect(calls.length).toBe(1))
-    expect(calls[0]).toEqual({
+    expect(calls[0]?.body).toEqual({ profileId: PROFILE_ID, preview: true })
+    expect(screen.queryByText(authorization.text)).not.toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'Autorizar e inscrever' }).hasAttribute('disabled'),
+    ).toBe(true)
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: 'Sou responsável por esta criança e autorizo o acompanhamento descrito acima.',
+      }),
+    )
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Autorizar e inscrever' }))
+    })
+    await waitFor(() => expect(calls.length).toBe(2))
+    expect(calls[1]).toEqual({
       path: `/api/codigo/inscricoes/${ENROLLMENT_ID}/crianca`,
       method: 'POST',
-      body: { profileId: PROFILE_ID },
+      body: {
+        profileId: PROFILE_ID,
+        responsible: true,
+        authorizationVersion: authorization.version,
+        authorizationContext: authorization.context,
+      },
     })
     await waitFor(() =>
       expect(screen.queryByText(/A inscrição de Bia na Clínica Girassol está feita/) !== null).toBe(

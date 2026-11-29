@@ -354,7 +354,12 @@ describe('lote 14: a inscrição na área dos pais', () => {
       ).status,
     ).toBe(200)
     await q.routes.institutionEnrollmentChild.POST(
-      post(`/api/codigo/inscricoes/${enrollmentId}/crianca`, { profileId }),
+      post(`/api/codigo/inscricoes/${enrollmentId}/crianca`, {
+        profileId,
+        responsible: true,
+        authorizationVersion: 'inscricao-2026-12-v1',
+        authorizationContext: 'a'.repeat(64),
+      }),
       ctx(enrollmentId),
     )
     await q.routes.institutionEnrollmentEnd.POST(
@@ -363,9 +368,49 @@ describe('lote 14: a inscrição na área dos pais', () => {
     )
     expect(q.fetches.map((f) => [f.path, f.opts?.method ?? 'GET', f.opts?.body])).toEqual([
       [`/institutions/enrollments/${enrollmentId}`, 'GET', undefined],
-      [`/institutions/enrollments/${enrollmentId}/child`, 'POST', { profileId }],
+      [
+        `/institutions/enrollments/${enrollmentId}/child`,
+        'POST',
+        {
+          profileId,
+          responsible: true,
+          authorizationVersion: 'inscricao-2026-12-v1',
+          authorizationContext: 'a'.repeat(64),
+        },
+      ],
       [`/institutions/enrollments/${enrollmentId}/end`, 'POST', {}],
     ])
+  })
+  test('a prévia nominal é conferida; criança diferente e confirmação sem aceite são recusadas', async () => {
+    const q = setup()
+    const preview = {
+      profileId,
+      authorization: {
+        version: 'inscricao-2026-12-v1',
+        text: 'Autorizo Bia.',
+        context: 'a'.repeat(64),
+      },
+    }
+    q.answers.service = reply({ preview })
+    const req = () =>
+      post(`/api/codigo/inscricoes/${enrollmentId}/crianca`, { profileId, preview: true })
+    const viewed = await q.routes.institutionEnrollmentChild.POST(req(), ctx(enrollmentId))
+    expect(viewed.status).toBe(200)
+    expect(await viewed.json()).toEqual({ preview })
+    q.answers.service = reply({ preview: { ...preview, profileId: accountId } })
+    expect((await q.routes.institutionEnrollmentChild.POST(req(), ctx(enrollmentId))).status).toBe(
+      502,
+    )
+    const before = q.fetches.length
+    expect(
+      (
+        await q.routes.institutionEnrollmentChild.POST(
+          post(`/api/codigo/inscricoes/${enrollmentId}/crianca`, { profileId }),
+          ctx(enrollmentId),
+        )
+      ).status,
+    ).toBe(400)
+    expect(q.fetches).toHaveLength(before)
   })
   test('id fora do formato não vai ao serviço', async () => {
     const q = setup()

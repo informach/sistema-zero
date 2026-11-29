@@ -769,3 +769,7 @@ integrada de JWT, forwarding e banco; rollout depende dos gates e seed persistid
 Minijogos: quatro rotas GET do Arquipélago. Kids pai acessa apenas familia/minijogos; aluno usa as próprias rotas e nunca as da família. Serviço confere novamente a conta.
 
 Plano e testes: docs/plans/2026-10-29-arquipelago-minijogos.md.
+
+### Mutação institucional S2S versionada (revisão 001, 29/11/2026)
+
+O consumidor `institutions` alcança `POST /auth/internal/institution-link-sources/apply` (`auth-internal-institution-link-sources-apply`) e a leitura `GET /auth/internal/institution-links/check`. As rotas antigas de gravar/encerrar por ID agregado foram removidas. HMAC, allowlist do consumidor e token interno Auth continuam obrigatórios. A troca exige deploy coordenado Auth/Institutions/Gateway; não deixar uma rota antiga como bypass do ledger/tombstones.

@@ -5,6 +5,16 @@
 
 ## Como retomar
 
+### Revisão posterior autorizada pela direção · 29/11/2026
+
+O pedido posterior é revisar/corrigir os lotes1–19 e levantar o delta da staging para a nova fase1 familiar. Não iniciar o lote20 antigo. As correções oficiais18/19 (`618c2ce37`/`becc5f75f`) e a staging posterior `a6ac0178f` foram incorporadas à revisão em checkout isolado, preservando a árvore compartilhada.
+
+Primeiro conjunto de correções: protocolo institucional versionado por fonte, fila/reconciliação, autorização nominal por criança e tratamento do legado, escopo/ordem de locks na moderação, evidência incompleta e contrato do cartãoKids. Provas locaisSQL: Auth9/9, Institutions49/49, Hub6/6 e Members0071/1; regressões de aplicação/HTTP/BFF/UI registradas na rodada. A compilação e a suíte completa ficam com o CI, ainda sem resultado deste conjunto nesta edição. Integração financeira da revisão continua em andamento em commit separado; nenhuma fase1 nova foi liberada.
+
+Consultar `.compozy/tasks/familias-escolas-staging-fase1/reviews-001/` e o relatório/levantamento local em `docs/familias-e-escolas/revisao-staging-fase1/`. A implantação Auth/Institutions/Gateway exige a troca coordenada documentada nosCLAUDEs. Somente staging; produção não foi autorizada. O histórico original abaixo fica preservado.
+
+### Histórico da frente dos lotes
+
 - **Lote atual:** 19 no push. ⚠️⚠️ **PAUSA pedida pela Helena em 29/11/2026:** depois do Lote 19 com o CI verde, a frente PARA; ela vai ajustar a parte da família antes de seguir. NÃO começar o Lote 20 sem ela pedir.
 - **Situação:** Lotes 0 a 11 na staging com o CI VERDE (run `46220919006`). Lote 12 no ar (`e76051e37`); o CI dele caiu SÓ num teste do Admin do Lote 11 (`institutions-bff.test.ts`), por vazamento de `mock.module` entre arquivos, consertado em `2b940d0f1`. Lote 13 revisado, indo para o push junto com este controle. O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. ⚠️ Os runs são cancelados quando chega outro push (inclusive de outras sessões): conferir o run do último sha. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).
 - **Próximo passo exato:** conferir o CI do push do Lote 19 (que leva também o conserto do Lote 18, `618c2ce37`) e consertar o que for desta frente até ficar verde. Depois, PARAR (pausa pedida pela Helena). Pendências que continuam valendo quando ela liberar: com o deploy da staging feito depois de um CI verde, rodar o seed do catálogo DENTRO do serviço, sem tirar a credencial do Railway (`railway ssh -s catalog -e staging -- sh -c 'cd /app/packages/catalog && bun scripts/seed.ts plan'` e, sem bloqueio, `apply`; a imagem do catálogo na staging, de 29/11 01:53, ainda não tinha as definições do Lote 13); conferir a marca do Mural dos Criadores depois da `0027` do hub; o teste de ponta a ponta na staging dos Lotes 11 e 14 a 19; e as decisões em aberto da Helena (seções dos lotes). O Lote 20 só quando ela pedir.

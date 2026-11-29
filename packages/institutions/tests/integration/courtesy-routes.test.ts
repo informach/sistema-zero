@@ -10,6 +10,7 @@ import {
   silentLogger,
 } from '../fakes/in-memory'
 import { inMemoryCourtesies } from '../fakes/in-memory-courtesy'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 // Rotas do lote 16 por `app.handle` (contrato em docs/familias-e-escolas/contratos/lote-16-cortesia.md,
 // seções 6.3, 6.8 e 6.10).
@@ -55,6 +56,7 @@ async function montar() {
     logger: silentLogger,
     service: new InstitutionAdminService(staff),
     people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(invitations, gateway),
       tenant: (id) => invitations.tenant(id),
       lookup: invitations,
       gateway,

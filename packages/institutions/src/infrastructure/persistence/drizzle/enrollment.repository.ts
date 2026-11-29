@@ -17,9 +17,17 @@ import {
   type ProfessionalRecord,
 } from '../../../domain/enrollment'
 import type { Database } from './db'
+import { endIdentityIntents } from './identity-intent-transitions'
 import { markMuralSync } from './institution.repository'
 import { isUniqueViolation } from './pg-errors'
-import { enrollmentPlans, enrollments, institutionCodes, institutions, invitations } from './schema'
+import {
+  enrollmentAuthorizationDecisions,
+  enrollmentPlans,
+  enrollments,
+  institutionCodes,
+  institutions,
+  invitations,
+} from './schema'
 import { type Transaction, withInstitution, withStaff } from './tenant'
 
 type EnrollmentRow = typeof enrollments.$inferSelect
@@ -106,7 +114,7 @@ function contextOf(row: {
  * "inscrever sem pagar" e a cortesia: a família que paga depois volta a contar pela instituição
  * onde pagou). `ON CONFLICT DO NOTHING` sem alvo cobre os dois únicos (a chave e o parcial do lead).
  */
-async function writePlan(
+export async function writePlan(
   tx: Transaction,
   enrollment: { id: string; institutionId: string; accountId: string },
   plan: EnrollmentPlanInput,
@@ -425,6 +433,7 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
           })
           .returning()
         if (!row) throw new Error('Inscrição não gravada')
+        await recordAuthorization(tx, row)
         return enrollmentRecord(row)
       })
     } catch (error) {
@@ -462,6 +471,10 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
           ),
         )
         .returning()
+      if (row) {
+        await endIdentityIntents(tx, 'enrollment', row.id)
+        await recordAuthorization(tx, row)
+      }
       return row ? enrollmentRecord(row) : null
     })
   }
@@ -519,6 +532,7 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
           ),
         )
         .returning()
+      if (row) await endIdentityIntents(tx, 'enrollment', row.id)
       return row ? enrollmentRecord(row) : null
     })
   }
@@ -550,6 +564,7 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
         .where(scope)
         .returning()
       if (!row) return null
+      await endIdentityIntents(tx, 'enrollment', row.id)
       // Encerrar uma inscrição autorizada tira a criança do mural da clínica: sincronização.
       if (before.muralConsentAt !== null) await markMuralSync(tx, null)
       return enrollmentRecord(row)
@@ -591,6 +606,7 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
         .where(scope)
         .returning()
       if (!row) return null
+      await endIdentityIntents(tx, 'enrollment', row.id)
       // A criança autorizada sai do mural da clínica: o pedido de sincronização na mesma transação.
       if (before.muralConsentAt !== null) await markMuralSync(tx, null)
       return enrollmentRecord(row)
@@ -631,4 +647,17 @@ export class DrizzleEnrollmentTenantRepository implements EnrollmentTenantReposi
 export function enrollmentTenantFactory(db: Database) {
   return (institutionId: string): EnrollmentTenantRepository =>
     new DrizzleEnrollmentTenantRepository(db, institutionId)
+}
+
+/** Snapshot immutable of the family decision; later nominal choices append another decision. */
+async function recordAuthorization(tx: Transaction, row: EnrollmentRow): Promise<void> {
+  await tx.insert(enrollmentAuthorizationDecisions).values({
+    institutionId: row.institutionId,
+    enrollmentId: row.id,
+    profileId: row.profileId,
+    actorId: row.accountId,
+    version: row.authorizationVersion,
+    text: row.authorizationText,
+    decidedAt: row.authorizedAt,
+  })
 }

@@ -55,3 +55,6 @@ export const MURAL_SYNC_LOCK_KEY = '1717000000000017'
  * usa este número (conferido com `git grep`).
  */
 export const ASSIGNMENT_CYCLE_LOCK_KEY = '1818000000000018'
+
+/** Durable identity source deliveries, independent of the content cycles. */
+export const IDENTITY_SYNC_LOCK_KEY = '1920000000000001'

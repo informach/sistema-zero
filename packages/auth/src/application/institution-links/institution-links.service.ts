@@ -2,16 +2,15 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
 import {
   type InstitutionGrade,
+  InstitutionIdentityCommandSchema,
+  type InstitutionIdentityReceipt,
   type InstitutionKind,
   type InstitutionLinkRole,
-  isInstitutionGrade,
-  isInstitutionKind,
   isInstitutionLinkRole,
   linkRolesFor,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import {
-  InstitutionLinkNotFoundError,
   type InstitutionLinkRecord,
   type InstitutionLinkSubjectKind,
   isLinkInForce,
@@ -24,25 +23,6 @@ import { ProfileNotFoundError } from '../../domain/profile/profile.errors'
 import { UserNotFoundError } from '../../domain/user/user.errors'
 
 const UUID = new RegExp(IDENTITY_UUID_PATTERN)
-
-export interface SaveInstitutionLinkCommand {
-  subjectId: string
-  subjectKind: InstitutionLinkSubjectKind
-  institutionId: string
-  institutionKind: InstitutionKind
-  role: InstitutionLinkRole
-  /** Ano escolar, só no aluno. Ausente: ao atualizar, o gravado continua; `null` apaga. */
-  grade?: InstitutionGrade | null
-  /**
-   * `pending` = o aluno antes do bilhete do primeiro acesso. Ausente: ao criar `active`; ao
-   * atualizar, o gravado continua (regravar o ano não ativa um aluno pendente).
-   */
-  status?: 'pending' | 'active'
-  /** Ausente: ao criar vale agora; ao atualizar, o início gravado continua. */
-  startsAt?: Date
-  /** Fim já combinado (ex.: o contrato), no futuro. Ausente: o gravado continua; `null` tira. */
-  endsAt?: Date | null
-}
 
 export interface CheckInstitutionLinkQuery {
   subjectId: string
@@ -96,89 +76,31 @@ export class InstitutionLinksService {
     private readonly users: UserRepository,
     private readonly profiles: ProfileRepository,
     private readonly clock: () => Date,
-    private readonly newId: () => string,
     private readonly logger: Logger,
   ) {}
 
-  async save(
-    command: SaveInstitutionLinkCommand,
-  ): Promise<{ link: InstitutionLinkView; created: boolean }> {
-    assertUuid(command.subjectId, 'subjectId')
-    assertUuid(command.institutionId, 'institutionId')
-    if (!isInstitutionKind(command.institutionKind))
-      throw new ValidationError('Tipo de instituição inválido')
-    if (!isInstitutionLinkRole(command.role)) throw new ValidationError('Papel inválido')
-    if (!linkRolesFor(command.institutionKind).includes(command.role))
-      throw new ValidationError('Este papel não existe neste tipo de instituição')
-    if (command.subjectKind !== subjectKindForRole(command.role)) {
-      throw new ValidationError(
-        command.role === 'aluno'
-          ? 'O vínculo de aluno é sempre de um perfil'
-          : 'O vínculo de quem trabalha na instituição é sempre de uma conta',
-      )
-    }
-    const grade = command.grade
+  async applySource(input: unknown): Promise<InstitutionIdentityReceipt> {
+    const parsed = InstitutionIdentityCommandSchema.safeParse(input)
+    if (!parsed.success) throw new ValidationError('Comando de origem institucional inválido')
+    const command = parsed.data
+    const scope = command.scope
     if (
-      grade !== undefined &&
-      grade !== null &&
-      (command.role !== 'aluno' || !isInstitutionGrade(grade))
+      scope.subjectKind !== subjectKindForRole(scope.role) ||
+      !linkRolesFor(scope.institutionKind).includes(scope.role) ||
+      (scope.grade !== null && (scope.role !== 'aluno' || scope.institutionKind !== 'escola'))
     )
-      throw new ValidationError('Ano escolar só no vínculo de aluno, e do vocabulário')
-    const status = command.status
-    if (status !== undefined && status !== 'pending' && status !== 'active')
-      throw new ValidationError('Um vínculo novo começa pendente ou ativo')
-
-    const now = this.clock()
-    const startsAt = command.startsAt
-    const endsAt = command.endsAt
-    // O fim contra o início GRAVADO (pedido sem `startsAt`) quem confere é o CHECK do banco.
-    if (endsAt) {
-      const floor = Math.max(now.getTime(), startsAt?.getTime() ?? 0)
-      if (endsAt.getTime() <= floor)
-        throw new ValidationError('O fim do vínculo precisa ser depois do início e de agora')
-    }
-
-    const subjectId = command.subjectId.toLowerCase()
-    await this.assertSubjectExists(subjectId, command.subjectKind)
-
-    const { link, created } = await this.links.save({
-      id: this.newId(),
-      subjectId,
-      subjectKind: command.subjectKind,
-      institutionId: command.institutionId.toLowerCase(),
-      institutionKind: command.institutionKind,
-      role: command.role,
-      grade,
-      status,
-      startsAt,
-      endsAt,
-      now,
+      throw new ValidationError('Papel ou sujeito da origem institucional inválido')
+    if (command.state !== 'ended')
+      await this.assertSubjectExists(scope.subjectId, scope.subjectKind)
+    const receipt = await this.links.applySource(command, this.clock())
+    this.logger.info('auth.institution_source.applied', {
+      institutionId: scope.institutionId,
+      sourceRef: receipt.sourceRef,
+      version: receipt.version,
+      state: receipt.state,
+      active: receipt.active,
     })
-    this.logger.info('auth.institution_link.saved', {
-      linkId: link.id,
-      subjectKind: link.subjectKind,
-      subjectId: link.subjectId,
-      institutionId: link.institutionId,
-      role: link.role,
-      status: link.status,
-      created,
-    })
-    return { link: toInstitutionLinkView(link), created }
-  }
-
-  /** Encerra o vínculo. Idempotente: repetir devolve o já encerrado, sem mudar a data. */
-  async end(id: string): Promise<InstitutionLinkView> {
-    assertUuid(id, 'id')
-    const link = await this.links.end(id.toLowerCase(), this.clock())
-    if (!link) throw new InstitutionLinkNotFoundError()
-    this.logger.info('auth.institution_link.ended', {
-      linkId: link.id,
-      subjectKind: link.subjectKind,
-      subjectId: link.subjectId,
-      institutionId: link.institutionId,
-      role: link.role,
-    })
-    return toInstitutionLinkView(link)
+    return receipt
   }
 
   /**

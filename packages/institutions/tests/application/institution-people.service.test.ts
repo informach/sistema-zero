@@ -6,6 +6,8 @@ import {
 } from '../../src/application/institution-people.service'
 import { InstitutionNotFoundError, InstitutionValidationError } from '../../src/domain/institution'
 import {
+  type GatewayResult,
+  type InstitutionsGateway,
   InstitutionUnavailableError,
   InvitationEmailMismatchError,
   InvitationExistsError,
@@ -21,6 +23,7 @@ import {
   InMemoryStaffRepository,
   silentLogger,
 } from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 const ACTOR = { id: '11111111-1111-4111-8111-111111111111', name: 'Júlia da Equipe' }
 const PAULA = {
@@ -31,12 +34,15 @@ const PAULA = {
 const COMMUNITY = 'https://comunidade.exemplo.com.br/'
 const DAY = 86_400_000
 
-async function montar(opts: { communityUrl?: string | null } = {}) {
+async function montar(
+  opts: { communityUrl?: string | null; gateway?: FakeInstitutionsGateway } = {},
+) {
   const staff = new InMemoryStaffRepository()
   const store = new InMemoryInvitationStore(staff)
-  const gateway = new FakeInstitutionsGateway()
+  const gateway = opts.gateway ?? new FakeInstitutionsGateway()
   const clock = { now: new Date('2026-12-01T12:00:00Z') }
   const service = new InstitutionPeopleService({
+    identity: inMemoryIdentity(store, gateway, () => clock.now),
     tenant: (id) => store.tenant(id),
     lookup: store,
     gateway,
@@ -61,7 +67,15 @@ async function montar(opts: { communityUrl?: string | null } = {}) {
     createdBy: ACTOR.id,
   })
   if (!escola || !clinica) throw new Error('seed')
-  return { service, store, gateway, clock, escola: escola.id, clinica: clinica.id }
+  return {
+    service,
+    store,
+    gateway,
+    clock,
+    identity: inMemoryIdentity(store, gateway, () => clock.now),
+    escola: escola.id,
+    clinica: clinica.id,
+  }
 }
 
 /** O token que saiu no link do e-mail (o único lugar onde ele existe). */
@@ -69,6 +83,33 @@ function tokenDoEmail(gateway: FakeInstitutionsGateway, index = -1): string {
   const email = gateway.emails.at(index)
   const link = new URL(email?.input.variables.link ?? 'http://x/')
   return link.searchParams.get('token') ?? ''
+}
+
+/** Failures after the real versioned transport has committed, plus actual delivery counts. */
+class ReviewIdentityTransportGateway extends FakeInstitutionsGateway {
+  failEnd = false
+  loseSaveResponse = false
+  failActivation = false
+  intercepted = 0
+
+  override async applyIdentitySource(
+    command: Parameters<InstitutionsGateway['applyIdentitySource']>[0],
+  ): Promise<GatewayResult> {
+    if (
+      (command.state === 'ended' && this.failEnd) ||
+      (command.state === 'active' && this.failActivation)
+    ) {
+      this.intercepted++
+      this.identityCommands.push(structuredClone(command))
+      return { status: 503, body: { error: { code: 'AUTH_UNAVAILABLE' } } }
+    }
+    const committed = await super.applyIdentitySource(command)
+    if (this.loseSaveResponse && command.state === 'prepared' && committed.status === 200) {
+      this.intercepted++
+      return { status: 504, body: { error: { code: 'GATEWAY_TIMEOUT' } } }
+    }
+    return committed
+  }
 }
 
 async function falha(fn: () => Promise<unknown>): Promise<unknown> {
@@ -79,6 +120,97 @@ async function falha(fn: () => Promise<unknown>): Promise<unknown> {
   }
   throw new Error('deveria ter falhado')
 }
+
+describe('review-001: integridade da autoridade institucional', () => {
+  test('cancelamento vencedor rejeita preparação atrasada e não emite autoridade', async () => {
+    const transport = new ReviewIdentityTransportGateway()
+    const { service, gateway, escola } = await montar({ gateway: transport })
+    const { person } = await service.invite(
+      escola,
+      { email: PAULA.email, role: 'coordenacao' },
+      ACTOR,
+    )
+    const token = tokenDoEmail(gateway)
+    gateway.beforeSave = async () => {
+      gateway.beforeSave = null
+      await service.revoke(escola, person.invitationId, ACTOR)
+    }
+
+    expect(await falha(() => service.accept(token, PAULA))).toBeInstanceOf(
+      InvitationUnavailableError,
+    )
+    expect((await service.people(escola))[0]?.status).toBe('revoked')
+    expect(gateway.identityCommands.some((command) => command.state === 'ended')).toBe(true)
+    // Não basta a UI recusar o aceite: Auth não pode conservar autoridade emitível no JWT.
+    expect([...gateway.links.values()].some((link) => link.active)).toBe(false)
+  })
+
+  test('save com recibo perdido e cancelamento posterior não deixa autoridade sem origem', async () => {
+    const transport = new ReviewIdentityTransportGateway()
+    transport.loseSaveResponse = true
+    const { service, gateway, escola } = await montar({ gateway: transport })
+    const { person } = await service.invite(
+      escola,
+      { email: PAULA.email, role: 'coordenacao' },
+      ACTOR,
+    )
+
+    expect(await falha(() => service.accept(tokenDoEmail(gateway), PAULA))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+    expect(transport.intercepted).toBe(1)
+    await service.revoke(escola, person.invitationId, ACTOR)
+
+    expect((await service.people(escola))[0]?.status).toBe('revoked')
+    // O commit remoto aconteceu, mas seu ID nunca chegou ao serviço. A origem ainda deve
+    // controlar a autoridade; depender apenas do authLinkId recebido não resolve a falha.
+    expect([...gateway.links.values()].some((link) => link.active)).toBe(false)
+  })
+})
+
+describe('review-001: pendência observável e convergência', () => {
+  test('aceite local com ativação 503 não retorna sucesso; retry de accepted conclui', async () => {
+    const transport = new ReviewIdentityTransportGateway()
+    const { service, gateway, escola, store } = await montar({ gateway: transport })
+    const { person } = await service.invite(
+      escola,
+      { email: PAULA.email, role: 'coordenacao' },
+      ACTOR,
+    )
+    const token = tokenDoEmail(gateway)
+    transport.failActivation = true
+    expect(await falha(() => service.accept(token, PAULA))).toBeInstanceOf(UpstreamUnavailableError)
+    expect(transport.intercepted).toBe(1)
+    expect(store.rows.find((row) => row.id === person.invitationId)?.status).toBe('accepted')
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
+    expect(await falha(() => service.people(escola))).toBeInstanceOf(UpstreamUnavailableError)
+    transport.failActivation = false
+    await service.accept(token, PAULA)
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(true)
+  })
+
+  test('retirada falha permanece na fila; retomada encerra sem perder outras fontes', async () => {
+    const transport = new ReviewIdentityTransportGateway()
+    const { service, gateway, escola, identity, store } = await montar({ gateway: transport })
+    const { person } = await service.invite(
+      escola,
+      { email: PAULA.email, role: 'coordenacao' },
+      ACTOR,
+    )
+    await service.accept(tokenDoEmail(gateway), PAULA)
+    transport.failEnd = true
+    expect(await falha(() => service.revoke(escola, person.invitationId, ACTOR))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+    expect(transport.intercepted).toBe(1)
+    expect(store.rows.find((row) => row.id === person.invitationId)?.status).toBe('ended')
+    expect(store.identity?.failures.at(-1)?.status).toBe(503)
+    transport.failEnd = false
+    await identity.runCycle()
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
+    await service.revoke(escola, person.invitationId, ACTOR)
+  })
+})
 
 describe('convidar', () => {
   test('cria o convite pendente de 14 dias e manda o e-mail com o link e o papel', async () => {
@@ -243,7 +375,7 @@ describe('reenviar e cancelar', () => {
     expect((await service.people(escola)).map((p) => p.status)).toEqual(['pending', 'revoked'])
   })
 
-  test('retirar a pessoa ativa encerra o vínculo no auth antes; repetir não chama de novo', async () => {
+  test('retirada persiste antes da entrega; falha fica pendente e repetir retoma', async () => {
     const { service, gateway, escola } = await montar()
     const { person } = await service.invite(
       escola,
@@ -258,17 +390,17 @@ describe('reenviar e cancelar', () => {
     expect(await falha(() => service.revoke(escola, person.invitationId, ACTOR))).toBeInstanceOf(
       UpstreamUnavailableError,
     )
-    expect((await service.people(escola))[0]?.status).toBe('active')
+    expect(await falha(() => service.people(escola))).toBeInstanceOf(UpstreamUnavailableError)
 
     gateway.down = false
     const { person: retirada } = await service.revoke(escola, person.invitationId, ACTOR)
     expect(retirada).toMatchObject({ status: 'ended', userId: PAULA.userId, name: PAULA.name })
     expect(retirada.endedAt).not.toBeNull()
-    expect(gateway.ends).toEqual([linkId, linkId])
+    expect(gateway.ends).toEqual([linkId])
     expect(gateway.links.get(linkId)?.ended).toBe(true)
 
     await service.revoke(escola, person.invitationId, ACTOR)
-    expect(gateway.ends).toHaveLength(2)
+    expect(gateway.ends).toHaveLength(1)
     // Retirada, pode ser convidada de novo; o aceite novo grava um vínculo novo.
     await service.invite(escola, { email: PAULA.email, role: 'gestao' }, ACTOR)
     await service.accept(tokenDoEmail(gateway), PAULA)
@@ -360,7 +492,7 @@ describe('consulta pública e aceite', () => {
     const token = tokenDoEmail(gateway)
     gateway.down = true
     expect(await falha(() => service.accept(token, PAULA))).toBeInstanceOf(UpstreamUnavailableError)
-    expect((await service.people(escola))[0]?.status).toBe('pending')
+    expect(await falha(() => service.people(escola))).toBeInstanceOf(UpstreamUnavailableError)
     gateway.down = false
     await service.accept(token, PAULA)
     expect((await service.people(escola))[0]?.status).toBe('active')
@@ -371,7 +503,7 @@ describe('consulta pública e aceite', () => {
     await service.invite(escola, { email: PAULA.email, role: 'professor' }, ACTOR)
     const token = tokenDoEmail(gateway)
     // A resposta 2xx sem id de vínculo também não vale como gravado.
-    gateway.saveStaffLink = async () => ({ status: 201, body: { created: true } })
+    gateway.applyIdentitySource = async () => ({ status: 200, body: { active: true } })
     expect(await falha(() => service.accept(token, PAULA))).toBeInstanceOf(UpstreamUnavailableError)
   })
 
@@ -411,10 +543,8 @@ describe('consulta pública e aceite', () => {
     expect(await falha(() => service.accept(token, PAULA))).toBeInstanceOf(
       InvitationUnavailableError,
     )
-    const [linkId] = [...gateway.links.keys()]
-    if (linkId === undefined) throw new Error('O aceite não gravou o vínculo esperado')
-    expect(gateway.ends).toEqual([linkId])
-    expect(gateway.links.get(linkId)?.ended).toBe(true)
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
+    expect(gateway.identityCommands.some((command) => command.state === 'ended')).toBe(true)
     expect((await service.people(escola))[0]?.status).toBe('revoked')
   })
 

@@ -1,3 +1,4 @@
+import type { InstitutionIdentityCommand } from '@sistemazero/core/institutions'
 import {
   CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES,
   INSTITUTION_ENROLLMENT_OPEN_STATUSES,
@@ -43,6 +44,7 @@ import type {
   LessonEvidenceCall,
   SendEmailInput,
 } from '../../src/domain/invitation'
+import { type InMemoryIdentityIntentRepository, inMemoryIdentity } from './in-memory-identity'
 
 export const silentLogger: Logger = {
   debug: () => {},
@@ -196,6 +198,7 @@ function strip(row: StoredInvitation): InvitationRecord {
  * convites de outra (a política de linha do banco).
  */
 export class InMemoryInvitationStore implements InvitationLookupRepository {
+  identity?: InMemoryIdentityIntentRepository
   readonly rows: StoredInvitation[] = []
   private seq = 0
 
@@ -304,6 +307,7 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
     if (row?.status !== 'pending') return null
     row.tokenHash = tokenHash
     row.expiresAt = expiresAt.toISOString()
+    this.store.identity?.endEntity('invitation', id)
     return strip(row)
   }
 
@@ -311,6 +315,7 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
     const row = this.find(id)
     if (row?.status !== 'pending') return null
     row.status = 'revoked'
+    this.store.identity?.endEntity('invitation', id)
     return strip(row)
   }
 
@@ -334,6 +339,7 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
     if (row?.status !== 'accepted') return null
     row.status = 'ended'
     row.endedAt = endedAt.toISOString()
+    this.store.identity?.endEntity('invitation', id)
     return strip(row)
   }
 
@@ -344,8 +350,18 @@ class InMemoryTenantRepository implements TenantInstitutionRepository {
   }
 }
 
-type SaveLinkInput = Parameters<InstitutionsGateway['saveStaffLink']>[0]
-type StudentLinkInput = Parameters<InstitutionsGateway['saveStudentLink']>[0]
+type SaveLinkInput = {
+  userId: string
+  institutionId: string
+  institutionKind: InstitutionKind
+  role: import('@sistemazero/core/institutions').InstitutionStaffRole
+}
+type StudentLinkInput = {
+  profileId: string
+  institutionId: string
+  institutionKind: InstitutionKind
+  grade: import('@sistemazero/core/institutions').InstitutionGrade | null
+}
 type CreateProfileInput = Parameters<InstitutionsGateway['createChildProfile']>[0]
 type GrantCourtesyInput = Parameters<InstitutionsGateway['grantCourtesy']>[0]
 type CheckLinkInput = Parameters<InstitutionsGateway['checkStaffLink']>[0]
@@ -375,7 +391,10 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
   readonly studentSaves: StudentLinkInput[] = []
   readonly ends: string[] = []
   readonly emails: { input: SendEmailInput; idempotencyKey: string }[] = []
-  readonly links = new Map<string, { key: string; ended: boolean }>()
+  readonly links = new Map<string, { key: string; ended: boolean; active?: boolean }>()
+  readonly identityCommands: InstitutionIdentityCommand[] = []
+  readonly identitySources = new Map<string, InstitutionIdentityCommand>()
+  beforeIdentityApply: ((command: InstitutionIdentityCommand) => Promise<void>) | null = null
   /** Os perfis do auth (id → perfil). */
   readonly profiles = new Map<string, FakeProfile>()
   readonly profileRequests: CreateProfileInput[] = []
@@ -424,6 +443,76 @@ export class FakeInstitutionsGateway implements InstitutionsGateway {
     const id = `aaaaaaaa-0000-4000-8000-${String(this.seq).padStart(12, '0')}`
     this.links.set(id, { key, ended: false })
     return { status: 201, body: { link: { id }, created: true } }
+  }
+
+  async applyIdentitySource(command: InstitutionIdentityCommand): Promise<GatewayResult> {
+    this.identityCommands.push(structuredClone(command))
+    if (this.beforeIdentityApply) await this.beforeIdentityApply(command)
+    if (this.down) return { status: 502, body: null }
+    const scope = command.scope
+    const key = `${scope.subjectId}:${scope.institutionId}:${scope.role}`
+    if (command.state !== 'ended' && scope.subjectKind === 'profile') {
+      const profile = this.profiles.get(scope.subjectId)
+      if (!profile || profile.archived)
+        return { status: 404, body: { error: { code: 'PROFILE_NOT_FOUND' } } }
+    }
+    if (command.state === 'prepared') {
+      if (scope.subjectKind === 'profile') {
+        this.studentSaves.push({
+          profileId: scope.subjectId,
+          institutionId: scope.institutionId,
+          institutionKind: scope.institutionKind,
+          grade: scope.grade,
+        })
+        this.calls.push('studentLink')
+        if (this.beforeStudentSave) await this.beforeStudentSave()
+        if (this.studentLinkStatus !== null)
+          return {
+            status: this.studentLinkStatus,
+            body: { error: { code: this.studentLinkCode } },
+          }
+        const profile = this.profiles.get(scope.subjectId)
+        if (!profile || profile.archived)
+          return { status: 404, body: { error: { code: 'PROFILE_NOT_FOUND' } } }
+      } else {
+        this.saves.push({
+          userId: scope.subjectId,
+          institutionId: scope.institutionId,
+          institutionKind: scope.institutionKind,
+          role: scope.role as SaveLinkInput['role'],
+        })
+        if (this.beforeSave) await this.beforeSave()
+      }
+    }
+    const previous = this.identitySources.get(command.sourceRef)
+    if (!previous || previous.version < command.version)
+      this.identitySources.set(command.sourceRef, structuredClone(command))
+    const source = this.identitySources.get(command.sourceRef)!
+    const aggregate = [...this.identitySources.values()].filter(
+      (row) => `${row.scope.subjectId}:${row.scope.institutionId}:${row.scope.role}` === key,
+    )
+    const active = aggregate.some((row) => row.state === 'active')
+    const prepared = aggregate.some((row) => row.state === 'prepared')
+    let open = [...this.links.entries()].find(([, row]) => row.key === key && !row.ended)
+    if (!open && (active || prepared)) {
+      const saved = this.openLink(key).body as { link: { id: string } }
+      open = [saved.link.id, this.links.get(saved.link.id)!]
+    }
+    if (open) {
+      open[1].active = active
+      open[1].ended = !active && !prepared
+    }
+    if (command.state === 'ended' && open?.[1].ended) this.ends.push(open[0])
+    return {
+      status: 200,
+      body: {
+        sourceRef: source.sourceRef,
+        version: source.version,
+        state: source.state,
+        linkId: open?.[0] ?? null,
+        active,
+      },
+    }
   }
 
   /** Um perfil de criança que já existe na conta. */
@@ -652,6 +741,7 @@ function assertEnrollmentRules(row: EnrollmentRecord): void {
  * de gravar (para montar a corrida de duas abas).
  */
 export class InMemoryEnrollmentStore implements EnrollmentRepository {
+  identity?: InMemoryIdentityIntentRepository
   readonly rows: EnrollmentRecord[] = []
   readonly plans: StoredPlan[] = []
   beforeCreate: (() => Promise<void>) | null = null
@@ -956,6 +1046,7 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
   ): Promise<EnrollmentRecord | null> {
     const row = this.own(id, accountId)
     if (row?.status !== 'aguardando_pagamento') return null
+    this.store.identity?.endEntity('enrollment', id)
     return this.store.write(row, { ...patch, authorizedAt: patch.authorizedAt.toISOString() })
   }
 
@@ -978,6 +1069,7 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
   async cancel(id: string, accountId: string, at: Date): Promise<EnrollmentRecord | null> {
     const row = this.own(id, accountId)
     if (row?.status !== 'aguardando_pagamento') return null
+    this.store.identity?.endEntity('enrollment', id)
     return this.store.write(row, {
       status: 'cancelada',
       endedAt: at.toISOString(),
@@ -991,6 +1083,7 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
     if (!row || !(['confirmada', 'aguardando_crianca'] as string[]).includes(row.status))
       return null
     const hadConsent = row.muralConsentAt !== null
+    this.store.identity?.endEntity('enrollment', id)
     const saved = this.store.write(row, {
       status: 'encerrada',
       endedAt: at.toISOString(),
@@ -1031,6 +1124,7 @@ class InMemoryEnrollmentTenant implements EnrollmentTenantRepository {
     const row = this.inSpace(id)
     if (row?.status !== 'confirmada') return null
     const hadConsent = row.muralConsentAt !== null
+    this.store.identity?.endEntity('enrollment', id)
     const saved = this.store.write(row, {
       status: 'encerrada',
       endedAt: at.toISOString(),
@@ -1051,6 +1145,7 @@ export function inMemoryEnrollments(
 ) {
   const store = new InMemoryEnrollmentStore(staff, invitations)
   const service = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(store, gateway),
     repo: store,
     tenant: (id) => store.tenant(id),
     gateway,

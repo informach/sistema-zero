@@ -804,3 +804,11 @@ e-mail é IMUTÁVEL no self-service — vínculo com as compras) · 2FA · locko
 - [ ] Sem `any` novo; entradas validadas (Zod/TypeBox). `passwordHash` nunca exposto.
 - [ ] Mudou schema? Gerou a migration (`db:generate`) e commitou.
 - [ ] Mudou contrato de porta/claims/config? Atualizou este `CLAUDE.md`.
+
+### Revisão 001 — autoridade institucional por fonte (29/11/2026)
+
+A única mutação institucional S2S é `POST /auth/internal/institution-link-sources/apply`, com `InstitutionIdentityCommand` do Core. As mutações antigas por vínculo agregado foram removidas; não reintroduzir endpoint sem versão. Cada fonte tem referência estável (`invitation:<id>:<accountId>` ou `enrollment:<id>:<profileId>`), versão e estado `prepared|active|ended`. Preparar não emite claim. Tombstones persistem e rejeitam ativação atrasada; fontes válidas do mesmo sujeito/instituição/papel agregam um vínculo. A projeção não é a fonte de verdade da autorização.
+
+`applySource` trava conta→perfil antes de gravar a projeção para serializar com exclusão/arquivamento. `check` e emissão de JWT continuam relendo o vínculo ativo; o contrato existente de renovação do JWT (até 15 minutos) permanece. Migrações 0029/0030 fazem a troca coordenada: links legados ativos viram pendentes, e o reconciliador Institutions entrega as fontes comprovadas. Executar junto das migrações 0012/0013 de Institutions e do Gateway novo; não usar binário antigo após a troca. IDs de perfil e produtos familiares são preservados.
+
+Prova SQL do protocolo: `TEST_DATABASE_URL=<banco isolado> bun test tests/db/institution-links.test.ts`. Métodos de semente de projeção existem somente em `tests/fakes/institution-link-projection.ts`, não no serviço/porta/repositório produtivo.

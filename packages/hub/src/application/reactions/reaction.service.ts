@@ -49,7 +49,10 @@ export class ReactionService {
       if (mb?.kind === 'ban') throw new UserBannedError()
     }
     if (!isAllowedEmoji(emoji, space.audience)) throw new EmojiNotAllowedError()
-    await this.reactions.add(target, targetId, actor.userId, emoji.trim(), this.clock())
+    await this.reactions.add(target, targetId, actor.userId, emoji.trim(), this.clock(), {
+      kind: 'channel',
+      channelId,
+    })
     return { ok: true }
   }
 
@@ -59,9 +62,12 @@ export class ReactionService {
     targetId: string,
     emoji: string,
   ): Promise<{ ok: true }> {
-    const { space } = await this.requireTargetVisible(actor, target, targetId)
+    const { space, channelId } = await this.requireTargetVisible(actor, target, targetId)
     if (!(await this.access.canInteractSpace(actor, space))) throw new AccessDeniedError()
-    await this.reactions.remove(target, targetId, actor.userId, emoji.trim())
+    await this.reactions.remove(target, targetId, actor.userId, emoji.trim(), {
+      kind: 'channel',
+      channelId,
+    })
     return { ok: true }
   }
 

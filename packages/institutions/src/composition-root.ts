@@ -1,6 +1,10 @@
 import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { type AssignmentCycleHandle, startAssignmentCycle } from './application/assignment-cycle'
 import { type CourtesyCycleHandle, startCourtesyCycle } from './application/courtesy-cycle'
+import {
+  type IdentitySyncCycleHandle,
+  startIdentitySyncCycle,
+} from './application/identity-sync-cycle'
 import { InstitutionAdminService } from './application/institution-admin.service'
 import { InstitutionAreaService } from './application/institution-area.service'
 import { InstitutionAssignmentService } from './application/institution-assignment.service'
@@ -9,6 +13,7 @@ import {
   InstitutionCourtesyService,
 } from './application/institution-courtesy.service'
 import { InstitutionEnrollmentService } from './application/institution-enrollment.service'
+import { InstitutionIdentityService } from './application/institution-identity.service'
 import { InstitutionMuralService } from './application/institution-mural.service'
 import { InstitutionPeopleService } from './application/institution-people.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
@@ -35,6 +40,7 @@ import {
   DrizzleEnrollmentRepository,
   enrollmentTenantFactory,
 } from './infrastructure/persistence/drizzle/enrollment.repository'
+import { DrizzleIdentityIntentRepository } from './infrastructure/persistence/drizzle/identity-intent.repository'
 import {
   DrizzleInvitationLookupRepository,
   DrizzleMuralRepository,
@@ -45,6 +51,7 @@ import {
 import {
   ASSIGNMENT_CYCLE_LOCK_KEY,
   COURTESY_CYCLE_LOCK_KEY,
+  IDENTITY_SYNC_LOCK_KEY,
   MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
 } from './infrastructure/persistence/drizzle/session-advisory-lock'
@@ -84,6 +91,11 @@ export function createApplication(env: Env): Application {
   // Lote 17: o mural de cada instituição (o interruptor, a autorização da família e a
   // sincronização com o hub pela borda). O empurrão depois de cada mudança e o ciclo dividem o
   // lock de SESSÃO entre réplicas só no ciclo (o empurrão é melhor esforço e idempotente).
+  const identity = new InstitutionIdentityService({
+    repo: new DrizzleIdentityIntentRepository(connection.db),
+    gateway,
+    logger,
+  })
   const enrollmentRepo = new DrizzleEnrollmentRepository(connection.db)
   const enrollmentTenant = enrollmentTenantFactory(connection.db)
   const murals = new InstitutionMuralService({
@@ -99,6 +111,7 @@ export function createApplication(env: Env): Application {
   const syncMural = (institutionId: string) => murals.syncNow(institutionId)
   const service = new InstitutionAdminService(staffRepo, { syncMural })
   const people = new InstitutionPeopleService({
+    identity,
     tenant: tenantRepositoryFactory(connection.db),
     lookup: new DrizzleInvitationLookupRepository(connection.db),
     gateway,
@@ -110,6 +123,7 @@ export function createApplication(env: Env): Application {
   // Lote 16: as opções trazem a indicação do plano de cortesia para o e-mail da conta.
   const courtesyRepo = new DrizzleCourtesyRepository(connection.db)
   const enrollments = new InstitutionEnrollmentService({
+    identity,
     repo: enrollmentRepo,
     tenant: enrollmentTenant,
     gateway,
@@ -174,6 +188,7 @@ export function createApplication(env: Env): Application {
     },
   })
 
+  let identityCycle: IdentitySyncCycleHandle | null = null
   let server: ReturnType<typeof app.listen> | null = null
   let courtesyCycle: CourtesyCycleHandle | null = null
   let muralCycle: MuralSyncCycleHandle | null = null
@@ -186,6 +201,14 @@ export function createApplication(env: Env): Application {
       logger.info('app.started', { port: env.PORT, appEnv: env.APP_ENV ?? 'dev' })
       // O ciclo da cortesia não sobe nos testes (e `COURTESY_CYCLE_INTERVAL_MS=0` o desliga).
       if (env.NODE_ENV !== 'test') {
+        identityCycle = startIdentitySyncCycle({
+          run: () =>
+            withSessionAdvisoryLock(connection.sql, IDENTITY_SYNC_LOCK_KEY, () =>
+              identity.runCycle(),
+            ),
+          intervalMs: env.IDENTITY_SYNC_INTERVAL_MS,
+          logger,
+        })
         courtesyCycle = startCourtesyCycle({
           run: () => courtesies.runCycle(),
           intervalMs: env.COURTESY_CYCLE_INTERVAL_MS,
@@ -207,7 +230,12 @@ export function createApplication(env: Env): Application {
     },
     async stop() {
       // Os ciclos primeiro: nenhuma volta nova começa e a que está em voo termina antes da conexão.
-      await Promise.all([courtesyCycle?.stop(), muralCycle?.stop(), assignmentCycle?.stop()])
+      await Promise.all([
+        identityCycle?.stop(),
+        courtesyCycle?.stop(),
+        muralCycle?.stop(),
+        assignmentCycle?.stop(),
+      ])
       await server?.stop()
       await connection.close()
     },

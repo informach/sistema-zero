@@ -111,19 +111,8 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
   }
 
   return {
-    saveStaffLink(input) {
-      return post('/auth/internal/institution-links', {
-        subjectId: input.userId,
-        subjectKind: 'account',
-        institutionId: input.institutionId,
-        institutionKind: input.institutionKind,
-        role: input.role,
-        status: 'active',
-      })
-    },
-
-    endLink(linkId) {
-      return post(`/auth/internal/institution-links/${encodeURIComponent(linkId)}/end`, {})
+    applyIdentitySource(input) {
+      return post('/auth/internal/institution-link-sources/apply', input)
     },
 
     sendEmail(input: SendEmailInput, idempotencyKey: string) {
@@ -152,19 +141,6 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         accountId: input.accountId,
         name: input.name,
         birthDate: input.birthDate,
-      })
-    },
-
-    saveStudentLink(input) {
-      return post('/auth/internal/institution-links', {
-        subjectId: input.profileId,
-        subjectKind: 'profile',
-        institutionId: input.institutionId,
-        institutionKind: input.institutionKind,
-        role: 'aluno',
-        status: 'active',
-        // Só a escola manda o ano escolar (vai para o vínculo e para a claim `g`).
-        ...(input.grade ? { grade: input.grade } : {}),
       })
     },
 
@@ -251,12 +227,10 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     body: { error: { code: 'GATEWAY_UNCONFIGURED', message: 'GATEWAY_URL ausente' } },
   }
   return {
-    saveStaffLink: async () => unavailable,
-    endLink: async () => unavailable,
+    applyIdentitySource: async () => unavailable,
     sendEmail: async () => unavailable,
     profileOwnership: async () => unavailable,
     createChildProfile: async () => unavailable,
-    saveStudentLink: async () => unavailable,
     grantCourtesy: async () => unavailable,
     codePlanPayers: async () => unavailable,
     checkStaffLink: async () => unavailable,

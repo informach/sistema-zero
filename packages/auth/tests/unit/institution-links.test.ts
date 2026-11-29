@@ -1,15 +1,19 @@
 import { describe, expect, test } from 'bun:test'
 import { ValidationError } from '@sistemazero/core/errors'
-import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
+import type {
+  InstitutionIdentityCommand,
+  InstitutionLinkClaim,
+} from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { decodeJwt, SignJWT } from 'jose'
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
-import { InstitutionLinksService } from '../../src/application/institution-links/institution-links.service'
+import {
+  InstitutionLinksService,
+  toInstitutionLinkView,
+} from '../../src/application/institution-links/institution-links.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
-import { InstitutionLinkNotFoundError } from '../../src/domain/institution-links/institution-link'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
-import { ProfileNotFoundError } from '../../src/domain/profile/profile.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { UserNotFoundError } from '../../src/domain/user/user.errors'
 import { Email } from '../../src/domain/value-objects/email'
@@ -57,20 +61,28 @@ function setup(now = new Date('2026-11-28T12:00:00Z')) {
   const profiles = new InMemoryProfileRepository(users)
   const links = new InMemoryInstitutionLinkRepository()
   let clock = now
-  let seq = 0
-  const service = new InstitutionLinksService(
-    links,
-    users,
-    profiles,
-    () => clock,
-    () => `00000000-0000-4000-8000-${String(++seq).padStart(12, '0')}`,
-    silentLogger,
-  )
+  const service = new InstitutionLinksService(links, users, profiles, () => clock, silentLogger)
   return {
     users,
     profiles,
     links,
-    service,
+    service: Object.assign(service, {
+      // Semente da projeção para as provas de JWT; não é endpoint nem método de produção.
+      async save(
+        input: Omit<
+          import('../fakes/institution-link-projection').SaveInstitutionLinkInput,
+          'id' | 'now'
+        >,
+      ) {
+        const result = await links.save({ ...input, id: crypto.randomUUID(), now: clock })
+        return { link: toInstitutionLinkView(result.link), created: result.created }
+      },
+      async end(id: string) {
+        const row = await links.end(id, clock)
+        if (!row) throw new Error('semente ausente')
+        return toInstitutionLinkView(row)
+      },
+    }),
     setClock: (next: Date) => {
       clock = next
     },
@@ -93,313 +105,75 @@ function capturingLogger() {
   return { logger, errors, infos }
 }
 
-describe('InstitutionLinksService: gravar', () => {
-  test('cria o vínculo da equipe e, no segundo pedido, atualiza o mesmo (sem duplicar)', async () => {
-    const { users, links, service } = setup()
+describe('origem institucional versionada', () => {
+  test('preparo não autoriza, ativação autoriza e tombstone impede replay', async () => {
+    const { users, service } = setup()
     const teacher = makeUser()
     users.seed(teacher)
-
-    const first = await service.save({
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'professor',
-    })
-    expect(first.created).toBe(true)
-    expect(first.link).toMatchObject({
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      role: 'professor',
-      grade: null,
-      status: 'active',
-      endsAt: null,
-    })
-
-    const again = await service.save({
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA.toUpperCase(),
-      institutionKind: 'escola',
-      role: 'professor',
-      endsAt: new Date('2027-12-31T00:00:00Z'),
-    })
-    expect(again.created).toBe(false)
-    expect(again.link.id).toBe(first.link.id)
-    expect(again.link.endsAt).toBe('2027-12-31T00:00:00.000Z')
-    expect(links.rows.size).toBe(1)
-  })
-
-  test('o aluno é um perfil, com ano escolar opcional; pendente antes do bilhete', async () => {
-    const { users, profiles, service } = setup()
-    const parent = makeUser()
-    users.seed(parent)
-    const child = makeProfile(parent.id)
-    profiles.seedReady(child)
-
-    const { link } = await service.save({
-      subjectId: child.id,
-      subjectKind: 'profile',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'aluno',
-      grade: 'ef6',
-      status: 'pending',
-    })
-    expect(link).toMatchObject({ subjectKind: 'profile', role: 'aluno', grade: 'ef6' })
-    expect(link.status).toBe('pending')
-  })
-
-  test('recusa o sujeito do tipo errado, o papel fora do tipo e o ano fora do aluno', async () => {
-    const { users, profiles, service } = setup()
-    const parent = makeUser()
-    users.seed(parent)
-    const child = makeProfile(parent.id)
-    profiles.seedReady(child)
-    const base = { institutionId: ESCOLA, institutionKind: 'escola' as const }
-
-    // Aluno exige perfil; equipe exige conta.
-    await expect(
-      service.save({ ...base, subjectId: parent.id, subjectKind: 'account', role: 'aluno' }),
-    ).rejects.toBeInstanceOf(ValidationError)
-    await expect(
-      service.save({ ...base, subjectId: child.id, subjectKind: 'profile', role: 'professor' }),
-    ).rejects.toBeInstanceOf(ValidationError)
-    // Professor não existe na clínica (o core decide os papéis por tipo).
-    await expect(
-      service.save({
-        subjectId: parent.id,
+    const command: InstitutionIdentityCommand = {
+      sourceRef: `invitation:${crypto.randomUUID()}:${teacher.id}`,
+      version: 1,
+      state: 'prepared',
+      scope: {
+        subjectId: teacher.id,
         subjectKind: 'account',
-        institutionId: CLINICA,
-        institutionKind: 'clinica',
+        institutionId: ESCOLA,
+        institutionKind: 'escola',
         role: 'professor',
-      }),
-    ).rejects.toBeInstanceOf(ValidationError)
-    // Ano escolar só no aluno.
-    await expect(
-      service.save({
-        ...base,
-        subjectId: parent.id,
-        subjectKind: 'account',
-        role: 'gestao',
-        grade: 'ef6',
-      }),
-    ).rejects.toBeInstanceOf(ValidationError)
-    // Fim no passado não é gravar: é encerrar.
-    await expect(
-      service.save({
-        ...base,
-        subjectId: parent.id,
-        subjectKind: 'account',
-        role: 'gestao',
-        endsAt: new Date('2026-01-01T00:00:00Z'),
-      }),
-    ).rejects.toBeInstanceOf(ValidationError)
-  })
-
-  test('regravar conserva o que não veio (estado, ano e fim); null apaga o ano e o fim', async () => {
-    const { users, profiles, service } = setup()
-    const parent = makeUser()
-    users.seed(parent)
-    const child = makeProfile(parent.id)
-    profiles.seedReady(child)
-    const fim = new Date('2027-06-30T00:00:00Z')
-    const base = {
-      subjectId: child.id,
-      subjectKind: 'profile' as const,
-      institutionId: ESCOLA,
-      institutionKind: 'escola' as const,
-      role: 'aluno' as const,
+        grade: null,
+      },
     }
-    await service.save({ ...base, grade: 'ef5', status: 'pending', endsAt: fim })
-
-    // Regravar só para corrigir o tipo não ativa o aluno pendente nem tira o ano ou o fim.
-    const kept = (await service.save(base)).link
-    expect(kept).toMatchObject({ status: 'pending', grade: 'ef5', endsAt: fim.toISOString() })
-
-    const cleared = (await service.save({ ...base, grade: null, endsAt: null })).link
-    expect(cleared).toMatchObject({ status: 'pending', grade: null, endsAt: null })
-
-    const activated = (await service.save({ ...base, status: 'active' })).link
-    expect(activated.status).toBe('active')
-  })
-
-  test('o fim antes do início gravado (pedido sem início) é recusado', async () => {
-    const { users, service } = setup()
-    const pessoa = makeUser()
-    users.seed(pessoa)
-    const base = {
-      subjectId: pessoa.id,
-      subjectKind: 'account' as const,
-      institutionId: CLINICA,
-      institutionKind: 'clinica' as const,
-      role: 'profissional' as const,
-    }
-    await service.save({ ...base, startsAt: new Date('2027-02-01T00:00:00Z') })
-    await expect(
-      service.save({ ...base, endsAt: new Date('2027-01-15T00:00:00Z') }),
-    ).rejects.toBeInstanceOf(ValidationError)
-  })
-
-  test('conta ou perfil inexistente → 404; perfil arquivado também', async () => {
-    const { users, profiles, service } = setup()
-    const base = { institutionId: ESCOLA, institutionKind: 'escola' as const }
-    await expect(
-      service.save({
-        ...base,
-        subjectId: crypto.randomUUID(),
-        subjectKind: 'account',
-        role: 'gestao',
-      }),
-    ).rejects.toBeInstanceOf(UserNotFoundError)
-    await expect(
-      service.save({
-        ...base,
-        subjectId: crypto.randomUUID(),
-        subjectKind: 'profile',
-        role: 'aluno',
-      }),
-    ).rejects.toBeInstanceOf(ProfileNotFoundError)
-
-    const parent = makeUser()
-    users.seed(parent)
-    const archived = makeProfile(parent.id)
-    archived.archive()
-    profiles.seed(archived)
-    await expect(
-      service.save({ ...base, subjectId: archived.id, subjectKind: 'profile', role: 'aluno' }),
-    ).rejects.toBeInstanceOf(ProfileNotFoundError)
-  })
-})
-
-describe('InstitutionLinksService: encerrar e checar', () => {
-  test('checar não vale para perfil arquivado nem para conta suspensa', async () => {
-    const { users, profiles, service } = setup()
-    const parent = makeUser()
-    users.seed(parent)
-    const child = makeProfile(parent.id)
-    profiles.seedReady(child)
-    await service.save({
-      subjectId: child.id,
-      subjectKind: 'profile',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'aluno',
-    })
-    const professora = makeUser()
-    users.seed(professora)
-    await service.save({
-      subjectId: professora.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'professor',
-    })
-    expect((await service.check({ subjectId: child.id, institutionId: ESCOLA })).active).toBe(true)
-    expect((await service.check({ subjectId: professora.id, institutionId: ESCOLA })).active).toBe(
+    expect((await service.applySource(command)).active).toBe(false)
+    expect((await service.check({ subjectId: teacher.id, institutionId: ESCOLA })).active).toBe(
+      false,
+    )
+    expect((await service.applySource({ ...command, version: 2, state: 'active' })).active).toBe(
       true,
     )
-
-    child.archive()
-    profiles.seed(child)
-    professora.changeStatus('suspended')
-    users.seed(professora)
-    expect(await service.check({ subjectId: child.id, institutionId: ESCOLA })).toEqual({
-      active: false,
-      links: [],
-    })
-    expect((await service.check({ subjectId: professora.id, institutionId: ESCOLA })).active).toBe(
+    await service.applySource({ ...command, version: 3, state: 'ended' })
+    expect((await service.applySource({ ...command, version: 2, state: 'active' })).state).toBe(
+      'ended',
+    )
+    expect((await service.check({ subjectId: teacher.id, institutionId: ESCOLA })).active).toBe(
       false,
     )
   })
-
-  test('encerrar é idempotente e abre espaço para um vínculo novo', async () => {
-    const { users, service, setClock } = setup()
+  test('rejeita sujeito/papel incompatíveis, contexto divergente e conta ausente', async () => {
+    const { service, users } = setup()
     const teacher = makeUser()
     users.seed(teacher)
-    const cmd = {
-      subjectId: teacher.id,
-      subjectKind: 'account' as const,
-      institutionId: ESCOLA,
-      institutionKind: 'escola' as const,
-      role: 'professor' as const,
+    const command: InstitutionIdentityCommand = {
+      sourceRef: `invitation:${crypto.randomUUID()}:${teacher.id}`,
+      version: 1,
+      state: 'prepared',
+      scope: {
+        subjectId: teacher.id,
+        subjectKind: 'account',
+        institutionId: ESCOLA,
+        institutionKind: 'escola',
+        role: 'professor',
+        grade: null,
+      },
     }
-    const { link } = await service.save(cmd)
-
-    setClock(new Date('2026-11-29T08:00:00Z'))
-    const ended = await service.end(link.id)
-    expect(ended.status).toBe('ended')
-    expect(ended.endsAt).toBe('2026-11-29T08:00:00.000Z')
-
-    setClock(new Date('2026-11-30T08:00:00Z'))
-    const repeated = await service.end(link.id.toUpperCase())
-    expect(repeated.endsAt).toBe('2026-11-29T08:00:00.000Z')
-
-    const renewed = await service.save(cmd)
-    expect(renewed.created).toBe(true)
-    expect(renewed.link.id).not.toBe(link.id)
-
-    await expect(service.end(crypto.randomUUID())).rejects.toBeInstanceOf(
-      InstitutionLinkNotFoundError,
-    )
-  })
-
-  test('checar na hora: só o ativo e no prazo, com filtro de papel e de tipo', async () => {
-    const { users, profiles, service, setClock } = setup()
-    const teacher = makeUser()
-    users.seed(teacher)
-    // Perfil-padrão legado: o MESMO id da conta.
-    const legacy = makeProfile(teacher.id, teacher.id)
-    profiles.seedReady(legacy)
-
-    await service.save({
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'professor',
-    })
-    await service.save({
-      subjectId: teacher.id,
-      subjectKind: 'profile',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'aluno',
-      status: 'pending',
-    })
-    await service.save({
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'coordenacao',
-      // Começa amanhã: ainda não vale.
-      startsAt: new Date('2026-11-29T12:00:00Z'),
-    })
-
-    const now = await service.check({ subjectId: teacher.id, institutionId: ESCOLA })
-    expect(now.active).toBe(true)
-    expect(now.links.map((l) => l.role)).toEqual(['professor'])
-    expect(
-      (await service.check({ subjectId: teacher.id, institutionId: ESCOLA, role: 'aluno' })).active,
-    ).toBe(false)
-    expect(
-      (
-        await service.check({
-          subjectId: teacher.id,
-          institutionId: ESCOLA,
-          subjectKind: 'profile',
-        })
-      ).active,
-    ).toBe(false)
-    expect((await service.check({ subjectId: teacher.id, institutionId: CLINICA })).active).toBe(
-      false,
-    )
-
-    setClock(new Date('2026-11-30T12:00:00Z'))
-    const later = await service.check({ subjectId: teacher.id, institutionId: ESCOLA })
-    expect(later.links.map((l) => l.role).sort()).toEqual(['coordenacao', 'professor'])
+    await expect(
+      service.applySource({ ...command, scope: { ...command.scope, role: 'aluno' } }),
+    ).rejects.toBeInstanceOf(ValidationError)
+    await service.applySource(command)
+    await expect(
+      service.applySource({
+        ...command,
+        version: 2,
+        scope: { ...command.scope, institutionId: CLINICA },
+      }),
+    ).rejects.toBeInstanceOf(ValidationError)
+    const absent = crypto.randomUUID()
+    await expect(
+      service.applySource({
+        ...command,
+        sourceRef: `invitation:${crypto.randomUUID()}:${absent}`,
+        scope: { ...command.scope, subjectId: absent },
+      }),
+    ).rejects.toBeInstanceOf(UserNotFoundError)
   })
 })
 
@@ -640,103 +414,43 @@ describe('rotas internas /auth/internal/institution-links', () => {
     expect(res.status).toBe(401)
   })
 
-  test('gravar (201 e depois 200), checar e encerrar', async () => {
+  test('somente a mutação versionada existe; preparo é privado e não autoriza', async () => {
     const { server, users } = app()
     const teacher = makeUser()
     users.seed(teacher)
-    const body = {
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'professor',
+    const command: InstitutionIdentityCommand = {
+      sourceRef: `invitation:${crypto.randomUUID()}:${teacher.id}`,
+      version: 1,
+      state: 'prepared',
+      scope: {
+        subjectId: teacher.id,
+        subjectKind: 'account',
+        institutionId: ESCOLA,
+        institutionKind: 'escola',
+        role: 'professor',
+        grade: null,
+      },
     }
-    const created = await server.handle(json('POST', '/auth/internal/institution-links', body))
-    expect(created.status).toBe(201)
-    expect(created.headers.get('cache-control')).toBe('private, no-store')
-    const { link } = (await created.json()) as { link: { id: string; status: string } }
-    expect(link.status).toBe('active')
-
-    const updated = await server.handle(
-      json('POST', '/auth/internal/institution-links', { ...body, endsAt: '2030-01-01T00:00:00Z' }),
+    const prepared = await server.handle(
+      json('POST', '/auth/internal/institution-link-sources/apply', command),
     )
-    expect(updated.status).toBe(200)
-
-    const check = await server.handle(
-      json(
-        'GET',
-        `/auth/internal/institution-links/check?subjectId=${teacher.id}&institutionId=${ESCOLA}&role=professor`,
-      ),
+    expect(prepared.status).toBe(200)
+    expect(prepared.headers.get('cache-control')).toBe('private, no-store')
+    expect(((await prepared.json()) as { active: boolean }).active).toBe(false)
+    expect((await server.handle(json('POST', '/auth/internal/institution-links', {}))).status).toBe(
+      404,
     )
-    expect(check.status).toBe(200)
-    expect(((await check.json()) as { active: boolean }).active).toBe(true)
-
-    const ended = await server.handle(
-      json('POST', `/auth/internal/institution-links/${link.id}/end`),
-    )
-    expect(ended.status).toBe(200)
-    expect(((await ended.json()) as { link: { status: string } }).link.status).toBe('ended')
-    const again = await server.handle(
-      json('POST', `/auth/internal/institution-links/${link.id}/end`),
-    )
-    expect(again.status).toBe(200)
-
-    const after = await server.handle(
-      json(
-        'GET',
-        `/auth/internal/institution-links/check?subjectId=${teacher.id}&institutionId=${ESCOLA}`,
-      ),
-    )
-    expect(((await after.json()) as { active: boolean }).active).toBe(false)
-  })
-
-  test('valida na borda: uuid, vocabulário do core e papel do tipo errado → 400; inexistente → 404', async () => {
-    const { server, users } = app()
-    const teacher = makeUser()
-    users.seed(teacher)
-    const body = {
-      subjectId: teacher.id,
-      subjectKind: 'account',
-      institutionId: ESCOLA,
-      institutionKind: 'escola',
-      role: 'professor',
-    }
-    for (const bad of [
-      { ...body, subjectId: 'nao-e-uuid' },
-      { ...body, institutionKind: 'faculdade' },
-      { ...body, role: 'diretor' },
-      { ...body, grade: 'ef10' },
-      { ...body, status: 'ended' },
-      { ...body, subjectKind: 'conta' },
-      { ...body, role: 'aluno' },
-    ]) {
-      const res = await server.handle(json('POST', '/auth/internal/institution-links', bad))
-      expect(res.status).toBe(400)
-    }
-    const missing = await server.handle(
-      json('POST', '/auth/internal/institution-links', { ...body, subjectId: crypto.randomUUID() }),
-    )
-    expect(missing.status).toBe(404)
     expect(
       (
         await server.handle(
-          json('POST', `/auth/internal/institution-links/${crypto.randomUUID()}/end`),
+          json('POST', `/auth/internal/institution-links/${crypto.randomUUID()}/end`, {}),
         )
       ).status,
     ).toBe(404)
-    expect(
-      (await server.handle(json('POST', '/auth/internal/institution-links/nao-uuid/end'))).status,
-    ).toBe(400)
-    expect(
-      (
-        await server.handle(
-          json(
-            'GET',
-            `/auth/internal/institution-links/check?subjectId=${teacher.id}&institutionId=x`,
-          ),
-        )
-      ).status,
-    ).toBe(400)
+    const bad = await server.handle(
+      json('POST', '/auth/internal/institution-link-sources/apply', { ...command, version: 0 }),
+    )
+    expect(bad.status).toBe(400)
   })
 })
 

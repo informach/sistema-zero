@@ -72,11 +72,17 @@ export function buildApp(
 ) {
   const repo = new InMemoryCommunityAdminRepository()
   const threadRepo = new InMemoryThreadRepository()
+  threadRepo.scopeForChannel = (id) =>
+    repo.spaces.find(
+      (space) => space.id === repo.channels.find((channel) => channel.id === id)?.spaceId,
+    )
   threadRepo.audienceForChannel = (id) =>
     repo.spaces.find(
       (space) => space.id === repo.channels.find((channel) => channel.id === id)?.spaceId,
     )?.audience
   const reactionRepo = new InMemoryReactionRepository()
+  reactionRepo.scopeAllowed = (target, id, scope) =>
+    threadRepo.targetScopeMatches(target, id, scope)
   const readStateRepo = new InMemoryReadStateRepository()
   // O mural de cada instituição (lote 17): a sincronização cria o servidor no fake da estrutura,
   // e o fake dos tópicos lê os participantes da clínica e se o canal é de instituição.

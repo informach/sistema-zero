@@ -81,6 +81,64 @@ for service in "\${!WANT[@]}"; do disparar "$service"; done
   }
 })
 
+test.each([
+  'success',
+  'dispatch-failure',
+  'retirement-failure',
+  'sem-institutions',
+])('corte institucional retira a borda antiga antes de migrar Auth: %s', (scenario) => {
+  const start = deploy.indexOf('          # Corte institucional:')
+  const end = deploy.indexOf('          # O wrapper é a barreira canônica:', start)
+  expect(start).toBeGreaterThan(0)
+  expect(end).toBeGreaterThan(start)
+  const barrier = deploy.slice(start, end)
+  const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
+  const child = spawnSync(
+    shell,
+    [
+      '--noprofile',
+      '--norc',
+      '-c',
+      `
+set -euo pipefail
+declare -A WANT=([api-gateway]=1 [auth]=1 [institutions]=1)
+declare -A DEP=()
+if [ "$CASE" = sem-institutions ]; then unset 'WANT[institutions]'; fi
+disparar() {
+  echo "POST-$1"
+  if [ "$CASE" = dispatch-failure ]; then return 1; fi
+  DEP[$1]="$1-id"
+}
+esperar() {
+  if [ "$CASE" = retirement-failure ]; then return 1; fi
+  echo "REMOVED-$1"
+}
+${barrier}
+echo POST-auth
+if [ -n "\${WANT[api-gateway]:-}" ]; then echo GATEWAY-PENDENTE; fi
+`,
+    ],
+    {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: 10_000,
+      env: { ...process.env, CASE: scenario },
+    },
+  )
+  expect(child.error).toBeUndefined()
+  const events = child.stdout.trim().split(/\r?\n/)
+  if (scenario === 'success') {
+    expect(child.status, child.stderr).toBe(0)
+    expect(events).toEqual(['POST-api-gateway', 'REMOVED-api-gateway', 'POST-auth'])
+  } else if (scenario === 'sem-institutions') {
+    expect(child.status, child.stderr).toBe(0)
+    expect(events).toEqual(['POST-auth', 'GATEWAY-PENDENTE'])
+  } else {
+    expect(child.status).toBe(1)
+    expect(events).not.toContain('POST-auth')
+  }
+})
+
 test('CI and deployment budgets preserve individual proofs and other job deadlines', () => {
   expect(STAGING_DEPLOYMENT_TIMEOUT_MS).toBe(60 * 60 * 1000)
   expect(STAGING_ROLLOUT_TIMEOUT_MS).toBe(140 * 60 * 1000)

@@ -1,3 +1,5 @@
+import type { ContentMutationScope } from './thread-repository.port'
+
 export type ReactionTarget = 'thread' | 'comment'
 
 /** Resumo agregado de um emoji num alvo (p/ exibição). */
@@ -16,9 +18,16 @@ export interface ReactionRepository {
     userId: string,
     emoji: string,
     now: Date,
+    scope?: ContentMutationScope,
   ): Promise<void>
   /** `false` se não havia a reação. */
-  remove(target: ReactionTarget, targetId: string, userId: string, emoji: string): Promise<boolean>
+  remove(
+    target: ReactionTarget,
+    targetId: string,
+    userId: string,
+    emoji: string,
+    scope?: ContentMutationScope,
+  ): Promise<boolean>
   /**
    * Agrega as reações de um conjunto de alvos numa só query (GROUP BY) — evita
    * N+1 ao montar uma página de tópicos/comentários. `reactedByMe` é por `userId`.

@@ -1,10 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { and, count, eq, inArray, sql } from 'drizzle-orm'
+import { ThreadNotFoundError } from '../../../domain/hub-errors'
 import type {
   ReactionRepository,
   ReactionSummaryItem,
   ReactionTarget,
 } from '../../../domain/ports/reaction-repository.port'
+import type { ContentMutationScope } from '../../../domain/ports/thread-repository.port'
+import { lockContentTarget } from './content-lock'
 import type { Database } from './db'
 import { reactions } from './schema'
 
@@ -17,11 +20,16 @@ export class DrizzleReactionRepository implements ReactionRepository {
     userId: string,
     emoji: string,
     now: Date,
+    scope?: ContentMutationScope,
   ): Promise<void> {
-    await this.db
-      .insert(reactions)
-      .values({ id: randomUUID(), targetType: target, targetId, userId, emoji, createdAt: now })
-      .onConflictDoNothing()
+    await this.db.transaction(async (tx) => {
+      if (scope && !(await lockContentTarget(tx, target, targetId, scope)))
+        throw new ThreadNotFoundError()
+      await tx
+        .insert(reactions)
+        .values({ id: randomUUID(), targetType: target, targetId, userId, emoji, createdAt: now })
+        .onConflictDoNothing()
+    })
   }
 
   async remove(
@@ -29,19 +37,24 @@ export class DrizzleReactionRepository implements ReactionRepository {
     targetId: string,
     userId: string,
     emoji: string,
+    scope?: ContentMutationScope,
   ): Promise<boolean> {
-    const rows = await this.db
-      .delete(reactions)
-      .where(
-        and(
-          eq(reactions.targetType, target),
-          eq(reactions.targetId, targetId),
-          eq(reactions.userId, userId),
-          eq(reactions.emoji, emoji),
-        ),
-      )
-      .returning({ id: reactions.id })
-    return rows.length > 0
+    return this.db.transaction(async (tx) => {
+      if (scope && !(await lockContentTarget(tx, target, targetId, scope)))
+        throw new ThreadNotFoundError()
+      const rows = await tx
+        .delete(reactions)
+        .where(
+          and(
+            eq(reactions.targetType, target),
+            eq(reactions.targetId, targetId),
+            eq(reactions.userId, userId),
+            eq(reactions.emoji, emoji),
+          ),
+        )
+        .returning({ id: reactions.id })
+      return rows.length > 0
+    })
   }
 
   async summarize(

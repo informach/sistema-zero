@@ -599,6 +599,52 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     expect(await counts()).toEqual(before)
   })
 
+  test('007: resultado ausente ou nulo não passa pelo bool_and; true textual legado continua aceito', async () => {
+    const profileId = randomUUID()
+    const tails = [
+      { checkId: 'ausente' },
+      { checkId: 'nulo', passed: null },
+      { checkId: 'texto-invalido', passed: 'false' },
+      { checkId: 'texto-legado', passed: 'true' },
+      { checkId: 'booleano', passed: true },
+    ]
+    const start = day(6).getTime()
+    await conn.db.insert(lessonEvidence).values(
+      tails.map((tail, index) => ({
+        id: randomUUID(),
+        userId: profileId,
+        accountId: account,
+        lessonId: l2,
+        blockId: null,
+        sectionId: s1,
+        kind: 'section_project' as const,
+        revision: 'r1',
+        payload: {
+          results: [{ checkId: 'valido', passed: true }, tail],
+          project: { code: 'PROJETO-PRIVADO-007' },
+          checks: [{ rule: 'REGRA-PRIVADA-007' }],
+        },
+        createdAt: new Date(start + index * 1000),
+      })),
+    )
+    const response = await evidence().read({
+      institutionId: randomUUID(),
+      profileIds: [profileId],
+      lessonIds: [l2],
+      timelineSince: day(6, 0).toISOString(),
+    })
+    expect(response.profiles[0]?.timeline?.map((item) => item.passed)).toEqual([
+      false,
+      false,
+      false,
+      true,
+      true,
+    ])
+    const projected = JSON.stringify(response)
+    expect(projected).not.toContain('PROJETO-PRIVADO-007')
+    expect(projected).not.toContain('REGRA-PRIVADA-007')
+  })
+
   test('a aula arquivada como a sincronização faz e a aula apagada pelo deleteLesson de hoje', async () => {
     const set = await admin().create(
       { courseId: naveId, title: 'Para apagar', lessonIds: [l1, l3] },

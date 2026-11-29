@@ -13,6 +13,7 @@ import type {
 } from '../../../domain/ports/studio-reservation-repository.port'
 import type {
   AuthorActivity,
+  ContentMutationScope,
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
@@ -23,7 +24,11 @@ import type {
   UpdateShowcaseThreadInput,
 } from '../../../domain/ports/thread-repository.port'
 import { COMMENT_HIDDEN_BY_MOVE, type Comment, type Thread } from '../../../domain/thread/thread'
+import { contentScopeMatches, lockContentThread, lockStudioAccount } from './content-lock'
 import type { Database } from './db'
+
+export { lockStudioAccount } from './content-lock'
+
 import { isUniqueViolation } from './pg-errors'
 import {
   accountDeletionFences,
@@ -45,12 +50,6 @@ type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** Estados em que um post de vitrine ainda representa o projeto (pode ser atualizado). */
 const LINKABLE_STATUSES: Thread['status'][] = ['visible', 'hidden', 'pending']
-
-export async function lockStudioAccount(tx: Transaction, accountId: string) {
-  await tx.execute(
-    sql`select pg_advisory_xact_lock(hashtextextended(${`hub-studio-account:${accountId}`}, 0))`,
-  )
-}
 
 async function assertStudioAccount(tx: Transaction, accountId: string) {
   await lockStudioAccount(tx, accountId)
@@ -98,7 +97,7 @@ const toComment = (r: CommentRow): Comment => ({
   authorAccountId: r.authorAccountId,
   authorDisplayName: r.authorDisplayName,
   authorPublic: r.authorPublic,
-  hiddenByMove: r.moderationSource === COMMENT_HIDDEN_BY_MOVE,
+  hiddenByMove: r.movedAt !== null || r.moderationSource === COMMENT_HIDDEN_BY_MOVE,
   body: r.body,
   status: r.status,
   replyToId: r.replyToId,
@@ -758,34 +757,25 @@ export class DrizzleThreadRepository implements ThreadRepository {
   async moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null> {
     const now = new Date(input.now.getTime())
     return this.db.transaction(async (tx) => {
-      // A MESMA ordem de trava do `setThreadStatus` (reserva → conta do Estúdio → reserva → post):
-      // a troca nunca cruza em deadlock com uma moderação ou uma finalização.
-      const [reservation] = await tx
-        .select()
-        .from(studioPublicationReservations)
-        .where(eq(studioPublicationReservations.threadId, input.threadId))
-        .limit(1)
-      if (reservation?.accountId) await lockStudioAccount(tx, reservation.accountId)
-      if (reservation)
-        await tx
-          .select()
-          .from(studioPublicationReservations)
-          .where(eq(studioPublicationReservations.id, reservation.id))
-          .for('update')
-      const [current] = await tx
-        .select()
-        .from(threads)
-        .where(
-          and(
-            eq(threads.id, input.threadId),
-            eq(threads.authorId, input.authorId),
-            eq(threads.isShowcase, true),
-          ),
-        )
-        .for('update')
-        .limit(1)
+      const current = await lockContentThread(tx, input.threadId)
       // Só post no ar muda de mural: trocar não pode ser um jeito de fugir da moderação.
-      if (current?.status !== 'visible') return null
+      if (
+        current?.status !== 'visible' ||
+        current.authorId !== input.authorId ||
+        !current.isShowcase
+      )
+        return null
+      // Todos os comentários conservam a cerca, inclusive os já moderados. Motivo e recurso
+      // não são reescritos; origem legada desconhecida permanece NULL.
+      await tx
+        .update(comments)
+        .set({
+          movedAt: sql`coalesce(${comments.movedAt}, ${now.toISOString()}::timestamptz)`,
+          version: sql`${comments.version} + 1`,
+          status: sql`case when ${comments.status} in ('visible', 'pending') then 'hidden' else ${comments.status} end`,
+          moderationSource: sql`case when ${comments.status} in ('visible', 'pending') then ${COMMENT_HIDDEN_BY_MOVE} else ${comments.moderationSource} end`,
+        })
+        .where(eq(comments.threadId, current.id))
       // As reações do post e dos comentários dele ficam para trás (apagadas).
       await tx
         .delete(reactions)
@@ -797,16 +787,6 @@ export class DrizzleThreadRepository implements ThreadRepository {
               sql`${reactions.targetId} in (select c.id from hub.comments c where c.thread_id = ${current.id}::uuid)`,
             ),
           ),
-        )
-      // O comentário de um mural não aparece onde quem o escreveu não está: vira `hidden` com a
-      // marca da troca (`moderation_source = 'troca'`), SEM `moderated_at`. Ninguém tirou do ar:
-      // nada vai a "Avisos da equipe" e o pedido de revisão é recusado (voltar ao ar o poria num
-      // mural onde quem o escreveu não está).
-      await tx
-        .update(comments)
-        .set({ status: 'hidden', moderationSource: COMMENT_HIDDEN_BY_MOVE })
-        .where(
-          and(eq(comments.threadId, current.id), inArray(comments.status, ['visible', 'pending'])),
         )
       // O MESMO registro muda de canal: id, play_id, capa, versões, jogadas, chave do projeto e a
       // reserva continuam apontando para ele. Nada vai à fila de limpeza dos arquivos.
@@ -901,6 +881,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
             eq(threads.showcaseSourceKey, input.sourceKey),
             eq(threads.authorId, input.authorId),
             eq(threads.playId, input.playId),
+            eq(threads.channelId, input.expectedChannelId),
             eq(threads.isShowcase, true),
             inArray(threads.status, LINKABLE_STATUSES),
           ),
@@ -1052,7 +1033,13 @@ export class DrizzleThreadRepository implements ThreadRepository {
     const rows = await this.db
       .update(threads)
       .set({ body: thread.body, editedAt: thread.editedAt, version: thread.version + 1 })
-      .where(and(eq(threads.id, thread.id), eq(threads.version, thread.version)))
+      .where(
+        and(
+          eq(threads.id, thread.id),
+          eq(threads.version, thread.version),
+          eq(threads.channelId, thread.channelId),
+        ),
+      )
       .returning({ id: threads.id })
     return rows.length > 0
   }
@@ -1063,25 +1050,21 @@ export class DrizzleThreadRepository implements ThreadRepository {
     fromStatuses: readonly Thread['status'][],
     now: Date,
     bumpActivity = false,
+    scope?: ContentMutationScope,
   ): Promise<'updated' | 'not_found' | 'invalid_state'> {
     const transitionAt = new Date(now.getTime())
     const allowedStatuses = [...fromStatuses]
     const set: Partial<typeof threads.$inferInsert> = { status }
     if (bumpActivity) set.lastActivityAt = transitionAt
     return this.db.transaction(async (tx) => {
+      const current = await lockContentThread(tx, id)
+      if (!current || !(await contentScopeMatches(tx, current, scope))) return 'not_found'
       // Finalize and moderation use reservation -> thread order. Never revive a retired ID.
       const [reservation] = await tx
         .select()
         .from(studioPublicationReservations)
         .where(eq(studioPublicationReservations.threadId, id))
         .limit(1)
-      if (reservation?.accountId) await lockStudioAccount(tx, reservation.accountId)
-      if (reservation)
-        await tx
-          .select()
-          .from(studioPublicationReservations)
-          .where(eq(studioPublicationReservations.id, reservation.id))
-          .for('update')
       const [changed] = await tx
         .update(threads)
         .set(set)
@@ -1150,13 +1133,29 @@ export class DrizzleThreadRepository implements ThreadRepository {
     status: Comment['status'],
     fromStatuses: readonly Comment['status'][],
     now: Date,
+    scope?: ContentMutationScope,
   ): Promise<'updated' | 'not_found' | 'invalid_state'> {
     return this.db.transaction(async (tx) => {
-      // `FOR UPDATE` serializa aprovações concorrentes do MESMO comentário — sem o
-      // lock, dois `approve` simultâneos leriam `pending` e somariam commentCount 2×.
+      // Ler o pai não toma lock no comentário. A ordem é sempre post → comentário, também
+      // quando a aprovação disputa com troca de mural ou outra atualização de contador.
+      const [parent] = await tx
+        .select({ threadId: comments.threadId })
+        .from(comments)
+        .where(eq(comments.id, id))
+        .limit(1)
+      if (!parent) return 'not_found'
+      const thread = await lockContentThread(tx, parent.threadId)
+      if (!thread || !(await contentScopeMatches(tx, thread, scope))) return 'not_found'
       const [c] = await tx.select().from(comments).where(eq(comments.id, id)).limit(1).for('update')
       if (!c) return 'not_found'
       if (!fromStatuses.includes(c.status)) return 'invalid_state'
+      if (
+        status === 'visible' &&
+        (c.movedAt !== null ||
+          c.moderationSource === COMMENT_HIDDEN_BY_MOVE ||
+          (c.originChannelId !== null && c.originChannelId !== thread.channelId))
+      )
+        return 'invalid_state'
       await tx.update(comments).set({ status }).where(eq(comments.id, id))
       // Aprovar (→ visible) conta o comentário; ocultar/apagar um visível descontigura.
       if (status === 'visible' && c.status !== 'visible') {
@@ -1176,12 +1175,21 @@ export class DrizzleThreadRepository implements ThreadRepository {
 
   async createComment(input: CreateCommentInput): Promise<Comment> {
     return this.db.transaction(async (tx) => {
+      const thread = await lockContentThread(tx, input.threadId)
+      if (
+        !thread ||
+        thread.channelId !== input.expectedChannelId ||
+        thread.status !== 'visible' ||
+        (thread.isLocked && !input.allowLocked)
+      )
+        throw new ConcurrencyConflictError()
       const [row] = await tx
         .insert(comments)
         .values({
           id: input.id,
           version: 0,
           threadId: input.threadId,
+          originChannelId: thread.channelId,
           authorId: input.authorId,
           authorAccountId: input.authorAccountId,
           authorDisplayName: input.authorDisplayName,
@@ -1230,6 +1238,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }> {
     const where: SQL[] = [eq(comments.threadId, threadId), commentVisibility(opts) as SQL]
+    where.push(sql`${comments.movedAt} is null`)
     if (opts.participantsOfSpace)
       where.push(participantAuthor(comments.authorId, opts.participantsOfSpace))
     if (opts.after) {
@@ -1249,12 +1258,23 @@ export class DrizzleThreadRepository implements ThreadRepository {
     return { items: rows.slice(0, opts.limit).map(toComment), hasMore }
   }
 
-  async updateComment(comment: Comment): Promise<boolean> {
-    const rows = await this.db
-      .update(comments)
-      .set({ body: comment.body, editedAt: comment.editedAt, version: comment.version + 1 })
-      .where(and(eq(comments.id, comment.id), eq(comments.version, comment.version)))
-      .returning({ id: comments.id })
-    return rows.length > 0
+  async updateComment(comment: Comment, expectedChannelId: string): Promise<boolean> {
+    return this.db.transaction(async (tx) => {
+      const thread = await lockContentThread(tx, comment.threadId)
+      if (!thread || thread.channelId !== expectedChannelId) return false
+      const rows = await tx
+        .update(comments)
+        .set({ body: comment.body, editedAt: comment.editedAt, version: comment.version + 1 })
+        .where(
+          and(
+            eq(comments.id, comment.id),
+            eq(comments.threadId, thread.id),
+            eq(comments.version, comment.version),
+            sql`${comments.movedAt} is null`,
+          ),
+        )
+        .returning({ id: comments.id })
+      return rows.length > 0
+    })
   }
 }

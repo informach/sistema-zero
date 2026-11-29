@@ -6,6 +6,7 @@ import {
   type InstitutionView,
   type InvitationAcceptedView,
   type InvitationPublicView,
+  institutionIdentitySourceRef,
   institutionReceivesPeople,
   isInstitutionStaffRole,
   normalizeInvitationEmail,
@@ -36,9 +37,8 @@ import {
   PersonAlreadyActiveError,
   personView,
   publicState,
-  savedLinkFrom,
-  UpstreamUnavailableError,
 } from '../domain/invitation'
+import type { InstitutionIdentityService } from './institution-identity.service'
 
 /** Template do Messaging (contrato de variáveis: `instituicao`, `papel`, `link`). */
 export const STAFF_INVITE_TEMPLATE = 'institutions-staff-invite'
@@ -68,6 +68,7 @@ export interface PeopleServiceDeps {
   tenant: (institutionId: string) => TenantInstitutionRepository
   /** Achar o convite pelo token, em qualquer instituição (`withStaff`). */
   lookup: InvitationLookupRepository
+  identity: InstitutionIdentityService
   gateway: InstitutionsGateway
   /** Base da comunidade adulta (link do e-mail). Sem ela, o convite é criado sem e-mail. */
   communityUrl: string | null
@@ -114,30 +115,6 @@ export class InstitutionPeopleService {
   /** Pausada ou encerrada não recebe pessoas (convidar, reenviar, aceitar); quem é ativo continua. */
   private assertReceiving(institution: Pick<InstitutionView, 'status'>): void {
     if (!institutionReceivesPeople(institution.status)) throw new InstitutionUnavailableError()
-  }
-
-  /**
-   * Encerra o vínculo no auth; 404 (já não existe, a conta foi apagada) também serve. Falha → 502
-   * e nada é marcado (dá para repetir).
-   */
-  private async endLinkOrFail(linkId: string, log: Record<string, unknown>): Promise<void> {
-    const ended = await this.deps.gateway.endLink(linkId)
-    if (isSuccess(ended) || ended.status === 404) return
-    this.deps.logger.warn('institutions.person.end_link_failed', { ...log, status: ended.status })
-    throw new UpstreamUnavailableError(
-      'Não foi possível retirar a pessoa agora. Tente de novo em instantes.',
-    )
-  }
-
-  /** Encerra sem derrubar o pedido: a falha vira erro no log (vínculo órfão para conferir). */
-  private async endLinkQuietly(linkId: string, log: Record<string, unknown>): Promise<void> {
-    const ended = await this.deps.gateway.endLink(linkId)
-    if (isSuccess(ended) || ended.status === 404) return
-    this.deps.logger.error('institutions.invitation.orphan_link', {
-      ...log,
-      authLinkId: linkId,
-      status: ended.status,
-    })
   }
 
   /** O convite aberto do e-mail decide o 409: pendente (no prazo ou vencido) ou já ativa. */
@@ -199,6 +176,8 @@ export class InstitutionPeopleService {
   async people(institutionId: string): Promise<InstitutionPersonView[]> {
     const repo = this.deps.tenant(institutionId)
     await this.institution(repo)
+    for (const invitation of await repo.invitations())
+      await this.deps.identity.synchronizeEntity('invitation', invitation.id)
     const now = this.clock()
     return (await repo.invitations()).map((invitation) => personView(invitation, now))
   }
@@ -269,18 +248,15 @@ export class InstitutionPeopleService {
       invitationId,
       actorId: actor.id,
     })
+    await this.deps.identity.synchronizeEntity('invitation', invitationId)
     const emailSent = await this.sendInvite(institution, renewed, token, tokenHash)
     return { person: personView(renewed, now), emailSent }
   }
 
   /**
-   * Cancela o convite pendente (ou vencido) ou retira a pessoa ativa, registrando quem fez. Retirar
-   * encerra o vínculo no auth ANTES de marcar o convite (se o auth falhar, a pessoa continua ativa e
-   * dá para repetir), MENOS quando outro convite aceito da mesma instituição usa o mesmo vínculo (a
-   * mesma conta aceitou dois convites de e-mails diferentes com o mesmo papel): aí o vínculo fica e
-   * só o convite vira retirado. Repetir é idempotente. Se outro pedido mudar o convite no meio (um
-   * aceite enquanto se cancela), relê e trata o estado novo. Vale também com a instituição pausada
-   * ou encerrada (tirar alguém nunca é bloqueado).
+   * A fonte é retirada e sua versão final persiste na mesma transação. A RPC aplica somente
+   * essa fonte: outras aceitas/preparações legítimas do agregado continuam. Uma falha responde
+   * pendência e a fila/repetição entrega o tombstone, inclusive sem conhecer o ID remoto.
    */
   async revoke(
     institutionId: string,
@@ -292,32 +268,24 @@ export class InstitutionPeopleService {
     for (let attempt = 0; attempt < REVOKE_ATTEMPTS; attempt++) {
       const current = await this.invitation(repo, invitationId)
       if (current.status === 'revoked' || current.status === 'ended') {
+        await this.deps.identity.synchronizeEntity('invitation', invitationId)
         return { person: personView(current, this.clock()) }
       }
-      if (current.status === 'pending') {
-        const revoked = await repo.revokeInvitation(invitationId)
-        if (revoked) {
-          this.deps.logger.info('institutions.invitation.revoked', log)
-          return { person: personView(revoked, this.clock()) }
-        }
-        continue
-      }
-      // Aceito (o CHECK do banco garante o id do vínculo no aceito).
-      const linkId = current.authLinkId
-      if (!linkId) throw new Error('Convite aceito sem o vínculo do auth')
-      const shared = await repo.otherAcceptedWithLink(linkId, invitationId)
-      if (!shared) await this.endLinkOrFail(linkId, log)
-      const marked = await repo.markEnded(invitationId, this.clock())
+      const marked =
+        current.status === 'pending'
+          ? await repo.revokeInvitation(invitationId)
+          : await repo.markEnded(invitationId, this.clock())
       if (!marked) continue
-      // Os dois convites que dividem o vínculo retirados ao mesmo tempo: cada um viu o outro ainda
-      // aceito e deixou o vínculo; quem marca por último confere de novo e encerra.
-      if (shared && !(await repo.otherAcceptedWithLink(linkId, invitationId))) {
-        await this.endLinkQuietly(linkId, log)
-      }
-      this.deps.logger.info('institutions.person.ended', { ...log, sharedLink: shared })
+      await this.deps.identity.synchronizeEntity('invitation', invitationId)
+      this.deps.logger.info(
+        current.status === 'pending'
+          ? 'institutions.invitation.revoked'
+          : 'institutions.person.ended',
+        log,
+      )
       return { person: personView(marked, this.clock()) }
     }
-    return { person: personView(await this.invitation(repo, invitationId), this.clock()) }
+    throw new InvitationUnavailableError('O convite mudou durante a retirada. Tente novamente.')
   }
 
   /** A página pública do convite: nunca o e-mail inteiro nem ids. */
@@ -335,14 +303,7 @@ export class InstitutionPeopleService {
     }
   }
 
-  /**
-   * Aceite: lê e valida o convite, grava o vínculo no auth (fora de qualquer transação) e só então
-   * marca o convite como aceito, com o token ainda igual e o estado ainda pendente. Na corrida de
-   * dois aceites, o segundo não grava de novo (o vínculo no auth é idempotente) e responde como o
-   * primeiro se a conta for a mesma. Se o convite mudou no meio (cancelado ou reenviado), o vínculo
-   * é encerrado só se ESTE aceite o criou (o auth responde `created`): o vínculo que já existia
-   * pode ser de outro convite aceito da mesma conta.
-   */
+  /** Prepara sem autoridade, confirma a fonte sob lock e só retorna sucesso após recibo ativo. */
   async accept(token: string, account: InviteeAccount): Promise<InvitationAcceptedView> {
     const tokenHash = TOKEN_PATTERN.test(token) ? hashInvitationToken(token) : null
     const found = tokenHash ? await this.deps.lookup.findByTokenHash(tokenHash) : null
@@ -356,6 +317,10 @@ export class InstitutionPeopleService {
       role: invitation.role,
     }
     if (invitation.status === 'accepted' && invitation.acceptedUserId === account.userId) {
+      await this.deps.identity.synchronizeEntity('invitation', invitation.id)
+      const current = await this.deps.tenant(institution.id).findInvitation(invitation.id)
+      if (current?.status !== 'accepted' || current.acceptedUserId !== account.userId)
+        throw new InvitationUnavailableError()
       return accepted
     }
     if (invitation.status !== 'pending') throw new InvitationUnavailableError()
@@ -366,46 +331,35 @@ export class InstitutionPeopleService {
       throw new InvitationEmailMismatchError(emailHint(invitation))
     }
 
-    const saved = await this.deps.gateway.saveStaffLink({
-      userId: account.userId,
-      institutionId: institution.id,
-      institutionKind: institution.kind,
-      role: invitation.role,
-    })
-    const link = savedLinkFrom(saved)
-    if (!link) {
-      this.deps.logger.warn('institutions.invitation.link_failed', {
+    const intent = await this.deps.identity.begin({
+      sourceRef: institutionIdentitySourceRef('invitation', invitation.id, account.userId),
+      entityKind: 'invitation',
+      entityId: invitation.id,
+      scope: {
+        subjectId: account.userId,
+        subjectKind: 'account',
         institutionId: institution.id,
-        invitationId: invitation.id,
-        status: saved.status,
-      })
-      throw new UpstreamUnavailableError(
-        'Não foi possível aceitar o convite agora. Tente de novo em instantes.',
-      )
-    }
-
-    const repo = this.deps.tenant(institution.id)
-    const log = { institutionId: institution.id, invitationId: invitation.id }
-    const marked = await repo.markAccepted(invitation.id, tokenHash, {
-      userId: account.userId,
-      name: account.name,
-      authLinkId: link.id,
-      acceptedAt: this.clock(),
-    })
-    if (marked) {
-      this.deps.logger.info('institutions.invitation.accepted', {
-        ...log,
-        userId: account.userId,
+        institutionKind: institution.kind,
         role: invitation.role,
-        linkCreated: link.created,
-      })
+        grade: null,
+      },
+      payload: {
+        kind: 'invitation',
+        tokenHash,
+        userId: account.userId,
+        name: account.name,
+        expiresAt: invitation.expiresAt,
+      },
+    })
+    if (!intent) throw new InvitationUnavailableError()
+    const settled = await this.deps.identity.synchronize(intent.sourceRef)
+    const current = await this.deps.tenant(institution.id).findInvitation(invitation.id)
+    if (
+      settled?.state === 'active' &&
+      current?.status === 'accepted' &&
+      current.acceptedUserId === account.userId
+    )
       return accepted
-    }
-    const now = await repo.findInvitation(invitation.id)
-    if (now?.status === 'accepted' && now.acceptedUserId === account.userId) return accepted
-    // O convite mudou no meio: o vínculo criado agora não pode ficar valendo. O que já existia
-    // (atualizado, `created: false`) é de outro convite aceito da mesma conta e fica.
-    if (link.created) await this.endLinkQuietly(link.id, log)
     throw new InvitationUnavailableError()
   }
 }

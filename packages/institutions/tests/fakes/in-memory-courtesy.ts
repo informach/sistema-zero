@@ -33,6 +33,7 @@ import {
   type InMemoryStaffRepository,
   silentLogger,
 } from './in-memory'
+import { inMemoryIdentity } from './in-memory-identity'
 
 const OPEN = new Set<string>(['indicada', 'ativa'])
 const ELIGIBLE = new Set<string>(CODE_PLAN_ELIGIBLE_ENROLLMENT_STATUSES)
@@ -579,6 +580,7 @@ export function inMemoryCourtesies(opts: {
   const store = new InMemoryCourtesyStore(opts.staff, enrollmentStore, clock)
   const lock = new FakeCycleLock()
   const enrollments = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(enrollmentStore, gateway, clock),
     repo: enrollmentStore,
     tenant: (id) => enrollmentStore.tenant(id),
     gateway,
