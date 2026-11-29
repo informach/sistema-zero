@@ -1,0 +1,54 @@
+name: LG06 aceite publico Python
+on:
+  push:
+    branches: ['ops/lg06-public-acceptance-20261128']
+    paths: ['.github/workflows/lg06-public-acceptance.yml', 'scripts/qa/lg06-qualification/public-*']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: ./.github/actions/setup-railway
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.0'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-python-46195427017
+          run-id: 46195427017
+          github-token: ${{ github.token }}
+          path: .cache/lg06/qualified
+      - uses: actions/download-artifact@v4
+        with:
+          name: lg06-promotion-plans-46197668114
+          run-id: 46197668114
+          github-token: ${{ github.token }}
+          path: .cache/lg06/promotion
+      - name: Compilar apenas os operadores QA no GitHub
+        run: |
+          mkdir -p .cache/lg06/operators
+          bun --no-env-file build packages/studio-runtime/scripts/qualify-python-delivery.ts --target=node --format=esm --outfile=.cache/lg06/operators/delivery.mjs
+          bun --no-env-file build packages/studio-runtime/scripts/qualify-python-execution.ts --target=node --format=esm --outfile=.cache/lg06/operators/execution.mjs
+      - name: Conferir entrega publica e executar os tres casos canonicos com limpeza
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: node scripts/qa/lg06-qualification/public-acceptance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg06-public-acceptance-${{ github.run_id }}
+          path: .cache/lg06/public-acceptance/
+          include-hidden-files: true
+          retention-days: 14
