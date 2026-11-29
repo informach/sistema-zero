@@ -5,5 +5,7 @@
   "sources": {
     "staging": "e11323a5c9cc9f957c3997c56f0798979f14f6bf",
     "production": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
-  }
+  },
+  "requalificationOf": 46228967184,
+  "reason": "Final retirement uses independent cleanup deadline; previous resources confirmed retired"
 }

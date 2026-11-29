@@ -671,7 +671,6 @@ test('caller cancellation after admission aborts work but uses independent await
   expect([...h.inputs.values()].every((input) => input.removed)).toBe(true)
 })
 
-
 test('final retirement can cross the work deadline inside its independent cleanup budget', async () => {
   const h = await harness()
   const work = new AbortController()
@@ -687,7 +686,9 @@ test('final retirement can cross the work deadline inside its independent cleanu
           new URL(url).pathname === '/v1/python/inputs/remove' &&
           h.run.receipt.cases.every((item) => item.oraclePassed)
         )
-          work.abort(new DOMException('Work deadline elapsed during final retirement', 'TimeoutError'))
+          work.abort(
+            new DOMException('Work deadline elapsed during final retirement', 'TimeoutError'),
+          )
         return response
       },
     })
@@ -711,13 +712,15 @@ test('work deadline before the final capture still fails and independently retir
     ms === PYTHON_EXECUTION_QUALIFICATION_LIMITS.workMs ? work.signal : originalTimeout(ms),
   )
   try {
-    await expect(h.execute({
-      fetchImpl: async (url, init) => {
-        if (new URL(url).pathname.endsWith('/python-playtest.png'))
-          work.abort(new DOMException('Work deadline elapsed before capture', 'TimeoutError'))
-        return h.fetchImpl(url, init)
-      },
-    })).rejects.toThrow()
+    await expect(
+      h.execute({
+        fetchImpl: async (url, init) => {
+          if (new URL(url).pathname.endsWith('/python-playtest.png'))
+            work.abort(new DOMException('Work deadline elapsed before capture', 'TimeoutError'))
+          return h.fetchImpl(url, init)
+        },
+      }),
+    ).rejects.toThrow()
     expect(h.run.receipt.apiQualified).toBe(false)
     expect(h.run.receipt.logicalCleanupConfirmed).toBe(true)
     expect(h.run.receipt.cases[2]!.oraclePassed).toBe(false)
@@ -735,16 +738,18 @@ test('total deadline during final retirement cannot qualify or invent cleanup ac
     ms === PYTHON_EXECUTION_QUALIFICATION_LIMITS.totalMs ? total.signal : originalTimeout(ms),
   )
   try {
-    await expect(h.execute({
-      fetchImpl: async (url, init) => {
-        if (
-          new URL(url).pathname === '/v1/python/inputs/remove' &&
-          h.run.receipt.cases.every((item) => item.oraclePassed)
-        )
-          total.abort(new DOMException('Total deadline elapsed', 'TimeoutError'))
-        return h.fetchImpl(url, init)
-      },
-    })).rejects.toThrow()
+    await expect(
+      h.execute({
+        fetchImpl: async (url, init) => {
+          if (
+            new URL(url).pathname === '/v1/python/inputs/remove' &&
+            h.run.receipt.cases.every((item) => item.oraclePassed)
+          )
+            total.abort(new DOMException('Total deadline elapsed', 'TimeoutError'))
+          return h.fetchImpl(url, init)
+        },
+      }),
+    ).rejects.toThrow()
     expect(h.run.receipt.apiQualified).toBe(false)
     expect(h.run.receipt.logicalCleanupConfirmed).toBe(false)
     expect(h.run.receipt.cases[2]!.inputRetirementConfirmed).toBe(false)

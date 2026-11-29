@@ -34,6 +34,8 @@ jobs:
           run-id: 46197668114
           github-token: ${{ github.token }}
           path: .cache/lg06/promotion
+      - name: Verificar contratos do operador e contraprovas de prazo
+        run: bun --no-env-file test packages/studio-runtime/tests/python-execution-qualifier.test.ts
       - name: Compilar apenas os operadores QA no GitHub
         run: |
           mkdir -p .cache/lg06/operators
