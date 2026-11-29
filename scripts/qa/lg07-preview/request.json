@@ -21,6 +21,6 @@
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
   },
-  "mode": "diagnostic",
-  "purpose": "Green regression of scoped-profile shell and diagnosis of signed Ubuntu archive availability"
+  "mode": "full",
+  "purpose": "Green profile regression, signed APT policy and full three-engine/public-shell qualification"
 }

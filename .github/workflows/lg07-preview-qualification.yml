@@ -48,7 +48,7 @@ jobs:
           done
   ubuntu-contracts:
     needs: request
-    if: needs.request.outputs.mode == 'diagnostic'
+    if: needs.request.outputs.target == 'staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
