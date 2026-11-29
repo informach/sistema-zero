@@ -1,88 +1,141 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-Estado em 29/11/2026, 10:12 UTC: **em execução; correção WebKit em qualificação remota; produção ainda não ativada**. A qualificação e a correção dos navegadores rodam exclusivamente no GitHub. Localmente houve edição/Git, consultas/transferências pequenas e aceite leve publicado; a formatação dos dois arquivos editados levou 25 ms, sem suíte/build/typecheck local.
+**Estado atualizado — 2026-11-29T15:18:11.914Z**
 
-## Problema encontrado no produto real
+O CI 46271756573 de c3af84825 encerrou com 12 grupos aprovados e uma falha no job geral: a expectativa antiga de restauração citava Studio/Pinta, enquanto a implementação passou a admitir Molda. A própria sessão responsável corrigiu essa expectativa em 52d101474. A fonte integrada 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62 preserva LG07 e as entregas concorrentes; seu CI canônico 46276043006 está em andamento. Preflight independente 0ce2c195b antecipa os mesmos passos de banco real do CI e os tipos de todos os pacotes em quatro grupos no GitHub, sem dispensar o CI canônico. Provas dirigidas anteriores continuam históricas: 45+3 pacotes, gerados exatos e vagas de arte 3/3. Candidata de produção 4ee6245d5 segue aprovada 13/13. A LG07 ainda não foi ativada em produção; publicação de staging, endpoint real, aceites conectados e promoção continuam pendentes. Nenhum processo pesado local.
 
-O aceite leve em staging abriu um projeto JavaScript vazio e confirmou sua gravação na conta. Os containers Community/Kids carregaram a chave 1 e o layout serializou a URL correta, porém o iframe continuou direto, sem requisição à casca. PRIVATE_REGIONAL_PROJECT vinha do perfil conectado mesmo sem materiais; PreviewIframe usava sua presença para recusar a casca.
+[Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
-A correção mantém a admissão canônica de materiais, hashes/pixels, limites, cancelamento por perfil e documento confirmado. Só retira a identidade do perfil do critério de escolha do transporte. A casca recebe o documento autossuficiente por mensagem, sem persistência no Worker. Adaptador de origem e prévia obrigatoriamente isolada mantêm seus contratos.
+## Execução e limites
 
-| Prova | Resultado observado |
+- Instalações, builds, typecheck, suítes e programas hostis exclusivamente no GitHub Actions. Nesta máquina: edição/Git, metadados/transferências e aceite leve dos aplicativos publicados. Nenhum processo pesado local nesta etapa.
+- Uma página/executor canônicos do Core, sem seletor de versão. Chromium/Firefox recebem a página pelo Worker; WebKit, incluindo navegadores iOS, recebe os mesmos bytes no caminho fixo /v1/classic-shell/1.html do host. O jogo continua no sandbox opaco, sem allow-same-origin.
+- WebKit qualificado funcionalmente para renderização, teclado e Parar; iframe não oferece isolamento completo de CPU nessa engine. Não houve homologação de aparelhos físicos: pertence à LG09.
+- Sem COEP global, mudança de política de aulas/vídeos, formato de projeto, catálogo ou distribuição Python. A entrega do host usa a chave operacional existente, não outra opção autoral.
+- Nenhum curso, post, mensagem, acesso, perfil ou progresso alterado. Só quatro projetos próprios de QA, com backup; limpeza final pendente. Aba original do Pinta preservada.
+
+## Correções comprovadas
+
+**Perfil conectado.** StudioCore fornece PRIVATE_REGIONAL_PROJECT a todo perfil conectado, inclusive projeto vazio. PreviewIframe recusava a casca ao receber esse escopo; o playground sem perfil não expunha o defeito. A correção separa identidade/admissão do transporte: preserva hashes/pixels, limites, cancelamento por perfil, documento confirmado e restrições do adaptador/publicação isolada obrigatória. A casca recebe o documento autossuficiente por mensagem e não o guarda no Worker.
+
+**Foco WebKit.** Na entrega entre origens diferentes, o listener canônico de foco e seu timer executavam, mas a engine recusava focar o jogo sem interação anterior. Timers, captura, callbacks síncronos e delegação antecipada não resolveram. A comparação real HTTPS comprovou que os mesmos bytes na origem do host recebem foco automaticamente e ArrowUp nativa/trusted. A solução escolhe a origem de entrega automaticamente, mantendo o executor, sandbox e protocolo existentes; não exige clique adicional do aluno.
+
+**Fronteira imutável.** Seleção por user-agent, headers e resposta pública fixa pertencem ao member-shell. Na candidata de produção, Core src/studio e todo studio-runtime têm os bytes exatos da main LG06. Na staging, os bytes do engine (runtime/, src/, Dockerfile e Core src/studio) também estão preservados; duas diferenças anteriores ficam somente no script de qualificação Python e em seu teste. A checagem de perfil imutável passou sem regeneração, exclusão de arquivos da assinatura ou troca da imagem Python. A rota só serve a página pública fixa; fora de /api, não provoca rotação de sessão ou gates de mutação estudantil. Políticas das APIs permanecem intactas.
+
+**Preparação Ubuntu.** O preparador removia um espelho EC2 saudável; timeouts na origem substituta mantinham índices antigos e causavam libspeex1 404. A correção conserva o espelho/failover do runner e exige APT::Update::Error-Mode=any. Não relaxa assinaturas, chaves, TLS ou critérios de testes.
+
+## Evidências dirigidas no GitHub
+
+| Prova | Resultado final observado |
 | --- | --- |
-| [Regressão vermelha 46245126379](https://github.com/informach/sistema-zero/actions/runs/46245126379), produto anterior | Quatro testes regionais anteriores passaram; cinco novos falharam exatamente na ausência do src da casca |
-| [Contratos 46245749957](https://github.com/informach/sistema-zero/actions/runs/46245749957), job contracts | Aprovado após corrigir o componente e o ACK inicial do harness; perfil normal/privado, projeto vazio, motores 2D/Avançado e recusa do material corrompido |
-| Mesmo run, job ubuntu-contracts | Vermelho esperado: oito testes passaram e três expuseram substituição do espelho EC2 e ausência de recusa de índices incompletos |
-| [Qualificação completa 46245963348](https://github.com/informach/sistema-zero/actions/runs/46245963348) | Em andamento: contratos, política Ubuntu e três engines; não considerar aprovada antes do resultado |
+| [Perfil, vermelho 46245126379](https://github.com/informach/sistema-zero/actions/runs/46245126379), job 141290646538 | Quatro testes anteriores passaram; os cinco novos falharam exatamente na ausência da casca |
+| [Preparação Ubuntu, vermelho 46245749957](https://github.com/informach/sistema-zero/actions/runs/46245749957), job 141292609667 | Oito passaram/três falharam antes da correção; contratos do componente já verdes |
+| [Ubuntu, verde 46245963348](https://github.com/informach/sistema-zero/actions/runs/46245963348), job 141293360922 | 11/11; instalação real dos navegadores voltou a funcionar nos runners |
+| [Comparação WebKit 46250229516](https://github.com/informach/sistema-zero/actions/runs/46250229516) | Nove variantes entre origens falharam; mesmos bytes na origem do host passaram, foco em 64 ms e ArrowUp isTrusted=true. Diagnóstico, não aceite publicado |
+| [Três engines 46250952796](https://github.com/informach/sistema-zero/actions/runs/46250952796), fonte 35c54224e | Concluída com sucesso: contratos, Ubuntu e Chromium/Firefox/WebKit. Chrome 141309037115; Firefox 141309037134; WebKit 141309037139 |
+| [Fronteira e endereço finais 46252067450](https://github.com/informach/sistema-zero/actions/runs/46252067450), fonte 84b073635 | Concluída com sucesso: perfil imutável sem regeneração, 131 contratos, Ubuntu e WebKit no endereço definitivo. Contratos 141312497484; WebKit 141312497431 |
 
-A casca de laboratório é a página canônica do Core, na outra origem. A prova pública usa a rota real do Worker e um host de QA interceptado, sem dados/conta; esse recibo registra explicitamente que não substitui o aceite no app conectado. Firefox exige o caso WebDriver de teclado nativo; Juggler não o comprova. WebKit tem aceite funcional, sem promessa de isolamento completo de CPU em iframe.
+Os 131 contratos dirigidos cobrem Core 12, host 14, Worker 4, CSP 5, regional/perfil 13, prévia 50, gravação 15, tripwire 7 e preparação 11. Os testes de navegador cobrem Parar/recomeçar, teclado, mensagens forjadas, descarte de documentos/recursos, gravação antes de Rodar e aulas protegidas. Programas hostis rodam somente nas engines previstas pela especificação, nos runners.
 
-## Infraestrutura dos runners
+O WebKit final usa fixture da página canônica no host: recibo HOST_SHELL_FIXTURE_PASSED, hostedShellQualifiedHere=false. Não é prova do endpoint ou aplicativo publicado. Chromium/Firefox já passaram na rota real do Worker em rodadas anteriores; a rodada pública final repetirá as três engines com as imagens novas. Firefox usa fission.webContentIsolationStrategy=1; teclado nativo é comprovado pelo caso WebDriver existente, não pelo Juggler da fixture pública.
 
-Os primeiros CIs falharam antes dos testes: o preparador trocava o espelho regional EC2 pelo arquivo central, cujos índices expiravam por timeout. O APT então continuava com listas antigas e tentava baixar libspeex1 já substituída (404). O [diagnóstico 46245375258](https://github.com/informach/sistema-zero/actions/runs/46245375258), job apt-origins, conservou as fontes assinadas do runner AWS e baixou 13,3 MB de índices em um segundo, inclusive noble-security.
+## Integração com as entregas concorrentes
 
-A correção preserva o espelho EC2 e a lista de failover fornecida pelo GitHub; conserva a substituição Azure existente. Configura APT::Update::Error-Mode=any para que atualização incompleta encerre o job, incluindo chamadas do Playwright. Não muda chaves, Signed-By, TLS, suítes ou critérios funcionais. Prova verde Ubuntu aprovada: 11/11 no job 141293360922, run 46245963348. Instalação real dos navegadores e qualificação completa ainda em andamento.
+A staging preserva famílias/Instituições, A Tartaruga, Minha primeira peça e o bloco Molda recebido no Admin/comunidades. A confirmação da usuária de que a outra sessão ainda trabalhava nessa frente foi respeitada: aguardamos as telas, sem reimplementá-las. A fonte atual inclui também o ensaio Molda → jogo de 159c7f688/5cc082396.
 
-## Publicação e preservação
+| Prova remota | Resultado e limite |
+| --- | --- |
+| [Instituições 46259650416](https://github.com/informach/sistema-zero/actions/runs/46259650416) | Reproduziu os três TS2345 da fonte anterior; correção passou tipos e 32 testes HTTP/Postgres real |
+| [Kids conta 46260246880](https://github.com/informach/sistema-zero/actions/runs/46260246880) | Typecheck e 22 testes aprovados, zero falha; guarda nula na normalização, mesma comparação |
+| [Instituições/Funnel 46262650629](https://github.com/informach/sistema-zero/actions/runs/46262650629) | Jobs Institutions e Funnel aprovados: tipos e 80/45 testes, zero falha. Workflow inteiro falhou somente no probe executado num pacote sem dependência Core; não chamá-lo de integralmente aprovado |
+| [Subpath 46262974560](https://github.com/informach/sistema-zero/actions/runs/46262974560) | Consumidor MemberShell real resolveu o subpath; uma implementação Molda, sem reexport no barrel antigo |
+| [Kids cortesia 46263158242](https://github.com/informach/sistema-zero/actions/runs/46263158242) | 16 testes aprovados, zero falha |
+| [Molda completo 46265669279](https://github.com/informach/sistema-zero/actions/runs/46265669279) | Integração 6322ad49a: dez grupos aprovados; perfil imutável sem regeneração, 18 fingerprints, 29 testes dos consumidores/BFF e tipos dos nove pacotes |
+| [Lint isolado 46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464) | Diagnóstico vermelho identificou somente a formatação de art-slots-course.test.ts:296; correção 9962ba075 muda só quebras de linha. Conferência leve desse único arquivo, com configuração exata, passou em 19 ms. CI integral seguinte obrigatório |
 
-- [PR 303](https://github.com/informach/sistema-zero/pull/303), candidata isolada sobre main 7fe1073a8. A correção funcional inicial é 5869f91de; planos e recibos identificam a fonte final qualificada antes da promoção.
-- Produção: Community 4c5f8c5c e Kids 30c4dec6, fonte LG06 7fe1073a8. Chave criada em 0 nos dois, skipDeploys:true, ACK/readback guardados. Nenhuma implantação funcional LG07 até este registro; Worker 73a68208, rota 404.
-- Staging: Community 3cdb9073 e Kids f705293b, fonte publicada e11323a5c. Integração LG07 sobre 378b1a876 conserva famílias/Instituições e espera a fila canônica de CI/publicação; preserva toda a fonte concorrente. O CI falhado 46241936215 foi encerrado somente após confirmar ao menos seis falhas de instalação, ausência de publicação e ancestralidade na sucessora 9a91db6d5; nenhuma implantação foi cancelada.
-- Worker: código/handlers, bindings, imagem por digest, pools 5+5 saudáveis, cron e seletores Python capturados antes da alteração. A futura operação configura somente as quatro origens adultas/infantis canônicas e seus aliases Railway; não recompila imagem local.
-- LG06 permanece aberta, com Python 2026-11-28-cenarios-1 único ativo. Funnel/Referrals conservam seus deployments e fonte comercial 5400ea1d1, fora do CSV da LG07.
-- QA de conta: somente um projeto próprio criado; backup conferido pela leitura selada v2 e lista dos 22 projetos anteriores guardados privadamente. Executar/reabrir e limpar o próprio projeto ainda pendentes. A aba Pinta existente permanece intocada.
+O cálculo Molda adicionado pela outra frente alterava o bundle Python quando colocado no módulo compartilhado de fingerprints. O diagnóstico 46261656554 provou que restaurar somente esse módulo preservava os bytes; a tentativa anterior 46261388975 só com array não resolveu. Correção: módulo dedicado em @sistemazero/core/creations/molda-content-fingerprint, reutilizando canonicalJson/sha256Hex, sem alias no barrel. O módulo Studio/Pinta foi restaurado ao blob 9d7fd0863b6e4f505688dec3305cd4e8da004465. Três imports das telas recebidas usam o subpath único. Perfil, entradas, gerados e imagem não foram alterados.
 
-## Progresso dos navegadores — 09:18 UTC
+Outros ajustes de integração preservam as asserções: tipos completos de fixtures/cabeçalhos; cause no tipo já percorrido por pg-errors; retorno explícito da união do lock em schedulePlanChange; anotação da fixture de cortesia adotada da própria sessão responsável. Contratos, SQL, regras de compra e comportamento de cobrança mantidos. Não promovidos pela candidata isolada LG07.
 
-Run 46245963348: Firefox aprovado, incluindo programas hostis/teclado WebDriver e prova pública das duas origens; recibo baixado e conferido (página/cabeçalhos canônicos, processos encerrados). WebKit passou os dois casos funcionais locais. A prova pública WebKit e o Chromium expuseram preparo incompleto do operador: faltavam a permissão canônica de foco no iframe e SZ_CHECK_CHROMIUM para cobrar todos os objetivos das aulas. Operador corrigido em 6b5ee849d; nova rodada 46246511053 em execução. Não houve relaxamento de teste ou nova mudança no componente.
+CIs falhados e substituídos só foram encerrados após comprovar a falha real, sucessora enfileirada, ancestralidade integral e ausência de implantação iniciada. Intenções/ACKs privados preservados. Nenhum deployment foi cancelado; nenhum gate foi dispensado.
 
-Candidata canônica 41b34cdf0, CI 46246319949 e plano Railway 46246319911 aprovado. Integração staging 9a91db6d5, CI 46246321406 em execução; código funcional e contratos idênticos à candidata.
+## Fontes e publicação atual
 
-## Foco publicado do WebKit — pendência real
+| Item | Fonte / estado |
+| --- | --- |
+| [PR 303](https://github.com/informach/sistema-zero/pull/303) | Candidata isolada 4ee6245d522fc887e5c8d9154e458a6b97954ec8, sobre main 7fe1073a8; aberta e sem conflitos na leitura de 13:42 UTC |
+| [CI candidata 46252398620](https://github.com/informach/sistema-zero/actions/runs/46252398620) | Tentativa 1 concluída com sucesso, 13/13; job global 141313452007 aprovado |
+| [Plano Railway 46252398483](https://github.com/informach/sistema-zero/actions/runs/46252398483) | Aprovado para a candidata final |
+| [CI integração 46267585687](https://github.com/informach/sistema-zero/actions/runs/46267585687) | Fonte c52653a0c8d974f6897c9738c0bbaf74a36f7687, tentativa 1 bloqueada por timeout de wrapper e seletor ambíguo. Lint e perfil/imagem passaram; investigação e prova dirigida 46270018738 em execução |
+| [CI consolidada 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573) | Fonte c3af84825b051bf694f48ac90d90287cc05e1280, tentativa 1; CI integral e publicação pendentes |
+| Staging ainda publicada | e11323a5c; Community 3cdb9073… e Kids f705293b…, saudáveis. Chave 1/1; ainda contém o defeito do perfil conectado |
+| Produção atual | 7fe1073a8; Community 4c5f8c5c… e Kids 30c4dec6…, saudáveis. LG07 configurada 0/0, sem implantação nova |
 
-A prova 46247305038 passou em Chromium/Firefox. No WebKit, o documento/entrada/sandbox/ciclo passam, mas não há foco no jogo após Rodar, mesmo com gesto nativo e permissões canônicas. O diagnóstico 46248024258 encontrou host e casca com hasFocus=true e a casca com BODY ativo; chamar o foco do iframe interno diretamente permite ArrowUp nativa/trusted. O requisito continua sem aprovação. Coleta da ordem nativa focus/blur em 34a01a8e6; não ativar produção antes de solucionar e repetir o aceite publicado.
+A integração conserva ainda a leitura opcional de enrollment e a espera da condição real de decodificação da imagem no teste Kids de 320 px. O trace mostrou geometria correta e imagem 200 ainda não decodificada; não foram retiradas verificações de layout, adicionados retries ou espera fixa. A candidata de produção não promove essas entregas concorrentes.
 
-O cliente indicado tem perfil Construtor existente; sessão de suporte isolada somente leitura aberta, baseline de dez projetos guardado. Nenhuma autorização de produto ou progresso alterada.
+## Preservação operacional
 
-## Critérios ainda pendentes
+- Produção LG06: Python 2026-11-28-cenarios-1 é a única release ativa; manifesto cd2b449386dfcc7975b29faac0a378f8ce8c4daf222ce02e6de334e721a4a07e e distribuição 6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31. Cenários/Regiões, elegibilidade Molda e Arquipélago restrito à equipe preservados.
+- Worker produção 73a68208-68c2-4062-9721-5d95fa688b34, rota 404 e binding das origens ausente. Worker/imagem/pools/cron/handlers/seletores capturados; operação preparada, ainda não executada. Só poderá acrescentar o binding das quatro origens após staging efetivamente qualificada.
+- Código Worker inalterado, etag 396d8ffd2b3bd1dd3e4a6a14e4479ca4b727776c3a646887b179493310a2ce20. Imagem Python/Pro por digest 8a7bef4a…, cinco instâncias saudáveis em cada um dos dois pools. Não há necessidade de novo bundle/imagem para a LG07.
+- Campanhas: Funnel 6ca19265-8499-4835-9536-f51baa9c0580 e Referrals 40819834-0d4e-422e-8156-8bf2b56f7d63, fonte comercial 5400ea1d1 ancestral da candidata. Diff da candidata em Funnel/Referrals, runtime e Core src/studio: nenhum.
+- A futura onda de produção seleciona somente community,community-kids, por merge commit e workflow canônicos, com SHA completo, CI integral e plano conferidos. Intenção/ACK/readback antes e depois de cada mutação; não repetir resultado desconhecido.
 
-Navegadores e CI canônico completos; fonte corrigida publicada em staging e aceite conectado; binding de origens do Worker de produção, plano/merge e publicação dos dois apps; prova pública de produção e aceite de conta com reabertura; backup/limpeza próprios e conferência final LG06/campanhas. Encerrar a LG07 somente após esses resultados.
+## Aceite conectado e limpeza
 
-### Diagnóstico consolidado — 10:01 UTC
+Autenticação normal fornecida pela usuária em quatro sessões próprias: adulto/Kids de staging e produção. Perfis já elegíveis, free-options 200; nenhuma concessão. A sessão temporária de suporte foi recusada para autoria, encerrada com logout 200 e não é contada como prova estudantil normal. Contextos redundantes fechados; sessão original preservada.
 
-- Instrumentação remota 46249290822: listener original de focus executado e timer 0 disparado; ainda assim o WebKit deixa BODY ativo. Não se trata de listener ausente ou timeout não executado.
-- Experimento controlado 46249907943: rede publicada, resposta interceptada idêntica e quatro alternativas (estado DOM, requestAnimationFrame, MessageChannel, captura) falharam igualmente. Recibo FOCUS_EXPERIMENT_ONLY não é aceite nem ativação. Nenhum byte do Worker foi alterado.
-- Causa compatível com a implementação oficial do WebKit: Element::focus recusa frames de outra origem sem interação anterior ou gesto em processamento; navigator.userActivation e foco do documento não bastam. Referência: [Element.cpp](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/dom/Element.cpp), função Element::focus; [posição do WebKit](https://github.com/WebKit/standards-positions/issues/406). Nova comparação remota testa delegação nativa antecipada/síncrona e entrega dos mesmos bytes canônicos na origem do host. A decisão de correção aguarda esse resultado; sem remover o requisito de teclado.
-- CI staging 46247189900: typecheck/build Kids aprovados; 270 de 271 cenas passaram. A falha 320px não encontrou colisão ou overflow: a asserção síncrona de img.complete/naturalWidth rodou antes de terminar o carregamento. Trace guardado; alteração mínima preparada só em staging para aguardar a condição real e listar imagens pendentes, mantendo todas as verificações de geometria e sem retries/espera fixa.
-- A sessão de suporte do cliente elegível não representa autenticação estudantil normal para free-options (403 pelo contrato de identidade Members). Não relaxar o contrato. Nenhuma edição, concessão ou ativação de dispositivo realizada. Os dez projetos do cliente e 22 anteriores da administradora permanecem preservados.
-- Produção segue chave 0/0, sem deploy LG07. CI da candidata 46246319949 continua 12/13; job global avançou para banco real. Campanhas e runtime Python permanecem inalterados.
+| Ambiente / perfil | Projeto próprio | Gravação confirmada antes da nova imagem |
+| --- | --- | --- |
+| Staging adulto | lg07-qa-stage-20261129 | Revisão 3, 1010 bytes; programa mínimo JS com cor/texto e teclado, sem laços |
+| Staging Kids | lg07-qa-kids-stage-20261129 | Revisão 1, 587 bytes; JavaScript de blocos |
+| Produção adulto | lg07-qa-adulto-producao-20261129 | Revisão 2, 1024 bytes; programa mínimo JS com cor/texto e teclado, sem laços |
+| Produção Kids | lg07-qa-kids-producao-20261129 | Revisão 1, 589 bytes; JavaScript de blocos |
 
-### Ajuste escolhido para WebKit — 10:06 UTC
+Downloads selados próprios foram conferidos e guardados privadamente em .cache/lg07/private-acceptance/. Baselines: staging adulto 22 ids anteriores registrados; Kids staging 15 registros reais (dez cartões visíveis); produção adulto zero e Kids 13 registros anteriores. Contagens de cartões não equivalem à lista completa do servidor. Acréscimos de outras sessões não autorizam limpeza: remover somente os quatro ids próprios registrados, depois do aceite e backup final.
 
-A comparação 46250229516 confirmou a restrição da engine: nove casos na outra origem falharam, inclusive delegação antecipada no gesto nativo e callbacks síncrono/microtask. Os mesmos bytes canônicos na origem do host receberam foco em 64 ms e ArrowUp isTrusted=true, sem intervenção no foco por protocolo. Isso é prova de desenho em fixture, ainda não aceite publicado.
+A reabertura sem dados locais usará contextos próprios, sem copiar IndexedDB/localStorage. Em sessões exclusivas, fechar o contexto antigo antes de transferir somente cookies em memória, evitando duplicar a família de refresh. O adulto de staging compartilha a sessão original: não cloná-la, encerrar a sessão ou fechar o contexto inteiro. Nunca recarregar a aba original do Pinta.
 
-Decisão: manter uma única página/executor canônicos do Core. No WebKit (incluindo navegadores iOS), o host entrega a página fixa em /v1/classic-shell/1.html; Chromium/Firefox conservam a origem do Worker, necessária ao isolamento de CPU. O jogo continua em srcdoc opaco, sem allow-same-origin, e usa as mesmas mensagens, sequência, admissão e gravação. Não criar seletor, formato de projeto ou cópia da implementação. A origem é escolha automática de compatibilidade, não alegação de isolamento de CPU em WebKit.
+## Critérios de fechamento
 
-Alternativas descartadas pela prova: alterar timers/listeners não remove a regra da engine; exigir clique adicional quebra o teclado após Rodar; conservar execução direta só no WebKit manteria dois percursos de execução. A entrega local usa a mesma função buildClassicShellPage e a chave operacional existente; o endpoint só aceita GET/HEAD, fica 404 com a chave desligada, e aceita ser embutido somente pela própria origem. CSP/COEP específicos ficam estritamente nessa página fixa, sem mudar aulas/vídeos ou os adaptadores de publicação isolada obrigatória.
+- [x] Candidata de produção com CI integral 13/13 e plano Railway aprovados.
+- [x] Qualificação funcional dirigida nas três engines; perfil imutável preservado.
+- [ ] CI integral da staging e publicação canônica da fonte qualificada, saúde e predecessores conferidos.
+- [ ] Endpoints reais das novas imagens em três engines no GitHub: página/headers/métodos, seleção SSR e dpl exatos; nenhuma interceptação da casca.
+- [ ] Staging conectada no caminho novo: Rodar/Parar/recomeçar/teclado, salvar e reabrir; registrar STAGING_QUALIFIED com provas reais.
+- [ ] Baseline fresco, binding exclusivo do Worker e flags 1/1; merge e onda de produção só dos dois aplicativos, com recibos e readback.
+- [ ] Aceite público de produção nas três engines e nas contas normais, incluindo reabertura sem armazenamento local.
+- [ ] Limpeza só dos quatro projetos próprios após backup; preservação dos registros anteriores, Python e campanhas; fechamento dos contextos próprios.
+- [ ] Atualizar plano/quadro com fontes, deployments e provas finais; encerrar LG07 somente então. Próxima frente pendente: LG09; LG08 concluída com LG06.
 
-Arquivos adicionais: Core (seleção de origem/cabeçalhos/resposta fixa e contratos), layouts e rota fina dos dois apps, regra exata de headers nos next.config, validação somente do caminho fixo no PreviewIframe, testes do componente/CSP e documentação. A validação de URLs autorais continua exigindo outra origem. Nenhuma mudança nos bytes da página Worker, imagem/pools Python ou catálogo. A operação de binding de produção mantém sua premissa de código Worker imutável.
+### Diagnóstico da suíte e ensaio Molda — 2026-11-29T13:56:41.765Z
 
-Qualificação: vermelho de seleção por engine no GitHub; contratos verdes de URL/métodos/origem/cabeçalhos e rejeição de URL local arbitrária; navegador remoto com página canônica e gesto nativo, rodar/parar/recomeçar; endpoint real dos dois apps após staging publicada; CI canônico completo antes da produção. Todos os processos pesados permanecem no GitHub.
+CI staging 46267585687 bloqueado por dois testes: timeout de 15 s no wrapper de ajuda ao vivo (inalterado) e seletor ambíguo no novo ensaio Molda. Quatro comparações isoladas de 46269735834 passaram nas duas fontes, sem alterar prazos/asserts. Correção c89ee0fa3 usa o título exato do manifesto no seletor e preserva a atualização de gravidade recebida em 1a5970a23. Prova dirigida 46270018738 executa a suíte canônica de pacotes com rastreamento do filho e os três percursos reais de vagas de arte. Produção permanece LG07 desligada, candidata 4ee6245d5 aprovada 13/13.
 
-Prova vermelha da seleção por engine: 46250653555, job 141308101554, 17 casos aprovados e quatro Safari/iOS falharam exatamente na origem remota. Correção e novos contratos de resposta/método/origem/CSP seguem em 46250952796. A tentativa de criar QA pela sessão de suporte foi recusada; nenhuma criação com o nome próprio foi encontrada no servidor, modo de edição desativado e sessão novamente somente leitura. Essa sessão não será apresentada como prova de autoria estudantil normal.
+### Cabeçalho composto confirmado no artefato — 2026-11-29T14:01:33.169Z
 
-### Correção qualificada em fixture — 10:15 UTC
+A correção inicial c89ee0fa3 falhou na prova 46270018738, job 141368597731: o nome acessível completo é a aula, uma vírgula e o título da parte. Fonte b7cc8b8ab usa regex ancorada conferindo Conhecer o Molda e fazer a peça e Faça a sua peça, com espaços flexíveis apenas na separação. Sem first(), remoção de asserções ou alteração de prazos. Pinta passou nos dois percursos dessa rodada; Molda é repetido integralmente com eles em 46270468331. A prova de serviços/timeout da mesma rodada continua independente em execução.
 
-- Run 46250952796: 131 contratos aprovados (Core 26, Worker 4, CSP 5, regional/perfil 13, prévia 50, gravação 15, tripwire 7, preparação 11); Ubuntu 11/11.
-- WebKit job 141309037139 aprovado: dois E2Es anteriores e a mesma casca canônica pela entrega local nos dois hosts de QA, com render/Parar/recomeçar, ArrowUp nativa/trusted, entrada, sandbox opaco e recusa de ciclo forjado. Recibo HOST_SHELL_FIXTURE_PASSED, hostedShellQualifiedHere=false: ainda exige endpoint e apps publicados em staging antes de produção.
-- Chromium/Firefox da rodada completa ainda executam; a página Worker não mudou. Correção Core só acrescenta seleção de entrega e resposta fixa do host; script canônico/bytes da casca remota permanecem idênticos.
-- A tentativa de QA infantil pela sessão de suporte foi recusada. Nenhum projeto próprio com o nome LG07 foi encontrado no servidor; modo de edição desativado, confirmado somente leitura. A sessão de suporte não substitui autenticação estudantil normal e não foi usada para alterar produto/progresso/perfil.
-- Consolidação em candidata isolada e staging: incluir só a LG07; preservar inscrições/famílias preexistentes da staging e a correção de tipo já publicada no Git. Ajuste de espera de imagens pertence somente à staging. Nenhuma edição da frente de campanhas/famílias em produção. Todos os processos pesados continuam exclusivamente no GitHub.
+### Vagas de arte aprovadas e ordem de alternativas — 2026-11-29T14:06:40.583Z
 
-Revisão de entrega antes da publicação: a página fixa do host usa o MESMO caminho /v1/classic-shell/1.html do Worker. Fica fora das APIs de conta para não acionar rotação de sessão, prova estudantil ou CSRF de mutações; só serve a página pública fixa e recusa métodos não GET/HEAD. A política do proxy para qualquer API permanece intacta. A fixture anterior usou um endereço provisório interceptado; o endpoint definitivo ainda será qualificado publicado.
+Os três ensaios reais Pinta/Molda → Estúdio passaram em 46270468331 (3/3, job 141370012811), com cabeçalho composto corrigido em b7cc8b8ab. O timeout de rascunhos não reapareceu nas quatro comparações nem na suíte instrumentada (Kids 1901/0; wrapper 761 ms). Essa suíte falhou no Core pela proporção de alternativas corretas após a revisão de gravidade (37/124). Fonte 352ce6226 conserva a alternativa correta na primeira posição da questão altura, com mesmos textos/explicação e fonte/manifesto correspondentes; verificação dos gerados e suíte canônica sem instrumentação em 46270940283. CI completo/publicação/aceites LG07 ainda pendentes. Produção segue desligada, candidata 4ee6245d5 aprovada 13/13. O ajuste de alternativas está restrito aos arquivos de autoria e manifesto; nenhuma aula foi importada, editada ou publicada no Admin. A proporção exigida e todas as asserções/prazos são mantidos. A instrumentação existiu somente no checkout de diagnóstico do runner, sem entrar na fonte do produto.
 
-### Fronteira host/runtime conferida pelo CI — 10:23 UTC
+### Prova original e preparo corrigido do operador — 2026-11-29T14:14:43.055Z
 
-O CI 46251617472 encontrou perfil imutável desatualizado antes de construir a imagem Pro: o gerador assina todo Core src/studio. A configuração de entrega por navegador havia sido colocada indevidamente nesse módulo do executor. Correção de arquitetura: seleção UA, resposta e headers da entrega fixa passam ao utilitário puro member-shell/lib/studio-classic-shell-host.ts; layouts/configs/rotas usam classicShellUrlForHost. Core classic-shell.ts e seus testes voltam aos bytes exatos de main LG06; PreviewIframe só usa a constante já existente CLASSIC_SHELL_PATH para a página fixa confiável. Não excluir arquivos da assinatura nem regenerar imagem/seletores Python por configuração do host. Não foi alterado nenhum mecanismo de verificação.
+46270940283 confirmou gerados exatos, 11 testes de distribuição e 18 contratos da aula. No job de serviços, Kids 1901/0 (wrapper original 676 ms) e Core 3961/0 passaram; não há correção de produto ou prazo no wrapper. A parada em live-recorder foi executável Chromium ausente no workflow dirigido, omitido ao preparar essa prova. Operador 802a212c5, run 46271617889, inclui o Node 24 e o preparo canônico de mídia/Chromium, com sandbox mantido. O CI de produto já continha esse preparo. Nenhum deployment iniciado/cancelado por essas falhas; todas as fontes concorrentes preservadas.
 
-Os 14 novos contratos de host migram para member-shell/tests/studio-classic-shell-host.test.ts; os 12 contratos originais Core continuam intactos (total dirigido permanece 131). Nova qualificação remota inclui check:validation-profile antes dos contratos e WebKit com o endpoint definitivo /v1/classic-shell/1.html em fixture. CI canônico completo e aceite real ainda obrigatórios; produção continua sem LG07.
+### CI consolidada e substituição confirmada — 2026-11-29T14:18:36.138Z
+
+Fonte consolidada `c3af84825b051bf694f48ac90d90287cc05e1280`, [CI integral 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573), tentativa 1. A predecessora 46268618767 falhou efetivamente no Core (37/124), conforme log do job 141369235974; encerrada somente após conferir fonte integral preservada, sucessora enfileirada, provas de conteúdo/fluxos e ausência de implantação iniciada. Intenção/ACK privados registrados; nenhum deployment cancelado.
+
+### Escopo da prova suplementar — 2026-11-29T14:32:24.798Z
+
+A prova dirigida 46271617889 aprovou 45 pacotes, incluindo os alterados, e falhou depois no studio-runtime: 426 testes passaram e 25 falharam porque runtime/node_modules não fora instalado no operador (Three, Vite e TypeScript ausentes). O CI canônico já contém npm ci pinado e instalação do Chromium próprio do executor. A prova complementar 393531c51 executa só studio-runtime, tui e ui com essas dependências, sem repetir os 45 pacotes, mudar versões ou desabilitar testes. Não chamar o workflow anterior inteiro de aprovado. A rodada canônica c3af84825/46271756573 continua obrigatória.
+
+### Provas dirigidas dos pacotes completadas — 2026-11-29T14:36:49.099Z
+
+Provas dirigidas da integração concluídas: 45 pacotes aprovados em 46271617889 e os três restantes em 46273293958 (runtime 451/0, TUI 7/0, UI 135/0; skips padrão preservados). O primeiro workflow inteiro permanece falhado por preparo incompleto do operador; não o contar como CI aprovado. Gerados exatos e 11+18 contratos em 46270940283; vagas de arte Pinta/Molda 3/3 em 46270468331. CI canônico 46271756573 da fonte c3af84825 continua em execução, com 12 grupos paralelos aprovados; o job geral está nos testes do Estúdio, sem falhas na leitura de 14:58 UTC. Publicação e aceites ainda pendentes. Candidata de produção 4ee6245d5 aprovada 13/13; LG07 desligada, campanhas e Python preservados. O resultado do runtime inclui 54 skips já definidos pelo escopo padrão; Docker, Python real, banco e plataformas são conferidos nos passos próprios do pipeline obrigatório, sem novos skips/relaxamentos.
+
+### Encerramento do operador de tipos — 2026-11-29T15:22:42.212Z
+
+Preflight de tipos: a primeira execução 46277608269 comprovou 13 scripts sem erro no grupo 3, mas o operador falhou ao interpretar seu terminador heredoc; não é workflow aprovado. O encerramento foi corrigido e conferido após roundtrip YAML em 0d3fda835. A execução 46278048051 repete somente os 52 scripts de tipos em quatro grupos, preservando a prova DB original em andamento e o CI canônico obrigatório. Nenhuma mudança de produto, asserção ou prazo.
