@@ -12,6 +12,7 @@ import {
 import {
   ART_SLOT_NAME_MAX_CHARS,
   ART_SLOT_NAME_PATTERN,
+  JEITO_PREDICTION_SCENE_IDS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
   MOLDA_LESSON_MAX_TRIANGLES,
@@ -1128,6 +1129,8 @@ const QuizBlockSchema = t.Object({
           t.Literal('arma-plasma'),
           t.Literal('arma-reinicio'),
           t.Literal('arma-placar'),
+          // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+          ...JEITO_PREDICTION_SCENE_IDS.map((scene) => t.Literal(scene)),
         ]),
       ),
       prompt: t.String({ minLength: 1, maxLength: 5000 }),

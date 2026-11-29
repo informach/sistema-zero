@@ -4,6 +4,7 @@ import {
   type SceneId,
   type SceneReading,
 } from '@sistemazero/core/learning/scene'
+import { AMOSTRAS_DO_JEITO } from './scene-jeito-amostras'
 
 /**
  * Exemplos de apresentação da faixa e da frase de cada experiência.
@@ -1496,6 +1497,8 @@ const DEFAULT_DISPLAY_SAMPLES: Record<
       'Nova partida: a arma voltou para laser, e o plasma ficou trancado de novo.',
     ],
   },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): os exemplos moram em `scene-jeito-amostras.ts`.
+  ...AMOSTRAS_DO_JEITO,
 }
 
 export function sceneDisplaySamples(scene: SceneId, cast?: SceneCast) {

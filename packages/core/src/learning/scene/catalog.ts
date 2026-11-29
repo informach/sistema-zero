@@ -1,4 +1,5 @@
 import { SCENE_IDS, type SceneGroup, type SceneId } from './actions'
+import { porCenaDoJeito } from './jeito'
 
 /**
  * Os 45 modelos de cena: o catálogo ÚNICO do sistema.
@@ -3245,6 +3246,8 @@ const SCENE_MODEL_DEFINITIONS: Record<SceneId, Omit<SceneModel, 'predictionPrevi
       'Clique em Apertar E sem pegar o item. Depois clique em Pegar o item de plasma e em Apertar E. Clique em Apertar Espaço com o laser e com o plasma e, com o plasma escolhido, clique em Nova partida.',
     ],
   },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): o modelo mora no arquivo da cena.
+  ...porCenaDoJeito((c) => c.modelo),
 }
 
 const PREVIA_INICIAL: ScenePredictionPreview = { initial: true, conceal: [] }
@@ -3327,6 +3330,8 @@ const SCENE_PREDICTION_PREVIEWS: Record<SceneId, ScenePredictionPreview> = {
   'enemy-fire': PREVIA_INICIAL,
   'boss-health': PREVIA_INICIAL,
   'weapon-swap': PREVIA_INICIAL,
+  // ⭐ As cenas `jeito-*` (29/11/2026) abrem a prévia no estado inicial, que não responde o palpite.
+  ...porCenaDoJeito(() => PREVIA_INICIAL),
 }
 
 export const SCENE_MODELS: Record<SceneId, SceneModel> = Object.fromEntries(

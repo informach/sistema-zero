@@ -1,7 +1,7 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { InteractiveBlock } from '@sistemazero/core/learning'
+import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
 import type {
   QuizQuestionSpeech,
   SceneVozes,
@@ -660,6 +660,8 @@ export interface QuizQuestion {
     | 'arma-plasma'
     | 'arma-reinicio'
     | 'arma-placar'
+    // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+    | JeitoPredictionScene
   prompt: string
   choices: { id: string; label: string }[]
   correctChoiceIds: string[]

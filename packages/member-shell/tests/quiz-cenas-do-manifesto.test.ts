@@ -1,11 +1,12 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { JEITO_PREDICTION_SCENE_IDS, validatePredictionQuiz } from '@sistemazero/core/learning'
 import { ARMA_QUIZ_SCENES } from '../src/components/quiz-arma-scene'
 import { CHEFAO_QUIZ_SCENES } from '../src/components/quiz-chefao-scene'
 import { ESCUDO_QUIZ_SCENES } from '../src/components/quiz-escudo-scene'
 import { INIMIGO_QUIZ_SCENES } from '../src/components/quiz-inimigo-scene'
+import { JEITO_QUIZ_SCENES } from '../src/components/quiz-jeito-scene'
 import { TRIPLO_QUIZ_SCENES } from '../src/components/quiz-triplo-scene'
 
 /**
@@ -41,5 +42,16 @@ describe('as cenas de previsão dos Poderes têm o caso no componente', () => {
     const doManifesto = DO_MANIFESTO.filter((scene) => scene.startsWith(prefixo))
     expect(doManifesto.length).toBeGreaterThan(0)
     expect([...lista].sort()).toEqual([...doManifesto].sort())
+  })
+})
+
+describe('as cenas de previsão do Meu Jeito (29/11/2026) têm o desenho no registro', () => {
+  test('o registro do member-shell desenha exatamente a lista única do core', () => {
+    expect(JEITO_PREDICTION_SCENE_IDS.length).toBeGreaterThanOrEqual(3)
+    expect([...JEITO_QUIZ_SCENES].sort()).toEqual([...JEITO_PREDICTION_SCENE_IDS].sort())
+    for (const scene of JEITO_PREDICTION_SCENE_IDS) {
+      expect(scene.startsWith('jeito-')).toBe(true)
+      expect(validatePredictionQuiz([{ predictionScene: scene }]), scene).toBeNull()
+    }
   })
 })

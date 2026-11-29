@@ -1,4 +1,5 @@
 import type { SceneId } from '../actions'
+import { porCenaDoJeito } from '../jeito'
 import { guia as acceleration } from './acceleration'
 import { guia as bossHealth } from './boss-health'
 import { guia as cleanup } from './cleanup'
@@ -108,6 +109,8 @@ export const GUIAS_LIVRES: Partial<Record<SceneId, GuiaLivre>> = {
   'boss-health': bossHealth,
   // O Poder "Troca de arma" do Construtor (Nave, 28/11/2026).
   'weapon-swap': weaponSwap,
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): as falas moram ao lado da cena (`jeito/`).
+  ...porCenaDoJeito((c) => c.guia),
 }
 
 // O Corre Dino, frente A (02/11/2026): as cenas que a Nave já usava em exploração livre ganham a

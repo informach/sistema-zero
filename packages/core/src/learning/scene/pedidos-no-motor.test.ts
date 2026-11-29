@@ -2806,6 +2806,47 @@ const CENAS: Record<SceneId, Cena> = {
     mostra: (s) =>
       s.weaponSwap.last === 'locked' && s.weaponSwap.weapon === 'laser' && !s.weaponSwap.unlocked,
   },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026). Cena nova: a entrada dela
+  // AQUI, no fim.
+  // A folha de quadros da nave (Aula 6): os botões da tela livre.
+  'jeito-folha-quadros': {
+    pedidos: {
+      'squashed-sheet': {
+        texto: 'Clique em Imagem simples e olhe a nave no jogo.',
+        faz: (m) => m.faz({ type: 'jeito-folha-simples' }),
+      },
+      'right-frame-size': {
+        texto: 'Clique em Quadro 32 e olhe os quadros da folha.',
+        faz: (m) => m.faz({ type: 'jeito-folha-carregar', quadro: 32 }),
+      },
+      'wrong-size-cuts': {
+        texto: 'Clique em Quadro 16 ou em Quadro 64 e olhe os quadros da folha.',
+        faz: (m) => m.faz({ type: 'jeito-folha-carregar', quadro: 16 }),
+      },
+      'animate-plays': {
+        texto: 'Com a folha no Quadro 32, clique em Animar e olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-folha-carregar', quadro: 32 })
+          m.faz({ type: 'jeito-folha-animar', on: true })
+        },
+      },
+      'box-stays': {
+        texto:
+          'Clique em Mostrar caixa e troque o desenho com Imagem simples ou Quadro 32. Olhe a caixa.',
+        faz: (m) => {
+          if (!m.estado.jeitoFolhaQuadros.caixa) m.faz({ type: 'jeito-folha-caixa', on: true })
+          m.faz(
+            m.estado.jeitoFolhaQuadros.imagem === 'simples'
+              ? { type: 'jeito-folha-carregar', quadro: 32 }
+              : { type: 'jeito-folha-simples' },
+          )
+        },
+      },
+    },
+    // A resposta da previsão: como imagem simples, a nave mostra a imagem inteira (as duas naves).
+    mostra: (s) =>
+      s.jeitoFolhaQuadros.imagem === 'simples' && s.jeitoFolhaQuadros.last === 'simples',
+  },
 }
 
 function startForGoal(scene: SceneId, goal: string): SceneStart {

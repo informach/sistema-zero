@@ -6,7 +6,7 @@ import type {
   ScenePredictionPreview,
   SceneState,
 } from '@sistemazero/core/learning/scene'
-import { oncePreset } from '@sistemazero/core/learning/scene'
+import { isJeitoSceneId, oncePreset } from '@sistemazero/core/learning/scene'
 import { Button } from '@sistemazero/ui/button'
 import type { ComponentProps } from 'react'
 import { cn } from '../lib/cn'
@@ -48,6 +48,7 @@ import { FixedVsReadStage } from './scene-fixed-vs-read'
 import { FoundCounterStage } from './scene-found-counter'
 import { InvincibilityStage } from './scene-invincibility'
 import { IslandWorld } from './scene-island-world'
+import { TELAS_DO_JEITO } from './scene-jeito'
 import { LighthouseKeyStage } from './scene-lighthouse-key'
 import { LighthousePositionStage } from './scene-lighthouse-position'
 import { LighthouseWalkStage } from './scene-lighthouse-walk'
@@ -220,6 +221,11 @@ function ExplorationStageContent({ activity, state, dispatch, preview }: Explora
   const podeInteragir = activity.type === 'experimentation' && !preview ? dispatch : undefined
   const ocultarOrdemDasCamadas = preview?.conceal.includes('layers-order') === true
   const ocultarCoresDaCamera = preview?.conceal.includes('camera-colors') === true
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): o palco vem do registro (`scene-jeito.tsx`).
+  if (isJeitoSceneId(m)) {
+    const { Palco } = TELAS_DO_JEITO[m]
+    return <Palco state={state} cast={cast} />
+  }
   if (m === 'once-vs-always')
     return (
       <OnceVsAlwaysStage state={state} cast={cast} preset={oncePreset(activity.setup?.preset)} />

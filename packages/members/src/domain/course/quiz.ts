@@ -1,4 +1,4 @@
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { type JeitoPredictionScene, validatePredictionQuiz } from '@sistemazero/core/learning'
 import {
   type QuizQuestionSpeech,
   type SceneVozes,
@@ -140,6 +140,8 @@ export interface MemberQuizContent {
       | 'arma-plasma'
       | 'arma-reinicio'
       | 'arma-placar'
+      // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+      | JeitoPredictionScene
     prompt: string
     choices: QuizChoice[]
     /** Só a pronúncia da PERGUNTA: a da explicação contaria o gabarito. */

@@ -18,6 +18,7 @@ import { LivreGravity } from './gravity'
 import { LivreHitbox } from './hitbox'
 import { LivreImpulse } from './impulse'
 import { LivreInvincibility } from './invincibility'
+import { TELAS_LIVRES_DO_JEITO } from './jeito'
 import { LivreJumpSound } from './jump-sound'
 import { LivreLayers } from './layers'
 import { LivreMotionAmount } from './motion-amount'
@@ -103,6 +104,8 @@ export const TELAS_LIVRES: Partial<Record<SceneId, ComponentType>> = {
   'boss-health': LivreBossHealth,
   // O Poder "Troca de arma" do Construtor (Nave, 28/11/2026).
   'weapon-swap': LivreWeaponSwap,
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): o registro mora em `jeito.ts`.
+  ...TELAS_LIVRES_DO_JEITO,
 }
 
 // O Corre Dino, frente A (02/11/2026): as cenas que a Nave já usava em exploração livre ganham a

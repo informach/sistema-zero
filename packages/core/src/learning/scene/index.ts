@@ -11,6 +11,7 @@ import { isSceneAudioUrl } from './audio-url'
 import { castText, isSceneCast, type SceneCast } from './cast'
 import { type SceneModel, sceneDefaultGoalIds, sceneGoalIds, sceneModel } from './catalog'
 import { isSceneCenario, type SceneCenarioId } from './cenario'
+import { JEITO_SCENE_IDS } from './jeito/ids'
 import { LAYERS_CAMADAS, SCENE_PILHAS, type ScenePilha, scenePilhaAceita } from './pilha'
 import {
   isCleanupPreset,
@@ -45,6 +46,8 @@ export * from './engine'
 export * from './evaluate'
 export * from './garden'
 export * from './island-3d'
+// ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o registro das cenas `jeito-*` e cada cena dele.
+export * from './jeito'
 // O núcleo do Iniciante 2D do lote 5 do Raio-X: as réguas da tecla, do laço, da ficha, da câmera,
 // do encosto, da recarga, da mira, da diagonal e do mapa escrito.
 export * from './nucleo'
@@ -216,6 +219,8 @@ export function isSceneSetup(value: unknown, scene: SceneId): value is SceneSetu
         'boss-health',
         // O Poder "Troca de arma" do Construtor (Nave, 28/11/2026).
         'weapon-swap',
+        // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): todas em exploração livre.
+        ...JEITO_SCENE_IDS,
       ].includes(scene))
   )
     return false

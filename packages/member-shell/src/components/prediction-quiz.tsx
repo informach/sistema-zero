@@ -23,6 +23,7 @@ import { GardenQuizScene } from './quiz-garden-scene'
 import { InimigoQuizScene } from './quiz-inimigo-scene'
 import { IslandQuizScene } from './quiz-island-scene'
 import { JardimQuizScene } from './quiz-jardim-scene'
+import { JeitoQuizScene } from './quiz-jeito-scene'
 import { LighthouseQuizScene } from './quiz-lighthouse-scene'
 import { MoedasQuizScene } from './quiz-moedas-scene'
 import { PonteQuizScene } from './quiz-ponte-scene'
@@ -351,6 +352,9 @@ function PredictionQuizSession({
             <ChefaoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
           ) : question.predictionScene.startsWith('arma-') ? (
             <ArmaQuizScene key={question.id} scene={question.predictionScene} result={checked} />
+          ) : question.predictionScene.startsWith('jeito-') ? (
+            // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o registro de `quiz-jeito-scene.tsx`.
+            <JeitoQuizScene key={question.id} scene={question.predictionScene} result={checked} />
           ) : question.predictionScene.startsWith('jardim-') ? (
             <JardimQuizScene key={question.id} scene={question.predictionScene} result={checked} />
           ) : question.predictionScene.startsWith('island-') ? (

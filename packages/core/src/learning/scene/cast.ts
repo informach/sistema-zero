@@ -1,5 +1,7 @@
 import { isRecord, type SceneId } from './actions'
 import { CENARIO_DA_FIGURA, isSceneCenario, type SceneCenarioId } from './cenario'
+import { porCenaDoJeito } from './jeito'
+import { isJeitoSceneId } from './jeito/ids'
 
 /**
  * "1 cacto" e "3 cactos": o número e o nome concordando.
@@ -147,7 +149,9 @@ export function sceneNativeCast(scene: SceneId, cast?: SceneCast): SceneCast | u
     scene === 'timed-shield' ||
     scene === 'spread-shot' ||
     scene === 'enemy-fire' ||
-    scene === 'weapon-swap'
+    scene === 'weapon-swap' ||
+    // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a nave e o asteroide.
+    isJeitoSceneId(scene)
   )
     return { hero: TIROS_E_PEDRAS_CAST.hero, obstacle: TIROS_E_PEDRAS_CAST.obstacle, ...cast }
   // O chefão com resistência (28/11/2026): o obstáculo é o CHEFÃO, desenhado como um asteroide
@@ -418,6 +422,8 @@ export const SCENE_ROLES: Readonly<Record<SceneId, readonly SceneRole[]>> = {
   'boss-health': ['hero', 'obstacle'],
   // A troca de arma (28/11/2026): a nave e a pedra do alto; o item e os tiros são enfeite do palco.
   'weapon-swap': ['hero', 'obstacle'],
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): os papéis moram no arquivo da cena.
+  ...porCenaDoJeito((c) => c.papeis),
 }
 
 /** Cenas que representam um jogo específico, sem papéis intercambiáveis do elenco. */
@@ -434,6 +440,8 @@ export const SCENE_FIXED_CENARIOS: Readonly<Partial<Record<SceneId, SceneCenario
   'symbol-sequence': 'farol',
   // A meta do jogo (Nave, Dia 5): o placar e a placa do jogo da Nave.
   'score-goal': 'nave',
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): as cenas `jeito-*` são o jogo da Nave do curso.
+  ...porCenaDoJeito((): SceneCenarioId => 'nave'),
 }
 
 /**

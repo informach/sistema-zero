@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { JEITO_PREDICTION_SCENE_IDS } from '@sistemazero/core/learning'
 import { falasDoQuiz } from '@sistemazero/core/learning/scene'
 import type { QuizBlock } from '../../src/domain/course/lesson-block'
 import {
@@ -209,6 +210,8 @@ test.each([
   'arma-plasma',
   'arma-reinicio',
   'arma-placar',
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+  ...JEITO_PREDICTION_SCENE_IDS,
 ] as const)('%s preserves the scene without exposing the answer', (predictionScene) => {
   const authored: QuizBlock = {
     kind: 'quiz',

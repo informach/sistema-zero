@@ -17,6 +17,8 @@ import {
   scenePickPath,
   TOPO_DO_SALTO,
 } from './engine'
+import { JEITO_CENAS } from './jeito'
+import { isJeitoSceneId } from './jeito/ids'
 import { CONTACT_HEARTS, cameraWindow, contactTouching, rechargeWords } from './nucleo'
 import { emCamadas, type ScenePilha } from './pilha'
 import {
@@ -191,6 +193,8 @@ function leituras(
   pilha: ScenePilha | undefined,
   cenario: SceneCenarioId,
 ): SceneReading[] {
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a faixa mora no arquivo da cena.
+  if (isJeitoSceneId(scene)) return JEITO_CENAS[scene].leituras(state)
   switch (scene) {
     case 'island-3d':
       return [
@@ -1160,6 +1164,8 @@ export function sceneSituation(scene: SceneId, state: SceneState, cast?: SceneCa
 function situacao(scene: SceneId, state: SceneState): string {
   const c = state.caption.trim()
   if (c) return c
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a frase mora no arquivo da cena.
+  if (isJeitoSceneId(scene)) return JEITO_CENAS[scene].situacao(state)
   const onde = ONDE[state.match.screen] ?? 'Na tela de início'
   switch (scene) {
     case 'island-3d':

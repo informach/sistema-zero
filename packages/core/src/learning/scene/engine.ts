@@ -33,6 +33,8 @@ import {
 } from './atelie'
 import { decimal, numero, quantos } from './cast'
 import { type IslandAction, stepIsland } from './island-3d'
+import { isJeitoActionType, type JeitoSceneAction, stepJeito } from './jeito'
+import { isJeitoSceneId } from './jeito/ids'
 import {
   AIM_ORIGIN,
   AIM_SHOT,
@@ -664,6 +666,13 @@ export function stepScene(
   const scene = start.scene
   if (scene === 'island-3d' && action.type.startsWith('island-'))
     return stepIsland(s, action as IslandAction)
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): cada motor mora no arquivo da cena
+  // (`jeito/`). O gesto que não muda nada devolve o estado anterior, como o `return previous` daqui.
+  if (isJeitoSceneId(scene) && isJeitoActionType(action.type)) {
+    if (!stepJeito(scene, s, action as JeitoSceneAction, observe)) return previous
+    observarMetaEquivalenteDoCaso(start, s)
+    return s
+  }
 
   switch (action.type) {
     case 'key-position': {

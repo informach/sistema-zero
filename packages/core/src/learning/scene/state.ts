@@ -45,6 +45,13 @@ import { GESTOS_NO_PAPEL, MARCA_DO_PAPEL, MARCAS_NO_PAPEL, type MirrorAxis } fro
 import type { SceneCenarioId } from './cenario'
 import { type IslandState, initialIsland, isIslandState } from './island-3d'
 import {
+  type JeitoStates,
+  jeitoClonarEstados,
+  jeitoEstadosIniciais,
+  jeitoEstadosValidos,
+  jeitoGruposComPadrao,
+} from './jeito'
+import {
   AIM_ORIGIN,
   CONTACT_HEARTS,
   COOLDOWN_SHOT,
@@ -2077,7 +2084,12 @@ function isSceneSkinGame(value: unknown): value is SceneSkinGame {
   return typeof value.shootEnabled === 'boolean' && typeof value.disabledTried === 'boolean'
 }
 
-export interface SceneState {
+/**
+ * ⭐ O estado das cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026) vem de `JeitoStates`: um grupo
+ * por cena, declarado no arquivo dela (`jeito/`). O padrão, a cópia e a régua de cada grupo também
+ * moram lá; `gruposComPadrao`, `initialScene`, `cloneScene` e `isSceneState` só chamam o registro.
+ */
+export interface SceneState extends JeitoStates {
   island3d?: IslandState
   evidence: SceneEvidence
   lighthouse: SceneLighthouseKey
@@ -2539,6 +2551,8 @@ function gruposComPadrao() {
     ['ink', INK_PADRAO],
     ['light', LIGHT_PADRAO],
     ['clock', CLOCK_PADRAO],
+    // ⭐ Os grupos das cenas `jeito-*` (29/11/2026), um por cena, com o padrão de cada arquivo.
+    ...jeitoGruposComPadrao(),
   ] as const
 }
 
@@ -2828,6 +2842,8 @@ export function initialScene({ scene, initialImpulse, setup }: SceneStart): Scen
     ink: { ...INK_PADRAO, seen: [] },
     light: { ...LIGHT_PADRAO, sides: [] },
     clock: { ...CLOCK_PADRAO },
+    // ⭐ As cenas `jeito-*` (29/11/2026): o padrão de cada grupo, copiado.
+    ...jeitoEstadosIniciais(),
     caption: '',
   }
 }
@@ -2985,6 +3001,8 @@ export function cloneScene(state: SceneState): SceneState {
     ink: { ...state.ink, seen: [...state.ink.seen] },
     light: { ...state.light, sides: [...state.light.sides] },
     clock: { ...state.clock },
+    // ⭐ As cenas `jeito-*` (29/11/2026): a cópia à mão de cada grupo mora no arquivo da cena.
+    ...jeitoClonarEstados(state),
     caption: state.caption,
   }
 }
@@ -3277,6 +3295,8 @@ export function isSceneState(value: unknown): value is SceneState {
   if (!isSceneEnemyFire(value.enemyFire)) return false
   if (!isSceneBossHealth(value.bossHealth)) return false
   if (!isSceneWeaponSwap(value.weaponSwap)) return false
+  // ⭐ As cenas `jeito-*` (29/11/2026): a régua de cada grupo mora no arquivo da cena.
+  if (!jeitoEstadosValidos(value)) return false
   const { evidence, world, flight, sound, crowd, match, contact, speed, place, description } = value
   const { stage, render, animation, mirror, pixels, sheet, lifeline } = value
   const { drive, input, box, hunt, blueprint, view, hit, weapon, sight, walkPad, grid } = value

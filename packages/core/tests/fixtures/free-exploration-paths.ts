@@ -2,6 +2,7 @@ import type { SceneAction, SceneId } from '../../src/learning/scene'
 import { comOsCaminhosDoDino } from './caminhos-livres/dino-a'
 import { CAMINHOS_LIVRES_DINO_B } from './caminhos-livres/dino-b'
 import { CAMINHOS_LIVRES_DINO_C } from './caminhos-livres/dino-c'
+import { CAMINHOS_LIVRES_JEITO } from './caminhos-livres/jeito'
 import { CAMINHOS_LIVRES_MEU_JEITO_D } from './caminhos-livres/meu-jeito-d'
 import { CAMINHOS_LIVRES_MEU_JEITO_E } from './caminhos-livres/meu-jeito-e'
 import { CAMINHOS_LIVRES_NAVE_A } from './caminhos-livres/nave-a'
@@ -32,6 +33,8 @@ export const freeExplorationPaths: Partial<Record<SceneId, SceneAction[]>> = {
   ...CAMINHOS_LIVRES_NAVE_CHEFAO,
   // O Poder "Troca de arma" do Construtor (28/11/2026).
   ...CAMINHOS_LIVRES_NAVE_ARMA,
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): as cenas `jeito-*`.
+  ...CAMINHOS_LIVRES_JEITO,
   ...CAMINHOS_LIVRES_MEU_JEITO_D,
   ...CAMINHOS_LIVRES_MEU_JEITO_E,
   // O Corre Dino, frente B (02/11/2026): tela, leitor de tela, gravidade, impulso e som do pulo.

@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs'
 import { type InteractiveBlock, isInteractiveBlock } from '@sistemazero/core/learning'
 import {
   isSceneAction,
+  JEITO_CENAS,
+  JEITO_SCENE_IDS,
   SCENE_IDS,
   SCENE_PORTS,
   type SceneAction,
@@ -123,6 +125,10 @@ function acoesConhecidas(): Map<SceneId, SceneAction[]> {
     { type: 'weapon-fire' },
     { type: 'weapon-new-match' },
   ]
+  // ⭐ As cenas `jeito-*` (29/11/2026): todos os botões que cada cena declara no core (`botoes`),
+  // com cada valor das escolhas. Cena nova entra aqui sozinha.
+  for (const scene of JEITO_SCENE_IDS)
+    for (const botao of JEITO_CENAS[scene].botoes) somar(scene, botao.value)
   for (const scene of SCENE_IDS) {
     for (const acao of acoesDosControles) somar(scene, acao)
     for (const acao of scenePaths[scene]) somar(scene, acao)
@@ -193,6 +199,29 @@ describe('toda ação de cena conhecida atravessa a borda do members', () => {
     { type: 'boss-guard', on: 1 },
   ])('recusa ação do chefão com resistência fora do contrato: %j', (action) => {
     expect(validador.Check(blocoCom('boss-health', [action as unknown as SceneAction]))).toBe(false)
+  })
+
+  test.each([
+    { type: 'jeito-folha-carregar', quadro: 48 },
+    { type: 'jeito-folha-carregar', quadro: '32' },
+    { type: 'jeito-folha-carregar' },
+    { type: 'jeito-folha-qps', qps: 30 },
+    { type: 'jeito-folha-animar', on: 'sim' },
+    { type: 'jeito-folha-caixa' },
+    { type: 'jeito-folha-inventada' },
+  ])('recusa ação da folha de quadros fora do contrato: %j', (action) => {
+    expect(
+      validador.Check(blocoCom('jeito-folha-quadros', [action as unknown as SceneAction])),
+    ).toBe(false)
+  })
+
+  test('as ações de cada cena jeito-* atravessam a borda', () => {
+    for (const scene of JEITO_SCENE_IDS) {
+      const botoes = JEITO_CENAS[scene].botoes
+      expect(botoes.length, scene).toBeGreaterThan(0)
+      for (const b of botoes)
+        expect(validador.Check(blocoCom(scene, [b.value as SceneAction])), b.label).toBe(true)
+    }
   })
 
   test.each([-1, 2, 0.5, '1', null])('recusa esconderijo fora do contrato: %j', async (id) => {

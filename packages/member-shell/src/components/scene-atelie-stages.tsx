@@ -895,15 +895,22 @@ export function PixelVectorStage({ state, cast }: { state: SceneState; cast?: Sc
 
 /* ── sheet-vs-sprite ──────────────────────────────────────────────────────────────────────────── */
 
-/** A folha de 64 × 32: a nave do quadro 1 (fogo pequeno) e a do quadro 2 (fogo grande). */
-function FolhaDaNave() {
+/**
+ * A folha de 64 × 32: a nave do quadro 1 (fogo pequeno) e a do quadro 2 (fogo grande).
+ * ⚠️ Exportada para a folha de quadros do Meu Jeito (`scene-jeito-folha-quadros.tsx`, 29/11/2026),
+ * que mostra o MESMO desenho no jogo: lá, `fundo={false}` tira o papel (a imagem no jogo é
+ * transparente fora da nave).
+ */
+export function FolhaDaNave({ fundo = true }: { fundo?: boolean } = {}) {
   return (
     <>
-      <rect
-        className="fill-scene-card"
-        width={FOLHA_DA_NAVE.largura}
-        height={FOLHA_DA_NAVE.altura}
-      />
+      {fundo && (
+        <rect
+          className="fill-scene-card"
+          width={FOLHA_DA_NAVE.largura}
+          height={FOLHA_DA_NAVE.altura}
+        />
+      )}
       <NaveDoQuadro quadro={1} />
       <g transform={`translate(${FOLHA_DA_NAVE.quadro} 0)`}>
         <NaveDoQuadro quadro={2} />

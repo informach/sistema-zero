@@ -1,4 +1,4 @@
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { JEITO_PREDICTION_SCENE_IDS, validatePredictionQuiz } from '@sistemazero/core/learning'
 import { isSkillList, SKILL_IDS, SKILL_LIST_ISSUE } from '@sistemazero/core/skills'
 import type { BlockCatalogEntry } from '@sistemazero/studio'
 import { z } from 'zod'
@@ -76,6 +76,8 @@ const QuizQuestionImportSchema = z
         'arma-plasma',
         'arma-reinicio',
         'arma-placar',
+        // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+        ...JEITO_PREDICTION_SCENE_IDS,
       ])
       .optional(),
     prompt: nonBlankMarkdown(5_000, 'Informe o enunciado.'),

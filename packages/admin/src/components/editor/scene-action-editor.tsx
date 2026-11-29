@@ -4,6 +4,8 @@ import {
   decimal,
   isSceneAction,
   isSceneSetupAction,
+  JEITO_CENAS,
+  JEITO_SCENE_IDS,
   LIGHTHOUSE_POSITION,
   MAP_TILES,
   SCENE_LIMITS,
@@ -98,6 +100,9 @@ const TODAS: { label: string; value: SceneAction }[] = [
   { label: 'Apertar E', value: { type: 'weapon-key-e' } },
   { label: 'Apertar Espaço', value: { type: 'weapon-fire' } },
   { label: 'Nova partida', value: { type: 'weapon-new-match' } },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026): os botões de cada cena, com o
+  // nome da tela da criança, moram no arquivo dela no core (`botoes`). Cena nova entra sozinha.
+  ...JEITO_SCENE_IDS.flatMap((id) => JEITO_CENAS[id].botoes),
   { label: 'Ligar Guardar a coleta', value: { type: 'remember-collection', enabled: true } },
   { label: 'Desligar Guardar a coleta', value: { type: 'remember-collection', enabled: false } },
   { label: 'Encostar na chave', value: { type: 'collect-key' } },
@@ -448,6 +453,9 @@ const DISTINGUE: Partial<Record<SceneAction['type'], readonly string[]>> = {
   'timer-place': ['place'],
   'touch-symbol': ['symbol'],
   'sequence-mode': ['mode'],
+  // ⭐ As cenas `jeito-*` (29/11/2026): os campos que distinguem os botões irmãos de cada cena
+  // ("Quadro 16" e "Quadro 32") vêm do arquivo dela no core (`distingue`).
+  ...Object.assign({}, ...JEITO_SCENE_IDS.map((id) => JEITO_CENAS[id].distingue)),
 }
 
 /**

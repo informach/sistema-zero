@@ -1,6 +1,7 @@
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type { StudioSealedReceipt } from '@sistemazero/core/creations/studio-sealed-storage'
 import type {
+  JeitoPredictionScene,
   LessonLearningProgress,
   LessonRequirement,
   LessonSection,
@@ -545,6 +546,8 @@ export interface QuizQuestion {
     | 'arma-plasma'
     | 'arma-reinicio'
     | 'arma-placar'
+    // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core (`jeito/previsoes.ts`).
+    | JeitoPredictionScene
   prompt: string
   choices: { id: string; label: string }[]
   /** Pronúncia da pergunta na voz do Zappy (a da explicação não vem no GET). */

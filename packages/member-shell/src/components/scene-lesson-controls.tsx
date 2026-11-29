@@ -8,7 +8,13 @@ import type {
   ScenePreset,
   SceneState,
 } from '@sistemazero/core/learning/scene'
-import { castText, oncePreset, SCENE_LIMITS } from '@sistemazero/core/learning/scene'
+import {
+  castText,
+  isJeitoSceneId,
+  type JeitoSceneId,
+  oncePreset,
+  SCENE_LIMITS,
+} from '@sistemazero/core/learning/scene'
 import { Ear } from 'lucide-react'
 import { SceneButton } from './exploration-stage'
 import { AtelieSceneControls } from './scene-atelie-controls'
@@ -24,6 +30,7 @@ import { EnemyFireControls } from './scene-enemy-fire'
 import { FixedVsReadControls } from './scene-fixed-vs-read'
 import { GardenLearningControls } from './scene-garden-learning'
 import { InvincibilityControls } from './scene-invincibility'
+import { TELAS_DO_JEITO } from './scene-jeito'
 import { LighthouseKeyControls } from './scene-lighthouse-key'
 import { LighthousePositionControls } from './scene-lighthouse-position'
 import { LighthouseWalkControls } from './scene-lighthouse-walk'
@@ -152,6 +159,8 @@ export function LessonSceneControls({
       {m === 'enemy-fire' && <EnemyFireControls state={state} dispatch={dispatch} />}
       {m === 'boss-health' && <BossHealthControls state={state} dispatch={dispatch} />}
       {m === 'weapon-swap' && <WeaponSwapControls state={state} dispatch={dispatch} />}
+      {/* ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): a bancada vem do registro. */}
+      {isJeitoSceneId(m) && <BancadaDoJeito scene={m} state={state} dispatch={dispatch} />}
       {m === 'same-rules-new-skin' && (
         <SameRulesControls state={state} dispatch={dispatch} onRunning={onRunning} />
       )}
@@ -350,4 +359,18 @@ export function LessonSceneControls({
       />
     </>
   )
+}
+
+/** A bancada de uma cena `jeito-*`, pelo registro (`scene-jeito.tsx`). */
+function BancadaDoJeito({
+  scene,
+  state,
+  dispatch,
+}: {
+  scene: JeitoSceneId
+  state: SceneState
+  dispatch: (action: SceneAction) => void
+}) {
+  const { Bancada } = TELAS_DO_JEITO[scene]
+  return <Bancada state={state} dispatch={dispatch} />
 }

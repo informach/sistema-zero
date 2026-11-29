@@ -1,5 +1,5 @@
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
-import type { InteractiveBlock } from '@sistemazero/core/learning'
+import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 
@@ -183,6 +183,8 @@ export interface QuizQuestion {
     | 'arma-plasma'
     | 'arma-reinicio'
     | 'arma-placar'
+    // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única do core.
+    | JeitoPredictionScene
   prompt: string
   choices: QuizChoice[]
   correctChoiceIds: string[]

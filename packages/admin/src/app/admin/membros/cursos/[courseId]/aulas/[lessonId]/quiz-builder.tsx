@@ -1,6 +1,6 @@
 'use client'
 
-import { validatePredictionQuiz } from '@sistemazero/core/learning'
+import { JEITO_PREDICTION_SCENES, validatePredictionQuiz } from '@sistemazero/core/learning'
 import {
   falaDaExplicacaoDoQuiz,
   falaDaPerguntaDoQuiz,
@@ -279,6 +279,12 @@ export function QuizBuilder({
                     <option value="arma-plasma">Troca de arma: o Espaço com o plasma</option>
                     <option value="arma-reinicio">Troca de arma: a partida nova</option>
                     <option value="arma-placar">Troca de arma: o texto Arma na patrulha</option>
+                    {/* ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): o nome mora na lista do core. */}
+                    {Object.entries(JEITO_PREDICTION_SCENES).map(([id, nome]) => (
+                      <option key={id} value={id}>
+                        {nome}
+                      </option>
+                    ))}
                   </Select>
                 </Field>
                 <div className="flex items-start justify-between gap-2">

@@ -1,0 +1,22 @@
+/**
+ * ⭐ As cenas de experiência de O Jogo do Meu Jeito reescrito (29/11/2026): uma por aula, todas com
+ * o prefixo `jeito-`, o cenário da Nave e o elenco nave + asteroide.
+ *
+ * ⚠️ Módulo FOLHA (não importa nada): o `actions.ts` espalha esta lista no `SCENE_IDS`, e qualquer
+ * importação daqui fecharia um ciclo com ele.
+ *
+ * Cena nova: o id aqui (só no fim), o arquivo dela em `jeito/` e uma linha em cada registro do
+ * `jeito/index.ts`. A receita inteira está no `jeito/index.ts`.
+ */
+export const JEITO_SCENE_IDS = [
+  // Aula 6, "A sua nave no jogo": imagem simples ou folha de quadros, o tamanho do quadro, a
+  // animação e a caixa de colisão que fica em 75%.
+  'jeito-folha-quadros',
+  // ⭐ Acrescente a próxima cena `jeito-*` AQUI, no fim da lista.
+] as const
+export type JeitoSceneId = (typeof JEITO_SCENE_IDS)[number]
+
+/** A cena é uma das de O Jogo do Meu Jeito (`jeito/`)? */
+export function isJeitoSceneId(scene: string): scene is JeitoSceneId {
+  return (JEITO_SCENE_IDS as readonly string[]).includes(scene)
+}

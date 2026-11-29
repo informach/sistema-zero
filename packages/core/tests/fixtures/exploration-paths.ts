@@ -1,4 +1,5 @@
 import type { SceneAction, SceneId } from '../../src/learning/scene'
+import { CAMINHOS_DO_JEITO } from './caminhos-livres/jeito'
 
 /**
  * Segundos de relógio como a criança os manda: em passos de no máximo 1 s. ⚠️ Desde o review do lote
@@ -659,4 +660,7 @@ export const scenePaths: Record<SceneId, SceneAction[]> = {
     { type: 'weapon-key-e' },
     { type: 'weapon-new-match' },
   ],
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): os caminhos moram em
+  // `caminhos-livres/jeito.ts`.
+  ...CAMINHOS_DO_JEITO,
 }

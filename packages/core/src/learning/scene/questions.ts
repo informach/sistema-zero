@@ -1,5 +1,6 @@
 import type { LearningPredictionContext } from '../prediction-context'
 import { SCENE_IDS, type SceneId } from './actions'
+import { porCenaDoJeito } from './jeito'
 
 /**
  * A PREVISÃO e a EXPLICAÇÃO de cada cena: o primeiro e o terceiro tempo do ciclo.
@@ -81,9 +82,9 @@ export interface SceneQuestions {
   explain: SceneExplanation
 }
 
-interface ScenePredictionDefinition extends Omit<ScenePrediction, 'context'> {}
+export interface ScenePredictionDefinition extends Omit<ScenePrediction, 'context'> {}
 
-interface SceneQuestionDefinition extends Omit<SceneQuestions, 'prediction'> {
+export interface SceneQuestionDefinition extends Omit<SceneQuestions, 'prediction'> {
   prediction: ScenePredictionDefinition
 }
 
@@ -449,6 +450,8 @@ export const SCENE_PREDICTION_CONTEXTS: Record<SceneId, LearningPredictionContex
     explanation:
       'Nesta experiência, a nave começa com o laser, e o plasma está trancado. Você pega o item de plasma, aperta E para trocar a arma e Espaço para disparar.',
   },
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): o contexto mora no arquivo da cena.
+  ...porCenaDoJeito((c) => c.contexto),
 }
 
 /**
@@ -2496,6 +2499,8 @@ const SCENE_QUESTION_DEFINITIONS: Record<SceneId, SceneQuestionDefinition> = {
         'A arma de agora fica guardada numa variável. O Espaço lê a arma guardada e cria o tiro dessa arma: o laser é fino e rápido, o plasma é grande e lento. O E só troca a arma depois de a nave pegar o item de plasma, e uma partida nova volta ao laser e tranca o plasma de novo.',
     },
   },
+  // ⭐ As cenas `jeito-*` (29/11/2026): a previsão e a pergunta final moram no arquivo da cena.
+  ...porCenaDoJeito((c) => c.perguntas),
 }
 
 const sceneQuestionEntries: [SceneId, SceneQuestions][] = SCENE_IDS.map((sceneId) => {

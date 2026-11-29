@@ -270,8 +270,9 @@ describe('o desenho veste o elenco', () => {
     // As demais exceções são `entity-state` (torres), `frames`/`onion-skin`/`sheet-vs-sprite` (nave
     // do ateliê) e as cenas que desenham só instrumentos. O escudo temporário, o tiro triplo e o
     // inimigo que atira (28/11/2026) desenham a nave e as pedras; o chefão com resistência e a troca
-    // de arma (28/11/2026), a nave e o chefão ou a pedra.
-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(44)
+    // de arma (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito
+    // (29/11/2026) desenha a nave de antes (o herói); a nave nova é o desenho da criança.
+    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(45)
   })
 
   test('⚠️⚠️ a tabela SCENE_ROLES é EXATAMENTE o que cada palco desenha', () => {

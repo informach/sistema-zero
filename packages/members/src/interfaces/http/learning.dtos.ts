@@ -22,6 +22,8 @@ import {
   CHEST_RULES,
   ENEMY_FIRE_ORIGINS,
   ENEMY_FIRE_SHIP_XS,
+  JEITO_FOLHA_QPS,
+  JEITO_FOLHA_QUADROS,
   LIGHTHOUSE_POSITION,
   LIGHTHOUSE_WALK_PACES,
   LIGHTHOUSE_WALK_SPEEDS,
@@ -136,6 +138,20 @@ const SceneActionSchema = t.Union([
   t.Object({ type: t.Literal('weapon-key-e') }),
   t.Object({ type: t.Literal('weapon-fire') }),
   t.Object({ type: t.Literal('weapon-new-match') }),
+  // ⭐ As cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026), uma linha por ação; as listas
+  // vêm do arquivo da cena no core (`jeito/<cena>.ts`). Cena nova: as ações dela AQUI, no fim do bloco.
+  // A folha de quadros da nave (Aula 6).
+  t.Object({ type: t.Literal('jeito-folha-simples') }),
+  t.Object({
+    type: t.Literal('jeito-folha-carregar'),
+    quadro: t.Union(JEITO_FOLHA_QUADROS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-folha-animar'), on: t.Boolean() }),
+  t.Object({
+    type: t.Literal('jeito-folha-qps'),
+    qps: t.Union(JEITO_FOLHA_QPS.map((q) => t.Literal(q))),
+  }),
+  t.Object({ type: t.Literal('jeito-folha-caixa'), on: t.Boolean() }),
   t.Object({ type: t.Literal('remember-collection'), enabled: t.Boolean() }),
   t.Object({ type: t.Literal('collect-key') }),
   t.Object({ type: t.Literal('leave-key') }),

@@ -218,4 +218,32 @@ describe('⚠️⚠️ duas opções da mesma cena nunca têm a mesma identidade
       'Nave à direita · não vale nesta cena',
     )
   })
+  test('as cenas jeito-* do Meu Jeito: os botões vêm do core, com os nomes da tela da criança', () => {
+    const nomes = sceneActionChoices('jeito-folha-quadros').map((c) => c.label)
+    expect(nomes).toEqual([
+      'Imagem simples',
+      'Quadro 16',
+      'Quadro 32',
+      'Quadro 64',
+      'Animar',
+      'Parar a animação',
+      '2 quadros por segundo',
+      '4 quadros por segundo',
+      '8 quadros por segundo',
+      '12 quadros por segundo',
+      'Mostrar caixa',
+      'Esconder caixa',
+      'Restaurar a cena',
+    ])
+    expect(
+      rotuloDaAcaoIncompativel({ type: 'jeito-folha-carregar', quadro: 64 }, 'jeito-folha-quadros'),
+    ).toBe('Quadro 64 · não cabe aqui')
+    expect(rotuloDaAcaoIncompativel({ type: 'jeito-folha-caixa', on: false }, 'weapon-swap')).toBe(
+      'Esconder caixa · não vale nesta cena',
+    )
+    // As ações da folha não aparecem em outra cena.
+    expect(sceneActionChoices('weapon-swap').some((c) => c.value.type.startsWith('jeito-'))).toBe(
+      false,
+    )
+  })
 })

@@ -1,5 +1,12 @@
 import { expect, test } from 'bun:test'
-import { isManifestQuiz, type ManifestQuiz, validatePredictionQuiz } from '../src/learning'
+import {
+  isJeitoPredictionScene,
+  isManifestQuiz,
+  JEITO_PREDICTION_SCENE_IDS,
+  JEITO_PREDICTION_SCENES,
+  type ManifestQuiz,
+  validatePredictionQuiz,
+} from '../src/learning'
 
 type PredictionScene = NonNullable<ManifestQuiz['questions'][number]['predictionScene']>
 
@@ -51,6 +58,8 @@ const SCENES = [
   'arma-plasma',
   'arma-reinicio',
   'arma-placar',
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): a lista única de `scene/jeito/previsoes.ts`.
+  ...JEITO_PREDICTION_SCENE_IDS,
 ] as const satisfies readonly PredictionScene[]
 
 const quiz = (predictionScene: string): unknown => ({
@@ -80,4 +89,19 @@ test('cena de previsão desconhecida é recusada', () => {
   expect(validatePredictionQuiz([{ predictionScene: 'escudo-quebrado' }])).toBe(
     'Cena da previsão inválida',
   )
+})
+
+test('as cenas de previsão do Meu Jeito: o prefixo, o nome no admin e a régua', () => {
+  expect(JEITO_PREDICTION_SCENE_IDS).toEqual(Object.keys(JEITO_PREDICTION_SCENES) as never)
+  expect(JEITO_PREDICTION_SCENE_IDS).toContain('jeito-folha-espremida')
+  expect(JEITO_PREDICTION_SCENE_IDS).toContain('jeito-quadro-errado')
+  expect(JEITO_PREDICTION_SCENE_IDS).toContain('jeito-caixa-da-nave')
+  for (const id of JEITO_PREDICTION_SCENE_IDS) {
+    expect(id.startsWith('jeito-')).toBe(true)
+    expect(JEITO_PREDICTION_SCENES[id].length).toBeGreaterThan(10)
+    expect(isJeitoPredictionScene(id)).toBe(true)
+  }
+  expect(isJeitoPredictionScene('jeito-inventada')).toBe(false)
+  expect(isJeitoPredictionScene('constructor')).toBe(false)
+  expect(isManifestQuiz(quiz('jeito-inventada'))).toBe(false)
 })

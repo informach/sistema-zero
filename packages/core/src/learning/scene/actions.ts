@@ -1,4 +1,12 @@
 import { type IslandAction, isIslandAction } from './island-3d'
+import {
+  isJeitoAction,
+  isJeitoActionType,
+  JEITO_CENAS,
+  type JeitoSceneAction,
+  porCenaDoJeito,
+} from './jeito'
+import { isJeitoSceneId, JEITO_SCENE_IDS } from './jeito/ids'
 import type { OnceArea, OnceCardId, ScenePreset } from './presets'
 import type { SceneCopyColor } from './state'
 
@@ -114,6 +122,9 @@ export const SCENE_IDS = [
   // Poder "Troca de arma" (Construtor, Nave contra Asteroides, 28/11/2026): a arma guardada muda o
   // tiro, e a tecla E só troca a arma depois de pegar o item de plasma.
   'weapon-swap',
+  // ⭐ O Jogo do Meu Jeito reescrito (29/11/2026): as cenas `jeito-*`, uma por aula. A lista mora em
+  // `jeito/ids.ts` e cada cena no arquivo dela (`jeito/`); NÃO acrescente cena `jeito-*` aqui.
+  ...JEITO_SCENE_IDS,
 ] as const
 export type SceneId = (typeof SCENE_IDS)[number]
 
@@ -167,6 +178,9 @@ export type ScenePort = (typeof SCENE_PORTS)[number]
 
 export type SceneAction =
   | IslandAction
+  // ⭐ As ações das cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026): cada cena declara as suas no
+  // arquivo dela, e `jeito/index.ts` as junta.
+  | JeitoSceneAction
   | { type: 'place-in-area'; card: OnceCardId; area: OnceArea | 'outside' }
   | { type: 'trigger' }
   | { type: 'key-state'; hasKey: boolean }
@@ -694,6 +708,8 @@ const PORTS: Record<SceneId, readonly ScenePort[]> = {
   'enemy-fire': [],
   'boss-health': [],
   'weapon-swap': [],
+  // As cenas `jeito-*` (O Jogo do Meu Jeito, 29/11/2026) não têm bancada de fios.
+  ...porCenaDoJeito((): readonly ScenePort[] => []),
 }
 
 /**
@@ -1002,6 +1018,8 @@ export function isSceneAction(value: unknown, scene: SceneId): value is SceneAct
   if (!isRecord(value)) return false
   if (typeof value.type === 'string' && value.type.startsWith('island-'))
     return scene === 'island-3d' && isIslandAction(value)
+  // ⭐ As ações `jeito-*`: a régua é a da cena, no arquivo dela (`jeito/`).
+  if (isJeitoActionType(value.type)) return isJeitoAction(value, scene)
   const L = SCENE_LIMITS
   switch (value.type) {
     case 'place-in-area':
@@ -1574,5 +1592,8 @@ export function isSceneSetupAction(acao: unknown, scene: SceneId): acao is Scene
   // A troca de arma (28/11/2026): o caso não escolhe nada. A partida começa sempre no laser, com o
   // plasma trancado; o item, as teclas e os tiros são da criança.
   if (scene === 'weapon-swap') return false
+  // ⭐ As cenas `jeito-*` (29/11/2026): o caso só traz o que a cena aceitar (`noCaso`); sem a
+  // função, nada.
+  if (isJeitoSceneId(scene)) return JEITO_CENAS[scene].noCaso?.(acao) ?? false
   return true
 }
