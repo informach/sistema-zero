@@ -1,5 +1,18 @@
 # LG09 — preparação remota e homologação de aparelhos
 
+## Critério vigente — aceite remoto e simulado
+
+Atualizado por orientação da usuária em 2026-11-29T21:15:29.321Z. A LG09 poderá ser encerrada com testes remotos/simulados dos **exemplos atuais**, registrando seus limites. Aparelhos físicos e os tamanhos ampliados da auditoria deixam de ser bloqueios desta etapa e passam a avaliações futuras. Nenhum resultado será apresentado como homologação de notebook/tablet ou garantia de FPS nesses aparelhos.
+
+Critérios restantes para o encerramento simulado: confirmar cobertura das16regiões do mundo existente, observar a memória pelo MemoryInfra oficial do Chromium (sem aprovar zeros do contador parcial), preservar os contratos/estabilidade já qualificados e publicar o relatório com fontes/recibos. Nenhuma mudança de produção ou de tetos é necessária para este aceite.
+
+- [ ] Percorrer todas as16regiões por carga real, repetir a rota e conferir estabilidade dos recursos.
+- [ ] Coletar dumps oficiais do processo GPU e qualificar a memória observada no runner, sem confundi-la com VRAM de aparelho real.
+- [ ] Consolidar a bateria dos exemplos atuais e encerrar LG09 com escopo simulado explícito.
+
+A preparação de aparelhos registrada abaixo é histórica e permanece como material de uso futuro. O critério físico anterior foi substituído pela decisão acima.
+
+
 **Preparação remota entregue — 2026-11-29T21:00:57.491Z; LG09 integral em aberto.**
 
 Bateria remota e roteiro entregues na fonte de produção `f45209fca800525e6e819ce1102ead68dc14278d`: 77 contratos, 14 casos dos motores, 7 do jogo D, duas coletas do mundo de 2 km e seis execuções Python aprovados; o guard dos recibos passou 7 casos. A sessão 2D durou 601281 ms, com 55 voltas e 770 passagens. Toda carga pesada executada no GitHub. Página e arquivo de medição de staging conferidos sem iniciar o jogo nesta estação. A LG09 integral continua aberta: aparelhos físicos, cobertura das 16 regiões, diagnóstico completo de memória de texturas e qualificação das metas ampliadas da auditoria. Nenhum novo deploy, catálogo ou conteúdo foi publicado.

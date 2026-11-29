@@ -1,0 +1,145 @@
+name: LG09 aceite simulado dos exemplos atuais
+on:
+  push:
+    branches: ['ops/lg09-simulated-acceptance-20261129']
+permissions:
+  contents: read
+concurrency:
+  group: lg09-simulated-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-world-memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium chrome
+      - run: bash scripts/qa/lg09/prepare-worlds.sh
+      - name: Todas as16regiões, cinco voltas e MemoryInfra oficial
+        run: bun scripts/qa/lg09-simulated/full-world.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-simulated-world-${{ github.run_id }}
+          path: |
+            .cache/lg09-simulated
+            .cache/lg09/oficina.log
+            .cache/lg09/inventory.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  current-platform-and-pro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Fixar quantidade dos kits atuais
+        working-directory: packages/studio
+        run: |
+          mkdir -p ../../.cache/lg09-simulated
+          bun --no-env-file -e "import{STUDIO_PRO_TEMPLATES}from'@sistemazero/core/studio';await Bun.write('../../.cache/lg09-simulated/pro-current.json',JSON.stringify(STUDIO_PRO_TEMPLATES.filter(x=>x.kitVersion).map(x=>x.id)));"
+      - name: Reino Zero, campanha Ultra e objetivos dos kits Pro atuais
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ../../.cache/lg09-simulated/current-references.json
+          PLAYWRIGHT_OUTPUT_DIR: ../../.cache/lg09-simulated/reference-results
+        run: bunx playwright test e2e/reino-zero-ultra.spec.ts e2e/reino-zero-performance.spec.ts e2e/pro-kit-objectives.spec.ts --project=chromium --retries=0 --reporter=list,json
+      - name: Conferir todos os casos previstos, sem pulos
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const kits=JSON.parse(fs.readFileSync('.cache/lg09-simulated/pro-current.json','utf8'));
+          const r=JSON.parse(fs.readFileSync('.cache/lg09-simulated/current-references.json','utf8'));
+          assert.ok(kits.length>0);assert.equal(r.stats.expected,3+kits.length);
+          for(const key of ['unexpected','skipped','flaky'])assert.equal(r.stats[key],0);
+          assert.equal(r.errors?.length??0,0);
+          fs.writeFileSync('.cache/lg09-simulated/current-references-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'CURRENT_PLATFORM_AND_PRO_PASSED',kits,tests:r.stats.expected,physicalAcceptance:false})+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-simulated-references-${{ github.run_id }}
+          path: .cache/lg09-simulated
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  current-python2d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium chrome
+      - run: bun packages/studio/scripts/build-python-runtime.ts
+      - run: bun experiments/studio-python-runtime/prepare-game-corpus.ts
+      - name: Fixar exemplos e distribuição atuais
+        working-directory: packages/studio
+        run: |
+          mkdir -p ../../.cache/lg09-simulated
+          bun --no-env-file -e "import{PYGAME_GAMES}from'./src/examples/python/pygameGames.manifest';await Bun.write('../../.cache/lg09-simulated/python2d-current.json',JSON.stringify(Object.keys(PYGAME_GAMES)));"
+          test -s ../../.cache/studio-python-runtime/distributions/6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31/distribution.json
+      - name: Galeria Pygame atual em dois navegadores
+        env:
+          PYTHON_PROBE_PORT: '5298'
+          PYTHON_PROBE_OUTPUT_DIR: ../../.cache/lg09-simulated/python2d
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ../../.cache/lg09-simulated/python2d-report.json
+        run: |
+          bun experiments/studio-python-runtime/server.ts > .cache/lg09-simulated/python-server.log 2>&1 &
+          probe_pid=$!
+          trap 'kill "$probe_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 90); do
+            if curl -sf http://127.0.0.1:5298/provider >/dev/null; then ready=1; break; fi
+            if ! kill -0 "$probe_pid" 2>/dev/null; then cat .cache/lg09-simulated/python-server.log; exit 1; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cd packages/studio
+          bunx playwright test --config playwright.python-pygame.config.ts e2e-runtime/python-pygame.spec.ts --retries=0 --reporter=list,json
+      - name: Conferir todos os exemplos atuais sem pulos
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const games=JSON.parse(fs.readFileSync('.cache/lg09-simulated/python2d-current.json','utf8'));
+          const r=JSON.parse(fs.readFileSync('.cache/lg09-simulated/python2d-report.json','utf8'));
+          assert.ok(games.length>0);assert.equal(r.stats.expected,(games.length+1)*2);
+          assert.deepEqual(r.config.projects.map(p=>p.name).sort(),['chrome','chromium']);
+          for(const key of ['unexpected','skipped','flaky'])assert.equal(r.stats[key],0);
+          assert.equal(r.errors?.length??0,0);
+          fs.writeFileSync('.cache/lg09-simulated/python2d-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'CURRENT_PYTHON2D_PASSED',games,tests:r.stats.expected,physicalAcceptance:false})+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-simulated-python2d-${{ github.run_id }}
+          path: .cache/lg09-simulated
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
