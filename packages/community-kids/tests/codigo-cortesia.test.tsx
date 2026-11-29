@@ -470,7 +470,7 @@ describe('lote 16: o passo "Plano de cortesia" na inscrição', () => {
   test('a cortesia recusada: a frase do serviço, a página relê, e tentar de novo não grava outra inscrição', async () => {
     renderClient()
     fillNewChild()
-    let courtesyAnswer = {
+    let courtesyAnswer: ReturnType<typeof answer> = {
       status: 404,
       body: {
         error: {
