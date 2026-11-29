@@ -27,6 +27,7 @@ import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenari
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
 import { GetChildrenStatsService } from './application/children-stats/get-children-stats.service'
+import { CodePlanPayersService } from './application/code-plan-payers/code-plan-payers.service'
 import {
   CourseAdminService,
   LessonAdminService,
@@ -469,6 +470,8 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   // S2S: resolução de acesso em lote (consumido pela comunidade @sistemazero/hub).
   const accessCheck = new AccessCheckService(entitlements, clock)
+  // Lote 16: as contas que pagam o plano pelo código (a contagem da cortesia do `institutions`).
+  const codePlanPayers = new CodePlanPayersService(entitlements, clock)
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
     modo: env.CENARIOS_MODO,
@@ -1454,6 +1457,7 @@ export async function createApplication(env: Env): Promise<Application> {
       listMyCourses,
       listCatalog,
       accessCheck,
+      codePlanPayers,
       getMyCourse,
       getLesson,
       resolveAttachment,

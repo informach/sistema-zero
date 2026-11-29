@@ -1,5 +1,6 @@
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import {
+  courtesyPlanEnding,
   type FamilyPlanCurrent,
   type FamilyPlanOfferSummary,
   type FamilyPlanOptionsView,
@@ -9,6 +10,10 @@ import {
   planTargetQuote,
 } from '@sistemazero/core/family-plan'
 import {
+  COURTESY_GRACE_DAYS,
+  COURTESY_PAYERS_PER_SLOT,
+  courtesyLastDay,
+  courtesyMonthOf,
   INSTITUTION_GRADE_LABELS,
   type InstitutionEnrollmentView,
   type InstitutionKind,
@@ -122,6 +127,74 @@ export function withinGuarantee(current: ActivePlan, offers: Offers, now: Date):
   return Number.isFinite(bought) && now.getTime() - bought < days * 86_400_000 ? days : null
 }
 
+// ── A cortesia da instituição (lote 16) ─────────────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seção 10.5: o `manual` com
+// `courtesy` é o plano de cortesia da instituição (ninguém pagou). A troca é pelo Atendimento.
+
+/**
+ * O último dia do mês liberado da cortesia (`AAAA-MM-DD`), a partir do fim do acesso
+ * (`courtesy.accessUntil` = 00:00 de São Paulo do dia 1º do mês seguinte, mais a folga): a tela
+ * mostra o último dia do mês, nunca o da folga (3.5). Fora do formato, `null`.
+ */
+export function courtesyLastDayFrom(accessUntil: string): string | null {
+  const at = Date.parse(accessUntil)
+  if (!Number.isFinite(at)) return null
+  // Um instante antes do fim, menos os dias de folga: cai no último dia do mês liberado.
+  const lastMoment = new Date(at - 1 - COURTESY_GRACE_DAYS * 86_400_000)
+  return courtesyLastDay(courtesyMonthOf(lastMoment))
+}
+
+/**
+ * "Você paga hoje" com a cortesia (título e linha). `ending`: a cortesia está nos dias de fim sem
+ * renovar (`courtesyPlanEnding`), e a linha diz quando termina e que dá para assinar.
+ */
+export function courtesyPayingToday(
+  accessUntil: string,
+  now?: Date,
+  ending = false,
+): {
+  title: string
+  line: string
+} {
+  const title = 'Plano de cortesia da instituição.'
+  if (ending) return { title, line: courtesyEndingText(accessUntil, now) }
+  const last = courtesyLastDayFrom(accessUntil)
+  const until = last ? ` O acesso vale até ${day(last, now)} e` : ' O acesso'
+  return {
+    title,
+    line: `Sem cobrança.${until} é renovado todo mês enquanto a instituição tiver ${COURTESY_PAYERS_PER_SLOT} famílias pagantes pelo código.`,
+  }
+}
+
+/** O plano de cortesia não troca pela tela (regra adotada 54): o recado dos cartões. */
+export const COURTESY_PLAN_MESSAGE =
+  'O seu plano é uma cortesia da instituição. Para trocar de plano, fale com o Atendimento.'
+
+/** O relógio da leitura (`checkedAt`), o mesmo das cotações do funil; fora do formato, agora. */
+export function planosClock(view: Pick<FamilyPlanOptionsView, 'checkedAt'>): Date {
+  const at = Date.parse(view.checkedAt)
+  return Number.isFinite(at) ? new Date(at) : new Date()
+}
+
+/**
+ * A cortesia está terminando sem renovar (revisão do lote 16): do último dia do mês liberado até
+ * vencer (00:00 do dia 3), a régua do core cota como sem plano e a tela vende. Antes do último dia
+ * (ou com a cortesia renovada), `false`: a troca segue pelo Atendimento. No relógio do `checkedAt`.
+ */
+export function courtesyEnding(
+  view: Pick<FamilyPlanOptionsView, 'current' | 'checkedAt'>,
+): boolean {
+  return courtesyPlanEnding(view.current, planosClock(view))
+}
+
+/** O recado dos dias de fim da cortesia, no lugar de `COURTESY_PLAN_MESSAGE`. */
+export function courtesyEndingText(accessUntil: string, now?: Date): string {
+  const last = courtesyLastDayFrom(accessUntil)
+  return last
+    ? `A cortesia da instituição termina em ${day(last, now)}. Para continuar, assine um plano.`
+    : 'A cortesia da instituição está terminando. Para continuar, assine um plano.'
+}
+
 // ── B8: "Você paga hoje" ────────────────────────────────────────────────────────────────────
 
 export interface PayingTodayView {
@@ -185,6 +258,13 @@ export function payingToday(
     : null
   const base = { extras, change }
   if (current.state === 'unknown') return { title: FAMILY_PLAN_READ_FAILED, lines: [], ...base }
+  if (current.state === 'manual' && current.courtesy) {
+    // Os dias de fim seguem o relógio da leitura, como as cotações (o `now` de quem chama vence).
+    const clock = context.now ?? planosClock(view)
+    const ending = courtesyPlanEnding(current, clock)
+    const courtesy = courtesyPayingToday(current.courtesy.accessUntil, clock, ending)
+    return { title: courtesy.title, lines: [courtesy.line], ...base }
+  }
   if (current.state === 'manual')
     return { title: 'O plano da família foi liberado pela nossa equipe.', lines: [], ...base }
   if (current.state === 'none') {
@@ -257,7 +337,8 @@ export function childAccessLine(
   const { current, offers } = view
   if (current.state === 'unknown') return null
   if (current.state === 'none') return 'Sem o plano da família agora.'
-  if (current.state === 'manual') return 'Entra pelo plano da família.'
+  if (current.state === 'manual')
+    return current.courtesy ? 'Entra pelo plano de cortesia.' : 'Entra pelo plano da família.'
   if (current.sku !== 'plano-familia-codigo') {
     const community = offers.communityMonthly ? money(offers.communityMonthly.priceCents) : null
     return community ? `Entra pelo seu plano de ${community}.` : 'Entra pelo seu plano completo.'
@@ -320,11 +401,20 @@ export function ifSomethingChanges(
 export const MANUAL_PLAN_MESSAGE =
   'O seu plano foi liberado pela nossa equipe. Para trocar, fale com o Atendimento.'
 
-/** A frase de um alvo que não pode (9.3, `PLAN_CHANGE_NOT_ALLOWED`); `null` = não mostra nada. */
-export function notAllowedMessage(quote: PlanTargetQuote, now?: Date): string | null {
+/**
+ * A frase de um alvo que não pode (9.3, `PLAN_CHANGE_NOT_ALLOWED`); `null` = não mostra nada. Com o
+ * plano atual (`current`), o `manual-plan` da cortesia diz que o plano é da instituição (lote 16).
+ */
+export function notAllowedMessage(
+  quote: PlanTargetQuote,
+  now?: Date,
+  current?: FamilyPlanCurrent,
+): string | null {
   switch (quote.reason) {
     case 'manual-plan':
-      return MANUAL_PLAN_MESSAGE
+      return current?.state === 'manual' && current.courtesy
+        ? COURTESY_PLAN_MESSAGE
+        : MANUAL_PLAN_MESSAGE
     case 'not-yet':
       return quote.availableOn ? `A renovação abre em ${day(quote.availableOn, now)}.` : null
     case 'renew-elsewhere':

@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 15 no push; o próximo é o 16, cortesia e contagem.
+- **Lote atual:** 16 no push; o próximo é o 17, mural da instituição.
 - **Situação:** Lotes 0 a 11 na staging com o CI VERDE (run `46220919006`). Lote 12 no ar (`e76051e37`); o CI dele caiu SÓ num teste do Admin do Lote 11 (`institutions-bff.test.ts`), por vazamento de `mock.module` entre arquivos, consertado em `2b940d0f1`. Lote 13 revisado, indo para o push junto com este controle. O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. ⚠️ Os runs são cancelados quando chega outro push (inclusive de outras sessões): conferir o run do último sha. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).
-- **Próximo passo exato:** conferir o CI do push do Lote 15 (que também é o primeiro a mostrar o typecheck do Lote 14 inteiro); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`; o apply só cria o que falta) e registrar aqui; depois o Lote 16 pela seção dele em `PLANO.md` (a contagem de pagantes passa a ser pela conta: plano pelo código ativo + inscrição elegível, ressalva do Lote 15). Segue pendente o teste de ponta a ponta na staging (convite do Lote 11, inscrição do Lote 14, Planos do Lote 15).
-- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 15.
+- **Próximo passo exato:** conferir o CI do push do Lote 16 (o primeiro a chegar ao fim do typecheck com os Lotes 14, 15 e 16; os anteriores foram cancelados por pushes de outras sessões); com ele verde e o deploy da staging feito, aplicar o seed do catálogo na staging (`bun packages/catalog/scripts/seed.ts plan` com o `DATABASE_URL` público da staging e, sem bloqueio, `apply`) e registrar aqui; depois o Lote 17 pela seção dele em `PLANO.md`. Segue pendente o teste de ponta a ponta na staging (convite do Lote 11, inscrição do Lote 14, Planos do Lote 15, cortesia do Lote 16).
+- **Trabalho sem commit:** nenhum desta frente depois do push do Lote 16.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -34,8 +34,8 @@
 | 12 | Degrau da família e travas | push | `e76051e37` + `2b940d0f1` | testes verdes; typecheck no push do Lote 14 | Trava negativa (ninguém perde acesso: 24 tipos de matrícula no teste). Os testes passaram no run `46232644666` (inclui o conserto `2b940d0f1` do Admin); o typecheck recusou um tipo no `ranking-not-in-plan.test.ts`, consertado no push do Lote 14. Telas do Kids ainda mostram Arquipélago e Mural (recusa no clique; lotes 15 e 17). |
 | 13 | Catálogo e compra | push | `7ea8d54ef` | testes e e2e verdes; typecheck no push do Lote 14 | Nenhuma oferta de hoje mudou (o teste do seed congela as 13 anteriores). Run `46232644666`: suítes e e2e verdes; o typecheck recusou dois `toEqual` do `catalog-seed.test.ts`, consertados no push do Lote 14. Seed NÃO aplicado na staging (o deploy não roda seed). |
 | 14 | Página do código e inscrição (B1, B3, B4, E1) | push | `378b1a876` | testes verdes; typecheck a conferir | E1, B3 e B4; B1 fica para o Lote 28. Os testes passaram no run `46247189900` (no `94c46cf67`, que inclui o lote); os runs seguintes foram cancelados por pushes de outras sessões antes de o typecheck terminar. O build do Kids recusou um tipo do member-shell (`source.enrollment` opcional), consertado por outra sessão em `94c46cf67`. Bateria de isolamento verde em Postgres descartável. Termo do plano pelo código para a Helena conferir. |
-| 15 | Conta e Planos (B8, B9) | revisado | | | Lote de dinheiro. Troca na hora só para subir (cartão, crédito proporcional); o resto vira pedido guardado com o link no fim do período pago. Migrations `0029` (payments) e `0025` (funil). Typecheck e suítes ficam com o CI. Termos do plano pelo código e do perfil extra para a Helena conferir. |
-| 16 | Cortesia e contagem (E6) | a fazer | | | |
+| 15 | Conta e Planos (B8, B9) | push | `3d321857c` | a conferir no push do Lote 16 | Lote de dinheiro. Troca na hora só para subir; o resto vira pedido guardado. O run `46253036145` foi cancelado nas suítes por pushes de outras sessões; o e2e do Kids recusou um tipo em `conta-planos.test.tsx`, consertado por outra sessão (`c51f0a8c6`). Termos do plano pelo código e do perfil extra para a Helena conferir. |
+| 16 | Cortesia e contagem (E6) | revisado | | | A instituição vê só o número de famílias que pagam pelo código. A cada 20, uma cortesia (o plano pelo código mensal, mês a mês). A tela mora no Admin até o Lote 19; a API da instituição fica pronta. Migrations `0005` e `0006` do `institutions`. `KIDS_COMMUNITY_URL` criada no `institutions` da staging. |
 | 17 | Mural da instituição (C4) | a fazer | | | |
 | 18 | Conjuntos de aulas e motor de tarefa e plano | a fazer | | | |
 | 19 | Área das instituições (D6, E2–E5, B10) | a fazer | | | |
@@ -404,9 +404,20 @@ Contrato em `contratos/lote-15-planos.md` (escrito por um agente, revisado aqui,
 - [ ] Na staging (com o seed): B8 e B9 no navegador, a troca na hora com o crédito, o pedido guardado com os textos do acerto 2, "Assinar agora", o perfil extra nas vagas 1 e 2, cancelar com e sem os perfis extras
 
 ### Lote 16: cortesia e contagem (E6)
-- [ ] Contagem das famílias pagantes por instituição
-- [ ] Cortesia a cada 20, indicada pela instituição
-- [ ] Liberação pelo `grant-manual` com `sourceId` da instituição
+Contrato em `contratos/lote-16-cortesia.md` (escrito por um agente, revisado aqui, com os "Acertos da revisão" no fim). Implementado em três rodadas: o core primeiro, depois dois agentes em paralelo (A: institutions, members, borda, funil, messaging e `.railway/variables.ts`; B: Admin, member-shell e Kids). Regras adotadas 42 a 57 em `REGRAS-DE-NEGOCIO.md`.
+- [x] Core: contagem (`isPaidCodePlanEntitlement`, `attributeCodePlanPayers`), vagas (`courtesySlots`: 1 a cada 20, até 50), mês e validade (`courtesyAccessUntil`, com 2 dias de folga), renovação (`courtesyRenewalDecision`), origem da matrícula (`institutionEntitlementOrigin`), cortesia no estado do plano (`manual` com `courtesy`) e `courtesyPlanEnding`
+- [x] Instituições: tabelas com RLS (`0005` gerada, com o UNIQUE movido para antes da FK composta que depende dele, porque o `drizzle-kit` gerou fora de ordem; `0006` `--custom`), serviço, rotas da equipe, do espaço (pelo vínculo de gestão ou coordenação) e da família, ciclo diário com trava de sessão
+- [x] Members: `origin` no `/commerce/access` e a rota interna dos pagantes pelo código (espelho SQL da régua do core, provado em Postgres)
+- [x] Borda: rotas novas no módulo das instituições, `institutions` entre os consumidores do `grant-manual`, a política Kids do responsável (o aceite da cortesia)
+- [x] Funil: `origin` na leitura do plano; a trava do grupo ignora a cortesia
+- [x] Messaging: `institutions-courtesy-invite` e `institutions-courtesy-ending`
+- [x] Admin: bloco "Plano de cortesia" na página da instituição (contagem, vagas, contar de novo, indicar com motivo, cancelar, parar a renovação)
+- [x] Member-shell e Kids: aceite da cortesia na inscrição pelo código; Conta e Planos com a cortesia (e a compra liberada no fim dela)
+- [x] Bateria de isolamento com as três tabelas, em banco de verdade (27 casos; prova por mutação: abrir a política derruba 4)
+- [x] `code-review` em `high`: 4 importantes e 5 menores, corrigidos. Importantes: (1) um mês pendente era liberado mesmo depois de parar a renovação (agora a régua é refeita antes); (2) o mês recusado pelo members deixava a cortesia ativa sem acesso, sem aviso e com erro a cada volta (agora segue o caminho do fim e o erro sai uma vez); (3) o e-mail de fim mandava assinar na tela Planos, que recusava tudo com a cortesia (agora o core libera a compra do último dia do mês até vencer, a trava do grupo ignora a cortesia e a tela troca o recado); (4) a indicação presa a uma conta nunca vencia. Menores: `COURTESY_STATE`/`COURTESY_INVALID` viravam "tente de novo"; a contagem não registrava o dia sem instituição com `codigo`; a entrada da equipe era gravada antes da indicação; corrigir a criança depois de uma falha reaproveitava a inscrição antiga; as renovações da janela estourariam o limite da borda (agora em lotes por volta)
+- ⚠️ **Decisões para a Helena:** (a) com poucas famílias inscritas, o número exato pode revelar quem paga (a regra 3 aprovou o número; a alternativa é "menos de 5"); (b) a cortesia cobre a conta (até 2 crianças), não só a criança indicada, até o Lote 29
+- ⚠️ Ressalvas do contrato (seção 15): a E6 na área das instituições, "Quem entrou pelo código" e "Tirar do espaço" (19); a A8 (27); o "Escolher o aluno" da grade (28, 29); o resumo da A7 (30); o aviso na B4 de que o plano vem da cortesia (19); Lote 29 distingue `institution:<id>:cortesia:` da vaga paga; o e-mail da indicação sem "reenviar"; revogar um mês da cortesia pelo Admin do members não é o caminho (é "Parar a renovação"); seed do catálogo ainda não aplicado na staging
+- [ ] Na staging (com o seed): uma clínica com 20 pagantes (ou a contagem forçada), indicar, aceitar pelo código, a renovação e o fim
 
 ### Lote 17: mural da instituição (C4)
 - [ ] Mural como marca do espaço

@@ -168,6 +168,20 @@ describe('lote 14: o plano da família da conta', () => {
     })
     expect(q.reads.some((r) => r.path.startsWith('/catalog/'))).toBe(false)
   })
+  test('lote 16: a origem de instituição vai ao core (a cortesia conta pela oferta; a vaga sem oferta, não)', async () => {
+    const courtesy = setup({
+      ...access([
+        { offerId: codePlan.id, kind: 'manual', origin: 'institution-courtesy' },
+        // A vaga paga pela escola (lote 29): sem oferta, com a chave-mestra. Não é a Comunidade.
+        { offerId: null, kind: 'manual', accessType: 'all_kids_courses', origin: 'institution' },
+      ]),
+      [`/catalog/offers/${codePlan.id}`]: reply(codePlan),
+    })
+    expect(await courtesy.api.readFamilyPlan()).toEqual({
+      state: 'active',
+      sku: 'plano-familia-codigo',
+    })
+  })
   test('sem ler os acessos ou uma oferta, "desconhecido" (nunca "sem plano" no escuro)', async () => {
     expect(await setup({}).api.readFamilyPlan()).toEqual({ state: 'unknown' })
     const q = setup({

@@ -11,6 +11,8 @@ const accessSchema = z.object({
       productId: z.string().nullable(),
       offerId: z.string().nullable().optional(),
       kind: z.enum(['gift', 'manual', 'paid']),
+      // Lote 16: a origem (a cortesia não segura a reivindicação do grupo); o zod a descartaria.
+      origin: z.string().nullable().optional(),
     }),
   ),
 })

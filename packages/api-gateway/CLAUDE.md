@@ -1,5 +1,35 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Instituições: o plano de cortesia (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seção 8). Tudo no módulo opcional
+`institutions-routes.ts` (sem `INSTITUTIONS_URL`, nada novo aparece), menos o `grant-manual`:
+- Equipe (`/institutions/admin/institutions/:id/...`): `institutions-admin-courtesy-get` (GET
+  `/courtesy`, equipe, 120/min), `-indicate` (POST `/courtesies`, admin, trilha, 16 KB, 15 s),
+  `-cancel` e `-stop` (POST `/courtesies/:courtesyId/cancel|stop`, admin, trilha) e `-recount`
+  (POST `/courtesy/recount`, admin, 10/min, 30 s).
+- O espaço da instituição (`/institutions/space/:institutionId/...`, JWT de conta ativa, sem papel
+  na borda: o serviço confere o vínculo de gestão ou coordenação do `x-auth-institutions`):
+  `institutions-space-courtesy-get` (GET `/courtesy`, 120/min), `-indicate` (POST `/courtesies`,
+  10/min) e `-cancel`/`-stop` (20/min), as escritas com 4 KB, trilha e 15 s.
+- O aceite da família: `institutions-enrollment-courtesy` (POST `/institutions/enrollments/:id/courtesy`,
+  a escrita da família com 25 s e 10/min). `kidsMayAccess`: o POST do responsável aceita
+  `(child|end|courtesy)`; o aluno segue sem nada de `/institutions/*` e `/institutions/space/*`
+  fica fechado para os dois.
+- `members-internal-code-plan-payers` (POST `/members/internal/families/code-plan-payers`): HMAC só
+  do consumidor `institutions`, `service: 'members'`, o token interno do members
+  (`institutionsGatewayFromEnv(..., { membersTransforms })`, o `gateway.config.ts` passa
+  `membersInternalTransforms`), 32 KB, 300/min por principal. Mora no módulo porque só existe com o
+  serviço.
+- `members-webhook-grant-manual` (config real): `allowedConsumers: ['referrals', 'institutions']`
+  (cada mês da cortesia). A borda não confere se o consumidor existe: na produção, sem o consumidor
+  `institutions`, nada muda. `INSTITUTIONS_CONSUMER_ROUTE_IDS` ganhou o `grant-manual` e a rota
+  dos pagantes.
+- Testes: o bloco do lote 16 em `tests/unit/institutions-config.test.ts` (papéis, limites, corpos,
+  prazos e o transform do members; as configs montadas no teste ganharam o serviço `members`),
+  `tests/unit/route-registry.test.ts` (as colisões e o `grant-manual` com os dois consumidores) e
+  `tests/unit/kids-access-policy.test.ts`.
+
 ## Conta e Planos: as duas rotas S2S da troca de plano (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.8).

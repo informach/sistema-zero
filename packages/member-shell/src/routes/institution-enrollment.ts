@@ -32,6 +32,10 @@ import { replaceSessionLogin } from './session-login'
  *   responsável (o serviço confere o dono e as regras).
  * - `institutionEnrollmentExistingPlan`: o "inscrever sem pagar" (caso c), repassado ao funil por
  *   HMAC, que confere o plano da família no servidor.
+ * - `institutionEnrollmentCourtesy` (lote 16, `POST /api/codigo/inscricoes/:id/cortesia`): o aceite
+ *   do plano de cortesia, repassado ao serviço com o JWT do responsável (o serviço acha a indicação
+ *   pelo e-mail da sessão, que a borda injeta). Contrato em
+ *   `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seções 3.4 e 6.8.
  * Os erros dos serviços passam com o código e a frase do servidor; o que não for conhecido vira
  * `SERVICE_UNAVAILABLE`. Os atalhos do app embrulham as rotas da inscrição com
  * `requireParentGateAccountOnly`; a mesma régua roda aqui (defesa em profundidade).
@@ -53,6 +57,8 @@ type IdContext = { params: Promise<{ id: string }> }
 const NO_STORE = { 'cache-control': 'private, no-store' }
 const TOO_MANY = 'Muitas tentativas. Aguarde um minuto e tente de novo.'
 const TRY_AGAIN = 'Não foi possível concluir agora. Tente de novo em instantes.'
+/** O aceite da cortesia que não liberou agora (`UPSTREAM_ERROR`): o ciclo do serviço termina. */
+const COURTESY_TRY_AGAIN = 'Não foi possível liberar a cortesia agora. Tente de novo em instantes.'
 
 function fail(status: number, code: string, message?: string) {
   return NextResponse.json(
@@ -77,17 +83,25 @@ const KNOWN_ERRORS = new Set([
   'NOT_FOUND',
   'CATALOG_UNAVAILABLE',
   'INSTITUTIONS_UNAVAILABLE',
+  // O aceite do plano de cortesia (lote 16, seção 6.10 do contrato).
+  'COURTESY_NOT_FOUND',
+  'COURTESY_TAKEN',
+  // Também a recusa definitiva da liberação no members (409, frase própria do serviço).
+  'COURTESY_UNAVAILABLE',
+  // A indicação cancelada (ou vencida) no meio do aceite: tentar de novo não adianta.
+  'COURTESY_STATE',
+  'COURTESY_INVALID',
 ])
 
 /** A resposta de erro de um serviço, como a tela a recebe. */
-function relayError(response: GatewayResponse<unknown>): NextResponse {
+function relayError(response: GatewayResponse<unknown>, tryAgain = TRY_AGAIN): NextResponse {
   if (response.status === 401) return fail(401, 'UNAUTHENTICATED')
   if (response.status === 429) return fail(429, 'TOO_MANY_ATTEMPTS', TOO_MANY)
   const { code, message } = upstreamError(response.body)
   if (code && KNOWN_ERRORS.has(code) && response.status >= 400)
     return fail(response.status, code, message)
   // 502 do auth (`UPSTREAM_ERROR`), rede, rota ausente neste ambiente: tentar de novo.
-  return fail(response.status === 502 ? 502 : 503, 'SERVICE_UNAVAILABLE', TRY_AGAIN)
+  return fail(response.status === 502 ? 502 : 503, 'SERVICE_UNAVAILABLE', tryAgain)
 }
 
 /** O corpo JSON até `maxBytes` (vazio = `{}`); grande demais ou quebrado = `undefined`. */
@@ -167,10 +181,13 @@ export function createInstitutionEnrollmentRoutes(deps: InstitutionEnrollmentRou
   }
 
   /** A resposta `{enrollment}` do serviço, conferida; fora do formato, "tente de novo". */
-  function enrollmentResponse(response: GatewayResponse<{ enrollment?: unknown }>): NextResponse {
-    if (response.status !== 200 && response.status !== 201) return relayError(response)
+  function enrollmentResponse(
+    response: GatewayResponse<{ enrollment?: unknown }>,
+    tryAgain = TRY_AGAIN,
+  ): NextResponse {
+    if (response.status !== 200 && response.status !== 201) return relayError(response, tryAgain)
     const enrollment = response.body?.enrollment
-    if (!isInstitutionEnrollmentView(enrollment)) return fail(502, 'SERVICE_UNAVAILABLE', TRY_AGAIN)
+    if (!isInstitutionEnrollmentView(enrollment)) return fail(502, 'SERVICE_UNAVAILABLE', tryAgain)
     return NextResponse.json({ enrollment }, { status: response.status, headers: NO_STORE })
   }
 
@@ -360,6 +377,29 @@ export function createInstitutionEnrollmentRoutes(deps: InstitutionEnrollmentRou
     },
   }
 
+  /**
+   * O aceite do plano de cortesia (lote 16, seção 3.4): a inscrição já gravada (criança nova ou
+   * esperando o pagamento) ou a criança já inscrita usa a indicação da instituição. Quem confere a
+   * indicação (pelo e-mail da sessão), a instituição e a inscrição é o serviço; nada do navegador
+   * vai no corpo.
+   */
+  const institutionEnrollmentCourtesy = {
+    POST: async (req: Request, ctx: IdContext) => {
+      const denied = await family()
+      if (denied) return denied
+      if (!sameOrigin(req)) return fail(403, 'FORBIDDEN', 'Origem não permitida.')
+      const id = await idOf(ctx)
+      if (!id) return fail(404, 'ENROLLMENT_NOT_FOUND')
+      return enrollmentResponse(
+        await deps.gateway.gatewayFetch<{ enrollment?: unknown }>(
+          `/institutions/enrollments/${encodeURIComponent(id)}/courtesy`,
+          { method: 'POST', body: {} },
+        ),
+        COURTESY_TRY_AGAIN,
+      )
+    },
+  }
+
   return {
     institutionCodeSignup,
     institutionEnrollments,
@@ -367,5 +407,6 @@ export function createInstitutionEnrollmentRoutes(deps: InstitutionEnrollmentRou
     institutionEnrollmentChild,
     institutionEnrollmentEnd,
     institutionEnrollmentExistingPlan,
+    institutionEnrollmentCourtesy,
   }
 }

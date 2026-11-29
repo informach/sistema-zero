@@ -17,3 +17,20 @@ export function pgErrorCode(error: unknown): string | null {
 export function isUniqueViolation(error: unknown): boolean {
   return pgErrorCode(error) === '23505'
 }
+
+/**
+ * O nome da constraint de um 23505 (a mesma caminhada de `cause`): distingue qual único venceu
+ * quando a tabela tem vários (lote 16: a vaga, o e-mail, a conta e a inscrição das cortesias).
+ */
+export function uniqueConstraintName(error: unknown): string | null {
+  let current: unknown = error
+  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
+    const c = current as { code?: unknown; constraint_name?: unknown; constraint?: unknown }
+    if (c.code === '23505') {
+      const name = c.constraint_name ?? c.constraint
+      return typeof name === 'string' ? name : null
+    }
+    current = c.cause
+  }
+  return null
+}

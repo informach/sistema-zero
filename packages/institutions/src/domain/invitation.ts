@@ -133,6 +133,31 @@ export interface InstitutionsGateway {
     institutionKind: InstitutionKind
     grade: InstitutionGrade | null
   }): Promise<GatewayResult>
+  /**
+   * Lote 16. `POST /members/webhooks/grant-manual` (modo `offer`, a oferta do plano pelo código
+   * mensal): libera um mês da cortesia na conta. O `x-delivery-id` entra na assinatura. 200
+   * `{ok, granted}` ou `{ok, deduped}`; 409 `ENTITLEMENT_CONFLICT` = recusa definitiva do mês.
+   */
+  grantCourtesy(input: {
+    accountId: string
+    sourceId: string
+    expiresAt: string
+    deliveryId: string
+  }): Promise<GatewayResult>
+  /**
+   * Lote 16. `POST /members/internal/families/code-plan-payers` `{accountIds}` (até 500): 200
+   * `{payers}` = as contas que pagam o plano pelo código agora. A resposta vive só na memória.
+   */
+  codePlanPayers(accountIds: readonly string[]): Promise<GatewayResult>
+  /**
+   * Lote 16. `GET /auth/internal/institution-links/check` (sujeito `account`): o vínculo da pessoa
+   * com a instituição, naquele papel, está ativo AGORA? 200 `{active, links}`.
+   */
+  checkStaffLink(input: {
+    userId: string
+    institutionId: string
+    role: InstitutionStaffRole
+  }): Promise<GatewayResult>
 }
 
 export function isSuccess(result: GatewayResult): boolean {

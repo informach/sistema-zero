@@ -1,4 +1,5 @@
 import {
+  type CourtesyOfferView,
   INSTITUTION_CODE_PATTERN,
   INSTITUTION_CODE_PUBLIC_STATES,
   type InstitutionCodePublicView,
@@ -76,7 +77,20 @@ export function isInstitutionEnrollmentView(value: unknown): value is Institutio
   )
 }
 
-/** O que a página da inscrição precisa (`GET /institutions/enrollments/options?code=`). */
+/**
+ * A indicação para o plano de cortesia que a família vê nas opções (lote 16; contrato
+ * `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seção 3.4): o id e o nome que a
+ * instituição escreveu.
+ */
+export function isCourtesyOfferView(value: unknown): value is CourtesyOfferView {
+  const v = record(value)
+  return v !== null && isUuid(v.id) && text(v.childName) && v.childName.trim() !== ''
+}
+
+/**
+ * O que a página da inscrição precisa (`GET /institutions/enrollments/options?code=`). Lote 16:
+ * `courtesy` ausente (o serviço de antes), `null` (nenhuma indicação) ou a indicação.
+ */
 export function isInstitutionEnrollmentOptionsView(
   value: unknown,
 ): value is InstitutionEnrollmentOptionsView {
@@ -92,7 +106,8 @@ export function isInstitutionEnrollmentOptionsView(
     typeof v.asksGrade === 'boolean' &&
     text(v.authorizationVersion) &&
     Array.isArray(v.enrollments) &&
-    v.enrollments.every(isInstitutionEnrollmentView)
+    v.enrollments.every(isInstitutionEnrollmentView) &&
+    (v.courtesy === undefined || v.courtesy === null || isCourtesyOfferView(v.courtesy))
   )
 }
 
