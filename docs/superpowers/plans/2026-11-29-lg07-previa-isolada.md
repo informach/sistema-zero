@@ -40,7 +40,8 @@ Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].
 - [x] Isolar candidata em `release/lg07-preview-20261129`, a partir da main qualificada.
 - [x] Criar a chave de produção inicialmente `STUDIO_CLASSIC_SHELL_ENABLED=0`, só nos dois apps, com skipDeploys:true.
 - [x] Preservar essa chave também em extra.production de community/community-kids; não copiar variáveis das entregas concorrentes.
-- [ ] Abrir PR somente da preservação declarativa e registros; acompanhar CI e plano Railway. Nenhuma nova imagem de aplicação é necessária para uma chave lida pelo layout existente.
+- [x] Abrir PR 303 da candidata isolada e acompanhar o plano Railway (46243476358 aprovado).
+- [ ] Incorporar a correção funcional descoberta no aceite e qualificar novas imagens dos dois apps antes da promoção; configuração sozinha não encerra LG07.
 
 ## Tarefa 2 — qualificação remota do caminho existente
 
@@ -65,7 +66,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 - [ ] Capturar Worker/configuração/imagem/pools/cron/subdomínio/seletores Python; conferir imediatamente antes da alteração.
 - [ ] Configurar exclusivamente o binding das quatro origens no Worker de produção, pelo mecanismo de secret já usado em staging; sem bundling/Docker local ou alteração dos seletores Python.
 - [ ] Confirmar 200, cabeçalhos e lista exata; métodos/embutimento não autorizado continuam recusados.
-- [ ] Após staging qualificada, ativar a chave `1` em cada app com skipDeploys:true; reler configuração e reimplantar explicitamente o build saudável da mesma fonte, se ainda for o atual e sem pendente concorrente.
+- [ ] Após staging qualificada, promover a fonte corrigida e qualificada pelo pipeline canônico, com a chave `1` em cada app e nova imagem correspondente. Reler configuração, fonte e ausência de alteração concorrente imediatamente antes de publicar.
 - [ ] Confirmar fonte/saúde/retirada de predecessores e declaração incorporada em main; nenhuma onda de backend ou de campanhas.
 - [ ] Retorno operacional em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
 
@@ -78,6 +79,14 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 - [ ] Confirmar LG06, Python único ativo, campanhas e configurações preservados; limpar apenas QA próprio após backup.
 - [ ] Registrar fontes/CI/ACKs/aceites/limites, atualizar o quadro e encerrar LG07 somente com critérios atendidos.
 
+## Achados e ajuste de execução — 29/11, 08:58 UTC
+
+- O aceite leve criou somente o projeto próprio lg07-qa-stage-20261129 e confirmou salvamento na conta. O layout entrega a URL da casca e os containers têm a chave 1, porém o PreviewIframe recusa a casca sempre que recebe PRIVATE_REGIONAL_PROJECT. StudioCore fornece esse escopo a todo perfil conectado, inclusive projetos vazios. A qualificação histórica no playground sem perfil não cobria esse percurso.
+- Correção escolhida: separar a identidade/capacidade de leitura da escolha do transporte. A casca deve transportar o mesmo documento já admitido pelo percurso canônico, incluindo projeção regional autossuficiente; não armazenar material no Worker nem introduzir outro leitor. Preservar a conferência dos pixels/hash, os limites, cancelamento do perfil, a retenção do documento válido e os bloqueios do adaptador/publicação isolada obrigatória. Comparadas: manter o bloqueio impediria LG07 no produto real; criar outro executor duplicaria autoria e não foi escolhido.
+- Prova vermelha remota: ops d8eb08cb9 contém testes com perfil real e privado, projeto vazio, motores 2D/Avançado e material corrompido, antes de alterar o produto. Run 46245126379: quatro casos anteriores passaram e os cinco novos falharam exatamente na ausência do src da casca; log do job 141290646538 guardado. A correção e a prova verde seguem no mesmo PreviewIframe existente. Arquivos adicionais: PreviewIframe.tsx, PreviewIframe.regional.test.tsx e CLAUDE.md do Studio.
+- Infraestrutura remota: vários jobs falharam antes dos testes, na instalação de navegadores. O apt-get update não obteve os índices Ubuntu noble (timeouts) e prosseguiu com listas antigas; depois a dependência libspeex1 antiga retornou 404. Outros runners instalaram normalmente. Não contar isso como aprovação ou defeito do produto; verificar recuperação de índices assinados e repetir a qualificação necessária no GitHub, sem instalação/testes locais.
+- O primeiro job de contratos 46243946867 passou; navegadores e aceite real ainda pendentes. Não ativar produção até fonte corrigida e qualificada. Produção permanece com chave 0 nos dois apps, sem implantação LG07.
+
 ## Próxima ação
 
-Preservar a chave inicialmente desligada em produção e abrir a candidata declarativa. Qualificar a casca existente no GitHub em paralelo, antes de qualquer ativação funcional. Evidências e estado serão acrescentados conforme forem observados.
+Obter a falha vermelha remota do perfil conectado, corrigir a seleção da casca sem mudar a admissão dos materiais e qualificar a fonte corrigida no GitHub. Publicar essa mesma fonte em staging, concluir o aceite e só então ativar produção.

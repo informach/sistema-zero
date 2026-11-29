@@ -1,5 +1,16 @@
 # @sistemazero/studio
 
+## LG07 — casca no perfil conectado (29/11/2026)
+
+`PRIVATE_REGIONAL_PROJECT` é a identidade/capacidade de leitura do perfil, fornecida também a
+projetos vazios. Não deve desativar a casca do Clássico. `PreviewIframe` continua admitindo os
+materiais regionais pelo leitor canônico antes de montar o documento autossuficiente; a casca
+apenas recebe esse documento por mensagem e o coloca no sandbox, sem armazená-lo no Worker.
+Manter os hashes/pixels, limites, cancelamento do perfil e retenção do documento válido.
+`originAdapter` e `requireIsolatedPreview` conservam seus percursos e restrições. A regressão em
+`PreviewIframe.regional.test.tsx` cobre perfil real, escopo privado, ambos os motores e recusa
+de material corrompido; a prova publicada deve usar também o app conectado, além do playground.
+
 ## Identidade portátil do motor (28/11/2026)
 
 `createProjectRunContext` continua sendo a única implementação do ciclo de execução. O texto que
