@@ -1,0 +1,45 @@
+name: CT05 extrair apenas recibos do artefato qualificado
+on:
+  push:
+    branches: ['ops/ct05-receipt-extract-20261129']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15334062721
+          run-id: 46320666839
+          github-token: ${{ github.token }}
+          repository: informach/sistema-zero
+          path: extracted
+          merge-multiple: true
+      - name: Conferir procedência e selecionar apenas arquivos pequenos
+        run: |
+          python - <<'PY'
+          import json,pathlib,shutil
+          root=pathlib.Path('extracted')
+          receipts=list(root.rglob('receipt.json'))
+          patches=list(root.rglob('generated.patch'))
+          assert len(receipts)==1 and len(patches)==1
+          r=json.loads(receipts[0].read_text())
+          assert r['source']=='c8b46c39bd8ccd644a499f3219acabd7f382d4d7'
+          assert r['status']=='CANONICAL_TEXTURE_METER_ARTIFACT_QUALIFIED'
+          assert r['newHash']=='fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88'
+          assert r['bytes']==13745468
+          out=pathlib.Path('receipts');out.mkdir()
+          for p in [receipts[0],patches[0]]:
+            assert p.stat().st_size<65536
+            shutil.copyfile(p,out/p.name)
+          print(json.dumps({'status':'QUALIFIED_RECEIPTS_SELECTED','files':[p.name for p in out.iterdir()]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct05-world-receipts-${{ github.run_id }}
+          path: receipts
+          if-no-files-found: error
+          retention-days: 14
