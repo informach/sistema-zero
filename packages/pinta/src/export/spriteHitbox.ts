@@ -71,7 +71,16 @@ function fracao(caixa: Caixa, largura: number, altura: number): PintaSpriteHitbo
   // Preenche o quadro inteiro: nada a declarar (payload byte-idêntico ao de antes).
   if (x === 0 && y === 0 && w === 1 && h === 1) return null
   const casas = (valor: number) => Math.round(valor * 1000) / 1000
-  return { x: casas(x), y: casas(y), w: casas(w), h: casas(h) }
+  // O arredondamento não pode empurrar a caixa para fora do quadro (y .0625 + h .9375 viraria
+  // .063 + .938 = 1,001): o Estúdio e o jogo recusam `x + w > 1` e a caixa sumiria calada.
+  const dentro = (inicio: number, tamanho: number) => {
+    let t = casas(tamanho)
+    while (t > 0.001 && inicio + t > 1) t = casas(t - 0.001)
+    return t
+  }
+  const rx = casas(x)
+  const ry = casas(y)
+  return { x: rx, y: ry, w: dentro(rx, w), h: dentro(ry, h) }
 }
 
 /** A união dos pixels pintados de TODOS os quadros de pixel art. */
