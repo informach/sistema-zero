@@ -1,4 +1,12 @@
-import type { RuntimeLifecycleContract } from './types'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
+import type { RuntimeCompanionLifecycleContract, RuntimeLifecycleContract } from './types'
+
+export const MULTIPLAYER_LIFECYCLE: RuntimeCompanionLifecycleContract = {
+  target: 'multiplayer',
+  extensionId: 'multiplayer',
+  globalName: 'SZMultiplayer',
+  attachMethod: 'attachRun',
+}
 
 export const CORE_LIFECYCLE: RuntimeLifecycleContract = { target: 'core' }
 
@@ -69,15 +77,8 @@ const CONTRACT_BY_EXTENSION = new Map<string, RuntimeLifecycleContract>([
   ['world-3d', WORLD_3D_LIFECYCLE],
 ])
 
-const TARGET_PRECEDENCE = [
-  'game-2d-advanced',
-  'game-3d-advanced',
-  'world-3d',
-  'game-3d',
-  'game-2d',
-] as const
-
 export function runtimeExtensionForGlobal(globalName: string): string | undefined {
+  if (globalName === MULTIPLAYER_LIFECYCLE.globalName) return MULTIPLAYER_LIFECYCLE.extensionId
   for (const [extensionId, contract] of CONTRACT_BY_EXTENSION)
     if (contract.globalName === globalName) return extensionId
 }
@@ -85,16 +86,18 @@ export function runtimeExtensionForGlobal(globalName: string): string | undefine
 export function lifecycleContractForExtensions(
   extensions: readonly { extensionId: string }[],
 ): RuntimeLifecycleContract {
-  const installed = new Set(extensions.map((extension) => extension.extensionId))
-  const targets = TARGET_PRECEDENCE.filter((extensionId) => installed.has(extensionId))
-  if (targets.length > 1) {
-    throw new Error(`Extensões de runtime incompatíveis na IR: ${targets.join(', ')}`)
-  }
-  const extensionId = targets[0]
+  const composition = inspectExtensionRoles(extensions.map((extension) => extension.extensionId))
+  if (!composition.ok)
+    throw new Error(
+      `Extensões de runtime incompatíveis na IR: ${composition.diagnostics.map((item) => item.message).join(' ')}`,
+    )
+  const extensionId = composition.primaryId
   if (extensionId) {
     const contract = CONTRACT_BY_EXTENSION.get(extensionId)
     if (!contract) throw new Error(`Contrato de runtime ausente: ${extensionId}`)
-    return contract
+    return composition.multiplayer
+      ? { ...contract, managedProjectRun: true, companions: [MULTIPLAYER_LIFECYCLE] }
+      : contract
   }
   return CORE_LIFECYCLE
 }
@@ -103,5 +106,7 @@ export function lifecycleContractForTarget(
   target: RuntimeLifecycleContract['target'],
 ): RuntimeLifecycleContract {
   if (target === 'core') return CORE_LIFECYCLE
-  return CONTRACT_BY_EXTENSION.get(target) ?? CORE_LIFECYCLE
+  const contract = CONTRACT_BY_EXTENSION.get(target)
+  if (!contract) throw new Error(`Contrato de runtime ausente: ${target}`)
+  return contract
 }

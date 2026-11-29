@@ -1,3 +1,4 @@
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
 import {
   loadExtensionBootstrapScript,
   loadExtensionBootstrapScripts,
@@ -13,9 +14,17 @@ import type { JavaScriptRegionalMaterials } from './pintaRegionalMaterials'
 
 /** Host-owned JavaScript catalog metadata; it does not load extension code. */
 export function resolveJavaScriptClassicExtensions(ids: readonly string[]) {
-  const extensions = uniqueExtensionIds(ids).flatMap((id) => {
+  const unique = uniqueExtensionIds(ids)
+  const composition = inspectExtensionRoles(unique)
+  if (!composition.ok)
+    throw new Error(composition.diagnostics.map((issue) => issue.message).join(' '))
+  const extensions = unique.map((id) => {
     const extension = findExtension(id)
-    return extension ? [extension] : []
+    if (!extension)
+      throw new Error(
+        'Esta extensão ainda não está disponível no ambiente aprovado. Seu projeto foi preservado.',
+      )
+    return extension
   })
   const extensionImports: Record<string, string> = {}
   const permissions = new Set<ExtensionPermission>()

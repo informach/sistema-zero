@@ -578,8 +578,16 @@ function lifecycleEnvelope(
   const beginRun = projectRunContext
     ? `\n  const ${projectRunContext} = window.__SZProjectLifecycle.begin(${restart ?? ''});`
     : ''
+  if (contract.companions?.length && !projectRunContext) {
+    throw new Error('O complemento precisa de um contexto descartável da execução.')
+  }
+  const attachCompanions = (contract.companions ?? [])
+    .map(
+      (companion) => `\n  ${companion.globalName}.${companion.attachMethod}(${projectRunContext});`,
+    )
+    .join('')
   return {
-    open: `${call}(function __szProjectRun() {${beginRun}`,
+    open: `${call}(function __szProjectRun() {${beginRun}${attachCompanions}`,
     close,
     ...(contract.bootMethod ? { boot: `${contract.globalName}.${contract.bootMethod}();` } : {}),
   }

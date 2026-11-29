@@ -63,6 +63,15 @@ export interface RuntimeLifecycleContract {
   pauseMethod?: string
   resumeMethod?: string
   disposeMethod?: string
+  companions?: readonly RuntimeCompanionLifecycleContract[]
+}
+
+/** Complemento não possui fábrica de palco, boot de motor ou controle de câmera. */
+export interface RuntimeCompanionLifecycleContract {
+  target: 'multiplayer'
+  extensionId: 'multiplayer'
+  globalName: string
+  attachMethod: string
 }
 
 /**
@@ -81,6 +90,7 @@ export function extensionMinLevel(ext: Pick<ExtensionDefinition, 'minLevel'>): B
 export interface ExtensionManifest {
   /** Identificador único (kebab-case). Ex.: 'game-2d'. */
   id: string
+  role?: 'primary' | 'companion'
   name: string
   version: string
   description: string
@@ -149,7 +159,7 @@ export interface ExtensionBootstrapContext {
 
 export type ExtensionRuntimeDefinition = {
   /** Contrato interno do ciclo de vida; obrigatório em toda extensão oficial. */
-  lifecycle: RuntimeLifecycleContract
+  lifecycle: RuntimeLifecycleContract | RuntimeCompanionLifecycleContract
   /** Módulos ESM exigidos pelo bootstrap. */
   esmImports?: Record<string, string>
 } & (

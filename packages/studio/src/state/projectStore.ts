@@ -1,4 +1,5 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
 import { isStudioPublicationId } from '@sistemazero/core/studio/project-format'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { encodeProjectJsonGraph } from '@sistemazero/core/studio/project-json-graph'
@@ -69,6 +70,7 @@ import {
   assertProjectContentPreserved,
   CURRENT_PROJECT_FORMAT_VERSION,
   isDocumentRecord,
+  ProjectDocumentError,
   prepareProjectDocument,
   projectFormatVersion,
   retainProjectTools,
@@ -87,6 +89,7 @@ import {
 import { isPythonMaterialPath, isScene3DAssetKind } from '../core/scene3d/assets'
 import type { PlanoDeImportacaoDeCena3D } from '../core/scene3d/importar'
 import { cenasQueUsamAsset, scene3DResourceChangeIssue } from '../core/scene3d/referencias'
+import { hasMultiplayerReferences } from '../extensions/multiplayerReferences'
 import type { StudioPersistenceAdapter } from '../persistence/types'
 import {
   emptyPythonWorkspaceState,
@@ -1232,6 +1235,23 @@ export function createProjectStore(
         const p = get().project
         if (!p || isPythonProject(p)) return
         if (p.installedExtensions.some((e) => e.id === id)) return
+        const composition = inspectExtensionRoles([
+          ...p.installedExtensions.map((entry) => entry.id),
+          id,
+        ])
+        if (!composition.ok)
+          throw new ProjectDocumentError(
+            'invalid-document',
+            composition.diagnostics.map((issue) => issue.message).join(' '),
+            '$.installedExtensions',
+          )
+        const definition = findExtension(id)
+        if (!definition || definition.manifest.version !== version)
+          throw new ProjectDocumentError(
+            'migration-pending',
+            'Esta extensão ou versão ainda não está disponível. Seu projeto foi preservado.',
+            '$.installedExtensions',
+          )
         const entry: InstalledExtension = { id, version, installedAt: Date.now() }
         const ir = p.ir
           ? {
@@ -1250,6 +1270,25 @@ export function createProjectStore(
       removeExtension: (id) => {
         const p = get().project
         if (!p || isPythonProject(p)) return
+        if (!p.installedExtensions.some((entry) => entry.id === id)) return
+        const remaining = p.installedExtensions.filter((entry) => entry.id !== id)
+        const composition = inspectExtensionRoles(remaining.map((entry) => entry.id))
+        if (!composition.ok)
+          throw new ProjectDocumentError(
+            'invalid-document',
+            composition.diagnostics.map((issue) => issue.message).join(' '),
+            '$.installedExtensions',
+          )
+        if (
+          id === 'multiplayer' &&
+          (p.bridgeCodeAhead || p.kind === 'pro' || hasMultiplayerReferences(p))
+        ) {
+          throw new ProjectDocumentError(
+            'invalid-document',
+            'Confira o código e remova as referências de Multiplayer antes de retirar a extensão. Seu projeto foi preservado.',
+            '$.installedExtensions',
+          )
+        }
         set({
           project: bump({
             ...p,

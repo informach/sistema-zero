@@ -12676,6 +12676,7 @@ export const W3D_STATEMENT_TYPES = new Set([
 ])
 
 export function statementIsExtension(stmt: JSStatement, extensionId: string): boolean {
+  if (extensionId === 'multiplayer') return stmt.type.startsWith('mp:')
   if (extensionId === 'game-2d') return stmt.type.startsWith('g2d:')
   if (extensionId === 'game-3d') return stmt.type.startsWith('g3d:')
   if (extensionId === 'game-2d-advanced') return stmt.type.startsWith('gk:')

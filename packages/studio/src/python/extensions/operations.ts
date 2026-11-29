@@ -1,3 +1,4 @@
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer'
 import { resolveStudioProjectCapabilities } from '@sistemazero/core/studio/project-capabilities'
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import type { PythonProjectDocument } from '../../core/editableProject'
@@ -41,8 +42,17 @@ export function pythonExtensionCodeCheck(
   extension: { id: string },
   action: 'install' | 'remove',
   activePintaScene?: ReturnType<typeof supportsPythonPintaScenes>,
-): 'turtle' | 'pgzero' | 'pygame' | 'raylib-remove' | 'raylib-to-2d' | 'pinta-removal' | null {
+):
+  | 'turtle'
+  | 'pgzero'
+  | 'pygame'
+  | 'multiplayer'
+  | 'raylib-remove'
+  | 'raylib-to-2d'
+  | 'pinta-removal'
+  | null {
   if (action === 'remove') {
+    if (extension.id === 'multiplayer') return 'multiplayer'
     if (extension.id === TURTLE_EXTENSION.id) return 'turtle'
     if (extension.id === PGZERO_EXTENSION.id) return 'pgzero'
     if (extension.id === PYGAME_EXTENSION.id) return 'pygame'
@@ -84,6 +94,13 @@ export function pythonExtensionInstallIssue(
   )
     return 'Esta extensão Python ainda não está disponível.'
   const swapped = pythonRaylibSwapRival(project.installedExtensions, extension)
+  const composition = inspectExtensionRoles([
+    ...project.installedExtensions
+      .filter((item) => item.id !== extension.id && item.id !== swapped?.id)
+      .map((item) => item.id),
+    extension.id,
+  ])
+  if (!composition.ok) return composition.diagnostics.map((issue) => issue.message).join(' ')
   const canvasRival = PYTHON_CANVAS_EXTENSION_IDS.includes(extension.id)
     ? project.installedExtensions.find(
         (item) =>
@@ -192,6 +209,15 @@ export async function changePythonExtension(options: {
       )
       if (issue) throw new Error(issue)
     }
+    if (action === 'remove') {
+      const composition = inspectExtensionRoles(
+        expected.installedExtensions
+          .filter((item) => item.id !== extension.id)
+          .map((item) => item.id),
+      )
+      if (!composition.ok)
+        throw new Error(composition.diagnostics.map((issue) => issue.message).join(' '))
+    }
     // Host policy callbacks may synchronously replace the project or its writer.
     if (
       retired ||
@@ -220,6 +246,7 @@ export async function changePythonExtension(options: {
       check === 'turtle' ||
       check === 'pgzero' ||
       check === 'pygame' ||
+      check === 'multiplayer' ||
       check === 'pinta-removal'
     ) {
       if (!options.analysis || !(removalPolicy ?? initialPolicy).environment)
@@ -232,18 +259,20 @@ export async function changePythonExtension(options: {
       current()
       const label = extensionName(check === 'pinta-removal' ? RAYLIB_2D_EXTENSION.id : extension.id)
       const modules =
-        check === 'turtle'
-          ? ['turtle', 'formas_do_pinta']
-          : check === 'pgzero'
-            ? [
-                'pgzero',
-                'pgzrun',
-                'pygame',
-                ...(activePintaScene === extension.id ? ['pinta'] : []),
-              ]
-            : check === 'pinta-removal'
-              ? ['pinta']
-              : ['pygame', 'pinta']
+        check === 'multiplayer'
+          ? ['sistema_zero', 'sistema_zero.multiplayer']
+          : check === 'turtle'
+            ? ['turtle', 'formas_do_pinta']
+            : check === 'pgzero'
+              ? [
+                  'pgzero',
+                  'pgzrun',
+                  'pygame',
+                  ...(activePintaScene === extension.id ? ['pinta'] : []),
+                ]
+              : check === 'pinta-removal'
+                ? ['pinta']
+                : ['pygame', 'pinta']
       let references: Awaited<ReturnType<typeof inspectPythonReferences>>
       try {
         const implicit =

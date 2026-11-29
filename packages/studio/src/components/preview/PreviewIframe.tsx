@@ -485,10 +485,24 @@ export function PreviewIframe(): JSX.Element {
     error?: string
   }>({ key: '', status: 'ready', scripts: [] })
 
-  const extensionContext = useMemo(
-    () => resolveJavaScriptClassicExtensions(debouncedIds ? debouncedIds.split(',') : []),
-    [debouncedIds],
-  )
+  const extensionContext = useMemo(() => {
+    try {
+      return {
+        ...resolveJavaScriptClassicExtensions(debouncedIds ? debouncedIds.split(',') : []),
+        error: undefined,
+      }
+    } catch (error) {
+      return {
+        extensions: [],
+        extensionImports: {},
+        installedPermissions: [],
+        error:
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível conferir as extensões deste projeto.',
+      }
+    }
+  }, [debouncedIds])
 
   // O código do aluno decide a VARIANTE de cada runtime (o Jogo 3D sem o Kit Plataforma, por
   // exemplo). O mesmo contexto da capa e do export; os runtimes só recarregam quando a variante
@@ -544,6 +558,16 @@ export function PreviewIframe(): JSX.Element {
 
   useEffect(() => {
     void runtimeAttempt
+    if (extensionContext.error) {
+      setExtensionRuntimeState({
+        key: runtimeKey,
+        status: 'error',
+        scripts: [],
+        regionalRequest,
+        error: extensionContext.error,
+      })
+      return
+    }
     const { extensions } = extensionContext
     if (extensions.length === 0 && !comCenas3D && !regionalRequest) {
       setExtensionRuntimeState({ key: runtimeKey, status: 'ready', scripts: [] })

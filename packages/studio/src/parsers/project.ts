@@ -219,7 +219,9 @@ const GENERATED_ENGINE_BOOTS = new Set([
 ])
 
 const GENERATED_PROJECT_RUN_CONTEXT =
-  /^const __szProjectRunContext(?:_\d+)? = window\.__SZProjectLifecycle\.begin\((?:\(\) => (?:SZGame2D\.restart|SZGameKit\.restartGame|SZGame3D\.restart)\(\))?\);$/
+  /^const (__szProjectRunContext(?:_\d+)?) = window\.__SZProjectLifecycle\.begin\((?:\(\) => (?:SZGame2D\.restart|SZGameKit\.restartGame|SZGame3D\.restart)\(\))?\);$/
+const GENERATED_MULTIPLAYER_ATTACH =
+  /^SZMultiplayer\.attachRun\((__szProjectRunContext(?:_\d+)?)\);$/
 
 /** Remove somente a casca exata emitida pelo gerador; código do aluno fica intacto. */
 function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
@@ -232,8 +234,14 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   const startMarker = lines.findIndex((line) => line.trim() === BEHAVIOR_SECTION_MARKERS.start)
   const firstMarker = moldMarker >= 0 ? moldMarker : startMarker
   if (firstMarker < 1) return lines
-  const hasManagedRun = GENERATED_PROJECT_RUN_CONTEXT.test(lines[firstMarker - 1]?.trim() ?? '')
-  const openerIndex = firstMarker - (hasManagedRun ? 2 : 1)
+  const companion = GENERATED_MULTIPLAYER_ATTACH.exec(lines[firstMarker - 1]?.trim() ?? '')
+  const managedRun = GENERATED_PROJECT_RUN_CONTEXT.exec(
+    lines[firstMarker - (companion ? 2 : 1)]?.trim() ?? '',
+  )
+  // Só a sequência exata do gerador é infraestrutura. Um attach escrito pelo aluno fica intacto.
+  if (companion && (!managedRun || companion[1] !== managedRun[1])) return lines
+  const prefixLength = 1 + (managedRun ? 1 : 0) + (companion ? 1 : 0)
+  const openerIndex = firstMarker - prefixLength
   if (openerIndex < 0) return lines
   const opener = lines[openerIndex]?.trim() ?? ''
   if (!GENERATED_LIFECYCLE_OPENERS.has(opener)) return lines
@@ -248,7 +256,7 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   // sequência antiga, byte-estável para todo projeto que a Ponte emitiu.
   {
     const tail = [...lines]
-    tail.splice(openerIndex, hasManagedRun ? 2 : 1)
+    tail.splice(openerIndex, prefixLength)
     while (tail.length > 0 && tail.at(-1)?.trim() === '') tail.pop()
     if (GENERATED_ENGINE_BOOTS.has(tail.at(-1)?.trim() ?? '')) tail.pop()
     while (tail.length > 0 && tail.at(-1)?.trim() === '') tail.pop()
@@ -271,7 +279,7 @@ function stripGeneratedLifecycleEnvelope(sourceLines: string[]): string[] {
   let bootProbe = closerIndex
   while (bootProbe < lines.length && lines[bootProbe]?.trim() === '') bootProbe += 1
   if (GENERATED_ENGINE_BOOTS.has(lines[bootProbe]?.trim() ?? '')) lines.splice(bootProbe, 1)
-  lines.splice(openerIndex, hasManagedRun ? 2 : 1)
+  lines.splice(openerIndex, prefixLength)
   return lines
 }
 
