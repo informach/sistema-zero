@@ -15,7 +15,8 @@ const root = resolve('.cache/ct05-world')
 await fs.mkdir(root + '/input', { recursive: true })
 const sha = value => createHash('sha256').update(value).digest('hex')
 const metadata = 'packages/member-shell/src/components/creator/world-measurement-file.generated.ts'
-const oldSource = await fs.readFile(metadata, 'utf8')
+const expectedMetadata = await fs.readFile(metadata, 'utf8')
+const oldSource = execFileSync('git', ['show', 'f45209fca800525e6e819ce1102ead68dc14278d:' + metadata], { encoding: 'utf8' })
 const oldHash = oldSource.match(/sha256: '([a-f0-9]{64})'/)?.[1]
 const oldPath = oldSource.match(/caminho: '([^']+)'/)?.[1]
 const oldBytes = Number(oldSource.match(/bytes: (\d+)/)?.[1])
@@ -45,6 +46,7 @@ project.files['script.js'] = baseProgram
 await fs.writeFile(root + '/input/regioes.project.json', JSON.stringify(project))
 execFileSync(process.execPath, ['packages/studio/scripts/gen-medida-mundos.ts', root + '/input'], { stdio: 'inherit' })
 const generated = await fs.readFile(metadata, 'utf8')
+if (expectedMetadata !== oldSource) assert.equal(generated, expectedMetadata, 'Candidate manifest differs from canonical generation')
 const newHash = generated.match(/sha256: '([a-f0-9]{64})'/)?.[1]
 const newPath = generated.match(/caminho: '([^']+)'/)?.[1]
 assert.match(newHash ?? '', /^[a-f0-9]{64}$/)
