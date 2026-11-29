@@ -85,4 +85,4 @@ Toda carga pesada ficou nos runners GitHub. Produção, campanhas, catálogos, d
 
 ## Encerramento
 
-LG09 concluída pela qualificação simulada dos exemplos atuais, conforme escolha da usuária, com limites documentados. Nenhuma promessa física ou meta ampliada é inferida. Próximo lote técnico do plano: **LG10 — integração e estreia do Arquipélago V2**, com preservação de progresso, casa e itens. LG03 mantém seu estado parcial na última conferência de cursos; a LG09 não publicou aulas.
+LG09 concluída pela qualificação simulada dos exemplos atuais, conforme escolha da usuária, com limites documentados. Nenhuma promessa física ou meta ampliada é inferida. Ordem revista depois do aceite, por orientação da usuária em 29/11: **LG10 fica por último**, pois o Arquipélago ainda não está pronto para integração. A próxima frente pendente é LG03, começando por conferir o estado atual e a prontidão das aulas. A LG09 não publicou aulas; seus resultados de qualificação permanecem os mesmos.
