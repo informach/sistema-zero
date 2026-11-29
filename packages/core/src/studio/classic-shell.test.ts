@@ -184,3 +184,33 @@ describe('classicShellUrlFromEnv: a casca só liga com a chave e um runtime vál
     expect(shell.frames[0]?.focused).toBe(0)
   })
 })
+
+// WebKit impede Element.focus em casca de outro domínio sem interação anterior.
+// A casca canônica continua única; só sua entrega precisa estar na origem do host.
+describe('a origem da casca acompanha as capacidades do navegador', () => {
+  const env = { STUDIO_CLASSIC_SHELL_ENABLED: '1', STUDIO_PRO_RUNTIME_URL: 'https://runtime.example.test' }
+  const webkits = [
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.6 Safari/605.1.15',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 Version/18.6 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 CriOS/140.0.0.0 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 FxiOS/142.0 Mobile/15E148 Safari/605.1.15',
+  ]
+  for (const userAgent of webkits) {
+    it('WebKit recebe a página fixa na origem do host: ' + userAgent, () => {
+      expect(classicShellUrlFromEnv(env, userAgent)).toBe('/api/studio/classic-shell')
+      expect(classicShellUrlFromEnv({ ...env, STUDIO_CLASSIC_SHELL_ENABLED: '0' }, userAgent)).toBeNull()
+      expect(classicShellUrlFromEnv({ STUDIO_CLASSIC_SHELL_ENABLED: '1' }, userAgent)).toBeNull()
+    })
+  }
+  for (const userAgent of [
+    '',
+    'Mozilla/5.0 AppleWebKit/537.36 Chrome/142.0.0.0 Safari/537.36',
+    'Mozilla/5.0 AppleWebKit/537.36 Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0',
+    'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/142.0.0.0 Mobile Safari/537.36',
+    'Mozilla/5.0 Gecko/20100101 Firefox/142.0',
+  ]) {
+    it('Chromium/Firefox e agente desconhecido conservam o outro site: ' + userAgent, () => {
+      expect(classicShellUrlFromEnv(env, userAgent)).toBe('https://runtime.example.test/v1/classic-shell/1.html')
+    })
+  }
+})

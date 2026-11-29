@@ -21,12 +21,7 @@
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
   },
-  "mode": "public",
-  "purpose": "WebKit focus gate proof: native early delegation, synchronous/microtask listeners, and identical canonical shell on host origin; experiment only",
-  "localQualificationRun": 46246511053,
-  "browserEngines": [
-    "webkit"
-  ],
-  "focusDiagnostic": false,
-  "focusExperiment": true
+  "mode": "regression-red",
+  "purpose": "Red contract: WebKit canonical same-origin delivery while Chromium/Firefox retain other-site isolation",
+  "localQualificationRun": 46246511053
 }
