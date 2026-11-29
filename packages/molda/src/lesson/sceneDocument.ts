@@ -20,11 +20,12 @@ import type { MoldaSceneDocument } from '../scene/document'
 import { indexSceneDocument } from '../scene/documentIndex'
 import { type MoldaSceneJson, sceneToJson } from '../scene/documentJson'
 import { readSceneDocument as readSceneDocumentInternal } from '../scene/readDocument'
+import { SceneValidationError } from '../scene/validation'
 import { MOLDA_TEMPLATE_IDS, type MoldaTemplateId } from '../templates/types'
 
 export type { MoldaSceneDocument } from '../scene/document'
 export type { MoldaSceneJson } from '../scene/documentJson'
-export { MOLDA_TEMPLATE_IDS, type MoldaTemplateId, sceneToJson }
+export { MOLDA_TEMPLATE_IDS, type MoldaTemplateId, SceneValidationError, sceneToJson }
 
 /** O teto de triângulos do Molda: o bloco só pode apertar (`maxTriangles`). */
 export const MOLDA_MAX_TRIANGLES = MOLDA_LIMITS.maxTriangles
@@ -101,6 +102,11 @@ export type LessonSceneStart = { kind: 'empty' } | { kind: 'template'; templateI
  * `id` (opcional) fixa a identidade, para o host reabrir o MESMO rascunho a cada visita (um id por
  * bloco + perfil); ausente, nasce um id novo. Lança `SceneValidationError` com a frase da criança
  * quando o começo, o nome ou o id são inválidos.
+ *
+ * Determinismo (review de 29/11/2026): com `id`, os ids INTERNOS (peças, geometrias, materiais e
+ * qualquer outro que o molde gere) são derivados dele, então o mesmo bloco começa com o MESMO
+ * conteúdo em qualquer aparelho e a impressão (`moldaContentFingerprint`, que ignora id, nome e
+ * datas) sai igual. Só `createdAt`/`updatedAt` são do relógio de agora. Sem `id`, tudo é novo.
  */
 export function createLessonSceneDocument(input: {
   start: LessonSceneStart
@@ -108,13 +114,55 @@ export function createLessonSceneDocument(input: {
   id?: string
 }): MoldaSceneDocument {
   if (input.id !== undefined && !isMoldaAssetId(input.id))
-    throw new TypeError('Identificador de criação inválido.')
+    throw new SceneValidationError('id', 'Identificador de criação inválido.')
   const document = createSceneProject(
     input.start.kind === 'template'
       ? { kind: 'template', templateId: input.start.templateId, name: input.modelName }
       : { kind: 'empty', name: input.modelName },
   )
-  return input.id === undefined ? document : { ...document, id: input.id }
+  if (input.id === undefined) return document
+  return { ...withDerivedIds(document, input.id), id: input.id }
+}
+
+const UUID_PATTERN = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g
+
+/** Um UUID (mesmo formato do `newId`) derivado de `seed` e da ordem: FNV-1a 32 bits, 4 voltas. */
+function derivedUuid(seed: string, index: number): string {
+  let hex = ''
+  for (let salt = 0; salt < 4; salt++) {
+    let hash = 0x811c9dc5
+    for (const char of `${seed}#${index}#${salt}`) {
+      hash ^= char.charCodeAt(0)
+      hash = Math.imul(hash, 0x01000193)
+    }
+    hex += (hash >>> 0).toString(16).padStart(8, '0')
+  }
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
+/**
+ * Troca cada UUID gerado pelo molde (nas peças e nas referências, como `geometry:<peça>`) por um
+ * derivado do `seed`, na ordem em que aparece. A ordem do molde é fixa, então o resultado também
+ * é. Pixels (`Uint8Array`) passam intactos.
+ */
+function withDerivedIds(document: MoldaSceneDocument, seed: string): MoldaSceneDocument {
+  const derived = new Map<string, string>()
+  const swap = (text: string) =>
+    text.replace(UUID_PATTERN, (uuid) => {
+      let next = derived.get(uuid)
+      if (next === undefined) {
+        next = derivedUuid(seed, derived.size)
+        derived.set(uuid, next)
+      }
+      return next
+    })
+  const walk = (value: unknown): unknown => {
+    if (typeof value === 'string') return swap(value)
+    if (Array.isArray(value)) return value.map(walk)
+    if (value === null || typeof value !== 'object' || ArrayBuffer.isView(value)) return value
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, walk(item)]))
+  }
+  return walk(document) as MoldaSceneDocument
 }
 
 /** O texto que trafega (entrega e rascunho): `JSON.stringify(sceneToJson(document))`. */

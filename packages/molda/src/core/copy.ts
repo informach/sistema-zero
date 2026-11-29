@@ -17,6 +17,10 @@ export const COPY = {
     brokenDocument: 'Este modelo da aula não abriu. Avise o professor.',
     /** O armazenamento do navegador falhou: recarregar costuma resolver. */
     loadError: 'Não consegui abrir o modelo. Recarregue a página para tentar de novo.',
+    /** O banco do bloco guarda um modelo de uma versão mais nova do Molda: recarregar resolve. */
+    newerDraft: 'Este modelo foi guardado por uma versão mais nova do Molda. Recarregue a página.',
+    /** O modelo guardado neste aparelho está com defeito: só recomeçar resolve (o host oferece). */
+    brokenDraft: 'O modelo guardado neste aparelho não abre mais.',
     triangles: (count: number, max: number) => `${count} de ${max} triângulos`,
     overLimit: (max: number) =>
       `O modelo passou de ${max} triângulos. Tire algumas peças ou detalhes antes de enviar.`,

@@ -177,10 +177,16 @@ describe.skipIf(!testDatabaseUrl)('DrizzleToolUsageRepository: joins e predicado
     await insertSubmission(USER, randomUUID(), '2026-06-03T10:00:00.000Z')
     await insertSubmission(OTHER, pintaBlock, '2026-06-04T10:00:00.000Z')
 
+    const moldaBlock = await insertBlock('molda')
+    await insertSubmission(USER, moldaBlock, '2026-06-05T10:00:00.000Z')
+
     const pinta = await repo.submissionsUsageByUsers([USER], 'pinta')
     const studio = await repo.submissionsUsageByUsers([USER], 'studio')
+    const molda = await repo.submissionsUsageByUsers([USER], 'molda')
     expect(pinta.get(USER)?.count).toBe(1)
     expect(studio.get(USER)?.count).toBe(1)
+    expect(molda.get(USER)?.count).toBe(1)
+    expect(molda.get(USER)?.lastActivityAt?.toISOString()).toBe('2026-06-05T10:00:00.000Z')
     const at = pinta.get(USER)?.lastActivityAt
     expect(at instanceof Date).toBe(true)
     expect(at?.toISOString()).toBe('2026-06-01T10:00:00.000Z')

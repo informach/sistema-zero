@@ -1542,7 +1542,10 @@ export const PintaSubmissionBody = t.Object({
  * validada inteira pelo leitor do Molda no service (o TypeBox só confere o envelope).
  */
 export const MoldaSubmissionBody = t.Object({
-  scene: t.Object({ formatVersion: t.Literal(2) }, { additionalProperties: true }),
+  // `formatVersion` só INTEIRO aqui: a geração é decidida pelo leitor no service, para que um
+  // modelo de outra geração (uma futura, aba velha) receba a frase "Atualize a página…" e não um
+  // 400 de transporte sem mensagem.
+  scene: t.Object({ formatVersion: t.Integer() }, { additionalProperties: true }),
   /** Recado OPCIONAL da criança ao professor. Vazio → sem recado. */
   message: t.Optional(t.String({ maxLength: MAX_SUBMISSION_MESSAGE_CHARS })),
   /** O recado foi falado e transcrito (voz para texto). Ausente = digitado. */

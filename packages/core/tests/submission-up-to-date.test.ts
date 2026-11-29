@@ -193,6 +193,22 @@ describe('impressão digital do conteúdo', () => {
     expect(await moldaContentFingerprint({ ...modelo, formatVersion: 1 })).toBeNull()
   })
 
+  test('Molda: pixels que não são texto (o documento em memória) não têm impressão', async () => {
+    const camada = (pixels: unknown) => ({ id: 'c1', name: 'c', visible: true, opacity: 1, pixels })
+    const comImagem = (pixels: unknown) => ({
+      id: 'a',
+      name: 'nave',
+      formatVersion: 2,
+      kind: 'model',
+      nodes: [],
+      images: [{ id: 'i1', name: 'pele', width: 1, height: 1, layers: [camada(pixels)] }],
+    })
+    expect(isContentFingerprint(await moldaContentFingerprint(comImagem('AA==')))).toBe(true)
+    expect(await moldaContentFingerprint(comImagem(new Uint8Array([0])))).toBeNull()
+    expect(await moldaContentFingerprint(comImagem([0]))).toBeNull()
+    expect(await moldaContentFingerprint({ ...comImagem('AA=='), images: 'x' })).toBeNull()
+  })
+
   test('o que não é projeto não tem impressão', async () => {
     expect(await studioContentFingerprint(null)).toBeNull()
     expect(await pintaContentFingerprint('desenho')).toBeNull()

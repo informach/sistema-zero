@@ -8,6 +8,8 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
+import { createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import { MAX_MOLDA_LESSON_CHARS } from '../../src/domain/course/lesson-block'
 import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
@@ -127,10 +129,58 @@ describe('bloco Molda — entrega', () => {
     const torto = await enviar(app, lessonId, blockId, { scene: { ...MODELO, nodes: 'x' } })
     expect(torto.status).toBe(400)
     expect((await enviar(app, lessonId, blockId, { scene: { formatVersion: 1 } })).status).toBe(400)
+    expect((await enviar(app, lessonId, blockId, { scene: { formatVersion: '2' } })).status).toBe(
+      400,
+    )
     expect((await enviar(app, lessonId, blockId, { asset: MODELO })).status).toBe(400)
     const completion = await concluir(app, lessonId)
     expect(completion.status).toBe(409)
     expect((await readJson(completion)).error.code).toBe('MOLDA_GATE_NOT_SUBMITTED')
+  })
+
+  test('modelo de outra geração recebe a frase que manda atualizar a página', async () => {
+    const { app, courses, lessonId } = cenario()
+    const blockId = seedMoldaBlock(courses, lessonId)
+    const res = await enviar(app, lessonId, blockId, { scene: { ...MODELO, formatVersion: 3 } })
+    expect(res.status).toBe(400)
+    expect((await readJson(res)).error.message).toBe(
+      'Atualize a página e abra o modelo no Molda antes de enviar.',
+    )
+  })
+
+  test('modelo válido acima de MAX_MOLDA_LESSON_CHARS → 413, sem abrir o gate', async () => {
+    const { app, courses, lessonId } = cenario()
+    const blockId = seedMoldaBlock(courses, lessonId)
+    // Uma imagem RGBA de 589 × 589 em base64: o JSON canônico passa do teto de negócio
+    // (1.800.000) e fica abaixo do teto de transporte da rota (2 MiB).
+    const lado = 589
+    const grande = {
+      ...MODELO,
+      images: [
+        {
+          id: 'imagem-grande',
+          name: 'grande',
+          width: lado,
+          height: lado,
+          encoding: 'rgba',
+          layers: [
+            {
+              id: 'camada-1',
+              name: 'c',
+              visible: true,
+              opacity: 1,
+              pixels: Buffer.alloc(lado * lado * 4).toString('base64'),
+            },
+          ],
+        },
+      ],
+    }
+    const tamanho = JSON.stringify(grande).length
+    expect(tamanho).toBeGreaterThan(MAX_MOLDA_LESSON_CHARS)
+    expect(tamanho).toBeLessThan(2 * 1024 * 1024 - 1024)
+    const res = await enviar(app, lessonId, blockId, { scene: grande })
+    expect(res.status).toBe(413)
+    expect((await concluir(app, lessonId)).status).toBe(409)
   })
 
   test('o teto de triângulos do professor vale no servidor', async () => {
@@ -156,6 +206,23 @@ describe('bloco Molda — entrega', () => {
       ),
     )
     expect(pelaRotaDoPinta.status).toBe(404)
+
+    // E o POST da rota do Pinta contra o bloco de Molda também não entrega nada.
+    const postPeloPinta = await app.handle(
+      new Request(
+        `http://localhost/members/lessons/${lessonId}/blocks/${moldaId}/pinta-submission`,
+        {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            asset: pintaAssetToWire(createLessonAsset('vector-sprite', 64, 'chave')),
+          }),
+        },
+      ),
+    )
+    expect(postPeloPinta.status).toBe(404)
+    expect((await readJson(postPeloPinta)).error.code).toBe('PINTA_BLOCK_NOT_FOUND')
+    expect((await readJson(await carregar(app, lessonId, moldaId))).scene).toBeNull()
   })
 
   test('🚨 a aula NÃO conclui sem o modelo enviado (409); depois de enviar, conclui', async () => {

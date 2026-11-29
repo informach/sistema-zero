@@ -1,5 +1,10 @@
-import { readSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
+import {
+  readSceneDocument,
+  sceneToJson,
+  sceneTriangleCount,
+} from '@sistemazero/molda/scene-document'
 import { pintaAssetFromWire, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import { MAX_MOLDA_LESSON_CHARS } from '../../../domain/course/lesson-block'
 import type { PgClient } from './db'
 
 /**
@@ -10,9 +15,10 @@ import type { PgClient } from './db'
  * do Mural, entrega sobrevivente da mesma cadeia). A operação é deliberadamente conservadora:
  * - **nunca sobrescreve** uma linha viva (`ON CONFLICT (user_id, block_id) DO NOTHING`): se a
  *   criança reenviou entretanto, a versão dela vence;
- * - só grava em bloco `studio`/`pinta` existente e valida o payload conforme o bloco
- *   (`files` no Estúdio; asset completo no Pinta); qualquer coisa fora disso vira
- *   `skipped` com o motivo, sem abortar os demais;
+ * - só grava em bloco `studio`/`pinta`/`molda` existente e valida o payload conforme o bloco
+ *   (`files` no Estúdio; asset completo no Pinta; no Molda, o leitor estrito, o `maxTriangles`
+ *   do bloco e o `MAX_MOLDA_LESSON_CHARS`, as mesmas réguas da entrega da criança); qualquer
+ *   coisa fora disso vira `skipped` com o motivo, sem abortar os demais;
  * - `lesson_id`/`course_id` vêm do BLOCO no banco (não do manifesto — o bloco é a verdade);
  * - `score`/`results`/`checked_at` ficam nulos (a correção automática pode ser refeita pela
  *   criança com "Verificar + Reenviar"); `passed_at` só entra quando o manifesto traz a prova
@@ -57,7 +63,14 @@ function isPlausibleStudioProject(project: unknown): boolean {
   return !!files && typeof files === 'object' && !Array.isArray(files)
 }
 
-type BlockRow = { id: string; kind: string; lesson_id: string; course_id: string }
+type BlockRow = {
+  id: string
+  kind: string
+  lesson_id: string
+  course_id: string
+  /** `content.maxTriangles` do bloco de Molda (numeric → texto no driver), ou `null`. */
+  max_triangles: string | null
+}
 
 export async function restoreStudioSubmissions(
   sql: PgClient,
@@ -99,7 +112,9 @@ export async function restoreStudioSubmissions(
       const message = item.message?.trim() ? item.message.trim().slice(0, 1000) : null
 
       const [block] = (await tx`
-        select b.id::text as id, b.kind::text as kind, b.lesson_id::text as lesson_id, l.course_id::text as course_id
+        select b.id::text as id, b.kind::text as kind, b.lesson_id::text as lesson_id, l.course_id::text as course_id,
+               case when jsonb_typeof(b.content->'maxTriangles') = 'number'
+                    then (b.content->>'maxTriangles')::text end as max_triangles
           from members.lesson_blocks b
           join members.lessons l on l.id = b.lesson_id
          where b.id = ${item.blockId}`) as BlockRow[]
@@ -123,7 +138,16 @@ export async function restoreStudioSubmissions(
           skip('project não é um modelo válido do Molda')
           continue
         }
+        const max = block.max_triangles === null ? null : Number(block.max_triangles)
+        if (max !== null && sceneTriangleCount(read.document) > max) {
+          skip(`modelo passa de ${max} triângulos, o limite do bloco`)
+          continue
+        }
         projectToInsert = sceneToJson(read.document)
+        if (JSON.stringify(projectToInsert).length > MAX_MOLDA_LESSON_CHARS) {
+          skip('modelo maior que o teto da entrega do Molda')
+          continue
+        }
       } else {
         const asset = pintaAssetFromWire(item.project)
         if (!asset) {

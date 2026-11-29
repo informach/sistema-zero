@@ -101,10 +101,10 @@ export class DrizzleToolUsageRepository implements ToolUsageRepository {
 
   async submissionsUsageByUsers(
     userIds: string[],
-    kind: 'studio' | 'pinta',
+    kind: 'studio' | 'pinta' | 'molda',
   ): Promise<Map<string, LearnerDeliveriesUsage>> {
     if (userIds.length === 0) return new Map()
-    // O kind AUTORITATIVO da entrega é o do BLOCO (mesma tabela p/ Estúdio e Pinta).
+    // O kind AUTORITATIVO da entrega é o do BLOCO (mesma tabela p/ Estúdio, Pinta e Molda).
     const rows = await this.db
       .select({
         userId: studioSubmissions.userId,

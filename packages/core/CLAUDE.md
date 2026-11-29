@@ -229,7 +229,14 @@ desconhecidas recusadas, vaga com exploração recusada), `MOLDA_LESSON_TEMPLATE
 legado e no `CHILD_ONLY_BLOCK_KINDS`. Vagas: `MoldaArtSlot`/`moldaArtSlotIssue`, a variante `molda`
 de `ArtSlotCourseBlock`, `modelNames?` no Estúdio e as chaves novas `replace-model:<jogo>:<vaga>`
 (as antigas não mudaram). `moldaContentFingerprint` (subpath próprio `@sistemazero/core/creations/molda-content-fingerprint`; `v1:`, sem id/nome/datas/`thumb`, só
-`formatVersion: 2`) e `CreationStorageTool` `lesson-molda`.
+`formatVersion: 2`; `null` quando os `pixels` das camadas não são texto, o documento em memória
+passado no lugar do `sceneToJson`) e `CreationStorageTool` `lesson-molda`.
+⚠️ Review de 29/11/2026: a vaga em modo `add` colide com QUALQUER material de mesmo nome do jogo
+que a importa (`addCollision`): Molda contra `imageNames` também, Pinta contra `modelNames` também,
+porque o `applyLessonArt` do member-shell procura o material pelo nome em todos os tipos e pula
+calado o tipo diferente. A chave segue `add-collision:<jogo>:<vaga>`; a frase nomeia o tipo do
+material que existe (e só oferece "trocar a imagem" ao desenho). Áudio, fonte e outros tipos do
+Estúdio ainda não entram na conta (o curso só cruza os nomes de imagem e de modelo 3D).
 
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
 

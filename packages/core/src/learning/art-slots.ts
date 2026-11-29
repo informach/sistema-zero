@@ -177,6 +177,37 @@ function fillerNoun(block: FillerCourseBlock): string {
 }
 
 /**
+ * A vaga em modo `add` colide com QUALQUER material do jogo de mesmo nome, seja qual for o tipo
+ * (review de 29/11/2026): o member-shell (`applyLessonArt`) procura o material pelo nome em todos
+ * os tipos e pula em silêncio quando o tipo não bate, então um modelo 3D com o nome de uma imagem
+ * do jogo (ou um desenho com o nome de um modelo) sumiria calado. A frase nomeia o tipo do material
+ * que já existe; a chave é a mesma para os dois.
+ */
+function addCollision(
+  block: Extract<ArtSlotCourseBlock, { kind: 'studio' }>,
+  name: string,
+  filler: FillerCourseBlock,
+): ArtSlotCourseIssue | null {
+  const key = `add-collision:${block.blockId}:${name}`
+  const game = `O jogo do Estúdio da aula "${block.lessonTitle}"`
+  if (block.imageNames.includes(name))
+    return {
+      key,
+      // Trocar a imagem só é saída para o desenho: o modelo 3D entra apenas nos materiais.
+      message:
+        filler.kind === 'pinta'
+          ? `${game} já tem uma imagem chamada "${name}". Dê outro nome à vaga, ou escolha trocar a imagem.`
+          : `${game} já tem uma imagem chamada "${name}". Dê outro nome à vaga.`,
+    }
+  if ((block.modelNames ?? []).includes(name))
+    return {
+      key,
+      message: `${game} já tem um modelo 3D chamado "${name}". Dê outro nome à vaga.`,
+    }
+  return null
+}
+
+/**
  * Os problemas das vagas de arte de um curso, na ordem em que os blocos aparecem.
  *
  * ⚠️ As chaves NÃO dependem da ordem dos blocos (review de 29/10/2026): quem grava compara as
@@ -251,23 +282,15 @@ export function artSlotCourseIssues(blocks: readonly ArtSlotCourseBlock[]): ArtS
               `${game} troca uma imagem pela vaga "${slot.name}", mas quem a preenche é o modelo 3D ` +
               `da aula "${filler.lessonTitle}". Um modelo 3D entra nos materiais do jogo: escolha essa opção.`,
           })
-        else if ((block.modelNames ?? []).includes(slot.name))
-          issues.push({
-            key: `add-collision:${block.blockId}:${slot.name}`,
-            message:
-              `O jogo do Estúdio da aula "${block.lessonTitle}" já tem um modelo 3D chamado ` +
-              `"${slot.name}". Dê outro nome à vaga.`,
-          })
+        else {
+          const collision = addCollision(block, slot.name, filler)
+          if (collision) issues.push(collision)
+        }
         continue
       }
       if (slot.mode === 'add') {
-        if (block.imageNames.includes(slot.name))
-          issues.push({
-            key: `add-collision:${block.blockId}:${slot.name}`,
-            message:
-              `O jogo do Estúdio da aula "${block.lessonTitle}" já tem uma imagem chamada ` +
-              `"${slot.name}". Dê outro nome à vaga, ou escolha trocar a imagem.`,
-          })
+        const collision = addCollision(block, slot.name, filler)
+        if (collision) issues.push(collision)
         continue
       }
       const replaces = filler.slot.replaces

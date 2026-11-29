@@ -13,6 +13,7 @@ import {
   type SectionProgressView,
 } from '@sistemazero/core/learning'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio'
+import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { RevokeEntitlementService } from '../../src/application/revoke-entitlement/revoke-entitlement.service'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
@@ -20,14 +21,24 @@ const USER = '11111111-1111-1111-1111-111111111111'
 const OUTRO = '22222222-2222-2222-2222-222222222222'
 const REVISION = '12345678901234567890123456789012'
 const impressao = (letra: string) => `v1:${letra.repeat(64)}`
+const MODELO = sceneToJson(
+  createLessonSceneDocument({
+    start: { kind: 'template', templateId: 'nave' },
+    modelName: 'minha-nave',
+    id: 'modelo-da-aula',
+  }),
+)
 
 function setup(
   opts: {
     audience?: 'adult' | 'kids'
     personalizar?: LessonSection['completion']
     matricula?: { subscriptionId?: string; expiresAt?: Date }
+    /** O espaço de trabalho da fase: o Estúdio (padrão) ou um bloco de Molda (29/11/2026). */
+    ferramenta?: 'studio' | 'molda'
   } = {},
 ) {
+  const molda = opts.ferramenta === 'molda'
   let agora = new Date('2026-10-10T12:00:00.000Z')
   const env = buildApp({ now: agora })
   const audience = opts.audience ?? 'adult'
@@ -39,18 +50,32 @@ function setup(
   const fecho = randomUUID()
   const ids = { contar: randomUUID(), personalizar: randomUUID(), conclusao: randomUUID() }
   env.courses.blocks.push(
-    {
-      id: projeto,
-      lessonId,
-      kind: 'studio',
-      sortOrder: 0,
-      contentRevision: REVISION,
-      content: {
-        kind: 'studio',
-        purpose: 'submission',
-        initialProject: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION },
-      },
-    },
+    molda
+      ? {
+          id: projeto,
+          lessonId,
+          kind: 'molda',
+          sortOrder: 0,
+          contentRevision: REVISION,
+          content: {
+            kind: 'molda',
+            purpose: 'submission',
+            start: { kind: 'template', templateId: 'nave' },
+            modelName: 'minha-nave',
+          } as never,
+        }
+      : {
+          id: projeto,
+          lessonId,
+          kind: 'studio',
+          sortOrder: 0,
+          contentRevision: REVISION,
+          content: {
+            kind: 'studio',
+            purpose: 'submission',
+            initialProject: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION },
+          },
+        },
     {
       id: fecho,
       lessonId,
@@ -113,19 +138,26 @@ function setup(
     env.clockRef.now = agora
   }
   const enviar = (fingerprint?: string) =>
-    request(`/lessons/${lessonId}/blocks/${projeto}/studio-submission`, 'POST', {
-      project: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION, name: 'Meu jogo', files: {} },
-      ...(fingerprint ? { fingerprint } : {}),
-    })
+    molda
+      ? request(`/lessons/${lessonId}/blocks/${projeto}/molda-submission`, 'POST', {
+          scene: MODELO,
+          ...(fingerprint ? { fingerprint } : {}),
+        })
+      : request(`/lessons/${lessonId}/blocks/${projeto}/studio-submission`, 'POST', {
+          project: { formatVersion: STUDIO_PROJECT_FORMAT_VERSION, name: 'Meu jogo', files: {} },
+          ...(fingerprint ? { fingerprint } : {}),
+        })
+  const tool = molda ? 'lesson-molda' : 'lesson-studio'
+  const formatVersion = molda ? 2 : STUDIO_PROJECT_FORMAT_VERSION
   /** Reserva + confirma o rascunho do bloco (o PUT no R2 é do BFF; aqui não importa). */
   const guardarRascunho = async (fingerprint: string | undefined, user = USER) => {
     const reserva = await request(
-      `/creations/lesson-studio/${projeto}/upload`,
+      `/creations/${tool}/${projeto}/upload`,
       'POST',
       {
-        formatVersion: STUDIO_PROJECT_FORMAT_VERSION,
+        formatVersion,
         name: 'Meu jogo',
-        kind: 'classic',
+        kind: molda ? 'model' : 'classic',
         itemUpdatedAt: agora.toISOString(),
         bytes: 100,
         ...(fingerprint ? { fingerprint } : {}),
@@ -135,9 +167,9 @@ function setup(
     if (reserva.status !== 200) return reserva
     const { revision } = (await reserva.json()) as { revision: number }
     return request(
-      `/creations/lesson-studio/${projeto}/commit`,
+      `/creations/${tool}/${projeto}/commit`,
       'POST',
-      { revision, verifiedPartHashes: [], verifiedFormatVersion: STUDIO_PROJECT_FORMAT_VERSION },
+      { revision, verifiedPartHashes: [], verifiedFormatVersion: formatVersion },
       user,
     )
   }
@@ -417,5 +449,34 @@ describe('o critério "envio em dia"', () => {
     // Sem critério nenhum é questão de autoria, não de reenvio.
     const personalizar = await ctx.parte('personalizar')
     expect(personalizar?.pendingItems.some((i) => i.kind === 'submission-outdated')).toBe(false)
+  })
+})
+
+describe('o critério "envio em dia" com um bloco de Molda (29/11/2026)', () => {
+  test('sem envio a parte pede o modelo 3D; o rascunho `lesson-molda` mais novo pede reenvio', async () => {
+    const ctx = setup({ ferramenta: 'molda' })
+    // Nada enviado: a parte da entrega pede o modelo, com a pendência do Molda; as seguintes travam.
+    expect((await ctx.parte('contar'))?.pendingItems).toEqual([
+      { kind: 'MOLDA_GATE_NOT_SUBMITTED', text: 'Envie seu modelo 3D para o professor' },
+    ])
+    expect((await ctx.parte('personalizar'))?.pendingItems[0]?.kind).toBe('locked')
+    expect((await ctx.enviar(impressao('a'))).status).toBe(200)
+    ctx.avancar(1)
+    expect((await ctx.guardarRascunho(impressao('a'))).status).toBe(200)
+    expect((await ctx.parte('personalizar'))?.status).toBe('completed')
+    // Mudou o modelo depois de enviar (o rascunho do bloco subiu com outra impressão).
+    ctx.avancar(1)
+    expect((await ctx.guardarRascunho(impressao('b'))).status).toBe(200)
+    expect((await ctx.parte('personalizar'))?.pendingItems).toEqual([
+      {
+        kind: 'submission-outdated',
+        text: 'Você mudou o modelo 3D depois de enviar. Envie de novo',
+      },
+    ])
+    expect((await ctx.navegar('conclusao')).status).toBe(423)
+    ctx.avancar(1)
+    expect((await ctx.enviar(impressao('b'))).status).toBe(200)
+    expect((await ctx.parte('personalizar'))?.status).toBe('completed')
+    expect((await ctx.navegar('conclusao')).status).toBe(200)
   })
 })

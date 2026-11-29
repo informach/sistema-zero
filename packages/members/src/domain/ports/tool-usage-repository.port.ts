@@ -37,6 +37,6 @@ export interface ToolUsageRepository {
   ): Promise<Map<string, LearnerCreationsUsage>>
   submissionsUsageByUsers(
     userIds: string[],
-    kind: 'studio' | 'pinta',
+    kind: 'studio' | 'pinta' | 'molda',
   ): Promise<Map<string, LearnerDeliveriesUsage>>
 }

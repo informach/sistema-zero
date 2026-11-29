@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import {
   createDbConnection,
@@ -29,6 +30,15 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
   const studioBlockId = randomUUID()
   const pintaBlockId = randomUUID()
   const quizBlockId = randomUUID()
+  const moldaBlockId = randomUUID()
+  const apertadoBlockId = randomUUID()
+  const moldaProject = sceneToJson(
+    createLessonSceneDocument({
+      start: { kind: 'template', templateId: 'nave' },
+      modelName: 'minha-nave',
+      id: 'modelo-recuperado',
+    }),
+  )
   const crianca = randomUUID()
   const responsavel = randomUUID()
   const project = { name: 'Projeto da aula', files: { 'index.html': '<p>oi</p>', 'script.js': '' } }
@@ -149,7 +159,9 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     await conn.sql`insert into members.lesson_blocks (id, lesson_id, kind, sort_order, content)
       values (${studioBlockId}, ${lessonId}, 'studio', 0, '{"kind":"studio"}'::jsonb),
              (${pintaBlockId}, ${lessonId}, 'pinta', 1, '{"kind":"pinta"}'::jsonb),
-             (${quizBlockId}, ${lessonId}, 'quiz', 2, '{"kind":"quiz"}'::jsonb)`
+             (${quizBlockId}, ${lessonId}, 'quiz', 2, '{"kind":"quiz"}'::jsonb),
+             (${moldaBlockId}, ${lessonId}, 'molda', 3, '{"kind":"molda"}'::jsonb),
+             (${apertadoBlockId}, ${lessonId}, 'molda', 4, '{"kind":"molda","maxTriangles":4}'::jsonb)`
   })
 
   const item = (extra: Record<string, unknown> = {}) => ({
@@ -203,6 +215,32 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     const [row] =
       await conn.sql`select project from members.studio_submissions where block_id = ${pintaBlockId}`
     expect((row as { project: unknown }).project).toEqual(pintaProject)
+  })
+
+  test('restaura uma entrega Molda no JSON canônico, com o teto de triângulos do bloco', async () => {
+    const result = await restoreStudioSubmissions(
+      conn.sql,
+      [
+        item({ blockId: moldaBlockId, project: moldaProject, source: 'molda' }),
+        item({ blockId: apertadoBlockId, project: moldaProject, source: 'apertado' }),
+        item({
+          blockId: moldaBlockId,
+          userId: randomUUID(),
+          project: { ...moldaProject, nodes: 'x' },
+          source: 'torto',
+        }),
+      ],
+      { dryRun: false, newId: randomUUID },
+    )
+    expect(result.inserted.map((r) => r.source)).toEqual(['molda'])
+    expect(result.skipped.map((r) => [r.source, r.reason])).toEqual([
+      ['apertado', 'modelo passa de 4 triângulos, o limite do bloco'],
+      ['torto', 'project não é um modelo válido do Molda'],
+    ])
+    const [row] =
+      await conn.sql`select project from members.studio_submissions where block_id = ${moldaBlockId}`
+    // jsonb reordena as chaves: compara o valor (o JSON tira o sinal do zero, como o banco).
+    expect((row as { project: unknown }).project).toEqual(JSON.parse(JSON.stringify(moldaProject)))
   })
 
   test('🚨 NUNCA sobrescreve uma entrega viva (a criança que reenviou vence)', async () => {
@@ -265,7 +303,7 @@ describe.skipIf(!testDatabaseUrl)('restauração de entregas apagadas (Postgres 
     expect(result.inserted.map((r) => r.source)).toEqual(['bom'])
     expect(result.skipped.map((r) => [r.source, r.reason])).toEqual([
       ['sumido', 'bloco não existe'],
-      ['quiz', 'bloco é quiz, não studio/pinta'],
+      ['quiz', 'bloco é quiz, não studio/pinta/molda'],
       ['torto', 'project não é um objeto com `files`'],
     ])
     const [count] = await conn.sql`select count(*)::int as n from members.studio_submissions`

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { MOLDA_TOOL_FAMILIES } from '../core/toolFamilies'
+import { SceneValidationError } from '../scene/validation'
 import { MOLDA_TEMPLATES } from '../templates/catalog'
 import {
   createLessonSceneDocument,
@@ -34,6 +35,51 @@ describe('documento do bloco de Molda', () => {
     expect(() =>
       createLessonSceneDocument({ start: { kind: 'empty' }, modelName: 'a', id: 'com:dois' }),
     ).toThrow()
+  })
+
+  test('id inválido lança SceneValidationError com a frase', () => {
+    let error: unknown
+    try {
+      createLessonSceneDocument({ start: { kind: 'empty' }, modelName: 'a', id: 'com:dois' })
+    } catch (caught) {
+      error = caught
+    }
+    expect(error).toBeInstanceOf(SceneValidationError)
+    expect((error as Error).message).toBe('Identificador de criação inválido.')
+  })
+
+  test('com id, o começo de um modelo pronto é o MESMO em qualquer aparelho (só as datas mudam)', () => {
+    const semDatas = (id: string, templateId: string) => {
+      const {
+        createdAt: _c,
+        updatedAt: _u,
+        ...rest
+      } = sceneToJson(
+        createLessonSceneDocument({ start: { kind: 'template', templateId }, modelName: 'm', id }),
+      )
+      return JSON.stringify(rest)
+    }
+    for (const templateId of MOLDA_TEMPLATE_IDS) {
+      const um = semDatas('aula-bloco-1', templateId)
+      expect(semDatas('aula-bloco-1', templateId)).toBe(um)
+      // Outro bloco, outras peças; e o resultado continua um documento válido.
+      expect(semDatas('aula-bloco-2', templateId)).not.toBe(um)
+      const inteiro = createLessonSceneDocument({
+        start: { kind: 'template', templateId },
+        modelName: 'm',
+        id: 'aula-bloco-1',
+      })
+      expect(readSceneDocument(sceneToJson(inteiro)).status).toBe('valid')
+    }
+    // Sem id, as peças nascem novas a cada vez.
+    const nave = () =>
+      sceneToJson(
+        createLessonSceneDocument({
+          start: { kind: 'template', templateId: 'nave' },
+          modelName: 'm',
+        }),
+      ).nodes.map((node) => node.id)
+    expect(nave()).not.toEqual(nave())
   })
 
   test('todo modelo pronto do catálogo serve de começo', () => {

@@ -382,6 +382,24 @@ describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () =>
     ).toContain('O modelo 3D precisa vir antes do jogo')
   })
 
+  test('em modo materiais a vaga colide com o material de qualquer tipo → 409', async () => {
+    // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente:
+    // o modelo com o nome de uma imagem (ou o desenho com o de um modelo) sumiria calado.
+    const { app } = buildApp()
+    const { aulas } = await curso(app)
+    await publicar(app, aulas[0].id, molda('farol'))
+    const modeloContraImagem = await conflito(
+      await publicar(app, aulas[1].id, jogo3d([{ name: 'farol', mode: 'add' }])),
+    )
+    expect(modeloContraImagem).toContain('já tem uma imagem chamada "farol"')
+    expect(modeloContraImagem).not.toContain('trocar a imagem')
+
+    await publicar(app, aulas[0].id, pinta({ name: 'nave' }))
+    expect(
+      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
+    ).toContain('já tem um modelo 3D chamado "nave"')
+  })
+
   test('um desenho e um modelo não preenchem a mesma vaga', async () => {
     const { app } = buildApp()
     const { aulas } = await curso(app)

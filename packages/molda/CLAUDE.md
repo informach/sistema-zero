@@ -13,28 +13,56 @@ modelo, a faixa de ferramentas e o teto de triângulos; o documento nasce no nav
   `sceneFromJson` (doc ou `null`), `sceneToJson`, `sceneToJsonText`, `sceneTriangleCount` (o
   `indexSceneDocument(...).triangleCount`, espelhos incluídos), `createLessonSceneDocument({start,
   modelName, id?})` (envolve o `createSceneProject`; `id` fixa a identidade para o host reabrir o
-  MESMO rascunho por bloco + perfil), `MOLDA_TEMPLATE_IDS`/`isMoldaTemplateId`,
-  `MOLDA_LESSON_TOOL_TIERS` (= `MOLDA_TOOL_BANDS`, cumulativas) e `moldaLessonToolFamilies(tier)`,
-  `MOLDA_MAX_TRIANGLES`. ⚠️ Igualdade depois do JSON é pelo TEXTO: o zero com sinal volta `+0`.
+  MESMO rascunho por bloco + perfil; id inválido lança `SceneValidationError`, reexportado),
+  `MOLDA_TEMPLATE_IDS`/`isMoldaTemplateId`, `MOLDA_LESSON_TOOL_TIERS` (= `MOLDA_TOOL_BANDS`,
+  cumulativas) e `moldaLessonToolFamilies(tier)`, `MOLDA_MAX_TRIANGLES`. ⚠️ Igualdade depois do
+  JSON é pelo TEXTO: o zero com sinal volta `+0`.
+  ⭐ Com `id`, o começo é DETERMINÍSTICO (review de 29/11/2026): todo UUID que o molde gera (peças,
+  `geometry:<peça>`, `material:<peça>`) é trocado por um derivado do `id` (FNV-1a, na ordem em que
+  aparece), então o mesmo bloco começa igual em qualquer aparelho e a `moldaContentFingerprint`
+  bate. Só `createdAt`/`updatedAt` são do relógio. Sem `id`, tudo nasce novo.
 - **`@sistemazero/molda/lesson`** (`src/lesson/MoldaLesson.tsx`, React; reexporta o puro):
   `<MoldaLesson initialDocument namespace allowTools? toolAccess? maxTriangles? readOnly? onChange?
-  theme? viewportFactory? handleRef?>`. Banco PRÓPRIO por bloco + perfil
+  onUnreadableDraft? theme? viewportFactory? handleRef?>`. Banco PRÓPRIO por bloco + perfil
   (`getMoldaGenerationStore(namespace)`), isolado da galeria. Semeadura CONDICIONAL (o que o banco
-  já tem vence o `initialDocument`; lápide é restaurada). `initialDocument` é lido uma vez e saneado
-  na borda (`null` vira recado de autoria, falha do banco vira "recarregue"). Monta o
-  `SceneWorkshopHost` com `exitable={false}` (sem "Meus projetos" e sem a volta à lista) e
-  `onEditorChange`. `onChange` só em revisão SALVA (identidade do `savedAsset`, nunca ao abrir).
-  `MoldaLessonHandle`: `getDocument()` (vivo) e `flush()` → `{document, json} | null` (`null` =
-  não confirmou; não enviar). `allowTools` corta pelas faixas e cruza com o `toolAccess` do host;
-  `readOnly` = todas as famílias trancadas (a trava de autoria, não um visualizador). O contador
-  "N de M triângulos" e o aviso de teto ficam acima da oficina; quem recusa é o servidor.
+  já tem vence o `initialDocument`; lápide é restaurada). `initialDocument` e `readOnly` são lidos
+  uma vez (remonte com `key`); o documento é saneado na borda (`null` vira recado de autoria, falha
+  do banco vira "recarregue"). Monta o `SceneWorkshopHost` com `exitable={false}` (sem "Meus
+  projetos" e sem a volta à lista) e `onEditorChange`.
+  - **`onChange`** só em revisão SALVA que mudou o CONTEÚDO (`lessonContentChanged`, o
+    `sameSceneContent` raso: ignora `thumb` e `updatedAt`). A miniatura que a oficina refaz ~700 ms
+    depois de abrir é salva sozinha e mudava o `savedAsset`: antes do review ela disparava o
+    `onChange` (e um rascunho novo na conta) a cada abertura.
+  - `MoldaLessonHandle`: `getDocument()` (vivo; `null` quando o `initialDocument` não abre, nunca a
+    entrada crua) e `flush()` → `{document, json} | null` (`null` = não confirmou ou `readOnly`;
+    não enviar).
+  - **`readOnly`** (só olhar a entrega): mostra o `initialDocument`, NUNCA o rascunho do banco do
+    bloco. Não semeia nem grava no banco do bloco: abre de um banco à parte
+    (`moldaLessonViewNamespace(namespace)` = `<namespace>-olhar`, sobrescrito a cada abertura com
+    `force`; a miniatura que a oficina salva fica só nele). Todas as famílias trancadas e o NOME
+    também (`SceneProjectNameLock` em volta da oficina: o cabeçalho mostra o nome sem o lápis);
+    `onChange` não dispara.
+  - **Registro ilegível no banco do bloco** (`unsupported` = gravado por um Molda mais novo;
+    `invalid` = com defeito): recado próprio (`COPY.lesson.newerDraft`/`brokenDraft`,
+    `data-molda-lesson-error`), nada é apagado, e `onUnreadableDraft(reason)` avisa o host.
+  - `allowTools` corta pelas faixas e cruza com o `toolAccess` do host. O contador "N de M
+    triângulos" e o aviso de teto ficam acima da oficina; quem recusa é o servidor.
 - `SceneWorkshopHost` ganhou `exitable?` (default `true`) e `onEditorChange?`.
-- `./lesson` também exporta `readLessonSceneDraft(namespace, id)` e
-  `replaceLessonSceneDraft(namespace, document)` (`src/lesson/lessonStore.ts`): o host (rascunho da
-  conta, "outra versão") lê e troca o modelo do banco do bloco. ⚠️ Só com o `<MoldaLesson>` daquele
-  banco desmontado. Teste: `lesson/lessonStore.test.ts`.
+- `./lesson` também exporta (`src/lesson/lessonStore.ts`) `readLessonSceneDraft(namespace, id)`
+  (doc ou `null`), `inspectLessonSceneDraft(namespace, id)` → `{status: 'active', document} |
+  {status: 'missing' | 'deleted'} | {status: 'unreadable', reason: 'unsupported' | 'invalid'}` e
+  `replaceLessonSceneDraft(namespace, document, {force?})`: o host (rascunho da conta, "outra
+  versão") lê e troca o modelo do banco do bloco. Sem `force`, um registro ilegível faz LANÇAR
+  (não apaga o que não entende). ⭐ **Recomeçar** (para o member-shell ligar a um botão): desmontar
+  o `<MoldaLesson>`, `replaceLessonSceneDraft(namespace, createLessonSceneDocument({start,
+  modelName, id}), {force: true})` e remontar com `key` nova. `force` com registro ilegível LIMPA o
+  banco do bloco inteiro (todas as chaves numa transação: ele é só daquele bloco + perfil, e o registro
+  torto pode prender pixels e pontos de recuperação que nenhuma conferência certifica); com
+  registro legível troca como sem `force`. ⚠️ Tudo isso só com o `<MoldaLesson>` daquele banco
+  desmontado. Teste: `lesson/lessonStore.test.ts`.
 - Testes: `lesson/sceneDocument.test.ts`, `lesson/MoldaLesson.test.tsx` (fake-indexeddb, sem
-  WebGL) e `lesson/core-conformance.test.ts` (as cópias do core, lidas por caminho relativo).
+  WebGL: o `onChange` que ignora a miniatura é conferido na `lessonContentChanged`) e
+  `lesson/core-conformance.test.ts` (as cópias do core, lidas por caminho relativo).
   `src/lesson` está no lote `test:3`.
 
 ## Modelo com MOLDE pedido pelo host (28/10/2026, o Arquipélago)

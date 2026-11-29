@@ -280,6 +280,34 @@ describe('vaga de arte do bloco de Molda (modelo 3D)', () => {
     ).toEqual(['add-collision:s:nave'])
   })
 
+  it('em modo add, a vaga colide com o material de qualquer tipo (Molda × imagem, Pinta × modelo)', () => {
+    // O member-shell procura o material pelo nome em todos os tipos e pula o tipo diferente.
+    const moldaContraImagem = artSlotCourseIssues([
+      modelo('m', [0, 1], 'farol'),
+      { ...jogo3d('s', [0, 2], [{ name: 'farol', mode: 'add' }]), imageNames: ['farol'] },
+    ] as ArtSlotCourseBlock[])
+    expect(moldaContraImagem.map((i) => i.key)).toEqual(['add-collision:s:farol'])
+    expect(moldaContraImagem[0]?.message).toContain('já tem uma imagem chamada "farol"')
+    // O modelo 3D não troca imagem: a frase não oferece essa saída.
+    expect(moldaContraImagem[0]?.message).not.toContain('trocar a imagem')
+    const pintaContraModelo = artSlotCourseIssues([
+      desenho('p', [0, 1], { name: 'nave' }),
+      jogo3d('s', [0, 2], [{ name: 'nave', mode: 'add' }], ['nave']),
+    ])
+    expect(pintaContraModelo.map((i) => i.key)).toEqual(['add-collision:s:nave'])
+    expect(pintaContraModelo[0]?.message).toContain('já tem um modelo 3D chamado "nave"')
+    // Em modo replace o desenho não entra com o nome da vaga: o modelo homônimo não colide.
+    expect(
+      chaves([
+        desenho('p', [0, 1], { name: 'nave', replaces: 'farol' }),
+        {
+          ...jogo3d('s', [0, 2], [{ name: 'nave', mode: 'replace' }], ['nave']),
+          imageNames: ['farol'],
+        },
+      ] as ArtSlotCourseBlock[]),
+    ).toEqual([])
+  })
+
   it('ordem, publicação e repetição valem também entre Pinta e Molda', () => {
     expect(
       chaves([

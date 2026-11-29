@@ -1,10 +1,28 @@
-import { useRef, useState } from 'react'
+import { createContext, type ReactNode, useContext, useRef, useState } from 'react'
 import { normalizeAssetName } from '../../../core/names'
 import type { MoldaSceneDocument } from '../../../scene/document'
 import type { EditorStore } from '../../../state/editorStore'
 import { useOptionalMoldaApp } from '../../appContext'
 import { Button } from '../../ui/Button'
 import { Box, Pencil } from '../../ui/icons'
+
+/**
+ * Trava o nome da criação (o bloco de aula em `readOnly`): o cabeçalho mostra o nome sem o lápis
+ * e sem o formulário de renomear. Fora dela, nada muda.
+ */
+const ProjectNameLockContext = createContext(false)
+
+export function SceneProjectNameLock({
+  locked,
+  children,
+}: {
+  locked: boolean
+  children: ReactNode
+}) {
+  return (
+    <ProjectNameLockContext.Provider value={locked}>{children}</ProjectNameLockContext.Provider>
+  )
+}
 
 export function SceneProjectName({
   name,
@@ -18,6 +36,21 @@ export function SceneProjectName({
   const app = useOptionalMoldaApp()
   const disclosure = useRef<HTMLDetailsElement>(null)
   const [error, setError] = useState<string | null>(null)
+  const locked = useContext(ProjectNameLockContext)
+  if (locked)
+    return (
+      <div
+        data-molda-name-locked=""
+        className="mld-display flex min-h-11 min-w-0 shrink items-center gap-2 px-1.5 text-[1.0625rem]"
+      >
+        <Box aria-hidden="true" className="size-[1.125rem] shrink-0 text-mld-accent" />
+        <h1 tabIndex={-1} className="flex min-w-0 items-center gap-1">
+          <span className="truncate" title={name}>
+            {name}
+          </span>
+        </h1>
+      </div>
+    )
   return (
     <details ref={disclosure} className="relative min-w-0 shrink">
       {/* O cubo do Molda, o nome e o lápis, como nos prints: o nome cede com reticências. */}
