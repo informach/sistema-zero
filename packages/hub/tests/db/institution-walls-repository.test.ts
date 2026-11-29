@@ -123,7 +123,7 @@ describe.skipIf(!databaseUrl)('mural de cada instituição (PostgreSQL)', () => 
       ['mural-dos-criadores', 'kids'],
       ['mural-dos-criadores-adulto', 'adult'],
       ['clube-dos-criadores', 'kids'],
-    ])
+    ] as const)
       await connection.sql`
         insert into hub.spaces (id, slug, name, audience, access_config, created_at, updated_at)
         values (${randomUUID()}, ${slug}, ${slug}, ${audience}, ${JSON.stringify(access)}::jsonb,
@@ -263,17 +263,18 @@ describe.skipIf(!databaseUrl)('mural de cada instituição (PostgreSQL)', () => 
       version: ++version,
     })
     const partner = await read.findActiveSpaceBySlug(institutionWallSlug(partnerId))
+    if (!partner) throw new Error('parceira não nasceu')
     const rows = await connection.db
       .select()
       .from(wallParticipants)
-      .where(eq(wallParticipants.spaceId, partner?.id ?? ''))
+      .where(eq(wallParticipants.spaceId, partner.id))
     expect(rows).toEqual([])
     // A lista geral nunca mostra mural de instituição; a lista das instituições, sim.
     const general = await read.listActiveSpaces('kids')
     expect(general.some((s) => s.institution !== null)).toBe(false)
     expect(
       (await read.listInstitutionWalls([clinicId, partnerId])).map((s) => s.slug).sort(),
-    ).toEqual([clinic.slug, partner?.slug].sort())
+    ).toEqual([clinic.slug, partner.slug].sort())
   }, 60_000)
 
   async function schoolWall() {

@@ -125,13 +125,14 @@ describe('a instituição tira do ar o que está no próprio mural', () => {
 
   test('sessão de perfil, Kids, computador e suporte: 403', async () => {
     const links = `${schoolA.institutionId}:escola:professor`
-    for (const extra of [
+    const restrictedSessions: Record<string, string>[] = [
       { 'x-auth-account-id': randomUUID() },
       { 'x-auth-kids-context': 'student' },
       { 'x-auth-desktop-device-id': randomUUID() },
       { 'x-auth-impersonator-id': randomUUID() },
       { 'x-auth-user-status': 'suspended' },
-    ]) {
+    ]
+    for (const extra of restrictedSessions) {
       const res = await hide(schoolA.institutionId, 'threads', threadA, staff(links, extra))
       expect(res.status).toBe(403)
     }
