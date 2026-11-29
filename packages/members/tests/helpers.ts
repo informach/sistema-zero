@@ -994,7 +994,7 @@ export function buildApp(
         purgeForUser: async () => {},
         isFenced: async () => false,
       }),
-      accessCheck: new AccessCheckService(entitlements, clock),
+      accessCheck: new AccessCheckService(entitlements, clock, parentControls),
       profileAllowance: new GetProfileAllowanceService(
         entitlements,
         clock,

@@ -37,6 +37,12 @@ export const PARENT_DAILY_LIMIT = Object.freeze({ min: 15, max: 720, step: 15 })
 /** Quantos minutos antes do fim a criança é avisada. */
 export const PARENT_LIMIT_WARNING_MINUTES = 5
 
+/**
+ * A tela neutra do Clube quando os pais desligaram a chave `clube` (lote 17, regra adotada 71): o
+ * hub devolve o teaser com `lockReason: 'parent'` e a página mostra esta frase, sem compra.
+ */
+export const CLUBE_OFF_BY_PARENT_MESSAGE = 'O Clube dos Criadores está desligado para você agora.'
+
 const BOOLEAN_KEYS = ['aiChat', 'streak', 'clube', 'ranking', 'limitWarning'] as const
 
 export function isParentDailyLimit(value: unknown): value is number | null {

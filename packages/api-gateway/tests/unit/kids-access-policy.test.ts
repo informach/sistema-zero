@@ -84,6 +84,53 @@ describe('áreas separadas no servidor', () => {
     }
     expect(kidsMayAccess(student, '/hub/admin/appeals', 'GET', 'crianca')).toBe(false)
   })
+  test('lote 17: a criança lê os murais e troca o jogo de mural; não modera nem sincroniza', () => {
+    const instituicao = crypto.randomUUID()
+    const alvo = crypto.randomUUID()
+    expect(kidsMayAccess(student, '/hub/my-walls', 'GET', 'crianca')).toBe(true)
+    expect(kidsMayAccess(student, '/hub/internal/showcase-move', 'POST', 'crianca')).toBe(true)
+    expect(kidsMayAccess(student, '/hub/internal/showcase-move', 'GET', 'crianca')).toBe(false)
+    expect(kidsMayAccess(student, '/hub/internal/showcase-move/x', 'POST', 'crianca')).toBe(false)
+    expect(kidsMayAccess(student, `/hub/spaces/mural-${instituicao}`, 'GET', 'crianca')).toBe(true)
+    for (const path of [
+      `/hub/institution/${instituicao}/threads/${alvo}/hide`,
+      `/hub/institution/${instituicao}/comments/${alvo}/hide`,
+      `/HUB/INSTITUTION/${instituicao}/threads/${alvo}/hide`,
+      `/hub//institution/${instituicao}/comments/${alvo}/hide`,
+      `/hub/institution%2F${instituicao}/threads/${alvo}/hide`,
+      '/hub/institution',
+      `/hub/internal/institution-walls/${instituicao}`,
+    ]) {
+      for (const method of ['GET', 'POST', 'PUT']) {
+        expect({ path, method, ok: kidsMayAccess(student, path, method, 'crianca') }).toEqual({
+          path,
+          method,
+          ok: false,
+        })
+        expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+      }
+    }
+    // O responsável segue sem nada de `/hub/*`, inclusive os murais.
+    for (const [path, method] of [
+      ['/hub/my-walls', 'GET'],
+      ['/hub/internal/showcase-move', 'POST'],
+    ] as const)
+      expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+  })
+  test('lote 17: o responsável autoriza o mural da clínica na inscrição; a criança não', () => {
+    const inscricao = crypto.randomUUID()
+    const caminho = `/institutions/enrollments/${inscricao}/mural`
+    expect(kidsMayAccess(parent, caminho, 'POST', 'pai')).toBe(true)
+    expect(kidsMayAccess(parent, caminho, 'GET', 'pai')).toBe(false)
+    expect(kidsMayAccess(student, caminho, 'POST', 'crianca')).toBe(false)
+    expect(kidsMayAccess(parent, '/institutions/enrollments/nao-e-uuid/mural', 'POST', 'pai')).toBe(
+      false,
+    )
+    expect(kidsMayAccess(parent, `${caminho}/x`, 'POST', 'pai')).toBe(false)
+    expect(kidsMayAccess(parent, `/institutions/space/${inscricao}/mural`, 'POST', 'pai')).toBe(
+      false,
+    )
+  })
   test('preserva perfil público e publicação no Mural, sem abrir outras rotas internas', () => {
     const publicProfile = `/auth/internal/profiles/${crypto.randomUUID()}/public`
     expect(kidsMayAccess(student, publicProfile, 'GET', 'andre')).toBe(true)

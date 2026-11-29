@@ -252,11 +252,11 @@ export const minhaPecaAula2: MinhaPecaAula = {
         prompt:
           'A peça começa em `x 4, y 2, z -3` e cai com a gravidade até a base. Se você trocar o **y** por **5** e rodar de novo, o que acontece?',
         choices: [
-          { id: 'a', label: 'A peça fica no ar, flutuando acima da base.' },
-          { id: 'b', label: 'A peça começa mais alto e cai até ficar em cima da base.' },
+          { id: 'a', label: 'A peça começa mais alto e cai até ficar em cima da base.' },
+          { id: 'b', label: 'A peça fica no ar, flutuando acima da base.' },
           { id: 'c', label: 'A peça fica maior.' },
         ],
-        correctChoiceIds: ['b'],
+        correctChoiceIds: ['a'],
         explanation:
           'O y é a altura de onde a peça começa. Com 5, ela começa mais alto, e a gravidade puxa a peça para baixo até ela encostar na base, o chão dela. Sem a gravidade, ela ficaria no ar.',
       },

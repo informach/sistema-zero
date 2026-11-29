@@ -40,3 +40,10 @@ export async function withSessionAdvisoryLock(
  * usa este número (conferido com `git grep`).
  */
 export const COURTESY_CYCLE_LOCK_KEY = '1616000000000016'
+
+/**
+ * A chave do ciclo da sincronização do mural (lote 17): empurrar ao hub as instituições com o
+ * pedido pendente. Diferente da do ciclo da cortesia (os dois ciclos rodam ao mesmo tempo sem se
+ * esperar). Nenhuma outra trava do monorepo usa este número (conferido com `git grep`).
+ */
+export const MURAL_SYNC_LOCK_KEY = '1717000000000017'

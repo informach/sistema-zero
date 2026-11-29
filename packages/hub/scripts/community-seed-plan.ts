@@ -1,15 +1,27 @@
 import type { Channel, Space } from '../src/domain/space/space'
 
-export type SeedSpace = Omit<Space, 'id' | 'version' | 'createdAt' | 'updatedAt' | 'sortOrder'> & {
+/**
+ * O seed nunca cria mural de instituição (esse nasce pela sincronização, lote 17): a definição não
+ * tem a instituição nem o segmento do canal. A marca `wallKind` vai junto (o Mural dos Criadores).
+ */
+export type SeedSpace = Omit<
+  Space,
+  'id' | 'version' | 'createdAt' | 'updatedAt' | 'sortOrder' | 'institution'
+> & {
   sortOrder?: number
 }
 export type SeedChannel = Omit<
   Channel,
-  'id' | 'version' | 'spaceId' | 'createdAt' | 'updatedAt' | 'sortOrder'
+  'id' | 'version' | 'spaceId' | 'createdAt' | 'updatedAt' | 'sortOrder' | 'segment'
 > & { sortOrder?: number }
 type Definition = { space: SeedSpace; channels: readonly SeedChannel[] }
 
-function space(slug: string, name: string, description: string): SeedSpace {
+function space(
+  slug: string,
+  name: string,
+  description: string,
+  wallKind: SeedSpace['wallKind'] = null,
+): SeedSpace {
   return {
     slug,
     name,
@@ -21,6 +33,7 @@ function space(slug: string, name: string, description: string): SeedSpace {
     teaserWhenLocked: true,
     sortOrder: 0,
     status: 'active',
+    wallKind,
   }
 }
 function channel(
@@ -58,6 +71,8 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       'mural-dos-criadores',
       'Mural dos Criadores',
       'A vitrine dos projetos! Curta e comente o que os colegas criaram. 🎨',
+      // Lote 17: a marca do mural (o destino da vitrine Kids exige a marca).
+      'criadores',
     ),
     channels: [channel('parede', 'Parede', 'staff_only', 0)],
   },
@@ -79,6 +94,7 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       requiresApproval: false,
       teaserWhenLocked: true,
       status: 'active',
+      wallKind: 'criadores',
     },
     channels: [
       {
@@ -108,6 +124,7 @@ export const COMMUNITY_SEED_DEFINITIONS: readonly Definition[] = [
       requiresApproval: false,
       teaserWhenLocked: true,
       status: 'active',
+      wallKind: null,
     },
     channels: [
       channel('geral', 'Geral', 'members', 0),

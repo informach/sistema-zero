@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AccessConfig } from '../../src/domain/access/access-config'
 import { buildApp, jsonRequest, publishStudioRequest, studentHeaders } from '../helpers'
+import { createWall, kid, publishFree, seedCreatorsMural } from '../institution-walls'
 
 /**
  * Degrau da família (29/11/2026, Famílias e Escolas, lote 12): a conta com APENAS matrículas da
@@ -149,5 +150,81 @@ describe('Mural dos Criadores e o degrau da família (lote 12)', () => {
     }
     ctx.members.withoutFullPlan.add(accountId)
     expect((await publishLesson(child(accountId))).status).toBe(200)
+  })
+})
+
+describe('o degrau da família e o mural da escola (lote 17)', () => {
+  test('só com o plano pelo código: publica no mural da escola e segue recusada nos Criadores', async () => {
+    const ctx = buildApp()
+    await seedCreatorsMural(ctx)
+    const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
+    const child = kid(ctx, () => [{ i: school.institutionId, k: 'escola', r: 'aluno', g: 'ef7' }])
+    ctx.members.withoutFullPlan.add(child.accountId)
+    ctx.members.familyTiers.set(child.accountId, 'plano-pelo-codigo')
+
+    const inSchool = await publishFree(ctx, child.headers, school.slug)
+    expect(inSchool.status).toBe(200)
+    const blocked = await publishFree(ctx, child.headers, 'mural-dos-criadores')
+    expect(blocked.status).toBe(403)
+
+    // O menu da criança: o Mural dos Criadores fica "not-in-plan" e o da escola é o padrão.
+    const walls = await ctx.app.handle(
+      jsonRequest('GET', '/hub/my-walls', { headers: child.headers }),
+    )
+    expect(await walls.json()).toMatchObject({
+      creators: 'not-in-plan',
+      walls: [{ slug: school.slug, canPublish: true }],
+      defaultWall: school.slug,
+    })
+  })
+
+  test('quem tem o degrau publica nos Criadores como antes (e o padrão do Compartilhar é ele)', async () => {
+    const ctx = buildApp()
+    await seedCreatorsMural(ctx)
+    const school = await createWall(ctx, { kind: 'escola', name: 'Colégio Araucária' })
+    const child = kid(ctx, () => [{ i: school.institutionId, k: 'escola', r: 'aluno', g: 'ef7' }])
+    ctx.members.communitiesByUser.set(
+      child.accountId,
+      new Set(['estudio-completo', 'mural-dos-criadores']),
+    )
+    expect((await publishFree(ctx, child.headers, 'mural-dos-criadores')).status).toBe(200)
+    const walls = await ctx.app.handle(
+      jsonRequest('GET', '/hub/my-walls', { headers: child.headers }),
+    )
+    expect(await walls.json()).toMatchObject({
+      creators: 'open',
+      walls: [{ slug: 'mural-dos-criadores', canPublish: true }, { slug: school.slug }],
+      defaultWall: 'mural-dos-criadores',
+    })
+  })
+
+  test('um espaço Kids curado sem a marca do mural é recusado', async () => {
+    const ctx = buildApp()
+    const space = await ctx.repo.createSpace({
+      slug: 'vitrine-curada',
+      name: 'Vitrine curada',
+      description: null,
+      iconUrl: null,
+      audience: 'kids',
+      accessConfig: PUBLIC,
+      requiresApproval: true,
+      teaserWhenLocked: false,
+      status: 'active',
+    })
+    await ctx.repo.createChannel(space.id, {
+      slug: 'parede',
+      name: 'Parede',
+      topic: null,
+      accessConfig: null,
+      postingPolicy: 'staff_only',
+      requiresApproval: null,
+      status: 'active',
+    })
+    const child = kid(ctx, () => [])
+    const res = await publishFree(ctx, child.headers, 'vitrine-curada')
+    expect(res.status).toBe(403)
+    expect(((await res.json()) as { error: { message: string } }).error.message).toBe(
+      'Destino não é uma parede de vitrine',
+    )
   })
 })

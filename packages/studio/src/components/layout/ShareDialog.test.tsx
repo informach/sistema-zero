@@ -590,3 +590,213 @@ describe('ShareDialog: republicar atualiza o post do projeto', () => {
     expect(screen.queryByText('Outras formas de publicar')).toBeNull()
   })
 })
+
+describe('ShareDialog: onde publicar (lote 17)', () => {
+  afterEach(() => {
+    cleanup()
+    useProjectStore.setState({ project: null, isDirty: false, saveError: null })
+    setProjectStorageNamespace('')
+  })
+  const creators = {
+    id: 'mural-dos-criadores',
+    name: 'Mural dos Criadores',
+    audience: 'Com crianças do Brasil inteiro.',
+  }
+  const school = {
+    id: 'mural-0b6f2c1e-8d4a-4c3b-9a71-2f5e8d9c1a00',
+    name: 'Mural da escola',
+    audience: 'Só as turmas do Colégio Araucária veem.',
+  }
+  const publishButton = (name = 'Publicar') =>
+    screen.getByRole('button', { name }) as HTMLButtonElement
+  const radio = (name: RegExp) => screen.getByRole('radio', { name }) as HTMLInputElement
+
+  it('o id do Mural dos Criadores é o mesmo do core', async () => {
+    const { CREATORS_WALL_SLUG } = await import('@sistemazero/core/institutions')
+    const { STUDIO_CREATORS_WALL_ID } = await import('../../studio/share')
+    expect(STUDIO_CREATORS_WALL_ID).toBe(CREATORS_WALL_SLUG)
+  })
+
+  it('só o Mural dos Criadores: os títulos de hoje, sem escolha e o pedido sem wall', async () => {
+    seedProject()
+    const walls = mock(async () => ({ walls: [creators], defaultWall: creators.id }))
+    const adapter = makeAdapter({
+      walls,
+      presetDescription: 'Jogo da aula.',
+      presetCoverUrl: 'https://cover.test/a.png',
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await waitFor(() => expect(walls).toHaveBeenCalledTimes(1))
+    await screen.findByText('Compartilhar no Mural dos Criadores')
+    expect(screen.queryByText('Onde publicar')).toBeNull()
+    expect(screen.queryAllByRole('radio').length).toBe(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    await waitFor(() => expect(publishButton().disabled).toBe(false))
+    fireEvent.click(publishButton())
+    await screen.findByText('Seu projeto já está no Mural dos Criadores.')
+    expect('wall' in pubArg(adapter)).toBe(false)
+  })
+
+  it('dois murais: começa no padrão, a escolha troca o título e vai no publish', async () => {
+    seedProject()
+    const adapter = makeAdapter({
+      walls: mock(async () => ({ walls: [creators, school], defaultWall: creators.id })),
+      challenge: { key: 'm:2026-11', title: 'Desafio de novembro' },
+      presetDescription: 'Meu jogo.',
+      presetCoverUrl: 'https://cover.test/a.png',
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByText('Onde publicar')
+    expect(radio(/Mural dos Criadores/).checked).toBe(true)
+    expect(radio(/Mural da escola/).checked).toBe(false)
+    expect(screen.getByText('Só as turmas do Colégio Araucária veem.')).toBeTruthy()
+    expect(screen.getByRole('checkbox', { name: /Desafio de novembro/ })).toBeTruthy()
+
+    fireEvent.click(radio(/Mural da escola/))
+    await screen.findByText('Compartilhar no Mural da escola')
+    // O desafio do mês é da prateleira do Mural dos Criadores.
+    expect(screen.queryByRole('checkbox', { name: /Desafio de novembro/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    await waitFor(() => expect(publishButton().disabled).toBe(false))
+    fireEvent.click(publishButton())
+    await screen.findByText('Seu projeto já está no Mural da escola.')
+    expect(pubArg(adapter)).toMatchObject({ wall: school.id })
+    expect(pubArg(adapter).challengeKey).toBeUndefined()
+  })
+
+  it('dois murais com o post na escola: abre no mural do post de agora', async () => {
+    seedProject()
+    const adapter = makeAdapter({
+      walls: mock(async () => ({ walls: [creators, school], defaultWall: creators.id })),
+      status: mock(async () => ({
+        published: true,
+        playId: '11111111-1111-4111-8111-111111111111',
+        description: 'No mural da escola.',
+        coverUrl: 'https://cover.test/now.png',
+        unchanged: false,
+        wall: school.id,
+      })),
+      publish: mock(async () => ({ playUrl: '/jogar/x', updated: true })),
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByText('Atualizar no Mural da escola')
+    expect(radio(/Mural da escola/).checked).toBe(true)
+    expect(screen.queryByText(/um jogo fica em um mural só/)).toBeNull()
+    fireEvent.click(publishButton('Atualizar'))
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect(pubArg(adapter)).toMatchObject({ wall: school.id, keepCover: true })
+  })
+
+  it('trocar de mural: a nota, "Mudar de mural" e o jogo igual liberado', async () => {
+    seedProject()
+    const adapter = makeAdapter({
+      allowNewPost: true,
+      walls: mock(async () => ({ walls: [creators, school], defaultWall: creators.id })),
+      status: mock(async () => ({
+        published: true,
+        playId: '11111111-1111-4111-8111-111111111111',
+        description: 'Nos Criadores.',
+        coverUrl: 'https://cover.test/now.png',
+        unchanged: true,
+        wall: creators.id,
+      })),
+      publish: mock(async () => ({ playUrl: '/jogar/x', updated: true, moved: true })),
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByText('Atualizar no Mural dos Criadores')
+    // No mural de agora, o jogo igual segura o botão, como hoje.
+    await screen.findByText(/já está igual a este/)
+    expect(publishButton('Atualizar').disabled).toBe(true)
+
+    fireEvent.click(radio(/Mural da escola/))
+    await screen.findByText(
+      'Este jogo está no Mural dos Criadores. Publicar aqui leva o jogo para o Mural da escola: um jogo fica em um mural só. Os comentários e as reações de lá não vêm junto.',
+    )
+    expect(screen.queryByText(/já está igual a este/)).toBeNull()
+    // "Publicar como jogo novo" só vale no mural do post de agora.
+    expect(screen.queryByText('Outras formas de publicar')).toBeNull()
+    await waitFor(() => expect(publishButton('Mudar de mural').disabled).toBe(false))
+    fireEvent.click(publishButton('Mudar de mural'))
+    await screen.findByText('Seu jogo mudou de mural! 🎉')
+    expect(screen.getByText('O link de jogar continua o mesmo.')).toBeTruthy()
+    expect(pubArg(adapter)).toMatchObject({ wall: school.id, keepCover: true })
+  })
+
+  it('a troca que entrou sem a atualização do post mostra o aviso do host', async () => {
+    seedProject()
+    const notice =
+      'Seu jogo mudou de mural, mas a descrição e a capa novas não entraram agora. Tente de novo mais tarde.'
+    const adapter = makeAdapter({
+      walls: mock(async () => ({ walls: [creators, school], defaultWall: creators.id })),
+      status: mock(async () => ({
+        published: true,
+        playId: '11111111-1111-4111-8111-111111111111',
+        description: 'Nos Criadores.',
+        coverUrl: 'https://cover.test/now.png',
+        unchanged: true,
+        wall: creators.id,
+      })),
+      publish: mock(async () => ({ playUrl: '/jogar/x', updated: true, moved: true, notice })),
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByText('Atualizar no Mural dos Criadores')
+    fireEvent.click(radio(/Mural da escola/))
+    await waitFor(() => expect(publishButton('Mudar de mural').disabled).toBe(false))
+    fireEvent.click(publishButton('Mudar de mural'))
+    await screen.findByText('Seu jogo mudou de mural! 🎉')
+    expect(screen.getByText(notice)).toBeTruthy()
+  })
+
+  it('um mural só, da escola: o título e quem vê, e o pedido com o wall', async () => {
+    seedProject()
+    const adapter = makeAdapter({
+      walls: mock(async () => ({ walls: [school], defaultWall: school.id })),
+      presetDescription: 'Meu jogo.',
+      presetCoverUrl: 'https://cover.test/a.png',
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByText('Compartilhar no Mural da escola')
+    expect(screen.queryByText('Onde publicar')).toBeNull()
+    expect(screen.getByText('Só as turmas do Colégio Araucária veem.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    await waitFor(() => expect(publishButton().disabled).toBe(false))
+    fireEvent.click(publishButton())
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect(pubArg(adapter)).toMatchObject({ wall: school.id })
+  })
+
+  it('nenhum mural: o recado e o botão desligado', async () => {
+    seedProject()
+    const adapter = makeAdapter({
+      walls: mock(async () => ({ walls: [], defaultWall: null })),
+      presetDescription: 'Meu jogo.',
+      presetCoverUrl: 'https://cover.test/a.png',
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await screen.findByText('Ainda não há mural aberto para você publicar.')
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(publishButton().disabled).toBe(true)
+    expect(adapter.publish).not.toHaveBeenCalled()
+  })
+
+  it('a leitura dos murais falha: o diálogo é o de sempre e o pedido vai sem wall', async () => {
+    seedProject()
+    const walls = mock(async () => {
+      throw new Error('fora do ar')
+    })
+    const adapter = makeAdapter({
+      walls,
+      presetDescription: 'Meu jogo.',
+      presetCoverUrl: 'https://cover.test/a.png',
+    })
+    render(<ShareDialog open onClose={() => {}} adapter={adapter} />)
+    await waitFor(() => expect(walls).toHaveBeenCalledTimes(1))
+    await screen.findByText('Compartilhar no Mural dos Criadores')
+    fireEvent.click(screen.getByRole('button', { name: 'Usar a capa da aventura' }))
+    await waitFor(() => expect(publishButton().disabled).toBe(false))
+    fireEvent.click(publishButton())
+    await waitFor(() => expect(adapter.publish).toHaveBeenCalledTimes(1))
+    expect('wall' in pubArg(adapter)).toBe(false)
+  })
+})

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomBytes } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ENROLLMENT_AUTHORIZATION_VERSION } from '@sistemazero/core/institutions'
 import { sql } from 'drizzle-orm'
@@ -12,6 +13,7 @@ import {
   childRefForNewChild,
   InstitutionEnrollmentService,
 } from '../../src/application/institution-enrollment.service'
+import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { EnrollmentConflictError, type PendingEnrollmentPatch } from '../../src/domain/enrollment'
 import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
@@ -31,13 +33,18 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/enrollment.repository'
 import {
   DrizzleInvitationLookupRepository,
+  DrizzleMuralRepository,
+  DrizzleMuralTenantRepository,
   DrizzleStaffInstitutionRepository,
   DrizzleTenantInstitutionRepository,
+  markMuralSync,
+  muralTenantFactory,
   tenantRepositoryFactory,
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
 import {
   COURTESY_CYCLE_LOCK_KEY,
+  MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
 } from '../../src/infrastructure/persistence/drizzle/session-advisory-lock'
 import {
@@ -1574,5 +1581,286 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(parada?.renewalStoppedAt).not.toBeNull()
     expect(parada?.renewalStoppedBy).toBeNull()
     expect(await repo.stopRenewalBySystem(semente, new Date())).toBeNull()
+  })
+
+  // ── Lote 17: o interruptor do mural e a autorização da família ─────────────────────────────
+
+  /** O 0008 em uma transação só (o `SET ROLE` e o `RESET ROLE` na mesma conexão). */
+  async function rodar0008(): Promise<string> {
+    const file = path.join(
+      import.meta.dir,
+      '../../src/infrastructure/persistence/drizzle/migrations/0008_mural_rls.sql',
+    )
+    const statements = readFileSync(file, 'utf8')
+      .split('--> statement-breakpoint')
+      .map((statement) => statement.trim())
+      .filter((statement) => statement.length > 0)
+    return connection.sql.begin(async (tx) => {
+      for (const statement of statements) await tx.unsafe(statement)
+      const [row] = await tx<{ who: string }[]>`select current_user as who`
+      return row?.who ?? ''
+    })
+  }
+
+  /** Confirma a inscrição semeada (pelo papel da equipe), com o perfil e o vínculo. */
+  async function confirmarSemente(enrollmentId: string, profileId: string): Promise<void> {
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        update institutions.enrollments
+        set status = 'confirmada', profile_id = ${profileId}, auth_link_id = ${profileId},
+            child_ref = ${`profile:${profileId}`}, child_birth_date = null, confirmed_at = now()
+        where id = ${enrollmentId}`),
+    )
+  }
+
+  test('lote 17: o espaço B não muda o mural de A; o espaço A muda o próprio e não muda nome, situação nem tipo', async () => {
+    // As sementes: a escola A nasce ligada e a clínica B desligada (o padrão por tipo).
+    const staffMural = new DrizzleMuralRepository(connection.db)
+    expect((await staffMural.muralState(A))?.muralOn).toBe(true)
+    expect((await staffMural.muralState(B))?.muralOn).toBe(false)
+    // B tenta desligar o mural de A: a política não deixa ver a linha (nada atualizado).
+    const tocadas = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`update institutions.institutions set mural_on = false, mural_sync_requested_at = now() where id = ${A} returning id`,
+      ),
+    )
+    expect(tocadas.length).toBe(0)
+    expect((await staffMural.muralState(A))?.muralOn).toBe(true)
+    // Pelo repositório do espaço de B, só B muda (e marca a sincronização dele).
+    const antes = await staffMural.muralSnapshot(B)
+    const repoB = new DrizzleMuralTenantRepository(connection.db, B)
+    expect((await repoB.muralState())?.institutionId).toBe(B)
+    const ligou = await repoB.setMuralOn(true)
+    expect(ligou).toMatchObject({ changed: true, record: { institutionId: B, muralOn: true } })
+    expect(((await staffMural.muralSnapshot(B))?.version ?? 0) > (antes?.version ?? 0)).toBe(true)
+    expect((await repoB.setMuralOn(true))?.changed).toBe(false)
+    expect((await staffMural.muralState(A))?.muralOn).toBe(true)
+    // O espaço de A (escola) não liga nem desliga pelo repositório: só a clínica.
+    expect(
+      (await new DrizzleMuralTenantRepository(connection.db, A).setMuralOn(false))?.changed,
+    ).toBe(false)
+    // No papel do espaço de A, as colunas do interruptor mudam; nome, situação, tipo e a marca do
+    // hub não (permissão por coluna: 42501).
+    const proprias = await withInstitution(connection.db, A, (tx) =>
+      tx.execute(
+        sql`update institutions.institutions set mural_on = false, mural_sync_requested_at = now(), updated_at = now() returning id`,
+      ),
+    )
+    expect(proprias.length).toBe(1)
+    for (const statement of [
+      sql`update institutions.institutions set name = 'Escola Invadida'`,
+      sql`update institutions.institutions set status = 'encerrada'`,
+      sql`update institutions.institutions set kind = 'clinica'`,
+      sql`update institutions.institutions set mural_synced_at = now()`,
+    ]) {
+      expect(
+        await sqlState(() => withInstitution(connection.db, A, (tx) => tx.execute(statement))),
+      ).toBe('42501')
+    }
+    const escola = await staff.findInstitution(A)
+    expect({ name: escola?.name, status: escola?.status, kind: escola?.kind }).toEqual({
+      name: 'Escola A',
+      status: 'preparando',
+      kind: 'escola',
+    })
+  })
+
+  test('lote 17: prova por mutação: abrir a permissão de coluna derruba o caso do nome', async () => {
+    const mudarNome = () =>
+      withInstitution(connection.db, A, (tx) =>
+        tx.execute(sql`update institutions.institutions set name = 'Mudado' returning id`),
+      )
+    expect(await sqlState(mudarNome)).toBe('42501')
+    // Com o UPDATE do nome dado ao espaço (numa transação que volta atrás), o mesmo comando passa:
+    // é a permissão por coluna que segura o caso acima.
+    let mudou = -1
+    try {
+      await connection.sql.begin(async (tx) => {
+        await tx.unsafe('grant update (name) on institutions.institutions to institutions_tenant')
+        await tx`select set_config('app.institution_id', ${A}, true)`
+        await tx.unsafe('set local role institutions_tenant')
+        const rows = await tx`update institutions.institutions set name = 'Mudado' returning id`
+        mudou = rows.length
+        throw new Error('desfaz')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'desfaz') throw error
+    }
+    expect(mudou).toBe(1)
+    // A permissão voltou atrás com a transação.
+    expect(await sqlState(mudarNome)).toBe('42501')
+    expect((await staff.findInstitution(A))?.name).toBe('Escola A')
+  })
+
+  test('lote 17: o espaço B não lê nem muda a autorização de A; o CHECK recusa fora de confirmada', async () => {
+    const perfilA = '1a1a1a1a-1a1a-4a1a-8a1a-1a1a1a1a1a1a'
+    await confirmarSemente(inscricaoA, perfilA)
+    const repoA = new DrizzleEnrollmentTenantRepository(connection.db, A)
+    const autorizou = await repoA.setMuralConsent(inscricaoA, FAMILIA_A, true)
+    expect(autorizou?.changed).toBe(true)
+    expect(autorizou?.record.muralConsentAt).not.toBeNull()
+    // No papel de B, a autorização de A não aparece nem muda.
+    const lidas = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`select mural_consent_at from institutions.enrollments where id = ${inscricaoA}`,
+      ),
+    )
+    expect(lidas.length).toBe(0)
+    const mudadas = await withInstitution(connection.db, B, (tx) =>
+      tx.execute(
+        sql`update institutions.enrollments set mural_consent_at = null where id = ${inscricaoA} returning id`,
+      ),
+    )
+    expect(mudadas.length).toBe(0)
+    const repoB = new DrizzleEnrollmentTenantRepository(connection.db, B)
+    expect(await repoB.setMuralConsent(inscricaoA, FAMILIA_A, false)).toBeNull()
+    // No espaço de A, a família de B não mexe na autorização de A (a conta é conferida).
+    expect(await repoA.setMuralConsent(inscricaoA, FAMILIA_B, false)).toBeNull()
+    const intacta = await new DrizzleEnrollmentRepository(connection.db).findWithContext(inscricaoA)
+    expect(intacta?.enrollment.muralConsentAt).toBe(autorizou?.record.muralConsentAt ?? 'x')
+    // O CHECK: a autorização só na confirmada. A pendente de B recusa.
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(
+            sql`update institutions.enrollments set mural_consent_at = now() where id = ${inscricaoB}`,
+          ),
+        ),
+      ),
+    ).toBe('23514')
+    // Sair de `confirmada` sem zerar a autorização também recusa (todo caminho zera no mesmo UPDATE).
+    expect(
+      await sqlState(() =>
+        withStaff(connection.db, (tx) =>
+          tx.execute(sql`
+            update institutions.enrollments
+            set status = 'encerrada', ended_at = now(), ended_by = 'familia'
+            where id = ${inscricaoA}`),
+        ),
+      ),
+    ).toBe('23514')
+    // O encerrar do repositório zera e encerra.
+    const encerrada = await repoA.end(inscricaoA, FAMILIA_A, new Date())
+    expect(encerrada).toMatchObject({ status: 'encerrada', muralConsentAt: null })
+  })
+
+  test('lote 17: a migration 0008 liga escola e parceira e deixa a clínica desligada', async () => {
+    const parceira = await staff.createInstitution({
+      kind: 'parceira',
+      name: 'Projeto C',
+      slug: 'projeto-c',
+      contractModes: ['vagas'],
+      document: null,
+      createdBy: ACTOR.id,
+      muralOn: false,
+    })
+    if (!parceira) throw new Error('seed')
+    // As linhas de antes da migration: todas desligadas (o padrão da coluna na 0007).
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.institutions set mural_on = false`),
+    )
+    const quem = await connection.sql<{ who: string }[]>`select current_user as who`
+    expect(await rodar0008()).toBe(quem[0]?.who ?? '')
+    const estado = async () =>
+      withStaff(connection.db, (tx) =>
+        tx.execute<{ id: string; mural_on: boolean }>(
+          sql`select id, mural_on from institutions.institutions`,
+        ),
+      )
+    const depois = Object.fromEntries((await estado()).map((r) => [r.id, r.mural_on]))
+    expect([depois[A], depois[parceira.id], depois[B]]).toEqual([true, true, false])
+    // Rodar de novo não muda nada nem quebra (o GRANT é idempotente).
+    await rodar0008()
+    const outraVez = Object.fromEntries((await estado()).map((r) => [r.id, r.mural_on]))
+    expect(outraVez).toEqual(depois)
+    // A permissão por coluna do espaço está lá.
+    const [grant] = await connection.sql<{ n: number }[]>`
+      select count(*)::int as n from information_schema.column_privileges
+      where table_schema = 'institutions' and table_name = 'institutions'
+        and grantee = ${TENANT_ROLE} and privilege_type = 'UPDATE'`
+    expect(grant?.n).toBe(3)
+  })
+
+  test('lote 17: o fluxo do mural no banco: autorizar, o retrato, a versão que só sobe, o greatest e o ciclo', async () => {
+    const perfilB = '1b1b1b1b-1b1b-4b1b-8b1b-1b1b1b1b1b1b'
+    await confirmarSemente(inscricaoB, perfilB)
+    await staff.updateInstitution(B, { status: 'em_uso' })
+    const repo = new DrizzleMuralRepository(connection.db)
+    // Só quem está fora de `preparando` entra na lista do ciclo (A continua em preparação).
+    expect(await repo.listPendingMuralSync(10)).toEqual([B])
+    const primeiro = await repo.muralSnapshot(B)
+    expect(primeiro).toMatchObject({
+      kind: 'clinica',
+      name: 'Clínica B',
+      status: 'em_uso',
+      muralOn: false,
+      participants: [],
+      pending: true,
+    })
+    expect(Number.isSafeInteger(primeiro?.version)).toBe(true)
+    expect(primeiro?.requestedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/)
+    // A família autoriza (pelo espaço de B, filtrando pela conta): o participante entra no retrato.
+    const tenantB = new DrizzleEnrollmentTenantRepository(connection.db, B)
+    expect((await tenantB.setMuralConsent(inscricaoB, FAMILIA_B, true))?.changed).toBe(true)
+    expect((await tenantB.setMuralConsent(inscricaoB, FAMILIA_B, true))?.changed).toBe(false)
+    const segundo = await repo.muralSnapshot(B)
+    expect(segundo?.participants).toEqual([perfilB])
+    expect((segundo?.version ?? 0) > (primeiro?.version ?? 0)).toBe(true)
+    expect((await repo.muralState(B))?.consents).toBe(1)
+    // Marcar com o pedido antigo não esconde o novo; com o novo, fica em dia.
+    await repo.markMuralSynced(B, primeiro?.requestedAt ?? '')
+    expect((await repo.muralState(B))?.pendingSync).toBe(true)
+    await repo.markMuralSynced(B, segundo?.requestedAt ?? '')
+    const emDia = await repo.muralState(B)
+    expect(emDia?.pendingSync).toBe(false)
+    expect(await repo.listPendingMuralSync(10)).toEqual([])
+    // O pedido antigo de novo não volta a marca para trás (greatest).
+    await repo.markMuralSynced(B, primeiro?.requestedAt ?? '')
+    expect((await repo.muralState(B))?.syncedAt).toBe(emDia?.syncedAt ?? 'x')
+    // Dois pedidos na MESMA transação: a versão sobe nos dois (pelo menos 1 ms cada).
+    const versoes = await withStaff(connection.db, async (tx) => {
+      const lidas: number[] = []
+      for (let i = 0; i < 2; i++) {
+        await markMuralSync(tx, B)
+        const [row] = await tx.execute<{ v: string }>(
+          sql`select floor(extract(epoch from mural_sync_requested_at) * 1000)::bigint as v from institutions.institutions where id = ${B}`,
+        )
+        lidas.push(Number(row?.v))
+      }
+      return lidas
+    })
+    expect((versoes[1] ?? 0) > (versoes[0] ?? 0)).toBe(true)
+    expect((versoes[0] ?? 0) > (segundo?.version ?? 0)).toBe(true)
+    // Encerrar a inscrição autorizada zera a autorização e pede sincronização de novo.
+    await repo.markMuralSynced(B, (await repo.muralSnapshot(B))?.requestedAt ?? '')
+    expect((await tenantB.end(inscricaoB, FAMILIA_B, new Date()))?.muralConsentAt).toBeNull()
+    expect((await repo.muralState(B))?.pendingSync).toBe(true)
+    // O serviço com a borda de mentira: o empurrão leva o estado de agora e marca em dia.
+    const gateway = new FakeInstitutionsGateway()
+    const murals = new InstitutionMuralService({
+      repo,
+      tenant: muralTenantFactory(connection.db),
+      enrollmentRepo: new DrizzleEnrollmentRepository(connection.db),
+      enrollmentTenant: enrollmentTenantFactory(connection.db),
+      staff,
+      gateway,
+      lock: (work) => withSessionAdvisoryLock(connection.sql, MURAL_SYNC_LOCK_KEY, work),
+      logger: silentLogger,
+    })
+    expect(await murals.runCycle()).toBe('ran')
+    expect(gateway.wallSyncs.map((s) => [s.institutionId, s.input.participants])).toEqual([[B, []]])
+    expect((await repo.muralState(B))?.pendingSync).toBe(false)
+    // A equipe liga a clínica com o motivo (a entrada fica gravada) e o hub recebe na hora.
+    const ligado = await murals.staffSet(
+      B,
+      { on: true, reason: 'A clínica pediu para ligar o mural.' },
+      ACTOR,
+    )
+    expect(ligado).toMatchObject({ on: true, pendingSync: false, toggleable: true })
+    expect(gateway.wallSyncs.at(-1)?.input.muralOn).toBe(true)
+    const entradas = await new DrizzleTenantInstitutionRepository(connection.db, B).staffEntries()
+    expect(entradas.map((e) => e.reason)).toContain('A clínica pediu para ligar o mural.')
+    // A escola em preparação nunca foi empurrada.
+    expect(gateway.wallSyncs.some((s) => s.institutionId === A)).toBe(false)
   })
 })

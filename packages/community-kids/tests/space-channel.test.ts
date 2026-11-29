@@ -12,7 +12,9 @@ describe('pickInitialChannel', () => {
     expect(pickInitialChannel(channels, 'wall')).toEqual({ slug: WALL_CHANNEL_SLUG })
   })
 
-  test('mural sem parede nao cai em canal errado', () => {
-    expect(pickInitialChannel([{ slug: 'avisos' }], 'wall')).toBeNull()
+  // Lote 17: no mural da escola o hub só devolve o canal do segmento da criança (sem `parede`).
+  test('mural sem parede abre o primeiro canal; sem canal nenhum, nada', () => {
+    expect(pickInitialChannel([{ slug: 'anos-finais' }], 'wall')).toEqual({ slug: 'anos-finais' })
+    expect(pickInitialChannel([], 'wall')).toBeNull()
   })
 })

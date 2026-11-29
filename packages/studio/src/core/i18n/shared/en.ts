@@ -601,4 +601,19 @@ export const en: Record<string, string> = {
   'share.newPost.hint':
     'Creates another post on the Wall, with another link. The previous post stays as it is.',
   'share.close': 'Close',
+  // Where to publish (Families and Schools, batch 17): each institution's wall.
+  'share.wall.heading': 'Where to publish',
+  'share.title.wall': 'Share on the {wall}',
+  'share.update.title.wall': 'Update on the {wall}',
+  'share.success.body.wall': 'Your project is now on the {wall}.',
+  'share.intro.wall':
+    'When you publish, your project appears on the {wall} and gets a link to show your family and friends.',
+  'share.wall.moveNote':
+    'This game is on the {from}. Publishing here moves it to the {to}: a game stays on one wall only. Comments and reactions from there do not come along.',
+  'share.wall.moveNoteUnknown':
+    'This game is on another wall. Publishing here moves it to the {to}: a game stays on one wall only. Comments and reactions from there do not come along.',
+  'share.wall.moveAction': 'Change wall',
+  'share.success.movedHeading': 'Your game changed walls! 🎉',
+  'share.success.movedBody': 'The play link stays the same.',
+  'share.wall.none': 'There is no wall open for you to publish yet.',
 }

@@ -18,6 +18,8 @@ const ids = [
   'hub-showcase-update-studio-standalone',
   'hub-showcase-touch-studio',
   'hub-showcase-source',
+  // Lote 17: trocar o jogo de mural, na mesma régua.
+  'hub-showcase-move',
 ]
 
 test('both actual Studio publication routes require the BFF and retain current authorization policy', () => {

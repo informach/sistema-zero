@@ -8,6 +8,7 @@ import {
   type CourtesyOfferView,
   childBirthDateIssue,
   ENROLLMENT_AUTHORIZATION_VERSION,
+  type EnrollmentMuralView,
   enrollmentAuthorization,
   type InstitutionCodePublicView,
   type InstitutionEnrollmentCheckReason,
@@ -134,6 +135,33 @@ export interface EnrollmentServiceDeps {
     institutionId: string,
     account: FamilyAccount,
   ) => Promise<CourtesyOfferView | null>
+  /**
+   * Lote 17: o empurrão da sincronização do mural ao hub DEPOIS do commit (melhor esforço; nunca
+   * lança). Encerrar a inscrição autorizada de uma clínica tira a criança do mural.
+   */
+  syncMural?: (institutionId: string) => Promise<unknown>
+}
+
+/**
+ * A inscrição como a família a lê, com o bloco do mural (lote 17): `GET /institutions/enrollments/:id`
+ * e as outras respostas da família levam `mural`. É o campo `mural?` do `InstitutionEnrollmentView`
+ * do core, aqui obrigatório: o serviço sempre o preenche (`null` fora da `confirmada` de clínica).
+ */
+export type InstitutionEnrollmentMuralView = InstitutionEnrollmentView &
+  Required<Pick<InstitutionEnrollmentView, 'mural'>>
+
+/**
+ * O bloco "Mural da <clínica>" da página da inscrição (lote 17, a B10 adaptada): só na inscrição
+ * confirmada de clínica, com o interruptor de agora e a autorização da família; senão `null`.
+ */
+export function enrollmentMural(ctx: EnrollmentWithContext): EnrollmentMuralView | null {
+  const e = ctx.enrollment
+  if (ctx.institution.kind !== 'clinica' || e.status !== 'confirmada') return null
+  return {
+    on: ctx.institution.muralOn,
+    consent: e.muralConsentAt !== null,
+    consentAt: e.muralConsentAt,
+  }
 }
 
 /** `profile:<uuid>`: a criança da conta. */
@@ -156,8 +184,11 @@ export function checkReason(ctx: EnrollmentWithContext): InstitutionEnrollmentCh
   return null
 }
 
-/** A inscrição como a família a lê: nada do plano (de onde ele veio não sai daqui). */
-export function enrollmentView(ctx: EnrollmentWithContext): InstitutionEnrollmentView {
+/**
+ * A inscrição como a família a lê: nada do plano (de onde ele veio não sai daqui). Lote 17: com o
+ * bloco do mural (`mural`, só na confirmada da clínica).
+ */
+export function enrollmentView(ctx: EnrollmentWithContext): InstitutionEnrollmentMuralView {
   const e = ctx.enrollment
   return {
     id: e.id,
@@ -178,6 +209,7 @@ export function enrollmentView(ctx: EnrollmentWithContext): InstitutionEnrollmen
     confirmedAt: e.confirmedAt,
     endedAt: e.endedAt,
     createdAt: e.createdAt,
+    mural: enrollmentMural(ctx),
   }
 }
 
@@ -348,7 +380,7 @@ export class InstitutionEnrollmentService {
   async create(
     input: CreateEnrollmentRequest,
     account: FamilyAccount,
-  ): Promise<{ enrollment: InstitutionEnrollmentView; created: boolean }> {
+  ): Promise<{ enrollment: InstitutionEnrollmentMuralView; created: boolean }> {
     const found = await this.code(input.code)
     const { institution } = found
     const state = institutionCodePublicState(institution)
@@ -423,7 +455,9 @@ export class InstitutionEnrollmentService {
       authorizedAt: this.clock(),
     }
     // A view sai da linha RELIDA do banco (com o código e a instituição dela), nunca do pedido.
-    const reread = async (enrollment: EnrollmentRecord): Promise<InstitutionEnrollmentView> => {
+    const reread = async (
+      enrollment: EnrollmentRecord,
+    ): Promise<InstitutionEnrollmentMuralView> => {
       const ctx = await this.deps.repo.findForAccount(enrollment.id, account.userId)
       if (!ctx) throw new EnrollmentNotFoundError()
       return enrollmentView(ctx)
@@ -467,11 +501,11 @@ export class InstitutionEnrollmentService {
   }
 
   /** As inscrições da conta, mais novas primeiro (até 50). */
-  async list(account: FamilyAccount): Promise<InstitutionEnrollmentView[]> {
+  async list(account: FamilyAccount): Promise<InstitutionEnrollmentMuralView[]> {
     return (await this.deps.repo.listForAccount(account.userId, LIST_LIMIT)).map(enrollmentView)
   }
 
-  async get(enrollmentId: string, account: FamilyAccount): Promise<InstitutionEnrollmentView> {
+  async get(enrollmentId: string, account: FamilyAccount): Promise<InstitutionEnrollmentMuralView> {
     return enrollmentView(await this.ownContext(enrollmentId, account))
   }
 
@@ -483,7 +517,7 @@ export class InstitutionEnrollmentService {
     enrollmentId: string,
     input: { profileId: string },
     account: FamilyAccount,
-  ): Promise<InstitutionEnrollmentView> {
+  ): Promise<InstitutionEnrollmentMuralView> {
     const ctx = await this.ownContext(enrollmentId, account)
     const e = ctx.enrollment
     const profileId = input.profileId.toLowerCase()
@@ -544,9 +578,10 @@ export class InstitutionEnrollmentService {
   /**
    * A família cancela (pendente → `cancelada`) ou encerra (confirmada ou esperando a criança →
    * `encerrada`, com o vínculo do auth encerrado ANTES; auth fora → 502 e nada muda). O plano não
-   * muda. Repetir é idempotente.
+   * muda. Repetir é idempotente. Lote 17: encerrar zera a autorização do mural (no repositório, com
+   * o pedido de sincronização na mesma transação) e, na clínica, empurra o mural depois do commit.
    */
-  async end(enrollmentId: string, account: FamilyAccount): Promise<InstitutionEnrollmentView> {
+  async end(enrollmentId: string, account: FamilyAccount): Promise<InstitutionEnrollmentMuralView> {
     for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
       const ctx = await this.ownContext(enrollmentId, account)
       const e = ctx.enrollment
@@ -574,6 +609,7 @@ export class InstitutionEnrollmentService {
       const finished = await tenant.end(e.id, account.userId, this.clock())
       if (!finished) continue
       this.deps.logger.info('institutions.enrollment.ended', log)
+      if (ctx.institution.kind === 'clinica') await this.deps.syncMural?.(e.institutionId)
       return enrollmentView({ ...ctx, enrollment: finished })
     }
     return enrollmentView(await this.ownContext(enrollmentId, account))

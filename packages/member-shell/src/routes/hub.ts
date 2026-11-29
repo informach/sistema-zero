@@ -1,5 +1,6 @@
 import 'server-only'
 import { randomUUID } from 'node:crypto'
+import { isInstitutionGrade } from '@sistemazero/core/institutions'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -203,12 +204,20 @@ export function createHubRoutes(deps: {
       // `sort` = filtros do Mural; valor fora da lista cai na ordem padrão (o hub
       // recusaria com 400, e um filtro não pode derrubar a página).
       const rawSort = url.searchParams.get('sort')
+      // Os filtros do mural da instituição (lote 17): o ano do autor (vocabulário do core) e "Os
+      // meus" (`mine=1`). Outro valor é pedido torto da própria tela: 400, nunca a lista inteira.
+      const rawGrade = url.searchParams.get('grade')
+      const rawMine = url.searchParams.get('mine')
+      if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
+      if (rawMine !== null && rawMine !== '1') return invalid()
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
           cursor: url.searchParams.get('cursor') ?? undefined,
           limit: num(url.searchParams.get('limit')),
           challenge: /^m:\d{4}-\d{2}$/.test(rawChallenge) ? rawChallenge : undefined,
           sort: rawSort === 'recent' || rawSort === 'plays' ? rawSort : undefined,
+          ...(rawGrade !== null && isInstitutionGrade(rawGrade) ? { grade: rawGrade } : {}),
+          ...(rawMine === '1' ? { mine: true } : {}),
         }),
         viewerId(),
       ])
@@ -230,6 +239,18 @@ export function createHubRoutes(deps: {
         attachmentIds: parsed.data.attachmentIds,
       })
       return okRedactedWithAvatars(r, await viewerId())
+    },
+  }
+
+  /**
+   * Os murais da criança (lote 17, `GET /api/hub/my-walls`): o que o menu mostra e onde o
+   * Compartilhar publica. Só no Kids (no adulto, 404); quem decide é o hub, pelo vínculo do token.
+   */
+  const hubMyWalls = {
+    GET: async () => {
+      if (audience !== 'kids')
+        return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+      return ok(await hub.myWalls())
     },
   }
 
@@ -722,6 +743,7 @@ export function createHubRoutes(deps: {
     hubSpace,
     hubChannels,
     hubChannelThreads,
+    hubMyWalls,
     hubMyThreads,
     hubThread,
     hubThreadComments,

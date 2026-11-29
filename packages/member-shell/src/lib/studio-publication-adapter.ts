@@ -1,6 +1,7 @@
 import { readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { isStudioPublication } from '@sistemazero/core/studio'
 import type { StudioShareAdapter } from '@sistemazero/studio'
+import { readMyWallsView, shareWallsOf } from './kids-walls'
 import { sessionFetch } from './session-fetch'
 
 export function createStudioPublicationAdapter(): NonNullable<StudioShareAdapter['publication']> {
@@ -91,6 +92,28 @@ export function createStudioShareStatus(
       gameUpdatedAt: text('gameUpdatedAt') ?? null,
       history: value.history === true,
       ...(typeof value.unchanged === 'boolean' ? { unchanged: value.unchanged } : {}),
+      // O mural do post de agora (lote 17); o servidor de antes não diz.
+      ...(text('wall') ? { wall: text('wall') } : {}),
     }
+  }
+}
+
+/**
+ * Os murais em que a criança publica (lote 17, `GET /api/hub/my-walls`), no formato do diálogo de
+ * Compartilhar. Só o Kids passa. Falha (rede, hub antigo, resposta torta) LANÇA: o diálogo trata
+ * como sem `walls` e o BFF publica no Mural dos Criadores, como antes.
+ */
+export function createStudioShareWalls(): NonNullable<StudioShareAdapter['walls']> {
+  return async (signal) => {
+    const response = await sessionFetch('/api/hub/my-walls', {
+      cache: 'no-store',
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(15_000)])
+        : AbortSignal.timeout(15_000),
+    })
+    if (!response.ok) throw new Error('Não foi possível ler os murais.')
+    const view = readMyWallsView(await readJsonBodyWithLimit(response, 32_768))
+    if (!view) throw new Error('Os murais vieram num formato desconhecido.')
+    return shareWallsOf(view)
   }
 }

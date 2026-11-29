@@ -3,7 +3,17 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useTransition } from 'react'
 
-export function PublicationStatus({ state }: { state: 'pending' | 'delivered' }) {
+export function PublicationStatus({
+  state,
+  muralHref = '/mural-dos-criadores',
+}: {
+  state: 'pending' | 'delivered'
+  /**
+   * Para onde "Abrir o Mural" leva (lote 17): o mural da instituição para quem não lê o Mural dos
+   * Criadores pelo degrau da conta; `null` tira o link (nenhum mural para abrir).
+   */
+  muralHref?: string | null
+}) {
   const router = useRouter()
   const [refreshing, startTransition] = useTransition()
   const refreshed = useRef(0)
@@ -39,12 +49,14 @@ export function PublicationStatus({ state }: { state: 'pending' | 'delivered' })
         >
           {refreshing ? 'Atualizando…' : 'Atualizar jornada'}
         </button>
-        <Link
-          href="/mural-dos-criadores"
-          className="inline-flex min-h-11 items-center font-bold text-primary"
-        >
-          Abrir o Mural
-        </Link>
+        {muralHref ? (
+          <Link
+            href={muralHref}
+            className="inline-flex min-h-11 items-center font-bold text-primary"
+          >
+            Abrir o Mural
+          </Link>
+        ) : null}
         <Link href="/recados" className="inline-flex min-h-11 items-center font-bold text-primary">
           Pedir ajuda à equipe
         </Link>

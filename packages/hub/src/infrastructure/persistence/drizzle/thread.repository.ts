@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { isInstitutionGrade } from '@sistemazero/core/institutions'
 import { and, asc, desc, eq, gte, inArray, lt, max, or, type SQL, sql } from 'drizzle-orm'
 import {
   ConcurrencyConflictError,
@@ -17,10 +18,11 @@ import type {
   CreateThreadInput,
   ListCommentsOpts,
   ListThreadsOpts,
+  MoveShowcaseThreadInput,
   ThreadRepository,
   UpdateShowcaseThreadInput,
 } from '../../../domain/ports/thread-repository.port'
-import type { Comment, Thread } from '../../../domain/thread/thread'
+import { COMMENT_HIDDEN_BY_MOVE, type Comment, type Thread } from '../../../domain/thread/thread'
 import type { Database } from './db'
 import { isUniqueViolation } from './pg-errors'
 import {
@@ -29,6 +31,7 @@ import {
   type CommentRow,
   channels,
   comments,
+  reactions,
   showcaseDeliveries,
   spaces,
   studioArtifactCleanups,
@@ -81,6 +84,7 @@ const toThread = (r: ThreadRow): Thread => ({
   challengeKey: r.challengeKey,
   studioMeta: r.studioMeta ?? null,
   gameUpdatedAt: r.gameUpdatedAt ?? null,
+  authorGrade: isInstitutionGrade(r.authorGrade) ? r.authorGrade : null,
   lastActivityAt: r.lastActivityAt,
   createdAt: r.createdAt,
   editedAt: r.editedAt,
@@ -94,12 +98,25 @@ const toComment = (r: CommentRow): Comment => ({
   authorAccountId: r.authorAccountId,
   authorDisplayName: r.authorDisplayName,
   authorPublic: r.authorPublic,
+  hiddenByMove: r.moderationSource === COMMENT_HIDDEN_BY_MOVE,
   body: r.body,
   status: r.status,
   replyToId: r.replyToId,
   createdAt: r.createdAt,
   editedAt: r.editedAt,
 })
+
+/**
+ * Clínica (lote 17): só o conteúdo de quem é participante AGORA do servidor. Tirar a autorização
+ * tira da vista os jogos e os comentários daquela criança (regra adotada 61). Cast explícito no
+ * `sql` cru, como no resto do arquivo.
+ */
+function participantAuthor(
+  column: typeof threads.authorId | typeof comments.authorId,
+  spaceId: string,
+): SQL {
+  return sql`${column} in (select wp.profile_id from hub.wall_participants wp where wp.space_id = ${spaceId}::uuid)`
+}
 
 /** visível OU pendente do próprio viewer (ou TODOS pendentes p/ staff). */
 function threadVisibility(opts: { viewerId: string; includeAllPending: boolean }): SQL {
@@ -217,6 +234,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
         studioMeta: input.studioMeta ?? null,
         showcaseIdempotencyKey: input.idempotencyKey,
         showcaseSourceKey: input.showcaseSourceKey ?? null,
+        authorGrade: input.authorGrade ?? null,
         lastActivityAt: input.now,
         createdAt: input.now,
         editedAt: null,
@@ -576,6 +594,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
     authorId: string,
     limit: number,
     audience?: 'adult' | 'kids',
+    scope: 'all' | 'public' = 'all',
   ): Promise<
     Array<{ title: string; playId: string | null; coverImageUrl: string | null; createdAt: Date }>
   > {
@@ -597,6 +616,10 @@ export class DrizzleThreadRepository implements ThreadRepository {
           audience === undefined
             ? undefined
             : sql`exists (select 1 from hub.channels c join hub.spaces s on s.id = c.space_id where c.id = ${threads.channelId} and s.audience = ${audience})`,
+          // O perfil público (lote 17, regra adotada 67) só lê murais SEM instituição.
+          scope === 'public'
+            ? sql`exists (select 1 from hub.channels c join hub.spaces s on s.id = c.space_id where c.id = ${threads.channelId} and s.institution_id is null)`
+            : undefined,
         ),
       )
       .orderBy(desc(threads.createdAt))
@@ -714,6 +737,95 @@ export class DrizzleThreadRepository implements ThreadRepository {
   async findThreadById(id: string): Promise<Thread | null> {
     const [row] = await this.db.select().from(threads).where(eq(threads.id, id)).limit(1)
     return row ? toThread(row) : null
+  }
+
+  async findShowcaseByAuthorPlayId(authorId: string, playId: string): Promise<Thread | null> {
+    const [row] = await this.db
+      .select()
+      .from(threads)
+      .where(
+        and(
+          eq(threads.authorId, authorId),
+          eq(threads.playId, playId),
+          eq(threads.isShowcase, true),
+        ),
+      )
+      .orderBy(desc(threads.createdAt))
+      .limit(1)
+    return row ? toThread(row) : null
+  }
+
+  async moveShowcaseThread(input: MoveShowcaseThreadInput): Promise<{ thread: Thread } | null> {
+    const now = new Date(input.now.getTime())
+    return this.db.transaction(async (tx) => {
+      // A MESMA ordem de trava do `setThreadStatus` (reserva → conta do Estúdio → reserva → post):
+      // a troca nunca cruza em deadlock com uma moderação ou uma finalização.
+      const [reservation] = await tx
+        .select()
+        .from(studioPublicationReservations)
+        .where(eq(studioPublicationReservations.threadId, input.threadId))
+        .limit(1)
+      if (reservation?.accountId) await lockStudioAccount(tx, reservation.accountId)
+      if (reservation)
+        await tx
+          .select()
+          .from(studioPublicationReservations)
+          .where(eq(studioPublicationReservations.id, reservation.id))
+          .for('update')
+      const [current] = await tx
+        .select()
+        .from(threads)
+        .where(
+          and(
+            eq(threads.id, input.threadId),
+            eq(threads.authorId, input.authorId),
+            eq(threads.isShowcase, true),
+          ),
+        )
+        .for('update')
+        .limit(1)
+      // Só post no ar muda de mural: trocar não pode ser um jeito de fugir da moderação.
+      if (current?.status !== 'visible') return null
+      // As reações do post e dos comentários dele ficam para trás (apagadas).
+      await tx
+        .delete(reactions)
+        .where(
+          or(
+            and(eq(reactions.targetType, 'thread'), eq(reactions.targetId, current.id)),
+            and(
+              eq(reactions.targetType, 'comment'),
+              sql`${reactions.targetId} in (select c.id from hub.comments c where c.thread_id = ${current.id}::uuid)`,
+            ),
+          ),
+        )
+      // O comentário de um mural não aparece onde quem o escreveu não está: vira `hidden` com a
+      // marca da troca (`moderation_source = 'troca'`), SEM `moderated_at`. Ninguém tirou do ar:
+      // nada vai a "Avisos da equipe" e o pedido de revisão é recusado (voltar ao ar o poria num
+      // mural onde quem o escreveu não está).
+      await tx
+        .update(comments)
+        .set({ status: 'hidden', moderationSource: COMMENT_HIDDEN_BY_MOVE })
+        .where(
+          and(eq(comments.threadId, current.id), inArray(comments.status, ['visible', 'pending'])),
+        )
+      // O MESMO registro muda de canal: id, play_id, capa, versões, jogadas, chave do projeto e a
+      // reserva continuam apontando para ele. Nada vai à fila de limpeza dos arquivos.
+      const [row] = await tx
+        .update(threads)
+        .set({
+          channelId: input.toChannelId,
+          authorGrade: input.authorGrade,
+          challengeKey: null,
+          isPinned: false,
+          commentCount: 0,
+          createdAt: now,
+          lastActivityAt: now,
+          version: current.version + 1,
+        })
+        .where(eq(threads.id, current.id))
+        .returning()
+      return row ? { thread: toThread(row) } : null
+    })
   }
 
   async findShowcaseBySourceKey(sourceKey: string): Promise<Thread | null> {
@@ -848,8 +960,15 @@ export class DrizzleThreadRepository implements ThreadRepository {
     opts: ListThreadsOpts,
   ): Promise<{ items: Thread[]; hasMore: boolean }> {
     const vis = threadVisibility(opts)
-    // Filtro do desafio mensal (prateleira do Mural): usa o índice parcial.
-    const challenge = opts.challengeKey ? eq(threads.challengeKey, opts.challengeKey) : undefined
+    // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
+    // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
+    const filters: SQL[] = []
+    if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
+    if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
+    if (opts.authorId) filters.push(eq(threads.authorId, opts.authorId))
+    if (opts.participantsOfSpace)
+      filters.push(participantAuthor(threads.authorId, opts.participantsOfSpace))
+    const challenge = filters.length > 0 ? and(...filters) : undefined
     const sort = opts.sort ?? 'activity'
     if (sort !== 'activity') {
       // Filtros do Mural ("Novidades" e "Mais jogados"): ordem ÚNICA, sem puxar os
@@ -1111,6 +1230,8 @@ export class DrizzleThreadRepository implements ThreadRepository {
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }> {
     const where: SQL[] = [eq(comments.threadId, threadId), commentVisibility(opts) as SQL]
+    if (opts.participantsOfSpace)
+      where.push(participantAuthor(comments.authorId, opts.participantsOfSpace))
     if (opts.after) {
       // ISO + cast pelo mesmo motivo da listagem de tópicos: `Date` cru num `sql` quebra
       // no postgres.js, e o "Carregar mais respostas" morria na 2ª página.

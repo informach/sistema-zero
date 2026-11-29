@@ -3,6 +3,8 @@
  * as views admin do hub (`application/mappers/{admin-views,moderation-views}.ts`).
  */
 
+import type { WallRemovedBy } from '@sistemazero/core/institutions'
+
 export type HubAudience = 'adult' | 'kids'
 export type HubSpaceStatus = 'active' | 'archived'
 export type HubVisibility = 'public' | 'course_gated' | 'community_gated' | 'role_gated'
@@ -166,6 +168,11 @@ export interface HubAppealView {
   createdAt: string
   moderationReason: string | null
   moderatedAt: string | null
+  /**
+   * Quem tirou do ar (Famílias e Escolas, lote 17): a equipe ou o tipo da instituição dona do mural.
+   * Ausente = hub antigo, que não diz (a tela não mostra a linha).
+   */
+  removedBy?: WallRemovedBy
   content: {
     status: string
     title: string | null

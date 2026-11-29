@@ -8,6 +8,7 @@ import {
   type InstitutionStaffEntryView,
   type InstitutionStatus,
   type InstitutionView,
+  institutionMuralDefaultOn,
   isInstitutionContractMode,
   isInstitutionKind,
   isInstitutionStatus,
@@ -93,9 +94,20 @@ function contractModes(kind: InstitutionKind, raw: string[]): InstitutionContrac
   return modes as InstitutionContractMode[]
 }
 
+export interface InstitutionAdminOptions {
+  /**
+   * Lote 17: o empurrão da sincronização do mural ao hub DEPOIS do commit (melhor esforço; nunca
+   * lança). Mudar o nome ou a situação muda o mural da instituição.
+   */
+  syncMural?: (institutionId: string) => Promise<unknown>
+}
+
 /** O que a equipe do Sistema Zero faz com as instituições (Admin, grupo Instituições). */
 export class InstitutionAdminService {
-  constructor(private readonly repo: StaffInstitutionRepository) {}
+  constructor(
+    private readonly repo: StaffInstitutionRepository,
+    private readonly opts: InstitutionAdminOptions = {},
+  ) {}
 
   async create(input: CreateInstitutionInput, actor: StaffActor): Promise<InstitutionView> {
     if (!isInstitutionKind(input.kind)) throw new InstitutionValidationError('Tipo inválido.')
@@ -117,6 +129,8 @@ export class InstitutionAdminService {
         contractModes: modes,
         document,
         createdBy: actor.id,
+        // Lote 17 (regra 10): escola e parceira com o mural ligado; a clínica, desligada.
+        muralOn: institutionMuralDefaultOn(input.kind),
       })
       if (created) return created
     }
@@ -155,6 +169,9 @@ export class InstitutionAdminService {
     }
     const updated = await this.repo.updateInstitution(id, patch)
     if (!updated) throw new InstitutionNotFoundError()
+    // Lote 17: o repositório marcou a sincronização do mural na mesma transação; o empurrão vem
+    // depois do commit (falhou: o ciclo tenta de novo).
+    if (patch.name !== undefined || patch.status !== undefined) await this.opts.syncMural?.(id)
     return updated
   }
 

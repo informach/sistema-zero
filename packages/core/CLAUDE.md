@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/core
 
+## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 2, 3, 13 e 15.3 (nomes e
+assinaturas de lá; o hub, o `institutions`, a borda, o member-shell, o Kids, o `studio` e o Admin
+programam contra eles).
+- Arquivo novo `src/institutions/walls.ts`, reexportado no FIM do `index.ts` de
+  `@sistemazero/core/institutions`. ⚠️ Ele importa VALORES do `./index` (ciclo, como o
+  `learning/legacy-layout.ts`): nada de lá pode ser lido no nível do módulo, só dentro das funções
+  (as constantes do `walls.ts` são literais). O subpath roda no navegador: o teste confere que o
+  arquivo só importa `./index` e `../creations/community-access` (sem zod).
+- Vocabulário que vira CHECK no hub: `WALL_KINDS` (`criadores|instituicao`), `WALL_SEGMENTS` (com
+  `WALL_SEGMENT_LABELS`) e, acréscimos ao contrato, `INSTITUTION_WALL_STATUSES` (sem `preparando`)
+  e `WALL_MODERATION_SOURCES` (`equipe|instituicao`). Valor novo exige migration lá.
+- `wallSegmentOfGrade` (regra adotada 4) LANÇA `RangeError` com ano ausente ou fora do
+  vocabulário: o vínculo sem ano não tem segmento (regra adotada 60) e quem chama confere o `g`.
+- Slug: `institutionWallSlug` (`mural-<uuid>` minúsculo; id que não é uuid LANÇA),
+  `parseInstitutionWallSlug` (só a forma canônica: `MURAL-…` ou o uuid em maiúsculas = `null`) e
+  `isKidsWallSlug` (Criadores Kids ou instituição). `CREATORS_WALL_SLUG` = `CREATOR_SHOWCASE_SLUGS.kids`.
+- `INSTITUTION_WALL_STAFF_ROLES` (o profissional nunca), o interruptor só na clínica
+  (`institutionMuralDefaultOn`, `institutionMuralToggleable`, `isMuralToggleRole`) e
+  `institutionWallChannels` (escola: três segmentos; clínica e parceira: `parede`).
+- `parseInstitutionWallSyncInput`: o corpo do `PUT /hub/internal/institution-walls/:id`. Recusa
+  participante repetido (também em maiúsculas), acima de `MAX_WALL_PARTICIPANTS` (1000), versão que
+  não é inteiro positivo, tipo ou situação fora do vocabulário; devolve o nome normalizado e os
+  uuids minúsculos; fora da clínica a lista sai vazia; campo desconhecido é ignorado.
+- `defaultWallSlug` (regra adotada 63): só os murais com `canPublish`; o do post de agora, senão os
+  Criadores, senão escola, projeto e clínica.
+- Frases (sem artigo ou pronome para a criança, sem travessão; instituição por `institutionPhrase`):
+  `wallName`, `wallNavLabel` ("Mural · <nome>" com dois do mesmo tipo), `wallGradeLabel`,
+  `wallSubtitle`, `wallShareAudience`, `wallAuthorLine`, `wallCareTexts`, `wallRemovedByPhrase`,
+  `muralConsentTexts`, `muralAdminTexts`, os recados `WALL_*_MESSAGE` e, acréscimos,
+  `WALL_EMPTY_PUBLISH_HINT` (o "ele" é o jogo) e `MURAL_PENDING_SYNC_MESSAGE`. `isNewWallPost`:
+  menos de 7 dias (7 dias exatos já não é novo).
+- `InstitutionEnrollmentView.mural?: EnrollmentMuralView | null` (opcional: o serviço antigo não
+  manda; `null` fora da inscrição `confirmada` de clínica). O `index.ts` só importa o TIPO do `walls.ts`.
+- `@sistemazero/core/parent-controls`: `CLUBE_OFF_BY_PARENT_MESSAGE` (a tela neutra do Clube).
+- Teste: `tests/institution-walls.test.ts`.
+
 ## O plano de cortesia e a contagem das famílias pagantes (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seções 2, 3, 10 e 12.3 (nomes e

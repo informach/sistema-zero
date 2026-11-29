@@ -1,4 +1,12 @@
 import {
+  CREATORS_WALL_SLUG,
+  defaultWallSlug,
+  type HubWallInfo,
+  type InstitutionGrade,
+  type MyWallsView,
+  type MyWallView,
+} from '@sistemazero/core/institutions'
+import {
   AccessDeniedError,
   AccessUnavailableError,
   SpaceNotFoundError,
@@ -6,7 +14,8 @@ import {
 import type { CommunityReadRepository } from '../../domain/ports/community-read-repository.port'
 import type { ReadStateRepository } from '../../domain/ports/read-state-repository.port'
 import type { ThreadRepository } from '../../domain/ports/thread-repository.port'
-import type { Audience } from '../../domain/space/space'
+import { studentWallLink, studentWallSegment } from '../../domain/space/institution-wall'
+import type { Audience, Space } from '../../domain/space/space'
 import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
 import {
   type ChannelPublicView,
@@ -15,10 +24,14 @@ import {
   toSpacePublicView,
 } from '../mappers/views'
 
+const MURAL_VISITOR_REF = 'mural-dos-criadores-visitante'
+const MURAL_FULL_REF = 'mural-dos-criadores'
+
 /**
  * Leitura da estrutura da comunidade pelo aluno, já FILTRADA por acesso. Servidor
  * que o aluno não enxerga: na listagem some; no acesso direto → 404 (não revela a
- * existência) exceto quando existe mas falta acesso → 403.
+ * existência) exceto quando existe mas falta acesso → 403. O mural de uma instituição sem
+ * acesso responde SEMPRE 404 (lote 17): nem a existência de outro mural se confirma.
  */
 export class ReadCommunityService {
   constructor(
@@ -44,12 +57,19 @@ export class ReadCommunityService {
     if (!space) throw new SpaceNotFoundError()
     const decision = await this.access.decideSpaceAccess(actor, space)
     if (!decision.accessible) {
+      // Mural de instituição sem acesso: 404, nunca 403 nem teaser (seção 3.3).
+      if (space.institution) throw new SpaceNotFoundError()
+      // A chave dos pais do Clube (lote 17): o teaser com o motivo, sem compra.
+      if (decision.lockReason === 'parent')
+        return { ...toSpacePublicView(space, true), lockReason: 'parent' }
       if (decision.unavailable && space.teaserWhenLocked) throw new AccessUnavailableError()
       // Sem acesso: teaser → devolve só os metadados com `locked:true`; senão 403.
       if (space.teaserWhenLocked) return toSpacePublicView(space, true)
       throw new AccessDeniedError()
     }
-    return toSpacePublicView(space, false, decision.canInteract)
+    const view = toSpacePublicView(space, false, decision.canInteract)
+    const wall = await this.wallInfo(actor, space)
+    return wall ? { ...view, wall } : view
   }
 
   async listChannels(actor: Actor, slug: string): Promise<{ items: ChannelPublicView[] }> {
@@ -57,6 +77,7 @@ export class ReadCommunityService {
     if (!space) throw new SpaceNotFoundError()
     const decision = await this.access.decideSpaceAccess(actor, space)
     if (!decision.accessible) {
+      if (space.institution) throw new SpaceNotFoundError()
       if (decision.unavailable && space.teaserWhenLocked) throw new AccessUnavailableError()
       throw new AccessDeniedError()
     }
@@ -75,6 +96,111 @@ export class ReadCommunityService {
         const hasUnread = act !== undefined && (last === undefined || act > last)
         return toChannelPublicView(space, c, hasUnread)
       }),
+    }
+  }
+
+  /**
+   * O que o detalhe do servidor diz de um mural (lote 17): o tipo, a instituição, o segmento da
+   * criança (escola), os anos com jogo visível no canal dela e se está pausado.
+   */
+  private async wallInfo(actor: Actor, space: Space): Promise<HubWallInfo | null> {
+    if (!space.wallKind) return null
+    const institution = space.institution
+    if (space.wallKind !== 'instituicao' || !institution)
+      return { kind: space.wallKind, institution: null, segment: null, grades: [], paused: false }
+    const link = studentWallLink(space, actor.institutions)
+    const segment = institution.kind === 'escola' && link ? studentWallSegment(link) : null
+    let grades: InstitutionGrade[] = []
+    if (segment) {
+      const channel = (await this.read.listActiveChannels(space.id)).find(
+        (c) => c.segment === segment,
+      )
+      if (channel) grades = await this.read.wallGrades(channel.id)
+    }
+    return {
+      kind: 'instituicao',
+      institution: { id: institution.id, kind: institution.kind, name: institution.name },
+      segment,
+      grades,
+      paused: institution.status === 'pausada',
+    }
+  }
+
+  /**
+   * Os murais da criança (lote 17, seção 3.4): o que a tela mostra e onde o Compartilhar publica.
+   * - `creators`: `open` (lê o Mural dos Criadores), `not-in-plan` (não lê e o degrau da conta é
+   *   `instituicao` ou `plano-pelo-codigo`) ou `locked` (o teaser de hoje);
+   * - `walls`: o dos Criadores primeiro quando `open` (`canPublish` = a guarda de hoje), depois um
+   *   por vínculo `aluno` com o mural aberto ou pausado (e participante, na clínica);
+   * - `defaultWall`: o padrão do Compartilhar (regra adotada 63).
+   */
+  async myWalls(actor: Actor): Promise<MyWallsView> {
+    const walls: MyWallView[] = []
+    let creators: MyWallsView['creators'] = 'locked'
+    const creatorsSpace = await this.read.findActiveSpaceBySlug(CREATORS_WALL_SLUG)
+    if (creatorsSpace?.audience === 'kids') {
+      // Em sequência: a leitura e a guarda pedem as MESMAS refs (o pleno e a visita), e a segunda
+      // ida sai do micro-cache do acesso (o layout do Kids lê `my-walls` em toda página).
+      const reads = await this.access.canAccessSpace(actor, creatorsSpace)
+      const plan = await this.creatorsPlan(actor)
+      if (reads) {
+        creators = 'open'
+        walls.push({
+          slug: creatorsSpace.slug,
+          kind: 'criadores',
+          institution: null,
+          segment: null,
+          canPublish: plan.canPublish,
+          paused: false,
+        })
+      } else if (plan.notInPlan) creators = 'not-in-plan'
+    }
+    const studentInstitutions = [
+      ...new Set(actor.institutions.filter((l) => l.r === 'aluno').map((l) => l.i)),
+    ]
+    for (const space of await this.read.listInstitutionWalls(studentInstitutions)) {
+      const institution = space.institution
+      const link = studentWallLink(space, actor.institutions)
+      if (!institution || !link) continue
+      const access = await this.access.wallAccess(actor, space)
+      if (!access.read) continue
+      const segment = institution.kind === 'escola' ? studentWallSegment(link) : null
+      walls.push({
+        slug: space.slug,
+        kind: 'instituicao',
+        institution: { id: institution.id, kind: institution.kind, name: institution.name },
+        segment,
+        // Escola sem ano: o mural abre com o recado, sem publicar (regra adotada 60).
+        canPublish: access.publish && (institution.kind !== 'escola' || segment !== null),
+        paused: institution.status === 'pausada',
+      })
+    }
+    return { creators, walls, defaultWall: defaultWallSlug(walls) }
+  }
+
+  /**
+   * A guarda do Mural dos Criadores (a mesma `assertNotVisitorOnly` da publicação) e o degrau da
+   * conta, pelo micro-cache do acesso. A equipe publica; sem a resposta do members, nada abre e nada
+   * vira `not-in-plan`.
+   */
+  private async creatorsPlan(actor: Actor): Promise<{ canPublish: boolean; notInPlan: boolean }> {
+    if (actor.privileged) return { canPublish: true, notInPlan: false }
+    try {
+      const access = await this.access.accountCommunityAccess(actor, [
+        MURAL_FULL_REF,
+        MURAL_VISITOR_REF,
+      ])
+      const visitorOnly =
+        access.communities.has(MURAL_VISITOR_REF) &&
+        !access.communities.has(MURAL_FULL_REF) &&
+        !access.hasMasterKids
+      const notInPlan =
+        access.familyTier !== undefined
+          ? access.familyTier === 'instituicao' || access.familyTier === 'plano-pelo-codigo'
+          : access.fullPlan === false
+      return { canPublish: !visitorOnly && access.fullPlan !== false, notInPlan }
+    } catch {
+      return { canPublish: false, notInPlan: false }
     }
   }
 }

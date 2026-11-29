@@ -1,3 +1,4 @@
+import type { InstitutionGrade } from '@sistemazero/core/institutions'
 import type { Attachment } from '../../domain/attachment/attachment'
 import type { ReactionSummaryItem } from '../../domain/ports/reaction-repository.port'
 import type { ThreadSort } from '../../domain/ports/thread-repository.port'
@@ -69,6 +70,8 @@ export interface ThreadView {
   studioMeta: ThreadStudioMeta | null
   /** Última atualização do jogo publicado (selo "Atualizado"); `null` = nunca atualizado. */
   gameUpdatedAt: string | null
+  /** O ano do autor no mural da escola (lote 17: "de Sofia · 6º ano"); `null` fora da escola. */
+  authorGrade: InstitutionGrade | null
   reactions: ReactionSummaryItem[]
   attachments: AttachmentView[]
   lastActivityAt: string
@@ -128,6 +131,7 @@ export function toThreadView(
     challengeKey: t.challengeKey,
     studioMeta: t.studioMeta,
     gameUpdatedAt: t.gameUpdatedAt ? t.gameUpdatedAt.toISOString() : null,
+    authorGrade: t.authorGrade ?? null,
     reactions,
     attachments,
     lastActivityAt: t.lastActivityAt.toISOString(),

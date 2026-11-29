@@ -1,6 +1,7 @@
 import { Elysia, t } from 'elysia'
 import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
+import type { InstitutionMuralService } from '../../application/institution-mural.service'
 import { assertInternalCaller, familyAccount, requireFunnelConsumer } from './auth'
 
 const code = t.Object({ code: t.String({ minLength: 1, maxLength: 64 }) })
@@ -23,10 +24,14 @@ const uuid = t.String({ minLength: 1, maxLength: 64 })
  * - Lote 16 (com o serviço da cortesia): as opções trazem `courtesy` (a indicação para o e-mail da
  *   conta) e `POST /enrollments/:id/courtesy` `{}` faz o aceite do plano de cortesia (200
  *   `{enrollment}`; a escrita recusa o suporte).
+ * - Lote 17 (com o serviço do mural): a inscrição traz `mural` (só a confirmada da clínica) e
+ *   `POST /enrollments/:id/mural` `{consent}` autoriza ou tira a autorização do mural da clínica
+ *   (200 `{enrollment}`; a escrita recusa o suporte).
  */
 export function enrollmentRoutes(deps: {
   enrollments: InstitutionEnrollmentService
   courtesies?: InstitutionCourtesyService
+  murals?: InstitutionMuralService
   internalToken?: string
 }) {
   const routes = new Elysia({ prefix: '/institutions' })
@@ -135,6 +140,20 @@ export function enrollmentRoutes(deps: {
       ({ params, headers }) =>
         courtesies.accept(params.id, familyAccount(headers, { write: true })),
       { body: t.Optional(t.Object({})) },
+    )
+  }
+  const murals = deps.murals
+  if (murals) {
+    routes.post(
+      '/enrollments/:id/mural',
+      async ({ params, body, headers }) => ({
+        enrollment: await murals.familySetConsent(
+          params.id,
+          body,
+          familyAccount(headers, { write: true }),
+        ),
+      }),
+      { body: t.Object({ consent: t.Boolean() }) },
     )
   }
   return routes

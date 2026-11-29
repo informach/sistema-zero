@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Gamepad2,
   Lightbulb,
   Mail,
   MessageCircle,
@@ -11,13 +10,14 @@ import {
   Users,
 } from 'lucide-react'
 import Link from 'next/link'
+import { CommunityHeroBlock } from '@/components/kids/community-hero'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
-import { KidsHero } from '@/components/kids/kids-hero'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { KidsScene } from '@/components/kids/kids-scene'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
+import { communityHeroFor } from '@/lib/kids-walls-screens'
+import { getMyWallsReadonly } from '@/server/hub'
 import { getGamificationReadonly, getTeacherThreadsUnreadReadonly } from '@/server/members'
 
 export const dynamic = 'force-dynamic'
@@ -79,7 +79,9 @@ async function lerSelos(): Promise<{ recados: string | null; conquistas: string 
 }
 
 export default async function ComunidadePage() {
-  const selos = await lerSelos()
+  // Os murais da criança (lote 17): o herói é o do Mural dos Criadores, o do mural da
+  // instituição (quem não lê o Mural dos Criadores pelo degrau da conta) ou nenhum.
+  const [selos, walls] = await Promise.all([lerSelos(), getMyWallsReadonly()])
   const seloDe = (href: string) =>
     href === '/recados' ? selos.recados : href === '/ranking' ? selos.conquistas : null
 
@@ -92,26 +94,7 @@ export default async function ComunidadePage() {
           title="Comunidade"
           subtitle="Um lugar para mostrar suas ideias, aprender com outros jogos e ajudar a turma."
         />
-        <div className="mt-6">
-          <KidsHero
-            variant="alto"
-            eyebrow="Mural dos Criadores"
-            title="Jogue as criações da turma"
-            description="Conte o que você descobriu e ajude quem criou com um comentário."
-            actions={
-              <Link
-                href="/mural-dos-criadores"
-                prefetch={false}
-                className="sz-btn-gradient sz-btn-inverso h-[3.125rem] gap-2.5 px-7 text-base"
-              >
-                <Gamepad2 className="size-[1.125rem]" aria-hidden />
-                Abrir o Mural
-              </Link>
-            }
-            // 230px de largura dão ~217 de altura: o herói fecha nos 272px do modelo.
-            art={<KidsScene name="vitoria" className="w-44 md:w-[14.375rem]" />}
-          />
-        </div>
+        <CommunityHeroBlock hero={communityHeroFor(walls)} />
       </KidsBand>
 
       <KidsBand tone="menta">

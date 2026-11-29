@@ -6,7 +6,9 @@ import {
   InstitutionCourtesyService,
 } from './application/institution-courtesy.service'
 import { InstitutionEnrollmentService } from './application/institution-enrollment.service'
+import { InstitutionMuralService } from './application/institution-mural.service'
 import { InstitutionPeopleService } from './application/institution-people.service'
+import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import type { Env } from './infrastructure/config/env'
 import {
   createInstitutionsGatewayClient,
@@ -24,11 +26,14 @@ import {
 } from './infrastructure/persistence/drizzle/enrollment.repository'
 import {
   DrizzleInvitationLookupRepository,
+  DrizzleMuralRepository,
   DrizzleStaffInstitutionRepository,
+  muralTenantFactory,
   tenantRepositoryFactory,
 } from './infrastructure/persistence/drizzle/institution.repository'
 import {
   COURTESY_CYCLE_LOCK_KEY,
+  MURAL_SYNC_LOCK_KEY,
   withSessionAdvisoryLock,
 } from './infrastructure/persistence/drizzle/session-advisory-lock'
 import { createServer } from './interfaces/http/server'
@@ -46,7 +51,6 @@ export function createApplication(env: Env): Application {
 
   const connection = createDbConnection(env.DATABASE_URL, { max: env.DATABASE_POOL_MAX })
   const staffRepo = new DrizzleStaffInstitutionRepository(connection.db)
-  const service = new InstitutionAdminService(staffRepo)
 
   // Lote 11: vínculos no auth e e-mail do convite pela borda (consumidor HMAC `institutions`).
   // Sem GATEWAY_URL ou sem o segredo (só fora de produção), o cliente é nulo.
@@ -60,9 +64,28 @@ export function createApplication(env: Env): Application {
       : createNullInstitutionsGateway()
   if (!env.GATEWAY_URL || !env.INSTITUTIONS_HMAC_SECRET) {
     logger.warn('gateway.unconfigured', {
-      effect: 'aceite, retirar e a criança da inscrição respondem 502; convite sem e-mail',
+      effect:
+        'aceite, retirar e a criança da inscrição respondem 502; convite sem e-mail; mural pendente',
     })
   }
+
+  // Lote 17: o mural de cada instituição (o interruptor, a autorização da família e a
+  // sincronização com o hub pela borda). O empurrão depois de cada mudança e o ciclo dividem o
+  // lock de SESSÃO entre réplicas só no ciclo (o empurrão é melhor esforço e idempotente).
+  const enrollmentRepo = new DrizzleEnrollmentRepository(connection.db)
+  const enrollmentTenant = enrollmentTenantFactory(connection.db)
+  const murals = new InstitutionMuralService({
+    repo: new DrizzleMuralRepository(connection.db),
+    tenant: muralTenantFactory(connection.db),
+    enrollmentRepo,
+    enrollmentTenant,
+    staff: staffRepo,
+    gateway,
+    lock: (work) => withSessionAdvisoryLock(connection.sql, MURAL_SYNC_LOCK_KEY, work),
+    logger,
+  })
+  const syncMural = (institutionId: string) => murals.syncNow(institutionId)
+  const service = new InstitutionAdminService(staffRepo, { syncMural })
   const people = new InstitutionPeopleService({
     tenant: tenantRepositoryFactory(connection.db),
     lookup: new DrizzleInvitationLookupRepository(connection.db),
@@ -74,14 +97,14 @@ export function createApplication(env: Env): Application {
   // Lote 14: a inscrição da família pelo código (perfis e vínculo `aluno` no auth pela borda).
   // Lote 16: as opções trazem a indicação do plano de cortesia para o e-mail da conta.
   const courtesyRepo = new DrizzleCourtesyRepository(connection.db)
-  const enrollmentRepo = new DrizzleEnrollmentRepository(connection.db)
   const enrollments = new InstitutionEnrollmentService({
     repo: enrollmentRepo,
-    tenant: enrollmentTenantFactory(connection.db),
+    tenant: enrollmentTenant,
     gateway,
     logger,
     courtesyOffer: (institutionId, account) =>
       familyCourtesyOffer(courtesyRepo, institutionId, account),
+    syncMural,
   })
 
   // Lote 16: o plano de cortesia (a contagem do dia, a indicação, o aceite e o ciclo). O ciclo e o
@@ -104,6 +127,7 @@ export function createApplication(env: Env): Application {
     people,
     enrollments,
     courtesies,
+    murals,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,
@@ -116,6 +140,7 @@ export function createApplication(env: Env): Application {
 
   let server: ReturnType<typeof app.listen> | null = null
   let courtesyCycle: CourtesyCycleHandle | null = null
+  let muralCycle: MuralSyncCycleHandle | null = null
 
   return {
     logger,
@@ -129,11 +154,17 @@ export function createApplication(env: Env): Application {
           intervalMs: env.COURTESY_CYCLE_INTERVAL_MS,
           logger,
         })
+        // Lote 17: o ciclo do mural (`MURAL_SYNC_INTERVAL_MS=0` o desliga).
+        muralCycle = startMuralSyncCycle({
+          run: () => murals.runCycle(),
+          intervalMs: env.MURAL_SYNC_INTERVAL_MS,
+          logger,
+        })
       }
     },
     async stop() {
-      // O ciclo primeiro: nenhuma volta nova começa e a que está em voo termina antes da conexão.
-      await courtesyCycle?.stop()
+      // Os ciclos primeiro: nenhuma volta nova começa e a que está em voo termina antes da conexão.
+      await Promise.all([courtesyCycle?.stop(), muralCycle?.stop()])
       await server?.stop()
       await connection.close()
     },

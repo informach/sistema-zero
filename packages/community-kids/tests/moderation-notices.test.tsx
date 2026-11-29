@@ -110,3 +110,33 @@ describe('Avisos da equipe', () => {
     )
   })
 })
+
+describe('Avisos da equipe: quem tirou do ar (lote 17)', () => {
+  test('a instituição tirou do ar: a frase dela, e sem o recado da equipe sem motivo', async () => {
+    serve({
+      unseen: 1,
+      reports: [],
+      removed: [
+        { ...VIEW.removed[0], reason: null, removedBy: 'escola' },
+        { ...VIEW.removed[0], targetId: 'outro', excerpt: 'Jogo da clínica', removedBy: 'clinica' },
+      ],
+    })
+    render(<ModerationNotices />)
+    fireEvent.click(await screen.findByRole('button', { name: /Avisos da equipe/ }))
+    expect(screen.getByText('A escola tirou do ar.')).toBeTruthy()
+    expect(screen.getByText('A clínica tirou do ar.')).toBeTruthy()
+    expect(screen.queryByText('A equipe não escreveu um motivo.')).toBeNull()
+  })
+
+  test('a equipe (ou o hub de antes) mantém o texto de hoje', async () => {
+    serve({
+      unseen: 1,
+      reports: [],
+      removed: [{ ...VIEW.removed[0], reason: null, removedBy: 'equipe' }],
+    })
+    render(<ModerationNotices />)
+    fireEvent.click(await screen.findByRole('button', { name: /Avisos da equipe/ }))
+    expect(screen.getByText('A equipe não escreveu um motivo.')).toBeTruthy()
+    expect(screen.queryByText(/^(A escola|A clínica|O projeto) tirou do ar\.$/)).toBeNull()
+  })
+})
