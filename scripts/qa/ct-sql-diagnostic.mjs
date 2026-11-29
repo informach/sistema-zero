@@ -10,6 +10,13 @@ const base = '441ab0a258441b7f54bd2a81f59e95feba568add'
 assert.equal(execFileSync('git', ['diff', '--name-only', base, 'HEAD', '--', 'packages', 'scripts/ci', '.railway'], { encoding: 'utf8' }).trim(), '')
 const folder = resolve('.cache/ct-sql')
 await fs.mkdir(folder, { recursive: true })
+const container = process.env.POSTGRES_CONTAINER_ID
+assert.match(container ?? '', /^[a-f0-9]{12,64}$/)
+const mounts = JSON.parse(execFileSync('docker', ['inspect', container, '--format', '{{json .HostConfig.Tmpfs}}'], { encoding: 'utf8' }))
+assert.equal(mounts['/var/lib/postgresql/data'], 'rw')
+const durability = execFileSync('psql', ['-h', '127.0.0.1', '-p', '55432', '-U', 'postgres', '-d', 'postgres', '-At', '-c', "select json_build_object('fsync', current_setting('fsync'), 'full_page_writes', current_setting('full_page_writes'), 'synchronous_commit', current_setting('synchronous_commit'))"], { encoding: 'utf8', env: { ...process.env, PGPASSWORD: 'postgres' } })
+const durabilitySettings = JSON.parse(durability)
+assert.deepEqual(durabilitySettings, { fsync: 'on', full_page_writes: 'on', synchronous_commit: 'on' })
 const results = []
 const cases = [
   { id: 'solo', host: 'localhost', path: './tests/db/obra-estendida.test.ts' },
@@ -48,6 +55,7 @@ for (const selectedCase of selected) {
   console.log(JSON.stringify(results.at(-1)))
 }
 const receipt = { at: new Date().toISOString(), source: base, diagnosticsOnly: true, disposableOnly: true,
+  temporaryStorage: 'tmpfs', durabilitySettings, mounts,
   localhost: await dns.lookup('localhost', { all: true }), results }
 await fs.writeFile(folder + '/receipt.json', JSON.stringify(receipt, null, 2) + '\n')
 assert.ok(results.every(item => item.code === 0), 'SQL failure reproduced; inspect activity logs')

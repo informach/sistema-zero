@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [solo, suite, suite-ipv4]
+        case: [solo, suite]
     services:
       postgres:
         image: postgres:16
@@ -20,6 +20,7 @@ jobs:
           POSTGRES_DB: arquipelago_test
         ports: ['55432:5432']
         options: >-
+          --tmpfs /var/lib/postgresql/data:rw
           --health-cmd "pg_isready -U postgres -d arquipelago_test"
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
@@ -33,7 +34,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Preparar observação do Postgres descartável
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
-      - name: Caso isolado, suíte completa e controle IPv4 com o timeout original
+      - name: Caso isolado e suíte completa em tmpfs com o timeout original
+        env:
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
         run: node scripts/qa/ct-sql-diagnostic.mjs ${{ matrix.case }}
       - uses: actions/upload-artifact@v4
         if: always()
