@@ -1,0 +1,50 @@
+name: LG07 Members exact canonical heap qualification
+on:
+  push:
+    branches:
+      - ops/lg07-institutions-types-20261129
+    paths:
+      - .github/workflows/lg07-members-8g-qualification.yml
+permissions:
+  contents: read
+jobs:
+  members-exact-canonical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: canonical-c4
+            source: c4f4f76b06f2bc51af1cf099412e3e00988d7e55
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.source }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: bun install --frozen-lockfile
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix
+          packages/studio-runtime/runtime
+      - name: Qualify exact canonical Members command and 8 GiB heap
+        shell: bash
+        run: >
+          set -euo pipefail
+
+          /usr/bin/time -v bun run --cwd packages/members typecheck 2>&1 | tee
+          "$RUNNER_TEMP/members-types-${{ matrix.name }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg07-members-types-${{ matrix.name }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/members-types-${{ matrix.name }}.log
+          if-no-files-found: warn
+          retention-days: 7
+      - run: git diff --exit-code
