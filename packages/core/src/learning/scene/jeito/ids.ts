@@ -12,6 +12,10 @@ export const JEITO_SCENE_IDS = [
   // Aula 6, "A sua nave no jogo": imagem simples ou folha de quadros, o tamanho do quadro, a
   // animação e a caixa de colisão que fica em 75%.
   'jeito-folha-quadros',
+  // Aula 1, "Um jogo do seu jeito": a aparência (nave, cenário, título) e a regra (a meta).
+  'jeito-aparencia-regra',
+  // Aula 8, "Teste e compartilhe": a cópia do Mural, a mudança que não chega e a partida inteira.
+  'jeito-versao-publicada',
   // ⭐ Acrescente a próxima cena `jeito-*` AQUI, no fim da lista.
 ] as const
 export type JeitoSceneId = (typeof JEITO_SCENE_IDS)[number]

@@ -272,7 +272,8 @@ describe('o desenho veste o elenco', () => {
     // inimigo que atira (28/11/2026) desenham a nave e as pedras; o chefão com resistência e a troca
     // de arma (28/11/2026), a nave e o chefão ou a pedra. A folha de quadros do Meu Jeito
     // (29/11/2026) desenha a nave de antes (o herói); a nave nova é o desenho da criança.
-    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(45)
+    // A aparência e a regra (Aula 1) e a versão publicada (Aula 8) desenham a nave e a pedra.
+    expect(SCENE_IDS.filter((s) => SCENE_ROLES[s].length > 0).length).toBe(47)
   })
 
   test('⚠️⚠️ a tabela SCENE_ROLES é EXATAMENTE o que cada palco desenha', () => {

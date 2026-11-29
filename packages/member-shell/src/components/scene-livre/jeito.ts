@@ -1,6 +1,8 @@
 import type { JeitoSceneId } from '@sistemazero/core/learning/scene'
 import type { ComponentType } from 'react'
+import { LivreJeitoAparenciaRegra } from './jeito-aparencia-regra'
 import { LivreJeitoFolhaQuadros } from './jeito-folha-quadros'
+import { LivreJeitoVersaoPublicada } from './jeito-versao-publicada'
 
 /**
  * ⭐ As telas livres das cenas `jeito-*` (O Jogo do Meu Jeito reescrito, 29/11/2026). O
@@ -8,5 +10,7 @@ import { LivreJeitoFolhaQuadros } from './jeito-folha-quadros'
  */
 export const TELAS_LIVRES_DO_JEITO: Readonly<Record<JeitoSceneId, ComponentType>> = {
   'jeito-folha-quadros': LivreJeitoFolhaQuadros,
+  'jeito-aparencia-regra': LivreJeitoAparenciaRegra,
+  'jeito-versao-publicada': LivreJeitoVersaoPublicada,
   // ⭐ A próxima cena `jeito-*` AQUI.
 }
