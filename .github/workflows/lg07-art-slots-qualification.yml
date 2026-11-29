@@ -1,8 +1,10 @@
 name: LG07 art-slot browser qualification
 on:
   push:
-    branches: ['ops/lg07-institutions-types-20261129']
-    paths: ['.github/workflows/lg07-art-slots-qualification.yml']
+    branches:
+      - ops/lg07-institutions-types-20261129
+    paths:
+      - .github/workflows/lg07-art-slots-qualification.yml
 permissions:
   contents: read
 jobs:
@@ -12,18 +14,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: c4f4f76b06f2bc51af1cf099412e3e00988d7e55
+          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.3.11'
+          bun-version: 1.3.11
       - name: Prepare signed Ubuntu sources
         run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
       - name: Install actual Chromium revisions
-        run: |
-          (cd packages/community-kids && bunx playwright install --with-deps chromium)
-          node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+        run: >
+          (cd packages/community-kids && bunx playwright install --with-deps
+          chromium)
+
+          node packages/studio/node_modules/playwright-core/cli.js install
+          --with-deps chromium
       - name: Full Pinta and Molda to Studio browser flow
         working-directory: packages/community-kids
         run: bun run e2e:art-slots
