@@ -1,8 +1,8 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-**Estado atualizado — 2026-11-29T15:18:11.914Z**
+**Estado atualizado — 2026-11-29T15:42:34.423Z**
 
-O CI 46271756573 de c3af84825 encerrou com 12 grupos aprovados e uma falha no job geral: a expectativa antiga de restauração citava Studio/Pinta, enquanto a implementação passou a admitir Molda. A própria sessão responsável corrigiu essa expectativa em 52d101474. A fonte integrada 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62 preserva LG07 e as entregas concorrentes; seu CI canônico 46276043006 está em andamento. Preflight independente 0ce2c195b antecipa os mesmos passos de banco real do CI e os tipos de todos os pacotes em quatro grupos no GitHub, sem dispensar o CI canônico. Provas dirigidas anteriores continuam históricas: 45+3 pacotes, gerados exatos e vagas de arte 3/3. Candidata de produção 4ee6245d5 segue aprovada 13/13. A LG07 ainda não foi ativada em produção; publicação de staging, endpoint real, aceites conectados e promoção continuam pendentes. Nenhum processo pesado local.
+A fonte integrada c4f4f76b06f2bc51af1cf099412e3e00988d7e55 está no CI canônico 46279748756 e preserva todas as entregas concorrentes de 2cb60e9ff. A antecipação de tipos aprovou 50/52 pacotes e identificou fixtures Hub e capacidade insuficiente do compilador Members. Os dois pontos foram tratados sem relaxar verificações: Hub passou tipos e 13 casos com PostgreSQL real; Members passou nas duas fontes medidas, pico de 6,9 GiB de RSS, e o CI passa a reservar 8 GiB por compilador. A prova exata dessa capacidade também roda separadamente. A sequência completa de banco real passou no job 141392295335 (1229 testes Bun, Pensa nativo e zero falha). Os workflows com falhas anteriores permanecem registrados como tais. Candidata de produção 4ee6245d5 aprovada 13/13; LG07 continua desligada em produção. Faltam CI integral da integração, publicação e aceite real de staging, promoção dos dois apps e aceite/limpeza finais. Todo processamento pesado permanece no GitHub.
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -139,3 +139,19 @@ Provas dirigidas da integração concluídas: 45 pacotes aprovados em 4627161788
 ### Encerramento do operador de tipos — 2026-11-29T15:22:42.212Z
 
 Preflight de tipos: a primeira execução 46277608269 comprovou 13 scripts sem erro no grupo 3, mas o operador falhou ao interpretar seu terminador heredoc; não é workflow aprovado. O encerramento foi corrigido e conferido após roundtrip YAML em 0d3fda835. A execução 46278048051 repete somente os 52 scripts de tipos em quatro grupos, preservando a prova DB original em andamento e o CI canônico obrigatório. Nenhuma mudança de produto, asserção ou prazo.
+
+### Bancos reais antecipados — 2026-11-29T15:27:14.300Z
+
+A sequência completa dos bancos reais do CI passou na fonte 2cb60e9ff, job 141392295335 da execução 46277608269: 1229 testes Bun e um ensaio Pensa nativo aprovados, zero falha, com os 100 skips padrão preservados. Members teve 598/0; a expectativa de restauração Molda está corrigida. Migrações, transações, isolamento de instituições, catálogo/pagamentos, Helpdesk, Marketing e Auth rodaram em PostgreSQL descartável no GitHub. O workflow inteiro não está aprovado: seus jobs de tipos pertencem ao operador com heredoc incorreto; a rodada corrigida 46278048051 é independente. CI canônico/publicação/aceites continuam obrigatórios.
+
+### Tipos antecipados: fixtures e capacidade do runner — 2026-11-29T15:36:55.209Z
+
+A antecipação de tipos encerrou em 46278048051: 50 dos 52 scripts passaram; Hub apontou três erros nas fixtures novas e Members excedeu o heap de 6 GiB do CI. Não chamar essa rodada de aprovada. Correção Hub 09907b9e4 usa tuplas literais, exige o mural parceiro criado e tipa os cinco cabeçalhos restritos; mesmas asserções e regras. Verificação leve apenas dos dois arquivos passou (40/26 ms); tipos e Postgres real estão no GitHub 46279331976. A medição Members compara c3af84825 e 2cb60e9ff com estatísticas do compilador e pico de memória; a prova anterior 46265669279 já usava 8 GiB, enquanto o CI canônico reserva 6 GiB. Medir antes de ajustar a capacidade; sem excluir arquivos, desativar verificação ou alterar testes.
+
+### Tipos e memória medidos — 2026-11-29T15:40:33.238Z
+
+46279331976 concluiu com sucesso: Hub 09907b9e4 passou typecheck, sete integrações e seis casos PostgreSQL real, sem falhas. Members passou integralmente nas fontes c3af84825 e 2cb60e9ff com estatísticas: RSS máximo 7.215.168/7.218.484 KiB, heap usado 7.031.193/7.025.967 KiB; 1,32 milhão de tipos e 5,36/5,38 milhões de instanciações. O diagnóstico usou teto 10 GiB para medir; a configuração canônica passa de 6 para 8 GiB (capacidade já usada em 46265669279), mantendo um compilador por vez no runner de 16 GB. Nenhuma exclusão, relaxamento de tipos, prazo ou asserção. O CI integral da fonte corrigida permanece obrigatório antes de publicar.
+
+### Nova validação canônica após prova antecipada — 2026-11-29T15:42:01.839Z
+
+Nova fonte c4f4f76b06f2bc51af1cf099412e3e00988d7e55, CI canônico 46279748756: contém todos os commits de 2cb60e9ff, fixtures Hub 09907b9e4 aprovadas e capacidade medida do runner (8 GiB). A execução anterior 46276043006 foi encerrada apenas após comprovar os três erros de tipos na mesma fonte pelo preflight 46278048051, sucessora enfileirada, ancestralidade integral e ausência de deployment iniciado. Não houve falha canônica de tipos nessa rodada anterior: ela foi substituída antes desse passo; o erro foi antecipado na prova equivalente. Intenção/ACK privados registrados. Nenhum deployment cancelado e nenhum gate dispensado.

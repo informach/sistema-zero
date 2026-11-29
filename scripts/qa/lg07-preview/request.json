@@ -8,7 +8,7 @@
         "https://community-kids-staging.up.railway.app",
         "https://community-staging-66f2.up.railway.app"
       ],
-      "functionalSource": "2cb60e9fff3e1810f57585b1e4acc93e24bd4e62"
+      "functionalSource": "c4f4f76b06f2bc51af1cf099412e3e00988d7e55"
     },
     "production": {
       "runtime": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
@@ -34,7 +34,7 @@
     "firefox": 46250952796,
     "webkit": 46252067450
   },
-  "stagingCanonicalRun": 46276043006,
+  "stagingCanonicalRun": 46279748756,
   "directedIntegrationRuns": {
     "institutions": 46259650416,
     "kidsAccount": 46260246880,
@@ -47,6 +47,7 @@
     "allServiceFirst45": 46271617889,
     "allServiceRemaining3": 46273293958,
     "exactCanonicalDatabases": 46277608269,
-    "allPackageTypes": 46278048051
+    "allPackageTypes": 46278048051,
+    "hubAndMembersMeasurement": 46279331976
   }
 }
