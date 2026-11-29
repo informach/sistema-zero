@@ -12,7 +12,7 @@
 
 ## Situação atual
 
-Atualizado em 2026-11-29T11:54:00.543Z: candidata 4ee6245d5 aprovada 13/13 no CI 46252398620 (tentativa 1), plano Railway 46252398483 aprovado. CI de staging 46252401040 terminou com falha em três chamadas TypeScript de dois testes preexistentes de Instituições; publicação não iniciada. Correção mínima de fixtures/tipos preparada sobre a sucessora 3d321857c, preservando integralmente a entrega concorrente. Qualificação dirigida LG07 aprovada em três engines e 131 contratos, sem mudança funcional adicional. Próximas provas: typecheck dirigido vermelho/verde e Postgres descartável no GitHub, depois CI completo da integração corrigida. Produção LG07 permanece desligada; quatro projetos próprios salvos, parados e com backup.
+Atualizado em 2026-11-29T12:37:12.674Z: candidata 4ee6245d5 de produção aprovada 13/13 e plano aprovado. Correções independentes estão na integração b121159a4: perfil/contratos sem regeneração e 18 fingerprints aprovados; import público único aprovado em 46262974560; Instituições typecheck + 80 HTTP/SQL e Funnel typecheck + 45 de troca/ciclo aprovados em 46262650629. Fixture Kids anotada com o tipo do simulador: 16/16 aprovados em 46263158242; typecheck do pacote ainda depende das telas Molda. O preflight identificou a integração ainda incompleta das telas do bloco Molda (mapa do estado e conformidade Admin/Kids); a usuária confirmou que outra sessão ainda a conclui. Aguardar essa frente sem implementá-la em duplicidade; depois integrar fontes preservadas e executar CI canônico integral/publicação/aceites. Produção LG07 desligada, Python/campanhas intactos.
 
 ## Restrições globais
 
@@ -112,7 +112,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 
 ## Próxima ação
 
-Qualificar no GitHub a correção dos testes de Instituições e a integração sucessora completa, sem repetir processos pesados nesta máquina. O CI da candidata de produção já está aprovado. Após staging efetivamente publicada: endpoint real e contas normais, binding/flags guardados, merge/onda só Community e Kids, aceite final e limpeza dos quatro projetos próprios. Não retomar o diagnóstico de foco já resolvido.
+Concluir o CI integral 46260669589 da integração 9dccdc991 e a publicação canônica de staging. As provas dirigidas das correções de testes já passaram; candidata de produção continua aprovada. Depois: endpoint público real nas três engines e contas normais; binding/flags guardados, merge/onda só Community e Kids, aceite de produção e limpeza dos quatro projetos próprios. Todos os processos pesados permanecem no GitHub; não retomar diagnósticos já resolvidos.
 
 ### Diagnóstico consolidado — 10:01 UTC
 
@@ -168,3 +168,23 @@ Projeto próprio adulto 01M8K7VF854C0NE8YP3VVDAWB8: programa mínimo de teclado 
 ### Typecheck da integração — 2026-11-29T11:54:00.543Z
 
 CI 46252401040, job 141313592975: três TS2345 no pacote Institutions, dois no patch da fixture de isolamento sem codeId/childName e um na inferência da lista de headers (membros opcionais undefined). Mesmos trechos ainda presentes na sucessora concorrente 3d321857c. Produção candidata não contém essa frente e passou integralmente. Correção restrita aos testes de staging: patch completo tipado com o código real da inscrição semeada e nome de tentativa, mais array Record<string, string>[] explícito, sem casts, mudança de contrato, SQL ou autorização. Prova dirigida e CI integral serão feitos nos runners. Nenhum deployment iniciado/cancelado por esta falha; não contar 12/13 como qualificação.
+
+### Prova dirigida aprovada e outra asserção de staging — 2026-11-29T12:03:39.759Z
+
+Run 46259650416 aprovado: reproduziu exatamente os três TS2345 em 3d321857c; a correção 2f2c758e3 passou typecheck e 32 testes (HTTP e Postgres real, zero falha). A nova integração preserva também a9fcfe12d/curso A Tartaruga, sem mudanças nas quatro autoridades funcionais LG07. CI 46253036145 da outra frente falhou no build Kids por TS2531 em conta-planos.test.tsx:325: childAccessLine retorna string | null e a asserção chamava replace sem guardar null. Ajuste mínimo usa ?.replace e conserva a comparação exata, sem alterar a função ou regras do plano. Fonte corretiva cfdce094b na branch de integração; prova Kids dirigida em runner pendente. CI 46259977473 (8cfeab41e, anterior a esse último ajuste) permanece pendente atrás da fonte já sabidamente inválida. Não publicar essas fontes incompletas; encerrar só validações substituídas sem deployment iniciado, após comprovar sucessora/preservação.
+
+### Nova dependência gerada na integração — 2026-11-29T12:16:38.257Z
+
+CI 46260669589, global 141339554632, bloqueado em check:validation-profile antes do Docker: Contrato playtest Python desatualizado. A entrega concorrente f24bdf0c9 introduziu moldaContentFingerprint no módulo compartilhado e um new Set global. Hipótese a provar: essa inicialização impede a eliminação da função não usada no bundle Python. Diagnóstico remoto 43ad8d491 conserva o gerador/entradas/perfil e troca temporariamente só esse conjunto por literal readonly para comparar os bytes exatos e testar as impressões digitais existentes. É experimento, ainda sem correção de produto ou liberação. Não excluir arquivos do fingerprint, não anunciar perfil aprovado e não alterar o Worker/imagem Python de produção.
+
+### Estratégia após a dependência concorrente — 2026-11-29T12:26:45.276Z
+
+O diagnóstico de restauração de um único módulo (46261656554, job 141342496531) passou o verificador inteiro, sem alterar perfil/arquivos gerados. A tentativa anterior só com array (46261388975) continuou vermelha: não tratá-la como correção. Solução de fronteira em a3fc0c6b2: manter a função nova do Molda num módulo próprio/subpath, atualizar seu consumidor de teste e documentação, e restaurar content-fingerprint.ts exatamente ao blob 9d7fd0863b6e4f505688dec3305cd4e8da004465. Uma função Molda, sem alias no barrel compartilhado ou cópia do algoritmo. CanonicalJson/sha256Hex permanecem únicos.
+
+Para evitar descobrir tipos só no fim da suíte longa, a qualificação dirigida da fonte real verifica primeiro os contratos/perfil sem regenerar e as impressões digitais; em runners separados, checa core, members, molda, studio, member-shell, community, community-kids, admin, institutions, api-gateway e funnel. Isso complementa o CI integral obrigatório, não o substitui. Todos os builds/typechecks/testes seguem exclusivamente no GitHub. O lote 16 concorrente foi preservado na integração; nenhuma alteração dessa frente entra na candidata de produção LG07.
+
+### Coordenação confirmada pela usuária — 2026-11-29T12:37:12.674Z
+
+A outra sessão ainda conclui o bloco de aula do Molda no Admin e nas comunidades. Não completar essa mesma frente aqui nem relaxar seus testes de conformidade. O preflight de a3fc0c6b2 encontrou: mapa de estados sem MOLDA_GATE_NOT_SUBMITTED no member-shell; conformidade Admin ainda sem o tipo molda; conformidade Kids ainda sem lesson-molda. São dependências da frente concorrente, não da candidata LG07. Manter os fixes independentes em integration/lg07-institutions-types-20261129 (b121159a4), qualificar a anotação da fixture de cortesia e aguardar a conclusão/integração das telas antes da nova rodada canônica. Sem merge/ativação de produção até o aceite real.
+
+Provas independentes: 46262650629 tem Institutions e Funnel aprovados (80 e 45 testes, zero falha), mas o job contracts falhou apenas no probe executado em pacote sem dependência Core; perfil imutável e 18 fingerprints passaram. Não chamar o workflow inteiro de aprovado. Probe corrigido separado 46262974560 aprovado, consumidor member-shell com dependência Core declarada e um único export público da função Molda. Nenhuma imagem/perfil/critério modificado.
