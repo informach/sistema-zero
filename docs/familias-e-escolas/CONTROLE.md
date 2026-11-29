@@ -8,7 +8,7 @@
 - **Lote atual:** 9, serviço `institutions`, isolamento e bateria (começa a Fase 2).
 - **Situação:** Lotes 0 a 8 no ar na staging (o último, `585171837`; a lista completa no quadro abaixo). CI: as suítes inteiras passaram com os Lotes 5 e 6; o do Lote 7 entrou no run do `6cca55c14` (outra sessão), que também mexe na conferência `check:pgzero-games` que vinha parando o job antes do typecheck. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`).
 - **Próximo passo exato:** conferir o CI dos Lotes 7 e 8 (`gh run list --branch staging`; vermelho desta frente se conserta antes de seguir; registrar o typecheck quando ele rodar) e começar o Lote 9 pela seção dele em `PLANO.md` (pacote novo `packages/institutions` no molde de `packages/referrals`; criar o serviço na staging do Railway é tarefa desta sessão).
-- **Trabalho sem commit:** nenhum desta frente.
+- **Trabalho sem commit:** o Lote 9 em andamento: `packages/institutions`, `packages/core/src/institutions` (+ teste e o subpath no `package.json` do core), `bun.lock` (o workspace novo; o `@types/bun` do core subiu de 1.4.4 para 1.4.5 junto) e as ligações da borda, do Railway, do CI e da raiz (feitas por um agente, ainda em revisão).
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -27,8 +27,8 @@
 | 5 | Habilidades no manifesto | push | `72a307f46` | | Typecheck de core, members e Admin fica com o CI. O campo do Admin não foi conferido no navegador (exige login e banco). Objetivos e questões ainda sem seletor no editor (entra no Lote 6). |
 | 6 | Soma e habilidades da semana (B5, B6) | push | `a311e925f` | | Typecheck de core, members, member-shell, Kids, Admin e borda fica com o CI. Telas da área dos pais e do Admin não conferidas no navegador (exigem login e banco). A dica de cada habilidade aponta uma aula do curso para pais: proposta para a Helena conferir. |
 | 7 | Moderação com retorno e recurso | push | `ba002a14f` | | Suítes inteiras, typecheck e e2e ficam com o CI. Telas não conferidas no navegador (exigem login e banco). |
-| 8 | Promessa nova nas páginas | push | `585171837` | Só texto. Testes de navegador e typecheck ficam com o CI. Páginas não conferidas no navegador. |
-| 9 | Serviço `institutions`, isolamento e bateria | a fazer | | | |
+| 8 | Promessa nova nas páginas | push | `585171837` | | Só texto. Testes de navegador e typecheck ficam com o CI. Páginas não conferidas no navegador. |
+| 9 | Serviço `institutions`, isolamento e bateria | revisado | | | Bateria verde em Postgres 16 descartável (provada por mutação). Typecheck e suítes ficam com o CI. Rotas só da equipe; o espaço da instituição ganha rotas no lote 10. |
 | 10 | Vínculos, claim e cabeçalho | a fazer | | | |
 | 11 | Admin, grupo Instituições (A1, A8) | a fazer | | | |
 | 12 | Degrau da família e travas | a fazer | | | |
@@ -258,13 +258,50 @@ todo "treinamento/treinar/treino" (título da seção, botão, frases do formato
 `presente`; espelhos em Markdown regenerados pelos scripts do funil.
 
 ### Lote 9: serviço `institutions`, isolamento e bateria
-- [ ] Pacote no molde do `referrals` (package, Dockerfile, drizzle.config, schema, composition-root, CLAUDE.md)
-- [ ] Papel sem posse, políticas de linha, ajudante de transação
-- [ ] Tabelas `institutions`, `institution_codes`, `invitations`, `staff_entries`
-- [ ] Módulo opcional na borda (rotas, HMAC, token)
-- [ ] `.railway` (serviço, variáveis, railway.ts, production-sources) e `ci.yml`
-- [ ] Bateria de isolamento em `tests/db`
-- [ ] Prova de que a borda sem a variável fica igual
+Levantamento (28/11/2026, molde `packages/referrals`): nenhum serviço usa ainda política de linha (RLS) nem papel sem
+login; o mais próximo é a "cerca" por `set_config` + trigger do members (`pinta-causal-leases.ts:27`). Criar o
+serviço no Railway não passa pelo apply automático (`scripts/ci/railway-config.mjs` só aceita atualização): o
+serviço é provisionado à parte e o ID entra por variável do repositório (`RAILWAY_INSTITUTIONS_SERVICE_ID`, como o
+helpdesk em `ci.yml`). Porta livre: 3016 (a 3012 colide entre referrals e marketing-app).
+
+Desenho:
+- Pacote `packages/institutions` (`@sistemazero/institutions`), porta 3016, schema `institutions`, tabela de
+  migrations `institutions_migrations`; estrutura, env (Zod, produção exige `INTERNAL_API_TOKEN`), servidor
+  (`/healthz`, `/readyz`, erro central, teto de corpo) e Dockerfile no molde do referrals.
+- Isolamento: a migration cria o papel `institutions_tenant` (NOLOGIN, sem posse; `GRANT` de uso no schema e de
+  leitura/escrita nas tabelas, `ALTER DEFAULT PRIVILEGES`) e dá o papel ao usuário que migra (o da aplicação).
+  Toda tabela de instituição tem `institution_id`, `ENABLE` + `FORCE ROW LEVEL SECURITY` e a política
+  `institution_id = nullif(current_setting('app.institution_id', true), '')::uuid` (USING e WITH CHECK).
+  Ajudante único `withInstitution(db, institutionId, fn)`: transação com `set_config('app.institution_id', id,
+  true)` e `SET LOCAL ROLE institutions_tenant`; nenhuma chamada HTTP dentro dela. As leituras da equipe do
+  Sistema Zero (Admin) rodam fora do papel.
+- Tabelas do lote: `institutions` (tipo escola|clinica|parceira, nome, slug, situação, modelo de contrato
+  grade|codigo|programa), `institution_codes` (código da instituição), `invitations` (convite por e-mail com
+  papel, token guardado só como hash, prazo), `staff_entries` (entrada da equipe no espaço, com motivo).
+  Vocabulário em texto com CHECK.
+- Rotas do lote: só as da equipe (criar, listar e ler instituição; criar código) e as de saúde; as rotas de quem
+  trabalha na instituição chegam com os vínculos (Lote 10). Borda: módulo opcional no molde de
+  `arquipelago-routes.ts` (sem `INSTITUTIONS_URL`, a borda fica igual; fora de `PROD_REQUIRED_SECRETS`).
+- Bateria de isolamento (`tests/db`, `INSTITUTIONS_TEST_DATABASE_URL`, banco descartável): com o papel e a
+  instituição B, nada de A aparece, gravar com `institution_id` de A é recusado e atualizar ou apagar A não
+  afeta nada; sem instituição definida, o papel não vê nada. Roda no CI (passo próprio com banco criado antes).
+- Railway: `.railway/services/institutions.json`, `variables.ts` (`common`, `extra.staging` e
+  `extra.production`), `railway.ts`, `production-sources.ts`, `scripts/ci/railway-config.mjs`; CI: lista de
+  serviços, `SVC_ID` por variável, redeploy quando o core muda, passo de testes de banco. Raiz: scripts
+  `dev:institutions`/`test:institutions`, `scripts/dev.ts` e a tabela de portas do README.
+- Na staging, esta sessão cria o serviço, o banco já existe (um Postgres, um schema por serviço), as variáveis
+  (`DATABASE_URL`, `INTERNAL_API_TOKEN`, `APP_ENV`) e, no gateway, `INSTITUTIONS_URL` e
+  `INSTITUTIONS_INTERNAL_TOKEN`; depois confere `rolsuper`/`rolbypassrls` do usuário (o isolamento só vale com
+  o `SET LOCAL ROLE`).
+
+- [x] Pacote, env, servidor, Dockerfile e CLAUDE.md (`packages/institutions`; vocabulário em `@sistemazero/core/institutions`: tipos escola|clinica|parceira, modos grade|codigo|vagas|programa com a grade só na escola, situações preparando|em_uso|pausada|encerrada, papéis gestao|coordenacao|professor|profissional, código da instituição e CNPJ conferido)
+- [x] Migration com o papel, as políticas e as quatro tabelas; ajudante `withInstitution` (`0000` gerada; `0001_tenant_isolation` à mão: DOIS papéis, `institutions_tenant` e `institutions_staff` (a equipe, `USING (true)`), FORCE em todas; `withStaff` para o Admin; o espaço só ganha permissão tabela a tabela, a equipe por `ALTER DEFAULT PRIVILEGES`)
+- [x] Repositórios, serviços e rotas da equipe, com testes (rotas `/institutions/admin/institutions`: listar, criar, ler, editar, código e entrada da equipe com motivo; o repositório do espaço não filtra por instituição de propósito: quem filtra é a política)
+- [x] Bateria de isolamento em banco de verdade (`tests/db/isolation.test.ts`, 11 casos, verde num Postgres 16 descartável; provada por mutação: abrir a política dos convites derruba 5)
+- [x] Borda: módulo opcional, com o teste de que sem a variável nada muda (`api-gateway/src/infrastructure/config/institutions-routes.ts` + `tests/unit/institutions-config.test.ts`: leitura pela equipe, escrita só admin, entrada da equipe pela equipe; URL ausente, inválida ou loopback em produção, ou token curto, desligam só estas rotas, a borda nunca cai)
+- [x] Railway, CI e raiz (scripts, dev.ts, README) (`.railway/staging-services/institutions.json`, NUNCA `services/`: essa é a lista de produção; variáveis só da staging; o gate do Railway aceita o serviço; CI com o banco `institutions_ci`, `INSTITUTIONS_TEST_DATABASE_REQUIRED=1` para a bateria não se pular calada, `SVC_ID` por `RAILWAY_INSTITUTIONS_SERVICE_ID` e redeploy quando o core muda; raiz com `dev:institutions`/`test:institutions` e README. O serviço ficou FORA do `dev:up` padrão, como referrals e helpdesk)
+- [x] Provisionar na staging (serviço, variáveis, gateway) e conferir o papel do usuário do banco (serviço `institutions` `3c791a84-6eff-49a1-b282-8953447eab9b` criado SÓ na staging, região us-west2, branch `staging`, build e deploy iguais ao arquivo; variáveis `NODE_ENV`, `APP_ENV`, `PORT`, `DATABASE_URL`, `INTERNAL_API_TOKEN`, `METRICS_TOKEN`; no gateway `INSTITUTIONS_URL` e `INSTITUTIONS_INTERNAL_TOKEN`, tudo com `--skip-deploys`; o primeiro build, antes do push, falhou como esperado. O papel do usuário do banco se confere no primeiro deploy: a migration `0001` cria os papéis e só passa com permissão para isso)
+- [x] `code-review` em `high`: 1 importante e 9 menores, todos corrigidos. O importante: o CNPJ alfanumérico da Receita (desde julho de 2026) era recusado, e agora `normalizeCnpj` o aceita, com o CHECK `^[0-9A-Z]{12}[0-9]{2}$` (a `0000` ainda não tinha ido a banco nenhum). Os menores: o token interno é aparado dos dois lados; token curto ou URL loopback no gateway desligam só as rotas; o teste da borda não depende de `.env` local; a bateria não se pula calada no CI; o código da instituição tira os hífens das pontas; o CLAUDE.md aponta `staging-services/`; o serviço saiu do `dev:up` padrão; a lista de variáveis é igual à do painel (o `SENTRY_DSN` entra quando for criado)
 
 ### Lote 10: vínculos, claim e cabeçalho
 - [ ] Tabela `institution_links` no auth

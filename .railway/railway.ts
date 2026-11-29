@@ -56,8 +56,9 @@ export default defineRailway((ctx) => {
     allowOnlineResize: true,
     alerts: { usage: { '80': {}, '95': {}, '100': {} } },
   })
-  // Serviços só do staging (o palco de gravação) ficam numa pasta própria: a lista de produção
-  // continua sendo exatamente `services/`, com as origens qualificadas dela.
+  // Serviços só do staging (o palco de gravação e, por enquanto, o institutions) ficam numa pasta
+  // própria: a lista de produção continua sendo exatamente `services/`, com as origens
+  // qualificadas dela.
   const directories = [
     new URL('./services/', import.meta.url),
     ...(production ? [] : [new URL('./staging-services/', import.meta.url)]),

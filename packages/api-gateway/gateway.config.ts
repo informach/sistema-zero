@@ -8,6 +8,7 @@ import {
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
+import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import {
   pintaCausalRoutes,
   pintaRecoveryHelpRoute,
@@ -5586,6 +5587,14 @@ if (ARQUIPELAGO_URL) {
   })
   config.services.arquipelago = arquipelago.service
   config.routes.push(...arquipelago.routes)
+}
+// Instituições (@sistemazero/institutions), só no staging por enquanto. SEM default de propósito:
+// sem INSTITUTIONS_URL o serviço e as rotas não existem e a config segue idêntica (a produção não
+// tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço.
+const institutions = institutionsGatewayFromEnv(process.env, sharedResilience)
+if (institutions) {
+  config.services.institutions = institutions.service
+  config.routes.push(...institutions.routes)
 }
 
 export default config

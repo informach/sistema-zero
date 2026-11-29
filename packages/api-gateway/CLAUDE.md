@@ -1,5 +1,17 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Instituições (28/11/2026, Famílias e Escolas)
+
+`src/infrastructure/config/institutions-routes.ts` (`institutionsGatewayFromEnv`) só entra na config
+quando `INSTITUTIONS_URL` existe: o serviço nasce só no staging, e sem a variável a borda fica
+idêntica. URL inválida, ou produção sem `INSTITUTIONS_INTERNAL_TOKEN`, desliga só estas rotas com
+aviso. As duas variáveis ficam fora de `PROD_REQUIRED_SECRETS` e de `nonLoopbackProdUrls`; o token
+(≥16) vai ao serviço como `x-internal-token`. Rotas (JWT, conta ativa, limite por principal):
+GET `/institutions/admin/institutions[/:id]` para a equipe (`TEAM_ROLES`, 120/min); POST da lista,
+PATCH `/:id` e POST `/:id/codes` só admin (`TEAM_ADMIN_ROLES`); POST `/:id/entries` (a equipe
+registra a entrada com o motivo) para a equipe. As escritas têm `audit: {}`, corpo de 16 KB e
+60/min. O Kids não alcança (segmento `admin`). Teste: `tests/unit/institutions-config.test.ts`.
+
 ## Tempo de uso (28/11/2026, Famílias e Escolas, lote 4)
 
 `members-usage-heartbeat` (POST `/members/usage/heartbeat`, corpo pequeno, 60/min por principal),

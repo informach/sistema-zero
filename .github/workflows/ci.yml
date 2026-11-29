@@ -429,6 +429,18 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
 
+      # Instituições: isolamento por linha (RLS) só se prova no Postgres real. O teste recusa
+      # banco cujo nome não começa com `institutions_` (descartável) e se pula sem a variável.
+      - name: Criar banco descartável de Instituições
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE institutions_ci"
+
+      - name: Testes DB institutions (Postgres real)
+        working-directory: packages/institutions
+        run: bun test tests/db
+        env:
+          INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
+          INSTITUTIONS_TEST_DATABASE_REQUIRED: "1"
+
       - name: Migração do preço anual (Postgres isolado)
         working-directory: packages/catalog
         run: bun test tests/application/annual-price-migration.db.test.ts
@@ -999,6 +1011,7 @@ jobs:
       HELPDESK_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_SERVICE_ID }}
       HELPDESK_APP_SERVICE_ID: ${{ vars.RAILWAY_HELPDESK_APP_SERVICE_ID }}
       LIVE_RECORDER_SERVICE_ID: ${{ vars.RAILWAY_LIVE_RECORDER_SERVICE_ID }}
+      INSTITUTIONS_SERVICE_ID: ${{ vars.RAILWAY_INSTITUTIONS_SERVICE_ID }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -1081,6 +1094,9 @@ jobs:
           [ -n "${HELPDESK_SERVICE_ID:-}" ] && SVC_ID[helpdesk]="$HELPDESK_SERVICE_ID"
           [ -n "${HELPDESK_APP_SERVICE_ID:-}" ] && SVC_ID[helpdesk-app]="$HELPDESK_APP_SERVICE_ID"
           [ -n "${LIVE_RECORDER_SERVICE_ID:-}" ] && SVC_ID[live-recorder]="$LIVE_RECORDER_SERVICE_ID"
+          # Instituições (só no staging por enquanto): fica fora do staging-deploy-baseline.mjs de
+          # propósito, porque nasceu depois da fotografia histórica e não tem recibo de bootstrap.
+          [ -n "${INSTITUTIONS_SERVICE_ID:-}" ] && SVC_ID[institutions]="$INSTITUTIONS_SERVICE_ID"
 
           declare -A WANT=()
           add() { WANT[$1]=1; }
@@ -1093,6 +1109,8 @@ jobs:
           }
           # O palco de gravação só existe no staging e entra no mapa quando o serviço existe.
           add_palco() { [ -z "${SVC_ID[palco-gravacao]:-}" ] || add palco-gravacao; }
+          # Instituições: com RAILWAY_INSTITUTIONS_SERVICE_ID vazia o serviço não existe e fica fora.
+          add_institutions() { [ -z "${SVC_ID[institutions]:-}" ] || add institutions; }
           add_helpdesk_app() {
             [ -n "${SVC_ID[helpdesk-app]:-}" ] || {
               echo "::error::Configure RAILWAY_HELPDESK_APP_SERVICE_ID antes de deployar packages/helpdesk-app"; exit 1;
@@ -1130,7 +1148,7 @@ jobs:
                   # core é lib COMPARTILHADA: além dos serviços, os 3 apps Next o EMPACOTAM
                   # (admin/community via member-shell+studio; kids direto) — sem eles aqui, o
                   # front servia um core VELHO até alguém deployar na mão.
-                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
+                  packages/core/*) for s in api-gateway arquipelago-api auth catalog payments members messaging funnel fiscal hub marketing referrals admin community community-kids marketing-app; do add "$s"; done; add_palco; add_institutions; [ -n "${SVC_ID[helpdesk]:-}" ] && add helpdesk; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
                   # O player e as artes ediSVG são empacotados pelos três aplicativos.
                   packages/edisvg/*) add admin; add community; add community-kids; add_palco ;;
                   packages/ui/*) add admin; add community; add community-kids; add_palco; add funnel; add marketing-app; [ -n "${SVC_ID[helpdesk-app]:-}" ] && add helpdesk-app ;;
@@ -1162,6 +1180,7 @@ jobs:
                   packages/marketing/*) add marketing ;; # ferramenta de marketing (API)
                   packages/marketing-app/*) add marketing-app ;; # front da ferramenta de marketing
                   packages/referrals/*) add referrals ;; # indicações e bolsas (API)
+                  packages/institutions/*) add_institutions ;; # escolas, clínicas e projetos parceiros (API, só staging)
                   packages/helpdesk/*) add_helpdesk ;;
                   packages/helpdesk-app/*) add_helpdesk_app ;;
                   # Contrato PURO compartilhado: backend + console + member-shell (BFF dos 2 apps de aluno e o admin).

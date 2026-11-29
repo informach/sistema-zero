@@ -497,6 +497,17 @@ const common: Record<string, string[]> = {
     'R2_PRIVATE_BUCKET',
     'R2_SECRET_ACCESS_KEY',
   ],
+  // Instituições (28/11/2026), só no staging por enquanto: a definição mora em
+  // `staging-services/` e o serviço não tem entrada em `extra.production`. Criar as variáveis no
+  // painel do staging antes do push que declara o serviço.
+  institutions: [
+    'APP_ENV',
+    'DATABASE_URL',
+    'INTERNAL_API_TOKEN',
+    'METRICS_TOKEN',
+    'NODE_ENV',
+    'PORT',
+  ],
 }
 
 const extra: Record<string, Record<string, string[]>> = {
@@ -507,7 +518,9 @@ const extra: Record<string, Record<string, string[]>> = {
     catalog: [],
     referrals: [],
     payments: [],
-    'api-gateway': [],
+    // Instituições (28/11/2026): o serviço só existe no staging, então a URL e o token interno
+    // ficam fora da lista comum (a produção não tem as variáveis).
+    'api-gateway': ['INSTITUTIONS_INTERNAL_TOKEN', 'INSTITUTIONS_URL'],
     fiscal: [],
     marketing: [],
     auth: [],
@@ -526,6 +539,7 @@ const extra: Record<string, Record<string, string[]>> = {
     admin: ['COURSE_PUBLICATION_SOURCE_TOKEN'],
     'community-kids': ['STUDIO_CLASSIC_SHELL_ENABLED', 'STUDIO_EXAMPLES_ORIGIN'],
     'palco-gravacao': [],
+    institutions: [],
   },
   production: {
     'arquipelago-api': [],
