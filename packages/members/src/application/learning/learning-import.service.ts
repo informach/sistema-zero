@@ -74,7 +74,14 @@ function importedContent(
   mode: 'preserve' | 'replace',
 ): DraftBlock['content'] {
   if (!previous || previous.kind !== authored.kind) return authored
-  if (authored.kind === 'pinta') return { ...authored, initialAsset: previous.initialAsset }
+  if (authored.kind === 'pinta') {
+    // O desenho inicial da aula fica o que a equipe já tinha (inclusive editado no Admin). A
+    // entrega da GALERIA não tem desenho (`initialAsset: null`): trocada pelo bloco de desenho da
+    // autoria nova (O Jogo do Meu Jeito, 29/11/2026), ela ficava sem desenho e a publicação recusava.
+    const anterior = previous as { gallery?: unknown; initialAsset?: unknown }
+    if (anterior.gallery !== undefined || anterior.initialAsset == null) return authored
+    return { ...authored, initialAsset: previous.initialAsset }
+  }
   if (
     mode === 'preserve' &&
     authored.kind === 'studio' &&
