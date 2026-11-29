@@ -5,10 +5,10 @@
 
 ## Como retomar
 
-- **Lote atual:** 10, vínculos, claim e cabeçalho (auth, core, api-gateway, member-shell).
-- **Situação:** Lotes 0 a 9 no ar na staging (o último, `0dd6434e3`; a lista completa no quadro abaixo). O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. CI: as suítes inteiras passaram com os Lotes 5 e 6; os runs dos Lotes 7 e 8 foram cancelados pela fila e entram no run do Lote 9. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`). ⚠️ No Git Bash, `git show origin/staging:.railway/x` precisa de `MSYS_NO_PATHCONV=1` (sem isso o caminho é convertido e a comparação mente).
-- **Próximo passo exato:** conferir o CI do Lote 9 (`gh run list --branch staging`; vermelho desta frente se conserta antes de seguir; registrar o typecheck quando ele rodar) e o gateway da staging redeployado com `INSTITUTIONS_URL` (o push mexeu no gateway); o Lote 10 está EM ANDAMENTO (vínculos no auth, claim `inst`, cabeçalho `x-auth-institutions`, sessão do member-shell, rotas internas do auth e motivo no "entrar como"; as rotas internas só entram na borda no lote 11, com o consumidor `institutions`).
-- **Trabalho sem commit:** o Lote 10 inteiro, revisado (core, auth, api-gateway, member-shell e este controle), indo para o commit.
+- **Lote atual:** 11, Admin, grupo Instituições, telas A1 e A8 (admin, institutions, auth).
+- **Situação:** Lotes 0 a 10 no ar na staging (o último, `59017f10f`; a lista completa no quadro abaixo). O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. CI: as suítes inteiras passaram com os Lotes 5 e 6; os runs dos Lotes 7 a 10 seguem na fila (um run por vez; os do meio são cancelados e entram no seguinte). ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).
+- **Próximo passo exato:** conferir o CI (`gh run list --branch staging`; vermelho desta frente se conserta antes de seguir; registrar o typecheck quando ele rodar) e o deploy do auth na staging com a migration `0028` (nova tabela); depois começar o Lote 11 pela seção dele em `PLANO.md`. O Lote 11 também precisa: registrar na borda as rotas internas `/auth/internal/institution-links*` (HMAC, `allowedConsumers: ['institutions']`, `authInternalTransforms`, `route-registry.test.ts`) com o consumidor `institutions` (segredo HMAC novo no gateway e no serviço, só staging); o Admin mandar o motivo do "entrar como" e decidir onde o texto é guardado.
+- **Trabalho sem commit:** nenhum desta frente.
 - **Última atualização:** 28/11/2026.
 
 ## Legenda
@@ -29,7 +29,7 @@
 | 7 | Moderação com retorno e recurso | push | `ba002a14f` | | Suítes inteiras, typecheck e e2e ficam com o CI. Telas não conferidas no navegador (exigem login e banco). |
 | 8 | Promessa nova nas páginas | push | `585171837` | | Só texto. Testes de navegador e typecheck ficam com o CI. Páginas não conferidas no navegador. |
 | 9 | Serviço `institutions`, isolamento e bateria | push | `0dd6434e3` | | Bateria verde em Postgres 16 descartável (provada por mutação). Typecheck e suítes ficam com o CI. Rotas só da equipe; o espaço da instituição ganha rotas no lote 10. |
-| 10 | Vínculos, claim e cabeçalho | revisado | | | Teste de banco verde em Postgres descartável; typecheck e suítes ficam com o CI. As rotas internas do auth entram na borda no lote 11. O motivo do "entrar como" ainda não é guardado (lote 11). |
+| 10 | Vínculos, claim e cabeçalho | push | `59017f10f` | | Teste de banco verde em Postgres descartável; typecheck e suítes ficam com o CI. As rotas internas do auth entram na borda no lote 11. O motivo do "entrar como" ainda não é guardado (lote 11). |
 | 11 | Admin, grupo Instituições (A1, A8) | a fazer | | | |
 | 12 | Degrau da família e travas | a fazer | | | |
 | 13 | Catálogo e compra | a fazer | | | |
@@ -313,6 +313,7 @@ Desenho:
 - [x] Rotas internas: gravar, encerrar, checar na hora (`/auth/internal/institution-links*`; ⚠️ ainda FORA da borda: o consumidor `institutions`, por HMAC, nasce no lote 11)
 - [x] Motivo no "entrar como" (`reason` opcional, 10 a 500; em branco vale como ausente; o texto não vai ao log, só o tamanho; guardar o texto na auditoria fica para o lote 11)
 - [x] Implementado por um agente e revisado aqui; teste de banco dos vínculos verde num Postgres 16 descartável (8 casos)
+- [x] Commit e push (`59017f10f`, montado sobre a staging remota)
 - [x] `code-review` em `high`: 4 importantes e 2 menores, todos corrigidos. Regravar um vínculo apagava o estado e o fim (um aluno pendente virava ativo antes do bilhete; o fim do contrato sumia): agora regravar conserva o que não veio e `null` apaga de propósito. O fim podia ficar antes do início gravado: CHECK `institution_links_period_ck` (a `0028` foi gerada de novo, nada aplicado ainda). Arquivar o perfil não encerrava os vínculos e a checagem seguia dizendo "ativo": `archiveOwned` encerra na mesma transação e a checagem só vale para conta ativa e perfil não arquivado. A sessão de suporte levava os papéis do alvo (no modo escrita agiria como a gestora): agora não leva vínculo nenhum. Os menores: o motivo saiu do log; motivo em branco vale como ausente
 
 ### Lote 11: Admin, grupo Instituições (A1, A8)
