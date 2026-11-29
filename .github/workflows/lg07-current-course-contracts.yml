@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: c4f4f76b06f2bc51af1cf099412e3e00988d7e55
+          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -69,6 +69,10 @@ jobs:
       - name: Preparar navegadores das provas de persistência do Studio
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium
+      - name: Types of the newly received Palco fix
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: bun run --cwd packages/palco-gravacao typecheck
       - name: Manifestos das aulas interativas
         run: |
           bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts
