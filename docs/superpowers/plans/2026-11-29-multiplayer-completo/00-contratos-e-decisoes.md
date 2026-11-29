@@ -201,6 +201,7 @@ Arquivos donos: `packages/multiplayer-sim/schema/abi.json`, `native/src/lib.rs` 
 
 ```text
 sz_abi_version() -> u32
+sz_dimension_mask() -> u32
 sz_buffer_ptr() -> u32
 sz_buffer_capacity() -> u32
 sz_init(input_len:u32) -> i32
@@ -212,6 +213,8 @@ sz_output_ptr() -> u32
 sz_output_len() -> u32
 sz_dispose() -> i32
 ```
+
+`sz_dimension_mask` identifica os backends efetivamente compilados: bits de dimensão 2 e 3, valor 12. A identificação e a memória fixa são a entrega inicial MP-01; as operações de simulação/buffer/restauração só ficam disponíveis com MP-04 a MP-06. Não há implementação fictícia dessas operações no bootstrap.
 
 O host copia input para um buffer reservado e verifica capacidade; cada chamada retorna código 0 ou erro enumerado. Init recebe regras, versão, modo, seed e estado inicial. Step recebe tick esperado, lista ordenada de entradas e comandos autorizados. Checkpoint contém regras/hash, kernel/hash, tick, acumuladores, IDs livres, corpos/colliders/joints, estado do solver, componentes, fases, RNG público/privado e cursor de comandos duráveis. Restore verifica tudo antes de tornar o estado executável.
 

@@ -22,7 +22,7 @@ Aplicam-se as restrições do plano principal e os limites versionados do contra
 
 **Interfaces:** `qualifyRuntime():Promise<QualificationReport>`, com `{bun,rust,wasmHash,sdk,transport,success,checks:{name,passed,details}[]}`; `assertDisposableEnvironment(env):VerifiedTestEnvironment`, que recusa URL ausente, host de serviço real, banco sem prefixo de teste e Redis sem namespace exclusivo. Relatório deve registrar versões exatas, engines/peers, licenças e hashes. Fixtures de publicação e ator são JSON sintético versionado em `packages/multiplayer/tests/fixtures/`.
 
-- [ ] Criar teste de handshake Bun/SDK/schema, ping, reserva, reconexão e shutdown usando o conjunto de versões do contrato; adicionar teste do guard contra URL de produção. Exemplo em `qualification.test.ts`:
+- [x] Criar teste de handshake Bun/SDK/schema, ping, reserva, reconexão e shutdown usando o conjunto de versões do contrato; adicionar teste do guard contra URL de produção. Exemplo em `qualification.test.ts`:
 
 ```ts
 test('a combinação fixada passa por uma conexão real', async () => {
@@ -32,9 +32,9 @@ test('a combinação fixada passa por uma conexão real', async () => {
 })
 ```
 
-- [ ] Rodar `bun test packages/multiplayer/tests/qualification.test.ts`; resultado inicial esperado: implementação ausente ou qualificação reprovada, nunca um skip verde. Implementar runner com timeout de 60 s, portas efêmeras e limpeza em `finally`. Produzir scripts `test`, `typecheck`, `db:generate`, `db:migrate` e `qualify` no pacote novo.
-- [ ] Construir kernel mínimo com ABI 1, comparar hash de builds limpos e gravar `compatibility.lock.json`, Cargo.lock e dependências exatas. Não encerrar a tarefa com hipótese de compatibilidade: se o conjunto falhar, selecionar versões públicas compatíveis e repetir os testes.
-- [ ] Repetir teste e `bun run --cwd packages/multiplayer qualify`; exigir todas as checks aprovadas, typecheck dos três pacotes e licença permitida. Guardar relatório MP-01 e comitar somente arquivos da tarefa.
+- [x] Rodar `bun test packages/multiplayer/tests/qualification.test.ts`; resultado inicial esperado: implementação ausente ou qualificação reprovada, nunca um skip verde. Implementar runner com timeout de 60 s, portas efêmeras e limpeza em `finally`. Produzir scripts `test`, `typecheck`, `db:generate`, `db:migrate` e `qualify` no pacote novo.
+- [x] Construir kernel mínimo com ABI 1, comparar hash de builds limpos e gravar `compatibility.lock.json`, Cargo.lock e dependências exatas. Não encerrar a tarefa com hipótese de compatibilidade: se o conjunto falhar, selecionar versões públicas compatíveis e repetir os testes.
+- [x] Repetir teste e `bun run --cwd packages/multiplayer qualify`; exigir todas as checks aprovadas, typecheck dos três pacotes e licença permitida. Guardar relatório MP-01 e comitar somente arquivos da tarefa.
 
 ## MP-02 · Composição única, preservação de importação e ciclo complementar
 

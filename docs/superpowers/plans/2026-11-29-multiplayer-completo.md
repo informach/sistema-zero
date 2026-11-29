@@ -25,10 +25,11 @@
 - Nenhuma tarefa termina só com teste de um exemplo. Os contratos, negativas, concorrência e recuperação relevantes acompanham a implementação.
 - Não usar `db:push` em produção, editar migration gerada à mão, instalar dependências com `latest` ou publicar pelo sucesso aparente de um deploy sem verificar seu SHA.
 - UI e documentação em português claro, sem travessão. Criança recebe orientação; cobrança e contratação aparecem para o responsável.
+- Identidade visual obrigatória: reutilizar `packages/ui/src/styles/theme-kids.css`, `tool-chrome.css` e componentes Kids existentes, respeitando os temas Padrão e Pink, tipografia, espaçamento, arredondamento, foco e alvos de toque da plataforma. As telas novas não criam uma paleta paralela.
 
 ## 1. O que esta entrega inclui
 
-A entrega abrange a proposta inteira, incluindo itens antes tratados como expansão: ingresso patrocinado de familiares/colegas sem acesso pago próprio, recuperação de processo, múltiplas réplicas, SDK desktop autenticado e homologação de todos os motores. Não há autorização para implementar ou publicar sistemas neste ato; este é o plano que orienta esse trabalho.
+A entrega abrange a proposta inteira, incluindo itens antes tratados como expansão: ingresso patrocinado de familiares/colegas sem acesso pago próprio, recuperação de processo, múltiplas réplicas, SDK desktop autenticado e homologação de todos os motores. A dona autorizou a implementação em 29/11/2026 e determinou o uso da identidade visual da plataforma Kids. A execução segue as dependências, com evidência por tarefa e integração dos commits verificados.
 
 O produto não promete transformar qualquer programa existente em um jogo autoritativo com um clique. O autor define entidades, entradas e regras compartilhadas pelos blocos ou SDK oficiais. Código local continua disponível para desenho e apresentação. Comandos que tentem usar física nativa ou código livre como autoridade recebem diagnóstico preservando o projeto. Isso é uma fronteira de segurança e de semântica, não uma funcionalidade incompleta.
 
@@ -138,4 +139,4 @@ O custo mensal de hospedagem será preenchido com medição no MP-54/58, usando 
 - [ ] Manifesto da release, migrações, configuração, artefatos WASM/desktop e código em execução conferidos em staging e produção.
 - [ ] Transição comercial de publicações legadas aprovada e comunicada, capacidade medida e suporte preparado.
 
-**Estado deste documento:** planejamento. Nenhuma dessas caixas representa uma implementação já feita. O registro das verificações do próprio plano está na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md).
+**Estado deste documento:** implementação em andamento. O estado de cada tarefa e seus relatórios estão na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md). As caixas globais acima só serão marcadas no aceite integrado da versão completa.

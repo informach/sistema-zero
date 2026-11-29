@@ -69,11 +69,11 @@ Para cada combinação homologada, comprovar: propriedade e identidade, regra/pl
 
 ## 3. Registro mestre das tarefas
 
-Todas começam pendentes. Dependências listadas são de entregável, não autorização para trabalhar em produção. Onde aparece uma faixa, todos os MPs da faixa são necessários. Testes novos de uma dependência podem ser escritos antes, mas aceite depende do código real.
+O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependências listadas são de entregável; cada conclusão exige evidência e commit. Onde aparece uma faixa, todos os MPs da faixa são necessários. Testes novos de uma dependência podem ser escritos antes, mas aceite depende do código real.
 
 | ID | Entregável | Dependências diretas | Estado |
 | --- | --- | --- | --- |
-| MP-01 | Versões, locks e cadeia qualificada | Nenhuma | [ ] |
+| MP-01 | Versões, locks e cadeia qualificada | Nenhuma | [x] [Evidência](../../../qa/multiplayer/MP-01.md), `57993dc5f` |
 | MP-02 | Composição e preservação | 01 | [ ] |
 | MP-03 | Protocolo, schemas e limites | 02 | [ ] |
 | MP-04 | Regras e análise de custo | 03 | [ ] |
@@ -163,6 +163,6 @@ Esses achados são resultados de leitura local usados para projetar a mudança. 
 
 O plano foi dividido em um documento principal e dez complementos. A revisão documental deve conferir: 64 tarefas únicas, dependências sem ciclo, todos os motores, três modos, referências locais, cercas de código, tabelas e ausência de placeholders. Comandos de teste definidos para a implementação permanecem não executados neste trabalho de planejamento.
 
-O estado de implementação continua totalmente pendente. Somente a execução dos MPs preencherá os relatórios `docs/qa/multiplayer/MP-XX.md`. Não usar este documento como evidência de feature pronta ou de deploy realizado.
+A implementação está em andamento. MPs concluídos têm relatório em `docs/qa/multiplayer/MP-XX.md` e commit indicado no registro mestre. A conclusão de uma tarefa de fundação não constitui aceite da extensão completa ou deploy de partidas.
 
-Verificação documental em 29/11/2026: 64 tarefas únicas, 64 linhas de dependências sem ciclo, dez motores e três modalidades presentes; links locais, cercas de código e estrutura das tabelas conferidos. A revisão também conferiu a preservação do legado, fases híbridas, identidade gratuita, retomada durável, subprocessos supervisionados e distribuição desktop. Os testes de implementação descritos serão executados nos respectivos MPs; este trabalho alterou somente documentação.
+Verificação documental da fase de planejamento em 29/11/2026: 64 tarefas únicas, 64 linhas de dependências sem ciclo, dez motores e três modalidades presentes; links locais, cercas de código e estrutura das tabelas conferidos. A revisão também conferiu a preservação do legado, fases híbridas, identidade gratuita, retomada durável, subprocessos supervisionados e distribuição desktop. As evidências de implementação são registradas separadamente, por tarefa.
