@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "modeloDeProducao": "ElevenLabs v4",
+  "master": "A professora grava toda a fala; a versão adulta conserva o master integral.",
+  "pausaEntrePartes": {
+    "tag": "[long pause]",
+    "alvoDeEdicaoSegundos": 3,
+    "duracaoGarantidaPelaTag": false
+  },
+  "clipes": ["video-abertura", "video-criar"],
+  "intervencoes": [
+    {
+      "id": "video-abertura-K1",
+      "clipe": "video-abertura",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "seis, então são seis braços. E quanto ela vira? A conta está no bloco virar à esquerda: 360 dividido por REPETICOES.",
+      "ancoraDepois": "Uma volta inteira tem 360 graus. Dividindo a volta pelo número de braços, os braços ficam com o mesmo espaço entre",
+      "falaPrincipal": "Por que dividir 360 pelo número de braços?",
+      "falaPersonagem": "Por que dividir 360 pelo número de braços?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-abertura-K2",
+      "clipe": "video-abertura",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "pelo número de braços, os braços ficam com o mesmo espaço entre eles, e a tartaruga termina no lugar onde começou.",
+      "ancoraDepois": "Dá, sim! É só mudar o número de REPETICOES, e a conta acerta a virada sozinha. Na próxima parte, você monta o seu",
+      "falaPrincipal": "E dá para fazer com mais braços?",
+      "falaPersonagem": "E dá para fazer com mais braços?",
+      "tags": ["[curious]"]
+    },
+    {
+      "id": "video-criar-K1",
+      "clipe": "video-criar",
+      "personagem": "Dedé",
+      "ocorrencia": 1,
+      "ancoraAntes": "360, escolha a divisão e coloque REPETICOES do outro lado. Repare na linha t.left, que divide 360 por REPETICOES.",
+      "ancoraDepois": "Confira se o virar à esquerda está dentro do repetir, depois do andar para trás. A tartaruga precisa voltar ao centro",
+      "falaPrincipal": "E se os braços ficarem tortos?",
+      "falaPersonagem": "E se os braços ficarem tortos?",
+      "tags": ["[curious]"]
+    }
+  ]
+}

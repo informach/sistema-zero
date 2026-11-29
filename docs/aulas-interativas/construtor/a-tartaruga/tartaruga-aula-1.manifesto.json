@@ -1,0 +1,457 @@
+{
+  "version": 5,
+  "courseSlug": "jornada-construtor-extra-2",
+  "lessonSlug": "aula-1",
+  "title": "A estrela da tartaruga",
+  "blocks": [
+    {
+      "key": "video-abertura",
+      "plannedVideo": "Título: Uma tartaruga que desenha\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Mas eu nunca escrevi Python. Vou conseguir?\",\"falaPersonagem\":\"Mas eu nunca escrevi Python. Vou conseguir?\",\"ancoraAntes\":\"e à direita está o Python. Repare: cada bloco é uma linha do programa. Quando você muda um bloco, a linha muda junto.\",\"ancoraDepois\":\"Vai, sim! Você monta com os blocos, que já conhece, e vai lendo o Python ao lado. Vamos ler este programa de cima para\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu mudar esse cinco?\",\"falaPersonagem\":\"E se eu mudar esse cinco?\",\"ancoraAntes\":\"a tartaruga vira 144 graus, e a estrela fecha certinho. Por último, manter a janela aberta deixa o desenho na tela.\",\"ancoraDepois\":\"Boa pergunta! Antes de testar, você vai tentar adivinhar o que acontece. Quando terminar, clique em Próxima parte.\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+    },
+    {
+      "key": "ponte-abertura",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Nesta aventura, a tartaruga desenha o que o programa manda. Cada bloco é uma linha de Python. Quando terminar o vídeo, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "video-material",
+      "plannedVideo": "Título: O seu Passo a passo do projeto\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-material. Gravação pendente."
+    },
+    {
+      "key": "ponte-material",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Este é o seu Passo a passo do projeto! Quando precisar de um passo, você pode ler aqui mesmo ou baixar para guardar. Para continuar, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "ponte-prever",
+      "content": {
+        "kind": "dialogue",
+        "pose": "thinking",
+        "text": "Antes de mudar o programa, adivinhe o que a tartaruga vai desenhar! Escolha uma resposta e clique em Responder. Leia a explicação. Você pode tentar de novo. Quando terminar, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "quiz-prever",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "sete-pontas",
+            "prompt": "Na estrela, `PONTAS = 5`. Se você trocar por `PONTAS = 7` e rodar de novo, o que a tartaruga desenha?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "A mesma estrela de 5 pontas."
+              },
+              {
+                "id": "b",
+                "label": "Uma estrela de 7 pontas."
+              },
+              {
+                "id": "c",
+                "label": "Só uma linha reta."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "O repetir roda PONTAS vezes: com 7, a tartaruga anda e vira 7 vezes. A virada também usa PONTAS, então a estrela fecha com 7 pontas."
+          },
+          {
+            "id": "tamanho",
+            "prompt": "E se `TAMANHO` mudar de `150` para `50`?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "A estrela fica menor."
+              },
+              {
+                "id": "b",
+                "label": "A estrela ganha mais pontas."
+              },
+              {
+                "id": "c",
+                "label": "A linha fica mais grossa."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "TAMANHO é quantos passos a tartaruga anda em cada ponta. Com menos passos, cada linha fica mais curta, e a estrela inteira fica menor."
+          },
+          {
+            "id": "linha-do-bloco",
+            "prompt": "Qual linha de Python é o bloco **andar para frente** com TAMANHO?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "`TAMANHO = 150`"
+              },
+              {
+                "id": "b",
+                "label": "`t.right(TAMANHO)`"
+              },
+              {
+                "id": "c",
+                "label": "`t.forward(TAMANHO)`"
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "O t é a tartaruga, e forward quer dizer para frente. Então t.forward(TAMANHO) manda a tartaruga andar TAMANHO passos. O right é a virada à direita."
+          },
+          {
+            "id": "cor",
+            "prompt": "A `COR` guarda `\"gold\"`. O que muda se você trocar por `\"deeppink\"`?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Nada: a cor é só um nome."
+              },
+              {
+                "id": "b",
+                "label": "A cor da linha da estrela."
+              },
+              {
+                "id": "c",
+                "label": "O número de pontas."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "O bloco cores da caneta usa COR. Com deeppink, a tartaruga desenha a mesma estrela, com a linha rosa forte."
+          }
+        ]
+      }
+    },
+    {
+      "key": "video-mudar",
+      "plannedVideo": "Título: Mude a estrela\n\nMaster integral da professora. Roteiro: tartaruga-aula-1.roteiro.md, clipe video-mudar. Substituições kids: [{\"id\":\"video-mudar-K1\",\"clipe\":\"video-mudar\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se o desenho ficar esquisito?\",\"falaPersonagem\":\"E se o desenho ficar esquisito?\",\"ancoraAntes\":\"dá. Agora clique no gold do bloco guardar COR e escreva o nome de uma cor em inglês, como deeppink, que é rosa forte.\",\"ancoraDepois\":\"Sem problema: é só voltar o número e rodar de novo. Use números ímpares, como cinco, sete ou nove: com eles, a estrela\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+    },
+    {
+      "key": "ponte-mudar",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Agora mude a estrela! Clique em Expandir e rode o programa. Troque o 5 de PONTAS por outro número ímpar e coloque desenhar ponto logo abaixo do repetir. Rode de novo. Depois clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Concluir aula."
+      }
+    },
+    {
+      "key": "materiais",
+      "content": {
+        "kind": "materials",
+        "title": "Passo a passo do projeto: A Tartaruga",
+        "bookPreview": true,
+        "items": [
+          {
+            "id": "texto-ajuda",
+            "kind": "text",
+            "markdown": "Precisa de ajuda com a plataforma? Abra um destes passo a passo do Como fazer."
+          },
+          {
+            "id": "como-estudio",
+            "kind": "link",
+            "label": "Como usar o Estúdio",
+            "url": "/como-fazer/estudio-achar-e-organizar-blocos"
+          },
+          {
+            "id": "plataforma-baixar-materiais",
+            "kind": "link",
+            "label": "Como abrir o Passo a passo do projeto e os materiais",
+            "url": "/como-fazer/plataforma-baixar-materiais"
+          },
+          {
+            "id": "plataforma-abrir-uma-aula",
+            "kind": "link",
+            "label": "Como abrir uma aula e trocar de parte",
+            "url": "/como-fazer/plataforma-abrir-uma-aula"
+          },
+          {
+            "id": "plataforma-ampliar-a-atividade",
+            "kind": "link",
+            "label": "Como dar mais espaço ao jogo e à experiência",
+            "url": "/como-fazer/plataforma-ampliar-a-atividade"
+          },
+          {
+            "id": "plataforma-pedir-ajuda",
+            "kind": "link",
+            "label": "Como pedir ajuda à equipe",
+            "url": "/como-fazer/plataforma-pedir-ajuda"
+          }
+        ]
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "allowedModes": ["blocks", "bridge"],
+        "allowLevelReveal": false,
+        "pythonLevel": 1,
+        "allowBlocks": [
+          "sz_py_import_one",
+          "sz_py_assign",
+          "sz_py_variable",
+          "sz_py_integer",
+          "sz_py_text",
+          "sz_py_arithmetic",
+          "sz_py_repeat",
+          "sz_py_turtle_new_turtle",
+          "sz_py_turtle_turtle_color",
+          "sz_py_turtle_turtle_forward",
+          "sz_py_turtle_turtle_back",
+          "sz_py_turtle_turtle_right",
+          "sz_py_turtle_turtle_left",
+          "sz_py_turtle_turtle_dot",
+          "sz_py_turtle_turtle_circle",
+          "sz_py_turtle_turtle_pensize",
+          "sz_py_turtle_screen_mainloop"
+        ],
+        "initialProject": {
+          "formatVersion": 3,
+          "id": "tartaruga-estrela-inicio",
+          "name": "A estrela da tartaruga",
+          "createdAt": 0,
+          "updatedAt": 0,
+          "programmingLanguage": "python",
+          "runtime": {
+            "profileId": "python-browser",
+            "releaseId": "2026-10-25-integrated-games-2",
+            "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1"
+          },
+          "kind": "classic",
+          "mode": "bridge",
+          "projectTools": [],
+          "installedExtensions": [
+            {
+              "id": "python-turtle",
+              "version": "1.0.0",
+              "installedAt": 0
+            }
+          ],
+          "assets": [],
+          "python": {
+            "entrypoint": "main.py",
+            "dependencyLock": {
+              "lockVersion": 1,
+              "target": "browser",
+              "pythonVersion": "3.14.2",
+              "runtimeManifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+              "requirementsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "packages": []
+            }
+          },
+          "ir": null,
+          "blocksState": null,
+          "files": {
+            "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 5\nTAMANHO = 150\nCOR = \"gold\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nturtle.done()\n",
+            "requirements.txt": ""
+          }
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "7a27a2a0-0000-4000-8001-000000000001": {
+              "formatVersion": 3,
+              "id": "tartaruga-estrela-inicio",
+              "name": "A estrela da tartaruga",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "programmingLanguage": "python",
+              "runtime": {
+                "profileId": "python-browser",
+                "releaseId": "2026-10-25-integrated-games-2",
+                "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1"
+              },
+              "kind": "classic",
+              "mode": "bridge",
+              "projectTools": [],
+              "installedExtensions": [
+                {
+                  "id": "python-turtle",
+                  "version": "1.0.0",
+                  "installedAt": 0
+                }
+              ],
+              "assets": [],
+              "python": {
+                "entrypoint": "main.py",
+                "dependencyLock": {
+                  "lockVersion": 1,
+                  "target": "browser",
+                  "pythonVersion": "3.14.2",
+                  "runtimeManifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+                  "requirementsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "packages": []
+                }
+              },
+              "ir": null,
+              "blocksState": null,
+              "files": {
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 5\nTAMANHO = 150\nCOR = \"gold\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nturtle.done()\n",
+                "requirements.txt": ""
+              }
+            },
+            "7a27a2a0-0000-4000-8001-000000000002": {
+              "formatVersion": 3,
+              "id": "tartaruga-estrela-referencia",
+              "name": "A estrela da tartaruga",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "programmingLanguage": "python",
+              "runtime": {
+                "profileId": "python-browser",
+                "releaseId": "2026-10-25-integrated-games-2",
+                "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1"
+              },
+              "kind": "classic",
+              "mode": "bridge",
+              "projectTools": [],
+              "installedExtensions": [
+                {
+                  "id": "python-turtle",
+                  "version": "1.0.0",
+                  "installedAt": 0
+                }
+              ],
+              "assets": [],
+              "python": {
+                "entrypoint": "main.py",
+                "dependencyLock": {
+                  "lockVersion": 1,
+                  "target": "browser",
+                  "pythonVersion": "3.14.2",
+                  "runtimeManifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+                  "requirementsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "packages": []
+                }
+              },
+              "ir": null,
+              "blocksState": null,
+              "files": {
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nPONTAS = 7\nTAMANHO = 150\nCOR = \"deeppink\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nfor _ in range(PONTAS):\n    t.forward(TAMANHO)\n    t.right(180 - 180 / PONTAS)\nt.dot(30)\nt.circle(40)\nturtle.done()\n",
+                "requirements.txt": ""
+              }
+            }
+          },
+          "sections": {
+            "mudar": {
+              "entryExampleId": "7a27a2a0-0000-4000-8001-000000000001",
+              "solutionExampleId": "7a27a2a0-0000-4000-8001-000000000002"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "abertura",
+      "title": "Uma tartaruga que desenha",
+      "intent": "explanation",
+      "objective": "Uma tartaruga que desenha.",
+      "blockKeys": ["video-abertura", "ponte-abertura"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-abertura"]
+      }
+    },
+    {
+      "key": "material",
+      "title": "O seu Passo a passo do projeto",
+      "intent": "material",
+      "objective": "O seu Passo a passo do projeto.",
+      "blockKeys": ["video-material", "ponte-material", "materiais"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-material"]
+      }
+    },
+    {
+      "key": "prever",
+      "title": "Adivinhe antes de rodar",
+      "intent": "explanation",
+      "objective": "Adivinhe antes de rodar.",
+      "blockKeys": ["ponte-prever", "quiz-prever"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["quiz-prever"]
+      }
+    },
+    {
+      "key": "mudar",
+      "title": "Mude a estrela",
+      "intent": "delivery",
+      "objective": "Mude a estrela.",
+      "blockKeys": ["video-mudar", "ponte-mudar", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-mudar", "projeto"],
+        "projectChecks": [
+          {
+            "id": "pontas-mudou",
+            "label": "Em Configurações, PONTAS guarda um número diferente de 5.",
+            "hint": "Clique no 5 do bloco guardar PONTAS e escreva outro número ímpar, como 7 ou 9. Depois, rode de novo.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "behavior",
+              "steps": [
+                {
+                  "action": "wait",
+                  "ms": 1000
+                }
+              ],
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "PONTAS"
+                },
+                "compare": "notEquals",
+                "value": 5
+              }
+            }
+          },
+          {
+            "id": "ponto-no-fim",
+            "label": "Depois de repetir, a tartaruga desenha um ponto.",
+            "hint": "Abra Turtle e Caneta e cores e encaixe desenhar ponto logo abaixo do repetir, fora dele.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "callsFunction",
+              "name": "t.dot"
+            }
+          },
+          {
+            "id": "circulo-extra",
+            "label": "Extra: a tartaruga também desenha um círculo.",
+            "hint": "Abra Turtle e Caneta e cores e encaixe desenhar círculo onde quiser. Teste para ver onde ele aparece.",
+            "optional": true,
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "callsFunction",
+              "name": "t.circle"
+            }
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    }
+  ]
+}

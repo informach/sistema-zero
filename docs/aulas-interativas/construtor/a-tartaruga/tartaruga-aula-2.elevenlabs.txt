@@ -1,0 +1,57 @@
+[upbeat, welcoming voice] Oi! Na aula passada, você leu e mudou a estrela da tartaruga. Hoje você vai criar um desenho seu: um spinner.
+
+[interested, animated voice] Olha este spinner aqui. Cada braço é igual: a tartaruga anda para frente, desenha um ponto na ponta e anda para trás, de volta ao centro.
+
+[engaging, energetic, conversational voice] Depois ela vira à esquerda e faz o próximo braço. O repetir faz isso REPETICOES vezes. Aqui, REPETICOES guarda seis, então são seis braços.
+
+[engaging, energetic, conversational voice] E quanto ela vira? A conta está no bloco virar à esquerda: 360 dividido por REPETICOES.
+
+[curious] Por que dividir 360 pelo número de braços?
+
+[reassuring, encouraging voice] Uma volta inteira tem 360 graus. Dividindo a volta pelo número de braços, os braços ficam com o mesmo espaço entre eles, e a tartaruga termina no lugar onde começou.
+
+[curious] E dá para fazer com mais braços?
+
+[upbeat, encouraging voice] Dá, sim! É só mudar o número de REPETICOES, e a conta acerta a virada sozinha. Na próxima parte, você monta o seu spinner, bloco por bloco. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[upbeat, welcoming voice] Agora é a sua vez de criar! Aqui só tem a tartaruga, e ainda nenhum braço.
+
+[confident, clear, unhurried voice] Primeiro, clique em Expandir, para o Estúdio ocupar a tela toda, e confira se o modo é Ponte.
+
+[confident, clear, unhurried voice] Em Configurações, REPETICOES guarda um. Agora clique no um e escreva seis: o seu spinner vai ter seis braços.
+
+[engaging, energetic, conversational voice] Agora o repetir. Abra Programação e depois Repetições, e arraste o repetir para logo abaixo de cores da caneta.
+
+[confident, clear, unhurried voice] O repetir vem com um número. Abra Programação e depois Variáveis, e coloque a variável REPETICOES em cima desse número. Assim, ele repete REPETICOES vezes.
+
+[engaging, energetic, conversational voice] Agora o braço, dentro do repetir. Abra Turtle e depois Movimento, e arraste andar para frente para dentro do repetir. Depois, troque o cem pela variável TAMANHO.
+
+[confident, clear, unhurried voice] Abra Caneta e cores, e arraste desenhar ponto para logo abaixo do andar para frente. Troque o dez por trinta.
+
+[confident, clear, unhurried voice] Volte a Movimento e arraste andar para trás para logo abaixo do ponto, também com TAMANHO. Assim, a tartaruga volta ao centro.
+
+[engaging, energetic, conversational voice] Por último, arraste virar à esquerda para o fim do repetir. Abra Números e matemática e coloque o calcular em cima do noventa. Escreva 360, escolha a divisão e coloque REPETICOES do outro lado. Repare na linha t.left, que divide 360 por REPETICOES.
+
+[curious] E se os braços ficarem tortos?
+
+[reassuring, encouraging voice] Confira se o virar à esquerda está dentro do repetir, depois do andar para trás. A tartaruga precisa voltar ao centro antes de virar.
+
+[upbeat, encouraging voice] Agora teste: clique em Rodar de novo, no alto do Estúdio. Tá vendo? A tartaruga desenha os seis braços, um de cada vez.
+
+[upbeat, encouraging voice] Troque o seis por oito e rode de novo. Olha só: oito braços, e a virada se ajustou sozinha.
+
+[engaging, energetic, conversational voice] Quer um desafio extra? O Passo a passo mostra como transformar o braço numa função chamada braco.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu desenho, volte aos blocos e confira se ficou assim: REPETICOES guarda um número maior que dois, e dentro do repetir estão andar para frente, desenhar ponto, andar para trás e virar à esquerda.
+
+[reassuring, encouraging voice] Depois de corrigir, rode de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, o spinner é seu!
+
+[engaging, energetic, conversational voice] Quando aparecer Projeto enviado!, clique em Próxima parte.

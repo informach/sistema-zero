@@ -8,6 +8,7 @@ Gênero do posto: tiro espacial. Organização conforme a [Jornada do Criador](.
 | Curso da trilha 3D | [Patrulha Espacial](patrulha-espacial/README.md) | Cinco aulas completas, projetos progressivos, manifestos, roteiros, vozes em texto, critérios e caderno visual |
 | Missão 2D e 3D | [A Estação de Reciclagem](estacao-de-reciclagem/README.md) | Duas aulas (missão do posto, sem montar no vídeo), projetos por etapa, manifestos, roteiros, vozes em texto, critérios, capas e caderno visual; mídia e publicação pendentes |
 | Extra | [O Jogo do Meu Jeito](o-jogo-do-meu-jeito/README.md) | Acervo anterior, preservado fora desta reautoria |
+| Extra | [A Tartaruga](a-tartaruga/README.md) | Primeiro curso em Python (Turtle, blocos com o Python ao lado): duas aulas, projetos, manifestos, roteiros, vozes em texto, objetivos Python e caderno visual; mídia e publicação pendentes |
 
 Depois dos dois cursos da trilha, missão, Poderes e extras abrem juntos. Promoção exige os dois cursos, a missão nas duas dimensões e dois Poderes distintos aplicados. A missão não exige um Poder nem um extra. Poderes e demais extras continuam com o estado indicado no currículo. Existência de arquivos locais não comprova publicação.
 

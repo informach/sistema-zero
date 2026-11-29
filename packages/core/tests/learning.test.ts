@@ -276,7 +276,7 @@ const MANIFESTOS = listarArquivosAulas()
   .sort()
 describe('os manifestos atuais das aulas', () => {
   test('o inventário distingue os cursos, incluindo o novo Desafio e Cadê Todo Mundo?', () => {
-    expect(MANIFESTOS).toHaveLength(66)
+    expect(MANIFESTOS).toHaveLength(68)
     // O Jardim Secreto (Faísca) usa os nomes curtos da pasta própria.
     expect(MANIFESTOS.filter((name) => /^aula-\d+\.manifesto\.json$/.test(name))).toHaveLength(2)
     expect(MANIFESTOS.filter((name) => name.startsWith('ilha-aula-'))).toHaveLength(3)
@@ -296,6 +296,8 @@ describe('os manifestos atuais das aulas', () => {
     expect(MANIFESTOS.filter((name) => name.startsWith('inimigo-aula-'))).toHaveLength(2)
     expect(MANIFESTOS.filter((name) => name.startsWith('chefao-aula-'))).toHaveLength(2)
     expect(MANIFESTOS.filter((name) => name.startsWith('arma-aula-'))).toHaveLength(2)
+    // A Tartaruga (extra do Construtor), o primeiro curso em Python.
+    expect(MANIFESTOS.filter((name) => name.startsWith('tartaruga-aula-'))).toHaveLength(2)
   })
   test('os cinco identificadores anteriores de Nave preservam a identidade; o certificado fica no Desafio', () => {
     for (const day of [1, 2, 3, 4, 5]) {

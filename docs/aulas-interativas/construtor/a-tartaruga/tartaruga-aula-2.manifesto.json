@@ -1,0 +1,389 @@
+{
+  "version": 5,
+  "courseSlug": "jornada-construtor-extra-2",
+  "lessonSlug": "aula-2",
+  "title": "O meu spinner",
+  "blocks": [
+    {
+      "key": "video-abertura",
+      "plannedVideo": "Título: Um spinner feito de repetições\n\nMaster integral da professora. Roteiro: tartaruga-aula-2.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"Por que dividir 360 pelo número de braços?\",\"falaPersonagem\":\"Por que dividir 360 pelo número de braços?\",\"ancoraAntes\":\"seis, então são seis braços. E quanto ela vira? A conta está no bloco virar à esquerda: 360 dividido por REPETICOES.\",\"ancoraDepois\":\"Uma volta inteira tem 360 graus. Dividindo a volta pelo número de braços, os braços ficam com o mesmo espaço entre\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]},{\"id\":\"video-abertura-K2\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E dá para fazer com mais braços?\",\"falaPersonagem\":\"E dá para fazer com mais braços?\",\"ancoraAntes\":\"pelo número de braços, os braços ficam com o mesmo espaço entre eles, e a tartaruga termina no lugar onde começou.\",\"ancoraDepois\":\"Dá, sim! É só mudar o número de REPETICOES, e a conta acerta a virada sozinha. Na próxima parte, você monta o seu\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+    },
+    {
+      "key": "ponte-abertura",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Na próxima parte, você monta o seu spinner com repetir, andar e virar. Quando terminar o vídeo, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "video-criar",
+      "plannedVideo": "Título: Monte o seu spinner\n\nMaster integral da professora. Roteiro: tartaruga-aula-2.roteiro.md, clipe video-criar. Substituições kids: [{\"id\":\"video-criar-K1\",\"clipe\":\"video-criar\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se os braços ficarem tortos?\",\"falaPersonagem\":\"E se os braços ficarem tortos?\",\"ancoraAntes\":\"360, escolha a divisão e coloque REPETICOES do outro lado. Repare na linha t.left, que divide 360 por REPETICOES.\",\"ancoraDepois\":\"Confira se o virar à esquerda está dentro do repetir, depois do andar para trás. A tartaruga precisa voltar ao centro\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+    },
+    {
+      "key": "ponte-criar",
+      "content": {
+        "kind": "dialogue",
+        "pose": "speaking",
+        "text": "Agora monte o seu spinner! Clique em Expandir. Faça REPETICOES guardar 6 e monte o repetir com andar para frente, desenhar ponto, andar para trás e virar à esquerda 360 dividido por REPETICOES. Rode de novo. Depois clique em Verificar projeto, em Enviar meu projeto e confirme em Enviar. Quando aparecer Projeto enviado!, clique em Próxima parte."
+      }
+    },
+    {
+      "key": "ponte-revisao",
+      "content": {
+        "kind": "dialogue",
+        "pose": "thinking",
+        "text": "Agora mostre o que você descobriu sobre o seu spinner! Escolha uma resposta e clique em Responder. Leia a explicação. Você pode tentar de novo. Quando terminar, clique em Concluir aula."
+      }
+    },
+    {
+      "key": "quiz-revisao",
+      "content": {
+        "kind": "quiz",
+        "passingScore": 100,
+        "questions": [
+          {
+            "id": "graus",
+            "prompt": "O spinner tem `REPETICOES = 6`, e a virada é `t.left(360 / REPETICOES)`. Quantos graus a tartaruga vira depois de cada braço?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "6 graus."
+              },
+              {
+                "id": "b",
+                "label": "360 graus."
+              },
+              {
+                "id": "c",
+                "label": "60 graus."
+              }
+            ],
+            "correctChoiceIds": ["c"],
+            "explanation": "A conta é 360 dividido por 6, que dá 60. Seis viradas de 60 graus fazem uma volta inteira, e os braços ficam com o mesmo espaço entre eles."
+          },
+          {
+            "id": "oito",
+            "prompt": "E se `REPETICOES` virar `8`?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Oito braços, mais juntinhos."
+              },
+              {
+                "id": "b",
+                "label": "Os mesmos seis braços."
+              },
+              {
+                "id": "c",
+                "label": "Só um braço, mais comprido."
+              }
+            ],
+            "correctChoiceIds": ["a"],
+            "explanation": "O repetir roda 8 vezes, e a virada passa a ser 360 dividido por 8, que dá 45 graus. São oito braços, mais perto uns dos outros."
+          },
+          {
+            "id": "voltar",
+            "prompt": "Por que o braço tem **andar para trás** logo depois do ponto?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Para apagar a linha do braço."
+              },
+              {
+                "id": "b",
+                "label": "Para a tartaruga voltar ao centro antes de virar."
+              },
+              {
+                "id": "c",
+                "label": "Para a tartaruga desenhar mais rápido."
+              }
+            ],
+            "correctChoiceIds": ["b"],
+            "explanation": "Todo braço começa no centro. Andando para trás o mesmo TAMANHO, a tartaruga volta ao centro, e a virada seguinte começa o próximo braço do mesmo lugar."
+          }
+        ]
+      }
+    },
+    {
+      "key": "projeto",
+      "content": {
+        "kind": "studio",
+        "purpose": "submission",
+        "allowedModes": ["blocks", "bridge"],
+        "allowLevelReveal": false,
+        "pythonLevel": 1,
+        "allowBlocks": [
+          "sz_py_import_one",
+          "sz_py_assign",
+          "sz_py_variable",
+          "sz_py_integer",
+          "sz_py_text",
+          "sz_py_arithmetic",
+          "sz_py_repeat",
+          "sz_py_turtle_new_turtle",
+          "sz_py_turtle_turtle_color",
+          "sz_py_turtle_turtle_forward",
+          "sz_py_turtle_turtle_back",
+          "sz_py_turtle_turtle_right",
+          "sz_py_turtle_turtle_left",
+          "sz_py_turtle_turtle_dot",
+          "sz_py_turtle_turtle_circle",
+          "sz_py_turtle_turtle_pensize",
+          "sz_py_turtle_screen_mainloop",
+          "sz_py_def",
+          "sz_py_run"
+        ],
+        "initialProject": {
+          "formatVersion": 3,
+          "id": "tartaruga-spinner-inicio",
+          "name": "O meu spinner",
+          "createdAt": 0,
+          "updatedAt": 0,
+          "programmingLanguage": "python",
+          "runtime": {
+            "profileId": "python-browser",
+            "releaseId": "2026-10-25-integrated-games-2",
+            "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1"
+          },
+          "kind": "classic",
+          "mode": "bridge",
+          "projectTools": [],
+          "installedExtensions": [
+            {
+              "id": "python-turtle",
+              "version": "1.0.0",
+              "installedAt": 0
+            }
+          ],
+          "assets": [],
+          "python": {
+            "entrypoint": "main.py",
+            "dependencyLock": {
+              "lockVersion": 1,
+              "target": "browser",
+              "pythonVersion": "3.14.2",
+              "runtimeManifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+              "requirementsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "packages": []
+            }
+          },
+          "ir": null,
+          "blocksState": null,
+          "files": {
+            "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nturtle.done()\n",
+            "requirements.txt": ""
+          }
+        },
+        "projectExamples": {
+          "version": 1,
+          "examples": {
+            "7a27a2a0-0000-4000-8002-000000000001": {
+              "formatVersion": 3,
+              "id": "tartaruga-spinner-inicio",
+              "name": "O meu spinner",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "programmingLanguage": "python",
+              "runtime": {
+                "profileId": "python-browser",
+                "releaseId": "2026-10-25-integrated-games-2",
+                "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1"
+              },
+              "kind": "classic",
+              "mode": "bridge",
+              "projectTools": [],
+              "installedExtensions": [
+                {
+                  "id": "python-turtle",
+                  "version": "1.0.0",
+                  "installedAt": 0
+                }
+              ],
+              "assets": [],
+              "python": {
+                "entrypoint": "main.py",
+                "dependencyLock": {
+                  "lockVersion": 1,
+                  "target": "browser",
+                  "pythonVersion": "3.14.2",
+                  "runtimeManifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+                  "requirementsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "packages": []
+                }
+              },
+              "ir": null,
+              "blocksState": null,
+              "files": {
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 1\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nturtle.done()\n",
+                "requirements.txt": ""
+              }
+            },
+            "7a27a2a0-0000-4000-8002-000000000002": {
+              "formatVersion": 3,
+              "id": "tartaruga-spinner-referencia",
+              "name": "O meu spinner",
+              "createdAt": 0,
+              "updatedAt": 0,
+              "programmingLanguage": "python",
+              "runtime": {
+                "profileId": "python-browser",
+                "releaseId": "2026-10-25-integrated-games-2",
+                "manifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1"
+              },
+              "kind": "classic",
+              "mode": "bridge",
+              "projectTools": [],
+              "installedExtensions": [
+                {
+                  "id": "python-turtle",
+                  "version": "1.0.0",
+                  "installedAt": 0
+                }
+              ],
+              "assets": [],
+              "python": {
+                "entrypoint": "main.py",
+                "dependencyLock": {
+                  "lockVersion": 1,
+                  "target": "browser",
+                  "pythonVersion": "3.14.2",
+                  "runtimeManifestSha256": "0d27adb3af80195770b95545f3d1a40c4153941d4cf5cfc56f513b95e07371e1",
+                  "requirementsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "packages": []
+                }
+              },
+              "ir": null,
+              "blocksState": null,
+              "files": {
+                "main.py": "# 📦 Bibliotecas\nimport turtle\n\n# 🎛️ Configurações\nREPETICOES = 6\nTAMANHO = 100\nCOR = \"deepskyblue\"\n\n# 🧩 Meus moldes\ndef braco():\n    t.forward(TAMANHO)\n    t.dot(30)\n    t.back(TAMANHO)\n\n# ⚙️ Ao iniciar\nt = turtle.Turtle()\nt.color(COR)\nt.pensize(4)\nfor _ in range(REPETICOES):\n    braco()\n    t.left(360 / REPETICOES)\nturtle.done()\n",
+                "requirements.txt": ""
+              }
+            }
+          },
+          "sections": {
+            "criar": {
+              "entryExampleId": "7a27a2a0-0000-4000-8002-000000000001",
+              "solutionExampleId": "7a27a2a0-0000-4000-8002-000000000002"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "sections": [
+    {
+      "key": "abertura",
+      "title": "Um spinner feito de repetições",
+      "intent": "explanation",
+      "objective": "Um spinner feito de repetições.",
+      "blockKeys": ["video-abertura", "ponte-abertura"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-abertura"]
+      }
+    },
+    {
+      "key": "criar",
+      "title": "Monte o seu spinner",
+      "intent": "delivery",
+      "objective": "Monte o seu spinner.",
+      "blockKeys": ["video-criar", "ponte-criar", "projeto"],
+      "workspaceKey": "projeto",
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["video-criar", "projeto"],
+        "projectChecks": [
+          {
+            "id": "usa-repetir",
+            "label": "O programa usa o bloco repetir.",
+            "hint": "Abra Programação e Repetições e encaixe repetir em Ao iniciar, acima de manter a janela aberta.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "usesLoop"
+            }
+          },
+          {
+            "id": "anda",
+            "label": "A tartaruga anda para frente.",
+            "hint": "Abra Turtle e Movimento e encaixe andar para frente dentro do repetir.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "callsFunction",
+              "name": "t.forward"
+            }
+          },
+          {
+            "id": "vira",
+            "label": "A tartaruga vira à esquerda.",
+            "hint": "Abra Turtle e Movimento e encaixe virar à esquerda dentro do repetir, depois de voltar ao centro.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "callsFunction",
+              "name": "t.left"
+            }
+          },
+          {
+            "id": "bracos",
+            "label": "Em Configurações, REPETICOES guarda um número maior que 2.",
+            "hint": "Clique no 1 do bloco guardar REPETICOES e escreva quantos braços o seu spinner vai ter, como 6.",
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "behavior",
+              "steps": [
+                {
+                  "action": "wait",
+                  "ms": 1000
+                }
+              ],
+              "expect": {
+                "target": {
+                  "kind": "value",
+                  "path": "REPETICOES"
+                },
+                "compare": "greaterThan",
+                "value": 2
+              }
+            }
+          },
+          {
+            "id": "braco-extra",
+            "label": "Extra: o braço virou a função braco.",
+            "hint": "Em Meus moldes, defina a função braco com andar para frente, desenhar ponto e andar para trás. No repetir, chame braco.",
+            "optional": true,
+            "programmingLanguage": "python",
+            "profileId": "python-browser",
+            "rule": {
+              "type": "definesFunction",
+              "name": "braco"
+            }
+          }
+        ],
+        "submissionUpToDate": true
+      }
+    },
+    {
+      "key": "revisao",
+      "title": "O que o seu spinner faz",
+      "intent": "closing",
+      "objective": "O que o seu spinner faz.",
+      "blockKeys": ["ponte-revisao", "quiz-revisao"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["quiz-revisao"]
+      }
+    }
+  ]
+}
