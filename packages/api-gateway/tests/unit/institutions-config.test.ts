@@ -132,6 +132,8 @@ describe('Instituições no gateway', () => {
         'auth-internal-profiles-create',
         'auth-internal-profiles-ownership',
         'messaging-send',
+        'members-webhook-grant-manual',
+        'members-internal-code-plan-payers',
       ],
     })
     // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
@@ -171,6 +173,11 @@ describe('Instituições no gateway', () => {
       services: {
         institutions: montado.service,
         auth: { name: 'auth', upstreamGroups: { default: [{ url: 'http://auth.local' }] } },
+        // Lote 16: a contagem das famílias pagantes pelo código mora no módulo e vai ao members.
+        members: {
+          name: 'members',
+          upstreamGroups: { default: [{ url: 'http://members.local' }] },
+        },
       },
       routes: montado.routes,
       consumers: montado.consumer ? [montado.consumer] : [],
@@ -516,6 +523,176 @@ describe('Instituições no gateway', () => {
     expect(kidsMayAccess(aluno, caminho, 'POST', 'crianca')).toBe(false)
   })
 
+  test('lote 16: as rotas da cortesia, cada uma com a auth, o limite e o corpo do contrato', () => {
+    const membersTransforms = [
+      {
+        type: 'header-inject' as const,
+        options: { headers: { 'x-internal-token': 'm'.repeat(20) } },
+      },
+    ]
+    const montado = institutionsGatewayFromEnv(env, resilience, () => {}, {
+      authTransforms,
+      membersTransforms,
+    })
+    if (!montado) throw new Error('com a URL e o token o serviço deveria existir')
+    const registry = new RouteRegistry(
+      [...realConfig.routes, ...montado.routes].map((r) => routeConfigSchema.parse(r)),
+    )
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const COURTESY = '55555555-5555-4555-8555-555555555555'
+    const equipe = [...TEAM_ROLES]
+    const admins = [...TEAM_ADMIN_ROLES]
+    // A equipe: leitura da equipe, escrita só admin (com trilha e 16 KB).
+    for (const [metodo, caminho, id, papeis, max, prazo] of [
+      ['GET', `${base}/${ID}/courtesy`, 'institutions-admin-courtesy-get', equipe, 120, undefined],
+      [
+        'POST',
+        `${base}/${ID}/courtesies`,
+        'institutions-admin-courtesy-indicate',
+        admins,
+        60,
+        15_000,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/courtesies/${COURTESY}/cancel`,
+        'institutions-admin-courtesy-cancel',
+        admins,
+        60,
+        undefined,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/courtesies/${COURTESY}/stop`,
+        'institutions-admin-courtesy-stop',
+        admins,
+        60,
+        undefined,
+      ],
+      [
+        'POST',
+        `${base}/${ID}/courtesy/recount`,
+        'institutions-admin-courtesy-recount',
+        admins,
+        10,
+        30_000,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ roles: [...papeis], statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.timeoutMs).toBe(prazo)
+      if (metodo === 'POST') {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.maxBodyBytes).toBe(16 * 1024)
+      } else expect(rota?.audit).toBeUndefined()
+    }
+    // O espaço da instituição e o aceite da família: qualquer conta ativa (o serviço confere o
+    // vínculo e a sessão), sem papel na borda.
+    const espaco = `/institutions/space/${ID}`
+    for (const [metodo, caminho, id, max, corpo, prazo] of [
+      ['GET', `${espaco}/courtesy`, 'institutions-space-courtesy-get', 120, undefined, undefined],
+      ['POST', `${espaco}/courtesies`, 'institutions-space-courtesy-indicate', 10, 4096, 15_000],
+      [
+        'POST',
+        `${espaco}/courtesies/${COURTESY}/cancel`,
+        'institutions-space-courtesy-cancel',
+        20,
+        4096,
+        15_000,
+      ],
+      [
+        'POST',
+        `${espaco}/courtesies/${COURTESY}/stop`,
+        'institutions-space-courtesy-stop',
+        20,
+        4096,
+        15_000,
+      ],
+      [
+        'POST',
+        `${inscricoes}/${INSCRICAO}/courtesy`,
+        'institutions-enrollment-courtesy',
+        10,
+        4096,
+        25_000,
+      ],
+    ] as const) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      expect(rota?.timeoutMs).toBe(prazo)
+      if (metodo === 'POST') expect(rota?.audit).toBeDefined()
+      else expect(rota?.audit).toBeUndefined()
+    }
+    // A contagem dos pagantes no members: HMAC só do institutions, com o token do members.
+    const pagantes = registry.resolve(
+      'POST',
+      '/members/internal/families/code-plan-payers',
+      'v1',
+    )?.route
+    expect(pagantes).toMatchObject({
+      id: 'members-internal-code-plan-payers',
+      service: 'members',
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      },
+      maxBodyBytes: 32 * 1024,
+      rateLimit: { max: 300, by: 'principal' },
+    })
+    expect(pagantes?.transforms).toEqual(membersTransforms)
+    expect(pagantes?.authorize).toBeUndefined()
+    // Sem INSTITUTIONS_URL, nada novo aparece (a config real só é conferida sem a variável).
+    if (!process.env.INSTITUTIONS_URL) {
+      for (const caminho of ['/institutions/space', '/members/internal/families/code-plan-payers'])
+        expect(realConfig.routes.some((r) => r.pathPattern.startsWith(caminho))).toBe(false)
+    }
+  })
+
+  test('lote 16: o responsável aceita a cortesia; o espaço da instituição fica fechado ao Kids', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const aceite = `${inscricoes}/${INSCRICAO}/courtesy`
+    expect(kidsMayAccess(responsavel, aceite, 'POST', 'pai')).toBe(true)
+    expect(kidsMayAccess(aluno, aceite, 'POST', 'crianca')).toBe(false)
+    for (const [metodo, caminho] of [
+      ['GET', aceite],
+      ['POST', `${inscricoes}/nao-e-uuid/courtesy`],
+      ['GET', `/institutions/space/${ID}/courtesy`],
+      ['POST', `/institutions/space/${ID}/courtesies`],
+      ['POST', `/institutions/space/${ID}/courtesies/${INSCRICAO}/stop`],
+      ['GET', `${base}/${ID}/courtesy`],
+      ['POST', `${base}/${ID}/courtesy/recount`],
+      ['POST', '/members/internal/families/code-plan-payers'],
+    ] as const) {
+      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
+        metodo,
+        caminho,
+        pai: false,
+      })
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -643,6 +820,10 @@ describe('Instituições na requisição', () => {
             messaging: {
               name: 'messaging',
               upstreamGroups: { default: [{ url: 'http://messaging.local' }] },
+            },
+            members: {
+              name: 'members',
+              upstreamGroups: { default: [{ url: 'http://members.local' }] },
             },
           },
           routes: [

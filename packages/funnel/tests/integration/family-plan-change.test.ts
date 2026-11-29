@@ -1265,6 +1265,99 @@ describe('lote 15: não regressão', () => {
   })
 })
 
+describe('lote 16: a cortesia no estado do plano', () => {
+  test('a cortesia sozinha: manual com o código e a validade; todo alvo é manual-plan', async () => {
+    const ctx = setup('2026-09-10T15:00:00.000Z')
+    // A família da cortesia tem a inscrição elegível (a da cortesia): o código não é recusado antes.
+    ctx.eligible(true)
+    ctx.access.push({
+      productId: '30000000-0000-4000-8000-0000000000f1',
+      offerId: CM.id,
+      subscriptionId: null,
+      expiresAt: '2026-10-03T03:00:00.000Z',
+      grantedAt: '2026-09-01T12:00:00.000Z',
+      accessType: 'all_kids_courses',
+      courseRef: null,
+      kind: 'manual',
+      origin: 'institution-courtesy',
+    })
+    const view = await options(ctx)
+    expect(view.current).toEqual({
+      state: 'manual',
+      sku: 'plano-familia-codigo',
+      courtesy: { accessUntil: '2026-10-03T03:00:00.000Z' },
+    })
+    expect(view.targets.length).toBeGreaterThan(0)
+    expect(view.targets.every((t) => t.mode === 'not-allowed' && t.reason === 'manual-plan')).toBe(
+      true,
+    )
+    // Pedido guardado sobre a cortesia: recusado (a troca é pelo Atendimento).
+    const scheduled = await schedule(ctx, KM.slug)
+    expect(scheduled.status).toBe(409)
+  })
+
+  test('no último dia do mês da cortesia, a conta compra a Comunidade e o plano pelo código (sem 409 do grupo)', async () => {
+    for (const offer of [KM, CM]) {
+      clearOfferCache()
+      clearPrimaryOfferCache()
+      const ctx = setup('2026-09-30T15:00:00.000Z')
+      ctx.eligible(true)
+      // Uma compra antiga, paga e concedida, segura a reivindicação do grupo.
+      ctx.gw.setStatus('PAID')
+      const lead = await ctx.state.repo.createLead('kids/member-commerce')
+      await ctx.state.repo.updateLead(lead.id, {
+        buyerUserId: ACCOUNT,
+        offerRef: C6.slug,
+        paymentId: crypto.randomUUID(),
+        paidAt: new Date('2026-01-10T12:00:00.000Z'),
+        membersGrantedAt: new Date('2026-01-10T12:00:01.000Z'),
+      })
+      ctx.claims.set(`${ACCOUNT}:${FAMILY_PLAN_CLAIM_KEY}`, {
+        accountId: ACCOUNT,
+        productId: FAMILY_PLAN_CLAIM_KEY,
+        checkoutId: crypto.randomUUID(),
+        leadId: lead.id,
+        createdAt: new Date('2026-01-10T12:00:00.000Z'),
+      })
+      // A cortesia de setembro (vale até 3/10, com a folga).
+      ctx.access.push({
+        productId: '30000000-0000-4000-8000-0000000000f1',
+        offerId: CM.id,
+        subscriptionId: null,
+        expiresAt: '2026-10-03T03:00:00.000Z',
+        grantedAt: '2026-09-01T12:00:00.000Z',
+        accessType: 'all_kids_courses',
+        courseRef: null,
+        kind: 'manual',
+        origin: 'institution-courtesy',
+      })
+      const { paid } = await openAndPay(ctx, offer, plan(offer), card(offer.priceCents))
+      expect({ offer: offer.slug, status: paid.status }).toEqual({ offer: offer.slug, status: 200 })
+      expect(ctx.gw.calls.createSubscription).toHaveLength(1)
+    }
+  })
+
+  test('a assinatura paga vence a cortesia; a compra sem origem fica igual à de hoje', async () => {
+    const ctx = setup('2026-09-03T15:00:00.000Z')
+    await ctx.haveSubscription(CM, PERIOD)
+    const sozinha = await options(ctx)
+    expect(sozinha.current).toMatchObject({ state: 'active', sku: 'plano-familia-codigo' })
+    ctx.access.push({
+      productId: '30000000-0000-4000-8000-0000000000f1',
+      offerId: CM.id,
+      subscriptionId: null,
+      expiresAt: '2026-10-03T03:00:00.000Z',
+      grantedAt: '2026-09-01T12:00:00.000Z',
+      accessType: 'all_kids_courses',
+      courseRef: null,
+      kind: 'manual',
+      origin: 'institution-courtesy',
+    })
+    const comCortesia = await options(ctx)
+    expect(comCortesia.current).toEqual(sozinha.current)
+  })
+})
+
 describe('lote 15: consertos da revisão', () => {
   test('1. cancelamento pedido e ainda não confirmado (requested, a antiga ACTIVE com cancelRequestedAt): a compra no dia espera; depois de confirmed, passa', async () => {
     const ctx = setup('2026-09-10T15:00:00.000Z')

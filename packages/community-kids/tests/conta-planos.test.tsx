@@ -7,6 +7,7 @@ import {
   enrollment,
   OFFERS,
   options,
+  quote,
   SCHEDULED_CHANGE,
   SUB_EXTRA_1,
   SUB_EXTRA_2,
@@ -50,6 +51,7 @@ const { IfSomethingChanges } = await import(
 const { CodeButton } = await import('../src/app/pais/conta/_components/code-dialog')
 const { AccountData } = await import('../src/app/pais/conta/_components/account-data')
 const { ProfileAllowanceNote } = await import('../src/app/pais/profile-allowance-note')
+const { PlanosClient } = await import('../src/app/pais/conta/planos/planos-client')
 
 const text = (value: string) => value.replace(/ /g, ' ')
 const page = () => text(document.body.textContent ?? '')
@@ -322,7 +324,7 @@ describe('lote 15: de onde vem o acesso de cada filho', () => {
   })
   test('o plano de R$ 97, sem plano, e o recado de cobertura acima do teto', () => {
     expect(
-      lib.childAccessLine(options({ current: COMMUNITY_MONTHLY_RENEWING }), []).replace(/ /g, ' '),
+      lib.childAccessLine(options({ current: COMMUNITY_MONTHLY_RENEWING }), [])?.replace(/ /g, ' '),
     ).toBe('Entra pelo seu plano de R$ 97.')
     expect(lib.childAccessLine(options({ current: { state: 'none' } }), [])).toBe(
       'Sem o plano da família agora.',
@@ -486,6 +488,154 @@ describe('lote 15: o perfil extra no teto (Família)', () => {
     )
     expect(screen.queryByRole('link', { name: 'Incluir um perfil extra' }) === null).toBe(true)
     expect(page()).toContain('fale com a gente no Atendimento')
+  })
+})
+
+describe('lote 16: a Conta e a tela Planos com o plano de cortesia da instituição', () => {
+  // A cortesia de dezembro: o acesso vai até 00:00 de São Paulo de 3 de janeiro (a folga).
+  const COURTESY_CURRENT = {
+    state: 'manual' as const,
+    sku: 'plano-familia-codigo' as const,
+    courtesy: { accessUntil: '2027-01-03T03:00:00.000Z' },
+  }
+  const DECEMBER = new Date('2026-12-10T15:00:00.000Z')
+  const manualTargets = [
+    OFFERS.codeMonthly.slug,
+    OFFERS.codeSixMonths.slug,
+    OFFERS.communityMonthly.slug,
+    OFFERS.communityAnnual.slug,
+  ].map((offerSlug) => quote({ offerSlug, mode: 'not-allowed', reason: 'manual-plan' }))
+  const courtesyView = () => options({ current: COURTESY_CURRENT, targets: manualTargets })
+
+  test('"Você paga hoje": plano de cortesia, sem cobrança, até o último dia do mês (não o da folga)', () => {
+    const view = lib.payingToday(courtesyView(), { maxProfiles: MAX, now: DECEMBER })
+    expect(view.title).toBe('Plano de cortesia da instituição.')
+    expect(view.lines).toEqual([
+      'Sem cobrança. O acesso vale até 31 de dezembro e é renovado todo mês enquanto a instituição tiver 20 famílias pagantes pelo código.',
+    ])
+    expect(lib.courtesyLastDayFrom('2027-01-03T03:00:00.000Z')).toBe('2026-12-31')
+    expect(lib.courtesyLastDayFrom('2026-03-03T03:00:00.000Z')).toBe('2026-02-28')
+    expect(lib.courtesyLastDayFrom('ontem')).toBeNull()
+    // Na tela: nada de trocar cartão nem cancelar (ninguém paga).
+    render(<PayingToday view={courtesyView()} maxProfiles={MAX} childNames={['Theo']} />)
+    expect(page()).toContain('Plano de cortesia da instituição.')
+    expect(screen.queryByRole('button', { name: 'Cancelar o plano' }) === null).toBe(true)
+    expect(page().includes('Trocar o cartão')).toBe(false)
+  })
+
+  test('a linha de cada filho e o recado dos alvos', () => {
+    expect(lib.childAccessLine(courtesyView(), [enrollment()])).toBe(
+      'Entra pelo plano de cortesia.',
+    )
+    const manualQuote = manualTargets[0] ?? quote({ offerSlug: 'x', reason: 'manual-plan' })
+    expect(lib.notAllowedMessage(manualQuote, DECEMBER, COURTESY_CURRENT)).toBe(
+      'O seu plano é uma cortesia da instituição. Para trocar de plano, fale com o Atendimento.',
+    )
+    expect(lib.COURTESY_PLAN_MESSAGE).toBe(
+      'O seu plano é uma cortesia da instituição. Para trocar de plano, fale com o Atendimento.',
+    )
+    // O liberado pela equipe continua com o recado de antes.
+    expect(
+      lib.notAllowedMessage(manualQuote, DECEMBER, {
+        state: 'manual',
+        sku: 'comunidade-dos-criadores',
+      }),
+    ).toBe(lib.MANUAL_PLAN_MESSAGE)
+  })
+
+  test('Planos: o cartão do código marcado, o recado do Atendimento e nenhuma troca', () => {
+    render(
+      <PlanosClient
+        view={courtesyView()}
+        maxProfiles={MAX}
+        enrollments={[enrollment()]}
+        childNames={['Theo']}
+        profileLimit={2}
+      />,
+    )
+    const code = within(screen.getByRole('region', { name: 'Plano pelo código' }))
+    expect(code.queryByText('O seu plano') !== null).toBe(true)
+    expect(code.queryByText(lib.COURTESY_PLAN_MESSAGE) !== null).toBe(true)
+    const community = within(screen.getByRole('region', { name: /^Plano de R\$\s97$/ }))
+    expect(community.queryByText('O seu plano') === null).toBe(true)
+    expect(page().includes(lib.MANUAL_PLAN_MESSAGE)).toBe(false)
+    for (const name of [
+      'Assinar este plano',
+      'Passar para este plano',
+      'Mudar a periodicidade',
+      'Cancelar o plano',
+    ])
+      expect(screen.queryByRole('button', { name }) === null).toBe(true)
+  })
+
+  // Revisão do lote 16: do último dia do mês liberado até vencer (00:00 do dia 3), a cortesia que
+  // não renovou cota como sem plano (`courtesyPlanEnding` do core), no relógio do `checkedAt`.
+  const purchaseTargets = [
+    OFFERS.codeMonthly.slug,
+    OFFERS.codeSixMonths.slug,
+    OFFERS.communityMonthly.slug,
+    OFFERS.communityAnnual.slug,
+  ].map((offerSlug) => quote({ offerSlug, mode: 'purchase', reason: null }))
+  const showPlanos = (view: ReturnType<typeof options>) =>
+    render(
+      <PlanosClient
+        view={view}
+        maxProfiles={MAX}
+        enrollments={[enrollment()]}
+        childNames={['Theo']}
+        profileLimit={2}
+      />,
+    )
+  const ENDING_TEXT =
+    'A cortesia da instituição termina em 31 de dezembro. Para continuar, assine um plano.'
+
+  test('meio do mês: o recado de hoje (Atendimento), sem compra', () => {
+    const mid = options({
+      current: COURTESY_CURRENT,
+      targets: manualTargets,
+      checkedAt: '2026-12-15T15:00:00.000Z',
+    })
+    expect(lib.courtesyEnding(mid)).toBe(false)
+    showPlanos(mid)
+    expect(page()).toContain(lib.COURTESY_PLAN_MESSAGE)
+    expect(page().includes(ENDING_TEXT)).toBe(false)
+    expect(screen.queryByRole('button', { name: 'Assinar este plano' }) === null).toBe(true)
+    // A Conta, no mesmo relógio, ainda fala da renovação.
+    expect(lib.payingToday(mid, { maxProfiles: MAX }).lines[0]).toContain('é renovado todo mês')
+  })
+
+  test('último dia do mês liberado: o recado de fim e a compra que a cotação libera', async () => {
+    const last = options({
+      current: COURTESY_CURRENT,
+      targets: purchaseTargets,
+      // 12h de São Paulo de 31 de dezembro.
+      checkedAt: '2026-12-31T15:00:00.000Z',
+    })
+    expect(lib.courtesyEnding(last)).toBe(true)
+    // Na folga (antes de 00:00 do dia 3) continua no fim; o dia 30 ainda não.
+    expect(lib.courtesyEnding({ ...last, checkedAt: '2027-01-02T20:00:00.000Z' })).toBe(true)
+    expect(lib.courtesyEnding({ ...last, checkedAt: '2026-12-30T20:00:00.000Z' })).toBe(false)
+    showPlanos(last)
+    const code = within(screen.getByRole('region', { name: 'Plano pelo código' }))
+    expect(code.queryByText(ENDING_TEXT) !== null).toBe(true)
+    expect(page().includes(lib.COURTESY_PLAN_MESSAGE)).toBe(false)
+    expect(code.queryByRole('button', { name: 'Assinar este plano' }) !== null).toBe(true)
+    const community = within(screen.getByRole('region', { name: /^Plano de R\$\s97$/ }))
+    // O cartão do código é o da cortesia; o recado de fim só aparece nele.
+    expect(community.queryByText(ENDING_TEXT) === null).toBe(true)
+    fireEvent.click(community.getByRole('button', { name: 'Assinar este plano' }))
+    const dialog = screen.getByRole('dialog', { name: 'Como você quer pagar?' })
+    await act(async () => {
+      fireEvent.click(within(dialog).getByRole('button', { name: /Mensal no cartão/ }))
+    })
+    await waitFor(() => expect(calls.some((c) => c.path === '/api/commerce')).toBe(true))
+    expect(calls.find((c) => c.path === '/api/commerce')?.body).toMatchObject({
+      action: 'inspect',
+      origin: { kind: 'family-plan', offerRef: OFFERS.communityMonthly.slug },
+      place: 'pais-planos',
+    })
+    // A Conta diz o mesmo, sem prometer a renovação.
+    expect(lib.payingToday(last, { maxProfiles: MAX }).lines).toEqual([ENDING_TEXT])
   })
 })
 

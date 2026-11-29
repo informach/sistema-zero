@@ -80,12 +80,13 @@ export function kidsMayAccess(
       (method === 'GET' &&
         ['/catalog/member-promotions', '/members/commerce/access'].includes(pathname)) ||
       // A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14): o
-      // responsável lê as opções, cria, lê, escolhe a criança e encerra. O resto de
-      // `/institutions/*` (equipe, convite, internas) continua fechado; o aluno não alcança nada.
+      // responsável lê as opções, cria, lê, escolhe a criança e encerra; desde o lote 16, também
+      // aceita o plano de cortesia (`/:id/courtesy`). O resto de `/institutions/*` (equipe,
+      // convite, internas e o espaço da instituição) continua fechado; o aluno não alcança nada.
       (method === 'GET' &&
         /^\/institutions\/enrollments(?:\/options|\/[0-9a-f-]{36})?$/i.test(pathname)) ||
       (method === 'POST' &&
-        /^\/institutions\/enrollments(?:\/[0-9a-f-]{36}\/(?:child|end))?$/i.test(pathname))
+        /^\/institutions\/enrollments(?:\/[0-9a-f-]{36}\/(?:child|end|courtesy))?$/i.test(pathname))
     )
   }
   if (pathname.toLowerCase().startsWith('/members/parents/')) return false

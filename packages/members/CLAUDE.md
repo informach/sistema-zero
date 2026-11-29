@@ -1,5 +1,40 @@
 # CLAUDE.md — @sistemazero/members
 
+## O plano de cortesia: a origem da matrícula e os pagantes pelo código (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 7 e 3.6 a 3.8). Sem migration.
+- **`origin` no `/members/commerce/access`** (e na interna do funil, a mesma função
+  `AccessCheckService.commerceAccess`): `institutionEntitlementOrigin(sourceId)` do core,
+  `institution-courtesy` (a cortesia), `institution` (outra origem `institution:`, as vagas do
+  lote 29) ou `null`. Só acréscimo: o `kind` NÃO ganha valor novo (o zod do funil é
+  `z.enum(['gift','manual','paid'])` e um valor novo derrubaria toda leitura).
+- **`POST /members/internal/families/code-plan-payers`** `{accountIds}` (1 a 500 uuids; 400 fora
+  disso) → `{payers}`: o subconjunto pedido que paga o plano pelo código AGORA. Guarda do
+  `/internal/commerce/access`: o token interno configurado e `x-consumer-id === 'institutions'`
+  (403 senão; sem o token no pedido, 401 do `onTransform`). `CodePlanPayersService` →
+  `EntitlementRepository.listCodePlanPayerAccounts`. ⚠️ O SQL é o espelho do
+  `isPaidCodePlanEntitlement` do core (matrícula ATIVA por status e validade, `payment` ou
+  `subscription`, `source_id` sem `institution:`, `snapshot->'offerSlug'` em TEXTO igual ao SKU ou
+  com o prefixo `plano-familia-codigo-`, conferido por `left()`, `distinct`); o falso em memória
+  aplica a própria função do core. Mudou lá, mude aqui. Sem índice novo (`entitlements_user_idx`).
+- **O members não muda para a cortesia:** o `institutions` libera cada mês pelo `grant-manual` modo
+  `offer` (a oferta `plano-familia-codigo-mensal`, `sourceId`
+  `institution:<inst>:cortesia:<cortesia>:<AAAA-MM>`, `x-delivery-id` por mês). Teto 2, degrau
+  `instituicao` (o prefixo vem primeiro), fora dos pagantes e sem `code-plan-ended` (não é assinatura
+  nem os 6 meses). Os lembretes e os avisos de fim também não a alcançam.
+- ⚠️ **Revogar a matrícula de um mês da cortesia pelo Admin do members NÃO é o caminho:** corta o
+  acesso no meio do mês, a mesma liberação repetida dá 409 `ENTITLEMENT_CONFLICT` (o
+  `institutions` marca o mês como recusa definitiva, com alerta) e a cortesia continua `ativa` e
+  renovando nos meses seguintes (cada mês é outro `sourceId`). Para tirar a cortesia, use "Parar a
+  renovação" no bloco "Plano de cortesia" do Admin das instituições (vale até o fim do mês, nada é
+  cortado no meio).
+- Testes: `tests/integration/code-plan-payers.test.ts`, `tests/integration/grant-courtesy.test.ts`
+  (teto, degrau, origem, dedupe do `x-delivery-id` e fora dos pagantes), o caso do lote 16 em
+  `tests/integration/access-check.test.ts`, o caso novo em `tests/fixtures/family-tier-cases.ts`
+  (a cortesia com o `sourceId` real é `instituicao`) e, no Postgres (`TEST_DATABASE_URL`, rodados
+  num banco descartável em 29/11/2026), `tests/db/code-plan-payers.test.ts`, o caso da cortesia em
+  `tests/db/access-ended-messages.repository.test.ts` e `tests/db/ranking-sql.test.ts`.
+
 ## Conta e Planos: renovação, lembrete e fim do plano pelo código (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seção 8.4). Sem migration.

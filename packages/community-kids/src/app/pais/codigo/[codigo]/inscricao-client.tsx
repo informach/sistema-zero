@@ -2,6 +2,7 @@
 
 import {
   CHILD_NAME_ISSUE,
+  type CourtesyOfferView,
   childBirthDateIssue,
   enrollmentAuthorization,
   INSTITUTION_GRADE_LABELS,
@@ -24,10 +25,21 @@ import { InstitutionSeal } from '@/components/kids/institution-seal'
 import { cn } from '@/lib/cn'
 import {
   CODE_PLAN_SWITCH_HINT,
+  COURTESY_NO_COST_LINE,
+  COURTESY_PAID_PLAN_TEXT,
   type CodePlanPrices,
   codeHeadline,
   codeIntro,
   codeStepTitle,
+  courtesyButtonText,
+  courtesyEnrolledFor,
+  courtesyEnrolledTexts,
+  courtesyErrorIsStale,
+  courtesyErrorMessage,
+  courtesyLines,
+  courtesyPlanCardTitle,
+  courtesyStepTitle,
+  courtesyUseButtonText,
   enrollmentErrorMessage,
   enrollmentHref,
   existingPlanText,
@@ -71,6 +83,13 @@ export interface InscricaoProps {
   parent: { firstName: string; email: string }
   /** AAAA-MM-DD de hoje (o teto do campo de nascimento). */
   today: string
+  /**
+   * Lote 16: a indicação da instituição para o plano de cortesia (`options.courtesy`). Com ela, o
+   * passo do pagamento vira o da cortesia e as crianças já inscritas ganham "Usar a cortesia".
+   */
+  courtesy?: CourtesyOfferView | null
+  /** A família já paga o plano da família (a tela avisa que dá para cancelar o pago em Planos). */
+  paidPlan?: boolean
 }
 
 type Choice =
@@ -87,6 +106,11 @@ const NOT_SURE = 'nao-sei'
  * (escolher ou cadastrar), a autorização e o pagamento: o mini checkout numa janela, ou "Inscrever
  * <nome>" sem pagar quando a família já tem o plano da família. Nenhuma frase usa artigo ou pronome
  * para a criança ou o profissional.
+ *
+ * Lote 16 (contrato `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seção 10.3): com a
+ * indicação da instituição (`courtesy`), o passo do pagamento vira "Plano de cortesia" ("Inscrever
+ * <nome> com a cortesia" grava a inscrição de sempre e chama a cortesia), as crianças já inscritas
+ * aqui ganham "Usar a cortesia na inscrição de <nome>" e o cartão da direita sai sem preço.
  */
 export function InscricaoClient(props: InscricaoProps) {
   const {
@@ -103,6 +127,8 @@ export function InscricaoClient(props: InscricaoProps) {
     alreadyHasPlan,
     parent,
     today,
+    courtesy = null,
+    paidPlan = false,
   } = props
   const router = useRouter()
   const kind = code.institutionKind
@@ -110,7 +136,8 @@ export function InscricaoClient(props: InscricaoProps) {
   const titles = stepTitles(kind)
   const [professional, setProfessional] = useState('')
   const [choice, setChoice] = useState<Choice>(null)
-  const [newName, setNewName] = useState('')
+  // Com a cortesia, a criança nova começa com o nome que a instituição escreveu na indicação.
+  const [newName, setNewName] = useState(courtesy?.childName ?? '')
   const [newBirth, setNewBirth] = useState('')
   const [grade, setGrade] = useState<InstitutionGrade | ''>('')
   const [responsible, setResponsible] = useState(false)
@@ -118,6 +145,12 @@ export function InscricaoClient(props: InscricaoProps) {
   const [error, setError] = useState<{ message: string; enrollmentId?: string } | null>(null)
   const [checkout, setCheckout] = useState<EnrollmentCheckoutTarget | null>(null)
   const [leaving, setLeaving] = useState(false)
+  // A inscrição gravada antes de a cortesia falhar: tentar de novo não grava outra.
+  const [createdId, setCreatedId] = useState<string | null>(null)
+  // O bloco das crianças já inscritas: qual inscrição está usando a cortesia e o erro dela.
+  const [usingId, setUsingId] = useState<string | null>(null)
+  const [enrolledError, setEnrolledError] = useState<string | null>(null)
+  const enrolledHere = courtesy ? courtesyEnrolledFor(enrollments) : []
 
   const pendingNew = enrollments.filter(
     (item) => item.child.profileId === null && item.status === 'aguardando_pagamento',
@@ -157,6 +190,7 @@ export function InscricaoClient(props: InscricaoProps) {
     setChoice(next)
     setResponsible(false)
     setError(null)
+    setCreatedId(null)
   }
 
   /** O que falta antes de gravar a inscrição (as mesmas frases do serviço). */
@@ -225,9 +259,77 @@ export function InscricaoClient(props: InscricaoProps) {
     }
   }
 
+  /** O aceite do plano de cortesia na inscrição já gravada; pronto, a tela vai aos próximos passos. */
+  async function acceptCourtesy(enrollmentId: string) {
+    await apiSend(`/api/codigo/inscricoes/${encodeURIComponent(enrollmentId)}/cortesia`, 'POST', {})
+    router.push(enrollmentHref(enrollmentId))
+  }
+
+  /** O erro do aceite, com as frases da cortesia (a inscrição gravada continua na conta). */
+  function courtesyError(failure: unknown, name: string): string {
+    return courtesyErrorMessage(failure as Partial<ApiError>, {
+      childName: name || 'a criança',
+      institutionName: code.institutionName,
+    })
+  }
+
+  /** O passo "Plano de cortesia": grava a inscrição de sempre (se falta) e chama a cortesia. */
+  async function submitCourtesy() {
+    const saved = pending?.id ?? createdId
+    if (!saved) {
+      const issue = validate()
+      if (issue) {
+        setError({ message: issue })
+        return
+      }
+    }
+    let enrollmentId = saved
+    if (!enrollmentId) {
+      try {
+        const enrollment = await createEnrollment()
+        enrollmentId = enrollment.id
+        setCreatedId(enrollment.id)
+      } catch (failure) {
+        showError(failure)
+        return
+      }
+    }
+    try {
+      await acceptCourtesy(enrollmentId)
+    } catch (failure) {
+      setError({ message: courtesyError(failure, childName) })
+      // A inscrição gravada aparece na lista (esperando o pagamento) ao reler a página; a indicação
+      // que mudou (cancelada, vencida, recusada de vez) também pede reler as opções.
+      if (!saved || courtesyErrorIsStale(failure as Partial<ApiError>)) router.refresh()
+    }
+  }
+
+  async function applyToEnrolled(enrollment: InstitutionEnrollmentView) {
+    if (usingId) return
+    setEnrolledError(null)
+    setUsingId(enrollment.id)
+    try {
+      await acceptCourtesy(enrollment.id)
+    } catch (failure) {
+      setEnrolledError(courtesyError(failure, enrollment.child.name))
+      if (courtesyErrorIsStale(failure as Partial<ApiError>)) router.refresh()
+    } finally {
+      setUsingId(null)
+    }
+  }
+
   async function submit() {
     if (busy) return
     setError(null)
+    if (courtesy) {
+      setBusy(true)
+      try {
+        await submitCourtesy()
+      } finally {
+        setBusy(false)
+      }
+      return
+    }
     try {
       setBusy(true)
       // Inscrição desta criança já esperando o pagamento: nada a gravar de novo.
@@ -261,13 +363,22 @@ export function InscricaoClient(props: InscricaoProps) {
     window.location.replace(`/codigo/${encodeURIComponent(code.code)}`)
   }
 
-  const payButton = pending
-    ? familyPlanSku
-      ? `Inscrever ${pending.child.name}`
-      : 'Ver o pagamento'
-    : familyPlanSku
-      ? `Inscrever ${childName || 'a criança'}`
-      : `Inscrever ${childName || 'a criança'} e pagar`
+  const payButton = courtesy
+    ? courtesyButtonText(childName || null)
+    : pending
+      ? familyPlanSku
+        ? `Inscrever ${pending.child.name}`
+        : 'Ver o pagamento'
+      : familyPlanSku
+        ? `Inscrever ${childName || 'a criança'}`
+        : `Inscrever ${childName || 'a criança'} e pagar`
+  const enrolledTexts = courtesy ? courtesyEnrolledTexts(code.institutionName) : null
+  const cardItems = planCardItems({
+    kind,
+    institutionName: code.institutionName,
+    professionalName: chosenProfessional,
+    maxProfiles: prices.maxProfiles,
+  })
 
   return (
     <div className="flex flex-col gap-6">
@@ -285,6 +396,35 @@ export function InscricaoClient(props: InscricaoProps) {
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-5">
+          {enrolledTexts && enrolledHere.length > 0 ? (
+            <Step title={enrolledTexts.title}>
+              <p className="m-0">{enrolledTexts.text}</p>
+              {paidPlan ? <p className="m-0 text-sm">{COURTESY_PAID_PLAN_TEXT}</p> : null}
+              <div className="flex flex-wrap gap-3">
+                {enrolledHere.map((item) => (
+                  <Button
+                    key={item.id}
+                    type="button"
+                    disabled={usingId !== null}
+                    onClick={() => void applyToEnrolled(item)}
+                    className="h-12 rounded-full font-extrabold"
+                  >
+                    {usingId === item.id ? <Spinner /> : null}
+                    {courtesyUseButtonText(item.child.name)}
+                  </Button>
+                ))}
+              </div>
+              {enrolledError ? (
+                <p
+                  role="alert"
+                  className="m-0 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-destructive text-sm"
+                >
+                  {enrolledError}
+                </p>
+              ) : null}
+            </Step>
+          ) : null}
+
           {school ? null : (
             <Step title={codeStepTitle(kind)}>
               <p className="m-0 text-sm">
@@ -385,7 +525,11 @@ export function InscricaoClient(props: InscricaoProps) {
                     id="codigo-crianca-nome"
                     autoComplete="off"
                     value={newName}
-                    onChange={(event) => setNewName(event.target.value)}
+                    onChange={(event) => {
+                      setNewName(event.target.value)
+                      // Dado novo: tentar de novo grava (a pendente é atualizada pelo serviço).
+                      setCreatedId(null)
+                    }}
                   />
                 </Field>
                 <Field label="Data de nascimento" htmlFor="codigo-crianca-nascimento">
@@ -394,7 +538,10 @@ export function InscricaoClient(props: InscricaoProps) {
                     type="date"
                     max={today}
                     value={newBirth}
-                    onChange={(event) => setNewBirth(event.target.value)}
+                    onChange={(event) => {
+                      setNewBirth(event.target.value)
+                      setCreatedId(null)
+                    }}
                   />
                 </Field>
               </div>
@@ -441,8 +588,18 @@ export function InscricaoClient(props: InscricaoProps) {
             </Step>
           ) : null}
 
-          <Step title={titles.payment}>
-            {pending && !familyPlanSku ? (
+          <Step title={courtesy ? courtesyStepTitle(kind) : titles.payment}>
+            {courtesy ? (
+              courtesyLines({
+                institutionName: code.institutionName,
+                childName: childName || null,
+                paidPlan,
+              }).map((line) => (
+                <p key={line} className="m-0">
+                  {line}
+                </p>
+              ))
+            ) : pending && !familyPlanSku ? (
               <p className="m-0">A inscrição de {pending.child.name} espera o pagamento.</p>
             ) : familyPlanSku ? (
               <>
@@ -486,7 +643,7 @@ export function InscricaoClient(props: InscricaoProps) {
               {busy ? <Spinner /> : null}
               {payButton}
             </Button>
-            {familyPlanSku ? null : (
+            {familyPlanSku || courtesy ? null : (
               <p className="m-0 text-muted-foreground text-xs">
                 {finePrint(prices, childName || null)}
               </p>
@@ -494,39 +651,50 @@ export function InscricaoClient(props: InscricaoProps) {
           </Step>
         </div>
 
-        <aside className="flex flex-col gap-4" aria-label="O plano da família">
-          <section className="kids-carta flex flex-col gap-3 p-5">
-            <h2 className="sz-display m-0 text-[1.25rem] leading-tight">{planCardTitle(kind)}</h2>
-            <div>
-              {planPriceLines(prices).map((line, index) => (
-                <p
-                  key={line}
-                  className={cn('m-0', index === 0 ? 'font-extrabold text-lg' : 'text-sm')}
-                >
-                  {line}
-                </p>
-              ))}
-            </div>
-            <ul className="m-0 flex flex-col gap-1.5 pl-5 text-sm">
-              {planCardItems({
-                kind,
-                institutionName: code.institutionName,
-                professionalName: chosenProfessional,
-                maxProfiles: prices.maxProfiles,
-              }).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-          <section className="kids-carta flex flex-col gap-2 p-5 text-sm">
-            <h2 className="m-0 font-extrabold text-base">{alreadyHasPlan.title}</h2>
-            <p className="m-0">{alreadyHasPlan.text}</p>
-          </section>
-          <section className="kids-carta flex flex-col gap-2 p-5 text-sm">
-            <h2 className="m-0 font-extrabold text-base">{PAYMENT_DESTINATION_TITLE}</h2>
-            <p className="m-0">{paymentDestination(code.institutionName)}</p>
-          </section>
-        </aside>
+        {courtesy ? (
+          // Com a cortesia: o cartão sem preço, e saem "Já tem o plano" e o destino do pagamento.
+          <aside className="flex flex-col gap-4" aria-label="O plano da família">
+            <section className="kids-carta flex flex-col gap-3 p-5">
+              <h2 className="sz-display m-0 text-[1.25rem] leading-tight">
+                {courtesyPlanCardTitle(code.institutionName)}
+              </h2>
+              <ul className="m-0 flex flex-col gap-1.5 pl-5 text-sm">
+                {[...cardItems, COURTESY_NO_COST_LINE].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </aside>
+        ) : (
+          <aside className="flex flex-col gap-4" aria-label="O plano da família">
+            <section className="kids-carta flex flex-col gap-3 p-5">
+              <h2 className="sz-display m-0 text-[1.25rem] leading-tight">{planCardTitle(kind)}</h2>
+              <div>
+                {planPriceLines(prices).map((line, index) => (
+                  <p
+                    key={line}
+                    className={cn('m-0', index === 0 ? 'font-extrabold text-lg' : 'text-sm')}
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+              <ul className="m-0 flex flex-col gap-1.5 pl-5 text-sm">
+                {cardItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+            <section className="kids-carta flex flex-col gap-2 p-5 text-sm">
+              <h2 className="m-0 font-extrabold text-base">{alreadyHasPlan.title}</h2>
+              <p className="m-0">{alreadyHasPlan.text}</p>
+            </section>
+            <section className="kids-carta flex flex-col gap-2 p-5 text-sm">
+              <h2 className="m-0 font-extrabold text-base">{PAYMENT_DESTINATION_TITLE}</h2>
+              <p className="m-0">{paymentDestination(code.institutionName)}</p>
+            </section>
+          </aside>
+        )}
       </div>
       <EnrollmentCheckout target={checkout} onClose={() => setCheckout(null)} />
     </div>

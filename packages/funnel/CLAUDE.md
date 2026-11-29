@@ -1,5 +1,27 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## O plano de cortesia na leitura do plano (29/11/2026, Famílias e Escolas, lote 16)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 3.9 e 9.2). Só leitura:
+- O `accessSchema` e o `AccessItem` de `member-commerce-plan-group.ts` e o `accessSchema` de
+  `family-plan.ts` (com o mapeamento para `FamilyPlanAccessItem`) guardam `origin` (texto livre,
+  opcional: o members anterior não manda; um valor novo nunca derruba a leitura). O
+  `activeFamilyPlan` e o `resolveFamilyPlanCurrent` do core leem: a cortesia
+  (`institution-courtesy`) vira `{state: 'manual', sku: 'plano-familia-codigo', courtesy:
+  {accessUntil}}` na tela Planos (todo alvo `not-allowed`; com a elegibilidade `yes`, que a família
+  da cortesia tem, o motivo é `manual-plan`), e a vaga da escola sem oferta (`institution`) não é a
+  Comunidade manual.
+- `FAMILY_PLAN_ACTIVE` e o `enroll-existing-plan` já tratam a cortesia como plano pelo código ativo
+  (pelo SKU da oferta). ⚠️ A trava do grupo NÃO: `otherFamilyPlanInAccess` ignora o item com
+  `origin: 'institution-courtesy'` (a cortesia não é um plano pago e não segura a reivindicação de
+  uma compra antiga; quem decide se a conta pode comprar é a régua do core, que responde `purchase`
+  do último dia do mês liberado da cortesia até ela vencer, `courtesyPlanEnding`), e o zod do
+  `canReleaseProductClaim` (`member-commerce-claim.ts`) guarda a `origin`.
+- Testes: o bloco do lote 16 em `tests/integration/family-plan-change.test.ts` (inclui o último dia
+  da cortesia comprando a Comunidade e o plano pelo código com uma reivindicação antiga, provado
+  por mutação), os dois casos do lote 16 em `tests/integration/member-commerce-institution.test.ts`
+  e o caso da cortesia em `tests/unit/member-commerce-plan-group.test.ts`.
+
 ## Conta e Planos: troca, pedido guardado, renovação e perfil extra (29/11/2026, Famílias e Escolas, lote 15)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 3, 4, 5, 6, 8.3, 9.4, 10 e

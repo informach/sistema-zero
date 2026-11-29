@@ -1,4 +1,9 @@
 import {
+  CODE_PLAN_OFFER_SLUG_PREFIX,
+  CODE_PLAN_PRODUCT_SKU,
+  INSTITUTION_SOURCE_PREFIX,
+} from '@sistemazero/core/family-tier'
+import {
   and,
   asc,
   desc,
@@ -218,6 +223,34 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
       )
     const latest = row?.latest
     return latest ? new Date(latest) : null
+  }
+
+  /**
+   * Espelho SQL do `isPaidCodePlanEntitlement` do core (lote 16). As constantes vêm do core; o
+   * prefixo é conferido por `left()` (nunca LIKE com curinga: `_` e `%` no slug casariam
+   * qualquer coisa); `starts_with` não estraga o índice de `user_id` (`entitlements_user_idx`).
+   */
+  async listCodePlanPayerAccounts(accountIds: readonly string[], now: Date): Promise<string[]> {
+    if (accountIds.length === 0) return []
+    const offerSlug = sql`${entitlements.snapshot} ->> 'offerSlug'`
+    const rows = await this.db
+      .selectDistinct({ userId: entitlements.userId })
+      .from(entitlements)
+      .where(
+        and(
+          inArray(entitlements.userId, [...accountIds]),
+          eq(entitlements.status, 'active'),
+          or(isNull(entitlements.expiresAt), gt(entitlements.expiresAt, now)),
+          inArray(entitlements.sourceKind, ['payment', 'subscription']),
+          sql`left(${entitlements.sourceId}, ${INSTITUTION_SOURCE_PREFIX.length}) <> ${INSTITUTION_SOURCE_PREFIX}`,
+          sql`jsonb_typeof(${entitlements.snapshot} -> 'offerSlug') = 'string'`,
+          or(
+            sql`${offerSlug} = ${CODE_PLAN_PRODUCT_SKU}`,
+            sql`left(${offerSlug}, ${CODE_PLAN_OFFER_SLUG_PREFIX.length}) = ${CODE_PLAN_OFFER_SLUG_PREFIX}`,
+          ),
+        ),
+      )
+    return rows.map((row) => row.userId)
   }
 
   async listByUserId(userId: string): Promise<EntitlementAggregate[]> {

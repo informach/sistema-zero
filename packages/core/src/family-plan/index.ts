@@ -18,8 +18,10 @@
 import {
   CODE_PLAN_PRODUCT_SKU,
   COMMUNITY_KIDS_PRODUCT_SKU,
+  COURTESY_GRACE_DAYS,
   EXTRA_PROFILE_PRODUCT_SKU,
   type FamilyPlanProductSku,
+  type InstitutionEntitlementOrigin,
   isFamilyPlanProductSku,
 } from '../family-tier'
 import { addUtcCalendarMonths, saoPauloDayKey } from '../time'
@@ -150,11 +152,17 @@ export interface FamilyPlanOfferSummary {
   guaranteeDays: number | null
 }
 
-/** O plano da família da conta agora (seção 3.2), lido pelo funil antes de qualquer trava. */
+/**
+ * O plano da família da conta agora (seção 3.2), lido pelo funil antes de qualquer trava.
+ *
+ * `manual` = plano que ninguém pagou: a Comunidade concedida à mão pela equipe ou, desde o lote 16,
+ * a cortesia da instituição (`sku` `plano-familia-codigo` com `courtesy.accessUntil`, a maior
+ * validade das matrículas da cortesia, ISO). Nos dois, a troca de plano é pelo Atendimento.
+ */
 export type FamilyPlanCurrent =
   | { state: 'none' }
   | { state: 'unknown' }
-  | { state: 'manual'; sku: FamilyPlanProductSku }
+  | { state: 'manual'; sku: FamilyPlanProductSku; courtesy?: { accessUntil: string } }
   | {
       state: 'active'
       sku: FamilyPlanProductSku
@@ -255,6 +263,12 @@ export interface FamilyPlanAccessItem {
   grantedAt?: string | null
   kind: string
   accessType?: string | null
+  /**
+   * Lote 16 (só acréscimo): a origem de instituição da matrícula (`institutionEntitlementOrigin`
+   * do `sourceId`): `institution-courtesy` (a cortesia), `institution` (as vagas do lote 29) ou
+   * `null`. Ausente = resposta antiga do members, igual a `null`.
+   */
+  origin?: string | null
 }
 
 /** O que a régua lê de uma assinatura (`GET /subscriptions/:id` do payments, com `billing`). */
@@ -383,12 +397,47 @@ function targetIntervalMonths(target: FamilyPlanOfferSummary): number | null {
 }
 
 /**
+ * O último dia do mês liberado da cortesia, tirado da validade (`courtesy.accessUntil` = 00:00 de
+ * São Paulo do dia 1º do mês seguinte mais `COURTESY_GRACE_DAYS`, a `courtesyAccessUntil` do
+ * `institutions`). O caminho é robusto a um desvio pequeno da validade: o último dia com acesso
+ * (validade − 1 ms) menos a folga e mais um dia de margem cai DENTRO do mês liberado, e o fim desse
+ * mês é a resposta (validade 3/12 00:00 → 2/12 → 29/11 → 30/11). `null` quando não é data.
+ */
+function courtesyGrantedLastDay(accessUntil: string): string | null {
+  const until = Date.parse(accessUntil)
+  if (!Number.isFinite(until)) return null
+  const lastDayWithAccess = saoPauloDayKey(new Date(until - 1))
+  const insideGrantedMonth = addDays(lastDayWithAccess, -(COURTESY_GRACE_DAYS + 1))
+  const [year, month] = insideGrantedMonth.split('-').map(Number) as [number, number]
+  // Dia 0 do mês seguinte = o último dia do mês liberado.
+  return new Date(Date.UTC(year, month, 0, 12)).toISOString().slice(0, 10)
+}
+
+/**
+ * A cortesia está terminando sem renovar? (revisão do lote 16) `true` com o estado `manual` da
+ * cortesia quando o dia de São Paulo de hoje é o último dia do mês liberado ou depois (a folga).
+ *
+ * Por que isso basta: a renovação acontece nos últimos 5 dias do mês liberado e estende a validade
+ * para o mês SEGUINTE (`courtesyRenewalDecision`). Se no último dia a validade ainda é a deste mês,
+ * a cortesia não renovou e não vai renovar (é o dia do e-mail de fim, que manda a família à tela
+ * Planos). Daí até a matrícula vencer (00:00 do dia 3), a régua cota como se a conta não tivesse
+ * plano: sem isso a família ficava sem acesso antes de conseguir comprar. Se a contagem voltar nos
+ * dias de folga e a cortesia renovar, a validade passa para o mês seguinte e volta o `manual-plan`.
+ */
+export function courtesyPlanEnding(current: FamilyPlanCurrent, now: Date): boolean {
+  if (current.state !== 'manual' || current.courtesy === undefined) return false
+  const lastDay = courtesyGrantedLastDay(current.courtesy.accessUntil)
+  return lastDay !== null && saoPauloDayKey(now) >= lastDay
+}
+
+/**
  * A cotação de UMA oferta do grupo para a conta (seção 3.4). A primeira linha que casa decide:
  *
  * 1. estado `unknown` → `not-allowed` (`unknown`);
  * 2. alvo é o plano pelo código e a elegibilidade não é `yes` → `not-allowed` (`not-eligible` /
  *    `eligibility-unknown`);
- * 3. sem plano → `purchase`;
+ * 3. sem plano → `purchase`; também a cortesia terminando sem renovar (`courtesyPlanEnding`: do
+ *    último dia do mês liberado até vencer), a mesma resposta;
  * 4. plano `manual` → `not-allowed` (`manual-plan`);
  * 5. assinatura `busy` → `not-allowed` (`busy`);
  * 6. mesma oferta: (a) assinatura renovando → `same-plan`; (b) assinatura que não renova e ainda vale
@@ -449,8 +498,10 @@ export function planTargetQuote(input: {
   if (targetSku === CODE_PLAN_PRODUCT_SKU && codeEligibility !== 'yes')
     return quote('not-allowed', codeEligibility === 'no' ? 'not-eligible' : 'eligibility-unknown')
 
-  // 3 e 4.
-  if (current.state === 'none') return quote('purchase', null)
+  // 3 e 4. A cortesia que não renovou (no último dia a validade ainda é a do mês liberado) cota
+  // como sem plano até vencer: a família compra antes de perder o acesso. Antes disso, e na
+  // Comunidade manual, a troca é pelo Atendimento.
+  if (current.state === 'none' || courtesyPlanEnding(current, now)) return quote('purchase', null)
   if (current.state === 'manual') return quote('not-allowed', 'manual-plan')
 
   const billing = current.billing
@@ -545,6 +596,10 @@ export function planTargetQuote(input: {
 /** O `accessType` da chave-mestra da vitrine Kids (a Comunidade concedida à mão vem sem oferta). */
 const KIDS_MASTER_ACCESS_TYPE = 'all_kids_courses'
 
+/** As origens de instituição que a régua do estado lê (lote 16). */
+const COURTESY_ORIGIN: InstitutionEntitlementOrigin = 'institution-courtesy'
+const INSTITUTION_ORIGIN: InstitutionEntitlementOrigin = 'institution'
+
 /** Os estados da assinatura que a régua entende sem desconfiar (`PENDING` e o resto = `busy`). */
 const SETTLED_SUBSCRIPTION_STATUSES: readonly string[] = ['ACTIVE', 'CANCELED', 'EXPIRED']
 
@@ -595,6 +650,12 @@ function better(a: ActivePlan, b: ActivePlan): ActivePlan {
  * - Leitura incompleta = `unknown`: `offerSkus` nulo, oferta de item que conta sem SKU lido, oferta
  *   do grupo sem resumo, assinatura do grupo sem resposta do payments (`null` ou ausente) ou plano
  *   sem validade.
+ * - Lote 16, pela `origin` do item: a cortesia (`institution-courtesy`) fica FORA dos planos pagos
+ *   (a oferta dela é a do plano pelo código, mas ninguém pagou) e não precisa da leitura da oferta.
+ *   Sem plano pago e sem a Comunidade manual, o estado é `manual` com o SKU do plano pelo código e
+ *   `courtesy.accessUntil` (a maior validade das matrículas da cortesia). Plano pago vence; a
+ *   Comunidade manual vence a cortesia. Cortesia sem validade, quando é ela que decide, =
+ *   `unknown`. Item `institution` (as vagas do lote 29) é ignorado.
  */
 export function resolveFamilyPlanCurrent(input: {
   items: readonly FamilyPlanAccessItem[]
@@ -609,6 +670,8 @@ export function resolveFamilyPlanCurrent(input: {
   const today = saoPauloDayKey(now)
 
   let manual = false
+  /** A validade de cada matrícula da cortesia (lote 16). */
+  const courtesyExpiresAt: (string | null)[] = []
   const bySubscription = new Map<
     string,
     { offer: FamilyPlanOfferSummary; sku: FamilyPlanProductSku; expiresAt: (string | null)[] }
@@ -625,6 +688,13 @@ export function resolveFamilyPlanCurrent(input: {
 
   for (const item of items) {
     if (item.kind === 'gift') continue
+    // A vaga paga pela escola (lote 29) não é plano da família.
+    if (item.origin === INSTITUTION_ORIGIN) continue
+    // A cortesia: plano liberado, nunca plano pago (o SKU vem do contrato, sem ler a oferta).
+    if (item.origin === COURTESY_ORIGIN) {
+      courtesyExpiresAt.push(item.expiresAt)
+      continue
+    }
     const offerId = nonEmpty(item.offerId)
     if (offerId === null) {
       if (item.accessType === KIDS_MASTER_ACCESS_TYPE) manual = true
@@ -709,5 +779,10 @@ export function resolveFamilyPlanCurrent(input: {
   const [first, ...rest] = plans
   if (first !== undefined) return rest.reduce(better, first)
   if (manual) return { state: 'manual', sku: COMMUNITY_KIDS_PRODUCT_SKU }
+  if (courtesyExpiresAt.length > 0) {
+    const accessUntil = latestInstant(courtesyExpiresAt)
+    if (accessUntil === null) return unknown
+    return { state: 'manual', sku: CODE_PLAN_PRODUCT_SKU, courtesy: { accessUntil } }
+  }
   return { state: 'none' }
 }

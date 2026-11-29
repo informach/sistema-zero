@@ -1,4 +1,5 @@
 import { Elysia, t } from 'elysia'
+import type { InstitutionCourtesyService } from '../../application/institution-courtesy.service'
 import type { InstitutionEnrollmentService } from '../../application/institution-enrollment.service'
 import { assertInternalCaller, familyAccount, requireFunnelConsumer } from './auth'
 
@@ -19,12 +20,16 @@ const uuid = t.String({ minLength: 1, maxLength: 64 })
  * - O funil (HMAC `funnel`): `POST /internal/enrollments/check` e `/confirm`; desde o lote 15,
  *   `POST /internal/families/code-plan-eligibility` `{accountId}` (o preço do código da conta,
  *   sempre só a conta pedida).
+ * - Lote 16 (com o serviço da cortesia): as opções trazem `courtesy` (a indicação para o e-mail da
+ *   conta) e `POST /enrollments/:id/courtesy` `{}` faz o aceite do plano de cortesia (200
+ *   `{enrollment}`; a escrita recusa o suporte).
  */
 export function enrollmentRoutes(deps: {
   enrollments: InstitutionEnrollmentService
+  courtesies?: InstitutionCourtesyService
   internalToken?: string
 }) {
-  return new Elysia({ prefix: '/institutions' })
+  const routes = new Elysia({ prefix: '/institutions' })
     .onTransform(({ headers, set, request }) => {
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       set.headers['cache-control'] = 'private, no-store'
@@ -122,4 +127,15 @@ export function enrollmentRoutes(deps: {
         leadId: t.Union([t.String({ maxLength: 64 }), t.Null()]),
       }),
     })
+  const courtesies = deps.courtesies
+  // O Elysia registra a rota na própria instância (o `.use` do servidor lê depois).
+  if (courtesies) {
+    routes.post(
+      '/enrollments/:id/courtesy',
+      ({ params, headers }) =>
+        courtesies.accept(params.id, familyAccount(headers, { write: true })),
+      { body: t.Optional(t.Object({})) },
+    )
+  }
+  return routes
 }

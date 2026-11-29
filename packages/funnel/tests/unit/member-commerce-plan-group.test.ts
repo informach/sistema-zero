@@ -149,6 +149,19 @@ describe('otherFamilyPlanInAccess', () => {
     expect(otherFamilyPlanInAccess([paid('comunidade-anual')], skus, 'perfil-extra')).toBe(false)
   })
 
+  test('lote 16: a cortesia não é o outro plano (a régua do core decide a compra)', () => {
+    const courtesy = { offerId: 'codigo-6-meses', kind: 'manual', origin: 'institution-courtesy' }
+    expect(otherFamilyPlanInAccess([courtesy], skus, 'comunidade-dos-criadores')).toBe(false)
+    expect(otherFamilyPlanInAccess([courtesy], skus, 'plano-familia-codigo')).toBe(false)
+    // Sem a origem (o members anterior), a mesma linha conta como o outro plano.
+    const { origin: _, ...semOrigem } = courtesy
+    expect(otherFamilyPlanInAccess([semOrigem], skus, 'comunidade-dos-criadores')).toBe(true)
+    // A cortesia junto de um plano pago de verdade: o pago segue contando.
+    expect(
+      otherFamilyPlanInAccess([courtesy, paid('codigo-6-meses')], skus, 'comunidade-dos-criadores'),
+    ).toBe(true)
+  })
+
   test('sem a leitura, ou com uma oferta que não foi lida, não dá para saber (null)', () => {
     expect(otherFamilyPlanInAccess([paid('comunidade-anual')], null, 'plano-familia-codigo')).toBe(
       null,

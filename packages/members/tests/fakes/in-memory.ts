@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
+import { isPaidCodePlanEntitlement } from '@sistemazero/core/family-tier'
 import type { Logger } from '@sistemazero/core/logging'
 import { type AvatarConfig, defaultAvatarConfig } from '../../src/domain/avatar/avatar-config'
 import type { CertificateRecord } from '../../src/domain/certificate/certificate'
@@ -299,6 +300,25 @@ export class InMemoryEntitlementRepository implements EntitlementRepository {
       .filter((s) => s.userId === userId)
       .sort((a, b) => b.grantedAt.getTime() - a.grantedAt.getTime())
       .map((s) => EntitlementAggregate.restore(cloneState(s)))
+  }
+
+  /** Mirror do SQL (lote 16): a régua do core (`isPaidCodePlanEntitlement`), contas distintas. */
+  async listCodePlanPayerAccounts(accountIds: readonly string[], now: Date): Promise<string[]> {
+    const asked = new Set(accountIds)
+    const payers = new Set<string>()
+    for (const s of this.byId.values()) {
+      if (!asked.has(s.userId) || !isActive(s, now)) continue
+      const offerSlug = (s.snapshot as { offerSlug?: unknown }).offerSlug
+      if (
+        isPaidCodePlanEntitlement({
+          sourceKind: s.sourceKind,
+          sourceId: s.sourceId,
+          offerSlug: typeof offerSlug === 'string' ? offerSlug : null,
+        })
+      )
+        payers.add(s.userId)
+    }
+    return [...payers]
   }
 
   /** Mirror do SQL: compra ativa de prazo fixo da mesma oferta; o maior fim. */

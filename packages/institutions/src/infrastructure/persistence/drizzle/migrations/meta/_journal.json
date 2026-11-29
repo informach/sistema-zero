@@ -36,6 +36,20 @@
       "when": 1795935867556,
       "tag": "0004_enrollments_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795952443107,
+      "tag": "0005_courtesies",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795952458884,
+      "tag": "0006_courtesies_rls",
+      "breakpoints": true
     }
   ]
 }

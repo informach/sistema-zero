@@ -50,7 +50,8 @@ describe('listas da inscrição', () => {
       'confirmada',
     ])
     expect([...INSTITUTION_ENROLLMENT_ENDED_BY]).toEqual(['familia', 'instituicao', 'equipe'])
-    expect([...ENROLLMENT_PLAN_SOURCES]).toEqual(['pagamento', 'plano-existente'])
+    // Lote 16: a cortesia (o aceite do plano de cortesia; o funil nunca a manda).
+    expect([...ENROLLMENT_PLAN_SOURCES]).toEqual(['pagamento', 'plano-existente', 'cortesia'])
     expect([...ENROLLMENT_CONFIRM_OUTCOMES]).toEqual([
       'confirmada',
       'aguardando_crianca',

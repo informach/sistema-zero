@@ -1,6 +1,9 @@
 import 'server-only'
 import type {
+  IndicateCourtesyResult,
   InstitutionCodeView,
+  InstitutionCourtesyAdminView,
+  InstitutionCourtesyItemView,
   InstitutionDetailView,
   InstitutionPersonView,
   InstitutionStaffEntryView,
@@ -29,6 +32,16 @@ export function notFoundResponse(): GatewayResponse<{ error: { code: string; mes
   return {
     status: 404,
     body: { error: { code: 'INSTITUTION_NOT_FOUND', message: 'Instituição não encontrada.' } },
+  }
+}
+
+/** O 404 do BFF para o id de uma cortesia fora do formato (lote 16, a frase do serviço). */
+export function courtesyNotFoundResponse(): GatewayResponse<{
+  error: { code: string; message: string }
+}> {
+  return {
+    status: 404,
+    body: { error: { code: 'COURTESY_NOT_FOUND', message: 'Não encontramos esta cortesia.' } },
   }
 }
 
@@ -129,5 +142,56 @@ export function revokeInstitutionInvitation(
 ): Promise<GatewayResponse<{ person: InstitutionPersonView }>> {
   return gatewayFetch(path(id, `/invitations/${encodeURIComponent(invitationId)}/revoke`), {
     method: 'POST',
+  })
+}
+
+// ── O plano de cortesia (lote 16) ───────────────────────────────────────────────────────────
+// Contrato `docs/familias-e-escolas/contratos/lote-16-cortesia.md`, seções 6.8 e 12.3: a leitura é
+// da equipe; indicar, cancelar, parar e contar de novo são de Admin (o gateway e o serviço conferem).
+
+/** A contagem do dia, as vagas e cada cortesia, com quem indicou e os meses liberados. */
+export function getInstitutionCourtesy(
+  id: string,
+): Promise<GatewayResponse<InstitutionCourtesyAdminView>> {
+  return gatewayFetch(path(id, '/courtesy'))
+}
+
+/** "Contar de novo agora": a contagem roda na hora e a resposta é a vista nova. */
+export function recountInstitutionCourtesy(
+  id: string,
+): Promise<GatewayResponse<InstitutionCourtesyAdminView>> {
+  return gatewayFetch(path(id, '/courtesy/recount'), { method: 'POST', body: {} })
+}
+
+/** A equipe indica o bolsista a pedido da instituição, com o motivo (vira entrada da equipe). */
+export function indicateInstitutionCourtesy(
+  id: string,
+  body: unknown,
+): Promise<GatewayResponse<IndicateCourtesyResult>> {
+  return gatewayFetch(path(id, '/courtesies'), {
+    method: 'POST',
+    body: pick(body, ['email', 'childName', 'reason']),
+  })
+}
+
+/** Cancela a indicação que a família ainda não aceitou. */
+export function cancelInstitutionCourtesy(
+  id: string,
+  courtesyId: string,
+): Promise<GatewayResponse<{ courtesy: InstitutionCourtesyItemView }>> {
+  return gatewayFetch(path(id, `/courtesies/${encodeURIComponent(courtesyId)}/cancel`), {
+    method: 'POST',
+    body: {},
+  })
+}
+
+/** Para a renovação da cortesia em uso: ela vale até o fim do mês liberado. */
+export function stopInstitutionCourtesy(
+  id: string,
+  courtesyId: string,
+): Promise<GatewayResponse<{ courtesy: InstitutionCourtesyItemView }>> {
+  return gatewayFetch(path(id, `/courtesies/${encodeURIComponent(courtesyId)}/stop`), {
+    method: 'POST',
+    body: {},
   })
 }
