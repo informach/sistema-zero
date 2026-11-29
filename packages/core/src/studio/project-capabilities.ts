@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { inspectExtensionRoles } from '../multiplayer/composition'
+import { MULTIPLAYER_ENGINE_LANGUAGES } from '../multiplayer/types'
 import {
   StudioCatalogIdSchema,
   StudioExactVersionSchema,
@@ -174,6 +176,24 @@ export function resolveStudioProjectCapabilities(
     curation,
   } = parsed.data
   const manifest = release.manifest
+  const composition = inspectExtensionRoles(project.installedExtensions.map((entry) => entry.id))
+  if (!composition.ok) {
+    for (const diagnostic of composition.diagnostics)
+      issue(
+        diagnostic.code,
+        diagnostic.path.replace('$.extensions', '$.installedExtensions'),
+        diagnostic.message,
+      )
+  } else if (
+    composition.primaryId &&
+    MULTIPLAYER_ENGINE_LANGUAGES[composition.primaryId] !== project.programmingLanguage
+  ) {
+    issue(
+      'COMPOSITION_CONFLICT',
+      '$.installedExtensions',
+      'A extensão principal usa outra linguagem de programação.',
+    )
+  }
   const reference = profile.releases.find((item) => item.id === release.releaseId)
   if (project.runtime.profileId !== profile.id || release.profileId !== profile.id)
     issue('profile-mismatch', '$.runtime.profileId', 'O perfil não corresponde ao projeto.')

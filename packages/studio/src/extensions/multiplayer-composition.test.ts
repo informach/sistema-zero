@@ -1,8 +1,9 @@
 import { expect, test } from 'bun:test'
 import { createEmptyProject } from '../core/project'
 import { findExtension } from '../official-extensions'
-import { pythonExtensionCodeCheck } from '../python/extensions/operations'
+import { changePythonExtension, pythonExtensionCodeCheck } from '../python/extensions/operations'
 import { resolveJavaScriptClassicExtensions } from '../runtime/javascript/classicDocument'
+import { documentFixture } from '../state/fixtures/projectDocuments'
 import { createProjectStore } from '../state/projectStore'
 import { sanitizeImportedExtensions } from '../state/projectValidation'
 import { findExtensionConflict } from './compatibility'
@@ -61,6 +62,15 @@ test('runtime recusa complemento sem principal e duplicações', () => {
   ).toThrow()
 })
 
+test('não inventa contexto no Mundo 3D antes da integração específica do motor', () => {
+  expect(
+    lifecycleContractForExtensions([{ extensionId: 'world-3d' }]).managedProjectRun,
+  ).toBeUndefined()
+  expect(() =>
+    lifecycleContractForExtensions([{ extensionId: 'world-3d' }, { extensionId: 'multiplayer' }]),
+  ).toThrow('contexto descartável')
+})
+
 test('metadados que omitem conflitos não autorizam duas principais', () => {
   expect(
     findExtensionConflict({ id: 'game-2d', conflictsWith: [] }, [
@@ -105,7 +115,7 @@ test('não deixa Multiplayer órfão nem apaga blocos em uso para desinstalar', 
   expect(store.getState().project?.installedExtensions.map((item) => item.id)).toEqual(['game-2d'])
 })
 
-test('referências em sombras impedem remoção e comentário de código não vira bloco', () => {
+test('referências em sombras também impedem remoção', () => {
   const project = createEmptyProject('referencias', 'Meu jogo')
   expect(hasMultiplayerReferences(project)).toBe(false)
   expect(
@@ -126,6 +136,34 @@ test('referências em sombras impedem remoção e comentário de código não vi
     }),
   ).toBe(true)
   expect(pythonExtensionCodeCheck([], { id: 'multiplayer' }, 'remove')).toBe('multiplayer')
+})
+
+test('remoção Python não deixa complemento órfão nem muda a fonte', async () => {
+  const source = documentFixture('python', 'classic')
+  if (source.programmingLanguage !== 'python' || source.kind !== 'classic')
+    throw new Error('Fixture não é Python clássico')
+  const project = {
+    ...source,
+    assets: [],
+    installedExtensions: [
+      { id: 'python-turtle', version: '1.0.0', installedAt: 1 },
+      { id: 'multiplayer', version: '1.0.0', installedAt: 2 },
+    ],
+  }
+  const before = structuredClone(project)
+  const store = createProjectStore()
+  store.getState().setProject(project)
+  await expect(
+    changePythonExtension({
+      store,
+      expected: project,
+      policy: () => ({ environment: null }),
+      extension: { id: 'python-turtle', version: '1.0.0' },
+      action: 'remove',
+    }),
+  ).rejects.toThrow('principal')
+  expect(store.getState().project).toBe(project)
+  expect(project).toEqual(before)
 })
 
 test('player e exportação recusam catálogo inválido em vez de executar uma parte', () => {

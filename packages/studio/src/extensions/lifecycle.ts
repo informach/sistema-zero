@@ -95,9 +95,11 @@ export function lifecycleContractForExtensions(
   if (extensionId) {
     const contract = CONTRACT_BY_EXTENSION.get(extensionId)
     if (!contract) throw new Error(`Contrato de runtime ausente: ${extensionId}`)
-    return composition.multiplayer
-      ? { ...contract, managedProjectRun: true, companions: [MULTIPLAYER_LIFECYCLE] }
-      : contract
+    if (composition.multiplayer && !contract.managedProjectRun)
+      throw new Error(
+        'A integração Multiplayer deste motor ainda não oferece um contexto descartável de execução.',
+      )
+    return composition.multiplayer ? { ...contract, companions: [MULTIPLAYER_LIFECYCLE] } : contract
   }
   return CORE_LIFECYCLE
 }

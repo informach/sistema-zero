@@ -1,3 +1,5 @@
+import type { MultiplayerErrorCode } from './errors'
+
 export const MULTIPLAYER_ENGINE_LANGUAGES = {
   'game-2d': 'javascript',
   'game-2d-advanced': 'javascript',
@@ -62,8 +64,6 @@ export type CompositionResult =
 export type ExtensionRoleInspection =
   | { ok: true; primaryId: EngineId | null; multiplayer: boolean }
   | { ok: false; diagnostics: CompositionDiagnostic[] }
-
-import type { MultiplayerErrorCode } from './errors'
 
 export type MultiplayerMode = 'cooperative' | 'turn-based' | 'competitive-action'
 export type MultiplayerDimension = '2d' | '3d'

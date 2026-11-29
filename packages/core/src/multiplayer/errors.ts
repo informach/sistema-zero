@@ -149,7 +149,7 @@ export const MULTIPLAYER_ERRORS = {
   },
   SERVICE_UNAVAILABLE: {
     httpStatus: 503,
-    child: 'O Multiplayer está descansando um pouquinho. Tente novamente daqui a pouco.',
+    child: 'Não conseguimos abrir o Multiplayer agora. Tente novamente daqui a pouco.',
     guardian: 'O serviço de Multiplayer está indisponível neste momento. Tente mais tarde.',
     operator:
       'Uma dependência necessária está indisponível. Consulte os registros correlacionados.',

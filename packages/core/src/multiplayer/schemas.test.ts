@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import manifestFuture from './fixtures/manifest.future.json'
+import manifestV1 from './fixtures/manifest.v1.json'
 import corpus from './fixtures/schema-corpus.v1.json'
 import { MULTIPLAYER_LIMITS_V1 } from './limits'
 import { parseMultiplayerManifest, parsePlayerInput, parseRuleCommand } from './schemas'
@@ -37,6 +39,8 @@ const command = {
 describe('fronteiras Multiplayer', () => {
   test('corpus versionado mantém exemplos positivos e negativos para fuzz e outros hosts', () => {
     expect(corpus.version).toBe(1)
+    expect(parseMultiplayerManifest(manifestV1).ok).toBe(true)
+    expect(parseMultiplayerManifest(manifestFuture).ok).toBe(false)
     for (const sample of corpus.cases) {
       const parsed =
         sample.parser === 'input' ? parsePlayerInput(sample.input) : parseRuleCommand(sample.input)
