@@ -1,0 +1,140 @@
+name: LG09 preparação remota de aparelhos
+on:
+  push:
+    branches: ['ops/lg09-readiness-20261129']
+permissions:
+  contents: read
+concurrency:
+  group: lg09-readiness-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: bun install --frozen-lockfile
+      - name: Contratos existentes de referências, medição e cena compartilhada
+        working-directory: packages/studio
+        run: |
+          bun --no-env-file test ./src/examples/bigExamples.test.ts ./src/medida/mundoGrande.test.ts ./src/testing/scene3dCampo.test.ts ./src/core/scene3d/__tests__/moldaFullScenario.contract.test.ts ./src/runtime/python/raylib/cenario-campo.test.ts ./src/runtime/python/raylib/cenario-relevo.test.ts ./src/runtime/python/raylib/cenario-regioes.test.ts
+      - name: Campo e relevo do compilador e carregador existentes
+        run: |
+          (cd packages/molda-cenarios-core && bun --no-env-file test ./tests/relevo.test.ts)
+          (cd packages/molda-cenarios-motor && bun --no-env-file test ./tests/campo.test.ts ./tests/runtime-relevo.test.ts ./tests/runtime-relevo-cena.test.ts)
+      - name: Medição só pela equipe, integridade e régua existente
+        working-directory: packages/member-shell
+        run: bun --no-env-file test ./tests/studio-world-measurement.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-contracts-${{ github.run_id }}
+          path: .cache/lg09
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  world2km:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium chrome
+      - name: Gerar o mundo2km pela oficina e pelo Estúdio sem publicar
+        run: bash scripts/qa/lg09/prepare-worlds.sh
+      - name: Coleta de90s em dois perfis com GPU emulada explicitamente
+        working-directory: packages/studio
+        env:
+          MUNDO_GPU_EMULADA: '1'
+          MUNDO_GPU_PASTA: output/cenarios-reforma/mundo-2km
+          MUNDO_GPU_NOME: mundo-2km-ci
+          MUNDO_GPU_DURACAO_MS: '90000'
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ../../.cache/lg09/world2km-report.json
+        run: xvfb-run -a bunx playwright test --config playwright.gpu.config.ts --reporter=list,json
+      - name: Recusar fixture ausente ou teste pulado e marcar alcance remoto
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const report=JSON.parse(fs.readFileSync('.cache/lg09/world2km-report.json','utf8'));
+          assert.equal(report.stats.expected,2);assert.equal(report.stats.unexpected,0);assert.equal(report.stats.skipped,0);assert.equal(report.stats.flaky,0);assert.equal(report.errors?.length??0,0);
+          const profiles=['nativo','notebook'].map(p=>JSON.parse(fs.readFileSync('output/medidas-gpu/mundo-2km-ci-'+p+'.json','utf8')));
+          for(const p of profiles){assert.ok(/swiftshader|llvmpipe|software|basic render/i.test(p.gpu));assert.ok(p.quadros>0);}
+          fs.writeFileSync('.cache/lg09/world2km-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'REMOTE_COLLECTION_PASSED',tests:2,profiles,physicalAcceptance:false,localHeavyExecution:false},null,2)+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-world2km-${{ github.run_id }}
+          path: |
+            .cache/lg09
+            output/medidas-gpu
+            output/cenarios-reforma/mundo-2km/regioes.project.json
+            packages/studio/.cache/gpu-results
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  python3d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: '1.3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Preparar distribuição imutável apenas no cache do runner
+        run: bun packages/studio/scripts/build-python-runtime.ts
+      - name: Conferir a distribuição exata ativa em produção
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('scripts/qa/lg09/request.json','utf8'));
+          const manifest=JSON.parse(fs.readFileSync('.cache/studio-python-runtime/distributions/'+r.pythonDistributionSha256+'/distribution.json','utf8'));
+          assert.ok(manifest.features.includes('molda-scene-relevo-v1'));
+          fs.writeFileSync('.cache/lg09/python-distribution.json',JSON.stringify({activeRelease:r.pythonActiveRelease,distributionSha256:r.pythonDistributionSha256,files:manifest.files.length,promoted:false,physicalAcceptance:false})+'\n');
+          NODE
+      - name: Regiões Raylib e percurso do relevo pelos testes existentes
+        working-directory: packages/studio
+        env:
+          PYTHON_PROBE_OUTPUT_DIR: ../../.cache/lg09/python3d
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ../../.cache/lg09/python3d-report.json
+        run: bunx playwright test --config playwright.python-regions.config.ts --reporter=list,json
+      - name: Recusar casos ausentes ou pulados
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('.cache/lg09/python3d-report.json','utf8'));
+          assert.equal(r.stats.expected,2);assert.equal(r.stats.unexpected,0);assert.equal(r.stats.skipped,0);assert.equal(r.stats.flaky,0);assert.equal(r.errors?.length??0,0);
+          fs.writeFileSync('.cache/lg09/python3d-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'PYTHON_REGIONS_AND_RELIEF_PASSED',tests:2,scenarioMeters:1600,routeMeters:2000,physicalAcceptance:false})+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-python3d-${{ github.run_id }}
+          path: .cache/lg09
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
