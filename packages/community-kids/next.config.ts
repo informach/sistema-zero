@@ -2,6 +2,10 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  CLASSIC_SHELL_HOST_PATH,
+  classicShellHostHeaders,
+} from '@sistemazero/core/studio/classic-shell'
+import {
   studioPythonCspOrigins,
   withStudioPublishedProCsp,
   withStudioPythonCsp,
@@ -290,6 +294,12 @@ const nextConfig: NextConfig = {
         // de conteúdo sem mudar de nome quando ela reexporta do editor — mesmo TTL.
         source: '/zappy/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
+      },
+      // Última regra: somente a página fixa da casca aceita a própria origem.
+      // Não herdar a CSP das aulas: o jogo já traz a sua política no sandbox opaco.
+      {
+        source: CLASSIC_SHELL_HOST_PATH,
+        headers: Object.entries(classicShellHostHeaders()).map(([key, value]) => ({ key, value })),
       },
     ]
   },

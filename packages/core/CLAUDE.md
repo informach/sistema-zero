@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## LG07 — uma casca, entrega por capacidade do navegador (29/11/2026)
+
+classic-shell.ts continua a autoridade dos bytes/mensagens/sandbox. classicShellUrlFromEnv
+recebe o user-agent do layout: WebKit usa CLASSIC_SHELL_HOST_PATH, Chromium/Firefox o Worker
+em outro site; chave desligada/runtime inválido continuam null. iOS CriOS/FxiOS são WebKit.
+classicShellHostResponse entrega a mesma buildClassicShellPage na origem pública do host
+(TLS forwarded-host/proto), sem ler sessão/projeto/corpo; somente GET/HEAD, 404 desligada.
+classicShellHostHeaders é aplicado só à rota exata nos Next configs. Nunca relaxar o validador
+de URLs autorais nem anunciar isolamento de CPU no WebKit. Contratos em classic-shell.test.ts;
+prova de foco/método/CSP real publicada é necessária antes da ativação.
+
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
 
 Caso real do Jardim Secreto em produção: a criança guardou `temRegador = verdadeiro` dentro de

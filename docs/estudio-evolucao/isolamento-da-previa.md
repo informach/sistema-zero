@@ -358,3 +358,28 @@ Windows 4 falhas em ~100, todas nos dois jogos Patrulha Espacial (20/11: 2 de 50
 O que o diagnóstico de 20/11 atribuiu ao `srcdoc` no mesmo processo do editor não se confirma
 no Chromium completo: a prévia roda em outro processo. O gargalo é a GPU por software, que todos
 os processos dividem.
+
+
+## LG07 — compatibilidade do foco no WebKit (29/11/2026, em qualificação)
+
+A casca continua sendo uma única implementação, buildClassicShellPage do Core. O aceite HTTPS
+real encontrou uma regra do WebKit que o playground não exercitava: Element::focus recusa o
+frame de outra origem sem interação anterior ou gesto em processamento. O foco da janela e
+navigator.userActivation não garantem que a chamada seja aceita. Código oficial: [Element.cpp](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/dom/Element.cpp).
+
+Provas 46249290822/46249907943: listener e timer executados; variações de agenda/captura
+igualmente recusadas. Comparação 46250229516: a mesma página na origem do host recebeu foco em
+64 ms e ArrowUp nativa/trusted; rede/bytes inalterados na outra origem permaneceram vermelhos.
+Não contar esse experimento como aceite publicado.
+
+A entrega selecionada automaticamente pelo layout é /api/studio/classic-shell para WebKit,
+incluindo os navegadores iOS. A rota usa os mesmos bytes, mensagens e sandbox opaco do Core;
+não é o percurso direto anterior. Chromium/Firefox conservam o Worker em outro site, necessário
+ao isolamento de CPU. A limitação de CPU em WebKit permanece, conforme B4. Não há seletor de
+versões nem outra autoria/formato. originAdapter e requireIsolatedPreview mantêm seu contrato
+de outra origem, sem exceção local.
+
+Somente a página fixa tem CSP frame-ancestors self, X-Frame-Options SAMEORIGIN e os demais
+headers canônicos da casca. O endpoint liga com a chave existente e runtime válido, aceita
+GET/HEAD, recusa outros métodos, não lê conta/projeto/corpo e não cria cookies. A política das
+aulas e vídeos permanece em vigor, sem COEP global. [Plano e critérios LG07](../superpowers/plans/2026-11-29-lg07-previa-isolada.md).
