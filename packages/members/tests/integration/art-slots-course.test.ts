@@ -293,7 +293,9 @@ describe('vaga de arte no curso: o "Conferir" avisa antes de publicar', () => {
     })
     expect(res.status).toBe(200)
     const issues: { message: string }[] = await readJson(res)
-    expect(issues.some((i) => i.message.includes('nenhum desenho ou modelo 3D do curso preenche'))).toBe(true)
+    expect(
+      issues.some((i) => i.message.includes('nenhum desenho ou modelo 3D do curso preenche')),
+    ).toBe(true)
   })
 })
 
