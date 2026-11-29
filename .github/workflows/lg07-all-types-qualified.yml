@@ -1,0 +1,81 @@
+name: LG07 all-package type qualification
+on:
+  push:
+    branches:
+      - ops/lg07-institutions-types-20261129
+    paths:
+      - .github/workflows/lg07-all-types-qualified.yml
+permissions:
+  contents: read
+jobs:
+  all-package-types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          - 0
+          - 1
+          - 2
+          - 3
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+      TYPECHECK_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 2cb60e9fff3e1810f57585b1e4acc93e24bd4e62
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: bun install --frozen-lockfile
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix
+          packages/studio-runtime/runtime
+      - name: Run every package typecheck script in four independent sequential groups
+        run: >
+          node --input-type=module <<'LG07_TYPES_JS'
+
+          import { readdirSync, readFileSync } from 'node:fs';
+
+          import { spawnSync } from 'node:child_process';
+
+          const group = Number(process.env.TYPECHECK_GROUP);
+
+          const packages = readdirSync('packages').sort().flatMap(directory => {
+            try {
+              const manifest = JSON.parse(readFileSync('packages/' + directory + '/package.json', 'utf8'));
+              return manifest.scripts?.typecheck ? [{ directory, name: manifest.name }] : [];
+            } catch { return []; }
+          });
+
+          if (!packages.length || !Number.isInteger(group) || group < 0 || group
+          > 3) throw Error('Invalid package inventory/group');
+
+          const selected = packages.filter((_, index) => index % 4 === group);
+
+          console.log(JSON.stringify({ source:
+          '2cb60e9fff3e1810f57585b1e4acc93e24bd4e62', totalPackages:
+          packages.length, group, selected: selected.map(item => item.name) }));
+
+          const failures = [];
+
+          for (const item of selected) {
+            console.log('::group::Typecheck ' + item.name);
+            const result = spawnSync('bun', ['run', '--cwd', 'packages/' + item.directory, 'typecheck'], { stdio: 'inherit', env: process.env });
+            console.log('::endgroup::');
+            if (result.status !== 0) failures.push({ name: item.name, status: result.status, error: String(result.error ?? '') });
+          }
+
+          console.log(JSON.stringify({ group, packagesChecked: selected.length,
+          failures }));
+
+          if (failures.length) process.exit(1);
+
+          LG07_TYPES_JS
+      - name: Preserve exact tracked source
+        run: git diff --exit-code
