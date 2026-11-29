@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "abiVersion": 1,
+  "protocolVersion": 1,
+  "limitsVersion": 1,
+  "compilerVersion": "1.0.0",
+  "dimension": "2d",
+  "mode": "turn-based",
+  "enabledModes": ["turn-based"],
+  "phases": [
+    {
+      "id": "play",
+      "mode": "turn-based",
+      "turnDurationTicks": 900,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": null,
+      "transition": {
+        "kind": "literal",
+        "value": false
+      }
+    }
+  ],
+  "initialPhaseId": "play",
+  "entities": [
+    {
+      "id": "hand",
+      "owner": "player",
+      "bodyKind": "none",
+      "controller": "none",
+      "maxInstances": 4,
+      "fields": [
+        {
+          "id": "card",
+          "scope": "owner",
+          "valueType": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": 0,
+                "label": "Carta 1"
+              },
+              {
+                "id": 1,
+                "label": "Carta 2"
+              },
+              {
+                "id": 2,
+                "label": "Carta 3"
+              },
+              {
+                "id": 3,
+                "label": "Carta 4"
+              }
+            ]
+          },
+          "initialValue": {
+            "kind": "choice",
+            "id": 0
+          }
+        }
+      ],
+      "colliderAssetIds": []
+    }
+  ],
+  "globals": [
+    {
+      "id": "deck-count",
+      "scope": "server",
+      "valueType": {
+        "kind": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "initialValue": 52
+    }
+  ],
+  "teams": [
+    {
+      "id": "family",
+      "players": [1, 2, 3, 4],
+      "initialScore": 0
+    }
+  ],
+  "objectives": [],
+  "actions": [
+    {
+      "id": "deal",
+      "trigger": "phase-entered",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "for-players",
+          "iteratorId": "seat",
+          "maxIterations": 4,
+          "body": [
+            {
+              "kind": "set-entity",
+              "target": {
+                "kind": "player",
+                "definitionId": "hand",
+                "player": {
+                  "kind": "player",
+                  "source": "iterator",
+                  "iteratorId": "seat"
+                }
+              },
+              "fieldId": "card",
+              "value": {
+                "kind": "reveal",
+                "value": {
+                  "kind": "choose",
+                  "stream": "private",
+                  "choices": [0, 1, 2, 3]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "initialState": {
+    "entities": [
+      {
+        "entityId": 1,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 1,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 2,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 2,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 3,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 3,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 4,
+        "generation": 1,
+        "definitionId": "hand",
+        "ownerSlot": 4,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      }
+    ],
+    "globals": []
+  },
+  "assets": []
+}

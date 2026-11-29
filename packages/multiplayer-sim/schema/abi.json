@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistemazero.com.br/schemas/multiplayer/abi-v1.json",
+  "$ref": "#/$defs/PublicState",
+  "x-kernel-abi": {
+    "version": 1,
+    "endianness": "little",
+    "memoryBytes": 33554432,
+    "bufferBytes": 2097152,
+    "exports": [
+      ["sz_abi_version", [], "u32"],
+      ["sz_dimension_mask", [], "u32"],
+      ["sz_buffer_ptr", [], "u32"],
+      ["sz_buffer_capacity", [], "u32"],
+      ["sz_init", ["u32"], "i32"],
+      ["sz_step", ["u32"], "i32"],
+      ["sz_export_state", ["u32"], "i32"],
+      ["sz_checkpoint", [], "i32"],
+      ["sz_restore", ["u32"], "i32"],
+      ["sz_output_ptr", [], "u32"],
+      ["sz_output_len", [], "u32"],
+      ["sz_dispose", [], "i32"]
+    ]
+  },
+  "$defs": {
+    "StateFieldValue": {
+      "type": "object",
+      "properties": {
+        "fieldId": {
+          "$ref": "rules.json#/$defs/RuleId"
+        },
+        "value": {
+          "$ref": "rules.json#/$defs/SharedValue"
+        }
+      },
+      "required": ["fieldId", "value"],
+      "additionalProperties": false
+    },
+    "EntityStateView": {
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "definitionId": {
+          "$ref": "rules.json#/$defs/RuleId"
+        },
+        "ownerSlot": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "rules.json#/$defs/PlayerSlot"
+            }
+          ]
+        },
+        "position": {
+          "$ref": "rules.json#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "rules.json#/$defs/Quaternion"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StateFieldValue"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "entityId",
+        "generation",
+        "definitionId",
+        "ownerSlot",
+        "position",
+        "rotation",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "PublicState": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "phaseId": {
+          "$ref": "rules.json#/$defs/RuleId"
+        },
+        "mode": {
+          "$ref": "rules.json#/$defs/RuleMode"
+        },
+        "currentPlayer": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "rules.json#/$defs/PlayerSlot"
+            }
+          ]
+        },
+        "globals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StateFieldValue"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityStateView"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "version",
+        "tick",
+        "revision",
+        "phaseId",
+        "mode",
+        "currentPlayer",
+        "globals",
+        "entities"
+      ],
+      "additionalProperties": false
+    },
+    "PrivateState": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "playerSlot": {
+          "$ref": "rules.json#/$defs/PlayerSlot"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityStateView"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": ["version", "tick", "revision", "playerSlot", "entities"],
+      "additionalProperties": false
+    }
+  }
+}

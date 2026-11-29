@@ -1,5 +1,6 @@
-export const MULTIPLAYER_ABI_VERSION = 1
-export const MULTIPLAYER_MEMORY_BYTES = 32 * 1024 * 1024
+import { KERNEL_ABI } from './bindings'
+export const MULTIPLAYER_ABI_VERSION = KERNEL_ABI.version
+export const MULTIPLAYER_MEMORY_BYTES = KERNEL_ABI.memoryBytes
 
 export async function verifyKernelArtifact(bytes: Uint8Array): Promise<void> {
   const module = await WebAssembly.compile(bytes)

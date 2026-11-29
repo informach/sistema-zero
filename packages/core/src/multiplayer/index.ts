@@ -2,6 +2,18 @@ export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } fro
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
+export type * from './rule-bindings.generated'
+export {
+  KERNEL_ABI,
+  parsePrivateStateShape,
+  parsePublicStateShape,
+  parseRulesArtifactShape,
+  RULES_GENERATOR_HASH,
+  RULES_SCHEMA_HASH,
+} from './rule-bindings.generated'
+export type { RuleBudget } from './rule-budget'
+export { estimateRuleCost } from './rule-budget'
+export { canonicalRulesBytes, validateRules } from './rules'
 export type { RuleCommandContext } from './schemas'
 export {
   dominantMultiplayerMode,

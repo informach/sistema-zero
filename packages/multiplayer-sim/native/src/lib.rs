@@ -1,9 +1,13 @@
 //! Identificação do artefato de simulação. Regras e física são entregas MP-04 a MP-06.
 //! Nenhum import de relógio, rede, arquivo ou aleatoriedade é permitido na ABI.
+pub mod bindings_generated;
+pub mod wire;
+#[cfg(test)]
+mod wire_tests;
 
 #[no_mangle]
 pub extern "C" fn sz_abi_version() -> u32 {
-    1
+    bindings_generated::ABI_VERSION
 }
 
 /// Bits 2 e 3 identificam as dimensões dos backends realmente compilados.

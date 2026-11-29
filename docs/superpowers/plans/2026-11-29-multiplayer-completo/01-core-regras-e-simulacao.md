@@ -83,7 +83,7 @@ test('não aceita vetor com valor não finito', () => {
 
 **Arquivos:** criar `packages/core/src/multiplayer/rules.ts`, `rule-budget.ts`, `rules.test.ts`; criar `packages/multiplayer-sim/schema/{abi,rules}.json` e `scripts/gen-bindings.ts`.
 
-- [ ] Testar AST com recursão, referências inexistentes, escrita em campo privado de outro jogador, coleção sem teto e hash sensível à versão:
+- [x] Testar AST com recursão, referências inexistentes, escrita em campo privado de outro jogador, coleção sem teto e hash sensível à versão:
 
 ```ts
 test('recusa uma ação que pode ultrapassar o orçamento', () => {
@@ -94,9 +94,9 @@ test('recusa uma ação que pode ultrapassar o orçamento', () => {
 ```
 
 `rulesFixture({operationsPerTick:number}):RulesArtifact` cria um conjunto linear de ações reais com esse custo no teste; não altera um campo de orçamento para simular aceitação.
-- [ ] Rodar `bun test packages/core/src/multiplayer/rules.test.ts`; implementar análise tipada de condições/efeitos, SharedValue com escolhas/referências, custo máximo por coleção, fases/modalidades combináveis e canonicalização estável. Validar condições de transição e impedir ciclos instantâneos sem teto. Não validar por regex de fonte nem permitir `eval`, import dinâmico ou plugins de servidor fornecidos pelo aluno.
-- [ ] Gerar enums, structs e validadores Rust/TS/Python a partir do schema dono. Gravar número de versão e hash; `gen-bindings.ts --check` falha se geração divergir. Campo `server` não pode aparecer no schema público de estado.
-- [ ] Repetir testes, `bun run --cwd packages/multiplayer-sim gen:bindings --check` **novo** e typecheck. Vetores incluem desenho Turtle, objetivo cooperativo, baralho privado e corrida 3D. Registrar MP-04 e comitar.
+- [x] Rodar `bun test packages/core/src/multiplayer/rules.test.ts`; implementar análise tipada de condições/efeitos, SharedValue com escolhas/referências, custo máximo por coleção, fases/modalidades combináveis e canonicalização estável. Validar condições de transição e impedir ciclos instantâneos sem teto. Não validar por regex de fonte nem permitir `eval`, import dinâmico ou plugins de servidor fornecidos pelo aluno.
+- [x] Gerar enums, structs e validadores Rust/TS/Python a partir do schema dono. Gravar número de versão e hash; `gen-bindings.ts --check` falha se geração divergir. Campo `server` não pode aparecer no schema público de estado.
+- [x] Repetir testes, `bun run --cwd packages/multiplayer-sim gen:bindings --check` **novo** e typecheck. Vetores incluem desenho Turtle, objetivo cooperativo, baralho privado e corrida 3D. Registrar MP-04 e comitar.
 
 ## MP-05 · Kernel 2D e ABI determinística
 

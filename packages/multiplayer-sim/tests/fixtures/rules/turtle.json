@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "abiVersion": 1,
+  "protocolVersion": 1,
+  "limitsVersion": 1,
+  "compilerVersion": "1.0.0",
+  "dimension": "2d",
+  "mode": "cooperative",
+  "enabledModes": ["cooperative"],
+  "phases": [
+    {
+      "id": "play",
+      "mode": "cooperative",
+      "turnDurationTicks": null,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": null,
+      "transition": {
+        "kind": "literal",
+        "value": false
+      }
+    }
+  ],
+  "initialPhaseId": "play",
+  "entities": [
+    {
+      "id": "pen",
+      "owner": "player",
+      "bodyKind": "none",
+      "controller": "drawing",
+      "maxInstances": 4,
+      "fields": [],
+      "colliderAssetIds": []
+    }
+  ],
+  "globals": [],
+  "teams": [],
+  "objectives": [],
+  "actions": [
+    {
+      "id": "move",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [
+        {
+          "id": "x",
+          "valueType": {
+            "kind": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        },
+        {
+          "id": "y",
+          "valueType": {
+            "kind": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        }
+      ],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "control",
+          "target": {
+            "kind": "actor",
+            "definitionId": "pen"
+          },
+          "axes": [
+            {
+              "kind": "argument",
+              "argumentId": "x"
+            },
+            {
+              "kind": "argument",
+              "argumentId": "y"
+            },
+            {
+              "kind": "literal",
+              "value": 0
+            }
+          ],
+          "jump": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    }
+  ],
+  "initialState": {
+    "entities": [
+      {
+        "entityId": 1,
+        "generation": 1,
+        "definitionId": "pen",
+        "ownerSlot": 1,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 2,
+        "generation": 1,
+        "definitionId": "pen",
+        "ownerSlot": 2,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 3,
+        "generation": 1,
+        "definitionId": "pen",
+        "ownerSlot": 3,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 4,
+        "generation": 1,
+        "definitionId": "pen",
+        "ownerSlot": 4,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      }
+    ],
+    "globals": []
+  },
+  "assets": []
+}

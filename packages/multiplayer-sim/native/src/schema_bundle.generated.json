@@ -1,0 +1,999 @@
+{
+  "ActionArgument": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "valueType": { "$ref": "#/$defs/RuleValueType" }
+    },
+    "required": ["id", "valueType"],
+    "type": "object"
+  },
+  "ActionDefinition": {
+    "additionalProperties": false,
+    "properties": {
+      "allowedRoles": {
+        "items": { "enum": ["host", "player"] },
+        "maxItems": 2,
+        "minItems": 0,
+        "type": "array"
+      },
+      "arguments": {
+        "items": { "$ref": "#/$defs/ActionArgument" },
+        "maxItems": 16,
+        "minItems": 0,
+        "type": "array"
+      },
+      "condition": { "$ref": "#/$defs/RuleExpression" },
+      "effects": {
+        "items": { "$ref": "#/$defs/RuleEffect" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "phaseIds": {
+        "items": { "$ref": "#/$defs/RuleId" },
+        "maxItems": 16,
+        "minItems": 0,
+        "type": "array"
+      },
+      "trigger": {
+        "enum": ["input", "tick", "started", "player-joined", "player-left", "phase-entered"]
+      }
+    },
+    "required": ["id", "trigger", "allowedRoles", "phaseIds", "arguments", "condition", "effects"],
+    "type": "object"
+  },
+  "ActorEntityTarget": {
+    "additionalProperties": false,
+    "properties": { "definitionId": { "$ref": "#/$defs/RuleId" }, "kind": { "const": "actor" } },
+    "required": ["kind", "definitionId"],
+    "type": "object"
+  },
+  "ArgumentEntityTarget": {
+    "additionalProperties": false,
+    "properties": { "argumentId": { "$ref": "#/$defs/RuleId" }, "kind": { "const": "argument" } },
+    "required": ["kind", "argumentId"],
+    "type": "object"
+  },
+  "ArgumentExpression": {
+    "additionalProperties": false,
+    "properties": { "argumentId": { "$ref": "#/$defs/RuleId" }, "kind": { "const": "argument" } },
+    "required": ["kind", "argumentId"],
+    "type": "object"
+  },
+  "BinaryExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "binary" },
+      "left": { "$ref": "#/$defs/RuleExpression" },
+      "op": {
+        "enum": [
+          "add",
+          "subtract",
+          "multiply",
+          "divide",
+          "modulo",
+          "min",
+          "max",
+          "eq",
+          "lt",
+          "lte",
+          "and",
+          "or"
+        ]
+      },
+      "right": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "op", "left", "right"],
+    "type": "object"
+  },
+  "BindPlayerEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "bind-player" },
+      "ownerPolicy": { "enum": ["reset", "transfer-private"] },
+      "player": { "$ref": "#/$defs/RuleExpression" },
+      "target": { "$ref": "#/$defs/EntityTarget" }
+    },
+    "required": ["kind", "target", "player", "ownerPolicy"],
+    "type": "object"
+  },
+  "BooleanValueType": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "boolean" } },
+    "required": ["kind"],
+    "type": "object"
+  },
+  "BoxCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "halfExtents": { "$ref": "#/$defs/Vector3" },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "box" }
+    },
+    "required": ["kind", "id", "halfExtents"],
+    "type": "object"
+  },
+  "CapsuleCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "halfHeight": { "maximum": 1000000, "minimum": 0.0001, "type": "number" },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "capsule" },
+      "radius": { "maximum": 1000000, "minimum": 0.0001, "type": "number" }
+    },
+    "required": ["kind", "id", "halfHeight", "radius"],
+    "type": "object"
+  },
+  "ChoiceOption": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "maximum": 31, "minimum": 0, "type": "integer" },
+      "label": { "maxLength": 80, "minLength": 1, "type": "string" }
+    },
+    "required": ["id", "label"],
+    "type": "object"
+  },
+  "ChoiceValue": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "maximum": 31, "minimum": 0, "type": "integer" },
+      "kind": { "const": "choice" }
+    },
+    "required": ["kind", "id"],
+    "type": "object"
+  },
+  "ChoiceValueType": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "choice" },
+      "options": {
+        "items": { "$ref": "#/$defs/ChoiceOption" },
+        "maxItems": 32,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": ["kind", "options"],
+    "type": "object"
+  },
+  "ChooseExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "choices": {
+        "items": { "maximum": 31, "minimum": 0, "type": "integer" },
+        "maxItems": 32,
+        "minItems": 1,
+        "type": "array"
+      },
+      "kind": { "const": "choose" },
+      "stream": { "enum": ["public", "private"] }
+    },
+    "required": ["kind", "stream", "choices"],
+    "type": "object"
+  },
+  "CollisionAsset": {
+    "anyOf": [
+      { "$ref": "#/$defs/BoxCollisionAsset" },
+      { "$ref": "#/$defs/SphereCollisionAsset" },
+      { "$ref": "#/$defs/CapsuleCollisionAsset" },
+      { "$ref": "#/$defs/ConvexCollisionAsset" },
+      { "$ref": "#/$defs/HeightfieldCollisionAsset" }
+    ]
+  },
+  "ConnectedExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "connected" },
+      "player": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "player"],
+    "type": "object"
+  },
+  "ControlEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "axes": { "$ref": "#/$defs/ExpressionVector3" },
+      "jump": { "$ref": "#/$defs/RuleExpression" },
+      "kind": { "const": "control" },
+      "target": { "$ref": "#/$defs/EntityTarget" }
+    },
+    "required": ["kind", "target", "axes", "jump"],
+    "type": "object"
+  },
+  "ConvexCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "convex" },
+      "vertices": {
+        "items": { "$ref": "#/$defs/Vector3" },
+        "maxItems": 64,
+        "minItems": 3,
+        "type": "array"
+      }
+    },
+    "required": ["kind", "id", "vertices"],
+    "type": "object"
+  },
+  "CountExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "player-count" } },
+    "required": ["kind"],
+    "type": "object"
+  },
+  "DespawnEffect": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "despawn" }, "target": { "$ref": "#/$defs/EntityTarget" } },
+    "required": ["kind", "target"],
+    "type": "object"
+  },
+  "DistanceExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "a": { "$ref": "#/$defs/EntityTarget" },
+      "b": { "$ref": "#/$defs/EntityTarget" },
+      "kind": { "const": "distance" }
+    },
+    "required": ["kind", "a", "b"],
+    "type": "object"
+  },
+  "ElapsedExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "elapsed-ticks" } },
+    "required": ["kind"],
+    "type": "object"
+  },
+  "EntityDefinition": {
+    "additionalProperties": false,
+    "properties": {
+      "bodyKind": { "enum": ["none", "static", "kinematic", "dynamic"] },
+      "colliderAssetIds": {
+        "items": { "$ref": "#/$defs/RuleId" },
+        "maxItems": 16,
+        "minItems": 0,
+        "type": "array"
+      },
+      "controller": { "enum": ["none", "drawing", "top-down", "platformer", "vehicle", "free-3d"] },
+      "fields": {
+        "items": { "$ref": "#/$defs/SharedFieldDefinition" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "maxInstances": { "maximum": 128, "minimum": 1, "type": "integer" },
+      "owner": { "enum": ["world", "player"] }
+    },
+    "required": [
+      "id",
+      "owner",
+      "bodyKind",
+      "controller",
+      "maxInstances",
+      "fields",
+      "colliderAssetIds"
+    ],
+    "type": "object"
+  },
+  "EntityFieldExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "fieldId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "entity-field" },
+      "target": { "$ref": "#/$defs/EntityTarget" }
+    },
+    "required": ["kind", "target", "fieldId"],
+    "type": "object"
+  },
+  "EntityInstance": {
+    "additionalProperties": false,
+    "properties": {
+      "definitionId": { "$ref": "#/$defs/RuleId" },
+      "entityId": { "maximum": 4294967295, "minimum": 1, "type": "integer" },
+      "fields": {
+        "items": { "$ref": "#/$defs/FieldAssignment" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "generation": { "maximum": 4294967295, "minimum": 1, "type": "integer" },
+      "ownerSlot": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/PlayerSlot" }] },
+      "playerBinding": { "type": "boolean" },
+      "position": { "$ref": "#/$defs/Vector3" },
+      "rotation": { "$ref": "#/$defs/Quaternion" }
+    },
+    "required": [
+      "entityId",
+      "generation",
+      "definitionId",
+      "ownerSlot",
+      "position",
+      "rotation",
+      "fields",
+      "playerBinding"
+    ],
+    "type": "object"
+  },
+  "EntityReferenceType": {
+    "additionalProperties": false,
+    "properties": {
+      "definitionId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "entity-ref" },
+      "ownership": { "enum": ["any", "actor"] }
+    },
+    "required": ["kind", "definitionId", "ownership"],
+    "type": "object"
+  },
+  "EntityReferenceValue": {
+    "additionalProperties": false,
+    "properties": {
+      "entityId": { "maximum": 4294967295, "minimum": 0, "type": "integer" },
+      "generation": { "maximum": 4294967295, "minimum": 1, "type": "integer" },
+      "kind": { "const": "entity-ref" }
+    },
+    "required": ["kind", "entityId", "generation"],
+    "type": "object"
+  },
+  "EntityStateView": {
+    "additionalProperties": false,
+    "properties": {
+      "definitionId": { "$ref": "#/$defs/RuleId" },
+      "entityId": { "maximum": 4294967295, "minimum": 1, "type": "integer" },
+      "fields": {
+        "items": { "$ref": "#/$defs/StateFieldValue" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "generation": { "maximum": 4294967295, "minimum": 1, "type": "integer" },
+      "ownerSlot": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/PlayerSlot" }] },
+      "position": { "$ref": "#/$defs/Vector3" },
+      "rotation": { "$ref": "#/$defs/Quaternion" }
+    },
+    "required": [
+      "entityId",
+      "generation",
+      "definitionId",
+      "ownerSlot",
+      "position",
+      "rotation",
+      "fields"
+    ],
+    "type": "object"
+  },
+  "EntityTarget": {
+    "anyOf": [
+      { "$ref": "#/$defs/PlayerEntityTarget" },
+      { "$ref": "#/$defs/FixedEntityTarget" },
+      { "$ref": "#/$defs/ActorEntityTarget" },
+      { "$ref": "#/$defs/IteratedEntityTarget" },
+      { "$ref": "#/$defs/ArgumentEntityTarget" }
+    ]
+  },
+  "ExistsExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "exists" }, "target": { "$ref": "#/$defs/EntityTarget" } },
+    "required": ["kind", "target"],
+    "type": "object"
+  },
+  "ExpressionVector3": {
+    "items": { "$ref": "#/$defs/RuleExpression" },
+    "maxItems": 3,
+    "minItems": 3,
+    "type": "array"
+  },
+  "FieldAssignment": {
+    "additionalProperties": false,
+    "properties": {
+      "fieldId": { "$ref": "#/$defs/RuleId" },
+      "value": { "$ref": "#/$defs/SharedValue" }
+    },
+    "required": ["fieldId", "value"],
+    "type": "object"
+  },
+  "FieldScope": { "enum": ["public", "owner", "server"] },
+  "FixedEntityTarget": {
+    "additionalProperties": false,
+    "properties": {
+      "entityId": { "maximum": 4294967295, "minimum": 1, "type": "integer" },
+      "kind": { "const": "fixed" }
+    },
+    "required": ["kind", "entityId"],
+    "type": "object"
+  },
+  "ForEntitiesEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "body": {
+        "items": { "$ref": "#/$defs/RuleEffect" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "definitionId": { "$ref": "#/$defs/RuleId" },
+      "iteratorId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "for-entities" },
+      "maxIterations": { "maximum": 128, "minimum": 1, "type": "integer" }
+    },
+    "required": ["kind", "iteratorId", "definitionId", "maxIterations", "body"],
+    "type": "object"
+  },
+  "ForPlayersEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "body": {
+        "items": { "$ref": "#/$defs/RuleEffect" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "iteratorId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "for-players" },
+      "maxIterations": { "const": 4 }
+    },
+    "required": ["kind", "iteratorId", "maxIterations", "body"],
+    "type": "object"
+  },
+  "GlobalExpression": {
+    "additionalProperties": false,
+    "properties": { "fieldId": { "$ref": "#/$defs/RuleId" }, "kind": { "const": "global" } },
+    "required": ["kind", "fieldId"],
+    "type": "object"
+  },
+  "HeightfieldCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "columns": { "maximum": 65, "minimum": 2, "type": "integer" },
+      "heights": {
+        "items": { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+        "maxItems": 4225,
+        "minItems": 2,
+        "type": "array"
+      },
+      "id": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "heightfield" },
+      "rows": { "maximum": 65, "minimum": 1, "type": "integer" },
+      "scale": { "$ref": "#/$defs/Vector3" }
+    },
+    "required": ["kind", "id", "rows", "columns", "scale", "heights"],
+    "type": "object"
+  },
+  "IfEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "condition": { "$ref": "#/$defs/RuleExpression" },
+      "kind": { "const": "if" },
+      "onFalse": {
+        "items": { "$ref": "#/$defs/RuleEffect" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "onTrue": {
+        "items": { "$ref": "#/$defs/RuleEffect" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      }
+    },
+    "required": ["kind", "condition", "onTrue", "onFalse"],
+    "type": "object"
+  },
+  "InitialRuleState": {
+    "additionalProperties": false,
+    "properties": {
+      "entities": {
+        "items": { "$ref": "#/$defs/EntityInstance" },
+        "maxItems": 128,
+        "minItems": 0,
+        "type": "array"
+      },
+      "globals": {
+        "items": { "$ref": "#/$defs/FieldAssignment" },
+        "maxItems": 64,
+        "minItems": 0,
+        "type": "array"
+      }
+    },
+    "required": ["entities", "globals"],
+    "type": "object"
+  },
+  "IteratedEntityTarget": {
+    "additionalProperties": false,
+    "properties": { "iteratorId": { "$ref": "#/$defs/RuleId" }, "kind": { "const": "iterated" } },
+    "required": ["kind", "iteratorId"],
+    "type": "object"
+  },
+  "LiteralExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "literal" }, "value": { "$ref": "#/$defs/SharedValue" } },
+    "required": ["kind", "value"],
+    "type": "object"
+  },
+  "MyTurnExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "my-turn" } },
+    "required": ["kind"],
+    "type": "object"
+  },
+  "NumberValueType": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "number" },
+      "maximum": { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+      "minimum": { "maximum": 1000000, "minimum": -1000000, "type": "number" }
+    },
+    "required": ["kind", "minimum", "maximum"],
+    "type": "object"
+  },
+  "ObjectiveDefinition": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "initialProgress": { "maximum": 1000000, "minimum": 0, "type": "number" },
+      "target": { "maximum": 1000000, "minimum": 0.0001, "type": "number" }
+    },
+    "required": ["id", "target", "initialProgress"],
+    "type": "object"
+  },
+  "ObjectiveEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "objective" },
+      "objectiveId": { "$ref": "#/$defs/RuleId" },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "objectiveId", "value"],
+    "type": "object"
+  },
+  "PhaseDefinition": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "joinPolicy": { "enum": ["lobby-only", "safe-checkpoint"] },
+      "mode": { "$ref": "#/$defs/RuleMode" },
+      "nextPhaseId": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/RuleId" }] },
+      "transition": { "$ref": "#/$defs/RuleExpression" },
+      "turnDurationTicks": {
+        "anyOf": [{ "type": "null" }, { "maximum": 4294967295, "minimum": 1, "type": "integer" }]
+      }
+    },
+    "required": ["id", "mode", "turnDurationTicks", "joinPolicy", "nextPhaseId", "transition"],
+    "type": "object"
+  },
+  "PhaseEffect": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "phase" }, "phaseId": { "$ref": "#/$defs/RuleId" } },
+    "required": ["kind", "phaseId"],
+    "type": "object"
+  },
+  "PhaseExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "in-phase" }, "phaseId": { "$ref": "#/$defs/RuleId" } },
+    "required": ["kind", "phaseId"],
+    "type": "object"
+  },
+  "PlayerEntityTarget": {
+    "additionalProperties": false,
+    "properties": {
+      "definitionId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "player" },
+      "player": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "definitionId", "player"],
+    "type": "object"
+  },
+  "PlayerExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "iteratorId": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/RuleId" }] },
+      "kind": { "const": "player" },
+      "source": { "enum": ["actor", "current-turn", "iterator"] }
+    },
+    "required": ["kind", "source", "iteratorId"],
+    "type": "object"
+  },
+  "PlayerReferenceType": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "player-ref" } },
+    "required": ["kind"],
+    "type": "object"
+  },
+  "PlayerReferenceValue": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "player-ref" }, "slot": { "$ref": "#/$defs/PlayerSlot" } },
+    "required": ["kind", "slot"],
+    "type": "object"
+  },
+  "PlayerSlot": { "enum": [1, 2, 3, 4] },
+  "PositionExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "axis": { "maximum": 2, "minimum": 0, "type": "integer" },
+      "kind": { "const": "position" },
+      "target": { "$ref": "#/$defs/EntityTarget" }
+    },
+    "required": ["kind", "target", "axis"],
+    "type": "object"
+  },
+  "PrivateState": {
+    "additionalProperties": false,
+    "properties": {
+      "entities": {
+        "items": { "$ref": "#/$defs/EntityStateView" },
+        "maxItems": 128,
+        "minItems": 0,
+        "type": "array"
+      },
+      "playerSlot": { "$ref": "#/$defs/PlayerSlot" },
+      "revision": { "maximum": 4294967295, "minimum": 0, "type": "integer" },
+      "tick": { "maximum": 4294967295, "minimum": 0, "type": "integer" },
+      "version": { "const": 1 }
+    },
+    "required": ["version", "tick", "revision", "playerSlot", "entities"],
+    "type": "object"
+  },
+  "PublicState": {
+    "additionalProperties": false,
+    "properties": {
+      "currentPlayer": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/PlayerSlot" }] },
+      "entities": {
+        "items": { "$ref": "#/$defs/EntityStateView" },
+        "maxItems": 128,
+        "minItems": 0,
+        "type": "array"
+      },
+      "globals": {
+        "items": { "$ref": "#/$defs/StateFieldValue" },
+        "maxItems": 64,
+        "minItems": 0,
+        "type": "array"
+      },
+      "mode": { "$ref": "#/$defs/RuleMode" },
+      "phaseId": { "$ref": "#/$defs/RuleId" },
+      "revision": { "maximum": 4294967295, "minimum": 0, "type": "integer" },
+      "tick": { "maximum": 4294967295, "minimum": 0, "type": "integer" },
+      "version": { "const": 1 }
+    },
+    "required": [
+      "version",
+      "tick",
+      "revision",
+      "phaseId",
+      "mode",
+      "currentPlayer",
+      "globals",
+      "entities"
+    ],
+    "type": "object"
+  },
+  "Quaternion": {
+    "items": { "maximum": 1, "minimum": -1, "type": "number" },
+    "maxItems": 4,
+    "minItems": 4,
+    "type": "array"
+  },
+  "RandomExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "random" },
+      "maximum": { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+      "minimum": { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+      "stream": { "enum": ["public", "private"] }
+    },
+    "required": ["kind", "stream", "minimum", "maximum"],
+    "type": "object"
+  },
+  "ReactionEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "choiceId": { "maximum": 31, "minimum": 0, "type": "integer" },
+      "kind": { "const": "reaction" }
+    },
+    "required": ["kind", "choiceId"],
+    "type": "object"
+  },
+  "ResultEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "result" },
+      "winner": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/RuleExpression" }] }
+    },
+    "required": ["kind", "winner"],
+    "type": "object"
+  },
+  "RevealExpression": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "reveal" }, "value": { "$ref": "#/$defs/RuleExpression" } },
+    "required": ["kind", "value"],
+    "type": "object"
+  },
+  "RuleDimension": { "enum": ["2d", "3d"] },
+  "RuleEffect": {
+    "anyOf": [
+      { "$ref": "#/$defs/SetGlobalEffect" },
+      { "$ref": "#/$defs/SetEntityEffect" },
+      { "$ref": "#/$defs/SpawnEffect" },
+      { "$ref": "#/$defs/DespawnEffect" },
+      { "$ref": "#/$defs/TransformEffect" },
+      { "$ref": "#/$defs/ControlEffect" },
+      { "$ref": "#/$defs/ScoreEffect" },
+      { "$ref": "#/$defs/ObjectiveEffect" },
+      { "$ref": "#/$defs/TurnEffect" },
+      { "$ref": "#/$defs/PhaseEffect" },
+      { "$ref": "#/$defs/ResultEffect" },
+      { "$ref": "#/$defs/ReactionEffect" },
+      { "$ref": "#/$defs/IfEffect" },
+      { "$ref": "#/$defs/ForPlayersEffect" },
+      { "$ref": "#/$defs/ForEntitiesEffect" },
+      { "$ref": "#/$defs/BindPlayerEffect" }
+    ]
+  },
+  "RuleExpression": {
+    "anyOf": [
+      { "$ref": "#/$defs/ChooseExpression" },
+      { "$ref": "#/$defs/LiteralExpression" },
+      { "$ref": "#/$defs/BinaryExpression" },
+      { "$ref": "#/$defs/UnaryExpression" },
+      { "$ref": "#/$defs/GlobalExpression" },
+      { "$ref": "#/$defs/EntityFieldExpression" },
+      { "$ref": "#/$defs/ArgumentExpression" },
+      { "$ref": "#/$defs/RandomExpression" },
+      { "$ref": "#/$defs/PlayerExpression" },
+      { "$ref": "#/$defs/ExistsExpression" },
+      { "$ref": "#/$defs/PositionExpression" },
+      { "$ref": "#/$defs/DistanceExpression" },
+      { "$ref": "#/$defs/PhaseExpression" },
+      { "$ref": "#/$defs/MyTurnExpression" },
+      { "$ref": "#/$defs/ConnectedExpression" },
+      { "$ref": "#/$defs/CountExpression" },
+      { "$ref": "#/$defs/ElapsedExpression" },
+      { "$ref": "#/$defs/RevealExpression" }
+    ]
+  },
+  "RuleId": { "maxLength": 64, "minLength": 1, "pattern": "^[a-z][a-z0-9_-]*$", "type": "string" },
+  "RuleMode": { "enum": ["cooperative", "turn-based", "competitive-action"] },
+  "RuleValueType": {
+    "anyOf": [
+      { "$ref": "#/$defs/NumberValueType" },
+      { "$ref": "#/$defs/BooleanValueType" },
+      { "$ref": "#/$defs/ChoiceValueType" },
+      { "$ref": "#/$defs/EntityReferenceType" },
+      { "$ref": "#/$defs/PlayerReferenceType" }
+    ]
+  },
+  "RuleVersion": {
+    "maxLength": 64,
+    "minLength": 1,
+    "pattern": "^[0-9][A-Za-z0-9.!+_-]*$",
+    "type": "string"
+  },
+  "RulesArtifact": {
+    "additionalProperties": false,
+    "properties": {
+      "abiVersion": { "const": 1 },
+      "actions": {
+        "items": { "$ref": "#/$defs/ActionDefinition" },
+        "maxItems": 64,
+        "minItems": 0,
+        "type": "array"
+      },
+      "assets": {
+        "items": { "$ref": "#/$defs/CollisionAsset" },
+        "maxItems": 512,
+        "minItems": 0,
+        "type": "array"
+      },
+      "compilerVersion": { "$ref": "#/$defs/RuleVersion" },
+      "dimension": { "$ref": "#/$defs/RuleDimension" },
+      "enabledModes": {
+        "items": { "$ref": "#/$defs/RuleMode" },
+        "maxItems": 3,
+        "minItems": 1,
+        "type": "array"
+      },
+      "entities": {
+        "items": { "$ref": "#/$defs/EntityDefinition" },
+        "maxItems": 128,
+        "minItems": 0,
+        "type": "array"
+      },
+      "globals": {
+        "items": { "$ref": "#/$defs/SharedFieldDefinition" },
+        "maxItems": 64,
+        "minItems": 0,
+        "type": "array"
+      },
+      "initialPhaseId": { "$ref": "#/$defs/RuleId" },
+      "initialState": { "$ref": "#/$defs/InitialRuleState" },
+      "limitsVersion": { "const": 1 },
+      "mode": { "$ref": "#/$defs/RuleMode" },
+      "objectives": {
+        "items": { "$ref": "#/$defs/ObjectiveDefinition" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "phases": {
+        "items": { "$ref": "#/$defs/PhaseDefinition" },
+        "maxItems": 16,
+        "minItems": 1,
+        "type": "array"
+      },
+      "protocolVersion": { "const": 1 },
+      "teams": {
+        "items": { "$ref": "#/$defs/TeamDefinition" },
+        "maxItems": 4,
+        "minItems": 0,
+        "type": "array"
+      },
+      "version": { "const": 1 }
+    },
+    "required": [
+      "version",
+      "abiVersion",
+      "protocolVersion",
+      "limitsVersion",
+      "compilerVersion",
+      "dimension",
+      "mode",
+      "enabledModes",
+      "phases",
+      "initialPhaseId",
+      "entities",
+      "globals",
+      "teams",
+      "objectives",
+      "actions",
+      "initialState",
+      "assets"
+    ],
+    "type": "object"
+  },
+  "ScoreEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "score" },
+      "teamId": { "$ref": "#/$defs/RuleId" },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "teamId", "value"],
+    "type": "object"
+  },
+  "SetEntityEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "fieldId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "set-entity" },
+      "target": { "$ref": "#/$defs/EntityTarget" },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "target", "fieldId", "value"],
+    "type": "object"
+  },
+  "SetGlobalEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "fieldId": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "set-global" },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "fieldId", "value"],
+    "type": "object"
+  },
+  "SharedFieldDefinition": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "initialValue": { "$ref": "#/$defs/SharedValue" },
+      "scope": { "$ref": "#/$defs/FieldScope" },
+      "valueType": { "$ref": "#/$defs/RuleValueType" }
+    },
+    "required": ["id", "scope", "valueType", "initialValue"],
+    "type": "object"
+  },
+  "SharedValue": {
+    "anyOf": [
+      { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+      { "type": "boolean" },
+      { "$ref": "#/$defs/ChoiceValue" },
+      { "$ref": "#/$defs/EntityReferenceValue" },
+      { "$ref": "#/$defs/PlayerReferenceValue" }
+    ]
+  },
+  "SpawnEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "bindPlayer": { "type": "boolean" },
+      "definitionId": { "$ref": "#/$defs/RuleId" },
+      "fields": {
+        "items": { "$ref": "#/$defs/SpawnFieldExpression" },
+        "maxItems": 32,
+        "minItems": 0,
+        "type": "array"
+      },
+      "kind": { "const": "spawn" },
+      "owner": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/RuleExpression" }] },
+      "position": { "$ref": "#/$defs/ExpressionVector3" }
+    },
+    "required": ["kind", "definitionId", "owner", "position", "fields", "bindPlayer"],
+    "type": "object"
+  },
+  "SpawnFieldExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "fieldId": { "$ref": "#/$defs/RuleId" },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["fieldId", "value"],
+    "type": "object"
+  },
+  "SphereCollisionAsset": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "kind": { "const": "sphere" },
+      "radius": { "maximum": 1000000, "minimum": 0.0001, "type": "number" }
+    },
+    "required": ["kind", "id", "radius"],
+    "type": "object"
+  },
+  "StateFieldValue": {
+    "additionalProperties": false,
+    "properties": {
+      "fieldId": { "$ref": "#/$defs/RuleId" },
+      "value": { "$ref": "#/$defs/SharedValue" }
+    },
+    "required": ["fieldId", "value"],
+    "type": "object"
+  },
+  "TeamDefinition": {
+    "additionalProperties": false,
+    "properties": {
+      "id": { "$ref": "#/$defs/RuleId" },
+      "initialScore": { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+      "players": {
+        "items": { "$ref": "#/$defs/PlayerSlot" },
+        "maxItems": 4,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": ["id", "players", "initialScore"],
+    "type": "object"
+  },
+  "TransformEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "transform" },
+      "position": { "$ref": "#/$defs/ExpressionVector3" },
+      "target": { "$ref": "#/$defs/EntityTarget" }
+    },
+    "required": ["kind", "target", "position"],
+    "type": "object"
+  },
+  "TurnEffect": {
+    "additionalProperties": false,
+    "properties": { "kind": { "const": "turn" }, "player": { "$ref": "#/$defs/RuleExpression" } },
+    "required": ["kind", "player"],
+    "type": "object"
+  },
+  "UnaryExpression": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "unary" },
+      "op": { "enum": ["not", "negate"] },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "op", "value"],
+    "type": "object"
+  },
+  "Vector3": {
+    "items": { "maximum": 1000000, "minimum": -1000000, "type": "number" },
+    "maxItems": 3,
+    "minItems": 3,
+    "type": "array"
+  }
+}
