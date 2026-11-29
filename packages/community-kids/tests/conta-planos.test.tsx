@@ -20,7 +20,7 @@ import {
  * Os preços saem das ofertas da leitura, nunca escritos à mão.
  */
 
-// ⚠️ Espalhe o módulo inteiro e NÃO restaure no fim (a receita dos outros mocks de navegação do
+// ! Espalhe o módulo inteiro e NÃO restaure no fim (a receita dos outros mocks de navegação do
 // pacote: bun:test não isola module mocks por arquivo).
 const pushes: string[] = []
 let refreshes = 0
@@ -322,7 +322,7 @@ describe('lote 15: de onde vem o acesso de cada filho', () => {
   })
   test('o plano de R$ 97, sem plano, e o recado de cobertura acima do teto', () => {
     expect(
-      lib.childAccessLine(options({ current: COMMUNITY_MONTHLY_RENEWING }), []).replace(/ /g, ' '),
+      lib.childAccessLine(options({ current: COMMUNITY_MONTHLY_RENEWING }), [])?.replace(/ /g, ' '),
     ).toBe('Entra pelo seu plano de R$ 97.')
     expect(lib.childAccessLine(options({ current: { state: 'none' } }), [])).toBe(
       'Sem o plano da família agora.',
