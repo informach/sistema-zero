@@ -2971,6 +2971,75 @@ const CENAS: Record<SceneId, Cena> = {
       s.jeitoVersaoPublicada.mural !== null &&
       s.jeitoVersaoPublicada.mural !== s.jeitoVersaoPublicada.frase,
   },
+  // A grade de pixels (Aula 2): os botões da tela livre.
+  'jeito-pixel-grade': {
+    pedidos: {
+      'mirror-repeats': {
+        texto: 'Ligue o Espelho lado a lado e clique em Pintar a asa. Olhe o outro lado da grade.',
+        faz: (m) => {
+          if (!m.estado.jeitoPixelGrade.espelho) m.faz({ type: 'jeito-pixel-espelho', on: true })
+          m.faz({ type: 'jeito-pixel-pintar' })
+        },
+      },
+      'fill-closed': {
+        texto: 'Com a borda fechada, clique em Balde de tinta e olhe a forma.',
+        faz: (m) => {
+          if (m.estado.jeitoPixelGrade.buraco) m.faz({ type: 'jeito-pixel-borda', buraco: false })
+          m.faz({ type: 'jeito-pixel-balde' })
+        },
+      },
+      'fill-leaks': {
+        texto: 'Clique em Abrir um buraco na borda e em Balde de tinta. Olhe a forma.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-pixel-borda', buraco: true })
+          m.faz({ type: 'jeito-pixel-balde' })
+        },
+      },
+      'bigger-not-sharper': {
+        texto: 'Clique em Tamanho do jogo e olhe a borda da nave.',
+        faz: (m) => m.faz({ type: 'jeito-pixel-tamanho', tamanho: 'jogo' }),
+      },
+    },
+    // A resposta da previsão: com o buraco, a tinta escapa e pinta o lado de fora.
+    mostra: (s) => s.jeitoPixelGrade.tinta === 'vazou' && s.jeitoPixelGrade.buraco,
+  },
+  // Os quadros da animação (Aula 3): os botões da tela livre.
+  'jeito-quadros': {
+    pedidos: {
+      'same-frames-still': {
+        texto: 'Com os Quadros iguais, clique em Tocar a Prévia e olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'igual' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+        },
+      },
+      'small-change-pulses': {
+        texto: 'Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'fogo' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+        },
+      },
+      'body-moved-shakes': {
+        texto: 'Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'corpo' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+        },
+      },
+      'fps-speed': {
+        texto:
+          'Com o fogo mudando e a Prévia tocando, troque a velocidade e compare o pulsar do motor.',
+        faz: (m) => {
+          m.faz({ type: 'jeito-quadros-quadro2', quadro2: 'fogo' })
+          m.faz({ type: 'jeito-quadros-tocar', on: true })
+          m.faz({ type: 'jeito-quadros-fps', fps: m.estado.jeitoQuadros.fps === 16 ? 4 : 16 })
+        },
+      },
+    },
+    // A resposta da previsão: com os quadros iguais e a Prévia tocando, a nave fica parada.
+    mostra: (s) => s.jeitoQuadros.tocando && s.jeitoQuadros.quadro2 === 'igual',
+  },
   // As pedras que nascem animadas (Aula 7): os botões da tela livre.
   'jeito-pedras-animadas': {
     pedidos: {

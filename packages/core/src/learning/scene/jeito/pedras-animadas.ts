@@ -532,12 +532,14 @@ export const CENA_JEITO_PEDRAS_ANIMADAS = {
     },
     explain: {
       prompt: 'Sem animar logo depois de criar, por que as pedras novas apareceram espremidas?',
+      // A certa em segundo: na ordem do catálogo, em primeiro ela fecharia um vaivém de cinco
+      // cenas seguidas (`questions-order.test.ts`).
       choices: [
+        { id: 'relogio', label: 'O relógio de nascer ficou devagar demais.' },
         {
           id: 'nova',
           label: 'Cada pedra nova é uma cópia que ainda não ganhou a animação.',
         },
-        { id: 'relogio', label: 'O relógio de nascer ficou devagar demais.' },
       ],
       correctChoiceId: 'nova',
       explanation:

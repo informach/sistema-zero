@@ -4,7 +4,9 @@ import type { ComponentType } from 'react'
 import { JeitoAparenciaQuizScene } from './quiz-jeito-aparencia-scene'
 import { JeitoFolhaQuizScene } from './quiz-jeito-folha-scene'
 import { JeitoPedrasQuizScene } from './quiz-jeito-pedras-scene'
+import { JeitoPixelQuizScene } from './quiz-jeito-pixel-scene'
 import { JeitoPublicadaQuizScene } from './quiz-jeito-publicada-scene'
+import { JeitoQuadrosQuizScene } from './quiz-jeito-quadros-scene'
 
 /**
  * ⭐ O REGISTRO das cenas de previsão de O Jogo do Meu Jeito reescrito (29/11/2026). O
@@ -30,6 +32,14 @@ const CENAS_DE_PREVISAO_DO_JEITO: Readonly<Record<JeitoPredictionScene, CenaDePr
   'jeito-publicada-antiga': JeitoPublicadaQuizScene,
   'jeito-republicar': JeitoPublicadaQuizScene,
   'jeito-reinicio': JeitoPublicadaQuizScene,
+  // Aula 2, "A sua nave em pixel art".
+  'jeito-espelho': JeitoPixelQuizScene,
+  'jeito-balde-vaza': JeitoPixelQuizScene,
+  'jeito-ampliada': JeitoPixelQuizScene,
+  // Aula 3, "O motor que pulsa".
+  'jeito-quadros-iguais': JeitoQuadrosQuizScene,
+  'jeito-corpo-mexeu': JeitoQuadrosQuizScene,
+  'jeito-fps-dobro': JeitoQuadrosQuizScene,
   // Aula 7, "As suas pedras nascem animadas".
   'jeito-relogio-lento': JeitoPedrasQuizScene,
   'jeito-sem-animar': JeitoPedrasQuizScene,

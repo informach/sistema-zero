@@ -16,6 +16,8 @@ import {
   JeitoPedrasAnimadasControls,
   JeitoPedrasAnimadasStage,
 } from './scene-jeito-pedras-animadas'
+import { JeitoPixelGradeControls, JeitoPixelGradeStage } from './scene-jeito-pixel-grade'
+import { JeitoQuadrosControls, JeitoQuadrosStage } from './scene-jeito-quadros'
 import {
   JeitoVersaoPublicadaControls,
   JeitoVersaoPublicadaStage,
@@ -48,6 +50,8 @@ export const TELAS_DO_JEITO: Readonly<Record<JeitoSceneId, TelaDoJeito>> = {
     Palco: JeitoVersaoPublicadaStage,
     Bancada: JeitoVersaoPublicadaControls,
   },
+  'jeito-pixel-grade': { Palco: JeitoPixelGradeStage, Bancada: JeitoPixelGradeControls },
+  'jeito-quadros': { Palco: JeitoQuadrosStage, Bancada: JeitoQuadrosControls },
   'jeito-pedras-animadas': {
     Palco: JeitoPedrasAnimadasStage,
     Bancada: JeitoPedrasAnimadasControls,

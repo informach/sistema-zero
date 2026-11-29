@@ -18,6 +18,14 @@ import {
   type SceneJeitoPedrasAnimadas,
 } from './pedras-animadas'
 import { GUIA_JEITO_PEDRAS_ANIMADAS } from './pedras-animadas-guia'
+import {
+  CENA_JEITO_PIXEL_GRADE,
+  type JeitoPixelGradeAction,
+  type SceneJeitoPixelGrade,
+} from './pixel-grade'
+import { GUIA_JEITO_PIXEL_GRADE } from './pixel-grade-guia'
+import { CENA_JEITO_QUADROS, type JeitoQuadrosAction, type SceneJeitoQuadros } from './quadros'
+import { GUIA_JEITO_QUADROS } from './quadros-guia'
 import type { JeitoCena, JeitoObserva } from './tipos'
 import {
   CENA_JEITO_VERSAO_PUBLICADA,
@@ -60,6 +68,8 @@ export interface JeitoStates {
   jeitoFolhaQuadros: SceneJeitoFolhaQuadros
   jeitoAparenciaRegra: SceneJeitoAparenciaRegra
   jeitoVersaoPublicada: SceneJeitoVersaoPublicada
+  jeitoPixelGrade: SceneJeitoPixelGrade
+  jeitoQuadros: SceneJeitoQuadros
   jeitoPedrasAnimadas: SceneJeitoPedrasAnimadas
 }
 
@@ -68,6 +78,8 @@ export type JeitoSceneAction =
   | JeitoFolhaQuadrosAction
   | JeitoAparenciaRegraAction
   | JeitoVersaoPublicadaAction
+  | JeitoPixelGradeAction
+  | JeitoQuadrosAction
   | JeitoPedrasAnimadasAction
 
 // ⭐ Uma linha por cena.
@@ -75,6 +87,8 @@ export const JEITO_CENAS: Readonly<Record<JeitoSceneId, JeitoCena>> = {
   'jeito-folha-quadros': { ...CENA_JEITO_FOLHA_QUADROS, guia: GUIA_JEITO_FOLHA_QUADROS },
   'jeito-aparencia-regra': { ...CENA_JEITO_APARENCIA_REGRA, guia: GUIA_JEITO_APARENCIA_REGRA },
   'jeito-versao-publicada': { ...CENA_JEITO_VERSAO_PUBLICADA, guia: GUIA_JEITO_VERSAO_PUBLICADA },
+  'jeito-pixel-grade': { ...CENA_JEITO_PIXEL_GRADE, guia: GUIA_JEITO_PIXEL_GRADE },
+  'jeito-quadros': { ...CENA_JEITO_QUADROS, guia: GUIA_JEITO_QUADROS },
   'jeito-pedras-animadas': { ...CENA_JEITO_PEDRAS_ANIMADAS, guia: GUIA_JEITO_PEDRAS_ANIMADAS },
 }
 
@@ -86,6 +100,10 @@ export * from './ids'
 export * from './partida-nave'
 export * from './pedras-animadas'
 export * from './pedras-animadas-guia'
+export * from './pixel-grade'
+export * from './pixel-grade-guia'
+export * from './quadros'
+export * from './quadros-guia'
 export type { JeitoCena, JeitoObserva } from './tipos'
 export * from './versao-publicada'
 export * from './versao-publicada-guia'
