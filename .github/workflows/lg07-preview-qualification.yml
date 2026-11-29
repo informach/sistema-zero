@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       target: ${{ steps.read.outputs.target }}
+      mode: ${{ steps.read.outputs.mode }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -17,7 +18,7 @@ jobs:
       - id: read
         shell: bash
         run: |
-          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\n')"
+          node -e "const f=require('node:fs');const r=JSON.parse(f.readFileSync('scripts/qa/lg07-preview/request.json','utf8'));if(!['staging','production'].includes(r.target))throw Error('Invalid target');if(!['full','regression-red'].includes(r.mode??'full'))throw Error('Invalid mode');f.appendFileSync(process.env.GITHUB_OUTPUT,'target='+r.target+'\nmode='+(r.mode??'full')+'\n')"
   contracts:
     needs: request
     if: needs.request.outputs.target == 'staging'
@@ -42,11 +43,12 @@ jobs:
       - name: Ciclo da prévia, gravação antes de executar e proteção de reinício
         working-directory: packages/studio
         run: |
-          for spec in PreviewIframe.test.tsx PreviewIframe.save.test.tsx runTripwire.test.ts prepareRun.test.ts; do
+          for spec in PreviewIframe.regional.test.tsx PreviewIframe.test.tsx PreviewIframe.save.test.tsx runTripwire.test.ts prepareRun.test.ts; do
             bun --no-env-file test "src/components/preview/$spec"
           done
   browsers:
     needs: request
+    if: needs.request.outputs.mode != 'regression-red'
     strategy:
       fail-fast: false
       matrix:

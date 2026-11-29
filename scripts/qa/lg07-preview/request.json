@@ -20,5 +20,7 @@
       ],
       "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
     }
-  }
+  },
+  "mode": "regression-red",
+  "purpose": "Reproduce logged-in profile scope disabling Classic shell; product code unchanged from a78c9509"
 }
