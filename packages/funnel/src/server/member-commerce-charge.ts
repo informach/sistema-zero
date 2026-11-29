@@ -42,6 +42,16 @@ export async function chargeMemberCheckout(
   // família (o plano pelo código e a Comunidade Kids nunca ficam em andamento juntos na conta).
   // Lote 15: a do perfil extra é da VAGA (a origem do checkout).
   const product = checkout.presentation.offer.product
+  const extraSlot = guard?.extraProfileSlot
+  if (
+    extraSlot &&
+    (checkout.origin.kind !== 'extra-profile' || checkout.origin.slot !== extraSlot.slot)
+  )
+    return jsonError(
+      'Há uma compra de perfil extra em processamento. Confira o andamento.',
+      409,
+      'PAYMENT_IN_PROGRESS',
+    )
   const familyPlan = familyPlanGroupOf(product.sku) !== null
   // O SKU da oferta de cada acesso da conta é lido AQUI, antes da trava (advisory lock + transação
   // aberta), em paralelo e com prazo curto. Lá dentro só a consulta ao banco usa o resultado.
@@ -61,14 +71,19 @@ export async function chargeMemberCheckout(
         unit.claim &&
         (unit.claim.checkoutId !== current.id || unit.claim.leadId !== current.leadId)
       ) {
-        const release = await canReleaseProductClaim(
-          unit,
-          deps.gateway,
-          account.userId,
-          product,
-          offerSkus,
-          guard?.replacing ?? null,
-        )
+        // A prova foi obtida pela fonte EXATA antes da transação. Outra assinatura do mesmo
+        // produto não bloqueia a reposição; mudança do claim desde a leitura invalida a prova.
+        const release = extraSlot
+          ? unit.claim.leadId === extraSlot.claimLeadId &&
+            unit.claim.checkoutId === extraSlot.claimCheckoutId
+          : await canReleaseProductClaim(
+              unit,
+              deps.gateway,
+              account.userId,
+              product,
+              offerSkus,
+              guard?.replacing ?? null,
+            )
         // Sem saber se a conta tem o outro plano, nada é cobrado e a reivindicação fica.
         if (release === 'unavailable')
           return jsonError(
@@ -223,6 +238,21 @@ export async function chargeMemberCheckout(
           ? { firstChargeCents: guard.firstChargeCents }
           : {}),
         ...(planChangeId ? { planChangeId } : {}),
+        ...(planChange?.kind === 'now' &&
+        planChangeId &&
+        planChange.values.creditCents > 0 &&
+        planChange.values.fromPaidPaymentId
+          ? {
+              planChangeCredit: {
+                sourcePaymentId: planChange.values.fromPaidPaymentId,
+                changeId: planChangeId,
+                accountId: account.userId,
+                accountEmail: account.email,
+                targetLeadId: current.leadId,
+                creditCents: planChange.values.creditCents,
+              },
+            }
+          : {}),
         ...(guard?.stack ? { stackOnActiveSameOffer: true } : {}),
         fulfill: undefined,
         grantMembers: undefined,
@@ -296,6 +326,7 @@ export async function chargeMemberCheckout(
     const result = await executeCheckoutPlan(target.dispatchPlan, executionDeps)
     if (result.outcome === 'rejected') {
       await store.rejectPlan(target.id, account.userId, target.dispatchPlan.id)
+      if (result.rejectionCode === 'CREDIT_SOURCE_BUSY') return result.response
       return jsonError(
         'Confira os dados de cobrança e tente novamente.',
         400,

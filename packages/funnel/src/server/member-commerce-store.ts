@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import type { CommerceContact, CommerceOrigin } from '@sistemazero/core/commerce'
 import {
+  EXTRA_PROFILE_OFFER_SLUG,
+  MAX_EXTRA_PROFILES_PER_ACCOUNT,
   type OldPlanCancelState,
   PLAN_CHANGE_OPEN_STATUSES,
   PLAN_CHANGE_REMINDER_AFTER_DAYS,
@@ -23,6 +25,7 @@ import type { CheckoutPlan } from './checkout-plan'
 import { commerceOriginKey, institutionEnrollmentIdsFromKeys } from './member-commerce-origin'
 import {
   commerceClaimKey,
+  extraProfileClaimKey,
   FAMILY_PLAN_CLAIM_KEY,
   FAMILY_PLAN_SKUS,
 } from './member-commerce-plan-group'
@@ -153,6 +156,8 @@ export interface MemberCommerceUnit {
 }
 export interface MemberCommerceStore {
   customer(accountId: string): Promise<MemberCustomer | null>
+  /** Fontes financeiras duráveis, inclusive quando o checkout da oferta já foi rotacionado. */
+  extraProfileClaims(accountId: string): Promise<MemberProductClaim[]>
   prepare(input: PrepareCheckoutInput): Promise<MemberCheckout>
   owned(id: string, accountId: string): Promise<MemberCheckout | null>
   pending(accountId: string, audience: 'kids' | 'adult'): Promise<MemberCheckout[]>
@@ -281,6 +286,24 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
     })
   }
   return {
+    extraProfileClaims: (accountId) =>
+      db
+        .select()
+        .from(memberProductClaims)
+        .where(
+          and(
+            eq(memberProductClaims.accountId, accountId),
+            or(
+              inArray(
+                memberProductClaims.productId,
+                Array.from({ length: MAX_EXTRA_PROFILES_PER_ACCOUNT }, (_, index) =>
+                  extraProfileClaimKey(index + 1),
+                ),
+              ),
+              sql`exists (select 1 from ${leads} where ${leads.id} = ${memberProductClaims.leadId} and ${leads.buyerUserId} = ${accountId} and ${leads.offerRef} = ${EXTRA_PROFILE_OFFER_SLUG})`,
+            ),
+          ),
+        ),
     async customer(accountId) {
       return (
         (

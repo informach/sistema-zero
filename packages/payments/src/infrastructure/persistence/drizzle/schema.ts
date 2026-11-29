@@ -186,6 +186,11 @@ export const payments = paymentsSchema.table(
     check('payments_reporting_audience_check', sql`${t.reportingAudience} in ('kids', 'adult')`),
     uniqueIndex('payments_consumer_idem_uq').on(t.consumerId, t.idempotencyKey),
     index('payments_status_idx').on(t.status),
+    index('payments_pending_refunds_idx')
+      .on(t.updatedAt)
+      .where(
+        sql`${t.status} = 'PAID' and ${t.metadata}->'refundOperation'->>'state' in ('EXECUTING', 'UNKNOWN', 'PENDING')`,
+      ),
     // ÚNICO (parcial): o txid é determinístico (derivado do paymentId) e
     // `findByTxid` assume 1 linha — a unique transforma a invariante "1 txid =
     // 1 pagamento" em garantia do BANCO (defesa em profundidade contra bug de

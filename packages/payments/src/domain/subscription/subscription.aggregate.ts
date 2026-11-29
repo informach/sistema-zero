@@ -404,6 +404,20 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
     this.addEvent(new SubscriptionCardUpdatedEvent(this.id, { consumerId: this.state.consumerId }))
   }
 
+  /** Somente rascunho local: sem assinatura externa nem débito. O chamador comprova que a geração da fonte nunca executou. */
+  closeBeforeProviderCreation(now = new Date()): boolean {
+    if (
+      this.state.status !== 'PENDING' ||
+      this.state.providerSubscriptionId !== null ||
+      this.state.firstChargePricing?.providerChargeId ||
+      this.state.cyclesCompleted !== 0
+    )
+      return false
+    this.requestCancellation({ origin: 'CONSUMER', actorId: 'system:plan-change-not-created' }, now)
+    this.cancel(now)
+    return true
+  }
+
   /** Cancela a assinatura. Idempotente (cancelar uma já cancelada é no-op). */
   cancel(now = new Date()): void {
     if (this.state.status === SubscriptionStatus.CANCELED) return

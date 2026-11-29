@@ -25,6 +25,7 @@ import type {
   ProviderSubscription,
   ProviderSubscriptionCharge,
   ProviderSubscriptionStatus,
+  RefundObservation,
   RefundPixInput,
   RefundResult,
 } from '../../src/domain/ports/payment-gateway.port'
@@ -87,6 +88,23 @@ export class InMemoryPaymentRepository implements PaymentRepository {
   async findById(id: string): Promise<PaymentAggregate | null> {
     const found = this.byId.get(id)
     return found ? PaymentAggregate.restore(found.toSnapshot()) : null
+  }
+
+  async findPendingRefundIds(
+    limit: number,
+    _olderThanMs: number,
+    afterId?: string,
+  ): Promise<string[]> {
+    return [...this.byId.values()]
+      .filter(
+        (payment) =>
+          payment.status === 'PAID' &&
+          ['EXECUTING', 'UNKNOWN', 'PENDING'].includes(payment.refundOperation?.state ?? ''),
+      )
+      .map((payment) => payment.id)
+      .filter((id) => !afterId || id > afterId)
+      .sort()
+      .slice(0, limit)
   }
 
   async findByIdempotencyKey(
@@ -546,18 +564,42 @@ export class FakePixGateway implements PaymentGateway {
   /** Estornos solicitados (para asserts nos testes). */
   readonly refundedPix: Array<{ txid: string; amountInCents: bigint }> = []
   readonly refundedCard: Array<{ providerPaymentId: string; amountInCents: bigint }> = []
+  private readonly pixRefunds = new Map<string, RefundObservation>()
   /** Quando true, os estornos lançam (simula falha do provedor). */
   failRefund = false
 
   async refundPixCharge(input: RefundPixInput): Promise<RefundResult> {
     if (this.failRefund) throw new Error('falha simulada no estorno Pix')
     this.refundedPix.push({ txid: input.txid, amountInCents: input.amount.amountInCents })
-    return { providerRefundId: `dev-${input.txid.slice(0, 8)}`, status: 'EM_PROCESSAMENTO' }
+    const providerRefundId = input.refundId ?? input.txid
+    this.pixRefunds.set(`${input.txid}:${providerRefundId}`, {
+      providerRefundId,
+      status: 'DEVOLVIDO',
+      amountInCents: input.amount.amountInCents,
+    })
+    return { providerRefundId, status: 'EM_PROCESSAMENTO' }
+  }
+
+  async getPixRefund(txid: string, refundId: string): Promise<RefundObservation> {
+    const refund = this.pixRefunds.get(`${txid}:${refundId}`)
+    if (!refund) throw new Error('Devolução não encontrada no provedor fake')
+    return { ...refund }
+  }
+
+  async getCardRefund(providerPaymentId: string): Promise<RefundObservation> {
+    const charge = await this.getCardCharge(providerPaymentId)
+    return {
+      providerRefundId: charge.providerPaymentId,
+      status: charge.status,
+      amountInCents: charge.amountInCents,
+    }
   }
 
   async refundCardCharge(providerPaymentId: string, amount: Money): Promise<RefundResult> {
     if (this.failRefund) throw new Error('falha simulada no estorno de cartão')
     this.refundedCard.push({ providerPaymentId, amountInCents: amount.amountInCents })
+    this.amountByCardChargeId.set(providerPaymentId, amount.amountInCents)
+    this.cardStatus = 'REFUNDED'
     return { providerRefundId: providerPaymentId, status: 'PROCESSING' }
   }
 

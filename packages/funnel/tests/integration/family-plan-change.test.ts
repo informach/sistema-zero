@@ -450,6 +450,66 @@ beforeEach(() => {
   clearPrimaryOfferCache()
 })
 
+describe('review002: a assinatura de origem precisa estar comprovadamente encerrada', () => {
+  for (const providerState of ['ACTIVE', 'UNKNOWN', 'CANCELED']) {
+    test(`review002: acessos vencidos e cancelamento failed consultam a origem ${providerState}`, async () => {
+      const ctx = setup('2026-09-10T15:00:00.000Z')
+      await ctx.haveSubscription(KM, PERIOD)
+      ctx.eligible(true)
+      ctx.gw.setPlanChangeCancelResult({ status: 503, body: null })
+      const requested = await schedule(ctx, CM.slug)
+      expect(requested.status).toBe(200)
+      const row = rowsOf(ctx)[0]
+      if (!row) throw new Error('O pedido de troca deve existir na reprodução.')
+      // O relógio real do fake é ajustado à data em que o pedido foi feito.
+      ctx.rows.set(row.id, {
+        ...row,
+        createdAt: new Date('2026-09-10T15:00:00.000Z'),
+        updatedAt: new Date('2026-09-10T15:00:00.000Z'),
+      })
+      await ctx.cycle('2026-10-07T15:00:00.000Z')
+      expect(ctx.rows.get(row.id)).toMatchObject({ status: 'scheduled', oldCancel: 'failed' })
+      ctx.setNow('2026-10-07T15:00:00.000Z')
+      ctx.access.splice(0)
+      const original = ctx.subs.get(SUB_OLD)
+      if (!original) throw new Error('A assinatura antiga deve existir na reprodução.')
+      ctx.subs.set(SUB_OLD, {
+        ...original,
+        status: providerState === 'CANCELED' ? 'CANCELED' : 'ACTIVE',
+      })
+      let originReads = 0
+      const getSubscription = ctx.gw.gateway.getSubscription
+      ctx.gw.gateway.getSubscription = async (id) => {
+        if (id === SUB_OLD) {
+          originReads++
+          if (providerState === 'UNKNOWN') return { status: 503, body: null }
+        }
+        return getSubscription(id)
+      }
+      const origin = plan(CM, row.id)
+      const opened = await inspect(ctx, CM, origin)
+      let result = opened
+      if (opened.ok) {
+        const checkout = await bodyOf<{ checkoutId: string }>(opened)
+        result = await ctx.call('pay', {
+          origin,
+          offerRef: CM.slug,
+          checkoutId: checkout.checkoutId,
+          data: card(6990),
+        })
+      }
+      if (providerState === 'CANCELED') {
+        expect(result.status).toBe(200)
+        expect(chargesOf(ctx)).toBe(1)
+      } else {
+        expect(result.status).toBeGreaterThanOrEqual(400)
+        expect(chargesOf(ctx)).toBe(0)
+      }
+      expect(originReads).toBeGreaterThan(0)
+    })
+  }
+})
+
 describe('lote 15: código → R$ 97 na hora (a nova primeiro, a antiga depois)', () => {
   test('C-M paga de 3/9 a 3/10, troca em 3/9: K-M com 1ª cobrança de 2710; cobra uma vez; grant → cancela a antiga → completed', async () => {
     const ctx = setup('2026-09-03T15:00:00.000Z')
@@ -493,6 +553,14 @@ describe('lote 15: código → R$ 97 na hora (a nova primeiro, a antiga depois)'
     })
     const [row] = rowsOf(ctx)
     expect((sent.metadata as Record<string, unknown>).planChangeId).toBe(row?.id)
+    expect(sent.planChangeCredit).toEqual({
+      sourcePaymentId: PAY_OLD,
+      changeId: row?.id,
+      accountId: ACCOUNT,
+      accountEmail: account.email,
+      targetLeadId: row?.newLeadId,
+      creditCents: 6990,
+    })
     // A ordem do contrato: pagamento confirmado → grant → cancela a antiga.
     expect(ctx.events).toEqual(['create', 'grant', `cancel:${SUB_OLD}`])
     // Dentro do `pay` (o afterGrant), o cancelamento usa o prazo curto: tudo cabe nos 45 s da borda.
@@ -579,6 +647,22 @@ describe('lote 15: código → R$ 97 na hora (a nova primeiro, a antiga depois)'
         firstChargeCents: 9700 - c.credit,
       })
     }
+  })
+
+  test('review011: captura reservada retorna rejeição comprovada e libera intenção sem cancelar assinatura antiga', async () => {
+    const ctx = setup('2026-09-03T15:00:00.000Z')
+    await ctx.haveSubscription(CM, PERIOD)
+    ctx.subscriptionResults.push({
+      status: 409,
+      body: {
+        error: { code: 'CREDIT_SOURCE_BUSY', message: 'Captura reservada' },
+        paymentCreation: 'not_started',
+      },
+    })
+    const { paid } = await openAndPay(ctx, KM, plan(KM), card(2710))
+    expect(paid.status).toBe(409)
+    expect(ctx.gw.calls.planChangeCancels).toHaveLength(0)
+    expect(rowsOf(ctx).map((r) => r.status)).toEqual(['canceled'])
   })
 
   test('cartão recusado: a antiga não é tocada, a linha fica canceled e a nova tentativa funciona', async () => {
@@ -1132,6 +1216,57 @@ describe('lote 15: o perfil extra', () => {
       kind: 'paid',
     })
   }
+
+  test('review003: repõe o slot 1 vencido enquanto o slot 2 continua ativo e renovando', async () => {
+    const ctx = setup('2026-09-10T15:00:00.000Z')
+    await ctx.haveSubscription(KM, PERIOD)
+    await openAndPay(ctx, PE, { kind: 'extra-profile', slot: 1 }, card(3990))
+    await grantExtra(ctx, 'sub-new-1')
+    await openAndPay(ctx, PE, { kind: 'extra-profile', slot: 2 }, card(3990))
+    await grantExtra(ctx, 'sub-new-2')
+    const first = ctx.subs.get('sub-new-1')
+    if (!first) throw new Error('A primeira assinatura deve existir na reprodução.')
+    ctx.subs.set('sub-new-1', {
+      ...first,
+      status: 'CANCELED',
+      cancelRequestedAt: '2026-09-11T15:00:00.000Z',
+    })
+    ctx.setNow('2026-10-07T15:00:00.000Z')
+    // A base e o segundo extra renovaram; somente a primeira fonte venceu.
+    ctx.subs.set(
+      SUB_OLD,
+      subView({
+        id: SUB_OLD,
+        amountCents: 9700,
+        startsAt: '2026-10-03T03:00:00.000Z',
+        endsAt: '2026-11-03T03:00:00.000Z',
+      }),
+    )
+    ctx.subs.set(
+      'sub-new-2',
+      subView({
+        id: 'sub-new-2',
+        amountCents: 3990,
+        startsAt: '2026-10-03T03:00:00.000Z',
+        endsAt: '2026-11-03T03:00:00.000Z',
+      }),
+    )
+    for (const item of ctx.access)
+      if (item.subscriptionId !== 'sub-new-1') item.expiresAt = '2026-11-06T03:00:00.000Z'
+    const firstIndex = ctx.access.findIndex((item) => item.subscriptionId === 'sub-new-1')
+    expect(firstIndex).toBeGreaterThanOrEqual(0)
+    ctx.access.splice(firstIndex, 1)
+    const next = await options(ctx)
+    expect(next.extraProfiles).toMatchObject({ active: 1, nextSlot: 1, canBuy: true })
+    const replacement = await openAndPay(ctx, PE, { kind: 'extra-profile', slot: 1 }, card(3990))
+    expect(replacement.paid.status).toBe(200)
+    expect(chargesOf(ctx)).toBe(3)
+    expect(ctx.subs.get('sub-new-2')?.status).toBe('ACTIVE')
+    expect((await ctx.state.repo.findLeadBySubscription('sub-new-2'))?.subscriptionId).toBe(
+      'sub-new-2',
+    )
+    expect(ctx.gw.calls.planChangeCancels).toHaveLength(0)
+  })
 
   test('vaga 1 compra; vaga 2 troca o checkout e gera a 2ª assinatura; aba velha na vaga 1: EXTRA_PROFILE_SLOT_TAKEN', async () => {
     const ctx = setup('2026-09-10T15:00:00.000Z')

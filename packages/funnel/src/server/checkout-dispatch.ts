@@ -41,7 +41,7 @@ const errorEnvelope = z.object({
   paymentCreation: z.literal('not_started').optional(),
 })
 /** Somente falhas em que Payments comprova ausência de criação financeira.
- * Recusa do banco com paymentId é um recibo; timeout/PROVIDER_ERROR/409 nunca liberam a intenção.
+ * Recusa do banco com paymentId é um recibo; timeout/PROVIDER_ERROR e 409 incerto nunca liberam a intenção.
  */
 const PRE_CREATION_REJECTIONS = new Set([
   'VALIDATION_ERROR',
@@ -96,21 +96,27 @@ export async function executeCheckoutPlan(
         : {}),
     })
     const rejected =
-      [400, 422].includes(result.status) &&
       parsed.success &&
       parsed.data.paymentCreation === 'not_started' &&
-      PRE_CREATION_REJECTIONS.has(code)
+      (([400, 422].includes(result.status) && PRE_CREATION_REJECTIONS.has(code)) ||
+        (result.status === 409 && code === 'CREDIT_SOURCE_BUSY'))
     return {
       outcome: rejected ? 'rejected' : 'unknown',
       ...(rejected ? { rejectionCode: code } : {}),
       response:
-        result.status === 409 && code === 'IDEMPOTENCY_IN_FLIGHT'
+        result.status === 409 && code === 'CREDIT_SOURCE_BUSY' && rejected
           ? jsonError(
-              'Seu pagamento já está sendo processado, aguarde alguns segundos.',
+              'O valor da origem está reservado. Confira a troca e o estorno antes de continuar.',
               409,
-              'PAYMENT_IN_PROGRESS',
+              'PLAN_CHANGE_BUSY',
             )
-          : jsonError('Não foi possível processar o pagamento.', 502, 'GATEWAY_ERROR'),
+          : result.status === 409 && code === 'IDEMPOTENCY_IN_FLIGHT'
+            ? jsonError(
+                'Seu pagamento já está sendo processado, aguarde alguns segundos.',
+                409,
+                'PAYMENT_IN_PROGRESS',
+              )
+            : jsonError('Não foi possível processar o pagamento.', 502, 'GATEWAY_ERROR'),
     }
   }
   const event = plan.kind === 'pix' ? 'checkout' : `checkout_${plan.kind}`

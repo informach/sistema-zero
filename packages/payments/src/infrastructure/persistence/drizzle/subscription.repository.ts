@@ -16,7 +16,7 @@ import { cancellationRecordFromWire, cancellationRecordToWire } from './cancella
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
-import { outbox, subscriptionPaidCycles, subscriptions } from './schema'
+import { outbox, payments, subscriptionPaidCycles, subscriptions } from './schema'
 
 type SubscriptionRow = typeof subscriptions.$inferSelect
 type SubscriptionTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -234,8 +234,42 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
           and(
             sql`${subscriptions.firstChargePricing}->>'renewalPriceConfirmed' = 'false'`,
             inArray(subscriptions.status, ['ACTIVE', 'PENDING']),
-            isNotNull(subscriptions.providerSubscriptionId),
-            // Creation owns the first minute. Worker never races the activation POST.
+            or(
+              isNotNull(subscriptions.providerSubscriptionId),
+              // Somente geração comprovadamente liberada antes de executar; nunca disputar o produtor ativo.
+              and(
+                eq(subscriptions.status, 'PENDING'),
+                isNull(subscriptions.providerSubscriptionId),
+                eq(subscriptions.cyclesCompleted, 0),
+                sql`${subscriptions.firstChargePricing}->>'providerChargeId' is null`,
+                sql`exists (
+                  select 1 from ${payments} as credit_source
+                  where credit_source.id = case
+                    when ${subscriptions.metadata}->>'planChangeCreditSource' ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+                    then (${subscriptions.metadata}->>'planChangeCreditSource')::uuid else null end
+                    and credit_source.consumer_id = ${subscriptions.consumerId}
+                    and exists (
+                      select 1 from jsonb_array_elements(
+                        jsonb_build_array(credit_source.metadata->'planChangeCredit') ||
+                        case when jsonb_typeof(credit_source.metadata->'planChangeCreditHistory') = 'array'
+                          then credit_source.metadata->'planChangeCreditHistory' else '[]'::jsonb end
+                      ) as proof
+                      where jsonb_typeof(proof) = 'object'
+                        and proof->>'sourcePaymentId' = credit_source.id::text
+                        and proof->>'consumerId' = ${subscriptions.consumerId}
+                        and proof->>'targetSubscriptionId' = ${subscriptions.id}::text
+                        and proof->>'changeId' = ${subscriptions.metadata}->>'planChangeId'
+                        and proof->>'accountId' = ${subscriptions.metadata}->>'accountUserId'
+                        and proof->>'targetLeadId' = ${subscriptions.metadata}->>'leadId'
+                        and proof->>'targetIdempotencyKey' = ${subscriptions.idempotencyKey}
+                        and proof->>'state' = 'RELEASED'
+                        and proof->>'releaseReason' = 'BEFORE_TARGET_EXECUTION'
+                        and proof->>'executionId' is null and proof->>'startedAt' is null
+                    )
+                )`,
+              ),
+            ),
+            // O produtor possui o primeiro minuto; o worker nunca disputa o POST de ativação.
             sql`${subscriptions.createdAt} < now() - interval '1 minute'`,
             or(
               isNull(subscriptions.firstChargeNextAttemptAt),

@@ -1,8 +1,17 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import path from 'node:path'
+import { saoPauloDayKey } from '@sistemazero/core/time'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { FirstChargeSetupService } from '../../src/application/create-subscription/first-charge-setup.service'
+import { PlanChangeCreditService } from '../../src/application/create-subscription/plan-change-credit.service'
+import { HandleSubscriptionNotificationService } from '../../src/application/handle-subscription-notification/handle-subscription-notification.service'
+import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
+import { buildCyclePayment } from '../../src/application/subscription/cycle-payment'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
+import type { RefundResult } from '../../src/domain/ports/payment-gateway.port'
 import { DomainEvent } from '../../src/domain/shared/domain-event'
+import { ValidationError } from '../../src/domain/shared/errors'
+import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
 import { Money } from '../../src/domain/value-objects/money'
 import { PaymentMethod } from '../../src/domain/value-objects/payment-method'
@@ -15,6 +24,9 @@ import { DrizzleIdempotencyStore } from '../../src/infrastructure/persistence/dr
 import { DrizzleMetricsRepository } from '../../src/infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
+import { DrizzleSubscriptionBillingRepository } from '../../src/infrastructure/persistence/drizzle/subscription-billing.repository'
+import { RefundReconciliationWorker } from '../../src/infrastructure/workers/refund-reconciliation-worker'
+import { FakePixGateway, InMemoryWebhookInbox, silentLogger } from '../fakes/in-memory'
 import { prepareTestDatabase } from './test-database'
 
 /**
@@ -59,8 +71,9 @@ function addPoisonEvent(payment: PaymentAggregate): void {
   )
 }
 
-function newPixPayment(): PaymentAggregate {
+function newPixPayment(id?: string): PaymentAggregate {
   return PaymentAggregate.create({
+    id,
     consumerId: 'sys-test',
     amount: Money.fromCents(1000),
     method: PaymentMethod.pix(),
@@ -121,6 +134,232 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     `
   })
 
+  async function creditSource() {
+    const accountId = crypto.randomUUID(),
+      changeId = crypto.randomUUID(),
+      targetLeadId = crypto.randomUUID()
+    const subscription = SubscriptionAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(6990),
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'qa-credit-plan',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+      metadata: { accountUserId: accountId },
+    })
+    subscription.registerProviderSubscription('qa-credit-source')
+    subscription.activate()
+    await new DrizzleSubscriptionRepository(conn.db).save(subscription)
+    const startsAt = new Date(`${saoPauloDayKey()}T03:00:00.000Z`)
+    const period = {
+      startsAt: startsAt.toISOString(),
+      endsAt: new Date(startsAt.getTime() + 30 * 86_400_000).toISOString(),
+    }
+    const source = buildCyclePayment({
+      subscription,
+      chargeId: 'qa-credit-capture',
+      status: 'PAID',
+      cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
+    })
+    await repo.save(source)
+    const input = {
+      sourcePaymentId: source.id,
+      consumerId: 'funnel',
+      accountId,
+      changeId,
+      targetLeadId,
+      creditCents: 6990,
+      targetIdempotencyKey: crypto.randomUUID(),
+      targetRequestHash: 'frozen',
+      accountEmail: 'qa@example.test',
+    }
+    const required = async () => {
+      const row = await repo.findById(source.id)
+      if (!row) throw new Error('Expected capture')
+      return row
+    }
+    return { subscription, source, input, required, period }
+  }
+
+  test('review011 SQL: crédito venceu CAS; refund concorrente não chama banco e projeção conserva valor/período busy', async () => {
+    const f = await creditSource()
+    const credit = await f.required(),
+      staleRefund = await f.required()
+    credit.reservePlanChangeCredit(f.input, new Date())
+    staleRefund.requestRefund(new Date())
+    await repo.save(credit)
+    expect(await rejectionOf(repo.save(staleRefund))).toBeInstanceOf(ConcurrencyConflictError)
+    const executing = await f.required()
+    const claim = executing.planChangeCredit
+    if (!claim) throw new Error('Expected funding claim')
+    executing.startPlanChangeCredit(f.input.changeId, claim.targetSubscriptionId, new Date())
+    await repo.save(executing)
+    const gateway = new FakePixGateway()
+    const refund = new RefundPaymentService(repo, gateway, silentLogger)
+    expect(await rejectionOf(refund.execute(f.source.id))).toMatchObject({ code: 'CREDIT_IN_USE' })
+    expect(gateway.refundedCard).toHaveLength(0)
+    const projection = (
+      await new DrizzleSubscriptionBillingRepository(conn.db).readForSubscriptions(
+        [f.subscription.id],
+        new Date(),
+      )
+    ).get(f.subscription.id)
+    expect(projection).toMatchObject({
+      fundingBusy: true,
+      paidPeriod: f.period,
+      paidCycle: { paymentId: f.source.id, amountInCents: 6990 },
+    })
+  })
+
+  test('review011 SQL: refund venceu CAS; crédito concorrente e retry não podem reservar captura', async () => {
+    const f = await creditSource()
+    const staleCredit = await f.required(),
+      refund = await f.required()
+    staleCredit.reservePlanChangeCredit(f.input, new Date())
+    const operation = refund.requestRefund(new Date())
+    if (!operation) throw new Error('Expected refund')
+    await repo.save(refund)
+    expect(await rejectionOf(repo.save(staleCredit))).toBeInstanceOf(ConcurrencyConflictError)
+    const unknown = await f.required()
+    unknown.observeRefund(operation.executionId, 'UNKNOWN', 'NETWORK_UNKNOWN', new Date())
+    await repo.save(unknown)
+    const credits = new PlanChangeCreditService(
+      repo,
+      new DrizzleSubscriptionRepository(conn.db),
+      new FakePixGateway(),
+    )
+    expect(
+      await rejectionOf(
+        credits.reserve({
+          consumerId: 'funnel',
+          idempotencyKey: f.input.targetIdempotencyKey,
+          requestHash: f.input.targetRequestHash,
+          amountInCents: 9700,
+          firstChargeAmountInCents: 2710,
+          intervalMonths: 1,
+          customer: { name: 'QA', email: 'qa@example.test', document: '52998224725' },
+          metadata: {
+            accountUserId: f.input.accountId,
+            leadId: f.input.targetLeadId,
+            planChangeId: f.input.changeId,
+          },
+          planChangeCredit: f.input,
+        }),
+      ),
+    ).toMatchObject({ code: 'CREDIT_SOURCE_BUSY' })
+    const projection = (
+      await new DrizzleSubscriptionBillingRepository(conn.db).readForSubscriptions(
+        [f.subscription.id],
+        new Date(),
+      )
+    ).get(f.subscription.id)
+    expect(projection).toMatchObject({
+      fundingBusy: true,
+      paidPeriod: f.period,
+      paidCycle: { paymentId: f.source.id, amountInCents: 6990 },
+    })
+  })
+
+  test('review011 SQL: refund preempta RESERVED no mesmo CAS; executor antigo não ganha autoridade', async () => {
+    const f = await creditSource()
+    const reserved = await f.required()
+    reserved.reservePlanChangeCredit(f.input, new Date())
+    await repo.save(reserved)
+    const staleExecution = await f.required(),
+      refund = await f.required()
+    const claim = staleExecution.planChangeCredit
+    if (!claim) throw new Error('Expected funding claim')
+    expect(
+      staleExecution.startPlanChangeCredit(
+        f.input.changeId,
+        claim.targetSubscriptionId,
+        new Date(),
+      ),
+    ).not.toBeNull()
+    refund.requestRefund(new Date())
+    await repo.save(refund)
+    expect(await rejectionOf(repo.save(staleExecution))).toBeInstanceOf(ConcurrencyConflictError)
+    const current = await f.required()
+    expect(current.planChangeCredit?.state).toBe('RELEASED')
+    expect(current.refundOperation?.state).toBe('EXECUTING')
+  })
+
+  test('review011 SQL: worker encontra e encerra rascunho sem provedor após preempção durável', async () => {
+    const f = await creditSource()
+    const source = await f.required()
+    const { claim } = source.reservePlanChangeCredit(f.input, new Date())
+    await repo.save(source)
+    const subscriptions = new DrizzleSubscriptionRepository(conn.db)
+    const target = SubscriptionAggregate.create({
+      id: claim.targetSubscriptionId,
+      consumerId: 'funnel',
+      amount: Money.fromCents(9700),
+      firstChargeAmountInCents: 2710,
+      card: { brand: 'visa', last4: '4242' },
+      providerPlanId: 'plan',
+      intervalMonths: 1,
+      idempotencyKey: IdempotencyKey.create(claim.targetIdempotencyKey),
+      metadata: {
+        planChangeCreditSource: f.source.id,
+        planChangeId: claim.changeId,
+        accountUserId: claim.accountId,
+        leadId: claim.targetLeadId,
+      },
+    })
+    await subscriptions.save(target)
+    await conn.sql`update payments.subscriptions set created_at=now()-interval '2 minutes' where id=${target.id}`
+    expect(
+      (await subscriptions.claimFirstChargeSetups(10)).some((row) => row.id === target.id),
+    ).toBe(false)
+    // JSON histórico não-array não pode quebrar o seletor nem liberar um rascunho ativo.
+    await conn.sql`update payments.payments set metadata=jsonb_set(metadata, '{planChangeCreditHistory}', '{}'::jsonb) where id=${f.source.id}`
+    expect(
+      (await subscriptions.claimFirstChargeSetups(10)).some((row) => row.id === target.id),
+    ).toBe(false)
+    await conn.sql`update payments.payments set metadata=metadata-'planChangeCreditHistory' where id=${f.source.id}`
+    const released = await f.required()
+    released.releaseUnstartedPlanChangeCredit(
+      claim.changeId,
+      claim.targetSubscriptionId,
+      new Date(),
+    )
+    await repo.save(released)
+    // C1 passa ao histórico; a geração C2 permanece intocada pelo fechamento de T1.
+    const next = await f.required()
+    const second = next.reservePlanChangeCredit(f.input, new Date()).claim
+    await repo.save(next)
+    expect(
+      (await subscriptions.claimFirstChargeSetups(10)).some((row) => row.id === target.id),
+    ).toBe(true)
+    const gateway = new FakePixGateway()
+    const setup = new FirstChargeSetupService(
+      subscriptions,
+      repo,
+      gateway,
+      new HandleSubscriptionNotificationService(
+        subscriptions,
+        repo,
+        gateway,
+        new InMemoryWebhookInbox(),
+        silentLogger,
+      ),
+      silentLogger,
+    )
+    await setup.resume(target.id)
+    expect((await subscriptions.findById(target.id))?.status).toBe('CANCELED')
+    expect((await subscriptions.findById(target.id))?.cancellationRecord?.origin).toBe('CONSUMER')
+    expect((await f.required()).planChangeCredit?.targetSubscriptionId).toBe(
+      second.targetSubscriptionId,
+    )
+    expect((await f.required()).planChangeCredit?.state).toBe('RESERVED')
+    await conn.sql`update payments.subscriptions set first_charge_next_attempt_at=null where id=${target.id}`
+    expect(
+      (await subscriptions.claimFirstChargeSetups(10)).some((row) => row.id === target.id),
+    ).toBe(false)
+    expect(gateway.preparationCount).toBe(0)
+    expect(gateway.activationCount).toBe(0)
+  })
+
   test('save grava pagamento + evento do outbox juntos (commit conjunto)', async () => {
     const payment = newPixPayment()
     await repo.save(payment)
@@ -131,6 +370,130 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     const events = await conn.sql`
       select event_name from payments.outbox where aggregate_id = ${payment.id}`
     expect(events.map((e) => e.event_name)).toEqual(['payment.created'])
+  })
+
+  test('review009 SQL: B lê depois do claim persistido e não envia outro estorno; confirmação e outbox únicos', async () => {
+    let enter = () => {}
+    let release = () => {}
+    const entered = new Promise<void>((resolve) => {
+      enter = resolve
+    })
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    class HeldRefundGateway extends FakePixGateway {
+      effects = 0
+      override async refundCardCharge(id: string, amount: Money): Promise<RefundResult> {
+        this.effects++
+        if (this.effects === 1) {
+          enter()
+          await held
+        }
+        return super.refundCardCharge(id, amount)
+      }
+    }
+    const payment = PaymentAggregate.create({
+      consumerId: 'sys-test',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.creditCard({
+        token: 'tok',
+        brand: 'visa',
+        last4: '4242',
+        installments: 1,
+      }),
+      idempotencyKey: IdempotencyKey.create(`refund-${crypto.randomUUID()}`),
+      metadata: { offerId: 'offer-frozen', purchasedOffer: { price: 1000, version: 1 } },
+    })
+    payment.registerProviderCharge({ providerPaymentId: 'charge-review009-sql' })
+    payment.markPaid()
+    await repo.save(payment)
+    const gateway = new HeldRefundGateway()
+    const service = new RefundPaymentService(repo, gateway, silentLogger)
+    const first = service.execute(payment.id).then(
+      (value) => ({ value }),
+      (error: unknown) => ({ error }),
+    )
+    await entered
+    try {
+      const [claimed] =
+        await conn.sql`select metadata->'refundOperation'->>'state' as state from payments.payments where id = ${payment.id}`
+      expect(claimed?.state).toBe('EXECUTING')
+      await service.execute(payment.id)
+    } finally {
+      release()
+    }
+    await first
+    expect(gateway.effects).toBe(1)
+    const stored = await repo.findById(payment.id)
+    expect(stored?.status).toBe('REFUNDED')
+    expect(stored?.refundOperation?.state).toBe('SUCCEEDED')
+    expect(stored?.metadata.purchasedOffer).toEqual({ price: 1000, version: 1 })
+    const [events] =
+      await conn.sql`select count(*)::int as count from payments.outbox where aggregate_id = ${payment.id} and event_name = 'payment.refunded'`
+    expect(events?.count).toBe(1)
+  })
+
+  test('review009 SQL: operação JSONB malformada não vira ausência e não dispara efeito', async () => {
+    const payment = newPixPayment()
+    payment.registerProviderCharge({ providerPaymentId: 'pix-review009', txid: 'txid-review009' })
+    payment.markPaid()
+    await repo.save(payment)
+    const invalid = JSON.stringify({ state: 'READY' })
+    await conn.sql`update payments.payments set metadata = jsonb_set(metadata, '{refundOperation}', ${invalid}::jsonb) where id = ${payment.id}`
+    const gateway = new FakePixGateway()
+    const service = new RefundPaymentService(repo, gateway, silentLogger)
+    expect(await rejectionOf(service.execute(payment.id))).toBeInstanceOf(ValidationError)
+    expect(gateway.refundedPix).toHaveLength(0)
+  })
+
+  test('review009 SQL: cursor progride após operação corrompida com batch 1 em dois ticks', async () => {
+    class ProcessingGateway extends FakePixGateway {
+      override async refundCardCharge(id: string, _amount: Money): Promise<RefundResult> {
+        return { providerRefundId: id, status: 'PROCESSING' }
+      }
+    }
+    const invalid = newPixPayment('10000000-0000-4000-8000-000000000001')
+    invalid.registerProviderCharge({
+      providerPaymentId: 'pix-invalid-review009',
+      txid: 'invalid-refund-txid',
+    })
+    invalid.markPaid()
+    await repo.save(invalid)
+    const corrupt = JSON.stringify({ state: 'UNKNOWN' })
+    await conn.sql`update payments.payments set metadata = jsonb_set(metadata, '{refundOperation}', ${corrupt}::jsonb), updated_at = now() - interval '10 minutes' where id = ${invalid.id}`
+    const valid = PaymentAggregate.create({
+      id: '20000000-0000-4000-8000-000000000002',
+      consumerId: 'sys-test',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.creditCard({
+        token: 'tok',
+        brand: 'visa',
+        last4: '4242',
+        installments: 1,
+      }),
+      idempotencyKey: IdempotencyKey.create(`refund-valid-${crypto.randomUUID()}`),
+    })
+    valid.registerProviderCharge({ providerPaymentId: 'charge-valid-review009' })
+    valid.markPaid()
+    await repo.save(valid)
+    const gateway = new ProcessingGateway()
+    const service = new RefundPaymentService(repo, gateway, silentLogger)
+    expect((await service.execute(valid.id)).status).toBe('PAID')
+    gateway.cardStatus = 'REFUNDED'
+    await conn.sql`update payments.payments set updated_at = now() - interval '10 minutes' where id = ${valid.id}`
+    const worker = new RefundReconciliationWorker(repo, service, silentLogger, {
+      intervalMs: 1000,
+      batchSize: 1,
+      staleAfterMs: 0,
+    })
+    await worker.tick()
+    expect((await repo.findById(valid.id))?.status).toBe('PAID')
+    await worker.tick()
+    expect((await repo.findById(valid.id))?.status).toBe('REFUNDED')
+    const [untouched] =
+      await conn.sql`select status from payments.payments where id = ${invalid.id}`
+    expect(untouched?.status).toBe('PAID')
+    expect(gateway.refundedPix).toHaveLength(0)
   })
 
   test('falha no meio da transação (INSERT novo) → NADA fica gravado (rollback conjunto)', async () => {

@@ -2,6 +2,11 @@ import {
   IdempotencyConflictError,
   IdempotencyInFlightError,
 } from '../../domain/payment/payment.errors'
+import {
+  CreditSourceBusyError,
+  type PlanChangeCreditClaim,
+} from '../../domain/payment/plan-change-credit'
+import { assertRefundMetadataNotSupplied } from '../../domain/payment/refund-operation'
 import type { IdempotencyStore } from '../../domain/ports/idempotency-store.port'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
@@ -19,6 +24,7 @@ import { markPaymentNotCreated } from '../payment-creation-outcome'
 import { buildCyclePayment } from '../subscription/cycle-payment'
 import type { CreateSubscriptionCommand } from './create-subscription.command'
 import type { FirstChargeSetupService } from './first-charge-setup.service'
+import { PlanChangeCreditService } from './plan-change-credit.service'
 
 export interface CreateSubscriptionConfig {
   idempotencyTtlSeconds: number
@@ -32,7 +38,14 @@ export interface CreateSubscriptionConfig {
  * persiste o agregado; se a resposta expõe a 1ª cobrança, cria o pagamento-ciclo.
  * Os ciclos seguintes são criados pelo handler de notificação.
  */
+interface CreationEffects {
+  committed: boolean
+  moneyStarted: boolean
+  credit: PlanChangeCreditClaim | null
+}
+
 export class CreateSubscriptionService {
+  private readonly credits: PlanChangeCreditService
   constructor(
     private readonly subscriptions: SubscriptionRepository,
     private readonly payments: PaymentRepository,
@@ -42,9 +55,12 @@ export class CreateSubscriptionService {
     private readonly config: CreateSubscriptionConfig,
     private readonly logger: Logger,
     private readonly firstChargeSetup?: FirstChargeSetupService,
-  ) {}
+  ) {
+    this.credits = new PlanChangeCreditService(payments, subscriptions, gateway)
+  }
 
   async execute(command: CreateSubscriptionCommand): Promise<SubscriptionView> {
+    assertRefundMetadataNotSupplied(command.metadata)
     const reservation = await this.idempotency.reserve({
       consumerId: command.consumerId,
       key: command.idempotencyKey,
@@ -68,7 +84,7 @@ export class CreateSubscriptionService {
     // Em falha após o efeito, tentamos recuperar o objeto gravado e concluir a
     // idempotência; sem recuperação, mantemos a reserva IN_FLIGHT até o TTL para
     // bloquear retries imediatos que poderiam criar uma segunda assinatura.
-    const sideEffects = { committed: false }
+    const sideEffects: CreationEffects = { committed: false, moneyStarted: false, credit: null }
     try {
       const view = await this.process(command, sideEffects)
       await this.idempotency.complete({
@@ -81,6 +97,14 @@ export class CreateSubscriptionService {
       })
       return view
     } catch (error) {
+      if (sideEffects.credit && !sideEffects.moneyStarted) {
+        await this.credits.releaseUnstarted(sideEffects.credit)
+        await this.credits.closeUnstartedTarget(sideEffects.credit)
+        await this.idempotency.release(command.consumerId, command.idempotencyKey, reservationId)
+        markPaymentNotCreated(error)
+        throw error
+      }
+      if (sideEffects.credit) await this.credits.observe(sideEffects.credit, false, null)
       if (sideEffects.committed) {
         const recovered = await this.subscriptions.findByIdempotencyKey(
           command.consumerId,
@@ -125,7 +149,7 @@ export class CreateSubscriptionService {
 
   private async process(
     command: CreateSubscriptionCommand,
-    sideEffects: { committed: boolean },
+    sideEffects: CreationEffects,
   ): Promise<SubscriptionView> {
     const amount = Money.fromCents(command.amountInCents)
     if (command.firstChargeAmountInCents !== undefined) {
@@ -141,7 +165,7 @@ export class CreateSubscriptionService {
         command.consumerId,
         command.idempotencyKey,
       )
-      if (existing) return this.firstChargeSetup.view(existing)
+      if (existing && !command.planChangeCredit) return this.firstChargeSetup.view(existing)
     }
     const idempotencyKey = IdempotencyKey.create(command.idempotencyKey)
 
@@ -153,6 +177,16 @@ export class CreateSubscriptionService {
     const birth = command.customer.birth
     if (!birth) throw new SubscriptionDataIncompleteError('customer.birth')
     if (!command.card) throw new ValidationError('Dados do cartão são obrigatórios')
+
+    const credit = await this.credits.reserve(command)
+    sideEffects.credit = credit
+    if (credit && credit.state !== 'RESERVED') {
+      sideEffects.committed = true
+      sideEffects.moneyStarted = true
+      const existing = await this.subscriptions.findById(credit.targetSubscriptionId)
+      if (!existing || !this.firstChargeSetup) throw new CreditSourceBusyError()
+      return this.firstChargeSetup.view(existing)
+    }
 
     const provider = this.gateway.provider
     const repeats = command.repeats ?? null
@@ -175,7 +209,8 @@ export class CreateSubscriptionService {
       })
     }
 
-    const subscription = SubscriptionAggregate.create({
+    let subscription = SubscriptionAggregate.create({
+      id: credit?.targetSubscriptionId,
       consumerId: command.consumerId,
       amount,
       card: { brand: command.card.brand, last4: command.card.last4 },
@@ -185,28 +220,64 @@ export class CreateSubscriptionService {
       idempotencyKey,
       customer,
       description: command.description,
-      metadata: command.metadata,
+      metadata: credit
+        ? { ...command.metadata, planChangeCreditSource: credit.sourcePaymentId }
+        : command.metadata,
       firstChargeAmountInCents: command.firstChargeAmountInCents,
     })
 
+    if (credit) {
+      const existing = await this.subscriptions.findById(credit.targetSubscriptionId)
+      if (existing) subscription = existing
+      else {
+        await this.subscriptions.save(subscription)
+        const saved = await this.subscriptions.findById(credit.targetSubscriptionId)
+        if (!saved) throw new CreditSourceBusyError()
+        subscription = saved
+      }
+      const started = await this.credits.start(credit)
+      if (!started) {
+        // O vencedor pode ser outro executor do mesmo checkout congelado; seu efeito é incerto.
+        // Conservar nossa geração e execução impede que o perdedor observe ou libere o vencedor.
+        if (await this.credits.hasCommandExecution(credit)) {
+          sideEffects.committed = true
+          sideEffects.moneyStarted = true
+        }
+        throw new CreditSourceBusyError()
+      }
+      sideEffects.credit = started
+      sideEffects.moneyStarted = true
+    }
     sideEffects.committed = true
     if (command.firstChargeAmountInCents !== undefined && this.firstChargeSetup) {
-      return this.firstChargeSetup.create(subscription, {
-        subscriptionId: subscription.id,
-        planId,
-        amount: Money.fromCents(command.firstChargeAmountInCents),
-        itemName: command.description,
-        paymentToken: command.card.token,
-        customer: {
-          name: customer.name,
-          cpf: customer.document.value,
-          email: customer.email,
-          phone: customer.phone,
-          birth,
+      const execution = sideEffects.credit
+      const view = await this.firstChargeSetup.create(
+        subscription,
+        {
+          subscriptionId: subscription.id,
+          planId,
+          amount: Money.fromCents(command.firstChargeAmountInCents),
+          itemName: command.description,
+          paymentToken: command.card.token,
+          customer: {
+            name: customer.name,
+            cpf: customer.document.value,
+            email: customer.email,
+            phone: customer.phone,
+            birth,
+          },
+          billingAddress: customer.address,
+          description: command.description,
         },
-        billingAddress: customer.address,
-        description: command.description,
-      })
+        execution ? () => this.credits.assertExecuting(execution) : undefined,
+      )
+      if (sideEffects.credit)
+        await this.credits.observe(
+          sideEffects.credit,
+          view.firstPayment?.status === 'PAID',
+          view.firstPayment?.id ?? null,
+        )
+      return view
     }
     const created = await this.gateway.createCardSubscription({
       subscriptionId: subscription.id,

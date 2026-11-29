@@ -62,6 +62,8 @@ export interface RefundPixInput {
   txid: string
   /** Valor a devolver (estorno total = valor original). */
   amount: Money
+  /** Identidade durável desta tentativa integral; preservada em qualquer consulta/reentrega. */
+  refundId?: string
 }
 
 /** Resultado de um estorno (Pix devolução ou cartão refund). */
@@ -70,6 +72,10 @@ export interface RefundResult {
   providerRefundId: string
   /** Status reportado pelo provedor (ex.: EM_PROCESSAMENTO / processing). */
   status: string
+}
+
+export interface RefundObservation extends RefundResult {
+  amountInCents: bigint
 }
 
 /** Pagador do boleto (a Efí exige documento + endereço completos). */
@@ -268,6 +274,10 @@ export interface PaymentGateway {
    * (id de devolução determinístico). Devolução total = valor original.
    */
   refundPixCharge(input: RefundPixInput): Promise<RefundResult>
+  /** Consulta somente a devolução identificada, nunca a cobrança Pix como prova de devolução. */
+  getPixRefund(txid: string, refundId: string): Promise<RefundObservation>
+  /** Observação estrita do cartão: ID explícito e valor inteiro, sem fallback do parser legado. */
+  getCardRefund(providerPaymentId: string): Promise<RefundObservation>
 
   /**
    * Estorna uma cobrança de cartão paga — `POST /v1/charge/card/:id/refund`

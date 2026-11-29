@@ -80,6 +80,16 @@ describe('CreateSubscriptionService', () => {
     gateway = new FakePixGateway()
   })
 
+  test('review009: consumer não injeta operação na assinatura antes de qualquer efeito', async () => {
+    const service = buildService({ subscriptions, payments, planRegistry, gateway })
+    await expect(
+      service.execute({ ...baseCommand, metadata: { refundOperation: null } }),
+    ).rejects.toThrow('reservados')
+    expect(gateway.subscriptionCreatedCount).toBe(0)
+    expect(subscriptions.byId.size).toBe(0)
+    expect(payments.byId.size).toBe(0)
+  })
+
   test('rejeição antes do efeito é distinguida de erro de domínio após envio ao provedor', async () => {
     const service = buildService({ subscriptions, payments, planRegistry, gateway })
     const before = await service

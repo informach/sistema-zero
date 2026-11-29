@@ -1,5 +1,37 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Estorno integral durável (revisão 001, 29/11/2026)
+
+- A correção é de um risco herdado: o antigo bump de versão não reservava o pagamento durante o
+  efeito. `PaymentAggregate.requestRefund` agora cria operação E execução na mesma gravação CAS,
+  antes do POST/PUT. Não existe estado READY persistido nem engine/tabela financeira paralela.
+  `metadata.refundOperation` guarda fonte, valor integral, IDs e estado; preserva o resto do
+  metadata. `refundOperationHistory` conserva tentativas recusadas de forma comprovada.
+- Os dois campos são reservados: entradas de pagamento/assinatura e o agregado recusam injeção;
+  dado persistido malformado ou com fonte/valor alterado falha fechado, nunca vira ausência.
+  `UNKNOWN` e `PENDING` conservam reserva. Só `NAO_REALIZADO` confirmado admite novo pedido
+  explícito de Pix. Cartão incerto nunca tem POST reenviado automaticamente.
+- Resposta de solicitação em processamento não é liquidação. Pix consulta a devolução de ID
+  exato, com valor exato e `DEVOLVIDO`; cartão usa `getCardRefund` com parser estrito próprio:
+  `charge_id` explícito, total inteiro, mesmo ID/valor e `REFUNDED`. O parser legado de cartão
+  continua nas leituras normais, nunca serve como prova de estorno. Fonte confirmada atualiza
+  operação + pagamento + `payment.refunded` no mesmo save/outbox.
+- `RefundReconciliationWorker` só consulta. Usa IDs paginados por cursor estável: uma linha
+  corrompida não bloqueia as seguintes, mesmo com batch 1. Reinício repete leituras, não efeitos.
+  Reutiliza `RECONCILE_INTERVAL_MS/BATCH_SIZE`. Migration `0030_bright_gideon` adiciona somente
+  índice parcial de operações pendentes, sem varredura de todas as vendas pagas.
+- O Admin recebe a operação em listagem/detalhe/retorno do pedido; `toPaymentView` omite os dois
+  JSONs reservados nas leituras públicas/self-service. O painel consulta o estado depois de
+  erro/timeout e acompanha a confirmação; PAID sem operação em GET anterior ao commit não prova
+  ausência de efeito. Não apagar reserva UNKNOWN para permitir nova tentativa: primeiro obter
+  prova na fonte e registrar a correção auditada.
+- Documentação Efí conferida: `https://dev.efipay.com.br/docs/api-cobrancas/cartao/`,
+  `https://dev.efipay.com.br/docs/api-cobrancas/status/`,
+  `https://dev.efipay.com.br/docs/api-pix/gestao-de-pix/` e `/docs/api-pix/status/`.
+- Regressões `review009`: `tests/application/refund-operation-review009.test.ts`, casos de
+  injeção em `process-payment.test.ts`/`subscription.test.ts`, `tests/unit/refund-observation.test.ts`
+  e casos SQL em `tests/db/outbox-atomicity.test.ts`. Nenhuma API financeira real nos testes.
+
 > **⚠️ Antes de QUALQUER mudança, consulte a doc ATUALIZADA via MCP do Context7**
 > (`resolve-library-id` → `query-docs`) para toda lib/framework/API/CLI (Elysia, Drizzle, Zod, jose,
 > Bun, SDKs de pagamento, etc.) — não confie só na memória; APIs mudam. Para **pesquisa, exploração e
@@ -398,11 +430,10 @@ ligado por `SENTRY_DSN` (ausente = no-op; projeto `sistema-zero-payments` na org
   marca via `PaymentAggregate.refund({providerRefundId,refundedAt})` (grava em `metadata`, **sem
   coluna nova**) e emite `payment.refunded` (outbox → entrega ao consumidor revogar acesso).
   Métodos no port/adapter: `refundPixCharge`/`refundCardCharge`.
-  ⚠️ **O refund de cartão NÃO é idempotente na Efí** (doc oficial: chamadas repetidas podem
-  duplicar a devolução). Por isso o serviço faz um **claim otimista** (save que incrementa a
-  `version`) ANTES de chamar o provedor: estornos concorrentes (duplo-clique) disputam o UPDATE
-  e só o vencedor chama a Efí; o perdedor recebe **409 `REFUND_IN_PROGRESS`** (ou a view, se o
-  vencedor já concluiu). Pix é idempotente no provedor (id de devolução determinístico).
+  A operação + execução são persistidas no agregado via CAS antes do efeito (revisão 001, acima).
+  Uma segunda leitura da versão nova ainda encontra a reserva, não autoriza outro POST. Retorno
+  desconhecido exige consulta; processamento não marca REFUNDED. O worker só consulta a fonte,
+  com identidade/valor exatos. Pix usa ID de devolução durável; cartão não é reenviado às cegas.
 
 ## Minhas compras (app @sistemazero/community — self-service do comprador)
 
@@ -616,3 +647,40 @@ GET o preço integral após atualizar os itens. `FirstChargeSetupWorker` retoma 
 com lease PostgreSQL e cancela a recorrência após 24 horas sem confirmação. A primeira
 cobrança é validada por identidade e valor próprio; demais ciclos exigem o preço integral.
 Nenhum token é persistido. A migração 0028 é aditiva e não reescreve assinaturas existentes.
+
+
+## Conservação da captura em estorno e troca (revisão 011)
+
+`POST /subscriptions` aceita `planChangeCredit` somente do consumidor Funnel. O comando
+congela pagamento de origem, conta autenticada, e-mail da conta (não contato de cobrança),
+troca, lead de destino e centavos. Payments reserva a própria captura por CAS: `RESERVED`
+ainda não autoriza RPC e pode ser preemptido pelo estorno no mesmo save; `EXECUTING`,
+`UNKNOWN` e `APPLIED` bloqueiam devolução integral da origem. A geração é o UUID imutável
+do destino, e a execução tem UUID próprio: executor antigo não inicia, observa ou libera
+a geração seguinte, mesmo com o mesmo `changeId`.
+
+O destino local existe antes de autorizar efeito. Preparação e ativação conferem a autoridade
+da geração; repetição recupera o mesmo destino e nunca reenvia ativação desconhecida.
+Workers de primeira cobrança exigem vínculo à mesma fonte durável para uma troca.
+`fundingBusy` é projeção para a interface, preservando prazo e valor históricos; não substitui CAS.
+Metadata reservada de crédito/estorno é rejeitada na entrada e omitida da view pública.
+
+Para desfazer crédito já executado, encerrar o destino e comprovar sua devolução integral,
+ou seu encerramento financeiro sem débito. `UNPAID`, tempo decorrido e cancelamento apenas
+da assinatura não provam isso. Identidades e valores do destino são conferidos na fonte;
+a liberação e a reserva de estorno da origem compartilham o mesmo CAS. Reverter cadeias do
+último destino para a origem. Resultado desconhecido preserva reserva e requer conciliação;
+nunca liberar por timeout nem conceder crédito usando preço de tabela como substituto.
+
+
+Rollout deste contrato de captura: **Payments antes de Funnel**. O produtor novo rejeita troca
+com primeira cobrança reduzida e `planChangeId` sem fonte, preservando segurança durante
+a atualização do consumidor. Não colocar Funnel novo diante de Payments antigo que ignore
+`planChangeCredit`. Essa ordem específica não reutiliza a nota histórica de rollout do período.
+
+
+Rascunho de troca sem provider/charge/ciclos só é encerrado localmente com prova durável
+RELEASED/BEFORE_TARGET_EXECUTION da sua geração. O worker existente seleciona esse caso
+específico, inclusive prova histórica, e o helper revalida antes do CAS. Não selecionar
+rascunhos RESERVED/EXECUTING/UNKNOWN só porque providerId é null. O registro de encerramento
+é CONSUMER/system:plan-change-not-created, nunca observação EXTERNAL fictícia.

@@ -1,4 +1,4 @@
-import { and, asc, eq, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
+import { and, asc, eq, gt, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { PaymentAggregate, type PaymentSnapshot } from '../../../domain/payment/payment.aggregate'
 import type {
   ClaimedCharge,
@@ -106,6 +106,27 @@ export class DrizzlePaymentRepository implements PaymentRepository {
   async findById(id: string): Promise<PaymentAggregate | null> {
     const [row] = await this.db.select().from(payments).where(eq(payments.id, id)).limit(1)
     return row ? PaymentAggregate.restore(rowToSnapshot(row)) : null
+  }
+
+  async findPendingRefundIds(
+    limit: number,
+    olderThanMs: number,
+    afterId?: string,
+  ): Promise<string[]> {
+    const rows = await this.db
+      .select({ id: payments.id })
+      .from(payments)
+      .where(
+        and(
+          eq(payments.status, 'PAID'),
+          sql`${payments.metadata}->'refundOperation'->>'state' in ('EXECUTING', 'UNKNOWN', 'PENDING')`,
+          lt(payments.updatedAt, new Date(Date.now() - olderThanMs)),
+          afterId ? gt(payments.id, afterId) : undefined,
+        ),
+      )
+      .orderBy(asc(payments.id))
+      .limit(limit)
+    return rows.map((row) => row.id)
   }
 
   async findByIdempotencyKey(

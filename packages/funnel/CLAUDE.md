@@ -1,5 +1,21 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Correções financeiras da revisão 001 (29/11/2026)
+
+- Troca guardada com `oldCancel: failed` não é autorização de nova recorrência. A guarda consulta
+  `fromSubscriptionId` mesmo se a matrícula venceu, exige a mesma identidade e `CANCELED`/`EXPIRED`
+  e persiste a confirmação condicional. `ACTIVE`, erro ou resposta desconhecida bloqueiam.
+- Perfil extra usa slot durável livre, nunca `ativos + 1`. `extra-profile-slots.ts` lê somente
+  `store.extraProfileClaims(accountId)` (três chaves e eventual fonte legada da oferta extra).
+  O lead identifica a fonte mesmo após rotação do checkout. Outra assinatura do mesmo produto
+  não impede liberar o slot encerrado. A prova é comparada ao claim atual sob o lock, sem HTTP.
+- Slot pedido comprovadamente ocupado dá `EXTRA_PROFILE_SLOT_TAKEN`, mesmo com outra fonte
+  desconhecida. UNKNOWN de qualquer slot suspende nova intenção enquanto não conciliado; o
+  processamento existente continua recuperável, sem abrir outra cobrança. Fontes legadas/manuais
+  ativas sem numeração continuam consumindo capacidade. Renovação usa o lead/subscriptionId original.
+- Regressões: `tests/integration/family-plan-change.test.ts` (`review002`/`review003`),
+  `tests/unit/extra-profile-slots.test.ts` e o teste SQL de slots na mesma revisão.
+
 ## `/entrar`: escolher a área (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 2.1, 12.1 e 15.8; tela D6).
@@ -69,7 +85,7 @@ grava no banco. O ciclo reivindica em transação curta e chama fora.
 - **Guardas do mini checkout** (`familyPlanGuards`, em `member-commerce.ts` logo depois do
   `institutionOriginGuard`, nas mesmas ações): perfil extra por outra origem → 403
   `EXTRA_PROFILE_REQUIRES_PLANOS`; origem `extra-profile` (`extraProfileOriginGuard`: oferta certa,
-  plano ativo ou manual, menos de 3 ativos, `slot` = ativos + 1 → senão `ORIGIN_OFFER_MISMATCH`,
+  plano ativo ou manual, menos de 3 ativos, `slot` livre resolvido pela fonte → senão `ORIGIN_OFFER_MISMATCH`,
   `FAMILY_PLAN_REQUIRED`, `EXTRA_PROFILE_LIMIT`, `EXTRA_PROFILE_SLOT_TAKEN`); origem `family-plan`
   (`familyPlanOriginGuard`): `purchase` passa pelo preço cheio; `now` monta a troca (no `pay`, a
   cotação de agora tem de bater com o `expectedPriceCents`, senão 409 `PLAN_CHANGE_STALE`);
@@ -2147,3 +2163,11 @@ A inferência dos objetos de retorno introduzia row opcional no ramo conflict: t
 presença da chave não estreitava seu valor. A união explícita mantém o percurso e os erros
 existentes, sem casts, nova chamada ou alteração de cobrança. Qualificar Astro/typecheck e
 family-plan-change no GitHub; a candidata LG07 de produção não inclui este código comercial.
+
+
+Na troca imediata com crédito, o despacho `createSubscription` congela `planChangeCredit`
+com a captura efetivamente paga, conta/e-mail autenticados, troca, lead e valor. O contato
+editável do pagador não prova titularidade da captura. Payments arbitra estorno versus
+crédito no CAS da origem; `billing.fundingBusy` suspende novas cotações sem apagar prazo/
+recibo histórico. Somente `409 CREDIT_SOURCE_BUSY` com `paymentCreation=not_started`
+libera a intenção como rejeição comprovada; 409 incerto/timeout conserva o despacho.

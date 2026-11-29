@@ -96,9 +96,11 @@ export class InstitutionIdentityService {
     )
   }
 
-  async synchronizeEntity(kind: IdentityIntent['entityKind'], id: string): Promise<void> {
-    for (const sourceRef of await this.deps.repo.pendingFor(kind, id))
-      await this.synchronize(sourceRef)
+  /** Retorna se havia entregas pendentes; falha continua sendo propagada ao chamador. */
+  async synchronizeEntity(kind: IdentityIntent['entityKind'], id: string): Promise<boolean> {
+    const pending = await this.deps.repo.pendingFor(kind, id)
+    for (const sourceRef of pending) await this.synchronize(sourceRef)
+    return pending.length > 0
   }
 
   async runCycle(): Promise<void> {

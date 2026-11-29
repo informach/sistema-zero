@@ -13,6 +13,15 @@ Primeiro conjunto de correções: protocolo institucional versionado por fonte, 
 
 Consultar `.compozy/tasks/familias-escolas-staging-fase1/reviews-001/` e o relatório/levantamento local em `docs/familias-e-escolas/revisao-staging-fase1/`. A implantação Auth/Institutions/Gateway exige a troca coordenada documentada nosCLAUDEs. Somente staging; produção não foi autorizada. O histórico original abaixo fica preservado.
 
+Primeiro conjunto publicado em `6d2df72f7`; CI `46301850494` encontrou um teste da área ainda
+interceptando a antiga RPC. A revisão corrigiu também a retomada do Mural após retirada503;
+regressão da área13/13, matrícula41/41 e SQL49/49 verdes. O conjunto financeiro seguinte fecha
+cancelamento antigo incerto, vaga extra, estorno confirmado e exclusão mútua de crédito/estorno
+na captura. Provas finais: crédito21/21, estorno10/10, primeira cobrança8/8, Funnel40/40,
+Admin2/2 e arquivoSQL16/16. O workflow complementar de tipos antecipa erros nos14 pacotes
+afetados em runners separados; não cancela a validação em andamento nem substitui o CI
+completo. Nenhuma venda nova ou promoção de produção foi liberada por esses testes focados.
+
 ### Histórico da frente dos lotes
 
 - **Lote atual:** 19 no push. ⚠️⚠️ **PAUSA pedida pela Helena em 29/11/2026:** depois do Lote 19 com o CI verde, a frente PARA; ela vai ajustar a parte da família antes de seguir. NÃO começar o Lote 20 sem ela pedir.

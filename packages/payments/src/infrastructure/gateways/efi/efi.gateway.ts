@@ -1,4 +1,5 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: any */
+import { z } from 'zod'
 import type {
   CreateBoletoChargeInput,
   CreateBoletoChargeOutput,
@@ -15,6 +16,7 @@ import type {
   ProviderNotification,
   ProviderSubscription,
   ProviderSubscriptionCharge,
+  RefundObservation,
   RefundPixInput,
   RefundResult,
   RetrySubscriptionChargeInput,
@@ -38,6 +40,7 @@ import {
   parseSubscriptionCharges,
   parseSubscriptionDetail,
 } from './efi-cobrancas.mapper'
+import { readCardRefundObservation } from './refund-observation'
 
 /** Defaults aplicados às cobranças de boleto quando não vierem na requisição. */
 export interface BoletoDefaults {
@@ -267,13 +270,50 @@ export class EfiPaymentGateway implements PaymentGateway {
       }
       // Id de devolução determinístico (= txid) → PUT idempotente: reprocessar o
       // mesmo estorno não cria uma 2ª devolução.
-      const resp = await this.client.refundPix(e2eId, input.txid, {
+      const resp = await this.client.refundPix(e2eId, input.refundId ?? input.txid, {
         valor: input.amount.toReais().toFixed(2),
       })
       return {
         providerRefundId: String(resp?.id ?? resp?.rtrId ?? input.txid),
         status: String(resp?.status ?? 'EM_PROCESSAMENTO'),
       }
+    } catch (error) {
+      throw toEfiGatewayError(error)
+    }
+  }
+
+  async getPixRefund(txid: string, refundId: string): Promise<RefundObservation> {
+    try {
+      const charge = z
+        .object({ pix: z.array(z.object({ endToEndId: z.string().min(1) })).min(1) })
+        .parse(await this.client.detailCharge(txid))
+      const pix = charge.pix[0]
+      if (!pix) throw new EfiGatewayError('Cobrança Pix sem recebimento verificável')
+      const observation = z
+        .object({
+          id: z.string().min(1),
+          status: z.string().min(1),
+          valor: z.string().regex(/^\d+\.\d{2}$/),
+        })
+        .parse(await this.client.getPixRefund(pix.endToEndId, refundId))
+      if (observation.id !== refundId)
+        throw new EfiGatewayError('Identidade da devolução Pix não confere')
+      const [whole = '0', cents = '0'] = observation.valor.split('.')
+      return {
+        providerRefundId: observation.id,
+        status: observation.status,
+        amountInCents: BigInt(whole) * 100n + BigInt(cents),
+      }
+    } catch (error) {
+      throw toEfiGatewayError(error)
+    }
+  }
+
+  async getCardRefund(providerPaymentId: string): Promise<RefundObservation> {
+    try {
+      return readCardRefundObservation(
+        await this.requireCobrancas().detailCharge(providerPaymentId),
+      )
     } catch (error) {
       throw toEfiGatewayError(error)
     }

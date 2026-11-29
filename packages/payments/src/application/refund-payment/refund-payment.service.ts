@@ -1,102 +1,200 @@
+import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import {
   PaymentNotFoundError,
   PaymentNotRefundableError,
   RefundInProgressError,
   RefundNotSupportedError,
 } from '../../domain/payment/payment.errors'
-import type { PaymentGateway, RefundResult } from '../../domain/ports/payment-gateway.port'
+import type { RefundOperation } from '../../domain/payment/refund-operation'
+import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { Logger } from '../../infrastructure/logging/logger'
 import { ConcurrencyConflictError } from '../../infrastructure/persistence/drizzle/concurrency.error'
+import type { PlanChangeCreditService } from '../create-subscription/plan-change-credit.service'
 import { type AdminPaymentView, toAdminPaymentView } from '../mappers/admin-payment-view'
 
-/**
- * Caso de uso de ESTORNO (admin, cross-consumer). Estorna um pagamento PAID via
- * Pix (devolução) ou cartão (refund), marca REFUNDED e emite `payment.refunded`
- * (outbox → entrega ao consumidor p/ revogar acesso). Boleto não tem estorno
- * programático na Efí → erro claro. **Idempotente**: já REFUNDED → no-op.
- *
- * ⚠️ O refund de CARTÃO **não é idempotente** na Efí (`POST /v1/charge/card/
- * :id/refund` — a doc oficial admite devolução duplicada em chamadas repetidas).
- * Por isso o serviço faz um **claim otimista** (save que incrementa a `version`)
- * ANTES de tocar o provedor: dois estornos concorrentes disputam o UPDATE e só o
- * vencedor chama a Efí — o perdedor recebe 409 `REFUND_IN_PROGRESS` (ou a view
- * atual, se o vencedor já concluiu). Pix é idempotente no provedor (id de
- * devolução determinístico), mas o claim unifica o caminho.
- */
+/** Operação integral no agregado Payment; CAS e outbox compartilham a mesma transação. */
 export class RefundPaymentService {
   constructor(
     private readonly payments: PaymentRepository,
     private readonly gateway: PaymentGateway,
     private readonly logger: Logger,
+    private readonly clock: () => Date = () => new Date(),
+    private readonly credits?: PlanChangeCreditService,
   ) {}
 
   async execute(id: string): Promise<AdminPaymentView> {
-    const payment = await this.payments.findById(id)
-    if (!payment) throw new PaymentNotFoundError(id)
-    // Já estornado → devolve a view atual sem chamar o provedor de novo.
+    const payment = await this.load(id)
     if (payment.status === 'REFUNDED') return toAdminPaymentView(payment)
     if (payment.status !== 'PAID') throw new PaymentNotRefundableError(payment.status)
-
-    // Valida método/dados ANTES do claim — um estorno impossível (boleto, dados
-    // faltando) não deve gastar um bump de versão.
-    const method = payment.method.type
-    let doRefund: () => Promise<RefundResult>
-    if (method === 'PIX') {
-      const txid = payment.txid
-      if (!txid) throw new RefundNotSupportedError('Pix sem txid')
-      doRefund = () => this.gateway.refundPixCharge({ txid, amount: payment.amount })
-    } else if (method === 'CREDIT_CARD') {
-      const chargeId = payment.providerPaymentId
-      if (!chargeId) throw new RefundNotSupportedError('cartão sem charge_id')
-      doRefund = () => this.gateway.refundCardCharge(chargeId, payment.amount)
-    } else {
-      throw new RefundNotSupportedError(`método ${method} (boleto não tem estorno programático)`)
+    this.assertSupported(payment)
+    if (
+      payment.planChangeCredit &&
+      !['RESERVED', 'RELEASED'].includes(payment.planChangeCredit.state)
+    )
+      await this.credits?.releaseIfReverted(payment)
+    // Reserva e identidade de execução são uma única gravação. Não existe READY durável.
+    const operation = payment.requestRefund(this.clock())
+    if (!operation) {
+      const existing = payment.refundOperation
+      // Um executor vivo mantém autoridade. UNKNOWN/PENDING só podem ser consultados.
+      if (
+        existing?.state === 'EXECUTING' &&
+        existing.startedAt &&
+        this.clock().getTime() - Date.parse(existing.startedAt) < 120_000
+      )
+        return toAdminPaymentView(payment)
+      return this.reconcile(id)
     }
-
-    // Claim otimista: serializa estornos concorrentes ANTES da chamada externa.
     try {
+      // A execução identificada precisa estar durável ANTES do efeito externo.
       await this.payments.save(payment)
     } catch (error) {
       if (error instanceof ConcurrencyConflictError) return this.resolveRace(id)
       throw error
     }
-
-    const result = await doRefund()
-
-    // O claim incrementou a version no banco, mas a instância em memória ficou
-    // defasada (o `save` não a atualiza) → recarrega antes de marcar REFUNDED.
-    const claimed = await this.payments.findById(id)
-    if (!claimed) throw new PaymentNotFoundError(id)
-    if (claimed.status === 'REFUNDED') return toAdminPaymentView(claimed)
-
-    claimed.refund({ providerRefundId: result.providerRefundId, refundedAt: new Date() })
+    if (!operation.executionId) throw new RefundInProgressError()
+    const authority = (await this.load(id)).refundOperation
+    if (
+      !authority ||
+      authority.id !== operation.id ||
+      authority.executionId !== operation.executionId ||
+      authority.state !== 'EXECUTING' ||
+      !authority.startedAt ||
+      this.clock().getTime() - Date.parse(authority.startedAt) >= 120_000 ||
+      this.clock().getTime() < Date.parse(authority.startedAt)
+    )
+      return this.reconcile(id)
     try {
-      await this.payments.save(claimed)
-    } catch (error) {
-      // Corrida residual entre o claim e este save (raro): se o outro writer já
-      // marcou REFUNDED, é o no-op idempotente; senão propaga.
-      if (error instanceof ConcurrencyConflictError) return this.resolveRace(id)
-      throw error
+      if (operation.method === 'PIX' && operation.txid) {
+        await this.gateway.refundPixCharge({
+          txid: operation.txid,
+          amount: payment.amount,
+          refundId: operation.providerRefundId,
+        })
+      } else if (operation.method === 'CREDIT_CARD' && operation.providerPaymentId) {
+        await this.gateway.refundCardCharge(operation.providerPaymentId, payment.amount)
+      } else {
+        throw new RefundNotSupportedError('fonte financeira persistida incompleta')
+      }
+    } catch {
+      await this.observe(id, operation.executionId, 'UNKNOWN', 'PROVIDER_UNKNOWN')
+      this.logger.error('payment.refund.unknown', { paymentId: id, operationId: operation.id })
+      throw new RefundInProgressError()
     }
-    this.logger.info('payment.refunded', {
-      paymentId: id,
-      method,
-      providerRefundId: result.providerRefundId,
-      providerStatus: result.status,
-    })
-    return toAdminPaymentView(claimed)
+    // HTTP 200/201 confirma a solicitação, nunca a liquidação da devolução.
+    await this.observe(id, operation.executionId, 'PENDING', 'REQUEST_ACCEPTED')
+    return this.reconcile(id)
   }
 
-  /**
-   * Perdeu a corrida do claim/save: recarrega e decide — se o vencedor já marcou
-   * REFUNDED, devolve a view (idempotente); senão o estorno do vencedor ainda
-   * está em andamento → 409 (o operador recarrega em vez de estornar em dobro).
-   */
+  /** Recuperação SOMENTE LEITURA no provedor; não reenvia POST/PUT, nem libera UNKNOWN. */
+  async reconcile(id: string): Promise<AdminPaymentView> {
+    const payment = await this.load(id)
+    if (payment.status === 'REFUNDED') return toAdminPaymentView(payment)
+    const operation = payment.refundOperation
+    if (!operation || operation.state === 'SUCCEEDED' || operation.state === 'REJECTED')
+      return toAdminPaymentView(payment)
+    // Não disputa a resposta de um executor que ainda está dentro do orçamento de rede.
+    if (
+      operation.state === 'EXECUTING' &&
+      operation.startedAt &&
+      this.clock().getTime() - Date.parse(operation.startedAt) < 120_000
+    )
+      return toAdminPaymentView(payment)
+    try {
+      const observation = await this.consult(operation)
+      await this.observe(id, operation.executionId, observation.state, observation.providerStatus)
+      if (observation.state === 'UNKNOWN' && operation.state !== 'UNKNOWN')
+        this.logger.error('payment.refund.unconfirmed', {
+          paymentId: id,
+          operationId: operation.id,
+        })
+    } catch (error) {
+      if (error instanceof ConcurrencyConflictError) return toAdminPaymentView(await this.load(id))
+      await this.observe(id, operation.executionId, 'UNKNOWN', 'PROVIDER_UNKNOWN')
+      this.logger.error('payment.refund.reconciliation_pending', {
+        paymentId: id,
+        operationId: operation.id,
+      })
+    }
+    return toAdminPaymentView(await this.load(id))
+  }
+
+  private async consult(
+    operation: RefundOperation,
+  ): Promise<{ state: 'SUCCEEDED' | 'REJECTED' | 'PENDING' | 'UNKNOWN'; providerStatus: string }> {
+    if (operation.method === 'PIX' && operation.txid) {
+      const result = await this.gateway.getPixRefund(operation.txid, operation.providerRefundId)
+      if (
+        result.providerRefundId !== operation.providerRefundId ||
+        result.amountInCents.toString() !== operation.amountInCents
+      ) {
+        this.logger.error('payment.refund.source_mismatch', {
+          paymentId: operation.paymentId,
+          operationId: operation.id,
+        })
+        return { state: 'UNKNOWN', providerStatus: 'SOURCE_MISMATCH' }
+      }
+      if (result.status === 'DEVOLVIDO')
+        return { state: 'SUCCEEDED', providerStatus: result.status }
+      if (result.status === 'NAO_REALIZADO')
+        return { state: 'REJECTED', providerStatus: result.status }
+      return result.status === 'EM_PROCESSAMENTO'
+        ? { state: 'PENDING', providerStatus: result.status }
+        : { state: 'UNKNOWN', providerStatus: 'UNRECOGNIZED' }
+    }
+    if (operation.method === 'CREDIT_CARD' && operation.providerPaymentId) {
+      const result = await this.gateway.getCardRefund(operation.providerPaymentId)
+      if (
+        result.providerRefundId !== operation.providerPaymentId ||
+        result.amountInCents.toString() !== operation.amountInCents
+      ) {
+        this.logger.error('payment.refund.source_mismatch', {
+          paymentId: operation.paymentId,
+          operationId: operation.id,
+        })
+        return { state: 'UNKNOWN', providerStatus: 'SOURCE_MISMATCH' }
+      }
+      // paid/approved não provam ausência de estorno em voo: jamais autorizam outro POST.
+      return {
+        state:
+          result.status === 'REFUNDED'
+            ? 'SUCCEEDED'
+            : operation.state === 'PENDING'
+              ? 'PENDING'
+              : 'UNKNOWN',
+        providerStatus: result.status,
+      }
+    }
+    return { state: 'UNKNOWN', providerStatus: 'SOURCE_MISSING' }
+  }
+
+  private async observe(
+    id: string,
+    executionId: string,
+    state: 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED',
+    sourceStatus: string,
+  ): Promise<void> {
+    const payment = await this.load(id)
+    if (payment.observeRefund(executionId, state, sourceStatus, this.clock()))
+      await this.payments.save(payment)
+  }
+
+  private async load(id: string): Promise<PaymentAggregate> {
+    const payment = await this.payments.findById(id)
+    if (!payment) throw new PaymentNotFoundError(id)
+    return payment
+  }
+
+  private assertSupported(payment: PaymentAggregate): void {
+    if (payment.method.type === 'PIX' && payment.txid) return
+    if (payment.method.type === 'CREDIT_CARD' && payment.providerPaymentId) return
+    throw new RefundNotSupportedError('boleto ou identificador do provedor ausente')
+  }
+
   private async resolveRace(id: string): Promise<AdminPaymentView> {
-    const reloaded = await this.payments.findById(id)
-    if (!reloaded) throw new PaymentNotFoundError(id)
-    if (reloaded.status === 'REFUNDED') return toAdminPaymentView(reloaded)
+    const payment = await this.load(id)
+    if (payment.status === 'REFUNDED' || payment.refundOperation) return toAdminPaymentView(payment)
     throw new RefundInProgressError()
   }
 }

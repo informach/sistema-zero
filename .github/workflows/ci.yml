@@ -442,20 +442,23 @@ jobs:
           INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
           INSTITUTIONS_TEST_DATABASE_REQUIRED: "1"
 
-      # Revisão dos lotes1–19: bancos separados para locks de mural e fontes Auth.
+      # Revisão dos lotes1–19: bancos separados para locks de mural, fontes Auth e claims.
       # O teste geral sem essas URLs não comprova SQL e concorrência.
       - name: Criar bancos descartáveis da revisão Famílias e Escolas
         run: |
           PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE auth_review_ci"
           PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE hub_review_ci"
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE funnel_extra_review_ci"
 
-      - name: Fontes institucionais e moderação no PostgreSQL
+      - name: Fontes institucionais, moderação e perfis extras no PostgreSQL
         run: |
           bun test --cwd packages/auth tests/db/institution-links.test.ts
           bun test --cwd packages/hub tests/db/moderation-wall-races.test.ts
+          bun test --cwd packages/funnel tests/integration/extra-profile-slots-postgres.test.ts
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/auth_review_ci
           HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
 
       - name: Migração do preço anual (Postgres isolado)
         working-directory: packages/catalog

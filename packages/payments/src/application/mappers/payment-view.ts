@@ -46,7 +46,19 @@ export function toPaymentView(payment: PaymentAggregate): PaymentView {
     amountInCents: payment.amount.amountInCents.toString(),
     currency: payment.amount.currency,
     description: payment.description,
-    metadata: payment.metadata,
+    // A operação financeira reservada é um DTO explícito somente no painel admin.
+    metadata: Object.fromEntries(
+      Object.entries(payment.metadata).filter(
+        ([key]) =>
+          ![
+            'refundOperation',
+            'refundOperationHistory',
+            'planChangeCredit',
+            'planChangeCreditHistory',
+            'planChangeCreditSource',
+          ].includes(key),
+      ),
+    ),
     createdAt: payment.createdAt.toISOString(),
     paidAt: payment.paidAt ? payment.paidAt.toISOString() : null,
   }

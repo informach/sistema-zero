@@ -678,7 +678,8 @@ export class InstitutionEnrollmentService {
       if (!e || e.status === 'aguardando_pagamento' || e.status === 'aguardando_crianca')
         throw new EnrollmentNotFoundError()
       if (e.status === 'encerrada' && e.endedAt) {
-        await this.deps.identity.synchronizeEntity('enrollment', e.id)
+        const resumed = await this.deps.identity.synchronizeEntity('enrollment', e.id)
+        if (resumed && opts.clinic) await this.deps.syncMural?.(institutionId)
         return { enrollmentId: e.id, endedAt: e.endedAt }
       }
       if (e.status !== 'confirmada')
@@ -686,14 +687,21 @@ export class InstitutionEnrollmentService {
 
       const finished = await tenant.endByInstitution(e.id, this.clock())
       if (!finished) continue
+      // A retirada canônica já ocorreu; a trilha conserva quem pediu mesmo se a RPC falhar.
+      this.deps.logger.info('institutions.enrollment.ended_by_institution', {
+        ...log,
+        identitySync: 'pending',
+      })
       await this.deps.identity.synchronizeEntity('enrollment', e.id)
-      this.deps.logger.info('institutions.enrollment.ended_by_institution', log)
       if (opts.clinic) await this.deps.syncMural?.(institutionId)
       return { enrollmentId: finished.id, endedAt: finished.endedAt ?? this.clock().toISOString() }
     }
     const last = await tenant.findInSpace(enrollmentId)
-    if (last?.status === 'encerrada' && last.endedAt)
+    if (last?.status === 'encerrada' && last.endedAt) {
+      const resumed = await this.deps.identity.synchronizeEntity('enrollment', last.id)
+      if (resumed && opts.clinic) await this.deps.syncMural?.(institutionId)
       return { enrollmentId: last.id, endedAt: last.endedAt }
+    }
     throw new EnrollmentUnavailableError(ENROLLMENT_ALREADY_ENDED_MESSAGE)
   }
 

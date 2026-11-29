@@ -489,7 +489,7 @@ describe('escolher quem atende (regra adotada 96)', () => {
 })
 
 describe('tirar do espaço (regra adotada 97)', () => {
-  test('o vínculo do auth antes; 5xx → 502 e nada muda; `instituicao`; o mural; repetir', async () => {
+  test('retirada durável, falha da RPC versionada visível, retomada e mural sem duplicar', async () => {
     const c = await clinicInUse()
     const actor = c.asSilvia.kind === 'member' ? c.asSilvia.actor : null
     if (!actor) throw new Error('membro')
@@ -500,15 +500,39 @@ describe('tirar do espaço (regra adotada 97)', () => {
     expect(failed).toBeInstanceOf(UpstreamUnavailableError)
     expect(c.area.enrollments.rows.find((row) => row.id === kid.id)?.status).toBe('confirmada')
     c.gateway.down = false
-    // O vínculo confere, mas o encerrar do vínculo `aluno` no auth falha: 502 e nada muda.
-    const endLink = c.gateway.endLink.bind(c.gateway)
-    c.gateway.endLink = async () => ({ status: 503, body: null })
+    // A coordenação confere, mas a entrega do tombstone do aluno falha de verdade.
+    const applyIdentitySource = c.gateway.applyIdentitySource.bind(c.gateway)
+    let failedDeliveries = 0
+    c.gateway.applyIdentitySource = async (command) => {
+      if (command.state === 'ended' && command.scope.subjectId === kid.profileId) {
+        failedDeliveries++
+        return { status: 503, body: { error: { code: 'AUTH_UNAVAILABLE' } } }
+      }
+      return applyIdentitySource(command)
+    }
     expect(await rejects(c.service.endEnrollment(c.clinic, kid.id, actor))).toBeInstanceOf(
       UpstreamUnavailableError,
     )
-    expect(c.area.enrollments.rows.find((row) => row.id === kid.id)?.status).toBe('confirmada')
+    expect(failedDeliveries).toBe(1)
+    const pending = c.area.enrollments.rows.find((row) => row.id === kid.id)
+    expect(pending).toMatchObject({
+      status: 'encerrada',
+      endedBy: 'instituicao',
+      muralConsentAt: null,
+    })
+    const source = [...(c.area.enrollments.identity?.rows.values() ?? [])].find(
+      (row) => row.entityId === kid.id,
+    )
+    expect(source?.state).toBe('ended')
+    expect(source!.acknowledgedVersion).toBeLessThan(source!.version)
+    expect(c.area.enrollments.identity?.failures.at(-1)?.status).toBe(503)
     expect(c.syncs).toEqual([])
-    c.gateway.endLink = endLink
+    // O ramo já encerrada também precisa propagar a pendência, em vez de fingir sucesso.
+    expect(await rejects(c.service.endEnrollment(c.clinic, kid.id, actor))).toBeInstanceOf(
+      UpstreamUnavailableError,
+    )
+    expect(failedDeliveries).toBe(2)
+    c.gateway.applyIdentitySource = applyIdentitySource
     const ended = await c.service.endEnrollment(c.clinic, kid.id, actor)
     const stored = c.area.enrollments.rows.find((row) => row.id === kid.id)
     expect(stored).toMatchObject({
@@ -517,14 +541,16 @@ describe('tirar do espaço (regra adotada 97)', () => {
       muralConsentAt: null,
     })
     expect(ended).toEqual({ enrollmentId: kid.id, endedAt: stored?.endedAt as string })
-    // O vínculo `aluno` foi encerrado ANTES de gravar.
+    // O recibo confirma o tombstone da fonte já retirada no banco.
     expect(c.gateway.links.get(kid.authLinkId as string)?.ended).toBe(true)
     // A criança autorizada sai do mural da clínica: o pedido e o empurrão depois do commit.
     expect(c.syncs).toEqual([c.clinic])
+    expect(source!.acknowledgedVersion).toBe(source!.version)
     // Repetir devolve igual, sem chamar o auth de novo.
     const ends = c.gateway.ends.length
     expect(await c.service.endEnrollment(c.clinic, kid.id, actor)).toEqual(ended)
     expect(c.gateway.ends.length).toBe(ends)
+    expect(c.syncs).toEqual([c.clinic])
     // A cortesia daquela inscrição deixa de renovar (a régua do lote 16 lê a situação).
     expect(
       courtesyNoRenewalReason({

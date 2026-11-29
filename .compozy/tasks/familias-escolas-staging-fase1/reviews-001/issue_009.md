@@ -45,3 +45,26 @@ Achado herdado da main, não introduzido pelos lotes, mas afeta integridade fina
 - Sessão raiz comprovou red inicial: 3 falhas. Primeira rodada coordenada após correção: 8 testes novos / 25 asserts; 10 regressões de estorno / 26 asserts; 2 entradas reservadas / 7 asserts; 3 SQL / 12 asserts, todos sem falha.
 - Após revisão independente, árvore recebeu parser estrito, UI de refresh/polling e cursor batch 1. Os resultados anteriores não encerram essas mudanças: repetir `refund-operation-review009.test.ts` (agora 10 casos), `refund-payment.test.ts`, `refund-observation.test.ts`, entradas `review009`, SQL `outbox-atomicity.test.ts -t review009` e `admin/tests/refund-confirmation.test.tsx`.
 - Nenhum teste/typecheck/build foi executado pelo agente; apenas formatação/imports em arquivos próprios, coordenando execuções e geração com a sessão raiz. Nenhuma API real de pagamento foi chamada. Status permanece `valid` até provas atuais e gates finais; nenhum commit/push.
+
+
+### Prova coordenada posterior (sessão raiz)
+
+Após parser estrito, cursor e refresh: 10 regressões novas / 33 asserts, 10 de refund / 26,
+3 de parser / 4, 3 SQL / 13 (inclui batch 1 em dois ticks), Admin 1 / 6,
+21 Efí gateway, 15 client, 21 process, 27 subscription e 27 aggregate, todos sem falha.
+Duas entradas reservadas também verdes em arquivos completos. Correção de conservação
+com crédito de troca foi registrada separadamente em issue_011; não se declara encerrada
+esta revisão antes de validar a integração atual e os gates globais. Nenhuma API real de dinheiro.
+
+
+### Verificação final após integração com a issue011
+
+Sessão raiz confirmou, na árvore financeira congelada: 10 casos de estorno durável /
+33 asserts (`final-009-after011.log`), 8 de primeira cobrança / 54
+(`final-first-charge-after011.log`), Admin 2 / 12 (`final-009-011-admin-closed.log`)
+e arquivo SQL completo 16 / 70 (`final-financial-sql-all.log`), todos sem falha.
+Crédito/troca 21 / 70 e Funnel completo 40 / 281 também verdes nesta integração.
+Logs em `C:/Users/tocha/projects/sistema-zero/.tmp/review-19-lotes/testes/`.
+Mantém escopo de estorno integral durável e origem herdada; a conservação da captura
+com crédito é documentada separadamente na issue011. Código congelado; status `valid`
+enquanto revisão/gates globais estão pendentes. Não representa resultado de CI/build/deploy.

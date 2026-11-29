@@ -1229,6 +1229,8 @@ export const PAYMENT_METHOD_LABELS: Record<string, string> = {
 }
 
 export interface PaymentView {
+  /** Versão retornada pela leitura admin, para não sobrescrever confirmação nova por GET antigo. */
+  version?: number
   id: string
   consumerId: string
   status: string
@@ -1254,6 +1256,20 @@ export interface PaymentView {
   customer: { name: string; email: string; document: string; phone: string | null } | null
   refundedAt: string | null
   providerRefundId: string | null
+  /** Ausente no serviço anterior. O pagamento só vira REFUNDED após confirmação financeira. */
+  planChangeCredit?: {
+    changeId: string
+    targetSubscriptionId: string
+    amountInCents: string
+    state: 'RESERVED' | 'EXECUTING' | 'UNKNOWN' | 'APPLIED' | 'RELEASED'
+  } | null
+  refundOperation?: {
+    id: string
+    state: 'EXECUTING' | 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED'
+    requestedAt: string
+    observedAt: string | null
+    completedAt: string | null
+  } | null
 }
 
 /** Janela de garantia da oferta comprada (resolvida no BFF: metadata.offerId → catálogo). */

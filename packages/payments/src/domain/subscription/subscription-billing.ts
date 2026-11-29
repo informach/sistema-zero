@@ -17,6 +17,8 @@ export interface SubscriptionPaidCycleView {
   paidAt: string | null
 }
 export interface SubscriptionBillingView {
+  /** Projeção de leitura; a autoridade financeira é o CAS do Payment de origem. */
+  fundingBusy?: boolean
   nextExecution: string | null
   scheduleObservedAt: string | null
   paidPeriod: BillingPeriod | null
