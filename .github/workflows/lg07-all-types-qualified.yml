@@ -1,4 +1,4 @@
-name: LG07 all-package type qualification
+name: LG07 tipos dos consumidores novos de staging
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 jobs:
-  all-package-types:
+  changed-consumer-types:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -17,15 +17,13 @@ jobs:
         group:
           - 0
           - 1
-          - 2
-          - 3
     env:
       NODE_OPTIONS: --max-old-space-size=8192
       TYPECHECK_GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2
+          ref: 53c465612ee05e99210efdec484ad94c05be6c88
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -34,47 +32,22 @@ jobs:
         with:
           node-version: "24"
       - run: bun install --frozen-lockfile
-      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix
-          packages/studio-runtime/runtime
-      - name: Run every package typecheck script in four independent sequential groups
-        run: >
+      - name: Checar somente os seis pacotes alterados na integração mais nova
+        run: |
           node --input-type=module <<'LG07_TYPES_JS'
-
-          import { readdirSync, readFileSync } from 'node:fs';
-
-          import { spawnSync } from 'node:child_process';
-
-          const group = Number(process.env.TYPECHECK_GROUP);
-
-          const packages = readdirSync('packages').sort().flatMap(directory => {
-            try {
-              const manifest = JSON.parse(readFileSync('packages/' + directory + '/package.json', 'utf8'));
-              return manifest.scripts?.typecheck ? [{ directory, name: manifest.name }] : [];
-            } catch { return []; }
-          });
-
-          if (!packages.length || !Number.isInteger(group) || group < 0 || group
-          > 3) throw Error('Invalid package inventory/group');
-
-          const selected = packages.filter((_, index) => index % 4 === group);
-
-          console.log(JSON.stringify({ source:
-          '6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2', totalPackages:
-          packages.length, group, selected: selected.map(item => item.name) }));
-
-          const failures = [];
-
-          for (const item of selected) {
-            console.log('::group::Typecheck ' + item.name);
-            const result = spawnSync('bun', ['run', '--cwd', 'packages/' + item.directory, 'typecheck'], { stdio: 'inherit', env: process.env });
-            console.log('::endgroup::');
-            if (result.status !== 0) failures.push({ name: item.name, status: result.status, error: String(result.error ?? '') });
-          }
-
-          console.log(JSON.stringify({ group, packagesChecked: selected.length,
-          failures }));
-
-          if (failures.length) process.exit(1);
+          import {readFileSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const source='53c465612ee05e99210efdec484ad94c05be6c88';
+          const group=Number(process.env.TYPECHECK_GROUP);
+          if(!Number.isInteger(group)||group<0||group>1)throw Error('Invalid group');
+          const directories=['members','admin','core','institutions','api-gateway','member-shell'];
+          const inventory=directories.map(directory=>{const manifest=JSON.parse(readFileSync('packages/'+directory+'/package.json','utf8'));if(!manifest.scripts?.typecheck)throw Error('Missing canonical typecheck '+directory);return{directory,name:manifest.name};});
+          const selected=inventory.filter((_,index)=>index%2===group);
+          console.log(JSON.stringify({source,scope:'Six changed consumers only',totalSelectedPackages:inventory.length,group,selected:selected.map(x=>x.name),fullCanonicalCiStillRequired:true,localHeavyExecution:false}));
+          const failures=[];
+          for(const item of selected){console.log('::group::Typecheck '+item.name);const args=['run','--cwd','packages/'+item.directory,'typecheck'];const result=item.directory==='members'?spawnSync('/usr/bin/time',['-v','bun',...args],{stdio:'inherit',env:process.env}):spawnSync('bun',args,{stdio:'inherit',env:process.env});console.log('::endgroup::');if(result.status!==0)failures.push({name:item.name,status:result.status,error:String(result.error??'')});}
+          console.log(JSON.stringify({source,group,packagesChecked:selected.length,failures}));
+          if(failures.length)process.exit(1);
 
           LG07_TYPES_JS
       - name: Preserve exact tracked source
