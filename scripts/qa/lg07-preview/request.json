@@ -41,13 +41,25 @@
     "completedMoldaConsumersAndTypes": 46265669279,
     "institutionsAndFunnel": 46262650629,
     "publicModuleBoundary": 46262974560,
-    "artSlots": 46270468331,
+    "artSlots": 46280070776,
     "contentConsistency": 46270940283,
     "originalServicesPrepared": 46271617889,
     "allServiceFirst45": 46271617889,
     "allServiceRemaining3": 46273293958,
     "exactCanonicalDatabases": 46277608269,
-    "allPackageTypes": 46278048051,
-    "hubAndMembersMeasurement": 46279331976
+    "hubAndMembersMeasurement": 46279331976,
+    "currentCourseContracts": 46280150461,
+    "membersExactCanonicalHeap": 46279875909
+  },
+  "directedTypeProof": {
+    "initialRun": 46278048051,
+    "initialConclusion": "failure",
+    "initialPassedScripts": 50,
+    "hubFixRun": 46279331976,
+    "hubFixPassed": true,
+    "membersExact8GiBRun": 46279875909,
+    "membersExact8GiBPassed": true,
+    "all52ScriptsProvenAcrossSeparateRuns": true,
+    "fullCanonicalCiStillRequired": true
   }
 }
