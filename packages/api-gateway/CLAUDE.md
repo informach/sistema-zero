@@ -1,5 +1,32 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Instituições: pessoas, convite e o consumidor `institutions` (28/11/2026, Famílias e Escolas, lote 11)
+
+Tudo no módulo opcional `institutions-routes.ts`: só existe com `INSTITUTIONS_URL` (sem ela, nem
+rota, nem consumidor, nem as rotas internas do auth; `tests/unit/institutions-config.test.ts`
+confere na config real). Contrato: `docs/familias-e-escolas/contratos/lote-11-api.md`.
+- Equipe: `institutions-admin-people-list` (GET `…/:id/people`, `TEAM_ROLES`) e
+  `institutions-admin-invitations-{create,resend,revoke}` (POST `…/:id/invitations`,
+  `…/:invitationId/resend`, `…/:invitationId/revoke`; `TEAM_ADMIN_ROLES`, `audit: {}`, 16 KB).
+- Quem foi convidado: `institutions-invitation-lookup` (POST `/institutions/invitations/lookup`
+  `{token}`, `public`, 4 KB, 20/min por IP, com o `x-internal-token`; o token vai no corpo porque o
+  `gateway.access` grava o caminho, e a antiga GET `/:token` não existe mais) e
+  `institutions-invitation-accept` (POST `/institutions/invitations/accept`, JWT de conta ativa sem
+  papel, 4 KB, 10/min por principal, `audit: {}`: o aceite dá acesso ao espaço de uma instituição).
+  O Kids não alcança nenhuma das duas (`kidsMayAccess` não libera `/institutions/*`); o serviço
+  recusa a sessão de perfil, a do Kids e a de suporte pelos cabeçalhos.
+- Rotas internas do auth: `auth-internal-institution-links-{save,end,check}` (POST
+  `/auth/internal/institution-links`, POST `…/:id/end`, GET `…/check`), HMAC com
+  `allowedConsumers: ['institutions']` e o `authInternalTransforms` (passado pelo
+  `gateway.config.ts` no 4º argumento de `institutionsGatewayFromEnv`), 4 KB, 120/min.
+- Consumidor HMAC `institutions` (`INSTITUTIONS_HMAC_SECRET`, o MESMO do serviço;
+  `INSTITUTIONS_ALLOWED_CIDRS` opcional, aberto por padrão como o referrals): opcional também em
+  produção, fora do `PROD_REQUIRED_SECRETS`; ausente ou curto (<16) desliga só o consumidor, com
+  aviso. ⚠️ Diferente do referrals, tem `allowedRouteIds` (`INSTITUTIONS_CONSUMER_ROUTE_IDS`): só
+  as três rotas de vínculo e o `messaging-send`; sem isso ele alcançaria toda rota HMAC sem
+  `allowedConsumers` (ensure-buyer, password-tokens). O `messaging-send` continua sem
+  `allowedConsumers` (nada mudou nele).
+
 ## Vínculos com instituições no cabeçalho (28/11/2026, Famílias e Escolas, lote 10)
 
 Cabeçalho de identidade novo `x-auth-institutions` (`IDENTITY_HEADERS.institutions`, o nome é o
@@ -10,8 +37,8 @@ Cabeçalho de identidade novo `x-auth-institutions` (`IDENTITY_HEADERS.instituti
 (`formatInstitutionLinksHeader`). Vale também para o aluno do Kids (não há lista separada de
 cabeçalhos para a sessão Kids: `KIDS_IDENTITY_HEADERS` só dá nome aos dois do contexto); o mural da
 escola (lote 17) usa o vínculo da criança. Chamada HMAC não tem usuário, logo não tem o cabeçalho.
-⚠️ As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) ainda NÃO estão na
-config: entram no lote 11 com o consumidor `institutions`. Teste:
+As rotas internas de vínculo do auth (`/auth/internal/institution-links*`) entraram no lote 11,
+no módulo opcional das instituições, com o consumidor `institutions` (seção acima). Teste:
 `tests/unit/institution-links-header.test.ts`.
 
 ## Instituições (28/11/2026, Famílias e Escolas)

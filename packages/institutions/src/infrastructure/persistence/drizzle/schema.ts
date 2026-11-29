@@ -92,7 +92,11 @@ export const institutionCodes = institutionsSchema.table(
 
 /**
  * Convite para trabalhar na instituição. O token só existe no e-mail: aqui fica o hash (SHA-256,
- * hex). Um convite pendente por e-mail em cada instituição.
+ * hex). Estados: `pending` (enviado; vencido é `pending` com o prazo no passado), `accepted` (a
+ * pessoa aceitou e o vínculo existe no auth), `revoked` (cancelado antes do aceite) e `ended`
+ * (aceito e depois retirado; o vínculo no auth foi encerrado antes). Lote 11: no máximo um convite
+ * ABERTO (pendente ou aceito) por e-mail em cada instituição; o aceito guarda a conta, o nome do
+ * aceite e o id do vínculo no auth (para encerrar ao retirar).
  */
 export const invitations = institutionsSchema.table(
   'invitations',
@@ -104,29 +108,45 @@ export const invitations = institutionsSchema.table(
     email: varchar({ length: 254 }).notNull(),
     role: text().$type<InstitutionStaffRole>().notNull(),
     tokenHash: varchar({ length: 64 }).notNull(),
-    status: text().$type<'pending' | 'accepted' | 'revoked'>().notNull().default('pending'),
+    status: text()
+      .$type<'pending' | 'accepted' | 'revoked' | 'ended'>()
+      .notNull()
+      .default('pending'),
     invitedBy: uuid().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     expiresAt: timestamp({ withTimezone: true }).notNull(),
     acceptedAt: timestamp({ withTimezone: true }),
     acceptedUserId: uuid(),
+    /** O nome da conta no aceite (retrato daquele momento; a conta pode mudar de nome depois). */
+    acceptedName: varchar({ length: 160 }),
+    /** O vínculo gravado no auth no aceite (`auth.institution_links.id`). */
+    authLinkId: uuid(),
+    /** Quando a pessoa foi retirada da instituição. */
+    endedAt: timestamp({ withTimezone: true }),
   },
   (t) => [
     uniqueIndex('invitations_token_hash_uq').on(t.tokenHash),
-    uniqueIndex('invitations_pending_email_uq')
+    uniqueIndex('invitations_open_email_uq')
       .on(t.institutionId, t.email)
-      .where(sql`${t.status} = 'pending'`),
+      .where(sql`${t.status} in ('pending','accepted')`),
     index('invitations_institution_idx').on(t.institutionId, t.createdAt),
     check(
       'invitations_role_check',
       sql`${t.role} in ('gestao','coordenacao','professor','profissional')`,
     ),
-    check('invitations_status_check', sql`${t.status} in ('pending','accepted','revoked')`),
+    check('invitations_status_check', sql`${t.status} in ('pending','accepted','revoked','ended')`),
     check(
       'invitations_email_check',
       sql`${t.email} = lower(${t.email}) and position('@' in ${t.email}) > 1`,
     ),
     check('invitations_token_hash_check', sql`${t.tokenHash} ~ '^[0-9a-f]{64}$'`),
+    // Aceito ou retirado sempre diz quem aceitou, quando e qual vínculo encerrar.
+    check(
+      'invitations_accepted_check',
+      sql`${t.status} not in ('accepted','ended') or (${t.acceptedAt} is not null and ${t.acceptedUserId} is not null and ${t.authLinkId} is not null)`,
+    ),
+    // A data da retirada existe só no retirado.
+    check('invitations_ended_check', sql`(${t.status} = 'ended') = (${t.endedAt} is not null)`),
   ],
 )
 

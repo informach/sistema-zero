@@ -2148,6 +2148,42 @@ export const seeds = [
       footerNote: 'Você recebeu este e-mail porque abriu um chamado na Ajuda do Sistema Zero.',
     }),
   },
+  // Convite para a equipe de uma instituição (Famílias e Escolas, lote 11, 28/11/2026). Enviado
+  // pelo serviço `institutions` (consumer HMAC `institutions`) ao convidar e ao reenviar.
+  // CONTRATO de variáveis (docs/familias-e-escolas/contratos/lote-11-api.md): `instituicao`
+  // (nome), `papel` (rótulo do papel: Gestão, Coordenação, Professor, Profissional) e `link`
+  // (`<COMMUNITY_URL>/convite/instituicao?token=`). Sem artigo antes do nome da instituição
+  // ("Colégio" e "Escola" pedem artigos diferentes). O prazo de 14 dias é o do core.
+  {
+    key: 'institutions-staff-invite',
+    channel: 'email' as const,
+    name: 'Convite para a equipe de uma instituição (e-mail)',
+    subject: '{{instituicao}} convidou você para o Sistema Zero',
+    variables: ['instituicao', 'papel', 'link'],
+    body: emailLayout({
+      preheader: 'Aceite com a conta que você já tem ou crie uma. O convite vale por 14 dias.',
+      title: '{{instituicao}} convidou você',
+      content: [
+        p(
+          '<strong>{{instituicao}}</strong> convidou você para fazer parte da equipe dela no <strong>Sistema Zero</strong>.',
+        ),
+        p(
+          'Pela plataforma, você vai acompanhar as crianças que aprendem a criar jogos com a instituição. O seu papel na equipe: <strong>{{papel}}</strong>.',
+        ),
+        p(
+          'Para aceitar, entre com a conta que você já tem no Sistema Zero. Se ainda não tem, crie uma pelo mesmo botão. Use este e-mail nos dois casos.',
+        ),
+        ctaButton('Aceitar o convite', '{{link}}'),
+        divider,
+        small(
+          'O convite vale por 14 dias. Se não esperava por ele, pode ignorar este e-mail: sem o aceite, nada muda na sua conta.',
+        ),
+        fallbackLink('{{link}}'),
+      ].join('\n'),
+      footerNote:
+        'Você recebeu este e-mail porque {{instituicao}} convidou este endereço para a equipe dela no Sistema Zero.',
+    }),
+  },
 ]
 
 // ── Upsert ────────────────────────────────────────────────────────────────────

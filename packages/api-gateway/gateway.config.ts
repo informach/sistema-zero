@@ -5590,11 +5590,16 @@ if (ARQUIPELAGO_URL) {
 }
 // Instituições (@sistemazero/institutions), só no staging por enquanto. SEM default de propósito:
 // sem INSTITUTIONS_URL o serviço e as rotas não existem e a config segue idêntica (a produção não
-// tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço.
-const institutions = institutionsGatewayFromEnv(process.env, sharedResilience)
+// tem a variável). O token interno DEVE bater com o INTERNAL_API_TOKEN do serviço. Lote 11: o
+// consumidor HMAC `institutions` (INSTITUTIONS_HMAC_SECRET, o MESMO do serviço; opcional, fora do
+// PROD_REQUIRED_SECRETS) e as rotas internas de vínculo do auth, com o token interno do auth.
+const institutions = institutionsGatewayFromEnv(process.env, sharedResilience, console.warn, {
+  authTransforms: authInternalTransforms,
+})
 if (institutions) {
   config.services.institutions = institutions.service
   config.routes.push(...institutions.routes)
+  if (institutions.consumer) config.consumers?.push(institutions.consumer)
 }
 
 export default config

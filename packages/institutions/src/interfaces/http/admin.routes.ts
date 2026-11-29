@@ -5,6 +5,7 @@ import {
 } from '@sistemazero/core/institutions'
 import { Elysia, t } from 'elysia'
 import type { InstitutionAdminService } from '../../application/institution-admin.service'
+import type { InstitutionPeopleService } from '../../application/institution-people.service'
 import { assertInternalCaller, requireTeam, staffActor } from './auth'
 
 const kind = t.Union(INSTITUTION_KINDS.map((k) => t.Literal(k)))
@@ -14,8 +15,15 @@ const contractModes = t.Array(t.Union(INSTITUTION_CONTRACT_MODES.map((m) => t.Li
   maxItems: INSTITUTION_CONTRACT_MODES.length,
 })
 const idParams = t.Object({ id: t.String({ format: 'uuid' }) })
+const invitationParams = t.Object({
+  id: t.String({ format: 'uuid' }),
+  invitationId: t.String({ format: 'uuid' }),
+})
 
-/** A entrada no espaço é da equipe inteira; o resto que grava é só de admin. */
+/**
+ * A entrada no espaço é da equipe inteira; o resto que grava é só de admin (convidar, reenviar,
+ * cancelar e retirar pessoas também).
+ */
 function needsAdmin(request: Request): boolean {
   if (request.method === 'GET' || request.method === 'HEAD') return false
   return !new URL(request.url).pathname.endsWith('/entries')
@@ -24,9 +32,11 @@ function needsAdmin(request: Request): boolean {
 /**
  * Rotas da equipe do Sistema Zero (Admin, grupo Instituições). Chegam pelo gateway: JWT e papéis
  * lá; aqui a prova de origem (`x-internal-token`) e a defesa em profundidade dos cabeçalhos.
+ * Pessoas e convites (lote 11): contrato em docs/familias-e-escolas/contratos/lote-11-api.md.
  */
 export function adminRoutes(deps: {
   service: InstitutionAdminService
+  people: InstitutionPeopleService
   requireAdminEnabled: boolean
   internalToken?: string
 }) {
@@ -100,5 +110,48 @@ export function adminRoutes(deps: {
         return { entry }
       },
       { params: idParams, body: t.Object({ reason: t.String({ maxLength: 1000 }) }) },
+    )
+    .get('/:id/people', async ({ params }) => ({ people: await deps.people.people(params.id) }), {
+      params: idParams,
+    })
+    .post(
+      '/:id/invitations',
+      async ({ params, body, headers, set }) => {
+        const result = await deps.people.invite(
+          params.id,
+          body,
+          staffActor(headers, deps.requireAdminEnabled),
+        )
+        set.status = 201
+        return result
+      },
+      {
+        params: idParams,
+        body: t.Object({
+          email: t.String({ minLength: 3, maxLength: 320 }),
+          // Papel conferido no serviço contra o tipo da instituição (frase da regra no 400).
+          role: t.String({ minLength: 1, maxLength: 32 }),
+        }),
+      },
+    )
+    .post(
+      '/:id/invitations/:invitationId/resend',
+      async ({ params, headers }) =>
+        deps.people.resend(
+          params.id,
+          params.invitationId,
+          staffActor(headers, deps.requireAdminEnabled),
+        ),
+      { params: invitationParams },
+    )
+    .post(
+      '/:id/invitations/:invitationId/revoke',
+      async ({ params, headers }) =>
+        deps.people.revoke(
+          params.id,
+          params.invitationId,
+          staffActor(headers, deps.requireAdminEnabled),
+        ),
+      { params: invitationParams },
     )
 }
