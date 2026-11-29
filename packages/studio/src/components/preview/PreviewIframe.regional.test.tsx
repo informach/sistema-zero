@@ -167,7 +167,11 @@ describe('casca no perfil conectado', () => {
       useProjectStore.setState({
         project: {
           ...createEmptyProject('lg07-empty-' + scope.namespace, 'LG07'),
-          files: { 'index.html': '<p>LG07 documento validado</p>', 'style.css': '', 'script.js': '' },
+          files: {
+            'index.html': '<p>LG07 documento validado</p>',
+            'style.css': '',
+            'script.js': '',
+          },
         },
         isDirty: false,
         saveError: null,
@@ -179,26 +183,38 @@ describe('casca no perfil conectado', () => {
   for (const manifest of [gameTwoDManifest, gameKitManifest])
     it(manifest.id + ': leva a projeção admitida à casca com o perfil real', async () => {
       useProjectStore.setState({
-        project: regionalProject(manifest, [material]), isDirty: false, saveError: null,
+        project: regionalProject(manifest, [material]),
+        isDirty: false,
+        saveError: null,
       })
       const documents = showShell(getProjectStorageScope('lg07-regional-' + manifest.id))
-      await waitFor(() => {
-        expect(documents.at(-1)).toContain('_pintaRegionFactory')
-        expect(documents.at(-1)).toContain(material.dataUrl)
-        expect(documents.at(-1)).toContain(btoa('window.PROGRAMA_DA_CRIANCA = "continua";'))
-      }, { timeout: 8000 })
+      await waitFor(
+        () => {
+          expect(documents.at(-1)).toContain('_pintaRegionFactory')
+          expect(documents.at(-1)).toContain(material.dataUrl)
+          expect(documents.at(-1)).toContain(btoa('window.PROGRAMA_DA_CRIANCA = "continua";'))
+        },
+        { timeout: 8000 },
+      )
       expect(screen.queryByRole('alert')).toBeNull()
     })
 
   it('não envia material corrompido à casca', async () => {
     const corrupt: typeof material = {
-      ...material, regional: { ...material.regional, sha256: '0'.repeat(64) },
+      ...material,
+      regional: { ...material.regional, sha256: '0'.repeat(64) },
     }
     useProjectStore.setState({
-      project: regionalProject(gameTwoDManifest, [corrupt]), isDirty: false, saveError: null,
+      project: regionalProject(gameTwoDManifest, [corrupt]),
+      isDirty: false,
+      saveError: null,
     })
     const documents = showShell(getProjectStorageScope('lg07-corrupt'))
     expect(await screen.findByRole('alert', undefined, { timeout: 8000 })).toBeTruthy()
-    expect(documents.some((doc) => doc.includes(material.dataUrl) || doc.includes('_pintaRegionFactory'))).toBe(false)
+    expect(
+      documents.some(
+        (doc) => doc.includes(material.dataUrl) || doc.includes('_pintaRegionFactory'),
+      ),
+    ).toBe(false)
   })
 })
