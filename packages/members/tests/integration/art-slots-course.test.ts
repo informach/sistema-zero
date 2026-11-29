@@ -327,3 +327,65 @@ describe('vaga de arte: review de 29/10/2026', () => {
     expect(JSON.stringify(await readJson(res))).toContain('Um mapa não vira imagem do jogo')
   })
 })
+
+describe('vaga de arte preenchida por um modelo 3D do Molda (29/11/2026)', () => {
+  const molda = (name: string) => ({
+    kind: 'molda',
+    start: { kind: 'empty' },
+    modelName: name,
+    artSlot: { name },
+  })
+  const modelo3d = (name: string) => ({
+    id: name,
+    name,
+    kind: 'model3d',
+    source: 'upload',
+    dataUrl: 'data:model/gltf-binary;base64,Z2xURg==',
+  })
+  const jogo3d = (artSlots: { name: string; mode: 'add' | 'replace' }[]) => ({
+    ...estudio(artSlots),
+    initialProject: {
+      ...estudio(artSlots).initialProject,
+      assets: [imagem('farol'), modelo3d('nave')],
+    },
+  })
+
+  test('o modelo numa aula e o jogo que o importa nos materiais na seguinte passam', async () => {
+    const { app } = buildApp()
+    const { aulas } = await curso(app)
+    expect((await publicar(app, aulas[0].id, molda('minha-nave'))).status).toBe(200)
+    expect(
+      (await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'add' }]))).status,
+    ).toBe(200)
+  })
+
+  test('trocar uma imagem pelo modelo, colidir com um modelo do jogo ou vir depois → 409', async () => {
+    const { app } = buildApp()
+    const { aulas } = await curso(app)
+    await publicar(app, aulas[0].id, molda('minha-nave'))
+    expect(
+      await conflito(
+        await publicar(app, aulas[1].id, jogo3d([{ name: 'minha-nave', mode: 'replace' }])),
+      ),
+    ).toContain('Um modelo 3D entra nos materiais do jogo')
+
+    await publicar(app, aulas[0].id, molda('nave'))
+    expect(
+      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'nave', mode: 'add' }]))),
+    ).toContain('já tem um modelo 3D chamado "nave"')
+
+    await publicar(app, aulas[2].id, molda('foguete'))
+    expect(
+      await conflito(await publicar(app, aulas[1].id, jogo3d([{ name: 'foguete', mode: 'add' }]))),
+    ).toContain('O modelo 3D precisa vir antes do jogo')
+  })
+
+  test('um desenho e um modelo não preenchem a mesma vaga', async () => {
+    const { app } = buildApp()
+    const { aulas } = await curso(app)
+    await publicar(app, aulas[0].id, pinta({ name: 'minha-chave' }))
+    expect(await conflito(await publicar(app, aulas[1].id, molda('minha-chave')))).toContain(
+      '"Aula 1" e "Aula 2"',
+    )
+  })
+})

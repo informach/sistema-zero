@@ -50,7 +50,8 @@ COPY packages/molda-cenarios-core/src ./packages/molda-cenarios-core/src
 # Validador de conteúdo usado pelo Studio no servidor; não carrega o renderer.
 COPY packages/molda-cenarios-motor/package.json packages/molda-cenarios-motor/tsconfig.json ./packages/molda-cenarios-motor/
 COPY packages/molda-cenarios-motor/src ./packages/molda-cenarios-motor/src
-# A inspeção GLB do validador reutiliza o importador puro já existente do Molda.
+# A inspeção GLB do validador reutiliza o importador puro já existente do Molda, e a entrega do
+# bloco de Molda na aula passa pelo leitor puro `@sistemazero/molda/scene-document`.
 COPY packages/molda/package.json packages/molda/tsconfig.json ./packages/molda/
 COPY packages/molda/src ./packages/molda/src
 # Entradas operacionais existentes; não são executadas durante o build.

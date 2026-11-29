@@ -5,9 +5,10 @@ import type { Database } from './db'
 import { lessonBlocks, lessonStructures, lessons, modules } from './schema'
 
 /**
- * Os blocos de vaga de arte do curso (etapa 2). Só os NOMES das imagens do jogo cruzam o banco:
- * o `initialProject` pode ter 1,5 MB. ⚠️ O `imageNames` espelha `studioGameImageNames`
- * (domínio); mexeu num, mexa no outro. Aulas rascunho entram, como na cadeia do Pinta: a vaga é
+ * Os blocos de vaga de arte do curso (etapa 2). Só os NOMES das imagens e dos modelos 3D do jogo
+ * cruzam o banco: o `initialProject` pode ter 1,5 MB. ⚠️ O `imageNames` espelha
+ * `studioGameImageNames` e o `modelNames` espelha `studioGameModelNames` (domínio); mexeu num,
+ * mexa no outro. Os blocos de Molda (29/11/2026) preenchem vagas como os de Pinta. Aulas rascunho entram, como na cadeia do Pinta: a vaga é
  * da autoria.
  */
 export async function listArtSlotBlocks(
@@ -35,6 +36,13 @@ export async function listArtSlotBlocks(
         ) as asset
         where asset->>'kind' = 'image' and jsonb_typeof(asset->'name') = 'string'
       ) else '[]'::jsonb end`,
+      modelNames: sql<string[]>`case when ${lessonBlocks.kind} = 'studio' then (
+        select coalesce(jsonb_agg(asset->>'name'), '[]'::jsonb)
+        from jsonb_array_elements(
+          case when jsonb_typeof(${assets}) = 'array' then ${assets} else '[]'::jsonb end
+        ) as asset
+        where asset->>'kind' = 'model3d' and jsonb_typeof(asset->'name') = 'string'
+      ) else '[]'::jsonb end`,
     })
     .from(lessonBlocks)
     .innerJoin(lessons, eq(lessons.id, lessonBlocks.lessonId))
@@ -45,6 +53,7 @@ export async function listArtSlotBlocks(
         eq(lessons.courseId, courseId),
         or(
           and(eq(lessonBlocks.kind, 'pinta'), sql`${content}->'artSlot' is not null`),
+          and(eq(lessonBlocks.kind, 'molda'), sql`${content}->'artSlot' is not null`),
           and(eq(lessonBlocks.kind, 'studio'), sql`${content}->'artSlots' is not null`),
         ),
       ),
@@ -72,6 +81,7 @@ export async function listArtSlotBlocks(
       artSlot: row.artSlot,
       artSlots: row.artSlots,
       imageNames: row.imageNames,
+      modelNames: row.modelNames,
     })
     return block ? [block] : []
   })

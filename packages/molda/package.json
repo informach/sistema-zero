@@ -8,6 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./assets": "./src/assets/index.ts",
+    "./scene-document": "./src/lesson/sceneDocument.ts",
+    "./lesson": "./src/lesson/index.ts",
     "./studio-library": "./src/export/studioLibrary.ts",
     "./cenarios-library": "./src/export/cenariosLibrary.ts",
     "./tools": "./src/core/toolFamilies.ts",
@@ -27,7 +29,7 @@
     "dev": "vite --config playground/vite.config.ts",
     "test:1": "bun test --timeout 20000 src/import src/workers src/export",
     "test:2": "bun test --timeout 20000 src/scene src/components",
-    "test:3": "bun test --timeout 20000 src/accessibility-contract.test.ts src/host-conformance.test.ts src/assets src/core src/model src/paint src/sky src/state src/styles src/templates src/testing src/texture src/viewport"
+    "test:3": "bun test --timeout 20000 src/accessibility-contract.test.ts src/host-conformance.test.ts src/assets src/core src/lesson src/model src/paint src/sky src/state src/styles src/templates src/testing src/texture src/viewport"
   },
   "dependencies": {
     "@sistemazero/molda-cenarios-core": "workspace:*",

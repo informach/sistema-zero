@@ -582,12 +582,15 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
       .leftJoin(lessons, eq(lessons.id, studioSubmissions.lessonId))
       .leftJoin(courses, eq(courses.id, studioSubmissions.courseId))
       .where(
-        and(eq(studioSubmissions.userId, userId), inArray(lessonBlocks.kind, ['studio', 'pinta'])),
+        and(
+          eq(studioSubmissions.userId, userId),
+          inArray(lessonBlocks.kind, ['studio', 'pinta', 'molda']),
+        ),
       )
       .orderBy(desc(studioSubmissions.submittedAt))
       .limit(limit)
     return rows.flatMap((r) => {
-      if (r.blockKind !== 'studio' && r.blockKind !== 'pinta') return []
+      if (r.blockKind !== 'studio' && r.blockKind !== 'pinta' && r.blockKind !== 'molda') return []
       return [
         {
           blockId: r.blockId,

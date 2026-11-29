@@ -219,6 +219,35 @@ limite, a plataforma de antes. `ParentControlsService`:
 - Testes: `tests/integration/parent-controls.test.ts`, `tests/unit/studio-ai-usage-parent-controls.test.ts`
   e o SQL em `tests/db/parent-controls.repository.test.ts` (`TEST_DATABASE_URL`).
 
+## Bloco de aula do Molda (29/11/2026, migration `0179_molda_block`)
+
+Espelho do bloco `pinta`, para modelagem 3D. Forma e régua no core (`MoldaLessonBlock`,
+`moldaLessonBlockIssue`): `{kind:'molda', start:{kind:'empty'}|{kind:'template',templateId},
+modelName, purpose?, allowTools?: 'basic'|'intermediate'|'professional', maxTriangles?, artSlot?:
+{name}}`. Sem documento autorado, sem galeria e sem cadeia.
+
+- **Migration**: `ADD VALUE IF NOT EXISTS 'molda'` (`lesson_block_kind`) e `'lesson-molda'`
+  (`creation_tool`), os dois no FIM do array do schema. O `db:generate` re-propôs o `pinta_recovery`
+  da 0176 e ele foi tirado. Aplicada num Postgres 16 descartável (histórico real até a 0176, depois
+  `db:migrate` só com a 0177) e conferida por `pg_enum`.
+- **Entrega**: `POST /members/lessons/:lessonId/blocks/:blockId/molda-submission`
+  `{scene (sceneToJson, formatVersion 2), message?, messageSpoken?, fingerprint?}` →
+  `{submittedAt}`; `GET` → `{scene | null}`. Mesma tabela/service do Estúdio e do Pinta
+  (`SubmissionBlockKind` com `molda`, `SUBMISSION_LIMITS.molda` = `MAX_MOLDA_LESSON_CHARS`
+  1.800.000). O service passa o modelo pelo `readSceneDocument` de `@sistemazero/molda/scene-document`,
+  confere `maxTriangles` (`sceneTriangleCount`) e guarda o JSON canônico. Erros: 404
+  `MOLDA_BLOCK_NOT_FOUND`, 400 (modelo inválido, outra geração, acima do teto), gate da conclusão 409
+  `MOLDA_GATE_NOT_SUBMITTED`. Projeção: `moldaState` (forma do `studioState`). Ficha 360:
+  `molda_submission`. Rascunho na conta: tool `lesson-molda` (`itemId` = bloco).
+- **Vaga de arte**: o Molda preenche vagas como o Pinta (`ArtSlotCourseBlock` `molda`); o modelo
+  entra nos MATERIAIS do jogo (só `add`; `replace` é o problema `replace-model:…`, colisão com um
+  modelo 3D do jogo é `add-collision:…`). `studioGameModelNames` (domínio) e o `modelNames` do SQL
+  de `listArtSlotBlocks` (`asset->>'kind' = 'model3d'`) se espelham. `GET …/art-slots` traz
+  `assetKind: 'image' | 'model3d' | null` por vaga.
+- Testes: `tests/unit/molda-block.test.ts`, `tests/integration/molda.test.ts`, os blocos Molda de
+  `art-slots-course`/`art-slots-read` e, contra Postgres, `tests/db/{art-slots-sql,gating-block-sql,
+  block-update-preserves-submissions}.test.ts`.
+
 ## Política aceita no resgate de presente (27/11/2026)
 
 `POST /members/webhooks/grant-manual`, `mode: offer` e `useOfferAccessPolicy: true`, aceita

@@ -140,6 +140,7 @@ export type MemberActivityKind =
   | 'quiz_attempt'
   | 'studio_submission'
   | 'pinta_submission'
+  | 'molda_submission'
 
 /**
  * Um item da linha do tempo de atividade do aluno (ficha admin). União achatada das

@@ -10,6 +10,18 @@ import type { MoldaAssetKind, ShapeId } from './model'
 
 export const COPY = {
   appName: 'Molda',
+  /** O Molda dentro de um bloco de aula (`@sistemazero/molda/lesson`). */
+  lesson: {
+    loading: 'Abrindo o modelo da aula...',
+    /** O documento que a aula mandou não abre: problema de autoria, recarregar não resolve. */
+    brokenDocument: 'Este modelo da aula não abriu. Avise o professor.',
+    /** O armazenamento do navegador falhou: recarregar costuma resolver. */
+    loadError: 'Não consegui abrir o modelo. Recarregue a página para tentar de novo.',
+    triangles: (count: number, max: number) => `${count} de ${max} triângulos`,
+    overLimit: (max: number) =>
+      `O modelo passou de ${max} triângulos. Tire algumas peças ou detalhes antes de enviar.`,
+    readOnly: 'Modelo enviado. Aqui você só olha.',
+  },
   scene: {
     title: 'Minha oficina 3D',
     /** O cartão do molde do host (28/10/2026, o Arquipélago). */

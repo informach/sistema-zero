@@ -840,6 +840,7 @@
         "@sentry/bun": "^10.56.0",
         "@sistemazero/arquipelago-contracts": "workspace:*",
         "@sistemazero/core": "workspace:*",
+        "@sistemazero/molda": "workspace:*",
         "@sistemazero/molda-cenarios-core": "workspace:*",
         "@sistemazero/pinta": "workspace:*",
         "@sistemazero/studio": "workspace:*",

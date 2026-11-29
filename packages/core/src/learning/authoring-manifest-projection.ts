@@ -14,6 +14,7 @@ const PREFIXES: Readonly<Record<string, string>> = {
   ebook: 'ebook',
   studio: 'estudio',
   pinta: 'pinta',
+  molda: 'molda',
   certificate: 'certificado',
   coming_soon: 'em-breve',
   materials: 'materiais',

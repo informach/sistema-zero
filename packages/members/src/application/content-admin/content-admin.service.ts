@@ -5,6 +5,7 @@ import {
   artSlotCourseIssues,
   isInteractiveBlock,
   isPdfAttachment,
+  moldaLessonBlockIssue,
   newArtSlotCourseIssues,
   pintaArtSlotIssue,
   readStudioProjectExamples,
@@ -276,12 +277,12 @@ export class CourseAdminService {
         throw new InvalidContentCommandError(
           'Este curso faz parte do currículo da Jornada do Criador e não pode virar curso para pais.',
         )
-      // As aulas JÁ publicadas não passam de novo pela conferência da publicação: um Estúdio ou
-      // Pinta nelas travaria o responsável na aula (essas ferramentas só abrem para a criança).
+      // As aulas JÁ publicadas não passam de novo pela conferência da publicação: um Estúdio,
+      // Pinta ou Molda nelas travaria o responsável na aula (essas ferramentas só abrem para a criança).
       const childOnly = await this.content.listPublishedLessonTitlesWithChildOnlyBlocks(id)
       if (childOnly.length)
         throw new InvalidContentCommandError(
-          `Curso para pais não usa Estúdio nem Pinta. Tire essas atividades destas aulas antes: ${childOnly.join('; ')}.`,
+          `Curso para pais não usa Estúdio, Pinta nem Molda. Tire essas atividades destas aulas antes: ${childOnly.join('; ')}.`,
         )
     }
     const merged = {
@@ -735,6 +736,13 @@ export function assertBlockCoherent(
         'Um mapa não vira imagem do jogo sozinho. Use a vaga de arte num personagem, num cenário ou em peças.',
       )
   }
+  // Molda (29/11/2026): a régua inteira é a do core (forma, modelo pronto, faixa, teto, vaga com
+  // entrega). O DTO só confere o envelope; o manifesto portátil passa pela mesma função.
+  if (content.kind === 'molda') {
+    const issue = moldaLessonBlockIssue(content)
+    if (issue) throw new InvalidContentCommandError(issue)
+    return
+  }
   if (content.kind === 'studio' && content.artSlots !== undefined) {
     const issue = studioArtSlotsIssue(content.artSlots)
     if (issue) throw new InvalidContentCommandError(issue)
@@ -1022,6 +1030,15 @@ export class BlockAdminService {
         )
       return write(this.content)
     }
+    // Molda com vaga de arte: a mesma conferência do curso, sob a trava do curso (sem cadeia).
+    if (canonicalContent.kind === 'molda' && hasArtSlots(canonicalContent))
+      return this.content.withStudioAuthoringLock(lesson.courseId, (repository) =>
+        guardArtSlots(repository, lesson.courseId, async () =>
+          toBlockView(
+            await repository.createBlock(lessonId, canonicalContent.kind, canonicalContent),
+          ),
+        ),
+      )
     if (canonicalContent.kind === 'studio') {
       return this.content.withStudioAuthoringLock(lesson.courseId, async (repository) => {
         const write = async () => {

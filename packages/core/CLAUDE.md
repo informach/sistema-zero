@@ -168,6 +168,19 @@ e `isManifestQuiz`; a exportação do manifesto leva a da parte (objetivos e que
 A view do aluno nunca leva o campo (as projeções são campo a campo). Teste:
 `src/learning/skills-marking.test.ts` e `tests/skills.test.ts`.
 
+## Bloco de aula do Molda (29/11/2026)
+
+`learning/molda-block.ts`: `MoldaLessonBlock`, `moldaLessonBlockIssue` (forma inteira, chaves
+desconhecidas recusadas, vaga com exploração recusada), `MOLDA_LESSON_TEMPLATE_IDS`,
+`MOLDA_LESSON_TOOL_TIERS` e `MOLDA_LESSON_MAX_TRIANGLES` (CÓPIAS do Molda; o
+`packages/molda/src/lesson/core-conformance.test.ts` confere). Entrou no manifesto
+(`isManifestContent`), no espaço de trabalho da seção, no "envio em dia"
+(`SubmissionWorkspaceKind`), nos requisitos (`MOLDA_GATE_NOT_SUBMITTED`, `moldaState`), no layout
+legado e no `CHILD_ONLY_BLOCK_KINDS`. Vagas: `MoldaArtSlot`/`moldaArtSlotIssue`, a variante `molda`
+de `ArtSlotCourseBlock`, `modelNames?` no Estúdio e as chaves novas `replace-model:<jogo>:<vaga>`
+(as antigas não mudaram). `moldaContentFingerprint` (`v1:`, sem id/nome/datas/`thumb`, só
+`formatVersion: 2`) e `CreationStorageTool` `lesson-molda`.
+
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
 
 Caso real do Jardim Secreto em produção: a criança guardou `temRegador = verdadeiro` dentro de
