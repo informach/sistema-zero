@@ -1,8 +1,10 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-// GitHub's Ubuntu images use regional Azure or EC2 archives, sometimes through mirror+file:
+// Keep GitHub's signed regional EC2 route and its existing failover list. Replacing that
+// healthy route with the central archive made index updates time out and reuse stale lists.
+// Azure keeps its existing central-archive substitution. Runner source authority:
 // https://github.com/actions/runner-images/blob/main/images/ubuntu/scripts/build/configure-apt-sources.sh
 // Change only that archive URI, retaining APT's signed sources and all other fields.
 export function useOfficialUbuntuArchive(content) {
@@ -12,7 +14,7 @@ export function useOfficialUbuntuArchive(content) {
       line.trimStart().startsWith('#')
         ? line
         : line.replace(
-            /(^|[\t ])https?:\/\/(?:azure|[a-z]{2}(?:-[a-z]+)+-\d+\.ec2)\.archive\.ubuntu\.com\/ubuntu(\/?)(?=[\t \r]|$)/g,
+            /(^|[\t ])https?:\/\/azure\.archive\.ubuntu\.com\/ubuntu(\/?)(?=[\t \r]|$)/g,
             '$1https://archive.ubuntu.com/ubuntu$2',
           ),
     )
@@ -41,6 +43,15 @@ export function configureUbuntuApt(directory = '/etc/apt') {
     changed++
   }
   if (!inspected) throw new Error('No APT source or mirror files found')
+  // APT normally reports failed index downloads as warnings and can install superseded
+  // package URLs from its cached lists. All callers, including Playwright, must fail here.
+  const configuration = join(directory, 'apt.conf.d')
+  mkdirSync(configuration, { recursive: true })
+  writeFileSync(
+    join(configuration, '99sistema-zero-update-errors'),
+    'APT::Update::Error-Mode \"any\";\n',
+    'utf8',
+  )
   return { inspected, changed }
 }
 
