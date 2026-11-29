@@ -74,3 +74,44 @@ describe('a origem da casca no frame-src', () => {
     }, 30_000)
   }
 })
+
+// Regras resolvidas pelo Next: a última chave que casa vence. Não ampliar a exceção.
+for (const config of CONFIGS) {
+  test(path.basename(path.dirname(config)) +
+    ': só a casca fixa pode ser embutida pela própria origem', async () => {
+    const script = `
+      const mod = await import(${JSON.stringify(config)})
+      const rules = await mod.default.headers()
+      const specific = rules.filter(r => r.source === '/v1/classic-shell/1.html')
+      const lower = Object.fromEntries(specific.flatMap(r => r.headers).map(h => [h.key.toLowerCase(), h.value]))
+      const global = rules.filter(r => r.source === '/:path*').flatMap(r => r.headers)
+      console.log(JSON.stringify({ count: specific.length, lower, global }))
+    `
+    const proc = Bun.spawn([process.execPath, '-e', script], {
+      env: { ...process.env, NODE_ENV: 'production' },
+      stdout: 'pipe',
+      stderr: 'pipe',
+    })
+    const [stdout, stderr, code] = await Promise.all([
+      new Response(proc.stdout).text(),
+      new Response(proc.stderr).text(),
+      proc.exited,
+    ])
+    if (code !== 0) throw new Error(stderr)
+    const result = JSON.parse(stdout.trim().split('\n').at(-1) ?? '{}')
+    expect(result.count).toBe(1)
+    expect(result.lower['content-security-policy']).toBe("frame-ancestors 'self'")
+    expect(result.lower['x-frame-options']).toBe('SAMEORIGIN')
+    expect(result.lower['cache-control']).toBe('no-store')
+    expect(
+      result.global.some(
+        (h: { key: string; value: string }) => h.key === 'X-Frame-Options' && h.value === 'DENY',
+      ),
+    ).toBe(true)
+    expect(
+      result.global.some(
+        (h: { key: string }) => h.key.toLowerCase() === 'cross-origin-embedder-policy',
+      ),
+    ).toBe(false)
+  }, 30_000)
+}

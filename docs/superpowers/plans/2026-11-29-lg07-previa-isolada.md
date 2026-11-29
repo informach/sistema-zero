@@ -1,0 +1,153 @@
+# LG07 — ativação da prévia isolada do Estúdio
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Execução nesta sessão principal, sem delegação.
+
+**Goal:** ativar a casca existente da prévia do Clássico nos apps adulto e infantil, com runtime/origens alinhados, qualificação dos navegadores atendidos e continuidade dos projetos e aulas.
+
+**Architecture:** reutilizar `classicShellUrlFromEnv`, `StudioPreviewShellProvider`, `PreviewIframe` e a página canônica do Core. Chromium/Firefox recebem `/v1/classic-shell/1.html` do Worker existente; WebKit recebe os mesmos bytes pelo caminho fixo `/v1/classic-shell/1.html` do host, devido à política de foco da engine. O host entrega o documento à casca por mensagens; o jogo continua no sandbox sem allow-same-origin. Não introduzir outro executor nem alterar o documento autoral.
+
+**Tech Stack:** Bun 1.3.11 e Playwright nos runners GitHub, Next.js/member-shell, Core, Cloudflare Worker e Railway.
+
+**Spec:** [plano gradual](../../plans/2026-11-23-plano-de-liberacao-gradual.md); [isolamento da prévia](../../estudio-evolucao/isolamento-da-previa.md); [Firefox com isolamento por site](../../qa/2026-11-20-studio-firefox-site-isolation.md). Orientação: continuar LG07 após LG06 concluído; manter documento atualizado e uma opção nova padrão de execução.
+
+## Restrições globais
+
+- Nenhum processo pesado local: instalação, build, typecheck, suítes, medição e programas hostis exclusivamente no GitHub Actions. Local: edição/Git, leitura de metadados, transferências e aceite leve publicado.
+- Preservar produção LG06: código `7fe1073a8`, release Python `2026-11-28-cenarios-1`, manifesto `cd2b4493…`, Cenários/Regiões e autorizações de Molda/Arquipélago.
+- Preservar Funnel `6ca19265-8499-4835-9536-f51baa9c0580` e Referrals `40819834-0d4e-422e-8156-8bf2b56f7d63`, fonte comercial `5400ea1d1`. Não promover entregas concorrentes de famílias/Instituições em produção.
+- Não ativar COEP global no host: aulas com vídeos e navegação Next conservam suas políticas. Não abrir domínios, métodos ou permissões além do contrato existente.
+- A casca será o padrão configurado, sem seletor de versões para o aluno. A recuperação automática já existente quando a casca não responde conserva aviso e proteções; rollback operacional é a chave do host, sem duplicar autoria/projetos.
+- WebKit: qualificar renderização/teclado/Parar, mantendo explícito que iframe não oferece isolamento completo de CPU ali. Não implementar a proposta de janela própria nem declarar homologação de aparelhos físicos.
+- Não criar posts, enviar mensagens, editar cursos, conceder produtos/progresso ou alterar perfis. QA próprio, se necessário, terá backup e limpeza.
+- Configuração por operações com destino, fonte, valores anteriores, intenção e ACK registrados. Não repetir POST/PUT de resultado desconhecido nem sobrescrever implantação concorrente.
+
+## Estado inicial observado — 29/11/2026, 08:31 UTC
+
+| Ambiente | Apps | Chave da casca | Rota pública |
+| --- | --- | --- | --- |
+| Staging | Community `3cdb9073…`; Kids `f705293b…`, saudáveis | `1` nos dois | 200; frame-ancestors somente os dois apps de staging |
+| Produção | Community `4c5f8c5c…`; Kids `30c4dec6…`, saudáveis | ausente nos dois | 404 |
+
+Runtime público existente em outro site: `sistemazero-studio-runtime[-staging].helena-bcc.workers.dev`. Nenhuma alteração de deploy/variável na LG07 até este registro. A staging do repositório avançou para `378b1a876`, preservando o fechamento LG06 `1d1ba2521`; execução publicada permanece na fonte qualificada anterior. A candidata LG07 parte de main em cópia isolada.
+
+## Tarefa 1 — baseline e configuração declarativa
+
+**Files:** `.railway/variables.ts`; este plano; quadro gradual; recibos privados `.cache/lg07/`.
+
+**Interfaces:** `preservedVariables(environment, service)`; `classicShellUrlFromEnv(env)`.
+
+- [x] Conferir runtime público, chave/endereço dos quatro apps, domínios reais, saúde e ausência de alteração de configuração pendente.
+- [x] Isolar candidata em `release/lg07-preview-20261129`, a partir da main qualificada.
+- [x] Criar a chave de produção inicialmente `STUDIO_CLASSIC_SHELL_ENABLED=0`, só nos dois apps, com skipDeploys:true.
+- [x] Preservar essa chave também em extra.production de community/community-kids; não copiar variáveis das entregas concorrentes.
+- [x] Abrir PR 303 da candidata isolada e acompanhar o plano Railway (46243476358 aprovado).
+- [ ] Incorporar a correção funcional descoberta no aceite e qualificar novas imagens dos dois apps antes da promoção; configuração sozinha não encerra LG07.
+
+## Tarefa 2 — qualificação remota do caminho existente
+
+**Files:** contratos existentes em `packages/core/src/studio/classic-shell.test.ts`, `packages/studio-runtime/tests/classic-shell.test.ts`, `packages/community-kids/tests/classic-shell-csp.test.ts`; E2E em `packages/studio/e2e/preview-shell*.spec.ts`, `preview-focus-policy.spec.ts`, `preview-security.spec.ts`, `protected-lessons.spec.ts` e `run-save-revision.spec.ts`.
+
+**Interfaces:** ready/load/loaded com sequência; origem/window de mensagens; foco e sandbox do jogo; gravação confirmada antes de Rodar.
+
+- [x] Executar no GitHub contratos de configuração, CSP, origem/mensagens e ciclo/gravação, fixando a fonte (job contracts de 46245749957 aprovado); aulas protegidas seguem na qualificação de navegador.
+- [ ] Executar a suíte de casca nas três engines; programas hostis apenas em Chromium/Firefox, como determina a especificação. Firefox com fission.webContentIsolationStrategy=1.
+- [ ] Provar Parar/recomeçar, teclado, rejeição de mensagens forjadas, descarte de documentos/recursos, salvamento antes de execução e proteção de vídeos.
+- [ ] Conferir o endpoint real de staging em navegador remoto e fazer aceite leve no app conectado; não executar programas hostis localmente.
+- [ ] Se aparecer falha funcional, reproduzir e corrigir na autoridade existente, com prova vermelha/verde no GitHub; não relaxar CSP, sandbox, tetos ou critérios.
+
+## Tarefa 3 — ativação coordenada de produção
+
+**Files:** configuração do Worker existente e dos dois apps; recibos operacionais.
+
+**Interfaces:** binding `STUDIO_CLASSIC_SHELL_PARENT_ORIGINS` e chave `STUDIO_CLASSIC_SHELL_ENABLED`.
+
+Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com.br`, `https://kids.sistemazero.com.br`, `https://community-production-4149.up.railway.app`, `https://community-kids-production.up.railway.app`.
+
+- [ ] Capturar Worker/configuração/imagem/pools/cron/subdomínio/seletores Python; conferir imediatamente antes da alteração.
+- [ ] Configurar exclusivamente o binding das quatro origens no Worker de produção, pelo mecanismo de secret já usado em staging; sem bundling/Docker local ou alteração dos seletores Python.
+- [ ] Confirmar 200, cabeçalhos e lista exata; métodos/embutimento não autorizado continuam recusados.
+- [ ] Após staging qualificada, promover a fonte corrigida e qualificada pelo pipeline canônico, com a chave `1` em cada app e nova imagem correspondente. Reler configuração, fonte e ausência de alteração concorrente imediatamente antes de publicar.
+- [ ] Confirmar fonte/saúde/retirada de predecessores e declaração incorporada em main; nenhuma onda de backend ou de campanhas.
+- [ ] Retorno operacional em falha comprovada: registrar e restaurar a chave anterior nos apps pela mesma operação controlada; conservar a casca inacessível a origens não autorizadas e sem apagar dados.
+
+## Tarefa 4 — aceite público e fechamento
+
+**Files:** relatório `docs/qa/2026-11-29-lg07-previa-isolada.md`; plano gradual; este plano.
+
+- [ ] Qualificar publicamente a casca de produção em Chromium/Firefox/WebKit no GitHub, com origem real/recebida conferida e fonte/pins registrados.
+- [ ] Aceite leve nos apps publicados: caminho novo padrão, executar/parar/recomeçar/teclado, salvar e reabrir; aulas e vídeos preservados.
+- [ ] Confirmar LG06, Python único ativo, campanhas e configurações preservados; limpar apenas QA próprio após backup.
+- [ ] Registrar fontes/CI/ACKs/aceites/limites, atualizar o quadro e encerrar LG07 somente com critérios atendidos.
+
+## Achados e ajuste de execução — 29/11, 08:58 UTC
+
+- O aceite leve criou somente o projeto próprio lg07-qa-stage-20261129 e confirmou salvamento na conta. O layout entrega a URL da casca e os containers têm a chave 1, porém o PreviewIframe recusa a casca sempre que recebe PRIVATE_REGIONAL_PROJECT. StudioCore fornece esse escopo a todo perfil conectado, inclusive projetos vazios. A qualificação histórica no playground sem perfil não cobria esse percurso.
+- Correção escolhida: separar a identidade/capacidade de leitura da escolha do transporte. A casca deve transportar o mesmo documento já admitido pelo percurso canônico, incluindo projeção regional autossuficiente; não armazenar material no Worker nem introduzir outro leitor. Preservar a conferência dos pixels/hash, os limites, cancelamento do perfil, a retenção do documento válido e os bloqueios do adaptador/publicação isolada obrigatória. Comparadas: manter o bloqueio impediria LG07 no produto real; criar outro executor duplicaria autoria e não foi escolhido.
+- Prova vermelha remota: ops d8eb08cb9 contém testes com perfil real e privado, projeto vazio, motores 2D/Avançado e material corrompido, antes de alterar o produto. Run 46245126379: quatro casos anteriores passaram e os cinco novos falharam exatamente na ausência do src da casca; log do job 141290646538 guardado. A correção e a prova verde seguem no mesmo PreviewIframe existente. Arquivos adicionais: PreviewIframe.tsx, PreviewIframe.regional.test.tsx e CLAUDE.md do Studio.
+- Infraestrutura remota: vários jobs falharam antes dos testes, na instalação de navegadores. O apt-get update não obteve os índices Ubuntu noble (timeouts) e prosseguiu com listas antigas; depois a dependência libspeex1 antiga retornou 404. Outros runners instalaram normalmente. Não contar isso como aprovação ou defeito do produto; verificar recuperação de índices assinados e repetir a qualificação necessária no GitHub, sem instalação/testes locais.
+- O primeiro job de contratos 46243946867 passou; navegadores e aceite real ainda pendentes. Não ativar produção até fonte corrigida e qualificada. Produção permanece com chave 0 nos dois apps, sem implantação LG07.
+
+### Qualificação posterior — 09:10 UTC
+
+- Contratos do componente aprovados no job contracts de 46245749957, incluindo os cinco casos novos; o harness passou a confirmar a sequência do documento parado inicial, como a casca real. Não foi necessário mudar o executor ou a admissão regional.
+- Diagnóstico apt-origins de 46245375258: runner AWS us-west-2, espelho EC2 original com Signed-By intacto; 13,3 MB em um segundo, inclusive noble-security. O preparador comum estava substituindo também esse caminho saudável. Ajuste em scripts/ci/configure-ubuntu-apt.mjs e teste: conservar EC2/failover e escrever APT::Update::Error-Mode=any. Manter tratamento Azure existente e todas as assinaturas. Prova vermelha Ubuntu: job 141292609667, oito casos aprovados/três falhas esperadas. Prova verde Ubuntu: 11/11 aprovados no job 141293360922 (46245963348). Instalação real e navegadores seguem no mesmo run.
+- CIs de PR substituídos são cancelados automaticamente pelo controlador. O CI anterior de staging 46241936215, de outra frente, continua ativo; a integração LG07 aguarda a fila, sem interrompê-lo.
+- Relatório vivo: [QA LG07](../../qa/2026-11-29-lg07-previa-isolada.md). Produção ainda com chave 0/0 e sem deploy LG07.
+
+- Fila canônica: o CI anterior 46241936215 já tinha pelo menos seis dependências falhadas e nenhum job de publicação iniciado/possível. Após provar ancestralidade e preservar toda a fonte 378b1a876 na integração 9a91db6d5, foi solicitado encerrar somente essa validação falhada, para executar o CI completo da sucessora com o APT corrigido. Intenção/ACK guardados; nenhuma implantação foi cancelada.
+
+### Situação posterior — 09:41 UTC
+
+- Candidata de produção 41b34cdf0: CI 46246319949 com 12/13 jobs aprovados; global ainda em testes. Plano Railway 46246319911 aprovado. Campanhas: nenhuma diferença em Funnel/Referrals contra main LG06 e fonte comercial 5400ea1d1 preservada como ancestral.
+- A integração de staging revelou TS18048 no código pré-existente de inscrições (lote 14, commerce.ts:425). Correção mínima só em staging 94c46cf67: capturar enrollment opcional e ler seu código com encadeamento opcional; nenhuma alteração dessa frente na candidata de produção. A sucessora roda CI completo 46247189900. A validação 46246321406 já falhada foi encerrada sem implantação iniciada.
+- Fonte funcional local da casca qualificada em 46246511053: Chromium e Firefox completos, WebKit nos dois casos de render/teclado/Parar. Prova pública 46247305038 aprovada em Chromium/Firefox. WebKit publicado continua vermelho: host e casca têm foco, mas o jogo não. Documento, sandbox, entrada por mensagens e rejeição de ciclo forjado funcionam.
+- Diagnóstico remoto 46248024258 preserva o Worker real. Chamar diretamente a função equivalente de foco no iframe interno faz ArrowUp nativa/trusted funcionar; clique real no palco também funciona. Portanto a pendência é a transferência automática do foco; não remover o critério nem exigir clique extra do aluno. Operador 34a01a8e6 coleta a ordem nativa de focus/blur, antes de alterar a autoridade Core. Qualquer ajuste necessário no runtime exigirá atualizar este plano e qualificar/publicar os bytes novos, preservando a imagem Python e as demais configurações.
+- Usuário indicou administradora e cliente. Sessão de suporte criada em contexto separado para a conta cliente e perfil já Construtor; sem concessão ou edição de progresso. Baseline privado: dez projetos anteriores, nenhum QA infantil criado ainda. Conta administradora: QA próprio continua guardado e os 22 anteriores preservados. Aba Pinta original intocada.
+- Operador de ativação do binding preparado, nunca executado; exige aprovação efetiva da staging e baseline fresco. Se o Core mudar, revisar suas premissas de código imutável antes de usar.
+
+## Próxima ação
+
+Concluir a investigação do foco do WebKit na rota HTTPS real, sem confundir a aprovação local com o aceite publicado. Encerrar CI canônico e publicação de staging, conferir as contas administradora/cliente indicadas e então ativar produção com os mesmos bytes qualificados.
+
+### Diagnóstico consolidado — 10:01 UTC
+
+- Instrumentação remota 46249290822: listener original de focus executado e timer 0 disparado; ainda assim o WebKit deixa BODY ativo. Não se trata de listener ausente ou timeout não executado.
+- Experimento controlado 46249907943: rede publicada, resposta interceptada idêntica e quatro alternativas (estado DOM, requestAnimationFrame, MessageChannel, captura) falharam igualmente. Recibo FOCUS_EXPERIMENT_ONLY não é aceite nem ativação. Nenhum byte do Worker foi alterado.
+- Causa compatível com a implementação oficial do WebKit: Element::focus recusa frames de outra origem sem interação anterior ou gesto em processamento; navigator.userActivation e foco do documento não bastam. Referência: [Element.cpp](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/dom/Element.cpp), função Element::focus; [posição do WebKit](https://github.com/WebKit/standards-positions/issues/406). Nova comparação remota testa delegação nativa antecipada/síncrona e entrega dos mesmos bytes canônicos na origem do host. A decisão de correção aguarda esse resultado; sem remover o requisito de teclado.
+- CI staging 46247189900: typecheck/build Kids aprovados; 270 de 271 cenas passaram. A falha 320px não encontrou colisão ou overflow: a asserção síncrona de img.complete/naturalWidth rodou antes de terminar o carregamento. Trace guardado; alteração mínima preparada só em staging para aguardar a condição real e listar imagens pendentes, mantendo todas as verificações de geometria e sem retries/espera fixa.
+- A sessão de suporte do cliente elegível não representa autenticação estudantil normal para free-options (403 pelo contrato de identidade Members). Não relaxar o contrato. Nenhuma edição, concessão ou ativação de dispositivo realizada. Os dez projetos do cliente e 22 anteriores da administradora permanecem preservados.
+- Produção segue chave 0/0, sem deploy LG07. CI da candidata 46246319949 continua 12/13; job global avançou para banco real. Campanhas e runtime Python permanecem inalterados.
+
+### Ajuste escolhido para WebKit — 10:06 UTC
+
+A comparação 46250229516 confirmou a restrição da engine: nove casos na outra origem falharam, inclusive delegação antecipada no gesto nativo e callbacks síncrono/microtask. Os mesmos bytes canônicos na origem do host receberam foco em 64 ms e ArrowUp isTrusted=true, sem intervenção no foco por protocolo. Isso é prova de desenho em fixture, ainda não aceite publicado.
+
+Decisão: manter uma única página/executor canônicos do Core. No WebKit (incluindo navegadores iOS), o host entrega a página fixa em /v1/classic-shell/1.html; Chromium/Firefox conservam a origem do Worker, necessária ao isolamento de CPU. O jogo continua em srcdoc opaco, sem allow-same-origin, e usa as mesmas mensagens, sequência, admissão e gravação. Não criar seletor, formato de projeto ou cópia da implementação. A origem é escolha automática de compatibilidade, não alegação de isolamento de CPU em WebKit.
+
+Alternativas descartadas pela prova: alterar timers/listeners não remove a regra da engine; exigir clique adicional quebra o teclado após Rodar; conservar execução direta só no WebKit manteria dois percursos de execução. A entrega local usa a mesma função buildClassicShellPage e a chave operacional existente; o endpoint só aceita GET/HEAD, fica 404 com a chave desligada, e aceita ser embutido somente pela própria origem. CSP/COEP específicos ficam estritamente nessa página fixa, sem mudar aulas/vídeos ou os adaptadores de publicação isolada obrigatória.
+
+Arquivos adicionais: Core (seleção de origem/cabeçalhos/resposta fixa e contratos), layouts e rota fina dos dois apps, regra exata de headers nos next.config, validação somente do caminho fixo no PreviewIframe, testes do componente/CSP e documentação. A validação de URLs autorais continua exigindo outra origem. Nenhuma mudança nos bytes da página Worker, imagem/pools Python ou catálogo. A operação de binding de produção mantém sua premissa de código Worker imutável.
+
+Qualificação: vermelho de seleção por engine no GitHub; contratos verdes de URL/métodos/origem/cabeçalhos e rejeição de URL local arbitrária; navegador remoto com página canônica e gesto nativo, rodar/parar/recomeçar; endpoint real dos dois apps após staging publicada; CI canônico completo antes da produção. Todos os processos pesados permanecem no GitHub.
+
+### Correção qualificada em fixture — 10:15 UTC
+
+- Run 46250952796: 131 contratos aprovados (Core 26, Worker 4, CSP 5, regional/perfil 13, prévia 50, gravação 15, tripwire 7, preparação 11); Ubuntu 11/11.
+- WebKit job 141309037139 aprovado: dois E2Es anteriores e a mesma casca canônica pela entrega local nos dois hosts de QA, com render/Parar/recomeçar, ArrowUp nativa/trusted, entrada, sandbox opaco e recusa de ciclo forjado. Recibo HOST_SHELL_FIXTURE_PASSED, hostedShellQualifiedHere=false: ainda exige endpoint e apps publicados em staging antes de produção.
+- Chromium/Firefox da rodada completa ainda executam; a página Worker não mudou. Correção Core só acrescenta seleção de entrega e resposta fixa do host; script canônico/bytes da casca remota permanecem idênticos.
+- A tentativa de QA infantil pela sessão de suporte foi recusada. Nenhum projeto próprio com o nome LG07 foi encontrado no servidor; modo de edição desativado, confirmado somente leitura. A sessão de suporte não substitui autenticação estudantil normal e não foi usada para alterar produto/progresso/perfil.
+- Consolidação em candidata isolada e staging: incluir só a LG07; preservar inscrições/famílias preexistentes da staging e a correção de tipo já publicada no Git. Ajuste de espera de imagens pertence somente à staging. Nenhuma edição da frente de campanhas/famílias em produção. Todos os processos pesados continuam exclusivamente no GitHub.
+
+Revisão de entrega antes da publicação: a página fixa do host usa o MESMO caminho /v1/classic-shell/1.html do Worker. Fica fora das APIs de conta para não acionar rotação de sessão, prova estudantil ou CSRF de mutações; só serve a página pública fixa e recusa métodos não GET/HEAD. A política do proxy para qualquer API permanece intacta. A fixture anterior usou um endereço provisório interceptado; o endpoint definitivo ainda será qualificado publicado.
+
+### Fronteira host/runtime conferida pelo CI — 10:23 UTC
+
+O CI 46251617472 encontrou perfil imutável desatualizado antes de construir a imagem Pro: o gerador assina todo Core src/studio. A configuração de entrega por navegador havia sido colocada indevidamente nesse módulo do executor. Correção de arquitetura: seleção UA, resposta e headers da entrega fixa passam ao utilitário puro member-shell/lib/studio-classic-shell-host.ts; layouts/configs/rotas usam classicShellUrlForHost. Core classic-shell.ts e seus testes voltam aos bytes exatos de main LG06; PreviewIframe só usa a constante já existente CLASSIC_SHELL_PATH para a página fixa confiável. Não excluir arquivos da assinatura nem regenerar imagem/seletores Python por configuração do host. Não foi alterado nenhum mecanismo de verificação.
+
+Os 14 novos contratos de host migram para member-shell/tests/studio-classic-shell-host.test.ts; os 12 contratos originais Core continuam intactos (total dirigido permanece 131). Nova qualificação remota inclui check:validation-profile antes dos contratos e WebKit com o endpoint definitivo /v1/classic-shell/1.html em fixture. CI canônico completo e aceite real ainda obrigatórios; produção continua sem LG07.
+
+### Consolidação para o CI canônico — 10:26 UTC
+
+- Operador 84b073635, run 46252067450 concluído com sucesso: check:validation-profile aprovado sem regeneração; contratos dirigidos e Ubuntu aprovados; WebKit aprovado no caminho definitivo da mesma casca em fixture. Configuração de navegador agora pertence ao member-shell; Core/página/runtime seguem nos bytes LG06. Falta repetir o aceite dos endpoints publicados, sem interceptar a casca.
+- Usuário entrou na aba isolada de teste pela autenticação normal. Perfil Construtor existente, free-options 200, sem suporte/alteração de produto ou progresso. Baseline real da conta: 15 registros de criações no servidor (dez cartões apresentados na galeria). Projeto próprio lg07-qa-kids-stage-20261129 criado, id 01M8KDEDP5GMQ9FQ23CN2XKCK0, revisão 1, 587 bytes; download selado próprio conferido e backup privado guardado. Reabrir e executar no caminho novo aguardam a imagem corrigida. Preservar todos os registros anteriores.
+- Candidata e integração seguem separadas; publicar só Community/Kids em produção após o CI completo e staging real qualificada. O CI anterior falhado por perfil imutável será substituído por fonte com essa fronteira corrigida, sem pular checks. Produção permanece LG06, chave 0/0; Worker/imagem/pools/seletores Python relidos e preservados.
