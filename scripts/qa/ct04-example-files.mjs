@@ -149,6 +149,11 @@ async function main() {
   }
   record.phase = 'GALLERY_REOPENING_AND_RENDER'; await save()
   record.galleryProofs = await proveExamples(files.slice(0, 2), root)
+  // Regression: prove CDN HTTP still works after the DOM installed for the gallery.
+  for (const row of record.files.filter(row => row.publicExists)) {
+    await publicRead(allowed.publicOrigin, row)
+    row.publicVerifiedAfterGallery = true
+  }
   await save()
   record.phase = 'PUBLICATION_OR_READINESS'; await save()
   if (request.mode === 'publish') for (const { item, bytes } of prepared) {
