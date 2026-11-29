@@ -12,7 +12,7 @@
 
 ## Situação atual
 
-Atualizado em 2026-11-29T12:37:12.674Z: candidata 4ee6245d5 de produção aprovada 13/13 e plano aprovado. Correções independentes estão na integração b121159a4: perfil/contratos sem regeneração e 18 fingerprints aprovados; import público único aprovado em 46262974560; Instituições typecheck + 80 HTTP/SQL e Funnel typecheck + 45 de troca/ciclo aprovados em 46262650629. Fixture Kids anotada com o tipo do simulador: 16/16 aprovados em 46263158242; typecheck do pacote ainda depende das telas Molda. O preflight identificou a integração ainda incompleta das telas do bloco Molda (mapa do estado e conformidade Admin/Kids); a usuária confirmou que outra sessão ainda a conclui. Aguardar essa frente sem implementá-la em duplicidade; depois integrar fontes preservadas e executar CI canônico integral/publicação/aceites. Produção LG07 desligada, Python/campanhas intactos.
+Atualizado em 2026-11-29T13:14:12.578Z: as telas Molda chegaram (Admin 71542e817, comunidades 1336eadb2), preservadas até fffc5d54b. Integração 6322ad49a reúne essa entrega com as correções independentes qualificadas; três imports passam ao subpath único do fingerprint, mantendo perfil/contratos Python sem regeneração. A única sobreposição de fixture adota a anotação equivalente já publicada pela sessão responsável. Qualificação dirigida [46265669279](https://github.com/informach/sistema-zero/actions/runs/46265669279) concluída com sucesso nos dez grupos: perfil imutável sem regeneração, 18 testes de fingerprint, 29 testes de consumidores e tipos dos nove pacotes. Depois: CI canônico completo, staging publicada e aceite real, antes de merge/ativação LG07. Candidata de produção 4ee6245d5 continua aprovada 13/13, campanhas/Python preservados, produção desligada.
 
 ## Restrições globais
 
@@ -112,7 +112,7 @@ Origens de produção conferidas no Railway: `https://comunidade.sistemazero.com
 
 ## Próxima ação
 
-Concluir o CI integral 46260669589 da integração 9dccdc991 e a publicação canônica de staging. As provas dirigidas das correções de testes já passaram; candidata de produção continua aprovada. Depois: endpoint público real nas três engines e contas normais; binding/flags guardados, merge/onda só Community e Kids, aceite de produção e limpeza dos quatro projetos próprios. Todos os processos pesados permanecem no GitHub; não retomar diagnósticos já resolvidos.
+Concluir a qualificação dirigida da integração recebida 6322ad49a; depois integrar os últimos commits preservados e executar CI canônico completo/publicação de staging. Validar endpoints nas três engines e contas normais; somente então binding/flags guardados, merge da candidata LG07 e onda Community/Kids, aceite de produção, limpeza dos quatro projetos próprios e fechamento. A candidata continua aprovada 13/13; produção LG07 desligada.
 
 ### Diagnóstico consolidado — 10:01 UTC
 
@@ -188,3 +188,11 @@ Para evitar descobrir tipos só no fim da suíte longa, a qualificação dirigid
 A outra sessão ainda conclui o bloco de aula do Molda no Admin e nas comunidades. Não completar essa mesma frente aqui nem relaxar seus testes de conformidade. O preflight de a3fc0c6b2 encontrou: mapa de estados sem MOLDA_GATE_NOT_SUBMITTED no member-shell; conformidade Admin ainda sem o tipo molda; conformidade Kids ainda sem lesson-molda. São dependências da frente concorrente, não da candidata LG07. Manter os fixes independentes em integration/lg07-institutions-types-20261129 (b121159a4), qualificar a anotação da fixture de cortesia e aguardar a conclusão/integração das telas antes da nova rodada canônica. Sem merge/ativação de produção até o aceite real.
 
 Provas independentes: 46262650629 tem Institutions e Funnel aprovados (80 e 45 testes, zero falha), mas o job contracts falhou apenas no probe executado em pacote sem dependência Core; perfil imutável e 18 fingerprints passaram. Não chamar o workflow inteiro de aprovado. Probe corrigido separado 46262974560 aprovado, consumidor member-shell com dependência Core declarada e um único export público da função Molda. Nenhuma imagem/perfil/critério modificado.
+
+Pontos de integração para retomar após a outra frente: member-shell/src/components/lesson-section-status.tsx precisa representar MOLDA_GATE_NOT_SUBMITTED; conformidades Admin/Kids devem acompanhar a implementação real do tipo molda e do armazenamento lesson-molda, sem apenas afrouxar expectativas. O cálculo novo de conteúdo é importado unicamente de @sistemazero/core/creations/molda-content-fingerprint. As correções independentes e recibos estão em integration/lg07-institutions-types-20261129, cabeça documentada 65c891670; nenhum desses trabalhos concorrentes entra na candidata de produção 4ee6245d5.
+
+### Telas recebidas e integração retomada — 2026-11-29T13:06:41.909Z
+
+Admin 71542e817 e comunidades 1336eadb2 chegaram à staging, junto com Minha primeira peça e o ajuste de vagas de arte; preservados até fffc5d54b. Merge em 6322ad49a: todos os commits conservados, um conflito só na anotação de courtesyAnswer resolvido adotando o tipo explícito equivalente da sessão responsável. Três consumidores novos de moldaContentFingerprint foram atualizados ao subpath próprio (lesson-molda-draft.ts, molda-block.tsx e molda-lesson.test.ts), sem reexport paralelo no barrel. Nenhuma funcionalidade da outra frente foi reimplementada.
+
+A qualificação dirigida da integração recebida verifica perfil sem regeneração, impressões digitais e consumidores Molda/BFF; tipos de core, members, molda, studio, member-shell, community, community-kids, admin e api-gateway em runners separados. Depois segue CI canônico integral, sem dispensar nenhum gate ou aceite publicado. Candidata de produção e Worker/imagem Python continuam intactos.

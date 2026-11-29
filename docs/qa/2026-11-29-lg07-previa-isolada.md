@@ -1,6 +1,6 @@
 # LG07 — aceite da prévia isolada do Estúdio
 
-Estado em 2026-11-29T12:37:12.675Z: **candidata aprovada 13/13. Fixes independentes qualificados: perfil imutável e 18 fingerprints; import público único; Instituições 80/80 e Funnel 45/45, ambos typechecks verdes. Integração b121159a4 aguarda as telas do bloco Molda, ainda em conclusão por outra sessão conforme confirmação da usuária. CI integral/publicação/aceites pendentes; produção LG07 desligada.**
+Estado em 2026-11-29T13:14:12.578Z: **telas Molda recebidas; integração 6322ad49a aprovada nos dez grupos dirigidos de perfil/consumidores e tipos (GitHub 46265669279). Candidata LG07 4ee6245d5 aprovada 13/13. CI canônico integral, publicação e aceites ainda pendentes; produção LG07 desligada e Python preservado.**
 
 [Plano de execução](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [quadro de liberações](../plans/2026-11-23-plano-de-liberacao-gradual.md).
 
@@ -107,3 +107,7 @@ Correção real a3fc0c6b2ce86c555270d675caad8e195048d7c3, sobre 40bff7974 (lote 
 A usuária confirmou que outra sessão ainda conclui as telas do bloco Molda. Os erros de conformidade Admin/Kids e mapa do estado MOLDA_GATE_NOT_SUBMITTED pertencem a essa frente; não foram escondidos nem implementados em duplicidade. A candidata de produção LG07 permanece 4ee6245d5, aprovada 13/13. A integração corretiva b121159a4 fica disponível em branch própria, aguardando as telas antes do CI/publicação.
 
 [46262650629](https://github.com/informach/sistema-zero/actions/runs/46262650629): Institutions job 141345573981 aprovou typecheck e 80 testes HTTP/SQL; Funnel 141345573728 aprovou Astro/typecheck e 45 testes de troca/ciclo. O workflow como um todo ficou vermelho por um probe de import no contexto errado; perfil/contratos exatos e 18 fingerprints já passaram. [Probe separado 46262974560](https://github.com/informach/sistema-zero/actions/runs/46262974560), job 141346573213, aprovado a partir do consumidor member-shell que declara Core; nova função tem um único ponto de importação. Sem novas imagens ou arquivos gerados. Fixture Kids final anotada com ReturnType do simulador: [46263158242](https://github.com/informach/sistema-zero/actions/runs/46263158242), job 141347145421, 16/16 e zero falha. O typecheck do pacote continua pendente das telas Molda; não tratar a prova isolada como aprovação do pacote.
+
+## Integração das telas recebida
+
+Fonte 6322ad49a664a794ac39ee158583ce33f347b99a preserva até fffc5d54b, incluindo Admin/comunidades Molda e os cursos extras. Único conflito: anotação de uma fixture de cortesia; adotado o ajuste equivalente da sessão responsável. Três imports dos consumidores Molda passam ao módulo específico, sem duplicar a implementação ou mexer no contrato gerado. Qualificação dirigida e CI integral/publicação ainda pendentes; nenhum aceite global presumido pela simples chegada do código.
