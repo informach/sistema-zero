@@ -1,0 +1,24 @@
+{
+  "target": "staging",
+  "candidateSource": "a78c95097b4db4ee3ce3769c96044a7b21548185",
+  "environments": {
+    "staging": {
+      "runtime": "https://sistemazero-studio-runtime-staging.helena-bcc.workers.dev",
+      "origins": [
+        "https://community-kids-staging.up.railway.app",
+        "https://community-staging-66f2.up.railway.app"
+      ],
+      "functionalSource": "e11323a5c9cc9f957c3997c56f0798979f14f6bf"
+    },
+    "production": {
+      "runtime": "https://sistemazero-studio-runtime.helena-bcc.workers.dev",
+      "origins": [
+        "https://comunidade.sistemazero.com.br",
+        "https://kids.sistemazero.com.br",
+        "https://community-production-4149.up.railway.app",
+        "https://community-kids-production.up.railway.app"
+      ],
+      "functionalSource": "7fe1073a8f918782aa55369b885a5bfe5d4441fe"
+    }
+  }
+}
