@@ -50,6 +50,43 @@ export function staffActor(headers: Headers, requireAdminEnabled: boolean): Staf
 }
 
 /**
+ * Sessões que NÃO aceitam convite (cabeçalhos de identidade que a borda injeta): a de perfil (a
+ * criança, `x-auth-account-id`), a de suporte (a equipe entrando como a pessoa,
+ * `x-auth-impersonator-id`), a do Kids (`x-auth-kids-context`) e a do computador do Marketing.
+ */
+const SESSIONS_THAT_CANNOT_ACCEPT = [
+  'x-auth-account-id',
+  'x-auth-impersonator-id',
+  'x-auth-kids-context',
+  'x-auth-desktop-device-id',
+] as const
+
+/**
+ * A conta que aceita o convite, dos `x-auth-user-*` da borda (JWT de conta ativa, qualquer papel).
+ * Sempre exigida, também no dev local: sem conta e e-mail não há o que aceitar. A borda já recusa
+ * a sessão do Kids; aqui a defesa em profundidade recusa as quatro.
+ */
+export function inviteeAccount(headers: Headers): {
+  userId: string
+  email: string
+  name: string | null
+} {
+  const userId = headers['x-auth-user-id']
+  const email = headers['x-auth-user-email']
+  const status = headers['x-auth-user-status']
+  if (!userId || !UUID.test(userId) || !email || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (SESSIONS_THAT_CANNOT_ACCEPT.some((name) => Boolean(headers[name]))) {
+    throw new ForbiddenError('Aceite o convite entrando com a sua própria conta.')
+  }
+  const name = decodeIdentityHeader(headers['x-auth-user-name'])?.trim().slice(0, 160) || null
+  // O e-mail chega URI-encoded quando tem caractere fora do ASCII (regra da borda, como o nome).
+  return { userId: userId.toLowerCase(), email: decodeIdentityHeader(email) ?? email, name }
+}
+
+/**
  * Prova de origem do gateway (`x-internal-token`): sem ela, qualquer processo na rede interna
  * forjaria um admin. Sem `expected` (dev/local) não confere nada.
  */

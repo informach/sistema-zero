@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Instituições: Escolas e parceiras (28/11/2026, Famílias e Escolas, lote 11)
+
+Grupo novo do menu, **Instituições** (`nav.ts`, id `instituicoes`, entre Conteúdo e Negócio como na
+prancha A1), com "Escolas e parceiras" (`/admin/instituicoes`). Da equipe inteira: a equipe lê,
+Admin cria e convida (`canWriteRole`; a faixa `ReadOnlyNotice` para staff); a entrada no espaço é
+de toda a equipe. A tela não é de uma comunidade (`community={false}`, fora do escopo da lente).
+- **Lista** (`instituicoes/institutions-client.tsx`): filtro Todas/Escolas/Clínicas/Projetos
+  educativos (`KIND_FILTERS`), colunas Instituição, Tipo, Como contrata, Situação. **Nova
+  instituição** (`new-institution-form.tsx`): nome, tipo, modos (`contractModesFor`, a grade sai ao
+  trocar para clínica/parceira), CNPJ opcional (validação no serviço), e-mail de quem cuida;
+  cria (`POST`) e convida em seguida com `stewardRoleFor` (gestão na escola, coordenação nas
+  outras). Convite que falha depois da criação vira recado com o atalho para a página da
+  instituição. Fora da prancha: a coluna "Crianças" (sem dado) e o "Termo assinado" (sem upload).
+- **Página** (`instituicoes/[id]/`): situação (`PATCH`), modos e CNPJ, códigos
+  (`institution-codes.tsx`, vazio = o serviço propõe), pessoas (`institution-people.tsx`: rótulos
+  `INSTITUTION_PERSON_STATUS_LABELS` do core; reenviar e cancelar no pendente/vencido, retirar no
+  ativo, os dois últimos por `useConfirm`; `INVITATION_EXISTS` mostra "Reenviar o convite" do
+  convite aberto daquele e-mail, depois de LER A LISTA DE NOVO: outra pessoa ou outra aba pode ter
+  convidado depois que a página abriu) e entradas da equipe (`institution-entries.tsx`, motivo de 10 a 500
+  pela `normalizeStaffEntryReason`; a área das instituições ainda não existe, então a tela só diz
+  que a entrada ficou registrada).
+- **BFF** `api/admin/institutions/...` (um `route.ts` por rota do contrato
+  `docs/familias-e-escolas/contratos/lote-11-api.md`) sobre `server/institutions.ts`: os corpos
+  são remontados só com os campos do contrato e id fora do uuid para em 404 sem ir ao gateway. Os
+  recados dos erros moram em `lib/institutions.ts` (`institutionErrorMessage`; `INSTITUTION_INVALID`
+  e `INSTITUTION_UNAVAILABLE`, a instituição pausada ou encerrada ao convidar ou reenviar, mostram a
+  frase do servidor). Tipos e rótulos sempre do `@sistemazero/core/institutions`.
+- Testes: `tests/institutions-bff.test.ts`, `tests/institutions-screens.test.tsx` e `tests/nav.test.ts`.
+
 ## Moderação: pedidos de revisão e motivo (28/11/2026, Famílias e Escolas, lote 7)
 
 Aba "Pedidos de revisão" (`?aba=recursos`) em `moderacao/moderation-client.tsx`: o pedido, o motivo da

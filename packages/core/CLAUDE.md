@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## Convites e pessoas da instituição (28/11/2026, Famílias e Escolas, lote 11)
+
+`@sistemazero/core/institutions` ganhou os tipos do contrato do lote 11
+(`docs/familias-e-escolas/contratos/lote-11-api.md`), lidos pelo serviço `institutions`, pelo Admin
+e pela página do convite na comunidade adulta: `INSTITUTION_PERSON_STATUSES` (`pending`,
+`expired`, `active`, `ended`, `revoked`, com `INSTITUTION_PERSON_STATUS_LABELS`),
+`InstitutionPersonView`, `INVITATION_PUBLIC_STATES` (`valid`, `expired`, `used`, `revoked` e, desde
+os acertos da revisão, `ended` e `unavailable`), `institutionReceivesPeople` (só `preparando` e
+`em_uso` recebem pessoas),
+`InvitationPublicView`, `InvitationAcceptedView`, `INSTITUTION_INVITATION_TTL_DAYS = 14`,
+`normalizeInvitationEmail` (NFC, aparado e minúsculo; `null` quando não parece e-mail ou passa de
+254) e
+`maskInvitationEmail` (a dica `pa***@exemplo.com.br`: duas letras do nome, uma quando ele é curto, e
+o domínio inteiro). Só acréscimos no fim do arquivo. Teste: `tests/institutions-invitations.test.ts`.
+
 ## Vínculos com a instituição (28/11/2026, Famílias e Escolas, lote 10)
 
 `@sistemazero/core/institutions` ganhou o vocabulário do vínculo (que mora no auth, vira a claim

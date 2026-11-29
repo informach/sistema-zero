@@ -34,9 +34,12 @@
   vínculo (conta ativa, perfil não arquivado). Conta inexistente → 404
   `USER_NOT_FOUND`; perfil inexistente ou arquivado → 404 `PROFILE_NOT_FOUND`; aluno com conta,
   equipe com perfil, papel fora do tipo (`linkRolesFor`), ano fora do aluno ou fim no passado →
-  400. Campo desconhecido no corpo some (normalize do Elysia), não dá 400. ⚠️ AINDA NÃO estão no
-  `gateway.config.ts`: o consumidor (o serviço `institutions`, por HMAC) nasce no lote 11, junto
-  com a entrada na borda.
+  400. Campo desconhecido no corpo some (normalize do Elysia), não dá 400. Na borda desde o lote 11
+  (28/11/2026), no módulo opcional das instituições do gateway (só com `INSTITUTIONS_URL`):
+  `auth-internal-institution-links-{save,end,check}`, HMAC só do consumidor `institutions`, com o
+  `AUTH_INTERNAL_TOKEN` injetado como nas outras internas. Quem chama é o aceite do convite (grava
+  o vínculo ATIVO da conta, `subjectKind: 'account'`) e o retirar da equipe (encerra pelo id que o
+  serviço guardou no convite).
 - **Exclusão da conta**: `deleteById` apaga, na mesma transação, os vínculos da conta e dos perfis
   dela. **Arquivar o perfil** (`archiveOwned`) encerra os vínculos dele na mesma transação.
 - **"Entrar como" com motivo**: `POST /auth/admin/users/:id/impersonate` aceita o corpo opcional

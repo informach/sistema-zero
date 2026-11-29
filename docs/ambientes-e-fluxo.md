@@ -250,6 +250,10 @@ não ganha o serviço nem as variáveis, e o gateway sem `INSTITUTIONS_URL` fica
 o serviço no painel do staging (repositório na branch `staging`, sem diretório raiz) com as
 variáveis listadas, criar as duas variáveis no `api-gateway` do staging e a variável de repositório
 `RAILWAY_INSTITUTIONS_SERVICE_ID` com o id do serviço, e só então integrar o commit que o declara.
+Desde o lote 11 (28/11/2026) o serviço também chama a borda como consumidor HMAC `institutions`
+(vínculos no auth e e-mail do convite): `GATEWAY_URL`, `INSTITUTIONS_HMAC_SECRET` e `COMMUNITY_URL`
+no serviço, e `INSTITUTIONS_HMAC_SECRET` (o mesmo valor) no `api-gateway` do staging, criadas antes
+do push.
 Com a variável de repositório vazia, o CI não faz deploy do serviço.
 
 ## Custo do staging

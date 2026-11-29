@@ -3,14 +3,17 @@ import { randomBytes } from 'node:crypto'
 import path from 'node:path'
 import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
-import { InstitutionCodeTakenError } from '../../src/domain/institution'
+import { InstitutionPeopleService } from '../../src/application/institution-people.service'
+import { InstitutionCodeTakenError, InvitationConflictError } from '../../src/domain/institution'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import {
+  DrizzleInvitationLookupRepository,
   DrizzleStaffInstitutionRepository,
   DrizzleTenantInstitutionRepository,
+  tenantRepositoryFactory,
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
 import {
@@ -20,6 +23,7 @@ import {
   withInstitution,
   withStaff,
 } from '../../src/infrastructure/persistence/drizzle/tenant'
+import { FakeInstitutionsGateway, silentLogger } from '../fakes/in-memory'
 
 /**
  * Bateria de isolamento (Famílias e Escolas, lote 9): o espaço da instituição B tenta ler e
@@ -160,7 +164,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     >`
       select rolname, rolcanlogin, rolsuper, rolbypassrls from pg_roles
       where rolname in (${TENANT_ROLE}, ${STAFF_ROLE}) order by rolname`
-    expect(roles).toEqual([
+    expect([...roles]).toEqual([
       { rolname: STAFF_ROLE, rolcanlogin: false, rolsuper: false, rolbypassrls: false },
       { rolname: TENANT_ROLE, rolcanlogin: false, rolsuper: false, rolbypassrls: false },
     ])
@@ -250,7 +254,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     ).invitations()
     if (!invitationOfA) throw new Error('seed')
     const repoB = new DrizzleTenantInstitutionRepository(connection.db, B)
-    expect(await repoB.revokeInvitation(invitationOfA.id)).toBe(false)
+    expect(await repoB.revokeInvitation(invitationOfA.id)).toBeNull()
     expect((await staff.findInstitution(A))?.pendingInvitations).toBe(1)
   })
 
@@ -364,5 +368,184 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(
       await staff.createCode('00000000-0000-4000-8000-999999999999', 'NAO-EXISTE', ACTOR.id),
     ).toBeNull()
+  })
+
+  // ── Lote 11: pessoas, convites e aceite ───────────────────────────────────────────────────
+
+  test('convite aceito e retirado no espaço de A; o espaço de B não alcança nenhum passo', async () => {
+    const repoA = new DrizzleTenantInstitutionRepository(connection.db, A)
+    const repoB = new DrizzleTenantInstitutionRepository(connection.db, B)
+    const [convite] = await repoA.invitations()
+    if (!convite) throw new Error('seed')
+    const tokenHash = hash()
+    const LINK = '44444444-4444-4444-8444-444444444444'
+    const USER = '55555555-5555-4555-8555-555555555555'
+    const aceite = { userId: USER, name: 'Professora A', authLinkId: LINK, acceptedAt: new Date() }
+
+    // B não acha, não renova, não aceita, não retira e não vê o e-mail de A.
+    expect(await repoB.findInvitation(convite.id)).toBeNull()
+    expect(await repoB.openInvitationFor('prof@escola-a.com')).toBeNull()
+    expect(
+      await repoB.renewInvitation(convite.id, tokenHash, new Date(Date.now() + 86_400_000)),
+    ).toBeNull()
+
+    // Renovado em A (token novo), o aceite com o token velho não grava; com o novo, grava.
+    expect(
+      (await repoA.renewInvitation(convite.id, tokenHash, new Date(Date.now() + 86_400_000)))
+        ?.status,
+    ).toBe('pending')
+    expect(await repoB.markAccepted(convite.id, tokenHash, aceite)).toBeNull()
+    expect(await repoA.markAccepted(convite.id, hash(), aceite)).toBeNull()
+    const aceito = await repoA.markAccepted(convite.id, tokenHash, aceite)
+    expect(aceito).toMatchObject({
+      status: 'accepted',
+      acceptedUserId: USER,
+      acceptedName: 'Professora A',
+      authLinkId: LINK,
+      endedAt: null,
+    })
+    // O segundo aceite não grava de novo.
+    expect(await repoA.markAccepted(convite.id, tokenHash, aceite)).toBeNull()
+
+    // Pessoa ativa: outro convite aberto para o mesmo e-mail é recusado pelo banco.
+    let conflito: unknown = null
+    try {
+      await repoA.createInvitation({
+        email: 'prof@escola-a.com',
+        role: 'gestao',
+        tokenHash: hash(),
+        invitedBy: ACTOR.id,
+        expiresAt: new Date(Date.now() + 86_400_000),
+      })
+    } catch (error) {
+      conflito = error
+    }
+    expect(conflito).toBeInstanceOf(InvitationConflictError)
+
+    // O vínculo do auth: B não enxerga quem o usa em A; em A, só o próprio convite o usa.
+    expect(await repoB.otherAcceptedWithLink(LINK, '00000000-0000-4000-8000-000000000000')).toBe(
+      false,
+    )
+    expect(await repoA.otherAcceptedWithLink(LINK, '00000000-0000-4000-8000-000000000000')).toBe(
+      true,
+    )
+    expect(await repoA.otherAcceptedWithLink(LINK, convite.id)).toBe(false)
+
+    expect(await repoB.markEnded(convite.id, new Date())).toBeNull()
+    const retirado = await repoA.markEnded(convite.id, new Date())
+    expect(retirado?.status).toBe('ended')
+    expect(retirado?.endedAt).not.toBeNull()
+    expect(await repoA.markEnded(convite.id, new Date())).toBeNull()
+    // Retirada, a pessoa pode ser convidada de novo.
+    const novo = await repoA.createInvitation({
+      email: 'prof@escola-a.com',
+      role: 'gestao',
+      tokenHash: hash(),
+      invitedBy: ACTOR.id,
+      expiresAt: new Date(Date.now() + 86_400_000),
+    })
+    expect(novo.status).toBe('pending')
+    expect((await repoA.openInvitationFor('prof@escola-a.com'))?.id).toBe(novo.id)
+
+    // Na visão do espaço de B, só o convite de B; nenhuma coluna nova de A aparece.
+    expect((await repoB.invitations()).map((i) => i.institutionId)).toEqual([B])
+    expect((await repoB.invitations())[0]?.authLinkId).toBeNull()
+  })
+
+  test('as regras novas do banco: aceito exige conta e vínculo, data de retirada só no retirado', async () => {
+    const [convite] = await new DrizzleTenantInstitutionRepository(connection.db, A).invitations()
+    if (!convite) throw new Error('seed')
+    for (const statement of [
+      sql`update institutions.invitations set status = 'accepted', accepted_at = now(), accepted_user_id = ${ACTOR.id} where id = ${convite.id}`,
+      sql`update institutions.invitations set status = 'ended', accepted_at = now(), accepted_user_id = ${ACTOR.id}, auth_link_id = ${ACTOR.id} where id = ${convite.id}`,
+      sql`update institutions.invitations set ended_at = now() where id = ${convite.id}`,
+      sql`update institutions.invitations set status = 'sumido' where id = ${convite.id}`,
+    ]) {
+      expect(await sqlState(() => withStaff(connection.db, (tx) => tx.execute(statement)))).toBe(
+        '23514',
+      )
+    }
+  })
+
+  test('o fluxo inteiro no banco: convidar, achar pelo token, aceitar e retirar', async () => {
+    const gateway = new FakeInstitutionsGateway()
+    const people = new InstitutionPeopleService({
+      tenant: tenantRepositoryFactory(connection.db),
+      lookup: new DrizzleInvitationLookupRepository(connection.db),
+      gateway,
+      communityUrl: 'https://comunidade.exemplo.com.br',
+      logger: silentLogger,
+    })
+    const { person } = await people.invite(
+      B,
+      { email: 'Pro2@Clinica-B.com', role: 'coordenacao' },
+      ACTOR,
+    )
+    const token =
+      new URL(gateway.emails.at(-1)?.input.variables.link ?? 'http://x').searchParams.get(
+        'token',
+      ) ?? ''
+    expect(await people.publicView(token)).toEqual({
+      institutionName: 'Clínica B',
+      institutionKind: 'clinica',
+      role: 'coordenacao',
+      emailHint: 'pr***@clinica-b.com',
+      state: 'valid',
+    })
+    const USER = '66666666-6666-4666-8666-666666666666'
+    expect(
+      await people.accept(token, { userId: USER, email: 'pro2@clinica-b.com', name: 'Pro' }),
+    ).toEqual({
+      institutionId: B,
+      institutionName: 'Clínica B',
+      role: 'coordenacao',
+    })
+    // A lista de B mostra a pessoa ativa; a de A, nada dela.
+    const pessoasB = await people.people(B)
+    expect(pessoasB.find((p) => p.invitationId === person.invitationId)).toMatchObject({
+      status: 'active',
+      userId: USER,
+      name: 'Pro',
+    })
+    expect((await people.people(A)).some((p) => p.invitationId === person.invitationId)).toBe(false)
+    // Pelo endereço de A, o convite de B não existe.
+    let perdido: unknown = null
+    try {
+      await people.revoke(A, person.invitationId, ACTOR)
+    } catch (error) {
+      perdido = error
+    }
+    expect((perdido as Error | null)?.name).toBe('InvitationNotFoundError')
+    expect((await people.revoke(B, person.invitationId, ACTOR)).person.status).toBe('ended')
+    expect(gateway.ends).toHaveLength(1)
+    expect((await people.publicView(token)).state).toBe('ended')
+  })
+
+  test('instituição encerrada: a consulta diz unavailable e o aceite é recusado', async () => {
+    const gateway = new FakeInstitutionsGateway()
+    const people = new InstitutionPeopleService({
+      tenant: tenantRepositoryFactory(connection.db),
+      lookup: new DrizzleInvitationLookupRepository(connection.db),
+      gateway,
+      communityUrl: 'https://comunidade.exemplo.com.br',
+      logger: silentLogger,
+    })
+    await people.invite(A, { email: 'nova@escola-a.com', role: 'gestao' }, ACTOR)
+    const link = gateway.emails.at(-1)?.input.variables.link ?? 'http://x'
+    const token = new URL(link).searchParams.get('token') ?? ''
+    await staff.updateInstitution(A, { status: 'encerrada' })
+    expect((await people.publicView(token)).state).toBe('unavailable')
+    let recusa: unknown = null
+    try {
+      await people.accept(token, {
+        userId: '77777777-7777-4777-8777-777777777777',
+        email: 'nova@escola-a.com',
+        name: null,
+      })
+    } catch (error) {
+      recusa = error
+    }
+    expect((recusa as Error | null)?.name).toBe('InstitutionUnavailableError')
+    expect(gateway.saves).toHaveLength(0)
   })
 })
