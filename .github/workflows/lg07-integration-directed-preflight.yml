@@ -1,4 +1,4 @@
-name: LG07 integration directed preflight
+name: LG07 remaining service packages qualification
 on:
   push:
     branches: ['ops/lg07-institutions-types-20261129']
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  service-suites:
+  remaining-runtime-and-tools:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -17,52 +17,21 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
-      - run: bun install --frozen-lockfile
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: bun install --frozen-lockfile
       - name: Prepare signed Ubuntu sources
         run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
-      - name: Preparar testes de mídia das oficinas
-        working-directory: packages/live-recorder
+      - name: Install exact trusted runtime dependencies as in canonical CI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Install exact runtime and Studio Chromium revisions
         run: |
-          sudo apt-get update
-          # Speech models and GPU driver recommendations are not used by these tests.
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          bunx playwright install --with-deps chromium
-          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do sistema.
-          # Autorizar somente o Chromium instalado pelo Playwright mantém seu sandbox ativo.
-          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
-          abi <abi/4.0>,
-          include <tunables/global>
-          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome" flags=(unconfined) {
-            userns,
-          }
-          profile sistemazero-playwright-headless "$HOME/.cache/ms-playwright/**/chrome-headless-shell" flags=(unconfined) {
-            userns,
-          }
-          EOF
-          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
-
-      - name: Full canonical web and service package suite
-        run: node scripts/ci/test-service-packages.mjs
-  content-consistency:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: 352ce6226b9c2c6fa524b855ec77f4c16de92f6e
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.3.11'
-      - run: bun install --frozen-lockfile
-      - name: Regenerate on runner and require exact tracked outputs
+          node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+          (cd packages/studio && bunx playwright install --with-deps chromium)
+      - name: Complete actual remaining package commands without repeats or changed assertions
         run: |
-          bun --no-env-file docs/aulas-interativas-tecnico/qa/gerar-minha-peca.ts
-          git diff --exit-code
-      - name: Existing answer-order and course contracts
-        run: |
-          (cd packages/core && bun --no-env-file test src/learning/scene/questions-order.test.ts)
-          bun --no-env-file test ./docs/aulas-interativas-tecnico/qa/minha-peca.test.ts
+          bun run --filter '@sistemazero/studio-runtime' test
+          bun run --filter '@sistemazero/tui' --filter '@sistemazero/ui' test
+      - name: Preserve exact tracked source
+        run: git diff --exit-code
