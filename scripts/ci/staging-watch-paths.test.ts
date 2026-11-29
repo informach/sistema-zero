@@ -55,23 +55,22 @@ test('Members inclui Molda nos caminhos de build sem iniciar deployment', () => 
     watchPatterns: ['/packages/members/**', '/packages/core/**'],
   }
   const desired = { ...previous, watchPatterns: [...previous.watchPatterns, '/packages/molda/**'] }
-  plan.changeSet.changes = [
-    {
-      ...change,
-      address: 'service.members',
-      before: previous,
-      after: desired,
-    },
-  ]
+  const memberChange = {
+    ...change,
+    address: 'service.members',
+    before: previous,
+    after: desired,
+  }
+  plan.changeSet.changes = [memberChange]
   const config = { services: { [serviceId]: { build: previous } } }
   expect(watchPathsPatch(plan, config, tree)).toEqual({
     services: { [serviceId]: { build: { watchPatterns: desired.watchPatterns } } },
   })
   for (const unexpected of [
-    { ...change, after: { ...desired, builder: 'RAILPACK' } },
-    { ...change, after: { ...desired, dockerfilePath: 'other/Dockerfile' } },
-    { ...change, field: 'deploy', details: ['deploy.startCommand (a → b)'] },
-    { ...change, details: ['build.watchPatterns (old → new)', 'build.builder (a → b)'] },
+    { ...memberChange, after: { ...desired, builder: 'RAILPACK' } },
+    { ...memberChange, after: { ...desired, dockerfilePath: 'other/Dockerfile' } },
+    { ...memberChange, field: 'deploy', details: ['deploy.startCommand (a → b)'] },
+    { ...memberChange, details: ['build.watchPatterns (old → new)', 'build.builder (a → b)'] },
   ]) {
     expect(() =>
       watchPathsPatch(
