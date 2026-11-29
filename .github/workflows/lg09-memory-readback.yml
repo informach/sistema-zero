@@ -1,7 +1,7 @@
 name: LG09 calibração do sensor oficial de memória
 on:
   push:
-    branches: ['ops/lg09-memory-readback-20261129']
+    branches: ['ops/lg09-memory-calibration-v2-20261129']
 permissions:
   contents: read
 jobs:
