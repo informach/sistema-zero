@@ -22,6 +22,8 @@ Aplicam-se as restrições do plano principal. Criança não recebe call-to-acti
 
 **Interface:** `resolveProMultiplayerDescriptor(tree,metadata):ParseResult<EngineDescriptor>`; só aceita cópias/hash/SDK registrados. Árvore arbitrária pode continuar guardada e editável sem ser declarada homologada para partida online.
 
+A remoção de Multiplayer em código manual requer análise semântica dos arquivos e das referências, incluindo aliases, callbacks, imports e arquivos extras. O MP-02 conserva a extensão diante de código avançado, acesso dinâmico ao global, fonte sem IR ou análise ainda indisponível. Substituir essa recusa por prova de ausência de uso quando possível; ambiguidade continua gerando diagnóstico, sem apagar a fonte. Não usar busca textual como prova de segurança nem interpretar a própria declaração da extensão como uma referência de uso.
+
 - [ ] Testar template com lista vazia e motor real alterado:
 
 ```ts

@@ -42,7 +42,7 @@ test('a combinação fixada passa por uma conexão real', async () => {
 
 **Arquivos:** criar `packages/core/src/multiplayer/composition.ts`, `composition.test.ts`; modificar `packages/studio/src/extensions/types.ts`, `compatibility.ts`, `lifecycle.ts`, `packages/studio/src/state/projectValidation.ts`, `python/extensions/operations.ts`; criar `packages/studio/src/extensions/multiplayer-composition.test.ts`.
 
-- [ ] Registrar testes de duas principais, dois complementos, Multiplayer sem motor, versão desconhecida, motor desinstalado com blocos usados e importação com permissão ainda não concedida:
+- [x] Registrar testes de duas principais, dois complementos, Multiplayer sem motor, versão desconhecida, motor desinstalado com blocos usados e importação com permissão ainda não concedida:
 
 ```ts
 test('recusa duas principais sem alterar o documento', () => {
@@ -54,9 +54,9 @@ test('recusa duas principais sem alterar o documento', () => {
 ```
 
 `compositionFixture(ids:string[]):CompositionInput` é helper local que preenche catálogo pinado, versões e linguagem; não contém regra de validação.
-- [ ] Rodar `bun test packages/core/src/multiplayer/composition.test.ts`; observar falha por função ausente. Implementar validação bilateral, papel `primary|companion`, diagnósticos e serialização preservada. Separar declaração guardada, instalação disponível e consentimento de execução: `sanitizeImportedExtensions` não pode descartar Multiplayer por ausência momentânea de permissão.
-- [ ] Implementar lifecycle onde principal controla palco e complemento registra recursos/dispose; testar stop, restart, reload e importação sem consentimento. O usuário mantém o arquivo e recebe erro acionável; remover extensão exige resolver suas referências.
-- [ ] Rodar testes Core, `bun run --cwd packages/studio test` e typechecks Core/Studio. Conferir exportação individual e bibliotecas auxiliares sem falsa contagem de extensão. Registrar MP-02 e comitar.
+- [x] Rodar `bun test packages/core/src/multiplayer/composition.test.ts`; observar falha por função ausente. Implementar validação bilateral, papel `primary|companion`, diagnósticos e serialização preservada. Separar declaração guardada, instalação disponível e consentimento de execução: `sanitizeImportedExtensions` não pode descartar Multiplayer por ausência momentânea de permissão.
+- [x] Implementar lifecycle onde principal controla palco e complemento registra recursos/dispose; testar stop, restart, reload e importação sem consentimento. O usuário mantém o arquivo e recebe erro acionável; remover extensão exige resolver suas referências.
+- [x] Rodar testes Core, `bun run --cwd packages/studio test` e typechecks Core/Studio. Conferir exportação individual e bibliotecas auxiliares sem falsa contagem de extensão. Registrar MP-02 e comitar.
 
 ## MP-03 · Protocolo, limites, erros e schemas de fronteira
 
@@ -64,7 +64,7 @@ test('recusa duas principais sem alterar o documento', () => {
 
 **Arquivos:** criar `packages/core/src/multiplayer/{types,schemas,limits,errors,index}.ts`, `schemas.test.ts`, `limits.test.ts`; modificar exports de `packages/core/package.json`.
 
-- [ ] Cobrir NaN/infinito, negativos, overflow de seq/tick, campo extra, envelope acima de 4 KiB, IDs de entidade alheia e protocolo futuro:
+- [x] Cobrir NaN/infinito, negativos, overflow de seq/tick, campo extra, envelope acima de 4 KiB, IDs de entidade alheia e protocolo futuro:
 
 ```ts
 test('não aceita vetor com valor não finito', () => {
@@ -73,9 +73,9 @@ test('não aceita vetor com valor não finito', () => {
 })
 ```
 
-- [ ] Rodar `bun test packages/core/src/multiplayer/schemas.test.ts`; implementar schemas Zod estritos e inteiros limitados. Autenticação e propriedade semântica de entidade serão verificadas também em aplicação/kernel; validação estrutural não substitui essas verificações.
-- [ ] Definir mapa HTTP e catálogo de mensagens para criança/responsável/operador. Código público não revela motivo privado; logs usam correlationId e erro tipado. Implementar limites no mesmo módulo importado por cliente, publicação e servidor, sem cópia por motor.
-- [ ] Repetir testes e typecheck Core; gerar fixtures positivas/negativas usadas pelo fuzz MP-56. Exigir que cada erro tenha mensagem e status e que nenhuma versão desconhecida seja aceita por fallback. Registrar MP-03 e comitar.
+- [x] Rodar `bun test packages/core/src/multiplayer/schemas.test.ts`; implementar schemas Zod estritos e inteiros limitados. Autenticação e propriedade semântica de entidade serão verificadas também em aplicação/kernel; validação estrutural não substitui essas verificações.
+- [x] Definir mapa HTTP e catálogo de mensagens para criança/responsável/operador. Código público não revela motivo privado; logs usam correlationId e erro tipado. Implementar limites no mesmo módulo importado por cliente, publicação e servidor, sem cópia por motor.
+- [x] Repetir testes e typecheck Core; gerar fixtures positivas/negativas usadas pelo fuzz MP-56. Exigir que cada erro tenha mensagem e status e que nenhuma versão desconhecida seja aceita por fallback. Registrar MP-03 e comitar.
 
 ## MP-04 · Regras declarativas, tipagem e cálculo de orçamento
 

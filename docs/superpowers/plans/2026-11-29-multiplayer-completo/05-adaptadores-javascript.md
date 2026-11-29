@@ -100,6 +100,8 @@ test('handle de uma geração encerrada não controla a entidade nova', async ()
 
 **Interface:** `createWorld3dAdapter(runtime:World3dRuntimeBridge):Adapter`. Mundo publicado imutável e modificações temporárias da partida são modelos separados; nenhuma ação do visitante edita o projeto do autor.
 
+Achado do MP-02: o reinício individual do Mundo 3D é leve e seu bootstrap ainda não instala o contexto gerenciado exigido pelo complemento. Antes de homologar o adaptador, implementar o contexto real e comprovar descarte de recursos no runtime. Não habilitar suporte apenas mudando `managedProjectRun` no descritor. Preservar o comportamento individual e testar os ciclos de sala, parada, nova carga e reinício do jogo com sua semântica explícita.
+
 - [ ] Criar teste de reset de sessão:
 
 ```ts

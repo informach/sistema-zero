@@ -74,8 +74,8 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | ID | Entregável | Dependências diretas | Estado |
 | --- | --- | --- | --- |
 | MP-01 | Versões, locks e cadeia qualificada | Nenhuma | [x] [Evidência](../../../qa/multiplayer/MP-01.md), `57993dc5f` |
-| MP-02 | Composição e preservação | 01 | [ ] |
-| MP-03 | Protocolo, schemas e limites | 02 | [ ] |
+| MP-02 | Composição e preservação | 01 | [x] [Evidência](../../../qa/multiplayer/MP-02.md), `16da8c835` |
+| MP-03 | Protocolo, schemas e limites | 02 | [x] [Evidência](../../../qa/multiplayer/MP-03.md), `52a17f334` |
 | MP-04 | Regras e análise de custo | 03 | [ ] |
 | MP-05 | Kernel 2D e ABI | 01,04 | [ ] |
 | MP-06 | Kernel 3D e controladores | 05 | [ ] |

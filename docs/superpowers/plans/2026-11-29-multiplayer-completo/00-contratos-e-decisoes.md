@@ -113,7 +113,11 @@ mergeRightsIntervals(intervals: readonly RightsInterval[]): readonly RightsInter
 addCalendarMonths(utc: string, months: number): string
 ```
 
-`CompositionInput` contém linguagem, declarações de extensão e descritor Pro opcional; `CompositionResult` é união `{ok:true, primary:EngineDescriptor|null, multiplayer:boolean}` ou `{ok:false, diagnostics:Diagnostic[]}`. `Diagnostic={code:MultiplayerErrorCode,path:string,message:string}`. `ParseResult<T>={ok:true,value:T}|{ok:false,diagnostics:Diagnostic[]}`. `HostingPolicyInput={now:string,binding:PublicationBinding,manifest:MultiplayerManifest|null,intervals:readonly RightsInterval[],policyVersion:number,rightsEpoch:number,legacyGraceEnd:string|null}`. O chamador só pode construir esse input após prova de propriedade e visibilidade.
+`CompositionInput` contém linguagem, declarações de extensão, catálogo aprovado, combinações de adaptador homologadas e seleção Pro opcional. `CompositionResult` é união `{ok:true, primary:EngineSelection|null, multiplayer:boolean}` ou `{ok:false, diagnostics:Diagnostic[]}`. `EngineSelection={engineId,language,engineVersion}` descreve a seleção durante a autoria. `EngineDescriptor` acrescenta os hashes e a versão do adaptador após resolução e verificação dos artefatos na publicação. Não inventar hash para validar uma instalação no editor. O catálogo e o inventário Pro são entradas do host confiável, nunca campos autoritativos do documento do aluno.
+
+`Diagnostic={code:MultiplayerErrorCode,path:string,message:string}`. `ParseResult<T>={ok:true,value:T}|{ok:false,diagnostics:Diagnostic[]}`. `HostingPolicyInput={now:string,binding:PublicationBinding,manifest:MultiplayerManifest|null,intervals:readonly RightsInterval[],policyVersion:number,rightsEpoch:number,legacyGraceEnd:string|null}`. O chamador só pode construir esse input após prova de propriedade e visibilidade.
+
+Na integração com documentos individuais legados, a inspeção de papéis não reescreve versões históricas como se fossem a versão atual. Novas instalações conferem a versão disponível; a validação de publicação Multiplayer exige catálogo e adaptador aprovados para a versão exata. Declaração, disponibilidade e consentimento são verificações separadas. Uma importação não pode eliminar a declaração para conseguir abrir ou executar. Até haver ambiente e autorização, retorna diagnóstico e preserva o original. O lifecycle do complemento usa `attachRun(context)`, sem criar outro palco, e registra recursos no contexto descartável da execução. IDs de blocos usam `multiplayer_`; a IR JavaScript reserva o namespace `mp:`.
 
 ## 4. Parâmetros publicados e limites operacionais
 
@@ -144,8 +148,13 @@ Arquivo dono: `packages/core/src/multiplayer/limits.ts`. Parâmetros não defini
 | Histórico de previsão / rewind competitivo | Até 2 s / até 200 ms em consultas de acerto, sem reescrever mundo já confirmado. |
 | Convidados gratuitos por conta responsável | Até 3 perfis de participação, separados da franquia paga de perfis de criação. |
 | Inatividade de convite / validade máxima | 24 h / 7 dias; rotação ou encerramento revoga imediatamente. |
+| Argumentos numéricos por ação / magnitude absoluta | 16 / 1.000.000, defaults técnicos de homologação; cada ação publicada pode restringir mais. |
+| Sequência, tick, revisão e ID de entidade no protocolo | Inteiros sem sinal de 32 bits; não aceitar wrap silencioso. |
+| Identificador de ação / operação confirmável | Slug ASCII de até 64 caracteres / UUID pelo contrato de identidade existente. |
 
 Validador recusa excesso com diagnóstico; não trunca projeto em silêncio. Ao esgotar orçamento durante jogo, encerrar a sala com causa técnica e recibo. Tick que ultrapassa orçamento de CPU não executa passos ilimitados para compensar atraso. Lobbies e salas em recuperação ocupam slot até término seguro; uma desconexão não libera slot para duplicação.
+
+Os parsers de fronteira aceitam apenas objetos estritos e números finitos. O adaptador HTTP/WSS limita os bytes recebidos antes de decodificar JSON. `parseRuleCommand(input,context?)` pode receber `allowedEntityIds` calculados pelo host para rejeitar referências fora da vista autorizada. Sem esse contexto, o resultado comprova somente estrutura. Mesmo com contexto, aplicação e kernel precisam conferir geração, ação, propriedade e estado atual; o parser não concede uma capacidade.
 
 ## 5. Formato de regras e API autoral
 
