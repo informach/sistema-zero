@@ -7,6 +7,10 @@
 
 ### Revisão posterior autorizada pela direção · 29/11/2026
 
+**Fechamento da análise:** 11 achados de código corrigidos e integrados na staging; os quatro grupos de tipos dos 14 pacotes passaram no GitHub (`46306415376`). O [relatório](revisao-staging-fase1/relatorio.md), o [leitor](revisao-staging-fase1/index.html) e a matriz das 21 tarefas P1 registram provas, reaproveitamento, substituições, migrações e aceite. As notas abaixo preservam a cronologia; não representam o estado final de cada commit. Aprovação global e implantação devem ser conferidas no [CI canônico da staging](https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging).
+
+**Integrações finais:** expectativa SQL do calendário financeiro alinhada a `fundingBusy:false`, mantendo comparação exata (9 testes, 0 falhas, 21 verificações); gerador do leitor corrigido para preservar CSS/JavaScript, com validação de HTML/JSON incluída no verificador documental. Código de aplicações permanece congelado desde `dac9c0929`; os ajustes seguintes são de testes/documentação. Nenhuma tarefa nova da fase 1 é declarada implementada por esta revisão. Manter a pausa da sequência antiga e usar o levantamento P1 para o trabalho seguinte.
+
 O pedido posterior é revisar/corrigir os lotes1–19 e levantar o delta da staging para a nova fase1 familiar. Não iniciar o lote20 antigo. As correções oficiais18/19 (`618c2ce37`/`becc5f75f`) e a staging posterior `a6ac0178f` foram incorporadas à revisão em checkout isolado, preservando a árvore compartilhada.
 
 Primeiro conjunto de correções: protocolo institucional versionado por fonte, fila/reconciliação, autorização nominal por criança e tratamento do legado, escopo/ordem de locks na moderação, evidência incompleta e contrato do cartãoKids. Provas locaisSQL: Auth9/9, Institutions49/49, Hub6/6 e Members0071/1; regressões de aplicação/HTTP/BFF/UI registradas na rodada. A compilação e a suíte completa ficam com o CI, ainda sem resultado deste conjunto nesta edição. Integração financeira da revisão continua em andamento em commit separado; nenhuma fase1 nova foi liberada.
