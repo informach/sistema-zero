@@ -251,7 +251,14 @@ function ObjectivesCard({
                 text: extraFaltando ? verificacao.cumpridoComExtra : verificacao.cumprido,
                 tone: 'ok',
               }
-            : { text: verificacao.faltou, tone: 'falta' },
+            : {
+                text:
+                  required.filter((o) => !result.results.find((r) => r.id === o.id)?.passed)
+                    .length > 1
+                    ? verificacao.faltaram
+                    : verificacao.faltou,
+                tone: 'falta',
+              },
       )
       const ganho = result.gamification?.xpAwarded ?? 0
       setXp(ganho > 0 ? ganho : null)

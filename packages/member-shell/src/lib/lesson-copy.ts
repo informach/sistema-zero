@@ -49,6 +49,8 @@ export interface LessonCopy {
     progresso: (cumpridos: number, total: number) => string
     cumprido: string
     faltou: string
+    /** Mais de um objetivo obrigatório ainda não cumprido. */
+    faltaram: string
     /** O projeto passou do limite da rota (413 `PAYLOAD_TOO_LARGE`, 2 MB) ao ser conferido. */
     grandeDemais: string
     /** Os obrigatórios passaram e ainda há desafio extra por cumprir. */
@@ -396,6 +398,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     progresso: (cumpridos, total) => `${cumpridos} de ${total} cumpridos`,
     cumprido: 'Objetivo cumprido!',
     faltou: 'Ainda falta um objetivo. Veja a lista e tente de novo.',
+    faltaram: 'Ainda faltam alguns objetivos. Veja a lista e tente de novo.',
     grandeDemais:
       'Seu projeto ficou grande demais para conferir. Tire algumas imagens ou sons e tente de novo.',
     cumpridoComExtra: 'Objetivos cumpridos! Ainda tem um desafio extra, se você quiser.',

@@ -288,7 +288,12 @@ async function importarEPublicar(options: {
     ...authored,
     blocks: authored.blocks
       .filter((b) => usados.has(b.key) || (options.manter ?? []).includes(b.key))
-      .map((b) => semExemplosDePartesFora(b, new Set(partes.map((s) => s.key as string)))),
+      .map((b) =>
+        semExemplosDePartesFora(
+          b,
+          new Set(partes.map((s) => (s as Record<string, unknown>).key as string)),
+        ),
+      ),
     sections: partes,
   }
   if (!isLearningManifest(semVideos))

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import type { AtalhosDoEnsaio } from './fixtures/client'
 
 async function arrastar(page: Page, de: [number, number], ate: [number, number]) {
@@ -517,7 +517,13 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
     'Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.',
     'No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.',
   ]
-  const [usaANave, caixa, folha, anima, naveAnimada] = OBJETIVOS_DA_NAVE.map(objetivo)
+  const [usaANave, caixa, folha, anima, naveAnimada] = OBJETIVOS_DA_NAVE.map(objetivo) as [
+    Locator,
+    Locator,
+    Locator,
+    Locator,
+    Locator,
+  ]
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
   // O "0 de 9" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
   await expect(naveAnimada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
