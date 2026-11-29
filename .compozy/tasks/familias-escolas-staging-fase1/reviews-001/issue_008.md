@@ -3,7 +3,7 @@ status: resolved
 file: packages/institutions/src/infrastructure/persistence/drizzle/enrollment.repository.ts
 line: 478
 severity: medium
-author: claude-code
+author: codex
 provider_ref:
 ---
 

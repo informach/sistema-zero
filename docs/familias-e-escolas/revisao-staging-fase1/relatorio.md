@@ -1,6 +1,6 @@
 # Revisão dos lotes 1–19 e preparação da nova fase 1
 
-**Escopo:** revisão do código dos dezenove lotes da proposta anterior, correção dos achados comprovados e levantamento para a fase 1 familiar completa. **Ambiente:** staging; nenhuma promoção de produção ou cobrança real faz parte desta revisão. **Estado desta edição:** correções integradas na staging; verificação global e implantação ainda em acompanhamento. Os resultados locais e os links de CI abaixo distinguem as provas já obtidas das verificações pendentes.
+**Escopo:** revisão do código dos dezenove lotes da proposta anterior, correção dos achados comprovados e levantamento para a fase 1 familiar completa. **Ambiente:** staging; nenhuma promoção de produção ou cobrança real faz parte desta revisão. **Estado desta edição:** os 11 achados de código estão corrigidos e integrados na staging; os quatro grupos de tipos passaram no GitHub. A aprovação do CI global e da implantação deve ser conferida no workflow canônico. As evidências abaixo distinguem essas verificações.
 
 ## Parecer
 
@@ -81,9 +81,11 @@ Os testes locais foram focados e serializados em Bun 1.3.11. Kids/Admin utilizam
 
 As contagens referem-se a execuções distintas e não devem ser somadas como testes únicos. A seleção de logs, hashes e resultados está em [evidencias.json](evidencias.json). Os logs completos permanecem no diretório de evidências informado nesse arquivo; as regressões estão versionadas junto do código.
 
-Foram publicados na staging os commits `6d2df72f7c8a402e6fce930ef7a2e35dbbae12c9` (identidade/moderação/evidências), `ed7b7303f774b9622e4e8a374e009c717e40fcc1` (financeiro e proteção do crédito) e `611cd7b3c46a84bc350ed6e1e8b701448afbdb0f` (contratos apontados pela compilação no GitHub). Alterações independentes da outra frente, incluindo o commit `b04a8d27bdc7a59d358e69d51a94b4a3758b1257`, foram preservadas.
+Foram publicados na staging os commits `6d2df72f7c8a402e6fce930ef7a2e35dbbae12c9` (identidade/moderação/evidências), `ed7b7303f774b9622e4e8a374e009c717e40fcc1` (financeiro e proteção do crédito), `611cd7b3c46a84bc350ed6e1e8b701448afbdb0f` (contratos apontados pela compilação no GitHub) e `dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b` (DTO e fixture do painel administrativo). Alterações independentes da outra frente, incluindo o commit `b04a8d27bdc7a59d358e69d51a94b4a3758b1257`, foram preservadas.
 
-O [CI completo das correções financeiras](https://github.com/informach/sistema-zero/actions/runs/46304683598) e a [conferência de tipos dos contratos](https://github.com/informach/sistema-zero/actions/runs/46305412345) estão em acompanhamento. O job Kids E2E do [CI da primeira integração](https://github.com/informach/sistema-zero/actions/runs/46301850494) passou, comprovando o conserto 010 naquele SHA; isso não substitui a aprovação do HEAD posterior. A compilação posterior encontrou uma propriedade duplicada no DTO administrativo e uma fixture sem contexto de tipos, tratadas antes de encerrar a revisão.
+A [conferência de tipos dos contratos](https://github.com/informach/sistema-zero/actions/runs/46306415376), no SHA `dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b`, concluiu **com sucesso** os quatro grupos, cobrindo os 14 pacotes afetados. Os erros de DTO e fixture do Admin estão corrigidos; seus testes focados adicionais passaram 22/22 e 2/2. Os commits documentais posteriores não modificam aplicações.
+
+O job Kids E2E do [CI da primeira integração](https://github.com/informach/sistema-zero/actions/runs/46301850494) passou, comprovando o conserto 010 naquele SHA. O [CI intermediário financeiro](https://github.com/informach/sistema-zero/actions/runs/46304683598) incluiu a duplicação do DTO administrativo antes do conserto, portanto não serve como aprovação final. Consultar o [CI canônico da staging](https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging) para o resultado da versão final e a implantação correspondente. Aprovação de tipos ou de um job não significa aprovação do workflow inteiro.
 
 O workflow canônico contém verificações SQL explícitas de Auth, Hub e Funnel, além das verificações existentes de Institutions, Payments e Members. O workflow auxiliar de tipos não implanta e não substitui o CI completo. Nenhuma execução ativa foi cancelada para acelerar a fila.
 

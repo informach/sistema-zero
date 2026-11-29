@@ -3,7 +3,7 @@ status: resolved
 file: packages/institutions/src/application/institution-people.service.ts
 line: 367
 severity: critical
-author: claude-code
+author: codex
 provider_ref:
 ---
 

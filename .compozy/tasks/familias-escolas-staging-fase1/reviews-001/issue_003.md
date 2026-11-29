@@ -1,9 +1,9 @@
 ---
-status: valid
+status: resolved
 file: packages/funnel/src/server/family-plan.ts
 line: 672
 severity: medium
-author: claude-code
+author: codex
 provider_ref:
 ---
 
@@ -39,3 +39,10 @@ Slots duráveis são calculados por active+1; fim do1 com2ativo oferece2ocupado.
 - `extra-profile-slots.test.ts`: 6 pass / 0 fail, incluindo UNKNOWN, fonte ativa sem grant e 1000 claims alheios sem leituras individuais.
 - Sessão raiz criou/executou seu teste independente `tests/integration/extra-profile-slots-postgres.test.ts`: 1 pass / 0 fail / 4 asserts; verifica escopo por conta/buyer, slots, legado e checkout rotacionado em PostgreSQL real. Esse arquivo não foi editado pelo agente.
 - Logs `.tmp/review-19-lotes/testes/green-002-003-*.log` no workspace principal. Status segue `valid` até gates finais; testes/build/typecheck não executados pelo agente.
+
+
+## Fechamento da correção pela sessão principal
+
+A reprodução, a regressão local e a revisão das integrações confirmam a correção deste achado. O conjunto financeiro final e seus resultados estão em `docs/familias-e-escolas/revisao-staging-fase1/evidencias.json`. A [conferência de tipos dos 14 pacotes afetados](https://github.com/informach/sistema-zero/actions/runs/46306415376), no SHA `dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b`, concluiu os quatro grupos com sucesso.
+
+Estado `resolved` refere-se ao achado de código e às provas descritas. CI global e implantação permanecem gates separados; consultar o workflow canônico antes de liberar a base. As notas `valid` acima registram momentos anteriores da revisão.

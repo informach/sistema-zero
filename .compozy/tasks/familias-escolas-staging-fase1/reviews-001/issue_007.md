@@ -3,7 +3,7 @@ status: resolved
 file: packages/members/src/infrastructure/persistence/drizzle/lesson-evidence.repository.ts
 line: 85
 severity: medium
-author: claude-code
+author: codex
 provider_ref:
 ---
 

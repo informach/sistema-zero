@@ -1,9 +1,9 @@
 ---
-status: valid
+status: resolved
 file: packages/funnel/src/server/family-plan.ts
 line: 902
 severity: high
-author: claude-code
+author: codex
 provider_ref:
 ---
 
@@ -35,3 +35,10 @@ Pedido scheduled passa de oldCancel pending/requested para failed após48h; matr
 - Base do red: `origin/staging becc5f75f6099e5795555d1204afce04ca7bf6c6`; sessão raiz executou em série e confirmou 3 falhas `review002`.
 - Sessão raiz confirmou após implementação: arquivo completo `family-plan-change.test.ts` com 39 pass / 0 fail; regressões `review002`/`review003` incluídas. Logs em `.tmp/review-19-lotes/testes/green-002-003-*.log` no workspace principal.
 - O agente não executou testes/typecheck/build localmente, conforme coordenação de memória. Status permanece `valid` até revisão final e gates coordenados; não há commit/push.
+
+
+## Fechamento da correção pela sessão principal
+
+A reprodução, a regressão local e a revisão das integrações confirmam a correção deste achado. O conjunto financeiro final e seus resultados estão em `docs/familias-e-escolas/revisao-staging-fase1/evidencias.json`. A [conferência de tipos dos 14 pacotes afetados](https://github.com/informach/sistema-zero/actions/runs/46306415376), no SHA `dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b`, concluiu os quatro grupos com sucesso.
+
+Estado `resolved` refere-se ao achado de código e às provas descritas. CI global e implantação permanecem gates separados; consultar o workflow canônico antes de liberar a base. As notas `valid` acima registram momentos anteriores da revisão.

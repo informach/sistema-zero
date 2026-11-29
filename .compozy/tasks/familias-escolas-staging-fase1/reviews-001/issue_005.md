@@ -3,7 +3,7 @@ status: resolved
 file: packages/hub/src/infrastructure/persistence/drizzle/thread.repository.ts
 line: 804
 severity: high
-author: claude-code
+author: codex
 provider_ref:
 ---
 

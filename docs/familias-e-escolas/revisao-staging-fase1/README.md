@@ -6,7 +6,7 @@ Os planos originais continuam baseados na main registrada em sua elaboração. E
 
 As correções foram integradas em staging. Aprovação de tipos, CI completo e implantação são verificações distintas; o relatório aponta os respectivos resultados e links. Nenhum resultado local representa homologação de produção. A implantação da nova fase 1 é o trabalho seguinte, com seu aceite completo.
 
-Regeneração documental leve, a partir da raiz e com dependências locais instaladas:
+Regeneração documental leve, a partir de um checkout atualizado da staging revisada, com dependências locais instaladas:
 
 ```powershell
 python docs/familias-e-escolas/revisao-staging-fase1/gerar.py
@@ -15,3 +15,5 @@ python docs/familias-e-escolas/revisao-staging-fase1/verificar.py
 ```
 
 Esses comandos não executam a futura funcionalidade. O relatório e a seleção de evidências são mantidos pela revisão; não são sobrescritos pelo gerador. Não confundir esses comandos com os verificadores integrados das propostas anteriores, que também geram PDFs e executam verificações pesadas.
+
+Copiar estes entregáveis para um workspace compartilhado não atualiza seu código, índice ou HEAD. O verificador deve rodar na base revisada; um checkout antigo pode corretamente acusar a ausência de arquivos novos das correções.

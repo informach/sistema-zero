@@ -3,7 +3,7 @@ status: resolved
 file: packages/hub/src/application/moderation/moderation.service.ts
 line: 350
 severity: high
-author: claude-code
+author: codex
 provider_ref:
 ---
 

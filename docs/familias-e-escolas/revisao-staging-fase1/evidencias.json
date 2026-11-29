@@ -183,7 +183,14 @@
   "ci": {
     "kidsE2EBeforeFinancialChanges": "https://github.com/informach/sistema-zero/actions/runs/46301850494",
     "canonicalFinancial": "https://github.com/informach/sistema-zero/actions/runs/46304683598",
-    "contractTypes": "https://github.com/informach/sistema-zero/actions/runs/46306415376",
-    "statusAtPublication": "Validação global em andamento; consultar conclusão e SHA de cada execução. Resultados anteriores não comprovam o HEAD final."
+    "contractTypes": {
+      "url": "https://github.com/informach/sistema-zero/actions/runs/46306415376",
+      "sha": "dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b",
+      "conclusion": "success",
+      "groups": 4,
+      "packages": 14
+    },
+    "statusAtPublication": "Tipos aprovados. Consultar o CI canônico da staging para aprovação global e implantação; resultados locais não substituem esse gate.",
+    "canonicalStaging": "https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging"
   }
 }

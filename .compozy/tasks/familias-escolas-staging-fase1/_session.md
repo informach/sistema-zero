@@ -49,3 +49,7 @@ Fontes das propostas/planos anteriores também são trabalho autorizado desta co
 2. Acompanhar os tipos e o CI completo; corrigir qualquer falha real antes de concluir. Não repetir suítes locais já verdes sem mudança relevante.
 3. Confirmar deploy/migrations/saúde de staging; atualizar a evidência de liberação. Não publicar produção.
 4. Fechar status das issues e entregar links ao relatório/levantamento com o estado real dos gates. Nenhuma tarefa P1 é declarada implementada por esta revisão.
+
+## Atualização de fechamento de tipos
+
+Auxiliar 46306415376/dac9 terminou success nos quatro grupos (14 pacotes). Os 11 achados estão resolved com prova local/revisão/tipos; aprovação global/deploy continua separada. O código está congelado desde dac9; commits posteriores são documentais. Os entregáveis foram espelhados no workspace original, sem atualizar sua árvore de código. O verificador no original acusou extra-profile-slots.ts ausente porque ele ainda está em uma revisão anterior; a verificação obrigatória passou no checkout isolado correto. Isso não é defeito da correção e não autoriza sobrescrever a árvore compartilhada.

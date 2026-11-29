@@ -3,7 +3,7 @@ status: resolved
 file: packages/community-kids/src/components/kids/child-plan-card.tsx
 line: 31
 severity: medium
-author: claude-code
+author: codex
 provider_ref:
 ---
 
