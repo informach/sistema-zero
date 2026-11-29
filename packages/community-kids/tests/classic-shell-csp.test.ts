@@ -82,7 +82,7 @@ for (const config of CONFIGS) {
     const script = `
       const mod = await import(${JSON.stringify(config)})
       const rules = await mod.default.headers()
-      const specific = rules.filter(r => r.source === '/api/studio/classic-shell')
+      const specific = rules.filter(r => r.source === '/v1/classic-shell/1.html')
       const lower = Object.fromEntries(specific.flatMap(r => r.headers).map(h => [h.key.toLowerCase(), h.value]))
       const global = rules.filter(r => r.source === '/:path*').flatMap(r => r.headers)
       console.log(JSON.stringify({ count: specific.length, lower, global }))

@@ -20,7 +20,7 @@ import { CLASSIC_GAME_FRAME_ALLOW } from './frame-permissions'
 
 export const CLASSIC_SHELL_PATH = '/v1/classic-shell/1.html'
 /** Mesma casca canônica, entregue pelo host para a política de foco do WebKit. */
-export const CLASSIC_SHELL_HOST_PATH = '/api/studio/classic-shell'
+export const CLASSIC_SHELL_HOST_PATH = CLASSIC_SHELL_PATH
 /** O mesmo sandbox da prévia direta (`PreviewIframe`): nunca `allow-same-origin`. */
 export const CLASSIC_SHELL_GAME_SANDBOX = 'allow-scripts allow-modals allow-pointer-lock'
 
