@@ -542,7 +542,8 @@ const extra: Record<string, Record<string, string[]>> = {
     'marketing-app': [],
     helpdesk: [],
     'evolution-api': [],
-    community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN'],
+    // LG07: a casca existente é ativada por configuração, preservada nos dois apps.
+    community: ['RELEASE_MAINTENANCE_MODE', 'SENTRY_DSN', 'STUDIO_CLASSIC_SHELL_ENABLED'],
     funnel: ['CATALOG_OFFER_SLUG', 'SENTRY_DSN'],
     members: [
       'CENARIOS_MODO',
@@ -566,6 +567,7 @@ const extra: Record<string, Record<string, string[]>> = {
       'COURSE_PROMOTION_TARGET_FUNNEL_URL',
     ],
     'community-kids': [
+      'STUDIO_CLASSIC_SHELL_ENABLED',
       'KIDS_REFORM_NOTICE_ENABLED',
       'OPENROUTER_MODEL',
       'RELEASE_MAINTENANCE_MODE',
