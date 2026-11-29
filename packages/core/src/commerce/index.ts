@@ -77,6 +77,11 @@ export const CommerceOriginSchema = z.discriminatedUnion('kind', [
   // marcada "Pode ser vendida na página do produto". O lugar do botão (`place`) viaja AO LADO da
   // origem, nunca dentro dela: a origem identifica a compra, o lugar só alimenta a Origem das vendas.
   z.strictObject({ kind: z.literal('offer'), offerRef }),
+  // A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14): a oferta
+  // é a do plano pelo código (`CODE_PLAN_DEFAULT_OFFER_SLUG`, com a irmã de 6 meses), e o funil
+  // confere a inscrição no `institutions` antes de cobrar. Chave no funil:
+  // `institution-enrollment:<enrollmentId>`.
+  z.strictObject({ kind: z.literal('institution-enrollment'), enrollmentId: z.uuid() }),
 ])
 export type CommerceOrigin = z.infer<typeof CommerceOriginSchema>
 export interface CommerceContact {

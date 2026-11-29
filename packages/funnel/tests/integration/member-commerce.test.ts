@@ -2,15 +2,10 @@ import { beforeEach, describe, expect, test } from 'bun:test'
 import type { CommerceCatalogOffer } from '@sistemazero/core/commerce'
 import { clearOfferCache } from '../../src/server/catalog'
 import { handleMemberCommerce, type MemberCommerceDeps } from '../../src/server/member-commerce'
-import { commerceClaimKey } from '../../src/server/member-commerce-plan-group'
-import type {
-  MemberCheckout,
-  MemberCommerceStore,
-  MemberCustomer,
-} from '../../src/server/member-commerce-store'
 import { makeGrantMembers } from '../../src/server/members-grant'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
+import { createFakeMemberCommerceStore } from '../fakes/fake-member-commerce-store'
 
 const accountId = '10000000-0000-4000-8000-000000000001'
 const offer: CommerceCatalogOffer = {
@@ -52,147 +47,8 @@ function setup() {
   const state = createFakeRepo()
   const gw = createFakeGateway()
   gw.gateway.getOffer = async () => ({ status: 200, body: offer })
-  const checkouts = new Map<string, MemberCheckout>()
-  let customer: MemberCustomer | null = null
-  const claims = new Map<
-    string,
-    import('../../src/server/member-commerce-store').MemberProductClaim
-  >()
-  let queue = Promise.resolve()
-  const store: MemberCommerceStore = {
-    async customer() {
-      return customer
-    },
-    async prepare(i) {
-      const existing = [...checkouts.values()].find(
-        (c) => c.accountId === i.accountId && c.offerId === i.offerId,
-      )
-      const originKey = JSON.stringify(i.origin)
-      if (existing && i.replaceCheckoutId !== existing.id) {
-        existing.originKeys = [...new Set([...existing.originKeys, originKey])]
-        return structuredClone(existing)
-      }
-      const lead = await state.repo.createLead('kids/member-commerce')
-      await state.repo.updateLead(lead.id, {
-        nome: i.contact.nome,
-        email: i.contact.email,
-        buyerUserId: i.accountId,
-        buyerIsNew: false,
-        buyerRegisteredAt: new Date(),
-        memberContext: i.context,
-      })
-      const checkout: MemberCheckout = {
-        id: crypto.randomUUID(),
-        accountId: i.accountId,
-        offerId: i.offerId,
-        offerRef: i.offerRef,
-        leadId: lead.id,
-        origin: i.origin,
-        originKeys: [originKey],
-        presentation: i.presentation,
-        pendingRequest: null,
-        dispatchPlan: null,
-        attemptPhase: 'ready',
-        cardAttemptId: crypto.randomUUID(),
-        createdAt: new Date(),
-      }
-      if (existing) checkouts.delete(existing.id)
-      checkouts.set(checkout.id, checkout)
-      return structuredClone(checkout)
-    },
-    async owned(id, account) {
-      const c = checkouts.get(id)
-      return c?.accountId === account ? structuredClone(c) : null
-    },
-    async recover(account, audience, origin) {
-      const c = [...checkouts.values()]
-        .reverse()
-        .find(
-          (c) =>
-            c.accountId === account &&
-            c.presentation.offer.product.audience === audience &&
-            c.originKeys.includes(JSON.stringify(origin)) &&
-            (c.pendingRequest !== null ||
-              Boolean(state.leads.get(c.leadId)?.paymentId) ||
-              Boolean(state.leads.get(c.leadId)?.subscriptionId)),
-        )
-      return c ? structuredClone(c) : null
-    },
-    async pending(account, audience) {
-      return [...checkouts.values()].filter(
-        (c) =>
-          c.accountId === account &&
-          c.presentation.offer.product.audience === audience &&
-          (c.pendingRequest ||
-            state.leads.get(c.leadId)?.paymentId ||
-            state.leads.get(c.leadId)?.subscriptionId) &&
-          !(state.leads.get(c.leadId)?.paidAt && state.leads.get(c.leadId)?.membersGrantedAt),
-      )
-    },
-    async withProductLock(account, product, task) {
-      const before = queue
-      let release!: () => void
-      queue = new Promise<void>((resolve) => {
-        release = resolve
-      })
-      await before
-      try {
-        return await task({
-          repo: state.repo,
-          claim: structuredClone(claims.get(`${account}:${product}`) ?? null),
-          owned: (id) => store.owned(id, account),
-          async registerOrigins(checkout, keys) {
-            const current = checkouts.get(checkout.id)!
-            current.originKeys = [...new Set([...current.originKeys, ...keys])]
-            return structuredClone(current)
-          },
-          async savePlan(checkout, pendingRequest, dispatchPlan, value) {
-            const c = {
-              ...checkout,
-              pendingRequest,
-              dispatchPlan,
-              attemptPhase: 'dispatched' as const,
-            }
-            checkouts.set(c.id, structuredClone(c))
-            claims.set(`${account}:${product}`, {
-              accountId: account,
-              productId: product,
-              checkoutId: c.id,
-              leadId: c.leadId,
-              createdAt: new Date(),
-            })
-            customer = {
-              accountId: account,
-              contact: value.contact,
-              birth: value.birth ?? null,
-              address: value.address ?? null,
-              updatedAt: new Date(),
-            }
-            return structuredClone(c)
-          },
-        })
-      } finally {
-        release()
-      }
-    },
-    async rejectPlan(id, account, planId) {
-      const c = checkouts.get(id)
-      if (c?.accountId !== account || c.dispatchPlan?.id !== planId) return
-      c.pendingRequest = null
-      c.dispatchPlan = null
-      c.attemptPhase = 'rejected'
-      c.cardAttemptId = crypto.randomUUID()
-      const key = `${account}:${commerceClaimKey(c.presentation.offer.product)}`
-      if (claims.get(key)?.checkoutId === id) claims.delete(key)
-    },
-    async clearRecordedPlan(id, account, planId) {
-      const c = checkouts.get(id)
-      if (c?.accountId !== account || c.dispatchPlan?.id !== planId) return
-      c.pendingRequest = null
-      c.dispatchPlan = null
-      c.attemptPhase = 'recorded'
-    },
-  }
+  // A loja fiel à de Postgres (chaves pelo `commerceOriginKey`), compartilhada com o lote 14.
+  const { store } = createFakeMemberCommerceStore(state)
   const deps: MemberCommerceDeps = {
     internalToken: 'internal-secret',
     repo: state.repo,
@@ -1216,10 +1072,17 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
     },
     content: { maxProfiles: 2 },
   }
-  const asInput = (target: CommerceCatalogOffer) => ({
+  // Lote 14: o plano pelo código só é vendido pela origem da inscrição pagável de instituição (o
+  // gateway falso confere a inscrição como pagável e a conta sem plano ativo).
+  const ENROLLMENT_A = '40000000-0000-4000-8000-0000000000a1'
+  const ENROLLMENT_B = '40000000-0000-4000-8000-0000000000b2'
+  const asInput = (target: CommerceCatalogOffer, enrollmentId = ENROLLMENT_A) => ({
     ...input,
     offerRef: target.slug,
-    origin: { kind: 'promotion', offerRef: target.slug },
+    origin:
+      target.product.sku === 'plano-familia-codigo'
+        ? { kind: 'institution-enrollment', enrollmentId }
+        : { kind: 'promotion', offerRef: target.slug },
   })
   function plansSetup() {
     const ctx = setup()
@@ -1248,16 +1111,27 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
     })
     return { ...ctx, failing }
   }
-  async function inspect(deps: MemberCommerceDeps, target: CommerceCatalogOffer) {
-    return (await handleMemberCommerce(request(asInput(target)), 'inspect', deps)).json()
+  async function inspect(
+    deps: MemberCommerceDeps,
+    target: CommerceCatalogOffer,
+    enrollmentId = ENROLLMENT_A,
+  ) {
+    return (
+      await handleMemberCommerce(request(asInput(target, enrollmentId)), 'inspect', deps)
+    ).json()
   }
   function pay(
     deps: MemberCommerceDeps,
     target: CommerceCatalogOffer,
     checkoutId: string,
     data: Record<string, unknown>,
+    enrollmentId = ENROLLMENT_A,
   ) {
-    return handleMemberCommerce(request({ ...asInput(target), checkoutId, data }), 'pay', deps)
+    return handleMemberCommerce(
+      request({ ...asInput(target, enrollmentId), checkoutId, data }),
+      'pay',
+      deps,
+    )
   }
 
   test('o Pix do plano pelo código em andamento segura a Comunidade com 409, sem devolver a compra do outro plano', async () => {
@@ -1312,17 +1186,18 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
       billingIntervalMonths: 1,
     })
     const a = await inspect(deps, sixMonths)
-    const b = await inspect(deps, monthly)
+    const b = await inspect(deps, monthly, ENROLLMENT_B)
     expect((await pay(deps, sixMonths, a.checkoutId, pixData)).status).toBe(200)
-    const back = await pay(deps, monthly, b.checkoutId, cardSubscriptionData)
+    const back = await pay(deps, monthly, b.checkoutId, cardSubscriptionData, ENROLLMENT_B)
     expect(await back.json()).toMatchObject({ checkoutId: a.checkoutId })
     expect(gw.calls.createSubscription).toHaveLength(0)
-    // As origens das ofertas do mesmo produto se juntam na compra que tem a vez (como antes).
+    // As origens das ofertas do mesmo produto se juntam na compra que tem a vez (como antes): desde
+    // o lote 14, as duas inscrições esperam o mesmo Pix.
     const keys = (await deps.store.owned(a.checkoutId, accountId))?.originKeys ?? []
-    expect(keys.some((key) => key.includes(monthly.slug))).toBe(true)
+    expect(keys).toContain(`institution-enrollment:${ENROLLMENT_B}`)
   })
 
-  test('o mesmo plano pago e entregue não segura o período seguinte (6 meses no Pix, depois o mensal)', async () => {
+  test('o plano pelo código pago e entregue: ainda ativo, a inscrição recusa antes da trava; vencido, a reivindicação entregue não segura', async () => {
     const { deps, gw, state } = plansSetup()
     const monthly: CommerceCatalogOffer = {
       ...codePlan,
@@ -1357,7 +1232,8 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
     if (!lead) throw new Error('lead sem pagamento')
     lead.paidAt = new Date()
     lead.membersGrantedAt = new Date()
-    // A matrícula do plano de 6 meses (produto do componente, oferta do MESMO plano).
+    // A matrícula do plano de 6 meses (produto do componente, oferta do MESMO plano): um plano só
+    // cobre os dois lugares, e o funil recusa antes da trava (lote 14).
     gw.gateway.getCommerceAccess = async () => ({
       status: 200,
       body: {
@@ -1366,6 +1242,14 @@ describe('lote 13: grupo de planos e meio de pagamento no mini checkout', () => 
         ],
       },
     })
+    const active = await pay(deps, monthly, b.checkoutId, cardSubscriptionData)
+    expect(active.status).toBe(409)
+    expect(((await active.json()) as { error: { code: string } }).error.code).toBe(
+      'FAMILY_PLAN_ACTIVE',
+    )
+    expect(gw.calls.createSubscription).toHaveLength(0)
+    // Vencido o plano, a reivindicação da compra paga e entregue não segura o período seguinte.
+    gw.gateway.getCommerceAccess = async () => ({ status: 200, body: { items: [] } })
     expect((await pay(deps, monthly, b.checkoutId, cardSubscriptionData)).status).toBe(200)
     expect(gw.calls.createSubscription).toHaveLength(1)
   })

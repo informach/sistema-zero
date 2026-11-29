@@ -14,6 +14,7 @@ import { json, jsonError, safeJson } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
 import { resolveCharge } from './catalog'
 import type { CheckoutDeps } from './checkout'
+import { enrollExistingPlan, institutionOriginGuard } from './institution-enrollment'
 import { chargeMemberCheckout } from './member-commerce-charge'
 import { memberCheckoutState } from './member-commerce-state'
 import type { MemberCommerceStore } from './member-commerce-store'
@@ -67,6 +68,8 @@ export async function handleMemberCommerce(
       'restart',
       'default-offer',
       'quote',
+      // Lote 14: a família com o plano da família ativo inscreve pelo código sem pagar.
+      'enroll-existing-plan',
     ].includes(action)
   )
     return jsonError('Ação inválida.', 404, 'NOT_FOUND')
@@ -95,6 +98,16 @@ export async function handleMemberCommerce(
       parsedOffer.data.product.audience === input.account.audience
       ? json({ offer: parsedOffer.data })
       : jsonError('Oferta indisponível.', 503, 'OFFER_UNAVAILABLE')
+  }
+  if (action === 'enroll-existing-plan') {
+    // O plano pelo código é da área Kids: a inscrição não existe na conta adulta.
+    if (input.account.audience !== 'kids')
+      return jsonError('Inscrição não encontrada.', 404, 'NOT_FOUND')
+    return enrollExistingPlan(
+      deps.gateway,
+      { origin: input.origin, accountId: input.account.userId },
+      { log: deps.checkout.log },
+    )
   }
   const owned =
     action === 'recover'
@@ -179,6 +192,19 @@ export async function handleMemberCommerce(
   const offer = offerParsed.data
   if (offer.product.audience !== input.account.audience || offer.product.status !== 'active')
     return jsonError('Oferta não disponível.', 404, 'OFFER_UNAVAILABLE')
+  // Lote 14 (seção 3.2): o plano pelo código só é vendido com uma inscrição pagável de
+  // instituição, e a inscrição só aceita esse plano. Tudo ANTES da cotação, dos termos, do
+  // `prepare` e da trava (`chargeMemberCheckout`): nenhuma chamada HTTP acontece lá dentro. O
+  // `pay` com `resume` (cobrança já despachada) e o `status` não passam aqui: o dinheiro já está
+  // em curso.
+  if (action !== 'status' && !(action === 'pay' && input.data?.resume === true)) {
+    const refused = await institutionOriginGuard(deps.gateway, {
+      origin: input.origin,
+      offer,
+      accountId: input.account.userId,
+    })
+    if (refused) return refused
+  }
   if (action === 'quote') return quoteMemberOffer(deps, offer, input.data?.couponCode)
   const terms = offer.content?.checkoutTerms ?? deps.termsForOffer(offer, input.account.audience)
   if (!terms)

@@ -16,6 +16,7 @@ export const {
   checkCreativeToolsAccessReadonly,
   getProfileAllowanceReadonly,
   getMyCourse,
+  getMyCourseReadonly,
   getLesson,
   openLessonStudio,
   resolveAttachment,

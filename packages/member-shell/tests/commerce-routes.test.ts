@@ -5,6 +5,7 @@ import type { SessionUser } from '../src/lib/types'
 import {
   type CommerceRouteDeps,
   createCommerceRoutes,
+  FAMILY_PLAN_ACTIVE_MESSAGE,
   PLAN_GROUP_MANAGE_MESSAGE,
 } from '../src/routes/commerce'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
@@ -71,6 +72,13 @@ function setup() {
   let accessStatus = 200
   let access: CommerceAccess[] = []
   let recovery: { status: number; body: unknown } = { status: 404, body: null }
+  // Lote 14: a inscrição pelo código (`GET /institutions/enrollments/:id`) e a resposta do funil.
+  let enrollment: { status: number; body: unknown } = {
+    status: 404,
+    body: { error: { code: 'ENROLLMENT_NOT_FOUND' } },
+  }
+  let funnel: { status: number; body: unknown } | null = null
+  let audience: 'kids' | 'adult' = 'kids'
   const calls: { path: string; body: unknown }[] = []
   const reads: string[] = []
   const offers = new Map<string, CommerceCatalogOffer>()
@@ -79,7 +87,9 @@ function setup() {
     primaryOfferSlug: offer.slug,
   }
   const deps: CommerceRouteDeps = {
-    audience: 'kids',
+    get audience() {
+      return audience
+    },
     session: { getSession: async () => user },
     auth: { getMe: async () => reply({ user: buyer }, authStatus) },
     members: {
@@ -116,6 +126,8 @@ function setup() {
         if (path.startsWith('/catalog/products/by-sku/'))
           return reply<T>({ primaryOfferSlug: product.primaryOfferSlug }, product.status)
         if (path === '/catalog/member-promotions') return reply<T>({ items: [] })
+        if (path.startsWith('/institutions/enrollments/'))
+          return reply<T>(enrollment.body, enrollment.status)
         return reply<T>({ items: access }, accessStatus)
       },
       async gatewayFetchHmac<T>(path: string, options?: CallOpts) {
@@ -144,6 +156,7 @@ function setup() {
             state: 'active',
             kind: 'completed',
           })
+        if (funnel) return reply<T>(funnel.body, funnel.status)
         return reply<T>({ checkoutId: '60000000-0000-4000-8000-000000000001', status: 'READY' })
       },
     },
@@ -181,6 +194,15 @@ function setup() {
     },
     setAccess: (value: CommerceAccess[]) => {
       access = value
+    },
+    setEnrollment: (status: number, body: unknown) => {
+      enrollment = { status, body }
+    },
+    setFunnel: (status: number, body: unknown) => {
+      funnel = { status, body }
+    },
+    setAudience: (value: 'kids' | 'adult') => {
+      audience = value
     },
   }
 }
@@ -691,5 +713,203 @@ describe('lote 13: grupo de planos no mini checkout da área dos pais', () => {
     )
     expect(response.status).toBe(200)
     expect(q.reads.some((r) => r === '/catalog/offers/curso-avulso')).toBe(false)
+  })
+})
+
+// Lote 14 (Famílias e Escolas, 29/11/2026): o plano pelo código só com a inscrição da instituição.
+describe('lote 14: a origem da inscrição pelo código', () => {
+  const enrollmentId = '70000000-0000-4000-8000-000000000014'
+  const fromEnrollment = { kind: 'institution-enrollment', enrollmentId }
+  const sixMonths: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000016',
+    slug: 'plano-familia-codigo-6-meses',
+    name: 'Plano da família pelo código · 6 meses',
+    priceCents: 39900,
+    pricingMode: 'one_time',
+    billingIntervalMonths: null,
+    accessMode: 'fixed',
+    accessDurationValue: 6,
+    accessDurationUnit: 'months',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000015',
+      sku: 'plano-familia-codigo',
+    },
+    content: { maxProfiles: 2, altOffer: { slug: 'plano-familia-codigo-mensal' } },
+  }
+  const monthly: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000015',
+    slug: 'plano-familia-codigo-mensal',
+    name: 'Plano da família pelo código · Assinatura mensal',
+    priceCents: 6990,
+    product: sixMonths.product,
+    content: { maxProfiles: 2, altOffer: { slug: sixMonths.slug } },
+  }
+  const community: CommerceCatalogOffer = {
+    ...offer,
+    id: '40000000-0000-4000-8000-000000000017',
+    slug: 'comunidade-dos-criadores-mensal',
+    product: {
+      ...offer.product,
+      id: '50000000-0000-4000-8000-000000000017',
+      sku: 'comunidade-dos-criadores',
+    },
+  }
+  const view = (payable: boolean) => ({
+    enrollment: {
+      id: enrollmentId,
+      code: 'GIRASSOL-CRIAR',
+      institutionName: 'Clínica Girassol',
+      institutionKind: 'clinica',
+      status: 'aguardando_pagamento',
+      payable,
+      child: { profileId: null, name: 'Theo Lima' },
+      grade: null,
+      professionalName: 'Camila L.',
+      authorization: {
+        version: 'inscricao-2026-12-v1',
+        text: 'Autorizo Camila L., da Clínica Girassol, a ver o posto de Theo Lima.',
+        at: '2026-11-29T12:00:00.000Z',
+      },
+      confirmedAt: null,
+      endedAt: null,
+      createdAt: '2026-11-29T12:00:00.000Z',
+    },
+  })
+  const funnelCall = (q: ReturnType<typeof setup>, action: string) =>
+    q.calls.find((c) => c.path === `/funnel/internal/commerce/${action}`)?.body as
+      | Record<string, unknown>
+      | undefined
+  function withPlan() {
+    const q = setup()
+    q.addOffer(monthly)
+    q.addOffer(sixMonths)
+    q.addOffer(community)
+    q.setEnrollment(200, view(true))
+    return q
+  }
+  test('inscrição pagável: o funil recebe a oferta mensal, a origem e o lugar da área dos pais', async () => {
+    const q = withPlan()
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, place: 'pais-inicio' }),
+    )
+    expect(response.status).toBe(200)
+    expect(q.reads).toContain(`/institutions/enrollments/${enrollmentId}`)
+    expect(funnelCall(q, 'inspect')).toMatchObject({
+      origin: fromEnrollment,
+      offerRef: monthly.slug,
+      place: 'pais-codigo',
+    })
+    const body = (await response.json()) as { mode: string; plans: CommerceCatalogOffer[] }
+    expect(body.mode).toBe('purchase')
+    expect(body.plans.map((p) => p.slug)).toEqual([monthly.slug, sixMonths.slug])
+  })
+  test('o alternador troca só para a irmã de 6 meses', async () => {
+    const q = withPlan()
+    await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: sixMonths.slug }),
+    )
+    expect(funnelCall(q, 'inspect')?.offerRef).toBe(sixMonths.slug)
+    const other = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: community.slug }),
+    )
+    expect(other.status).toBe(404)
+  })
+  test('inscrição que não é pagável, ou que não é da conta, não abre a compra', async () => {
+    const q = withPlan()
+    q.setEnrollment(200, view(false))
+    const closed = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(closed.status).toBe(404)
+    q.setEnrollment(404, { error: { code: 'ENROLLMENT_NOT_FOUND' } })
+    const missing = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(missing.status).toBe(404)
+    expect(funnelCall(q, 'inspect')).toBeUndefined()
+    expect(funnelCall(q, 'pay')).toBeUndefined()
+  })
+  test('o serviço fora do ar: "tente de novo", sem cobrar', async () => {
+    const q = withPlan()
+    q.setEnrollment(503, { error: { code: 'SERVICE_UNAVAILABLE' } })
+    const response = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(response.status).toBe(503)
+    expect(funnelCall(q, 'pay')).toBeUndefined()
+  })
+  test('no app adulto a origem não existe: 404 antes de recuperar ou ler a inscrição', async () => {
+    const q = withPlan()
+    q.setAudience('adult')
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment }),
+    )
+    expect(response.status).toBe(404)
+    expect(q.calls).toEqual([])
+    expect(q.reads.some((r) => r.startsWith('/institutions/'))).toBe(false)
+  })
+  test('com a Comunidade ativa: "Inscrever sem pagar", de volta à página do código', async () => {
+    const q = withPlan()
+    q.setAccess([
+      {
+        productId: '50000000-0000-4000-8000-000000000099',
+        offerId: community.slug,
+        kind: 'paid',
+        expiresAt: null,
+        accessType: 'all_kids_courses',
+      },
+    ])
+    const response = await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: fromEnrollment, offerRef: monthly.slug }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      mode: 'manage',
+      message: FAMILY_PLAN_ACTIVE_MESSAGE,
+      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
+      manageLabel: 'Inscrever sem pagar',
+    })
+    expect(funnelCall(q, 'inspect')).toBeUndefined()
+  })
+  test('o 409 FAMILY_PLAN_ACTIVE do funil (o plano de 6 meses no combo) vira a mesma tela', async () => {
+    const q = withPlan()
+    q.setFunnel(409, {
+      error: { code: 'FAMILY_PLAN_ACTIVE', message: FAMILY_PLAN_ACTIVE_MESSAGE },
+    })
+    const response = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug, data: {} }),
+    )
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      mode: 'manage',
+      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
+      manageLabel: 'Inscrever sem pagar',
+    })
+  })
+  test('outro erro do funil passa com o código e a frase do servidor', async () => {
+    const q = withPlan()
+    const refused = {
+      error: {
+        code: 'INSTITUTION_CODE_UNAVAILABLE',
+        message: 'As inscrições por este código não estão abertas agora.',
+      },
+    }
+    q.setFunnel(409, refused)
+    const response = await q.routes.commerce.POST(
+      request({ action: 'pay', origin: fromEnrollment, offerRef: monthly.slug, data: {} }),
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual(refused)
+  })
+  test('o lugar da inscrição nunca vale para outra origem', async () => {
+    const q = setup()
+    q.addOffer(community)
+    await q.routes.commerce.POST(
+      request({ action: 'inspect', origin: { kind: 'community' }, place: 'pais-codigo' }),
+    )
+    expect(funnelCall(q, 'inspect')?.place).toBe('pais-inicio')
   })
 })

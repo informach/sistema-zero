@@ -7,9 +7,11 @@ import { AUDIENCES } from '../funnels/registry'
 // - /kids/vilao-em-aliado e /kids/como-ajudar-seu-filho-autista-nas-frustracoes (as páginas dos
 //   cursos para pais leem a oferta e o presente no gateway a cada hit).
 // - /i/<código>[/<oferta>][/pagamento] (cada hit = 1 a 2 chamadas assinadas ao gateway).
+// - /codigo e /codigo/<código> (lote 14: cada SSR do código faz uma chamada assinada à borda e
+//   duas ao catálogo; o POST /api/codigo não chama a borda).
 // As audiências vêm do registry (fonte da verdade) — um público novo entra no teto sozinho.
 const RATE_LIMITED_GET = new RegExp(
-  `^\\/(?:oferta|checkout|resultado)\\/?$|^\\/(?:${AUDIENCES.join('|')})\\/[^/]+\\/(?:oferta|checkout|resultado)\\/?$|^\\/(?:bolsa|embaixador|i)(?:\\/|$)|^\\/admin(?:\\/|$)|^\\/api\\/(?:leads|checkout|admin)(?:\\/|$)`,
+  `^\\/(?:oferta|checkout|resultado)\\/?$|^\\/(?:${AUDIENCES.join('|')})\\/[^/]+\\/(?:oferta|checkout|resultado)\\/?$|^\\/(?:bolsa|embaixador|i|codigo)(?:\\/|$)|^\\/admin(?:\\/|$)|^\\/api\\/(?:leads|checkout|admin)(?:\\/|$)`,
 )
 
 export function isRateLimitedGetPath(pathname: string): boolean {

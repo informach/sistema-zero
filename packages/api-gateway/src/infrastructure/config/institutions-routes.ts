@@ -17,13 +17,16 @@ type Service = GatewayConfigInput['services'][string]
 
 /**
  * O que o consumidor HMAC `institutions` alcança, e nada mais (`allowedRouteIds`): as três rotas
- * internas de vínculo do auth e o envio de e-mail do Messaging. Sem a lista, uma assinatura válida
- * dele alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer, password-tokens…).
+ * internas de vínculo do auth, as duas de perfil do lote 14 (criar o perfil da criança inscrita e
+ * conferir o dono) e o envio de e-mail do Messaging. Sem a lista, uma assinatura válida dele
+ * alcançaria qualquer rota HMAC sem `allowedConsumers` (ensure-buyer, password-tokens…).
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-institution-links-save',
   'auth-internal-institution-links-end',
   'auth-internal-institution-links-check',
+  'auth-internal-profiles-create',
+  'auth-internal-profiles-ownership',
   'messaging-send',
 ] as const
 
@@ -41,6 +44,11 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  *   perfil, a do Kids e a de suporte pelos cabeçalhos de identidade.
  * - As rotas internas de vínculo do auth (`/auth/internal/institution-links*`), por HMAC só do
  *   consumidor `institutions`, com o token interno do auth (`authTransforms`).
+ * - A inscrição pelo código (lote 14): a consulta pública do código (POST, limite por IP) e a
+ *   interna do SSR do funil (HMAC `funnel`); as rotas da família (JWT de conta ativa; o responsável
+ *   do Kids alcança só estas pelo `kidsMayAccess`, o aluno nenhuma) e as internas do funil
+ *   (conferir e confirmar, HMAC `funnel`). As de perfil do auth (`/auth/internal/profiles` e
+ *   `/ownership`), por HMAC só do consumidor `institutions`.
  */
 export function institutionsGateway(opts: {
   url: string
@@ -82,9 +90,34 @@ export function institutionsGateway(opts: {
     maxBodyBytes: 4 * 1024,
     rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
   } satisfies Partial<Route>
+  // A família na inscrição pelo código (lote 14): qualquer conta ativa (o serviço recusa a sessão de
+  // perfil, o aluno do Kids, o computador e, nas escritas, o suporte).
+  const familia = {
+    service: 'institutions',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    transforms: opts.transforms,
+    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  const escritaDaFamilia = {
+    ...familia,
+    maxBodyBytes: 4 * 1024,
+    audit: {},
+    // A escrita pode chamar o auth duas vezes (dono do perfil e vínculo) antes de responder.
+    timeoutMs: 15_000,
+    rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+  } satisfies Partial<Route>
+  // O funil (SSR da página do código e o mini checkout): HMAC só do consumidor `funnel`.
+  const doFunil = {
+    service: 'institutions',
+    auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+    transforms: opts.transforms,
+    maxBodyBytes: 4 * 1024,
+  } satisfies Partial<Route>
   const base = '/institutions/admin/institutions'
   const convites = '/institutions/invitations'
   const vinculos = '/auth/internal/institution-links'
+  const inscricoes = '/institutions/enrollments'
   return {
     service: {
       name: 'institutions',
@@ -190,6 +223,99 @@ export function institutionsGateway(opts: {
         id: 'auth-internal-institution-links-check',
         methods: ['GET'],
         pathPattern: `${vinculos}/check`,
+      },
+      // ── A inscrição pelo código (lote 14) ──────────────────────────────────────────────────
+      // A consulta do código: pública (a família abre o link sem sessão), POST com o código no
+      // corpo, limite por IP. Nunca devolve ids nem pessoas.
+      {
+        id: 'institutions-code-lookup',
+        methods: ['POST'],
+        pathPattern: '/institutions/codes/lookup',
+        service: 'institutions',
+        auth: 'public',
+        transforms: opts.transforms,
+        maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 20, windowMs: 60_000, by: 'ip' },
+      },
+      // A mesma consulta para o SSR do funil: o limite por visitante é o do funil; aqui só o
+      // disjuntor do agregado.
+      {
+        ...doFunil,
+        id: 'institutions-internal-code-lookup',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/codes/lookup',
+        rateLimit: { max: 3000, windowMs: 60_000, by: 'principal' },
+      },
+      // A família. ⚠️ O literal `options` (GET) vem antes de `/:id` (GET) no registro.
+      {
+        ...familia,
+        id: 'institutions-enrollment-options',
+        methods: ['GET'],
+        pathPattern: `${inscricoes}/options`,
+      },
+      {
+        ...familia,
+        id: 'institutions-enrollment-list',
+        methods: ['GET'],
+        pathPattern: inscricoes,
+      },
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-enrollment-create',
+        methods: ['POST'],
+        pathPattern: inscricoes,
+        maxBodyBytes: 8 * 1024,
+      },
+      {
+        ...familia,
+        id: 'institutions-enrollment-get',
+        methods: ['GET'],
+        pathPattern: `${inscricoes}/:id`,
+      },
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-enrollment-child',
+        methods: ['POST'],
+        pathPattern: `${inscricoes}/:id/child`,
+      },
+      {
+        ...escritaDaFamilia,
+        id: 'institutions-enrollment-end',
+        methods: ['POST'],
+        pathPattern: `${inscricoes}/:id/end`,
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      // O funil confere antes de cobrar e confirma depois do plano (a confirmação pode criar o
+      // perfil e o vínculo no auth: prazo maior).
+      {
+        ...doFunil,
+        id: 'institutions-internal-enrollment-check',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/enrollments/check',
+        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...doFunil,
+        id: 'institutions-internal-enrollment-confirm',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/enrollments/confirm',
+        timeoutMs: 20_000,
+        rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
+      },
+      // Os perfis no auth (lote 14): criar o da criança inscrita (dentro do teto do plano) e
+      // conferir o dono. Só o consumidor `institutions`, com o token interno do auth.
+      {
+        ...vinculoNoAuth,
+        id: 'auth-internal-profiles-create',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/profiles',
+      },
+      {
+        ...vinculoNoAuth,
+        id: 'auth-internal-profiles-ownership',
+        methods: ['POST'],
+        pathPattern: '/auth/internal/profiles/ownership',
+        rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
       },
     ],
   }

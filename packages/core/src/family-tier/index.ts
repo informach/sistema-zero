@@ -73,6 +73,13 @@ export type FamilyPlanGroup = typeof FAMILY_PLAN_GROUP
 
 /** Os produtos do grupo, pelo SKU do produto da OFERTA (o combo, nunca o componente). */
 export const FAMILY_PLAN_PRODUCT_SKUS = [COMMUNITY_KIDS_PRODUCT_SKU, CODE_PLAN_PRODUCT_SKU] as const
+export type FamilyPlanProductSku = (typeof FAMILY_PLAN_PRODUCT_SKUS)[number]
+
+export function isFamilyPlanProductSku(value: unknown): value is FamilyPlanProductSku {
+  return (
+    typeof value === 'string' && (FAMILY_PLAN_PRODUCT_SKUS as readonly string[]).includes(value)
+  )
+}
 
 /** O grupo de planos do produto, ou `null` quando o produto não é um plano da família. */
 export function familyPlanGroupOf(productSku: string | null | undefined): FamilyPlanGroup | null {
@@ -180,4 +187,68 @@ export interface FamilyTierView {
 export function familyTierView(entitlements: readonly FamilyTierEntitlement[]): FamilyTierView {
   const familyTier = resolveFamilyTier(entitlements)
   return { familyTier, fullPlan: isFullPlanTier(familyTier) }
+}
+
+// ── O plano da família na inscrição pelo código (lote 14) ───────────────────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2.4, 3 e 9.3).
+
+/**
+ * A oferta que o mini checkout prepara para a inscrição pelo código: a mensal, com a irmã de 6
+ * meses no alternador (as duas nascem no seed do catálogo do lote 13).
+ */
+export const CODE_PLAN_DEFAULT_OFFER_SLUG = 'plano-familia-codigo-mensal'
+
+/**
+ * A oferta é do plano pelo código? Pelo SKU do produto da oferta ou pelo slug (a convenção das
+ * ofertas do plano). Só se vende com uma inscrição pagável de instituição (o funil recusa o resto).
+ */
+export function isCodePlanOffer(offer: { slug: string; product: { sku: string } }): boolean {
+  return offer.product.sku === CODE_PLAN_PRODUCT_SKU || isCodePlanOfferSlug(offer.slug)
+}
+
+/** O plano da família ativo na conta, ou `unknown` quando a leitura não deixa saber. */
+export type ActiveFamilyPlan =
+  | { state: 'none' }
+  | { state: 'active'; sku: FamilyPlanProductSku }
+  | { state: 'unknown' }
+
+/** O `accessType` da chave-mestra da vitrine Kids (todos os cursos Kids). */
+const KIDS_MASTER_ACCESS_TYPE = 'all_kids_courses'
+
+/**
+ * Itens = as matrículas ATIVAS do `/members/commerce/access`; `offerSkus` = SKU do produto da
+ * oferta de cada `offerId` (null = o catálogo não tem). Presente (`kind: 'gift'`) não conta.
+ * Comunidade vence o plano pelo código ("vale o maior"); sem plano achado e com oferta não lida
+ * (ou `offerSkus` null), `unknown`.
+ *
+ * Matrícula SEM oferta (a equipe concedeu à mão, `kind: 'manual'` e `offerId: null`) com a
+ * chave-mestra Kids (`accessType: 'all_kids_courses'`) conta como o plano completo, a Comunidade.
+ * Sem oferta e com outro acesso (um curso avulso), não é plano. ⚠️ Quando chegarem as vagas pagas
+ * pela escola (lote 29: `sourceId` `institution:`, manual e `all_kids_courses`), esta regra precisa
+ * excluí-las, e o `/members/commerce/access` terá de expor a origem da matrícula.
+ */
+export function activeFamilyPlan(
+  items: readonly { offerId?: string | null; kind: string; accessType?: string | null }[],
+  offerSkus: ReadonlyMap<string, string | null> | null,
+): ActiveFamilyPlan {
+  let codePlan = false
+  let unknown = false
+  for (const item of items) {
+    if (item.kind === 'gift') continue
+    if (typeof item.offerId !== 'string' || item.offerId === '') {
+      if (item.accessType === KIDS_MASTER_ACCESS_TYPE)
+        return { state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU }
+      continue
+    }
+    if (offerSkus === null || !offerSkus.has(item.offerId)) {
+      unknown = true
+      continue
+    }
+    const sku = offerSkus.get(item.offerId)
+    if (sku === COMMUNITY_KIDS_PRODUCT_SKU)
+      return { state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU }
+    if (sku === CODE_PLAN_PRODUCT_SKU) codePlan = true
+  }
+  if (codePlan) return { state: 'active', sku: CODE_PLAN_PRODUCT_SKU }
+  return unknown ? { state: 'unknown' } : { state: 'none' }
 }

@@ -6,6 +6,7 @@ import {
   FakeInstitutionsGateway,
   InMemoryInvitationStore,
   InMemoryStaffRepository,
+  inMemoryEnrollments,
   silentLogger,
 } from '../fakes/in-memory'
 
@@ -38,6 +39,7 @@ async function montar() {
       logger: { debug: registrar, info: registrar, warn: registrar, error: registrar },
       clock: () => clock.now,
     }),
+    enrollments: inMemoryEnrollments(repo, store, gateway).service,
     requireAdminEnabled: true,
     internalToken: TOKEN,
     readiness: async () => {},

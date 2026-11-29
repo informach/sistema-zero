@@ -1,12 +1,23 @@
-import type {
-  InstitutionContractMode,
-  InstitutionKind,
-  InstitutionStaffRole,
-  InstitutionStatus,
+import { FAMILY_PLAN_PRODUCT_SKUS, type FamilyPlanProductSku } from '@sistemazero/core/family-tier'
+import {
+  ENROLLMENT_PLAN_SOURCES,
+  type EnrollmentPlanSource,
+  INSTITUTION_ENROLLMENT_ENDED_BY,
+  INSTITUTION_ENROLLMENT_OPEN_STATUSES,
+  INSTITUTION_ENROLLMENT_STATUSES,
+  INSTITUTION_GRADES,
+  type InstitutionContractMode,
+  type InstitutionEnrollmentEndedBy,
+  type InstitutionEnrollmentStatus,
+  type InstitutionGrade,
+  type InstitutionKind,
+  type InstitutionStaffRole,
+  type InstitutionStatus,
 } from '@sistemazero/core/institutions'
 import { sql } from 'drizzle-orm'
 import {
   check,
+  date,
   index,
   pgSchema,
   text,
@@ -15,6 +26,11 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
+
+/** Lista do core como literais do SQL (os valores são ids fixos do core, sem aspas). */
+function sqlList(values: readonly string[]) {
+  return sql.raw(values.map((value) => `'${value}'`).join(','))
+}
 
 /**
  * Schema `institutions` (Postgres compartilhado, um schema por serviço).
@@ -169,9 +185,139 @@ export const staffEntries = institutionsSchema.table(
   ],
 )
 
+/**
+ * A inscrição da família pelo código (lote 14). A instituição lê esta tabela (o espaço dela tem
+ * `SELECT, INSERT, UPDATE`), mas as rotas do espaço só mostram `confirmada` e `encerrada` (lotes 16
+ * e 19): a pendente e a cancelada contariam quem ainda não pagou.
+ * - `child_ref`: `profile:<uuid>` (criança da conta) ou `novo:<sha256 hex de lower(NFC(nome))|nasc>`
+ *   (criança nova, ainda sem perfil); vira `profile:<uuid>` na confirmação. Uma inscrição ABERTA
+ *   por criança em cada instituição (o único parcial).
+ * - `child_birth_date`: só da criança nova ainda sem perfil; apagado na confirmação (e ao cancelar).
+ * - `authorization_text`: o texto que a pessoa leu, montado no servidor (`enrollmentAuthorization`).
+ */
+export const enrollments = institutionsSchema.table(
+  'enrollments',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    codeId: uuid()
+      .notNull()
+      .references(() => institutionCodes.id, { onDelete: 'cascade' }),
+    accountId: uuid().notNull(),
+    profileId: uuid(),
+    childName: varchar({ length: 80 }).notNull(),
+    childBirthDate: date({ mode: 'string' }),
+    childRef: varchar({ length: 80 }).notNull(),
+    grade: text().$type<InstitutionGrade>(),
+    professionalUserId: uuid(),
+    professionalName: varchar({ length: 80 }),
+    status: text().$type<InstitutionEnrollmentStatus>().notNull().default('aguardando_pagamento'),
+    authorizationVersion: varchar({ length: 64 }).notNull(),
+    authorizationText: text().notNull(),
+    authorizedAt: timestamp({ withTimezone: true }).notNull(),
+    authLinkId: uuid(),
+    confirmedAt: timestamp({ withTimezone: true }),
+    endedAt: timestamp({ withTimezone: true }),
+    endedBy: text().$type<InstitutionEnrollmentEndedBy>(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('enrollments_institution_idx').on(t.institutionId, t.createdAt),
+    index('enrollments_account_idx').on(t.accountId, t.createdAt),
+    uniqueIndex('enrollments_open_child_uq')
+      .on(t.institutionId, t.accountId, t.childRef)
+      .where(sql`${t.status} in (${sqlList(INSTITUTION_ENROLLMENT_OPEN_STATUSES)})`),
+    check(
+      'enrollments_status_check',
+      sql`${t.status} in (${sqlList(INSTITUTION_ENROLLMENT_STATUSES)})`,
+    ),
+    check(
+      'enrollments_grade_check',
+      sql`${t.grade} is null or ${t.grade} in (${sqlList(INSTITUTION_GRADES)})`,
+    ),
+    check(
+      'enrollments_ended_by_check',
+      sql`${t.endedBy} is null or ${t.endedBy} in (${sqlList(INSTITUTION_ENROLLMENT_ENDED_BY)})`,
+    ),
+    check(
+      'enrollments_child_ref_check',
+      sql`${t.childRef} ~ '^(profile:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|novo:[0-9a-f]{64})$'`,
+    ),
+    check('enrollments_authorization_text_check', sql`char_length(${t.authorizationText}) <= 2000`),
+    // Confirmada sempre com o perfil, o vínculo do auth e a data.
+    check(
+      'enrollments_confirmed_check',
+      sql`${t.status} <> 'confirmada' or (${t.profileId} is not null and ${t.authLinkId} is not null and ${t.confirmedAt} is not null)`,
+    ),
+    // Esperando a criança: o plano já foi confirmado.
+    check(
+      'enrollments_waiting_child_check',
+      sql`${t.status} <> 'aguardando_crianca' or ${t.confirmedAt} is not null`,
+    ),
+    // A data de fim existe só nas finais.
+    check(
+      'enrollments_ended_check',
+      sql`(${t.status} in ('cancelada','encerrada')) = (${t.endedAt} is not null)`,
+    ),
+    // O nascimento só fica guardado na pendente da criança nova.
+    check(
+      'enrollments_birth_check',
+      sql`${t.childBirthDate} is null or (${t.status} = 'aguardando_pagamento' and ${t.profileId} is null)`,
+    ),
+  ],
+)
+
+/**
+ * De onde veio o plano da inscrição confirmada (lote 14). ⚠️ A instituição NÃO lê esta tabela: o
+ * espaço dela não tem permissão (o banco recusa), e a contagem das famílias pagantes (lote 16) roda
+ * no papel da equipe e sai só como número. Um pagamento conta para uma instituição só (o único
+ * parcial por `lead_id`): as outras inscrições do mesmo checkout ficam com `plano-existente`.
+ */
+export const enrollmentPlans = institutionsSchema.table(
+  'enrollment_plans',
+  {
+    enrollmentId: uuid()
+      .primaryKey()
+      .references(() => enrollments.id, { onDelete: 'cascade' }),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id, { onDelete: 'cascade' }),
+    accountId: uuid().notNull(),
+    planSource: text().$type<EnrollmentPlanSource>().notNull(),
+    planSku: text().$type<FamilyPlanProductSku>().notNull(),
+    offerSlug: varchar({ length: 140 }),
+    /** A compra no funil (o `lead` do checkout da conta). */
+    leadId: uuid(),
+    confirmedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('enrollment_plans_institution_idx').on(t.institutionId, t.planSource),
+    uniqueIndex('enrollment_plans_lead_payment_uq')
+      .on(t.leadId)
+      .where(sql`${t.planSource} = 'pagamento'`),
+    check(
+      'enrollment_plans_source_check',
+      sql`${t.planSource} in (${sqlList(ENROLLMENT_PLAN_SOURCES)})`,
+    ),
+    check(
+      'enrollment_plans_sku_check',
+      sql`${t.planSku} in (${sqlList(FAMILY_PLAN_PRODUCT_SKUS)})`,
+    ),
+    check(
+      'enrollment_plans_lead_check',
+      sql`${t.planSource} <> 'pagamento' or ${t.leadId} is not null`,
+    ),
+  ],
+)
+
 export const schema = {
   institutions,
   institutionCodes,
   invitations,
   staffEntries,
+  enrollments,
+  enrollmentPlans,
 }

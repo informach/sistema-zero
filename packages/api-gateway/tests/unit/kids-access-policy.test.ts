@@ -266,6 +266,38 @@ describe('Arquipélago Vagalume', () => {
   })
 })
 
+test('Famílias e Escolas, lote 14: o responsável faz a inscrição pelo código; o aluno não alcança', () => {
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path] of [
+    ['GET', '/institutions/enrollments/options'],
+    ['GET', '/institutions/enrollments'],
+    ['POST', '/institutions/enrollments'],
+    ['GET', `/institutions/enrollments/${id}`],
+    ['POST', `/institutions/enrollments/${id}/child`],
+    ['POST', `/institutions/enrollments/${id}/end`],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(true)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+  // O resto de /institutions continua fechado ao responsável: equipe, convite, internas, outro
+  // método e caminho torto.
+  for (const [method, path] of [
+    ['GET', '/institutions/admin/institutions'],
+    ['POST', '/institutions/invitations/accept'],
+    ['POST', '/institutions/codes/lookup'],
+    ['POST', '/institutions/internal/enrollments/confirm'],
+    ['POST', '/auth/internal/profiles'],
+    ['PATCH', `/institutions/enrollments/${id}`],
+    ['GET', `/institutions/enrollments/${id}/child`],
+    ['POST', '/institutions/enrollments/options'],
+    ['POST', `/institutions/enrollments/${id}/end/x`],
+    ['GET', `/institutions/enrollments/${id}/../options`],
+  ] as const) {
+    expect(kidsMayAccess(parent, path, method, 'pai')).toBe(false)
+    expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+  }
+})
+
 test('responsável só pode pedir a execução Python de um minijogo pelo caminho familiar exato', () => {
   const path =
     '/arquipelago/familia/minijogos/11111111-1111-4111-8111-111111111111/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/ambiente'

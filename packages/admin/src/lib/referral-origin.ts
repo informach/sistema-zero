@@ -80,6 +80,8 @@ const PLACE_LABELS: Record<string, string> = {
   'pais-inicio': 'Área dos pais · cartão do Início',
   'pais-cursos': 'Área dos pais · cursos para pais',
   'pais-curso-fechado': 'Área dos pais · curso fechado',
+  // A inscrição pelo código de uma instituição (Famílias e Escolas, lote 14).
+  'pais-codigo': 'Área dos pais · código da instituição',
   'crianca-curso-fechado': 'Kids · curso fechado',
   'crianca-produto-fechado': 'Kids · ferramenta fechada',
   inicio: 'Início',

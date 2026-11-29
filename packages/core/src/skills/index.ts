@@ -40,10 +40,18 @@ export interface ParentSkillLesson {
   readonly title: string
 }
 
-const VILAO = {
-  courseSlug: 'transformando-o-vilao-em-aliado',
-  courseTitle: 'Transformando o vilão em aliado',
-}
+/**
+ * O curso para pais de entrada (lote 14): o que o plano da família libera para o responsável e a
+ * tela "pronto" da inscrição pelo código (B4) indica em "Comece o seu curso". É também o curso das
+ * dicas "Como apoiar" do Mapa.
+ */
+export const PARENT_ENTRY_COURSE: Readonly<Pick<ParentSkillLesson, 'courseSlug' | 'courseTitle'>> =
+  Object.freeze({
+    courseSlug: 'transformando-o-vilao-em-aliado',
+    courseTitle: 'Transformando o vilão em aliado',
+  })
+
+const VILAO = PARENT_ENTRY_COURSE
 
 export const SKILLS: Readonly<Record<SkillId, SkillInfo>> = Object.freeze({
   planejar: {

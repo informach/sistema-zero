@@ -544,3 +544,84 @@ test('revisão do Lote 7: a compra que virou "já tem" fica enquanto a janela de
   await act(async () => root.render(null))
   expect(refreshes).toBe(before + 2)
 })
+
+// Lote 14 (Famílias e Escolas, 29/11/2026): a inscrição pelo código no mini checkout.
+const codePlan: CommerceCatalogOffer = {
+  ...monthly,
+  id: '40000000-0000-4000-8000-000000000014',
+  slug: 'plano-familia-codigo-mensal',
+  name: 'Plano da família pelo código · Assinatura mensal',
+  priceCents: 6990,
+  product: {
+    ...monthly.product,
+    id: '50000000-0000-4000-8000-000000000014',
+    sku: 'plano-familia-codigo',
+    name: 'Plano da família pelo código',
+  },
+  content: { maxProfiles: 2, altOffer: { slug: 'plano-familia-codigo-6-meses' } },
+}
+const fromEnrollment = {
+  kind: 'institution-enrollment' as const,
+  enrollmentId: '70000000-0000-4000-8000-000000000014',
+}
+async function openEnrollment() {
+  await act(async () =>
+    root.render(
+      <CommercePurchaseButton
+        origin={fromEnrollment}
+        offer={codePlan}
+        label="Inscrever Theo e pagar"
+        next={{
+          href: '/pais/inscricao/70000000-0000-4000-8000-000000000014',
+          label: 'Ver os próximos passos',
+          text: 'O plano da família está ativo. Veja como ficou a inscrição de Theo.',
+        }}
+      />,
+    ),
+  )
+  await act(async () =>
+    [...host.querySelectorAll('button')]
+      .find((b) => b.textContent === 'Inscrever Theo e pagar')
+      ?.click(),
+  )
+}
+test('lote 14: com o plano da família, o botão do "já tem" diz "Inscrever sem pagar"', async () => {
+  await openEnrollment()
+  await act(async () =>
+    requestAt(0).resolve({
+      mode: 'manage',
+      manageUrl: '/pais/codigo/GIRASSOL-CRIAR',
+      message: 'Sua família já tem o plano da família. A inscrição não cobra nada a mais.',
+      manageLabel: 'Inscrever sem pagar',
+    }),
+  )
+  expect(text()).toContain('A inscrição não cobra nada a mais.')
+  const link = [...host.querySelectorAll('a')].find((a) => a.textContent === 'Inscrever sem pagar')
+  expect(link?.getAttribute('href')).toBe('/pais/codigo/GIRASSOL-CRIAR')
+  expect(text()).not.toContain('Ver meus acessos e compras')
+})
+test('lote 14: sem o rótulo, o "já tem" continua levando a Conta', async () => {
+  await openEnrollment()
+  await act(async () =>
+    requestAt(0).resolve({
+      mode: 'manage',
+      manageUrl: '/pais/conta',
+      message: 'Você já tem acesso ou uma assinatura deste produto.',
+    }),
+  )
+  expect(text()).toContain('Ver meus acessos e compras')
+})
+test('lote 14: o Pronto da assinatura do plano pelo código leva aos próximos passos da inscrição', async () => {
+  await openEnrollment()
+  await act(async () =>
+    requestAt(0).resolve(
+      purchase(codePlan, { origin: fromEnrollment, status: 'PAID', accessGranted: true }),
+    ),
+  )
+  expect(text()).toContain('O plano da família está ativo. Veja como ficou a inscrição de Theo.')
+  expect(text()).not.toMatch(/Comunidade|Mural/)
+  const link = [...host.querySelectorAll('a')].find(
+    (a) => a.textContent === 'Ver os próximos passos',
+  )
+  expect(link?.getAttribute('href')).toBe('/pais/inscricao/70000000-0000-4000-8000-000000000014')
+})

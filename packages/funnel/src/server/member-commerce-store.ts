@@ -13,7 +13,7 @@ import {
 } from '../db/schema'
 import type { AddressFormInput } from '../lib/checkout-schema'
 import type { CheckoutPlan } from './checkout-plan'
-import { commerceOriginKey } from './member-commerce-origin'
+import { commerceOriginKey, institutionEnrollmentIdsFromKeys } from './member-commerce-origin'
 import {
   commerceClaimKey,
   FAMILY_PLAN_CLAIM_KEY,
@@ -71,6 +71,18 @@ export interface MemberCommerceStore {
   ): Promise<T>
   rejectPlan(checkoutId: string, accountId: string, planId: string): Promise<void>
   clearRecordedPlan(checkoutId: string, accountId: string, planId: string): Promise<void>
+  /**
+   * As inscrições pelo código que esperam a compra deste lead (lote 14): as chaves
+   * `institution-enrollment:<uuid>` das `origin_keys` do checkout do lead, mais a origem gravada
+   * nele. O `prepare` junta as origens no MESMO checkout (um por conta e oferta), então um
+   * pagamento confirma todas as inscrições que esperavam por ele. Lead sem checkout da conta
+   * (checkout público) → lista vazia. `productSku` é o SKU do produto da oferta do checkout (a
+   * apresentação gravada no `prepare`): é por ele que a confirmação reconhece o plano pelo código,
+   * com a mesma régua das guardas (`isCodePlanOffer`), mesmo numa oferta de slug sem o prefixo.
+   */
+  institutionEnrollmentsForLead(
+    leadId: string,
+  ): Promise<{ enrollmentIds: string[]; productSku: string | null }>
 }
 type MemberSql = Pick<Database, 'select' | 'insert' | 'update' | 'delete'>
 async function owned(db: MemberSql, id: string, accountId: string) {
@@ -363,5 +375,23 @@ export function createMemberCommerceStore(db: Database): MemberCommerceStore {
     },
     rejectPlan: (id, accountId, planId) => finish(id, accountId, planId, true),
     clearRecordedPlan: (id, accountId, planId) => finish(id, accountId, planId, false),
+    async institutionEnrollmentsForLead(leadId) {
+      const rows = await db
+        .select({
+          originKeys: memberCheckouts.originKeys,
+          origin: memberCheckouts.origin,
+          productSku: sql<
+            string | null
+          >`${memberCheckouts.presentation}->'offer'->'product'->>'sku'`,
+        })
+        .from(memberCheckouts)
+        .where(eq(memberCheckouts.leadId, leadId))
+      return {
+        enrollmentIds: institutionEnrollmentIdsFromKeys(
+          rows.flatMap((row) => [...row.originKeys, commerceOriginKey(row.origin)]),
+        ),
+        productSku: rows.find((row) => typeof row.productSku === 'string')?.productSku ?? null,
+      }
+    },
   }
 }

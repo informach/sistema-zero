@@ -184,6 +184,19 @@ Decididas no planejamento, sem confirmação explícita da Helena. Cada uma est�
 7. **"Durante a aula":** a permissão do professor vale 50 minutos, e ele pode desligar antes.
 8. **Crachá:** código curto com QR, válido no ano letivo, com 10 tentativas por computador a cada 10 minutos.
 9. **Protetores de sequência já comprados:** continuam valendo, e as moedas não voltam (mudada no Lote 3, em 28/11/2026: o protetor guardado não força o retorno, só a venda; a Helena pode pedir a devolução). A compra saiu para todos, também na comunidade adulta.
+10. **A conta é criada ou aberta no app Kids, e não no funil.** (Lote 14) Os apps não compartilham sessão; o pagamento e a criança só existem com a sessão de responsável do Kids.
+11. **Criar a conta pede uma senha** (Lote 14) (a E1 não tem o campo). É o cadastro que já existe (o convite do Lote 11); depois, o código do e-mail também entra.
+12. **A criança nova é cadastrada pelo serviço depois do pagamento,** (Lote 14) com o nome e o nascimento guardados na inscrição. A conta sem plano não pode criar perfil (teto 0).
+13. **Uma inscrição aberta por criança em cada instituição.** (Lote 14) Várias podem esperar o pagamento; um pagamento confirma todas as do mesmo checkout, e só uma conta como pagante para a instituição (a primeira confirmada por aquele pagamento).
+14. **Profissional:** (Lote 14) a página pública não mostra pessoas; o responsável logado, com o código válido, vê o nome curto (primeiro nome e a inicial). "Ainda não sei" vale, e a autorização fala da equipe.
+15. **Escola no contraturno:** (Lote 14) sem caixa de autorização de acompanhamento. O responsável confirma que é responsável e lê o que a escola vê (o texto da B1). O ano escolar é pedido e vai ao vínculo.
+16. **Artigo do nome da instituição** (Lote 14) pela primeira palavra, numa tabela curta; fora dela, sem artigo. Nenhuma frase usa artigo ou pronome para a criança ou para o profissional.
+17. **Encerrar o acompanhamento** (Lote 14) (área dos pais, na página da inscrição) encerra o vínculo e não mexe no plano.
+18. **Inscrição esperando o pagamento não vence nem aparece para a instituição.** (Lote 14) A instituição só verá inscrições confirmadas ou encerradas, e a contagem.
+19. **Família com o plano da família ativo inscreve sem pagar:** (Lote 14) a Comunidade ou o plano pelo código, também o de outra instituição e o de 6 meses ainda valendo. Presente não conta.
+20. **Pago e sem como cadastrar a criança** (Lote 14) (teto do plano): a inscrição fica "falta escolher quem vai participar", e o responsável escolhe uma criança da conta.
+21. **O plano pelo código vem com termo próprio** (Lote 14) em `/termos/plano-pelo-codigo` (texto para a Helena conferir).
+22. **A tela só fala da troca de plano quando ela existir** (Lote 14). As frases "pode trocar para o plano pelo código, em Conta" e "a troca fica em Conta, na tela Planos" das pranchas E1 e B3 ficam fora até o Lote 15.
 
 ## 18. Calendário de referência
 

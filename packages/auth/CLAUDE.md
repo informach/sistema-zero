@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/auth
 
+## O perfil da criança inscrita pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+- **`POST /auth/internal/profiles`** (`internal.routes.ts`, `requireInternalToken`, `private,
+  no-store`): o serviço `institutions` cria o perfil da criança inscrita pelo código DEPOIS do
+  pagamento (a conta sem plano tem teto 0). Corpo `InternalCreateProfileBody` `{ requestId,
+  accountId, name, birthDate }`, com o MESMO `PROFILE_NAME` (3 a 60) e a mesma data do cadastro de
+  sempre (o core repete a régua em `CHILD_NAME_MAX`; mudou aqui, mude lá). Chama o MESMO
+  `CreateProfileService` do `POST /auth/profiles` (`deps.profiles.createProfile`, passado pelo
+  `server.ts`): teto do members SEM privilégio de equipe (`privileged: false`, também para conta da
+  equipe), admissão de sempre, perfil público e fala desligados, `impersonatorId: null`. 201
+  `{ profile: { id, name } }` (o nome que os pais deram), também na repetição com o mesmo `requestId`
+  (o id da inscrição); com outros dados → 409 `PROFILE_CREATION_CONFLICT`. Conta inexistente → 404
+  `USER_NOT_FOUND`; inativa → 403 `USER_NOT_ACTIVE`; teto → 409 `PROFILE_LIMIT_REACHED`; validação,
+  data futura ou ≥18 anos → 400. ⚠️ O `institutions` só trata como recusa definitiva o 4xx com um
+  desses códigos (o resto vira 502 e o funil repete): erro novo aqui que deva parar a inscrição
+  entra também na lista `DEFINITIVE_AUTH_CODES` de lá. Sem migration e sem índice novo.
+- **`POST /auth/internal/profiles/ownership`** devolve também `fullName` (o nome que os pais
+  cadastraram) quando o perfil é válido; `name` continua o nome público (as oficinas). A inscrição
+  usa o `fullName` na autorização (o nome nunca vem do navegador).
+- Na borda, as duas só para o consumidor `institutions` (módulo opcional das instituições do
+  gateway). Teste: bloco "perfil criado pela inscrição do código" em
+  `tests/integration/http-server.test.ts` e o `fullName` no teste do vínculo de oficina.
+
 ## Vínculos com instituições, claim `inst` e motivo do "entrar como" (28/11/2026, Famílias e Escolas, lote 10)
 
 - **Tabela `auth.institution_links`** (migration `0028_institution_links`, tabela nova com os
@@ -175,7 +198,8 @@ completa (inclusive sem XP e arquivados), sem lock crossDB/2PC.
 
 `POST /auth/internal/profiles/ownership` é S2S protegido por token interno. Recebe `accountId`
 e `profileId` (UUID ou null), valida conta ativa e perfil ativo pertencente à conta, devolve
-somente `{ valid, name? }` sem cache. Null verifica a conta para uma vaga ainda sem perfil.
+somente `{ valid, name?, fullName? }` sem cache (`fullName` desde o lote 14, só com perfil). Null
+verifica a conta para uma vaga ainda sem perfil.
 
 ## Acesso infantil por aparelho — correções do review (10/10/2026)
 

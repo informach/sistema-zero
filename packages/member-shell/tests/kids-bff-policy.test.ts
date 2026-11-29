@@ -73,3 +73,27 @@ describe('blocos comerciais na área dos pais', () => {
     expect(kidsMayUseBff(parent, '/api/commerce-extra', 'POST', 'parent')).toBe(false)
   })
 })
+
+// Lote 14 (Famílias e Escolas, 29/11/2026): a inscrição pelo código é só do responsável.
+describe('lote 14: a inscrição pelo código na área dos pais', () => {
+  const parent = { kind: 'parent', sessionId: 'session', authenticatedAt: 1 } as const
+  const child = {
+    kind: 'student',
+    sessionId: 'session',
+    deviceId: 'device',
+    grantId: 'grant',
+  } as const
+  test.each([
+    '/api/codigo/conta',
+    '/api/codigo/inscricoes',
+    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001',
+    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/crianca',
+    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/encerrar',
+    '/api/codigo/inscricoes/50000000-0000-4000-8000-000000000001/plano-existente',
+  ])('%s: o responsável alcança, a criança não', (path) => {
+    for (const method of ['GET', 'POST']) {
+      expect(kidsMayUseBff(parent, path, method, 'parent')).toBe(true)
+      expect(kidsMayUseBff(child, path, method, 'child')).toBe(false)
+    }
+  })
+})

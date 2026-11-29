@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   isSkillId,
   isSkillList,
+  PARENT_ENTRY_COURSE,
   SKILL_IDS,
   SKILLS,
   skillHighlightSentence,
@@ -88,5 +89,14 @@ describe('a soma para a família (lote 6)', () => {
       expect(SKILLS[id].support).not.toMatch(/\b(ele|ela|dele|dela)\b/i)
       expect(SKILLS[id].parentLesson.courseSlug).toBe('transformando-o-vilao-em-aliado')
     }
+  })
+
+  test('lote 14: o curso para pais de entrada é o das dicas do Mapa', () => {
+    expect(PARENT_ENTRY_COURSE).toEqual({
+      courseSlug: 'transformando-o-vilao-em-aliado',
+      courseTitle: 'Transformando o vilão em aliado',
+    })
+    for (const id of SKILL_IDS) expect(SKILLS[id].parentLesson).toMatchObject(PARENT_ENTRY_COURSE)
+    expect(Object.isFrozen(PARENT_ENTRY_COURSE)).toBe(true)
   })
 })

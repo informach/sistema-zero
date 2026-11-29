@@ -11,10 +11,84 @@ Serviço das **instituições** (escolas, clínicas e projetos parceiros) da fre
 (DDD + Hexagonal, env Zod fail-fast, borda Elysia, testes em 4 camadas). O vocabulário (tipos,
 modos de contratação, situações, papéis, código, CNPJ) mora em `@sistemazero/core/institutions`.
 
-Estado (28/11/2026, lote 11): tabelas `institutions`, `institution_codes`, `invitations`,
-`staff_entries`; rotas da EQUIPE do Sistema Zero (cadastro, códigos, entrada com motivo, pessoas e
-convites) e as de quem foi convidado (consulta pública e aceite). As rotas de quem trabalha na
-instituição (a área dela) chegam num lote seguinte.
+Estado (29/11/2026, lote 14): tabelas `institutions`, `institution_codes`, `invitations`,
+`staff_entries`, `enrollments` e `enrollment_plans`; rotas da EQUIPE do Sistema Zero (cadastro,
+códigos, entrada com motivo, pessoas e convites), as de quem foi convidado (consulta pública e
+aceite) e as da inscrição da família pelo código (consulta do código, família e funil). As rotas de
+quem trabalha na instituição (a área dela) chegam num lote seguinte.
+
+## A inscrição da família pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-14-codigo.md`. Os tipos que
+viajam (views, corpos, estados, `enrollmentAuthorization`, `institutionPhrase`) moram em
+`@sistemazero/core/institutions`.
+- **Banco:** `0003_enrollments` (gerada pelo `db:generate`) e `0004_enrollments_rls` (`--custom`).
+  `enrollments` (a inscrição; o espaço da instituição tem `SELECT, INSERT, UPDATE`) e
+  `enrollment_plans` (de onde veio o plano; ⚠️ o espaço NÃO tem permissão nenhuma: lê-la no papel
+  do espaço dá 42501, também na própria instituição; a política existe por defesa em
+  profundidade). FORCE RLS e as duas políticas nas duas. Vocabulário com CHECK gerado das listas do
+  core (`sqlList` no `schema.ts`) e os CHECKs de regra (confirmada com perfil, vínculo e data;
+  esperando a criança com a data; data de fim só nas finais; nascimento só na pendente da criança
+  nova). Únicos parciais: uma inscrição ABERTA por criança (`institution_id, account_id, child_ref`)
+  e um `pagamento` por `lead_id` (um pagamento conta para UMA instituição).
+- **⚠️ As três portas** (`enrollment.repository.ts`): o espaço da instituição grava a inscrição
+  criada pela família e lê os profissionais (`withInstitution`, sem filtro de `institution_id`); a
+  família lê as PRÓPRIAS inscrições pelo papel da equipe (`withStaff`) SEMPRE com
+  `account_id = <conta>` na consulta: é filtro de AUTORIZAÇÃO, não de isolamento, e sem ele uma
+  conta leria a inscrição de outra; o sistema (S2S do funil) confere e confirma por id
+  (`withStaff`, grava `enrollments` e `enrollment_plans` na mesma transação). As escritas da
+  família (atualizar a pendente, escolher a criança, cancelar, encerrar) passam pelo espaço da
+  instituição E filtram pela conta e pelo estado esperado.
+- **⚠️ O que a instituição vê (lotes 16 e 19):** só `confirmada` e `encerrada`, e a contagem.
+  `aguardando_pagamento` e `cancelada` contariam quem ainda não pagou: ficam fora das rotas do
+  espaço. A contagem das famílias pagantes roda no papel da equipe e sai como número
+  (`enrollment_plans` com `plan_source = 'pagamento'`).
+- **Serviço** `InstitutionEnrollmentService`: `lookupCode` (código desconhecido, desativado ou de
+  formato impossível → 404, nem consulta o banco no último caso), `options` (profissionais pelo
+  nome curto, sem repetir a conta, só na clínica e na parceira e só com o código `disponivel`),
+  `create` (código disponível → versão da autorização → "sou responsável" → ano escolar só na
+  escola → profissional só da lista → dono da criança no auth, com o nome VINDO do auth
+  (`fullName` do `ownership`), ou nome e nascimento pelas réguas do core → pendente da mesma
+  criança é atualizada (200: profissional, ano, autorização e TAMBÉM o código do pedido novo e o
+  nome; acerto da revisão: com o código antigo desativado a família nunca mais pagaria; a resposta
+  sai da linha relida do banco), confirmada ou esperando a criança → 409 `CHILD_ALREADY_ENROLLED`;
+  duas abas caem no único parcial e relêem), `list`, `get`, `chooseChild`, `end` (pendente →
+  `cancelada`, com o nascimento apagado; confirmada → encerra o vínculo no auth ANTES, 404 do auth
+  segue, 5xx → 502 e nada muda), `check` e `confirm`. O texto da autorização é montado AQUI
+  (`enrollmentAuthorization`) com os nomes que o servidor conhece.
+- **Confirmar** (idempotente, nenhuma chamada HTTP dentro de transação): cancelada, encerrada, de
+  outra conta ou inexistente → `ignorada` (log `institutions.enrollment.confirm_ignored`, sem PII);
+  confirmada → `ja_confirmada` (garante a linha do plano); `plano-existente` exige a inscrição
+  pagável; sem perfil, `POST /auth/internal/profiles` com `requestId` = id da inscrição (a repetição
+  reaproveita o mesmo perfil); vínculo `aluno` (o ano só na escola); transação 5a. ⚠️ Recusa
+  DEFINITIVA (→ `aguardando_crianca`, 5b; no `chooseChild`, 400) só é o 4xx com um código CONHECIDO
+  do auth (`DEFINITIVE_AUTH_CODES`: `PROFILE_LIMIT_REACHED`, `PROFILE_CREATION_CONFLICT`,
+  `PROFILE_AGE_RESTRICTED`, `PROFILE_NOT_FOUND`, `USER_NOT_FOUND`, `USER_NOT_ACTIVE`,
+  `VALIDATION_ERROR`); 404 ou 403 sem um deles é da borda (rota que ainda não existe num deploy fora
+  de ordem, consumidor fora do `allowedRouteIds`) e vai, com 401, 408, 429 e 5xx, para o 502 (o
+  funil repete). Acerto da revisão: antes qualquer 4xx parava a inscrição paga para sempre.
+  Cancelada no meio: encerra o vínculo SÓ se este pedido o criou (`created: true`), com
+  `orphan_link` no log se o encerrar falhar. `pagamento` vence `plano-existente` na mesma inscrição;
+  o mesmo lead em duas inscrições deixa a segunda com `plano-existente` (`writePlan`: `ON CONFLICT
+  DO NOTHING` sem alvo cobre os dois únicos, e a troca para `pagamento` roda num ponto de
+  salvamento).
+- **Identidade** (`interfaces/http/auth.ts`): `familyAccount(headers, { write })` exige
+  `x-auth-user-id/-status`, recusa sessão de perfil, aluno do Kids e computador; com `write`,
+  também o suporte (a equipe entrando como a família lê, não escreve). `requireFunnelConsumer`:
+  as internas exigem `x-consumer-id: funnel` (a borda o re-injeta autenticado) e o token interno
+  configurado, conferidos no `onTransform` (antes de validar o corpo).
+- **Borda pelo serviço:** `profileOwnership`, `createChildProfile` e `saveStudentLink` no
+  `gateway.client.ts` (e no nulo, que dá 502); o consumidor `institutions` alcança as rotas de perfil
+  do auth pelo `allowedRouteIds` da borda.
+- Testes: `tests/application/institution-enrollment.service.test.ts` (fakes:
+  `InMemoryEnrollmentStore` com os CHECKs e os únicos parciais, `beforeCreate` para a corrida de
+  duas abas; `FakeInstitutionsGateway` com perfis, teto, `requestId` idempotente, vínculo de aluno e
+  `beforeStudentSave` para as corridas da confirmação), `tests/integration/enrollment-routes.test.ts`,
+  o bloco do lote 14 em `tests/unit/gateway-client.test.ts` e os casos novos da bateria
+  `tests/db/isolation.test.ts` (`STAFF_ONLY_TABLES`, B não lê nem grava a inscrição de A, o espaço não
+  lê o plano, os CHECKs e os únicos, o fluxo inteiro, o pagamento que vence, o teto e a instituição
+  pausada). Provada por mutação em 29/11/2026: abrir a política das inscrições e dar leitura do plano
+  ao espaço derruba 5 testes.
 
 ## Pessoas, convites e aceite (28/11/2026, Famílias e Escolas, lote 11)
 
@@ -150,6 +224,15 @@ Prefixo `/institutions/admin/institutions`. Defesa em profundidade: `x-internal-
   `POST /lookup` `{token}` (pública na borda; o token vai no corpo porque o log de acesso grava o
   caminho, e a antiga `GET /:token` não existe mais) e `POST /accept` `{token}` (JWT de conta
   ativa na borda, com `audit: {}`).
+- Lote 14 (prefixo `/institutions`, `private, no-store`, o token interno em todas):
+  `POST /codes/lookup` `{code}` (pública na borda) e `POST /internal/codes/lookup` (funil); da família
+  (JWT de conta ativa): `GET /enrollments/options?code=`, `POST /enrollments` (201 criada, 200
+  pendente atualizada), `GET /enrollments`, `GET /enrollments/:id`, `POST /enrollments/:id/child`
+  `{profileId}` e `POST /enrollments/:id/end`; do funil (HMAC `funnel`): `POST
+  /internal/enrollments/check` e `/confirm`. Erros: 404 `INSTITUTION_CODE_NOT_FOUND` e
+  `ENROLLMENT_NOT_FOUND`, 409 `INSTITUTION_CODE_UNAVAILABLE`, `AUTHORIZATION_CHANGED`,
+  `CHILD_ALREADY_ENROLLED` e `ENROLLMENT_UNAVAILABLE`, 400 `ENROLLMENT_INVALID` (a frase da regra)
+  e `VALIDATION_ERROR` (corpo do funil fora do contrato), 502 `UPSTREAM_ERROR`, 403 `FORBIDDEN`.
 - Erros: 400 `VALIDATION_ERROR` (envelope fixo) ou `INSTITUTION_INVALID` (frase da regra), 404
   `INSTITUTION_NOT_FOUND`, 409 `INSTITUTION_CODE_TAKEN`; dos convites: 404 `INVITATION_NOT_FOUND`,
   409 `INVITATION_EXISTS`, `PERSON_ALREADY_ACTIVE`, `INVITATION_UNAVAILABLE`,

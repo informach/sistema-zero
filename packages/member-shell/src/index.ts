@@ -12,6 +12,7 @@ import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
+import { createInstitutionEnrollmentRoutes } from './routes/institution-enrollment'
 import { createLiveRoutes } from './routes/live'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
@@ -36,7 +37,8 @@ import {
   createProfilesClient,
   type MembersAudience,
 } from './server/clients'
-import { createGatewayModule } from './server/gateway'
+import { createGatewayModule, publicAuthPost } from './server/gateway'
+import { createInstitutionEnrollmentReads } from './server/institution-enrollments'
 import { createMediaModule } from './server/media'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
@@ -82,8 +84,20 @@ export function createShell(cfg: ShellConfig) {
   const profiles = createProfilesClient(gateway)
   const hub = createHubClient(gateway, { audience: cfg.audience })
   const media = createMediaModule({ session, gateway })
+  // A inscrição pelo código de uma instituição (lote 14): as leituras das páginas do Kids.
+  const institutionEnrollments = createInstitutionEnrollmentReads({
+    gateway,
+    publicPost: publicAuthPost,
+  })
   const routes = {
     ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
+    ...createInstitutionEnrollmentRoutes({
+      session,
+      gateway,
+      auth,
+      publicPost: publicAuthPost,
+      audience: cfg.audience,
+    }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),
@@ -141,6 +155,7 @@ export function createShell(cfg: ShellConfig) {
     profiles,
     hub,
     media,
+    institutionEnrollments,
     routes,
   }
 }

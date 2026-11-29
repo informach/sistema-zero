@@ -35,7 +35,10 @@ export function kidsMayUseBff(
     pathname.startsWith('/api/payments/') ||
     pathname === '/api/commerce' ||
     pathname.startsWith('/api/commerce/') ||
-    pathname.startsWith('/api/helpdesk/portal/')
+    pathname.startsWith('/api/helpdesk/portal/') ||
+    // A inscrição pelo código de uma instituição (lote 14): só o responsável. O cadastro
+    // (`/api/codigo/conta`) é chamado sem sessão; com a da criança, nem chega ao handler.
+    pathname.startsWith('/api/codigo/')
   // Cursos para pais (14/11/2026): a aula dos pais usa os mesmos endereços da aula da criança
   // (curso, aula, blocos, anexos, livro e as dúvidas). O members só abre curso para pais na conta.
   const parentLearning =

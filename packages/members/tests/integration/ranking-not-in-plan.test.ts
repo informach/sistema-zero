@@ -79,8 +79,11 @@ const kidsHeaders = {
   'x-auth-account-id': ACCOUNT,
   'x-auth-kids-context': 'student',
 }
-const get = (app: ReturnType<typeof buildApp>['app'], path: string, headers = kidsHeaders) =>
-  app.handle(new Request(`http://localhost${path}`, { headers }))
+const get = (
+  app: ReturnType<typeof buildApp>['app'],
+  path: string,
+  headers: Record<string, string> = kidsHeaders,
+) => app.handle(new Request(`http://localhost${path}`, { headers }))
 
 describe('ranking e liga gerais fora do acesso da conta (lote 12)', () => {
   test('só a instituição: liga e ranking respondem RANKING_NOT_IN_PLAN', async () => {

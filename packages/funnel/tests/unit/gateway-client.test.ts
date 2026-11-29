@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
-import { createGatewayClient } from '../../src/lib/gateway-client'
+import { createGatewayClient, INSTITUTION_CONFIRM_TIMEOUT_MS } from '../../src/lib/gateway-client'
 
 const SECRET = 'segredo-de-borda-do-funil'
 
@@ -309,5 +309,63 @@ describe('timeout/falha de rede (nunca pendura o handler nem lança)', () => {
     const res = await gw.createPayment({ amountInCents: 3700, method: 'PIX' }, 'k1')
     expect(res.status).toBe(502)
     expect((res.body as { error: { code: string } }).error.code).toBe('GATEWAY_UNREACHABLE')
+  })
+})
+
+describe('lote 14: as rotas das instituições (HMAC funnel)', () => {
+  test('consulta do código, conferência e confirmação: POST assinado no pathname, rede vira status', async () => {
+    const captured: Request[] = []
+    const fetchImpl: typeof fetch = Object.assign(
+      async (input: string | URL | Request, init?: RequestInit) => {
+        const request = new Request(input, init)
+        captured.push(request)
+        if (request.url.endsWith('/confirm')) throw new Error('rede fora')
+        return Response.json({ ok: true })
+      },
+      { preconnect: () => {} },
+    )
+    const gateway = createGatewayClient({
+      baseUrl: 'https://gateway.example',
+      consumerId: 'funnel',
+      hmacSecret: SECRET,
+      fetchImpl,
+    })
+    await gateway.lookupInstitutionCode('GIRASSOL-CRIAR')
+    await gateway.checkInstitutionEnrollment({
+      enrollmentId: '40000000-0000-4000-8000-0000000000e1',
+      accountId: '10000000-0000-4000-8000-000000000001',
+    })
+    const confirmed = await gateway.confirmInstitutionEnrollment({
+      enrollmentId: '40000000-0000-4000-8000-0000000000e1',
+      accountId: '10000000-0000-4000-8000-000000000001',
+      planSource: 'pagamento',
+      planSku: 'plano-familia-codigo',
+      offerSlug: 'plano-familia-codigo-mensal',
+      leadId: '60000000-0000-4000-8000-000000000001',
+    })
+    // Revisão do lote 14: 15 s por inscrição (elas são confirmadas em paralelo, e o status do
+    // mini checkout cabe nos 45 s da rota member-commerce da borda).
+    expect(INSTITUTION_CONFIRM_TIMEOUT_MS).toBe(15_000)
+    // Rede fora não lança: vira 502 (o afterGrant trata como falha passageira).
+    expect(confirmed.status).toBe(502)
+    expect(captured.map((r) => new URL(r.url).pathname)).toEqual([
+      '/institutions/internal/codes/lookup',
+      '/institutions/internal/enrollments/check',
+      '/institutions/internal/enrollments/confirm',
+    ])
+    for (const request of captured) {
+      expect(request.method).toBe('POST')
+      expect(request.headers.get('x-consumer-id')).toBe('funnel')
+      const body = await request.text()
+      expect(
+        verifyHmacSignature({
+          secret: SECRET,
+          body: canonicalHmacMessage({ method: 'POST', path: new URL(request.url).pathname, body }),
+          signatureHeader: request.headers.get('x-signature') ?? '',
+          nowSeconds: Math.floor(Date.now() / 1000),
+          toleranceSeconds: 300,
+        }).valid,
+      ).toBe(true)
+    }
   })
 })

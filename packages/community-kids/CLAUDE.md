@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (telas E1, B3 e B4; textos da
+seção 7). O BFF e as leituras moram no member-shell (seção de mesmo nome lá).
+- **`/codigo/[codigo]`** (`app/(auth)/codigo/[codigo]/`, pública, na moldura do login, fora dos
+  `protectedPrefixes`): a página decide e `codigo-publico.tsx` desenha. Código fora da forma
+  canônica → redireciona para ela; responsável logado → `/pais/codigo/<CÓDIGO>`; criança logada →
+  só "Esta página é para os responsáveis…" e "Sou o responsável" (o código nem é consultado:
+  nenhum preço, oferta ou instituição); sem sessão → o convite (7.2), "Já tenho conta no Sistema
+  Zero" (login do responsável com o `next`) e "Criar minha conta" (`codigo-conta.tsx`: nome
+  completo vira nome e sobrenome, senha de 10, e a entrada é por navegação de documento, os
+  cookies mudaram). Os estados da 7.3 vêm do `institutionCodeStateMessage` do core.
+- **`/pais/codigo/[codigo]`** (`inscricao-client.tsx`): quem atende (clínica) ou acompanha (projeto)
+  a criança, com "Ainda não sei"; a conta ("Não é você? Sair"); a criança (perfis com a idade pelo
+  dia de São Paulo, a já inscrita desligada com "Ver a inscrição", a que espera o pagamento, e
+  "Cadastrar outra criança", desligado acima do teto previsto `max(teto de hoje, maxProfiles da
+  oferta)`); o ano escolar na escola; a autorização (`enrollmentAuthorization` do core, a mesma do
+  servidor) e o pagamento. Sem plano: grava a inscrição e abre o mini checkout numa janela
+  (`_components/enrollment-checkout.tsx`: origem da inscrição, lugar `pais-codigo`, "Pronto" com
+  "Ver os próximos passos"); com o plano da família ativo (`readFamilyPlan`): "Inscrever <nome>"
+  grava e chama `plano-existente`, sem cobrar; inscrição esperando o pagamento: "Ver o pagamento"
+  (recupera a compra) sem gravar de novo. A página nunca abre sem as ofertas do plano no catálogo.
+- **`/pais/inscricao/[id]`** (`inscricao-status-client.tsx`): "pronto" (B4: os três passos com a aba
+  Aparelhos do filho, a área dos pais e o curso para pais `PARENT_ENTRY_COURSE` com o número de
+  aulas e a primeira, quando a conta já o tem), outro filho, o que a instituição vê e "Encerrar o
+  acompanhamento" (confirmação; o plano continua); esperando o pagamento ("Ver o pagamento",
+  "Cancelar a inscrição"); esperando a criança (escolher uma da conta; sem perfil, o Atendimento);
+  cancelada e encerrada.
+- **Início dos pais:** cada inscrição `aguardando_crianca` entra em "Precisa da sua atenção" ("A
+  inscrição de <nome> <na instituição> espera você.", `enrollmentAlerts`). Leitura de melhor esforço.
+- Textos e réguas em `lib/codigo-inscricao.ts` (preços, garantia e prazos das ofertas; o "R$ 97" da
+  principal da Comunidade, senão "o plano completo"). ⚠️ Nenhuma frase usa artigo ou pronome para
+  a criança ou o profissional. ⚠️ As frases de troca para o plano pelo código ("…em Conta, na tela
+  Planos") ficaram de fora: a troca é do lote 15 (a mesma decisão da página do funil).
+- Atalhos `app/api/codigo/conta` (público) e `app/api/codigo/inscricoes/**` (atrás de
+  `requireParentGateAccountOnly`). Chamadas do navegador por `sessionFetch`/`apiSend`.
+- Testes: `tests/codigo-inscricao.test.tsx` e `tests/inscricao-pronto.test.tsx`.
+
 ## Ranking e liga fora deste espaço (29/11/2026, Famílias e Escolas, lote 12)
 
 A página `/ranking` lê o ranking e a liga com `readScoreboard` (member-shell). Com `not-in-plan`

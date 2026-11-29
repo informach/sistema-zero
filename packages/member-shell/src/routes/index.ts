@@ -9,6 +9,7 @@ import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createProfilePreferencesRoutes } from './profile-preferences'
+import { replaceSessionLogin } from './session-login'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
 import 'server-only'
@@ -356,19 +357,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   // ── Auth ──────────────────────────────────────────────────────────────────
 
-  async function replaceLogin(
-    tokens: import('../server/session').AuthTokens,
-  ): Promise<NextResponse | null> {
-    if (session.audience === 'kids') {
-      const previous = await session.getRefreshToken()
-      if (previous && !(await gateway.logoutRequest(previous))) {
-        await gateway.logoutRequest(tokens.refreshToken)
-        return NextResponse.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
-      }
-    }
-    await session.setSessionCookies(tokens)
-    return null
-  }
+  const replaceLogin = (tokens: import('../server/session').AuthTokens) =>
+    replaceSessionLogin(session, gateway, tokens)
 
   /**
    * Login do aluno: qualquer conta ATIVA entra (inclusive `customer` — diferente

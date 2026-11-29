@@ -77,12 +77,15 @@ describe('resolveAccessOfferSkus', () => {
       ],
       { plano: offerOf('plano-familia-codigo'), curso: offerOf('cade-todo-mundo') },
     )
-    const skus = await resolveAccessOfferSkus(gw, 'conta')
-    expect(skus && Object.fromEntries(skus)).toEqual({
+    const read = await resolveAccessOfferSkus(gw, 'conta')
+    expect(read && Object.fromEntries(read.skus)).toEqual({
       plano: 'plano-familia-codigo',
       curso: 'cade-todo-mundo',
       sumiu: null,
     })
+    // Lote 14: os itens lidos vão junto (o plano da família ativo sai deles e do mapa).
+    expect(read?.items).toHaveLength(6)
+    expect(read?.items[3]).toEqual({ offerId: 'presente', kind: 'gift' })
     expect([...gw.asked].sort()).toEqual(['curso', 'plano', 'sumiu'])
     expect(gw.maxInFlight()).toBe(3)
   })

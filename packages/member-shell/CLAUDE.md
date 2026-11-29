@@ -1,5 +1,52 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A inscrição pelo código de uma instituição (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.1 e 9.3). Só a área
+dos pais do Kids: no app adulto as rotas novas respondem 404 e a origem nova não existe.
+- **Mini checkout (`routes/commerce.ts`):** origem `{kind: 'institution-enrollment', enrollmentId}`.
+  O `originConfig` lê `GET /institutions/enrollments/:id` com o JWT do responsável (404 ou
+  `payable: false` → `null`, 404 "Esta oferta não está disponível neste local."; 5xx →
+  `'unavailable'`, 503) e vende a oferta `CODE_PLAN_DEFAULT_OFFER_SLUG` (o `offerRef` do corpo troca
+  só para a irmã de 6 meses do alternador). ⚠️ O último ramo do `originConfig` usa `origin.offerRef`
+  (promoção): origem nova entra ANTES dele. Com a origem no adulto, 404 antes até do `recover`.
+  Lugar `pais-codigo` (`COMMERCE_PLACES.kids.codigo`), só para essa origem (pedido em outra origem
+  é ignorado). A decisão `manage` da elegibilidade e o 409 `FAMILY_PLAN_ACTIVE` do funil viram
+  `{mode: 'manage', message: FAMILY_PLAN_ACTIVE_MESSAGE, manageUrl: '/pais/codigo/<código>',
+  manageLabel: 'Inscrever sem pagar'}`; o `CommercePanel` usa `view.manageLabel ?? 'Ver meus
+  acessos e compras'`. Os outros erros do funil passam com o código e a frase dele. Quem recusa de
+  verdade é o funil. `createCommerceAccount(deps)` (quem compra) virou exportado.
+- **"Pronto" da assinatura:** com `next.text` e fora da Comunidade, a frase do próximo passo
+  substitui a padrão (a inscrição passa a dela).
+- **BFF da inscrição (`routes/institution-enrollment.ts`):** `institutionCodeSignup` (`POST
+  /api/codigo/conta`, PÚBLICA: confere o código `disponivel` no `/institutions/codes/lookup`, chama
+  `/auth/register` com `source: 'codigo-instituicao'` e o celular só com números, revoga a sessão
+  do registro (é da plataforma principal), entra com `/auth/login` `platform: 'kids'` e grava os
+  cookies por `replaceSessionLogin` (`routes/session-login.ts`, o mesmo do `authLogin` e do OTP);
+  201 `{next}`; sessão já aberta → 409 `ALREADY_SIGNED_IN` com o `next`; login que falha depois do
+  registro → `ACCOUNT_CREATED` com a frase para entrar). `institutionEnrollments` (GET lista, POST
+  criar com o código normalizado; `responsible` falso nem vai ao serviço), `institutionEnrollment`
+  (GET), `institutionEnrollmentChild`, `institutionEnrollmentEnd` e
+  `institutionEnrollmentExistingPlan` (repassa ao funil `enroll-existing-plan` por HMAC, com a conta
+  e a origem). Sessão de responsável sem perfil e sem suporte (a régua do
+  `requireParentGateAccountOnly`, repetida aqui); respostas conferidas pelas guardas de
+  `lib/institution-enrollment.ts` (fora do formato → 502). Erros conhecidos passam com o código e a
+  frase (`KNOWN_ERRORS`); `UPSTREAM_ERROR` e o resto viram `SERVICE_UNAVAILABLE` com "Não foi
+  possível concluir agora. Tente de novo em instantes."
+- **Leituras das páginas (`server/institution-enrollments.ts`, `shell.institutionEnrollments`):**
+  `readInstitutionCode` (público, pelo `publicAuthPost`; formato impossível nem vai à borda; 404 sem
+  `INSTITUTION_CODE_NOT_FOUND`, a rota ausente da produção, é "indisponível"), `readEnrollmentOptions`,
+  `readEnrollment`, `listEnrollments`, `readFamilyPlan` (`/members/commerce/access` + o SKU da
+  oferta de cada matrícula + `activeFamilyPlan` do core; sem leitura, `unknown`; ⚠️ todas as
+  matrículas vão ao core com o `accessType`: a Comunidade concedida à mão vem sem oferta, com a
+  chave-mestra `all_kids_courses`, e conta como o plano completo),
+  `readCodePlanOffers` (a mensal e a irmã pelo `altOffer`) e `readCommunityOffer` (a principal da
+  Comunidade Kids, o "R$ 97"). Só leitura (Server Component).
+- **`lib/kids-bff-policy.ts`:** `/api/codigo/*` é só do responsável (a criança recebe 403 na borda).
+- Testes: bloco do lote 14 em `tests/commerce-routes.test.ts`, `tests/institution-enrollment-routes.test.ts`,
+  `tests/institution-enrollment-reads.test.ts`, o fim de `tests/kids-bff-policy.test.ts` e três casos
+  na fixture `tests/fixtures/commerce-card.fixture.tsx` (21 casos).
+
 ## Mini checkout: grupo de planos, prazo fixo e meio da oferta (29/11/2026, Famílias e Escolas, lote 13)
 
 - **Grupo de planos** (`lib/commerce-eligibility.ts`): com a oferta de um plano da família

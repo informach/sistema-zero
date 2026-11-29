@@ -6,7 +6,8 @@ import {
   CommerceOriginSchema,
   memberPromotionSchema,
 } from '@sistemazero/core/commerce'
-import { familyPlanGroupOf } from '@sistemazero/core/family-tier'
+import { CODE_PLAN_DEFAULT_OFFER_SLUG, familyPlanGroupOf } from '@sistemazero/core/family-tier'
+import type { InstitutionEnrollmentView } from '@sistemazero/core/institutions'
 import type { ReferralGiftOfferView } from '@sistemazero/core/referrals'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -18,6 +19,7 @@ import {
   hasOngoingSubscription,
 } from '../lib/commerce-eligibility'
 import { isSameOriginRequest } from '../lib/csrf'
+import { isInstitutionEnrollmentView, upstreamError } from '../lib/institution-enrollment'
 import type { AuthClient, MembersClient, PaymentsClient } from '../server/clients'
 import type { GatewayModule } from '../server/gateway'
 import { pageSellableStatus, primaryOfferSlugFor } from '../server/page-sellable'
@@ -49,7 +51,13 @@ const bodySchema = z.strictObject({
  * e alimentam a Origem das vendas no Admin. A aula é sempre `aula`.
  */
 export const COMMERCE_PLACES = {
-  kids: { inicio: 'pais-inicio', cursos: 'pais-cursos', curso: 'pais-curso-fechado' },
+  kids: {
+    inicio: 'pais-inicio',
+    cursos: 'pais-cursos',
+    curso: 'pais-curso-fechado',
+    // A inscrição pelo código de uma instituição (lote 14): quem decide é a origem.
+    codigo: 'pais-codigo',
+  },
   adult: { inicio: 'inicio', cursos: 'cursos', curso: 'curso-fechado' },
 } as const
 /** Duas ofertas do mesmo produto ligadas pelo alternador (`content.altOffer`), em qualquer sentido. */
@@ -65,17 +73,40 @@ const OFFER_PRODUCT_SKU = z.object({ product: z.object({ sku: z.string() }) })
 /** A conta já tem um plano da família e tentou o outro (lote 13; a troca é do lote 15). */
 export const PLAN_GROUP_MANAGE_MESSAGE =
   'Sua família já tem o outro plano. Os dois planos não valem juntos: confira o seu em Conta.'
+/**
+ * A inscrição pelo código e a família já tem o plano da família (lote 14): nada é cobrado, e o botão
+ * leva de volta à página da inscrição, que mostra "Inscrever sem pagar" (o caso c do contrato).
+ */
+export const FAMILY_PLAN_ACTIVE_MESSAGE =
+  'Sua família já tem o plano da família. A inscrição não cobra nada a mais.'
+function enrollmentManage(code: string) {
+  return {
+    mode: 'manage' as const,
+    message: FAMILY_PLAN_ACTIVE_MESSAGE,
+    manageUrl: `/pais/codigo/${encodeURIComponent(code)}`,
+    manageLabel: 'Inscrever sem pagar',
+  }
+}
 function failure(message: string, status = 503) {
   return NextResponse.json({ error: { code: 'COMMERCE_UNAVAILABLE', message } }, { status })
 }
-export function createCommerceRoutes(deps: CommerceRouteDeps) {
-  function placeFor(origin: CommerceOrigin, requested: string | undefined) {
-    if (origin.kind === 'lesson') return 'aula'
-    const places = COMMERCE_PLACES[deps.audience]
-    if (requested && (Object.values(places) as string[]).includes(requested)) return requested
-    return origin.kind === 'offer' ? places.curso : places.inicio
-  }
-  async function account() {
+/** A conta que compra, como o funil a recebe. */
+export interface CommerceActor {
+  userId: string
+  email: string
+  name: string
+  phone?: string
+  audience: 'kids' | 'adult'
+}
+/**
+ * Quem compra: a própria conta (sem suporte, sem perfil; no Kids, o responsável), revalidada no
+ * `/auth/me`. `null` = não pode comprar aqui. Também serve à inscrição pelo código
+ * (`routes/institution-enrollment.ts`, o "inscrever sem pagar").
+ */
+export function createCommerceAccount(
+  deps: Pick<CommerceRouteDeps, 'session' | 'auth' | 'audience'>,
+) {
+  return async function account(): Promise<CommerceActor | NextResponse | null> {
     const session = await deps.session.getSession()
     if (
       !session ||
@@ -99,6 +130,22 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       audience: deps.audience,
     }
   }
+}
+export function createCommerceRoutes(deps: CommerceRouteDeps) {
+  function placeFor(origin: CommerceOrigin, requested: string | undefined) {
+    if (origin.kind === 'lesson') return 'aula'
+    if (origin.kind === 'institution-enrollment') return COMMERCE_PLACES.kids.codigo
+    const places = COMMERCE_PLACES[deps.audience]
+    // O lugar da inscrição pelo código é só da origem dela (a Origem das vendas não se confunde).
+    if (
+      requested &&
+      requested !== COMMERCE_PLACES.kids.codigo &&
+      (Object.values(places) as string[]).includes(requested)
+    )
+      return requested
+    return origin.kind === 'offer' ? places.curso : places.inicio
+  }
+  const account = createCommerceAccount(deps)
   /** O produto pelo SKU (oferta principal), pelo cache curto de `page-sellable.ts`. */
   const productBySku = (sku: string) =>
     deps.gateway.gatewayFetch<{ primaryOfferSlug?: unknown }>(
@@ -111,16 +158,7 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       ? parsed.data
       : null
   }
-  async function originConfig(
-    origin: CommerceOrigin,
-    actor: {
-      userId: string
-      email: string
-      name: string
-      phone?: string
-      audience: 'kids' | 'adult'
-    },
-  ) {
+  async function originConfig(origin: CommerceOrigin, actor: CommerceActor) {
     if (origin.kind === 'community') {
       const response = await deps.gateway.gatewayFetchHmac<{ offer: unknown }>(
         '/funnel/internal/commerce/default-offer',
@@ -147,6 +185,27 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       return {
         config: { kind: 'purchase' as const, offerRef: target.slug },
         expectedOfferId: target.id,
+      }
+    }
+    if (origin.kind === 'institution-enrollment') {
+      // Lote 14: só a área dos pais vende o plano pelo código, e só para uma inscrição PAGÁVEL da
+      // própria conta (o serviço confere o dono pelo JWT). Quem recusa de verdade é o funil.
+      if (deps.audience !== 'kids') return null
+      const read = await deps.gateway.gatewayFetch<{ enrollment?: unknown }>(
+        `/institutions/enrollments/${encodeURIComponent(origin.enrollmentId)}`,
+      )
+      if (read.status === 404) return null
+      const found = read.body?.enrollment
+      const enrollment: InstitutionEnrollmentView | null = isInstitutionEnrollmentView(found)
+        ? found
+        : null
+      if (read.status !== 200 || !enrollment || enrollment.id !== origin.enrollmentId)
+        return 'unavailable' as const
+      if (!enrollment.payable) return null
+      return {
+        config: { kind: 'purchase' as const, offerRef: CODE_PLAN_DEFAULT_OFFER_SLUG },
+        expectedOfferId: null,
+        enrollment,
       }
     }
     if (origin.kind === 'lesson') {
@@ -295,6 +354,9 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
       const parsed = bodySchema.safeParse(await request.json().catch(() => null))
       if (!parsed.success) return failure('Pedido inválido.', 400)
       const input = parsed.data
+      // A inscrição pelo código só existe na área dos pais (antes até de recuperar uma compra).
+      if (input.origin.kind === 'institution-enrollment' && deps.audience !== 'kids')
+        return failure('Esta oferta não está disponível neste local.', 404)
       if (input.action === 'inspect' && !input.checkoutId && !input.offerRef) {
         // Recuperar uma operação própria precede regras de NOVAS vendas e a leitura
         // do bloco/card atual. Não cria lead nem inicia pagamento. Com `offerRef` a pessoa
@@ -359,6 +421,8 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         return failure('Não foi possível consultar esta oferta. Tente novamente.')
       if (!source) return failure('Esta oferta não está disponível neste local.', 404)
       const { config } = source
+      // O código da inscrição (lote 14): a volta do "Inscrever sem pagar".
+      const enrollmentCode = 'enrollment' in source ? source.enrollment.code : null
       if (config.kind === 'gift') {
         if (input.action !== 'inspect' && input.action !== 'redeem')
           return failure('Ação inválida.', 400)
@@ -459,6 +523,10 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
         const decision = await eligibility(target)
         if (!decision)
           return failure('Não foi possível conferir seus acessos e assinaturas. Tente novamente.')
+        // Lote 14: com o plano da família (o outro do grupo, ou uma assinatura deste em andamento),
+        // a inscrição não cobra: a tela volta à inscrição, que inscreve sem pagar.
+        if (decision.kind === 'manage' && enrollmentCode !== null)
+          return NextResponse.json(enrollmentManage(enrollmentCode))
         if (decision.kind === 'manage')
           return NextResponse.json({
             mode: 'manage',
@@ -483,6 +551,16 @@ export function createCommerceRoutes(deps: CommerceRouteDeps) {
           },
         },
       )
+      // O funil achou o plano da família ativo (o de 6 meses, que o "já tem" por produto não
+      // enxerga no combo, ou a Comunidade): a mesma tela do "Inscrever sem pagar".
+      if (
+        enrollmentCode !== null &&
+        response.status === 409 &&
+        upstreamError(response.body).code === 'FAMILY_PLAN_ACTIVE'
+      )
+        return NextResponse.json(enrollmentManage(enrollmentCode), {
+          headers: { 'cache-control': 'no-store' },
+        })
       if (response.status !== 200 || input.action === 'quote')
         return NextResponse.json(response.body, {
           status: response.status,

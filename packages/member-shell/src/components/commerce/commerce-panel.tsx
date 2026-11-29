@@ -370,7 +370,7 @@ export function CommercePanel({
         <div className="flex flex-col gap-4">
           <p>{view.message}</p>
           <a href={view.manageUrl} className={buttonVariants()}>
-            Ver meus acessos e compras
+            {view.manageLabel ?? 'Ver meus acessos e compras'}
           </a>
         </div>
       ) : null}
@@ -660,11 +660,15 @@ function PurchaseDone({
             : 'Sua assinatura está ativa'}
         </h3>
         <p className="m-0 max-w-[30rem] text-base text-muted-foreground">
-          {community
-            ? kids
-              ? 'Os cursos de criação de jogos, o Estúdio e o Mural já estão liberados para os seus filhos. E você ganhou todos os cursos para pais.'
-              : 'Os cursos, o Estúdio e o Mural já estão liberados na sua conta.'
-            : `O acesso a ${offer.product.name} já está liberado ${kids ? 'para os seus filhos' : 'na sua conta'}.`}
+          {/* A frase do próximo passo vale também na assinatura (lote 14: a inscrição pelo código
+              passa a dela); a da Comunidade fica como é. */}
+          {next?.text && !community
+            ? next.text
+            : community
+              ? kids
+                ? 'Os cursos de criação de jogos, o Estúdio e o Mural já estão liberados para os seus filhos. E você ganhou todos os cursos para pais.'
+                : 'Os cursos, o Estúdio e o Mural já estão liberados na sua conta.'
+              : `O acesso a ${offer.product.name} já está liberado ${kids ? 'para os seus filhos' : 'na sua conta'}.`}
         </p>
         {/* Os três passos e "Ir para Família" são da Comunidade Kids (perfis da criança e
             aparelho autorizado); outra assinatura Kids não promete isso. */}

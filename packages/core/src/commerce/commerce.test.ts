@@ -50,6 +50,21 @@ describe('configuração comercial na plataforma', () => {
     ).toBe(false)
     expect(CommerceOriginSchema.safeParse({ kind: 'offer', offerRef: '../x' }).success).toBe(false)
   })
+  test('lote 14: a origem da inscrição pelo código leva só o id da inscrição', () => {
+    const enrollmentId = '6f1c0f0e-0000-4000-8000-000000000014'
+    expect(CommerceOriginSchema.parse({ kind: 'institution-enrollment', enrollmentId })).toEqual({
+      kind: 'institution-enrollment',
+      enrollmentId,
+    })
+    // Sem o id, com id que não é uuid, ou com campo a mais (a oferta, o lugar): recusa.
+    for (const origin of [
+      { kind: 'institution-enrollment' },
+      { kind: 'institution-enrollment', enrollmentId: 'inscricao-1' },
+      { kind: 'institution-enrollment', enrollmentId, offerRef: 'plano-familia-codigo-mensal' },
+      { kind: 'institution-enrollment', enrollmentId, place: 'pais-codigo' },
+    ])
+      expect(CommerceOriginSchema.safeParse(origin).success).toBe(false)
+  })
   test('a oferta lida do catálogo traz cupom, venda na página e garantia', () => {
     const parsed = CommerceCatalogOfferSchema.parse({
       id: '20000000-0000-4000-8000-000000000001',

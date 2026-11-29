@@ -33,6 +33,8 @@ const ID = '11111111-1111-4111-8111-111111111111'
 const CONVITE = '22222222-2222-4222-8222-222222222222'
 const TOKEN_DO_CONVITE = 'a'.repeat(43)
 const VINCULO = '33333333-3333-4333-8333-333333333333'
+const inscricoes = '/institutions/enrollments'
+const INSCRICAO = '44444444-4444-4444-8444-444444444444'
 
 function montar() {
   const montado = institutionsGatewayFromEnv(env, resilience, () => {}, { authTransforms })
@@ -127,10 +129,12 @@ describe('Instituições no gateway', () => {
         'auth-internal-institution-links-save',
         'auth-internal-institution-links-end',
         'auth-internal-institution-links-check',
+        'auth-internal-profiles-create',
+        'auth-internal-profiles-ownership',
         'messaging-send',
       ],
     })
-    // Toda rota da lista existe (as três daqui e o envio do Messaging da config real).
+    // Toda rota da lista existe (as cinco daqui e o envio do Messaging da config real).
     const ids = new Set([...realConfig.routes, ...montar().routes].map((r) => r.id))
     expect(INSTITUTIONS_CONSUMER_ROUTE_IDS.filter((id) => !ids.has(id))).toEqual([])
 
@@ -303,6 +307,180 @@ describe('Instituições no gateway', () => {
     expect((envio?.auth as { allowedConsumers?: string[] }).allowedConsumers).toBeUndefined()
   })
 
+  test('lote 14: a inscrição pelo código, cada rota com a auth, o limite e o corpo do contrato', () => {
+    const registry = registroComReais()
+    const tokenInterno = [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': TOKEN } } },
+    ]
+    const publica = registry.resolve('POST', '/institutions/codes/lookup', 'v1')?.route
+    expect(publica).toMatchObject({
+      id: 'institutions-code-lookup',
+      service: 'institutions',
+      auth: 'public',
+      maxBodyBytes: 4 * 1024,
+      rateLimit: { max: 20, by: 'ip' },
+      transforms: tokenInterno,
+    })
+    const familia = [
+      ['GET', `${inscricoes}/options`, 'institutions-enrollment-options', 120, undefined, false],
+      ['GET', inscricoes, 'institutions-enrollment-list', 120, undefined, false],
+      ['POST', inscricoes, 'institutions-enrollment-create', 20, 8 * 1024, true],
+      ['GET', `${inscricoes}/${INSCRICAO}`, 'institutions-enrollment-get', 120, undefined, false],
+      ['POST', `${inscricoes}/${INSCRICAO}/child`, 'institutions-enrollment-child', 20, 4096, true],
+      ['POST', `${inscricoes}/${INSCRICAO}/end`, 'institutions-enrollment-end', 10, 4096, true],
+    ] as const
+    for (const [metodo, caminho, id, max, corpo, escrita] of familia) {
+      const rota = registry.resolve(metodo, caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('institutions')
+      expect(rota?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(rota?.authorize).toEqual({ statuses: ['active'] })
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(corpo)
+      if (escrita) {
+        expect(rota?.audit).toBeDefined()
+        expect(rota?.timeoutMs).toBe(15_000)
+      } else {
+        expect(rota?.audit).toBeUndefined()
+      }
+    }
+    const doFunil = [
+      ['/institutions/internal/codes/lookup', 'institutions-internal-code-lookup', 3000, undefined],
+      [
+        '/institutions/internal/enrollments/check',
+        'institutions-internal-enrollment-check',
+        1200,
+        undefined,
+      ],
+      [
+        '/institutions/internal/enrollments/confirm',
+        'institutions-internal-enrollment-confirm',
+        600,
+        20_000,
+      ],
+    ] as const
+    for (const [caminho, id, max, prazo] of doFunil) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel'],
+      })
+      expect(rota?.authorize).toBeUndefined()
+      expect(rota?.transforms).toEqual(tokenInterno)
+      expect(rota?.maxBodyBytes).toBe(4 * 1024)
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+      expect(rota?.timeoutMs).toBe(prazo)
+    }
+    for (const [caminho, id, max] of [
+      ['/auth/internal/profiles', 'auth-internal-profiles-create', 120],
+      ['/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership', 300],
+    ] as const) {
+      const rota = registry.resolve('POST', caminho, 'v1')?.route
+      expect(rota?.id).toBe(id)
+      expect(rota?.service).toBe('auth')
+      expect(rota?.auth).toEqual({
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['institutions'],
+      })
+      expect(rota?.transforms).toEqual(authTransforms)
+      expect(rota?.maxBodyBytes).toBe(4 * 1024)
+      expect(rota?.rateLimit).toMatchObject({ max, by: 'principal' })
+    }
+    // O que não existe: outros métodos, a consulta por GET (o código vai no corpo) e o resto.
+    for (const [metodo, caminho] of [
+      ['GET', '/institutions/codes/lookup'],
+      ['GET', `/institutions/codes/${'GIRASSOL-CRIAR'}`],
+      ['PATCH', `${inscricoes}/${INSCRICAO}`],
+      ['DELETE', `${inscricoes}/${INSCRICAO}`],
+      ['GET', `${inscricoes}/${INSCRICAO}/child`],
+      ['POST', `${inscricoes}/options`],
+      ['GET', '/institutions/internal/enrollments/check'],
+      ['GET', '/auth/internal/profiles'],
+      ['GET', '/auth/internal/profiles/ownership'],
+    ] as const) {
+      const id = registry.resolve(metodo, caminho, 'v1')?.route.id ?? ''
+      expect({ metodo, caminho, novo: /^institutions-|^auth-internal-profiles-/.test(id) }).toEqual(
+        {
+          metodo,
+          caminho,
+          novo: false,
+        },
+      )
+    }
+  })
+
+  test('lote 14: as colisões resolvem para a rota certa', () => {
+    const registry = registroComReais()
+    // O literal `options` vence o `:id` no GET.
+    expect(registry.resolve('GET', `${inscricoes}/options`, 'v1')?.route.id).toBe(
+      'institutions-enrollment-options',
+    )
+    expect(registry.resolve('GET', `${inscricoes}/${INSCRICAO}`, 'v1')?.route.id).toBe(
+      'institutions-enrollment-get',
+    )
+    // POST exato e os POST de `/:id/child|end` não se confundem.
+    expect(registry.resolve('POST', inscricoes, 'v1')?.route.id).toBe(
+      'institutions-enrollment-create',
+    )
+    expect(registry.resolve('POST', `${inscricoes}/${INSCRICAO}/end`, 'v1')?.route.id).toBe(
+      'institutions-enrollment-end',
+    )
+    // `/auth/internal/profiles` (POST exato) não colide com o perfil público (GET) nem com o dono.
+    expect(
+      registry.resolve('GET', `/auth/internal/profiles/${INSCRICAO}/public`, 'v1')?.route.id,
+    ).toBe('auth-internal-profile-public')
+    expect(registry.resolve('POST', '/auth/internal/profiles/ownership', 'v1')?.route.id).toBe(
+      'auth-internal-profiles-ownership',
+    )
+    expect(registry.resolve('POST', '/auth/internal/profiles', 'v1')?.route.id).toBe(
+      'auth-internal-profiles-create',
+    )
+  })
+
+  test('lote 14: o responsável do Kids alcança só a inscrição; o aluno, nada', () => {
+    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
+    const aluno: KidsSessionClaim = {
+      kind: 'student',
+      sessionId: crypto.randomUUID(),
+      deviceId: crypto.randomUUID(),
+      grantId: crypto.randomUUID(),
+    }
+    const liberadas = [
+      ['GET', `${inscricoes}/options`],
+      ['GET', inscricoes],
+      ['POST', inscricoes],
+      ['GET', `${inscricoes}/${INSCRICAO}`],
+      ['POST', `${inscricoes}/${INSCRICAO}/child`],
+      ['POST', `${inscricoes}/${INSCRICAO}/end`],
+    ] as const
+    for (const [metodo, caminho] of liberadas) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(true)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+    for (const [metodo, caminho] of [
+      ['POST', `${inscricoes}/options`],
+      ['GET', `${inscricoes}/${INSCRICAO}/child`],
+      ['DELETE', `${inscricoes}/${INSCRICAO}`],
+      ['POST', `${inscricoes}/nao-e-uuid/end`],
+      ['POST', '/institutions/codes/lookup'],
+      ['POST', '/institutions/internal/codes/lookup'],
+      ['POST', '/institutions/internal/enrollments/check'],
+      ['POST', '/institutions/internal/enrollments/confirm'],
+      ['POST', '/auth/internal/profiles'],
+      ['POST', '/auth/internal/profiles/ownership'],
+      ['GET', `${inscricoes}x`],
+    ] as const) {
+      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
+      expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
+    }
+  })
+
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
     const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
@@ -334,6 +512,7 @@ describe('Instituições na requisição', () => {
   const ISSUER = 'sistemazero-auth'
   const AUDIENCE = 'sistemazero'
   const OUTRO_CONSUMIDOR = 'outro-consumidor-hmac-qa'
+  const FUNIL_SEGREDO = 'funnel-hmac-qa-segredo-16'
   let app: Application
   let encaminhado: { path: string; headers: Headers; url: string } | undefined
 
@@ -439,6 +618,7 @@ describe('Instituições na requisição', () => {
           consumers: [
             ...(montado.consumer ? [montado.consumer] : []),
             { id: 'outro', hmacSecret: OUTRO_CONSUMIDOR },
+            { id: 'funnel', hmacSecret: FUNIL_SEGREDO },
           ],
         },
         forwarder: fakeForwarder((req) => {
@@ -567,5 +747,72 @@ describe('Instituições na requisição', () => {
 
     const forjado = await assinado('institutions', 'segredo-errado-errado', '/messaging/send', '{}')
     expect(forjado.status).toBe(401)
+  })
+
+  test('lote 14: o funil confere e confirma; os perfis do auth são só do institutions', async () => {
+    const corpo = JSON.stringify({ enrollmentId: INSCRICAO, accountId: ID })
+    for (const caminho of [
+      '/institutions/internal/codes/lookup',
+      '/institutions/internal/enrollments/check',
+      '/institutions/internal/enrollments/confirm',
+    ]) {
+      const ok = await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)
+      expect(ok.status).toBe(200)
+      expect(encaminhado?.url).toBe(env.INSTITUTIONS_URL)
+      expect(encaminhado?.headers.get('x-consumer-id')).toBe('funnel')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+      for (const [consumidor, segredo] of [
+        ['outro', OUTRO_CONSUMIDOR],
+        ['institutions', HMAC_SECRET],
+      ] as const) {
+        expect((await assinado(consumidor, segredo, caminho, corpo)).status).toBe(403)
+        expect(encaminhado).toBeUndefined()
+      }
+    }
+    for (const caminho of ['/auth/internal/profiles', '/auth/internal/profiles/ownership']) {
+      const ok = await assinado('institutions', HMAC_SECRET, caminho, corpo)
+      expect(ok.status).toBe(200)
+      expect(encaminhado?.url).toBe('http://auth.local')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(AUTH_TOKEN)
+      expect(encaminhado?.headers.get('x-consumer-id')).toBe('institutions')
+      expect((await assinado('funnel', FUNIL_SEGREDO, caminho, corpo)).status).toBe(403)
+      expect(encaminhado).toBeUndefined()
+    }
+  })
+
+  test('lote 14: a consulta do código é pública; a inscrição pede conta ativa; o aluno do Kids não passa', async () => {
+    const publica = await pedir('POST', '/institutions/codes/lookup')
+    expect(publica.status).toBe(200)
+    expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    expect(encaminhado?.headers.get('x-auth-user-id')).toBeNull()
+
+    expect((await pedir('GET', inscricoes)).status).toBe(401)
+    expect(encaminhado).toBeUndefined()
+    for (const [metodo, caminho] of [
+      ['GET', `${inscricoes}/options?code=GIRASSOL-CRIAR`],
+      ['GET', inscricoes],
+      ['POST', inscricoes],
+      ['GET', `${inscricoes}/${INSCRICAO}`],
+      ['POST', `${inscricoes}/${INSCRICAO}/child`],
+      ['POST', `${inscricoes}/${INSCRICAO}/end`],
+    ] as const) {
+      const conta = await pedir(metodo, caminho, 'customer')
+      expect(conta.status).toBe(200)
+      expect(encaminhado?.headers.get('x-auth-user-id')).toBe('user-customer')
+      expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
+    }
+    // O aluno do Kids é recusado pela política, antes de ir ao Auth.
+    const aluno = await pedir('GET', inscricoes, 'customer', {
+      kids: {
+        kind: 'student',
+        sessionId: crypto.randomUUID(),
+        deviceId: crypto.randomUUID(),
+        grantId: crypto.randomUUID(),
+      },
+    })
+    expect(aluno.status).toBe(403)
+    expect(encaminhado).toBeUndefined()
+    // O responsável passa pela política: coberto em kidsMayAccess (a conferência da sessão no Auth
+    // não existe neste app de teste).
   })
 })

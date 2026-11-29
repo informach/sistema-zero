@@ -207,6 +207,8 @@ export function createServer(deps: HttpDeps) {
     )
     .use(
       internalRoutes({
+        // Lote 14: o mesmo serviço de criar perfil da área dos pais (teto, admissão, consentimento).
+        createProfile: deps.profiles.createProfile,
         createPasswordToken: deps.createPasswordToken,
         inviteTokenTtlMinutes: deps.env.INVITE_TOKEN_TTL_MINUTES,
         ensureBuyer: deps.ensureBuyer,

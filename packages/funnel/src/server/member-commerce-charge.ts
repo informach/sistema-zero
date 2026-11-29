@@ -37,7 +37,9 @@ export async function chargeMemberCheckout(
   const familyPlan = familyPlanGroupOf(product.sku) !== null
   // O SKU da oferta de cada acesso da conta é lido AQUI, antes da trava (advisory lock + transação
   // aberta), em paralelo e com prazo curto. Lá dentro só a consulta ao banco usa o resultado.
-  const offerSkus = familyPlan ? await resolveAccessOfferSkus(deps.gateway, account.userId) : null
+  const offerSkus = familyPlan
+    ? ((await resolveAccessOfferSkus(deps.gateway, account.userId))?.skus ?? null)
+    : null
   const selected = await store.withProductLock(
     account.userId,
     commerceClaimKey(product),

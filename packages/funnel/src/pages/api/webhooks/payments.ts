@@ -1,7 +1,10 @@
 import type { APIRoute } from 'astro'
+import { getDb } from '../../../db/client'
 import { redeemCouponBestEffort } from '../../../server/catalog'
 import { getDeps } from '../../../server/deps'
 import { makeFulfill } from '../../../server/fulfillment'
+import { makeConfirmInstitutionEnrollments } from '../../../server/institution-enrollment'
+import { createMemberCommerceStore } from '../../../server/member-commerce-store'
 import { makeExtendMembersForCycle, makeGrantMembers } from '../../../server/members-grant'
 import { makeResolveOffer } from '../../../server/offer'
 import { handlePaymentWebhook } from '../../../server/webhook'
@@ -12,12 +15,21 @@ export const prerender = false
 export const POST: APIRoute = ({ request }) => {
   const { repo, gateway, env, log } = getDeps()
   const grantDeps = { gateway, resolveOffer: makeResolveOffer(gateway, log), repo, log }
+  // Lote 14: a 1ª concessão confirma as inscrições pelo código que esperavam a compra (a compra
+  // da conta passa por aqui e pelo mini checkout). Compra sem checkout da conta: uma consulta a
+  // mais e nada muda. O ciclo de renovação não confirma nada.
+  const afterGrant = makeConfirmInstitutionEnrollments({
+    gateway,
+    store: createMemberCommerceStore(getDb()),
+    repo,
+    log,
+  })
   return handlePaymentWebhook(request, {
     repo,
     internalToken: env.FUNNEL_INTERNAL_TOKEN,
     fulfill: makeFulfill({ repo, gateway, log }),
     redeemCoupon: (code, paymentId) => redeemCouponBestEffort(gateway, code, paymentId, log),
-    grantMembers: makeGrantMembers(grantDeps),
+    grantMembers: makeGrantMembers({ ...grantDeps, afterGrant }),
     extendMembersForCycle: makeExtendMembersForCycle(grantDeps),
     sendWelcome: makeSendWelcome({
       gateway,

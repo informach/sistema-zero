@@ -1,5 +1,98 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## O código da instituição e o plano pelo código (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seções 2, 3.2, 5, 7.1 a 7.3 e os
+acertos da revisão). O funil é QUEM RECUSA DE VERDADE: o plano pelo código só é cobrado com uma
+inscrição pagável de instituição.
+- **Guardas do mini checkout** (`server/institution-enrollment.ts`, `institutionOriginGuard`), no
+  `member-commerce.ts` logo depois de ler a oferta e ANTES do `quote`, dos termos, do `prepare` e da
+  trava (`chargeMemberCheckout`: nenhuma chamada HTTP lá dentro), nas ações `inspect`, `pay` sem
+  `resume`, `restart` e `quote` (o `pay` com `resume` e o `status` não passam: o dinheiro já está em
+  curso): 1) plano pelo código (`isCodePlanOffer` do core) por origem que não é
+  `institution-enrollment` → 403 `CODE_PLAN_REQUIRES_INSTITUTION`; 2) a origem nova com outra oferta
+  → 403 `ORIGIN_OFFER_MISMATCH`; 3) `POST /institutions/internal/enrollments/check` (404
+  `ENROLLMENT_NOT_FOUND` → 404 `NOT_FOUND`; `payable: false` → 409 `INSTITUTION_CODE_UNAVAILABLE`;
+  rede, 5xx, corpo torto ou o 404 GENÉRICO da borda, que é a rota ausente em produção → 503
+  `INSTITUTIONS_UNAVAILABLE`); 4) o plano da família ativo (`readFamilyPlan` =
+  `resolveAccessOfferSkus`, que agora devolve `{items, skus}`, + `activeFamilyPlan` do core): ativo
+  → 409 `FAMILY_PLAN_ACTIVE`, desconhecido → 503 `CATALOG_UNAVAILABLE`. As frases estão em
+  `INSTITUTION_COMMERCE_MESSAGES` (o painel do member-shell mostra como vêm). ⚠️ Os itens guardam
+  o `accessType` (revisão do lote 14): a Comunidade concedida à mão pela equipe vem do members SEM
+  oferta, com a chave-mestra `all_kids_courses`, e o core a conta como o plano completo (o zod
+  descartaria o campo não declarado).
+- ⚠️ **Consequência para o lote 15:** com o plano pelo código ativo (mensal ou 6 meses), o mini
+  checkout responde 409 `FAMILY_PLAN_ACTIVE` antes da trava, também ao pedido de renovar; e uma
+  inscrição já confirmada não abre outro pagamento. Renovar o plano pelo código (o de 6 meses que
+  vence, a mensal cancelada) ainda não tem caminho: fica para o lote 15 (troca e renovação de
+  plano).
+- **Chave da origem:** `commerceOriginKey` dá `institution-enrollment:<id>` ANTES do fallback
+  `'community'` (sem isso a compra do código recuperaria a da Comunidade). O `store.recover` casa
+  pela chave e pelo JSON, sem ramo novo.
+- **Ação `enroll-existing-plan`** (caso c, S2S do member-shell pela rota `member-commerce`): confere
+  a inscrição, lê o plano no servidor e confirma com `planSource: 'plano-existente'` e o SKU achado.
+  200 = a `InstitutionEnrollmentConfirmView` do serviço; 409 `FAMILY_PLAN_REQUIRED`, 409
+  `INSTITUTION_CODE_UNAVAILABLE`, 404 `NOT_FOUND`, 503 `CATALOG_UNAVAILABLE`/`INSTITUTIONS_UNAVAILABLE`;
+  origem errada 400; conta adulta 404. Inscrição que já não espera o pagamento segue para a
+  confirmação (idempotente no serviço).
+- **Confirmação depois do pagamento:** `GrantMembersDeps.afterGrant` (`members-grant.ts`), chamado
+  depois do 200/201 do members e ANTES de `setMembersGranted`; erro vira `GrantRetryError(502)`
+  (repetem a reentrega do webhook e a consulta da tela; o grant do members é idempotente). Só na 1ª
+  concessão, nunca no ciclo. O `afterGrant` é `makeConfirmInstitutionEnrollments`, ligado em
+  `pages/api/internal/commerce/[action].ts` e em `pages/api/webhooks/payments.ts`: as inscrições vêm
+  das `origin_keys` do checkout do lead (`store.institutionEnrollmentsForLead`, que devolve
+  `{enrollmentIds, productSku}`; o `prepare` junta as origens no mesmo checkout, então um Pix
+  confirma as duas inscrições que esperavam por ele); nenhuma → nada (uma consulta a mais por
+  concessão, sem índice em `member_checkouts.lead_id`: tabela pequena; o contrato veda migration
+  neste lote). ⚠️ Só segue se a oferta comprada é do plano pelo código pela MESMA régua das guardas
+  (`isCodePlanOffer`): o SKU do produto da oferta do checkout (`presentation.offer.product.sku`,
+  gravado no `prepare`), com o slug comprado (snapshot, `lead_payments.offer_ref` ou
+  `lead.offerRef`) só como reserva (revisão do lote 14: uma oferta do produto com slug sem o prefixo,
+  criada no Admin, era cobrada e a inscrição nunca confirmada). As inscrições são confirmadas EM
+  PARALELO (`Promise.all`, 15 s cada no cliente): o `status` cabe nos 45 s da rota
+  `member-commerce` da borda.
+  ⚠️ **Acerto 1:** só falha PASSAGEIRA (5xx, rede, tempo esgotado, 408, 429, ou 200 com corpo torto)
+  faz lançar, depois de tentar todas; 4xx é DEFINITIVO: registra
+  `funnel.institution_enrollment.confirm_rejected` (id da inscrição, lead, status e código, sem PII)
+  e segue, para a família que pagou não ficar presa em "processando".
+- **Checkout público:** `page-offer.ts` recusa o plano pelo código (`isPageOffer`, `resolvePageOffer`,
+  `sellableOnPage` e `pageForOffer`, pelo slug e, com a oferta lida, pelo SKU): uma marcação no
+  Admin não abre a venda.
+- **Termo:** `content/termos-plano-codigo.ts` (`TERMOS_PLANO_CODIGO`, `CODE_PLAN_TERMS_VERSION =
+  'plano-codigo-2026-12-01'`, `CODE_PLAN_TERMS_PATH = '/termos/plano-pelo-codigo'`), página
+  `pages/termos/plano-pelo-codigo.astro`; o `termsForOffer` do mini checkout passa por
+  `codePlanTermsFor` (SKU `plano-familia-codigo`, só Kids) antes de procurar a página do produto.
+  ⚠️ Acerto 2: o termo diz só o que existe (nada de "preço do código enquanto durar o vínculo",
+  fim do vínculo ou troca de plano). Texto para a Helena conferir antes da produção. Fora de
+  `/codigo/termos` porque `TERMOS` seria um código válido.
+- **Páginas:** `/codigo` (UM campo, `components/codigo/CodigoCampo.astro`) envia ao `POST
+  /api/codigo` (`handleCodigoSubmit`: normaliza com `normalizeInstitutionCode`; JSON → `{location}`,
+  formulário → 303; formato impossível → a frase da 7.1). ⚠️ O script manda JSON de propósito: o
+  `checkOrigin` do Astro recusa POST de formulário atrás do proxy (sem `security.allowedDomains` a
+  URL vista pelo servidor é `http://localhost`, nunca a do navegador). ⚠️ Lote 28: o ramo do bilhete
+  entra no `handleCodigoSubmit` ANTES do da instituição, e o código do bilhete nunca vai à URL.
+  `/codigo/<CÓDIGO>` (`pages/codigo/[codigo].astro`, `no-store` + `noindex`, forma não canônica →
+  301) consulta `POST /institutions/internal/codes/lookup` (`gateway.lookupInstitutionCode`) e, só
+  no estado `disponivel`, a oferta mensal (`CODE_PLAN_DEFAULT_OFFER_SLUG`) com a irmã do alternador
+  e a principal da Comunidade Kids (o "R$ 97"; sem ela, "o plano completo"). A página é a função
+  pura `codigoPage` (`server/codigo-page.ts`): estados da 7.3 (`institutionCodeStateMessage`), E1
+  (clínica e parceira) e B3 (escola) da 7.2 com `institutionPhrase`; sem as duas ofertas, "não
+  conseguimos conferir" (nunca abre sem preço); `kind` desconhecido = "não encontramos"; nada de
+  pessoas. Os botões levam ao app Kids (`KIDS_COMMUNITY_URL/codigo/<CÓDIGO>` e
+  `/login/responsavel?next=/pais/codigo/<CÓDIGO>`). As frases "Se preferir, pode trocar para o plano
+  pelo código, em Conta…" ficaram FORA: a troca é do lote 15 e a tela não promete o que não existe.
+  `/codigo` entrou no teto de GET por IP (`rate-limit-paths.ts`).
+- **Cliente da borda:** `lookupInstitutionCode`, `checkInstitutionEnrollment` e
+  `confirmInstitutionEnrollment` (15 s, `INSTITUTION_CONFIRM_TIMEOUT_MS`), HMAC `funnel`. No fake: `setInstitutionCodeResult`,
+  `setInstitutionCheckResult` (padrão: pagável, ecoando o id), `setInstitutionConfirmResult`
+  (padrão: `confirmada`) e `calls.institution*`. A loja falsa compartilhada é
+  `tests/fakes/fake-member-commerce-store.ts` (chaves pelo `commerceOriginKey`, como a real).
+- Testes: `tests/integration/member-commerce-institution.test.ts`, `tests/unit/codigo-page.test.ts`,
+  `tests/unit/member-commerce-origin.test.ts`, blocos do lote 14 em `offer.test.ts`,
+  `rate-limit-paths.test.ts`, `gateway-client.test.ts` e `member-commerce-postgres.test.ts` (opt-in).
+  O bloco do lote 13 de `member-commerce.test.ts` passou a comprar o plano pelo código pela origem da
+  inscrição.
+
 ## Meio de pagamento da oferta e trava por grupo de planos (29/11/2026, Famílias e Escolas, lote 13)
 
 - **Meio de pagamento conferido no servidor.** `CatalogOfferView.paymentMethods` (`server/catalog.ts`:

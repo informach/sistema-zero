@@ -14,6 +14,8 @@ import { createFakeGateway } from '../fakes/fake-gateway'
 
 // Somente banco isolado explicitamente fornecido, nunca DATABASE_URL da aplicação.
 const url = process.env.MEMBER_COMMERCE_TEST_DATABASE_URL
+const ENROLLMENT = '40000000-0000-4000-8000-0000000000e1'
+const ENROLLMENT_2 = '40000000-0000-4000-8000-0000000000e2'
 describe.skipIf(!url)('comércio autenticado com PostgreSQL real e pool de uma conexão', () => {
   const sql = postgres(url ?? '', { max: 1 })
   const replicaSql = postgres(url ?? '', { max: 1 })
@@ -246,9 +248,14 @@ describe.skipIf(!url)('comércio autenticado com PostgreSQL real e pool de uma c
       name: 'Teste Conta',
       audience: 'kids',
     }
+    // Lote 14: o plano pelo código só é vendido pela origem da inscrição (o gateway falso a confere
+    // como pagável, e a conta sem plano ativo).
     const input = (item: CommerceCatalogOffer) => ({
       account,
-      origin: { kind: 'promotion', offerRef: item.slug },
+      origin:
+        item.product.sku === 'plano-familia-codigo'
+          ? { kind: 'institution-enrollment', enrollmentId: ENROLLMENT }
+          : { kind: 'promotion', offerRef: item.slug },
       offerRef: item.slug,
     })
     const call = (body: unknown, action: string, instance = deps) =>
@@ -367,9 +374,14 @@ describe.skipIf(!url)('comércio autenticado com PostgreSQL real e pool de uma c
       name: 'Teste Conta',
       audience: 'kids',
     }
+    // Lote 14: o plano pelo código só é vendido pela origem da inscrição (o gateway falso a confere
+    // como pagável, e a conta sem plano ativo).
     const input = (item: CommerceCatalogOffer) => ({
       account,
-      origin: { kind: 'promotion', offerRef: item.slug },
+      origin:
+        item.product.sku === 'plano-familia-codigo'
+          ? { kind: 'institution-enrollment', enrollmentId: ENROLLMENT }
+          : { kind: 'promotion', offerRef: item.slug },
       offerRef: item.slug,
     })
     const call = async (body: unknown, action: string) =>
@@ -434,6 +446,114 @@ describe.skipIf(!url)('comércio autenticado com PostgreSQL real e pool de uma c
     expect(claims.map((row) => [row.product_id, row.checkout_id])).toEqual([
       [FAMILY_PLAN_CLAIM_KEY, b.checkoutId],
     ])
+  }, 30_000)
+
+  test('lote 14: duas inscrições no mesmo checkout; a loja devolve as duas pelo lead e recupera pela chave', async () => {
+    clearOfferCache()
+    const gw = createFakeGateway()
+    const offer: CommerceCatalogOffer = {
+      id: crypto.randomUUID(),
+      slug: 'plano-familia-codigo-6-meses',
+      name: 'Plano da família pelo código · 6 meses',
+      status: 'active',
+      isAvailable: true,
+      priceCents: 39900,
+      pricingMode: 'one_time',
+      billingIntervalMonths: null,
+      installmentsMax: null,
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
+      product: {
+        id: crypto.randomUUID(),
+        sku: 'plano-familia-codigo',
+        name: 'Plano da família pelo código',
+        audience: 'kids',
+        status: 'active',
+      },
+      content: { paymentMethods: ['pix'], maxProfiles: 2 },
+      includes: [],
+    }
+    gw.gateway.getOffer = async () => ({ status: 200, body: offer })
+    gw.setOfferConfig(offer.slug, {
+      priceCents: 39900,
+      accessMode: 'fixed',
+      accessDurationValue: 6,
+      accessDurationUnit: 'months',
+    })
+    // O `payment_id` do lead é uuid no banco.
+    gw.setCreateResult(201, {
+      id: 'c0000000-0000-4000-8000-000000000014',
+      status: 'PENDING',
+      paidAt: null,
+      pix: { txid: 'TX14', copiaECola: '000201...6304ABCD', expiresAt: null },
+    })
+    const store = createMemberCommerceStore(db)
+    const deps: MemberCommerceDeps = {
+      internalToken: 'test',
+      store,
+      repo: createFunnelRepo(db),
+      gateway: gw.gateway,
+      checkout: {},
+      funnelUrl: 'https://example.test',
+      termsForOffer: () => ({ url: 'https://example.test/termos', version: 'pg' }),
+    }
+    const account = {
+      userId: crypto.randomUUID(),
+      email: 'pg-inscricao@example.test',
+      name: 'Teste Conta',
+      audience: 'kids',
+    }
+    const call = async (body: unknown, action: string) =>
+      handleMemberCommerce(
+        new Request('http://localhost', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-internal-token': 'test' },
+          body: JSON.stringify(body),
+        }),
+        action,
+        deps,
+      )
+    const origin = (enrollmentId: string) => ({ kind: 'institution-enrollment', enrollmentId })
+    const first = await (
+      await call({ account, origin: origin(ENROLLMENT), offerRef: offer.slug }, 'inspect')
+    ).json()
+    const second = await (
+      await call({ account, origin: origin(ENROLLMENT_2), offerRef: offer.slug }, 'inspect')
+    ).json()
+    expect(second.checkoutId).toBe(first.checkoutId)
+    const paid = await call(
+      {
+        account,
+        origin: origin(ENROLLMENT_2),
+        offerRef: offer.slug,
+        checkoutId: first.checkoutId,
+        data: {
+          method: 'pix',
+          acceptedTerms: true,
+          termsVersion: 'pg',
+          contact: { cpf: '52998224725', telefone: '11988887777' },
+        },
+      },
+      'pay',
+    )
+    expect(paid.status).toBe(200)
+    const [row] =
+      await sql`select lead_id from funil.member_checkouts where id = ${first.checkoutId}`
+    const found = await store.institutionEnrollmentsForLead(row?.lead_id)
+    expect(found.enrollmentIds.sort()).toEqual([ENROLLMENT, ENROLLMENT_2].sort())
+    // O SKU do produto da oferta do checkout (a régua do plano na confirmação).
+    expect(found.productSku).toBe(offer.product.sku)
+    expect(await store.institutionEnrollmentsForLead(crypto.randomUUID())).toEqual({
+      enrollmentIds: [],
+      productSku: null,
+    })
+    // A primeira inscrição recupera a mesma compra pela chave `institution-enrollment:<id>`.
+    const recovered = await store.recover(account.userId, 'kids', {
+      kind: 'institution-enrollment',
+      enrollmentId: ENROLLMENT,
+    })
+    expect(recovered?.id).toBe(first.checkoutId)
   }, 30_000)
 
   test('origem do lead (0024): jsonb nulo no lead novo, gravado e trocado pelo updateLead', async () => {

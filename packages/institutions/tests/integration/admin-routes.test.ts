@@ -6,6 +6,7 @@ import {
   FakeInstitutionsGateway,
   InMemoryInvitationStore,
   InMemoryStaffRepository,
+  inMemoryEnrollments,
   silentLogger,
 } from '../fakes/in-memory'
 
@@ -25,6 +26,7 @@ function app(opts: { metricsToken?: string } = {}) {
       communityUrl: null,
       logger: silentLogger,
     }),
+    enrollments: inMemoryEnrollments(repo, store).service,
     requireAdminEnabled: true,
     internalToken: TOKEN,
     metricsToken: opts.metricsToken,

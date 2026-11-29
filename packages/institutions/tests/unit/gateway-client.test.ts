@@ -129,3 +129,85 @@ describe('cliente da borda (consumidor institutions)', () => {
     ).toBe(502)
   })
 })
+
+describe('lote 14: perfis e o vínculo do aluno pela borda', () => {
+  const PROFILE = '44444444-4444-4444-8444-444444444444'
+  const ENROLLMENT = '55555555-5555-4555-8555-555555555555'
+
+  test('confere o dono do perfil e cria o perfil da criança, assinados como institutions', async () => {
+    const { client, pedidos } = cliente()
+    await client.profileOwnership({ accountId: USER, profileId: PROFILE })
+    await client.createChildProfile({
+      requestId: ENROLLMENT,
+      accountId: USER,
+      name: 'Theo Lima',
+      birthDate: '2017-04-10',
+    })
+    const [dono, perfil] = pedidos
+    expect(new URL(dono?.url ?? '').pathname).toBe('/auth/internal/profiles/ownership')
+    expect(JSON.parse(dono?.body ?? '{}')).toEqual({ accountId: USER, profileId: PROFILE })
+    expect(dono && assinaturaValida(dono)).toBe(true)
+    expect(new URL(perfil?.url ?? '').pathname).toBe('/auth/internal/profiles')
+    expect(JSON.parse(perfil?.body ?? '{}')).toEqual({
+      requestId: ENROLLMENT,
+      accountId: USER,
+      name: 'Theo Lima',
+      birthDate: '2017-04-10',
+    })
+    expect(perfil?.headers['x-consumer-id']).toBe('institutions')
+    expect(perfil && assinaturaValida(perfil)).toBe(true)
+  })
+
+  test('o vínculo do aluno: sujeito perfil, papel aluno, ano só quando vem', async () => {
+    const { client, pedidos } = cliente()
+    await client.saveStudentLink({
+      profileId: PROFILE,
+      institutionId: INSTITUTION,
+      institutionKind: 'escola',
+      grade: 'ef4',
+    })
+    await client.saveStudentLink({
+      profileId: PROFILE,
+      institutionId: INSTITUTION,
+      institutionKind: 'clinica',
+      grade: null,
+    })
+    const [escola, clinica] = pedidos
+    expect(new URL(escola?.url ?? '').pathname).toBe('/auth/internal/institution-links')
+    expect(JSON.parse(escola?.body ?? '{}')).toEqual({
+      subjectId: PROFILE,
+      subjectKind: 'profile',
+      institutionId: INSTITUTION,
+      institutionKind: 'escola',
+      role: 'aluno',
+      status: 'active',
+      grade: 'ef4',
+    })
+    expect(JSON.parse(clinica?.body ?? '{}')).not.toHaveProperty('grade')
+    expect(clinica && assinaturaValida(clinica)).toBe(true)
+  })
+
+  test('rede fora vira 502 e o cliente nulo responde 502 nos três', async () => {
+    const rede = cliente(async () => {
+      throw new TypeError('connection refused')
+    })
+    const dono = await rede.client.profileOwnership({ accountId: USER, profileId: PROFILE })
+    expect(dono.status).toBe(502)
+    const nulo = createNullInstitutionsGateway()
+    expect((await nulo.profileOwnership({ accountId: USER, profileId: PROFILE })).status).toBe(502)
+    const perfil = await nulo.createChildProfile({
+      requestId: ENROLLMENT,
+      accountId: USER,
+      name: 'Theo',
+      birthDate: null,
+    })
+    expect(perfil.status).toBe(502)
+    const vinculo = await nulo.saveStudentLink({
+      profileId: PROFILE,
+      institutionId: INSTITUTION,
+      institutionKind: 'parceira',
+      grade: null,
+    })
+    expect(vinculo.status).toBe(502)
+  })
+})

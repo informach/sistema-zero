@@ -856,6 +856,10 @@ const config: GatewayConfigInput = {
       ],
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      // Lote 14 (Famílias e Escolas): o `enroll-existing-plan` (conferir a inscrição + ler o plano +
+      // confirmar no `institutions`, que cria o perfil e o vínculo no auth) e o `status` com a
+      // confirmação depois do pagamento passam dos 15 s de sempre.
+      timeoutMs: 45_000,
     },
     {
       id: 'member-promotions',

@@ -105,10 +105,39 @@ export function createInstitutionsGatewayClient(opts: GatewayClientOptions): Ins
         idempotencyKey,
       )
     },
+
+    profileOwnership(input) {
+      return post('/auth/internal/profiles/ownership', {
+        accountId: input.accountId,
+        profileId: input.profileId,
+      })
+    },
+
+    createChildProfile(input) {
+      return post('/auth/internal/profiles', {
+        requestId: input.requestId,
+        accountId: input.accountId,
+        name: input.name,
+        birthDate: input.birthDate,
+      })
+    },
+
+    saveStudentLink(input) {
+      return post('/auth/internal/institution-links', {
+        subjectId: input.profileId,
+        subjectKind: 'profile',
+        institutionId: input.institutionId,
+        institutionKind: input.institutionKind,
+        role: 'aluno',
+        status: 'active',
+        // Só a escola manda o ano escolar (vai para o vínculo e para a claim `g`).
+        ...(input.grade ? { grade: input.grade } : {}),
+      })
+    },
   }
 }
 
-/** Sem GATEWAY_URL ou sem o segredo (dev local): vínculo recusado com 502, e-mail não sai. */
+/** Sem GATEWAY_URL ou sem o segredo (dev local): tudo pela borda dá 502, e-mail não sai. */
 export function createNullInstitutionsGateway(): InstitutionsGateway {
   const unavailable: GatewayResult = {
     status: 502,
@@ -118,5 +147,8 @@ export function createNullInstitutionsGateway(): InstitutionsGateway {
     saveStaffLink: async () => unavailable,
     endLink: async () => unavailable,
     sendEmail: async () => unavailable,
+    profileOwnership: async () => unavailable,
+    createChildProfile: async () => unavailable,
+    saveStudentLink: async () => unavailable,
   }
 }

@@ -5,6 +5,9 @@
  * (valor novo é acréscimo, com CHECK novo no banco).
  */
 
+import type { FamilyPlanProductSku } from '../family-tier'
+import { saoPauloDayKey } from '../time/sao-paulo'
+
 export const INSTITUTION_KINDS = ['escola', 'clinica', 'parceira'] as const
 export type InstitutionKind = (typeof INSTITUTION_KINDS)[number]
 
@@ -443,4 +446,367 @@ export function maskInvitationEmail(email: string): string {
   const local = email.slice(0, at)
   const visible = local.length > 2 ? 2 : 1
   return `${local.slice(0, visible)}***${email.slice(at)}`
+}
+
+// ── O código da instituição e a inscrição da família (lote 14) ──────────────────────────────
+// Contrato em `docs/familias-e-escolas/contratos/lote-14-codigo.md` (seção 9.3): o serviço
+// `institutions` responde nestes formatos; o funil, o member-shell e o app Kids os leem.
+
+/**
+ * A instituição vende o plano pelo código? Só em uso e com o modo `codigo`. É a parte da
+ * instituição do "vendável" (a inscrição esperando o pagamento e o código ativo são do serviço).
+ */
+export function institutionSellsCodePlan(i: {
+  status: InstitutionStatus
+  contractModes: readonly InstitutionContractMode[]
+}): boolean {
+  return i.status === 'em_uso' && i.contractModes.includes('codigo')
+}
+
+/**
+ * A situação do código para quem o abriu: `disponivel` (a família se inscreve), `preparando`,
+ * `pausada` e `encerrada` (pela situação da instituição) e `sem-plano` (em uso, mas sem o modo
+ * `codigo`). Código desconhecido ou desativado não tem estado: é "não encontramos" (404).
+ */
+export const INSTITUTION_CODE_PUBLIC_STATES = [
+  'disponivel',
+  'preparando',
+  'pausada',
+  'encerrada',
+  'sem-plano',
+] as const
+export type InstitutionCodePublicState = (typeof INSTITUTION_CODE_PUBLIC_STATES)[number]
+
+/** preparando, pausada e encerrada pela situação; em_uso sem `codigo` = sem-plano; senão disponivel. */
+export function institutionCodePublicState(i: {
+  status: InstitutionStatus
+  contractModes: readonly InstitutionContractMode[]
+}): InstitutionCodePublicState {
+  if (i.status === 'preparando' || i.status === 'pausada' || i.status === 'encerrada')
+    return i.status
+  return i.contractModes.includes('codigo') ? 'disponivel' : 'sem-plano'
+}
+
+/** Aparado e com os espaços juntados (nomes que entram no meio de uma frase). */
+function oneLine(value: string): string {
+  return value.replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * O artigo do nome da instituição sai da PRIMEIRA palavra, sem acento e minúscula, numa tabela
+ * curta. Fora dela, o nome fica sem artigo ("de Girassol", "em Girassol").
+ */
+const FEMININE_INSTITUTION_WORDS: ReadonlySet<string> = new Set([
+  'clinica',
+  'escola',
+  'associacao',
+  'fundacao',
+  'casa',
+  'ong',
+  'creche',
+  'comunidade',
+  'rede',
+  'oficina',
+  'academia',
+  'sociedade',
+  'cooperativa',
+  'organizacao',
+  'instituicao',
+  'biblioteca',
+  'brinquedoteca',
+])
+const MASCULINE_INSTITUTION_WORDS: ReadonlySet<string> = new Set([
+  'colegio',
+  'instituto',
+  'projeto',
+  'centro',
+  'espaco',
+  'nucleo',
+  'grupo',
+  'programa',
+  'consultorio',
+  'atelie',
+  'clube',
+  'lar',
+  'coletivo',
+  'laboratorio',
+  'polo',
+  'estudio',
+])
+
+/** As formas do nome da instituição numa frase: sujeito ("A Clínica…"), "de" e "em". */
+export type InstitutionPhraseForm = 'sujeito' | 'de' | 'em'
+
+/**
+ * O nome da instituição com o artigo certo: feminino "A …", "da …", "na …"; masculino "O …",
+ * "do …", "no …"; fora da tabela, o nome, "de …", "em …". O sujeito sai com a inicial maiúscula
+ * (começo de frase).
+ */
+export function institutionPhrase(name: string, form: InstitutionPhraseForm): string {
+  const clean = oneLine(name)
+  const first =
+    clean
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .match(/[\p{L}\p{N}]+/u)?.[0] ?? ''
+  if (FEMININE_INSTITUTION_WORDS.has(first))
+    return form === 'sujeito' ? `A ${clean}` : form === 'de' ? `da ${clean}` : `na ${clean}`
+  if (MASCULINE_INSTITUTION_WORDS.has(first))
+    return form === 'sujeito' ? `O ${clean}` : form === 'de' ? `do ${clean}` : `no ${clean}`
+  return form === 'sujeito' ? clean : `${form} ${clean}`
+}
+
+/** A frase de cada situação do código que não é `disponivel` (funil e Kids). */
+export function institutionCodeStateMessage(
+  state: Exclude<InstitutionCodePublicState, 'disponivel'>,
+  institutionName: string,
+): string {
+  const name = oneLine(institutionName)
+  switch (state) {
+    case 'preparando':
+      return `As inscrições pelo código ${institutionPhrase(name, 'de')} ainda não começaram. ${institutionPhrase(name, 'sujeito')} avisa quando começarem.`
+    case 'pausada':
+      // "Fale com" sem artigo, de propósito.
+      return `As inscrições pelo código ${institutionPhrase(name, 'de')} estão pausadas. Fale com ${name} para saber quando voltam.`
+    case 'encerrada':
+      return 'Este código não vale mais.'
+    case 'sem-plano':
+      return 'Este código não dá acesso ao plano da família. Fale com quem passou o código para você.'
+  }
+}
+
+/** O código como a página pública o lê: nunca ids nem pessoas. */
+export interface InstitutionCodePublicView {
+  kind: 'instituicao' // o Lote 28 acrescenta 'bilhete'
+  code: string // normalizado
+  institutionName: string
+  institutionKind: InstitutionKind
+  state: InstitutionCodePublicState
+}
+
+/**
+ * A situação da inscrição da família:
+ * - `aguardando_pagamento`: a família autorizou e ainda não tem plano (não vence sozinha e nunca
+ *   aparece para a instituição);
+ * - `aguardando_crianca`: o plano foi confirmado, mas o perfil da criança não pôde ser criado; a
+ *   família escolhe uma criança da conta;
+ * - `confirmada`: perfil, vínculo e plano gravados;
+ * - `cancelada` (a pendente que a família cancelou) e `encerrada` (o acompanhamento encerrado):
+ *   finais.
+ * Os ids viram CHECK no banco do serviço: valor novo exige migration lá.
+ */
+export const INSTITUTION_ENROLLMENT_STATUSES = [
+  'aguardando_pagamento',
+  'aguardando_crianca',
+  'confirmada',
+  'cancelada',
+  'encerrada',
+] as const
+export type InstitutionEnrollmentStatus = (typeof INSTITUTION_ENROLLMENT_STATUSES)[number]
+
+/** As abertas: uma só por criança em cada instituição (o único parcial do banco). */
+export const INSTITUTION_ENROLLMENT_OPEN_STATUSES = [
+  'aguardando_pagamento',
+  'aguardando_crianca',
+  'confirmada',
+] as const
+export type InstitutionEnrollmentOpenStatus = (typeof INSTITUTION_ENROLLMENT_OPEN_STATUSES)[number]
+
+/** Quem encerrou ou cancelou (no lote 14, só a família). */
+export const INSTITUTION_ENROLLMENT_ENDED_BY = ['familia', 'instituicao', 'equipe'] as const
+export type InstitutionEnrollmentEndedBy = (typeof INSTITUTION_ENROLLMENT_ENDED_BY)[number]
+
+/** De onde veio o plano da inscrição confirmada (a instituição não lê). */
+export const ENROLLMENT_PLAN_SOURCES = ['pagamento', 'plano-existente'] as const
+export type EnrollmentPlanSource = (typeof ENROLLMENT_PLAN_SOURCES)[number]
+
+/** O resultado da confirmação (idempotente): `ignorada` = cancelada, encerrada ou de outra conta. */
+export const ENROLLMENT_CONFIRM_OUTCOMES = [
+  'confirmada',
+  'aguardando_crianca',
+  'ja_confirmada',
+  'ignorada',
+] as const
+export type EnrollmentConfirmOutcome = (typeof ENROLLMENT_CONFIRM_OUTCOMES)[number]
+
+export function isInstitutionEnrollmentStatus(
+  value: unknown,
+): value is InstitutionEnrollmentStatus {
+  return (
+    typeof value === 'string' &&
+    (INSTITUTION_ENROLLMENT_STATUSES as readonly string[]).includes(value)
+  )
+}
+
+export function isEnrollmentPlanSource(value: unknown): value is EnrollmentPlanSource {
+  return typeof value === 'string' && (ENROLLMENT_PLAN_SOURCES as readonly string[]).includes(value)
+}
+
+/**
+ * A versão do texto da autorização. Mudou o texto de `enrollmentAuthorization`? Suba a versão: a
+ * inscrição grava a versão e o texto que a pessoa leu, e o serviço recusa a versão antiga
+ * (`AUTHORIZATION_CHANGED`).
+ */
+export const ENROLLMENT_AUTHORIZATION_VERSION = 'inscricao-2026-12-v1'
+
+/**
+ * A caixa ("Sou responsável por <nome>.") e o texto da autorização (seção 7.5 do contrato),
+ * montados no SERVIDOR com os nomes que ele conhece. O sistema não sabe o gênero da criança nem do
+ * profissional: nenhuma frase usa artigo ou pronome para eles (repete o nome, "de <nome>").
+ * - clínica e parceira com profissional: autoriza o profissional;
+ * - clínica e parceira sem profissional ("Ainda não sei"): autoriza a equipe;
+ * - escola (contraturno): o que a escola vê.
+ */
+export function enrollmentAuthorization(input: {
+  institutionKind: InstitutionKind
+  institutionName: string
+  childName: string
+  professionalName: string | null
+}): { responsibility: string; text: string } {
+  const child = oneLine(input.childName)
+  const institution = oneLine(input.institutionName)
+  const responsibility = `Sou responsável por ${child}.`
+  const closing = 'Posso encerrar quando quiser, na área dos pais.'
+  if (input.institutionKind === 'escola')
+    return {
+      responsibility,
+      text: `${institutionPhrase(institution, 'sujeito')} vê o posto de ${child} e o que ${child} fizer nas aulas do contraturno, mesmo quando fizer em casa. O resto do que ${child} criar continua sendo só da família. ${closing}`,
+    }
+  const sees = `a ver o posto de ${child}, o plano combinado com a nossa família, as aulas desse plano, com os projetos delas, e as habilidades praticadas nessas aulas.`
+  const limits = `não vê pagamentos, tempo de uso nem os recados de ${child} com a escola, e não conversa com ${child} pela plataforma.`
+  const from = institutionPhrase(institution, 'de')
+  const professional = input.professionalName === null ? '' : oneLine(input.professionalName)
+  const text = professional
+    ? `Autorizo ${professional}, ${from}, ${sees} ${professional} ${limits} ${closing}`
+    : `Autorizo a equipe ${from} ${sees} A equipe ${limits} ${closing}`
+  return { responsibility, text }
+}
+
+/**
+ * O nome curto de uma pessoa da equipe (o que a família vê): o primeiro nome e a inicial do
+ * último (`Camila Souza Lima` → `Camila L.`). Uma palavra só fica inteira; vazio ou `null` →
+ * `null`.
+ */
+export function shortPersonName(name: string | null): string | null {
+  if (name === null) return null
+  const words = oneLine(name).split(' ').filter(Boolean)
+  const first = words[0]
+  if (first === undefined) return null
+  const last = words.length > 1 ? words[words.length - 1] : undefined
+  const initial = last?.match(/[\p{L}\p{N}]/u)?.[0]
+  return initial ? `${first} ${initial.toLocaleUpperCase('pt-BR')}.` : first
+}
+
+/**
+ * O nome da criança nova na inscrição: de 3 a 60 caracteres, a MESMA régua do cadastro de perfil de
+ * sempre (`PROFILE_NAME` do auth). O serviço cria o perfil com este nome depois do pagamento.
+ */
+export const CHILD_NAME_MIN = 3
+export const CHILD_NAME_MAX = 60
+
+/** A recusa do nome da criança (o serviço devolve com `ENROLLMENT_INVALID`). */
+export const CHILD_NAME_ISSUE = `Escreva como a criança é chamada, com ${CHILD_NAME_MIN} a ${CHILD_NAME_MAX} caracteres.`
+
+/**
+ * O nome da criança nova: NFC, aparado, espaços juntados, de 3 a 60 caracteres (contados como o
+ * `PROFILE_NAME` do auth conta, por unidade de texto). Caractere de controle → `null`.
+ */
+export function normalizeChildName(raw: string): string | null {
+  const name = raw.normalize('NFC').replace(/\s+/g, ' ').trim()
+  if (/\p{Cc}/u.test(name)) return null
+  return name.length >= CHILD_NAME_MIN && name.length <= CHILD_NAME_MAX ? name : null
+}
+
+/** AAAA-MM-DD: data real, não futura e menos de 18 anos pelo dia civil de São Paulo (a régua do auth). `null` = ok. */
+export function childBirthDateIssue(value: string, now: Date): string | null {
+  if (value.trim() === '') return 'Informe a data de nascimento da criança.'
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return 'Confira a data de nascimento.'
+  const parsed = new Date(`${value}T00:00:00Z`)
+  // 2021-02-29 vira 2021-03-01 e não bate de volta com o texto.
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value)
+    return 'Confira a data de nascimento.'
+  const today = saoPauloDayKey(now)
+  if (value > today) return 'A data de nascimento não pode ser depois de hoje.'
+  const year = Number(today.slice(0, 4))
+  const month = Number(today.slice(5, 7))
+  const day = Number(today.slice(8, 10))
+  const birthMonth = parsed.getUTCMonth() + 1
+  const birthDay = parsed.getUTCDate()
+  const hadBirthday = month > birthMonth || (month === birthMonth && day >= birthDay)
+  const age = year - parsed.getUTCFullYear() - (hadBirthday ? 0 : 1)
+  // Sem piso, como no auth: o perfil de um filho mais novo também pode ser preparado.
+  if (age >= 18) return 'A inscrição é para crianças e adolescentes com menos de 18 anos.'
+  return null
+}
+
+/** A inscrição como a família a lê (nada do plano: de onde veio o plano a instituição não vê). */
+export interface InstitutionEnrollmentView {
+  id: string
+  code: string
+  institutionName: string
+  institutionKind: InstitutionKind
+  status: InstitutionEnrollmentStatus
+  /** aguardando_pagamento + instituição vendendo o plano pelo código + código ativo. */
+  payable: boolean
+  child: { profileId: string | null; name: string }
+  grade: InstitutionGrade | null
+  professionalName: string | null
+  authorization: { version: string; text: string; at: string }
+  confirmedAt: string | null
+  endedAt: string | null
+  createdAt: string
+}
+
+/** O que a página da inscrição precisa (`GET /institutions/enrollments/options?code=`). */
+export interface InstitutionEnrollmentOptionsView {
+  code: InstitutionCodePublicView
+  professionals: { ref: string; shortName: string }[] // vazio fora de clínica e parceira ou fora de `disponivel`
+  asksGrade: boolean // escola
+  authorizationVersion: string
+  enrollments: InstitutionEnrollmentView[] // desta conta nesta instituição, abertas
+}
+
+/** O corpo de `POST /institutions/enrollments`. */
+export interface CreateInstitutionEnrollmentInput {
+  code: string
+  child: { profileId: string } | { name: string; birthDate: string }
+  grade?: InstitutionGrade
+  professionalRef?: string | null
+  authorizationVersion: string
+  responsible: true
+}
+
+/** Por que a inscrição não é pagável (`null` = é). */
+export type InstitutionEnrollmentCheckReason =
+  | null
+  | 'nao-aguarda-pagamento'
+  | 'instituicao-indisponivel'
+  | 'codigo-desativado'
+  | 'sem-plano-pelo-codigo'
+
+/** A conferência do funil antes de cobrar (`POST /institutions/internal/enrollments/check`). */
+export interface InstitutionEnrollmentCheckView {
+  enrollment: {
+    id: string
+    status: InstitutionEnrollmentStatus
+    institutionKind: InstitutionKind
+  }
+  payable: boolean
+  reason: InstitutionEnrollmentCheckReason
+}
+
+/** O corpo de `POST /institutions/internal/enrollments/confirm` (o funil, depois do plano). */
+export interface ConfirmInstitutionEnrollmentInput {
+  enrollmentId: string
+  accountId: string
+  planSource: EnrollmentPlanSource
+  planSku: FamilyPlanProductSku // texto: 'plano-familia-codigo' | 'comunidade-dos-criadores'
+  offerSlug: string | null // pagamento
+  leadId: string | null // pagamento
+}
+
+export interface InstitutionEnrollmentConfirmView {
+  outcome: EnrollmentConfirmOutcome
+  enrollment: InstitutionEnrollmentView | null
 }

@@ -202,7 +202,9 @@ describe('explicit, non-destructive Catalog seed', () => {
 // Lote 13 (Famílias e Escolas, 29/11/2026): o plano pelo código, o perfil extra e a prova de que
 // nada do que já é vendido mudou de preço, de regra ou de acesso.
 type SeedOffer = (typeof CATALOG_SEED_OFFERS)[number]
-const commercial = (o: SeedOffer | undefined) => ({
+// Retorno largo de propósito: as listas esperadas abaixo são literais soltos (`status: string`), e o
+// `toEqual` do Bun exige que o esperado caiba no tipo do valor conferido.
+const commercial = (o: SeedOffer | undefined): Record<string, unknown> => ({
   slug: o?.slug,
   code: o?.code,
   productSku: o?.productSku,

@@ -285,6 +285,18 @@ export const CreateProfileBody = t.Object({
   voiceInputEnabled: t.Optional(t.Boolean()),
 })
 
+/**
+ * Corpo de `POST /auth/internal/profiles` (Famílias e Escolas, lote 14): o serviço `institutions`
+ * cria o perfil da criança inscrita pelo código, depois do pagamento. O MESMO `PROFILE_NAME` e a
+ * mesma data do cadastro de sempre; `requestId` = o id da inscrição (repetir não cria irmão).
+ */
+export const InternalCreateProfileBody = t.Object({
+  requestId: t.String({ pattern: UUID_PATTERN }),
+  accountId: t.String({ pattern: UUID_PATTERN }),
+  name: PROFILE_NAME,
+  birthDate: t.Union([PROFILE_BIRTH_DATE, t.Null()]),
+})
+
 /** Corpo de `PATCH /auth/profiles/:id` (edição parcial). */
 export const UpdateProfileBody = t.Object({
   name: t.Optional(PROFILE_NAME),

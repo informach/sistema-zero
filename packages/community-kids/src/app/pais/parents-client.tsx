@@ -11,6 +11,7 @@ import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { BookOpen, ChevronRight, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import type { EnrollmentAlert } from '@/lib/codigo-inscricao'
 import {
   guideCourseDoneKey,
   guideCourseSeenKey,
@@ -183,6 +184,7 @@ export function ParentsClient({
   parentLessonIds = {},
   saleCourse = null,
   purpose = 'filhos',
+  enrollmentAlerts = [],
 }: {
   accountId: string
   parentName?: string
@@ -205,6 +207,8 @@ export function ParentsClient({
   saleCourse?: ParentSaleCourse | null
   /** Para quem é esta área (`parentPurpose`): o guia e o miolo do Início seguem a compra. */
   purpose?: ParentPurpose
+  /** As inscrições pelo código que esperam o responsável escolher a criança (lote 14). */
+  enrollmentAlerts?: readonly EnrollmentAlert[]
 }) {
   const soCurso = purpose === 'curso'
   // Uma leitura das promoções para os dois recortes (o destaque e a lateral).
@@ -438,6 +442,7 @@ export function ParentsClient({
       ) : null}
       <AttentionList
         items={attention}
+        enrollments={enrollmentAlerts}
         photoByProfile={avatarPhotoByProfile}
         studentDestination={studentDestination}
       />

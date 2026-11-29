@@ -1,3 +1,4 @@
+import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import type { GiftAudience } from '@sistemazero/core/referrals'
 import type {
   AuthTokens,
@@ -81,6 +82,10 @@ export interface FakeGatewayState {
     }>
     products: string[]
     redirects: number
+    /** Lote 14: as chamadas ao serviço `institutions`. */
+    institutionLookups: string[]
+    institutionChecks: Array<{ enrollmentId: string; accountId: string }>
+    institutionConfirms: Array<{ input: ConfirmInstitutionEnrollmentInput }>
   }
   /** Tokens válidos do auth falso (use p/ montar os cookies `admin_access`/`admin_refresh`). */
   auth: { access: string; refresh: string; password: string; email: string }
@@ -126,6 +131,18 @@ export interface FakeGatewayState {
   setLinkResult: (status: number, body?: unknown) => void
   /** Resposta de resolveCampaignRedirects (default 200 sem endereços). */
   setRedirectResult: (status: number, body?: unknown) => void
+  /** Resposta de lookupInstitutionCode (default 404 `INSTITUTION_CODE_NOT_FOUND`). */
+  setInstitutionCodeResult: (status: number, body?: unknown) => void
+  /**
+   * Resposta de checkInstitutionEnrollment. Default: 200 pagável, ecoando o id pedido (clínica,
+   * `aguardando_pagamento`). `null` volta ao default.
+   */
+  setInstitutionCheckResult: (result: { status: number; body?: unknown } | null) => void
+  /**
+   * Resposta de confirmInstitutionEnrollment. Default: 200 `{ outcome: 'confirmada', enrollment:
+   * null }`. `null` volta ao default.
+   */
+  setInstitutionConfirmResult: (result: { status: number; body?: unknown } | null) => void
 }
 
 /** Gateway falso em memória (não verifica HMAC; usado nos testes de checkout). */
@@ -165,6 +182,9 @@ export function createFakeGateway(): FakeGatewayState {
     links: [],
     products: [],
     redirects: 0,
+    institutionLookups: [],
+    institutionChecks: [],
+    institutionConfirms: [],
   }
   let ensureBuyerStatus = 201
   let ensureBuyerBody: unknown = { userId: 'user-1', created: true }
@@ -210,6 +230,14 @@ export function createFakeGateway(): FakeGatewayState {
   const offerConfigs = new Map<string, FakeOfferConfig>() // slug → config (default one_time)
   const productPrimary = new Map<string, string | null>() // sku → slug da oferta principal
   let productStatus: number | null = null
+  let institutionCodeResult: { status: number; body: unknown } = {
+    status: 404,
+    body: {
+      error: { code: 'INSTITUTION_CODE_NOT_FOUND', message: 'Não encontramos este código.' },
+    },
+  }
+  let institutionCheckResult: { status: number; body?: unknown } | null = null
+  let institutionConfirmResult: { status: number; body?: unknown } | null = null
 
   // ── Auth falso (IdP) — login/me/refresh/logout do admin ──────────────────
   const AUTH_PASSWORD = 'segredo'
@@ -437,6 +465,36 @@ export function createFakeGateway(): FakeGatewayState {
       calls.pixUpdates.push({ token, pixKey })
       return pixResult
     },
+    async lookupInstitutionCode(code): Promise<GatewayResult> {
+      calls.institutionLookups.push(code)
+      return institutionCodeResult
+    },
+    async checkInstitutionEnrollment(input): Promise<GatewayResult> {
+      calls.institutionChecks.push(input)
+      if (institutionCheckResult)
+        return { status: institutionCheckResult.status, body: institutionCheckResult.body ?? null }
+      return {
+        status: 200,
+        body: {
+          enrollment: {
+            id: input.enrollmentId,
+            status: 'aguardando_pagamento',
+            institutionKind: 'clinica',
+          },
+          payable: true,
+          reason: null,
+        },
+      }
+    },
+    async confirmInstitutionEnrollment(input): Promise<GatewayResult> {
+      calls.institutionConfirms.push({ input })
+      if (institutionConfirmResult)
+        return {
+          status: institutionConfirmResult.status,
+          body: institutionConfirmResult.body ?? null,
+        }
+      return { status: 200, body: { outcome: 'confirmada', enrollment: null } }
+    },
   }
 
   return {
@@ -509,6 +567,15 @@ export function createFakeGateway(): FakeGatewayState {
     },
     setRedirectResult: (status: number, body?: unknown) => {
       redirectResult = { status, body: body ?? null }
+    },
+    setInstitutionCodeResult: (status: number, body?: unknown) => {
+      institutionCodeResult = { status, body: body ?? null }
+    },
+    setInstitutionCheckResult: (result) => {
+      institutionCheckResult = result
+    },
+    setInstitutionConfirmResult: (result) => {
+      institutionConfirmResult = result
     },
   }
 }

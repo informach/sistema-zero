@@ -87,6 +87,46 @@ export function inviteeAccount(headers: Headers): {
 }
 
 /**
+ * A conta da família na inscrição pelo código (lote 14), dos `x-auth-user-*` da borda (JWT de
+ * conta ativa). Passam o responsável do Kids (`x-auth-kids-context: parent`) e a conta adulta.
+ * Recusa a sessão de perfil (`x-auth-account-id`), o aluno do Kids e o computador do Marketing;
+ * com `write`, também a sessão de suporte (a equipe entrando como a família só lê).
+ */
+export function familyAccount(
+  headers: Headers,
+  opts: { write?: boolean } = {},
+): { userId: string } {
+  const userId = headers['x-auth-user-id']
+  const status = headers['x-auth-user-status']
+  if (!userId || !UUID.test(userId) || !status) {
+    throw new UnauthorizedError('Autenticação necessária')
+  }
+  if (status !== 'active') throw new ForbiddenError('Conta inativa')
+  if (
+    headers['x-auth-account-id'] ||
+    headers['x-auth-desktop-device-id'] ||
+    (headers['x-auth-kids-context'] && headers['x-auth-kids-context'] !== 'parent')
+  ) {
+    throw new ForbiddenError('A inscrição é feita pela conta do responsável.')
+  }
+  if (opts.write && headers['x-auth-impersonator-id']) {
+    throw new ForbiddenError('A sessão de suporte não faz a inscrição pela família.')
+  }
+  return { userId: userId.toLowerCase() }
+}
+
+/**
+ * As rotas internas da inscrição são do funil: a borda re-injeta o `x-consumer-id` AUTENTICADO
+ * (HMAC). Sem o token interno configurado, nenhum consumidor passa (molde do members em
+ * `/internal/commerce/access`).
+ */
+export function requireFunnelConsumer(headers: Headers, internalToken: string | undefined): void {
+  if (!internalToken || headers['x-consumer-id'] !== 'funnel') {
+    throw new ForbiddenError('Consumidor não permitido.')
+  }
+}
+
+/**
  * Prova de origem do gateway (`x-internal-token`): sem ela, qualquer processo na rede interna
  * forjaria um admin. Sem `expected` (dev/local) não confere nada.
  */

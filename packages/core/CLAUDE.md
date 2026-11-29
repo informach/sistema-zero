@@ -1,5 +1,45 @@
 # CLAUDE.md — @sistemazero/core
 
+## O código da instituição e a inscrição da família (29/11/2026, Famílias e Escolas, lote 14)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-14-codigo.md`, seção 9.3 (nomes e assinaturas
+de lá; o serviço `institutions`, o funil, o member-shell e o Kids programam contra eles).
+- `@sistemazero/core/institutions` (só acréscimos no fim): `institutionSellsCodePlan` (em uso e com
+  `codigo`), `INSTITUTION_CODE_PUBLIC_STATES` e `institutionCodePublicState` (preparando, pausada e
+  encerrada pela situação; em uso sem `codigo` = `sem-plano`; senão `disponivel`),
+  `institutionCodeStateMessage` (as frases da 7.3), `InstitutionCodePublicView` (`kind:
+  'instituicao'`; o lote 28 acrescenta `'bilhete'`), as listas da inscrição
+  (`INSTITUTION_ENROLLMENT_STATUSES`, `_OPEN_STATUSES`, `_ENDED_BY`, `ENROLLMENT_PLAN_SOURCES`,
+  `ENROLLMENT_CONFIRM_OUTCOMES`, que viram CHECK no banco do serviço), as views e os corpos
+  (`InstitutionEnrollmentView`, `...OptionsView`, `CreateInstitutionEnrollmentInput`,
+  `...CheckView`, `ConfirmInstitutionEnrollmentInput`, `...ConfirmView`).
+- **Texto:** `institutionPhrase(nome, 'sujeito' | 'de' | 'em')` põe o artigo pela PRIMEIRA palavra
+  (sem acento, minúscula) numa tabela curta (clínica, escola… feminino; colégio, projeto…
+  masculino); fora dela, sem artigo. `enrollmentAuthorization` monta a caixa e o texto da
+  autorização (com profissional, com a equipe, ou o da escola) e roda NO SERVIDOR.
+  ⚠️ Nenhuma frase usa artigo ou pronome para a criança ou o profissional (o teste varre).
+  Mudou o texto? Suba `ENROLLMENT_AUTHORIZATION_VERSION` (`inscricao-2026-12-v1`): a inscrição grava
+  versão e texto, e o serviço recusa a versão antiga.
+- `shortPersonName` (`Camila Souza Lima` → `Camila L.`), `normalizeChildName` (NFC, aparado, sem
+  caractere de controle, de 3 a 60: a MESMA régua do `PROFILE_NAME` do auth, que a rota interna de
+  criar o perfil também usa; recusa em `CHILD_NAME_ISSUE`) e `childBirthDateIssue(valor, agora)` (a
+  régua do auth: data real, não futura, menos de 18 anos pelo dia civil de São Paulo; `null` = ok).
+  Mudou o teto do nome no auth? Mude `CHILD_NAME_MAX` junto.
+- `@sistemazero/core/family-tier`: `CODE_PLAN_DEFAULT_OFFER_SLUG` (`plano-familia-codigo-mensal`),
+  `FamilyPlanProductSku` e `isFamilyPlanProductSku`, `isCodePlanOffer(oferta)` (SKU do produto ou
+  slug) e `activeFamilyPlan(itens, skusDasOfertas)` → `none | active(sku) | unknown`: presente não
+  conta, a Comunidade vence o plano pelo código, e sem plano achado com oferta não lida (ou o mapa
+  `null`) é `unknown` (quem decide nunca libera no escuro). Acerto da revisão: o item aceita
+  `accessType?`, e a matrícula sem oferta (concedida à mão) com `accessType: 'all_kids_courses'`
+  conta como a Comunidade. ⚠️ No lote 29 as vagas pagas pela escola (`sourceId` `institution:`,
+  manual e `all_kids_courses`) precisam ficar de fora (o `/commerce/access` terá de expor a origem).
+- `@sistemazero/core/commerce`: origem `{kind: 'institution-enrollment', enrollmentId}` (uuid). ⚠️
+  Os `switch` na origem precisam do caso (funil `commerceOriginKey`, member-shell `originConfig`).
+- `@sistemazero/core/skills`: `PARENT_ENTRY_COURSE` (`{courseSlug, courseTitle}` do curso para pais
+  de entrada, o mesmo das dicas do Mapa), lido pela tela "pronto" (B4).
+- Testes: `tests/institutions-enrollments.test.ts`, blocos do lote 14 em `tests/family-tier.test.ts`
+  e `tests/skills.test.ts`, e o caso da origem em `src/commerce/commerce.test.ts`.
+
 ## Catálogo e compra: grupo de planos, perfil extra e meio de pagamento (29/11/2026, Famílias e Escolas, lote 13)
 
 - `@sistemazero/core/family-tier`: `EXTRA_PROFILE_PRODUCT_SKU` (`perfil-extra`) e

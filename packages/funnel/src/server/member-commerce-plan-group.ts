@@ -36,12 +36,25 @@ const accessSchema = z.object({
     z.object({
       offerId: z.string().nullable().optional(),
       kind: z.enum(['gift', 'manual', 'paid']),
+      // A chave-mestra da matrícula (`all_kids_courses`): a Comunidade concedida à mão pela equipe
+      // vem SEM oferta, e o `activeFamilyPlan` do core a reconhece por aqui (revisão do lote 14). O
+      // zod descartaria o campo não declarado.
+      accessType: z.string().nullable().optional(),
     }),
   ),
 })
 const offerSkuSchema = z.object({ product: z.object({ sku: z.string() }) })
 
-type AccessItem = { offerId?: string | null; kind: string }
+type AccessItem = { offerId?: string | null; kind: string; accessType?: string | null }
+
+/**
+ * A leitura de antes da trava: os acessos (ATIVOS) da conta e o SKU da oferta de cada um. Os itens
+ * vão junto desde o lote 14: o plano da família ativo (`activeFamilyPlan` do core) sai dos dois.
+ */
+export interface AccessOfferRead {
+  items: AccessItem[]
+  skus: AccessOfferSkus
+}
 
 /** Os ids das ofertas das matrículas que contam (não presente), sem repetir. */
 function countedOfferIds(items: readonly AccessItem[]): string[] {
@@ -58,14 +71,14 @@ function countedOfferIds(items: readonly AccessItem[]): string[] {
  * oferta de cada um, em paralelo, cada oferta uma vez, com um prazo TOTAL curto. Oferta que o
  * catálogo não acha (404) vira `null` (não é plano). `null` no resultado = o members ou o catálogo
  * não respondeu a tempo: quem decide trata como desconhecido e nunca libera a reivindicação no
- * escuro.
+ * escuro. Devolve também os itens lidos (lote 14), para o plano da família ativo.
  */
 export async function resolveAccessOfferSkus(
   gateway: Pick<GatewayClient, 'getCommerceAccess' | 'getOffer'>,
   accountId: string,
   deadlineMs: number = ACCESS_OFFER_SKUS_DEADLINE_MS,
-): Promise<AccessOfferSkus | null> {
-  const read = async (): Promise<AccessOfferSkus | null> => {
+): Promise<AccessOfferRead | null> {
+  const read = async (): Promise<AccessOfferRead | null> => {
     const facts = await gateway.getCommerceAccess(accountId)
     const access = accessSchema.safeParse(facts.body)
     if (facts.status !== 200 || !access.success) return null
@@ -83,7 +96,7 @@ export async function resolveAccessOfferSkus(
       if (result.status !== 200 || !parsed.success) return null
       skus.set(offerId, parsed.data.product.sku)
     }
-    return skus
+    return { items: access.data.items, skus }
   }
   let timer: ReturnType<typeof setTimeout> | undefined
   const deadline = new Promise<null>((resolve) => {

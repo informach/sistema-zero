@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import realConfig from '../../gateway.config'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { institutionsGatewayFromEnv } from '../../src/infrastructure/config/institutions-routes'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 
 const r = (o: { id: string; methods: string[]; pathPattern: string }) =>
@@ -686,4 +687,51 @@ test('Famílias e Escolas, lote 7: retorno da moderação e pedido de revisão, 
   expect(registry.resolve('POST', `/hub/admin/appeals/${id}/resolve`, 'v1')?.route.id).toBe(
     'hub-admin-write',
   )
+})
+
+test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não colidem com as reais', () => {
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  for (const [method, path, routeId] of [
+    // O literal `options` vence o `:id` no GET.
+    ['GET', '/institutions/enrollments/options', 'institutions-enrollment-options'],
+    ['GET', `/institutions/enrollments/${id}`, 'institutions-enrollment-get'],
+    ['GET', '/institutions/enrollments', 'institutions-enrollment-list'],
+    // O POST exato e os POST de `/:id/child|end`.
+    ['POST', '/institutions/enrollments', 'institutions-enrollment-create'],
+    ['POST', `/institutions/enrollments/${id}/child`, 'institutions-enrollment-child'],
+    ['POST', `/institutions/enrollments/${id}/end`, 'institutions-enrollment-end'],
+    ['POST', '/institutions/codes/lookup', 'institutions-code-lookup'],
+    ['POST', '/institutions/internal/codes/lookup', 'institutions-internal-code-lookup'],
+    ['POST', '/institutions/internal/enrollments/check', 'institutions-internal-enrollment-check'],
+    [
+      'POST',
+      '/institutions/internal/enrollments/confirm',
+      'institutions-internal-enrollment-confirm',
+    ],
+    // `/auth/internal/profiles` (POST exato) não colide com o perfil público (GET) nem com o dono.
+    ['POST', '/auth/internal/profiles', 'auth-internal-profiles-create'],
+    ['POST', '/auth/internal/profiles/ownership', 'auth-internal-profiles-ownership'],
+    ['GET', `/auth/internal/profiles/${id}/public`, 'auth-internal-profile-public'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  // O que não foi declarado continua sem rota.
+  for (const [method, path] of [
+    ['POST', '/institutions/enrollments/options'],
+    ['GET', `/institutions/enrollments/${id}/end`],
+    ['DELETE', `/institutions/enrollments/${id}`],
+    ['GET', '/auth/internal/profiles'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
 })

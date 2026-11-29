@@ -1,4 +1,5 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 
 // Cliente do funil → api-gateway (BFF). Assina por HMAC de borda exatamente como
@@ -31,6 +32,12 @@ const PAYMENT_CREATE_TIMEOUT_MS = 40_000
  * no meio (o lease de 90s ainda seguraria a retomada, mas o usuário via erro).
  */
 const REDEEM_TIMEOUT_MS = 45_000
+/**
+ * A confirmação da inscrição pelo código (lote 14) cria o perfil da criança e o vínculo no auth
+ * (até duas chamadas S2S de 5 s cada lá dentro). 15 s por inscrição, e as inscrições de uma compra
+ * são confirmadas em paralelo: o `status` do mini checkout cabe nos 45 s da rota `member-commerce`.
+ */
+export const INSTITUTION_CONFIRM_TIMEOUT_MS = 15_000
 
 export interface GatewayResult<T = unknown> {
   status: number
@@ -600,6 +607,58 @@ export function createGatewayClient(opts: GatewayClientOptions) {
         `${opts.baseUrl}${path}`,
         { method: 'PATCH', headers: buildHeaders('PATCH', path, rawBody), body: rawBody },
         timeoutMs,
+      )
+    },
+
+    // ── Instituições: o código e a inscrição da família (lote 14, via gateway) ──
+
+    /**
+     * POST /institutions/internal/codes/lookup — a consulta do código para o SSR de
+     * `/codigo/<código>` (HMAC `funnel`). 200 `{ code: InstitutionCodePublicView }`; 404
+     * `INSTITUTION_CODE_NOT_FOUND`. Sem o módulo das instituições na borda (produção), a rota
+     * não existe (404 `NOT_FOUND`): a página trata como fora do ar.
+     */
+    async lookupInstitutionCode(code: string): Promise<GatewayResult> {
+      const rawBody = JSON.stringify({ code })
+      const path = '/institutions/internal/codes/lookup'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /institutions/internal/enrollments/check — a conferência da inscrição ANTES de cobrar
+     * o plano pelo código (HMAC `funnel`). 200 `InstitutionEnrollmentCheckView`; 404
+     * `ENROLLMENT_NOT_FOUND` (inexistente ou de outra conta).
+     */
+    async checkInstitutionEnrollment(input: {
+      enrollmentId: string
+      accountId: string
+    }): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      const path = '/institutions/internal/enrollments/check'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
+    /**
+     * POST /institutions/internal/enrollments/confirm — confirma a inscrição depois do plano
+     * (pagamento ou plano existente). Idempotente no serviço; 20 s de prazo.
+     */
+    async confirmInstitutionEnrollment(
+      input: ConfirmInstitutionEnrollmentInput,
+    ): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(input)
+      const path = '/institutions/internal/enrollments/confirm'
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        INSTITUTION_CONFIRM_TIMEOUT_MS,
       )
     },
 

@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  activeFamilyPlan,
+  CODE_PLAN_DEFAULT_OFFER_SLUG,
   CODE_PLAN_OFFER_SLUG_PREFIX,
   CODE_PLAN_PRODUCT_SKU,
   COMMUNITY_KIDS_PRODUCT_SKU,
@@ -14,7 +16,9 @@ import {
   familyTierOrigin,
   familyTierView,
   INSTITUTION_SOURCE_PREFIX,
+  isCodePlanOffer,
   isCodePlanOfferSlug,
+  isFamilyPlanProductSku,
   isFamilyTier,
   isFullPlanTier,
   isInstitutionEntitlementSource,
@@ -221,5 +225,163 @@ describe('resolveFamilyTier: a trava é negativa', () => {
       fullPlan: true,
     })
     expect(familyTierView([institution])).toEqual({ familyTier: 'instituicao', fullPlan: false })
+  })
+})
+
+describe('lote 14: o plano da família na inscrição pelo código', () => {
+  const COMMUNITY_OFFER = '10000000-0000-4000-8000-000000000001'
+  const CODE_OFFER = '10000000-0000-4000-8000-000000000002'
+  const CODE_6M_OFFER = '10000000-0000-4000-8000-000000000003'
+  const COURSE_OFFER = '10000000-0000-4000-8000-000000000004'
+  const GONE_OFFER = '10000000-0000-4000-8000-000000000005'
+  const UNREAD_OFFER = '10000000-0000-4000-8000-0000000000ff'
+  const skus = new Map<string, string | null>([
+    [COMMUNITY_OFFER, COMMUNITY_KIDS_PRODUCT_SKU],
+    [CODE_OFFER, CODE_PLAN_PRODUCT_SKU],
+    [CODE_6M_OFFER, CODE_PLAN_PRODUCT_SKU],
+    [COURSE_OFFER, 'cade-todo-mundo'],
+    [GONE_OFFER, null],
+  ])
+
+  test('a oferta padrão é a mensal do plano pelo código', () => {
+    expect(CODE_PLAN_DEFAULT_OFFER_SLUG).toBe('plano-familia-codigo-mensal')
+    expect(CODE_PLAN_DEFAULT_OFFER_SLUG.startsWith(CODE_PLAN_OFFER_SLUG_PREFIX)).toBe(true)
+    expect(isCodePlanOfferSlug(CODE_PLAN_DEFAULT_OFFER_SLUG)).toBe(true)
+  })
+
+  test('isCodePlanOffer: pelo SKU do produto ou pelo slug da oferta', () => {
+    expect(isCodePlanOffer({ slug: 'qualquer', product: { sku: CODE_PLAN_PRODUCT_SKU } })).toBe(
+      true,
+    )
+    expect(
+      isCodePlanOffer({ slug: 'plano-familia-codigo-6-meses', product: { sku: 'combo' } }),
+    ).toBe(true)
+    expect(
+      isCodePlanOffer({
+        slug: 'comunidade-dos-criadores-mensal',
+        product: { sku: COMMUNITY_KIDS_PRODUCT_SKU },
+      }),
+    ).toBe(false)
+    expect(isCodePlanOffer({ slug: 'plano-familia-codigos', product: { sku: 'outro' } })).toBe(
+      false,
+    )
+  })
+
+  test('isFamilyPlanProductSku: só os dois planos do grupo', () => {
+    for (const sku of FAMILY_PLAN_PRODUCT_SKUS) expect(isFamilyPlanProductSku(sku)).toBe(true)
+    for (const sku of [EXTRA_PROFILE_PRODUCT_SKU, 'todos-os-cursos-kids', '', null, 1])
+      expect(isFamilyPlanProductSku(sku)).toBe(false)
+  })
+
+  test('sem matrícula que conte: nenhum plano', () => {
+    expect(activeFamilyPlan([], skus)).toEqual({ state: 'none' })
+    expect(activeFamilyPlan([], null)).toEqual({ state: 'none' })
+    expect(activeFamilyPlan([{ offerId: COURSE_OFFER, kind: 'paid' }], skus)).toEqual({
+      state: 'none',
+    })
+    // Matrícula sem oferta (cortesia, instituição) não é plano e não precisa de leitura.
+    expect(
+      activeFamilyPlan(
+        [{ offerId: null, kind: 'manual' }, { offerId: '', kind: 'paid' }, { kind: 'manual' }],
+        null,
+      ),
+    ).toEqual({ state: 'none' })
+    // Oferta que o catálogo não tem (null no mapa) não é plano.
+    expect(activeFamilyPlan([{ offerId: GONE_OFFER, kind: 'paid' }], skus)).toEqual({
+      state: 'none',
+    })
+  })
+
+  test('presente não conta', () => {
+    expect(activeFamilyPlan([{ offerId: COMMUNITY_OFFER, kind: 'gift' }], skus)).toEqual({
+      state: 'none',
+    })
+    expect(activeFamilyPlan([{ offerId: CODE_OFFER, kind: 'gift' }], null)).toEqual({
+      state: 'none',
+    })
+  })
+
+  test('o plano pelo código, mensal ou de 6 meses, inclusive o de outra instituição', () => {
+    expect(activeFamilyPlan([{ offerId: CODE_OFFER, kind: 'paid' }], skus)).toEqual({
+      state: 'active',
+      sku: CODE_PLAN_PRODUCT_SKU,
+    })
+    expect(
+      activeFamilyPlan(
+        [
+          { offerId: COURSE_OFFER, kind: 'paid' },
+          { offerId: CODE_6M_OFFER, kind: 'paid' },
+        ],
+        skus,
+      ),
+    ).toEqual({ state: 'active', sku: CODE_PLAN_PRODUCT_SKU })
+  })
+
+  test('a Comunidade vence o plano pelo código', () => {
+    expect(
+      activeFamilyPlan(
+        [
+          { offerId: CODE_OFFER, kind: 'paid' },
+          { offerId: COMMUNITY_OFFER, kind: 'paid' },
+        ],
+        skus,
+      ),
+    ).toEqual({ state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU })
+    expect(activeFamilyPlan([{ offerId: COMMUNITY_OFFER, kind: 'manual' }], skus)).toEqual({
+      state: 'active',
+      sku: COMMUNITY_KIDS_PRODUCT_SKU,
+    })
+  })
+
+  test('sem plano achado e com oferta não lida: desconhecido', () => {
+    expect(activeFamilyPlan([{ offerId: COURSE_OFFER, kind: 'paid' }], null)).toEqual({
+      state: 'unknown',
+    })
+    expect(
+      activeFamilyPlan(
+        [
+          { offerId: COURSE_OFFER, kind: 'paid' },
+          { offerId: UNREAD_OFFER, kind: 'paid' },
+        ],
+        skus,
+      ),
+    ).toEqual({ state: 'unknown' })
+  })
+
+  test('a Comunidade concedida à mão (sem oferta, chave-mestra Kids) conta como o plano completo', () => {
+    expect(
+      activeFamilyPlan([{ offerId: null, kind: 'manual', accessType: 'all_kids_courses' }], null),
+    ).toEqual({ state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU })
+    // Vence o plano pelo código também, e não precisa da leitura do catálogo.
+    expect(
+      activeFamilyPlan(
+        [
+          { offerId: CODE_OFFER, kind: 'paid' },
+          { kind: 'manual', accessType: 'all_kids_courses' },
+        ],
+        skus,
+      ),
+    ).toEqual({ state: 'active', sku: COMMUNITY_KIDS_PRODUCT_SKU })
+    // Sem oferta e de um curso avulso (ou a chave-mestra adulta): não é plano.
+    for (const accessType of ['course', 'all_courses', 'community', null, undefined])
+      expect(activeFamilyPlan([{ offerId: null, kind: 'manual', accessType }], null)).toEqual({
+        state: 'none',
+      })
+    // Presente com a chave-mestra Kids não conta.
+    expect(
+      activeFamilyPlan([{ offerId: null, kind: 'gift', accessType: 'all_kids_courses' }], null),
+    ).toEqual({ state: 'none' })
+  })
+
+  test('plano achado vale mesmo com outra oferta não lida', () => {
+    expect(
+      activeFamilyPlan(
+        [
+          { offerId: UNREAD_OFFER, kind: 'paid' },
+          { offerId: CODE_OFFER, kind: 'paid' },
+        ],
+        skus,
+      ),
+    ).toEqual({ state: 'active', sku: CODE_PLAN_PRODUCT_SKU })
   })
 })

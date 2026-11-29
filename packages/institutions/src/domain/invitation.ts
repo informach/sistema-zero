@@ -1,4 +1,5 @@
 import {
+  type InstitutionGrade,
   type InstitutionKind,
   type InstitutionPersonView,
   type InstitutionStaffRole,
@@ -92,8 +93,8 @@ export interface SendEmailInput {
 }
 
 /**
- * O que o serviço chama pela borda (HMAC de consumidor `institutions`): os vínculos do auth e o
- * e-mail do Messaging. Rede e tempo esgotado nunca lançam: viram 502/504 no `status`.
+ * O que o serviço chama pela borda (HMAC de consumidor `institutions`): os vínculos e os perfis do
+ * auth e o e-mail do Messaging. Rede e tempo esgotado nunca lançam: viram 502/504 no `status`.
  */
 export interface InstitutionsGateway {
   /** `POST /auth/internal/institution-links`: grava (ou regrava) o vínculo ATIVO da conta. */
@@ -107,6 +108,31 @@ export interface InstitutionsGateway {
   endLink(linkId: string): Promise<GatewayResult>
   /** `POST /messaging/send`, sempre e-mail. */
   sendEmail(input: SendEmailInput, idempotencyKey: string): Promise<GatewayResult>
+  /**
+   * Lote 14. `POST /auth/internal/profiles/ownership`: o perfil ATIVO é da conta ATIVA? 200
+   * `{ valid, name?, fullName? }` (`fullName` = o nome do perfil, que os pais cadastraram).
+   */
+  profileOwnership(input: { accountId: string; profileId: string }): Promise<GatewayResult>
+  /**
+   * Lote 14. `POST /auth/internal/profiles`: cria o perfil da criança na conta, dentro do teto do
+   * plano. 201 `{ profile: { id, name } }`, também na repetição com o mesmo `requestId`.
+   */
+  createChildProfile(input: {
+    requestId: string
+    accountId: string
+    name: string
+    birthDate: string | null
+  }): Promise<GatewayResult>
+  /**
+   * Lote 14. `POST /auth/internal/institution-links`: o vínculo ATIVO do ALUNO (sujeito `profile`,
+   * papel `aluno`; o ano escolar só na escola). Idempotente como o da equipe.
+   */
+  saveStudentLink(input: {
+    profileId: string
+    institutionId: string
+    institutionKind: InstitutionKind
+    grade: InstitutionGrade | null
+  }): Promise<GatewayResult>
 }
 
 export function isSuccess(result: GatewayResult): boolean {
