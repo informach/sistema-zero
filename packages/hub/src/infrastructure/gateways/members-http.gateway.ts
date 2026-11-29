@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { isFamilyTier } from '@sistemazero/core/family-tier'
 import { ADULT_CREATOR_CAPABILITIES } from '@sistemazero/core/journey'
 import type { Logger } from '@sistemazero/core/logging'
 import { AdultProfilePreferencesSchema } from '@sistemazero/core/profiles'
@@ -160,11 +161,18 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
       userId: string,
       courseRefs: string[],
       communityRefs: string[] = [],
+      profileId?: string,
     ): Promise<CourseAccessResult> {
       const res = await doFetch(`${base}/members/internal/access-check`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ userId, courseRefs, communityRefs }),
+        // Lote 17: com `profileId` o members devolve também a chave dos pais do Clube (`clube`).
+        body: JSON.stringify({
+          userId,
+          courseRefs,
+          communityRefs,
+          ...(profileId ? { profileId } : {}),
+        }),
         signal: AbortSignal.timeout(timeoutMs),
       })
       if (!res.ok) {
@@ -178,6 +186,8 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         hasMasterKids?: unknown
         communities?: unknown
         fullPlan?: unknown
+        familyTier?: unknown
+        clube?: unknown
       }
       return {
         granted: Array.isArray(body.grants) ? (body.grants as string[]) : [],
@@ -186,6 +196,10 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
         communities: Array.isArray(body.communities) ? (body.communities as string[]) : [],
         // Lote 12: só o `false` explícito fecha (members anterior não manda o campo).
         fullPlan: body.fullPlan !== false,
+        // Lote 17: o degrau (my-walls) e a chave do Clube (só com `profileId`). Valor fora do
+        // vocabulário ou ausente (members anterior) não entra: quem lê trata a ausência.
+        ...(isFamilyTier(body.familyTier) ? { familyTier: body.familyTier } : {}),
+        ...(typeof body.clube === 'boolean' ? { clube: body.clube } : {}),
       }
     },
 

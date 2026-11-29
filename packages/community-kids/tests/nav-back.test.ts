@@ -60,10 +60,12 @@ describe('backToSection', () => {
     // e a volta continuaria errada, em silêncio.
     const porHref = new Map(NAV_ITEMS.map((item) => [item.href, navMatch(item)]))
     expect(porHref.get('/criar')).toEqual(['/estudio', '/pinta', '/pensa', '/molda'])
+    // `/murais` (lote 17) é o prefixo dos murais das instituições, filhos que dependem da criança.
     expect(porHref.get('/comunidade')).toEqual([
       '/mural-dos-criadores',
       '/clube-dos-criadores',
       '/ranking',
+      '/murais',
     ])
     expect(porHref.get('/perfil')).toEqual(['/meu-avatar', '/quarto'])
     // A página da própria seção é um FILHO (o clique no grupo abre em vez de navegar),

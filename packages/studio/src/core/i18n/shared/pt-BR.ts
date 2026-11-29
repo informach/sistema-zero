@@ -651,4 +651,19 @@ export const ptBR: Record<string, string> = {
   'share.newPost.label': 'Publicar como jogo novo',
   'share.newPost.hint': 'Cria outro post no Mural, com outro link. O post de antes fica como está.',
   'share.close': 'Fechar',
+  // Onde publicar (Famílias e Escolas, lote 17): o mural de cada instituição.
+  'share.wall.heading': 'Onde publicar',
+  'share.title.wall': 'Compartilhar no {wall}',
+  'share.update.title.wall': 'Atualizar no {wall}',
+  'share.success.body.wall': 'Seu projeto já está no {wall}.',
+  'share.intro.wall':
+    'Quando você publica, o seu projeto aparece no {wall} e ganha um link para mostrar para a família e os amigos jogarem.',
+  'share.wall.moveNote':
+    'Este jogo está no {from}. Publicar aqui leva o jogo para o {to}: um jogo fica em um mural só. Os comentários e as reações de lá não vêm junto.',
+  'share.wall.moveNoteUnknown':
+    'Este jogo está em outro mural. Publicar aqui leva o jogo para o {to}: um jogo fica em um mural só. Os comentários e as reações de lá não vêm junto.',
+  'share.wall.moveAction': 'Mudar de mural',
+  'share.success.movedHeading': 'Seu jogo mudou de mural! 🎉',
+  'share.success.movedBody': 'O link de jogar continua o mesmo.',
+  'share.wall.none': 'Ainda não há mural aberto para você publicar.',
 }

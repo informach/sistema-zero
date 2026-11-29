@@ -1,41 +1,10 @@
-import { and, asc, eq } from 'drizzle-orm'
+import { INSTITUTION_GRADES, type InstitutionGrade } from '@sistemazero/core/institutions'
+import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import type { CommunityReadRepository } from '../../../domain/ports/community-read-repository.port'
 import type { Audience, Channel, Space } from '../../../domain/space/space'
 import type { Database } from './db'
-import { type ChannelRow, channels, type SpaceRow, spaces } from './schema'
-
-const toSpace = (r: SpaceRow): Space => ({
-  id: r.id,
-  version: r.version,
-  slug: r.slug,
-  name: r.name,
-  description: r.description,
-  iconUrl: r.iconUrl,
-  audience: r.audience,
-  accessConfig: r.accessConfig,
-  requiresApproval: r.requiresApproval,
-  teaserWhenLocked: r.teaserWhenLocked,
-  sortOrder: r.sortOrder,
-  status: r.status,
-  createdAt: r.createdAt,
-  updatedAt: r.updatedAt,
-})
-
-const toChannel = (r: ChannelRow): Channel => ({
-  id: r.id,
-  version: r.version,
-  spaceId: r.spaceId,
-  slug: r.slug,
-  name: r.name,
-  topic: r.topic,
-  accessConfig: r.accessConfig ?? null,
-  postingPolicy: r.postingPolicy,
-  requiresApproval: r.requiresApproval,
-  sortOrder: r.sortOrder,
-  status: r.status,
-  createdAt: r.createdAt,
-  updatedAt: r.updatedAt,
-})
+import { channels, spaces, threads } from './schema'
+import { toChannel, toSpace } from './space-mapping'
 
 export class DrizzleCommunityReadRepository implements CommunityReadRepository {
   constructor(private readonly db: Database) {}
@@ -44,7 +13,14 @@ export class DrizzleCommunityReadRepository implements CommunityReadRepository {
     const rows = await this.db
       .select()
       .from(spaces)
-      .where(and(eq(spaces.audience, audience), eq(spaces.status, 'active')))
+      .where(
+        and(
+          eq(spaces.audience, audience),
+          eq(spaces.status, 'active'),
+          // Lote 17 (regra adotada 67): o mural de uma instituição nunca aparece na lista geral.
+          isNull(spaces.institutionId),
+        ),
+      )
       .orderBy(asc(spaces.sortOrder), asc(spaces.name))
     return rows.map(toSpace)
   }
@@ -86,5 +62,40 @@ export class DrizzleCommunityReadRepository implements CommunityReadRepository {
       .where(and(eq(channels.id, id), eq(channels.status, 'active')))
       .limit(1)
     return row ? toChannel(row) : null
+  }
+
+  async findSpaceByChannelId(channelId: string): Promise<Space | null> {
+    const [row] = await this.db
+      .select({ space: spaces })
+      .from(channels)
+      .innerJoin(spaces, eq(spaces.id, channels.spaceId))
+      .where(eq(channels.id, channelId))
+      .limit(1)
+    return row ? toSpace(row.space) : null
+  }
+
+  async listInstitutionWalls(institutionIds: readonly string[]): Promise<Space[]> {
+    if (institutionIds.length === 0) return []
+    const rows = await this.db
+      .select()
+      .from(spaces)
+      .where(and(inArray(spaces.institutionId, [...institutionIds]), eq(spaces.status, 'active')))
+      .orderBy(asc(spaces.name))
+    return rows.map(toSpace)
+  }
+
+  async wallGrades(channelId: string): Promise<InstitutionGrade[]> {
+    const rows = await this.db
+      .selectDistinct({ grade: threads.authorGrade })
+      .from(threads)
+      .where(
+        and(
+          eq(threads.channelId, channelId),
+          eq(threads.status, 'visible'),
+          sql`${threads.authorGrade} is not null`,
+        ),
+      )
+    const present = new Set(rows.map((r) => r.grade))
+    return INSTITUTION_GRADES.filter((grade) => present.has(grade))
   }
 }

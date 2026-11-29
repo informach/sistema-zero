@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { and, eq, sql } from 'drizzle-orm'
 import { createDbConnection, type Database } from '../src/infrastructure/persistence/drizzle/db'
 import { channels, spaces } from '../src/infrastructure/persistence/drizzle/schema'
+import { toChannel, toSpace } from '../src/infrastructure/persistence/drizzle/space-mapping'
 import {
   type CommunitySeedPorts,
   communitySeedDifferences,
@@ -11,16 +12,18 @@ import {
 
 export function communitySeedPorts(db: Database): CommunitySeedPorts {
   return {
-    findSpace: async (slug) =>
-      (await db.select().from(spaces).where(eq(spaces.slug, slug)).limit(1))[0] ?? null,
-    findChannel: async (spaceId, slug) =>
-      (
-        await db
-          .select()
-          .from(channels)
-          .where(and(eq(channels.spaceId, spaceId), eq(channels.slug, slug)))
-          .limit(1)
-      )[0] ?? null,
+    findSpace: async (slug) => {
+      const [row] = await db.select().from(spaces).where(eq(spaces.slug, slug)).limit(1)
+      return row ? toSpace(row) : null
+    },
+    findChannel: async (spaceId, slug) => {
+      const [row] = await db
+        .select()
+        .from(channels)
+        .where(and(eq(channels.spaceId, spaceId), eq(channels.slug, slug)))
+        .limit(1)
+      return row ? toChannel(row) : null
+    },
     insertSpace: async (definition) => {
       const now = new Date()
       const inserted = await db
@@ -47,7 +50,8 @@ export function communitySeedPorts(db: Database): CommunitySeedPorts {
           .where(eq(spaces.id, expected.id))
           .limit(1)
           .for('update')
-        if (!current || communitySeedDifferences(expected, current).length) return 'parent-changed'
+        if (!current || communitySeedDifferences(expected, toSpace(current)).length)
+          return 'parent-changed'
         const now = new Date()
         const inserted = await tx
           .insert(channels)

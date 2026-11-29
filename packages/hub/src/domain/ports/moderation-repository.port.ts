@@ -1,3 +1,4 @@
+import type { WallModerationSource, WallRemovedBy } from '@sistemazero/core/institutions'
 import type { MuteBan, MuteBanKind } from '../moderation/mute-ban'
 import type { ContentStatus } from '../thread/thread'
 
@@ -112,6 +113,8 @@ export interface AppealRecord {
   /** O motivo e a data da remoção gravados no conteúdo. */
   moderationReason: string | null
   moderatedAt: Date | null
+  /** Quem tirou do ar (lote 17): a equipe ou o tipo da instituição dona do mural. */
+  removedBy: WallRemovedBy
 }
 
 export interface CreateAppealInput {
@@ -150,6 +153,8 @@ export interface AuthorModeratedRow {
   isShowcase: boolean
   moderatedAt: Date
   moderationReason: string | null
+  /** Quem tirou do ar (lote 17): a equipe ou o tipo da instituição dona do mural. */
+  removedBy: WallRemovedBy
   appeal: {
     status: AppealStatus
     createdAt: Date
@@ -229,12 +234,16 @@ export interface ModerationRepository {
   logAction(input: ModerationActionInput): Promise<void>
 
   // ── Retorno e recurso (lote 7) ──
-  /** Grava no conteúdo quando a equipe o moderou e o motivo (o autor lê). */
+  /**
+   * Grava no conteúdo quando foi moderado, o motivo (o autor lê) e quem tirou do ar (lote 17:
+   * `equipe`, o padrão, ou `instituicao`).
+   */
   recordContentModeration(
     target: ModeratableTarget,
     id: string,
     reason: string | null,
     at: Date,
+    source?: WallModerationSource,
   ): Promise<void>
   /** Fecha as denúncias abertas do conteúdo (a equipe agiu sobre ele). Devolve quantas. */
   resolveOpenReportsForTarget(

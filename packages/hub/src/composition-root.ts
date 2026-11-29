@@ -6,6 +6,7 @@ import {
   ChannelAdminService,
   SpaceAdminService,
 } from './application/community-admin/community-admin.service'
+import { InstitutionWallService } from './application/institution-walls/institution-wall.service'
 import { ModerationFeedbackService } from './application/moderation/feedback.service'
 import { ModerationService } from './application/moderation/moderation.service'
 import { ReportService } from './application/moderation/report.service'
@@ -27,7 +28,6 @@ import {
   attachmentLimits,
   type Env,
   showcaseWallChannelSlug,
-  showcaseWallSlugs,
 } from './infrastructure/config/env'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
@@ -37,6 +37,7 @@ import { DrizzleAttachmentRepository } from './infrastructure/persistence/drizzl
 import { DrizzleCommunityAdminRepository } from './infrastructure/persistence/drizzle/community-admin.repository'
 import { DrizzleCommunityReadRepository } from './infrastructure/persistence/drizzle/community-read.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
+import { DrizzleInstitutionWallRepository } from './infrastructure/persistence/drizzle/institution-wall.repository'
 import { DrizzleModerationRepository } from './infrastructure/persistence/drizzle/moderation.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
 import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/reaction.repository'
@@ -124,7 +125,15 @@ export async function createApplication(env: Env): Promise<Application> {
   const purgeUserData = new PurgeUserDataService(userDataPurgeRepository)
 
   // Casos de uso (leitura do aluno, com resolução de acesso)
-  const accessResolution = new AccessResolutionService(members, accessCache)
+  // O mural de cada instituição (lote 17): a regra do vínculo lê o participante da clínica com o
+  // micro-cache do serviço (mesmo TTL do acesso; o processo da sincronização o apaga na hora).
+  const institutionWallRepo = new DrizzleInstitutionWallRepository(db)
+  const accessResolution = new AccessResolutionService(
+    members,
+    accessCache,
+    institutionWallRepo,
+    new MicroCache<boolean>(accessCacheTtlMs(env)),
+  )
   const readCommunity = new ReadCommunityService(
     communityRead,
     accessResolution,
@@ -179,9 +188,11 @@ export async function createApplication(env: Env): Promise<Application> {
     members,
     () => new Date(),
     () => randomUUID(),
-    showcaseWallSlugs(env),
-    showcaseWallChannelSlug(env),
-    { walls: new Set(['mural-dos-criadores-adulto']), access: accessResolution },
+    accessResolution,
+    {
+      channelSlug: showcaseWallChannelSlug(env),
+      adultWalls: new Set(['mural-dos-criadores-adulto']),
+    },
   )
   const deliverStudioCleanups = new DeliverStudioCleanupsService(
     new DrizzleStudioCleanupRepository(db),
@@ -287,6 +298,18 @@ export async function createApplication(env: Env): Promise<Application> {
       showcase: showcaseService,
       webhookSecret: env.GATEWAY_HMAC_SECRET,
       toleranceSeconds: env.HMAC_TOLERANCE_SECONDS,
+    },
+    // O mural de cada instituição (lote 17): a sincronização (consumidor HMAC `institutions` pela
+    // borda) e o "tirar do ar" de quem cuida do mural.
+    institution: {
+      walls: new InstitutionWallService(
+        institutionWallRepo,
+        accessResolution,
+        () => new Date(),
+        () => randomUUID(),
+      ),
+      moderation: moderationService,
+      internalToken: env.INTERNAL_API_TOKEN,
     },
   })
 

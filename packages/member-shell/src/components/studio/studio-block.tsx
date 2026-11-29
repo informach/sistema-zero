@@ -967,6 +967,8 @@ function LessonStudioBlockView({
   // Capa padrão do curso (admin): fallback do print no dialog + preview. O servidor
   // re-resolve a URL de forma autoritativa ao publicar (não confia no cliente).
   const presetCoverUrl = content.showcase?.defaultCoverUrl
+  // A leitura dos murais da criança (lote 17): só o player do Kids passa.
+  const shareWalls = player?.shareWalls
 
   // Adapter de COMPARTILHAR (Mural) — só no kids (`enableShare`). O Studio o LATCHA
   // uma vez, então memoizamos por (lessonId, blockId): I/O do servidor vive aqui, a
@@ -987,6 +989,8 @@ function LessonStudioBlockView({
       // o ENVIO, então "jogo igual" quer dizer: envie a versão nova à equipe primeiro.
       status: createStudioShareStatus(() => ({ kind: 'lesson', lessonId, blockId })),
       unchangedMessage: estudio.compartilharIgual,
+      // Os murais da criança (lote 17): só o player do Kids passa a leitura.
+      ...(shareWalls ? { walls: shareWalls } : {}),
       async publish({
         project,
         coverDataUrl,
@@ -995,10 +999,13 @@ function LessonStudioBlockView({
         title,
         description,
         requestId,
+        wall,
       }) {
         const form = new FormData()
         form.set('lessonId', lessonId)
         form.set('blockId', blockId)
+        // O mural escolhido (lote 17): ausente = o Mural dos Criadores, o pedido de sempre.
+        if (wall) form.set('wall', wall)
         form.set('description', description)
         form.set('title', title)
         form.set('clientIdempotencyKey', requestId ?? crypto.randomUUID())
@@ -1020,6 +1027,8 @@ function LessonStudioBlockView({
           playUrl?: string
           publicationId?: string
           updated?: boolean
+          moved?: boolean
+          notice?: unknown
         } | null
         if (!res.ok) throw new Error(showcaseErrorMessage(body))
         return {
@@ -1027,6 +1036,9 @@ function LessonStudioBlockView({
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,
           ...(body?.updated ? { updated: true } : {}),
+          ...(body?.moved ? { moved: true } : {}),
+          // O aviso da troca sem a atualização do post (lote 17).
+          ...(typeof body?.notice === 'string' && body.notice ? { notice: body.notice } : {}),
         }
       },
       // Publicou pela 1ª vez: o kids abre a celebração e o ShareDialog fecha sozinho; o
@@ -1046,6 +1058,7 @@ function LessonStudioBlockView({
     presetDescription,
     presetCoverUrl,
     temCelebracao,
+    shareWalls,
   ])
 
   const ready = StudioLesson !== null && seed?.id === projectId && !seedLoadFailed

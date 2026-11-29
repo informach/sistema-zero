@@ -1,8 +1,27 @@
+import type {
+  InstitutionKind,
+  InstitutionWallStatus,
+  WallKind,
+  WallSegment,
+} from '@sistemazero/core/institutions'
 import type { AccessConfig } from '../access/access-config'
 
 export type Audience = 'adult' | 'kids'
 export type SpaceStatus = 'active' | 'archived'
 export type PostingPolicy = 'members' | 'staff_only'
+
+/**
+ * A projeção da instituição dona do mural (Famílias e Escolas, lote 17). O `institutions` é a fonte
+ * da verdade e empurra o estado inteiro (`PUT /hub/internal/institution-walls/:id`).
+ */
+export interface SpaceInstitution {
+  id: string
+  kind: InstitutionKind
+  name: string
+  status: InstitutionWallStatus
+  /** `wall_open`: a clínica desligada fecha para os alunos (escola e parceira, sempre ligadas). */
+  open: boolean
+}
 
 /** Servidor da comunidade (agrupa canais). */
 export interface Space {
@@ -24,6 +43,13 @@ export interface Space {
   teaserWhenLocked: boolean
   sortOrder: number
   status: SpaceStatus
+  /** O espaço É um mural (lote 17): o Mural dos Criadores ou o de uma instituição. */
+  wallKind: WallKind | null
+  /**
+   * Com instituição, quem decide o acesso é o vínculo (`institutionWallAccess`), nunca o
+   * `accessConfig` (gravado "ninguém": um caminho que esquecesse a regra cairia fechado).
+   */
+  institution: SpaceInstitution | null
   createdAt: Date
   updatedAt: Date
 }
@@ -43,6 +69,8 @@ export interface Channel {
   requiresApproval: boolean | null
   sortOrder: number
   status: SpaceStatus
+  /** O segmento do canal no mural da escola (lote 17); `null` nos demais. */
+  segment: WallSegment | null
   createdAt: Date
   updatedAt: Date
 }

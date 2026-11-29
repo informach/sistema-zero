@@ -43,6 +43,11 @@ export interface NewInstitution {
   contractModes: InstitutionContractMode[]
   document: string | null
   createdBy: string
+  /**
+   * Lote 17: o interruptor do mural na criação (`institutionMuralDefaultOn(kind)`, que o serviço
+   * passa). Ausente, o repositório usa a mesma régua.
+   */
+  muralOn?: boolean
 }
 
 export interface InstitutionPatch {

@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/members
 
+## A chave dos pais do Clube no access-check (29/11/2026, Famílias e Escolas, lote 17)
+
+Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md`, seções 7 e 10.4. Sem migration.
+- `POST /members/internal/access-check` aceita `profileId?` (uuid; `AccessCheckBody`). Com ele,
+  `AccessCheckService.execute(conta, refs, profileId)` lê `ParentControlsService.forChild(perfil)` e
+  a resposta ganha `clube: boolean` (sem linha guardada = `true`, o padrão do core). Sem
+  `profileId`, a resposta é a de antes, sem o campo. Falha ao ler as chaves SOBE (5xx): o hub fecha
+  ("não consegui verificar"), nunca abre. Quem lê é o hub, no servidor do Clube Kids, com a sessão
+  de perfil da criança (o hub trata a ausência do campo como ligada: members antigo).
+- O `AccessCheckService` recebe as chaves como 3º argumento OPCIONAL (`AccessCheckParentControls`,
+  só o `forChild`): os usos no processo (Molda, Estúdio livre) nunca passam `profileId`. Sem o
+  leitor, o pedido com `profileId` falha em vez de responder ligada. No `composition-root` o
+  `accessCheck` nasce antes do `parentControls` (que depende do `authGateway`): a leitura vai por
+  uma função que só roda por requisição.
+- Testes: `tests/unit/access-check-clube.test.ts` (o serviço) e o bloco "lote 17" de
+  `tests/integration/access-check.test.ts` (a rota, o DTO e o campo desconhecido).
+
 ## O plano de cortesia: a origem da matrícula e os pagantes pelo código (29/11/2026, Famílias e Escolas, lote 16)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-16-cortesia.md` (seções 7 e 3.6 a 3.8). Sem migration.

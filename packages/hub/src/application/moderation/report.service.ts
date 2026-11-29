@@ -48,28 +48,35 @@ export class ReportService {
     target: ModeratableTarget,
     targetId: string,
   ): Promise<{ id: string; audience: 'adult' | 'kids' }> {
-    const channelId =
-      target === 'thread'
-        ? (await this.requireThread(targetId)).channelId
-        : await this.channelOfComment(targetId)
+    const { channelId, authorIds } =
+      target === 'thread' ? await this.threadTarget(targetId) : await this.commentTarget(targetId)
     const channel = await this.read.findActiveChannelById(channelId)
     if (!channel) throw new ChannelNotFoundError()
     const space = await this.read.findActiveSpaceById(channel.spaceId)
     if (!space) throw new ChannelNotFoundError()
     if (!(await this.access.canAccessChannel(actor, space, channel))) throw new AccessDeniedError()
+    // Clínica (lote 17): o conteúdo de quem deixou de participar não existe para os outros.
+    for (const authorId of authorIds)
+      if (!(await this.access.isAuthorVisible(actor, space, authorId)))
+        throw new ThreadNotFoundError()
     return { id: space.id, audience: space.audience }
+  }
+
+  private async threadTarget(id: string) {
+    const thread = await this.requireThread(id)
+    return { channelId: thread.channelId, authorIds: [thread.authorId] }
+  }
+
+  private async commentTarget(commentId: string) {
+    const comment = await this.threads.findCommentById(commentId)
+    if (!comment) throw new ThreadNotFoundError()
+    const thread = await this.requireThread(comment.threadId)
+    return { channelId: thread.channelId, authorIds: [thread.authorId, comment.authorId] }
   }
 
   private async requireThread(id: string) {
     const thread = await this.threads.findThreadById(id)
     if (!thread) throw new ThreadNotFoundError()
     return thread
-  }
-
-  private async channelOfComment(commentId: string): Promise<string> {
-    const comment = await this.threads.findCommentById(commentId)
-    if (!comment) throw new ThreadNotFoundError()
-    const thread = await this.requireThread(comment.threadId)
-    return thread.channelId
   }
 }

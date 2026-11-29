@@ -613,8 +613,9 @@ describe('vitrine (Mural dos Criadores)', () => {
     expect(res.status).toBe(401)
   })
 
-  test('com allowlist de parede: recusa space kids staff_only que NÃO é a parede', async () => {
-    const gated = buildApp({ internalToken: INTERNAL, showcaseWallSlugs: ['mural-dos-criadores'] })
+  test('sem a marca do mural: recusa space kids staff_only que NÃO é a parede', async () => {
+    // Lote 17: a marca do espaço (`wall_kind`) substituiu a lista em variável.
+    const gated = buildApp({ internalToken: INTERNAL })
     await seedMural(gated)
     // Outra vitrine kids com canal staff_only — antes passaria pela heurística.
     const outra = await gated.repo.createSpace({

@@ -2,6 +2,7 @@ import type { AccessConfig } from '../../domain/access/access-config'
 import {
   ChannelNotFoundError,
   ConcurrencyConflictError,
+  InstitutionWallManagedError,
   InvalidReorderError,
   SpaceNotFoundError,
 } from '../../domain/hub-errors'
@@ -12,6 +13,7 @@ import type {
   SpaceFields,
 } from '../../domain/ports/community-admin-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
+import type { Space } from '../../domain/space/space'
 import {
   type ChannelView,
   type SpaceTreeView,
@@ -51,6 +53,15 @@ function assertAccessCoherent(access: AccessConfig | null): void {
   }
 }
 
+/**
+ * O mural de uma instituição (lote 17) não muda pelo Admin do hub: nome, situação, canais e acesso
+ * vêm do `institutions` pela sincronização. Mudar aqui seria desfeito na próxima volta, ou abriria
+ * o acesso "ninguém" gravado. → 409 `INSTITUTION_WALL_MANAGED`.
+ */
+function assertNotInstitutionWall(space: Pick<Space, 'institution' | 'wallKind'>): void {
+  if (space.institution || space.wallKind === 'instituicao') throw new InstitutionWallManagedError()
+}
+
 // ── Servidores ────────────────────────────────────────────────────────────────
 export class SpaceAdminService {
   constructor(private readonly repo: CommunityAdminRepository) {}
@@ -81,6 +92,7 @@ export class SpaceAdminService {
   ): Promise<SpaceView> {
     const existing = await this.repo.findSpaceById(id)
     if (!existing) throw new SpaceNotFoundError()
+    assertNotInstitutionWall(existing)
     const merged = { ...existing, ...fields, version: expectedVersion }
     assertAccessCoherent(merged.accessConfig)
     const ok = await this.repo.updateSpace(merged)
@@ -90,6 +102,9 @@ export class SpaceAdminService {
   }
 
   async remove(id: string): Promise<{ ok: true }> {
+    const existing = await this.repo.findSpaceById(id)
+    if (!existing) throw new SpaceNotFoundError()
+    assertNotInstitutionWall(existing)
     if (!(await this.repo.deleteSpace(id))) throw new SpaceNotFoundError()
     return { ok: true }
   }
@@ -107,8 +122,16 @@ export class ChannelAdminService {
 
   async create(spaceId: string, fields: ChannelFields): Promise<ChannelView> {
     assertAccessCoherent(fields.accessConfig)
-    if (!(await this.repo.findSpaceById(spaceId))) throw new SpaceNotFoundError()
+    const space = await this.repo.findSpaceById(spaceId)
+    if (!space) throw new SpaceNotFoundError()
+    assertNotInstitutionWall(space)
     return toChannelView(await this.repo.createChannel(spaceId, fields))
+  }
+
+  /** O servidor do canal não pode ser o mural de uma instituição (lote 17). */
+  private async assertChannelEditable(spaceId: string): Promise<void> {
+    const space = await this.repo.findSpaceById(spaceId)
+    if (space) assertNotInstitutionWall(space)
   }
 
   async update(
@@ -118,6 +141,7 @@ export class ChannelAdminService {
   ): Promise<ChannelView> {
     const existing = await this.repo.findChannelById(id)
     if (!existing) throw new ChannelNotFoundError()
+    await this.assertChannelEditable(existing.spaceId)
     const merged = { ...existing, ...fields, version: expectedVersion }
     assertAccessCoherent(merged.accessConfig)
     const ok = await this.repo.updateChannel(merged)
@@ -127,12 +151,17 @@ export class ChannelAdminService {
   }
 
   async remove(id: string): Promise<{ ok: true }> {
+    const existing = await this.repo.findChannelById(id)
+    if (!existing) throw new ChannelNotFoundError()
+    await this.assertChannelEditable(existing.spaceId)
     if (!(await this.repo.deleteChannel(id))) throw new ChannelNotFoundError()
     return { ok: true }
   }
 
   async reorder(spaceId: string, orderedIds: string[]): Promise<{ ok: true }> {
-    if (!(await this.repo.findSpaceById(spaceId))) throw new SpaceNotFoundError()
+    const space = await this.repo.findSpaceById(spaceId)
+    if (!space) throw new SpaceNotFoundError()
+    assertNotInstitutionWall(space)
     assertSameSet(await this.repo.listChannelIds(spaceId), orderedIds)
     await this.repo.reorderChannels(spaceId, orderedIds)
     return { ok: true }

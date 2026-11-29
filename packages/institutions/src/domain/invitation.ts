@@ -4,6 +4,7 @@ import {
   type InstitutionPersonView,
   type InstitutionStaffRole,
   type InstitutionStatus,
+  type InstitutionWallSyncInput,
   type InvitationPublicState,
   institutionReceivesPeople,
   maskInvitationEmail,
@@ -158,6 +159,16 @@ export interface InstitutionsGateway {
     institutionId: string
     role: InstitutionStaffRole
   }): Promise<GatewayResult>
+  /**
+   * Lote 17. `PUT /hub/internal/institution-walls/:institutionId` (consumidor `institutions`): o
+   * estado inteiro do mural da instituição. 200 `InstitutionWallSyncResult` (`{applied,
+   * spaceSlug}`; `applied: false` quando o hub já tem uma versão igual ou mais nova). 404 = hub
+   * antigo (o pedido fica pendente e o ciclo tenta de novo).
+   */
+  syncInstitutionWall(
+    institutionId: string,
+    input: InstitutionWallSyncInput,
+  ): Promise<GatewayResult>
 }
 
 export function isSuccess(result: GatewayResult): boolean {

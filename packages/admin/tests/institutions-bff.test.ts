@@ -45,6 +45,7 @@ const courtesyCancel = await import(
 const courtesyStop = await import(
   '../src/app/api/admin/institutions/[id]/courtesies/[courtesyId]/stop/route'
 )
+const muralRoute = await import('../src/app/api/admin/institutions/[id]/mural/route')
 const lib = await import('../src/lib/institutions')
 
 const ID = '3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f'
@@ -431,5 +432,62 @@ describe('lote 16: o BFF do plano de cortesia', () => {
       message:
         'O plano vale até 31 de dezembro e não é renovado. Depois disso, a vaga volta e dá para indicar outra família.',
     })
+  })
+})
+
+describe('lote 17: o BFF do mural da instituição', () => {
+  test('ler e mudar vão ao caminho do contrato; o POST leva só on e reason', async () => {
+    await muralRoute.GET(req('/x'), ctx(ID))
+    await muralRoute.POST(
+      req('/x', 'POST', {
+        on: true,
+        reason: 'A coordenação pediu por e-mail.',
+        consents: 99,
+        kind: 'escola',
+      }),
+      ctx(ID),
+    )
+    expect(calls.map((c) => [c.method, c.path, c.body])).toEqual([
+      ['GET', `${BASE}/${ID}/mural`, undefined],
+      ['POST', `${BASE}/${ID}/mural`, { on: true, reason: 'A coordenação pediu por e-mail.' }],
+    ])
+  })
+
+  test('id fora do formato para no BFF com 404, sem ir ao gateway', async () => {
+    const responses = [
+      await muralRoute.GET(req('/x'), ctx('abc')),
+      await muralRoute.POST(req('/x', 'POST', { on: true, reason: 'x'.repeat(10) }), ctx('../hub')),
+    ]
+    expect(responses.map((r) => r.status)).toEqual([404, 404])
+    expect(calls).toHaveLength(0)
+  })
+
+  test('a vista e o erro do serviço chegam à tela como vieram', async () => {
+    const view = {
+      kind: 'clinica',
+      toggleable: true,
+      on: true,
+      consents: 4,
+      syncedAt: null,
+      pendingSync: true,
+    }
+    reply = { status: 200, body: view }
+    let res = await muralRoute.GET(req('/x'), ctx(ID))
+    expect(await res.json()).toEqual(view)
+    reply = {
+      status: 409,
+      body: {
+        error: { code: 'MURAL_NOT_CLINIC', message: 'Só o mural da clínica liga e desliga.' },
+      },
+    }
+    res = await muralRoute.POST(req('/x', 'POST', { on: false, reason: 'x'.repeat(10) }), ctx(ID))
+    expect(res.status).toBe(409)
+    expect(((await res.json()) as { error: { code: string } }).error.code).toBe('MURAL_NOT_CLINIC')
+  })
+
+  test('o recado do MURAL_NOT_CLINIC', () => {
+    expect(
+      lib.institutionErrorMessage({ status: 409, code: 'MURAL_NOT_CLINIC', message: 'x' }),
+    ).toBe('Só o mural da clínica liga e desliga.')
   })
 })

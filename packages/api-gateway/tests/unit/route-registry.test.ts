@@ -830,3 +830,85 @@ test('Famílias e Escolas, lote 14: as rotas da inscrição pelo código não co
   ] as const)
     expect(registry.resolve(method, path, 'v1')).toBeUndefined()
 })
+
+test('Famílias e Escolas, lote 17: as rotas do mural na config real e no módulo não colidem', () => {
+  const hubToken = [
+    {
+      type: 'header-inject' as const,
+      options: { headers: { 'x-internal-token': 'h'.repeat(20) } },
+    },
+  ]
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+    { hubTransforms: hubToken },
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+  const ids = new Set(realConfig.routes.map((route) => route.id))
+  expect(institutions.routes.filter((route) => ids.has(route.id))).toEqual([])
+  const registry = new RouteRegistry(
+    [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+  )
+  // Config real: `my-walls` (aluno, conta ativa, 300/min) e `showcase-move` (a régua das rotas de
+  // publicação, molde do `showcase-source`).
+  const walls = registry.resolve('GET', '/hub/my-walls', 'v1')?.route
+  expect(walls).toMatchObject({
+    id: 'hub-my-walls',
+    service: 'hub',
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { statuses: ['active'] },
+    rateLimit: { max: 300, by: 'principal' },
+  })
+  expect(walls?.authorize?.roles).toBeUndefined()
+  const source = registry.resolve('POST', '/hub/internal/showcase-source', 'v1')?.route
+  const move = registry.resolve('POST', '/hub/internal/showcase-move', 'v1')?.route
+  expect(source?.id).toBe('hub-showcase-source')
+  expect(move?.id).toBe('hub-showcase-move')
+  expect(move?.service).toBe('hub')
+  expect(move?.auth).toEqual({
+    required: true,
+    mode: 'all',
+    strategies: ['jwt', 'hmac'],
+    allowedConsumers: ['member-shell'],
+  })
+  expect(move?.authorize).toEqual({ statuses: ['active'] })
+  expect(move?.rateLimit).toMatchObject({ max: 30, by: 'principal' })
+  // A mesma régua do `showcase-source`: corpo e token interno do hub.
+  expect(move?.maxBodyBytes).toBe(source?.maxBodyBytes)
+  expect(move?.transforms).toEqual(source?.transforms)
+  // O módulo: a sincronização (4 segmentos) e a moderação da instituição (6 segmentos).
+  const id = '4fa0e474-1f0d-4a52-9a6a-3f2b8c85e010'
+  const outro = '5fb1f585-2a1e-4b63-8b7b-4a3c9d96f121'
+  for (const [method, path, routeId] of [
+    ['PUT', `/hub/internal/institution-walls/${id}`, 'hub-internal-institution-wall-sync'],
+    ['POST', `/hub/institution/${id}/threads/${outro}/hide`, 'hub-institution-thread-hide'],
+    ['POST', `/hub/institution/${id}/comments/${outro}/hide`, 'hub-institution-comment-hide'],
+    ['POST', `/institutions/enrollments/${id}/mural`, 'institutions-enrollment-mural'],
+    ['GET', `/institutions/admin/institutions/${id}/mural`, 'institutions-admin-mural-get'],
+    ['POST', `/institutions/admin/institutions/${id}/mural`, 'institutions-admin-mural-set'],
+    ['GET', `/institutions/space/${id}/mural`, 'institutions-space-mural-get'],
+    ['POST', `/institutions/space/${id}/mural`, 'institutions-space-mural-set'],
+    // As vizinhas continuam onde estavam.
+    ['GET', '/hub/my-threads', 'hub-my-threads'],
+    ['GET', `/hub/threads/${id}`, 'hub-thread-get'],
+    ['POST', `/hub/admin/threads/${id}/hide`, 'hub-admin-write'],
+    ['POST', `/institutions/enrollments/${id}/courtesy`, 'institutions-enrollment-courtesy'],
+    ['GET', `/institutions/space/${id}/courtesy`, 'institutions-space-courtesy-get'],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')?.route.id).toBe(routeId)
+  for (const route of institutions.routes)
+    if (route.service === 'hub') expect(route.transforms).toEqual(hubToken)
+  for (const [method, path] of [
+    ['POST', '/hub/my-walls'],
+    ['GET', '/hub/internal/showcase-move'],
+    ['GET', `/hub/internal/institution-walls/${id}`],
+    ['PUT', '/hub/internal/institution-walls'],
+    ['POST', `/hub/institution/${id}/threads/${outro}`],
+    ['DELETE', `/hub/institution/${id}/threads/${outro}/hide`],
+  ] as const)
+    expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+})

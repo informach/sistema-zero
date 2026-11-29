@@ -170,6 +170,8 @@ export type {
   StudioSharePublishInput,
   StudioShareResult,
   StudioShareStatus,
+  StudioShareWall,
+  StudioShareWalls,
 } from './studio/share'
 export type {
   StudioStudentTestsServer,

@@ -26,6 +26,13 @@ export interface StudioShareResult {
   publicationId?: string
   /** `true` quando a publicação ATUALIZOU o post que o projeto já tinha no Mural. */
   updated?: boolean
+  /** `true` quando a publicação levou o post de outro mural para o escolhido (lote 17). */
+  moved?: boolean
+  /**
+   * Um aviso do host para a tela de sucesso (lote 17): o jogo mudou de mural, mas a atualização do
+   * post não entrou. Frase pronta para a criança ler.
+   */
+  notice?: string
   /** Página do Mural onde o projeto aparece (fechado, só comunidade). Opcional. */
   muralUrl?: string
   /** Página PÚBLICA de jogar (sem login), só o jogo + título. Opcional. */
@@ -67,7 +74,36 @@ export interface StudioSharePublishInput {
   keepCover?: boolean
   /** "Publicar como jogo novo": cria outro post em vez de atualizar o que o projeto tem. */
   asNewPost?: boolean
+  /**
+   * O mural escolhido (o `id` de um {@link StudioShareWall}), só quando o host passa
+   * `walls` e há escolha a fazer. Ausente = o mural de sempre do host (o Mural dos Criadores).
+   */
+  wall?: string
 }
+
+/**
+ * Um mural onde a criança pode publicar (Famílias e Escolas, lote 17). O host monta a lista;
+ * o Studio só mostra a escolha e devolve o `id` no {@link StudioSharePublishInput.wall}.
+ */
+export interface StudioShareWall {
+  /** O slug do mural no hub. */
+  id: string
+  /** 'Mural dos Criadores' | 'Mural da escola' | … */
+  name: string
+  /** Quem vê, numa frase curta. */
+  audience: string
+}
+
+export interface StudioShareWalls {
+  walls: StudioShareWall[]
+  defaultWall: string | null
+}
+
+/**
+ * O id do Mural dos Criadores Kids (espelho de `CREATOR_SHOWCASE_SLUGS.kids` do core; o teste
+ * do ShareDialog confere). Com só ele na lista, o diálogo é byte a byte o de antes.
+ */
+export const STUDIO_CREATORS_WALL_ID = 'mural-dos-criadores'
 
 /**
  * O que o host sabe do post do projeto no Mural. `unchanged` só vem quando o host
@@ -87,6 +123,8 @@ export interface StudioShareStatus {
   /** O link guarda versões (o histórico aparece no diálogo). */
   history?: boolean
   unchanged?: boolean
+  /** O mural do post de agora (o `id` de um {@link StudioShareWall}), quando o host sabe. */
+  wall?: string
 }
 
 /**
@@ -120,6 +158,12 @@ export interface StudioShareAdapter {
   ): Promise<StudioShareStatus>
   /** Mostra a opção escondida "Publicar como jogo novo" (Estúdio Completo). */
   allowNewPost?: boolean
+  /**
+   * Os murais em que a criança pode publicar (lote 17). Ausente = o diálogo de sempre (o adulto,
+   * a oficina ao vivo). Com dois ou mais, o diálogo mostra "Onde publicar"; com um só, usa o
+   * nome dele no título; leitura que falha = como sem `walls`.
+   */
+  walls?(signal?: AbortSignal): Promise<StudioShareWalls>
   /**
    * Frase quando o jogo não mudou. Na aula o que vai ao Mural é o ENVIO, então a frase
    * pede para enviar a nova versão à equipe primeiro.

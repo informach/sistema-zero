@@ -92,6 +92,8 @@ export interface EnrollmentInstitution {
   kind: InstitutionKind
   status: InstitutionStatus
   contractModes: InstitutionContractMode[]
+  /** Lote 17: o interruptor do mural (a página da inscrição confirmada da clínica mostra). */
+  muralOn: boolean
 }
 
 /** O código que a família usou, com a instituição dele. */
@@ -123,6 +125,8 @@ export interface EnrollmentRecord {
   endedBy: InstitutionEnrollmentEndedBy | null
   createdAt: string
   updatedAt: string
+  /** Lote 17: quando a família autorizou o mural da clínica (só na confirmada). */
+  muralConsentAt: string | null
 }
 
 /** A inscrição com o código e a instituição (para a view e para as regras). */
@@ -260,6 +264,21 @@ export interface EnrollmentTenantRepository {
   ): Promise<EnrollmentRecord | null>
   /** Pendente → `cancelada` (pela família). `null` quando não estava pendente. */
   cancel(enrollmentId: string, accountId: string, at: Date): Promise<EnrollmentRecord | null>
-  /** Confirmada ou esperando a criança → `encerrada` (pela família). */
+  /**
+   * Confirmada ou esperando a criança → `encerrada` (pela família). Lote 17: zera a autorização
+   * do mural no MESMO UPDATE (o CHECK `enrollments_mural_consent_check` recusaria) e, quando
+   * havia autorização, marca a sincronização do mural na mesma transação.
+   */
   end(enrollmentId: string, accountId: string, at: Date): Promise<EnrollmentRecord | null>
+  /**
+   * Lote 17: autoriza (`consent: true`, guarda a data da primeira vez) ou tira a autorização do
+   * mural, só na inscrição `confirmada` da conta. Quando muda, marca a sincronização do mural na
+   * mesma transação. `null` quando a inscrição não é da conta, não está confirmada ou não é visível
+   * (de outra instituição).
+   */
+  setMuralConsent(
+    enrollmentId: string,
+    accountId: string,
+    consent: boolean,
+  ): Promise<{ record: EnrollmentRecord; changed: boolean } | null>
 }

@@ -1,3 +1,4 @@
+import type { WallRemovedBy } from '@sistemazero/core/institutions'
 import {
   AppealExistsError,
   AppealNotAllowedError,
@@ -46,6 +47,11 @@ export interface MyModeratedView {
   excerpt: string
   reason: string | null
   moderatedAt: string
+  /**
+   * Quem tirou do ar (lote 17): `equipe` (a tela mantém o texto de hoje) ou o tipo da instituição
+   * dona do mural ("A escola tirou do ar.", pela frase do core).
+   */
+  removedBy: WallRemovedBy
   canAppeal: boolean
   appeal: {
     status: AppealStatus
@@ -129,6 +135,7 @@ export class ModerationFeedbackService {
         excerpt: excerptOf(row.title, row.body),
         reason: row.moderationReason,
         moderatedAt: row.moderatedAt.toISOString(),
+        removedBy: row.removedBy,
         canAppeal: canAppealModerated(row),
         appeal: row.appeal
           ? {
@@ -170,7 +177,9 @@ export class ModerationFeedbackService {
     } else {
       const comment = await this.threads.findCommentById(id)
       if (!comment || comment.authorId !== actor.userId) throw new CommentNotFoundError()
-      if (comment.status !== 'hidden' && comment.status !== 'rejected')
+      // O comentário escondido pela troca de mural (lote 17) não volta: voltar ao ar o poria no
+      // mural novo do post, onde quem o escreveu pode não estar.
+      if ((comment.status !== 'hidden' && comment.status !== 'rejected') || comment.hiddenByMove)
         throw new AppealNotAllowedError()
       const thread = await this.threads.findThreadById(comment.threadId)
       if (!thread) throw new CommentNotFoundError()
