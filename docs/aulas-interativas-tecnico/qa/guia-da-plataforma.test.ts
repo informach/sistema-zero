@@ -119,6 +119,7 @@ function textosDoCaderno(valor: unknown, chave = ''): string[] {
 
 test.each([
   'a-ponte-apressada',
+  'a-tartaruga',
   'cade-todo-mundo',
   'desafio-farol',
   'ilha-farol',

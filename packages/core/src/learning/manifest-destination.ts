@@ -12,6 +12,7 @@ export const COMMON_COURSE_SLUGS = [
   'jornada-construtor-poder-3',
   'jornada-construtor-poder-4',
   'jornada-construtor-poder-5',
+  'jornada-construtor-extra-2',
   'corre-dino',
   'o-jogo-do-meu-jeito',
   'jornada-faisca-base-3d',

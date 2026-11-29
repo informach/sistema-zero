@@ -1,0 +1,322 @@
+{
+  "curso": "A Tartaruga",
+  "capa": {
+    "linha1": "A",
+    "linha2": "Tartaruga",
+    "frase": "Todos os passos para ler, mudar e criar desenhos em Python.",
+    "fraseBaixo": "Da primeira estrela ao seu spinner."
+  },
+  "cenas": {
+    "estrela5": "A estrela dourada de 5 pontas desenhada pela tartaruga",
+    "estrela7": "A estrela rosa de 7 pontas, com um ponto e um círculo no fim",
+    "spinner": "O spinner azul de seis braços, com uma bolinha na ponta de cada braço"
+  },
+  "paginas": [
+    {
+      "id": "p1",
+      "kicker": "Passo a passo do projeto",
+      "title": "A Tartaruga",
+      "subtitle": "Uma tartaruga que desenha o que o seu programa em Python manda.",
+      "items": [
+        {
+          "kind": "views",
+          "images": [
+            {
+              "scene": "estrela5",
+              "caption": "Aula 1: a estrela da tartaruga"
+            },
+            {
+              "scene": "spinner",
+              "caption": "Aula 2: o seu spinner"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "A tartaruga anda, vira e deixa uma linha por onde passa, como uma caneta. Quem manda nela é um programa em Python, uma linguagem que muita gente usa no mundo todo. Você monta com os blocos, e o Python aparece ao lado: cada bloco é uma linha do programa."
+        },
+        {
+          "kind": "box",
+          "title": "Use quando precisar",
+          "text": "Este é o seu Passo a passo do projeto! Nele estão os passos das duas aulas, com os blocos e as linhas de Python que você vai usar. Se esquecer algum passo, é só voltar aqui. Se quiser, leia aqui mesmo. E, se preferir, clique em <b>Baixar</b> para guardar e consultar onde quiser.",
+          "tone": "note"
+        },
+        {
+          "kind": "index",
+          "title": "O que você vai fazer",
+          "text": "No alto de cada página estão a aula e a parte, como na tela da aula.",
+          "days": [
+            {
+              "kicker": "Aula 1 · Ler, prever e mudar",
+              "title": "A estrela da tartaruga",
+              "text": "Leia o programa da estrela, adivinhe o que cada mudança faz e mude a estrela: outras pontas e um ponto no fim.",
+              "pages": "Páginas {{pagina:ponte}} a {{pagina:envio-estrela}}",
+              "scene": "estrela5"
+            },
+            {
+              "kicker": "Aula 2 · Criar",
+              "title": "O meu spinner",
+              "text": "Monte o seu spinner com repetir, andar e virar, a partir de uma tartaruga sozinha.",
+              "pages": "Páginas {{pagina:criar}} a {{pagina:envio-spinner}}",
+              "scene": "spinner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ponte",
+      "secao": "abertura",
+      "aula": "aula-1",
+      "scene": "estrela5",
+      "kicker": "Aula 1 · Parte 1 · O Estúdio na Ponte",
+      "title": "Blocos e Python lado a lado",
+      "subtitle": "No modo Ponte, os blocos ficam à esquerda e o Python à direita.",
+      "items": [
+        {
+          "kind": "box",
+          "title": "Cada bloco é uma linha",
+          "text": "Quando você muda um bloco, a linha do Python muda junto. Você não precisa escrever o Python: é só ler o que aparece ao lado.",
+          "tone": "note"
+        },
+        {
+          "kind": "step",
+          "title": "1. Abra o Estúdio grande",
+          "text": "Clique em <b>Expandir</b>, em cima do Estúdio, para ele ocupar a tela toda."
+        },
+        {
+          "kind": "step",
+          "title": "2. Confira o modo Ponte",
+          "text": "No alto do Estúdio, confira se o modo é <b>Ponte</b>. Se estiver em <b>Blocos</b>, clique em <b>Ponte</b>."
+        },
+        {
+          "kind": "step",
+          "title": "3. Rode o desenho",
+          "text": "Clique em <b>Rodar de novo</b>, no alto do Estúdio. A tartaruga desenha na tela do Estúdio."
+        },
+        {
+          "kind": "box",
+          "title": "Onde estão os blocos",
+          "text": "Os blocos da tartaruga ficam em <b>🐢 Turtle &gt; Movimento</b> e <b>🐢 Turtle &gt; Caneta e cores</b>. O repetir fica em <b>🐍 Programação &gt; Repetições</b>.",
+          "tone": "experience"
+        }
+      ]
+    },
+    {
+      "id": "ler",
+      "secao": "abertura",
+      "aula": "aula-1",
+      "scene": "estrela5",
+      "kicker": "Aula 1 · Parte 1 · Leia o programa",
+      "title": "O programa da estrela",
+      "subtitle": "Leia de cima para baixo: cada bloco e a linha de Python dele.",
+      "items": [
+        {
+          "kind": "program",
+          "name": "estrela-inicio",
+          "title": "Os blocos e o Python da estrela"
+        },
+        {
+          "kind": "box",
+          "title": "Por que letras maiúsculas?",
+          "text": "PONTAS, TAMANHO e COR ficam em <b>Configurações</b>. O nome em letras maiúsculas avisa que é um ajuste do desenho.",
+          "tone": "note"
+        },
+        {
+          "kind": "box",
+          "title": "A conta da virada",
+          "text": "A tartaruga vira 180 menos 180 dividido por PONTAS. Com 5 pontas, são 144 graus, e a estrela fecha certinho.",
+          "tone": "test"
+        }
+      ]
+    },
+    {
+      "id": "prever",
+      "secao": "prever",
+      "aula": "aula-1",
+      "scene": "estrela5",
+      "kicker": "Aula 1 · Parte 3 · Adivinhe antes de rodar",
+      "title": "O que cada ajuste faz",
+      "subtitle": "Antes de mudar o programa, pense no que vai acontecer.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. PONTAS",
+          "text": "O repetir roda PONTAS vezes, e a virada também usa PONTAS. Mudou o número, muda quantas pontas a estrela tem."
+        },
+        {
+          "kind": "step",
+          "title": "2. TAMANHO",
+          "text": "É quantos passos a tartaruga anda em cada ponta. Mais passos, estrela maior. Menos passos, estrela menor."
+        },
+        {
+          "kind": "step",
+          "title": "3. COR",
+          "text": "É a cor da linha. Use o nome de uma cor em inglês, como gold (dourado), deeppink (rosa forte), red (vermelho) ou green (verde)."
+        },
+        {
+          "kind": "box",
+          "title": "No quiz",
+          "text": "Escolha uma resposta e clique em <b>Responder</b>. Leia a explicação. Você pode tentar de novo. Quando terminar, clique em <b>Próxima parte</b>.",
+          "tone": "experience"
+        }
+      ]
+    },
+    {
+      "id": "mudar",
+      "secao": "mudar",
+      "aula": "aula-1",
+      "scene": "estrela7",
+      "kicker": "Aula 1 · Parte 4 · Mude a estrela",
+      "title": "A estrela agora é sua",
+      "subtitle": "Outras pontas, outra cor e um ponto no fim do desenho.",
+      "items": [
+        {
+          "kind": "step",
+          "title": "1. Mude as pontas",
+          "text": "Clique no 5 do bloco <b>guardar PONTAS</b> e escreva outro número ímpar, como 7 ou 9. Clique fora do bloco: a linha PONTAS do Python muda junto."
+        },
+        {
+          "kind": "step",
+          "title": "2. Se quiser, mude a cor",
+          "text": "Clique no gold do bloco <b>guardar COR</b> e escreva outra cor em inglês, como deeppink."
+        },
+        {
+          "kind": "step",
+          "title": "3. Um ponto no fim",
+          "text": "Abra <b>🐢 Turtle &gt; Caneta e cores</b> e arraste <b>desenhar ponto</b> para logo abaixo do repetir, fora dele. Troque o 10 por 30."
+        },
+        {
+          "kind": "program",
+          "name": "estrela-gabarito",
+          "title": "Como pode ficar"
+        }
+      ]
+    },
+    {
+      "id": "envio-estrela",
+      "secao": "mudar",
+      "aula": "aula-1",
+      "scene": "estrela7",
+      "kicker": "Aula 1 · Parte 4 · Teste e envie",
+      "title": "Teste e envie a estrela",
+      "subtitle": "Rode de novo, verifique e envie o seu projeto.",
+      "items": [
+        {
+          "kind": "box",
+          "title": "Teste",
+          "text": "Clique em <b>Rodar de novo</b>, no alto do Estúdio. A estrela aparece com o novo número de pontas e termina com um ponto. Se quiser, arraste também <b>desenhar círculo</b> e veja onde ele aparece: é o desafio extra.",
+          "tone": "test"
+        },
+        {
+          "kind": "box",
+          "title": "Se não funcionar",
+          "text": "Se a estrela não fechar, use um número ímpar. Se aparecer um ponto em cada ponta, o desenhar ponto ficou dentro do repetir: arraste para logo abaixo dele.",
+          "tone": "note"
+        },
+        {
+          "kind": "delivery",
+          "title": "Entrega",
+          "text": "Clique em <b>Rodar de novo</b> e depois em <b>Verificar projeto</b>. Corrija o que faltar, clique em <b>Enviar meu projeto</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Concluir aula</b>."
+        }
+      ]
+    },
+    {
+      "id": "criar",
+      "secao": "criar",
+      "aula": "aula-2",
+      "scene": "spinner",
+      "kicker": "Aula 2 · Parte 2 · Monte o seu spinner",
+      "title": "O seu spinner",
+      "subtitle": "Um braço por volta do repetir, e a virada espalha os braços.",
+      "items": [
+        {
+          "kind": "box",
+          "title": "Um braço",
+          "text": "Andar para frente, desenhar ponto e andar para trás. A tartaruga volta ao centro e vira 360 dividido por REPETICOES: uma volta inteira, em partes iguais.",
+          "tone": "note"
+        },
+        {
+          "kind": "step",
+          "title": "1. Quantos braços",
+          "text": "Clique em <b>Expandir</b> e confira o modo <b>Ponte</b>. Clique no 1 do bloco <b>guardar REPETICOES</b> e escreva 6."
+        },
+        {
+          "kind": "step",
+          "title": "2. O repetir",
+          "text": "Abra <b>🐍 Programação &gt; Repetições</b> e arraste <b>repetir</b> para logo abaixo de cores da caneta. Em <b>🐍 Programação &gt; Variáveis</b>, coloque REPETICOES em cima do número do repetir."
+        },
+        {
+          "kind": "step",
+          "title": "3. O braço",
+          "text": "Dentro do repetir: <b>andar para frente</b> com TAMANHO, <b>desenhar ponto</b> com 30 e <b>andar para trás</b> com TAMANHO."
+        },
+        {
+          "kind": "step",
+          "title": "4. A virada",
+          "text": "No fim do repetir, <b>virar à esquerda</b>. Em <b>🐍 Programação &gt; Números e matemática</b>, coloque <b>calcular</b> em cima do 90: 360, a divisão e REPETICOES."
+        },
+        {
+          "kind": "box",
+          "title": "Teste",
+          "text": "Clique em <b>Rodar de novo</b>: seis braços. Troque o 6 por 8 e rode de novo: oito braços, e a virada se ajusta sozinha.",
+          "tone": "test"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "secao": "criar",
+      "aula": "aula-2",
+      "scene": "spinner",
+      "kicker": "Aula 2 · Parte 2 · Desafio extra",
+      "title": "O braço numa função",
+      "subtitle": "Uma função guarda um pedaço do programa com um nome.",
+      "items": [
+        {
+          "kind": "program",
+          "name": "spinner-gabarito",
+          "title": "O spinner com a função braco"
+        },
+        {
+          "kind": "step",
+          "title": "1. Defina a função",
+          "text": "Abra <b>🐍 Programação &gt; Funções</b> e arraste <b>definir a função</b> para a área Meus moldes. Dê o nome braco, sem acento, e leve para dentro dela os três blocos do braço."
+        },
+        {
+          "kind": "step",
+          "title": "2. Chame a função",
+          "text": "Dentro do repetir, antes do virar à esquerda, coloque <b>chamar braco</b>. O spinner continua igual."
+        }
+      ]
+    },
+    {
+      "id": "envio-spinner",
+      "secao": "criar",
+      "aula": "aula-2",
+      "scene": "spinner",
+      "kicker": "Aula 2 · Parte 2 · Teste e envie",
+      "title": "Teste e envie o spinner",
+      "subtitle": "Rode de novo, verifique e envie o seu projeto.",
+      "items": [
+        {
+          "kind": "box",
+          "title": "Teste",
+          "text": "Clique em <b>Rodar de novo</b>. Conte os braços: são tantos quantos REPETICOES guarda, com o mesmo espaço entre eles.",
+          "tone": "test"
+        },
+        {
+          "kind": "box",
+          "title": "Se não funcionar",
+          "text": "Se os braços ficarem tortos, confira se o virar à esquerda está dentro do repetir, depois do andar para trás. Se aparecer um erro na função, confira se o nome é braco nos dois blocos.",
+          "tone": "note"
+        },
+        {
+          "kind": "delivery",
+          "title": "Entrega",
+          "text": "Clique em <b>Verificar projeto</b>. Corrija o que faltar, clique em <b>Enviar meu projeto</b> e confirme em <b>Enviar</b>. Quando aparecer <b>Projeto enviado!</b>, clique em <b>Próxima parte</b>. No quiz do fim, responda e clique em <b>Concluir aula</b>."
+        }
+      ]
+    }
+  ]
+}

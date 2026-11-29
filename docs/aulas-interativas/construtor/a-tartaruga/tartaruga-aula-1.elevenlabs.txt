@@ -1,0 +1,71 @@
+[upbeat, welcoming voice] Oi! Hoje você vai conhecer uma tartaruga que desenha.
+
+[interested, animated voice] Olha esta tartaruga aqui: ela anda, vira, e por onde passa deixa uma linha, como uma caneta. Ela acabou de desenhar uma estrela.
+
+[engaging, energetic, conversational voice] Quem manda nela é um programa escrito em Python, uma linguagem que muita gente usa no mundo todo. No Estúdio, à esquerda estão os blocos, e à direita está o Python.
+
+[interested, animated voice] Repare: cada bloco é uma linha do programa. Quando você muda um bloco, a linha muda junto.
+
+[curious] Mas eu nunca escrevi Python. Vou conseguir?
+
+[reassuring, encouraging voice] Vai, sim! Você monta com os blocos, que já conhece, e vai lendo o Python ao lado. Vamos ler este programa de cima para baixo.
+
+[confident, clear, unhurried voice] Lá em cima, o bloco usar o módulo turtle traz as ferramentas da tartaruga. Em Python, é a linha import turtle.
+
+[engaging, energetic, conversational voice] Em Configurações ficam os ajustes do desenho, cada um num bloco guardar. PONTAS guarda 5, TAMANHO guarda 150, e COR guarda gold, que é dourado em inglês. O nome em letras maiúsculas avisa que é um ajuste.
+
+[confident, clear, unhurried voice] Em Ao iniciar, o bloco nova tartaruga cria a tartaruga e guarda ela com o nome t. Depois, cores da caneta deixa a linha dourada.
+
+[engaging, energetic, conversational voice] Depois vem o repetir. Ele repete PONTAS vezes, ou seja, cinco vezes, o que está dentro dele: andar para frente TAMANHO passos e virar à direita.
+
+[engaging, energetic, conversational voice] A virada é uma conta: 180 menos 180 dividido por PONTAS. Com cinco pontas, a tartaruga vira 144 graus, e a estrela fecha certinho. Por último, manter a janela aberta deixa o desenho na tela.
+
+[curious] E se eu mudar esse cinco?
+
+[reassuring, encouraging voice] Boa pergunta! Antes de testar, você vai tentar adivinhar o que acontece. Quando terminar, clique em Próxima parte.
+
+[long pause]
+
+[engaging, energetic, conversational voice] Olha, aqui está o Passo a passo do projeto. Nele estão os passos para ler, mudar e criar desenhos com a tartaruga nas duas aulas, com os blocos e as linhas de Python que você vai usar. Por isso, se você esquecer algum passo, é só voltar aqui e abrir o material.
+
+[upbeat, encouraging voice] Se quiser, você pode ler aqui mesmo. E, se preferir, também pode clicar em Baixar para guardar o material e consultar onde quiser.
+
+[confident, clear, unhurried voice] Agora clique em Próxima parte.
+
+[long pause]
+
+[upbeat, welcoming voice] Agora o programa da estrela é seu!
+
+[confident, clear, unhurried voice] Primeiro, clique em Expandir, para o Estúdio ocupar a tela toda. Depois, confira se o modo é Ponte, com os blocos à esquerda e o Python à direita.
+
+[upbeat, encouraging voice] Agora teste: clique em Rodar de novo, no alto do Estúdio. A tartaruga desenha a estrela de cinco pontas.
+
+[confident, clear, unhurried voice] Vamos mudar as pontas. Agora clique no cinco do bloco guardar PONTAS e escreva sete. Depois clique fora do bloco.
+
+[interested, animated voice] Olha só: a linha do Python mudou junto, e agora diz PONTAS igual a sete.
+
+[upbeat, encouraging voice] Agora clique em Rodar de novo mais uma vez. Tá vendo? A estrela ganhou sete pontas, e a tartaruga fez a conta da virada sozinha.
+
+[confident, clear, unhurried voice] Se quiser outra cor, também dá. Agora clique no gold do bloco guardar COR e escreva o nome de uma cor em inglês, como deeppink, que é rosa forte.
+
+[curious] E se o desenho ficar esquisito?
+
+[reassuring, encouraging voice] Sem problema: é só voltar o número e rodar de novo. Use números ímpares, como cinco, sete ou nove: com eles, a estrela sempre fecha.
+
+[engaging, energetic, conversational voice] Agora a tartaruga vai terminar o desenho com um ponto. Abra Turtle e depois Caneta e cores, e arraste desenhar ponto para logo abaixo do repetir, fora dele.
+
+[confident, clear, unhurried voice] Troque o dez por trinta, para o ponto ficar grande. Repare na linha t.dot, que apareceu no Python.
+
+[upbeat, encouraging voice] Rode de novo. A estrela termina com um ponto bem no lugar onde a tartaruga parou.
+
+[reassuring, encouraging voice] Se algo não funcionou no seu desenho, volte aos blocos e confira se ficou assim: em Configurações, PONTAS guarda um número diferente de cinco, e o desenhar ponto vem logo abaixo do repetir.
+
+[reassuring, encouraging voice] Depois de corrigir, rode de novo.
+
+[engaging, energetic, conversational voice] Funcionou? Clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
+
+[engaging, energetic, conversational voice] Quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar.
+
+[pleased, lively voice] Pronto, a estrela agora é sua!
+
+[engaging, energetic, conversational voice] Quando aparecer Projeto enviado!, clique em Concluir aula.

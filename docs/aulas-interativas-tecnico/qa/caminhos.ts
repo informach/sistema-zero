@@ -19,6 +19,7 @@ export const CURSOS_POR_PREFIXO = {
   inimigo: 'construtor/poder-inimigo-que-atira',
   chefao: 'construtor/poder-chefao-com-resistencia',
   arma: 'construtor/poder-troca-de-arma',
+  tartaruga: 'construtor/a-tartaruga',
   'corre-dino': 'inventor/corre-dino',
   'meu-jeito': 'construtor/o-jogo-do-meu-jeito',
 } as const
