@@ -1,0 +1,64 @@
+name: LG09 exemplos atuais com compilador canônico
+on:
+  push:
+    branches:
+      - ops/lg09-simulated-references-20261129
+permissions:
+  contents: read
+jobs:
+  references:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Contratos do leitor de MemoryInfra oficial
+        run: node --test scripts/qa/lg09-simulated/memory-guard.test.mjs
+      - run: node scripts/qa/lg09/inventory.mjs
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Instalar o compilador confiável dos kits Pro (receita canônica)
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix
+          packages/studio-runtime/runtime
+      - name: Fixar quantidade dos kits atuais
+        working-directory: packages/studio
+        run: |
+          mkdir -p ../../.cache/lg09-simulated
+          bun --no-env-file -e "import{STUDIO_PRO_TEMPLATES}from'@sistemazero/core/studio';await Bun.write('../../.cache/lg09-simulated/pro-current.json',JSON.stringify(STUDIO_PRO_TEMPLATES.filter(x=>x.kitVersion).map(x=>x.id)));"
+      - name: Reino Zero, campanha Ultra e objetivos dos kits Pro atuais
+        working-directory: packages/studio
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ../../.cache/lg09-simulated/current-references.json
+          PLAYWRIGHT_OUTPUT_DIR: ../../.cache/lg09-simulated/reference-results
+        run: bunx playwright test e2e/reino-zero-ultra.spec.ts
+          e2e/reino-zero-performance.spec.ts e2e/pro-kit-objectives.spec.ts
+          --project=chromium --retries=0 --reporter=list,json
+      - name: Conferir todos os casos previstos, sem pulos
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const kits=JSON.parse(fs.readFileSync('.cache/lg09-simulated/pro-current.json','utf8'));
+          const r=JSON.parse(fs.readFileSync('.cache/lg09-simulated/current-references.json','utf8'));
+          assert.ok(kits.length>0);assert.equal(r.stats.expected,3+kits.length);
+          for(const key of ['unexpected','skipped','flaky'])assert.equal(r.stats[key],0);
+          assert.equal(r.errors?.length??0,0);
+          fs.writeFileSync('.cache/lg09-simulated/current-references-qualified.json',JSON.stringify({at:new Date().toISOString(),status:'CURRENT_PLATFORM_AND_PRO_PASSED',kits,tests:r.stats.expected,physicalAcceptance:false})+'\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lg09-simulated-references-${{ github.run_id }}
+          path: .cache/lg09-simulated
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

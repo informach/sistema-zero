@@ -52,6 +52,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - working-directory: packages/studio
         run: bunx playwright install --with-deps chromium
+      - name: Instalar o compilador confiável dos kits Pro (receita canônica)
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
       - name: Fixar quantidade dos kits atuais
         working-directory: packages/studio
         run: |
@@ -103,7 +105,7 @@ jobs:
         working-directory: packages/studio
         run: |
           mkdir -p ../../.cache/lg09-simulated
-          bun --no-env-file -e "import{PYGAME_GAMES}from'./src/examples/python/pygameGames.manifest';await Bun.write('../../.cache/lg09-simulated/python2d-current.json',JSON.stringify(Object.keys(PYGAME_GAMES)));"
+          bun --no-env-file -e "import{PYGAME_GAMES}from'./src/examples/python/pygameGames.manifest';await Bun.write('../../.cache/lg09-simulated/python2d-current.json',JSON.stringify(PYGAME_GAMES.map(game=>game.key)));"
           test -s ../../.cache/studio-python-runtime/distributions/6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31/distribution.json
       - name: Galeria Pygame atual em dois navegadores
         env:
