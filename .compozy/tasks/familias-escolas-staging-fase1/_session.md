@@ -53,3 +53,10 @@ Fontes das propostas/planos anteriores também são trabalho autorizado desta co
 ## Atualização de fechamento de tipos
 
 Auxiliar 46306415376/dac9 terminou success nos quatro grupos (14 pacotes). Os 11 achados estão resolved com prova local/revisão/tipos; aprovação global/deploy continua separada. O código está congelado desde dac9; commits posteriores são documentais. Os entregáveis foram espelhados no workspace original, sem atualizar sua árvore de código. O verificador no original acusou extra-profile-slots.ts ausente porque ele ainda está em uma revisão anterior; a verificação obrigatória passou no checkout isolado correto. Isso não é defeito da correção e não autoriza sobrescrever a árvore compartilhada.
+
+
+## Integração SQL do calendário
+
+CI ed7 concluiu: falha esperada Kids/Admin anterior ao dac9, e falha nova no teste de calendário financeiro que não declarava fundingBusy:false da projeção011. Corrigida apenas expectativa exata, sem mudar implementação. SQL focal do arquivo completo passou9/0/21, log .tmp/ci-fix011-subscription-billing.log. Novo CI1fb está ativo, antecede esse ajuste de teste e poderá reproduzir a mesma falha; não cancelar. Disparar correção/acompanhar versão seguinte.
+
+Durante a gravação, C: chegou a0bytes; somente issue011 foi truncada. A versão integral foi restaurada deHEAD e conferida; nenhuma perda de código. Log global de12MB transferido sem perda para D:/sistema-zero-review-fase1-20261129-evidencias/ci-ed7-global.log, fora doGit. Depois a unidade voltou a ter espaço. Não alterar caches globais ou trabalho de outras frentes. Banco descartável próprio foi reiniciado para a provaSQL9/0; encerrar no fechamento.

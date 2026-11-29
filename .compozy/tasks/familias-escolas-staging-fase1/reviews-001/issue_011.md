@@ -123,3 +123,8 @@ sobre CI, build global, publicação ou deploy. Nenhum commit/push pelo agente.
 A reprodução, a regressão local e a revisão das integrações confirmam a correção deste achado. O conjunto financeiro final e seus resultados estão em `docs/familias-e-escolas/revisao-staging-fase1/evidencias.json`. A [conferência de tipos dos 14 pacotes afetados](https://github.com/informach/sistema-zero/actions/runs/46306415376), no SHA `dac9c0929c029b59bc2f0bd9d808ae2d648b4e4b`, concluiu os quatro grupos com sucesso.
 
 Estado `resolved` refere-se ao achado de código e às provas descritas. CI global e implantação permanecem gates separados; consultar o workflow canônico antes de liberar a base. As notas `valid` acima registram momentos anteriores da revisão.
+
+
+## Integração com o calendário financeiro
+
+O CI 46304683598 mostrou que a comparação exata do calendário ainda não declarava o campo fundingBusy da projeção 011. O contrato foi conferido: captura verificada sem estorno/crédito reservado retorna false. O teste preserva toEqual integral, incluindo período e valor, e declara fundingBusy:false. Arquivo SQL completo: 9 testes, zero falhas, 21 verificações; log .tmp/ci-fix011-subscription-billing.log no checkout da revisão. Não altera o prazo de acesso nem a implementação financeira.

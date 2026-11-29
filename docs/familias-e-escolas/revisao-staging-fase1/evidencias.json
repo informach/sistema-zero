@@ -178,6 +178,13 @@
       "pass": 6,
       "fail": 0,
       "assertions": 62
+    },
+    {
+      "log": "C:/Users/tocha/projects/sistema-zero-review-fase1-20261129/.tmp/ci-fix011-subscription-billing.log",
+      "sha256": "ea6ccb9a14f909d77d7aa2f0e081bced002d496c7c71d9e24c4aa53c4c6b56a6",
+      "pass": 9,
+      "fail": 0,
+      "assertions": 21
     }
   ],
   "ci": {

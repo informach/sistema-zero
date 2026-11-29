@@ -138,6 +138,8 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
     await payments.save(latePaid)
     await billing.recordSchedule(observation())
     expect(await read()).toEqual({
+      // A captura foi conferida e não possui reserva de estorno nem crédito de troca.
+      fundingBusy: false,
       nextExecution: '2026-11-16',
       scheduleObservedAt: now.toISOString(),
       paidPeriod: period,
