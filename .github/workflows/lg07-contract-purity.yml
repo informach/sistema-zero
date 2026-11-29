@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   diagnose:
-    name: diagnose-unrelated-molda-initialization
+    name: diagnose-content-fingerprint-module-boundary
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,33 +28,19 @@ jobs:
           cat "$RUNNER_TEMP/lg07-contract-red.log"
           test "$result" -ne 0
           grep -F 'Contrato playtest Python desatualizado' "$RUNNER_TEMP/lg07-contract-red.log"
-      - name: Experimento isolado, literal estático sem inicialização Set no import
+      - name: Isolar somente a mudança do módulo compartilhado, sem correção de produto
         shell: bash
         run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs/promises'
-          import assert from 'node:assert/strict'
-          const path = 'packages/core/src/creations/content-fingerprint.ts'
-          let source = await fs.readFile(path, 'utf8')
-          const old = "const MOLDA_IDENTITY_FIELDS = new Set(['id', 'name', 'createdAt', 'updatedAt', 'thumb'])"
-          assert.equal(source.split(old).length, 2)
-          source = source.replace(old, "const MOLDA_IDENTITY_FIELDS: readonly string[] = ['id', 'name', 'createdAt', 'updatedAt', 'thumb']")
-          assert.equal(source.split('MOLDA_IDENTITY_FIELDS.has(key)').length, 2)
-          source = source.replace('MOLDA_IDENTITY_FIELDS.has(key)', 'MOLDA_IDENTITY_FIELDS.includes(key)')
-          await fs.writeFile(path, source)
-          NODE
+          git fetch --no-tags --depth=1 origin 8cfeab41e55fab346464977b07a982a8dcb80362
+          git show 8cfeab41e55fab346464977b07a982a8dcb80362:packages/core/src/creations/content-fingerprint.ts > packages/core/src/creations/content-fingerprint.ts
       - name: Conferir mesmos bytes e perfil, sem regeneração nem reconstrução
         shell: bash
         run: |
           set -o pipefail
           bun run --cwd packages/studio-runtime check:validation-profile 2>&1 | tee "$RUNNER_TEMP/lg07-contract-green.log"
           git diff --exit-code -- packages/studio-runtime packages/core/src/studio
-      - name: Preservar impressões digitais existentes e a nova função Molda
-        working-directory: packages/core
-        shell: bash
-        run: |
-          set -o pipefail
-          bun test tests/submission-up-to-date.test.ts 2>&1 | tee "$RUNNER_TEMP/lg07-contract-tests.log"
+      - name: Registrar fronteira do diagnóstico, sem alegar aceite do Molda
+        run: git diff --stat -- packages/core/src/creations/content-fingerprint.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
