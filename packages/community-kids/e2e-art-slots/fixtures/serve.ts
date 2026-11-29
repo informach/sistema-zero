@@ -13,8 +13,13 @@
  *
  * Os vídeos ainda são `plannedVideo`: saem do manifesto antes de importar (a publicação pede a
  * mídia pronta). O resto da aula é o do manifesto, byte a byte.
+ *
+ * O segundo curso é o extra do Construtor "Minha primeira peça" (29/11/2026): a Aula 1 tem o bloco
+ * de MOLDA (a oficina 3D de verdade, `MoldaBlockView`) que preenche a vaga `minha-peca`, e a Aula 2
+ * o Estúdio 3D que recebe a peça como `model3d`. A página abre um curso e uma aula pela busca
+ * (`/?curso=peca&aula=2`; sem busca, o do Pinta).
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -92,11 +97,30 @@ const driver = Bun.resolveSync(
   'playwright-core',
   dirname(Bun.resolveSync('@playwright/test', studio)),
 )
+// O jogo 3D importa o three.js do esm.sh, e o executor responde com o three PINADO da imagem
+// (`runtime/node_modules/three`). Sem o node_modules do runtime instalado, o do Estúdio (a mesma
+// versão; o executor confere), como em `docs/aulas-interativas-tecnico/qa/minha-peca-browser.ts`.
+const threeVersion = (
+  JSON.parse(readFileSync(resolve(runtime, 'package.json'), 'utf8')) as {
+    dependencies: { three: string }
+  }
+).dependencies.three
+const threeDir = existsSync(resolve(runtime, 'node_modules/three'))
+  ? resolve(runtime, 'node_modules/three')
+  : resolve(studio, 'node_modules/three')
 for (const f of readdirSync(runtime))
   if (f.endsWith('.mjs')) {
     let s = readFileSync(resolve(runtime, f), 'utf8')
     if (f === 'check-objectives.mjs')
       s = s.replace("from 'playwright-core'", `from ${JSON.stringify(pathToFileURL(driver).href)}`)
+    if (f === 'check-javascript-modules.mjs') {
+      const pinned = s.replace(
+        /export async function createImageThreeModuleResolver\(\) \{[\s\S]*$/m,
+        `export async function createImageThreeModuleResolver() {\n  return createPinnedThreeModuleResolver(${JSON.stringify(threeDir)}, ${JSON.stringify(threeVersion)})\n}\n`,
+      )
+      if (pinned === s) throw new Error('O resolvedor do three do executor mudou de forma')
+      s = pinned
+    }
     writeFileSync(resolve(checks, f), s)
   }
 const chromium =
@@ -158,7 +182,7 @@ async function localCheck(_url: string | URL, init?: RequestInit): Promise<Respo
   })
 }
 
-// ── O members, com o extra importado e publicado ───────────────────────────────────────────────
+// ── O members, com os extras importados e publicados ───────────────────────────────────────────
 const env = buildApp({
   projectExecutor: createStudioRuntimeChecker({
     runtimeUrl: 'http://executor.local',
@@ -167,76 +191,177 @@ const env = buildApp({
     timeoutMs: 150_000,
   }),
 })
-const slug = 'jornada-faisca-extra-2-adulto'
-const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
-const lessonId = course.lessonIds[0]
-if (!lessonId) throw new Error('Curso sem aula')
-const lesson = env.courses.lessons.find((l) => l.id === lessonId)
-if (!lesson) throw new Error('Aula ausente')
-lesson.slug = 'aula-1'
-// A aula de exemplo do helper traz blocos próprios (um embed antigo, um e-book): a aula do ensaio
-// é só a do manifesto.
-for (let i = env.courses.blocks.length - 1; i >= 0; i--)
-  if (env.courses.blocks[i]?.lessonId === lessonId) env.courses.blocks.splice(i, 1)
-grantLifetime(env.entitlements, { userId: CRIANCA, courseRef: slug })
 
-const authored = JSON.parse(
-  readFileSync(
-    resolve(
-      root,
-      'docs/aulas-interativas/faisca/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
-    ),
-    'utf8',
-  ),
-) as { blocks: { key: string; plannedVideo?: string }[]; sections: Record<string, unknown>[] }
-const videos = new Set(authored.blocks.filter((b) => 'plannedVideo' in b).map((b) => b.key))
-// A parte que só pedia o vídeo (o Material) sai inteira: critério vazio não publica, e ela não é o
-// que este ensaio confere.
-const partes = authored.sections
-  .map((s) => {
-    const completion = s.completion as { blockIds: string[] }
-    return {
-      ...s,
-      blockKeys: (s.blockKeys as string[]).filter((k) => !videos.has(k)),
-      completion: { ...completion, blockIds: completion.blockIds.filter((k) => !videos.has(k)) },
-    }
-  })
-  .filter((s) => s.completion.blockIds.length > 0)
-const usados = new Set(partes.flatMap((s) => s.blockKeys as string[]))
-const semVideos = {
-  ...authored,
-  blocks: authored.blocks.filter(
-    (b) => usados.has(b.key) || b.key === 'desenho' || b.key === 'projeto',
-  ),
-  sections: partes,
+/** Prepara o curso de exemplo do helper com as aulas do extra (só os slugs e os blocos dele). */
+function semearCurso(slug: string, aulas: string[]): Record<string, string> {
+  const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
+  const ids: Record<string, string> = {}
+  for (const [index, lessonSlug] of aulas.entries()) {
+    const lessonId = course.lessonIds[index]
+    const lesson = env.courses.lessons.find((l) => l.id === lessonId)
+    if (!lessonId || !lesson) throw new Error(`Curso sem a ${lessonSlug}`)
+    lesson.slug = lessonSlug
+    // A aula de exemplo do helper traz blocos próprios (um embed antigo, um e-book): a aula do
+    // ensaio é só a do manifesto.
+    for (let i = env.courses.blocks.length - 1; i >= 0; i--)
+      if (env.courses.blocks[i]?.lessonId === lessonId) env.courses.blocks.splice(i, 1)
+    ids[lessonSlug] = lessonId
+  }
+  grantLifetime(env.entitlements, { userId: CRIANCA, courseRef: slug })
+  return ids
 }
-if (!isLearningManifest(semVideos)) throw new Error('Manifesto sem vídeos inválido')
-const document = manifestoParaDestino(semVideos, { courseSlug: slug, lessonSlug: 'aula-1' })
-const admin = (action: string, body: unknown) =>
-  env.app.handle(
-    new Request(`http://localhost/members/admin/lessons/${lessonId}/${action}`, {
-      method: 'POST',
-      headers: ADMIN,
-      body: JSON.stringify(body),
-    }),
+
+/**
+ * Importa o manifesto da aula pelas rotas do Admin e publica. Saem os vídeos (`plannedVideo`), a
+ * parte que só pedia o vídeo (critério vazio não publica) e a parte que pede um quiz (esta página
+ * não desenha quiz, e ele não é o que o ensaio confere). `manter` guarda blocos fora das partes.
+ */
+async function importarEPublicar(options: {
+  slug: string
+  lessonSlug: string
+  lessonId: string
+  manifesto: string
+  manter?: string[]
+}) {
+  const authored = JSON.parse(readFileSync(resolve(root, options.manifesto), 'utf8')) as {
+    blocks: { key: string; plannedVideo?: string; content?: { kind?: string } }[]
+    sections: Record<string, unknown>[]
+  }
+  const videos = new Set(authored.blocks.filter((b) => 'plannedVideo' in b).map((b) => b.key))
+  const quizzes = new Set(
+    authored.blocks.filter((b) => b.content?.kind === 'quiz').map((b) => b.key),
   )
-const preview = await admin('import-preview', { document, mode: 'preserve' })
-const proposal = (await preview.json()) as { fingerprint: string }
-if (preview.status !== 200) throw new Error(`Prévia da importação: ${JSON.stringify(proposal)}`)
-const applied = await admin('import-learning', {
-  document,
-  mode: 'preserve',
-  expectedFingerprint: proposal.fingerprint,
-  operationId: crypto.randomUUID(),
+  const partes = authored.sections
+    .map((s) => {
+      const completion = s.completion as { blockIds: string[] }
+      return {
+        ...s,
+        blockKeys: (s.blockKeys as string[]).filter((k) => !videos.has(k)),
+        completion: { ...completion, blockIds: completion.blockIds.filter((k) => !videos.has(k)) },
+      }
+    })
+    .filter(
+      (s) => s.completion.blockIds.length > 0 && !s.completion.blockIds.some((k) => quizzes.has(k)),
+    )
+  const usados = new Set(partes.flatMap((s) => s.blockKeys as string[]))
+  const semVideos = {
+    ...authored,
+    blocks: authored.blocks.filter(
+      (b) => usados.has(b.key) || (options.manter ?? []).includes(b.key),
+    ),
+    sections: partes,
+  }
+  if (!isLearningManifest(semVideos))
+    throw new Error(`Manifesto sem vídeos inválido: ${options.manifesto}`)
+  const document = manifestoParaDestino(semVideos, {
+    courseSlug: options.slug,
+    lessonSlug: options.lessonSlug,
+  })
+  const admin = (action: string, body: unknown) =>
+    env.app.handle(
+      new Request(`http://localhost/members/admin/lessons/${options.lessonId}/${action}`, {
+        method: 'POST',
+        headers: ADMIN,
+        body: JSON.stringify(body),
+      }),
+    )
+  const preview = await admin('import-preview', { document, mode: 'preserve' })
+  const proposal = (await preview.json()) as { fingerprint: string }
+  if (preview.status !== 200) throw new Error(`Prévia da importação: ${JSON.stringify(proposal)}`)
+  const applied = await admin('import-learning', {
+    document,
+    mode: 'preserve',
+    expectedFingerprint: proposal.fingerprint,
+    operationId: crypto.randomUUID(),
+  })
+  if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
+  const draft = (await (await draftRequest(env.app, options.lessonId, '')).json()) as {
+    revision: number
+  }
+  const published = await draftRequest(env.app, options.lessonId, '/publish', 'POST', {
+    expectedRevision: draft.revision,
+    operationId: crypto.randomUUID(),
+    readyVideoIds: [],
+  })
+  if (published.status !== 200)
+    throw new Error(`Publicação de ${options.manifesto}: ${await published.text()}`)
+}
+
+// O extra do Faísca "Meu primeiro desenho no Pinta": o Pinta e o Estúdio na mesma aula.
+const slug = 'jornada-faisca-extra-2-adulto'
+const pinta = semearCurso(slug, ['aula-1'])
+const lessonId = pinta['aula-1'] as string
+await importarEPublicar({
+  slug,
+  lessonSlug: 'aula-1',
+  lessonId,
+  manifesto:
+    'docs/aulas-interativas/faisca/meu-primeiro-desenho-no-pinta/meu-desenho-aula-1.manifesto.json',
+  manter: ['desenho', 'projeto'],
 })
-if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
-const draft = (await (await draftRequest(env.app, lessonId, '')).json()) as { revision: number }
-const published = await draftRequest(env.app, lessonId, '/publish', 'POST', {
-  expectedRevision: draft.revision,
-  operationId: crypto.randomUUID(),
-  readyVideoIds: [],
-})
-if (published.status !== 200) throw new Error(`Publicação: ${await published.text()}`)
+
+// O extra do Construtor "Minha primeira peça": a Aula 1 (Molda) precisa estar PUBLICADA antes de
+// a Aula 2 (Estúdio) publicar, porque a conferência das vagas do curso lê os blocos publicados; e
+// a Aula 2 existe antes da importação (o seed do helper já traz a segunda aula).
+const pecaSlug = 'jornada-construtor-extra-3-adulto'
+const peca = semearCurso(pecaSlug, ['aula-1', 'aula-2'])
+for (const lessonSlug of ['aula-1', 'aula-2'])
+  await importarEPublicar({
+    slug: pecaSlug,
+    lessonSlug,
+    lessonId: peca[lessonSlug] as string,
+    manifesto: `docs/aulas-interativas/construtor/minha-primeira-peca/minha-peca-${lessonSlug}.manifesto.json`,
+  })
+
+/** O curso e a aula que a página abre (`/?curso=peca&aula=2`; sem busca, o do Pinta). */
+function fixtureDe(search: URLSearchParams) {
+  if (search.get('curso') === 'peca') {
+    const aula = `aula-${search.get('aula') ?? '1'}`
+    const id = peca[aula]
+    if (!id) return null
+    return {
+      slug: pecaSlug,
+      lessonId: id,
+      viewerId: CRIANCA,
+      lessons: { 'aula-1': peca['aula-1'], 'aula-2': peca['aula-2'] },
+    }
+  }
+  return { slug, lessonId, viewerId: CRIANCA }
+}
+
+/**
+ * Os workers do Molda (`new Worker(new URL('./x.worker.ts', import.meta.url))`): o `Bun.build`
+ * deixa a URL como está, então o navegador os pede ao lado do `/client.js`. Cada um vira um bundle
+ * próprio na primeira vez que é pedido, como o empacotador do Next faria.
+ */
+const workerDir = resolve(root, 'packages/molda/src/workers')
+const workers = new Map<string, Promise<string | null>>()
+function workerBundle(name: string): Promise<string | null> {
+  let pending = workers.get(name)
+  if (!pending) {
+    pending = (async () => {
+      if (!/^[A-Za-z]+\.worker\.ts$/.test(name) || !existsSync(resolve(workerDir, name)))
+        return null
+      const built = await Bun.build({
+        entrypoints: [resolve(workerDir, name)],
+        target: 'browser',
+        format: 'esm',
+        define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+      })
+      if (!built.success) throw new Error(built.logs.join('\n'))
+      const out = built.outputs.find((output) => output.path.endsWith('.js'))
+      return out ? out.text() : null
+    })()
+    workers.set(name, pending)
+  }
+  return pending
+}
+
+/** O gabarito da Aula 2 (o projeto do Admin, com o foguete de exemplo nos materiais). */
+const gabaritoPeca = resolve(
+  root,
+  'docs/aulas-interativas/construtor/minha-primeira-peca/minha-peca-aula-2.szproject.json',
+)
 
 // ── A página: CSS do app, o bundle do player e o repasse das rotas do BFF ──────────────────────
 const postcss = createRequire(Bun.resolveSync('@tailwindcss/postcss', app))('postcss')
@@ -290,7 +415,17 @@ Bun.serve({
       return new Response(styles.css, { headers: { 'Content-Type': 'text/css' } })
     if (path === '/studio.css')
       return new Response(css ?? '', { headers: { 'Content-Type': 'text/css' } })
-    if (path === '/fixture.json') return Response.json({ slug, lessonId, viewerId: CRIANCA })
+    if (path === '/fixture.json') {
+      const fixture = fixtureDe(new URL(request.url).searchParams)
+      return fixture ? Response.json(fixture) : new Response('Not found', { status: 404 })
+    }
+    if (path === '/gabarito-peca.json') return new Response(Bun.file(gabaritoPeca))
+    if (path.endsWith('.worker.ts')) {
+      const worker = await workerBundle(path.slice(1))
+      return worker
+        ? new Response(worker, { headers: { 'Content-Type': 'text/javascript' } })
+        : new Response('Not found', { status: 404 })
+    }
     if (path.startsWith('/api/members/')) return repassar(request, path)
     if (path.startsWith('/api/')) return Response.json({})
     if (path === '/favicon.ico') return new Response(null, { status: 204 })
