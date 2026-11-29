@@ -1,0 +1,49 @@
+name: CT04 arquivos qualificados dos exemplos
+on:
+  push:
+    branches: ['ops/ct04-example-files-20261129']
+concurrency:
+  group: ct04-static-example-files-production
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: oven-sh/setup-bun@v2
+        with: {bun-version: '1.3.11'}
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/setup-railway
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15334062721
+          run-id: 46320666839
+          github-token: ${{ github.token }}
+          repository: informach/sistema-zero
+          path: extracted
+          merge-multiple: true
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - name: Conferir pedido fechado, bytes, galeria e disponibilidade no destino
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: bun --no-env-file scripts/qa/ct04-example-files.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct04-file-receipts-${{ github.run_id }}
+          path: |
+            .cache/ct04/receipt.json
+            .cache/ct04/*-error.json
+            .cache/ct04/*.png
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

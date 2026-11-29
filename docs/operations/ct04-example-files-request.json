@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "prepare",
+  "project": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+  "environment": "19c212a5-85c0-493c-9630-a7a0569e8412",
+  "service": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+  "bucket": "comunidade-sistema-zero",
+  "publicOrigin": "https://cdn.sistemazero.com.br",
+  "sourceOrigin": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev",
+  "artifactRun": 46320666839,
+  "artifactId": 15334062721,
+  "artifactSource": "c8b46c39bd8ccd644a499f3219acabd7f382d4d7",
+  "preparedRun": null,
+  "preparedSource": null
+}

@@ -1,0 +1,11 @@
+# CT04 — arquivos dos exemplos atuais
+
+Esta operação prepara os três arquivos imutáveis da entrega técnica para a equipe: Terra das Seis Regiões, Mundo das Dezesseis Regiões e o medidor corrigido. Não publica aulas, não altera catálogo/Jornada, não concede acesso e não muda variáveis ou deployments do Railway. A ativação posterior pertence ao controlador canônico, com a fonte nova e a origem declarada nos dois apps.
+
+O pedido versionado `ct04-example-files-request.json` nasce em modo `prepare`. O workflow do branch operacional confere os hashes/tamanhos fechados, a procedência do artefato qualificado46320666839 e a configuração do bucket público existente. Todos os bytes são conferidos antes de qualquer possível escrita. Os exemplos passam pelo carregador e construtor reais da galeria, pela reabertura canônica e pelo renderer em Chromium no GitHub. Só recibos/imagens pequenos voltam à estação.
+
+Após preparação verde e revisão do recibo, mudar somente o pedido para `publish`, informando o run e SHA dessa preparação. O publicador recusa mudança de scripts, dependências, workflow ou destinos desde a preparação. O SDK faz uma tentativa por escrita, com `If-None-Match: *`; objetos existentes só são aproveitados após leitura e hash corretos. Resultado desconhecido recebe reconciliação por leitura e não dispara outra escrita automaticamente. Essas condições seguem a [documentação de operações condicionais do R2](https://developers.cloudflare.com/r2/api/s3/conditional-operations/).
+
+A saída `STATIC_FILES_PUBLISHED_NOT_ACTIVATED` só confirma os bytes no armazenamento e no CDN normal. Não conclui CT04/CT05: depois da primeira onda CT01/CT02, é necessário declarar/provisionar STUDIO_EXAMPLES_ORIGIN, conferir plano/CI da fonte que usa o manifesto novo, promover os apps pelo workflow canônico e provar o acesso da equipe e a recusa dos demais. Os objetos podem ser preparados antes, pois essa etapa não muda a configuração usada pela primeira onda.
+
+O único destino de escrita é o bucket público `comunidade-sistema-zero`, no prefixo `estudio-exemplos/<jogo-e|mundo-2km|medida-mundos>/<sha256>.json`. Credenciais ficam em memória no runner, não entram no pedido, recibos ou logs. Nenhum objeto é excluído; não há sobrescrita de objetos existentes. O pedido atual usa o medidor novo fe7d6802, preservando todos os materiais da prova.
