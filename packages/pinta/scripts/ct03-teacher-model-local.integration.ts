@@ -87,7 +87,7 @@ test('retoma documento local integral após sair com upload pendente e permite r
   expect(reopened.kind).toBe('conflict')
   if (reopened.kind !== 'conflict') throw Error('Missing explicit recovery choice')
   expect(reopened.reason).toBe('unavailable')
-  const continued = await reopened.useLocal(),
+  const continued = await reopened.continueLocal(),
     document = await readPintaLessonDocument(continued.json)
   if (!document.ok) throw Error(document.reason)
   expect(await pintaLessonDocumentFingerprint(document)).toBe(
@@ -110,7 +110,7 @@ test('escolher modelo preserva o desenho local completo no mesmo backup transaci
   })
   if (open.kind !== 'conflict') throw Error('Missing conflict')
   expect(await a.port.captureRecovery()).toBeNull()
-  const model = await open.useModel(),
+  const model = await open.selectModel(),
     backup = await a.port.captureRecovery()
   expect(model.hasRecovery).toBe(true)
   expect(backup).not.toBeNull()
@@ -144,7 +144,7 @@ test('outra aba que altera o documento impede a troca de um conflito antigo', as
     { rootId: f.first.document.root.id, assets: f.first.document.assets },
     current.basis,
   )
-  await expect(open.useModel()).rejects.toThrow()
+  await expect(open.selectModel()).rejects.toThrow()
   expect(await a.port.captureRecovery()).toBeNull()
   const kept = await a.port.capture()
   if (!kept) throw Error('Missing preserved peer winner')
@@ -167,7 +167,7 @@ test('mesmo progresso com nome de peça diferente continua sendo conflito de doc
   expect(open.kind).toBe('conflict')
   if (open.kind !== 'conflict') throw Error('Missing full-document conflict')
   expect(open.reason).toBe('different')
-  const local = await open.useLocal(),
+  const local = await open.continueLocal(),
     decoded = await readPintaLessonDocument(local.json)
   if (!decoded.ok) throw Error(decoded.reason)
   expect(decoded.assets.map((asset) => asset.name)).toEqual(

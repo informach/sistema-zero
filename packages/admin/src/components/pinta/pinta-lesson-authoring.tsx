@@ -299,7 +299,7 @@ export function PintaLessonAuthoring<T extends { kind: string }>(props: Props<T>
     setChoosing(true)
     setLoadError('')
     try {
-      const value = await (kind === 'local' ? local.useLocal() : local.useModel())
+      const value = await (kind === 'local' ? local.continueLocal() : local.selectModel())
       if (identity.current === selected) setPrepared({ identity: selected, value })
     } catch (error) {
       if (identity.current === selected)

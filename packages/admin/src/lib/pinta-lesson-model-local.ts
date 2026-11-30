@@ -29,8 +29,8 @@ export type PintaModelLocalOpen =
       kind: 'conflict'
       reason: 'different' | 'unavailable'
       localJSON: string
-      useLocal(): Promise<PintaModelLocalReady>
-      useModel(): Promise<PintaModelLocalReady>
+      continueLocal(): Promise<PintaModelLocalReady>
+      selectModel(): Promise<PintaModelLocalReady>
     }
 
 /** One existing IndexedDB root/CAS/recovery authority; a different local drawing is never silently replaced. */
@@ -99,7 +99,7 @@ export async function preparePintaModelLocal(options: {
     return { kind: 'ready', json: confirmed.json, store, hasRecovery: !!recovery }
   }
   const file = await canonicalFile(local)
-  const useLocal = async (): Promise<PintaModelLocalReady> => {
+  const continueLocal = async (): Promise<PintaModelLocalReady> => {
     await owned(() => port.confirm(local.basis))
     return { kind: 'ready', json: file.json, store, hasRecovery: !!recovery }
   }
@@ -111,8 +111,8 @@ export async function preparePintaModelLocal(options: {
     current()
     reason = 'unavailable'
   }
-  if (incoming?.identity === file.identity) return useLocal()
-  const useModel = async (): Promise<PintaModelLocalReady> => {
+  if (incoming?.identity === file.identity) return continueLocal()
+  const selectModel = async (): Promise<PintaModelLocalReady> => {
     const document = incoming ?? (await canonicalFile(await loadModel()))
     const currentRecovery = await owned(() => port.captureRecovery())
     await owned(() =>
@@ -125,6 +125,6 @@ export async function preparePintaModelLocal(options: {
     options.replaceIfUnchangedFrom &&
     canonicalJson(JSON.parse(options.replaceIfUnchangedFrom)) === file.identity
   )
-    return useModel()
-  return { kind: 'conflict', reason, localJSON: file.json, useLocal, useModel }
+    return selectModel()
+  return { kind: 'conflict', reason, localJSON: file.json, continueLocal, selectModel }
 }
