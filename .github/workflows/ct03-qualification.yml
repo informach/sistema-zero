@@ -57,6 +57,9 @@ jobs:
       - name: Tipos do Kids
         if: success() || failure()
         run: bun run --cwd packages/community-kids typecheck 2>&1 | tee .cache/ct03/types-kids.log
+      - name: Tipos do Admin
+        if: success() || failure()
+        run: bun run --cwd packages/admin typecheck 2>&1 | tee .cache/ct03/types-admin.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
