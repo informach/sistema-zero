@@ -18,6 +18,7 @@ import {
 } from '@sistemazero/core/creations'
 import type { PintaCausalIntent, PintaCausalResult } from '@sistemazero/core/creations/pinta-causal'
 import { createStore, getMany, keys } from 'idb-keyval'
+import { readPintaLessonDocument } from '../assets/lesson'
 import { pintaValuesEqual } from '../core/assetEquality'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
 import {
@@ -45,6 +46,7 @@ import {
 import { sceneMapClosure } from '../core/sceneMapClosure'
 import { assetFromJson, assetToJson } from '../export/assetJson'
 import { GalleryBackupSizeCache, MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
+import { pintaWorkshopAssetToJson } from '../export/workshopDocument'
 import {
   type AssetRecordSelection,
   withAssetTransaction,
@@ -52,8 +54,6 @@ import {
 } from './assetAuthorityDb'
 import type { PintaEditorWriteContext } from './editorStore'
 import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
-import { readPintaLessonDocument } from '../assets/lesson'
-import { pintaWorkshopAssetToJson } from '../export/workshopDocument'
 import {
   applyAssetTransitions,
   checkLocalBudget,
@@ -1263,13 +1263,18 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
     ? createPintaLessonLocalPort<Asset>({
         async decodeDocument(json) {
           const parsed = await readPintaLessonDocument(json)
-          if (!parsed.ok) throw new PintaLocalStorageError('O documento da aula é incompatível ou está incompleto.')
+          if (!parsed.ok)
+            throw new PintaLocalStorageError(
+              'O documento da aula é incompatível ou está incompleto.',
+            )
           const assets: Asset[] = []
           for (const asset of parsed.assets) {
             const encoded = pintaWorkshopAssetToJson(asset)
             const admitted = encoded ? format.decodeCandidate(encoded) : null
             if (!admitted || !pintaValuesEqual(admitted, asset))
-              throw new PintaLocalStorageError('Atualize a página para abrir o documento inteiro desta aula.')
+              throw new PintaLocalStorageError(
+                'Atualize a página para abrir o documento inteiro desta aula.',
+              )
             assets.push(admitted)
           }
           return { rootId: parsed.root.id, assets }

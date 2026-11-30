@@ -12,8 +12,8 @@ import {
   pintaWriteFormatVersion,
 } from '@sistemazero/core/creations'
 import {
-  type PintaAsset,
   isLegacyWorkshopAsset,
+  type PintaAsset,
   pintaAssetFromWire,
   pintaAssetSchema,
   pintaAssetToWire,

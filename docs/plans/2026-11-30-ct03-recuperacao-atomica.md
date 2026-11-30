@@ -39,3 +39,5 @@ Conectar a porta ao produtor e ao host, removendo a compensação entre bancos. 
 Estado: porta implementada com Blob do envelope completo e troca na transação existente, ainda sem qualificação nem integração do host. Provas adicionadas para troca/reabertura, mesmos IDs, falhas de gravação, CAS em ativo/dependência/recuperação, versão futura/corte/tamanho e teto do escritor. A interface continua sem ativação.
 
 Reconhecer conteúdo integralmente igual é um no-op: não troca a raiz, não substitui a outra versão e não invalida bases observadas. A prova verifica que uma seleção feita antes desse reconhecimento ainda pode ser trocada.
+
+Primeira rodada 697ec64bf / 46343179317: 25 casos passaram e 11 provas novas pararam em comparação textual de JSON (ordem de kind/name), antes de concluir seus percursos. Os campos/arrays serão comparados integralmente como JSON; ordem de propriedades do objeto não é conteúdo autoral. O caso da dependência concorrente e o teto do escritor passaram. Formatação remota aplicada. Nova rodada integral obrigatória; ainda não há aceite da recuperação.

@@ -1,14 +1,20 @@
+import { MAX_PINTA_LESSON_DOCUMENT_BYTES, writePintaLessonDocument } from '../assets/lesson'
 import { pintaValuesEqual } from '../core/assetEquality'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
 import { PintaLocalStorageError } from '../core/localStorageErrors'
 import { collectAssetBundle } from '../export/assetJson'
-import { MAX_PINTA_LESSON_DOCUMENT_BYTES, writePintaLessonDocument } from '../assets/lesson'
 import type { LocalAssetTransition, LocalSnapshot } from './localAssetAuthority'
 
 export const PINTA_LESSON_ROOT_KEY = 'pinta:local:lesson-root'
 export const PINTA_LESSON_RECOVERY_KEY = 'pinta:local:lesson-recovery'
-interface RecoveryRecord { version: 1; revision: string; file: Blob }
-export interface PintaLessonRecoveryBasis { readonly token: string }
+interface RecoveryRecord {
+  version: 1
+  revision: string
+  file: Blob
+}
+export interface PintaLessonRecoveryBasis {
+  readonly token: string
+}
 export interface PintaLessonRecoverySnapshot<Asset extends PintaWorkshopAsset>
   extends PintaLessonLocalDocument<Asset> {
   root: Asset
@@ -42,8 +48,14 @@ export interface PintaLessonLocalPort<Asset extends PintaWorkshopAsset> {
   ): Promise<PintaLessonLocalSnapshot<Asset>>
   captureRecovery(): Promise<PintaLessonRecoverySnapshot<Asset> | null>
   rememberRecovery(json: string, basis: PintaLessonLocalBasis): Promise<void>
-  replaceRemembering(json: string, basis: PintaLessonLocalBasis): Promise<PintaLessonLocalSnapshot<Asset>>
-  swapRecovery(basis: PintaLessonLocalBasis, recovery: PintaLessonRecoveryBasis): Promise<PintaLessonLocalSnapshot<Asset>>
+  replaceRemembering(
+    json: string,
+    basis: PintaLessonLocalBasis,
+  ): Promise<PintaLessonLocalSnapshot<Asset>>
+  swapRecovery(
+    basis: PintaLessonLocalBasis,
+    recovery: PintaLessonRecoveryBasis,
+  ): Promise<PintaLessonLocalSnapshot<Asset>>
 }
 interface Commit<Asset extends PintaWorkshopAsset, Value> {
   value: Value
@@ -67,10 +79,23 @@ const validId = (value: unknown): value is string =>
 function recoveryRecord(records: ReadonlyMap<string, unknown>): RecoveryRecord | null {
   const raw = records.get(PINTA_LESSON_RECOVERY_KEY)
   if (raw === undefined) return null
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw) || Object.keys(raw).length !== 3 ||
-    !('version' in raw) || raw.version !== 1 || !('revision' in raw) || !validId(raw.revision) ||
-    !('file' in raw) || !(raw.file instanceof Blob) || !raw.file.size || raw.file.size > MAX_PINTA_LESSON_DOCUMENT_BYTES)
-    throw new PintaLocalStorageError('Não consegui conferir a outra versão desta aula. Seus dados foram mantidos.')
+  if (
+    !raw ||
+    typeof raw !== 'object' ||
+    Array.isArray(raw) ||
+    Object.keys(raw).length !== 3 ||
+    !('version' in raw) ||
+    raw.version !== 1 ||
+    !('revision' in raw) ||
+    !validId(raw.revision) ||
+    !('file' in raw) ||
+    !(raw.file instanceof Blob) ||
+    !raw.file.size ||
+    raw.file.size > MAX_PINTA_LESSON_DOCUMENT_BYTES
+  )
+    throw new PintaLocalStorageError(
+      'Não consegui conferir a outra versão desta aula. Seus dados foram mantidos.',
+    )
   return { version: 1, revision: raw.revision, file: raw.file }
 }
 function mark(records: ReadonlyMap<string, unknown>): RootMark | null {
@@ -114,10 +139,16 @@ function detach<Asset extends PintaWorkshopAsset>(document: PintaLessonLocalDocu
     throw new PintaLocalStorageError('O documento inclui desenhos fora desta atividade.')
   return { rootId: document.rootId, assets }
 }
-function sameDocument<Asset extends PintaWorkshopAsset>(a: PintaLessonLocalDocument<Asset>, b: PintaLessonLocalDocument<Asset>) {
+function sameDocument<Asset extends PintaWorkshopAsset>(
+  a: PintaLessonLocalDocument<Asset>,
+  b: PintaLessonLocalDocument<Asset>,
+) {
   const byId = new Map(b.assets.map((asset) => [asset.id, asset]))
-  return a.rootId === b.rootId && a.assets.length === b.assets.length &&
+  return (
+    a.rootId === b.rootId &&
+    a.assets.length === b.assets.length &&
     a.assets.every((asset) => pintaValuesEqual(asset, byId.get(asset.id)))
+  )
 }
 export class PintaLessonDocumentConflictError extends PintaLocalStorageError {
   constructor() {
@@ -135,7 +166,10 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
     members: { id: string; revision: string | null; legacy?: Asset }[]
   }
   const observed = new WeakMap<PintaLessonLocalBasis, Observation>()
-  const recoveryObserved = new WeakMap<PintaLessonRecoveryBasis, { revision: string; json: string }>()
+  const recoveryObserved = new WeakMap<
+    PintaLessonRecoveryBasis,
+    { revision: string; json: string }
+  >()
   const capture = (records: ReadonlyMap<string, unknown>, snapshot: LocalSnapshot<Asset>) => {
     const root = mark(records)
     if (!root) return null
@@ -223,56 +257,91 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
       changedIds: [...new Set([document.rootId, ...writes.map((change) => change.id)])],
     }
   }
-  const assertBasis = (records: Map<string, unknown>, snapshot: LocalSnapshot<Asset>, basis: PintaLessonLocalBasis) => {
-    const base = observed.get(basis), current = mark(records)
-    if (!base || !current || current.revision !== base.root.revision || current.rootId !== base.root.rootId)
+  const assertBasis = (
+    records: Map<string, unknown>,
+    snapshot: LocalSnapshot<Asset>,
+    basis: PintaLessonLocalBasis,
+  ) => {
+    const base = observed.get(basis),
+      current = mark(records)
+    if (
+      !base ||
+      !current ||
+      current.revision !== base.root.revision ||
+      current.rootId !== base.root.rootId
+    )
       throw new PintaLessonDocumentConflictError()
-    const members = closure(current.rootId, snapshot.assets).assets, ids = new Set(members.map((asset) => asset.id))
-    if (members.length !== base.members.length || base.members.some(({ id, revision, legacy }) =>
-      !ids.has(id) || (snapshot.documents.get(id)?.revision ?? null) !== revision ||
-      (legacy !== undefined && !pintaValuesEqual(snapshot.assets.get(id), legacy))))
+    const members = closure(current.rootId, snapshot.assets).assets,
+      ids = new Set(members.map((asset) => asset.id))
+    if (
+      members.length !== base.members.length ||
+      base.members.some(
+        ({ id, revision, legacy }) =>
+          !ids.has(id) ||
+          (snapshot.documents.get(id)?.revision ?? null) !== revision ||
+          (legacy !== undefined && !pintaValuesEqual(snapshot.assets.get(id), legacy)),
+      )
+    )
       throw new PintaLessonDocumentConflictError()
     const active = capture(records, snapshot)
     if (!active) throw new PintaLessonDocumentConflictError()
     return active
   }
-  const observe = (basis: PintaLessonLocalBasis) => io.transact((records, snapshot) => ({
-    value: { active: assertBasis(records, snapshot, basis), recovery: recoveryRecord(records) }, snapshot, changedIds: [],
-  }))
+  const observe = (basis: PintaLessonLocalBasis) =>
+    io.transact((records, snapshot) => ({
+      value: { active: assertBasis(records, snapshot, basis), recovery: recoveryRecord(records) },
+      snapshot,
+      changedIds: [],
+    }))
   const decodeRecovery = async (record: RecoveryRecord) => {
     const json = await record.file.text()
     const document = detach(await io.decodeDocument(json))
     const root = document.assets.find((asset) => asset.id === document.rootId)
-    if (!root) throw new PintaLocalStorageError('A outra versão está incompleta. Seus dados foram mantidos.')
+    if (!root)
+      throw new PintaLocalStorageError('A outra versão está incompleta. Seus dados foram mantidos.')
     return { ...document, root, json }
   }
   const assertRecovery = (records: Map<string, unknown>, expected: RecoveryRecord | null) => {
     if ((recoveryRecord(records)?.revision ?? null) !== (expected?.revision ?? null))
       throw new PintaLessonDocumentConflictError()
   }
-  const remember = async (json: string, basis: PintaLessonLocalBasis, replace: boolean, requiredRevision?: string) => {
+  const remember = async (
+    json: string,
+    basis: PintaLessonLocalBasis,
+    replace: boolean,
+    requiredRevision?: string,
+  ) => {
     const before = await observe(basis)
     if (requiredRevision !== undefined && before.recovery?.revision !== requiredRevision)
       throw new PintaLessonDocumentConflictError()
     // Do not overwrite an unreadable/future recovery position, even when the active document is valid.
     const priorRecovery = before.recovery ? await decodeRecovery(before.recovery) : null
     const incoming = detach(await io.decodeDocument(json))
-    if ((replace && sameDocument(before.active, incoming)) || (!replace && priorRecovery && sameDocument(priorRecovery, incoming)))
+    if (
+      (replace && sameDocument(before.active, incoming)) ||
+      (!replace && priorRecovery && sameDocument(priorRecovery, incoming))
+    )
       return io.transact((records, snapshot) => {
         const active = assertBasis(records, snapshot, basis)
         assertRecovery(records, before.recovery)
         return { value: active, snapshot, changedIds: [] }
       })
-    const outgoing = replace ? await writePintaLessonDocument(before.active.root, before.active.assets) : null
+    const outgoing = replace
+      ? await writePintaLessonDocument(before.active.root, before.active.assets)
+      : null
     if (replace && !outgoing?.ok)
       throw new PintaLocalStorageError('Não consegui preservar o desenho inteiro antes da troca.')
-    const file = new Blob([replace && outgoing?.ok ? outgoing.json : json], { type: 'application/json' })
+    const file = new Blob([replace && outgoing?.ok ? outgoing.json : json], {
+      type: 'application/json',
+    })
     if (file.size > MAX_PINTA_LESSON_DOCUMENT_BYTES)
       throw new PintaLocalStorageError('A outra versão passou do tamanho que este aparelho aceita.')
     return io.transact((records, snapshot) => {
       const active = assertBasis(records, snapshot, basis)
       assertRecovery(records, before.recovery)
-      const result = replace ? write(records, snapshot, incoming) : { value: active, snapshot, changedIds: [active.rootId] }
+      const result = replace
+        ? write(records, snapshot, incoming)
+        : { value: active, snapshot, changedIds: [active.rootId] }
       records.set(PINTA_LESSON_RECOVERY_KEY, { version: 1, revision: crypto.randomUUID(), file })
       return result
     })
@@ -312,14 +381,20 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
       })
     },
     async captureRecovery() {
-      const record = await io.transact((records, snapshot) => ({ value: recoveryRecord(records), snapshot, changedIds: [] }))
+      const record = await io.transact((records, snapshot) => ({
+        value: recoveryRecord(records),
+        snapshot,
+        changedIds: [],
+      }))
       if (!record) return null
       const document = await decodeRecovery(record)
       const basis = { token: crypto.randomUUID() }
       recoveryObserved.set(basis, { revision: record.revision, json: document.json })
       return { ...document, basis }
     },
-    async rememberRecovery(json, basis) { await remember(json, basis, false) },
+    async rememberRecovery(json, basis) {
+      await remember(json, basis, false)
+    },
     replaceRemembering: (json, basis) => remember(json, basis, true),
     async swapRecovery(basis, recovery) {
       const known = recoveryObserved.get(recovery)
