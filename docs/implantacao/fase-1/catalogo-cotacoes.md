@@ -33,3 +33,6 @@ Todas exigem token configurado, inclusive em desenvolvimento. Escrita administra
 `FAMILY_CHECKOUT_TERMS_VERSION` é obrigatório ao habilitar o comércio familiar, junto ao token interno. `FAMILY_QUOTE_TTL_SECONDS` aceita 1–3600, padrão 900. Os nomes foram declarados na governança Railway; nenhum valor de produção foi alterado. O CI passa a exigir a prova SQL de Catalog, além dos seis serviços anteriores.
 
 Prova atual: 18 cenários SQL/HTTP reais, com 65 verificações, e regressão HTTP do catálogo de 67 cenários/185 verificações. A revisão independente identificou a associação indevida de duas cotações ao mesmo pedido: reprodução falhou como esperado e o cenário concorrente passou após a correção. Homologação global, aceites operacionais e os demais fluxos da fase 1 permanecem abertos.
+
+
+A cotação também congela `FamilyOfferBenefits` por componente. A projeção vem da revisão persistida no Catalog; consumidores não consultam o catálogo corrente para reconstruir o que foi aceito. As capacidades de plano, extra e biblioteca são separadas e expressas por unidade de licença. A prova SQL verifica que duas unidades de biblioteca continuam declarando dois perfis por licença, sem ampliar a capacidade da base.

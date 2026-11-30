@@ -28,12 +28,15 @@ function component(): ComponentInput {
       acceptanceRecordRef: randomUUID(),
       acceptedAt,
     },
-    resources: [
-      { kind: 'journey', audience: 'kids' },
-      { kind: 'arquipelago', worldRef: 'vagalume' },
-    ],
-    actions: ['start', 'continue', 'read', 'execute'],
-    profileCapacity: 2,
+    delivery: {
+      kind: 'resource_access',
+      resources: [
+        { kind: 'journey', audience: 'kids' },
+        { kind: 'arquipelago', worldRef: 'vagalume' },
+      ],
+      actions: ['start', 'continue', 'read', 'execute'],
+      profileCapacity: 2,
+    },
     acquisition: { kind: 'new_license', startsOn: 'financing_confirmed' },
     duration: { kind: 'calendar_months', months: 12 },
     occurrencePriceAllocations: [],
@@ -98,6 +101,21 @@ function purchase(components: ComponentInput[] = [component()]): PurchaseInput {
     acceptedAt,
     buyerRecordRef: randomUUID(),
     fiscalRecipientRecordRef: randomUUID(),
+  }
+}
+
+function extension(baseId: string, profileId = randomUUID()): ComponentInput {
+  return {
+    ...component(),
+    description: 'Perfil adicional',
+    grossCents: 47880,
+    netCents: 47880,
+    delivery: {
+      kind: 'family_profile_extension',
+      parent: { kind: 'purchase_component', componentId: baseId },
+      additionalProfiles: 1,
+      allocation: { kind: 'selected_profiles', profileIds: [profileId] },
+    },
   }
 }
 
@@ -177,7 +195,10 @@ describe('snapshot comercial V2 imutável por componente', () => {
     const parsed = PurchasedOfferSnapshotV2Schema.parse(input)
     expect(parsed.pricingMode).toBe('one_time')
     expect(parsed.components[0]?.autoRenew).toBe(false)
-    expect(parsed.components[0]?.profileCapacity).toBe(2)
+    expect(parsed.components[0]?.delivery).toMatchObject({
+      kind: 'resource_access',
+      profileCapacity: 2,
+    })
     const item = parsed.components[0]
     if (!item) throw new Error('Componente ausente.')
     expect(Reflect.set(parsed, 'saleTotalCents', 1)).toBe(false)
@@ -349,13 +370,187 @@ describe('snapshot comercial V2 imutável por componente', () => {
       expect(
         PurchasedOfferComponentSchema.safeParse({
           ...item,
-          resources: [{ kind: 'profile_native', profileId: randomUUID(), feature }],
+          delivery: {
+            kind: 'resource_access',
+            resources: [{ kind: 'profile_native', profileId: randomUUID(), feature }],
+            actions: ['read'],
+            profileCapacity: 2,
+          },
         }).success,
       ).toBe(false)
     expect(
       PurchasedOfferComponentSchema.safeParse({
         ...item,
-        resources: [{ kind: 'created_work', workId: randomUUID(), tool: 'studio' }],
+        delivery: {
+          kind: 'resource_access',
+          resources: [{ kind: 'created_work', workId: randomUUID(), tool: 'studio' }],
+          actions: ['edit'],
+          profileCapacity: 2,
+        },
+      }).success,
+    ).toBe(false)
+  })
+
+  test('perfil extra é capacidade ligada ao plano, sem recurso comercial fictício', () => {
+    const base = component()
+    const extra = extension(base.id)
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([base, extra])).success).toBe(true)
+  })
+
+  test('extra não usa biblioteca, referência ausente ou si próprio como plano familiar', () => {
+    const base = component(),
+      extra = extension(base.id)
+    const library: ComponentInput = {
+      ...base,
+      delivery: {
+        kind: 'resource_access',
+        resources: [
+          { kind: 'activity_library', libraryId: randomUUID(), catalogAudience: 'family' },
+        ],
+        actions: ['read'],
+        profileCapacity: 2,
+      },
+    }
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([library, extra])).success).toBe(false)
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([extra])).success).toBe(false)
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([extension(extra.id)])).success).toBe(
+      false,
+    )
+  })
+
+  test('extra não cobra o mesmo perfil duas vezes nem esconde quantidade adicional', () => {
+    const base = component(),
+      profileId = randomUUID()
+    const left = extension(base.id, profileId),
+      right = extension(base.id, profileId)
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([base, left, right])).success).toBe(
+      false,
+    )
+    const invalid: ComponentInput = {
+      ...left,
+      delivery: {
+        kind: 'family_profile_extension',
+        parent: { kind: 'purchase_component', componentId: base.id },
+        additionalProfiles: 2,
+        allocation: { kind: 'selected_profiles', profileIds: [profileId, randomUUID()] },
+      },
+    }
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([base, invalid])).success).toBe(false)
+    expect(
+      PurchasedOfferComponentSchema.safeParse({
+        ...invalid,
+        delivery: {
+          ...invalid.delivery,
+          allocation: { kind: 'selected_profiles', profileIds: [profileId, profileId] },
+        },
+      }).success,
+    ).toBe(false)
+  })
+
+  test('extra acompanha acordo e calendário da compra, sem aniversário independente', () => {
+    const base = component(),
+      extra = extension(base.id)
+    expect(
+      PurchasedOfferSnapshotV2Schema.safeParse(
+        purchase([base, { ...extra, duration: { kind: 'calendar_months', months: 6 } }]),
+      ).success,
+    ).toBe(false)
+    const agreementId = randomUUID()
+    const monthly: ComponentInput = {
+      ...base,
+      duration: { kind: 'billing_cycle', intervalMonths: 1 },
+      billingAgreementRef: agreementId,
+      autoRenew: true,
+    }
+    const monthlyExtra: ComponentInput = {
+      ...extra,
+      duration: monthly.duration,
+      billingAgreementRef: agreementId,
+      autoRenew: true,
+    }
+    expect(
+      PurchasedOfferSnapshotV2Schema.safeParse(purchase([monthly, monthlyExtra])).success,
+    ).toBe(true)
+    expect(
+      PurchasedOfferSnapshotV2Schema.safeParse(
+        purchase([monthly, { ...monthlyExtra, billingAgreementRef: randomUUID() }]),
+      ).success,
+    ).toBe(false)
+    const period = {
+      acquiredStartsAt: '2026-12-01T00:00:00.000Z',
+      acquiredEndsAt: '2027-12-01T00:00:00.000Z',
+    }
+    const renewing: ComponentInput = {
+      ...base,
+      acquisition: {
+        kind: 'renew_license',
+        targetLicenseId: randomUUID(),
+        expectedLicenseVersion: 1,
+        ...period,
+      },
+    }
+    const renewingExtra: ComponentInput = {
+      ...extra,
+      acquisition: {
+        kind: 'renew_license',
+        targetLicenseId: randomUUID(),
+        expectedLicenseVersion: 3,
+        ...period,
+      },
+    }
+    expect(
+      PurchasedOfferSnapshotV2Schema.safeParse(purchase([renewing, renewingExtra])).success,
+    ).toBe(true)
+  })
+
+  test('extensão de licença anterior exige referência e versão; servidor revalida a autoridade', () => {
+    const input = extension(randomUUID())
+    const extra: ComponentInput = {
+      ...input,
+      delivery: {
+        kind: 'family_profile_extension',
+        parent: {
+          kind: 'existing_family_license',
+          licenseId: randomUUID(),
+          expectedLicenseVersion: 1,
+        },
+        additionalProfiles: 1,
+        allocation: { kind: 'selected_profiles', profileIds: [randomUUID()] },
+      },
+    }
+    expect(PurchasedOfferSnapshotV2Schema.safeParse(purchase([extra])).success).toBe(true)
+    expect(
+      PurchasedOfferComponentSchema.safeParse({
+        ...extra,
+        delivery: {
+          ...extra.delivery,
+          parent: {
+            kind: 'existing_family_license',
+            licenseId: randomUUID(),
+            expectedLicenseVersion: 0,
+          },
+        },
+      }).success,
+    ).toBe(false)
+  })
+
+  test('financeiro do extra pode preceder perfil: capacidade paga fica pendente de escolha', () => {
+    const base = component(),
+      input = extension(base.id)
+    if (input.delivery.kind !== 'family_profile_extension') throw new Error('Extensão ausente.')
+    const pending: ComponentInput = {
+      ...input,
+      delivery: { ...input.delivery, allocation: { kind: 'pending_selection' } },
+    }
+    const snapshot = PurchasedOfferSnapshotV2Schema.parse(purchase([base, pending]))
+    expect(snapshot.components[1]?.delivery).toMatchObject({
+      additionalProfiles: 1,
+      allocation: { kind: 'pending_selection' },
+    })
+    expect(
+      PurchasedOfferComponentSchema.safeParse({
+        ...pending,
+        delivery: { ...pending.delivery, additionalProfiles: 0 },
       }).success,
     ).toBe(false)
   })

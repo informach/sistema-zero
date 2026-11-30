@@ -63,6 +63,16 @@
           "corrected": 2,
           "regressionRed": "6pass/2fail",
           "regressionGreen": "8pass/0fail/40asserts"
+        },
+        {
+          "kind": "purchased_delivery_capacity_contract",
+          "path": "packages/core/src/family-commerce/purchased-offer.ts",
+          "passed": 14,
+          "failed": 0,
+          "assertions": 56,
+          "scope": "Entrega discriminada, referência ao plano, quantidade adquirida separada da seleção tardia; não conclui P1-05.",
+          "red": "0pass/1fail: perfil adicional exigia recurso fictício",
+          "independentReview": "P2 de compra antes de existir perfil corrigido com seleção pendente."
         }
       ],
       "limitations": [
@@ -336,6 +346,14 @@
         {
           "kind": "typed_clock_test_latches",
           "scope": "CI apontou inferência ()=>never nas barreiras; anotação explícita ()=>void, sem casts ou alteração da lógica. Regressão focada SQL1pass/4asserts."
+        },
+        {
+          "kind": "quoted_benefits_contract",
+          "path": "packages/core/src/family-commerce/benefits.ts",
+          "scope": "Benefícios da revisão congelados na cotação por unidade de licença; capacidades separadas.",
+          "focusedCore": "2pass/0fail/11asserts",
+          "catalogSource": "5pass/0fail/52asserts",
+          "catalogSql": "18pass/0fail/68asserts"
         }
       ],
       "limitations": [

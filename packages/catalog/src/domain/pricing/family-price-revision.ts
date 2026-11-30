@@ -171,6 +171,7 @@ export function buildFamilyQuote(
       pricingMode: draft.pricingMode,
       billingIntervalMonths: draft.billingIntervalMonths,
       accessPolicy: draft.accessPolicy,
+      benefits: draft.benefits,
       terms: revision.terms,
       guaranteeDays: revision.guaranteeDays,
       paymentMethods: draft.pricingMode === 'subscription' ? ['card'] : ['pix', 'card'],

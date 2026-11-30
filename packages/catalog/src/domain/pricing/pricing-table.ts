@@ -4,7 +4,11 @@ import {
   Sha256Schema,
   VersionSchema,
 } from '@sistemazero/core/contracts'
-import { type PriceSchedule, PriceScheduleSchema } from '@sistemazero/core/family-commerce'
+import {
+  FamilyOfferBenefitsSchema,
+  type PriceSchedule,
+  PriceScheduleSchema,
+} from '@sistemazero/core/family-commerce'
 import { sha256Hex } from '@sistemazero/core/security'
 import { z } from 'zod'
 import source from './family-pricing.source.json'
@@ -51,20 +55,7 @@ export const FamilyPricingSourceSchema = z.object({
 })
 export type FamilyPricingSource = z.infer<typeof FamilyPricingSourceSchema>
 
-const capacity = z.number().int().min(0).max(100_000)
-export const FamilyDraftBenefitsSchema = z
-  .strictObject({
-    familyProfileCapacity: capacity,
-    libraryProfileCapacity: capacity,
-    additionalProfileCapacity: capacity,
-    journey: z.boolean(),
-    globalCommunity: z.boolean(),
-    freeTools: z.boolean(),
-    game: z.boolean(),
-    library: z.enum(['school', 'autonomy_coexistence']).nullable(),
-    includesNewLibraryPublications: z.boolean(),
-  })
-  .readonly()
+export const FamilyDraftBenefitsSchema = FamilyOfferBenefitsSchema
 export type FamilyDraftBenefits = z.infer<typeof FamilyDraftBenefitsSchema>
 export const FamilyDraftOfferSchema = z
   .strictObject({

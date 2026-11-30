@@ -74,6 +74,65 @@ const duration = z
   ])
   .readonly()
 
+/** A capacidade extra referencia uma licença familiar; nunca inventa recursos para concedê-la. */
+export const PurchasedComponentDeliverySchema = z.discriminatedUnion('kind', [
+  z
+    .strictObject({
+      kind: z.literal('resource_access'),
+      resources: z.array(commercialResource.readonly()).min(1).max(1_000).readonly(),
+      actions: z.array(AccessActionSchema).min(1).max(ACCESS_ACTIONS.length).readonly(),
+      profileCapacity: positive.nullable(),
+    })
+    .superRefine((delivery, ctx) => {
+      if (new Set(delivery.actions).size !== delivery.actions.length)
+        ctx.addIssue({ code: 'custom', path: ['actions'], message: 'Ação repetida.' })
+      if (
+        new Set(delivery.resources.map((resource) => JSON.stringify(resource))).size !==
+        delivery.resources.length
+      )
+        ctx.addIssue({ code: 'custom', path: ['resources'], message: 'Recurso repetido.' })
+    })
+    .readonly(),
+  z
+    .strictObject({
+      kind: z.literal('family_profile_extension'),
+      parent: z
+        .discriminatedUnion('kind', [
+          z.strictObject({ kind: z.literal('purchase_component'), componentId: id }),
+          z.strictObject({
+            kind: z.literal('existing_family_license'),
+            licenseId: id,
+            expectedLicenseVersion: VersionSchema,
+          }),
+        ])
+        .readonly(),
+      additionalProfiles: positive,
+      allocation: z
+        .discriminatedUnion('kind', [
+          z.strictObject({ kind: z.literal('pending_selection') }),
+          z.strictObject({
+            kind: z.literal('selected_profiles'),
+            profileIds: z.array(id).min(1).max(1_000).readonly(),
+          }),
+        ])
+        .readonly(),
+    })
+    .superRefine((delivery, ctx) => {
+      if (
+        delivery.allocation.kind === 'selected_profiles' &&
+        (delivery.allocation.profileIds.length !== delivery.additionalProfiles ||
+          new Set(delivery.allocation.profileIds).size !== delivery.allocation.profileIds.length)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['allocation'],
+          message: 'Alocação deve selecionar uma vez cada perfil adicional adquirido.',
+        })
+    })
+    .readonly(),
+])
+export type PurchasedComponentDelivery = z.infer<typeof PurchasedComponentDeliverySchema>
+
 export const PurchasedOfferComponentSchema = z
   .strictObject({
     id,
@@ -92,9 +151,7 @@ export const PurchasedOfferComponentSchema = z
         acceptedAt: InstantSchema,
       })
       .readonly(),
-    resources: z.array(commercialResource.readonly()).min(1).max(1_000).readonly(),
-    actions: z.array(AccessActionSchema).min(1).max(ACCESS_ACTIONS.length).readonly(),
-    profileCapacity: positive.nullable(),
+    delivery: PurchasedComponentDeliverySchema,
     acquisition,
     duration,
     occurrencePriceAllocations: z
@@ -118,13 +175,6 @@ export const PurchasedOfferComponentSchema = z
         path: ['netCents'],
         message: 'Desconto do componente divergente.',
       })
-    if (new Set(component.actions).size !== component.actions.length)
-      ctx.addIssue({ code: 'custom', path: ['actions'], message: 'Ação repetida.' })
-    if (
-      new Set(component.resources.map((resource) => JSON.stringify(resource))).size !==
-      component.resources.length
-    )
-      ctx.addIssue({ code: 'custom', path: ['resources'], message: 'Recurso repetido.' })
     if (
       component.autoRenew &&
       (component.duration.kind !== 'billing_cycle' || component.billingAgreementRef === null)
@@ -170,6 +220,15 @@ export const PurchasedOfferComponentSchema = z
         code: 'custom',
         path: ['acquisition'],
         message: 'Período adquirido ultrapassa o término coterminal.',
+      })
+    if (
+      component.delivery.kind === 'family_profile_extension' &&
+      component.duration.kind === 'workshop_occurrences'
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['delivery'],
+        message: 'Perfil extra não é ingresso de oficina.',
       })
     if (component.duration.kind === 'workshop_occurrences') {
       const allocations = component.occurrencePriceAllocations
@@ -303,6 +362,60 @@ export const PurchasedOfferSnapshotV2Schema = z
           message: 'Aceite de termos fora da contratação.',
         })
     }
+    const byComponent = new Map(snapshot.components.map((component) => [component.id, component]))
+    const extraProfiles = new Set<string>()
+    for (const [index, component] of snapshot.components.entries()) {
+      const delivery = component.delivery
+      if (delivery.kind !== 'family_profile_extension') continue
+      const line = quoteLines.get(component.id)
+      if (line?.billableQuantity !== delivery.additionalProfiles)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['components', index, 'delivery'],
+          message: 'Quantidade cobrada difere dos perfis adicionais.',
+        })
+      const selected =
+        delivery.allocation.kind === 'selected_profiles' ? delivery.allocation.profileIds : []
+      for (const profileId of selected) {
+        if (extraProfiles.has(profileId))
+          ctx.addIssue({
+            code: 'custom',
+            path: ['components', index, 'delivery'],
+            message: 'Mesmo perfil adicional cobrado duas vezes.',
+          })
+        extraProfiles.add(profileId)
+      }
+      if (delivery.parent.kind !== 'purchase_component') continue
+      const parent = byComponent.get(delivery.parent.componentId)
+      if (
+        !parent ||
+        parent.id === component.id ||
+        parent.delivery.kind !== 'resource_access' ||
+        parent.delivery.profileCapacity === null ||
+        !parent.delivery.resources.some(
+          (resource) => resource.kind === 'journey' && resource.audience === 'kids',
+        ) ||
+        parent.delivery.resources.some((resource) => resource.kind === 'activity_library')
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['components', index, 'delivery'],
+          message: 'Perfil extra exige plano familiar principal na contratação.',
+        })
+        continue
+      }
+      if (
+        JSON.stringify(component.duration) !== JSON.stringify(parent.duration) ||
+        component.billingAgreementRef !== parent.billingAgreementRef ||
+        component.autoRenew !== parent.autoRenew ||
+        !sameAcquisitionPeriod(component.acquisition, parent.acquisition)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['components', index, 'duration'],
+          message: 'Perfil extra acompanha o calendário e o acordo do plano principal.',
+        })
+    }
     const agreementIntervals = new Map<string, number>()
     for (const [index, component] of snapshot.components.entries()) {
       if (component.duration.kind !== 'billing_cycle' || component.billingAgreementRef === null)
@@ -334,3 +447,19 @@ export const PurchasedOfferSnapshotV2Schema = z
   })
   .readonly()
 export type PurchasedOfferSnapshotV2 = z.infer<typeof PurchasedOfferSnapshotV2Schema>
+
+function sameAcquisitionPeriod(
+  left: PurchasedOfferComponent['acquisition'],
+  right: PurchasedOfferComponent['acquisition'],
+): boolean {
+  if (left.kind === 'new_license' || right.kind === 'new_license') return left.kind === right.kind
+  const period = (
+    value: Exclude<PurchasedOfferComponent['acquisition'], { kind: 'new_license' }>,
+  ) =>
+    value.kind === 'scheduled_license'
+      ? [Date.parse(value.startsAt), Date.parse(value.endsAt)]
+      : [Date.parse(value.acquiredStartsAt), Date.parse(value.acquiredEndsAt)]
+  const [leftStart, leftEnd] = period(left),
+    [rightStart, rightEnd] = period(right)
+  return leftStart === rightStart && leftEnd === rightEnd
+}

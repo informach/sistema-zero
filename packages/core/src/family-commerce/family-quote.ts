@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
+import { FamilyOfferBenefitsSchema } from './benefits'
 import { PricingQuoteSnapshotSchema } from './pricing'
 
 export const CommercialTermsSchema = z
@@ -28,6 +29,7 @@ export const FamilyPricingQuoteSchema = z
             offerId: IdentityUuidSchema,
             offerRevision: VersionSchema,
             description: z.string().trim().min(1).max(500),
+            benefits: FamilyOfferBenefitsSchema,
             quantity: z.number().int().min(1).max(100_000),
             pricingMode: z.enum(['one_time', 'subscription']),
             billingIntervalMonths: z.literal(1).nullable(),

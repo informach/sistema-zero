@@ -1,0 +1,55 @@
+import { z } from 'zod'
+
+const capacity = z.number().int().min(0).max(100_000)
+
+/** Unidade por licença: quantidade comprada não altera silenciosamente sua cobertura. */
+export const FamilyOfferBenefitsSchema = z
+  .strictObject({
+    familyProfileCapacity: capacity,
+    libraryProfileCapacity: capacity,
+    additionalProfileCapacity: capacity,
+    journey: z.boolean(),
+    globalCommunity: z.boolean(),
+    freeTools: z.boolean(),
+    game: z.boolean(),
+    library: z.enum(['school', 'autonomy_coexistence']).nullable(),
+    includesNewLibraryPublications: z.boolean(),
+  })
+  .superRefine((benefits, ctx) => {
+    if (
+      (benefits.library === null) !== (benefits.libraryProfileCapacity === 0) ||
+      benefits.includesNewLibraryPublications !== (benefits.library !== null)
+    )
+      ctx.addIssue({ code: 'custom', message: 'Cobertura de biblioteca inconsistente.' })
+    if (
+      benefits.additionalProfileCapacity > 0 &&
+      (benefits.familyProfileCapacity > 0 ||
+        benefits.libraryProfileCapacity > 0 ||
+        benefits.journey ||
+        benefits.globalCommunity ||
+        benefits.freeTools ||
+        benefits.game ||
+        benefits.library !== null)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Perfil extra amplia o plano vinculado, sem vender outra licença.',
+      })
+    if (
+      benefits.library !== null &&
+      (benefits.familyProfileCapacity > 0 ||
+        benefits.additionalProfileCapacity > 0 ||
+        benefits.journey ||
+        benefits.globalCommunity ||
+        benefits.freeTools ||
+        benefits.game)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Biblioteca tem cobertura independente do plano familiar.',
+      })
+    if (benefits.familyProfileCapacity > 0 && !benefits.journey)
+      ctx.addIssue({ code: 'custom', message: 'Plano familiar exige a Jornada.' })
+  })
+  .readonly()
+export type FamilyOfferBenefits = z.infer<typeof FamilyOfferBenefitsSchema>

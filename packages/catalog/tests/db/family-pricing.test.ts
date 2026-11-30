@@ -253,10 +253,21 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
       pricingMode: 'one_time',
       billingIntervalMonths: null,
       accessPolicy: { mode: 'fixed', months: 12 },
+      benefits: {
+        familyProfileCapacity: 2,
+        additionalProfileCapacity: 0,
+        libraryProfileCapacity: 0,
+        journey: true,
+        game: true,
+        freeTools: true,
+      },
       terms,
       paymentMethods: ['pix', 'card'],
       installmentsMax: 1,
     })
+    const benefits = quote.components[0]?.benefits
+    if (!benefits) throw new Error('Benefícios ausentes.')
+    expect(Reflect.set(benefits, 'game', false)).toBe(false)
     expect(await repository.quote(command, new Date(now.getTime() + 1_000))).toEqual(quote)
     const result = await claimEnabled(
       {
@@ -287,6 +298,21 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     expect(quote.snapshot.lines.reduce((sum, line) => sum + line.newMoneyCents, 0)).toBe(
       quote.snapshot.newMoneyChargedCents,
     )
+    expect(
+      quote.components.find((component) => component.offerId === extra.offerId)?.benefits,
+    ).toMatchObject({
+      familyProfileCapacity: 0,
+      additionalProfileCapacity: 1,
+      libraryProfileCapacity: 0,
+    })
+    expect(
+      quote.components.find((component) => component.offerId === library.offerId)?.benefits,
+    ).toMatchObject({
+      familyProfileCapacity: 0,
+      additionalProfileCapacity: 0,
+      libraryProfileCapacity: 2,
+      includesNewLibraryPublications: true,
+    })
     expect(extra.revision.draft.schedule.unit).toBe('additional_profile')
     expect(library.revision.draft.schedule.unit).toBe('library_family_license')
     expect(
