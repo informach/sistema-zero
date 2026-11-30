@@ -6,12 +6,12 @@ import {
 } from '@sistemazero/studio'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { lessonStudioProjectId } from '../../../core/src/studio/lesson-project-id'
-import { LessonCopyProvider } from '../../src/components/lesson-copy-context'
-import { LessonPlayerProvider } from '../../src/components/lesson-player-context'
-import { StudioBlockView } from '../../src/components/studio/studio-block'
-import { KIDS_LESSON_COPY } from '../../src/lib/lesson-copy-kids'
-import type { StudioBlock } from '../../src/lib/types'
+import { lessonStudioProjectId } from '../../core/src/studio/lesson-project-id'
+import { LessonCopyProvider } from '../../member-shell/src/components/lesson-copy-context'
+import { LessonPlayerProvider } from '../../member-shell/src/components/lesson-player-context'
+import { StudioBlockView } from '../../member-shell/src/components/studio/studio-block'
+import { KIDS_LESSON_COPY } from '../../member-shell/src/lib/lesson-copy-kids'
+import type { StudioBlock } from '../../member-shell/src/lib/types'
 
 const setup: {
   owner: string

@@ -2,13 +2,13 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import tailwind from '@tailwindcss/postcss'
-import { pintaLessonDeliveryKey } from '../../../core/src/learning'
-import { studioLessonBaseline } from '../../../members/src/domain/studio/lesson-baseline'
-import { writePintaLessonDocument } from '../../../pinta/src/assets/lesson'
-import { createTilemapAsset, createTilesetAsset } from '../../../pinta/src/core/project'
-import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
-import { createEmptyProject } from '../../../studio/src/core/project'
-import { gameTwoDManifest } from '../../../studio/src/official-extensions/game-2d/manifest'
+import { pintaLessonDeliveryKey } from '../../core/src/learning'
+import { studioLessonBaseline } from '../../members/src/domain/studio/lesson-baseline'
+import { writePintaLessonDocument } from '../../pinta/src/assets/lesson'
+import { createTilemapAsset, createTilesetAsset } from '../../pinta/src/core/project'
+import { prepareMapRegions } from '../../pinta/src/tiles/regionMap'
+import { createEmptyProject } from '../../studio/src/core/project'
+import { gameTwoDManifest } from '../../studio/src/official-extensions/game-2d/manifest'
 
 if (process.env.GITHUB_ACTIONS !== 'true')
   throw Error('Execute this browser qualification on GitHub Actions.')
@@ -45,7 +45,7 @@ if (!prepared.ok) throw Error(prepared.reason)
 const file = await writePintaLessonDocument(prepared.map, [sheet])
 if (!file.ok) throw Error(file.reason)
 const gzip = Uint8Array.from(gzipSync(file.json))
-const app = resolve(import.meta.dir, '../../../community-kids')
+const app = resolve(import.meta.dir, '..')
 const postcss = createRequire(Bun.resolveSync('@tailwindcss/postcss', app))('postcss')
 const cssPath = resolve(app, 'src/app/globals.css')
 const styles = await postcss([tailwind()]).process(await Bun.file(cssPath).text(), {

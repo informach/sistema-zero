@@ -248,6 +248,14 @@ ray.close_window()
 `
 
 let captured: ReturnType<typeof worlds> | undefined
+/** Hostile bytes are authored by the qualification program after project admission,
+ * shared by native Python and Wasm. Stored materials remain completely valid. */
+export async function pintaBrowser2dAdversarialInput(extensionId: string) {
+  captured ??= worlds()
+  const { corrupt } = await captured
+  const path = pintaSceneAssetPath(extensionId, 'recusa')
+  return `import base64\nfrom pathlib import Path\nPath('${path}').write_bytes(base64.b64decode('${Buffer.from(corrupt).toString('base64')}'))\n`
+}
 export async function pintaBrowser2dProject(name: string) {
   if (!isPintaBrowser2dFixture(name)) throw Error('Fixture regional desconhecida')
   const isPgzero = name.startsWith('pinta-regional-pgzero')
@@ -256,7 +264,7 @@ export async function pintaBrowser2dProject(name: string) {
   const project = documentFixture('python', 'pro')
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro') throw Error('fixture')
   captured ??= worlds()
-  const { pngs, corrupt } = await captured
+  const { pngs } = await captured
   project.id = name
   project.name = 'A Vila e a Floresta — navegador'
   project.installedExtensions = [{ ...extension, installedAt: project.createdAt }]
@@ -280,7 +288,7 @@ export async function pintaBrowser2dProject(name: string) {
   const folder = pintaSceneAssetPath(extension.id, 'mundo').slice(0, -'/mundo.png'.length)
   const source = isPgzero ? pgzero(supplied, folder) : raylib(supplied, folder)
   const composed = isPgzero ? pythonPintaPgzeroBrowser : pythonPintaRaylib2dBrowser
-  const hostileFile = `import base64\nfrom pathlib import Path\nPath('${folder}/recusa.png').write_bytes(base64.b64decode('${Buffer.from(corrupt).toString('base64')}'))\n`
+  const hostileFile = await pintaBrowser2dAdversarialInput(extension.id)
   project.tree = pythonFilesToTree({
     'main.py': hostileFile + (supplied ? source : `${composed}\n${source}`),
   })
