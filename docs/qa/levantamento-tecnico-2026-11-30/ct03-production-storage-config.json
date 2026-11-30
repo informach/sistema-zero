@@ -9,10 +9,7 @@
     "name": "members",
     "state": "live"
   },
-  "variableNames": [
-    "STUDIO_GALLERY_STORAGE_BASE_URL",
-    "STUDIO_LESSON_MODEL_STORAGE_BASE_URL"
-  ],
+  "variableNames": ["STUDIO_GALLERY_STORAGE_BASE_URL", "STUDIO_LESSON_MODEL_STORAGE_BASE_URL"],
   "latestDeployment": {
     "createdAt": "2026-11-30T03:56:01.696Z",
     "id": "746e0a20-e092-4ccd-83a1-61c8ccd4a437",
