@@ -400,8 +400,12 @@ export function PintaBlockView({
     URL.revokeObjectURL(url)
   }, [mod])
 
-  const PintaLesson = mod?.PintaLesson as PintaComponent | undefined
-  const ready = Boolean(PintaLesson && persistence && initialAsset)
+  const PintaLesson = mod?.PintaLesson
+  const admittedAsset = useMemo(
+    () => mod?.pintaAssetFromWire(initialAsset) ?? null,
+    [mod, initialAsset],
+  )
+  const ready = Boolean(PintaLesson && persistence && admittedAsset)
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -501,7 +505,7 @@ export function PintaBlockView({
           expanded || fillHeight ? 'min-h-0 flex-1' : 'h-[34rem] lg:h-[36rem]',
         )}
       >
-        {loadError ? (
+        {loadError || (mod && !admittedAsset) ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
             <p>Não consegui abrir o seu desenho.</p>
             <Button
@@ -513,11 +517,11 @@ export function PintaBlockView({
               Tentar novamente
             </Button>
           </div>
-        ) : ready && PintaLesson && persistence ? (
+        ) : ready && PintaLesson && persistence && admittedAsset ? (
           <PintaLesson
             key={pintaVersion}
             handleRef={handleRef}
-            initialAsset={initialAsset as Parameters<PintaComponent>[0]['initialAsset']}
+            initialAsset={admittedAsset}
             persistence={persistence}
             allowTools={content.allowTools}
           />

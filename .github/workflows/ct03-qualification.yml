@@ -26,6 +26,9 @@ jobs:
       - name: Editor público da aula e captura completa
         if: success() || failure()
         run: cd packages/pinta && bun --no-env-file test ./src/lesson/pintaLessonUi.test.tsx ./src/lesson/pintaLessonHostChrome.test.tsx ./src/lesson/pintaLessonDocumentUi.test.tsx 2>&1 | tee ../../.cache/ct03/editor.log
+      - name: Compatibilidade da semeadura e confirmação de envio
+        if: success() || failure()
+        run: cd packages/member-shell && bun --no-env-file test ./tests/pinta-seed.test.ts ./tests/pinta-loader.test.ts ./tests/pinta-submission.test.ts 2>&1 | tee ../../.cache/ct03/legacy-host.log
       - name: Transporte real de reserva, PUT, commit e conflito
         if: success() || failure()
         run: cd packages/community-kids && bun --no-env-file test ./tests/lesson-draft-cloud.test.ts 2>&1 | tee ../../.cache/ct03/transport.log
@@ -33,7 +36,7 @@ jobs:
         if: success() || failure()
         run: |
           status=0
-          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts || status=$?
+          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/components/pinta/pinta-block.tsx || status=$?
           git diff --binary > .cache/ct03/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03/formatter.patch
