@@ -5,12 +5,19 @@ import {
   type StudioMasteryReviewRuntimeRequest,
 } from '@sistemazero/core/studio/runtime-authorization'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
+import { PYTHON_PINTA_REGIONS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
+import { regionalSceneMaterial } from '../testing/pintaRegionalMaterialFixture'
+import { PGZERO_EXTENSION } from './python/pgzero/contract'
 import { pythonEnvironmentFixture } from '../state/fixtures/pythonEnvironment'
 import { createMasteryReviewPythonRuntimeEnvironment } from './masteryReviewEnvironment'
 import { preparePythonExecutionSnapshot } from './python/snapshot'
 
-async function setup() {
-  const { project, environment } = await pythonEnvironmentFixture('pro')
+async function setup(regional = false) {
+  const { project, environment } = await pythonEnvironmentFixture('pro', regional ? [PYTHON_PINTA_REGIONS_FEATURE] : [])
+  if (regional) {
+    project.installedExtensions = [{ ...PGZERO_EXTENSION, installedAt: 1 }]
+    project.assets = [{ ...await regionalSceneMaterial(), proPath: 'images/vila.png' }]
+  }
   const snapshot = await preparePythonExecutionSnapshot(project)
   const userId = crypto.randomUUID()
   const submissionId = crypto.randomUUID()
@@ -159,5 +166,18 @@ test('expired review restarts reauthorize; revoked staff access stops the interp
   ).rejects.toThrow('revogado')
   expect(environment.signal?.aborted).toBe(true)
   expect(environment.access(f.project).grantedCapabilities).toEqual([])
+  expect(f.calls).toHaveLength(2)
+})
+
+test('revisão regional Python confere o snapshot inteiro sem conceder edição', async () => {
+  const f = await setup(true)
+  const environment = await createMasteryReviewPythonRuntimeEnvironment(f.options)
+  expect(environment.access(f.project).grantedCapabilities).toEqual(['execute'])
+  expect(environment.resolvePythonWebExport).toBeUndefined()
+  expect(environment.createPythonLanguage).toBeUndefined()
+  expect((await environment.resolvePythonAnalysis(f.project, f.controller.signal)).url).toContain('/analysis.html')
+  const changed = structuredClone(f.project)
+  changed.assets![0]!.regional!.sha256 = '0'.repeat(64)
+  await expect(environment.resolvePythonAnalysis(changed, f.controller.signal)).rejects.toThrow()
   expect(f.calls).toHaveLength(2)
 })

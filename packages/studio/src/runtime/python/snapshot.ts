@@ -20,7 +20,6 @@ import {
   pythonFilesToTree,
   refinePythonProjectDocument,
 } from '../../state/pythonProjectValidation'
-import { refinePythonProProjectDocument } from '../../state/pythonProProjectValidation'
 import type { PythonExecutionSnapshot } from './protocol'
 
 const snapshotsWithPintaScenes = new WeakSet<PythonExecutionSnapshot>()
@@ -31,8 +30,9 @@ export const requiresAdmittedPythonPintaScenes = (snapshot: PythonExecutionSnaps
 export async function preparePythonProExecutionSnapshot(
   raw: unknown,
 ): Promise<PythonExecutionSnapshot> {
-  const project = await refinePythonProProjectDocument(raw)
-  return snapshotFromDocument(project)
+  if (!isDocumentRecord(raw) || raw.programmingLanguage !== 'python' || raw.kind !== 'pro')
+    throw new Error('Este adaptador precisa de um projeto Python Pro.')
+  return preparePythonExecutionSnapshot(raw)
 }
 
 /** Same execution recipe for Classic, Pro, editor and anonymous player. */
@@ -48,22 +48,18 @@ export async function preparePythonExecutionSnapshot(
     return snapshotFromDocument(await refinePythonProjectDocument(raw))
 
   const scope = options[PRIVATE_REGIONAL_PROJECT]
-  if (!scope || !isRegionalProjectScope(scope)) throw new Error(UNSUPPORTED_PINTA_REGION)
+  if (scope && !isRegionalProjectScope(scope)) throw new Error(UNSUPPORTED_PINTA_REGION)
   const { signal } = options
   const lifetime =
-    signal && scope.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope.signal)
+    signal && scope?.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope?.signal)
   lifetime?.throwIfAborted()
   const captured = copyStudioProjectJson(raw)
   if (!isDocumentRecord(captured)) throw new Error('O projeto Python é inválido.')
-  const [{ admitRegionalProjectAssets }, { checkRegionalProjectPixels }] = await Promise.all([
-    import('../../core/pintaRegionalProjectAdmission'),
-    import('../../core/pintaRegionalProjectPixels'),
-  ])
-  const regionalMaterials = await admitRegionalProjectAssets(
-    captured.assets,
-    lifetime,
-    (_id, world) => checkRegionalProjectPixels(world, lifetime),
-  )
+  // This shared reader also runs on the server for immutable publication/review.
+  // Admission checks each complete, bounded PNG stream without a graphics allocation.
+  // Runtime authorization and local storage identity are separate obligations.
+  const { admitRegionalProjectAssets } = await import('../../core/pintaRegionalProjectAdmission')
+  const regionalMaterials = await admitRegionalProjectAssets(captured.assets, lifetime)
   const project = await refinePythonProjectDocument(captured, { regionalMaterials })
   const snapshot = await snapshotFromDocument(project, regionalMaterials)
   lifetime?.throwIfAborted()

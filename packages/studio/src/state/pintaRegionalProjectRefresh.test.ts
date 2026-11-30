@@ -685,10 +685,10 @@ for (const kind of ['classic', 'pro'] as const) {
       }),
     ).toBe(true)
     const reopened = await loadProjectById(original.id, scope)
-    await expect(preparePythonExecutionSnapshot(reopened)).rejects.toThrow(
-      'O original foi preservado',
-    )
+    const portable = await preparePythonExecutionSnapshot(reopened)
     const snapshot = await preparePythonExecutionSnapshot(reopened, capability(scope))
+    expect(portable).toEqual(snapshot)
+    expect(requiresAdmittedPythonPintaScenes(portable)).toBe(true)
     expect(requiresAdmittedPythonPintaScenes(snapshot)).toBe(true)
     expect(snapshot.files.find(({ path }) => path === material.proPath)?.bytes).toEqual(
       decodeProjectAsset(before.dataUrl).bytes,
