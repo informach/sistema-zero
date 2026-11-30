@@ -393,18 +393,25 @@ function LessonStudioBlockView({
   const lessonArtRef = useRef<LessonArtOpening | null>(null)
   // O desenho de uma vaga de arte não chegou nesta abertura (o jogo abriu sem ele).
   const [artNote, setArtNote] = useState(false)
-  const withLessonArt = useCallback(async (project: Project, opening: LessonArtOpening | null): Promise<Project> => {
-    if (!opening || lessonArtRef.current !== opening || project.id !== opening.projectId)
-      throw new DOMException('A abertura do projeto mudou.', 'AbortError')
-    opening.signal.throwIfAborted()
-    if (!opening.slots) return project
-    let tooBig = false
-    const prepared = await prepareLessonArt(project, opening.slots, { signal: opening.signal, onTooBig: () => (tooBig = true) })
-    if (lessonArtRef.current !== opening) throw new DOMException('A abertura do projeto mudou.', 'AbortError')
-    opening.signal.throwIfAborted()
-    if (prepared.failed || tooBig) setArtNote(true)
-    return prepared.project
-  }, [])
+  const withLessonArt = useCallback(
+    async (project: Project, opening: LessonArtOpening | null): Promise<Project> => {
+      if (!opening || lessonArtRef.current !== opening || project.id !== opening.projectId)
+        throw new DOMException('A abertura do projeto mudou.', 'AbortError')
+      opening.signal.throwIfAborted()
+      if (!opening.slots) return project
+      let tooBig = false
+      const prepared = await prepareLessonArt(project, opening.slots, {
+        signal: opening.signal,
+        onTooBig: () => (tooBig = true),
+      })
+      if (lessonArtRef.current !== opening)
+        throw new DOMException('A abertura do projeto mudou.', 'AbortError')
+      opening.signal.throwIfAborted()
+      if (prepared.failed || tooBig) setArtNote(true)
+      return prepared.project
+    },
+    [],
+  )
   const [seed, setSeed] = useState<Project | null>(null)
   const lessonRuntime = useLessonRuntime({
     project: seed,
@@ -615,7 +622,11 @@ function LessonStudioBlockView({
     let active = true
     setSeedLoadFailure(null)
     const admissionController = new AbortController()
-    const artOpening: LessonArtOpening = { projectId, signal: admissionController.signal, slots: null }
+    const artOpening: LessonArtOpening = {
+      projectId,
+      signal: admissionController.signal,
+      slots: null,
+    }
     lessonArtRef.current = artOpening
     // O rascunho vive no IndexedDB: pede persistência p/ o navegador não despejá-lo
     // (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1× por sessão.
@@ -944,14 +955,18 @@ function LessonStudioBlockView({
       // apaga também partições de blocos/capa que o projeto inicial não possui.
       await handle.save()
       // Data de agora: o recomeço é a versão mais nova, também diante de outro computador.
-      const initial = await withLessonArt({
-        ...(content.initialProject as Project),
-        id: projectId,
-        updatedAt: Date.now(),
-      }, opening)
+      const initial = await withLessonArt(
+        {
+          ...(content.initialProject as Project),
+          id: projectId,
+          updatedAt: Date.now(),
+        },
+        opening,
+      )
       await replaceLocalProject(initial, { namespace: '' })
       opening?.signal.throwIfAborted()
-      if (lessonArtRef.current !== opening) throw new DOMException('A abertura do projeto mudou.', 'AbortError')
+      if (lessonArtRef.current !== opening)
+        throw new DOMException('A abertura do projeto mudou.', 'AbortError')
       // Uma nova instância também encerra qualquer leitura tardia dos blocos do
       // rascunho antigo, que usa o mesmo id local do projeto inicial.
       setSeed(initial)
