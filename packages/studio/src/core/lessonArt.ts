@@ -4,6 +4,8 @@ import type { PintaImageTargetLimits } from '@sistemazero/core/studio/pinta-imag
 import { pintaImageTargetLimits } from '../asset-library/pintaImageTarget'
 import { preparePythonExecutionSnapshot } from '../runtime/python/snapshot'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
+import { getProjectStorageScope, regionalProjectReadOptions } from '../state/projectStorageRuntime'
+import { hasRegionalPintaReference } from './pintaRegionalReference'
 import { pythonAssetFileExtension } from './assetBinary'
 import { type EditableStudioProject, isPythonProject } from './editableProject'
 import {
@@ -181,8 +183,12 @@ export async function prepareLessonArt(
     maxAssetsTotalChars?: number
     onTooBig?: (slot: string) => void
     signal?: AbortSignal
+    /** Captured lesson storage identity, required for regional execution preparation. */
+    namespace?: string
   } = {},
 ): Promise<{ project: EditableStudioProject; failed: boolean }> {
+  const namespace = options.namespace?.trim() ?? ''
+  const scope = namespace ? getProjectStorageScope(namespace) : undefined
   try {
     options.signal?.throwIfAborted()
     let candidate: EditableStudioProject = applyLessonArt(project, slots, options)
@@ -225,7 +231,7 @@ export async function prepareLessonArt(
       }
       candidate = { ...candidate, assets }
     }
-    const admitted = await prepareEditableStudioProject(candidate)
+    const admitted = await prepareEditableStudioProject(candidate, scope ? regionalProjectReadOptions(scope) : {})
     options.signal?.throwIfAborted()
     if (
       !admitted ||
@@ -235,7 +241,26 @@ export async function prepareLessonArt(
       (admitted.kind ?? 'classic') !== (project.kind ?? 'classic')
     )
       throw Error('O ambiente do jogo mudou durante o preparo.')
-    if (isPythonProject(admitted)) await preparePythonExecutionSnapshot(admitted)
+    const regional = admitted.assets?.some(hasRegionalPintaReference)
+    if (regional && !scope) throw Error('O perfil da aula precisa ser conferido antes de preparar o cenário.')
+    if (regional && !isPythonProject(admitted)) {
+      const { regionalJavaScriptEngine } = await import('../runtime/javascript/pintaRegionalMaterials')
+      const engine = regionalJavaScriptEngine(admitted.installedExtensions)
+      if (!engine) throw Error('Este cenário precisa de um só motor de jogo: Jogo 2D ou Jogo 2D Avançado.')
+      if (admitted.kind === 'pro') {
+        const { proRegionalEngineCopy } = await import('../modes/pro/pintaRegionalProRuntime')
+        if (await proRegionalEngineCopy(admitted.tree, engine.id) !== 'current') throw Error('O motor deste projeto foi modificado. O cenário anterior foi mantido.')
+      }
+    }
+    if (isPythonProject(admitted)) {
+      if (regional) {
+        const [{ pythonCanvasExtension }, { isPythonPintaScenesCanvas }] = await Promise.all([
+          import('../runtime/python/canvasExtension'), import('../runtime/python/pintaScenesContract'),
+        ])
+        if (!isPythonPintaScenesCanvas(pythonCanvasExtension(admitted.installedExtensions))) throw Error('Este cenário precisa de Pygame Zero, Pygame ou Raylib 2D como único motor.')
+      }
+      await preparePythonExecutionSnapshot(admitted, { ...(scope ? regionalProjectReadOptions(scope) : {}), signal: options.signal })
+    }
     options.signal?.throwIfAborted()
     return { project: admitted, failed: false }
   } catch {

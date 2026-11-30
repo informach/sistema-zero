@@ -159,6 +159,7 @@ interface LessonStorageFailure {
 }
 
 interface LessonArtOpening {
+  namespace: string
   projectId: string
   signal: AbortSignal
   slots: readonly LessonArtSlot[] | null
@@ -469,6 +470,7 @@ function LessonStudioBlockView({
       if (!opening.slots) return project
       let tooBig = false
       const prepared = await prepareLessonArt(project, opening.slots, {
+        namespace: opening.namespace,
         signal: opening.signal,
         onTooBig: () => (tooBig = true),
       })
@@ -695,6 +697,7 @@ function LessonStudioBlockView({
     setSeedLoadFailure(null)
     const admissionController = new AbortController()
     const artOpening: LessonArtOpening = {
+      namespace: storage.namespace,
       projectId,
       signal: admissionController.signal,
       slots: null,
