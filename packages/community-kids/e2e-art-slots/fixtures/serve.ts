@@ -114,10 +114,7 @@ const runtime = resolve(root, 'packages/studio-runtime/runtime')
 const checks = resolve(app, '.cache/art-slots-checks')
 mkdirSync(checks, { recursive: true })
 // Page and runtime driver use the Chromium installed for this owning application.
-const driver = Bun.resolveSync(
-  'playwright-core',
-  dirname(Bun.resolveSync('@playwright/test', app)),
-)
+const driver = Bun.resolveSync('playwright-core', dirname(Bun.resolveSync('@playwright/test', app)))
 for (const f of readdirSync(runtime))
   if (f.endsWith('.mjs')) {
     let s = readFileSync(resolve(runtime, f), 'utf8')
@@ -132,7 +129,8 @@ const chromium =
       chromium: { executablePath(): string }
     }
   ).chromium.executablePath()
-if (!existsSync(chromium)) throw new Error('Instale o Chromium do Community Kids antes deste ensaio.')
+if (!existsSync(chromium))
+  throw new Error('Instale o Chromium do Community Kids antes deste ensaio.')
 let run = 0
 async function localCheck(_url: string | URL, init?: RequestInit): Promise<Response> {
   const body = JSON.parse(String(init?.body)) as {
