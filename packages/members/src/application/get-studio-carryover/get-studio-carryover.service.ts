@@ -1,3 +1,4 @@
+import { pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
 import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-continuity'
 import {
   LessonNotFoundError,
@@ -110,6 +111,10 @@ export class GetStudioCarryoverService {
       throw new ValidationError(
         'O projeto anterior e esta aula usam ambientes diferentes. O trabalho anterior foi preservado; peça à equipe para conferir a configuração.',
       )
+    const raw = sub?.project
+    if (kind === 'pinta' && raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery' &&
+      !pintaLessonDeliveryForOwner(raw, { userId, blockId: prev.blockId }))
+      throw new ValidationError('A cópia completa do desenho não corresponde ao perfil e à aula de origem. A entrega foi mantida.')
     return { project: sub?.project ?? null }
   }
 }

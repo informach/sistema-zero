@@ -10,7 +10,7 @@ import type { SessionModule } from '../server/session'
 /** Sign only a snapshot returned by the authorized own-submission/chain service. */
 export function createPintaLessonReadRoutes(
   session: Pick<SessionModule, 'getSession'>,
-  members: Pick<MembersClient, 'getOwnPintaSubmission' | 'getPintaCarryover'>,
+  members: Pick<MembersClient, 'getOwnPintaSubmission' | 'getPintaCarryover' | 'getArtSlots'>,
   sign: typeof r2PresignGetUgc = r2PresignGetUgc,
 ) {
   const respond = (status: number, body: unknown) =>
@@ -18,7 +18,7 @@ export function createPintaLessonReadRoutes(
       status,
       headers: { 'Cache-Control': 'private, no-store' },
     })
-  const route = (kind: 'own' | 'chain') => ({
+  const route = (kind: 'own' | 'chain' | 'art') => ({
     GET: async (
       request: Request,
       context: { params: Promise<{ lessonId: string; blockId: string }> },
@@ -38,6 +38,21 @@ export function createPintaLessonReadRoutes(
           return respond(400, {
             error: { code: 'VALIDATION_ERROR', message: 'Atividade inválida.' },
           })
+        if (kind === 'art') {
+          const result = await owned(() => members.getArtSlots(lessonId, blockId))
+          if (result.status !== 200) return respond(result.status, result.body)
+          if (!result.body || !Array.isArray(result.body.slots)) throw Error('Invalid authorized art slots')
+          const slots = []
+          for (const slot of result.body.slots) {
+            const raw = slot.asset
+            if (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery') {
+              if (!isPintaLessonDelivery(raw)) throw Error('Invalid authorized art document')
+              const view = await pintaLessonReadView(raw, { userId: user.id, blockId: raw.source.itemId }, sign, signal)
+              slots.push({ ...slot, ...view })
+            } else slots.push(slot)
+          }
+          return respond(200, { slots })
+        }
         const result = await owned(() =>
           kind === 'own'
             ? members.getOwnPintaSubmission(lessonId, blockId)
@@ -75,5 +90,5 @@ export function createPintaLessonReadRoutes(
       }
     },
   })
-  return { own: route('own'), chain: route('chain') }
+  return { own: route('own'), chain: route('chain'), art: route('art') }
 }

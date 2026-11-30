@@ -13,3 +13,5 @@ Modelos iniciais, prévias de autoria/aula ao vivo e os destinos de arte JavaScr
 Estado: implementação candidata, ainda não qualificada. Sem alterar aulas, aprovações, progresso ou dados reais.
 
 Rodada a6b9f1297 / 46361215542: provas funcionais, SQL de retenção e SQL de histórico passaram; quatro tipos passaram. Admin apontou chamada de apiGet incompatível, projeto desconhecido ainda passado ao embed e fixtures sem o dono explícito. Corrigidos na candidata seguinte, com preparação canônica do Estúdio antes da montagem e duas provas de componente sobre dono/futuro. Formatação do runner aplicada. Ainda sem ativação.
+
+Continuidade: os serviços de cadeia e vagas de arte precisam vincular a referência nativa ao perfil e ao bloco anterior/preenchedor selecionado pelo servidor antes de devolvê-la. Adicionadas contraprovas com a implementação opaca anterior, leitura BFF das vagas pelo mesmo assinador e restauração dupla de atual/anterior no Postgres, preservando evidências, recado, visto e retenção. Consumidor de imagem/JS/Python ainda pendente; assinar a leitura não encerra a integração.

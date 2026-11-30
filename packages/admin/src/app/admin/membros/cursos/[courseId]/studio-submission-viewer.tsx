@@ -164,8 +164,11 @@ export function StudioSubmissionViewer({
     )
       .then(async (res) => {
         const raw = res.project
-        const recognized = isGallerySubmission(raw) || isPintaLessonDelivery(raw) ||
-          isPintaAssetLike(raw) || (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
+        const recognized =
+          isGallerySubmission(raw) ||
+          isPintaLessonDelivery(raw) ||
+          isPintaAssetLike(raw) ||
+          (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
         const prepared = recognized ? null : await prepareEditableStudioProject(raw)
         if (!active) return
         setStudioProject(prepared)
@@ -436,7 +439,11 @@ export function StudioSubmissionViewer({
                 extensions: false,
               }}
             />
-          ) : <p role="alert">Não consegui conferir o projeto completo deste envio. A cópia foi mantida.</p>}
+          ) : (
+            <p role="alert">
+              Não consegui conferir o projeto completo deste envio. A cópia foi mantida.
+            </p>
+          )}
         </div>
       )}
       {confirmDialog}

@@ -50,6 +50,10 @@ function fixture(
     {
       getOwnPintaSubmission: () => read('own'),
       getPintaCarryover: () => read('chain'),
+      getArtSlots: async () => {
+        calls.push('art'); await gate()
+        return { status, body: { slots: [{ name: 'personagem', mode: 'replace' as const, replaces: 'heroi', asset: raw }] } }
+      },
     },
     async (key) => {
       signed.push(key)
@@ -135,4 +139,29 @@ test('cancelar a leitura impede uma autorização tardia de assinar a cópia', a
   } finally {
     release()
   }
+})
+
+
+test('vaga de arte assina a entrega nativa do próprio perfil selecionada pelo Members', async () => {
+  const ref = snapshot(user.id, randomUUID()), f = fixture(ref)
+  const response = await f.routes.art.GET(f.request(), f.context)
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('private, no-store')
+  const body = await response.json()
+  expect(body.slots[0]).toEqual({ name: 'personagem', mode: 'replace', replaces: 'heroi', asset: ref,
+    document: { snapshot: ref, downloadUrl: 'https://storage.test/private?signature=secret' } })
+  expect(f.signed).toEqual([ref.source.storageKey])
+  expect(f.calls).toEqual(['art'])
+})
+
+test('vaga negada, dono errado, formato futuro e sessão ausente não assinam o documento', async () => {
+  for (const f of [fixture(snapshot(), 403), fixture(snapshot(randomUUID())), fixture({ ...snapshot(), version: 2 }), fixture(snapshot(), 200, null)]) {
+    const response = await f.routes.art.GET(f.request(), f.context)
+    expect(response.status).not.toBe(200)
+    expect(f.signed).toEqual([])
+    expect(await response.text()).not.toContain('signature=')
+  }
+  const legacy = fixture({ kind: 'pixel-sprite', id: 'historical' })
+  expect((await (await legacy.routes.art.GET(legacy.request(), legacy.context)).json()).slots[0].asset).toEqual({ kind: 'pixel-sprite', id: 'historical' })
+  expect(legacy.signed).toEqual([])
 })

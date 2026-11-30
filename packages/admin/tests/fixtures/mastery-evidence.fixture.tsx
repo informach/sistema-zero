@@ -22,7 +22,12 @@ if (typeof document === 'undefined') GlobalRegistrator.register()
 Object.assign(globalThis, platform)
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 
-const received: { pinta?: PintaAsset; studio?: EditableStudioProject; reviewScope?: unknown; nativeScope?: unknown } = {}
+const received: {
+  pinta?: PintaAsset
+  studio?: EditableStudioProject
+  reviewScope?: unknown
+  nativeScope?: unknown
+} = {}
 mock.module('@/components/pinta/pinta-embed', () => ({
   PintaEmbed: ({ initialAsset }: { initialAsset: PintaAsset }) => {
     received.pinta = initialAsset
@@ -162,7 +167,7 @@ for (const language of ['javascript', 'python'] as const) {
           <MasteryProjectEvidence
             payload={{ project: { ...snapshot, tool: 'studio' } }}
             reviewerId={reviewerId}
-          ownerId={ownerId}
+            ownerId={ownerId}
             submissionId={submissionId}
           />,
         ),
@@ -299,26 +304,44 @@ test('a failed ticket offers retry without enabling download or switching to a m
   }
 })
 
-
 test('Pinta nativo liga a evidência à criança, mantendo o revisor fora da identidade do arquivo', async () => {
   const requestId = '30000000-0000-4000-8000-000000000001'
   const copyGeneration = '30000000-0000-4000-8000-000000000002'
   const blockId = '30000000-0000-4000-8000-000000000003'
   const native = {
-    kind: 'pinta-lesson-delivery', version: 1, requestId, copyGeneration, blockRevision: 'r1',
-    source: { itemId: blockId, revision: 2, formatVersion: 8,
-      storageKey: pintaLessonDeliveryKey(ownerId, blockId, requestId, copyGeneration) },
+    kind: 'pinta-lesson-delivery',
+    version: 1,
+    requestId,
+    copyGeneration,
+    blockRevision: 'r1',
+    source: {
+      itemId: blockId,
+      revision: 2,
+      formatVersion: 8,
+      storageKey: pintaLessonDeliveryKey(ownerId, blockId, requestId, copyGeneration),
+    },
   }
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
   try {
-    await act(async () => root.render(<MasteryProjectEvidence payload={{ project: native }} reviewerId={reviewerId} ownerId={ownerId} submissionId={submissionId} />))
+    await act(async () =>
+      root.render(
+        <MasteryProjectEvidence
+          payload={{ project: native }}
+          reviewerId={reviewerId}
+          ownerId={ownerId}
+          submissionId={submissionId}
+        />,
+      ),
+    )
     expect(received.nativeScope).toEqual({ kind: 'mastery', userId: ownerId, submissionId })
     expect(received.studio).toBeUndefined()
     expect(received.pinta).toBeUndefined()
     expect(requests).toEqual([])
-  } finally { await act(async () => root.unmount()) }
+  } finally {
+    await act(async () => root.unmount())
+  }
 })
 
 test('Pinta futuro mantém a cópia e pede atualização sem iniciar um Estúdio vazio', async () => {
@@ -326,10 +349,21 @@ test('Pinta futuro mantém a cópia e pede atualização sem iniciar um Estúdio
   document.body.append(container)
   const root = createRoot(container)
   try {
-    await act(async () => root.render(<MasteryProjectEvidence payload={{ project: { kind: 'pinta-lesson-delivery', version: 2 } }} reviewerId={reviewerId} ownerId={ownerId} submissionId={submissionId} />))
+    await act(async () =>
+      root.render(
+        <MasteryProjectEvidence
+          payload={{ project: { kind: 'pinta-lesson-delivery', version: 2 } }}
+          reviewerId={reviewerId}
+          ownerId={ownerId}
+          submissionId={submissionId}
+        />,
+      ),
+    )
     expect(container.querySelector('[role="alert"]')?.textContent).toContain('Atualize o painel')
     expect(received.studio).toBeUndefined()
     expect(received.nativeScope).toBeUndefined()
     expect(requests).toEqual([])
-  } finally { await act(async () => root.unmount()) }
+  } finally {
+    await act(async () => root.unmount())
+  }
 })
