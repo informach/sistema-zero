@@ -249,16 +249,22 @@ const semVideos = {
   sections: partes,
 }
 if (!isLearningManifest(semVideos)) throw new Error('Manifesto sem vídeos inválido')
-const originalDocument = manifestoParaDestino(semVideos, { courseSlug: slug, lessonSlug: 'aula-1' })
-// Import the controls, then attach each complete model through the production authoring API.
-// The historical content fixture stays unchanged; no partial seed enters the new writer.
-const document = {
-  ...originalDocument,
-  blocks: originalDocument.blocks.map((block) =>
-    block.content.kind === 'pinta'
-      ? { ...block, content: { ...block.content, initialAsset: null } }
-      : block,
-  ),
+const document = manifestoParaDestino(semVideos, { courseSlug: slug, lessonSlug: 'aula-1' })
+const { importedLearningId } = (await import(
+  resolve(membersDir, 'src/domain/learning/learning-import.ts')
+)) as { importedLearningId(lessonId: string, kind: 'block', key: string): string }
+// Admit the full seed first. The manifest importer preserves that verified model under the
+// canonical block ID, as it does when an author reimports text and sections in the Admin.
+for (const block of document.blocks) {
+  if (!('content' in block) || block.content.kind !== 'pinta') continue
+  const attached = await models.publish(
+    authoringApp,
+    lessonId,
+    { content: block.content, draftOnly: true },
+    {},
+    importedLearningId(lessonId, 'block', block.key),
+  )
+  if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
 }
 const admin = (action: string, body: unknown) =>
   env.app.handle(
@@ -278,18 +284,9 @@ const applied = await admin('import-learning', {
   operationId: crypto.randomUUID(),
 })
 if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
-for (const block of originalDocument.blocks) {
-  if (block.content.kind !== 'pinta') continue
-  const attached = await models.publish(
-    authoringApp,
-    lessonId,
-    { content: block.content, draftOnly: true },
-    {},
-    block.id,
-  )
-  if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
+const draft = (await (await draftRequest(authoringApp, lessonId, '')).json()) as {
+  revision: number
 }
-const draft = (await (await draftRequest(authoringApp, lessonId, '')).json()) as { revision: number }
 const published = await draftRequest(authoringApp, lessonId, '/publish', 'POST', {
   expectedRevision: draft.revision,
   operationId: crypto.randomUUID(),

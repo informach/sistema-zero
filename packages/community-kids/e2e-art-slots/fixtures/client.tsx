@@ -108,10 +108,13 @@ function Aula({ fixture }: { fixture: Fixture }) {
 
 // Only the fixture's signed object origin is redirected; production HTTPS/key admission remains.
 const fetchObject = globalThis.fetch.bind(globalThis)
-globalThis.fetch = (input, init) => {
-  const url = new URL(input instanceof Request ? input.url : String(input), location.href)
-  return fetchObject(url.origin === 'https://art-slots-storage.test' ? url.pathname : input, init)
-}
+globalThis.fetch = Object.assign(
+  (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+    return fetchObject(url.origin === 'https://art-slots-storage.test' ? url.pathname : input, init)
+  },
+  globalThis.fetch,
+)
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 const fixture = (await (await fetch('/fixture.json')).json()) as Fixture
