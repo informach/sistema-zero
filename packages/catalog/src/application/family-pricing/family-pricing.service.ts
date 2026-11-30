@@ -29,10 +29,10 @@ export class FamilyPricingService {
     return familyCatalogSourceView(() => crypto.randomUUID(), this.clock())
   }
   prepareCatalog(input: unknown) {
-    return this.repository.prepareCatalog(
-      command(PrepareFamilyCatalogCommandSchema, input),
-      this.clock(),
-    )
+    const parsed = PrepareFamilyCatalogCommandSchema.safeParse(input)
+    if (!parsed.success)
+      throw new ValidationError('Preparação inválida; recarregue a tabela e confira a operação.')
+    return this.repository.prepareCatalog(parsed.data, this.clock())
   }
   createDraft(input: unknown) {
     return this.repository.createDraft(command(FamilyPriceDraftCommandSchema, input), this.clock())

@@ -201,19 +201,22 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
                   <TableRow>
                     <TableHead>Compra</TableHead>
                     <TableHead>Preço proposto</TableHead>
-                    <TableHead>Cobertura por licença</TableHead>
+                    <TableHead className="hidden md:table-cell">Cobertura por licença</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {source.offers.map((offer) => (
                     <TableRow key={offer.code}>
-                      <TableCell className="min-w-48 align-top">
+                      <TableCell className="w-1/2 whitespace-normal align-top md:w-auto md:min-w-48">
                         <p className="font-bold">{offer.productName}</p>
                         <p className="mt-1 text-sm text-muted-foreground">
                           {offer.months === 1 ? 'Mensal' : `${offer.months} meses`}
                         </p>
+                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:hidden">
+                          {coverage(offer.benefits)}
+                        </p>
                       </TableCell>
-                      <TableCell className="min-w-44 align-top">
+                      <TableCell className="whitespace-normal align-top md:min-w-44">
                         <p className="font-display text-lg font-bold tabular-nums">
                           {formatCents(offer.priceCents)}
                         </p>
@@ -223,7 +226,7 @@ function FamilyCatalog({ audience }: { audience: Platform }) {
                             : `Pagamento único · ${offer.months} meses`}
                         </p>
                       </TableCell>
-                      <TableCell className="min-w-64 max-w-md whitespace-normal align-top text-sm leading-relaxed text-muted-foreground">
+                      <TableCell className="hidden min-w-64 max-w-md whitespace-normal align-top text-sm leading-relaxed text-muted-foreground md:table-cell">
                         {coverage(offer.benefits)}
                       </TableCell>
                     </TableRow>

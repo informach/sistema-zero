@@ -165,12 +165,18 @@ try {
   await page
     .getByText('Avatar e quarto fazem parte do perfil em todos os planos.', { exact: false })
     .waitFor()
-  for (const width of [1440, 1024, 768, 390]) {
+  for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 })
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       true,
     )
+    const mobileCoverage = page
+      .locator('tbody tr')
+      .first()
+      .locator('p')
+      .filter({ hasText: 'Até 2 perfis.' })
+    assert.equal(await mobileCoverage.isVisible(), width < 768)
     await page.screenshot({ path: join(artifacts, `catalogo-${width}.png`), fullPage: true })
   }
   await page.setViewportSize({ width: 1024, height: 1000 })
@@ -218,7 +224,7 @@ try {
   await page.screenshot({ path: join(artifacts, 'catalogo-escuro.png'), fullPage: true })
   assert.deepEqual(errors, [])
   console.log(
-    'OK: fonte real, 13 ofertas, erro/retomada, mesma operação após perda de resposta, quatro larguras e isolamento entre comunidades.',
+    'OK: fonte real, 13 ofertas, erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
   )
 } finally {
   await browser?.close()
