@@ -515,7 +515,7 @@ describe('modelo Pinta nativo na promoção e cópia de curso', () => {
       destinationEtag: 'target',
       url: model.storageRef,
     }
-    const work = { ...task, status: 'completed', result } as PublicationWorkTask
+    const work:PublicationWorkTask = { ...task,taskKey:task.id, status: 'completed', result }
     const proof = courseTransferProof(context, [work]),
       promoted = promotedCourseSource(value, proof)
     expect(promoted.lessons[0]?.published.blocks[0]?.content.initialAsset).toEqual(model)
