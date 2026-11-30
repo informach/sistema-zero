@@ -11,6 +11,7 @@
  * futuros); `all_kids_courses` = chave-mestra KIDS (todos os cursos `kids`) — cada uma
  * cobre SÓ a sua audiência (a checagem vira "chave do curso OU chave-mestra da audiência").
  */
+import type { StudioHostingBenefits } from '@sistemazero/core/multiplayer'
 export const ACCESS_TYPES = [
   'download',
   'course',
@@ -41,6 +42,7 @@ export interface ReleaseRule {
 }
 
 export interface FulfillmentSpec {
+  studioHosting?: StudioHostingBenefits
   accessType: AccessType
   assets?: FulfillmentAsset[]
   courseRef?: string

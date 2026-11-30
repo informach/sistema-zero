@@ -1080,6 +1080,7 @@ export interface ReleaseRule {
 }
 
 export interface FulfillmentSpec {
+  studioHosting?: import('@sistemazero/core/multiplayer').StudioHostingBenefits
   accessType: AccessType
   /** SLUG do curso na área de membros (obrigatório quando `accessType = course`). */
   courseRef?: string
@@ -1089,6 +1090,7 @@ export interface FulfillmentSpec {
 
 /** Conteúdo comercial da oferta (badge/cta/cupom/perfis). Editado no form da oferta. */
 export interface OfferContent {
+  studioHosting?: import('@sistemazero/core/multiplayer').StudioHostingBenefits
   memberPromotion?: MemberPromotion
   checkoutTerms?: import('@sistemazero/core/commerce').CheckoutTerms
   badge?: string

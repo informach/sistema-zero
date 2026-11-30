@@ -5,6 +5,7 @@ import type { Database } from './db'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
+import { purchaseFulfillmentContracts } from './purchase-contract-schema'
 import {
   accountDeletionFences,
   adultJourneyGrants,
@@ -326,6 +327,9 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           ),
         )
       await tx.delete(entitlements).where(inArray(entitlements.userId, userIds))
+      await tx
+        .delete(purchaseFulfillmentContracts)
+        .where(eq(purchaseFulfillmentContracts.accountId, accountId))
       await tx.delete(lessonCompletions).where(inArray(lessonCompletions.userId, userIds))
       await tx.delete(lessonProgress).where(inArray(lessonProgress.userId, userIds))
       await tx.delete(quizAttempts).where(inArray(quizAttempts.userId, userIds))

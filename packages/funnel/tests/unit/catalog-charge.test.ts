@@ -1,16 +1,18 @@
 import { describe, expect, test } from 'bun:test'
 import type { GatewayClient } from '../../src/lib/gateway-client'
 import { resolveCharge } from '../../src/server/catalog'
+import { fakeCatalogId, fakePurchaseFulfillment } from '../fakes/purchase-fulfillment'
 
 function gatewayWithQuote(body: unknown): GatewayClient {
   return {
-    quoteOffer: async () => ({ status: 200, body }),
+    purchaseQuote: async () => ({ status: 200, body }),
   } as unknown as GatewayClient
 }
 
 function validQuote(patch: Record<string, unknown> = {}): Record<string, unknown> {
   return {
-    offerId: 'offer-1',
+    offerId: fakeCatalogId('desafio-primeiro-jogo-30-dias'),
+    purchaseFulfillment: fakePurchaseFulfillment('desafio-primeiro-jogo-30-dias'),
     offerSlug: 'desafio-primeiro-jogo-30-dias',
     priceCents: 6700,
     discountCents: 0,
@@ -68,5 +70,18 @@ describe('cotação autoritativa da cobrança', () => {
 
     expect(missing.ok).toBe(false)
     expect(unexpected.ok).toBe(false)
+  })
+
+  test('não cobra sem contrato privado válido, com referência divergente ou versão desconhecida', async () => {
+    for (const patch of [
+      { purchaseFulfillment: undefined },
+      { purchaseFulfillment: { version: 2 } },
+      { offerId: fakeCatalogId('other-offer') },
+      { offerSlug: 'other-offer' },
+    ]) {
+      expect(
+        await resolveCharge(gatewayWithQuote(validQuote(patch)), 'desafio-primeiro-jogo-30-dias'),
+      ).toMatchObject({ ok: false, status: 502, code: 'CATALOG_ERROR' })
+    }
   })
 })

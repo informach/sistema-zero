@@ -15,7 +15,13 @@ export interface GrantMembersDeps {
     funnel: string | null,
   ) => { offerSlug: string } | null | Promise<{ offerSlug: string } | null>
   /** Marca a concessão concluída (one-shot) — poll repetido após pago não re-chama o members. */
-  repo: Pick<FunnelRepo, 'setMembersGranted' | 'accessPeriodForPayment' | 'paymentContext'>
+  repo: Pick<
+    FunnelRepo,
+    | 'setMembersGranted'
+    | 'accessPeriodForPayment'
+    | 'paymentContext'
+    | 'acceptedPurchaseForSubscription'
+  >
   log?: (msg: string, meta?: Record<string, unknown>) => void
   /**
    * O passo depois da concessão (29/11/2026, Famílias e Escolas, lote 14): chamado depois do
@@ -74,22 +80,40 @@ async function buildGrantInput(
   paymentId: string,
   paidAtIso?: string | null,
 ): Promise<GrantMembersInput> {
+  if (!lead.buyerUserId) throw new GrantRetryError(503)
   const leadPaidAt = lead.paidAt ? lead.paidAt.toISOString() : undefined
+  const paymentContext = await deps.repo.paymentContext(paymentId)
+  const rawSnapshot = paymentContext?.offerSnapshot ?? null
+  let purchased = parsePurchasedOfferSnapshot(rawSnapshot)
+  if (rawSnapshot !== null && !purchased) throw new GrantRetryError(502)
+  if (!purchased && lead.subscriptionId) {
+    const original = await deps.repo.acceptedPurchaseForSubscription(lead.subscriptionId)
+    if (original) {
+      if (
+        original.leadId !== lead.id ||
+        original.kind !== 'subscription' ||
+        original.subscriptionId !== lead.subscriptionId
+      )
+        throw new GrantRetryError(502)
+      purchased = original.context.offerSnapshot
+    }
+  }
   // Oferta efetivamente comprada (gravada no checkout); fallback: a principal da página do funil.
-  const offerRef = lead.offerRef ?? (await deps.resolveOffer(lead.funnel))?.offerSlug
+  const offerRef =
+    purchased?.offerSlug ?? lead.offerRef ?? (await deps.resolveOffer(lead.funnel))?.offerSlug
   // Sem oferta (página sem principal marcada): retry, nunca uma concessão sem oferta.
   if (!offerRef) throw new GrantRetryError(503)
   const input: GrantMembersInput = {
-    userId: lead.buyerUserId as string,
+    userId: lead.buyerUserId,
     offerRef,
     paymentId,
     paidAt: paidAtIso === null ? undefined : (paidAtIso ?? leadPaidAt),
   }
-  const paymentContext = await deps.repo.paymentContext(paymentId)
-  const rawSnapshot = paymentContext?.offerSnapshot ?? null
-  const purchased = parsePurchasedOfferSnapshot(rawSnapshot)
-  if (rawSnapshot !== null && !purchased) throw new GrantRetryError(502)
   if (purchased) {
+    if (purchased.version === 2) {
+      input.purchaseFulfillment = purchased.purchaseFulfillment
+      input.purchaseTermsVersion = purchased.termsVersion
+    }
     input.offerRef = purchased.offerSlug
     input.accessPolicy = {
       mode: purchased.accessMode,
@@ -98,12 +122,18 @@ async function buildGrantInput(
     }
     // Lote 15: a renovação antecipada dos 6 meses ancora o período novo no fim do atual.
     if (purchased.stackOnActiveSameOffer === true) input.stackOnActiveSameOffer = true
+    // A saved one-time purchase cannot become a subscription through a mutable lead.
+    if (purchased.version === 2 && purchased.pricingMode === 'one_time') return input
+    if (purchased.version === 2 && !lead.subscriptionId) throw new GrantRetryError(502)
   }
   if (lead.subscriptionId) {
     // ASSINATURA recorrente: o members cria/estende com validade = ciclo + carência.
     input.subscription = {
       subscriptionId: lead.subscriptionId,
-      intervalMonths: lead.subscriptionIntervalMonths ?? null,
+      intervalMonths:
+        purchased?.version === 2
+          ? purchased.billingIntervalMonths
+          : (lead.subscriptionIntervalMonths ?? null),
     }
     return input
   }
@@ -172,7 +202,7 @@ export function makeExtendMembersForCycle(
   billingPeriod?: BillingPeriod,
 ) => Promise<void> {
   return async (lead, cyclePaymentId, cyclePaidAtIso, billingPeriod) => {
-    if (!lead.buyerUserId || !lead.subscriptionId) return
+    if (!lead.buyerUserId || !lead.subscriptionId) throw new GrantRetryError(503)
     // O `paidAt` é o do CICLO (payload do webhook; ausente → o members usa "agora")
     // — o do lead é a compra ORIGINAL e não moveria a validade da renovação.
     const input = await buildGrantInput(deps, lead, cyclePaymentId, cyclePaidAtIso ?? null)

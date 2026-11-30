@@ -34,7 +34,12 @@ const ReleaseRuleSchema = t.Object({
 // Entrega exclusivamente via área de membros: `course` (um curso, courseRef),
 // `all_courses` (chave-mestra ADULTA) ou `all_kids_courses` (chave-mestra KIDS) —
 // cada chave-mestra cobre todos os cursos da SUA audiência, atuais e futuros.
+const StudioHostingSchema = t.Object(
+  { version: t.Literal(1), singlePlayer: t.Boolean(), multiplayer: t.Boolean() },
+  { additionalProperties: false },
+)
 const FulfillmentSchema = t.Object({
+  studioHosting: t.Optional(StudioHostingSchema),
   accessType: t.Union([
     t.Literal('course'),
     t.Literal('all_courses'),
@@ -69,6 +74,7 @@ const MemberPromotionFields = {
   imageUrl: t.Optional(t.String({ maxLength: 2000, pattern: '^https?://' })),
 }
 const OfferContentSchema = t.Object({
+  studioHosting: t.Optional(StudioHostingSchema),
   checkoutTerms: t.Optional(
     t.Object({
       url: t.String({ maxLength: 2000, pattern: '^https?://' }),

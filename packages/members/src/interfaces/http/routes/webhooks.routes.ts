@@ -120,6 +120,8 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
         const grantedAt = parseIsoDate('paidAt', body.paidAt) ?? deps.now()
 
         const result = await deps.grant.execute({
+          purchaseFulfillment: body.purchaseFulfillment,
+          purchaseTermsVersion: body.purchaseTermsVersion,
           userId: body.userId,
           offerRef: body.offerRef,
           paymentId: body.paymentId,
@@ -127,7 +129,7 @@ export function webhooksRoutes(deps: WebhooksRoutesDeps) {
           subscription: body.subscription ?? null,
           accessPeriodMonths: body.accessPeriodMonths ?? null,
           accessPolicy: body.accessPolicy ?? null,
-          stackOnActiveSameOffer: body.stackOnActiveSameOffer === true,
+          stackOnActiveSameOffer: body.stackOnActiveSameOffer,
         })
 
         // Oferta não resolvida no catálogo (404) → 502 SEM marcar a entrega: o

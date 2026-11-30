@@ -26,7 +26,7 @@ import type {
   ListMembersFilter,
   ListMembersResult,
 } from '../../../domain/ports/entitlement-repository.port'
-import type { Database } from './db'
+import type { MembersDatabaseExecutor } from './db'
 import { courses, entitlements } from './schema'
 
 type Row = typeof entitlements.$inferSelect
@@ -97,7 +97,7 @@ function toInsertRow(entitlement: EntitlementAggregate): InsertRow {
 }
 
 export class DrizzleEntitlementRepository implements EntitlementRepository {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: MembersDatabaseExecutor) {}
 
   async findByIdempotencyKey(idempotencyKey: string): Promise<EntitlementAggregate | null> {
     const [row] = await this.db

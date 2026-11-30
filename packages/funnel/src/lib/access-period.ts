@@ -1,5 +1,5 @@
 import type { CatalogAccessDurationUnit, CatalogOfferView } from '../server/catalog'
-import type { PurchasedOfferSnapshotV1 } from '../server/purchased-offer-snapshot'
+import type { PurchasedOfferSnapshot } from '../server/purchased-offer-snapshot'
 
 const SAO_PAULO = 'America/Sao_Paulo'
 
@@ -21,7 +21,7 @@ export function fixedAccessFromOffer(offer: CatalogOfferView | null): FixedAcces
 }
 
 export function fixedAccessFromSnapshot(
-  snapshot: PurchasedOfferSnapshotV1 | null,
+  snapshot: PurchasedOfferSnapshot | null,
 ): FixedAccess | null {
   if (
     snapshot?.accessMode !== 'fixed' ||

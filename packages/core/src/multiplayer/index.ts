@@ -18,6 +18,19 @@ export {
 export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } from './composition'
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'
+export type {
+  HostingBenefitsPlanSelection,
+  HostingBenefitsResolution,
+  LegacyHostingBenefitsMap,
+  StudioHostingBenefits,
+} from './hosting-benefits'
+export {
+  HostingBenefitsPlanSelectionSchema,
+  LegacyHostingBenefitsMapSchema,
+  legacyHostingSnapshotHash,
+  resolveStudioHostingBenefits,
+  StudioHostingBenefitsSchema,
+} from './hosting-benefits'
 export type { ExecutionDecision, HostingPolicyInput, RightsInterval } from './hosting-policy'
 export {
   addCalendarMonths,

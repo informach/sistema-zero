@@ -6,7 +6,7 @@ import { makeFulfill } from '../../src/server/fulfillment'
 import { makeExtendMembersForCycle, makeGrantMembers } from '../../src/server/members-grant'
 import { makeResolveOffer } from '../../src/server/offer'
 import { clearPrimaryOfferCache } from '../../src/server/page-offer'
-import type { PurchasedOfferSnapshotV1 } from '../../src/server/purchased-offer-snapshot'
+import type { PurchasedOfferSnapshotV2 } from '../../src/server/purchased-offer-snapshot'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
@@ -229,13 +229,13 @@ describe('POST /api/checkout/subscription', () => {
     expect(lead?.paidAt).not.toBeNull()
     expect(payments.get('pay-sub-1')?.leadId).toBe(id)
     expect(payments.get('pay-sub-1')?.offerSnapshot).toMatchObject({
-      version: 1,
+      version: 2,
       pricingMode: 'subscription',
       billingIntervalMonths: 1,
       accessMode: 'billing_cycle',
       accessDurationValue: null,
       accessDurationUnit: null,
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
     expect(events.some((e) => e.step === 'checkout_subscription')).toBe(true)
 
     // Grant ramificado: o members recebe a ASSINATURA (cria/estende com validade).
@@ -399,7 +399,7 @@ describe('métodos por modo de oferta', () => {
       accessMode: 'fixed',
       accessDurationValue: 12,
       accessDurationUnit: 'months',
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
   })
 
   test('cupom no anual Pix reduz somente esta compra de 12 meses', async () => {
@@ -630,6 +630,94 @@ describe('webhook: renovação de ciclo + falha de cobrança', () => {
     expect(gw.calls.messages).toHaveLength(0)
     expect(gw.calls.ensureBuyer).toHaveLength(0)
     expect(fake.processed.has('d-1')).toBe(true)
+  })
+
+  test('ciclo sem comprador confirmado fica pendente e não consome a entrega', async () => {
+    const fake = createFakeRepo(),
+      gw = createFakeGateway(),
+      id = await paidSubscriber(fake)
+    await fake.repo.updateLead(id, { buyerUserId: null })
+    const delivery = 'cycle-owner-pending',
+      event = {
+        event: 'payment.paid',
+        data: {
+          paymentId: 'cycle-owner-2',
+          subscriptionId: 'sub-1',
+          paidAt: '2027-02-01T00:00:00.000Z',
+        },
+      }
+    expect((await handlePaymentWebhook(whReq(event, delivery), webhookDeps(fake, gw))).status).toBe(
+      502,
+    )
+    expect(fake.processed.has(delivery)).toBe(false)
+    expect(gw.calls.grant).toHaveLength(0)
+    await fake.repo.updateLead(id, { buyerUserId: 'user-1' })
+    expect((await handlePaymentWebhook(whReq(event, delivery), webhookDeps(fake, gw))).status).toBe(
+      200,
+    )
+    expect(fake.processed.has(delivery)).toBe(true)
+    expect(gw.calls.grant).toHaveLength(1)
+  })
+
+  test('renovação recupera a cotação original quando o primeiro grant falhou', async () => {
+    const fake = createFakeRepo(),
+      gw = subscriptionGateway(),
+      id = await readyLead(fake.repo)
+    gw.setGrantStatus(503)
+    expect(
+      (await startSubscription(req(cookieFor(id), SUB_CARD), deps(fake.repo, gw))).status,
+    ).toBe(200)
+    expect((await fake.repo.getLead(id))?.membersGrantedAt).toBeNull()
+    gw.setGrantStatus(200)
+    await fake.repo.updateLead(id, { subscriptionIntervalMonths: 12 })
+    const original = gw.gateway.purchaseQuote
+    gw.gateway.purchaseQuote = async () => {
+      throw new Error('Renewal must not requote edited catalog')
+    }
+    const extend = makeExtendMembersForCycle({
+      repo: fake.repo,
+      gateway: gw.gateway,
+      resolveOffer: () => {
+        throw new Error('Original contract must resolve its offer')
+      },
+    })
+    const period = { startsAt: '2027-02-01T00:00:00.000Z', endsAt: '2027-03-01T00:00:00.000Z' }
+    try {
+      const response = await handlePaymentWebhook(
+        whReq(
+          {
+            event: 'payment.paid',
+            data: {
+              paymentId: 'cycle-frozen-2',
+              subscriptionId: 'sub-1',
+              paidAt: period.startsAt,
+              cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
+            },
+          },
+          'cycle-frozen-delivery',
+        ),
+        { ...webhookDeps(fake, gw), extendMembersForCycle: extend },
+      )
+      expect(response.status).toBe(200)
+      const grant = gw.calls.grant.at(-1)?.input
+      expect(grant).toMatchObject({
+        purchaseTermsVersion: expect.any(String),
+        purchaseFulfillment: {
+          version: 1,
+          offerSlug: MONTHLY,
+          items: [
+            {
+              fulfillment: {
+                studioHosting: { version: 1, singlePlayer: true, multiplayer: false },
+              },
+            },
+          ],
+        },
+        subscription: { subscriptionId: 'sub-1', intervalMonths: 1, billingPeriod: period },
+      })
+    } finally {
+      gw.gateway.purchaseQuote = original
+    }
   })
 
   test('renovação quitada tarde leva período original ao Members e conserva paidAt financeiro', async () => {

@@ -377,6 +377,9 @@ const PurchasedAccessPolicyBody = t.Union([
 ])
 
 export const GrantWebhookBody = t.Object({
+  // Validated by the shared strict contract before catalog access or any write.
+  purchaseFulfillment: t.Optional(t.Unknown()),
+  purchaseTermsVersion: t.Optional(t.String({ minLength: 1, maxLength: 200 })),
   userId: UUID,
   offerRef: t.String({ minLength: 1, maxLength: 200 }),
   paymentId: t.String({ minLength: 1, maxLength: 100 }),

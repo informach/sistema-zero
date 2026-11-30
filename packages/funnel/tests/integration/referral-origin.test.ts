@@ -496,6 +496,7 @@ describe('origem no metadata do pagamento', () => {
       origemLugar: 'pais-inicio',
     })
     const boletoGw = createFakeGateway()
+    boletoGw.setCreateResult(201, { id: 'pay-boleto', status: 'PENDING' })
     await startBoleto(
       post(cookie, {
         cpf: '52998224725',

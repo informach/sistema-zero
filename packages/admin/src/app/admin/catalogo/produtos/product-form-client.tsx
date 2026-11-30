@@ -70,13 +70,14 @@ const EMPTY_FORM: FormState = {
  * normaliza para o modelo novo (entrega só via curso/chave-mestra) — salvar o
  * produto auto-limpa o legado.
  */
-function sanitizeFulfillment(spec: FulfillmentSpec | null): FulfillmentSpec | null {
+export function sanitizeFulfillment(spec: FulfillmentSpec | null): FulfillmentSpec | null {
   if (!spec) return null
   // ⚠️ `maxProfiles` saiu do produto (agora é da OFERTA) — não é mais preservado aqui.
   // Chaves-mestra (adulta ou kids): não levam curso vinculado.
   if (spec.accessType === 'all_courses' || spec.accessType === 'all_kids_courses') {
     return {
       accessType: spec.accessType,
+      ...(spec.studioHosting !== undefined ? { studioHosting: spec.studioHosting } : {}),
       ...(spec.release ? { release: spec.release } : {}),
     }
   }
@@ -85,14 +86,21 @@ function sanitizeFulfillment(spec: FulfillmentSpec | null): FulfillmentSpec | nu
   if (spec.accessType === 'community') {
     return {
       accessType: 'community',
+      ...(spec.studioHosting !== undefined ? { studioHosting: spec.studioHosting } : {}),
       ...(spec.courseRef ? { courseRef: spec.courseRef } : {}),
       ...(spec.release ? { release: spec.release } : {}),
     }
   }
   // Sem curso e sem drip → sem entrega definida (mesma regra de colapso do editor).
-  if (!spec.courseRef && (!spec.release || spec.release.mode === 'immediate')) return null
+  if (
+    !spec.courseRef &&
+    !spec.studioHosting &&
+    (!spec.release || spec.release.mode === 'immediate')
+  )
+    return null
   return {
     accessType: 'course',
+    ...(spec.studioHosting !== undefined ? { studioHosting: spec.studioHosting } : {}),
     ...(spec.courseRef ? { courseRef: spec.courseRef } : {}),
     ...(spec.release ? { release: spec.release } : {}),
   }

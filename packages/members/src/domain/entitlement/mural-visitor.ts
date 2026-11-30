@@ -63,7 +63,11 @@ export function createMuralVisitorSnapshot(
     kind: 'community',
     accessType: 'community',
     courseRef: access.visitorRef,
-    fulfillment: { accessType: 'community', courseRef: access.visitorRef },
+    fulfillment: {
+      accessType: 'community',
+      courseRef: access.visitorRef,
+      studioHosting: { version: 1, singlePlayer: false, multiplayer: false },
+    },
     resolvedAt: grantedAt.toISOString(),
     accessPolicy: { mode: 'lifetime', durationValue: null, durationUnit: null },
   }

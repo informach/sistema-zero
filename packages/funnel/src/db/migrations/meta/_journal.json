@@ -183,6 +183,34 @@
       "when": 1795943863537,
       "tag": "0025_plan_changes",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796031531051,
+      "tag": "0026_accepted_purchase_contracts",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796031599546,
+      "tag": "0027_accepted_purchase_payment_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796031601003,
+      "tag": "0028_accepted_purchase_immutable",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796032425790,
+      "tag": "0029_accepted_purchase_invoice_guard",
+      "breakpoints": true
     }
   ]
 }

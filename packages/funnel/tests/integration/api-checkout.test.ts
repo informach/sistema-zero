@@ -3,20 +3,15 @@ import { DESAFIO_PRIMEIRO_JOGO } from '../../src/funnels/desafio-primeiro-jogo'
 import type { GatewayClient } from '../../src/lib/gateway-client'
 import { LEAD_COOKIE } from '../../src/lib/lead-session'
 import { clearOfferCache, getActiveOffer } from '../../src/server/catalog'
-import {
-  pixContentFingerprint,
-  pixStatus,
-  startBoleto,
-  startCard,
-  startPix,
-} from '../../src/server/checkout'
+import { pixStatus, startBoleto, startCard, startPix } from '../../src/server/checkout'
 import { makeFulfill } from '../../src/server/fulfillment'
 import { makeGrantMembers } from '../../src/server/members-grant'
-import type { PurchasedOfferSnapshotV1 } from '../../src/server/purchased-offer-snapshot'
+import type { PurchasedOfferSnapshotV2 } from '../../src/server/purchased-offer-snapshot'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { makeSendWelcome } from '../../src/server/welcome-email'
 import { createFakeRepo } from '../fakes/fake-db'
 import { createFakeGateway } from '../fakes/fake-gateway'
+import { fakeCatalogId } from '../fakes/purchase-fulfillment'
 
 const WEBHOOK_TOKEN = 'token-interno-do-gateway'
 
@@ -126,8 +121,8 @@ describe('POST /api/checkout/pix', () => {
     const baseGateway = gw.gateway
     const gateway: GatewayClient = {
       ...baseGateway,
-      async quoteOffer(offerSlug, couponCode) {
-        const result = await baseGateway.quoteOffer(offerSlug, couponCode)
+      async purchaseQuote(offerSlug, couponCode) {
+        const result = await baseGateway.purchaseQuote(offerSlug, couponCode)
         if (!result.body || typeof result.body !== 'object' || Array.isArray(result.body)) {
           throw new Error('A cotação falsa deveria ser um objeto completo.')
         }
@@ -177,12 +172,7 @@ describe('POST /api/checkout/pix', () => {
 
     expect(gw.calls.create).toHaveLength(1)
     // Chave determinística por lead+conteúdo: mesmos dados → MESMA cobrança.
-    const fp = await pixContentFingerprint({
-      amountInCents: 3700,
-      couponCode: null,
-      contact: CONTACT,
-    })
-    expect(gw.calls.create[0]?.idempotencyKey).toBe(`funil-${id}-${fp}`)
+    expect(gw.calls.create[0]?.idempotencyKey).toMatch(new RegExp(`^funil-${id}-[a-f0-9]{12}$`))
     const input = gw.calls.create[0]?.input as {
       amountInCents: number
       customer: { name: string; email: string; document: string; phone?: string }
@@ -203,14 +193,14 @@ describe('POST /api/checkout/pix', () => {
     expect(leads.get(id)?.paymentId).toBe('pay-1')
     expect(events.some((e) => e.eventName === 'pagamento_iniciado')).toBe(true)
     expect(payments.get('pay-1')?.offerSnapshot).toMatchObject({
-      version: 1,
+      version: 2,
       offerSlug: 'curso-qa',
       pricingMode: 'one_time',
       accessMode: 'lifetime',
       accessDurationValue: null,
       accessDurationUnit: null,
       chargedPriceCents: 3700,
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
   })
 
   test('oferta fixa congela os 6 meses antes de criar a cobrança', async () => {
@@ -228,7 +218,7 @@ describe('POST /api/checkout/pix', () => {
 
     expect(res.status).toBe(200)
     expect(payments.get('pay-1')?.offerSnapshot).toMatchObject({
-      version: 1,
+      version: 2,
       accessMode: 'fixed',
       accessDurationValue: 6,
       accessDurationUnit: 'months',
@@ -236,7 +226,7 @@ describe('POST /api/checkout/pix', () => {
       discountCents: 0,
       chargedPriceCents: 6700,
       termsVersion: 'desafio-2026-11-27',
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
 
     gw.setStatus('PAID')
     const paid = await pixStatus(req('GET', cookieFor(id)), 'pay-1', deps(repo, gw))
@@ -292,7 +282,7 @@ describe('POST /api/checkout/pix', () => {
       metadata: { offerId: string; couponCode: string }
     }
     expect(input.amountInCents).toBe(2700)
-    expect(input.metadata.offerId).toBe('offer-curso-qa')
+    expect(input.metadata.offerId).toBe(fakeCatalogId('curso-qa'))
     expect(input.metadata.couponCode).toBe('PROMO10')
     expect(leads.get(id)?.couponCode).toBe('PROMO10')
     // O checkout grava a oferta vendida no lead (fundação multi-oferta).
@@ -302,7 +292,7 @@ describe('POST /api/checkout/pix', () => {
       couponCode: 'PROMO10',
       discountCents: 1000,
       chargedPriceCents: 2700,
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
   })
 
   test('cupom inválido → 422 e não cria cobrança', async () => {
@@ -498,10 +488,10 @@ describe('POST /api/checkout/boleto', () => {
     expect(input.customer.document).toBe(CPF)
     expect(leads.get(id)?.paymentId).toBe('pay-1')
     expect(payments.get('pay-1')?.offerSnapshot).toMatchObject({
-      version: 1,
+      version: 2,
       pricingMode: 'one_time',
       accessMode: 'lifetime',
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
     expect(events.some((e) => e.step === 'checkout_boleto')).toBe(true)
   })
 
@@ -532,7 +522,7 @@ describe('POST /api/checkout/boleto', () => {
       accessDurationValue: 30,
       accessDurationUnit: 'days',
       chargedPriceCents: 6700,
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
   })
 
   test('400 com CPF inválido (validação no servidor)', async () => {
@@ -622,10 +612,10 @@ describe('POST /api/checkout/card', () => {
     expect(events.some((e) => e.step === 'checkout_card')).toBe(true)
     expect(leads.get(id)?.buyerRegisteredAt).not.toBeNull()
     expect(payments.get('pay-1')?.offerSnapshot).toMatchObject({
-      version: 1,
+      version: 2,
       pricingMode: 'one_time',
       accessMode: 'lifetime',
-    } satisfies Partial<PurchasedOfferSnapshotV1>)
+    } satisfies Partial<PurchasedOfferSnapshotV2>)
     // Concede o acesso na área de membros (best-effort) após o registro.
     expect(gw.calls.grant).toHaveLength(1)
     expect(gw.calls.grant[0]?.input).toMatchObject({

@@ -9,6 +9,12 @@ import type {
   QuizScope,
 } from '../../src/db/repo'
 import { COMMUNITY_KIDS_FUNNEL, canonicalEventName } from '../../src/db/repo'
+import {
+  AcceptedPurchaseConflictError,
+  captureAcceptedPurchase,
+  checkAcceptedPurchaseSource,
+  type StoredAcceptedPurchase,
+} from '../../src/server/accepted-purchase'
 
 const matchesQuery = (l: Lead, term: string) =>
   (l.nome ?? '').toLowerCase().includes(term) || (l.email ?? '').toLowerCase().includes(term)
@@ -45,6 +51,7 @@ function baseLead(id: string): Lead {
 }
 
 export interface FakeRepoState {
+  acceptedPurchases: Map<string, StoredAcceptedPurchase>
   repo: FunnelRepo
   leads: Map<string, Lead>
   events: Array<{
@@ -72,6 +79,7 @@ export function createFakeRepo(): FakeRepoState {
     { leadId: string; accessPeriodMonths: number | null } & PaymentContext
   >()
   const quizVersions = new Map<string, string>()
+  const acceptedPurchases = new Map<string, StoredAcceptedPurchase>()
   let seq = 0
   const inScope = (l: Lead | undefined, scope?: QuizScope) => {
     if (!l) return false
@@ -85,8 +93,85 @@ export function createFakeRepo(): FakeRepoState {
   }
 
   const repo: FunnelRepo = {
+    async reserveAcceptedPurchase(input) {
+      const captured = await captureAcceptedPurchase(input),
+        stored = acceptedPurchases.get(captured.id)
+      if (stored) {
+        if (
+          stored.contextHash !== captured.contextHash ||
+          stored.leadId !== captured.proposal.leadId ||
+          stored.kind !== captured.proposal.kind ||
+          stored.requestHash !== captured.proposal.requestHash
+        )
+          throw new AcceptedPurchaseConflictError()
+        return structuredClone(stored)
+      }
+      if (!leads.has(captured.proposal.leadId)) throw new AcceptedPurchaseConflictError()
+      const row: StoredAcceptedPurchase = {
+        ...captured.proposal,
+        id: captured.id,
+        contextHash: captured.contextHash,
+        capturedAt: new Date(),
+        paymentId: null,
+        subscriptionId: null,
+      }
+      acceptedPurchases.set(row.id, row)
+      return structuredClone(row)
+    },
+    async acceptedPurchase(id) {
+      const row = acceptedPurchases.get(id)
+      return row ? structuredClone(row) : null
+    },
+    async acceptedPurchaseForSubscription(id) {
+      const row = [...acceptedPurchases.values()].find((row) => row.subscriptionId === id)
+      return row ? structuredClone(row) : null
+    },
+    async recordAcceptedPurchaseSource(input) {
+      const row = acceptedPurchases.get(input.id)
+      if (!row) throw new AcceptedPurchaseConflictError()
+      const checked = checkAcceptedPurchaseSource(input, row)
+      if (
+        [...acceptedPurchases.values()].some(
+          (other) =>
+            other.id !== row.id &&
+            ((checked.paymentId !== undefined && other.paymentId === checked.paymentId) ||
+              (checked.subscriptionId !== undefined &&
+                other.subscriptionId === checked.subscriptionId)),
+        )
+      )
+        throw new AcceptedPurchaseConflictError()
+      const leadBefore = structuredClone(leads.get(row.leadId)),
+        paymentBefore = checked.paymentId
+          ? structuredClone(payments.get(checked.paymentId))
+          : undefined
+      try {
+        if (checked.subscriptionId)
+          await repo.setSubscription(
+            row.leadId,
+            checked.subscriptionId,
+            row.context.offerSnapshot.billingIntervalMonths!,
+          )
+        if (checked.paymentId)
+          await repo.setPayment(
+            row.leadId,
+            checked.paymentId,
+            row.context.offerSnapshot.couponCode,
+            row.context,
+          )
+      } catch (error) {
+        if (leadBefore) leads.set(row.leadId, leadBefore)
+        if (checked.paymentId) {
+          if (paymentBefore) payments.set(checked.paymentId, paymentBefore)
+          else payments.delete(checked.paymentId)
+        }
+        throw error
+      }
+      row.paymentId = checked.paymentId ?? row.paymentId
+      row.subscriptionId = checked.subscriptionId ?? row.subscriptionId
+      return structuredClone(row)
+    },
     async createLead(funnel = null, attribution = null, quizDefinitionId = null) {
-      const id = `lead-${++seq}`
+      const id = `00000000-0000-4000-8000-${String(++seq).padStart(12, '0')}`
       leads.set(id, { ...baseLead(id), funnel: funnel ?? null, attribution, quizDefinitionId })
       return { id }
     },
@@ -399,7 +484,7 @@ export function createFakeRepo(): FakeRepoState {
     },
   }
 
-  return { repo, leads, events, processed, payments, quizVersions }
+  return { repo, leads, events, processed, payments, quizVersions, acceptedPurchases }
 }
 
 function readChargedPrice(snapshot: unknown): number | null {

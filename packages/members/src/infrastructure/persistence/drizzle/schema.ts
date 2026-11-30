@@ -1,4 +1,8 @@
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
+import { purchaseFulfillmentContracts } from './purchase-contract-schema'
+
+export { purchaseFulfillmentContracts } from './purchase-contract-schema'
+
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
@@ -4054,6 +4058,7 @@ export const cenarioPerfisPublicados = members.table(
 )
 
 export const schema = {
+  purchaseFulfillmentContracts,
   studioPublicationBindings,
   studioHostingIntervals,
   studioHostingProjection,

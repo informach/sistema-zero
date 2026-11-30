@@ -1,7 +1,9 @@
 import { and, asc, desc, eq, ilike, inArray, or, type SQL, sql } from 'drizzle-orm'
 import type { LeadAttributionV1 } from '../lib/lead-attribution'
 import type { QuizAnswers } from '../lib/quiz-types'
-import type { PurchasedOfferSnapshotV1 } from '../server/purchased-offer-snapshot'
+import type { AcceptedPurchasesPort } from '../server/accepted-purchase'
+import type { PurchasedOfferSnapshot } from '../server/purchased-offer-snapshot'
+import { DrizzleAcceptedPurchaseRepository } from './accepted-purchase.repository'
 import type { Database } from './client'
 import {
   analyticsQuizDefinitions,
@@ -51,7 +53,7 @@ export interface PaymentSnapshot {
   /** Meses de acesso desta cobrança (anual à vista = 12); ausente = vitalícia. */
   accessPeriodMonths?: number | null
   /** Contrato versionado desta cobrança; ausente apenas em escrita legada. */
-  offerSnapshot?: PurchasedOfferSnapshotV1 | null
+  offerSnapshot?: PurchasedOfferSnapshot | null
 }
 
 /** Contexto persistido por `payment_id` em `lead_payments`. */
@@ -106,7 +108,7 @@ function leadWhere(filter?: Pick<LeadFilter, 'q' | 'funnel' | 'eventCode'>): SQL
  * Porta de persistência do funil. Os endpoints dependem desta interface; os testes
  * injetam um fake em memória (DI leve, no espírito do composition-root do payments).
  */
-export interface FunnelRepo {
+export interface FunnelRepo extends AcceptedPurchasesPort {
   /** Cria um lead. `funnel` (`${audience}/${produto}`) registra a origem na criação. */
   createLead(
     funnel?: string | null,
@@ -247,7 +249,12 @@ export type FunnelDatabase = Pick<
   'select' | 'insert' | 'update' | 'delete' | 'execute' | 'transaction'
 >
 export function createFunnelRepo(db: FunnelDatabase): FunnelRepo {
+  const accepted = new DrizzleAcceptedPurchaseRepository(db)
   return {
+    reserveAcceptedPurchase: (input) => accepted.reserveAcceptedPurchase(input),
+    acceptedPurchase: (id) => accepted.acceptedPurchase(id),
+    acceptedPurchaseForSubscription: (id) => accepted.acceptedPurchaseForSubscription(id),
+    recordAcceptedPurchaseSource: (input) => accepted.recordAcceptedPurchaseSource(input),
     async createLead(funnel = null, attribution = null, quizDefinitionId = null) {
       const [row] = await db
         .insert(leads)
@@ -512,7 +519,7 @@ export function createFunnelRepo(db: FunnelDatabase): FunnelRepo {
         .where(eq(leads.id, leadId))
         .limit(1)
       if (!context) return
-      const purchased = context.offerSnapshot as Partial<PurchasedOfferSnapshotV1> | null
+      const purchased = context.offerSnapshot as Partial<PurchasedOfferSnapshot> | null
       const trusted = compactMetadata({
         funnel: context.funnel,
         offer_slug: purchased?.offerSlug ?? context.paymentOffer ?? context.offerRef,
@@ -652,7 +659,7 @@ export function createFunnelRepo(db: FunnelDatabase): FunnelRepo {
       for (const event of events) {
         const target = targetByBuyer.get(event.buyerUserId)
         if (!target) continue
-        const purchased = target.offerSnapshot as Partial<PurchasedOfferSnapshotV1> | null
+        const purchased = target.offerSnapshot as Partial<PurchasedOfferSnapshot> | null
         const eventKey = `${target.id}:${event.eventName}`
         uniqueValues.set(eventKey, {
           leadId: target.id,
@@ -720,7 +727,7 @@ export function createFunnelRepo(db: FunnelDatabase): FunnelRepo {
         .orderBy(desc(leads.paidAt), desc(leads.createdAt))
         .limit(1)
       if (!target) return
-      const purchased = target.offerSnapshot as Partial<PurchasedOfferSnapshotV1> | null
+      const purchased = target.offerSnapshot as Partial<PurchasedOfferSnapshot> | null
       await db
         .insert(funnelEvents)
         .values({

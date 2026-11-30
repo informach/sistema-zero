@@ -217,6 +217,8 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
     // processada → o gateway re-entrega e a concessão (idempotente) é retentada.
     if (deps.grantMembers || deps.sendWelcome) {
       const registered = await deps.repo.getLead(lead.id)
+      if (deps.grantMembers && !registered?.buyerUserId)
+        return jsonError('Registro do comprador pendente; reentregar.', 502, 'FULFILL_RETRY')
       if (registered?.buyerUserId) {
         if (deps.grantMembers) {
           try {

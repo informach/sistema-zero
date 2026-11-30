@@ -365,6 +365,11 @@ describe('checkout da conta autenticada', () => {
     await handleMemberCommerce(request({ ...other, checkoutId: b.checkoutId, data }), 'pay', deps)
     expect(gw.calls.createSubscription).toHaveLength(1)
     gw.gateway.getSubscription = async () => ({ status: 200, body: { status: 'CANCELED' } })
+    gw.setSubscriptionResult(201, {
+      id: 'subscription-2',
+      status: 'PENDING',
+      firstPayment: { id: 'payment-2', status: 'FAILED' },
+    })
     expect(
       (
         await handleMemberCommerce(

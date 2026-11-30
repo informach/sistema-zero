@@ -4,6 +4,10 @@ import {
   type OfferPaymentMethod,
   offerAllowsPaymentMethod,
 } from '@sistemazero/core/commerce'
+import {
+  type StudioHostingBenefits,
+  StudioHostingBenefitsSchema,
+} from '@sistemazero/core/multiplayer'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
 import { type Currency, Money } from '../value-objects/money'
@@ -29,6 +33,8 @@ export interface OfferItem {
 
 /** Núcleo comercial de apresentação que o funil renderiza (a copy longa fica no funil). */
 export interface OfferContent {
+  /** This offer's explicit hosting benefit, injected into its primary fulfillment only. */
+  studioHosting?: StudioHostingBenefits
   memberPromotion?: import('@sistemazero/core/commerce').MemberPromotion
   checkoutTerms?: import('@sistemazero/core/commerce').CheckoutTerms
   badge?: string
@@ -537,6 +543,11 @@ export const MAX_EXTRA_PROFILES_PER_OFFER = OFFER_MAX_EXTRA_PROFILES
  *   OU soma ao teto; o members trata a matrícula com `extraProfiles` só como soma).
  */
 function assertProfilesAndPaymentMethods(props: OfferProps): void {
+  if (
+    props.content?.studioHosting !== undefined &&
+    !StudioHostingBenefitsSchema.safeParse(props.content.studioHosting).success
+  )
+    throw new ValidationError('Benefício de hospedagem inválido ou de versão não suportada.')
   const methods = props.content?.paymentMethods
   if (methods !== undefined && methods !== null) {
     if (!isOfferPaymentMethodList(methods))

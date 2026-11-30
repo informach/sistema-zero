@@ -28,6 +28,7 @@ import type { AddressFormInput } from '../lib/checkout-schema'
 import type { LeadAttributionV1 } from '../lib/lead-attribution'
 import type { LeadOriginV1 } from '../lib/lead-origin'
 import type { QuizAnswers } from '../lib/quiz-types'
+import type { AcceptedPurchaseContext } from '../server/accepted-purchase'
 import type { CheckoutPlan } from '../server/checkout-plan'
 import type { MemberCheckoutPresentation, PreparedMemberCharge } from './member-commerce-types'
 
@@ -145,6 +146,53 @@ export const leads = funil.table(
  * perderia em silêncio. Alimentado pelo `setPayment`; consultado como fallback
  * pelo `findLeadByPayment`.
  */
+/** Commercial consent is durable before Payments is called; no card token or request body. */
+export const acceptedPurchaseContracts = funil.table(
+  'accepted_purchase_contracts',
+  {
+    id: uuid('id').primaryKey(),
+    idempotencyKey: text('idempotency_key').notNull(),
+    leadId: uuid('lead_id')
+      .notNull()
+      .references(() => leads.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<'pix' | 'card' | 'boleto' | 'subscription'>().notNull(),
+    requestHash: text('request_hash').notNull(),
+    contextHash: text('context_hash').notNull(),
+    context: jsonb('context').$type<AcceptedPurchaseContext>().notNull(),
+    capturedAt: timestamp('captured_at', { withTimezone: true }).notNull().defaultNow(),
+    paymentId: text('payment_id'),
+    subscriptionId: text('subscription_id'),
+  },
+  (t) => [
+    uniqueIndex('accepted_purchase_idempotency_uq').on(t.idempotencyKey),
+    index('accepted_purchase_lead_idx').on(t.leadId),
+    uniqueIndex('accepted_purchase_payment_uq')
+      .on(t.paymentId)
+      .where(sql`${t.paymentId} is not null`),
+    uniqueIndex('accepted_purchase_subscription_uq')
+      .on(t.subscriptionId)
+      .where(sql`${t.subscriptionId} is not null`),
+    check('accepted_purchase_kind', sql`${t.kind} in ('pix','card','boleto','subscription')`),
+    check(
+      'accepted_purchase_hashes',
+      sql`${t.requestHash} ~ '^[a-f0-9]{64}$' and ${t.contextHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'accepted_purchase_key',
+      sql`length(${t.idempotencyKey}) between 1 and 200 and ${t.idempotencyKey} ~ '^[!-~]+$'`,
+    ),
+    check(
+      'accepted_purchase_context',
+      sql`(jsonb_typeof(${t.context})='object' and ${t.context}->'offerSnapshot'->'version'='2'::jsonb and octet_length(${t.context}::text)<=98304) is true`,
+    ),
+    check(
+      'accepted_purchase_source',
+      sql`(${t.paymentId} is null or length(${t.paymentId}) between 1 and 100) and (${t.subscriptionId} is null or (${t.kind}='subscription' and length(${t.subscriptionId}) between 1 and 100))`,
+    ),
+    check('accepted_purchase_time', sql`isfinite(${t.capturedAt})`),
+  ],
+)
+
 export const leadPayments = funil.table(
   'lead_payments',
   {
@@ -172,9 +220,16 @@ export const leadPayments = funil.table(
     // Contrato comercial imutável aceito nesta cobrança (versão, preço, cupom,
     // garantia e política de acesso). Null apenas em cobranças legadas/ciclos.
     offerSnapshot: jsonb('offer_snapshot'),
+    purchaseContractId: uuid('purchase_contract_id').references(
+      () => acceptedPurchaseContracts.id,
+      { onDelete: 'set null' },
+    ),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('lead_payments_lead_idx').on(t.leadId)],
+  (t) => [
+    index('lead_payments_lead_idx').on(t.leadId),
+    index('lead_payments_purchase_contract_idx').on(t.purchaseContractId),
+  ],
 )
 
 /** Eventos do funil (analytics). Um lead gera N eventos ao longo do percurso. */
@@ -457,6 +512,7 @@ export const planChanges = funil.table(
 )
 
 export const schema = {
+  acceptedPurchaseContracts,
   memberCustomers,
   memberCheckouts,
   memberProductClaims,

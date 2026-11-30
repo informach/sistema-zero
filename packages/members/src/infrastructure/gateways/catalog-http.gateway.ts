@@ -1,4 +1,5 @@
 import type { Logger } from '@sistemazero/core/logging'
+import { StudioHostingBenefitsSchema } from '@sistemazero/core/multiplayer'
 import {
   type AccessType,
   type FulfillmentSpec,
@@ -137,6 +138,8 @@ function parseFulfillment(value: unknown): FulfillmentSpec | null {
   const f = value as Record<string, unknown>
   const accessType: AccessType = isAccessType(f.accessType) ? f.accessType : 'none'
   const spec: FulfillmentSpec = { accessType }
+  if (f.studioHosting !== undefined)
+    spec.studioHosting = StudioHostingBenefitsSchema.parse(f.studioHosting)
   if (typeof f.courseRef === 'string') spec.courseRef = f.courseRef
   if (Array.isArray(f.assets)) spec.assets = f.assets as FulfillmentSpec['assets']
   if (f.release && typeof f.release === 'object')

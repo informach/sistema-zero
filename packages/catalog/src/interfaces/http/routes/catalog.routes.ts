@@ -124,6 +124,25 @@ export function catalogRoutes(deps: CatalogRoutesDeps) {
         },
         { body: QuoteOfferBody },
       )
+      .post(
+        '/internal/offers/:slug/purchase-quote',
+        async ({ params, body, headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.internalToken) {
+            set.status = 503
+            return envelope(
+              'PURCHASE_CONTRACT_UNAVAILABLE',
+              'Não foi possível preparar o contrato da compra.',
+            )
+          }
+          assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+          return deps.quoteOffer.executePurchase({
+            offerSlug: params.slug,
+            couponCode: body.couponCode,
+          })
+        },
+        { body: QuoteOfferBody },
+      )
       .get('/products/by-sku/:sku', async ({ params, set }) => {
         const key = `sku:${params.sku.trim().toLowerCase()}`
         let product = productCache.get(key)

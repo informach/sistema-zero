@@ -14,6 +14,7 @@
  * Fase 2b, ligado ponta a ponta: o members concede o entitlement `community` e o
  * hub gateia `community_gated` por ela).
  */
+import type { StudioHostingBenefits } from '@sistemazero/core/multiplayer'
 export type ReleaseMode = 'immediate' | 'days_after_purchase' | 'fixed_date'
 
 export interface ReleaseRule {
@@ -27,6 +28,7 @@ export interface ReleaseRule {
 export type AccessType = 'course' | 'all_courses' | 'all_kids_courses' | 'community'
 
 export interface FulfillmentSpec {
+  studioHosting?: StudioHostingBenefits
   /** Tipo de acesso que a área de membros deve conceder. */
   accessType: AccessType
   /**

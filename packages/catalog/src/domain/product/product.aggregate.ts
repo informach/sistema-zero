@@ -1,3 +1,4 @@
+import { StudioHostingBenefitsSchema } from '@sistemazero/core/multiplayer'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { type CatalogAudience, catalogAudience } from '../shared/audience'
 import { ValidationError } from '../shared/errors'
@@ -194,6 +195,11 @@ export class ProductAggregate extends AggregateRoot<string> {
    */
   assertCoherent(): void {
     const { kind, fulfillment, components, status } = this.props
+    if (
+      fulfillment?.studioHosting !== undefined &&
+      !StudioHostingBenefitsSchema.safeParse(fulfillment.studioHosting).success
+    )
+      throw new ValidationError('Benefício de hospedagem inválido ou de versão não suportada.')
     if (
       (fulfillment?.accessType === 'all_courses' && this.audience !== 'adult') ||
       (fulfillment?.accessType === 'all_kids_courses' && this.audience !== 'kids')

@@ -4,6 +4,7 @@ import {
   type MemberPromotion,
   memberPromotionSchema,
 } from '@sistemazero/core/commerce'
+import type { StudioHostingBenefits } from '@sistemazero/core/multiplayer'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
@@ -34,6 +35,7 @@ import { TableSkeletonRows } from '@/components/admin/table-skeleton'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { MemberPromotionFields } from '@/components/catalog/member-promotion-fields'
 import { type OfferItemDraft, OfferItemsEditor } from '@/components/catalog/offer-items-editor'
+import { StudioHostingField } from '@/components/catalog/studio-hosting-field'
 import type { ApiError } from '@/lib/api'
 import { isCanceledCommunityRequest } from '@/lib/community-query'
 import { formatCents, reaisToCents } from '@/lib/format'
@@ -75,6 +77,7 @@ const ACCESS_DURATION_UNIT_LABELS: Record<AccessDurationUnit, string> = {
 }
 
 interface FormState {
+  studioHosting?: StudioHostingBenefits
   memberPromotion?: MemberPromotion
   checkoutTermsUrl: string
   checkoutTermsVersion: string
@@ -236,8 +239,10 @@ export function mergeOfferContent(
   altOffer: { slug: string; label?: string } | null,
   advertisedAccessDays: number | null = null,
   pageSellable = false,
+  studioHosting: StudioHostingBenefits | null | undefined = undefined,
 ): OfferContent | null {
   const {
+    studioHosting: _dropHosting,
     maxProfiles: _dropMax,
     altOffer: _dropAlt,
     advertisedAccessDays: _dropAdvertised,
@@ -246,6 +251,9 @@ export function mergeOfferContent(
   } = base ?? {}
   const merged: OfferContent = {
     ...rest,
+    ...((studioHosting === undefined ? base?.studioHosting : studioHosting)
+      ? { studioHosting: studioHosting ?? base?.studioHosting }
+      : {}),
     ...(max != null ? { maxProfiles: max } : {}),
     ...(altOffer ? { altOffer } : {}),
     ...(advertisedAccessDays != null ? { advertisedAccessDays } : {}),
@@ -379,6 +387,7 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
       altOfferLabel: o.content?.altOffer?.label ?? '',
       installmentsMax: o.installmentsMax != null ? String(o.installmentsMax) : '',
       guaranteeDays: o.guaranteeDays != null ? String(o.guaranteeDays) : '',
+      studioHosting: o.content?.studioHosting,
       maxProfiles: o.content?.maxProfiles != null ? String(o.content.maxProfiles) : '',
       advertisedAccessDays:
         o.content?.advertisedAccessDays != null ? String(o.content.advertisedAccessDays) : '',
@@ -534,6 +543,7 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
               altOffer,
               advertisedAccessDays,
               form.pageSellable,
+              form.studioHosting ?? null,
             ),
             checkoutTerms,
             ...(form.memberPromotion
@@ -552,6 +562,7 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
             altOffer,
             advertisedAccessDays,
             form.pageSellable,
+            form.studioHosting ?? null,
           ),
           ...(checkoutTerms ? { checkoutTerms } : {}),
           ...(form.memberPromotion
@@ -1066,6 +1077,12 @@ function OffersForCommunity({ audience }: { audience: Platform }) {
           </FormSection>
 
           <FormSection title="Extras">
+            <StudioHostingField
+              id="offer-studio-hosting"
+              offer
+              value={form.studioHosting}
+              onChange={(studioHosting) => setForm((current) => ({ ...current, studioHosting }))}
+            />
             <Field
               label="Perfis de criança (Comunidade dos Criadores)"
               htmlFor="maxProfiles"

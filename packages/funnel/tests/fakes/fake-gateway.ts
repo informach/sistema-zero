@@ -8,6 +8,7 @@ import type {
   RegisterBuyerInput,
   SendMessageInput,
 } from '../../src/lib/gateway-client'
+import { fakeCatalogId, fakePurchaseFulfillment } from './purchase-fulfillment'
 
 interface FakePix {
   txid: string
@@ -302,6 +303,8 @@ export function createFakeGateway(): FakeGatewayState {
     return base
   }
 
+  const paymentIdentities = new Map<string, string>(),
+    subscriptionIdentities = new Map<string, number>()
   const gateway: GatewayClient = {
     async getSubscription() {
       return { status: 200, body: { status: 'PENDING' } }
@@ -310,13 +313,18 @@ export function createFakeGateway(): FakeGatewayState {
       calls.create.push({ input, idempotencyKey })
       if (createResult) return createResult
       const method = (input as { method?: string }).method ?? 'PIX'
-      return { status: 201, body: bodyForMethod(method) }
+      let id = paymentIdentities.get(idempotencyKey)
+      if (!id) {
+        id = `pay-${paymentIdentities.size + 1}`
+        paymentIdentities.set(idempotencyKey, id)
+      }
+      return { status: 201, body: { ...bodyForMethod(method), id } }
     },
     async getPayment(paymentId): Promise<GatewayResult> {
       calls.get.push(paymentId)
       return {
         status: 200,
-        body: { id: view.id, status: view.status, paidAt: view.paidAt, pix, boleto, card },
+        body: { id: paymentId, status: view.status, paidAt: view.paidAt, pix, boleto, card },
       }
     },
     async getCommerceAccess(): Promise<GatewayResult> {
@@ -337,7 +345,7 @@ export function createFakeGateway(): FakeGatewayState {
       return {
         status: 200,
         body: {
-          id: `offer-${slug}`,
+          id: fakeCatalogId(slug),
           slug,
           name: 'Oferta padrão',
           priceCents: cfg?.priceCents ?? offerPriceCents,
@@ -364,14 +372,19 @@ export function createFakeGateway(): FakeGatewayState {
     async createSubscription(input, idempotencyKey): Promise<GatewayResult> {
       calls.createSubscription.push({ input, idempotencyKey })
       if (subscriptionResult) return subscriptionResult
+      let id = subscriptionIdentities.get(idempotencyKey)
+      if (!id) {
+        id = subscriptionIdentities.size + 1
+        subscriptionIdentities.set(idempotencyKey, id)
+      }
       const interval = (input as { intervalMonths?: number }).intervalMonths ?? 1
       return {
         status: 201,
         body: {
-          id: 'sub-1',
+          id: `sub-${id}`,
           status: 'ACTIVE',
           intervalMonths: interval,
-          firstPayment: { id: 'pay-sub-1', status: 'PAID' },
+          firstPayment: { id: `pay-sub-${id}`, status: 'PAID' },
         },
       }
     },
@@ -381,7 +394,7 @@ export function createFakeGateway(): FakeGatewayState {
       const price = cfg?.priceCents ?? offerPriceCents
       const pricingMode = cfg?.pricingMode ?? 'one_time'
       const base = {
-        offerId: `offer-${slug}`,
+        offerId: fakeCatalogId(slug),
         offerSlug: slug,
         currency: 'BRL',
         priceCents: price,
@@ -415,6 +428,17 @@ export function createFakeGateway(): FakeGatewayState {
           discountCents: discount,
           finalPriceCents: price - discount,
           coupon: { code, type: 'fixed', percentOff: null, amountOffCents: discountCents },
+        },
+      }
+    },
+    async purchaseQuote(slug, couponCode): Promise<GatewayResult> {
+      const result = await gateway.quoteOffer(slug, couponCode)
+      if (result.status !== 200) return result
+      return {
+        ...result,
+        body: {
+          ...(result.body as Record<string, unknown>),
+          purchaseFulfillment: fakePurchaseFulfillment(slug),
         },
       }
     },

@@ -1,4 +1,10 @@
-import { isOfferPaymentMethodList, type OfferPaymentMethod } from '@sistemazero/core/commerce'
+import {
+  isOfferPaymentMethodList,
+  type OfferPaymentMethod,
+  type PurchaseFulfillmentSnapshot,
+  PurchaseFulfillmentSnapshotSchema,
+} from '@sistemazero/core/commerce'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { GatewayClient } from '../lib/gateway-client'
 
 export type CatalogPricingMode = 'one_time' | 'subscription'
@@ -68,6 +74,7 @@ export interface OfferPlans {
 }
 
 export interface ResolvedCharge {
+  purchaseFulfillment: PurchaseFulfillmentSnapshot
   amountInCents: number
   offerId: string
   offerSlug: string
@@ -104,14 +111,15 @@ export interface QuotePreview {
  * fora/oferta inexistente → 502.
  */
 export async function resolveCharge(
-  gateway: GatewayClient,
+  gateway: Pick<GatewayClient, 'purchaseQuote'>,
   offerSlug: string,
   couponCode?: string,
 ): Promise<ChargeResolution> {
   const code = couponCode?.trim() || undefined
-  const { status, body } = await gateway.quoteOffer(offerSlug, code)
+  const { status, body } = await gateway.purchaseQuote(offerSlug, code)
   if (status === 200) {
     const q = body as {
+      purchaseFulfillment?: unknown
       offerId?: unknown
       offerSlug?: unknown
       priceCents?: unknown
@@ -127,6 +135,8 @@ export async function resolveCharge(
       coupon?: { code?: string } | null
     }
     const pricingMode = parsePricingMode(q.pricingMode)
+    const fulfillment = PurchaseFulfillmentSnapshotSchema.safeParse(q.purchaseFulfillment)
+    const offerId = IdentityUuidSchema.safeParse(q.offerId)
     const accessPolicy = parseAccessPolicy(
       q as unknown as Record<string, unknown>,
       pricingMode ?? 'one_time',
@@ -143,6 +153,10 @@ export async function resolveCharge(
         ? (q.guaranteeDays as number | null)
         : undefined
     if (
+      !fulfillment.success ||
+      !offerId.success ||
+      fulfillment.data.offerId !== offerId.data ||
+      fulfillment.data.offerSlug !== q.offerSlug ||
       typeof q.offerId !== 'string' ||
       !q.offerId ||
       typeof q.offerSlug !== 'string' ||
@@ -172,8 +186,9 @@ export async function resolveCharge(
     }
     return {
       ok: true,
+      purchaseFulfillment: fulfillment.data,
       amountInCents: q.finalPriceCents,
-      offerId: q.offerId,
+      offerId: offerId.data,
       offerSlug: q.offerSlug,
       couponCode: coupon,
       listPriceCents: q.priceCents,

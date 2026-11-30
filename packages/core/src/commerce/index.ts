@@ -1,5 +1,16 @@
 import { z } from 'zod'
 import { MAX_EXTRA_PROFILES_PER_ACCOUNT } from '../family-plan'
+import { OFFER_MAX_EXTRA_PROFILES } from './limits'
+
+export type { PurchaseFulfillmentSnapshot } from './fulfillment-snapshot'
+export {
+  PURCHASE_FULFILLMENT_MAX_BYTES,
+  PurchasedFulfillmentSpecSchema,
+  PurchaseFulfillmentSnapshotSchema,
+} from './fulfillment-snapshot'
+export { OFFER_MAX_EXTRA_PROFILES } from './limits'
+export type { PurchasedAccessPolicy } from './purchase-access-policy'
+export { PurchasedAccessPolicySchema } from './purchase-access-policy'
 
 /**
  * Perfis extras por conta pela tela Planos (lote 15, regra adotada 32), o teto da vaga da origem
@@ -154,9 +165,6 @@ export function isOfferPaymentMethodList(value: unknown): value is OfferPaymentM
     new Set(value).size === value.length
   )
 }
-
-/** Quantas crianças uma oferta pode SOMAR ao teto da conta (`content.extraProfiles`, o perfil extra). */
-export const OFFER_MAX_EXTRA_PROFILES = 10
 
 /** A oferta aceita o meio? Sem a lista (oferta de hoje), aceita todos. */
 export function offerAllowsPaymentMethod(

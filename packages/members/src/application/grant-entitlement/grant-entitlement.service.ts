@@ -1,4 +1,6 @@
 import { type BillingPeriod, readBillingPeriod } from '@sistemazero/core/billing'
+import { PurchaseFulfillmentSnapshotSchema } from '@sistemazero/core/commerce'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { Logger } from '@sistemazero/core/logging'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
@@ -13,12 +15,25 @@ import {
   MURAL_GIFT_ACCESS,
   type MuralAudience,
 } from '../../domain/entitlement/mural-visitor'
+import {
+  capturePurchaseContract,
+  PurchaseContractConflictError,
+  PurchaseContractInvalidError,
+  PurchaseContractUnavailableError,
+} from '../../domain/entitlement/purchase-contract'
 import type {
   CatalogGateway,
   ResolvedOffer,
   ResolvedOfferItem,
 } from '../../domain/ports/catalog-gateway.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
+import type {
+  GrantEntitlementUnitOfWork,
+  PurchaseContractProposal,
+  PurchaseContractRepository,
+  PurchaseSource,
+  StoredPurchaseContract,
+} from '../../domain/ports/purchase-contract.port'
 
 /**
  * Intenção de concessão. A política comprada vence os campos legados; sem ela,
@@ -26,6 +41,9 @@ import type { EntitlementRepository } from '../../domain/ports/entitlement-repos
  * ausência de ambos preserva a compra vitalícia histórica.
  */
 export interface GrantEntitlementCommand {
+  /** New immutable checkout contract. Runtime validation occurs before any write or catalog call. */
+  purchaseFulfillment?: unknown
+  purchaseTermsVersion?: string
   userId: string
   /** Slug ou id da oferta no catálogo. */
   offerRef: string
@@ -51,6 +69,8 @@ export interface GrantEntitlementCommand {
 }
 
 export interface GrantEntitlementDeps {
+  purchaseContracts?: PurchaseContractRepository
+  unitOfWork?: GrantEntitlementUnitOfWork
   catalog: CatalogGateway
   entitlements: EntitlementRepository
   graceDays: number
@@ -75,12 +95,56 @@ export interface GrantResult {
 export class GrantEntitlementService {
   constructor(private readonly deps: GrantEntitlementDeps) {}
 
-  async execute(cmd: GrantEntitlementCommand): Promise<GrantResult> {
-    // Valida a coerência ANTES de catálogo ou persistência. Uma política presente
-    // nunca é reinterpretada por campos legados divergentes.
-    const accessPolicy = resolvePurchasedAccessPolicy(cmd)
-    const billingPeriod = cmd.subscription ? confirmedBillingPeriod(cmd.subscription) : null
-    const offer = await this.deps.catalog.resolveOfferEntitlements(cmd.offerRef)
+  async execute(input: GrantEntitlementCommand): Promise<GrantResult> {
+    const cmd: GrantEntitlementCommand = {
+      ...input,
+      grantedAt: new Date(input.grantedAt.getTime()),
+      subscription: input.subscription
+        ? {
+            ...input.subscription,
+            ...(input.subscription.billingPeriod
+              ? { billingPeriod: { ...input.subscription.billingPeriod } }
+              : {}),
+          }
+        : input.subscription,
+    }
+    let proposal: PurchaseContractProposal | undefined
+    if (cmd.purchaseFulfillment !== undefined) {
+      if (!this.deps.purchaseContracts || !this.deps.unitOfWork)
+        throw new PurchaseContractUnavailableError()
+      const parsed = PurchaseFulfillmentSnapshotSchema.safeParse(cmd.purchaseFulfillment)
+      if (!parsed.success || !cmd.purchaseTermsVersion || !cmd.accessPolicy)
+        throw new PurchaseContractInvalidError()
+      const id = IdentityUuidSchema.safeParse(cmd.offerRef)
+      if (
+        cmd.offerRef !== parsed.data.offerSlug &&
+        (!id.success || id.data !== parsed.data.offerId)
+      )
+        throw new PurchaseContractConflictError()
+      if (
+        cmd.stackOnActiveSameOffer !== undefined &&
+        cmd.stackOnActiveSameOffer !== (parsed.data.stackOnActiveSameOffer === true)
+      )
+        throw new PurchaseContractConflictError()
+      proposal = capturePurchaseContract({
+        accountId: cmd.userId,
+        source: purchaseSource(cmd),
+        fulfillment: parsed.data,
+        accessPolicy: resolvePurchasedAccessPolicy(cmd),
+        termsVersion: cmd.purchaseTermsVersion,
+        billingIntervalMonths: cmd.subscription?.intervalMonths ?? null,
+        purchasedAt: cmd.grantedAt,
+      }).proposal
+    } else if (cmd.purchaseTermsVersion !== undefined) throw new PurchaseContractInvalidError()
+    const stored = await this.deps.purchaseContracts?.find(cmd.userId, purchaseSource(cmd))
+    if (stored && !this.deps.unitOfWork) throw new PurchaseContractUnavailableError()
+    // Resolve remote catalog data before opening the local account transaction.
+    if (!proposal && !stored) resolvePurchasedAccessPolicy(cmd)
+    const offer = proposal
+      ? contractOffer(proposal)
+      : stored
+        ? contractOffer(stored)
+        : await this.deps.catalog.resolveOfferEntitlements(cmd.offerRef)
     if (!offer) {
       this.deps.logger?.warn('grant.offer_not_found', {
         offerRef: cmd.offerRef,
@@ -88,6 +152,52 @@ export class GrantEntitlementService {
       })
       return { offerFound: false, granted: 0, itemsResolved: 0 }
     }
+    if (this.deps.unitOfWork)
+      return this.deps.unitOfWork.run(cmd.userId, async (scope) => {
+        const scoped = new GrantEntitlementService({
+          ...this.deps,
+          entitlements: scope.entitlements,
+          purchaseContracts: scope.contracts,
+          unitOfWork: undefined,
+        })
+        return scoped.executePrepared(cmd, offer, proposal)
+      })
+    return this.executePrepared(cmd, offer, proposal)
+  }
+
+  private async executePrepared(
+    input: GrantEntitlementCommand,
+    prepared: ResolvedOffer,
+    proposal?: PurchaseContractProposal,
+  ): Promise<GrantResult> {
+    const contract = proposal
+      ? await this.deps.purchaseContracts!.capture(proposal)
+      : await this.deps.purchaseContracts?.find(input.userId, purchaseSource(input))
+    const offer = contract ? contractOffer(contract) : prepared
+    if (contract?.source.kind === 'payment' && contract.fulfilledAt !== null)
+      return { offerFound: true, granted: 0, itemsResolved: offer.items.length }
+    const cmd: GrantEntitlementCommand = contract
+      ? {
+          ...input,
+          userId: contract.accountId,
+          offerRef: contract.fulfillment.offerSlug,
+          accessPolicy: contract.accessPolicy,
+          stackOnActiveSameOffer: contract.fulfillment.stackOnActiveSameOffer === true,
+          ...(contract.source.kind === 'payment'
+            ? { paymentId: contract.source.id, grantedAt: new Date(contract.purchasedAt.getTime()) }
+            : {
+                subscription: input.subscription
+                  ? {
+                      ...input.subscription,
+                      subscriptionId: contract.source.id,
+                      intervalMonths: contract.billingIntervalMonths,
+                    }
+                  : input.subscription,
+              }),
+        }
+      : input
+    const accessPolicy = contract?.accessPolicy ?? resolvePurchasedAccessPolicy(cmd)
+    const billingPeriod = cmd.subscription ? confirmedBillingPeriod(cmd.subscription) : null
 
     // A âncora do período (lote 15): calculada UMA vez para todos os itens da compra, antes de
     // gravar qualquer um (senão o segundo item empilharia sobre o primeiro). Sem pedido de
@@ -101,6 +211,16 @@ export class GrantEntitlementService {
     let granted = 0
     for (const item of offer.items) {
       const snapshot: EntitlementSnapshot = {
+        ...(contract
+          ? {
+              schemaVersion: 2 as const,
+              purchaseContract: {
+                version: 2 as const,
+                termsVersion: contract.termsVersion,
+                contractHash: contract.contractHash,
+              },
+            }
+          : {}),
         offerId: offer.offerId,
         offerSlug: offer.offerSlug,
         productId: item.productId,
@@ -134,6 +254,12 @@ export class GrantEntitlementService {
     const visitor = permanentMuralVisitorGrant(offer, cmd, accessPolicy)
     if (visitor && (await this.grantPermanentMuralVisitor(cmd, offer, visitor))) granted += 1
 
+    if (contract)
+      await this.deps.purchaseContracts!.markFulfilled(
+        contract.accountId,
+        contract.source,
+        contract.contractHash,
+      )
     this.deps.logger?.info('grant.done', {
       userId: cmd.userId,
       offerId: offer.offerId,
@@ -461,4 +587,21 @@ export function computeSubscriptionExpiry(
   const d = addUtcCalendarMonths(grantedAt, intervalMonths)
   d.setUTCDate(d.getUTCDate() + graceDays)
   return d
+}
+
+function purchaseSource(cmd: GrantEntitlementCommand): PurchaseSource {
+  return cmd.subscription
+    ? { kind: 'subscription', id: cmd.subscription.subscriptionId }
+    : { kind: 'payment', id: cmd.paymentId }
+}
+function contractOffer(contract: PurchaseContractProposal | StoredPurchaseContract): ResolvedOffer {
+  return {
+    offerId: contract.fulfillment.offerId,
+    offerSlug: contract.fulfillment.offerSlug,
+    items: contract.fulfillment.items,
+    accessPolicy: contract.accessPolicy,
+    ...(contract.fulfillment.advertisedAccessDays !== null
+      ? { advertisedAccessDays: contract.fulfillment.advertisedAccessDays }
+      : {}),
+  }
 }

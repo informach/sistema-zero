@@ -1,3 +1,8 @@
+import {
+  type PurchaseFulfillmentSnapshot,
+  PurchaseFulfillmentSnapshotSchema,
+} from '@sistemazero/core/commerce'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { DEFAULT_FUNNEL, getFunnelByKey } from '../funnels/registry'
 import type {
   CatalogAccessDurationUnit,
@@ -35,6 +40,12 @@ export interface PurchasedOfferSnapshotV1 {
   stackOnActiveSameOffer?: true
 }
 
+export interface PurchasedOfferSnapshotV2 extends Omit<PurchasedOfferSnapshotV1, 'version'> {
+  version: 2
+  purchaseFulfillment: PurchaseFulfillmentSnapshot
+}
+export type PurchasedOfferSnapshot = PurchasedOfferSnapshotV1 | PurchasedOfferSnapshotV2
+
 export class InvalidPurchasedOfferSnapshotError extends Error {
   constructor(message = 'Snapshot da oferta comprada é inválido.') {
     super(message)
@@ -62,7 +73,7 @@ export function createPurchasedOfferSnapshot(
     /** Lote 15: a renovação antecipada (o período novo começa no fim do atual). */
     stackOnActiveSameOffer?: boolean
   },
-): PurchasedOfferSnapshotV1 {
+): PurchasedOfferSnapshotV2 {
   const credit = input.planChangeCreditCents ?? 0
   const snapshot: PurchasedOfferSnapshotV1 = input.annualUpfront
     ? {
@@ -105,15 +116,52 @@ export function createPurchasedOfferSnapshot(
   }
   if (input.stackOnActiveSameOffer) snapshot.stackOnActiveSameOffer = true
 
-  const parsed = parsePurchasedOfferSnapshot(snapshot)
-  if (!parsed) throw new InvalidPurchasedOfferSnapshotError()
+  const fulfillment = PurchaseFulfillmentSnapshotSchema.safeParse({
+    ...charge.purchaseFulfillment,
+    ...(input.stackOnActiveSameOffer ? { stackOnActiveSameOffer: true } : {}),
+  })
+  if (!fulfillment.success) throw new InvalidPurchasedOfferSnapshotError()
+  const parsed = parsePurchasedOfferSnapshot({
+    ...snapshot,
+    version: 2,
+    purchaseFulfillment: fulfillment.data,
+  })
+  if (parsed?.version !== 2) throw new InvalidPurchasedOfferSnapshotError()
   return parsed
 }
 
-export function parsePurchasedOfferSnapshot(value: unknown): PurchasedOfferSnapshotV1 | null {
+export function parsePurchasedOfferSnapshot(value: unknown): PurchasedOfferSnapshot | null {
   if (!value || typeof value !== 'object') return null
   const s = value as Record<string, unknown>
-  if (s.version !== 1) return null
+  if (s.version !== 1 && s.version !== 2) return null
+  if (s.version === 1 && s.purchaseFulfillment !== undefined) return null
+  if (
+    s.version === 2 &&
+    Object.keys(s).some(
+      (key) =>
+        ![
+          'version',
+          'offerId',
+          'offerSlug',
+          'pricingMode',
+          'billingIntervalMonths',
+          'accessMode',
+          'accessDurationValue',
+          'accessDurationUnit',
+          'listPriceCents',
+          'couponCode',
+          'discountCents',
+          'chargedPriceCents',
+          'currency',
+          'guaranteeDays',
+          'termsVersion',
+          'planChangeCreditCents',
+          'stackOnActiveSameOffer',
+          'purchaseFulfillment',
+        ].includes(key),
+    )
+  )
+    return null
   if (typeof s.offerId !== 'string' || !s.offerId) return null
   if (typeof s.offerSlug !== 'string' || !s.offerSlug) return null
   if (s.pricingMode !== 'one_time' && s.pricingMode !== 'subscription') return null
@@ -159,6 +207,22 @@ export function parsePurchasedOfferSnapshot(value: unknown): PurchasedOfferSnaps
     }
   }
 
+  if (s.version === 2) {
+    const fulfillment = PurchaseFulfillmentSnapshotSchema.safeParse(s.purchaseFulfillment)
+    if (
+      !fulfillment.success ||
+      fulfillment.data.offerId !== s.offerId ||
+      fulfillment.data.offerSlug !== s.offerSlug ||
+      typeof s.termsVersion !== 'string' ||
+      s.termsVersion.length > 200 ||
+      (s.stackOnActiveSameOffer === true) !== (fulfillment.data.stackOnActiveSameOffer === true) ||
+      (s.stackOnActiveSameOffer === true &&
+        (s.pricingMode !== 'one_time' || s.accessMode !== 'fixed'))
+    )
+      return null
+    // Isolate the frozen delivery graph from callers and raw JSONB objects.
+    return { ...s, purchaseFulfillment: fulfillment.data } as unknown as PurchasedOfferSnapshotV2
+  }
   return s as unknown as PurchasedOfferSnapshotV1
 }
 
@@ -168,4 +232,17 @@ function positiveInteger(value: unknown): value is number {
 
 function nonNegativeInteger(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 0
+}
+
+/** Bind the complete accepted commercial contract to the payments idempotency payload. */
+export async function purchasedOfferFingerprint(
+  snapshot: PurchasedOfferSnapshotV2,
+): Promise<string> {
+  const parsed = parsePurchasedOfferSnapshot(snapshot)
+  if (parsed?.version !== 2) throw new InvalidPurchasedOfferSnapshotError()
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(canonicalJson(parsed)),
+  )
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
 }

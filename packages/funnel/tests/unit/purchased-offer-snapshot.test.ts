@@ -3,12 +3,15 @@ import type { ResolvedCharge } from '../../src/server/catalog'
 import {
   createPurchasedOfferSnapshot,
   parsePurchasedOfferSnapshot,
+  purchasedOfferFingerprint,
   termsVersionForFunnel,
 } from '../../src/server/purchased-offer-snapshot'
+import { fakeCatalogId, fakePurchaseFulfillment } from '../fakes/purchase-fulfillment'
 
 function charge(patch: Partial<ResolvedCharge> = {}): ResolvedCharge {
   return {
-    offerId: 'offer-1',
+    offerId: fakeCatalogId('desafio-primeiro-jogo-30-dias'),
+    purchaseFulfillment: fakePurchaseFulfillment('desafio-primeiro-jogo-30-dias'),
     offerSlug: 'desafio-primeiro-jogo-30-dias',
     pricingMode: 'one_time',
     billingIntervalMonths: null,
@@ -32,8 +35,9 @@ describe('snapshot imutável da oferta comprada', () => {
         termsVersion: termsVersionForFunnel('kids/desafio-primeiro-jogo'),
       }),
     ).toEqual({
-      version: 1,
-      offerId: 'offer-1',
+      version: 2,
+      offerId: fakeCatalogId('desafio-primeiro-jogo-30-dias'),
+      purchaseFulfillment: fakePurchaseFulfillment('desafio-primeiro-jogo-30-dias'),
       offerSlug: 'desafio-primeiro-jogo-30-dias',
       pricingMode: 'one_time',
       billingIntervalMonths: null,
@@ -117,5 +121,43 @@ describe('snapshot imutável da oferta comprada', () => {
         accessDurationValue: null,
       }),
     ).toBeNull()
+  })
+
+  test('lê V1 histórico e fecha versões futuras, downgrade e campos desconhecidos do V2', () => {
+    const current = createPurchasedOfferSnapshot(charge(), { termsVersion: 'terms-v1' })
+    const { purchaseFulfillment: _delivery, ...commercial } = current
+    expect(parsePurchasedOfferSnapshot({ ...commercial, version: 1 })?.version).toBe(1)
+    expect(parsePurchasedOfferSnapshot({ ...current, version: 3 })).toBeNull()
+    expect(parsePurchasedOfferSnapshot({ ...current, version: 1 })).toBeNull()
+    expect(parsePurchasedOfferSnapshot({ ...current, extra: 'unrecognized' })).toBeNull()
+    expect(
+      parsePurchasedOfferSnapshot({
+        ...current,
+        purchaseFulfillment: { ...current.purchaseFulfillment, offerSlug: 'other' },
+      }),
+    ).toBeNull()
+    expect(parsePurchasedOfferSnapshot({ ...current, stackOnActiveSameOffer: true })).toBeNull()
+  })
+
+  test('hash comercial inclui benefícios e Termo, com ordem canônica e cópia isolada', async () => {
+    const input = charge(),
+      snapshot = createPurchasedOfferSnapshot(input, { termsVersion: 'terms-v1' })
+    const before = await purchasedOfferFingerprint(snapshot)
+    input.purchaseFulfillment.items[0]!.fulfillment.studioHosting!.multiplayer = true
+    expect(snapshot.purchaseFulfillment.items[0]!.fulfillment.studioHosting?.multiplayer).toBe(
+      false,
+    )
+    expect(
+      await purchasedOfferFingerprint(
+        createPurchasedOfferSnapshot(input, { termsVersion: 'terms-v1' }),
+      ),
+    ).not.toBe(before)
+    expect(await purchasedOfferFingerprint({ ...snapshot, termsVersion: 'terms-v2' })).not.toBe(
+      before,
+    )
+    const reordered = Object.fromEntries(Object.entries(snapshot).reverse())
+    const parsed = parsePurchasedOfferSnapshot(reordered)
+    if (parsed?.version !== 2) throw new Error('Valid reordered V2 required')
+    expect(await purchasedOfferFingerprint(parsed)).toBe(before)
   })
 })

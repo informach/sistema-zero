@@ -1,10 +1,9 @@
+import type { PurchasedAccessPolicy } from '@sistemazero/core/commerce'
 import type { AccessType, FulfillmentSpec } from './fulfillment'
 
+export type { PurchasedAccessPolicy } from '@sistemazero/core/commerce'
+
 /** Política comercial comprada, congelada junto com a matrícula. */
-export type PurchasedAccessPolicy =
-  | { mode: 'lifetime'; durationValue: null; durationUnit: null }
-  | { mode: 'fixed'; durationValue: number; durationUnit: 'days' | 'months' }
-  | { mode: 'billing_cycle'; durationValue: null; durationUnit: null }
 
 /**
  * Snapshot CONGELADO do que a oferta concedeu no momento do grant (padrão "pedido
@@ -12,6 +11,8 @@ export type PurchasedAccessPolicy =
  * depois NÃO altera o que já foi concedido. É gravado em `entitlements.snapshot`.
  */
 export interface EntitlementSnapshot {
+  schemaVersion?: 2
+  purchaseContract?: { version: 2; termsVersion: string; contractHash: string }
   offerId: string
   offerSlug: string
   productId: string

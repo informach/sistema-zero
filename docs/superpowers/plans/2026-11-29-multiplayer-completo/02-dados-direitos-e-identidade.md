@@ -107,7 +107,7 @@ test('uma compra usa seu snapshot, não o catálogo editado depois', async () =>
 ```
 
 As funções são helpers da integração que chamam catálogo/compra reais; `benefitsFromPurchase(id)` é adaptador de leitura da aplicação sob teste.
-- [ ] Rodar teste via runner protegido; implementar leitores do formato novo antes de ativar escritores. Dado legado usa tabela de mapeamento versionada por produto/contrato, nunca inferência por nome visível ou slug parcialmente parecido.
+- [x] Rodar teste via runner protegido; implementar leitores do formato novo antes de ativar escritores. Dado legado usa tabela de mapeamento versionada por produto/contrato, nunca inferência por nome visível ou slug parcialmente parecido. [Checkpoint local](../../../qa/multiplayer/MP-12-progresso.md); ativação pública e mapa comercial continuam pendentes.
 - [ ] Gerar plano read-only de ofertas e licenças selecionadas. Assinaturas/instituições podem receber multiplayer; cursos avulsos e presentes não recebem automaticamente. Não reescrever snapshots históricos ou fim de compras antigas.
 - [ ] Rodar testes catálogo/Members, DTOs Admin e compra real em sandbox financeiro, sem QA em métricas de produção. Registrar MP-12, versão do mapa e decisão comercial necessária para ativação; comitar.
 

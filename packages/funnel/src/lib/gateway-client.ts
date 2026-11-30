@@ -150,6 +150,8 @@ export interface SendMessageInput {
 
 /** Corpo de `POST /members/webhooks/grant` (gateway → @sistemazero/members). */
 export interface GrantMembersInput {
+  purchaseFulfillment?: import('@sistemazero/core/commerce').PurchaseFulfillmentSnapshot
+  purchaseTermsVersion?: string
   userId: string
   /** Slug ou id da oferta no catálogo (a área de membros resolve o que ela dá direito). */
   offerRef: string
@@ -367,6 +369,17 @@ export function createGatewayClient(opts: GatewayClientOptions) {
     async quoteOffer(slug: string, couponCode?: string): Promise<GatewayResult> {
       const rawBody = JSON.stringify(couponCode ? { couponCode } : {})
       const path = `/catalog/offers/${encodeURIComponent(slug)}/quote`
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },
+        timeoutMs,
+      )
+    },
+
+    /** Private accepted-purchase contract. Never exposed by the public coupon preview. */
+    async purchaseQuote(slug: string, couponCode?: string): Promise<GatewayResult> {
+      const rawBody = JSON.stringify(couponCode ? { couponCode } : {})
+      const path = `/catalog/internal/offers/${encodeURIComponent(slug)}/purchase-quote`
       return requestJson(
         `${opts.baseUrl}${path}`,
         { method: 'POST', headers: buildHeaders('POST', path, rawBody), body: rawBody },

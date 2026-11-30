@@ -176,6 +176,7 @@ export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
 export function buildApp(
   opts: {
+    grant?: GrantEntitlementService
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
@@ -323,13 +324,15 @@ export function buildApp(
   )
   const awardGamification = new AwardGamificationService(gamification, clock, silentLogger)
   const accessCheck = new AccessCheckService(entitlements, clock)
-  const grant = new GrantEntitlementService({
-    catalog,
-    entitlements,
-    graceDays: 3,
-    newId: () => randomUUID(),
-    logger: silentLogger,
-  })
+  const grant =
+    opts.grant ??
+    new GrantEntitlementService({
+      catalog,
+      entitlements,
+      graceDays: 3,
+      newId: () => randomUUID(),
+      logger: silentLogger,
+    })
   const revoke = new RevokeEntitlementService({ entitlements, clock, logger: silentLogger })
 
   // Fake do hub: registra as notificações de mudança de acesso (grant) p/ asserção.

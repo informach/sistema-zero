@@ -5,6 +5,7 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { COMMUNITY_NAMES, type Platform } from '@/lib/platform'
 import type { AccessType, FulfillmentSpec, ReleaseMode } from '@/lib/types'
+import { StudioHostingField } from './studio-hosting-field'
 
 const ACCESS_TYPES: { value: AccessType; label: string }[] = [
   { value: 'course', label: 'Um curso' },
@@ -70,6 +71,7 @@ export function FulfillmentEditor({
     if (
       next.accessType === 'course' &&
       !next.courseRef &&
+      next.studioHosting === undefined &&
       (!next.release || next.release.mode === 'immediate')
     ) {
       onChange(null)
@@ -156,6 +158,12 @@ export function FulfillmentEditor({
           , inclusive os lançados depois da compra. Não precisa configurar mais nada.
         </p>
       )}
+
+      <StudioHostingField
+        id="product-studio-hosting"
+        value={spec.studioHosting}
+        onChange={(studioHosting) => update({ studioHosting })}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field

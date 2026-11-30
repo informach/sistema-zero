@@ -3,6 +3,11 @@ import postgres from 'postgres'
 import { schema } from './schema'
 
 export type Database = PostgresJsDatabase<typeof schema>
+/** Public SQL capabilities shared by a root connection and its real Drizzle transaction. */
+export type MembersDatabaseExecutor = Pick<
+  Database,
+  'select' | 'selectDistinct' | 'insert' | 'update' | 'delete' | 'execute' | 'transaction'
+>
 
 /** Cliente postgres.js cru — usado pelo probe de readiness e pelo advisory lock da limpeza. */
 export type PgClient = ReturnType<typeof postgres>

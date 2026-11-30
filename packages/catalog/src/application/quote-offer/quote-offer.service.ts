@@ -1,3 +1,7 @@
+import {
+  type PurchaseFulfillmentSnapshot,
+  PurchaseFulfillmentSnapshotSchema,
+} from '@sistemazero/core/commerce'
 import { couponCampaignId } from '../../domain/coupon/campaign-coupon'
 import {
   CouponExpiredError,
@@ -10,9 +14,11 @@ import type { CampaignPolicyClient } from '../../domain/ports/campaign-policy.po
 import type { CouponRepository } from '../../domain/ports/coupon-repository.port'
 import type { OfferRepository } from '../../domain/ports/offer-repository.port'
 import type { ProductRepository } from '../../domain/ports/product-repository.port'
+import type { ResolvedEntitlement } from '../../domain/services/resolve-entitlements'
 import type { CatalogAudience } from '../../domain/shared/audience'
 import { ValidationError } from '../../domain/shared/errors'
 import { assertActiveOfferDeliverable } from '../create-offer/create-offer.service'
+import { materializeOfferFulfillment } from '../mappers/offer-fulfillment'
 import { toOfferAccessPolicyView } from '../mappers/offer-view'
 import type { OfferQuoteView } from '../mappers/quote-view'
 import type { ResolveOfferEntitlementsService } from '../resolve-offer-entitlements/resolve-offer-entitlements.service'
@@ -38,16 +44,31 @@ export class QuoteOfferService {
   ) {}
 
   async execute(command: QuoteOfferCommand): Promise<OfferQuoteView> {
+    const { purchaseFulfillment: _private, ...quote } = await this.quote(command, false)
+    return quote
+  }
+  async executePurchase(
+    command: QuoteOfferCommand,
+  ): Promise<OfferQuoteView & { purchaseFulfillment: PurchaseFulfillmentSnapshot }> {
+    const result = await this.quote(command, true)
+    if (!result.purchaseFulfillment)
+      throw new OfferNotAvailableError('Não foi possível preparar o contrato desta oferta.')
+    return { ...result, purchaseFulfillment: result.purchaseFulfillment }
+  }
+  private async quote(
+    command: QuoteOfferCommand,
+    capture: boolean,
+  ): Promise<OfferQuoteView & { purchaseFulfillment?: PurchaseFulfillmentSnapshot }> {
     const offer = await this.offers.findBySlug(command.offerSlug)
     if (!offer) throw new OfferNotFoundError()
     // Disponibilidade é AUTORITATIVA aqui: a cotação é o gate de cobrança do funil,
     // então oferta pausada/draft/arquivada (ou fora da janela) não gera preço a cobrar.
     if (!offer.isAvailable()) throw new OfferNotAvailableError()
-    const audience = await this.assertDeliverable(offer)
+    const { audience, resolved } = await this.assertDeliverable(offer)
 
     const priceCents = offer.priceCents
     if (priceCents <= 0) throw new OfferNotAvailableError('Oferta sem preço cobrável')
-    const base: OfferQuoteView = {
+    const base: OfferQuoteView & { purchaseFulfillment?: PurchaseFulfillmentSnapshot } = {
       offerId: offer.id,
       offerSlug: offer.slug,
       currency: offer.currency,
@@ -59,6 +80,25 @@ export class QuoteOfferService {
       discountCents: 0,
       finalPriceCents: priceCents,
       coupon: null,
+    }
+    if (capture) {
+      const { items, applied, extraApplied, hostingApplied } = materializeOfferFulfillment(
+        offer,
+        resolved,
+      )
+      if (
+        (offer.content?.maxProfiles && !applied) ||
+        (offer.content?.extraProfiles && !extraApplied) ||
+        (offer.content?.studioHosting && !hostingApplied)
+      )
+        throw new OfferNotAvailableError('Não foi possível preparar os benefícios desta oferta.')
+      base.purchaseFulfillment = PurchaseFulfillmentSnapshotSchema.parse({
+        version: 1,
+        offerId: offer.id,
+        offerSlug: offer.slug,
+        advertisedAccessDays: offer.content?.advertisedAccessDays ?? null,
+        items,
+      })
     }
 
     const code = command.couponCode?.trim()
@@ -120,17 +160,19 @@ export class QuoteOfferService {
     }
   }
 
-  private async assertDeliverable(offer: OfferAggregate): Promise<CatalogAudience> {
+  private async assertDeliverable(
+    offer: OfferAggregate,
+  ): Promise<{ audience: CatalogAudience; resolved: ResolvedEntitlement[] }> {
     const product = await this.products.findById(offer.productId)
     if (!product) throw new OfferNotAvailableError('Oferta sem produto principal válido')
     try {
-      await assertActiveOfferDeliverable(offer, product, this.resolver)
+      const resolved = await assertActiveOfferDeliverable(offer, product, this.resolver)
+      return { audience: product.audience, resolved }
     } catch (error) {
       if (error instanceof ValidationError) {
         throw new OfferNotAvailableError('Oferta sem entrega disponível')
       }
       throw error
     }
-    return product.audience
   }
 }

@@ -1,10 +1,12 @@
 import { z } from 'zod'
 import type { CreateSubscriptionInput } from '../lib/gateway-client'
 import { json, jsonError } from '../lib/http'
+import { AcceptedPurchaseConflictError } from './accepted-purchase'
 import { redeemCouponBestEffort } from './catalog'
 import type { CheckoutDeps } from './checkout'
 import { runPostPayment } from './checkout-fulfillment'
 import type { CheckoutPlan } from './checkout-plan'
+import { reserveCheckoutPurchaseContract } from './checkout-purchase-contract'
 import { paymentApprovedAt } from './payment-approved-at'
 
 const paymentReceipt = z.object({
@@ -63,6 +65,14 @@ export async function executeCheckoutPlan(
   deps: CheckoutDeps,
 ): Promise<CheckoutExecution> {
   const body: unknown = JSON.parse(plan.bodyJson)
+  let acceptedPurchase: Awaited<ReturnType<typeof reserveCheckoutPurchaseContract>>
+  try {
+    acceptedPurchase = await reserveCheckoutPurchaseContract(deps.repo, plan)
+  } catch (error) {
+    if (error instanceof AcceptedPurchaseConflictError)
+      return { outcome: 'unknown', response: jsonError(error.message, 409, error.code) }
+    throw error
+  }
   let result: Awaited<ReturnType<CheckoutDeps['gateway']['createPayment']>>
   try {
     result =
@@ -132,14 +142,23 @@ export async function executeCheckoutPlan(
         ),
       }
     const receipt = parsed.data
-    await deps.repo.setSubscription(plan.leadId, receipt.id, plan.intervalMonths)
-    if (receipt.firstPayment)
-      await deps.repo.setPayment(
-        plan.leadId,
-        receipt.firstPayment.id,
-        plan.couponCode,
-        plan.paymentContext,
-      )
+    if (acceptedPurchase)
+      await deps.repo.recordAcceptedPurchaseSource({
+        id: acceptedPurchase.id,
+        leadId: plan.leadId,
+        subscriptionId: receipt.id,
+        ...(receipt.firstPayment ? { paymentId: receipt.firstPayment.id } : {}),
+      })
+    if (!acceptedPurchase) {
+      await deps.repo.setSubscription(plan.leadId, receipt.id, plan.intervalMonths)
+      if (receipt.firstPayment)
+        await deps.repo.setPayment(
+          plan.leadId,
+          receipt.firstPayment.id,
+          plan.couponCode,
+          plan.paymentContext,
+        )
+    }
     await deps.repo.insertEvent(plan.leadId, 'pagamento_iniciado', event)
     if (receipt.status === 'ACTIVE' && receipt.firstPayment?.status === 'PAID') {
       const first = receipt.firstPayment
@@ -164,7 +183,14 @@ export async function executeCheckoutPlan(
       response: jsonError('Não foi possível conferir o recibo do pagamento.', 502, 'GATEWAY_ERROR'),
     }
   const receipt = parsed.data
-  await deps.repo.setPayment(plan.leadId, receipt.id, plan.couponCode, plan.paymentContext)
+  if (acceptedPurchase)
+    await deps.repo.recordAcceptedPurchaseSource({
+      id: acceptedPurchase.id,
+      leadId: plan.leadId,
+      paymentId: receipt.id,
+    })
+  if (!acceptedPurchase)
+    await deps.repo.setPayment(plan.leadId, receipt.id, plan.couponCode, plan.paymentContext)
   await deps.repo.insertEvent(plan.leadId, 'pagamento_iniciado', event)
   if (plan.kind === 'card' && receipt.status === 'PAID') {
     if (await deps.repo.markPaid(plan.leadId, paymentApprovedAt(receipt.paidAt), receipt.id)) {

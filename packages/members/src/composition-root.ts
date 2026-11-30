@@ -210,6 +210,7 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleGalleryCopyRepository } from './infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleGrantEntitlementUnitOfWork } from './infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import {
   DrizzleHelpCollectionRepository,
   DrizzleHelpTutorialRepository,
@@ -243,6 +244,7 @@ import { DrizzlePensaTeamRepository } from './infrastructure/persistence/drizzle
 import { DrizzlePintaCausalRepository } from './infrastructure/persistence/drizzle/pinta-causal-units.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
+import { DrizzlePurchaseContractRepository } from './infrastructure/persistence/drizzle/purchase-contract.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
 import { DrizzleRoomRepository } from './infrastructure/persistence/drizzle/room.repository'
@@ -1287,6 +1289,8 @@ export async function createApplication(env: Env): Promise<Application> {
   const grant = new GrantEntitlementService({
     catalog,
     entitlements,
+    purchaseContracts: new DrizzlePurchaseContractRepository(db),
+    unitOfWork: new DrizzleGrantEntitlementUnitOfWork(db),
     graceDays: env.SUBSCRIPTION_GRACE_DAYS,
     newId: () => randomUUID(),
     logger,

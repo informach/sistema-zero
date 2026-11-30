@@ -3,11 +3,8 @@ import type { OfferAggregate } from '../../domain/offer/offer.aggregate'
 import type { OfferRepository } from '../../domain/ports/offer-repository.port'
 import type { ProductRepository } from '../../domain/ports/product-repository.port'
 import { ProductNotFoundError } from '../../domain/product/product.errors'
-import {
-  type EntitlementView,
-  toEntitlementItemView,
-  toEntitlementView,
-} from '../mappers/entitlement-view'
+import { type EntitlementView, toEntitlementItemView } from '../mappers/entitlement-view'
+import { materializeOfferFulfillment } from '../mappers/offer-fulfillment'
 import {
   type OfferAccessPolicyView,
   type OfferView,
@@ -73,27 +70,11 @@ export class GetOfferService {
     // fulfillment do entitlement PRIMÁRIO (e descarta qualquer valor legado vindo do
     // produto) → é o que o members congela no snapshot e o auth usa ao criar perfil.
     const offerMaxProfiles = offer.content?.maxProfiles
-    // Lote 13 (Famílias e Escolas): o perfil extra SOMA crianças ao teto; mesmo caminho do teto.
     const offerExtraProfiles = offer.content?.extraProfiles
-    let applied = false
-    let extraApplied = false
-    const items = resolved.map(toEntitlementView).map((it) => {
-      if (!it.fulfillment) return it
-      const { maxProfiles: _legacy, extraProfiles: _legacyExtra, ...fulfillment } = it.fulfillment
-      if (it.isPrimary && (offerMaxProfiles || offerExtraProfiles)) {
-        if (offerMaxProfiles) applied = true
-        if (offerExtraProfiles) extraApplied = true
-        return {
-          ...it,
-          fulfillment: {
-            ...fulfillment,
-            ...(offerMaxProfiles ? { maxProfiles: offerMaxProfiles } : {}),
-            ...(offerExtraProfiles ? { extraProfiles: offerExtraProfiles } : {}),
-          },
-        }
-      }
-      return { ...it, fulfillment }
-    })
+    const { items, applied, extraApplied, hostingApplied } = materializeOfferFulfillment(
+      offer,
+      resolved,
+    )
     // A oferta define um teto de perfis mas ele não pôde ser injetado: o item
     // primário não tem fulfillment, ou o grafo não resolveu um primário (oferta
     // quebrada/draft). Sem isto o comprador cairia no default do members em silêncio.
@@ -109,6 +90,12 @@ export class GetOfferService {
         offerId: offer.id,
         offerSlug: offer.slug,
         extraProfiles: offerExtraProfiles,
+      })
+    }
+    if (offer.content?.studioHosting && !hostingApplied) {
+      this.logger.warn('catalog.studio_hosting_unapplied', {
+        offerId: offer.id,
+        offerSlug: offer.slug,
       })
     }
     return {

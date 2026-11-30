@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
 import { createLogger } from '@sistemazero/core/logging'
+import { z } from 'zod'
 import { CampaignCouponService } from '../../src/application/campaign-coupon/campaign-coupon.service'
 import { CreateCouponService } from '../../src/application/create-coupon/create-coupon.service'
 import { CreateOfferService } from '../../src/application/create-offer/create-offer.service'
@@ -92,6 +93,78 @@ function req(
 const ADMIN = { 'x-auth-user-role': 'admin', 'x-auth-user-status': 'active' }
 
 describe('catalog HTTP', () => {
+  it('DTOs do Admin preservam hospedagem do produto e a negativa explícita da oferta', async () => {
+    const token = 'catalog-purchase-quote-test-token',
+      headers = { ...ADMIN, 'x-internal-token': token }
+    const built = build({
+      env: loadEnv({
+        DATABASE_URL: 'postgres://localhost:5433/test',
+        NODE_ENV: 'test',
+        REQUIRE_ADMIN: 'true',
+        INTERNAL_API_TOKEN: token,
+      }),
+    })
+    const included = { version: 1, singlePlayer: true, multiplayer: true },
+      excluded = { version: 1, singlePlayer: false, multiplayer: false }
+    const productResponse = await built.app.handle(
+      req('POST', '/catalog/products', {
+        headers,
+        body: {
+          audience: 'kids',
+          sku: 'studio-hosting',
+          slug: 'studio-hosting',
+          name: 'Estúdio',
+          kind: 'tool',
+          status: 'active',
+          fulfillment: { accessType: 'community', courseRef: 'studio', studioHosting: included },
+        },
+      }),
+    )
+    expect(productResponse.status).toBe(201)
+    const productBody = await productResponse.json()
+    const product = z.object({ id: z.string().uuid() }).parse(productBody)
+    expect(productBody).toMatchObject({ fulfillment: { studioHosting: included } })
+    const offerResponse = await built.app.handle(
+      req('POST', '/catalog/offers', {
+        headers,
+        body: {
+          productId: product.id,
+          code: 'studio-offer',
+          slug: 'studio-offer',
+          name: 'Oferta',
+          priceCents: 9700,
+          status: 'active',
+          accessMode: 'fixed',
+          accessDurationValue: 6,
+          accessDurationUnit: 'months',
+          content: { studioHosting: excluded },
+        },
+      }),
+    )
+    expect(offerResponse.status).toBe(201)
+    expect(await offerResponse.json()).toMatchObject({ content: { studioHosting: excluded } })
+    const quote = await built.app.handle(
+      req('POST', '/catalog/internal/offers/studio-offer/purchase-quote', { headers, body: {} }),
+    )
+    expect(quote.status).toBe(200)
+    expect(await quote.json()).toMatchObject({
+      purchaseFulfillment: { items: [{ fulfillment: { studioHosting: excluded } }] },
+    })
+    const bad = await built.app.handle(
+      req('PATCH', `/catalog/products/${product.id}`, {
+        headers,
+        body: {
+          fulfillment: {
+            accessType: 'community',
+            courseRef: 'studio',
+            studioHosting: { ...included, version: 2 },
+          },
+        },
+      }),
+    )
+    expect(bad.status).toBe(400)
+  })
+
   it('oferta principal da página: só oferta do produto; a leitura pública traz o slug (pelo SKU)', async () => {
     const { app, createProduct, createOffer } = build()
     const base = {

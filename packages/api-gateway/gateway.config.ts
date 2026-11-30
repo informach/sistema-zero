@@ -1633,6 +1633,16 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 120, windowMs: 60_000, by: 'ip' },
     },
+    {
+      id: 'catalog-purchase-quote',
+      methods: ['POST'],
+      pathPattern: '/catalog/internal/offers/:slug/purchase-quote',
+      service: 'catalog',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms: catalogInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 1200, windowMs: 60000, by: 'principal' },
+    },
     // Cadastro/edição de cupons (admin via JWT + RBAC).
     {
       id: 'catalog-coupons-write',

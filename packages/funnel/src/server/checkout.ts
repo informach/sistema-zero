@@ -6,9 +6,11 @@ import {
   PAYMENT_ORIGIN_SOURCE_KEY,
   sanitizeOriginSource,
 } from '@sistemazero/core/referrals'
+import { AcceptedPurchaseConflictError, acceptedPurchaseId } from './accepted-purchase'
 import { executeCheckoutPlan } from './checkout-dispatch'
 import { runPostPayment } from './checkout-fulfillment'
 import type { CheckoutPlan } from './checkout-plan'
+import { reserveCheckoutPurchaseContract } from './checkout-purchase-contract'
 
 export { runPostPayment } from './checkout-fulfillment'
 
@@ -48,6 +50,7 @@ import { applyPaymentContextToLead } from './payment-context'
 import {
   createPurchasedOfferSnapshot,
   InvalidPurchasedOfferSnapshotError,
+  purchasedOfferFingerprint,
   termsVersionForFunnel,
 } from './purchased-offer-snapshot'
 
@@ -430,6 +433,7 @@ export async function pixContentFingerprint(input: {
   contact: CheckoutContactInput
   /** A origem que vai ao metadata: outra origem = outro payload = outra chave. */
   origin?: string | null
+  purchaseContractHash?: string
 }): Promise<string> {
   const parts: (string | number)[] = [
     input.amountInCents,
@@ -440,6 +444,7 @@ export async function pixContentFingerprint(input: {
   ]
   // Sem origem a chave fica a de sempre (Pix já gerado antes do deploy segue o mesmo).
   if (input.origin) parts.push(input.origin)
+  if (input.purchaseContractHash) parts.push(input.purchaseContractHash)
   const canonical = parts.join('|')
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical))
   return [...new Uint8Array(digest)]
@@ -504,6 +509,7 @@ export async function preparePix(
     // Lote 15: a renovação antecipada dos 6 meses (o members ancora o período novo no fim do atual).
     ...(deps.stackOnActiveSameOffer && !annualUpfront ? { stackOnActiveSameOffer: true } : {}),
   })
+  const purchaseContractHash = await purchasedOfferFingerprint(offerSnapshot)
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
   // Idempotência determinística por lead+CONTEÚDO → retry com os mesmos dados
@@ -523,8 +529,10 @@ export async function preparePix(
     couponCode: charge.couponCode,
     contact: c.contact,
     origin: originKey || null,
+    purchaseContractHash,
   })
   const idempotencyKey = `funil-${lead.id}-${fingerprint}`
+  const purchaseContractId = await acceptedPurchaseId(idempotencyKey)
   const input = {
     amountInCents: charge.amountInCents,
     method: 'PIX',
@@ -537,7 +545,11 @@ export async function preparePix(
       // Telefone vem do FORMULÁRIO do checkout (fonte da verdade), já gravado no lead.
       phone: c.contact.telefone.replace(/\D/g, ''),
     },
-    metadata: leadMetadata(lead, productSku, charge),
+    metadata: {
+      ...leadMetadata(lead, productSku, charge),
+      purchaseContractHash,
+      purchaseContractId,
+    },
   }
 
   return {
@@ -618,9 +630,11 @@ export async function startBoleto(request: Request, deps: CheckoutDeps): Promise
     termsVersion: deps.termsVersion ?? termsVersionForFunnel(lead.funnel),
     annualUpfront,
   })
+  const purchaseContractHash = await purchasedOfferFingerprint(offerSnapshot)
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
   const idempotencyKey = `funil-${lead.id}-boleto`
+  const purchaseContractId = await acceptedPurchaseId(idempotencyKey)
   const input = {
     amountInCents: charge.amountInCents,
     method: 'BOLETO',
@@ -633,9 +647,35 @@ export async function startBoleto(request: Request, deps: CheckoutDeps): Promise
       address: cleanAddress(form.address),
     },
     boleto: { expiresInDays: 3, message: `Pagamento de ${productName}` },
-    metadata: leadMetadata(lead, productSku, charge, false),
+    metadata: {
+      ...leadMetadata(lead, productSku, charge, false),
+      purchaseContractHash,
+      purchaseContractId,
+    },
   }
 
+  let accepted: Awaited<ReturnType<typeof reserveCheckoutPurchaseContract>>
+  try {
+    accepted = await reserveCheckoutPurchaseContract(deps.repo, {
+      leadId: lead.id,
+      idempotencyKey,
+      kind: 'boleto',
+      bodyJson: JSON.stringify(input),
+      paymentContext: {
+        offerRef: offerSlug,
+        nome: lead.nome,
+        email: lead.email,
+        telefone: lead.telefone,
+        document: form.cpf.replace(/\D/g, ''),
+        ...(annualUpfront ? { accessPeriodMonths: 12 } : {}),
+        offerSnapshot,
+      },
+    })
+  } catch (error) {
+    if (error instanceof AcceptedPurchaseConflictError)
+      return jsonError(error.message, 409, error.code)
+    throw error
+  }
   const { status, body } = await deps.gateway.createPayment(input, idempotencyKey)
   if (status !== 201 && status !== 202) {
     return paymentCreateError(
@@ -651,15 +691,22 @@ export async function startBoleto(request: Request, deps: CheckoutDeps): Promise
     )
   }
   const view = body as PaymentView
-  await deps.repo.setPayment(lead.id, view.id, charge.couponCode, {
-    offerRef: offerSlug,
-    nome: lead.nome,
-    email: lead.email,
-    telefone: lead.telefone,
-    document: form.cpf.replace(/\D/g, ''),
-    ...(annualUpfront ? { accessPeriodMonths: 12 } : {}),
-    offerSnapshot,
-  })
+  if (accepted)
+    await deps.repo.recordAcceptedPurchaseSource({
+      id: accepted.id,
+      leadId: lead.id,
+      paymentId: view.id,
+    })
+  if (!accepted)
+    await deps.repo.setPayment(lead.id, view.id, charge.couponCode, {
+      offerRef: offerSlug,
+      nome: lead.nome,
+      email: lead.email,
+      telefone: lead.telefone,
+      document: form.cpf.replace(/\D/g, ''),
+      ...(annualUpfront ? { accessPeriodMonths: 12 } : {}),
+      offerSnapshot,
+    })
   await deps.repo.insertEvent(lead.id, 'pagamento_iniciado', 'checkout_boleto')
 
   return json({ paymentId: view.id, status: view.status, boleto: view.boleto ?? null })
@@ -716,6 +763,7 @@ export async function prepareCard(
     // pelo Admin): o members ancora o período novo no fim do atual.
     ...(deps.stackOnActiveSameOffer ? { stackOnActiveSameOffer: true } : {}),
   })
+  const purchaseContractHash = await purchasedOfferFingerprint(offerSnapshot)
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
   // Limite de parcelas é da OFERTA (catálogo) — autoritativo no servidor (o seletor do
@@ -726,6 +774,7 @@ export async function prepareCard(
 
   // Nonce por tentativa → cartão recusado pode re-tentar sem replay da resposta.
   const idempotencyKey = `funil-${lead.id}-card-${c.attemptId}`
+  const purchaseContractId = await acceptedPurchaseId(idempotencyKey)
   const input = {
     amountInCents: charge.amountInCents,
     method: 'CREDIT_CARD',
@@ -739,7 +788,11 @@ export async function prepareCard(
       ...(c.address ? { address: cleanAddress(c.address) } : {}),
     },
     card: { token: c.token, brand: c.brand, last4: c.last4, installments },
-    metadata: leadMetadata(lead, productSku, charge),
+    metadata: {
+      ...leadMetadata(lead, productSku, charge),
+      purchaseContractHash,
+      purchaseContractId,
+    },
   }
 
   return {
@@ -835,11 +888,17 @@ export async function prepareSubscription(
     termsVersion: deps.termsVersion ?? termsVersionForFunnel(lead.funnel),
     ...(creditCents > 0 ? { planChangeCreditCents: creditCents } : {}),
   })
+  const purchaseContractHash = await purchasedOfferFingerprint(offerSnapshot)
   await persistCheckoutContext(deps, lead.id, offerSlug, charge.couponCode)
 
   // Nonce por tentativa (como o cartão avulso): recusa pode re-tentar sem replay.
   const idempotencyKey = `funil-${lead.id}-sub-${c.attemptId}`
-  const metadata = leadMetadata(lead, productSku, charge)
+  const purchaseContractId = await acceptedPurchaseId(idempotencyKey)
+  const metadata: Record<string, unknown> = {
+    ...leadMetadata(lead, productSku, charge),
+    purchaseContractHash,
+    purchaseContractId,
+  }
   if (deps.planChangeId) metadata.planChangeId = deps.planChangeId
   const input = {
     ...(deps.planChangeCredit ? { planChangeCredit: deps.planChangeCredit } : {}),
