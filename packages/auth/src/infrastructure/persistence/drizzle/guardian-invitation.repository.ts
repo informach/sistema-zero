@@ -4,6 +4,7 @@ import type {
   GuardianInvitationIssue,
   GuardianInvitationIssueResult,
   GuardianInvitationRepository,
+  GuardianInvitationWithdrawalResult,
 } from '../../../domain/ports/guardian-invitation-repository.port'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
@@ -146,6 +147,73 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
         createdAt: input.now,
       })
       return { outcome: 'issued', invitationId: input.id, version: 1 }
+    })
+  }
+
+  async withdraw(
+    input: Parameters<GuardianInvitationRepository['withdraw']>[0],
+  ): Promise<GuardianInvitationWithdrawalResult> {
+    const [hint] = await this.db
+      .select({ profileId: guardianInvitations.profileId })
+      .from(guardianInvitations)
+      .where(
+        and(
+          eq(guardianInvitations.id, input.invitationId),
+          eq(guardianInvitations.issuedBy, input.actorUserId),
+        ),
+      )
+      .limit(1)
+    if (!hint) return { outcome: 'not_found' }
+    return this.db.transaction(async (tx) => {
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${input.actorUserId}`}, 0))`,
+      )
+      await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.id, input.actorUserId))
+        .for('update')
+      await tx
+        .select({ id: profiles.id })
+        .from(profiles)
+        .where(eq(profiles.id, hint.profileId))
+        .for('update')
+      const issuer = await readGuardian(
+        tx,
+        input.actorUserId,
+        hint.profileId,
+        'manage_consents',
+        input.now,
+        false,
+      )
+      if (issuer?.role !== 'principal') return { outcome: 'not_found' }
+      const [invitation] = await tx
+        .select()
+        .from(guardianInvitations)
+        .where(eq(guardianInvitations.id, input.invitationId))
+        .limit(1)
+      if (!invitation) return { outcome: 'not_found' }
+      if (invitation.state === 'withdrawn')
+        return { outcome: 'withdrawn', version: invitation.version }
+      if (invitation.state !== 'pending' || invitation.version !== input.expectedVersion)
+        return { outcome: 'conflict' }
+      const version = invitation.version + 1
+      await tx
+        .update(guardianInvitations)
+        .set({ state: 'withdrawn', version })
+        .where(eq(guardianInvitations.id, invitation.id))
+      await tx.insert(auditLogs).values({
+        id: this.newId(),
+        actorId: input.actorUserId,
+        action: 'auth.guardian.invitation_withdrawn',
+        method: 'POST',
+        path: '/auth/profile-guardian-invitations/withdraw',
+        targetId: invitation.id,
+        status: 200,
+        requestId: input.requestId,
+        createdAt: input.now,
+      })
+      return { outcome: 'withdrawn', version }
     })
   }
 

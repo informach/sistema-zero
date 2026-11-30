@@ -65,9 +65,9 @@
           "kind": "postgresql_focused_integration",
           "command": "bun test tests/db/family-identity.test.ts",
           "cwd": "packages/auth",
-          "passed": 25,
+          "passed": 27,
           "failed": 0,
-          "assertions": 98,
+          "assertions": 106,
           "scope": "Persistência, ponte de proprietários legados, permissões, sessão parental atual, revogação e convites de uso único; concorrência e rollback de auditoria."
         },
         {
@@ -76,12 +76,20 @@
           "corrected": 1,
           "regression_red": "Aceite de convite pendente anterior à retirada permitido sem conferência de versão.",
           "regression_green": "Versão atual conferida sob lock; convite novo após retirada permite restabelecimento explícito."
+        },
+        {
+          "kind": "github_sql",
+          "runId": 46334094976,
+          "sha": "78a4ac8726ee2a715d75e6f82b2a0086b8290afd",
+          "result": "success",
+          "services": 6
         }
       ],
       "limitations": [
         "Persistência e casos de uso aditivos; novas rotas ainda não registradas na aplicação pública.",
         "Integração dos leitores e dispositivos, exclusão adulta sem apagar perfis, admissão por todas as fontes, aferição, consentimentos, backfill operacional e interface de responsáveis ainda em construção.",
-        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
+        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente.",
+        "Typecheck GitHub 46334094957 detectou 3 erros novos: união não discriminada e tipo inferido da fixture. Correções aplicadas; nova prova remota pendente."
       ]
     },
     {

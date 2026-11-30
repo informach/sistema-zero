@@ -60,6 +60,25 @@ export class GuardianInvitationService {
     }
   }
 
+  async withdraw(
+    actor: VerifiedActor,
+    command: Readonly<{ invitationId: string; expectedVersion: number; requestId: string }>,
+    recentAuthentication: boolean,
+  ) {
+    this.requireParent(actor, recentAuthentication)
+    const result = await this.repository.withdraw({
+      actorUserId: actor.actorId,
+      invitationId: IdentityUuidSchema.parse(command.invitationId),
+      expectedVersion: VersionSchema.parse(command.expectedVersion),
+      requestId: IdentityUuidSchema.parse(command.requestId),
+      now: this.clock(),
+    })
+    if (result.outcome === 'not_found')
+      throw new ForbiddenError('Convite indisponível para esta conta.')
+    if (result.outcome === 'conflict') throw new GuardianVersionConflictError()
+    return { version: result.version }
+  }
+
   async accept(
     actor: VerifiedActor,
     token: string,

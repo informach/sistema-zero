@@ -16,14 +16,29 @@ export type GuardianInvitationIssue = Readonly<{
 
 export type GuardianInvitationIssueResult =
   | Readonly<{ outcome: 'issued' | 'replayed'; invitationId: string; version: number }>
-  | Readonly<{ outcome: 'not_found' | 'conflict' }>
+  | Readonly<{ outcome: 'not_found' }>
+  | Readonly<{ outcome: 'conflict' }>
 
 export type GuardianInvitationAcceptResult =
   | Readonly<{ outcome: 'accepted'; profileId: string; authorizationVersion: number }>
   | Readonly<{ outcome: 'unavailable' }>
 
+export type GuardianInvitationWithdrawalResult =
+  | Readonly<{ outcome: 'withdrawn'; version: number }>
+  | Readonly<{ outcome: 'not_found' }>
+  | Readonly<{ outcome: 'conflict' }>
+
 export interface GuardianInvitationRepository {
   issue(command: GuardianInvitationIssue): Promise<GuardianInvitationIssueResult>
+  withdraw(
+    command: Readonly<{
+      actorUserId: string
+      invitationId: string
+      expectedVersion: number
+      requestId: string
+      now: Date
+    }>,
+  ): Promise<GuardianInvitationWithdrawalResult>
   accept(
     command: Readonly<{
       actorUserId: string

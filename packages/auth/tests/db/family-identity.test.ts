@@ -133,7 +133,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     return user.id
   }
 
-  async function legacyProfile(userId: string, profileId = randomUUID()) {
+  async function legacyProfile(userId: string, profileId: string = randomUUID()) {
     await current().db.insert(profiles).values({
       id: profileId,
       accountUserId: userId,
@@ -565,6 +565,70 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await repository.authorizeGuardian(impostor, fixture.profileId, 'read_progress', now, true),
     ).toBeNull()
+  })
+
+  test('principal pode retirar convite pendente com versão; retry não duplica auditoria', async () => {
+    const fixture = await invitationFixture()
+    const command = {
+      invitationId: fixture.issued.invitationId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    }
+    const stranger = await newUser()
+    expect(
+      await rejectionOf(() => fixture.service.withdraw(actor(stranger), command, true)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        fixture.service.withdraw(
+          actor(fixture.principalId),
+          { ...command, expectedVersion: 2 },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(GuardianVersionConflictError)
+    expect(await fixture.service.withdraw(actor(fixture.principalId), command, true)).toEqual({
+      version: 2,
+    })
+    expect(await fixture.service.withdraw(actor(fixture.principalId), command, true)).toEqual({
+      version: 2,
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          eq(auditLogs.targetId, command.invitationId),
+          eq(auditLogs.action, 'auth.guardian.invitation_withdrawn'),
+        ),
+      )
+    expect(audit).toHaveLength(1)
+  })
+
+  test('retirada e aceite concorrentes têm uma única transição vencedora', async () => {
+    const fixture = await invitationFixture()
+    const [accepted, withdrawn] = await Promise.allSettled([
+      fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      fixture.service.withdraw(
+        actor(fixture.principalId),
+        { invitationId: fixture.issued.invitationId, expectedVersion: 1, requestId: randomUUID() },
+        true,
+      ),
+    ])
+    expect([accepted, withdrawn].filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const currentGuardian = await repository.authorizeGuardian(
+      fixture.recipientId,
+      fixture.profileId,
+      'read_progress',
+      now,
+      true,
+    )
+    expect(currentGuardian !== null).toBe(accepted.status === 'fulfilled')
   })
 
   test('criação repetida usa a mesma família e não cria guarda por consequência financeira', async () => {
