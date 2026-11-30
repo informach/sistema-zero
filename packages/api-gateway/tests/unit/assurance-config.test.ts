@@ -19,6 +19,8 @@ test('políticas e avaliações humanas têm sete rotas exatas administrativas, 
   ]
   for (const [method, path] of endpoints) {
     const route = registry.resolve(method, path, 'v1')?.route
+    if (!route || route.auth === 'public')
+      throw new Error('A rota exige autenticação administrativa.')
     expect(route?.id.startsWith('auth-assurance-')).toBe(true)
     expect(route?.auth.strategies).toEqual(['jwt'])
     expect(route?.authorize?.roles).toEqual(['superadmin', 'admin'])

@@ -16,8 +16,8 @@ export type AgeQualificationFacts = Readonly<{
   subject: AgeAssuranceDecision['subject']
   policy: AssurancePolicyDocument | null
   assessment: AgeAssuranceDecision | null
-  currentProfileDetailsVersion: number | null
-  assessedProfileDetailsVersion: number | null
+  currentProfileAgeVersion: number | null
+  assessedProfileAgeVersion: number | null
   currentProfileAgeBand: AgeAssuranceDecision['ageBand']
   revoked: boolean
   now: Date
@@ -76,9 +76,9 @@ export function qualifyAge(facts: AgeQualificationFacts): AssuranceQualification
     return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
   if (
     facts.subject.kind === 'profile' &&
-    (!Number.isInteger(facts.currentProfileDetailsVersion) ||
-      !Number.isInteger(facts.assessedProfileDetailsVersion) ||
-      facts.currentProfileDetailsVersion !== facts.assessedProfileDetailsVersion ||
+    (!Number.isInteger(facts.currentProfileAgeVersion) ||
+      !Number.isInteger(facts.assessedProfileAgeVersion) ||
+      facts.currentProfileAgeVersion !== facts.assessedProfileAgeVersion ||
       facts.currentProfileAgeBand === null ||
       facts.currentProfileAgeBand !== assessment.ageBand)
   )

@@ -184,7 +184,7 @@ export const RecordAgeAssessmentCommandSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,
     subject: AssuranceSubjectSchema,
-    expectedProfileDetailsVersion: VersionSchema.nullable(),
+    expectedProfileAgeVersion: VersionSchema.nullable(),
     policyId: IdentityUuidSchema,
     methodRef: IdentityUuidSchema,
     outcome: z.enum(ASSURANCE_OUTCOMES),
@@ -193,10 +193,10 @@ export const RecordAgeAssessmentCommandSchema = z
     reviewNote: z.string().trim().min(20).max(2_000),
   })
   .superRefine((command, context) => {
-    if ((command.subject.kind === 'profile') !== (command.expectedProfileDetailsVersion !== null))
+    if ((command.subject.kind === 'profile') !== (command.expectedProfileAgeVersion !== null))
       context.addIssue({
         code: 'custom',
-        path: ['expectedProfileDetailsVersion'],
+        path: ['expectedProfileAgeVersion'],
         message: 'Versão obrigatória somente para perfil.',
       })
     if (command.outcome === 'verified' && command.ageBand === null)

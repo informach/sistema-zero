@@ -191,7 +191,7 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
         if (!account) throw new AgeAssessmentConflictError()
       } else if (
         profile?.status !== 'active' ||
-        profile.detailsVersion !== command.expectedProfileDetailsVersion
+        profile.ageVersion !== command.expectedProfileAgeVersion
       )
         throw new AgeAssessmentConflictError()
       await lockOperation(tx, actor, command.requestId)
@@ -283,7 +283,7 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
         id: decision.evidenceRef,
         profileId: command.subject.kind === 'profile' ? command.subject.profileId : null,
         accountId: command.subject.kind === 'account' ? command.subject.accountId : null,
-        profileDetailsVersion: command.expectedProfileDetailsVersion,
+        profileAgeVersion: command.expectedProfileAgeVersion,
         policyId: policy.id,
         methodRef: command.methodRef,
         methodKind: 'manual_age_review',
@@ -452,8 +452,8 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
           subject,
           policy,
           assessment: row ? view(row, at) : null,
-          currentProfileDetailsVersion: profile?.detailsVersion ?? null,
-          assessedProfileDetailsVersion: row?.evidence.profileDetailsVersion ?? null,
+          currentProfileAgeVersion: profile?.ageVersion ?? null,
+          assessedProfileAgeVersion: row?.evidence.profileAgeVersion ?? null,
           currentProfileAgeBand: profile ? currentBand(profile.birthDate, at) : null,
           revoked: Boolean(row?.revocation),
           now: at,

@@ -70,7 +70,13 @@ export async function persistProfileDetails(
   }
   if (changes.avatarUrl !== undefined) patch.avatarUrl = state.avatarUrl
   if (changes.whatsapp !== undefined) patch.whatsapp = state.whatsapp
-  if (changes.birthDate !== undefined) patch.birthDate = state.birthDate
+  if (changes.birthDate !== undefined) {
+    patch.birthDate = state.birthDate
+    if (state.birthDate !== row.birthDate) {
+      if (row.ageVersion >= 2_147_483_647) throw new ProfileDetailsVersionConflictError()
+      patch.ageVersion = row.ageVersion + 1
+    }
+  }
   if (changes.publicProfileEnabled !== undefined)
     patch.publicProfileEnabled = state.publicProfileEnabled
   const consent = profile.voiceInputChange

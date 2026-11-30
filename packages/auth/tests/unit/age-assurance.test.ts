@@ -54,7 +54,7 @@ function command(overrides: Partial<RecordAgeAssessmentCommand> = {}): RecordAge
   return {
     requestId: crypto.randomUUID(),
     subject: { kind: 'profile', profileId },
-    expectedProfileDetailsVersion: 3,
+    expectedProfileAgeVersion: 3,
     policyId,
     methodRef: manualId,
     outcome: 'verified',
@@ -80,8 +80,8 @@ function facts(
       evidenceId: crypto.randomUUID(),
       now: at,
     }),
-    currentProfileDetailsVersion: 3,
-    assessedProfileDetailsVersion: 3,
+    currentProfileAgeVersion: 3,
+    assessedProfileAgeVersion: 3,
     currentProfileAgeBand: 'under_13',
     revoked: false,
     now: new Date(at.getTime() + 10_000),
@@ -168,7 +168,7 @@ test('política ausente, rascunho e retirada não fabricam qualificação nem fa
 test('mudança de cadastro ou faixa invalida a avaliação anterior sem alterar o fato guardado', () => {
   const f = facts(),
     original = JSON.stringify(f.assessment)
-  expect(qualifyAge({ ...f, currentProfileDetailsVersion: 4 })).toEqual({
+  expect(qualifyAge({ ...f, currentProfileAgeVersion: 4 })).toEqual({
     status: 'regularization_required',
     reason: 'subject_changed',
   })

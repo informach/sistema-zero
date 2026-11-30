@@ -285,6 +285,8 @@ export const profiles = auth.table(
     identityConfirmedAt: timestamp('identity_confirmed_at', { withTimezone: true }),
     // CAS do cadastro privado, separado da versão de autoridade dos guardiões.
     detailsVersion: integer('details_version').notNull().default(1),
+    /** Muda somente quando o nascimento muda; apelido não invalida aferição. */
+    ageVersion: integer('age_version').notNull().default(1),
     // URL pública da foto (só http(s); upload é do app cliente → R2; fora das claims).
     avatarUrl: text('avatar_url'),
     // WhatsApp de contato do perfil (opcional; sem envio automático na v1).
@@ -318,6 +320,7 @@ export const profiles = auth.table(
   (t) => [
     check('profiles_admission_state_ck', sql`${t.admissionState} in ('pending','ready')`),
     check('profiles_details_version_ck', sql`${t.detailsVersion} >= 1`),
+    check('profiles_age_version_ck', sql`${t.ageVersion} >= 1`),
     check(
       'profiles_custody_expand_ck',
       sql`
@@ -1430,7 +1433,7 @@ export const assuranceEvidence = auth.table(
     id: uuid('id').primaryKey(),
     profileId: uuid('profile_id').references(() => profiles.id, { onDelete: 'cascade' }),
     accountId: uuid('account_id').references(() => users.id, { onDelete: 'cascade' }),
-    profileDetailsVersion: integer('profile_details_version'),
+    profileAgeVersion: integer('profile_age_version'),
     policyId: uuid('policy_id').notNull(),
     methodRef: uuid('method_ref').notNull(),
     methodKind: text('method_kind', { enum: ASSURANCE_METHODS }).notNull(),
@@ -1457,7 +1460,7 @@ export const assuranceEvidence = auth.table(
     unique('assurance_evidence_request_uq').on(t.recordedBy, t.requestId),
     check(
       'assurance_evidence_subject_ck',
-      sql`(${t.profileId} is not null and ${t.accountId} is null and ${t.profileDetailsVersion} is not null and ${t.profileDetailsVersion} >= 1) or (${t.accountId} is not null and ${t.profileId} is null and ${t.profileDetailsVersion} is null)`,
+      sql`(${t.profileId} is not null and ${t.accountId} is null and ${t.profileAgeVersion} is not null and ${t.profileAgeVersion} >= 1) or (${t.accountId} is not null and ${t.profileId} is null and ${t.profileAgeVersion} is null)`,
     ),
     check(
       'assurance_evidence_outcome_ck',

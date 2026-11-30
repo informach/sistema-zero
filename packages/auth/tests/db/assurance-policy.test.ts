@@ -29,6 +29,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { persistProfileDetails } from '../../src/infrastructure/persistence/drizzle/profile-details-state'
 import {
   assuranceDecisionRevocations,
   assuranceDecisions,
@@ -553,7 +554,7 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
         subjectKind === 'profile'
           ? { kind: 'profile', profileId }
           : { kind: 'account', accountId: target },
-      expectedProfileDetailsVersion: subjectKind === 'profile' ? 1 : null,
+      expectedProfileAgeVersion: subjectKind === 'profile' ? 1 : null,
       outcome: 'verified',
       ageBand: subjectKind === 'profile' ? 'under_13' : 'adult',
       expiresAt: new Date(at.getTime() + 60_000).toISOString(),
@@ -666,17 +667,14 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
     ).toBe('AGE_ASSESSMENT_CONFLICT')
     expect(
       await codeOf(() =>
-        f.sut.recordReviewed(f.actor, { ...f.input, expectedProfileDetailsVersion: 2 }),
+        f.sut.recordReviewed(f.actor, { ...f.input, expectedProfileAgeVersion: 2 }),
       ),
     ).toBe('AGE_ASSESSMENT_CONFLICT')
     expect(
       await codeOf(() => f.sut.recordReviewed(f.actor, { ...f.input, ageBand: 'adult' })),
     ).toBe('AGE_ASSESSMENT_CONFLICT')
     const result = await f.sut.recordReviewed(f.actor, f.input)
-    await current()
-      .db.update(profiles)
-      .set({ detailsVersion: 2 })
-      .where(eq(profiles.id, f.profileId))
+    await current().db.update(profiles).set({ ageVersion: 2 }).where(eq(profiles.id, f.profileId))
     expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
       status: 'regularization_required',
       reason: 'subject_changed',
@@ -922,7 +920,10 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
       app = http(),
       headers = operatorHeaders(actor)
     const cmd = command({ purpose: 'profile_claim', subjectKind: 'account' })
-    const input = { ...cmd, rules: { ...cmd.rules, onInconclusive: 'deny' } }
+    const input: CreateAssurancePolicyCommand = {
+      ...cmd,
+      rules: { ...cmd.rules, onInconclusive: 'deny' },
+    }
     const created = await app.handle(
       request('POST', '/auth/admin/assurance-policies', headers, input),
     )
@@ -1133,7 +1134,7 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
         await app.handle(
           request('POST', '/auth/admin/age-assessments', headers, {
             ...f.input,
-            expectedProfileDetailsVersion: null,
+            expectedProfileAgeVersion: null,
           }),
         )
       ).status,
@@ -1156,5 +1157,30 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
         .from(assuranceEvidence)
         .where(eq(assuranceEvidence.requestId, f.input.requestId)),
     ).toHaveLength(0)
+  })
+
+  test('apelido e reenviar o mesmo nascimento preservam avaliação; mudar nascimento exige nova prova', async () => {
+    const f = await manualFixture()
+    await f.sut.recordReviewed(f.actor, f.input)
+    const change = (changes: { publicNickname?: string; birthDate?: string }) =>
+      current().db.transaction(async (tx) => {
+        const [row] = await tx
+          .select()
+          .from(profiles)
+          .where(eq(profiles.id, f.profileId))
+          .for('update')
+        if (!row) throw new Error('Perfil ausente.')
+        return persistProfileDetails(tx, row, { changes, voiceActor: null, now: at })
+      })
+    const renamed = await change({ publicNickname: 'Cometa Azul' })
+    expect(renamed?.detailsVersion).toBe(2)
+    expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
+    await change({ birthDate: '2016-05-10' })
+    expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
+    await change({ birthDate: '2016-06-10' })
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'regularization_required',
+      reason: 'subject_changed',
+    })
   })
 })

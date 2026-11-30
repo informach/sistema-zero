@@ -45,9 +45,17 @@ devolve qualificação positiva se a janela vencer durante a consulta.
 
 Os locks de contas são ordenados; perfil, operação, sujeito/finalidade e política
 têm cercas compartilhadas com seus escritores. O replay lê a autoridade atual
-e não restaura fato revogado. Mudança de `detailsVersion` exige nova avaliação,
-mesmo se a edição tiver sido apenas de apelido: a integração da interface deve
-explicar esse estado até existir uma versão específica dos dados aferidos.
+e não restaura fato revogado. `ageVersion` é a versão própria dos dados etários:
+avança somente se o nascimento persistido mudar, inclusive dentro da mesma faixa.
+Apelido, foto, contato e reenviar o mesmo nascimento não a alteram. A versão geral
+`detailsVersion` continua controlando concorrência do cadastro.
+
+A0041_romantic_outlaw_kid acrescenta esse contador default1/CHECK, sem índice em
+tabela ativa, e renomeia o campo da evidência para `profile_age_version`. Foi gerada
+oficialmente, sem editar0040. Preflight readonly21:40UTC confirmou o ledger ainda
+ausente nos dois ambientes e nenhum dado etário para converter. Registro em
+`evidencias/p1-02/age-version-migration-preflight.json`. Não aplicar esse rename
+sobre um ambiente com avaliações anteriores sem levantamento e conversão adequados.
 
 ## Persistência e operação
 
@@ -76,7 +84,7 @@ método normativo nem publicou conteúdo operacional.
 
 ## Evidência e trabalho restante
 
-SQL real em banco local aleatório, com todas as migrações: 24 testes/141 asserções.
+SQL real em banco local aleatório, com todas as migrações:25testes/145asserções.
 Inclui CAS concorrente, idempotência, papel atual inclusive em replay, retirada,
 FK contra aprovação inventada, hash adulterado, nonce entre atores/finalidades,
 evidência fraca, período e exclusão do sujeito. Também cobre avaliação real,
@@ -85,7 +93,8 @@ perfil/conta atuais, revogação e rollback após SQL e expiração da leitura.
 O banco criado pelo harness é
 removido ao final. Unidade do qualificador: 16 testes/35 asserções. Migrações
 passaram no guard de índices; revisão independente somente leitura sem novos
-achados concretos. Tipagem e SQL completos remotos ainda precisam qualificar
+achados concretos. Regressão familiar185/865 passou após mudar o escritor de
+cadastro; RED/GREEN do apelido registrado em reviews-012. Tipagem e SQL remotos ainda precisam qualificar
 o SHA publicado.
 
 `AssuranceService` tem DI real no Auth. Sete rotas administrativas explícitas

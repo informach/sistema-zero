@@ -21,15 +21,18 @@ Não ligar as rotas públicas de família antes dessas dependências.
 políticas etárias imutáveis por finalidade/sujeito, CAS, revisão real com FK,
 retirada terminal, hash recalculado e qualificação com lease de dois segundos.
 Declaração permanece insuficiente; idade não cria guarda. Migration0040 gerada
-cria sete tabelas novas, sem modificar tabelas ativas. SQL24/141, unidade16/35 e
-revisão independente passaram. AssuranceService tem DI real e rotasadmin explícitas;
+cria sete tabelas novas, sem modificar tabelas ativas. A0041 acrescenta age_version
+ao perfil e renomeia o campo do ledger vazio (preflight readonly em ambos ambientes).
+SQL25/145, unidade16/35 e regressãofamília185/865 passaram, assim como a
+revisão independente. AssuranceService tem DI real e rotasadmin explícitas;
 age-qualification é privada, sem Gateway/Bearer/x-auth-*. HTTP134/518 passou.
 SEM UI/avaliação operacional/consumidores; não ativar
 cadastro ou permissões por esse bloco. Ver docs/implantacao/fase-1/afericao-etaria.md.
 `DrizzleAgeAssessmentRepository` prepara registro manual por admin atual,
 substituição atômica dos fatos anteriores, revogação e leitor atual com janela.
-Declaração na criação/UI/consumidores ainda pendentes. Mudança de
-detailsVersion exige regularização inclusive se só outro campo foi editado.
+Declaração na criação/UI/consumidores ainda pendentes. Somente mudança de nascimento
+incrementa ageVersion e exige nova avaliação; apelido/mesmaDOB preservam. O escritor
+compartilhado persiste o contador atomicamente e protege overflow (reviews-012).
 
 `members-profile-capacity.gateway.ts` e a porta ProfileCapacityGateway estão preparados
 SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correlacionado
