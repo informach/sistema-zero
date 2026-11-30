@@ -47,6 +47,7 @@ import { ArchiveProfileService } from './application/profiles/archive-profile.se
 import { CreateProfileService } from './application/profiles/create-profile.service'
 import { ExitProfileSessionService } from './application/profiles/exit-profile-session.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
+import { LearnerProfileDetailsService } from './application/profiles/learner-profile-details.service'
 import { ListProfilesService } from './application/profiles/list-profiles.service'
 import { ListSiblingsService } from './application/profiles/list-siblings.service'
 import { ProfileAdmissionService } from './application/profiles/profile-admission.service'
@@ -76,6 +77,7 @@ import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/dr
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
+import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleOtpCodeRepository } from './infrastructure/persistence/drizzle/otp-code.repository'
 import { DrizzlePasswordResetTokenRepository } from './infrastructure/persistence/drizzle/password-reset-token.repository'
 import { DrizzleProfileRepository } from './infrastructure/persistence/drizzle/profile.repository'
@@ -454,6 +456,9 @@ export async function createApplication(env: Env): Promise<Application> {
     browserSessions,
     desktopSessions,
     studyAccess,
+    learnerProfileDetails: new LearnerProfileDetailsService(
+      new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
+    ),
     // Vínculos com instituições (S2S; o serviço `institutions` passa a chamar no lote 11).
     institutionLinks: new InstitutionLinksService(
       institutionLinksRepo,

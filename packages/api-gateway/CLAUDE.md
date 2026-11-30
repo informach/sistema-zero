@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Autoedição no estudo — P1-02 (30/11/2026)
+
+GET/PATCH exatos `/auth/kids/profile/details` usam JWT ativo, Bearer passthrough,
+`authInternalTransforms`, corpo pequeno e limites por principal (120/30 por minuto).
+PATCH tem auditoria. A exceção em kids-access-policy vem antes do `/auth/*` parental:
+somente aluno e esses dois métodos. Auth verifica JWT e SID/aparelho/grant atuais;
+o cliente não escolhe alvo. Não ativa família, convite ou backfill. BFF/UX ainda pendentes.
+Ver `docs/implantacao/fase-1/autoedicao-estudo.md` e teste learner-profile-config.
+
 ## A área das instituições (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seção 9). Tudo no módulo opcional

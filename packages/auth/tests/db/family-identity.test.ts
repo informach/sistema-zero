@@ -43,6 +43,7 @@ import { ImpersonationSessionValidator } from '../../src/application/impersonati
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
 import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
+import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
 import { ListSiblingsService } from '../../src/application/profiles/list-siblings.service'
 import { SelectProfileService } from '../../src/application/profiles/select-profile.service'
@@ -52,6 +53,7 @@ import { StudyAccessService } from '../../src/application/study-access/study-acc
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
+import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
@@ -67,6 +69,7 @@ import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleLearnerProfileRepository } from '../../src/infrastructure/persistence/drizzle/learner-profile.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
@@ -86,8 +89,10 @@ import {
   profileDetailsOperations,
   profileGuardians,
   profiles,
+  profileVoiceInputEvents,
   refreshTokenFamilies,
   studyCodes,
+  studyDevices,
   studyGrantHistory,
   studyGrants,
   users,
@@ -101,6 +106,7 @@ import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
+import { learnerProfileDetailsRoutes } from '../../src/interfaces/http/routes/learner-profile-details.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
 import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
@@ -2831,6 +2837,465 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       })
     return { studies, grant, claim, deviceHash }
   }
+
+  function learnerService(db = current().db, clock: () => Date = () => now) {
+    return new LearnerProfileDetailsService(
+      new DrizzleLearnerProfileRepository(db, randomUUID, clock),
+    )
+  }
+
+  async function learnerFixture() {
+    const home = await household(),
+      guest = await companion(home.profileId, ['organize_activities']),
+      opened = await openStudySession(guest.userId, home.profileId)
+    const claims: AccessTokenClaims = {
+      sub: home.profileId,
+      pfl: { accountId: guest.userId },
+      kids: opened.claim,
+      email: '',
+      firstName: '',
+      lastName: '',
+      role: 'customer',
+      status: 'active',
+    }
+    return { home, guest, opened, claims, service: learnerService() }
+  }
+
+  function learnerEdit(nickname = 'Criadora Azul') {
+    return {
+      requestId: randomUUID(),
+      expectedDetailsVersion: 1,
+      expectedAuthorizationVersion: 1,
+      changes: { publicNickname: nickname },
+    }
+  }
+
+  test('autoedição mantém o perfil legado de estudo e separa o recibo parental do mesmo emissor', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      opened = await openStudySession(userId, profileId),
+      service = learnerService()
+    const claims: AccessTokenClaims = {
+      sub: profileId,
+      pfl: { accountId: userId },
+      kids: opened.claim,
+      email: '',
+      firstName: '',
+      lastName: '',
+      role: 'customer',
+      status: 'active',
+    }
+    const first = learnerEdit()
+    expect(await service.edit(claims, first)).toMatchObject({ detailsVersion: 2 })
+    expect(await service.edit(claims, first)).toMatchObject({ detailsVersion: 2 })
+    await repository.preserveLegacyOwner(userId, profileId, now)
+    const requestId = randomUUID(),
+      parentCommand = {
+        ...editCommand(),
+        requestId,
+        expectedDetailsVersion: 2,
+        changes: { publicNickname: 'Apelido definido' },
+      }
+    await detailsService().edit(actor(userId), profileId, parentCommand)
+    expect(
+      await rejectionOf(() =>
+        service.edit(claims, {
+          ...learnerEdit('Apelido definido'),
+          requestId,
+          expectedDetailsVersion: 2,
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_DETAILS_REQUEST_CONFLICT' })
+    expect((await service.read(claims)).detailsVersion).toBe(3)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, requestId)),
+    ).toHaveLength(1)
+  })
+
+  test.each([
+    'proof',
+    'window',
+  ] as const)('leitura da autoedição conserva o prazo %s até devolver a identidade', async (kind) => {
+    const f = await learnerFixture()
+    if (kind === 'proof')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: new Date(now.getTime() + 500) })
+        .where(eq(guardianAuthorities.id, f.guest.authorityId))
+    let readAuthority = false
+    const db = observedDatabase((query) => {
+        if (query.includes('from "auth"."profile_guardians"')) readAuthority = true
+      }),
+      service = learnerService(db, () =>
+        readAuthority ? new Date(now.getTime() + (kind === 'window' ? 2001 : 700)) : now,
+      )
+    expect(await rejectionOf(() => service.read(f.claims))).toMatchObject({
+      code: 'STUDY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(readAuthority).toBe(true)
+  })
+
+  test('autoedição de estudo usa autorização do acompanhante e mantém cadastro privado e dono histórico', async () => {
+    const f = await learnerFixture(),
+      command = {
+        ...learnerEdit(),
+        changes: { publicNickname: 'Minha  criação', whatsapp: '11912345678' },
+      }
+    const before = await f.service.read(f.claims)
+    expect(before).toMatchObject({
+      profileId: f.home.profileId,
+      detailsVersion: 1,
+      authorizationVersion: 1,
+      label: 'Criador(a)',
+    })
+    expect(Object.keys(before).sort()).toEqual([
+      'authorizationVersion',
+      'detailsVersion',
+      'identityConfirmed',
+      'label',
+      'profileId',
+      'publicNickname',
+      'whatsapp',
+    ])
+    expect(await f.service.edit(f.claims, command)).toEqual({
+      requestId: command.requestId,
+      profileId: f.home.profileId,
+      detailsVersion: 2,
+    })
+    expect(await f.service.read(f.claims)).toMatchObject({
+      detailsVersion: 2,
+      publicNickname: 'Minha criação',
+      whatsapp: '11912345678',
+      label: 'Minha criação',
+    })
+    const [saved] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, f.home.profileId))
+    expect(saved).toMatchObject({
+      name: 'Criança Teste',
+      birthDate: '2018-01-10',
+      accountUserId: f.home.principalId,
+      voiceInputEnabled: false,
+      publicProfileEnabled: false,
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(profileVoiceInputEvents)
+        .where(eq(profileVoiceInputEvents.profileId, f.home.profileId)),
+    ).toEqual([])
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(auditLogs)
+          .where(eq(auditLogs.requestId, command.requestId))
+      )[0],
+    ).toMatchObject({
+      actorId: f.guest.userId,
+      targetId: f.home.profileId,
+      action: 'auth.profile.self_details_updated',
+    })
+  })
+
+  test('autoedição não aceita outro perfil, campo parental, suporte ou sessão de responsável', async () => {
+    const f = await learnerFixture(),
+      sibling = await legacyProfile(f.home.principalId)
+    await repository.preserveLegacyOwner(f.home.principalId, sibling, now)
+    expect(await rejectionOf(() => f.service.read({ ...f.claims, sub: sibling }))).toMatchObject({
+      code: 'STUDY_ACCESS_REQUIRED',
+    })
+    expect(
+      await rejectionOf(() => f.service.edit({ ...f.claims, sub: sibling }, learnerEdit())),
+    ).toMatchObject({ code: 'STUDY_ACCESS_REQUIRED' })
+    for (const changes of [
+      { name: 'Nome vedado' },
+      { birthDate: '2019-01-01' },
+      { voiceInputEnabled: true },
+      { publicProfileEnabled: true },
+      { avatarUrl: 'https://example.invalid/avatar.png' },
+      {},
+    ]) {
+      const command = { ...learnerEdit(), changes }
+      expect(await rejectionOf(() => f.service.edit(f.claims, command))).toBeInstanceOf(z.ZodError)
+    }
+    expect(
+      await rejectionOf(() => f.service.read({ ...f.claims, act: { sub: f.home.principalId } })),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        f.service.read({
+          ...f.claims,
+          kids: {
+            kind: 'parent',
+            sessionId: f.opened.claim.sessionId,
+            authenticatedAt: Math.floor(now.getTime() / 1000),
+          },
+        }),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect((await f.service.read(f.claims)).detailsVersion).toBe(1)
+  })
+
+  test('autoedição repete recibo, conflita no pedido alterado e revalida autorização no retry', async () => {
+    const f = await learnerFixture(),
+      command = learnerEdit(),
+      first = await f.service.edit(f.claims, command)
+    expect(await f.service.edit(f.claims, command)).toEqual(first)
+    expect(
+      await rejectionOf(() =>
+        f.service.edit(f.claims, { ...command, changes: { publicNickname: 'Outra tentativa' } }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_DETAILS_REQUEST_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toHaveLength(1)
+    await repository.revokeCompanion({
+      actorUserId: f.home.principalId,
+      actorSessionId: actor(f.home.principalId).sessionId,
+      profileId: f.home.profileId,
+      guardianUserId: f.guest.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(await rejectionOf(() => f.service.edit(f.claims, command))).toMatchObject({
+      code: 'STUDY_ACCESS_REQUIRED',
+    })
+    expect(await rejectionOf(() => f.service.read(f.claims))).toMatchObject({
+      code: 'STUDY_ACCESS_REQUIRED',
+    })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, f.home.profileId)))[0]
+        ?.status,
+    ).toBe('active')
+  })
+
+  test('autoedição disputa a mesma versão com o principal, sem sobrescrever nem reutilizar recibo parental', async () => {
+    const f = await learnerFixture(),
+      parent = detailsService(),
+      parentCommand = editCommand(),
+      ownCommand = learnerEdit()
+    const results = await Promise.allSettled([
+      f.service.edit(f.claims, ownCommand),
+      parent.edit(actor(f.home.principalId), f.home.profileId, parentCommand),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    expect(failed?.status === 'rejected' ? failed.reason : null).toMatchObject({
+      code: 'PROFILE_DETAILS_VERSION_CONFLICT',
+    })
+    expect((await parent.read(actor(f.home.principalId), f.home.profileId)).detailsVersion).toBe(2)
+    expect(
+      await rejectionOf(() =>
+        f.service.edit(f.claims, {
+          ...learnerEdit(),
+          expectedDetailsVersion: 2,
+          expectedAuthorizationVersion: 2,
+        }),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+  })
+
+  test('autoedição encerrada ou trocada no aparelho não mantém poder de alterar o perfil anterior', async () => {
+    const f = await learnerFixture(),
+      sibling = await legacyProfile(f.home.principalId)
+    await repository.preserveLegacyOwner(f.home.principalId, sibling, now)
+    await companion(sibling, ['organize_activities'], f.guest.userId)
+    const next = await openStudySession(f.guest.userId, sibling, f.opened.deviceHash)
+    expect(await rejectionOf(() => f.service.edit(f.claims, learnerEdit()))).toMatchObject({
+      code: 'STUDY_ACCESS_REQUIRED',
+    })
+    const nextClaims = { ...f.claims, sub: sibling, kids: next.claim }
+    expect(await f.service.edit(nextClaims, learnerEdit())).toMatchObject({
+      profileId: sibling,
+      detailsVersion: 2,
+    })
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, next.claim.sessionId))
+    expect(await rejectionOf(() => f.service.read(nextClaims))).toMatchObject({
+      code: 'STUDY_ACCESS_REQUIRED',
+    })
+  })
+
+  test.each([
+    'proof',
+    'guardian',
+    'session',
+    'device',
+    'grant',
+    'window',
+  ] as const)('autoedição faz rollback integral quando %s vence durante o SQL', async (kind) => {
+    const f = await learnerFixture(),
+      deadline = new Date(now.getTime() + 500),
+      command = learnerEdit()
+    if (kind === 'proof')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: deadline })
+        .where(eq(guardianAuthorities.id, f.guest.authorityId))
+    if (kind === 'guardian')
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: deadline })
+        .where(
+          and(
+            eq(profileGuardians.profileId, f.home.profileId),
+            eq(profileGuardians.userId, f.guest.userId),
+          ),
+        )
+    if (kind === 'session')
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({ expiresAt: deadline })
+        .where(eq(refreshTokenFamilies.id, f.opened.claim.sessionId))
+    if (kind === 'device')
+      await current()
+        .db.update(studyDevices)
+        .set({ expiresAt: deadline })
+        .where(eq(studyDevices.id, f.opened.claim.deviceId))
+    if (kind === 'grant')
+      await current()
+        .db.update(studyGrants)
+        .set({ expiresAt: deadline })
+        .where(eq(studyGrants.id, f.opened.claim.grantId))
+    let completed = false
+    const db = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
+      }),
+      service = learnerService(db, () =>
+        completed ? new Date(now.getTime() + (kind === 'window' ? 2001 : 700)) : now,
+      )
+    expect(await rejectionOf(() => service.edit(f.claims, command))).toMatchObject({
+      code: 'STUDY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(completed).toBe(true)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, f.home.profileId)))[0],
+    ).toMatchObject({ detailsVersion: 1, publicNickname: null })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toEqual([])
+  })
+
+  test('autoedição concorrente à suspensão do aparelho não inverte locks nem grava após encerrar SID', async () => {
+    const f = await learnerFixture(),
+      held = Promise.withResolvers<void>(),
+      proceed = Promise.withResolvers<void>(),
+      queued = Promise.withResolvers<void>()
+    // Mesma cerca SQL da suspensão anônima: aparelho, depois SID infantil.
+    const suspension = current().db.transaction(async (tx) => {
+      await tx
+        .select({ id: studyDevices.id })
+        .from(studyDevices)
+        .where(eq(studyDevices.id, f.opened.claim.deviceId))
+        .for('update')
+      held.resolve()
+      await proceed.promise
+      await tx
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: now })
+        .where(eq(refreshTokenFamilies.id, f.opened.claim.sessionId))
+    })
+    try {
+      await held.promise
+      const observedDb = observedDatabase((query) => {
+          if (query.includes('from "auth"."study_devices"') && query.includes('for update'))
+            queued.resolve()
+        }),
+        service = learnerService(observedDb),
+        edit = service.edit(f.claims, learnerEdit())
+      await queued.promise
+      proceed.resolve()
+      const outcomes = await Promise.allSettled([suspension, edit])
+      expect(outcomes[0]?.status).toBe('fulfilled')
+      const refused = outcomes[1]
+      expect(refused?.status === 'rejected' ? refused.reason : null).toMatchObject({
+        code: 'STUDY_ACCESS_REQUIRED',
+      })
+      expect(
+        (await current().db.select().from(profiles).where(eq(profiles.id, f.home.profileId)))[0]
+          ?.detailsVersion,
+      ).toBe(1)
+    } finally {
+      proceed.resolve()
+      await Promise.allSettled([suspension])
+    }
+  })
+
+  test('API de autoedição usa JWT real de estudo e ignora identidade forjada nos headers', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['organize_activities']),
+      flow = await publicStudyServices(guest.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet da criança',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    const entered = await flow.service.enter({ profileId: home.profileId, deviceToken }),
+      logger = createLogger({ level: 'error' }),
+      app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({ code, error, logger })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          learnerProfileDetailsRoutes({
+            service: learnerService(current().db, () => new Date()),
+            tokenIssuer: flow.issuer,
+            internalToken: 'family-http-test-internal-token',
+          }),
+        ),
+      path = 'http://localhost/auth/kids/profile/details',
+      headers = {
+        'x-internal-token': 'family-http-test-internal-token',
+        authorization: `Bearer ${entered.tokens.accessToken}`,
+        'content-type': 'application/json',
+        'x-auth-user-id': randomUUID(),
+        'x-auth-account-id': home.principalId,
+      }
+    expect((await app.handle(new Request(path))).status).toBe(401)
+    const read = await app.handle(new Request(path, { headers }))
+    expect(read.status).toBe(200)
+    expect(read.headers.get('cache-control')).toBe('private, no-store')
+    expect(await read.json()).toMatchObject({ profileId: home.profileId, detailsVersion: 1 })
+    const command = learnerEdit()
+    for (const bad of [
+      { ...command, profileId: randomUUID() },
+      { ...command, changes: { name: 'Nome privado' } },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(path, { method: 'PATCH', headers, body: JSON.stringify(bad) }),
+          )
+        ).status,
+      ).toBe(400)
+    expect(
+      (
+        await app.handle(
+          new Request(path, { method: 'PATCH', headers, body: JSON.stringify(command) }),
+        )
+      ).status,
+    ).toBe(200)
+    await flow.service.suspend(deviceToken)
+    expect((await app.handle(new Request(path, { headers }))).status).toBe(401)
+  })
 
   test('retirada corta sessão infantil delegada já aberta e preserva a criança', async () => {
     const home = await household()

@@ -38,6 +38,7 @@ import { ArchiveProfileService } from '../../src/application/profiles/archive-pr
 import { CreateProfileService } from '../../src/application/profiles/create-profile.service'
 import { ExitProfileSessionService } from '../../src/application/profiles/exit-profile-session.service'
 import { GetPublicProfileService } from '../../src/application/profiles/get-public-profile.service'
+import { LearnerProfileDetailsService } from '../../src/application/profiles/learner-profile-details.service'
 import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
 import { ListSiblingsService } from '../../src/application/profiles/list-siblings.service'
 import { ProfileAdmissionService } from '../../src/application/profiles/profile-admission.service'
@@ -48,6 +49,7 @@ import { RegisterService } from '../../src/application/register/register.service
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
+import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { UserRole } from '../../src/domain/user/user.role'
 import type { UserStatus } from '../../src/domain/user/user.status'
@@ -264,6 +266,15 @@ function buildApp(
   } as unknown as Env
 
   const app = createServer({
+    // Esta fixture geral não admite sessões de estudo. O caminho positivo usa JWT e PostgreSQL reais.
+    learnerProfileDetails: new LearnerProfileDetailsService({
+      async read() {
+        throw new StudyAccessRequiredError()
+      },
+      async edit() {
+        throw new StudyAccessRequiredError()
+      },
+    }),
     readAccessIdentity: new ReadAccessIdentityService(accessIdentityRepository, () => new Date()),
     env,
     logger: silentLogger,
@@ -381,6 +392,11 @@ interface UserView {
 }
 
 describe('Auth HTTP server', () => {
+  test('autoedição de estudo está registrada e exige autenticação própria', async () => {
+    const { app } = buildApp()
+    const response = await app.handle(new Request('http://localhost/auth/kids/profile/details'))
+    expect(response.status).toBe(401)
+  })
   test('login Kids por senha emite contexto adulto; login dos outros produtos continua sem contexto Kids', async () => {
     const { app } = buildApp()
     await app.handle(post('/auth/register', REGISTER_BODY))

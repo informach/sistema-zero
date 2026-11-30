@@ -37,6 +37,7 @@ import type { VerifyOtpService } from '../../application/otp/verify-otp.service'
 import type { CreatePasswordTokenService } from '../../application/password-reset/create-password-token.service'
 import type { ForgotPasswordService } from '../../application/password-reset/forgot-password.service'
 import type { ResetPasswordService } from '../../application/password-reset/reset-password.service'
+import type { LearnerProfileDetailsService } from '../../application/profiles/learner-profile-details.service'
 import type { RefreshService } from '../../application/refresh/refresh.service'
 import type { RegisterService } from '../../application/register/register.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
@@ -60,6 +61,7 @@ import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
 import { internalRoutes } from './routes/internal.routes'
+import { learnerProfileDetailsRoutes } from './routes/learner-profile-details.routes'
 import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { staffRoutes } from './routes/staff.routes'
@@ -74,6 +76,7 @@ export interface HttpDeps {
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
   studyAccess?: StudyAccessService
+  learnerProfileDetails: LearnerProfileDetailsService
   /** Vínculos com instituições (rotas internas, lote 10). Ausente: as rotas não existem. */
   institutionLinks?: InstitutionLinksService
   env: Env
@@ -247,6 +250,13 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      learnerProfileDetailsRoutes({
+        service: deps.learnerProfileDetails,
+        tokenIssuer: deps.tokenIssuer,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
     .use(
       deps.consentPolicies
         ? consentPoliciesRoutes({

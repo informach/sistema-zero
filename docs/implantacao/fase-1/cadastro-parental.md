@@ -34,7 +34,7 @@ Edição e arquivamento por proprietário financeiro recusam custódia explícit
 
 `listLegacyForSession` conserva apenas os perfis legados da conta ativa, sem custódia nem histórico. A seleção de irmãos antiga exige perfil próprio legado e retorna somente outros perfis desse escopo. Esses caminhos não descobrem crianças canônicas pela conta financeira. Leitores internos/administrativos por conta ou IDs permanecem modelos de dados e não constituem prova de autoridade.
 
-Arquivar uma criança canônica e editar o próprio apelido na sessão de estudo ainda precisam integração própria. Não reutilizar o arquivamento antigo, pois encerrar um cadastro não pode ignorar outros responsáveis e fontes de acesso. O modelo novo de irmãos do Arquipélago pertence à sua reconstrução; a ponte financeira antiga não autoriza a consulta canônica.
+Arquivar uma criança canônica ainda precisa integração própria. A [autoedição no estudo](autoedicao-estudo.md) já tem API registrada e revisada; sua interface continua pendente. Não reutilizar o arquivamento antigo, pois encerrar um cadastro não pode ignorar outros responsáveis e fontes de acesso. O modelo novo de irmãos do Arquipélago pertence à sua reconstrução; a ponte financeira antiga não autoriza a consulta canônica.
 
 ## Verificação
 

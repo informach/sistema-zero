@@ -19,11 +19,13 @@ export type ProfileDetailsState = Readonly<
   >
 >
 
-export interface ProfileDetailsDecision {
-  changes: ProfileDetailsChanges
-  voiceActor: VoiceInputActor
-  now: Date
-}
+export type ProfileDetailsDecision =
+  | { changes: ProfileDetailsChanges; voiceActor: VoiceInputActor; now: Date }
+  | {
+      changes: Omit<ProfileDetailsChanges, 'voiceInputEnabled'> & { voiceInputEnabled?: never }
+      voiceActor: null
+      now: Date
+    }
 
 export function profileDetailsState(profile: ProfileAggregate): ProfileDetailsState {
   return Object.freeze({
@@ -52,6 +54,9 @@ export function applyProfileDetails(
   if (changes.birthDate !== undefined) profile.setBirthDate(changes.birthDate, now)
   if (changes.publicProfileEnabled !== undefined)
     profile.setPublicProfileEnabled(changes.publicProfileEnabled, now)
-  if (changes.voiceInputEnabled !== undefined)
+  if (changes.voiceInputEnabled !== undefined) {
+    if (voiceActor === null)
+      throw new Error('A alteração de voz exige um ator parental ou de suporte.')
     profile.setVoiceInputEnabled(changes.voiceInputEnabled, voiceActor, now)
+  }
 }

@@ -934,6 +934,20 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 30_000, windowMs: 60_000, by: 'principal' },
     },
+    // Autoedição do aluno: JWT na borda, Bearer original e sessão/escopo atuais no Auth.
+    ...(['GET', 'PATCH'] as const).map((method) => ({
+      id: `auth-kids-profile-${method.toLowerCase()}`,
+      methods: [method],
+      pathPattern: '/auth/kids/profile/details',
+      service: 'auth',
+      auth: { required: true as const, mode: 'any' as const, strategies: ['jwt' as const] },
+      authorize: { statuses: ['active' as const] },
+      upstreamAuth: 'passthrough' as const,
+      transforms: authInternalTransforms,
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: method === 'GET' ? 120 : 30, windowMs: 60_000, by: 'principal' as const },
+      ...(method === 'PATCH' ? { audit: {} } : {}),
+    })),
     // Kids: estas rotas verificam a sessão/credencial no Auth. O passthrough
     // preserva o Bearer; introspecção não usa JWT no gateway para evitar recursão.
     ...[

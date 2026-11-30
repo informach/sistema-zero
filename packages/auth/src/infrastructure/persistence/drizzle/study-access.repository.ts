@@ -29,7 +29,6 @@ import {
 } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { readGuardianAuthority } from './family.repository'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from './guardian-authorization.repository'
 import { readCurrentParentSession } from './parent-session-state'
@@ -46,6 +45,14 @@ import {
   studyGrants,
   users,
 } from './schema'
+import {
+  deviceBindingPredicate,
+  deviceCustodyActivePredicate,
+  profileCustodyActivePredicate,
+  profileDelegationScope,
+  profileDelegationValid,
+} from './study-custody-state'
+import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -749,63 +756,23 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     profileId: string | null,
     now: Date,
   ): Promise<boolean> {
-    const [family] = await this.db
-      .select({ context: refreshTokenFamilies.kidsContext })
-      .from(refreshTokenFamilies)
-      .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
-      .where(
-        and(
-          eq(refreshTokenFamilies.id, claim.sessionId),
-          eq(refreshTokenFamilies.userId, accountUserId),
-          isNull(refreshTokenFamilies.revokedAt),
-          gt(refreshTokenFamilies.expiresAt, now),
-          activeAccountPredicate(),
-        ),
-      )
-      .limit(1)
-    if (!family?.context || family.context.kind !== claim.kind) return false
-    if (claim.kind === 'parent')
-      return (
-        profileId === null &&
-        family.context.kind === 'parent' &&
-        family.context.authenticatedAt === claim.authenticatedAt
-      )
+    if (claim.kind === 'parent') {
+      if (profileId !== null) return false
+      const parent = await readCurrentParentSession(this.db, accountUserId, claim.sessionId, now)
+      return parent !== null && parent.authenticatedAt === claim.authenticatedAt
+    }
+    if (!profileId) return false
+    const session = await readCurrentStudentSession(this.db, accountUserId, claim.sessionId, now)
     if (
-      !profileId ||
-      family.context.kind !== 'student' ||
-      family.context.grantId !== claim.grantId ||
-      family.context.deviceId !== claim.deviceId
+      !session ||
+      session.claim.grantId !== claim.grantId ||
+      session.claim.deviceId !== claim.deviceId
     )
       return false
-    const [grant] = await this.db
-      .select({
-        id: studyGrants.id,
-        accountUserId: profiles.accountUserId,
-        custodyKind: profiles.custodyKind,
-        hasGuardianHistory: profileHasGuardianHistory(),
-      })
-      .from(studyGrants)
-      .innerJoin(studyDevices, eq(studyDevices.id, studyGrants.deviceId))
-      .innerJoin(profiles, eq(profiles.id, studyGrants.profileId))
-      .where(
-        and(
-          eq(studyGrants.id, claim.grantId),
-          eq(studyGrants.profileId, profileId),
-          eq(studyGrants.accountUserId, accountUserId),
-          eq(profiles.status, 'active'),
-          eq(profiles.admissionState, 'ready'),
-          eq(studyDevices.id, claim.deviceId),
-          deviceBindingPredicate(),
-          deviceCustodyActivePredicate(),
-          eq(studyDevices.activeSessionId, claim.sessionId),
-          or(isNull(studyDevices.activeGrantId), eq(studyDevices.activeGrantId, claim.grantId)),
-          gt(studyDevices.expiresAt, now),
-          isNull(studyGrants.revokedAt),
-          gt(studyGrants.expiresAt, now),
-        ),
-      )
-      .limit(1)
-    return grant ? profileDelegationValid(this.db, accountUserId, profileId, grant, now) : false
+    return (
+      (await readCurrentStudyAuthorization(this.db, accountUserId, profileId, session, now)) !==
+      null
+    )
   }
 
   async takeAttempt(keyHash: string, now: Date): Promise<boolean> {
@@ -972,36 +939,6 @@ async function activeProfile(
 
 async function lockProfileAccount(tx: Transaction, userId: string): Promise<void> {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`}, 0))`)
-}
-
-/** Legado só antes da custódia explícita. Depois dela, propriedade antiga nunca substitui guarda. */
-async function profileDelegationValid(
-  db: Pick<Database, 'select'>,
-  accountUserId: string,
-  profileId: string,
-  profile: Pick<typeof profiles.$inferSelect, 'accountUserId' | 'custodyKind'> & {
-    hasGuardianHistory: boolean
-  },
-  now: Date,
-): Promise<boolean> {
-  return (await profileDelegationScope(db, accountUserId, profileId, profile, now)) !== null
-}
-
-async function profileDelegationScope(
-  db: Pick<Database, 'select'>,
-  accountUserId: string,
-  profileId: string,
-  profile: Pick<typeof profiles.$inferSelect, 'accountUserId' | 'custodyKind'> & {
-    hasGuardianHistory: boolean
-  },
-  now: Date,
-): Promise<{ validUntil: Date | null } | null> {
-  if (profile.custodyKind === null)
-    return !profile.hasGuardianHistory && profile.accountUserId === accountUserId
-      ? { validUntil: null }
-      : null
-  if (profile.custodyKind !== 'family_account') return null
-  return readGuardianAuthority(db, accountUserId, profileId, 'organize_activities', now, true)
 }
 
 /** Uma autorização da família DONA do navegador ainda serve para entrar? */
@@ -1319,44 +1256,6 @@ async function readDeviceScope(
   return profile.custodyKind === null && profile.accountUserId === userId
     ? { familyId: null }
     : null
-}
-
-function deviceCustodyActivePredicate() {
-  return or(
-    isNull(studyDevices.familyId),
-    sql`exists (
-    select 1 from ${familyAccounts} where ${familyAccounts.id} = ${studyDevices.familyId}
-      and ${familyAccounts.state} = 'active'
-  )`,
-  )
-}
-
-function profileCustodyActivePredicate() {
-  return or(
-    isNull(profiles.custodyKind),
-    and(
-      eq(profiles.custodyKind, 'family_account'),
-      sql`exists (
-      select 1 from ${familyAccounts} where ${familyAccounts.id} = ${profiles.familyId}
-        and ${familyAccounts.state} = 'active'
-    )`,
-    ),
-  )
-}
-
-function deviceBindingPredicate() {
-  return or(
-    and(
-      isNotNull(studyDevices.familyId),
-      eq(profiles.custodyKind, 'family_account'),
-      eq(studyDevices.familyId, profiles.familyId),
-    ),
-    and(
-      isNull(studyDevices.familyId),
-      eq(studyDevices.accountUserId, profiles.accountUserId),
-      eq(studyGrants.accountUserId, studyDevices.accountUserId),
-    ),
-  )
 }
 
 async function requireRecentParent(

@@ -282,3 +282,45 @@ export const ParentProfileDetailsReceiptSchema = z
   })
   .readonly()
 export type ParentProfileDetailsReceipt = z.infer<typeof ParentProfileDetailsReceiptSchema>
+
+/** Derivado exclusivamente da sessão infantil autenticada. */
+export const LearnerProfileActorSchema = z
+  .strictObject({
+    userId: IdentityUuidSchema,
+    profileId: IdentityUuidSchema,
+    sessionId: IdentityUuidSchema,
+  })
+  .readonly()
+export type LearnerProfileActor = z.infer<typeof LearnerProfileActorSchema>
+export const EditLearnerProfileDetailsCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    expectedDetailsVersion: VersionSchema,
+    expectedAuthorizationVersion: VersionSchema,
+    changes: z
+      .strictObject({
+        publicNickname: z.string().trim().min(2).max(40).optional(),
+        whatsapp: z.string().trim().max(20).nullable().optional(),
+      })
+      .refine((changes) => Object.values(changes).some((value) => value !== undefined), {
+        message: 'Informe o que deseja alterar.',
+      }),
+  })
+  .readonly()
+export type EditLearnerProfileDetailsCommand = z.infer<
+  typeof EditLearnerProfileDetailsCommandSchema
+>
+export const LearnerProfileDetailsSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    detailsVersion: VersionSchema,
+    authorizationVersion: VersionSchema,
+    label: z.string().min(1),
+    publicNickname: z.string().nullable(),
+    whatsapp: z.string().nullable(),
+    identityConfirmed: z.boolean(),
+  })
+  .readonly()
+export type LearnerProfileDetails = z.infer<typeof LearnerProfileDetailsSchema>
+export const LearnerProfileDetailsReceiptSchema = ParentProfileDetailsReceiptSchema
+export type LearnerProfileDetailsReceipt = z.infer<typeof LearnerProfileDetailsReceiptSchema>

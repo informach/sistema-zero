@@ -17,6 +17,14 @@ Não ligar as rotas públicas de família antes dessas dependências.
 
 ## Fundação familiar da fase 1 (em implementação)
 
+Autoedição do aluno registrada em GET/PATCH `/auth/kids/profile/details`, com DI real,
+Bearer verificado e origem interna obrigatória. Campo permitido: apelido/telefone;
+sem alvo no body, consentimento ou dados privados parentais. Revalida sessão/aparelho/grant
+e guarda atual, CAS/recibo0039 e janela até fim do SQL. Travas aparelho antes de SID
+respeitam suspensão anônima. `study-custody-state` e `study-session-state` são compartilhados
+com o estudo. Ver [autoedição](../../docs/implantacao/fase-1/autoedicao-estudo.md).
+A interface ainda não foi conectada; famílias/convites/backfill não foram ativados.
+
 O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem porta/serviço e factoryHTTP preparados, ainda sem registro. Principal atual com organize_activities, SID/recência/prova/versões no TX; ledger de recibos sem cópia de PII, CAS detailsVersion e patch seletivo compartilhado. A0039 gerada acrescenta a versão e o ledger; nenhum índice em tabela ativa. Voz/visibilidade não pertencem ao comando de cadastro. ListProfiles usa listLegacyForSession; edição/arquivo antigos recusam custódia ou qualquer histórico de guarda sob lock. Leitores internos por conta/IDs são modelos de dados, não provas de autoridade. Não ativar famílias antes de integrar BFF/UX/autoedição Study/arquivamento canônico e retirar escritores anteriores. Consentimentos e estudo reutilizam readCurrentParentSession; diretórios/cadastro usam readForCurrentParent no mesmo módulo. Factory parental exige token interno configurado inclusive em dev.
 
 - Migração `0031_illegal_matthew_murdock` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.

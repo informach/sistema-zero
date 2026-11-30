@@ -375,10 +375,27 @@
           "qualification": "Principal atual administra sem ser comprador. SID/recência/guarda e versões no efeito; recibo idempotente, CAS e rollback integral. Leitores internos preservados; propriedade antiga não edita, arquiva ou descobre perfis canônicos. Core Standard Schema na borda; token interno obrigatório. Dois achados independentes corrigidos, RED/GREEN e rechecagem. Migração gerada, safety/check aprovados. Preparação aditiva sem registrar nova rota, ativar família ou mudar UI. Tipos/SQL remotos do SHA novo e implantação pendentes. Arquivamento canônico, autoedição Study, BFF/UX, admissão, aferição e remoção adultaV2 ainda abertos.",
           "admissionRegressionPassed": 20,
           "admissionRegressionAssertions": 86
+        },
+        {
+          "kind": "learner_self_profile_details_backend",
+          "runbook": "docs/implantacao/fase-1/autoedicao-estudo.md",
+          "review": ".compozy/tasks/fase1-familias/reviews-009",
+          "sqlFullPassed": 182,
+          "sqlFullAssertions": 850,
+          "sqlAdditionalPassed": 3,
+          "sqlAdditionalAssertions": 15,
+          "httpPassed": 60,
+          "httpAssertions": 241,
+          "gatewayPassed": 65,
+          "gatewayAssertions": 853,
+          "unitPassed": 22,
+          "unitAssertions": 80,
+          "failed": 0,
+          "qualification": "Backend e borda aditivos registrados com DI real. JWT de aluno, alvo derivado, sessão/aparelho/grant e autoridade atuais, CAS e recibo de domínio próprio. Deadlock com suspensão reproduzido e corrigido; revisão independente sem novos achados. Sem nova migração, UI, backfill ou ativação familiar. Tipos/SQL remotos do novo SHA e rollout pendentes. P1-02 continua aberta."
         }
       ],
       "limitations": [
-        "Persistência e casos de uso aditivos; novas rotas ainda não registradas na aplicação pública.",
+        "APIs familiares/convites/cadastro parental ainda não registradas. Autoedição do aluno registrada aditivamente; BFF/UX e ativação continuam pendentes.",
         "Leitores/reportes, seleção de perfil e financiamento por fontes positivas, exclusão adulta sem apagar perfis, admissão completa, aferição, consentimentos, backfill operacional e interface ainda em construção.",
         "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
       ]

@@ -2,6 +2,14 @@
 
 ## Diretriz atual: execução sequencial
 
+**Autoedição do aluno preparada para publicação aditiva.** GET/PATCH exatos no Auth/Gateway com JWT real, sessão/aparelho/grant e autoridade atuais, alvo derivado, CAS e recibo0039 com domínio próprio. Predicados Study compartilhados. Sem nova migração ou ativação familiar. UI/BFF ainda pendentes. Deadlock na ordem SID/aparelho reproduzido e corrigido (reviews009); revisão independente do código e DI/borda sem novos achados. SQL182/850 mais3/15 adicionais; HTTP60/241, unidades22/80 e Gateway65/853. Runbook autoedicao-estudo.md. P1-01 única concluída; P1-02 ativa.
+
+**Publicação anterior e CI:** cadastro parental40a já publicado;0039 imutável. Tipos14/SQL7 aprovados. CIglobal encontrou cinco fixtures de ranking sem SID parental; correção10aab449 publicada, RED0/5→GREEN17/72 sem relaxar produção. SQL7 e tipos14 do10a aprovados; global46493694267 em andamento19:43Z. Último Auth confirmado ainda8ad; rollout precisa leitura fresca antes de conectar consumidores. Gateway32linhas familiar está temporariamente guardado em.tmp/p1-02-family-gateway-before-learner.patch; restaurar após commit aditivo de autoedição, sem publicá-lo nem o teste familiar untracked.
+
+**Comunicação:** direção esclareceu que encerrar o turno parece conclusão. Continuar execução autorizada sem parar após status; atualizações intermediárias em commentary. Não pedir nova confirmação para prosseguir. Próximo: integrar autoedição Kids com versões do snapshot depois do produtor, arquivamento/admissão por fonte, aferição e remoção adultaV2; demais etapas preservadas.
+
+## Histórico anterior à autoedição
+
 **Cadastro parental preparado e revisado, pronto para publicar.** Core, porta, serviço e factory HTTP foram implementados sem registrar novas rotas. O principal atual com organize_activities lê/edita o cadastro privado. O acompanhante continua com suas permissões específicas; a pergunta opcional sobre editar nome/nascimento segue sem resposta, e o padrão de principal exclusivo foi anunciado à direção. SID, recência, guarda e prova são revalidados dentro da transação. Há CAS da versão do cadastro, versão de guarda esperada, recibo idempotente sem cópia de PII e rollback integral. Voz e visibilidade ficam fora desse comando. Leitura conserva o menor prazo e não trunca nomes legados.
 
 **Provas deste bloco:** SQL169/752, HTTP59/240, estudo28/151, admissão/escritas legadas20/86 e unidades10/25. Guard de índices e drizzle-kit check aprovados. Reviews008 tem dois achados resolvidos e confirmados: referências antigas ao mapper e validação HTTP que retornava500. RED0/2 seguido de GREEN e regressão completa. A0039_cheerful_rocket_raccoon foi gerada pelo CLI: details_version default1/CHECK e tabela de recibos sem FK do autor; índice apenas na tabela nova. Depois da publicação,0039 é imutável como0038. Tipos e SQL remotos do SHA novo ainda precisam rodar. Nenhuma UI/BFF, rota pública, backfill ou família real foi ativada.
