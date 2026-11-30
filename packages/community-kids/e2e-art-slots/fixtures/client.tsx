@@ -8,8 +8,8 @@ import { LessonSections } from '@sistemazero/member-shell/components/lesson-sect
 import { MaterialsBlockView } from '@sistemazero/member-shell/components/materials-block'
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
-import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import type {
   DialogueBlock,
   LessonBlockView,

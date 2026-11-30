@@ -21,12 +21,12 @@ import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { isLearningManifest, manifestoParaDestino } from '@sistemazero/core/learning'
 import tailwind from '@tailwindcss/postcss'
-import { createArtSlotsStorage } from './storage'
 import {
   type ExecutionObjectiveRequest,
   judgeExecutionObservation,
   type SectionExecutionRule,
 } from '../../../core/src/learning/project-execution'
+import { createArtSlotsStorage } from './storage'
 
 const app = resolve(import.meta.dir, '../..')
 const root = resolve(app, '../..')
@@ -68,7 +68,12 @@ const { draftRequest } = (await import(
 const { buildApp, grantLifetime, seedSampleCourse } = (await import(
   resolve(membersDir, 'tests/helpers.ts')
 )) as {
-  buildApp(options: { projectExecutor: unknown; internalToken: string; pintaLessonSource: unknown; pintaLessonModelSource: unknown }): MembersEnv
+  buildApp(options: {
+    projectExecutor: unknown
+    internalToken: string
+    pintaLessonSource: unknown
+    pintaLessonModelSource: unknown
+  }): MembersEnv
   grantLifetime(entitlements: unknown, options: { userId: string; courseRef: string }): unknown
   seedSampleCourse(
     courses: MembersEnv['courses'],
@@ -79,17 +84,26 @@ const { buildApp, grantLifetime, seedSampleCourse } = (await import(
 }
 const { createPintaModelAuthoringFixture } = (await import(
   resolve(membersDir, 'tests/fixtures/pinta-model-authoring.ts')
-)) as { createPintaModelAuthoringFixture(): {
-  source: unknown
-  bytes(key: string): Uint8Array | undefined
-  publish(app: MembersApp, lessonId: string, body: { content: { kind: string; [key: string]: unknown }; draftOnly: true }, headers: Record<string, string>, blockId: string): Promise<Response>
-} }
+)) as {
+  createPintaModelAuthoringFixture(): {
+    source: unknown
+    bytes(key: string): Uint8Array | undefined
+    publish(
+      app: MembersApp,
+      lessonId: string,
+      body: { content: { kind: string; [key: string]: unknown }; draftOnly: true },
+      headers: Record<string, string>,
+      blockId: string,
+    ): Promise<Response>
+  }
+}
 export const CRIANCA = '33333333-3333-3333-3333-333333333333'
 const models = createPintaModelAuthoringFixture()
 const token = 'ct03-art-slots-fixture-only'
 const storage = createArtSlotsStorage(CRIANCA, token, models.bytes)
 const ADMIN = {
   'content-type': 'application/json',
+  'x-internal-token': token,
   'x-auth-user-id': '11111111-1111-1111-1111-111111111111',
   'x-auth-user-role': 'admin',
   'x-auth-user-status': 'active',
@@ -183,6 +197,14 @@ const env = buildApp({
   }),
 })
 const storageRoute = storage.connect(env.app)
+// The test teacher is an authenticated internal caller too; keep the real token guard enabled.
+const authoringApp: MembersApp = {
+  handle(request) {
+    const headers = new Headers(request.headers)
+    headers.set('x-internal-token', token)
+    return env.app.handle(new Request(request, { headers }))
+  },
+}
 const slug = 'jornada-faisca-extra-2-adulto'
 const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
 const lessonId = course.lessonIds[0]
@@ -232,8 +254,11 @@ const originalDocument = manifestoParaDestino(semVideos, { courseSlug: slug, les
 // The historical content fixture stays unchanged; no partial seed enters the new writer.
 const document = {
   ...originalDocument,
-  blocks: originalDocument.blocks.map(block => block.content.kind === 'pinta'
-    ? { ...block, content: { ...block.content, initialAsset: null } } : block),
+  blocks: originalDocument.blocks.map((block) =>
+    block.content.kind === 'pinta'
+      ? { ...block, content: { ...block.content, initialAsset: null } }
+      : block,
+  ),
 }
 const admin = (action: string, body: unknown) =>
   env.app.handle(
@@ -255,11 +280,17 @@ const applied = await admin('import-learning', {
 if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
 for (const block of originalDocument.blocks) {
   if (block.content.kind !== 'pinta') continue
-  const attached = await models.publish(env.app, lessonId, { content: block.content, draftOnly: true }, {}, block.id)
+  const attached = await models.publish(
+    authoringApp,
+    lessonId,
+    { content: block.content, draftOnly: true },
+    {},
+    block.id,
+  )
   if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
 }
-const draft = (await (await draftRequest(env.app, lessonId, '')).json()) as { revision: number }
-const published = await draftRequest(env.app, lessonId, '/publish', 'POST', {
+const draft = (await (await draftRequest(authoringApp, lessonId, '')).json()) as { revision: number }
+const published = await draftRequest(authoringApp, lessonId, '/publish', 'POST', {
   expectedRevision: draft.revision,
   operationId: crypto.randomUUID(),
   readyVideoIds: [],
@@ -295,7 +326,11 @@ async function repassar(request: Request, path: string): Promise<Response> {
   const response = await env.app.handle(
     new Request(`http://localhost${upstream}`, {
       method,
-      headers: { 'content-type': 'application/json', 'x-auth-user-id': CRIANCA },
+      headers: {
+        'content-type': 'application/json',
+        'x-auth-user-id': CRIANCA,
+        'x-internal-token': token,
+      },
       ...(method === 'GET' || method === 'HEAD' ? {} : { body: await request.text() }),
     }),
   )
