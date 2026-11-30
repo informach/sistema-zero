@@ -41,3 +41,11 @@ Na árvore compartilhada passaram 65 testes direcionados, 770 asserções, o `ge
 Os três arquivos rastreados de outras frentes mantiveram os hashes anteriores. Os 26 caminhos que já estavam pendentes continuaram presentes. O índice estava livre antes do cherry-pick; não houve stash, reset, inclusão de arquivos de outras frentes nem merge integral da staging publicada.
 
 Esta integração continua sem publicação remota ou deploy. A ressalva acima sobre os contratos ausentes de Molda no checkout compartilhado permanece válida.
+
+## Preparação de MP-05 e correção de precisão
+
+`4ab50ca98` foi integrado como `08287e33f`: codec tipado e contagem da largura dos argumentos, preservando IDs/gerações de 32 bits. `2943f24da` foi integrado como `9d231aa9a`: qualificação da restauração física com Postcard e registro das condições ainda pendentes de MP-05. Nenhuma caixa de aceite integrado de MP-05 foi marcada.
+
+A árvore isolada passou em 4.627 testes do Core, nos typechecks Core/Studio/simulação, no build reproduzível, nos testes Rust/Python e na integração direcionada do Studio. O [progresso de MP-05](MP-05-progresso.md) distingue o teste físico nativo da sessão WASM ainda não implementada.
+
+Após os dois cherry-picks, a staging local passou em 76 testes direcionados, 805 asserções, `gen:bindings --check` e typecheck do Core. Os três arquivos modificados de outras frentes mantiveram os hashes e os 26 caminhos de trabalho anteriores continuaram presentes. O índice estava vazio antes da integração. Nenhum push ou deploy foi feito.
