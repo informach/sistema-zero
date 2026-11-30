@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-30T08:16:29.975Z",
+  "environment": "production",
+  "url": "https://kids.sistemazero.com.br/",
+  "authenticatedHome": true,
+  "journeyVisible": true,
+  "visibleAlerts": [],
+  "greeting": "Criador(a)",
+  "profileManagementProbe": {
+    "status": 403,
+    "code": "KIDS_CONTEXT_FORBIDDEN",
+    "interpretation": "Child context denies account profile-management listing; no privilege granted"
+  },
+  "profileSelection": "User reported ready after requested Construtor login; exact profile name not exposed on home",
+  "mutations": [],
+  "originalPintaTab": "Untouched",
+  "scope": "Light read-only session acceptance; creation/save/reopen and nickname-edit acceptance remain pending"
+}

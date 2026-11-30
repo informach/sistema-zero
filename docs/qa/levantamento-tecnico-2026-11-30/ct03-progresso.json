@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T07:31:36.703Z",
+  "at": "2026-11-30T08:38:36.692Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "b0530cf135a79a6785200651ae7f2adfa0e66084",
-    "run": 46368219484,
+    "source": "dfb2127a478d60dfa35f4af85f97a2b68e0fdfde",
+    "run": 46375884164,
     "jobs": 8,
     "conclusion": "success",
-    "includes": "Whole host/review/continuity; immutable model upload and HTTP verification; draft queue isolation and manifest"
+    "includes": "Whole host/review/continuity; immutable private model upload, actual attachment, readers/previews and per-opening real queue/server capture. Main teacher form still legacy at this baseline."
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,13 +20,15 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "3920039b89bde1a37519db0b60e79cab6309e6f6",
-    "run": 46374216543,
-    "state": "Final formatting-only reader/preview baseline qualification running; capture per opening is separate uncommitted WIP, UI inactive"
+    "source": "cedf1eb22b5f7bb37641bbef46972d9187ddcc04",
+    "run": 46383339240,
+    "state": "Submitted for remote qualification; complete teacher form, native local recovery and full gzip dedup. Not yet qualified or deployed",
+    "captureServerCases": 4,
+    "localCases": 6,
+    "actualTeacherComponentCases": 3
   },
   "remaining": [
-    "Final exact-source reader/preview baseline qualification",
-    "Connect single writer to current form/queue; capture by opening candidate in preparation",
+    "Qualify the complete teacher form/local continuity; retire residual partial writers and inventory import/clone/restore",
     "Course transfer preserving canonical immutable model key and full target verification",
     "JavaScript/Python material destinations with target admission/runtime proofs",
     "Remote Chromium and compatible single-writer production rollout"
@@ -105,5 +107,9 @@
     "sql": "both passed",
     "types": 5,
     "remaining": "One formatter import order line, exact patch applied in 3920039b8"
+  },
+  "kidsSession": {
+    "receipt": "kids-sessao-aceite.json",
+    "state": "Authenticated home confirmed; exact Construtor identity not independently exposed; full acceptance remains pending"
   }
 }
