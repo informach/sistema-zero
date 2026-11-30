@@ -29,7 +29,7 @@ fn shared_corpus_has_identical_decisions_and_real_typed_bindings() {
 #[test]
 fn nullable_fields_are_required_and_numeric_integer_tokens_agree_with_javascript() {
     let value: Value = serde_json::from_str(
-        r#"{"version":1.0,"tick":0.0,"revision":0.0,"playerSlot":1.0,"entities":[]}"#,
+        r#"{"version":1.0,"tick":0.0,"revision":0.0,"playerSlot":1.0,"seatEpoch":1.0,"entities":[]}"#,
     )
     .unwrap();
     let parsed = bindings::parse_private_state(&value).unwrap();

@@ -2,12 +2,17 @@ import { KERNEL_ABI } from './bindings'
 export const MULTIPLAYER_ABI_VERSION = KERNEL_ABI.version
 export const MULTIPLAYER_MEMORY_BYTES = KERNEL_ABI.memoryBytes
 
-export async function verifyKernelArtifact(bytes: Uint8Array): Promise<void> {
+export async function instantiateKernelArtifact(bytes: Uint8Array): Promise<WebAssembly.Instance> {
   const module = await WebAssembly.compile(bytes)
   if (WebAssembly.Module.imports(module).length !== 0) {
     throw new Error('O kernel não pode importar capacidades do host.')
   }
   const instance = await WebAssembly.instantiate(module)
+  for (const [name, parameters] of KERNEL_ABI.exports) {
+    const exported = instance.exports[name]
+    if (typeof exported !== 'function' || exported.length !== parameters.length)
+      throw new Error('Contrato de funções do kernel incompatível.')
+  }
   const version = instance.exports.sz_abi_version
   if (typeof version !== 'function' || version() !== MULTIPLAYER_ABI_VERSION) {
     throw new Error('Versão ABI do kernel incompatível.')
@@ -26,8 +31,11 @@ export async function verifyKernelArtifact(bytes: Uint8Array): Promise<void> {
   try {
     memory.grow(1)
   } catch (error) {
-    if (error instanceof RangeError) return
+    if (error instanceof RangeError) return instance
     throw error
   }
   throw new Error('O kernel permitiu crescer memória durante a execução.')
+}
+export async function verifyKernelArtifact(bytes: Uint8Array): Promise<void> {
+  await instantiateKernelArtifact(bytes)
 }

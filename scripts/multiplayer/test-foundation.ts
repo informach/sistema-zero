@@ -1,6 +1,9 @@
 import { resolve } from 'node:path'
 import { buildKernel } from '../../packages/multiplayer-sim/scripts/build'
 
+if (process.env.MULTIPLAYER_TEST_ARTIFACT)
+  throw new Error('A qualificação exige o artefato reproduzível padrão.')
+
 const contracts = Bun.spawn(
   [process.execPath, 'run', '--cwd', 'packages/multiplayer-sim', 'test:contracts'],
   {
@@ -26,4 +29,17 @@ const child = Bun.spawn(
     stderr: 'inherit',
   },
 )
-process.exitCode = await child.exited
+if ((await child.exited) !== 0) throw new Error('A fundação Multiplayer não passou nos testes.')
+const parity = Bun.spawn(
+  [
+    process.execPath,
+    'run',
+    '--cwd',
+    'packages/multiplayer-sim',
+    'test:parity',
+    '--',
+    '--dimension=2d',
+  ],
+  { cwd: resolve(import.meta.dir, '../..'), stdout: 'inherit', stderr: 'inherit' },
+)
+process.exitCode = await parity.exited

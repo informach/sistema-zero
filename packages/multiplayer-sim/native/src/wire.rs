@@ -49,9 +49,14 @@ fn schemas() -> &'static Value {
 fn string_bytes(value: &str) -> usize {
     serde_json::to_string(value).expect("String JSON").len()
 }
-fn preflight(value: &Value, nodes: &mut usize, depth: usize) -> Result<usize, ShapeError> {
+fn preflight(
+    value: &Value,
+    nodes: &mut usize,
+    depth: usize,
+    max_nodes: usize,
+) -> Result<usize, ShapeError> {
     *nodes += 1;
-    if *nodes > bindings::MAX_JSON_NODES || depth > bindings::MAX_JSON_DEPTH {
+    if *nodes > max_nodes || depth > bindings::MAX_JSON_DEPTH {
         return Err(error("$", "budget"));
     }
     Ok(match value {
@@ -68,14 +73,14 @@ fn preflight(value: &Value, nodes: &mut usize, depth: usize) -> Result<usize, Sh
         Value::Array(values) => {
             let mut bytes = 2 + values.len().saturating_sub(1);
             for child in values {
-                bytes += preflight(child, nodes, depth + 1)?;
+                bytes += preflight(child, nodes, depth + 1, max_nodes)?;
             }
             bytes
         }
         Value::Object(values) => {
             let mut bytes = 2 + values.len().saturating_sub(1);
             for (key, child) in values {
-                bytes += string_bytes(key) + 1 + preflight(child, nodes, depth + 1)?;
+                bytes += string_bytes(key) + 1 + preflight(child, nodes, depth + 1, max_nodes)?;
             }
             bytes
         }
@@ -229,9 +234,15 @@ pub fn validate(name: &str, value: &Value) -> Result<(), ShapeError> {
     let bytes = match name {
         "RulesArtifact" => bindings::MAX_RULES_BYTES,
         "SharedValue" => bindings::limits::MAX_CONTROL_ENVELOPE_BYTES,
+        "KernelFrame" => bindings::limits::MAX_KERNEL_STEP_BYTES,
         _ => bindings::ABI_BUFFER_BYTES,
     };
-    if preflight(value, &mut 0, 0)? > bytes {
+    let nodes = if bytes == bindings::ABI_BUFFER_BYTES {
+        bindings::limits::MAX_STATE_JSON_NODES
+    } else {
+        bindings::MAX_JSON_NODES
+    };
+    if preflight(value, &mut 0, 0, nodes)? > bytes {
         return Err(error("$", "budget"));
     }
     let schema = schemas().get(name).expect("Raiz qualificada");

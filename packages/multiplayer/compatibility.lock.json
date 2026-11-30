@@ -4,7 +4,7 @@
   "architecture": "x64",
   "bun": "1.3.11",
   "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
-  "wasmHash": "409665d5970337115a719b581e89839d5f4ab653988314fe247f2cc18321e503",
+  "wasmHash": "bd35dbc7f81e5f18e1d60061fe338d3a4cf1e97795353c89eec95fce6fdfec87",
   "sdk": "0.18.10",
   "transport": "0.18.5",
   "success": true,

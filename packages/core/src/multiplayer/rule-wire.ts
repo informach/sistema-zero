@@ -34,7 +34,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function copyRuleWireJson(input: unknown, bytes: number): RuleShapeResult<unknown> {
   try {
     const value = copyStudioProjectJson(input, {
-      nodes: limits.maxRulesJsonNodes,
+      nodes:
+        bytes === limits.maxCheckpointBytes ? limits.maxStateJsonNodes : limits.maxRulesJsonNodes,
       textChars: bytes,
       depth: limits.maxRulesJsonDepth,
     })

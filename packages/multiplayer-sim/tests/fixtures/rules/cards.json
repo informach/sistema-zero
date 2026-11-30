@@ -59,7 +59,18 @@
           }
         }
       ],
-      "colliderAssetIds": []
+      "colliderAssetIds": [],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 1,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      }
     }
   ],
   "globals": [

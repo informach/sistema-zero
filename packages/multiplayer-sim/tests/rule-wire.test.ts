@@ -41,7 +41,7 @@ test('hash dos bindings corresponde aos dois schemas donos', async () => {
   expect(RULES_SCHEMA_HASH).toBe(createHash('sha256').update(canonicalJson(docs)).digest('hex'))
 })
 test('rejeita instância executável, símbolo, metadado oculto e número não finito', () => {
-  const shape = { version: 1, tick: 0, revision: 0, playerSlot: 1, entities: [] }
+  const shape = { version: 1, tick: 0, revision: 0, playerSlot: 1, seatEpoch: 1, entities: [] }
   expect(parsePrivateStateShape({ ...shape, tick: Number.NaN }).ok).toBe(false)
   expect(parsePrivateStateShape({ ...shape, tick: Infinity }).ok).toBe(false)
   expect(parsePrivateStateShape({ ...shape, [Symbol('hidden')]: 1 }).ok).toBe(false)

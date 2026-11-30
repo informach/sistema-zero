@@ -25,12 +25,14 @@ function expressionCost(expression: RuleExpression): number {
     case 'reveal':
       return 1 + expressionCost(expression.value)
     case 'connected':
+    case 'in-team':
       return 1 + expressionCost(expression.player)
     case 'entity-field':
     case 'position':
     case 'exists':
       return 1 + targetCost(expression.target)
     case 'distance':
+    case 'touching':
       return 1 + targetCost(expression.a) + targetCost(expression.b)
     default:
       return 1
@@ -90,6 +92,7 @@ function effectsCost(effects: readonly RuleEffect[], rules: RulesArtifact): Cost
               targetCost(effect.target) + effect.position.reduce((n, e) => n + expressionCost(e), 0)
             break
           case 'turn':
+          case 'set-team':
             ops += expressionCost(effect.player)
             break
           case 'result':

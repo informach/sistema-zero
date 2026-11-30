@@ -265,6 +265,11 @@ jobs:
 
       # O WASM precisa ser construído da fonte atual antes das suítes. O passo
       # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
+      - name: Preparar os hosts certificados do kernel Multiplayer
+        run: |
+          python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
+          node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+
       - name: Multiplayer (toolchain, transporte real e contratos)
         run: bun --no-env-file scripts/multiplayer/test-foundation.ts
 

@@ -1,0 +1,726 @@
+{
+  "version": 1,
+  "abiVersion": 1,
+  "protocolVersion": 1,
+  "limitsVersion": 1,
+  "compilerVersion": "1.0.0",
+  "dimension": "2d",
+  "mode": "cooperative",
+  "enabledModes": ["cooperative"],
+  "phases": [
+    {
+      "id": "play",
+      "mode": "cooperative",
+      "turnDurationTicks": null,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": null,
+      "transition": {
+        "kind": "literal",
+        "value": false
+      }
+    }
+  ],
+  "initialPhaseId": "play",
+  "entities": [
+    {
+      "id": "hero",
+      "owner": "player",
+      "bodyKind": "dynamic",
+      "controller": "top-down",
+      "maxInstances": 4,
+      "fields": [
+        {
+          "id": "token",
+          "scope": "owner",
+          "valueType": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": 0,
+                "label": "Ficha 1"
+              },
+              {
+                "id": 1,
+                "label": "Ficha 2"
+              },
+              {
+                "id": 2,
+                "label": "Ficha 3"
+              },
+              {
+                "id": 3,
+                "label": "Ficha 4"
+              }
+            ]
+          },
+          "initialValue": {
+            "kind": "choice",
+            "id": 0
+          }
+        }
+      ],
+      "colliderAssetIds": ["round"],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "coin",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 4,
+      "fields": [
+        {
+          "id": "taken",
+          "scope": "public",
+          "valueType": {
+            "kind": "boolean"
+          },
+          "initialValue": false
+        }
+      ],
+      "colliderAssetIds": ["round"],
+      "physics": {
+        "sensor": true,
+        "gravityScale": 1,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "spark",
+      "owner": "player",
+      "bodyKind": "dynamic",
+      "controller": "top-down",
+      "maxInstances": 8,
+      "fields": [
+        {
+          "id": "born",
+          "scope": "public",
+          "valueType": {
+            "kind": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "initialValue": 0
+        }
+      ],
+      "colliderAssetIds": ["spark-shape"],
+      "physics": {
+        "sensor": true,
+        "gravityScale": 0,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "ground",
+      "owner": "world",
+      "bodyKind": "static",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliderAssetIds": ["ground-shape"],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "ball",
+      "owner": "world",
+      "bodyKind": "dynamic",
+      "controller": "none",
+      "maxInstances": 1,
+      "fields": [],
+      "colliderAssetIds": ["round"],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 1,
+        "friction": 0.5,
+        "restitution": 0.4,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      }
+    }
+  ],
+  "globals": [
+    {
+      "id": "secret-clock",
+      "scope": "server",
+      "valueType": {
+        "kind": "number",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      "initialValue": 0
+    }
+  ],
+  "teams": [
+    {
+      "id": "family",
+      "players": [1, 2, 3, 4],
+      "initialScore": 0
+    }
+  ],
+  "objectives": [
+    {
+      "id": "coins",
+      "target": 4,
+      "initialProgress": 0
+    }
+  ],
+  "actions": [
+    {
+      "id": "collect",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [
+        {
+          "id": "coin",
+          "valueType": {
+            "kind": "entity-ref",
+            "definitionId": "coin",
+            "ownership": "any"
+          }
+        }
+      ],
+      "condition": {
+        "kind": "binary",
+        "op": "and",
+        "left": {
+          "kind": "binary",
+          "op": "eq",
+          "left": {
+            "kind": "entity-field",
+            "target": {
+              "kind": "argument",
+              "argumentId": "coin"
+            },
+            "fieldId": "taken"
+          },
+          "right": {
+            "kind": "literal",
+            "value": false
+          }
+        },
+        "right": {
+          "kind": "binary",
+          "op": "lte",
+          "left": {
+            "kind": "distance",
+            "a": {
+              "kind": "actor",
+              "definitionId": "hero"
+            },
+            "b": {
+              "kind": "argument",
+              "argumentId": "coin"
+            }
+          },
+          "right": {
+            "kind": "literal",
+            "value": 2
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "set-entity",
+          "target": {
+            "kind": "argument",
+            "argumentId": "coin"
+          },
+          "fieldId": "taken",
+          "value": {
+            "kind": "literal",
+            "value": true
+          }
+        },
+        {
+          "kind": "objective",
+          "objectiveId": "coins",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        },
+        {
+          "kind": "score",
+          "teamId": "family",
+          "value": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [
+        {
+          "id": "x",
+          "valueType": {
+            "kind": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        },
+        {
+          "id": "y",
+          "valueType": {
+            "kind": "number",
+            "minimum": -1,
+            "maximum": 1
+          }
+        }
+      ],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "control",
+          "target": {
+            "kind": "actor",
+            "definitionId": "hero"
+          },
+          "axes": [
+            {
+              "kind": "argument",
+              "argumentId": "x"
+            },
+            {
+              "kind": "argument",
+              "argumentId": "y"
+            },
+            {
+              "kind": "literal",
+              "value": 0
+            }
+          ],
+          "jump": {
+            "kind": "literal",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "spawn",
+          "definitionId": "spark",
+          "owner": {
+            "kind": "player",
+            "source": "actor",
+            "iteratorId": null
+          },
+          "position": [
+            {
+              "kind": "binary",
+              "op": "add",
+              "left": {
+                "kind": "position",
+                "target": {
+                  "kind": "actor",
+                  "definitionId": "hero"
+                },
+                "axis": 0
+              },
+              "right": {
+                "kind": "random",
+                "stream": "public",
+                "minimum": -0.1,
+                "maximum": 0.1
+              }
+            },
+            {
+              "kind": "position",
+              "target": {
+                "kind": "actor",
+                "definitionId": "hero"
+              },
+              "axis": 1
+            },
+            {
+              "kind": "literal",
+              "value": 0
+            }
+          ],
+          "fields": [
+            {
+              "fieldId": "born",
+              "value": {
+                "kind": "elapsed-ticks"
+              }
+            }
+          ],
+          "bindPlayer": false
+        }
+      ]
+    },
+    {
+      "id": "spark-life",
+      "trigger": "tick",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "for-entities",
+          "definitionId": "spark",
+          "iteratorId": "sparks",
+          "maxIterations": 8,
+          "body": [
+            {
+              "kind": "if",
+              "condition": {
+                "kind": "binary",
+                "op": "lt",
+                "left": {
+                  "kind": "literal",
+                  "value": 20
+                },
+                "right": {
+                  "kind": "binary",
+                  "op": "subtract",
+                  "left": {
+                    "kind": "elapsed-ticks"
+                  },
+                  "right": {
+                    "kind": "entity-field",
+                    "target": {
+                      "kind": "iterated",
+                      "iteratorId": "sparks"
+                    },
+                    "fieldId": "born"
+                  }
+                }
+              },
+              "onTrue": [
+                {
+                  "kind": "despawn",
+                  "target": {
+                    "kind": "iterated",
+                    "iteratorId": "sparks"
+                  }
+                }
+              ],
+              "onFalse": [
+                {
+                  "kind": "control",
+                  "target": {
+                    "kind": "iterated",
+                    "iteratorId": "sparks"
+                  },
+                  "axes": [
+                    {
+                      "kind": "literal",
+                      "value": 1
+                    },
+                    {
+                      "kind": "literal",
+                      "value": 0
+                    },
+                    {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  ],
+                  "jump": {
+                    "kind": "literal",
+                    "value": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "touch-spark",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": [],
+      "arguments": [
+        {
+          "id": "spark",
+          "valueType": {
+            "kind": "entity-ref",
+            "definitionId": "spark",
+            "ownership": "actor"
+          }
+        }
+      ],
+      "condition": {
+        "kind": "exists",
+        "target": {
+          "kind": "argument",
+          "argumentId": "spark"
+        }
+      },
+      "effects": [
+        {
+          "kind": "reaction",
+          "choiceId": 1
+        }
+      ]
+    },
+    {
+      "trigger": "tick",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "id": "private-refresh",
+      "condition": {
+        "kind": "binary",
+        "op": "eq",
+        "left": {
+          "kind": "binary",
+          "op": "modulo",
+          "left": {
+            "kind": "elapsed-ticks"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 30
+          }
+        },
+        "right": {
+          "kind": "literal",
+          "value": 0
+        }
+      },
+      "effects": [
+        {
+          "kind": "for-players",
+          "iteratorId": "private-seat",
+          "maxIterations": 4,
+          "body": [
+            {
+              "kind": "set-entity",
+              "target": {
+                "kind": "player",
+                "definitionId": "hero",
+                "player": {
+                  "kind": "player",
+                  "source": "iterator",
+                  "iteratorId": "private-seat"
+                }
+              },
+              "fieldId": "token",
+              "value": {
+                "kind": "reveal",
+                "value": {
+                  "kind": "choose",
+                  "stream": "private",
+                  "choices": [0, 1, 2, 3]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": "tick",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "id": "server-clock",
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "set-global",
+          "fieldId": "secret-clock",
+          "value": {
+            "kind": "binary",
+            "op": "add",
+            "left": {
+              "kind": "global",
+              "fieldId": "secret-clock"
+            },
+            "right": {
+              "kind": "literal",
+              "value": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "initialState": {
+    "entities": [
+      {
+        "entityId": 1,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 1,
+        "position": [-1, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 2,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 2,
+        "position": [1, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 3,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 3,
+        "position": [-1, 4, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 4,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 4,
+        "position": [1, 4, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 10,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 11,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [0, 4, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 12,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [0, 8, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 13,
+        "generation": 1,
+        "definitionId": "coin",
+        "ownerSlot": null,
+        "position": [0, 12, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 100,
+        "generation": 1,
+        "definitionId": "ground",
+        "ownerSlot": null,
+        "position": [0, -1.5, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      },
+      {
+        "entityId": 101,
+        "generation": 1,
+        "definitionId": "ball",
+        "ownerSlot": null,
+        "position": [10, 4, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": false
+      }
+    ],
+    "globals": []
+  },
+  "assets": [
+    {
+      "kind": "sphere",
+      "id": "round",
+      "radius": 0.4
+    },
+    {
+      "kind": "sphere",
+      "id": "spark-shape",
+      "radius": 0.1
+    },
+    {
+      "kind": "box",
+      "id": "ground-shape",
+      "halfExtents": [50, 0.2, 0]
+    }
+  ]
+}

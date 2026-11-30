@@ -50,6 +50,15 @@ const documentSchema = z.strictObject({
 })
 const patterns = new Set(['^[a-z][a-z0-9_-]*$', '^[0-9][A-Za-z0-9.!+_-]*$'])
 const definitions: Record<string, RuleWireSchema> = {}
+const parseRoots = {
+  RulesArtifact: limits.maxRulesBytes,
+  PublicState: limits.maxCheckpointBytes,
+  PrivateState: limits.maxCheckpointBytes,
+  SharedValue: limits.maxControlEnvelopeBytes,
+  KernelInit: limits.maxCheckpointBytes,
+  KernelFrame: limits.maxKernelStepBytes,
+  KernelStepResult: limits.maxCheckpointBytes,
+}
 function normalize(schema: RuleWireSchema): RuleWireSchema {
   const forms = [
     schema.$ref !== undefined,
@@ -121,6 +130,8 @@ for (const name of ['rules', 'abi']) {
   const document = documentSchema.parse(
     JSON.parse(await readFile(resolve(root, `schema/${name}.json`), 'utf8')),
   )
+  if (document.$ref !== `#/$defs/${name === 'rules' ? 'RulesArtifact' : 'PublicState'}`)
+    throw new Error('Raiz do documento divergente.')
   documents.push(document)
   for (const [name, schema] of Object.entries(document.$defs)) {
     if (Object.hasOwn(definitions, name)) throw new Error('Definição duplicada.')
@@ -178,6 +189,7 @@ const snake = (name: string) =>
 const pascal = (name: string) => {
   const value = name
     .split(/[^A-Za-z0-9]+/)
+    .map((part) => (/^[A-Z0-9]+$/.test(part) ? part.toLowerCase() : part))
     .map((part) => part[0]?.toUpperCase() + part.slice(1))
     .join('')
   return /^[0-9]/.test(value) ? `V${value}` : value
@@ -201,6 +213,13 @@ function tsType(s: RuleWireSchema): string {
 }
 const banner = `Gerado por gen-bindings.ts. Schema ${schemaHash}; gerador ${generatorHash}. Não editar.`
 let ts = `// ${banner}\nimport { copyRuleWireJson, inspectRuleWireShape, type RuleShapeContext, type RuleShapeResult, type RuleWireSchema } from './rule-wire'\nexport const RULES_SCHEMA_HASH = ${JSON.stringify(schemaHash)}\nexport const RULES_GENERATOR_HASH = ${JSON.stringify(generatorHash)}\nexport const KERNEL_ABI = ${JSON.stringify(abi)} as const\n`
+const status = {
+  OK: 0,
+  ...Object.fromEntries(
+    (definitions.KernelErrorCode?.enum ?? []).map((code, i) => [String(code), i + 1]),
+  ),
+}
+ts += `export const KERNEL_STATUS = ${JSON.stringify(status)} as const\n`
 for (const name of names) {
   const s = definitions[name]
   if (!s) throw new Error('Definição perdida.')
@@ -209,12 +228,7 @@ for (const name of names) {
     ts += `export const ${snake(name).toUpperCase()}_VALUES = ${JSON.stringify(s.enum)} as const\n`
 }
 ts += `const definitions: Readonly<Record<string,RuleWireSchema>> = ${JSON.stringify(definitions)}\n`
-for (const [name, bytes] of [
-  ['RulesArtifact', limits.maxRulesBytes],
-  ['PublicState', limits.maxCheckpointBytes],
-  ['PrivateState', limits.maxCheckpointBytes],
-  ['SharedValue', limits.maxControlEnvelopeBytes],
-] as const) {
+for (const [name, bytes] of Object.entries(parseRoots)) {
   ts += `function is${name}(value:unknown, context:RuleShapeContext): value is ${name} { context.issue=inspectRuleWireShape(definitions,${JSON.stringify(name)},value); return context.issue===null }\nexport function parse${name}Shape(input:unknown):RuleShapeResult<${name}> { const copied=copyRuleWireJson(input,${bytes}); if(!copied.ok)return copied; const context:RuleShapeContext={issue:null}; if(is${name}(copied.value,context))return {ok:true,value:copied.value}; if(context.issue)return {ok:false,issue:context.issue}; throw new Error('Validador gerado sem diagnóstico.'); }\n`
 }
 // Rust recebe structs/enums reais. Toda entrada passa pelo validador do schema antes do serde.
@@ -250,6 +264,9 @@ let rs = `// ${banner}\nuse serde::{Deserialize, Serialize};\npub const SCHEMA_H
 rs += `pub mod limits {\n${Object.entries(limits)
   .map(([name, value]) => `pub const ${snake(name).toUpperCase()}: usize = ${value};`)
   .join('\n')}\n}\n`
+rs += Object.entries(status)
+  .map(([name, value]) => `pub const STATUS_${name}: i32 = ${value};\n`)
+  .join('')
 for (const name of names) {
   const s = definitions[name]
   if (!s) throw new Error('Definição perdida.')
@@ -263,18 +280,18 @@ for (const name of names) {
       )
       .join('\n')}\n}\n`
   else if (s.anyOf)
-    rs += `#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]\n#[serde(untagged)]\npub enum ${name} {\n${s.anyOf.map((branch, i) => `    V${i}(${rsType(branch, `${name}V${i}`)}),`).join('\n')}\n}\n`
+    rs += `#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]\n#[serde(untagged)]\npub enum ${name} {\n${s.anyOf.map((branch, i) => `    ${branch.$ref ? branch.$ref.slice(8) : pascal(branch.type ?? `v${i}`)}(${rsType(branch, `${name}V${i}`)}),`).join('\n')}\n}\n`
   else if (s.enum) extraEnums.set(name, s.enum)
   else rs += `pub type ${name} = ${rsType(s, name)};\n`
 }
 for (const [name, values] of extraEnums) {
   if (values.every((value) => typeof value === 'string'))
-    rs += `#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]\npub enum ${name} {\n${values.map((value) => `    #[serde(rename=${JSON.stringify(value)})]\n    ${pascal(String(value))},`).join('\n')}\n}\n`
+    rs += `#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]\npub enum ${name} {\n${values.map((value) => `    #[serde(rename=${JSON.stringify(value)})]\n    ${pascal(String(value))},`).join('\n')}\n}\n`
   else if (values.every((value) => typeof value === 'number'))
     rs += `#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]\n#[serde(try_from="u32",into="u32")]\npub struct ${name}(pub u32);\nimpl TryFrom<u32> for ${name} { type Error=String; fn try_from(value:u32)->Result<Self,String>{if [${values.join(',')}].contains(&value){Ok(Self(value))}else{Err("Enum inválido".into())}}}\nimpl From<${name}> for u32 {fn from(value:${name})->u32{value.0}}\n`
   else throw new Error('Enum Rust heterogêneo não suportado.')
 }
-for (const name of ['RulesArtifact', 'PublicState', 'PrivateState', 'SharedValue'])
+for (const name of Object.keys(parseRoots))
   rs += `pub fn parse_${snake(name)}(value:&serde_json::Value)->Result<${name},super::wire::ShapeError>{super::wire::parse(${JSON.stringify(name)},value)}\n`
 function pyLiteral(value: string | number | boolean | null | undefined): string {
   if (value === undefined) throw new Error('Literal ausente.')
@@ -333,13 +350,8 @@ while (aliases.length) {
   emitted.add(name)
 }
 py += `_SCHEMAS = json.loads(${JSON.stringify(JSON.stringify(definitions))})\n`
-for (const [name, bytes] of [
-  ['RulesArtifact', limits.maxRulesBytes],
-  ['PublicState', limits.maxCheckpointBytes],
-  ['PrivateState', limits.maxCheckpointBytes],
-  ['SharedValue', limits.maxControlEnvelopeBytes],
-] as const)
-  py += `def _is_${snake(name)}(value:object)->TypeGuard[${name}]:\n    return validate_shape(_SCHEMAS, ${JSON.stringify(name)}, value) is None\ndef parse_${snake(name)}(value:object)->${name}:\n    copied=copy_json(value,${bytes},${limits.maxRulesJsonNodes},${limits.maxRulesJsonDepth})\n    if _is_${snake(name)}(copied):\n        return copied\n    raise ShapeError(validate_shape(_SCHEMAS,${JSON.stringify(name)},copied) or "$", "shape")\n`
+for (const [name, bytes] of Object.entries(parseRoots))
+  py += `def _is_${snake(name)}(value:object)->TypeGuard[${name}]:\n    return validate_shape(_SCHEMAS, ${JSON.stringify(name)}, value) is None\ndef parse_${snake(name)}(value:object)->${name}:\n    copied=copy_json(value,${bytes},${bytes === limits.maxCheckpointBytes ? limits.maxStateJsonNodes : limits.maxRulesJsonNodes},${limits.maxRulesJsonDepth})\n    if _is_${snake(name)}(copied):\n        return copied\n    raise ShapeError(validate_shape(_SCHEMAS,${JSON.stringify(name)},copied) or "$", "shape")\n`
 async function formatSource(source: string, filename: string): Promise<string> {
   const format = Bun.spawn(
     [process.execPath, 'x', '--no-install', 'biome', 'format', '--stdin-file-path', filename],

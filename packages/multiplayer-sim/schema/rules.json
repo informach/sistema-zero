@@ -293,6 +293,9 @@
           },
           "minItems": 0,
           "maxItems": 16
+        },
+        "physics": {
+          "$ref": "#/$defs/PhysicsSettings"
         }
       },
       "required": [
@@ -302,7 +305,8 @@
         "controller",
         "maxInstances",
         "fields",
-        "colliderAssetIds"
+        "colliderAssetIds",
+        "physics"
       ],
       "additionalProperties": false
     },
@@ -372,9 +376,14 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 4294967295
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
         }
       },
-      "required": ["kind", "entityId"],
+      "required": ["kind", "entityId", "generation"],
       "additionalProperties": false
     },
     "ActorEntityTarget": {
@@ -771,6 +780,30 @@
         },
         {
           "$ref": "#/$defs/RevealExpression"
+        },
+        {
+          "$ref": "#/$defs/TeamScoreExpression"
+        },
+        {
+          "$ref": "#/$defs/ObjectiveProgressExpression"
+        },
+        {
+          "$ref": "#/$defs/ObjectiveCompletedExpression"
+        },
+        {
+          "$ref": "#/$defs/InTeamExpression"
+        },
+        {
+          "$ref": "#/$defs/TouchingExpression"
+        },
+        {
+          "$ref": "#/$defs/RoundNumberExpression"
+        },
+        {
+          "$ref": "#/$defs/PhaseElapsedExpression"
+        },
+        {
+          "$ref": "#/$defs/RoundFinishedExpression"
         }
       ]
     },
@@ -1149,6 +1182,12 @@
         },
         {
           "$ref": "#/$defs/BindPlayerEffect"
+        },
+        {
+          "$ref": "#/$defs/SetTeamEffect"
+        },
+        {
+          "$ref": "#/$defs/RoundEffect"
         }
       ]
     },
@@ -1172,7 +1211,16 @@
           "$ref": "#/$defs/RuleId"
         },
         "trigger": {
-          "enum": ["input", "tick", "started", "player-joined", "player-left", "phase-entered"]
+          "enum": [
+            "input",
+            "tick",
+            "started",
+            "player-joined",
+            "player-left",
+            "phase-entered",
+            "round-started",
+            "round-ended"
+          ]
         },
         "allowedRoles": {
           "type": "array",
@@ -1608,6 +1656,196 @@
           "enum": ["reset", "transfer-private"]
         }
       }
+    },
+    "TeamScoreExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "team-score"
+        },
+        "teamId": {
+          "$ref": "#/$defs/RuleId"
+        }
+      },
+      "required": ["kind", "teamId"],
+      "additionalProperties": false
+    },
+    "ObjectiveProgressExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "objective-progress"
+        },
+        "objectiveId": {
+          "$ref": "#/$defs/RuleId"
+        }
+      },
+      "required": ["kind", "objectiveId"],
+      "additionalProperties": false
+    },
+    "ObjectiveCompletedExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "objective-completed"
+        },
+        "objectiveId": {
+          "$ref": "#/$defs/RuleId"
+        }
+      },
+      "required": ["kind", "objectiveId"],
+      "additionalProperties": false
+    },
+    "InTeamExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "in-team"
+        },
+        "player": {
+          "$ref": "#/$defs/RuleExpression"
+        },
+        "teamId": {
+          "$ref": "#/$defs/RuleId"
+        }
+      },
+      "required": ["kind", "player", "teamId"],
+      "additionalProperties": false
+    },
+    "TouchingExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "touching"
+        },
+        "a": {
+          "$ref": "#/$defs/EntityTarget"
+        },
+        "b": {
+          "$ref": "#/$defs/EntityTarget"
+        }
+      },
+      "required": ["kind", "a", "b"],
+      "additionalProperties": false
+    },
+    "RoundNumberExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "round-number"
+        }
+      },
+      "required": ["kind"],
+      "additionalProperties": false
+    },
+    "PhaseElapsedExpression": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "phase-elapsed-ticks"
+        }
+      },
+      "required": ["kind"],
+      "additionalProperties": false
+    },
+    "SetTeamEffect": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "set-team"
+        },
+        "teamId": {
+          "$ref": "#/$defs/RuleId"
+        },
+        "player": {
+          "$ref": "#/$defs/RuleExpression"
+        }
+      },
+      "required": ["kind", "teamId", "player"],
+      "additionalProperties": false
+    },
+    "RoundEffect": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "round"
+        },
+        "operation": {
+          "enum": ["start", "end"]
+        }
+      },
+      "required": ["kind", "operation"],
+      "additionalProperties": false
+    },
+    "RoundFinishedExpression": {
+      "required": ["kind"],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "round-finished"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PhysicsSettings": {
+      "type": "object",
+      "properties": {
+        "sensor": {
+          "type": "boolean"
+        },
+        "gravityScale": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "friction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "restitution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "linearDamping": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "angularDamping": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "moveSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "jumpSpeed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxSpeed": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "sensor",
+        "gravityScale",
+        "friction",
+        "restitution",
+        "linearDamping",
+        "angularDamping",
+        "moveSpeed",
+        "jumpSpeed",
+        "maxSpeed"
+      ],
+      "additionalProperties": false
     }
   }
 }

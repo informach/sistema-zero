@@ -127,7 +127,7 @@ test('jogador lê sua carta e pode copiá-la para seu campo, sem revelá-la ao p
       ],
     }).ok,
   ).toBe(false)
-  const other = { ...own, target: { kind: 'fixed', entityId: 2 } }
+  const other = { ...own, target: { kind: 'fixed', entityId: 2, generation: 1 } }
   expect(
     validateRules({
       ...cards,
@@ -461,7 +461,7 @@ test('entrada não escreve no campo privado de outro jogador', () => {
         effects: [
           {
             kind: 'set-entity',
-            target: { kind: 'fixed', entityId: 2 },
+            target: { kind: 'fixed', entityId: 2, generation: 1 },
             fieldId: 'card',
             value: { kind: 'literal', value: { kind: 'choice', id: 3 } },
           },
@@ -510,4 +510,83 @@ test('canonicalização respeita efeitos e torna definições independentes da o
     sha256Hex(new TextDecoder().decode(canonicalRulesBytes(value)))
   expect(await hash(rules)).not.toBe(await hash(changed))
   expect(validateRules({ ...rules, abiVersion: 2 }).ok).toBe(false)
+})
+
+test('consultas de equipes, objetivos e rodada são tipadas e exigem referências existentes', () => {
+  const rules = {
+    ...cards,
+    objectives: [{ id: 'goal', target: 3, initialProgress: 0 }],
+    actions: [
+      {
+        ...cards.actions[0],
+        effects: [
+          {
+            kind: 'if',
+            condition: {
+              kind: 'in-team',
+              teamId: 'family',
+              player: { kind: 'literal', value: { kind: 'player-ref', slot: 1 } },
+            },
+            onTrue: [
+              { kind: 'score', teamId: 'family', value: { kind: 'team-score', teamId: 'family' } },
+              {
+                kind: 'objective',
+                objectiveId: 'goal',
+                value: { kind: 'objective-progress', objectiveId: 'goal' },
+              },
+            ],
+            onFalse: [],
+          },
+          {
+            kind: 'if',
+            condition: { kind: 'objective-completed', objectiveId: 'goal' },
+            onTrue: [{ kind: 'round', operation: 'end' }],
+            onFalse: [],
+          },
+          {
+            kind: 'set-team',
+            teamId: 'family',
+            player: { kind: 'literal', value: { kind: 'player-ref', slot: 2 } },
+          },
+        ],
+      },
+    ],
+  }
+  expect(validateRules(rules).ok).toBe(true)
+  expect(validateRules({ ...rules, objectives: [] }).ok).toBe(false)
+  expect(validateRules({ ...rules, teams: [] }).ok).toBe(false)
+  expect(
+    validateRules({
+      ...cards,
+      teams: [...cards.teams, { id: 'other', players: [1], initialScore: 0 }],
+    }).ok,
+  ).toBe(false)
+})
+
+test('a física declarada não permite velocidade de controle maior que o teto do corpo', () => {
+  const rules = valid(turtle)
+  const definition = rules.entities[0]
+  if (!definition) throw new Error('Template ausente.')
+  expect(
+    validateRules({
+      ...rules,
+      entities: [
+        {
+          ...definition,
+          physics: { ...definition.physics, moveSpeed: definition.physics.maxSpeed + 1 },
+        },
+      ],
+    }).ok,
+  ).toBe(false)
+  expect(
+    validateRules({
+      ...rules,
+      entities: [
+        {
+          ...definition,
+          physics: { ...definition.physics, jumpSpeed: definition.physics.maxSpeed + 1 },
+        },
+      ],
+    }).ok,
+  ).toBe(false)
 })

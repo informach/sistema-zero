@@ -190,7 +190,7 @@ function inspect(rules: RulesArtifact): void {
     switch (node.kind) {
       case 'fixed': {
         const instance = instances.get(node.entityId)
-        requireRule(instance, path)
+        requireRule(instance && instance.generation === node.generation, path)
         definition = definitions.get(instance.definitionId)
         owner = instance.ownerSlot === null ? null : `slot:${instance.ownerSlot}`
         break
@@ -323,8 +323,9 @@ function inspect(rules: RulesArtifact): void {
         requireRule(rules.dimension === '3d' || node.axis !== 2, path)
         return { type: numberType, labels: target(node.target, context, path, depth + 1).labels }
       case 'distance':
+      case 'touching':
         return {
-          type: numberType,
+          type: node.kind === 'distance' ? numberType : booleanType,
           labels: labelsOf(
             target(node.a, context, path, depth + 1).labels,
             target(node.b, context, path, depth + 1).labels,
@@ -342,8 +343,25 @@ function inspect(rules: RulesArtifact): void {
         requireRule(info.type.kind === 'player-ref', path)
         return { type: booleanType, labels: info.labels }
       }
+      case 'team-score':
+        requireRule(teams.has(node.teamId), path)
+        return plain(numberType)
+      case 'objective-progress':
+      case 'objective-completed':
+        requireRule(objectives.has(node.objectiveId), path)
+        return plain(node.kind === 'objective-completed' ? booleanType : numberType)
+      case 'in-team': {
+        requireRule(teams.has(node.teamId), path)
+        const info = child(node.player, 'player')
+        requireRule(info.type.kind === 'player-ref', path)
+        return { type: booleanType, labels: info.labels }
+      }
+      case 'round-finished':
+        return plain(booleanType)
       case 'player-count':
       case 'elapsed-ticks':
+      case 'phase-elapsed-ticks':
+      case 'round-number':
         return plain(numberType)
     }
   }
@@ -478,6 +496,18 @@ function inspect(rules: RulesArtifact): void {
           requireRule(phases.has(node.phaseId), at)
           publicInfo(plain(booleanType))
           break
+        case 'set-team': {
+          requireRule(teams.has(node.teamId), at)
+          const info = get(node.player)
+          requireRule(info.type.kind === 'player-ref', at)
+          publicInfo(info)
+          if (isInput(context) && context.action?.allowedRoles.includes('player'))
+            requireRule(info.player === 'actor', at)
+          break
+        }
+        case 'round':
+          publicInfo(plain(booleanType))
+          break
         case 'turn': {
           turnOnly(context, at)
           const info = get(node.player)
@@ -502,6 +532,11 @@ function inspect(rules: RulesArtifact): void {
   for (const definition of rules.entities) {
     const path = `$.entities.${definition.id}`
     fieldDefinitions(definition.fields, path, definition.owner)
+    requireRule(
+      definition.physics.moveSpeed <= definition.physics.maxSpeed &&
+        definition.physics.jumpSpeed <= definition.physics.maxSpeed,
+      path,
+    )
     unique(definition.colliderAssetIds, (id) => id, path)
     requireRule(
       definition.colliderAssetIds.every((id) => assets.has(id)),
@@ -514,6 +549,11 @@ function inspect(rules: RulesArtifact): void {
     if (definition.controller === 'free-3d' || definition.controller === 'vehicle')
       requireRule(rules.dimension === '3d', path)
   }
+  unique(
+    rules.teams.flatMap((team) => team.players),
+    (slot) => slot,
+    '$.teams',
+  )
   for (const team of rules.teams) unique(team.players, (slot) => slot, `$.teams.${team.id}`)
   for (const objective of rules.objectives)
     requireRule(

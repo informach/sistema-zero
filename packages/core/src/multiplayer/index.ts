@@ -6,6 +6,10 @@ export { MULTIPLAYER_LIMITS_V1 } from './limits'
 export type * from './rule-bindings.generated'
 export {
   KERNEL_ABI,
+  KERNEL_STATUS,
+  parseKernelFrameShape,
+  parseKernelInitShape,
+  parseKernelStepResultShape,
   parsePrivateStateShape,
   parsePublicStateShape,
   parseRulesArtifactShape,

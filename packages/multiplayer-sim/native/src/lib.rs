@@ -3,6 +3,18 @@
 pub mod bindings_generated;
 pub mod wire;
 pub mod world2d;
+pub mod error;
+pub mod canonical;
+pub mod rng;
+pub mod model;
+pub mod program;
+pub mod budget;
+pub mod rules;
+pub mod collision_assets;
+pub mod projection;
+pub mod session;
+pub mod abi;
+#[cfg(test)]mod session_tests;
 #[cfg(test)]
 mod wire_tests;
 

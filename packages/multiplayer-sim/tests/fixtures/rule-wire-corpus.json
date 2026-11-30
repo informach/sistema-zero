@@ -34,7 +34,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -180,7 +191,18 @@
           "controller": "top-down",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": ["round"]
+          "colliderAssetIds": ["round"],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         },
         {
           "id": "coin",
@@ -198,7 +220,18 @@
               "initialValue": false
             }
           ],
-          "colliderAssetIds": ["round"]
+          "colliderAssetIds": ["round"],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 1,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -462,7 +495,18 @@
               }
             }
           ],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 1,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [
@@ -629,7 +673,18 @@
           "controller": "vehicle",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": ["car-shape"]
+          "colliderAssetIds": ["car-shape"],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 1,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         },
         {
           "id": "ground",
@@ -638,7 +693,18 @@
           "controller": "none",
           "maxInstances": 1,
           "fields": [],
-          "colliderAssetIds": ["ground-shape"]
+          "colliderAssetIds": ["ground-shape"],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 1,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [
@@ -885,7 +951,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1031,7 +1108,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1177,7 +1265,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1324,7 +1423,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1470,7 +1580,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1616,7 +1737,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1762,7 +1894,18 @@
           "controller": "drawing",
           "maxInstances": 4,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -1926,7 +2069,18 @@
               }
             }
           ],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -2090,7 +2244,18 @@
               }
             }
           ],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -2213,7 +2378,24 @@
       "phaseId": "play",
       "mode": "turn-based",
       "version": 1,
-      "currentPlayer": null
+      "currentPlayer": null,
+      "players": [],
+      "teams": [],
+      "objectives": [],
+      "round": 1,
+      "finished": false,
+      "winner": null,
+      "publicRng": {
+        "key": [0, 0, 0, 0, 0, 0, 0, 0],
+        "position": [0, 0]
+      },
+      "phaseStartedTick": 0,
+      "turnDeadlineTick": null,
+      "seatEpochs": [],
+      "admissionOpen": false,
+      "roundReady": true,
+      "hostSlot": 1,
+      "winnerSeatEpoch": null
     }
   },
   {
@@ -2225,7 +2407,8 @@
       "revision": 0,
       "version": 1,
       "playerSlot": 1,
-      "tick": 0
+      "tick": 0,
+      "seatEpoch": 1
     }
   },
   {
@@ -2241,7 +2424,24 @@
       "phaseId": "play",
       "mode": "turn-based",
       "version": 1,
-      "currentPlayer": null
+      "currentPlayer": null,
+      "players": [],
+      "teams": [],
+      "objectives": [],
+      "round": 1,
+      "finished": false,
+      "winner": null,
+      "publicRng": {
+        "key": [0, 0, 0, 0, 0, 0, 0, 0],
+        "position": [0, 0]
+      },
+      "phaseStartedTick": 0,
+      "turnDeadlineTick": null,
+      "seatEpochs": [],
+      "admissionOpen": false,
+      "roundReady": true,
+      "hostSlot": 1,
+      "winnerSeatEpoch": null
     }
   },
   {
@@ -2253,7 +2453,8 @@
       "entities": [],
       "revision": 0,
       "playerSlot": 5,
-      "version": 1
+      "version": 1,
+      "seatEpoch": 1
     }
   },
   {
@@ -2267,7 +2468,24 @@
       "revision": 0,
       "phaseId": "play",
       "mode": "turn-based",
-      "version": 1
+      "version": 1,
+      "players": [],
+      "teams": [],
+      "objectives": [],
+      "round": 1,
+      "finished": false,
+      "winner": null,
+      "publicRng": {
+        "key": [0, 0, 0, 0, 0, 0, 0, 0],
+        "position": [0, 0]
+      },
+      "phaseStartedTick": 0,
+      "turnDeadlineTick": null,
+      "seatEpochs": [],
+      "admissionOpen": false,
+      "roundReady": true,
+      "hostSlot": 1,
+      "winnerSeatEpoch": null
     }
   },
   {
@@ -2303,7 +2521,18 @@
           "controller": "drawing",
           "maxInstances": 129,
           "fields": [],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 0,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [],
@@ -2479,7 +2708,18 @@
               }
             }
           ],
-          "colliderAssetIds": []
+          "colliderAssetIds": [],
+          "physics": {
+            "sensor": false,
+            "gravityScale": 1,
+            "friction": 0.5,
+            "restitution": 0,
+            "linearDamping": 0,
+            "angularDamping": 0,
+            "moveSpeed": 5,
+            "jumpSpeed": 7,
+            "maxSpeed": 20
+          }
         }
       ],
       "globals": [
