@@ -310,8 +310,8 @@ export function PolicyInspectionDialog({
                   registradas permanecem no histórico. Para disponibilizar um texto corrigido, crie
                   outra versão e solicite os novos aceites necessários.
                 </p>
-                <label htmlFor={`${id}-reason`} className="block space-y-2 font-medium">
-                  Motivo da retirada
+                <div className="space-y-2 font-medium">
+                  <label htmlFor={`${id}-reason`}>Motivo da retirada</label>
                   <Select
                     id={`${id}-reason`}
                     value={reason}
@@ -325,7 +325,7 @@ export function PolicyInspectionDialog({
                       </option>
                     ))}
                   </Select>
-                </label>
+                </div>
               </div>
             ) : null}
             {document.policy.state === 'withdrawn' ? (

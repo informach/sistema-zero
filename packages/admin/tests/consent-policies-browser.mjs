@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { EventEmitter, once } from 'node:events'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -44,7 +44,7 @@ let deferLoad = false,
 let deferDraft = false,
   pendingDraft,
   replayState = null
-let server, browser
+let server, browser, page
 try {
   execFileSync(
     'bun',
@@ -231,7 +231,7 @@ try {
         ? { channel: 'chrome' }
         : {}),
   })
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
+  page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
   page.setDefaultTimeout(15000)
   page.on('pageerror', (cause) => {
     errors.push(cause.message)
@@ -413,6 +413,12 @@ try {
   console.log(
     'OK: versões reais da UI, publicação revisada, conflito CAS, três retomadas idempotentes, texto literal seguro, cinco larguras e troca de comunidade.',
   )
+} catch (cause) {
+  if (page) {
+    await page.screenshot({ path: join(artifacts, 'falha.png'), fullPage: true })
+    writeFileSync(join(artifacts, 'falha.html'), await page.content())
+  }
+  throw cause
 } finally {
   await browser?.close()
   server?.closeAllConnections()

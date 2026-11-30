@@ -152,8 +152,8 @@ export function PolicyEditorDialog({
         className="space-y-5"
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <label htmlFor={`${id}-purpose`} className="space-y-2 text-sm font-medium">
-            Finalidade
+          <div className="space-y-2 text-sm font-medium">
+            <label htmlFor={`${id}-purpose`}>Finalidade</label>
             <Select
               id={`${id}-purpose`}
               required
@@ -168,9 +168,9 @@ export function PolicyEditorDialog({
                 </option>
               ))}
             </Select>
-          </label>
-          <label htmlFor={`${id}-context`} className="space-y-2 text-sm font-medium">
-            Aplicação
+          </div>
+          <div className="space-y-2 text-sm font-medium">
+            <label htmlFor={`${id}-context`}>Aplicação</label>
             <Select
               id={`${id}-context`}
               required
@@ -185,7 +185,7 @@ export function PolicyEditorDialog({
                 </option>
               ))}
             </Select>
-          </label>
+          </div>
           <label htmlFor={`${id}-policy-version`} className="space-y-2 text-sm font-medium">
             Versão das regras
             <Input
