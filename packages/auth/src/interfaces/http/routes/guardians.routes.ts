@@ -62,6 +62,23 @@ export function guardiansRoutes(deps: {
         },
       },
     )
+    .get(
+      '/auth/parents/guarded-profiles',
+      async ({ headers, query, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const { actor } = await parentSession(headers)
+        return deps.service.listGuardedProfiles(actor, {
+          limit: query.limit ?? 25,
+          after: query.after ?? null,
+        })
+      },
+      {
+        query: t.Object({
+          limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
+          after: t.Optional(id),
+        }),
+      },
+    )
     .post(
       '/auth/families',
       async ({ headers, body, set }) => {

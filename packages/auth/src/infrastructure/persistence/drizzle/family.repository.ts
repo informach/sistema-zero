@@ -4,6 +4,7 @@ import {
   type FamilyMemberPermission,
   type FamilyPage,
   type FamilyPageRequest,
+  GuardedProfilePageSchema,
   type ProfileGuardian,
   type ProfileGuardianPermission,
   ProfileGuardianPermissionSchema,
@@ -218,6 +219,52 @@ export class DrizzleFamilyRepository implements FamilyRepository {
       .limit(page.limit + 1)
     const families = rows.slice(0, page.limit).map(({ family }) => familyView(family))
     return { families, nextCursor: rows.length > page.limit ? (families.at(-1)?.id ?? null) : null }
+  }
+
+  /** Guarda atual do perfil, independente da associação administrativa/financeira à família. */
+  async listGuardedProfiles(userId: string, now: Date, page: FamilyPageRequest) {
+    const rows = await this.db
+      .select({
+        profileId: profiles.id,
+        label: profiles.name,
+        avatarUrl: profiles.avatarUrl,
+        admission: profiles.admissionState,
+        custodyKind: profiles.custodyKind,
+        guardian: {
+          role: profileGuardians.role,
+          permissions: profileGuardians.permissions,
+          authorizationVersion: profileGuardians.authorizationVersion,
+        },
+      })
+      .from(profileGuardians)
+      .innerJoin(users, eq(users.id, profileGuardians.userId))
+      .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
+      .innerJoin(
+        guardianAuthorities,
+        eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
+      )
+      .where(
+        and(
+          eq(profileGuardians.userId, userId),
+          activeAccountPredicate(),
+          eq(profileGuardians.state, 'active'),
+          eq(profiles.status, 'active'),
+          inArray(profiles.custodyKind, ['family_account', 'recovery_pending']),
+          page.after ? gt(profiles.id, page.after) : undefined,
+          lte(profileGuardians.startsAt, now),
+          or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+          eq(guardianAuthorities.state, 'confirmed'),
+          lte(guardianAuthorities.assessedAt, now),
+          or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
+        ),
+      )
+      .orderBy(asc(profiles.id))
+      .limit(page.limit + 1)
+    const selected = rows.slice(0, page.limit)
+    return GuardedProfilePageSchema.parse({
+      profiles: selected,
+      nextCursor: rows.length > page.limit ? (selected.at(-1)?.profileId ?? null) : null,
+    })
   }
 
   async authorizeMember(

@@ -192,6 +192,14 @@
             "red": "0pass/1fail:23505 de outro principal prendia o primeiro item",
             "green": "58pass/0fail/257asserts"
           }
+        },
+        {
+          "kind": "guarded_profile_reader_sql",
+          "command": "bun test packages/auth/tests/db/family-identity.test.ts",
+          "passed": 62,
+          "failed": 0,
+          "assertions": 282,
+          "qualification": "Leitor privado com prova vigente, paginação, guarda independente da associação financeira e revogação com SID aberto. Revisão independente sem novos achados. Rotas públicas ainda sem integração no main; não encerra P1-02."
         }
       ],
       "limitations": [

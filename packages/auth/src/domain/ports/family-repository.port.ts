@@ -3,6 +3,7 @@ import type {
   FamilyMemberPermission,
   FamilyPage,
   FamilyPageRequest,
+  GuardedProfilePage,
   ProfileGuardian,
   ProfileGuardianPermission,
   VerifiedActor,
@@ -29,6 +30,11 @@ export interface FamilyRepository {
     sessionId: string,
     now: Date,
   ): Promise<VerifiedParentSession | null>
+  listGuardedProfiles(
+    userId: string,
+    now: Date,
+    page: FamilyPageRequest,
+  ): Promise<GuardedProfilePage>
   createForPrincipal(userId: string, familyId: string, now: Date): Promise<FamilyAccount | null>
   listForUser(userId: string, now: Date, page: FamilyPageRequest): Promise<FamilyPage>
   authorizeMember(

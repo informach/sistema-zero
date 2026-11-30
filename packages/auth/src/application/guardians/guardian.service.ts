@@ -47,6 +47,18 @@ export class GuardianService {
     )
   }
 
+  async listGuardedProfiles(
+    actor: VerifiedActor,
+    page: FamilyPageRequest = { limit: 25, after: null },
+  ) {
+    this.assertParent(actor)
+    return this.families.listGuardedProfiles(
+      actor.actorId,
+      this.clock(),
+      FamilyPageRequestSchema.parse(page),
+    )
+  }
+
   async createFamily(actor: VerifiedActor, requestId: string) {
     this.assertParent(actor)
     const familyId = IdentityUuidSchema.parse(requestId)

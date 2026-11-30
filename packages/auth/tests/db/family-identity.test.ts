@@ -171,8 +171,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
   async function companion(
     profileId: string,
     permissions: ProfileGuardianPermission[] = ['read_progress'],
+    existingUserId?: string,
   ) {
-    const userId = await newUser()
+    const userId = existingUserId ?? (await newUser())
     const [principal] = await current()
       .db.select()
       .from(profileGuardians)
@@ -2276,5 +2277,143 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         .from(familyAccounts)
         .where(eq(familyAccounts.legacyOwnerUserId, owner)),
     ).toHaveLength(0)
+  })
+
+  test('lista privada separa guarda da criança de associação financeira à família', async () => {
+    const home = await household()
+    const sibling = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, sibling, now)
+    const guest = await companion(home.profileId)
+    const page = await repository.listGuardedProfiles(guest.userId, now, { limit: 25, after: null })
+    expect(page.profiles.map((profile) => profile.profileId)).toEqual([home.profileId])
+    expect(page.profiles[0]?.guardian).toMatchObject({
+      role: 'companion',
+      permissions: ['read_progress'],
+      authorizationVersion: 1,
+    })
+    expect(Object.keys(page.profiles[0] ?? {}).sort()).toEqual([
+      'admission',
+      'avatarUrl',
+      'custodyKind',
+      'guardian',
+      'label',
+      'profileId',
+    ])
+    expect(
+      await repository.authorizeMember(home.family.id, guest.userId, 'manage_billing', now),
+    ).toBeNull()
+    const payer = await newUser()
+    await current()
+      .db.insert(familyMembers)
+      .values({
+        familyId: home.family.id,
+        userId: payer,
+        permissions: ['manage_billing'],
+        startsAt: now,
+      })
+    expect(
+      await repository.authorizeMember(home.family.id, payer, 'manage_billing', now),
+    ).not.toBeNull()
+    expect(
+      (await repository.listGuardedProfiles(payer, now, { limit: 25, after: null })).profiles,
+    ).toHaveLength(0)
+  })
+
+  test('leitor paginado não usa cadastro legado, perfil arquivado ou prova vencida como guarda atual', async () => {
+    const home = await household(),
+      second = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, second, now)
+    await legacyProfile(home.principalId)
+    const firstPage = await repository.listGuardedProfiles(home.principalId, now, {
+      limit: 1,
+      after: null,
+    })
+    expect(firstPage.profiles).toHaveLength(1)
+    expect(firstPage.nextCursor).toBe(firstPage.profiles[0]?.profileId)
+    const nextPage = await repository.listGuardedProfiles(home.principalId, now, {
+      limit: 1,
+      after: firstPage.nextCursor,
+    })
+    expect(nextPage.profiles).toHaveLength(1)
+    expect(nextPage.nextCursor).toBeNull()
+    expect(
+      new Set([...firstPage.profiles, ...nextPage.profiles].map((profile) => profile.profileId))
+        .size,
+    ).toBe(2)
+    await current().db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, second))
+    expect(
+      (
+        await repository.listGuardedProfiles(home.principalId, now, { limit: 25, after: null })
+      ).profiles.map((profile) => profile.profileId),
+    ).toEqual([home.profileId])
+    const guest = await companion(home.profileId, ['manage_consents'])
+    expect(
+      (await repository.listGuardedProfiles(guest.userId, now, { limit: 25, after: null }))
+        .profiles,
+    ).toHaveLength(1)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ assessedAt: new Date(now.getTime() - 1_000), expiresAt: now })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect(
+      (await repository.listGuardedProfiles(guest.userId, now, { limit: 25, after: null }))
+        .profiles,
+    ).toHaveLength(0)
+  })
+
+  test('revogar um perfil retira sua leitura com SID aberto e conserva outra criança autorizada', async () => {
+    const home = await household(),
+      second = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, second, now)
+    const guest = await companion(home.profileId)
+    await companion(second, ['read_progress'], guest.userId)
+    const { headers } = await parentSession(guest.userId)
+    const app = httpApp()
+    const request = () => new Request('http://test/auth/parents/guarded-profiles', { headers })
+    const before = await app.handle(request())
+    expect(before.status).toBe(200)
+    expect(before.headers.get('cache-control')).toBe('private, no-store')
+    const initial = await before.json()
+    expect(initial.profiles).toHaveLength(2)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      guardianUserId: guest.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    const after = await app.handle(request())
+    expect(after.status).toBe(200)
+    const result = await after.json()
+    expect(result.profiles.map((profile: { profileId: string }) => profile.profileId)).toEqual([
+      second,
+    ])
+  })
+
+  test('API de perfis acompanhados revalida sessão atual e recusa aluno, suporte e autoridade do query', async () => {
+    const home = await household(),
+      { headers, sessionId } = await parentSession(home.principalId),
+      app = httpApp()
+    const request = (extra: Record<string, string> = {}) =>
+      new Request(
+        'http://test/auth/parents/guarded-profiles?limit=1&actorId=11111111-1111-4111-8111-111111111111',
+        { headers: { ...headers, ...extra } },
+      )
+    expect(
+      (await app.handle(new Request('http://test/auth/parents/guarded-profiles'))).status,
+    ).toBe(401)
+    expect((await app.handle(request({ 'x-auth-impersonator-id': randomUUID() }))).status).toBe(403)
+    expect((await app.handle(request({ [KIDS_IDENTITY_HEADERS.context]: 'student' }))).status).toBe(
+      403,
+    )
+    const response = await app.handle(request())
+    expect(response.status).toBe(200)
+    expect((await response.json()).profiles[0]?.profileId).toBe(home.profileId)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    expect((await app.handle(request())).status).toBe(401)
   })
 })

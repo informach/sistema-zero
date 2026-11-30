@@ -137,6 +137,37 @@ export const ProfileGuardianSchema = z
   })
 export type ProfileGuardian = Readonly<z.infer<typeof ProfileGuardianSchema>>
 
+/** Resumo PRIVADO do responsável: não usar em comunidade, ranking ou diretório social. */
+export const GuardedProfileSummarySchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    label: z.string().trim().min(1).max(200),
+    avatarUrl: z.string().max(4_000).nullable(),
+    admission: z.enum(['pending', 'ready']),
+    custodyKind: z.enum(['family_account', 'recovery_pending']),
+    guardian: z
+      .strictObject({
+        role: z.enum(['principal', 'companion']),
+        permissions: z
+          .array(ProfileGuardianPermissionSchema)
+          .min(1)
+          .max(PROFILE_GUARDIAN_PERMISSIONS.length)
+          .refine((permissions) => new Set(permissions).size === permissions.length)
+          .readonly(),
+        authorizationVersion: VersionSchema,
+      })
+      .readonly(),
+  })
+  .readonly()
+export type GuardedProfileSummary = z.infer<typeof GuardedProfileSummarySchema>
+export const GuardedProfilePageSchema = z
+  .strictObject({
+    profiles: z.array(GuardedProfileSummarySchema).max(100).readonly(),
+    nextCursor: IdentityUuidSchema.nullable(),
+  })
+  .readonly()
+export type GuardedProfilePage = z.infer<typeof GuardedProfilePageSchema>
+
 /** O consumidor recebe a decisão e a referência, sem documento ou prova bruta. */
 export const AgeAssuranceDecisionSchema = z
   .strictObject({
