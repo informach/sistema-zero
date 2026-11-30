@@ -25,14 +25,20 @@ export function uniqueName(base: string, taken: Set<string>): string | null {
   return null
 }
 
+export interface ImportCopyIdentity {
+  assetId: string
+  objectIds?: ReadonlyMap<string, string>
+}
+
 /** Clona um asset com ids NOVOS (asset + animações + camadas) p/ o Duplicar e a importação. */
 export function cloneWithNewIds<Asset extends PintaWorkshopAsset>(
   asset: Asset,
   name: string,
+  identity?: ImportCopyIdentity,
 ): Asset {
   const now = Date.now()
   const copy = structuredClone(asset)
-  copy.id = newId()
+  copy.id = identity?.assetId ?? newId()
   copy.name = name
   copy.createdAt = now
   copy.updatedAt = now
@@ -43,9 +49,9 @@ export function cloneWithNewIds<Asset extends PintaWorkshopAsset>(
   } else if (copy.kind === 'vector-sprite') {
     copy.animations = copy.animations.map((a) => ({ ...a, id: newId() }))
   } else if (copy.kind === 'tilemap') {
-    return cloneMapIds(copy, copy.id) as Asset
+    return cloneMapIds(copy, copy.id, undefined, identity?.objectIds) as Asset
   } else if (copy.kind === 'map-set') {
-    copy.map = cloneMapIds(copy.map)
+    copy.map = cloneMapIds(copy.map, undefined, undefined, identity?.objectIds)
   }
   return copy
 }
@@ -69,6 +75,7 @@ export function planImport<Asset extends PintaWorkshopAsset>(
   incomingTilesetIds: ReadonlySet<string>,
   taken: Set<string>,
   nameForCopy: (asset: Asset) => string = (asset) => asset.name,
+  identities: ReadonlyMap<string, ImportCopyIdentity> = new Map(),
 ): ImportPlan<Asset> {
   const idMap = new Map<string, string>()
   const names = new Map<string, string>()
@@ -93,7 +100,7 @@ export function planImport<Asset extends PintaWorkshopAsset>(
       error ??= COPY.newAsset.nameTaken
       continue
     }
-    const clone = cloneWithNewIds(asset, name)
+    const clone = cloneWithNewIds(asset, name, identities.get(asset.id))
     if (
       (asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite') &&
       (clone.kind === 'pixel-sprite' || clone.kind === 'vector-sprite')
@@ -186,14 +193,34 @@ export async function rebindImportedWorkshopBooks(
   return next
 }
 
+/** An imported object has a stable, copy-specific identity. No sidecar/schema field and
+ * no positional matching of edited copies: the exact ID must still exist at reuse. */
+export async function importedMapObjectIds(
+  source: PintaWorkshopAsset,
+  copyId: string,
+  signal?: AbortSignal,
+): Promise<Map<string, string>> {
+  const map = source.kind === 'tilemap' ? source : source.kind === 'map-set' ? source.map : null
+  const originalIds = map?.layers.flatMap(layer => isObjectLayer(layer) ? layer.objects.map(object => object.id) : []) ?? []
+  const ids = new Map<string, string>(), encoder = new TextEncoder()
+  for (const id of originalIds) {
+    signal?.throwIfAborted()
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(JSON.stringify(['pinta-studio-object-v1', copyId, id]))))
+    ids.set(id, Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join(''))
+  }
+  signal?.throwIfAborted()
+  return ids
+}
+
 /** Rebind cross-map doors while the new clone still has the original graph order.
  * Existing edited targets are never paired by position: only an exact surviving object ID
- * proves an arrival. Failure preserves the gallery instead of writing a broken world. */
+ * or copy-derived surviving ID proves an arrival. Failure preserves the gallery instead of writing a broken world. */
 export function rebindImportedWorldDoors(
   incoming: readonly PintaWorkshopAsset[],
   restored: readonly PintaWorkshopAsset[],
   idMap: ReadonlyMap<string, string>,
   current: readonly PintaWorkshopAsset[],
+  reusedObjectIds: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map(),
 ): PintaWorkshopAsset[] | null {
   const body = (asset: PintaWorkshopAsset) =>
     asset.kind === 'tilemap' ? asset : asset.kind === 'map-set' ? asset.map : null
@@ -202,7 +229,7 @@ export function rebindImportedWorldDoors(
   const fresh = new Set(restored.map((asset) => asset.id))
   const objects = (asset: PintaWorkshopAsset) =>
     body(asset)?.layers.flatMap((layer) => (isObjectLayer(layer) ? layer.objects : [])) ?? []
-  const ids = new Map<string, Map<string, string>>()
+  const ids = new Map<string, ReadonlyMap<string, string>>(reusedObjectIds)
   for (const source of incoming) {
     const copy = copies.get(idMap.get(source.id) ?? source.id)
     if (!copy || !fresh.has(copy.id)) continue
@@ -274,7 +301,7 @@ export function rebindImportedWorldDoors(
             const nextId =
               ids.get(binding.id)?.get(arrival) ??
               (objects(destination).some((item) => item.id === arrival) ? arrival : undefined)
-            if (!nextId) {
+            if (!nextId || !objects(destination).some(item => item.id === nextId)) {
               invalid = true
               continue
             }

@@ -24,6 +24,8 @@ import {
   type PintaWorkshopAsset,
 } from '../core/assetMemory'
 import { remapMapAssets } from '../core/mapClone'
+import { newId } from '../core/id'
+import { pintaResourceObservation } from '../core/localAssetOrigin'
 import { embeddedTilesetOf } from '../core/mapResourceVersions'
 import {
   assetRole,
@@ -44,6 +46,8 @@ import { isLegacyWorkshopAsset, isWorkshopRegion, pintaWorkshopBody } from '../c
 import { flattenCels } from '../pixel/layers'
 import {
   planImport,
+  importedMapObjectIds,
+  type ImportCopyIdentity,
   rebindImportedWorkshopBooks,
   rebindImportedWorldDoors,
 } from '../state/importPlan'
@@ -363,10 +367,24 @@ async function importDrawingsNow(
   for (const id of wanted)
     if (!reused.has(id)) for (const asset of closures.get(id)!) needed.add(asset.id)
   const incoming = ordered.filter((asset) => needed.has(asset.id) && !reused.has(asset.id))
+  const identities = new Map<string, ImportCopyIdentity>()
+  for (const source of incoming) {
+    if (source.kind !== 'tilemap' && source.kind !== 'map-set') continue
+    const assetId = newId()
+    identities.set(source.id, { assetId, objectIds: await importedMapObjectIds(source, assetId, signal) })
+  }
+  const reusedObjectIds = new Map<string, ReadonlyMap<string, string>>()
+  for (const [id, copy] of reused) {
+    const source = byId.get(id)!
+    if (source.kind === 'tilemap' || source.kind === 'map-set')
+      reusedObjectIds.set(id, await importedMapObjectIds(source, copy.id, signal))
+  }
   const plan = planImport(
     incoming,
     new Set(incoming.filter(isTilesetKind).map((asset) => asset.id)),
     new Set(current.map((asset) => asset.name)),
+    undefined,
+    identities,
   )
   if (plan.pairs.length !== incoming.length)
     return {
@@ -407,7 +425,10 @@ async function importDrawingsNow(
       asset.kind === 'tilemap'
         ? remapMapAssets(asset, reusedIds, reusedNames, reusedAnimations)
         : asset.kind === 'map-set'
-          ? ({ ...asset, map: remapMapAssets(asset.map, reusedIds, reusedNames, reusedAnimations) } as typeof asset)
+          ? ({
+              ...asset,
+              map: remapMapAssets(asset.map, reusedIds, reusedNames, reusedAnimations),
+            } as typeof asset)
           : asset
     return ref ? { ...linked, sourceRef: ref } : linked
   })
@@ -416,6 +437,7 @@ async function importDrawingsNow(
     restored,
     new Map([...plan.idMap, ...reusedIds]),
     current,
+    reusedObjectIds,
   )
   if (!world)
     return {
@@ -438,7 +460,12 @@ async function importDrawingsNow(
   restored.splice(0, restored.length, ...bound)
   if (restored.length) {
     try {
-      await persistence.persistAssets(restored)
+      await persistence.persistAssets(restored, {
+        resources: [...reused.values()].flatMap(copy => {
+          const observation = pintaResourceObservation(copy)
+          return observation ? [observation] : []
+        }),
+      })
     } catch (error) {
       return {
         ok: false,

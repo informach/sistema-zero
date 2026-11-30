@@ -1,7 +1,7 @@
 import { isPintaVersionedKind } from '@sistemazero/core/creations'
 import { pintaValuesEqual as localValuesEqual } from '../core/assetEquality'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
-import { pintaLocalOriginOf } from '../core/localAssetOrigin'
+import { pintaLocalOriginOf, type PintaResourceObservation } from '../core/localAssetOrigin'
 import { PintaLocalStorageError, PintaStorageBudgetError } from '../core/localStorageErrors'
 import {
   PINTA_MAX_SCHEMA,
@@ -309,10 +309,16 @@ export function createLocalAssetAuthority<Asset extends PintaWorkshopAsset>(
     observed: ReadonlyMap<string, string | null>,
     database: string,
     bytes?: LocalBudgetBytes,
+    resources: readonly PintaResourceObservation[] = [],
   ): LocalSnapshot<Asset> & { forks: Map<string, Asset> } {
     incoming = incoming.map((asset) => format.stamp(asset))
     const snapshot = resolveLocalRecords(records, false),
       before = snapshot.baseline
+    for (const resource of resources) {
+      if (!snapshot.assets.has(resource.id) || snapshot.issues.some(issue => issue.id === resource.id) ||
+        (snapshot.documents.get(resource.id)?.revision ?? null) !== resource.localRevision)
+        throw new PintaLocalStorageError('Uma das peças ou cenas mudou durante a cópia. Confira e tente de novo.')
+    }
     const stale = incoming.filter((a) => {
       const doc = snapshot.documents.get(a.id)
       const origin = pintaLocalOriginOf(a, database)
