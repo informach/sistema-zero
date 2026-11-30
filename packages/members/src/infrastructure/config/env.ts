@@ -373,9 +373,20 @@ const EnvSchema = z
   .refine(
     (env) => {
       if (!env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL) return true
-      try { galleryStudioStorageBaseURL(env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL,env.NODE_ENV !== 'production'); return true } catch { return false }
+      try {
+        galleryStudioStorageBaseURL(
+          env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL,
+          env.NODE_ENV !== 'production',
+        )
+        return true
+      } catch {
+        return false
+      }
     },
-    {message:'A base dos modelos didáticos deve usar HTTPS, sem credenciais, query ou fragmento.',path:['STUDIO_LESSON_MODEL_STORAGE_BASE_URL']},
+    {
+      message: 'A base dos modelos didáticos deve usar HTTPS, sem credenciais, query ou fragmento.',
+      path: ['STUDIO_LESSON_MODEL_STORAGE_BASE_URL'],
+    },
   )
   .refine(
     (env) => Boolean(env.STUDIO_PYTHON_RUNTIME_URL) === Boolean(env.STUDIO_PYTHON_RUNTIME_TOKEN),

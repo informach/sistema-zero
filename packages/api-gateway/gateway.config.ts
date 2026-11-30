@@ -3387,6 +3387,16 @@ const config: GatewayConfigInput = {
     },
     // O mesmo carryover, para o bloco de DESENHO (cadeia de Pinta é independente da do Estúdio).
     {
+      id: 'members-pinta-model',
+      methods: ['GET'],
+      pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pinta-model',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'members-pinta-carryover',
       methods: ['GET'],
       pathPattern: '/members/lessons/:lessonId/blocks/:blockId/pinta-carryover',

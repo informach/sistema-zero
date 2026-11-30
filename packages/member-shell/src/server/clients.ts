@@ -1523,6 +1523,10 @@ export function createMembersClient(gw: GatewayModule, opts: { audience: Members
       )
     },
 
+    getPintaModel(lessonId:string,blockId:string,signal?:AbortSignal): Promise<GatewayResponse<{model:unknown}>> {
+      return gw.gatewayFetch('/members/lessons/'+enc(lessonId)+'/blocks/'+enc(blockId)+'/pinta-model',{method:'GET',signal})
+    },
+
     /** Os desenhos das vagas de arte que um bloco de Estúdio importa (a entrega do perfil). */
     getArtSlots(lessonId: string, blockId: string): Promise<GatewayResponse<ArtSlotsView>> {
       return gw.gatewayFetch(`/members/lessons/${enc(lessonId)}/blocks/${enc(blockId)}/art-slots`, {

@@ -7,7 +7,7 @@ import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
-import { createPintaLessonReadRoutes } from './pinta-lesson-read'
+import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
 import { createProfilePreferencesRoutes } from './profile-preferences'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
@@ -2007,6 +2007,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaSubmit,
     pintaSubmissionGet,
     pintaCarryover,
+    pintaModel: createPintaLessonModelReadRoute(session,members),
     artSlots,
     teacherThreadsList,
     teacherThreadsUnread,

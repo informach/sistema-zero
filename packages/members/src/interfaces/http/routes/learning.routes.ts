@@ -1,3 +1,4 @@
+import type { PintaLessonModelReadService } from '../../../application/learning/pinta-lesson-model-read.service'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   isSectionCompletion,
@@ -9,8 +10,8 @@ import { Elysia, t } from 'elysia'
 import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
 import type { LearningService } from '../../../application/learning/learning.service'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
-import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
 import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
+import type { PintaLessonModelAuthoringService } from '../../../application/learning/pinta-lesson-model-authoring.service'
 import type { ProfilePreferencesService } from '../../../application/profile-preferences/profile-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
 import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
@@ -54,6 +55,7 @@ export interface LearningRoutesDeps {
   imports: LearningImportService
   drafts: LessonDraftRepository
   pintaModels: PintaLessonModelAuthoringService
+  pintaModelReader: PintaLessonModelReadService
   authorizeStudioRuntime: AuthorizeAuthoringRuntimeService
   internalToken?: string
   requireAdminEnabled: boolean
@@ -157,6 +159,10 @@ export function learningRoutes(deps: LearningRoutesDeps) {
           body: t.Object({ revision: t.String({ format: 'uuid' }) }),
         },
       )
+      .get('/lessons/:lessonId/blocks/:blockId/pinta-model',({headers,params,request,set})=>{
+        set.headers['cache-control']='private, no-store'
+        return deps.pintaModelReader.read(actor(headers),params.lessonId,params.blockId,request.signal)
+      },{params:LearningBlockParams})
       .group('/admin', (app) =>
         app
           .onBeforeHandle(({ headers }) => requireAdmin(headers, deps.requireAdminEnabled))
@@ -207,14 +213,26 @@ export function learningRoutes(deps: LearningRoutesDeps) {
               set.headers['cache-control'] = 'private, no-store'
               const command = draftCommand(body)
               try {
-                const draft = command.change.type === 'pinta-model'
-                  ? await deps.pintaModels.change(params.id, resolveUserId(headers), { ...command, change:command.change }, body.modelSourceURL ?? '', request.signal)
-                  : await deps.drafts.change(params.id, resolveUserId(headers), command)
+                const draft =
+                  command.change.type === 'pinta-model'
+                    ? await deps.pintaModels.change(
+                        params.id,
+                        resolveUserId(headers),
+                        { ...command, change: command.change },
+                        body.modelSourceURL ?? '',
+                        request.signal,
+                      )
+                    : await deps.drafts.change(params.id, resolveUserId(headers), command)
                 return { revision: draft.revision, updatedAt: draft.updatedAt }
               } catch (error) {
                 if (!request.signal.aborted) throw error
                 set.status = 499
-                return {error:{code:'REQUEST_ABORTED',message:'A edição foi cancelada e o rascunho foi mantido.'}}
+                return {
+                  error: {
+                    code: 'REQUEST_ABORTED',
+                    message: 'A edição foi cancelada e o rascunho foi mantido.',
+                  },
+                }
               }
             },
             { params: IdParams, body: DraftCommandSchema },

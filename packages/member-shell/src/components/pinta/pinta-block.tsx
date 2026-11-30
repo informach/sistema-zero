@@ -1,5 +1,7 @@
 'use client'
 
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
+
 /**
  * Bloco de aula do PINTA: o ateliê de desenho embarcado, com o desenho já criado pelo professor.
  * Espelha o `studio-block` no que importa (rascunho local, enviar ao professor com recado,
@@ -38,7 +40,7 @@ import { cn } from '../../lib/cn'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
-import { decodePintaLessonSeed, loadPintaLessonDelivery } from '../../lib/pinta-lesson-document'
+import { decodePintaLessonSeed, loadPintaLessonDelivery, loadPintaLessonModel } from '../../lib/pinta-lesson-document'
 import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'
@@ -244,12 +246,14 @@ export function PintaBlockView({
             )
           ).json
         }
+        const model = PintaLessonModelSchema.safeParse(content.initialAsset)
         const original = loaded.pintaAssetFromWire(content.initialAsset)
+        const historicalRootId = model.success ? model.data.root.id : original?.id
         const deps: PintaDocumentDraftDeps = {
           store: base,
           blockId,
           ...(channel ? { channel } : {}),
-          ...(original ? { historicalRootId: original.id } : {}),
+          ...(historicalRootId ? { historicalRootId } : {}),
         }
         const prepared = await preparePintaDocumentDraft({
           ...deps,
@@ -269,6 +273,10 @@ export function PintaBlockView({
         if (!document) {
           const seed = await resolvePintaSeed({
             initialAsset: content.initialAsset,
+            ...(model.success ? {loadInitial:async()=>{
+              const view=await apiGet<unknown>(path+'/pinta-model',undefined,{signal:controller.signal})
+              return (await loadPintaLessonModel(view,model.data,{signal:controller.signal})).json
+            }} : {}),
             chain: content.chain,
             submitted: Boolean(lessonId) && Boolean(pintaState?.submitted),
             loadSubmission: lessonId ? read('pinta-submission') : async () => null,

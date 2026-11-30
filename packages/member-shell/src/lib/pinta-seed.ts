@@ -14,6 +14,8 @@
 export interface PintaSeedSources {
   /** Desenho autorado pelo professor: o último recurso, sempre presente. */
   initialAsset: unknown
+  /** Full teacher model is downloaded only after local/account/submission/carryover did not win. */
+  loadInitial?: () => Promise<unknown>
   /** Nome da cadeia. Vazio/ausente = aula independente (sem carryover). */
   chain?: string
   /** A criança já entregou NESTA aula? (`pintaState.submitted` da projeção.) */
@@ -28,6 +30,7 @@ export interface PintaSeedSources {
 
 export async function resolvePintaSeed(sources: PintaSeedSources): Promise<unknown> {
   const { initialAsset, chain, submitted, loadSubmission, loadCarryover, aborted } = sources
+  const initial = () => sources.loadInitial ? sources.loadInitial() : initialAsset
 
   if (submitted) {
     const mine = await loadSubmission()
@@ -36,7 +39,7 @@ export async function resolvePintaSeed(sources: PintaSeedSources): Promise<unkno
     // "consegui baixar a entrega?": num soluço de rede o fallback certo é o desenho do
     // professor, não o da aula ANTERIOR. A cadeia já passou desta aula, e trazer o passo
     // anterior por cima de um trabalho que existe é o pior dos dois erros.
-    return initialAsset
+    return initial()
   }
 
   if (chain?.trim() && !aborted?.()) {
@@ -44,5 +47,5 @@ export async function resolvePintaSeed(sources: PintaSeedSources): Promise<unkno
     if (previous) return previous
   }
 
-  return initialAsset
+  return initial()
 }

@@ -1,5 +1,6 @@
+import { type PintaLessonModel, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { creationStorageKey } from '@sistemazero/core/creations'
 import {
@@ -10,6 +11,8 @@ import { pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import { createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import {
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
+  pintaLessonDocumentFingerprint,
+  readPintaLessonDocument,
   writePintaLessonDocument,
 } from '@sistemazero/pinta/assets/lesson'
 import { automapFixture } from '../../pinta/src/testing/automapFixture'
@@ -19,6 +22,7 @@ import {
   decodePintaLessonSeed,
   loadPintaLessonDelivery,
   loadPintaLessonDraft,
+  loadPintaLessonModel,
 } from '../src/lib/pinta-lesson-document'
 
 async function fixture() {
@@ -312,4 +316,48 @@ test('protocolo futuro e cancelamento preservam o rascunho sem baixar arquivo', 
   } finally {
     f.close()
   }
+})
+
+
+async function modelFixture() {
+  const f=await fixture(), document=await readPintaLessonDocument(f.json)
+  if(!document.ok) throw Error(document.reason)
+  const fingerprint=await pintaLessonDocumentFingerprint(document)
+  if(!fingerprint) throw Error('Missing fingerprint')
+  const gzip=gzipSync(f.json),sha256=createHash('sha256').update(gzip).digest('hex')
+  const model:PintaLessonModel={kind:'pinta-lesson-model',version:1,formatVersion:8,sha256,bytes:gzip.length,contentFingerprint:fingerprint,root:{id:document.root.id,kind:document.root.kind,name:document.root.name},storageRef:'r2priv:'+pintaLessonModelKey(sha256)}
+  const downloadUrl=f.view.document.downloadUrl.replace(f.view.asset.source.storageKey,pintaLessonModelKey(sha256))
+  return {...f,model,modelView:{model,downloadUrl}}
+}
+
+test('modelo didático usa o mesmo leitor integral e confere hash comprimido, raiz, regras e peças',async()=>{
+  const f=await modelFixture()
+  try {
+    const result=await loadPintaLessonModel(f.modelView,f.model,f.options)
+    expect(result.json).toBe(f.json)
+    expect(result.root).toEqual(f.root)
+    expect(result.assets.find(asset=>asset.id===f.sheet.id)).toEqual(f.sheet)
+    expect(f.requests).toHaveLength(1)
+  } finally {f.close()}
+})
+
+test('modelo futuro, referência pessoal, view trocada e URL sem a chave canônica não fazem HTTP',async()=>{
+  const f=await modelFixture()
+  try {
+    for(const model of [{...f.model,version:2},{...f.model,storageRef:'r2priv:creations/private.gz'}]) await expect(loadPintaLessonModel({...f.modelView,model},model,f.options)).rejects.toThrow()
+    await expect(loadPintaLessonModel({...f.modelView,model:{...f.model,root:{...f.model.root,id:'outro'}}},f.model,f.options)).rejects.toThrow()
+    await expect(loadPintaLessonModel({...f.modelView,downloadUrl:'https://private.test/wrong.gz'},f.model,f.options)).rejects.toThrow()
+    expect(f.requests).toEqual([])
+  } finally {f.close()}
+})
+
+test('metadados e impressão incorretos ou gzip diferente com o mesmo JSON não entregam modelo',async()=>{
+  const f=await modelFixture()
+  try {
+    for(const model of [{...f.model,bytes:f.model.bytes+1},{...f.model,root:{...f.model.root,id:'outro'}},{...f.model,contentFingerprint:'v2:'+'a'.repeat(64)}]) await expect(loadPintaLessonModel({...f.modelView,model},model,f.options)).rejects.toThrow('modelo completo')
+    const changedHeader=gzipSync(f.json)
+    changedHeader[4]=1 // Same length and decompressed JSON; only the immutable compressed digest differs.
+    f.setHandler(()=>new Response(changedHeader))
+    await expect(loadPintaLessonModel(f.modelView,f.model,f.options)).rejects.toThrow('modelo completo')
+  } finally {f.close()}
 })

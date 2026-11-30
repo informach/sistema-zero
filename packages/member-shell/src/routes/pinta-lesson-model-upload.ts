@@ -6,8 +6,8 @@ import {
 } from '@sistemazero/core/http'
 import {
   PintaLessonModelSchema,
-  pintaLessonModelKey,
   PintaLessonModelUploadSchema,
+  pintaLessonModelKey,
   pintaLessonModelUploadKey,
 } from '@sistemazero/core/learning/pinta-lesson-model'
 import { NextResponse } from 'next/server'
@@ -82,11 +82,29 @@ export function createPintaLessonModelUploadRoutes(ports: Ports) {
 }
 
 /** The queue stores only the command. Mint its private read grant at each send/retry. */
-export async function preparePintaLessonModelCommand(command: unknown, sign: Ports['sign'], signal: AbortSignal) {
-  if (!command || typeof command !== 'object' || !('change' in command) || !command.change || typeof command.change !== 'object' || !('type' in command.change) || command.change.type !== 'pinta-model') throw new InvalidJsonBodyError()
-  const model = PintaLessonModelSchema.safeParse('model' in command.change ? command.change.model : null)
+export async function preparePintaLessonModelCommand(
+  command: unknown,
+  sign: Ports['sign'],
+  signal: AbortSignal,
+) {
+  if (
+    !command ||
+    typeof command !== 'object' ||
+    !('change' in command) ||
+    !command.change ||
+    typeof command.change !== 'object' ||
+    !('type' in command.change) ||
+    command.change.type !== 'pinta-model'
+  )
+    throw new InvalidJsonBodyError()
+  const model = PintaLessonModelSchema.safeParse(
+    'model' in command.change ? command.change.model : null,
+  )
   if (!model.success) throw new InvalidJsonBodyError()
-  const sourceURL = await awaitWithSignal(()=>sign(pintaLessonModelKey(model.data.sha256),signal),signal)
+  const sourceURL = await awaitWithSignal(
+    () => sign(pintaLessonModelKey(model.data.sha256), signal),
+    signal,
+  )
   signal.throwIfAborted()
-  return {...command,change:{...command.change,model:model.data},modelSourceURL:sourceURL}
+  return { ...command, change: { ...command.change, model: model.data }, modelSourceURL: sourceURL }
 }
