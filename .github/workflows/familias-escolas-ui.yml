@@ -7,6 +7,8 @@ on:
       - 'packages/catalog/**'
       - 'packages/core/**'
       - 'packages/ui/**'
+      - 'packages/community-kids/**'
+      - 'packages/member-shell/**'
       - '.github/workflows/familias-escolas-ui.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +35,8 @@ jobs:
         run: node packages/admin/tests/family-catalog-browser.mjs
       - name: Autorizações, revisão e retomada das operações
         run: node packages/admin/tests/consent-policies-browser.mjs
+      - name: Autorizações na identidade visual dos responsáveis
+        run: node packages/community-kids/tests/parent-consent-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

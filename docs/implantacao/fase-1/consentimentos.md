@@ -70,3 +70,13 @@ Quando muda o texto publicado, a decisão própria continua referenciando a vers
 Uma sessão parental antiga ainda pode ler suas decisões. A resposta sinaliza a necessidade de nova autenticação e desabilita a possibilidade de novo aceite até essa etapa; o registro revalida a recência no servidor. Consulta e registro conferem a sessão e a guarda atuais, e o registro mantém CAS, idempotência e auditoria existentes.
 
 A factory HTTP parental usa os campos do Core como Standard Schema Zod estrito: campos de autoria ou perfil no corpo são recusados, em vez de serem descartados silenciosamente pela normalização do Elysia. O perfil vem do caminho e o autor da sessão verificada. A factory ainda não foi registrada no servidor público; sua entrada depende da integração dos leitores e consumidores da fase. Provas deste recorte: Auth SQL107/497, Core15/53 e revisão independente sem achados. Não é qualificação completa de P1-02/P1-03.
+
+## Preparação da interface parental
+
+`ParentConsentCard` usa as peças atuais da área dos pais: cartão, títulos, botões e selo de estado. Cada instância pertence a um perfil, finalidade e contexto. Trocar esse escopo encerra suas consultas e tentativas visuais. A decisão própria aparece separada do estado efetivo; um aceite próprio não é anunciado como autorização efetiva se houver negativa de outro responsável.
+
+O aceite exige leitura explícita do texto atual. A negativa e a retirada são ações distintas; a retirada usa a política da decisão própria, inclusive se ela deixou de estar publicada. Uma negativa geral aplicável à oficina oferece revisão do contexto geral e retorno à atividade. Alteração concorrente de texto ou decisão provoca nova consulta e retira a marca de leitura. Falha de transporte conserva a identificação da tentativa para reenvio.
+
+A factory `createParentConsentRoutes`, no member-shell, compara a sessão do documento com a sessão autenticada, recusa contexto infantil, suporte e perfil híbrido, confere comandos e recibos e não usa a lista financeira de perfis como autorização. Escrita de outra origem é recusada. Respostas são privadas, sem cache e sem texto de erro arbitrário vindo de outro serviço. Falta de autorização, necessidade de novo login e indisponibilidade do backend permanecem distintas.
+
+Neste checkpoint, cartão e factory ainda não estão montados no fluxo público. O navegador usa componentes e CSS reais com transporte controlado e roda somente no GitHub. Sua aprovação não substitui os gates de política nos consumidores, nem a integração da guarda atual nos demais leitores. BFF11/83 e revisão independente sem novos achados; prova visual aguardando execução.
