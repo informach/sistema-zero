@@ -201,12 +201,21 @@ export async function importedMapObjectIds(
   signal?: AbortSignal,
 ): Promise<Map<string, string>> {
   const map = source.kind === 'tilemap' ? source : source.kind === 'map-set' ? source.map : null
-  const originalIds = map?.layers.flatMap(layer => isObjectLayer(layer) ? layer.objects.map(object => object.id) : []) ?? []
-  const ids = new Map<string, string>(), encoder = new TextEncoder()
+  const originalIds =
+    map?.layers.flatMap((layer) =>
+      isObjectLayer(layer) ? layer.objects.map((object) => object.id) : [],
+    ) ?? []
+  const ids = new Map<string, string>(),
+    encoder = new TextEncoder()
   for (const id of originalIds) {
     signal?.throwIfAborted()
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(JSON.stringify(['pinta-studio-object-v1', copyId, id]))))
-    ids.set(id, Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join(''))
+    const digest = new Uint8Array(
+      await crypto.subtle.digest(
+        'SHA-256',
+        encoder.encode(JSON.stringify(['pinta-studio-object-v1', copyId, id])),
+      ),
+    )
+    ids.set(id, Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join(''))
   }
   signal?.throwIfAborted()
   return ids
@@ -301,7 +310,7 @@ export function rebindImportedWorldDoors(
             const nextId =
               ids.get(binding.id)?.get(arrival) ??
               (objects(destination).some((item) => item.id === arrival) ? arrival : undefined)
-            if (!nextId || !objects(destination).some(item => item.id === nextId)) {
+            if (!nextId || !objects(destination).some((item) => item.id === nextId)) {
               invalid = true
               continue
             }

@@ -23,9 +23,9 @@ import {
   isWorkshopProjectedMap,
   type PintaWorkshopAsset,
 } from '../core/assetMemory'
-import { remapMapAssets } from '../core/mapClone'
 import { newId } from '../core/id'
 import { pintaResourceObservation } from '../core/localAssetOrigin'
+import { remapMapAssets } from '../core/mapClone'
 import { embeddedTilesetOf } from '../core/mapResourceVersions'
 import {
   assetRole,
@@ -45,9 +45,9 @@ import type { PintaExportedAsset } from '../core/types'
 import { isLegacyWorkshopAsset, isWorkshopRegion, pintaWorkshopBody } from '../core/workshopAsset'
 import { flattenCels } from '../pixel/layers'
 import {
-  planImport,
-  importedMapObjectIds,
   type ImportCopyIdentity,
+  importedMapObjectIds,
+  planImport,
   rebindImportedWorkshopBooks,
   rebindImportedWorldDoors,
 } from '../state/importPlan'
@@ -371,7 +371,10 @@ async function importDrawingsNow(
   for (const source of incoming) {
     if (source.kind !== 'tilemap' && source.kind !== 'map-set') continue
     const assetId = newId()
-    identities.set(source.id, { assetId, objectIds: await importedMapObjectIds(source, assetId, signal) })
+    identities.set(source.id, {
+      assetId,
+      objectIds: await importedMapObjectIds(source, assetId, signal),
+    })
   }
   const reusedObjectIds = new Map<string, ReadonlyMap<string, string>>()
   for (const [id, copy] of reused) {
@@ -461,7 +464,7 @@ async function importDrawingsNow(
   if (restored.length) {
     try {
       await persistence.persistAssets(restored, {
-        resources: [...reused.values()].flatMap(copy => {
+        resources: [...reused.values()].flatMap((copy) => {
           const observation = pintaResourceObservation(copy)
           return observation ? [observation] : []
         }),

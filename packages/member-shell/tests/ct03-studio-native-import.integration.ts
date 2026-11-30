@@ -108,7 +108,7 @@ for (const kind of ['set', 'book', 'hex', 'iso'] as const) {
       }
       if ('automapping' in sourceMap && sourceMap.automapping) {
         if (!('automapping' in copyMap) || !copyMap.automapping) throw Error('Lost rulebook')
-        expect(checkAutomapLayers(copyMap, copyMap.automapping)).toBeNull()
+        expect(checkAutomapLayers(copyMap, copyMap.automapping)).toBeUndefined()
         expect(copyMap.automapping.seed).toBe(sourceMap.automapping.seed)
         expect(
           copyMap.automapping.rules.map((rule) => [rule.id, rule.name, rule.width, rule.height]),
@@ -188,7 +188,7 @@ test('livro copiado religa camadas e conserva o aviso de peça pessoal repintada
   if (map?.kind !== 'tilemap' || !('automapping' in map) || !map.automapping)
     throw Error('Missing copied rules')
   expect(restored.filter(isTilesetKind)).toHaveLength(1)
-  expect(checkAutomapLayers(map, map.automapping)).toBeNull()
+  expect(checkAutomapLayers(map, map.automapping)).toBeUndefined()
   const digest = await automapSheetIdentity(repainted)
   for (const rule of map.automapping.rules)
     for (const planes of [rule.input, ...rule.outputs])
@@ -278,7 +278,9 @@ for (const set of [false, true])
       if (!result.ok) throw Error(result.message)
       const copied = await persistence.listAllAssets()
       const root = copied.find((asset) => asset.id === result.drawings[0]!.id)!,
-        target = copied.find((asset) => asset.sourceRef === 'example-javascript:portal/' + f.cabana.id)!
+        target = copied.find(
+          (asset) => asset.sourceRef === 'example-javascript:portal/' + f.cabana.id,
+        )!
       for (const [source, destination] of [
         [root, target],
         [target, root],
@@ -305,31 +307,45 @@ for (const set of [false, true])
       edited.updatedAt += 1
       const editedMap = studioMapSource(edited)
       if (editedMap.kind !== 'tilemap') throw Error('Missing target map')
-      for (const layer of editedMap.layers) if (isObjectLayer(layer)) {
-        layer.objects.reverse()
-        for (const object of layer.objects) object.x += 3
-      }
+      for (const layer of editedMap.layers)
+        if (isObjectLayer(layer)) {
+          layer.objects.reverse()
+          for (const object of layer.objects) object.x += 3
+        }
       // A fresh import must find arrivals in the edited/reordered destination by copy identity.
       const { sourceRef: _origin, ...ownRoot } = root
       const independent = inheritPintaLocalOrigin(ownRoot, root)
       await persistence.persistAssets([edited, independent])
       const before = await persistence.listAllAssets()
-      const recreated = await importDrawingsForStudio(document.json, [f.map.id], { namespace, origin: 'example-javascript:portal' })
+      const recreated = await importDrawingsForStudio(document.json, [f.map.id], {
+        namespace,
+        origin: 'example-javascript:portal',
+      })
       if (!recreated.ok) throw Error(recreated.message)
       const after = await persistence.listAllAssets()
       expect(after).toHaveLength(before.length + 1)
-      const reusedTarget = after.find(asset => asset.id === target.id)!
+      const reusedTarget = after.find((asset) => asset.id === target.id)!
       expect(studioMapSource(reusedTarget).kind).toBe('tilemap')
       expect(studioMapSource(reusedTarget)).toMatchObject({ layers: editedMap.layers })
-      const freshRoot = after.find(asset => asset.id === recreated.drawings[0]!.id)!
-      const freshDoor = objects(freshRoot).find(object => object.role === 'door')!
-      expect(objects(reusedTarget).some(object => object.id === freshDoor.properties.chegada)).toBe(true)
+      const freshRoot = after.find((asset) => asset.id === recreated.drawings[0]!.id)!
+      const freshDoor = objects(freshRoot).find((object) => object.role === 'door')!
+      expect(
+        objects(reusedTarget).some((object) => object.id === freshDoor.properties.chegada),
+      ).toBe(true)
       // A genuinely absent arrival is refused before any partial copy is stored.
-      objects(f.map).find(object => object.role === 'door')!.properties.chegada = 'arrival-removed'
+      objects(f.map).find((object) => object.role === 'door')!.properties.chegada =
+        'arrival-removed'
       const invalid = await workshopAssetBundleToJson(f.map, assets)
       if (!invalid.ok) throw Error(invalid.reason)
       const unchanged = await persistence.listAllAssets()
-      expect((await importDrawingsForStudio(invalid.json, [f.map.id], { namespace, origin: 'example-javascript:invalid-portal' })).ok).toBe(false)
+      expect(
+        (
+          await importDrawingsForStudio(invalid.json, [f.map.id], {
+            namespace,
+            origin: 'example-javascript:invalid-portal',
+          })
+        ).ok,
+      ).toBe(false)
       expect(await persistence.listAllAssets()).toEqual(unchanged)
     },
   )
@@ -338,31 +354,40 @@ test('cópia nativa recusa alteração da cena reaproveitada durante a preparaç
   const f = vilaEFloresta()
   const converted = prepareMapRegions(f.cabana)
   if (!converted.ok) throw Error(converted.reason)
-  const assets = f.assets.map(asset => asset.id === f.cabana.id ? converted.map : asset)
+  const assets = f.assets.map((asset) => (asset.id === f.cabana.id ? converted.map : asset))
   const document = await workshopAssetBundleToJson(f.map, assets)
   if (!document.ok) throw Error(document.reason)
-  const namespace = 'native-copy-race-' + crypto.randomUUID(), origin = 'example-javascript:concurrent'
+  const namespace = 'native-copy-race-' + crypto.randomUUID(),
+    origin = 'example-javascript:concurrent'
   const persistence = createWorkshopPintaPersistence({ namespace })
   const first = await importDrawingsForStudio(document.json, [f.map.id], { namespace, origin })
   if (!first.ok) throw Error(first.message)
   const all = await persistence.listAllAssets()
-  const root = all.find(asset => asset.id === first.drawings[0]!.id)!
-  const target = all.find(asset => asset.sourceRef === origin + '/' + f.cabana.id)!
+  const root = all.find((asset) => asset.id === first.drawings[0]!.id)!
+  const target = all.find((asset) => asset.sourceRef === origin + '/' + f.cabana.id)!
   const { sourceRef: _origin, ...ownRoot } = root
   await persistence.persistAssets([inheritPintaLocalOrigin(ownRoot, root)])
-  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
-  const previous = Object.getOwnPropertyDescriptor(crypto.subtle, 'digest'), digest = crypto.subtle.digest.bind(crypto.subtle)
+  const entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>()
+  const previous = Object.getOwnPropertyDescriptor(crypto.subtle, 'digest'),
+    digest = crypto.subtle.digest.bind(crypto.subtle)
   let held = false
-  Object.defineProperty(crypto.subtle, 'digest', { configurable: true, value: async (...args: Parameters<SubtleCrypto['digest']>) => {
-    const data = args[1]
-    const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
-    if (!held && new TextDecoder().decode(bytes).includes('pinta-studio-object-v1')) {
-      held = true
-      entered.resolve()
-      await release.promise
-    }
-    return digest(...args)
-  } })
+  Object.defineProperty(crypto.subtle, 'digest', {
+    configurable: true,
+    value: async (...args: Parameters<SubtleCrypto['digest']>) => {
+      const data = args[1]
+      const bytes =
+        data instanceof ArrayBuffer
+          ? new Uint8Array(data)
+          : new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+      if (!held && new TextDecoder().decode(bytes).includes('pinta-studio-object-v1')) {
+        held = true
+        entered.resolve()
+        await release.promise
+      }
+      return digest(...args)
+    },
+  })
   try {
     const importing = importDrawingsForStudio(document.json, [f.map.id], { namespace, origin })
     await entered.promise

@@ -1129,7 +1129,10 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
     )
     if (snapshot.forks.size) throw new PintaLocalConflictError(snapshot.forks)
   }
-  const persistAssetsForStore = async (assets: readonly Asset[], context?: PintaEditorWriteContext): Promise<void> => {
+  const persistAssetsForStore = async (
+    assets: readonly Asset[],
+    context?: PintaEditorWriteContext,
+  ): Promise<void> => {
     if (assets.length === 0) return
     // O carimbo `schema` é recalculado a cada gravação. O editor muda o mapa em memória sem
     // mexer nele, e é o carimbo NO DISCO que faz outra aba com código mais antigo recusar o
@@ -1145,7 +1148,7 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
     // sprite-only path is retained only in galleries without protected documents.
     if (
       !legacyChanged ||
-      Boolean(context?.resources.length) ||
+      context?.resources.length ||
       changed.some(
         (a) =>
           a.kind === 'tilemap' ||
@@ -1160,7 +1163,14 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
       await runSerializedWrite(storeHandle, async () => {
         const snapshot = await transaction((records) => {
           checkUnowned(records, changedIds)
-          return writeLocalRecords(records, changed, observed, dbName, retainedCausalBytes(records), context?.resources)
+          return writeLocalRecords(
+            records,
+            changed,
+            observed,
+            dbName,
+            retainedCausalBytes(records),
+            context?.resources,
+          )
         }, withCausalState())
         finishProtectedWrite(snapshot, assets, changed)
       })
@@ -1215,7 +1225,14 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
               checkUnowned(records, changedIds)
               const usage = retainedCausalBytes(records)
               if (needsAuthority)
-                return writeLocalRecords(records, changed, observed, dbName, usage, context?.resources)
+                return writeLocalRecords(
+                  records,
+                  changed,
+                  observed,
+                  dbName,
+                  usage,
+                  context?.resources,
+                )
               const combined = projectedBytes + (usage?.after ?? 0)
               if (
                 combined > MAX_BACKUP_FILE_BYTES &&
