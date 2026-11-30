@@ -21,7 +21,11 @@ const prior = ['indexedDB', 'IDBKeyRange'].map(
 )
 let sourceId = ''
 let regional: Parameters<typeof savePintaStudioBundle>[0] = {
-  id: 'mundo', name: 'mundo', dataUrl: '', width: 64, height: 32,
+  id: 'mundo',
+  name: 'mundo',
+  dataUrl: '',
+  width: 64,
+  height: 32,
 }
 
 beforeAll(async () => {
@@ -39,7 +43,10 @@ beforeAll(async () => {
     }),
   )
   const captured = await admitPintaRegionalMaterial({
-    sourceId, png: embedded.png, width: regional.width, height: regional.height,
+    sourceId,
+    png: embedded.png,
+    width: regional.width,
+    height: regional.height,
   })
   regional = { ...regional, dataUrl: captured.dataUrl, regional: captured.regional }
 })
