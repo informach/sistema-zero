@@ -306,6 +306,10 @@ export function createFakeGateway(): FakeGatewayState {
   const paymentIdentities = new Map<string, string>(),
     subscriptionIdentities = new Map<string, number>()
   const gateway: GatewayClient = {
+    async observeFinancialSource() {
+      // Generic checkout fixtures do not manufacture financial authority.
+      return { status: 503, body: { code: 'FINANCIAL_SOURCE_UNAVAILABLE' } }
+    },
     async getSubscription() {
       return { status: 200, body: { status: 'PENDING' } }
     },

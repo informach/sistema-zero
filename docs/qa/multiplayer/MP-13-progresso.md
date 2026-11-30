@@ -30,6 +30,8 @@ A normalização dos contratos novos já se liga à unidade financeira real em [
 
 A leitura já confere a cabeça financeira atual e limita a decisão à observação original, conforme [lease financeiro na execução](MP-13-lease-financeiro-na-execucao.md). O refresh autenticado automático e as demais ligações continuam pendentes; não há liberação pública isolada.
 
+O transporte limitado e o serviço que vincula a atualização à compra e ao comprador estão em [transporte de refresh](MP-13-transporte-refresh-financeiro.md). A ligação S2S, a coordenação entre réplicas e a aplicação automática em Members continuam pendentes.
+
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 
 O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução já usa os ponteiros atuais, conforme [leitura atual](MP-13-leitura-atual.md). A composição dos normalizadores e a prova financeira fresca continuam pendentes.

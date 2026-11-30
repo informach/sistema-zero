@@ -1,7 +1,13 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import {
+  FINANCIAL_SOURCE_MAX_BYTES,
+  type FinancialSourceReference,
+  FinancialSourceReferenceSchema,
+} from '@sistemazero/core/commerce'
 import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
+import { InvalidAuthorityResponseError, readBoundedJsonResponse } from './bounded-json-response'
 
 // Cliente do funil → api-gateway (BFF). Assina por HMAC de borda exatamente como
 // o gateway espera (mensagem canônica "<ts>.<MÉTODO>.<path>.<idempotencyKey>.<corpo>"
@@ -223,7 +229,12 @@ export function createGatewayClient(opts: GatewayClientOptions) {
    * após a resposta (acúmulo em produção; e o bun test fica esperando os
    * timers pendentes drenarem — a suíte inteira pendurava).
    */
-  async function requestJson(url: string, init: RequestInit, ms: number): Promise<GatewayResult> {
+  async function requestJson(
+    url: string,
+    init: RequestInit,
+    ms: number,
+    maxResponseBytes?: number,
+  ): Promise<GatewayResult> {
     const controller = new AbortController()
     // Timer REFERENCIADO de propósito (sem unref): garante que o abort dispara
     // mesmo quando só a promise do fetch segura o loop. O clearTimeout no
@@ -234,8 +245,19 @@ export function createGatewayClient(opts: GatewayClientOptions) {
     )
     try {
       const res = await doFetch(url, { ...init, signal: controller.signal })
-      return { status: res.status, body: await readBody(res) }
+      return {
+        status: res.status,
+        body:
+          maxResponseBytes === undefined
+            ? await readBody(res)
+            : await readBoundedJsonResponse(res, maxResponseBytes, controller.signal),
+      }
     } catch (err) {
+      if (err instanceof InvalidAuthorityResponseError)
+        return {
+          status: 502,
+          body: { error: { code: 'FINANCIAL_SOURCE_INVALID_RESPONSE', message: err.message } },
+        }
       const timedOut = err instanceof DOMException && err.name === 'TimeoutError'
       return {
         status: timedOut ? 504 : 502,
@@ -280,6 +302,27 @@ export function createGatewayClient(opts: GatewayClientOptions) {
   }
 
   return {
+    /** Transport only: the owning caller must verify consumer, source, hash and original lease. */
+    async observeFinancialSource(input: FinancialSourceReference): Promise<GatewayResult> {
+      const reference = FinancialSourceReferenceSchema.safeParse(input)
+      if (!reference.success)
+        return { status: 400, body: { error: { code: 'FINANCIAL_SOURCE_INVALID_REFERENCE' } } }
+      const path = '/payments/internal/entitlement-sources/observe'
+      const rawBody = JSON.stringify(reference.data)
+      if (new TextEncoder().encode(rawBody).byteLength > 4096)
+        return { status: 400, body: { error: { code: 'FINANCIAL_SOURCE_INVALID_REFERENCE' } } }
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody),
+          body: rawBody,
+          cache: 'no-store',
+        },
+        timeoutMs,
+        FINANCIAL_SOURCE_MAX_BYTES + 4096,
+      )
+    },
     /** POST /payments (via gateway → payments). idempotencyKey determinístico por lead. */
     async createPayment(input: unknown, idempotencyKey: string): Promise<GatewayResult> {
       const rawBody = JSON.stringify(input)

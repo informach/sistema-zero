@@ -1,5 +1,11 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## MP-13: consulta financeira vinculada (30/11/2026)
+
+- `gateway.observeFinancialSource` reutiliza a rota privada existente, com assinatura própria e resposta limitada antes de JSON: 2 MiB mais 4 KiB, UTF-8 estrito e prazo incluindo stream/cancelamento.
+- `makeAcceptedPurchaseFinancialRefresh` exige conta já vinculada e fonte exata no contrato aceito antes do RPC; depois verifica consumidor de contexto confiável, cabeça/hash, contrato, intervalo e lease original de quinze segundos. Lead editável não autoriza. Retorna estorno/pendência atuais como fatos, sem conceder ou registrar comprador.
+- Endpoint S2S, coordenação entre réplicas e aplicação em Members ainda pendentes. `entitlement_source.changed` continua 503 até o fluxo transacional completo. Ver `docs/qa/multiplayer/MP-13-transporte-refresh-financeiro.md`.
+
 ## Correções financeiras da revisão 001 (29/11/2026)
 
 - Troca guardada com `oldCancel: failed` não é autorização de nova recorrência. A guarda consulta
