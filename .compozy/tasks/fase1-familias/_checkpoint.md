@@ -2,6 +2,23 @@
 
 ## Diretriz atual: execução sequencial
 
+**WIP preparação local canônica pronto para publicar após checagem final.** Corecomando/
+recibo, port e DrizzleFamilyProfileCreationRepository: TX SIDreal/recência/família,
+perfilpending/custódia, declaraçãoFKrecibo, autoridade própria, guarda limitada,
+intençãofonte/revisão/alocação/opestáveis, jobexistente+auditoria. Sem DI/rota pública
+ou HTTP. Regraregularização não concedeguarda. Leitores conferem política/escopo/
+prazo original e retirada inclusiveconvites. Workerlegado cerca custodyNULL+histórico.
+SQLnovo13/53, família185/865, legadoadmissão20/86, unit12/46 passaram. REDworker0/1
+antescerca, GREEN13/53; logs initial-creation-*. Revisãoindependente semachadosnovos.
+Migration0043_furry_wrecking_crew gerada CLI, ainda inédita:2tabelas+nullableRef/
+CHECKsexpandidos, sembackfill/indexativo; guardDDL/drizzlecheck/Biome8 aprovados.
+Preflightreadonly23:55UTC ambosnomesnovoslivres, stagingAuth8ad/prodAuthd726.
+644806eUI46539522881SUCCESS; imagensrascunho768/revisão320inspecionadas. SQL7
+46539522792SUCCESS; tipos644interfacesaindarodando(3gruposSUCCESS). CIglobal
+ed36746530856511in_progresssemfalhas; 644pending. Semrolloutnovoconfirmado.
+P1-01únicafechada/P1-02ativa. Próximoidade-declarada eworkerfonte comcancelamento,
+DI/rotas/BFF/UX parentais, arquivo/remoçãoadultaV2, revisãointegradadaetapa.
+
 **UI/BFF de responsabilidade inicial prontos para qualificação remota.** Menu Kids
 admin/superadmin, editor explícito, revisão/CAS, retirada com aviso e três retomadas
 idempotentes. Core canonical puro compartilhado com Auth. Revisão independente

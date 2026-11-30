@@ -1,5 +1,17 @@
 # P1-02 — admissão por fonte e capacidade
 
+## Estado atual da preparação Auth
+
+O escritor local canônico já conserva perfil pending, custódia, aceite/autoridade
+iniciais reais, fonte/revisão, allocationId/reservationOperationId e o job existente
+atomicamente. Replays não criam outro perfil ou IDs remotos. O worker legado está
+cercado para não concluir esses perfis. SQLnovo13/53, regressão familiar185/865,
+admissão legada20/86 e unit12/46 passaram; revisão independente sem novos achados.
+Migration0043 foi gerada pelo CLI e ainda aguarda qualificação remota. O escritor
+não tem DI/rota pública e não chama Members. Integração de idade declarada, worker
+canônico, cancelamento/liberação e UX continuam abertas. Detalhes e preflight:
+`responsabilidade-inicial.md`. As seções seguintes conservam o protocolo completo.
+
 Implementação em andamento. A assinatura familiar não é condição universal: uma biblioteca, jogo, ingresso ou bolsa com capacidade própria pode financiar a criação/admissão. O desenho não concede Jornada, ferramenta livre ou social por ter criado um perfil. Cada recurso continua dependendo de seu direito positivo.
 
 ## Protocolo

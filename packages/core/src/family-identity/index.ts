@@ -111,7 +111,12 @@ export const ProfileGuardianSchema = z
       .min(1)
       .max(PROFILE_GUARDIAN_PERMISSIONS.length),
     authorityDecisionRef: IdentityUuidSchema,
-    activationBasis: z.enum(['preserved_legacy_owner', 'accepted_invitation', 'verified_transfer']),
+    activationBasis: z.enum([
+      'preserved_legacy_owner',
+      'accepted_invitation',
+      'verified_transfer',
+      'accepted_creation_declaration',
+    ]),
     acceptedAt: InstantSchema.nullable(),
     startsAt: InstantSchema,
     endsAt: InstantSchema.nullable(),
@@ -122,7 +127,7 @@ export const ProfileGuardianSchema = z
       ctx.addIssue({ code: 'custom', path: ['permissions'], message: 'Permissão repetida.' })
     if (
       guardian.state === 'active' &&
-      guardian.activationBasis === 'accepted_invitation' &&
+      ['accepted_invitation', 'accepted_creation_declaration'].includes(guardian.activationBasis) &&
       guardian.acceptedAt === null
     )
       ctx.addIssue({ code: 'custom', path: ['acceptedAt'], message: 'Aceite obrigatório.' })

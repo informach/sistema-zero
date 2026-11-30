@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { GrantSourceSchema } from '../access-rights'
 import { VersionSchema } from '../contracts'
 import { LearnerIdentitySchema } from '../family-identity'
+import { GuardianCreationDeclarationCommandSchema } from '../guardianship'
 import { IdentityUuidSchema } from '../identity'
 
 export const PROFILE_CAPACITY_CONFLICT_CODES = [
@@ -41,3 +42,32 @@ export const ProfileCapacityReservationSchema = z
   })
   .readonly()
 export type ProfileCapacityReservation = z.infer<typeof ProfileCapacityReservationSchema>
+
+/** The caller selects a source; Auth resolves custody, session and responsibility itself. */
+export const PrepareFamilyProfileCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    familyId: IdentityUuidSchema,
+    expectedFamilyVersion: VersionSchema,
+    source: GrantSourceSchema,
+    child: z.strictObject({
+      name: z.string().trim().min(3).max(60),
+      publicNickname: z.string().trim().min(2).max(40),
+      birthDate: z.iso.date(),
+    }),
+    declaration: GuardianCreationDeclarationCommandSchema,
+  })
+  .readonly()
+export type PrepareFamilyProfileCommand = z.infer<typeof PrepareFamilyProfileCommandSchema>
+
+/** A local preparation is neither completed admission nor a commercial access grant. */
+export const FamilyProfilePreparationSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    profileId: IdentityUuidSchema,
+    familyId: IdentityUuidSchema,
+    admission: z.enum(['pending', 'ready']),
+    responsibility: z.enum(['confirmed', 'regularization_required']),
+  })
+  .readonly()
+export type FamilyProfilePreparation = z.infer<typeof FamilyProfilePreparationSchema>

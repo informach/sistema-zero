@@ -302,6 +302,13 @@
       "when": 1796080009976,
       "tag": "0042_graceful_human_cannonball",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796082644919,
+      "tag": "0043_furry_wrecking_crew",
+      "breakpoints": true
     }
   ]
 }

@@ -17,6 +17,16 @@ Não ligar as rotas públicas de família antes dessas dependências.
 
 ## Fundação familiar da fase 1 (em implementação)
 
+Preparação canônica local em `family-profile-creation.repository.ts`: perfilpending,
+custódia, aceite com SID/documento/recibo reais, autoridade inicial própria/escopo,
+intenção durável por fonte e job/auditoria atômicos. Core `/profile-admission` define
+comando/recibo estritos. Sem DI/rota/worker remoto ainda. Nova0043 gerada acrescenta
+duas tabelas e referência nullable/expandeCHECKs; sem backfill/indexativo. Guardas
+compartilhadas conferem a política original e sua retirada inclusive para convites;
+worker legado só trabalha custódiaNULL sem histórico. Novos13/53+família185/865+
+admissãolegada20/86+unit12/46 passaram, revisão independente sem novosachados.
+Aferição na criação, reserva/materialização/cancelamento e UX continuam abertos.
+
 Política de responsabilidade inicial separada em Core `/guardianship`, domínio
 family/guardianship-policy e repositório/serviço próprios. Nova0042 gerada cria
 apenas políticas/revisões/retiradas. Corpo canônico/hash SQL, aprovaçãoFK real,

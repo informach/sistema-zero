@@ -1,3 +1,4 @@
+import type { GrantSource } from '@sistemazero/core/access-rights'
 import {
   ASSURANCE_METHODS,
   ASSURANCE_OUTCOMES,
@@ -803,19 +804,20 @@ export const guardianAuthorities = auth.table(
       .references(() => profiles.id, { onDelete: 'restrict' }),
     userId: uuid('user_id').notNull(),
     method: text('method', {
-      enum: ['legacy_owner_record', 'manual_review', 'invitation_chain'],
+      enum: ['legacy_owner_record', 'manual_review', 'invitation_chain', 'parental_declaration'],
     }).notNull(),
     purpose: text('purpose').notNull(),
     state: text('state', { enum: ['confirmed', 'inconclusive', 'revoked'] }).notNull(),
     policyVersion: text('policy_version').notNull(),
     evidenceRef: uuid('evidence_ref').notNull(),
+    creationDeclarationRef: uuid('creation_declaration_ref'),
     parentAuthorityId: uuid('parent_authority_id'),
     verifiedBy: uuid('verified_by'),
     assessedAt: timestamp('assessed_at', { withTimezone: true }).notNull(),
     expiresAt: timestamp('expires_at', { withTimezone: true }),
     version: integer('version').notNull().default(1),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     unique('guardian_authorities_identity_uq').on(t.id, t.profileId, t.userId),
     unique('guardian_authorities_profile_uq').on(t.id, t.profileId),
     foreignKey({
@@ -823,6 +825,25 @@ export const guardianAuthorities = auth.table(
       columns: [t.parentAuthorityId, t.profileId],
       foreignColumns: [t.id, t.profileId],
     }).onDelete('restrict'),
+    foreignKey({
+      name: 'guardian_authorities_declaration_fk',
+      columns: [t.creationDeclarationRef, t.profileId, t.userId],
+      foreignColumns: [
+        guardianCreationDeclarations.id,
+        guardianCreationDeclarations.profileId,
+        guardianCreationDeclarations.userId,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'guardian_authorities_declaration_ck',
+      sql`
+      (${t.method} = 'parental_declaration' and ${t.creationDeclarationRef} is not null
+        and ${t.evidenceRef} = ${t.creationDeclarationRef}
+        and ${t.purpose} = 'initial_profile_guardianship'
+        and ${t.parentAuthorityId} is null and ${t.verifiedBy} is null)
+      or (${t.method} <> 'parental_declaration' and ${t.creationDeclarationRef} is null)
+    `,
+    ),
     check(
       'guardian_authorities_not_self_ck',
       sql`${t.parentAuthorityId} is null or ${t.parentAuthorityId} <> ${t.id}`,
@@ -830,7 +851,7 @@ export const guardianAuthorities = auth.table(
     index('guardian_authorities_subject_idx').on(t.profileId, t.userId),
     check(
       'guardian_authorities_method_ck',
-      sql`${t.method} in ('legacy_owner_record','manual_review','invitation_chain')`,
+      sql`${t.method} in ('legacy_owner_record','manual_review','invitation_chain','parental_declaration')`,
     ),
     check(
       'guardian_authorities_state_ck',
@@ -864,7 +885,12 @@ export const profileGuardians = auth.table(
     permissions: text('permissions').array().$type<ProfileGuardianPermission[]>().notNull(),
     authorityDecisionRef: uuid('authority_decision_ref').notNull(),
     activationBasis: text('activation_basis', {
-      enum: ['preserved_legacy_owner', 'accepted_invitation', 'verified_transfer'],
+      enum: [
+        'preserved_legacy_owner',
+        'accepted_invitation',
+        'verified_transfer',
+        'accepted_creation_declaration',
+      ],
     }).notNull(),
     acceptedAt: timestamp('accepted_at', { withTimezone: true }),
     startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
@@ -891,11 +917,11 @@ export const profileGuardians = auth.table(
     check('profile_guardians_version_ck', sql`${t.authorizationVersion} > 0`),
     check(
       'profile_guardians_accepted_ck',
-      sql`${t.state} <> 'active' or ${t.activationBasis} <> 'accepted_invitation' or ${t.acceptedAt} is not null`,
+      sql`${t.state} <> 'active' or ${t.activationBasis} not in ('accepted_invitation','accepted_creation_declaration') or ${t.acceptedAt} is not null`,
     ),
     check(
       'profile_guardians_basis_ck',
-      sql`${t.activationBasis} in ('preserved_legacy_owner','accepted_invitation','verified_transfer')`,
+      sql`${t.activationBasis} in ('preserved_legacy_owner','accepted_invitation','verified_transfer','accepted_creation_declaration')`,
     ),
     check('profile_guardians_revoked_ck', sql`${t.state} <> 'revoked' or ${t.endsAt} is not null`),
     check(
@@ -1643,7 +1669,91 @@ export const guardianshipPolicyWithdrawals = auth.table(
   ],
 )
 
+/** Literal acceptance references an immutable, actually reviewed document; no raw identity document. */
+export const guardianCreationDeclarations = auth.table(
+  'guardian_creation_declarations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    familyId: uuid('family_id')
+      .notNull()
+      .references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    userId: uuid('user_id').notNull(),
+    sessionId: uuid('session_id').notNull(),
+    requestId: uuid('request_id').notNull(),
+    policyId: uuid('policy_id').notNull(),
+    policyReviewRef: uuid('policy_review_ref').notNull(),
+    bodySha256: text('body_sha256').notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('guardian_creation_declarations_identity_uq').on(t.id, t.profileId, t.userId),
+    unique('guardian_creation_declarations_profile_uq').on(t.profileId),
+    unique('guardian_creation_declarations_request_uq').on(t.userId, t.requestId),
+    foreignKey({
+      name: 'guardian_creation_declarations_review_fk',
+      columns: [t.policyReviewRef, t.policyId, t.bodySha256],
+      foreignColumns: [
+        guardianshipPolicyReviews.id,
+        guardianshipPolicyReviews.policyId,
+        guardianshipPolicyReviews.bodySha256,
+      ],
+    }).onDelete('restrict'),
+  ],
+)
+
+/** One stable intent reuses the existing admission job; source reservation is a later remote effect. */
+export const profileCreationIntents = auth.table(
+  'profile_creation_intents',
+  {
+    profileId: uuid('profile_id')
+      .primaryKey()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    userId: uuid('user_id').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    familyId: uuid('family_id')
+      .notNull()
+      .references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    familyVersion: integer('family_version').notNull(),
+    authorityRef: uuid('authority_ref').notNull(),
+    sourceKind: text('source_kind').$type<GrantSource['kind']>().notNull(),
+    sourceId: uuid('source_id').notNull(),
+    sourceVersion: integer('source_version').notNull(),
+    allocationId: uuid('allocation_id').notNull(),
+    reservationOperationId: uuid('reservation_operation_id').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('profile_creation_intents_request_uq').on(t.userId, t.requestId),
+    unique('profile_creation_intents_allocation_uq').on(t.allocationId),
+    unique('profile_creation_intents_reservation_uq').on(t.reservationOperationId),
+    foreignKey({
+      name: 'profile_creation_intents_authority_fk',
+      columns: [t.authorityRef, t.profileId, t.userId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    check('profile_creation_intents_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'profile_creation_intents_versions_ck',
+      sql`${t.familyVersion} > 0 and ${t.sourceVersion} > 0`,
+    ),
+    check(
+      'profile_creation_intents_kind_ck',
+      sql`${t.sourceKind} in ('purchase','institution_contract','institution_link','scholarship','manual','legacy','work_continuity')`,
+    ),
+  ],
+)
+
 export const schema = {
+  guardianCreationDeclarations,
+  profileCreationIntents,
   guardianshipPolicies,
   guardianshipPolicyReviews,
   guardianshipPolicyWithdrawals,

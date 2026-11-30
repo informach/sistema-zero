@@ -415,6 +415,22 @@
           "qualification": "Produtor Members registrado com DI real e token de admissão já existente, corpo Core estrito, sem rota Gateway. Mesma trava/contador da alocação; source/family/version/grant atuais, replay sem ressurreição, janela/timeout e rollback integral. Nenhuma migração nova. Reserva de fontes avulsas não concede Jornada. Tipos/SQL remotos do novo SHA e rollout pendentes; consumidor Auth, criação canônica, worker e UX ainda não integrados. Dependência de alocação estritamente necessária à P1-02; P1-03 preservada."
         },
         {
+          "kind": "guardianship_policy_admin_and_local_creation",
+          "runbook": "docs/implantacao/fase-1/responsabilidade-inicial.md",
+          "adminCommit": "644806e7fee58b3480059df5ad1f41c31b5f819f",
+          "browserRun": 46539522881,
+          "browserConclusion": "success",
+          "visualInspection": "rascunho768 e revisão320 inspecionados; fontes e identidade Console preservadas; sem overflow horizontal",
+          "creationSqlPassed": 13,
+          "creationSqlAssertions": 53,
+          "familyRegressionPassed": 185,
+          "familyRegressionAssertions": 865,
+          "legacyAdmissionPassed": 20,
+          "legacyAdmissionAssertions": 86,
+          "failed": 0,
+          "qualification": "Preparação local canônica testada: perfil pending, custódia, aceite literal, guarda limitada, intenção por fonte com IDs estáveis e job/auditoria atômicos. Worker legado cercado com RED/GREEN; convites derivados respeitam retirada. Revisão independente sem novos achados. Migration0043 gerada; tipos/SQL remotos desse novo bloco pendentes. Sem DI/rota pública da criação, política operacional aprovada, ledger etário na criação ou reserva/materialização por fonte. P1-02 permanece aberta."
+        },
+        {
           "kind": "profile_source_reservation_transport_preparation",
           "runbook": "docs/implantacao/fase-1/admissao-por-fonte.md",
           "sqlPassed": 29,
@@ -426,8 +442,8 @@
         }
       ],
       "limitations": [
-        "APIs familiares/convites/cadastro parental ainda não registradas. Autoedição do aluno registrada aditivamente; BFF/UX e ativação continuam pendentes.",
-        "Leitores/reportes, seleção de perfil e financiamento por fontes positivas, exclusão adulta sem apagar perfis, admissão completa, aferição, consentimentos, backfill operacional e interface ainda em construção.",
+        "APIs familiares/convites/cadastro parental ainda não registradas. Autoedição do aluno integrada no Kids e qualificada em navegador0228; ativação familiar continua pendente.",
+        "Área parental integrada, criação/admissão completa por fonte e exclusão adultaV2 continuam em construção. Políticas e avaliação etária administrativas têm DI/UI, mas faltam declaração etária da criação e consumidores. Backfill operacional não ativado.",
         "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
       ]
     },

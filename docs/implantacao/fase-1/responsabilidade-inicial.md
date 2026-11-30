@@ -89,15 +89,52 @@ passou após compartilhar o corpo canônico; Biome23arquivos e sintaxe do navega
 passaram. A revisão independente encontrou a clonagem de prazos fracionários,
 corrigida com prova RED/GREEN em reviews-016. O novo navegador cobre cinco larguras,
 fontes reais, texto literal, CAS, retomada dos três comandos, clonagem de90segundos,
-retirada da substituída sem retirar a vigente e isolamento da lente. Sua execução
-remota e a inspeção das capturas ainda estão pendentes.
+retirada da substituída sem retirar a vigente e isolamento da lente. GitHub
+46539522881 passou no644806e; capturas rascunho768 e revisão320 inspecionadas:
+fontes reais, aparência Console, scroll interno e ausência de overflow horizontal.
+SQL7 remoto46539522792 passou. Tipos de644 ainda em execução na última consulta.
 
-Ainda integrar o texto efetivamente apresentado no cadastro. Depois persistir
-aceite com sessão/ator/perfil/família reais e sua
-referência de política/revisão, acrescentar método/base próprios de guarda,
-registrar a idade declarada separadamente e ligar intenção/worker por fonte.
-O avaliador puro não é autorização recebida do navegador: somente o escritor
-canônico pode usar política realmente publicada e evidência real.
+## Aceite e preparação local da criação
+
+`DrizzleFamilyProfileCreationRepository.prepare` recebe comando Core estrito e
+ator produzido pela sessão real. Revalida SID parental, login recente, conta ativa,
+participação administrativa e versão da família. Pagamento não produz guarda.
+Exige texto/hash/versões realmente publicados e mantém a cerca da publicação
+até o commit. O agregado valida o cadastro; voz e perfil público nascem desligados.
+
+A mesma transação cria perfil pending, custódia familiar, aceite com ator/SID,
+documento/hash/recibo reais, prova própria parental_declaration, guarda limitada
+se suficiente, intenção por fonte/revisão/alocação/operação, job existente e
+auditoria. Regularização registra prova inconclusiva sem guarda. Não há revisão
+humana inventada nem evidência de proprietário legado para uma criança nova.
+
+O nonce conserva perfil e todos os IDs remotos futuros. Payload diferente conflita;
+replay revalida sessão/participação e situação atual, sem reabrir perfil arquivado.
+O recibo descreve preparação e responsabilidade, não licença ou admissão concluída.
+Reserva remota e materialização ainda não são chamadas por esse escritor.
+
+Leitores compartilhados exigem a declaração real, política revisada ainda válida,
+mesmo escopo e prazo. Supersession conserva o aceite anterior; retirada bloqueia
+também convites derivados. Não basta adulterar permissões na linha da guarda.
+O worker legado recusa reivindicar/concluir custódia explícita, impedindo ready
+antes da reserva e aferição próprias. O worker canônico será integrado a seguir.
+
+Migration0043_furry_wrecking_crew gerada pelo CLI: duas tabelas novas, referência
+anulável na prova anterior e expansão de CHECKs. FKs prendem declaração/prova ao
+mesmo perfil/ator e à revisão real. Sem backfill nem índice novo em tabela ativa.
+Preflight readonly23:55UTC confirmou nomes novos livres nos dois ambientes;
+stagingAuth8ad e produçãoAuthd726. Nenhum DDL remoto manual.
+
+SQLnovo13/53, regressão familiar185/865 e admissão legada20/86 passaram; unit12/46.
+RED0/1 reproduziu worker antigo reivindicando perfil canônico; GREEN13/53 com cerca.
+Provas incluem concorrência, rollback integral, sessão/recência atuais, política
+substituída/retirada, convite real derivado e IDs estáveis. Revisão independente
+somente leitura sem achados novos. Tipos/SQL remotos desse bloco ainda pendentes.
+
+Ainda integrar o texto no cadastro, idade declarada separada e worker completo
+de reserva/materialização/cancelamento por fonte. Não há DI/rota pública desse
+escritor nem ativação do cadastro canônico. Aferição e consentimentos continuam
+decisões próprias; a preparação não concede produtos.
 
 Não ativar a criação canônica, backfill ou oferta por essa fundação. A aprovação
 operacional dos textos/procedimentos pertence ao responsável do produto antes

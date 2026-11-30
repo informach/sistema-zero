@@ -9,6 +9,7 @@ import type {
 } from '../../../domain/ports/profile-admission-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
+import { profileHasGuardianHistory } from './guardian-authority-state'
 import { profileAdmissions, profiles, users } from './schema'
 
 // PostgreSQL FOR UPDATE OF accepts a relation alias, never a schema-qualified name.
@@ -77,6 +78,8 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
             eq(claimAdmissions.status, 'pending'),
             eq(profiles.status, 'active'),
             eq(profiles.admissionState, 'pending'),
+            isNull(profiles.custodyKind),
+            sql`not ${profileHasGuardianHistory()}`,
             activeAccountPredicate(),
             eq(claimAdmissions.accountUserId, profiles.accountUserId),
             lte(claimAdmissions.nextAttemptAt, now),
@@ -124,7 +127,7 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
         .where(and(eq(users.id, job.accountUserId), activeAccountPredicate()))
         .for('update')
       const [profile] = await tx
-        .select()
+        .select({ profile: profiles, hasGuardianHistory: profileHasGuardianHistory() })
         .from(profiles)
         .where(eq(profiles.id, job.profileId))
         .for('update')
@@ -136,14 +139,16 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
       if (
         !profile ||
         !current ||
-        profile.accountUserId !== job.accountUserId ||
-        profile.admissionState !== 'pending' ||
+        profile.profile.accountUserId !== job.accountUserId ||
+        profile.profile.admissionState !== 'pending' ||
+        profile.profile.custodyKind !== null ||
+        profile.hasGuardianHistory ||
         current.accountUserId !== job.accountUserId ||
         current.status !== 'pending' ||
         current.leaseId !== job.leaseId
       )
         return 'lost'
-      const ready = account?.status === 'active' && profile.status === 'active'
+      const ready = account?.status === 'active' && profile.profile.status === 'active'
       if (ready) {
         await tx
           .update(profiles)
