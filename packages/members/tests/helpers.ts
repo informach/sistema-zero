@@ -249,7 +249,9 @@ export function buildApp(
   const studioSubmissions = new InMemoryStudioSubmissionRepository(courses)
   courses.onQuizGateChanged = (blockId) => quizAttempts.deleteByBlockId(blockId)
   const ratings = new InMemoryCourseRatingRepository()
-  const certificates = new InMemoryCertificateRepository()
+  const certificates = new InMemoryCertificateRepository(
+    (courseId) => courses.courses.find((c) => c.id === courseId)?.workloadHours,
+  )
   const avatar = new InMemoryAvatarRepository()
   const room = new InMemoryRoomRepository()
   const studioUnlocks = new InMemoryStudioUnlockRepository()
@@ -1022,7 +1024,7 @@ export function buildApp(
         studioSubmissions,
         sectionProgression,
       ),
-      validateCertificate: new ValidateCertificateService(certificates),
+      validateCertificate: new ValidateCertificateService(certificates, courses),
       internalToken: opts.internalToken,
     },
     pintaRecoveryHelp: { teacherThreads, internalToken: opts.internalToken },
@@ -1130,6 +1132,7 @@ export function seedSampleCourse(
     audience,
     sequentialLock,
     videoBeforeActivity: false,
+    workloadHours: 1,
     level,
     track,
     careerSlot,

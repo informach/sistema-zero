@@ -1212,7 +1212,7 @@ export async function createApplication(env: Env): Promise<Application> {
     sectionProgression,
     authGateway ?? undefined,
   )
-  const validateCertificate = new ValidateCertificateService(certificates)
+  const validateCertificate = new ValidateCertificateService(certificates, courses)
   const revokeCertificate = new RevokeCertificateService(certificates, clock)
 
   // Pensa (planejador de jogos — plano + Cartões de Criação + progresso externo)

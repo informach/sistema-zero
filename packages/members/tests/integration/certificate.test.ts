@@ -551,6 +551,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       completedAt: new Date('2026-06-02T12:00:00.000Z'),
       issuedAt: new Date('2026-06-02T12:00:00.000Z'),
       revokedAt: null,
+      workloadHours: null,
     })
     expect(await progress.listCompletedLessonIds(USER, courseId)).not.toContain(lessonId)
 
@@ -580,6 +581,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       completedAt: new Date('2026-06-02T12:00:00.000Z'),
       issuedAt: new Date('2026-06-02T12:00:00.000Z'),
       revokedAt: null,
+      workloadHours: null,
     })
 
     const res = await complete(app, lessonId)
@@ -674,6 +676,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
       completedAt: new Date('2026-06-02T12:00:00.000Z'),
       issuedAt: new Date('2026-06-02T12:00:00.000Z'),
       revokedAt: new Date('2026-06-03T12:00:00.000Z'),
+      workloadHours: null,
     })
 
     const res = await complete(app, lessonId)
@@ -729,6 +732,117 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect((await readJson(download)).error.code).toBe('CERTIFICATE_REVOKED')
     const revoked = await validate(app, certificate.id).then(readJson)
     expect(revoked).toMatchObject({ valid: false, revoked: true, studentName: 'Maria Silva' })
+  })
+
+  test('carga horária: a emissão grava a do curso; mudar o curso depois não muda o certificado', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: USER, courseRef: slug })
+    const course = courses.courses.find((c) => c.id === courseId)
+    if (!course) throw new Error('curso não semeado')
+    course.workloadHours = 8
+    const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId)
+    await complete(app, lessonIds[0])
+    await complete(app, lessonIds[1])
+
+    const { certificate } = await issue(app, lessonId, blockId).then(readJson)
+    expect(certificate.workloadHours).toBe(8)
+
+    course.workloadHours = 20
+    expect((await validate(app, certificate.id).then(readJson)).workloadHours).toBe(8)
+    expect((await issue(app, lessonId, blockId).then(readJson)).certificate.workloadHours).toBe(8)
+  })
+
+  test('carga horária: certificado de antes do campo mostra a carga ATUAL do curso', async () => {
+    const { app, courses, certificates } = buildApp()
+    const { slug, courseId } = seedSampleCourse(courses)
+    const course = courses.courses.find((c) => c.id === courseId)
+    if (!course) throw new Error('curso não semeado')
+    const id = randomUUID()
+    certificates.rows.push({
+      id,
+      userId: USER,
+      accountId: USER,
+      courseId,
+      courseRef: slug,
+      serial: 'SZ-2026-AAAABBBBCCCCDDDD',
+      studentName: 'Maria Silva',
+      courseTitle: 'Curso Demo',
+      completedAt: new Date('2026-06-02T12:00:00.000Z'),
+      issuedAt: new Date('2026-06-02T12:00:00.000Z'),
+      revokedAt: null,
+      workloadHours: null,
+    })
+    expect((await validate(app, id).then(readJson)).workloadHours).toBe(1)
+    course.workloadHours = 15
+    expect((await validate(app, id).then(readJson)).workloadHours).toBe(15)
+  })
+
+  test('validação mostra quem ministrou (a assinatura de ministrante do bloco do curso)', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: USER, courseRef: slug })
+    const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId, {
+      signatures: [
+        { name: 'Helena Oliveira', role: 'company' },
+        {
+          name: 'Vivianne Lima C. Moura',
+          role: 'instructor',
+          credentials: 'Psicóloga Infantil / Neuropsicóloga\n CRP-04/19096 ',
+        },
+      ],
+    })
+    await complete(app, lessonIds[0])
+    await complete(app, lessonIds[1])
+    const { certificate } = await issue(app, lessonId, blockId).then(readJson)
+
+    expect((await validate(app, certificate.id).then(readJson)).instructor).toEqual({
+      name: 'Vivianne Lima C. Moura',
+      credentials: ['Psicóloga Infantil / Neuropsicóloga', 'CRP-04/19096'],
+    })
+  })
+
+  test('validação sem ministrante: assinaturas sem papel não inventam quem ministrou', async () => {
+    const { app, courses, entitlements } = buildApp()
+    const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
+    grantLifetime(entitlements, { userId: USER, courseRef: slug })
+    const { lessonId, blockId } = seedCertificateLesson(courses, courseId, moduleId, {
+      signatures: [{ name: 'Helena Oliveira' }, { name: 'Júlio Felipe' }],
+    })
+    await complete(app, lessonIds[0])
+    await complete(app, lessonIds[1])
+    const { certificate } = await issue(app, lessonId, blockId).then(readJson)
+    expect((await validate(app, certificate.id).then(readJson)).instructor).toBeNull()
+  })
+
+  test('autoria: a formação do ministrante cabe em 2 linhas', async () => {
+    const { app, courses } = buildApp()
+    const { courseId, moduleId } = seedSampleCourse(courses)
+    const lessonId = randomUUID()
+    courses.lessons.push({
+      id: lessonId,
+      moduleId,
+      courseId,
+      slug: 'certificado-formacao',
+      title: 'Certificado',
+      sortOrder: 9,
+      estimatedMinutes: null,
+      isPublished: true,
+    })
+    const tooLong = await createBlock(app, lessonId, {
+      kind: 'certificate',
+      coursePhrase: 'concluiu o curso',
+      signatures: [{ name: 'Vivianne', role: 'instructor', credentials: 'Um\nDois\nTrês' }],
+    } as { kind: string })
+    expect(tooLong.status).toBe(400)
+    const ok = await createBlock(app, lessonId, {
+      kind: 'certificate',
+      coursePhrase: 'concluiu o curso',
+      signatures: [
+        { name: 'Vivianne', role: 'instructor', credentials: 'Psicóloga\nCRP-04/19096' },
+      ],
+    } as { kind: string })
+    expect(ok.status).toBeLessThan(300)
   })
 
   test('id inexistente → valid:false (sem vazar)', async () => {

@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/members
 
+## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0184`)
+
+Pedido da dona: o certificado precisa ser aceito para abater horas (faculdade, trabalho). Régua e
+textos no core (`@sistemazero/core/course/certificate`).
+- **Curso:** `courses.workload_hours smallint NOT NULL DEFAULT 1` + CHECK 1..200 (`Course.workloadHours`,
+  `CourseFields.workloadHours`, DTO `workloadHours` inteiro 1..200 ou `null`). Mesma régua do
+  `videoBeforeActivity`: create sem o campo = 1; PATCH sem o campo (ou `null`) PRESERVA; o serviço
+  recusa fora da faixa (`assertWorkloadHours`, 400). `updateCourse().set`, `createCourse`, `cloneCourseTree`
+  e o `PublicationSourceSchema` (`default(1)`) levam a coluna.
+- **Certificado:** `certificates_issued.workload_hours smallint NULL` + CHECK. Emissão nova grava a do
+  curso (`insertCertificate`). NULL = certificado de antes do campo: as leituras do
+  `DrizzleCertificateRepository` fazem `left join courses` e devolvem a carga ATUAL do curso (decisão
+  da dona: os antigos também passam a mostrar). `CertificateRecord.workloadHours` é o valor resolvido;
+  o falso em memória imita o join pela função do construtor (ligada em `tests/helpers.ts`).
+- **Assinaturas:** `CertificateSignature.role?: 'company' | 'instructor'` e `credentials?` (até 2 linhas,
+  200 caracteres; `assertBlockCoherent` recusa 3 linhas). Declarados no `CertificateSignatureSchema` (sem
+  isso o Elysia descartaria). Sem `role` = só o nome, como sempre.
+- **Validação pública:** `CertificateValidationView.workloadHours` e `instructor: {name, credentials[]} | null`,
+  lido da config VIVA do bloco de certificado do curso (`CourseRepository.findPublishedCertificateBlock`,
+  a primeira aula publicada com o bloco), pela assinatura com `role: 'instructor'`. Views do aluno e do
+  Admin (`CertificateView`, `MemberCertificateView`) ganharam `workloadHours`.
+- Testes: `tests/integration/course-workload.test.ts`, o fim de `tests/integration/certificate.test.ts`,
+  `tests/integration/certificate-manifest-import.test.ts` (papel e formação até a publicação) e, no
+  Postgres, `tests/db/journey-readiness.test.ts` ("a carga horária passa pelo SQL"). DDLs à mão de
+  `tests/db/*` ganharam `workload_hours`.
+
+
 ## Política aceita no resgate de presente (27/11/2026)
 
 `POST /members/webhooks/grant-manual`, `mode: offer` e `useOfferAccessPolicy: true`, aceita

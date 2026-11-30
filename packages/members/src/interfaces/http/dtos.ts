@@ -1,3 +1,9 @@
+import {
+  CERTIFICATE_SIGNATURE_ROLES,
+  MAX_SIGNATURE_CREDENTIALS_CHARS,
+  MAX_WORKLOAD_HOURS,
+  MIN_WORKLOAD_HOURS,
+} from '@sistemazero/core/course/certificate'
 import { COURSE_LEARNERS } from '@sistemazero/core/course/learner'
 import { COURSE_MODALITIES } from '@sistemazero/core/course/modality'
 import { CONTENT_FINGERPRINT_PATTERN } from '@sistemazero/core/creations'
@@ -878,6 +884,11 @@ const CourseBodyProperties = {
   // Vídeo antes da atividade. AUSENTE: create → `false` (padrão DESLIGADO); update →
   // PRESERVA a atual (mesma régua do sequentialLock).
   videoBeforeActivity: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  // Carga horária do certificado, em horas inteiras (1 a 200). AUSENTE: create → 1;
+  // update → PRESERVA a atual (mesma régua do videoBeforeActivity).
+  workloadHours: t.Optional(
+    t.Union([t.Integer({ minimum: MIN_WORKLOAD_HOURS, maximum: MAX_WORKLOAD_HOURS }), t.Null()]),
+  ),
   // Dificuldade. AUSENTE: create → `iniciante`; update → PRESERVA a atual
   // (mesma régua do audience/sequentialLock).
   level: t.Optional(t.Union([COURSE_LEVEL, t.Null()])),
@@ -1251,6 +1262,10 @@ const PintaBlockSchema = t.Object({
 const CertificateSignatureSchema = t.Object({
   imageUrl: t.Optional(t.String({ maxLength: 2000, pattern: HTTP_URL_PATTERN })),
   name: t.Optional(t.String({ maxLength: 120 })),
+  // Assina como (30/11/2026): pela empresa ou como ministrante. Ausente = só o nome.
+  role: t.Optional(t.Union(CERTIFICATE_SIGNATURE_ROLES.map((role) => t.Literal(role)))),
+  // Formação e registro do ministrante (até 2 linhas, conferidas no `assertBlockCoherent`).
+  credentials: t.Optional(t.String({ maxLength: MAX_SIGNATURE_CREDENTIALS_CHARS })),
 })
 const CertificateBlockSchema = t.Object({
   kind: t.Literal('certificate'),

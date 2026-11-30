@@ -227,6 +227,10 @@ export interface ProductAccessView {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /** Assina como: pela empresa ou como ministrante (30/11/2026). Ausente = só o nome. */
+  role?: import('@sistemazero/core/course/certificate').CertificateSignatureRole
+  /** Formação e registro do ministrante (até 2 linhas, separadas por `\n`). */
+  credentials?: string
 }
 
 /** Config de autoria do bloco certificado (espelha CertificateBlock do members). */
@@ -266,6 +270,11 @@ export interface CertificateView {
   completedAt: string
   issuedAt: string
   revokedAt: string | null
+  /**
+   * Carga horária em horas inteiras (30/11/2026). Opcional: um members anterior ao campo não manda,
+   * e o PDF sai sem a carga.
+   */
+  workloadHours?: number | null
 }
 
 /** Resposta da emissão: registro + config do bloco. */
@@ -293,6 +302,10 @@ export interface CertificateValidationView {
   issuedAt: string | null
   revokedAt: string | null
   serial: string | null
+  /** Carga horária em horas inteiras (30/11/2026; opcional: members anterior não manda). */
+  workloadHours?: number | null
+  /** Quem ministrou (assinatura de ministrante do bloco do certificado), se houver. */
+  instructor?: { name: string; credentials: string[] } | null
 }
 
 /** Item de `GET /members/courses` → `{ courses: MyCourseView[] }`. */

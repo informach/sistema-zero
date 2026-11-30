@@ -1,4 +1,5 @@
 import { type CommerceBlock, CommerceBlockSchema } from '@sistemazero/core/commerce'
+import { isCertificateSignatureRole } from '@sistemazero/core/course/certificate'
 import type { Project } from '@sistemazero/studio'
 import type {
   AudioBlock,
@@ -233,7 +234,9 @@ function isCertificateBlock(value: unknown): value is CertificateBlock {
         (signature) =>
           isRecord(signature) &&
           optionalString(signature, 'imageUrl') &&
-          optionalString(signature, 'name'),
+          optionalString(signature, 'name') &&
+          optionalString(signature, 'credentials') &&
+          (signature.role === undefined || isCertificateSignatureRole(signature.role)),
       ))
   )
 }

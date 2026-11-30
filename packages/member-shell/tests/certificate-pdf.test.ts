@@ -216,21 +216,133 @@ describe('renderCertificatePdf', () => {
 })
 
 /**
+ * O que o certificado precisa para ser aceito no abatimento de horas (30/11/2026, decisão da
+ * dona): carga horária na linha da data, o nome do curso em negrito, a empresa (razão social e
+ * CNPJ) embaixo da assinatura da empresa e a formação embaixo da do ministrante.
+ */
+describe('carga horária, empresa e ministrante (v3)', () => {
+  const SIGNATURES = [
+    { name: 'Helena Oliveira', role: 'company' as const },
+    {
+      name: 'Vivianne Lima C. Moura',
+      role: 'instructor' as const,
+      credentials: 'Psicóloga Infantil / Neuropsicóloga\nCRP-04/19096',
+    },
+  ]
+
+  async function comImagemBase(config: Record<string, unknown>, workloadHours?: number | null) {
+    const webp = await sharp({
+      create: { width: 1600, height: 1131, channels: 4, background: '#ffffff' },
+    })
+      .webp()
+      .toBuffer()
+    const originalFetch = globalThis.fetch
+    globalThis.fetch = mock(
+      async () => new Response(new Uint8Array(webp), { headers: { 'content-type': 'image/webp' } }),
+    ) as unknown as typeof fetch
+    try {
+      return textoDesenhado(
+        await renderCertificatePdf({
+          certificate: { ...CERT, workloadHours },
+          config: { baseImageUrl: 'https://cdn.sistemazero.test/certificado.webp', ...config },
+          verifyUrl: '',
+        }),
+      )
+    } finally {
+      globalThis.fetch = originalFetch
+    }
+  }
+
+  test('com imagem base: a carga na linha da data, a empresa e o ministrante embaixo dos nomes', async () => {
+    const texto = await comImagemBase(
+      { coursePhrase: 'concluiu o curso Curso de Lógica', signatures: SIGNATURES },
+      2,
+    )
+    expect(texto).toContain(hex('Concluído em 22/06/2026 · Carga horária de 2 horas'))
+    expect(texto).toContain(hex('Pela Informach'))
+    expect(texto).toContain(hex('CNPJ 43.588.758/0001-03'))
+    expect(texto).toContain(hex('Ministrante · Psicóloga Infantil / Neuropsicóloga'))
+    expect(texto).toContain(hex('CRP-04/19096'))
+    // O nome do curso sai num pedaço à parte (em negrito), separado de "concluiu o curso ".
+    expect(texto).toContain(hex('concluiu o curso '))
+    expect(texto).toContain(hex('Curso de Lógica'))
+    expect(texto).not.toContain(hex('concluiu o curso Curso de L'))
+  })
+
+  test('1 hora no singular; sem carga, a linha da data fica como antes', async () => {
+    expect(await comImagemBase({}, 1)).toContain(hex('Carga horária de 1 hora'))
+    const sem = await comImagemBase({}, null)
+    expect(sem).toContain(hex('Concluído em 22/06/2026'))
+    expect(sem).not.toContain(hex('Carga hor'))
+  })
+
+  test('assinatura sem papel continua só com o nome (o certificado de sempre)', async () => {
+    const texto = await comImagemBase({ signatures: [{ name: 'Helena Oliveira' }] }, 2)
+    expect(texto).toContain(hex('Helena Oliveira'))
+    expect(texto).not.toContain(hex('Pela Informach'))
+    expect(texto).not.toContain(hex('Ministrante'))
+  })
+
+  test('sem imagem base: carga na linha do "Emitido em" e a empresa embaixo do nome', async () => {
+    const texto = textoDesenhado(
+      await renderCertificatePdf({
+        certificate: { ...CERT, workloadHours: 4 },
+        config: { signatures: [{ name: 'Helena Oliveira', role: 'company' }] },
+        verifyUrl: '',
+      }),
+    )
+    expect(texto).toContain(hex('Emitido em 22/06/2026 · Carga horária de 4 horas'))
+    expect(texto).toContain(hex('Pela Informach'))
+    expect(texto).toContain(hex('CNPJ 43.588.758/0001-03'))
+  })
+
+  test('a frase do curso em pedaços: o nome do curso em negrito, a frase inteira sem ele', async () => {
+    const { coursePhraseParts, completionLine } = await import('../src/server/certificate-pdf')
+    expect(coursePhraseParts('concluiu o curso Lógica', 'Lógica')).toEqual([
+      { text: 'concluiu o curso ', bold: false },
+      { text: 'Lógica', bold: true },
+    ])
+    expect(coursePhraseParts('completou a trilha', 'Lógica')).toEqual([
+      { text: 'completou a trilha', bold: false },
+    ])
+    expect(completionLine('2026-06-23T00:00:00.000Z', 12)).toBe(
+      'Concluído em 22/06/2026 · Carga horária de 12 horas',
+    )
+    expect(completionLine('2026-06-23T00:00:00.000Z')).toBe('Concluído em 22/06/2026')
+  })
+})
+
+/**
  * O PDF emitido fica guardado no R2 e todo download serve o guardado. Sem a versão do desenho na
  * chave, o conserto do "concluiu" duplicado (06/10/2026) só valia para emissões novas: quem já
  * tinha o certificado baixava o PDF velho para sempre.
  */
 describe('a chave do PDF guardado leva a versão do desenho', () => {
-  test('certificates/<id>.v<versão>.pdf, e a versão já passou da 1 (a chave sem versão)', async () => {
+  test('certificates/<id>.v<versão>.<impressão>.pdf, e a versão já passou da 2 (30/11/2026)', async () => {
     const { CERTIFICATE_LAYOUT_VERSION, certificatePdfKey } = await import(
       '../src/routes/certificate'
     )
-    expect(CERTIFICATE_LAYOUT_VERSION).toBeGreaterThanOrEqual(2)
-    expect(certificatePdfKey(CERT.id)).toBe(
-      `certificates/${CERT.id}.v${CERTIFICATE_LAYOUT_VERSION}.pdf`,
+    expect(CERTIFICATE_LAYOUT_VERSION).toBeGreaterThanOrEqual(3)
+    const key = certificatePdfKey(CERT.id, { workloadHours: 2, config: {} })
+    expect(key).toMatch(
+      new RegExp(`^certificates/${CERT.id}\\.v${CERTIFICATE_LAYOUT_VERSION}\\.[0-9a-f]{16}\\.pdf$`),
     )
-    // A chave da v1 era esta: o PDF dela não pode voltar a ser servido.
-    expect(certificatePdfKey(CERT.id)).not.toBe(`certificates/${CERT.id}.pdf`)
+    // As chaves da v1 e da v2 não podem voltar a ser servidas.
+    expect(key).not.toBe(`certificates/${CERT.id}.pdf`)
+    expect(key).not.toBe(`certificates/${CERT.id}.v2.pdf`)
+  })
+
+  test('a carga horária e a config do bloco mudam a chave (o PDF guardado é refeito)', async () => {
+    const { certificatePdfKey } = await import('../src/routes/certificate')
+    const base = certificatePdfKey(CERT.id, { workloadHours: 2, config: {} })
+    expect(certificatePdfKey(CERT.id, { workloadHours: 2, config: {} })).toBe(base)
+    expect(certificatePdfKey(CERT.id, { workloadHours: 3, config: {} })).not.toBe(base)
+    expect(
+      certificatePdfKey(CERT.id, {
+        workloadHours: 2,
+        config: { signatures: [{ name: 'Vivianne', role: 'instructor' }] },
+      }),
+    ).not.toBe(base)
   })
 
   test('a rota monta, guarda e serve o PDF NA chave da versão; o da v1 nunca é lido', async () => {
@@ -278,13 +390,15 @@ describe('a chave do PDF guardado leva a versão do desenho', () => {
     expect(primeira.status).toBe(200)
     const pdf = new Uint8Array(await primeira.arrayBuffer())
     expect(pdfHeader(pdf)).toBe('%PDF-')
-    expect(guardado.has(certificatePdfKey(CERT.id))).toBe(true)
+    const key = certificatePdfKey(CERT.id, { config: {} })
+    expect(guardado.has(key)).toBe(true)
 
     // O segundo download serve o guardado, da MESMA chave versionada.
     const segunda = await routes.certificateIssue.POST(new Request('http://x/c'), ctx)
     expect(new Uint8Array(await segunda.arrayBuffer())).toEqual(pdf)
-    expect(lidas).toEqual([certificatePdfKey(CERT.id), certificatePdfKey(CERT.id)])
+    expect(lidas).toEqual([key, key])
     expect(lidas).not.toContain(`certificates/${CERT.id}.pdf`)
+    expect(lidas).not.toContain(`certificates/${CERT.id}.v2.pdf`)
     expect(emissoes).toBe(2)
   })
 })
