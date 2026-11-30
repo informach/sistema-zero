@@ -2,14 +2,18 @@ import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { isLearningManifest, manifestoParaDestino } from '@sistemazero/core/learning'
-import { draftRequest, readDraft } from '../draft-authoring-helpers'
-import { buildApp, seedSampleCourse } from '../helpers'
-import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { importedLearningId } from '../../src/domain/learning/learning-import'
+import { draftRequest, readDraft } from '../draft-authoring-helpers'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
+import { buildApp, seedSampleCourse } from '../helpers'
 
 let models: ReturnType<typeof createPintaModelAuthoringFixture>
-beforeAll(() => { models = createPintaModelAuthoringFixture() })
-afterAll(() => { models.close() })
+beforeAll(() => {
+  models = createPintaModelAuthoringFixture()
+})
+afterAll(() => {
+  models.close()
+})
 
 // O extra do Faísca "Meu primeiro desenho no Pinta": o desenho do bloco de Pinta preenche a vaga
 // `minha-chave`, e o bloco de Estúdio da mesma aula a importa (etapa 8 do design das vagas de arte).
@@ -33,7 +37,10 @@ for (const audience of ['kids', 'adult'] as const)
     for (const block of document.blocks) {
       if (!('content' in block) || block.content.kind !== 'pinta') continue
       const authoredModel = await models.publish(
-        env.app, lessonId, { content: block.content, draftOnly: true }, {},
+        env.app,
+        lessonId,
+        { content: block.content, draftOnly: true },
+        {},
         importedLearningId(lessonId, 'block', block.key),
       )
       expect(authoredModel.status, await authoredModel.text()).toBe(200)

@@ -28,12 +28,16 @@ import {
   publishDraft,
   readDraft,
 } from '../draft-authoring-helpers'
-import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
+import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 let models: ReturnType<typeof createPintaModelAuthoringFixture>
-beforeAll(() => { models = createPintaModelAuthoringFixture() })
-afterAll(() => { models.close() })
+beforeAll(() => {
+  models = createPintaModelAuthoringFixture()
+})
+afterAll(() => {
+  models.close()
+})
 
 const USER = '11111111-1111-1111-1111-111111111111'
 const OTHER = '22222222-2222-2222-2222-222222222222'
@@ -371,7 +375,10 @@ describe('learning activities and sections', () => {
               purpose: 'experiment',
               initialAsset: pintaAssetToWire(createLessonAsset('pixel-sprite', 32, 'Experimento')),
             }
-      const publishExperiment = (candidate: typeof experiment & { chain?: string }, blockId?: string) =>
+      const publishExperiment = (
+        candidate: typeof experiment & { chain?: string },
+        blockId?: string,
+      ) =>
         kind === 'pinta'
           ? models.publish(ctx.app, ctx.lessonId, { content: candidate }, {}, blockId)
           : publishBlock(ctx.app, ctx.lessonId, { content: candidate }, {}, blockId)
@@ -382,16 +389,8 @@ describe('learning activities and sections', () => {
         (await readDraft(ctx.app, ctx.lessonId)).document.blocks.find((b) => b.id === id)?.content
           .purpose,
       ).toBe('experiment')
-      expect(
-        (
-          await publishExperiment({ ...experiment, chain: 'principal' })
-        ).status,
-      ).toBe(400)
-      expect(
-        (
-          await publishExperiment({ ...experiment, purpose: 'unknown' })
-        ).status,
-      ).toBe(400)
+      expect((await publishExperiment({ ...experiment, chain: 'principal' })).status).toBe(400)
+      expect((await publishExperiment({ ...experiment, purpose: 'unknown' })).status).toBe(400)
       // The unchanged discovery keeps its revision when another block is published.
       const learningBlock = ctx.courses.blocks.find((b) => b.id === ctx.blockId)
       if (!learningBlock) throw new Error('Missing activity')
