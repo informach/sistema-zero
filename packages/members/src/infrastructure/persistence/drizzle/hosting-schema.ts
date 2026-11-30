@@ -38,6 +38,7 @@ export const studioPublicationBindings = members.table(
   (t) => [
     primaryKey({ columns: [t.publicationId, t.revision] }),
     unique('studio_publication_receipt_uq').on(t.receiptId),
+    unique('studio_publication_owner_version_uq').on(t.publicationId, t.ownershipVersion),
     strictCheck('studio_publication_binding_version', version(sql`${t.ownershipVersion}`)),
     strictCheck(
       'studio_publication_binding_revision',

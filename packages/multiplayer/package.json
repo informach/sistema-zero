@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "bun --no-env-file ../../scripts/multiplayer/test-database.ts -- bun test packages/multiplayer/tests",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json --noEmit",
     "qualify": "bun --no-env-file ../../scripts/multiplayer/qualify.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "bun --no-env-file src/infrastructure/persistence/drizzle/migrate-cli.ts"

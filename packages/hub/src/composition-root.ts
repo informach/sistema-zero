@@ -45,6 +45,7 @@ import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle
 import { DrizzleShowcaseDeliveryRepository } from './infrastructure/persistence/drizzle/showcase-delivery.repository'
 import { DrizzleStudioCleanupRepository } from './infrastructure/persistence/drizzle/studio-cleanup.repository'
 import { DrizzleStudioEventRepository } from './infrastructure/persistence/drizzle/studio-event.repository'
+import { DrizzleStudioPublicationProofRepository } from './infrastructure/persistence/drizzle/studio-publication-proof.repository'
 import { DrizzleStudioReservationCleanupRepository } from './infrastructure/persistence/drizzle/studio-reservation-cleanup.repository'
 import { DrizzleThreadRepository } from './infrastructure/persistence/drizzle/thread.repository'
 import { DrizzleUserDataPurgeRepository } from './infrastructure/persistence/drizzle/user-data-purge.repository'
@@ -296,6 +297,7 @@ export async function createApplication(env: Env): Promise<Application> {
     // S2S direto members→hub (HMAC — report dos pais). NUNCA expor no gateway.
     internal: {
       showcase: showcaseService,
+      publicationProofs: new DrizzleStudioPublicationProofRepository(db),
       webhookSecret: env.GATEWAY_HMAC_SECRET,
       toleranceSeconds: env.HMAC_TOLERANCE_SECONDS,
     },

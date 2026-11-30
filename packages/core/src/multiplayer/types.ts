@@ -1,5 +1,7 @@
 import type { MultiplayerErrorCode } from './errors'
 
+export type { PublicationBinding, PublicationSpace } from './publication-binding'
+
 export const MULTIPLAYER_ENGINE_LANGUAGES = {
   'game-2d': 'javascript',
   'game-2d-advanced': 'javascript',

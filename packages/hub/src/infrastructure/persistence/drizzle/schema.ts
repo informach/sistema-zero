@@ -607,6 +607,8 @@ export const studioPublicationReservations = hub.table(
     playId: text('play_id').notNull(),
     authorId: uuid('author_id').notNull(),
     accountId: uuid('account_id'),
+    // Expansion only: NULL means the historical identity kind was never attested.
+    authorIdentity: text('author_identity', { enum: ['profile', 'account'] }),
     audience: audienceEnum('audience').notNull(),
     context: text('context'),
     semanticHash: text('semantic_hash'),
@@ -618,6 +620,11 @@ export const studioPublicationReservations = hub.table(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
+    check(
+      'studio_reservation_author_identity_ck',
+      sql`${t.authorIdentity} is null or ${t.authorIdentity} in ('profile','account')`,
+    ),
+    index('studio_reservations_inventory_idx').on(t.playId, t.audience, t.id),
     uniqueIndex('studio_reservations_scope_uq').on(t.scopeKey),
     uniqueIndex('studio_reservations_idempotency_uq').on(t.idempotencyKey),
     // Legacy threads may share IDs and do not attest artifact ownership.

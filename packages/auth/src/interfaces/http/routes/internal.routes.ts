@@ -16,6 +16,7 @@ import {
   WriteAuditBody,
 } from '../dtos'
 import { requireInternalToken } from '../internal-auth'
+import { profileOwnershipRoutes } from './profile-ownership.routes'
 
 export interface InternalRoutesDeps {
   /**
@@ -112,27 +113,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
           ]),
         },
       )
-      .post(
-        '/profiles/ownership',
-        async ({ body, headers, set }) => {
-          requireInternalToken(headers, deps.internalToken)
-          set.headers['cache-control'] = 'private, no-store'
-          const [account] = await deps.users.listByIds([body.accountId])
-          if (account?.status !== 'active') return { valid: false }
-          if (body.profileId === null) return { valid: true, name: account.firstName }
-          const [profile] = await deps.profiles.listActiveByIds([body.profileId])
-          if (!profile || profile.accountUserId !== account.id) return { valid: false }
-          // `name` segue o nome público (as oficinas); `fullName` é o nome que os pais cadastraram
-          // (lote 14: a inscrição pelo código mostra a criança pelo nome na autorização).
-          return { valid: true, name: profile.displayName, fullName: profile.name }
-        },
-        {
-          body: t.Object({
-            accountId: t.String({ format: 'uuid' }),
-            profileId: t.Union([t.String({ format: 'uuid' }), t.Null()]),
-          }),
-        },
-      )
+      .use(profileOwnershipRoutes(deps))
       // Lote 19 (Famílias e Escolas, contrato `lote-19-area.md`, seção 7): a idade em anos de cada
       // perfil, para a área da instituição (as listas e a ficha). Só o consumidor `institutions`
       // alcança na borda. Lê pela PK (`listActiveByIds`, a mesma do `/ownership`); a idade é

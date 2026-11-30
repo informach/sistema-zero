@@ -286,6 +286,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
           if (
             saved.authorId !== captured.authorId ||
             (saved.accountId !== null && saved.accountId !== captured.accountId) ||
+            (saved.authorIdentity !== null && saved.authorIdentity !== captured.authorIdentity) ||
             saved.audience !== captured.audience
           )
             throw new PostingNotAllowedError('Reserva pertence a outro autor')
@@ -372,6 +373,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
           playId,
           authorId: captured.authorId,
           accountId: captured.accountId,
+          authorIdentity: captured.authorIdentity ?? null,
           audience: captured.audience,
           context: captured.context,
           semanticHash: captured.semanticHash,
@@ -411,6 +413,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
         !saved ||
         saved.authorId !== captured.authorId ||
         saved.accountId !== captured.accountId ||
+        (saved.authorIdentity !== null && saved.authorIdentity !== captured.authorIdentity) ||
         saved.audience !== captured.audience
       )
         throw new PostingNotAllowedError('Reserva inválida')

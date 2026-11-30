@@ -252,6 +252,7 @@ export class ShowcaseService {
       id: this.newId(),
       authorId: actor.userId,
       accountId: actor.accountId,
+      authorIdentity: actor.identityKind ?? 'account',
       audience,
       context,
       scopeKey: createHash('sha256')

@@ -1,0 +1,1 @@
+ALTER TABLE "members"."studio_publication_bindings" ADD CONSTRAINT "studio_publication_owner_version_uq" UNIQUE("publication_id","ownership_version");

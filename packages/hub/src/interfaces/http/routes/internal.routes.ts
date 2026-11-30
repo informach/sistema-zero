@@ -1,6 +1,7 @@
 import { PayloadTooLargeError } from '@sistemazero/core/http'
 import { Elysia } from 'elysia'
 import type { ShowcaseService } from '../../../application/showcase/showcase.service'
+import type { StudioPublicationProofRepository } from '../../../domain/ports/studio-reservation-repository.port'
 import { ValidationError } from '../../../domain/shared/errors'
 import {
   ActivityByAuthorsBody,
@@ -8,11 +9,13 @@ import {
   PlayCheckBody,
   ShowcaseByAuthorBody,
   ShowcaseByAuthorsBody,
+  StudioPublicationProvenanceBody,
 } from '../dtos'
 import { getRawBody, isOversizeBody } from '../raw-body'
 import { assertWebhookSignature } from '../webhook-auth'
 
 export interface InternalRoutesDeps {
+  publicationProofs?: StudioPublicationProofRepository
   showcase: ShowcaseService
   webhookSecret: string
   toleranceSeconds: number
@@ -56,6 +59,18 @@ export function internalRoutes(deps: InternalRoutesDeps) {
 
   return new Elysia({ prefix: '/hub/internal' })
     .onTransform(verify)
+    .post(
+      '/studio-publication-provenance',
+      async ({ body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.publicationProofs) {
+          set.status = 503
+          return { error: { code: 'SERVICE_UNAVAILABLE' } }
+        }
+        return deps.publicationProofs.readProvenance(body.publicationId, body.audience)
+      },
+      { body: StudioPublicationProvenanceBody },
+    )
     .post(
       '/adult-community-access',
       async ({ body }) => ({

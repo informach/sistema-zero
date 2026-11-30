@@ -4,6 +4,7 @@ import type {
   AuthGateway,
   ProfileIdentity,
 } from '../../domain/ports/auth-gateway.port'
+import { requestProfileOwnership } from './auth-profile-ownership.gateway'
 
 export interface AuthHttpGatewayOptions {
   /** Base do auth (ex.: http://auth.railway.internal:3002). Sem `/auth`. */
@@ -85,15 +86,11 @@ export function createAuthHttpGateway(opts: AuthHttpGatewayOptions): AuthGateway
       return { fullName: body.fullName, confirmed: body.confirmed }
     },
     async verifyProfileOwnership(accountId, profileId) {
-      const res = await doFetch(`${base}/auth/internal/profiles/ownership`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ accountId, profileId }),
-        signal: AbortSignal.timeout(timeoutMs),
-      })
-      if (!res.ok) throw new Error(`auth profile ownership respondeu ${res.status}`)
-      const body = (await res.json()) as Record<string, unknown>
-      return body.valid === true
+      return requestProfileOwnership(
+        { baseUrl: base, internalToken: opts.internalToken, fetchImpl: doFetch, timeoutMs },
+        accountId,
+        profileId,
+      )
     },
     async getAccountIdentities(ids: string[]): Promise<AccountIdentity[]> {
       if (ids.length === 0) return []

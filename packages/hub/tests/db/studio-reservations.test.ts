@@ -132,6 +132,80 @@ describe.skipIf(!databaseUrl)('Studio reservations in PostgreSQL', () => {
     }
     return { input, candidate }
   }
+  test('new reservations attest the identity kind and reject a different kind on retry', async () => {
+    const { input, candidate } = await fixture()
+    input.authorIdentity = 'profile'
+    const prepared = await repository.prepareStudioPublication(input)
+    if (prepared.state !== 'reserved') throw new Error('Expected a new reservation')
+    const rows = await connection.db
+      .select()
+      .from(studioPublicationReservations)
+      .where(eq(studioPublicationReservations.id, prepared.reservationId))
+    expect(rows[0]?.authorIdentity).toBe('profile')
+    const denied = async (operation: Promise<unknown>) => {
+      try {
+        await operation
+      } catch (error) {
+        if (!(error instanceof PostingNotAllowedError)) throw error
+        return error.code
+      }
+      throw new Error('A reserva aceitou trocar a espécie de identidade.')
+    }
+    expect(
+      await denied(repository.prepareStudioPublication({ ...input, authorIdentity: 'account' })),
+    ).toBe('POSTING_NOT_ALLOWED')
+    candidate.playId = prepared.playId
+    expect(
+      await denied(
+        repository.finalizeStudioPublication(
+          prepared.reservationId,
+          { ...input, authorIdentity: 'account' },
+          candidate,
+        ),
+      ),
+    ).toBe('POSTING_NOT_ALLOWED')
+    expect(
+      await connection.db.select().from(threads).where(eq(threads.authorId, input.authorId)),
+    ).toHaveLength(0)
+  })
+  test('a duplicate reservation ID is a domain conflict and preserves the earlier owner', async () => {
+    const first = await fixture(),
+      second = await fixture()
+    await repository.prepareStudioPublication(first.input)
+    let rejected = false
+    try {
+      await repository.prepareStudioPublication({ ...second.input, id: first.input.id })
+    } catch (error) {
+      if (!(error instanceof ConcurrencyConflictError)) throw error
+      rejected = true
+    }
+    expect(rejected).toBe(true)
+    const rows = await connection.db
+      .select()
+      .from(studioPublicationReservations)
+      .where(eq(studioPublicationReservations.id, first.input.id))
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.authorId).toBe(first.input.authorId)
+    expect(rows[0]?.accountId).toBe(first.input.accountId)
+  })
+  test('a legacy reservation remains unresolved after retry and finalization', async () => {
+    const { input, candidate } = await fixture()
+    const prepared = await repository.prepareStudioPublication(input)
+    if (prepared.state !== 'reserved') throw new Error('Expected a new reservation')
+    await repository.prepareStudioPublication({ ...input, authorIdentity: 'profile' })
+    candidate.playId = prepared.playId
+    await repository.finalizeStudioPublication(
+      prepared.reservationId,
+      { ...input, authorIdentity: 'profile' },
+      candidate,
+    )
+    const rows = await connection.db
+      .select()
+      .from(studioPublicationReservations)
+      .where(eq(studioPublicationReservations.id, prepared.reservationId))
+    expect(rows[0]?.authorIdentity).toBeNull()
+    expect(rows[0]?.accountId).toBe(input.accountId)
+  })
   test('parallel prepare and finalize are one canonical ID, thread and typed event; lost ACK is inert', async () => {
     const { input, candidate } = await fixture()
     const [first, second] = await Promise.all([

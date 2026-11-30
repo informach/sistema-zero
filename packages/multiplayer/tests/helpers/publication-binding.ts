@@ -1,0 +1,97 @@
+import { createHash } from 'node:crypto'
+import { studioPublicationOwnerMaterial } from '@sistemazero/core/multiplayer'
+import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import { createStudioOwnershipRig } from '../../../auth/tests/helpers/studio-ownership'
+import { createHubProvenanceRig } from '../../../hub/tests/helpers/studio-provenance'
+import { PublicationBindingService } from '../../../members/src/application/studio/publication-binding.service'
+import { StudioProfileOwnershipGateway } from '../../../members/src/infrastructure/gateways/auth-profile-ownership.gateway'
+import { StudioPublicationProofGateway } from '../../../members/src/infrastructure/gateways/studio-publication-proof.gateway'
+import { StudioRevisionProofGateway } from '../../../members/src/infrastructure/gateways/studio-revision-proof.gateway'
+import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
+import { DrizzleStudioPublicationBindingRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-publication-binding.repository'
+import { createMultiplayerPublicationRig } from '../../../studio-runtime/tests/helpers/multiplayer-publication'
+import { applyMembersHistory } from './members-history'
+import { createMultiplayerRig } from './rig'
+
+export const publicationOwnerHash = (authorId: string, accountId: string) =>
+  createHash('sha256').update(studioPublicationOwnerMaterial(authorId, accountId)).digest('hex')
+
+/** Actual SQL owners, actual identity/Hub HTTP and the production Worker in native workerd/R2. */
+export async function createPublicationBindingRig() {
+  const closers: Array<() => Promise<void>> = []
+  let disposed = false
+  const dispose = async () => {
+    if (disposed) return
+    disposed = true
+    const results = await Promise.allSettled(
+      closers
+        .slice()
+        .reverse()
+        .map((close) => close()),
+    )
+    const errors = results
+      .filter((r): r is PromiseRejectedResult => r.status === 'rejected')
+      .map((r) => r.reason)
+    if (errors.length) throw new AggregateError(errors, 'Falha ao descartar o rig de autoria.')
+  }
+  try {
+    const environment = assertDisposableEnvironment(process.env),
+      master = await createMultiplayerRig()
+    closers.push(() => master.dispose())
+    await applyMembersHistory(master.db.sql)
+    const auth = await createStudioOwnershipRig()
+    closers.push(() => auth.dispose())
+    const hub = await createHubProvenanceRig()
+    closers.push(() => hub.dispose())
+    const runtime = await createMultiplayerPublicationRig()
+    closers.push(() => runtime.dispose())
+    const authNode = await auth.listen(),
+      hubNode = await hub.listen()
+    const connections = [
+      createDbConnection(environment.databaseUrl, { max: 3 }),
+      createDbConnection(environment.databaseUrl, { max: 3 }),
+    ]
+    for (const connection of connections) closers.push(() => connection.close())
+    const authorities = {
+      source: new StudioPublicationProofGateway({ baseUrl: hubNode.url, secret: hubNode.secret }),
+      revisions: new StudioRevisionProofGateway({ baseUrl: runtime.url, token: runtime.token }),
+      profiles: new StudioProfileOwnershipGateway({
+        baseUrl: authNode.url,
+        internalToken: authNode.token,
+      }),
+    }
+    const services = connections.map(
+      (connection) =>
+        new PublicationBindingService({
+          ...authorities,
+          bindings: new DrizzleStudioPublicationBindingRepository(connection.db),
+        }),
+    )
+    return {
+      sql: master.db.sql,
+      auth,
+      hub,
+      runtime,
+      services,
+      authorities,
+      dispose,
+      async publishOwnedFixture() {
+        const publication = await hub.publishFixture()
+        await auth.seedIdentity(publication.input.accountId, publication.input.authorId)
+        const ownerHash = publicationOwnerHash(
+          publication.input.authorId,
+          publication.input.accountId,
+        )
+        const state = await runtime.promote({ publicationId: publication.publicationId, ownerHash })
+        return { publication, ownerHash, state }
+      },
+    }
+  } catch (error) {
+    try {
+      await dispose()
+    } catch (cleanup) {
+      throw new AggregateError([error, cleanup], 'Falha ao preparar e descartar o rig de autoria.')
+    }
+    throw error
+  }
+}

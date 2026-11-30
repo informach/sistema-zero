@@ -19,6 +19,25 @@ export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } fro
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
+export type {
+  PublicationBinding,
+  PublicationBindingCandidate,
+  PublicationSpace,
+} from './publication-binding'
+export {
+  PublicationBindingCandidateSchema,
+  PublicationBindingSchema,
+  PublicationSpaceSchema,
+  studioPublicationOwnerMaterial,
+} from './publication-binding'
+export type {
+  StudioPublicationProvenance,
+  StudioPublicationProvenanceReply,
+} from './publication-provenance'
+export {
+  StudioPublicationProvenanceReplySchema,
+  StudioPublicationProvenanceSchema,
+} from './publication-provenance'
 export type * from './rule-bindings.generated'
 export {
   KERNEL_ABI,

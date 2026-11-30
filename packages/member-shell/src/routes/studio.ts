@@ -1000,6 +1000,7 @@ export function createStudioRoutes(deps: {
             snapshotHash,
             context: { kind: 'lesson', lessonId, blockId },
           }),
+          sess.activeProfile ? 'profile' : 'account',
         )
       } catch (error) {
         return publicationError(error)
@@ -1398,6 +1399,7 @@ export function createStudioRoutes(deps: {
             snapshotHash,
             context,
           }),
+          sess.activeProfile ? 'profile' : 'account',
         )
       } catch (error) {
         return publicationError(error)

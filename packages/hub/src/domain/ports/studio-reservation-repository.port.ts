@@ -1,4 +1,12 @@
+import type { StudioPublicationProvenanceReply } from '@sistemazero/core/multiplayer'
 import type { Thread } from '../thread/thread'
+
+export interface StudioPublicationProofRepository {
+  readProvenance(
+    publicationId: string,
+    audience: 'kids' | 'adult',
+  ): Promise<StudioPublicationProvenanceReply>
+}
 
 export interface StudioReservationInput {
   id: string
@@ -6,6 +14,8 @@ export interface StudioReservationInput {
   idempotencyKey: string
   authorId: string
   accountId: string
+  /** Omitted only by legacy callers. Never infer a historical author's kind from its UUID. */
+  authorIdentity?: 'profile' | 'account'
   audience: 'kids' | 'adult'
   context: string
   semanticHash: string

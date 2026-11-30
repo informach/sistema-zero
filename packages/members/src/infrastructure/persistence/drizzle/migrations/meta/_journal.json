@@ -1275,6 +1275,13 @@
       "when": 1796018357295,
       "tag": "0181_studio_hosting_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 182,
+      "version": "7",
+      "when": 1796021590293,
+      "tag": "0182_studio_publication_binding_versions",
+      "breakpoints": true
     }
   ]
 }

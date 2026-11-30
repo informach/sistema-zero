@@ -2,6 +2,7 @@ import 'server-only'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
 import { readJsonBodyWithLimit } from '@sistemazero/core/http'
+import { studioPublicationOwnerMaterial } from '@sistemazero/core/multiplayer'
 import {
   isStudioClassicPublication,
   isStudioProjectId,
@@ -128,7 +129,7 @@ export async function prepareStudioPublicProject(raw: unknown): Promise<Editable
 
 export function studioPublicationOwner(userId: string, accountId: string): string {
   return createHash('sha256')
-    .update(JSON.stringify(['studio-publication-v1', accountId, userId]))
+    .update(studioPublicationOwnerMaterial(userId, accountId))
     .digest('hex')
 }
 

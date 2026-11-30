@@ -239,7 +239,8 @@ describe.skipIf(!available)('public Python game visibility in real Hub PostgreSQ
       started = true
       expect((await resolvePlay(kid.playId!, 'kids')).body).toMatchObject({
         visible: true,
-        authorDisplayName: 'Lia',
+        // No live identity authority is configured. The HTTP boundary must hide the stored name.
+        authorDisplayName: 'Criador(a)',
       })
       expect((await resolvePlay(kid.playId!, 'adult')).body).toMatchObject({ visible: false })
       expect((await resolvePlay(grownup.playId!, 'adult')).body).toMatchObject({

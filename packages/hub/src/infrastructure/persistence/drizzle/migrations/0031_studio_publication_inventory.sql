@@ -1,0 +1,1 @@
+CREATE INDEX "studio_reservations_inventory_idx" ON "hub"."studio_publication_reservations" USING btree ("play_id","audience","id");

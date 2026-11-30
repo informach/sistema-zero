@@ -1,0 +1,2 @@
+ALTER TABLE "hub"."studio_publication_reservations" ADD COLUMN "author_identity" text;--> statement-breakpoint
+ALTER TABLE "hub"."studio_publication_reservations" ADD CONSTRAINT "studio_reservation_author_identity_ck" CHECK ("hub"."studio_publication_reservations"."author_identity" is null or "hub"."studio_publication_reservations"."author_identity" in ('profile','account'));

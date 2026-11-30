@@ -8,6 +8,13 @@ const UUID = t.String({ pattern: UUID_PATTERN })
 
 export const IdParams = t.Object({ id: UUID })
 export const AdultCommunityAccessBody = t.Object({ userId: UUID, accountId: UUID })
+export const StudioPublicationProvenanceBody = t.Object(
+  {
+    publicationId: UUID,
+    audience: t.Union([t.Literal('kids'), t.Literal('adult')]),
+  },
+  { additionalProperties: false },
+)
 export const AccountDeletionFinalizeBody = t.Object({
   accountId: UUID,
   userIds: t.Array(UUID, { minItems: 1, maxItems: 51 }),
