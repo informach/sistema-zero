@@ -3,13 +3,14 @@ import { randomUUID } from 'node:crypto'
 import {
   PINTA_LESSON_MODEL_PROTOCOL,
   PintaLessonModelSchema,
+  type PintaLessonModel,
   PintaLessonModelUploadSchema,
   pintaLessonModelKey,
   pintaLessonModelUploadKey,
 } from './pinta-lesson-model'
 
 const hash = 'a'.repeat(64)
-const model = {
+const model: PintaLessonModel = {
   kind: 'pinta-lesson-model',
   version: 1,
   formatVersion: 8,
