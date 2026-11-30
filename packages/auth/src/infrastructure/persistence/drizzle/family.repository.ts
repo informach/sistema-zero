@@ -24,6 +24,7 @@ import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
+import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
 import {
   auditLogs,
   familyAccounts,
@@ -84,6 +85,7 @@ export async function readGuardian(
         requireReady ? eq(profiles.admissionState, 'ready') : undefined,
         lte(profileGuardians.startsAt, now),
         or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+        guardianAuthorityMatchesActivation(),
         eq(guardianAuthorities.state, 'confirmed'),
         lte(guardianAuthorities.assessedAt, now),
         or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),
@@ -92,6 +94,44 @@ export async function readGuardian(
     )
     .limit(1)
   return row ? guardianView(row.guardian) : null
+}
+
+/** Lê a sessão parental atual inclusive dentro de uma transação do Auth. */
+export async function readCurrentParentSession(
+  db: ReadDb,
+  userId: string,
+  sessionId: string,
+  now: Date,
+): Promise<VerifiedParentSession | null> {
+  const [row] = await db
+    .select({ user: users, session: refreshTokenFamilies })
+    .from(refreshTokenFamilies)
+    .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
+    .where(
+      and(
+        eq(refreshTokenFamilies.id, sessionId),
+        eq(refreshTokenFamilies.userId, userId),
+        activeAccountPredicate(),
+        isNull(refreshTokenFamilies.revokedAt),
+        isNull(refreshTokenFamilies.impersonatorUserId),
+        isNull(refreshTokenFamilies.desktopContext),
+        gt(refreshTokenFamilies.expiresAt, now),
+      ),
+    )
+    .limit(1)
+  if (!row) return null
+  const claim = parseKidsSessionClaim(row.session.kidsContext)
+  if (claim?.kind !== 'parent' || claim.sessionId !== row.session.id) return null
+  const actor = VerifiedActorSchema.safeParse({
+    actorId: row.user.id,
+    sessionId: row.session.id,
+    familyId: null,
+    kind: 'adult',
+    effectiveProfileId: null,
+    supportCaseId: null,
+    authorizationVersion: row.user.version + 1,
+  })
+  return actor.success ? { actor: actor.data, authenticatedAt: claim.authenticatedAt } : null
 }
 
 /** Consultas conferem os usuários e as relações atuais, não claims antigas de uma sessão aberta. */
@@ -106,35 +146,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
     sessionId: string,
     now: Date,
   ): Promise<VerifiedParentSession | null> {
-    const [row] = await this.db
-      .select({ user: users, session: refreshTokenFamilies })
-      .from(refreshTokenFamilies)
-      .innerJoin(users, eq(users.id, refreshTokenFamilies.userId))
-      .where(
-        and(
-          eq(refreshTokenFamilies.id, sessionId),
-          eq(refreshTokenFamilies.userId, userId),
-          activeAccountPredicate(),
-          isNull(refreshTokenFamilies.revokedAt),
-          isNull(refreshTokenFamilies.impersonatorUserId),
-          isNull(refreshTokenFamilies.desktopContext),
-          gt(refreshTokenFamilies.expiresAt, now),
-        ),
-      )
-      .limit(1)
-    if (!row) return null
-    const claim = parseKidsSessionClaim(row.session.kidsContext)
-    if (claim?.kind !== 'parent' || claim.sessionId !== row.session.id) return null
-    const actor = VerifiedActorSchema.safeParse({
-      actorId: row.user.id,
-      sessionId: row.session.id,
-      familyId: null,
-      kind: 'adult',
-      effectiveProfileId: null,
-      supportCaseId: null,
-      authorizationVersion: row.user.version + 1,
-    })
-    return actor.success ? { actor: actor.data, authenticatedAt: claim.authenticatedAt } : null
+    return readCurrentParentSession(this.db, userId, sessionId, now)
   }
 
   /** O ID é estável por operação; repetir o comando não cria outra família. */
@@ -253,6 +265,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
           page.after ? gt(profiles.id, page.after) : undefined,
           lte(profileGuardians.startsAt, now),
           or(isNull(profileGuardians.endsAt), gt(profileGuardians.endsAt, now)),
+          guardianAuthorityMatchesActivation(),
           eq(guardianAuthorities.state, 'confirmed'),
           lte(guardianAuthorities.assessedAt, now),
           or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),

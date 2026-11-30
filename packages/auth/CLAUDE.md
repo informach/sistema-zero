@@ -846,3 +846,9 @@ Prova SQL do protocolo: `TEST_DATABASE_URL=<banco isolado> bun test tests/db/ins
 A prova legada preserva método/finalidade/activationBasis originais: não equivale a novo aceite. A ponte pelo proprietário antigo exige custódia NULL **e ausência de qualquer histórico de guardião no perfil**. Revogação, permissão restrita, prova vencida ou outro principal não podem voltar ao antigo account_user_id. Essa cerca também vale em `/auth/internal/access-identity`. SQL67/301, incluindo RED/GREEN dos quatro conflitos.
 
 A mesma cerca de histórico é obrigatória em `profileDelegationValid`: `createGrant`, `activate`, validação de sessão e reconhecimento do navegador não podem ressuscitar autoridade negada pelo antigo proprietário. SQL67/309 e regressão de estudo28/150. A aplicação pública de acompanhantes e a integração dos leitores de conteúdo continuam na fase1; a prova do repositório não conclui esses fluxos.
+
+## Consentimentos familiares (fase1, em integração)
+
+`@sistemazero/core/consents` resolve finalidade/contexto e precedência de negativas. `DrizzleConsentRepository` só insere decisões com autor/SID parental atuais e autenticação recente, CAS por autor e idempotência; revalida a prova antes de gravar. Auditoria e decisão são atômicas. Retirada própria exige referência atual e continua possível com o texto histórico retirado. Negativa não expira ou desaparece por revogação do guardião. A migration0035 adiciona políticas e FK do snapshot; preflight READ ONLY confirmou tabela de decisões vazia na staging. Nenhum texto real publicado.
+
+Somente a consulta interna consent-state está registrada. Escrita pública/UX, publicação qualificada, aferição, RLS e gates de execução ainda precisam integração. A fonte canônica é o Auth; parent_controls do Members é preferência, sem produzir consentimento. Guia e limites: docs/implantacao/fase-1/consentimentos.md. SQL83/367 e Core13/35; qualificação completa permanece aberta.

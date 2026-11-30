@@ -8,7 +8,10 @@ import { and, eq, gt, isNull, lte, or, sql } from 'drizzle-orm'
 import type { GuardianAuthorizationRepository } from '../../../domain/ports/guardian-authorization-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { profileHasGuardianHistory } from './guardian-authority-state'
+import {
+  guardianAuthorityMatchesActivation,
+  profileHasGuardianHistory,
+} from './guardian-authority-state'
 import {
   guardianAuthorities,
   profileGuardians,
@@ -57,24 +60,7 @@ export class DrizzleGuardianAuthorizationRepository implements GuardianAuthoriza
           eq(guardianAuthorities.id, profileGuardians.authorityDecisionRef),
           eq(guardianAuthorities.profileId, profiles.id),
           eq(guardianAuthorities.userId, users.id),
-          or(
-            and(
-              eq(profileGuardians.activationBasis, 'preserved_legacy_owner'),
-              eq(profileGuardians.role, 'principal'),
-              eq(guardianAuthorities.method, 'legacy_owner_record'),
-              eq(guardianAuthorities.purpose, 'preserve_existing_profile_administration'),
-            ),
-            and(
-              eq(profileGuardians.activationBasis, 'accepted_invitation'),
-              eq(guardianAuthorities.method, 'invitation_chain'),
-              eq(guardianAuthorities.purpose, 'profile_guardianship'),
-            ),
-            and(
-              eq(profileGuardians.activationBasis, 'verified_transfer'),
-              eq(guardianAuthorities.method, 'manual_review'),
-              eq(guardianAuthorities.purpose, 'profile_guardianship'),
-            ),
-          ),
+          guardianAuthorityMatchesActivation(),
           eq(guardianAuthorities.state, 'confirmed'),
           lte(guardianAuthorities.assessedAt, now),
           or(isNull(guardianAuthorities.expiresAt), gt(guardianAuthorities.expiresAt, now)),

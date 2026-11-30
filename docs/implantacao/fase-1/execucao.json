@@ -217,6 +217,15 @@
           "legacyStudyPassed": 28,
           "legacyStudyAssertions": 150,
           "qualification": "O mesmo bypass existia em criação/ativação/validação de aparelhos. RED comprovou três caminhos nos quatro conflitos; GREEN usa o predicado de ausência de histórico nos três SELECTs que alimentam a delegação. Não conclui seleção/delegação para acompanhantes pela aplicação pública."
+        },
+        {
+          "kind": "versioned_family_consent_ledger",
+          "corePassed": 13,
+          "coreAssertions": 35,
+          "sqlPassed": 83,
+          "sqlAssertions": 367,
+          "failed": 0,
+          "qualification": "Ledger Auth, CAS por autor, idempotência, negativas persistentes, snapshot de política/texto por FK, retirada explícita e decisão/auditoria atômicas. API interna sem identidade dos autores. 0035 gerada; preflight readonly constatou zero decisões na staging. Publicação qualificada de textos, escrita pública/UX, aferição, RLS e consumidores de política ainda abertos. Não conclui P1-02/03."
         }
       ],
       "limitations": [

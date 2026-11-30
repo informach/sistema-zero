@@ -1,3 +1,4 @@
+import { CONSENT_PURPOSES, type ConsentPurpose } from '@sistemazero/core/consents'
 import {
   FAMILY_MEMBER_PERMISSIONS,
   type FamilyMemberPermission,
@@ -931,6 +932,57 @@ export const guardianInvitations = auth.table(
   ],
 )
 
+/** Texto imutável por versão. Rascunho ou referência de aprovação isolada não autoriza aceite. */
+export const consentPolicies = auth.table(
+  'consent_policies',
+  {
+    id: uuid('id').primaryKey(),
+    purpose: text('purpose', { enum: CONSENT_PURPOSES }).notNull(),
+    contextKind: text('context_kind', {
+      enum: ['platform', 'workshop_session', 'institution'],
+    }).notNull(),
+    policyVersion: text('policy_version').notNull(),
+    textVersion: text('text_version').notNull(),
+    textSha256: text('text_sha256').notNull(),
+    textBody: text('text_body').notNull(),
+    state: text('state', { enum: ['draft', 'published', 'withdrawn'] })
+      .notNull()
+      .default('draft'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    publicationRef: uuid('publication_ref'),
+    publishedBy: uuid('published_by'),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+  },
+  (t) => [
+    unique('consent_policies_revision_uq').on(t.purpose, t.contextKind, t.policyVersion),
+    unique('consent_policies_snapshot_uq').on(
+      t.id,
+      t.purpose,
+      t.policyVersion,
+      t.textVersion,
+      t.textSha256,
+    ),
+    uniqueIndex('consent_policies_current_uq')
+      .on(t.purpose, t.contextKind)
+      .where(sql`${t.state} = 'published'`),
+    check('consent_policies_purpose_ck', sql`${t.purpose} in (${sqlList(CONSENT_PURPOSES)})`),
+    check(
+      'consent_policies_context_ck',
+      sql`${t.contextKind} in ('platform','workshop_session','institution')`,
+    ),
+    check('consent_policies_state_ck', sql`${t.state} in ('draft','published','withdrawn')`),
+    check(
+      'consent_policies_text_ck',
+      sql`char_length(${t.textBody}) between 1 and 20000 and ${t.textSha256} ~ '^[0-9a-f]{64}$' and char_length(${t.policyVersion}) between 1 and 100 and char_length(${t.textVersion}) between 1 and 100`,
+    ),
+    check(
+      'consent_policies_publication_ck',
+      sql`(${t.state} = 'draft' and ${t.publicationRef} is null and ${t.publishedBy} is null and ${t.publishedAt} is null) or (${t.state} in ('published','withdrawn') and ${t.publicationRef} is not null and ${t.publishedBy} is not null and ${t.publishedAt} is not null and ${t.publishedAt} >= ${t.createdAt})`,
+    ),
+  ],
+)
+
 /** Append-only: uma negativa não desaparece porque seu autor deixou de ser guardião. */
 export const profileConsentDecisions = auth.table(
   'profile_consent_decisions',
@@ -939,7 +991,8 @@ export const profileConsentDecisions = auth.table(
     profileId: uuid('profile_id')
       .notNull()
       .references(() => profiles.id, { onDelete: 'restrict' }),
-    purpose: text('purpose').notNull(),
+    policyId: uuid('policy_id').notNull(),
+    purpose: text('purpose').$type<ConsentPurpose>().notNull(),
     contextKey: text('context_key').notNull(),
     userId: uuid('user_id').notNull(),
     decision: text('decision', { enum: ['allow', 'deny', 'withdraw'] }).notNull(),
@@ -956,6 +1009,21 @@ export const profileConsentDecisions = auth.table(
     expiresAt: timestamp('expires_at', { withTimezone: true }),
   },
   (t) => [
+    foreignKey({
+      name: 'profile_consent_decisions_policy_snapshot_fk',
+      columns: [t.policyId, t.purpose, t.policyVersion, t.textVersion, t.textSha256],
+      foreignColumns: [
+        consentPolicies.id,
+        consentPolicies.purpose,
+        consentPolicies.policyVersion,
+        consentPolicies.textVersion,
+        consentPolicies.textSha256,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'profile_consent_decisions_no_negative_expiry_ck',
+      sql`${t.decision} = 'allow' or ${t.expiresAt} is null`,
+    ),
     foreignKey({
       name: 'profile_consent_decisions_authority_fk',
       columns: [t.authorityDecisionRef, t.profileId, t.userId],
@@ -1082,6 +1150,7 @@ export const schema = {
   guardianAuthorities,
   profileGuardians,
   guardianInvitations,
+  consentPolicies,
   profileConsentDecisions,
   browserSessions,
   desktopPairings,
