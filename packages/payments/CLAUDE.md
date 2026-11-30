@@ -2,7 +2,7 @@
 
 ## Criação financeira durável (30/11/2026, em implementação)
 
-Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pagamento e assinatura. `providerCreation` representa a permissão de envio, nunca liquidação: PREPARED → EXECUTING → UNKNOWN/CONFIRMED, sem expiração/reinício da execução. Os agregados preservam identidade e cópias defensivas. Estado ausente é legado desconhecido. Só ASYNC admite hash original desconhecido; a admissão da fila precisa de prova SQL de que nunca foi reivindicada. Guards, produtores e worker ainda estão sendo integrados: não publicar isoladamente. Plano e evidência: `docs/qa/multiplayer/MP-13-durabilidade-criacao-financeira.md`.
+Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pagamento e assinatura. `providerCreation` representa a permissão de envio, nunca liquidação: PREPARED → EXECUTING → UNKNOWN/CONFIRMED, sem expiração/reinício da execução. Os agregados preservam identidade e cópias defensivas. Estado ausente é legado desconhecido. Migration customizada `0035_provider_creation_guards` impede reinício/troca/remoção e claims do worker antigo sem nova execução ASYNC no mesmo UPDATE. Só admite preparação de legado ASYNC com hash desconhecido, contador zero e nenhum claim; não reconstruir o hash original. Produtores e worker ainda estão sendo integrados: não publicar isoladamente. Drenar produtores síncronos antigos antes de ativar o novo caminho. Plano e evidência: `docs/qa/multiplayer/MP-13-durabilidade-criacao-financeira.md`.
 
 ## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
 

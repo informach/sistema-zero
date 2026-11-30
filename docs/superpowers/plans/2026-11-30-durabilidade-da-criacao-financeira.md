@@ -65,9 +65,9 @@ expect([a, b].filter(r => r.status === 'fulfilled')).toHaveLength(1)
 expect((await repo.findById(id))?.providerCreation?.state).toBe('EXECUTING')
 ```
 
-- [ ] Reproduzir em SQL real dois CAS concorrentes, tentativa de apagar/modificar execução e claim emitido pelo SQL da réplica anterior. Conferir `code` e constraint nominal.
-- [ ] Implementar trigger de validação/transição, conservando leitura/escritas históricas que não tentam uma nova execução. O registro NULL não pode receber EXECUTING diretamente pelo worker antigo.
-- [ ] Testar rollback do agregado e outbox juntos e ausência de versão financeira para mera alteração operacional. Rodar executor de banco, revisar DDL, comitar.
+- [x] Reproduzir em SQL real dois CAS concorrentes, tentativa de apagar/modificar execução e claim emitido pelo SQL da réplica anterior. Conferir `code` e constraint nominal.
+- [x] Implementar trigger de validação/transição, conservando leitura/escritas históricas que não tentam uma nova execução. O registro NULL não pode receber EXECUTING diretamente pelo worker antigo.
+- [x] Testar rollback do agregado e outbox juntos e ausência de versão financeira para mera alteração operacional. Executor de banco e revisão concluídos; checkpoint local desta etapa.
 
 ## Etapa 3: Pix, boleto e cartão síncronos
 

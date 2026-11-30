@@ -42,7 +42,11 @@ export function readProviderCreation(value: unknown): ProviderCreation | null {
     if (input.executionId !== null || input.startedAt !== null) return invalid()
   } else {
     if (typeof input.executionId !== 'string' || !uuid.test(input.executionId)) return invalid()
-    if (typeof input.startedAt !== 'string') return invalid()
+    if (
+      typeof input.startedAt !== 'string' ||
+      !/^(?!0000)\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(input.startedAt)
+    )
+      return invalid()
     const time = new Date(input.startedAt)
     if (!Number.isFinite(time.getTime()) || time.toISOString() !== input.startedAt) return invalid()
   }

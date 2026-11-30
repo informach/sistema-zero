@@ -102,5 +102,183 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect(after?.status).toBe('PENDING')
     expect(after?.cyclesCompleted).toBe(0)
     expect(after?.providerSubscriptionId).toBeNull()
+    expect(
+      await rejected(
+        conn.sql`update payments.subscriptions set provider_creation = null where id = ${draft.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_transition' })
+  })
+
+  async function rejected(
+    promise: PromiseLike<unknown>,
+  ): Promise<{ code: unknown; constraint: unknown } | null> {
+    try {
+      await promise
+      return null
+    } catch (failure) {
+      let error: unknown = failure
+      while (error instanceof Error && error.cause) error = error.cause
+      return error && typeof error === 'object'
+        ? { code: Reflect.get(error, 'code'), constraint: Reflect.get(error, 'constraint_name') }
+        : { code: null, constraint: null }
+    }
+  }
+
+  test('two real connections can authorize only one execution', async () => {
+    const stored = await payment()
+    const competing = new DrizzlePaymentRepository(other.db)
+    const first = await payments.findById(stored.id)
+    const second = await competing.findById(stored.id)
+    if (!first || !second) throw new Error('Missing competing sources')
+    first.startProviderCreation(crypto.randomUUID(), new Date())
+    second.startProviderCreation(crypto.randomUUID(), new Date())
+    const outcomes = await Promise.allSettled([payments.save(first), competing.save(second)])
+    expect(outcomes.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const final = await payments.findById(stored.id)
+    expect(final?.providerCreation?.state).toBe('EXECUTING')
+    expect([first.providerCreation?.executionId, second.providerCreation?.executionId]).toContain(
+      final?.providerCreation?.executionId,
+    )
+  })
+
+  test('SQL refuses erasing or changing a durable execution', async () => {
+    const stored = await payment()
+    stored.startProviderCreation(crypto.randomUUID(), new Date())
+    await payments.save(stored)
+    for (const value of [
+      null,
+      { ...stored.providerCreation, state: 'PREPARED', executionId: null, startedAt: null },
+      { ...stored.providerCreation, executionId: crypto.randomUUID() },
+      { ...stored.providerCreation, requestHash: 'another-hash' },
+    ]) {
+      const result = await rejected(
+        conn.sql`update payments.payments set provider_creation = ${value === null ? null : JSON.stringify(value)}::jsonb where id = ${stored.id}`,
+      )
+      expect(result).toEqual({ code: '23514', constraint: 'provider_creation_transition' })
+    }
+    expect((await payments.findById(stored.id))?.providerCreation).toEqual(stored.providerCreation)
+  })
+
+  test('old worker cannot claim synchronous or legacy unknown operations', async () => {
+    const stored = await payment()
+    const legacy = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(2700),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    await payments.save(legacy)
+    for (const id of [stored.id, legacy.id]) {
+      expect(
+        await rejected(
+          conn.sql`update payments.payments set charge_claimed_at = clock_timestamp(), charge_attempts = charge_attempts + 1 where id = ${id}`,
+        ),
+      ).toEqual({ code: '23514', constraint: 'provider_creation_claim' })
+    }
+  })
+
+  test('SQL refuses malformed data and unproved legacy preparation', async () => {
+    const stored = await payment()
+    const malformed = { ...stored.providerCreation, state: 'UNKNOWN', executionId: null }
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set provider_creation = ${JSON.stringify(malformed)}::jsonb where id = ${stored.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_shape' })
+    const legacy = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(2700),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    await payments.save(legacy)
+    const unknownHash = {
+      version: 1,
+      mode: 'SYNC',
+      requestHash: null,
+      state: 'PREPARED',
+      executionId: null,
+      startedAt: null,
+    }
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set provider_creation = ${JSON.stringify(unknownHash)}::jsonb where id = ${legacy.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_shape' })
+    const executing = {
+      ...stored.providerCreation,
+      state: 'EXECUTING',
+      executionId: crypto.randomUUID(),
+      startedAt: new Date().toISOString(),
+    }
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set provider_creation = ${JSON.stringify(executing)}::jsonb where id = ${legacy.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_transition' })
+    const fabricatedHash = { ...stored.providerCreation }
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set provider_creation = ${JSON.stringify(fabricatedHash)}::jsonb where id = ${legacy.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_transition' })
+    const legacyPrepared = { ...unknownHash, mode: 'ASYNC' }
+    await conn.sql`update payments.payments set provider_creation = ${JSON.stringify(legacyPrepared)}::jsonb where id = ${legacy.id}`
+    expect((await payments.findById(legacy.id))?.providerCreation?.requestHash).toBeNull()
+  })
+
+  test('confirmation and its source outbox roll back together', async () => {
+    const stored = await payment()
+    stored.startProviderCreation(crypto.randomUUID(), new Date())
+    await payments.save(stored)
+    const current = await payments.findById(stored.id)
+    if (!current) throw new Error('Missing execution')
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const source = { kind: 'payment' as const, id: stored.id }
+    const before = await journal.observe(source, 'funnel')
+    await conn.sql`create function payments.reject_creation_pointer() returns trigger language plpgsql as $$
+      begin if new.event_name='entitlement_source.changed' then raise exception 'controlled creation outbox failure'
+        using errcode='23514', constraint='controlled_creation_outbox'; end if; return new; end $$`
+    await conn.sql`create trigger reject_creation_pointer before insert on payments.outbox for each row execute function payments.reject_creation_pointer()`
+    try {
+      current.registerProviderCharge({ providerPaymentId: 'controlled-charge' })
+      current.markPaid()
+      expect(await rejected(payments.save(current))).toEqual({
+        code: '23514',
+        constraint: 'controlled_creation_outbox',
+      })
+      const retained = await payments.findById(stored.id)
+      expect(retained?.providerCreation?.state).toBe('EXECUTING')
+      expect(retained?.providerPaymentId).toBeNull()
+      expect(retained?.status).toBe('PENDING')
+      expect((await journal.observe(source, 'funnel')).reference).toEqual(before.reference)
+    } finally {
+      await conn.sql`drop trigger reject_creation_pointer on payments.outbox`
+      await conn.sql`drop function payments.reject_creation_pointer()`
+    }
+    await payments.save(current)
+    expect((await payments.findById(stored.id))?.providerCreation?.state).toBe('CONFIRMED')
+  })
+
+  test('SQL requires the external identity to agree with confirmed state', async () => {
+    const stored = await payment()
+    stored.startProviderCreation(crypto.randomUUID(), new Date())
+    await payments.save(stored)
+    const confirmed = { ...stored.providerCreation, state: 'CONFIRMED' }
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set provider_creation = ${JSON.stringify(confirmed)}::jsonb where id = ${stored.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_identity' })
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set provider_payment_id = 'another' where id = ${stored.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_identity' })
+    expect(
+      await rejected(
+        conn.sql`update payments.payments set amount_in_cents = 1 where id = ${stored.id}`,
+      ),
+    ).toEqual({ code: '23514', constraint: 'provider_creation_identity' })
   })
 })
