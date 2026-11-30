@@ -625,6 +625,7 @@ function LessonStudioBlockView({
               () =>
                 apiGet<ArtSlotsView>(
                   `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
+                  undefined,
                   { signal: admissionController.signal },
                 ),
               undefined,
