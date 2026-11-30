@@ -41,7 +41,8 @@ function canReadRemote(remote: LessonDraftRemote) {
   if (
     remote.pintaLessonStorage !== undefined &&
     remote.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL
-  ) return false
+  )
+    return false
   return remote.formatVersion === 8 || pintaCanReadFormatVersion(remote.formatVersion)
 }
 async function download(remote: LessonDraftRemote) {
@@ -54,7 +55,9 @@ async function localDocument(deps: Pick<PintaDocumentDraftDeps, 'store' | 'histo
   if (current) return current
   const assets = await deps.store.listAllAssets()
   if (!assets.length) return null
-  const root = deps.historicalRootId ? assets.find((asset) => asset.id === deps.historicalRootId) : null
+  const root = deps.historicalRootId
+    ? assets.find((asset) => asset.id === deps.historicalRootId)
+    : null
   const only = assets.length === 1 ? assets[0] : null
   const id = root?.id ?? only?.id
   if (!id) throw Error('Há mais de um desenho guardado nesta aula. Seus dados foram mantidos.')
@@ -89,9 +92,13 @@ export async function preparePintaDocumentDraft(
   const decision = decideLessonDraftSeed({
     local: localFile ? { at: localFile.updatedAt, fingerprint: localFile.fingerprint } : null,
     mark: deps.channel.mark(deps.blockId),
-    cloud: remote ? {
-      at: remote.syncedAt, fingerprint: remote.fingerprint, revision: remote.revision,
-    } : null,
+    cloud: remote
+      ? {
+          at: remote.syncedAt,
+          fingerprint: remote.fingerprint,
+          revision: remote.revision,
+        }
+      : null,
     submission: deps.submission,
     skewMs: remote ? remote.serverNow - Date.now() : 0,
   })
@@ -107,13 +114,18 @@ export async function preparePintaDocumentDraft(
     if (remote && decision.adoptRevision !== null && localFile)
       deps.channel.setMark(deps.blockId, {
         revision: decision.adoptRevision,
-        updatedAt: decision.upload ? (deps.channel.mark(deps.blockId)?.updatedAt ?? 0) : localFile.updatedAt,
+        updatedAt: decision.upload
+          ? (deps.channel.mark(deps.blockId)?.updatedAt ?? 0)
+          : localFile.updatedAt,
       })
     upload = decision.upload && reachable
   } else if (decision.open === 'cloud' || decision.open === 'submission') {
-    const incoming = decision.open === 'cloud' && remote
-      ? await download(remote)
-      : await deps.readSubmission().then((raw) => raw === null ? null : decodePintaLessonSeed(raw))
+    const incoming =
+      decision.open === 'cloud' && remote
+        ? await download(remote)
+        : await deps
+            .readSubmission()
+            .then((raw) => (raw === null ? null : decodePintaLessonSeed(raw)))
     if (incoming) {
       const file = await encoded(incoming.root, incoming.assets)
       opened = local
@@ -126,7 +138,10 @@ export async function preparePintaDocumentDraft(
       document = accepted.json
       fromCloud = decision.open === 'cloud'
       if (fromCloud && remote)
-        deps.channel.setMark(deps.blockId, { revision: remote.revision, updatedAt: accepted.updatedAt })
+        deps.channel.setMark(deps.blockId, {
+          revision: remote.revision,
+          updatedAt: accepted.updatedAt,
+        })
       upload = !fromCloud && reachable
     }
   }
@@ -144,7 +159,8 @@ export async function resolvePintaDocumentConflict(
   remote: LessonDraftRemote,
   firstContact: boolean,
 ) {
-  if (!(await deps.save())) throw Error('Não consegui guardar a edição aberta. Ela continua na tela.')
+  if (!(await deps.save()))
+    throw Error('Não consegui guardar a edição aberta. Ela continua na tela.')
   const port = authority(deps.store)
   const current = await port.capture()
   if (!current || current.rootId !== deps.rootId)
@@ -161,12 +177,18 @@ export async function resolvePintaDocumentConflict(
   }
   const opened = await port.replaceRemembering(incomingFile.json, current.basis)
   const accepted = await encoded(opened.root, opened.assets)
-  return { kept: true, document: accepted.json, rootId: opened.rootId, adoptedAt: accepted.updatedAt }
+  return {
+    kept: true,
+    document: accepted.json,
+    rootId: opened.rootId,
+    adoptedAt: accepted.updatedAt,
+  }
 }
 export async function swapPintaDocumentRecovery(
   deps: Pick<PintaDocumentDraftDeps, 'store'> & { rootId: string; save(): Promise<boolean> },
 ) {
-  if (!(await deps.save())) throw Error('Não consegui guardar a edição aberta. Ela continua na tela.')
+  if (!(await deps.save()))
+    throw Error('Não consegui guardar a edição aberta. Ela continua na tela.')
   const port = authority(deps.store)
   const current = await port.capture()
   if (!current || current.rootId !== deps.rootId) throw Error('O desenho mudou em outra janela.')

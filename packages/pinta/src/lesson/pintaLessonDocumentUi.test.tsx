@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createRef, StrictMode } from 'react'
-import { readPintaLessonDocument, writePintaLessonDocument } from '../assets/lesson'
+import { readPintaLessonDocument, workshopAssetBundleToJson, writePintaLessonDocument } from '../assets/lesson'
 import { COPY } from '../core/copy'
 import { createPixelSpriteAsset } from '../core/project'
 import { readPintaWorkshopBackup } from '../export/workshopDocument'
@@ -115,6 +115,9 @@ test('captura não confirma uma gravação que falhou', async () => {
   })
   expect(result).toBeNull()
   expect(ref.current!.getAsset().name).toBe('edicao')
+  const recovery = await ref.current!.captureUnsavedDocument()
+  expect(recovery?.root.name).toBe('edicao')
+  expect((await persistence.listAllAssets())[0]?.name).toBe('desenho')
 })
 
 test('troca de raiz em outra instância nunca envia um desenho diferente da tela', async () => {
@@ -139,6 +142,43 @@ test('troca de raiz em outra instância nunca envia um desenho diferente da tela
     result = await ref.current!.captureDocument()
   })
   expect(result).toBeNull()
+  const recovery = await ref.current!.captureUnsavedDocument()
+  expect(recovery?.root).toEqual(source.root)
+  expect(recovery?.assets.find((asset) => asset.id === source.dependency.id)).toEqual(source.dependency)
+})
+
+test('arquivo de recuperação regional guarda a edição viva e a peça observada antes da mudança de outra aba', async () => {
+  const source = await regional()
+  const persistence = createWorkshopPintaPersistence({ namespace: 'lesson:live-file', lessonDocument: true })
+  const ref = createRef<PintaHandle>()
+  render(<PintaLesson initialDocument={source.json} persistence={persistence} handleRef={ref} />)
+  await capture(ref)
+  const dependency = await persistence.loadAssetById(source.dependency.id)
+  if (!dependency || dependency.kind !== 'tileset') throw Error('Folha esperada')
+  const changed = structuredClone(dependency)
+  changed.tiles[0]!.data[0] = changed.tiles[0]!.data[0] === 0 ? 1 : 0
+  await persistence.persistAsset(changed)
+  fireEvent.change(screen.getByLabelText(COPY.scene.nivelDasFerramentas), { target: { value: 'advanced' } })
+  const button = await screen.findByRole('button', { name: COPY.automap.seed })
+  await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false))
+  fireEvent.click(button)
+  let confirmed: unknown
+  await act(async () => { confirmed = await ref.current!.captureDocument() })
+  expect(confirmed).toBeNull()
+  const recovery = await ref.current!.captureUnsavedDocument()
+  expect(recovery).not.toBeNull()
+  if (!recovery || recovery.root.kind !== 'tilemap' || !isPintaAuthoredMap(recovery.root))
+    throw Error('Regras esperadas no arquivo de recuperação')
+  expect(recovery.root.automapping.seed).not.toBe(source.root.automapping.seed)
+  expect(recovery.assets.find((asset) => asset.id === source.dependency.id)).toEqual(source.dependency)
+  const read = await readPintaLessonDocument(recovery.json)
+  expect(read.ok).toBe(true)
+  const portable = await workshopAssetBundleToJson(recovery.root, recovery.assets)
+  if (!portable.ok) throw Error(portable.reason)
+  const reopened = await readPintaWorkshopBackup(portable.json)
+  expect(reopened.warnings).toEqual([])
+  expect(reopened.assets).toEqual(recovery.assets)
+  expect(structuredClone(await persistence.loadAssetById(source.dependency.id))).toEqual(changed)
 })
 
 test('editar as regras regionais confirma o documento e avisa uma única vez', async () => {

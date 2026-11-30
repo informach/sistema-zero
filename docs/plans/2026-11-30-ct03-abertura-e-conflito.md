@@ -9,3 +9,9 @@ Continuação do desenho aprovado em 2026-11-29-ct03-pinta-aulas-design.md. A te
 5. Provar abertura a frio, raiz com peça mais recente, migração ambígua recusada, versões futuras sem download, troca atômica, erro de disco e edição de outra aba durante o download. Usar a persistência e o codec reais; todos os testes e tipos no GitHub.
 
 Esta etapa prepara a ligação do host. Modelo inicial imutável, todos os consumidores e captura de arquivo da edição viva continuam requisitos da CT03 antes da ativação única final.
+
+Implementação inicial 8ab3164ab / 46355994936: quatro dos nove novos casos passaram; cinco falharam somente porque a asserção incluiu o símbolo de proveniência local, que é exclusivo da sessão e não pertence ao conteúdo. Conferido o diff completo das falhas; as novas comparações usam structuredClone, mantendo todos os campos/buffers de conteúdo. Aplicado o patch de formatação exato do runner.
+
+Arquivo da edição viva em implementação: o handle captura raiz e mapas ligados da memória, com dependências imutáveis admitidas antes da montagem; não consulta o catálogo mais recente nem confirma salvamento. Novo teste troca a peça em outra aba, edita regras, exige recusa do salvar e verifica que o arquivo preserva regra viva + peça observada. Referência nova sem dependência admitida é recusada inteira, conservando a instância. Ainda não qualificado nem conectado ao download do host.
+
+A rodada 46355994936 terminou: SQL e os cinco tipos aprovados. Nova contraprova para a seleção de recuperação durante o download ainda exige falha vermelha: o host precisa ligar também a revisão da posição de recuperação observada antes de buscar bytes, não apenas a base ativa. Não declarar resolvido antes dessa prova e da correção da porta existente.

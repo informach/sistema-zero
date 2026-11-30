@@ -35,6 +35,8 @@ export interface PintaHandle {
   replaceAsset(asset: PintaAsset): boolean
   /** Flushes and captures the explicit root with every dependency. Null means unconfirmed. */
   captureDocument(): Promise<PintaLessonDocumentSnapshot | null>
+  /** Portable recovery of the screen. Does not save or confirm a local/cloud revision. */
+  captureUnsavedDocument(): Promise<PintaLessonDocumentSnapshot | null>
 }
 interface LessonOptions {
   persistence?: 'none' | 'local' | PintaPersistence<PintaWorkshopAsset>
@@ -69,6 +71,7 @@ function legacyAsset(asset: PintaWorkshopAsset): PintaAsset {
 interface LiveEditor {
   asset(): PintaWorkshopAsset
   saved(): PintaWorkshopAsset
+  linked(): readonly PintaWorkshopAsset[] | null
   flush(): Promise<PintaSaveResult>
   replaceLegacy?(asset: PintaAsset): void
 }
@@ -76,6 +79,7 @@ function liveEditor<Asset extends PintaWorkshopAsset>(editor: PintaEditorStore<A
   return {
     asset: () => editor.getState().asset,
     saved: () => editor.getState().savedAsset,
+    linked: () => editor.getState().linkedAssets,
     flush: () => editor.getState().flush(),
   }
 }
@@ -169,6 +173,9 @@ function LessonEditor({
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [rootId, setRootId] = useState(boot.seed.id)
   const editorRef = useRef<LiveEditor | null>(null)
+  // Keep the immutable dependency objects admitted before mounting the editor. Reading today's
+  // catalog during recovery could silently mix another tab's pieces into this tab's unsaved map.
+  const recoveryCatalog = useRef<readonly PintaWorkshopAsset[]>(initial.assets)
   useEffect(() => {
     let active = true
     void (async () => {
@@ -201,6 +208,7 @@ function LessonEditor({
             .catch(() => false)
         }
         if (active) {
+          recoveryCatalog.current = boot.gallery.getState().assets
           setRootId(selectedRoot)
           setStatus('ready')
         }
@@ -271,6 +279,28 @@ function LessonEditor({
           )
             return null
           return { json: written.json, root, assets }
+        } catch {
+          return null
+        }
+      },
+      async captureUnsavedDocument() {
+        const editor = editorRef.current
+        if (!editor) return null
+        const root = editor.asset()
+        const linked = editor.linked()
+        if (root.id !== rootId) return null
+        try {
+          const catalog = new Map(recoveryCatalog.current.map((asset) => [asset.id, asset]))
+          for (const asset of linked ?? []) catalog.set(asset.id, asset)
+          catalog.set(root.id, root)
+          const assets = collectAssetBundle(root, catalog, new Map())
+          if (!assets) return null
+          const written = await writePintaLessonDocument(root, assets)
+          if (
+            !written.ok || editorRef.current !== editor || editor.asset() !== root ||
+            editor.linked() !== linked
+          ) return null
+          return { json: written.json, root: written.document.root, assets: written.document.assets }
         } catch {
           return null
         }
