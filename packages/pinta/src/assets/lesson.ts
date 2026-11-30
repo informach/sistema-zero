@@ -96,3 +96,5 @@ export async function writePintaLessonDocument(
   const admitted = await readPintaLessonDocument(json)
   return admitted.ok ? { ok: true, json } : admitted
 }
+
+export { pintaLessonDocumentFingerprint } from './lessonFingerprint'
