@@ -1,6 +1,6 @@
 import type { ArtSlotImportMode } from '@sistemazero/core/learning'
-import type { EditableStudioProject } from '@sistemazero/studio'
 import type { PintaExportedAsset } from '@sistemazero/pinta/studio-library'
+import type { EditableStudioProject } from '@sistemazero/studio'
 
 /**
  * O desenho da vaga de arte entrando no jogo do bloco de Estúdio (etapa 5 de
@@ -9,7 +9,13 @@ import type { PintaExportedAsset } from '@sistemazero/pinta/studio-library'
  */
 
 /** A imagem pronta para o Estúdio (o payload do `exportLoadedAssetForStudio` do Pinta). */
-export interface LessonArtImage extends Partial<Pick<PintaExportedAsset, 'id' | 'name' | 'maps' | 'scene' | 'regional' | 'tilemap' | 'tilemapFront' | 'tileset'>> {
+export interface LessonArtImage
+  extends Partial<
+    Pick<
+      PintaExportedAsset,
+      'id' | 'name' | 'maps' | 'scene' | 'regional' | 'tilemap' | 'tilemapFront' | 'tileset'
+    >
+  > {
   dataUrl: string
   width: number
   height: number

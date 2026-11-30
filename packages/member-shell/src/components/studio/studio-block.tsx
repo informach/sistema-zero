@@ -622,10 +622,11 @@ function LessonStudioBlockView({
       const artPromise =
         artSlotsNow && lessonId && player?.viewerId && !resumeOffline
           ? loadLessonArt(
-              () => apiGet<ArtSlotsView>(
-                `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
-                { signal: admissionController.signal },
-              ),
+              () =>
+                apiGet<ArtSlotsView>(
+                  `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
+                  { signal: admissionController.signal },
+                ),
               undefined,
               { viewerId: player.viewerId, signal: admissionController.signal },
             )

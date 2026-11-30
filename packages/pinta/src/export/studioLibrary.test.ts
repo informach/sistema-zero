@@ -458,8 +458,12 @@ describe('exportLessonDocumentForStudio', () => {
     const file = await writePintaLessonDocument(vector, [vector])
     if (!file.ok) throw Error(file.reason)
     resetIdbMockStats()
-    await expect(exportLessonDocumentForStudio(JSON.stringify({ ...JSON.parse(file.json), version: 2 }))).rejects.toThrow('peças precisam estar completos')
-    await expect(exportLessonDocumentForStudio(file.json.slice(0, -5))).rejects.toThrow('peças precisam estar completos')
+    await expect(
+      exportLessonDocumentForStudio(JSON.stringify({ ...JSON.parse(file.json), version: 2 })),
+    ).rejects.toThrow('peças precisam estar completos')
+    await expect(exportLessonDocumentForStudio(file.json.slice(0, -5))).rejects.toThrow(
+      'peças precisam estar completos',
+    )
     expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
   })
 })

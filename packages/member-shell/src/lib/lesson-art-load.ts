@@ -1,5 +1,5 @@
-import type { LessonArtImage, LessonArtSlot } from './lesson-art-slots'
 import type { FetchLike } from './creations-cloud'
+import type { LessonArtImage, LessonArtSlot } from './lesson-art-slots'
 import { loadPintaLessonDelivery } from './pinta-lesson-document'
 import type { ArtSlotsView } from './types'
 
@@ -72,7 +72,8 @@ export async function loadLessonArt(
       continue
     }
     const asset = slot.asset
-    const native = typeof asset === 'object' && 'kind' in asset && asset.kind === 'pinta-lesson-delivery'
+    const native =
+      typeof asset === 'object' && 'kind' in asset && asset.kind === 'pinta-lesson-delivery'
     const image = await (native ? convertCompleteSlot(slot, options) : convert(asset)).catch(() => {
       if (options.signal?.aborted) throw options.signal.reason
       return null
