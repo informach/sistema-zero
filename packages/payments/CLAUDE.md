@@ -1,5 +1,9 @@
 # CLAUDE.md — @sistemazero/payments
 
+## Criação financeira durável (30/11/2026, em implementação)
+
+Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pagamento e assinatura. `providerCreation` representa a permissão de envio, nunca liquidação: PREPARED → EXECUTING → UNKNOWN/CONFIRMED, sem expiração/reinício da execução. Os agregados preservam identidade e cópias defensivas. Estado ausente é legado desconhecido. Só ASYNC admite hash original desconhecido; a admissão da fila precisa de prova SQL de que nunca foi reivindicada. Guards, produtores e worker ainda estão sendo integrados: não publicar isoladamente. Plano e evidência: `docs/qa/multiplayer/MP-13-durabilidade-criacao-financeira.md`.
+
 ## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
 
 `DrizzleFinancialSourceJournal.transact` deve envolver toda escrita relevante, antes de locks de agregado: avulso usa pagamento, filho usa assinatura real, e `recordPaidCycle` usa a mesma fonte pai. Claims, calendário indicativo e revisão de contadores não são cobertura paga. Snapshots completos, cabeça e ponteiro `entitlement_source.changed` pertencem ao mesmo commit; hashes dos fatos evitam versões causadas por telemetria. O ledger confirma o ciclo, não o contador ou apenas o filho PAID.

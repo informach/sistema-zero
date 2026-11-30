@@ -6,6 +6,14 @@ import {
 import { type PlanChangeCreditInput, planChangeCredit } from '@sistemazero/core/family-plan'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
+import {
+  confirmProviderCreation,
+  observeUnknownProviderCreation,
+  type ProviderCreation,
+  prepareProviderCreation,
+  readProviderCreation,
+  startProviderCreation,
+} from '../shared/provider-creation'
 import { type Address, Customer } from '../value-objects/customer'
 import type { IdempotencyKey } from '../value-objects/idempotency-key'
 import { type Currency, Money } from '../value-objects/money'
@@ -83,6 +91,7 @@ interface CustomerSnapshot {
 
 /** Representação serializável do agregado, usada pela camada de persistência. */
 export interface PaymentSnapshot {
+  providerCreation?: ProviderCreation | null
   priorFailureReason: string | null
   priorFailedAt: Date | null
   cycleAccess: SubscriptionCycleAccess | null
@@ -116,6 +125,7 @@ export interface PaymentSnapshot {
 }
 
 interface PaymentState {
+  providerCreation: ProviderCreation | null
   priorFailureReason: string | null
   priorFailedAt: Date | null
   cycleAccess: SubscriptionCycleAccess | null
@@ -188,6 +198,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       id,
       {
         version: 0,
+        providerCreation: null,
         cycleAccess: null,
         periodConfirmation: null,
         priorFailureReason: null,
@@ -296,6 +307,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       snapshot.id,
       {
         version: snapshot.version,
+        providerCreation: readProviderCreation(snapshot.providerCreation),
         cycleAccess: decodeCycleAccess(snapshot.cycleAccess),
         periodConfirmation: structuredClone(snapshot.periodConfirmation ?? null),
         priorFailureReason: snapshot.priorFailureReason ?? null,
@@ -327,6 +339,42 @@ export class PaymentAggregate extends AggregateRoot<string> {
 
   // ── Comandos (transições de estado) ──────────────────────────────────────
 
+  get providerCreation(): ProviderCreation | null {
+    return readProviderCreation(this.state.providerCreation)
+  }
+
+  prepareProviderCreation(mode: 'SYNC' | 'ASYNC', requestHash: string): void {
+    if (
+      this.state.providerCreation ||
+      this.state.status !== PaymentStatus.PENDING ||
+      this.state.providerPaymentId
+    )
+      throw new ValidationError('Pagamento não permite preparar outra criação')
+    this.state.providerCreation = prepareProviderCreation(mode, requestHash)
+    this.touch()
+  }
+
+  startProviderCreation(executionId: string, now: Date): void {
+    if (
+      !this.state.providerCreation ||
+      this.state.status !== PaymentStatus.PENDING ||
+      this.state.providerPaymentId
+    )
+      throw new ValidationError('Pagamento não permite iniciar criação')
+    this.state.providerCreation = startProviderCreation(
+      this.state.providerCreation,
+      executionId,
+      now,
+    )
+    this.touch()
+  }
+
+  markProviderCreationUnknown(): void {
+    if (!this.state.providerCreation) throw new ValidationError('Criação não registrada')
+    this.state.providerCreation = observeUnknownProviderCreation(this.state.providerCreation)
+    this.touch()
+  }
+
   /**
    * Enriquecimento após o provedor criar a cobrança (id externo, txid, QR Code).
    * Não altera o status — o pagamento continua PENDING aguardando confirmação.
@@ -343,6 +391,13 @@ export class PaymentAggregate extends AggregateRoot<string> {
         `Não é possível anexar dados do provedor a um pagamento ${this.state.status}`,
       )
     }
+    if (
+      !input.providerPaymentId ||
+      (this.state.providerPaymentId && this.state.providerPaymentId !== input.providerPaymentId)
+    )
+      throw new ValidationError('Identidade da cobrança no provedor não pode ser substituída')
+    if (this.state.providerCreation)
+      this.state.providerCreation = confirmProviderCreation(this.state.providerCreation)
     this.state.providerPaymentId = input.providerPaymentId
     if (input.txid !== undefined) this.state.txid = input.txid
     if (input.pixQrCode !== undefined) this.state.pixQrCode = input.pixQrCode
@@ -975,6 +1030,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
       : null
 
     return {
+      providerCreation: this.providerCreation,
       id: this.id,
       cycleAccess: structuredClone(this.state.cycleAccess),
       periodConfirmation: structuredClone(this.state.periodConfirmation),

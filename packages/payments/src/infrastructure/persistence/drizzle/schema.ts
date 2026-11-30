@@ -23,6 +23,7 @@ import type {
 } from '../../../domain/payment/payment.aggregate'
 import type { PaymentStatus } from '../../../domain/payment/payment.status'
 import type { PeriodConfirmationAudit } from '../../../domain/payment/period-confirmation'
+import type { ProviderCreation } from '../../../domain/shared/provider-creation'
 import type { CancellationOrigin } from '../../../domain/subscription/cancellation-record'
 import type { CycleHistoryReview } from '../../../domain/subscription/cycle-history-review'
 import type { FirstChargePricing } from '../../../domain/subscription/first-charge-pricing'
@@ -156,7 +157,8 @@ export const payments = paymentsSchema.table(
     providerPaymentId: text('provider_payment_id'),
     txid: text('txid'),
     idempotencyKey: text('idempotency_key').notNull(),
-    // Apenas dados seguros de cartão (token + bandeira + last4). NUNCA o PAN.
+    providerCreation: jsonb('provider_creation').$type<ProviderCreation>(),
+    // Apenas dados seguros de cartão (bandeira, last4 e parcelas). Nunca token ou PAN.
     card: jsonb('card').$type<CardData>(),
     pixQrCode: jsonb('pix_qr_code').$type<PixQrCode>(),
     // Boleto: dados retornados pelo provedor (linha digitável, código de barras, PDF).
@@ -329,6 +331,7 @@ export const subscriptions = paymentsSchema.table(
     firstChargePricing: jsonb('first_charge_pricing').$type<FirstChargePricing>(),
     firstChargeNextAttemptAt: timestamp('first_charge_next_attempt_at', { withTimezone: true }),
     version: integer('version').notNull().default(0),
+    providerCreation: jsonb('provider_creation').$type<ProviderCreation>(),
     consumerId: text('consumer_id').notNull(),
     status: subscriptionStatusEnum('status').notNull(),
     provider: text('provider').notNull(),

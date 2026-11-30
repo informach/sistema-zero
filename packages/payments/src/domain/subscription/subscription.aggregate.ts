@@ -1,5 +1,13 @@
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
+import {
+  confirmProviderCreation,
+  observeUnknownProviderCreation,
+  type ProviderCreation,
+  prepareProviderCreation,
+  readProviderCreation,
+  startProviderCreation,
+} from '../shared/provider-creation'
 import { type Address, Customer } from '../value-objects/customer'
 import type { IdempotencyKey } from '../value-objects/idempotency-key'
 import { type Currency, Money } from '../value-objects/money'
@@ -37,6 +45,7 @@ interface CustomerSnapshot {
 
 /** Representação serializável do agregado, usada pela camada de persistência. */
 export interface SubscriptionSnapshot {
+  providerCreation?: ProviderCreation | null
   firstChargePricing?: FirstChargePricing | null
   id: string
   version: number
@@ -67,6 +76,7 @@ export interface SubscriptionSnapshot {
 }
 
 interface SubscriptionState {
+  providerCreation: ProviderCreation | null
   firstChargePricing: FirstChargePricing | null
   version: number
   consumerId: string
@@ -154,6 +164,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       id,
       {
         version: 0,
+        providerCreation: null,
         firstChargePricing:
           input.firstChargeAmountInCents === undefined
             ? null
@@ -217,6 +228,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       snapshot.id,
       {
         version: snapshot.version,
+        providerCreation: readProviderCreation(snapshot.providerCreation),
         firstChargePricing: snapshot.firstChargePricing ? { ...snapshot.firstChargePricing } : null,
         consumerId: snapshot.consumerId,
         status: snapshot.status,
@@ -247,6 +259,43 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
   }
 
   // ── Comandos (transições de estado) ──────────────────────────────────────
+
+  get providerCreation(): ProviderCreation | null {
+    return readProviderCreation(this.state.providerCreation)
+  }
+
+  prepareProviderCreation(mode: 'SYNC' | 'ASYNC', requestHash: string): void {
+    if (
+      mode !== 'SYNC' ||
+      this.state.providerCreation ||
+      this.state.status !== SubscriptionStatus.PENDING ||
+      this.state.providerSubscriptionId
+    )
+      throw new ValidationError('Assinatura não permite preparar outra criação')
+    this.state.providerCreation = prepareProviderCreation(mode, requestHash)
+    this.touch()
+  }
+
+  startProviderCreation(executionId: string, now: Date): void {
+    if (
+      !this.state.providerCreation ||
+      this.state.status !== SubscriptionStatus.PENDING ||
+      this.state.providerSubscriptionId
+    )
+      throw new ValidationError('Assinatura não permite iniciar criação')
+    this.state.providerCreation = startProviderCreation(
+      this.state.providerCreation,
+      executionId,
+      now,
+    )
+    this.touch()
+  }
+
+  markProviderCreationUnknown(): void {
+    if (!this.state.providerCreation) throw new ValidationError('Criação não registrada')
+    this.state.providerCreation = observeUnknownProviderCreation(this.state.providerCreation)
+    this.touch()
+  }
 
   get firstChargePricing(): FirstChargePricing | null {
     return this.state.firstChargePricing ? { ...this.state.firstChargePricing } : null
@@ -285,6 +334,14 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
         `Não é possível anexar a assinatura do provedor a uma assinatura ${this.state.status}`,
       )
     }
+    if (
+      !providerSubscriptionId ||
+      (this.state.providerSubscriptionId &&
+        this.state.providerSubscriptionId !== providerSubscriptionId)
+    )
+      throw new ValidationError('Identidade da assinatura no provedor não pode ser substituída')
+    if (this.state.providerCreation)
+      this.state.providerCreation = confirmProviderCreation(this.state.providerCreation)
     this.state.providerSubscriptionId = providerSubscriptionId
     this.touch()
   }
@@ -558,6 +615,7 @@ export class SubscriptionAggregate extends AggregateRoot<string> {
       : null
 
     return {
+      providerCreation: this.providerCreation,
       id: this.id,
       firstChargePricing: this.firstChargePricing,
       version: this.state.version,

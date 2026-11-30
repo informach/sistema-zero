@@ -10,6 +10,8 @@ Ainda faltam primeira concessão/revogação financeiras completas, autoridades 
 
 A [consulta inicial da fonte](MP-13-consulta-inicial-da-fonte.md) já permite conferir os fatos atuais antes de o chamador ter uma referência histórica. Não cria comprador nem acesso sozinha; prepara a ligação da primeira entrega.
 
+A revisão reproduziu uma falha de durabilidade na criação financeira quando a resposta se perde e a reserva HTTP expira. A correção está dividida em etapas no [recibo de durabilidade](MP-13-durabilidade-criacao-financeira.md). Estado de criação e persistência foram revisados; proteção SQL e ligação aos produtores ainda estão em andamento.
+
 ## Histórico dos checkpoints
 
 As pendências citadas a seguir descrevem o estado de cada checkpoint quando ele foi registrado. O estado consolidado acima indica quais ligações já avançaram.

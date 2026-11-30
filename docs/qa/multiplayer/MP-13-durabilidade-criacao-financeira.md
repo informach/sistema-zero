@@ -1,0 +1,19 @@
+# MP-13: durabilidade antes da criação financeira
+
+30/11/2026. Subetapa em andamento, sem push, deploy ou efeito financeiro real. Não conclui MP-13; o progresso global permanece em 9/64.
+
+## Reprodução e plano
+
+Dois testes controlados reproduziram ausência de pagamento local durante a chamada de criação e duas chamadas ao provedor depois de perder a resposta e expirar a reserva HTTP. O provedor é fake; isso não afirma duplicação observada em produção. Os testes de aplicação continuam vermelhos até ligar o novo estado ao produtor.
+
+O [plano de correção](../../superpowers/plans/2026-11-30-durabilidade-da-criacao-financeira.md) separa estado, proteção SQL, caminhos síncronos, worker, assinatura/recuperação e revisão integrada.
+
+## Etapa 1 revisada: estado e persistência
+
+Pagamento e assinatura conservam `providerCreation` no próprio agregado, sem tabela financeira paralela. PREPARED não autoriza confirmação; iniciar registra execução e instante canônicos, UNKNOWN conserva a mesma execução e não pode reiniciar. O vínculo externo existente não pode ser trocado por outro. O domínio retorna cópias e recusa estado corrompido ou campos extras. O hash desconhecido só é representável para fila ASYNC legada, cuja admissão ainda dependerá da proteção SQL da etapa 2.
+
+Migration `0034_provider_creation` foi gerada pelo Drizzle oficial: somente duas colunas JSONB nullable, sem default ou backfill. Mappers incluem INSERT, UPDATE e restauração, mantendo a exclusão do token de cartão. Nenhum produtor foi habilitado por este checkpoint.
+
+Evidência: 235 testes de domínio, 628 assertivas; typecheck completo de Payments. PostgreSQL real descartável: 15 testes, 86 assertivas, incluindo o diário financeiro existente. As novas verificações provam persistência do estado e estabilidade da referência/outbox financeira quando só a operação muda. A assinatura continua PENDING com zero ciclos. O estado operacional não concede acesso nem liquidação.
+
+Revisão identificou uma mudança involuntária na prioridade dos erros do agregado; corrigida para preservar a transição inválida já esperada pelos consumidores. Guards SQL e proteção contra worker antigo são a etapa seguinte. O defeito reproduzido não está declarado corrigido só pela existência das colunas.

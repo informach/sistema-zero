@@ -118,6 +118,7 @@ export class DrizzleSubscriptionRepository implements SubscriptionRepository {
         .update(subscriptions)
         .set({
           version: snap.version + 1,
+          providerCreation: values.providerCreation,
           status: values.status,
           card: values.card,
           providerSubscriptionId: values.providerSubscriptionId,
@@ -364,6 +365,7 @@ function snapshotToRow(snap: SubscriptionSnapshot): typeof subscriptions.$inferI
     card: snap.card,
     customer: snap.customer,
     idempotencyKey: snap.idempotencyKey,
+    providerCreation: snap.providerCreation ?? null,
     cyclesCompleted: snap.cyclesCompleted,
     lastChargeId: snap.lastChargeId,
     lastChargeAt: snap.lastChargeAt,
@@ -395,6 +397,7 @@ export function rowToSnapshot(row: SubscriptionRow): SubscriptionSnapshot {
     card: row.card,
     customer: row.customer ?? null,
     idempotencyKey: row.idempotencyKey,
+    providerCreation: row.providerCreation,
     cyclesCompleted: row.cyclesCompleted,
     lastChargeId: row.lastChargeId ?? null,
     lastChargeAt: row.lastChargeAt ?? null,

@@ -77,6 +77,7 @@ export class DrizzlePaymentRepository implements PaymentRepository {
             .update(payments)
             .set({
               version: snap.version + 1,
+              providerCreation: values.providerCreation,
               status: values.status,
               amountInCents: values.amountInCents,
               providerPaymentId: values.providerPaymentId,
@@ -258,6 +259,7 @@ export function snapshotToRow(snap: PaymentSnapshot): typeof payments.$inferInse
     providerPaymentId: snap.providerPaymentId,
     txid: snap.txid,
     idempotencyKey: snap.idempotencyKey,
+    providerCreation: snap.providerCreation ?? null,
     // NUNCA persiste o `token` (payment_token da Efí): é single-use, já foi
     // consumido na cobrança e nada o lê de volta — guardá-lo só ampliaria o
     // raio de um vazamento de banco. Persistimos apenas brand/last4/parcelas.
@@ -296,6 +298,7 @@ export function rowToSnapshot(row: PaymentRow): PaymentSnapshot {
     status: toDomainPaymentStatus(row.status),
     provider: row.provider,
     idempotencyKey: row.idempotencyKey,
+    providerCreation: row.providerCreation,
     providerPaymentId: row.providerPaymentId,
     txid: row.txid,
     pixQrCode: row.pixQrCode ?? null,
