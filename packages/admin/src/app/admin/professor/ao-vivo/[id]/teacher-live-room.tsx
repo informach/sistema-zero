@@ -1,11 +1,11 @@
 'use client'
 
-import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
   isLegacyLessonLayout,
   type LessonDraftDocument,
   type LessonSection,
 } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { LessonBlocks } from '@sistemazero/member-shell/components/lesson-blocks'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
@@ -145,7 +145,8 @@ function TeacherLesson({
           />
         ) : null
       }
-      if (block.kind === 'pinta') return <PintaPreview key={block.id} block={block} lessonId={lesson.id} />
+      if (block.kind === 'pinta')
+        return <PintaPreview key={block.id} block={block} lessonId={lesson.id} />
       return <LessonBlocks key={item.id} blocks={[item]} />
     })
   return (
@@ -180,12 +181,26 @@ function TeacherLesson({
   )
 }
 
-function PintaPreview({ block,lessonId }: { block: LessonBlockView;lessonId:string }) {
+function PintaPreview({ block, lessonId }: { block: LessonBlockView; lessonId: string }) {
   const handle = useRef<PintaHandle | null>(null)
   const content = block.content as { initialAsset?: unknown; allowTools?: readonly string[] }
-  const model=PintaLessonModelSchema.safeParse(content.initialAsset)
+  const model = PintaLessonModelSchema.safeParse(content.initialAsset)
   const asset = sanitizePintaAsset(content.initialAsset)
-  if(model.success)return <PintaEmbed initialModel={model.data} modelURL={'/api/members/lessons/'+encodeURIComponent(lessonId)+'/draft/pinta-model?source=published&blockId='+encodeURIComponent(block.id)} handleRef={handle} allowTools={content.allowTools} features={{resize:false,export:false}}/>
+  if (model.success)
+    return (
+      <PintaEmbed
+        initialModel={model.data}
+        modelURL={
+          '/api/members/lessons/' +
+          encodeURIComponent(lessonId) +
+          '/draft/pinta-model?source=published&blockId=' +
+          encodeURIComponent(block.id)
+        }
+        handleRef={handle}
+        allowTools={content.allowTools}
+        features={{ resize: false, export: false }}
+      />
+    )
   return asset ? (
     <PintaEmbed
       initialAsset={asset}

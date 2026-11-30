@@ -2,12 +2,15 @@
 
 import '@sistemazero/pinta/styles.css'
 import { canonicalJson } from '@sistemazero/core/creations'
-import { type PintaLessonModel, PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  type PintaLessonModel,
+  PintaLessonModelSchema,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import { loadPintaLessonModel } from '@sistemazero/member-shell/lib/pinta-lesson-document'
-import { apiGet } from '@/lib/api'
 import { Button } from '@sistemazero/ui/button'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { type RefObject, useEffect, useState } from 'react'
+import { apiGet } from '@/lib/api'
 import { loadPintaEmbedModule, type PintaEmbedModule } from './pinta-embed-loader'
 
 type PintaComponent = PintaEmbedModule['PintaLesson']
@@ -28,9 +31,14 @@ interface Options {
 
 type Props = Options &
   (
-    | { initialAsset: PintaAsset; initialDocument?: never; initialModel?:never; modelURL?:never }
-    | { initialDocument: string; initialAsset?: never; initialModel?:never; modelURL?:never }
-    | { initialModel:PintaLessonModel; modelURL:string; initialAsset?:never; initialDocument?:never }
+    | { initialAsset: PintaAsset; initialDocument?: never; initialModel?: never; modelURL?: never }
+    | { initialDocument: string; initialAsset?: never; initialModel?: never; modelURL?: never }
+    | {
+        initialModel: PintaLessonModel
+        modelURL: string
+        initialAsset?: never
+        initialDocument?: never
+      }
   )
 
 /**
@@ -58,25 +66,30 @@ export function PintaEmbed({
   const [mod, setMod] = useState<PintaEmbedModule | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [loadAttempt, setLoadAttempt] = useState(0)
-  const [modelDocument,setModelDocument]=useState<{identity:string;json:string}|null>(null)
-  const [modelError,setModelError]=useState(false)
-  const modelJson=initialModel?canonicalJson(initialModel):null
-  const modelIdentity=modelJson&&modelURL?modelJson+':'+modelURL:null
-  useEffect(()=>{
-    if(!modelJson||!modelURL)return
-    const controller=new AbortController(),identity=modelJson+':'+modelURL
+  const [modelDocument, setModelDocument] = useState<{ identity: string; json: string } | null>(
+    null,
+  )
+  const [modelError, setModelError] = useState(false)
+  const modelJson = initialModel ? canonicalJson(initialModel) : null
+  const modelIdentity = modelJson && modelURL ? modelJson + ':' + modelURL : null
+  useEffect(() => {
+    if (!modelJson || !modelURL) return
+    const controller = new AbortController(),
+      identity = modelJson + ':' + modelURL
     setModelDocument(null)
     setModelError(false)
-    void (async()=>{
+    void (async () => {
       try {
-        const model=PintaLessonModelSchema.parse(JSON.parse(modelJson))
-        const view=await apiGet<unknown>(modelURL,{signal:controller.signal})
-        const document=await loadPintaLessonModel(view,model,{signal:controller.signal})
-        if(!controller.signal.aborted)setModelDocument({identity,json:document.json})
-      } catch {if(!controller.signal.aborted)setModelError(true)}
+        const model = PintaLessonModelSchema.parse(JSON.parse(modelJson))
+        const view = await apiGet<unknown>(modelURL, { signal: controller.signal })
+        const document = await loadPintaLessonModel(view, model, { signal: controller.signal })
+        if (!controller.signal.aborted) setModelDocument({ identity, json: document.json })
+      } catch {
+        if (!controller.signal.aborted) setModelError(true)
+      }
     })()
-    return ()=>controller.abort()
-  },[modelJson,modelURL,loadAttempt])
+    return () => controller.abort()
+  }, [modelJson, modelURL, loadAttempt])
 
   useEffect(() => {
     let active = true
@@ -98,14 +111,22 @@ export function PintaEmbed({
   }, [loadAttempt])
 
   const PintaLesson = mod?.PintaLesson as PintaComponent | undefined
-  const document=initialModel?(modelDocument?.identity===modelIdentity?modelDocument.json:null):initialDocument
-  const seed=document?{initialDocument:document}:initialAsset?{initialAsset}:null
+  const document = initialModel
+    ? modelDocument?.identity === modelIdentity
+      ? modelDocument.json
+      : null
+    : initialDocument
+  const seed = document ? { initialDocument: document } : initialAsset ? { initialAsset } : null
 
   return (
     <div className={`overflow-hidden rounded-lg border border-border bg-muted ${className}`}>
       {loadError || modelError ? (
         <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-muted-foreground text-sm">
-          <p>{modelError?'Não consegui abrir o modelo completo. Seus dados foram mantidos.':'Não foi possível carregar o Pinta.'}</p>
+          <p>
+            {modelError
+              ? 'Não consegui abrir o modelo completo. Seus dados foram mantidos.'
+              : 'Não foi possível carregar o Pinta.'}
+          </p>
           <Button
             type="button"
             size="sm"

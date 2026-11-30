@@ -16,9 +16,11 @@ import { PintaLessonModelSourceService } from '../../members/src/application/lea
 import type { PintaCausalStorage } from '../src/server/pinta-causal-proof'
 
 mock.module('server-only', () => ({}))
-const { createPintaLessonModelUploadRoutes, preparePintaLessonModelCommand, createPintaLessonModelPreviewRoute } = await import(
-  '../src/routes/pinta-lesson-model-upload'
-)
+const {
+  createPintaLessonModelUploadRoutes,
+  preparePintaLessonModelCommand,
+  createPintaLessonModelPreviewRoute,
+} = await import('../src/routes/pinta-lesson-model-upload')
 
 async function fixture() {
   const asset = createLessonAsset('vector-background', 32, 'Modelo da aula')
@@ -438,32 +440,75 @@ test('trocar o formulário durante o preparo não envia o PUT nem confirma o arq
   }
 })
 
-
-test('prévia da equipe seleciona o bloco no rascunho/publicado autorizado e não aceita referência da query',async()=>{
-  const f=await fixture()
+test('prévia da equipe seleciona o bloco no rascunho/publicado autorizado e não aceita referência da query', async () => {
+  const f = await fixture()
   try {
     await f.upload()
-    const result=await (await f.call('POST')).json(),blockId=randomUUID(),calls:string[]=[],signed:string[]=[]
-    const route=createPintaLessonModelPreviewRoute({read:async(id,source)=>{calls.push(id+'/'+source);return {status:200,body:{document:{blocks:[{id:blockId,content:{kind:'pinta',initialAsset:result.model}}]}}}},sign:async(key)=>{signed.push(key);return 'https://private.test/'+key}})
-    for(const source of ['draft','published']){
-      const response=await route.GET(new Request('https://admin.test/api?source='+source+'&blockId='+blockId+'&storageRef=forged'),{params:Promise.resolve({id:f.lessonId})})
+    const result = await (await f.call('POST')).json(),
+      blockId = randomUUID(),
+      calls: string[] = [],
+      signed: string[] = []
+    const route = createPintaLessonModelPreviewRoute({
+      read: async (id, source) => {
+        calls.push(id + '/' + source)
+        return {
+          status: 200,
+          body: {
+            document: {
+              blocks: [{ id: blockId, content: { kind: 'pinta', initialAsset: result.model } }],
+            },
+          },
+        }
+      },
+      sign: async (key) => {
+        signed.push(key)
+        return 'https://private.test/' + key
+      },
+    })
+    for (const source of ['draft', 'published']) {
+      const response = await route.GET(
+        new Request(
+          'https://admin.test/api?source=' + source + '&blockId=' + blockId + '&storageRef=forged',
+        ),
+        { params: Promise.resolve({ id: f.lessonId }) },
+      )
       expect(response.status).toBe(200)
-      expect(await response.json()).toEqual({model:result.model,downloadUrl:'https://private.test/'+pintaLessonModelKey(f.input.sha256)})
+      expect(await response.json()).toEqual({
+        model: result.model,
+        downloadUrl: 'https://private.test/' + pintaLessonModelKey(f.input.sha256),
+      })
     }
-    expect(calls).toEqual([f.lessonId+'/draft',f.lessonId+'/published'])
-    expect(signed).toEqual([pintaLessonModelKey(f.input.sha256),pintaLessonModelKey(f.input.sha256)])
-    const absent=await route.GET(new Request('https://admin.test/api?blockId='+randomUUID()),{params:Promise.resolve({id:f.lessonId})})
+    expect(calls).toEqual([f.lessonId + '/draft', f.lessonId + '/published'])
+    expect(signed).toEqual([
+      pintaLessonModelKey(f.input.sha256),
+      pintaLessonModelKey(f.input.sha256),
+    ])
+    const absent = await route.GET(new Request('https://admin.test/api?blockId=' + randomUUID()), {
+      params: Promise.resolve({ id: f.lessonId }),
+    })
     expect(absent.status).toBe(404)
     expect(signed).toHaveLength(2)
-  } finally {f.close()}
+  } finally {
+    f.close()
+  }
 })
 
-test('prévia negada e cancelada não assinam arquivo',async()=>{
-  const signed:string[]=[]
-  const route=createPintaLessonModelPreviewRoute({read:async()=>({status:403,body:{error:{code:'FORBIDDEN'}}}),sign:async(key)=>{signed.push(key);return 'private'}})
-  const context={params:Promise.resolve({id:randomUUID()})},url='https://admin.test/api?blockId='+randomUUID()
-  expect((await route.GET(new Request(url),context)).status).toBe(403)
-  const controller=new AbortController();controller.abort()
-  expect((await route.GET(new Request(url,{signal:controller.signal}),context)).status).toBe(499)
+test('prévia negada e cancelada não assinam arquivo', async () => {
+  const signed: string[] = []
+  const route = createPintaLessonModelPreviewRoute({
+    read: async () => ({ status: 403, body: { error: { code: 'FORBIDDEN' } } }),
+    sign: async (key) => {
+      signed.push(key)
+      return 'private'
+    },
+  })
+  const context = { params: Promise.resolve({ id: randomUUID() }) },
+    url = 'https://admin.test/api?blockId=' + randomUUID()
+  expect((await route.GET(new Request(url), context)).status).toBe(403)
+  const controller = new AbortController()
+  controller.abort()
+  expect((await route.GET(new Request(url, { signal: controller.signal }), context)).status).toBe(
+    499,
+  )
   expect(signed).toEqual([])
 })

@@ -109,28 +109,71 @@ export async function preparePintaLessonModelCommand(
   return { ...command, change: { ...command.change, model: model.data }, modelSourceURL: sourceURL }
 }
 
-
 /** Staff previews select a block from the authorized current/published document, never a browser reference. */
-export function createPintaLessonModelPreviewRoute(ports:Pick<Ports,'sign'>&{
-  read(lessonId:string,source:'draft'|'published',signal:AbortSignal):Promise<{status:number;body:unknown}>
-}) {
-  const respond=(status:number,body:unknown)=>NextResponse.json(body,{status,headers:{'cache-control':'private, no-store'}})
-  return {GET:async(request:Request,context:{params:Promise<{id:string}>})=>{
-    const signal=AbortSignal.any([request.signal,AbortSignal.timeout(50_000)]),owned=<T>(operation:()=>Promise<T>)=>awaitWithSignal(operation,signal)
-    try {
-      const {id}=await owned(()=>context.params),query=new URL(request.url).searchParams,blockId=query.get('blockId'),source=query.get('source')??'draft'
-      if(!z.uuid().safeParse(id).success||!z.uuid().safeParse(blockId).success||!['draft','published'].includes(source))return respond(400,{error:{code:'VALIDATION_ERROR'}})
-      const result=await owned(()=>ports.read(id,source as 'draft'|'published',signal))
-      if(result.status!==200)return respond(result.status,result.body)
-      const body=result.body,document=body&&typeof body==='object'&&'document'in body?body.document:null
-      const blocks=document&&typeof document==='object'&&'blocks'in document&&Array.isArray(document.blocks)?document.blocks:[]
-      const block:unknown=blocks.find(item=>item&&typeof item==='object'&&'id'in item&&item.id===blockId)
-      const content=block&&typeof block==='object'&&'content'in block?block.content:null
-      if(!content||typeof content!=='object'||!('kind'in content)||content.kind!=='pinta'||!('initialAsset'in content))return respond(404,{error:{code:'NOT_FOUND'}})
-      const model=PintaLessonModelSchema.safeParse(content.initialAsset)
-      if(!model.success)return respond(404,{error:{code:'NOT_FOUND'}})
-      const downloadUrl=await owned(()=>ports.sign(pintaLessonModelKey(model.data.sha256),signal))
-      return respond(200,{model:model.data,downloadUrl})
-    } catch {return respond(request.signal.aborted?499:503,{error:{code:request.signal.aborted?'REQUEST_CANCELLED':'PINTA_MODEL_UNAVAILABLE',message:'Não consegui abrir o modelo completo. Seus dados foram mantidos.'}})}
-  }}
+export function createPintaLessonModelPreviewRoute(
+  ports: Pick<Ports, 'sign'> & {
+    read(
+      lessonId: string,
+      source: 'draft' | 'published',
+      signal: AbortSignal,
+    ): Promise<{ status: number; body: unknown }>
+  },
+) {
+  const respond = (status: number, body: unknown) =>
+    NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
+  return {
+    GET: async (request: Request, context: { params: Promise<{ id: string }> }) => {
+      const signal = AbortSignal.any([request.signal, AbortSignal.timeout(50_000)]),
+        owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, signal)
+      try {
+        const { id } = await owned(() => context.params),
+          query = new URL(request.url).searchParams,
+          blockId = query.get('blockId'),
+          source = query.get('source') ?? 'draft'
+        if (
+          !z.uuid().safeParse(id).success ||
+          !z.uuid().safeParse(blockId).success ||
+          !['draft', 'published'].includes(source)
+        )
+          return respond(400, { error: { code: 'VALIDATION_ERROR' } })
+        const result = await owned(() => ports.read(id, source as 'draft' | 'published', signal))
+        if (result.status !== 200) return respond(result.status, result.body)
+        const body = result.body,
+          document = body && typeof body === 'object' && 'document' in body ? body.document : null
+        const blocks =
+          document &&
+          typeof document === 'object' &&
+          'blocks' in document &&
+          Array.isArray(document.blocks)
+            ? document.blocks
+            : []
+        const block: unknown = blocks.find(
+          (item) => item && typeof item === 'object' && 'id' in item && item.id === blockId,
+        )
+        const content =
+          block && typeof block === 'object' && 'content' in block ? block.content : null
+        if (
+          !content ||
+          typeof content !== 'object' ||
+          !('kind' in content) ||
+          content.kind !== 'pinta' ||
+          !('initialAsset' in content)
+        )
+          return respond(404, { error: { code: 'NOT_FOUND' } })
+        const model = PintaLessonModelSchema.safeParse(content.initialAsset)
+        if (!model.success) return respond(404, { error: { code: 'NOT_FOUND' } })
+        const downloadUrl = await owned(() =>
+          ports.sign(pintaLessonModelKey(model.data.sha256), signal),
+        )
+        return respond(200, { model: model.data, downloadUrl })
+      } catch {
+        return respond(request.signal.aborted ? 499 : 503, {
+          error: {
+            code: request.signal.aborted ? 'REQUEST_CANCELLED' : 'PINTA_MODEL_UNAVAILABLE',
+            message: 'Não consegui abrir o modelo completo. Seus dados foram mantidos.',
+          },
+        })
+      }
+    },
+  }
 }
