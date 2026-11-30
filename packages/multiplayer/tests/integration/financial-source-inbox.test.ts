@@ -30,6 +30,7 @@ import { createDbConnection as createPaymentsConnection } from '../../../payment
 import { DrizzleFinancialSourceJournal } from '../../../payments/src/infrastructure/persistence/drizzle/financial-source-journal'
 import { DrizzlePaymentRepository } from '../../../payments/src/infrastructure/persistence/drizzle/payment.repository'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
+import { createHostingFactsFixture } from '../helpers/hosting-facts'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
@@ -266,12 +267,12 @@ test('grant, financial inbox and hosting projection share one transaction with r
     space: { kind: 'public', id: null },
   }
   // Normalized manual facts are controlled here. Financial-to-hosting normalization is a separate gate.
-  for (const capability of ['single-player', 'multiplayer'])
-    await rig.db.sql`
-    insert into members.studio_hosting_intervals(id,account_id,profile_id,source_kind,source_id,source_version,
-      capability,starts_at,ends_at,status,evidence_hash,created_at)
-    values(${randomUUID()},${f.accountId},${binding.profileId},'manual',${randomUUID()},1,${capability},
-      '2026-01-01T00:00:00Z','2027-01-01T00:00:00Z','confirmed',${'b'.repeat(64)},now())`
+  await createHostingFactsFixture(connection)(binding, {
+    kind: 'manual',
+    capability: 'both',
+    startsAt: '2026-01-01T00:00:00Z',
+    endsAt: '2027-01-01T00:00:00Z',
+  })
   const rejected = await applicationRejection(
     f.unit.run(f.input, async (scope) => {
       await f.prepared.apply(scope)

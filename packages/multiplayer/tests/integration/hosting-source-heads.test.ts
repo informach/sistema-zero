@@ -5,12 +5,14 @@ import {
   HostingSourceConflictError,
   type HostingSourceProposal,
   type HostingSourceSnapshot,
+  HostingSourceUnavailableError,
   hostingSourceSnapshotHash,
   prepareHostingSourceSnapshot,
 } from '../../../members/src/domain/studio/hosting-source-state'
 import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { hostingOutbox } from '../../../members/src/infrastructure/persistence/drizzle/hosting-schema'
+import { readCurrentHostingSources } from '../../../members/src/infrastructure/persistence/drizzle/hosting-source.reader'
 import { DrizzleHostingSourceStore } from '../../../members/src/infrastructure/persistence/drizzle/hosting-source.store'
 import {
   studioHostingSourceHeads as heads,
@@ -178,6 +180,18 @@ test('read verifies the actual canonical snapshot hash instead of trusting coher
     })
   })
   expect(await rejected(read(proposal))).toBeInstanceOf(HostingSourceConflictError)
+  const target = {
+    publicationId: randomUUID(),
+    revision: 'a'.repeat(64),
+    accountId: proposal.definition.accountId,
+    profileId: randomUUID(),
+    audience: 'kids' as const,
+    ownershipVersion: 1,
+    space: { kind: 'public' as const, id: null },
+  }
+  expect(
+    await rejected(connection.db.transaction((tx) => readCurrentHostingSources(tx, target))),
+  ).toBeInstanceOf(HostingSourceUnavailableError)
 })
 
 test('concurrent different financial versions cannot move a dependency backwards', async () => {

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import {
   addCalendarMonths,
+  HOSTING_POLICY_VERSION,
   type HostingPolicyInput,
   mergeRightsIntervals,
   type RightsInterval,
@@ -48,7 +49,7 @@ function fixture(overrides: Partial<HostingPolicyInput> = {}): HostingPolicyInpu
     },
     manifest,
     intervals: [],
-    policyVersion: 1,
+    policyVersion: HOSTING_POLICY_VERSION,
     rightsEpoch: 1,
     legacyGraceEnd: null,
     ...overrides,
@@ -151,6 +152,11 @@ test('transição legada explícita não concede Multiplayer e versões desconhe
     resolveHostingPolicy(fixture({ now: legacyGraceEnd, manifest: null, legacyGraceEnd })).allowed,
   ).toBe(false)
   expect(
-    resolveHostingPolicy(fixture({ manifest: null, legacyGraceEnd, policyVersion: 2 })),
+    resolveHostingPolicy(
+      fixture({ manifest: null, legacyGraceEnd, policyVersion: HOSTING_POLICY_VERSION + 1 }),
+    ),
+  ).toMatchObject({ allowed: false, reason: 'PROTOCOL_MISMATCH' })
+  expect(
+    resolveHostingPolicy(fixture({ manifest: null, legacyGraceEnd, policyVersion: 1 })),
   ).toMatchObject({ allowed: false, reason: 'PROTOCOL_MISMATCH' })
 })

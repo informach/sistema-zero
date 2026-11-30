@@ -5,6 +5,7 @@ import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/tes
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { projectStudioHosting } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
 import { sql } from '../../../members/tests/drizzle-operators'
+import { createHostingFactsFixture } from '../helpers/hosting-facts'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
@@ -52,12 +53,12 @@ async function source() {
     space: { kind: 'public', id: null },
   }
   // Controlled normalized facts: this test proves transaction composition, not financial authority.
-  for (const capability of ['single-player', 'multiplayer'])
-    await rig.db.sql`
-    insert into members.studio_hosting_intervals(id,account_id,profile_id,source_kind,source_id,source_version,
-      capability,starts_at,ends_at,status,evidence_hash,created_at)
-    values(${randomUUID()},${binding.accountId},${binding.profileId},'manual',${randomUUID()},1,${capability},
-      '2026-11-01T00:00:00Z','2026-12-01T00:00:00Z','confirmed',${'b'.repeat(64)},now())`
+  await createHostingFactsFixture(connection)(binding, {
+    kind: 'manual',
+    capability: 'both',
+    startsAt: '2026-11-01T00:00:00Z',
+    endsAt: '2026-12-01T00:00:00Z',
+  })
   return binding
 }
 const clock = () => new Date('2026-11-30T12:00:00.000Z')

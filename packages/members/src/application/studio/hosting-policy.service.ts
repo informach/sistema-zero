@@ -7,6 +7,7 @@ import type {
   StudioExecutionProofPort,
   StudioHostingPolicyRepository,
 } from '../../domain/ports/studio-hosting-policy.port'
+import { HostingSourceUnavailableError } from '../../domain/studio/hosting-source-state'
 import { PublicationOwnershipUnresolvedError } from '../../domain/studio/publication-binding.errors'
 import type { PublicationBindingService } from './publication-binding.service'
 
@@ -42,6 +43,7 @@ export class HostingPolicyService {
     // This financial-only endpoint is not yet a scoped visibility/admission authority (MP-14).
     if (binding.space.kind !== 'public')
       return { ...selected, allowed: false, reason: 'SPACE_FORBIDDEN' }
+    if (selected.reason === 'SERVICE_UNAVAILABLE') throw new HostingSourceUnavailableError()
     const now = this.deps.clock().getTime()
     if (
       selected.allowed &&

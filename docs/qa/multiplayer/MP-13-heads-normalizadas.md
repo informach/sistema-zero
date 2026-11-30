@@ -42,7 +42,7 @@ Os cenários novos usam fatos normalizados controlados em banco descartável. El
 
 ## Continuação obrigatória
 
-O leitor da decisão de execução das publicações ainda usa os intervalos antigos. É necessário substituí-lo pela leitura dos ponteiros atuais, com orçamento total de dados e respeito ao beneficiário. Também falta ligar os normalizadores reais, a prova financeira fresca e as alterações administrativas à reprojeção de direitos/época/outbox. A forma institucional declarada aqui não conclui a integração de MP-14. O consumidor novo do Funil continua em 503 até o aceite completo.
+Neste checkpoint, o leitor da decisão de execução ainda usava os intervalos antigos. A substituição posterior, com orçamento total de dados e respeito ao beneficiário, está em [leitura atual](MP-13-leitura-atual.md). Falta ligar os normalizadores reais, a prova financeira fresca e as alterações administrativas à reprojeção de direitos/época/outbox. A forma institucional declarada aqui não conclui a integração de MP-14. O consumidor novo do Funil continua em 503 até o aceite completo.
 
 ## Implantação e retorno
 

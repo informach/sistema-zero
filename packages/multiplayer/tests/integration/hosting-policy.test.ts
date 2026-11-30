@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { type PublicationBinding, RightsIntervalSchema } from '@sistemazero/core/multiplayer'
+import { HOSTING_POLICY_VERSION, type PublicationBinding } from '@sistemazero/core/multiplayer'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleStudioHostingPolicyRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
+import { createHostingFactsFixture } from '../helpers/hosting-facts'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
@@ -29,6 +30,7 @@ async function hostingRig() {
     ownershipVersion: 1,
     space: { kind: 'public', id: null },
   }
+  const facts = createHostingFactsFixture(connection)
   return {
     sql: rig.db.sql,
     repository,
@@ -44,24 +46,7 @@ async function hostingRig() {
         revokedAt?: string
       } = {},
     ) {
-      const id = randomUUID(),
-        sourceId = options.id ?? randomUUID(),
-        sourceVersion = options.version ?? 1,
-        capability = options.capability ?? 'multiplayer'
-      const checked = RightsIntervalSchema.parse({
-        sourceId,
-        sourceVersion,
-        startsAt: options.startsAt ?? '2027-01-01T00:00:00Z',
-        endsAt: options.endsAt === undefined ? '2027-02-01T00:00:00Z' : options.endsAt,
-        benefits: {
-          singlePlayer: capability === 'single-player',
-          multiplayer: capability === 'multiplayer',
-        },
-      })
-      await rig.db
-        .sql`insert into members.studio_hosting_intervals(id,account_id,profile_id,source_kind,source_id,source_version,capability,starts_at,ends_at,status,revoked_at,evidence_hash,created_at)
-        values (${id},${binding.accountId},${binding.profileId},${options.kind ?? 'purchase'},${sourceId},${sourceVersion},${capability},${checked.startsAt},${checked.endsAt},${options.revokedAt ? 'revoked' : 'confirmed'},${options.revokedAt ?? null},${'b'.repeat(64)},now())`
-      return { id, sourceId }
+      return facts(binding, options)
     },
     async events() {
       return rig.db
@@ -114,7 +99,7 @@ test('fontes independentes sobrevivem à revogação e snapshot novo substitui v
   const rig = await hostingRig()
   try {
     const subscription = await rig.source({ kind: 'subscription', endsAt: '2027-04-01T00:00:00Z' })
-    await rig.source({ kind: 'institution', endsAt: '2027-05-01T00:00:00Z' })
+    const institution = await rig.source({ kind: 'institution', endsAt: '2027-05-01T00:00:00Z' })
     const original = await rig.repository.resolve(
       rig.binding,
       () => new Date('2027-02-01T00:00:00Z'),
@@ -135,10 +120,8 @@ test('fontes independentes sobrevivem à revogação e snapshot novo substitui v
       effectiveEnd: '2027-05-01T00:00:00.000Z',
       rightsEpoch: original.multiplayer.rightsEpoch + 1,
     })
-    const [institution] =
-      await rig.sql`select source_id from members.studio_hosting_intervals where profile_id=${rig.binding.profileId} and source_kind='institution'`
     await rig.source({
-      id: institution!.source_id,
+      id: institution.sourceId,
       kind: 'institution',
       version: 2,
       endsAt: '2027-05-01T00:00:00Z',
@@ -301,7 +284,7 @@ test('uma réplica antiga não sobrescreve projeção de política futura', asyn
   try {
     await rig.source()
     await rig.repository.resolve(rig.binding, () => new Date('2027-01-02T00:00:00Z'))
-    await rig.sql`update members.studio_hosting_projection set policy_version=2 where profile_id=${rig.binding.profileId}`
+    await rig.sql`update members.studio_hosting_projection set policy_version=${HOSTING_POLICY_VERSION + 1} where profile_id=${rig.binding.profileId}`
     let failure: unknown
     try {
       await rig.repository.resolve(rig.binding, () => new Date('2027-01-02T00:00:01Z'))
@@ -311,7 +294,10 @@ test('uma réplica antiga não sobrescreve projeção de política futura', asyn
     expect(failure).toBeInstanceOf(Error)
     const [stored] =
       await rig.sql`select policy_version,rights_epoch from members.studio_hosting_projection where profile_id=${rig.binding.profileId}`
-    expect(stored).toEqual({ policy_version: '2', rights_epoch: '1' })
+    expect(stored).toEqual({
+      policy_version: String(HOSTING_POLICY_VERSION + 1),
+      rights_epoch: '1',
+    })
     expect((await rig.events()).length).toBe(1)
   } finally {
     await rig.dispose()

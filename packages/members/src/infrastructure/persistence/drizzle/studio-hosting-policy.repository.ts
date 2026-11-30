@@ -4,15 +4,14 @@ import {
   HOSTING_POLICY_VERSION,
   type PublicationBinding,
   PublicationBindingSchema,
-  type RightsInterval,
   resolveHostingRights,
 } from '@sistemazero/core/multiplayer'
-import { and, asc, eq, gt, notExists, sql } from 'drizzle-orm'
-import { alias } from 'drizzle-orm/pg-core'
+import { eq, sql } from 'drizzle-orm'
 import type { StudioHostingPolicyRepository } from '../../../domain/ports/studio-hosting-policy.port'
 import { PublicationOwnershipUnresolvedError } from '../../../domain/studio/publication-binding.errors'
 import type { Database } from './db'
-import { hostingOutbox, studioHostingIntervals, studioHostingProjection } from './hosting-schema'
+import { hostingOutbox, studioHostingProjection } from './hosting-schema'
+import { readCurrentHostingSources } from './hosting-source.reader'
 import { lockLearningOwner } from './learning-owner-lock'
 import { accountDeletionFences } from './schema'
 
@@ -60,52 +59,9 @@ export async function projectStudioHosting(
   if (previous && previous.policyVersion > HOSTING_POLICY_VERSION)
     throw new Error('A projeção exige uma versão mais nova da política de hospedagem.')
   const deletionFencedAt = previous?.deletionFencedAt ?? fence?.createdAt ?? null
-  const newer = alias(studioHostingIntervals, 'newer_hosting_source')
-  const rows = await tx
-    .select()
-    .from(studioHostingIntervals)
-    .where(
-      and(
-        eq(studioHostingIntervals.profileId, binding.profileId),
-        eq(studioHostingIntervals.accountId, binding.accountId),
-        notExists(
-          tx
-            .select({ id: newer.id })
-            .from(newer)
-            .where(
-              and(
-                eq(newer.profileId, studioHostingIntervals.profileId),
-                eq(newer.accountId, studioHostingIntervals.accountId),
-                eq(newer.sourceKind, studioHostingIntervals.sourceKind),
-                eq(newer.sourceId, studioHostingIntervals.sourceId),
-                gt(newer.sourceVersion, studioHostingIntervals.sourceVersion),
-              ),
-            ),
-        ),
-      ),
-    )
-    .orderBy(asc(studioHostingIntervals.id))
-    .limit(4097)
-  if (rows.length > 4096) throw new Error('Fontes acima do limite da projeção de hospedagem.')
-  for (const row of rows)
-    if (
-      !['confirmed', 'revoked'].includes(row.status) ||
-      !['single-player', 'multiplayer'].includes(row.capability) ||
-      !['purchase', 'subscription', 'manual', 'institution'].includes(row.sourceKind)
-    )
-      throw new Error('A fonte exige uma versão mais nova da política de hospedagem.')
-  const evidence = rows.map((row) => ({
-    id: row.id,
-    sourceKind: row.sourceKind,
-    sourceId: row.sourceId,
-    sourceVersion: row.sourceVersion,
-    capability: row.capability,
-    startsAt: row.startsAt.toISOString(),
-    endsAt: row.endsAt?.toISOString() ?? null,
-    status: row.status,
-    revokedAt: row.revokedAt?.toISOString() ?? null,
-    evidenceHash: row.evidenceHash,
-  }))
+  const sources = deletionFencedAt
+    ? { intervals: [], evidence: [], eventIds: [] }
+    : await readCurrentHostingSources(tx, binding)
   const projectionHash = createHash('sha256')
     .update(
       canonicalJson({
@@ -113,43 +69,32 @@ export async function projectStudioHosting(
         accountId: binding.accountId,
         profileId: binding.profileId,
         deletionFence: deletionFencedAt?.toISOString() ?? null,
-        sources: evidence,
+        sources: sources.evidence,
       }),
     )
     .digest('hex')
   const changed = previous?.projectionHash !== projectionHash
   const rightsEpoch = changed ? (previous?.rightsEpoch ?? 0) + 1 : previous!.rightsEpoch
   if (!Number.isSafeInteger(rightsEpoch)) throw new Error('Época de direitos esgotada.')
-  const intervals: RightsInterval[] = []
-  if (!fence && !previous?.deletionFencedAt)
-    for (const row of rows) {
-      const endsAt =
-        row.status === 'revoked'
-          ? Math.min(row.endsAt?.getTime() ?? Infinity, row.revokedAt!.getTime())
-          : (row.endsAt?.getTime() ?? Infinity)
-      if (endsAt <= row.startsAt.getTime()) continue
-      intervals.push({
-        startsAt: row.startsAt.toISOString(),
-        endsAt: Number.isFinite(endsAt) ? new Date(endsAt).toISOString() : null,
-        sourceId: `${row.sourceKind}:${row.sourceId}`,
-        sourceVersion: row.sourceVersion,
-        benefits: {
-          singlePlayer: row.capability === 'single-player',
-          multiplayer: row.capability === 'multiplayer',
-        },
-      })
-    }
   // Read the authoritative clock after locks and source reads, not before a queued transaction.
   const now = new Date(clock().getTime())
   if (!Number.isFinite(now.getTime())) throw new Error('Relógio de hospedagem inválido.')
   const decisions = resolveHostingRights({
     now: now.toISOString(),
     binding,
-    intervals,
+    intervals: sources.intervals,
     policyVersion: HOSTING_POLICY_VERSION,
     rightsEpoch,
     legacyGraceEnd: null,
   })
+  if (!deletionFencedAt && sources.evidence.some((source) => source.status === 'review')) {
+    for (const decision of [decisions.individual, decisions.multiplayer])
+      if (!decision.allowed) {
+        decision.reason = 'SERVICE_UNAVAILABLE'
+        decision.effectiveEnd = null
+        if (!decisions.individual.allowed) decision.singlePlayerEnd = null
+      }
+  }
   const values = {
     accountId: binding.accountId,
     policyVersion: HOSTING_POLICY_VERSION,
@@ -163,7 +108,8 @@ export async function projectStudioHosting(
       ? new Date(decisions.multiplayer.effectiveEnd)
       : null,
     recheckAt: new Date(decisions.individual.recheckAt),
-    intervalIds: rows.map((row) => row.id),
+    intervalIds: [],
+    sourceEventIds: sources.eventIds,
     projectionHash,
     deletionFencedAt,
     updatedAt: now,

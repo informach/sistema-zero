@@ -5,6 +5,7 @@ import {
   check,
   foreignKey,
   index,
+  integer,
   jsonb,
   pgSchema,
   primaryKey,
@@ -32,6 +33,7 @@ export const studioHostingSourceSnapshots = members.table(
     snapshotHash: text('snapshot_hash').notNull(),
     status: text('status').$type<'resolved' | 'review'>().notNull(),
     snapshot: jsonb('snapshot').$type<HostingSourceSnapshot>().notNull(),
+    snapshotBytes: integer('snapshot_bytes').generatedAlwaysAs(sql`octet_length("snapshot"::text)`),
     recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
   },
   (t) => [

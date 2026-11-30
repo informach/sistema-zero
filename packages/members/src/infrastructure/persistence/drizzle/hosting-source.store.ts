@@ -139,40 +139,51 @@ export class DrizzleHostingSourceStore {
       .where(and(eq(heads.sourceKind, this.source.kind), eq(heads.sourceId, this.source.id)))
       .for('update')
     if (!row) return null
-    const { head, record } = row
-    const snapshot = assertHostingSourceSnapshot(record.snapshot)
-    const expected = {
+    return verifyHostingSourceRecord(row.head, row.record, {
       accountId: this.accountId,
-      sourceKind: this.source.kind,
-      sourceId: this.source.id,
-      sourceVersion: snapshot.sourceVersion,
-      eventId: snapshot.eventId,
-      definitionHash: snapshot.definitionHash,
-      dependencyHash: snapshot.dependencyHash,
-      contentHash: snapshot.contentHash,
-      snapshotHash: hostingSourceSnapshotHash(snapshot),
-      status: snapshot.resolution.status,
-    }
-    const profileId =
-      snapshot.definition.beneficiary.kind === 'profile'
-        ? snapshot.definition.beneficiary.profileId
-        : null
+      source: this.source,
+    })
+  }
+}
+
+/** Checks real persisted rows against the caller's trusted scope; a body cannot supply that scope. */
+export function verifyHostingSourceRecord(
+  head: typeof heads.$inferSelect,
+  record: typeof snapshots.$inferSelect,
+  context: { accountId: string; source: HostingSource },
+) {
+  const snapshot = assertHostingSourceSnapshot(record.snapshot)
+  const expected = {
+    accountId: context.accountId,
+    sourceKind: context.source.kind,
+    sourceId: context.source.id,
+    sourceVersion: snapshot.sourceVersion,
+    eventId: snapshot.eventId,
+    definitionHash: snapshot.definitionHash,
+    dependencyHash: snapshot.dependencyHash,
+    contentHash: snapshot.contentHash,
+    snapshotHash: hostingSourceSnapshotHash(snapshot),
+    status: snapshot.resolution.status,
+  }
+  const profileId =
+    snapshot.definition.beneficiary.kind === 'profile'
+      ? snapshot.definition.beneficiary.profileId
+      : null
+  if (
+    snapshot.definition.accountId !== context.accountId ||
+    canonicalJson(snapshot.definition.source) !== canonicalJson(context.source) ||
+    record.recordedAt.toISOString() !== snapshot.recordedAt ||
+    head.updatedAt.toISOString() !== snapshot.recordedAt ||
+    head.beneficiaryProfileId !== profileId
+  )
+    throw new HostingSourceConflictError()
+  for (const [field, value] of Object.entries(expected))
     if (
-      snapshot.definition.accountId !== this.accountId ||
-      canonicalJson(snapshot.definition.source) !== canonicalJson(this.source) ||
-      record.recordedAt.toISOString() !== snapshot.recordedAt ||
-      head.updatedAt.toISOString() !== snapshot.recordedAt ||
-      head.beneficiaryProfileId !== profileId
+      !(field in head) ||
+      !(field in record) ||
+      Reflect.get(head, field) !== value ||
+      Reflect.get(record, field) !== value
     )
       throw new HostingSourceConflictError()
-    for (const [field, value] of Object.entries(expected))
-      if (
-        !(field in head) ||
-        !(field in record) ||
-        Reflect.get(head, field) !== value ||
-        Reflect.get(record, field) !== value
-      )
-        throw new HostingSourceConflictError()
-    return snapshot
-  }
+  return snapshot
 }

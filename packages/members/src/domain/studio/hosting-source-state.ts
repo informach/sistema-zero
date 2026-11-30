@@ -181,6 +181,12 @@ export class HostingSourceConflictError extends DomainError {
     super('A fonte de hospedagem não corresponde à autoridade registrada.')
   }
 }
+export class HostingSourceUnavailableError extends DomainError {
+  readonly code = 'HOSTING_SOURCE_UNAVAILABLE'
+  constructor() {
+    super('Não foi possível conferir as fontes de hospedagem desta publicação.')
+  }
+}
 
 /** Storage integrity, not authentication. The owning application must resolve actual current authority. */
 export function prepareHostingSourceSnapshot(

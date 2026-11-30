@@ -133,6 +133,7 @@ export const studioHostingProjection = members.table(
     multiplayerEnd: instant('multiplayer_end'),
     recheckAt: instant('recheck_at').notNull(),
     intervalIds: uuid('interval_ids').array().notNull(),
+    sourceEventIds: uuid('source_event_ids').array().notNull().default(sql`'{}'::uuid[]`),
     projectionHash: text('projection_hash').notNull(),
     deletionFencedAt: instant('deletion_fenced_at'),
     updatedAt: instant('updated_at').notNull(),
@@ -152,6 +153,10 @@ export const studioHostingProjection = members.table(
       sql`cardinality(${t.intervalIds}) <= 4096 and array_position(${t.intervalIds},null) is null`,
     ),
     index('studio_hosting_projection_account_idx').on(t.accountId),
+    strictCheck(
+      'studio_hosting_projection_sources',
+      sql`cardinality(${t.sourceEventIds}) <= 4096 and array_position(${t.sourceEventIds},null) is null`,
+    ),
     index('studio_hosting_projection_recheck_idx').on(t.recheckAt),
   ],
 )

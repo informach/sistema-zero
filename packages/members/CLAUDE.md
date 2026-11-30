@@ -4198,8 +4198,16 @@ para a conta inteira. Declaração institucional não substitui a conferência d
 A referência na outbox tem fonte, revisão, hash e estado, sem o corpo completo de até 2 MiB.
 `aggregateVersion` desse evento é da fonte no payload, não da conta inteira. Referência pendente
 não pode ser apagada/alterada; bookkeeping e limpeza após entrega são permitidos. O leitor
-recalcula os hashes, além dos guards SQL. Os gates SQL usam o runner descartável e histórico de 195 migrations.
+recalcula os hashes, além dos guards SQL. Os gates SQL usam o runner descartável e histórico de 196 migrations.
 
-A decisão de execução das publicações ainda usa a leitura anterior. Não afirmar que esses
-registros sozinhos habilitam Multiplayer ou concluem o consumidor financeiro: o evento novo
-do Funil segue em 503 até a composição, leitura atual, prova fresca e aceite integrados.
+A decisão de execução lê as cabeças atuais; zero e pendência não recuperam intervalos antigos.
+O leitor limita 4.096 fontes, 4 MiB de metadata, 8 MiB de snapshots e 4.096 janelas no total,
+sob lock da conta. `0195` gerada acrescenta tamanho armazenado e eventos na projeção.
+Fontes de perfil não chegam aos irmãos; fontes da conta não precisam de cópia por perfil novo.
+Uma pendência informa indisponibilidade apenas quando falta a capacidade, preservando outra
+fonte confirmada. A política de hosting é V2; rede/kernel continuam na versão anterior.
+
+Não afirmar que esses registros sozinhos habilitam Multiplayer ou concluem o consumidor
+financeiro: faltam normalizadores reais, prova financeira fresca e autoridades de MP-14.
+O evento novo do Funil segue em 503 até a composição e o aceite integrados. Não fazer backfill
+por intervalos positivos legados nem remover a proteção de versão num retorno de aplicação.
