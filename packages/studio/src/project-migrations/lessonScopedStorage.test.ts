@@ -39,7 +39,7 @@ async function fixture() {
 
 test('move projeto, outra versão e progresso, preserva recuperação e reabre no banco do perfil', async () => {
   const f = await fixture()
-  const before = await loadProjectById(f.id, f.source)
+  const before = await prepareEditableStudioProject(await loadProjectById(f.id, f.source))
   expect(await migrateLessonStudioStorage(f)).toEqual({ namespace: f.target.namespace })
   const reopened = await prepareEditableStudioProject(await loadProjectById(f.id, f.target))
   expect(reopened?.name).toBe(f.project.name)
@@ -190,16 +190,17 @@ test('edição na origem depois da preparação impede o corte e preserva as dua
   expect((await readLocalProjectBackup(backups[0]!, f.target))?.name).toBe(f.project.name)
 })
 
-
 test('abertura repetida não relê arquivos históricos, mas uma gravação tardia da página antiga é preservada', async () => {
   const f = await fixture()
   await migrateLessonStudioStorage(f)
   const marker = 'sz:lesson-scope:1:' + f.ownerId + ':' + f.blockId
   const before = await readValue(f.target.store, marker)
-  const target = coldScope(f.target, async mode => {
+  const target = coldScope(f.target, async (mode) => {
     if (mode === 'readwrite') throw Error('A abertura concluída não reimporta o destino')
   })
-  expect(await migrateLessonStudioStorage({ ...f, target })).toEqual({ namespace: f.target.namespace })
+  expect(await migrateLessonStudioStorage({ ...f, target })).toEqual({
+    namespace: f.target.namespace,
+  })
   await writeInOneTransaction(f.source.store, { puts: [[gameStorageKey(f.id), { moedas: '18' }]] })
   await expect(migrateLessonStudioStorage(f)).rejects.toThrow()
   expect(await readValue(f.source.store, gameStorageKey(f.id))).toEqual({ moedas: '18' })

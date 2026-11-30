@@ -15,6 +15,7 @@
     "./pro-assets": "./src/core/proAssets.ts",
     "./python-assets": "./src/core/pythonAssets.ts",
     "./lesson-art": "./src/core/lessonArt.ts",
+    "./lesson-storage": "./src/persistence/lessonStorage.ts",
     "./capture": "./src/capture/index.ts",
     "./blank-project": "./src/core/blankProject.ts",
     "./project-document": "./src/core/projectDocument.ts",
