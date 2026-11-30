@@ -1,5 +1,9 @@
 # CT03 — leitores de revisão e evidência
 
+**Concluído em produção — 30/11/2026.** Este subplano integra a PR307/main `d726d4cd4b6d3e379eab9fb0557f6d479922dfb7`, com árvore da candidata51b qualificada em [11/11 grupos dirigidos](https://github.com/informach/sistema-zero/actions/runs/46499237520), [13/13 oficiais](https://github.com/informach/sistema-zero/actions/runs/46499252151), configuração e equivalência. As três ondas canônicas concluíram, os seis serviços novos estão saudáveis e os seis predecessores foram retirados. O escritor novo é o único ativo; leitores e recuperação históricos permanecem. [Recibo de fechamento](../qa/levantamento-tecnico-2026-11-30/fechamento-codigo-producao.json).
+
+Os relatos intermediários abaixo são históricos da implementação; expressões como WIP, pendente ou sem implantação descrevem a rodada datada, não uma pendência atual deste subplano. Conteúdo de aulas continua na LG03 e Arquipélago/LG10 por último.
+
 Baseline do host completo: ab711e4aa, sete jobs aprovados em 46359696355 (funcional, SQL e cinco tipos). Nenhuma ativação em produção. Esta etapa acrescenta uma segunda prova SQL, portanto a qualificação seguinte tem oito jobs.
 
 Os leitores de entrega própria/cadeia e revisão do professor usam a mesma forma de download, após autorização do registro pelo Members. Atual/anterior é selecionado por bloco e aluno; maestria pelo ID da submissão; evidência pelo ID imutável, aula e proprietário. A requisição liga requestId e copyGeneration da versão exibida. Nenhuma chave de armazenamento é escolhida por query. Negação, referência futura, dono/bloco trocado ou cancelamento não assinam arquivos.
