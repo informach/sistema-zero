@@ -28,4 +28,8 @@ Oficinas:0 inscrições e0 registros de presença no momento observado. Criaçõ
 
 ## Limites desta unidade
 
-Inventário visual por arquivos e capturas e fotografia própria do Arquipélago permanecem em preparação. Os novos contratos Core são aditivos e ainda não substituem decisões de serviço. P1-01 continua em andamento até fechar seus artefatos e provas; P1-02/03 não estão concluídas.
+Esta fotografia inicial foi ampliada pela [revisão da baseline](baseline-revisao.json): main6e5a593af4a261255d79e1c88db2d4745a4dda9b,36arquivos alterados classificados e21fontes visuais com hashes. A observação inicial não é reescrita como se tivesse ocorrido depois.
+
+O [inventário dos recursos](inventario-recursos.json) consultou45tabelas:18live vazias e27do Arquipélago. A direção confirmou que os dois saves do Arquipélago são testes da equipe, inclusive a conta tecnicamente customer; substituição limpa sem compatibilidade artificial. Os56manifests principais registrados do Studio foram lidos sem executar programas:40JavaScript,0Python explícito,16não classificados,0ilegíveis ou hashes divergentes. Isso não é uma varredura de arquivos pessoais não indexados. Preservar os dados/protocolos dos módulos compartilhados; não inventar um adaptador Python legado.
+
+O [catálogo visual](catalogo-visual.md) registra a identidade própria de cada espaço e o procedimento de capturas da main congelada. As capturas e sua inspeção ainda estão pendentes. O [registro dos contratos](contratos-runtime.md) identifica produtores, consumidores, autorização, erro e retomada sem chamar fundações de fluxos completos. P1-01 continua em andamento até fechar suas provas e revisão; P1-02/03 não estão concluídas.

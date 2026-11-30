@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-11-30T08:30:09.074818+00:00",
+  "task": "P1-01",
+  "sourceRef": "origin/main",
+  "sourceCommit": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
+  "previousMainCommit": "f45209fca800525e6e819ce1102ead68dc14278d",
+  "implementationCommitAtObservation": "f1db4f4bdd9ec6cc4207bd6fbc7238edd77d6602",
+  "frozenStagingStart": "9466bba59773c1fd8ef8bdf15421e54308227acf",
+  "stagingInspected": true,
+  "reason": "A direção exigiu o delta dos lotes1–19; o probe histórico stagingInspected=false foi substituído pelo adendo.",
+  "owners": {
+    "technicalExecution": "Codex nesta sessão",
+    "productDecisions": "direção Sistema Zero, decisões da conversa",
+    "releaseAcceptance": "direção Sistema Zero, ainda pendente"
+  },
+  "documentSources": [
+    {
+      "path": "docs/familias-e-escolas/proposta-tecnica/contratos.ts",
+      "sha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-29-fase-1-familias.md",
+      "sha256": "40756eeb8aafa44faca08e2ab421b48339fdab04af902b043a56ae89ebfccfc8"
+    },
+    {
+      "path": "docs/familias-e-escolas/revisao-staging-fase1/levantamento-fase1.md",
+      "sha256": "3560eeed81c044baa175f5d33f9a808dd38b6bd1b46428e90d431aeaf4bd94b0"
+    },
+    {
+      "path": "docs/familias-e-escolas/proposta-recomendada/precificacao.py",
+      "sha256": "0e8d2c9d612f98d5784ae123cfd223f591bde952206bcdb714d1e179e16e651e"
+    },
+    {
+      "path": "docs/familias-e-escolas/planos-implementacao/diretrizes-visuais.md",
+      "sha256": "6a3685d0bff5ba270ef8c7bb3aae170d527723adc6a61b30a06b8df9685c1cec"
+    }
+  ],
+  "mainChanges": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "group": "infra-publicacao",
+      "integrationTask": "P1-20",
+      "decision": "Preservar origem explícita dos exemplos e tmpfs do PostgreSQL de CI, sem alterar produção nesta etapa.",
+      "previousMainSha256": "9572313b431fae836c6c9f3fb6f8d7121e315b2593dde77683ca0bb0f58b49e8",
+      "observedMainSha256": "b9959810717fe7393d7eecbcfc8f77c667aa4c30eeb0ca58f3f2f6cdd6cf9b43",
+      "implementationSha256": "830abc151a5f5bce7d9975d765f30fd0f136889313d88ca0b7601f6865548a80",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": ".github/workflows/ct01-ct02-qualification.yml",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": null,
+      "observedMainSha256": "35c33b80c664644125599f1d4a98e81f2a8403e54c733b3d3bcdd8a9857f5f71",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": ".github/workflows/ct02-voice-budget-qualification.yml",
+      "group": "ct02-voz",
+      "integrationTask": "P1-19",
+      "decision": "Preservar quatro workers e lote de doze; o teto de resposta não é o timeout de uma frase.",
+      "previousMainSha256": null,
+      "observedMainSha256": "7fbcfd86f25a72b8432dd81cf3404c2c942585a47a50b7511719803ea4a37711",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": ".github/workflows/ct05-qualification.yml",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": null,
+      "observedMainSha256": "24e8de58377fe544d2cd4df73de4e78787730660a401318993ae07b14f2d5380",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": ".railway/variables.ts",
+      "group": "infra-publicacao",
+      "integrationTask": "P1-20",
+      "decision": "Preservar origem explícita dos exemplos e tmpfs do PostgreSQL de CI, sem alterar produção nesta etapa.",
+      "previousMainSha256": "8edd3bb1a7f9233bb8a0ab6ab892d859063fae5a64c83442b3f926ee0834bb95",
+      "observedMainSha256": "36f9cf9c33ef45349b0cbbf6521a48d31a1db8cf119d45c82b8c8a988d3fab42",
+      "implementationSha256": "a05395673107a426e41bcabefdb94d6edc886c82f6030976a05d09e71385d84a",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "docs/plans/2026-11-19-identidade-infantil-nome-apelido-design.md",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "3b21aa4694b816ab1cb09645a57e125b76a727c0da184fd1826988c5cac28848",
+      "observedMainSha256": "780e86ccb863b6a0dfebc95eee3b5bf9ce94a6d7610c21d76e4911134e2a22c1",
+      "implementationSha256": "780e86ccb863b6a0dfebc95eee3b5bf9ce94a6d7610c21d76e4911134e2a22c1",
+      "relationship": "same_content"
+    },
+    {
+      "path": "docs/plans/2026-11-29-ct05-medidor-design.md",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": null,
+      "observedMainSha256": "4d4036e6576e6b86374012160eb4b9c6e03acda74108089480554e7e882d13f7",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "docs/plans/2026-11-29-ct05-medidor-implementation.md",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": null,
+      "observedMainSha256": "d292982919456eec8f6f737e3ba3babb6c1a003e2393da5b4cfaa4893c9c4c40",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "docs/plans/2026-11-30-ct02-orcamento-de-voz.md",
+      "group": "ct02-voz",
+      "integrationTask": "P1-19",
+      "decision": "Preservar quatro workers e lote de doze; o teto de resposta não é o timeout de uma frase.",
+      "previousMainSha256": null,
+      "observedMainSha256": "b83a816894d189d6008f0c79454b2031b4b1eb3607ce38f9ad6e0597cbd322ec",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/admin/src/lib/voz-zappy-limites.ts",
+      "group": "ct02-voz",
+      "integrationTask": "P1-19",
+      "decision": "Preservar quatro workers e lote de doze; o teto de resposta não é o timeout de uma frase.",
+      "previousMainSha256": "8dfb82550e3ba404960998c03062501bc1123ac9f8b79f07a429feef71c939e5",
+      "observedMainSha256": "7c6c50d0a64731bb1182e8df5524aefb6c4db2278b8257fce7b0d401ac9aa977",
+      "implementationSha256": "8dfb82550e3ba404960998c03062501bc1123ac9f8b79f07a429feef71c939e5",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/admin/src/server/voz-zappy.ts",
+      "group": "ct02-voz",
+      "integrationTask": "P1-19",
+      "decision": "Preservar quatro workers e lote de doze; o teto de resposta não é o timeout de uma frase.",
+      "previousMainSha256": "9eeac8c4770adeb0f3ce6156134b9b002cf42227fafa437ace1ea36d1afcd5f9",
+      "observedMainSha256": "62b27b69ee74287ae9b93ff2b73c7070082641e04d2429a30235c7a5aecfefff",
+      "implementationSha256": "c8ff3f17c65851444574d0a3966d22f86f3782561de935ed2ac89ec85e9cc040",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts",
+      "group": "ct02-voz",
+      "integrationTask": "P1-19",
+      "decision": "Preservar quatro workers e lote de doze; o teto de resposta não é o timeout de uma frase.",
+      "previousMainSha256": null,
+      "observedMainSha256": "d3858f16a408bb8573d6b1d20e1247bbb66cca02031d606c291f4b43ce175bcb",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/admin/tests/voz-zappy-runtime.test.ts",
+      "group": "ct02-voz",
+      "integrationTask": "P1-19",
+      "decision": "Preservar quatro workers e lote de doze; o teto de resposta não é o timeout de uma frase.",
+      "previousMainSha256": null,
+      "observedMainSha256": "319107fef04a92869de984e3a96cc58977c79e5987845036c195281d18033c7c",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/auth/CLAUDE.md",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "3f3ef33ccc6e2f04c2eba1ca33b46fb874d6e0b3a0e826348d23c02c0e4d1514",
+      "observedMainSha256": "f958505e8132b9c3fadc1e8128a4fc23f209523099356f9a3cebb55b46631863",
+      "implementationSha256": "1dc686d2a6f00aff344f99a2972e87b43a22f25e6a9ab2de93f1231f777d60d9",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/auth/src/application/profiles/update-profile.service.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "cf64b49a6bcb52059588bbe2f008279693cd447870da81f32003ababdf7dea32",
+      "observedMainSha256": "4d7f52a6369fad486bca072f231386814fca7f06374314c14bdee7b56fd69011",
+      "implementationSha256": "4d7f52a6369fad486bca072f231386814fca7f06374314c14bdee7b56fd69011",
+      "relationship": "same_content"
+    },
+    {
+      "path": "packages/auth/src/interfaces/http/routes/profiles.routes.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "80c71a965d2a22e2941359f9ff4cf1a6afe643b3dc16cfcc203e6e8899be84ed",
+      "observedMainSha256": "ab86be7ca6869f10943edcd730b1dc6e3e2aef4850978601a5834b8771a99286",
+      "implementationSha256": "ab86be7ca6869f10943edcd730b1dc6e3e2aef4850978601a5834b8771a99286",
+      "relationship": "same_content"
+    },
+    {
+      "path": "packages/auth/tests/integration/http-server.test.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "69a51facdc586ac75afeabd176c72b12cd558aa2c422951962d35e9718009202",
+      "observedMainSha256": "f4f4e6892a95d649adbee431bbcf64b7f4fa0295d9c88280fd31e400fbe46618",
+      "implementationSha256": "95df5a9a11aa0a7960ab78b60a1285f4f425b1e4d643dcf7ab1cc7c1eb8410a7",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/auth/tests/unit/profile-public-identity.test.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "6514d97b8c9edac52ccd8c75d35aaa0ae31e497fcf79163a97323e7b15becbea",
+      "observedMainSha256": "53d933ea860df31e63debe8c5fd6ae4734b63cabe331bc536e813f7e0ebbe980",
+      "implementationSha256": "53d933ea860df31e63debe8c5fd6ae4734b63cabe331bc536e813f7e0ebbe980",
+      "relationship": "same_content"
+    },
+    {
+      "path": "packages/community-kids/CLAUDE.md",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "fa6eccce56ff615977d695cf2af1084cabfd6d8453c6b2ad0659b4b03c8681e5",
+      "observedMainSha256": "d2604e4f31e9ec539fb6caedf926ce08ee3ca0c4bcd799b137a7b9737fe86413",
+      "implementationSha256": "1757d8382b10a2c1a167e2b2e2da13c6491ec9fe85e8a5db1a1637e530d57318",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/community-kids/src/app/(app)/perfil/profile-client.tsx",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "30643535c57cf0e65f1d01b0d31563bbd33d2066353a4e0511434c137fa65f1d",
+      "observedMainSha256": "483d78fb59386a6236434a5d450ce80bb1b3a5b9834191cec391d42e29a7954f",
+      "implementationSha256": "fb8d679b3a2ccd65606813722a3481e561ef04f11d4e3d09e45f161519eb8de5",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/community-kids/tests/profile-nickname-edit.test.tsx",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": null,
+      "observedMainSha256": "aead38813010514bb033d9038d7cd367491fd4a55183f51372a9533cd7102a7b",
+      "implementationSha256": "dc87770bb77a41e6a40054790ec1ec4e6088860a43acab35cefef659cf3c054b",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/member-shell/CLAUDE.md",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "341dde624b9272560b41c8b74af09b3e4f123d9eb36e30ba74bcf865f9903b9e",
+      "observedMainSha256": "2d8422b4da99f70f3658489f5857a9ff1b9dd816c821b775eaf6cc4c99858e70",
+      "implementationSha256": "c2f651c9be059c78865745d24af779b3254ea8a597155b6666861b968cc2f976",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/member-shell/src/components/creator/world-measurement-file.generated.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "ff4f77370e1e016e5eb6b859f2ba5094be522ede16f3b7f563b082f5202524ad",
+      "observedMainSha256": "fc4ab45df68ca4ff1363a07efe7c74511004b77db1b59ff006d3ca0143e0fc09",
+      "implementationSha256": "ff4f77370e1e016e5eb6b859f2ba5094be522ede16f3b7f563b082f5202524ad",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/member-shell/src/lib/world-measurement.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "8ec3039c31a13a070a6c641fea33d39b3c972bd5fcf70ab0b07ff036e22270df",
+      "observedMainSha256": "babadbcdcf065149688284b92b2b836c8b91c6f548db444913ff56805e21078f",
+      "implementationSha256": "8ec3039c31a13a070a6c641fea33d39b3c972bd5fcf70ab0b07ff036e22270df",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/member-shell/src/routes/index.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "598b4deb28e9d871c711f432418b9213beb85cbced89e38d18a4a007ad9cd38d",
+      "observedMainSha256": "1cf25da5a7dacd0522db503c4e4b2e1ee0c084b850ab074f2aed0015f883f6e8",
+      "implementationSha256": "a667b6fa6b3d7b90a53afe49883b431e2d0d88c4946d319ace881e4a8174c914",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/member-shell/src/routes/studio-world-measurement.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "18b515e346ac2ef117256e8245870d1242a23ea9b3ad7d91b7cc851ca2c3fd79",
+      "observedMainSha256": "945d80305d58e99cc1d4f5b9a2708bee03e564cdfd8acb390a117f51baf5b88b",
+      "implementationSha256": "18b515e346ac2ef117256e8245870d1242a23ea9b3ad7d91b7cc851ca2c3fd79",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/member-shell/src/server/gateway.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "135e3774486c8bbe60661b4f6bf579267a482233620063c2d1c5c340e7ed1744",
+      "observedMainSha256": "34ca69004ef54bea37bc833daf16a5f29788147d16adc156e5bfae9363720410",
+      "implementationSha256": "135e3774486c8bbe60661b4f6bf579267a482233620063c2d1c5c340e7ed1744",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/member-shell/src/server/refresh.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "a4c08fee4e351e56144a2cec806be57a50abcfbaeaf5e47a9d245ce029092d92",
+      "observedMainSha256": "29f3ef5c82f63bf3110d234b8b16ef9f1529fb0130f69d10a8722aa70f45462e",
+      "implementationSha256": "a4c08fee4e351e56144a2cec806be57a50abcfbaeaf5e47a9d245ce029092d92",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/member-shell/tests/profile-nickname-refresh.test.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": null,
+      "observedMainSha256": "aab7a5066f54a6c515820a50c6653b425a23404032274e3f89a3d88ae1a16f3c",
+      "implementationSha256": "8056dc432f99a5189667fd2f4e37e44fcc6af7a88565094f65ef5ccd0fb59112",
+      "relationship": "diverged_review_required"
+    },
+    {
+      "path": "packages/member-shell/tests/refresh.test.ts",
+      "group": "ct01-perfil-sessao",
+      "integrationTask": "P1-02",
+      "decision": "Preservar apelido infantil, telefone legado e renovação das claims após mutação; integrar às guardas atuais, sem restaurar autoridade financeira.",
+      "previousMainSha256": "7481bdc9f31750856f3e56e0c32441f3fd79dec79a4e1195bfc33de5bcbfa1d2",
+      "observedMainSha256": "860d76e323e4de4c1b4a3e260734cf203b27fdc1d14d7d05915e390467734553",
+      "implementationSha256": "7481bdc9f31750856f3e56e0c32441f3fd79dec79a4e1195bfc33de5bcbfa1d2",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/member-shell/tests/studio-world-measurement.test.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "c1a94e6fecc380637c7cd468c8c112066694b93b12353fdaaf1813f4a74f59bf",
+      "observedMainSha256": "0797c9b7c6e4cf6489aa13cbf2e8111a87f67a279d4a665ce5c94d0720d49d33",
+      "implementationSha256": "c1a94e6fecc380637c7cd468c8c112066694b93b12353fdaaf1813f4a74f59bf",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/studio/src/medida/mundoGrande.test.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "3470cd7488493bea1fc3e87e4924432051abd8464ec0ef49a5522ed68cb031a5",
+      "observedMainSha256": "9b10923a7eb66aa91757f94d4685205ed39a9dce9d7987067ff4abc282170cc5",
+      "implementationSha256": "3470cd7488493bea1fc3e87e4924432051abd8464ec0ef49a5522ed68cb031a5",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/studio/src/medida/mundoGrande.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": "3dc9dd41758a812abe359290f9193ce9842885f85d74baae6ea899db8ac209da",
+      "observedMainSha256": "15d3a4234f2c1086537af47cc30e5d3a0135b0da7c6d9673a802219a796a9908",
+      "implementationSha256": "3dc9dd41758a812abe359290f9193ce9842885f85d74baae6ea899db8ac209da",
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/studio/src/medida/texturas.test.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": null,
+      "observedMainSha256": "0b0b8b8396ee4c32c8b8d976dcbbc6a7bdf51b3c0a182812a2d6ae46c1018e79",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "packages/studio/src/medida/texturas.ts",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": null,
+      "observedMainSha256": "50674d4a8949ce873fba68f26bdb4ed895c3abf58823357d1cafa1d52223af79",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    },
+    {
+      "path": "scripts/qa/ct05-world.mjs",
+      "group": "ct05-medidor",
+      "integrationTask": "P1-12",
+      "decision": "Preservar medição canônica, manifesto minificado e interpretação das texturas; não recontar com implementações divergentes.",
+      "previousMainSha256": null,
+      "observedMainSha256": "e4cee2bd8cec36d3aff03fc54e6a9a38bc218a5b11ca8afd67a31007a7ad9247",
+      "implementationSha256": null,
+      "relationship": "pending_integration"
+    }
+  ],
+  "visualSources": [
+    {
+      "path": "packages/ui/src/tokens/palettes.ts",
+      "sourceSha256": "0696571bbce26e3b206e94f3256807c388e52c7f7f4d765504b15b78bd577c51"
+    },
+    {
+      "path": "packages/ui/src/tokens/recipe.ts",
+      "sourceSha256": "8d1a572849e8508c0f848090aec53d21d710dcaabe136a63a8ce072b70ab0780"
+    },
+    {
+      "path": "packages/ui/src/styles/palettes/community.css",
+      "sourceSha256": "5619ca8b7e4c13521c9dd878473e2a2daf00ce43de0ce67a8e6da613935cbd83"
+    },
+    {
+      "path": "packages/ui/src/styles/community-kids-theme.css",
+      "sourceSha256": "301d6305c79df23e40779fcdbf8dc201b1d2425ca7b2f50ff903b5ded2753335"
+    },
+    {
+      "path": "packages/ui/src/styles/theme-kids.css",
+      "sourceSha256": "3106ee1d811db7bfac81b8d006c7f4da6b1b435c012c5ddc1337e2c705397b90"
+    },
+    {
+      "path": "packages/ui/src/styles/tool-chrome.css",
+      "sourceSha256": "d86019d3f3354ed03311023281199a791c795cee674b9a0202ac61afa91481f7"
+    },
+    {
+      "path": "packages/ui/src/components/ui/brand-logo.tsx",
+      "sourceSha256": "a28aa63cb2bf31da08acd4dd7b80430e6c956c55f115aea1fcde95f3aee88932"
+    },
+    {
+      "path": "packages/community-kids/src/app/layout.tsx",
+      "sourceSha256": "4ecc971706ef4d42630c683502d390203571d263d7326a605894f3aa2dc34c6f"
+    },
+    {
+      "path": "packages/community-kids/src/app/globals.css",
+      "sourceSha256": "b9a74d242e1bb99354c0918ac0f3fa0242a9bbe446d37f4e3ab167edbab269f7"
+    },
+    {
+      "path": "packages/community-kids/src/components/kids/app-sidebar.tsx",
+      "sourceSha256": "b396c4310523be95b4a3cb2266b4e2022faa4f5a63897f6da3fb3f752bf72ba5"
+    },
+    {
+      "path": "packages/community-kids/src/components/kids/mobile-nav.tsx",
+      "sourceSha256": "4726a7325a3642c906c3a096dbceb83968ee93f70b193233e4676a5cb9237df3"
+    },
+    {
+      "path": "packages/community-kids/src/components/kids/kids-page-header.tsx",
+      "sourceSha256": "5860d7425611d2af1ba8d85b0137e4bda3dcfdbef6b937eef51c3d90a7eea1a8"
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/parent-shell.tsx",
+      "sourceSha256": "c5b744a50999049371e47541b3786071c2416c1c693f541e5f73429dddf45198"
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/parent-ui.tsx",
+      "sourceSha256": "b98af010a3db9f01fcb6a8171c5711386917e85ccb0f6ad650de9632ad612c90"
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/parent-actions.ts",
+      "sourceSha256": "9000ed9969ed086062c3755dbfa3a103d3ecfac0804bba76d912c3e025347ceb"
+    },
+    {
+      "path": "packages/community/src/app/layout.tsx",
+      "sourceSha256": "1b33feeda4ba9a64da9d515bf8ed5a57dd25688b23fc2702e9958af8386eb06c"
+    },
+    {
+      "path": "packages/community/src/app/globals.css",
+      "sourceSha256": "c9319e8091a2969ce8032a27e999b8d290053f1854141fc1aa197febd802bc32"
+    },
+    {
+      "path": "packages/community/src/components/community/community-frame.tsx",
+      "sourceSha256": "1f0f5f3b8e982d5857e47d6bab0b445e3dc4bb6b87e998e17c8ff5afa3977a63"
+    },
+    {
+      "path": "packages/community/src/components/community/community-nav.tsx",
+      "sourceSha256": "f2ad3646ed3968663c45de74c3aabeeed6bb1a9d2d19f395559f9ce789cb04af"
+    },
+    {
+      "path": "packages/community/src/components/community/page.tsx",
+      "sourceSha256": "be41ad371d933eff4fdfa5bc91f204b4bad466c34eca42bc754cd5e5aa522e6e"
+    },
+    {
+      "path": "packages/member-shell/src/components/cosmetics/skin.ts",
+      "sourceSha256": "96201ca38517755a983e75dbf3277839d10bc3d46d6ef8000275de95aa1797f9"
+    }
+  ]
+}

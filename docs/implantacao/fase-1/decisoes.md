@@ -12,6 +12,8 @@ Família é entidade durável distinta de login, comprador, guardião e família
 
 Preservar IDs e fontes produtivas. Não fazer conversão silenciosa de compras antigas, exclusão de perfis por cascata da conta adulta ou revogação de fontes independentes. Recursos informados como nunca utilizados podem receber substituição limpa após inventário; isso não se estende aos módulos compartilhados produtivos.
 
+Em30/11, o inventário encontrou dois saves do Arquipélago, um ligado tecnicamente a conta customer. A direção confirmou expressamente que ambos são testes da equipe admin e que não houve uso por clientes reais. O papel de conta não altera essa confirmação. Arquipélago permanece na categoria de substituição limpa: sem adaptador legado nem obrigação de conservar saves de teste. Preservar os protocolos, componentes e dados de outros módulos efetivamente produtivos. A contagem observada continua no inventário, junto da classificação operacional fornecida pela direção.
+
 ## Contratos e implementação
 
 Validadores de runtime residem nos módulos donos do Core. Contexto de atividade, origem, licença, controles parentais e financiamento são decisões separadas. Ausência de grant não concede acesso completo; erro de dependência não concede permissão e não se disfarça de decisão negativa definitiva.

@@ -1,0 +1,59 @@
+name: Fase 1 — baseline da main
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'scripts/proposta/baseline-visual/**'
+      - 'docs/implantacao/fase-1/baseline-revisao.json'
+      - '.github/workflows/phase1-baseline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase1-baseline-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  main-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: implementation
+      - uses: actions/checkout@v5
+        with:
+          ref: 6e5a593af4a261255d79e1c88db2d4745a4dda9b
+          path: reference
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas
+        working-directory: implementation
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências da main congelada
+        working-directory: reference
+        run: bun install --frozen-lockfile
+      - name: Instalar dependências do verificador
+        working-directory: implementation
+        run: bun install --frozen-lockfile
+      - name: Conferir baseline, contratos e inventários
+        working-directory: implementation
+        env:
+          BASELINE_REFERENCE_ROOT: ${{ github.workspace }}/reference
+        run: bun test tests/proposta/p1-01.test.ts packages/core/tests/family-platform-contracts.test.ts
+      - name: Instalar Chromium do consumidor
+        working-directory: reference
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Capturar componentes reais da main, separados da staging
+        working-directory: implementation
+        env:
+          BASELINE_REFERENCE_ROOT: ${{ github.workspace }}/reference
+        run: node scripts/proposta/baseline-visual/capture.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-baseline-${{ github.sha }}
+          path: implementation/.cache/fase1-familias/baseline-main
+          if-no-files-found: error
+          retention-days: 30
