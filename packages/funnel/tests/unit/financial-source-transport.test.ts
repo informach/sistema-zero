@@ -39,6 +39,114 @@ async function rejection(run: () => Promise<unknown>) {
 }
 
 describe('financial authority HTTP transport', () => {
+  test('current lookup signs only the actual source with its own edge identity and rejects body-selected owners', async () => {
+    let captured: Request | undefined
+    let calls = 0
+    const gateway = client((request) => {
+      calls++
+      captured = request
+      return Response.json({ controlled: 'transport only' })
+    })
+    expect((await gateway.readCurrentFinancialSource({ source: reference.source })).status).toBe(
+      200,
+    )
+    if (!captured) throw new Error('Missing request')
+    const body = await captured.text()
+    expect(JSON.parse(body)).toEqual({ source: reference.source })
+    expect(captured.url).toBe(
+      'https://gateway.example/payments/internal/entitlement-sources/current',
+    )
+    expect(captured.headers.get('x-consumer-id')).toBe('funnel-edge-identity')
+    expect(
+      verifyHmacSignature({
+        secret,
+        body: canonicalHmacMessage({ method: 'POST', path: new URL(captured.url).pathname, body }),
+        signatureHeader: captured.headers.get('x-signature') ?? '',
+        nowSeconds: Math.floor(Date.now() / 1000),
+        toleranceSeconds: 300,
+      }).valid,
+    ).toBe(true)
+    expect(
+      (await gateway.readCurrentFinancialSource({ source: { ...reference.source, id: 'invalid' } }))
+        .status,
+    ).toBe(400)
+    const forgedOwner = { source: reference.source, consumerId: 'forged-owner' }
+    expect((await gateway.readCurrentFinancialSource(forgedOwner)).status).toBe(400)
+    expect(calls).toBe(1)
+  })
+
+  test('current lookup enforces the same body budget, deadline and parent cancellation', async () => {
+    const controller = new AbortController()
+    controller.abort()
+    let started = false
+    expect(
+      (
+        await client(() => {
+          started = true
+          return Response.json({})
+        }).readCurrentFinancialSource({ source: reference.source }, { signal: controller.signal })
+      ).status,
+    ).toBe(502)
+    expect(started).toBe(false)
+    let canceled = false
+    const stalled = await client(
+      () =>
+        new Response(
+          new ReadableStream<Uint8Array>({
+            cancel() {
+              canceled = true
+              return new Promise<void>(() => {})
+            },
+          }),
+        ),
+      20,
+    ).readCurrentFinancialSource({ source: reference.source })
+    expect(stalled.status).toBe(504)
+    expect(canceled).toBe(true)
+    expect(
+      (
+        await client(
+          () => new Response(new Uint8Array(FINANCIAL_SOURCE_MAX_BYTES + 4097)),
+        ).readCurrentFinancialSource({ source: reference.source })
+      ).status,
+    ).toBe(502)
+  })
+
+  test('financial authority reads never follow redirects to a different receiver', async () => {
+    let forwarded = 0
+    const receiver = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch() {
+        forwarded++
+        return Response.json({})
+      },
+    })
+    const gatewayNode = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch() {
+        return Response.redirect(new URL('/unexpected', receiver.url), 307)
+      },
+    })
+    try {
+      const gateway = createGatewayClient({
+        baseUrl: gatewayNode.url.origin,
+        consumerId: 'funnel',
+        hmacSecret: secret,
+        timeoutMs: 1000,
+      })
+      expect((await gateway.readCurrentFinancialSource({ source: reference.source })).status).toBe(
+        502,
+      )
+      expect((await gateway.observeFinancialSource(reference)).status).toBe(502)
+      expect(forwarded).toBe(0)
+    } finally {
+      await gatewayNode.stop(true)
+      await receiver.stop(true)
+    }
+  })
+
   test('a canceled parent retires non-cooperative fetch without waiting for the local timeout', async () => {
     const pending = Promise.withResolvers<Response>()
     const entered = Promise.withResolvers<void>()

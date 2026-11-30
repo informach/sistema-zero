@@ -505,6 +505,18 @@ const config: GatewayConfigInput = {
       paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
     }),
     {
+      id: 'payments-financial-source-current',
+      methods: ['POST'],
+      pathPattern: '/payments/internal/entitlement-sources/current',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      upstreamAuth: 'resign',
+      transforms: paymentsInternalTransforms,
+      timeoutMs: 10_000,
+      maxBodyBytes: 4096,
+      rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+    },
+    {
       id: 'payments-financial-source-observe',
       methods: ['POST'],
       pathPattern: '/payments/internal/entitlement-sources/observe',

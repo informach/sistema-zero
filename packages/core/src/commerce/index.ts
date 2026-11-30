@@ -4,6 +4,7 @@ import { OFFER_MAX_EXTRA_PROFILES } from './limits'
 
 export type {
   FinancialSourceFacts,
+  FinancialSourceLookupRequest,
   FinancialSourceObservation,
   FinancialSourceReference,
   FinancialSourceRefreshRequest,
@@ -15,11 +16,13 @@ export {
   FINANCIAL_SOURCE_CHANGED_EVENT,
   FINANCIAL_SOURCE_MAX_BYTES,
   FinancialSourceFactsSchema,
+  FinancialSourceLookupRequestSchema,
   FinancialSourceObservationSchema,
   FinancialSourceReferenceSchema,
   FinancialSourceRefreshRequestSchema,
   FinancialSourceSnapshotSchema,
   PAYMENTS_SOURCE_CONSUMER_HEADER,
+  verifyCurrentFinancialSourceObservation,
   verifyFinancialSourceObservation,
 } from './financial-source-snapshot'
 export type { PurchaseFulfillmentSnapshot } from './fulfillment-snapshot'

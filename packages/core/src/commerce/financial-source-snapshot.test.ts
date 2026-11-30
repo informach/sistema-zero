@@ -3,7 +3,9 @@ import {
   captureFinancialSourceSnapshot,
   FINANCIAL_SOURCE_CAPTURE_LIMIT,
   FinancialSourceFactsSchema,
+  FinancialSourceLookupRequestSchema,
   FinancialSourceSnapshotSchema,
+  verifyCurrentFinancialSourceObservation,
   verifyFinancialSourceObservation,
 } from './financial-source-snapshot'
 
@@ -49,6 +51,77 @@ test('fatos financeiros são completos e separados da conta ainda não resolvida
   expect(FinancialSourceFactsSchema.safeParse({ ...facts(), purchaseContract: null }).success).toBe(
     true,
   )
+})
+
+test('current lookup binds actual source, configured owner, body hash and original lease without inventing a notice', async () => {
+  const captured = await captureFinancialSourceSnapshot(facts(), {
+    sourceVersion: 7,
+    capturedAt: '2026-11-30T10:00:00.000Z',
+  })
+  const observation = {
+    version: 1,
+    reference: {
+      version: 1,
+      eventId: crypto.randomUUID(),
+      source: captured.snapshot.facts.source,
+      consumerId: 'funnel',
+      sourceVersion: 7,
+      snapshotHash: captured.snapshotHash,
+    },
+    snapshot: captured.snapshot,
+    observedAt: '2026-11-30T10:00:01.000Z',
+  }
+  const input = {
+    source: captured.snapshot.facts.source,
+    expectedConsumerId: 'funnel',
+    clock: () => new Date('2026-11-30T10:00:15.999Z'),
+  }
+  expect(
+    (await verifyCurrentFinancialSourceObservation(observation, input)).reference.sourceVersion,
+  ).toBe(7)
+  expect(
+    FinancialSourceLookupRequestSchema.safeParse({ source: input.source, consumerId: 'forged' })
+      .success,
+  ).toBe(false)
+  await expect(
+    verifyCurrentFinancialSourceObservation(observation, { ...input, expectedConsumerId: 'other' }),
+  ).rejects.toThrow('fonte')
+  await expect(
+    verifyCurrentFinancialSourceObservation(observation, {
+      ...input,
+      source: { kind: 'payment', id: sourceId },
+    }),
+  ).rejects.toThrow('fonte')
+  await expect(
+    verifyCurrentFinancialSourceObservation(observation, {
+      ...input,
+      source: { ...input.source, id: paymentId },
+    }),
+  ).rejects.toThrow('fonte')
+  await expect(
+    verifyCurrentFinancialSourceObservation(
+      {
+        ...observation,
+        snapshot: {
+          ...observation.snapshot,
+          facts: { ...observation.snapshot.facts, status: 'EXPIRED' },
+        },
+      },
+      input,
+    ),
+  ).rejects.toThrow('fonte')
+  await expect(
+    verifyCurrentFinancialSourceObservation(observation, {
+      ...input,
+      clock: () => new Date('2026-11-30T10:00:16.000Z'),
+    }),
+  ).rejects.toThrow('vencida')
+  await expect(
+    verifyCurrentFinancialSourceObservation(observation, {
+      ...input,
+      clock: () => new Date('2026-11-30T10:00:00.999Z'),
+    }),
+  ).rejects.toThrow('relógio')
 })
 
 test('hash de fatos não avança por horário da leitura; hash de snapshot vincula versão e captura', async () => {

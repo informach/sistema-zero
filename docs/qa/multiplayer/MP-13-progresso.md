@@ -8,6 +8,8 @@ Para contratos novos já cumpridos, estão ligados os fatos financeiros atuais, 
 
 Ainda faltam primeira concessão/revogação financeiras completas, autoridades manuais iniciais, reconciliação legada, licenças e consumidor financeiro integrado. A homologação de toda a cadeia e a matriz de aceite continuam obrigatórias. Os detalhes atuais estão em [atualização na execução](MP-13-refresh-automatico-na-execucao.md), [reação administrativa](MP-13-reacao-administrativa-transacional.md) e [Admin na leitura](MP-13-conferencia-admin-na-leitura.md).
 
+A [consulta inicial da fonte](MP-13-consulta-inicial-da-fonte.md) já permite conferir os fatos atuais antes de o chamador ter uma referência histórica. Não cria comprador nem acesso sozinha; prepara a ligação da primeira entrega.
+
 ## Histórico dos checkpoints
 
 As pendências citadas a seguir descrevem o estado de cada checkpoint quando ele foi registrado. O estado consolidado acima indica quais ligações já avançaram.

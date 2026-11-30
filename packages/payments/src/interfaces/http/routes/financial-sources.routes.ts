@@ -1,4 +1,8 @@
-import { FinancialSourceReferenceSchema } from '@sistemazero/core/commerce'
+import {
+  FinancialSourceLookupRequestSchema,
+  FinancialSourceObservationSchema,
+  FinancialSourceReferenceSchema,
+} from '@sistemazero/core/commerce'
 import { Elysia, t } from 'elysia'
 import type { FinancialSourceReader } from '../../../domain/ports/financial-source-reader.port'
 import { ValidationError } from '../../../domain/shared/errors'
@@ -15,7 +19,8 @@ export function financialSourcesRoutes(deps: {
   rateLimiter: RateLimiter
 }) {
   return new Elysia({ prefix: '/payments/internal/entitlement-sources' })
-    .derive(async ({ request, server, headers }) => {
+    .derive(async ({ request, server, headers, set }) => {
+      set.headers['cache-control'] = 'no-store'
       if (isOversizeBody(request)) throw new PayloadTooLargeError()
       // Unlike legacy internal reads, this authority has no token-less dev mode.
       if (!deps.internalToken)
@@ -26,6 +31,25 @@ export function financialSourcesRoutes(deps: {
       if (!limit.allowed) throw new TooManyRequestsError(limit.retryAfterSeconds)
       return { consumer }
     })
+    .post(
+      '/current',
+      async ({ consumer, body, set }) => {
+        const parsed = FinancialSourceLookupRequestSchema.safeParse(body)
+        if (!parsed.success) throw new ValidationError('Fonte financeira inválida')
+        if (!deps.reader) {
+          set.status = 503
+          return {
+            code: 'FINANCIAL_SOURCE_UNAVAILABLE',
+            message: 'Conferência financeira indisponível.',
+          }
+        }
+        return FinancialSourceObservationSchema.parse({
+          version: 1,
+          ...(await deps.reader.observe(parsed.data.source, consumer.id)),
+        })
+      },
+      { body: t.Unknown() },
+    )
     .post(
       '/observe',
       async ({ consumer, body, set }) => {

@@ -155,6 +155,10 @@ export const FinancialSourceReferenceSchema = z.strictObject({
 })
 export type FinancialSourceReference = z.infer<typeof FinancialSourceReferenceSchema>
 
+/** Authenticated owner lookup before the caller has received a historical notification. */
+export const FinancialSourceLookupRequestSchema = z.strictObject({ source })
+export type FinancialSourceLookupRequest = z.infer<typeof FinancialSourceLookupRequestSchema>
+
 /** Internal refresh request, not proof of account ownership or an authenticated consumer. */
 export const FinancialSourceRefreshRequestSchema = z.strictObject({
   accountId: IdentityUuidSchema,
@@ -211,6 +215,32 @@ export async function verifyFinancialSourceObservation(
   if (!Number.isFinite(age) || age < 0 || age >= MULTIPLAYER_LIMITS_V1.rightsLeaseMs)
     throw new Error('Observação financeira vencida ou com relógio divergente.')
   return observation
+}
+
+/** The requested source and expected owner come from trusted caller context, never the response. */
+export async function verifyCurrentFinancialSourceObservation(
+  value: unknown,
+  input: {
+    source: FinancialSourceReference['source']
+    expectedConsumerId: string
+    clock: () => Date
+  },
+): Promise<FinancialSourceObservation> {
+  const requested = FinancialSourceLookupRequestSchema.parse({ source: input.source })
+  const expectedConsumerId = input.expectedConsumerId
+  const observation = FinancialSourceObservationSchema.parse(value)
+  if (
+    observation.reference.source.kind !== requested.source.kind ||
+    observation.reference.source.id !== requested.source.id
+  )
+    throw new Error('Prova financeira não corresponde à fonte solicitada.')
+  // No event/version is invented. The owning authority supplies its current immutable
+  // reference; the normal verifier still checks owner, body hash and the original lease.
+  return verifyFinancialSourceObservation(observation, {
+    requested: observation.reference,
+    expectedConsumerId,
+    clock: input.clock,
+  })
 }
 
 export async function captureFinancialSourceSnapshot(

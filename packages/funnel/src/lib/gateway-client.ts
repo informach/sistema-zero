@@ -1,6 +1,8 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
 import {
   FINANCIAL_SOURCE_MAX_BYTES,
+  type FinancialSourceLookupRequest,
+  FinancialSourceLookupRequestSchema,
   type FinancialSourceReference,
   FinancialSourceReferenceSchema,
 } from '@sistemazero/core/commerce'
@@ -252,7 +254,12 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       ms,
     )
     try {
-      const operation = () => doFetch(url, { ...init, signal })
+      const operation = () =>
+        doFetch(url, {
+          ...init,
+          signal,
+          redirect: maxResponseBytes === undefined ? init.redirect : 'error',
+        })
       const res =
         maxResponseBytes === undefined
           ? await operation()
@@ -321,6 +328,29 @@ export function createGatewayClient(opts: GatewayClientOptions) {
   }
 
   return {
+    /** Current owner-scoped facts for first delivery. This transport never registers or grants a buyer. */
+    async readCurrentFinancialSource(
+      input: FinancialSourceLookupRequest,
+      call?: { signal?: AbortSignal },
+    ): Promise<GatewayResult> {
+      const parsed = FinancialSourceLookupRequestSchema.safeParse(input)
+      if (!parsed.success)
+        return { status: 400, body: { error: { code: 'FINANCIAL_SOURCE_INVALID_REFERENCE' } } }
+      const path = '/payments/internal/entitlement-sources/current'
+      const rawBody = JSON.stringify(parsed.data)
+      return requestJson(
+        `${opts.baseUrl}${path}`,
+        {
+          method: 'POST',
+          headers: buildHeaders('POST', path, rawBody),
+          body: rawBody,
+          cache: 'no-store',
+        },
+        Math.min(timeoutMs, DEFAULT_TIMEOUT_MS),
+        FINANCIAL_SOURCE_MAX_BYTES + 4096,
+        call?.signal,
+      )
+    },
     /** Transport only: the owning caller must verify consumer, source, hash and original lease. */
     async observeFinancialSource(
       input: FinancialSourceReference,

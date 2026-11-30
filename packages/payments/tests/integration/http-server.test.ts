@@ -29,6 +29,7 @@ import { RecoveryPolicyService } from '../../src/application/subscription-recove
 import { RecoverySourceService } from '../../src/application/subscription-recovery/recovery-source.service'
 import { ResolveSupersededRecoveryService } from '../../src/application/subscription-recovery/resolve-superseded-recovery.service'
 import { ReviewHistoricalAdmissionService } from '../../src/application/subscription-recovery/review-historical-admission.service'
+import { FinancialSourceNotFoundError } from '../../src/domain/payment/financial-source.errors'
 import type { FinancialSourceReader } from '../../src/domain/ports/financial-source-reader.port'
 import type {
   PaidOffersQuery,
@@ -563,6 +564,9 @@ test('financial observations cannot spend the checkout rate budget', async () =>
     financialSourceRateLimit: 2,
     internalToken: token,
     financialSourceReader: {
+      async observe() {
+        throw new Error('Budget test does not invoke a valid current lookup')
+      },
       async resolveCurrent() {
         throw new Error('Budget test sends invalid reference before reader')
       },
@@ -627,6 +631,139 @@ test('financial observations cannot spend the checkout rate budget', async () =>
   ).toBe(400)
 })
 
+test('current financial lookup uses the actual owner and requires no invented historical notification', async () => {
+  const path = '/payments/internal/entitlement-sources/current',
+    token = 'controlled-current-source-token'
+  const evidence = await captureFinancialSourceSnapshot(
+    {
+      source: { kind: 'payment', id: crypto.randomUUID() },
+      consumerId: 'sys-a',
+      status: 'PENDING',
+      billingIntervalMonths: null,
+      renewalStoppedAt: null,
+      purchaseContract: null,
+      captures: [],
+    },
+    { sourceVersion: 7, capturedAt: new Date().toISOString() },
+  )
+  const observed = {
+    reference: {
+      version: 1 as const,
+      eventId: crypto.randomUUID(),
+      source: evidence.snapshot.facts.source,
+      consumerId: 'sys-a',
+      sourceVersion: 7,
+      snapshotHash: evidence.snapshotHash,
+    },
+    snapshot: evidence.snapshot,
+    observedAt: new Date().toISOString(),
+  }
+  const calls: { source: unknown; consumerId: string }[] = []
+  const financialSourceReader = {
+    async resolveCurrent() {
+      throw new Error('A current lookup must not fabricate an old reference')
+    },
+    async observe(source: typeof observed.reference.source, consumerId: string) {
+      calls.push({ source, consumerId })
+      if (consumerId !== 'sys-a' || source.id !== observed.reference.source.id)
+        throw new FinancialSourceNotFoundError()
+      return observed
+    },
+  }
+  const { app } = buildApp({ internalToken: token, financialSourceReader })
+  const request = (
+    options: { token?: string; signedPath?: string; body?: unknown; consumerId?: string } = {},
+  ) => {
+    const body = JSON.stringify(options.body ?? { source: observed.reference.source })
+    return new Request(`http://localhost${path}`, {
+      method: 'POST',
+      body,
+      headers: {
+        ...postHeaders(body, {
+          path: options.signedPath ?? path,
+          key: '',
+          consumerId: options.consumerId ?? 'sys-a',
+          secret: options.consumerId === 'sys-b' ? 'secret-b' : 'secret-a',
+        }),
+        ...(options.token ? { 'x-internal-token': options.token } : {}),
+      },
+    })
+  }
+  const unauthorized = await app.handle(request())
+  expect(unauthorized.status).toBe(401)
+  expect(unauthorized.headers.get('cache-control')).toBe('no-store')
+  expect((await app.handle(request({ token: 'wrong' }))).status).toBe(401)
+  expect(
+    (
+      await app.handle(
+        request({ token, signedPath: '/payments/internal/entitlement-sources/observe' }),
+      )
+    ).status,
+  ).toBe(401)
+  expect(
+    (
+      await app.handle(
+        request({ token, body: { source: observed.reference.source, consumerId: 'forged-owner' } }),
+      )
+    ).status,
+  ).toBe(400)
+  expect(
+    (await app.handle(request({ token, body: { source: { kind: 'payment', id: 'invalid' } } })))
+      .status,
+  ).toBe(400)
+  expect(calls).toHaveLength(0)
+  const response = await app.handle(request({ token }))
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('no-store')
+  expect(await response.json()).toEqual({ version: 1, ...observed })
+  expect(calls).toEqual([{ source: observed.reference.source, consumerId: 'sys-a' }])
+  expect((await app.handle(request({ token, consumerId: 'sys-b' }))).status).toBe(404)
+  expect((await buildApp({ internalToken: token }).app.handle(request({ token }))).status).toBe(503)
+  expect((await buildApp({ financialSourceReader }).app.handle(request({ token }))).status).toBe(
+    401,
+  )
+})
+
+test('current and historical financial reads share their own budget without consuming checkout capacity', async () => {
+  const token = 'controlled-shared-authority-budget'
+  const { app } = buildApp({ internalToken: token, rateLimit: 1, financialSourceRateLimit: 1 })
+  const source = { kind: 'payment', id: crypto.randomUUID() }
+  const call = (path: string, input: unknown) => {
+    const body = JSON.stringify(input)
+    return app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        body,
+        headers: { ...postHeaders(body, { path, key: '' }), 'x-internal-token': token },
+      }),
+    )
+  }
+  expect((await call('/payments/internal/entitlement-sources/current', { source })).status).toBe(
+    503,
+  )
+  const limited = await call('/payments/internal/entitlement-sources/observe', {
+    version: 1,
+    eventId: crypto.randomUUID(),
+    source,
+    consumerId: 'sys-a',
+    sourceVersion: 1,
+    snapshotHash: 'a'.repeat(64),
+  })
+  expect(limited.status).toBe(429)
+  expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0)
+  expect(
+    (
+      await app.handle(
+        new Request('http://localhost/payments', {
+          method: 'POST',
+          body: PIX_BODY,
+          headers: postHeaders(PIX_BODY),
+        }),
+      )
+    ).status,
+  ).toBe(201)
+})
+
 test('financial authority requires internal token plus owner HMAC and has no unconfigured fallback', async () => {
   const path = '/payments/internal/entitlement-sources/observe',
     token = 'local-source-read-token'
@@ -658,6 +795,9 @@ test('financial authority requires internal token plus owner HMAC and has no unc
   }
   const calls: { consumerId: string; reference: unknown }[] = []
   const financialSourceReader: FinancialSourceReader = {
+    async observe() {
+      throw new Error('Reference read must use its original notification')
+    },
     async resolveCurrent(value, consumerId) {
       calls.push({ consumerId, reference: value })
       return observed

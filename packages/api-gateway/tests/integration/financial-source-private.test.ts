@@ -5,12 +5,13 @@ import { createApplication } from '../../src/composition-root'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { fakeForwarder } from '../helpers'
 
-test('financial source read accepts only Funnel HMAC and resigns as the actual Payments owner', async () => {
-  const route = config.routes.find(
-    (candidate) => candidate.id === 'payments-financial-source-observe',
-  )
+test.each([
+  'payments-financial-source-observe',
+  'payments-financial-source-current',
+])('financial source read %s accepts only Funnel HMAC and resigns as the actual Payments owner', async (routeId) => {
+  const route = config.routes.find((candidate) => candidate.id === routeId)
   if (!route) throw new Error('Private financial read route missing')
-  const path = '/payments/internal/entitlement-sources/observe',
+  const path = route.pathPattern,
     secret = 'local-funnel-financial-source-secret',
     owner = 'actual-payments-owner-not-funnel',
     upstreamSecret = 'local-payments-owner-source-secret',
