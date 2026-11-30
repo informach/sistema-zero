@@ -7,6 +7,7 @@ import {
   FinancialSourceObservationSchema,
   type FinancialSourceReference,
   FinancialSourceReferenceSchema,
+  type FinancialSourceSnapshot,
   FinancialSourceSnapshotSchema,
 } from '@sistemazero/core/commerce'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
@@ -115,8 +116,9 @@ export class DrizzleFinancialSourceJournal implements FinancialSourceReader {
       sourceVersion: head?.sourceVersion ?? 1,
       capturedAt: now.toISOString(),
     })
-    let stored: typeof snapshots.$inferSelect
-    const changed = head?.contentHash !== candidate.contentHash
+    let stored: typeof snapshots.$inferSelect | undefined
+    let snapshot: FinancialSourceSnapshot | undefined
+    let changed = head?.contentHash !== candidate.contentHash
     if (head && !changed) {
       const [previous] = await tx
         .select()
@@ -135,8 +137,20 @@ export class DrizzleFinancialSourceJournal implements FinancialSourceReader {
         previous.snapshotHash !== head.snapshotHash
       )
         throw new ValidationError('Cabeça financeira sem snapshot correspondente')
-      stored = previous
-    } else {
+      const previousSnapshot = await verifyStoredSnapshot(previous)
+      // An immutable snapshot captured before a recorded payment/refund instant cannot
+      // prove that instant, even after a fresh observation. Once the authority clock
+      // actually reaches every recorded instant, publish a new immutable proof under
+      // the same source fence. Normal observations of already verifiable facts remain stable.
+      const latestInstant = latestCaptureInstant(candidate.snapshot.facts)
+      changed =
+        latestInstant > Date.parse(previousSnapshot.capturedAt) && latestInstant <= now.getTime()
+      if (!changed) {
+        stored = previous
+        snapshot = previousSnapshot
+      }
+    }
+    if (!stored) {
       if (head)
         candidate = await captureFinancialSourceSnapshot(facts, {
           sourceVersion: head.sourceVersion + 1,
@@ -191,14 +205,28 @@ export class DrizzleFinancialSourceJournal implements FinancialSourceReader {
       })
       await tx.execute(sql`select pg_notify(${PG_CHANNELS.outbox}, '')`)
     }
-    const snapshot = FinancialSourceSnapshotSchema.parse(stored.body)
-    if (
-      (await sha256Hex(canonicalJson(snapshot))) !== stored.snapshotHash ||
-      (await sha256Hex(canonicalJson(snapshot.facts))) !== stored.contentHash
-    )
-      throw new ValidationError('Integridade do snapshot financeiro divergente')
+    snapshot ??= await verifyStoredSnapshot(stored)
     return { changed, reference: referenceOf(stored), snapshot, observedAt: now.toISOString() }
   }
+}
+
+async function verifyStoredSnapshot(stored: typeof snapshots.$inferSelect) {
+  const snapshot = FinancialSourceSnapshotSchema.parse(stored.body)
+  if (
+    (await sha256Hex(canonicalJson(snapshot))) !== stored.snapshotHash ||
+    (await sha256Hex(canonicalJson(snapshot.facts))) !== stored.contentHash
+  )
+    throw new ValidationError('Integridade do snapshot financeiro divergente')
+  return snapshot
+}
+
+function latestCaptureInstant(facts: FinancialSourceFacts): number {
+  let latest = -Infinity
+  for (const capture of facts.captures) {
+    if (capture.paidAt !== null) latest = Math.max(latest, Date.parse(capture.paidAt))
+    if (capture.refundedAt !== null) latest = Math.max(latest, Date.parse(capture.refundedAt))
+  }
+  return latest
 }
 
 function referenceOf(row: typeof snapshots.$inferSelect): FinancialSourceReference {

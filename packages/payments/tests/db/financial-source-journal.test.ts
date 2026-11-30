@@ -111,6 +111,55 @@ describe.skipIf(!environment)('financial source journal: real PostgreSQL', () =>
     expect(first.snapshot.facts.captures[0]?.paidAt).toBe('2026-11-29T10:00:00.000Z')
     expect(await conn.sql`select * from payments.entitlement_source_snapshots`).toHaveLength(1)
   })
+  test('a recorded refund initially ahead of the authority clock becomes verifiable without editing its immutable old snapshot', async () => {
+    const { source } = await oneTime()
+    const original = await journal.observe(source, 'funnel')
+    const [clock] = await conn.sql`select (clock_timestamp()+interval '2 seconds')::text as future`
+    const refundedAt = new Date(clock!.future)
+    const repository = new DrizzlePaymentRepository(conn.db)
+    const payment = await repository.findById(source.id)
+    if (!payment) throw new Error('Missing controlled payment')
+    payment.refund({ refundedAt })
+    await repository.save(payment)
+    const early = await journal.observe(source, 'funnel')
+    expect(Date.parse(early.snapshot.capturedAt)).toBeLessThan(refundedAt.getTime())
+    expect((await journal.observe(source, 'funnel')).reference).toEqual(early.reference)
+    // A gated database wait, not a retry hiding a failure: the real authority clock must pass T.
+    await conn.sql`select pg_sleep(greatest(0,extract(epoch from (${refundedAt.toISOString()}::timestamptz-clock_timestamp()))+0.05))`
+    await conn.sql`create function payments.reject_mature_pointer() returns trigger language plpgsql as $$
+      begin if new.event_name='entitlement_source.changed' then raise exception 'controlled maturity outbox failure'; end if; return new; end $$`
+    await conn.sql`create trigger reject_mature_pointer before insert on payments.outbox for each row execute function payments.reject_mature_pointer()`
+    try {
+      expect(await rejection(journal.observe(source, 'funnel'))).not.toBeNull()
+      const [head] =
+        await conn.sql`select source_version from payments.entitlement_source_heads where source_id=${source.id}`
+      expect(head?.source_version).toBe(BigInt(early.reference.sourceVersion))
+      expect(
+        await conn.sql`select * from payments.entitlement_source_snapshots where source_id=${source.id}`,
+      ).toHaveLength(2)
+    } finally {
+      await conn.sql`drop trigger reject_mature_pointer on payments.outbox`
+      await conn.sql`drop function payments.reject_mature_pointer()`
+    }
+    const [confirmed, concurrent] = await Promise.all([
+      journal.resolveCurrent(early.reference, 'funnel'),
+      new DrizzleFinancialSourceJournal(other.db).resolveCurrent(early.reference, 'funnel'),
+    ])
+    expect(concurrent.reference).toEqual(confirmed.reference)
+    expect(Date.parse(confirmed.observedAt)).toBeGreaterThanOrEqual(refundedAt.getTime())
+    expect(Date.parse(confirmed.snapshot.capturedAt)).toBeGreaterThanOrEqual(refundedAt.getTime())
+    expect(confirmed.reference.sourceVersion).toBe(early.reference.sourceVersion + 1)
+    expect(confirmed.snapshot.facts).toEqual(early.snapshot.facts)
+    expect(confirmed.reference.snapshotHash).not.toBe(early.reference.snapshotHash)
+    expect((await journal.observe(source, 'funnel')).reference).toEqual(confirmed.reference)
+    const [retained] =
+      await conn.sql`select body from payments.entitlement_source_snapshots where source_id=${source.id} and source_version=${early.reference.sourceVersion}`
+    expect(retained?.body).toEqual(early.snapshot)
+    expect(original.reference.sourceVersion).toBeLessThan(early.reference.sourceVersion)
+    expect(
+      await conn.sql`select * from payments.outbox where event_name='entitlement_source.changed'`,
+    ).toHaveLength(3)
+  }, 10000)
   test('a rejected outbox insert rolls back the money mutation, snapshot and head', async () => {
     const { source } = await oneTime()
     const first = await journal.observe(source, 'funnel')
