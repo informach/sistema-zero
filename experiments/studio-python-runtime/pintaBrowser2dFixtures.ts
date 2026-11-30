@@ -105,7 +105,9 @@ async function worlds() {
   if (legacy.scene.physics !== 'legacy')
     throw Error('A Vila com plataforma devia sair na física antiga')
   const [valid, corrupt, platformImage] = await Promise.all([
-    world(child.json), world(broken), embedPintaRegionImage(cover, legacy.json),
+    world(child.json),
+    world(broken),
+    embedPintaRegionImage(cover, legacy.json),
   ])
   // Stored materials must pass full project admission. The program corrupts its
   // own second file after boot to exercise the compositor's independent rollback.

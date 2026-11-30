@@ -362,6 +362,9 @@ const common: Record<string, string[]> = {
     'STUDIO_RUNTIME_HOSTS_JSON',
     'STUDIO_PYTHON_RUNTIME_URL',
     'STUDIO_PYTHON_RUNTIME_TOKEN',
+    // CT03: provisionadas sem deploy nos dois ambientes antes de declarar preserve.
+    'STUDIO_GALLERY_STORAGE_BASE_URL',
+    'STUDIO_LESSON_MODEL_STORAGE_BASE_URL',
     'ADULT_STUDIO_BUILDER_EXECUTOR_URL',
     'STUDIO_BUILDER_EXECUTOR_URL',
     'STUDIO_BUILDER_EXECUTOR_SECRET',
