@@ -150,7 +150,9 @@ async function fixture() {
 test('BFF sela bytes reais e envia prova pequena somente pela rota HMAC', async () => {
   const f = await fixture(),
     response = await f.run()
-  expect({ status: response.status, opened: f.opened, calls: f.calls.length }).toMatchObject({ status: 200 })
+  expect({ status: response.status, opened: f.opened, calls: f.calls.length }).toMatchObject({
+    status: 200,
+  })
   expect(response.headers.get('cache-control')).toBe('private, no-store')
   expect(await response.json()).toEqual({ item: f.result.item })
   expect(f.files.get(f.final)).toEqual(f.bytes)
@@ -214,13 +216,15 @@ test('cancelamento de uma criação não cooperativa não envia commit tardio ne
   expect(f.cleaned).toEqual([])
 })
 
-
 test('documento simples conserva metadados e impressão entre duas leituras completas', async () => {
   const f = await fixture()
   const again = await readPintaLessonDocument(f.json)
   expect(again.ok).toBe(true)
   if (!again.ok) throw Error(again.reason)
-  expect({ name: again.root.name, kind: again.root.kind }).toEqual({ name: f.ticket.name, kind: f.ticket.kind })
+  expect({ name: again.root.name, kind: again.root.kind }).toEqual({
+    name: f.ticket.name,
+    kind: f.ticket.kind,
+  })
   expect(f.root.name).toBe('Meu desenho')
   expect(f.ticket.name).toBe('meu-desenho')
   expect(await pintaLessonDocumentFingerprint(again)).toBe(f.ticket.contentFingerprint)

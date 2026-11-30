@@ -1,4 +1,3 @@
-import { createAsset } from './index'
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -6,6 +5,7 @@ import { readPintaWorkshopBackup } from '../export/workshopDocument'
 import { decodeWorkshopProjectedMap } from '../export/workshopProjection'
 import { automapFixture } from '../testing/automapFixture'
 import { prepareMapRegions } from '../tiles/regionMap'
+import { createAsset } from './index'
 import {
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
   readPintaLessonDocument,
@@ -151,12 +151,13 @@ test('o teto do arquivo é conferido antes da interpretação', async () => {
   })
 })
 
-
 test('escritor devolve a admissão canônica usada para nome e impressão da reserva', async () => {
   const root = createAsset({ kind: 'pixel-sprite', name: 'Meu desenho', frameSize: 16 })
   const encoded = await writePintaLessonDocument(root, [])
   if (!encoded.ok) throw Error(encoded.reason)
   expect(encoded.document.root.name).toBe('meu-desenho')
-  expect(encoded.document).toEqual(await readPintaLessonDocument(encoded.json))
+  const reopened = await readPintaLessonDocument(encoded.json)
+  if (!reopened.ok) throw Error(reopened.reason)
+  expect(encoded.document).toEqual(reopened)
   expect(JSON.parse(encoded.json).gallery.assets[0].name).toBe(root.name)
 })
