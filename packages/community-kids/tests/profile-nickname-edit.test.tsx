@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, mock } from 'bun:test'
+import { EditLearnerProfileDetailsCommandSchema } from '@sistemazero/core/family-identity'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { ProfileView } from '../src/lib/types'
 
@@ -35,18 +36,32 @@ function perfil(extra: Partial<ProfileView> = {}): ProfileView {
 
 const fetchOriginal = globalThis.fetch
 let bodies: unknown[] = []
-function stubFetch(status = 200, body: unknown = { profile: { id: ID } }) {
+function stubFetch(profile: ProfileView) {
   bodies = []
-  globalThis.fetch = (async (_url: string, init?: RequestInit) => {
-    bodies.push(JSON.parse(String(init?.body)))
-    return new Response(JSON.stringify(body), {
-      status,
-      headers: { 'content-type': 'application/json' },
-    })
-  }) as typeof fetch
+  globalThis.fetch = new Proxy(fetchOriginal, {
+    async apply(_target, _receiver, [input, init]: Parameters<typeof fetchOriginal>) {
+      expect(String(input)).toBe('/api/study/profile')
+      if (init?.method !== 'PATCH')
+        return Response.json({
+          profileId: ID,
+          detailsVersion: 7,
+          authorizationVersion: 3,
+          label: profile.name,
+          publicNickname: profile.publicNickname ?? null,
+          whatsapp: profile.whatsapp,
+          identityConfirmed: profile.identityConfirmed,
+        })
+      const command = EditLearnerProfileDetailsCommandSchema.parse(JSON.parse(String(init.body)))
+      expect(command.expectedDetailsVersion).toBe(7)
+      expect(command.expectedAuthorizationVersion).toBe(3)
+      bodies.push(command.changes)
+      return Response.json({ requestId: command.requestId, profileId: ID, detailsVersion: 8 })
+    },
+  })
 }
 
-function abrir(profile = perfil()) {
+async function abrir(profile = perfil()) {
+  stubFetch(profile)
   render(
     <ProfileClient
       profile={profile}
@@ -57,7 +72,7 @@ function abrir(profile = perfil()) {
     />,
   )
   fireEvent.click(screen.getByRole('button', { name: 'Editar perfil' }))
-  return screen.getByLabelText('Apelido') as HTMLInputElement
+  return await screen.findByLabelText<HTMLInputElement>('Apelido')
 }
 
 function salvar() {
@@ -72,8 +87,7 @@ afterEach(() => {
 
 describe('Meu perfil: a criança edita o próprio apelido', () => {
   it('o campo nasce com o apelido e manda o novo, com os espaços juntos', async () => {
-    stubFetch()
-    const campo = abrir()
+    const campo = await abrir()
     expect(campo.value).toBe('Fada Azul')
     fireEvent.change(campo, { target: { value: '  Raio   Verde ' } })
     salvar()
@@ -83,8 +97,7 @@ describe('Meu perfil: a criança edita o próprio apelido', () => {
   })
 
   it('sem mudar o apelido, só o telefone vai ao servidor', async () => {
-    stubFetch()
-    abrir()
+    await abrir()
     fireEvent.change(screen.getByLabelText('Telefone'), { target: { value: '11999990000' } })
     salvar()
     await waitFor(() => expect(bodies).toHaveLength(1))
@@ -92,24 +105,22 @@ describe('Meu perfil: a criança edita o próprio apelido', () => {
   })
 
   it('apelido curto demais não sai do aparelho e diz o porquê', async () => {
-    stubFetch()
-    const campo = abrir()
+    const campo = await abrir()
     fireEvent.change(campo, { target: { value: 'R' } })
     salvar()
     expect(await screen.findByText('O apelido precisa de ao menos 2 letras')).toBeTruthy()
     expect(bodies).toHaveLength(0)
   })
 
-  it('perfil antigo sem apelido abre o campo vazio, nunca com o genérico', () => {
-    const campo = abrir(
+  it('perfil antigo sem apelido abre o campo vazio, nunca com o genérico', async () => {
+    const campo = await abrir(
       perfil({ name: 'Criador(a)', publicNickname: null, identityConfirmed: false }),
     )
     expect(campo.value).toBe('')
   })
 
   it('perfil antigo sem apelido pode atualizar somente o telefone', async () => {
-    stubFetch()
-    abrir(perfil({ name: 'Criador(a)', publicNickname: null, identityConfirmed: false }))
+    await abrir(perfil({ name: 'Criador(a)', publicNickname: null, identityConfirmed: false }))
     fireEvent.change(screen.getByLabelText('Telefone'), { target: { value: '11999990000' } })
     salvar()
     await waitFor(() => expect(bodies).toHaveLength(1))
@@ -117,16 +128,15 @@ describe('Meu perfil: a criança edita o próprio apelido', () => {
   })
 
   it('apagar o apelido já existente continua sendo uma mudança inválida', async () => {
-    stubFetch()
-    const field = abrir()
+    const field = await abrir()
     fireEvent.change(field, { target: { value: '   ' } })
     salvar()
     expect(await screen.findByText('O apelido precisa de ao menos 2 letras')).toBeTruthy()
     expect(bodies).toHaveLength(0)
   })
 
-  it('o nome completo continua com o responsável e o campo explica quem vê o apelido', () => {
-    abrir()
+  it('o nome completo continua com o responsável e o campo explica quem vê o apelido', async () => {
+    await abrir()
     expect(screen.queryByLabelText(/nome completo/i)).toBeNull()
     expect(screen.getByText(/ficam com o seu responsável, na área dos pais/)).toBeTruthy()
     expect(screen.getByText(/Mural, no Clube e no ranking/)).toBeTruthy()

@@ -1,20 +1,14 @@
 'use client'
 
-import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Input } from '@sistemazero/ui/input'
-import { Field } from '@sistemazero/ui/label'
-import { Spinner } from '@sistemazero/ui/spinner'
 import { Pencil, Sparkles, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { toast } from 'sonner'
-import { z } from 'zod'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import { LevelBadge } from '@/components/kids/level-badge'
-import { type ApiError, apiSend, CODIGO_SEM_ENVELOPE } from '@/lib/api'
 import type { ProfileView, StudentLevelView } from '@/lib/types'
+import { LearnerProfileForm } from './learner-profile-form'
 
 /** Por que o "Meu perfil" não mostra posição (lote 12), além de "ainda sem XP". */
 export type RankingOff = 'not-in-plan' | 'hidden-by-parent'
@@ -23,26 +17,6 @@ export type RankingOff = 'not-in-plan' | 'hidden-by-parent'
 export interface RankingInfo {
   position: number
   totalStudents: number
-}
-
-// Edição do PRÓPRIO perfil (não da conta): apelido (2 a 40, espelha o auth) + telefone.
-// Desde 24/11/2026 a criança muda o próprio apelido; o nome completo (privado, vai no
-// certificado) e o nascimento seguem com o responsável, na Área dos pais.
-// O AVATAR é montado por camadas (guarda-roupa) — não há mais upload de foto.
-// E-mail/senha são da CONTA e vivem na Área dos pais — não aqui.
-const ProfileSchema = z.object({
-  publicNickname: z
-    .string()
-    .trim()
-    .min(2, 'O apelido precisa de ao menos 2 letras')
-    .max(40, 'O apelido pode ter até 40 letras')
-    .optional(),
-  whatsapp: z.string().trim().max(20),
-})
-
-/** O apelido como a criança digitou, com os espaços juntados como o auth guarda. */
-function normalizeNickname(value: string): string {
-  return value.trim().replace(/\s+/g, ' ')
 }
 
 /**
@@ -58,7 +32,7 @@ export function ProfileClient({
   levelHint,
   avatarPhotoUrl,
 }: {
-  profile: ProfileView
+  profile: Pick<ProfileView, 'id' | 'name' | 'whatsapp'>
   ranking: RankingInfo | null
   /**
    * Por que a posição não vem (lote 12): o ranking geral não faz parte do acesso desta conta, ou
@@ -88,7 +62,7 @@ export function ProfileClient({
         onCustomize={() => router.push('/meu-avatar')}
       />
       <Dialog open={editing} onClose={() => setEditing(false)} title="Editar perfil">
-        <ProfileForm profile={profile} onDone={() => setEditing(false)} />
+        <LearnerProfileForm profileId={profile.id} onDone={() => setEditing(false)} />
       </Dialog>
     </>
   )
@@ -111,7 +85,7 @@ function IdentityCard({
   onEdit,
   onCustomize,
 }: {
-  profile: ProfileView
+  profile: Pick<ProfileView, 'id' | 'name' | 'whatsapp'>
   ranking: RankingInfo | null
   rankingOff: RankingOff | null
   level: StudentLevelView | null
@@ -218,94 +192,5 @@ function IdentityCard({
         </div>
       </div>
     </section>
-  )
-}
-
-function ProfileForm({ profile, onDone }: { profile: ProfileView; onDone: () => void }) {
-  const router = useRouter()
-  // Perfil antigo sem apelido aparece como "Criador(a)": o campo nasce vazio, não com o genérico.
-  const currentNickname = profile.publicNickname ?? ''
-  const [nickname, setNickname] = useState(currentNickname)
-  const [whatsapp, setWhatsapp] = useState(profile.whatsapp ?? '')
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [saving, setSaving] = useState(false)
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    const nextNickname = normalizeNickname(nickname)
-    const nicknameChanged = nextNickname !== normalizeNickname(currentNickname)
-    const parsed = ProfileSchema.safeParse({
-      whatsapp,
-      ...(nicknameChanged ? { publicNickname: nextNickname } : {}),
-    })
-    if (!parsed.success) {
-      const next: Record<string, string> = {}
-      for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message
-      setErrors(next)
-      return
-    }
-    setErrors({})
-    setSaving(true)
-    try {
-      // Telefone vazio → `null` (remove); a borda do auth aceita ambos. O apelido só vai
-      // quando mudou (o auth renova a sessão e o menu passa a mostrar o novo).
-      await apiSend(`/api/profiles/${profile.id}`, 'PATCH', {
-        whatsapp: parsed.data.whatsapp.length > 0 ? parsed.data.whatsapp : null,
-        ...(parsed.data.publicNickname !== undefined
-          ? { publicNickname: parsed.data.publicNickname }
-          : {}),
-      })
-      toast.success('Perfil atualizado!')
-      router.refresh()
-      onDone()
-    } catch (err) {
-      const apiError = err as Partial<ApiError> | null
-      toast.error(
-        apiError?.code && apiError.code !== CODIGO_SEM_ENVELOPE && apiError.message
-          ? apiError.message
-          : 'Não foi possível salvar. Tente de novo.',
-      )
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <Field
-        label="Apelido"
-        htmlFor="profileNickname"
-        error={errors.publicNickname}
-        hint="É assim que os colegas veem você no Mural, no Clube e no ranking. Não use seu nome completo."
-      >
-        <Input
-          id="profileNickname"
-          value={nickname}
-          maxLength={40}
-          autoComplete="off"
-          placeholder="Como os colegas vão te chamar"
-          onChange={(e) => setNickname(e.target.value)}
-          aria-invalid={Boolean(errors.publicNickname)}
-        />
-      </Field>
-      <Field label="Telefone" htmlFor="profileWhatsapp" error={errors.whatsapp}>
-        <Input
-          id="profileWhatsapp"
-          value={whatsapp}
-          maxLength={20}
-          inputMode="tel"
-          placeholder="Opcional"
-          onChange={(e) => setWhatsapp(e.target.value)}
-          aria-invalid={Boolean(errors.whatsapp)}
-        />
-      </Field>
-      <p className="text-muted-foreground text-sm">
-        Seu nome completo e sua data de nascimento ficam com o seu responsável, na área dos pais.
-      </p>
-      <Button type="submit" disabled={saving} className="self-start">
-        {saving ? <Spinner /> : null}
-        Salvar
-      </Button>
-    </form>
   )
 }

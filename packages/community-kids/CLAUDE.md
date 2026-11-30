@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## P1-02 — Meu perfil usa autoedição de estudo (30/11/2026)
+
+ProfileClient monta LearnerProfileForm e remove o formulário que escrevia pelo
+PATCH financeiro /api/profiles/:id. Novo shimGET/PATCH/api/study/profile usa
+shell.routes.learnerProfile, snapshot/CAS/nonce e SID real. Sem nome privado/DOB;
+o RSC também minimiza props do cartão a id/name/whatsapp. Identidadevisual e
+RankingOff preservados. UI19/89 passou. Browserfixture usa o ProfileClient real;
+requalificar capturas no GitHub. Runtime exige Gateway/Auth verificados antes dos
+apps na onda automática atual; push não é rollout. Ver autoedicao-estudo.md.
+
 ## A B10, "Quem acompanha", o plano na aba Progresso e o cartão do plano no Início (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 10, 12.3 e 15.7). Frases e

@@ -15,6 +15,7 @@ import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createInstitutionEnrollmentRoutes } from './routes/institution-enrollment'
 import { createInstitutionSpaceRoutes } from './routes/institution-space'
+import { createLearnerProfileRoutes } from './routes/learner-profile'
 import { createLiveRoutes } from './routes/live'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
@@ -99,6 +100,7 @@ export function createShell(cfg: ShellConfig) {
   // A Conta e a tela Planos (lote 15): a leitura do funil para as páginas do Kids.
   const familyPlans = createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience })
   const routes = {
+    learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
     ...createCommerceRoutes({ session, gateway, auth, members, payments, audience: cfg.audience }),
     ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createInstitutionEnrollmentRoutes({

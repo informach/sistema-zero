@@ -1,12 +1,15 @@
 # CLAUDE.md — @sistemazero/member-shell
 
-## P1-02 — consumidor de autoedição preparado (30/11/2026)
+## P1-02 — consumidor de autoedição integrado (30/11/2026)
 
 `routes/learner-profile.ts` prepara o BFF próprio do aluno com docsession, origem,
 corpo estrito e recibo correlacionado. SessionUnavailableError vira503; outros erros
 inesperados são relançados. Não consulta propriedade financeira. Só apelido renova
-claim com afterMutation:true. Ainda SEM export/shim: confirmar produtor Auth preparado
-implantado antes de integrar. Ver docs/implantacao/fase-1/autoedicao-estudo.md.
+claim com afterMutation:true. `shell.routes.learnerProfile` está composto com sessão,
+gatewayFetch e refresh reais; shim GET/PATCH /api/study/profile só no Kids. Shell
+adulto404. BFF34/187 passou incluindo composiçãoJWT/docSID. A onda automática atual
+verifica Gateway/Auth antes do aplicativo; não liberar por seletor manual que omita
+produtor compatível. Não confundir push com rollout. Ver runbook autoedicao-estudo.md.
 
 
 ## Certificado v3: carga horária, empresa e ministrante (30/11/2026)

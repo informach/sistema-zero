@@ -26,7 +26,9 @@ test('políticas e avaliações humanas têm sete rotas exatas administrativas, 
     expect(route?.authorize?.roles).toEqual(['superadmin', 'admin'])
     expect(route?.authorize?.statuses).toEqual(['active'])
     expect(route?.transforms).toEqual(
-      config.routes.find((route) => route.id === 'auth-consent-policy-draft')?.transforms,
+      routeConfigSchema.parse(
+        config.routes.find((route) => route.id === 'auth-consent-policy-draft'),
+      ).transforms,
     )
     expect(route?.rateLimit?.by).toBe('principal')
     if (method === 'POST') {

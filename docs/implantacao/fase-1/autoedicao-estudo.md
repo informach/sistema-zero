@@ -20,7 +20,21 @@ O mesmo ledger0039 guarda recibo mínimo e hash com domínio próprio, impedindo
 
 ## Publicação e retomada
 
-Não há migração nova.0039 já publicada é imutável. Publicar o backend e a configuração aditiva permite preparar a rota sem ativar famílias. Antes de conectar BFF/interface, confirmar SHA/ready do Auth e saída dos escritores antigos; não confundir push ou CI com rollout. Convites e cadastro parental seguem sem registro público. Não aplicar backfill enquanto a área dos responsáveis e os demais escritores não estiverem integrados.
+Não há migração própria da autoedição.0039 já publicada é imutável. O consumidor
+pode fazer parte do mesmo SHA do produtor, desde que a implantação confirme o
+produtor antes da onda dos aplicativos. A verificação do CI atual exige deployment
+Auth SUCCESS no SHA esperado, instância única, anteriores REMOVED e prova SSH.
+O preDeploy aplica as migrações; `/readyz` precisa passar. Push/CI parcial não
+comprovam rollout. Convites e cadastro parental seguem sem registro público.
+Não aplicar backfill enquanto os responsáveis e demais escritores não estiverem integrados.
+
+Para esta integração automática, o intervalo desde Auth8ad contém mudanças em
+Core/Auth/Gateway. Core seleciona Institutions quando configurada, e a onda
+existente coloca Gateway primeiro, depois Members/Auth verificados, depois os
+aplicativos. Código e ordem conferidos em ci.yml1302/1311 e kids-journey-rollout.mjs121.
+Isso é evidência da seleção automática atual; não é garantia geral para uma
+seleção manual CSV/before_sha que omita produtores. Não usar seleção manual para
+liberar este consumidor sem comprovar a compatibilidade de Auth/Gateway.
 
 ## Evidências do bloco
 
@@ -31,13 +45,26 @@ Não há migração nova.0039 já publicada é imutável. Publicar o backend e a
 
 Continuam abertos na etapa: integração das telas, arquivamento canônico, admissão por fonte/capacidade, aferição e remoção adultaV2. Este bloco não fecha a etapa.
 
-## Consumidor preparado, sem ativação
+## Consumidor integrado no código
 
 `member-shell/src/routes/learner-profile.ts` prepara GET/PATCH do BFF com sessão Kids de aluno, prova do documento, mesma origem nas escritas, limite4KB e corpo estrito. Confere perfil, pedido e versão do recibo e normaliza erros, sem repassar mensagens privadas. Só renova a claim quando o apelido foi alterado, conservando `afterMutation:true`.
 
 `LearnerProfileForm` mantém os mesmos campos e componentes visuais Kids. Lê as versões ao abrir, conserva o nonce/comando quando a resposta é perdida e exige carregar/conferir dados atuais após conflito. Troca de perfil ou recarga explícita remonta e aborta o formulário anterior. Dados privados parentais não entram nessa leitura.
 
-Factory ainda sem export no shell, sem shim Next e componente não montado no ProfileClient. A consulta Railway confirmou novamente Auth8ad; o consumidor aguarda produtor implantado. Não usar fallback para PATCH financeiro em perfis canônicos. Provas preparadas: BFF/regressões41/237; UI nova e atual19/73. [Review010](../../../.compozy/tasks/fase1-familias/reviews-010/_meta.md) registra o problema de indisponibilidade de sessão corrigido e confirmado. A prova visual em navegador e o corte efetivo ainda precisam ocorrer.
+`shell.routes.learnerProfile` usa a factory real com sessão/gateway/refresh do
+shell. O shim Next GET/PATCH `/api/study/profile` é exclusivo do aplicativo Kids;
+o shell adulto recusa com404. `ProfileClient` monta o formulário novo e remove
+o escritor antigo da interface. O cartão recebe somente id/nome público/telefone,
+sem serializar nascimento ou nome completo para esse componente. Não há fallback
+para PATCH financeiro. A página conserva os avisos de ranking e a identidade Kids.
+
+Provas da montagem: shell composto com JWT e SID de documento reais de teste,
+mais factory34/187; interface19/89. A fixture de navegador passou a usar o próprio
+ProfileClient, com seu cabeçalho, modal e formulário; requalificar no GitHub e
+inspecionar as capturas novas. Auth continuava8ad no último preflight: não há
+declaração de rollout concluído. [Review010](../../../.compozy/tasks/fase1-familias/reviews-010/_meta.md)
+registra a correção da indisponibilidade de sessão; a integração respeita a ordem
+de implantação acima e ainda exige a qualificação do novo SHA.
 
 O workflow de interfaces agora executa `tests/learner-profile-browser.mjs`: modal e formulário reais, CSS Kids, cinco larguras, preferência escura, erro de leitura, nonce após resposta perdida e conflito com recarga deliberada. Artefatos ficam em `.cache/fase1-familias/autoedicao-aluno`. O helper de fontes também corrige o harness parental: exige Baloo2/Nunito carregadas e preserva hashes em fontes.json, sem qualificar usando fallback. [Review011](../../../.compozy/tasks/fase1-familias/reviews-011/_meta.md) descreve a correção. Sintaxe, lint e descarga leve das fontes passaram localmente; o navegador roda somente no GitHub e suas capturas ainda precisam ser inspecionadas.
 

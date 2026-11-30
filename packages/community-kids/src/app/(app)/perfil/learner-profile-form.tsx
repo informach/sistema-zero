@@ -35,7 +35,7 @@ function errorCode(cause: unknown): string | null {
     : null
 }
 
-/** Montar somente depois do produtor Auth/Gateway implantado. Mantém o visual do formulário Kids. */
+/** Formulário de estudo: snapshot/CAS próprios, mantendo a identidade visual Kids. */
 export function LearnerProfileForm({
   profileId,
   onDone,

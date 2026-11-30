@@ -1,4 +1,8 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import {
+  LearnerProfileDetailsReceiptSchema,
+  LearnerProfileDetailsSchema,
+} from '@sistemazero/core/family-identity'
 import { SignJWT } from 'jose'
 
 mock.module('server-only', () => ({}))
@@ -471,4 +475,75 @@ describe('BFF Kids: autorização e entrega do aparelho', () => {
     expect(calls).not.toContain('/auth/kids/grants')
     expect(await shell.study.getDeviceToken()).toBeNull()
   })
+})
+
+test('shell composto exporta autoedição do estudo com JWT/documento reais e não consulta propriedade financeira', async () => {
+  const sid = crypto.randomUUID()
+  const access = await token({ kind: 'student', sessionId: sid, deviceId, grantId }, true)
+  jar.set(shell.cookies.accessCookie, access)
+  jar.set(shell.cookies.refreshCookie, crypto.randomUUID())
+  requestHeaders = new Headers({
+    'x-sz-session': sid,
+    'content-type': 'application/json',
+    'sec-fetch-site': 'same-origin',
+  })
+  const transport = globalThis.fetch
+  globalThis.fetch = new Proxy(transport, {
+    async apply(target, receiver, args: Parameters<typeof transport>) {
+      const [input, init] = args
+      const path = new URL(input instanceof Request ? input.url : String(input)).pathname
+      if (path !== '/auth/kids/profile/details') return Reflect.apply(target, receiver, args)
+      calls.push(path)
+      sent.set(path, {
+        headers: new Headers(init?.headers),
+        body: typeof init?.body === 'string' ? init.body : null,
+      })
+      if (init?.method === 'PATCH') {
+        const command = JSON.parse(String(init.body))
+        return Response.json({ profileId, requestId: command.requestId, detailsVersion: 8 })
+      }
+      return Response.json({
+        profileId,
+        detailsVersion: 7,
+        authorizationVersion: 3,
+        label: 'Ana',
+        publicNickname: 'Ana',
+        whatsapp: null,
+        identityConfirmed: true,
+      })
+    },
+  })
+  const get = await shell.routes.learnerProfile.GET(
+    new Request('http://kids.test/api/study/profile', { headers: requestHeaders }),
+  )
+  expect(get.status).toBe(200)
+  expect(LearnerProfileDetailsSchema.parse(await get.json()).profileId).toBe(profileId)
+  const command = {
+    requestId: crypto.randomUUID(),
+    expectedDetailsVersion: 7,
+    expectedAuthorizationVersion: 3,
+    changes: { whatsapp: '11999990000' },
+  }
+  const patch = await shell.routes.learnerProfile.PATCH(
+    new Request('http://kids.test/api/study/profile', {
+      method: 'PATCH',
+      headers: requestHeaders,
+      body: JSON.stringify(command),
+    }),
+  )
+  expect(patch.status).toBe(200)
+  expect(LearnerProfileDetailsReceiptSchema.parse(await patch.json()).requestId).toBe(
+    command.requestId,
+  )
+  expect(sent.get('/auth/kids/profile/details')?.headers.get('authorization')).toBe(
+    `Bearer ${access}`,
+  )
+  expect(calls).not.toContain('/auth/profiles')
+  expect(calls).not.toContain('/auth/refresh')
+  const before = calls.length
+  expect(
+    (await adultShell.routes.learnerProfile.GET(new Request('http://adult.test/api/study/profile')))
+      .status,
+  ).toBe(404)
+  expect(calls.length).toBe(before)
 })
