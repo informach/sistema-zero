@@ -307,27 +307,49 @@ describe.skipIf(!url)('Evidências e exclusão da conta — PostgreSQL', () => {
     expect(await new DrizzleLearningRepository(db).listEvidence(f.owner, f.lessonId)).toEqual([])
   })
   test('histórico leva só a referência Pinta completa; arquivo e avaliação continuam na evidência autorizada', async () => {
-    const f = await fixture(), { db } = get(), repo = new DrizzleLearningRepository(db)
-    const requestId = randomUUID(), copyGeneration = randomUUID(), id = randomUUID()
+    const f = await fixture(),
+      { db } = get(),
+      repo = new DrizzleLearningRepository(db)
+    const requestId = randomUUID(),
+      copyGeneration = randomUUID(),
+      id = randomUUID()
     const snapshot = {
-      kind: 'pinta-lesson-delivery', version: 1, requestId, copyGeneration, blockRevision: 'r1',
-      source: { itemId: f.blockId, revision: 1, formatVersion: 8,
-        storageKey: pintaLessonDeliveryKey(f.owner.userId, f.blockId, requestId, copyGeneration) },
+      kind: 'pinta-lesson-delivery',
+      version: 1,
+      requestId,
+      copyGeneration,
+      blockRevision: 'r1',
+      source: {
+        itemId: f.blockId,
+        revision: 1,
+        formatVersion: 8,
+        storageKey: pintaLessonDeliveryKey(f.owner.userId, f.blockId, requestId, copyGeneration),
+      },
     }
     await db.insert(lessonEvidence).values({
-      id, ...f.owner, lessonId: f.lessonId, blockId: f.blockId,
-      kind: 'studio', revision: 'r1', createdAt: new Date(),
+      id,
+      ...f.owner,
+      lessonId: f.lessonId,
+      blockId: f.blockId,
+      kind: 'studio',
+      revision: 'r1',
+      createdAt: new Date(),
       payload: { project: snapshot, privateEvaluation: 'somente-no-detalhe-autorizado' },
     })
     const first = await repo.listEvidence(f.owner, f.lessonId)
     expect(first[0]?.payload).toMatchObject({ pintaDocument: snapshot })
     expect(JSON.stringify(first)).not.toContain('somente-no-detalhe-autorizado')
     expect((await repo.getEvidence(f.owner, f.lessonId, id))?.payload).toEqual({
-      project: snapshot, privateEvaluation: 'somente-no-detalhe-autorizado',
+      project: snapshot,
+      privateEvaluation: 'somente-no-detalhe-autorizado',
     })
     await db.delete(lessonBlocks).where(eq(lessonBlocks.id, f.blockId))
-    expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).toMatchObject({ pintaDocument: snapshot })
-    expect(await repo.getEvidence({ userId: randomUUID(), accountId: randomUUID() }, f.lessonId, id)).toBeNull()
+    expect((await repo.listEvidence(f.owner, f.lessonId))[0]?.payload).toMatchObject({
+      pintaDocument: snapshot,
+    })
+    expect(
+      await repo.getEvidence({ userId: randomUUID(), accountId: randomUUID() }, f.lessonId, id),
+    ).toBeNull()
   })
 
   test('history pages survive removed blocks, handle timestamp ties and fetch payloads only on demand', async () => {

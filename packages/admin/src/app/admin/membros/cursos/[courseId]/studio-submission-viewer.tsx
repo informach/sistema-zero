@@ -1,6 +1,11 @@
 'use client'
 
-import { type GallerySubmission, isGallerySubmission, isPintaLessonDelivery, type PintaLessonDelivery } from '@sistemazero/core/learning'
+import {
+  type GallerySubmission,
+  isGallerySubmission,
+  isPintaLessonDelivery,
+  type PintaLessonDelivery,
+} from '@sistemazero/core/learning'
 /**
  * A entrega do Pinta e a do Estúdio moram na MESMA tabela (`studio_submissions`), e a linha não
  * carrega o kind do bloco. O PAYLOAD discrimina: desenho tem `kind` num dos 7 tipos do Pinta;
@@ -9,7 +14,7 @@ import { type GallerySubmission, isGallerySubmission, isPintaLessonDelivery, typ
  */
 import { isPintaAssetLike, pintaAssetFromWire } from '@sistemazero/pinta/assets'
 import type { PintaHandle } from '@sistemazero/pinta/lesson'
-import type { StudioHandle } from '@sistemazero/studio'
+import type { EditableStudioProject, StudioHandle } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
@@ -58,8 +63,11 @@ function downloadPintaJson(asset: unknown): void {
 
 async function downloadProjectJson(raw: unknown): Promise<void> {
   const project = await prepareEditableStudioProject(raw).catch(() => null)
-  if (!project) { toast.error('Não consegui conferir o projeto completo deste envio.'); return }
-  const name = (project as { name?: string }).name ?? 'projeto'
+  if (!project) {
+    toast.error('Não consegui conferir o projeto completo deste envio.')
+    return
+  }
+  const name = project.name || 'projeto'
   const safe = name.replace(/[^\w.-]+/g, '-').slice(0, 60) || 'projeto'
   const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
@@ -121,11 +129,17 @@ export function StudioSubmissionViewer({
 }: Props) {
   const [loading, setLoading] = useState(false)
   const [detail, setDetail] = useState<StudioSubmissionDetailView | null>(null)
+  const [studioProject, setStudioProject] = useState<EditableStudioProject | null>(null)
   const [previousGallery, setPreviousGallery] = useState<GallerySubmission | null>(null)
   const gallery = gallerySnapshot(detail?.project)
   const raw = detail?.project
   const nativePinta = isPintaLessonDelivery(raw) ? raw : null
-  const newerPinta = raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery' && !nativePinta
+  const newerPinta =
+    raw &&
+    typeof raw === 'object' &&
+    'kind' in raw &&
+    raw.kind === 'pinta-lesson-delivery' &&
+    !nativePinta
   const legacyPinta = useMemo(() => pintaAssetFromWire(detail?.project), [detail?.project])
   const [previousPinta, setPreviousPinta] = useState<PintaLessonDelivery | null>(null)
   const [maximized, setMaximized] = useState(false)
@@ -148,8 +162,13 @@ export function StudioSubmissionViewer({
     apiGet<StudioSubmissionDetailView>(
       `/api/members/blocks/${blockId}/studio-submissions/${userId}`,
     )
-      .then((res) => {
+      .then(async (res) => {
+        const raw = res.project
+        const recognized = isGallerySubmission(raw) || isPintaLessonDelivery(raw) ||
+          isPintaAssetLike(raw) || (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery')
+        const prepared = recognized ? null : await prepareEditableStudioProject(raw)
         if (!active) return
+        setStudioProject(prepared)
         setDetail(res)
         setPreviousGallery(null)
         setPreviousPinta(null)
@@ -287,7 +306,9 @@ export function StudioSubmissionViewer({
                 {maximized ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
                 {maximized ? 'Restaurar' : 'Tela cheia'}
               </Button>
-              {isGallerySubmission(detail.project) || nativePinta ? null : isPintaAssetLike(detail.project) ? (
+              {isGallerySubmission(detail.project) || nativePinta ? null : isPintaAssetLike(
+                  detail.project,
+                ) ? (
                 <Button
                   variant="outline"
                   size="sm"
@@ -344,7 +365,12 @@ export function StudioSubmissionViewer({
               previous
             />
           )}
-          {previousPinta && <PintaSubmissionDocument snapshot={previousPinta} scope={{ kind: 'submission', blockId, userId, version: 'previous' }} />}
+          {previousPinta && (
+            <PintaSubmissionDocument
+              snapshot={previousPinta}
+              scope={{ kind: 'submission', blockId, userId, version: 'previous' }}
+            />
+          )}
           {/* Recado opcional que quem enviou escreveu junto com o projeto. */}
           {detail.message ? (
             <Card className="space-y-1 p-3">
@@ -381,7 +407,10 @@ export function StudioSubmissionViewer({
               userId={userId}
             />
           ) : nativePinta ? (
-            <PintaSubmissionDocument snapshot={nativePinta} scope={{ kind: 'submission', blockId, userId }} />
+            <PintaSubmissionDocument
+              snapshot={nativePinta}
+              scope={{ kind: 'submission', blockId, userId }}
+            />
           ) : legacyPinta ? (
             <PintaEmbed
               key={`${userId}:${blockId}:${detail.submittedAt}`}
@@ -390,11 +419,13 @@ export function StudioSubmissionViewer({
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
             />
           ) : newerPinta ? (
-            <p role="alert">Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.</p>
-          ) : (
+            <p role="alert">
+              Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.
+            </p>
+          ) : studioProject ? (
             <StudioEmbed
               key={`${userId}:${blockId}:${detail.submittedAt}`}
-              initialProject={detail.project}
+              initialProject={studioProject}
               handleRef={viewerRef}
               className={maximized ? 'h-[75dvh]' : 'h-[32rem]'}
               features={{
@@ -405,7 +436,7 @@ export function StudioSubmissionViewer({
                 extensions: false,
               }}
             />
-          )}
+          ) : <p role="alert">Não consegui conferir o projeto completo deste envio. A cópia foi mantida.</p>}
         </div>
       )}
       {confirmDialog}

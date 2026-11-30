@@ -10,8 +10,13 @@ export const GET = createPintaLessonReviewRead(async ({ id }: { id: string }, ve
   const result = await getMasterySubmission(id)
   if (result.status !== 200) return { ok: false, status: result.status, body: result.body }
   const payload = result.body.evidence.payload
-  const snapshot = payload && typeof payload === 'object' && 'project' in payload ? payload.project : null
+  const snapshot =
+    payload && typeof payload === 'object' && 'project' in payload ? payload.project : null
   if (!isPintaLessonDelivery(snapshot))
     return { ok: false, status: 409, body: { error: { code: 'PINTA_COPY_CHANGED' } } }
-  return { ok: true, owner: { userId: result.body.userId, blockId: snapshot.source.itemId }, snapshot }
+  return {
+    ok: true,
+    owner: { userId: result.body.userId, blockId: snapshot.source.itemId },
+    snapshot,
+  }
 }, r2PresignGetUgc)

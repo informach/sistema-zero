@@ -11,3 +11,5 @@ No histórico, a lista recebe só a referência Pinta pequena, mantendo projeto 
 Modelos iniciais, prévias de autoria/aula ao vivo e os destinos de arte JavaScript/Python continuam na fila. O fim da implementação exige um único escritor novo, compatibilidade de leitura histórica e recusa clara a páginas antigas. A promoção do piso do backend precisa ocorrer após os aplicativos compatíveis para evitar antecipar a retirada do escritor antigo.
 
 Estado: implementação candidata, ainda não qualificada. Sem alterar aulas, aprovações, progresso ou dados reais.
+
+Rodada a6b9f1297 / 46361215542: provas funcionais, SQL de retenção e SQL de histórico passaram; quatro tipos passaram. Admin apontou chamada de apiGet incompatível, projeto desconhecido ainda passado ao embed e fixtures sem o dono explícito. Corrigidos na candidata seguinte, com preparação canônica do Estúdio antes da montagem e duas provas de componente sobre dono/futuro. Formatação do runner aplicada. Ainda sem ativação.

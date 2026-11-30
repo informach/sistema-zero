@@ -10,31 +10,62 @@ export type PintaReviewScope =
 
 /** Each URL identifies an authorized record. Neither the URL nor query contains storage keys. */
 export function pintaReviewURL(scope: PintaReviewScope, snapshot: PintaLessonDelivery) {
-  const query = new URLSearchParams({ requestId: snapshot.requestId, copyGeneration: snapshot.copyGeneration })
+  const query = new URLSearchParams({
+    requestId: snapshot.requestId,
+    copyGeneration: snapshot.copyGeneration,
+  })
   let path: string
   if (scope.kind === 'submission') {
-    path = '/api/members/blocks/' + encodeURIComponent(scope.blockId) + '/studio-submissions/' + encodeURIComponent(scope.userId) + '/pinta-document'
+    path =
+      '/api/members/blocks/' +
+      encodeURIComponent(scope.blockId) +
+      '/studio-submissions/' +
+      encodeURIComponent(scope.userId) +
+      '/pinta-document'
     query.set('version', scope.version ?? 'current')
   } else if (scope.kind === 'mastery') {
-    path = '/api/members/journey/masteries/submissions/' + encodeURIComponent(scope.submissionId) + '/pinta-document'
+    path =
+      '/api/members/journey/masteries/submissions/' +
+      encodeURIComponent(scope.submissionId) +
+      '/pinta-document'
   } else {
-    path = '/api/members/lessons/' + encodeURIComponent(scope.lessonId) + '/learning-evidence/' + encodeURIComponent(scope.evidenceId) + '/pinta-document'
+    path =
+      '/api/members/lessons/' +
+      encodeURIComponent(scope.lessonId) +
+      '/learning-evidence/' +
+      encodeURIComponent(scope.evidenceId) +
+      '/pinta-document'
     query.set('userId', scope.userId)
     query.set('accountId', scope.accountId)
   }
   return path + '?' + query
 }
 
-export async function loadPintaReviewDocument(scope: PintaReviewScope, snapshot: PintaLessonDelivery, signal?: AbortSignal) {
-  return loadPintaReviewDocumentURL(pintaReviewURL(scope, snapshot), { userId: scope.userId, blockId: snapshot.source.itemId }, signal)
+export async function loadPintaReviewDocument(
+  scope: PintaReviewScope,
+  snapshot: PintaLessonDelivery,
+  signal?: AbortSignal,
+) {
+  return loadPintaReviewDocumentURL(
+    pintaReviewURL(scope, snapshot),
+    { userId: scope.userId, blockId: snapshot.source.itemId },
+    signal,
+  )
 }
-export async function loadPintaReviewDocumentURL(url: string, owner: { userId: string; blockId: string }, signal?: AbortSignal) {
-  const view = await apiGet<unknown>(url, undefined, { signal })
+export async function loadPintaReviewDocumentURL(
+  url: string,
+  owner: { userId: string; blockId: string },
+  signal?: AbortSignal,
+) {
+  const view = await apiGet<unknown>(url, { signal })
   return loadPintaLessonDelivery(view, owner, { signal })
 }
 
 /** Download the authorized original, independent of experiments in the embedded editor. */
-export async function downloadPintaReviewDocument(scope: PintaReviewScope, snapshot: PintaLessonDelivery) {
+export async function downloadPintaReviewDocument(
+  scope: PintaReviewScope,
+  snapshot: PintaLessonDelivery,
+) {
   const source = await loadPintaReviewDocument(scope, snapshot)
   const file = await workshopAssetBundleToJson(source.root, source.assets)
   if (!file.ok) throw Error('Não consegui conferir todas as peças do desenho.')

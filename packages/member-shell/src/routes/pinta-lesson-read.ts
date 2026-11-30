@@ -57,7 +57,10 @@ export function createPintaLessonReadRoutes(
           kind === 'own' ? blockId : isPintaLessonDelivery(raw) ? raw.source.itemId : blockId
         const snapshot = pintaLessonDeliveryForOwner(raw, { userId: user.id, blockId: expected })
         if (!snapshot) throw Error('Invalid authorized snapshot')
-        return respond(200, await pintaLessonReadView(snapshot, { userId: user.id, blockId: expected }, sign, signal))
+        return respond(
+          200,
+          await pintaLessonReadView(snapshot, { userId: user.id, blockId: expected }, sign, signal),
+        )
       } catch {
         return request.signal.aborted
           ? respond(499, {

@@ -28,7 +28,12 @@ export function MasteryProjectEvidence({
   const pinta = useMemo(() => sanitizePintaAsset(raw), [raw])
   const gallery = isGallerySubmission(raw) ? raw : null
   const nativePinta = isPintaLessonDelivery(raw) ? raw : null
-  const newerPinta = raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery' && !nativePinta
+  const newerPinta =
+    raw &&
+    typeof raw === 'object' &&
+    'kind' in raw &&
+    raw.kind === 'pinta-lesson-delivery' &&
+    !nativePinta
   const studioRef = useRef<StudioHandle | null>(null)
   const pintaRef = useRef<PintaHandle | null>(null)
   const [project, setProject] = useState<EditableStudioProject | null>(null)
@@ -52,8 +57,17 @@ export function MasteryProjectEvidence({
       active = false
     }
   }, [raw, pinta, gallery, nativePinta, newerPinta])
-  if (newerPinta) return <p role="alert">Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.</p>
-  if (nativePinta) return <PintaSubmissionDocument snapshot={nativePinta} scope={{ kind: 'mastery', userId: ownerId, submissionId }} />
+  if (newerPinta)
+    return (
+      <p role="alert">Atualize o painel para abrir esta versão do desenho. A cópia foi mantida.</p>
+    )
+  if (nativePinta)
+    return (
+      <PintaSubmissionDocument
+        snapshot={nativePinta}
+        scope={{ kind: 'mastery', userId: ownerId, submissionId }}
+      />
+    )
   if (gallery)
     return (
       <GallerySubmissionViewer

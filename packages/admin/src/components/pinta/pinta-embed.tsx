@@ -22,10 +22,11 @@ interface Options {
   className?: string
 }
 
-type Props = Options & (
-  | { initialAsset: PintaAsset; initialDocument?: never }
-  | { initialDocument: string; initialAsset?: never }
-)
+type Props = Options &
+  (
+    | { initialAsset: PintaAsset; initialDocument?: never }
+    | { initialDocument: string; initialAsset?: never }
+  )
 
 /**
  * Pinta embutido no painel — a professora DESENHA o ponto de partida da aula aqui.
