@@ -182,8 +182,10 @@ export function AssuranceEditorDialog({
         ) : null}
         <fieldset disabled={pending || saving} className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="space-y-2 text-sm font-medium" htmlFor={`${id}-purpose`}>
-              Finalidade
+            <div className="space-y-2 text-sm font-medium">
+              <label className="block" htmlFor={`${id}-purpose`}>
+                Finalidade
+              </label>
               <Select
                 id={`${id}-purpose`}
                 value={purpose}
@@ -197,9 +199,11 @@ export function AssuranceEditorDialog({
                   </option>
                 ))}
               </Select>
-            </label>
-            <label className="space-y-2 text-sm font-medium" htmlFor={`${id}-subject`}>
-              Quem será avaliado
+            </div>
+            <div className="space-y-2 text-sm font-medium">
+              <label className="block" htmlFor={`${id}-subject`}>
+                Quem será avaliado
+              </label>
               <Select
                 id={`${id}-subject`}
                 value={subject}
@@ -213,7 +217,7 @@ export function AssuranceEditorDialog({
                   </option>
                 ))}
               </Select>
-            </label>
+            </div>
             <label className="space-y-2 text-sm font-medium" htmlFor={`${id}-version`}>
               Identificação da versão
               <Input
@@ -303,8 +307,10 @@ export function AssuranceEditorDialog({
               ))}
             </div>
           </fieldset>
-          <label className="block space-y-2 text-sm font-medium" htmlFor={`${id}-inconclusive`}>
-            Quando a avaliação for inconclusiva
+          <div className="block space-y-2 text-sm font-medium">
+            <label className="block" htmlFor={`${id}-inconclusive`}>
+              Quando a avaliação for inconclusiva
+            </label>
             <Select
               id={`${id}-inconclusive`}
               value={inconclusive}
@@ -320,7 +326,7 @@ export function AssuranceEditorDialog({
                 Permitir apenas aprendizagem restrita
               </option>
             </Select>
-          </label>
+          </div>
           <label className="block space-y-2 text-sm font-medium" htmlFor={`${id}-rationale`}>
             Justificativa e orientação de aplicação
             <Textarea

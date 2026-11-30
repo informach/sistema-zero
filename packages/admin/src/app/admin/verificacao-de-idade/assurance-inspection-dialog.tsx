@@ -373,8 +373,10 @@ export function AssuranceInspectionDialog({
               </label>
             ) : null}
             {document.state === 'published' ? (
-              <label className="block space-y-2 text-sm font-medium" htmlFor={`${id}-reason`}>
-                Motivo da retirada
+              <div className="block space-y-2 text-sm font-medium">
+                <label className="block" htmlFor={`${id}-reason`}>
+                  Motivo da retirada
+                </label>
                 <Select
                   id={`${id}-reason`}
                   value={reason}
@@ -388,7 +390,7 @@ export function AssuranceInspectionDialog({
                     </option>
                   ))}
                 </Select>
-              </label>
+              </div>
             ) : null}
             <p className="text-sm text-muted-foreground">
               Verificar idade não concede responsabilidade sobre uma criança, consentimento ou

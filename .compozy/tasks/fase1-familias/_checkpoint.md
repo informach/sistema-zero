@@ -2,6 +2,15 @@
 
 ## Diretriz atual: execução sequencial
 
+**eb57910cd publicado; navegador46527317520 falhou nos labels exatos.**
+HTML baixado confirma Select dentro do label incluía texto de opções. Correção
+local separa sete labels/controles; UI9/47 passou. Publicar somente correção Admin
+com issue003, sem incluir WIP seguinte Core/Auth/Gateway leitor de caso etário.
+Tipos eb579identidade/aprendizagem/financeiro aprovados; interfaces executando.
+O leitor manual seguinte (ainda não qualificado) reusa fatos atuais/qualificador e
+prepara contexto administrativo sem nascimento, nota privada ou segredo no DTO.
+Não publicar esse WIP antes de provas SQL/borda e revisão. P1-02 continua ativa.
+
 **P1-02 ativa; somente P1-01 fechada. WIP: gestão de políticas etárias do Console.**
 UI/BFF/menu e prova de navegador preparados. Focados BFF9/46, UI8/43, nav19/109.
 Revisão independente encontrou dois P2: aviso prévio de regularização corrigido

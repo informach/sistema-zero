@@ -175,8 +175,10 @@ function AssurancePolicies({ audience, operatorId }: { audience: Platform; opera
       ) : null}
       <Card>
         <div className="grid gap-4 border-b border-border p-4 md:grid-cols-[1.5fr_1fr_1fr_auto]">
-          <label className="space-y-2 text-sm font-medium" htmlFor={`${id}-purpose`}>
-            Finalidade
+          <div className="space-y-2 text-sm font-medium">
+            <label className="block" htmlFor={`${id}-purpose`}>
+              Finalidade
+            </label>
             <Select
               id={`${id}-purpose`}
               value={purpose}
@@ -189,9 +191,11 @@ function AssurancePolicies({ audience, operatorId }: { audience: Platform; opera
                 </option>
               ))}
             </Select>
-          </label>
-          <label className="space-y-2 text-sm font-medium" htmlFor={`${id}-subject`}>
-            Quem é avaliado
+          </div>
+          <div className="space-y-2 text-sm font-medium">
+            <label className="block" htmlFor={`${id}-subject`}>
+              Quem é avaliado
+            </label>
             <Select
               id={`${id}-subject`}
               value={subject}
@@ -201,9 +205,11 @@ function AssurancePolicies({ audience, operatorId }: { audience: Platform; opera
               <option value="profile">Perfil da criança</option>
               <option value="account">Pessoa com conta</option>
             </Select>
-          </label>
-          <label className="space-y-2 text-sm font-medium" htmlFor={`${id}-state`}>
-            Situação
+          </div>
+          <div className="space-y-2 text-sm font-medium">
+            <label className="block" htmlFor={`${id}-state`}>
+              Situação
+            </label>
             <Select
               id={`${id}-state`}
               value={state}
@@ -216,7 +222,7 @@ function AssurancePolicies({ audience, operatorId }: { audience: Platform; opera
                 </option>
               ))}
             </Select>
-          </label>
+          </div>
           <Button
             variant="outline"
             className="self-end"

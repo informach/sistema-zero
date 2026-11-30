@@ -344,3 +344,10 @@ test('retirar regra informa o efeito nas avaliações antes de habilitar a açã
   )
   expect(button('Retirar regra').disabled).toBe(true)
 })
+
+test('seletores têm rótulos próprios sem incorporar o texto das opções', async () => {
+  const f = await editorFixture()
+  for (const title of ['Finalidade', 'Quem será avaliado', 'Quando a avaliação for inconclusiva'])
+    expect(labeled(title).labels?.[0]?.textContent?.trim()).toBe(title)
+  expect(f.commands).toHaveLength(0)
+})

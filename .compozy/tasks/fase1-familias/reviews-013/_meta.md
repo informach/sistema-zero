@@ -6,6 +6,6 @@ created_at: 2026-11-30T22:26:33Z
 ---
 
 ## Summary
-- Total: 2
-- Resolved: 1
+- Total: 3
+- Resolved: 2
 - Unresolved: 1

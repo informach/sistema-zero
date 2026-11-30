@@ -126,7 +126,7 @@ inclusive ao fechar/reabrir; uma resposta de outro operador não confirma a aç�
 Um conflito exige nova leitura e revisão. O Console conserva componentes e tema
 existentes; não introduz outro sistema visual.
 
-Provas focadas: BFF9/46, formulários8/43 e navegação19/109. Os avisos prévios de
+Provas focadas: BFF9/46, formulários9/47 e navegação19/109. Os avisos prévios de
 substituição e retirada têm RED/GREEN em reviews-013. A prova de navegador
 foi adicionada ao workflow de interfaces: cinco larguras, recuperação dos três
 comandos, CAS, revisão explícita e isolamento da lente. Sua execução e inspeção
