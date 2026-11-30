@@ -34,7 +34,7 @@ jobs:
       - name: Formato exato dos recibos e fixtures finais
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/community-kids/e2e-ct03-host packages/pinta/src/core/sceneMapClosure.ts || status=$?
+          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts || status=$?
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
@@ -66,6 +66,9 @@ jobs:
       - name: Host real com perfis, cenário, migração e offline
         if: success() || failure()
         run: cd packages/community-kids && bunx playwright test --config e2e-ct03-host/playwright.config.ts --project chromium 2>&1 | tee ../../.cache/ct03-finish/host.log
+      - name: Desenho integral na aula com autoria, conta e entrega reais
+        if: success() || failure()
+        run: cd packages/community-kids && bun run e2e:art-slots 2>&1 | tee ../../.cache/ct03-finish/art-slots.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,6 +76,7 @@ jobs:
           path: |
             .cache/ct03-finish
             .cache/ct03-host
+            packages/community-kids/.cache/art-slots-results
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
