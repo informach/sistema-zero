@@ -3,6 +3,7 @@ import type { ProfileGuardianPermission } from '@sistemazero/core/family-identit
 export type GuardianInvitationIssue = Readonly<{
   id: string
   actorUserId: string
+  actorSessionId: string
   profileId: string
   recipientEmail: string
   permissions: readonly ProfileGuardianPermission[]
@@ -10,7 +11,6 @@ export type GuardianInvitationIssue = Readonly<{
   requestId: string
   requestHash: string
   expiresAt: Date
-  now: Date
   replaces: Readonly<{ invitationId: string; expectedVersion: number }> | null
 }>
 
@@ -33,18 +33,18 @@ export interface GuardianInvitationRepository {
   withdraw(
     command: Readonly<{
       actorUserId: string
+      actorSessionId: string
       invitationId: string
       expectedVersion: number
       requestId: string
-      now: Date
     }>,
   ): Promise<GuardianInvitationWithdrawalResult>
   accept(
     command: Readonly<{
       actorUserId: string
+      actorSessionId: string
       tokenHash: string
       requestId: string
-      now: Date
     }>,
   ): Promise<GuardianInvitationAcceptResult>
 }

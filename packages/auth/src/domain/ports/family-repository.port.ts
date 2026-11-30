@@ -11,11 +11,11 @@ import type {
 
 export type GuardianRevocationCommand = Readonly<{
   actorUserId: string
+  actorSessionId: string
   profileId: string
   guardianUserId: string
   expectedVersion: number
   requestId: string
-  now: Date
 }>
 
 export type VerifiedParentSession = Readonly<{
@@ -39,8 +39,8 @@ export interface FamilyRepository {
     now: Date,
     page: FamilyPageRequest,
   ): Promise<GuardedProfilePage>
-  createForPrincipal(userId: string, familyId: string, now: Date): Promise<FamilyAccount | null>
-  listForUser(userId: string, now: Date, page: FamilyPageRequest): Promise<FamilyPage>
+  createForPrincipal(actor: VerifiedActor, familyId: string): Promise<FamilyAccount | null>
+  listForUser(actor: VerifiedActor, now: Date, page: FamilyPageRequest): Promise<FamilyPage>
   authorizeMember(
     familyId: string,
     userId: string,

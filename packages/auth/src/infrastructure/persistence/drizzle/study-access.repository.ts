@@ -29,9 +29,10 @@ import {
 } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { readCurrentParentSession, readGuardianAuthority } from './family.repository'
+import { readGuardianAuthority } from './family.repository'
 import { profileHasGuardianHistory } from './guardian-authority-state'
 import { DrizzleGuardianAuthorizationRepository } from './guardian-authorization.repository'
+import { readCurrentParentSession } from './parent-session-state'
 import {
   auditLogs,
   familyAccounts,

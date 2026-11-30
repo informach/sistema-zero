@@ -40,11 +40,7 @@ export class GuardianService {
 
   async listFamilies(actor: VerifiedActor, page: FamilyPageRequest = { limit: 25, after: null }) {
     this.assertParent(actor)
-    return this.families.listForUser(
-      actor.actorId,
-      this.clock(),
-      FamilyPageRequestSchema.parse(page),
-    )
+    return this.families.listForUser(actor, this.clock(), FamilyPageRequestSchema.parse(page))
   }
 
   async listGuardedProfiles(
@@ -62,7 +58,7 @@ export class GuardianService {
   async createFamily(actor: VerifiedActor, requestId: string) {
     this.assertParent(actor)
     const familyId = IdentityUuidSchema.parse(requestId)
-    const family = await this.families.createForPrincipal(actor.actorId, familyId, this.clock())
+    const family = await this.families.createForPrincipal(actor, familyId)
     if (!family) throw new ForbiddenError('Não foi possível criar a família com estas informações.')
     return { family }
   }
@@ -81,11 +77,11 @@ export class GuardianService {
     if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
     const result = await this.families.revokeCompanion({
       actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
       profileId: IdentityUuidSchema.parse(command.profileId),
       guardianUserId: IdentityUuidSchema.parse(command.guardianUserId),
       expectedVersion: VersionSchema.parse(command.expectedVersion),
       requestId: IdentityUuidSchema.parse(command.requestId),
-      now: this.clock(),
     })
     switch (result.outcome) {
       case 'revoked':

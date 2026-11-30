@@ -28,8 +28,9 @@ import { ParentReauthenticationRequiredError } from '../../../domain/study-acces
 import { isRecentParentAuth } from '../../../domain/study-access/policy'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
-import { readCurrentParentSession, readGuardian } from './family.repository'
+import { readGuardian } from './family.repository'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
+import { readCurrentParentSession } from './parent-session-state'
 import {
   auditLogs,
   consentPolicies,

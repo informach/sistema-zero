@@ -45,8 +45,8 @@ export class GuardianInvitationService {
       requestHash,
       id: this.newId(),
       actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
       tokenHash: sha256Hex(token),
-      now,
       expiresAt: new Date(now.getTime() + 7 * 86_400_000),
     })
     if (result.outcome === 'conflict') throw new GuardianVersionConflictError()
@@ -68,10 +68,10 @@ export class GuardianInvitationService {
     this.requireParent(actor, recentAuthentication)
     const result = await this.repository.withdraw({
       actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
       invitationId: IdentityUuidSchema.parse(command.invitationId),
       expectedVersion: VersionSchema.parse(command.expectedVersion),
       requestId: IdentityUuidSchema.parse(command.requestId),
-      now: this.clock(),
     })
     if (result.outcome === 'not_found')
       throw new ForbiddenError('Convite indisponível para esta conta.')
@@ -92,9 +92,9 @@ export class GuardianInvitationService {
       .parse(token)
     const result = await this.repository.accept({
       actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
       tokenHash: sha256Hex(secret),
       requestId: IdentityUuidSchema.parse(requestId),
-      now: this.clock(),
     })
     if (result.outcome === 'unavailable')
       throw new ForbiddenError('Convite indisponível para esta conta.')

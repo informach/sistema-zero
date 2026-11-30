@@ -9,8 +9,8 @@ Etapa ativa. A fundação já existente será integrada até cumprir os cenário
 | Família, guardas, provas, convites e migrador | Fundação persistida/revisada; integração completa ainda aberta |
 | Autoridade S2S e controles parentais | Código qualificado; produtor8ad provado, rollout dos consumidores ainda precisa confirmação |
 | Aparelhos familiares e arquivo terminal | a6d01d99f publicado, tipos14/SQL7 aprovados; ativação aguarda produtor implantado |
-| Sessões genéricas e diretório parental | [Leitores preparados](leitores-parentais.md), SQL140/614 e revisão; qualificação remota pendente |
-| Comandos com SID/recência até o commit | Em implementação antes de montar as rotas públicas |
+| Sessões genéricas e diretório parental | [Leitores preparados](leitores-parentais.md),602542269 publicado, SQL7 remoto aprovado; tipos e implantação em acompanhamento |
+| Comandos com SID/recência até o commit | [Preparação transacional](comandos-parentais.md), SQL154/669 e HTTP59/240, revisão independente sem novos achados; qualificação remota e implantação pendentes antes de montar as rotas públicas |
 | BFF e experiência de responsáveis/convidados | Integração pendente |
 | Admissão por fonte/capacidade e ingresso sem assinatura | Pendente |
 | Aferição e regularização por risco | Pendente |

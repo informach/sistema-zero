@@ -2,6 +2,14 @@
 
 ## Diretriz atual: execução sequencial
 
+**Bloco atual de comandos parentais, pronto para integração:** SID real e recência conferidos sob transação depois das cercas de conta/perfil, com rollback integral se sessão/guarda/prova/convite/janela2s vencer durante o SQL. Extração de parent-session-state sem ciclo; ports não aceitam mais hora capturada pelo controller. ListForUser agora recebe VerifiedActor e prazo da associação até o retorno. RED0/4; SQL154/669, HTTP59/240, estudo legado28/151 e unit7/22 aprovados localmente. Revisão independente somente leitura sem novos achados; nenhuma migration/UI/rota pública ativada. Runbook docs/implantacao/fase-1/comandos-parentais.md. Qualificação GitHub/implantação desse novo bloco ainda pendentes; não confundir publicação aditiva com ativação das famílias.
+
+**6025422693bccf2c3d82f166fd25ab0127548151 já publicado na staging:** bloco de leitores antes chamado WIP abaixo. SQL7 remoto46401923224 e SSH aprovados; tipos14 em46401923304 ainda em andamento na última consulta. Migration0038 publicada permanece imutável. P1-02 continua ativa e é a única etapa recebendo desenvolvimento; P1-01 é a única concluída.
+
+**Próximo:** integração de leitores/edição/arquivo e experiência canônica de responsáveis, admissão por fonte/capacidade, aferição e remoção adultaV2. Antes de registrar novas rotas públicas/backfill, confirmar Auth preparado implantado e saída dos escritores anteriores. Pergunta opcional sobre delegar nome/nascimento segue sem resposta; não inferir aceite da preseleção. Arquipélago continua substituição limpa autorizada, inclusive os dois saves da equipe. Oferta não liberada.
+
+## Histórico anterior ao bloco de comandos
+
 **Atualização de leitores após publicação a6d01d99f55194cec6a553b59f012ec3709c877c:** tipos14GitHub46397395387 eSQL7GitHub46397395237 SUCCESS. a6 já está na staging; migration0038 agora versionada e NÃO pode ser regenerada/reescrita. Authimplantado ainda precisa confirmação fresca; último preflight8ad09:57Z. Próxima migração gerada será0039.
 
 **WIP leitores novo (semDDL/UI):** ProfileRepository.canUseLegacySession +Drizzle/fake; /me genérico, select e refresh nongKids exigemactive/ready/custodyNULL/zeroqualquerhistory/useratualsemdeleteintent. SQLRED0/3→GREEN3/15. GuardianService.listGuardedProfiles agora passaVerifiedActor; DAOreadForParent revalidaSID/userreadonlyTX e minTTL2s/SID/guard/proof incllookaheadatéretorno, semdeadlineinternonoDTO. Constructorclocktestglobalexplicitnow. RED0/1→GREEN6/11. SQLfull140/614, HTTP73/306, unit7/22, revisãoindependentelimpa. Diretóriopúbliconãomontado; novosguardians/invitesnãomontados. ListReadonly/GETprofiles e UIparental INALTERADOS, KidsParentjáusaStudy eproíbeselectantigo. Isso permite prepararAuthsemabrirnovafamília; nãoclaimarcutoverglobal/consumidoresresolvidos. Reviews-007, docs/leitores-parentais.md.
