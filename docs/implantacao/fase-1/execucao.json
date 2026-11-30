@@ -14,8 +14,12 @@
   "releaseState": "not_released",
   "reviewPrerequisite": {
     "resolvedFindings": 13,
-    "globalCiAndStagingRollout": "pending",
-    "codeCommit": "9466bba59773c1fd8ef8bdf15421e54308227acf"
+    "globalCiAndStagingRollout": "success",
+    "codeCommit": "9466bba59773c1fd8ef8bdf15421e54308227acf",
+    "globalCiCommit": "5897f9dda25e58801226c4bd3c14652e6c092516",
+    "globalCiRunId": 46321546835,
+    "evidencePath": "docs/implantacao/fase-1/revisao-fechamento.json",
+    "qualification": "CI global/rollout aprovado na base de runtime da revisão; depois disso 9466 altera somente fixture Hub e relatório. Tipos complementares aprovados em a3dcac4e4. Não é aprovação global de toda a implementação posterior de P1."
   },
   "tasks": [
     {
@@ -45,10 +49,23 @@
           "corrected": 2,
           "red": "8pass/2fail",
           "green": "10pass/0fail/55asserts"
+        },
+        {
+          "kind": "shared_purchase_contract_preparation",
+          "path": "packages/core/src/family-commerce/purchased-offer.ts",
+          "command": "bun test tests/family-purchased-offer.test.ts",
+          "cwd": "packages/core",
+          "passed": 8,
+          "failed": 0,
+          "assertions": 40,
+          "scope": "Contrato financeiro V2 para P1-05; não implementa o checkout nem encerra P1-05.",
+          "independentReviewFindings": 2,
+          "corrected": 2,
+          "regressionRed": "6pass/2fail",
+          "regressionGreen": "8pass/0fail/40asserts"
         }
       ],
       "limitations": [
-        "CI global/rollout da revisão pendente.",
         "Inventário visual/capturas e Arquipélago em preparação.",
         "Schemas aditivos não concluem fluxos de persistência/HTTP."
       ]
@@ -83,13 +100,20 @@
           "sha": "78a4ac8726ee2a715d75e6f82b2a0086b8290afd",
           "result": "success",
           "services": 6
+        },
+        {
+          "kind": "github_auth_typecheck",
+          "runId": 46335022184,
+          "job": "tipos-identidade-comunidade",
+          "sha": "54eb72caab54ef958fb582131489208d0cec7eb4",
+          "result": "success",
+          "scope": "Grupo Auth/Institutions/Hub aprovado; interfaces ainda em execução na consulta."
         }
       ],
       "limitations": [
         "Persistência e casos de uso aditivos; novas rotas ainda não registradas na aplicação pública.",
         "Integração dos leitores e dispositivos, exclusão adulta sem apagar perfis, admissão por todas as fontes, aferição, consentimentos, backfill operacional e interface de responsáveis ainda em construção.",
-        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente.",
-        "Typecheck GitHub 46334094957 detectou 3 erros novos: união não discriminada e tipo inferido da fixture. Correções aplicadas; nova prova remota pendente."
+        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
       ]
     },
     {

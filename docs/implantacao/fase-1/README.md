@@ -14,13 +14,13 @@ O [registro estruturado](execucao.json) acompanha as 21 tarefas, suas dependênc
 ## Regras de execução
 
 - Checkout isolado, sem reset, stash, limpeza ou alteração do índice da árvore compartilhada. Integração somente em staging; produção exige autorização expressa posterior.
-- Conservar as correções dos 13 achados da revisão. Seu CI e sua implantação continuam gates a concluir, sem atribuir à fase 1 uma aprovação inexistente.
+- Conservar as correções dos 13 achados da revisão. A [evidência de fechamento](revisao-fechamento.json) registra CI global/rollout aprovados e saúde posterior. Isso não aprova automaticamente a implementação posterior da fase 1.
 - Fluxos familiares funcionam com Institutions indisponível. Modelos institucionais existentes são preservados para F2/F3.
 - Nenhuma ativação pública da nova oferta antes de P1-21 e dos aceites de conteúdo, preço, fiscal, mídia e UX. A área dos responsáveis permanece no Kids; saída do aluno adulto pertence à fase 2.
 - Testes locais leves e focados, um processo por vez. Suítes completas, tipos, builds e E2E rodam no GitHub. SQL exige PostgreSQL real descartável.
 - Toda alteração de contrato identifica produtor, consumidores, autorização, erro e retomada. Core não importa documentos, serviços ou frameworks.
 - Acompanhamento contínuo, sem pedir nova autorização para cada tarefa já incluída no plano. Registrar bloqueios concretos e continuar os trabalhos independentes.
 
-## Situação inicial
+## Situação do registro
 
-P1-01 em andamento. As demais tarefas aguardam suas dependências; nenhuma tarefa foi declarada concluída pela revisão dos lotes anteriores. A implementação integral inclui engenharia, conteúdo e operação; artefatos editoriais sem ensaio não equivalem a publicações vendáveis.
+P1-01, P1-02 e P1-04 estão em andamento. Há contratos compartilhados, persistência e convites familiares, além da fonte de rascunhos de preço. Nenhuma das 21 tarefas está integralmente encerrada: leitores, admissão, exclusão, direitos positivos, cotação/checkout, demais fluxos, interface e homologação continuam no plano. As novas rotas de família ainda não foram registradas na aplicação pública. A implementação integral inclui engenharia, conteúdo e operação; artefatos editoriais sem ensaio não equivalem a publicações vendáveis.
