@@ -35,7 +35,10 @@ export function pintaRegionalRuntimeCompatible(
 ): boolean {
   if (!catalog) return true
   try {
-    const features = runtime && selectStudioRuntimeRelease(catalog, runtime)?.manifest.python?.features
+    const features =
+      runtime && selectStudioRuntimeRelease(catalog, runtime)?.manifest.python?.features
     return supportsPythonPintaScenes(extensions, features || undefined) !== undefined
-  } catch { return false }
+  } catch {
+    return false
+  }
 }

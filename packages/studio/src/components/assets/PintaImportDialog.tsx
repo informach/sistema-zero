@@ -6,7 +6,10 @@ import { Button, Modal } from '#ui'
 import { personalIdOf } from '../../asset-library/personalSync'
 import { isPythonProject } from '../../core/editableProject'
 import { normalizeSearchText } from '../../core/searchText'
-import { pintaImageRuntimeCompatible, pintaRegionalRuntimeCompatible } from '../../runtime/pintaImageCompatibility'
+import {
+  pintaImageRuntimeCompatible,
+  pintaRegionalRuntimeCompatible,
+} from '../../runtime/pintaImageCompatibility'
 import { readLocalRevision } from '../../state/projectStorageRevision'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
@@ -201,7 +204,14 @@ export function PintaImportDialog({
       setError(t('pintaImport.image.unavailable'))
       return
     }
-    if (completeScene && !pintaRegionalRuntimeCompatible(initial.project.runtime, initial.project.installedExtensions, environment?.catalog)) {
+    if (
+      completeScene &&
+      !pintaRegionalRuntimeCompatible(
+        initial.project.runtime,
+        initial.project.installedExtensions,
+        environment?.catalog,
+      )
+    ) {
       setError(t('pintaImport.image.sceneRuntimeUnavailable'))
       return
     }
@@ -373,7 +383,10 @@ export function PintaImportDialog({
             {error}
           </p>
         ) : null}
-        {python && !adapter?.previewImage && load.phase === 'ready' && load.drawings.some(drawing => !drawing.regionalWorld) ? (
+        {python &&
+        !adapter?.previewImage &&
+        load.phase === 'ready' &&
+        load.drawings.some((drawing) => !drawing.regionalWorld) ? (
           <p role="alert" className="text-sm text-sz-fg-soft">
             {t('pintaImport.image.unavailable')}
           </p>

@@ -11,7 +11,6 @@ import { useContext } from 'react'
 import { ulid } from 'ulid'
 import { useStore } from 'zustand'
 import { createStore, type StoreApi } from 'zustand/vanilla'
-import { projectPersistence } from './projectOperations'
 import {
   createEmptyProject,
   type ExtraFile,
@@ -113,6 +112,7 @@ import {
 } from './persistence'
 import { preparePintaMapBundle } from './pintaMapBundle'
 import { beginProjectOpening } from './projectOpening'
+import { projectPersistence } from './projectOperations'
 import { bindProjectToDurableHead, projectExitRecoveryStatus } from './projectStorageCoordinator'
 import {
   advanceLocalRevision,
@@ -1451,7 +1451,9 @@ export function createProjectStore(
         if (!project || get().editingAccess !== 'author') return 'Abra um projeto para editar.'
         try {
           const { prepareRegionalPintaImport } = await import('./pintaRegionalImport')
-          const candidate = await prepareRegionalPintaImport(project, input, signal, { namespace: scope.namespace })
+          const candidate = await prepareRegionalPintaImport(project, input, signal, {
+            namespace: scope.namespace,
+          })
           signal?.throwIfAborted()
           if (
             projectPersistence(store) !== adapter ||

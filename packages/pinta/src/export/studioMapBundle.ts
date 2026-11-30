@@ -36,7 +36,11 @@ export async function buildStudioMapBundle(
   const byId = new Map((closure?.assets ?? assets).map((a) => [a.id, pintaWorkshopBody(a)]))
   byId.set(source.id, pintaWorkshopBody(source))
   const regional =
-    (closure?.assets ?? [source]).some(asset => isWorkshopRegion(asset) || ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset))) ||
+    (closure?.assets ?? [source]).some(
+      (asset) =>
+        isWorkshopRegion(asset) ||
+        ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset)),
+    ) ||
     (options.inlineLinkedWorld === true && (closure?.maps.length ?? 0) > 1)
   const targets = closure?.maps ?? [source]
   const prepared: Array<Omit<PintaExportedAsset, 'maps'>> = []

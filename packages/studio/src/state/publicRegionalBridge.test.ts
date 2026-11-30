@@ -26,7 +26,10 @@ beforeEach(() => {
   Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   setProjectStorageNamespace(crypto.randomUUID())
 })
-afterEach(() => { restoreNativeBitmap(); setProjectStorageNamespace('') })
+afterEach(() => {
+  restoreNativeBitmap()
+  setProjectStorageNamespace('')
+})
 test('a ponte pública guarda a revisão verificada, importa sem mudar programa e reabre os mesmos bytes', async () => {
   const material = await regionalSceneMaterial(),
     namespace = crypto.randomUUID()

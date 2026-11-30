@@ -1,12 +1,12 @@
 import { ulid } from 'ulid'
 import { uniqueAssetName } from '../core/assetNames'
 import { type EditableStudioProject, isPythonProject } from '../core/editableProject'
-import { normalizeAssetName } from '../core/projectAssets'
 import { placePythonPintaMaterial, preparePintaProjectForTarget } from '../core/pintaMaterialTarget'
 import type { ProjectAsset } from '../core/projectAssets'
+import { normalizeAssetName } from '../core/projectAssets'
+import type { StudioPintaImportedAsset } from '../studio/pinta-library'
 import { readLocalRevision } from './projectStorageRevision'
 import { captureProjectStorageScope, getProjectStorageScope } from './projectStorageRuntime'
-import type { StudioPintaImportedAsset } from '../studio/pinta-library'
 
 /** Admit all bytes before replacing one material. No source file or block changes. */
 export async function prepareRegionalPintaImport(
@@ -16,10 +16,12 @@ export async function prepareRegionalPintaImport(
   storage?: { namespace: string },
 ): Promise<EditableStudioProject> {
   const scope = storage ? getProjectStorageScope(storage.namespace) : captureProjectStorageScope()
-  const lifetime = signal && scope.signal ? AbortSignal.any([signal, scope.signal]) : signal ?? scope.signal
+  const lifetime =
+    signal && scope.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope.signal)
   lifetime?.throwIfAborted()
   const revision = readLocalRevision(project)
-  if (revision && revision.lineage.scope !== scope.identity) throw Error('O perfil do projeto mudou. Reabra o Estúdio para continuar.')
+  if (revision && revision.lineage.scope !== scope.identity)
+    throw Error('O perfil do projeto mudou. Reabra o Estúdio para continuar.')
   if (
     !input.regional ||
     input.maps?.length ||
@@ -61,8 +63,11 @@ export async function prepareRegionalPintaImport(
     ? assets.map((asset) => (asset === previous ? material : asset))
     : [...assets, material]
   if (isPythonProject(project)) {
-    const index = next.findIndex(asset => asset.id === material.id)
+    const index = next.findIndex((asset) => asset.id === material.id)
     next[index] = placePythonPintaMaterial({ ...project, assets: next }, material)
   }
-  return preparePintaProjectForTarget({ ...project, assets: next }, { namespace: scope.namespace, signal: lifetime })
+  return preparePintaProjectForTarget(
+    { ...project, assets: next },
+    { namespace: scope.namespace, signal: lifetime },
+  )
 }

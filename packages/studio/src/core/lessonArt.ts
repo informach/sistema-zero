@@ -190,7 +190,10 @@ export async function prepareLessonArt(
       }
       candidate = { ...candidate, assets }
     }
-    const admitted = await preparePintaProjectForTarget(candidate, { namespace, signal: options.signal })
+    const admitted = await preparePintaProjectForTarget(candidate, {
+      namespace,
+      signal: options.signal,
+    })
     return { project: admitted, failed: false }
   } catch {
     if (options.signal?.aborted) throw options.signal.reason

@@ -64,7 +64,7 @@ import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
 import { importPintaJson } from './projectJson'
 import { validateStudioPayloadSize } from './studioBridge'
-import { buildStudioMapBundle, studioMapSource, StudioMapBundleError } from './studioMapBundle'
+import { buildStudioMapBundle, StudioMapBundleError, studioMapSource } from './studioMapBundle'
 
 export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
@@ -611,7 +611,11 @@ export async function listGalleryForStudio(
       ...(asset.projectRef?.name ? { projectName: asset.projectRef.name } : {}),
       thumbDataUrl,
       ...(includeImageSelection ? { imageSelection: imageSelectionSummary(asset, findAsset) } : {}),
-      ...(includeImageSelection && !isLegacyWorkshopAsset(asset) && (asset.kind === 'tilemap' || asset.kind === 'map-set') ? { regionalWorld: true as const } : {}),
+      ...(includeImageSelection &&
+      !isLegacyWorkshopAsset(asset) &&
+      (asset.kind === 'tilemap' || asset.kind === 'map-set')
+        ? { regionalWorld: true as const }
+        : {}),
     })
   }
   return summaries
