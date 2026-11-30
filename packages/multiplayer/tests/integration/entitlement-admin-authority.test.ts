@@ -1,11 +1,15 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
+import { eq } from 'drizzle-orm'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
+import { readEntitlementAdminAction } from '../../../members/src/domain/entitlement/entitlement-admin-action'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
+import { entitlementAdminActions } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin-schema'
 import { buildApp } from '../../../members/tests/helpers'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
@@ -116,6 +120,33 @@ test('actual admin mutation and its explicit provenance commit together without 
   expect(action?.resulting_status).toBe('revoked')
   expect(new Date(action?.effective_at).toISOString()).toBe(clock().toISOString())
   expect((await f.repository.findById(f.item.id))?.status).toBe('revoked')
+})
+
+test('the persisted ORM record verifies against the actual frozen entitlement, not its own declared binding', async () => {
+  const f = await fixture()
+  await f.service.execute({
+    id: f.item.id,
+    actorId: f.actorId,
+    action: 'extend',
+    expiresAt: new Date('2027-06-01T00:00:00.000Z'),
+  })
+  const [stored] = await connection.db
+    .select()
+    .from(entitlementAdminActions)
+    .where(eq(entitlementAdminActions.entitlementId, f.item.id))
+  const actual = f.item.toSnapshot()
+  const result = readEntitlementAdminAction(stored, {
+    entitlementId: actual.id,
+    ownerId: actual.userId,
+    productId: actual.productId,
+    sourceKind: actual.sourceKind,
+    sourceId: actual.sourceId,
+    snapshotHash: createHash('sha256').update(canonicalJson(actual.snapshot)).digest('hex'),
+  })
+  expect(result.status).toBe('verified')
+  if (result.status !== 'verified') throw new Error('Actual persisted action failed verification')
+  expect(result.intentKnown).toBe(true)
+  expect(result.record.requestedExpiresAt).toBe('2027-06-01T00:00:00.000Z')
 })
 
 test('explicit no-op revoke is retained as admin intent while natural expiry creates no fake admin action', async () => {

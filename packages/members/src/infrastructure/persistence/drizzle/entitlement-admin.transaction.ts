@@ -7,6 +7,7 @@ import {
   EntitlementNotFoundError,
   InvalidEntitlementCommandError,
 } from '../../../domain/entitlement/entitlement.errors'
+import { hashEntitlementAdminAction } from '../../../domain/entitlement/entitlement-admin-action'
 import type {
   EntitlementAction,
   EntitlementAdminUnitOfWork,
@@ -127,14 +128,7 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
         snapshotHash: hash(before.snapshot),
         createdAt: now,
       }
-      const payloadHash = hash({
-        ...Object.fromEntries(
-          Object.entries(record).map(([key, field]) => [
-            key,
-            field instanceof Date ? field.toISOString() : field,
-          ]),
-        ),
-      })
+      const payloadHash = hashEntitlementAdminAction(record)
       await tx.insert(entitlementAdminActions).values({ ...record, payloadHash })
       return value
     })
