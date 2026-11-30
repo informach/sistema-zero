@@ -3,7 +3,7 @@ import { coursePublicationMediaProfile } from '@/server/course-publication-profi
 import { createCourseTransferService } from '@/server/course-transfer'
 import { handleCourseTransfer } from '@/server/course-transfer-endpoint'
 import { productionCourseVideoCopier } from '@/server/course-video-provider'
-import { r2CopyCourseObject, r2HeadCourseObject, r2ReadCourseObject } from '@/server/r2'
+import { r2CopyCourseObject, r2HeadCourseObject, r2ReadCourseObject,r2CreateCoursePintaModel } from '@/server/r2'
 
 export const runtime = 'nodejs'
 export const maxDuration = 90
@@ -41,6 +41,7 @@ export function POST(request: Request) {
             head: r2HeadCourseObject,
             read: r2ReadCourseObject,
             copy: r2CopyCourseObject,
+            createModel:r2CreateCoursePintaModel,
             video: productionCourseVideoCopier(request.signal),
           },
         )

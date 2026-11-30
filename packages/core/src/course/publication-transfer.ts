@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { PintaLessonModelSchema } from '../learning/pinta-lesson-model'
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/)
 const key = z
@@ -19,10 +20,14 @@ export const CourseTransferTaskSchema = z.discriminatedUnion('kind', [
     kind: z.literal('r2-copy'),
     visibility: z.enum(['public', 'private']),
     key,
-    destinationKind: z.enum(['file', 'module-animation', 'animation-poster']),
+    destinationKind: z.enum(['file', 'module-animation', 'animation-poster','pinta-model']),
     sha256: digest.optional(),
+    model:PintaLessonModelSchema.optional(),
     sources,
-  }),
+  }).refine(value=>{
+    if(value.destinationKind==='pinta-model')return !!value.model&&value.visibility==='private'&&value.key===value.model.storageRef.slice(7)&&(value.sha256===undefined||value.sha256===value.model.sha256)&&value.sources.length>0&&value.sources.every(source=>source===value.model?.storageRef)
+    return value.model===undefined&&!value.key.startsWith('admin/pinta-lesson-models/')
+  },{message:'O modelo didático precisa do papel privado e de sua referência completa.'}),
   z.strictObject({
     kind: z.literal('vimeo-copy'),
     videoId: z.string().regex(/^\d+$/).max(32),

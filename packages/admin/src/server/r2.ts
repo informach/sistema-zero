@@ -596,3 +596,9 @@ export async function r2PresignTeachingModelGet(key: string): Promise<string> {
   if (!isTeachingModelKey(key, true)) throw Error('Chave do modelo didático inválida.')
   return r2PresignGetIn(requirePrivateR2Config().bucket, key, 300)
 }
+
+/** Production course transfers can create only a canonical didactic model in the configured private target. */
+export async function r2CreateCoursePintaModel(input:{bucket:string;key:string;body:Uint8Array;contentType:string},signal:AbortSignal){
+  if(input.bucket!==requirePrivateR2Config().bucket)throw Error('Bucket de destino do modelo inválido.')
+  return r2TeachingModelStorage.create({key:input.key,body:input.body,contentType:input.contentType},signal)
+}

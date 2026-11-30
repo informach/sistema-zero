@@ -55,13 +55,13 @@ export async function handleCourseTransfer(
   try {
     request.signal.throwIfAborted()
     if (body.action === 'verify') {
-      await deps.service.verify(body.task, body.result)
+      await deps.service.verify(body.task, body.result,request.signal)
       return respond(200, { environment: 'production', result: { verified: true } })
     }
     const result =
       body.action === 'context'
         ? deps.service.context(body.salesPageUrl)
-        : await deps.service.execute(body.task)
+        : await deps.service.execute(body.task,request.signal)
     return respond(200, { environment: 'production', result })
   } catch (error) {
     return error instanceof CourseTransferPendingError
