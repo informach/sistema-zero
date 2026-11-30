@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
 import { resolve } from 'node:path'
 import {
   PINTA_LESSON_STORAGE_PROTOCOL,
@@ -10,7 +11,14 @@ import {
   type PintaLessonDelivery,
   pintaLessonDeliveryKey,
 } from '@sistemazero/core/learning'
+import { type PintaLessonModel, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { createAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import { pintaLessonDocumentFingerprint, writePintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
+import { automapFixture } from '../../../pinta/src/testing/automapFixture'
+import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
+import { PintaLessonModelSourceService } from '../../src/application/learning/pinta-lesson-model-source.service'
+import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
+import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { CREATION_LIMITS } from '../../src/domain/creations/creation'
@@ -785,5 +793,66 @@ test.skipIf(!url)(
     expect(
       await copies.claimDue(new Date(now.getTime() + 2 * GALLERY_COPY_CLEANUP_DELAY_MS), now),
     ).toBeNull()
+  },
+)
+
+
+test.skipIf(!url)(
+  'vínculo do modelo exige os bytes conferidos e bloqueia substituição parcial na mesma transação do rascunho',
+  async () => {
+    const { db, sql } = get(), repo = new DrizzleLessonDraftRepository(db, parsePublishedLessonBlock)
+    const id = randomUUID(), block = randomUUID(), authorId = randomUUID(), now = new Date().toISOString()
+    await sql`insert into members.lessons (id,module_id,course_id,slug,title,sort_order,is_published,created_at,updated_at) values (${id},${moduleId},${courseId},${'modelo-'+id},'Modelo completo',10,false,${now},${now})`
+    const legacy = pintaAssetToWire(createAsset({ kind: 'pixel-sprite', name: 'inicio', frameSize: 16 }))
+    await sql`insert into members.lesson_blocks (id,lesson_id,kind,content,content_revision) values (${block},${id},'pinta',${JSON.stringify({kind:'pinta', initialAsset:legacy})}::jsonb,${revision})`
+    const { map, sheet, book } = await automapFixture(), prepared = prepareMapRegions(map)
+    if (!prepared.ok) throw Error(prepared.reason)
+    const file = await writePintaLessonDocument({ ...prepared.map, schema: 9, automapping: book }, [sheet])
+    if (!file.ok) throw Error(file.reason)
+    const contentFingerprint = await pintaLessonDocumentFingerprint(file.document)
+    if (!contentFingerprint) throw Error('Missing fingerprint')
+    const gzip = gzipSync(file.json), sha256 = createHash('sha256').update(gzip).digest('hex')
+    const model: PintaLessonModel = { kind:'pinta-lesson-model',version:1,formatVersion:8,bytes:gzip.length,sha256,
+      contentFingerprint,root:{id:file.document.root.id,name:file.document.root.name,kind:file.document.root.kind},
+      storageRef:'r2priv:'+pintaLessonModelKey(sha256) }
+    let bytes = gzip
+    const requests: string[] = []
+    const server = Bun.serve({ hostname:'127.0.0.1',port:0,fetch(request) {
+      requests.push(new URL(request.url).pathname)
+      return new Response(Uint8Array.from(bytes), {headers:{'content-type':'application/gzip','content-length':String(bytes.length)}})
+    } })
+    try {
+      const base = new URL('private/',server.url).href,
+        source = new PintaLessonModelSourceService({storageBaseURL:base,allowLoopbackHttp:true}),
+        sourceURL = new URL(pintaLessonModelKey(sha256),base).href+'?signature=test-only',
+        before = await repo.read(id)
+      const command = { expectedRevision:before.revision,operationId:randomUUID(),change:{type:'pinta-model' as const,blockId:block,model} }
+      await expectRejected(repo.change(id,authorId,command),'VALIDATION_ERROR')
+      expect((await repo.read(id)).revision).toBe(before.revision)
+      const unverifiedDocument = structuredClone(before.document), unverifiedBlock = unverifiedDocument.blocks[0]
+      if (!unverifiedBlock) throw Error('Missing Pinta fixture')
+      unverifiedBlock.content.initialAsset = model
+      await expectRejected(repo.replace(id,authorId,before.revision,randomUUID(),unverifiedDocument),'VALIDATION_ERROR')
+      expect((await repo.read(id)).document).toEqual(before.document)
+      const verified = await source.load(model,sourceURL,AbortSignal.timeout(5000))
+      expect(requests).toEqual([new URL(sourceURL).pathname])
+      const accepted = await repo.change(id,authorId,command,{verifiedPintaModels:[verified]})
+      expect(accepted.document.blocks[0]?.content.initialAsset).toEqual(model)
+      expect(JSON.stringify(accepted.document)).not.toContain('signature=')
+      expect(JSON.stringify(accepted.document)).not.toContain('pinta-lesson"')
+      expect((await repo.change(id,authorId,command)).revision).toBe(accepted.revision)
+      const acceptedBlock = accepted.document.blocks[0]
+      if (!acceptedBlock) throw Error('Missing accepted model')
+      const controls = await repo.change(id,authorId,{expectedRevision:accepted.revision,operationId:randomUUID(),change:{type:'block',block:{...acceptedBlock,content:{...acceptedBlock.content,allowTools:['pencil','fill']}}}})
+      await expectRejected(repo.change(id,authorId,{expectedRevision:controls.revision,operationId:randomUUID(),change:{type:'block',block:{...acceptedBlock,content:{kind:'pinta',initialAsset:legacy}}}}),'VALIDATION_ERROR')
+      await expectRejected(repo.replace(id,authorId,controls.revision,randomUUID(),before.document),'VALIDATION_ERROR')
+      expect((await repo.read(id)).revision).toBe(controls.revision)
+      bytes = gzipSync(file.json+' ')
+      const tampered = await source.load(model,sourceURL,AbortSignal.timeout(5000)).then(()=>({accepted:true}),()=>({accepted:false}))
+      expect(tampered).toEqual({accepted:false})
+      expect((await repo.read(id)).document).toEqual(controls.document)
+      const [saved] = await sql`select document from members.lesson_drafts where lesson_id=${id}`
+      expect(saved?.document.blocks[0].content.initialAsset).toEqual(model)
+    } finally { server.stop(true) }
   },
 )

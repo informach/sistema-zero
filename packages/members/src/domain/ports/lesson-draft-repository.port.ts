@@ -1,3 +1,4 @@
+import type { PintaLessonModel } from '@sistemazero/core/learning/pinta-lesson-model'
 import type {
   LessonDraft,
   LessonDraftCommand,
@@ -10,6 +11,9 @@ export interface StudioDraftRuntimeContext {
   block: { kind: string | null; environment: unknown; curation: unknown } | null
 }
 
+/** Server-side admission only; never populated from the public draft command body. */
+export interface LessonDraftModelAdmission { verifiedPintaModels: readonly PintaLessonModel[] }
+
 export interface LessonDraftRepository {
   /** Existing draft only; no materialization, sources, assets or publication reads. */
   readStudioRuntimeContext(
@@ -17,13 +21,14 @@ export interface LessonDraftRepository {
     blockId: string | null,
   ): Promise<StudioDraftRuntimeContext | null>
   read(lessonId: string): Promise<LessonDraft>
-  change(lessonId: string, authorId: string, command: LessonDraftCommand): Promise<LessonDraft>
+  change(lessonId: string, authorId: string, command: LessonDraftCommand, admission?: LessonDraftModelAdmission): Promise<LessonDraft>
   replace(
     lessonId: string,
     authorId: string,
     expectedRevision: string,
     operationId: string,
     document: LessonDraftDocument,
+    admission?: LessonDraftModelAdmission,
   ): Promise<LessonDraft>
   publish(
     lessonId: string,

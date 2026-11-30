@@ -1,3 +1,5 @@
+import { assertPintaModelReferences } from '../../src/domain/learning/pinta-lesson-model'
+import type { LessonDraftModelAdmission } from '../../src/domain/ports/lesson-draft-repository.port'
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
@@ -123,9 +125,11 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     expectedRevision: string,
     _operationId: string,
     document: LessonDraftDocument,
+    admission?: LessonDraftModelAdmission,
   ) {
     const draft = await this.read(lessonId)
     if (draft.revision !== expectedRevision) throw new LessonDraftConflictError()
+    assertPintaModelReferences(draft.document, document, admission?.verifiedPintaModels)
     const [exampleIssue] = lessonStudioProjectExampleIssues(document.sections, document.blocks)
     if (exampleIssue) throw new ValidationError(exampleIssue.message)
     const lesson = await this.courses.findLesson(lessonId)
@@ -210,7 +214,7 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
     if (!anterior) throw new ContentNotFoundError('Não há restauração para desfazer.')
     return this.replace(lessonId, authorId, expectedRevision, operationId, anterior)
   }
-  async change(lessonId: string, authorId: string, command: LessonDraftCommand) {
+  async change(lessonId: string, authorId: string, command: LessonDraftCommand, admission?: LessonDraftModelAdmission) {
     const draft = await this.read(lessonId)
     if (draft.revision !== command.expectedRevision) throw new LessonDraftConflictError()
     return this.replace(
@@ -219,6 +223,7 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
       command.expectedRevision,
       command.operationId,
       applyLessonDraftChange(draft.document, command.change),
+      admission,
     )
   }
   async validate(lessonId: string, expectedRevision: string, readyVideoIds: string[]) {

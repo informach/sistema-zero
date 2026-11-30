@@ -1,3 +1,5 @@
+import { assertPintaModelReferences } from '../../../domain/learning/pinta-lesson-model'
+import type { LessonDraftModelAdmission } from '../../../domain/ports/lesson-draft-repository.port'
 import { createHash, randomUUID } from 'node:crypto'
 import { parentsLessonIssues } from '@sistemazero/core/course/learner'
 import { liveLessonCompletionIssues } from '@sistemazero/core/course/modality'
@@ -324,14 +326,18 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     })
   }
 
-  async change(lessonId: string, authorId: string, command: LessonDraftCommand) {
+  async change(lessonId: string, authorId: string, command: LessonDraftCommand, admission?: LessonDraftModelAdmission) {
     return this.write(
       lessonId,
       authorId,
       command.expectedRevision,
       command.operationId,
       command.change,
-      async (draft) => applyLessonDraftChange(draft.document, command.change),
+      async (draft) => {
+        const document = applyLessonDraftChange(draft.document, command.change)
+        assertPintaModelReferences(draft.document, document, admission?.verifiedPintaModels)
+        return document
+      },
     )
   }
 
@@ -386,6 +392,7 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     expectedRevision: string,
     operationId: string,
     document: LessonDraftDocument,
+    admission?: LessonDraftModelAdmission,
   ) {
     return this.write(
       lessonId,
@@ -393,7 +400,10 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
       expectedRevision,
       operationId,
       { replace: document },
-      async () => document,
+      async (draft) => {
+        assertPintaModelReferences(draft.document, document, admission?.verifiedPintaModels)
+        return document
+      },
     )
   }
 
