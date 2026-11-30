@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { studioReplacementPort } from './fixtures/studio-replacement-port'
 import {
   pintaContentFingerprint,
   pintaWriteFormatVersion,
@@ -18,7 +19,6 @@ import {
 import {
   prepareStudioLessonDraft,
   resolveStudioConflict,
-  type StudioDraftDeps,
   studioDraftProducer,
 } from '../src/components/studio/lesson-studio-draft'
 import {
@@ -103,7 +103,7 @@ test.each([
   'missing',
   'read-error',
 ] as const)('falha ao reler o disco não se passa por rascunho já sincronizado: %s', async (failure) => {
-  const studio: StudioDraftDeps['studio'] = {
+  const studio = studioReplacementPort({
     loadProjectSnapshotForCloud: async () => {
       if (failure === 'read-error') throw new Error('storage unavailable')
       return null
@@ -114,7 +114,7 @@ test.each([
       warnings: [],
     }),
     replaceLocalProject: async () => {},
-  }
+  })
   const store = {
     listAllAssets: async () => {
       if (failure === 'read-error') throw new Error('storage unavailable')
@@ -175,12 +175,12 @@ for (const failure of ['download', 'storage'] as const) {
         if (fail && failure === 'storage') throw new Error('storage full')
         backedUp = true
       }
-      const studio: StudioDraftDeps['studio'] = {
-        loadProjectSnapshotForCloud: async () => project,
+      const studio = studioReplacementPort({
+        loadProjectSnapshotForCloud: async (id) => id === project.id ? project : null,
         loadProjectSummaryForCloud: async () => null,
-        validateCloudProjectSnapshot: async () => ({ project, warnings: [] }),
+        validateCloudProjectSnapshot: async (raw) => ({ project: raw as EditableStudioProject, warnings: [] }),
         replaceLocalProject: saveBackup,
-      }
+      })
       const persistence = (assets: PintaAsset[], persist: () => Promise<void>) => ({
         listAllAssets: async () => assets,
         loadAssetById: async () => assets[0] ?? null,
@@ -247,14 +247,14 @@ function memoriaDoPinta(inicial: PintaAsset[] = []) {
 
 function memoriaDoEstudio(inicial: Project[]) {
   const projetos = new Map(inicial.map((project) => [project.id, project]))
-  const studio: StudioDraftDeps['studio'] = {
+  const studio = studioReplacementPort({
     loadProjectSnapshotForCloud: async (id) => projetos.get(id) ?? null,
     loadProjectSummaryForCloud: async (id) => (projetos.has(id) ? ({ id } as never) : null),
     validateCloudProjectSnapshot: async (raw) => ({ project: raw as Project, warnings: [] }),
     replaceLocalProject: async (project) => {
       projetos.set(project.id, project as Project)
     },
-  }
+  })
   return { projetos, studio }
 }
 
@@ -330,14 +330,14 @@ for (const action of [
       [local.id, local],
       [backup.id, backup],
     ])
-    const studio: StudioDraftDeps['studio'] = {
+    const studio = studioReplacementPort({
       loadProjectSnapshotForCloud: async (id) => projects.get(id) ?? null,
       loadProjectSummaryForCloud: async () => null,
       validateCloudProjectSnapshot: prepareEditableCloudProject,
       replaceLocalProject: async (project) => {
         projects.set(project.id, project as EditableStudioProject)
       },
-    }
+    })
     let acknowledged = false
     const remote = remotoDe(remoteProject, null)
     const channel = {
@@ -406,14 +406,14 @@ test('studio: identical content fingerprints do not authorize a different Pro te
   let writes = 0
   const result = resolveStudioConflict(
     {
-      studio: {
+      studio: studioReplacementPort({
         loadProjectSnapshotForCloud: async () => local,
         loadProjectSummaryForCloud: async () => null,
         validateCloudProjectSnapshot: prepareEditableCloudProject,
         replaceLocalProject: async () => {
           writes++
         },
-      },
+      }),
       channel: canalParado,
       blockId: 'block',
       projectId: local.id,
