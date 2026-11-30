@@ -283,6 +283,7 @@ function buildApp(
       },
       {
         recordReviewed: unexpectedAssuranceCall,
+        reviewSubject: unexpectedAssuranceCall,
         revoke: unexpectedAssuranceCall,
         qualify: unexpectedAssuranceCall,
       },

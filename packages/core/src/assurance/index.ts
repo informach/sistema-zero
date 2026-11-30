@@ -284,3 +284,77 @@ export const AssuranceQualificationSchema = z
   })
   .readonly()
 export type AssuranceQualification = z.infer<typeof AssuranceQualificationSchema>
+
+/** Private administrative case, obtained from current Auth facts rather than typed identifiers. */
+export const AgeAssessmentReviewSchema = z
+  .strictObject({
+    subject: AssuranceSubjectSchema,
+    purpose: AssurancePurposeSchema,
+    label: z.string().trim().min(1).max(300),
+    profileAgeVersion: VersionSchema.nullable(),
+    declaredAgeBand: AssuranceAgeBandSchema.nullable(),
+    policy: AssurancePolicyDocumentSchema.nullable(),
+    qualification: AssuranceQualificationSchema,
+    latest: z
+      .strictObject({
+        assessment: AgeAssuranceDecisionSchema,
+        policyId: IdentityUuidSchema,
+        profileAgeVersion: VersionSchema.nullable(),
+        recordedBy: IdentityUuidSchema,
+        requestId: IdentityUuidSchema,
+      })
+      .readonly()
+      .nullable(),
+  })
+  .superRefine((review, context) => {
+    const matches = (subject: z.infer<typeof AssuranceSubjectSchema>) =>
+      subject.kind === review.subject.kind &&
+      (subject.kind === 'profile' && review.subject.kind === 'profile'
+        ? subject.profileId === review.subject.profileId
+        : subject.kind === 'account' &&
+          review.subject.kind === 'account' &&
+          subject.accountId === review.subject.accountId)
+    if (
+      (review.subject.kind === 'profile') !== (review.profileAgeVersion !== null) ||
+      (review.subject.kind === 'account' && review.declaredAgeBand !== null)
+    )
+      context.addIssue({
+        code: 'custom',
+        path: ['subject'],
+        message: 'Cadastro incompatível com o sujeito.',
+      })
+    if (
+      review.policy &&
+      (review.policy.state !== 'published' ||
+        review.policy.purpose !== review.purpose ||
+        review.policy.subjectKind !== review.subject.kind)
+    )
+      context.addIssue({
+        code: 'custom',
+        path: ['policy'],
+        message: 'Política fora da finalidade atual.',
+      })
+    if (
+      review.latest &&
+      (!matches(review.latest.assessment.subject) ||
+        review.latest.assessment.purpose !== review.purpose ||
+        (review.subject.kind === 'profile') !== (review.latest.profileAgeVersion !== null))
+    )
+      context.addIssue({ code: 'custom', path: ['latest'], message: 'Avaliação fora do caso.' })
+    const qualification = review.qualification
+    if (
+      (qualification.status === 'confirmed' || qualification.status === 'restricted_education') &&
+      (!matches(qualification.assessment.subject) ||
+        qualification.assessment.purpose !== review.purpose ||
+        !review.policy ||
+        qualification.assessment.policyVersion !== review.policy.policyVersion ||
+        qualification.assessment.id !== review.latest?.assessment.id)
+    )
+      context.addIssue({
+        code: 'custom',
+        path: ['qualification'],
+        message: 'Qualificação fora do caso atual.',
+      })
+  })
+  .readonly()
+export type AgeAssessmentReview = z.infer<typeof AgeAssessmentReviewSchema>

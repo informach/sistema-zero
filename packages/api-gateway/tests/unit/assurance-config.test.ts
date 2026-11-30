@@ -7,7 +7,7 @@ import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 
 const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
 const id = '11111111-1111-4111-8111-111111111111'
-test('políticas e avaliações humanas têm sete rotas exatas administrativas, token e auditoria de mutação', () => {
+test('políticas e avaliações humanas têm oito rotas exatas administrativas, token e auditoria de mutação', () => {
   const endpoints: ['GET' | 'POST', string][] = [
     ['GET', '/auth/admin/assurance-policies'],
     ['POST', '/auth/admin/assurance-policies'],
@@ -15,6 +15,7 @@ test('políticas e avaliações humanas têm sete rotas exatas administrativas, 
     ['POST', `/auth/admin/assurance-policies/${id}/publish`],
     ['POST', `/auth/admin/assurance-policies/${id}/withdraw`],
     ['POST', '/auth/admin/age-assessments'],
+    ['GET', '/auth/admin/age-assessments/review'],
     ['POST', `/auth/admin/age-assessments/${id}/revoke`],
   ]
   for (const [method, path] of endpoints) {
@@ -49,6 +50,7 @@ test('leitura etária privada e comandos inesperados não são publicados por cu
   for (const path of [
     '/auth/admin/assurance-policies',
     '/auth/admin/age-assessments',
+    '/auth/admin/age-assessments/review',
     '/auth/internal/age-qualification',
   ]) {
     const contexts: KidsSessionClaim[] = [

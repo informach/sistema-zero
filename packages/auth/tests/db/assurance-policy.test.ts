@@ -8,6 +8,7 @@ import type {
   RecordAgeAssessmentCommand,
 } from '@sistemazero/core/assurance'
 import {
+  AgeAssessmentReviewSchema,
   AssurancePolicyDocumentSchema,
   AssurancePolicyInspectionSchema,
   AssurancePolicyPageSchema,
@@ -1182,5 +1183,201 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
       status: 'regularization_required',
       reason: 'subject_changed',
     })
+  })
+
+  test('caso administrativo resolve cadastro e política reais sem divulgar nascimento, nota ou segredo', async () => {
+    const f = await manualFixture()
+    const before = await f.sut.reviewSubject(f.actor, f.input.subject, 'educational_access')
+    expect(before).toMatchObject({
+      subject: f.input.subject,
+      purpose: 'educational_access',
+      label: 'Perfil sintético',
+      profileAgeVersion: 1,
+      declaredAgeBand: 'under_13',
+      latest: null,
+      qualification: { status: 'regularization_required', reason: 'missing' },
+    })
+    expect(before.policy?.id).toBe(f.input.policyId)
+    const decision = await f.sut.recordReviewed(f.actor, f.input)
+    const after = await f.sut.reviewSubject(f.actor, f.input.subject, 'educational_access')
+    expect(AgeAssessmentReviewSchema.parse(after).latest).toEqual({
+      assessment: decision,
+      policyId: f.input.policyId,
+      profileAgeVersion: 1,
+      recordedBy: f.actor,
+      requestId: f.input.requestId,
+    })
+    expect(after.qualification.status).toBe('confirmed')
+    const serialized = JSON.stringify(after)
+    for (const privateValue of [
+      '2016-05-10',
+      f.input.reviewNote,
+      'passwordHash',
+      'password_hash',
+      'email',
+      'reviewNote',
+    ])
+      expect(serialized.includes(privateValue)).toBe(false)
+  })
+
+  test('caso adulto conserva tipo, finalidade e faixa sem inventar nascimento ou guarda', async () => {
+    const f = await manualFixture('account')
+    await f.sut.recordReviewed(f.actor, f.input)
+    const result = await f.sut.reviewSubject(f.actor, f.input.subject, 'educational_access')
+    expect(result).toMatchObject({
+      subject: f.input.subject,
+      label: 'Teste Sintético',
+      profileAgeVersion: null,
+      declaredAgeBand: null,
+      qualification: { status: 'confirmed' },
+    })
+    expect(result.latest?.assessment.guardianAuthorityDecisionRef).toBeNull()
+    expect(AgeAssessmentReviewSchema.safeParse({ ...result, profileAgeVersion: 1 }).success).toBe(
+      false,
+    )
+    expect(
+      AgeAssessmentReviewSchema.safeParse({ ...result, purpose: 'guardian_transfer' }).success,
+    ).toBe(false)
+    expect(
+      AgeAssessmentReviewSchema.safeParse({
+        ...result,
+        latest: {
+          ...result.latest,
+          assessment: {
+            ...result.latest?.assessment,
+            subject: { kind: 'account', accountId: randomUUID() },
+          },
+        },
+      }).success,
+    ).toBe(false)
+  })
+
+  test('caso exige operador administrativo atual e sujeito disponível', async () => {
+    const f = await manualFixture(),
+      customer = await user('customer')
+    expect(
+      await failureMessageOf(() =>
+        f.sut.reviewSubject(customer, f.input.subject, 'educational_access'),
+      ),
+    ).toContain('conta administrativa ativa')
+    await current().db.update(users).set({ role: 'staff' }).where(eq(users.id, f.actor))
+    expect(
+      await failureMessageOf(() =>
+        f.sut.reviewSubject(f.actor, f.input.subject, 'educational_access'),
+      ),
+    ).toContain('conta administrativa ativa')
+    const admin = await user()
+    for (const subject of [
+      { kind: 'profile' as const, profileId: randomUUID() },
+      { kind: 'account' as const, accountId: randomUUID() },
+    ])
+      expect(await codeOf(() => f.sut.reviewSubject(admin, subject, 'educational_access'))).toBe(
+        'AGE_ASSESSMENT_SUBJECT_NOT_FOUND',
+      )
+    await current()
+      .db.update(profiles)
+      .set({ status: 'archived' })
+      .where(eq(profiles.id, f.profileId))
+    expect(
+      await codeOf(() => f.sut.reviewSubject(admin, f.input.subject, 'educational_access')),
+    ).toBe('AGE_ASSESSMENT_SUBJECT_NOT_FOUND')
+    await current().db.update(users).set({ status: 'suspended' }).where(eq(users.id, f.target))
+    expect(
+      await codeOf(() =>
+        f.sut.reviewSubject(admin, { kind: 'account', accountId: f.target }, 'educational_access'),
+      ),
+    ).toBe('AGE_ASSESSMENT_SUBJECT_NOT_FOUND')
+  })
+
+  test('caso mostra regularização após substituir ou retirar política, preservando referência anterior', async () => {
+    const f = await manualFixture(),
+      original = await f.sut.recordReviewed(f.actor, f.input)
+    const replacement = await publish(f.actor, command(), f.input.policyId)
+    const changed = await f.sut.reviewSubject(f.actor, f.input.subject, 'educational_access')
+    expect(changed.policy?.id).toBe(replacement.draft.id)
+    expect(changed.latest?.assessment.id).toBe(original.id)
+    expect(changed.qualification).toEqual({
+      status: 'regularization_required',
+      reason: 'policy_changed',
+    })
+    await repository.withdraw(f.actor, {
+      requestId: randomUUID(),
+      policyId: replacement.draft.id,
+      expectedBodySha256: replacement.document.bodySha256,
+      reason: 'correction',
+    })
+    const withdrawn = await f.sut.reviewSubject(f.actor, f.input.subject, 'educational_access')
+    expect(withdrawn.policy).toBeNull()
+    expect(withdrawn.latest?.assessment.id).toBe(original.id)
+    expect(withdrawn.qualification).toEqual({
+      status: 'temporarily_unavailable',
+      reason: 'policy_unavailable',
+    })
+  })
+
+  test('caso não devolve snapshot administrativo após expirar sua janela de leitura', async () => {
+    const f = await manualFixture()
+    const queries: string[] = []
+    const observed = drizzle(current().sql, {
+      schema,
+      casing: 'snake_case',
+      logger: {
+        logQuery(query) {
+          queries.push(query)
+          if (query.includes('from "auth"."assurance_decisions"'))
+            f.clock.now = new Date(at.getTime() + 2000)
+        },
+      },
+    })
+    const sut = new DrizzleAgeAssessmentRepository(observed, () => f.clock.now, randomUUID)
+    expect(
+      await codeOf(() => sut.reviewSubject(f.actor, f.input.subject, 'educational_access')),
+    ).toBe('AGE_ASSESSMENT_UNAVAILABLE')
+    expect(queries.some((query) => /^(insert|update|delete) /i.test(query))).toBe(false)
+  })
+
+  test('HTTP do caso mantém contrato estrito, privacidade e autoridade administrativa', async () => {
+    const f = await manualFixture(),
+      app = http(),
+      headers = operatorHeaders(f.actor)
+    const path = `/auth/admin/age-assessments/review?subjectKind=profile&subjectId=${f.profileId}&purpose=educational_access`
+    const result = await app.handle(request('GET', path, headers))
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+    expect(AgeAssessmentReviewSchema.parse(await result.json()).profileAgeVersion).toBe(1)
+    expect((await app.handle(request('GET', path, {}))).status).toBe(401)
+    expect(
+      (await app.handle(request('GET', path, { ...headers, 'x-auth-kids-context': 'parent' })))
+        .status,
+    ).toBe(403)
+    for (const extra of [`&actorId=${f.actor}`, '&purpose=guardian_transfer', '&role=admin'])
+      expect((await app.handle(request('GET', path + extra, headers))).status).toBe(400)
+    expect(
+      (await app.handle(request('GET', '/auth/admin/age-assessments/review', headers))).status,
+    ).toBe(400)
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.actor))
+    expect((await app.handle(request('GET', path, headers))).status).toBe(403)
+  })
+
+  test('janela administrativa inclui a primeira consulta que estabelece o snapshot', async () => {
+    const f = await manualFixture()
+    const observed = drizzle(current().sql, {
+      schema,
+      casing: 'snake_case',
+      logger: {
+        logQuery(query, params) {
+          if (
+            query.includes('from "auth"."users"') &&
+            query.includes('"role"') &&
+            params.includes(f.actor)
+          )
+            f.clock.now = new Date(at.getTime() + 2000)
+        },
+      },
+    })
+    const sut = new DrizzleAgeAssessmentRepository(observed, () => f.clock.now, randomUUID)
+    expect(
+      await codeOf(() => sut.reviewSubject(f.actor, f.input.subject, 'educational_access')),
+    ).toBe('AGE_ASSESSMENT_UNAVAILABLE')
   })
 })

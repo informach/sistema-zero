@@ -1,6 +1,7 @@
 import {
   AgeQualificationSelectionSchema,
   AssurancePolicyFilterSchema,
+  AssurancePurposeSchema,
   CreateAssurancePolicyCommandSchema,
   PublishAssurancePolicyCommandSchema,
   RecordAgeAssessmentCommandSchema,
@@ -45,6 +46,26 @@ export function assuranceAdminRoutes(deps: {
     after: IdentityUuidSchema.nullable().default(null),
   })
   return new Elysia()
+    .get(
+      '/auth/admin/age-assessments/review',
+      ({ headers, query, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.reviewSubject(operator(headers, deps.internalToken), {
+          purpose: query.purpose,
+          subject:
+            query.subjectKind === 'profile'
+              ? { kind: 'profile', profileId: query.subjectId }
+              : { kind: 'account', accountId: query.subjectId },
+        })
+      },
+      {
+        query: z.strictObject({
+          subjectKind: z.enum(['profile', 'account']),
+          subjectId: IdentityUuidSchema,
+          purpose: AssurancePurposeSchema,
+        }),
+      },
+    )
     .get(
       '/auth/admin/assurance-policies',
       ({ headers, query, set }) => {

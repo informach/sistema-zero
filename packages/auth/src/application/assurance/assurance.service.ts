@@ -60,6 +60,14 @@ export class AssuranceService {
       parsed(RecordAgeAssessmentCommandSchema, input),
     )
   }
+  reviewSubject(actor: string, input: unknown) {
+    const selection = parsed(AgeQualificationSelectionSchema, input)
+    return this.assessments.reviewSubject(
+      parsed(IdentityUuidSchema, actor),
+      selection.subject,
+      selection.purpose,
+    )
+  }
   revoke(actor: string, input: unknown) {
     return this.assessments.revoke(
       parsed(IdentityUuidSchema, actor),

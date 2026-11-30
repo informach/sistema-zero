@@ -1,4 +1,7 @@
 import {
+  type AgeAssessmentReview,
+  AgeAssessmentReviewSchema,
+  type AssurancePolicyDocument,
   type AssurancePurpose,
   AssurancePurposeSchema,
   type AssuranceQualification,
@@ -20,6 +23,7 @@ import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { buildAgeAssessment } from '../../../domain/assurance/age-assessment'
 import {
   AgeAssessmentConflictError,
+  AgeAssessmentSubjectNotFoundError,
   AgeAssessmentUnavailableError,
 } from '../../../domain/assurance/age-assessment.errors'
 import { qualifyAge } from '../../../domain/assurance/age-qualification'
@@ -154,6 +158,105 @@ function completedAt(clock: () => Date, started: Date, deadline = Infinity) {
   if (end < started || end.getTime() >= Math.min(started.getTime() + 2000, deadline))
     throw new AgeAssessmentUnavailableError()
   return end
+}
+
+type CurrentAgeFacts = {
+  at: Date
+  policy: AssurancePolicyDocument | null
+  profile: typeof profiles.$inferSelect | null
+  account: Pick<typeof users.$inferSelect, 'id' | 'firstName' | 'lastName'> | null
+  rows: AssessmentRow[]
+}
+async function readCurrentAgeFacts(
+  db: ReadDb,
+  subject: AgeAssuranceDecision['subject'],
+  purpose: AssurancePurpose,
+  clock: () => Date,
+  at = clockNow(clock),
+): Promise<CurrentAgeFacts> {
+  const [policyRow] = await db
+    .select({ id: assurancePolicies.id })
+    .from(assurancePolicies)
+    .where(
+      and(
+        eq(assurancePolicies.purpose, purpose),
+        eq(assurancePolicies.subjectKind, subject.kind),
+        eq(assurancePolicies.state, 'published'),
+      ),
+    )
+    .limit(1)
+  const policy = policyRow ? await readAssurancePolicyDocument(db, policyRow.id) : null
+  const [profile] =
+    subject.kind === 'profile'
+      ? await db.select().from(profiles).where(eq(profiles.id, subject.profileId)).limit(1)
+      : []
+  const [account] =
+    subject.kind === 'account'
+      ? await db
+          .select({ id: users.id, firstName: users.firstName, lastName: users.lastName })
+          .from(users)
+          .where(and(eq(users.id, subject.accountId), activeAccountPredicate()))
+          .limit(1)
+      : []
+  const rows = await db
+    .select({
+      decision: assuranceDecisions,
+      evidence: assuranceEvidence,
+      policy: assurancePolicies,
+      revocation: assuranceDecisionRevocations,
+    })
+    .from(assuranceDecisions)
+    .innerJoin(assuranceEvidence, eq(assuranceEvidence.id, assuranceDecisions.evidenceId))
+    .innerJoin(assurancePolicies, eq(assurancePolicies.id, assuranceEvidence.policyId))
+    .leftJoin(
+      assuranceDecisionRevocations,
+      eq(assuranceDecisionRevocations.decisionId, assuranceDecisions.id),
+    )
+    .where(and(evidenceSelector(subject), eq(assurancePolicies.purpose, purpose)))
+    .orderBy(
+      desc(sql`${assuranceDecisionRevocations.id} is null`),
+      desc(assuranceDecisions.assessedAt),
+      desc(assuranceDecisions.id),
+    )
+    .limit(2)
+  return { at, policy, profile: profile ?? null, account: account ?? null, rows }
+}
+function subjectPresent(facts: CurrentAgeFacts, subject: AgeAssuranceDecision['subject']) {
+  return subject.kind === 'profile' ? facts.profile?.status === 'active' : Boolean(facts.account)
+}
+function qualificationFromFacts(
+  facts: CurrentAgeFacts,
+  subject: AgeAssuranceDecision['subject'],
+  purpose: AssurancePurpose,
+  clock: () => Date,
+): AssuranceQualification {
+  const { at, policy, profile, rows } = facts
+  if (!policy) return { status: 'temporarily_unavailable', reason: 'policy_unavailable' }
+  if (!subjectPresent(facts, subject))
+    return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
+  const row = rows[0]
+  if (row && !row.revocation && rows[1] && !rows[1].revocation)
+    return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
+  const result = qualifyAge({
+    purpose,
+    subject,
+    policy,
+    assessment: row ? view(row, at) : null,
+    currentProfileAgeVersion: profile?.ageVersion ?? null,
+    assessedProfileAgeVersion: row?.evidence.profileAgeVersion ?? null,
+    currentProfileAgeBand: profile ? currentBand(profile.birthDate, at) : null,
+    revoked: Boolean(row?.revocation),
+    now: at,
+  })
+  const completed = clockNow(clock)
+  if (
+    completed < at ||
+    completed.getTime() >= at.getTime() + 2000 ||
+    ((result.status === 'confirmed' || result.status === 'restricted_education') &&
+      completed.getTime() >= Date.parse(result.validUntil))
+  )
+    return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
+  return result
 }
 
 export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
@@ -386,6 +489,55 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
     })
   }
 
+  async reviewSubject(
+    actorInput: string,
+    subjectInput: AgeAssuranceDecision['subject'],
+    purposeInput: AssurancePurpose,
+  ): Promise<AgeAssessmentReview> {
+    const actor = IdentityUuidSchema.parse(actorInput),
+      subject = AssuranceSubjectSchema.parse(subjectInput),
+      purpose = AssurancePurposeSchema.parse(purposeInput)
+    return this.db.transaction(
+      async (tx) => {
+        const startedAt = clockNow(this.clock)
+        await requireCurrentAssuranceAdmin(tx, actor)
+        const facts = await readCurrentAgeFacts(tx, subject, purpose, this.clock, startedAt)
+        if (!subjectPresent(facts, subject)) throw new AgeAssessmentSubjectNotFoundError()
+        const row = facts.rows[0]
+        const result = AgeAssessmentReviewSchema.parse({
+          subject,
+          purpose,
+          label:
+            facts.profile?.name ??
+            `${facts.account?.firstName ?? ''} ${facts.account?.lastName ?? ''}`.trim(),
+          profileAgeVersion: facts.profile?.ageVersion ?? null,
+          declaredAgeBand: facts.profile ? currentBand(facts.profile.birthDate, facts.at) : null,
+          policy: facts.policy,
+          qualification: qualificationFromFacts(facts, subject, purpose, this.clock),
+          latest: row
+            ? {
+                assessment: view(row, facts.at),
+                policyId: row.policy.id,
+                profileAgeVersion: row.evidence.profileAgeVersion,
+                recordedBy: row.evidence.recordedBy,
+                requestId: row.evidence.requestId,
+              }
+            : null,
+        })
+        completedAt(
+          this.clock,
+          facts.at,
+          result.qualification.status === 'confirmed' ||
+            result.qualification.status === 'restricted_education'
+            ? Date.parse(result.qualification.validUntil)
+            : Infinity,
+        )
+        return result
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
   async qualify(
     subjectInput: AgeAssuranceDecision['subject'],
     purposeInput: AssurancePurpose,
@@ -393,80 +545,9 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
     const subject = AssuranceSubjectSchema.parse(subjectInput),
       purpose = AssurancePurposeSchema.parse(purposeInput)
     return this.db.transaction(
-      async (tx): Promise<AssuranceQualification> => {
-        const at = clockNow(this.clock)
-        const [policyRow] = await tx
-          .select({ id: assurancePolicies.id })
-          .from(assurancePolicies)
-          .where(
-            and(
-              eq(assurancePolicies.purpose, purpose),
-              eq(assurancePolicies.subjectKind, subject.kind),
-              eq(assurancePolicies.state, 'published'),
-            ),
-          )
-          .limit(1)
-        if (!policyRow) return { status: 'temporarily_unavailable', reason: 'policy_unavailable' }
-        const policy = await readAssurancePolicyDocument(tx, policyRow.id)
-        const [profile] =
-          subject.kind === 'profile'
-            ? await tx.select().from(profiles).where(eq(profiles.id, subject.profileId)).limit(1)
-            : []
-        if (subject.kind === 'profile' && profile?.status !== 'active')
-          return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
-        if (subject.kind === 'account') {
-          const [account] = await tx
-            .select({ id: users.id })
-            .from(users)
-            .where(and(eq(users.id, subject.accountId), activeAccountPredicate()))
-            .limit(1)
-          if (!account)
-            return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
-        }
-        const rows = await tx
-          .select({
-            decision: assuranceDecisions,
-            evidence: assuranceEvidence,
-            policy: assurancePolicies,
-            revocation: assuranceDecisionRevocations,
-          })
-          .from(assuranceDecisions)
-          .innerJoin(assuranceEvidence, eq(assuranceEvidence.id, assuranceDecisions.evidenceId))
-          .innerJoin(assurancePolicies, eq(assurancePolicies.id, assuranceEvidence.policyId))
-          .leftJoin(
-            assuranceDecisionRevocations,
-            eq(assuranceDecisionRevocations.decisionId, assuranceDecisions.id),
-          )
-          .where(and(evidenceSelector(subject), eq(assurancePolicies.purpose, purpose)))
-          .orderBy(
-            desc(sql`${assuranceDecisionRevocations.id} is null`),
-            desc(assuranceDecisions.assessedAt),
-            desc(assuranceDecisions.id),
-          )
-          .limit(2)
-        const row = rows[0]
-        if (row && !row.revocation && rows[1] && !rows[1].revocation)
-          return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
-        const result = qualifyAge({
-          purpose,
-          subject,
-          policy,
-          assessment: row ? view(row, at) : null,
-          currentProfileAgeVersion: profile?.ageVersion ?? null,
-          assessedProfileAgeVersion: row?.evidence.profileAgeVersion ?? null,
-          currentProfileAgeBand: profile ? currentBand(profile.birthDate, at) : null,
-          revoked: Boolean(row?.revocation),
-          now: at,
-        })
-        const completed = clockNow(this.clock)
-        if (
-          completed < at ||
-          completed.getTime() >= at.getTime() + 2000 ||
-          ((result.status === 'confirmed' || result.status === 'restricted_education') &&
-            completed.getTime() >= Date.parse(result.validUntil))
-        )
-          return { status: 'temporarily_unavailable', reason: 'assessment_unavailable' }
-        return result
+      async (tx) => {
+        const facts = await readCurrentAgeFacts(tx, subject, purpose, this.clock)
+        return qualificationFromFacts(facts, subject, purpose, this.clock)
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )

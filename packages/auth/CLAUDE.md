@@ -26,13 +26,20 @@ ao perfil e renomeia o campo do ledger vazio (preflight readonly em ambos ambien
 SQL25/145, unidade16/35 e regressãofamília185/865 passaram, assim como a
 revisão independente. AssuranceService tem DI real e rotasadmin explícitas;
 age-qualification é privada, sem Gateway/Bearer/x-auth-*. HTTP134/518 passou.
-SEM UI/avaliação operacional/consumidores; não ativar
+Gestão de políticas no Console integrada e qualificada em navegador2f2669b;
+sem avaliação operacional/consumidores; não ativar
 cadastro ou permissões por esse bloco. Ver docs/implantacao/fase-1/afericao-etaria.md.
 `DrizzleAgeAssessmentRepository` prepara registro manual por admin atual,
 substituição atômica dos fatos anteriores, revogação e leitor atual com janela.
 Declaração na criação/UI/consumidores ainda pendentes. Somente mudança de nascimento
 incrementa ageVersion e exige nova avaliação; apelido/mesmaDOB preservam. O escritor
 compartilhado persiste o contador atomicamente e protege overflow (reviews-012).
+`GET /auth/admin/age-assessments/review` resolve caso administrativo mínimo, com
+operador atual, tipo/sujeito/finalidade explícitos, snapshot readonly e janela2s
+contada ANTES da primeira consulta. Core AgeAssessmentReview não contém DOB,
+nota privada ou segredo. Reusa fatos/qualificador;32SQL/185 +16unit/35 passaram,
+HTTP134/518 e Gateway2/79. Não confundir faixa declarada com avaliação confirmada.
+UI manual e consumidor da criação ainda pendentes. Ver reviews-014.
 
 `members-profile-capacity.gateway.ts` e a porta ProfileCapacityGateway estão preparados
 SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correlacionado
@@ -46,7 +53,8 @@ sem alvo no body, consentimento ou dados privados parentais. Revalida sessão/ap
 e guarda atual, CAS/recibo0039 e janela até fim do SQL. Travas aparelho antes de SID
 respeitam suspensão anônima. `study-custody-state` e `study-session-state` são compartilhados
 com o estudo. Ver [autoedição](../../docs/implantacao/fase-1/autoedicao-estudo.md).
-A interface ainda não foi conectada; famílias/convites/backfill não foram ativados.
+A interface Kids está conectada e qualificada em0228; famílias/convites/backfill
+não foram ativados.
 
 O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem porta/serviço e factoryHTTP preparados, ainda sem registro. Principal atual com organize_activities, SID/recência/prova/versões no TX; ledger de recibos sem cópia de PII, CAS detailsVersion e patch seletivo compartilhado. A0039 gerada acrescenta a versão e o ledger; nenhum índice em tabela ativa. Voz/visibilidade não pertencem ao comando de cadastro. ListProfiles usa listLegacyForSession; edição/arquivo antigos recusam custódia ou qualquer histórico de guarda sob lock. Leitores internos por conta/IDs são modelos de dados, não provas de autoridade. Não ativar famílias antes de integrar BFF/UX/autoedição Study/arquivamento canônico e retirar escritores anteriores. Consentimentos e estudo reutilizam readCurrentParentSession; diretórios/cadastro usam readForCurrentParent no mesmo módulo. Factory parental exige token interno configurado inclusive em dev.
 

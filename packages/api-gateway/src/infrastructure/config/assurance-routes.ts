@@ -12,6 +12,7 @@ export function assuranceGatewayRoutes(transforms: Route['transforms']): Route[]
     { id: 'publish', method: 'POST', path: '/assurance-policies/:policyId/publish', limit: 10 },
     { id: 'withdraw', method: 'POST', path: '/assurance-policies/:policyId/withdraw', limit: 10 },
     { id: 'assessment', method: 'POST', path: '/age-assessments', limit: 20 },
+    { id: 'assessment-review', method: 'GET', path: '/age-assessments/review', limit: 60 },
     { id: 'revoke', method: 'POST', path: '/age-assessments/:assessmentId/revoke', limit: 20 },
   ]
   return entries.map((entry) => ({

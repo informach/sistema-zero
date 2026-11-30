@@ -128,12 +128,29 @@ existentes; não introduz outro sistema visual.
 
 Provas focadas: BFF9/46, formulários9/47 e navegação19/109. Os avisos prévios de
 substituição e retirada têm RED/GREEN em reviews-013. A prova de navegador
-foi adicionada ao workflow de interfaces: cinco larguras, recuperação dos três
-comandos, CAS, revisão explícita e isolamento da lente. Sua execução e inspeção
-das imagens ainda estão pendentes; não declarar a interface qualificada antes
-dessas evidências. A verificação de tipos é feita no GitHub.
+passou no workflow46528255234, commit2f2669b: cinco larguras, recuperação dos três
+comandos, CAS, revisão explícita e isolamento da lente. Imagens de rascunho768,
+revisão320 e lista1440 foram baixadas e inspecionadas. A prova usa os componentes
+reais e transporte sintético; não comprova implantação do produtor. A verificação
+de tipos é feita no GitHub.
 O navegador carrega as três fontes reais do Console e verifica seu uso efetivo;
 compilar somente a folha de estilos não qualifica a tipografia.
+
+O leitor administrativo `GET /auth/admin/age-assessments/review` recebe tipo,
+identificador e finalidade explícitos. Resolve nome de apresentação, versão
+etária e faixa declarada atuais; política publicada; qualificação na consulta e
+referências da última avaliação. Não retorna nascimento, contato, nota privada,
+senha ou prova bruta. Exige token interno e administrador atual; recusa contexto
+de criança, responsável, suporte ou desktop. Contrato estrito e resposta privada.
+
+Esse leitor usa snapshot somente leitura e a mesma seleção de fatos/qualificador
+do endpoint privado. A janela de dois segundos começa antes da consulta de
+autorização e não é renovada. Sujeito indisponível retorna404; regra ausente mostra
+indisponibilidade explícita; política substituída conserva a referência anterior
+e informa regularização. O DTO não concede guarda, licença ou consentimento.
+Provas:32SQL/185asserções +16unidade/35, HTTP134/518 e Gateway2/79. Reviews-014
+registra o RED/GREEN da janela; revisão independente sem achados remanescentes.
+Tipagem e integração dessa nova leitura na tela manual ainda pendentes.
 
 Faltam o registro da declaração pelo responsável real na criação, o leitor atual
 ligado aos consumidores, interface das avaliações manuais, regularização

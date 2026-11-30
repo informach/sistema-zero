@@ -2,6 +2,18 @@
 
 ## Diretriz atual: execução sequencial
 
+**Pronto para publicar leitor de caso administrativo etário.** Core AgeAssessmentReview,
+Auth reviewSubject/GETadmin e Gateway GET exato preparados com DI existente.
+Compartilha fatos atuais com qualificador privado; sem DOB/notas/segredos no DTO.
+SQL32/185+unit16/35 (48/220), HTTP134/518, Gateway2/79 passaram. P2janela antesda
+consulta administrativa RED0/1→GREEN48/220; revisão independente limpa, reviews014.
+Não incluir32linhasfamiliaresGateway/testuntracked. Próximo UIavaliaçãomanual pela
+ficha, sem digitar política/método/versão à mão; contexto vem do servidor.
+Browser2f2669b46528255234SUCCESS, três capturas inspecionadas, fontesreais+5larguras
+e retomadasaprovadas; reviews013todosresolvidos. Tiposinterfaceseb579aindapendente
+últimaconsulta. P1-02 segue ativa; nenhuma nova etapa concluída/nenhum rolloutAuth
+novo confirmado. Continuar além deste informe; não encerrar o objetivo parcial.
+
 **eb57910cd publicado; navegador46527317520 falhou nos labels exatos.**
 HTML baixado confirma Select dentro do label incluía texto de opções. Correção
 local separa sete labels/controles; UI9/47 passou. Publicar somente correção Admin
