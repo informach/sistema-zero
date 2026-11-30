@@ -12,17 +12,22 @@
  * não do navegador. O teto de 32 MiB do `createPintaPersistence` protege o IndexedDB do perfil,
  * que aqui não é tocado.
  */
+import type { PintaWorkshopAsset } from '../core/assetMemory'
 import type { PintaAsset } from '../core/project'
 import type { PintaPersistence } from './persistence'
 
-export function createMemoryPersistence(seed: readonly PintaAsset[] = []): PintaPersistence {
-  const assets = new Map<string, PintaAsset>(seed.map((asset) => [asset.id, asset]))
+export function createMemoryPersistence<Asset extends PintaWorkshopAsset = PintaAsset>(
+  seed: readonly Asset[] = [],
+  options?: { workshop: true },
+): PintaPersistence<Asset> {
+  const assets = new Map<string, Asset>(seed.map((asset) => [asset.id, asset]))
 
-  const persistAssets = async (incoming: readonly PintaAsset[]): Promise<void> => {
+  const persistAssets = async (incoming: readonly Asset[]): Promise<void> => {
     for (const asset of incoming) assets.set(asset.id, asset)
   }
 
   return {
+    ...(options?.workshop ? { workshopReader: true as const, nativeWriterVersion: 9 } : {}),
     persistAsset: (asset) => persistAssets([asset]),
     persistAssets,
     async deleteAsset(id) {

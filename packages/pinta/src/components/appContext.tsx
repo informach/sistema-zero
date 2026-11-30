@@ -21,6 +21,8 @@ import type { PintaPersistence } from '../state/persistence'
 export interface PintaLessonChrome {
   /** Deixar a criança mudar o tamanho? Default do bloco: NÃO — o tamanho é escolha do professor. */
   allowResize: boolean
+  /** Full native document host; historical single-asset lessons keep their old boundary. */
+  nativeDocument?: true
   /** O botão "Baixar" do topo (PNG/ZIP/SVG). Default do bloco: NÃO — o bloco tem o download dele. */
   allowExport: boolean
 }
@@ -70,6 +72,8 @@ export interface PintaAppContextValue {
    * `PintaHandle` — ler o desenho vivo, forçar o salvamento, trocar o desenho — sem que o
    * `EditorScreen` precise receber ref por prop em todo o caminho.
    */
+  /** One notification per confirmed revision, including regional/projected editors. */
+  onDocumentChange?(): void
   onWorkshopEditorReady?(
     editor: PintaEditorStore<import('../core/assetMemory').PintaWorkshopAsset> | null,
   ): void

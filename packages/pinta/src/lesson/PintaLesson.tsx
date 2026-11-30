@@ -1,252 +1,229 @@
-/**
- * `<PintaLesson>` — o Pinta DENTRO de uma aula: um desenho só, já criado pelo professor, sem
- * galeria atrás. É o análogo do `StudioLesson`, e nasce com defaults restritos.
- *
- * O que ele NÃO faz, e por quê:
- * - **Não mostra a galeria.** Ela é do PERFIL inteiro; num bloco de aula a criança veria (e
- *   poderia apagar) todos os desenhos dela. O `initialAssetId` do `<PintaApp>` não serve: é só um
- *   empurrão no mount, com pisca de galeria e com o botão voltar sempre presente.
- * - **Não tem `onSave`.** O plano previa um, espelhando o Estúdio, mas ali existe uma ação
- *   explícita de salvar; aqui o salvamento é automático, e `onSave` seria um segundo nome para o
- *   `onChange`. Quem quer salvar na hora chama `handle.save()` e recebe o resultado.
- */
+/** The lesson owns one complete drawing, isolated from the profile's personal gallery. */
 import type { JSX, Ref } from 'react'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { readPintaLessonDocument, writePintaLessonDocument } from '../assets/lesson'
 import { type PintaAppContextValue, PintaAppProvider } from '../components/appContext'
 import { EditorScreen } from '../components/editor/EditorScreen'
 import { ToastProvider } from '../components/ui/Toast'
+import { pintaValuesEqual } from '../core/assetEquality'
+import type { PintaWorkshopAsset } from '../core/assetMemory'
 import { COPY } from '../core/copy'
 import { LEGACY_LESSON_ASSET_NAME, LESSON_ASSET_DEFAULT_NAME } from '../core/newAsset'
 import { type PintaAsset, sanitizePintaAsset } from '../core/project'
 import type { PintaHostAdapter } from '../core/types'
+import { collectAssetBundle } from '../export/assetJson'
 import { createClipboardStore } from '../state/clipboardStore'
-import type { PintaEditorStore } from '../state/editorStore'
+import type { PintaEditorStore, PintaSaveResult } from '../state/editorStore'
 import { createGalleryStore } from '../state/galleryStore'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import { createPaletteLibraryStore } from '../state/paletteLibraryStore'
 import { createPintaPersistence, type PintaPersistence } from '../state/persistence'
 
-/** O que o host pode ligar de volta. Tudo nasce DESLIGADO: numa aula, menos é mais. */
 export interface PintaLessonFeatures {
-  /** Deixa a criança mudar o tamanho do desenho. Default: `false` (o tamanho é do professor). */
   resize?: boolean
-  /** Botão "Baixar" do topo (PNG/ZIP/SVG). Default: `false` — o bloco tem o download dele. */
   export?: boolean
 }
-
-export interface PintaHandle {
-  /** O desenho VIVO (inclui edição ainda não gravada). */
-  getAsset(): PintaAsset
-  /** Força a gravação pendente. `false` = não confirmou (o host não deve enviar). */
-  save(): Promise<boolean>
-  /**
-   * Troca o desenho aberto — é como o bloco "sincroniza com o enviado".
-   *
-   * ⚠️ Recusa (devolve `false`) um asset com id DIFERENTE: o editor é montado por id, e trocar a
-   * identidade por baixo dele deixaria a galeria apontando para um desenho que não existe mais.
-   * Para abrir outro desenho, remonte o `<PintaLesson>` com outro `initialAsset`.
-   */
-  replaceAsset(asset: PintaAsset): boolean
+export interface PintaLessonDocumentSnapshot {
+  json: string
+  root: PintaWorkshopAsset
+  assets: readonly PintaWorkshopAsset[]
 }
-
-export interface PintaLessonProps {
-  /** O desenho que o professor configurou (tipo e tamanho já decididos). */
-  initialAsset: PintaAsset
-  /**
-   * `'none'` (default) = memória: nada toca o navegador e quem guarda é o host, pelo `onChange`.
-   * Um adapter próprio = o armazenamento do bloco (por bloco + perfil).
-   *
-   * ⚠️ `'local'` grava na galeria do PERFIL. Serve para playground e uso solto; num bloco de aula
-   * ele fura o isolamento entre o desenho da aula e os desenhos pessoais da criança.
-   */
-  persistence?: 'none' | 'local' | PintaPersistence
-  /** Cada revisão confirmada. É por aqui que o host salva no backend. */
+export interface PintaHandle {
+  /** Historical single-asset API. Refuses a native document rather than truncating it. */
+  getAsset(): PintaAsset
+  save(): Promise<boolean>
+  replaceAsset(asset: PintaAsset): boolean
+  /** Flushes and captures the explicit root with every dependency. Null means unconfirmed. */
+  captureDocument(): Promise<PintaLessonDocumentSnapshot | null>
+}
+interface LessonOptions {
+  persistence?: 'none' | 'local' | PintaPersistence<PintaWorkshopAsset>
   onChange?: (asset: PintaAsset) => void
-  /** Curadoria da caixa de ferramentas (ver `core/toolCuration.ts`). Vazia = tudo. */
+  onDocumentChange?: () => void
   allowTools?: readonly string[]
   features?: PintaLessonFeatures
   theme?: 'light' | 'dark'
   handleRef?: Ref<PintaHandle | null>
 }
-
-/**
- * O desenho de uma aula criada antes de 06/10/2026 nasceu com o nome "desenho-da-aula", e ele
- * aparecia na barra do editor e no arquivo baixado. O nome antigo vira o novo aqui, na carga, sem
- * mexer no banco: no desenho do professor (`initialAsset`) e no rascunho que a criança já tem.
- */
+export type PintaLessonProps = LessonOptions & (
+  | { initialAsset: PintaAsset; initialDocument?: never }
+  | { initialDocument: string; initialAsset?: never }
+)
+interface InitialDocument {
+  root: PintaWorkshopAsset
+  assets: readonly PintaWorkshopAsset[]
+  native: boolean
+}
 function nomeDoDesenhoDaAula(asset: PintaAsset): PintaAsset {
   return asset.name === LEGACY_LESSON_ASSET_NAME
     ? { ...asset, name: LESSON_ASSET_DEFAULT_NAME }
     : asset
 }
-
-function resolvePersistence(
-  mode: PintaLessonProps['persistence'],
-  initialAsset: PintaAsset,
-): PintaPersistence {
-  if (mode === 'local') return createPintaPersistence()
-  if (mode && mode !== 'none') return mode
-  return createMemoryPersistence([initialAsset])
+function legacyAsset(asset: PintaWorkshopAsset): PintaAsset {
+  const legacy = sanitizePintaAsset(asset)
+  if (!legacy || !pintaValuesEqual(asset, legacy))
+    throw Error('Use a captura completa para ler este documento da aula.')
+  return legacy
+}
+interface LiveEditor {
+  asset(): PintaWorkshopAsset
+  saved(): PintaWorkshopAsset
+  flush(): Promise<PintaSaveResult>
+  replaceLegacy?(asset: PintaAsset): void
+}
+function liveEditor<Asset extends PintaWorkshopAsset>(editor: PintaEditorStore<Asset>): LiveEditor {
+  return {
+    asset: () => editor.getState().asset,
+    saved: () => editor.getState().savedAsset,
+    flush: () => editor.getState().flush(),
+  }
+}
+function Message({ theme, error }: { theme: 'light' | 'dark'; error?: string }): JSX.Element {
+  return <div data-pinta-theme={theme} className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-pin-bg text-pin-text">
+    <p role={error ? 'alert' : 'status'} className="m-auto max-w-80 p-6 text-center text-pin-text">{error ?? COPY.gallery.loading}</p>
+  </div>
 }
 
-export function PintaLesson({
-  initialAsset,
-  persistence,
-  onChange,
-  allowTools,
-  features,
-  theme = 'light',
-  handleRef,
-}: PintaLessonProps): JSX.Element {
-  /**
-   * Resolvido UMA vez, e é isso que fixa o desenho da montagem inteira.
-   *
-   * ⚠️ O `initialAsset` é SANEADO aqui, na borda: ele vem do backend, e o `createEditorStore` não
-   * sanea nada. Um desenho malformado entraria, seria editado, e sumiria no próximo load — o modo
-   * de falha mais caro deste pacote (dimensão declarada que não casa com o bitmap já custou isso
-   * uma vez). `null` = recusa explicada, nunca tela branca.
-   *
-   * ⚠️ Trocar a prop `initialAsset` depois do mount NÃO troca o desenho, de propósito: o host que
-   * monta `initialAsset={...}` inline passaria um objeto novo a cada render. Para abrir outro
-   * desenho, remonte com `key`.
-   */
+/** Props fix the seed for the mount. Opening another drawing requires another key. */
+export function PintaLesson(props: PintaLessonProps): JSX.Element {
+  const [input] = useState(() => ({ initialAsset: props.initialAsset, initialDocument: props.initialDocument, persistence: props.persistence }))
+  const [initial, setInitial] = useState<InitialDocument | null | undefined>(() => {
+    if (input.initialDocument !== undefined) return undefined
+    const parsed = sanitizePintaAsset(input.initialAsset)
+    if (!parsed) return null
+    const root = nomeDoDesenhoDaAula(parsed)
+    return { root, assets: [root], native: false }
+  })
+  useEffect(() => {
+    if (input.initialDocument === undefined) return
+    let active = true
+    void readPintaLessonDocument(input.initialDocument).then(result => {
+      if (active) setInitial(result.ok ? { root: result.root, assets: result.assets, native: true } : null)
+    }).catch(() => { if (active) setInitial(null) })
+    return () => { active = false }
+  }, [input])
+  if (!initial) return <Message theme={props.theme ?? 'light'} error={initial === null ? COPY.gallery.lessonBrokenAsset : undefined} />
+  return <LessonEditor {...props} persistence={input.persistence} initial={initial} />
+}
+
+function LessonEditor({ initial, persistence, onChange, onDocumentChange, allowTools, features, theme = 'light', handleRef }: LessonOptions & { initial: InitialDocument }): JSX.Element {
   const [boot] = useState(() => {
-    const saneado = sanitizePintaAsset(initialAsset)
-    if (!saneado) return null
-    const seed = nomeDoDesenhoDaAula(saneado)
-    const resolved = resolvePersistence(persistence, seed)
+    const resolved = persistence === 'local'
+      ? createPintaPersistence()
+      : persistence && persistence !== 'none'
+        ? persistence
+        : createMemoryPersistence<PintaWorkshopAsset>(initial.assets, initial.native ? { workshop: true } : undefined)
+    const memory = !persistence || persistence === 'none'
     return {
-      seed,
+      seed: initial.root,
       persistence: resolved,
+      compatible: !initial.native || (resolved.workshopReader === true && (memory || !!resolved.lessonDocument)),
       gallery: createGalleryStore(resolved),
-      // Copiar/colar dentro do desenho da aula, SÓ em memória: o desenho da aula é isolado
-      // da galeria pessoal, e o espelho em localStorage é compartilhado pela origem inteira.
       clipboard: createClipboardStore({ mirror: null }),
-      // "Minhas paletas" fica FORA da aula (mesma régua do clipboard): a
-      // paleta EMBUTIDA no asset continua funcionando — é o que viaja.
       paletteLibrary: createPaletteLibraryStore(resolved, { disabled: true }),
     }
   })
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(boot ? 'loading' : 'error')
-  const editorRef = useRef<PintaEditorStore | null>(null)
-
-  /**
-   * Semeia o desenho da aula no armazenamento e só então monta o editor.
-   *
-   * ⚠️ A semeadura é CONDICIONAL: se o armazenamento já conhece o id, o que está lá é o que a
-   * criança desenhou, e sobrescrever com o `seed` apagaria a aula inteira dela. É a mesma ordem de
-   * seed do bloco do Estúdio (rascunho vence o inicial).
-   */
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [rootId, setRootId] = useState(boot.seed.id)
+  const editorRef = useRef<LiveEditor | null>(null)
   useEffect(() => {
-    if (!boot) return
-    let vivo = true
+    let active = true
     void (async () => {
       try {
+        if (!boot.compatible) throw Error('Armazenamento sem suporte ao documento completo')
+        let selectedRoot = boot.seed.id
+        if (boot.persistence.lessonDocument) {
+          const port = boot.persistence.lessonDocument
+          let snapshot = await port.capture()
+          if (!snapshot) {
+            const existing = await boot.persistence.listAllAssets()
+            snapshot = existing.length
+              ? await port.adopt(boot.seed.id)
+              : await port.seed({ rootId: boot.seed.id, assets: initial.assets })
+          }
+          selectedRoot = snapshot.rootId
+        }
         await boot.gallery.getState().load()
-        const guardado = boot.gallery.getState().assets.find((a) => a.id === boot.seed.id)
-        if (!guardado) {
+        if (boot.gallery.getState().loadError) throw Error('Falha ao ler o desenho da aula')
+        const stored = boot.gallery.getState().assets.find(asset => asset.id === selectedRoot)
+        if (!stored) {
+          // Historical injected adapters preserve the conditional one-asset seed contract.
+          if (initial.native) throw Error('Documento da aula incompleto')
           await boot.persistence.persistAsset(boot.seed)
           boot.gallery.getState().absorbMany([boot.seed])
-        } else if (guardado.name === LEGACY_LESSON_ASSET_NAME) {
-          // O rascunho de quem abriu a aula antes da troca guarda o nome antigo. Renomear é
-          // só cosmético: se falhar, o desenho abre com o nome velho, nunca deixa de abrir.
-          await boot.gallery
-            .getState()
-            .rename(boot.seed.id, LESSON_ASSET_DEFAULT_NAME)
-            .catch(() => false)
+        } else if (stored.name === LEGACY_LESSON_ASSET_NAME) {
+          await boot.gallery.getState().rename(selectedRoot, LESSON_ASSET_DEFAULT_NAME).catch(() => false)
         }
-        if (vivo) setStatus('ready')
+        if (active) { setRootId(selectedRoot); setStatus('ready') }
       } catch {
-        // ⚠️ Sem este catch a promessa rejeitava e a criança ficava com um retângulo BRANCO para
-        // sempre: `setStatus` nunca chegava a rodar. O armazenamento do host pode falhar (rede,
-        // cota), e falhar calado é o pior desfecho.
-        if (vivo) setStatus('error')
+        if (active) setStatus('error')
       }
     })()
-    return () => {
-      vivo = false
-    }
-  }, [boot])
+    return () => { active = false }
+  }, [boot, initial])
 
-  useImperativeHandle(
-    handleRef,
-    () => ({
-      getAsset: () => editorRef.current?.getState().asset ?? boot?.seed ?? initialAsset,
-      async save() {
-        const result = await editorRef.current?.getState().flush()
-        return result?.ok ?? false
-      },
-      replaceAsset(asset) {
-        if (!boot || asset.id !== boot.seed.id) return false
-        const editor = editorRef.current
-        if (!editor) return false
-        editor.getState().replace(asset)
-        return true
-      },
-    }),
-    // `initialAsset` entra só como último recurso do `getAsset` antes do editor montar.
-    [boot, initialAsset],
-  )
+  useImperativeHandle(handleRef, () => ({
+    getAsset: () => legacyAsset(editorRef.current?.asset() ?? boot.seed),
+    async save() {
+      const editor = editorRef.current
+      if (!editor || !(await editor.flush()).ok || editorRef.current !== editor) return false
+      if (!boot.persistence.lessonDocument) return true
+      try {
+        const document = await boot.persistence.lessonDocument.capture()
+        return editorRef.current === editor && !!document && document.rootId === editor.asset().id && pintaValuesEqual(document.root, editor.saved()) && editor.asset() === editor.saved()
+      } catch { return false }
+    },
+    replaceAsset(asset) {
+      const editor = editorRef.current
+      if (!editor?.replaceLegacy || asset.id !== rootId) return false
+      const parsed = sanitizePintaAsset(asset)
+      if (!parsed) return false
+      editor.replaceLegacy(parsed)
+      return true
+    },
+    async captureDocument() {
+      const editor = editorRef.current
+      if (!editor || !(await editor.flush()).ok || editorRef.current !== editor) return null
+      const saved = editor.saved()
+      if (editor.asset() !== saved) return null
+      try {
+        const snapshot = boot.persistence.lessonDocument ? await boot.persistence.lessonDocument.capture() : null
+        if (boot.persistence.lessonDocument && !snapshot) return null
+        const root = snapshot?.root ?? saved
+        if (root.id !== rootId || root.id !== saved.id || !pintaValuesEqual(root, saved)) return null
+        const catalog = snapshot?.assets ?? await boot.persistence.listAllAssets()
+        const assets = collectAssetBundle(root, new Map(catalog.map(asset => [asset.id, asset])), new Map())
+        if (!assets) return null
+        const written = await writePintaLessonDocument(root, assets)
+        if (!written.ok || editorRef.current !== editor || editor.asset() !== saved || editor.saved() !== saved) return null
+        return { json: written.json, root, assets }
+      } catch { return null }
+    },
+  }), [boot, rootId])
 
-  // Defaults restritos: numa aula, menos é mais. O host religa pelo `features`.
+  const adapter = useMemo<PintaHostAdapter>(() => ({ theme, ...(onChange ? { onChange } : {}), ...(allowTools ? { allowTools } : {}) }), [theme, onChange, allowTools])
   const allowResize = features?.resize ?? false
   const allowExport = features?.export ?? false
-
-  const adapter: PintaHostAdapter = useMemo(
-    () => ({ theme, ...(onChange ? { onChange } : {}), ...(allowTools ? { allowTools } : {}) }),
-    [theme, onChange, allowTools],
-  )
-
-  const context = useMemo<PintaAppContextValue | null>(
-    () =>
-      !boot
-        ? null
-        : {
-            adapter,
-            gallery: boot.gallery,
-            persistence: boot.persistence,
-            clipboard: boot.clipboard,
-            paletteLibrary: boot.paletteLibrary,
-            // Não há para onde navegar: o bloco é UM desenho. Os quatro pontos de navegação da galeria
-            // existem no contrato do contexto e aqui não fazem nada, de propósito.
-            openAsset: () => {},
-            closeEditor: () => {},
-            takeInitialIntent: () => null,
-            initialIntentVersion: 0,
-            requestInitialIntent: () => {},
-            takeInitialAssetId: () => null,
-            lesson: { allowResize, allowExport },
-            onEditorReady: (editor) => {
-              editorRef.current = editor
-            },
-          },
-    [adapter, boot, allowResize, allowExport],
-  )
-
-  return (
-    <div
-      data-pinta-theme={theme}
-      className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-pin-bg text-pin-text"
-    >
-      {status === 'error' || !boot || !context ? (
-        // Desenho quebrado é problema de autoria e a criança não tem o que fazer com ele; falha do
-        // armazenamento ela resolve recarregando. São recados diferentes de propósito.
-        <p role="alert" className="m-auto max-w-80 p-6 text-center text-pin-text">
-          {boot ? COPY.gallery.lessonLoadError : COPY.gallery.lessonBrokenAsset}
-        </p>
-      ) : (
-        <PintaAppProvider value={context}>
-          <ToastProvider>
-            {status === 'ready' ? (
-              <EditorScreen key={boot.seed.id} assetId={boot.seed.id} />
-            ) : (
-              <p role="status" className="m-auto p-6 text-pin-text-soft">
-                {COPY.gallery.loading}
-              </p>
-            )}
-          </ToastProvider>
-        </PintaAppProvider>
-      )}
-    </div>
-  )
+  const context = useMemo<PintaAppContextValue>(() => ({
+    adapter,
+    gallery: boot.gallery,
+    persistence: boot.persistence,
+    clipboard: boot.clipboard,
+    paletteLibrary: boot.paletteLibrary,
+    openAsset: () => {}, closeEditor: () => {},
+    takeInitialIntent: () => null, initialIntentVersion: 0,
+    requestInitialIntent: () => {}, takeInitialAssetId: () => null,
+    lesson: { allowResize, allowExport, ...(initial.native ? { nativeDocument: true } : {}) },
+    ...(onDocumentChange ? { onDocumentChange } : {}),
+    onEditorReady(editor) {
+      editorRef.current = editor ? { ...liveEditor(editor), replaceLegacy: asset => editor.getState().replace(asset) } : null
+    },
+    onWorkshopEditorReady(editor) { editorRef.current = editor ? liveEditor(editor) : null },
+  }), [adapter, boot, initial.native, allowResize, allowExport, onDocumentChange])
+  if (status === 'error') return <Message theme={theme} error={COPY.gallery.lessonLoadError} />
+  return <div data-pinta-theme={theme} className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-pin-bg text-pin-text">
+    <PintaAppProvider value={context}><ToastProvider>
+      {status === 'ready' ? <EditorScreen key={rootId} assetId={rootId} /> : <p role="status" className="m-auto p-6 text-pin-text-soft">{COPY.gallery.loading}</p>}
+    </ToastProvider></PintaAppProvider>
+  </div>
 }
