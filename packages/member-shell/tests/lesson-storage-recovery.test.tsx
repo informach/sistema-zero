@@ -1,0 +1,75 @@
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { StrictMode } from 'react'
+import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
+import { createEmptyProject } from '../../studio/src/core/project'
+import { readLessonStudioStorageRecovery } from '../../studio/src/persistence/lessonStorage'
+import { persistProject } from '../../studio/src/state/persistence'
+import { getProjectStorageScope } from '../../studio/src/state/projectStorageRuntime'
+import { LessonStorageRecovery } from '../src/components/studio/lesson-storage-recovery'
+
+const priorDb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
+const priorRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
+beforeAll(() => {
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: new IDBFactory() })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { configurable: true, value: IDBKeyRange })
+})
+afterAll(() => {
+  if (priorDb) Object.defineProperty(globalThis, 'indexedDB', priorDb)
+  else Reflect.deleteProperty(globalThis, 'indexedDB')
+  if (priorRange) Object.defineProperty(globalThis, 'IDBKeyRange', priorRange)
+  else Reflect.deleteProperty(globalThis, 'IDBKeyRange')
+})
+async function owner(name: string) {
+  const identity = { ownerId: crypto.randomUUID(), blockId: crypto.randomUUID() }
+  const id = lessonStudioProjectId(identity.blockId, identity.ownerId)
+  await persistProject(createEmptyProject(id, name), {}, getProjectStorageScope(''))
+  return { identity, id }
+}
+function captureDownloads() {
+  const files: Promise<string>[] = []
+  const capture = (event: MouseEvent) => {
+    const anchor = event.target
+    if (!(anchor instanceof HTMLAnchorElement) || !anchor.download.endsWith('.sz-preserved-project.json')) return
+    event.preventDefault()
+    files.push(fetch(anchor.href).then(response => response.text()))
+  }
+  document.addEventListener('click', capture, true)
+  return { files, close: () => document.removeEventListener('click', capture, true) }
+}
+const copies = [{ version: 'previous' as const, label: 'Baixar cópia preservada' }]
+
+test('botão real prepara um único arquivo preservado e bloqueia o clique repetido em StrictMode', async () => {
+  const f = await owner('Meu trabalho'), downloads = captureDownloads()
+  try {
+    render(<StrictMode><LessonStorageRecovery identity={f.identity} copies={copies} /></StrictMode>)
+    const button = screen.getByRole('button', { name: 'Baixar cópia preservada' })
+    fireEvent.click(button)
+    fireEvent.click(button)
+    expect(button.hasAttribute('disabled')).toBe(true)
+    await waitFor(() => expect(downloads.files).toHaveLength(1))
+    const download = downloads.files[0]
+    if (!download) throw Error('O arquivo não foi preparado')
+    expect(JSON.parse(await download)).toMatchObject({ format: 'sz-preserved-project', version: 1, projectId: f.id, namespace: '' })
+    await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false))
+    expect(screen.queryByRole('alert')).toBeNull()
+  } finally { downloads.close() }
+})
+
+test('troca de perfil durante a leitura cancela o arquivo anterior e o próximo clique usa o novo perfil', async () => {
+  const a = await owner('Primeira criança'), b = await owner('Segunda criança'), downloads = captureDownloads()
+  try {
+    const view = render(<StrictMode><LessonStorageRecovery identity={a.identity} copies={copies} /></StrictMode>)
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar cópia preservada' }))
+    view.rerender(<StrictMode><LessonStorageRecovery identity={b.identity} copies={copies} /></StrictMode>)
+    await readLessonStudioStorageRecovery(a.identity, { version: 'previous' })
+    expect(downloads.files).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Baixar cópia preservada' }))
+    await waitFor(() => expect(downloads.files).toHaveLength(1))
+    const download = downloads.files[0]
+    if (!download) throw Error('O arquivo não foi preparado')
+    expect(JSON.parse(await download).projectId).toBe(b.id)
+    expect(screen.queryByRole('alert')).toBeNull()
+  } finally { downloads.close() }
+})
