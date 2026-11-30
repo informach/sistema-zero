@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T10:31:07.591Z",
+  "at": "2026-11-30T11:18:23.864Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "4bf24f9cddadfb5046408099ec9e099a181f6a9c",
-    "run": 46394890514,
+    "source": "f4f53b7f9ac85d495310e07e9dbecd545c0eae6a",
+    "run": 46404899016,
     "jobs": 9,
     "conclusion": "success",
-    "includes": "Whole teacher/publication/course copy/art readers plus ordinary JS/Python Classic/Pro target admission, actual Python snapshot and native PNG pixels/animation/doors metadata; both SQL and all six types."
+    "includes": "Whole teacher/native cloud/publication/canonical copy/art ordinaryJS/Python plus storage migration7, publiccontract3, recoveryUI2, capturednamespace32, bothSQL and six types."
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,9 +20,8 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "03904e07128d38bbb09858d9b5fdef20dce3f6ab",
-    "run": 46400303240,
-    "state": "Seven migration tests including repeat/late-source guard and retry archive passed functionally; exact formatting and six types pending. No activation."
+    "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
+    "state": "Exact formatter applied to late/history/exit extension; get latest run and all9. Host not yet switched."
   },
   "remaining": [
     "Qualify nine-job target candidate; regional material/lesson scope migration and cloud/reopen",
@@ -192,10 +191,50 @@
     "remaining": "Finish six/seven-case qualification and phase-fault tests; visible recovery for divergent/late source before host activation, thread all host scopes, regional art, browser/runtime, final13CI/config/deploy.",
     "correction": "90a migration2pass2fail: undefined array elements not JSON; hash now keys plus defined records. Codec stays strict.",
     "wip": "Fast completed-move path reads only markers/retired active keys, not archived/target files; strict retired heads and orphan-history guard. Seventh test preserves late old-page score and keeps target unchanged.",
-    "lastFunctionalSource": "3275939da507b51dc8ffafbcc18d229ec9190082",
-    "lastFunctionalRun": 46399547988,
+    "lastFunctionalSource": "03904e07128d38bbb09858d9b5fdef20dce3f6ab",
+    "lastFunctionalRun": 46400303240,
     "qualifiedPhaseCases": 6,
-    "latest": "039 functional step passed (get exact artifact); retry archives old inactive prepared copy before taking current source. New public wrapper/export tests uncommitted in persistence/lessonStorage.ts/test.ts; no host switch."
+    "latest": "Seven migration cases,48assertions pass including automatic retry that archives inactive preparation and existing backup reader. Exact formatter applied locally. Types MemberShell/Members/Pinta passed; Studio/Admin/Kids still running at10:33UTC. Public wrapper3tests WIP uncommitted.",
+    "publicContract": {
+      "source": "2fe5d358ea9fbe66c9f5de0cb1142473cb398f4b",
+      "run": 46401830327,
+      "cases": 3,
+      "result": "all pass",
+      "analysis": "success",
+      "previousFailure": "7c12 proof imported decoder from encoder-onlyCore subpath; now uses same existingdecoder as recoveryreader. No productparser relaxation.",
+      "types": "all six passed"
+    },
+    "uiWip": {
+      "source": "f4f53b7f9ac85d495310e07e9dbecd545c0eae6a",
+      "run": 46404899016,
+      "state": "UI2cases and allsix types passed78; exactformatter f4 functional/analysis pass, await all9. Late-source/history/journal extension uncommitted.",
+      "proof": {
+        "source": "78cc8e3b1d6088817a6a1405d2cdcbb03d0118b3",
+        "run": 46403760103,
+        "cases": 2,
+        "assertions": 11,
+        "types": "all six passed"
+      }
+    },
+    "nextExtension": {
+      "state": "Late source/history/exit-copy extension committed; 12 migrationcases + existing recovery/history regressions. Not qualified, not activated in host, no deployment.",
+      "tests": 12,
+      "files": [
+        "packages/studio/src/project-migrations/lessonScopedStorage.ts",
+        "packages/studio/src/project-migrations/lessonScopedStorage.test.ts",
+        "packages/studio/src/persistence/lessonStorage.ts",
+        "packages/studio/src/project-migrations/localBackups.ts",
+        "packages/studio/src/state/synchronousExitJournalRead.ts",
+        ".github/workflows/ct03-qualification.yml"
+      ],
+      "design": "Shared owned-key predicate also copies/retires Pro file history and older layout records; project-records-v1 Merkle per-row hash and marker schema9fields. Source initial exits recover first; late source exits require explicit preserve-current and guarded archives+readback before existingack. Ready target exits left to ordinary loader. Unknown or changed journals preserved. No hostactivation.",
+      "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
+      "functionalSource": "77d50fc206eacfce2c2274b1698a301358b1dd44",
+      "functionalRun": 46406900065,
+      "migrationCases": 12,
+      "regressionCases": 69,
+      "result": "all functional passed; final same-source types/analysis pending"
+    }
   },
   "mainChecked": {
     "at": "2026-11-30T10:31:07.591Z",
