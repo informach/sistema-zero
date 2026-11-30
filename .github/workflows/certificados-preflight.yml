@@ -36,7 +36,9 @@ jobs:
           const ddl=fs.readFileSync(base+'0176_pinta_recovery_help.sql','utf8');
           assert.ok(ddl.includes("ADD VALUE IF NOT EXISTS 'pinta_recovery'"));
           const path=base+'meta/0176_snapshot.json';
-          const snapshot=JSON.parse(fs.readFileSync(path,'utf8'));
+          const snapshot=JSON.parse(fs.readFileSync(base+'meta/0175_snapshot.json','utf8'));
+          snapshot.prevId=snapshot.id;
+          snapshot.id=(await import('node:crypto')).randomUUID();
           const context=snapshot.enums['members.teacher_thread_context'];
           assert.ok(context && Array.isArray(context.values));
           assert.equal(context.values.includes('pinta_recovery'),false);
