@@ -5,9 +5,9 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createRef, StrictMode } from 'react'
 import { readPintaLessonDocument, writePintaLessonDocument } from '../assets/lesson'
 import { COPY } from '../core/copy'
+import { createPixelSpriteAsset } from '../core/project'
 import { readPintaWorkshopBackup } from '../export/workshopDocument'
 import { decodeWorkshopProjectedMap } from '../export/workshopProjection'
-import { createPixelSpriteAsset } from '../core/project'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import { createWorkshopPintaPersistence } from '../state/workshopPersistence'
 import { automapFixture } from '../testing/automapFixture'
@@ -139,28 +139,53 @@ test('troca de raiz em outra instância nunca envia um desenho diferente da tela
   expect(result).toBeNull()
 })
 
-test('editar uma camada regional confirma o documento e avisa uma única vez', async () => {
+test('editar as regras regionais confirma o documento e avisa uma única vez', async () => {
   const source = await regional()
   const ref = createRef<PintaHandle>()
   const changes: string[] = []
-  render(<PintaLesson initialDocument={source.json} handleRef={ref} onDocumentChange={() => { changes.push('saved') }} />)
+  render(
+    <PintaLesson
+      initialDocument={source.json}
+      handleRef={ref}
+      onDocumentChange={() => {
+        changes.push('saved')
+      }}
+    />,
+  )
   await capture(ref)
-  const layer = source.root.layers[0]!
-  fireEvent.click(screen.getByRole('button', { name: COPY.tiles.showOrHide(layer.name) }))
+  fireEvent.change(screen.getByLabelText(COPY.scene.nivelDasFerramentas), {
+    target: { value: 'advanced' },
+  })
+  const button = await screen.findByRole('button', { name: COPY.automap.seed })
+  await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false))
+  fireEvent.click(button)
   const result = await capture(ref)
   expect(result.root.kind).toBe('tilemap')
   if (result.root.kind !== 'tilemap') throw Error('Mapa esperado')
-  expect(result.root.layers[0]!.visible).toBe(!layer.visible)
+  expect(result.root).toMatchObject({ schema: 9, automapping: { seed: expect.any(Number) } })
+  expect(result.root).not.toMatchObject({ automapping: { seed: source.root.automapping.seed } })
   await waitFor(() => expect(changes).toEqual(['saved']))
-  expect(result.assets.find(asset => asset.id === source.dependency.id)).toEqual(source.dependency)
+  expect(result.assets.find((asset) => asset.id === source.dependency.id)).toEqual(
+    source.dependency,
+  )
 })
 
 for (const name of ['pinta-nativo-9-projecao.json.gz', 'pinta-nativo-9-projecao-livro.json.gz']) {
   test('o editor da aula reabre a projeção congelada inteira: ' + name, async () => {
-    const gallery = await readPintaWorkshopBackup(gunzipSync(readFileSync(new URL('../export/__fixtures__/pinta-nativo-9-livro.json.gz', import.meta.url))).toString('utf8'))
+    const gallery = await readPintaWorkshopBackup(
+      gunzipSync(
+        readFileSync(
+          new URL('../export/__fixtures__/pinta-nativo-9-livro.json.gz', import.meta.url),
+        ),
+      ).toString('utf8'),
+    )
     const sheet = gallery.assets[0]
     if (!sheet) throw Error('Folha esperada')
-    const encoded = JSON.parse(gunzipSync(readFileSync(new URL('../export/__fixtures__/' + name, import.meta.url))).toString('utf8'))
+    const encoded = JSON.parse(
+      gunzipSync(readFileSync(new URL('../export/__fixtures__/' + name, import.meta.url))).toString(
+        'utf8',
+      ),
+    )
     const root = decodeWorkshopProjectedMap(encoded.assets[0])
     if (!root) throw Error('Projeção esperada')
     const written = await writePintaLessonDocument(root, [sheet])
@@ -169,6 +194,6 @@ for (const name of ['pinta-nativo-9-projecao.json.gz', 'pinta-nativo-9-projecao-
     render(<PintaLesson initialDocument={written.json} handleRef={ref} />)
     const document = await capture(ref)
     expect(document.root).toEqual(root)
-    expect(document.assets.find(asset => asset.id === sheet.id)).toEqual(sheet)
+    expect(document.assets.find((asset) => asset.id === sheet.id)).toEqual(sheet)
   })
 }
