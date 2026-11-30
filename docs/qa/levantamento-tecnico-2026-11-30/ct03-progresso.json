@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T05:58:12.207Z",
+  "at": "2026-11-30T06:35:49.618Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "ab711e4aaa397dc65ce76cc154495705a12ce817",
-    "run": 46359696355,
-    "jobs": 7,
+    "source": "bb873593f0236808a3434d7fc8c6e4349a6b6245",
+    "run": 46365297476,
+    "jobs": 8,
     "conclusion": "success",
-    "includes": "Real Pinta lesson UI, actual HTTP/BFF/Members, sealed account cloud, immutable delivery, cleared-local-context reopen, atomic full recovery and dependency CAS"
+    "includes": "Whole host, all review/continuity readers, restore, canonical shared gzip, immutable teacher model and model source HTTP verification"
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,16 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "6afd317ca70e119829ecb4022a16e68419425d39",
-    "run": 46362697424,
-    "jobs": 8,
-    "state": "Functional/SQL passed, remaining types pending; formatter patch applied locally"
+    "source": "b3d3379337063dcac5dd0ccf5b14ecf18848a135",
+    "state": "Core model operation, manifest/root-kind reading and real draft queue isolation pending qualification; no attachment endpoint or active authoring UI"
   },
   "remaining": [
-    "Teacher immutable model, authoring and previews",
-    "JavaScript and Python art slot destinations",
-    "Remote Chromium qualification",
-    "Compatible reader promotion and one active new writer"
+    "Teacher model direct private upload and attachment to existing draft queue/CAS",
+    "Authoring, all previews and course transfer of immutable model",
+    "JavaScript/Python material destinations with target admission/runtime proofs",
+    "Remote Chromium and compatible single-writer production rollout"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -41,5 +39,23 @@
     "postgres": 18,
     "counterproof": "Old implementation: two normal paths pass, two origin-guard cases fail with 200 instead of 400. Current implementation passes all four and legacy regressions.",
     "remaining": "Image material import into JavaScript/Python still pending"
+  },
+  "modelSealMilestone": {
+    "source": "bc8c13d5f2f0c865b952e7807318e6a94843aa89",
+    "run": 46364076730,
+    "referenceCases": 6,
+    "sealAndGzipCases": 20,
+    "typechecks": 5,
+    "overall": "failure",
+    "remainingFailures": "Formatter only; exact patch applied in current candidate"
+  },
+  "uploadMilestone": {
+    "source": "c8b5a862534a16bf2ab602babe2c7b8aea0fb592",
+    "run": 46366543541,
+    "cases": 6,
+    "typechecks": 5,
+    "sql": "both passed",
+    "overall": "failure",
+    "remainingFailures": "Formatter only, exact runner patch applied in candidate"
   }
 }
