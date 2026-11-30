@@ -173,12 +173,12 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 ### A experiência: Formas de vetor
 
-**A ideia:** No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Uma curva arredonda o canto, um caminho aberto não tem cor de dentro, o preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.
+**A ideia:** No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Um ponto suave arredonda o canto. Fechar o caminho é o que fecha o contorno: com o caminho aberto, a cor de dentro continua, mas a linha da borda não dá a volta inteira. O preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.
 
 **O que investigar:**
 
-- Uma curva arredonda o canto
-- Caminho aberto não tem cor de dentro
+- Um ponto suave arredonda o canto
+- Fechar o caminho é o que fecha o contorno
 - Preenchimento é dentro, contorno é a borda
 - Ampliado, o vetor continua liso
 
@@ -199,13 +199,13 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 ### Curvas na pedra
 
-**O que fazer:** Arredondar alguns cantos da pedra com Editar os pontos e Transformar em curva.
+**O que fazer:** Arredondar alguns cantos da pedra com Editar os pontos e Ponto suave.
 
 1. Clique em Editar os pontos e clique na pedra.
-2. Escolha um ponto e clique em Transformar em curva, na barra de cima. Faça o mesmo em alguns pontos, não em todos.
+2. Escolha um ponto e clique em Ponto suave, na barra de cima. Faça o mesmo em alguns pontos, não em todos.
 3. Arraste pontos para fora ou para dentro para mudar a forma. Se o quadro ficar grande demais, clique em Ajustar.
 
-**Ferramentas do Pinta:** Editar os pontos, Transformar em curva, Ajustar.
+**Ferramentas do Pinta:** Editar os pontos, Ponto suave, Ajustar.
 
 **Teste:**
 
@@ -215,12 +215,13 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 **O que fazer:** Desenhar as crateras com o Círculo, num tom mais escuro e sem contorno, e enviar o desenho.
 
-1. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro. No Contorno, escolha Sem cor.
-2. Desenhe três crateras de tamanhos diferentes dentro da pedra.
-3. Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com o Polígono.
-4. Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar.
+1. Clique em Selecionar e num lugar vazio do quadro para soltar a seleção.
+2. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro. No Contorno, escolha Sem cor.
+3. Desenhe três crateras de tamanhos diferentes dentro da pedra.
+4. Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com a Caneta: três pontos, fechando no ponto do começo.
+5. Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar.
 
-**Ferramentas do Pinta:** Círculo, Contorno, Sem cor, Selecionar, Polígono.
+**Ferramentas do Pinta:** Selecionar, Círculo, Contorno, Sem cor, Caneta.
 
 **Teste:**
 
@@ -247,9 +248,10 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 1. O Pinta abre com a pedra da aula passada. Clique em Expandir.
 2. Clique na Caneta. No Preenchimento, escolha laranja; no Contorno, Sem cor.
 3. Marque os pontos de uma chama com três pontas, saindo de cima da pedra, e feche no ponto do começo.
-4. Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista.
+4. Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista. No celular, abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas.
+5. Se quiser uma chama amarela menor, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Depois escolha o amarelo, desenhe com a Caneta, leve a amarela para o fundo e clique em Uma camada para a frente.
 
-**Ferramentas do Pinta:** Caneta, Preenchimento, Sem cor, Camadas, Levar bem para o fundo, Uma camada para a frente.
+**Ferramentas do Pinta:** Caneta, Preenchimento, Sem cor, Camadas, Levar bem para o fundo, Selecionar, Uma camada para a frente.
 
 **Teste:**
 
@@ -305,7 +307,8 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 1. Se quiser ver o desenho, abra o menu de três pontinhos e Imagens, e role até o fim: a minha-nave tem o selo Seu desenho da aula. Clique em Fechar.
 2. Clique em Expandir. Encontre a área Ao iniciar e procure o bloco Criar sprite nave.
-3. Clique em nave-falcao-azul e escolha minha-nave. Largura 56 e altura 64 continuam.
+3. Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois de trocar, faça o mesmo para ele voltar.
+4. Clique em nave-falcao-azul e escolha minha-nave. Largura 56 e altura 64 continuam.
 
 **Teste:**
 
@@ -344,7 +347,7 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 **O que investigar:**
 
 - O relógio de nascer muda quantas pedras aparecem
-- A velocidade da animação muda o giro
+- A velocidade da animação muda o ritmo das crateras e das chamas
 - Cada pedra precisa ganhar a animação
 - A caixa de 100% é a pedra inteira
 
@@ -352,7 +355,7 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 **O que fazer:** Carregar a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
 
-1. Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação).
+1. Clique em Expandir. Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação).
 2. No nome, escreva folhaPedra. Na imagem, escolha minha-pedra. Nos quadros, troque os dois 32 por 64.
 
 **Teste:**
@@ -363,20 +366,20 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 **O que fazer:** No relógio de 1,5 segundo, criar cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
 
-1. Encontre a área Enquanto estiver rodando e siga até o relógio A cada 1.5 segundos.
-2. Dentro do Se jogando, no bloco No grupo asteroides criar um sprite: depois de chamado, escreva pedra.
+1. Em Enquanto estiver rodando, siga até o relógio A cada 1.5 segundos. Dentro do Se jogando, no bloco No grupo asteroides criar um sprite, escreva pedra depois de chamado.
+2. Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois de trocar, faça o mesmo para ele voltar.
 3. No fim do bloco, troque asteroide-rocha-lunar por minha-pedra. Largura e altura continuam 48.
 
 **Teste:**
 
-- Antes do Enter, nenhuma pedra nasce; na partida, as pedras nascem com o seu desenho, ainda espremidas.
+- Só depois do Enter as pedras nascem, com o seu desenho, ainda espremidas.
 
 ### A pedra nasce animada
 
 **O que fazer:** Logo depois de criar a pedra, animar pedra com a folha folhaPedra, do quadro 0 ao 1.
 
 1. Logo abaixo do bloco que cria a pedra, no mesmo Se jogando: Animar sprite (Jogo 2D → Sprites → Animação).
-2. Troque heroi por pedra e andar por folhaPedra. Na animação, escolha girando.
+2. Troque heroi por pedra e andar por folhaPedra. Na animação, escolha chamas: os quadros ficam do 0 ao 1.
 
 **Teste:**
 
@@ -398,13 +401,13 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 ### A experiência: A versão publicada
 
-**A ideia:** Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; só publicar de novo atualiza a cópia. Por isso, vale testar a partida inteira antes de publicar.
+**A ideia:** Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; para atualizar a cópia, envie a versão nova à equipe e compartilhe de novo. Por isso, vale testar a partida inteira antes de publicar.
 
 **O que investigar:**
 
-- Publicar guarda uma cópia do jogo daquele instante
+- Compartilhar guarda uma cópia do jogo daquele instante
 - Mudar o projeto não muda o Mural
-- Publicar de novo atualiza o Mural
+- Enviar a versão nova e compartilhar de novo atualiza o Mural
 - A partida inteira mostra se tudo funciona junto
 
 ### A descrição do seu jogo
@@ -412,7 +415,7 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 **O que fazer:** Trocar a descrição para leitor de tela pela do seu jogo, falando da sua nave e das suas pedras.
 
 1. Encontre a área Ao iniciar e procure o bloco Descrever o jogo para leitor de tela.
-2. Clique no texto e escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga. Tire o nome Nave Contra Asteroides.
+2. Clique no texto e, no lugar da descrição antiga, da Nave Contra Asteroides, escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga.
 
 **Teste:**
 
@@ -424,7 +427,7 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 1. Encontre a área Enquanto estiver rodando e siga até Se o estado do jogo é vitoria.
 2. No Escrever do meio, em y 232, troque Boa viagem, comandante! pela sua frase da vitória.
-3. Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem girando; jogue até um resultado e aperte Enter.
+3. Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem animadas; jogue até um resultado e aperte Enter.
 
 **Teste:**
 
@@ -438,8 +441,8 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 1. Opcional: clique em Compartilhar, confira o título e a descrição, gere e confira a capa.
 2. Se quiser publicar, clique em Publicar e espere a confirmação. Copie o link de jogar para mostrar a quem você escolher.
-3. Mudou o jogo depois? Envie a versão nova e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou.
-4. Você também pode concluir sem publicar. Feche a janela e clique em Concluir aula.
+3. Mudou o jogo depois? Envie a versão nova à equipe e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou.
+4. Quando terminar de compartilhar, feche a janela e clique em Concluir aula. Se preferir não publicar, é só clicar em Concluir aula.
 
 **Teste:**
 
@@ -447,4 +450,4 @@ Extra do Construtor. Em oito aulas, a Nave Contra Asteroides fica do seu jeito: 
 
 ## Entregas
 
-Nas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em Reduzir, em Enviar meu desenho e confirme em Enviar. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em Verificar projeto, corrija o que faltar e, quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em Concluir aula.
+Nas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em Reduzir, em Enviar meu desenho e confirme em Enviar. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em Verificar projeto, corrija o que faltar e, quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em Concluir aula. Na Aula 8, o quiz termina na Próxima parte: o compartilhar, opcional, vem antes do Concluir aula.

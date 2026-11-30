@@ -219,14 +219,22 @@ export function montagemPinta(m: {
   }
 }
 
-/** O quiz de fechamento de cada aula (sem vídeo). */
-export function trechoDoQuiz(title: string): JeitoTrecho {
+/**
+ * O quiz de fechamento de cada aula (sem vídeo). Na Aula 8 o compartilhar vem depois do quiz, então
+ * o recado manda para a Próxima parte, e o Concluir aula fica no compartilhar.
+ */
+export function trechoDoQuiz(
+  title: string,
+  saida: 'Concluir aula' | 'Próxima parte' = 'Concluir aula',
+): JeitoTrecho {
+  const fim = 'Quando terminar, clique em Concluir aula.'
+  if (!RECADO_DO_QUIZ.endsWith(fim)) throw new Error('O recado do quiz mudou o fim')
   return {
     key: 'revisao',
     title,
     kind: 'quiz',
     screen: 'Quiz com quatro perguntas: três previsões com cena e uma escolha de teste.',
-    ponte: RECADO_DO_QUIZ,
+    ponte: `${RECADO_DO_QUIZ.slice(0, -fim.length)}Quando terminar, clique em ${saida}.`,
     text: '',
   }
 }

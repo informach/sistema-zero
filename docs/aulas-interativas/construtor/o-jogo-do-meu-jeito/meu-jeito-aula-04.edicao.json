@@ -8,16 +8,16 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-abertura",
-    "video-experiencia",
-    "video-forma",
-    "video-curvas",
-    "video-crateras"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-forma",
+    "video-v2-curvas",
+    "video-v2-crateras"
   ],
   "intervencoes": [
     {
-      "id": "video-abertura-K1",
-      "clipe": "video-abertura",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "no jogo e aperte Enter para começar a partida. Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.",
@@ -27,19 +27,19 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-experiencia-K1",
-      "clipe": "video-experiencia",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.",
       "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
-      "falaPrincipal": "E se o caminho ficar aberto, a pedra fica com cor por dentro?",
-      "falaPersonagem": "E se o caminho ficar aberto, a pedra fica com cor por dentro?",
+      "falaPrincipal": "E se o caminho ficar aberto, a pedra perde a cor de dentro?",
+      "falaPersonagem": "E se o caminho ficar aberto, a pedra perde a cor de dentro?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-forma-K1",
-      "clipe": "video-forma",
+      "id": "video-v2-forma-K1",
+      "clipe": "video-v2-forma",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "para as chamas da próxima aula. Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.",
@@ -49,8 +49,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-curvas-K1",
-      "clipe": "video-curvas",
+      "id": "video-v2-curvas-K1",
+      "clipe": "video-v2-curvas",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "todos. Uma pedra com algumas pontas fica mais natural. Para mudar a forma, arraste um ponto para fora ou para dentro.",
@@ -60,11 +60,11 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-crateras-K1",
-      "clipe": "video-crateras",
+      "id": "video-v2-crateras-K1",
+      "clipe": "video-v2-crateras",
       "personagem": "Dedé",
       "ocorrencia": 1,
-      "ancoraAntes": "para o Pinta ocupar a tela toda. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.",
+      "ancoraAntes": "Assim, a cor nova não pinta a pedra. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.",
       "ancoraDepois": "Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro. Desenhe três crateras de",
       "falaPrincipal": "E a cratera precisa de contorno?",
       "falaPersonagem": "E a cratera precisa de contorno?",

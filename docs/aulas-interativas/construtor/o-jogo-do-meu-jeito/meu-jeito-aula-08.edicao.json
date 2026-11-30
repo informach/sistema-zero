@@ -8,16 +8,16 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-abertura",
-    "video-experiencia",
-    "video-descricao",
-    "video-teste-completo",
-    "video-compartilhar"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-descricao",
+    "video-v2-teste-completo",
+    "video-v2-compartilhar"
   ],
   "intervencoes": [
     {
-      "id": "video-abertura-K1",
-      "clipe": "video-abertura",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "o jogo no Mural. Clique no jogo e aperte Enter para começar a partida. Olha a abertura: antes do Enter, nada se mexe.",
@@ -27,8 +27,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-experiencia-K1",
-      "clipe": "video-experiencia",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "testar a partida inteira antes de publicar evita que a cópia do Mural fique com um erro que você só viu mais tarde.",
@@ -38,8 +38,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-descricao-K1",
-      "clipe": "video-descricao",
+      "id": "video-v2-descricao-K1",
+      "clipe": "video-v2-descricao",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "é o seu jogo: o nome que você deu, a sua nave, as suas pedras e como se joga. Eu vou começar pelo nome do meu jogo.",
@@ -49,8 +49,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-teste-completo-K1",
-      "clipe": "video-teste-completo",
+      "id": "video-v2-teste-completo-K1",
+      "clipe": "video-v2-teste-completo",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "uma pedra bater. Jogue até o fim. Depois do resultado, aperte Enter: a abertura volta, com zero acertos e três vidas.",

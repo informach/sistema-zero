@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 4 de 8 · Pinta (bloco `desen
 Um asteroide com formas.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ Um asteroide com formas.
 Formas de vetor.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -29,9 +29,9 @@ Formas de vetor.
 A forma da pedra com a Caneta.
 
 - Intenção: application.
-- Blocos: video-forma, ponte-forma.
+- Blocos: video-v2-forma, ponte-forma.
 - Espaço de trabalho: desenho.
-- Conclusão: video-forma.
+- Conclusão: video-v2-forma.
 
 
 
@@ -40,9 +40,9 @@ A forma da pedra com a Caneta.
 Curvas na pedra.
 
 - Intenção: application.
-- Blocos: video-curvas, ponte-curvas.
+- Blocos: video-v2-curvas, ponte-curvas.
 - Espaço de trabalho: desenho.
-- Conclusão: video-curvas.
+- Conclusão: video-v2-curvas.
 
 
 
@@ -51,9 +51,9 @@ Curvas na pedra.
 As crateras da pedra.
 
 - Intenção: delivery.
-- Blocos: video-crateras, ponte-crateras, desenho.
+- Blocos: video-v2-crateras, ponte-crateras, desenho.
 - Espaço de trabalho: desenho.
-- Conclusão: video-crateras, desenho; envio atualizado.
+- Conclusão: video-v2-crateras, desenho; envio atualizado.
 
 
 

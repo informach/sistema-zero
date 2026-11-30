@@ -6,7 +6,7 @@ A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para g
 
 ## Parte 1. A sua nave em pixel art
 
-**Clipe:** `video-abertura`
+**Clipe:** `video-v2-abertura`
 
 **Na tela:** No "Oi", a tela mostra o título A sua nave em pixel art sobre a cena inicial do jogo pronto [na edição: título A sua nave em pixel art]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela.", apontar [apontar jogo 400 428]. No "E eu consigo desenhar uma nave com tão poucos quadradinhos?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar o Pinta: o desenho vem nas próximas partes.
 
@@ -32,7 +32,7 @@ A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para g
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-abertura-K1 | Dedé | 1 | no jogo e aperte Enter para começar a partida. Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela. | E eu consigo desenhar uma nave com tão poucos quadradinhos? | Consegue, sim! Com o espelho e o balde de tinta, fica mais fácil do que parece. Agora é a sua vez: jogue a versão | [curious] |
+| video-v2-abertura-K1 | Dedé | 1 | no jogo e aperte Enter para começar a partida. Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela. | E eu consigo desenhar uma nave com tão poucos quadradinhos? | Consegue, sim! Com o espelho e o balde de tinta, fica mais fácil do que parece. Agora é a sua vez: jogue a versão | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -40,7 +40,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 2. A grade de pixels
 
-**Clipe:** `video-experiencia`
+**Clipe:** `video-v2-experiencia`
 
 **Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe colorir com aquarela" até o "a tinta escorre para fora", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy pintando com aquarela um desenho de contorno aberto, e a tinta escorrendo pelo buraquinho [na edição: o Zappy e a aquarela]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com a grade do espelho vazia, a forma do balde sem tinta e a nave no tamanho do desenho. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
@@ -66,7 +66,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-experiencia-K1 | Dedé | 1 | a nave tem 32 quadradinhos de largura e 32 de altura. No jogo, ela aparece maior, e cada quadradinho vira um bloquinho. | E se eu ampliar a minha nave, ela fica mais lisinha? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
+| video-v2-experiencia-K1 | Dedé | 1 | a nave tem 32 quadradinhos de largura e 32 de altura. No jogo, ela aparece maior, e cada quadradinho vira um bloquinho. | E se eu ampliar a minha nave, ela fica mais lisinha? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -76,7 +76,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 3. A borda da nave com o espelho
 
-**Clipe:** `video-contorno`
+**Clipe:** `video-v2-contorno`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o bloco do Pinta da aula: a grade de 32 por 32, vazia. No "Este é o Pinta, aqui dentro da aula. A grade tem 32 quadradinhos de largura e 32 de altura, e cada quadradinho é um pixel da sua nave.", apontar a grade. No "Se aparecer a janela Dicas rápidas, leia as dicas e clique em Entendi!.", clicar em **Entendi!** nas Dicas rápidas. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Embaixo, na faixa Spritesheet, a animação voando tem dois quadros. Hoje você desenha só no quadro 1, que já vem escolhido. O quadro 2 fica para a próxima aula.", apontar a faixa **Spritesheet** e o quadro 1 escolhido. No "Na caixa de ferramentas, clique no Espelho lado a lado. Agora, o que você desenhar de um lado do meio aparece do outro.", clicar em **Espelho lado a lado** e mostrar a linha do meio da grade. No "Clique no Lápis e escolha uma cor escura no painel de cores. Ela vai ser a borda da nave.", clicar em **Lápis** e escolher um azul-escuro nas cores. No "Desenhe a borda de metade da nave, do bico, no alto, até a ponta da asa. O espelho desenha a outra metade.", desenhar com o Lápis a borda do bico até a asa esquerda, e o espelho completando a direita. No "Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor.", fechar a borda embaixo, deixando as quatro linhas de baixo vazias. No "Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados.", clicar em **Borracha** e apagar um quadradinho, dos dois lados. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
@@ -112,7 +112,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-contorno-K1 | Dedé | 1 | metade. Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor. | E se eu errar um quadradinho? | Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados. Se alguma | [curious] |
+| video-v2-contorno-K1 | Dedé | 1 | metade. Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor. | E se eu errar um quadradinho? | Clique na Borracha e apague só aquele quadradinho. Com o espelho ligado, a Borracha apaga dos dois lados. Se alguma | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -120,7 +120,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 4. As cores da nave com o balde
 
-**Clipe:** `video-cores`
+**Clipe:** `video-v2-cores`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a borda da nave na grade, desenhada na parte anterior. No "Agora a cor de dentro. O Balde de tinta pinta de uma vez todos os quadradinhos que se encostam e têm a mesma cor.", apontar a nave com a borda. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique no Balde de tinta e escolha a cor do corpo da nave no painel de cores.", clicar em **Balde de tinta** e escolher um azul-claro. No "Clique dentro da nave. O corpo inteiro fica pintado de uma vez.", clicar dentro da nave com o balde e mostrar o corpo pintado. No "Agora a janela. Clique no Retângulo, escolha um ciano e desenhe um retângulo pequeno no meio do corpo.", clicar em **Retângulo**, escolher um ciano e desenhar a janela no meio do corpo. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
@@ -150,7 +150,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-cores-K1 | Dedé | 1 | e escolha a cor do corpo da nave no painel de cores. Clique dentro da nave. O corpo inteiro fica pintado de uma vez. | E se a tinta escapar para fora da nave? | Então a borda tem um buraco. Clique em Desfazer, feche o buraco com o Lápis e use o Balde de tinta de novo. Agora a | [curious] |
+| video-v2-cores-K1 | Dedé | 1 | e escolha a cor do corpo da nave no painel de cores. Clique dentro da nave. O corpo inteiro fica pintado de uma vez. | E se a tinta escapar para fora da nave? | Então a borda tem um buraco. Clique em Desfazer, feche o buraco com o Lápis e use o Balde de tinta de novo. Agora a | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -158,7 +158,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 5. Um toque de luz
 
-**Clipe:** `video-luz`
+**Clipe:** `video-v2-luz`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a nave pintada, com a janela no meio. No "Um toque de luz deixa a nave com volume. A luz é uma cor mais clara do mesmo tom.", apontar o corpo da nave. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Clique no Conta-gotas e clique no corpo da nave. Ele pega a cor que já está no desenho.", clicar em **Conta-gotas** e no corpo da nave. No "No painel de cores, escolha um tom mais claro dessa cor. Com o Lápis, pinte uma faixa de luz no alto de cada asa.", escolher um tom mais claro e pintar com o Lápis uma faixa no alto das asas. No "Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim.", clicar em **Linha** e fazer um risco reto no corpo. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
@@ -188,7 +188,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-luz-K1 | Dedé | 1 | cada asa. Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim. | E a luz precisa ficar dos dois lados? | Com o espelho ligado, ela aparece dos dois lados, e a nave fica parelha. Se quiser a luz de um lado só, desligue o | [curious] |
+| video-v2-luz-K1 | Dedé | 1 | cada asa. Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim. | E a luz precisa ficar dos dois lados? | Com o espelho ligado, ela aparece dos dois lados, e a nave fica parelha. Se quiser a luz de um lado só, desligue o | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -196,7 +196,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 6. Confira e envie a nave
 
-**Clipe:** `video-envio`
+**Clipe:** `video-v2-envio`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com a nave pronta na grade. No "Antes de enviar, confira as quatro linhas de baixo da grade. Elas precisam estar vazias, para o fogo do motor da próxima aula.", apontar as quatro linhas de baixo da grade. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Conte as linhas de baixo. Se a nave encostou nelas, clique em Selecionar e mover, marque a nave inteira e arraste um pouco para cima.", clicar em **Selecionar e mover**, marcar a nave inteira e arrastar para cima. No "Clique fora da nave para soltar a seleção no lugar.", clicar fora da seleção. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu desenho", clicar em **Enviar meu desenho** e, no "confirme em Enviar", em **Enviar**. No "Pronto, a sua nave em pixel art está desenhada!", mostrar a mensagem **Desenho enviado!**. No "Quando aparecer Desenho enviado!, clique em Próxima parte", clicar em **Próxima parte**. Não preencher o recado.
 
@@ -228,7 +228,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-envio-K1 | Dedé | 1 | e mover, marque a nave inteira e arraste um pouco para cima. Clique fora da nave para soltar a seleção no lugar. | E por que a nave não pode ir até o fim da grade? | Porque o fogo vai embaixo dela. Se a nave ocupar a grade inteira, o fogo não cabe. Se alguma coisa saiu diferente do | [curious] |
+| video-v2-envio-K1 | Dedé | 1 | e mover, marque a nave inteira e arraste um pouco para cima. Clique fora da nave para soltar a seleção no lugar. | E por que a nave não pode ir até o fim da grade? | Porque o fogo vai embaixo dela. Se a nave ocupar a grade inteira, o fogo não cabe. Se alguma coisa saiu diferente do | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 

@@ -7,7 +7,8 @@
  *   bun docs/aulas-interativas-tecnico/qa/meu-jeito-objetivos-navegador.ts 6 animar-nave [cenário]
  *
  * Cenário `correto` = o gabarito (todos passam, e mais a prova da caixa: a caixa medida do desenho
- * chegou ao jogo e a escolha de 75% marca a nave); cada mutação derruba os objetivos `jogo` dela.
+ * chegou ao jogo e a escolha de 75% marca a nave); cada mutação (no código ou no desenho, como o
+ * desenho de um quadro só) derruba os objetivos `jogo` dela.
  * Os objetivos de blocos ficam com `meu-jeito-projeto.test.ts`.
  *
  * `--um-por-vez` roda um objetivo de cada vez; `--sonda=caminho [--passo=ms] [--antes=ms]` lê um
@@ -107,6 +108,7 @@ async function rodar(
     }
   const p = projetoJeito(etapa)
   const js = mutacao.aplicar(p.files['script.js'])
+  const assets = mutacao.arte ? mutacao.arte(p.assets) : p.assets
   writeFileSync(
     resolve(dir, 'game.html'),
     buildPreviewDoc({
@@ -114,8 +116,8 @@ async function rodar(
       css: p.files['style.css'],
       js: instrumentCheckScript(js, scope),
       extensionScripts: [gameTwoDRuntime],
-      assets: Object.fromEntries(p.assets.map((a) => [a.name, a.dataUrl])),
-      assetsMeta: assetMetaManifest(p.assets),
+      assets: Object.fromEntries(assets.map((a) => [a.name, a.dataUrl])),
+      assetsMeta: assetMetaManifest(assets),
       runtimeInspection: true,
     }),
   )

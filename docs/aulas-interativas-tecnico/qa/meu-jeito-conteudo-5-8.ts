@@ -17,6 +17,7 @@
  * do valor de antes. Esse gesto vai em captura manual, como o Duplicar no Tiro triplo.
  */
 import { encontrar, montagemPoder } from './construtor-poderes-conteudo'
+import { ANIMACAO_PEDRA } from './meu-jeito-arte'
 import {
   aberturaDoJeito,
   type JeitoAula,
@@ -47,6 +48,21 @@ const FRASE_ANTIGA = `Escrever ${JEITO_GABARITO.fraseOriginal}`
 const FRASE_NOVA = `Escrever ${JEITO_GABARITO.frase}`
 const DESCRICAO_ANTIGA =
   'Nave Contra Asteroides. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 asteroides antes de perder as três vidas. Asteroides que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.'
+
+/** O Expandir das partes de Estúdio: o vídeo já começa expandido, então só aponta o botão. */
+const EXPANDIR_ESTUDIO: [voz: 'instrucao', texto: string, naTela: string] = [
+  'instrucao',
+  'Clique em Expandir, aqui em cima, para o Estúdio ocupar a tela toda.',
+  'apontar o botão no alto do Estúdio, que no vídeo já diz Reduzir [apontar "Reduzir"]',
+]
+/** A dica do campo no fim do bloco (molde de `meu-desenho-conteudo.ts`). */
+const MOSTRAR_O_JOGO: [voz: 'instrucao', texto: string, naTela: string] = [
+  'instrucao',
+  'Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois, faça o mesmo para ele voltar.',
+  'apontar o menu de três pontinhos, sem abrir [apontar "Mais opções"]',
+]
+const PASSO_MOSTRAR_O_JOGO =
+  'Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois de trocar, faça o mesmo para ele voltar.'
 
 const NOME_MANUAL =
   'O nome pedra, no campo vazio depois de chamado, vai em captura manual: clicar no campo, escrever pedra e confirmar (o robô não tem marca para escrever num campo vazio).'
@@ -111,8 +127,17 @@ function aula5(): JeitoAula {
           'clicar em **Levar bem para o fundo** e mostrar a chama no fim da lista **Camadas**',
         ],
         [
+          'conversa',
+          'No celular, a barra de cima não tem esse botão. Abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas.',
+        ],
+        [
           'instrucao',
-          'Se quiser, faça uma chama menor, amarela, dentro da laranja. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.',
+          'Se quiser, faça uma chama menor, amarela, dentro da laranja. Antes de escolher o amarelo, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Assim, a chama laranja continua laranja.',
+          'clicar em **Selecionar** e num lugar vazio do quadro, e mostrar a chama laranja sem a seleção',
+        ],
+        [
+          'instrucao',
+          'Com a Caneta e o amarelo, desenhe a chama menor. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.',
           'desenhar uma chama amarela menor e ajustar a ordem',
         ],
       ],
@@ -122,7 +147,8 @@ function aula5(): JeitoAula {
         'O Pinta abre com a pedra da aula passada. Clique em Expandir.',
         'Clique na Caneta. No Preenchimento, escolha laranja; no Contorno, Sem cor.',
         'Marque os pontos de uma chama com três pontas, saindo de cima da pedra, e feche no ponto do começo.',
-        'Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista.',
+        'Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista. No celular, abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas.',
+        'Se quiser uma chama amarela menor, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Depois escolha o amarelo, desenhe com a Caneta, leve a amarela para o fundo e clique em Uma camada para a frente.',
       ],
       tests: ['A chama aparece atrás da pedra, e a pedra cobre a ponta de baixo da chama.'],
       ferramentas: [
@@ -131,6 +157,7 @@ function aula5(): JeitoAula {
         'Sem cor',
         'Camadas',
         'Levar bem para o fundo',
+        'Selecionar',
         'Uma camada para a frente',
       ],
     }),
@@ -285,12 +312,14 @@ function aula6(): JeitoAula {
           'Tá vendo? A sua nave está aqui, com o selo Seu desenho da aula. Os dois quadros vêm lado a lado, na mesma imagem. Clique em Fechar.',
           '[apontar "minha-nave"] [clicar "Fechar"]',
         ],
+        EXPANDIR_ESTUDIO,
         encontrar('Ao iniciar'),
         [
           'instrucao',
           'Procure o bloco Criar sprite nave. No fim dele está a imagem nave-falcao-azul.',
           '[apontar bloco "Criar sprite nave"]',
         ],
+        MOSTRAR_O_JOGO,
         [
           'instrucao',
           'Clique em nave-falcao-azul e escolha minha-nave. A largura 56 e a altura 64 continuam.',
@@ -310,6 +339,7 @@ function aula6(): JeitoAula {
       steps: [
         'Se quiser ver o desenho, abra o menu de três pontinhos e Imagens, e role até o fim: a minha-nave tem o selo Seu desenho da aula. Clique em Fechar.',
         'Clique em Expandir. Encontre a área Ao iniciar e procure o bloco Criar sprite nave.',
+        PASSO_MOSTRAR_O_JOGO,
         'Clique em nave-falcao-azul e escolha minha-nave. Largura 56 e altura 64 continuam.',
       ],
       tests: [
@@ -408,7 +438,7 @@ function aula6(): JeitoAula {
         ],
         [
           'teste',
-          'Clique em Rodar de novo e aperte Enter. A nave agora é a sua, no tamanho certo, e o motor pulsa. Mova a nave e dispare.',
+          'Clique em Rodar de novo e aperte Enter. A nave agora é a sua, do tamanho da nave de antes, e o motor pulsa. Mova a nave e dispare.',
           '[rodar de novo] [tecla Enter] [segurar tecla ArrowRight por 0,6 s] [tecla Space]',
         ],
         ['pergunta', 'E a minha nave ficou mais fácil de acertar?'],
@@ -448,14 +478,20 @@ function aula7(): JeitoAula {
     aberturaDoJeito({
       title: 'As suas pedras nascem animadas',
       nome: 'As suas pedras nascem animadas',
-      boasVindas: 'Agora são as suas pedras que vão cair no jogo, girando.',
+      boasVindas:
+        'Agora são as suas pedras que vão cair no jogo, animadas, com as crateras e as chamas mexendo.',
       contexto:
         'No jogo pronto, cada pedra que nasce é um desenho do Pinta, com as crateras mudando.',
-      olha: { texto: 'Repare: toda pedra nova já nasce girando.', x: 400, y: 120 },
-      pergunta: 'Cada pedra precisa aprender a girar sozinha?',
+      olha: {
+        texto: 'Repare: toda pedra nova já nasce animada, com as crateras e as chamas mexendo.',
+        x: 400,
+        y: 120,
+      },
+      pergunta: 'Cada pedra precisa aprender a se mexer sozinha?',
       resposta: 'Ela precisa ganhar a animação ao nascer. Você vai ver como nesta aula.',
       convite: 'jogue a versão pronta e olhe as pedras nascendo.',
-      ponte: 'Jogue a versão pronta e olhe as pedras nascendo girando.',
+      ponte:
+        'Jogue a versão pronta e olhe as pedras nascendo animadas, com as crateras e as chamas mexendo.',
       naoFazer: 'Não mostrar os blocos: a descoberta é da criança.',
     }),
     JEITO_EXPERIENCIAS[7].trecho,
@@ -472,6 +508,7 @@ function aula7(): JeitoAula {
           'Agora é a vez das pedras. A sua pedra chegou aos materiais com o nome minha-pedra, em quadros de 64 por 64.',
           '[apontar prévia]',
         ],
+        EXPANDIR_ESTUDIO,
         encontrar('Ao iniciar'),
         [
           'instrucao',
@@ -495,7 +532,7 @@ function aula7(): JeitoAula {
         ],
       ],
       steps: [
-        'Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação).',
+        'Clique em Expandir. Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação).',
         'No nome, escreva folhaPedra. Na imagem, escolha minha-pedra. Nos quadros, troque os dois 32 por 64.',
       ],
       tests: ['O jogo continua igual: a folha da pedra só fica preparada.'],
@@ -532,6 +569,7 @@ function aula7(): JeitoAula {
           'Depois de chamado, escreva pedra. Com um nome, cada pedra que nasce pode ganhar a animação e a caixa logo em seguida.',
           `[apontar bloco "${PEDRA_NASCE}"]`,
         ],
+        MOSTRAR_O_JOGO,
         [
           'instrucao',
           'No fim do bloco, troque asteroide-rocha-lunar por minha-pedra. A largura e a altura continuam 48.',
@@ -549,13 +587,11 @@ function aula7(): JeitoAula {
         ],
       ],
       steps: [
-        'Encontre a área Enquanto estiver rodando e siga até o relógio A cada 1.5 segundos.',
-        'Dentro do Se jogando, no bloco No grupo asteroides criar um sprite: depois de chamado, escreva pedra.',
+        'Em Enquanto estiver rodando, siga até o relógio A cada 1.5 segundos. Dentro do Se jogando, no bloco No grupo asteroides criar um sprite, escreva pedra depois de chamado.',
+        PASSO_MOSTRAR_O_JOGO,
         'No fim do bloco, troque asteroide-rocha-lunar por minha-pedra. Largura e altura continuam 48.',
       ],
-      tests: [
-        'Antes do Enter, nenhuma pedra nasce; na partida, as pedras nascem com o seu desenho, ainda espremidas.',
-      ],
+      tests: ['Só depois do Enter as pedras nascem, com o seu desenho, ainda espremidas.'],
       blockLabels: ['No grupo asteroides criar um sprite chamado pedra com imagem minha-pedra'],
       blockTypes: ['sz_g2d_spawn_image_in_group', 'sz_g2d_every_seconds'],
       conferencia:
@@ -569,8 +605,7 @@ function aula7(): JeitoAula {
       etapa: 'pedra-animada',
       objective:
         'Logo depois de criar a pedra, animar pedra com a folha folhaPedra, do quadro 0 ao 1.',
-      ponte:
-        'Anime cada pedra: logo abaixo do bloco que cria a pedra, Animar sprite pedra com a folha folhaPedra, na animação girando.',
+      ponte: `Anime cada pedra: logo abaixo do bloco que cria a pedra, Animar sprite pedra com a folha folhaPedra, na animação ${ANIMACAO_PEDRA}.`,
       falas: [
         ['conversa', 'Agora cada pedra vai nascer animada.'],
         [
@@ -580,8 +615,8 @@ function aula7(): JeitoAula {
         ],
         [
           'instrucao',
-          'Troque heroi por pedra e andar por folhaPedra. Na animação, escolha girando.',
-          `[trocar "heroi" por "pedra" em "${ANIMAR_NOVO}"] [trocar "andar" por "folhaPedra" em "${ANIMAR_PEDRA}"] [abrir campo "Escolher" em "${ANIMAR_PEDRA}"] [escolher "girando" em "${ANIMAR_PEDRA}"]`,
+          `Troque heroi por pedra e andar por folhaPedra. Na animação, clique em Escolher e escolha ${ANIMACAO_PEDRA}, o nome que veio do Pinta.`,
+          `[trocar "heroi" por "pedra" em "${ANIMAR_NOVO}"] [trocar "andar" por "folhaPedra" em "${ANIMAR_PEDRA}"] [abrir campo "Escolher" em "${ANIMAR_PEDRA}"] [escolher "${ANIMACAO_PEDRA}" em "${ANIMAR_PEDRA}"]`,
         ],
         [
           'descoberta',
@@ -589,16 +624,16 @@ function aula7(): JeitoAula {
         ],
         [
           'teste',
-          'Clique em Rodar de novo e aperte Enter. Cada pedra nasce animada, com as crateras mudando.',
+          'Clique em Rodar de novo e aperte Enter. Cada pedra nasce animada, com as crateras e as chamas mexendo.',
           '[rodar de novo] [tecla Enter] [apontar prévia 400 160]',
         ],
       ],
       steps: [
         'Logo abaixo do bloco que cria a pedra, no mesmo Se jogando: Animar sprite (Jogo 2D → Sprites → Animação).',
-        'Troque heroi por pedra e andar por folhaPedra. Na animação, escolha girando.',
+        `Troque heroi por pedra e andar por folhaPedra. Na animação, escolha ${ANIMACAO_PEDRA}: os quadros ficam do 0 ao 1.`,
       ],
       tests: ['Cada pedra nasce animada, no tamanho de sempre, só depois do Enter.'],
-      blockLabels: ['Animar sprite pedra com a folha folhaPedra na animação girando'],
+      blockLabels: [`Animar sprite pedra com a folha folhaPedra na animação ${ANIMACAO_PEDRA}`],
       blockTypes: ['sz_g2d_animate_sprite'],
       conferencia:
         'logo abaixo do bloco que cria a pedra, no mesmo Se jogando, o Animar sprite pedra usa a folha folhaPedra, do quadro 0 ao 1',
@@ -724,13 +759,13 @@ function aula8(): JeitoAula {
       ],
       steps: [
         'Encontre a área Ao iniciar e procure o bloco Descrever o jogo para leitor de tela.',
-        'Clique no texto e escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga. Tire o nome Nave Contra Asteroides.',
+        'Clique no texto e, no lugar da descrição antiga, da Nave Contra Asteroides, escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga.',
       ],
       tests: ['A descrição fala da sua nave e das suas pedras, com o nome do seu jogo.'],
       blockLabels: ['Descrever o jogo para leitor de tela'],
       blockTypes: ['sz_g2d_set_stage_description'],
       conferencia:
-        'em Ao iniciar, o bloco Descrever o jogo para leitor de tela conta como é o seu jogo, com a nave e as pedras, e não fala mais da Nave Contra Asteroides',
+        'em Ao iniciar, o bloco Descrever o jogo para leitor de tela conta como é o seu jogo, com a nave e as pedras, no lugar da descrição antiga',
       mostrar: 'Descrever o jogo',
       semEfeitoVisivel: true,
     }),
@@ -778,7 +813,7 @@ function aula8(): JeitoAula {
       steps: [
         'Encontre a área Enquanto estiver rodando e siga até Se o estado do jogo é vitoria.',
         'No Escrever do meio, em y 232, troque Boa viagem, comandante! pela sua frase da vitória.',
-        'Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem girando; jogue até um resultado e aperte Enter.',
+        'Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem animadas; jogue até um resultado e aperte Enter.',
       ],
       tests: [
         'A abertura espera o Enter, com zero acertos, três vidas e meta 20.',
@@ -798,7 +833,7 @@ function aula8(): JeitoAula {
         saida: 'Próxima parte',
       },
     }),
-    trechoDoQuiz('Pense na versão publicada'),
+    trechoDoQuiz('Pense na versão publicada', 'Próxima parte'),
     {
       key: 'compartilhar',
       title: 'Mostre o seu jogo, se quiser',
@@ -807,14 +842,14 @@ function aula8(): JeitoAula {
         'Compartilhar o jogo no Mural é uma escolha: publicar e copiar o link, ou concluir sem publicar.',
       ponte:
         'Seu projeto já foi enviado! Se quiser, compartilhe o jogo no Mural e copie o link para mostrar à sua família. Você também pode continuar a jornada sem publicar. Quando terminar, clique em Concluir aula.',
-      text: '[pleased, lively voice] Olha o que você fez: a nave e as pedras são desenhos seus, e o jogo tem o seu nome e a sua frase. [engaging, energetic, conversational voice] O seu projeto já foi enviado na parte anterior. Se quiser compartilhar, clique em Compartilhar no Estúdio. Confira o título e a descrição que aparecem. Clique em Gerar capa e veja se a imagem representa o seu jogo. [confident, clear, unhurried voice] Quando estiver pronto, clique em Publicar. Espere aparecer Seu jogo está no Mural!. Clique em Copiar link de jogar. Você pode pedir ajuda a um adulto para mostrar o link à sua família. [reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, envie a versão nova e compartilhe de novo para o Mural receber a versão nova. [reassuring, encouraging voice] Compartilhar é uma escolha sua. Se preferir, você pode guardar o projeto sem publicar. [upbeat, encouraging voice] Feche a janela quando terminar e clique em Concluir aula. O seu jogo é do seu jeito!',
+      text: '[pleased, lively voice] Olha o que você fez: a nave e as pedras são desenhos seus, e o jogo tem o seu nome e a sua frase. [engaging, energetic, conversational voice] O seu projeto já foi enviado na parte anterior. Se quiser compartilhar, clique em Compartilhar no Estúdio. Confira o título e a descrição que aparecem. Clique em Gerar capa e veja se a imagem representa o seu jogo. [confident, clear, unhurried voice] Quando estiver pronto, clique em Publicar. Espere aparecer Seu jogo está no Mural!. Clique em Copiar link de jogar. Você pode pedir ajuda a um adulto para mostrar o link à sua família. [reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, envie a versão nova à equipe e compartilhe de novo para o Mural receber a versão nova. [reassuring, encouraging voice] Compartilhar é uma escolha sua. Se preferir, você pode guardar o projeto sem publicar. [upbeat, encouraging voice] Feche a janela quando terminar e clique em Concluir aula. O seu jogo é do seu jeito!',
       screen:
         'A parte começa com o Estúdio à vista. No "clique em Compartilhar", abrir a revisão [compartilhar]. No "Confira o título e a descrição", apontar a revisão sem editar dados da criança. No "Clique em Gerar capa", gerar a capa de exemplo [clicar "Gerar capa"]. No "clique em Publicar", mostrar a publicação simulada do palco [clicar "Publicar"]. No "Clique em Copiar link de jogar", copiar o link de demonstração [clicar "Copiar link de jogar"]. No "Feche a janela", fechar [clicar "Fechar"]. No "clique em Concluir aula", concluir [concluir aula].',
       steps: [
         'Opcional: clique em Compartilhar, confira o título e a descrição, gere e confira a capa.',
         'Se quiser publicar, clique em Publicar e espere a confirmação. Copie o link de jogar para mostrar a quem você escolher.',
-        'Mudou o jogo depois? Envie a versão nova e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou.',
-        'Você também pode concluir sem publicar. Feche a janela e clique em Concluir aula.',
+        'Mudou o jogo depois? Envie a versão nova à equipe e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou.',
+        'Quando terminar de compartilhar, feche a janela e clique em Concluir aula. Se preferir não publicar, é só clicar em Concluir aula.',
       ],
       tests: [
         'O projeto já foi enviado na parte anterior; compartilhar não é uma nova entrega nem uma condição para concluir.',

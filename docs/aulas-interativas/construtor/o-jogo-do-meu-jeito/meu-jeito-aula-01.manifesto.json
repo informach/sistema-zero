@@ -30,6 +30,7 @@
     "conferir-guardar",
     "video-fecho-v6",
     "orientacao-entrega-v6",
+    "video-abertura",
     "fala-projeto-teste",
     "video-lista-e-projeto",
     "fala-de-proposito",
@@ -45,15 +46,19 @@
     "fala-fecho",
     "fala-qual-cartao",
     "video-fecho",
-    "quiz-v6"
+    "quiz-v6",
+    "video-material",
+    "video-experiencia",
+    "video-cenario",
+    "video-titulo"
   ],
   "courseSlug": "o-jogo-do-meu-jeito",
   "lessonSlug": "aula-01",
   "title": "Um jogo do seu jeito",
   "blocks": [
     {
-      "key": "video-abertura",
-      "plannedVideo": "Título: Um jogo do seu jeito\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E as regras do jogo mudam quando a nave muda?\",\"falaPersonagem\":\"E as regras do jogo mudam quando a nave muda?\",\"ancoraAntes\":\"no jogo e aperte Enter para começar a partida. Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando.\",\"ancoraDepois\":\"Isso você vai descobrir nesta aula. Agora é a sua vez: jogue a versão pronta e repare na nave e nas pedras. Quando\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-abertura",
+      "plannedVideo": "Título: Um jogo do seu jeito\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-v2-abertura. Substituições kids: [{\"id\":\"video-v2-abertura-K1\",\"clipe\":\"video-v2-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E as regras do jogo mudam quando a nave muda?\",\"falaPersonagem\":\"E as regras do jogo mudam quando a nave muda?\",\"ancoraAntes\":\"partida. Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem animadas, com as crateras e as chamas mexendo.\",\"ancoraDepois\":\"Isso você vai descobrir nesta aula. Agora é a sua vez: jogue a versão pronta e repare na nave e nas pedras. Quando\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-abertura",
@@ -135,7 +140,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O Jogo do Meu Jeito</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
+              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
             },
             "extraFiles": [],
             "assets": [
@@ -324,7 +329,7 @@
                   "frameH": 64,
                   "animations": [
                     {
-                      "name": "girando",
+                      "name": "chamas",
                       "from": 0,
                       "to": 1,
                       "fps": 8,
@@ -367,7 +372,7 @@
                   },
                   {
                     "type": "g2d:setStageDescription",
-                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                   },
                   {
                     "type": "g2d:setBackdrop",
@@ -1297,7 +1302,7 @@
                                 "block": {
                                   "type": "sz_g2d_set_stage_description",
                                   "fields": {
-                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                                   },
                                   "next": {
                                     "block": {
@@ -3048,8 +3053,8 @@
       }
     },
     {
-      "key": "video-material",
-      "plannedVideo": "Título: O seu Passo a passo do projeto\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-material. Gravação pendente."
+      "key": "video-v2-material",
+      "plannedVideo": "Título: O seu Passo a passo do projeto\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-v2-material. Gravação pendente."
     },
     {
       "key": "ponte-material",
@@ -3060,8 +3065,8 @@
       }
     },
     {
-      "key": "video-experiencia",
-      "plannedVideo": "Título: A aparência e a regra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-experiencia. Substituições kids: [{\"id\":\"video-experiencia-K1\",\"clipe\":\"video-experiencia\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu trocar a nave por outra, o jogo fica mais fácil?\",\"falaPersonagem\":\"E se eu trocar a nave por outra, o jogo fica mais fácil?\",\"ancoraAntes\":\"a nave, o cenário e o título são a aparência. A meta de 20 acertos, as três vidas e o relógio das pedras são regras.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-experiencia",
+      "plannedVideo": "Título: A aparência e a regra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-v2-experiencia. Substituições kids: [{\"id\":\"video-v2-experiencia-K1\",\"clipe\":\"video-v2-experiencia\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu trocar a nave por outra, o jogo fica mais fácil?\",\"falaPersonagem\":\"E se eu trocar a nave por outra, o jogo fica mais fácil?\",\"ancoraAntes\":\"a nave, o cenário e o título são a aparência. A meta de 20 acertos, as três vidas e o relógio das pedras são regras.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-experiencia",
@@ -3114,8 +3119,8 @@
       }
     },
     {
-      "key": "video-cenario",
-      "plannedVideo": "Título: O cenário do seu jogo\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-cenario. Substituições kids: [{\"id\":\"video-cenario-K1\",\"clipe\":\"video-cenario\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E as pedras e a nave mudam com o cenário novo?\",\"falaPersonagem\":\"E as pedras e a nave mudam com o cenário novo?\",\"ancoraAntes\":\"Clique no nome do cenário, cenario-aurora, e escolha outro: órbita, nebulosa ou estação. Eu vou escolher a nebulosa.\",\"ancoraDepois\":\"Não mudam. O cenário fica atrás de tudo e não participa das regras: ele só muda o que você vê. Clique no jogo e aperte\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-cenario",
+      "plannedVideo": "Título: O cenário do seu jogo\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-v2-cenario. Substituições kids: [{\"id\":\"video-v2-cenario-K1\",\"clipe\":\"video-v2-cenario\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E as pedras e a nave mudam com o cenário novo?\",\"falaPersonagem\":\"E as pedras e a nave mudam com o cenário novo?\",\"ancoraAntes\":\"Clique no nome do cenário, cenario-aurora, e escolha outro: órbita, nebulosa ou estação. Eu vou escolher a nebulosa.\",\"ancoraDepois\":\"Não mudam. O cenário fica atrás de tudo e não participa das regras: ele só muda o que você vê. Clique no jogo e aperte\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-cenario",
@@ -3126,8 +3131,8 @@
       }
     },
     {
-      "key": "video-titulo",
-      "plannedVideo": "Título: O nome do seu jogo\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-titulo. Substituições kids: [{\"id\":\"video-titulo-K1\",\"clipe\":\"video-titulo\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E o título aparece durante a partida também?\",\"falaPersonagem\":\"E o título aparece durante a partida também?\",\"ancoraAntes\":\"ASTEROIDES. Clique no texto e escreva o nome do seu jogo. Eu vou escrever ROTA DO MEU JEITO, em letras maiúsculas.\",\"ancoraDepois\":\"Não aparece. Ele está dentro de Se o estado do jogo é inicio, então só a tela de início mostra o título. Clique em\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-titulo",
+      "plannedVideo": "Título: O nome do seu jogo\n\nMaster integral da professora. Roteiro: meu-jeito-aula-01.roteiro.md, clipe video-v2-titulo. Substituições kids: [{\"id\":\"video-v2-titulo-K1\",\"clipe\":\"video-v2-titulo\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E o título aparece durante a partida também?\",\"falaPersonagem\":\"E o título aparece durante a partida também?\",\"ancoraAntes\":\"ASTEROIDES. Clique no texto e escreva o nome do seu jogo. Eu vou escrever ROTA DO MEU JEITO, em letras maiúsculas.\",\"ancoraDepois\":\"Não aparece. Ele está dentro de Se o estado do jogo é inicio, então só a tela de início mostra o título. Clique em\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-titulo",
@@ -14170,13 +14175,13 @@
       "title": "Um jogo do seu jeito",
       "intent": "explanation",
       "objective": "Um jogo do seu jeito.",
-      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "blockKeys": ["video-v2-abertura", "ponte-abertura", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": ["video-v2-abertura", "jogo-pronto"]
       }
     },
     {
@@ -14184,13 +14189,13 @@
       "title": "O seu Passo a passo do projeto",
       "intent": "material",
       "objective": "O seu Passo a passo do projeto.",
-      "blockKeys": ["video-material", "ponte-material", "materiais"],
+      "blockKeys": ["video-v2-material", "ponte-material", "materiais"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-material"]
+        "blockIds": ["video-v2-material"]
       }
     },
     {
@@ -14198,13 +14203,13 @@
       "title": "A aparência e a regra",
       "intent": "exploration",
       "objective": "A aparência e a regra.",
-      "blockKeys": ["video-experiencia", "ponte-experiencia", "experiencia"],
+      "blockKeys": ["video-v2-experiencia", "ponte-experiencia", "experiencia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-experiencia", "experiencia"]
+        "blockIds": ["video-v2-experiencia", "experiencia"]
       }
     },
     {
@@ -14212,13 +14217,13 @@
       "title": "O cenário do seu jogo",
       "intent": "application",
       "objective": "O cenário do seu jogo.",
-      "blockKeys": ["video-cenario", "ponte-cenario"],
+      "blockKeys": ["video-v2-cenario", "ponte-cenario"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-cenario"],
+        "blockIds": ["video-v2-cenario"],
         "projectChecks": [
           {
             "id": "cenario-novo",
@@ -14328,13 +14333,13 @@
       "title": "O nome do seu jogo",
       "intent": "delivery",
       "objective": "O nome do seu jogo.",
-      "blockKeys": ["video-titulo", "ponte-titulo", "projeto"],
+      "blockKeys": ["video-v2-titulo", "ponte-titulo", "projeto"],
       "workspaceKey": "projeto",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-titulo", "projeto"],
+        "blockIds": ["video-v2-titulo", "projeto"],
         "projectChecks": [
           {
             "id": "cenario-novo",

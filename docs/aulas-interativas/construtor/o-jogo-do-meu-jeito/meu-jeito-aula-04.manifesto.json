@@ -8,7 +8,9 @@
     "fala-novo-asteroide",
     "video-forma-pedra",
     "fala-forma-pedra",
+    "video-curvas",
     "fala-curvas",
+    "video-crateras",
     "fala-crateras",
     "video-entrega",
     "fala-entrega",
@@ -22,6 +24,7 @@
     "conferir-crateras",
     "video-fecho-v6",
     "orientacao-entrega-v6",
+    "video-abertura",
     "fala-novo-vetor",
     "fala-tamanho-vetor",
     "fala-nome-asteroide",
@@ -41,15 +44,17 @@
     "fala-fecho",
     "fala-qual-desenho",
     "video-fecho",
-    "quiz-v6"
+    "quiz-v6",
+    "video-experiencia",
+    "video-forma"
   ],
   "courseSlug": "o-jogo-do-meu-jeito",
   "lessonSlug": "aula-04",
   "title": "Um asteroide com formas",
   "blocks": [
     {
-      "key": "video-abertura",
-      "plannedVideo": "Título: Um asteroide com formas\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"Por que a pedra não tem quadradinhos como a nave?\",\"falaPersonagem\":\"Por que a pedra não tem quadradinhos como a nave?\",\"ancoraAntes\":\"no jogo e aperte Enter para começar a partida. Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.\",\"ancoraDepois\":\"Porque ela é feita de formas, e não de pixels. Nesta aula você vai entender a diferença. Agora é a sua vez: jogue a\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-abertura",
+      "plannedVideo": "Título: Um asteroide com formas\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-v2-abertura. Substituições kids: [{\"id\":\"video-v2-abertura-K1\",\"clipe\":\"video-v2-abertura\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"Por que a pedra não tem quadradinhos como a nave?\",\"falaPersonagem\":\"Por que a pedra não tem quadradinhos como a nave?\",\"ancoraAntes\":\"no jogo e aperte Enter para começar a partida. Repare nas pedras que caem: a borda delas é lisinha, sem quadradinhos.\",\"ancoraDepois\":\"Porque ela é feita de formas, e não de pixels. Nesta aula você vai entender a diferença. Agora é a sua vez: jogue a\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-abertura",
@@ -131,7 +136,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O Jogo do Meu Jeito</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
+              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
             },
             "extraFiles": [],
             "assets": [
@@ -320,7 +325,7 @@
                   "frameH": 64,
                   "animations": [
                     {
-                      "name": "girando",
+                      "name": "chamas",
                       "from": 0,
                       "to": 1,
                       "fps": 8,
@@ -363,7 +368,7 @@
                   },
                   {
                     "type": "g2d:setStageDescription",
-                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                   },
                   {
                     "type": "g2d:setBackdrop",
@@ -1293,7 +1298,7 @@
                                 "block": {
                                   "type": "sz_g2d_set_stage_description",
                                   "fields": {
-                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                                   },
                                   "next": {
                                     "block": {
@@ -3044,15 +3049,15 @@
       }
     },
     {
-      "key": "video-experiencia",
-      "plannedVideo": "Título: Formas de vetor\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-experiencia. Substituições kids: [{\"id\":\"video-experiencia-K1\",\"clipe\":\"video-experiencia\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se o caminho ficar aberto, a pedra fica com cor por dentro?\",\"falaPersonagem\":\"E se o caminho ficar aberto, a pedra fica com cor por dentro?\",\"ancoraAntes\":\"pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-experiencia",
+      "plannedVideo": "Título: Formas de vetor\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-v2-experiencia. Substituições kids: [{\"id\":\"video-v2-experiencia-K1\",\"clipe\":\"video-v2-experiencia\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se o caminho ficar aberto, a pedra perde a cor de dentro?\",\"falaPersonagem\":\"E se o caminho ficar aberto, a pedra perde a cor de dentro?\",\"ancoraAntes\":\"pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-experiencia",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Investigue os pontos, as curvas, as duas cores e a pedra ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte."
+        "text": "Sua vez! Investigue os pontos suaves, o caminho aberto, as duas cores e a pedra ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em Próxima parte."
       }
     },
     {
@@ -3062,10 +3067,10 @@
         "required": true,
         "title": "Formas de vetor",
         "semPerguntaFinal": true,
-        "instructions": "Compare a pedra com curvas e com cantos, com o caminho aberto e fechado, com as duas cores e em tamanhos diferentes. O Zappy te mostra o que testar, e você pode repetir quando quiser.",
+        "instructions": "Compare a pedra com pontos suaves e com cantos, com o caminho aberto e fechado, com as duas cores e em tamanhos diferentes. O Zappy te mostra o que testar, e você pode repetir quando quiser.",
         "hints": [
-          "Transforme um ponto em curva: o canto ficou pontudo ou arredondado?",
-          "Abra o caminho e compare a cor de dentro com o caminho fechado.",
+          "Deixe um ponto suave: o canto ficou pontudo ou arredondado?",
+          "Abra o caminho e olhe a borda: a linha do contorno ainda dá a volta inteira? E a cor de dentro?",
           "Aumente a pedra e olhe a borda: ela ficou em degraus ou continuou lisa?"
         ],
         "activity": {
@@ -3077,16 +3082,16 @@
             "goals": ["curve-rounds", "open-no-fill", "fill-vs-stroke", "vector-scales-smooth"],
             "goalCopy": {
               "curve-rounds": {
-                "label": "Uma curva arredonda o canto",
-                "pedido": "Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+                "label": "Um ponto suave arredonda o canto",
+                "pedido": "Escolha um ponto e clique em Ponto suave. Compare com o canto de antes."
               },
               "open-no-fill": {
-                "label": "Caminho aberto não tem cor de dentro",
-                "pedido": "Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+                "label": "Fechar o caminho é o que fecha o contorno",
+                "pedido": "Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro."
               },
               "fill-vs-stroke": {
                 "label": "Preenchimento é dentro, contorno é a borda",
-                "pedido": "Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+                "pedido": "Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
               },
               "vector-scales-smooth": {
                 "label": "Ampliado, o vetor continua liso",
@@ -3098,8 +3103,8 @@
       }
     },
     {
-      "key": "video-forma",
-      "plannedVideo": "Título: A forma da pedra com a Caneta\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-forma. Substituições kids: [{\"id\":\"video-forma-K1\",\"clipe\":\"video-forma\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se eu clicar longe do começo?\",\"falaPersonagem\":\"E se eu clicar longe do começo?\",\"ancoraAntes\":\"para as chamas da próxima aula. Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.\",\"ancoraDepois\":\"Aí a Caneta marca mais um ponto. Para fechar, o clique precisa cair em cima do ponto do começo. Se alguma coisa saiu\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-forma",
+      "plannedVideo": "Título: A forma da pedra com a Caneta\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-v2-forma. Substituições kids: [{\"id\":\"video-v2-forma-K1\",\"clipe\":\"video-v2-forma\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se eu clicar longe do começo?\",\"falaPersonagem\":\"E se eu clicar longe do começo?\",\"ancoraAntes\":\"para as chamas da próxima aula. Para fechar, clique de novo no ponto do começo. A forma fecha e ganha a cor de dentro.\",\"ancoraDepois\":\"Aí a Caneta marca mais um ponto. Para fechar, o clique precisa cair em cima do ponto do começo. Se alguma coisa saiu\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-forma",
@@ -3110,20 +3115,20 @@
       }
     },
     {
-      "key": "video-curvas",
-      "plannedVideo": "Título: Curvas na pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-curvas. Substituições kids: [{\"id\":\"video-curvas-K1\",\"clipe\":\"video-curvas\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se eu puxar demais?\",\"falaPersonagem\":\"E se eu puxar demais?\",\"ancoraAntes\":\"todos. Uma pedra com algumas pontas fica mais natural. Para mudar a forma, arraste um ponto para fora ou para dentro.\",\"ancoraDepois\":\"Arraste o ponto de volta, ou clique em Desfazer. No vetor, dá para ajustar quantas vezes quiser. Se o quadro ficar\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-curvas",
+      "plannedVideo": "Título: Curvas na pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-v2-curvas. Substituições kids: [{\"id\":\"video-v2-curvas-K1\",\"clipe\":\"video-v2-curvas\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E se eu puxar demais?\",\"falaPersonagem\":\"E se eu puxar demais?\",\"ancoraAntes\":\"todos. Uma pedra com algumas pontas fica mais natural. Para mudar a forma, arraste um ponto para fora ou para dentro.\",\"ancoraDepois\":\"Arraste o ponto de volta, ou clique em Desfazer. No vetor, dá para ajustar quantas vezes quiser. Se o quadro ficar\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-curvas",
       "content": {
         "kind": "dialogue",
         "pose": "speaking",
-        "text": "Sua vez! Com Editar os pontos, escolha alguns pontos da pedra e clique em Transformar em curva; arraste pontos para mudar a forma. Quando gostar, clique em Reduzir e em Próxima parte."
+        "text": "Sua vez! Com Editar os pontos, escolha alguns pontos da pedra e clique em Ponto suave; arraste pontos para mudar a forma. Quando gostar, clique em Reduzir e em Próxima parte."
       }
     },
     {
-      "key": "video-crateras",
-      "plannedVideo": "Título: As crateras da pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-crateras. Substituições kids: [{\"id\":\"video-crateras-K1\",\"clipe\":\"video-crateras\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E a cratera precisa de contorno?\",\"falaPersonagem\":\"E a cratera precisa de contorno?\",\"ancoraAntes\":\"para o Pinta ocupar a tela toda. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.\",\"ancoraDepois\":\"Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro. Desenhe três crateras de\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-crateras",
+      "plannedVideo": "Título: As crateras da pedra\n\nMaster integral da professora. Roteiro: meu-jeito-aula-04.roteiro.md, clipe video-v2-crateras. Substituições kids: [{\"id\":\"video-v2-crateras-K1\",\"clipe\":\"video-v2-crateras\",\"personagem\":\"Dedé\",\"falaPrincipal\":\"E a cratera precisa de contorno?\",\"falaPersonagem\":\"E a cratera precisa de contorno?\",\"ancoraAntes\":\"Assim, a cor nova não pinta a pedra. Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.\",\"ancoraDepois\":\"Não precisa. Clique no Contorno e escolha Sem cor: a cratera fica só com a cor de dentro. Desenhe três crateras de\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-crateras",
@@ -3154,11 +3159,11 @@
             "choices": [
               {
                 "id": "a",
-                "label": "A pedra continua cinza por dentro."
+                "label": "Só a linha do contorno, sem a cor de dentro."
               },
               {
                 "id": "b",
-                "label": "Só a linha do contorno, sem a cor de dentro."
+                "label": "A pedra continua cinza por dentro, mas a linha do contorno não passa mais entre o ponto 6 e o ponto 1."
               },
               {
                 "id": "c",
@@ -3166,7 +3171,7 @@
               }
             ],
             "correctChoiceIds": ["b"],
-            "explanation": "A cor de dentro só existe numa forma fechada. Com o caminho aberto, sobra a linha do contorno; fechando de novo, o cinza volta."
+            "explanation": "Abrir o caminho tira só o trecho da borda que fechava a forma. A cor de dentro continua, e a linha do contorno fica aberta entre o ponto 6 e o ponto 1. Fechar o caminho é o que fecha o contorno de novo."
           },
           {
             "id": "sem-contorno",
@@ -3249,7 +3254,7 @@
           "animations": [
             {
               "id": "3e17e170-0000-4000-8000-00000000b001",
-              "name": "girando",
+              "name": "chamas",
               "fps": 8,
               "loop": true,
               "frames": [[], []]
@@ -3267,13 +3272,13 @@
       "title": "Um asteroide com formas",
       "intent": "explanation",
       "objective": "Um asteroide com formas.",
-      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "blockKeys": ["video-v2-abertura", "ponte-abertura", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": ["video-v2-abertura", "jogo-pronto"]
       }
     },
     {
@@ -3281,13 +3286,13 @@
       "title": "Formas de vetor",
       "intent": "exploration",
       "objective": "Formas de vetor.",
-      "blockKeys": ["video-experiencia", "ponte-experiencia", "experiencia"],
+      "blockKeys": ["video-v2-experiencia", "ponte-experiencia", "experiencia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-experiencia", "experiencia"]
+        "blockIds": ["video-v2-experiencia", "experiencia"]
       }
     },
     {
@@ -3295,13 +3300,13 @@
       "title": "A forma da pedra com a Caneta",
       "intent": "application",
       "objective": "A forma da pedra com a Caneta.",
-      "blockKeys": ["video-forma", "ponte-forma"],
+      "blockKeys": ["video-v2-forma", "ponte-forma"],
       "workspaceKey": "desenho",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-forma"]
+        "blockIds": ["video-v2-forma"]
       }
     },
     {
@@ -3309,13 +3314,13 @@
       "title": "Curvas na pedra",
       "intent": "application",
       "objective": "Curvas na pedra.",
-      "blockKeys": ["video-curvas", "ponte-curvas"],
+      "blockKeys": ["video-v2-curvas", "ponte-curvas"],
       "workspaceKey": "desenho",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-curvas"]
+        "blockIds": ["video-v2-curvas"]
       }
     },
     {
@@ -3323,13 +3328,13 @@
       "title": "As crateras da pedra",
       "intent": "delivery",
       "objective": "As crateras da pedra.",
-      "blockKeys": ["video-crateras", "ponte-crateras", "desenho"],
+      "blockKeys": ["video-v2-crateras", "ponte-crateras", "desenho"],
       "workspaceKey": "desenho",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-crateras", "desenho"],
+        "blockIds": ["video-v2-crateras", "desenho"],
         "submissionUpToDate": true
       }
     },

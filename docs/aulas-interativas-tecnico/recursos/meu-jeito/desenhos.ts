@@ -104,7 +104,7 @@ const CRATERA = '#5a4b6e'
 
 /**
  * O contorno da pedra, no dialeto que a Caneta e o Editar os pontos usam (M, L, C e Z absolutos):
- * pontos ligados por linhas, e alguns cantos arredondados (as curvas de Transformar em curva).
+ * pontos ligados por linhas, e alguns cantos arredondados (os cantos que o Ponto suave arredonda).
  */
 function contornoDaPedra(): string {
   type P = [number, number]

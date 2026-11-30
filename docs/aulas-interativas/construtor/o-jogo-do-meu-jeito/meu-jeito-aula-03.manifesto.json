@@ -4,6 +4,7 @@
     "video-quadros",
     "fala-quadros",
     "experiencia-quadros",
+    "video-primeiro-fogo",
     "fala-primeiro-fogo",
     "video-fantasma",
     "fala-fantasma",
@@ -25,27 +26,31 @@
     "conferir-nome-voando",
     "video-fecho-v6",
     "orientacao-entrega-v6",
+    "video-abertura",
     "video-livrinho",
     "fala-fogo-base",
     "fala-espaco-para-crescer",
     "video-fogo-base",
     "fala-duplicar-quadro",
     "fala-mover-a-ponta",
+    "video-segundo-quadro",
     "fala-nome-voando",
     "fala-conferencia-final",
     "video-nome-voando",
     "fala-previa-e-galeria",
     "fala-mesma-nave",
     "video-fecho",
-    "quiz-v6"
+    "quiz-v6",
+    "video-experiencia",
+    "video-ritmo"
   ],
   "courseSlug": "o-jogo-do-meu-jeito",
   "lessonSlug": "aula-03",
   "title": "O motor que pulsa",
   "blocks": [
     {
-      "key": "video-abertura",
-      "plannedVideo": "Título: O motor que pulsa\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-abertura. Substituições kids: [{\"id\":\"video-abertura-K1\",\"clipe\":\"video-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Como um desenho parado consegue se mexer?\",\"falaPersonagem\":\"Como um desenho parado consegue se mexer?\",\"ancoraAntes\":\"parar. Clique no jogo e aperte Enter para começar a partida. Olha o fogo do motor aqui embaixo: ele cresce e diminui.\",\"ancoraDepois\":\"Com dois desenhos quase iguais, trocando bem rápido. Você vai ver como. Agora é a sua vez: jogue a versão pronta e olhe\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-abertura",
+      "plannedVideo": "Título: O motor que pulsa\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-v2-abertura. Substituições kids: [{\"id\":\"video-v2-abertura-K1\",\"clipe\":\"video-v2-abertura\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"Como um desenho parado consegue se mexer?\",\"falaPersonagem\":\"Como um desenho parado consegue se mexer?\",\"ancoraAntes\":\"parar. Clique no jogo e aperte Enter para começar a partida. Olha o fogo do motor aqui embaixo: ele cresce e diminui.\",\"ancoraDepois\":\"Com dois desenhos quase iguais, trocando bem rápido. Você vai ver como. Agora é a sua vez: jogue a versão pronta e olhe\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-abertura",
@@ -127,7 +132,7 @@
             "files": {
               "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>O Jogo do Meu Jeito</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
               "style.css": "",
-              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
+              "script.js": "SZGame2D.onStart(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZGame2D.restart());\n  // Ao iniciar\n  SZGame2D.setupStage(800, 480, \"#07152b\");\n  SZGame2D.fitScreen(100);\n  SZGame2D.setStageDescription(\"Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início.\");\n  SZGame2D.setBackdrop(\"cenario-nebulosa\");\n  const nave = SZGame2D.createSprite({ x: 372, y: 396, w: 56, h: 64, image: \"minha-nave\" });\n  SZGame2D.setHitboxScale(nave, 75);\n  const folhaNave = SZGame2D.loadSpriteSheet(\"minha-nave\", 32, 32);\n  SZGame2D.setAnimation(nave, folhaNave, 0, 1, 8);\n  const folhaPedra = SZGame2D.loadSpriteSheet(\"minha-pedra\", 64, 64);\n  const painelMensagem = SZGame2D.createSprite({ x: 48, y: 140, w: 704, h: 176, color: \"#0c1a34\" });\n  const tiros = SZGame2D.createGroup();\n  const asteroides = SZGame2D.createGroup();\n  let pontos = 0;\n  let meta = 20;\n  SZGame2D.setHealth(nave, 3);\n  SZGame2D.setScene(\"inicio\");\n  // Quando acontecer\n  SZGame2D.onKey(\"Enter\", () => {\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.setScene(\"jogando\");\n    } else {\n      if (SZGame2D.sceneIs(\"vitoria\")) {\n        SZGame2D.restart();\n      } else {\n        if (SZGame2D.sceneIs(\"derrota\")) {\n          SZGame2D.restart();\n        }\n      }\n    }\n  }, \"eventoDeTecla\");\n  SZGame2D.onKey(\"Space\", () => {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.spawn(tiros, { x: SZGame2D.centerX(nave) - 5, y: SZGame2D.spriteY(nave) - 24, w: 10, h: 28, image: \"laser-ciano\", vx: 0, vy: -7 });\n      SZGame2D.playFx(\"shoot\");\n    }\n  }, \"eventoDeTecla_2\");\n  // Enquanto estiver rodando\n  // O jogo roda 60 passos por segundo: cada volta desenha um \"quadro\" do filme.\n  SZGame2D.gameLoop(function update() {\n    if (SZGame2D.sceneIs(\"jogando\")) {\n      SZGame2D.arrowsX(nave, 5);\n      SZGame2D.clampToScreen(nave, ctx);\n      SZGame2D.updateGroup(tiros);\n      SZGame2D.updateGroup(asteroides);\n      SZGame2D.pruneOffscreen(ctx, tiros, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.pruneOffscreen(ctx, asteroides, 40, (foraDaTela) => {\n\n      });\n      SZGame2D.overlapGroups(tiros, asteroides, (tiro, asteroide) => {\n        SZGame2D.removeFromGroup(tiros, tiro);\n        SZGame2D.removeFromGroup(asteroides, asteroide);\n        SZGame2D.explodeSprite(asteroide, \"#ffce69\");\n        SZGame2D.playFx(\"explosion\");\n        pontos = pontos + 1;\n      });\n      SZGame2D.overlapSpriteGroup(() => nave, asteroides, (atingiuNave) => {\n        SZGame2D.removeFromGroup(asteroides, atingiuNave);\n        SZGame2D.explodeSprite(atingiuNave, \"#ff956c\");\n        SZGame2D.damageSprite(nave, 1, 60);\n        SZGame2D.playFx(\"hit\");\n      });\n      if (SZGame2D.healthDepleted(nave)) {\n        SZGame2D.setScene(\"derrota\");\n      } else {\n        if (pontos >= meta) {\n          SZGame2D.setScene(\"vitoria\");\n        }\n      }\n    }\n    SZGame2D.clear();\n    SZGame2D.drawGroup(ctx, asteroides);\n    SZGame2D.drawGroup(ctx, tiros);\n    SZGame2D.drawSprite(ctx, nave);\n    SZGame2D.drawScore(ctx, \"Acertos:\", pontos, 22, 32, \"#f3f8ff\", 23);\n    SZGame2D.drawScore(ctx, \"Meta:\", meta, 650, 32, \"#c9eaff\", 21);\n    SZGame2D.drawSpriteHealth(ctx, nave, \"hearts\", 22, 52, 21, \"#ff9bae\");\n    SZGame2D.drawBar(ctx, pontos, meta, 280, 23, 240, 11, \"#65dfcf\");\n    SZGame2D.drawLabel(ctx, \"SETAS: mover   ESPAÇO: disparar\", 400, 60, \"#ffffff\", 15, \"center\");\n    if (SZGame2D.sceneIs(\"inicio\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA DO MEU JEITO\", 400, 182, \"#e0f5ff\", 29, \"center\");\n      SZGame2D.drawLabel(ctx, \"Abra a rota: acerte \" + meta + \" asteroides.\", 400, 220, \"#d1e5f3\", 21, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie para proteger suas três vidas.\", 400, 252, \"#c4d7eb\", 19, \"center\");\n      SZGame2D.drawLabel(ctx, \"Aperte ENTER para começar\", 400, 290, \"#7ce9da\", 21, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"vitoria\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"ROTA LIBERADA!\", 400, 187, \"#8cf1cb\", 32, \"center\");\n      SZGame2D.drawLabel(ctx, \"Voei com a minha nave do meu jeito!\", 400, 232, \"#f2f9ff\", 24, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n    if (SZGame2D.sceneIs(\"derrota\")) {\n      SZGame2D.drawSprite(ctx, painelMensagem);\n      SZGame2D.drawLabel(ctx, \"VAMOS TENTAR OUTRA VEZ?\", 400, 187, \"#ffd19d\", 27, \"center\");\n      SZGame2D.drawLabel(ctx, \"Desvie dos asteroides e encontre sua rota.\", 400, 232, \"#f2f9ff\", 20, \"center\");\n      SZGame2D.drawLabel(ctx, \"ENTER para voltar ao início\", 400, 283, \"#b5d4ef\", 20, \"center\");\n    }\n  }, \"quadroDoJogo\");\n  SZGame2D.gameLoop(function __szPeriodicLoop() {\n    if (SZGame2D.everySeconds(\"cada\", 1.5)) {\n      if (SZGame2D.sceneIs(\"jogando\")) {\n        const pedra = SZGame2D.spawn(asteroides, { x: SZGame2D.randomBetween(24, 728), y: -52, w: 48, h: 48, image: \"minha-pedra\", vx: 0, vy: 2 });\n        SZGame2D.setAnimation(pedra, folhaPedra, 0, 1, 8);\n        SZGame2D.setHitboxScale(pedra, 100);\n      }\n    }\n  });\n}, \"__sz-project\");\n"
             },
             "extraFiles": [],
             "assets": [
@@ -316,7 +321,7 @@
                   "frameH": 64,
                   "animations": [
                     {
-                      "name": "girando",
+                      "name": "chamas",
                       "from": 0,
                       "to": 1,
                       "fps": 8,
@@ -359,7 +364,7 @@
                   },
                   {
                     "type": "g2d:setStageDescription",
-                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                    "description": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                   },
                   {
                     "type": "g2d:setBackdrop",
@@ -1289,7 +1294,7 @@
                                 "block": {
                                   "type": "sz_g2d_set_stage_description",
                                   "fields": {
-                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, girando. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
+                                    "DESCRIPTION": "Rota do Meu Jeito. A nave que eu desenhei voa entre as pedras que eu desenhei, animadas, com as crateras e as chamas mexendo. Enter começa. Setas esquerda e direita movem a nave. Cada aperto de Espaço dispara um laser. Acerte 20 pedras antes de perder as três vidas. Pedras que passam sem bater não tiram vida. Enter, depois do resultado, volta ao início."
                                   },
                                   "next": {
                                     "block": {
@@ -3040,8 +3045,8 @@
       }
     },
     {
-      "key": "video-experiencia",
-      "plannedVideo": "Título: Os quadros da animação\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-experiencia. Substituições kids: [{\"id\":\"video-experiencia-K1\",\"clipe\":\"video-experiencia\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se os dois quadros forem iguaizinhos?\",\"falaPersonagem\":\"E se os dois quadros forem iguaizinhos?\",\"ancoraAntes\":\"a nave vai ter dois quadros: num, o fogo do motor é curto; no outro, mais comprido. Passando os dois, o motor pulsa.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-experiencia",
+      "plannedVideo": "Título: Os quadros da animação\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-v2-experiencia. Substituições kids: [{\"id\":\"video-v2-experiencia-K1\",\"clipe\":\"video-v2-experiencia\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se os dois quadros forem iguaizinhos?\",\"falaPersonagem\":\"E se os dois quadros forem iguaizinhos?\",\"ancoraAntes\":\"a nave vai ter dois quadros: num, o fogo do motor é curto; no outro, mais comprido. Passando os dois, o motor pulsa.\",\"ancoraDepois\":\"Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-experiencia",
@@ -3094,8 +3099,8 @@
       }
     },
     {
-      "key": "video-primeiro-fogo",
-      "plannedVideo": "Título: O fogo do quadro 1\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-primeiro-fogo. Substituições kids: [{\"id\":\"video-primeiro-fogo-K1\",\"clipe\":\"video-primeiro-fogo\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"O fogo pode usar as quatro linhas?\",\"falaPersonagem\":\"O fogo pode usar as quatro linhas?\",\"ancoraAntes\":\"embaixo do motor, com duas linhas de altura. Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro.\",\"ancoraDepois\":\"Neste quadro, não. O fogo curto usa duas linhas, e o comprido, do quadro 2, vai usar as quatro. É essa diferença que\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-primeiro-fogo",
+      "plannedVideo": "Título: O fogo do quadro 1\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-v2-primeiro-fogo. Substituições kids: [{\"id\":\"video-v2-primeiro-fogo-K1\",\"clipe\":\"video-v2-primeiro-fogo\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"O fogo pode usar as quatro linhas?\",\"falaPersonagem\":\"O fogo pode usar as quatro linhas?\",\"ancoraAntes\":\"embaixo do motor, com duas linhas de altura. Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro.\",\"ancoraDepois\":\"Neste quadro, não. O fogo curto usa duas linhas, e o comprido, do quadro 2, vai usar as quatro. É essa diferença que\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-primeiro-fogo",
@@ -3106,8 +3111,8 @@
       }
     },
     {
-      "key": "video-segundo-quadro",
-      "plannedVideo": "Título: O quadro 2 com o Fantasma\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-segundo-quadro. Substituições kids: [{\"id\":\"video-segundo-quadro-K1\",\"clipe\":\"video-segundo-quadro\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu mexer na nave inteira no quadro 2?\",\"falaPersonagem\":\"E se eu mexer na nave inteira no quadro 2?\",\"ancoraAntes\":\"por baixo. Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave.\",\"ancoraDepois\":\"Aí a nave pula de um lado para o outro e parece tremer. Mude só o fogo. Se alguma coisa saiu diferente do que você\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-segundo-quadro",
+      "plannedVideo": "Título: O quadro 2 com o Fantasma\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-v2-segundo-quadro. Substituições kids: [{\"id\":\"video-v2-segundo-quadro-K1\",\"clipe\":\"video-v2-segundo-quadro\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E se eu mexer na nave inteira no quadro 2?\",\"falaPersonagem\":\"E se eu mexer na nave inteira no quadro 2?\",\"ancoraAntes\":\"por baixo. Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave.\",\"ancoraDepois\":\"Aí a nave pula de um lado para o outro e parece tremer. Mude só o fogo. Se alguma coisa saiu diferente do que você\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-segundo-quadro",
@@ -3118,8 +3123,8 @@
       }
     },
     {
-      "key": "video-ritmo",
-      "plannedVideo": "Título: O ritmo do motor\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-ritmo. Substituições kids: [{\"id\":\"video-ritmo-K1\",\"clipe\":\"video-ritmo\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E quando a minha nave vai para o jogo?\",\"falaPersonagem\":\"E quando a minha nave vai para o jogo?\",\"ancoraAntes\":\"mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo.\",\"ancoraDepois\":\"Na Aula 6. Quando você envia o desenho, ele fica guardado com o nome minha-nave, e o jogo vai buscar lá. Se alguma\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
+      "key": "video-v2-ritmo",
+      "plannedVideo": "Título: O ritmo do motor\n\nMaster integral da professora. Roteiro: meu-jeito-aula-03.roteiro.md, clipe video-v2-ritmo. Substituições kids: [{\"id\":\"video-v2-ritmo-K1\",\"clipe\":\"video-v2-ritmo\",\"personagem\":\"Debinha\",\"falaPrincipal\":\"E quando a minha nave vai para o jogo?\",\"falaPersonagem\":\"E quando a minha nave vai para o jogo?\",\"ancoraAntes\":\"mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo.\",\"ancoraDepois\":\"Na Aula 6. Quando você envia o desenho, ele fica guardado com o nome minha-nave, e o jogo vai buscar lá. Se alguma\",\"ocorrencia\":1,\"tags\":[\"[curious]\"]}]. Gravação pendente."
     },
     {
       "key": "ponte-ritmo",
@@ -3372,13 +3377,13 @@
       "title": "O motor que pulsa",
       "intent": "explanation",
       "objective": "O motor que pulsa.",
-      "blockKeys": ["video-abertura", "ponte-abertura", "jogo-pronto"],
+      "blockKeys": ["video-v2-abertura", "ponte-abertura", "jogo-pronto"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-abertura", "jogo-pronto"]
+        "blockIds": ["video-v2-abertura", "jogo-pronto"]
       }
     },
     {
@@ -3386,13 +3391,13 @@
       "title": "Os quadros da animação",
       "intent": "exploration",
       "objective": "Os quadros da animação.",
-      "blockKeys": ["video-experiencia", "ponte-experiencia", "experiencia"],
+      "blockKeys": ["video-v2-experiencia", "ponte-experiencia", "experiencia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-experiencia", "experiencia"]
+        "blockIds": ["video-v2-experiencia", "experiencia"]
       }
     },
     {
@@ -3400,13 +3405,13 @@
       "title": "O fogo do quadro 1",
       "intent": "application",
       "objective": "O fogo do quadro 1.",
-      "blockKeys": ["video-primeiro-fogo", "ponte-primeiro-fogo"],
+      "blockKeys": ["video-v2-primeiro-fogo", "ponte-primeiro-fogo"],
       "workspaceKey": "desenho",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-primeiro-fogo"]
+        "blockIds": ["video-v2-primeiro-fogo"]
       }
     },
     {
@@ -3414,13 +3419,13 @@
       "title": "O quadro 2 com o Fantasma",
       "intent": "application",
       "objective": "O quadro 2 com o Fantasma.",
-      "blockKeys": ["video-segundo-quadro", "ponte-segundo-quadro"],
+      "blockKeys": ["video-v2-segundo-quadro", "ponte-segundo-quadro"],
       "workspaceKey": "desenho",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-segundo-quadro"]
+        "blockIds": ["video-v2-segundo-quadro"]
       }
     },
     {
@@ -3428,13 +3433,13 @@
       "title": "O ritmo do motor",
       "intent": "delivery",
       "objective": "O ritmo do motor.",
-      "blockKeys": ["video-ritmo", "ponte-ritmo", "desenho"],
+      "blockKeys": ["video-v2-ritmo", "ponte-ritmo", "desenho"],
       "workspaceKey": "desenho",
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-ritmo", "desenho"],
+        "blockIds": ["video-v2-ritmo", "desenho"],
         "submissionUpToDate": true
       }
     },

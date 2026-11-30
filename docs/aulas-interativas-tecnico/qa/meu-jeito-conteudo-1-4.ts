@@ -15,7 +15,8 @@
  * Os rótulos são os da tela, conferidos no código em 29/11/2026: Estúdio (`blockCatalog*.ts` e
  * `palette.ts` do game-2d) e Pinta (`core/copy.ts`: Lápis, Borracha, Balde de tinta, Linha,
  * Retângulo, Conta-gotas, Espelho lado a lado, Selecionar e mover; no vetor, Selecionar, Editar os
- * pontos, Caneta, Círculo, Polígono, Ajustar, Preenchimento, Contorno, Sem cor, Transformar em curva;
+ * pontos, Caneta, Círculo, Polígono, Ajustar, Preenchimento, Contorno, Sem cor, Ponto suave (a ação de
+ * Editar os pontos que arredonda o canto, `makeSmooth`; o Transformar em curva só mostra as alças);
  * a faixa Spritesheet com Apagar quadro, Duplicar quadro e Fantasma do quadro anterior; a Prévia com
  * Reproduzir e Configurações da animação, Velocidade).
  */
@@ -51,7 +52,8 @@ function aula1(): JeitoAula {
       contexto:
         'Este é o jogo pronto, do jeito que ele vai ficar no fim das oito aulas: a nave e as pedras foram desenhadas no Pinta.',
       olha: {
-        texto: 'Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem girando.',
+        texto:
+          'Olha a nave aqui embaixo: o motor dela pulsa, e as pedras caem animadas, com as crateras e as chamas mexendo.',
         x: 400,
         y: 428,
       },
@@ -647,7 +649,7 @@ function aula4(): JeitoAula {
     montagemPinta({
       key: 'curvas',
       title: 'Curvas na pedra',
-      objective: 'Arredondar alguns cantos da pedra com Editar os pontos e Transformar em curva.',
+      objective: 'Arredondar alguns cantos da pedra com Editar os pontos e Ponto suave.',
       inicio: 'A parte começa com a pedra de cantos retos, desenhada na parte anterior.',
       falas: [
         [
@@ -663,13 +665,13 @@ function aula4(): JeitoAula {
         ],
         [
           'instrucao',
-          'Clique num ponto e, na barra de cima, clique em Transformar em curva. O canto vira uma curva.',
-          'escolher um ponto e clicar em **Transformar em curva**',
+          'Clique num ponto e, na barra de cima, clique em Ponto suave. O canto vira uma curva.',
+          'escolher um ponto e clicar em **Ponto suave**, na barra de cima',
         ],
         [
           'instrucao',
           'Faça o mesmo em alguns pontos, mas não em todos. Uma pedra com algumas pontas fica mais natural.',
-          'transformar mais três pontos em curva',
+          'deixar mais três pontos suaves',
         ],
         [
           'instrucao',
@@ -688,14 +690,14 @@ function aula4(): JeitoAula {
         ],
       ],
       ponte:
-        'Com Editar os pontos, escolha alguns pontos da pedra e clique em Transformar em curva; arraste pontos para mudar a forma.',
+        'Com Editar os pontos, escolha alguns pontos da pedra e clique em Ponto suave; arraste pontos para mudar a forma.',
       steps: [
         'Clique em Editar os pontos e clique na pedra.',
-        'Escolha um ponto e clique em Transformar em curva, na barra de cima. Faça o mesmo em alguns pontos, não em todos.',
+        'Escolha um ponto e clique em Ponto suave, na barra de cima. Faça o mesmo em alguns pontos, não em todos.',
         'Arraste pontos para fora ou para dentro para mudar a forma. Se o quadro ficar grande demais, clique em Ajustar.',
       ],
       tests: ['A pedra tem curvas e algumas pontas, e continua fechada, com a cor de dentro.'],
-      ferramentas: ['Editar os pontos', 'Transformar em curva', 'Ajustar'],
+      ferramentas: ['Editar os pontos', 'Ponto suave', 'Ajustar'],
     }),
     montagemPinta({
       key: 'crateras',
@@ -710,6 +712,11 @@ function aula4(): JeitoAula {
           'apontar o meio da pedra',
         ],
         EXPANDIR,
+        [
+          'instrucao',
+          'Antes de escolher a cor, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Assim, a cor nova não pinta a pedra.',
+          'clicar em **Selecionar** e num lugar vazio do quadro, e mostrar a pedra sem a seleção',
+        ],
         [
           'instrucao',
           'Clique no Círculo e escolha, no Preenchimento, um tom mais escuro da cor da pedra.',
@@ -733,23 +740,24 @@ function aula4(): JeitoAula {
         ],
         [
           'instrucao',
-          'Se quiser, use o Polígono para fazer uma lasca pontuda na borda da pedra.',
-          'clicar em **Polígono** e desenhar uma lasca na borda',
+          'Se quiser, faça uma lasca pontuda na borda da pedra com a Caneta: marque três pontos e feche no ponto do começo.',
+          'clicar em **Caneta** e marcar uma lasca de três pontos na borda, fechando no ponto do começo',
         ],
       ],
       ponte:
         'Com o Círculo, num tom mais escuro e o Contorno em Sem cor, desenhe três crateras dentro da pedra.',
       steps: [
+        'Clique em Selecionar e num lugar vazio do quadro para soltar a seleção.',
         'Clique no Círculo e escolha, no Preenchimento, um tom mais escuro. No Contorno, escolha Sem cor.',
         'Desenhe três crateras de tamanhos diferentes dentro da pedra.',
-        'Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com o Polígono.',
+        'Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com a Caneta: três pontos, fechando no ponto do começo.',
         'Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar.',
       ],
       tests: [
         'A pedra tem três crateras escuras, sem contorno, e a parte de cima do quadro continua livre.',
         'Aparece a mensagem Desenho enviado!',
       ],
-      ferramentas: ['Círculo', 'Contorno', 'Sem cor', 'Selecionar', 'Polígono'],
+      ferramentas: ['Selecionar', 'Círculo', 'Contorno', 'Sem cor', 'Caneta'],
       entrega: {
         reconhecimento: 'Pronto, a sua pedra de vetor está desenhada!',
         depois:

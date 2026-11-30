@@ -308,8 +308,8 @@
     "largura": 977,
     "altura": 450,
     "caixas": {
-      "curva": {
-        "x": 13.7,
+      "suave": {
+        "x": 24.2,
         "y": 5.6,
         "w": 4.1,
         "h": 8.9
@@ -322,7 +322,7 @@
       }
     }
   },
-  "botao-transformar-curva.png": {
+  "botao-ponto-suave.png": {
     "largura": 44,
     "altura": 44,
     "caixas": {}

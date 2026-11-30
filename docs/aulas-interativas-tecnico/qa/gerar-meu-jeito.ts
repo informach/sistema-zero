@@ -41,7 +41,7 @@ import { falaDaParte, itensDosMateriais, videoPlanejado } from './faisca-comum'
 import { formatarJson } from './formatar-json'
 import { derivadosDeVoz } from './gerar-falas-elevenlabs'
 import { gravarArquivo } from './gravar-arquivo'
-import { VAGA_NAVE, VAGA_PEDRA } from './meu-jeito-arte'
+import { ANIMACAO_NAVE, ANIMACAO_PEDRA, VAGA_NAVE, VAGA_PEDRA } from './meu-jeito-arte'
 import { jeitoAulas1a4 } from './meu-jeito-conteudo-1-4'
 import { jeitoAulas5a8 } from './meu-jeito-conteudo-5-8'
 import {
@@ -81,6 +81,18 @@ import {
 
 export const PASTA_MEU_JEITO = resolve(PASTA_CURSOS, 'construtor/o-jogo-do-meu-jeito')
 export const ARQUIVO_DA_AULA = (slug: string) => `meu-jeito-${slug}`
+
+/**
+ * A chave do vídeo de uma parte: `video-v2-<parte>`. As chaves `video-<parte>` são do curso antigo
+ * (e da primeira versão desta reescrita): a importação herda o `videoId` de um bloco de vídeo com a
+ * mesma chave (`learning-import.service.ts`), e um vídeo antigo do Vimeo apareceria no lugar do
+ * vídeo novo. Com a chave nova, as antigas saem pelo `retireBlockKeys` (`meu-jeito-legado.json`).
+ */
+export const PREFIXO_DO_VIDEO = 'video-v2-'
+export const chaveDoVideo = (parte: string) => `${PREFIXO_DO_VIDEO}${parte}`
+/** A fala de uma parte com o clipe na chave nova do vídeo (o `falaDaParte` usa `video-<key>`). */
+export const falaDoJeito = (t: JeitoTrecho, aula: number) =>
+  falaDaParte({ ...t, key: chaveDoVideo(t.key).slice('video-'.length) }, aula)
 
 /** As oito aulas, na ordem. */
 export function jeitoAulas(): JeitoAula[] {
@@ -271,11 +283,12 @@ export function manifestoDoJeito(aula: JeitoAula, paleta = paletaDoJeito()) {
     const keys: string[] = []
     const required: string[] = []
     if (t.kind !== 'quiz') {
-      keys.push(`video-${t.key}`)
-      required.push(`video-${t.key}`)
+      const video = chaveDoVideo(t.key)
+      keys.push(video)
+      required.push(video)
       blocks.push({
-        key: `video-${t.key}`,
-        plannedVideo: videoPlanejado(t.title, roteiro, falaDaParte(t, n - 1)),
+        key: video,
+        plannedVideo: videoPlanejado(t.title, roteiro, falaDoJeito(t, n - 1)),
       })
     }
     keys.push(`ponte-${t.key}`)
@@ -519,7 +532,7 @@ export function roteiroDoJeito(aula: JeitoAula, manifesto: ReturnType<typeof man
     script +=
       t.kind === 'quiz'
         ? `## Parte ${i + 1}. ${t.title}\n\nQuiz sem vídeo: escolha, cena da previsão, explicação e nova tentativa. Resposta corrigida pelo servidor.\n\n`
-        : `## Parte ${i + 1}. ${t.title}\n\n${renderizarClipe(falaDaParte(t, aula.numero - 1), t.screen)}\n${
+        : `## Parte ${i + 1}. ${t.title}\n\n${renderizarClipe(falaDoJeito(t, aula.numero - 1), t.screen)}\n${
             t.kind === 'experience'
               ? '**Falas dentro da experiência:** exportadas em `zappy-etapas.json`. A orientação sugere comparações pelo estado observado; os controles permanecem livres.\n\n'
               : ''
@@ -559,7 +572,7 @@ export function passoAPassoDoJeito(aulas: JeitoAula[]): string {
     })
     .join(
       '\n\n',
-    )}\n\n## Entregas\n\nNas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em Reduzir, em Enviar meu desenho e confirme em Enviar. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em Verificar projeto, corrija o que faltar e, quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em Concluir aula.\n`
+    )}\n\n## Entregas\n\nNas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em Reduzir, em Enviar meu desenho e confirme em Enviar. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em Verificar projeto, corrija o que faltar e, quando aparecer Objetivo cumprido!, clique em Enviar meu projeto e confirme em Enviar. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em Concluir aula. Na Aula 8, o quiz termina na Próxima parte: o compartilhar, opcional, vem antes do Concluir aula.\n`
 }
 
 /** Título, descrições, módulos e aulas, para o cadastro (`modulos.md`). */
@@ -606,7 +619,7 @@ function readmeDoJeito(aulas: JeitoAula[]): string {
     })
     .join(
       '\n',
-    )}\n\n## O curso\n\n- **Aula 1:** cenário e título trocados (a aparência muda, as regras ficam).\n- **Aulas 2 e 3** (Pinta, pixel 32, cadeia \`${CADEIA_DA_NAVE}\`): a nave com o espelho, o balde e a luz; o fogo do motor em dois quadros, na animação \`voando\`. A Aula 3 preenche a vaga \`${VAGA_NAVE}\`.\n- **Aulas 4 e 5** (Pinta, vetor 64, cadeia \`${CADEIA_DA_PEDRA}\`): a pedra com a Caneta e as curvas; as chamas atrás (Camadas) e as crateras em dois quadros, na animação \`girando\`. A Aula 5 preenche a vaga \`${VAGA_PEDRA}\`.\n- **Aula 6:** a imagem da nave, a folha de quadros de 32 por 32 e a animação; a caixa de 75% fica.\n- **Aula 7:** a folha da pedra de 64 por 64, a pedra com nome e imagem, a animação ao nascer e a caixa de 100%.\n- **Aula 8:** a descrição do jogo, a partida inteira (com as regressões completas) e o compartilhar opcional.\n\nCada aula tem a abertura com o jogo pronto, uma experiência com cena nova (exploração livre com o Zappy), as montagens, uma entrega e o quiz de previsão (três perguntas com cena e uma sem). Debinha nas aulas ímpares, Dedé nas pares.\n\n## Gravação\n\nO palco não desenha no Pinta: as partes do Pinta são gravadas à mão, com o Na tela em prosa. Escrever no campo vazio do nome (Aula 7, \`pedra\` depois de chamado) e jogar até um resultado (Aula 8) também vão em captura manual. Envie de verdade os desenhos das Aulas 3 e 5 antes de gravar as Aulas 6 a 8.\n\n## Regerar\n\n\`\`\`sh\nbun docs/aulas-interativas-tecnico/qa/gerar-meu-jeito.ts\nbun test docs/aulas-interativas-tecnico/qa/meu-jeito.test.ts docs/aulas-interativas-tecnico/qa/meu-jeito-projeto.test.ts\nSZ_CHECK_CHROMIUM=<chromium> bun docs/aulas-interativas-tecnico/qa/meu-jeito-objetivos-navegador.ts\n\`\`\`\n\n## Importar e publicar\n\n⚠️ **Antes de importar:** o members, o Kids e o Admin precisam estar com as oito cenas de experiência e as 24 cenas de previsão \`jeito-*\` no ar.\n\nImportar cada manifesto na sua aula (\`aula-01\` a \`aula-08\`), no modo preservar, e publicar em ordem, da 1 à 8: a conferência das vagas de arte lê as aulas publicadas, e publicar a Aula 6 antes da 3 é recusado. Quem estava no meio do curso antigo perde as entregas da galeria como requisito (avisar). Anexar o PDF do caderno na Parte 2 da Aula 1.\n`
+    )}\n\n## O curso\n\n- **Aula 1:** cenário e título trocados (a aparência muda, as regras ficam).\n- **Aulas 2 e 3** (Pinta, pixel 32, cadeia \`${CADEIA_DA_NAVE}\`): a nave com o espelho, o balde e a luz; o fogo do motor em dois quadros, na animação \`${ANIMACAO_NAVE}\`. A Aula 3 preenche a vaga \`${VAGA_NAVE}\`.\n- **Aulas 4 e 5** (Pinta, vetor 64, cadeia \`${CADEIA_DA_PEDRA}\`): a pedra com a Caneta e as curvas; as chamas atrás (Camadas) e as crateras em dois quadros, na animação \`${ANIMACAO_PEDRA}\`. A Aula 5 preenche a vaga \`${VAGA_PEDRA}\`.\n- **Aula 6:** a imagem da nave, a folha de quadros de 32 por 32 e a animação; a caixa de 75% fica.\n- **Aula 7:** a folha da pedra de 64 por 64, a pedra com nome e imagem, a animação ao nascer e a caixa de 100%.\n- **Aula 8:** a descrição do jogo, a partida inteira (com as regressões completas) e o compartilhar opcional.\n\nCada aula tem a abertura com o jogo pronto, uma experiência com cena nova (exploração livre com o Zappy), as montagens, uma entrega e o quiz de previsão (três perguntas com cena e uma sem). Debinha nas aulas ímpares, Dedé nas pares.\n\n## Gravação\n\nO palco não desenha no Pinta: as partes do Pinta são gravadas à mão, com o Na tela em prosa. Escrever no campo vazio do nome (Aula 7, \`pedra\` depois de chamado) e jogar até um resultado (Aula 8) também vão em captura manual. Envie de verdade os desenhos das Aulas 3 e 5 antes de gravar as Aulas 6 a 8.\n\n## Regerar\n\n\`\`\`sh\nbun docs/aulas-interativas-tecnico/qa/gerar-meu-jeito.ts\nbun test docs/aulas-interativas-tecnico/qa/meu-jeito.test.ts docs/aulas-interativas-tecnico/qa/meu-jeito-projeto.test.ts\nSZ_CHECK_CHROMIUM=<chromium> bun docs/aulas-interativas-tecnico/qa/meu-jeito-objetivos-navegador.ts\n\`\`\`\n\n## Importar e publicar\n\n⚠️ **Antes de importar:** o members, o Kids e o Admin precisam estar com as oito cenas de experiência e as 24 cenas de previsão \`jeito-*\` no ar.\n\nImportar cada manifesto na sua aula (\`aula-01\` a \`aula-08\`), no modo preservar, e publicar em ordem, da 1 à 8: a conferência das vagas de arte lê as aulas publicadas, e publicar a Aula 6 antes da 3 é recusado. Quem estava no meio do curso antigo perde as entregas da galeria como requisito (avisar). Anexar o PDF do caderno na Parte 2 da Aula 1.\n`
 }
 
 // ---------------------------------------------------------------------------------------------

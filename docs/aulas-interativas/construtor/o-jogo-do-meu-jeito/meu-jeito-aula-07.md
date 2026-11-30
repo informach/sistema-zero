@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 7 de 8 · Estúdio (bloco `pr
 As suas pedras nascem animadas.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ As suas pedras nascem animadas.
 Pedras que nascem animadas.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -29,12 +29,13 @@ Pedras que nascem animadas.
 A folha de quadros da pedra.
 
 - Intenção: application.
-- Blocos: video-folha-pedra, ponte-folha-pedra.
+- Blocos: video-v2-folha-pedra, ponte-folha-pedra.
 - Espaço de trabalho: projeto.
-- Conclusão: video-folha-pedra.
+- Conclusão: video-v2-folha-pedra.
 
 - Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
 - No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- O desenho da pedra chega ao jogo com os dois quadros.
 - No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.
 
 ## Parte 4. A sua pedra no relógio
@@ -42,13 +43,14 @@ A folha de quadros da pedra.
 A sua pedra no relógio.
 
 - Intenção: application.
-- Blocos: video-trocar-pedra, ponte-trocar-pedra.
+- Blocos: video-v2-trocar-pedra, ponte-trocar-pedra.
 - Espaço de trabalho: projeto.
-- Conclusão: video-trocar-pedra.
+- Conclusão: video-v2-trocar-pedra.
 
 - Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
 - No relógio de 1,5 segundo, crie cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
 - No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- O desenho da pedra chega ao jogo com os dois quadros.
 - Durante a partida, o relógio cria uma pedra.
 - Antes de Enter, nenhuma pedra nasce.
 
@@ -57,14 +59,15 @@ A sua pedra no relógio.
 A pedra nasce animada.
 
 - Intenção: application.
-- Blocos: video-animar-pedra, ponte-animar-pedra.
+- Blocos: video-v2-animar-pedra, ponte-animar-pedra.
 - Espaço de trabalho: projeto.
-- Conclusão: video-animar-pedra.
+- Conclusão: video-v2-animar-pedra.
 
 - Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
 - No relógio de 1,5 segundo, crie cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
-- Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.
+- Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1 (ou mais).
 - No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- O desenho da pedra chega ao jogo com os dois quadros.
 - Durante a partida, o relógio cria uma pedra.
 - Antes de Enter, nenhuma pedra nasce.
 
@@ -73,17 +76,18 @@ A pedra nasce animada.
 A caixa da pedra.
 
 - Intenção: delivery.
-- Blocos: video-caixa-pedra, ponte-caixa-pedra, projeto.
+- Blocos: video-v2-caixa-pedra, ponte-caixa-pedra, projeto.
 - Espaço de trabalho: projeto.
-- Conclusão: video-caixa-pedra, projeto; envio atualizado.
+- Conclusão: video-v2-caixa-pedra, projeto; envio atualizado.
 
 - Carregue a folha folhaPedra da imagem minha-pedra, com quadros de 64 por 64.
 - No relógio de 1,5 segundo, crie cada pedra com o nome pedra e a imagem minha-pedra, em 48 por 48.
-- Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1.
+- Logo depois de criar a pedra, anime pedra com folhaPedra, do quadro 0 ao 1 (ou mais).
 - Dê a cada pedra a área de colisão de 100%.
-- Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1.
+- Depois de carregar a folha, anime a nave com folhaNave, do quadro 0 ao 1 (ou mais).
 - Conserve a área de colisão de 75% da nave.
 - No jogo, a folha folhaPedra usa minha-pedra com quadros de 64.
+- O desenho da pedra chega ao jogo com os dois quadros.
 - Durante a partida, o relógio cria uma pedra.
 - Antes de Enter, nenhuma pedra nasce.
 - No jogo, a nave anima com a folha do seu desenho e conserva a caixa de 75%.

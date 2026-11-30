@@ -44,7 +44,11 @@
 
 [engaging, energetic, conversational voice] Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima. Ela desce para o fim da lista, e a pedra passa a cobrir a chama.
 
-[confident, clear, unhurried voice] Se quiser, faça uma chama menor, amarela, dentro da laranja. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.
+[engaging, energetic, conversational voice] No celular, a barra de cima não tem esse botão. Abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas.
+
+[confident, clear, unhurried voice] Se quiser, faça uma chama menor, amarela, dentro da laranja. Antes de escolher o amarelo, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Assim, a chama laranja continua laranja.
+
+[confident, clear, unhurried voice] Com a Caneta e o amarelo, desenhe a chama menor. Leve a amarela para o fundo também e, depois, um passo para a frente, com Uma camada para a frente.
 
 [reassuring, encouraging voice] Se alguma coisa saiu diferente do que você queria, clique em Desfazer, no alto do Pinta, e tente de novo.
 

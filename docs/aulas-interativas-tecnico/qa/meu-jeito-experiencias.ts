@@ -18,6 +18,7 @@
  */
 import { SCENE_IDS, type SceneId } from '../../../packages/core/src/learning/scene'
 import { SCENE_MODELS } from '../../../packages/core/src/learning/scene/catalog'
+import { ANIMACAO_PEDRA } from './meu-jeito-arte'
 import type { JeitoNumero, JeitoTrecho } from './meu-jeito-editorial'
 import { experienciaDoJeito, FECHO_DA_INSTRUCAO } from './meu-jeito-editorial'
 
@@ -202,12 +203,12 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
     metas: ['curve-rounds', 'open-no-fill', 'fill-vs-stroke', 'vector-scales-smooth'],
     goalCopy: {
       'curve-rounds': copia(
-        'Uma curva arredonda o canto',
-        'Transforme um ponto da pedra em curva e compare com o canto de antes.',
+        'Um ponto suave arredonda o canto',
+        'Deixe um ponto da pedra suave e compare com o canto de antes.',
       ),
       'open-no-fill': copia(
-        'Caminho aberto não tem cor de dentro',
-        'Abra o caminho da pedra e observe a cor de dentro.',
+        'Fechar o caminho é o que fecha o contorno',
+        'Abra o caminho da pedra e observe a borda e a cor de dentro. Depois feche de novo e compare.',
       ),
       'fill-vs-stroke': copia(
         'Preenchimento é dentro, contorno é a borda',
@@ -219,19 +220,19 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       ),
     },
     titulo: 'Formas de vetor',
-    instrucao: `Compare a pedra com curvas e com cantos, com o caminho aberto e fechado, com as duas cores e em tamanhos diferentes. ${FECHO_DA_INSTRUCAO}`,
+    instrucao: `Compare a pedra com pontos suaves e com cantos, com o caminho aberto e fechado, com as duas cores e em tamanhos diferentes. ${FECHO_DA_INSTRUCAO}`,
     pistas: [
-      'Transforme um ponto em curva: o canto ficou pontudo ou arredondado?',
-      'Abra o caminho e compare a cor de dentro com o caminho fechado.',
+      'Deixe um ponto suave: o canto ficou pontudo ou arredondado?',
+      'Abra o caminho e olhe a borda: a linha do contorno ainda dá a volta inteira? E a cor de dentro?',
       'Aumente a pedra e olhe a borda: ela ficou em degraus ou continuou lisa?',
     ],
     ideia:
-      'No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Uma curva arredonda o canto, um caminho aberto não tem cor de dentro, o preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.',
+      'No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Um ponto suave arredonda o canto. Fechar o caminho é o que fecha o contorno: com o caminho aberto, a cor de dentro continua, mas a linha da borda não dá a volta inteira. O preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.',
     trecho: experienciaDoJeito({
       title: 'Formas de vetor',
       ideia: [
         'A pedra vai ser desenhada em vetor. No vetor, o desenho é feito de formas: cada forma tem pontos, e o computador liga esses pontos com linhas ou curvas.',
-        'Cada forma tem duas cores: o preenchimento, a cor de dentro, e o contorno, a cor da borda. E o caminho precisa estar fechado para ter cor de dentro.',
+        'Cada forma tem duas cores: o preenchimento, a cor de dentro, e o contorno, a cor da borda. E fechar o caminho é o que fecha o contorno: com o caminho aberto, a linha da borda não dá a volta inteira.',
       ],
       analogia: {
         texto:
@@ -243,9 +244,9 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       },
       noJogo:
         'No seu jogo, a pedra é desenhada num quadro de 64 por 64. No jogo, ela aparece com 48 por 48, e o vetor continua com a borda lisinha.',
-      pergunta: 'E se o caminho ficar aberto, a pedra fica com cor por dentro?',
-      investigar: 'os pontos, as curvas, as duas cores e a pedra ampliada',
-      recado: 'os pontos, as curvas, as duas cores e a pedra ampliada',
+      pergunta: 'E se o caminho ficar aberto, a pedra perde a cor de dentro?',
+      investigar: 'os pontos suaves, o caminho aberto, as duas cores e a pedra ampliada',
+      recado: 'os pontos suaves, o caminho aberto, as duas cores e a pedra ampliada',
       cena: 'com a pedra de seis pontos, cinza e de contorno escuro, sem nenhum ponto escolhido',
     }),
   },
@@ -366,8 +367,8 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
         'Mude só o relógio de nascer, deixe passar 6 segundos e conte as pedras.',
       ),
       'anim-clock-speed': copia(
-        'A velocidade da animação muda o giro',
-        'Mude só a velocidade da animação e observe o giro das pedras.',
+        'A velocidade da animação muda o ritmo das crateras e das chamas',
+        'Mude só a velocidade da animação e observe as crateras e as chamas mexendo.',
       ),
       'each-rock-animated': copia(
         'Cada pedra precisa ganhar a animação',
@@ -381,8 +382,8 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
     titulo: 'Pedras que nascem animadas',
     instrucao: `Compare os dois relógios, as pedras com e sem animação e a caixa de cada pedra. ${FECHO_DA_INSTRUCAO}`,
     pistas: [
-      'Mude só o relógio de nascer e deixe passar 6 segundos: as pedras giram mais rápido ou nascem mais vezes?',
-      'Mude só a velocidade da animação, deixe passar 6 segundos e compare o giro.',
+      'Mude só o relógio de nascer e deixe passar 6 segundos: as chamas mexem mais rápido ou nascem mais pedras?',
+      'Mude só a velocidade da animação, deixe passar 6 segundos e compare as crateras e as chamas mexendo.',
       'Mostre a caixa de colisão: a caixa de 100% cobre a pedra inteira?',
     ],
     ideia:
@@ -395,15 +396,15 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       ],
       analogia: {
         texto:
-          'Sabe uma fábrica de brinquedos? A esteira decide quando sai um brinquedo novo, e cada brinquedo que sai já ganha a sua corda para girar.',
+          'Sabe uma fábrica de brinquedos? A esteira decide quando sai um brinquedo novo, e cada brinquedo que sai já ganha a sua corda para se mexer.',
         de: 'Sabe uma fábrica de brinquedos',
-        ate: 'a sua corda para girar',
-        desenho: 'o Zappy numa fábrica, com piões saindo da esteira e girando',
-        edicao: 'o Zappy e a fábrica de piões',
+        ate: 'a sua corda para se mexer',
+        desenho:
+          'o Zappy numa fábrica, com bonequinhos de corda saindo da esteira e já mexendo os braços',
+        edicao: 'o Zappy e a fábrica de bonecos de corda',
       },
-      noJogo:
-        'No seu jogo, cada pedra nasce com o nome pedra, ganha a animação girando e a caixa de 100 por cento, do tamanho da pedra inteira.',
-      pergunta: 'E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?',
+      noJogo: `No seu jogo, cada pedra nasce com o nome pedra e ganha a animação ${ANIMACAO_PEDRA}, com as crateras e as chamas mexendo, e a caixa de 100 por cento, do tamanho da pedra inteira.`,
+      pergunta: 'E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?',
       investigar: 'os dois relógios, a animação de cada pedra e a caixa da pedra',
       recado: 'os dois relógios, a animação de cada pedra e a caixa da pedra',
       cena: 'com a folha minha-pedra e o jogo ainda sem nenhuma pedra',
@@ -422,8 +423,8 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
         'Com o jogo publicado, mude o projeto e compare com o Mural.',
       ),
       'republish-updates': copia(
-        'Publicar de novo atualiza o Mural',
-        'Publique de novo e compare o projeto com o Mural.',
+        'Enviar a versão nova e compartilhar de novo atualiza o Mural',
+        'Envie a versão nova à equipe, compartilhe de novo e compare o projeto com o Mural.',
       ),
       'full-test-path': copia(
         'A partida inteira mostra se tudo funciona junto',
@@ -431,19 +432,19 @@ export const JEITO_EXPERIENCIAS: Record<JeitoNumero, ExperienciaDoJeito> = {
       ),
     },
     titulo: 'A versão publicada',
-    instrucao: `Compare o projeto com o Mural ao mudar o jogo e ao publicar de novo, e teste a partida inteira. ${FECHO_DA_INSTRUCAO}`,
+    instrucao: `Compare o projeto com o Mural ao mudar o jogo e ao compartilhar a versão nova, e teste a partida inteira. ${FECHO_DA_INSTRUCAO}`,
     pistas: [
       'Com o jogo publicado, mude o projeto: o Mural mudou junto?',
-      'Publique de novo e compare o projeto com o Mural.',
+      'Envie a versão nova, compartilhe de novo e compare o projeto com o Mural.',
       'Teste a abertura, a partida, o resultado e o recomeço, em ordem.',
     ],
     ideia:
-      'Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; só publicar de novo atualiza a cópia. Por isso, vale testar a partida inteira antes de publicar.',
+      'Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; para atualizar a cópia, envie a versão nova à equipe e compartilhe de novo. Por isso, vale testar a partida inteira antes de publicar.',
     trecho: experienciaDoJeito({
       title: 'A versão publicada',
       ideia: [
         'Quando você publica o jogo no Mural, o Mural guarda uma cópia do jogo daquele instante, como uma foto.',
-        'Se você muda o projeto, a cópia do Mural continua a antiga, até você publicar de novo.',
+        'Se você muda o projeto, a cópia do Mural continua a antiga, até você enviar a versão nova à equipe e compartilhar de novo.',
       ],
       analogia: {
         texto:
