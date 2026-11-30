@@ -73,3 +73,13 @@ A revisão corrigiu o tratamento do horário fracionário sem fuso para manter S
 Evidência: 560 testes da suíte Payments, 264 SQL opcionais pulados, 1.797 assertivas e typecheck completo. Sete testes específicos de parser também passaram sob `TZ=UTC`. Dois testes com clientes HTTP reais e fetch controlado verificaram os três GETs, recusa de ID/método e ausência de POST de criação. Não são chamadas à Efí real nem homologação completa da cadeia.
 
 A documentação oficial informa que consultar o token já confirma seu recebimento. O código atual não persiste o token antes dessa consulta; por isso o restante da etapa exige fila durável por geração, em vez de supor reentrega externa. O cancelamento atual já mantém o pedido pendente quando não existe ID externo; não foi substituído por cancelamento local fictício.
+
+## Etapa 5, associação de identidade revisada isoladamente
+
+`RecoverProviderCreationService` usa apenas `ProviderCreationReader`, sem capacidade de POST. Confere fonte/execução já iniciada, identidade local, provedor, valor, moeda, método, referência e, na assinatura, plano e periodicidade originais. Releitura e CAS preservam a associação concorrente. Fonte PREPARED ou legado sem execução não são convertidos em criação presumida. Um pagamento de ciclo não é associado pelo caminho avulso.
+
+O serviço somente confirma o vínculo e conserva PENDING, sem PAID, ativação ou contador de ciclos. Resposta inválida recebe motivo tipado de conferência; indisponibilidade é propagada para nova leitura, e leitura vencida exige nova consulta. Não depende de contato, preço atual de catálogo ou primeiro/último elemento do histórico.
+
+Revisão: 17 testes de aplicação, 103 assertivas, incluindo os três métodos, campos divergentes, ausência de envio, resposta vencida e estorno concorrente. Um mutante retirando a comparação do valor foi recusado pelos três casos; a guarda foi restaurada e os 17 passaram. PostgreSQL real: 16 testes, 78 assertivas no arquivo de criação. Duas conexões leem fora de locks de rede, somente uma associa e a outra reconhece o vínculo; o estado permanece PENDING, sem evento pago ou nova versão financeira.
+
+Este checkpoint não conclui a etapa B: reserva prévia do txid nos produtores, recuperação pelos handlers, confirmação estrita do primeiro ciclo, fila de notificações e diagnóstico ainda serão ligados. A configuração de observações no fake é explícita; a prova SQL é de identidade/atomicidade, sem usar uma matrícula de teste como autorização real.

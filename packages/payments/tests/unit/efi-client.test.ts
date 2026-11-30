@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { ProviderCreationEvidenceError } from '../../src/domain/ports/provider-creation-observation'
 import { EfiClient } from '../../src/infrastructure/gateways/efi/efi.client'
 import { EfiGatewayError } from '../../src/infrastructure/gateways/efi/efi.errors'
 import { EfiPaymentGateway } from '../../src/infrastructure/gateways/efi/efi.gateway'
@@ -118,17 +119,17 @@ test('creation reader refuses a foreign method and missing response identity', a
   const gateway = new EfiPaymentGateway(pixClient(), creationCobrancasClient())
   await expect(
     gateway.observeCreatedCharge({ method: 'BOLETO', id: '391' }),
-  ).rejects.toBeInstanceOf(EfiGatewayError)
+  ).rejects.toBeInstanceOf(ProviderCreationEvidenceError)
   omitId = true
   await expect(
     gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '391' }),
-  ).rejects.toBeInstanceOf(EfiGatewayError)
+  ).rejects.toBeInstanceOf(ProviderCreationEvidenceError)
   const before = calls.length
   await expect(
     gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '../other' }),
-  ).rejects.toBeInstanceOf(EfiGatewayError)
+  ).rejects.toBeInstanceOf(ProviderCreationEvidenceError)
   await expect(gateway.observeCreatedSubscription('81/../391')).rejects.toBeInstanceOf(
-    EfiGatewayError,
+    ProviderCreationEvidenceError,
   )
   expect(calls.length).toBe(before)
   expect(

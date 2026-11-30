@@ -2,7 +2,7 @@ import type {
   CreatedChargeObservation,
   CreatedSubscriptionObservation,
 } from '../../../domain/ports/provider-creation-observation'
-import { EfiGatewayError } from './efi.errors'
+import { ProviderCreationEvidenceError } from '../../../domain/ports/provider-creation-observation'
 import {
   mapCardStatus,
   mapCobrancasStatus,
@@ -28,7 +28,7 @@ const chargeStatuses = new Set([
 ])
 
 function invalid(): never {
-  throw new EfiGatewayError('Observação de criação no provedor inválida ou sem prova suficiente')
+  throw new ProviderCreationEvidenceError()
 }
 function object(value: unknown): ObjectValue {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return invalid()

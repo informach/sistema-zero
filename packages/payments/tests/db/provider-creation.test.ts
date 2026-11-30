@@ -6,6 +6,7 @@ import type { CreateSubscriptionCommand } from '../../src/application/create-sub
 import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
 import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
+import { RecoverProviderCreationService } from '../../src/application/recover-provider-creation/recover-provider-creation.service'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
@@ -561,5 +562,80 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect(observation.snapshot.facts.captures).toHaveLength(1)
     expect(observation.snapshot.facts.captures[0]?.ledgerConfirmed).toBe(true)
     expect(observation.snapshot.facts.captures[0]?.paymentId).toBe(view.firstPayment?.id)
+  })
+
+  test('two recovery readers bind one identity outside network locks, without paid events or financial versions', async () => {
+    const otherPayments = new DrizzlePaymentRepository(other.db)
+    const gateway = new FakePixGateway()
+    let entered = 0
+    let bothEntered!: () => void, release!: () => void
+    const reading = new Promise<void>((resolve) => {
+      bothEntered = resolve
+    })
+    const finish = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const card = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(2700),
+      method: PaymentMethod.creditCard({
+        token: 'transient',
+        brand: 'visa',
+        last4: '4242',
+        installments: 1,
+      }),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    card.prepareProviderCreation('SYNC', 'original-card')
+    await payments.save(card)
+    const prepared = await payments.findById(card.id)
+    if (!prepared) throw new Error('Missing card')
+    prepared.startProviderCreation(crypto.randomUUID(), new Date())
+    await payments.save(prepared)
+    gateway.observeCreatedCharge = async () => {
+      entered++
+      if (entered === 2) bothEntered()
+      await finish
+      return {
+        providerPaymentId: '391',
+        localReference: card.id,
+        method: 'CREDIT_CARD',
+        currency: 'BRL',
+        amountInCents: 2700n,
+        status: 'PAID',
+        paidAt: new Date(),
+      }
+    }
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const source = { kind: 'payment' as const, id: card.id }
+    const before = await journal.observe(source, 'funnel')
+    const input = { kind: 'COBRANCAS' as const, chargeId: '391', localReference: card.id }
+    const results = [
+      new RecoverProviderCreationService(payments, subscriptions, gateway).recoverCharge(input),
+      new RecoverProviderCreationService(
+        otherPayments,
+        new DrizzleSubscriptionRepository(other.db),
+        gateway,
+      ).recoverCharge(input),
+    ]
+    await reading
+    try {
+      await other.sql.begin(async (tx) => {
+        await tx`select id from payments.payments where id = ${card.id} for update nowait`
+      })
+    } finally {
+      release()
+    }
+    const outcomes = await Promise.all(results)
+    expect(outcomes.filter((result) => result.kind === 'BOUND')).toHaveLength(1)
+    expect(outcomes.filter((result) => result.kind === 'ALREADY_BOUND')).toHaveLength(1)
+    const actual = await payments.findById(card.id)
+    expect(actual?.providerPaymentId).toBe('391')
+    expect(actual?.status).toBe('PENDING')
+    expect(actual?.paidAt).toBeNull()
+    expect((await journal.observe(source, 'funnel')).reference).toEqual(before.reference)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(events?.n).toBe(0)
   })
 })

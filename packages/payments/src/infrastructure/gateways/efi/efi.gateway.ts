@@ -25,6 +25,7 @@ import type {
   CreatedChargeObservation,
   CreatedSubscriptionObservation,
 } from '../../../domain/ports/provider-creation-observation'
+import { ProviderCreationEvidenceError } from '../../../domain/ports/provider-creation-observation'
 import { SubscriptionActivationRejectedError } from '../../../domain/subscription/activation-rejected.error'
 import type { Money } from '../../../domain/value-objects/money'
 import type { EfiClient } from './efi.client'
@@ -108,25 +109,26 @@ export class EfiPaymentGateway implements PaymentGateway {
         !['PIX', 'BOLETO', 'CREDIT_CARD'].includes(input.method) ||
         !(input.method === 'PIX' ? /^[a-zA-Z0-9]{26,35}$/ : /^[1-9]\d{0,63}$/).test(input.id)
       )
-        throw new EfiGatewayError('Referência de consulta de criação inválida')
+        throw new ProviderCreationEvidenceError()
       const observed =
         input.method === 'PIX'
           ? parseCreatedPix(await this.client.detailCharge(input.id), input.id)
           : parseCreatedCharge(await this.requireCobrancas().detailCharge(input.id), input.id)
       if (observed.method !== null && observed.method !== input.method)
-        throw new EfiGatewayError('Método da cobrança diverge da criação original')
+        throw new ProviderCreationEvidenceError()
       return observed
     } catch (error) {
+      if (error instanceof ProviderCreationEvidenceError) throw error
       throw toEfiGatewayError(error)
     }
   }
 
   async observeCreatedSubscription(id: string): Promise<CreatedSubscriptionObservation> {
     try {
-      if (!/^[1-9]\d{0,63}$/.test(id))
-        throw new EfiGatewayError('Referência de assinatura inválida')
+      if (!/^[1-9]\d{0,63}$/.test(id)) throw new ProviderCreationEvidenceError()
       return parseCreatedSubscription(await this.requireCobrancas().detailSubscription(id), id)
     } catch (error) {
+      if (error instanceof ProviderCreationEvidenceError) throw error
       throw toEfiGatewayError(error)
     }
   }

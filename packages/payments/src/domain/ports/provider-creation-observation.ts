@@ -1,4 +1,13 @@
+import { DomainError } from '../shared/errors'
 import type { ProviderChargeStatus, ProviderSubscriptionStatus } from './payment-gateway.port'
+
+/** A response was received but cannot prove creation; distinct from an unavailable provider. */
+export class ProviderCreationEvidenceError extends DomainError {
+  readonly code = 'PROVIDER_CREATION_EVIDENCE_INVALID'
+  constructor() {
+    super('Observação de criação no provedor inválida ou sem prova suficiente')
+  }
+}
 
 export interface ProviderCreationReader {
   readonly provider: string
