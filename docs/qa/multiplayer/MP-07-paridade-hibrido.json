@@ -1,0 +1,61 @@
+{
+  "dimension": "3d",
+  "scenario": "hybrid",
+  "kernelHash": "9b1bde8b177146d07ce7855b05721a52049f6f176e3f6191f1b58b4e02a48a8a",
+  "rulesHash": "31f70fe1d54b8dfabd51c7176d18357b9123246943c4a3cdfed2ee0ccd94cf2b",
+  "ticks": 10000,
+  "hosts": ["bun", "chromium", "firefox", "webkit", "wasmtime"],
+  "traceHash": "28122dc75cbd7005bca849fcf50e6eff81e44c0e081d351e52ba16bebef699b5",
+  "checkpointHashes": [
+    "34dbee165e9c2272526a09c85dc2251a19ae1b89b0a03a63cf7630724d691bf1",
+    "5841efcc2849a1acf2c90c16b41990b4649574c0843a9779afe8586bc0f80e1a",
+    "4f163d18d720aca8290714206bd0f1bb6b1111b3552740c599147940d58f85ee",
+    "83c3bab138018acfd46cf482bc55f8c903d0c56777510a2fcd15d35fe4bb5a14"
+  ],
+  "predictionTraceHash": null,
+  "measurements": {
+    "bun": {
+      "elapsedMs": 7436.213199999998,
+      "ticks": 10000,
+      "tickP95Ms": 0.949300000036601,
+      "predictionTickP95Ms": null,
+      "runtimeVersion": "1.3.11"
+    },
+    "chromium": {
+      "elapsedMs": 8026.700000047684,
+      "ticks": 10000,
+      "tickP95Ms": 1,
+      "predictionTickP95Ms": null,
+      "runtimeVersion": "159.0.8154.6"
+    },
+    "firefox": {
+      "elapsedMs": 7002,
+      "ticks": 10000,
+      "tickP95Ms": 1,
+      "predictionTickP95Ms": null,
+      "runtimeVersion": "159.0"
+    },
+    "webkit": {
+      "elapsedMs": 157381,
+      "ticks": 10000,
+      "tickP95Ms": 2,
+      "predictionTickP95Ms": null,
+      "runtimeVersion": "27.2"
+    },
+    "wasmtime": {
+      "ticks": 10000,
+      "initializationFuel": 7855553,
+      "maxPredictionInitializationFuel": null,
+      "predictionTickP95Ms": null,
+      "maxPredictionTickFuel": null,
+      "elapsedMs": 3818.677100003697,
+      "tickP95Ms": 0.573999946936965,
+      "maxTickFuel": 3463353,
+      "memoryBytes": 33554432,
+      "memoryLocked": true,
+      "fuelTrapped": true,
+      "wasmtime": "51.0.0",
+      "python": "3.13.17"
+    }
+  }
+}

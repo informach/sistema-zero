@@ -96,7 +96,7 @@ export interface StepResult {
 export interface ConfirmedEffect {
   effectId: string; tick: number; kind: 'spawn' | 'despawn' | 'score'
     | 'turn' | 'objective' | 'reaction' | 'result' | 'shared-value'
-    | 'player-joined' | 'player-left' | 'phase'
+    | 'player-joined' | 'player-left' | 'phase' | 'ownership' | 'team' | 'round' | 'teleport'
   recipient: 'all' | string; payload: Uint8Array
 }
 ```
@@ -248,12 +248,21 @@ sz_step(input_len:u32) -> i32
 sz_export_state(player_slot:u32) -> i32
 sz_checkpoint() -> i32
 sz_restore(input_len:u32) -> i32
+sz_prediction_init(input_len:u32) -> i32
+sz_prediction_accept(input_len:u32) -> i32
+sz_prediction_step(input_len:u32) -> i32
 sz_output_ptr() -> u32
 sz_output_len() -> u32
 sz_dispose() -> i32
 ```
 
 `sz_dimension_mask` identifica os backends efetivamente compilados: bits de dimensão 2 e 3, valor 12. A identificação e a memória fixa são a entrega inicial MP-01; as operações de simulação/buffer/restauração só ficam disponíveis com MP-04 a MP-06. Não há implementação fictícia dessas operações no bootstrap.
+
+MP-07 acrescenta as três operações de previsão antes da primeira publicação da extensão. A instância escolhe autoridade ou previsão e não pode acumular os dois papéis. Init de previsão recebe regras/hash e projeção pública, sem seed privada ou checkpoint autoritativo. Seus resultados contêm somente transformações para renderização. O relógio de coleta dos controles permanece separado do relógio de replay do solver; reconciliar não altera timestamps destinados à rede. `PrivateState.lastInputSeq` confirma a entrada efetivamente processada da própria vaga. `transformEpoch` e geração tornam teleportes e reaparecimentos persistentes mesmo quando um efeito transitório não foi recebido.
+
+Timeout de turno é evento do journal com revisão, deadline, vaga e época esperados. A passagem do tick não troca a vez sozinha. Hitscan só aceita comando admitido com `authorizedRewindTick`, atribuído pelo broker a partir de uma referência confirmada, nunca copiado de dados livres do jogador. O kernel limita a consulta aos seis ticks anteriores, deriva a origem do ator histórico e repete alcance, oclusão, cooldown, geração e época. O histórico não contém estado privado nem solvers antigos. A atribuição desse campo na borda será verificada em MP-18.
+
+O histórico também precisa corresponder à mesma rodada e à mesma passagem pela fase, com jogo ativo. Voltar ao mesmo ID de fase não reaproveita sua história anterior. Requisição baseada na rodada ou fase antiga não pode ser reclassificada como acerto na nova. O prazo da última vez não bloqueia ações autorizadas de reinício depois de encerrar uma rodada; os efeitos de controle, pontos e objetivos continuam recusados enquanto ela está encerrada.
 
 O host copia input para um buffer reservado e verifica capacidade; cada chamada retorna código 0 ou erro enumerado. Init recebe regras, versão, modo, seed e estado inicial. Step recebe tick esperado, lista ordenada de entradas e comandos autorizados. Checkpoint contém regras/hash, kernel/hash, tick, acumuladores, IDs livres, corpos/colliders/joints, estado do solver, componentes, fases, RNG público/privado e cursor de comandos duráveis. Restore verifica tudo antes de tornar o estado executável.
 

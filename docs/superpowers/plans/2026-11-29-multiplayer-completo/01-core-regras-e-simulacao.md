@@ -152,11 +152,13 @@ test('restaurar o solver não muda o vencedor', async () => {
 
 ## MP-07 · Previsão, conciliação, turnos privados e ação competitiva
 
+**Estado:** concluído e revisado. Código `17bbbaa82`; build reproduzível e quatro cenários idênticos nos cinco hosts, incluindo previsão em 2D/3D. Ver [evidências MP-07](../../../qa/multiplayer/MP-07.md).
+
 **Depende de:** MP-05, MP-06. **Produz:** `createPredictionSession(config):PredictionSession`, `acceptConfirmed(snapshot):void`, `queueInput(input):void`, `sampleRender(alpha):Uint8Array`; API interna não expõe estado privado.
 
 **Arquivos:** criar `packages/multiplayer-client/src/prediction/{session,history,reconcile,interpolate}.ts`, `tests/prediction.test.ts`, `packages/multiplayer-sim/native/src/{turns,rewind,visibility}.rs`, `tests/private-state.test.ts`.
 
-- [ ] Testar pacote atrasado, duplicado e fora de ordem, desconexão, reprocessamento e colisão competitiva:
+- [x] Testar pacote atrasado, duplicado e fora de ordem, desconexão, reprocessamento e colisão competitiva:
 
 ```ts
 test('conciliar não aplica o prêmio novamente', async () => {
@@ -167,9 +169,9 @@ test('conciliar não aplica o prêmio novamente', async () => {
 ```
 
 `playDelayedRace` é fixture do teste, com duas sessões reais e transporte virtual determinístico, sem mock de pontuação.
-- [ ] Rodar `bun test packages/multiplayer-client/tests/prediction.test.ts`; implementar buffer limitado, sequência, replay, interpolação e descontinuidade explícita em teleporte/respawn. Estados autoritativos vencem previsão. Histórico velho causa ressincronização, não crescimento ilimitado.
-- [ ] Implementar turnos com `expectedRevision`/operationId, timeout externo convertido em evento e envio por destinatário. Provar transição cooperação/turno/ação na mesma sala, com placar preservado, mudança de dono/vez e segredo não vazando na nova fase. Rewind competitivo de até 200 ms consulta história imutável autorizada e não altera pontuação retroativamente duas vezes. Não aceitar tick futuro inventado para aumentar velocidade ou alcance.
-- [ ] Rodar testes de privacidade, previsão e paridade; capturar payload de outro jogador e comprovar ausência de cartas/seed privados. Verificar reconciliação sob RTT 50/150/300 ms e jitter/perda emulado, distinguindo latência de rede e processamento. Registrar MP-07 e comitar.
+- [x] Rodar `bun test packages/multiplayer-client/tests/prediction.test.ts`; implementar buffer limitado, sequência, replay, interpolação e descontinuidade explícita em teleporte/respawn. Estados autoritativos vencem previsão. Histórico velho causa ressincronização, não crescimento ilimitado.
+- [x] Implementar turnos com `expectedRevision`/operationId, timeout externo convertido em evento e envio por destinatário. Provar transição cooperação/turno/ação na mesma sala, com placar preservado, mudança de dono/vez e segredo não vazando na nova fase. Rewind competitivo de até 200 ms consulta história imutável autorizada e não altera pontuação retroativamente duas vezes. Não aceitar tick futuro inventado para aumentar velocidade ou alcance.
+- [x] Rodar testes de privacidade, previsão e paridade; capturar payload de outro jogador e comprovar ausência de cartas/seed privados. Verificar reconciliação sob RTT 50/150/300 ms e jitter/perda emulado, distinguindo latência de rede e processamento. Registrar MP-07 e comitar.
 
 ## MP-08 · Compilação comum a blocos, JavaScript, Python e Pro
 

@@ -79,7 +79,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-04 | Regras e análise de custo | 03 | [x] |
 | MP-05 | Kernel 2D e ABI | 01,04 | [x] [Revisão e paridade](../../../qa/multiplayer/MP-05.md) |
 | MP-06 | Kernel 3D e controladores | 05 | [x] [Evidência](../../../qa/multiplayer/MP-06.md), `77753259b` |
-| MP-07 | Previsão, turno privado e rewind | 05,06 | [ ] |
+| MP-07 | Previsão, turno privado e rewind | 05,06 | [x] [Evidência](../../../qa/multiplayer/MP-07.md), `17bbbaa82` |
 | MP-08 | Compilador comum | 04-07 | [ ] |
 | MP-09 | Esquema, migrations e rig | 01,03 | [ ] |
 | MP-10 | Autoria e inventário | 09 | [ ] |
