@@ -208,15 +208,15 @@
       },
       {
         "id": "jeito-quadros-ritmo-then-iguais",
-        "text": "Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido. E com os dois quadros iguais? Clique em Quadros iguais e em Tocar a Prévia. Olhe a nave."
+        "text": "Com mais quadros por segundo, os mesmos dois quadros passaram mais rápido, e a animação ficou mais rápida. E com os dois quadros iguais? Clique em Quadros iguais e em Tocar a Prévia. Olhe a nave."
       },
       {
         "id": "jeito-quadros-ritmo-then-fogo",
-        "text": "Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido. E com uma mudança pequena? Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave."
+        "text": "Com mais quadros por segundo, os mesmos dois quadros passaram mais rápido, e a animação ficou mais rápida. E com uma mudança pequena? Clique em Mudar só o fogo e em Tocar a Prévia. Olhe a nave."
       },
       {
         "id": "jeito-quadros-ritmo-then-corpo",
-        "text": "Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido. E com a nave inteira mudando de lugar? Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave."
+        "text": "Com mais quadros por segundo, os mesmos dois quadros passaram mais rápido, e a animação ficou mais rápida. E com a nave inteira mudando de lugar? Clique em Mudar a nave inteira e em Tocar a Prévia. Olhe a nave."
       },
       {
         "id": "jeito-quadros-complete",
@@ -226,19 +226,19 @@
     "aula-04/experiencia": [
       {
         "id": "jeito-vetor-formas-start",
-        "text": "A pedra é uma forma de vetor, com 6 pontos ligados por linhas retas. O que acontece com um canto que vira curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+        "text": "A pedra é uma forma de vetor, com 6 pontos ligados por linhas retas. O que acontece com um canto que fica suave? Escolha um ponto e clique em Ponto suave. Compare com o canto de antes."
       },
       {
         "id": "jeito-vetor-formas-ask-curva",
-        "text": "E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+        "text": "E se um canto da pedra ficar suave? Escolha um ponto e clique em Ponto suave. Compare com o canto de antes."
       },
       {
         "id": "jeito-vetor-formas-ask-aberto",
-        "text": "E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+        "text": "E se o caminho da pedra ficar aberto? Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro."
       },
       {
         "id": "jeito-vetor-formas-ask-cores",
-        "text": "E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+        "text": "E as duas cores da pedra? Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
       },
       {
         "id": "jeito-vetor-formas-ask-tamanho",
@@ -246,35 +246,35 @@
       },
       {
         "id": "jeito-vetor-formas-curva-then-aberto",
-        "text": "O ponto virou curva, e o canto pontudo ficou arredondado. Uma pedra com algumas curvas fica mais natural. E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+        "text": "O ponto ficou suave, e o canto pontudo ficou arredondado. Uma pedra com alguns pontos suaves fica mais natural. E se o caminho da pedra ficar aberto? Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro."
       },
       {
         "id": "jeito-vetor-formas-curva-then-cores",
-        "text": "O ponto virou curva, e o canto pontudo ficou arredondado. Uma pedra com algumas curvas fica mais natural. E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+        "text": "O ponto ficou suave, e o canto pontudo ficou arredondado. Uma pedra com alguns pontos suaves fica mais natural. E as duas cores da pedra? Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
       },
       {
         "id": "jeito-vetor-formas-curva-then-tamanho",
-        "text": "O ponto virou curva, e o canto pontudo ficou arredondado. Uma pedra com algumas curvas fica mais natural. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
+        "text": "O ponto ficou suave, e o canto pontudo ficou arredondado. Uma pedra com alguns pontos suaves fica mais natural. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
       },
       {
         "id": "jeito-vetor-formas-aberto-then-curva",
-        "text": "Com o caminho aberto, a cor de dentro sumiu, e ficou só a linha do contorno. A cor de dentro só existe numa forma fechada. E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+        "text": "Com o caminho aberto, a cor de dentro continuou, mas a linha da borda ficou aberta entre o ponto 6 e o ponto 1. Fechar o caminho é o que fecha o contorno. E se um canto da pedra ficar suave? Escolha um ponto e clique em Ponto suave. Compare com o canto de antes."
       },
       {
         "id": "jeito-vetor-formas-aberto-then-cores",
-        "text": "Com o caminho aberto, a cor de dentro sumiu, e ficou só a linha do contorno. A cor de dentro só existe numa forma fechada. E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+        "text": "Com o caminho aberto, a cor de dentro continuou, mas a linha da borda ficou aberta entre o ponto 6 e o ponto 1. Fechar o caminho é o que fecha o contorno. E as duas cores da pedra? Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
       },
       {
         "id": "jeito-vetor-formas-aberto-then-tamanho",
-        "text": "Com o caminho aberto, a cor de dentro sumiu, e ficou só a linha do contorno. A cor de dentro só existe numa forma fechada. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
+        "text": "Com o caminho aberto, a cor de dentro continuou, mas a linha da borda ficou aberta entre o ponto 6 e o ponto 1. Fechar o caminho é o que fecha o contorno. E com a pedra bem maior? Escolha um tamanho maior que 64 e olhe a borda de perto."
       },
       {
         "id": "jeito-vetor-formas-cores-then-curva",
-        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E se um canto da pedra ficar suave? Escolha um ponto e clique em Ponto suave. Compare com o canto de antes."
       },
       {
         "id": "jeito-vetor-formas-cores-then-aberto",
-        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+        "text": "O Preenchimento pintou o lado de dentro da pedra, e o Contorno pintou a borda. Em Sem cor, a linha da borda some. E se o caminho da pedra ficar aberto? Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro."
       },
       {
         "id": "jeito-vetor-formas-cores-then-tamanho",
@@ -282,19 +282,19 @@
       },
       {
         "id": "jeito-vetor-formas-tamanho-then-curva",
-        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E se um canto da pedra virar curva? Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes."
+        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E se um canto da pedra ficar suave? Escolha um ponto e clique em Ponto suave. Compare com o canto de antes."
       },
       {
         "id": "jeito-vetor-formas-tamanho-then-aberto",
-        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E se o caminho da pedra ficar aberto? Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro."
+        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E se o caminho da pedra ficar aberto? Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro."
       },
       {
         "id": "jeito-vetor-formas-tamanho-then-cores",
-        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E as duas cores da pedra? Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
+        "text": "A pedra ficou maior, e a borda continuou lisinha, sem degraus. O vetor guarda os pontos e as curvas e desenha tudo de novo no tamanho novo. E as duas cores da pedra? Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece."
       },
       {
         "id": "jeito-vetor-formas-complete",
-        "text": "Você testou tudo. Uma curva arredonda o canto. O caminho aberto fica sem a cor de dentro. O Preenchimento pinta o lado de dentro, e o Contorno pinta a borda. E a pedra de vetor ampliada continua com a borda lisa. Pode continuar testando quando quiser."
+        "text": "Você testou tudo. Um ponto suave arredonda o canto. Fechar o caminho é o que fecha o contorno: aberto, a cor de dentro continua, mas a borda fica aberta. O Preenchimento pinta o lado de dentro, e o Contorno pinta a borda. E a pedra de vetor ampliada continua com a borda lisa. Pode continuar testando quando quiser."
       }
     ],
     "aula-05/experiencia": [
@@ -484,7 +484,7 @@
     "aula-07/experiencia": [
       {
         "id": "jeito-pedras-animadas-start",
-        "text": "O jogo está parado, antes de nascer alguma pedra. As pedras nascem a cada 1,5 segundo e giram com 8 quadros por segundo. O que muda quando o relógio de nascer muda? Clique em Deixar passar 6 segundos e conte as pedras."
+        "text": "O jogo está parado, antes de nascer alguma pedra. As pedras nascem a cada 1,5 segundo e são animadas com 8 quadros por segundo: as crateras e as chamas mexem. O que muda quando o relógio de nascer muda? Clique em Deixar passar 6 segundos e conte as pedras."
       },
       {
         "id": "jeito-pedras-animadas-ask-nascer",
@@ -516,27 +516,27 @@
       },
       {
         "id": "jeito-pedras-animadas-giro-then-nascer",
-        "text": "Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
+        "text": "Com outra velocidade da animação, as crateras e as chamas de cada pedra mexeram mais rápido ou mais devagar, e o número de pedras não mudou. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
       },
       {
         "id": "jeito-pedras-animadas-giro-then-cada",
-        "text": "Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou. E se as pedras novas nascerem sem a animação? Deixe passar 6 segundos com as pedras animadas e outros 6 segundos depois de clicar em Tirar a animação. Compare as pedras."
+        "text": "Com outra velocidade da animação, as crateras e as chamas de cada pedra mexeram mais rápido ou mais devagar, e o número de pedras não mudou. E se as pedras novas nascerem sem a animação? Deixe passar 6 segundos com as pedras animadas e outros 6 segundos depois de clicar em Tirar a animação. Compare as pedras."
       },
       {
         "id": "jeito-pedras-animadas-giro-then-caixa",
-        "text": "Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
+        "text": "Com outra velocidade da animação, as crateras e as chamas de cada pedra mexeram mais rápido ou mais devagar, e o número de pedras não mudou. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
       },
       {
         "id": "jeito-pedras-animadas-cada-then-nascer",
-        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
+        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida e parada. Cada pedra nova precisa ganhar a animação. E se o relógio de nascer mudar? Clique em Deixar passar 6 segundos e conte as pedras. Depois mude só o relógio de nascer e clique em Deixar passar 6 segundos de novo."
       },
       {
         "id": "jeito-pedras-animadas-cada-then-giro",
-        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação. E a velocidade da animação? Com pedras animadas na tela, escolha outra velocidade da animação e olhe as pedras."
+        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida e parada. Cada pedra nova precisa ganhar a animação. E a velocidade da animação? Com pedras animadas na tela, escolha outra velocidade da animação e olhe as pedras."
       },
       {
         "id": "jeito-pedras-animadas-cada-then-caixa",
-        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
+        "text": "Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida e parada. Cada pedra nova precisa ganhar a animação. E a caixa de colisão de cada pedra? Clique em Mostrar caixa e compare a Caixa medida no desenho com a Caixa de 100%."
       },
       {
         "id": "jeito-pedras-animadas-caixa-then-nascer",
@@ -552,25 +552,25 @@
       },
       {
         "id": "jeito-pedras-animadas-complete",
-        "text": "Você testou tudo. O relógio de nascer decide quantas pedras aparecem, e a velocidade da animação decide o giro de cada pedra. Cada pedra nova precisa ganhar a animação logo depois de nascer, e a caixa de 100% é a pedra inteira, 48 por 48. Pode continuar testando quando quiser."
+        "text": "Você testou tudo. O relógio de nascer decide quantas pedras aparecem, e a velocidade da animação decide o ritmo das crateras e das chamas de cada pedra. Cada pedra nova precisa ganhar a animação logo depois de nascer, e a caixa de 100% é a pedra inteira, 48 por 48. Pode continuar testando quando quiser."
       }
     ],
     "aula-08/experiencia": [
       {
         "id": "jeito-versao-publicada-start",
-        "text": "O projeto está de um lado, e o Mural, do outro, ainda vazio. O que você acha que o Mural guarda quando você publica? Clique em Publicar e compare o projeto com o Mural."
+        "text": "O projeto está de um lado, e o Mural, do outro, ainda vazio. O que você acha que o Mural guarda quando você compartilha? Clique em Enviar e compartilhar e compare o projeto com o Mural."
       },
       {
         "id": "jeito-versao-publicada-ask-copia",
-        "text": "O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+        "text": "O que o Mural guarda? Clique em Enviar e compartilhar e compare o projeto com o Mural."
       },
       {
         "id": "jeito-versao-publicada-ask-muda",
-        "text": "E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+        "text": "E se o projeto mudar depois de compartilhar? Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural."
       },
       {
         "id": "jeito-versao-publicada-ask-atualiza",
-        "text": "Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+        "text": "Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez."
       },
       {
         "id": "jeito-versao-publicada-ask-teste",
@@ -578,23 +578,23 @@
       },
       {
         "id": "jeito-versao-publicada-copia-then-muda",
-        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar. E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de compartilhar. E se o projeto mudar depois de compartilhar? Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural."
       },
       {
         "id": "jeito-versao-publicada-copia-then-atualiza",
-        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de compartilhar. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez."
       },
       {
         "id": "jeito-versao-publicada-copia-then-teste",
-        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
+        "text": "O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de compartilhar. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
       },
       {
         "id": "jeito-versao-publicada-muda-then-copia",
-        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. O que o Mural guarda? Clique em Enviar e compartilhar e compare o projeto com o Mural."
       },
       {
         "id": "jeito-versao-publicada-muda-then-atualiza",
-        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+        "text": "A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez."
       },
       {
         "id": "jeito-versao-publicada-muda-then-teste",
@@ -602,31 +602,31 @@
       },
       {
         "id": "jeito-versao-publicada-atualiza-then-copia",
-        "text": "Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova. O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+        "text": "Com a versão nova enviada e compartilhada outra vez, a cópia do Mural trocou pela versão de agora, com a frase nova. O que o Mural guarda? Clique em Enviar e compartilhar e compare o projeto com o Mural."
       },
       {
         "id": "jeito-versao-publicada-atualiza-then-muda",
-        "text": "Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova. E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+        "text": "Com a versão nova enviada e compartilhada outra vez, a cópia do Mural trocou pela versão de agora, com a frase nova. E se o projeto mudar depois de compartilhar? Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural."
       },
       {
         "id": "jeito-versao-publicada-atualiza-then-teste",
-        "text": "Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
+        "text": "Com a versão nova enviada e compartilhada outra vez, a cópia do Mural trocou pela versão de agora, com a frase nova. Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço."
       },
       {
         "id": "jeito-versao-publicada-teste-then-copia",
-        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural."
+        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. O que o Mural guarda? Clique em Enviar e compartilhar e compare o projeto com o Mural."
       },
       {
         "id": "jeito-versao-publicada-teste-then-muda",
-        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural."
+        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. E se o projeto mudar depois de compartilhar? Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural."
       },
       {
         "id": "jeito-versao-publicada-teste-then-atualiza",
-        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo."
+        "text": "A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas. Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez."
       },
       {
         "id": "jeito-versao-publicada-complete",
-        "text": "Você testou tudo. Publicar guarda uma cópia do jogo daquele instante; mudar o projeto não muda o Mural, e publicar de novo troca a cópia pela versão de agora. E a partida inteira, da abertura ao recomeço, mostra se tudo funciona junto. Pode continuar testando quando quiser."
+        "text": "Você testou tudo. Compartilhar guarda uma cópia do jogo daquele instante; mudar o projeto não muda o Mural, e enviar a versão nova e compartilhar outra vez troca a cópia pela versão de agora. E a partida inteira, da abertura ao recomeço, mostra se tudo funciona junto. Pode continuar testando quando quiser."
       }
     ]
   }

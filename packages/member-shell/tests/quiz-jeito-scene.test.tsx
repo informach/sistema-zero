@@ -461,7 +461,9 @@ describe('JeitoQuizScene das Aulas 4 e 5', () => {
         expect(html).toContain(result ? 'O que aconteceu' : 'Antes do teste')
         expect(texto(html)).not.toMatch(/\bIA\b|sprite|frame|hitbox/)
       }
-    expect(texto(render('jeito-caminho-aberto', true))).toContain('ficou só a linha do contorno')
+    expect(texto(render('jeito-caminho-aberto', true))).toContain(
+      'continuou cinza por dentro, mas a linha do contorno não passa mais entre o ponto 6 e o ponto 1',
+    )
     expect(texto(render('jeito-sem-contorno', true))).toContain('sem a linha escura da borda')
     expect(texto(render('jeito-vetor-ampliado', true))).toContain('continuou lisinha')
     expect(texto(render('jeito-chama-na-frente', true))).toContain('apareceu na frente da pedra')

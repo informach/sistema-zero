@@ -44,8 +44,9 @@ const DAS_CAMADAS = new Set<JeitoPedraQuizScene>([
 
 /**
  * O caso de cada pergunta, rodado no MESMO motor da experiência da aula.
- * - `jeito-caminho-aberto` (`jeito-vetor-formas`): antes do teste, a pedra fechada e cinza. Depois,
- *   o caminho aberto: só a linha do contorno, sem a cor de dentro.
+ * - `jeito-caminho-aberto` (`jeito-vetor-formas`): antes do teste, a pedra fechada, cinza, com o
+ *   contorno escuro. Depois, o caminho aberto: a pedra continua cinza por dentro, e a linha do
+ *   contorno não passa mais entre o ponto 6 e o ponto 1 (o Pinta real).
  * - `jeito-sem-contorno`: antes, a pedra cinza com o Contorno escuro. Depois, o Contorno em Sem cor:
  *   cinza, sem a linha da borda.
  * - `jeito-vetor-ampliado`: antes, a pedra em 64 por 64. Depois, em 192 por 192, com a borda lisa.
@@ -76,15 +77,15 @@ export function jeitoPedraQuizState(scene: JeitoPedraQuizScene, revealed: boolea
 /** O que cada caso mostra, antes e depois do teste (a mesma frase vai ao leitor de tela). */
 const DESCRICOES: Record<JeitoPedraQuizScene, readonly [string, string]> = {
   'jeito-caminho-aberto': [
-    'A pedra de vetor está com o caminho fechado e o Preenchimento cinza. Agora o caminho vai ser aberto entre o ponto 6 e o ponto 1.',
-    'Com o caminho aberto, a cor de dentro sumiu: ficou só a linha do contorno.',
+    'A pedra de vetor está com o caminho fechado, o Preenchimento cinza e o Contorno escuro. Agora o caminho vai ser aberto entre o ponto 6 e o ponto 1.',
+    'Com o caminho aberto, a pedra continuou cinza por dentro, mas a linha do contorno não passa mais entre o ponto 6 e o ponto 1.',
   ],
   'jeito-sem-contorno': [
     'A pedra de vetor está com o Preenchimento cinza e o Contorno escuro. Agora o Contorno vai ficar em Sem cor.',
     'Com o Contorno em Sem cor, a pedra continuou cinza por dentro, só sem a linha escura da borda.',
   ],
   'jeito-vetor-ampliado': [
-    'A pedra de vetor está com 64 por 64, o tamanho do quadro em que foi desenhada. Agora ela vai ficar com 192 por 192.',
+    'A pedra de vetor está com 64 por 64, o tamanho do quadro em que foi desenhada. Agora a pedra vai ficar com 192 por 192.',
     'Com 192 por 192, a borda da pedra continuou lisinha: os pontos e as curvas foram desenhados de novo no tamanho novo.',
   ],
   'jeito-chama-na-frente': [

@@ -8,16 +8,16 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-abertura",
-    "video-experiencia",
-    "video-chama",
-    "video-segundo-quadro",
-    "video-ritmo"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-chama",
+    "video-v2-segundo-quadro",
+    "video-v2-ritmo"
   ],
   "intervencoes": [
     {
-      "id": "video-abertura-K1",
-      "clipe": "video-abertura",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "Clique no jogo e aperte Enter para começar a partida. Olha esta pedra: as chamas ficam atrás dela, e não na frente.",
@@ -27,8 +27,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-experiencia-K1",
-      "clipe": "video-experiencia",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "da lista Camadas. E, no segundo quadro, só as crateras e as pontas das chamas mudam: a pedra inteira fica no lugar.",
@@ -38,8 +38,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-chama-K1",
-      "clipe": "video-chama",
+      "id": "video-v2-chama-K1",
+      "clipe": "video-v2-chama",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "Olha só: a chama ficou na frente da pedra, cobrindo um pedaço dela. No painel Camadas, a chama está no alto da lista.",
@@ -49,8 +49,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-segundo-quadro-K1",
-      "clipe": "video-segundo-quadro",
+      "id": "video-v2-segundo-quadro-K1",
+      "clipe": "video-v2-segundo-quadro",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "pouquinho para o lado. Só as crateras. Com Editar os pontos, clique na chama e puxe as pontas dela um pouco para cima.",
@@ -60,8 +60,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-ritmo-K1",
-      "clipe": "video-ritmo",
+      "id": "video-v2-ritmo-K1",
+      "clipe": "video-v2-ritmo",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "o Pinta ocupar a tela toda. Na Prévia, clique em Reproduzir. As crateras e as chamas mexem, e a pedra fica no lugar.",

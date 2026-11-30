@@ -20,6 +20,7 @@ embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de 
 - Contextos e execuções recusam revisão da Jornada contraditória com a atribuição. O schema não prova pertença, vigência ou autoridade: o serviço deve consultar a fonte atual e conferir as referências no comando real.
 - Os subpaths novos não são reexportados no barrel raiz. Não importar os documentos de proposta em produção. O registro de implementação fica em `docs/implantacao/fase-1/execucao.json`; schemas sozinhos não concluem fluxos de Auth/Members.
 - Prova focada: `tests/family-platform-contracts.test.ts`. Tipos, builds e suítes completas ficam no GitHub, conforme regra da frente.
+- `/family-identity` também define o cadastro privado parental: mudanças de metadados, versões de cadastro/guarda, pedido idempotente e recibo mínimo. Voz, visibilidade e direitos não entram nesses comandos. O schema de entrada valida edição não vazia; a leitura conserva nomes legados sem truncar. Autoridade atual é conferida no Auth, não concedida pelo DTO. A factory preparada ainda não implica integração da área dos pais.
 
 ## A área das instituições, o cartão da criança e o acompanhamento da família (29/11/2026, Famílias e Escolas, lote 19)
 

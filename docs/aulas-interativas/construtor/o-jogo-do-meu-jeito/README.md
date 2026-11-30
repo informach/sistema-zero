@@ -26,7 +26,7 @@ Extra do posto Construtor(a), em oito aulas, reescrito em 29/11/2026 no padrão 
 
 - **Aula 1:** cenário e título trocados (a aparência muda, as regras ficam).
 - **Aulas 2 e 3** (Pinta, pixel 32, cadeia `meu-jeito-nave`): a nave com o espelho, o balde e a luz; o fogo do motor em dois quadros, na animação `voando`. A Aula 3 preenche a vaga `minha-nave`.
-- **Aulas 4 e 5** (Pinta, vetor 64, cadeia `meu-jeito-pedra`): a pedra com a Caneta e as curvas; as chamas atrás (Camadas) e as crateras em dois quadros, na animação `girando`. A Aula 5 preenche a vaga `minha-pedra`.
+- **Aulas 4 e 5** (Pinta, vetor 64, cadeia `meu-jeito-pedra`): a pedra com a Caneta e as curvas; as chamas atrás (Camadas) e as crateras em dois quadros, na animação `chamas`. A Aula 5 preenche a vaga `minha-pedra`.
 - **Aula 6:** a imagem da nave, a folha de quadros de 32 por 32 e a animação; a caixa de 75% fica.
 - **Aula 7:** a folha da pedra de 64 por 64, a pedra com nome e imagem, a animação ao nascer e a caixa de 100%.
 - **Aula 8:** a descrição do jogo, a partida inteira (com as regressões completas) e o compartilhar opcional.

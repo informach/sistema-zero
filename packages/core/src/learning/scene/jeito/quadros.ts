@@ -35,8 +35,9 @@ export interface SceneJeitoQuadros {
   tocando: boolean
   fps: JeitoQuadrosFps
   /**
-   * As velocidades em que a criança já VIU a Prévia tocar com um quadro 2 diferente do 1, na ordem.
-   * É a memória da última meta: o pulsar em duas velocidades diferentes.
+   * As velocidades em que a criança já VIU a Prévia tocar com o quadro 2 DE AGORA (diferente do 1),
+   * na ordem. É a memória da última meta: a mesma animação em duas velocidades diferentes. ⚠️ Trocar
+   * o quadro 2 zera a memória: comparar o fogo em 8 com a nave inteira em 16 não compara velocidade.
    */
   ritmosVistos: JeitoQuadrosFps[]
   /** O último gesto, para a tela e o Zappy (`null` na cena que abriu). */
@@ -146,8 +147,9 @@ const QUADRO2: Record<JeitoQuadro2, string> = {
  *   para igual com ela tocando). A cena abre com os quadros iguais e a Prévia PARADA: abrir não conta;
  * - `small-change-pulses`: a Prévia tocando com só o fogo diferente;
  * - `body-moved-shakes`: a Prévia tocando com a nave inteira para o lado no quadro 2;
- * - `fps-speed`: a Prévia VISTA mexendo em duas velocidades diferentes (trocar a velocidade com a
- *   Prévia parada, ou com os quadros iguais, não mostra velocidade nenhuma).
+ * - `fps-speed`: a Prévia VISTA mexendo em duas velocidades diferentes com o MESMO quadro 2 (trocar
+ *   a velocidade com a Prévia parada, ou com os quadros iguais, não mostra velocidade nenhuma; trocar
+ *   o quadro 2 recomeça a comparação).
  */
 function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): boolean {
   const q = s.jeitoQuadros
@@ -157,6 +159,8 @@ function passo(s: SceneState, action: { type: string }, observe: JeitoObserva): 
       if (q.quadro2 === a.quadro2) return false
       q.quadro2 = a.quadro2
       q.last = 'quadro2'
+      // A comparação de velocidade só vale com o mesmo quadro 2 (C18 do full review, 30/11/2026).
+      q.ritmosVistos = []
       s.caption = QUADRO2[a.quadro2]
       olharAPrevia(s, observe)
       return true

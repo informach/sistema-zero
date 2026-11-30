@@ -16,7 +16,7 @@
 
 [engaging, energetic, conversational voice] Quando você publica o jogo no Mural, o Mural guarda uma cópia do jogo daquele instante, como uma foto.
 
-[engaging, energetic, conversational voice] Se você muda o projeto, a cópia do Mural continua a antiga, até você publicar de novo.
+[engaging, energetic, conversational voice] Se você muda o projeto, a cópia do Mural continua a antiga, até você enviar a versão nova à equipe e compartilhar de novo.
 
 [engaging, energetic, conversational voice] Sabe quando alguém tira uma foto sua? Se você troca de camiseta, a foto continua com a camiseta antiga. Para mostrar a nova, só tirando outra foto.
 
@@ -42,7 +42,7 @@
 
 [engaging, energetic, conversational voice] Quem não enxerga a tela. O leitor de tela lê o texto em voz alta, e a pessoa fica sabendo como é o jogo.
 
-[reassuring, encouraging voice] Confira se ficou assim: em Ao iniciar, o bloco Descrever o jogo para leitor de tela conta como é o seu jogo, com a nave e as pedras, e não fala mais da Nave Contra Asteroides.
+[reassuring, encouraging voice] Confira se ficou assim: em Ao iniciar, o bloco Descrever o jogo para leitor de tela conta como é o seu jogo, com a nave e as pedras, no lugar da descrição antiga.
 
 [engaging, energetic, conversational voice] Agora clique em Verificar projeto. Se faltar alguma coisa, corrija os blocos e clique novamente.
 
@@ -86,7 +86,7 @@
 
 [confident, clear, unhurried voice] Quando estiver pronto, clique em Publicar. Espere aparecer Seu jogo está no Mural!. Clique em Copiar link de jogar. Você pode pedir ajuda a um adulto para mostrar o link à sua família.
 
-[reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, envie a versão nova e compartilhe de novo para o Mural receber a versão nova.
+[reassuring, encouraging voice] Lembra da experiência? O Mural guarda uma cópia do jogo. Se você mudar o jogo depois, envie a versão nova à equipe e compartilhe de novo para o Mural receber a versão nova.
 
 [reassuring, encouraging voice] Compartilhar é uma escolha sua. Se preferir, você pode guardar o projeto sem publicar.
 

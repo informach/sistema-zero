@@ -9,6 +9,13 @@
  * do curso lê os blocos PUBLICADOS, então publicar a 6 antes da 3 é recusado. Reimportar preserva os
  * IDs, e as chaves antigas (`retireBlockKeys`) saem do rascunho: quem estava no meio do curso antigo
  * perde as entregas da galeria como requisito.
+ *
+ * Os vídeos: a importação herda o vídeo do Vimeo de um bloco de vídeo cuja CHAVE se repete
+ * (`plannedVideo` em `learning-import.service.ts`). Por isso os vídeos do curso refeito têm chaves
+ * novas (`video-v2-<parte>`) e as antigas entram em `retireBlockKeys`. O legado de cada aula leva
+ * blocos de vídeo com as chaves antigas (as `video-<parte>` da primeira versão refeita e as
+ * `video-*` do curso original) já com um vídeo de verdade, como a produção os deixou, e nenhum
+ * desses vídeos pode sobreviver à importação.
  */
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
@@ -35,8 +42,29 @@ async function manifesto(n: number): Promise<LearningManifest> {
   return document
 }
 
-/** A aula como o curso antigo a deixou: a fala e a entrega da galeria (as chaves congeladas). */
+const PREFIXO_NOVO = 'video-v2-'
+/**
+ * As chaves de vídeo que a produção pode ter nesta aula: a `video-<parte>` de cada `video-v2-<parte>`
+ * do manifesto novo (a primeira versão refeita) e as `video-*` que o manifesto aposenta (as do
+ * curso original).
+ */
+function chavesDeVideoAntigas(novo: LearningManifest): string[] {
+  const chaves = novo.blocks
+    .map((b) => b.key)
+    .filter((key) => key.startsWith(PREFIXO_NOVO))
+    .map((key) => `video-${key.slice(PREFIXO_NOVO.length)}`)
+  const aposentadas = (novo.retireBlockKeys ?? []).filter((key) => key.startsWith('video-'))
+  return [...new Set([...chaves, ...aposentadas])]
+}
+/** O vídeo do Vimeo que a produção gravou em cada bloco antigo (fora da faixa de `publicar`). */
+const vimeoAntigo = (n: number, i: number) => String(900000000 + n * 1000 + i)
+
+/**
+ * A aula como o curso antigo a deixou: os vídeos antigos, a fala e a entrega da galeria (as chaves
+ * congeladas).
+ */
 function legado(n: number, novo: LearningManifest): unknown {
+  const videos = chavesDeVideoAntigas(novo)
   const projeto = novo.blocks.find((b) => 'content' in b && b.content.kind === 'studio')
   const entrega = ehPinta(n)
     ? { kind: 'pinta', purpose: 'submission', initialAsset: null }
@@ -52,6 +80,10 @@ function legado(n: number, novo: LearningManifest): unknown {
     lessonSlug: novo.lessonSlug,
     title: novo.title,
     blocks: [
+      ...videos.map((key) => ({
+        key,
+        plannedVideo: `Título: vídeo antigo ${key}\n\nGravado no curso antigo.`,
+      })),
       {
         key: 'fala-entrega',
         content: { kind: 'dialogue', pose: 'speaking', text: 'Hora de enviar pela galeria.' },
@@ -67,7 +99,7 @@ function legado(n: number, novo: LearningManifest): unknown {
         title: 'Envie pela galeria',
         objective: 'Envie pela galeria.',
         intent: 'delivery',
-        blockKeys: ['fala-entrega', 'entrega-galeria-v6'],
+        blockKeys: [...videos, 'fala-entrega', 'entrega-galeria-v6'],
         workspaceKey: null,
         externalTool: ehPinta(n) ? 'pinta' : 'estudio',
         pendingMedia: [],
@@ -156,7 +188,51 @@ for (const audience of ['kids', 'adult'] as const)
         return publishDraft(env.app, lessonId)
       }
 
+      /** Grava nos blocos de vídeo do legado os vídeos do Vimeo, como a produção os deixou. */
+      async function gravarVideosAntigos(n: number): Promise<{ id: string; vimeo: string }[]> {
+        const lessonId = lessonOf(n)
+        const draft = await readDraft(env.app, lessonId)
+        const gravados = draft.document.plannedVideos.map((video, i) => ({
+          id: video.blockId,
+          vimeo: vimeoAntigo(n, i),
+        }))
+        for (const { id, vimeo } of gravados) {
+          const changed = await changeDraft(env.app, lessonId, {
+            type: 'block',
+            block: {
+              id,
+              content: { kind: 'video', provider: 'vimeo', src: `https://vimeo.com/${vimeo}` },
+            },
+          })
+          expect(changed.status, await changed.clone().text()).toBe(200)
+        }
+        expect(
+          (await changeDraft(env.app, lessonId, { type: 'planned-videos', plannedVideos: [] }))
+            .status,
+        ).toBe(200)
+        return gravados
+      }
+      /** Nenhum bloco e nenhum vídeo planejado guarda um vídeo antigo. */
+      const semVideoAntigo = (
+        n: number,
+        draft: Awaited<ReturnType<typeof readDraft>>,
+        antigos: { id: string; vimeo: string }[],
+      ) => {
+        const texto = JSON.stringify(draft.document)
+        for (const { id, vimeo } of antigos) {
+          // o booleano, não o texto: a falha imprimiria o rascunho inteiro
+          expect(texto.includes(vimeo), `${aulaSlug(n)}: o vídeo antigo ${vimeo} sobreviveu`).toBe(
+            false,
+          )
+          expect(
+            draft.document.blocks.some((b) => b.id === id),
+            `${aulaSlug(n)}: o bloco de vídeo antigo ${id} ficou`,
+          ).toBe(false)
+        }
+      }
+
       const documentos = new Map<number, LearningManifest>()
+      const videosAntigos = new Map<number, { id: string; vimeo: string }[]>()
       const idsDaPrimeira = new Map<number, string[]>()
       for (let n = 1; n <= 8; n++) {
         const authored = await manifesto(n)
@@ -165,8 +241,24 @@ for (const audience of ['kids', 'adult'] as const)
           lessonSlug: aulaSlug(n),
         })
         documentos.set(n, document)
-        // O curso antigo: a galeria vira o requisito da aula.
-        const antigo = await importar(n, legado(n, document))
+        // Os vídeos do curso refeito têm chaves novas, e as antigas saem pelo `retireBlockKeys`.
+        const chavesNovas = document.blocks.filter((b) => b.key.startsWith(PREFIXO_NOVO))
+        expect(
+          chavesNovas.length,
+          `${aulaSlug(n)}: vídeos com chave ${PREFIXO_NOVO}`,
+        ).toBeGreaterThan(0)
+        expect(chavesNovas.every((b) => 'plannedVideo' in b)).toBe(true)
+        const chavesAntigas = chavesDeVideoAntigas(document)
+        for (const key of chavesAntigas) expect(document.retireBlockKeys).toContain(key)
+        expect(document.blocks.some((b) => chavesAntigas.includes(b.key))).toBe(false)
+        // O curso antigo: a galeria vira o requisito da aula, e os vídeos já estão no Vimeo.
+        await importar(n, legado(n, document))
+        const gravados = await gravarVideosAntigos(n)
+        expect(gravados).toHaveLength(chavesAntigas.length)
+        videosAntigos.set(n, gravados)
+        const antigo = await readDraft(env.app, lessonOf(n))
+        for (const { vimeo } of gravados)
+          expect(JSON.stringify(antigo.document).includes(vimeo), vimeo).toBe(true)
         // Os dois blocos do legado (o seed do curso de exemplo tem blocos sem chave, que ficam).
         const galeria = antigo.document.blocks.find((b) => 'gallery' in b.content)
         const falaAntiga = antigo.document.blocks.find(
@@ -176,6 +268,10 @@ for (const audience of ['kids', 'adult'] as const)
         expect(falaAntiga).toBeDefined()
 
         const draft = await importar(n, document)
+        // Nenhum vídeo antigo sobrevive: os blocos saíram, e os vídeos novos nascem sem vídeo.
+        semVideoAntigo(n, draft, gravados)
+        expect(draft.document.plannedVideos.length).toBe(chavesNovas.length)
+        expect(draft.document.plannedVideos.every((v) => v.videoId === null)).toBe(true)
         idsDaPrimeira.set(
           n,
           draft.document.blocks.map((b) => b.id),
@@ -249,6 +345,7 @@ for (const audience of ['kids', 'adult'] as const)
       for (let n = 1; n <= 8; n++) {
         const again = await importar(n, documentos.get(n))
         expect(again.document.blocks.map((b) => b.id)).toEqual(idsDaPrimeira.get(n)!)
+        semVideoAntigo(n, again, videosAntigos.get(n)!)
         expect(env.courses.lessons.find((l) => l.id === lessonOf(n))?.slug).toBe(aulaSlug(n))
       }
     })

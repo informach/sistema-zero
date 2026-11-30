@@ -10,11 +10,9 @@ import {
   ProfileGuardianPermissionSchema,
   ProfileGuardianSchema,
   type VerifiedActor,
-  VerifiedActorSchema,
 } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { and, asc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
-import { FamilyAuthorityUnavailableError } from '../../../domain/family/family.errors'
 import { FamilyAccountAggregate } from '../../../domain/family/family-account'
 import type {
   FamilyRepository,
@@ -27,7 +25,11 @@ import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
 import { guardianAuthorityMatchesActivation } from './guardian-authority-state'
-import { readCurrentParentSession, withCurrentParentCommand } from './parent-session-state'
+import {
+  readCurrentParentSession,
+  readForCurrentParent,
+  withCurrentParentCommand,
+} from './parent-session-state'
 import {
   auditLogs,
   familyAccounts,
@@ -39,7 +41,6 @@ import {
 } from './schema'
 
 type ReadDb = Pick<Database, 'select'>
-type ReadTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 function familyView(row: typeof familyAccounts.$inferSelect): FamilyAccount {
   return FamilyAccountSchema.parse({
@@ -131,39 +132,6 @@ export class DrizzleFamilyRepository implements FamilyRepository {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  private async readForParent<T>(
-    actorInput: VerifiedActor,
-    now: Date,
-    read: (tx: ReadTransaction, userId: string) => Promise<{ value: T; validUntil: number }>,
-  ): Promise<T> {
-    const actor = VerifiedActorSchema.parse(actorInput)
-    if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
-      throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
-    if (!Number.isFinite(now.getTime())) throw new FamilyAuthorityUnavailableError()
-    return this.db.transaction(
-      async (tx) => {
-        const session = await readCurrentParentSession(tx, actor.actorId, actor.sessionId, now)
-        if (!session || session.authenticatedAt > Math.floor(now.getTime() / 1000))
-          throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
-        const result = await read(tx, actor.actorId),
-          completedAt = this.clock()
-        const validUntil = Math.min(
-          now.getTime() + 2000,
-          Date.parse(session.expiresAt),
-          result.validUntil,
-        )
-        if (
-          !Number.isFinite(completedAt.getTime()) ||
-          completedAt < now ||
-          validUntil <= completedAt.getTime()
-        )
-          throw new FamilyAuthorityUnavailableError()
-        return result.value
-      },
-      { isolationLevel: 'repeatable read', accessMode: 'read only' },
-    )
-  }
-
   async resolveParentSessionActor(
     userId: string,
     sessionId: string,
@@ -244,7 +212,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
   }
 
   async listForUser(actor: VerifiedActor, now: Date, page: FamilyPageRequest): Promise<FamilyPage> {
-    return this.readForParent(actor, now, async (tx, userId) => {
+    return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
       const rows = await tx
         .select({ family: familyAccounts, memberEndsAt: familyMembers.endsAt })
         .from(familyMembers)
@@ -278,7 +246,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
 
   /** Guarda atual do perfil, independente da associação administrativa/financeira à família. */
   async listGuardedProfiles(actor: VerifiedActor, now: Date, page: FamilyPageRequest) {
-    return this.readForParent(actor, now, async (tx, userId) => {
+    return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
       const rows = await tx
         .select({
           profileId: profiles.id,

@@ -274,6 +274,13 @@
       "when": 1796033029023,
       "tag": "0038_chief_kylun",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796055970265,
+      "tag": "0039_cheerful_rocket_raccoon",
+      "breakpoints": true
     }
   ]
 }

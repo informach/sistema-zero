@@ -876,22 +876,22 @@
       "scene": "pedra",
       "kicker": "Aula 4 · Parte 2 · Experiência",
       "title": "Formas de vetor",
-      "subtitle": "No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Uma curva arredonda o canto, um caminho aberto não tem cor de dentro, o preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.",
+      "subtitle": "No vetor, o desenho é feito de formas com pontos ligados por linhas ou curvas. Um ponto suave arredonda o canto. Fechar o caminho é o que fecha o contorno: com o caminho aberto, a cor de dentro continua, mas a linha da borda não dá a volta inteira. O preenchimento pinta o lado de dentro e o contorno a borda, e o vetor ampliado continua com a borda lisa.",
       "items": [
         {
           "kind": "box",
           "tone": "experience",
           "title": "O que investigar",
           "list": [
-            "Uma curva arredonda o canto",
-            "Caminho aberto não tem cor de dentro",
+            "Um ponto suave arredonda o canto",
+            "Fechar o caminho é o que fecha o contorno",
             "Preenchimento é dentro, contorno é a borda",
             "Ampliado, o vetor continua liso"
           ]
         },
         {
           "kind": "note",
-          "text": "Sua vez! Investigue os pontos, as curvas, as duas cores e a pedra ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
+          "text": "Sua vez! Investigue os pontos suaves, o caminho aberto, as duas cores e a pedra ampliada. O Zappy te mostra o que testar, e você pode repetir quando quiser. Quando terminar, clique em <b>Próxima parte</b>."
         }
       ]
     },
@@ -900,7 +900,7 @@
       "scene": "pedra",
       "kicker": "Aulas 4 e 5 · O Pinta em vetor",
       "title": "A sua pedra no Pinta",
-      "subtitle": "A pedra é feita de formas, num quadro de 64 por 64, em dois quadros da animação girando.",
+      "subtitle": "A pedra é feita de formas, num quadro de 64 por 64, em dois quadros da animação chamas.",
       "items": [
         {
           "kind": "screens",
@@ -1043,7 +1043,7 @@
       "scene": "pedra",
       "kicker": "Aula 4 · Parte 4 · Pinta",
       "title": "Curvas na pedra",
-      "subtitle": "Arredondar alguns cantos da pedra com Editar os pontos e Transformar em curva.",
+      "subtitle": "Arredondar alguns cantos da pedra com Editar os pontos e Ponto suave.",
       "items": [
         {
           "kind": "step",
@@ -1053,7 +1053,7 @@
         {
           "kind": "step",
           "number": 2,
-          "text": "Escolha um ponto e clique em Transformar em curva, na barra de cima. Faça o mesmo em alguns pontos, não em todos."
+          "text": "Escolha um ponto e clique em Ponto suave, na barra de cima. Faça o mesmo em alguns pontos, não em todos."
         },
         {
           "kind": "step",
@@ -1076,8 +1076,8 @@
                 },
                 {
                   "n": "2",
-                  "alvo": "curva",
-                  "text": "<b>Transformar em curva</b>"
+                  "alvo": "suave",
+                  "text": "<b>Ponto suave</b>"
                 }
               ]
             }
@@ -1093,8 +1093,8 @@
               "text": "Mostra os pontos da forma, para escolher e arrastar."
             },
             {
-              "image": "botao-transformar-curva.png",
-              "title": "Transformar em curva",
+              "image": "botao-ponto-suave.png",
+              "title": "Ponto suave",
               "text": "Arredonda o canto do ponto escolhido."
             },
             {
@@ -1128,27 +1128,37 @@
         {
           "kind": "step",
           "number": 1,
-          "text": "Clique no Círculo e escolha, no Preenchimento, um tom mais escuro. No Contorno, escolha Sem cor."
+          "text": "Clique em Selecionar e num lugar vazio do quadro para soltar a seleção."
         },
         {
           "kind": "step",
           "number": 2,
-          "text": "Desenhe três crateras de tamanhos diferentes dentro da pedra."
+          "text": "Clique no Círculo e escolha, no Preenchimento, um tom mais escuro. No Contorno, escolha Sem cor."
         },
         {
           "kind": "step",
           "number": 3,
-          "text": "Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com o Polígono."
+          "text": "Desenhe três crateras de tamanhos diferentes dentro da pedra."
         },
         {
           "kind": "step",
           "number": 4,
+          "text": "Para mover uma cratera, use Selecionar. Se quiser, faça uma lasca com a Caneta: três pontos, fechando no ponto do começo."
+        },
+        {
+          "kind": "step",
+          "number": 5,
           "text": "Clique em Reduzir. Depois clique em Enviar meu desenho e confirme em Enviar."
         },
         {
           "kind": "tools",
           "title": "As ferramentas desta parte",
           "tools": [
+            {
+              "image": "botao-selecionar.png",
+              "title": "Selecionar",
+              "text": "Escolhe uma forma para mover."
+            },
             {
               "image": "botao-circulo.png",
               "title": "Círculo",
@@ -1165,14 +1175,9 @@
               "text": "Deixa a forma sem aquela cor."
             },
             {
-              "image": "botao-selecionar.png",
-              "title": "Selecionar",
-              "text": "Escolhe uma forma para mover."
-            },
-            {
-              "image": "botao-poligono.png",
-              "title": "Polígono",
-              "text": "Desenha uma forma de lados retos."
+              "image": "botao-caneta.png",
+              "title": "Caneta",
+              "text": "Marca os pontos da forma, um clique por ponto."
             }
           ]
         },
@@ -1244,7 +1249,12 @@
         {
           "kind": "step",
           "number": 4,
-          "text": "Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista."
+          "text": "Com a chama escolhida, clique em Levar bem para o fundo, na barra de cima: no painel Camadas, ela vai para o fim da lista. No celular, abra Cores e camadas, embaixo do desenho, e arraste a chama para o fim da lista Camadas."
+        },
+        {
+          "kind": "step",
+          "number": 5,
+          "text": "Se quiser uma chama amarela menor, clique em Selecionar e num lugar vazio do quadro para soltar a seleção. Depois escolha o amarelo, desenhe com a Caneta, leve a amarela para o fundo e clique em Uma camada para a frente."
         },
         {
           "kind": "screens",
@@ -1315,6 +1325,11 @@
               "text": "Leva a forma escolhida para trás de todas as outras."
             },
             {
+              "image": "botao-selecionar.png",
+              "title": "Selecionar",
+              "text": "Escolhe uma forma para mover."
+            },
+            {
               "image": "botao-uma-camada-frente.png",
               "title": "Uma camada para a frente",
               "text": "Traz a forma escolhida um passo para a frente."
@@ -1369,7 +1384,7 @@
           "screens": [
             {
               "image": "pinta-quadros-pedra.jpg",
-              "caption": "A faixa Spritesheet, com a animação girando.",
+              "caption": "A faixa Spritesheet, com a animação chamas.",
               "marks": [
                 {
                   "n": "1",
@@ -1573,6 +1588,11 @@
         {
           "kind": "step",
           "number": 3,
+          "text": "Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois de trocar, faça o mesmo para ele voltar."
+        },
+        {
+          "kind": "step",
+          "number": 4,
           "text": "Clique em nave-falcao-azul e escolha minha-nave. Largura 56 e altura 64 continuam."
         },
         {
@@ -1691,7 +1711,7 @@
           "title": "O que investigar",
           "list": [
             "O relógio de nascer muda quantas pedras aparecem",
-            "A velocidade da animação muda o giro",
+            "A velocidade da animação muda o ritmo das crateras e das chamas",
             "Cada pedra precisa ganhar a animação",
             "A caixa de 100% é a pedra inteira"
           ]
@@ -1714,7 +1734,7 @@
         {
           "kind": "step",
           "number": 1,
-          "text": "Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação)."
+          "text": "Clique em Expandir. Em Ao iniciar, logo abaixo de Animar sprite nave: Carregar folha de quadros (Jogo 2D → Sprites → Animação)."
         },
         {
           "kind": "step",
@@ -1752,12 +1772,12 @@
         {
           "kind": "step",
           "number": 1,
-          "text": "Encontre a área Enquanto estiver rodando e siga até o relógio A cada 1.5 segundos."
+          "text": "Em Enquanto estiver rodando, siga até o relógio A cada 1.5 segundos. Dentro do Se jogando, no bloco No grupo asteroides criar um sprite, escreva pedra depois de chamado."
         },
         {
           "kind": "step",
           "number": 2,
-          "text": "Dentro do Se jogando, no bloco No grupo asteroides criar um sprite: depois de chamado, escreva pedra."
+          "text": "Se o jogo cobrir o fim do bloco, clique no menu de três pontinhos e em Mostrar o jogo, para esconder o jogo. Depois de trocar, faça o mesmo para ele voltar."
         },
         {
           "kind": "step",
@@ -1774,9 +1794,7 @@
         {
           "kind": "tests",
           "title": "Teste",
-          "list": [
-            "Antes do Enter, nenhuma pedra nasce; na partida, as pedras nascem com o seu desenho, ainda espremidas."
-          ]
+          "list": ["Só depois do Enter as pedras nascem, com o seu desenho, ainda espremidas."]
         },
         {
           "kind": "delivery",
@@ -1802,7 +1820,7 @@
         {
           "kind": "step",
           "number": 2,
-          "text": "Troque heroi por pedra e andar por folhaPedra. Na animação, escolha girando."
+          "text": "Troque heroi por pedra e andar por folhaPedra. Na animação, escolha chamas: os quadros ficam do 0 ao 1."
         },
         {
           "kind": "drawing",
@@ -1871,16 +1889,16 @@
       "scene": "jogo-meu-jeito",
       "kicker": "Aula 8 · Parte 2 · Experiência",
       "title": "A versão publicada",
-      "subtitle": "Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; só publicar de novo atualiza a cópia. Por isso, vale testar a partida inteira antes de publicar.",
+      "subtitle": "Publicar no Mural guarda uma cópia do jogo daquele instante. Mudar o projeto depois não muda o Mural; para atualizar a cópia, envie a versão nova à equipe e compartilhe de novo. Por isso, vale testar a partida inteira antes de publicar.",
       "items": [
         {
           "kind": "box",
           "tone": "experience",
           "title": "O que investigar",
           "list": [
-            "Publicar guarda uma cópia do jogo daquele instante",
+            "Compartilhar guarda uma cópia do jogo daquele instante",
             "Mudar o projeto não muda o Mural",
-            "Publicar de novo atualiza o Mural",
+            "Enviar a versão nova e compartilhar de novo atualiza o Mural",
             "A partida inteira mostra se tudo funciona junto"
           ]
         },
@@ -1907,7 +1925,7 @@
         {
           "kind": "step",
           "number": 2,
-          "text": "Clique no texto e escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga. Tire o nome Nave Contra Asteroides."
+          "text": "Clique no texto e, no lugar da descrição antiga, da Nave Contra Asteroides, escreva como é o seu jogo: o nome, a sua nave, as suas pedras e como se joga."
         },
         {
           "kind": "drawing",
@@ -1950,7 +1968,7 @@
         {
           "kind": "step",
           "number": 3,
-          "text": "Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem girando; jogue até um resultado e aperte Enter."
+          "text": "Clique em Rodar de novo e teste: antes do Enter nada se mexe; na partida, a sua nave anima, dispara e as suas pedras nascem animadas; jogue até um resultado e aperte Enter."
         },
         {
           "kind": "drawing",
@@ -2008,12 +2026,12 @@
         {
           "kind": "step",
           "number": 3,
-          "text": "Mudou o jogo depois? Envie a versão nova e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou."
+          "text": "Mudou o jogo depois? Envie a versão nova à equipe e compartilhe de novo: o Mural guarda a cópia do jogo enviado quando você publicou."
         },
         {
           "kind": "step",
           "number": 4,
-          "text": "Você também pode concluir sem publicar. Feche a janela e clique em Concluir aula."
+          "text": "Quando terminar de compartilhar, feche a janela e clique em Concluir aula. Se preferir não publicar, é só clicar em Concluir aula."
         },
         {
           "kind": "tests",
@@ -2040,7 +2058,7 @@
           "kind": "box",
           "tone": "note",
           "title": "Como enviar",
-          "text": "Nas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em <b>Verificar projeto</b>, corrija o que faltar e, quando aparecer <b>Objetivo cumprido!</b>, clique em Enviar meu projeto e confirme em <b>Enviar</b>. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em <b>Concluir aula</b>."
+          "text": "Nas Aulas 2 a 5, a última parte de desenho envia o desenho: clique em <b>Reduzir</b>, em <b>Enviar meu desenho</b> e confirme em <b>Enviar</b>. Os envios das Aulas 3 e 5 levam a nave e a pedra para o jogo, com os nomes minha-nave e minha-pedra. Nas Aulas 1, 6, 7 e 8, a última montagem envia o projeto: clique em <b>Verificar projeto</b>, corrija o que faltar e, quando aparecer <b>Objetivo cumprido!</b>, clique em Enviar meu projeto e confirme em <b>Enviar</b>. Depois de cada envio vem o quiz da aula: escolha uma resposta, veja a cena e a explicação e, quando terminar, clique em <b>Concluir aula</b>. Na Aula 8, o quiz termina na <b>Próxima parte</b>: o compartilhar, opcional, vem antes do <b>Concluir aula</b>."
         },
         {
           "kind": "note",

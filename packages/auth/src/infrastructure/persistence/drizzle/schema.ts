@@ -276,6 +276,8 @@ export const profiles = auth.table(
     name: text('name').notNull(),
     publicNickname: text('public_nickname'),
     identityConfirmedAt: timestamp('identity_confirmed_at', { withTimezone: true }),
+    // CAS do cadastro privado, separado da versão de autoridade dos guardiões.
+    detailsVersion: integer('details_version').notNull().default(1),
     // URL pública da foto (só http(s); upload é do app cliente → R2; fora das claims).
     avatarUrl: text('avatar_url'),
     // WhatsApp de contato do perfil (opcional; sem envio automático na v1).
@@ -308,6 +310,7 @@ export const profiles = auth.table(
   // Lista da grade (perfis ativos da conta, em ordem) + contagem do limite.
   (t) => [
     check('profiles_admission_state_ck', sql`${t.admissionState} in ('pending','ready')`),
+    check('profiles_details_version_ck', sql`${t.detailsVersion} >= 1`),
     check(
       'profiles_custody_expand_ck',
       sql`
@@ -1259,7 +1262,29 @@ export const familyIdentityBackfillItems = auth.table(
   ],
 )
 
+/** Recibos sem cópia de nome/nascimento. O autor histórico não impede remover seu login. */
+export const profileDetailsOperations = auth.table(
+  'profile_details_operations',
+  {
+    actorUserId: uuid('actor_user_id').notNull(),
+    requestId: uuid('request_id').notNull(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    requestHash: text('request_hash').notNull(),
+    detailsVersion: integer('details_version').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.actorUserId, t.requestId] }),
+    index('profile_details_operations_profile_idx').on(t.profileId),
+    check('profile_details_operations_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check('profile_details_operations_version_ck', sql`${t.detailsVersion} >= 1`),
+  ],
+)
+
 export const schema = {
+  profileDetailsOperations,
   familyIdentityBackfillRuns,
   familyIdentityBackfillItems,
   familyAccounts,

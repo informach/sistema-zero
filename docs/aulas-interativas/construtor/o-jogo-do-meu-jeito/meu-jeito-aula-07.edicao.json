@@ -8,39 +8,39 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-abertura",
-    "video-experiencia",
-    "video-folha-pedra",
-    "video-trocar-pedra",
-    "video-animar-pedra",
-    "video-caixa-pedra"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-folha-pedra",
+    "video-v2-trocar-pedra",
+    "video-v2-animar-pedra",
+    "video-v2-caixa-pedra"
   ],
   "intervencoes": [
     {
-      "id": "video-abertura-K1",
-      "clipe": "video-abertura",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "as crateras mudando. Clique no jogo e aperte Enter para começar a partida. Repare: toda pedra nova já nasce girando.",
+      "ancoraAntes": "e aperte Enter para começar a partida. Repare: toda pedra nova já nasce animada, com as crateras e as chamas mexendo.",
       "ancoraDepois": "Ela precisa ganhar a animação ao nascer. Você vai ver como nesta aula. Agora é a sua vez: jogue a versão pronta e olhe",
-      "falaPrincipal": "Cada pedra precisa aprender a girar sozinha?",
-      "falaPersonagem": "Cada pedra precisa aprender a girar sozinha?",
+      "falaPrincipal": "Cada pedra precisa aprender a se mexer sozinha?",
+      "falaPersonagem": "Cada pedra precisa aprender a se mexer sozinha?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-experiencia-K1",
-      "clipe": "video-experiencia",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Debinha",
       "ocorrencia": 1,
-      "ancoraAntes": "cada pedra nasce com o nome pedra, ganha a animação girando e a caixa de 100 por cento, do tamanho da pedra inteira.",
+      "ancoraAntes": "ganha a animação chamas, com as crateras e as chamas mexendo, e a caixa de 100 por cento, do tamanho da pedra inteira.",
       "ancoraDepois": "Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai",
-      "falaPrincipal": "E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?",
-      "falaPersonagem": "E se eu deixar o relógio das pedras mais lento, elas giram mais devagar?",
+      "falaPrincipal": "E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?",
+      "falaPersonagem": "E se eu deixar o relógio das pedras mais lento, as chamas mexem mais devagar?",
       "tags": ["[curious]"]
     },
     {
-      "id": "video-folha-pedra-K1",
-      "clipe": "video-folha-pedra",
+      "id": "video-v2-folha-pedra-K1",
+      "clipe": "video-v2-folha-pedra",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "e heroi-andando por minha-pedra. Nos quadros, troque os dois 32 por 64: a pedra foi desenhada num quadro maior.",
@@ -50,8 +50,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-trocar-pedra-K1",
-      "clipe": "video-trocar-pedra",
+      "id": "video-v2-trocar-pedra-K1",
+      "clipe": "video-v2-trocar-pedra",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "48. Clique em Rodar de novo e aperte Enter. As pedras são as suas, mas espremidas: a folha ainda não foi usada.",
@@ -61,8 +61,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-caixa-pedra-K1",
-      "clipe": "video-caixa-pedra",
+      "id": "video-v2-caixa-pedra-K1",
+      "clipe": "video-v2-caixa-pedra",
       "personagem": "Debinha",
       "ocorrencia": 1,
       "ancoraAntes": "e a regra continua a mesma. Clique em Rodar de novo e aperte Enter. Dispare nas suas pedras e deixe uma bater na nave.",

@@ -678,6 +678,14 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
     return (await this.listForParent(accountUserId)).filter((profile) => profile.isSelectable)
   }
 
+  async listLegacyForSession(accountUserId: string, includePending: boolean) {
+    // Esta fixture representa somente perfis legados; custódia canônica é provada no PostgreSQL.
+    if (!this.accountActive(accountUserId)) return []
+    return includePending
+      ? this.listForParent(accountUserId)
+      : this.listActiveByAccount(accountUserId)
+  }
+
   async findById(id: string): Promise<ProfileAggregate | null> {
     const p = this.byId.get(id)
     return p ? ProfileAggregate.restore({ ...p }) : null

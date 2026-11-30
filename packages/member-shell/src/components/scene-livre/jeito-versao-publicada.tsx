@@ -25,15 +25,16 @@ import { DicaLivre, LinhaDaIdeia, Numeros, useDescobertas } from './nave-b-comum
 /**
  * A versão publicada (`jeito-versao-publicada`, Aula 8 de O Jogo do Meu Jeito, 29/11/2026) em
  * exploração livre: só a IDEIA, no molde da `jeito-folha-quadros`. O projeto e o Mural lado a lado;
- * a criança publica, troca a frase da vitória do projeto, publica de novo e testa a partida inteira.
+ * a criança envia e compartilha, troca a frase da vitória do projeto, envia a versão nova e compartilha
+ * outra vez e testa a partida inteira. O botão "Enviar e compartilhar" junta os dois passos da aula.
  * Cada linha da figura "O jogo no Mural" só se revela depois de a criança ver aquele caso. Falas:
  * `jeito/versao-publicada-guia.ts` do core.
  */
 
 const O_QUE_COMPARAR: Record<string, string> = {
-  snapshot: 'Publique e compare o projeto com o Mural.',
-  'change-not-published': 'Com o jogo publicado, troque a frase do projeto.',
-  'republish-updates': 'Publique de novo e compare.',
+  snapshot: 'Envie, compartilhe e compare o projeto com o Mural.',
+  'change-not-published': 'Com o jogo no Mural, troque a frase do projeto.',
+  'republish-updates': 'Envie a versão nova, compartilhe outra vez e compare.',
   'full-test-path': 'Teste a abertura, a partida, o resultado e o recomeço.',
 }
 
@@ -84,19 +85,19 @@ function IdeiaDaPublicada({
       <div className="memory-actions">
         <LinhaDaIdeia
           icone={<Camera size={20} />}
-          caso="Publicar o jogo"
+          caso="Enviar e compartilhar o jogo"
           revelado={visto.copia}
           resultado="O Mural guardou uma cópia do jogo daquele instante"
         />
         <LinhaDaIdeia
           icone={<MessageSquareText size={20} />}
-          caso="Mudar o projeto depois de publicar"
+          caso="Mudar o projeto depois de compartilhar"
           revelado={visto.muda}
           resultado="O Mural continuou com a versão de antes"
         />
         <LinhaDaIdeia
           icone={<RefreshCw size={20} />}
-          caso="Publicar de novo"
+          caso="Enviar a versão nova e compartilhar outra vez"
           revelado={visto.atualiza}
           resultado="A cópia do Mural trocou pela versão de agora"
         />
@@ -157,7 +158,8 @@ export function LivreJeitoVersaoPublicada() {
       }
     >
       <p className="sz-discovery-small" id={ajuda}>
-        O projeto fica à esquerda, e o Mural, à direita.
+        O projeto fica à esquerda, e o Mural, à direita. Enviar e compartilhar junta os dois passos
+        da aula: enviar a versão à equipe e compartilhar no Mural.
       </p>
       <div className="sz-discovery-controls free-controls" aria-describedby={ajuda}>
         <SceneButton

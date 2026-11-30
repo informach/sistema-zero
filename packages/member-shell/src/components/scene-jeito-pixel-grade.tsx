@@ -16,8 +16,9 @@ import {
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
 import { FolhaDaNave } from './scene-atelie-stages'
-import { SceneCanvas, Texto } from './scene-canvas'
+import { SceneCanvas, Texto, usePalco } from './scene-canvas'
 import { useSceneCenario } from './scene-cenario-context'
+import { useQuebra } from './scene-jeito-partida'
 
 /**
  * ⭐ O palco da grade de pixels (`jeito-pixel-grade`, Aula 2 de O Jogo do Meu Jeito, 29/11/2026), no
@@ -37,6 +38,11 @@ import { useSceneCenario } from './scene-cenario-context'
 const ESPELHO = { x: 12, y: 10, w: 184, h: 280, grade: { x: 24, y: 76, casa: 10 } } as const
 const BALDE = { x: 204, y: 10, w: 160, h: 280, grade: { x: 214, y: 86, casa: 14 } } as const
 const NAVE = { x: 372, y: 10, w: 176, h: 280, escala: 2.8, topo: 62 } as const
+/**
+ * No estreito (a letra do piso, ~21 unidades) os títulos dos quadros vão em duas linhas e o tamanho
+ * da nave também ("no jogo:" e "56 por 64"): a nave desce e encolhe um pouco para caber entre eles.
+ */
+const NAVE_ESTREITA = { escala: 2.3, topo: 74 } as const
 
 /** A guia clarinha da nave na grade do espelho (a metade esquerda; a direita é o espelho dela). */
 const GUIA: readonly JeitoPixelCasa[] = [
@@ -92,15 +98,17 @@ function Quadro({
   w,
   h,
   titulo,
-  estreito,
 }: {
   x: number
   y: number
   w: number
   h: number
   titulo: string
-  estreito: boolean
 }) {
+  const palco = usePalco()
+  const quebra = useQuebra()
+  const tamanho = palco.estreito ? 18 : 15
+  const linhas = palco.estreito ? quebra(titulo, w - 16, tamanho) : [titulo]
   return (
     <>
       <rect
@@ -111,15 +119,18 @@ function Quadro({
         rx={10}
         className="fill-scene-card stroke-scene-line"
       />
-      <Texto
-        x={x + 10}
-        y={y + 26}
-        tamanho={estreito ? 18 : 15}
-        fontWeight="700"
-        className="fill-scene-ink"
-      >
-        {titulo}
-      </Texto>
+      {linhas.map((linha, i) => (
+        <Texto
+          key={linha}
+          x={x + 8}
+          y={y + 26 + i * palco.letra(tamanho) * 1.05}
+          tamanho={tamanho}
+          fontWeight="700"
+          className="fill-scene-ink"
+        >
+          {linha}
+        </Texto>
+      ))}
     </>
   )
 }
@@ -226,12 +237,19 @@ function FormaDoBalde({ p }: { p: SceneState['jeitoPixelGrade'] }) {
   )
 }
 
-function NaveNoTamanho({ p, estreito }: { p: SceneState['jeitoPixelGrade']; estreito: boolean }) {
+function NaveNoTamanho({ p }: { p: SceneState['jeitoPixelGrade'] }) {
+  const palco = usePalco()
+  const { escala, topo } = palco.estreito ? NAVE_ESTREITA : NAVE
   const { largura, altura } = jeitoPixelMedida(p.tamanho)
-  const w = largura * NAVE.escala
-  const h = altura * NAVE.escala
+  const w = largura * escala
+  const h = altura * escala
   const x = NAVE.x + (NAVE.w - w) / 2
-  const y = NAVE.topo
+  const y = topo
+  const onde = p.tamanho === 'jogo' ? 'no jogo' : 'no desenho'
+  const medida = palco.estreito
+    ? [`${onde}:`, `${largura} por ${altura}`]
+    : [`${onde}: ${largura} por ${altura}`]
+  const entreLinhas = palco.letra(17) * 1.05
   const colunas = JEITO_PIXEL.desenho.largura
   const linhas = JEITO_PIXEL.desenho.altura
   // A grade dos quadradinhos do desenho, esticada junto com a nave: cada um vira um bloquinho.
@@ -264,17 +282,18 @@ function NaveNoTamanho({ p, estreito }: { p: SceneState['jeitoPixelGrade']; estr
         strokeWidth={1.5}
         strokeDasharray="4 4"
       />
-      <Texto
-        x={NAVE.x + NAVE.w / 2}
-        y={NAVE.y + NAVE.h - 14}
-        textAnchor="middle"
-        tamanho={estreito ? 17 : 14}
-        className="fill-scene-ink-soft"
-      >
-        {p.tamanho === 'jogo'
-          ? `no jogo: ${largura} por ${altura}`
-          : `no desenho: ${largura} por ${altura}`}
-      </Texto>
+      {medida.map((linha, i) => (
+        <Texto
+          key={linha}
+          x={NAVE.x + NAVE.w / 2}
+          y={NAVE.y + NAVE.h - 14 - (medida.length - 1 - i) * entreLinhas}
+          textAnchor="middle"
+          tamanho={palco.estreito ? 17 : 14}
+          className="fill-scene-ink-soft"
+        >
+          {linha}
+        </Texto>
+      ))}
     </g>
   )
 }
@@ -290,17 +309,13 @@ export function JeitoPixelGradeStage({ state, cast }: { state: SceneState; cast?
       titulo="A grade de pixels"
       descricao={descricaoDoPalco(p)}
     >
-      {(palco) => (
-        <>
-          <FundoDoCenario cenario={mundo} w={560} h={300} detalhe="calmo" />
-          <Quadro {...ESPELHO} titulo="Espelho lado a lado" estreito={palco.estreito} />
-          <GradeDoEspelho p={p} />
-          <Quadro {...BALDE} titulo="Balde de tinta" estreito={palco.estreito} />
-          <FormaDoBalde p={p} />
-          <Quadro {...NAVE} titulo="Tamanho da nave" estreito={palco.estreito} />
-          <NaveNoTamanho p={p} estreito={palco.estreito} />
-        </>
-      )}
+      <FundoDoCenario cenario={mundo} w={560} h={300} detalhe="calmo" />
+      <Quadro {...ESPELHO} titulo="Espelho lado a lado" />
+      <GradeDoEspelho p={p} />
+      <Quadro {...BALDE} titulo="Balde de tinta" />
+      <FormaDoBalde p={p} />
+      <Quadro {...NAVE} titulo="Tamanho da nave" />
+      <NaveNoTamanho p={p} />
     </SceneCanvas>
   )
 }

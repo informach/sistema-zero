@@ -1,4 +1,4 @@
-import { VerifiedActorSchema } from '@sistemazero/core/family-identity'
+import { type VerifiedActor, VerifiedActorSchema } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, isNull } from 'drizzle-orm'
@@ -100,4 +100,39 @@ export async function withCurrentParentCommand<T>(
   if (!Number.isFinite(completedAt) || completedAt < now.getTime() || completedAt >= validUntil)
     throw new FamilyAuthorityUnavailableError()
   return result
+}
+
+export async function readForCurrentParent<T>(
+  db: Database,
+  clock: () => Date,
+  actorInput: VerifiedActor,
+  now: Date,
+  read: (tx: Transaction, userId: string) => Promise<{ value: T; validUntil: number }>,
+): Promise<T> {
+  const actor = VerifiedActorSchema.parse(actorInput)
+  if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
+    throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+  if (!Number.isFinite(now.getTime())) throw new FamilyAuthorityUnavailableError()
+  return db.transaction(
+    async (tx) => {
+      const session = await readCurrentParentSession(tx, actor.actorId, actor.sessionId, now)
+      if (!session || session.authenticatedAt > Math.floor(now.getTime() / 1000))
+        throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+      const result = await read(tx, actor.actorId),
+        completedAt = clock()
+      const validUntil = Math.min(
+        now.getTime() + 2000,
+        Date.parse(session.expiresAt),
+        result.validUntil,
+      )
+      if (
+        !Number.isFinite(completedAt.getTime()) ||
+        completedAt < now ||
+        validUntil <= completedAt.getTime()
+      )
+        throw new FamilyAuthorityUnavailableError()
+      return result.value
+    },
+    { isolationLevel: 'repeatable read', accessMode: 'read only' },
+  )
 }

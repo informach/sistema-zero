@@ -34,7 +34,7 @@ const VITORIA: SceneAction[] = Array.from({ length: 20 }, () => ({
  * - `jeito-publicada-antiga`: antes do teste, o jogo publicado (o projeto e o Mural iguais).
  *   Depois, a frase da vitória muda no projeto: o Mural continua com a antiga.
  * - `jeito-republicar`: antes do teste, a frase nova no projeto e a antiga no Mural. Depois,
- *   publicar de novo: o Mural mostra a frase nova (versão 2).
+ *   enviar a versão nova e compartilhar outra vez: o Mural mostra a frase nova (versão 2).
  * - `jeito-reinicio`: antes do teste, o projeto na tela da vitória, com 20 acertos. Depois, o
  *   Enter: a abertura de volta, com zero acertos e três vidas.
  */
@@ -51,12 +51,12 @@ export function jeitoPublicadaQuizState(
 /** O que cada caso mostra, antes e depois do teste (a mesma frase vai ao leitor de tela). */
 const DESCRICOES: Record<JeitoPublicadaQuizScene, readonly [string, string]> = {
   'jeito-publicada-antiga': [
-    'O jogo foi publicado: o projeto e o Mural têm a mesma frase da vitória, "Boa viagem, comandante!". Agora a frase vai mudar no projeto.',
-    'A frase do projeto virou "Voei com a minha nave do meu jeito!", e o Mural continuou com "Boa viagem, comandante!", a frase do instante em que o jogo foi publicado.',
+    'O jogo foi enviado e compartilhado: o projeto e o Mural têm a mesma frase da vitória, "Boa viagem, comandante!". Agora a frase vai mudar no projeto.',
+    'A frase do projeto virou "Voei com a minha nave do meu jeito!", e o Mural continuou com "Boa viagem, comandante!", a frase do instante em que o jogo foi compartilhado.',
   ],
   'jeito-republicar': [
-    'O projeto tem a frase "Voei com a minha nave do meu jeito!", e o Mural ainda mostra "Boa viagem, comandante!". Agora o jogo vai ser publicado de novo.',
-    'Publicando de novo, a cópia do Mural trocou pela versão 2, com a frase "Voei com a minha nave do meu jeito!".',
+    'O projeto tem a frase "Voei com a minha nave do meu jeito!", e o Mural ainda mostra "Boa viagem, comandante!". Agora a versão nova vai ser enviada à equipe e compartilhada outra vez.',
+    'Com a versão nova enviada e compartilhada, a cópia do Mural trocou pela versão 2, com a frase "Voei com a minha nave do meu jeito!".',
   ],
   'jeito-reinicio': [
     'O projeto está na tela da vitória, com 20 acertos e 3 vidas. Agora o Enter vai ser usado na tela do resultado.',

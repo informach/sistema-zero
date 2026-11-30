@@ -283,8 +283,9 @@ function drawing(item: Item): string {
   return desenhos.map((d) => B.esquema(item.title ?? '', d.area, d.html)).join('')
 }
 
-const lista = (itens: string[]) =>
-  `<ul class="lista">${itens.map((t) => `<li>${daAula(t)}</li>`).join('')}</ul>`
+/** Os testes levam os botões em negrito; o que investigar (os nomes das metas) não tem botão. */
+const lista = (itens: string[], comBotoes = true) =>
+  `<ul class="lista">${itens.map((t) => `<li>${comBotoes ? daAula(t) : escapar(t)}</li>`).join('')}</ul>`
 
 function renderItem(item: Item): string {
   if (item.kind === 'drawing') return drawing(item)
@@ -308,7 +309,7 @@ function renderItem(item: Item): string {
     return caixa({
       ...boxStyle(item),
       titulo: item.title,
-      html: item.list ? lista(item.list) : text,
+      html: item.list ? lista(item.list, false) : text,
     })
   throw new Error(`Item desconhecido no caderno: ${item.kind}`)
 }

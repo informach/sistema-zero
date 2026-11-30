@@ -6,7 +6,7 @@ A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para g
 
 ## Parte 1. O motor que pulsa
 
-**Clipe:** `video-abertura`
+**Clipe:** `video-v2-abertura`
 
 **Na tela:** No "Oi", a tela mostra o título O motor que pulsa sobre a cena inicial do jogo pronto [na edição: título O motor que pulsa]. No "Clique no jogo e aperte Enter", ampliar o jogo pronto [ampliar jogo], clicar no meio do jogo [tocar jogo] e apertar Enter [tecla Enter]. No "Olha o fogo do motor aqui embaixo: ele cresce e diminui.", apontar [apontar jogo 400 456]. No "Como um desenho parado consegue se mexer?", manter a cena parada. No "Agora é a sua vez", voltar ao tamanho da aula [voltar à aula]. No "Quando terminar, clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não mostrar o Pinta: o desenho vem nas próximas partes.
 
@@ -32,7 +32,7 @@ A professora grava toda a fala principal. Copie o arquivo .elevenlabs.txt para g
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-abertura-K1 | Debinha | 1 | parar. Clique no jogo e aperte Enter para começar a partida. Olha o fogo do motor aqui embaixo: ele cresce e diminui. | Como um desenho parado consegue se mexer? | Com dois desenhos quase iguais, trocando bem rápido. Você vai ver como. Agora é a sua vez: jogue a versão pronta e olhe | [curious] |
+| video-v2-abertura-K1 | Debinha | 1 | parar. Clique no jogo e aperte Enter para começar a partida. Olha o fogo do motor aqui embaixo: ele cresce e diminui. | Como um desenho parado consegue se mexer? | Com dois desenhos quase iguais, trocando bem rápido. Você vai ver como. Agora é a sua vez: jogue a versão pronta e olhe | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -40,7 +40,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 2. Os quadros da animação
 
-**Clipe:** `video-experiencia`
+**Clipe:** `video-v2-experiencia`
 
 **Na tela:** A experiência aparece no tamanho da aula, com a cena parada. Do "Sabe aqueles bloquinhos" até o "Cada folha é um quadro", a tela fica parada, e a edição troca esse trecho por um desenho nosso com o Zappy folheando um bloquinho em que um foguete solta fogo [na edição: o Zappy e o bloquinho]. No "No seu jogo", a tela volta para a experiência. No "pense na sua resposta e diga em voz alta", manter a cena parada, sem apontar controles. No "Agora você vai investigar", ampliar a experiência [ampliar experiência] e deixar a cena parada, com os dois quadros iguais na faixa Spritesheet e a Prévia parada. No "O Zappy vai te mostrando", apontar o Zappy ao lado da fala dele [apontar zappy]. No "Quando terminar", voltar ao tamanho da aula [voltar à aula]. No "clique em Próxima parte", clicar em **Próxima parte** [próxima parte]. Não falar de blocos nem de código. O vídeo explica a ideia e convida, sem mostrar os controles nem a ordem dos testes (molde do Cadê, 02/11/2026).
 
@@ -66,7 +66,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-experiencia-K1 | Debinha | 1 | a nave vai ter dois quadros: num, o fogo do motor é curto; no outro, mais comprido. Passando os dois, o motor pulsa. | E se os dois quadros forem iguaizinhos? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
+| video-v2-experiencia-K1 | Debinha | 1 | a nave vai ter dois quadros: num, o fogo do motor é curto; no outro, mais comprido. Passando os dois, o motor pulsa. | E se os dois quadros forem iguaizinhos? | Antes de testar, pense na sua resposta e diga em voz alta. Depois, a experiência mostra se você acertou. Agora você vai | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -76,7 +76,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 3. O fogo do quadro 1
 
-**Clipe:** `video-primeiro-fogo`
+**Clipe:** `video-v2-primeiro-fogo`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o bloco do Pinta da aula, que abre com a nave enviada na aula passada. No "O Pinta abre com a nave que você enviou na aula passada. Hoje ela ganha o fogo do motor, nas quatro linhas vazias embaixo dela.", apontar a nave e as quatro linhas vazias. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Embaixo, na faixa Spritesheet, confira que o quadro 1 da animação voando está escolhido.", apontar o quadro 1 na faixa **Spritesheet**. No "Clique no Lápis, escolha um laranja e desenhe um fogo curto embaixo do motor, com duas linhas de altura.", clicar em **Lápis**, escolher laranja e desenhar o fogo curto. No "Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro.", pintar o meio do fogo de amarelo. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
@@ -106,7 +106,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-primeiro-fogo-K1 | Debinha | 1 | embaixo do motor, com duas linhas de altura. Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro. | O fogo pode usar as quatro linhas? | Neste quadro, não. O fogo curto usa duas linhas, e o comprido, do quadro 2, vai usar as quatro. É essa diferença que | [curious] |
+| video-v2-primeiro-fogo-K1 | Debinha | 1 | embaixo do motor, com duas linhas de altura. Com um amarelo, pinte o meio do fogo. O fogo fica mais quente no centro. | O fogo pode usar as quatro linhas? | Neste quadro, não. O fogo curto usa duas linhas, e o comprido, do quadro 2, vai usar as quatro. É essa diferença que | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -114,7 +114,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 4. O quadro 2 com o Fantasma
 
-**Clipe:** `video-segundo-quadro`
+**Clipe:** `video-v2-segundo-quadro`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com o fogo curto no quadro 1 e o quadro 2 vazio. No "Agora o quadro 2. Ele precisa ser quase igual ao quadro 1, só com o fogo mais comprido. O jeito mais fácil é duplicar o quadro 1.", apontar os dois quadros na faixa **Spritesheet**. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Na faixa Spritesheet, clique no quadro 2, que está vazio, e em Apagar quadro.", clicar no quadro 2 e em **Apagar quadro**. No "Agora clique no quadro 1 e em Duplicar quadro. Aparece um quadro 2 igualzinho ao 1.", clicar no quadro 1 e em **Duplicar quadro**, e mostrar o quadro 2 novo. No "Com o quadro 2 escolhido, clique em Fantasma do quadro anterior. O quadro 1 aparece clarinho por baixo.", clicar em **Fantasma do quadro anterior**. No "Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave.", desenhar o fogo comprido no quadro 2, com o fantasma do fogo curto à vista. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "depois em Próxima parte", clicar em **Próxima parte**.
 
@@ -146,7 +146,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-segundo-quadro-K1 | Debinha | 1 | por baixo. Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave. | E se eu mexer na nave inteira no quadro 2? | Aí a nave pula de um lado para o outro e parece tremer. Mude só o fogo. Se alguma coisa saiu diferente do que você | [curious] |
+| video-v2-segundo-quadro-K1 | Debinha | 1 | por baixo. Com o Lápis, deixe o fogo do quadro 2 mais comprido, usando as quatro linhas. Não mexa no corpo da nave. | E se eu mexer na nave inteira no quadro 2? | Aí a nave pula de um lado para o outro e parece tremer. Mude só o fogo. Se alguma coisa saiu diferente do que você | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 
@@ -154,7 +154,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 ## Parte 5. O ritmo do motor
 
-**Clipe:** `video-ritmo`
+**Clipe:** `video-v2-ritmo`
 
 **Na tela:** Gravação à mão: o palco não desenha no Pinta. A parte começa com os dois quadros prontos. No "Hora de ver o motor pulsar.", apontar a **Prévia**. No "Clique em Expandir, aqui em cima, para o Pinta ocupar a tela toda.", clicar em **Expandir**. No "Na Prévia, clique em Reproduzir. O Pinta passa o quadro 1 e o quadro 2, sem parar.", clicar em **Reproduzir** na **Prévia** e deixar o motor pulsar. No "Se quiser mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo.", clicar em **Configurações da animação** e mostrar a **Velocidade**, sem mudar. No "clique em Desfazer", mostrar onde fica o **Desfazer**, sem usar. No "clique em Reduzir", clicar em **Reduzir**. No "clique em Enviar meu desenho", clicar em **Enviar meu desenho** e, no "confirme em Enviar", em **Enviar**. No "Pronto, a sua nave tem um motor que pulsa!", mostrar a mensagem **Desenho enviado!**. No "Quando aparecer Desenho enviado!, clique em Próxima parte", clicar em **Próxima parte**. Não preencher o recado.
 
@@ -188,7 +188,7 @@ No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho 
 
 | ID | Personagem | Ocorrência | Âncora anterior | Fala exata substituída | Âncora posterior | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
-| video-ritmo-K1 | Debinha | 1 | mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo. | E quando a minha nave vai para o jogo? | Na Aula 6. Quando você envia o desenho, ele fica guardado com o nome minha-nave, e o jogo vai buscar lá. Se alguma | [curious] |
+| video-v2-ritmo-K1 | Debinha | 1 | mudar o ritmo, clique em Configurações da animação e mude a Velocidade. O desenho leva essa velocidade para o jogo. | E quando a minha nave vai para o jogo? | Na Aula 6. Quando você envia o desenho, ele fica guardado com o nome minha-nave, e o jogo vai buscar lá. Se alguma | [curious] |
 
 No adulto, manter toda a fala da professora. No kids, silenciar apenas o trecho marcado e substituir pelo áudio do personagem, sem sobrepor vozes.
 

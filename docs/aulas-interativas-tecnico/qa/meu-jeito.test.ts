@@ -37,6 +37,7 @@ import { avatarDaAula } from './avatares-video'
 import {
   ARQUIVO_DA_AULA,
   cenasPendentes,
+  chaveDoVideo,
   comCenasConhecidas,
   jeitoAulas,
   manifestoDoJeito,
@@ -46,7 +47,7 @@ import {
   validarManifestoDoJeito,
 } from './gerar-meu-jeito'
 import { GESTO_NA_TELA } from './gestos-na-tela'
-import { VAGA_NAVE, VAGA_PEDRA } from './meu-jeito-arte'
+import { ANIMACAO_NAVE, ANIMACAO_PEDRA, VAGA_NAVE, VAGA_PEDRA } from './meu-jeito-arte'
 import { FECHO_DA_EXPERIENCIA, type JeitoTrecho } from './meu-jeito-editorial'
 import {
   blocoDaExperiencia,
@@ -225,6 +226,25 @@ describe('O Jogo do Meu Jeito: estrutura das oito aulas', () => {
     expect(m.retireBlockKeys.length).toBeLessThanOrEqual(200)
     expect(m.retireBlockKeys.some((k) => novas.has(k))).toBe(false)
   })
+
+  test.each(
+    manifestos.map((m) => [m.lessonSlug, m] as const),
+  )('%s: os vídeos usam a chave nova, e nenhuma chave de vídeo antiga volta (o videoId seria herdado)', (slug, m) => {
+    const legado = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, 'meu-jeito-legado.json'), 'utf8'),
+    ).aulas[slug] as { blocos: string[]; retiradas: string[] }
+    const antigas = new Set([...legado.blocos, ...legado.retiradas])
+    const videos = m.blocks.filter((b) => 'plannedVideo' in b).map((b) => b.key)
+    expect(videos.length).toBeGreaterThan(0)
+    for (const k of videos) {
+      expect(k.startsWith('video-v2-'), k).toBe(true)
+      expect(antigas.has(k), k).toBe(false)
+    }
+    // As chaves de vídeo da primeira versão da reescrita (video-<parte>) saem pela importação.
+    for (const s of m.sections)
+      if (s.blockKeys.includes(`video-v2-${s.key}`))
+        expect(m.retireBlockKeys, `${slug}/${s.key}`).toContain(`video-${s.key}`)
+  })
 })
 
 describe('O Jogo do Meu Jeito: Estúdio, Pinta e vagas de arte', () => {
@@ -270,28 +290,28 @@ describe('O Jogo do Meu Jeito: Estúdio, Pinta e vagas de arte', () => {
         kind: 'pixel-sprite',
         lado: 32,
         cadeia: 'meu-jeito-nave',
-        anim: 'voando',
+        anim: ANIMACAO_NAVE,
         vaga: undefined,
       },
       3: {
         kind: 'pixel-sprite',
         lado: 32,
         cadeia: 'meu-jeito-nave',
-        anim: 'voando',
+        anim: ANIMACAO_NAVE,
         vaga: { name: VAGA_NAVE, replaces: 'nave-falcao-azul' },
       },
       4: {
         kind: 'vector-sprite',
         lado: 64,
         cadeia: 'meu-jeito-pedra',
-        anim: 'girando',
+        anim: ANIMACAO_PEDRA,
         vaga: undefined,
       },
       5: {
         kind: 'vector-sprite',
         lado: 64,
         cadeia: 'meu-jeito-pedra',
-        anim: 'girando',
+        anim: ANIMACAO_PEDRA,
         vaga: { name: VAGA_PEDRA, replaces: 'asteroide-rocha-lunar' },
       },
     } as const
@@ -541,7 +561,9 @@ describe('O Jogo do Meu Jeito: falas, gravação e o padrão dos cursos', () => 
     aulas.map((a, i) => [a.slug, i] as const),
   )('%s: a Debinha (ímpares) ou o Dedé (pares) nas frases marcadas e na tabela do roteiro', (_, i) => {
     const aula = aulas[i]!
-    const marcadas = aula.trechos.flatMap((t) => (t.kids ?? []).map((f) => [`video-${t.key}`, f]))
+    const marcadas = aula.trechos.flatMap((t) =>
+      (t.kids ?? []).map((f) => [chaveDoVideo(t.key), f]),
+    )
     expect(marcadas.length).toBeGreaterThan(1)
     const trocas = extrairPartesElevenLabs(roteiroDoJeito(aula, manifestos[i]!)).flatMap(
       (p) => p.intervencoes,
@@ -612,12 +634,32 @@ describe('O Jogo do Meu Jeito: falas, gravação e o padrão dos cursos', () => 
     expect(problemas).toEqual([])
   })
 
+  test('o quiz termina no Concluir aula, menos na Aula 8, em que o compartilhar vem depois', () => {
+    for (const [i, a] of aulas.entries()) {
+      const quiz = a.trechos.find((t) => t.kind === 'quiz')!
+      const ultima = a.trechos.at(-1) === quiz
+      expect(quiz.ponte.endsWith(`clique em ${ultima ? 'Concluir aula' : 'Próxima parte'}.`)).toBe(
+        true,
+      )
+      expect(i === 7).toBe(!ultima)
+    }
+  })
+
+  test('as pedras não giram, a curva é o Ponto suave, e publicar de novo é enviar e compartilhar', () => {
+    // Sem as chaves retiradas (ids do curso antigo, como video-girando).
+    const tudo = manifestos.flatMap((m) => textos({ ...m, retireBlockKeys: [] })).join('\n')
+    expect(tudo).not.toMatch(/\bgir(?:ando|ar|am|a|o)\b/i)
+    expect(tudo).not.toContain('Transformar em curva')
+    expect(tudo).toContain('Ponto suave')
+    expect(tudo).not.toMatch(/\b(?:publique|publicar) de novo\b/i)
+  })
+
   test('a Aula 8 fecha com o compartilhar opcional, sem enfraquecer a entrega', () => {
     const m = manifestos[7]!
     const fecho = m.sections.at(-1)!
     expect(fecho.key).toBe('compartilhar')
     expect(fecho.objective).toContain('escolha')
-    expect(fecho.completion?.blockIds).toEqual(['video-compartilhar'])
+    expect(fecho.completion?.blockIds).toEqual(['video-v2-compartilhar'])
     expect(
       m.blocks.some(
         (b) =>

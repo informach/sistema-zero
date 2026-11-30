@@ -8,17 +8,17 @@
     "duracaoGarantidaPelaTag": false
   },
   "clipes": [
-    "video-abertura",
-    "video-experiencia",
-    "video-contorno",
-    "video-cores",
-    "video-luz",
-    "video-envio"
+    "video-v2-abertura",
+    "video-v2-experiencia",
+    "video-v2-contorno",
+    "video-v2-cores",
+    "video-v2-luz",
+    "video-v2-envio"
   ],
   "intervencoes": [
     {
-      "id": "video-abertura-K1",
-      "clipe": "video-abertura",
+      "id": "video-v2-abertura-K1",
+      "clipe": "video-v2-abertura",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "no jogo e aperte Enter para começar a partida. Repare na nave aqui embaixo: dá para ver os quadradinhos na borda dela.",
@@ -28,8 +28,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-experiencia-K1",
-      "clipe": "video-experiencia",
+      "id": "video-v2-experiencia-K1",
+      "clipe": "video-v2-experiencia",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "a nave tem 32 quadradinhos de largura e 32 de altura. No jogo, ela aparece maior, e cada quadradinho vira um bloquinho.",
@@ -39,8 +39,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-contorno-K1",
-      "clipe": "video-contorno",
+      "id": "video-v2-contorno-K1",
+      "clipe": "video-v2-contorno",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "metade. Feche a borda embaixo da nave e deixe as quatro linhas de baixo da grade vazias. Elas são do fogo do motor.",
@@ -50,8 +50,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-cores-K1",
-      "clipe": "video-cores",
+      "id": "video-v2-cores-K1",
+      "clipe": "video-v2-cores",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "e escolha a cor do corpo da nave no painel de cores. Clique dentro da nave. O corpo inteiro fica pintado de uma vez.",
@@ -61,8 +61,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-luz-K1",
-      "clipe": "video-luz",
+      "id": "video-v2-luz-K1",
+      "clipe": "video-v2-luz",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "cada asa. Se quiser, use a Linha para um risco reto de luz no corpo: clique no começo, segure, arraste e solte no fim.",
@@ -72,8 +72,8 @@
       "tags": ["[curious]"]
     },
     {
-      "id": "video-envio-K1",
-      "clipe": "video-envio",
+      "id": "video-v2-envio-K1",
+      "clipe": "video-v2-envio",
       "personagem": "Dedé",
       "ocorrencia": 1,
       "ancoraAntes": "e mover, marque a nave inteira e arraste um pouco para cima. Clique fora da nave para soltar a seleção no lugar.",

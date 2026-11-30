@@ -7,9 +7,9 @@ Extra do Construtor · O Jogo do Meu Jeito · Aula 5 de 8 · Pinta (bloco `desen
 Chamas atrás, crateras que mudam.
 
 - Intenção: explanation.
-- Blocos: video-abertura, ponte-abertura, jogo-pronto.
+- Blocos: video-v2-abertura, ponte-abertura, jogo-pronto.
 - Espaço de trabalho: não.
-- Conclusão: video-abertura, jogo-pronto.
+- Conclusão: video-v2-abertura, jogo-pronto.
 
 
 
@@ -18,9 +18,9 @@ Chamas atrás, crateras que mudam.
 Camadas e crateras.
 
 - Intenção: exploration.
-- Blocos: video-experiencia, ponte-experiencia, experiencia.
+- Blocos: video-v2-experiencia, ponte-experiencia, experiencia.
 - Espaço de trabalho: não.
-- Conclusão: video-experiencia, experiencia.
+- Conclusão: video-v2-experiencia, experiencia.
 
 
 
@@ -29,9 +29,9 @@ Camadas e crateras.
 A chama atrás da pedra.
 
 - Intenção: application.
-- Blocos: video-chama, ponte-chama.
+- Blocos: video-v2-chama, ponte-chama.
 - Espaço de trabalho: desenho.
-- Conclusão: video-chama.
+- Conclusão: video-v2-chama.
 
 
 
@@ -40,9 +40,9 @@ A chama atrás da pedra.
 O quadro 2 da pedra.
 
 - Intenção: application.
-- Blocos: video-segundo-quadro, ponte-segundo-quadro.
+- Blocos: video-v2-segundo-quadro, ponte-segundo-quadro.
 - Espaço de trabalho: desenho.
-- Conclusão: video-segundo-quadro.
+- Conclusão: video-v2-segundo-quadro.
 
 
 
@@ -51,9 +51,9 @@ O quadro 2 da pedra.
 O ritmo da pedra.
 
 - Intenção: delivery.
-- Blocos: video-ritmo, ponte-ritmo, desenho.
+- Blocos: video-v2-ritmo, ponte-ritmo, desenho.
 - Espaço de trabalho: desenho.
-- Conclusão: video-ritmo, desenho; envio atualizado.
+- Conclusão: video-v2-ritmo, desenho; envio atualizado.
 
 
 

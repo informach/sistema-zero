@@ -8,13 +8,8 @@ import type {
   ProfileWithAccountRow,
   SearchProfilesFilter,
 } from '../../../domain/ports/profile-repository.port'
+import type { ProfileAggregate } from '../../../domain/profile/profile.aggregate'
 import {
-  ProfileAggregate,
-  type ProfileSnapshot,
-  type VoiceInputConsentChange,
-} from '../../../domain/profile/profile.aggregate'
-import {
-  applyProfileDetails,
   type ProfileDetailsDecision,
   type ProfileDetailsState,
   profileDetailsState,
@@ -22,57 +17,21 @@ import {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileHasGuardianHistory } from './guardian-authority-state'
+import { persistProfileDetails, profileFromRow, voiceInputEventRow } from './profile-details-state'
 import {
   institutionLinks,
   profileAdmissions,
+  profileGuardians,
   profiles,
   profileVoiceInputEvents,
   users,
 } from './schema'
 
-type Row = typeof profiles.$inferSelect
 const OwnerSchema = z.strictObject({ profileId: z.uuid(), accountUserId: z.uuid() })
 const CreationRequestSchema = z.strictObject({
   requestId: z.uuid(),
   requestHash: z.string().regex(/^[0-9a-f]{64}$/),
 })
-
-/** A linha da trilha append-only do consentimento da fala (sempre junto do perfil). */
-function voiceInputEventRow(
-  s: ProfileSnapshot,
-  change: VoiceInputConsentChange,
-): typeof profileVoiceInputEvents.$inferInsert {
-  return {
-    profileId: s.id,
-    accountUserId: s.accountUserId,
-    enabled: change.enabled,
-    actor: change.actor,
-    impersonatorId: change.impersonatorId,
-    // A MESMA hora do `voice_input_enabled_at` (quando liga): as duas se cruzam na consulta.
-    createdAt: change.at,
-  }
-}
-
-function fromRow(row: Row): ProfileAggregate {
-  return ProfileAggregate.restore({
-    id: row.id,
-    accountUserId: row.accountUserId,
-    name: row.name,
-    publicNickname: row.publicNickname,
-    identityConfirmedAt: row.identityConfirmedAt,
-    avatarUrl: row.avatarUrl,
-    whatsapp: row.whatsapp,
-    birthDate: row.birthDate,
-    publicProfileEnabled: row.publicProfileEnabled,
-    voiceInputEnabled: row.voiceInputEnabled,
-    voiceInputEnabledAt: row.voiceInputEnabledAt,
-    status: row.status,
-    admissionState: row.admissionState,
-    sortOrder: row.sortOrder,
-    createdAt: row.createdAt,
-    updatedAt: row.updatedAt,
-  })
-}
 
 /** Repositório de perfis (Drizzle/Postgres). */
 export class DrizzleProfileRepository implements ProfileRepository {
@@ -105,7 +64,26 @@ export class DrizzleProfileRepository implements ProfileRepository {
       .from(profiles)
       .where(and(eq(profiles.accountUserId, accountUserId), eq(profiles.status, 'active')))
       .orderBy(asc(profiles.sortOrder))
-    return rows.map(fromRow)
+    return rows.map(profileFromRow)
+  }
+
+  async listLegacyForSession(accountUserId: string, includePending: boolean) {
+    const rows = await this.db
+      .select({ profile: profiles })
+      .from(profiles)
+      .innerJoin(users, eq(users.id, profiles.accountUserId))
+      .where(
+        and(
+          eq(profiles.accountUserId, accountUserId),
+          activeAccountPredicate(),
+          eq(profiles.status, 'active'),
+          includePending ? undefined : eq(profiles.admissionState, 'ready'),
+          isNull(profiles.custodyKind),
+          sql`not (${profileHasGuardianHistory()})`,
+        ),
+      )
+      .orderBy(asc(profiles.sortOrder), asc(profiles.id))
+    return rows.map(({ profile }) => profileFromRow(profile))
   }
 
   async listActiveByAccount(accountUserId: string): Promise<ProfileAggregate[]> {
@@ -120,12 +98,12 @@ export class DrizzleProfileRepository implements ProfileRepository {
         ),
       )
       .orderBy(asc(profiles.sortOrder))
-    return rows.map(fromRow)
+    return rows.map(profileFromRow)
   }
 
   async findById(id: string): Promise<ProfileAggregate | null> {
     const [row] = await this.db.select().from(profiles).where(eq(profiles.id, id)).limit(1)
-    return row ? fromRow(row) : null
+    return row ? profileFromRow(row) : null
   }
 
   async findByCreationRequest(accountUserId: string, requestId: string) {
@@ -143,7 +121,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
         ),
       )
       .limit(1)
-    return row ? { profile: fromRow(row.profile), requestHash: row.requestHash } : null
+    return row ? { profile: profileFromRow(row.profile), requestHash: row.requestHash } : null
   }
 
   async listByIds(ids: string[]): Promise<ProfileAggregate[]> {
@@ -152,7 +130,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
       .select()
       .from(profiles)
       .where(and(inArray(profiles.id, ids), eq(profiles.admissionState, 'ready')))
-    return rows.map(fromRow)
+    return rows.map(profileFromRow)
   }
 
   async listActiveByIds(ids: string[]): Promise<ProfileAggregate[]> {
@@ -167,7 +145,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
           eq(profiles.admissionState, 'ready'),
         ),
       )
-    return rows.map(fromRow)
+    return rows.map(profileFromRow)
   }
 
   async searchWithAccount(
@@ -263,7 +241,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
         .limit(1)
       if (existing)
         return existing.requestHash === request.requestHash
-          ? { outcome: 'reused', profile: fromRow(existing.profile) }
+          ? { outcome: 'reused', profile: profileFromRow(existing.profile) }
           : { outcome: 'request_conflict' }
       const [agg] = await tx
         .select({
@@ -294,6 +272,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
           updatedAt: s.updatedAt,
         })
         .returning()
+      if (!row) throw new Error('A criação do perfil não retornou a identidade persistida.')
       // Criado já com a fala ligada: a 1ª linha da trilha entra na MESMA transação.
       if (change) await tx.insert(profileVoiceInputEvents).values(voiceInputEventRow(s, change))
       await tx.insert(profileAdmissions).values({
@@ -306,7 +285,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
         updatedAt: s.createdAt,
       })
       // `row` sempre existe após um insert bem-sucedido (não-condicional).
-      return { outcome: 'created' as const, profile: fromRow(row as Row) }
+      return { outcome: 'created' as const, profile: profileFromRow(row) }
     })
     if (outcome.outcome === 'created') profile.markVoiceInputChangeSaved()
     return outcome
@@ -335,35 +314,17 @@ export class DrizzleProfileRepository implements ProfileRepository {
         )
         .for('update')
       if (row?.status !== 'active') return null
-      const profile = fromRow(row)
+      // Sob o lock do perfil: histórico explícito nunca volta à autoridade do comprador.
+      const [guardian] = await tx
+        .select({ id: profileGuardians.userId })
+        .from(profileGuardians)
+        .where(eq(profileGuardians.profileId, row.id))
+        .limit(1)
+      if (row.custodyKind !== null || guardian) return null
+      const profile = profileFromRow(row)
       const decision = structuredClone(decide(profileDetailsState(profile)))
-      applyProfileDetails(profile, decision)
-      const state = profile.toSnapshot()
-      const changes = decision.changes
-      const patch: Partial<typeof profiles.$inferInsert> = { updatedAt: state.updatedAt }
-      if (changes.name !== undefined) patch.name = state.name
-      if (changes.name !== undefined || changes.publicNickname !== undefined) {
-        patch.publicNickname = state.publicNickname ?? null
-        patch.identityConfirmedAt = state.identityConfirmedAt ?? null
-      }
-      if (changes.avatarUrl !== undefined) patch.avatarUrl = state.avatarUrl
-      if (changes.whatsapp !== undefined) patch.whatsapp = state.whatsapp
-      if (changes.birthDate !== undefined) patch.birthDate = state.birthDate
-      if (changes.publicProfileEnabled !== undefined)
-        patch.publicProfileEnabled = state.publicProfileEnabled
-      const consent = profile.voiceInputChange
-      if (consent) {
-        patch.voiceInputEnabled = state.voiceInputEnabled
-        patch.voiceInputEnabledAt = state.voiceInputEnabledAt
-      }
-      const [saved] = await tx
-        .update(profiles)
-        .set(patch)
-        .where(eq(profiles.id, owner.profileId))
-        .returning()
-      if (consent)
-        await tx.insert(profileVoiceInputEvents).values(voiceInputEventRow(state, consent))
-      return saved ? fromRow(saved) : null
+      const saved = await persistProfileDetails(tx, row, decision)
+      return saved ? profileFromRow(saved) : null
     })
   }
 
@@ -388,6 +349,12 @@ export class DrizzleProfileRepository implements ProfileRepository {
         )
         .for('update')
       if (!profile) return false
+      const [guardian] = await tx
+        .select({ id: profileGuardians.userId })
+        .from(profileGuardians)
+        .where(eq(profileGuardians.profileId, profile.id))
+        .limit(1)
+      if (profile.custodyKind !== null || guardian) return false
       if (profile.status === 'archived') return true
       await tx
         .update(profiles)

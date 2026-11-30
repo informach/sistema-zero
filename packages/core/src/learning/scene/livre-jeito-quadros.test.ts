@@ -116,6 +116,17 @@ describe('os quadros da animação: o motor', () => {
       'fps-speed',
     ])
     expect(metas(jogar([mudarANaveInteira, tocarPrevia, fps16]))).toContain('fps-speed')
+    // C18: a comparação só vale com o MESMO quadro 2 (o fogo em 8 contra a nave inteira em 16 não
+    // compara velocidade nenhuma).
+    expect(metas(jogar([mudarSoOFogo, tocarPrevia, fps16, mudarANaveInteira]))).toContain(
+      'fps-speed',
+    )
+    expect(
+      metas(jogar([mudarSoOFogo, tocarPrevia, pararPrevia, fps16, mudarANaveInteira, tocarPrevia])),
+    ).not.toContain('fps-speed')
+    expect(jogar([mudarSoOFogo, tocarPrevia, mudarANaveInteira]).jeitoQuadros.ritmosVistos).toEqual(
+      [8],
+    )
   })
 
   test('a legenda conta o gesto, não o que a Prévia mostra', () => {
@@ -146,7 +157,7 @@ describe('os quadros da animação: o motor', () => {
 
   test('o retrato guardado volta igual, e o incoerente é recusado', () => {
     let sessao = initialExperiment(start)
-    for (const a of [tocarPrevia, mudarSoOFogo, fps16, mudarANaveInteira])
+    for (const a of [tocarPrevia, mudarANaveInteira, mudarSoOFogo, fps16])
       sessao = stepExperiment(start, sessao, a).session
     const lido = readExperimentSession('jeito-quadros', packExperiment('jeito-quadros', sessao))
     expect(lido?.state.jeitoQuadros).toEqual(sessao.state.jeitoQuadros)

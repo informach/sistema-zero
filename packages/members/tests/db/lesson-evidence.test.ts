@@ -23,7 +23,6 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
 import {
-  courses,
   kidsJourneyEarned,
   lessonCompletions,
   lessonEvidence,
@@ -108,31 +107,18 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     // Os cursos que já existem antes da 0180.
     const { db } = conn
     const stamp = { createdAt: day(1), updatedAt: day(1) }
-    await db.insert(courses).values([
-      {
-        id: existingCourse,
-        slug: `antigo-${existingCourse}`,
-        title: 'Curso antigo',
-        audience: 'kids',
-        ...stamp,
-      },
-      {
-        id: naveId,
-        slug: `nave-${naveId}`,
-        title: 'Nave Contra Asteroides',
-        audience: 'kids',
-        status: 'published',
-        ...stamp,
-      },
-      {
-        id: adultCourse,
-        slug: `adulto-${adultCourse}`,
-        title: 'Curso adulto',
-        audience: 'adult',
-        status: 'published',
-        ...stamp,
-      },
-    ])
+    // A fixture é de 0179: não usar o objeto Drizzle atual, que inclui colunas
+    // posteriores (por exemplo workload_hours, introduzida somente na0184).
+    // O migrador abaixo continua sendo o único responsável por atualizar o schema.
+    await conn.sql`insert into members.courses
+      (id, slug, title, audience, status, created_at, updated_at)
+      values
+        (${existingCourse}, ${`antigo-${existingCourse}`}, 'Curso antigo', 'kids', 'draft',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()}),
+        (${naveId}, ${`nave-${naveId}`}, 'Nave Contra Asteroides', 'kids', 'published',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()}),
+        (${adultCourse}, ${`adulto-${adultCourse}`}, 'Curso adulto', 'adult', 'published',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()})`
     const adultModule = randomUUID()
     await db.insert(modules).values([
       { id: naveModule, courseId: naveId, title: 'Unidade', sortOrder: 0, ...stamp },

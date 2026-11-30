@@ -198,7 +198,8 @@ describe('a versão publicada: o Zappy fala só da ideia', () => {
     )
   })
   test('os botões citados são os da tela', () => {
-    const botoes = ['Publicar', 'Enter']
+    // "Enviar e compartilhar" (a regex para no primeiro " e ").
+    const botoes = ['Enviar', 'Enter']
     let citados = 0
     for (const [id, texto] of falas)
       for (const citado of texto.matchAll(

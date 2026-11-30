@@ -4,6 +4,7 @@ import {
   JEITO_PARTIDA_NAVE,
   JEITO_PUBLICADA_FRASES,
   type JeitoPublicadaFrase,
+  quantos,
   type SceneAction,
   type SceneCast,
   type SceneState,
@@ -12,7 +13,7 @@ import {
 import { SceneButton } from './exploration-stage'
 import { FundoDoCenario } from './scene-arte'
 import { Escolha } from './scene-bench'
-import { SceneCanvas, Texto } from './scene-canvas'
+import { SceneCanvas, Texto, usePalco } from './scene-canvas'
 import { useSceneCenario } from './scene-cenario-context'
 import { TelaDaPartida, useQuebra } from './scene-jeito-partida'
 
@@ -27,11 +28,17 @@ import { TelaDaPartida, useQuebra } from './scene-jeito-partida'
  * o Mural está vazio.
  *
  * ⚠️ O jogo do Mural é uma cópia: ele não lê o estado do projeto, só a frase guardada (`mural`).
+ * ⚠️ No estreito (a letra do piso, ~21 unidades), cada metade tem 262 unidades: "Mural · versão 2"
+ * e "Atualizado" não cabem na mesma linha, então o selo desce para a linha de baixo (as duas telas
+ * descem juntas, já reservando o lugar, para nada pular quando o selo aparece), e o rótulo de baixo
+ * fica curto ("no projeto", "no Mural"). Conferido a 390px no navegador.
  */
 
-const PROJETO = { x: 12, y: 40, w: 262 } as const
-const MURAL = { x: 286, y: 40, w: 262 } as const
+const PROJETO = { x: 12, w: 262 } as const
+const MURAL = { x: 286, w: 262 } as const
 const ALTURA = (PROJETO.w * 480) / 800
+/** O alto das duas telas: no estreito, abaixo das duas linhas do cabeçalho do Mural. */
+const TOPO = { largo: 40, estreito: 62 } as const
 
 /** O que o palco mostra, para quem não vê o desenho. */
 function descricaoDoPalco(v: SceneState['jeitoVersaoPublicada']): string {
@@ -39,7 +46,7 @@ function descricaoDoPalco(v: SceneState['jeitoVersaoPublicada']): string {
     v.tela === 'inicio'
       ? 'O projeto está na tela de início.'
       : v.tela === 'jogando'
-        ? `O projeto está na partida: ${v.acertos} acertos e ${v.vidas} vidas.`
+        ? `O projeto está na partida: ${quantos(v.acertos, 'acerto', 'acertos')} e ${quantos(v.vidas, 'vida', 'vidas')}.`
         : v.tela === 'vitoria'
           ? `O projeto mostra a vitória, com a frase "${v.frase}".`
           : 'O projeto mostra o fim de jogo.'
@@ -54,19 +61,23 @@ function descricaoDoPalco(v: SceneState['jeitoVersaoPublicada']): string {
 function FraseEmbaixo({
   x,
   w,
+  topo,
   rotulo,
   frase,
   dado,
 }: {
   x: number
   w: number
+  topo: number
   rotulo: string
   frase: string | null
   dado: string
 }) {
   const quebra = useQuebra()
+  const palco = usePalco()
   const linhas = frase === null ? [] : quebra(`"${frase}"`, w - 8, 14)
-  const y = PROJETO.y + ALTURA + 22
+  const entreLinhas = Math.max(18, palco.letra(14) * 1.05)
+  const y = topo + ALTURA + Math.max(22, palco.letra(13) * 1.05)
   return (
     <g data-frase-embaixo={dado}>
       <Texto x={x + w / 2} y={y} textAnchor="middle" tamanho={13} className="fill-scene-ink-soft">
@@ -76,7 +87,7 @@ function FraseEmbaixo({
         <Texto
           key={linha}
           x={x + w / 2}
-          y={y + 20 + i * 18}
+          y={y + entreLinhas + 2 + i * entreLinhas}
           textAnchor="middle"
           tamanho={14}
           fontWeight="800"
@@ -108,113 +119,118 @@ export function JeitoVersaoPublicadaStage({
       titulo="O projeto e o Mural"
       descricao={descricaoDoPalco(v)}
     >
-      {(palco) => (
-        <>
-          <FundoDoCenario cenario={mundo} w={560} h={300} detalhe="calmo" />
-          <Texto
-            x={PROJETO.x}
-            y={PROJETO.y - 12}
-            tamanho={palco.estreito ? 16 : 14}
-            fontWeight="700"
-            className="fill-scene-ink"
-          >
-            projeto
-          </Texto>
-          <TelaDaPartida
-            nome="projeto"
-            x={PROJETO.x}
-            y={PROJETO.y}
-            w={PROJETO.w}
-            tela={v.tela}
-            acertos={v.acertos}
-            vidas={v.vidas}
-            meta={JEITO_PARTIDA_NAVE.meta}
-            titulo="ROTA DO MEU JEITO"
-            frase={v.frase}
-            cenario="nebulosa"
-            nave="falcao"
-            momento={momento}
-            actors={actors}
-          />
-          <FraseEmbaixo
-            x={PROJETO.x}
-            w={PROJETO.w}
-            rotulo="frase da vitória no projeto"
-            frase={v.frase}
-            dado="projeto"
-          />
-          <g data-mural={v.mural === null ? 'vazio' : v.versao} data-mural-diferente={diferente}>
+      {(palco) => {
+        const topo = palco.estreito ? TOPO.estreito : TOPO.largo
+        return (
+          <>
+            <FundoDoCenario cenario={mundo} w={560} h={300} detalhe="calmo" />
             <Texto
-              x={MURAL.x}
-              y={MURAL.y - 12}
+              x={PROJETO.x}
+              y={TOPO.largo - 12}
               tamanho={palco.estreito ? 16 : 14}
               fontWeight="700"
               className="fill-scene-ink"
             >
-              {v.mural === null ? 'Mural' : `Mural · versão ${v.versao}`}
+              projeto
             </Texto>
-            {v.versao >= 2 && (
-              <Texto
-                data-atualizado
-                x={MURAL.x + MURAL.w}
-                y={MURAL.y - 12}
-                textAnchor="end"
-                tamanho={13}
-                fontWeight="800"
-                className="fill-scene-b-ink"
-              >
-                Atualizado
-              </Texto>
-            )}
-            {v.mural === null ? (
-              <g data-mural-vazio>
-                <rect
-                  x={MURAL.x}
-                  y={MURAL.y}
-                  width={MURAL.w}
-                  height={ALTURA}
-                  rx={8}
-                  className="fill-scene-card stroke-scene-line"
-                  strokeDasharray="6 5"
-                  strokeWidth={2}
-                />
-                <Texto
-                  x={MURAL.x + MURAL.w / 2}
-                  y={MURAL.y + ALTURA / 2 + 5}
-                  textAnchor="middle"
-                  tamanho={14}
-                  className="fill-scene-ink-soft"
-                >
-                  ainda sem jogo
-                </Texto>
-              </g>
-            ) : (
-              <TelaDaPartida
-                nome="mural"
-                x={MURAL.x}
-                y={MURAL.y}
-                w={MURAL.w}
-                tela="vitoria"
-                acertos={JEITO_PARTIDA_NAVE.meta}
-                vidas={JEITO_PARTIDA_NAVE.vidas}
-                meta={JEITO_PARTIDA_NAVE.meta}
-                titulo="ROTA DO MEU JEITO"
-                frase={v.mural}
-                cenario="nebulosa"
-                nave="falcao"
-                actors={actors}
-              />
-            )}
-            <FraseEmbaixo
-              x={MURAL.x}
-              w={MURAL.w}
-              rotulo="frase da vitória no Mural"
-              frase={v.mural}
-              dado="mural"
+            <TelaDaPartida
+              nome="projeto"
+              x={PROJETO.x}
+              y={topo}
+              w={PROJETO.w}
+              tela={v.tela}
+              acertos={v.acertos}
+              vidas={v.vidas}
+              meta={JEITO_PARTIDA_NAVE.meta}
+              titulo="ROTA DO MEU JEITO"
+              frase={v.frase}
+              cenario="nebulosa"
+              nave="falcao"
+              momento={momento}
+              actors={actors}
             />
-          </g>
-        </>
-      )}
+            <FraseEmbaixo
+              x={PROJETO.x}
+              w={PROJETO.w}
+              topo={topo}
+              rotulo={palco.estreito ? 'frase no projeto' : 'frase da vitória no projeto'}
+              frase={v.frase}
+              dado="projeto"
+            />
+            <g data-mural={v.mural === null ? 'vazio' : v.versao} data-mural-diferente={diferente}>
+              <Texto
+                x={MURAL.x}
+                y={TOPO.largo - 12}
+                tamanho={palco.estreito ? 16 : 14}
+                fontWeight="700"
+                className="fill-scene-ink"
+              >
+                {v.mural === null ? 'Mural' : `Mural · versão ${v.versao}`}
+              </Texto>
+              {v.versao >= 2 && (
+                <Texto
+                  data-atualizado
+                  x={palco.estreito ? MURAL.x : MURAL.x + MURAL.w}
+                  y={palco.estreito ? TOPO.largo - 12 + palco.letra(16) * 1.05 : TOPO.largo - 12}
+                  textAnchor={palco.estreito ? 'start' : 'end'}
+                  tamanho={13}
+                  fontWeight="800"
+                  className="fill-scene-b-ink"
+                >
+                  Atualizado
+                </Texto>
+              )}
+              {v.mural === null ? (
+                <g data-mural-vazio>
+                  <rect
+                    x={MURAL.x}
+                    y={topo}
+                    width={MURAL.w}
+                    height={ALTURA}
+                    rx={8}
+                    className="fill-scene-card stroke-scene-line"
+                    strokeDasharray="6 5"
+                    strokeWidth={2}
+                  />
+                  <Texto
+                    x={MURAL.x + MURAL.w / 2}
+                    y={topo + ALTURA / 2 + 5}
+                    textAnchor="middle"
+                    tamanho={14}
+                    className="fill-scene-ink-soft"
+                  >
+                    ainda sem jogo
+                  </Texto>
+                </g>
+              ) : (
+                <TelaDaPartida
+                  nome="mural"
+                  x={MURAL.x}
+                  y={topo}
+                  w={MURAL.w}
+                  tela="vitoria"
+                  acertos={JEITO_PARTIDA_NAVE.meta}
+                  vidas={JEITO_PARTIDA_NAVE.vidas}
+                  meta={JEITO_PARTIDA_NAVE.meta}
+                  titulo="ROTA DO MEU JEITO"
+                  frase={v.mural}
+                  cenario="nebulosa"
+                  nave="falcao"
+                  actors={actors}
+                />
+              )}
+              <FraseEmbaixo
+                x={MURAL.x}
+                w={MURAL.w}
+                topo={topo}
+                rotulo={palco.estreito ? 'frase no Mural' : 'frase da vitória no Mural'}
+                frase={v.mural}
+                dado="mural"
+              />
+            </g>
+          </>
+        )
+      }}
     </SceneCanvas>
   )
 }
@@ -222,7 +238,8 @@ export function JeitoVersaoPublicadaStage({
 /** Os rótulos dos controles, os mesmos da tela livre, das falas do Zappy e do editor do admin. */
 export const BOTOES_DA_PUBLICADA = {
   frase: 'Frase da vitória no projeto',
-  publicar: 'Publicar',
+  /** A ação `jeito-publicada-publicar`: na aula, enviar a versão à equipe e compartilhar no Mural. */
+  publicar: 'Enviar e compartilhar',
   enter: 'Enter',
   acertar: 'Acertar uma pedra',
   batida: 'Pedra bate na nave',
