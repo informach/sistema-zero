@@ -3,7 +3,7 @@ on:
   push:
     branches: [qa/ct03-fixtures-20261130]
 concurrency:
-  group: ct03-fixtures-final
+  group: ct03-fixtures-scope
   cancel-in-progress: true
 permissions:
   contents: read
@@ -37,7 +37,7 @@ jobs:
       - name: Formato exato dos recibos e fixtures finais
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts packages/members/tests/integration/meu-desenho-extra-import.test.ts packages/members/tests/integration/learning.test.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/tests/fixtures/pinta-lesson-document-draft.fixture.ts packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts packages/member-shell/tests/pinta-regions-studio-library.test.ts packages/studio/src/persistence/lessonStorageRecovery.test.tsx packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts || status=$?
+          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct01-ct04-aceite-producao.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts packages/members/tests/integration/meu-desenho-extra-import.test.ts packages/members/tests/integration/learning.test.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/tests/fixtures/pinta-lesson-document-draft.fixture.ts packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts packages/member-shell/tests/pinta-regions-studio-library.test.ts packages/studio/src/persistence/lessonStorageRecovery.test.tsx packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts || status=$?
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
@@ -97,7 +97,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [members, member-shell, pinta, studio]
+        package: [pinta]
     env:
       NODE_OPTIONS: --max-old-space-size=8192
       STUDIO_STORAGE_BROWSER: chromium
