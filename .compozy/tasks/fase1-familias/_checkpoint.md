@@ -2,6 +2,8 @@
 
 ## Diretriz atual: execução sequencial
 
+**Rastreio88df concluído: OOM reproduzido.** Run46509881263:4min53s,8685372KiB RSS. Maior custo48.356s em server.ts,48.336s na cadeia de controladores. WIP isolado registra os mesmos plugins na mesma instância/ordem sem acumular tipoEden sem consumidor. Nenhum cast/any/heap/check alterado; handlers mantêm tipos. Fingerprint432rotas+hooks idêntico cb6db200595c91b4273f209bbaa3dd6ce96407f138e975dacb21b8024fc99129. SQL29/123 e HTTP/borda28/101 passaram; revisão independente limpa. Publicar somente server+workflowprofile(comparação mesmoambiente)+runbook+checkpoint. OOM continua aberto até medição remota nova; não fecharP1-02 nem ligar consumidores por commit publicado. AgeWIP/Gatewayfamiliar continuam fora.
+
 **Diagnóstico memória em execução46509881263 / commit88dfd19fd.** Novo workflow sódisparaaoalteraro próprioworkflow na staging (e temdispatchparaquandoexistirna main); primeirodispatch404nãofoiprova de execução. Runpushconfirmado, etapa compilaçãocomtraceem andamento. Mesmocompilador/heap8192, semchecksretirados/deploy. Aguardarrastreioantes deoutro patchdeperformance. 091tipos tambémaprendizagemfalhou; demaisgruposverificarfresco.
 
 **BaselineGitHub diagnóstico corrigido e revisado.** Causa realaindasóHTTPnon2xx; nãoafirmarquota. Revisão contoucerca77candidatosancestrais/528runssucesso (~86requests). Atualmetadata/bootstrapválidosnãoprovacredencialhistóricaCI. Errotipadoagoraconservastatus,categoriapermitida,page/attempt/run/requestcount,quotas/retry/requestIdvalidados. CLIimprimesóallowlist, semURL/body/token e semmudarvarredura/limites/retry/saída. RED0/1diagnósticofaltante→GREEN96/215baseline+transporte; rechecagemindependente semnovosachados. Publicarapenas2scripts+checkpoint,foraAgeWIP/Gateway.
