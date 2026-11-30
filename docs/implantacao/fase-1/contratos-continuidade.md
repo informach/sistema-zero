@@ -40,3 +40,10 @@ O runtime V2 ainda não usado em produção passa a registrar `component.deliver
 A extensão não fabrica concessões sobre um curso nem aumenta cobertura de biblioteca. Na mesma compra, o parser exige plano com Jornada Kids e capacidade familiar, o mesmo calendário/acordo/período adquirido e quantidade de extras igual à linha cotada; duplicidade de perfis selecionados é recusada. A compra pode ficar com seleção pendente antes de existir perfil infantil. Isto representa capacidade comprada; não concede acesso antes da alocação. Na licença anterior, existência, titularidade, tipo, versão e calendário atuais devem ser revalidados pelos casos de uso financeiros/Members. A autorização não vem do JSON do comprador.
 
 `FamilyOfferBenefits` é o contrato compartilhado entre Catalog e checkout. Cada componente da cotação congela os benefícios da revisão, por unidade adquirida. Comprar dois extras ou duas licenças de biblioteca muda a quantidade faturável, sem reescrever a cobertura de cada licença. Aprovação do contrato de runtime e testes não conclui P1-05: construção/aceite/persistência do pedido, financiamento, resolução de recursos, alocação e entrega durável continuam pendentes.
+
+
+## Versão de runtime dos schemas compartilhados
+
+Os schemas compostos pelos serviços precisam usar a mesma versão de Zod do Core/root, `4.3.6`. O CI identificou Auth com Zod4.5.4 compondo uma lista com o schema UUID de Zod4.3.6, incompatível no contrato tipado interno (`_zod.version.minor`). Auth, Catalog, Funnel e Payments passam a fixar4.3.6, como Core e Members; não há conversão de schemas ou asserção de tipo para esconder a incompatibilidade. O validador genérico do preparo comercial volta a consumir diretamente o schema compartilhado.
+
+A regeneração do lockfile conserva as demais resoluções. Os tipos Bun já resolvidos em1.4.3 foram fixados em Auth/Catalog/Payments e marketing-contracts para evitar atualização colateral desses tipos durante a resolução; os SDKs terceiros mantêm suas próprias dependências. A instalação com lockfile congelado foi verificada sem executar scripts de instalação. A qualificação de tipos permanece no GitHub.

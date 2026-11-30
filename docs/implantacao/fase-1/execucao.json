@@ -73,6 +73,23 @@
           "scope": "Entrega discriminada, referência ao plano, quantidade adquirida separada da seleção tardia; não conclui P1-05.",
           "red": "0pass/1fail: perfil adicional exigia recurso fictício",
           "independentReview": "P2 de compra antes de existir perfil corrigido com seleção pendente."
+        },
+        {
+          "kind": "shared_zod_runtime_alignment",
+          "version": "4.3.6",
+          "packages": ["auth", "catalog", "funnel", "payments"],
+          "failureRunId": 46356272292,
+          "failure": "Auth compunha schemaUUID4.3 com ZodArray4.5; incompatibilidade de versão no tipo interno e quantidade inferida unknown[].",
+          "verification": {
+            "authSql": "58pass/0fail/257asserts",
+            "catalogSql": "23pass/0fail/103asserts",
+            "catalogHttp": "67pass/0fail/185asserts",
+            "funnelLegacySnapshotAndInput": "21pass/0fail/40asserts",
+            "paymentsAggregates": "40pass/0fail/116asserts",
+            "frozenInstall": "passed_ignore_scripts"
+          },
+          "typeQualification": "pending_corrected_commit_github",
+          "scope": "Mesma versão do Core; tipos Bun já usados fixados sem upgrade colateral. Não conclui os fluxos da fase."
         }
       ],
       "limitations": [
