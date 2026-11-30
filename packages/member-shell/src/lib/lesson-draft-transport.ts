@@ -120,7 +120,8 @@ function canal(
           marks.get(id) === subida.updatedAt &&
           marks.revision(id) !== undefined &&
           (ferramenta !== 'pinta' ||
-            (known?.revision === marks.revision(id) &&
+            (known !== undefined &&
+              known.revision === marks.revision(id) &&
               known.fingerprint !== null &&
               known.fingerprint === subida.fingerprint))
         )

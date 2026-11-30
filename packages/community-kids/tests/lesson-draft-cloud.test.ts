@@ -582,3 +582,29 @@ describe('documento completo do Pinta da aula', () => {
     }
   })
 })
+
+test('marca antiga sem impressão confirmada não oculta uma edição com o mesmo relógio', async () => {
+  const s = servidor()
+  await s.outroAparelho('lesson-pinta', desenho('a'), 'v1:' + 'a'.repeat(64))
+  const marks = createMemorySyncedMarks()
+  marks.set(BLOCO, 1000, 1)
+  const cloud = createLessonDraftCloud({
+    viewerId: VIEWER,
+    fetch: s.fetchImpl,
+    marks: { pinta: marks },
+  })
+  try {
+    cloud.pinta.enqueue(BLOCO, async () => ({
+      document: desenho('b'),
+      name: 'desenho',
+      kind: 'pixel-background',
+      updatedAt: 1000,
+      fingerprint: 'v1:' + 'b'.repeat(64),
+    }))
+    await cloud.pinta.confirm(BLOCO, 2000)
+    expect(s.reservas).toHaveLength(1)
+    expect(s.itens.get('lesson-pinta/' + BLOCO)?.revision).toBe(2)
+  } finally {
+    await cloud.dispose()
+  }
+})
