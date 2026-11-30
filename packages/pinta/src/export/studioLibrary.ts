@@ -773,10 +773,11 @@ export async function exportLessonDocumentForStudio(
   if (!document.ok) throw Error('O desenho e todas as suas peças precisam estar completos.')
   // A reusable set is opened as its complete map, while its outer document owns
   // the exported identity. The authored file and dependency IDs are never changed.
-  const root = document.root.kind === 'map-set'
-    ? { ...document.root.map, id: document.root.id, name: document.root.name }
-    : document.root
-  const catalog = [root, ...document.assets.filter(asset => asset.id !== root.id)]
+  const root =
+    document.root.kind === 'map-set'
+      ? { ...document.root.map, id: document.root.id, name: document.root.name }
+      : document.root
+  const catalog = [root, ...document.assets.filter((asset) => asset.id !== root.id)]
   const result = await exportResolvedForStudio(root, catalog, {
     includeSceneMaps: true,
     // JS receives a single admitted world instead of personal-library map associations.
@@ -790,7 +791,11 @@ export async function exportLessonDocumentForStudio(
     const source = pintaWorkshopBody(root)
     if (result.asset.regional) {
       assertPintaImageDimensions(result.asset.width, result.asset.height, options.limits)
-      if (result.asset.dataUrl.length > options.limits.dataUrlChars || readPngDataUrl(result.asset.dataUrl, PINTA_REGION_IMAGE_PNG_LIMITS).bytes.byteLength > options.limits.imageBytes)
+      if (
+        result.asset.dataUrl.length > options.limits.dataUrlChars ||
+        readPngDataUrl(result.asset.dataUrl, PINTA_REGION_IMAGE_PNG_LIMITS).bytes.byteLength >
+          options.limits.imageBytes
+      )
         return { ok: false, reason: 'asset-too-big' }
       return result
     }
@@ -815,9 +820,7 @@ export async function exportLessonDocumentForStudio(
       default:
         return { ok: false, reason: 'raster-failed' }
     }
-    const assets = catalog
-      .map((asset) => pintaWorkshopBody(asset))
-      .filter(isLegacyWorkshopAsset)
+    const assets = catalog.map((asset) => pintaWorkshopBody(asset)).filter(isLegacyWorkshopAsset)
     const byId = new Map(assets.map((asset) => [asset.id, asset]))
     const tilesets =
       source.kind === 'tilemap' ? collectMapTilesets(source, (id) => byId.get(id) ?? null) : []

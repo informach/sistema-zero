@@ -325,7 +325,9 @@ describe('documento completo da aula no PNG portátil', () => {
 
 test('mundo completo da aula: JavaScript leva portas e destinos no mesmo PNG sem vínculo pessoal', async () => {
   const { writePintaLessonDocument } = await import('../assets/lesson')
-  const { admitPintaRegionalMaterial } = await import('../../../studio/src/core/pintaRegionalMaterial')
+  const { admitPintaRegionalMaterial } = await import(
+    '../../../studio/src/core/pintaRegionalMaterial'
+  )
   const { resetIdbMockStats } = await import('../testing/idbMock')
   const { map, cabana, assets } = vilaEFloresta()
   const file = await writePintaLessonDocument(map, assets)
@@ -339,44 +341,65 @@ test('mundo completo da aula: JavaScript leva portas e destinos no mesmo PNG sem
   const world = await admitPintaRegionalMaterial({ ...result.asset, sourceId: map.id })
   expect(world.world.rootId).toBe(map.id)
   expect([...world.world.maps.keys()].sort()).toEqual([map.id, cabana.id].sort())
-  expect(Object.values(idbMockStats()).every(count => count === 0)).toBe(true)
+  expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
 })
 
-for (const regional of [false, true]) for (const raster of [undefined, 'png'] as const) {
-  test('mundo completo da aula: conjunto ' + (regional ? 'regional' : 'clássico') + ' destino ' + (raster ?? 'JavaScript'), async () => {
-    const { writePintaLessonDocument } = await import('../assets/lesson')
-    const { prepareMapRegions } = await import('../tiles/regionMap')
-    const { readPintaPngText } = await import('@sistemazero/core/studio/pinta-region-png-text')
-    const { admitPintaRegionalMaterial } = await import('../../../studio/src/core/pintaRegionalMaterial')
-    const { resetIdbMockStats } = await import('../testing/idbMock')
-    const sheet = createTilesetAsset({ name: 'pecas-do-conjunto', tileSize: 16 })
-    const map = createTilemapAsset({ name: 'interior', tilesetId: sheet.id, cols: 3, rows: 2 })
-    const converted = prepareMapRegions(map)
-    if (!converted.ok) throw Error(converted.reason)
-    const base = { id: 'conjunto-da-aula', name: 'casa-da-aula', createdAt: 1, updatedAt: 2, kind: 'map-set' as const }
-    const group = regional ? { ...base, schema: 8 as const, map: converted.map } : { ...base, schema: 4, map }
-    const before = structuredClone(group)
-    const file = await writePintaLessonDocument(group, [sheet])
-    if (!file.ok) throw Error(file.reason)
-    resetIdbMockStats()
-    const result = await exportLessonDocumentForStudio(file.json, { raster, limits })
-    expect(result.ok).toBe(true)
-    if (!result.ok) throw Error(result.reason)
-    expect(result.asset.id).toBe(group.id)
-    if (regional) {
-      expect(result.asset.regional).toBeDefined()
-      const world = await admitPintaRegionalMaterial({ ...result.asset, sourceId: group.id })
-      expect(world.world.rootId).toBe(group.id)
-      expect(world.world.maps.get(group.id)?.data).toMatchObject({ cols: map.cols, rows: map.rows })
-    } else {
-      expect(result.asset.scene?.id).toBe(group.id)
-      if (raster) {
-        const bytes = Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64'))
-        const metadata = JSON.parse(readPintaPngText(bytes, 8 * 1024 * 1024).text)
-        expect(metadata.world.rootId).toBe(group.id)
-      }
-    }
-    expect(group).toEqual(before)
-    expect(Object.values(idbMockStats()).every(count => count === 0)).toBe(true)
-  })
-}
+for (const regional of [false, true])
+  for (const raster of [undefined, 'png'] as const) {
+    test(
+      'mundo completo da aula: conjunto ' +
+        (regional ? 'regional' : 'clássico') +
+        ' destino ' +
+        (raster ?? 'JavaScript'),
+      async () => {
+        const { writePintaLessonDocument } = await import('../assets/lesson')
+        const { prepareMapRegions } = await import('../tiles/regionMap')
+        const { readPintaPngText } = await import('@sistemazero/core/studio/pinta-region-png-text')
+        const { admitPintaRegionalMaterial } = await import(
+          '../../../studio/src/core/pintaRegionalMaterial'
+        )
+        const { resetIdbMockStats } = await import('../testing/idbMock')
+        const sheet = createTilesetAsset({ name: 'pecas-do-conjunto', tileSize: 16 })
+        const map = createTilemapAsset({ name: 'interior', tilesetId: sheet.id, cols: 3, rows: 2 })
+        const converted = prepareMapRegions(map)
+        if (!converted.ok) throw Error(converted.reason)
+        const base = {
+          id: 'conjunto-da-aula',
+          name: 'casa-da-aula',
+          createdAt: 1,
+          updatedAt: 2,
+          kind: 'map-set' as const,
+        }
+        const group = regional
+          ? { ...base, schema: 8 as const, map: converted.map }
+          : { ...base, schema: 4, map }
+        const before = structuredClone(group)
+        const file = await writePintaLessonDocument(group, [sheet])
+        if (!file.ok) throw Error(file.reason)
+        resetIdbMockStats()
+        const result = await exportLessonDocumentForStudio(file.json, { raster, limits })
+        expect(result.ok).toBe(true)
+        if (!result.ok) throw Error(result.reason)
+        expect(result.asset.id).toBe(group.id)
+        if (regional) {
+          expect(result.asset.regional).toBeDefined()
+          const world = await admitPintaRegionalMaterial({ ...result.asset, sourceId: group.id })
+          expect(world.world.rootId).toBe(group.id)
+          expect(world.world.maps.get(group.id)?.data).toMatchObject({
+            scene: { cols: map.cols, rows: map.rows },
+          })
+        } else {
+          expect(result.asset.scene?.id).toBe(group.id)
+          if (raster) {
+            const bytes = Uint8Array.from(
+              Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64'),
+            )
+            const metadata = JSON.parse(readPintaPngText(bytes, 8 * 1024 * 1024).text)
+            expect(metadata.world.rootId).toBe(group.id)
+          }
+        }
+        expect(group).toEqual(before)
+        expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
+      },
+    )
+  }
