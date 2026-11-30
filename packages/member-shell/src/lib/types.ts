@@ -735,6 +735,8 @@ export interface OwnPintaSubmissionView {
 
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */
 export interface ArtSlotView {
+  /** Signed only after the containing lesson and source submission have been authorized. */
+  document?: import('@sistemazero/core/learning').PintaLessonDeliveryReadView['document']
   name: string
   mode: import('@sistemazero/core/learning').ArtSlotImportMode
   /** A imagem do jogo que o desenho substitui (o `replaces` da vaga no bloco de Pinta). */

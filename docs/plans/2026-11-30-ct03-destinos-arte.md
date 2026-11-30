@@ -19,4 +19,6 @@ Escopo autorizado: concluir os percursos técnicos antes de conteúdo. Processos
 3. Scope e migração da aula regional; nuvem, entrega e reabertura em contexto vazio com revisão e progresso conservados.
 4. Chromium remoto ponta a ponta em ambos os destinos; testes negativos antes de remover bloqueios; 13 grupos de CI e configuração na fonte exata antes da implantação compatível.
 
-Estado: levantamento confirmado; sem implementação desses destinos nesta revisão. Não marcar CT03 concluída por aprovar apenas a autoria/modelo.
+Estado: leitor/exportador completo em implementação candidata. loadLessonArt recebe viewerId/sinal da mesma abertura e usa o leitor de entrega nativa; exportLessonDocumentForStudio admite o envelope pelo codec existente e exporta o fechamento completo sem consultar a galeria. Três provas de consumidor e duas de exportador foram preparadas, ainda não executadas. A aplicação do material e o armazenamento/runtime regional dos destinos seguem pendentes. Não marcar CT03 concluída por aprovar apenas a autoria/modelo.
+
+A leitura candidata processa um documento por vez, para não acumular vários fechamentos de até 32 MiB e suas rasterizações simultaneamente. O sinal da abertura é conferido antes/depois da leitura e da conversão; resposta de vagas inválida conserva o jogo com falha de leitura. A aplicação dos metadados no destino ainda não foi trocada.

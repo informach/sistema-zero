@@ -757,6 +757,23 @@ export async function exportLoadedAssetForStudio(
   return exportResolvedForStudio(asset, [])
 }
 
+/** Full lesson closure already downloaded by an authorized host; never reads the personal gallery. */
+export async function exportLessonDocumentForStudio(
+  json: string,
+  options: { signal?: AbortSignal } = {},
+): Promise<ExportForStudioResult> {
+  options.signal?.throwIfAborted()
+  const { readPintaLessonDocument } = await import('../assets/lesson')
+  const document = await readPintaLessonDocument(json)
+  options.signal?.throwIfAborted()
+  if (!document.ok) throw Error('O desenho e todas as suas peças precisam estar completos.')
+  const result = await exportResolvedForStudio(document.root, document.assets, {
+    includeSceneMaps: true,
+  })
+  options.signal?.throwIfAborted()
+  return result
+}
+
 async function exportResolvedForStudio(
   asset: PintaWorkshopAsset,
   linked: readonly PintaWorkshopAsset[],
