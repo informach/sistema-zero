@@ -42,6 +42,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
   let gateway: FakePixGateway
   let service: UpdateSubscriptionCardService
   let id: string
+  let providerId: string
   let now: Date
 
   beforeAll(async () => {
@@ -59,6 +60,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
   })
   afterAll(async () => connection?.close())
   beforeEach(async () => {
+    providerId = `provider-${crypto.randomUUID()}`
     now = new Date('2026-10-23T12:00:00Z')
     const subscription = SubscriptionAggregate.create({
       consumerId: 'qa-owner',
@@ -69,7 +71,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
       customer: Customer.create({ name: 'Pessoa QA', email, document: '52998224725' }),
       idempotencyKey: IdempotencyKey.create(`qa-${crypto.randomUUID()}`),
     })
-    subscription.registerProviderSubscription('provider-qa')
+    subscription.registerProviderSubscription(providerId)
     subscription.activate()
     await subscriptions.save(subscription)
     id = subscription.id
@@ -91,7 +93,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
     expect(result.state).toBe('SUCCEEDED')
     expect(result.result).toBe('CARD_UPDATED')
     expect((await service.execute(email, id, intent.id, input)).state).toBe('SUCCEEDED')
-    expect(gateway.updatedCardSubscriptionIds).toEqual(['provider-qa'])
+    expect(gateway.updatedCardSubscriptionIds).toEqual([providerId])
     expect(gateway.retriedSubscriptionChargeIds).toHaveLength(0)
     expect(gateway.cardCreatedCount).toBe(0)
     const subscription = await subscriptions.findById(id)
@@ -139,7 +141,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
     expect((await cancellation.executeAdmin(id, 'qa-admin')).status).toBe('CANCELED')
     expect((await operations.findById(intent.id))?.state).toBe('REJECTED')
     expect((await operations.findById(intent.id))?.result).toBe('CANCELLATION_REQUESTED')
-    expect(gateway.canceledSubscriptionIds).toEqual(['provider-qa'])
+    expect(gateway.canceledSubscriptionIds).toEqual([providerId])
     expect(gateway.updatedCardSubscriptionIds).toHaveLength(0)
   })
 
@@ -147,7 +149,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
     const retry = createSubscriptionOperation({
       subscriptionId: id,
       consumerId: 'qa-owner',
-      providerSubscriptionId: 'provider-qa',
+      providerSubscriptionId: providerId,
       kind: 'RETRY',
       retryTerms: {
         period: { startsAt: '2026-10-16T12:00:00.000Z', endsAt: '2026-11-16T12:00:00.000Z' },
@@ -250,7 +252,7 @@ describe.skipIf(!databaseUrl)('Atualização preventiva de cartão — aplicaç�
     const operation = createSubscriptionOperation({
       subscriptionId: id,
       consumerId: 'qa-owner',
-      providerSubscriptionId: 'provider-qa',
+      providerSubscriptionId: providerId,
       kind: 'RETRY',
       providerPaymentId: 'qa-private-charge',
       amountInCents: 9700n,

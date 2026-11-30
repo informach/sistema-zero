@@ -2266,7 +2266,7 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
         document: '52998224725',
       }),
     })
-    sub.registerProviderSubscription('efi-sub-1')
+    sub.registerProviderSubscription(`efi-sub-${sub.id}`)
     sub.activate()
     return subscriptionRepo.save(sub).then(() => sub.id)
   }

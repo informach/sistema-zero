@@ -52,6 +52,8 @@ export class RecoverProviderCreationService {
       return review('SOURCE_MISSING')
     if ((input.kind === 'PIX') !== (original.method.type === 'PIX'))
       return review('PROVIDER_MISMATCH')
+    const attached = await this.payments.findByProviderPaymentId(this.provider.provider, reference)
+    if (attached && attached.id !== original.id) return review('PROVIDER_MISMATCH')
     if (
       input.kind === 'PIX' &&
       (input.txid !== this.provider.pixCreationReference(original.id) ||
@@ -117,6 +119,11 @@ export class RecoverProviderCreationService {
       const winner = await this.payments.findById(original.id)
       if (winner && samePayment(original, winner) && winner.providerPaymentId === reference)
         return { kind: 'ALREADY_BOUND', sourceId: winner.id }
+      const attached = await this.payments.findByProviderPaymentId(
+        this.provider.provider,
+        reference,
+      )
+      if (attached && attached.id !== original.id) return review('PROVIDER_MISMATCH')
       throw error
     }
     return { kind: 'BOUND', sourceId: current.id }
@@ -130,6 +137,11 @@ export class RecoverProviderCreationService {
       ? await this.subscriptions.findById(input.localReference)
       : null
     if (!original || original.provider !== this.provider.provider) return review('SOURCE_MISSING')
+    const attached = await this.subscriptions.findByProviderSubscriptionId(
+      this.provider.provider,
+      input.providerSubscriptionId,
+    )
+    if (attached && attached.id !== original.id) return review('PROVIDER_MISMATCH')
     if (original.providerSubscriptionId)
       return original.providerSubscriptionId === input.providerSubscriptionId
         ? { kind: 'ALREADY_BOUND', sourceId: original.id }
@@ -176,6 +188,11 @@ export class RecoverProviderCreationService {
         winner.providerSubscriptionId === input.providerSubscriptionId
       )
         return { kind: 'ALREADY_BOUND', sourceId: winner.id }
+      const attached = await this.subscriptions.findByProviderSubscriptionId(
+        this.provider.provider,
+        input.providerSubscriptionId,
+      )
+      if (attached && attached.id !== original.id) return review('PROVIDER_MISMATCH')
       throw error
     }
     return { kind: 'BOUND', sourceId: current.id }

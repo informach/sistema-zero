@@ -729,3 +729,29 @@ Uma fonte sem resposta não ocupa todos os lotes seguintes. O agendamento só pe
 reconsultar; nunca concede uma nova execução de criação. Migrar antes de iniciar o
 worker novo. A ordem de drenagem dos produtores antigos descrita no plano de durabilidade
 continua obrigatória; este lote privado não declara a cadeia financeira pronta para produção.
+
+## Propriedade da identidade externa
+
+A recovery recusa um ID já vinculado a outra fonte local, mesmo que `custom_id` tenha
+sido editado no provedor. A migration gerada 0037 substitui os índices de consulta
+por índices únicos parciais de `(provider, provider_payment_id)` e
+`(provider, provider_subscription_id)`. NULL continua permitindo rascunhos sem ID.
+Uma corrida entre fontes distintas deixa uma associação e uma conferência, sem
+transferir o vínculo nem produzir pagamento/ativação. O mesmo vínculo permanece idempotente.
+
+Antes do rollout, executar apenas leitura para verificar duplicidades nos dois pares.
+Medir o volume e planejar a aplicação dentro da drenagem de produtores já exigida.
+Não apagar/renomear/mesclar registros para fazer o índice passar. Duplicidade exige
+auditoria da origem e um plano próprio; a migration falha e reverte seus DDLs.
+Consultas de contagem para a pré-conferência:
+
+```sql
+select count(*) as duplicate_groups, coalesce(sum(n), 0) as affected_rows
+from (select count(*) as n from payments.payments
+      where provider_payment_id is not null
+      group by provider, provider_payment_id having count(*) > 1) duplicates;
+select count(*) as duplicate_groups, coalesce(sum(n), 0) as affected_rows
+from (select count(*) as n from payments.subscriptions
+      where provider_subscription_id is not null
+      group by provider, provider_subscription_id having count(*) > 1) duplicates;
+```

@@ -231,6 +231,42 @@ async function subscriptionFixture() {
   }
 }
 
+test('an edited provider reference cannot transfer a charge already attached to another local source', async () => {
+  const f = await fixture('CREDIT_CARD')
+  const other = PaymentAggregate.create({
+    consumerId: 'another-consumer',
+    amount: Money.fromCents(2700),
+    method: PaymentMethod.boleto(),
+    idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+  })
+  other.registerProviderCharge({ providerPaymentId: f.proof.providerPaymentId })
+  await f.payments.save(other)
+  expect(await f.service.recoverCharge(f.input)).toEqual({
+    kind: 'REVIEW',
+    reason: 'PROVIDER_MISMATCH',
+  })
+  expect((await f.payments.findById(f.payment.id))?.providerPaymentId).toBeNull()
+})
+
+test('an edited provider reference cannot transfer a subscription already attached to another source', async () => {
+  const f = await subscriptionFixture()
+  const other = SubscriptionAggregate.create({
+    consumerId: 'another-consumer',
+    amount: Money.fromCents(9700),
+    providerPlanId: '3',
+    intervalMonths: 1,
+    card: { brand: 'visa', last4: '4242' },
+    idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+  })
+  other.registerProviderSubscription('81')
+  await f.subscriptions.save(other)
+  expect(await f.service.recoverSubscription(f.subscriptionInput)).toEqual({
+    kind: 'REVIEW',
+    reason: 'PROVIDER_MISMATCH',
+  })
+  expect((await f.subscriptions.findById(f.subscription.id))?.providerSubscriptionId).toBeNull()
+})
+
 test('subscription recovery binds its original plan without activating or counting paid cycles', async () => {
   const f = await subscriptionFixture()
   expect(await f.service.recoverSubscription(f.subscriptionInput)).toEqual({

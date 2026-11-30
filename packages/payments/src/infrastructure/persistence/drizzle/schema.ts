@@ -202,7 +202,9 @@ export const payments = paymentsSchema.table(
     // 1 pagamento" em garantia do BANCO (defesa em profundidade contra bug de
     // derivação/colisão), não só da lógica de aplicação.
     uniqueIndex('payments_txid_uq').on(t.txid).where(sql`txid IS NOT NULL`),
-    index('payments_provider_payment_idx').on(t.provider, t.providerPaymentId),
+    uniqueIndex('payments_provider_payment_uq')
+      .on(t.provider, t.providerPaymentId)
+      .where(sql`${t.providerPaymentId} is not null`),
     // Índice parcial para o worker de criação de cobrança (fila de "aguardando charge").
     index('payments_pending_charge_idx')
       .on(t.createdAt)
@@ -384,7 +386,9 @@ export const subscriptions = paymentsSchema.table(
       sql`${t.reportingAudience} in ('kids', 'adult')`,
     ),
     uniqueIndex('subscriptions_consumer_idem_uq').on(t.consumerId, t.idempotencyKey),
-    index('subscriptions_provider_sub_idx').on(t.provider, t.providerSubscriptionId),
+    uniqueIndex('subscriptions_provider_sub_uq')
+      .on(t.provider, t.providerSubscriptionId)
+      .where(sql`${t.providerSubscriptionId} is not null`),
     index('subscriptions_status_idx').on(t.status),
     index('subscriptions_first_charge_setup_idx')
       .on(t.firstChargeNextAttemptAt, t.createdAt)

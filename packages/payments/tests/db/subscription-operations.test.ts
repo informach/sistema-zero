@@ -20,11 +20,12 @@ describe.skipIf(!databaseUrl)('Intenções de assinatura no PostgreSQL real', ()
   let connection: DbConnection
   let repository: DrizzleSubscriptionOperationRepository
   let subscriptionId: string
+  let providerId: string
   const now = new Date('2026-10-23T12:00:00Z')
   const input = () => ({
     subscriptionId,
     consumerId: 'qa-owner',
-    providerSubscriptionId: 'provider-qa',
+    providerSubscriptionId: providerId,
     now,
   })
 
@@ -42,6 +43,7 @@ describe.skipIf(!databaseUrl)('Intenções de assinatura no PostgreSQL real', ()
   })
   afterAll(async () => connection?.close())
   beforeEach(async () => {
+    providerId = `provider-${crypto.randomUUID()}`
     const subscription = SubscriptionAggregate.create({
       consumerId: 'qa-owner',
       amount: Money.fromCents(9700),
@@ -50,7 +52,7 @@ describe.skipIf(!databaseUrl)('Intenções de assinatura no PostgreSQL real', ()
       providerPlanId: 'plan-qa',
       idempotencyKey: IdempotencyKey.create(`qa-${crypto.randomUUID()}`),
     })
-    subscription.registerProviderSubscription('provider-qa')
+    subscription.registerProviderSubscription(providerId)
     subscription.activate()
     await new DrizzleSubscriptionRepository(connection.db).save(subscription)
     subscriptionId = subscription.id

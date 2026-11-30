@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
+import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
@@ -656,6 +657,178 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     await other.sql.begin(async (tx) => {
       await tx`select id from payments.payments where id = any(${ids}::uuid[]) for update nowait`
     })
+  })
+
+  test.each([
+    'payment',
+    'subscription',
+  ] as const)('concurrent recovery cannot attach one provider identity to two local sources: %s', async (kind) => {
+    const otherPayments = new DrizzlePaymentRepository(other.db)
+    const otherSubscriptions = new DrizzleSubscriptionRepository(other.db)
+    const ids: string[] = []
+    for (let index = 0; index < 2; index++) {
+      if (kind === 'payment') {
+        const draft = PaymentAggregate.create({
+          consumerId: 'funnel',
+          amount: Money.fromCents(2700),
+          method: PaymentMethod.creditCard({
+            token: 'transient',
+            brand: 'visa',
+            last4: '4242',
+            installments: 1,
+          }),
+          idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+        })
+        draft.prepareProviderCreation('SYNC', 'original-charge')
+        await payments.save(draft)
+        const stored = (await payments.findById(draft.id))!
+        stored.startProviderCreation(crypto.randomUUID(), new Date())
+        await payments.save(stored)
+        ids.push(stored.id)
+      } else {
+        const draft = SubscriptionAggregate.create({
+          consumerId: 'funnel',
+          amount: Money.fromCents(9700),
+          providerPlanId: '3',
+          intervalMonths: 1,
+          card: { brand: 'visa', last4: '4242' },
+          idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+        })
+        draft.prepareProviderCreation('SYNC', 'original-subscription')
+        await subscriptions.save(draft)
+        const stored = (await subscriptions.findById(draft.id))!
+        stored.startProviderCreation(crypto.randomUUID(), new Date())
+        await subscriptions.save(stored)
+        ids.push(stored.id)
+      }
+    }
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const before = await Promise.all(ids.map((id) => journal.observe({ kind, id }, 'funnel')))
+    let release = () => {},
+      entered = 0
+    const barrier = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const results = await Promise.all(
+      ids.map(async (id, index) => {
+        const gateway = new FakePixGateway()
+        const wait = async () => {
+          if (++entered === 2) release()
+          await barrier
+        }
+        gateway.observeCreatedCharge = async () => {
+          await wait()
+          return {
+            providerPaymentId: '391',
+            localReference: id,
+            method: 'CREDIT_CARD',
+            currency: 'BRL',
+            amountInCents: 2700n,
+            status: 'PAID',
+            paidAt: new Date(),
+          }
+        }
+        gateway.observeCreatedSubscription = async () => {
+          await wait()
+          return {
+            providerSubscriptionId: '81',
+            localReference: id,
+            method: 'CREDIT_CARD',
+            currency: 'BRL',
+            amountInCents: 9700n,
+            status: 'ACTIVE',
+            planId: '3',
+            intervalMonths: 1,
+            repeats: null,
+          }
+        }
+        const recovery = new RecoverProviderCreationService(
+          index === 0 ? payments : otherPayments,
+          index === 0 ? subscriptions : otherSubscriptions,
+          gateway,
+        )
+        return kind === 'payment'
+          ? recovery.recoverCharge({ kind: 'COBRANCAS', chargeId: '391', localReference: id })
+          : recovery.recoverSubscription({ providerSubscriptionId: '81', localReference: id })
+      }),
+    )
+    expect(results.filter((result) => result.kind === 'BOUND')).toHaveLength(1)
+    expect(results.filter((result) => result.kind === 'REVIEW')).toEqual([
+      { kind: 'REVIEW', reason: 'PROVIDER_MISMATCH' },
+    ])
+    for (let index = 0; index < ids.length; index++)
+      expect((await journal.observe({ kind, id: ids[index]! }, 'funnel')).reference).toEqual(
+        before[index]!.reference,
+      )
+    const rows =
+      kind === 'payment'
+        ? await conn.sql`select provider_payment_id as external_id from payments.payments`
+        : await conn.sql`select provider_subscription_id as external_id from payments.subscriptions`
+    expect(rows).toHaveLength(2)
+    expect(rows.filter((row) => row.external_id !== null)).toHaveLength(1)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name in ('payment.paid','subscription.activated','subscription.charge_paid')`
+    expect(events?.n).toBe(0)
+  })
+
+  test.each([
+    'payment',
+    'subscription',
+  ] as const)('identity migration refuses legacy duplicates atomically without removing either source: %s', async (kind) => {
+    const migration = await readFile(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0037_provider_source_identity.sql',
+        import.meta.url,
+      ),
+      'utf8',
+    )
+    const rollbackOnly = new Error('Rollback owned legacy migration fixture')
+    await conn.sql
+      .begin(async (tx) => {
+        await tx`drop index payments.payments_provider_payment_uq`
+        await tx`drop index payments.subscriptions_provider_sub_uq`
+        await tx`create index payments_provider_payment_idx on payments.payments(provider, provider_payment_id)`
+        await tx`create index subscriptions_provider_sub_idx on payments.subscriptions(provider, provider_subscription_id)`
+        for (let index = 0; index < 2; index++) {
+          const id = crypto.randomUUID()
+          if (kind === 'payment')
+            await tx`insert into payments.payments (id, consumer_id, status, method, amount_in_cents, currency, provider,
+            provider_payment_id, idempotency_key, metadata, created_at, updated_at)
+            values (${id}, 'funnel', 'PENDING', 'BOLETO', 2700, 'BRL', 'EFI', 'legacy-duplicate',
+              ${crypto.randomUUID()}, '{}'::jsonb, clock_timestamp(), clock_timestamp())`
+          else
+            await tx`insert into payments.subscriptions (id, consumer_id, status, provider, provider_subscription_id,
+            provider_plan_id, interval_months, amount_in_cents, currency, card, idempotency_key, metadata, created_at, updated_at)
+            values (${id}, 'funnel', 'PENDING', 'EFI', 'legacy-duplicate', '3', 1, 9700, 'BRL',
+              '{"brand":"visa","last4":"4242"}'::jsonb, ${crypto.randomUUID()}, '{}'::jsonb, clock_timestamp(), clock_timestamp())`
+        }
+        const failure = await rejected(
+          tx.savepoint(async (scope) => {
+            for (const statement of migration.split('--> statement-breakpoint'))
+              if (statement.trim()) await scope.unsafe(statement)
+          }),
+        )
+        expect(failure).toEqual({
+          code: '23505',
+          constraint:
+            kind === 'payment' ? 'payments_provider_payment_uq' : 'subscriptions_provider_sub_uq',
+        })
+        const rows =
+          kind === 'payment'
+            ? await tx`select id from payments.payments where provider_payment_id='legacy-duplicate'`
+            : await tx`select id from payments.subscriptions where provider_subscription_id='legacy-duplicate'`
+        expect(rows).toHaveLength(2)
+        const indexes =
+          await tx`select indexname from pg_indexes where schemaname='payments' and indexname in ('payments_provider_payment_idx','subscriptions_provider_sub_idx')`
+        expect(indexes).toHaveLength(2)
+        throw rollbackOnly
+      })
+      .catch((error) => {
+        if (error !== rollbackOnly) throw error
+      })
+    const indexes =
+      await conn.sql`select indexname from pg_indexes where schemaname='payments' and indexname in ('payments_provider_payment_uq','subscriptions_provider_sub_uq')`
+    expect(indexes).toHaveLength(2)
   })
 
   function normalSubscription() {

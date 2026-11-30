@@ -8,7 +8,11 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import {
+  DrizzlePaymentRepository,
+  snapshotToRow,
+} from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { payments as paymentRows } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionBillingRepository } from '../../src/infrastructure/persistence/drizzle/subscription-billing.repository'
 import { prepareTestDatabase } from './test-database'
@@ -215,15 +219,16 @@ describe.skipIf(!url)('Calendário público comprovado — PostgreSQL', () => {
       ...subscription.toSnapshot(),
       consumerId: 'other-owner',
     })
-    await payments.save(
-      buildCyclePayment({
-        subscription: other,
-        chargeId: 'qa-other-paid',
-        status: 'PAID',
-        paidAt: now,
-        cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
-      }),
-    )
+    // Explicit malformed legacy row: the managed financial writer correctly refuses another parent's owner.
+    const foreign = buildCyclePayment({
+      subscription: other,
+      chargeId: 'qa-other-paid',
+      status: 'PAID',
+      paidAt: now,
+      cycleAccess: { version: 1, kind: 'VERIFIED_PERIOD', period },
+    })
+    await expect(payments.save(foreign)).rejects.toThrow('Fonte financeira não encontrada')
+    await connection.db.insert(paymentRows).values(snapshotToRow(foreign.toSnapshot()))
     expect((await read())?.paidPeriod).toBeNull()
     expect((await read())?.paidCycle).toBeNull()
     expect(await billing.readForSubscriptions([], now)).toEqual(new Map())

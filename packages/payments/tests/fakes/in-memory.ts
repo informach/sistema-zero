@@ -81,6 +81,16 @@ export class InMemoryPaymentRepository implements PaymentRepository {
     if (existing && existing.version !== payment.version) {
       throw new ConcurrencyConflictError(payment.id)
     }
+    if (
+      payment.providerPaymentId &&
+      [...this.byId.values()].some(
+        (stored) =>
+          stored.id !== payment.id &&
+          stored.provider === payment.provider &&
+          stored.providerPaymentId === payment.providerPaymentId,
+      )
+    )
+      throw new Error('Provider charge already belongs to another payment')
 
     for (const event of payment.pullEvents()) {
       this.outbox.push({
@@ -821,6 +831,16 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
     if (existing && existing.version !== subscription.version) {
       throw new ConcurrencyConflictError(subscription.id)
     }
+    if (
+      subscription.providerSubscriptionId &&
+      [...this.byId.values()].some(
+        (stored) =>
+          stored.id !== subscription.id &&
+          stored.provider === subscription.provider &&
+          stored.providerSubscriptionId === subscription.providerSubscriptionId,
+      )
+    )
+      throw new Error('Provider subscription already belongs to another source')
     for (const event of subscription.pullEvents()) {
       if (event.eventName === 'subscription.charge_paid') {
         const chargeId = event.toPayload().chargeId
