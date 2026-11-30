@@ -1,13 +1,84 @@
-// Gerado por gen-bindings.ts. Schema f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263; gerador 2830917ee66880a4e0352c06a8d7c9abe6c83e847809f6b48b25474bb1d77c53. Não editar.
+// Gerado por gen-bindings.ts. Schema f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263; gerador 3d0e750db2b706a1855f3ef678bdf2cc26ecb32bad2155037d8d7eb8a14ab77d. Não editar.
 use serde::{Deserialize, Serialize};
 pub const SCHEMA_HASH: &str = "f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263";
-pub const GENERATOR_HASH: &str = "2830917ee66880a4e0352c06a8d7c9abe6c83e847809f6b48b25474bb1d77c53";
+pub const GENERATOR_HASH: &str = "3d0e750db2b706a1855f3ef678bdf2cc26ecb32bad2155037d8d7eb8a14ab77d";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
 pub const ABI_MEMORY_BYTES: usize = 33554432;
 pub const MAX_JSON_NODES: usize = 40000;
 pub const MAX_JSON_DEPTH: usize = 64;
 pub const MAX_RULES_BYTES: usize = 262144;
+pub mod limits {
+pub const VERSION: usize = 1;
+pub const AUTHOR_ROOMS: usize = 3;
+pub const PLAYERS_PER_ROOM: usize = 4;
+pub const HOSTED_ROOMS_PER_PARTICIPANT: usize = 1;
+pub const RECONNECT_MS: usize = 60000;
+pub const EMPTY_ROOM_MS: usize = 120000;
+pub const LOBBY_IDLE_MS: usize = 300000;
+pub const AUTHORITATIVE_HZ: usize = 30;
+pub const PHYSICS_SUBSTEPS: usize = 2;
+pub const PHYSICS_HZ: usize = 60;
+pub const DELTA_HZ: usize = 15;
+pub const REFERENCE_SNAPSHOT_HZ: usize = 1;
+pub const INPUTS_PER_PLAYER_PER_SECOND: usize = 30;
+pub const INPUT_BURST: usize = 10;
+pub const MOVEMENT_INPUTS_PER_PLAYER_PER_TICK: usize = 1;
+pub const MAX_CONTROL_ENVELOPE_BYTES: usize = 4096;
+pub const CONTROL_ACTIONS_PER_SECOND: usize = 5;
+pub const CONTROL_ACTION_BURST: usize = 5;
+pub const REACTION_INTERVAL_MS: usize = 2000;
+pub const MAX_ENTITIES: usize = 128;
+pub const MAX_DYNAMIC_BODIES: usize = 64;
+pub const MAX_COLLIDERS: usize = 512;
+pub const MAX_ENTITY_SHARED_FIELDS: usize = 32;
+pub const MAX_GLOBAL_SHARED_FIELDS: usize = 64;
+pub const MAX_CHOICES_PER_FIELD: usize = 32;
+pub const MAX_QUEUED_INPUTS_PER_PLAYER: usize = 64;
+pub const MAX_PENDING_COMMANDS_PER_ROOM: usize = 32;
+pub const MAX_RULES_BYTES: usize = 262144;
+pub const MAX_CHECKPOINT_BYTES: usize = 2097152;
+pub const KERNEL_MEMORY_BYTES: usize = 33554432;
+pub const MAX_RULE_OPS_PER_TICK: usize = 10000;
+pub const MAX_EFFECTS_PER_COMMAND: usize = 32;
+pub const MAX_EXPRESSION_DEPTH: usize = 16;
+pub const MAX_CONNECTION_SEND_QUEUE_BYTES: usize = 262144;
+pub const ROOM_OUTPUT_BYTES_PER_SECOND: usize = 262144;
+pub const ROOM_OUTPUT_BURST_BYTES: usize = 524288;
+pub const MAX_KERNEL_CALLS_IN_FLIGHT: usize = 1;
+pub const KERNEL_DEADLINE_MS: usize = 100;
+pub const UPGRADE_TICKET_MS: usize = 30000;
+pub const SEAT_RESERVATION_MS: usize = 30000;
+pub const RIGHTS_LEASE_MS: usize = 15000;
+pub const PROCESS_LEASE_MS: usize = 10000;
+pub const PROCESS_LEASE_RENEW_MS: usize = 3000;
+pub const CHECKPOINT_INTERVAL_MS: usize = 5000;
+pub const INPUT_JOURNAL_FLUSH_MS: usize = 1000;
+pub const MAX_DURABILITY_LAG_MS: usize = 5000;
+pub const PREDICTION_HISTORY_MS: usize = 2000;
+pub const COMPETITIVE_REWIND_MS: usize = 200;
+pub const GUEST_PROFILES_PER_GUARDIAN_ACCOUNT: usize = 3;
+pub const INVITATION_IDLE_MS: usize = 86400000;
+pub const INVITATION_MAX_LIFETIME_MS: usize = 604800000;
+pub const MAX_UINT32: usize = 4294967295;
+pub const MAX_ACTION_VALUES: usize = 16;
+pub const ACTION_REFERENCE_WORD_BITS: usize = 16;
+pub const ACTION_ENTITY_REFERENCE_WORDS: usize = 4;
+pub const MAX_ACTION_ID_CHARS: usize = 64;
+pub const MAX_NUMERIC_MAGNITUDE: usize = 1000000;
+pub const MAX_RULE_PHASES: usize = 16;
+pub const MAX_RULE_ACTIONS: usize = 64;
+pub const MAX_RULE_TEAMS: usize = 4;
+pub const MAX_RULE_OBJECTIVES: usize = 32;
+pub const MAX_TEMPLATE_COLLIDERS: usize = 16;
+pub const MAX_HULL_VERTICES: usize = 64;
+pub const MAX_HEIGHTFIELD_SIDE: usize = 65;
+pub const MAX_HEIGHTFIELD_SAMPLES: usize = 4225;
+pub const MAX_RULES_JSON_NODES: usize = 40000;
+pub const MAX_RULES_JSON_DEPTH: usize = 64;
+pub const MAX_RULE_EFFECT_DEPTH: usize = 16;
+pub const MAX_PHASE_TRANSITIONS_PER_TICK: usize = 1;
+}
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ActionArgument {
@@ -1253,3 +1324,4 @@ pub enum UnaryExpressionOp {
 pub fn parse_rules_artifact(value:&serde_json::Value)->Result<RulesArtifact,super::wire::ShapeError>{super::wire::parse("RulesArtifact",value)}
 pub fn parse_public_state(value:&serde_json::Value)->Result<PublicState,super::wire::ShapeError>{super::wire::parse("PublicState",value)}
 pub fn parse_private_state(value:&serde_json::Value)->Result<PrivateState,super::wire::ShapeError>{super::wire::parse("PrivateState",value)}
+pub fn parse_shared_value(value:&serde_json::Value)->Result<SharedValue,super::wire::ShapeError>{super::wire::parse("SharedValue",value)}

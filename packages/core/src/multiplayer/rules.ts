@@ -1,4 +1,5 @@
 import { canonicalJson } from '../creations/content-fingerprint'
+import { actionValuesWidth } from './action-values'
 import { multiplayerErrorView } from './errors'
 import { MULTIPLAYER_LIMITS_V1 as limits } from './limits'
 import type {
@@ -637,6 +638,7 @@ function inspect(rules: RulesArtifact): void {
     unique(action.phaseIds, (id) => id, path)
     unique(action.allowedRoles, (role) => role, path)
     byId(action.arguments, path)
+    requireRule(actionValuesWidth(action.arguments) <= limits.maxActionValues, path)
     requireRule(
       action.phaseIds.every((id) => phases.has(id)),
       path,

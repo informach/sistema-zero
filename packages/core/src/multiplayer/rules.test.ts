@@ -397,6 +397,22 @@ test('lote no limite de 32 efeitos por comando é aceito', () => {
   expect(estimateRuleCost(rules).maxEffectsPerCommand).toBe(32)
 })
 
+test('referência de entidade reserva quatro palavras de 16 bits no vetor de uma ação', () => {
+  const action = {
+    ...turtle.actions[0],
+    effects: [],
+    arguments: Array.from({ length: 5 }, (_, i) => ({
+      id: `entity-${i}`,
+      valueType: { kind: 'entity-ref', definitionId: 'pen', ownership: 'actor' },
+    })),
+  }
+  expect(validateRules({ ...turtle, actions: [action] }).ok).toBe(false)
+  expect(
+    validateRules({ ...turtle, actions: [{ ...action, arguments: action.arguments.slice(0, 4) }] })
+      .ok,
+  ).toBe(true)
+})
+
 test('referências inexistentes, coleção sem teto e chave extra falham fechadas', () => {
   expect(validateRules({ ...cooperative, initialPhaseId: 'absent' }).ok).toBe(false)
   expect(

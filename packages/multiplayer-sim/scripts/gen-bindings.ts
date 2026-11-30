@@ -213,6 +213,7 @@ for (const [name, bytes] of [
   ['RulesArtifact', limits.maxRulesBytes],
   ['PublicState', limits.maxCheckpointBytes],
   ['PrivateState', limits.maxCheckpointBytes],
+  ['SharedValue', limits.maxControlEnvelopeBytes],
 ] as const) {
   ts += `function is${name}(value:unknown, context:RuleShapeContext): value is ${name} { context.issue=inspectRuleWireShape(definitions,${JSON.stringify(name)},value); return context.issue===null }\nexport function parse${name}Shape(input:unknown):RuleShapeResult<${name}> { const copied=copyRuleWireJson(input,${bytes}); if(!copied.ok)return copied; const context:RuleShapeContext={issue:null}; if(is${name}(copied.value,context))return {ok:true,value:copied.value}; if(context.issue)return {ok:false,issue:context.issue}; throw new Error('Validador gerado sem diagnóstico.'); }\n`
 }
@@ -246,6 +247,9 @@ function rsType(s: RuleWireSchema, hint: string): string {
   throw new Error('Tipo Rust não suportado.')
 }
 let rs = `// ${banner}\nuse serde::{Deserialize, Serialize};\npub const SCHEMA_HASH: &str = ${JSON.stringify(schemaHash)};\npub const GENERATOR_HASH: &str = ${JSON.stringify(generatorHash)};\npub const ABI_VERSION: u32 = ${abi.version};\npub const ABI_BUFFER_BYTES: usize = ${abi.bufferBytes};\npub const ABI_MEMORY_BYTES: usize = ${abi.memoryBytes};\npub const MAX_JSON_NODES: usize = ${limits.maxRulesJsonNodes};\npub const MAX_JSON_DEPTH: usize = ${limits.maxRulesJsonDepth};\npub const MAX_RULES_BYTES: usize = ${limits.maxRulesBytes};\n`
+rs += `pub mod limits {\n${Object.entries(limits)
+  .map(([name, value]) => `pub const ${snake(name).toUpperCase()}: usize = ${value};`)
+  .join('\n')}\n}\n`
 for (const name of names) {
   const s = definitions[name]
   if (!s) throw new Error('Definição perdida.')
@@ -270,7 +274,7 @@ for (const [name, values] of extraEnums) {
     rs += `#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]\n#[serde(try_from="u32",into="u32")]\npub struct ${name}(pub u32);\nimpl TryFrom<u32> for ${name} { type Error=String; fn try_from(value:u32)->Result<Self,String>{if [${values.join(',')}].contains(&value){Ok(Self(value))}else{Err("Enum inválido".into())}}}\nimpl From<${name}> for u32 {fn from(value:${name})->u32{value.0}}\n`
   else throw new Error('Enum Rust heterogêneo não suportado.')
 }
-for (const name of ['RulesArtifact', 'PublicState', 'PrivateState'])
+for (const name of ['RulesArtifact', 'PublicState', 'PrivateState', 'SharedValue'])
   rs += `pub fn parse_${snake(name)}(value:&serde_json::Value)->Result<${name},super::wire::ShapeError>{super::wire::parse(${JSON.stringify(name)},value)}\n`
 function pyLiteral(value: string | number | boolean | null | undefined): string {
   if (value === undefined) throw new Error('Literal ausente.')
@@ -333,6 +337,7 @@ for (const [name, bytes] of [
   ['RulesArtifact', limits.maxRulesBytes],
   ['PublicState', limits.maxCheckpointBytes],
   ['PrivateState', limits.maxCheckpointBytes],
+  ['SharedValue', limits.maxControlEnvelopeBytes],
 ] as const)
   py += `def _is_${snake(name)}(value:object)->TypeGuard[${name}]:\n    return validate_shape(_SCHEMAS, ${JSON.stringify(name)}, value) is None\ndef parse_${snake(name)}(value:object)->${name}:\n    copied=copy_json(value,${bytes},${limits.maxRulesJsonNodes},${limits.maxRulesJsonDepth})\n    if _is_${snake(name)}(copied):\n        return copied\n    raise ShapeError(validate_shape(_SCHEMAS,${JSON.stringify(name)},copied) or "$", "shape")\n`
 async function formatSource(source: string, filename: string): Promise<string> {

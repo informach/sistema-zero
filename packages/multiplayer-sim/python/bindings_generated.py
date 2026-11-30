@@ -1,10 +1,10 @@
-# Gerado por gen-bindings.ts. Schema f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263; gerador 2830917ee66880a4e0352c06a8d7c9abe6c83e847809f6b48b25474bb1d77c53. Não editar.
+# Gerado por gen-bindings.ts. Schema f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263; gerador 3d0e750db2b706a1855f3ef678bdf2cc26ecb32bad2155037d8d7eb8a14ab77d. Não editar.
 from __future__ import annotations
 import json
 from typing import Literal, TypedDict, TypeAlias, TypeGuard, Union
 from .wire import copy_json, validate_shape, ShapeError
 SCHEMA_HASH = "f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263"
-GENERATOR_HASH = "2830917ee66880a4e0352c06a8d7c9abe6c83e847809f6b48b25474bb1d77c53"
+GENERATOR_HASH = "3d0e750db2b706a1855f3ef678bdf2cc26ecb32bad2155037d8d7eb8a14ab77d"
 ABI = json.loads("{\"version\":1,\"endianness\":\"little\",\"memoryBytes\":33554432,\"bufferBytes\":2097152,\"exports\":[[\"sz_abi_version\",[],\"u32\"],[\"sz_dimension_mask\",[],\"u32\"],[\"sz_buffer_ptr\",[],\"u32\"],[\"sz_buffer_capacity\",[],\"u32\"],[\"sz_init\",[\"u32\"],\"i32\"],[\"sz_step\",[\"u32\"],\"i32\"],[\"sz_export_state\",[\"u32\"],\"i32\"],[\"sz_checkpoint\",[],\"i32\"],[\"sz_restore\",[\"u32\"],\"i32\"],[\"sz_output_ptr\",[],\"u32\"],[\"sz_output_len\",[],\"u32\"],[\"sz_dispose\",[],\"i32\"]]}")
 class ActionArgument(TypedDict):
     id: RuleId
@@ -342,3 +342,10 @@ def parse_private_state(value:object)->PrivateState:
     if _is_private_state(copied):
         return copied
     raise ShapeError(validate_shape(_SCHEMAS,"PrivateState",copied) or "$", "shape")
+def _is_shared_value(value:object)->TypeGuard[SharedValue]:
+    return validate_shape(_SCHEMAS, "SharedValue", value) is None
+def parse_shared_value(value:object)->SharedValue:
+    copied=copy_json(value,4096,40000,64)
+    if _is_shared_value(copied):
+        return copied
+    raise ShapeError(validate_shape(_SCHEMAS,"SharedValue",copied) or "$", "shape")

@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263; gerador 2830917ee66880a4e0352c06a8d7c9abe6c83e847809f6b48b25474bb1d77c53. Não editar.
+// Gerado por gen-bindings.ts. Schema f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263; gerador 3d0e750db2b706a1855f3ef678bdf2cc26ecb32bad2155037d8d7eb8a14ab77d. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -8,7 +8,7 @@ import {
 } from './rule-wire'
 export const RULES_SCHEMA_HASH = 'f098338fbe5909c3971b13086b5208180cddfb68113ff086359f9bd19fc6a263'
 export const RULES_GENERATOR_HASH =
-  '2830917ee66880a4e0352c06a8d7c9abe6c83e847809f6b48b25474bb1d77c53'
+  '3d0e750db2b706a1855f3ef678bdf2cc26ecb32bad2155037d8d7eb8a14ab77d'
 export const KERNEL_ABI = {
   version: 1,
   endianness: 'little',
@@ -1367,6 +1367,18 @@ export function parsePrivateStateShape(input: unknown): RuleShapeResult<PrivateS
   if (!copied.ok) return copied
   const context: RuleShapeContext = { issue: null }
   if (isPrivateState(copied.value, context)) return { ok: true, value: copied.value }
+  if (context.issue) return { ok: false, issue: context.issue }
+  throw new Error('Validador gerado sem diagnóstico.')
+}
+function isSharedValue(value: unknown, context: RuleShapeContext): value is SharedValue {
+  context.issue = inspectRuleWireShape(definitions, 'SharedValue', value)
+  return context.issue === null
+}
+export function parseSharedValueShape(input: unknown): RuleShapeResult<SharedValue> {
+  const copied = copyRuleWireJson(input, 4096)
+  if (!copied.ok) return copied
+  const context: RuleShapeContext = { issue: null }
+  if (isSharedValue(copied.value, context)) return { ok: true, value: copied.value }
   if (context.issue) return { ok: false, issue: context.issue }
   throw new Error('Validador gerado sem diagnóstico.')
 }

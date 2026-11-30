@@ -226,10 +226,10 @@ fn normalize(value: &Value) -> Value {
     }
 }
 pub fn validate(name: &str, value: &Value) -> Result<(), ShapeError> {
-    let bytes = if name == "RulesArtifact" {
-        bindings::MAX_RULES_BYTES
-    } else {
-        bindings::ABI_BUFFER_BYTES
+    let bytes = match name {
+        "RulesArtifact" => bindings::MAX_RULES_BYTES,
+        "SharedValue" => bindings::limits::MAX_CONTROL_ENVELOPE_BYTES,
+        _ => bindings::ABI_BUFFER_BYTES,
     };
     if preflight(value, &mut 0, 0)? > bytes {
         return Err(error("$", "budget"));

@@ -53,6 +53,8 @@ export const MULTIPLAYER_LIMITS_V1 = Object.freeze({
   invitationMaxLifetimeMs: 7 * 24 * 60 * 60 * 1000,
   maxUint32: 0xffff_ffff,
   maxActionValues: 16,
+  actionReferenceWordBits: 16,
+  actionEntityReferenceWords: 4,
   maxActionIdChars: 64,
   maxNumericMagnitude: 1_000_000,
   maxRulePhases: 16,

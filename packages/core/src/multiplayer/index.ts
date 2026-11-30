@@ -1,3 +1,4 @@
+export { actionValuesWidth, decodeActionValues, encodeActionValues } from './action-values'
 export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } from './composition'
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'
@@ -8,6 +9,7 @@ export {
   parsePrivateStateShape,
   parsePublicStateShape,
   parseRulesArtifactShape,
+  parseSharedValueShape,
   RULES_GENERATOR_HASH,
   RULES_SCHEMA_HASH,
 } from './rule-bindings.generated'
