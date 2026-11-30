@@ -260,6 +260,10 @@ try {
   const allow = page.getByRole('button', { name: 'Autorizar esta versão', exact: true })
   await allow.waitFor()
   assert.equal(await allow.isDisabled(), true)
+  assert.equal(
+    await allow.evaluate((element) => Number(getComputedStyle(element).opacity) < 1),
+    true,
+  )
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 })
     assert.equal(

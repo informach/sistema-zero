@@ -263,7 +263,7 @@ function ConsentCard({
   const own = review?.ownDecision
   return (
     <section aria-labelledby={`${id}-title`} className="kids-carta flex flex-col gap-4 p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="min-w-0">
           <h3 id={`${id}-title`} className="sz-display text-xl font-extrabold">
             {PURPOSE_LABELS[selection.purpose]}
@@ -303,6 +303,11 @@ function ConsentCard({
       {notice ? (
         <p role="status" className="rounded-xl bg-(--band-menta) p-4 text-sm">
           {notice}
+        </p>
+      ) : null}
+      {saving ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          Registrando sua decisão…
         </p>
       ) : null}
       {needsLogin && !review ? (
@@ -423,7 +428,7 @@ function ConsentCard({
               {review.policy && review.canAllow ? (
                 <button
                   type="button"
-                  className={PRIMARY_ACTION}
+                  className={`${PRIMARY_ACTION} disabled:cursor-not-allowed disabled:opacity-50`}
                   disabled={saving || !reviewed}
                   onClick={() => void decide('allow')}
                 >
