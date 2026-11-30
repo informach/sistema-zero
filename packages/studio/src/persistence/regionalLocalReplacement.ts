@@ -1,17 +1,27 @@
 import { sha256Hex } from '@sistemazero/core/creations'
 import type { EditableStudioProject } from '../core/editableProject'
-import { assembleValidatedLegacyProject, readLegacyRegionalSource } from '../project-migrations/localRegionalAuthority'
+import {
+  assembleValidatedLegacyProject,
+  readLegacyRegionalSource,
+} from '../project-migrations/localRegionalAuthority'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
-import { readValue, type PreparedConditionalWrite } from '../state/idbTransaction'
+import { type PreparedConditionalWrite, readValue } from '../state/idbTransaction'
 import { applicationBudgetKey, projectRecoveryKey } from '../state/projectStorageKeys'
+import { projectStorageEntries } from '../state/projectStorageRecords'
 import { isLocalHead, type LocalHead, ProjectWriteConflict } from '../state/projectStorageRevision'
-import { regionalProjectReadOptions, type ProjectStorageScope } from '../state/projectStorageRuntime'
+import {
+  type ProjectStorageScope,
+  regionalProjectReadOptions,
+} from '../state/projectStorageRuntime'
 import { retainedApplications } from '../state/retainedProjectApplications'
 import { retainedEditorHead } from '../state/retainedProjectEditor'
 import { legacyProjectKeys } from '../state/retainedProjectKeys'
 import { prepareRetainedParts, type RetainedPart } from '../state/retainedProjectParts'
-import { prepareRetainedProjectCommit, type RetainedManifest, readRetainedParts } from '../state/retainedProjectStore'
-import { projectStorageEntries } from '../state/projectStorageRecords'
+import {
+  prepareRetainedProjectCommit,
+  type RetainedManifest,
+  readRetainedParts,
+} from '../state/retainedProjectStore'
 import { hasSynchronousExitJournal } from '../state/synchronousExitJournalProbe'
 import type { LocalProjectReplacementBaseline } from './local'
 
@@ -31,12 +41,19 @@ export async function prepareRegionalLocalReplacement(
   let origin: string
   const legacyExists = source ? Object.keys(source.values).length > 0 : false
   if (manifest) {
-    if (manifest.deleted || retainedEditorHead(manifest, values.head).token !== expected.token) throw new ProjectWriteConflict()
+    if (manifest.deleted || retainedEditorHead(manifest, values.head).token !== expected.token)
+      throw new ProjectWriteConflict()
     origin = manifest.origin
   } else {
     if (legacyExists) {
       const original = assembleValidatedLegacyProject(id, values)
-      if (!expected.exists || !isLocalHead(values.head) || values.head.token !== expected.token || !await prepareEditableStudioProject(original, regionalProjectReadOptions(scope))) throw new ProjectWriteConflict()
+      if (
+        !expected.exists ||
+        !isLocalHead(values.head) ||
+        values.head.token !== expected.token ||
+        !(await prepareEditableStudioProject(original, regionalProjectReadOptions(scope)))
+      )
+        throw new ProjectWriteConflict()
     } else if (expected.exists || expected.token !== null) throw new ProjectWriteConflict()
     const initial = await prepareRetainedParts(values)
     const { head: _oldHead, ...authored } = initial.parts
@@ -53,7 +70,8 @@ export async function prepareRegionalLocalReplacement(
   delete values.thumb
   delete values.applications
   values.head = { physicalVersion: 5, head }
-  if (!manifest && source?.values.head && isLocalHead(source.values.head)) values.source = { version: 1, legacyToken: source.values.head.token }
+  if (!manifest && source?.values.head && isLocalHead(source.values.head))
+    values.source = { version: 1, legacyToken: source.values.head.token }
   const candidate = await prepareRetainedParts(values)
   if (!manifest && !legacyExists) {
     const { head: _newHead, ...authored } = candidate.parts
@@ -63,10 +81,24 @@ export async function prepareRegionalLocalReplacement(
   const budget = retainedApplications(id, undefined, oldBudget, [], true).budget
   const prefix = projectRecoveryKey(id, '')
   const plan = await prepareRetainedProjectCommit(scope, {
-    id, expectedToken: manifest?.token ?? null, origin, candidate,
-    source: source?.guards, applicationBudget: budget,
+    id,
+    expectedToken: manifest?.token ?? null,
+    origin,
+    candidate,
+    source: source?.guards,
+    applicationBudget: budget,
     absent: [IDBKeyRange.bound(prefix, prefix + '\uffff')],
-    ready: () => { check(); return !hasSynchronousExitJournal(scope.exitJournalStorage, scope.identity, id) },
+    ready: () => {
+      check()
+      return !hasSynchronousExitJournal(scope.exitJournalStorage, scope.identity, id)
+    },
   })
-  return { ...plan, decide: (current, observed) => { check(); const result = plan.decide(current, observed); return { write: result.write, result: undefined } } }
+  return {
+    ...plan,
+    decide: (current, observed) => {
+      check()
+      const result = plan.decide(current, observed)
+      return { write: result.write, result: undefined }
+    },
+  }
 }

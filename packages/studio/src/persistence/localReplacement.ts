@@ -1,8 +1,12 @@
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import type { EditableStudioProject } from '../core/editableProject'
-import { assertLegacyStudioProjectMaterials, hasRegionalPintaReference } from '../core/pintaRegionalReference'
+import {
+  assertLegacyStudioProjectMaterials,
+  hasRegionalPintaReference,
+} from '../core/pintaRegionalReference'
 import { snapshotProjectWithCurrentAuthority } from '../state/bridgeAuthority'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
+import type { PreparedConditionalWrite } from '../state/idbTransaction'
 import { commitConditionalWritePlans, conditionalGeneration } from '../state/idbTransaction'
 import { notifyProjectChanged } from '../state/projectPersistenceEvents'
 import {
@@ -17,11 +21,14 @@ import {
   ProjectWriteConflict,
   readLocalRevision,
 } from '../state/projectStorageRevision'
-import { captureProjectStorageScope, getProjectStorageScope, regionalProjectReadOptions } from '../state/projectStorageRuntime'
-import type { PreparedConditionalWrite } from '../state/idbTransaction'
-import { prepareRegionalLocalReplacement } from './regionalLocalReplacement'
+import {
+  captureProjectStorageScope,
+  getProjectStorageScope,
+  regionalProjectReadOptions,
+} from '../state/projectStorageRuntime'
 import { readRetainedManifest, retainedProjectKey } from '../state/retainedProjectStore'
 import type { LocalProjectReplacementBaseline } from './local'
+import { prepareRegionalLocalReplacement } from './regionalLocalReplacement'
 
 export interface LocalProjectReplacement {
   project: EditableStudioProject
@@ -84,11 +91,21 @@ export async function replaceLocalProjects(
   })
   const plans: PreparedConditionalWrite<void>[] = []
   for (const row of captured) {
-    if (!(await prepareEditableStudioProject(row.value, regionalProjectReadOptions(scope)))) throw new ProjectWriteConflict()
+    if (!(await prepareEditableStudioProject(row.value, regionalProjectReadOptions(scope))))
+      throw new ProjectWriteConflict()
     check()
     const retained = scope.namespace ? await readRetainedManifest(scope, row.value.id) : undefined
     if (retained || row.value.assets?.some(hasRegionalPintaReference)) {
-      plans.push(await prepareRegionalLocalReplacement(scope, row.value, row.expected, row.incoming.head, retained, check))
+      plans.push(
+        await prepareRegionalLocalReplacement(
+          scope,
+          row.value,
+          row.expected,
+          row.incoming.head,
+          retained,
+          check,
+        ),
+      )
     } else {
       const plan = await prepareProjectRecoveryCommit(scope, row.incoming, generation)
       plans.push({
