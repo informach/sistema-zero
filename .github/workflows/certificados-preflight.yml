@@ -1,0 +1,81 @@
+name: Certificados preparo e qualificacao
+on:
+  push:
+    branches: [qa/certificados-20261130]
+concurrency:
+  group: certificados-preparo
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/certificados
+      - name: Gerar somente a migracao da linhagem de producao
+        run: bun run --cwd packages/members db:generate --name certificate_workload 2>&1 | tee .cache/certificados/generate.log
+      - name: Formato exato da integracao seletiva
+        if: success() || failure()
+        run: |
+          status=0
+          git diff --name-only -z 7df4bdde26c57ab1e47dc51ff812861b38bdfdd7 HEAD -- '*.ts' '*.tsx' '*.json' | xargs -0 bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --max-diagnostics=100 || status=$?
+          git add -N packages/members/src/infrastructure/persistence/drizzle/migrations
+          git diff --binary > .cache/certificados/preparation.patch
+          git status --short > .cache/certificados/status.txt
+          test "$status" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificados-preparation-${{ github.run_id }}
+          path: .cache/certificados
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - name: Regras e formulario reais do certificado
+        run: bun --no-env-file test ./packages/core/tests/course-certificate.test.ts ./packages/admin/tests/certificate-block-form.test.ts
+      - name: PDF, cache, autenticacao e regressao da rota existente
+        working-directory: packages/member-shell
+        run: bun --no-env-file test ./tests/certificate-pdf.test.ts
+      - name: Emissao, carga e importacao pelo servico HTTP real
+        working-directory: packages/members
+        run: bun --no-env-file test ./tests/integration/course-workload.test.ts ./tests/integration/certificate.test.ts ./tests/integration/certificate-manifest-import.test.ts
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, members, member-shell, admin, community, community-kids]
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/${{ matrix.package }} typecheck
