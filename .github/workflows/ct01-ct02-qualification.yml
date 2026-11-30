@@ -11,6 +11,8 @@ jobs:
   qualify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 0, persist-credentials: false}
@@ -26,6 +28,8 @@ jobs:
           git merge-base --is-ancestor f45209fca800525e6e819ce1102ead68dc14278d HEAD
           test -z "$(git diff --name-only f45209fca800525e6e819ce1102ead68dc14278d HEAD -- packages/funnel packages/referrals)"
           test -z "$(git diff --name-only f45209fca800525e6e819ce1102ead68dc14278d HEAD -- packages/studio-runtime packages/core/src/studio)"
+      - name: Tipos do Admin incluindo o fornecedor descartável
+        run: bun run --cwd packages/admin typecheck 2>&1 | tee .cache/ct01-ct02/admin-types.log
       - name: Reproduzir o excesso de oito pedidos na fonte publicada
         run: |
           voice_target=packages/admin/src/server/voz-zappy.ts
