@@ -1,10 +1,46 @@
 # Plano de liberação gradual das novidades
 
+<!-- current-technical-state -->
+
+**Estado técnico — 30/11/2026, 14:51 UTC.** CT01, CT02, CT04 e CT05 estão em produção pela onda [46349972183](https://github.com/informach/sistema-zero/actions/runs/46349972183), fonte 385ea6a9a30bc67d73f1db8c95c82250c78d6c2c. O complemento das vozes foi integrado pelo PR306 em 6e5a593af4a261255d79e1c88db2d4745a4dda9b e publicado no Admin pela onda [46361916726](https://github.com/informach/sistema-zero/actions/runs/46361916726), PRODUCTION_WAVE_PASSED. Campanhas preservadas; 19 gatilhos nativos desligados na promoção registrada. **Nenhuma implantação CT03 realizada.**
+
+**CT03 — nove grupos básicos aprovados em `e83f192fe65375c8bebfbe6f4475dcc48e32d002`**, [46439651922](https://github.com/informach/sistema-zero/actions/runs/46439651922): funcional/análise, seis tipos e duas suítes Postgres SUCCESS. Inclui autoria integral e recuperação do professor; modelo privado, entrega imutável e cópia canônica; migração/recuperação por aluno; arte e importação nos destinos JavaScript/Python Classic/Pro; snapshot portátil, publicação e exportadores Python; mapas integrais nas vagas, escritor parcial retirado e atualização no perfil comum. Cópia/restauro nativos: nove provas, 114 regressões e 15 PNG aprovados, com contraprovas antigas 4/2/1 falhando nos comportamentos corrigidos.
+
+**Navegador remoto:** 17/19 casos aprovados em e83, incluindo todos os JavaScript, Pygame e recusa de módulo adulterado. PGZero/Raylib pararam antes do código porque a fixture guardava um PNG propositalmente corrompido; agora o programa corrompe sua própria cópia após admissão, mantendo a prova independente do motor e a validação estrita do projeto. O host real ainda não executou: a contraprova parou por checkout sem histórico; corrigidos histórico completo e caminhos portáveis. A rodada2d passou funcional e seis tipos, faltando só formato (patch remoto exato aplicado).
+
+**Candidata de código:** `24947085d44a84cb9dbfc885a8663248db587f88`, branch feature/ct03-pinta-aulas-20261129. Incorpora main `6e5a593af4a261255d79e1c88db2d4745a4dda9b`, incluindo o ajuste de vozes; nenhuma diferença nas áreas de funil, indicações ou marketing. Próxima qualificação deve aprovar também os dois ensaios Chromium. A distribuição Python hermética tem exatamente o hash já publicado6c99885a… e mantém uma release ativa.
+
+**Configuração preparada, sem implantação:** STUDIO_GALLERY_STORAGE_BASE_URL e STUDIO_LESSON_MODEL_STORAGE_BASE_URL criadas no Members dos dois ambientes com skipDeploys. Metadados não secretos do Admin/Kids/Comunidade conferidos, SDK igual ao lock, buckets próprios por ambiente; nenhuma requisição ao armazenamento nem acesso a credenciais. Os deployments Members permaneceram 746e0a20… em produção e bb32040d… em staging. Preserve declarado só após provisionar. [Recibo produção](../qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json), [staging](../qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json).
+
+**Restam:** concluir os dois ensaios de navegador; exigir os 13 grupos do CI oficial e plano de configuração da mesma fonte/árvore; promover pelo workflow canônico, leitores primeiro e Admin/escritor por último, e conferir serviços/recibos/aceites publicados. Nenhuma aula real alterada ou CT03 implantada. Processos pesados somente no GitHub; aba original do Pinta preservada. LG03 e conteúdo ao final; LG10/Arquipélago por último. [Destinos da arte](2026-11-30-ct03-destinos-arte.md), [migração das aulas](2026-11-30-ct03-migracao-aulas.md).
+
+<!-- /current-technical-state -->
+
+**Ordem vigente — código primeiro; conteúdo ao final (orientação da usuária em 29/11/2026)**
+
+Priorizar a integração, qualificação e implantação das entregas que dependem somente de código. Tudo o que exige elaboração de aulas, vídeos, atividades, arte, desenho de mundo, curadoria ou construção de conteúdo fica para a fase final. Essa dependência determina a ordem; o número do lote não determina o próximo trabalho.
+
+1. **Agora: fechar as pendências técnicas independentes de conteúdo.** Reconciliar código integrado, provas e fontes implantadas; completar o que faltar; qualificar e implantar somente as diferenças necessárias. Os lotes LG01, LG02, LG04, LG05, LG06, LG07 e LG08 já constam como concluídos em produção, e LG09 como qualificada por simulação. Esses estados não significam que toda observação técnica residual esteja encerrada e não justificam repetir deploys já comprovados. A fila técnica foi reconstruída a partir das 21 frentes do levantamento original, da matriz ampliada e das implantações conferidas: [rastreio e execução CT01–CT05](2026-11-29-retomada-tecnica-do-levantamento.md).
+2. **Fase final: LG03 e demais entregas dependentes de conteúdo.** Aulas, vídeos, materiais, atividades, curadoria dos exemplos e seu encaixe na Jornada aguardam elaboração e prontidão. LG03 deixa de ser a próxima frente e não bloqueia o trabalho de código. Pinta e Moedas permanecem com a última situação registrada em 28/11, sem inferir o estado atual.
+3. **Por último: LG10 — Arquipélago V2.** O mundo ainda não está pronto para integrar. Aguardar sua construção e validação pela frente responsável, além da conclusão das entregas anteriores, para integrar e estrear preservando progresso, casa e itens.
+
+Os IDs LG03 e LG10 são mantidos para preservar o histórico. Suas dependências de conteúdo não devem ser convertidas em tarefas técnicas fictícias nem antecipadas após a LG09.
+
 **Restrição operacional definida pela usuária — 2026-11-28T20:30:21.934Z**
 
 Não executar processos pesados na máquina local. Builds, suítes de testes, typecheck, Docker, geração de pacotes e medições pesadas devem rodar exclusivamente nos runners do GitHub Actions. O wrapper local `pesado.mjs` não torna a execução permitida. Localmente ficam apenas edição de arquivos, Git e consultas leves, leitura de recibos e aceite leve pela interface publicada. Compilações solicitadas pela interface executam no serviço hospedado. As próximas provas de aceitação do executor e qualquer empacotamento necessário à publicação serão encaminhados a workflows; preservar as candidatas de produção já aprovadas.
 
 As reproduções locais e a suíte de cinco aulas registradas abaixo ocorreram antes desta instrução e já encerraram. Seus resultados continuam históricos; não repetir localmente. A prévia local de layout foi encerrada.
+
+**LG09 concluída no escopo simulado — 2026-11-29T21:54:44.426Z**
+
+Exemplos atuais qualificados conforme a escolha da usuária: 77 contratos, 14 casos dos motores, 7 do Jogo D, 6 execuções Python 3D, 20 Python 2D e 12 Reino Zero/Pro. O [mundo completo](https://github.com/informach/sistema-zero/actions/runs/46313645015) passou cinco percursos pelas 16 regiões, sem erros de página. Nos retornos ao mesmo ponto: 91 geometrias, 6 texturas e 9 programas estáveis; inventário de 6/6 texturas incluindo uniforms do solo, estimativa lógica de 88.099.860 bytes (84,02 MiB), abaixo dos 96 MiB e estável nas quatro voltas aquecidas. A [leitura final dos recibos](https://github.com/informach/sistema-zero/actions/runs/46313943606) passou; cinco casos do cálculo de texturas também passaram.
+
+Limites registrados: coletas de memória no ponto inicial e nos retornos, sem medir pico entre quadros; estimativa lógica exclui custos do driver e não certifica VRAM física. MemoryInfra foi recusado como prova de texturas. Aparelhos físicos, FPS nesses aparelhos e tamanhos ampliados da auditoria ficam futuros, fora do aceite escolhido. Toda carga pesada rodou no GitHub. A LG09 não exigiu deploy nem alterou produto, campanhas, catálogo, contas ou a distribuição Python ativa. Próxima frente: **fechamento técnico independente de conteúdo**. LG03 fica na fase final por depender de conteúdo; LG10 fica por último e aguarda a construção do Arquipélago, conforme orientação posterior da usuária. [Plano LG09](../superpowers/plans/2026-11-29-lg09-aparelhos-e-exemplos.md) · [QA](../qa/2026-11-29-lg09-aparelhos-e-exemplos.md) · [Avaliação física futura](../qa/lg09/roteiro-aparelhos.md).
+
+**LG07 concluída em produção — 2026-11-29T20:09:45.019Z**
+
+LG07 concluída em produção na fonte `f45209fca800525e6e819ce1102ead68dc14278d` (PR303). A [onda canônica 46303384020](https://github.com/informach/sistema-zero/actions/runs/46303384020) terminou com sucesso: Community e Kids saudáveis, chave1 carregada e os dois predecessores retirados. A [prova pública 46304194646](https://github.com/informach/sistema-zero/actions/runs/46304194646) passou em Chromium, Firefox e WebKit nos quatro endereços. As contas normais adulta e Kids salvaram, executaram, pararam, reiniciaram e reabriram os mesmos projetos pela nuvem em contextos novos, sem armazenamento local copiado; teclado nativo aprovado no adulto. Há um único caminho novo padrão, sem seletor de versão. Campanhas, Python único ativo, Cenários e configurações preservados. Os quatro projetos próprios de QA foram removidos pela interface após backup; os 53 registros alheios anteriores e as quatro abas originais, inclusive Pinta, permanecem preservados. Testes pesados somente no GitHub. A LG09 foi concluída depois no escopo simulado. Pela ordem vigente, fechar primeiro as pendências exclusivamente técnicas; LG03 e LG10 aguardam conteúdo na fase final, com Arquipélago por último. [Plano LG07](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [QA LG07](../qa/2026-11-29-lg07-previa-isolada.md).
 
 **LG06 e promoção Python concluídas em produção — 2026-11-29T05:48:10.146Z**
 
@@ -18,21 +54,21 @@ O público usa integralmente o caminho novo: gravador causal 8 e formato nativo 
 
 As três projeções reais, seus PNGs e o aquecimento passaram em produção na fonte final pelo GitHub [46190951736](https://github.com/informach/sistema-zero/actions/runs/46190951736), tentativa 1, perfil `7c1ad83a…`. A qualificação de staging e das duas candidatas passou integralmente em 13/13 grupos. Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641`, pools Pro 17/Three 10, imagem `8a7bef4a…`: cinco instâncias disponíveis em cada grupo, 100% da versão nova e nenhuma antiga. Configuração, vínculos, variáveis e cron preservados; os 19 gatilhos nativos continuam desabilitados. Nenhuma nova execução pesada local foi usada após a restrição da usuária.
 
-Limpeza de QA confirmada pela conta em contexto sem armazenamento local: seis materiais Pinta e dois projetos Studio próprios removidos após backup; os dez materiais anteriores preservados. Nenhum post, recado, curso ou progresso foi alterado. A etapa seguinte é LG06. A orientação de 28/11 ampliou seu escopo para todos os alunos com Molda, incluindo os leitores Python e Regiões necessários; Arquipélago Vagalume fica só com a equipe, e a prévia isolada mantém sua etapa própria. LG03 continua parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos.
+Limpeza de QA confirmada pela conta em contexto sem armazenamento local: seis materiais Pinta e dois projetos Studio próprios removidos após backup; os dez materiais anteriores preservados. Nenhum post, recado, curso ou progresso foi alterado. A etapa seguinte foi LG06, concluída em 29/11. A orientação de 28/11 ampliou seu escopo para todos os alunos com Molda, incluindo os leitores Python e Regiões necessários; Arquipélago Vagalume fica só com a equipe, e a prévia isolada mantém sua etapa própria. LG03 continua parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos.
 
 **Primeira onda em produção concluída — 2026-11-28T21:14:50.771Z**
 
 PR 299 integrada em `a524132031ff7d6943694fd6667731f62c726680`. A onda [46188933802](https://github.com/informach/sistema-zero/actions/runs/46188933802) passou integralmente: sete serviços na fonte aprovada, predecessores retirados e Jornada publicada na versão 4. O Worker `9af926f9-2181-40c5-9dd2-6bc161fa9641` usa a imagem exata `8a7bef4a…`, com dois grupos de cinco instâncias disponíveis, 100% da nova versão e nenhuma antiga. Configuração, vínculos e cron preservados.
 
-As três projeções reais e o aquecimento passaram em produção no GitHub [46189399475](https://github.com/informach/sistema-zero/actions/runs/46189399475), fonte M1 e perfil `7c1ad83a…`. Os 19 gatilhos nativos continuam desabilitados. A limpeza dos seis materiais Pinta e dois projetos Studio próprios de QA foi confirmada em sessão sem armazenamento local; os dez materiais anteriores permanecem. A segunda onda está sendo promovida a partir do gravador `43f7e60fe`, aprovado 13/13, preservando as campanhas. LG05 só será encerrado após o aceite dessa onda.
+As três projeções reais e o aquecimento passaram em produção no GitHub [46189399475](https://github.com/informach/sistema-zero/actions/runs/46189399475), fonte M1 e perfil `7c1ad83a…`. Os 19 gatilhos nativos continuam desabilitados. A limpeza dos seis materiais Pinta e dois projetos Studio próprios de QA foi confirmada em sessão sem armazenamento local; os dez materiais anteriores permanecem. A segunda onda foi promovida depois a partir do gravador `43f7e60fe`, aprovado 13/13, preservando as campanhas. Seu aceite e o fechamento de LG05 estão registrados acima.
 
 **Estado em 2026-11-28T20:50:06.783Z:** staging concluída: 13/13 grupos, oito serviços saudáveis, oito predecessores retirados, barreira publicada e aceite completo pela conta. Pro salvo e reaberto sem dados locais, três projeções nativas 9 idênticas e espaçamento aprovado em desktop/celular. Provas e pacote do Worker aprovados no GitHub `46187408150`; execução pesada local proibida. Faltam as duas ondas de produção; campanhas preservadas; final com gravador único 8/nativo 9.
 
-Registrado em 23/11/2026. Atualizado em 29/11 para encerrar LG06 e a promoção Python incorporada da LG08. LG01, LG02, LG04, LG05, LG06 e LG08 estão concluídas em produção. LG03 segue parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos, conforme a última leitura registrada em 28/11.
+Registrado em 23/11/2026. Atualizado em 29/11 para registrar LG06/LG08 e LG07 em produção e LG09 concluída por qualificação simulada dos exemplos atuais. LG01, LG02, LG04, LG05, LG06, LG07 e LG08 estão concluídas em produção. LG03 segue parcial: Farol 3/3 e Jardim 2/2 publicados; Pinta e Moedas em rascunho 0/1 nos dois públicos, conforme a última leitura registrada em 28/11.
 
 LG05 está concluído em produção: gravador único 8/nativo 9, projeções e continuidade da conta aprovados. A distribuição Python foi promovida junto com LG06 e LG08 em 29/11. [Fontes, provas e sequência de promoção](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md).
 
-A prioridade é entregar à criança fluxos completos: criar, guardar, voltar depois e continuar usando o projeto nos destinos oferecidos. As melhorias prontas e a publicação de aulas podem avançar enquanto as integrações maiores são concluídas.
+A prioridade é integrar e implantar primeiro os fluxos completos que dependem só de código: criar, guardar, voltar depois e continuar usando o projeto nos destinos oferecidos. A publicação de aulas e outras entregas dependentes de elaboração de conteúdo ficam na fase final.
 
 
 **Conferência de cursos — 2026-11-28T21:19:01.793Z:** leitura somente, no Members da segunda onda `998851970`. Ilha do Farol segue publicada 3/3 e Jardim Secreto 2/2 nos dois públicos. Meu primeiro desenho no Pinta e Moedas no caminho continuam em rascunho, 0/1 nos dois públicos. Nenhum curso, progresso ou publicação foi alterado nesta etapa.
@@ -54,16 +90,34 @@ O levantamento de 23/11 é histórico; o quadro e os registros datados abaixo di
 | --- | --- | --- | --- | --- |
 | LG01 | Primeira versão com correções e melhorias prontas | 1 | Contratos, migrações e aplicativos compatíveis | Concluída em produção em 24/11: sete serviços saudáveis, runtime/imagem qualificados, CI e provas finais aprovados. Aquecimento excluído |
 | LG02 | Qualificação do aquecimento da verificação no executor real | 1 | Corrigir a vida compartilhada do contêiner e repetir as provas | Concluída em produção em 24/11: sete serviços em `0180e39fd`, Worker/imagem qualificados, CI, staging e aceite infantil aprovados. [Recibo e limites](../qa/2026-11-24-lg02-aquecimento-seguro.md) |
-| LG03 | Publicação gradual das aulas | 1, em paralelo | Vídeos, atividades, materiais e Jornada conferidos | Parcial, conferida em produção em 28/11: Ilha do Farol 3/3 e Jardim Secreto 2/2 em Kids e Adultos; Pinta e Moedas em rascunho, 0/1 em cada público |
 | LG04 | Fluxo regional completo do Pinta até a conta e o Mural | 2 | Integração do cliente com armazenamento e publicação compatíveis | Entregue em produção em 25/11, PR #289, fonte `fed288d8e`; atualização R2 corrigida e mesmo post/link aprovado em staging. A versão de produção conferida em 27/11 inclui a entrega. [Fechamento](https://github.com/informach/sistema-zero/pull/289) |
 | LG05 | Regras e projeções novas do Pinta | 2 | Gravador, fila e leitores admitindo o formato novo | Concluído em produção em 28/11: fonte `998851970`, sete serviços saudáveis e seus predecessores retirados; gravador único 8/nativo 9. Layout, conta e três projeções aprovados. [Fechamento e provas](../qa/2026-11-27-lg05-oficina-projetada.md) |
 | LG06 | Molda Cenários para alunos com acesso ao Molda | 3 | Acesso, Jornada e percursos completos JavaScript/Python | Concluída em produção em 29/11, fonte `7fe1073a8`: Cenários/Regiões abertos aos alunos elegíveis, Arquipélago só equipe; uma release Python ativa, conta/reabertura/retrato e limpeza aprovados. [Plano](../superpowers/plans/2026-11-28-lg06-molda-cenarios.md) e [provas](../qa/2026-11-28-lg06-molda-cenarios.md) |
-| LG07 | Habilitação da prévia isolada do Studio | 3 | Runtime e origens permitidas configurados | Em execução em 29/11: corrigido o bloqueio da casca nos perfis conectados; regressão remota aprovada. Navegadores/CI e publicação em qualificação; produção permanece desligada. [Plano](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [QA](../qa/2026-11-29-lg07-previa-isolada.md) |
+| LG07 | Habilitação da prévia isolada do Studio | 3 | Runtime, origens e browsers qualificados; continuidade da conta | Concluída em produção em 29/11: PR303/f45209fca, onda 46303384020 aprovada, dois apps saudáveis e predecessores retirados. Três engines/quatro origens aprovadas em 46304194646; contas adulta/Kids salvaram e reabriram sem dados locais. Quatro QA próprios limpos, campanhas/Python preservados. [Plano](../superpowers/plans/2026-11-29-lg07-previa-isolada.md) · [QA](../qa/2026-11-29-lg07-previa-isolada.md) |
 | LG08 | Promoção da nova distribuição Python | 3 | Qualificação e configuração coerentes em todas as pontas | Concluída junto com LG06 em 29/11: distribuição exata qualificada, Worker/catálogo/aplicativos alinhados, uma release ativa e projetos existentes preservados. [Provas](../qa/2026-11-28-lg06-molda-cenarios.md) |
-| LG09 | Aparelhos reais e exemplos grandes para alunos | 4 | Fluxos completos e jogos de referência disponíveis | Pendente |
-| LG10 | Integração e estreia do Arquipélago V2 | 4 | Mundo integrado e preservação dos dados existentes | Pendente |
+| LG09 | Qualificação simulada dos exemplos atuais | 4 | Contratos, cobertura e estabilidade no runner | Concluída em 29/11: mundo 16 regiões × 5 voltas, inventário lógico 6/6 texturas, 84,02 MiB estáveis nos retornos; Python 2D 20/20 e Reino Zero/Pro 12/12, além da bateria anterior. Leitura final 46313943606 aprovada. Aparelhos e ampliações futuros. Sem deploy. [Plano](../superpowers/plans/2026-11-29-lg09-aparelhos-e-exemplos.md) · [QA](../qa/2026-11-29-lg09-aparelhos-e-exemplos.md) |
+| LG03 | Publicação gradual das aulas | Final — conteúdo | Vídeos, atividades, materiais e Jornada conferidos | Adiada para a fase final por depender de conteúdo; não bloqueia código. Parcial, conferida em produção em 28/11: Ilha do Farol 3/3 e Jardim Secreto 2/2 em Kids e Adultos; Pinta e Moedas em rascunho, 0/1 em cada público |
+| LG10 | Integração e estreia do Arquipélago V2 | Última | Arquipélago pronto e validado para integração; demais pendências anteriores concluídas | Adiada por orientação da usuária em 29/11: o Arquipélago ainda não está pronto. Integrar e estrear somente ao final, preservando progresso, casa e itens. Não iniciar como sucessora automática da LG09 |
 
-LG01 e LG03 podem avançar sem esperar LG04, LG05 ou LG10. LG02 só entra na versão pública após sua qualificação. LG06 inclui a distribuição Python necessária aos cenários. A promoção definida na LG08 foi incorporada integralmente à LG06. LG07 conserva sua etapa própria e é a próxima liberação.
+Entregas exclusivamente técnicas avançam primeiro, sem esperar LG03 ou LG10. LG02 só entra na versão pública após sua qualificação. LG06 inclui a distribuição Python necessária aos cenários. A promoção definida na LG08 foi incorporada integralmente à LG06. LG07 e LG09 foram concluídas em 29/11, respectivamente em produção e por qualificação simulada. A próxima frente é o fechamento técnico independente de conteúdo. LG03 fica na fase final e LG10 é a última entrega, aguardando a prontidão do Arquipélago e o encerramento das pendências anteriores.
+
+## Funcionalidades do levantamento ainda por concluir — prioridade atual
+
+[Rastreio completo das21frentes, evidências e plano de execução](2026-11-29-retomada-tecnica-do-levantamento.md). O critério é concluir funcionalidade → integrar → qualificar → publicar → conferir em produção. Os estados abaixo foram cruzados com o código, incluindo a fonte efetivamente publicada; não são apenas ausências de recibo.
+
+| ID / ordem | Funcionalidade | Falta confirmada | Entrega necessária |
+| --- | --- | --- | --- |
+| CT01 — publicado; aceite pendente | Criança editar o apelido público | Publicado em 385ea6a9a pela onda 46349972183, com renovação de sessão e preservação do nome privado; CI 13/13 e provas dirigidas aprovados | Sessão autenticada confirmada; falta o aceite de editar/reabrir no Kids |
+| CT02 — publicado | Gerador de voz com concorrência adequada | Concorrência 4 publicada em 385ea6a9a. Complemento do lote 24 → 12 no PR306 (9b2125d01), qualificação e tipos dirigidos aprovados; CI completo pendente | Promover o complemento somente do Admin após CI/plano, preservando cache e retomada; sem produzir aulas |
+| CT03 — em implementação | Pinta regional nos blocos de aula | Baseline 48276e5ee aprovada nos sete jobs; host completo na candidata dd67661a8 / 46359039732 em qualificação, sem ativação | Concluir a qualificação do host/recuperação e integrar modelo, todos os leitores/arte JS/Python; provar Chromium e fazer A/B |
+| CT04 — publicado para equipe | Exemplos grandes atuais para a equipe em produção | Arquivos e origem ativos em Community/Kids no commit 385ea6a9a. Três HEAD da equipe da Comunidade responderam 200; Kids sem login respondeu 401 | Concluir aceite autenticado no Kids e conservar restrição de equipe; curadoria e abertura ao aluno são conteúdo futuro |
+| CT05 — publicado | Medidor canônico de texturas | Publicado em 385ea6a9a com artefato fe7d6802 qualificado por 95 s no GitHub; cobertura completa de 4/4 texturas e 83.888.132 bytes lógicos ao final | Conservar limites: cobertura desconhecida não aprova; resultado lógico final não é pico, VRAM física ou promessa de desempenho geral |
+
+O fechamento do mundo regional da oficina livre nas LG04/LG05 não incluiu o bloco de aula CT03. A qualificação simulada LG09 não entregou a infraestrutura de produção CT04 nem corrigiu o medidor CT05. Essas lacunas técnicas não dependem da criação de aulas ou do Arquipélago.
+
+O exportador regional da galeria pessoal e a rolagem do quarto já possuem implementações equivalentes na fonte publicada; não reabrir por ausência de um SHA de commit. Histórico local, cache, ícone alternativo sem WebGL e compilação hospedada continuam nos limites aceitos. Os recibos e o rastreio distinguem entregas concluídas, código existente ainda por promover, integração a implementar, conteúdo e regras mantidas.
+
+Toda carga pesada fica no GitHub. Ao concluir uma transição, manter o caminho novo integralmente em uso, preservando dados e retirando as implementações de autoria/salvamento substituídas.
 
 ## Primeira versão com melhorias prontas
 
@@ -89,11 +143,10 @@ Entradas posteriores ao plano: o apelido infantil editável e a correção de ro
 
 ## Publicação das aulas
 
-**LG03** começa por **Meu primeiro desenho no Pinta** e **Moedas no caminho**, assim que seus materiais estiverem finais. Depois seguem os demais cursos conforme a sequência pedagógica e sua prontidão.
+**LG03 — fase final, dependente de conteúdo.** Retomar depois das entregas exclusivamente técnicas. Começar por **Meu primeiro desenho no Pinta** e **Moedas no caminho** quando vídeos, materiais e atividades estiverem finais; depois, os demais cursos conforme a sequência pedagógica e sua prontidão. Não iniciar elaboração, reconciliação editorial ou publicação como sucessora automática da LG09. A concorrência do gerador de voz foi separada como CT02, na fila de código anterior à LG03.
 
 - [ ] Conferir vídeo, instruções, atividade e material de cada aula contra a interface atual.
 - [x] Promover materiais/cadastro do Jardim: publicado nos dois públicos, com vídeos finais e caderno; recibo e consulta de 27/11 abaixo.
-- [ ] Registrar a qualificação própria do ajuste de concorrência da geração de voz, incluindo retomada e respostas 429 do provedor; publicação do curso não substitui essa prova operacional.
 - [ ] Conferir o papel do curso, o acesso e a apresentação na Jornada.
 - [ ] Publicar individualmente e percorrer a aula com um perfil elegível.
 - [ ] Reconciliar os títulos dos materiais com os registros do Admin antes de criar ou importar cursos.
@@ -116,7 +169,7 @@ A proposta posterior do Construtor está no PR #287, em rascunho, com seis prot�
 
 **LG05** libera regras e projeções novas apenas quando o gravador, a fila, os leitores e os destinos preservarem os novos documentos. Elevar o teto anunciado do formato depende dessa integração.
 
-Retomada autorizada em 27/11: conferir autoria e edição do nativo 9, persistência local/causal, leitura e escrita de nuvem 8, recuperação e exportação, incluindo a admissão do corpo pelo BFF. Preservar os originais, recusar leitores incompatíveis e qualificar os destinos antes de elevar capacidades públicas. A distribuição Python permanece na LG08; Cenários, prévia isolada e Arquipélago V2 conservam suas etapas próprias.
+Retomada autorizada em 27/11: conferir autoria e edição do nativo 9, persistência local/causal, leitura e escrita de nuvem 8, recuperação e exportação, incluindo a admissão do corpo pelo BFF. Preservar os originais, recusar leitores incompatíveis e qualificar os destinos antes de elevar capacidades públicas. A distribuição Python estava prevista para a LG08 nessa retomada; foi concluída junto com LG06/LG08 em 29/11. Prévia isolada e Arquipélago V2 conservam suas etapas próprias.
 
 [Plano de execução LG05](../superpowers/plans/2026-11-27-lg05-regras-projecoes.md): entrega A prepara leitor causal 8, prova do BFF e instalação integral da cópia da conta, conservando gravador 7/teto público 8. A entrega B integra autoria projetada e destinos antes de ativar gravador 8/teto 9. Não confundir a leitura preparada localmente com liberação pública ou produção.
 
@@ -141,11 +194,11 @@ Para cada liberação:
 
 ## Mundos grandes e Arquipélago V2
 
-**LG09** usa os jogos de referência da auditoria dos tetos. Medir em notebook com GPU integrada e nos aparelhos móveis que serão atendidos. As medidas na RTX 3050 e o perfil de CPU reduzida não substituem esses aparelhos. Ajustar detalhe, distância e tamanho apenas quando as medidas indicarem a necessidade.
+**LG09** qualifica os exemplos atuais por testes remotos e simulação, conforme escolha da usuária em 29/11. Registrar cobertura, estabilidade, tamanhos e memória sem extrapolar para desempenho físico. Notebook com GPU integrada, aparelhos móveis e metas ampliadas da auditoria ficam como avaliações futuras, fora do bloqueio de encerramento.
 
 A galeria de exemplos grandes permanece para a equipe até a seleção de exemplos adequados a cada etapa da Jornada, com o percurso de criação, armazenamento e publicação comprovado.
 
-**LG10** trata o Arquipélago V2 como uma entrega própria: concluir sua integração com o jogo usado pela criança e comprovar a preservação de progresso, casa e itens antes da estreia.
+**LG10 — última entrega, aguardando prontidão:** o Arquipélago ainda está em desenvolvimento e não está pronto para integração, conforme orientação da usuária em 29/11. Retomar este lote somente depois de concluir as demais pendências do plano e de a frente do Arquipélago entregar o mundo pronto e validado para integração. Nesse momento, conferir o escopo existente, concluir a ligação com o jogo integrado e comprovar a preservação de progresso, casa e itens antes da estreia. Manter autoria/publicação restritas à equipe. A LG10 não bloqueia aulas nem outras entregas independentes.
 
 ## Limites que podem ser mantidos
 
@@ -163,6 +216,12 @@ Escolher um ID do quadro e registrar seu escopo antes de executar. Ao concluir, 
 
 | Data | ID | Resultado e evidências |
 | --- | --- | --- |
+| 30/11/2026 | Código / onda principal | PR305 / 385ea6a9a publicado nos cinco serviços pela onda 46349972183; CT01, concorrência 4 e CT04/CT05 em produção. Aceites autenticados pendentes; complemento de lote de voz no PR306; CT03 em implementação |
+| 29/11/2026 | Ordem / código primeiro | Orientação ampliada: integrar e implantar primeiro o que depende só de código; LG03 e LG10 ficam ao final por dependerem de conteúdo, com Arquipélago por último. Retomar as funcionalidades do levantamento por CT01–CT05, com estado confirmado em código e produção |
+| 29/11/2026 | Ordem / LG10 | Usuária determinou Arquipélago por último: ainda não está pronto para integrar. LG10 adiada até prontidão e conclusão das demais pendências. A indicação inicial de LG03 como próxima foi substituída pela prioridade de código registrada acima |
+| 29/11/2026 | LG09 | Concluída no escopo simulado escolhido: cinco voltas nas 16 regiões, 6/6 texturas inventariadas, 84,02 MiB lógicos estáveis nos retornos; galerias atuais 20+12. Mundo46313645015 e leitura46313943606 success. Sem certificação física, ampliações ou deploy. A indicação inicial de LG10 como próxima foi substituída pela reordenação registrada acima |
+| 29/11/2026 | LG09 — preparação anterior | Bateria remota e roteiro entregues; motores/jogoD46306176829 success (14+7), contratos77, mundo2km2 e Python6; recibos qualificados em46307414272. Integral pendente de aparelhos e critérios de cobertura/memória/metas. Nenhum deploy |
+| 29/11/2026 | LG07 | Concluída: PR303/f45209fca, onda 46303384020 e prova pública 46304194646 aprovadas; contas adulta/Kids com nuvem e reabertura sem dados locais, quatro QA próprios limpos. Dois apps novos únicos ativos, campanhas/Python preservados. Próxima técnica LG09 |
 | 29/11/2026 | LG06/LG08 | Concluídas em produção: modo aberto/regiões true, uma release Python ativa, JavaScript/Python qualificados; aceites públicos 46228282769 e 46230138854 aprovados, CORS corrigido, conta/reabertura/retrato e limpeza próprios aprovados. Sete serviços na fonte 7fe1073a8, campanhas preservadas. Próxima LG07 |
 | 28/11/2026 | LG06 | Escopo atualizado: todos os alunos com acesso ao Molda; Arquipélago Vagalume só equipe. 95 recibos visuais, cobertura dos blocos, famílias Python, publicação JS e contratos de acesso aprovados no GitHub; catálogos dos dois ambientes gerados. Candidata `8735519b4` aprovada em 13/13 gates e integrada pelo PR 302 em `7fe1073a8`; Python/JS qualificados. Fixture do Clube corrigido e Kids 1.792/1.792; nova validação staging corrigida em `46220919006`. Código de produção publicado em `46213194827`, sete serviços saudáveis e predecessores retirados; catálogo anterior e Cenários fechados até o aceite/ativação |
 | 28/11/2026 | LG05 | Concluído: PRs 299/301, fonte `998851970`, ondas `46188933802` e `46190622754` aprovadas; três projeções/aquecimento no GitHub `46190951736`; nove serviços saudáveis, um gravador 8/nativo 9, campanhas 121/121 preservadas. Layout e reabertura aprovados; QA próprio limpo. Próximo LG06; LG03 continua parcial |
@@ -249,4 +308,80 @@ O [aceite público de produção](https://github.com/informach/sistema-zero/acti
 
 Conferência final: sete serviços LG06 na fonte exata e saudáveis, nove serviços conferidos incluindo as campanhas; predecessores retirados. Funnel e Referrals mantêm seus deployments da fonte comercial `5400ea1d1`, e os 121 arquivos comerciais permanecem preservados. Worker conserva configuração, imagem, pools, cron e subdomínio; Members usa política `1d2224e2…` e três hosts. CORS UGC corrigido apenas para if-none-match, origens/métodos/regra do Admin preservados; adulto/infantil 204 e origem alheia 403. QA próprio dos dois ambientes limpo logicamente após backup, conteúdo anterior preservado. Nenhum post, recado, curso ou progresso alterado; nenhuma execução pesada local.
 
-A promoção Python definida na LG08 foi integralmente atendida pela LG06 e não exige outra promoção ou segunda opção de autoria. Próxima etapa: LG07, prévia isolada. LG03 segue parcial conforme a última leitura registrada; LG09 depende dos aparelhos reais e LG10 continua a estreia própria do Arquipélago V2.
+A promoção Python definida na LG08 foi integralmente atendida pela LG06 e não exige outra promoção ou segunda opção de autoria. Próxima etapa: LG07, prévia isolada. LG03 segue parcial conforme a última leitura registrada; a avaliação física da LG09 fica futura por decisão posterior da usuária e LG10 continua a estreia própria do Arquipélago V2.
+
+### Integração completa no CI canônico — 2026-11-29T13:19:21.875Z
+
+Fonte `aba6fa633d5ed131e095479e77e641f34b3027d8`, [CI 46266385789](https://github.com/informach/sistema-zero/actions/runs/46266385789), tentativa 1. Preserva fffc5d54b e todas as entregas concorrentes recebidas. Os dez grupos dirigidos de 46265669279 passaram. A validação substituída 46263978023 já falhara no perfil Python e no tipo de fixture da cortesia; foi encerrada apenas após confirmar sucessora enfileirada, ancestralidade integral e ausência de implantação. Ambos os pontos estão corrigidos e qualificados; nenhum deployment cancelado. Publicação de staging e produção continuam condicionadas ao CI integral e aceite real.
+
+### Lint isolado e prova concorrente preservada — 2026-11-29T13:27:48.989Z
+
+O CI 46266385789 bloqueou antes da publicação por um erro de formatação. Diagnóstico remoto [46267167464](https://github.com/informach/sistema-zero/actions/runs/46267167464), job 141359597897, identificou somente a asserção de art-slots-course.test.ts:296. Correção 9962ba075 altera apenas quebras de linha; comparação e regra mantidas. Conferência leve de um único arquivo, com biome.json e .gitignore exatos, aprovada em 19 ms; nenhuma suíte/build/typecheck local. Integração 5b1cd0084 preserva também a prova de navegador Molda → jogo recebida em 159c7f688/5cc082396. Nova rodada canônica integral obrigatória antes de qualquer publicação.
+
+### Diagnóstico da suíte e ensaio Molda — 2026-11-29T13:56:41.765Z
+
+CI staging 46267585687 bloqueado por dois testes: timeout de 15 s no wrapper de ajuda ao vivo (inalterado) e seletor ambíguo no novo ensaio Molda. Quatro comparações isoladas de 46269735834 passaram nas duas fontes, sem alterar prazos/asserts. Correção c89ee0fa3 usa o título exato do manifesto no seletor e preserva a atualização de gravidade recebida em 1a5970a23. Prova dirigida 46270018738 executa a suíte canônica de pacotes com rastreamento do filho e os três percursos reais de vagas de arte. Produção permanece LG07 desligada, candidata 4ee6245d5 aprovada 13/13.
+
+### Cabeçalho composto confirmado no artefato — 2026-11-29T14:01:33.167Z
+
+A correção inicial c89ee0fa3 falhou na prova 46270018738, job 141368597731: o nome acessível completo é a aula, uma vírgula e o título da parte. Fonte b7cc8b8ab usa regex ancorada conferindo Conhecer o Molda e fazer a peça e Faça a sua peça, com espaços flexíveis apenas na separação. Sem first(), remoção de asserções ou alteração de prazos. Pinta passou nos dois percursos dessa rodada; Molda é repetido integralmente com eles em 46270468331. A prova de serviços/timeout da mesma rodada continua independente em execução.
+
+### Vagas de arte aprovadas e ordem de alternativas — 2026-11-29T14:06:40.583Z
+
+Os três ensaios reais Pinta/Molda → Estúdio passaram em 46270468331 (3/3, job 141370012811), com cabeçalho composto corrigido em b7cc8b8ab. O timeout de rascunhos não reapareceu nas quatro comparações nem na suíte instrumentada (Kids 1901/0; wrapper 761 ms). Essa suíte falhou no Core pela proporção de alternativas corretas após a revisão de gravidade (37/124). Fonte 352ce6226 conserva a alternativa correta na primeira posição da questão altura, com mesmos textos/explicação e fonte/manifesto correspondentes; verificação dos gerados e suíte canônica sem instrumentação em 46270940283. CI completo/publicação/aceites LG07 ainda pendentes. Produção segue desligada, candidata 4ee6245d5 aprovada 13/13. O ajuste de alternativas está restrito aos arquivos de autoria e manifesto; nenhuma aula foi importada, editada ou publicada no Admin. A proporção exigida e todas as asserções/prazos são mantidos. A instrumentação existiu somente no checkout de diagnóstico do runner, sem entrar na fonte do produto.
+
+### Prova original e preparo corrigido do operador — 2026-11-29T14:14:43.055Z
+
+46270940283 confirmou gerados exatos, 11 testes de distribuição e 18 contratos da aula. No job de serviços, Kids 1901/0 (wrapper original 676 ms) e Core 3961/0 passaram; não há correção de produto ou prazo no wrapper. A parada em live-recorder foi executável Chromium ausente no workflow dirigido, omitido ao preparar essa prova. Operador 802a212c5, run 46271617889, inclui o Node 24 e o preparo canônico de mídia/Chromium, com sandbox mantido. O CI de produto já continha esse preparo. Nenhum deployment iniciado/cancelado por essas falhas; todas as fontes concorrentes preservadas.
+
+### CI consolidada e substituição confirmada — 2026-11-29T14:18:36.132Z
+
+Fonte consolidada `c3af84825b051bf694f48ac90d90287cc05e1280`, [CI integral 46271756573](https://github.com/informach/sistema-zero/actions/runs/46271756573), tentativa 1. A predecessora 46268618767 falhou efetivamente no Core (37/124), conforme log do job 141369235974; encerrada somente após conferir fonte integral preservada, sucessora enfileirada, provas de conteúdo/fluxos e ausência de implantação iniciada. Intenção/ACK privados registrados; nenhum deployment cancelado.
+
+### Escopo da prova suplementar — 2026-11-29T14:32:24.794Z
+
+A prova dirigida 46271617889 aprovou 45 pacotes, incluindo os alterados, e falhou depois no studio-runtime: 426 testes passaram e 25 falharam porque runtime/node_modules não fora instalado no operador (Three, Vite e TypeScript ausentes). O CI canônico já contém npm ci pinado e instalação do Chromium próprio do executor. A prova complementar 393531c51 executa só studio-runtime, tui e ui com essas dependências, sem repetir os 45 pacotes, mudar versões ou desabilitar testes. Não chamar o workflow anterior inteiro de aprovado. A rodada canônica c3af84825/46271756573 continua obrigatória.
+
+### Provas dirigidas dos pacotes completadas — 2026-11-29T14:36:49.099Z
+
+Provas dirigidas da integração concluídas: 45 pacotes aprovados em 46271617889 e os três restantes em 46273293958 (runtime 451/0, TUI 7/0, UI 135/0; skips padrão preservados). O primeiro workflow inteiro permanece falhado por preparo incompleto do operador; não o contar como CI aprovado. Gerados exatos e 11+18 contratos em 46270940283; vagas de arte Pinta/Molda 3/3 em 46270468331. CI canônico 46271756573 da fonte c3af84825 continua em execução, com 12 grupos paralelos aprovados; o job geral está nos testes do Estúdio, sem falhas na leitura de 14:58 UTC. Publicação e aceites ainda pendentes. Candidata de produção 4ee6245d5 aprovada 13/13; LG07 desligada, campanhas e Python preservados. O resultado do runtime inclui 54 skips já definidos pelo escopo padrão; Docker, Python real, banco e plataformas são conferidos nos passos próprios do pipeline obrigatório, sem novos skips/relaxamentos.
+
+
+### Tipos finais canônicos — 2026-11-29T17:28 UTC
+
+O CI canônico 46284221561 passou todas as etapas de banco, incluindo a restauração Members corrigida e o Pensa com API/PostgreSQL reais; o job geral está no typecheck final de todos os pacotes, sequencial e com 8 GiB, e os outros 12 grupos estão aprovados. A prova dirigida adicional de cenas compartilhadas passou 32/32 em 46286280769. Leitura somente de produção às 17:26 UTC confirmou Cenários aberto, Regiões ligadas e uma única distribuição Python ativa (2026-11-28-cenarios-1), catálogo 1d2224e29fd44e80811c276ba597807017b43b3541d8763a74808719e839c38d. Publicação e aceites reais da LG07 ainda pendentes; nenhum processo pesado local.
+
+
+### Validação integral aprovada, publicação iniciada — 2026-11-29T18:01 UTC
+
+A fonte integrada 6062c44f270d4d55e4e0d5356cf3d3dbb13b80c2 passou os 13 grupos de validação do CI canônico 46284221561, tentativa 1. O job geral concluiu todas as suítes, bancos e o typecheck sequencial dos 52 pacotes. A onda automática de implantação em staging iniciou no job 141439802446; o workflow inteiro ainda está em andamento e não deve ser marcado como sucesso antes de terminar a publicação. Provas dirigidas atuais também aprovadas: tipos 52, bancos 1229 + Pensa nativo, arte 3/3, cursos/Palco 1186 e cenas compartilhadas 32. Candidata de produção 4ee6245d5 aprovada em 13/13, base main 7fe1073a8 reconferida às 17:57 UTC. LG07 ainda desligada em produção. Faltam publicação e aceites reais de staging, promoção dos dois apps e aceite/limpeza finais. Nenhum processo pesado local.
+
+
+### Falha do reconciliador de caminhos — 2026-11-29T18:13 UTC
+
+CI 46284221561: os 13 grupos de validação passaram na fonte6062c44f2; o workflow inteiro terminou em failure no job de publicação141439802446. Falha reproduzida no código: watchPathsPatch rejeita o Members porque falta seu ID na lista fixa, embora a IaC agora acrescente /packages/molda/** aos caminhos de build. O plano tinha somente Admin/Members build.watchPatterns; a falha ocorreu antes de qualquer commit de configuração ou deploy de aplicativo e a consulta remota confirmou staged=null. Correção mínima prevista: reconhecer o ID já existente do Members, mantendo todos os guards de ambiente/árvore/base e mudanças exclusivas de watchPatterns; prova vermelha/verde e reconciliação de configuração exclusivamente no GitHub, skipDeploys=true, com intenção/ACK. Retomar apenas a publicação da mesma fonte qualificada após ler o estado real; os 13 grupos aprovados permanecem prova válida dessa fonte. Produção LG07 continua0/0, sem promoção.
+
+
+### Reconciliação concluída e retomada em fila — 2026-11-29T18:24 UTC
+
+A prova 46294006996 reproduziu a recusa na fonte antiga e passou na correção. A seleção inicial do Bun incluiu as cópias do teste no checkout qualificado e na pasta do operador: 16 execuções correspondem a oito casos distintos. A seleção por caminho exato foi corrigida; 46294847406 passou os oito casos, zero falha, 24 asserções, sem nova escrita de configuração. O operador 46294244821 confirmou a operação commitChanges/f634cff6-aafb-4804-8b69-172fad4e946e/e2ea184d-cc16-4223-8266-1377e5a2b0d7, somente dois build.watchPatterns, skipDeploys=true, plano final com zero mudanças. A tentativa 2 de 46284221561 retoma apenas o job de publicação; os 13 grupos da tentativa 1 continuam preservados na mesma fonte. Se a integração mais nova iniciar uma publicação antes dessa retomada, encerrar somente a retomada própria ainda pendente e qualificar a fonte nova, evitando regressão de staging. Nenhuma outra sessão foi cancelada.
+
+
+### Estado vigente — 30/11, 02:16 UTC (29/11 em São Paulo)
+
+A fonte b5023baab passou nos 160 testes dirigidos CT01/CT02 e nos tipos do Admin. A rodada 46338597130 falhou apenas por formatação em dois arquivos; o patch exato do runner foi aplicado em 2b3fc5be4264337bf34f4654e6abbb3d31a58799. As contraprovas anteriores reproduziram telefone sem apelido, apelido antigo após refresh, aliases com permissão antiga e espera circular entre mudança de modo e renovação. Os quatro percursos têm correções e provas verdes. Qualificação 46339321723, CI completo 46339327386 e plano 46339327422 são as verificações vigentes da fonte final. Sem merge ou implantação.
+
+As correções foram incorporadas na CT05, fonte 47203814630cee0cd3663b37aaeb649cedca515c, para a promoção seguinte preservá-las. Novas rodadas: dirigida 46339342391, CI 46339348630 e plano 46339348552. O sucesso anterior 13/13 de 8bc157807 não substitui a validação da nova árvore. Os três objetos CT04 continuam publicados, sem ativação dos apps.
+
+Na CT03, a rodada 46337450756 passou integralmente na fonte 43890a3ba: 95 casos (71 base/host/transporte, 3 referência, 11 HTTP e 10 SQL), formatação e tipos Pinta, Members, Member Shell, Kids e Admin. As duas contraprovas SQL falharam antes da correção, em 46336990136 (8 antigos verdes, 2 novos vermelhos). Agora o protocolo existente retém a cópia exata junto da entrega/evidência e devolve o recibo vencedor nos retries, sem migration nem protocolo paralelo. A fonte 2449fe1e1 incorpora as correções de sessão. Ainda faltam serviço de entrega e bordas, autoria inicial, produtor/recuperação completos e leitores/retomada. Sem ativação CT03.
+
+Mantidas as campanhas e as abas originais. Instalações, suítes, tipos, compilação e renderização somente no GitHub; LG03/conteúdo e LG10/Arquipélago permanecem ao final.
+
+
+### Acompanhamento — 30/11, 02:34 UTC (29/11 em São Paulo)
+
+A candidata CT01/CT02 89dc7eeae passou na qualificação 46340081045, com 160 casos funcionais e tipos Member Shell/Admin. O narrowing da asserção de tokens foi corrigido após o typecheck da CT05 apontar string opcional; os dois workflows agora verificam esse consumidor. CI completo 46340086779 em andamento e plano 46340086531 aprovado. A CT05 7a1ef7ca1 incorpora essa correção; seu job técnico passou em 46340085576, com prova do artefato ainda rodando, CI 46340094343 em andamento e plano 46340092960 aprovado. Sem merge, variável ou implantação.
+
+Na CT03, a fonte 772d3432b tem serviço, bordas Members/BFF, rotas dos dois apps e gateway. Na rodada 46340549852 passaram oito casos de envio nativo, dez de regressão da galeria, 72 de BFF/configuração/HMAC e os 11 SQL. O formato do runner foi aplicado; a etapa de tipos Members falhou e seu diagnóstico precisa ser lido antes de qualificar a nova fonte. O produtor de rascunho completo está em implementação, ainda sem uso na interface. Autoria, recuperação completa, consumidores e retomada permanecem pendentes.
+
+Consulta de produção em 02:33 UTC: staged=null, deployments de Community/Kids, Members/Auth/Admin e campanhas inalterados; main permanece f45209fca. Não iniciar a origem CT04 antes de concluir a primeira onda. A sessão Kids ainda pede login; a aba original do Pinta continua preservada.

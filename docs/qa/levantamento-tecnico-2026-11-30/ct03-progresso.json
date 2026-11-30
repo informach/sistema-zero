@@ -1,0 +1,395 @@
+{
+  "at": "2026-11-30T14:51:48.637Z",
+  "activation": false,
+  "qualifiedBaseline": {
+    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
+    "run": 46439651922,
+    "jobs": 9,
+    "conclusion": "all nine basic jobs success; both browser jobs running",
+    "includes": "All six types, functional/analysis, two SQL suites. Includes native editable copy/restore, stable arrivals after reorder/reopen, dependency revision guard and actual StudioBlock initial-art namespace fix. Native9pass/regressions114pass/PNG15pass; previous reader/reuse/writer counterproofs4/2/1failed as intended. No CT03 deployment."
+  },
+  "reviewMilestone": {
+    "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
+    "run": 46362045952,
+    "functional": "success",
+    "sqlGallery": "success",
+    "sqlEvidence": "success",
+    "typechecks": 5,
+    "masteryComponentCases": 7,
+    "overall": "failure",
+    "remainingFailures": "Only formatter, exact runner patch applied"
+  },
+  "candidate": {
+    "source": "24947085d44a84cb9dbfc885a8663248db587f88",
+    "branch": "feature/ct03-pinta-aulas-20261129",
+    "state": "Main6e merged; voice batch12 preserved, no changes in funnel/referrals/marketing. Browser fixtures/history/paths corrected; remote formatter applied. Documentation checkpoint pending before final-source CI."
+  },
+  "remaining": [
+    "Qualify current source, including 14 Python refresh cases and full native map/chain/slot authoring",
+    "Real remote Chromium JS/Python runtime and complete lesson-host lifecycle",
+    "Native format8/9 personal editable import/restore and mixed-world gallery negotiation audit",
+    "Latest main/campaign preservation,13CI/config/canonical promotion and published acceptance"
+  ],
+  "constraints": {
+    "heavyProcesses": "GitHub Actions only",
+    "originalPintaTab": "Preserved",
+    "realContent": "Not changed"
+  },
+  "continuity": {
+    "cases": 39,
+    "postgres": 18,
+    "counterproof": "Old implementation: two normal paths pass, two origin-guard cases fail with 200 instead of 400. Current implementation passes all four and legacy regressions.",
+    "remaining": "Image material import into JavaScript/Python still pending"
+  },
+  "modelSealMilestone": {
+    "source": "bc8c13d5f2f0c865b952e7807318e6a94843aa89",
+    "run": 46364076730,
+    "referenceCases": 6,
+    "sealAndGzipCases": 20,
+    "typechecks": 5,
+    "overall": "failure",
+    "remainingFailures": "Formatter only; exact patch applied in current candidate"
+  },
+  "uploadMilestone": {
+    "source": "c8b5a862534a16bf2ab602babe2c7b8aea0fb592",
+    "run": 46366543541,
+    "cases": 6,
+    "typechecks": 5,
+    "sql": "both passed",
+    "overall": "failure",
+    "remainingFailures": "Formatter only, exact runner patch applied in candidate"
+  },
+  "transactionMilestone": {
+    "source": "0d88818502cf63e10fb642947ca47ddda85c5008",
+    "run": 46369080584,
+    "functional": "success",
+    "sql": "both passed",
+    "types": 5,
+    "remaining": "Formatter only; exact runner patch applied in candidate"
+  },
+  "attachmentMilestone": {
+    "source": "22e4d61827812f5ba43561d0c5390c40c4466990",
+    "run": 46370981629,
+    "attachmentAndStudentMetadataCases": 7,
+    "sourceClientCases": 32,
+    "bffGatewayCases": 86,
+    "sql": "both passed",
+    "typesPassed": [
+      "pinta",
+      "admin",
+      "member-shell",
+      "community-kids"
+    ],
+    "remainingFailures": [
+      "Cloud/host fixture root workspace import; corrected to existing relative path convention",
+      "Members union narrowing before reading initialAsset; explicit check added",
+      "Exact runner formatter patch applied"
+    ]
+  },
+  "producerAndHostMilestone": {
+    "source": "88c0ce9c53a7b15c0220e3c6caa478c23ed3814b",
+    "run": 46371748467,
+    "functional": "all passed",
+    "host": "real private model, edit, cloud, immutable delivery, clear local and reopen account",
+    "uploadProducerCases": 10,
+    "sql": "both passed",
+    "types": 5,
+    "remaining": "Formatter only; exact patch applied in following candidate"
+  },
+  "previewMilestone": {
+    "source": "256c247b43f7f9b8022bdc855671f6e6bb586c73",
+    "run": 46373454292,
+    "functional": "all passed",
+    "realAdminPreviewCases": 2,
+    "sql": "both passed",
+    "types": 5,
+    "remaining": "One formatter import order line, exact patch applied in 3920039b8"
+  },
+  "kidsSession": {
+    "receipt": "kids-sessao-aceite.json",
+    "state": "Authenticated home confirmed; exact Construtor identity not independently exposed; full acceptance remains pending"
+  },
+  "teacherAuthoringMilestone": {
+    "source": "122108d746f1a2d426cad2e75aeae4e547792d53",
+    "run": 46383905182,
+    "localCases": 6,
+    "actualTeacherComponentCases": 3,
+    "captureServerCases": 4,
+    "functional": "passed",
+    "adminTypes": "passed"
+  },
+  "publicationMilestone": {
+    "source": "17703937da562ac7bedd4d6fdc09c675453830fe",
+    "run": 46384626655,
+    "sqlCases": 19,
+    "sql": "all passed",
+    "functional": "all passed",
+    "overall": "not qualified; formatter/lint and remaining types must close",
+    "counterproofRun": 46383905182,
+    "counterproof": "18 pass, publication refused native model as invalid legacy seed. Existing canonicalizer now keeps strict complete model."
+  },
+  "analysisRemaining": {
+    "source": "7536317159029a8f4b03a7388bff57eedb4d04d5",
+    "run": 46386244210,
+    "functionalAndAnalysis": "success",
+    "types": "Pinta/MemberShell passed; Members/Admin found union narrowing + fixture taskKey. Fixed b5; exact formatter patch in a58; await all8."
+  },
+  "transferMilestone": {
+    "source": "0d5b75147a7412798585933d820d17efd8cd3cce",
+    "run": 46385759207,
+    "cases": 42,
+    "result": "all passed",
+    "realNativeCopyCases": 5,
+    "inventoryCases": 3
+  },
+  "artFoundationMilestone": {
+    "source": "16ce8303930e6a2135c70325063b01f21e441c4b",
+    "run": 46390848494,
+    "functionalAndAnalysis": "success",
+    "exporterCases": 24,
+    "consumerCases": 17,
+    "types": "all five passed",
+    "jobs": 8,
+    "conclusion": "success"
+  },
+  "targetApplication": {
+    "state": "Ordinary targets qualified; regional storage/cloud/runtime and browser execution pending",
+    "source": "4bf24f9cddadfb5046408099ec9e099a181f6a9c",
+    "implementation": "Shared target admission, actual chosen-project budgets, PGZero/Raylib paths and real Python snapshot; portable PNG via existing derivation preserving animations and linked world metadata; NativeCanvas tests on GitHub.",
+    "nextJobs": 9,
+    "priorRun": {
+      "source": "7fc6dad662dcd45d4a144bd12b5832139c357349",
+      "run": 46393695969,
+      "pngPortable": {
+        "pass": 7,
+        "fail": 0
+      },
+      "types": "all six passed",
+      "sql": "both passed",
+      "targetCases": {
+        "pass": 6,
+        "fail": 2,
+        "cause": "Expected underscore asset name; canonical name normalizer uses hyphens, Python file path remains underscore. Fixture corrected; no product relaxation."
+      }
+    },
+    "run": 46394890514,
+    "cases": 8,
+    "pngPortableCases": 7,
+    "regionalLessonArt": {
+      "source": "d394fac55d7b53c686e71cbb44b0f7470a1430c8",
+      "run": 46417457333,
+      "cases": 8,
+      "negativeAndRegressionCases": 39,
+      "counterproof": "all8fail on5e700; allcurrentpass",
+      "types": "all six passed",
+      "finalQualification": {
+        "source": "850063fc28a90cf79ef7e63f86e061811cdaaf45",
+        "run": 46419960261,
+        "result": "all9success"
+      }
+    },
+    "wholeWorlds": {
+      "source": "75f71772ffb7850111788fda40b8eac5e534ff40",
+      "run": 46418608573,
+      "counterproof": "5fail onprior source",
+      "initial": "10pass2wrongfixture field-location assertions, dimensions are in data.scene; no product relaxation",
+      "finalQualification": {
+        "source": "850063fc28a90cf79ef7e63f86e061811cdaaf45",
+        "run": 46419960261,
+        "result": "all9success",
+        "newCases": 5,
+        "portableCasesTotal": 12
+      }
+    }
+  },
+  "scopedStorage": {
+    "source": "4a8683563c9e5960eb5af995ff85a8c8ecc598ca",
+    "run": 46396841685,
+    "functionalCases": 32,
+    "result": "all pass",
+    "types": "all six passed",
+    "remaining": "Exact remote formatting patch applied in90a; migration module added for separate qualification."
+  },
+  "migration": {
+    "plan": "docs/plans/2026-11-30-ct03-migracao-aulas.md",
+    "state": "Native modules and scoped host source qualified; actual complete host/browser acceptance pending",
+    "tests": 12,
+    "additionalTestsWip": 0,
+    "proofs": "Full source/destination read, conditional source retirement only after prepared verified target, immutable source recovery, retry from forwarded/prepared, profile and identity guards; late old-page writes block pending recovery.",
+    "remaining": "Qualify complete host lifecycle and explicit conflict recovery; prevent stale network replacement with captured disk token; finish native atomic active/other replacement before production; regional art/cloud/browser/runtime; final13CI/config/deploy.",
+    "correction": "90a migration2pass2fail: undefined array elements not JSON; hash now keys plus defined records. Codec stays strict.",
+    "wip": "Fast completed-move path reads only markers/retired active keys, not archived/target files; strict retired heads and orphan-history guard. Seventh test preserves late old-page score and keeps target unchanged.",
+    "lastFunctionalSource": "03904e07128d38bbb09858d9b5fdef20dce3f6ab",
+    "lastFunctionalRun": 46400303240,
+    "qualifiedPhaseCases": 6,
+    "latest": "Seven migration cases,48assertions pass including automatic retry that archives inactive preparation and existing backup reader. Exact formatter applied locally. Types MemberShell/Members/Pinta passed; Studio/Admin/Kids still running at10:33UTC. Public wrapper3tests WIP uncommitted.",
+    "publicContract": {
+      "source": "2fe5d358ea9fbe66c9f5de0cb1142473cb398f4b",
+      "run": 46401830327,
+      "cases": 3,
+      "result": "all pass",
+      "analysis": "success",
+      "previousFailure": "7c12 proof imported decoder from encoder-onlyCore subpath; now uses same existingdecoder as recoveryreader. No productparser relaxation.",
+      "types": "all six passed"
+    },
+    "uiWip": {
+      "source": "f4f53b7f9ac85d495310e07e9dbecd545c0eae6a",
+      "run": 46404899016,
+      "state": "UI2cases and allsix types passed78; exactformatter f4 functional/analysis pass, await all9. Late-source/history/journal extension uncommitted.",
+      "proof": {
+        "source": "78cc8e3b1d6088817a6a1405d2cdcbb03d0118b3",
+        "run": 46403760103,
+        "cases": 2,
+        "assertions": 11,
+        "types": "all six passed"
+      }
+    },
+    "nextExtension": {
+      "state": "Late source/history/exit-copy extension committed; 12 migrationcases + existing recovery/history regressions. Not qualified, not activated in host, no deployment.",
+      "tests": 12,
+      "files": [
+        "packages/studio/src/project-migrations/lessonScopedStorage.ts",
+        "packages/studio/src/project-migrations/lessonScopedStorage.test.ts",
+        "packages/studio/src/persistence/lessonStorage.ts",
+        "packages/studio/src/project-migrations/localBackups.ts",
+        "packages/studio/src/state/synchronousExitJournalRead.ts",
+        ".github/workflows/ct03-qualification.yml"
+      ],
+      "design": "Shared owned-key predicate also copies/retires Pro file history and older layout records; project-records-v1 Merkle per-row hash and marker schema9fields. Source initial exits recover first; late source exits require explicit preserve-current and guarded archives+readback before existingack. Ready target exits left to ordinary loader. Unknown or changed journals preserved. No hostactivation.",
+      "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
+      "functionalSource": "77d50fc206eacfce2c2274b1698a301358b1dd44",
+      "functionalRun": 46406900065,
+      "migrationCases": 12,
+      "regressionCases": 69,
+      "result": "All nine jobs success in46407687448 on63a7682386187e81f44cefcb7d074ea048aba0e6"
+    },
+    "hostIntegration": {
+      "source": "845e0162f04b470ddd84e170c748a7cb2956798f",
+      "run": 46412768859,
+      "scopedCases": 36,
+      "uiCases": 3,
+      "types": "all six passed",
+      "sql": "both passed",
+      "analysis": "formatter only; exact patch applied in following source",
+      "browser": "Actual complete host browser execution still pending"
+    },
+    "atomicPair": {
+      "source": "a630e6dd3379d2634d7f94782e2c2a9c2e3fb277",
+      "run": 46413638691,
+      "scopedCases": 39,
+      "nativeCases": 39,
+      "isolatedPersistenceCases": 73,
+      "types": "all six passed",
+      "sql": "both passed",
+      "analysis": "formatter only; applied to unchanged files, regional extension follows",
+      "regional": "Unqualified candidate198f254bf adds native retained composition and four real PNG/IDB cases"
+    },
+    "regionalAtomicPair": {
+      "source": "198f254bf0c655928ac906c65eb4c78010587d6d",
+      "run": 46414786332,
+      "cases": 4,
+      "result": "all passed",
+      "nativeCases": 39,
+      "isolatedPersistenceCases": 73,
+      "scopedCases": 39,
+      "types": "all six passed",
+      "analysis": "Formatter only; exact patch applied. Next candidate also proves simultaneous application-budget deltas/cap.",
+      "activation": false,
+      "finalQualification": {
+        "source": "5e700f41adc40f36aa3ad6bfac657c62a2ee6e12",
+        "run": 46415830059,
+        "result": "all9success",
+        "jointBudgetCases": 2
+      }
+    }
+  },
+  "mainChecked": {
+    "at": "2026-11-30T14:51:48.637Z",
+    "source": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
+    "mergedInto": "24947085d44a84cb9dbfc885a8663248db587f88",
+    "campaignAreasUnchanged": true
+  },
+  "pythonPortableMilestone": {
+    "source": "fc1bf3bd974af6eec1272ce174d10ae69fea5de7",
+    "run": 46425886950,
+    "cases": 29,
+    "publicAndCloudCases": 46,
+    "result": "Functional success; readonly marker test type corrected; formatter applied. Not qualified."
+  },
+  "pythonExportMilestone": {
+    "source": "3d5345297bf68dc85cf95f42d003a7baaa7351a3",
+    "run": 46427930063,
+    "cases": 40,
+    "result": "All exports passed; all six types and SQL passed. Nine old partial-writer authoring fixtures failed; migrated to complete model HTTP in next source."
+  },
+  "partialWriterMilestone": {
+    "source": "3d5345297bf68dc85cf95f42d003a7baaa7351a3",
+    "run": 46427930063,
+    "cases": 14,
+    "counterproof": "One case fails on old permissive guard",
+    "result": "Specific real HTTP and transaction policy proofs pass; full authoring regressions pending new source."
+  },
+  "browserMilestone": {
+    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
+    "run": 46439651922,
+    "passed": 17,
+    "failed": 2,
+    "flaky": 0,
+    "skipped": 0,
+    "cause": "PGZero/Raylib2D fixture included intentionally corrupt PNG as stored material; strict admission refused correctly. Corrected to start with fully admitted materials, then corrupt own file in Wasm for independent compositor rollback proof."
+  },
+  "nativeEditableImport": {
+    "state": "Qualified in nine basic groups; actual host/runtime browser jobs running",
+    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
+    "run": 46439651922,
+    "policy": "One native reader/persistence and shared cloner/gallery rebinding. Copy-specific SHA-256 object IDs support exact arrival lookup after reorder/reopen, without new format/sidecar. Existing native transaction checks reused dependency revisions before writes. Missing arrivals, unsupported historical identity and concurrent target edits refuse atomically.",
+    "latestEvidence": {
+      "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
+      "run": 46439651922,
+      "native": 9,
+      "regressions": 114,
+      "png": 15,
+      "counterproofs": [
+        4,
+        2,
+        1
+      ],
+      "format": "success",
+      "types": "all six success",
+      "sql": "both success"
+    },
+    "proofs": "9real-fakeIDB cases including first copies, rules, missing closure, portal/root/set restore/reuse after reorder and actual concurrent other-adapter edit; old reader4fail, old reuse2fail and old writer1fail counterproofs pending."
+  },
+  "hostBrowserMilestone": {
+    "state": "Not yet executed; counterproof checkout failure before browser",
+    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
+    "run": 46439651922,
+    "cause": "Old88 file not present in shallow checkout; fetch-depth0 and Node-compatible absolute config/output paths prepared. No false host acceptance claim."
+  },
+  "configurationPrerequisites": {
+    "state": "Provisioned in both environments with skipDeploys true; deployment unchanged, no staged patch. Preserve declared after provisioning; final config plan pending.",
+    "receipts": [
+      "docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json",
+      "docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json"
+    ],
+    "metadata": "Only R2 account/bucket nonsecret metadata read remotely. Existing SDK3.1061.0 matches bun.lock. Private matches three hosts, UGC matches communities, staging/prod bases differ. No real signing credentials or storage HTTP requests."
+  },
+  "pythonDistribution": {
+    "source": "0af401abb7aaa617230e457a5215fffcce06242d",
+    "run": 46431633074,
+    "sha256": "6c99885a25325e5abf19af70d46fbee7d91bc8fbc5904791376c987a846a9d31",
+    "features": [
+      "turtle-compound-shapes",
+      "project-missions-v1",
+      "pinta-map-world-v1",
+      "pinta-scene-physics-v1",
+      "pinta-scene-regions-v1",
+      "molda-scene-assets-v1",
+      "python-background-focus-v1",
+      "molda-scene-regions-v1",
+      "molda-scene-relevo-v1"
+    ],
+    "productionReceipt": "docs/qa/2026-11-28-lg06-molda-cenarios.md",
+    "state": "QA hermetic distribution hash exactly equals already-published Linux release2026-11-28-cenarios-1. No second release or Python promotion needed absent further runtime source changes."
+  }
+}
