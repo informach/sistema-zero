@@ -32,7 +32,7 @@ export async function createMultiplayerPublicationRig() {
       throw new Error(
         `O processo de teste não confirmou encerramento. Arquivos preservados: ${directory}`,
       )
-    for (const file of [worker, config, ready, stop])
+    for (const file of [worker, config, ready, `${ready}.pending`, stop])
       await unlink(file).catch((error: unknown) => {
         if (!(error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT'))
           throw error

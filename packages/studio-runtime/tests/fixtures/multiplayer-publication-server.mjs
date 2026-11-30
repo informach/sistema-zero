@@ -1,5 +1,6 @@
-import { access, readFile, writeFile } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { publishReadyFile } from './atomic-readiness.mjs'
 
 const [workerPath, configPath, readyPath, stopPath] = process.argv.slice(2)
 const require = createRequire(import.meta.url)
@@ -27,7 +28,7 @@ try {
   const url = await mf.ready
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname))
     throw new Error('O Worker de teste não está em loopback.')
-  await writeFile(readyPath, JSON.stringify({ url: url.origin }))
+  await publishReadyFile(readyPath, { url: url.origin })
   for (;;) {
     try {
       await access(stopPath)
