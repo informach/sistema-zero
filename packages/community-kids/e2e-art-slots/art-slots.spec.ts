@@ -106,7 +106,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   // envio guarda o desenho e espera a nuvem do rascunho antes do POST, e recarregar antes disso
   // perdia o reenvio (a imagem do jogo voltava igual à primeira).
   const reenvio = page.waitForResponse(
-    (r) => r.url().includes('/pinta-submission') && r.request().method() === 'POST',
+    (r) => r.url().includes('/pinta-document-delivery') && r.request().method() === 'POST',
     { timeout: 30_000 },
   )
   await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
