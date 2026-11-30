@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
-import { type PintaLessonModel, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  type PintaLessonModel,
+  pintaLessonModelKey,
+} from '../../packages/core/src/learning/pinta-lesson-model'
 import type { FetchLike } from '../../packages/member-shell/src/lib/creations-cloud'
 import type { SessionUser } from '../../packages/member-shell/src/lib/types'
 import type { CallOpts, GatewayModule } from '../../packages/member-shell/src/server/gateway'
@@ -28,7 +31,7 @@ const { createPintaLessonReadRoutes, createPintaLessonModelReadRoute } = await i
 )
 const originalFetch = globalThis.fetch
 
-export async function createCt03CloudFixture(options: {teacherModel?:boolean} = {}) {
+export async function createCt03CloudFixture(options: { teacherModel?: boolean } = {}) {
   const token = 'ct03-local-http-fixture-only'
   let reader: PintaLessonSourceService | undefined
   const env = galleryLesson('pinta', {
@@ -104,7 +107,7 @@ export async function createCt03CloudFixture(options: {teacherModel?:boolean} = 
         const context = {
           params: Promise.resolve({ lessonId: lessonRoute[1]!, blockId: lessonRoute[2]! }),
         }
-        if (lessonRoute[3] === 'pinta-model') return modelReadRoute.GET(request,context)
+        if (lessonRoute[3] === 'pinta-model') return modelReadRoute.GET(request, context)
         if (lessonRoute[3] === 'pinta-document-delivery') {
           deliveryBodies.push(await request.clone().json())
           return deliveryRoutes.POST(request, context)
@@ -243,15 +246,33 @@ export async function createCt03CloudFixture(options: {teacherModel?:boolean} = 
     createMembersClient(gateway, { audience: 'kids' }),
     async (key) => 'https://ugc.test/objects/' + key,
   )
-  modelReadRoute = createPintaLessonModelReadRoute(session,createMembersClient(gateway,{audience:'kids'}),async(key)=>'https://ugc.test/objects/'+key)
+  modelReadRoute = createPintaLessonModelReadRoute(
+    session,
+    createMembersClient(gateway, { audience: 'kids' }),
+    async (key) => 'https://ugc.test/objects/' + key,
+  )
   let model: PintaLessonModel | null = null
-  if(options.teacherModel) {
-    const gzip=gzipSync(file.json),sha256=createHash('sha256').update(gzip).digest('hex')
-    model={kind:'pinta-lesson-model',version:1,formatVersion:8,sha256,bytes:gzip.length,contentFingerprint:fingerprint,root:{id:file.document.root.id,name:file.document.root.name,kind:file.document.root.kind},storageRef:'r2priv:'+pintaLessonModelKey(sha256)}
-    files.set(pintaLessonModelKey(sha256),Uint8Array.from(gzip))
-    const block=env.courses.blocks.find(item=>item.id===env.blockId)
-    if(!block) throw Error('Missing model fixture block')
-    block.content={kind:'pinta',initialAsset:model}
+  if (options.teacherModel) {
+    const gzip = gzipSync(file.json),
+      sha256 = createHash('sha256').update(gzip).digest('hex')
+    model = {
+      kind: 'pinta-lesson-model',
+      version: 1,
+      formatVersion: 8,
+      sha256,
+      bytes: gzip.length,
+      contentFingerprint: fingerprint,
+      root: {
+        id: file.document.root.id,
+        name: file.document.root.name,
+        kind: file.document.root.kind,
+      },
+      storageRef: 'r2priv:' + pintaLessonModelKey(sha256),
+    }
+    files.set(pintaLessonModelKey(sha256), Uint8Array.from(gzip))
+    const block = env.courses.blocks.find((item) => item.id === env.blockId)
+    if (!block) throw Error('Missing model fixture block')
+    block.content = { kind: 'pinta', initialAsset: model }
   }
   const request: FetchLike = async (input, init) => {
     const value = String(input),

@@ -1,12 +1,15 @@
-import { creationStorageKey } from '@sistemazero/core/creations'
+import { canonicalJson, creationStorageKey } from '@sistemazero/core/creations'
 import {
   PINTA_LESSON_STORAGE_PROTOCOL,
   pintaLessonDraftSealedKey,
 } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { awaitWithSignal, readTextBodyWithLimit } from '@sistemazero/core/http'
 import { isPintaLessonDelivery, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
-import { canonicalJson } from '@sistemazero/core/creations'
-import { type PintaLessonModel, PintaLessonModelSchema, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  type PintaLessonModel,
+  PintaLessonModelSchema,
+  pintaLessonModelKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import { pintaAssetFromWire } from '@sistemazero/pinta/assets'
 import {
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
@@ -139,14 +142,36 @@ export async function loadPintaLessonDraft(
   }
 }
 /** The BFF selected this didactic reference from the authorized block, never from a browser key. */
-export async function loadPintaLessonModel(view: unknown, expected: unknown, options: LessonFileOptions = {}) {
+export async function loadPintaLessonModel(
+  view: unknown,
+  expected: unknown,
+  options: LessonFileOptions = {},
+) {
   try {
     options.signal?.throwIfAborted()
     const model = PintaLessonModelSchema.safeParse(expected)
     const offered = PintaLessonModelSchema.safeParse(record(view) ? view.model : null)
-    if (!model.success || !offered.success || canonicalJson(model.data) !== canonicalJson(offered.data) || !record(view) || typeof view.downloadUrl !== 'string' || view.downloadUrl.length > 8192) throw Error('Invalid model view')
-    const document = await loadPintaLessonFile({downloadUrl:view.downloadUrl,storageKey:pintaLessonModelKey(model.data.sha256)},options,model.data)
-    if (document.root.id !== model.data.root.id || document.root.kind !== model.data.root.kind || document.root.name !== model.data.root.name || await pintaLessonDocumentFingerprint(document) !== model.data.contentFingerprint) throw Error('Wrong model content')
+    if (
+      !model.success ||
+      !offered.success ||
+      canonicalJson(model.data) !== canonicalJson(offered.data) ||
+      !record(view) ||
+      typeof view.downloadUrl !== 'string' ||
+      view.downloadUrl.length > 8192
+    )
+      throw Error('Invalid model view')
+    const document = await loadPintaLessonFile(
+      { downloadUrl: view.downloadUrl, storageKey: pintaLessonModelKey(model.data.sha256) },
+      options,
+      model.data,
+    )
+    if (
+      document.root.id !== model.data.root.id ||
+      document.root.kind !== model.data.root.kind ||
+      document.root.name !== model.data.root.name ||
+      (await pintaLessonDocumentFingerprint(document)) !== model.data.contentFingerprint
+    )
+      throw Error('Wrong model content')
     return document
   } catch (error) {
     if (options.signal?.aborted) throw options.signal.reason
@@ -197,7 +222,8 @@ async function loadPintaLessonFile(
       new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
         transform(chunk, controller) {
           received += chunk.byteLength
-          if (received > compressedLimit || (expectedModel && received > expectedModel.bytes)) throw Error('Large lesson copy')
+          if (received > compressedLimit || (expectedModel && received > expectedModel.bytes))
+            throw Error('Large lesson copy')
           compressedChunks?.push(Uint8Array.from(chunk))
           controller.enqueue(chunk)
         },
@@ -226,10 +252,13 @@ async function loadPintaLessonFile(
       if (received !== expectedModel.bytes) throw Error('Wrong model bytes')
       const compressed = new Uint8Array(received)
       let offset = 0
-      for (const chunk of compressedChunks) {compressed.set(chunk,offset);offset+=chunk.byteLength}
+      for (const chunk of compressedChunks) {
+        compressed.set(chunk, offset)
+        offset += chunk.byteLength
+      }
       compressedChunks.length = 0
-      const digest = new Uint8Array(await owned(()=>crypto.subtle.digest('SHA-256',compressed)))
-      const sha256 = Array.from(digest,byte=>byte.toString(16).padStart(2,'0')).join('')
+      const digest = new Uint8Array(await owned(() => crypto.subtle.digest('SHA-256', compressed)))
+      const sha256 = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
       if (sha256 !== expectedModel.sha256) throw Error('Wrong model digest')
     }
     return await owned(() => decodePintaLessonSeed(json))

@@ -1,4 +1,3 @@
-import { PintaLessonModelReadService } from './application/learning/pinta-lesson-model-read.service'
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
@@ -91,6 +90,7 @@ import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
+import { PintaLessonModelReadService } from './application/learning/pinta-lesson-model-read.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
@@ -1446,7 +1446,10 @@ export async function createApplication(env: Env): Promise<Application> {
       learning,
       imports: new LearningImportService(studioDrafts, courses),
       drafts: studioDrafts,
-      pintaModelReader: new PintaLessonModelReadService(courses,new LessonDraftAccessService(courses,checkAccess,progress,sectionProgression)),
+      pintaModelReader: new PintaLessonModelReadService(
+        courses,
+        new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+      ),
       pintaModels: new PintaLessonModelAuthoringService(
         studioDrafts,
         new PintaLessonModelSourceService({

@@ -2007,7 +2007,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     pintaSubmit,
     pintaSubmissionGet,
     pintaCarryover,
-    pintaModel: createPintaLessonModelReadRoute(session,members),
+    pintaModel: createPintaLessonModelReadRoute(session, members),
     artSlots,
     teacherThreadsList,
     teacherThreadsUnread,

@@ -1,7 +1,7 @@
-import { canonicalJson } from '@sistemazero/core/creations'
 import { expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import { canonicalJson } from '@sistemazero/core/creations'
 import {
   type PintaLessonModel,
   pintaLessonModelKey,
@@ -111,7 +111,9 @@ test('PATCH real confere gzip privado e salva apenas referência imutável; cont
       ...block.content,
       allowTools: ['fill'],
     })
-    expect(canonicalJson(parsePublishedLessonBlock(block.content))).toBe(canonicalJson(block.content))
+    expect(canonicalJson(parsePublishedLessonBlock(block.content))).toBe(
+      canonicalJson(block.content),
+    )
   } finally {
     f.close()
   }
@@ -252,26 +254,34 @@ test('cancelar a leitura do modelo interrompe o vínculo e mantém a revisão an
   }
 })
 
-
-test('leitura do aluno escolhe o modelo do bloco autorizado e relê acesso mesmo após uma leitura permitida',async()=>{
-  const f=await fixture()
+test('leitura do aluno escolhe o modelo do bloco autorizado e relê acesso mesmo após uma leitura permitida', async () => {
+  const f = await fixture()
   try {
     expect((await f.send()).status).toBe(200)
-    const block=f.courses.blocks.find(item=>item.id===f.blockId)
-    if(!block) throw Error('Missing published fixture')
-    block.content={kind:'pinta',initialAsset:f.model}
-    const path='/lessons/'+f.lessonId+'/blocks/'+f.blockId+'/pinta-model'
-    const read=await f.request(path)
+    const block = f.courses.blocks.find((item) => item.id === f.blockId)
+    if (!block) throw Error('Missing published fixture')
+    block.content = { kind: 'pinta', initialAsset: f.model }
+    const path = '/lessons/' + f.lessonId + '/blocks/' + f.blockId + '/pinta-model'
+    const read = await f.request(path)
     expect(read.status).toBe(200)
-    expect(await read.json()).toEqual({model:f.model})
+    expect(await read.json()).toEqual({ model: f.model })
     expect(read.headers.get('cache-control')).toBe('private, no-store')
-    const denied=await f.app.handle(new Request('http://localhost/members'+path,{headers:{'x-auth-user-id':randomUUID(),'x-auth-account-id':randomUUID()}}))
+    const denied = await f.app.handle(
+      new Request('http://localhost/members' + path, {
+        headers: { 'x-auth-user-id': randomUUID(), 'x-auth-account-id': randomUUID() },
+      }),
+    )
     expect(denied.status).toBe(403)
-    expect((await f.request('/lessons/'+randomUUID()+'/blocks/'+f.blockId+'/pinta-model')).status).toBe(404)
-    const lesson=f.courses.lessons.find(item=>item.id===f.lessonId)
-    if(!lesson) throw Error('Missing lesson fixture')
-    lesson.isPublished=false
+    expect(
+      (await f.request('/lessons/' + randomUUID() + '/blocks/' + f.blockId + '/pinta-model'))
+        .status,
+    ).toBe(404)
+    const lesson = f.courses.lessons.find((item) => item.id === f.lessonId)
+    if (!lesson) throw Error('Missing lesson fixture')
+    lesson.isPublished = false
     expect((await f.request(path)).status).toBe(404)
     expect(f.requests).toHaveLength(1) // Only authoring verification read private bytes; student metadata never selects a browser key.
-  } finally {f.close()}
+  } finally {
+    f.close()
+  }
 })

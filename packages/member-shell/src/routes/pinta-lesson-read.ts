@@ -1,6 +1,9 @@
-import { PintaLessonModelSchema, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { isPintaLessonDelivery, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
+import {
+  PintaLessonModelSchema,
+  pintaLessonModelKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { MembersClient } from '../server/clients'
@@ -106,23 +109,45 @@ export function createPintaLessonReadRoutes(
 }
 
 /** Private didactic model chosen by the freshly authorized lesson/block; URL query keys are ignored. */
-export function createPintaLessonModelReadRoute(session:Pick<SessionModule,'getSession'>,members:Pick<MembersClient,'getPintaModel'>,sign:typeof r2PresignGetPrivate=r2PresignGetPrivate) {
-  const respond=(status:number,body:unknown)=>NextResponse.json(body,{status,headers:{'cache-control':'private, no-store'}})
-  return {GET:async(request:Request,context:{params:Promise<{lessonId:string;blockId:string}>})=>{
-    const signal=AbortSignal.any([request.signal,AbortSignal.timeout(50_000)]), owned=<T>(operation:()=>Promise<T>)=>awaitWithSignal(operation,signal)
-    try {
-      const user=await owned(()=>session.getSession())
-      if(!user) return respond(401,{error:{code:'UNAUTHORIZED'}})
-      if(user.status!=='active') return respond(403,{error:{code:'FORBIDDEN'}})
-      const {lessonId,blockId}=await owned(()=>context.params)
-      if(![lessonId,blockId].every(id=>z.uuid().safeParse(id).success)) return respond(400,{error:{code:'VALIDATION_ERROR'}})
-      const result=await owned(()=>members.getPintaModel(lessonId,blockId,signal))
-      if(result.status!==200) return respond(result.status,result.body)
-      const model=PintaLessonModelSchema.parse(result.body?.model)
-      const downloadUrl=await owned(()=>sign(pintaLessonModelKey(model.sha256),{expiresInSeconds:300,responseCacheControl:'private, no-store'}))
-      return respond(200,{model,downloadUrl})
-    } catch {
-      return respond(request.signal.aborted?499:503,{error:{code:request.signal.aborted?'REQUEST_CANCELLED':'PINTA_MODEL_UNAVAILABLE',message:'Não consegui abrir o modelo completo. Seus dados foram mantidos.'}})
-    }
-  }}
+export function createPintaLessonModelReadRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  members: Pick<MembersClient, 'getPintaModel'>,
+  sign: typeof r2PresignGetPrivate = r2PresignGetPrivate,
+) {
+  const respond = (status: number, body: unknown) =>
+    NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
+  return {
+    GET: async (
+      request: Request,
+      context: { params: Promise<{ lessonId: string; blockId: string }> },
+    ) => {
+      const signal = AbortSignal.any([request.signal, AbortSignal.timeout(50_000)]),
+        owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, signal)
+      try {
+        const user = await owned(() => session.getSession())
+        if (!user) return respond(401, { error: { code: 'UNAUTHORIZED' } })
+        if (user.status !== 'active') return respond(403, { error: { code: 'FORBIDDEN' } })
+        const { lessonId, blockId } = await owned(() => context.params)
+        if (![lessonId, blockId].every((id) => z.uuid().safeParse(id).success))
+          return respond(400, { error: { code: 'VALIDATION_ERROR' } })
+        const result = await owned(() => members.getPintaModel(lessonId, blockId, signal))
+        if (result.status !== 200) return respond(result.status, result.body)
+        const model = PintaLessonModelSchema.parse(result.body?.model)
+        const downloadUrl = await owned(() =>
+          sign(pintaLessonModelKey(model.sha256), {
+            expiresInSeconds: 300,
+            responseCacheControl: 'private, no-store',
+          }),
+        )
+        return respond(200, { model, downloadUrl })
+      } catch {
+        return respond(request.signal.aborted ? 499 : 503, {
+          error: {
+            code: request.signal.aborted ? 'REQUEST_CANCELLED' : 'PINTA_MODEL_UNAVAILABLE',
+            message: 'Não consegui abrir o modelo completo. Seus dados foram mantidos.',
+          },
+        })
+      }
+    },
+  }
 }

@@ -40,7 +40,11 @@ import { cn } from '../../lib/cn'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
-import { decodePintaLessonSeed, loadPintaLessonDelivery, loadPintaLessonModel } from '../../lib/pinta-lesson-document'
+import {
+  decodePintaLessonSeed,
+  loadPintaLessonDelivery,
+  loadPintaLessonModel,
+} from '../../lib/pinta-lesson-document'
 import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'
@@ -273,10 +277,18 @@ export function PintaBlockView({
         if (!document) {
           const seed = await resolvePintaSeed({
             initialAsset: content.initialAsset,
-            ...(model.success ? {loadInitial:async()=>{
-              const view=await apiGet<unknown>(path+'/pinta-model',undefined,{signal:controller.signal})
-              return (await loadPintaLessonModel(view,model.data,{signal:controller.signal})).json
-            }} : {}),
+            ...(model.success
+              ? {
+                  loadInitial: async () => {
+                    const view = await apiGet<unknown>(path + '/pinta-model', undefined, {
+                      signal: controller.signal,
+                    })
+                    return (
+                      await loadPintaLessonModel(view, model.data, { signal: controller.signal })
+                    ).json
+                  },
+                }
+              : {}),
             chain: content.chain,
             submitted: Boolean(lessonId) && Boolean(pintaState?.submitted),
             loadSubmission: lessonId ? read('pinta-submission') : async () => null,

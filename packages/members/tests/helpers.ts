@@ -1,4 +1,3 @@
-import { PintaLessonModelReadService } from '../src/application/learning/pinta-lesson-model-read.service'
 import { randomUUID } from 'node:crypto'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import { CheckAccessService } from '../src/application/access/check-access.service'
@@ -73,6 +72,7 @@ import { LearningService } from '../src/application/learning/learning.service'
 import { LearningImportService } from '../src/application/learning/learning-import.service'
 import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
 import { PintaLessonModelAuthoringService } from '../src/application/learning/pinta-lesson-model-authoring.service'
+import { PintaLessonModelReadService } from '../src/application/learning/pinta-lesson-model-read.service'
 import { PintaLessonModelSourceService } from '../src/application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from '../src/application/learning/section-progression.service'
@@ -563,7 +563,7 @@ export function buildApp(
       learning,
       imports: new LearningImportService(drafts, courses),
       drafts,
-      pintaModelReader: new PintaLessonModelReadService(courses,lessonDraftAccess),
+      pintaModelReader: new PintaLessonModelReadService(courses, lessonDraftAccess),
       pintaModels: new PintaLessonModelAuthoringService(
         drafts,
         opts.pintaLessonModelSource ?? new PintaLessonModelSourceService(),

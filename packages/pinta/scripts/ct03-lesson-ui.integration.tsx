@@ -15,7 +15,7 @@ import { isPintaAuthoredMap } from '../../../packages/pinta/src/tiles/automappin
 import { createCt03CloudFixture } from '../../../scripts/qa/ct03-cloud-fixture'
 
 test('bloco real edita, guarda, entrega cópia imutável e reabre a continuação em contexto vazio', async () => {
-  const f = await createCt03CloudFixture({teacherModel:true})
+  const f = await createCt03CloudFixture({ teacherModel: true })
   const previousFetch = globalThis.fetch
   globalThis.fetch = new Proxy(previousFetch, {
     apply: (_target, _receiver, args) => f.request(args[0], args[1]),
@@ -72,7 +72,7 @@ test('bloco real edita, guarda, entrega cópia imutável e reabre a continuaçã
     await waitFor(() => expect(seed.hasAttribute('disabled')).toBe(false))
     fireEvent.click(seed)
     await save()
-    expect(f.requests.filter(request=>request.path.endsWith('/pinta-model'))).toHaveLength(2) // BFF and authorized Members metadata; one model read.
+    expect(f.requests.filter((request) => request.path.endsWith('/pinta-model'))).toHaveLength(2) // BFF and authorized Members metadata; one model read.
     const edited = await stored()
     if (edited.document.root.kind !== 'tilemap' || !isPintaAuthoredMap(edited.document.root))
       throw Error('Missing authored rule book')
@@ -125,7 +125,7 @@ test('bloco real edita, guarda, entrega cópia imutável e reabre a continuaçã
     expect(structuredClone(opened?.root)).toEqual(continued.document.root)
     expect(structuredClone(opened?.assets)).toEqual(continued.document.assets)
     expect((await stored()).revision).toBe(continued.revision)
-    expect(f.requests.filter(request=>request.path.endsWith('/pinta-model'))).toHaveLength(2) // The account draft wins on reopening; no teacher download.
+    expect(f.requests.filter((request) => request.path.endsWith('/pinta-model'))).toHaveLength(2) // The account draft wins on reopening; no teacher download.
     expect(f.files.get(frozenKey)).toEqual(frozenBytes)
   } finally {
     await act(async () => {

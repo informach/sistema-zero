@@ -1,11 +1,13 @@
-import { pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import { pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
-const { createPintaLessonReadRoutes, createPintaLessonModelReadRoute } = await import('../src/routes/pinta-lesson-read')
+const { createPintaLessonReadRoutes, createPintaLessonModelReadRoute } = await import(
+  '../src/routes/pinta-lesson-read'
+)
 const user: SessionUser = {
   id: randomUUID(),
   email: '',
@@ -187,39 +189,93 @@ test('vaga negada, dono errado, formato futuro e sessão ausente não assinam o 
   expect(legacy.signed).toEqual([])
 })
 
-
-const teacherModel={kind:'pinta-lesson-model',version:1,formatVersion:8,sha256:'a'.repeat(64),bytes:100,contentFingerprint:'v2:'+'b'.repeat(64),root:{id:'mapa',name:'modelo',kind:'tilemap'},storageRef:'r2priv:'+pintaLessonModelKey('a'.repeat(64))}
-function modelReadFixture(raw:unknown=teacherModel,status=200,current:SessionUser|null=user,gate=async()=>{}) {
-  const signed:string[]=[],calls:string[]=[]
-  const route=createPintaLessonModelReadRoute({getSession:async()=>current},{getPintaModel:async(lesson,block)=>{calls.push(lesson+'/'+block);await gate();return {status,body:{model:raw}}}},async(key)=>{signed.push(key);return 'https://private.test/'+key+'?signature=secret'})
-  return {route,signed,calls,context:{params:Promise.resolve({lessonId,blockId})},request:(signal?:AbortSignal)=>new Request('https://kids.test/api?storageKey=forged&userId=forged',{signal})}
+const teacherModel = {
+  kind: 'pinta-lesson-model',
+  version: 1,
+  formatVersion: 8,
+  sha256: 'a'.repeat(64),
+  bytes: 100,
+  contentFingerprint: 'v2:' + 'b'.repeat(64),
+  root: { id: 'mapa', name: 'modelo', kind: 'tilemap' },
+  storageRef: 'r2priv:' + pintaLessonModelKey('a'.repeat(64)),
 }
-test('modelo didático assina somente a referência retornada pelo bloco autorizado, ignorando chave e dono da query',async()=>{
-  const f=modelReadFixture(),response=await f.route.GET(f.request(),f.context)
+function modelReadFixture(
+  raw: unknown = teacherModel,
+  status = 200,
+  current: SessionUser | null = user,
+  gate = async () => {},
+) {
+  const signed: string[] = [],
+    calls: string[] = []
+  const route = createPintaLessonModelReadRoute(
+    { getSession: async () => current },
+    {
+      getPintaModel: async (lesson, block) => {
+        calls.push(lesson + '/' + block)
+        await gate()
+        return { status, body: { model: raw } }
+      },
+    },
+    async (key) => {
+      signed.push(key)
+      return 'https://private.test/' + key + '?signature=secret'
+    },
+  )
+  return {
+    route,
+    signed,
+    calls,
+    context: { params: Promise.resolve({ lessonId, blockId }) },
+    request: (signal?: AbortSignal) =>
+      new Request('https://kids.test/api?storageKey=forged&userId=forged', { signal }),
+  }
+}
+test('modelo didático assina somente a referência retornada pelo bloco autorizado, ignorando chave e dono da query', async () => {
+  const f = modelReadFixture(),
+    response = await f.route.GET(f.request(), f.context)
   expect(response.status).toBe(200)
   expect(response.headers.get('cache-control')).toBe('private, no-store')
-  expect(await response.json()).toEqual({model:teacherModel,downloadUrl:'https://private.test/'+pintaLessonModelKey(teacherModel.sha256)+'?signature=secret'})
-  expect(f.calls).toEqual([lessonId+'/'+blockId])
+  expect(await response.json()).toEqual({
+    model: teacherModel,
+    downloadUrl:
+      'https://private.test/' + pintaLessonModelKey(teacherModel.sha256) + '?signature=secret',
+  })
+  expect(f.calls).toEqual([lessonId + '/' + blockId])
   expect(f.signed).toEqual([pintaLessonModelKey(teacherModel.sha256)])
 })
-test('modelo futuro, arquivo pessoal, acesso negado e sessão inválida não recebem assinatura privada',async()=>{
-  for(const [f,status] of [
-    [modelReadFixture({...teacherModel,version:2}),503],
-    [modelReadFixture({...teacherModel,storageRef:'r2priv:creations/private.gz'}),503],
-    [modelReadFixture(teacherModel,403),403],
-    [modelReadFixture(teacherModel,200,null),401],
-    [modelReadFixture(teacherModel,200,{...user,status:'inactive'}),403],
-  ] as const){expect((await f.route.GET(f.request(),f.context)).status).toBe(status);expect(f.signed).toEqual([])}
+test('modelo futuro, arquivo pessoal, acesso negado e sessão inválida não recebem assinatura privada', async () => {
+  for (const [f, status] of [
+    [modelReadFixture({ ...teacherModel, version: 2 }), 503],
+    [modelReadFixture({ ...teacherModel, storageRef: 'r2priv:creations/private.gz' }), 503],
+    [modelReadFixture(teacherModel, 403), 403],
+    [modelReadFixture(teacherModel, 200, null), 401],
+    [modelReadFixture(teacherModel, 200, { ...user, status: 'inactive' }), 403],
+  ] as const) {
+    expect((await f.route.GET(f.request(), f.context)).status).toBe(status)
+    expect(f.signed).toEqual([])
+  }
 })
-test('cancelar a autorização do modelo não assina uma resposta tardia',async()=>{
-  let release:()=>void=()=>{},entered:()=>void=()=>{}
-  const gate=new Promise<void>(resolve=>{release=resolve}),started=new Promise<void>(resolve=>{entered=resolve})
-  const f=modelReadFixture(teacherModel,200,user,async()=>{entered();await gate}),controller=new AbortController()
+test('cancelar a autorização do modelo não assina uma resposta tardia', async () => {
+  let release: () => void = () => {},
+    entered: () => void = () => {}
+  const gate = new Promise<void>((resolve) => {
+      release = resolve
+    }),
+    started = new Promise<void>((resolve) => {
+      entered = resolve
+    })
+  const f = modelReadFixture(teacherModel, 200, user, async () => {
+      entered()
+      await gate
+    }),
+    controller = new AbortController()
   try {
-    const pending=f.route.GET(f.request(controller.signal),f.context)
+    const pending = f.route.GET(f.request(controller.signal), f.context)
     await started
     controller.abort()
     expect((await pending).status).toBe(499)
     expect(f.signed).toEqual([])
-  } finally {release()}
+  } finally {
+    release()
+  }
 })

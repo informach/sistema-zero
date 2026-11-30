@@ -222,5 +222,9 @@ export function draftCommand(value: typeof DraftCommandSchema.static): LessonDra
       change: { ...value.change, model: parsed.data },
     }
   }
-  return {expectedRevision:value.expectedRevision,operationId:value.operationId,change:value.change}
+  return {
+    expectedRevision: value.expectedRevision,
+    operationId: value.operationId,
+    change: value.change,
+  }
 }

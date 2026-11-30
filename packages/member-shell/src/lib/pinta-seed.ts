@@ -30,7 +30,7 @@ export interface PintaSeedSources {
 
 export async function resolvePintaSeed(sources: PintaSeedSources): Promise<unknown> {
   const { initialAsset, chain, submitted, loadSubmission, loadCarryover, aborted } = sources
-  const initial = () => sources.loadInitial ? sources.loadInitial() : initialAsset
+  const initial = () => (sources.loadInitial ? sources.loadInitial() : initialAsset)
 
   if (submitted) {
     const mine = await loadSubmission()
