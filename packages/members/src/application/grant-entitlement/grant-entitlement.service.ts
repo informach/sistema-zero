@@ -135,6 +135,18 @@ export class GrantEntitlementService {
       expected = IdentityUuidSchema.safeParse(prepared.cmd.userId)
     if (!actual.success || !expected.success || actual.data !== expected.data)
       throw new PurchaseContractConflictError()
+    if (scope.source) {
+      const preparedSource = purchaseSource(prepared.cmd)
+      const scopedId = IdentityUuidSchema.safeParse(scope.source.id)
+      const preparedId = IdentityUuidSchema.safeParse(preparedSource.id)
+      if (
+        !scopedId.success ||
+        !preparedId.success ||
+        scope.source.kind !== preparedSource.kind ||
+        scopedId.data !== preparedId.data
+      )
+        throw new PurchaseContractConflictError()
+    }
     if (!prepared.offer) return { offerFound: false, granted: 0, itemsResolved: 0 }
     const scoped = new GrantEntitlementService({
       ...this.deps,

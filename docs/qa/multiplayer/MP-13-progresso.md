@@ -6,6 +6,8 @@ Código da correlação e do comprador: `eef78f698`. A evolução seguinte do pe
 
 O encaixe da concessão na transação da inbox está registrado em [preparação transacional](MP-13-concessao-transacional.md). A normalização e o consumidor completo continuam pendentes.
 
+A persistência da inbox e da cabeça financeira, inclusive com zero acessos e exclusão terminal, está registrada em [recibo financeiro de Members](MP-13-inbox-financeira.md). O fluxo real continua desabilitado até concluir a normalização e a projeção conjunta.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.

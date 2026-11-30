@@ -31,6 +31,8 @@ export interface GrantEntitlementUnitOfWork {
 export interface GrantEntitlementScope {
   /** Explicit owner whose billing lock was acquired by this unit of work. */
   accountId: string
+  /** A financial receiver may restrict this scope to one real purchase source. */
+  source?: Readonly<PurchaseSource>
   entitlements: EntitlementRepository
   contracts: PurchaseContractRepository
 }
