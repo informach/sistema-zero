@@ -16,13 +16,15 @@ Aplicam-se as restrições do plano principal. Não trocar a semântica de cance
 
 ## MP-09 · Esquema, migrações e rig transacional
 
+**Estado:** implementação em andamento, aceite ainda aberto. Ver [progresso MP-09](../../../qa/multiplayer/MP-09-progresso.md).
+
 **Depende de:** MP-01, MP-03. **Produz:** tabelas do contrato §9; `createMultiplayerRig():Promise<MultiplayerRig>` em testes.
 
 **Arquivos:** criar `packages/multiplayer/src/infrastructure/persistence/drizzle/{schema,room.repository,slot.repository,event.repository}.ts`, `drizzle.config.ts`, `tests/helpers/rig.ts`, `tests/db/schema.test.ts`; modificar schemas e journals de Members/Auth apenas para tabelas de sua propriedade. Gerar SQL com `db:generate` em cada pacote; não escolher números de migrations antecipadamente.
 
 O rig expõe `clock.set(iso)`, `db` descartável, `api.request(method,path,{actor,body})`, `seedPublication(binding,manifest)`, `grantInterval(profileId,interval)`, `startNode(id)`, `stopNode(id)`, `dispose()`. `api` usa HTTP real nas integrações. Seeds só gravam dados válidos por factories públicas de domínio. O rig não finge sucesso de rede ou direito.
 
-- [ ] Testar constraints reais no banco:
+- [x] Testar constraints reais no banco:
 
 ```ts
 test('o banco recusa slot quatro mesmo sem passar pela aplicação', async () => {
@@ -35,9 +37,11 @@ test('o banco recusa slot quatro mesmo sem passar pela aplicação', async () =>
 ```
 
 `insertAuthorSlot` é helper SQL do rig, não método do domínio. Incluir unique de vaga, host ativo, chave idempotente e operação de comando.
-- [ ] Rodar `bun scripts/multiplayer/test-env.ts -- bun test packages/multiplayer/tests/db/schema.test.ts` **novo runner MP-01**; implementar schemas com checks, índices e locks ordenados. Migração expand primeiro, backfill custom gerado separado, verificação e tighten depois.
-- [ ] Ensaiar banco vazio, banco com dados antigos, reaplicação e interrupção de backfill. Conferir journal, snapshot e SQL gerados; configurar orçamento de lock e relatório de índices. Reversão de aplicação mantém tabelas aditivas.
+- [x] Rodar `bun scripts/multiplayer/test-env.ts -- bun test packages/multiplayer/tests/db/schema.test.ts` **novo runner MP-01**; implementar schemas com checks, índices e locks ordenados. Migração expand primeiro, backfill custom gerado separado, verificação e tighten depois.
+- [x] Ensaiar banco vazio, banco com dados antigos, reaplicação e interrupção de backfill. Conferir journal, snapshot e SQL gerados; configurar orçamento de lock e relatório de índices. Reversão de aplicação mantém tabelas aditivas.
 - [ ] Repetir testes SQL reais e typechecks dos pacotes alterados; guardar plano de migração, contagem antes/depois e recibo MP-09, sem credenciais. Comitar arquivos explícitos.
+
+**Evidência parcial:** [progresso MP-09](../../../qa/multiplayer/MP-09-progresso.md) e [objetos SQL conferidos](../../../qa/multiplayer/MP-09-banco.json). A expansão cria tabelas novas e não tem backfill; a interrupção exercitada é do migrador real aguardando lock. As demais migrações de dados seguem exigidas em suas tarefas. O rig de HTTP e serviços ainda precisa da ligação às implementações de MP-10 a MP-18; a tarefa permanece aberta até seu aceite integrado. Não há stub de autorização ou sucesso HTTP substituindo essa ligação.
 
 ## MP-10 · Vínculo confiável de autoria e inventário das publicações
 

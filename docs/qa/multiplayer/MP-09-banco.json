@@ -1,0 +1,1681 @@
+{
+  "formatVersion": 1,
+  "tables": [
+    {
+      "schema": "members",
+      "name": "hosting_inbox",
+      "columns": 8
+    },
+    {
+      "schema": "members",
+      "name": "hosting_outbox",
+      "columns": 12
+    },
+    {
+      "schema": "members",
+      "name": "studio_hosting_intervals",
+      "columns": 13
+    },
+    {
+      "schema": "members",
+      "name": "studio_hosting_projection",
+      "columns": 13
+    },
+    {
+      "schema": "members",
+      "name": "studio_publication_bindings",
+      "columns": 11
+    },
+    {
+      "schema": "multiplayer",
+      "name": "admission_requests",
+      "columns": 11
+    },
+    {
+      "schema": "multiplayer",
+      "name": "author_room_slots",
+      "columns": 5
+    },
+    {
+      "schema": "multiplayer",
+      "name": "event_inbox",
+      "columns": 7
+    },
+    {
+      "schema": "multiplayer",
+      "name": "host_room_leases",
+      "columns": 4
+    },
+    {
+      "schema": "multiplayer",
+      "name": "idempotency_keys",
+      "columns": 9
+    },
+    {
+      "schema": "multiplayer",
+      "name": "outbox",
+      "columns": 12
+    },
+    {
+      "schema": "multiplayer",
+      "name": "reports",
+      "columns": 10
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_checkpoints",
+      "columns": 14
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_commands",
+      "columns": 11
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_events",
+      "columns": 8
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_input_batches",
+      "columns": 14
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_invitations",
+      "columns": 10
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_participants",
+      "columns": 9
+    },
+    {
+      "schema": "multiplayer",
+      "name": "room_seats",
+      "columns": 3
+    },
+    {
+      "schema": "multiplayer",
+      "name": "rooms",
+      "columns": 29
+    },
+    {
+      "schema": "multiplayer",
+      "name": "trusted_play_links",
+      "columns": 12
+    },
+    {
+      "schema": "multiplayer",
+      "name": "upgrade_ticket_uses",
+      "columns": 7
+    }
+  ],
+  "indexes": [
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_aggregate_idx",
+      "definition": "CREATE INDEX hosting_inbox_aggregate_idx ON members.hosting_inbox USING btree (source, aggregate_id, source_version)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_pending_idx",
+      "definition": "CREATE INDEX hosting_inbox_pending_idx ON members.hosting_inbox USING btree (received_at) WHERE (processed_at IS NULL)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_pkey",
+      "definition": "CREATE UNIQUE INDEX hosting_inbox_pkey ON members.hosting_inbox USING btree (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_aggregate_idx",
+      "definition": "CREATE INDEX hosting_outbox_aggregate_idx ON members.hosting_outbox USING btree (aggregate_id, aggregate_version)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_lease_idx",
+      "definition": "CREATE INDEX hosting_outbox_lease_idx ON members.hosting_outbox USING btree (lease_until) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_pkey",
+      "definition": "CREATE UNIQUE INDEX hosting_outbox_pkey ON members.hosting_outbox USING btree (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_ready_idx",
+      "definition": "CREATE INDEX hosting_outbox_ready_idx ON members.hosting_outbox USING btree (available_at) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_account_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_account_idx ON members.studio_hosting_intervals USING btree (account_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_resolve_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_resolve_idx ON members.studio_hosting_intervals USING btree (profile_id, capability, starts_at, ends_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source_idx",
+      "definition": "CREATE INDEX studio_hosting_interval_source_idx ON members.studio_hosting_intervals USING btree (source_kind, source_id, source_version)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source_uq",
+      "definition": "CREATE UNIQUE INDEX studio_hosting_interval_source_uq ON members.studio_hosting_intervals USING btree (profile_id, source_kind, source_id, source_version, capability, starts_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_intervals_pkey",
+      "definition": "CREATE UNIQUE INDEX studio_hosting_intervals_pkey ON members.studio_hosting_intervals USING btree (id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_account_idx",
+      "definition": "CREATE INDEX studio_hosting_projection_account_idx ON members.studio_hosting_projection USING btree (account_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_pkey",
+      "definition": "CREATE UNIQUE INDEX studio_hosting_projection_pkey ON members.studio_hosting_projection USING btree (profile_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_recheck_idx",
+      "definition": "CREATE INDEX studio_hosting_projection_recheck_idx ON members.studio_hosting_projection USING btree (recheck_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_account_idx",
+      "definition": "CREATE INDEX studio_publication_binding_account_idx ON members.studio_publication_bindings USING btree (account_id, profile_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_profile_idx",
+      "definition": "CREATE INDEX studio_publication_binding_profile_idx ON members.studio_publication_bindings USING btree (profile_id, created_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_bindings_publication_id_revision_pk",
+      "definition": "CREATE UNIQUE INDEX studio_publication_bindings_publication_id_revision_pk ON members.studio_publication_bindings USING btree (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_receipt_uq",
+      "definition": "CREATE UNIQUE INDEX studio_publication_receipt_uq ON members.studio_publication_bindings USING btree (receipt_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_expiry_idx",
+      "definition": "CREATE INDEX admission_expiry_idx ON multiplayer.admission_requests USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_invitation_idx",
+      "definition": "CREATE INDEX admission_invitation_idx ON multiplayer.admission_requests USING btree (invitation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_pending_profile_uq",
+      "definition": "CREATE UNIQUE INDEX admission_pending_profile_uq ON multiplayer.admission_requests USING btree (room_id, profile_id) WHERE (status = 'pending'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_profile_idx",
+      "definition": "CREATE INDEX admission_profile_idx ON multiplayer.admission_requests USING btree (profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_requests_pkey",
+      "definition": "CREATE UNIQUE INDEX admission_requests_pkey ON multiplayer.admission_requests USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_room_idx",
+      "definition": "CREATE INDEX admission_room_idx ON multiplayer.admission_requests USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_room_uq",
+      "definition": "CREATE UNIQUE INDEX author_room_slot_room_uq ON multiplayer.author_room_slots USING btree (room_id) WHERE (room_id IS NOT NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slots_profile_id_slot_pk",
+      "definition": "CREATE UNIQUE INDEX author_room_slots_profile_id_slot_pk ON multiplayer.author_room_slots USING btree (profile_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_aggregate_idx",
+      "definition": "CREATE INDEX event_inbox_aggregate_idx ON multiplayer.event_inbox USING btree (source, aggregate_id, source_version)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_pending_idx",
+      "definition": "CREATE INDEX event_inbox_pending_idx ON multiplayer.event_inbox USING btree (received_at) WHERE (processed_at IS NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_pkey",
+      "definition": "CREATE UNIQUE INDEX event_inbox_pkey ON multiplayer.event_inbox USING btree (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_expiry_idx",
+      "definition": "CREATE INDEX host_room_lease_expiry_idx ON multiplayer.host_room_leases USING btree (lease_until)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_room_uq",
+      "definition": "CREATE UNIQUE INDEX host_room_lease_room_uq ON multiplayer.host_room_leases USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_leases_pkey",
+      "definition": "CREATE UNIQUE INDEX host_room_leases_pkey ON multiplayer.host_room_leases USING btree (host_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_expiry_idx",
+      "definition": "CREATE INDEX idempotency_expiry_idx ON multiplayer.idempotency_keys USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_actor_id_operation_key_hash_pk",
+      "definition": "CREATE UNIQUE INDEX idempotency_keys_actor_id_operation_key_hash_pk ON multiplayer.idempotency_keys USING btree (actor_id, operation, key_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_room_idx",
+      "definition": "CREATE INDEX idempotency_room_idx ON multiplayer.idempotency_keys USING btree (result_room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_aggregate_idx",
+      "definition": "CREATE INDEX outbox_aggregate_idx ON multiplayer.outbox USING btree (aggregate_id, aggregate_version)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_lease_idx",
+      "definition": "CREATE INDEX outbox_lease_idx ON multiplayer.outbox USING btree (lease_until) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_pkey",
+      "definition": "CREATE UNIQUE INDEX outbox_pkey ON multiplayer.outbox USING btree (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_ready_idx",
+      "definition": "CREATE INDEX outbox_ready_idx ON multiplayer.outbox USING btree (available_at) WHERE (delivered_at IS NULL)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_open_time_idx",
+      "definition": "CREATE INDEX report_open_time_idx ON multiplayer.reports USING btree (created_at) WHERE (status = 'open'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_reporter_idx",
+      "definition": "CREATE INDEX report_reporter_idx ON multiplayer.reports USING btree (reporter_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_room_idx",
+      "definition": "CREATE INDEX report_room_idx ON multiplayer.reports USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "reports_pkey",
+      "definition": "CREATE UNIQUE INDEX reports_pkey ON multiplayer.reports USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_uq",
+      "definition": "CREATE UNIQUE INDEX room_checkpoint_blob_uq ON multiplayer.room_checkpoints USING btree (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_created_idx",
+      "definition": "CREATE INDEX room_checkpoint_created_idx ON multiplayer.room_checkpoints USING btree (created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoints_room_id_generation_cursor_pk",
+      "definition": "CREATE UNIQUE INDEX room_checkpoints_room_id_generation_cursor_pk ON multiplayer.room_checkpoints USING btree (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_operation_uq",
+      "definition": "CREATE UNIQUE INDEX room_command_operation_uq ON multiplayer.room_commands USING btree (room_id, profile_id, operation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_profile_idx",
+      "definition": "CREATE INDEX room_command_profile_idx ON multiplayer.room_commands USING btree (profile_id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_commands_room_id_generation_cursor_pk",
+      "definition": "CREATE UNIQUE INDEX room_commands_room_id_generation_cursor_pk ON multiplayer.room_commands USING btree (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_actor_idx",
+      "definition": "CREATE INDEX room_event_actor_idx ON multiplayer.room_events USING btree (actor_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_correlation_idx",
+      "definition": "CREATE INDEX room_event_correlation_idx ON multiplayer.room_events USING btree (correlation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_room_time_idx",
+      "definition": "CREATE INDEX room_event_room_time_idx ON multiplayer.room_events USING btree (room_id, created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_events_pkey",
+      "definition": "CREATE UNIQUE INDEX room_events_pkey ON multiplayer.room_events USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_batches_room_id_generation_first_tick_last_tick_pk",
+      "definition": "CREATE UNIQUE INDEX room_input_batches_room_id_generation_first_tick_last_tick_pk ON multiplayer.room_input_batches USING btree (room_id, generation, first_tick, last_tick)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_uq",
+      "definition": "CREATE UNIQUE INDEX room_input_blob_uq ON multiplayer.room_input_batches USING btree (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_created_idx",
+      "definition": "CREATE INDEX room_input_created_idx ON multiplayer.room_input_batches USING btree (created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_expiry_idx",
+      "definition": "CREATE INDEX room_invitation_expiry_idx ON multiplayer.room_invitations USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_id_room_uq",
+      "definition": "CREATE UNIQUE INDEX room_invitation_id_room_uq ON multiplayer.room_invitations USING btree (id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_issuer_idx",
+      "definition": "CREATE INDEX room_invitation_issuer_idx ON multiplayer.room_invitations USING btree (issuer_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_room_idx",
+      "definition": "CREATE INDEX room_invitation_room_idx ON multiplayer.room_invitations USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_token_uq",
+      "definition": "CREATE UNIQUE INDEX room_invitation_token_uq ON multiplayer.room_invitations USING btree (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitations_pkey",
+      "definition": "CREATE UNIQUE INDEX room_invitations_pkey ON multiplayer.room_invitations USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_active_slot_uq",
+      "definition": "CREATE UNIQUE INDEX room_participant_active_slot_uq ON multiplayer.room_participants USING btree (room_id, slot) WHERE (status <> 'left'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_profile_idx",
+      "definition": "CREATE INDEX room_participant_profile_idx ON multiplayer.room_participants USING btree (profile_id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participants_room_id_profile_id_pk",
+      "definition": "CREATE UNIQUE INDEX room_participants_room_id_profile_id_pk ON multiplayer.room_participants USING btree (room_id, profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_epoch_uq",
+      "definition": "CREATE UNIQUE INDEX room_seats_epoch_uq ON multiplayer.room_seats USING btree (room_id, slot, seat_epoch)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_room_id_slot_pk",
+      "definition": "CREATE UNIQUE INDEX room_seats_room_id_slot_pk ON multiplayer.room_seats USING btree (room_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_active_author_slot_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_active_author_slot_uq ON multiplayer.rooms USING btree (author_profile_id, author_slot) WHERE (status <> 'closed'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_active_lease_idx",
+      "definition": "CREATE INDEX rooms_active_lease_idx ON multiplayer.rooms USING btree (lease_until, id) WHERE (status <> 'closed'::text)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_artifact_hashes_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_artifact_hashes_uq ON multiplayer.rooms USING btree (id, rules_hash, kernel_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_history_idx",
+      "definition": "CREATE INDEX rooms_author_history_idx ON multiplayer.rooms USING btree (author_profile_id, created_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_slot_id_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_author_slot_id_uq ON multiplayer.rooms USING btree (author_profile_id, author_slot, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_host_id_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_host_id_uq ON multiplayer.rooms USING btree (host_profile_id, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_id_generation_uq",
+      "definition": "CREATE UNIQUE INDEX rooms_id_generation_uq ON multiplayer.rooms USING btree (id, generation)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_pkey",
+      "definition": "CREATE UNIQUE INDEX rooms_pkey ON multiplayer.rooms USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_publication_revision_idx",
+      "definition": "CREATE INDEX rooms_publication_revision_idx ON multiplayer.rooms USING btree (publication_id, revision)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_expiry_idx",
+      "definition": "CREATE INDEX trusted_play_expiry_idx ON multiplayer.trusted_play_links USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_issuer_idx",
+      "definition": "CREATE INDEX trusted_play_issuer_idx ON multiplayer.trusted_play_links USING btree (issuer_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_links_pkey",
+      "definition": "CREATE UNIQUE INDEX trusted_play_links_pkey ON multiplayer.trusted_play_links USING btree (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_recipient_idx",
+      "definition": "CREATE INDEX trusted_play_recipient_idx ON multiplayer.trusted_play_links USING btree (recipient_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_room_idx",
+      "definition": "CREATE INDEX trusted_play_room_idx ON multiplayer.trusted_play_links USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_token_uq",
+      "definition": "CREATE UNIQUE INDEX trusted_play_token_uq ON multiplayer.trusted_play_links USING btree (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_expiry_idx",
+      "definition": "CREATE INDEX upgrade_ticket_expiry_idx ON multiplayer.upgrade_ticket_uses USING btree (expires_at)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_profile_idx",
+      "definition": "CREATE INDEX upgrade_ticket_profile_idx ON multiplayer.upgrade_ticket_uses USING btree (profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_room_idx",
+      "definition": "CREATE INDEX upgrade_ticket_room_idx ON multiplayer.upgrade_ticket_uses USING btree (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_uses_pkey",
+      "definition": "CREATE UNIQUE INDEX upgrade_ticket_uses_pkey ON multiplayer.upgrade_ticket_uses USING btree (jti_hash)"
+    }
+  ],
+  "constraints": [
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_hash",
+      "type": "c",
+      "definition": "CHECK (((payload_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_outcome",
+      "type": "c",
+      "definition": "CHECK (((((processed_at IS NULL) AND (outcome IS NULL)) OR ((processed_at IS NOT NULL) AND (outcome = ANY (ARRAY['applied'::text, 'obsolete'::text])))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_inbox",
+      "name": "hosting_inbox_source",
+      "type": "c",
+      "definition": "CHECK ((((source ~ '^[a-z][a-z0-9.-]{0,47}$'::text) AND ((length(aggregate_id) >= 1) AND (length(aggregate_id) <= 160)) AND ((source_version >= 1) AND (source_version <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_attempts",
+      "type": "c",
+      "definition": "CHECK ((((attempts >= 0) AND (attempts <= 2147483647)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_kind",
+      "type": "c",
+      "definition": "CHECK (((kind ~ '^[a-z][a-z0-9.-]{0,95}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_lease",
+      "type": "c",
+      "definition": "CHECK ((((lease_owner IS NULL) = (lease_until IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_payload",
+      "type": "c",
+      "definition": "CHECK ((((jsonb_typeof(payload) = 'object'::text) AND (octet_length((payload)::text) <= 65536) AND (payload_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "members",
+      "table": "hosting_outbox",
+      "name": "hosting_outbox_version",
+      "type": "c",
+      "definition": "CHECK ((((aggregate_version >= 1) AND (aggregate_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_capability",
+      "type": "c",
+      "definition": "CHECK (((capability = ANY (ARRAY['single-player'::text, 'multiplayer'::text])) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_dates",
+      "type": "c",
+      "definition": "CHECK ((((ends_at IS NULL) OR (ends_at > starts_at)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_evidence",
+      "type": "c",
+      "definition": "CHECK (((evidence_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source",
+      "type": "c",
+      "definition": "CHECK ((((source_kind = ANY (ARRAY['purchase'::text, 'subscription'::text, 'manual'::text, 'institution'::text])) AND ((length(source_id) >= 1) AND (length(source_id) <= 160)) AND ((source_version >= 1) AND (source_version <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_source_uq",
+      "type": "u",
+      "definition": "UNIQUE (profile_id, source_kind, source_id, source_version, capability, starts_at)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_interval_status",
+      "type": "c",
+      "definition": "CHECK (((((status = 'confirmed'::text) AND (revoked_at IS NULL)) OR ((status = 'revoked'::text) AND (revoked_at IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_intervals",
+      "name": "studio_hosting_intervals_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_fence",
+      "type": "c",
+      "definition": "CHECK ((((deletion_fenced_at IS NULL) OR ((NOT single_player_allowed) AND (NOT multiplayer_allowed))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_hash",
+      "type": "c",
+      "definition": "CHECK (((projection_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_intervals",
+      "type": "c",
+      "definition": "CHECK ((((cardinality(interval_ids) <= 4096) AND (array_position(interval_ids, NULL::uuid) IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (profile_id)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_hosting_projection",
+      "name": "studio_hosting_projection_versions",
+      "type": "c",
+      "definition": "CHECK (((((policy_version >= 1) AND (policy_version <= '9007199254740991'::bigint)) AND ((rights_epoch >= 0) AND (rights_epoch <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_audience",
+      "type": "c",
+      "definition": "CHECK (((audience = ANY (ARRAY['kids'::text, 'adult'::text])) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_receipt",
+      "type": "c",
+      "definition": "CHECK (((receipt_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_revision",
+      "type": "c",
+      "definition": "CHECK ((((length(revision) >= 1) AND (length(revision) <= 160)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_space",
+      "type": "c",
+      "definition": "CHECK (((((space_kind = 'public'::text) AND (space_id IS NULL)) OR ((space_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (space_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_binding_version",
+      "type": "c",
+      "definition": "CHECK ((((ownership_version >= 1) AND (ownership_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_bindings_publication_id_revision_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (publication_id, revision)"
+    },
+    {
+      "schema": "members",
+      "table": "studio_publication_bindings",
+      "name": "studio_publication_receipt_uq",
+      "type": "u",
+      "definition": "UNIQUE (receipt_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_approval_proof",
+      "type": "c",
+      "definition": "CHECK ((((status <> 'approved'::text) OR ((approved_by_account_id IS NOT NULL) AND (consent_version > 0) AND (consent_hash ~ '^[a-f0-9]{64}$'::text) AND (decided_at IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_consent_range",
+      "type": "c",
+      "definition": "CHECK ((((consent_version >= 0) AND (consent_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_invitation_room_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (invitation_id, room_id) REFERENCES multiplayer.room_invitations(id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_requests_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_requests_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "admission_requests",
+      "name": "admission_status_allowed",
+      "type": "c",
+      "definition": "CHECK (((status = ANY (ARRAY['pending'::text, 'approved'::text, 'denied'::text, 'revoked'::text, 'expired'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_binding_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (profile_id, slot, room_id) REFERENCES multiplayer.rooms(author_profile_id, author_slot, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_generation_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, generation) REFERENCES multiplayer.rooms(id, generation) ON UPDATE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 0) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_lease_shape",
+      "type": "c",
+      "definition": "CHECK ((((room_id IS NULL) = (lease_until IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((slot >= 1) AND (slot <= 3)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "author_room_slots",
+      "name": "author_room_slots_profile_id_slot_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (profile_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((payload_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_source_shape",
+      "type": "c",
+      "definition": "CHECK (((source ~ '^[a-z][a-z0-9.-]{0,47}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "event_inbox",
+      "name": "event_inbox_version_range",
+      "type": "c",
+      "definition": "CHECK ((((source_version >= 1) AND (source_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_binding_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (host_profile_id, room_id) REFERENCES multiplayer.rooms(host_profile_id, id) ON UPDATE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_generation_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, generation) REFERENCES multiplayer.rooms(id, generation) ON UPDATE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_lease_room_uq",
+      "type": "u",
+      "definition": "UNIQUE (room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "host_room_leases",
+      "name": "host_room_leases_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (host_profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_hashes_shape",
+      "type": "c",
+      "definition": "CHECK ((((key_hash ~ '^[a-f0-9]{64}$'::text) AND (payload_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_actor_id_operation_key_hash_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (actor_id, operation, key_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_result_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (result_room_id) REFERENCES multiplayer.rooms(id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_operation_length",
+      "type": "c",
+      "definition": "CHECK ((((length(operation) >= 1) AND (length(operation) <= 48)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "idempotency_keys",
+      "name": "idempotency_status_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'pending'::text) AND (response_status IS NULL)) OR ((status = 'complete'::text) AND ((response_status >= 200) AND (response_status <= 599)))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_attempts_range",
+      "type": "c",
+      "definition": "CHECK ((((attempts >= 0) AND (attempts <= 2147483647)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_kind_shape",
+      "type": "c",
+      "definition": "CHECK (((kind ~ '^[a-z][a-z0-9.-]{0,95}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_lease_shape",
+      "type": "c",
+      "definition": "CHECK ((((lease_owner IS NULL) = (lease_until IS NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_payload_shape",
+      "type": "c",
+      "definition": "CHECK ((((payload_hash ~ '^[a-f0-9]{64}$'::text) AND ((length(private_payload_ref) >= 1) AND (length(private_payload_ref) <= 512))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (event_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "outbox",
+      "name": "outbox_version_range",
+      "type": "c",
+      "definition": "CHECK ((((aggregate_version >= 1) AND (aggregate_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_close_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'open'::text) AND (closed_at IS NULL) AND (closed_by_account_id IS NULL)) OR ((status = 'closed'::text) AND (closed_at IS NOT NULL) AND (closed_by_account_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_identity_shape",
+      "type": "c",
+      "definition": "CHECK ((((reporter_profile_id IS NOT NULL) OR (anonymized_at IS NOT NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "report_reason_allowed",
+      "type": "c",
+      "definition": "CHECK (((reason = ANY (ARRAY['unsafe-content'::text, 'unexpected-player'::text, 'other'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "reports_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "reports",
+      "name": "reports_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE SET NULL"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_artifact_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, rules_hash, kernel_hash) REFERENCES multiplayer.rooms(id, rules_hash, kernel_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_shape",
+      "type": "c",
+      "definition": "CHECK (((((length(blob_ref) >= 1) AND (length(blob_ref) <= 512)) AND (blob_hash ~ '^[a-f0-9]{64}$'::text) AND ((length(key_id) >= 1) AND (length(key_id) <= 64)) AND (nonce ~ '^[a-f0-9]{24}$'::text) AND (tag ~ '^[a-f0-9]{32}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_sizes",
+      "type": "c",
+      "definition": "CHECK (((((plain_bytes >= 1) AND (plain_bytes <= 2097152)) AND ((stored_bytes >= 1) AND (stored_bytes <= 2101248))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_blob_uq",
+      "type": "u",
+      "definition": "UNIQUE (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_counters",
+      "type": "c",
+      "definition": "CHECK (((((generation >= 1) AND (generation <= '4294967295'::bigint)) AND ((cursor >= 0) AND (cursor <= '4294967295'::bigint)) AND ((tick >= 0) AND (tick <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoint_hashes",
+      "type": "c",
+      "definition": "CHECK ((((rules_hash ~ '^[a-f0-9]{64}$'::text) AND (kernel_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoints_room_id_generation_cursor_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_checkpoints",
+      "name": "room_checkpoints_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_counters_range",
+      "type": "c",
+      "definition": "CHECK (((((generation >= 1) AND (generation <= '4294967295'::bigint)) AND ((cursor >= 1) AND (cursor <= '4294967295'::bigint)) AND ((tick >= 0) AND (tick <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((payload_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_operation_uq",
+      "type": "u",
+      "definition": "UNIQUE (room_id, profile_id, operation_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_ref_length",
+      "type": "c",
+      "definition": "CHECK ((((length(private_journal_ref) >= 1) AND (length(private_journal_ref) <= 512)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_command_seat_range",
+      "type": "c",
+      "definition": "CHECK (((((player_slot >= 1) AND (player_slot <= 4)) AND ((seat_epoch >= 1) AND (seat_epoch <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_commands_room_id_generation_cursor_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, generation, cursor)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_commands",
+      "name": "room_commands_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_details_length",
+      "type": "c",
+      "definition": "CHECK ((((private_details_ref IS NULL) OR ((length(private_details_ref) >= 1) AND (length(private_details_ref) <= 512))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_event_kind_shape",
+      "type": "c",
+      "definition": "CHECK (((kind ~ '^[a-z][a-z0-9.-]{0,95}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_events_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_events",
+      "name": "room_events_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_batches_room_id_generation_first_tick_last_tick_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, generation, first_tick, last_tick)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_batches_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_shape",
+      "type": "c",
+      "definition": "CHECK (((((length(blob_ref) >= 1) AND (length(blob_ref) <= 512)) AND (blob_hash ~ '^[a-f0-9]{64}$'::text) AND ((length(key_id) >= 1) AND (length(key_id) <= 64)) AND (nonce ~ '^[a-f0-9]{24}$'::text) AND (tag ~ '^[a-f0-9]{32}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_sizes",
+      "type": "c",
+      "definition": "CHECK (((((plain_bytes >= 1) AND (plain_bytes <= 2097152)) AND ((stored_bytes >= 1) AND (stored_bytes <= 2101248))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_blob_uq",
+      "type": "u",
+      "definition": "UNIQUE (blob_ref)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_cursor_range",
+      "type": "c",
+      "definition": "CHECK (((((first_cursor >= 0) AND (first_cursor <= '4294967295'::bigint)) AND ((last_cursor >= first_cursor) AND (last_cursor <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_input_batches",
+      "name": "room_input_tick_range",
+      "type": "c",
+      "definition": "CHECK (((((generation >= 1) AND (generation <= '4294967295'::bigint)) AND ((first_tick >= 0) AND (first_tick <= '4294967295'::bigint)) AND ((last_tick >= first_tick) AND (last_tick <= '4294967295'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((token_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_id_room_uq",
+      "type": "u",
+      "definition": "UNIQUE (id, room_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_scope_shape",
+      "type": "c",
+      "definition": "CHECK (((((scope_kind = 'closed'::text) AND (scope_id IS NULL)) OR ((scope_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (scope_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitation_token_uq",
+      "type": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitations_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_invitations",
+      "name": "room_invitations_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_current_seat_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id, slot, reserved_seat_epoch) REFERENCES multiplayer.room_seats(room_id, slot, seat_epoch)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_epoch_range",
+      "type": "c",
+      "definition": "CHECK ((((seat_epoch >= 1) AND (seat_epoch <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_epoch_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'left'::text) AND (reserved_seat_epoch IS NULL) AND (left_at IS NOT NULL)) OR ((status <> 'left'::text) AND (reserved_seat_epoch = seat_epoch) AND (left_at IS NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_reconnect_shape",
+      "type": "c",
+      "definition": "CHECK ((((status = 'reconnecting'::text) = (reconnect_until IS NOT NULL)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((slot >= 1) AND (slot <= 4)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participant_status_allowed",
+      "type": "c",
+      "definition": "CHECK (((status = ANY (ARRAY['reserved'::text, 'connected'::text, 'reconnecting'::text, 'left'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participants_room_id_profile_id_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, profile_id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_participants",
+      "name": "room_participants_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seat_epoch_range",
+      "type": "c",
+      "definition": "CHECK ((((seat_epoch >= 1) AND (seat_epoch <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seat_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((slot >= 1) AND (slot <= 4)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_epoch_uq",
+      "type": "u",
+      "definition": "UNIQUE (room_id, slot, seat_epoch)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "room_seats",
+      "name": "room_seats_room_id_slot_pk",
+      "type": "p",
+      "definition": "PRIMARY KEY (room_id, slot)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_artifact_hashes_uq",
+      "type": "u",
+      "definition": "UNIQUE (id, rules_hash, kernel_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_audience_allowed",
+      "type": "c",
+      "definition": "CHECK (((audience = ANY (ARRAY['kids'::text, 'adult'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_slot_id_uq",
+      "type": "u",
+      "definition": "UNIQUE (author_profile_id, author_slot, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_author_slot_range",
+      "type": "c",
+      "definition": "CHECK ((((author_slot >= 1) AND (author_slot <= 3)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_closed_shape",
+      "type": "c",
+      "definition": "CHECK (((((status = 'closed'::text) AND (closed_at IS NOT NULL) AND (close_reason ~ '^[a-z][a-z0-9.-]{0,95}$'::text)) OR ((status <> 'closed'::text) AND (closed_at IS NULL) AND (close_reason IS NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_hashes_shape",
+      "type": "c",
+      "definition": "CHECK ((((rules_hash ~ '^[a-f0-9]{64}$'::text) AND (kernel_hash ~ '^[a-f0-9]{64}$'::text) AND (ownership_receipt_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_host_id_uq",
+      "type": "u",
+      "definition": "UNIQUE (host_profile_id, id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_id_generation_uq",
+      "type": "u",
+      "definition": "UNIQUE (id, generation)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_manifest_shape",
+      "type": "c",
+      "definition": "CHECK ((((jsonb_typeof(manifest) = 'object'::text) AND (octet_length((manifest)::text) <= 4096) AND ((manifest ->> 'rulesHash'::text) = rules_hash) AND ((manifest ->> 'kernelHash'::text) = kernel_hash) AND ((manifest ->> 'protocolVersion'::text) = '1'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_revision_length",
+      "type": "c",
+      "definition": "CHECK ((((length(revision) >= 1) AND (length(revision) <= 160)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_space_shape",
+      "type": "c",
+      "definition": "CHECK (((((space_kind = 'public'::text) AND (space_id IS NULL)) OR ((space_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (space_id IS NOT NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_status_allowed",
+      "type": "c",
+      "definition": "CHECK (((status = ANY (ARRAY['reserved'::text, 'lobby'::text, 'running'::text, 'recovering'::text, 'draining'::text, 'closed'::text])) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_tick_cursor_range",
+      "type": "c",
+      "definition": "CHECK (((((durable_tick >= 0) AND (durable_tick <= '4294967295'::bigint)) AND ((durable_cursor >= 0) AND (durable_cursor <= '4294967295'::bigint)) AND ((checkpoint_cursor >= 0) AND (checkpoint_cursor <= durable_cursor))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "rooms",
+      "name": "rooms_versions_range",
+      "type": "c",
+      "definition": "CHECK (((((ownership_version >= 1) AND (ownership_version <= '9007199254740991'::bigint)) AND ((rights_epoch >= 0) AND (rights_epoch <= '9007199254740991'::bigint)) AND ((policy_version >= 1) AND (policy_version <= '9007199254740991'::bigint))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_consent_range",
+      "type": "c",
+      "definition": "CHECK ((((consent_version >= 1) AND (consent_version <= '9007199254740991'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_distinct_profiles",
+      "type": "c",
+      "definition": "CHECK (((issuer_profile_id <> recipient_profile_id) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > created_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_hashes_shape",
+      "type": "c",
+      "definition": "CHECK ((((token_hash ~ '^[a-f0-9]{64}$'::text) AND (consent_hash ~ '^[a-f0-9]{64}$'::text)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_links_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_links_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_scope_shape",
+      "type": "c",
+      "definition": "CHECK (((((scope_kind = 'room'::text) AND (room_id IS NOT NULL) AND (scope_id = room_id)) OR ((scope_kind = ANY (ARRAY['family'::text, 'institution'::text])) AND (room_id IS NULL))) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "trusted_play_links",
+      "name": "trusted_play_token_uq",
+      "type": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_expiry_order",
+      "type": "c",
+      "definition": "CHECK (((expires_at > consumed_at) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_generation_range",
+      "type": "c",
+      "definition": "CHECK ((((generation >= 1) AND (generation <= '4294967295'::bigint)) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_hash_shape",
+      "type": "c",
+      "definition": "CHECK (((jti_hash ~ '^[a-f0-9]{64}$'::text) IS TRUE))"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_uses_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (jti_hash)"
+    },
+    {
+      "schema": "multiplayer",
+      "table": "upgrade_ticket_uses",
+      "name": "upgrade_ticket_uses_room_id_rooms_id_fk",
+      "type": "f",
+      "definition": "FOREIGN KEY (room_id) REFERENCES multiplayer.rooms(id) ON DELETE CASCADE"
+    }
+  ],
+  "triggers": [
+    {
+      "table": "room_checkpoints",
+      "name": "guard_checkpoint_journal",
+      "definition": "CREATE TRIGGER guard_checkpoint_journal BEFORE INSERT OR UPDATE ON multiplayer.room_checkpoints FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "room_commands",
+      "name": "guard_command_journal",
+      "definition": "CREATE TRIGGER guard_command_journal BEFORE INSERT OR UPDATE ON multiplayer.room_commands FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "room_events",
+      "name": "guard_event_journal",
+      "definition": "CREATE TRIGGER guard_event_journal BEFORE INSERT OR UPDATE ON multiplayer.room_events FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "room_input_batches",
+      "name": "guard_input_journal",
+      "definition": "CREATE TRIGGER guard_input_journal BEFORE INSERT OR UPDATE ON multiplayer.room_input_batches FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    },
+    {
+      "table": "rooms",
+      "name": "guard_room_update",
+      "definition": "CREATE TRIGGER guard_room_update BEFORE UPDATE ON multiplayer.rooms FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_update()"
+    },
+    {
+      "table": "upgrade_ticket_uses",
+      "name": "guard_upgrade_ticket",
+      "definition": "CREATE TRIGGER guard_upgrade_ticket BEFORE INSERT OR UPDATE ON multiplayer.upgrade_ticket_uses FOR EACH ROW EXECUTE FUNCTION multiplayer.guard_room_journal()"
+    }
+  ]
+}
