@@ -1,11 +1,11 @@
 {
-  "at": "2026-11-30T14:51:48.637Z",
+  "at": "2026-11-30T15:25:49.895Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
-    "run": 46439651922,
+    "source": "39a26c801c21cf0766f8325011fbac2abe0b9357",
+    "run": 46443692486,
     "jobs": 9,
-    "conclusion": "all nine basic jobs success; both browser jobs running",
+    "conclusion": "All nine basic jobs success; runtime browser19/19 success. Host2 separately approved on bac913 with QA-only workflow; complete final-source qualification still required.",
     "includes": "All six types, functional/analysis, two SQL suites. Includes native editable copy/restore, stable arrivals after reorder/reopen, dependency revision guard and actual StudioBlock initial-art namespace fix. Native9pass/regressions114pass/PNG15pass; previous reader/reuse/writer counterproofs4/2/1failed as intended. No CT03 deployment."
   },
   "reviewMilestone": {
@@ -20,15 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "24947085d44a84cb9dbfc885a8663248db587f88",
+    "source": "a1533cb5c6f773c1d6b7d7592aeabfaf11e8aa60",
     "branch": "feature/ct03-pinta-aulas-20261129",
-    "state": "Main6e merged; voice batch12 preserved, no changes in funnel/referrals/marketing. Browser fixtures/history/paths corrected; remote formatter applied. Documentation checkpoint pending before final-source CI."
+    "state": "PR307 draft remote source39. Local source includes native fixture admission correction, host fixtures moved to Kids and exact formatter patch. Subsequent source-only QA commits must be cherry-picked excluding all QA-only workflow commits before final feature push. Main6e/campaign areas preserved."
   },
   "remaining": [
-    "Qualify current source, including 14 Python refresh cases and full native map/chain/slot authoring",
-    "Real remote Chromium JS/Python runtime and complete lesson-host lifecycle",
-    "Native format8/9 personal editable import/restore and mixed-world gallery negotiation audit",
-    "Latest main/campaign preservation,13CI/config/canonical promotion and published acceptance"
+    "Complete existing art-slot browser regression through full teacher authoring, sealed account storage and immutable delivery; latest QA46449730817 running",
+    "Approve11 directed groups,13 official CI groups and configuration plan on the final source/tree",
+    "Canonical promotion readers before Admin writer; published acceptance of technical flows, nickname and nonstaff Kids example restriction"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -39,7 +38,7 @@
     "cases": 39,
     "postgres": 18,
     "counterproof": "Old implementation: two normal paths pass, two origin-guard cases fail with 200 instead of 400. Current implementation passes all four and legacy regressions.",
-    "remaining": "Image material import into JavaScript/Python still pending"
+    "remaining": "Image/regional material import implemented and qualified in nine basic groups and19 runtime browser cases; final-source full regression and production acceptance remain."
   },
   "modelSealMilestone": {
     "source": "bc8c13d5f2f0c865b952e7807318e6a94843aa89",
@@ -102,7 +101,7 @@
   },
   "kidsSession": {
     "receipt": "kids-sessao-aceite.json",
-    "state": "Authenticated home confirmed; exact Construtor identity not independently exposed; full acceptance remains pending"
+    "state": "30Nov15:22UTC current production tab4 is staff-preview(policy4), not ordinary-student acceptance. Readonly lightweight checks only, no profile/data writes. Asked asynchronously for authorized client Construtor login; original Pinta3 preserved."
   },
   "teacherAuthoringMilestone": {
     "source": "122108d746f1a2d426cad2e75aeae4e547792d53",
@@ -325,22 +324,22 @@
     "result": "Specific real HTTP and transaction policy proofs pass; full authoring regressions pending new source."
   },
   "browserMilestone": {
-    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
-    "run": 46439651922,
-    "passed": 17,
-    "failed": 2,
+    "source": "39a26c801c21cf0766f8325011fbac2abe0b9357",
+    "run": 46443692486,
+    "passed": 19,
+    "failed": 0,
     "flaky": 0,
     "skipped": 0,
-    "cause": "PGZero/Raylib2D fixture included intentionally corrupt PNG as stored material; strict admission refused correctly. Corrected to start with fully admitted materials, then corrupt own file in Wasm for independent compositor rollback proof."
+    "cause": "All real Wasm JS/Python engines, projections/portals/refresh, altered supplied module rejection and corruption rollback passed. Adversarial corruption occurs after strict whole-project admission."
   },
   "nativeEditableImport": {
-    "state": "Qualified in nine basic groups; actual host/runtime browser jobs running",
+    "state": "All nine basic groups and runtime19 approved; host2 approved separately on source fix",
     "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
     "run": 46439651922,
     "policy": "One native reader/persistence and shared cloner/gallery rebinding. Copy-specific SHA-256 object IDs support exact arrival lookup after reorder/reopen, without new format/sidecar. Existing native transaction checks reused dependency revisions before writes. Missing arrivals, unsupported historical identity and concurrent target edits refuse atomically.",
     "latestEvidence": {
-      "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
-      "run": 46439651922,
+      "source": "39a26c801c21cf0766f8325011fbac2abe0b9357",
+      "run": 46443692486,
       "native": 9,
       "regressions": 114,
       "png": 15,
@@ -349,13 +348,14 @@
       "types": "all six success",
       "sql": "both success"
     },
-    "proofs": "9real-fakeIDB cases including first copies, rules, missing closure, portal/root/set restore/reuse after reorder and actual concurrent other-adapter edit; old reader4fail, old reuse2fail and old writer1fail counterproofs pending."
+    "proofs": "Nine real fake-IDB cases and114regressions/15PNG passed; old reader4fail, old reused-arrival2fail and old writer1fail counterproofs passed by refusing precisely as expected."
   },
   "hostBrowserMilestone": {
-    "state": "Not yet executed; counterproof checkout failure before browser",
-    "source": "e83f192fe65375c8bebfbe6f4475dcc48e32d002",
-    "run": 46439651922,
-    "cause": "Old88 file not present in shallow checkout; fetch-depth0 and Node-compatible absolute config/output paths prepared. No false host acceptance claim."
+    "state": "Two real Chromium host cases passed; old-host counterproof failed exactly at missing lesson-art",
+    "source": "bac91348040c72a18e25df2091d65754e8c35de5",
+    "qaWorkflowSource": "bafc12bdb4cf58907500b711530742189b694040",
+    "run": 46446864873,
+    "cause": "Fixture moved into owning Kids Playwright app. First opening/save/reopen/profile isolation, legacy migration and offline local reopen all passed. QA run overall failed formatter only; exact patch applied. Subsequent existing full-course drawing regression is being migrated separately."
   },
   "configurationPrerequisites": {
     "state": "Provisioned in both environments with skipDeploys true; deployment unchanged, no staged patch. Preserve declared after provisioning; final config plan pending.",
