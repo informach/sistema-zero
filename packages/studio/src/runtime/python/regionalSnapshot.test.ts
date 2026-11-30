@@ -67,7 +67,11 @@ for (const kind of ['classic', 'pro'] as const) {
 
 test('snapshot portátil não aceita identidade de armazenamento forjada quando fornecida', async () => {
   const material = { ...(await regionalSceneMaterial()), proPath: 'images/vila.png' }
-  const raw = { ...documentFixture('python', 'classic'), assets: [material], coverAssetName: material.name }
+  const raw = {
+    ...documentFixture('python', 'classic'),
+    assets: [material],
+    coverAssetName: material.name,
+  }
   const scope = getProjectStorageScope('regional-snapshot-owner')
   await expect(
     preparePythonExecutionSnapshot(raw, {

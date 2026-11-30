@@ -2,7 +2,10 @@ import {
   StudioProjectDocumentSchema,
   StudioProjectIdSchema,
 } from '@sistemazero/core/studio/project-document'
+import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { assertPintaImageAssets } from '../core/pintaImageAsset'
+import { hasRegionalPintaReference } from '../core/pintaRegionalReference'
+import { isDocumentRecord } from '../core/projectDocument'
 import type { PintaRegionalProjectAdmissions } from '../core/pintaRegionalProjectAdmission'
 import {
   assertProjectContentPreserved,
@@ -81,4 +84,20 @@ export async function refinePythonClassicProjectDocument(
   const project = await refinePythonProjectDocument(raw, { ...options, kind: 'classic' })
   if (project.kind !== 'classic') throw new Error('O leitor retornou outro tipo de projeto.')
   return project
+}
+
+/** Captures and admits the complete source/materials for snapshot and portable writers.
+ * A pure reader: no storage access, runtime grant or dependency installation. */
+export async function preparePythonProjectMaterials(raw: unknown, options: { signal?: AbortSignal } = {}) {
+  const { signal } = options
+  signal?.throwIfAborted()
+  const captured = copyStudioProjectJson(raw)
+  const regional = isDocumentRecord(captured) && Array.isArray(captured.assets) && captured.assets.some(hasRegionalPintaReference)
+  const regionalMaterials = regional
+    ? await (await import('../core/pintaRegionalProjectAdmission')).admitRegionalProjectAssets(captured.assets, signal)
+    : undefined
+  signal?.throwIfAborted()
+  const project = await refinePythonProjectDocument(captured, { regionalMaterials })
+  signal?.throwIfAborted()
+  return { project, regionalMaterials }
 }

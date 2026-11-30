@@ -1,12 +1,10 @@
 import { sha256Hex } from '@sistemazero/core/creations'
-import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { pythonExternalDependenciesIssue } from '@sistemazero/core/studio/python-dependency-policy'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { STUDIO_PYTHON_MATERIAL_LIMITS } from '@sistemazero/core/studio/python-material-policy'
 import { digestAssetBytes } from '../../core/assetBinary'
 import type { PintaRegionalProjectAdmissions } from '../../core/pintaRegionalProjectAdmission'
 import {
-  hasRegionalPintaReference,
   PRIVATE_REGIONAL_PROJECT,
   type PrivateRegionalProjectReadOptions,
   UNSUPPORTED_PINTA_REGION,
@@ -18,7 +16,7 @@ import { isRegionalProjectScope } from '../../state/projectStorageRuntime'
 import {
   type PythonProjectDocument,
   pythonFilesToTree,
-  refinePythonProjectDocument,
+  preparePythonProjectMaterials,
 } from '../../state/pythonProjectValidation'
 import type { PythonExecutionSnapshot } from './protocol'
 
@@ -40,30 +38,14 @@ export async function preparePythonExecutionSnapshot(
   raw: unknown,
   options: PrivateRegionalProjectReadOptions & { signal?: AbortSignal } = {},
 ): Promise<PythonExecutionSnapshot> {
-  if (
-    !isDocumentRecord(raw) ||
-    !Array.isArray(raw.assets) ||
-    !raw.assets.some(hasRegionalPintaReference)
-  )
-    return snapshotFromDocument(await refinePythonProjectDocument(raw))
-
   const scope = options[PRIVATE_REGIONAL_PROJECT]
   if (scope && !isRegionalProjectScope(scope)) throw new Error(UNSUPPORTED_PINTA_REGION)
   const { signal } = options
-  const lifetime =
-    signal && scope?.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope?.signal)
-  lifetime?.throwIfAborted()
-  const captured = copyStudioProjectJson(raw)
-  if (!isDocumentRecord(captured)) throw new Error('O projeto Python é inválido.')
-  // This shared reader also runs on the server for immutable publication/review.
-  // Admission checks each complete, bounded PNG stream without a graphics allocation.
-  // Runtime authorization and local storage identity are separate obligations.
-  const { admitRegionalProjectAssets } = await import('../../core/pintaRegionalProjectAdmission')
-  const regionalMaterials = await admitRegionalProjectAssets(captured.assets, lifetime)
-  const project = await refinePythonProjectDocument(captured, { regionalMaterials })
+  const lifetime = signal && scope?.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope?.signal)
+  const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, { signal: lifetime })
   const snapshot = await snapshotFromDocument(project, regionalMaterials)
   lifetime?.throwIfAborted()
-  snapshotsWithPintaScenes.add(snapshot)
+  if (regionalMaterials) snapshotsWithPintaScenes.add(snapshot)
   return snapshot
 }
 
