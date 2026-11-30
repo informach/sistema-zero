@@ -1,5 +1,6 @@
 /** A frozen lesson drawing. This reference is server-built, never an authorization by itself. */
 import { z } from 'zod'
+import { type GallerySubmission, isGallerySubmission } from './gallery-delivery'
 
 const uuid = z.uuid()
 const source = z.strictObject({
@@ -81,4 +82,10 @@ export function pintaLessonDeliveryForOwner(
     )
     ? parsed.data
     : null
+}
+
+/** One retention/idempotency protocol; a document lesson is still not a gallery-selection block. */
+export type LessonCopySnapshot = GallerySubmission | PintaLessonDelivery
+export function isLessonCopySnapshot(raw: unknown): raw is LessonCopySnapshot {
+  return isGallerySubmission(raw) || isPintaLessonDelivery(raw)
 }

@@ -1850,7 +1850,7 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
       const key = `${submission.userId}:${submission.blockId}:${options.galleryRequestId}`
       if (this.galleryRequests.has(key)) {
         if (
-          isGallerySubmission(existing?.project) &&
+          isLessonCopySnapshot(existing?.project) &&
           existing.project.requestId === options.galleryRequestId
         )
           return { duplicateGallery: true, receipt: gallerySubmissionReceipt(existing) }
@@ -3916,6 +3916,6 @@ export class FakeCatalogGateway implements CatalogGateway {
   }
 }
 
-import { isGallerySubmission } from '@sistemazero/core/learning'
+import { isLessonCopySnapshot } from '@sistemazero/core/learning'
 import { gallerySubmissionReceipt } from '../../src/domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'

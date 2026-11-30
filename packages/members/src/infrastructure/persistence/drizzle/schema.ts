@@ -2462,7 +2462,7 @@ export const galleryCopyAttempts = members.table(
     userId: uuid('user_id').notNull(),
     blockId: uuid('block_id').notNull(),
     snapshot: jsonb('snapshot')
-      .$type<import('@sistemazero/core/learning').GallerySubmission>()
+      .$type<import('@sistemazero/core/learning').LessonCopySnapshot>()
       .notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
