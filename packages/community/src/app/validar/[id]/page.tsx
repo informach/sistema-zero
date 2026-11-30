@@ -101,7 +101,7 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                 </div>
                 <dl className="m-0 flex flex-wrap justify-between gap-x-8 gap-y-3 border-(--linha-escura) border-t pt-5 text-(--texto-claro-2)">
                   <div className="flex flex-col">
-                    <dt className="text-xs">Emitido pelo Sistema Zero em</dt>
+                    <dt className="text-xs">Emitido em</dt>
                     <dd className="m-0 font-bold text-white">{formatDate(v.issuedAt)}</dd>
                   </div>
                   {formatWorkloadHours(v.workloadHours) ? (

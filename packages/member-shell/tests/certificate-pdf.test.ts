@@ -296,6 +296,34 @@ describe('carga horária, empresa e ministrante (v3)', () => {
     expect(texto).toContain(hex('CNPJ 43.588.758/0001-03'))
   })
 
+  test('formação longa encolhe até caber na coluna e sai inteira (full review)', async () => {
+    const { fitCaptionSize } = await import('../src/server/certificate-pdf')
+    const { PDFDocument: Doc, StandardFonts } = await import('@cantoo/pdf-lib')
+    const font = await (await Doc.create()).embedFont(StandardFonts.Helvetica)
+    // A régua do core aceita até 60 caracteres por linha (mais o "Ministrante · " na frente).
+    const longa = `Ministrante · ${'Especialista em Análise do Comportamento Aplicada pela PUC'.padEnd(60, '.')}`
+    const size = fitCaptionSize(font, longa, 7.5, 232)
+    expect(size).toBeLessThan(7.5)
+    expect(font.widthOfTextAtSize(longa, size)).toBeLessThanOrEqual(232)
+    // Linha curta fica no tamanho de sempre.
+    expect(fitCaptionSize(font, 'CRP-04/19096', 7.5, 232)).toBe(7.5)
+
+    const texto = await comImagemBase(
+      {
+        signatures: [
+          SIGNATURES[0],
+          {
+            name: 'Vivianne',
+            role: 'instructor',
+            credentials: longa.replace('Ministrante · ', ''),
+          },
+        ],
+      },
+      2,
+    )
+    expect(texto).toContain(hex('Especialista em An'))
+  })
+
   test('a frase do curso em pedaços: o nome do curso em negrito, a frase inteira sem ele', async () => {
     const { coursePhraseParts, completionLine } = await import('../src/server/certificate-pdf')
     expect(coursePhraseParts('concluiu o curso Lógica', 'Lógica')).toEqual([

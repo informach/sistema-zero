@@ -16,16 +16,24 @@ textos no core (`@sistemazero/core/course/certificate`).
   da dona: os antigos também passam a mostrar). `CertificateRecord.workloadHours` é o valor resolvido;
   o falso em memória imita o join pela função do construtor (ligada em `tests/helpers.ts`).
 - **Assinaturas:** `CertificateSignature.role?: 'company' | 'instructor'` e `credentials?` (até 2 linhas,
-  200 caracteres; `assertBlockCoherent` recusa 3 linhas). Declarados no `CertificateSignatureSchema` (sem
+  200 caracteres e 60 por linha; `assertBlockCoherent` recusa o resto). Declarados no `CertificateSignatureSchema` (sem
   isso o Elysia descartaria). Sem `role` = só o nome, como sempre.
 - **Validação pública:** `CertificateValidationView.workloadHours` e `instructor: {name, credentials[]} | null`,
   lido da config VIVA do bloco de certificado do curso (`CourseRepository.findPublishedCertificateBlock`,
   a primeira aula publicada com o bloco), pela assinatura com `role: 'instructor'`. Views do aluno e do
   Admin (`CertificateView`, `MemberCertificateView`) ganharam `workloadHours`.
+- **O PDF e a validação seguem a config VIVA do bloco** (decisão da dona no full review, 30/11/2026): editar o
+  ministrante ou as assinaturas muda também os certificados já emitidos. A carga gravada na emissão não muda.
+- ⚠️ **Promover curso para a produção só DEPOIS do deploy deste members na produção.** O
+  `PublicationSourceSchema` é `z.strictObject`: a produção antiga recusa a fonte inteira por causa do
+  `course.workloadHours` que a staging nova manda.
+- Formação: até 2 linhas, 200 caracteres e 60 por linha (`signatureCredentialsIssue` do core).
 - Testes: `tests/integration/course-workload.test.ts`, o fim de `tests/integration/certificate.test.ts`,
   `tests/integration/certificate-manifest-import.test.ts` (papel e formação até a publicação) e, no
-  Postgres, `tests/db/journey-readiness.test.ts` ("a carga horária passa pelo SQL"). DDLs à mão de
-  `tests/db/*` ganharam `workload_hours`.
+  Postgres, `tests/db/journey-readiness.test.ts` ("a carga horária passa pelo SQL") e
+  `tests/db/certificate-workload.test.ts` (o `left join` nas três leituras: segue o curso sem valor
+  gravado, não segue com valor gravado, curso apagado = sem carga; rodado num Postgres 16 descartável em
+  30/11/2026). DDLs à mão de `tests/db/*` ganharam `workload_hours`.
 
 ## Fase 1: janela da autoridade parental na persistência (em integração)
 
