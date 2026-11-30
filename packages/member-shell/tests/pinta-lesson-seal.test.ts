@@ -18,7 +18,8 @@ import type { PintaCausalStorage } from '../src/server/pinta-causal-proof'
 mock.module('server-only', () => ({}))
 const { sealPintaLessonDraft } = await import('../src/server/pinta-lesson-seal')
 const { sealPintaLessonModel } = await import('../src/server/pinta-lesson-model-seal')
-const { PINTA_LESSON_MODEL_PROTOCOL, pintaLessonModelKey, pintaLessonModelUploadKey } = await import('@sistemazero/core/learning/pinta-lesson-model')
+const { PINTA_LESSON_MODEL_PROTOCOL, pintaLessonModelKey, pintaLessonModelUploadKey } =
+  await import('@sistemazero/core/learning/pinta-lesson-model')
 async function fixture() {
   const { map, sheet, book } = await automapFixture(),
     region = prepareMapRegions(map)
@@ -186,16 +187,20 @@ test('cancelar uma criação condicional não devolve uma prova tardia', async (
   }
 })
 
-
 async function modelFixture() {
   const f = await fixture()
   const ticket = {
-    protocol: PINTA_LESSON_MODEL_PROTOCOL, userId: f.ticket.userId, lessonId: randomUUID(), requestId: randomUUID(),
-    bytes: f.gzip.length, sha256: createHash('sha256').update(f.gzip).digest('hex'),
+    protocol: PINTA_LESSON_MODEL_PROTOCOL,
+    userId: f.ticket.userId,
+    lessonId: randomUUID(),
+    requestId: randomUUID(),
+    bytes: f.gzip.length,
+    sha256: createHash('sha256').update(f.gzip).digest('hex'),
     root: { id: f.rootId, name: f.ticket.name, kind: f.ticket.kind },
     contentFingerprint: f.ticket.contentFingerprint,
   }
-  const staged = pintaLessonModelUploadKey(ticket.userId, ticket.lessonId, ticket.requestId), final = pintaLessonModelKey(ticket.sha256)
+  const staged = pintaLessonModelUploadKey(ticket.userId, ticket.lessonId, ticket.requestId),
+    final = pintaLessonModelKey(ticket.sha256)
   f.files.delete(f.staged)
   f.files.set(staged, f.gzip)
   const seal = () => sealPintaLessonModel(f.storage, ticket, AbortSignal.timeout(2000))
@@ -203,10 +208,18 @@ async function modelFixture() {
 }
 
 test('modelo regional inteiro é privado didático, idempotente sem temporário e fora da conta pessoal', async () => {
-  const f = await modelFixture(), model = await f.seal()
-  expect(model).toMatchObject({ kind: 'pinta-lesson-model', version: 1, formatVersion: 8,
-    sha256: f.ticket.sha256, bytes: f.gzip.length, root: f.ticket.root, contentFingerprint: f.ticket.contentFingerprint,
-    storageRef: 'r2priv:' + f.final })
+  const f = await modelFixture(),
+    model = await f.seal()
+  expect(model).toMatchObject({
+    kind: 'pinta-lesson-model',
+    version: 1,
+    formatVersion: 8,
+    sha256: f.ticket.sha256,
+    bytes: f.gzip.length,
+    root: f.ticket.root,
+    contentFingerprint: f.ticket.contentFingerprint,
+    storageRef: 'r2priv:' + f.final,
+  })
   expect(f.files.get(f.final)).toEqual(f.gzip)
   expect(model.storageRef).not.toContain(f.ticket.userId)
   expect(JSON.stringify(model)).not.toContain('https:')
@@ -229,31 +242,46 @@ test('modelo não aceita raiz, hash, tamanho ou impressão declarados sem a prov
       corrupted[corrupted.length - 1] = corrupted[corrupted.length - 1]! ^ 1
       f.files.set(f.staged, corrupted)
     }
-    const ticket = issue === 'arbitrary-key' ? { ...f.ticket, storageRef: 'creations/private.gz' } : f.ticket
-    await expect(sealPintaLessonModel(f.storage, ticket, AbortSignal.timeout(2000))).rejects.toThrow('O desenho foi mantido')
+    const ticket =
+      issue === 'arbitrary-key' ? { ...f.ticket, storageRef: 'creations/private.gz' } : f.ticket
+    await expect(
+      sealPintaLessonModel(f.storage, ticket, AbortSignal.timeout(2000)),
+    ).rejects.toThrow('O desenho foi mantido')
     expect(f.created).toEqual([])
     expect(f.files.has(f.final)).toBe(false)
   }
 })
 
 test('duas confirmações do modelo convergem e não substituem um vencedor incompatível', async () => {
-  const f = await modelFixture(), pair = await Promise.all([f.seal(), f.seal()])
+  const f = await modelFixture(),
+    pair = await Promise.all([f.seal(), f.seal()])
   expect(pair[0]).toEqual(pair[1])
   expect(f.files.get(f.final)).toEqual(f.gzip)
-  const g = await modelFixture(), other = gzipSync('{}')
-  g.setBeforeCreate(async () => { g.files.set(g.final, other) })
+  const g = await modelFixture(),
+    other = gzipSync('{}')
+  g.setBeforeCreate(async () => {
+    g.files.set(g.final, other)
+  })
   await expect(g.seal()).rejects.toThrow('O desenho foi mantido')
   expect(g.files.get(g.final)).toEqual(other)
 })
 
 test('cancelar a confirmação do modelo nunca devolve referência tardia', async () => {
-  const f = await modelFixture(), controller = new AbortController()
-  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
-  f.setBeforeCreate(async () => { entered.resolve(); await release.promise })
+  const f = await modelFixture(),
+    controller = new AbortController()
+  const entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>()
+  f.setBeforeCreate(async () => {
+    entered.resolve()
+    await release.promise
+  })
   const pending = sealPintaLessonModel(f.storage, f.ticket, controller.signal)
   try {
     await entered.promise
     controller.abort(new Error('model-withdrawn'))
     await expect(pending).rejects.toThrow('model-withdrawn')
-  } finally { release.resolve(); await pending.catch(() => {}) }
+  } finally {
+    release.resolve()
+    await pending.catch(() => {})
+  }
 })

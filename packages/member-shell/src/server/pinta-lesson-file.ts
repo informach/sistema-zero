@@ -1,6 +1,10 @@
 import 'server-only'
 import { awaitWithSignal } from '@sistemazero/core/http'
-import { MAX_PINTA_LESSON_DOCUMENT_BYTES, pintaLessonDocumentFingerprint, readPintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
+import {
+  MAX_PINTA_LESSON_DOCUMENT_BYTES,
+  pintaLessonDocumentFingerprint,
+  readPintaLessonDocument,
+} from '@sistemazero/pinta/assets/lesson'
 import { CREATION_BLOB_CONTENT_TYPE } from './creation-download'
 import { readVerifiedCreationGzip } from './pinta-causal-content'
 import type { PintaCausalStorage } from './pinta-causal-proof'
@@ -21,15 +25,29 @@ export async function readVerifiedPintaLessonGzip(
   signal: AbortSignal,
 ) {
   const owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, signal)
-  const verified = await owned(() => readVerifiedCreationGzip(blob, { bytes: expected.bytes }, {
-    compressedBytes: 40 * 1024 * 1024, jsonBytes: MAX_PINTA_LESSON_DOCUMENT_BYTES,
-  }, signal))
+  const verified = await owned(() =>
+    readVerifiedCreationGzip(
+      blob,
+      { bytes: expected.bytes },
+      {
+        compressedBytes: 40 * 1024 * 1024,
+        jsonBytes: MAX_PINTA_LESSON_DOCUMENT_BYTES,
+      },
+      signal,
+    ),
+  )
   const document = await owned(() => readPintaLessonDocument(verified.text))
-  if (!document.ok || document.root.name !== expected.name || document.root.kind !== expected.kind ||
+  if (
+    !document.ok ||
+    document.root.name !== expected.name ||
+    document.root.kind !== expected.kind ||
     (expected.rootId !== undefined && document.root.id !== expected.rootId) ||
-    (expected.sha256 !== undefined && verified.sha256 !== expected.sha256)) throw Error('Invalid complete lesson file')
+    (expected.sha256 !== undefined && verified.sha256 !== expected.sha256)
+  )
+    throw Error('Invalid complete lesson file')
   const fingerprint = await owned(() => pintaLessonDocumentFingerprint(document))
-  if (!fingerprint || fingerprint !== expected.contentFingerprint) throw Error('Changed complete lesson file')
+  if (!fingerprint || fingerprint !== expected.contentFingerprint)
+    throw Error('Changed complete lesson file')
   return { ...verified, document, fingerprint }
 }
 
@@ -46,9 +64,12 @@ export async function sealVerifiedPintaLessonFile(
   const read = async (key: string) => {
     signal.throwIfAborted()
     const pending = storage.open(key, signal)
-    void pending.then(blob => {
-      if (signal.aborted && blob) void blob.body.cancel(signal.reason).catch(() => {})
-    }, () => {})
+    void pending.then(
+      (blob) => {
+        if (signal.aborted && blob) void blob.body.cancel(signal.reason).catch(() => {})
+      },
+      () => {},
+    )
     const blob = await owned(() => pending)
     return blob ? readVerifiedPintaLessonGzip(blob, expected, signal) : null
   }
@@ -58,11 +79,18 @@ export async function sealVerifiedPintaLessonFile(
     if (!winner) {
       const staged = await read(keys.staged)
       if (!staged) throw Error('Missing complete lesson file')
-      const created = await owned(() => storage.create({ key: keys.final, body: staged.gzip, contentType: CREATION_BLOB_CONTENT_TYPE }, signal))
+      const created = await owned(() =>
+        storage.create(
+          { key: keys.final, body: staged.gzip, contentType: CREATION_BLOB_CONTENT_TYPE },
+          signal,
+        ),
+      )
       winner = created ? staged : await read(keys.final)
       if (!winner) throw Error('Missing immutable lesson winner')
     }
     signal.throwIfAborted()
     return winner
-  } finally { lifetime.abort() }
+  } finally {
+    lifetime.abort()
+  }
 }

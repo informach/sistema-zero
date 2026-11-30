@@ -45,3 +45,5 @@ A integração dos materiais JavaScript/Python é uma etapa própria ainda abert
 Estado: plano de implementação; etapa 1 iniciada em paralelo à rodada final dos leitores. Sem ativação, sem publicação de conteúdo e sem novo segredo provisionado.
 
 Implementação inicial da etapa 1 pronta para o workflow: contrato estrito, um único leitor/selador compartilhado, quatro provas do modelo no fixture regional existente e três provas puras. Ainda não qualificada. A próxima integração deve entrar pela mesma fila/CAS de rascunhos do editor: anexar o modelo altera somente initialAsset, sem regravar controles capturados antes de um upload demorado.
+
+Primeira rodada bc8c13d5f / 46364076730: seis contratos de referência e 20 provas de selagem/gzip aprovados, incluindo o modelo regional e os leitores anteriores. Os cinco tipos passaram. Formatação exata do runner aplicada. A etapa seguinte extrai o leitor gzip canônico para core/http/gzip-file, mantendo os exports históricos no MemberShell, e acrescenta PintaLessonModelSourceService com quatro provas HTTP reais no fixture existente. Ainda não há rota de upload/vínculo, variável nova provisionada ou liberação de autoria.
