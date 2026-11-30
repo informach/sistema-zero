@@ -711,6 +711,15 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
 
   async save(subscription: SubscriptionAggregate): Promise<void> {
     const existing = this.byId.get(subscription.id)
+    if (
+      !existing &&
+      [...this.byId.values()].some(
+        (stored) =>
+          stored.consumerId === subscription.consumerId &&
+          stored.idempotencyKey === subscription.idempotencyKey,
+      )
+    )
+      throw new Error('Duplicate subscription idempotency key')
     if (existing && existing.version !== subscription.version) {
       throw new ConcurrencyConflictError(subscription.id)
     }

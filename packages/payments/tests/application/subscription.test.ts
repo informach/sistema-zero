@@ -80,6 +80,33 @@ describe('CreateSubscriptionService', () => {
     gateway = new FakePixGateway()
   })
 
+  test('normal subscription already has a durable execution before the provider call', async () => {
+    const observations: unknown[] = []
+    const create = gateway.createCardSubscription.bind(gateway)
+    gateway.createCardSubscription = async (input) => {
+      const stored = await subscriptions.findById(input.subscriptionId)
+      observations.push({ status: stored?.status, creation: stored?.providerCreation?.state })
+      return create(input)
+    }
+    await buildService({ subscriptions, payments, planRegistry, gateway }).execute(baseCommand)
+    expect(observations).toEqual([{ status: 'PENDING', creation: 'EXECUTING' }])
+  })
+
+  test('a lost subscription response cannot create another subscription after the HTTP lease expires', async () => {
+    const idempotency = new InMemoryIdempotencyStore()
+    const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
+    const create = gateway.createCardSubscription.bind(gateway)
+    gateway.createCardSubscription = async (input) => {
+      await create(input)
+      throw new Error('Controlled lost subscription response')
+    }
+    await service.execute(baseCommand).catch(() => {})
+    idempotency.clockSkewMs = 121_000
+    await service.execute(baseCommand).catch(() => {})
+    expect(gateway.subscriptionCreatedCount).toBe(1)
+    expect(subscriptions.byId.size).toBe(1)
+  })
+
   test('review009: consumer não injeta operação na assinatura antes de qualquer efeito', async () => {
     const service = buildService({ subscriptions, payments, planRegistry, gateway })
     await expect(
@@ -225,23 +252,80 @@ describe('CreateSubscriptionService', () => {
     ).rejects.toBeInstanceOf(IdempotencyInFlightError)
   })
 
-  test('falha após plano externo deixa IN_FLIGHT; retry imediato não cria 2ª assinatura', async () => {
+  test('falha após plano externo conserva a assinatura incerta sem reenviar após a limpeza HTTP', async () => {
     const idempotency = new InMemoryIdempotencyStore()
     const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
 
     gateway.failSubscriptionCreate = true
-    await expect(service.execute(baseCommand)).rejects.toThrow(
-      'falha simulada na criação da assinatura',
-    )
+    const original = await service.execute(baseCommand)
+    expect(original.status).toBe('PENDING')
     expect(gateway.planCreatedCount).toBe(1)
 
     gateway.failSubscriptionCreate = false
-    await expect(service.execute(baseCommand)).rejects.toBeInstanceOf(IdempotencyInFlightError)
+    expect((await service.execute(baseCommand)).id).toBe(original.id)
     expect(gateway.subscriptionCreatedCount).toBe(0)
 
-    idempotency.clockSkewMs = 121_000
+    idempotency.clockSkewMs = 3_601_000
+    await idempotency.cleanupExpired()
     const view = await service.execute(baseCommand)
-    expect(view.status).toBe('ACTIVE')
+    expect(view.id).toBe(original.id)
+    expect(view.status).toBe('PENDING')
+    expect(gateway.subscriptionCreatedCount).toBe(0)
+    expect((await subscriptions.findById(view.id))?.providerCreation?.state).toBe('UNKNOWN')
+  })
+
+  test('normal subscription hash survives reservation cleanup and cannot silently reuse another body', async () => {
+    const idempotency = new InMemoryIdempotencyStore()
+    const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
+    const original = await service.execute(baseCommand)
+    idempotency.clockSkewMs = 3_601_000
+    await idempotency.cleanupExpired()
+    await expect(
+      service.execute({ ...baseCommand, requestHash: 'changed', amountInCents: 2000 }),
+    ).rejects.toBeInstanceOf(IdempotencyConflictError)
+    expect(gateway.subscriptionCreatedCount).toBe(1)
+    expect((await subscriptions.findById(original.id))?.amount.amountInCents).toBe(1000n)
+  })
+
+  test('a normal draft saved before interruption resumes its original identity', async () => {
+    const idempotency = new InMemoryIdempotencyStore()
+    const service = buildService({ subscriptions, payments, planRegistry, gateway, idempotency })
+    const save = subscriptions.save.bind(subscriptions)
+    let failed = false
+    subscriptions.save = async (value) => {
+      await save(value)
+      if (!failed) {
+        failed = true
+        throw new Error('Controlled after draft')
+      }
+    }
+    await expect(service.execute(baseCommand)).rejects.toThrow('Controlled after draft')
+    const prepared = [...subscriptions.byId.values()][0]
+    if (!prepared) throw new Error('Missing prepared subscription')
+    expect(prepared.providerCreation?.state).toBe('PREPARED')
+    expect(gateway.subscriptionCreatedCount).toBe(0)
+    const resumed = await service.execute(baseCommand)
+    expect(resumed.id).toBe(prepared.id)
+    expect(gateway.subscriptionCreatedCount).toBe(1)
+    expect(gateway.planCreatedCount).toBe(1)
+  })
+
+  test('a late normal creation response preserves a concurrently cancelled subscription', async () => {
+    const service = buildService({ subscriptions, payments, planRegistry, gateway })
+    const create = gateway.createCardSubscription.bind(gateway)
+    gateway.createCardSubscription = async (input) => {
+      const result = await create(input)
+      const stored = await subscriptions.findById(input.subscriptionId)
+      if (!stored) throw new Error('Missing subscription during callback')
+      stored.registerProviderSubscription(result.providerSubscriptionId)
+      stored.activate()
+      stored.cancel()
+      await subscriptions.save(stored)
+      return result
+    }
+    const view = await service.execute(baseCommand)
+    expect(view.status).toBe('CANCELED')
+    expect((await subscriptions.findById(view.id))?.status).toBe('CANCELED')
     expect(gateway.subscriptionCreatedCount).toBe(1)
   })
 })

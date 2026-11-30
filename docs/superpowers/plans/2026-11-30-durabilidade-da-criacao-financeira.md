@@ -112,8 +112,8 @@ expect((await repo.findById(id))?.providerCreation?.state).toBe('UNKNOWN')
 
 **Contrato:** assinatura normal usa o mesmo registro permanente antes do `createCardSubscription`. Fluxos promocionais/crédito mantêm suas reservas, sem disparar novamente ativação ou primeira cobrança. O retorno autenticado de detalhes pode associar `custom_id` ao ID local apenas depois de verificar provedor, identidade, consumidor persistido, moeda/valor e tipo. Payload externo não concede pagamento ou período.
 
-- [ ] Testar resposta perdida na assinatura, expiração, conflito de hash, preservação dos fluxos promocional/crédito e child/ledger original.
-- [ ] Aplicar preparação/CAS/UNKNOWN no caminho normal e retomar somente PREPARED do mesmo pedido. Recusar recriação de assinatura incerta.
+- [x] Testar resposta perdida na assinatura, expiração, conflito de hash, preservação dos fluxos promocional/crédito e child/ledger original.
+- [x] Aplicar preparação/CAS/UNKNOWN no caminho normal e retomar somente PREPARED do mesmo pedido. Recusar recriação de assinatura incerta.
 - [ ] Estender parser de detalhes/notificação somente com campos documentados. Testar ID local diferente, valor diferente, metadados ausentes, detalhes indisponíveis e evento repetido. Sem associação inequívoca, manter conferência e retry de leitura, nunca novo POST.
 - [ ] Expor estado de criação no diagnóstico administrativo existente, sem contato/token e sem botão de repetir cobrança incerta. Revisar, testar e comitar.
 

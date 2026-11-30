@@ -35,14 +35,15 @@ export interface CreateSubscriptionConfig {
 /**
  * Caso de uso: cria uma assinatura de cartão de forma idempotente. A Efí gerencia
  * a recorrência (cobra o cartão guardado a cada ciclo). Fluxo: reusa/cria o plano →
- * cria a assinatura na Efí (síncrono — o `payment_token` é de vida curta) →
- * persiste o agregado; se a resposta expõe a 1ª cobrança, cria o pagamento-ciclo.
+ * persiste a permissão antes de criar a assinatura na Efí (síncrono, token de vida
+ * curta). Se a resposta expõe a 1ª cobrança, cria o pagamento-ciclo.
  * Os ciclos seguintes são criados pelo handler de notificação.
  */
 interface CreationEffects {
   committed: boolean
   moneyStarted: boolean
   credit: PlanChangeCreditClaim | null
+  executionId?: string
 }
 
 export class CreateSubscriptionService {
@@ -61,6 +62,7 @@ export class CreateSubscriptionService {
   }
 
   async execute(command: CreateSubscriptionCommand): Promise<SubscriptionView> {
+    command = structuredClone(command)
     assertRefundMetadataNotSupplied(command.metadata)
     readPurchaseContractReference(command.metadata)
     const reservation = await this.idempotency.reserve({
@@ -82,10 +84,8 @@ export class CreateSubscriptionService {
     }
 
     const { reservationId } = reservation
-    // Efeito colateral irreversível: criar plano/assinatura na Efí é NÃO idempotente.
-    // Em falha após o efeito, tentamos recuperar o objeto gravado e concluir a
-    // idempotência; sem recuperação, mantemos a reserva IN_FLIGHT até o TTL para
-    // bloquear retries imediatos que poderiam criar uma segunda assinatura.
+    // The temporary HTTP reservation is separate from the permanent dispatch fence.
+    // Plan creation does not charge money; normal subscription creation first persists its identity.
     const sideEffects: CreationEffects = { committed: false, moneyStarted: false, credit: null }
     try {
       const view = await this.process(command, sideEffects)
@@ -99,6 +99,10 @@ export class CreateSubscriptionService {
       })
       return view
     } catch (error) {
+      if (error instanceof IdempotencyConflictError) {
+        await this.idempotency.release(command.consumerId, command.idempotencyKey, reservationId)
+        throw error
+      }
       if (sideEffects.credit && !sideEffects.moneyStarted) {
         await this.credits.releaseUnstarted(sideEffects.credit)
         await this.credits.closeUnstartedTarget(sideEffects.credit)
@@ -108,12 +112,34 @@ export class CreateSubscriptionService {
       }
       if (sideEffects.credit) await this.credits.observe(sideEffects.credit, false, null)
       if (sideEffects.committed) {
-        const recovered = await this.subscriptions.findByIdempotencyKey(
+        let recovered = await this.subscriptions.findByIdempotencyKey(
           command.consumerId,
           command.idempotencyKey,
         )
 
         if (recovered) {
+          const creation = recovered.providerCreation
+          if (creation && creation.requestHash !== command.requestHash)
+            throw new IdempotencyConflictError()
+          if (creation?.state === 'PREPARED') {
+            await this.idempotency.release(
+              command.consumerId,
+              command.idempotencyKey,
+              reservationId,
+            )
+            throw error
+          }
+          if (creation?.state === 'EXECUTING' && creation.executionId === sideEffects.executionId) {
+            try {
+              recovered.markProviderCreationUnknown()
+              await this.subscriptions.save(recovered)
+            } catch {
+              this.logger.warn('subscription.creation_uncertainty_not_saved', {
+                subscriptionId: recovered.id,
+              })
+            }
+            recovered = await this.requiredSubscription(recovered.id)
+          }
           const view =
             recovered.firstChargePricing && this.firstChargeSetup
               ? await this.firstChargeSetup.view(recovered)
@@ -139,7 +165,7 @@ export class CreateSubscriptionService {
         this.logger.error('subscription.failed_after_side_effect_no_recovery', {
           consumerId: command.consumerId,
           idempotencyKey: command.idempotencyKey,
-          error: error instanceof Error ? error.message : String(error),
+          errorName: error instanceof Error ? error.name : 'UnknownError',
         })
       } else {
         await this.idempotency.release(command.consumerId, command.idempotencyKey, reservationId)
@@ -153,6 +179,22 @@ export class CreateSubscriptionService {
     command: CreateSubscriptionCommand,
     sideEffects: CreationEffects,
   ): Promise<SubscriptionView> {
+    const previous = await this.subscriptions.findByIdempotencyKey(
+      command.consumerId,
+      command.idempotencyKey,
+    )
+    if (
+      previous &&
+      (previous.providerCreation ||
+        (command.firstChargeAmountInCents === undefined && !command.planChangeCredit))
+    ) {
+      sideEffects.committed = true
+      const creation = previous.providerCreation
+      if (!creation || creation.requestHash !== command.requestHash)
+        throw new IdempotencyConflictError()
+      if (creation.state !== 'PREPARED' || previous.status !== 'PENDING')
+        return toSubscriptionView(previous)
+    }
     const amount = Money.fromCents(command.amountInCents)
     if (command.firstChargeAmountInCents !== undefined) {
       if (!this.firstChargeSetup)
@@ -194,7 +236,9 @@ export class CreateSubscriptionService {
     const repeats = command.repeats ?? null
 
     // Plano: reusa o mapeado p/ (intervalo, repetições) ou cria um novo na Efí.
-    let planId = await this.planRegistry.find(provider, command.intervalMonths, repeats)
+    let planId = previous?.providerCreation
+      ? previous.providerPlanId
+      : await this.planRegistry.find(provider, command.intervalMonths, repeats)
     if (!planId) {
       sideEffects.committed = true // criar um plano na Efí é efeito colateral (não idempotente)
       const created = await this.gateway.createPlan({
@@ -211,22 +255,24 @@ export class CreateSubscriptionService {
       })
     }
 
-    let subscription = SubscriptionAggregate.create({
-      id: credit?.targetSubscriptionId,
-      consumerId: command.consumerId,
-      amount,
-      card: { brand: command.card.brand, last4: command.card.last4 },
-      providerPlanId: planId,
-      intervalMonths: command.intervalMonths,
-      repeats,
-      idempotencyKey,
-      customer,
-      description: command.description,
-      metadata: credit
-        ? { ...command.metadata, planChangeCreditSource: credit.sourcePaymentId }
-        : command.metadata,
-      firstChargeAmountInCents: command.firstChargeAmountInCents,
-    })
+    let subscription = previous?.providerCreation
+      ? previous
+      : SubscriptionAggregate.create({
+          id: credit?.targetSubscriptionId,
+          consumerId: command.consumerId,
+          amount,
+          card: { brand: command.card.brand, last4: command.card.last4 },
+          providerPlanId: planId,
+          intervalMonths: command.intervalMonths,
+          repeats,
+          idempotencyKey,
+          customer,
+          description: command.description,
+          metadata: credit
+            ? { ...command.metadata, planChangeCreditSource: credit.sourcePaymentId }
+            : command.metadata,
+          firstChargeAmountInCents: command.firstChargeAmountInCents,
+        })
 
     if (credit) {
       const existing = await this.subscriptions.findById(credit.targetSubscriptionId)
@@ -281,6 +327,19 @@ export class CreateSubscriptionService {
         )
       return view
     }
+    // Promotional first-charge/credit flows above retain their own durable activation protocol.
+    if (!credit) {
+      if (subscription.isNew) {
+        subscription.prepareProviderCreation('SYNC', command.requestHash)
+        await this.subscriptions.save(subscription)
+        subscription = await this.requiredSubscription(subscription.id)
+      }
+      sideEffects.executionId = crypto.randomUUID()
+      subscription.startProviderCreation(sideEffects.executionId, new Date())
+      await this.subscriptions.save(subscription)
+      subscription = await this.requiredSubscription(subscription.id)
+    }
+    sideEffects.moneyStarted = true
     const created = await this.gateway.createCardSubscription({
       subscriptionId: subscription.id,
       planId,
@@ -298,6 +357,16 @@ export class CreateSubscriptionService {
       description: command.description,
     })
 
+    subscription = await this.requiredSubscription(subscription.id)
+    if (subscription.status !== 'PENDING') {
+      if (subscription.providerSubscriptionId !== created.providerSubscriptionId) {
+        this.logger.error('subscription.creation_response_identity_mismatch', {
+          subscriptionId: subscription.id,
+        })
+        throw new ValidationError('Resposta tardia diverge da assinatura atual')
+      }
+      return toSubscriptionView(subscription)
+    }
     subscription.registerProviderSubscription(created.providerSubscriptionId)
     if (created.status === 'ACTIVE') subscription.activate()
 
@@ -340,6 +409,12 @@ export class CreateSubscriptionService {
           }
         : null,
     )
+  }
+
+  private async requiredSubscription(id: string): Promise<SubscriptionAggregate> {
+    const subscription = await this.subscriptions.findById(id)
+    if (!subscription) throw new Error('Identidade financeira persistida não está disponível')
+    return subscription
   }
 }
 

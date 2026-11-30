@@ -4,7 +4,7 @@
 
 ## Reprodução e plano
 
-Dois testes controlados reproduziram ausência de pagamento local durante a chamada de criação e duas chamadas ao provedor depois de perder a resposta e expirar a reserva HTTP. O provedor é fake; isso não afirma duplicação observada em produção. Essas reproduções passaram após a ligação das etapas 3/4 abaixo. Assinatura normal e recuperação comprovada continuam pendentes.
+Dois testes controlados reproduziram ausência de pagamento local durante a chamada de criação e duas chamadas ao provedor depois de perder a resposta e expirar a reserva HTTP. O provedor é fake; isso não afirma duplicação observada em produção. Essas reproduções passaram após a ligação das etapas 3/4 abaixo. A assinatura normal também já foi ligada; recuperação comprovada e diagnóstico continuam pendentes.
 
 O [plano de correção](../../superpowers/plans/2026-11-30-durabilidade-da-criacao-financeira.md) separa estado, proteção SQL, caminhos síncronos, worker, assinatura/recuperação e revisão integrada.
 
@@ -49,3 +49,11 @@ Evidência desta integração: revisão final dos quatro arquivos de aplicação
 O teste antigo que esperava recriar depois de um erro/TTL foi corrigido para exigir a conservação da fonte incerta. A revisão síncrona ocorreu antes da ligação do worker; o checkpoint de código é conjunto para manter compatibilidade com a preparação ASYNC. Assinatura normal, associação comprovada por notificação e diagnóstico operacional continuam na etapa 5. MP-13 e as demais etapas do Multiplayer permanecem em andamento.
 
 Verificação dos consumidores deste checkpoint: 9.494 testes aprovados, 1.123 SQL opcionais pulados, 528.252 assertivas em 891 arquivos. Nenhuma falha. Os testes SQL específicos rodam separadamente em banco descartável; os skips gerais não são apresentados como conferência de banco.
+
+## Etapa 5, primeiro checkpoint revisado: assinatura normal
+
+Duas novas reproduções vermelhas confirmaram ausência de assinatura local no envio e repetição após perder a resposta/expirar a reserva. O caminho normal agora grava a permissão e o hash originais antes do one-step. Rascunho PREPARED retoma a própria identidade e o plano que já estava gravado; execução incerta não volta ao provedor. Conflito depois da limpeza HTTP permanece conflito. Resposta tardia relê e conserva cancelamento já confirmado.
+
+Os fluxos promocionais e de crédito mantêm seu protocolo anterior de preparação/ativação; não recebem uma segunda execução nem repetição do token. O fake conserva a mesma unicidade de assinatura do banco. O retorno continua respeitando o contrato existente: `firstPayment` é fornecido quando a resposta de criação o expõe, sem deduzir a primeira captura do último ciclo em consultas posteriores.
+
+Evidência: 550 testes da suíte de Payments, 264 SQL opcionais pulados, 1.725 assertivas; typecheck completo. Em banco descartável, 46 testes e 238 assertivas nos arquivos de criação, diário e atomicidade de outbox. Incluem perda de resposta da assinatura normal e confirmação do filho efetivo com ledger no snapshot financeiro. Não executam cobranças reais. Recuperação por dados comprovados do provedor e diagnóstico administrativo ainda estão pendentes nesta mesma etapa 5.

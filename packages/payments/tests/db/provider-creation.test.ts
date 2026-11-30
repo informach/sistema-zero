@@ -2,6 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import path from 'node:path'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import type { CreateSubscriptionCommand } from '../../src/application/create-subscription/create-subscription.command'
+import { CreateSubscriptionService } from '../../src/application/create-subscription/create-subscription.service'
 import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
@@ -21,6 +23,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { payments as paymentRows } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
+import { DrizzleSubscriptionPlanRegistry } from '../../src/infrastructure/persistence/drizzle/subscription-plan-registry.repository'
 import { ChargeCreationWorker } from '../../src/infrastructure/workers/charge-creation-worker'
 import { FakePixGateway, silentLogger } from '../fakes/in-memory'
 
@@ -483,5 +486,80 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect((await payments.findById(view.id))?.providerCreation?.executionId).toBe(
       unknown?.providerCreation?.executionId,
     )
+  })
+
+  function normalSubscription() {
+    const gateway = new FakePixGateway()
+    const idempotency = new DrizzleIdempotencyStore(conn.db)
+    const service = new CreateSubscriptionService(
+      subscriptions,
+      payments,
+      new DrizzleSubscriptionPlanRegistry(conn.db),
+      gateway,
+      idempotency,
+      { idempotencyTtlSeconds: 3600, idempotencyInFlightTtlSeconds: 120 },
+      silentLogger,
+    )
+    const command: CreateSubscriptionCommand = {
+      consumerId: 'funnel',
+      idempotencyKey: crypto.randomUUID(),
+      requestHash: 'original-subscription',
+      amountInCents: 9700,
+      intervalMonths: 1,
+      card: { token: 'transient-subscription-token', brand: 'visa', last4: '4242' },
+      customer: {
+        name: 'Controlled buyer',
+        email: 'buyer@example.invalid',
+        document: '52998224725',
+        phone: '11999998888',
+        birth: '1990-05-10',
+        address: {
+          street: 'Rua A',
+          number: '100',
+          neighborhood: 'Centro',
+          zipcode: '01001000',
+          city: 'São Paulo',
+          state: 'SP',
+        },
+      },
+    }
+    return { gateway, idempotency, service, command }
+  }
+
+  test('normal subscription lost response preserves one SQL source across idempotency cleanup', async () => {
+    const f = normalSubscription()
+    const create = f.gateway.createCardSubscription.bind(f.gateway)
+    const observations: unknown[] = []
+    f.gateway.createCardSubscription = async (input) => {
+      const current = await subscriptions.findById(input.subscriptionId)
+      observations.push({ status: current?.status, creation: current?.providerCreation?.state })
+      await create(input)
+      throw new Error('Controlled lost subscription response')
+    }
+    const first = await f.service.execute(f.command)
+    expect(observations).toEqual([{ status: 'PENDING', creation: 'EXECUTING' }])
+    expect((await subscriptions.findById(first.id))?.providerCreation?.state).toBe('UNKNOWN')
+    await conn.sql`update payments.idempotency_keys set expires_at = clock_timestamp() - interval '1 second'`
+    await f.idempotency.cleanupExpired()
+    expect((await f.service.execute(f.command)).id).toBe(first.id)
+    expect(f.gateway.subscriptionCreatedCount).toBe(1)
+    const [count] = await conn.sql`select count(*)::int n from payments.subscriptions`
+    expect(count?.n).toBe(1)
+  })
+
+  test('normal confirmed creation preserves the actual child and ledger in financial evidence', async () => {
+    const f = normalSubscription()
+    const view = await f.service.execute(f.command)
+    expect(view.status).toBe('ACTIVE')
+    expect(view.firstPayment?.status).toBe('PAID')
+    const stored = await subscriptions.findById(view.id)
+    expect(stored?.providerCreation?.state).toBe('CONFIRMED')
+    const observation = await new DrizzleFinancialSourceJournal(conn.db).observe(
+      { kind: 'subscription', id: view.id },
+      'funnel',
+    )
+    expect(observation.snapshot.facts.captures).toHaveLength(1)
+    expect(observation.snapshot.facts.captures[0]?.ledgerConfirmed).toBe(true)
+    expect(observation.snapshot.facts.captures[0]?.paymentId).toBe(view.firstPayment?.id)
   })
 })
