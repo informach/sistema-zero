@@ -97,7 +97,7 @@ const { createPintaModelAuthoringFixture } = (await import(
     ): Promise<Response>
   }
 }
-export const CRIANCA = '33333333-3333-3333-3333-333333333333'
+export const CRIANCA = '33333333-3333-4333-8333-333333333333'
 const models = createPintaModelAuthoringFixture()
 const token = 'ct03-art-slots-fixture-only'
 const storage = createArtSlotsStorage(CRIANCA, token, models.bytes)
