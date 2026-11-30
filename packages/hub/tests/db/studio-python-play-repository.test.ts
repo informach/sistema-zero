@@ -227,7 +227,11 @@ describe.skipIf(!available)('public Python game visibility in real Hub PostgreSQ
         const body = await request.json()
         return Response.json({
           profiles:
-            Array.isArray(body.ids) && body.ids.includes(kid.authorId)
+            typeof body === 'object' &&
+            body !== null &&
+            'ids' in body &&
+            Array.isArray(body.ids) &&
+            body.ids.includes(kid.authorId)
               ? [{ id: kid.authorId, ...publicIdentity }]
               : [],
         })
