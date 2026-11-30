@@ -14,6 +14,11 @@ export function studioMapSource(source: PintaWorkshopAsset): PintaWorkshopAsset 
   return source.kind === 'map-set' ? { ...source.map, id: source.id, name: source.name } : source
 }
 
+/** Same representation decision for gallery facts and the full-world export. */
+export function isRegionalStudioMapSource(asset: PintaWorkshopAsset): boolean {
+  return isWorkshopRegion(asset) || ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset))
+}
+
 export class StudioMapBundleError extends Error {
   constructor(readonly reason: 'asset-too-big' | 'sheet-too-big') {
     super(COPY.sendToStudio.tooBig)
@@ -36,11 +41,7 @@ export async function buildStudioMapBundle(
   const byId = new Map((closure?.assets ?? assets).map((a) => [a.id, pintaWorkshopBody(a)]))
   byId.set(source.id, pintaWorkshopBody(source))
   const regional =
-    (closure?.assets ?? [source]).some(
-      (asset) =>
-        isWorkshopRegion(asset) ||
-        ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset)),
-    ) ||
+    (closure?.assets ?? [source]).some(isRegionalStudioMapSource) ||
     (options.inlineLinkedWorld === true && (closure?.maps.length ?? 0) > 1)
   const targets = closure?.maps ?? [source]
   const prepared: Array<Omit<PintaExportedAsset, 'maps'>> = []

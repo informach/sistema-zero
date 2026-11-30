@@ -851,6 +851,7 @@ function LessonStudioBlockView({
         artOpening.slots = art.slots
         let tooBig = false
         const preparedArt = await prepareLessonArt(project, art.slots, {
+          namespace: artOpening.namespace,
           onTooBig: () => (tooBig = true),
           signal: admissionController.signal,
         })

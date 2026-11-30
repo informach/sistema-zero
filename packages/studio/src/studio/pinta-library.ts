@@ -86,6 +86,7 @@ export type StudioPintaImportResult =
 
 /** Um desenho copiado de fora (um jogo de exemplo) para a galeria do Pinta da criança. */
 export interface StudioPintaImportedDrawing {
+  regionalWorld?: true
   /** O id do documento no `.pinta.json` de origem. */
   sourceId: string
   /** O id do desenho na galeria do Pinta (vira o `libId personal:<id>`). */

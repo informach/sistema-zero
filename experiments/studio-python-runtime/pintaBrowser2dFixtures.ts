@@ -1,3 +1,4 @@
+import type { ProjectAsset } from '../../packages/studio/src/core/projectAssets'
 import { createCanvas } from '@napi-rs/canvas'
 import { nativeImageOf } from '../../packages/pinta/scripts/homologacao/generate'
 import { pngChunk } from '../../packages/pinta/src/export/pngText'
@@ -253,7 +254,7 @@ export async function pintaBrowser2dProject(name: string) {
   project.name = 'A Vila e a Floresta — navegador'
   project.installedExtensions = [{ ...extension, installedAt: project.createdAt }]
   project.python.entrypoint = 'main.py'
-  project.assets = pngs.map(({ png, width, height }, index) => {
+  const materialAssets = pngs.map(({ png, width, height }, index): ProjectAsset => {
     const id = ASSET_IDS[index]!
     return {
       id,
@@ -273,6 +274,6 @@ export async function pintaBrowser2dProject(name: string) {
   const source = isPgzero ? pgzero(supplied, folder) : raylib(supplied, folder)
   const composed = isPgzero ? pythonPintaPgzeroBrowser : pythonPintaRaylib2dBrowser
   project.tree = pythonFilesToTree({ 'main.py': supplied ? source : `${composed}\n${source}` })
-  project.assets = await bindRegionalFixtureAssets(project.assets)
+  project.assets = await bindRegionalFixtureAssets(materialAssets)
   return project
 }

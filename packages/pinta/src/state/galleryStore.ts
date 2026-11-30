@@ -31,7 +31,7 @@ import { findTemplate } from '../templates/catalog'
 import { isPintaAuthoredMap } from '../tiles/automapping/model'
 import { createProjectedMap } from '../tiles/projectedMap'
 import { createRegionWorld } from '../tiles/regionMap'
-import { cloneWithNewIds, planImport, uniqueName } from './importPlan'
+import { cloneWithNewIds, planImport, uniqueName, rebindImportedWorkshopBooks, rebindImportedWorldDoors } from './importPlan'
 import {
   createPintaPersistence,
   isPintaStorageBudgetError,
@@ -551,37 +551,19 @@ export function createGalleryStore(
       }
 
       const restoredPairs = plan.pairs
-      const restored = restoredPairs.map(({ restored: asset }) => asset)
+      const restored = rebindImportedWorldDoors(eligible, restoredPairs.map(({ restored: asset }) => asset), idMap, current)
+      if (!restored) {
+        set({ mutateError: COPY.editor.saveError })
+        return { added: 0, skipped: incoming.length }
+      }
+      restoredPairs.forEach((pair, index) => { pair.restored = restored[index]! })
       const booked = eligible.filter((asset) => copiedBook(asset) !== undefined)
       if (booked.length) {
         try {
-          const { rebindCopiedAutomapBook } = await import('../tiles/automapping/native')
-          const { attachWorkshopBook } = await import('../export/workshopDocument')
           if (skipped) throw Error(COPY.editor.saveError)
-          const byId = new Map(restored.map((asset, i) => [asset.id, i]))
-          for (const asset of booked) {
-            const id = idMap.get(asset.id),
-              i = id === undefined ? undefined : byId.get(id)
-            const copy = i === undefined ? undefined : restored[i]
-            const original = workshopBody(asset)
-            const book = copiedBook(asset)
-            if (i === undefined || !book || copy?.kind !== 'tilemap' || original.kind !== 'tilemap')
-              throw Error(COPY.editor.saveError)
-            const rebound = await rebindCopiedAutomapBook(
-              original,
-              copy,
-              book,
-              [...current, ...eligible],
-              [...current, ...restored],
-            )
-            if (!rebound) throw Error(COPY.editor.saveError)
-            if (isWorkshopProjectedMap(copy)) restored[i] = { ...copy, automapping: rebound }
-            else {
-              const bound = attachWorkshopBook(copy, rebound)
-              if (!bound) throw Error(COPY.editor.saveError)
-              restored[i] = bound
-            }
-          }
+          const bound = await rebindImportedWorkshopBooks(eligible, restored, idMap, current)
+          if (!bound) throw Error(COPY.editor.saveError)
+          restored.splice(0, restored.length, ...bound)
         } catch {
           set({ mutateError: COPY.editor.saveError })
           return { added: 0, skipped: incoming.length }

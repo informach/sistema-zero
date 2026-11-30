@@ -440,3 +440,23 @@ test('galeria pessoal identifica o conjunto regional e exporta sua raiz externa 
     scene: { id: group.id, cols: 3, rows: 2 },
   })
 })
+
+for (const set of [false, true]) test('mundo misto pessoal identifica raiz antiga e destino nativo ' + (set ? 'conjunto' : 'mapa'), async () => {
+  const { createWorkshopPintaPersistence } = await import('../state/workshopPersistence')
+  const { listGalleryForStudio } = await import('./studioLibrary')
+  const { prepareMapRegions } = await import('../tiles/regionMap')
+  const { admitPintaRegionalMaterial } = await import('../../../studio/src/core/pintaRegionalMaterial')
+  const { map, cabana, assets } = vilaEFloresta()
+  const converted = prepareMapRegions(cabana)
+  if (!converted.ok) throw Error(converted.reason)
+  const child = set ? { id: cabana.id, name: cabana.name, kind: 'map-set' as const, schema: 8 as const, createdAt: 1, updatedAt: 2, map: { ...converted.map, id: 'interior-do-conjunto' } } : converted.map
+  const complete = assets.map(asset => asset.id === cabana.id ? child : asset)
+  const namespace = 'mixed-world-' + crypto.randomUUID()
+  await createWorkshopPintaPersistence({ namespace }).persistAssets(complete)
+  expect((await listGalleryForStudio({ namespace, includeImageSelection: true })).find(item => item.id === map.id)?.regionalWorld).toBe(true)
+  const result = await exportAssetForStudio(map.id, { namespace })
+  if (!result.ok) throw Error(result.reason)
+  const admitted = await admitPintaRegionalMaterial({ ...result.asset, sourceId: map.id })
+  expect([...admitted.world.maps.keys()].sort()).toEqual([map.id, cabana.id].sort())
+  expect(admitted.world.maps.get(cabana.id)?.data.scene).toMatchObject({ id: cabana.id, name: cabana.name, cols: cabana.cols, rows: cabana.rows })
+})

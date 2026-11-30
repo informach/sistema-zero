@@ -62,11 +62,11 @@ export function pintaDoorBinding(
 ) {
   const exact = byId.get(destination)
   if (exact)
-    return exact.kind === 'tilemap'
+    return exact.kind === 'tilemap' || exact.kind === 'map-set'
       ? { type: 'target' as const, id: exact.id }
       : { type: 'wrong-kind' as const, kind: exact.kind }
   const matches = [...byId.values()]
-    .filter((asset) => asset.kind === 'tilemap' && asset.name === destination)
+    .filter((asset) => (asset.kind === 'tilemap' || asset.kind === 'map-set') && asset.name === destination)
     .map((asset) => asset.id)
   if (matches.length > 1) return { type: 'ambiguous' as const, ids: matches.sort() }
   const id = matches[0]
@@ -134,6 +134,13 @@ export function sceneMapClosure<Asset extends PintaWorkshopAsset>(
   const found = new Map<string, Asset>([[root.id, root]])
   const pending: Asset[] = [root],
     maps: Extract<Asset, { kind: 'tilemap' }>[] = []
+  const sceneIds = new Set<string>()
+  const addScene = (map: Extract<Asset, { kind: 'tilemap' }>) => {
+    if (sceneIds.has(map.id)) return
+    sceneIds.add(map.id)
+    maps.push(map)
+    if (maps.length > 16) throw new SceneMapClosureError('too-many-maps')
+  }
   const isMap = (asset: Asset): asset is Extract<Asset, { kind: 'tilemap' }> =>
     asset.kind === 'tilemap'
   const add = (asset: Asset): void => {
@@ -145,16 +152,20 @@ export function sceneMapClosure<Asset extends PintaWorkshopAsset>(
   }
   for (let cursor = 0; cursor < pending.length; cursor++) {
     const asset = pending[cursor]!
-    if (isMap(asset)) {
-      maps.push(asset)
-      if (maps.length > 16) throw new SceneMapClosureError('too-many-maps')
-    }
+    if (isMap(asset)) addScene(asset)
     for (const id of pintaAssetDependencyIds(asset)) {
       const dependency = byId.get(id)
       if (!dependency) throw new SceneMapClosureError('missing-resource')
       add(dependency)
     }
-    for (const id of pintaDoorDependencyIds(asset, byId)) add(byId.get(id)!)
+    for (const id of pintaDoorDependencyIds(asset, byId)) {
+      const target = byId.get(id)!
+      // A set reached by a door is a place with its outer identity. Keep the actual
+      // set in assets too: object instances still need its authored set representation.
+      if (target.kind === 'map-set')
+        addScene({ ...target.map, id: target.id, name: target.name } as Extract<Asset, { kind: 'tilemap' }>)
+      add(target)
+    }
   }
   return { maps, assets: [...found.values()] }
 }

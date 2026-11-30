@@ -24,6 +24,7 @@ import {
   type PintaWorkshopAsset,
 } from '../core/assetMemory'
 import { embeddedTilesetOf } from '../core/mapResourceVersions'
+import { remapMapAssets } from '../core/mapClone'
 import {
   assetRole,
   assetStyle,
@@ -32,7 +33,6 @@ import {
   type PintaAssetRole,
   type PintaAssetStyle,
   pintaAssetDependencyIds,
-  remapTilemapTilesetIds,
   resolveAssetPalette,
   sanitizeSourceRef,
   tilemapTilesetIds,
@@ -42,10 +42,9 @@ import { SceneMapClosureError } from '../core/sceneMapClosure'
 import type { PintaExportedAsset } from '../core/types'
 import { isLegacyWorkshopAsset, isWorkshopRegion, pintaWorkshopBody } from '../core/workshopAsset'
 import { flattenCels } from '../pixel/layers'
-import { planImport } from '../state/importPlan'
+import { planImport, rebindImportedWorkshopBooks, rebindImportedWorldDoors } from '../state/importPlan'
 import {
   capturePintaAssetForImage,
-  createPintaPersistence,
   getPintaStorageNamespace,
   isPintaStorageBudgetError,
 } from '../state/persistence'
@@ -62,9 +61,10 @@ import { vectorToPortableSvg } from '../vector/portableSvg'
 import { svgToPngDataUrl } from '../vector/rasterize'
 import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
-import { importPintaJson } from './projectJson'
+import { readPintaWorkshopBackup } from './workshopDocument'
+import { collectAssetBundle } from './assetJson'
 import { validateStudioPayloadSize } from './studioBridge'
-import { buildStudioMapBundle, StudioMapBundleError, studioMapSource } from './studioMapBundle'
+import { buildStudioMapBundle, StudioMapBundleError, studioMapSource, isRegionalStudioMapSource } from './studioMapBundle'
 
 export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
@@ -174,6 +174,7 @@ export async function exportImageAndSourceForStudio(
 }
 
 export interface StudioImportedDrawing {
+  regionalWorld?: true
   /** O id do documento no JSON de origem (o do jogo de exemplo). */
   sourceId: string
   /** O id do desenho na galeria do perfil. */
@@ -234,28 +235,26 @@ function serializeImport<T>(namespace: string, task: () => Promise<T>): Promise<
  * pedido seguinte escolhe a mesma.
  */
 function pickCopy(
-  candidates: readonly PintaAsset[] | undefined,
-  source: PintaAsset,
-  gallery: Map<string, PintaAsset>,
+  candidates: readonly PintaWorkshopAsset[] | undefined,
+  source: PintaWorkshopAsset,
+  gallery: Map<string, PintaWorkshopAsset>,
   usedByCopiedMaps: ReadonlySet<string>,
-): PintaAsset | undefined {
-  const compatible = (candidates ?? []).filter((copy) => reusable(copy, source, gallery))
-  return compatible.find((copy) => usedByCopiedMaps.has(copy.id)) ?? compatible[0]
+): PintaWorkshopAsset | undefined {
+  const compatible = (candidates ?? []).filter(copy => reusable(copy, source, gallery))
+  return compatible.find(copy => usedByCopiedMaps.has(copy.id)) ?? compatible[0]
 }
 
-/**
- * A cópia já guardada pode SER este documento? Mesmo tipo; nas peças, o mesmo tamanho (a
- * grade do mapa é uma só); num mapa, as peças padrão dele ainda na galeria (sem elas a
- * imagem do mapa não sai).
- */
-function reusable(copy: PintaAsset, source: PintaAsset, gallery: Map<string, PintaAsset>): boolean {
+/** A child's compatible copy keeps its edits. A map also needs its complete existing closure. */
+function reusable(copy: PintaWorkshopAsset, source: PintaWorkshopAsset, gallery: Map<string, PintaWorkshopAsset>): boolean {
   if (copy.kind !== source.kind) return false
   if (isTilesetKind(copy) && isTilesetKind(source)) return copy.tileSize === source.tileSize
-  if (copy.kind === 'tilemap') {
-    const tileset = embeddedTilesetOf(copy) ?? gallery.get(copy.tilesetId)
-    return !!tileset && isTilesetKind(tileset)
-  }
+  if (copy.kind === 'tilemap' || copy.kind === 'map-set') return collectAssetBundle(copy, gallery, new Map()) !== null
   return true
+}
+
+function regionalWorldSource(asset: PintaWorkshopAsset, byId: ReadonlyMap<string, PintaWorkshopAsset>, cache: Map<string, readonly string[] | null> = new Map()): boolean {
+  if (asset.kind !== 'tilemap' && asset.kind !== 'map-set') return false
+  return collectAssetBundle(asset, byId, cache)?.some(isRegionalStudioMapSource) ?? false
 }
 
 /**
@@ -277,8 +276,10 @@ export async function importDrawingsForStudio(
   options: { namespace?: string; signal?: AbortSignal; origin?: string } = {},
 ): Promise<ImportDrawingsForStudioResult> {
   const namespace = options.namespace?.trim() ?? getPintaStorageNamespace()
-  options.signal?.throwIfAborted()
-  return serializeImport(namespace, () => importDrawingsNow(json, sourceIds, namespace, options))
+  const requested = [...sourceIds]
+  const capturedOptions = { signal: options.signal, origin: options.origin }
+  capturedOptions.signal?.throwIfAborted()
+  return serializeImport(namespace, () => importDrawingsNow(json, requested, namespace, capturedOptions))
 }
 
 async function importDrawingsNow(
@@ -287,127 +288,83 @@ async function importDrawingsNow(
   namespace: string,
   options: { signal?: AbortSignal; origin?: string },
 ): Promise<ImportDrawingsForStudioResult> {
-  const signal = options.signal
-  const origin = options.origin
+  const { signal, origin } = options
   const wanted = [...new Set(sourceIds)]
   signal?.throwIfAborted()
-  const parsed = importPintaJson(json)
-  if (parsed.assets.length === 0 || parsed.warnings.length > 0)
-    return {
-      ok: false,
-      reason: 'invalid',
-      message: 'Os desenhos deste jogo não puderam ser lidos.',
-    }
-  const byId = new Map(parsed.assets.map((asset) => [asset.id, asset]))
-  if (wanted.length === 0 || wanted.some((id) => !byId.has(id)))
-    return { ok: false, reason: 'not-found', message: 'Este desenho não está entre os do jogo.' }
-  // O pedido + as peças dos mapas pedidos, tilesets primeiro (o plano religa os mapas a elas).
-  const chosen = new Map<string, PintaAsset>()
+  const parsed = await readPintaWorkshopBackup(json)
+  signal?.throwIfAborted()
+  if (!parsed.assets.length || parsed.warnings.length) return { ok: false, reason: 'invalid', message: 'Os desenhos deste jogo não puderam ser lidos.' }
+  const byId = new Map(parsed.assets.map(asset => [asset.id, asset]))
+  if (!wanted.length || wanted.some(id => !byId.has(id))) return { ok: false, reason: 'not-found', message: 'Este desenho não está entre os do jogo.' }
+  const dependencies = new Map<string, readonly string[] | null>()
+  const closures = new Map<string, PintaWorkshopAsset[]>()
+  const chosen = new Map<string, PintaWorkshopAsset>()
   for (const id of wanted) {
-    const asset = byId.get(id)!
-    if (asset.kind === 'tilemap')
-      for (const tilesetId of tilemapTilesetIds(asset)) {
-        const tileset = byId.get(tilesetId)
-        if (tileset && isTilesetKind(tileset)) chosen.set(tilesetId, tileset)
-      }
-    chosen.set(id, asset)
+    const closure = collectAssetBundle(byId.get(id)!, byId, dependencies)
+    if (!closure) return { ok: false, reason: 'invalid', message: 'O desenho deste jogo veio sem todas as peças e destinos dele.' }
+    closures.set(id, closure)
+    for (const asset of closure) chosen.set(asset.id, asset)
   }
-  const ordered = [...chosen.values()].sort(
-    (a, b) => (a.kind === 'tilemap' ? 1 : 0) - (b.kind === 'tilemap' ? 1 : 0),
-  )
-  const chosenTilesetIds = new Set(ordered.filter(isTilesetKind).map((asset) => asset.id))
-  if (
-    ordered.some(
-      (asset) =>
-        asset.kind === 'tilemap' &&
-        !chosenTilesetIds.has(asset.tilesetId) &&
-        !embeddedTilesetOf(asset),
-    )
-  )
-    return {
-      ok: false,
-      reason: 'invalid',
-      message: 'O mapa deste jogo veio sem o conjunto de peças dele.',
-    }
-  const persistence = createPintaPersistence({ namespace })
+  const mapOrder = (asset: PintaWorkshopAsset) => asset.kind === 'tilemap' || asset.kind === 'map-set' ? 1 : 0
+  const ordered = [...chosen.values()].sort((a, b) => mapOrder(a) - mapOrder(b))
+  const persistence = createWorkshopPintaPersistence({ namespace })
   const current = await persistence.listAllAssets()
   signal?.throwIfAborted()
-  const gallery = new Map(current.map((asset) => [asset.id, asset]))
-  // As cópias de cada documento, da mais nova à mais antiga (a ordem da lista), e as peças que
-  // os mapas copiados de exemplos já usam.
-  const copies = new Map<string, PintaAsset[]>()
+  const gallery = new Map(current.map(asset => [asset.id, asset]))
+  const copies = new Map<string, PintaWorkshopAsset[]>()
   const usedByCopiedMaps = new Set<string>()
   for (const asset of current) {
     if (!asset.sourceRef) continue
     const list = copies.get(asset.sourceRef)
     if (list) list.push(asset)
     else copies.set(asset.sourceRef, [asset])
-    if (asset.kind === 'tilemap')
-      for (const tilesetId of tilemapTilesetIds(asset)) usedByCopiedMaps.add(tilesetId)
+    const map = studioMapSource(asset)
+    if (map.kind === 'tilemap') for (const id of tilemapTilesetIds(map)) usedByCopiedMaps.add(id)
   }
-  // Peças primeiro: um mapa só é reaproveitado depois de as peças dele estarem resolvidas.
-  const reused = new Map<string, PintaAsset>()
+  const reused = new Map<string, PintaWorkshopAsset>()
   for (const source of ordered) {
     const ref = origin ? studioSourceRef(origin, source.id) : undefined
     const copy = ref ? pickCopy(copies.get(ref), source, gallery, usedByCopiedMaps) : undefined
     if (copy) reused.set(source.id, copy)
   }
-  // Peças pedidas só por um mapa que foi reaproveitado não são copiadas de novo.
   const needed = new Set(wanted)
-  for (const id of wanted) {
-    const asset = byId.get(id)!
-    if (asset.kind === 'tilemap' && !reused.has(id))
-      for (const tilesetId of tilemapTilesetIds(asset)) needed.add(tilesetId)
+  for (const id of wanted) if (!reused.has(id)) for (const asset of closures.get(id)!) needed.add(asset.id)
+  const incoming = ordered.filter(asset => needed.has(asset.id) && !reused.has(asset.id))
+  const plan = planImport(incoming, new Set(incoming.filter(isTilesetKind).map(asset => asset.id)), new Set(current.map(asset => asset.name)))
+  if (plan.pairs.length !== incoming.length) return { ok: false, reason: 'storage', message: plan.error ?? 'Não deu para copiar os desenhos para a sua galeria.' }
+  const reusedIds = new Map([...reused].map(([id, copy]) => [id, copy.id]))
+  const reusedNames = new Map([...reused].flatMap(([id, copy]) => copy.kind === 'tilemap' || copy.kind === 'map-set' ? [[byId.get(id)!.name, copy.name] as const] : []))
+  const reusedAnimations = new Map<string, ReadonlyMap<string, string>>()
+  for (const [id, copy] of reused) {
+    const source = byId.get(id)!
+    if ((source.kind === 'pixel-sprite' || source.kind === 'vector-sprite') && (copy.kind === 'pixel-sprite' || copy.kind === 'vector-sprite')) reusedAnimations.set(id, new Map(source.animations.flatMap((animation, index) => copy.animations[index] ? [[animation.id, copy.animations[index]!.id] as const] : [])))
   }
-  const incoming = ordered.filter((asset) => needed.has(asset.id) && !reused.has(asset.id))
-  const incomingTilesetIds = new Set(incoming.filter(isTilesetKind).map((asset) => asset.id))
-  const plan = planImport(incoming, incomingTilesetIds, new Set(current.map((a) => a.name)))
-  if (plan.pairs.length !== incoming.length)
-    return {
-      ok: false,
-      reason: 'storage',
-      message: plan.error ?? 'Não deu para copiar os desenhos para a sua galeria.',
-    }
+  const sourceOfCopy = new Map([...plan.idMap].map(([source, copy]) => [copy, source]))
   const restored = plan.pairs.map(({ source, restored: asset }) => {
-    const sourceId = [...plan.idMap].find(([, id]) => id === source.id)?.[0]
+    const sourceId = sourceOfCopy.get(source.id)
     const ref = origin && sourceId ? studioSourceRef(origin, sourceId) : undefined
-    // Um mapa novo aponta para as peças reaproveitadas (as novas o plano já religou).
-    const linked =
-      asset.kind === 'tilemap'
-        ? remapTilemapTilesetIds(asset, (id) => reused.get(id)?.id ?? id)
-        : asset
+    const linked = asset.kind === 'tilemap' ? remapMapAssets(asset, reusedIds, reusedNames, reusedAnimations) : asset.kind === 'map-set' ? { ...asset, map: remapMapAssets(asset.map, reusedIds, reusedNames, reusedAnimations) } : asset
     return ref ? { ...linked, sourceRef: ref } : linked
   })
-  if (restored.length > 0) {
-    try {
-      await persistence.persistAssets(restored)
-    } catch (error) {
-      return {
-        ok: false,
-        reason: 'storage',
-        message: isPintaStorageBudgetError(error)
-          ? 'A sua galeria do Pinta está cheia. Apague alguns desenhos e tente de novo.'
-          : 'Não deu para guardar os desenhos na sua galeria agora. Tente de novo.',
-      }
+  const world = rebindImportedWorldDoors(ordered, restored, new Map([...plan.idMap, ...reusedIds]), current)
+  if (!world) return { ok: false, reason: 'invalid', message: 'Uma chegada deste cenário não pode ser ligada à cópia atual. O original foi mantido.' }
+  const bound = await rebindImportedWorkshopBooks(incoming, world, plan.idMap, current, { sourceAssets: ordered, reusedSheets: new Set([...reused.values()].filter(isTilesetKind).map(asset => asset.id)) })
+  signal?.throwIfAborted()
+  if (!bound) return { ok: false, reason: 'invalid', message: 'Não consegui conservar todas as regras do desenho. O original foi mantido.' }
+  restored.splice(0, restored.length, ...bound)
+  if (restored.length) {
+    try { await persistence.persistAssets(restored) } catch (error) {
+      return { ok: false, reason: 'storage', message: isPintaStorageBudgetError(error) ? 'A sua galeria do Pinta está cheia. Apague alguns desenhos e tente de novo.' : 'Não deu para guardar os desenhos na sua galeria agora. Tente de novo.' }
     }
   }
   signal?.throwIfAborted()
   for (const asset of restored) gallery.set(asset.id, asset)
   const findAsset = (id: string) => gallery.get(id) ?? null
-  return {
-    ok: true,
-    drawings: wanted.map((sourceId) => {
-      const copy = reused.get(sourceId)
-      const asset = copy ?? gallery.get(plan.idMap.get(sourceId)!)!
-      return {
-        sourceId,
-        id: asset.id,
-        name: asset.name,
-        reused: copy !== undefined,
-        imageSelection: imageSelectionSummary(asset, findAsset),
-      }
-    }),
-  }
+  return { ok: true, drawings: wanted.map(sourceId => {
+    const copy = reused.get(sourceId)
+    const asset = copy ?? gallery.get(plan.idMap.get(sourceId)!)!
+    return { sourceId, id: asset.id, name: asset.name, reused: copy !== undefined, imageSelection: imageSelectionSummary(asset, findAsset), ...(regionalWorldSource(asset, gallery) ? { regionalWorld: true as const } : {}) }
+  }) }
 }
 
 /** Maior lado da MINIATURA raster (só prévia da lista — o import re-exporta). */
@@ -599,6 +556,7 @@ export async function listGalleryForStudio(
   const byId = new Map(assets.map((asset) => [asset.id, asset]))
   const findAsset = (id: string) => byId.get(id) ?? null
   const summaries: PintaGallerySummary[] = []
+  const dependencies = new Map<string, readonly string[] | null>()
   for (const asset of assets) {
     const thumbDataUrl = await cachedThumb(namespace, asset, findAsset)
     signal?.throwIfAborted()
@@ -611,11 +569,7 @@ export async function listGalleryForStudio(
       ...(asset.projectRef?.name ? { projectName: asset.projectRef.name } : {}),
       thumbDataUrl,
       ...(includeImageSelection ? { imageSelection: imageSelectionSummary(asset, findAsset) } : {}),
-      ...(includeImageSelection &&
-      !isLegacyWorkshopAsset(asset) &&
-      (asset.kind === 'tilemap' || asset.kind === 'map-set')
-        ? { regionalWorld: true as const }
-        : {}),
+      ...(includeImageSelection && regionalWorldSource(asset, byId, dependencies) ? { regionalWorld: true as const } : {}),
     })
   }
   return summaries
