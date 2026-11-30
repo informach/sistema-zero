@@ -136,6 +136,18 @@
           "failed": 0,
           "assertions": 67,
           "scope": "Cálculo fixo, global por volume e marginal; conservação de cotação; fontes de quantidade e imutabilidade."
+        },
+        {
+          "kind": "catalog_source_projection",
+          "command": "bun test tests/family-pricing-source.test.ts",
+          "cwd": "packages/catalog",
+          "passed": 5,
+          "failed": 0,
+          "assertions": 48,
+          "sourceSha256": "0e8d2c9d612f98d5784ae123cfd223f591bde952206bcdb714d1e179e16e651e",
+          "verification": "python packages/catalog/scripts/export-family-pricing.py check",
+          "independentReviewFindings": 1,
+          "corrected": 1
         }
       ],
       "limitations": [

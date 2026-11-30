@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Fonte de preços familiares da fase 1 (em implementação)
+
+- `scripts/export-family-pricing.py write|check` exporta o literal `PRECOS` da proposta com hash da origem; só na autoria/CI. Runtime usa JSON local validado, sem Python nem import de `docs`.
+- `domain/pricing/pricing-table.ts` produz 13 rascunhos com a fonte empacotada. Anual direto novo é compra única por 12 meses; mensal é assinatura. Biblioteca tem capacidade própria e acervo dinâmico, sem ampliar a capacidade do plano.
+- O builder de origem não recebe parâmetros arbitrários. `simulateFamilyPriceDrafts` identifica alterações como simulação e calcula seu hash; não atribui valores simulados ao hash da fonte original.
+- Este módulo ainda não persiste revisões, publica ofertas ou atende cotações/checkout. Não substitui nem altera o seed produtivo. A tarefa P1-04 continua aberta, incluindo termos, elegibilidade e integração financeira.
+
+
 ## Plano pelo código, perfil extra e meio de pagamento da oferta (29/11/2026, Famílias e Escolas, lote 13)
 
 - **Seed** (`scripts/catalog-seed-definitions.ts`, 22 produtos e 16 ofertas): combo

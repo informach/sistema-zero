@@ -263,6 +263,9 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Conferir fonte versionada de preços familiares
+        run: python packages/catalog/scripts/export-family-pricing.py check
+
       - name: Testes do Studio com CPU disponível para os projetos grandes
         run: bun run --filter '@sistemazero/studio' test
         env:
