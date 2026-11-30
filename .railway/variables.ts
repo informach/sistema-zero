@@ -16,6 +16,9 @@ const common: Record<string, string[]> = {
     'PORT',
   ],
   catalog: [
+    'FAMILY_CHECKOUT_TERMS_VERSION',
+    'FAMILY_COMMERCE_ENABLED',
+    'FAMILY_QUOTE_TTL_SECONDS',
     'DATABASE_POOL_MAX',
     'DATABASE_URL',
     'INTERNAL_API_TOKEN',
@@ -508,6 +511,8 @@ const common: Record<string, string[]> = {
     'DATABASE_URL',
     'GATEWAY_URL',
     'INSTITUTIONS_HMAC_SECRET',
+    // Reconciliação durável de vínculos: 30000 ms, obrigatoriamente > 0 em staging/produção.
+    'IDENTITY_SYNC_INTERVAL_MS',
     'INTERNAL_API_TOKEN',
     // Lote 16 (29/11/2026): a base do app Kids nos links dos e-mails do plano de cortesia (a
     // indicação e o aviso de fim); o boot de produção e da staging a exige. Criada no painel do

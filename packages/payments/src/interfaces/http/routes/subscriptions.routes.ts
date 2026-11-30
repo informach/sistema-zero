@@ -51,6 +51,7 @@ export function subscriptionsRoutes(deps: SubscriptionsRoutesDeps) {
           requestHash: sha256Hex(getRawBody(request)),
           amountInCents: body.amountInCents,
           firstChargeAmountInCents: body.firstChargeAmountInCents,
+          planChangeCredit: body.planChangeCredit,
           intervalMonths: body.intervalMonths,
           repeats: body.repeats ?? null,
           description: body.description,

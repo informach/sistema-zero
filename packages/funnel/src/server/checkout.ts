@@ -1,4 +1,5 @@
 import { type OfferPaymentMethod, offerAllowsPaymentMethod } from '@sistemazero/core/commerce'
+import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import {
   PAYMENT_ORIGIN_CODE_KEY,
   PAYMENT_ORIGIN_PLACE_KEY,
@@ -69,6 +70,7 @@ export interface CheckoutDeps {
    * `prepareSubscription`: recusa cupom, confere o `expectedPriceCents` contra ela e manda
    * `firstChargeAmountInCents` só quando é menor que o preço (o payments exige estritamente menor).
    */
+  planChangeCredit?: PlanChangeCreditInput
   firstChargeCents?: number
   /** Lote 15: o id da troca (`funil.plan_changes`), no metadata da cobrança (`planChangeId`). */
   planChangeId?: string
@@ -840,6 +842,7 @@ export async function prepareSubscription(
   const metadata = leadMetadata(lead, productSku, charge)
   if (deps.planChangeId) metadata.planChangeId = deps.planChangeId
   const input = {
+    ...(deps.planChangeCredit ? { planChangeCredit: deps.planChangeCredit } : {}),
     amountInCents: charge.listPriceCents,
     // A primeira cobrança diferente da recorrente: o cupom (checkout público) ou o crédito da troca
     // (lote 15). Só quando é MENOR que o preço; crédito zero vai pelo preço cheio.

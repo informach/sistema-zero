@@ -142,11 +142,12 @@ describe('as rotas da área (lote 19)', () => {
   test('sessão de perfil, Kids e computador → 403; o suporte lê, mas não escreve', async () => {
     const c = await montar()
     const coord = pessoa(c.silvia.userId, `${c.clinic}:clinica:coordenacao`)
-    for (const extra of [
+    const disallowedSessionHeaders: readonly Record<string, string>[] = [
       { 'x-auth-account-id': '33333333-3333-4333-8333-333333333333' },
       { 'x-auth-kids-context': 'parent' },
       { 'x-auth-desktop-device-id': 'computador' },
-    ]) {
+    ]
+    for (const extra of disallowedSessionHeaders) {
       const res = await call(c, 'GET', `/institutions/space/${c.clinic}`, { ...coord, ...extra })
       expect({ extra, status: res.status, code: res.body?.error?.code }).toEqual({
         extra,

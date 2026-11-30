@@ -44,6 +44,8 @@ export interface CourseView {
   sequentialLock: boolean
   /** Atividade da seção abre só depois que o aluno assiste ao vídeo uma vez. */
   videoBeforeActivity: boolean
+  /** Carga horária do certificado, em horas inteiras (1 a 200). */
+  workloadHours: number
   /** Gravado (`recorded`) ou ao vivo (`live`): o ao vivo só existe em Oficinas, fora da Jornada. */
   modality: CourseModality
   /** Para quem: criança (`child`) ou pais (`parents`, só Kids, fora da Jornada e da gamificação). */
@@ -90,6 +92,7 @@ export function toCourseView(c: Course, hasShowcaseBlock?: boolean): CourseView 
     journeyRole: c.journeyRole,
     sequentialLock: c.sequentialLock,
     videoBeforeActivity: c.videoBeforeActivity,
+    workloadHours: c.workloadHours,
     modality: c.modality,
     learner: c.learner,
     studioUnlockBlocks: resolveStudioUnlockBlocks(c),

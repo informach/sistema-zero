@@ -9,6 +9,7 @@ import {
   inMemoryEnrollments,
   silentLogger,
 } from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 // Rotas do lote 11 por `app.handle` (contrato em docs/familias-e-escolas/contratos/lote-11-api.md).
 const TOKEN = 'token-interno-de-teste-123'
@@ -32,6 +33,7 @@ async function montar() {
     logger: silentLogger,
     service: new InstitutionAdminService(repo),
     people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(store, gateway, () => clock.now),
       tenant: (id) => store.tenant(id),
       lookup: store,
       gateway,

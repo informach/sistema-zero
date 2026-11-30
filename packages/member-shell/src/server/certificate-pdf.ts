@@ -1,6 +1,10 @@
 import 'server-only'
 import { lookup as dnsLookup } from 'node:dns/promises'
 import { PDFDocument, type PDFFont, type PDFImage, rgb, StandardFonts } from '@cantoo/pdf-lib'
+import {
+  certificateSignatureCaption,
+  formatWorkloadHours,
+} from '@sistemazero/core/course/certificate'
 import { toBuffer as qrToBuffer } from 'qrcode'
 import sharp from 'sharp'
 import type { CertificateConfig, CertificateView } from '../lib/types'
@@ -40,6 +44,8 @@ const OVERLAY = {
   sigCentersX: [0.35, 0.64] as const, // centros das 2 colunas (Helena + à esq., Julio afastado da antena)
   sigColW: 110, // largura da coluna/linha de assinatura (pt) — estreita p/ não tocar a antena
   sigImgH: 38, // altura máx da imagem de assinatura (pt)
+  sigCaptionSize: 7.5, // linhas embaixo do nome: empresa e CNPJ, ou formação do ministrante (pt)
+  sigCaptionLeading: 9.5, // pt entre essas linhas
   contentW: 430, // largura útil do texto central (nome/frase, pt)
   bodyW: 430, // largura de quebra do parágrafo (pt)
   qrTopY: 0.33, // topo do QR (canto superior direito, mais alto p/ clarear a menina)
@@ -246,6 +252,31 @@ function isWebp(bytes: Uint8Array): boolean {
   )
 }
 
+/** "Concluído em DD/MM/AAAA · Carga horária de N horas" (sem carga: só a data). */
+export function completionLine(issuedAt: string, workloadHours?: number | null): string {
+  const date = formatDate(issuedAt)
+  if (!date) return ''
+  const workload = formatWorkloadHours(workloadHours)
+  return workload ? `Concluído em ${date} · Carga horária de ${workload}` : `Concluído em ${date}`
+}
+
+/**
+ * A frase do curso em pedaços com a fonte de cada um: o trecho igual ao nome do curso sai em
+ * negrito (decisão da dona, 30/11/2026); sem o nome na frase, ela sai inteira na fonte comum.
+ */
+export function coursePhraseParts(
+  phrase: string,
+  courseTitle: string,
+): { text: string; bold: boolean }[] {
+  const at = courseTitle ? phrase.indexOf(courseTitle) : -1
+  if (at < 0) return [{ text: phrase, bold: false }]
+  return [
+    { text: phrase.slice(0, at), bold: false },
+    { text: courseTitle, bold: true },
+    { text: phrase.slice(at + courseTitle.length), bold: false },
+  ].filter((part) => part.text.length > 0)
+}
+
 export interface RenderCertificateInput {
   certificate: CertificateView
   config: CertificateConfig
@@ -325,10 +356,20 @@ async function drawOverlayLayout(
   const name = certificate.studentName
   center(name, helvBold, fitSize(helvBold, name, 30, OVERLAY.contentW), OVERLAY.nameY, nameColor)
 
-  // 3) Frase curta do curso (o que concluiu).
+  // 3) Frase curta do curso (o que concluiu), com o NOME do curso em negrito.
   if (config.coursePhrase?.trim()) {
-    const phrase = config.coursePhrase.trim()
-    center(phrase, helv, fitSize(helv, phrase, 14, OVERLAY.contentW), OVERLAY.phraseY, INK)
+    const parts = coursePhraseParts(config.coursePhrase.trim(), certificate.courseTitle)
+    const fontOf = (bold: boolean) => (bold ? helvBold : helv)
+    const width = (size: number) =>
+      parts.reduce((sum, part) => sum + fontOf(part.bold).widthOfTextAtSize(part.text, size), 0)
+    let size = 14
+    while (size > 8 && width(size) > OVERLAY.contentW + 40) size -= 0.5
+    let x = cx - width(size) / 2
+    for (const part of parts) {
+      const font = fontOf(part.bold)
+      page.drawText(part.text, { x, y: yTop(OVERLAY.phraseY), size, font, color: INK })
+      x += font.widthOfTextAtSize(part.text, size)
+    }
   }
 
   // 4) Parágrafo (quebra em linhas).
@@ -346,9 +387,10 @@ async function drawOverlayLayout(
     })
   }
 
-  // 5) Data de conclusão (automática — data da emissão).
-  const date = formatDate(certificate.issuedAt)
-  if (date) center(`Concluído em ${date}`, helv, 11, OVERLAY.dateY, MUTED)
+  // 5) Data de conclusão (automática — data da emissão) e, na mesma linha, a carga horária.
+  // Na mesma linha de propósito: nada mais no certificado muda de lugar (30/11/2026).
+  const completion = completionLine(certificate.issuedAt, certificate.workloadHours)
+  if (completion) center(completion, helv, 11, OVERLAY.dateY, MUTED)
 
   // 6) Assinaturas (até 2), ladeando o centro: a IMAGEM (rabisco) fica ACIMA da linha e o NOME
   // sempre ABAIXO (rótulo). Sem imagem → só o nome abaixo (a imagem é o "certo"; o nome é a reserva).
@@ -384,6 +426,17 @@ async function drawOverlayLayout(
         size: 10,
         font: helvBold,
         color: INK,
+      })
+    }
+    // Embaixo do nome: empresa e CNPJ, ou "Ministrante · <formação>" e o registro.
+    for (const [j, line] of certificateSignatureCaption(sig).entries()) {
+      const w = helv.widthOfTextAtSize(line, OVERLAY.sigCaptionSize)
+      page.drawText(line, {
+        x: colCx - w / 2,
+        y: lineY - 24 - j * OVERLAY.sigCaptionLeading,
+        size: OVERLAY.sigCaptionSize,
+        font: helv,
+        color: MUTED,
       })
     }
   }
@@ -502,9 +555,17 @@ async function drawBrandedLayout(
   if (issuer) {
     page.drawText(issuer.slice(0, 80), { x: leftX, y: 100, size: 12, font: helvBold, color: INK })
   }
-  page.drawText(`Emitido em ${formatDate(certificate.issuedAt)}`, {
+  // Embaixo do nome, as linhas do papel de quem assina (empresa e CNPJ, ou a formação); a linha
+  // da data desce o que elas ocuparem.
+  const caption = config.signatures?.[0] ? certificateSignatureCaption(config.signatures[0]) : []
+  caption.forEach((line, i) => {
+    page.drawText(line, { x: leftX, y: 88 - i * 10, size: 8, font: helv, color: MUTED })
+  })
+  const workload = formatWorkloadHours(certificate.workloadHours)
+  const issued = `Emitido em ${formatDate(certificate.issuedAt)}`
+  page.drawText(workload ? `${issued} · Carga horária de ${workload}` : issued, {
     x: leftX,
-    y: 84,
+    y: 84 - caption.length * 10 - (caption.length ? 4 : 0),
     size: 10,
     font: helv,
     color: MUTED,

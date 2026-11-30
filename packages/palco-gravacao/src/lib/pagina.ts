@@ -876,8 +876,14 @@ export function paginaDe(doc: Document): PaginaDoPalco {
           if (!ponto && doc.elementFromPoint(x, y)?.classList.contains('blocklyMainBackground'))
             ponto = { x, y }
         }
-      const fundo = ponto && doc.elementFromPoint(ponto.x, ponto.y)
-      if (!ponto || !fundo) return false
+      // Pilhas cobrindo a área inteira, sem fundo à vista (Moedas A1P4, 29/11/2026: o Estúdio abria com as áreas
+      // umas por cima das outras e nunca era organizado): o menu abre no próprio fundo da área, no meio da vista.
+      // O Blockly abre o menu da área de trabalho pelo alvo do evento, não pelo que está desenhado no ponto.
+      const fundo = ponto
+        ? doc.elementFromPoint(ponto.x, ponto.y)
+        : area.querySelector('.blocklyMainBackground')
+      ponto ??= { x: view.left + view.width / 2, y: view.top + view.height / 2 }
+      if (!fundo) return false
       const evento = (x: number, y: number) =>
         ({
           bubbles: true,

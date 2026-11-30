@@ -81,6 +81,8 @@ export const PublicationSourceSchema = z
       journeyRole: z.enum(['positioned', 'reward', 'extra']),
       sequentialLock: z.boolean(),
       videoBeforeActivity: z.boolean(),
+      // Capturas de um ambiente anterior à carga horária (30/11/2026) chegam sem o campo.
+      workloadHours: z.number().int().min(1).max(200).default(1),
       metadata: z.record(z.string(), z.unknown()).nullable(),
     }),
     modules: z

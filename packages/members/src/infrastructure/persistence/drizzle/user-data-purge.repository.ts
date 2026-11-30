@@ -607,9 +607,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       await tx.delete(parentReportPrefs).where(eq(parentReportPrefs.accountId, accountId))
       // Famílias e Escolas: as chaves dos pais (lote 2) e o tempo de uso (lote 4), por conta e
       // por perfil (o perfil-padrão das contas antigas tem o id da própria conta).
-      await tx
-        .delete(parentControls)
-        .where(or(eq(parentControls.accountId, accountId), inArray(parentControls.userId, userIds)))
+      await tx.delete(parentControls).where(inArray(parentControls.userId, userIds))
       await tx
         .delete(usageTimeDays)
         .where(or(eq(usageTimeDays.accountId, accountId), inArray(usageTimeDays.userId, userIds)))

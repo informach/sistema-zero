@@ -66,6 +66,7 @@ export function createClaimsUserResolver(): UserResolver {
         role,
         status,
         ...(kids ? { kidsContext: kids.kind } : {}),
+        ...(kids ? { kidsSessionId: kids.sessionId } : {}),
         ...(kids?.kind === 'parent' ? { kidsAuthTime: kids.authenticatedAt } : {}),
         ...(str(claims.phone) ? { phone: str(claims.phone) } : {}),
         ...(str(claims.signupSource) ? { signupSource: str(claims.signupSource) } : {}),

@@ -1,0 +1,104 @@
+{
+  "sourceCommit": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
+  "captureImplementationCommit": "2ecb0e82bd0ed98a2d7390029652bfdf7cf7fd78",
+  "workflowRunId": 46383907252,
+  "automatedResult": "success",
+  "inspectedAtUtc": "2026-11-30T08:46:46.021793+00:00",
+  "inspectionKind": "technical_reference_catalog",
+  "inspector": "Codex, revisão visual das15capturas nesta sessão",
+  "independentCodeReview": "spec_identidade_instituicoes; review004 corrigido",
+  "productReleaseApproved": false,
+  "scope": "Catálogo de componentes e shells reais da main com dados sintéticos. Não é ensaio autenticado, confirmação de negócio, aprovação humana de telas futuras ou qualificação de tablet físico. Nenhuma UI produtiva foi alterada por esta tarefa.",
+  "captures": [
+    {
+      "file": "community-1024.png",
+      "sha256": "6ce505e2d0717d66023e22dadb3ac533ed3e499ba55066c79b140003d8ace244",
+      "bytes": 70526,
+      "inspected": true
+    },
+    {
+      "file": "community-1440.png",
+      "sha256": "bba6ebd2aa93498cb5bcfea49223111c8c41c1bbe5d84077427eb06785410d23",
+      "bytes": 71706,
+      "inspected": true
+    },
+    {
+      "file": "community-320.png",
+      "sha256": "d93a5e8b88ac34d6f73445ef88137e5935b36f33eecff90da17a3e80f146d961",
+      "bytes": 46720,
+      "inspected": true
+    },
+    {
+      "file": "community-390.png",
+      "sha256": "d6057fec11d0e724cbda8c523944a3a45f851cba475cdae427a4411d0921d15a",
+      "bytes": 52809,
+      "inspected": true
+    },
+    {
+      "file": "community-768.png",
+      "sha256": "dc3ddf74e32bf393cf72dde9adf50a457774f898ae873e97a2627b6fe9e0947f",
+      "bytes": 56706,
+      "inspected": true
+    },
+    {
+      "file": "kids-1024.png",
+      "sha256": "b77aa92191b14adda6abaef0908629ea0019be2ada01785d91054ff499549c82",
+      "bytes": 58164,
+      "inspected": true
+    },
+    {
+      "file": "kids-1440.png",
+      "sha256": "85e557a9899c8ac4dfb426c04488ff6af657384b2454e68b74566eb0a1c28b53",
+      "bytes": 60567,
+      "inspected": true
+    },
+    {
+      "file": "kids-320.png",
+      "sha256": "2b990b35248cefb64deb12a7d02dd63bc7a0d98e651c97f81f91c03f918e963b",
+      "bytes": 42325,
+      "inspected": true
+    },
+    {
+      "file": "kids-390.png",
+      "sha256": "f60f2d60083fdf4c90434487705b7a48f20fe01485095aa7fd02fdc68531a56f",
+      "bytes": 42841,
+      "inspected": true
+    },
+    {
+      "file": "kids-768.png",
+      "sha256": "723bd020869007e511f75ffd43863af302c92cb1d7162a464b6b843fb953c857",
+      "bytes": 59590,
+      "inspected": true
+    },
+    {
+      "file": "parents-1024.png",
+      "sha256": "c58aeb390af02174d3399d4aec691125d74e7ef5640ff32175269ede97bf112f",
+      "bytes": 75593,
+      "inspected": true
+    },
+    {
+      "file": "parents-1440.png",
+      "sha256": "ac948f3f24b6d91ab6520897e034c00050f58a9523b1aeacaa6146ce03f0ac32",
+      "bytes": 77059,
+      "inspected": true
+    },
+    {
+      "file": "parents-320.png",
+      "sha256": "08a7f5a496c74ca72fa98b7e93d2d03a44d387c82221233cb47e8efaa3103b78",
+      "bytes": 49129,
+      "inspected": true
+    },
+    {
+      "file": "parents-390.png",
+      "sha256": "ec51fe717ddcf9c507534b5f6196524bf9e3961339bfbd81ba62dad9e8919c07",
+      "bytes": 49002,
+      "inspected": true
+    },
+    {
+      "file": "parents-768.png",
+      "sha256": "ade94790171f42fe463601624c478f5466b484bf09c6c15023bd69fb869e456c",
+      "bytes": 73964,
+      "inspected": true
+    }
+  ]
+}

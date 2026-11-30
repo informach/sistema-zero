@@ -1,0 +1,37 @@
+import { TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
+import type { GatewayConfigInput } from './gateway-config.schema'
+
+type Route = NonNullable<GatewayConfigInput['routes']>[number]
+
+/** A gestão comercial usa JWT; o checkout interno aceita somente o consumer do funil. */
+export function familyPricingGatewayRoutes(transforms: Route['transforms']): Route[] {
+  return [
+    ...[
+      ['source', 'GET', 'source', 60],
+      ['prepare', 'POST', 'prepare', 6],
+      ['revision-create', 'POST', 'revisions', 30],
+      ['revision-publish', 'POST', 'revisions/:id/publish', 30],
+      ['revision-withdraw', 'POST', 'revisions/:id/withdraw', 30],
+    ].map<Route>(([id, method, path, limit]) => ({
+      id: `catalog-family-price-${id}`,
+      methods: [method === 'GET' ? 'GET' : 'POST'],
+      pathPattern: `/catalog/admin/family-prices/${path}`,
+      service: 'catalog',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ADMIN_ROLES], statuses: ['active'] },
+      transforms,
+      rateLimit: { max: Number(limit), windowMs: 60_000, by: 'principal' },
+      ...(method === 'POST' ? { maxBodyBytes: 4096, audit: {} } : {}),
+    })),
+    ...['quotes', 'quotes/:id/claim'].map<Route>((path, index) => ({
+      id: `catalog-family-price-${index ? 'claim' : 'quote'}`,
+      methods: ['POST'],
+      pathPattern: `/catalog/internal/family-prices/${path}`,
+      service: 'catalog',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      transforms,
+      maxBodyBytes: 32768,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    })),
+  ]
+}

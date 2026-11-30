@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Fase 1: identidade atual por ação (30/11/2026, em integração)
+
+`ReadAccessIdentityService` e `DrizzleAccessIdentityRepository` revalidam conta emissora,
+SID, contexto Kids, custódia e permissão da ação. `actorId` é a conta emissora; o perfil
+é `effectiveProfileId`. Leitura/exportação do adulto exige `read_progress`; comunicação,
+`communicate`; edição/organização, `organize_activities`. O aprendiz usa aparelho/grant
+atuais e não pode assumir `manage`/`mediate`. Custódia explícita nunca volta ao fallback
+por `account_user_id`; suporte declarado não comprova autorização.
+
+A factory `/auth/internal/access-identity` exige token configurado inclusive em dev e
+recusa headers de usuário. A resposta tem lease máximo de dois segundos e não é token
+bearer. A factory está registrada no servidor com DI real e testada por HTTP + PostgreSQL.
+Integração completa de P1-02/03, exclusão e troca dos guards continuam abertas.
+Não ligar as rotas públicas de família antes dessas dependências.
+
+## Fundação familiar da fase 1 (em implementação)
+
+O [cadastro parental](../../docs/implantacao/fase-1/cadastro-parental.md) tem porta/serviço e factoryHTTP preparados, ainda sem registro. Principal atual com organize_activities, SID/recência/prova/versões no TX; ledger de recibos sem cópia de PII, CAS detailsVersion e patch seletivo compartilhado. A0039 gerada acrescenta a versão e o ledger; nenhum índice em tabela ativa. Voz/visibilidade não pertencem ao comando de cadastro. ListProfiles usa listLegacyForSession; edição/arquivo antigos recusam custódia ou qualquer histórico de guarda sob lock. Leitores internos por conta/IDs são modelos de dados, não provas de autoridade. Não ativar famílias antes de integrar BFF/UX/autoedição Study/arquivamento canônico e retirar escritores anteriores. Consentimentos e estudo reutilizam readCurrentParentSession; diretórios/cadastro usam readForCurrentParent no mesmo módulo. Factory parental exige token interno configurado inclusive em dev.
+
+- Migração `0031_illegal_matthew_murdock` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.
+- `DrizzleFamilyRepository` consulta autoridade e sessão atuais; `GuardianService` exige sessão parental real e login recente nas retiradas. A ponte de proprietário legado preserva IDs sem inventar aceite ou consentimento.
+- Convites guardam somente hash; o segredo é entregue uma vez. Reemissão retira a geração anterior atomicamente. Destinatário conhecido e versão da relação são fixados na emissão; uma retirada invalida convites anteriores, inclusive outro que ainda não foi aceito. Aceite e auditoria são atômicos.
+- Comandos públicos de família/guardiões/convites levam o SID real até a transação. `parent-session-state.ts` centraliza a leitura e `withCurrentParentCommand` trava/revalida sessão depois das cercas de conta/perfil; autenticação recente da borda não basta. Hora atual, recência exclusiva de15min e menor prazo de SID/guarda/prova/convite/janela2s são conferidos até o fim do SQL, com rollback integral. Criar família exige sessão vigente; convites e retirada também recência. Não aplicar esse caminho ao bootstrap/backfill S2S. O diretório administrativo também recebe VerifiedActor e conserva o prazo da associação até o retorno. Ver `docs/implantacao/fase-1/comandos-parentais.md`.
+- `0032_mighty_plazm` integra a retirada aos aparelhos, códigos e sessões. A ativação fixa `activeGrantId` antes do refresh; código tem `revokedAt` separado. Na regra original, trocar autorizador aposentava o aparelho; a0038 substitui isso pela custódia familiar e arquivo do grant. Trocar de família ou vencer a credencial continua aposentando o aparelho (`tokenHash=null`, `retiredAt`), sem reabrir sessões antigas. Escritores e retirada compartilham a cerca da conta antes dos locks de aparelho.
+- A migration31 anterior era inédita e não aplicada, comprovado por consulta readonly em staging/produção. Foi regenerada pelo script oficial sem índice em tabela ativa; não houve edição manual de SQL nem waiver do guard `check:migrations`. Evidência em `docs/implantacao/fase-1/migration-preflight.json`.
+- Os módulos HTTP novos ainda não são registrados na aplicação pública neste recorte. Integração dos leitores/dispositivos, exclusão sem cascata dos filhos, admissão e interface permanecem na tarefa P1-02. Este componente não conclui a fase.
+- `tests/db/family-identity.test.ts` usa DB aleatório próprio e migrações reais; `FAMILY_IDENTITY_TEST_REQUIRED=1` torna a prova obrigatória na CI SQL. Nunca usar URL de produção.
+
+
 ## A idade dos perfis para a área da instituição (29/11/2026, Famílias e Escolas, lote 19)
 
 - **`POST /auth/internal/profiles/ages`** (`internal.routes.ts`, ao lado do `/ownership`,
@@ -237,10 +266,10 @@ verifica a conta para uma vaga ainda sem perfil.
   autorização viva → `DEVICE_OTHER_FAMILY` (409), sem consumir o código e sem revelar a outra família.
 - **Limite do resgate:** só FALHAS contam (10 por IP em 10 min, `attemptsExhausted` lê, `takeAttempt`
   conta); sucesso e repetição idempotente não. Depende de `TRUST_PROXY`/`TRUSTED_PROXY_HOPS` corretos.
-- `saveGrant` conserva `id`/`createdAt` ao reautorizar; `revoke`/`revokeOnDevice` derrubam na hora a
+- Desde a0038, `saveGrant` conserva `id`/`createdAt` apenas no slot não encerrado do mesmo autorizador. Encerramento/troca gera ID novo e arquivo terminal; o índice produtivo original permanece. `revoke`/`revokeOnDevice` derrubam na hora a
   família da sessão aberta com aquela autorização (lock do aparelho antes da autorização).
 - **Logout `allSessions`** com refresh de ALUNO revoga só a família dele.
-- **`/auth/kids/forget`** exige Bearer de responsável recente da família dona do navegador.
+- **`/auth/kids/forget`** exige Bearer parental recente e autoridade atual sobre todos os perfis associados ao aparelho, inclusive arquivo retido. Cadastrador financeiro não basta.
 - **Seleção/saída antigas de perfil** recusam contexto Kids (`KIDS_CONTEXT_FORBIDDEN`, 403) pelo header
   do Gateway ou pela família do refresh enviado.
 - **Purga:** `purgeExpiredRecords` (application/maintenance) isola a purga do acesso por aparelho
@@ -804,3 +833,33 @@ e-mail é IMUTÁVEL no self-service — vínculo com as compras) · 2FA · locko
 - [ ] Sem `any` novo; entradas validadas (Zod/TypeBox). `passwordHash` nunca exposto.
 - [ ] Mudou schema? Gerou a migration (`db:generate`) e commitou.
 - [ ] Mudou contrato de porta/claims/config? Atualizou este `CLAUDE.md`.
+
+### Revisão 001 — autoridade institucional por fonte (29/11/2026)
+
+A única mutação institucional S2S é `POST /auth/internal/institution-link-sources/apply`, com `InstitutionIdentityCommand` do Core. As mutações antigas por vínculo agregado foram removidas; não reintroduzir endpoint sem versão. Cada fonte tem referência estável (`invitation:<id>:<accountId>` ou `enrollment:<id>:<profileId>`), versão e estado `prepared|active|ended`. Preparar não emite claim. Tombstones persistem e rejeitam ativação atrasada; fontes válidas do mesmo sujeito/instituição/papel agregam um vínculo. A projeção não é a fonte de verdade da autorização.
+
+`applySource` trava conta→perfil antes de gravar a projeção para serializar com exclusão/arquivamento. `check` e emissão de JWT continuam relendo o vínculo ativo; o contrato existente de renovação do JWT (até 15 minutos) permanece. Migrações 0029/0030 fazem a troca coordenada: links legados ativos viram pendentes, e o reconciliador Institutions entrega as fontes comprovadas. Executar junto das migrações 0012/0013 de Institutions e do Gateway novo; não usar binário antigo após a troca. IDs de perfil e produtos familiares são preservados.
+
+Prova SQL do protocolo: `TEST_DATABASE_URL=<banco isolado> bun test tests/db/institution-links.test.ts`. Métodos de semente de projeção existem somente em `tests/fakes/institution-link-projection.ts`, não no serviço/porta/repositório produtivo.
+
+## Autoridade parental atual (fase1, 30/11/2026)
+
+Leitores: me/select/refresh SEMKids só usam a ponte canUseLegacySession (conta atual utilizável, perfilactive/ready, custodyNULL e zeroqualquerhistóricodeguarda). Kids continua por Study, inclusive acompanhante; não mudar o proprietário para satisfazer a seleção. FamilyRepository.listGuardedProfiles recebeVerifiedActor, revalidaSID/user em TXreadonly e não entrega nomes/cursor após min2s/SID/guarda/prova, incluindo lookahead. FAMILY_AUTHORITY_UNAVAILABLE é503. Não muda GETprofiles/listReadonly nem a UIatual. Comandos de guardiões/convites e integração pública continuam abertos; docs/implantacao/fase-1/leitores-parentais.md registra escopo e provas.
+
+P1-02, aparelhos: a0038 adiciona family_id durável e study_grant_history, mantendo UNIQUE(device_id,profile_id) na tabela atual. Criador do aparelho é snapshot nullable sem FK, não autorização. Guardiões atuais gerenciam por perfil sem trocar pagador/autoria; gravações revalidam SID, recência, guarda e versão sob transação. Arquivar→encerrar sessão→substituir slot é atômico; arquivo nunca autoriza token/código. Retenção conta término original. VerifiedParentSession inclui expiresAt para aplicar também o prazo do SID em operações sem perfil. Recuperação é recusada para estudo e permanece disponível para regularização parental.
+
+Não criar índice em tabela ativa para esse protocolo. O runbook docs/implantacao/fase-1/dispositivos-estudo.md separa publicação aditiva de ativação: novas rotas familiares continuam ausentes até o produtor preparado estar implantado e os writers anteriores deixarem de atender. Sem backfill/ensaio remoto antes dessa prova; rollback após ativação somente para versão que compreenda o arquivo. A oferta não é liberada por esse bloco.
+
+`POST /auth/internal/guardian-authorization` é S2S com token obrigatório, sem headers X-Auth-* públicos. Uma consulta valida SID parental atual, conta ativa sem intenção de exclusão, perfil ativo, permissão específica, guarda e prova vigente. Retorno mínimo ligado ao usuário/SID/perfil/permissão; validade máxima2s, limitada pela sessão, guarda e prova. `manage_consents` não decorre de `read_progress` nem de associação financeira. Recuperação mantém ações de responsáveis já autorizados; não libera sessão de estudo.
+
+A prova legada preserva método/finalidade/activationBasis originais: não equivale a novo aceite. A ponte pelo proprietário antigo exige custódia NULL **e ausência de qualquer histórico de guardião no perfil**. Revogação, permissão restrita, prova vencida ou outro principal não podem voltar ao antigo account_user_id. Essa cerca também vale em `/auth/internal/access-identity`. SQL67/301, incluindo RED/GREEN dos quatro conflitos.
+
+A mesma cerca de histórico é obrigatória em `profileDelegationValid`: `createGrant`, `activate`, validação de sessão e reconhecimento do navegador não podem ressuscitar autoridade negada pelo antigo proprietário. SQL67/309 e regressão de estudo28/150. A aplicação pública de acompanhantes e a integração dos leitores de conteúdo continuam na fase1; a prova do repositório não conclui esses fluxos.
+
+## Consentimentos familiares (fase1, em integração)
+
+`@sistemazero/core/consents` resolve finalidade/contexto e precedência de negativas. `DrizzleConsentRepository` só insere decisões com autor/SID parental atuais e autenticação recente, CAS por autor e idempotência; revalida a prova antes de gravar. Auditoria e decisão são atômicas. Retirada própria exige referência atual e continua possível com o texto histórico retirado. Negativa não expira ou desaparece por revogação do guardião. A migration0035 adiciona políticas e FK do snapshot; preflight READ ONLY confirmou tabela de decisões vazia na staging. Nenhum texto real publicado.
+
+Somente a consulta interna consent-state está registrada. Escrita pública/UX, publicação qualificada, aferição, RLS e gates de execução ainda precisam integração. A fonte canônica é o Auth; parent_controls do Members é preferência, sem produzir consentimento. Guia e limites: docs/implantacao/fase-1/consentimentos.md. SQL83/367 e Core13/35; qualificação completa permanece aberta.
+
+`DrizzleConsentPolicyRepository` cria rascunhos imutáveis e publica com revisão explícita do hash pelo admin atual, CAS da versão publicada e recibo real (0036). Retirada terminal por versão com motivo/auditoria (0037) não apaga negativas familiares. Nenhum texto real publicado automaticamente. Cinco rotas administrativas específicas; consulta interna segue sem rota pública. Atenção: `t.UnionEnum` do Elysia instalado injeta default do primeiro valor, inclusive em filtros opcionais. Nos seletores de autorização/consentimento, usar união de literais sem default; omissão obrigatória é400. RED/GREEN do filtro e dos campos omitidos; SQL99/454, Core13/35, Gateway2/29. UI/RLS/aferição/consumidores ainda abertos.

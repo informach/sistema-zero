@@ -128,7 +128,9 @@ jobs:
         run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-build.test.ts
 
       - name: Lint (biome ci)
-        run: bun run ci
+        # Exibir todos os erros: centenas de avisos/infos podem consumir o teto
+        # de diagnósticos e esconder a causa da reprovação. Não altera as regras.
+        run: bun run ci --diagnostic-level=error --max-diagnostics=none
 
       # Studio's isolated unit runner intentionally discovers only src/. These QA
       # helpers live beside Playwright specs and local CLIs, so select them explicitly.
@@ -263,6 +265,9 @@ jobs:
         with:
           python-version: '3.13'
 
+      - name: Conferir fonte versionada de preços familiares
+        run: python packages/catalog/scripts/export-family-pricing.py check
+
       - name: Testes do Studio com CPU disponível para os projetos grandes
         run: bun run --filter '@sistemazero/studio' test
         env:
@@ -340,6 +345,13 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
 
+      - name: Preços e cotações familiares Catalog (Postgres real)
+        working-directory: packages/catalog
+        run: bun test tests/db/family-pricing.test.ts
+        env:
+          FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_PRICING_TEST_REQUIRED: '1'
+
       # O passo geral não fornece TEST_DATABASE_URL: sem estas etapas, as provas
       # financeiras de transação, concorrência e migrações seriam puladas.
       - name: Criar bancos descartáveis de Payments e Messaging
@@ -390,6 +402,8 @@ jobs:
       - name: Testes DB members (Postgres real)
         run: cd packages/members && bun test tests/db
         env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
           PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
           LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
@@ -441,6 +455,24 @@ jobs:
         env:
           INSTITUTIONS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/institutions_ci
           INSTITUTIONS_TEST_DATABASE_REQUIRED: "1"
+
+      # Revisão dos lotes1–19: bancos separados para locks de mural, fontes Auth e claims.
+      # O teste geral sem essas URLs não comprova SQL e concorrência.
+      - name: Criar bancos descartáveis da revisão Famílias e Escolas
+        run: |
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE auth_review_ci"
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE hub_review_ci"
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE funnel_extra_review_ci"
+
+      - name: Fontes institucionais, moderação e perfis extras no PostgreSQL
+        run: |
+          bun test --cwd packages/auth tests/db/institution-links.test.ts
+          bun test --cwd packages/hub tests/db/moderation-wall-races.test.ts
+          bun test --cwd packages/funnel tests/integration/extra-profile-slots-postgres.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/auth_review_ci
+          HUB_MODERATION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/hub_review_ci
+          MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
 
       - name: Migração do preço anual (Postgres isolado)
         working-directory: packages/catalog
@@ -494,6 +526,8 @@ jobs:
           TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
           # Fresh database is created by the guarded harness to exercise pre-existing profiles before 0023.
           PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
+          FAMILY_IDENTITY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          FAMILY_IDENTITY_TEST_REQUIRED: '1'
 
       - name: Typecheck (todos os pacotes)
         # Cada frontend também analisa centenas de milhares de linhas dos workspaces.
@@ -738,6 +772,13 @@ jobs:
 
       - name: Calendário, cupom e cartões no Admin Kids e Adultos
         run: node packages/admin/tests/campaign-browser.mjs
+
+      - name: Catálogo de famílias, larguras e retomada de preparação
+        run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Autorizações, revisão e retomada das operações
+        run: node packages/admin/tests/consent-policies-browser.mjs
+      - name: Autorizações na identidade visual dos responsáveis
+        run: node packages/community-kids/tests/parent-consent-browser.mjs
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs
@@ -1025,6 +1066,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/staging-deploy-baseline.mjs
 
+      - name: Exigir autodeploy nativo desligado antes da configuração
+        run: node scripts/ci/staging-native-autodeploy-guard.mjs
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
@@ -1221,6 +1265,9 @@ jobs:
             echo "nenhum serviço afetado por este push — nada a deployar ✅"
             exit 0
           fi
+          # Reconfere a condição depois do apply e antes de qualquer disparo da onda.
+          node scripts/ci/staging-native-autodeploy-guard.mjs
+
           echo "deployando no staging: ${!WANT[*]} (sha $GITHUB_SHA)"
 
           gql() { curl -sS --connect-timeout 5 --max-time "${2:-15}" -X POST -H "Authorization: Bearer $RAILWAY_TOKEN" -H 'content-type: application/json' -d "$1" "$RAILWAY_API"; }
@@ -1247,6 +1294,16 @@ jobs:
             done
             RAILWAY_DEPLOYMENTS="$entries" node scripts/ci/staging-deploy-monitor.mjs "$GITHUB_SHA"
           }
+
+          # Corte institucional: retirar a borda que aceita as mutações S2S antigas ANTES
+          # da migração Auth. O produtor antigo recebe indisponibilidade e pode repetir;
+          # não consegue recriar autoridade sem fonte durante a troca. Institutions novo
+          # só entra na onda restante, depois de Auth/Members estarem verificados.
+          if [ -n "${WANT[institutions]:-}" ] && [ -n "${WANT[auth]:-}" ] && [ -n "${WANT[api-gateway]:-}" ]; then
+            disparar api-gateway
+            esperar api-gateway
+            unset 'WANT[api-gateway]' 'DEP[api-gateway]'
+          fi
 
           # O wrapper é a barreira canônica: migrations/V0 -> Auth novo e antigos
           # REMOVED -> captura/baseline/V1. /readyz sozinho não libera os apps.

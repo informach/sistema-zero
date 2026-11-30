@@ -1,4 +1,10 @@
+import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import {
+  type InstitutionIdentityCommand,
+  type InstitutionIdentityReceipt,
+  sameInstitutionIdentityScope,
+} from '@sistemazero/core/institutions'
 import {
   type InstitutionLinkRecord,
   type InstitutionLinkSubject,
@@ -7,8 +13,8 @@ import {
 import type {
   FindInForceInput,
   InstitutionLinkRepository,
-  SaveInstitutionLinkInput,
 } from '../../src/domain/ports/institution-link-repository.port'
+import type { SaveInstitutionLinkInput } from './institution-link-projection'
 
 /**
  * Vínculos em memória: espelha o adapter Drizzle (um não encerrado por sujeito, instituição e
@@ -18,6 +24,69 @@ export class InMemoryInstitutionLinkRepository implements InstitutionLinkReposit
   readonly rows = new Map<string, InstitutionLinkRecord>()
   /** Liga uma falha na leitura do token (o login precisa seguir sem a claim). */
   failReads = false
+
+  readonly sources = new Map<string, InstitutionIdentityCommand>()
+  async applySource(
+    command: InstitutionIdentityCommand,
+    now: Date,
+  ): Promise<InstitutionIdentityReceipt> {
+    const before = this.sources.get(command.sourceRef)
+    if (before && !sameInstitutionIdentityScope(before.scope, command.scope))
+      throw new ValidationError('Contexto imutável')
+    if (
+      before?.version === command.version &&
+      (before.state !== command.state || before.scope.grade !== command.scope.grade)
+    )
+      throw new ValidationError('Versão divergente')
+    if (!before || before.version < command.version)
+      this.sources.set(command.sourceRef, structuredClone(command))
+    const source = this.sources.get(command.sourceRef)!
+    const scope = source.scope
+    const sources = [...this.sources.values()].filter((source) =>
+      sameInstitutionIdentityScope(scope, source.scope),
+    )
+    const active = sources.some((source) => source.state === 'active')
+    const status = active
+      ? 'active'
+      : sources.some((source) => source.state === 'prepared')
+        ? 'pending'
+        : 'ended'
+    const open = [...this.rows.values()].find(
+      (row) =>
+        row.subjectId === scope.subjectId &&
+        row.subjectKind === scope.subjectKind &&
+        row.institutionId === scope.institutionId &&
+        row.role === scope.role &&
+        row.status !== 'ended',
+    )
+    let linkId: string | null = open?.id ?? null
+    if (open)
+      this.rows.set(open.id, {
+        ...open,
+        status,
+        endsAt: status === 'ended' ? now : null,
+        updatedAt: now,
+      })
+    else if (status !== 'ended') {
+      linkId = randomUUID()
+      this.rows.set(linkId, {
+        id: linkId,
+        ...scope,
+        status,
+        startsAt: now,
+        endsAt: null,
+        createdAt: now,
+        updatedAt: now,
+      })
+    }
+    return {
+      sourceRef: source.sourceRef,
+      version: source.version,
+      state: source.state,
+      linkId,
+      active,
+    }
+  }
 
   async listInForce(
     subject: InstitutionLinkSubject,

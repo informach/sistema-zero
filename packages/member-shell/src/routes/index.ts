@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto'
 import { isContentFingerprint } from '@sistemazero/core/creations'
+import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { createAvatarFileRoutes } from './avatar-files'
@@ -17,6 +19,7 @@ import { redirect } from 'next/navigation'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isReadonlyImpersonation } from '../lib/act'
+import { isSameOriginRequest } from '../lib/csrf'
 import {
   DIRECT_DELIVERY_MIN_BYTES,
   resolveDownloadMedia,
@@ -1352,43 +1355,64 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   /**
    * Chaves dos pais de UM filho (aba Limites da página do filho; Famílias e Escolas, lote 2).
-   * Tela EXCLUSIVA dos pais: o shim do KIDS gateia com `requireParentGateAccountOnly`. O id
-   * precisa ser de um perfil da PRÓPRIA conta (`profiles.list()`), e o members confere de novo.
+   * Sessão parental própria e documento atual. Members/Auth decide guarda e permissão atuais;
+   * o vínculo financeiro não substitui a guarda nem bloqueia um acompanhante autorizado.
    */
   const parentChildControls = {
-    GET: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const { id } = await ctx.params
-      const denied = await requireOwnChild(id)
-      if (denied) return denied
+    GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const id = await currentParentProfile(req, (await ctx.params).id)
+      if (id instanceof Response) return id
       const { status, body } = await members.getChildControls(id)
-      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+      return privateParentResponse(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, status)
     },
     PUT: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
-      const { id } = await ctx.params
-      const patch = parseParentControlsPatch(await req.json().catch(() => null))
-      if (!patch) {
-        return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
-          { status: 400 },
+      const id = await currentParentProfile(req, (await ctx.params).id)
+      if (id instanceof Response) return id
+      if (
+        !isSameOriginRequest({
+          secFetchSite: req.headers.get('sec-fetch-site'),
+          origin: req.headers.get('origin'),
+          host:
+            req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host,
+        })
+      )
+        return privateParentResponse({ error: { code: 'FORBIDDEN' } }, 403)
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 8 * 1024, req.signal)
+      } catch (cause) {
+        req.signal.throwIfAborted()
+        return privateParentResponse(
+          {
+            error: {
+              code:
+                cause instanceof RequestBodyTooLargeError
+                  ? 'PAYLOAD_TOO_LARGE'
+                  : 'VALIDATION_ERROR',
+            },
+          },
+          cause instanceof RequestBodyTooLargeError ? 413 : 400,
         )
       }
-      const denied = await requireOwnChild(id)
-      if (denied) return denied
+      const patch = parseParentControlsPatch(input)
+      if (!patch) {
+        return privateParentResponse(
+          { error: { code: 'VALIDATION_ERROR', message: 'Corpo inválido' } },
+          400,
+        )
+      }
       const { status, body } = await members.setChildControls(id, patch)
-      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+      return privateParentResponse(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, status)
     },
   }
 
-  /** Tempo de uso de UM filho (aba Limites, lote 4): só o perfil da própria conta. */
+  /** Tempo de uso: sessão parental atual; read_progress é resolvido por Members/Auth. */
   const parentChildUsage = {
-    GET: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const { id } = await ctx.params
-      const denied = await requireOwnChild(id)
-      if (denied) return denied
+    GET: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const id = await currentParentProfile(req, (await ctx.params).id)
+      if (id instanceof Response) return id
       const { status, body } = await members.getChildUsage(id)
-      return NextResponse.json(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, { status })
+      return privateParentResponse(body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, status)
     },
   }
 
@@ -1413,19 +1437,25 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** O perfil é da própria conta? Senão 404, sem dizer se ele existe em outra família. */
-  async function requireOwnChild(id: string): Promise<Response | null> {
-    const list = await profiles.list()
-    if (list.status !== 200) {
-      return NextResponse.json(list.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
-        status: list.status,
-      })
-    }
-    if ((list.body?.profiles ?? []).some((profile) => profile.id === id)) return null
-    return NextResponse.json(
-      { error: { code: 'NOT_FOUND', message: 'Perfil não encontrado.' } },
-      { status: 404 },
-    )
+  function privateParentResponse(body: unknown, status: number) {
+    return NextResponse.json(body, { status, headers: { 'cache-control': 'private, no-store' } })
+  }
+  async function currentParentProfile(req: Request, profileInput: string) {
+    const user = await session.getSession()
+    if (!user) return privateParentResponse({ error: { code: 'UNAUTHORIZED' } }, 401)
+    if (user.status !== 'active' || user.kids?.kind !== 'parent' || user.act || user.activeProfile)
+      return privateParentResponse({ error: { code: 'PARENT_SESSION_REQUIRED' } }, 403)
+    const expected = IdentityUuidSchema.safeParse(req.headers.get('x-sz-session')),
+      actual = IdentityUuidSchema.safeParse(user.kids.sessionId)
+    if (!expected.success || !actual.success || expected.data !== actual.data)
+      return privateParentResponse({ error: { code: 'SESSION_CHANGED' } }, 409)
+    const id = IdentityUuidSchema.safeParse(profileInput)
+    return id.success
+      ? id.data
+      : privateParentResponse(
+          { error: { code: 'NOT_FOUND', message: 'Perfil não encontrado.' } },
+          404,
+        )
   }
 
   /**
@@ -1925,7 +1955,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       // `router.refresh()` da tela mostrar o novo; falha só adia até o próximo refresh.
       if (status === 200 && parsed.data.publicNickname !== undefined) {
         const viewer = await session.getSession()
-        if (viewer?.activeProfile && viewer.id === id) await gateway.refreshSession()
+        if (viewer?.activeProfile && viewer.id === id)
+          await gateway.refreshSession({ afterMutation: true })
       }
       return NextResponse.json(body, { status })
     },

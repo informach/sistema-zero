@@ -3,6 +3,7 @@ import {
   readSubscriptionCycleAccess,
   type SubscriptionCycleAccess,
 } from '@sistemazero/core/billing'
+import { type PlanChangeCreditInput, planChangeCredit } from '@sistemazero/core/family-plan'
 import { AggregateRoot } from '../shared/aggregate-root'
 import { InvalidStateTransitionError, ValidationError } from '../shared/errors'
 import { type Address, Customer } from '../value-objects/customer'
@@ -27,6 +28,20 @@ import {
   type PeriodConfirmationAudit,
   type PeriodConfirmationAuthority,
 } from './period-confirmation'
+import {
+  assertPlanChangeCreditInput,
+  CreditInUseError,
+  CreditSourceBusyError,
+  type PlanChangeCreditClaim,
+  readPlanChangeCredit,
+  readPlanChangeCreditHistory,
+} from './plan-change-credit'
+import {
+  assertRefundMetadataNotSupplied,
+  type RefundOperation,
+  readRefundHistory,
+  readRefundOperation,
+} from './refund-operation'
 
 /** Dados do QR Code Pix retornados pelo provedor. */
 export interface PixQrCode {
@@ -163,6 +178,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
     if (!input.consumerId) {
       throw new ValidationError('consumerId é obrigatório')
     }
+    assertRefundMetadataNotSupplied(input.metadata)
 
     const id = input.id ?? crypto.randomUUID()
     const now = new Date()
@@ -222,6 +238,38 @@ export class PaymentAggregate extends AggregateRoot<string> {
    * estruturalmente impossível, em vez de mascarar corrupção.
    */
   static restore(snapshot: PaymentSnapshot): PaymentAggregate {
+    const credit = readPlanChangeCredit(snapshot.metadata.planChangeCredit)
+    for (const claim of [
+      ...readPlanChangeCreditHistory(snapshot.metadata.planChangeCreditHistory),
+      ...(credit ? [credit] : []),
+    ])
+      if (
+        claim.sourcePaymentId !== snapshot.id ||
+        claim.consumerId !== snapshot.consumerId ||
+        claim.sourceAmountInCents !== snapshot.amountInCents.toString() ||
+        snapshot.cycleAccess?.kind !== 'VERIFIED_PERIOD' ||
+        claim.sourcePeriod.startsAt !== snapshot.cycleAccess.period.startsAt ||
+        claim.sourcePeriod.endsAt !== snapshot.cycleAccess.period.endsAt
+      )
+        throw new ValidationError('Fonte financeira da reserva de crédito foi alterada')
+    const refund = readRefundOperation(snapshot.metadata.refundOperation)
+    if (refund && (refund.state === 'SUCCEEDED') !== (snapshot.status === 'REFUNDED'))
+      throw new ValidationError('Liquidação e estado da operação de estorno são incoerentes')
+    for (const operation of [
+      ...readRefundHistory(snapshot.metadata.refundOperationHistory),
+      ...(refund ? [refund] : []),
+    ])
+      if (
+        operation.paymentId !== snapshot.id ||
+        operation.consumerId !== snapshot.consumerId ||
+        operation.method !== snapshot.methodType ||
+        operation.provider !== snapshot.provider ||
+        operation.providerPaymentId !== snapshot.providerPaymentId ||
+        operation.txid !== snapshot.txid ||
+        operation.amountInCents !== snapshot.amountInCents.toString() ||
+        operation.currency !== snapshot.currency
+      )
+        throw new ValidationError('Fonte financeira da operação de estorno foi alterada')
     const amount = Money.fromCents(snapshot.amountInCents, snapshot.currency)
     let method: PaymentMethod
     if (snapshot.methodType === 'CREDIT_CARD') {
@@ -438,6 +486,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
    * estorno em `metadata` (id da devolução no provedor + data) — sem coluna nova.
    */
   refund(info?: { providerRefundId?: string; refundedAt?: Date }): void {
+    if (this.refundOperation && this.refundOperation.state !== 'SUCCEEDED')
+      throw new ValidationError('O provedor ainda não confirmou o estorno')
     this.transitionTo(PaymentStatus.REFUNDED)
     if (info?.providerRefundId || info?.refundedAt) {
       this.state.metadata = {
@@ -447,6 +497,288 @@ export class PaymentAggregate extends AggregateRoot<string> {
       }
     }
     this.addEvent(new PaymentRefundedEvent(this.id, { consumerId: this.state.consumerId }))
+  }
+
+  get refundOperation(): RefundOperation | null {
+    return readRefundOperation(this.state.metadata.refundOperation)
+  }
+
+  /** Reserva integral exclusiva. Nova tentativa só após recusa comprovada, nunca UNKNOWN. */
+  requestRefund(now: Date): RefundOperation | null {
+    const prior = this.refundOperation
+    if (prior && prior.state !== 'REJECTED') return null
+    const credit = this.planChangeCredit
+    if (credit && credit.state !== 'RELEASED') {
+      if (credit.state !== 'RESERVED') throw new CreditInUseError()
+      // Nenhum efeito foi autorizado: o mesmo CAS preempta a reserva e inicia refund.
+      this.releaseUnstartedPlanChangeCredit(credit.changeId, credit.targetSubscriptionId, now)
+    }
+    const method = this.state.method.type
+    if (
+      this.state.status !== 'PAID' ||
+      (method !== 'PIX' && method !== 'CREDIT_CARD') ||
+      (method === 'PIX' && !this.state.txid) ||
+      (method === 'CREDIT_CARD' && !this.state.providerPaymentId)
+    )
+      throw new ValidationError('Pagamento não admite operação integral de estorno')
+    const id = crypto.randomUUID()
+    const providerRefundId =
+      method === 'PIX' ? id.replaceAll('-', '') : this.state.providerPaymentId
+    if (!providerRefundId) throw new ValidationError('Identificador financeiro do estorno ausente')
+    const operation: RefundOperation = {
+      id,
+      paymentId: this.id,
+      consumerId: this.state.consumerId,
+      state: 'EXECUTING',
+      method,
+      provider: this.state.provider,
+      providerPaymentId: this.state.providerPaymentId,
+      txid: this.state.txid,
+      amountInCents: this.state.amount.amountInCents.toString(),
+      currency: this.state.amount.currency,
+      requestedAt: now.toISOString(),
+      executionId: crypto.randomUUID(),
+      startedAt: now.toISOString(),
+      observedAt: null,
+      completedAt: null,
+      providerStatus: null,
+      providerRefundId,
+    }
+    const history = readRefundHistory(this.state.metadata.refundOperationHistory)
+    this.state.metadata = {
+      ...this.state.metadata,
+      ...(prior ? { refundOperationHistory: [...history, prior] } : {}),
+      refundOperation: operation,
+    }
+    this.state.updatedAt = new Date(now)
+    return operation
+  }
+
+  observeRefund(
+    executionId: string,
+    state: 'UNKNOWN' | 'PENDING' | 'SUCCEEDED' | 'REJECTED',
+    providerStatus: string,
+    now: Date,
+  ): boolean {
+    const operation = this.refundOperation
+    if (
+      !operation ||
+      operation.executionId !== executionId ||
+      operation.state === 'SUCCEEDED' ||
+      operation.state === 'REJECTED'
+    )
+      return false
+    this.state.metadata = {
+      ...this.state.metadata,
+      refundOperation: {
+        ...operation,
+        state,
+        observedAt: now.toISOString(),
+        providerStatus,
+        completedAt: state === 'SUCCEEDED' || state === 'REJECTED' ? now.toISOString() : null,
+      },
+    }
+    this.state.updatedAt = new Date(now)
+    if (state === 'SUCCEEDED')
+      this.refund({ providerRefundId: operation.providerRefundId, refundedAt: now })
+    return true
+  }
+
+  get planChangeCredit(): PlanChangeCreditClaim | null {
+    return readPlanChangeCredit(this.state.metadata.planChangeCredit)
+  }
+
+  reservePlanChangeCredit(
+    input: PlanChangeCreditInput & {
+      consumerId: string
+      targetIdempotencyKey: string
+      targetRequestHash: string
+    },
+    now: Date,
+  ): { claim: PlanChangeCreditClaim; created: boolean } {
+    assertPlanChangeCreditInput(input)
+    const prior = this.planChangeCredit
+    if (prior && prior.state !== 'RELEASED') {
+      if (
+        prior.changeId !== input.changeId ||
+        prior.accountId !== input.accountId ||
+        prior.targetLeadId !== input.targetLeadId ||
+        prior.targetIdempotencyKey !== input.targetIdempotencyKey ||
+        prior.targetRequestHash !== input.targetRequestHash ||
+        prior.amountInCents !== String(input.creditCents)
+      )
+        throw new CreditSourceBusyError()
+      return { claim: prior, created: false }
+    }
+    const refund = this.refundOperation
+    if (
+      this.state.status !== 'PAID' ||
+      (refund && refund.state !== 'REJECTED') ||
+      input.sourcePaymentId !== this.id ||
+      input.consumerId !== this.consumerId
+    )
+      throw new CreditSourceBusyError()
+    const owner = this.state.metadata.accountUserId
+    if (
+      (owner !== undefined && owner !== input.accountId) ||
+      (owner === undefined &&
+        this.customer?.email.toLowerCase().trim() !== input.accountEmail.toLowerCase().trim())
+    )
+      throw new ValidationError('A captura não pertence à conta da troca')
+    const access = this.state.cycleAccess
+    if (
+      access?.kind !== 'VERIFIED_PERIOD' ||
+      this.amount.amountInCents > BigInt(Number.MAX_SAFE_INTEGER)
+    )
+      throw new ValidationError('Período da captura não comprovado')
+    const credit = planChangeCredit({
+      paidCents: Number(this.amount.amountInCents),
+      periodStartsAt: access.period.startsAt,
+      periodEndsAt: access.period.endsAt,
+      now,
+    })
+    if (credit.creditCents !== input.creditCents)
+      throw new ValidationError('O crédito mudou; confira a cotação da troca')
+    const claim: PlanChangeCreditClaim = {
+      changeId: input.changeId,
+      sourcePaymentId: this.id,
+      consumerId: this.consumerId,
+      accountId: input.accountId,
+      targetLeadId: input.targetLeadId,
+      targetSubscriptionId: crypto.randomUUID(),
+      targetIdempotencyKey: input.targetIdempotencyKey,
+      targetRequestHash: input.targetRequestHash,
+      amountInCents: String(input.creditCents),
+      sourceAmountInCents: this.amount.amountInCents.toString(),
+      sourcePeriod: access.period,
+      state: 'RESERVED',
+      executionId: null,
+      createdAt: now.toISOString(),
+      startedAt: null,
+      observedAt: null,
+      targetPaymentId: null,
+      releaseReason: null,
+    }
+    this.state.metadata = {
+      ...this.state.metadata,
+      ...(prior
+        ? {
+            planChangeCreditHistory: [
+              ...readPlanChangeCreditHistory(this.state.metadata.planChangeCreditHistory),
+              prior,
+            ],
+          }
+        : {}),
+      planChangeCredit: claim,
+    }
+    this.state.updatedAt = new Date(now)
+    return { claim, created: true }
+  }
+
+  startPlanChangeCredit(
+    changeId: string,
+    targetSubscriptionId: string,
+    now: Date,
+  ): PlanChangeCreditClaim | null {
+    const claim = this.planChangeCredit
+    if (
+      !claim ||
+      claim.changeId !== changeId ||
+      claim.targetSubscriptionId !== targetSubscriptionId ||
+      claim.state !== 'RESERVED' ||
+      (this.refundOperation && this.refundOperation.state !== 'REJECTED')
+    )
+      return null
+    const started: PlanChangeCreditClaim = {
+      ...claim,
+      state: 'EXECUTING',
+      executionId: crypto.randomUUID(),
+      startedAt: now.toISOString(),
+    }
+    this.state.metadata = { ...this.state.metadata, planChangeCredit: started }
+    this.state.updatedAt = new Date(now)
+    return started
+  }
+
+  releaseUnstartedPlanChangeCredit(
+    changeId: string,
+    targetSubscriptionId: string,
+    now: Date,
+  ): boolean {
+    const claim = this.planChangeCredit
+    if (
+      !claim ||
+      claim.changeId !== changeId ||
+      claim.targetSubscriptionId !== targetSubscriptionId ||
+      claim.state !== 'RESERVED'
+    )
+      return false
+    this.state.metadata = {
+      ...this.state.metadata,
+      planChangeCredit: {
+        ...claim,
+        state: 'RELEASED',
+        observedAt: now.toISOString(),
+        releaseReason: 'BEFORE_TARGET_EXECUTION',
+      },
+    }
+    this.state.updatedAt = new Date(now)
+    return true
+  }
+
+  observePlanChangeCredit(
+    changeId: string,
+    targetSubscriptionId: string,
+    executionId: string | null,
+    state: 'UNKNOWN' | 'APPLIED',
+    targetPaymentId: string | null,
+    now: Date,
+  ): boolean {
+    const claim = this.planChangeCredit
+    if (
+      !claim ||
+      claim.changeId !== changeId ||
+      claim.targetSubscriptionId !== targetSubscriptionId ||
+      !executionId ||
+      claim.executionId !== executionId ||
+      (claim.state !== 'EXECUTING' && claim.state !== 'UNKNOWN')
+    )
+      return false
+    this.state.metadata = {
+      ...this.state.metadata,
+      planChangeCredit: { ...claim, state, targetPaymentId, observedAt: now.toISOString() },
+    }
+    this.state.updatedAt = new Date(now)
+    return true
+  }
+
+  releaseRevertedPlanChangeCredit(
+    changeId: string,
+    targetSubscriptionId: string,
+    targetPaymentId: string,
+    reason: 'TARGET_REFUNDED_AND_CANCELED' | 'TARGET_UNPAID_AND_CANCELED',
+    now: Date,
+  ): boolean {
+    const claim = this.planChangeCredit
+    if (
+      !claim ||
+      claim.changeId !== changeId ||
+      claim.targetSubscriptionId !== targetSubscriptionId ||
+      claim.state === 'RELEASED'
+    )
+      return false
+    this.state.metadata = {
+      ...this.state.metadata,
+      planChangeCredit: {
+        ...claim,
+        state: 'RELEASED',
+        targetPaymentId,
+        releaseReason: reason,
+        observedAt: now.toISOString(),
+      },
+    }
+    this.state.updatedAt = new Date(now)
+    return true
   }
 
   /**

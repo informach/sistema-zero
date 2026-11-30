@@ -27,8 +27,7 @@ type Service = GatewayConfigInput['services'][string]
  * (ensure-buyer, password-tokens…).
  */
 export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
-  'auth-internal-institution-links-save',
-  'auth-internal-institution-links-end',
+  'auth-internal-institution-link-sources-apply',
   'auth-internal-institution-links-check',
   'auth-internal-profiles-create',
   'auth-internal-profiles-ownership',
@@ -302,15 +301,9 @@ export function institutionsGateway(opts: {
       // ── Vínculos no auth (lote 10 no auth, borda no lote 11) ─────────────────────────────
       {
         ...vinculoNoAuth,
-        id: 'auth-internal-institution-links-save',
+        id: 'auth-internal-institution-link-sources-apply',
         methods: ['POST'],
-        pathPattern: vinculos,
-      },
-      {
-        ...vinculoNoAuth,
-        id: 'auth-internal-institution-links-end',
-        methods: ['POST'],
-        pathPattern: `${vinculos}/:id/end`,
+        pathPattern: '/auth/internal/institution-link-sources/apply',
       },
       {
         ...vinculoNoAuth,

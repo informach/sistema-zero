@@ -8,6 +8,10 @@ import {
   productionSource,
 } from '../../.railway/production-sources'
 import {
+  qualifiedStagingSource,
+  STAGING_QUALIFIED_GITHUB_SOURCES,
+} from '../../.railway/staging-sources'
+import {
   railwayCliVersion,
   railwayEnvironments,
   runConfig,
@@ -292,5 +296,23 @@ describe('origens de produção qualificadas após native off', () => {
     expect(productionSource('members').rootDirectory).toBe('/')
     expect(Object.hasOwn(productionSource('helpdesk'), 'rootDirectory')).toBe(false)
     expect(Object.hasOwn(productionSource('helpdesk'), 'branch')).toBe(false)
+  })
+})
+
+describe('origem de Institutions staging qualificada após native off', () => {
+  test('preserva repo sem reinjetar branch, checkSuites ou rootDirectory; demais fontes seguem a definição anterior', () => {
+    expect(STAGING_QUALIFIED_GITHUB_SOURCES).toEqual({
+      institutions: { type: 'github', repo: 'informach/sistema-zero' },
+    })
+    expect(qualifiedStagingSource('institutions')).toEqual({
+      type: 'github',
+      repo: 'informach/sistema-zero',
+    })
+    for (const name of [...PRODUCTION_APPLICATION_NAMES, 'palco-gravacao', 'toString'])
+      expect(qualifiedStagingSource(name)).toBeUndefined()
+    const definition = readFileSync(new URL('../../.railway/railway.ts', import.meta.url), 'utf8')
+    expect(definition).toContain('qualifiedStagingSource(name) ??')
+    expect(definition).toContain('? productionSource(name)')
+    expect(definition).toContain("branch: 'staging'")
   })
 })

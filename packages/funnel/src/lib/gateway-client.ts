@@ -1,4 +1,5 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 
@@ -177,6 +178,7 @@ export interface GrantMembersInput {
 
 /** Corpo de `POST /subscriptions` (gateway → payments): assinatura de cartão. */
 export interface CreateSubscriptionInput {
+  planChangeCredit?: PlanChangeCreditInput
   amountInCents: number
   firstChargeAmountInCents?: number
   /** Mensal = 1, anual = 12 (da oferta do catálogo). */

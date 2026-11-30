@@ -12,6 +12,7 @@ import {
   InMemoryStaffRepository,
   silentLogger,
 } from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 // O preço do código na tela Planos (lote 15, regra adotada 30). Contrato em
 // docs/familias-e-escolas/contratos/lote-15-planos.md (seções 7 e 8.5).
@@ -26,6 +27,7 @@ async function montar() {
   const gateway = new FakeInstitutionsGateway()
   const store = new InMemoryEnrollmentStore(staff, invitations)
   const service = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(store, gateway, () => new Date('2026-12-01T15:00:00Z')),
     repo: store,
     tenant: (id) => store.tenant(id),
     gateway,

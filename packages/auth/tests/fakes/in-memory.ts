@@ -58,7 +58,10 @@ import {
   profileDetailsState,
 } from '../../src/domain/profile/profile-details'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
-import { EmailAlreadyInUseError } from '../../src/domain/user/user.errors'
+import {
+  AccountDeletionInProgressError,
+  EmailAlreadyInUseError,
+} from '../../src/domain/user/user.errors'
 
 /** Logger silencioso para os testes. */
 export const silentLogger: Logger = {
@@ -85,6 +88,7 @@ export const fakeHasher: PasswordHasher = {
 export class InMemoryUserRepository implements UserRepository {
   readonly byId = new Map<string, UserAggregate>()
   readonly profileIdsByAccount = new Map<string, string[]>()
+  readonly deletionPreparations = new Map<string, string[]>()
   readonly deletionReceipts = new Map<string, string[]>()
 
   async findById(id: string): Promise<UserAggregate | null> {
@@ -101,6 +105,7 @@ export class InMemoryUserRepository implements UserRepository {
   }
 
   async create(user: UserAggregate): Promise<void> {
+    if (this.deletionPreparations.has(user.id)) throw new AccountDeletionInProgressError()
     for (const existing of this.byId.values()) {
       if (existing.email === user.email) throw new EmailAlreadyInUseError()
     }
@@ -137,6 +142,7 @@ export class InMemoryUserRepository implements UserRepository {
   }
 
   async update(user: UserAggregate, expectedVersion: number): Promise<boolean> {
+    if (this.deletionPreparations.has(user.id)) throw new AccountDeletionInProgressError()
     const existing = this.byId.get(user.id)
     if (!existing || existing.version !== expectedVersion) return false
     // Como o SQL: o `update` nunca escreve a primeira entrada (só `markFirstSignIn`).
@@ -158,7 +164,11 @@ export class InMemoryUserRepository implements UserRepository {
     if (!user) return null
     user.changeStatus('blocked')
     this.byId.set(id, UserAggregate.restore(user.toSnapshot()))
-    return { profileIds: [...(this.profileIdsByAccount.get(id) ?? [])] }
+    const profileIds = this.deletionPreparations.get(id) ?? [
+      ...(this.profileIdsByAccount.get(id) ?? []),
+    ]
+    this.deletionPreparations.set(id, profileIds)
+    return { profileIds: [...profileIds] }
   }
 
   async findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null> {
@@ -602,6 +612,15 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
   /** `accounts` alimenta o LEFT JOIN do `searchWithAccount` (ausente → `account: null`). */
   constructor(private readonly accounts?: InMemoryUserRepository) {}
 
+  async canUseLegacySession(owner: ProfileOwner): Promise<boolean> {
+    // These fixtures only model legacy profiles. Canonical custody and history use real SQL tests.
+    const profile = await this.findById(owner.profileId)
+    return (
+      this.accountActive(owner.accountUserId) &&
+      Boolean(profile?.isSelectable && profile.belongsTo(owner.accountUserId))
+    )
+  }
+
   async searchWithAccount(
     filter: SearchProfilesFilter,
   ): Promise<{ items: ProfileWithAccountRow[]; total: number }> {
@@ -657,6 +676,14 @@ export class InMemoryProfileRepository implements ProfileRepository, ProfileAdmi
 
   async listActiveByAccount(accountUserId: string): Promise<ProfileAggregate[]> {
     return (await this.listForParent(accountUserId)).filter((profile) => profile.isSelectable)
+  }
+
+  async listLegacyForSession(accountUserId: string, includePending: boolean) {
+    // Esta fixture representa somente perfis legados; custódia canônica é provada no PostgreSQL.
+    if (!this.accountActive(accountUserId)) return []
+    return includePending
+      ? this.listForParent(accountUserId)
+      : this.listActiveByAccount(accountUserId)
   }
 
   async findById(id: string): Promise<ProfileAggregate | null> {

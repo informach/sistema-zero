@@ -1,5 +1,9 @@
 import { t } from 'elysia'
 
+const UUID_STRING = t.String({
+  pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+})
+
 const AddressSchema = t.Object({
   street: t.String({ minLength: 1, maxLength: 200 }),
   number: t.String({ minLength: 1, maxLength: 20 }),
@@ -68,6 +72,20 @@ export const ProcessPaymentBody = t.Object({
  * aplicação (→ 422). `card` (sem parcelas — cada ciclo é uma cobrança) é obrigatório.
  */
 export const CreateSubscriptionBody = t.Object({
+  planChangeCredit: t.Optional(
+    t.Object({
+      sourcePaymentId: UUID_STRING,
+      changeId: UUID_STRING,
+      accountId: UUID_STRING,
+      targetLeadId: UUID_STRING,
+      accountEmail: t.String({
+        minLength: 3,
+        maxLength: 320,
+        pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$',
+      }),
+      creditCents: t.Integer({ minimum: 1, maximum: 1_000_000_000 }),
+    }),
+  ),
   firstChargeAmountInCents: t.Optional(t.Integer({ minimum: 300, maximum: 1_000_000_000 })),
   amountInCents: t.Integer({
     minimum: 1,
@@ -98,10 +116,6 @@ export const CreateSubscriptionBody = t.Object({
     last4: t.String({ minLength: 4, maxLength: 4 }),
   }),
   metadata: t.Optional(t.Record(t.String({ maxLength: 64 }), t.Unknown(), { maxProperties: 50 })),
-})
-
-const UUID_STRING = t.String({
-  pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
 })
 
 /**

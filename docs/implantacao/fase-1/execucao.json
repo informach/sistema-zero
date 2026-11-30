@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "phase": "P1",
+  "scope": "Famílias independentes completas, conforme plano e delta da staging revisada",
+  "authorizedOn": "2026-11-29",
+  "checkout": "C:\\Users\\tocha\\projects\\sistema-zero-fase1-20261129",
+  "initialCodeRefs": {
+    "HEAD": "9466bba59773c1fd8ef8bdf15421e54308227acf",
+    "origin/main": "f45209fca800525e6e819ce1102ead68dc14278d",
+    "origin/staging": "9466bba59773c1fd8ef8bdf15421e54308227acf"
+  },
+  "sourceMatrixSha256": "4155a90f5999558316996edd9b217cb4538d5d77944ccb89448f9ce4f7b83ddd",
+  "proposalContractsSha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831",
+  "releaseState": "not_released",
+  "executionProtocol": {
+    "changedOn": "2026-11-30",
+    "direction": "Concluir uma etapa, revisar e corrigir seus achados antes da próxima; full review integrado ao final.",
+    "activeTask": "P1-02",
+    "order": [
+      "P1-01",
+      "P1-02",
+      "P1-03",
+      "P1-04",
+      "P1-05",
+      "P1-06",
+      "P1-07",
+      "P1-08",
+      "P1-09",
+      "P1-10",
+      "P1-11",
+      "P1-12",
+      "P1-13",
+      "P1-14",
+      "P1-15",
+      "P1-16",
+      "P1-17",
+      "P1-18",
+      "P1-19",
+      "P1-20",
+      "P1-21"
+    ],
+    "partialWorkPreserved": ["P1-03", "P1-04", "P1-10"],
+    "rule": "in_progress registra trabalho parcial existente; apenas activeTask recebe novo desenvolvimento. Dependência cruzada estritamente necessária é registrada na etapa ativa, sem ampliar a outra frente. Nenhum aceite é presumido.",
+    "checkpoint": "docs/implantacao/fase-1/frentes-preservadas.md"
+  },
+  "reviewPrerequisite": {
+    "resolvedFindings": 13,
+    "globalCiAndStagingRollout": "success",
+    "codeCommit": "9466bba59773c1fd8ef8bdf15421e54308227acf",
+    "globalCiCommit": "5897f9dda25e58801226c4bd3c14652e6c092516",
+    "globalCiRunId": 46321546835,
+    "evidencePath": "docs/implantacao/fase-1/revisao-fechamento.json",
+    "qualification": "CI global/rollout aprovado na base de runtime da revisão; depois disso 9466 altera somente fixture Hub e relatório. Tipos complementares aprovados em a3dcac4e4. Não é aprovação global de toda a implementação posterior de P1."
+  },
+  "tasks": [
+    {
+      "id": "P1-01",
+      "title": "Fixar baseline, contratos e decisões de transição",
+      "dependencies": [],
+      "requirements": ["R55", "R56", "R57", "R59", "R60", "R76", "R93", "R96"],
+      "acceptance": ["T01", "T13", "T20", "T34", "T37"],
+      "status": "completed",
+      "evidence": [
+        {
+          "kind": "readonly_production_inventory",
+          "path": "docs/implantacao/fase-1/inventario-producao.json",
+          "sha256": "709dcb2f3832a00dc5741dfe02e98e266fb5d8ea0cdaf82af3b3f9b1e0d70695"
+        },
+        {
+          "kind": "focused_core_tests",
+          "command": "bun test tests/family-platform-contracts.test.ts",
+          "cwd": "packages/core",
+          "passed": 10,
+          "failed": 0,
+          "assertions": 56
+        },
+        {
+          "kind": "independent_review",
+          "findings": 2,
+          "corrected": 2,
+          "red": "8pass/2fail",
+          "green": "10pass/0fail/55asserts"
+        },
+        {
+          "kind": "shared_purchase_contract_preparation",
+          "path": "packages/core/src/family-commerce/purchased-offer.ts",
+          "command": "bun test tests/family-purchased-offer.test.ts",
+          "cwd": "packages/core",
+          "passed": 8,
+          "failed": 0,
+          "assertions": 40,
+          "scope": "Contrato financeiro V2 para P1-05; não implementa o checkout nem encerra P1-05.",
+          "independentReviewFindings": 2,
+          "corrected": 2,
+          "regressionRed": "6pass/2fail",
+          "regressionGreen": "8pass/0fail/40asserts"
+        },
+        {
+          "kind": "purchased_delivery_capacity_contract",
+          "path": "packages/core/src/family-commerce/purchased-offer.ts",
+          "passed": 14,
+          "failed": 0,
+          "assertions": 56,
+          "scope": "Entrega discriminada, referência ao plano, quantidade adquirida separada da seleção tardia; não conclui P1-05.",
+          "red": "0pass/1fail: perfil adicional exigia recurso fictício",
+          "independentReview": "P2 de compra antes de existir perfil corrigido com seleção pendente."
+        },
+        {
+          "kind": "shared_zod_runtime_alignment",
+          "version": "4.3.6",
+          "packages": ["auth", "catalog", "funnel", "payments"],
+          "failureRunId": 46356272292,
+          "failure": "Auth compunha schemaUUID4.3 com ZodArray4.5; incompatibilidade de versão no tipo interno e quantidade inferida unknown[].",
+          "verification": {
+            "authSql": "58pass/0fail/257asserts",
+            "catalogSql": "23pass/0fail/103asserts",
+            "catalogHttp": "67pass/0fail/185asserts",
+            "funnelLegacySnapshotAndInput": "21pass/0fail/40asserts",
+            "paymentsAggregates": "40pass/0fail/116asserts",
+            "frozenInstall": "passed_ignore_scripts"
+          },
+          "typeQualification": "pending_corrected_commit_github",
+          "scope": "Mesma versão do Core; tipos Bun já usados fixados sem upgrade colateral. Não conclui os fluxos da fase."
+        },
+        {
+          "kind": "sequential_baseline_review",
+          "sourceCommit": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
+          "manifest": "docs/implantacao/fase-1/baseline-revisao.json",
+          "classifiedMainFiles": 36,
+          "visualSourceFiles": 22,
+          "resourceTablesReadOnly": 45,
+          "arquipelagoClassification": "Testes da equipe admin, confirmação expressa da direção; sem adaptador legado.",
+          "pythonObjectsObserved": 56,
+          "pythonExplicit": 0,
+          "sharedUnclassifiedObjectsPreserved": 16,
+          "contractsRegistry": "docs/implantacao/fase-1/contratos-runtime.md",
+          "focusedPassed": 14,
+          "assertions": 70,
+          "independentReviewFindings": 1,
+          "corrected": 1,
+          "reviewPath": ".compozy/tasks/fase1-familias/reviews-004/issue_001.md",
+          "browserFailureRunId": 46383261555,
+          "correctedBrowserRunId": 46383907252,
+          "browserState": "success",
+          "scope": "Artefatos e verificação da P1-01; nenhuma etapa seguinte encerrada e nenhuma nova oferta liberada.",
+          "classifiedHistoricalFiles": 27,
+          "distinctMainPaths": 61,
+          "inspectedCaptures": 15,
+          "visualReview": "docs/implantacao/fase-1/evidencias/baseline-main/revisao.json",
+          "closure": "docs/implantacao/fase-1/fechamento-p1-01.md"
+        }
+      ],
+      "limitations": [
+        "Inspeção da referência não aprova novos fluxos, tablet físico nem gateF1; esses aceites permanecem nas etapas de entrega/liberação."
+      ]
+    },
+    {
+      "id": "P1-02",
+      "title": "Família durável, responsáveis e admissão por fonte",
+      "dependencies": ["P1-01"],
+      "requirements": ["R19", "R20", "R23", "R28", "R31", "R55", "R59", "R77", "R80", "R95"],
+      "acceptance": ["T01", "T02", "T03", "T04", "T27", "T36"],
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "postgresql_focused_integration",
+          "command": "bun test tests/db/family-identity.test.ts",
+          "cwd": "packages/auth",
+          "passed": 35,
+          "failed": 0,
+          "assertions": 154,
+          "scope": "Persistência, ponte legada, permissões, convites, sessões delegadas e retirada terminal de códigos/aparelhos; concorrência, emissão tardia, troca de autorizador e rollback atômico."
+        },
+        {
+          "kind": "independent_invitation_review",
+          "findings": 1,
+          "corrected": 1,
+          "regression_red": "Aceite de convite pendente anterior à retirada permitido sem conferência de versão.",
+          "regression_green": "Versão atual conferida sob lock; convite novo após retirada permite restabelecimento explícito."
+        },
+        {
+          "kind": "github_sql",
+          "runId": 46334094976,
+          "sha": "78a4ac8726ee2a715d75e6f82b2a0086b8290afd",
+          "result": "success",
+          "services": 6
+        },
+        {
+          "kind": "github_auth_typecheck",
+          "runId": 46335022184,
+          "job": "tipos-identidade-comunidade",
+          "sha": "54eb72caab54ef958fb582131489208d0cec7eb4",
+          "result": "success",
+          "scope": "Grupo Auth/Institutions/Hub aprovado; interfaces ainda em execução na consulta."
+        },
+        {
+          "kind": "legacy_study_regression",
+          "command": "bun test tests/db/study-access.test.ts",
+          "cwd": "packages/auth",
+          "passed": 28,
+          "failed": 0,
+          "assertions": 150
+        },
+        {
+          "kind": "migration_safety",
+          "command": "bun test tests/unit/migration-safety.test.ts && bun run check:migrations",
+          "cwd": "packages/auth",
+          "passed": 3,
+          "failed": 0,
+          "assertions": 3,
+          "preflight": "docs/implantacao/fase-1/migration-preflight.json"
+        },
+        {
+          "kind": "independent_study_review",
+          "findings": 2,
+          "corrected": 2,
+          "red": "Troca de autorizador preservava grant antigo; refresh persistido tardiamente revalidava sessão retirada.",
+          "green": "Nova credencial preserva histórico encerrado; referência da ativação permite fechar a janela antes do refresh."
+        },
+        {
+          "kind": "legacy_deletion_protocol_fence",
+          "migration": "0033_groovy_wendell_rand",
+          "postgresql": {
+            "command": "bun test tests/db/family-identity.test.ts",
+            "cwd": "packages/auth",
+            "passed": 47,
+            "failed": 0,
+            "assertions": 196
+          },
+          "reactivationRed": "0pass/1fail: edição comum reativava conta já preparada para purga",
+          "legacyRegression": "3pass/0fail/12asserts",
+          "adminBoundary": "1pass/0fail/2asserts: recusa antes da purga externa",
+          "independentReview": "P1 de reativação corrigido; P2 de reutilização por DELETE direto corrigido com intenção e consulta do recibo terminal",
+          "scope": "Cerca permanente da cascata legada. Não implementa o protocolo novo de remoção adulta, UI, recuperação de guarda ou purga distribuída."
+        },
+        {
+          "kind": "durable_family_identity_backfill",
+          "migration": "0034_cold_hydra",
+          "runbook": "docs/implantacao/fase-1/migracao-identidade.md",
+          "postgresql": {
+            "passed": 58,
+            "failed": 0,
+            "assertions": 257
+          },
+          "scope": "Coorte congelada, checkpoint por item, CLI dry-run/apply limitado e retomável. Sem aplicação real em staging/produção. Não conclui P1-02/P1-20.",
+          "independentReview": {
+            "findings": 1,
+            "corrected": 1,
+            "red": "0pass/1fail:23505 de outro principal prendia o primeiro item",
+            "green": "58pass/0fail/257asserts"
+          }
+        },
+        {
+          "kind": "guarded_profile_reader_sql",
+          "command": "bun test packages/auth/tests/db/family-identity.test.ts",
+          "passed": 62,
+          "failed": 0,
+          "assertions": 282,
+          "qualification": "Leitor privado com prova vigente, paginação, guarda independente da associação financeira e revogação com SID aberto. Revisão independente sem novos achados. Rotas públicas ainda sem integração no main; não encerra P1-02."
+        },
+        {
+          "kind": "current_guardian_authorization_sql",
+          "passed": 67,
+          "failed": 0,
+          "assertions": 301,
+          "command": "bun test packages/auth/tests/db/family-identity.test.ts",
+          "qualification": "Consulta interna aditiva com sessão/prova/permissão atuais; reconhece preservação histórica sem inventar aceite. RED reproduziu bypass em quatro conflitos com custódia NULL; GREEN impede fallback na presença de qualquer histórico canônico. API Auth publicada antes da troca do consumidor Members; não encerra identidade nem fase."
+        },
+        {
+          "kind": "study_legacy_authority_regression",
+          "passed": 67,
+          "failed": 0,
+          "assertions": 309,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 150,
+          "qualification": "O mesmo bypass existia em criação/ativação/validação de aparelhos. RED comprovou três caminhos nos quatro conflitos; GREEN usa o predicado de ausência de histórico nos três SELECTs que alimentam a delegação. Não conclui seleção/delegação para acompanhantes pela aplicação pública."
+        },
+        {
+          "kind": "versioned_family_consent_ledger",
+          "corePassed": 13,
+          "coreAssertions": 35,
+          "sqlPassed": 83,
+          "sqlAssertions": 367,
+          "failed": 0,
+          "qualification": "Ledger Auth, CAS por autor, idempotência, negativas persistentes, snapshot de política/texto por FK, retirada explícita e decisão/auditoria atômicas. API interna sem identidade dos autores. 0035 gerada; preflight readonly constatou zero decisões na staging. Publicação qualificada de textos, escrita pública/UX, aferição, RLS e consumidores de política ainda abertos. Não conclui P1-02/03."
+        },
+        {
+          "kind": "consent_policy_review_publication_withdrawal",
+          "sqlPassed": 99,
+          "sqlAssertions": 454,
+          "corePassed": 13,
+          "coreAssertions": 35,
+          "gatewayPassed": 2,
+          "gatewayAssertions": 29,
+          "failed": 0,
+          "qualification": "Rascunhos imutáveis, revisão explícita pelo admin atual, recibo real ligado por FK a política/texto/autor/momento, CAS da publicação, retirada terminal e auditoria atômica. API/Gateway somente gestão, sem suporte/criança/instituição. RED reproduziu filtro implícito UnionEnum; GREEN usa uniões de literais e exige seletores explícitos. Nenhum texto real publicado. UI de gestão/famílias, aferição/RLS e consumidores ainda abertos."
+        },
+        {
+          "kind": "consent_policy_admin_interface",
+          "path": "packages/admin/src/app/admin/autorizacoes",
+          "browserRunId": 46369657312,
+          "browserCommit": "f5d9cf53e142b5e445419fc24c738af12b0b44bf",
+          "browserResult": "success",
+          "widths": [1440, 1024, 768, 390, 320],
+          "screenshotsInspected": true,
+          "bffPassed": 9,
+          "bffAssertions": 53,
+          "independentFindings": 3,
+          "corrected": 3,
+          "qualification": "UI e CSS reais, transporte controlado: revisão, CAS, perda de resposta, nonce preservado, estado atual no reenvio, bloqueio de troca de formulário pendente, texto literal e mudança de comunidade. Capturas inspecionadas; ajuste posterior dos filtros mobile volta ao CI. Não publica textos reais nem libera oferta nova."
+        },
+        {
+          "kind": "parent_consent_review",
+          "corePassed": 15,
+          "coreAssertions": 53,
+          "authSqlPassed": 107,
+          "authSqlAssertions": 497,
+          "failed": 0,
+          "qualification": "Texto atual, decisão própria e estado agregado sem dados de outro guardião; sessão/guarda atuais e recência explícita; negativa geral e recuperação de custódia. Reuso transacional do resolvedor. Factory parental estrita ainda não registrada na aplicação pública. UI parental e gates de consumo permanecem abertos; revisão independente sem novos achados."
+        },
+        {
+          "kind": "public_guardian_study_block",
+          "authSqlPassed": 116,
+          "authSqlAssertions": 525,
+          "publicStudyCases": 9,
+          "publicStudyAssertions": 28,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 150,
+          "ownProfileHttpPassed": 5,
+          "ownProfileHttpAssertions": 18,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-005",
+          "qualification": "Acompanhante cria, lista, reconhece, entra, renova JWT, consulta o próprio perfil, altera e revoga suas autorizações. Sessão parental/guarda/versão revalidadas na transação e janela aplicada após INSERT com rollback. Nomes respeitam prazo da prova/guarda no retorno. Dois achados corrigidos com RED/GREEN e revisão independente. Tipos e SQL remotos do novo bloco ainda pendentes. Vinculação durável aparelho/família, gestão entre guardiões, demais leitores e resto da P1-02 continuam abertos; nova oferta não liberada."
+        },
+        {
+          "kind": "family_bound_study_and_terminal_history",
+          "migration": "0038_chief_kylun",
+          "authSqlPassed": 131,
+          "authSqlAssertions": 588,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 151,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-006",
+          "runbook": "docs/implantacao/fase-1/dispositivos-estudo.md",
+          "preflight": "docs/implantacao/fase-1/evidencias/p1-02/device-migration-preflight.json",
+          "qualification": "Aparelho ligado à família, autorizadores distintos por criança, gestão por guarda atual, auditoria real, snapshot terminal separado e índice produtivo original preservado. Esquecimento integral respeita todos os prazos até a última leitura. Recuperação bloqueia estudo e mantém regularização parental. SQL do escritor anterior, rollback arquivo/sessão, retenção original e exclusão legada provados. Quatro achados corrigidos e revisão independente sem novos impedimentos no código. Tipos/SQL remotos deste novo commit e implantação ainda pendentes. Somente publicação aditiva; não executar backfill/ensaio remoto ou integrar rotas públicas antes do Auth preparado sem escritores antigos. Sem aplicação manual remota, sem ativação da oferta ou fechamento de P1-02."
+        },
+        {
+          "kind": "parent_directory_and_legacy_session_fence",
+          "authSqlPassed": 140,
+          "authSqlAssertions": 614,
+          "httpPassed": 73,
+          "httpAssertions": 306,
+          "unitPassed": 7,
+          "unitAssertions": 22,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-007",
+          "runbook": "docs/implantacao/fase-1/leitores-parentais.md",
+          "qualification": "Sem fallback do proprietário em me/select/refresh genéricos após custódia ou histórico. Diretório parental exige SID e conserva todos os prazos até nomes/cursor. SQL RED0/3 e0/1 seguido de GREEN; revisão independente confirmou callers Kids usam Study e lista financeira/layout não mudam. Nenhuma nova rota montada, sem DDL; comandos atuais com SID até o commit e integração da UX ainda abertos. Tipos/SQL remotos deste bloco e rollout pendentes; não encerra P1-02 ou autorização global dos consumidores."
+        },
+        {
+          "kind": "private_profile_administration_and_legacy_fence",
+          "migration": "0039_cheerful_rocket_raccoon",
+          "authSqlPassed": 169,
+          "authSqlAssertions": 752,
+          "httpPassed": 59,
+          "httpAssertions": 240,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 151,
+          "unitPassed": 10,
+          "unitAssertions": 25,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-008",
+          "runbook": "docs/implantacao/fase-1/cadastro-parental.md",
+          "qualification": "Principal atual administra sem ser comprador. SID/recência/guarda e versões no efeito; recibo idempotente, CAS e rollback integral. Leitores internos preservados; propriedade antiga não edita, arquiva ou descobre perfis canônicos. Core Standard Schema na borda; token interno obrigatório. Dois achados independentes corrigidos, RED/GREEN e rechecagem. Migração gerada, safety/check aprovados. Preparação aditiva sem registrar nova rota, ativar família ou mudar UI. Tipos/SQL remotos do SHA novo e implantação pendentes. Arquivamento canônico, autoedição Study, BFF/UX, admissão, aferição e remoção adultaV2 ainda abertos.",
+          "admissionRegressionPassed": 20,
+          "admissionRegressionAssertions": 86
+        }
+      ],
+      "limitations": [
+        "Persistência e casos de uso aditivos; novas rotas ainda não registradas na aplicação pública.",
+        "Leitores/reportes, seleção de perfil e financiamento por fontes positivas, exclusão adulta sem apagar perfis, admissão completa, aferição, consentimentos, backfill operacional e interface ainda em construção.",
+        "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
+      ]
+    },
+    {
+      "id": "P1-03",
+      "title": "Direitos positivos, contexto e recursos nativos",
+      "dependencies": ["P1-01", "P1-02"],
+      "requirements": [
+        "R01",
+        "R06",
+        "R08",
+        "R19",
+        "R28",
+        "R29",
+        "R31",
+        "R33",
+        "R35",
+        "R39",
+        "R55",
+        "R59",
+        "R69",
+        "R77",
+        "R78",
+        "R80",
+        "R81"
+      ],
+      "acceptance": ["T01", "T02", "T23", "T27", "T29"],
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "focused_domain_tests",
+          "command": "bun test tests/access-rights-decision.test.ts tests/work-continuity.test.ts",
+          "cwd": "packages/members",
+          "passed": 25,
+          "failed": 0,
+          "assertions": 81,
+          "scope": "Decisão pura com fatos atuais e continuidade restrita por trabalho. Ainda sem DAO, API, worker ou troca dos guards em produção."
+        },
+        {
+          "kind": "independent_continuity_review",
+          "findings": 1,
+          "corrected": 1,
+          "regressionRed": "9pass/3fail",
+          "regressionGreen": "12pass/0fail/34asserts",
+          "scope": "Continuidade de tentativa, execução e resposta não atravessa para outro registro."
+        },
+        {
+          "kind": "postgresql_access_rights",
+          "path": "packages/members/tests/db/access-rights.repository.test.ts",
+          "passed": 12,
+          "failed": 0,
+          "assertions": 47,
+          "scope": "Migrations181/182 reais e idempotentes; fontes/revisões terminais, concorrência da última vaga, encerramento/reentrada e redução de capacidade; auditoria da decisão."
+        },
+        {
+          "kind": "current_identity_action_scope",
+          "path": "packages/auth/tests/db/family-identity.test.ts",
+          "passed": 39,
+          "failed": 0,
+          "assertions": 173,
+          "scope": "Quatro cenários novos da ponte Auth, junto às35 provas anteriores. Sessão, permissão por ação, aprendiz/aparelho, custódia e API interna."
+        },
+        {
+          "kind": "focused_members_service_domain",
+          "command": "bun test tests/access-decision-service.test.ts tests/access-rights-decision.test.ts tests/work-continuity.test.ts",
+          "cwd": "packages/members",
+          "passed": 34,
+          "failed": 0,
+          "assertions": 122
+        },
+        {
+          "kind": "independent_persistence_review",
+          "findings": 2,
+          "corrected": 2,
+          "regressionRed": "0pass/2fail",
+          "regressionGreen": "12pass/0fail/47asserts",
+          "scope": "Capacidade NULL e revogação com evento anterior à alocação concorrente."
+        },
+        {
+          "kind": "independent_identity_scope_review",
+          "findings": 0,
+          "scope": "Revalidação por ação Auth→Members; sem registro público/cutover."
+        },
+        {
+          "kind": "legacy_sql_harness_regression",
+          "path": "packages/members/tests/db/lesson-evidence.test.ts",
+          "passed": 7,
+          "failed": 0,
+          "assertions": 62,
+          "scope": "CI revelou contagem fixa do journal após0180. Prova agora confere hashes/carimbos exatos desde0179 e idempotência do migrador, incluindo migrations posteriores."
+        },
+        {
+          "kind": "auth_scope_main_registration",
+          "path": "packages/auth/src/interfaces/http/server.ts",
+          "scope": "DI real da rota interna; rotas públicas de família continuam sem registro."
+        }
+      ],
+      "limitations": [
+        "DI e rota interna de identidade no Auth registradas; política parental/pedagógica, DI Members, comparação em sombra e cutover ainda pendentes.",
+        "Recibos persistidos de cobertura, integração com donos do conteúdo e worker de continuidade ainda não operacionais.",
+        "Comandos de fonte/alocação ainda internos ao repository; nenhum endpoint público permite autoatribuir licença."
+      ]
+    },
+    {
+      "id": "P1-04",
+      "title": "Preço versionado, catálogo e cotações",
+      "dependencies": ["P1-01"],
+      "requirements": ["R29", "R32", "R36", "R69", "R74", "R75", "R76", "R80", "R88", "R92"],
+      "acceptance": ["T13", "T26", "T29", "T33", "T34"],
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "focused_core_pricing_tests",
+          "command": "bun test tests/family-pricing.test.ts",
+          "cwd": "packages/core",
+          "passed": 8,
+          "failed": 0,
+          "assertions": 67,
+          "scope": "Cálculo fixo, global por volume e marginal; conservação de cotação; fontes de quantidade e imutabilidade."
+        },
+        {
+          "kind": "catalog_source_projection",
+          "command": "bun test tests/family-pricing-source.test.ts",
+          "cwd": "packages/catalog",
+          "passed": 5,
+          "failed": 0,
+          "assertions": 48,
+          "sourceSha256": "0e8d2c9d612f98d5784ae123cfd223f591bde952206bcdb714d1e179e16e651e",
+          "verification": "python packages/catalog/scripts/export-family-pricing.py check",
+          "independentReviewFindings": 1,
+          "corrected": 1
+        },
+        {
+          "kind": "explicit_community_benefit",
+          "path": "packages/catalog/src/domain/pricing/pricing-table.ts",
+          "passed": 5,
+          "failed": 0,
+          "assertions": 52,
+          "scope": "Comunidade global explícita apenas no plano completo; não publica nem ativa os rascunhos."
+        },
+        {
+          "kind": "catalog_revision_quote_sql_http",
+          "path": "packages/catalog/tests/db/family-pricing.test.ts",
+          "passed": 18,
+          "failed": 0,
+          "assertions": 65,
+          "scope": "Migrations14/15 oficiais, rascunhos/revisões, publicação/retirada, cotação imutável, reserva bijetiva pedido/cotação, validade após contenção, API com autorização e retomada com venda desligada."
+        },
+        {
+          "kind": "catalog_existing_http_regression",
+          "command": "bun test tests/integration/server.test.ts",
+          "cwd": "packages/catalog",
+          "passed": 67,
+          "failed": 0,
+          "assertions": 185
+        },
+        {
+          "kind": "catalog_release_configuration",
+          "command": "bun test tests/unit/env.test.ts",
+          "cwd": "packages/catalog",
+          "passed": 7,
+          "failed": 0,
+          "assertions": 16
+        },
+        {
+          "kind": "independent_catalog_claim_review",
+          "findings": 1,
+          "corrected": 1,
+          "regressionRed": "0pass/1fail: dois sucessos para o mesmo pedido",
+          "regressionGreen": "18pass/0fail/65asserts",
+          "scope": "Um pedido não pode consumir duas cotações distintas, inclusive concorrentemente."
+        },
+        {
+          "kind": "github_sql_seven_services",
+          "sha": "fc1a378bb10a6b876b97dd784954b040b26d23a1",
+          "runId": 46348562311,
+          "result": "success",
+          "services": 7,
+          "scope": "Bateria SQL antecipada, inclusive Catalog; não substitui CI global nem prova de produto."
+        },
+        {
+          "kind": "typed_clock_test_latches",
+          "scope": "CI apontou inferência ()=>never nas barreiras; anotação explícita ()=>void, sem casts ou alteração da lógica. Regressão focada SQL1pass/4asserts."
+        },
+        {
+          "kind": "quoted_benefits_contract",
+          "path": "packages/core/src/family-commerce/benefits.ts",
+          "scope": "Benefícios da revisão congelados na cotação por unidade de licença; capacidades separadas.",
+          "focusedCore": "2pass/0fail/11asserts",
+          "catalogSource": "5pass/0fail/52asserts",
+          "catalogSql": "18pass/0fail/68asserts"
+        },
+        {
+          "kind": "family_catalog_preparation",
+          "migration": "0016_large_korvac",
+          "sourceOfferCount": 13,
+          "sourceProductCount": 6,
+          "postgresql": {
+            "passed": 23,
+            "failed": 0,
+            "assertions": 103
+          },
+          "gateway": "2pass/0fail/24asserts",
+          "catalogHttpRegression": "67pass/0fail/185asserts",
+          "adminCatalogRegression": "10pass/0fail/20asserts",
+          "independentReview": "Sem novo achado material no recorte de bootstrap/recibo/Gateway.",
+          "adminPath": "/admin/catalogo/familias",
+          "browserQualification": "passed_component_browser",
+          "scope": "Prepara e consulta hipótese em rascunho; não publica revisão, ativa produtos/ofertas ou cobra. UI ligada ao BFF; ensaio de componente com transporte controlado aprovado no GitHub. Build global/implantação e qualificação integral continuam pendentes.",
+          "browserRunId": 46354417603,
+          "browserSha": "8db63e62fe8401c9c456674464ced9103749344e",
+          "viewports": [1440, 1024, 768, 390, 320],
+          "visualInspection": "Capturas inspecionadas; cobertura adaptada para ficar junto ao preço em celular. Tema único do Console mantido. Homologação integrada e aceite humano pendentes."
+        }
+      ],
+      "limitations": [
+        "Seed de preparação/inspeção, leitura administrativa, verificação efetiva de qualificação/beneficiário e integração do checkout/UI ainda pendentes.",
+        "Referências de aprovação são auditáveis, mas não substituem os aceites reais de preço, conteúdo e operação; preços permanecem hipóteses até esse aceite.",
+        "Nenhuma oferta nova ativada e nenhum pagamento criado. FAMILY_COMMERCE_ENABLED inicia false."
+      ]
+    },
+    {
+      "id": "P1-05",
+      "title": "Checkout misto, snapshot e entrega idempotente",
+      "dependencies": ["P1-03", "P1-04"],
+      "requirements": ["R27", "R28", "R32", "R34", "R36", "R55", "R56", "R59", "R70", "R88"],
+      "acceptance": ["T02", "T13", "T29", "T33"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-06",
+      "title": "Assinatura familiar, extras, trocas e inadimplência",
+      "dependencies": ["P1-05"],
+      "requirements": ["R28", "R29", "R30", "R31", "R37", "R38", "R39", "R82", "R88"],
+      "acceptance": ["T02", "T14", "T15", "T28", "T33"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-07",
+      "title": "Razão de crédito e estorno parcial durável",
+      "dependencies": ["P1-05", "P1-06"],
+      "requirements": ["R38", "R40", "R56", "R82", "R89"],
+      "acceptance": ["T15", "T28", "T33"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-08",
+      "title": "Obrigações fiscais por financiamento e tomador",
+      "dependencies": ["P1-05", "P1-07"],
+      "requirements": ["R36", "R46", "R47", "R54", "R56", "R89"],
+      "acceptance": ["T16", "T20", "T33"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-09",
+      "title": "Bolsas próprias do Sistema Zero",
+      "dependencies": ["P1-02", "P1-03", "P1-04"],
+      "requirements": ["R28", "R35", "R45", "R57", "R77"],
+      "acceptance": ["T01", "T02", "T17"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-10",
+      "title": "Autoria central e publicação das bibliotecas",
+      "dependencies": ["P1-01", "P1-03"],
+      "requirements": ["R02", "R03", "R04", "R05", "R10", "R65", "R81", "R86"],
+      "acceptance": ["T08", "T29", "T31"],
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "activity_library_structural_contracts",
+          "path": "packages/core/src/activity-library",
+          "passed": 18,
+          "assertions": 77,
+          "failed": 0,
+          "independentFindings": 3,
+          "corrected": 3,
+          "qualification": "Rascunho incompleto explícito, conteúdo estrutural, vínculos de materiais, critérios de artefato/ação, construção e experimentação, projeção infantil sem solução/guias/regras privadas. Não qualifica pedagogia, formato nativo, currículo, dispositivo, licença ou publicação real."
+        }
+      ],
+      "limitations": [
+        "Persistência, qualificador real, publicação, APIs, editor/player e conteúdo continuam abertos. Não conclui P1-10."
+      ]
+    },
+    {
+      "id": "P1-11",
+      "title": "Player de atividades e execução contextual da Jornada",
+      "dependencies": ["P1-03", "P1-10"],
+      "requirements": [
+        "R01",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R17",
+        "R18",
+        "R35",
+        "R83",
+        "R85",
+        "R96"
+      ],
+      "acceptance": ["T09", "T10", "T11", "T19", "T30", "T31", "T37"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-12",
+      "title": "Salvar, executar e importar projetos com consentimento",
+      "dependencies": ["P1-02", "P1-03", "P1-11"],
+      "requirements": ["R05", "R06", "R07", "R09", "R18", "R35", "R54", "R55", "R59", "R83", "R85"],
+      "acceptance": ["T09", "T10", "T19", "T30", "T31"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-13",
+      "title": "Ferramentas livres, Arquipélago e fronteiras do jogo",
+      "dependencies": ["P1-03", "P1-05", "P1-12"],
+      "requirements": ["R06", "R29", "R35", "R52", "R53", "R69", "R80", "R96"],
+      "acceptance": ["T01", "T19", "T23", "T29", "T37"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-14",
+      "title": "Ajuda familiar, recados e moderação Sistema Zero",
+      "dependencies": ["P1-02", "P1-03", "P1-11"],
+      "requirements": ["R12", "R50", "R51", "R54", "R57", "R78", "R79", "R94", "R95"],
+      "acceptance": ["T12", "T19", "T27", "T36"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-15",
+      "title": "Montador e player de oficinas oficiais em dois modos",
+      "dependencies": ["P1-10", "P1-11", "P1-12"],
+      "requirements": [
+        "R04",
+        "R62",
+        "R63",
+        "R65",
+        "R66",
+        "R68",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R83",
+        "R85",
+        "R87",
+        "R96"
+      ],
+      "acceptance": ["T09", "T21", "T24", "T25", "T30", "T31", "T32", "T37"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-16",
+      "title": "Ingressos, confirmação e grupos exclusivos oficiais",
+      "dependencies": ["P1-02", "P1-05", "P1-07", "P1-15"],
+      "requirements": ["R19", "R20", "R27", "R35", "R36", "R40", "R70", "R83", "R84", "R87", "R88"],
+      "acceptance": ["T03", "T04", "T13", "T15", "T22", "T30", "T32", "T33"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-17",
+      "title": "Mídia oficial, supervisão, gravação e limites",
+      "dependencies": ["P1-15", "P1-16", "P1-14"],
+      "requirements": ["R35", "R52", "R53", "R54", "R63", "R68", "R73", "R84", "R87", "R96"],
+      "acceptance": ["T19", "T20", "T21", "T25", "T30", "T32", "T37"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-18",
+      "title": "Oferta familiar, compra e área dos responsáveis completa",
+      "dependencies": ["P1-06", "P1-08", "P1-09", "P1-13", "P1-14", "P1-16", "P1-17"],
+      "requirements": [
+        "R20",
+        "R28",
+        "R29",
+        "R31",
+        "R32",
+        "R34",
+        "R35",
+        "R36",
+        "R38",
+        "R45",
+        "R57",
+        "R69",
+        "R70",
+        "R74",
+        "R80",
+        "R81",
+        "R88",
+        "R94",
+        "R96"
+      ],
+      "acceptance": ["T02", "T13", "T14", "T16", "T23", "T26", "T29", "T34", "T36", "T37"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-19",
+      "title": "Produzir e publicar o conteúdo vendido às famílias",
+      "dependencies": ["P1-10", "P1-11", "P1-15"],
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R10",
+        "R12",
+        "R58",
+        "R65",
+        "R73",
+        "R81",
+        "R86",
+        "R87"
+      ],
+      "acceptance": ["T08", "T11", "T24", "T25", "T29", "T31"],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-20",
+      "title": "Migração familiar, controles, privacidade e operação",
+      "dependencies": ["P1-03", "P1-06", "P1-07", "P1-08", "P1-09", "P1-12", "P1-14", "P1-17"],
+      "requirements": [
+        "R35",
+        "R39",
+        "R40",
+        "R46",
+        "R47",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R59",
+        "R60",
+        "R93",
+        "R95",
+        "R96"
+      ],
+      "acceptance": [
+        "T01",
+        "T03",
+        "T10",
+        "T13",
+        "T15",
+        "T16",
+        "T19",
+        "T20",
+        "T27",
+        "T34",
+        "T36",
+        "T37"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "P1-21",
+      "title": "Homologar e implantar a oferta familiar inteira",
+      "dependencies": ["P1-18", "P1-19", "P1-20"],
+      "requirements": ["R04", "R57", "R58", "R59", "R60", "R74", "R76", "R93", "R96"],
+      "acceptance": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T36",
+        "T37"
+      ],
+      "status": "pending",
+      "evidence": [],
+      "limitations": []
+    }
+  ],
+  "verificationAtHead": {
+    "sha": "f7e0da71b3e11aed7a174a283425eb891fb26798",
+    "sql": {
+      "runId": 46345967966,
+      "result": "success",
+      "services": 6
+    },
+    "types": {
+      "runId": 46345967963,
+      "result": "success",
+      "packages": 14
+    },
+    "qualification": "Suplementos aprovados na base anterior ao bloco Catalog atual. CI global próprio ainda em execução; não equivale à homologação da fase1."
+  },
+  "updatedAt": "2026-11-30T03:39:04.936345+00:00"
+}

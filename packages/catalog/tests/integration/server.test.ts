@@ -4,6 +4,7 @@ import { CampaignCouponService } from '../../src/application/campaign-coupon/cam
 import { CreateCouponService } from '../../src/application/create-coupon/create-coupon.service'
 import { CreateOfferService } from '../../src/application/create-offer/create-offer.service'
 import { CreateProductService } from '../../src/application/create-product/create-product.service'
+import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
 import { GetOfferService } from '../../src/application/get-offer/get-offer.service'
 import { GetProductService } from '../../src/application/get-product/get-product.service'
 import { ListCouponsService } from '../../src/application/list-coupons/list-coupons.service'
@@ -15,6 +16,7 @@ import { ResolveOfferEntitlementsService } from '../../src/application/resolve-o
 import { UpdateCouponService } from '../../src/application/update-coupon/update-coupon.service'
 import { UpdateOfferService } from '../../src/application/update-offer/update-offer.service'
 import { UpdateProductService } from '../../src/application/update-product/update-product.service'
+import type { FamilyPricingRepository } from '../../src/domain/ports/family-pricing-repository.port'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { createServer } from '../../src/interfaces/http/server'
 import {
@@ -32,6 +34,17 @@ const env = loadEnv({
 
 function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
   const activeEnv = opts.env ?? env
+  const sqlOnlyOperation = async (): Promise<never> => {
+    throw new Error('Use tests/db/family-pricing.test.ts para o catálogo familiar persistido.')
+  }
+  const familyPricing: FamilyPricingRepository = {
+    prepareCatalog: sqlOnlyOperation,
+    createDraft: sqlOnlyOperation,
+    publish: sqlOnlyOperation,
+    withdraw: sqlOnlyOperation,
+    quote: sqlOnlyOperation,
+    claim: sqlOnlyOperation,
+  }
   const readinessOk = opts.readinessOk ?? true
   const products = new InMemoryProductRepository()
   const offers = new InMemoryOfferRepository()
@@ -51,6 +64,7 @@ function build(opts: { env?: typeof env; readinessOk?: boolean } = {}) {
   const createCoupon = new CreateCouponService(coupons, offers, products, logger)
   const updateCoupon = new UpdateCouponService(coupons, offers, products, logger)
   const app = createServer({
+    familyPricing: new FamilyPricingService(familyPricing, () => new Date(), false),
     env: activeEnv,
     logger,
     readiness: async () => ({

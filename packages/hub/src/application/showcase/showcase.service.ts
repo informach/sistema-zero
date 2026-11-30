@@ -483,6 +483,7 @@ export class ShowcaseService {
     actor: Actor,
     sourceKey: string,
     input: {
+      expectedChannelId: string
       playId: string
       title?: string
       body: string
@@ -494,6 +495,7 @@ export class ShowcaseService {
       authorId: actor.userId,
       sourceKey,
       playId: input.playId,
+      expectedChannelId: input.expectedChannelId,
       ...(input.title ? { title: input.title } : {}),
       body: input.body,
       coverImageUrl: input.coverImageUrl,
@@ -970,6 +972,7 @@ export class ShowcaseService {
     const sourceKey = candidate.showcaseSourceKey as string
     if (mode === 'update')
       return this.applyUpdate(actor, sourceKey, {
+        expectedChannelId: channel.id,
         playId: cmd.playId,
         title,
         body,
@@ -1204,6 +1207,7 @@ export class ShowcaseService {
     if (mode === 'update') {
       if (!sourceKey) throw new ValidationError('Informe o projeto para atualizar a publicação.')
       return this.applyUpdate(actor, sourceKey, {
+        expectedChannelId: channel.id,
         playId: cmd.playId,
         title,
         body,

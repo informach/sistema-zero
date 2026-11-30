@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+
+## Certificado v3: carga horária, empresa e ministrante (30/11/2026)
+
+Proposta aprovada no Canvas (https://claude.ai/artifact/KgEuLQmA4iunrKCwzbkAY5). Nada muda de lugar no PDF.
+- `server/certificate-pdf.ts`: a linha da data vira "Concluído em DD/MM/AAAA · Carga horária de N horas"
+  (`completionLine`; sem carga, a de sempre); o nome do curso dentro da `coursePhrase` sai em negrito
+  (`coursePhraseParts`); embaixo do nome de cada assinatura, as linhas do papel
+  (`certificateSignatureCaption` do core: empresa = "Pela <razão social>" e "CNPJ …"; ministrante =
+  "Ministrante · <formação>" e o registro), 7,5 pt. No layout sem imagem, a carga vai na linha do "Emitido em".
+- `routes/certificate.ts`: `CERTIFICATE_LAYOUT_VERSION = 3` e `certificatePdfKey(id, {workloadHours, config})`
+  = `certificates/<id>.v3.<sha256 16>.pdf`: mudar a carga do curso ou as assinaturas no Admin refaz o PDF
+  guardado (os antigos seguem a carga do curso).
+- Tipos: `CertificateView.workloadHours?`, `CertificateValidationView.workloadHours?`/`instructor?`
+  (opcionais: members antigo), `CertificateSignature.role?`/`credentials?`; `isCertificateBlock` confere os dois.
+- As páginas `/validar/[id]` do community e do community-kids mostram carga horária, quem ministrou e
+  quem emitiu (`CERTIFICATE_ISSUER`).
+- Teste: `tests/certificate-pdf.test.ts` (bloco "carga horária, empresa e ministrante (v3)" e a chave).
+
 ## A área das instituições na comunidade adulta (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md` (seções 3.3, 3.6, 14.4 e 15.6). As

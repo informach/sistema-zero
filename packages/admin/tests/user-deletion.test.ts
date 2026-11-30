@@ -2,6 +2,29 @@ import { describe, expect, test } from 'bun:test'
 import { executeUserDeletion } from '../src/server/user-deletion'
 
 describe('exclusão de usuário — criações no R2', () => {
+  test('protocolo familiar recusado pelo Auth encerra antes de qualquer purga externa', async () => {
+    const calls: string[] = []
+    const conflict = {
+      status: 409,
+      body: {
+        error: {
+          code: 'ACCOUNT_REMOVAL_REQUIRED',
+          message: 'Preserve os perfis na remoção familiar.',
+        },
+      },
+    }
+    const result = await executeUserDeletion('conta-familiar', {
+      async gatewayFetch(path, options) {
+        calls.push(`${options?.method ?? 'GET'} ${path}`)
+        return conflict
+      },
+      async purgeCreationBlobs() {
+        throw new Error('Não deve alcançar o R2 neste protocolo.')
+      },
+    })
+    expect(result).toEqual(conflict)
+    expect(calls).toEqual(['POST /auth/admin/users/conta-familiar/deletion/prepare'])
+  })
   test('retry de uma exclusão concluída encerra sem repetir purgas', async () => {
     const calls: string[] = []
     const result = await executeUserDeletion('conta-1', {

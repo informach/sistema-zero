@@ -1,0 +1,70 @@
+name: Tipos dos contratos de Famílias e Escolas
+
+# Retorno antecipado dos contratos afetados. O CI completo continua obrigatório;
+# este workflow não contém implantação nem substitui seus testes ou gates.
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'packages/core/**'
+      - 'packages/api-gateway/**'
+      - 'packages/auth/**'
+      - 'packages/institutions/**'
+      - 'packages/hub/**'
+      - 'packages/members/**'
+      - 'packages/catalog/**'
+      - 'packages/payments/**'
+      - 'packages/fiscal/**'
+      - 'packages/funnel/**'
+      - 'packages/member-shell/**'
+      - 'packages/community/**'
+      - 'packages/community-kids/**'
+      - 'packages/admin/**'
+      - '.github/workflows/familias-escolas-types.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: familias-escolas-tipos-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  contratos:
+    name: tipos-${{ matrix.grupo }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - grupo: identidade-comunidade
+            pacotes: core api-gateway auth institutions hub
+          - grupo: aprendizagem
+            pacotes: members
+          - grupo: financeiro
+            pacotes: catalog payments fiscal funnel
+          - grupo: interfaces
+            pacotes: member-shell community community-kids admin
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+      PACOTES: ${{ matrix.pacotes }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências congeladas
+        run: bun install --frozen-lockfile
+      - name: Conferir todos os pacotes do grupo, preservando cada falha
+        run: |
+          resultado=0
+          for pacote in $PACOTES; do
+            echo "Conferindo tipos de $pacote"
+            bun run --cwd "packages/$pacote" typecheck || resultado=1
+          done
+          exit "$resultado"

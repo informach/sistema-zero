@@ -5,6 +5,7 @@ import {
   type WallRemovedBy,
 } from '@sistemazero/core/institutions'
 import { and, asc, count, desc, eq, gt, inArray, isNull, or, type SQL, sql } from 'drizzle-orm'
+import { ThreadNotFoundError } from '../../../domain/hub-errors'
 import type { MuteBan, MuteBanKind } from '../../../domain/moderation/mute-ban'
 import type {
   AppealRecord,
@@ -24,6 +25,7 @@ import type {
   ReportRecord,
   ReportStatus,
 } from '../../../domain/ports/moderation-repository.port'
+import { lockContentTarget } from './content-lock'
 import type { Database } from './db'
 import { isUniqueViolation } from './pg-errors'
 import {
@@ -162,18 +164,28 @@ export class DrizzleModerationRepository implements ModerationRepository {
   }
 
   async createReport(input: CreateReportInput): Promise<void> {
-    await this.db.insert(reports).values({
-      id: randomUUID(),
-      targetType: input.targetType,
-      targetId: input.targetId,
-      spaceId: input.spaceId,
-      spaceAudience: input.spaceAudience,
-      reporterId: input.reporterId,
-      reporterAccountId: input.reporterAccountId,
-      reporterDisplayName: input.reporterDisplayName,
-      reason: input.reason,
-      status: 'open',
-      createdAt: input.now,
+    await this.db.transaction(async (tx) => {
+      if (
+        input.expectedChannelId &&
+        !(await lockContentTarget(tx, input.targetType, input.targetId, {
+          kind: 'channel',
+          channelId: input.expectedChannelId,
+        }))
+      )
+        throw new ThreadNotFoundError()
+      await tx.insert(reports).values({
+        id: randomUUID(),
+        targetType: input.targetType,
+        targetId: input.targetId,
+        spaceId: input.spaceId,
+        spaceAudience: input.spaceAudience,
+        reporterId: input.reporterId,
+        reporterAccountId: input.reporterAccountId,
+        reporterDisplayName: input.reporterDisplayName,
+        reason: input.reason,
+        status: 'open',
+        createdAt: input.now,
+      })
     })
   }
 
@@ -432,6 +444,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
           id: comments.id,
           status: comments.status,
           body: comments.body,
+          movedAt: comments.movedAt,
           moderatedAt: comments.moderatedAt,
           moderationReason: comments.moderationReason,
           moderationSource: comments.moderationSource,
@@ -468,6 +481,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
         : null
     return [
       ...threadRows.map((row) => ({
+        hiddenByMove: false,
         targetType: 'thread' as const,
         targetId: row.id,
         status: row.status,
@@ -480,6 +494,7 @@ export class DrizzleModerationRepository implements ModerationRepository {
         appeal: appealOf(row.appeal),
       })),
       ...commentRows.map((row) => ({
+        hiddenByMove: row.movedAt !== null || row.moderationSource === 'troca',
         targetType: 'comment' as const,
         targetId: row.id,
         status: row.status,

@@ -127,7 +127,9 @@ export function toSubscriptionView(
     cyclesCompleted: subscription.cyclesCompleted,
     lastChargeAt: subscription.lastChargeAt ? subscription.lastChargeAt.toISOString() : null,
     description: subscription.description,
-    metadata: subscription.metadata,
+    metadata: Object.fromEntries(
+      Object.entries(subscription.metadata).filter(([key]) => key !== 'planChangeCreditSource'),
+    ),
     providerSubscriptionId: subscription.providerSubscriptionId,
     cancelRequestedAt: subscription.cancelRequestedAt?.toISOString() ?? null,
     canceledAt: subscription.canceledAt ? subscription.canceledAt.toISOString() : null,

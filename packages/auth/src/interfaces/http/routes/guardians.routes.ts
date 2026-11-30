@@ -1,0 +1,100 @@
+import { IDENTITY_UUID_PATTERN } from '@sistemazero/core/identity'
+import { Elysia, t } from 'elysia'
+import type { GuardianService } from '../../../application/guardians/guardian.service'
+import { resolveParentGatewaySession } from './parent-session'
+
+const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
+const familyView = t.Object({
+  id,
+  version: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+  state: t.Union([t.Literal('active'), t.Literal('recovery_pending'), t.Literal('closed')]),
+  principalUserId: t.Union([id, t.Null()]),
+  createdAt: t.String({ format: 'date-time' }),
+  updatedAt: t.String({ format: 'date-time' }),
+})
+
+/** Conta, sessão e permissões são resolvidas pelo Auth; o body só seleciona a operação. */
+export function guardiansRoutes(deps: {
+  service: GuardianService
+  internalToken: string | undefined
+}) {
+  const parentSession = (headers: Record<string, string | undefined>) =>
+    resolveParentGatewaySession(headers, deps)
+  return new Elysia()
+    .get(
+      '/auth/families',
+      async ({ headers, query, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const { actor } = await parentSession(headers)
+        const page = await deps.service.listFamilies(actor, {
+          limit: query.limit ?? 25,
+          after: query.after ?? null,
+        })
+        return { families: [...page.families], nextCursor: page.nextCursor }
+      },
+      {
+        query: t.Object({
+          limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
+          after: t.Optional(id),
+        }),
+        response: {
+          200: t.Object({
+            families: t.Array(familyView, { maxItems: 100 }),
+            nextCursor: t.Union([id, t.Null()]),
+          }),
+        },
+      },
+    )
+    .get(
+      '/auth/parents/guarded-profiles',
+      async ({ headers, query, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const { actor } = await parentSession(headers)
+        return deps.service.listGuardedProfiles(actor, {
+          limit: query.limit ?? 25,
+          after: query.after ?? null,
+        })
+      },
+      {
+        query: t.Object({
+          limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100, multipleOf: 1 })),
+          after: t.Optional(id),
+        }),
+      },
+    )
+    .post(
+      '/auth/families',
+      async ({ headers, body, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const { actor } = await parentSession(headers)
+        const result = await deps.service.createFamily(actor, body.requestId)
+        set.status = 201
+        return result
+      },
+      { body: t.Object({ requestId: id }), response: { 201: t.Object({ family: familyView }) } },
+    )
+    .delete(
+      '/auth/profiles/:id/guardians/:guardianUserId',
+      async ({ headers, body, params, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        const { actor, recentAuthentication } = await parentSession(headers)
+        return deps.service.revokeCompanion(
+          actor,
+          { profileId: params.id, guardianUserId: params.guardianUserId, ...body },
+          recentAuthentication,
+        )
+      },
+      {
+        params: t.Object({ id, guardianUserId: id }),
+        body: t.Object({
+          expectedVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+          requestId: id,
+        }),
+        response: {
+          200: t.Object({
+            authorizationVersion: t.Integer({ minimum: 1, maximum: 2_147_483_647 }),
+          }),
+        },
+      },
+    )
+}

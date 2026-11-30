@@ -19,6 +19,7 @@ import {
   InMemoryStaffRepository,
 } from '../fakes/in-memory'
 import { FakeCycleLock, RecordingLogger } from '../fakes/in-memory-courtesy'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 import { InMemoryMuralStore } from '../fakes/in-memory-mural'
 
 // O mural de cada instituição pelo lado do `institutions` (lote 17; contrato em
@@ -54,6 +55,7 @@ async function montar() {
   const syncMural = (id: string) => murals.syncNow(id)
   const admin = new InstitutionAdminService(staff, { syncMural })
   const enrollments = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(enrollmentStore, gateway),
     repo: enrollmentStore,
     tenant: (id) => enrollmentStore.tenant(id),
     gateway,
@@ -64,6 +66,7 @@ async function montar() {
     logger,
     service: admin,
     people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(invitations, gateway),
       tenant: (id) => invitations.tenant(id),
       lookup: invitations,
       gateway,

@@ -1,5 +1,7 @@
 # Famílias e Escolas: leia primeiro
 
+> **Atualização da direção · 29/11/2026:** os lotes 1–19 da proposta anterior foram revisados; o próximo objetivo é a nova fase 1 familiar. Comece pelo [relatório da revisão](revisao-staging-fase1/relatorio.md) e pelo [levantamento completo](revisao-staging-fase1/levantamento-fase1.md). Para essa implementação, as decisões posteriores da direção, a proposta técnica 1.5, a comercial 7 e o adendo sobre staging prevalecem sobre a composição comercial e a sequência de lotes antigas. As regras operacionais de Git, testes e ambientes abaixo continuam válidas. Não iniciar o lote 20 antigo.
+
 Esta pasta guarda tudo o que é preciso para implementar a proposta "Famílias e Escolas" e para qualquer sessão, em qualquer computador, continuar de onde a anterior parou.
 
 A proposta põe por cima da plataforma de famílias uma camada de instituições (escolas, clínicas e projetos parceiros). Ela foi aprovada pela Helena (dona do produto) no Canvas https://claude.ai/artifact/6NZdjAZCjLGGB5CMMcJFfS, versão 3.0, em novembro de 2026. O Canvas fica na conta principal dela; se você não conseguir abri-lo, use a especificação em texto desta pasta.

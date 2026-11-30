@@ -1,0 +1,6350 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomBytes, randomUUID } from 'node:crypto'
+import path from 'node:path'
+import type {
+  ConsentContext,
+  ConsentPurpose,
+  ConsentSelection,
+  RecordConsentCommand,
+} from '@sistemazero/core/consents'
+import {
+  ConsentDecisionSchema,
+  ConsentPolicyDocumentSchema,
+  ConsentPolicyPageSchema,
+  ConsentPolicyPublicationReceiptSchema,
+  ConsentPolicyWithdrawalReceiptSchema,
+  CurrentConsentStateSchema,
+  ParentConsentReviewSchema,
+  type PublishConsentPolicyCommand,
+  PublishConsentPolicyCommandSchema,
+} from '@sistemazero/core/consents'
+import {
+  FamilyAccountSchema,
+  GuardedProfilePageSchema,
+  type ProfileGuardianPermission,
+  type VerifiedActor,
+} from '@sistemazero/core/family-identity'
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { createLogger } from '@sistemazero/core/logging'
+import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import { and, eq, sql } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
+import postgres from 'postgres'
+import { z } from 'zod'
+import { ConsentService } from '../../src/application/consents/consent.service'
+import { ConsentPolicyService } from '../../src/application/consents/consent-policy.service'
+import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
+import { GuardianService } from '../../src/application/guardians/guardian.service'
+import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
+import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
+import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
+import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
+import { ListSiblingsService } from '../../src/application/profiles/list-siblings.service'
+import { SelectProfileService } from '../../src/application/profiles/select-profile.service'
+import { UpdateProfileDetailsService } from '../../src/application/profiles/update-profile.service'
+import { RefreshService } from '../../src/application/refresh/refresh.service'
+import { StudyAccessService } from '../../src/application/study-access/study-access.service'
+import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
+import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
+import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
+import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
+import { newParentKidsSession } from '../../src/domain/study-access/policy'
+import { UserAggregate } from '../../src/domain/user/user.aggregate'
+import { Email } from '../../src/domain/value-objects/email'
+import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleConsentRepository } from '../../src/infrastructure/persistence/drizzle/consent.repository'
+import { DrizzleConsentPolicyRepository } from '../../src/infrastructure/persistence/drizzle/consent-policy.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
+import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
+import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
+import {
+  auditLogs,
+  schema as authSchema,
+  consentPolicies,
+  consentPolicyReviews,
+  consentPolicyWithdrawals,
+  familyAccounts,
+  familyIdentityBackfillItems,
+  familyIdentityBackfillRuns,
+  familyMembers,
+  guardianAuthorities,
+  guardianInvitations,
+  profileConsentDecisions,
+  profileDetailsOperations,
+  profileGuardians,
+  profiles,
+  refreshTokenFamilies,
+  studyCodes,
+  studyGrantHistory,
+  studyGrants,
+  users,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
+import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
+import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
+import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
+import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
+import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
+import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
+import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
+import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
+import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
+
+const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
+if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
+  throw new Error('FAMILY_IDENTITY_TEST_DATABASE_URL é obrigatória nesta bateria SQL.')
+if (configuredUrl) {
+  const parsed = new URL(configuredUrl)
+  if (
+    !['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname) ||
+    !['/fase1_auth', '/marketing_review_tests'].includes(parsed.pathname)
+  )
+    throw new Error('A prova de família exige PostgreSQL local descartável identificado.')
+}
+
+const databaseName = `family_identity_auth_${randomUUID().replaceAll('-', '')}`
+const now = new Date('2026-11-29T12:00:00.000Z')
+let connection: DbConnection | null = null
+let admin: ReturnType<typeof postgres> | null = null
+let databaseCreated = false
+
+function current() {
+  if (!connection) throw new Error('Banco da prova não foi preparado.')
+  return connection
+}
+
+async function databaseError(action: () => Promise<unknown>): Promise<string | null> {
+  try {
+    await action()
+    return null
+  } catch (error) {
+    let item: unknown = error
+    const visited = new Set<unknown>()
+    while (typeof item === 'object' && item !== null && !visited.has(item)) {
+      visited.add(item)
+      if ('code' in item && typeof item.code === 'string') return item.code
+      item = 'cause' in item ? item.cause : null
+    }
+    throw error
+  }
+}
+
+async function rejectionOf(action: () => Promise<unknown>): Promise<unknown> {
+  try {
+    await action()
+  } catch (error) {
+    return error
+  }
+  throw new Error('A operação deveria ter sido recusada.')
+}
+
+describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL real', () => {
+  let repository: DrizzleFamilyRepository
+  const parentSessions = new Map<string, string>()
+
+  beforeAll(async () => {
+    if (!configuredUrl) throw new Error('URL ausente.')
+    const base = new URL(configuredUrl)
+    base.pathname = '/postgres'
+    admin = postgres(base.toString(), { max: 1, connect_timeout: 3, onnotice: () => {} })
+    if (!/^family_identity_auth_[0-9a-f]{32}$/.test(databaseName)) throw new Error('Nome inválido.')
+    await admin.unsafe(`create database "${databaseName}"`)
+    databaseCreated = true
+    base.pathname = `/${databaseName}`
+    connection = createDbConnection(base.toString(), { max: 5 })
+    await migrate(connection.db, {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'auth_migrations',
+      migrationsSchema: 'drizzle',
+    })
+    repository = new DrizzleFamilyRepository(connection.db, randomUUID, () => now)
+  })
+
+  afterAll(async () => {
+    if (connection) await connection.close()
+    if (admin) {
+      try {
+        if (databaseCreated) await admin.unsafe(`drop database "${databaseName}"`)
+      } finally {
+        await admin.end({ timeout: 2 })
+      }
+    }
+  })
+
+  async function newUser() {
+    const user = UserAggregate.register({
+      id: randomUUID(),
+      email: Email.create(`family-${randomUUID()}@example.invalid`),
+      passwordHash: 'synthetic-test-hash',
+      firstName: 'Responsável',
+      lastName: 'Teste',
+      now,
+    })
+    await new DrizzleUserRepository(current().db).create(user)
+    parentSessions.set(user.id, (await parentSession(user.id)).sessionId)
+    return user.id
+  }
+
+  async function legacyProfile(userId: string, profileId: string = randomUUID()) {
+    await current().db.insert(profiles).values({
+      id: profileId,
+      accountUserId: userId,
+      name: 'Criança Teste',
+      admissionState: 'ready',
+      birthDate: '2018-01-10',
+      createdAt: now,
+      updatedAt: now,
+    })
+    return profileId
+  }
+
+  async function household() {
+    const principalId = await newUser()
+    const profileId = await legacyProfile(principalId)
+    const family = await repository.preserveLegacyOwner(principalId, profileId, now)
+    if (!family) throw new Error('Família não preservada.')
+    return { principalId, profileId, family }
+  }
+
+  test('ponte legada de cadastro não permite ao comprador editar perfil com guarda explícita', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      service = new UpdateProfileDetailsService(
+        new DrizzleProfileRepository(current().db),
+        () => now,
+      )
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    expect(
+      await rejectionOf(() =>
+        service.execute({
+          accountUserId: home.principalId,
+          profileId: home.profileId,
+          name: 'Nome modificado',
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]?.name,
+    ).toBe('Criança Teste')
+    expect(
+      await repository.authorizeGuardian(guest.userId, home.profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('ponte legada de cadastro não permite ao comprador arquivar perfil com guarda explícita', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      service = new ArchiveProfileService(new DrizzleProfileRepository(current().db), () => now)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    expect(
+      await rejectionOf(() =>
+        service.execute({ accountUserId: home.principalId, profileId: home.profileId }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.status,
+    ).toBe('active')
+    expect(
+      await repository.authorizeGuardian(guest.userId, home.profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('ponte legada de cadastro não devolve dados privados nem irmãos de perfis canônicos', async () => {
+    const home = await household(),
+      ownLegacy = await legacyProfile(home.principalId),
+      children = new DrizzleProfileRepository(current().db),
+      directory = new ListProfilesService(children),
+      siblings = new ListSiblingsService(children)
+    expect(
+      (await directory.execute(home.principalId, { includePending: true })).profiles.map(
+        (p) => p.id,
+      ),
+    ).toEqual([ownLegacy])
+    expect(await siblings.execute(home.principalId, home.profileId)).toEqual({ siblings: [] })
+    expect(await siblings.execute(home.principalId, ownLegacy)).toEqual({ siblings: [] })
+    // Nem zerar a custódia faz uma guarda anterior voltar ao proprietário financeiro.
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: null, familyId: null })
+      .where(eq(profiles.id, home.profileId))
+    expect(
+      (await directory.execute(home.principalId, { includePending: true })).profiles.map(
+        (p) => p.id,
+      ),
+    ).toEqual([ownLegacy])
+    expect(
+      await rejectionOf(() =>
+        new UpdateProfileDetailsService(children, () => now).execute({
+          accountUserId: home.principalId,
+          profileId: home.profileId,
+          name: 'Nome divergente',
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() =>
+        new ArchiveProfileService(children, () => now).execute({
+          accountUserId: home.principalId,
+          profileId: home.profileId,
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+  })
+
+  test('cadastro parental preserva os quatro leitores internos do repositório após extrair o mapper', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      children = new DrizzleProfileRepository(current().db)
+    expect((await children.listForParent(userId)).map((p) => p.id)).toEqual([profileId])
+    expect((await children.listActiveByAccount(userId)).map((p) => p.id)).toEqual([profileId])
+    expect((await children.listByIds([profileId])).map((p) => p.id)).toEqual([profileId])
+    expect((await children.listActiveByIds([profileId])).map((p) => p.id)).toEqual([profileId])
+  })
+
+  function detailsService(db = current().db, clock: () => Date = () => now) {
+    return new ParentProfileDetailsService(
+      new DrizzleProfileAdministrationRepository(db, randomUUID, clock),
+    )
+  }
+
+  function editCommand(name = 'Nome atualizado') {
+    return {
+      requestId: randomUUID(),
+      expectedDetailsVersion: 1,
+      expectedGuardianVersion: 1,
+      changes: { name },
+    }
+  }
+
+  test('cadastro parental usa o principal atual do perfil, sem exigir que seja o comprador', async () => {
+    const home = await household(),
+      successor = await newUser(),
+      assessor = await newUser(),
+      authorityId = randomUUID()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, assessor))
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId: home.profileId,
+      userId: successor,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'manual-test-v1',
+      verifiedBy: assessor,
+      evidenceRef: randomUUID(),
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId: home.profileId,
+        userId: successor,
+        role: 'principal',
+        state: 'active',
+        permissions: ['organize_activities', 'read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'verified_transfer',
+        startsAt: now,
+      })
+    const service = detailsService(),
+      before = await service.read(actor(successor), home.profileId)
+    expect(before).toMatchObject({
+      fullName: 'Criança Teste',
+      detailsVersion: 1,
+      guardianAuthorizationVersion: 1,
+    })
+    const legacyName = 'Nome histórico extenso '.repeat(6)
+    await current()
+      .db.update(profiles)
+      .set({ name: legacyName })
+      .where(eq(profiles.id, home.profileId))
+    expect((await service.read(actor(successor), home.profileId)).fullName).toBe(legacyName)
+    const command = {
+      ...editCommand(),
+      changes: { name: 'Cadastro corrigido', birthDate: '2017-02-12' },
+    }
+    expect(await service.edit(actor(successor), home.profileId, command)).toEqual({
+      requestId: command.requestId,
+      profileId: home.profileId,
+      detailsVersion: 2,
+    })
+    const after = await service.read(actor(successor), home.profileId)
+    expect(after).toMatchObject({
+      fullName: 'Cadastro corrigido',
+      birthDate: '2017-02-12',
+      detailsVersion: 2,
+    })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.accountUserId,
+    ).toBe(home.principalId)
+    expect(
+      await rejectionOf(() => service.read(actor(home.principalId), home.profileId)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() => service.edit(actor(home.principalId), home.profileId, editCommand())),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+  })
+
+  test('cadastro parental não delega nome e nascimento ao acompanhante nem aceita suporte', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, [
+        'organize_activities',
+        'manage_consents',
+        'read_progress',
+      ]),
+      service = detailsService()
+    expect(
+      await rejectionOf(() => service.read(actor(guest.userId), home.profileId)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() => service.edit(actor(guest.userId), home.profileId, editCommand())),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() =>
+        service.edit(
+          { ...actor(home.principalId), supportCaseId: randomUUID() },
+          home.profileId,
+          editCommand(),
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const forbiddenCommand = {
+      ...editCommand(),
+      changes: { name: 'Nome seguro', voiceInputEnabled: true },
+    }
+    expect(
+      await rejectionOf(() =>
+        service.edit(actor(home.principalId), home.profileId, forbiddenCommand),
+      ),
+    ).toBeInstanceOf(z.ZodError)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.voiceInputEnabled,
+    ).toBe(false)
+  })
+
+  test('cadastro parental repete recibo sem duplicar efeito e conflita ao reutilizar pedido', async () => {
+    const home = await household(),
+      service = detailsService(),
+      command = editCommand()
+    const first = await service.edit(actor(home.principalId), home.profileId, command)
+    expect(await service.edit(actor(home.principalId), home.profileId, command)).toEqual(first)
+    expect(
+      await rejectionOf(() =>
+        service.edit(actor(home.principalId), home.profileId, {
+          ...command,
+          changes: { name: 'Outro cadastro' },
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_DETAILS_REQUEST_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toHaveLength(1)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toHaveLength(1)
+    expect((await service.read(actor(home.principalId), home.profileId)).detailsVersion).toBe(2)
+  })
+
+  test('cadastro parental serializa duas edições e exige versão atual da autorização', async () => {
+    const home = await household(),
+      service = detailsService(),
+      a = editCommand('Primeiro cadastro'),
+      b = editCommand('Segundo cadastro')
+    const results = await Promise.allSettled([
+      service.edit(actor(home.principalId), home.profileId, a),
+      service.edit(actor(home.principalId), home.profileId, b),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    expect(failed?.status === 'rejected' ? failed.reason : null).toMatchObject({
+      code: 'PROFILE_DETAILS_VERSION_CONFLICT',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.profileId, home.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await rejectionOf(() =>
+        service.edit(actor(home.principalId), home.profileId, {
+          ...editCommand(),
+          expectedDetailsVersion: 2,
+          expectedGuardianVersion: 2,
+        }),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+  })
+
+  test('cadastro parental revalida SID e recência, inclusive no retry', async () => {
+    const home = await household(),
+      service = detailsService(),
+      command = editCommand(),
+      parent = actor(home.principalId)
+    await service.edit(parent, home.profileId, command)
+    await closeParentSession(parent)
+    expect(await rejectionOf(() => service.read(parent, home.profileId))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+    expect(await rejectionOf(() => service.edit(parent, home.profileId, command))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+    const stale = await parentSession(home.principalId, Math.floor(now.getTime() / 1000) - 901)
+    expect(
+      await rejectionOf(() =>
+        service.edit({ ...parent, sessionId: stale.sessionId }, home.profileId, command),
+      ),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    const fresh = await parentSession(home.principalId)
+    expect(
+      await service.edit({ ...parent, sessionId: fresh.sessionId }, home.profileId, command),
+    ).toMatchObject({ detailsVersion: 2 })
+  })
+
+  test.each([
+    'proof',
+    'guardian',
+    'session',
+    'window',
+  ] as const)('cadastro parental faz rollback da versão, recibo e auditoria por expiração de %s', async (kind) => {
+    const home = await household(),
+      parent = actor(home.principalId),
+      deadline = new Date(now.getTime() + 500),
+      command = editCommand()
+    if (kind === 'proof') {
+      const [guard] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+      if (!guard) throw new Error('Guarda ausente.')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: deadline })
+        .where(eq(guardianAuthorities.id, guard.authorityDecisionRef))
+    }
+    if (kind === 'guardian')
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: deadline })
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    if (kind === 'session')
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({ expiresAt: deadline })
+        .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    let completed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
+      }),
+      service = detailsService(observedDb, () =>
+        completed ? new Date(now.getTime() + (kind === 'window' ? 2001 : 700)) : now,
+      )
+    expect(await rejectionOf(() => service.edit(parent, home.profileId, command))).toMatchObject({
+      code: 'FAMILY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(completed).toBe(true)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0],
+    ).toMatchObject({ name: 'Criança Teste', detailsVersion: 1 })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toEqual([])
+  })
+
+  test('cadastro parental aplica validação real do agregado sem deixar recibo parcial', async () => {
+    const home = await household(),
+      service = detailsService()
+    for (const changes of [{ birthDate: '2030-01-01' }, { avatarUrl: 'javascript:alert(1)' }]) {
+      const command = { ...editCommand(), changes }
+      expect(
+        await rejectionOf(() => service.edit(actor(home.principalId), home.profileId, command)),
+      ).toMatchObject({ code: 'VALIDATION_ERROR' })
+      expect(
+        await current()
+          .db.select()
+          .from(profileDetailsOperations)
+          .where(eq(profileDetailsOperations.requestId, command.requestId)),
+      ).toEqual([])
+    }
+    expect((await service.read(actor(home.principalId), home.profileId)).detailsVersion).toBe(1)
+  })
+
+  test('API de cadastro parental exige sessão atual e só grava campos do cadastro', async () => {
+    const home = await household(),
+      parent = await parentSession(home.principalId),
+      logger = createLogger({ level: 'error' }),
+      app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({ code, error, logger })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          parentProfileDetailsRoutes({
+            service: new GuardianService(repository, () => now),
+            details: detailsService(),
+            internalToken: 'family-http-test-internal-token',
+          }),
+        ),
+      path = `http://localhost/auth/parents/profiles/${home.profileId}/details`
+    expect((await app.handle(new Request(path))).status).toBe(401)
+    expect(
+      await rejectionOf(() =>
+        resolveParentGatewaySession(parent.headers, {
+          service: new GuardianService(repository, () => now),
+          internalToken: undefined,
+        }),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    const read = await app.handle(new Request(path, { headers: parent.headers }))
+    expect(read.status).toBe(200)
+    expect(read.headers.get('cache-control')).toBe('private, no-store')
+    expect(await read.json()).toMatchObject({ fullName: 'Criança Teste', detailsVersion: 1 })
+    const command = editCommand()
+    for (const changes of [
+      {},
+      { name: '   ' },
+      { birthDate: '2020-02-31' },
+      { name: 'Nome seguro', voiceInputEnabled: true },
+      { name: 'Nome seguro', publicProfileEnabled: true },
+    ]) {
+      const invalid = await app.handle(
+        new Request(path, {
+          method: 'PATCH',
+          headers: parent.headers,
+          body: JSON.stringify({ ...command, changes }),
+        }),
+      )
+      expect(invalid.status).toBe(400)
+    }
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.detailsVersion,
+    ).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toEqual([])
+    const saved = await app.handle(
+      new Request(path, {
+        method: 'PATCH',
+        headers: parent.headers,
+        body: JSON.stringify({
+          ...command,
+          changes: command.changes,
+        }),
+      }),
+    )
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toMatchObject({ detailsVersion: 2 })
+    const [profile] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, home.profileId))
+    expect(profile).toMatchObject({ voiceInputEnabled: false, publicProfileEnabled: false })
+    await closeParentSession({ ...actor(home.principalId), sessionId: parent.sessionId })
+    expect((await app.handle(new Request(path, { headers: parent.headers }))).status).toBe(401)
+  })
+
+  async function publicStudyServices(userId: string) {
+    const studies = new DrizzleStudyAccessRepository(current().db)
+    const people = new DrizzleUserRepository(current().db)
+    const profiles = new DrizzleProfileRepository(current().db)
+    const refresh = new DrizzleRefreshTokenRepository(current().db)
+    const issuer = createJoseTokenIssuer({
+      signing: hs256Signing(),
+      issuer: TEST_ISSUER,
+      audience: TEST_AUDIENCE,
+      accessTtlSeconds: 900,
+      validateKidsSession: (claims) =>
+        claims.kids
+          ? studies.validateSession(
+              claims.kids,
+              claims.pfl?.accountId ?? claims.sub,
+              claims.pfl ? claims.sub : null,
+              new Date(),
+            )
+          : Promise.resolve(false),
+    })
+    const tokens = new AuthTokenService(issuer, refresh, {
+      refreshTtlDays: 30,
+      impersonationRefreshTtlSeconds: 7200,
+    })
+    const user = await people.findById(userId)
+    if (!user) throw new Error('Adulto de teste ausente.')
+    const parent = await tokens.issueForUser(user, newParentKidsSession())
+    const claims = await issuer.verifyAccessToken(parent.accessToken)
+    if (!claims) throw new Error('Sessão parental real não foi emitida.')
+    return {
+      claims,
+      issuer,
+      ownProfile: new GetOwnProfileService(profiles, studies),
+      legacySelect: new SelectProfileService(
+        profiles,
+        people,
+        tokens,
+        new ImpersonationSessionValidator(people),
+        refresh,
+      ),
+      service: new StudyAccessService(
+        studies,
+        profiles,
+        people,
+        tokens,
+        new DrizzleGuardianAuthorizationRepository(current().db),
+      ),
+      refresh: new RefreshService(
+        people,
+        refresh,
+        tokens,
+        profiles,
+        new ImpersonationSessionValidator(people),
+        createLogger({ level: 'error' }),
+        studies,
+      ),
+    }
+  }
+
+  function observedDatabase(logQuery: (query: string, params: unknown[]) => void) {
+    return drizzle(current().sql, {
+      schema: authSchema,
+      casing: 'snake_case',
+      logger: { logQuery },
+    })
+  }
+
+  test('estudo público do acompanhante cria, reconhece, entra e renova sem ser comprador', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const publicFlow = await publicStudyServices(delegate.userId)
+    const deviceToken = randomBytes(32).toString('base64url')
+    const created = await publicFlow.service.create(publicFlow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet da família',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    expect('grant' in created).toBe(true)
+    expect(
+      (await publicFlow.service.list(publicFlow.claims, home.profileId, deviceToken)).grants,
+    ).toHaveLength(1)
+    expect(
+      (await publicFlow.service.recognize(deviceToken)).profiles.map((profile) => profile.id),
+    ).toEqual([home.profileId])
+    const entered = await publicFlow.service.enter({ deviceToken, profileId: home.profileId })
+    const claims = await publicFlow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    expect(claims).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+      kids: { kind: 'student' },
+    })
+    if (!claims) throw new Error('Sessão da criança ausente.')
+    expect(await publicFlow.ownProfile.execute(claims)).toMatchObject({ id: home.profileId })
+    const renewed = await publicFlow.refresh.execute({ refreshToken: entered.tokens.refreshToken })
+    expect(await publicFlow.issuer.verifyAccessToken(renewed.accessToken)).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+      kids: { kind: 'student' },
+    })
+    const [profile] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, home.profileId))
+    expect(profile?.accountUserId).toBe(home.principalId)
+    expect(profile?.familyId).toBe(home.family.id)
+  })
+
+  test('estudo público não reconhece nem lista nomes depois de expirar a prova da guarda', async () => {
+    const home = await household(),
+      publicFlow = await publicStudyServices(home.principalId)
+    const deviceToken = randomBytes(32).toString('base64url')
+    const created = await publicFlow.service.create(publicFlow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet de teste',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    expect('grant' in created).toBe(true)
+    const [guardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!guardian) throw new Error('Guarda principal ausente.')
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    expect((await publicFlow.service.recognize(deviceToken)).profiles).toEqual([])
+    expect(
+      await rejectionOf(() =>
+        publicFlow.service.list(publicFlow.claims, home.profileId, deviceToken),
+      ),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+  })
+
+  test.each([
+    'authority',
+    'guardian',
+  ] as const)('estudo público não entrega nome quando %s expira durante a consulta', async (kind) => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      label: 'Tablet sem nome após expiração',
+      durationDays: 7,
+    })
+    const readAt = new Date(),
+      expiresAt = new Date(readAt.getTime() + 500)
+    const [guardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!guardian) throw new Error('Guarda ausente.')
+    if (kind === 'authority')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt })
+        .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    else
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: expiresAt })
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    let reads = 0
+    const studies = new DrizzleStudyAccessRepository(current().db, {
+      clock: () => new Date(readAt.getTime() + (reads++ === 0 ? 0 : 1000)),
+    })
+    expect(await studies.recognizedProfiles(sha256Hex(deviceToken), readAt)).toEqual([])
+  })
+
+  test('estudo público do acompanhante gerencia código, nome e prazo sem mudar a guarda', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      flow = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const issued = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet de estudo',
+      durationDays: 7,
+      mode: 'code',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código não emitido.')
+    expect(
+      await flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' }),
+    ).toMatchObject({ profileId: home.profileId })
+    const [grant] = (await flow.service.list(flow.claims, home.profileId)).grants
+    if (!grant) throw new Error('Autorização não listada.')
+    await flow.service.update(flow.claims, grant.id, { action: 'rename', label: 'Tablet da sala' })
+    await flow.service.update(flow.claims, grant.id, { action: 'renew', durationDays: 30 })
+    expect((await flow.service.list(flow.claims, home.profileId)).grants[0]).toMatchObject({
+      id: grant.id,
+      label: 'Tablet da sala',
+      revokedAt: null,
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    const claims = await flow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    if (!claims) throw new Error('Sessão infantil ausente.')
+    await flow.service.update(flow.claims, grant.id, { action: 'revoke' })
+    expect(await flow.ownProfile.execute(claims)).toBeNull()
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(
+      await rejectionOf(() => flow.refresh.execute({ refreshToken: entered.tokens.refreshToken })),
+    ).toMatchObject({ code: 'INVALID_REFRESH_TOKEN' })
+  })
+
+  test.each([
+    'current',
+    'code',
+  ] as const)('estudo público normaliza o UUID do perfil no modo %s', async (mode) => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId)
+    const created = await flow.service.create(flow.claims, {
+      profileId: home.profileId.toUpperCase(),
+      mode,
+      label: 'Tablet com UUID canônico',
+      durationDays: 7,
+      deviceToken: randomBytes(32).toString('base64url'),
+    })
+    if (mode === 'current') {
+      expect(created).toMatchObject({ grant: { profileId: home.profileId } })
+    } else {
+      expect(created).toHaveProperty('code')
+      const [code] = await current()
+        .db.select()
+        .from(studyCodes)
+        .where(eq(studyCodes.profileId, home.profileId))
+      expect(code?.profileId).toBe(home.profileId)
+    }
+  })
+
+  test('estudo público revalida a sessão parental no efeito depois da decisão inicial', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId)
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    const readAt = new Date(),
+      authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
+        {
+          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          profileId: home.profileId,
+          permission: 'organize_activities',
+        },
+        readAt,
+      ),
+      codeId = randomUUID()
+    expect(authority.allowed).toBe(true)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: readAt })
+      .where(eq(refreshTokenFamilies.id, flow.claims.kids.sessionId))
+    expect(
+      await rejectionOf(() =>
+        new DrizzleStudyAccessRepository(current().db).createAsParent(authority, {
+          kind: 'code',
+          code: {
+            id: codeId,
+            codeHash: randomUUID(),
+            accountUserId: home.principalId,
+            profileId: home.profileId,
+            label: 'Tablet bloqueado',
+            durationDays: 7,
+            expiresAt: new Date(readAt.getTime() + 600_000),
+          },
+        }),
+      ),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(
+      await current().db.select().from(studyCodes).where(eq(studyCodes.id, codeId)),
+    ).toHaveLength(0)
+  })
+
+  test('estudo público cancela toda a gravação se a janela expira dentro do INSERT', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId)
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    const readAt = new Date(),
+      authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
+        {
+          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          profileId: home.profileId,
+          permission: 'organize_activities',
+        },
+        readAt,
+      ),
+      deviceHash = sha256Hex(randomBytes(32).toString('base64url')),
+      tag = `study_write_${randomUUID().replaceAll('-', '')}`
+    let observedAt = readAt
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => observedAt }),
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.profile_id = '${home.profileId}'::uuid then perform pg_advisory_xact_lock(9427310, 1); end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.study_grants for each row execute function auth.${tag}()`,
+    )
+    const holder = current().sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(9427310, 1)`
+      ready.resolve()
+      await release.promise
+    })
+    await ready.promise
+    const pending = studies
+      .createAsParent(authority, {
+        kind: 'current',
+        accountUserId: home.principalId,
+        profileId: home.profileId,
+        deviceHash,
+        label: 'Tablet expirado no commit',
+        expiresAt: new Date(readAt.getTime() + 86400000),
+        now: readAt,
+      })
+      .then(
+        () => ({ kind: 'saved' }),
+        (error: unknown) => ({ kind: 'rejected', error }),
+      )
+    try {
+      let witnessed = false
+      for (let attempt = 0; attempt < 100 && !witnessed; attempt++) {
+        const [row] = await current().sql<{ waiting: boolean }[]>`
+          select exists (select 1 from pg_locks where locktype = 'advisory'
+            and classid = 9427310 and objid = 1 and not granted) as waiting`
+        witnessed = row?.waiting === true
+      }
+      expect(witnessed).toBe(true)
+      observedAt = new Date(Date.parse(authority.validUntil) + 1)
+    } finally {
+      release.resolve()
+      await holder
+    }
+    try {
+      expect(await pending).toMatchObject({
+        kind: 'rejected',
+        error: { code: 'STUDY_AUTHORITY_UNAVAILABLE' },
+      })
+      const [row] = await current().sql<{ count: number }[]>`
+        select count(*)::int as count from auth.study_devices where token_hash = ${deviceHash}`
+      expect(row?.count).toBe(0)
+      expect(
+        await current()
+          .db.select()
+          .from(studyGrants)
+          .where(eq(studyGrants.profileId, home.profileId)),
+      ).toHaveLength(0)
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.study_grants`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+  })
+
+  test('estudo familiar compartilha o aparelho entre guardiões sem retirar o acesso do outro filho', async () => {
+    const home = await household(),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const delegate = await companion(siblingId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet compartilhado',
+    })
+    const next = await second.service.create(second.claims, {
+      profileId: siblingId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Mesmo tablet',
+    })
+    if (!('grant' in first) || !first.grant || !('grant' in next) || !next.grant)
+      throw new Error('Grants ausentes.')
+    const grants = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.profileId, siblingId))
+    const [original] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, first.grant.id))
+    expect(grants[0]?.deviceId).toBe(original?.deviceId)
+    expect(original?.accountUserId).toBe(home.principalId)
+    const entered = await second.service.enter({ deviceToken, profileId: siblingId })
+    expect(
+      await repository.revokeCompanion({
+        actorUserId: home.principalId,
+        actorSessionId: actor(home.principalId).sessionId,
+        guardianUserId: delegate.userId,
+        profileId: siblingId,
+        expectedVersion: 1,
+        requestId: randomUUID(),
+      }),
+    ).toMatchObject({ outcome: 'revoked' })
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect((await principal.service.recognize(deviceToken)).profiles.map((p) => p.id)).toEqual([
+      home.profileId,
+    ])
+    expect(
+      await principal.service.enter({ deviceToken, profileId: home.profileId }),
+    ).toHaveProperty('tokens')
+  })
+
+  test('estudo familiar troca o autorizador preservando a autorização encerrada e a criança', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet de casa',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    const old = await principal.service.enter({ deviceToken, profileId: home.profileId })
+    const next = await second.service.create(second.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Autorizado pelo acompanhante',
+    })
+    if (!('grant' in next) || !next.grant) throw new Error('Grant novo ausente.')
+    expect(next.grant.id).not.toBe(first.grant.id)
+    const [ended] = await current()
+      .db.select()
+      .from(studyGrantHistory)
+      .where(eq(studyGrantHistory.id, first.grant.id))
+    expect(ended?.revokedAt).toBeInstanceOf(Date)
+    expect(ended?.accountUserId).toBe(home.principalId)
+    expect(await principal.issuer.verifyAccessToken(old.tokens.accessToken)).toBeNull()
+    const entered = await second.service.enter({ deviceToken, profileId: home.profileId })
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+    })
+  })
+
+  test('estudo familiar permite gerenciar a autorização de outro guardião sem assumir sua autoria', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await second.service.create(second.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet do acompanhante',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    expect((await principal.service.list(principal.claims, home.profileId)).grants).toHaveLength(1)
+    await principal.service.update(principal.claims, first.grant.id, {
+      action: 'rename',
+      label: 'Tablet da família',
+    })
+    await principal.service.update(principal.claims, first.grant.id, { action: 'revoke' })
+    const [ended] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, first.grant.id))
+    expect(ended?.revokedAt).toBeInstanceOf(Date)
+    expect(ended?.accountUserId).toBe(delegate.userId)
+  })
+
+  test('estudo familiar preserva a exclusão legada de aparelho sem custódia canônica', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      studies = new DrizzleStudyAccessRepository(current().db),
+      createdAt = new Date(),
+      deviceHash = sha256Hex(randomBytes(32).toString('base64url'))
+    expect(
+      await studies.createGrant({
+        accountUserId: userId,
+        profileId,
+        deviceHash,
+        label: 'Aparelho legado descartável',
+        expiresAt: new Date(createdAt.getTime() + 86400000),
+        now: createdAt,
+      }),
+    ).not.toBeNull()
+    await new DrizzleUserRepository(current().db).deleteById(userId)
+    expect(await studies.getDevice(deviceHash, new Date())).toBeNull()
+  })
+
+  test('estudo familiar só esquece o aparelho com autoridade sobre todos os filhos e registra o ator real', async () => {
+    const home = await household(),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const delegate = await companion(siblingId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet de todos',
+    })
+    await second.service.create(second.claims, {
+      profileId: siblingId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Mesmo aparelho',
+    })
+    const entered = await second.service.enter({ deviceToken, profileId: siblingId }),
+      studies = new DrizzleStudyAccessRepository(current().db),
+      device = await studies.getDevice(sha256Hex(deviceToken), new Date())
+    if (!device) throw new Error('Aparelho ausente.')
+    expect(device.familyId).toBe(home.family.id)
+    expect(
+      await rejectionOf(() => second.service.forgetDevice(second.claims, deviceToken)),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).not.toBeNull()
+    await principal.service.forgetDevice(principal.claims, deviceToken)
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(await studies.getDevice(sha256Hex(deviceToken), new Date())).toBeNull()
+    const [audit] = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(eq(auditLogs.targetId, device.id), eq(auditLogs.action, 'auth.study.device_forgotten')),
+      )
+    expect(audit?.actorId).toBe(home.principalId)
+  })
+
+  test('estudo familiar não confunde o mesmo guardião em duas famílias e não consome o código recusado', async () => {
+    const home = await household(),
+      other = await household(),
+      flow = await publicStudyServices(home.principalId),
+      otherFlow = await publicStudyServices(other.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await companion(other.profileId, ['organize_activities'], home.principalId)
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Família original',
+    })
+    const issued = await flow.service.create(flow.claims, {
+      profileId: other.profileId,
+      mode: 'code',
+      durationDays: 7,
+      label: 'Outra família do mesmo responsável',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código ausente.')
+    expect(
+      await rejectionOf(() =>
+        flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' }),
+      ),
+    ).toMatchObject({ code: 'DEVICE_OTHER_FAMILY' })
+    const [code] = await current()
+      .db.select()
+      .from(studyCodes)
+      .where(eq(studyCodes.profileId, other.profileId))
+    expect(code?.consumedAt).toBeNull()
+    expect(await flow.service.enter({ deviceToken, profileId: home.profileId })).toHaveProperty(
+      'tokens',
+    )
+    expect(
+      await otherFlow.service.redeem({
+        code: issued.code,
+        deviceToken: randomBytes(32).toString('base64url'),
+        ip: '127.0.0.1',
+      }),
+    ).toMatchObject({ profileId: other.profileId })
+  })
+
+  test('estudo familiar não aceita aparelhos de uma família encerrada', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Família encerrada',
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    await current()
+      .db.update(familyAccounts)
+      .set({ state: 'closed' })
+      .where(eq(familyAccounts.id, home.family.id))
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect((await flow.service.recognize(deviceToken)).profiles).toEqual([])
+    expect(
+      await rejectionOf(() => flow.service.enter({ deviceToken, profileId: home.profileId })),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+  })
+
+  test('estudo familiar não efetiva alteração sem sua auditoria', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const created = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Nome antes da falha',
+    })
+    if (!('grant' in created) || !created.grant) throw new Error('Grant ausente.')
+    const id = created.grant.id,
+      tag = `study_audit_${randomUUID().replaceAll('-', '')}`
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.action = 'auth.study.rename' then raise exception 'owned study audit failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.audit_logs for each row execute function auth.${tag}()`,
+    )
+    try {
+      expect(
+        await databaseError(() =>
+          flow.service.update(flow.claims, id, { action: 'rename', label: 'Nome sem auditoria' }),
+        ),
+      ).toBe('P0001')
+      const [grant] = await current().db.select().from(studyGrants).where(eq(studyGrants.id, id))
+      expect(grant?.label).toBe('Nome antes da falha')
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.audit_logs`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+  })
+
+  test('estudo familiar desfaz o esquecimento quando a primeira prova vence durante a validação do segundo filho', async () => {
+    const home = await household(),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    for (const profileId of [home.profileId, siblingId])
+      await flow.service.create(flow.claims, {
+        profileId,
+        mode: 'current',
+        deviceToken,
+        durationDays: 7,
+        label: 'Tablet da prova curta',
+      })
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    const ordered = [home.profileId, siblingId].sort(),
+      readAt = new Date()
+    const [firstGuardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, ordered[0] ?? ''),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!firstGuardian) throw new Error('Guarda ausente.')
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(readAt.getTime() + 500) })
+      .where(eq(guardianAuthorities.id, firstGuardian.authorityDecisionRef))
+    let observedAt = readAt,
+      audited = false,
+      advanced = false
+    // Observe real SQL boundaries. No authorization decision or persistence is replaced.
+    const observedDb = observedDatabase((query, params) => {
+      if (query.startsWith('insert into "auth"."audit_logs"')) audited = true
+      if (
+        audited &&
+        query.includes('left join "auth"."profile_guardians"') &&
+        params.includes(ordered[1])
+      ) {
+        observedAt = new Date(readAt.getTime() + 1000)
+        advanced = true
+      }
+    })
+    const studies = new DrizzleStudyAccessRepository(observedDb, { clock: () => observedAt })
+    const error = await rejectionOf(() =>
+      studies.forgetAsParent(
+        { userId: home.principalId, sessionId: flow.claims.kids?.sessionId ?? '' },
+        sha256Hex(deviceToken),
+      ),
+    )
+    expect(advanced).toBe(true)
+    expect(error).toMatchObject({ code: 'STUDY_AUTHORITY_UNAVAILABLE' })
+    expect(
+      await new DrizzleStudyAccessRepository(current().db).getDevice(
+        sha256Hex(deviceToken),
+        readAt,
+      ),
+    ).not.toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.actorId, home.principalId),
+            eq(auditLogs.action, 'auth.study.device_forgotten'),
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('estudo histórico mantém o SQL do escritor anterior válido sem oferecer credencial arquivada', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      flow = await publicStudyServices(userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const issued = await flow.service.create(flow.claims, {
+      profileId,
+      mode: 'code',
+      durationDays: 7,
+      label: 'Código anterior',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código ausente.')
+    await flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' })
+    const [original] = (await flow.service.list(flow.claims, profileId)).grants
+    if (!original) throw new Error('Autorização original ausente.')
+    const oldSession = await flow.service.enter({ deviceToken, profileId })
+    await flow.service.update(flow.claims, original.id, { action: 'revoke' })
+    const next = await flow.service.create(flow.claims, {
+      profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Nova autorização',
+    })
+    if (!('grant' in next) || !next.grant) throw new Error('Autorização nova ausente.')
+    const [active] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, next.grant.id))
+    if (!active) throw new Error('Slot atual ausente.')
+    // Frozen SQL contract of a62d79e8b saveGrant, exercised against the real expanded schema.
+    const [legacyWrite] = await current()
+      .db.insert(studyGrants)
+      .values({
+        id: randomUUID(),
+        accountUserId: userId,
+        profileId,
+        deviceId: active.deviceId,
+        label: 'Escritor anterior',
+        expiresAt: active.expiresAt,
+        createdAt: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: [studyGrants.deviceId, studyGrants.profileId],
+        set: {
+          label: 'Escritor anterior',
+          expiresAt: active.expiresAt,
+          revokedAt: null,
+          lastUsedAt: null,
+        },
+      })
+      .returning()
+    expect(legacyWrite?.id).toBe(next.grant.id)
+    expect(
+      await current().db.select().from(studyGrants).where(eq(studyGrants.profileId, profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(studyGrantHistory)
+        .where(eq(studyGrantHistory.id, original.id)),
+    ).toHaveLength(1)
+    expect(await flow.issuer.verifyAccessToken(oldSession.tokens.accessToken)).toBeNull()
+    expect(
+      await rejectionOf(() =>
+        flow.service.redeem({ code: issued.code ?? '', deviceToken, ip: '127.0.0.1' }),
+      ),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(
+      await rejectionOf(() =>
+        flow.service.update(flow.claims, original.id, { action: 'renew', durationDays: 7 }),
+      ),
+    ).toMatchObject({ code: 'STUDY_GRANT_CLOSED' })
+    expect(await flow.service.enter({ deviceToken, profileId })).toHaveProperty('tokens')
+  })
+
+  test('estudo histórico faz rollback do arquivo e da sessão se a nova autorização falha', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Autorização a preservar',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    const originalId = first.grant.id,
+      session = await principal.service.enter({ deviceToken, profileId: home.profileId }),
+      tag = `study_replace_${randomUUID().replaceAll('-', '')}`
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.profile_id = '${home.profileId}'::uuid and NEW.id <> '${originalId}'::uuid then raise exception 'owned replacement failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.study_grants for each row execute function auth.${tag}()`,
+    )
+    try {
+      expect(
+        await databaseError(() =>
+          second.service.create(second.claims, {
+            profileId: home.profileId,
+            mode: 'current',
+            deviceToken,
+            durationDays: 7,
+            label: 'Substituição que deve falhar',
+          }),
+        ),
+      ).toBe('P0001')
+      expect(await principal.issuer.verifyAccessToken(session.tokens.accessToken)).not.toBeNull()
+      const [original] = await current()
+        .db.select()
+        .from(studyGrants)
+        .where(eq(studyGrants.id, originalId))
+      expect(original).toMatchObject({
+        revokedAt: null,
+        accountUserId: home.principalId,
+        label: 'Autorização a preservar',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(studyGrantHistory)
+          .where(eq(studyGrantHistory.id, originalId)),
+      ).toHaveLength(0)
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.study_grants`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+  })
+
+  test('estudo histórico conta retenção do vencimento original e não da data do arquivo', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Autorização já vencida',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    const originalId = first.grant.id,
+      readAt = new Date(),
+      endedAt = new Date(readAt.getTime() - 100 * 86400000)
+    await current()
+      .db.update(studyGrants)
+      .set({ expiresAt: endedAt })
+      .where(eq(studyGrants.id, originalId))
+    await flow.service.update(flow.claims, originalId, { action: 'revoke' })
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Nova autorização vigente',
+    })
+    const [archived] = await current()
+      .db.select()
+      .from(studyGrantHistory)
+      .where(eq(studyGrantHistory.id, originalId))
+    expect(archived?.endedAt).toEqual(endedAt)
+    expect(archived?.archivedAt.getTime()).toBeGreaterThanOrEqual(readAt.getTime())
+    await new DrizzleStudyAccessRepository(current().db).deleteExpired(
+      new Date(readAt.getTime() - 366 * 86400000),
+      new Date(readAt.getTime() - 90 * 86400000),
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(studyGrantHistory)
+        .where(eq(studyGrantHistory.id, originalId)),
+    ).toHaveLength(0)
+    expect(await flow.service.enter({ deviceToken, profileId: home.profileId })).toHaveProperty(
+      'tokens',
+    )
+  })
+
+  test('estudo familiar desfaz esquecimento de aparelho vazio se a sessão vence durante a validação final', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Aparelho vazio',
+    })
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão ausente.')
+    const sessionId = flow.claims.kids.sessionId,
+      readAt = new Date()
+    await current().db.delete(studyGrants).where(eq(studyGrants.profileId, home.profileId))
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(readAt.getTime() + 500) })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    let observedAt = readAt,
+      audited = false,
+      advanced = false
+    const observedDb = observedDatabase((query) => {
+      if (query.startsWith('insert into "auth"."audit_logs"')) audited = true
+      if (audited && query.includes('from "auth"."refresh_token_families"')) {
+        observedAt = new Date(readAt.getTime() + 1000)
+        advanced = true
+      }
+    })
+    const studies = new DrizzleStudyAccessRepository(observedDb, { clock: () => observedAt })
+    expect(
+      await rejectionOf(() =>
+        studies.forgetAsParent({ userId: home.principalId, sessionId }, sha256Hex(deviceToken)),
+      ),
+    ).toMatchObject({ code: 'STUDY_AUTHORITY_UNAVAILABLE' })
+    expect(advanced).toBe(true)
+    expect(
+      await new DrizzleStudyAccessRepository(current().db).getDevice(
+        sha256Hex(deviceToken),
+        readAt,
+      ),
+    ).not.toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.actorId, home.principalId),
+            eq(auditLogs.action, 'auth.study.device_forgotten'),
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('estudo histórico permite a ordem SQL de exclusão do escritor anterior e recusa a credencial órfã', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      studies = new DrizzleStudyAccessRepository(current().db),
+      readAt = new Date(),
+      deviceHash = sha256Hex(randomBytes(32).toString('base64url'))
+    await studies.createGrant({
+      accountUserId: userId,
+      profileId,
+      deviceHash,
+      label: 'Escritor anterior',
+      expiresAt: new Date(readAt.getTime() + 86400000),
+      now: readAt,
+    })
+    await current().db.transaction(async (tx) => {
+      // Frozen ordering of the pre-expansion user repository: adult before profile cleanup.
+      await tx.delete(users).where(eq(users.id, userId))
+      await tx.delete(profiles).where(eq(profiles.id, profileId))
+    })
+    expect(await studies.getDevice(deviceHash, new Date())).toBeNull()
+    expect(await studies.recognizedProfiles(deviceHash, new Date())).toEqual([])
+    expect(
+      await current().db.select().from(studyGrants).where(eq(studyGrants.profileId, profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('estudo familiar suspende o estudo na recuperação sem retirar a autoridade parental de regularização', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Antes da recuperação',
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    await current()
+      .db.update(profiles)
+      .set({ familyId: null, custodyKind: 'recovery_pending', recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, home.profileId))
+    expect(
+      await repository.authorizeGuardian(
+        home.principalId,
+        home.profileId,
+        'manage_consents',
+        new Date(),
+        false,
+      ),
+    ).not.toBeNull()
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect((await flow.service.recognize(deviceToken)).profiles).toEqual([])
+    for (const mode of ['code', 'current'] as const)
+      expect(
+        await rejectionOf(() =>
+          flow.service.create(flow.claims, {
+            profileId: home.profileId,
+            mode,
+            deviceToken,
+            durationDays: 7,
+            label: 'Estudo que deve aguardar',
+          }),
+        ),
+      ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(
+      await rejectionOf(() => flow.service.enter({ deviceToken, profileId: home.profileId })),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+  })
+
+  test.each([
+    'me',
+    'refresh',
+    'select',
+  ] as const)('sessão legada não mantém acesso por propriedade financeira após retirada da guarda: %s', async (action) => {
+    const principalId = await newUser(),
+      profileId = await legacyProfile(principalId),
+      flow = await publicStudyServices(principalId)
+    const selected = await flow.legacySelect.execute({ accountUserId: principalId, profileId })
+    const claims = await flow.issuer.verifyAccessToken(selected.tokens.accessToken)
+    if (!claims) throw new Error('Sessão legada ausente.')
+    expect(await flow.ownProfile.execute(claims)).toMatchObject({ id: profileId })
+    const family = await repository.preserveLegacyOwner(principalId, profileId, now)
+    if (!family) throw new Error('Família ausente.')
+    const delegate = await companion(profileId, ['organize_activities'])
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: new Date(), authorizationVersion: 2 })
+      .where(
+        and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, principalId)),
+      )
+    if (action === 'me') expect(await flow.ownProfile.execute(claims)).toBeNull()
+    if (action === 'refresh')
+      expect(
+        await rejectionOf(() =>
+          flow.refresh.execute({ refreshToken: selected.tokens.refreshToken }),
+        ),
+      ).toMatchObject({ code: 'INVALID_REFRESH_TOKEN' })
+    if (action === 'select')
+      expect(
+        await rejectionOf(() =>
+          flow.legacySelect.execute({ accountUserId: principalId, profileId }),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await second.service.create(second.claims, {
+      profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Acesso pelo responsável que continua',
+    })
+    expect(await second.service.enter({ deviceToken, profileId })).toHaveProperty('tokens')
+    const [profile] = await current().db.select().from(profiles).where(eq(profiles.id, profileId))
+    expect(profile?.accountUserId).toBe(principalId)
+    expect(profile?.familyId).toBe(family.id)
+  })
+
+  test('diretório parental não reutiliza o ator depois de revogar sua sessão', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['read_progress']),
+      parent = await parentSession(delegate.userId),
+      service = new GuardianService(repository, () => now)
+    const resolved = await service.resolveParentSession(delegate.userId, parent.sessionId)
+    expect((await service.listGuardedProfiles(resolved.actor)).profiles).toHaveLength(1)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    expect(await rejectionOf(() => service.listGuardedProfiles(resolved.actor))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+  })
+
+  async function directoryActor(userId: string): Promise<VerifiedActor> {
+    const parent = await parentSession(userId)
+    return { ...actor(userId), sessionId: parent.sessionId }
+  }
+
+  test.each([
+    'proof',
+    'guardian',
+    'session',
+    'window',
+  ] as const)('diretório parental conserva o prazo %s até devolver nomes e cursor', async (kind) => {
+    const home = await household(),
+      parent = await parentSession(home.principalId),
+      deadline = new Date(now.getTime() + 500)
+    if (kind === 'proof') {
+      const [guardian] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+      if (!guardian) throw new Error('Guarda ausente.')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: deadline })
+        .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    }
+    if (kind === 'guardian')
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: deadline })
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    if (kind === 'session')
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({ expiresAt: deadline })
+        .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    let observed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.includes('from "auth"."profile_guardians"')) observed = true
+      }),
+      finish = new Date(now.getTime() + (kind === 'window' ? 2001 : 1000))
+    const bounded = new DrizzleFamilyRepository(observedDb, randomUUID, () => finish),
+      service = new GuardianService(bounded, () => now),
+      resolved = await service.resolveParentSession(home.principalId, parent.sessionId)
+    expect(await rejectionOf(() => service.listGuardedProfiles(resolved.actor))).toMatchObject({
+      code: 'FAMILY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(observed).toBe(true)
+  })
+
+  test('diretório parental aceita leitura concluída antes de todos os prazos', async () => {
+    const home = await household(),
+      parent = await parentSession(home.principalId),
+      bounded = new DrizzleFamilyRepository(
+        current().db,
+        randomUUID,
+        () => new Date(now.getTime() + 1000),
+      ),
+      service = new GuardianService(bounded, () => now),
+      resolved = await service.resolveParentSession(home.principalId, parent.sessionId)
+    expect((await service.listGuardedProfiles(resolved.actor)).profiles).toEqual([
+      expect.objectContaining({ profileId: home.profileId }),
+    ])
+  })
+
+  async function companion(
+    profileId: string,
+    permissions: ProfileGuardianPermission[] = ['read_progress'],
+    existingUserId?: string,
+  ) {
+    const userId = existingUserId ?? (await newUser())
+    const [principal] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.role, 'principal')))
+    if (!principal) throw new Error('Principal ausente na fixture.')
+    const authorityId = randomUUID()
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId,
+      userId,
+      method: 'invitation_chain',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'guardian-test-v1',
+      evidenceRef: randomUUID(),
+      parentAuthorityId: principal.authorityDecisionRef,
+      assessedAt: now,
+    })
+    await current().db.insert(profileGuardians).values({
+      profileId,
+      userId,
+      role: 'companion',
+      state: 'active',
+      permissions,
+      authorityDecisionRef: authorityId,
+      activationBasis: 'accepted_invitation',
+      acceptedAt: now,
+      startsAt: now,
+    })
+    return { userId, authorityId }
+  }
+
+  function actor(userId: string): VerifiedActor {
+    return {
+      actorId: userId,
+      sessionId: parentSessions.get(userId) ?? randomUUID(),
+      familyId: null,
+      kind: 'adult',
+      effectiveProfileId: null,
+      supportCaseId: null,
+      authorizationVersion: 1,
+    }
+  }
+
+  async function parentSession(
+    userId: string,
+    authenticatedAt = Math.floor(now.getTime() / 1000),
+    at = now,
+  ) {
+    const sessionId = randomUUID()
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId,
+        kidsContext: { kind: 'parent', sessionId, authenticatedAt },
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
+        updatedAt: at,
+      })
+    return {
+      sessionId,
+      headers: {
+        'x-internal-token': 'family-http-test-internal-token',
+        'x-auth-user-id': userId,
+        'x-auth-user-role': 'customer',
+        'x-auth-user-status': 'active',
+        [KIDS_IDENTITY_HEADERS.context]: 'parent',
+        [KIDS_IDENTITY_HEADERS.authTime]: String(authenticatedAt),
+        [KIDS_IDENTITY_HEADERS.sessionId]: sessionId,
+        'content-type': 'application/json',
+      },
+    }
+  }
+
+  function httpApp() {
+    const logger = createLogger({ level: 'error' })
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        guardiansRoutes({
+          service: new GuardianService(repository, () => now),
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+  }
+
+  function invitationService(at = now) {
+    return new GuardianInvitationService(
+      new DrizzleGuardianInvitationRepository(current().db, randomUUID, () => at),
+      () => at,
+      randomUUID,
+    )
+  }
+
+  async function invitationFixture() {
+    const home = await household()
+    const recipientId = await newUser()
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, recipientId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const permissions: ('read_progress' | 'manage_consents')[] = [
+      'read_progress',
+      'manage_consents',
+    ]
+    const command = {
+      profileId: home.profileId,
+      recipientEmail: ` ${recipient.email.toUpperCase()} `,
+      permissions,
+      requestId: randomUUID(),
+      replaces: null,
+    }
+    const service = invitationService()
+    const issued = await service.issue(actor(home.principalId), command, true)
+    if (!issued.delivery) throw new Error('Primeira emissão deveria entregar o segredo uma vez.')
+    return { ...home, recipientId, command, service, issued, token: issued.delivery.token }
+  }
+
+  async function closeParentSession(parent: VerifiedActor) {
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, parent.sessionId))
+  }
+
+  test('comando parental revalida SID: criar família após encerrar a sessão não grava', async () => {
+    const userId = await newUser(),
+      service = new GuardianService(repository, () => now),
+      resolved = await service.resolveParentSession(userId, actor(userId).sessionId),
+      familyId = randomUUID()
+    await closeParentSession(resolved.actor)
+    expect(await rejectionOf(() => service.createFamily(resolved.actor, familyId))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+    expect(
+      await current().db.select().from(familyAccounts).where(eq(familyAccounts.id, familyId)),
+    ).toEqual([])
+  })
+
+  test('comando parental revalida SID: emitir e retirar convite exigem sessão ainda aberta', async () => {
+    const fixture = await invitationFixture(),
+      parent = actor(fixture.principalId)
+    await closeParentSession(parent)
+    expect(
+      await rejectionOf(() =>
+        fixture.service.issue(
+          parent,
+          {
+            ...fixture.command,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect(
+      await rejectionOf(() =>
+        fixture.service.withdraw(
+          parent,
+          {
+            invitationId: fixture.issued.invitationId,
+            expectedVersion: 1,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.issuedBy, fixture.principalId))
+      ).map((row) => row.state),
+    ).toEqual(['pending'])
+  })
+
+  test('comando parental revalida SID: aceite encerrado não cria guarda nem consome convite', async () => {
+    const fixture = await invitationFixture(),
+      parent = actor(fixture.recipientId)
+    await closeParentSession(parent)
+    expect(
+      await rejectionOf(() => fixture.service.accept(parent, fixture.token, randomUUID(), true)),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.id, fixture.issued.invitationId))
+      )[0]?.state,
+    ).toBe('pending')
+    expect(
+      await repository.authorizeGuardian(
+        fixture.recipientId,
+        fixture.profileId,
+        'read_progress',
+        now,
+        true,
+      ),
+    ).toBeNull()
+  })
+
+  test('comando parental revalida SID: sessão encerrada não retira acompanhante', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      parent = actor(home.principalId),
+      service = new GuardianService(repository, () => now)
+    await closeParentSession(parent)
+    expect(
+      await rejectionOf(() =>
+        service.revokeCompanion(
+          parent,
+          {
+            profileId: home.profileId,
+            guardianUserId: guest.userId,
+            expectedVersion: 1,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    expect(
+      await repository.authorizeGuardian(guest.userId, home.profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('comando parental exige autenticação recente real, mesmo recebendo confirmação antiga da borda', async () => {
+    const fixture = await invitationFixture(),
+      guest = await companion(fixture.profileId),
+      stalePrincipal = await parentSession(
+        fixture.principalId,
+        Math.floor(now.getTime() / 1000) - 901,
+      ),
+      staleRecipient = await parentSession(
+        fixture.recipientId,
+        Math.floor(now.getTime() / 1000) - 901,
+      ),
+      principal = { ...actor(fixture.principalId), sessionId: stalePrincipal.sessionId },
+      recipient = { ...actor(fixture.recipientId), sessionId: staleRecipient.sessionId }
+    const operations = [
+      () => fixture.service.issue(principal, { ...fixture.command, requestId: randomUUID() }, true),
+      () =>
+        fixture.service.withdraw(
+          principal,
+          {
+            invitationId: fixture.issued.invitationId,
+            expectedVersion: 1,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+      () => fixture.service.accept(recipient, fixture.token, randomUUID(), true),
+      () =>
+        new GuardianService(repository, () => now).revokeCompanion(
+          principal,
+          {
+            profileId: fixture.profileId,
+            guardianUserId: guest.userId,
+            expectedVersion: 1,
+            requestId: randomUUID(),
+          },
+          true,
+        ),
+    ]
+    for (const operation of operations)
+      expect(await rejectionOf(operation)).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.id, fixture.issued.invitationId))
+      )[0]?.state,
+    ).toBe('pending')
+    expect(
+      await repository.authorizeGuardian(
+        guest.userId,
+        fixture.profileId,
+        'read_progress',
+        now,
+        true,
+      ),
+    ).not.toBeNull()
+  })
+
+  test.each([
+    'proof',
+    'guardian',
+    'session',
+    'recent',
+    'window',
+  ] as const)('comando parental desfaz reemissão e auditoria se o prazo %s vence durante o SQL', async (kind) => {
+    const fixture = await invitationFixture(),
+      parent = { ...actor(fixture.principalId) },
+      deadline = new Date(now.getTime() + 500)
+    if (kind === 'session')
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({ expiresAt: deadline })
+        .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    if (kind === 'recent') {
+      const session = await parentSession(
+        fixture.principalId,
+        Math.floor(now.getTime() / 1000) - 899,
+      )
+      parent.sessionId = session.sessionId
+    }
+    if (kind === 'guardian')
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: deadline })
+        .where(
+          and(
+            eq(profileGuardians.profileId, fixture.profileId),
+            eq(profileGuardians.userId, fixture.principalId),
+          ),
+        )
+    if (kind === 'proof') {
+      const [guard] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, fixture.profileId),
+            eq(profileGuardians.userId, fixture.principalId),
+          ),
+        )
+      if (!guard) throw new Error('Guarda ausente.')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: deadline })
+        .where(eq(guardianAuthorities.id, guard.authorityDecisionRef))
+    }
+    let completed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
+      }),
+      clock = () =>
+        completed
+          ? new Date(now.getTime() + (kind === 'window' ? 2001 : kind === 'recent' ? 1001 : 700))
+          : now,
+      service = new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(observedDb, randomUUID, clock),
+        () => now,
+        randomUUID,
+      ),
+      requestId = randomUUID()
+    expect(
+      await rejectionOf(() =>
+        service.issue(
+          parent,
+          {
+            ...fixture.command,
+            requestId,
+            replaces: { invitationId: fixture.issued.invitationId, expectedVersion: 1 },
+          },
+          true,
+        ),
+      ),
+    ).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+    expect(completed).toBe(true)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.issuedBy, fixture.principalId))
+      ).map((row) => ({ id: row.id, state: row.state, version: row.version })),
+    ).toEqual([{ id: fixture.issued.invitationId, state: 'pending', version: 1 }])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, requestId)),
+    ).toEqual([])
+  })
+
+  test('comando parental desfaz aceite se o convite vence durante a auditoria', async () => {
+    const fixture = await invitationFixture(),
+      requestId = randomUUID()
+    await current()
+      .db.update(guardianInvitations)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(eq(guardianInvitations.id, fixture.issued.invitationId))
+    let completed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
+      }),
+      clock = () => (completed ? new Date(now.getTime() + 700) : now),
+      service = new GuardianInvitationService(
+        new DrizzleGuardianInvitationRepository(observedDb, randomUUID, clock),
+        () => now,
+        randomUUID,
+      )
+    expect(
+      await rejectionOf(() =>
+        service.accept(actor(fixture.recipientId), fixture.token, requestId, true),
+      ),
+    ).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+    expect(completed).toBe(true)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianInvitations)
+          .where(eq(guardianInvitations.id, fixture.issued.invitationId))
+      )[0]?.state,
+    ).toBe('pending')
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, fixture.profileId),
+            eq(profileGuardians.userId, fixture.recipientId),
+          ),
+        ),
+    ).toEqual([])
+    expect(
+      await current()
+        .db.select()
+        .from(guardianAuthorities)
+        .where(eq(guardianAuthorities.id, fixture.issued.invitationId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, requestId)),
+    ).toEqual([])
+  })
+
+  test('comando parental desfaz criação da família se a sessão vence durante a gravação', async () => {
+    const userId = await newUser(),
+      parent = actor(userId),
+      familyId = randomUUID()
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    let completed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."family_members"')) completed = true
+      }),
+      clock = () => (completed ? new Date(now.getTime() + 700) : now),
+      service = new GuardianService(
+        new DrizzleFamilyRepository(observedDb, randomUUID, clock),
+        () => now,
+      )
+    expect(await rejectionOf(() => service.createFamily(parent, familyId))).toMatchObject({
+      code: 'FAMILY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(completed).toBe(true)
+    expect(
+      await current().db.select().from(familyAccounts).where(eq(familyAccounts.id, familyId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(familyMembers).where(eq(familyMembers.familyId, familyId)),
+    ).toEqual([])
+  })
+
+  test('comando parental desfaz retirada e sessões de estudo se a prova vence durante a auditoria', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['read_progress', 'organize_activities']),
+      requestId = randomUUID(),
+      opened = await openStudySession(guest.userId, home.profileId)
+    const [principal] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!principal) throw new Error('Guarda ausente.')
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(eq(guardianAuthorities.id, principal.authorityDecisionRef))
+    let completed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
+      }),
+      clock = () => (completed ? new Date(now.getTime() + 700) : now),
+      service = new GuardianService(
+        new DrizzleFamilyRepository(observedDb, randomUUID, clock),
+        () => now,
+      )
+    expect(
+      await rejectionOf(() =>
+        service.revokeCompanion(
+          actor(home.principalId),
+          {
+            profileId: home.profileId,
+            guardianUserId: guest.userId,
+            expectedVersion: 1,
+            requestId,
+          },
+          true,
+        ),
+      ),
+    ).toMatchObject({ code: 'FAMILY_AUTHORITY_UNAVAILABLE' })
+    expect(completed).toBe(true)
+    expect(
+      await repository.authorizeGuardian(guest.userId, home.profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+    expect(
+      await opened.studies.validateSession(opened.claim, guest.userId, home.profileId, now),
+    ).toBe(true)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, requestId)),
+    ).toEqual([])
+  })
+
+  test('diretório de famílias revalida a sessão atual e o prazo da associação até o retorno', async () => {
+    const home = await household(),
+      parent = actor(home.principalId),
+      service = new GuardianService(repository, () => now)
+    await closeParentSession(parent)
+    expect(await rejectionOf(() => service.listFamilies(parent))).toBeInstanceOf(UnauthorizedError)
+    const otherParent = await directoryActor(home.principalId)
+    await current()
+      .db.update(familyMembers)
+      .set({ endsAt: new Date(now.getTime() + 500) })
+      .where(
+        and(eq(familyMembers.familyId, home.family.id), eq(familyMembers.userId, home.principalId)),
+      )
+    const bounded = new GuardianService(
+      new DrizzleFamilyRepository(current().db, randomUUID, () => new Date(now.getTime() + 700)),
+      () => now,
+    )
+    expect(await rejectionOf(() => bounded.listFamilies(otherParent))).toMatchObject({
+      code: 'FAMILY_AUTHORITY_UNAVAILABLE',
+    })
+  })
+
+  test('convite entrega segredo uma vez e mantém somente hash; replay não aumenta permissões', async () => {
+    const fixture = await invitationFixture()
+    expect(fixture.token).toMatch(/^[A-Za-z0-9_-]{43}$/)
+    const [stored] = await current()
+      .db.select()
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.id, fixture.issued.invitationId))
+    expect(stored?.tokenHash).toMatch(/^[0-9a-f]{64}$/)
+    expect(JSON.stringify(stored)).not.toContain(fixture.token)
+    const replay = await fixture.service.issue(actor(fixture.principalId), fixture.command, true)
+    expect(replay).toEqual({
+      invitationId: fixture.issued.invitationId,
+      version: 1,
+      delivery: null,
+    })
+    let conflict: unknown = null
+    try {
+      await fixture.service.issue(
+        actor(fixture.principalId),
+        { ...fixture.command, permissions: ['read_progress'] },
+        true,
+      )
+    } catch (error) {
+      conflict = error
+    }
+    expect(conflict).toBeInstanceOf(GuardianVersionConflictError)
+    expect(
+      await repository.authorizeGuardian(
+        fixture.recipientId,
+        fixture.profileId,
+        'read_progress',
+        now,
+        true,
+      ),
+    ).toBeNull()
+  })
+
+  test('conta errada não consome convite; dois aceites concorrentes produzem uma única relação', async () => {
+    const fixture = await invitationFixture()
+    const stranger = await newUser()
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(stranger), fixture.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const accepted = await Promise.all([
+      fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+    ])
+    expect(accepted[0]).toEqual(accepted[1])
+    const guards = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, fixture.profileId),
+          eq(profileGuardians.userId, fixture.recipientId),
+        ),
+      )
+    expect(guards).toHaveLength(1)
+    expect(guards[0]?.permissions).toEqual(['manage_consents', 'read_progress'])
+    expect(
+      await repository.authorizeMember(
+        fixture.family.id,
+        fixture.recipientId,
+        'manage_billing',
+        now,
+      ),
+    ).toBeNull()
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          eq(auditLogs.targetId, fixture.issued.invitationId),
+          eq(auditLogs.action, 'auth.guardian.invitation_accepted'),
+        ),
+      )
+    expect(audit).toHaveLength(1)
+    expect(JSON.stringify(audit)).not.toContain(fixture.token)
+  })
+
+  test('reemissão invalida segredo anterior atomicamente e não o restaura em replay', async () => {
+    const fixture = await invitationFixture()
+    const replacementCommand = {
+      ...fixture.command,
+      requestId: randomUUID(),
+      replaces: { invitationId: fixture.issued.invitationId, expectedVersion: 1 },
+    }
+    const replacement = await fixture.service.issue(
+      actor(fixture.principalId),
+      replacementCommand,
+      true,
+    )
+    if (!replacement.delivery) throw new Error('Reemissão deve entregar o segredo novo.')
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      (await fixture.service.issue(actor(fixture.principalId), fixture.command, true)).delivery,
+    ).toBeNull()
+    expect(
+      await rejectionOf(() =>
+        fixture.service.issue(
+          actor(fixture.principalId),
+          { ...replacementCommand, requestId: randomUUID() },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(GuardianVersionConflictError)
+    const accepted = await fixture.service.accept(
+      actor(fixture.recipientId),
+      replacement.delivery.token,
+      randomUUID(),
+      true,
+    )
+    expect(accepted.profileId).toBe(fixture.profileId)
+  })
+
+  test('convite expira na borda exata e exige autoridade atual do emitente', async () => {
+    const expired = await invitationFixture(),
+      expiry = new Date(now.getTime() + 7 * 86_400_000),
+      currentParent = await parentSession(
+        expired.recipientId,
+        Math.floor(expiry.getTime() / 1000),
+        expiry,
+      )
+    expect(
+      await rejectionOf(() =>
+        invitationService(expiry).accept(
+          { ...actor(expired.recipientId), sessionId: currentParent.sessionId },
+          expired.token,
+          randomUUID(),
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const revoked = await invitationFixture()
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+      .where(
+        and(
+          eq(profileGuardians.profileId, revoked.profileId),
+          eq(profileGuardians.userId, revoked.principalId),
+        ),
+      )
+    expect(
+      await rejectionOf(() =>
+        revoked.service.accept(actor(revoked.recipientId), revoked.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('replay de aceite não ressuscita acompanhante removido nem autoriza reinvitar a si', async () => {
+    const fixture = await invitationFixture()
+    await fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true)
+    await repository.revokeCompanion({
+      actorUserId: fixture.principalId,
+      actorSessionId: actor(fixture.principalId).sessionId,
+      profileId: fixture.profileId,
+      guardianUserId: fixture.recipientId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        fixture.service.issue(
+          actor(fixture.recipientId),
+          { ...fixture.command, requestId: randomUUID() },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('falha ao auditar aceite não consome convite nem cria autoridade ou guardião', async () => {
+    const fixture = await invitationFixture()
+    const tag = `reject_invite_audit_${randomUUID().replaceAll('-', '')}`
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.action = 'auth.guardian.invitation_accepted' then raise exception 'synthetic invitation audit failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.audit_logs for each row execute function auth.${tag}()`,
+    )
+    try {
+      expect(
+        await databaseError(() =>
+          fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+        ),
+      ).toBe('P0001')
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.audit_logs`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+    const [invitation] = await current()
+      .db.select()
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.id, fixture.issued.invitationId))
+    expect(invitation?.state).toBe('pending')
+    expect(
+      await repository.authorizeGuardian(
+        fixture.recipientId,
+        fixture.profileId,
+        'read_progress',
+        now,
+        true,
+      ),
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(guardianAuthorities)
+        .where(eq(guardianAuthorities.id, fixture.issued.invitationId)),
+    ).toHaveLength(0)
+    expect(
+      (await fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true))
+        .profileId,
+    ).toBe(fixture.profileId)
+  })
+
+  test('retirada invalida convites anteriores e só emissão nova pode restabelecer', async () => {
+    const fixture = await invitationFixture()
+    const pending = await fixture.service.issue(
+      actor(fixture.principalId),
+      { ...fixture.command, requestId: randomUUID() },
+      true,
+    )
+    if (!pending.delivery) throw new Error('Segredo do segundo convite ausente.')
+    const previousToken = pending.delivery.token
+    await fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true)
+    await repository.revokeCompanion({
+      actorUserId: fixture.principalId,
+      actorSessionId: actor(fixture.principalId).sessionId,
+      profileId: fixture.profileId,
+      guardianUserId: fixture.recipientId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(fixture.recipientId), previousToken, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const fresh = await fixture.service.issue(
+      actor(fixture.principalId),
+      { ...fixture.command, requestId: randomUUID() },
+      true,
+    )
+    if (!fresh.delivery) throw new Error('Novo convite deve entregar segredo.')
+    const restored = await fixture.service.accept(
+      actor(fixture.recipientId),
+      fresh.delivery.token,
+      randomUUID(),
+      true,
+    )
+    expect(restored.authorizationVersion).toBe(3)
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(fixture.recipientId), previousToken, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('email de destinatário cadastrado não transfere convite para outra conta', async () => {
+    const fixture = await invitationFixture()
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, fixture.recipientId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    await current()
+      .db.update(users)
+      .set({ email: `changed-${randomUUID()}@example.invalid` })
+      .where(eq(users.id, fixture.recipientId))
+    const impostor = await newUser()
+    await current().db.update(users).set({ email: recipient.email }).where(eq(users.id, impostor))
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(impostor), fixture.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await repository.authorizeGuardian(impostor, fixture.profileId, 'read_progress', now, true),
+    ).toBeNull()
+  })
+
+  test('principal pode retirar convite pendente com versão; retry não duplica auditoria', async () => {
+    const fixture = await invitationFixture()
+    const command = {
+      invitationId: fixture.issued.invitationId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    }
+    const stranger = await newUser()
+    expect(
+      await rejectionOf(() => fixture.service.withdraw(actor(stranger), command, true)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        fixture.service.withdraw(
+          actor(fixture.principalId),
+          { ...command, expectedVersion: 2 },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(GuardianVersionConflictError)
+    expect(await fixture.service.withdraw(actor(fixture.principalId), command, true)).toEqual({
+      version: 2,
+    })
+    expect(await fixture.service.withdraw(actor(fixture.principalId), command, true)).toEqual({
+      version: 2,
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          eq(auditLogs.targetId, command.invitationId),
+          eq(auditLogs.action, 'auth.guardian.invitation_withdrawn'),
+        ),
+      )
+    expect(audit).toHaveLength(1)
+  })
+
+  test('retirada e aceite concorrentes têm uma única transição vencedora', async () => {
+    const fixture = await invitationFixture()
+    const [accepted, withdrawn] = await Promise.allSettled([
+      fixture.service.accept(actor(fixture.recipientId), fixture.token, randomUUID(), true),
+      fixture.service.withdraw(
+        actor(fixture.principalId),
+        { invitationId: fixture.issued.invitationId, expectedVersion: 1, requestId: randomUUID() },
+        true,
+      ),
+    ])
+    expect([accepted, withdrawn].filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const currentGuardian = await repository.authorizeGuardian(
+      fixture.recipientId,
+      fixture.profileId,
+      'read_progress',
+      now,
+      true,
+    )
+    expect(currentGuardian !== null).toBe(accepted.status === 'fulfilled')
+  })
+
+  async function openStudySession(
+    accountUserId: string,
+    profileId: string,
+    deviceHash = randomUUID().replaceAll('-', '').padEnd(64, '0'),
+  ) {
+    const studies = new DrizzleStudyAccessRepository(current().db)
+    const grant = await studies.createGrant({
+      accountUserId,
+      profileId,
+      deviceHash,
+      label: 'Tablet de teste',
+      expiresAt: new Date(now.getTime() + 86_400_000),
+      now,
+    })
+    expect(grant).not.toBeNull()
+    if (!grant) throw new Error('Autorização do aparelho deveria existir.')
+    const sessionId = randomUUID()
+    const claim = {
+      kind: 'student',
+      sessionId,
+      deviceId: grant.deviceId,
+      grantId: grant.id,
+    } as const
+    // Ordem real do caso de uso: ativar primeiro; persistir a família ao emitir tokens depois.
+    expect(await studies.activate(deviceHash, profileId, sessionId, now)).not.toBeNull()
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId: accountUserId,
+        kidsContext: claim,
+        expiresAt: new Date(now.getTime() + 3_600_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    return { studies, grant, claim, deviceHash }
+  }
+
+  test('retirada corta sessão infantil delegada já aberta e preserva a criança', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const opened = await openStudySession(delegate.userId, home.profileId)
+    expect(
+      await opened.studies.validateSession(opened.claim, delegate.userId, home.profileId, now),
+    ).toBe(true)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(
+      await opened.studies.validateSession(opened.claim, delegate.userId, home.profileId, now),
+    ).toBe(false)
+    expect(
+      await opened.studies.activate(opened.deviceHash, home.profileId, randomUUID(), now),
+    ).toBeNull()
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+    ).toHaveLength(1)
+    const next = await household()
+    expect(
+      await opened.studies.createGrant({
+        accountUserId: next.principalId,
+        profileId: next.profileId,
+        deviceHash: opened.deviceHash,
+        label: 'Novo responsável',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).not.toBeNull()
+  })
+
+  test('ponte legada mantém sessão válida; guarda explícita não admite fallback pelo antigo proprietário', async () => {
+    const principalId = await newUser()
+    const profileId = await legacyProfile(principalId)
+    const opened = await openStudySession(principalId, profileId)
+    expect(await opened.studies.validateSession(opened.claim, principalId, profileId, now)).toBe(
+      true,
+    )
+    await repository.preserveLegacyOwner(principalId, profileId, now)
+    expect(await opened.studies.validateSession(opened.claim, principalId, profileId, now)).toBe(
+      true,
+    )
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+      .where(
+        and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, principalId)),
+      )
+    expect(await opened.studies.validateSession(opened.claim, principalId, profileId, now)).toBe(
+      false,
+    )
+  })
+
+  test('acompanhar progresso sozinho não concede autorização de aparelho', async () => {
+    const home = await household()
+    const reader = await companion(home.profileId, ['read_progress'])
+    const studies = new DrizzleStudyAccessRepository(current().db)
+    expect(
+      await studies.createGrant({
+        accountUserId: reader.userId,
+        profileId: home.profileId,
+        deviceHash: randomUUID(),
+        label: 'Sem permissão',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).toBeNull()
+  })
+
+  test('novo convite não reativa código nem sessão infantil retirados anteriormente', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const opened = await openStudySession(delegate.userId, home.profileId)
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => now })
+    const codeHash = randomUUID()
+    await studies.createCode({
+      id: randomUUID(),
+      accountUserId: delegate.userId,
+      profileId: home.profileId,
+      codeHash,
+      durationDays: 30,
+      label: 'Código anterior',
+      expiresAt: new Date(now.getTime() + 600_000),
+    })
+    const consumedHash = randomUUID()
+    await studies.createCode({
+      id: randomUUID(),
+      accountUserId: delegate.userId,
+      profileId: home.profileId,
+      codeHash: consumedHash,
+      durationDays: 30,
+      label: 'Código já usado',
+      expiresAt: new Date(now.getTime() + 600_000),
+    })
+    expect(
+      await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
+    ).not.toBeNull()
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, delegate.userId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const service = invitationService()
+    const issued = await service.issue(
+      actor(home.principalId),
+      {
+        profileId: home.profileId,
+        recipientEmail: recipient.email,
+        permissions: ['organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('Segredo novo ausente.')
+    await service.accept(actor(delegate.userId), issued.delivery.token, randomUUID(), true)
+    expect(await studies.validateSession(opened.claim, delegate.userId, home.profileId, now)).toBe(
+      false,
+    )
+    expect(
+      await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
+    ).toBeNull()
+    const [cancelled] = await current()
+      .db.select()
+      .from(studyCodes)
+      .where(eq(studyCodes.codeHash, codeHash))
+    expect(cancelled?.consumedAt).toBeNull()
+    expect(cancelled?.revokedAt).not.toBeNull()
+    expect(await studies.redeemCode({ codeHash, deviceHash: randomUUID(), now })).toBeNull()
+    expect(
+      await studies.createGrant({
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        deviceHash: opened.deviceHash,
+        label: 'Nova autorização explícita',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).not.toBeNull()
+    expect(await studies.validateSession(opened.claim, delegate.userId, home.profileId, now)).toBe(
+      false,
+    )
+    expect(
+      await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
+    ).toBeNull()
+  })
+
+  test('emissão de código/aparelho concorrente à retirada não deixa credencial ativa', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => now })
+    const codeHash = randomUUID()
+    const results = await Promise.allSettled([
+      studies.createGrant({
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        deviceHash: randomUUID(),
+        label: 'Em concorrência',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+      studies.createCode({
+        id: randomUUID(),
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        codeHash,
+        label: 'Em concorrência',
+        durationDays: 30,
+        expiresAt: new Date(now.getTime() + 600_000),
+      }),
+      repository.revokeCompanion({
+        actorUserId: home.principalId,
+        actorSessionId: actor(home.principalId).sessionId,
+        profileId: home.profileId,
+        guardianUserId: delegate.userId,
+        expectedVersion: 1,
+        requestId: randomUUID(),
+      }),
+    ])
+    expect(results[2]?.status).toBe('fulfilled')
+    const grants = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(
+        and(
+          eq(studyGrants.accountUserId, delegate.userId),
+          eq(studyGrants.profileId, home.profileId),
+        ),
+      )
+    expect(grants.every((grant) => grant.revokedAt !== null)).toBe(true)
+    const codes = await current()
+      .db.select()
+      .from(studyCodes)
+      .where(eq(studyCodes.codeHash, codeHash))
+    expect(codes.every((code) => code.revokedAt !== null)).toBe(true)
+  })
+
+  async function restoreOrganizer(principalId: string, profileId: string, userId: string) {
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, userId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const service = invitationService()
+    const invitation = await service.issue(
+      actor(principalId),
+      {
+        profileId,
+        recipientEmail: recipient.email,
+        permissions: ['organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!invitation.delivery) throw new Error('Segredo do novo convite ausente.')
+    return service.accept(actor(userId), invitation.delivery.token, randomUUID(), true)
+  }
+
+  test('mesmo perfil e aparelho recebem nova autorização quando muda o responsável', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const old = await openStudySession(delegate.userId, home.profileId)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    const replacement = await old.studies.createGrant({
+      accountUserId: home.principalId,
+      profileId: home.profileId,
+      deviceHash: old.deviceHash,
+      label: 'Mesmo aparelho',
+      expiresAt: new Date(now.getTime() + 86_400_000),
+      now,
+    })
+    expect(replacement?.accountUserId).toBe(home.principalId)
+    expect(replacement?.id).not.toBe(old.grant.id)
+    const [previous] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, old.grant.id))
+    expect(previous?.revokedAt).not.toBeNull()
+    const currentSession = await openStudySession(home.principalId, home.profileId, old.deviceHash)
+    expect(
+      await currentSession.studies.validateSession(
+        currentSession.claim,
+        home.principalId,
+        home.profileId,
+        now,
+      ),
+    ).toBe(true)
+    expect(await old.studies.validateSession(old.claim, delegate.userId, home.profileId, now)).toBe(
+      false,
+    )
+  })
+
+  test('emissão tardia de refresh depois da retirada não ressuscita sessão na reautorização', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => now })
+    const deviceHash = randomUUID()
+    const grant = await studies.createGrant({
+      accountUserId: delegate.userId,
+      profileId: home.profileId,
+      deviceHash,
+      label: 'Em emissão',
+      expiresAt: new Date(now.getTime() + 86_400_000),
+      now,
+    })
+    if (!grant) throw new Error('Grant inicial ausente.')
+    const sessionId = randomUUID()
+    const claim = {
+      kind: 'student',
+      sessionId,
+      deviceId: grant.deviceId,
+      grantId: grant.id,
+    } as const
+    expect(await studies.activate(deviceHash, home.profileId, sessionId, now)).not.toBeNull()
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId: delegate.userId,
+        kidsContext: claim,
+        expiresAt: new Date(now.getTime() + 3_600_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    await restoreOrganizer(home.principalId, home.profileId, delegate.userId)
+    expect(
+      await studies.createGrant({
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        deviceHash,
+        label: 'Novo aceite',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).not.toBeNull()
+    expect(await studies.validateSession(claim, delegate.userId, home.profileId, now)).toBe(false)
+  })
+
+  test('retirada de um perfil preserva a sessão atual do outro perfil no mesmo aparelho', async () => {
+    const home = await household()
+    const siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    await restoreOrganizer(home.principalId, siblingId, delegate.userId)
+    const first = await openStudySession(delegate.userId, home.profileId)
+    const sibling = await openStudySession(delegate.userId, siblingId, first.deviceHash)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(
+      await sibling.studies.validateSession(sibling.claim, delegate.userId, siblingId, now),
+    ).toBe(true)
+    expect(
+      await first.studies.validateSession(first.claim, delegate.userId, home.profileId, now),
+    ).toBe(false)
+  })
+
+  test('criação repetida usa a mesma família e não cria guarda por consequência financeira', async () => {
+    const userId = await newUser()
+    const familyId = randomUUID()
+    const first = await repository.createForPrincipal(actor(userId), familyId)
+    const second = await repository.createForPrincipal(actor(userId), familyId)
+    expect(second).toEqual(first)
+    expect(
+      (await repository.listForUser(actor(userId), now, { limit: 25, after: null })).families
+        .length,
+    ).toBe(1)
+    expect((await repository.authorizeMember(familyId, userId, 'manage_billing', now))?.id).toBe(
+      familyId,
+    )
+    const stranger = await newUser()
+    const profileId = await legacyProfile(stranger)
+    expect(
+      await repository.authorizeGuardian(userId, profileId, 'read_progress', now, true),
+    ).toBeNull()
+    expect(await repository.createForPrincipal(actor(stranger), familyId)).toBeNull()
+  })
+
+  test('duas contas disputam o mesmo ID sem erro SQL ou autoridade compartilhada', async () => {
+    const a = await newUser()
+    const b = await newUser()
+    const familyId = randomUUID()
+    const results = await Promise.all([
+      repository.createForPrincipal(actor(a), familyId),
+      repository.createForPrincipal(actor(b), familyId),
+    ])
+    expect(results.filter((result) => result !== null).length).toBe(1)
+    const members = await current()
+      .db.select()
+      .from(familyMembers)
+      .where(eq(familyMembers.familyId, familyId))
+    expect(members.length).toBe(1)
+  })
+
+  test('HTTP resolve principal na sessão atual e não aceita outro ator no corpo', async () => {
+    const userId = await newUser()
+    const stranger = await newUser()
+    const { headers } = await parentSession(userId)
+    const requestId = randomUUID()
+    const app = httpApp()
+    const response = await app.handle(
+      new Request('http://family.test/auth/families', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ requestId, principalUserId: stranger, actorId: stranger }),
+      }),
+    )
+    expect(response.status).toBe(201)
+    const result = z.object({ family: FamilyAccountSchema }).parse(await response.json())
+    expect(result.family.principalUserId).toBe(userId)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(
+      await repository.authorizeMember(result.family.id, stranger, 'manage_billing', now),
+    ).toBeNull()
+    const page = await app.handle(
+      new Request('http://family.test/auth/families?limit=1', { headers }),
+    )
+    expect(page.status).toBe(200)
+    expect(await page.json()).toMatchObject({ families: [{ id: requestId }], nextCursor: null })
+    const malformed = await app.handle(
+      new Request('http://family.test/auth/families?limit=1.5', { headers }),
+    )
+    expect(malformed.status).toBe(400)
+  })
+
+  test('HTTP recusa sessão revogada, SID de outra conta e ausência de prova da borda', async () => {
+    const userId = await newUser()
+    const stranger = await newUser()
+    const { headers, sessionId } = await parentSession(userId)
+    const app = httpApp()
+    const read = (patch: Record<string, string>) =>
+      app.handle(
+        new Request('http://family.test/auth/families', { headers: { ...headers, ...patch } }),
+      )
+    expect((await read({ 'x-internal-token': 'incorreto' })).status).toBe(401)
+    expect((await read({ 'x-auth-user-id': stranger })).status).toBe(401)
+    expect((await read({ [KIDS_IDENTITY_HEADERS.sessionId]: '' })).status).toBe(401)
+    expect((await read({ 'x-auth-impersonator-id': stranger })).status).toBe(403)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    expect((await read({})).status).toBe(401)
+  })
+
+  test('HTTP não transforma hora de login forjada em autorização recente', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId)
+    const { headers } = await parentSession(principalId, Math.floor(now.getTime() / 1000) - 901)
+    headers[KIDS_IDENTITY_HEADERS.authTime] = String(Math.floor(now.getTime() / 1000))
+    const response = await httpApp().handle(
+      new Request(`http://family.test/auth/profiles/${profileId}/guardians/${other.userId}`, {
+        method: 'DELETE',
+        headers,
+        body: JSON.stringify({ expectedVersion: 1, requestId: randomUUID() }),
+      }),
+    )
+    expect(response.status).toBe(403)
+    expect(await response.json()).toMatchObject({ error: { code: 'PARENT_REAUTH_REQUIRED' } })
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('HTTP apresenta conflito de versão e remove o acompanhante pela sessão verificada', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId)
+    const { headers } = await parentSession(principalId)
+    const app = httpApp()
+    const revoke = (expectedVersion: number) =>
+      app.handle(
+        new Request(`http://family.test/auth/profiles/${profileId}/guardians/${other.userId}`, {
+          method: 'DELETE',
+          headers,
+          body: JSON.stringify({ expectedVersion, requestId: randomUUID() }),
+        }),
+      )
+    const conflict = await revoke(2)
+    expect(conflict.status).toBe(409)
+    expect(await conflict.json()).toMatchObject({ error: { code: 'GUARDIAN_VERSION_CONFLICT' } })
+    expect((await revoke(1)).status).toBe(200)
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).toBeNull()
+  })
+
+  test('mais de cem famílias têm paginação explícita, sem sumiço ou vazamento', async () => {
+    const userId = await newUser()
+    const ids = Array.from({ length: 101 }, () => randomUUID())
+    await current()
+      .db.insert(familyAccounts)
+      .values(
+        ids.map((id): typeof familyAccounts.$inferInsert => ({
+          id,
+          principalUserId: userId,
+          state: 'active',
+          createdAt: now,
+          updatedAt: now,
+        })),
+      )
+    await current()
+      .db.insert(familyMembers)
+      .values(
+        ids.map((familyId): typeof familyMembers.$inferInsert => ({
+          familyId,
+          userId,
+          permissions: ['manage_family'],
+          startsAt: now,
+        })),
+      )
+    const service = new GuardianService(repository, () => now)
+    const first = await service.listFamilies(actor(userId), { limit: 100, after: null })
+    expect(first.families.length).toBe(100)
+    expect(first.nextCursor).not.toBeNull()
+    const second = await service.listFamilies(actor(userId), {
+      limit: 100,
+      after: first.nextCursor,
+    })
+    expect(second.families.length).toBe(1)
+    expect(second.nextCursor).toBeNull()
+    expect(new Set([...first.families, ...second.families].map((family) => family.id)).size).toBe(
+      101,
+    )
+    const stranger = await newUser()
+    expect(
+      (await service.listFamilies(actor(stranger), { limit: 100, after: first.nextCursor }))
+        .families.length,
+    ).toBe(0)
+  })
+
+  test('backfill preserva profileId inclusive quando coincide com a conta, sem inventar aceite', async () => {
+    const userId = await newUser()
+    const profileId = await legacyProfile(userId, userId)
+    const first = await repository.preserveLegacyOwner(userId, profileId, now)
+    const second = await repository.preserveLegacyOwner(userId, profileId, now)
+    expect(second?.id).toBe(first?.id)
+    expect(first?.id === userId).toBe(false)
+    const guardian = await repository.authorizeGuardian(
+      userId,
+      profileId,
+      'read_progress',
+      now,
+      true,
+    )
+    expect(guardian?.profileId).toBe(profileId)
+    expect(guardian?.activationBasis).toBe('preserved_legacy_owner')
+    expect(guardian?.acceptedAt).toBeNull()
+    const decisions = await current()
+      .db.select()
+      .from(profileConsentDecisions)
+      .where(eq(profileConsentDecisions.profileId, profileId))
+    expect(decisions.length).toBe(0)
+    const proofs = await current()
+      .db.select()
+      .from(guardianAuthorities)
+      .where(eq(guardianAuthorities.profileId, profileId))
+    expect(proofs.length).toBe(1)
+  })
+
+  test('financiador não herda acompanhamento e acompanhante não herda financeiro', async () => {
+    const { profileId, family } = await household()
+    const payer = await newUser()
+    await current()
+      .db.insert(familyMembers)
+      .values({
+        familyId: family.id,
+        userId: payer,
+        permissions: ['manage_billing'],
+        startsAt: now,
+      })
+    expect(await repository.authorizeMember(family.id, payer, 'manage_billing', now)).not.toBeNull()
+    expect(await repository.authorizeMember(family.id, payer, 'manage_family', now)).toBeNull()
+    expect(
+      await repository.authorizeGuardian(payer, profileId, 'read_progress', now, true),
+    ).toBeNull()
+    const other = await companion(profileId)
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'manage_consents', now, true),
+    ).toBeNull()
+    expect(
+      await repository.authorizeMember(family.id, other.userId, 'manage_billing', now),
+    ).toBeNull()
+  })
+
+  test('revogação invalida a leitura atual mesmo com ator da sessão antigo', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId)
+    const oldActor = actor(other.userId)
+    expect(
+      (await repository.authorizeGuardian(oldActor.actorId, profileId, 'read_progress', now, true))
+        ?.authorizationVersion,
+    ).toBe(1)
+    const service = new GuardianService(repository, () => now)
+    expect(
+      await service.revokeCompanion(
+        actor(principalId),
+        { profileId, guardianUserId: other.userId, expectedVersion: 1, requestId: randomUUID() },
+        true,
+      ),
+    ).toEqual({ authorizationVersion: 2 })
+    expect(
+      await repository.authorizeGuardian(oldActor.actorId, profileId, 'read_progress', now, true),
+    ).toBeNull()
+  })
+
+  test('versão antiga não altera vínculo e acompanhante não remove principal', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId, ['read_progress', 'manage_consents'])
+    expect(
+      (
+        await repository.revokeCompanion({
+          actorUserId: principalId,
+          actorSessionId: actor(principalId).sessionId,
+          profileId,
+          guardianUserId: other.userId,
+          expectedVersion: 2,
+          requestId: randomUUID(),
+        })
+      ).outcome,
+    ).toBe('version_conflict')
+    expect(
+      (
+        await repository.revokeCompanion({
+          actorUserId: other.userId,
+          actorSessionId: actor(other.userId).sessionId,
+          profileId,
+          guardianUserId: principalId,
+          expectedVersion: 1,
+          requestId: randomUUID(),
+        })
+      ).outcome,
+    ).toBe('not_found')
+    expect(
+      (
+        await repository.revokeCompanion({
+          actorUserId: principalId,
+          actorSessionId: actor(principalId).sessionId,
+          profileId,
+          guardianUserId: principalId,
+          expectedVersion: 1,
+          requestId: randomUUID(),
+        })
+      ).outcome,
+    ).toBe('principal_requires_transfer')
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('duas revogações concorrentes produzem uma mudança e uma auditoria', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId)
+    const command = {
+      actorUserId: principalId,
+      actorSessionId: actor(principalId).sessionId,
+      profileId,
+      guardianUserId: other.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    }
+    const results = await Promise.all([
+      repository.revokeCompanion(command),
+      repository.revokeCompanion(command),
+    ])
+    expect(results.every((result) => result.outcome === 'revoked')).toBe(true)
+    const rows = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          eq(auditLogs.targetId, `${profileId}:${other.userId}`),
+          eq(auditLogs.action, 'auth.guardian.revoked'),
+        ),
+      )
+    expect(rows.length).toBe(1)
+  })
+
+  test('falha na auditoria desfaz a revogação na mesma transação', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId, ['read_progress', 'organize_activities'])
+    const opened = await openStudySession(other.userId, profileId)
+    const tag = `guardian_audit_${randomUUID().replaceAll('-', '')}`
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.action='auth.guardian.revoked' then raise exception 'owned guardian audit failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.audit_logs for each row execute function auth.${tag}()`,
+    )
+    try {
+      expect(
+        await databaseError(() =>
+          repository.revokeCompanion({
+            actorUserId: principalId,
+            actorSessionId: actor(principalId).sessionId,
+            profileId,
+            guardianUserId: other.userId,
+            expectedVersion: 1,
+            requestId: randomUUID(),
+          }),
+        ),
+      ).toBe('P0001')
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.audit_logs`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+    expect(
+      (await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true))
+        ?.authorizationVersion,
+    ).toBe(1)
+    expect(await opened.studies.validateSession(opened.claim, other.userId, profileId, now)).toBe(
+      true,
+    )
+  })
+
+  test('chave composta impede reutilizar prova de outra criança', async () => {
+    const left = await household()
+    const right = await household()
+    const other = await companion(left.profileId)
+    expect(
+      await databaseError(() =>
+        current()
+          .db.insert(profileGuardians)
+          .values({
+            profileId: right.profileId,
+            userId: other.userId,
+            role: 'companion',
+            state: 'active',
+            permissions: ['read_progress'],
+            authorityDecisionRef: other.authorityId,
+            activationBasis: 'accepted_invitation',
+            acceptedAt: now,
+            startsAt: now,
+          }),
+      ),
+    ).toBe('23503')
+  })
+
+  test('CHECK de custódia não deixa NULL contornar a combinação exclusiva', async () => {
+    const { principalId, family } = await household()
+    const profileId = await legacyProfile(principalId)
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(profiles)
+          .set({ familyId: family.id })
+          .where(eq(profiles.id, profileId)),
+      ),
+    ).toBe('23514')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(profiles)
+          .set({
+            custodyKind: 'family_account',
+            familyId: family.id,
+            custodyInstitutionId: randomUUID(),
+          })
+          .where(eq(profiles.id, profileId)),
+      ),
+    ).toBe('23514')
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'family_account', familyId: family.id })
+      .where(eq(profiles.id, profileId))
+    expect(
+      await databaseError(() =>
+        current().db.execute(
+          sql`update auth.profiles set custody_kind='inexistente' where id=${profileId}`,
+        ),
+      ),
+    ).toBe('23514')
+  })
+
+  test('conta suspensa e prova expirada são recusadas na borda exata', async () => {
+    const { profileId } = await household()
+    const other = await companion(profileId)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(now.getTime() + 1) })
+      .where(eq(guardianAuthorities.id, other.authorityId))
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+    expect(
+      await repository.authorizeGuardian(
+        other.userId,
+        profileId,
+        'read_progress',
+        new Date(now.getTime() + 1),
+        true,
+      ),
+    ).toBeNull()
+    await current().db.update(users).set({ status: 'suspended' }).where(eq(users.id, other.userId))
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).toBeNull()
+  })
+
+  test('serviço recusa suporte e aprendiz antes de uma alteração', async () => {
+    const { principalId, profileId } = await household()
+    const other = await companion(profileId)
+    const service = new GuardianService(repository, () => now)
+    const command = {
+      profileId,
+      guardianUserId: other.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    }
+    await expect(
+      service.revokeCompanion(
+        { ...actor(principalId), supportCaseId: randomUUID() },
+        command,
+        true,
+      ),
+    ).rejects.toThrow()
+    await expect(
+      service.revokeCompanion(
+        { ...actor(principalId), kind: 'learner', effectiveProfileId: profileId },
+        command,
+        true,
+      ),
+    ).rejects.toThrow()
+    await expect(service.revokeCompanion(actor(principalId), command, false)).rejects.toThrow()
+    expect(
+      await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  function accessIdentityService() {
+    return new ReadAccessIdentityService(
+      new DrizzleAccessIdentityRepository(
+        current().db,
+        new DrizzleStudyAccessRepository(current().db),
+      ),
+      () => now,
+    )
+  }
+
+  test('escopo de acesso revalida a permissão da ação sem transformar acompanhamento em edição', async () => {
+    const home = await household()
+    const other = await companion(home.profileId, ['read_progress'])
+    const { sessionId } = await parentSession(other.userId)
+    const parent = { ...actor(other.userId), sessionId }
+    const sut = accessIdentityService()
+    expect(
+      await sut.execute({ actor: parent, profileId: home.profileId, action: 'read' }),
+    ).toMatchObject({ actorAllowed: true, admission: 'ready' })
+    expect(
+      await sut.execute({ actor: parent, profileId: home.profileId, action: 'edit' }),
+    ).toMatchObject({ actorAllowed: false })
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      guardianUserId: other.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(
+      await sut.execute({ actor: parent, profileId: home.profileId, action: 'read' }),
+    ).toMatchObject({ actorAllowed: false })
+  })
+
+  test('escopo não aceita SID alheio, suporte declarado, comprador sem guarda ou custódia em recuperação', async () => {
+    const home = await household()
+    const { sessionId } = await parentSession(home.principalId)
+    const parent = { ...actor(home.principalId), sessionId }
+    const sut = accessIdentityService()
+    const request = { actor: parent, profileId: home.profileId, action: 'edit' } as const
+    expect(await sut.execute(request)).toMatchObject({
+      actorAllowed: true,
+      validUntil: new Date(now.getTime() + 2_000).toISOString(),
+    })
+    expect(
+      await sut.execute({ ...request, actor: { ...parent, actorId: await newUser() } }),
+    ).toMatchObject({ actorAllowed: false })
+    expect(
+      await sut.execute({ ...request, actor: { ...parent, supportCaseId: randomUUID() } }),
+    ).toMatchObject({ actorAllowed: false })
+    const payer = await newUser()
+    const payerSession = await parentSession(payer)
+    expect(
+      await sut.execute({
+        ...request,
+        actor: { ...actor(payer), sessionId: payerSession.sessionId },
+      }),
+    ).toMatchObject({ actorAllowed: false })
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'recovery_pending', familyId: null, recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, home.profileId))
+    expect(await sut.execute(request)).toMatchObject({ actorAllowed: false })
+  })
+
+  test('escopo do aprendiz confere sessão/aparelho atuais e não atravessa para um irmão', async () => {
+    const home = await household()
+    const other = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const opened = await openStudySession(other.userId, home.profileId)
+    const learner: VerifiedActor = {
+      ...actor(other.userId),
+      kind: 'learner',
+      sessionId: opened.claim.sessionId,
+      effectiveProfileId: home.profileId,
+    }
+    const sut = accessIdentityService()
+    expect(
+      await sut.execute({ actor: learner, profileId: home.profileId, action: 'edit' }),
+    ).toMatchObject({ actorAllowed: true })
+    expect(
+      await sut.execute({ actor: learner, profileId: home.profileId, action: 'manage' }),
+    ).toMatchObject({ actorAllowed: false })
+    expect(
+      await sut.execute({
+        actor: learner,
+        profileId: await legacyProfile(home.principalId),
+        action: 'read',
+      }),
+    ).toMatchObject({ actorAllowed: false })
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      guardianUserId: other.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect(
+      await sut.execute({ actor: learner, profileId: home.profileId, action: 'edit' }),
+    ).toMatchObject({ actorAllowed: false })
+  })
+
+  test('API interna de escopo exige token mesmo em dev e revalida o ator recebido', async () => {
+    const home = await household()
+    const { sessionId } = await parentSession(home.principalId)
+    const token = 'access-scope-sql-test-token'
+    const logger = createLogger({ level: 'error' })
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(accessIdentityRoutes({ service: accessIdentityService(), internalToken: token }))
+    const body = JSON.stringify({
+      actor: { ...actor(home.principalId), sessionId },
+      profileId: home.profileId,
+      action: 'edit',
+    })
+    const request = (headers: Record<string, string> = {}) =>
+      new Request('http://test/auth/internal/access-identity', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body,
+      })
+    expect((await app.handle(request())).status).toBe(401)
+    expect(
+      (await app.handle(request({ 'x-internal-token': token, 'x-auth-user-id': home.principalId })))
+        .status,
+    ).toBe(401)
+    const response = await app.handle(request({ 'x-internal-token': token }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({ actorAllowed: true })
+  })
+
+  test('preparo de cascata legada não encaminha família canônica para purga externa', async () => {
+    const home = await household()
+    const error = await rejectionOf(() =>
+      new DrizzleUserRepository(current().db).prepareDeletion(home.principalId),
+    )
+    expect(error).toMatchObject({ code: 'ACCOUNT_REMOVAL_REQUIRED' })
+    expect(
+      (await current().db.select().from(users).where(eq(users.id, home.principalId)))[0]?.status,
+    ).toBe('active')
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.custodyKind,
+    ).toBe('family_account')
+  })
+
+  test('cascata antiga não apaga perfil de outra pessoa quando seu UUID coincide com a conta', async () => {
+    const userId = await newUser(),
+      owner = await newUser()
+    await legacyProfile(owner, userId)
+    const error = await rejectionOf(() =>
+      new DrizzleUserRepository(current().db).prepareDeletion(userId),
+    )
+    expect(error).toMatchObject({ code: 'ACCOUNT_REMOVAL_REQUIRED' })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, userId)))[0]?.accountUserId,
+    ).toBe(owner)
+  })
+
+  test('DELETE legado direto também recusa família durável e mantém identidade/histórico', async () => {
+    const home = await household()
+    const error = await rejectionOf(() =>
+      new DrizzleUserRepository(current().db).deleteById(home.principalId),
+    )
+    expect(error).toMatchObject({ code: 'ACCOUNT_REMOVAL_REQUIRED' })
+    expect(
+      await repository.authorizeGuardian(
+        home.principalId,
+        home.profileId,
+        'read_progress',
+        now,
+        true,
+      ),
+    ).not.toBeNull()
+    expect(
+      (await current().db.select().from(users).where(eq(users.id, home.principalId)))[0]?.status,
+    ).toBe('active')
+  })
+
+  test('cascata legada disputa a mesma trava da criação de família, sem bloquear um principal já criado', async () => {
+    const userId = await newUser(),
+      familyId = randomUUID()
+    const results = await Promise.allSettled([
+      repository.createForPrincipal(actor(userId), familyId),
+      new DrizzleUserRepository(current().db).prepareDeletion(userId),
+    ])
+    const families = await current()
+      .db.select()
+      .from(familyAccounts)
+      .where(eq(familyAccounts.id, familyId))
+    const [user] = await current().db.select().from(users).where(eq(users.id, userId))
+    if (families.length) {
+      expect(user?.status).toBe('active')
+      expect(results[1]?.status).toBe('rejected')
+    } else {
+      expect(user?.status).toBe('blocked')
+      expect(results[0]).toMatchObject({ status: 'fulfilled', value: null })
+    }
+  })
+
+  test('preparo de exclusão não pode ser revertido pelo editor comum antes da purga', async () => {
+    const userId = await newUser()
+    const usersRepo = new DrizzleUserRepository(current().db)
+    await usersRepo.prepareDeletion(userId)
+    const user = await usersRepo.findById(userId)
+    if (!user) throw new Error('Usuário ausente.')
+    const version = user.version
+    user.changeStatus('active', now)
+    const error = await rejectionOf(() => usersRepo.update(user, version))
+    expect(error).toMatchObject({ code: 'ACCOUNT_DELETION_IN_PROGRESS' })
+    expect(await repository.createForPrincipal(actor(userId), randomUUID())).toBeNull()
+  })
+
+  test('bloqueio de moderação continua reversível quando não há intenção de exclusão', async () => {
+    const userId = await newUser()
+    const usersRepo = new DrizzleUserRepository(current().db)
+    const user = await usersRepo.findById(userId)
+    if (!user) throw new Error('Usuário ausente.')
+    const originalVersion = user.version
+    user.changeStatus('blocked', now)
+    expect(await usersRepo.update(user, originalVersion)).toBe(true)
+    const blocked = await usersRepo.findById(userId)
+    if (!blocked) throw new Error('Usuário ausente.')
+    const blockedVersion = blocked.version
+    blocked.changeStatus('active', now)
+    expect(await usersRepo.update(blocked, blockedVersion)).toBe(true)
+    expect(await repository.createForPrincipal(actor(userId), randomUUID())).not.toBeNull()
+  })
+
+  test('retry conserva o escopo preparado e intenção impede família mesmo com status divergente', async () => {
+    const userId = await newUser()
+    const profileId = await legacyProfile(userId)
+    const usersRepo = new DrizzleUserRepository(current().db)
+    expect(await usersRepo.prepareDeletion(userId)).toEqual({ profileIds: [profileId] })
+    // Simula divergência externa; não representa uma operação autorizada do produto.
+    await current().db.update(users).set({ status: 'active' }).where(eq(users.id, userId))
+    expect(await repository.createForPrincipal(actor(userId), randomUUID())).toBeNull()
+    expect(await repository.preserveLegacyOwner(userId, profileId, now)).toBeNull()
+    expect(await usersRepo.prepareDeletion(userId)).toEqual({ profileIds: [profileId] })
+    await usersRepo.deleteById(userId)
+    expect(await usersRepo.findDeletionReceipt(userId)).toEqual({ profileIds: [profileId] })
+    const replacement = UserAggregate.register({
+      id: userId,
+      email: Email.create(`replacement-${randomUUID()}@example.invalid`),
+      passwordHash: 'synthetic',
+      firstName: 'Teste',
+      lastName: 'Teste',
+      now,
+    })
+    expect(await rejectionOf(() => usersRepo.create(replacement))).toMatchObject({
+      code: 'ACCOUNT_DELETION_IN_PROGRESS',
+    })
+  })
+
+  test('recibo de DELETE direto também impede reutilizar sujeito encerrado', async () => {
+    const userId = await newUser()
+    const usersRepo = new DrizzleUserRepository(current().db)
+    const original = await usersRepo.findById(userId)
+    if (!original) throw new Error('Usuário ausente.')
+    await usersRepo.deleteById(userId)
+    expect(await rejectionOf(() => usersRepo.create(original))).toMatchObject({
+      code: 'ACCOUNT_DELETION_IN_PROGRESS',
+    })
+    expect(await usersRepo.findById(userId)).toBeNull()
+  })
+
+  function backfill() {
+    return new DrizzleFamilyIdentityBackfillRepository(current().db, randomUUID)
+  }
+  function migrationCommand(...profileIds: string[]): FamilyIdentityBackfillCommand {
+    return { runId: randomUUID(), selection: { kind: 'profiles', profileIds } }
+  }
+
+  test('inventário de migração é READ ONLY e não cria família, aceite ou execução', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId)
+    const before = await current().db.select().from(familyIdentityBackfillRuns)
+    expect(await backfill().preview(now)).toMatchObject({ mode: 'dry_run', noMutation: true })
+    expect(await current().db.select().from(familyIdentityBackfillRuns)).toHaveLength(before.length)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, profileId)))[0]
+        ?.custodyKind,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, userId)),
+    ).toHaveLength(0)
+  })
+
+  test('migração congela coorte, retoma em outro worker e preserva IDs sem inventar consentimentos', async () => {
+    const userId = await newUser(),
+      first = await legacyProfile(userId),
+      second = await legacyProfile(userId)
+    await current().db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, second))
+    const command = migrationCommand(first, second)
+    const start = await backfill().start(command, now)
+    expect(start).toMatchObject({ state: 'running', cohortCount: 2, counts: { pending: 2 } })
+    const late = await legacyProfile(userId)
+    expect(
+      await rejectionOf(() =>
+        backfill().start(
+          {
+            runId: command.runId,
+            selection: { kind: 'profiles', profileIds: [first, second, late] },
+          },
+          now,
+        ),
+      ),
+    ).toMatchObject({ code: 'FAMILY_STATE_CONFLICT' })
+    expect(await backfill().start(command, new Date(now.getTime() + 1_000))).toEqual(start)
+    expect((await backfill().next(command.runId, now)).summary?.counts).toMatchObject({
+      pending: 1,
+      preserved: 1,
+    })
+    const resumed = new DrizzleFamilyIdentityBackfillRepository(current().db, randomUUID)
+    const result = await resumed.next(command.runId, now)
+    expect(result.summary).toMatchObject({
+      state: 'completed',
+      cohortCount: 2,
+      counts: { pending: 0, preserved: 2 },
+    })
+    const rows = await current()
+      .db.select()
+      .from(profiles)
+      .where(sql`${profiles.id} in (${first}::uuid, ${second}::uuid)`)
+    expect(
+      rows.every((row) => row.accountUserId === userId && row.custodyKind === 'family_account'),
+    ).toBe(true)
+    expect(new Set(rows.map((row) => row.familyId)).size).toBe(1)
+    const guardians = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(eq(profileGuardians.userId, userId))
+    expect(guardians).toHaveLength(2)
+    expect(
+      guardians.every(
+        (row) => row.acceptedAt === null && row.activationBasis === 'preserved_legacy_owner',
+      ),
+    ).toBe(true)
+    expect(
+      await current()
+        .db.select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.profileId, first)),
+    ).toHaveLength(0)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, late)))[0]?.custodyKind,
+    ).toBeNull()
+  })
+
+  test('dois workers disputando o último perfil produzem uma preservação e um checkpoint', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    const results = await Promise.all([
+      backfill().next(command.runId, now),
+      backfill().next(command.runId, now),
+    ])
+    expect(results.filter((result) => result.processed)).toHaveLength(1)
+    expect((await backfill().report(command.runId))?.counts.preserved).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, userId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(eq(profileGuardians.profileId, profileId)),
+    ).toHaveLength(1)
+    expect((await backfill().start(command, now)).state).toBe('completed')
+  })
+
+  test('dono indisponível e mudança de dono na coorte exigem revisão, sem substituição automática', async () => {
+    const blocked = await newUser(),
+      profileId = await legacyProfile(blocked),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    await new DrizzleUserRepository(current().db).prepareDeletion(blocked)
+    expect((await backfill().next(command.runId, now)).summary).toMatchObject({
+      state: 'needs_review',
+      counts: { needs_review: 1 },
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, command.runId))
+      )[0]?.reason,
+    ).toBe('owner_unavailable')
+    const owner = await newUser(),
+      other = await newUser(),
+      changed = await legacyProfile(owner),
+      second = migrationCommand(changed)
+    await backfill().start(second, now)
+    await current()
+      .db.update(profiles)
+      .set({ accountUserId: other })
+      .where(eq(profiles.id, changed))
+    expect((await backfill().next(second.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, second.runId))
+      )[0]?.reason,
+    ).toBe('owner_changed')
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, changed)))[0]?.custodyKind,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, other)),
+    ).toHaveLength(0)
+  })
+
+  test('conflito de guardião revogado desfaz família criada no savepoint e não o ressuscita', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      authorityId = randomUUID()
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId,
+      userId: owner,
+      method: 'legacy_owner_record',
+      purpose: 'preserve_existing_profile_administration',
+      state: 'confirmed',
+      policyVersion: 'legacy-profile-owner-v1',
+      evidenceRef: profileId,
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId,
+        userId: owner,
+        role: 'principal',
+        state: 'revoked',
+        permissions: ['read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'preserved_legacy_owner',
+        acceptedAt: null,
+        startsAt: now,
+        endsAt: now,
+      })
+    const command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, command.runId))
+      )[0]?.reason,
+    ).toBe('family_conflict')
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+    ).toHaveLength(0)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, profileId))
+      )[0]?.state,
+    ).toBe('revoked')
+  })
+
+  test('coorte respeita custódia explícita e não reativa autoridade retirada', async () => {
+    const home = await household()
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(eq(profileGuardians.profileId, home.profileId))
+    const command = migrationCommand(home.profileId)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.counts).toMatchObject({
+      already_canonical: 1,
+      preserved: 0,
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, home.profileId))
+      )[0]?.state,
+    ).toBe('revoked')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(familyIdentityBackfillItems)
+          .set({ state: 'preserved', familyId: null })
+          .where(eq(familyIdentityBackfillItems.runId, command.runId)),
+      ),
+    ).toBe('23514')
+  })
+
+  test('falha no checkpoint reverte perfil e família; retry retoma o mesmo item', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    await current().sql.unsafe(
+      `create function auth.fail_family_backfill_test() returns trigger language plpgsql as $$ begin raise exception 'checkpoint failed'; end $$`,
+    )
+    await current().sql.unsafe(
+      'create trigger fail_family_backfill_test before update on auth.family_identity_backfill_items for each row execute function auth.fail_family_backfill_test()',
+    )
+    try {
+      expect(await databaseError(() => backfill().next(command.runId, now))).toBe('P0001')
+      expect((await backfill().report(command.runId))?.counts).toMatchObject({
+        pending: 1,
+        preserved: 0,
+      })
+      expect(
+        (await current().db.select().from(profiles).where(eq(profiles.id, profileId)))[0]
+          ?.custodyKind,
+      ).toBeNull()
+      expect(
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+      ).toHaveLength(0)
+    } finally {
+      await current().sql.unsafe(
+        'drop trigger fail_family_backfill_test on auth.family_identity_backfill_items',
+      )
+      await current().sql.unsafe('drop function auth.fail_family_backfill_test()')
+    }
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('completed')
+  })
+
+  test('CLI de migração mantém dry-run sem efeitos e retoma a coorte com a mesma chave', async () => {
+    const owner = await newUser(),
+      first = await legacyProfile(owner),
+      second = await legacyProfile(owner)
+    const runId = randomUUID()
+    if (!configuredUrl) throw new Error('Banco ausente.')
+    const url = new URL(configuredUrl)
+    url.pathname = `/${databaseName}`
+    const cli = async (args: string[], environment?: string) => {
+      const child = Bun.spawn(
+        [process.execPath, '--no-env-file', 'scripts/backfill-family-identity.ts', ...args],
+        {
+          cwd: path.join(import.meta.dir, '../..'),
+          env: {
+            ...process.env,
+            DATABASE_URL: url.toString(),
+            RAILWAY_ENVIRONMENT_NAME: environment,
+          },
+          stdout: 'pipe',
+          stderr: 'pipe',
+        },
+      )
+      const [output, error, exitCode] = await Promise.all([
+        new Response(child.stdout).text(),
+        new Response(child.stderr).text(),
+        child.exited,
+      ])
+      return { output, error, exitCode }
+    }
+    const before = (await current().db.select().from(familyIdentityBackfillRuns)).length
+    const dry = await cli(['--environment', 'local'])
+    expect(dry.exitCode).toBe(0)
+    expect(JSON.parse(dry.output)).toMatchObject({ mode: 'dry_run', noMutation: true })
+    expect(await current().db.select().from(familyIdentityBackfillRuns)).toHaveLength(before)
+    expect(
+      (await cli(['--environment', 'local', '--apply', '--dry-run', '--run-id', runId])).exitCode,
+    ).toBe(1)
+    const wrong = await cli(
+      ['--environment', 'staging', '--apply', '--run-id', runId],
+      'production',
+    )
+    expect(wrong.exitCode).toBe(1)
+    expect(wrong.error).toContain('FAMILY_IDENTITY_BACKFILL_CONFIGURATION_FAILED')
+    expect(wrong.error).not.toContain(url.toString())
+    const args = [
+      '--environment',
+      'local',
+      '--apply',
+      '--run-id',
+      runId,
+      '--profiles',
+      `${first},${second}`,
+      '--limit',
+      '1',
+    ]
+    const started = await cli(args)
+    expect(started.exitCode).toBe(0)
+    expect(JSON.parse(started.output)).toMatchObject({
+      state: 'running',
+      cohortCount: 2,
+      counts: { preserved: 1, pending: 1 },
+    })
+    const resumed = await cli(args)
+    expect(resumed.exitCode).toBe(0)
+    expect(JSON.parse(resumed.output)).toMatchObject({
+      state: 'completed',
+      cohortCount: 2,
+      counts: { preserved: 2, pending: 0 },
+    })
+  })
+
+  test('outro principal ativo vira conflito de família e não trava o próximo item da fila', async () => {
+    const owner = await newUser(),
+      otherPrincipal = await newUser()
+    const [conflicted, valid] = [await legacyProfile(owner), await legacyProfile(owner)].sort()
+    if (!conflicted || !valid) throw new Error('Perfis ausentes.')
+    const authorityId = randomUUID()
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId: conflicted,
+      userId: otherPrincipal,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'manual-review-test-v1',
+      evidenceRef: randomUUID(),
+      verifiedBy: randomUUID(),
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId: conflicted,
+        userId: otherPrincipal,
+        role: 'principal',
+        state: 'active',
+        permissions: ['read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'verified_transfer',
+        acceptedAt: now,
+        startsAt: now,
+      })
+    const command = migrationCommand(conflicted, valid)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.counts).toMatchObject({
+      needs_review: 1,
+      pending: 1,
+    })
+    expect((await backfill().next(command.runId, now)).summary).toMatchObject({
+      state: 'needs_review',
+      counts: { preserved: 1, needs_review: 1, pending: 0 },
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(
+            and(
+              eq(familyIdentityBackfillItems.runId, command.runId),
+              eq(familyIdentityBackfillItems.profileId, conflicted),
+            ),
+          )
+      )[0]?.reason,
+    ).toBe('family_conflict')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, conflicted))
+      )[0]?.userId,
+    ).toBe(otherPrincipal)
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(and(eq(profileGuardians.profileId, conflicted), eq(profileGuardians.userId, owner))),
+    ).toHaveLength(0)
+  })
+
+  test('migração não confirma prova vencida para recuperar um principal legado', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      authorityId = randomUUID()
+    await current()
+      .db.insert(guardianAuthorities)
+      .values({
+        id: authorityId,
+        profileId,
+        userId: owner,
+        method: 'legacy_owner_record',
+        purpose: 'preserve_existing_profile_administration',
+        state: 'confirmed',
+        policyVersion: 'legacy-profile-owner-v1',
+        evidenceRef: profileId,
+        assessedAt: new Date(now.getTime() - 1_000),
+        expiresAt: now,
+      })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId,
+        userId: owner,
+        role: 'principal',
+        state: 'active',
+        permissions: ['read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'preserved_legacy_owner',
+        acceptedAt: null,
+        startsAt: now,
+      })
+    const command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+    ).toHaveLength(0)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianAuthorities)
+          .where(eq(guardianAuthorities.id, authorityId))
+      )[0]?.expiresAt,
+    ).toEqual(now)
+  })
+
+  test('perfil removido depois da captura não é recriado pela migração', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    await current().db.delete(profiles).where(eq(profiles.id, profileId))
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, command.runId))
+      )[0]?.reason,
+    ).toBe('profile_missing')
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+    ).toHaveLength(0)
+  })
+
+  test('lista privada separa guarda da criança de associação financeira à família', async () => {
+    const home = await household()
+    const sibling = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, sibling, now)
+    const guest = await companion(home.profileId)
+    const page = await repository.listGuardedProfiles(await directoryActor(guest.userId), now, {
+      limit: 25,
+      after: null,
+    })
+    expect(page.profiles.map((profile) => profile.profileId)).toEqual([home.profileId])
+    expect(page.profiles[0]?.guardian).toMatchObject({
+      role: 'companion',
+      permissions: ['read_progress'],
+      authorizationVersion: 1,
+    })
+    expect(Object.keys(page.profiles[0] ?? {}).sort()).toEqual([
+      'admission',
+      'avatarUrl',
+      'custodyKind',
+      'guardian',
+      'label',
+      'profileId',
+    ])
+    expect(
+      await repository.authorizeMember(home.family.id, guest.userId, 'manage_billing', now),
+    ).toBeNull()
+    const payer = await newUser()
+    await current()
+      .db.insert(familyMembers)
+      .values({
+        familyId: home.family.id,
+        userId: payer,
+        permissions: ['manage_billing'],
+        startsAt: now,
+      })
+    expect(
+      await repository.authorizeMember(home.family.id, payer, 'manage_billing', now),
+    ).not.toBeNull()
+    expect(
+      (
+        await repository.listGuardedProfiles(await directoryActor(payer), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
+    ).toHaveLength(0)
+  })
+
+  test('leitor paginado não usa cadastro legado, perfil arquivado ou prova vencida como guarda atual', async () => {
+    const home = await household(),
+      second = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, second, now)
+    await legacyProfile(home.principalId)
+    const firstPage = await repository.listGuardedProfiles(
+      await directoryActor(home.principalId),
+      now,
+      {
+        limit: 1,
+        after: null,
+      },
+    )
+    expect(firstPage.profiles).toHaveLength(1)
+    const firstProfile = firstPage.profiles[0]
+    if (!firstProfile) throw new Error('A primeira página deveria conter um perfil.')
+    expect(firstPage.nextCursor).toBe(firstProfile.profileId)
+    const nextPage = await repository.listGuardedProfiles(
+      await directoryActor(home.principalId),
+      now,
+      {
+        limit: 1,
+        after: firstPage.nextCursor,
+      },
+    )
+    expect(nextPage.profiles).toHaveLength(1)
+    expect(nextPage.nextCursor).toBeNull()
+    expect(
+      new Set([...firstPage.profiles, ...nextPage.profiles].map((profile) => profile.profileId))
+        .size,
+    ).toBe(2)
+    await current().db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, second))
+    expect(
+      (
+        await repository.listGuardedProfiles(await directoryActor(home.principalId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles.map((profile) => profile.profileId),
+    ).toEqual([home.profileId])
+    const guest = await companion(home.profileId, ['manage_consents'])
+    expect(
+      (
+        await repository.listGuardedProfiles(await directoryActor(guest.userId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
+    ).toHaveLength(1)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ assessedAt: new Date(now.getTime() - 1_000), expiresAt: now })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect(
+      (
+        await repository.listGuardedProfiles(await directoryActor(guest.userId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
+    ).toHaveLength(0)
+  })
+
+  test('revogar um perfil retira sua leitura com SID aberto e conserva outra criança autorizada', async () => {
+    const home = await household(),
+      second = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, second, now)
+    const guest = await companion(home.profileId)
+    await companion(second, ['read_progress'], guest.userId)
+    const { headers } = await parentSession(guest.userId)
+    const app = httpApp()
+    const request = () => new Request('http://test/auth/parents/guarded-profiles', { headers })
+    const before = await app.handle(request())
+    expect(before.status).toBe(200)
+    expect(before.headers.get('cache-control')).toBe('private, no-store')
+    const initial = GuardedProfilePageSchema.parse(await before.json())
+    expect(initial.profiles).toHaveLength(2)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      guardianUserId: guest.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    const after = await app.handle(request())
+    expect(after.status).toBe(200)
+    const result = GuardedProfilePageSchema.parse(await after.json())
+    expect(result.profiles.map((profile: { profileId: string }) => profile.profileId)).toEqual([
+      second,
+    ])
+  })
+
+  test('API de perfis acompanhados revalida sessão atual e recusa aluno, suporte e autoridade do query', async () => {
+    const home = await household(),
+      { headers, sessionId } = await parentSession(home.principalId),
+      app = httpApp()
+    const request = (extra: Record<string, string> = {}) =>
+      new Request(
+        'http://test/auth/parents/guarded-profiles?limit=1&actorId=11111111-1111-4111-8111-111111111111',
+        { headers: { ...headers, ...extra } },
+      )
+    expect(
+      (await app.handle(new Request('http://test/auth/parents/guarded-profiles'))).status,
+    ).toBe(401)
+    expect((await app.handle(request({ 'x-auth-impersonator-id': randomUUID() }))).status).toBe(403)
+    expect((await app.handle(request({ [KIDS_IDENTITY_HEADERS.context]: 'student' }))).status).toBe(
+      403,
+    )
+    const response = await app.handle(request())
+    expect(response.status).toBe(200)
+    expect(
+      GuardedProfilePageSchema.parse(await response.json()).profiles.map(
+        (profile) => profile.profileId,
+      ),
+    ).toEqual([home.profileId])
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    expect((await app.handle(request())).status).toBe(401)
+  })
+  test('autorização parental atual distingue progresso, consentimentos e pagador', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      payer = await newUser()
+    await current()
+      .db.insert(familyMembers)
+      .values({
+        familyId: home.family.id,
+        userId: payer,
+        permissions: ['manage_billing'],
+        startsAt: now,
+      })
+    const auth = new DrizzleGuardianAuthorizationRepository(current().db)
+    const guestSession = await parentSession(guest.userId),
+      payerSession = await parentSession(payer)
+    const request = {
+      actor: { userId: guest.userId, sessionId: guestSession.sessionId },
+      profileId: home.profileId,
+      permission: 'read_progress' as const,
+    }
+    expect((await auth.authorize(request, now)).allowed).toBe(true)
+    expect((await auth.authorize({ ...request, permission: 'manage_consents' }, now)).allowed).toBe(
+      false,
+    )
+    expect(
+      (
+        await auth.authorize(
+          { ...request, actor: { userId: payer, sessionId: payerSession.sessionId } },
+          now,
+        )
+      ).allowed,
+    ).toBe(false)
+    expect(
+      (
+        await auth.authorize(
+          { ...request, actor: { userId: home.principalId, sessionId: guestSession.sessionId } },
+          now,
+        )
+      ).allowed,
+    ).toBe(false)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      actorSessionId: actor(home.principalId).sessionId,
+      guardianUserId: guest.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+    })
+    expect((await auth.authorize(request, now)).allowed).toBe(false)
+  })
+
+  test('ponte parental usa dono legado só antes da custódia e preserva guarda durante recuperação', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      session = await parentSession(owner)
+    const auth = new DrizzleGuardianAuthorizationRepository(current().db)
+    const request = {
+      actor: { userId: owner, sessionId: session.sessionId },
+      profileId,
+      permission: 'manage_consents' as const,
+    }
+    const legacy = await auth.authorize(request, now)
+    expect(legacy.allowed).toBe(true)
+    expect(legacy.validUntil).toBe(new Date(now.getTime() + 2_000).toISOString())
+    await repository.preserveLegacyOwner(owner, profileId, now)
+    await current()
+      .db.update(profiles)
+      .set({
+        custodyKind: 'recovery_pending',
+        custodyInstitutionId: null,
+        custodyRegistrationId: null,
+        recoveryCaseId: randomUUID(),
+        familyId: null,
+      })
+      .where(eq(profiles.id, profileId))
+    expect((await auth.authorize(request, now)).allowed).toBe(true)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, owner)))
+    expect((await auth.authorize(request, now)).allowed).toBe(false)
+  })
+
+  test('autorização parental limita validade pela prova e recusa SID revogado e autenticação futura', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, ['manage_consents'])
+    const session = await parentSession(guest.userId),
+      auth = new DrizzleGuardianAuthorizationRepository(current().db)
+    const request = {
+      actor: { userId: guest.userId, sessionId: session.sessionId },
+      profileId: home.profileId,
+      permission: 'manage_consents' as const,
+    }
+    const end = new Date(now.getTime() + 500)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: end })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    expect((await auth.authorize(request, now)).validUntil).toBe(end.toISOString())
+    expect((await auth.authorize(request, end)).allowed).toBe(false)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, session.sessionId))
+    expect((await auth.authorize(request, now)).allowed).toBe(false)
+    const future = await parentSession(home.principalId, Math.floor(now.getTime() / 1_000) + 1)
+    expect(
+      (
+        await auth.authorize(
+          { ...request, actor: { userId: home.principalId, sessionId: future.sessionId } },
+          now,
+        )
+      ).allowed,
+    ).toBe(false)
+  })
+
+  test('endpoint de autorização parental só aceita chamada S2S e não expõe prova ou pagador', async () => {
+    const home = await household(),
+      session = await parentSession(home.principalId)
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        guardianAuthorizationRoutes({
+          service: new ReadGuardianAuthorizationService(
+            new DrizzleGuardianAuthorizationRepository(current().db),
+            () => now,
+          ),
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+    const body = {
+      actor: { userId: home.principalId, sessionId: session.sessionId },
+      profileId: home.profileId,
+      permission: 'manage_consents',
+    }
+    const request = (headers: Record<string, string>) =>
+      new Request('http://test/auth/internal/guardian-authorization', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+      })
+    expect((await app.handle(request({}))).status).toBe(401)
+    expect((await app.handle(request(session.headers))).status).toBe(401)
+    const response = await app.handle(
+      request({ 'x-internal-token': 'family-http-test-internal-token' }),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toEqual({
+      ...body,
+      allowed: true,
+      authorizationVersion: 1,
+      validUntil: new Date(now.getTime() + 2_000).toISOString(),
+    })
+  })
+  test('ponte legada não ignora guarda canônica revogada, restrita, vencida ou de outro principal', async () => {
+    const results: {
+      reason: string
+      guardianAllowed: boolean
+      accessAllowed: boolean
+      studyAllowed: boolean
+      activationAllowed: boolean
+      grantAllowed: boolean
+    }[] = []
+    for (const reason of ['revoked', 'missing_permission', 'expired_proof', 'other_principal']) {
+      const home = await household(),
+        session = await parentSession(home.principalId)
+      const opened = await openStudySession(home.principalId, home.profileId)
+      const guest = reason === 'other_principal' ? await companion(home.profileId) : null
+      await current()
+        .db.update(profiles)
+        .set({ custodyKind: null, familyId: null })
+        .where(eq(profiles.id, home.profileId))
+      if (reason === 'revoked' || reason === 'other_principal')
+        await current()
+          .db.update(profileGuardians)
+          .set({ state: 'revoked', endsAt: now })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, home.principalId),
+            ),
+          )
+      if (guest)
+        await current()
+          .db.update(profileGuardians)
+          .set({ role: 'principal' })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, guest.userId),
+            ),
+          )
+      if (reason === 'missing_permission')
+        await current()
+          .db.update(profileGuardians)
+          .set({ permissions: ['read_progress'] })
+          .where(
+            and(
+              eq(profileGuardians.profileId, home.profileId),
+              eq(profileGuardians.userId, home.principalId),
+            ),
+          )
+      if (reason === 'expired_proof')
+        await current()
+          .db.update(guardianAuthorities)
+          .set({ assessedAt: new Date(now.getTime() - 1_000), expiresAt: now })
+          .where(
+            and(
+              eq(guardianAuthorities.profileId, home.profileId),
+              eq(guardianAuthorities.userId, home.principalId),
+            ),
+          )
+      const guardian = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
+        {
+          actor: { userId: home.principalId, sessionId: session.sessionId },
+          profileId: home.profileId,
+          permission: 'manage_consents',
+        },
+        now,
+      )
+      const access = await new DrizzleAccessIdentityRepository(
+        current().db,
+        new DrizzleStudyAccessRepository(current().db),
+      ).scope(
+        {
+          actor: { ...actor(home.principalId), sessionId: session.sessionId },
+          profileId: home.profileId,
+          action: 'manage',
+        },
+        now,
+      )
+      const studyAllowed = await opened.studies.validateSession(
+        opened.claim,
+        home.principalId,
+        home.profileId,
+        now,
+      )
+      const activation = await opened.studies.activate(
+        opened.deviceHash,
+        home.profileId,
+        randomUUID(),
+        now,
+      )
+      const grant = await opened.studies.createGrant({
+        accountUserId: home.principalId,
+        profileId: home.profileId,
+        deviceHash: randomUUID().replaceAll('-', '').padEnd(64, '0'),
+        label: 'Novo aparelho',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      })
+      results.push({
+        studyAllowed,
+        activationAllowed: activation !== null,
+        grantAllowed: grant !== null,
+        reason,
+        guardianAllowed: guardian.allowed,
+        accessAllowed: access.actorAllowed,
+      })
+    }
+    expect(results).toEqual(
+      ['revoked', 'missing_permission', 'expired_proof', 'other_principal'].map((reason) => ({
+        reason,
+        guardianAllowed: false,
+        accessAllowed: false,
+        studyAllowed: false,
+        activationAllowed: false,
+        grantAllowed: false,
+      })),
+    )
+  })
+
+  async function consentPolicy(
+    purpose: ConsentPurpose = 'conversational_ai',
+    contextKind: ConsentContext['kind'] = 'platform',
+    state: 'draft' | 'published' = 'published',
+  ) {
+    const operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const policies = new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID)
+    const id = randomUUID(),
+      textBody = `Texto sintético de autorização para teste ${id}`
+    let draft = await policies.createDraft(operator, {
+      requestId: id,
+      purpose,
+      contextKind,
+      policyVersion: `policy-${id}`,
+      textVersion: `text-${id}`,
+      textBody,
+    })
+    if (state === 'published') {
+      const inspection = await policies.inspect(operator, id)
+      await policies.publish(operator, {
+        requestId: randomUUID(),
+        policyId: id,
+        expectedCurrentPolicyId: inspection.currentPolicyId,
+        textSha256: draft.policy.textSha256,
+        reviewed: true,
+      })
+      draft = (await policies.inspect(operator, id)).document
+    }
+    return { ...draft.policy, textBody: draft.textBody }
+  }
+
+  async function consentFixture() {
+    const home = await household(),
+      session = await parentSession(home.principalId),
+      policy = await consentPolicy()
+    const actor = { userId: home.principalId, sessionId: session.sessionId }
+    const command: RecordConsentCommand = {
+      requestId: randomUUID(),
+      profileId: home.profileId,
+      purpose: 'conversational_ai',
+      context: { kind: 'platform' },
+      decision: 'allow',
+      expectedSequence: 0,
+      replacesDecisionId: null,
+      policyId: policy.id,
+    }
+    const repository = new DrizzleConsentRepository(current().db, () => now, randomUUID)
+    return {
+      home,
+      actor,
+      command,
+      policy,
+      repository,
+      selection: { profileId: home.profileId, purpose: command.purpose, context: command.context },
+    }
+  }
+
+  test('revisão parental mostra texto atual e decisão própria sem metadados administrativos', async () => {
+    const fixture = await consentFixture()
+    const before = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(before).toMatchObject({
+      policy: { id: fixture.policy.id, textBody: fixture.policy.textBody },
+      ownDecision: null,
+      effective: { state: 'pending' },
+      canAllow: true,
+      blockedByGeneralDecision: false,
+    })
+    const receipt = await fixture.repository.record(fixture.actor, fixture.command)
+    const after = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(after).toMatchObject({
+      ownDecision: { id: receipt.id, sequence: 1, decision: 'allow' },
+      effective: { state: 'allowed' },
+    })
+    for (const key of [
+      'userId',
+      'createdBy',
+      'publication',
+      'authorityDecisionRef',
+      'guardianAuthorizationVersion',
+      'decisionRefs',
+    ])
+      expect(JSON.stringify(after)).not.toContain(`"${key}"`)
+    expect(ParentConsentReviewSchema.safeParse(after).success).toBe(true)
+  })
+  test('revisão parental de acompanhante não herda financeiro e não expõe autor da negativa alheia', async () => {
+    const fixture = await consentFixture(),
+      guest = await companion(fixture.home.profileId, ['manage_consents']),
+      session = await parentSession(guest.userId)
+    const denied = await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      decision: 'deny',
+    })
+    const review = await fixture.repository.review(
+      { userId: guest.userId, sessionId: session.sessionId },
+      fixture.selection,
+    )
+    expect(review).toMatchObject({
+      ownDecision: null,
+      effective: { state: 'denied' },
+      canAllow: true,
+    })
+    for (const secret of [fixture.actor.userId, denied.id, denied.authorityDecisionRef])
+      expect(JSON.stringify(review)).not.toContain(secret)
+    const own = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(own).toMatchObject({ ownDecision: { id: denied.id, decision: 'deny' }, canAllow: false })
+  })
+  test('revisão parental rejeita financiador sem guarda, permissão insuficiente e sessão revogada', async () => {
+    const fixture = await consentFixture(),
+      stranger = await newUser(),
+      session = await parentSession(stranger)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.review(
+          { userId: stranger, sessionId: session.sessionId },
+          fixture.selection,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const guest = await companion(fixture.home.profileId, ['read_progress']),
+      guestSession = await parentSession(guest.userId)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.review(
+          { userId: guest.userId, sessionId: guestSession.sessionId },
+          fixture.selection,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, fixture.actor.sessionId))
+    expect(
+      await rejectionOf(() => fixture.repository.review(fixture.actor, fixture.selection)),
+    ).toBeInstanceOf(UnauthorizedError)
+  })
+  test('revisão parental preserva referência da negativa própria ao trocar o texto publicado', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    const replacement = await consentPolicy()
+    const review = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(review).toMatchObject({
+      policy: { id: replacement.id },
+      ownDecision: { policyId: fixture.policy.id, id: denied.id, decision: 'deny' },
+      effective: { state: 'denied' },
+      canAllow: false,
+    })
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: denied.id,
+    })
+    expect(await fixture.repository.review(fixture.actor, fixture.selection)).toMatchObject({
+      ownDecision: { decision: 'withdraw', sequence: 2 },
+      effective: { state: 'pending' },
+      canAllow: true,
+    })
+  })
+  test('revisão parental separa negativa geral do estado da sessão da oficina', async () => {
+    const fixture = await consentFixture()
+    await fixture.repository.record(fixture.actor, { ...fixture.command, decision: 'deny' })
+    const sessionPolicy = await consentPolicy('conversational_ai', 'workshop_session')
+    const selection: ConsentSelection = {
+      ...fixture.selection,
+      context: { kind: 'workshop_session', sessionId: randomUUID() },
+    }
+    const review = await fixture.repository.review(fixture.actor, selection)
+    expect(review).toMatchObject({
+      policy: { id: sessionPolicy.id },
+      ownDecision: null,
+      effective: { state: 'denied' },
+      blockedByGeneralDecision: true,
+    })
+  })
+  test('revisão parental deixa recuperar negativa sem inventar aceite quando não há texto publicado', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    const [policy] = await current()
+      .db.select()
+      .from(consentPolicies)
+      .where(eq(consentPolicies.id, fixture.policy.id))
+    if (!policy?.publishedBy) throw new Error('Publicação de teste ausente.')
+    const publisher = new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID)
+    await publisher.withdraw(policy.publishedBy, {
+      requestId: randomUUID(),
+      policyId: fixture.policy.id,
+      textSha256: fixture.policy.textSha256,
+      reason: 'policy_change',
+    })
+    expect(await fixture.repository.review(fixture.actor, fixture.selection)).toMatchObject({
+      policy: null,
+      ownDecision: { id: denied.id },
+      canAllow: false,
+      effective: { state: 'denied' },
+    })
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'recovery_pending', familyId: null, recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, fixture.home.profileId))
+    const replacement = await consentPolicy()
+    expect(await fixture.repository.review(fixture.actor, fixture.selection)).toMatchObject({
+      policy: { id: replacement.id },
+      custody: 'recovery_pending',
+      canAllow: false,
+    })
+  })
+  test('revisão parental aceita leitura antiga mas exige reautenticação para nova decisão', async () => {
+    const fixture = await consentFixture(),
+      old = await parentSession(fixture.actor.userId, Math.floor(now.getTime() / 1000) - 1_800)
+    const actor = { userId: fixture.actor.userId, sessionId: old.sessionId }
+    expect(await fixture.repository.review(actor, fixture.selection)).toMatchObject({
+      canAllow: false,
+      reauthenticationRequired: true,
+    })
+    expect(
+      await rejectionOf(() => fixture.repository.record(actor, fixture.command)),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+  })
+
+  test('API parental de consentimentos exige sessão real e separa corpo, autor e contexto', async () => {
+    const fixture = await consentFixture(),
+      session = await parentSession(fixture.actor.userId)
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        parentConsentsRoutes({
+          service: new ConsentService(fixture.repository),
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+    const url = `http://test/auth/profiles/${fixture.home.profileId}/consents`
+    const query = '/review?purpose=conversational_ai&contextKind=platform'
+    const deniedHeaders: Record<string, string>[] = [
+      { 'x-auth-impersonator-id': randomUUID() },
+      { 'x-auth-desktop-device-id': randomUUID() },
+      { [KIDS_IDENTITY_HEADERS.context]: 'student' },
+    ]
+    for (const patch of deniedHeaders)
+      expect(
+        (await app.handle(new Request(url + query, { headers: { ...session.headers, ...patch } })))
+          .status,
+      ).toBe(403)
+    expect((await app.handle(new Request(url + query))).status).toBe(401)
+    for (const invalidQuery of [
+      '/review?contextKind=platform',
+      '/review?purpose=conversational_ai',
+      `/review?purpose=conversational_ai&contextKind=platform&contextId=${randomUUID()}`,
+      '/review?purpose=conversational_ai&contextKind=workshop_session',
+    ])
+      expect(
+        (await app.handle(new Request(url + invalidQuery, { headers: session.headers }))).status,
+      ).toBe(400)
+    const response = await app.handle(new Request(url + query, { headers: session.headers }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(ParentConsentReviewSchema.parse(await response.json()).ownDecision).toBeNull()
+    const { profileId: _profileId, ...command } = fixture.command
+    for (const change of [
+      { userId: randomUUID() },
+      { profileId: randomUUID() },
+      { decision: 'withdraw' },
+      { expectedSequence: 1 },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, {
+              method: 'POST',
+              headers: session.headers,
+              body: JSON.stringify({ ...command, ...change }),
+            }),
+          )
+        ).status,
+      ).toBe(400)
+    const recorded = await app.handle(
+      new Request(url, { method: 'POST', headers: session.headers, body: JSON.stringify(command) }),
+    )
+    expect(recorded.status).toBe(201)
+    expect(ConsentDecisionSchema.parse(await recorded.json())).toMatchObject({
+      profileId: fixture.home.profileId,
+      userId: fixture.actor.userId,
+      sequence: 1,
+    })
+    expect(
+      (
+        await app.handle(
+          new Request(url, {
+            method: 'POST',
+            headers: session.headers,
+            body: JSON.stringify(command),
+          }),
+        )
+      ).status,
+    ).toBe(201)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, fixture.home.profileId),
+          eq(profileGuardians.userId, fixture.actor.userId),
+        ),
+      )
+    expect((await app.handle(new Request(url + query, { headers: session.headers }))).status).toBe(
+      404,
+    )
+  })
+
+  test('consentimento persiste texto/autor atuais e repete pedido sem duplicar decisão ou auditoria', async () => {
+    const fixture = await consentFixture(),
+      receipt = await fixture.repository.record(fixture.actor, fixture.command)
+    expect(receipt).toMatchObject({
+      userId: fixture.actor.userId,
+      profileId: fixture.home.profileId,
+      policyId: fixture.policy.id,
+      textSha256: fixture.policy.textSha256,
+      sequence: 1,
+      decision: 'allow',
+    })
+    expect(await fixture.repository.record(fixture.actor, fixture.command)).toEqual(receipt)
+    expect(await fixture.repository.current(fixture.selection)).toMatchObject({
+      state: 'allowed',
+      reason: 'current_consent',
+      decisionRefs: [receipt.id],
+    })
+    const rows = await current()
+      .db.select()
+      .from(profileConsentDecisions)
+      .where(eq(profileConsentDecisions.profileId, fixture.home.profileId))
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(eq(auditLogs.path, `/auth/profiles/${fixture.home.profileId}/consents`))
+    expect(rows).toHaveLength(1)
+    expect(audit).toHaveLength(1)
+    const conflict = await rejectionOf(() =>
+      fixture.repository.record(fixture.actor, { ...fixture.command, decision: 'deny' }),
+    )
+    expect(conflict).toMatchObject({ code: 'CONSENT_IDEMPOTENCY_CONFLICT' })
+  })
+
+  test('negativa de acompanhante prevalece e só seu autor a retira explicitamente', async () => {
+    const fixture = await consentFixture(),
+      guest = await companion(fixture.home.profileId, ['manage_consents']),
+      session = await parentSession(guest.userId)
+    const guestActor = { userId: guest.userId, sessionId: session.sessionId }
+    const accepted = await fixture.repository.record(fixture.actor, fixture.command)
+    const denied = await fixture.repository.record(guestActor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'deny',
+    })
+    expect(await fixture.repository.current(fixture.selection)).toMatchObject({
+      state: 'denied',
+      decisionRefs: [denied.id],
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(fixture.actor, {
+          ...fixture.command,
+          requestId: randomUUID(),
+          decision: 'withdraw',
+          expectedSequence: 1,
+          replacesDecisionId: denied.id,
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_VERSION_CONFLICT' })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(guestActor, {
+          ...fixture.command,
+          requestId: randomUUID(),
+          expectedSequence: 1,
+          replacesDecisionId: denied.id,
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_WITHDRAW_REQUIRED' })
+    const withdrawn = await fixture.repository.record(guestActor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: denied.id,
+    })
+    expect(withdrawn.sequence).toBe(2)
+    expect(await fixture.repository.current(fixture.selection)).toMatchObject({
+      state: 'allowed',
+      decisionRefs: [accepted.id],
+    })
+  })
+
+  test('retirar o autor invalida aceite mas não faz negativa desaparecer em disputa', async () => {
+    for (const decision of ['allow', 'deny'] as const) {
+      const fixture = await consentFixture(),
+        guest = await companion(fixture.home.profileId, ['manage_consents']),
+        session = await parentSession(guest.userId)
+      const guestActor = { userId: guest.userId, sessionId: session.sessionId }
+      await fixture.repository.record(guestActor, { ...fixture.command, decision })
+      await repository.revokeCompanion({
+        actorUserId: fixture.home.principalId,
+        actorSessionId: actor(fixture.home.principalId).sessionId,
+        guardianUserId: guest.userId,
+        profileId: fixture.home.profileId,
+        expectedVersion: 1,
+        requestId: randomUUID(),
+      })
+      expect((await fixture.repository.current(fixture.selection)).state).toBe(
+        decision === 'allow' ? 'pending' : 'denied',
+      )
+      expect(
+        await rejectionOf(() =>
+          fixture.repository.record(guestActor, {
+            ...fixture.command,
+            requestId: randomUUID(),
+            decision: 'withdraw',
+            expectedSequence: 1,
+            replacesDecisionId: randomUUID(),
+          }),
+        ),
+      ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    }
+  })
+
+  test('troca de política exige novo aceite mas permite retirar negativa com seu texto histórico', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    const next = await consentPolicy()
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('denied')
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: denied.id,
+    })
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('pending')
+    const latest = await current()
+      .db.select()
+      .from(profileConsentDecisions)
+      .where(eq(profileConsentDecisions.profileId, fixture.home.profileId))
+    expect(latest.every((record) => record.policyId === fixture.policy.id)).toBe(true)
+    const withdrawn = latest.find((record) => record.decision === 'withdraw')
+    if (!withdrawn) throw new Error('Retirada ausente.')
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyId: next.id,
+      expectedSequence: 2,
+      replacesDecisionId: withdrawn.id,
+    })
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('allowed')
+  })
+
+  test('escritas concorrentes do mesmo autor respeitam versão e dois autores conservam a negativa', async () => {
+    const fixture = await consentFixture()
+    const outcomes = await Promise.allSettled([
+      fixture.repository.record(fixture.actor, fixture.command),
+      fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        requestId: randomUUID(),
+        decision: 'deny',
+      }),
+    ])
+    expect(outcomes.filter((outcome) => outcome.status === 'fulfilled')).toHaveLength(1)
+    const rejected = outcomes.find((outcome) => outcome.status === 'rejected')
+    if (rejected?.status !== 'rejected') throw new Error('Conflito esperado.')
+    expect(rejected.reason).toMatchObject({ code: 'CONSENT_VERSION_CONFLICT' })
+    const other = await consentFixture(),
+      guest = await companion(other.home.profileId, ['manage_consents']),
+      session = await parentSession(guest.userId)
+    await Promise.all([
+      other.repository.record(other.actor, other.command),
+      other.repository.record(
+        { userId: guest.userId, sessionId: session.sessionId },
+        { ...other.command, requestId: randomUUID(), decision: 'deny' },
+      ),
+    ])
+    expect((await other.repository.current(other.selection)).state).toBe('denied')
+  })
+
+  test('decisão e auditoria são atômicas: falha da auditoria não deixa aceite órfão', async () => {
+    const fixture = await consentFixture(),
+      duplicate = randomUUID()
+    await current().db.insert(auditLogs).values({
+      id: duplicate,
+      actorId: fixture.actor.userId,
+      action: 'test.audit',
+      status: 200,
+      method: 'POST',
+      path: '/test',
+      createdAt: now,
+    })
+    let ids = 0
+    const broken = new DrizzleConsentRepository(
+      current().db,
+      () => now,
+      () => (ids++ === 0 ? randomUUID() : duplicate),
+    )
+    expect(await databaseError(() => broken.record(fixture.actor, fixture.command))).toBe('23505')
+    expect(
+      await current()
+        .db.select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.profileId, fixture.home.profileId)),
+    ).toHaveLength(0)
+    await fixture.repository.record(fixture.actor, fixture.command)
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('allowed')
+  })
+
+  test('consentimento exige sessão parental recente, guarda explícita e permissão específica', async () => {
+    const fixture = await consentFixture(),
+      old = await parentSession(fixture.actor.userId, Math.floor(now.getTime() / 1_000) - 901)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record({ ...fixture.actor, sessionId: old.sessionId }, fixture.command),
+      ),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    const guest = await companion(fixture.home.profileId, ['read_progress']),
+      session = await parentSession(guest.userId)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(
+          { userId: guest.userId, sessionId: session.sessionId },
+          fixture.command,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(
+          { ...fixture.actor, sessionId: session.sessionId },
+          fixture.command,
+        ),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    const owner = await newUser(),
+      profile = await legacyProfile(owner),
+      legacySession = await parentSession(owner)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(
+          { userId: owner, sessionId: legacySession.sessionId },
+          { ...fixture.command, profileId: profile },
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+  })
+
+  test('texto em rascunho, hash divergente ou publicação futura não permitem aceite', async () => {
+    const fixture = await consentFixture(),
+      draft = await consentPolicy('conversational_ai', 'platform', 'draft')
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(fixture.actor, { ...fixture.command, policyId: draft.id }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_UNAVAILABLE' })
+    const published = await consentPolicy()
+    await current()
+      .db.update(consentPolicies)
+      .set({ textBody: 'Texto alterado sem nova versão' })
+      .where(eq(consentPolicies.id, published.id))
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(fixture.actor, { ...fixture.command, policyId: published.id }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_UNAVAILABLE' })
+    expect((await fixture.repository.current(fixture.selection)).state).toBe(
+      'temporarily_unavailable',
+    )
+    const future = await consentPolicy('conversational_ai', 'platform', 'draft')
+    const operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const futurePublisher = new DrizzleConsentPolicyRepository(
+      current().db,
+      () => new Date(now.getTime() + 1_000),
+      randomUUID,
+    )
+    const inspection = await futurePublisher.inspect(operator, future.id)
+    await futurePublisher.publish(operator, {
+      requestId: randomUUID(),
+      policyId: future.id,
+      expectedCurrentPolicyId: inspection.currentPolicyId,
+      textSha256: future.textSha256,
+      reviewed: true,
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(fixture.actor, { ...fixture.command, policyId: future.id }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_UNAVAILABLE' })
+  })
+
+  test('a prova vencida enquanto o comando aguarda não produz decisão com autoridade antiga', async () => {
+    const fixture = await consentFixture(),
+      guest = await companion(fixture.home.profileId, ['manage_consents']),
+      session = await parentSession(guest.userId)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(now.getTime() + 500) })
+      .where(eq(guardianAuthorities.id, guest.authorityId))
+    let reads = 0
+    const clock = () => new Date(now.getTime() + (reads++ === 0 ? 0 : 1_000))
+    const service = new DrizzleConsentRepository(current().db, clock, randomUUID)
+    expect(
+      await rejectionOf(() =>
+        service.record({ userId: guest.userId, sessionId: session.sessionId }, fixture.command),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await current()
+        .db.select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.profileId, fixture.home.profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('consentimento de voz não autoriza câmera e negativa geral bloqueia uma sessão específica', async () => {
+    const fixture = await consentFixture(),
+      voice = await consentPolicy('voice_messages'),
+      camera = await consentPolicy('live_camera'),
+      sessionPolicy = await consentPolicy('live_camera', 'workshop_session')
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      policyId: voice.id,
+      purpose: 'voice_messages',
+    })
+    const selection = { ...fixture.selection, purpose: 'live_camera' as const }
+    expect((await fixture.repository.current(selection)).state).toBe('pending')
+    const denied = await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyId: camera.id,
+      purpose: 'live_camera',
+      decision: 'deny',
+    })
+    const context: ConsentContext = { kind: 'workshop_session', sessionId: randomUUID() }
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyId: sessionPolicy.id,
+      purpose: 'live_camera',
+      context,
+    })
+    expect(await fixture.repository.current({ ...selection, context })).toMatchObject({
+      state: 'denied',
+      decisionRefs: [denied.id],
+    })
+  })
+
+  test('recuperação mantém retirada/negativa mas não permite novo aceite opcional', async () => {
+    const fixture = await consentFixture()
+    await current()
+      .db.update(profiles)
+      .set({ familyId: null, custodyKind: 'recovery_pending', recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, fixture.home.profileId))
+    expect(
+      await rejectionOf(() => fixture.repository.record(fixture.actor, fixture.command)),
+    ).toMatchObject({ code: 'CONSENT_POLICY_UNAVAILABLE' })
+    const deny = await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      decision: 'deny',
+    })
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('denied')
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: deny.id,
+    })
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('pending')
+  })
+
+  test('FK conserva snapshot do texto e o banco não admite expiração silenciosa de negativa', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(consentPolicies)
+          .set({ textVersion: 'rewrite' })
+          .where(eq(consentPolicies.id, fixture.policy.id)),
+      ),
+    ).toBe('23503')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(profileConsentDecisions)
+          .set({ expiresAt: new Date(now.getTime() + 1_000) })
+          .where(eq(profileConsentDecisions.id, denied.id)),
+      ),
+    ).toBe('23514')
+  })
+  test('API de consentimento é somente interna e devolve decisão mínima sem identidade dos autores', async () => {
+    const fixture = await consentFixture(),
+      receipt = await fixture.repository.record(fixture.actor, fixture.command)
+    const service = new ConsentService(fixture.repository)
+    const build = (internalToken: string | undefined) =>
+      new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({
+            code,
+            error,
+            logger: createLogger({ level: 'error' }),
+          })
+          set.status = result.status
+          return result.body
+        })
+        .use(consentStateRoutes({ service, internalToken }))
+    const request = (headers: Record<string, string>) =>
+      new Request('http://test/auth/internal/consent-state', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify(fixture.selection),
+      })
+    const app = build('consent-test-token')
+    expect((await app.handle(request({}))).status).toBe(401)
+    expect(
+      (
+        await app.handle(
+          request({
+            'x-internal-token': 'consent-test-token',
+            'x-auth-user-id': fixture.actor.userId,
+          }),
+        )
+      ).status,
+    ).toBe(401)
+    expect(
+      (await build(undefined).handle(request({ 'x-internal-token': 'consent-test-token' }))).status,
+    ).toBe(401)
+    const response = await app.handle(request({ 'x-internal-token': 'consent-test-token' }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const body = CurrentConsentStateSchema.parse(await response.json())
+    expect(body).toEqual({
+      selection: fixture.selection,
+      state: 'allowed',
+      reason: 'current_consent',
+      decisionRefs: [receipt.id],
+      validUntil: new Date(now.getTime() + 2_000).toISOString(),
+    })
+    expect(Object.keys(body).sort()).toEqual([
+      'decisionRefs',
+      'reason',
+      'selection',
+      'state',
+      'validUntil',
+    ])
+  })
+
+  test('consentimento normaliza UUIDs antes de comparar, registrar e repetir a operação', async () => {
+    const fixture = await consentFixture()
+    const uppercase = {
+      ...fixture.command,
+      requestId: fixture.command.requestId.toUpperCase(),
+      profileId: fixture.command.profileId.toUpperCase(),
+      policyId: fixture.command.policyId.toUpperCase(),
+    }
+    const receipt = await fixture.repository.record(
+      {
+        userId: fixture.actor.userId.toUpperCase(),
+        sessionId: fixture.actor.sessionId.toUpperCase(),
+      },
+      uppercase,
+    )
+    expect(receipt.profileId).toBe(fixture.home.profileId)
+    expect(receipt.userId).toBe(fixture.actor.userId)
+    expect(await fixture.repository.record(fixture.actor, fixture.command)).toEqual(receipt)
+  })
+  test('reafirmar negativa conserva a restrição e referência antiga não retira a versão nova', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    const reaffirmed = await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'deny',
+      expectedSequence: 1,
+      replacesDecisionId: denied.id,
+    })
+    expect(reaffirmed.sequence).toBe(2)
+    expect(await fixture.repository.current(fixture.selection)).toMatchObject({
+      state: 'denied',
+      decisionRefs: [reaffirmed.id],
+    })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(fixture.actor, {
+          ...fixture.command,
+          requestId: randomUUID(),
+          decision: 'withdraw',
+          expectedSequence: 1,
+          replacesDecisionId: denied.id,
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_VERSION_CONFLICT' })
+  })
+
+  test('prova com finalidade alheia não conserva aceite nem autoriza nova decisão', async () => {
+    const fixture = await consentFixture()
+    await fixture.repository.record(fixture.actor, fixture.command)
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ purpose: 'unrelated_purpose' })
+      .where(
+        and(
+          eq(guardianAuthorities.profileId, fixture.home.profileId),
+          eq(guardianAuthorities.userId, fixture.actor.userId),
+        ),
+      )
+    expect((await fixture.repository.current(fixture.selection)).state).toBe('pending')
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.record(fixture.actor, {
+          ...fixture.command,
+          requestId: randomUUID(),
+          decision: 'deny',
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      (
+        await repository.listGuardedProfiles(await directoryActor(fixture.actor.userId), now, {
+          limit: 25,
+          after: null,
+        })
+      ).profiles,
+    ).toHaveLength(0)
+  })
+  async function policyDraft() {
+    const operator = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, operator))
+    const repository = new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID)
+    const command = {
+      requestId: randomUUID(),
+      purpose: 'learning_followup' as const,
+      contextKind: 'platform' as const,
+      policyVersion: randomUUID(),
+      textVersion: 'text-v1',
+      textBody: 'Texto sintético que exige revisão explícita.',
+    }
+    const draft = await repository.createDraft(operator, command)
+    const inspection = await repository.inspect(operator, draft.policy.id)
+    const publication: PublishConsentPolicyCommand = {
+      requestId: randomUUID(),
+      policyId: draft.policy.id,
+      expectedCurrentPolicyId: inspection.currentPolicyId,
+      textSha256: draft.policy.textSha256,
+      reviewed: true,
+    }
+    return { operator, repository, command, draft, publication }
+  }
+
+  test('rascunho de política é imutável por versão, idempotente e não constitui publicação', async () => {
+    const fixture = await policyDraft()
+    expect(fixture.draft.policy.state).toBe('draft')
+    expect(fixture.draft.publication).toBeNull()
+    expect(await fixture.repository.createDraft(fixture.operator, fixture.command)).toEqual(
+      fixture.draft,
+    )
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.createDraft(fixture.operator, {
+          ...fixture.command,
+          textBody: 'Outro texto',
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_DRAFT_CONFLICT' })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.createDraft(fixture.operator, {
+          ...fixture.command,
+          requestId: randomUUID(),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_DRAFT_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyReviews)
+        .where(eq(consentPolicyReviews.policyId, fixture.draft.policy.id)),
+    ).toHaveLength(0)
+    const page = await fixture.repository.list(fixture.operator, {
+      limit: 100,
+      after: null,
+      purpose: 'learning_followup',
+    })
+    expect(page.policies.some((document) => document.policy.id === fixture.draft.policy.id)).toBe(
+      true,
+    )
+    expect(page.policies.every((document) => document.policy.purpose === 'learning_followup')).toBe(
+      true,
+    )
+  })
+
+  test('publicação exige revisão do hash atual, CAS da versão publicada e identidade administrativa atual', async () => {
+    const fixture = await policyDraft()
+    expect(
+      PublishConsentPolicyCommandSchema.safeParse({ ...fixture.publication, reviewed: false })
+        .success,
+    ).toBe(false)
+    expect(
+      PublishConsentPolicyCommandSchema.safeParse({
+        ...fixture.publication,
+        approvalRef: randomUUID(),
+      }).success,
+    ).toBe(false)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.publish(fixture.operator, {
+          ...fixture.publication,
+          textSha256: 'f'.repeat(64),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_REVIEW_REQUIRED' })
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.publish(fixture.operator, {
+          ...fixture.publication,
+          expectedCurrentPolicyId: randomUUID(),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+    const customer = await newUser()
+    expect(
+      await rejectionOf(() => fixture.repository.publish(customer, fixture.publication)),
+    ).toBeInstanceOf(ForbiddenError)
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, fixture.operator))
+    expect(
+      await rejectionOf(() => fixture.repository.publish(fixture.operator, fixture.publication)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.inspect(fixture.operator, fixture.draft.policy.id),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+  })
+
+  test('recibo de revisão registra o admin real e retry não republica versão já substituída', async () => {
+    const first = await policyDraft(),
+      receipt = await first.repository.publish(first.operator, first.publication)
+    expect(receipt).toMatchObject({
+      policyId: first.draft.policy.id,
+      reviewedBy: first.operator,
+      textSha256: first.draft.policy.textSha256,
+      previousPolicyId: first.publication.expectedCurrentPolicyId,
+    })
+    const second = await policyDraft()
+    expect(second.publication.expectedCurrentPolicyId).toBe(first.draft.policy.id)
+    await second.repository.publish(second.operator, second.publication)
+    expect(await first.repository.publish(first.operator, first.publication)).toEqual(receipt)
+    const state = await first.repository.inspect(first.operator, first.draft.policy.id)
+    expect(state.document.policy.state).toBe('withdrawn')
+    expect(state.currentPolicyId).toBe(second.draft.policy.id)
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyReviews)
+        .where(eq(consentPolicyReviews.policyId, first.draft.policy.id)),
+    ).toHaveLength(1)
+    expect(
+      await rejectionOf(() =>
+        first.repository.publish(first.operator, {
+          ...first.publication,
+          textSha256: 'b'.repeat(64),
+        }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+  })
+
+  test('publicações concorrentes mantêm uma só versão atual e não deixam revisão órfã', async () => {
+    const one = await policyDraft(),
+      two = await policyDraft()
+    expect(one.publication.expectedCurrentPolicyId).toBe(two.publication.expectedCurrentPolicyId)
+    const results = await Promise.allSettled([
+      one.repository.publish(one.operator, one.publication),
+      two.repository.publish(two.operator, two.publication),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    if (failed?.status !== 'rejected') throw new Error('Uma publicação deveria conflitar.')
+    expect(failed.reason).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+    const reviews = await current()
+      .db.select()
+      .from(consentPolicyReviews)
+      .where(
+        sql`${consentPolicyReviews.policyId} in (${one.draft.policy.id}, ${two.draft.policy.id})`,
+      )
+    expect(reviews).toHaveLength(1)
+    const heads = await current()
+      .db.select()
+      .from(consentPolicies)
+      .where(
+        and(
+          eq(consentPolicies.purpose, 'learning_followup'),
+          eq(consentPolicies.contextKind, 'platform'),
+          eq(consentPolicies.state, 'published'),
+        ),
+      )
+    expect(heads).toHaveLength(1)
+    expect(heads[0]?.id).toBe(reviews[0]?.policyId)
+  })
+
+  test('falha depois de retirar versão antiga desfaz a publicação e o recibo inteiro', async () => {
+    const old = await policyDraft()
+    await old.repository.publish(old.operator, old.publication)
+    const next = await policyDraft(),
+      duplicate = randomUUID()
+    await current().db.insert(auditLogs).values({
+      id: duplicate,
+      actorId: next.operator,
+      action: 'test.publication',
+      method: 'POST',
+      path: '/test',
+      status: 200,
+      createdAt: now,
+    })
+    let sequence = 0
+    const broken = new DrizzleConsentPolicyRepository(
+      current().db,
+      () => now,
+      () => (sequence++ === 0 ? randomUUID() : duplicate),
+    )
+    expect(await databaseError(() => broken.publish(next.operator, next.publication))).toBe('23505')
+    expect(
+      (await next.repository.inspect(next.operator, next.draft.policy.id)).document.policy.state,
+    ).toBe('draft')
+    expect(
+      (await old.repository.inspect(old.operator, old.draft.policy.id)).document.policy.state,
+    ).toBe('published')
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyReviews)
+        .where(eq(consentPolicyReviews.policyId, next.draft.policy.id)),
+    ).toHaveLength(0)
+  })
+
+  test('FK não aceita referência de revisão inventada nem recibo de outro texto ou autor', async () => {
+    const one = await policyDraft(),
+      receipt = await one.repository.publish(one.operator, one.publication),
+      second = await policyDraft()
+    const distinct = await second.repository.createDraft(second.operator, {
+      ...second.command,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      purpose: 'live_recording',
+      contextKind: 'institution',
+    })
+    const target = { ...second, draft: distinct }
+    expect(
+      (await target.repository.inspect(target.operator, target.draft.policy.id)).currentPolicyId,
+    ).toBeNull()
+    const patch = {
+      state: 'published' as const,
+      publicationRef: randomUUID(),
+      publishedBy: target.operator,
+      publishedAt: now,
+    }
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(consentPolicies)
+          .set(patch)
+          .where(eq(consentPolicies.id, target.draft.policy.id)),
+      ),
+    ).toBe('23503')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(consentPolicies)
+          .set({ ...patch, publicationRef: receipt.id, publishedBy: one.operator })
+          .where(eq(consentPolicies.id, target.draft.policy.id)),
+      ),
+    ).toBe('23503')
+    expect(
+      (await target.repository.inspect(target.operator, target.draft.policy.id)).document.policy
+        .state,
+    ).toBe('draft')
+  })
+
+  test('mesma chave de rascunho em autores e finalidades diferentes conflita no domínio', async () => {
+    const one = await policyDraft(),
+      other = await newUser()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, other))
+    const command = { ...one.command, requestId: randomUUID(), policyVersion: randomUUID() }
+    const results = await Promise.allSettled([
+      one.repository.createDraft(one.operator, command),
+      one.repository.createDraft(other, { ...command, purpose: 'social_publication' }),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    if (failed?.status !== 'rejected') throw new Error('Uma criação deveria conflitar.')
+    expect(failed.reason).toMatchObject({ code: 'CONSENT_POLICY_DRAFT_CONFLICT' })
+  })
+  function policyHttpApp(internalToken: string | undefined = 'policy-http-test-token') {
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        consentPoliciesRoutes({
+          service: new ConsentPolicyService(
+            new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID),
+          ),
+          internalToken,
+        }),
+      )
+  }
+  function policyAdminHeaders(userId: string, extra: Record<string, string> = {}) {
+    return {
+      'content-type': 'application/json',
+      'x-internal-token': 'policy-http-test-token',
+      'x-auth-user-id': userId,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      ...extra,
+    }
+  }
+
+  test('API de políticas exige gestão atual e recusa suporte, perfil infantil e token ausente', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp()
+    const url = 'http://test/auth/admin/consent-policies'
+    const missing = await app.handle(new Request(url))
+    expect(missing.status).toBe(401)
+    const invalidActor = await app.handle(
+      new Request(url, { headers: policyAdminHeaders('invalid-identity') }),
+    )
+    expect(invalidActor.status).toBe(401)
+    const unconfigured = await policyHttpApp('').handle(
+      new Request(url, { headers: policyAdminHeaders(fixture.operator) }),
+    )
+    expect(unconfigured.status).toBe(401)
+    const forbidden: Record<string, string>[] = [
+      { 'x-auth-user-role': 'staff' },
+      { 'x-auth-impersonator-id': randomUUID() },
+      { 'x-auth-kids-context': 'student' },
+      { 'x-auth-account-id': fixture.operator },
+    ]
+    for (const extra of forbidden) {
+      const denied = await app.handle(
+        new Request(url, { headers: policyAdminHeaders(fixture.operator, extra) }),
+      )
+      expect(denied.status).toBe(403)
+    }
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, fixture.operator))
+    const downgraded = await app.handle(
+      new Request(url, { headers: policyAdminHeaders(fixture.operator) }),
+    )
+    expect(downgraded.status).toBe(403)
+  })
+
+  test('API de políticas calcula hash, fixa autor real e ignora tentativa de publicar pelo rascunho', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp(),
+      requestId = randomUUID()
+    const body = {
+      ...fixture.command,
+      requestId,
+      policyVersion: randomUUID(),
+      textBody: 'Texto de teste\r\ncom duas linhas.',
+      createdBy: randomUUID(),
+      state: 'published',
+      publicationRef: randomUUID(),
+      textSha256: 'f'.repeat(64),
+    }
+    const response = await app.handle(
+      new Request('http://test/auth/admin/consent-policies', {
+        method: 'POST',
+        headers: policyAdminHeaders(fixture.operator),
+        body: JSON.stringify(body),
+      }),
+    )
+    expect(response.status).toBe(201)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const result = ConsentPolicyDocumentSchema.parse(await response.json())
+    expect(result.createdBy).toBe(fixture.operator)
+    expect(result.policy.id).toBe(requestId)
+    expect(result.policy.state).toBe('draft')
+    expect(result.publication).toBeNull()
+    expect(result.textBody).toBe('Texto de teste\ncom duas linhas.')
+    expect(result.policy.textSha256 === body.textSha256).toBe(false)
+  })
+
+  test('API de publicação exige aceite explícito e registra operador do JWT, sem aprovação declarada no corpo', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp()
+    const url = `http://test/auth/admin/consent-policies/${fixture.draft.policy.id.toUpperCase()}/publish`
+    const { policyId: _policyId, ...body } = fixture.publication
+    const request = (change: Record<string, unknown>) =>
+      new Request(url, {
+        method: 'POST',
+        headers: policyAdminHeaders(fixture.operator),
+        body: JSON.stringify({ ...body, ...change }),
+      })
+    const unchecked = await app.handle(request({ reviewed: false }))
+    expect(unchecked.status).toBe(400)
+    const response = await app.handle(
+      request({ reviewedBy: randomUUID(), publicationRef: randomUUID(), policyId: randomUUID() }),
+    )
+    expect(response.status).toBe(200)
+    const receipt = ConsentPolicyPublicationReceiptSchema.parse(await response.json())
+    expect(receipt.reviewedBy).toBe(fixture.operator)
+    expect(receipt.policyId).toBe(fixture.draft.policy.id)
+    expect(receipt.textSha256).toBe(fixture.draft.policy.textSha256)
+  })
+  test('listar políticas sem filtros não presume primeira finalidade ou contexto da enumeração', async () => {
+    const fixture = await policyDraft()
+    const ai = await fixture.repository.createDraft(fixture.operator, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      purpose: 'conversational_ai',
+    })
+    const local = await fixture.repository.createDraft(fixture.operator, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+      contextKind: 'institution',
+    })
+    const response = await policyHttpApp().handle(
+      new Request('http://test/auth/admin/consent-policies?limit=100', {
+        headers: policyAdminHeaders(fixture.operator),
+      }),
+    )
+    expect(response.status).toBe(200)
+    const page = ConsentPolicyPageSchema.parse(await response.json())
+    expect(page.policies.some((document) => document.policy.id === ai.policy.id)).toBe(true)
+    expect(page.policies.some((document) => document.policy.id === local.policy.id)).toBe(true)
+  })
+  test('retirada administrativa suspende positivos, conserva negativas e repete o recibo sem reativar texto', async () => {
+    const family = await consentFixture()
+    await family.repository.record(family.actor, family.command)
+    const other = await household(),
+      session = await parentSession(other.principalId)
+    const negative = await family.repository.record(
+      { userId: other.principalId, sessionId: session.sessionId },
+      { ...family.command, requestId: randomUUID(), profileId: other.profileId, decision: 'deny' },
+    )
+    const manager = await policyDraft(),
+      command = {
+        requestId: randomUUID(),
+        policyId: family.policy.id,
+        textSha256: family.policy.textSha256,
+        reason: 'safety_review' as const,
+      }
+    const receipt = await manager.repository.withdraw(manager.operator, command)
+    expect(receipt.withdrawnBy).toBe(manager.operator)
+    expect(await manager.repository.withdraw(manager.operator, command)).toEqual(receipt)
+    expect((await family.repository.current(family.selection)).state).toBe(
+      'temporarily_unavailable',
+    )
+    expect(
+      await family.repository.current({ ...family.selection, profileId: other.profileId }),
+    ).toMatchObject({ state: 'denied', decisionRefs: [negative.id] })
+    const inspection = await manager.repository.inspect(manager.operator, family.policy.id)
+    expect(inspection.currentPolicyId).toBeNull()
+    expect(inspection.document.policy.state).toBe('withdrawn')
+    expect(inspection.withdrawal).toEqual(receipt)
+    expect(
+      await rejectionOf(() =>
+        manager.repository.withdraw(manager.operator, { ...command, reason: 'text_correction' }),
+      ),
+    ).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+  })
+
+  test('publicar nova versão e retirar a atual concorrentemente respeitam a decisão que venceu', async () => {
+    const old = await policyDraft()
+    await old.repository.publish(old.operator, old.publication)
+    const next = await policyDraft()
+    const results = await Promise.allSettled([
+      old.repository.withdraw(old.operator, {
+        requestId: randomUUID(),
+        policyId: old.draft.policy.id,
+        textSha256: old.draft.policy.textSha256,
+        reason: 'publication_error',
+      }),
+      next.repository.publish(next.operator, next.publication),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    if (failed?.status !== 'rejected') throw new Error('Uma alteração deveria conflitar.')
+    expect(failed.reason).toMatchObject({ code: 'CONSENT_POLICY_PUBLICATION_CONFLICT' })
+    const state = await next.repository.inspect(next.operator, next.draft.policy.id)
+    expect(state.currentPolicyId).toBe(
+      results[1]?.status === 'fulfilled' ? next.draft.policy.id : null,
+    )
+    expect(
+      (await old.repository.inspect(old.operator, old.draft.policy.id)).document.policy.state,
+    ).toBe('withdrawn')
+  })
+
+  test('falha da auditoria de retirada mantém política publicada e não conserva retirada parcial', async () => {
+    const fixture = await policyDraft()
+    await fixture.repository.publish(fixture.operator, fixture.publication)
+    const duplicate = randomUUID()
+    await current().db.insert(auditLogs).values({
+      id: duplicate,
+      actorId: fixture.operator,
+      action: 'test.withdrawal',
+      method: 'POST',
+      path: '/test',
+      status: 200,
+      createdAt: now,
+    })
+    let ids = 0
+    const broken = new DrizzleConsentPolicyRepository(
+      current().db,
+      () => now,
+      () => (ids++ === 0 ? randomUUID() : duplicate),
+    )
+    expect(
+      await databaseError(() =>
+        broken.withdraw(fixture.operator, {
+          requestId: randomUUID(),
+          policyId: fixture.draft.policy.id,
+          textSha256: fixture.draft.policy.textSha256,
+          reason: 'text_correction',
+        }),
+      ),
+    ).toBe('23505')
+    expect(
+      (await fixture.repository.inspect(fixture.operator, fixture.draft.policy.id)).document.policy
+        .state,
+    ).toBe('published')
+    expect(
+      await current()
+        .db.select()
+        .from(consentPolicyWithdrawals)
+        .where(eq(consentPolicyWithdrawals.policyId, fixture.draft.policy.id)),
+    ).toHaveLength(0)
+  })
+
+  test('seletores obrigatórios não assumem valor implícito quando o cliente omite o campo', async () => {
+    const fixture = await policyDraft(),
+      app = policyHttpApp()
+    const { purpose: _purpose, ...withoutPurpose } = fixture.command
+    const { contextKind: _kind, ...withoutKind } = fixture.command
+    for (const input of [withoutPurpose, withoutKind]) {
+      const response = await app.handle(
+        new Request('http://test/auth/admin/consent-policies', {
+          method: 'POST',
+          headers: policyAdminHeaders(fixture.operator),
+          body: JSON.stringify({ ...input, requestId: randomUUID(), policyVersion: randomUUID() }),
+        }),
+      )
+      expect(response.status).toBe(400)
+    }
+    const home = await household(),
+      session = await parentSession(home.principalId)
+    const parent = { ...actor(home.principalId), sessionId: session.sessionId }
+    const base = () =>
+      new Elysia().onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+    const headers = {
+      'content-type': 'application/json',
+      'x-internal-token': 'selector-test-token',
+    }
+    const access = base().use(
+      accessIdentityRoutes({
+        service: accessIdentityService(),
+        internalToken: 'selector-test-token',
+      }),
+    )
+    const noAction = await access.handle(
+      new Request('http://test/auth/internal/access-identity', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ actor: parent, profileId: home.profileId }),
+      }),
+    )
+    expect(noAction.status).toBe(400)
+    const { kind: _actorKind, ...actorWithoutKind } = parent
+    const noKind = await access.handle(
+      new Request('http://test/auth/internal/access-identity', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          actor: actorWithoutKind,
+          profileId: home.profileId,
+          action: 'read',
+        }),
+      }),
+    )
+    expect(noKind.status).toBe(400)
+    const guardian = base().use(
+      guardianAuthorizationRoutes({
+        service: new ReadGuardianAuthorizationService(
+          new DrizzleGuardianAuthorizationRepository(current().db),
+          () => now,
+        ),
+        internalToken: 'selector-test-token',
+      }),
+    )
+    const noPermission = await guardian.handle(
+      new Request('http://test/auth/internal/guardian-authorization', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          actor: { userId: home.principalId, sessionId: session.sessionId },
+          profileId: home.profileId,
+        }),
+      }),
+    )
+    expect(noPermission.status).toBe(400)
+    const consents = base().use(
+      consentStateRoutes({
+        service: new ConsentService(
+          new DrizzleConsentRepository(current().db, () => now, randomUUID),
+        ),
+        internalToken: 'selector-test-token',
+      }),
+    )
+    const noPurpose = await consents.handle(
+      new Request('http://test/auth/internal/consent-state', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ profileId: home.profileId, context: { kind: 'platform' } }),
+      }),
+    )
+    expect(noPurpose.status).toBe(400)
+  })
+
+  test('API de retirada exige motivo explícito e preserva autoria administrativa da operação', async () => {
+    const fixture = await policyDraft()
+    await fixture.repository.publish(fixture.operator, fixture.publication)
+    const app = policyHttpApp(),
+      url = `http://test/auth/admin/consent-policies/${fixture.draft.policy.id}/withdraw`
+    const request = (body: Record<string, unknown>) =>
+      new Request(url, {
+        method: 'POST',
+        headers: policyAdminHeaders(fixture.operator),
+        body: JSON.stringify(body),
+      })
+    const body = { requestId: randomUUID(), textSha256: fixture.draft.policy.textSha256 }
+    const omitted = await app.handle(request(body))
+    expect(omitted.status).toBe(400)
+    const response = await app.handle(
+      request({ ...body, reason: 'policy_change', withdrawnBy: randomUUID() }),
+    )
+    expect(response.status).toBe(200)
+    const receipt = ConsentPolicyWithdrawalReceiptSchema.parse(await response.json())
+    expect(receipt.withdrawnBy).toBe(fixture.operator)
+    expect(receipt.reason).toBe('policy_change')
+  })
+})

@@ -55,6 +55,10 @@ export interface ProfileWithAccountRow {
  * furado por dois creates simultâneos.
  */
 export interface ProfileRepository {
+  /** Legacy profile sessions never authorize explicit custody or any guardian history. */
+  canUseLegacySession(owner: ProfileOwner): Promise<boolean>
+  /** Public legacy directory excludes every explicit custody/guardian history. */
+  listLegacyForSession(accountUserId: string, includePending: boolean): Promise<ProfileAggregate[]>
   /** Parent grade, including durable pending profiles; never use for session/ownership authorization. */
   listForParent(accountUserId: string): Promise<ProfileAggregate[]>
   /** Perfis ATIVOS da conta, na ordem da grade (`sortOrder`). */

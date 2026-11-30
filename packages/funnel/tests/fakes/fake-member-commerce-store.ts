@@ -1,4 +1,6 @@
 import {
+  EXTRA_PROFILE_OFFER_SLUG,
+  MAX_EXTRA_PROFILES_PER_ACCOUNT,
   PLAN_CHANGE_OPEN_STATUSES,
   PLAN_CHANGE_REMINDER_AFTER_DAYS,
 } from '@sistemazero/core/family-plan'
@@ -7,7 +9,7 @@ import {
   commerceOriginKey,
   institutionEnrollmentIdsFromKeys,
 } from '../../src/server/member-commerce-origin'
-import { commerceClaimKey } from '../../src/server/member-commerce-plan-group'
+import { commerceClaimKey, extraProfileClaimKey } from '../../src/server/member-commerce-plan-group'
 import type {
   MemberCheckout,
   MemberCommerceStore,
@@ -203,6 +205,22 @@ export function createFakeMemberCommerceStore(state: FakeRepoState): {
   const plan = createFakePlanChangeStore()
   let queue = Promise.resolve()
   const store: MemberCommerceStore = {
+    async extraProfileClaims(accountId) {
+      const keys = new Set(
+        Array.from({ length: MAX_EXTRA_PROFILES_PER_ACCOUNT }, (_, index) =>
+          extraProfileClaimKey(index + 1),
+        ),
+      )
+      return [...claims.values()]
+        .filter(
+          (claim) =>
+            claim.accountId === accountId &&
+            (keys.has(claim.productId) ||
+              (state.leads.get(claim.leadId)?.buyerUserId === accountId &&
+                state.leads.get(claim.leadId)?.offerRef === EXTRA_PROFILE_OFFER_SLUG)),
+        )
+        .map((claim) => structuredClone(claim))
+    },
     async customer() {
       return customer
     },

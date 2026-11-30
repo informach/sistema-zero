@@ -1,4 +1,15 @@
 import {
+  CONSENT_POLICY_WITHDRAW_REASONS,
+  CONSENT_PURPOSES,
+  type ConsentPurpose,
+} from '@sistemazero/core/consents'
+import {
+  FAMILY_MEMBER_PERMISSIONS,
+  type FamilyMemberPermission,
+  PROFILE_GUARDIAN_PERMISSIONS,
+  type ProfileGuardianPermission,
+} from '@sistemazero/core/family-identity'
+import {
   INSTITUTION_GRADES,
   INSTITUTION_KINDS,
   INSTITUTION_LINK_ROLES,
@@ -10,15 +21,23 @@ import {
   boolean,
   check,
   date,
+  foreignKey,
   index,
   integer,
   jsonb,
+  type PgTableExtraConfigValue,
   pgSchema,
+  primaryKey,
   text,
   timestamp,
+  unique,
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
+import {
+  FAMILY_IDENTITY_BACKFILL_ITEM_STATES,
+  FAMILY_IDENTITY_BACKFILL_REASONS,
+} from '../../../domain/family/family-identity-backfill'
 import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../../domain/institution-links/institution-link'
 
 // Este package compartilha o MESMO Postgres do payments/funnel, mas é dono do
@@ -79,6 +98,13 @@ export const users = auth.table(
  * Recibo da exclusão física. Não tem FK de propósito: sobrevive ao usuário e
  * torna retries distinguíveis de IDs que nunca existiram.
  */
+export const accountDeletionPreparations = auth.table('account_deletion_preparations', {
+  // Sem FK: a intenção sobrevive à remoção e impede reutilização do mesmo sujeito.
+  userId: uuid('user_id').primaryKey(),
+  profileIds: uuid('profile_ids').array().notNull(),
+  preparedAt: timestamp('prepared_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const userDeletionReceipts = auth.table('user_deletion_receipts', {
   userId: uuid('user_id').primaryKey(),
   profileIds: uuid('profile_ids').array().notNull(),
@@ -239,9 +265,19 @@ export const profiles = auth.table(
     id: uuid('id').primaryKey(),
     /** Responsável dono do perfil (`auth.users.id`). */
     accountUserId: uuid('account_user_id').notNull(),
+    /** Expansão P1: somente o backfill e a nova criação preenchem a custódia explícita. */
+    familyId: uuid('family_id').references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    custodyKind: text('custody_kind', {
+      enum: ['family_account', 'institutional_provisional', 'recovery_pending'],
+    }),
+    custodyInstitutionId: uuid('custody_institution_id'),
+    custodyRegistrationId: uuid('custody_registration_id'),
+    recoveryCaseId: uuid('recovery_case_id'),
     name: text('name').notNull(),
     publicNickname: text('public_nickname'),
     identityConfirmedAt: timestamp('identity_confirmed_at', { withTimezone: true }),
+    // CAS do cadastro privado, separado da versão de autoridade dos guardiões.
+    detailsVersion: integer('details_version').notNull().default(1),
     // URL pública da foto (só http(s); upload é do app cliente → R2; fora das claims).
     avatarUrl: text('avatar_url'),
     // WhatsApp de contato do perfil (opcional; sem envio automático na v1).
@@ -274,6 +310,18 @@ export const profiles = auth.table(
   // Lista da grade (perfis ativos da conta, em ordem) + contagem do limite.
   (t) => [
     check('profiles_admission_state_ck', sql`${t.admissionState} in ('pending','ready')`),
+    check('profiles_details_version_ck', sql`${t.detailsVersion} >= 1`),
+    check(
+      'profiles_custody_expand_ck',
+      sql`
+      (${t.custodyKind} is null and ${t.familyId} is null and ${t.custodyInstitutionId} is null and ${t.custodyRegistrationId} is null and ${t.recoveryCaseId} is null)
+      or (${t.custodyKind} is not null and (
+      (${t.custodyKind} = 'family_account' and ${t.familyId} is not null and ${t.custodyInstitutionId} is null and ${t.custodyRegistrationId} is null and ${t.recoveryCaseId} is null)
+      or (${t.custodyKind} = 'institutional_provisional' and ${t.familyId} is null and ${t.custodyInstitutionId} is not null and ${t.custodyRegistrationId} is not null and ${t.recoveryCaseId} is null)
+      or (${t.custodyKind} = 'recovery_pending' and ${t.familyId} is null and ${t.custodyInstitutionId} is null and ${t.custodyRegistrationId} is null and ${t.recoveryCaseId} is not null)
+      ))
+    `,
+    ),
     index('profiles_account_idx').on(t.accountUserId, t.sortOrder),
     index('profiles_name_trgm_idx').using('gin', t.name.op('gin_trgm_ops')),
   ],
@@ -411,24 +459,36 @@ export const studyDevices = auth.table(
   'study_devices',
   {
     id: uuid('id').primaryKey(),
-    accountUserId: uuid('account_user_id')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
-    tokenHash: text('token_hash').notNull(),
+    /** Historical registering adult, without FK; current authority is the grant's guardian. */
+    accountUserId: uuid('account_user_id'),
+    familyId: uuid('family_id').references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    tokenHash: text('token_hash'),
+    retiredAt: timestamp('retired_at', { withTimezone: true }),
     activeSessionId: uuid('active_session_id'),
+    /** A ativação existe antes da persistência do refresh; não depender dessa linha para retirar acesso. */
+    activeGrantId: uuid('active_grant_id'),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex('study_devices_token_uq').on(t.tokenHash),
+    check(
+      'study_devices_scope_ck',
+      sql`
+      ${t.familyId} is not null or ${t.accountUserId} is not null or ${t.retiredAt} is not null
+    `,
+    ),
+    check(
+      'study_devices_credential_ck',
+      sql`(${t.tokenHash} is not null and ${t.retiredAt} is null) or (${t.tokenHash} is null and ${t.retiredAt} is not null and ${t.activeSessionId} is null and ${t.activeGrantId} is null)`,
+    ),
     index('study_devices_account_idx').on(t.accountUserId),
     index('study_devices_expires_idx').on(t.expiresAt),
   ],
 )
 
-export const studyGrants = auth.table(
-  'study_grants',
-  {
+function studyGrantColumns() {
+  return {
     id: uuid('id').primaryKey(),
     accountUserId: uuid('account_user_id')
       .notNull()
@@ -444,10 +504,31 @@ export const studyGrants = auth.table(
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  }
+}
+
+export const studyGrants = auth.table('study_grants', studyGrantColumns(), (t) => [
+  uniqueIndex('study_grants_device_profile_uq').on(t.deviceId, t.profileId),
+  index('study_grants_account_idx').on(t.accountUserId, t.profileId),
+])
+
+/** Terminal snapshots, excluded from every credential/session decision. */
+export const studyGrantHistory = auth.table(
+  'study_grant_history',
+  {
+    ...studyGrantColumns(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }).notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }).notNull(),
+    archivedAt: timestamp('archived_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('study_grants_device_profile_uq').on(t.deviceId, t.profileId),
-    index('study_grants_account_idx').on(t.accountUserId, t.profileId),
+    index('study_grant_history_profile_created_idx').on(t.profileId, t.createdAt),
+    index('study_grant_history_device_idx').on(t.deviceId),
+    index('study_grant_history_ended_idx').on(t.endedAt),
+    check(
+      'study_grant_history_terminal_ck',
+      sql`${t.endedAt} <= ${t.archivedAt} and ${t.endedAt} <= ${t.expiresAt} and ${t.endedAt} <= ${t.revokedAt}`,
+    ),
   ],
 )
 
@@ -466,6 +547,7 @@ export const studyCodes = auth.table(
     durationDays: integer('duration_days').notNull(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     consumedAt: timestamp('consumed_at', { withTimezone: true }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
     consumedDeviceId: uuid('consumed_device_id'),
     grantId: uuid('grant_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -618,15 +700,612 @@ export const institutionLinks = auth.table(
   ],
 )
 
+/** Recibos e tombstones por origem. Não são apagados quando termina o vínculo agregado. */
+export const institutionLinkSources = auth.table(
+  'institution_link_sources',
+  {
+    sourceRef: text('source_ref').primaryKey(),
+    version: integer('version').notNull(),
+    state: text('state', { enum: ['prepared', 'active', 'ended'] }).notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    subjectKind: text('subject_kind', { enum: INSTITUTION_LINK_SUBJECT_KINDS }).notNull(),
+    institutionId: uuid('institution_id').notNull(),
+    institutionKind: text('institution_kind', { enum: INSTITUTION_KINDS }).notNull(),
+    role: text('role', { enum: INSTITUTION_LINK_ROLES }).notNull(),
+    grade: text('grade', { enum: INSTITUTION_GRADES }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('institution_link_sources_scope_idx').on(
+      t.subjectId,
+      t.subjectKind,
+      t.institutionId,
+      t.role,
+    ),
+    check('institution_link_sources_version_ck', sql`${t.version} > 0`),
+    check('institution_link_sources_state_ck', sql`${t.state} in ('prepared','active','ended')`),
+    check(
+      'institution_link_sources_subject_ck',
+      sql`(${t.role} = 'aluno') = (${t.subjectKind} = 'profile')`,
+    ),
+  ],
+)
+
+/** Família comercial durável. Não é a família de rotação de refresh tokens. */
+export const familyAccounts = auth.table(
+  'family_accounts',
+  {
+    id: uuid('id').primaryKey(),
+    version: integer('version').notNull().default(1),
+    state: text('state', { enum: ['active', 'recovery_pending', 'closed'] }).notNull(),
+    principalUserId: uuid('principal_user_id').references(() => users.id, { onDelete: 'restrict' }),
+    /** Mapeamento legado persistido, sem FK destrutiva nem uso como autorização. */
+    legacyOwnerUserId: uuid('legacy_owner_user_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('family_accounts_legacy_owner_uq').on(t.legacyOwnerUserId),
+    index('family_accounts_principal_idx').on(t.principalUserId),
+    check('family_accounts_version_ck', sql`${t.version} > 0`),
+    check('family_accounts_state_ck', sql`${t.state} in ('active','recovery_pending','closed')`),
+    check(
+      'family_accounts_principal_ck',
+      sql`${t.state} <> 'active' or ${t.principalUserId} is not null`,
+    ),
+    check('family_accounts_dates_ck', sql`${t.updatedAt} >= ${t.createdAt}`),
+  ],
+)
+
+export const familyMembers = auth.table(
+  'family_members',
+  {
+    familyId: uuid('family_id')
+      .notNull()
+      .references(() => familyAccounts.id, { onDelete: 'restrict' }),
+    /** Referência histórica. A consulta de autoridade exige usuário ativo atualmente. */
+    userId: uuid('user_id').notNull(),
+    permissions: text('permissions').array().$type<FamilyMemberPermission[]>().notNull(),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }),
+    version: integer('version').notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.familyId, t.userId] }),
+    index('family_members_user_idx').on(t.userId, t.familyId),
+    check('family_members_version_ck', sql`${t.version} > 0`),
+    check('family_members_dates_ck', sql`${t.endsAt} is null or ${t.endsAt} >= ${t.startsAt}`),
+    check(
+      'family_members_permissions_ck',
+      sql`cardinality(${t.permissions}) between 1 and 2 and ${t.permissions} <@ ARRAY[${sqlList(FAMILY_MEMBER_PERMISSIONS)}]::text[]`,
+    ),
+  ],
+)
+
+/** Evidência da relação de responsabilidade; não equivale à aferição etária. */
+export const guardianAuthorities = auth.table(
+  'guardian_authorities',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    userId: uuid('user_id').notNull(),
+    method: text('method', {
+      enum: ['legacy_owner_record', 'manual_review', 'invitation_chain'],
+    }).notNull(),
+    purpose: text('purpose').notNull(),
+    state: text('state', { enum: ['confirmed', 'inconclusive', 'revoked'] }).notNull(),
+    policyVersion: text('policy_version').notNull(),
+    evidenceRef: uuid('evidence_ref').notNull(),
+    parentAuthorityId: uuid('parent_authority_id'),
+    verifiedBy: uuid('verified_by'),
+    assessedAt: timestamp('assessed_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }),
+    version: integer('version').notNull().default(1),
+  },
+  (t) => [
+    unique('guardian_authorities_identity_uq').on(t.id, t.profileId, t.userId),
+    unique('guardian_authorities_profile_uq').on(t.id, t.profileId),
+    foreignKey({
+      name: 'guardian_authorities_parent_fk',
+      columns: [t.parentAuthorityId, t.profileId],
+      foreignColumns: [t.id, t.profileId],
+    }).onDelete('restrict'),
+    check(
+      'guardian_authorities_not_self_ck',
+      sql`${t.parentAuthorityId} is null or ${t.parentAuthorityId} <> ${t.id}`,
+    ),
+    index('guardian_authorities_subject_idx').on(t.profileId, t.userId),
+    check(
+      'guardian_authorities_method_ck',
+      sql`${t.method} in ('legacy_owner_record','manual_review','invitation_chain')`,
+    ),
+    check(
+      'guardian_authorities_state_ck',
+      sql`${t.state} in ('confirmed','inconclusive','revoked')`,
+    ),
+    check('guardian_authorities_version_ck', sql`${t.version} > 0`),
+    check(
+      'guardian_authorities_manual_actor_ck',
+      sql`${t.method} <> 'manual_review' or ${t.verifiedBy} is not null`,
+    ),
+    check(
+      'guardian_authorities_chain_ck',
+      sql`${t.method} <> 'invitation_chain' or ${t.parentAuthorityId} is not null`,
+    ),
+    check(
+      'guardian_authorities_dates_ck',
+      sql`${t.expiresAt} is null or ${t.expiresAt} > ${t.assessedAt}`,
+    ),
+  ],
+)
+
+export const profileGuardians = auth.table(
+  'profile_guardians',
+  {
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    userId: uuid('user_id').notNull(),
+    role: text('role', { enum: ['principal', 'companion'] }).notNull(),
+    state: text('state', { enum: ['pending', 'active', 'revoked'] }).notNull(),
+    permissions: text('permissions').array().$type<ProfileGuardianPermission[]>().notNull(),
+    authorityDecisionRef: uuid('authority_decision_ref').notNull(),
+    activationBasis: text('activation_basis', {
+      enum: ['preserved_legacy_owner', 'accepted_invitation', 'verified_transfer'],
+    }).notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }),
+    authorizationVersion: integer('authorization_version').notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.profileId, t.userId] }),
+    foreignKey({
+      name: 'profile_guardians_authority_fk',
+      columns: [t.authorityDecisionRef, t.profileId, t.userId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    index('profile_guardians_user_idx').on(t.userId, t.profileId),
+    uniqueIndex('profile_guardians_principal_uq')
+      .on(t.profileId)
+      .where(sql`${t.role} = 'principal' and ${t.state} = 'active'`),
+    check('profile_guardians_role_ck', sql`${t.role} in ('principal','companion')`),
+    check('profile_guardians_state_ck', sql`${t.state} in ('pending','active','revoked')`),
+    check('profile_guardians_version_ck', sql`${t.authorizationVersion} > 0`),
+    check(
+      'profile_guardians_accepted_ck',
+      sql`${t.state} <> 'active' or ${t.activationBasis} <> 'accepted_invitation' or ${t.acceptedAt} is not null`,
+    ),
+    check(
+      'profile_guardians_basis_ck',
+      sql`${t.activationBasis} in ('preserved_legacy_owner','accepted_invitation','verified_transfer')`,
+    ),
+    check('profile_guardians_revoked_ck', sql`${t.state} <> 'revoked' or ${t.endsAt} is not null`),
+    check(
+      'profile_guardians_dates_ck',
+      sql`${t.state} = 'revoked' or ${t.endsAt} is null or ${t.endsAt} >= ${t.startsAt}`,
+    ),
+    check(
+      'profile_guardians_permissions_ck',
+      sql`cardinality(${t.permissions}) between 1 and 4 and ${t.permissions} <@ ARRAY[${sqlList(PROFILE_GUARDIAN_PERMISSIONS)}]::text[]`,
+    ),
+  ],
+)
+
+export const guardianInvitations = auth.table(
+  'guardian_invitations',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    issuedBy: uuid('issued_by').notNull(),
+    recipientEmail: text('recipient_email').notNull(),
+    /** Snapshot de identidade/versão: retirada posterior invalida convites já emitidos. */
+    recipientUserId: uuid('recipient_user_id'),
+    recipientGuardianVersion: integer('recipient_guardian_version').notNull().default(0),
+    permissions: text('permissions').array().$type<ProfileGuardianPermission[]>().notNull(),
+    issuerAuthorityRef: uuid('issuer_authority_ref').notNull(),
+    tokenHash: text('token_hash').notNull(),
+    generation: integer('generation').notNull().default(1),
+    state: text('state', { enum: ['pending', 'accepted', 'withdrawn', 'expired'] }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    acceptedBy: uuid('accepted_by'),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    version: integer('version').notNull().default(1),
+  },
+  (t) => [
+    foreignKey({
+      name: 'guardian_invitations_authority_fk',
+      columns: [t.issuerAuthorityRef, t.profileId, t.issuedBy],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    uniqueIndex('guardian_invitations_request_uq').on(t.issuedBy, t.requestId),
+    uniqueIndex('guardian_invitations_token_uq').on(t.tokenHash),
+    index('guardian_invitations_recipient_idx').on(t.recipientEmail, t.state),
+    index('guardian_invitations_profile_idx').on(t.profileId, t.state),
+    check(
+      'guardian_invitations_hash_ck',
+      sql`${t.tokenHash} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check('guardian_invitations_version_ck', sql`${t.version} > 0 and ${t.generation} > 0`),
+    check(
+      'guardian_invitations_recipient_version_ck',
+      sql`${t.recipientGuardianVersion} >= 0 and (${t.recipientGuardianVersion} = 0 or ${t.recipientUserId} is not null)`,
+    ),
+    check(
+      'guardian_invitations_state_ck',
+      sql`${t.state} in ('pending','accepted','withdrawn','expired')`,
+    ),
+    check(
+      'guardian_invitations_recipient_ck',
+      sql`${t.recipientEmail} = lower(btrim(${t.recipientEmail})) and char_length(${t.recipientEmail}) between 3 and 254`,
+    ),
+    check(
+      'guardian_invitations_accepted_ck',
+      sql`(${t.state} = 'accepted' and ${t.acceptedBy} is not null and ${t.acceptedAt} is not null) or (${t.state} <> 'accepted' and ${t.acceptedBy} is null and ${t.acceptedAt} is null)`,
+    ),
+    check('guardian_invitations_dates_ck', sql`${t.expiresAt} > ${t.createdAt}`),
+    check(
+      'guardian_invitations_permissions_ck',
+      sql`cardinality(${t.permissions}) between 1 and 4 and ${t.permissions} <@ ARRAY[${sqlList(PROFILE_GUARDIAN_PERMISSIONS)}]::text[]`,
+    ),
+  ],
+)
+
+/** Texto imutável por versão. Rascunho ou referência de aprovação isolada não autoriza aceite. */
+export const consentPolicies = auth.table(
+  'consent_policies',
+  {
+    id: uuid('id').primaryKey(),
+    purpose: text('purpose', { enum: CONSENT_PURPOSES }).notNull(),
+    contextKind: text('context_kind', {
+      enum: ['platform', 'workshop_session', 'institution'],
+    }).notNull(),
+    policyVersion: text('policy_version').notNull(),
+    textVersion: text('text_version').notNull(),
+    textSha256: text('text_sha256').notNull(),
+    textBody: text('text_body').notNull(),
+    state: text('state', { enum: ['draft', 'published', 'withdrawn'] })
+      .notNull()
+      .default('draft'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    publicationRef: uuid('publication_ref'),
+    publishedBy: uuid('published_by'),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    foreignKey({
+      name: 'consent_policies_review_receipt_fk',
+      columns: [t.publicationRef, t.id, t.textSha256, t.publishedBy, t.publishedAt],
+      foreignColumns: [
+        consentPolicyReviews.id,
+        consentPolicyReviews.policyId,
+        consentPolicyReviews.textSha256,
+        consentPolicyReviews.reviewedBy,
+        consentPolicyReviews.reviewedAt,
+      ],
+    }).onDelete('restrict'),
+    unique('consent_policies_revision_uq').on(t.purpose, t.contextKind, t.policyVersion),
+    unique('consent_policies_snapshot_uq').on(
+      t.id,
+      t.purpose,
+      t.policyVersion,
+      t.textVersion,
+      t.textSha256,
+    ),
+    uniqueIndex('consent_policies_current_uq')
+      .on(t.purpose, t.contextKind)
+      .where(sql`${t.state} = 'published'`),
+    check('consent_policies_purpose_ck', sql`${t.purpose} in (${sqlList(CONSENT_PURPOSES)})`),
+    check(
+      'consent_policies_context_ck',
+      sql`${t.contextKind} in ('platform','workshop_session','institution')`,
+    ),
+    check('consent_policies_state_ck', sql`${t.state} in ('draft','published','withdrawn')`),
+    check(
+      'consent_policies_text_ck',
+      sql`char_length(${t.textBody}) between 1 and 20000 and ${t.textSha256} ~ '^[0-9a-f]{64}$' and char_length(${t.policyVersion}) between 1 and 100 and char_length(${t.textVersion}) between 1 and 100`,
+    ),
+    check(
+      'consent_policies_publication_ck',
+      sql`(${t.state} = 'draft' and ${t.publicationRef} is null and ${t.publishedBy} is null and ${t.publishedAt} is null) or (${t.state} in ('published','withdrawn') and ${t.publicationRef} is not null and ${t.publishedBy} is not null and ${t.publishedAt} is not null and ${t.publishedAt} >= ${t.createdAt})`,
+    ),
+  ],
+)
+
+/** Recibo de revisão explícita por admin autenticado. Sem referência arbitrária declarada pelo cliente. */
+export const consentPolicyReviews = auth.table(
+  'consent_policy_reviews',
+  {
+    id: uuid('id').primaryKey(),
+    policyId: uuid('policy_id').notNull(),
+    textSha256: text('text_sha256').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    reviewedBy: uuid('reviewed_by').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    acknowledged: boolean('acknowledged').notNull(),
+    previousPolicyId: uuid('previous_policy_id'),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('consent_policy_reviews_policy_uq').on(t.policyId),
+    unique('consent_policy_reviews_request_uq').on(t.reviewedBy, t.requestId),
+    unique('consent_policy_review_receipt_uq').on(
+      t.id,
+      t.policyId,
+      t.textSha256,
+      t.reviewedBy,
+      t.reviewedAt,
+    ),
+    foreignKey({
+      name: 'consent_policy_reviews_policy_fk',
+      columns: [t.policyId],
+      foreignColumns: [consentPolicies.id],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'consent_policy_reviews_previous_fk',
+      columns: [t.previousPolicyId],
+      foreignColumns: [consentPolicies.id],
+    }).onDelete('restrict'),
+    check('consent_policy_reviews_ack_ck', sql`${t.acknowledged} = true`),
+    check(
+      'consent_policy_reviews_hash_ck',
+      sql`${t.textSha256} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'consent_policy_reviews_previous_ck',
+      sql`${t.previousPolicyId} is null or ${t.previousPolicyId} <> ${t.policyId}`,
+    ),
+  ],
+)
+
+/** Retirada administrativa explícita, terminal por versão e independente da revisão que a publicou. */
+export const consentPolicyWithdrawals = auth.table(
+  'consent_policy_withdrawals',
+  {
+    id: uuid('id').primaryKey(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    policyId: uuid('policy_id')
+      .notNull()
+      .references(() => consentPolicies.id, { onDelete: 'restrict' }),
+    textSha256: text('text_sha256').notNull(),
+    withdrawnBy: uuid('withdrawn_by').notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }).notNull(),
+    reason: text('reason', { enum: CONSENT_POLICY_WITHDRAW_REASONS }).notNull(),
+  },
+  (t) => [
+    unique('consent_policy_withdrawals_policy_uq').on(t.policyId),
+    unique('consent_policy_withdrawals_request_uq').on(t.withdrawnBy, t.requestId),
+    check(
+      'consent_policy_withdrawals_hash_ck',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.textSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'consent_policy_withdrawals_reason_ck',
+      sql`${t.reason} in (${sqlList(CONSENT_POLICY_WITHDRAW_REASONS)})`,
+    ),
+  ],
+)
+
+/** Append-only: uma negativa não desaparece porque seu autor deixou de ser guardião. */
+export const profileConsentDecisions = auth.table(
+  'profile_consent_decisions',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    policyId: uuid('policy_id').notNull(),
+    purpose: text('purpose').$type<ConsentPurpose>().notNull(),
+    contextKey: text('context_key').notNull(),
+    userId: uuid('user_id').notNull(),
+    decision: text('decision', { enum: ['allow', 'deny', 'withdraw'] }).notNull(),
+    sequence: integer('sequence').notNull(),
+    guardianAuthorizationVersion: integer('guardian_authorization_version').notNull(),
+    authorityDecisionRef: uuid('authority_decision_ref').notNull(),
+    policyVersion: text('policy_version').notNull(),
+    textVersion: text('text_version').notNull(),
+    textSha256: text('text_sha256').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    replacesDecisionId: uuid('replaces_decision_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'profile_consent_decisions_policy_snapshot_fk',
+      columns: [t.policyId, t.purpose, t.policyVersion, t.textVersion, t.textSha256],
+      foreignColumns: [
+        consentPolicies.id,
+        consentPolicies.purpose,
+        consentPolicies.policyVersion,
+        consentPolicies.textVersion,
+        consentPolicies.textSha256,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'profile_consent_decisions_no_negative_expiry_ck',
+      sql`${t.decision} = 'allow' or ${t.expiresAt} is null`,
+    ),
+    foreignKey({
+      name: 'profile_consent_decisions_authority_fk',
+      columns: [t.authorityDecisionRef, t.profileId, t.userId],
+      foreignColumns: [
+        guardianAuthorities.id,
+        guardianAuthorities.profileId,
+        guardianAuthorities.userId,
+      ],
+    }).onDelete('restrict'),
+    uniqueIndex('profile_consent_decisions_sequence_uq').on(
+      t.profileId,
+      t.purpose,
+      t.contextKey,
+      t.userId,
+      t.sequence,
+    ),
+    uniqueIndex('profile_consent_decisions_request_uq').on(t.userId, t.requestId),
+    unique('profile_consent_decisions_origin_uq').on(
+      t.id,
+      t.profileId,
+      t.userId,
+      t.purpose,
+      t.contextKey,
+    ),
+    foreignKey({
+      name: 'profile_consent_decisions_replaces_fk',
+      columns: [t.replacesDecisionId, t.profileId, t.userId, t.purpose, t.contextKey],
+      foreignColumns: [t.id, t.profileId, t.userId, t.purpose, t.contextKey],
+    }).onDelete('restrict'),
+    check(
+      'profile_consent_decisions_withdraw_ck',
+      sql`${t.decision} <> 'withdraw' or (${t.replacesDecisionId} is not null and ${t.replacesDecisionId} <> ${t.id})`,
+    ),
+    index('profile_consent_decisions_scope_idx').on(t.profileId, t.purpose, t.contextKey),
+    check('profile_consent_decisions_kind_ck', sql`${t.decision} in ('allow','deny','withdraw')`),
+    check(
+      'profile_consent_decisions_version_ck',
+      sql`${t.sequence} > 0 and ${t.guardianAuthorizationVersion} > 0`,
+    ),
+    check(
+      'profile_consent_decisions_hash_ck',
+      sql`${t.textSha256} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'profile_consent_decisions_scope_ck',
+      sql`char_length(${t.purpose}) between 1 and 100 and char_length(${t.contextKey}) between 1 and 200`,
+    ),
+    check(
+      'profile_consent_decisions_dates_ck',
+      sql`${t.expiresAt} is null or ${t.expiresAt} > ${t.createdAt}`,
+    ),
+  ],
+)
+
+/** Coorte congelada e checkpoint da migração. Sem FK destrutiva para os sujeitos históricos. */
+export const familyIdentityBackfillRuns = auth.table(
+  'family_identity_backfill_runs',
+  {
+    id: uuid('id').primaryKey(),
+    requestHash: text('request_hash').notNull(),
+    policyVersion: text('policy_version').notNull(),
+    state: text('state', { enum: ['running', 'completed', 'needs_review'] }).notNull(),
+    cohortSha256: text('cohort_sha256').notNull(),
+    cohortCount: integer('cohort_count').notNull(),
+    capturedAt: timestamp('captured_at', { withTimezone: true }).notNull(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('family_identity_backfill_runs_count_ck', sql`${t.cohortCount} >= 0`),
+    check(
+      'family_identity_backfill_runs_state_ck',
+      sql`${t.state} in ('running','completed','needs_review')`,
+    ),
+    check(
+      'family_identity_backfill_runs_hash_ck',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.cohortSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'family_identity_backfill_runs_finish_ck',
+      sql`(${t.state} = 'running' and ${t.finishedAt} is null) or (${t.state} <> 'running' and ${t.finishedAt} is not null and ${t.finishedAt} >= ${t.capturedAt})`,
+    ),
+  ],
+)
+
+export const familyIdentityBackfillItems = auth.table(
+  'family_identity_backfill_items',
+  {
+    runId: uuid('run_id').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    expectedAccountUserId: uuid('expected_account_user_id').notNull(),
+    state: text('state', { enum: FAMILY_IDENTITY_BACKFILL_ITEM_STATES }).notNull(),
+    reason: text('reason', { enum: FAMILY_IDENTITY_BACKFILL_REASONS }),
+    familyId: uuid('family_id'),
+    processedAt: timestamp('processed_at', { withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'family_identity_backfill_run_fk',
+      columns: [t.runId],
+      foreignColumns: [familyIdentityBackfillRuns.id],
+    }).onDelete('restrict'),
+    primaryKey({ columns: [t.runId, t.profileId] }),
+    index('family_identity_backfill_items_pending_idx').on(t.runId, t.state, t.profileId),
+    check(
+      'family_identity_backfill_items_state_ck',
+      sql`${t.state} in (${sqlList(FAMILY_IDENTITY_BACKFILL_ITEM_STATES)})`,
+    ),
+    check(
+      'family_identity_backfill_items_reason_ck',
+      sql`${t.reason} is null or ${t.reason} in (${sqlList(FAMILY_IDENTITY_BACKFILL_REASONS)})`,
+    ),
+    check(
+      'family_identity_backfill_items_result_ck',
+      sql`(${t.state} = 'pending' and ${t.processedAt} is null and ${t.reason} is null and ${t.familyId} is null) or (${t.state} = 'needs_review' and ${t.processedAt} is not null and ${t.reason} is not null and ${t.familyId} is null) or (${t.state} = 'preserved' and ${t.processedAt} is not null and ${t.reason} is null and ${t.familyId} is not null) or (${t.state} = 'already_canonical' and ${t.processedAt} is not null and ${t.reason} is null)`,
+    ),
+  ],
+)
+
+/** Recibos sem cópia de nome/nascimento. O autor histórico não impede remover seu login. */
+export const profileDetailsOperations = auth.table(
+  'profile_details_operations',
+  {
+    actorUserId: uuid('actor_user_id').notNull(),
+    requestId: uuid('request_id').notNull(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    requestHash: text('request_hash').notNull(),
+    detailsVersion: integer('details_version').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.actorUserId, t.requestId] }),
+    index('profile_details_operations_profile_idx').on(t.profileId),
+    check('profile_details_operations_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check('profile_details_operations_version_ck', sql`${t.detailsVersion} >= 1`),
+  ],
+)
+
 export const schema = {
+  profileDetailsOperations,
+  familyIdentityBackfillRuns,
+  familyIdentityBackfillItems,
+  familyAccounts,
+  familyMembers,
+  guardianAuthorities,
+  profileGuardians,
+  guardianInvitations,
+  consentPolicies,
+  consentPolicyReviews,
+  consentPolicyWithdrawals,
+  profileConsentDecisions,
   browserSessions,
   desktopPairings,
   desktopDevices,
   studyDevices,
   studyGrants,
+  studyGrantHistory,
   studyCodes,
   studyAttempts,
   users,
+  accountDeletionPreparations,
   userDeletionReceipts,
   refreshTokenFamilies,
   refreshTokens,
@@ -639,4 +1318,5 @@ export const schema = {
   profileAdultNotices,
   auditLogs,
   institutionLinks,
+  institutionLinkSources,
 }

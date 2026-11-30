@@ -1,0 +1,43 @@
+# P1-02 — cadastro privado e ponte de propriedade antiga
+
+Preparação do Auth para a área dos responsáveis. A factory HTTP nova ainda não é registrada; não há novo formulário nem ativação de família canônica neste bloco. A P1-02 continua aberta.
+
+## Quem administra
+
+O cadastro é administrado pelo principal atual do perfil com `organize_activities`. Comprar, administrar pagamentos ou ter sido dono da conta não concede essa permissão. O acompanhante não recebe nome completo/nascimento por esta API nem altera o cadastro, mesmo que tenha outras permissões delegadas. A pergunta opcional de delegar essa edição permaneceu sem resposta; adotou-se o padrão de cadastro exclusivo do principal, anunciado durante a execução. A decisão pode ser revista antes da integração da interface, sem presumir aceite da preseleção.
+
+O diretório mínimo de crianças continua separado: acompanhantes usam suas permissões de progresso, comunicação, atividades e consentimentos. Não precisam ganhar acesso ao cadastro privado para exercer essas permissões. Suporte não vira responsável por entrar com a identidade da família.
+
+## Leitura e alteração
+
+`GET /auth/parents/profiles/:id/details` lê o cadastro privado do principal, as versões do cadastro e da relação de guarda. Exige sessão parental atual; conserva o menor prazo de sessão, guarda, prova e janela de dois segundos até devolver os dados. Em recuperação, o responsável pode corrigir o cadastro para regularizar; isso não libera estudo. Nomes legados são conservados na leitura, sem truncar para atender à régua das novas edições.
+
+`PATCH` usa o schema Core diretamente na borda e aceita apenas nome completo, apelido público, nascimento, avatar e telefone do perfil. Edição vazia, campos extras, nome em branco ou data impossível recebem400. Voz, visibilidade pública, licenças e consentimentos seguem seus próprios fluxos; este comando não os liga. A validação real do agregado continua responsável por data futura, regras de idade, URL e efeitos da confirmação de identidade.
+
+O pedido contém `requestId`, `expectedDetailsVersion` e `expectedGuardianVersion`. Conta → usuário → perfil → sessão são travados nessa ordem. A sessão real, login com menos de quinze minutos e principal/guarda/prova atuais são conferidos dentro da transação. O cadastro é salvo por patch seletivo, com incremento de versão e auditoria do ator real. Expiração até o fim do SQL desfaz cadastro, versão, recibo e auditoria.
+
+Duas edições partindo da mesma versão não se sobrescrevem: uma confirma e a outra recebe409. Repetir o mesmo pedido devolve seu recibo, sem gravar novamente; usar a chave com outro conteúdo conflita. Replay também exige autoridade e sessão atuais. Reautenticar não muda o hash do pedido. O recibo contém apenas pedido, perfil e versão confirmada; depois dele a interface deve reler o cadastro atual, pois outra edição pode ter ocorrido.
+
+## Migração e preservação dos escritores
+
+`0039_cheerful_rocket_raccoon` foi gerada pelo script oficial. Acrescenta `profiles.details_version` com default1 e CHECK positivo, além da tabela de recibos `profile_details_operations`. O índice é exclusivo da tabela criada na própria migração. Não há índice novo sobre tabela ativa, reescrita de0038, mudança de ID ou adaptação de saves de teste.
+
+Recibos guardam hash do comando, perfil, autor histórico, versão e hora, sem cópia dos campos privados. O autor não possui FK que impeça remover seu login; a referência ao perfil acompanha sua purga. A remoção adultaV2 deve considerar esse novo registro histórico, além dos demais domínios, antes de cumprir retenção/regularização. Este bloco não implementa essa remoção.
+
+Todos os caminhos de edição do repositório passam pela mesma persistência seletiva e pela versão. O conversor de linha e a trilha antiga de voz foram extraídos, mantendo os leitores por conta/IDs e o fluxo legado de consentimento. A nova edição privada não cria eventos de voz.
+
+Antes de ativar custódias canônicas, confirmar implantação do Auth com0039, consumidores compatíveis e retirada dos escritores anteriores; depois integrar BFF, diretórios, edição, consentimentos, admissão e telas. Não rodar backfill enquanto a interface pública ainda usa a grade financeira. Rollback do código não apaga coluna ou recibos e não permite retornar a escritores que ignorem guarda/versão depois da ativação. Neste estágio a alteração é aditiva e nenhuma família real foi ativada por ela.
+
+## Cerca dos fluxos antigos
+
+Edição e arquivamento por proprietário financeiro recusam custódia explícita ou qualquer histórico de guardião, inclusive se alguém zerar a coluna de custódia. A conferência ocorre sob lock do perfil. Isso também vale quando o comprador ainda é principal: perfis canônicos devem usar o fluxo autorizado, sem uma segunda entrada por propriedade.
+
+`listLegacyForSession` conserva apenas os perfis legados da conta ativa, sem custódia nem histórico. A seleção de irmãos antiga exige perfil próprio legado e retorna somente outros perfis desse escopo. Esses caminhos não descobrem crianças canônicas pela conta financeira. Leitores internos/administrativos por conta ou IDs permanecem modelos de dados e não constituem prova de autoridade.
+
+Arquivar uma criança canônica e editar o próprio apelido na sessão de estudo ainda precisam integração própria. Não reutilizar o arquivamento antigo, pois encerrar um cadastro não pode ignorar outros responsáveis e fontes de acesso. O modelo novo de irmãos do Arquipélago pertence à sua reconstrução; a ponte financeira antiga não autoriza a consulta canônica.
+
+## Verificação
+
+SQL completo169testes/752asserções. RED reproduziu edição e arquivamento indevidos pelo comprador, os leitores quebrados durante a extração e validação HTTP500; os cenários foram corrigidos. [Reviews-008](../../../.compozy/tasks/fase1-familias/reviews-008/_meta.md) registra os dois achados independentes e sua resolução. Há provas de principal diferente do comprador, CAS concorrente, replay, login encerrado/antigo, limites de autoridade e rollback integral.
+
+HTTP legado59/240, estudo28/151, admissão/escritas legadas20/86 e unidades10/25 foram executados neste bloco; migração passou no guard de índices e no drizzle-kit check. Tipos e verificações globais serão qualificados no GitHub no SHA publicado. Esses resultados não equivalem a implantação, interface pronta ou conclusão da etapa.

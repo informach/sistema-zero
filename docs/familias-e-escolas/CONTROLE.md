@@ -1,9 +1,36 @@
 # Famílias e Escolas: controle
 
+> **Nova autorização da direção, 29/11/2026:** implementar a fase 1 completa da nova proposta, conforme o planejamento e o levantamento da staging corrigida. A pausa histórica abaixo não impede essa execução. O controle vigente é [Execução da fase 1](../implantacao/fase-1/README.md), com [21 tarefas e provas](../implantacao/fase-1/execucao.json). Não retomar o lote 20 automaticamente. O quadro antigo permanece como histórico dos lotes 1–19.
+
 > Atualize este arquivo a cada tarefa concluída, e não só no fim do lote. Ele vai no mesmo commit do código.
 > Detalhe de cada lote (arquivos, peças a reaproveitar, cuidados): [PLANO.md](PLANO.md), seção 6.
 
 ## Como retomar
+
+### Revisão posterior autorizada pela direção · 29/11/2026
+
+**Fechamento da análise:** 13 achados de código, infraestrutura e QA corrigidos e integrados na staging; os quatro grupos de tipos dos 14 pacotes passaram no GitHub (`46306415376`). O [relatório](revisao-staging-fase1/relatorio.md), o [leitor](revisao-staging-fase1/index.html) e a matriz das 21 tarefas P1 registram provas, reaproveitamento, substituições, migrações e aceite. As notas abaixo preservam a cronologia; não representam o estado final de cada commit. Aprovação global e implantação devem ser conferidas no [CI canônico da staging](https://github.com/informach/sistema-zero/actions/workflows/ci.yml?query=branch%3Astaging).
+
+**Complementos da validação global:** o toggle nativo de Institutions estava ativo; foi desligado com leitura posterior e a nova guarda real conferiu os 21 serviços. O workflow exige essa condição antes de configurar e publicar; a fonte literal foi preservada e o plano real teve zero alterações. O scanner dos cursos passou a respeitar snapshots privados, mantendo texto público, 70 manifestos e timeout. Os testes focados passaram; nova aprovação global continua necessária.
+
+**Integrações finais:** expectativa SQL do calendário financeiro alinhada a `fundingBusy:false`, mantendo comparação exata (9 testes, 0 falhas, 21 verificações); gerador do leitor corrigido para preservar CSS/JavaScript, com validação de HTML/JSON incluída no verificador documental. Código de aplicações permanece congelado desde `dac9c0929`; os ajustes seguintes são de testes/documentação. Nenhuma tarefa nova da fase 1 é declarada implementada por esta revisão. Manter a pausa da sequência antiga e usar o levantamento P1 para o trabalho seguinte.
+
+O pedido posterior é revisar/corrigir os lotes1–19 e levantar o delta da staging para a nova fase1 familiar. Não iniciar o lote20 antigo. As correções oficiais18/19 (`618c2ce37`/`becc5f75f`) e a staging posterior `a6ac0178f` foram incorporadas à revisão em checkout isolado, preservando a árvore compartilhada.
+
+Primeiro conjunto de correções: protocolo institucional versionado por fonte, fila/reconciliação, autorização nominal por criança e tratamento do legado, escopo/ordem de locks na moderação, evidência incompleta e contrato do cartãoKids. Provas locaisSQL: Auth9/9, Institutions49/49, Hub6/6 e Members0071/1; regressões de aplicação/HTTP/BFF/UI registradas na rodada. A compilação e a suíte completa ficam com o CI, ainda sem resultado deste conjunto nesta edição. Integração financeira da revisão continua em andamento em commit separado; nenhuma fase1 nova foi liberada.
+
+Consultar `.compozy/tasks/familias-escolas-staging-fase1/reviews-001/` e o relatório/levantamento local em `docs/familias-e-escolas/revisao-staging-fase1/`. A implantação Auth/Institutions/Gateway exige a troca coordenada documentada nosCLAUDEs. Somente staging; produção não foi autorizada. O histórico original abaixo fica preservado.
+
+Primeiro conjunto publicado em `6d2df72f7`; CI `46301850494` encontrou um teste da área ainda
+interceptando a antiga RPC. A revisão corrigiu também a retomada do Mural após retirada503;
+regressão da área13/13, matrícula41/41 e SQL49/49 verdes. O conjunto financeiro seguinte fecha
+cancelamento antigo incerto, vaga extra, estorno confirmado e exclusão mútua de crédito/estorno
+na captura. Provas finais: crédito21/21, estorno10/10, primeira cobrança8/8, Funnel40/40,
+Admin2/2 e arquivoSQL16/16. O workflow complementar de tipos antecipa erros nos14 pacotes
+afetados em runners separados; não cancela a validação em andamento nem substitui o CI
+completo. Nenhuma venda nova ou promoção de produção foi liberada por esses testes focados.
+
+### Histórico da frente dos lotes
 
 - **Lote atual:** 19 no push. ⚠️⚠️ **PAUSA pedida pela Helena em 29/11/2026:** depois do Lote 19 com o CI verde, a frente PARA; ela vai ajustar a parte da família antes de seguir. NÃO começar o Lote 20 sem ela pedir.
 - **Situação:** Lotes 0 a 11 na staging com o CI VERDE (run `46220919006`). Lote 12 no ar (`e76051e37`); o CI dele caiu SÓ num teste do Admin do Lote 11 (`institutions-bff.test.ts`), por vazamento de `mock.module` entre arquivos, consertado em `2b940d0f1`. Lote 13 revisado, indo para o push junto com este controle. O serviço `institutions` existe SÓ na staging do Railway (`3c791a84-6eff-49a1-b282-8953447eab9b`), com `RAILWAY_INSTITUTIONS_SERVICE_ID` no GitHub; a produção não tem o serviço nem as variáveis. ⚠️ Os runs são cancelados quando chega outro push (inclusive de outras sessões): conferir o run do último sha. ⚠️ A staging LOCAL fica atrás da remota (commits de outras sessões, com documentos delas sem commit na árvore): os pushes desta frente são montados sobre `origin/staging` com índice temporário e `commit-tree` (procedimento em `LEIA-PRIMEIRO.md`; no Git Bash, `MSYS_NO_PATHCONV=1` nos `git show origin/staging:.caminho`).

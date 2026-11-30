@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Correções da revisão dos lotes1–19 (29/11/2026)
+
+- A autorização lida fora da transação acompanha a escrita como escopo esperado. Mudar o canal
+  entre leitura e mutação não transfere autoridade de uma instituição para outra. O helper
+  `content-lock.ts` aplica a cerca e a ordem conta/reserva→post→comentário→interações.
+- Migration `0029_condemned_thunderball`: comentários novos guardam `origin_channel_id`;
+  `moved_at` marca deslocamento independentemente do motivo de moderação. O backfill não inventa
+  o canal de origem do legado. Excluir o canal de origem não permite restaurar comentário movido.
+- Comentário oculto/rejeitado ANTES da troca mantém o motivo e o histórico do recurso, mas não
+  pode ser republicado no novo contexto. Aceitar recurso exige escopo e ausência de deslocamento.
+- Provas PostgreSQL: `tests/db/moderation-wall-races.test.ts`, com variável exclusiva
+  `HUB_MODERATION_TEST_DATABASE_URL` apontando para banco loopback `hub_review_*`. O CI cria esse
+  banco explicitamente; teste pulado não comprova concorrência.
+
 ## O mural de cada instituição (29/11/2026, Famílias e Escolas, lote 17)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-17-mural.md` (seções 2 a 7, 9.1, 10.1 e 10.2).
@@ -56,8 +70,8 @@ Tipos e réguas do core em `@sistemazero/core/institutions` (`walls.ts`).
   ⚠️ O comentário da troca NÃO é moderação: fica fora de "Avisos da equipe" (`listModeratedByAuthor`
   filtra `troca`, mesmo com um `moderated_at` antigo) e o recurso é recusado na criação
   (`ModerationFeedbackService.appeal`) e no aceite (`resolveAppeal`): voltar ao ar o poria no mural novo,
-  onde quem o escreveu pode não estar. Resta: o comentário que a EQUIPE já tinha escondido antes da
-  troca segue com o recurso de sempre.
+  onde quem o escreveu pode não estar. O comentário que a EQUIPE já tinha escondido antes da
+  troca mantém o motivo/recurso no histórico, com restauração cercada por `moved_at`.
 - **Moderação da instituição** (`POST /hub/institution/:institutionId/{threads|comments}/:id/hide`,
   `institutionWallStaff` no `auth.ts`: conta ativa sem perfil, Kids, computador ou suporte, e o vínculo
   de `INSTITUTION_WALL_STAFF_ROLES`): só esconder, alvo do próprio mural (senão 404), grava

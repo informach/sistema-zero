@@ -56,6 +56,13 @@ export class SelectProfileService {
     const account = await this.users.findById(cmd.accountUserId)
     if (!account) throw new ProfileNotFoundError()
     if (!account.isActive()) throw new UserNotActiveError()
+    if (
+      !(await this.profiles.canUseLegacySession({
+        profileId: profile.id,
+        accountUserId: account.id,
+      }))
+    )
+      throw new ProfileNotFoundError()
 
     // Propaga a impersonação (se houver): re-deriva a claim `act` do ATOR e marca a
     // família — a sessão de perfil herda o TTL curto e morre com o ator (a rotação

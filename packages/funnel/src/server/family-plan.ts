@@ -44,6 +44,7 @@ import {
   PLAN_CHANGE_CANCEL_REQUEST_TIMEOUT_MS,
 } from '../lib/gateway-client'
 import { json, jsonError } from '../lib/http'
+import { readExtraProfileSlots } from './extra-profile-slots'
 import type { ClaimReplacement } from './member-commerce-claim'
 import { FAMILY_PLAN_CLAIM_KEY } from './member-commerce-plan-group'
 import type {
@@ -195,6 +196,7 @@ const subscriptionViewSchema = z.object({
   card: z.object({ brand: z.string(), last4: z.string() }),
   cancelRequestedAt: z.string().nullable(),
   billing: z.object({
+    fundingBusy: z.boolean().optional(),
     nextExecution: z.string().nullable(),
     paidPeriod: z.object({ startsAt: z.string(), endsAt: z.string() }).nullable(),
     paidCycle: z
@@ -223,7 +225,7 @@ export function subscriptionFacts(view: SubscriptionView): FamilyPlanSubscriptio
       ? { paymentId: paidCycle.paymentId, amountCents: paidCycle.amountInCents }
       : null,
     nextExecution: view.billing.nextExecution,
-    pendingOperation: view.pendingOperation !== null,
+    pendingOperation: view.pendingOperation !== null || view.billing.fundingBusy === true,
   }
 }
 
@@ -532,7 +534,25 @@ function quoteRefusal(quote: PlanTargetQuote, facts: FamilyPlanFacts, today: str
 // ── As guardas do mini checkout (antes da trava) ────────────────────────────────────────────
 
 /** A linha a gravar na trava na troca na hora (o resto vem da compra: id, `paying`, lead). */
-export type NowPlanChangeValues = Omit<NewPlanChange, 'id' | 'status' | 'newLeadId'>
+export type NowPlanChangeValues = Omit<
+  NewPlanChange,
+  | 'id'
+  | 'status'
+  | 'newLeadId'
+  | 'mode'
+  | 'fromKind'
+  | 'fromSubscriptionId'
+  | 'fromPaidPaymentId'
+  | 'creditCents'
+  | 'firstChargeCents'
+> & {
+  mode: 'now'
+  fromKind: 'subscription'
+  fromSubscriptionId: string
+  fromPaidPaymentId: string
+  creditCents: number
+  firstChargeCents: number
+}
 
 /**
  * O que as guardas do lote 15 decidiram para esta compra (lido ANTES da trava). A trava só grava.
@@ -557,6 +577,8 @@ export interface FamilyPlanGuard {
   replacePaidCheckout: boolean
   /** O checkout novo recomeça só com a chave desta origem (a vaga do perfil extra). */
   resetOriginKeys: boolean
+  /** Prova da fonte encerrada, comparada ao claim atual sob o lock da vaga. */
+  extraProfileSlot?: { slot: number; claimLeadId: string | null; claimCheckoutId: string | null }
 }
 
 export type FamilyPlanGuardOutcome = { refused: Response } | { guard: FamilyPlanGuard | null }
@@ -584,7 +606,7 @@ export interface CompletePlanChangesDeps extends OldCancelDeps {
 export interface FamilyPlanDeps {
   gateway: GatewayClient
   repo: Pick<FunnelRepo, 'findLeadBySubscription' | 'getLead'>
-  store: Pick<MemberCommerceStore, 'withProductLock' | 'planChanges'>
+  store: Pick<MemberCommerceStore, 'withProductLock' | 'planChanges' | 'extraProfileClaims'>
   log?: Log
   /** Falha de dinheiro: sai como erro alertável (acerto 3). Sem ele, vai ao `log`. */
   alert?: Log
@@ -669,13 +691,27 @@ export async function extraProfileOriginGuard(
     return {
       refused: planError('EXTRA_PROFILE_LIMIT', 409, PLAN_CHANGE_MESSAGES.EXTRA_PROFILE_LIMIT),
     }
-  if (input.origin.slot !== active + 1)
+  const slots = await extraProfileSlots(deps, input.account.userId, facts)
+  const requestedSlot = slots?.slots.find((slot) => slot.slot === input.origin.slot)
+  // Uma aba velha pediu uma fonte comprovadamente ocupada. A incerteza de OUTRA vaga não
+  // transforma esse conflito conhecido em indisponibilidade da operadora.
+  if (requestedSlot?.state === 'occupied')
     return {
       refused: planError(
         'EXTRA_PROFILE_SLOT_TAKEN',
         409,
         PLAN_CHANGE_MESSAGES.EXTRA_PROFILE_SLOT_TAKEN,
-        { nextSlot: active + 1 },
+        { nextSlot: slots?.nextSlot ?? null },
+      ),
+    }
+  if (!slots?.known) return { refused: unavailable('PAYMENTS_UNAVAILABLE') }
+  if (input.origin.slot !== slots.nextSlot)
+    return {
+      refused: planError(
+        'EXTRA_PROFILE_SLOT_TAKEN',
+        409,
+        PLAN_CHANGE_MESSAGES.EXTRA_PROFILE_SLOT_TAKEN,
+        { nextSlot: slots.nextSlot },
       ),
     }
   return {
@@ -687,8 +723,28 @@ export async function extraProfileOriginGuard(
       planChange: null,
       replacePaidCheckout: true,
       resetOriginKeys: true,
+      extraProfileSlot: {
+        slot: input.origin.slot,
+        claimLeadId: requestedSlot?.claim?.leadId ?? null,
+        claimCheckoutId: requestedSlot?.claim?.checkoutId ?? null,
+      },
     },
   }
+}
+
+async function extraProfileSlots(deps: FamilyPlanDeps, accountId: string, facts: FamilyPlanFacts) {
+  return withDeadline(
+    readExtraProfileSlots({
+      accountId,
+      store: deps.store,
+      repo: deps.repo,
+      gateway: deps.gateway,
+      active: facts.extraProfiles.active,
+      known: facts.extraProfiles.known,
+      activeSubscriptionIds: facts.extraProfiles.subscriptions.map((item) => item.subscriptionId),
+    }).catch(() => null),
+    deps.deadlineMs ?? FAMILY_PLAN_FACTS_DEADLINE_MS,
+  )
 }
 
 /**
@@ -901,10 +957,37 @@ async function scheduledPurchaseGuard(
   // `cancelRequestedAt`) ainda pode renovar: a compra nova espera (revisão do lote 15).
   if (row.oldCancel === 'pending' || row.oldCancel === 'requested')
     return { refused: planError('PLAN_CHANGE_BUSY', 409, PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY) }
-  if (current.state === 'active' && current.billing.kind === 'subscription') {
-    if (current.billing.busy)
+  // A janela do ciclo é operacional, nunca prova de encerramento financeiro. A matrícula
+  // antiga já pode ter vencido e sumido de facts.current, enquanto a assinatura segue ativa.
+  // Retomar a compra exige consultar a fonte persistida do pedido, inclusive sem acesso atual.
+  let sourceClosedNow = false
+  if (row.fromSubscriptionId && row.oldCancel === 'failed') {
+    let result: GatewayResult
+    try {
+      result = await deps.gateway.getSubscription(row.fromSubscriptionId)
+    } catch {
+      return { refused: unavailable('PAYMENTS_UNAVAILABLE') }
+    }
+    const source = z.object({ id: z.string(), status: z.string() }).safeParse(result.body)
+    if (result.status !== 200 || !source.success || source.data.id !== row.fromSubscriptionId)
+      return { refused: unavailable('PAYMENTS_UNAVAILABLE') }
+    if (!['CANCELED', 'EXPIRED'].includes(source.data.status))
       return { refused: planError('PLAN_CHANGE_BUSY', 409, PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY) }
-    if (current.billing.renewing)
+    const confirmed = await deps.store.planChanges.transition(
+      row.id,
+      { accountId: input.account.userId, status: ['scheduled', 'paying'], oldCancel: ['failed'] },
+      { oldCancel: 'confirmed', leaseUntil: null },
+    )
+    if (!confirmed)
+      return { refused: planError('PLAN_CHANGE_BUSY', 409, PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY) }
+    sourceClosedNow = true
+  }
+  if (current.state === 'active' && current.billing.kind === 'subscription') {
+    const isConfirmedSource =
+      sourceClosedNow && current.billing.subscriptionId === row.fromSubscriptionId
+    if (current.billing.busy && !isConfirmedSource)
+      return { refused: planError('PLAN_CHANGE_BUSY', 409, PLAN_CHANGE_MESSAGES.PLAN_CHANGE_BUSY) }
+    if (current.billing.renewing && !isConfirmedSource)
       return {
         refused:
           current.billing.subscriptionId === row.fromSubscriptionId
@@ -1082,6 +1165,7 @@ export async function planOptions(
       : [],
   )
   const active = facts.extraProfiles.active
+  const slots = await extraProfileSlots(deps, account.userId, facts)
   const hasPlan = facts.current.state === 'active' || facts.current.state === 'manual'
   const reason: FamilyPlanOptionsView['extraProfiles']['reason'] =
     facts.current.state === 'unknown'
@@ -1092,9 +1176,11 @@ export async function planOptions(
           ? 'no-offer'
           : active >= MAX_EXTRA_PROFILES_PER_ACCOUNT
             ? 'limit'
-            : !facts.extraProfiles.known && active > 0
+            : !slots?.known
               ? 'unknown'
-              : null
+              : slots.nextSlot === null
+                ? 'limit'
+                : null
   return {
     current: facts.current,
     eligibility: facts.eligibility,
@@ -1104,7 +1190,7 @@ export async function planOptions(
     extraProfiles: {
       active,
       max: MAX_EXTRA_PROFILES_PER_ACCOUNT,
-      nextSlot: active < MAX_EXTRA_PROFILES_PER_ACCOUNT ? active + 1 : null,
+      nextSlot: active < MAX_EXTRA_PROFILES_PER_ACCOUNT ? (slots?.nextSlot ?? null) : null,
       canBuy: reason === null,
       reason,
       subscriptions: facts.extraProfiles.subscriptions,

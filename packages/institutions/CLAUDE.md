@@ -732,3 +732,17 @@ em runtime. Cabeçalhos heterogêneos recusados em courtesy-routes usam Record<s
 explícito; manter todas as recusas do vínculo/perfil/Kids/computador. Ajustes de tipos somente,
 sem mudança de autorização, SQL ou ordem das operações. Verificação no GitHub com Postgres
 descartável, sem processos pesados locais.
+
+### Revisões 001/008 — fontes duráveis e autorização nominal (29/11/2026)
+
+Convites e matrículas reservam `identity_intents` na transação canônica ANTES da RPC. O ciclo é preparo Auth sem autoridade → confirmação canônica sob lock → ativação Auth versionada. Aceite, confirmação e repetição só respondem sucesso após o recibo da versão ativa; GET/lista sincronizam pendências e falham explicitamente quando a entrega ainda não ocorreu. Retirada/reenvio/alteração de inscrição persistem o tombstone junto da fonte; não compensar só por `authLinkId` e não usar retry que existe apenas em memória.
+
+`InstitutionIdentityService` coordena; `DrizzleIdentityIntentRepository` confirma a fonte, registra decisões e avança a versão atomicamente. O reconciliador retoma após reinício, com backoff persistido, `last_status`, `attempts`, `next_attempt_at` e lock de sessão entre réplicas. `IDENTITY_SYNC_INTERVAL_MS=30000` por padrão; zero é proibido em produção. Falha externa deixa estado pendente observável e retomável, sem desfazer a retirada. Nenhuma RPC dentro de transação. Retirar uma fonte preserva outras fontes válidas do agregado.
+
+A escolha de criança em `/enrollments/:id/child` tem duas ações: `{profileId,preview:true}` retorna a autorização nominal atual com contexto; a confirmação envia `{profileId,authorizationVersion,authorizationContext,responsible:true}`. O contexto se prende à matrícula/conta/perfil/termos atuais, e o servidor recomputa antes de aceitar. `enrollment_authorization_decisions` é append-only (responsável, criança, versão, texto, data); a autorização de outra criança nunca é reatribuída. A família precisa aceitar outra vez quando o contexto muda.
+
+Migrações 0012/0013 adicionam fila/histórico com FORCE RLS e reconstrução apenas das fontes aceitas/confirmadas e encerradas conhecidas. Coordenar com Auth 0029/0030 e Gateway novo; convites pendentes não viram autoridade. Provas SQL: `INSTITUTIONS_TEST_DATABASE_URL=<institutions_* isolado> INSTITUTIONS_TEST_DATABASE_REQUIRED=1 bun test tests/db/isolation.test.ts`.
+
+Um `PROFILE_NOT_FOUND` tipado durante preparo OU ativação é terminal para essa fonte: confirma tombstone, retorna matrícula para `aguardando_crianca` se já estava confirmada, limpa o perfil/vínculo/consentimento social e preserva plano/histórico. A família escolhe e autoriza outra vez. `USER_NOT_FOUND` encerra a fonte da equipe. Erro genérico/404 de deploy e conta apenas inativa continuam pendências transitórias, sem retirada definitiva. Retratos são relidos depois de sincronizar: nunca devolver confirmação antiga após recuperação terminal.
+
+O cutover 0013 confere as frases nominais conhecidas da versão legada. Uma troca Ana→Bia com texto antigo recebe tombstone e volta à escolha; a decisão legada guarda texto/data/ator com `profile_id` nulo. Autorizações nominais comprováveis continuam confirmadas. A prova SQL executa os arquivos reais 0012/0013 sobre casos inválido e válido, numa transação revertida.

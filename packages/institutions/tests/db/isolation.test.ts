@@ -16,6 +16,7 @@ import {
   childRefForNewChild,
   InstitutionEnrollmentService,
 } from '../../src/application/institution-enrollment.service'
+import { InstitutionIdentityService } from '../../src/application/institution-identity.service'
 import { InstitutionMuralService } from '../../src/application/institution-mural.service'
 import { InstitutionPeopleService } from '../../src/application/institution-people.service'
 import { type AreaActor, ProfessionalInvalidError } from '../../src/domain/area'
@@ -46,6 +47,7 @@ import {
   DrizzleEnrollmentTenantRepository,
   enrollmentTenantFactory,
 } from '../../src/infrastructure/persistence/drizzle/enrollment.repository'
+import { DrizzleIdentityIntentRepository } from '../../src/infrastructure/persistence/drizzle/identity-intent.repository'
 import {
   DrizzleInvitationLookupRepository,
   DrizzleMuralRepository,
@@ -108,6 +110,8 @@ const TABLES = [
   'assignments',
   'assignment_recipients',
   'assignment_results',
+  'identity_intents',
+  'enrollment_authorization_decisions',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê (lote 14): sem permissão, ler dá 42501 também na
@@ -176,7 +180,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.courtesy_grants, institutions.courtesies, institutions.courtesy_counts, institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
+    await connection.sql`truncate institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.courtesy_grants, institutions.courtesies, institutions.courtesy_counts, institutions.enrollment_plans, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institution_codes, institutions.institutions`
     const a = await staff.createInstitution({
       kind: 'escola',
       name: 'Escola A',
@@ -245,6 +249,12 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         insert into institutions.enrollment_plans (enrollment_id, institution_id, account_id, plan_source, plan_sku)
         values (${inscricaoA}, ${A}, ${FAMILIA_A}, 'plano-existente', 'comunidade-dos-criadores'),
                (${inscricaoB}, ${B}, ${FAMILIA_B}, 'plano-existente', 'comunidade-dos-criadores')`),
+    )
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+      insert into institutions.identity_intents (source_ref,institution_id,entity_kind,entity_id,subject_id,subject_kind,institution_kind,role,grade,version,state,payload)
+      values (${`enrollment:${inscricaoA}:${PERFIL_SEMENTE_A}`}, ${A}, 'enrollment', ${inscricaoA}, ${PERFIL_SEMENTE_A}, 'profile', 'escola', 'aluno', 'ef4', 1, 'ended', '{}'::jsonb),
+             (${`enrollment:${inscricaoB}:${PERFIL_SEMENTE_B}`}, ${B}, 'enrollment', ${inscricaoB}, ${PERFIL_SEMENTE_B}, 'profile', 'clinica', 'aluno', null, 1, 'ended', '{}'::jsonb)`),
     )
     // Lote 16: a contagem (de um dia antigo), uma indicação aberta e um mês liberado em cada uma.
     const seeded = await withStaff(connection.db, async (tx) => {
@@ -465,6 +475,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         assignments: 0,
         assignment_recipients: 0,
         assignment_results: 0,
+        identity_intents: 0,
+        enrollment_authorization_decisions: 0,
       })
     } finally {
       await single.close()
@@ -656,6 +668,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   test('o fluxo inteiro no banco: convidar, achar pelo token, aceitar e retirar', async () => {
     const gateway = new FakeInstitutionsGateway()
     const people = new InstitutionPeopleService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       tenant: tenantRepositoryFactory(connection.db),
       lookup: new DrizzleInvitationLookupRepository(connection.db),
       gateway,
@@ -684,6 +701,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     ).toEqual({
       institutionId: B,
       institutionName: 'Clínica B',
+      institutionKind: 'clinica',
       role: 'coordenacao',
     })
     // A lista de B mostra a pessoa ativa; a de A, nada dela.
@@ -710,6 +728,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   test('instituição encerrada: a consulta diz unavailable e o aceite é recusado', async () => {
     const gateway = new FakeInstitutionsGateway()
     const people = new InstitutionPeopleService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       tenant: tenantRepositoryFactory(connection.db),
       lookup: new DrizzleInvitationLookupRepository(connection.db),
       gateway,
@@ -889,6 +912,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await staff.updateInstitution(A, { status: 'em_uso' })
     const gateway = new FakeInstitutionsGateway()
     const service = new InstitutionEnrollmentService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       repo: new DrizzleEnrollmentRepository(connection.db),
       tenant: enrollmentTenantFactory(connection.db),
       gateway,
@@ -969,10 +997,16 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await staff.updateInstitution(B, { status: 'em_uso' })
     const codigoNovo = await staff.createCode(B, 'CLINICA-NOVO', ACTOR.id)
     if (!codigoNovo) throw new Error('seed')
+    const gateway = new FakeInstitutionsGateway()
     const service = new InstitutionEnrollmentService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway,
+        logger: silentLogger,
+      }),
       repo: new DrizzleEnrollmentRepository(connection.db),
       tenant: enrollmentTenantFactory(connection.db),
-      gateway: new FakeInstitutionsGateway(),
+      gateway,
       logger: silentLogger,
     })
     const familia = { userId: '0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e01' }
@@ -1010,6 +1044,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await staff.updateInstitution(B, { status: 'em_uso' })
     const gateway = new FakeInstitutionsGateway()
     const service = new InstitutionEnrollmentService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       repo: new DrizzleEnrollmentRepository(connection.db),
       tenant: enrollmentTenantFactory(connection.db),
       gateway,
@@ -1101,10 +1140,16 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     await staff.updateInstitution(A, { status: 'em_uso' })
     await staff.updateInstitution(B, { status: 'em_uso' })
     const repo = new DrizzleEnrollmentRepository(connection.db)
+    const gateway = new FakeInstitutionsGateway()
     const service = new InstitutionEnrollmentService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway,
+        logger: silentLogger,
+      }),
       repo,
       tenant: enrollmentTenantFactory(connection.db),
-      gateway: new FakeInstitutionsGateway(),
+      gateway,
       logger: silentLogger,
     })
     // Antes de confirmar, a pendente do pagamento não dá o preço a ninguém.
@@ -1348,6 +1393,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const courtesyRepo = new DrizzleCourtesyRepository(connection.db)
     const enrollmentRepo = new DrizzleEnrollmentRepository(connection.db)
     const enrollments = new InstitutionEnrollmentService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       repo: enrollmentRepo,
       tenant: enrollmentTenantFactory(connection.db),
       gateway,
@@ -2477,6 +2527,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     world.lesson(AULA)
     const gateway = new FakeAssignmentsGateway(world)
     const people = new InstitutionPeopleService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       tenant: tenantRepositoryFactory(connection.db),
       lookup: new DrizzleInvitationLookupRepository(connection.db),
       gateway,
@@ -2484,6 +2539,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       logger: silentLogger,
     })
     const enrollments = new InstitutionEnrollmentService({
+      identity: new InstitutionIdentityService({
+        repo: new DrizzleIdentityIntentRepository(connection.db),
+        gateway: gateway,
+        logger: silentLogger,
+      }),
       repo: new DrizzleEnrollmentRepository(connection.db),
       tenant: enrollmentTenantFactory(connection.db),
       gateway,
@@ -2744,5 +2804,322 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       reads.enrollment(kidA.enrollmentId),
     )
     expect(back).toEqual({ ok: true, value: null })
+  })
+  test('review-001: preparo sem recibo e retirada persistem tombstone retomável após reinício', async () => {
+    await staff.updateInstitution(B, { status: 'em_uso' })
+    const gateway = new FakeInstitutionsGateway()
+    const repo = new DrizzleIdentityIntentRepository(connection.db)
+    const identity = new InstitutionIdentityService({ repo, gateway, logger: silentLogger })
+    const people = new InstitutionPeopleService({
+      tenant: tenantRepositoryFactory(connection.db),
+      lookup: new DrizzleInvitationLookupRepository(connection.db),
+      gateway,
+      identity,
+      communityUrl: 'https://comunidade.exemplo.com.br',
+      logger: silentLogger,
+    })
+    const { person } = await people.invite(
+      B,
+      { email: 'duravel@exemplo.com', role: 'coordenacao' },
+      ACTOR,
+    )
+    const token = new URL(gateway.emails.at(-1)!.input.variables.link!).searchParams.get('token')!
+    let lost = 0
+    const original = gateway.applyIdentitySource.bind(gateway)
+    gateway.applyIdentitySource = async (command) => {
+      const committed = await original(command)
+      if (command.state === 'prepared') {
+        lost++
+        return { status: 504, body: null }
+      }
+      return committed
+    }
+    const acceptanceFailure = await people
+      .accept(token, { userId: ACTOR.id, email: 'duravel@exemplo.com', name: 'Equipe' })
+      .then(
+        () => null,
+        (error) => error,
+      )
+    expect(acceptanceFailure?.name).toBe('UpstreamUnavailableError')
+    expect(lost).toBe(1)
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
+    gateway.down = true
+    expect(await sqlState(() => people.revoke(B, person.invitationId, ACTOR))).toBe(
+      'UpstreamUnavailableError',
+    )
+    const stored = await withStaff(connection.db, (tx) =>
+      tx.execute<{
+        source_ref: string
+        state: string
+        version: number
+        acknowledged_version: number
+        attempts: number
+      }>(sql`
+      select source_ref,state,version,acknowledged_version,attempts from institutions.identity_intents where entity_id=${person.invitationId}`),
+    )
+    expect(stored[0]?.state).toBe('ended')
+    expect(stored[0]!.acknowledged_version).toBeLessThan(stored[0]!.version)
+    expect(stored[0]!.attempts).toBeGreaterThan(0)
+    gateway.down = false
+    gateway.applyIdentitySource = original
+    // Nova instância: nenhum ID remoto ou retry fica guardado somente no processo antigo.
+    const resumedAt = new Date()
+    const resumedRepo = new DrizzleIdentityIntentRepository(connection.db)
+    // PG preserva microssegundos; Date tem milissegundos. Prazo futuro, mesmo submilissegundo,
+    // não é elegível. A retomada usa o mesmo instante explícito no banco e no relógio da aplicação.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.identity_intents set next_attempt_at=${resumedAt.toISOString()}::timestamptz + interval '500 microseconds' where entity_id=${person.invitationId}`,
+      ),
+    )
+    const resumed = new InstitutionIdentityService({
+      repo: resumedRepo,
+      gateway,
+      logger: silentLogger,
+      clock: () => resumedAt,
+    })
+    expect(await resumedRepo.pending(resumedAt, 100)).not.toContain(stored[0]!.source_ref)
+    await withStaff(connection.db, (tx) =>
+      tx.execute(
+        sql`update institutions.identity_intents set next_attempt_at=${resumedAt.toISOString()}::timestamptz where entity_id=${person.invitationId}`,
+      ),
+    )
+    expect(await resumedRepo.pending(resumedAt, 100)).toContain(stored[0]!.source_ref)
+    await resumed.runCycle()
+    const [settled] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ version: number; acknowledged_version: number }>(sql`
+      select version,acknowledged_version from institutions.identity_intents where entity_id=${person.invitationId}`),
+    )
+    expect(settled!.version).toBe(settled!.acknowledged_version)
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
+    expect(
+      gateway.identityCommands.some(
+        (row) =>
+          row.sourceRef === stored[0]!.source_ref &&
+          row.version === settled!.version &&
+          row.state === 'ended',
+      ),
+    ).toBe(true)
+  })
+
+  test('review-008: decisão nominal nova preserva a anterior e rejeita alteração no histórico', async () => {
+    const gateway = new FakeInstitutionsGateway()
+    const identity = new InstitutionIdentityService({
+      repo: new DrizzleIdentityIntentRepository(connection.db),
+      gateway,
+      logger: silentLogger,
+    })
+    const service = new InstitutionEnrollmentService({
+      repo: new DrizzleEnrollmentRepository(connection.db),
+      tenant: enrollmentTenantFactory(connection.db),
+      gateway,
+      identity,
+      logger: silentLogger,
+    })
+    const bia = gateway.addProfile(FAMILIA_B, 'Bia Lima')
+    gateway.profileLimit = 1
+    await new DrizzleEnrollmentRepository(connection.db).waitForChild(inscricaoB, {
+      source: 'plano-existente',
+      sku: 'comunidade-dos-criadores',
+      offerSlug: null,
+      leadId: null,
+    })
+    const account = { userId: FAMILIA_B }
+    const preview = await service.childAuthorization(inscricaoB, bia, account)
+    expect(preview.authorization.text).toContain('Bia Lima')
+    expect(
+      await sqlState(() =>
+        service.chooseChild(
+          inscricaoB,
+          {
+            profileId: bia,
+            responsible: true,
+            authorizationVersion: preview.authorization.version,
+            authorizationContext: '0'.repeat(64),
+          },
+          account,
+        ),
+      ),
+    ).toBe('AuthorizationChangedError')
+    const chosen = await service.chooseChild(
+      inscricaoB,
+      {
+        profileId: bia,
+        responsible: true,
+        authorizationVersion: preview.authorization.version,
+        authorizationContext: preview.authorization.context,
+      },
+      account,
+    )
+    expect(chosen.authorization.text).toContain('Bia Lima')
+    const decisions = await withInstitution(connection.db, B, (tx) =>
+      tx.execute<{ text: string; actor_id: string }>(sql`
+      select text,actor_id from institutions.enrollment_authorization_decisions where enrollment_id=${inscricaoB} order by decided_at`),
+    )
+    expect(decisions).toHaveLength(2)
+    expect(decisions[0]!.text).toBe('Texto da autorização.')
+    expect(decisions[1]!.text).toContain('Bia Lima')
+    expect(decisions[1]!.actor_id).toBe(FAMILIA_B)
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, B, (tx) =>
+          tx.execute(sql`
+      update institutions.enrollment_authorization_decisions set text='adulterado' where enrollment_id=${inscricaoB}`),
+        ),
+      ),
+    ).toBe('42501')
+  })
+
+  test('review-001: perfil arquivado entre confirmação local e ativação permite nova escolha', async () => {
+    const gateway = new FakeInstitutionsGateway()
+    const repo = new DrizzleIdentityIntentRepository(connection.db)
+    const identity = new InstitutionIdentityService({ repo, gateway, logger: silentLogger })
+    const service = new InstitutionEnrollmentService({
+      repo: new DrizzleEnrollmentRepository(connection.db),
+      tenant: enrollmentTenantFactory(connection.db),
+      gateway,
+      identity,
+      logger: silentLogger,
+    })
+    let archived = 0
+    gateway.beforeIdentityApply = async (command) => {
+      if (command.state === 'active' && archived === 0) {
+        archived++
+        gateway.profiles.get(command.scope.subjectId)!.archived = true
+      }
+    }
+    const result = await service.confirm({
+      enrollmentId: inscricaoA,
+      accountId: FAMILIA_A,
+      planSource: 'pagamento',
+      planSku: 'plano-familia-codigo',
+      offerSlug: 'plano-familia-codigo-mensal',
+      leadId: LEAD,
+    })
+    expect(archived).toBe(1)
+    expect(result.outcome).toBe('aguardando_crianca')
+    expect(result.enrollment?.child.profileId).toBeNull()
+    const queue = await withStaff(connection.db, (tx) =>
+      tx.execute<{ state: string; version: number; acknowledged_version: number }>(sql`
+      select state,version,acknowledged_version from institutions.identity_intents where entity_id=${inscricaoA} and role='aluno' and state='ended'`),
+    )
+    expect(queue.some((row) => row.version === row.acknowledged_version && row.version > 1)).toBe(
+      true,
+    )
+    expect(gateway.identityCommands.some((command) => command.state === 'ended')).toBe(true)
+    const account = { userId: FAMILIA_A }
+    expect((await service.get(inscricaoA, account)).status).toBe('aguardando_crianca')
+    const bia = gateway.addProfile(FAMILIA_A, 'Bia Lima')
+    const preview = await service.childAuthorization(inscricaoA, bia, account)
+    const chosen = await service.chooseChild(
+      inscricaoA,
+      {
+        profileId: bia,
+        responsible: true,
+        authorizationVersion: preview.authorization.version,
+        authorizationContext: preview.authorization.context,
+      },
+      account,
+    )
+    expect(chosen.status).toBe('confirmada')
+    expect(chosen.authorization.text).toContain('Bia Lima')
+    const [plans] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ n: number }>(sql`
+      select count(*)::int n from institutions.enrollment_plans where enrollment_id=${inscricaoA}`),
+    )
+    expect(plans?.n).toBe(1)
+  })
+
+  test('review-008: cutover não atribui autorização de Ana a Bia e mantém matrícula válida', async () => {
+    const schemaSql = readFileSync(
+      path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations/0012_bent_lake.sql',
+      ),
+      'utf8',
+    )
+    const cutoverSql = readFileSync(
+      path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations/0013_identity_intents_rls_backfill.sql',
+      ),
+      'utf8',
+    )
+    const childA = 'Bia Lima'
+    const validName = 'Criança Semente'
+    const { enrollmentAuthorization } = await import('@sistemazero/core/institutions')
+    const oldText = enrollmentAuthorization({
+      institutionKind: 'escola',
+      institutionName: 'Escola A',
+      childName: 'Ana Lima',
+      professionalName: null,
+    }).text
+    const validText = enrollmentAuthorization({
+      institutionKind: 'clinica',
+      institutionName: 'Clínica B',
+      childName: validName,
+      professionalName: null,
+    }).text
+    let checked = false
+    try {
+      await connection.db.transaction(async (tx) => {
+        await tx.execute(sql`update institutions.enrollments set status='confirmada', child_birth_date=null,
+          profile_id=${PERFIL_SEMENTE_A}, child_name=${childA}, child_ref=${`profile:${PERFIL_SEMENTE_A}`},
+          auth_link_id=${randomUUID()}, confirmed_at=now(), authorization_text=${oldText} where id=${inscricaoA}`)
+        await tx.execute(sql`update institutions.enrollments set status='confirmada', child_birth_date=null,
+          profile_id=${PERFIL_SEMENTE_B}, child_ref=${`profile:${PERFIL_SEMENTE_B}`}, auth_link_id=${randomUUID()},
+          confirmed_at=now(), authorization_text=${validText} where id=${inscricaoB}`)
+        // Executa os arquivos reais sobre o retrato legado. O rollback restaura o schema/fixtures.
+        await tx.execute(
+          sql.raw(
+            'drop table institutions.identity_intents, institutions.enrollment_authorization_decisions',
+          ),
+        )
+        for (const statement of `${schemaSql}\n--> statement-breakpoint\n${cutoverSql}`.split(
+          '--> statement-breakpoint',
+        )) {
+          if (statement.trim()) await tx.execute(sql.raw(statement))
+        }
+        await tx.execute(sql.raw('set local role institutions_staff'))
+        const states = await tx.execute<{
+          id: string
+          status: string
+          profile_id: string | null
+        }>(sql`
+          select id,status,profile_id from institutions.enrollments where id in (${inscricaoA},${inscricaoB})`)
+        expect(states.find((row) => row.id === inscricaoA)).toMatchObject({
+          status: 'aguardando_crianca',
+          profile_id: null,
+        })
+        expect(states.find((row) => row.id === inscricaoB)).toMatchObject({
+          status: 'confirmada',
+          profile_id: PERFIL_SEMENTE_B,
+        })
+        const authority = await tx.execute<{ entity_id: string; state: string }>(
+          sql`select entity_id,state from institutions.identity_intents`,
+        )
+        expect(authority.find((row) => row.entity_id === inscricaoA)?.state).toBe('ended')
+        expect(authority.find((row) => row.entity_id === inscricaoB)?.state).toBe('active')
+        const history = await tx.execute<{
+          enrollment_id: string
+          profile_id: string | null
+          text: string
+        }>(sql`
+          select enrollment_id,profile_id,text from institutions.enrollment_authorization_decisions`)
+        expect(history.find((row) => row.enrollment_id === inscricaoA)).toMatchObject({
+          profile_id: null,
+          text: oldText,
+        })
+        expect(history.find((row) => row.enrollment_id === inscricaoB)).toMatchObject({
+          profile_id: PERFIL_SEMENTE_B,
+          text: validText,
+        })
+        checked = true
+        throw new Error('ROLLBACK_REVIEW_008')
+      })
+    } catch (error) {
+      if (!(error instanceof Error) || error.message !== 'ROLLBACK_REVIEW_008') throw error
+    }
+    expect(checked).toBe(true)
   })
 })

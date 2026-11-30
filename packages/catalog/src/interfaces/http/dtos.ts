@@ -69,6 +69,7 @@ const MemberPromotionFields = {
   imageUrl: t.Optional(t.String({ maxLength: 2000, pattern: '^https?://' })),
 }
 const OfferContentSchema = t.Object({
+  commerceModel: t.Optional(t.Literal('family_v2')),
   checkoutTerms: t.Optional(
     t.Object({
       url: t.String({ maxLength: 2000, pattern: '^https?://' }),

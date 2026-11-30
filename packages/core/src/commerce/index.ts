@@ -100,7 +100,7 @@ export const CommerceOriginSchema = z.discriminatedUnion('kind', [
     offerRef,
     changeId: z.uuid().optional(),
   }),
-  // O perfil extra (lote 15): a VAGA numerada (perfis extras ativos + 1, do `plan-options`). Duas
+  // O perfil extra (lote 15): a VAGA livre durável, resolvida pela fonte financeira no `plan-options`. Duas
   // abas na mesma vaga dividem a reivindicação e o checkout; aba velha recebe
   // `EXTRA_PROFILE_SLOT_TAKEN`. A oferta é sempre `perfil-extra-mensal`. Chave no funil:
   // `extra-profile:<slot>`.

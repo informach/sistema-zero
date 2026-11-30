@@ -25,6 +25,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import { profiles as profileRows } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -121,7 +122,13 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
     return {
       issuer,
       tokens,
-      service: new StudyAccessService(repository, profiles, users, tokens),
+      service: new StudyAccessService(
+        repository,
+        profiles,
+        users,
+        tokens,
+        new DrizzleGuardianAuthorizationRepository(conn.db),
+      ),
       refresh: new RefreshService(
         users,
         refreshTokens,
@@ -480,7 +487,7 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
       (error: unknown) => error,
     )
 
-  test('reautorizar o mesmo perfil conserva id e criação; a sessão encerrada não volta', async () => {
+  test('reautorizar depois de encerrar conserva o histórico e não reabre a sessão antiga', async () => {
     const first = await grant()
     const { service, issuer, refresh } = services()
     const session = await service.enter({ deviceToken, profileId: andre.id })
@@ -490,8 +497,10 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
       where id = ${(decodeJwt(session.tokens.accessToken).kids as { sessionId: string }).sessionId}`
     expect(family?.revoked_at).not.toBeNull()
     const again = await grant()
-    expect(again.id).toBe(first.id)
-    expect(again.createdAt).toEqual(first.createdAt)
+    expect(again.id).not.toBe(first.id)
+    const ended = await repository.findGrant(first.id)
+    expect(ended?.createdAt).toEqual(first.createdAt)
+    expect(ended?.revokedAt).toBeInstanceOf(Date)
     expect(again.revokedAt).toBeNull()
     expect(await issuer.verifyAccessToken(session.tokens.accessToken)).toBeNull()
     expect(

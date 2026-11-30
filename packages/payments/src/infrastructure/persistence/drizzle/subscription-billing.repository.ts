@@ -1,6 +1,8 @@
 import { readBillingPeriod } from '@sistemazero/core/billing'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { and, desc, eq, inArray, or, sql } from 'drizzle-orm'
+import { readPlanChangeCredit } from '../../../domain/payment/plan-change-credit'
+import { readRefundOperation } from '../../../domain/payment/refund-operation'
 import { ValidationError } from '../../../domain/shared/errors'
 import {
   emptySubscriptionBilling,
@@ -75,6 +77,7 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
         access: payments.cycleAccess,
         // Lote 15: a cobrança desse ciclo (o valor PAGO entra no crédito da troca de plano).
         paymentId: payments.id,
+        metadata: payments.metadata,
         amountInCents: payments.amountInCents,
         paidAt: payments.paidAt,
       })
@@ -99,6 +102,10 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
     for (const row of paid) {
       const view = row.subscriptionId ? result.get(row.subscriptionId) : null
       if (view && row.access?.kind === 'VERIFIED_PERIOD') {
+        const refund = readRefundOperation(row.metadata.refundOperation)
+        const credit = readPlanChangeCredit(row.metadata.planChangeCredit)
+        view.fundingBusy =
+          (!!refund && refund.state !== 'REJECTED') || (!!credit && credit.state !== 'RELEASED')
         view.paidPeriod = readBillingPeriod(row.access.period)
         view.paidCycle = {
           paymentId: row.paymentId,

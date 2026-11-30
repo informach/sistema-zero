@@ -13,6 +13,8 @@ import type { SearchProfilesService } from '../../application/admin/search-profi
 import type { SetUserPasswordService } from '../../application/admin/set-password/set-user-password.service'
 import type { UpdateUserService } from '../../application/admin/update-user/update-user.service'
 import type { BrowserSessionService } from '../../application/browser/browser-session.service'
+import type { ConsentService } from '../../application/consents/consent.service'
+import type { ConsentPolicyService } from '../../application/consents/consent-policy.service'
 import type { DesktopSessionService } from '../../application/desktop/desktop-session.service'
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
@@ -21,6 +23,8 @@ import type { ChangeImpersonationModeService } from '../../application/impersona
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
+import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
+import type { ReadGuardianAuthorizationService } from '../../application/internal/read-guardian-authorization.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -44,10 +48,14 @@ import type { Env } from '../../infrastructure/config/env'
 import { buildErrorResponse } from './error-handler'
 import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
+import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
+import { consentPoliciesRoutes } from './routes/consent-policies.routes'
+import { consentStateRoutes } from './routes/consent-state.routes'
 import { desktopRoutes } from './routes/desktop.routes'
+import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
@@ -58,6 +66,10 @@ import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  consentPolicies?: ConsentPolicyService
+  consents?: ConsentService
+  readGuardianAuthorization?: ReadGuardianAuthorizationService
+  readAccessIdentity: ReadAccessIdentityService
   staffOperations?: StaffOperationsService
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
@@ -235,6 +247,36 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      deps.consentPolicies
+        ? consentPoliciesRoutes({
+            service: deps.consentPolicies,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.consents
+        ? consentStateRoutes({
+            service: deps.consents,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      deps.readGuardianAuthorization
+        ? guardianAuthorizationRoutes({
+            service: deps.readGuardianAuthorization,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+          })
+        : new Elysia(),
+    )
+    .use(
+      accessIdentityRoutes({
+        service: deps.readAccessIdentity,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
     .use(
       adminRoutes({
         listUsers: deps.listUsers,

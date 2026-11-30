@@ -1,5 +1,69 @@
 # CLAUDE.md — @sistemazero/members
 
+
+## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0184`)
+
+Pedido da dona: o certificado precisa ser aceito para abater horas (faculdade, trabalho). Régua e
+textos no core (`@sistemazero/core/course/certificate`).
+- **Curso:** `courses.workload_hours smallint NOT NULL DEFAULT 1` + CHECK 1..200 (`Course.workloadHours`,
+  `CourseFields.workloadHours`, DTO `workloadHours` inteiro 1..200 ou `null`). Mesma régua do
+  `videoBeforeActivity`: create sem o campo = 1; PATCH sem o campo (ou `null`) PRESERVA; o serviço
+  recusa fora da faixa (`assertWorkloadHours`, 400). `updateCourse().set`, `createCourse`, `cloneCourseTree`
+  e o `PublicationSourceSchema` (`default(1)`) levam a coluna.
+- **Certificado:** `certificates_issued.workload_hours smallint NULL` + CHECK. Emissão nova grava a do
+  curso (`insertCertificate`). NULL = certificado de antes do campo: as leituras do
+  `DrizzleCertificateRepository` fazem `left join courses` e devolvem a carga ATUAL do curso (decisão
+  da dona: os antigos também passam a mostrar). `CertificateRecord.workloadHours` é o valor resolvido;
+  o falso em memória imita o join pela função do construtor (ligada em `tests/helpers.ts`).
+- **Assinaturas:** `CertificateSignature.role?: 'company' | 'instructor'` e `credentials?` (até 2 linhas,
+  200 caracteres; `assertBlockCoherent` recusa 3 linhas). Declarados no `CertificateSignatureSchema` (sem
+  isso o Elysia descartaria). Sem `role` = só o nome, como sempre.
+- **Validação pública:** `CertificateValidationView.workloadHours` e `instructor: {name, credentials[]} | null`,
+  lido da config VIVA do bloco de certificado do curso (`CourseRepository.findPublishedCertificateBlock`,
+  a primeira aula publicada com o bloco), pela assinatura com `role: 'instructor'`. Views do aluno e do
+  Admin (`CertificateView`, `MemberCertificateView`) ganharam `workloadHours`.
+- Testes: `tests/integration/course-workload.test.ts`, o fim de `tests/integration/certificate.test.ts`,
+  `tests/integration/certificate-manifest-import.test.ts` (papel e formação até a publicação) e, no
+  Postgres, `tests/db/journey-readiness.test.ts` ("a carga horária passa pelo SQL"). DDLs à mão de
+  `tests/db/*` ganharam `workload_hours`.
+
+## Fase 1: janela da autoridade parental na persistência (em integração)
+
+O serviço conserva `validUntil` e a versão retornada pelo Auth até a escrita dos controles.
+`DrizzleParentControlsRepository` usa o mesmo relógio da aplicação, uma transação local,
+lock_timeout limitado pela janela, advisory lock por perfil e lock da linha. Verifica o prazo
+depois dos locks e depois do UPSERT, antes da confirmação. Expiração ou timeout não conserva
+escrita parcial nem muda updatedBy. Nenhuma HTTP roda sob lock. Leituras parentais de controles
+e uso revalidam o prazo antes de devolver dados. O erro de domínio fica em
+`domain/parent-controls/errors.ts`; o HTTP responde indisponibilidade.
+
+O corte depende da implantação prévia de `/auth/internal/guardian-authorization` na staging.
+Não publicar o consumidor antes dessa prova. Migração183 e os arquivos desse corte ainda estão
+em integração no checkout de fase1; a presença deste texto não declara rollout concluído.
+
+## Fase 1: concessões positivas em sombra (30/11/2026, em integração)
+
+P1-03 acrescenta `access_grant_sources`, `access_grants`, `profile_allocations`,
+`access_rights_operations` e `access_decision_audit` (migrations geradas 181/182).
+`DrizzleAccessRightsRepository` recebe somente comandos internos já autorizados pelo
+caso de uso. Ordem das travas: operação, depois fonte. Revisão substitui o conjunto
+explícito completo, inclusive direitos restantes do período; não presume renovação.
+Grant antigo e alocação encerrada têm IDs terminais. Mesma operação/payload repete o
+recibo; payload diferente conflita. Família financeira não concede acesso sem alocação.
+Capacidade é serializada por fonte; redução não expulsa perfis silenciosamente.
+
+Revogação encerra todos os grants e alocações na mesma transação. Se o evento antecede
+uma alocação concorrente, esta termina com intervalo vazio no seu início; o instante
+original permanece na fonte. Esse intervalo vazio não comprova cobertura para 30/90 dias.
+O CHECK de capacidade familiar/institucional exige valor não nulo explicitamente.
+
+`AccessDecisionService` consulta identidade por ação no Auth, política parental/pedagógica
+e evidência atual; registra a decisão. Indisponibilidade não vira falta de plano nem
+autorização pelo SKU. Auditoria indisponível impede resposta autorizadora. Sem registro
+público/DI nem cutover ainda: `familyTier` continua em uso até resolver conteúdo,
+política, migração/comparação em sombra e a integração dos guards. A continuidade pura
+30/90 ainda depende de recibos persistidos, dono do conteúdo e worker.
+
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e
@@ -4136,3 +4200,11 @@ e a identidade; gratuita exige compra paga e identidade confiável. A migration 
 Ver `docs/operations/arquipelago-galeria-unica.md` antes do corte: pausar e drenar compras
 NOS DOIS destinos, adotar, conferir e só depois reabrir. Testes de banco em
 `tests/db/arquipelago-inventory.test.ts`, somente URL local `kids_journey_*`.
+
+## Fase1: controles parentais com autorização atual (em integração)
+
+`ParentControlsService` consulta `/auth/internal/guardian-authorization` em toda leitura/gravação parental. `manage_consents` permite administrar preferências; uso diário exige `read_progress`. O SID parental é obrigatório; papel da equipe, suporte, matrícula antiga e pagador não substituem guarda. Falha/recibo expirado ou fora do usuário/SID/perfil/permissão responde indisponibilidade, sem fallback. IDs são canônicos antes de consultar, conferir ou persistir.
+
+`parent_controls` pertence ao perfil, sem proprietário financeiro. A migration183 apenas torna a coluna histórica account_id opcional durante a transição; novas gravações não a preenchem nem a mudam. A purga não seleciona controles por esse campo. updated_by identifica o autor de cada alteração. As chaves são preferências operacionais, **não são aceite nem revogação de consentimento**: profile_consent_decisions no Auth continua a fonte canônica, com negativas vigentes e retirada pelo próprio autor. Uma chave ligada não pode substituir a consulta da finalidade na política de execução P1-03, ainda em construção. Não liberar convites/novas ofertas antes dessa integração.
+
+Qualificação local do recorte: unidade7/23, transporte4/13, HTTP12/40, uso8/29, migraçãoSQL4/10, regressão de concessões com migração18312/47 e access-check13/36+5/8. Tipos globais/build/E2E continuam no GitHub. Publicar o consumidor apenas depois de comprovar a API Auth aditiva implantada; o rollout coordenado existente inicia Members antes de Auth. Não altera essa ordem nem equivale a concluir P1-02/03/18.

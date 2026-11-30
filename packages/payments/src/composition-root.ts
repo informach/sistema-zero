@@ -1,6 +1,7 @@
 import { CancelSubscriptionService } from './application/cancel-subscription/cancel-subscription.service'
 import { CreateSubscriptionService } from './application/create-subscription/create-subscription.service'
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
+import { PlanChangeCreditService } from './application/create-subscription/plan-change-credit.service'
 import { registerPaymentEventHandlers } from './application/event-handlers/payment-event-handlers'
 import { GetAdminPaymentService } from './application/get-admin-payment/get-admin-payment.service'
 import { GetAdminSubscriptionService } from './application/get-admin-subscription/get-admin-subscription.service'
@@ -75,6 +76,7 @@ import { FirstChargeSetupWorker } from './infrastructure/workers/first-charge-se
 import { ReconciliationWorker } from './infrastructure/workers/reconciliation-worker'
 import { RecoveryAdmissionWorker } from './infrastructure/workers/recovery-admission-worker'
 import { RecoveryCaseWorker } from './infrastructure/workers/recovery-case-worker'
+import { RefundReconciliationWorker } from './infrastructure/workers/refund-reconciliation-worker'
 import { SubscriptionCancellationWorker } from './infrastructure/workers/subscription-cancellation-worker'
 import { SubscriptionReconciliationWorker } from './infrastructure/workers/subscription-reconciliation-worker'
 import { WebhookDeliveryWorker } from './infrastructure/workers/webhook-delivery-worker'
@@ -413,7 +415,22 @@ export function createApplication(env: Env): Application {
   const getDailyPaymentsStats = new GetDailyPaymentsStatsService(paymentsAdminRead)
   const getSubscriptionStats = new GetSubscriptionStatsService(subscriptionsAdminRead)
   const getPaymentsOps = new GetPaymentsOpsService(paymentsAdminRead)
-  const refundPayment = new RefundPaymentService(payments, gateway, logger)
+  const refundPayment = new RefundPaymentService(
+    payments,
+    gateway,
+    logger,
+    undefined,
+    new PlanChangeCreditService(payments, subscriptions, gateway),
+  )
+  const refundReconciliationWorker = new RefundReconciliationWorker(
+    payments,
+    refundPayment,
+    logger,
+    {
+      intervalMs: env.RECONCILE_INTERVAL_MS,
+      batchSize: env.RECONCILE_BATCH_SIZE,
+    },
+  )
 
   // "Minhas compras" (self-service do comprador — app community). Leitura escopada
   // pelo e-mail das claims (X-Auth-User-Email injetado pelo gateway).
@@ -522,6 +539,7 @@ export function createApplication(env: Env): Application {
       await recoveryPolicies.initialize(new Date())
       outboxPoller.start()
       reconciliationWorker.start()
+      refundReconciliationWorker.start()
       subscriptionReconciliationWorker.start()
       firstChargeSetupWorker.start()
       subscriptionCancellationWorker.start()
@@ -625,6 +643,7 @@ export function createApplication(env: Env): Application {
       await Promise.all([
         chargeWorker.stop(),
         reconciliationWorker.stop(),
+        refundReconciliationWorker.stop(),
         subscriptionReconciliationWorker.stop(),
         firstChargeSetupWorker.stop(),
         subscriptionCancellationWorker.stop(),

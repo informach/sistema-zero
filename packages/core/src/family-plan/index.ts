@@ -56,6 +56,17 @@ export const PLAN_CHANGE_EXPIRES_AFTER_DAYS = 30
 /** A oferta do perfil extra (seed do catálogo do lote 13), a única que a origem `extra-profile` aceita. */
 export const EXTRA_PROFILE_OFFER_SLUG = 'perfil-extra-mensal'
 
+/** Crédito legado de troca: a captura e o destino ficam vinculados pelo Payments antes do efeito. */
+export interface PlanChangeCreditInput {
+  sourcePaymentId: string
+  changeId: string
+  accountId: string
+  targetLeadId: string
+  /** E-mail da conta autenticada, nunca do contato editável de cobrança. */
+  accountEmail: string
+  creditCents: number
+}
+
 /** A oferta é do perfil extra? Pelo SKU do produto da oferta (`perfil-extra`). */
 export function isExtraProfileOffer(offer: { product: { sku: string } }): boolean {
   return offer.product.sku === EXTRA_PROFILE_PRODUCT_SKU

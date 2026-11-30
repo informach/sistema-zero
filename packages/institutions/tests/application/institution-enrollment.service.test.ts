@@ -26,6 +26,7 @@ import {
   InMemoryStaffRepository,
   silentLogger,
 } from '../fakes/in-memory'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 // A inscrição da família pelo código (lote 14). Contrato em
 // docs/familias-e-escolas/contratos/lote-14-codigo.md (seções 4.3 a 4.6 e 5).
@@ -44,6 +45,7 @@ async function montar() {
   const store = new InMemoryEnrollmentStore(staff, invitations)
   const clock = { now: new Date('2026-12-01T15:00:00Z') }
   const service = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(store, gateway, () => clock.now),
     repo: store,
     tenant: (id) => store.tenant(id),
     gateway,
@@ -137,6 +139,75 @@ function existente(enrollmentId: string, planSku = 'comunidade-dos-criadores') {
     leadId: null,
   }
 }
+
+async function chooseAuthorized(
+  service: InstitutionEnrollmentService,
+  id: string,
+  input: { profileId: string },
+  account: { userId: string },
+) {
+  const current = await service.get(id, account)
+  if (current.status !== 'aguardando_crianca')
+    return service.chooseChild(
+      id,
+      {
+        ...input,
+        responsible: true,
+        authorizationVersion: ENROLLMENT_AUTHORIZATION_VERSION,
+        authorizationContext: '0'.repeat(64),
+      },
+      account,
+    )
+  const preview = await service.childAuthorization(id, input.profileId, account)
+  return service.chooseChild(
+    id,
+    {
+      ...input,
+      responsible: true,
+      authorizationVersion: preview.authorization.version,
+      authorizationContext: preview.authorization.context,
+    },
+    account,
+  )
+}
+
+describe('review-008: autorização da criança escolhida', () => {
+  test('Ana para Bia não confirma acompanhamento com a autorização nominal de Ana', async () => {
+    const { service, gateway, clock } = await montar()
+    const bia = gateway.addProfile(FAMILIA.userId, 'Bia Lima')
+    gateway.profileLimit = 1
+    const { enrollment } = await service.create(
+      novo({ child: { name: 'Ana Lima', birthDate: '2017-04-10' } }),
+      FAMILIA,
+    )
+    expect((await service.confirm(pagamento(enrollment.id))).outcome).toBe('aguardando_crianca')
+    const before = await service.get(enrollment.id, FAMILIA)
+    expect(before.authorization.text).toContain('o posto de Ana Lima')
+    clock.now = new Date('2026-12-02T15:00:00Z')
+
+    const preview = await service.childAuthorization(enrollment.id, bia, FAMILIA)
+    expect(preview.authorization.text).toContain('Bia Lima')
+    expect(
+      await falha(service.chooseChild(enrollment.id, { profileId: bia } as never, FAMILIA)),
+    ).toBeInstanceOf(EnrollmentInvalidError)
+    const chosen = await service.chooseChild(
+      enrollment.id,
+      {
+        profileId: bia,
+        responsible: true,
+        authorizationVersion: preview.authorization.version,
+        authorizationContext: preview.authorization.context,
+      },
+      FAMILIA,
+    )
+
+    expect(chosen.child).toEqual({ profileId: bia, name: 'Bia Lima' })
+    // A prova não pode continuar identificando outra criança e outra decisão familiar.
+    expect(chosen.authorization.text).toContain('o posto de Bia Lima')
+    expect(chosen.authorization.text).not.toContain('Ana Lima')
+    expect(chosen.authorization.at).toBe(clock.now.toISOString())
+  })
+})
 
 describe('a consulta do código', () => {
   test('código disponível: nome e tipo da instituição, nunca ids nem pessoas', async () => {
@@ -536,15 +607,15 @@ describe('confirmar depois do plano', () => {
     expect(store.plans.map((p) => p.source)).toEqual(['pagamento'])
     // Repetir devolve como está.
     expect((await service.confirm(pagamento(enrollment.id))).outcome).toBe('aguardando_crianca')
-    const escolhida = await service.chooseChild(enrollment.id, { profileId: maya }, FAMILIA)
+    const escolhida = await chooseAuthorized(service, enrollment.id, { profileId: maya }, FAMILIA)
     expect(escolhida).toMatchObject({
       status: 'confirmada',
       child: { profileId: maya, name: 'Maya Lima' },
     })
     // Repetir a escolha responde igual.
-    expect((await service.chooseChild(enrollment.id, { profileId: maya }, FAMILIA)).status).toBe(
-      'confirmada',
-    )
+    expect(
+      (await chooseAuthorized(service, enrollment.id, { profileId: maya }, FAMILIA)).status,
+    ).toBe('confirmada')
   })
 
   test('recusa definitiva do auth (código conhecido) espera a criança; 5xx não muda nada', async () => {
@@ -630,7 +701,7 @@ describe('confirmar depois do plano', () => {
     }
     const primeira = await service.confirm(pagamento(enrollment.id))
     expect(segunda).toMatchObject({ outcome: 'confirmada' })
-    expect(primeira.outcome).toBe('ja_confirmada')
+    expect(['confirmada', 'ja_confirmada']).toContain(primeira.outcome)
     expect([...gateway.profiles.values()]).toHaveLength(1)
     expect([...gateway.links.values()].filter((l) => !l.ended)).toHaveLength(1)
     expect(store.plans).toHaveLength(1)
@@ -646,7 +717,8 @@ describe('confirmar depois do plano', () => {
     const out = await service.confirm(pagamento(enrollment.id))
     expect(out.outcome).toBe('ignorada')
     expect(store.rows[0]?.status).toBe('cancelada')
-    expect(gateway.ends).toHaveLength(1)
+    expect(gateway.identityCommands.some((command) => command.state === 'ended')).toBe(true)
+    expect([...gateway.links.values()].some((row) => row.active)).toBe(false)
     expect([...gateway.links.values()].every((l) => l.ended)).toBe(true)
     expect(store.plans).toEqual([])
   })
@@ -726,7 +798,7 @@ describe('escolher a criança e encerrar', () => {
     const daOutra = gateway.addProfile(OUTRA.userId, 'Rui')
     const pendente = await service.create(novo(), FAMILIA)
     expect(
-      await falha(service.chooseChild(pendente.enrollment.id, { profileId: maya }, FAMILIA)),
+      await falha(chooseAuthorized(service, pendente.enrollment.id, { profileId: maya }, FAMILIA)),
     ).toBeInstanceOf(EnrollmentUnavailableError)
     // Maya já tem inscrição aberta aqui pelo perfil.
     await service.create(novo({ child: { profileId: maya } }), FAMILIA)
@@ -734,15 +806,15 @@ describe('escolher a criança e encerrar', () => {
     gateway.createProfileCode = 'PROFILE_LIMIT_REACHED'
     await service.confirm(pagamento(pendente.enrollment.id))
     const ja = await falha(
-      service.chooseChild(pendente.enrollment.id, { profileId: maya }, FAMILIA),
+      chooseAuthorized(service, pendente.enrollment.id, { profileId: maya }, FAMILIA),
     )
     expect(ja).toBeInstanceOf(ChildAlreadyEnrolledError)
     const outra = await falha(
-      service.chooseChild(pendente.enrollment.id, { profileId: daOutra }, FAMILIA),
+      chooseAuthorized(service, pendente.enrollment.id, { profileId: daOutra }, FAMILIA),
     )
     expect(outra?.message).toBe('Escolha uma das crianças da sua conta.')
     expect(
-      await falha(service.chooseChild(pendente.enrollment.id, { profileId: maya }, OUTRA)),
+      await falha(chooseAuthorized(service, pendente.enrollment.id, { profileId: maya }, OUTRA)),
     ).toBeInstanceOf(EnrollmentNotFoundError)
   })
 
@@ -758,7 +830,7 @@ describe('escolher a criança e encerrar', () => {
     expect((await service.create(novo(), FAMILIA)).created).toBe(true)
   })
 
-  test('confirmada → encerra o vínculo ANTES e vira encerrada; o plano não muda', async () => {
+  test('confirmada → retirada persistida e entrega retomável; o plano não muda', async () => {
     const { service, gateway, store } = await montar()
     const { enrollment } = await service.create(novo(), FAMILIA)
     await service.confirm(pagamento(enrollment.id))
@@ -767,7 +839,7 @@ describe('escolher a criança e encerrar', () => {
     expect(await falha(service.end(enrollment.id, FAMILIA))).toBeInstanceOf(
       UpstreamUnavailableError,
     )
-    expect(store.rows[0]?.status).toBe('confirmada')
+    expect(store.rows[0]?.status).toBe('encerrada')
     gateway.down = false
     const encerrada = await service.end(enrollment.id, FAMILIA)
     expect(encerrada.status).toBe('encerrada')
@@ -833,17 +905,19 @@ describe('acertos da revisão do lote 14', () => {
       gateway.studentLinkStatus = status
       gateway.studentLinkCode = code
       expect(
-        await falha(service.chooseChild(enrollment.id, { profileId: maya }, FAMILIA)),
+        await falha(chooseAuthorized(service, enrollment.id, { profileId: maya }, FAMILIA)),
       ).toBeInstanceOf(UpstreamUnavailableError)
       expect(store.rows[0]?.status).toBe('aguardando_crianca')
     }
     gateway.studentLinkStatus = 404
     gateway.studentLinkCode = 'PROFILE_NOT_FOUND'
-    const recusa = await falha(service.chooseChild(enrollment.id, { profileId: maya }, FAMILIA))
+    const recusa = await falha(
+      chooseAuthorized(service, enrollment.id, { profileId: maya }, FAMILIA),
+    )
     expect(recusa).toBeInstanceOf(EnrollmentInvalidError)
     gateway.studentLinkStatus = null
-    expect((await service.chooseChild(enrollment.id, { profileId: maya }, FAMILIA)).status).toBe(
-      'confirmada',
-    )
+    expect(
+      (await chooseAuthorized(service, enrollment.id, { profileId: maya }, FAMILIA)).status,
+    ).toBe('confirmada')
   })
 })

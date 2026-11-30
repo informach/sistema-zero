@@ -1,0 +1,125 @@
+import { describe, expect, test } from 'bun:test'
+import { createHash, randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { calculateSchedulePrice } from '@sistemazero/core/family-commerce'
+import {
+  buildFamilyPriceDrafts,
+  familyPricingSource,
+  simulateFamilyPriceDrafts,
+} from '../src/domain/pricing/pricing-table'
+
+const now = '2026-11-29T12:00:00.000Z'
+function drafts() {
+  return buildFamilyPriceDrafts({
+    scheduleIdForCode: () => randomUUID(),
+    version: 1,
+    validFrom: now,
+  })
+}
+
+describe('fonte comercial familiar do catálogo', () => {
+  test('artefato de runtime identifica o hash real e não leva custos para o read-model', () => {
+    const source = familyPricingSource()
+    const raw = readFileSync(resolve(import.meta.dir, '../../..', source.sourcePath))
+    expect(createHash('sha256').update(raw).digest('hex')).toBe(source.sourceSha256)
+    expect(source.publicationState).toBe('hypothesis')
+    expect('cost_assumptions' in source.prices).toBe(false)
+  })
+
+  test('anual direto é avulso, cobre dois perfis e inclui jogo/criação; mensal é assinatura', () => {
+    const all = drafts()
+    const annual = all.find((offer) => offer.code === 'familia-completa-12-meses-v1')
+    const monthly = all.find((offer) => offer.code === 'familia-completa-mensal-v1')
+    if (!annual || !monthly) throw new Error('Ofertas familiares ausentes.')
+    expect(annual.pricingMode).toBe('one_time')
+    expect(annual.billingIntervalMonths).toBeNull()
+    expect(annual.accessPolicy).toEqual({ mode: 'fixed', months: 12 })
+    expect(annual.benefits).toMatchObject({
+      familyProfileCapacity: 2,
+      libraryProfileCapacity: 0,
+      game: true,
+      globalCommunity: true,
+      freeTools: true,
+      library: null,
+    })
+    expect(
+      calculateSchedulePrice(annual.schedule, {
+        qualifyingQuantity: 1,
+        billableQuantity: 1,
+        asOf: now,
+      }).grossCents,
+    ).toBe(97000)
+    expect(monthly.pricingMode).toBe('subscription')
+    expect(monthly.billingIntervalMonths).toBe(1)
+    expect(monthly.schedule.bands[0]?.unitPriceCents).toBe(9700)
+  })
+
+  test('biblioteca cobre seu acervo dinâmico sem ampliar a capacidade do plano familiar', () => {
+    const libraries = drafts().filter((offer) => offer.benefits.library !== null)
+    expect(libraries).toHaveLength(4)
+    for (const library of libraries) {
+      expect(library.benefits.libraryProfileCapacity).toBe(2)
+      expect(library.benefits.familyProfileCapacity).toBe(0)
+      expect(library.benefits.additionalProfileCapacity).toBe(0)
+      expect(library.benefits.includesNewLibraryPublications).toBe(true)
+      expect(library.benefits.game).toBe(false)
+      expect(library.benefits.globalCommunity).toBe(false)
+      expect(library.benefits.freeTools).toBe(false)
+    }
+  })
+
+  test('alterar parâmetro move rascunho e cálculo da mesma tabela sem converter preço antigo', () => {
+    const original = drafts()
+    const changed = familyPricingSource()
+    changed.prices.family_complete.annual_cents = 123456
+    const updated = simulateFamilyPriceDrafts(changed, {
+      scheduleIdForCode: () => randomUUID(),
+      version: 2,
+      validFrom: now,
+    })
+    const annual = updated.find((offer) => offer.code === 'familia-completa-12-meses-v1')
+    if (!annual) throw new Error('Anual ausente.')
+    expect(annual.schedule.version).toBe(2)
+    expect(annual.approvalState).toBe('simulation')
+    expect(annual.provenance.kind).toBe('simulation')
+    expect('sourceSha256' in annual.provenance).toBe(false)
+    expect(
+      calculateSchedulePrice(annual.schedule, {
+        qualifyingQuantity: 1,
+        billableQuantity: 1,
+        asOf: now,
+      }).grossCents,
+    ).toBe(123456)
+    expect(
+      original.find((offer) => offer.code === annual.code)?.schedule.bands[0]?.unitPriceCents,
+    ).toBe(97000)
+  })
+
+  test('rascunhos não publicam hipóteses, preservam extra e recusam identidades repetidas', () => {
+    const all = drafts()
+    expect(all).toHaveLength(13)
+    expect(
+      all.every(
+        (offer) => offer.approvalState === 'hypothesis' && offer.publicationState === 'draft',
+      ),
+    ).toBe(true)
+    expect(
+      all
+        .filter((offer) => offer.benefits.additionalProfileCapacity === 1)
+        .map((offer) => offer.schedule.bands[0]?.unitPriceCents),
+    ).toEqual([3990, 23940, 47880])
+    const annual = all.find((offer) => offer.code === 'familia-completa-12-meses-v1')
+    if (!annual) throw new Error('Anual ausente.')
+    expect(Reflect.set(annual.schedule, 'version', 99)).toBe(false)
+    expect(Reflect.set(annual.benefits, 'game', false)).toBe(false)
+    const repeated = randomUUID()
+    expect(() =>
+      buildFamilyPriceDrafts({
+        scheduleIdForCode: () => repeated,
+        version: 1,
+        validFrom: now,
+      }),
+    ).toThrow('identidade distinta')
+  })
+})

@@ -1,3 +1,9 @@
+import {
+  DEFAULT_WORKLOAD_HOURS,
+  isWorkloadHours,
+  MAX_WORKLOAD_HOURS,
+  signatureCredentialsIssue,
+} from '@sistemazero/core/course/certificate'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { journeySlotsForTier } from '@sistemazero/core/journey'
@@ -191,6 +197,7 @@ export class CourseAdminService {
       audience: fields.audience ?? 'adult',
       sequentialLock: fields.sequentialLock ?? true,
       videoBeforeActivity: fields.videoBeforeActivity ?? false,
+      workloadHours: fields.workloadHours ?? DEFAULT_WORKLOAD_HOURS,
       level: fields.level ?? 'iniciante',
       track: fields.track ?? '2d',
       careerSlot: fields.careerSlot ?? null,
@@ -201,6 +208,7 @@ export class CourseAdminService {
     assertLiveOffJourney(normalized)
     assertParentsOffJourney(normalized)
     assertJourneySlot(normalized)
+    assertWorkloadHours(normalized.workloadHours)
     return toCourseView(await this.content.createCourse(normalized))
   }
 
@@ -244,7 +252,7 @@ export class CourseAdminService {
     // `audience` AUSENTE preserva a atual (≠ do salesPageUrl, que limpa): um
     // PATCH de build antigo do admin sem o campo não rebaixa curso kids → adult.
     // `sequentialLock` AUSENTE também PRESERVA a atual (mesma régua do audience).
-    // `videoBeforeActivity` AUSENTE idem.
+    // `videoBeforeActivity` AUSENTE idem. `workloadHours` AUSENTE idem.
     // `level` AUSENTE idem (build antigo do admin sem o campo não rebaixa a dificuldade).
     // `track` AUSENTE idem (build antigo sem o eixo 2D/3D não re-tagueia o curso).
     const {
@@ -254,6 +262,7 @@ export class CourseAdminService {
       audience,
       sequentialLock,
       videoBeforeActivity,
+      workloadHours,
       level,
       track,
       careerSlot,
@@ -291,6 +300,7 @@ export class CourseAdminService {
       audience: audience ?? existing.audience,
       sequentialLock: sequentialLock ?? existing.sequentialLock,
       videoBeforeActivity: videoBeforeActivity ?? existing.videoBeforeActivity,
+      workloadHours: workloadHours ?? existing.workloadHours,
       level: level ?? existing.level,
       track: track ?? existing.track,
       careerSlot: careerSlot === undefined ? existing.careerSlot : careerSlot,
@@ -321,6 +331,7 @@ export class CourseAdminService {
     assertLiveOffJourney(merged)
     assertParentsOffJourney(merged)
     assertJourneySlot(merged)
+    assertWorkloadHours(merged.workloadHours)
     // Curso-base kids (slot 1) publicado exige uma aula PUBLICADA com bloco de Estúdio
     // de vitrine — sem ela o aluno nunca qualifica o slot e a etapa trava (armadilha do
     // fail-open). Guard SÓ NA TRANSIÇÃO para o estado-armadilha: um curso que JÁ está
@@ -355,6 +366,14 @@ export class CourseAdminService {
  * CHECK `courses_journey_role_slot_check` exige papel), e as consultas da Jornada filtram o
  * curso ao vivo pela modalidade.
  */
+/** Carga horária do certificado: horas inteiras de 1 a 200 (padrão e mínimo 1). */
+function assertWorkloadHours(hours: number): void {
+  if (!isWorkloadHours(hours))
+    throw new InvalidContentCommandError(
+      `A carga horária é um número inteiro de horas, de 1 a ${MAX_WORKLOAD_HOURS}.`,
+    )
+}
+
 function assertLiveOffJourney(course: {
   modality: string
   careerSlot: number | null
@@ -681,6 +700,16 @@ export function assertBlockCoherent(
   content: LessonBlockContent,
   studioPolicy?: StudioAuthoringPolicy,
 ): void {
+  if (content.kind === 'certificate') {
+    // Formação e registro do ministrante: o PDF tem lugar para 2 linhas embaixo do nome.
+    for (const signature of content.signatures ?? []) {
+      const issue =
+        signature.credentials === undefined
+          ? null
+          : signatureCredentialsIssue(signature.credentials)
+      if (issue) throw new InvalidContentCommandError(issue)
+    }
+  }
   if ((content.kind === 'studio' || content.kind === 'pinta') && content.gallery !== undefined) {
     if (
       !isGalleryDeliveryConfig(content.gallery, content.kind) ||

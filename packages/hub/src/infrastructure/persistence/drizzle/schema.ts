@@ -315,6 +315,12 @@ export const comments = hub.table(
     threadId: uuid('thread_id')
       .notNull()
       .references(() => threads.id, { onDelete: 'cascade' }),
+    // Legado sem prova mantém NULL; nunca deduzir a origem histórica pelo canal atual do post.
+    originChannelId: uuid('origin_channel_id').references(() => channels.id, {
+      onDelete: 'set null',
+    }),
+    // Independente da moderação; SET NULL da origem nunca apaga esta cerca de deslocamento.
+    movedAt: timestamp('moved_at', { withTimezone: true }),
     authorId: uuid('author_id').notNull(),
     // Conta do responsável (snapshot no create) — chave de coorte p/ a recompensa do
     // Clube dada na APROVAÇÃO (ver `threads.author_account_id`). Nullable: legado.

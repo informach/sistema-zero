@@ -336,6 +336,8 @@ export class ThreadService {
     const comment = await this.threads.createComment({
       id: this.newId(),
       threadId,
+      expectedChannelId: channel.id,
+      allowLocked: actor.privileged,
       authorId: actor.userId,
       authorAccountId: actor.accountId,
       authorDisplayName: actor.displayName,
@@ -405,7 +407,8 @@ export class ThreadService {
       editedAt: this.clock(),
     }
     // O comentário foi carregado acima; falha aqui = conflito de versão (409), não 404.
-    if (!(await this.threads.updateComment(updated))) throw new ConcurrencyConflictError()
+    if (!(await this.threads.updateComment(updated, channel.id)))
+      throw new ConcurrencyConflictError()
     updated.version = expectedVersion + 1
     const attachments = await this.attachments.listByCommentIds([commentId])
     return toCommentView(

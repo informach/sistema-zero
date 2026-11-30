@@ -60,6 +60,7 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
+import type { IdentityIntentPayload } from '../../../domain/identity-sync'
 
 /** Lista do core como literais do SQL (os valores são ids fixos do core, sem aspas). */
 function sqlList(values: readonly string[]) {
@@ -796,6 +797,73 @@ export const assignmentResults = institutionsSchema.table(
   ],
 )
 
+/** A intenção existe ANTES da RPC; ack nunca substitui uma geração mais nova. */
+export const identityIntents = institutionsSchema.table(
+  'identity_intents',
+  {
+    sourceRef: varchar({ length: 160 }).primaryKey(),
+    institutionId: uuid()
+      .notNull()
+      .references(() => institutions.id),
+    entityKind: text({ enum: ['invitation', 'enrollment'] }).notNull(),
+    entityId: uuid().notNull(),
+    subjectId: uuid().notNull(),
+    subjectKind: text({ enum: ['account', 'profile'] }).notNull(),
+    institutionKind: text().$type<InstitutionKind>().notNull(),
+    role: text().$type<InstitutionStaffRole | 'aluno'>().notNull(),
+    grade: text().$type<InstitutionGrade>(),
+    version: integer().notNull(),
+    state: text({ enum: ['prepared', 'active', 'ended'] }).notNull(),
+    payload: jsonb().$type<IdentityIntentPayload>().notNull(),
+    acknowledgedVersion: integer().notNull().default(0),
+    linkId: uuid(),
+    attempts: integer().notNull().default(0),
+    lastStatus: integer(),
+    nextAttemptAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('identity_intents_pending_idx')
+      .on(t.nextAttemptAt)
+      .where(sql`${t.acknowledgedVersion} < ${t.version}`),
+    index('identity_intents_entity_idx').on(t.institutionId, t.entityKind, t.entityId),
+    uniqueIndex('identity_intents_open_entity_idx')
+      .on(t.entityKind, t.entityId)
+      .where(sql`${t.state} <> 'ended'`),
+    check(
+      'identity_intents_versions_ck',
+      sql`${t.version} > 0 and ${t.acknowledgedVersion} between 0 and ${t.version}`,
+    ),
+    check('identity_intents_state_ck', sql`${t.state} in ('prepared','active','ended')`),
+  ],
+)
+
+/** Decisões familiares: cada confirmação é nominal e append-only. */
+export const enrollmentAuthorizationDecisions = institutionsSchema.table(
+  'enrollment_authorization_decisions',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    institutionId: uuid().notNull(),
+    enrollmentId: uuid().notNull(),
+    profileId: uuid(),
+    actorId: uuid().notNull(),
+    version: varchar({ length: 64 }).notNull(),
+    text: text().notNull(),
+    decidedAt: timestamp({ withTimezone: true }).notNull(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.enrollmentId, t.institutionId],
+      foreignColumns: [enrollments.id, enrollments.institutionId],
+    }),
+    index('enrollment_authorization_decisions_enrollment_idx').on(
+      t.institutionId,
+      t.enrollmentId,
+      t.decidedAt,
+    ),
+  ],
+)
+
 export const schema = {
   institutions,
   institutionCodes,
@@ -809,4 +877,6 @@ export const schema = {
   assignments,
   assignmentRecipients,
   assignmentResults,
+  identityIntents,
+  enrollmentAuthorizationDecisions,
 }

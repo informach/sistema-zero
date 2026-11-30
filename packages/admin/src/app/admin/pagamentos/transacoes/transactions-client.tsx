@@ -78,7 +78,12 @@ function methodLabel(method: string): string {
 
 /** Estorno disponível só para Pix/cartão pagos (boleto não tem estorno programático). */
 function canRefund(p: PaymentRow): boolean {
-  return p.status === 'PAID' && (p.method === 'PIX' || p.method === 'CREDIT_CARD')
+  const operation = p.refundOperation
+  return (
+    p.status === 'PAID' &&
+    (p.method === 'PIX' || p.method === 'CREDIT_CARD') &&
+    (!operation || operation.state === 'REJECTED')
+  )
 }
 
 /** "DD/MM" curto p/ o fim da garantia (formatDate completo fica longo na linha). */
@@ -156,6 +161,8 @@ function TransactionsContent({
   const [selected, setSelected] = useState<PaymentRow | null>(null)
   const [confirmingRefund, setConfirmingRefund] = useState(false)
   const [refunding, setRefunding] = useState(false)
+  const [refundRequests, setRefundRequests] = useState<ReadonlySet<string>>(() => new Set())
+  const [refundCheckError, setRefundCheckError] = useState<string | null>(null)
   const [invoiceEntry, setInvoiceEntry] = useState<InvoiceLookupEntry>({
     paymentId: null,
     lookup: INVOICE_LOOKUP_LOADING,
@@ -233,27 +240,126 @@ function TransactionsContent({
     loadStats()
   }, [loadStats])
 
+  const refreshRefund = useCallback(
+    async (paymentId: string) => {
+      try {
+        const fresh = await apiGet<PaymentRow>(
+          `/api/payments/transactions/${encodeURIComponent(paymentId)}`,
+        )
+        if (fresh.id !== paymentId) throw new Error('A consulta devolveu outra venda.')
+        setSelected((current) =>
+          current?.id === paymentId && (current.version ?? -1) <= (fresh.version ?? -1)
+            ? { ...fresh, guarantee: fresh.guarantee ?? current.guarantee }
+            : current,
+        )
+        setItems((current) =>
+          current.map((item) =>
+            item.id === paymentId && (item.version ?? -1) <= (fresh.version ?? -1)
+              ? { ...fresh, guarantee: fresh.guarantee ?? item.guarantee }
+              : item,
+          ),
+        )
+        setRefundCheckError((current) => (current === paymentId ? null : current))
+        // PAID sem operação pode anteceder o commit da requisição original. Não é prova de que
+        // nada aconteceu e não reabilita o botão depois de timeout.
+        if (fresh.refundOperation || fresh.status === 'REFUNDED')
+          setRefundRequests((current) => {
+            const next = new Set(current)
+            next.delete(paymentId)
+            return next
+          })
+        if (fresh.status === 'REFUNDED') await loadStats()
+      } catch (error) {
+        if (!isCanceledCommunityRequest(error)) setRefundCheckError(paymentId)
+      }
+    },
+    [apiGet, loadStats],
+  )
+  const selectedRefundState = selected?.refundOperation?.state
+  const refundUnconfirmed = selectedId !== null && refundRequests.has(selectedId)
+  const refundInProgress =
+    refundUnconfirmed ||
+    selectedRefundState === 'EXECUTING' ||
+    selectedRefundState === 'UNKNOWN' ||
+    selectedRefundState === 'PENDING'
+  const selectedCanRefund = selected !== null && canRefund(selected) && !refundUnconfirmed
+  useEffect(() => {
+    if (!selectedId || !refundInProgress) return
+    let stopped = false
+    let checking = false
+    const refresh = async () => {
+      if (stopped || checking) return
+      checking = true
+      try {
+        await refreshRefund(selectedId)
+      } finally {
+        checking = false
+      }
+    }
+    void refresh()
+    const timer = setInterval(() => {
+      void refresh()
+    }, 5000)
+    return () => {
+      stopped = true
+      clearInterval(timer)
+    }
+  }, [selectedId, refundInProgress, refreshRefund])
+
   function openDetail(p: PaymentRow) {
     setSelected(p)
     setConfirmingRefund(false)
   }
 
   async function doRefund() {
-    if (!selected) return
+    if (!selected || !selectedCanRefund || refunding) return
+    const paymentId = selected.id
+    setRefundRequests((current) => new Set(current).add(paymentId))
     setRefunding(true)
     try {
       const updated = await apiSend<PaymentRow>(
         `/api/payments/transactions/${selected.id}/refund`,
         'POST',
       )
-      toast.success('Pedimos o estorno. O valor volta pela mesma forma de pagamento.')
+      if (updated.status === 'REFUNDED') toast.success('O provedor confirmou a devolução do valor.')
+      else
+        toast.success(
+          'Pedido registrado. Aguardando a confirmação da devolução; não solicite novamente.',
+        )
       // A rota de refund devolve a view crua (sem `guarantee`) — preserva a resolvida.
-      setSelected({ ...updated, guarantee: updated.guarantee ?? selected.guarantee })
+      setSelected((current) =>
+        current?.id === paymentId && (current.version ?? -1) <= (updated.version ?? -1)
+          ? { ...updated, guarantee: updated.guarantee ?? current.guarantee }
+          : current,
+      )
+      if (updated.refundOperation || updated.status === 'REFUNDED')
+        setRefundRequests((current) => {
+          const next = new Set(current)
+          next.delete(paymentId)
+          return next
+        })
       setConfirmingRefund(false)
       await Promise.all([load(), loadStats()])
     } catch (err) {
       if (isCanceledCommunityRequest(err)) return
-      toast.error((err as ApiError).message ?? 'O estorno não saiu. Tente de novo.')
+      const creditInUse =
+        typeof err === 'object' && err !== null && 'code' in err && err.code === 'CREDIT_IN_USE'
+      if (creditInUse) setConfirmingRefund(false)
+      if (creditInUse)
+        setRefundRequests((current) => {
+          const next = new Set(current)
+          next.delete(paymentId)
+          return next
+        })
+      toast.error(
+        typeof err === 'object' &&
+          err !== null &&
+          'message' in err &&
+          typeof err.message === 'string'
+          ? err.message
+          : 'O resultado do pedido ainda não foi confirmado.',
+      )
+      await refreshRefund(paymentId)
     } finally {
       setRefunding(false)
     }
@@ -406,6 +512,10 @@ function TransactionsContent({
                   <TableCell>
                     <span className="inline-flex items-center gap-1.5">
                       <StatusBadge status={p.status} />
+                      {p.refundOperation &&
+                      !['SUCCEEDED', 'REJECTED'].includes(p.refundOperation.state) ? (
+                        <Badge variant="muted">Estorno em acompanhamento</Badge>
+                      ) : null}
                       {p.guarantee && !p.guarantee.expired ? (
                         <ShieldCheck
                           className="size-3.5 text-success-foreground"
@@ -439,9 +549,9 @@ function TransactionsContent({
           selected &&
           canWrite &&
           selected.status === 'PAID' &&
-          (invoiceAction !== null || canRefund(selected)) ? (
+          (invoiceAction !== null || selectedCanRefund) ? (
             <div className="flex w-full flex-col gap-2">
-              {canWrite && canRefund(selected) && confirmingRefund ? (
+              {canWrite && selectedCanRefund && confirmingRefund ? (
                 <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
                   <p className="font-semibold text-destructive">
                     Estornar {formatCentsStr(selected.amountInCents, selected.currency)} para{' '}
@@ -472,7 +582,7 @@ function TransactionsContent({
                     Não conseguimos conferir a nota desta venda.
                   </p>
                 ) : null}
-                {canWrite && canRefund(selected) ? (
+                {canWrite && selectedCanRefund ? (
                   confirmingRefund ? (
                     <>
                       <Button
@@ -498,7 +608,21 @@ function TransactionsContent({
           ) : null
         }
       >
-        {selected ? <PaymentDetail payment={selected} invoice={invoice} /> : null}
+        {selected ? (
+          <>
+            {refundUnconfirmed ? (
+              <p role="status" className="mb-3 text-sm">
+                Conferindo o resultado do pedido. Aguarde antes de solicitar outro estorno.
+              </p>
+            ) : null}
+            {refundCheckError === selected.id ? (
+              <p role="status" className="mb-3 text-sm">
+                Não conseguimos atualizar a confirmação agora. O pedido continua em acompanhamento.
+              </p>
+            ) : null}
+            <PaymentDetail payment={selected} invoice={invoice} />
+          </>
+        ) : null}
       </Dialog>
     </div>
   )
@@ -580,6 +704,30 @@ function PaymentDetail({ payment: p, invoice }: { payment: PaymentRow; invoice: 
       <div className="rounded-lg border border-border p-3">
         <Row label="Valor" value={formatCentsStr(p.amountInCents, p.currency)} />
         <Row label="Situação" value={<StatusBadge status={p.status} />} />
+        {p.refundOperation ? (
+          <Row
+            label="Pedido de estorno"
+            value={
+              p.refundOperation.state === 'SUCCEEDED'
+                ? 'Devolução confirmada'
+                : p.refundOperation.state === 'REJECTED'
+                  ? 'Devolução não realizada; pode solicitar novamente'
+                  : p.refundOperation.state === 'UNKNOWN'
+                    ? 'Resultado não confirmado; aguardando conciliação. Não solicite novamente.'
+                    : 'Aguardando confirmação da devolução'
+            }
+          />
+        ) : null}
+        {p.planChangeCredit && p.planChangeCredit.state !== 'RELEASED' ? (
+          <Row
+            label="Crédito de troca"
+            value={
+              p.planChangeCredit.state === 'RESERVED'
+                ? 'Reserva sem cobrança iniciada; o estorno pode cancelar esta reserva.'
+                : 'Valor usado ou reservado na troca. Antes de estornar esta origem, encerre o destino e confirme sua devolução. Resultado incerto mantém a reserva.'
+            }
+          />
+        ) : null}
         <Row
           label="Forma"
           value={

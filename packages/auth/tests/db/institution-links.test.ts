@@ -1,18 +1,21 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
+import type { InstitutionIdentityCommand } from '@sistemazero/core/institutions'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
-import type { SaveInstitutionLinkInput } from '../../src/domain/ports/institution-link-repository.port'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleInstitutionLinkRepository } from '../../src/infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
+import {
+  InstitutionLinkProjectionFixture,
+  type SaveInstitutionLinkInput,
+} from '../fakes/institution-link-projection'
 
 /**
  * Vínculos com instituições (Famílias e Escolas, lote 10) no Postgres REAL: o que o fake não
@@ -56,7 +59,7 @@ const CLINICA = '22222222-2222-4222-8222-222222222222'
 
 describe.skipIf(!testDatabaseUrl)('Vínculos com instituições no Postgres real', () => {
   let conn: DbConnection
-  let links: DrizzleInstitutionLinkRepository
+  let links: InstitutionLinkProjectionFixture
   let users: DrizzleUserRepository
 
   beforeAll(async () => {
@@ -75,7 +78,7 @@ describe.skipIf(!testDatabaseUrl)('Vínculos com instituições no Postgres real
       migrationsTable: 'auth_migrations',
       migrationsSchema: 'drizzle',
     })
-    links = new DrizzleInstitutionLinkRepository(conn.db)
+    links = new InstitutionLinkProjectionFixture(conn.db)
     users = new DrizzleUserRepository(conn.db)
   })
 
@@ -84,6 +87,7 @@ describe.skipIf(!testDatabaseUrl)('Vínculos com instituições no Postgres real
   })
 
   beforeEach(async () => {
+    await conn.sql`delete from auth.institution_link_sources`
     await conn.sql`delete from auth.institution_links`
   })
 
@@ -346,5 +350,44 @@ describe.skipIf(!testDatabaseUrl)('Vínculos com instituições no Postgres real
     const rows = await conn.sql<{ subject_id: string }[]>`
       select subject_id from auth.institution_links`
     expect(rows.map((r) => r.subject_id)).toEqual([otherAccount])
+  })
+  test('review-001: fontes simultâneas agregam; tombstone vence replay de ativação', async () => {
+    const subjectId = await newAccount()
+    const command: InstitutionIdentityCommand = {
+      sourceRef: `invitation:${randomUUID()}:${subjectId}`,
+      version: 1,
+      state: 'prepared',
+      scope: {
+        subjectId,
+        subjectKind: 'account',
+        institutionId: ESCOLA,
+        institutionKind: 'escola',
+        role: 'professor',
+        grade: null,
+      },
+    }
+    const now = new Date()
+    expect((await links.applySource(command, now)).active).toBe(false)
+    expect(await links.findInForce({ subjectId, institutionId: ESCOLA, at: now })).toHaveLength(0)
+    await links.applySource({ ...command, version: 3, state: 'ended' }, now)
+    expect((await links.applySource({ ...command, version: 2, state: 'active' }, now)).state).toBe(
+      'ended',
+    )
+    const other = { ...command, sourceRef: `invitation:${randomUUID()}:${subjectId}` }
+    await Promise.all([
+      links.applySource({ ...command, version: 2, state: 'active' }, now),
+      links.applySource({ ...other, version: 1, state: 'active' }, now),
+    ])
+    expect(await links.findInForce({ subjectId, institutionId: ESCOLA, at: now })).toHaveLength(1)
+    await links.applySource({ ...command, version: 3, state: 'ended' }, now)
+    expect(await links.findInForce({ subjectId, institutionId: ESCOLA, at: now })).toHaveLength(1)
+    await Promise.all([
+      links.applySource({ ...other, version: 3, state: 'ended' }, now),
+      links.applySource({ ...other, version: 2, state: 'active' }, now),
+    ])
+    expect(await links.findInForce({ subjectId, institutionId: ESCOLA, at: now })).toHaveLength(0)
+    const [tombstone] = await conn.sql<{ version: number; state: string }[]>`
+      select version,state from auth.institution_link_sources where source_ref=${other.sourceRef}`
+    expect(tombstone).toEqual({ version: 3, state: 'ended' })
   })
 })

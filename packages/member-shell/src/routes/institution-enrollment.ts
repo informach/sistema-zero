@@ -1,4 +1,5 @@
 import {
+  EnrollmentChildAuthorizationPreviewSchema,
   INSTITUTION_GRADES,
   institutionCodeStateMessage,
   normalizeInstitutionCode,
@@ -153,7 +154,15 @@ const CreateBody = z.object({
   responsible: z.boolean(),
 })
 
-const ChildBody = z.object({ profileId: z.uuid() })
+const ChildBody = z.union([
+  z.strictObject({ profileId: z.uuid(), preview: z.literal(true) }),
+  z.strictObject({
+    profileId: z.uuid(),
+    authorizationVersion: z.string().min(1).max(64),
+    authorizationContext: z.string().regex(/^[0-9a-f]{64}$/),
+    responsible: z.literal(true),
+  }),
+])
 
 const MuralBody = z.strictObject({ consent: z.boolean() })
 
@@ -335,12 +344,18 @@ export function createInstitutionEnrollmentRoutes(deps: InstitutionEnrollmentRou
       if (!id) return fail(404, 'ENROLLMENT_NOT_FOUND')
       const parsed = ChildBody.safeParse(await readBody(req, 4096))
       if (!parsed.success) return fail(400, 'INVALID_INPUT')
-      return enrollmentResponse(
-        await deps.gateway.gatewayFetch<{ enrollment?: unknown }>(
-          `/institutions/enrollments/${encodeURIComponent(id)}/child`,
-          { method: 'POST', body: { profileId: parsed.data.profileId } },
-        ),
+      const response = await deps.gateway.gatewayFetch<{ enrollment?: unknown; preview?: unknown }>(
+        `/institutions/enrollments/${encodeURIComponent(id)}/child`,
+        { method: 'POST', body: parsed.data },
       )
+      if ('preview' in parsed.data) {
+        if (response.status !== 200) return relayError(response)
+        const preview = EnrollmentChildAuthorizationPreviewSchema.safeParse(response.body?.preview)
+        if (!preview.success || preview.data.profileId !== parsed.data.profileId)
+          return fail(502, 'SERVICE_UNAVAILABLE', TRY_AGAIN)
+        return NextResponse.json({ preview: preview.data }, { headers: NO_STORE })
+      }
+      return enrollmentResponse(response)
     },
   }
 

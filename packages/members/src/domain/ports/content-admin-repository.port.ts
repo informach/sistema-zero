@@ -60,6 +60,11 @@ export interface CourseFields {
    */
   videoBeforeActivity: boolean | null
   /**
+   * Carga horária em horas inteiras (1 a 200). `null` = "não informado": no CREATE vira `1`
+   * (o mínimo e o padrão); no UPDATE **preserva a atual** (mesma régua do `videoBeforeActivity`).
+   */
+  workloadHours: number | null
+  /**
    * Nível (dificuldade) do curso. `null` = "não informado": no CREATE vira
    * `iniciante`; no UPDATE **preserva a atual** (mesma régua do `audience`).
    */

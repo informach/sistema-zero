@@ -1,0 +1,102 @@
+import { VersionSchema } from '@sistemazero/core/contracts'
+import {
+  type FamilyPageRequest,
+  FamilyPageRequestSchema,
+  type VerifiedActor,
+} from '@sistemazero/core/family-identity'
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  FamilyStateConflictError,
+  GuardianVersionConflictError,
+} from '../../domain/family/family.errors'
+import type { FamilyRepository } from '../../domain/ports/family-repository.port'
+import { ProfileNotFoundError } from '../../domain/profile/profile.errors'
+import { ParentReauthenticationRequiredError } from '../../domain/study-access/errors'
+import { isRecentParentAuth } from '../../domain/study-access/policy'
+
+/** O ator é produzido pela sessão verificada; estes métodos nunca recebem autoridade do body. */
+export class GuardianService {
+  constructor(
+    private readonly families: FamilyRepository,
+    private readonly clock: () => Date,
+  ) {}
+
+  async resolveParentSession(userId: string, sessionId: string) {
+    const user = IdentityUuidSchema.safeParse(userId)
+    const session = IdentityUuidSchema.safeParse(sessionId)
+    if (!user.success || !session.success)
+      throw new UnauthorizedError('Sessão do responsável inválida.')
+    const now = this.clock()
+    const resolved = await this.families.resolveParentSessionActor(user.data, session.data, now)
+    if (!resolved) throw new UnauthorizedError('Entre novamente na área dos responsáveis.')
+    return {
+      actor: resolved.actor,
+      recentAuthentication:
+        resolved.authenticatedAt <= Math.floor(now.getTime() / 1000) &&
+        isRecentParentAuth(resolved.authenticatedAt, now),
+    }
+  }
+
+  async listFamilies(actor: VerifiedActor, page: FamilyPageRequest = { limit: 25, after: null }) {
+    this.assertParent(actor)
+    return this.families.listForUser(actor, this.clock(), FamilyPageRequestSchema.parse(page))
+  }
+
+  async listGuardedProfiles(
+    actor: VerifiedActor,
+    page: FamilyPageRequest = { limit: 25, after: null },
+  ) {
+    this.assertParent(actor)
+    return this.families.listGuardedProfiles(
+      actor,
+      this.clock(),
+      FamilyPageRequestSchema.parse(page),
+    )
+  }
+
+  async createFamily(actor: VerifiedActor, requestId: string) {
+    this.assertParent(actor)
+    const familyId = IdentityUuidSchema.parse(requestId)
+    const family = await this.families.createForPrincipal(actor, familyId)
+    if (!family) throw new ForbiddenError('Não foi possível criar a família com estas informações.')
+    return { family }
+  }
+
+  async revokeCompanion(
+    actor: VerifiedActor,
+    command: Readonly<{
+      profileId: string
+      guardianUserId: string
+      expectedVersion: number
+      requestId: string
+    }>,
+    recentAuthentication: boolean,
+  ) {
+    this.assertParent(actor)
+    if (!recentAuthentication) throw new ParentReauthenticationRequiredError()
+    const result = await this.families.revokeCompanion({
+      actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
+      profileId: IdentityUuidSchema.parse(command.profileId),
+      guardianUserId: IdentityUuidSchema.parse(command.guardianUserId),
+      expectedVersion: VersionSchema.parse(command.expectedVersion),
+      requestId: IdentityUuidSchema.parse(command.requestId),
+    })
+    switch (result.outcome) {
+      case 'revoked':
+        return { authorizationVersion: result.authorizationVersion }
+      case 'not_found':
+        throw new ProfileNotFoundError()
+      case 'version_conflict':
+        throw new GuardianVersionConflictError()
+      case 'principal_requires_transfer':
+        throw new FamilyStateConflictError()
+    }
+  }
+
+  private assertParent(actor: VerifiedActor): void {
+    if (actor.kind !== 'adult' || actor.effectiveProfileId !== null || actor.supportCaseId !== null)
+      throw new ForbiddenError('Esta alteração exige a sessão do responsável.')
+  }
+}

@@ -2,7 +2,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import { defaultLessonSection, type LessonSection } from '@sistemazero/core/learning'
-import { parseLessonEvidenceResponse } from '@sistemazero/core/lesson-sets'
+import {
+  type LessonEvidenceTimelineKind,
+  parseLessonEvidenceResponse,
+} from '@sistemazero/core/lesson-sets'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
@@ -20,7 +23,6 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/lesson-evidence.repository'
 import { DrizzleLessonSetRepository } from '../../src/infrastructure/persistence/drizzle/lesson-set.repository'
 import {
-  courses,
   kidsJourneyEarned,
   lessonCompletions,
   lessonEvidence,
@@ -105,31 +107,18 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     // Os cursos que já existem antes da 0180.
     const { db } = conn
     const stamp = { createdAt: day(1), updatedAt: day(1) }
-    await db.insert(courses).values([
-      {
-        id: existingCourse,
-        slug: `antigo-${existingCourse}`,
-        title: 'Curso antigo',
-        audience: 'kids',
-        ...stamp,
-      },
-      {
-        id: naveId,
-        slug: `nave-${naveId}`,
-        title: 'Nave Contra Asteroides',
-        audience: 'kids',
-        status: 'published',
-        ...stamp,
-      },
-      {
-        id: adultCourse,
-        slug: `adulto-${adultCourse}`,
-        title: 'Curso adulto',
-        audience: 'adult',
-        status: 'published',
-        ...stamp,
-      },
-    ])
+    // A fixture é de 0179: não usar o objeto Drizzle atual, que inclui colunas
+    // posteriores (por exemplo workload_hours, introduzida somente na0184).
+    // O migrador abaixo continua sendo o único responsável por atualizar o schema.
+    await conn.sql`insert into members.courses
+      (id, slug, title, audience, status, created_at, updated_at)
+      values
+        (${existingCourse}, ${`antigo-${existingCourse}`}, 'Curso antigo', 'kids', 'draft',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()}),
+        (${naveId}, ${`nave-${naveId}`}, 'Nave Contra Asteroides', 'kids', 'published',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()}),
+        (${adultCourse}, ${`adulto-${adultCourse}`}, 'Curso adulto', 'adult', 'published',
+          ${stamp.createdAt.toISOString()}, ${stamp.updatedAt.toISOString()})`
     const adultModule = randomUUID()
     await db.insert(modules).values([
       { id: naveModule, courseId: naveId, title: 'Unidade', sortOrder: 0, ...stamp },
@@ -303,8 +292,15 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     new LessonEvidenceService(new DrizzleLessonEvidenceRepository(conn.db), () => NOW, silentLogger)
 
   test('a 0180 cria só as duas tabelas, com os CHECKs, e não mexe nos cursos que existiam', async () => {
-    const applied = await conn.sql`select count(*)::int as n from drizzle.members_migrations`
-    expect(applied[0]?.n).toBe(2)
+    // Novas migrations após 0180 também são aplicadas pelo migrador. Conferir o
+    // journal exato desde a marca d'água, sem congelar o tamanho futuro da pasta.
+    await migrate(conn.db, { migrationsFolder: MIGRATIONS, migrationsTable: 'members_migrations' })
+    const expected = readMigrationFiles({ migrationsFolder: MIGRATIONS }).slice(179)
+    const applied =
+      await conn.sql`select hash, created_at from drizzle.members_migrations order by created_at`
+    expect(applied.map((row) => ({ hash: row.hash, when: Number(row.created_at) }))).toEqual(
+      expected.map((migration) => ({ hash: migration.hash, when: migration.folderMillis })),
+    )
     const tables = await conn.sql`select table_name from information_schema.tables
       where table_schema = 'members' and table_name like 'lesson_set%' order by table_name`
     expect(tables.map((row) => row.table_name)).toEqual(['lesson_set_items', 'lesson_sets'])
@@ -539,7 +535,13 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
       parseLessonEvidenceResponse(response, request, { timeline: true, skills: true }),
     ).toEqual(response)
     const profile = response.profiles[0]
-    const ev = (n: number, hour: number, lessonId: string, kind: string, passed: boolean) => ({
+    const ev = (
+      n: number,
+      hour: number,
+      lessonId: string,
+      kind: LessonEvidenceTimelineKind,
+      passed: boolean,
+    ) => ({
       at: day(n, hour).toISOString(),
       lessonId,
       kind,
@@ -597,6 +599,52 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
 
     // Só leitura: nada mudou em nenhuma tabela.
     expect(await counts()).toEqual(before)
+  })
+
+  test('007: resultado ausente ou nulo não passa pelo bool_and; true textual legado continua aceito', async () => {
+    const profileId = randomUUID()
+    const tails = [
+      { checkId: 'ausente' },
+      { checkId: 'nulo', passed: null },
+      { checkId: 'texto-invalido', passed: 'false' },
+      { checkId: 'texto-legado', passed: 'true' },
+      { checkId: 'booleano', passed: true },
+    ]
+    const start = day(6).getTime()
+    await conn.db.insert(lessonEvidence).values(
+      tails.map((tail, index) => ({
+        id: randomUUID(),
+        userId: profileId,
+        accountId: account,
+        lessonId: l2,
+        blockId: null,
+        sectionId: s1,
+        kind: 'section_project' as const,
+        revision: 'r1',
+        payload: {
+          results: [{ checkId: 'valido', passed: true }, tail],
+          project: { code: 'PROJETO-PRIVADO-007' },
+          checks: [{ rule: 'REGRA-PRIVADA-007' }],
+        },
+        createdAt: new Date(start + index * 1000),
+      })),
+    )
+    const response = await evidence().read({
+      institutionId: randomUUID(),
+      profileIds: [profileId],
+      lessonIds: [l2],
+      timelineSince: day(6, 0).toISOString(),
+    })
+    expect(response.profiles[0]?.timeline?.map((item) => item.passed)).toEqual([
+      false,
+      false,
+      false,
+      true,
+      true,
+    ])
+    const projected = JSON.stringify(response)
+    expect(projected).not.toContain('PROJETO-PRIVADO-007')
+    expect(projected).not.toContain('REGRA-PRIVADA-007')
   })
 
   test('a aula arquivada como a sincronização faz e a aula apagada pelo deleteLesson de hoje', async () => {

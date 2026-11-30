@@ -43,6 +43,7 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       audience: 'kids',
       sequentialLock: false,
       videoBeforeActivity: false,
+      workloadHours: 1,
       level: 'iniciante',
       track: '2d',
       careerSlot: null,
@@ -84,6 +85,7 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
       audience: 'kids',
       sequentialLock: false,
       videoBeforeActivity: true,
+      workloadHours: 1,
       level: 'iniciante',
       track: '2d',
       careerSlot: null,
@@ -116,6 +118,49 @@ describe.skipIf(!url)('journey authoring readiness (Postgres)', () => {
     ownedCourses.push(clone.id)
     expect(clone.videoBeforeActivity).toBe(true)
     expect(await guardada(clone.id)).toBe(true)
+  })
+
+  // A carga horária do certificado (30/11/2026) tem a mesma armadilha: o `updateCourse` do Drizzle
+  // precisa da linha no `.set`, e o clone precisa copiar a coluna.
+  test('a carga horária passa pelo SQL: criar, editar e clonar', async () => {
+    const guardada = async (id: string) =>
+      (await conn.sql`select workload_hours as h from members.courses where id = ${id}`)[0]?.h
+    const course = await repo.createCourse({
+      slug: `carga-horaria-${randomUUID()}`,
+      title: 'Curso com carga horária',
+      subtitle: null,
+      description: null,
+      coverImageUrl: null,
+      salesPageUrl: null,
+      status: 'draft',
+      audience: 'kids',
+      sequentialLock: false,
+      videoBeforeActivity: false,
+      workloadHours: null,
+      level: 'iniciante',
+      track: '2d',
+      careerSlot: null,
+      modality: null,
+      learner: null,
+    })
+    ownedCourses.push(course.id)
+    expect(course.workloadHours).toBe(1)
+    expect(await guardada(course.id)).toBe(1)
+    expect(await repo.updateCourse({ ...course, workloadHours: 12 })).toBe(true)
+    expect(await guardada(course.id)).toBe(12)
+    const clone = await repo.cloneCourseTree(course.id, {
+      expectedSourceVersion: course.version + 1,
+      expectedSourceAudience: 'kids',
+      slug: `carga-horaria-clone-${randomUUID()}`,
+      title: 'Curso com carga horária (adulto)',
+      audience: 'adult',
+      modality: 'recorded',
+      learner: 'child',
+    })
+    if (!clone) throw new Error('O clone não nasceu')
+    ownedCourses.push(clone.id)
+    expect(clone.workloadHours).toBe(12)
+    expect(await guardada(clone.id)).toBe(12)
   })
 
   test('concurrent deletions leave one publication activity and allow an explicit unpublish', async () => {

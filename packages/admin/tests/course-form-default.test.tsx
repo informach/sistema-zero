@@ -191,6 +191,8 @@ describe('cadastro de curso', () => {
       await act(async () => new Promise((r) => setTimeout(r, 0)))
       expect(enviados).toHaveLength(1)
       expect(enviados[0]?.videoBeforeActivity).toBe(false)
+      // Curso de um members anterior à carga horária: o formulário manda o padrão de 1 hora.
+      expect(enviados[0]?.workloadHours).toBe(1)
       expect(enviados[0]?.version).toBe(3)
       await act(async () => root2.unmount())
       container.remove()

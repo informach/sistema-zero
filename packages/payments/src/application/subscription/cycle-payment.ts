@@ -28,6 +28,7 @@ export function buildCyclePayment(input: {
   const customer = subscription.customer ?? undefined
   const amount = subscription.chargeAmount(chargeId)
   const metadata = subscription.metadata
+  delete metadata.planChangeCreditSource
   if (
     subscription.firstChargePricing &&
     subscription.firstChargePricing.providerChargeId !== chargeId

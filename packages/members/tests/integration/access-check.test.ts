@@ -213,13 +213,8 @@ describe('lote 17: a chave dos pais do Clube no access-check', () => {
     const desligado = randomUUID()
     const ligado = randomUUID()
     const now = new Date()
-    await parentControlsRepo.save(
-      { userId: desligado, accountId },
-      { clube: false },
-      accountId,
-      now,
-    )
-    await parentControlsRepo.save({ userId: ligado, accountId }, { clube: true }, accountId, now)
+    await parentControlsRepo.save(desligado, { clube: false }, accountId, now)
+    await parentControlsRepo.save(ligado, { clube: true }, accountId, now)
     const clubeOf = async (profileId: string) => {
       const res = await app.handle(
         post({ userId: accountId, courseRefs: [], profileId }, { 'x-internal-token': TOKEN }),
@@ -236,12 +231,7 @@ describe('lote 17: a chave dos pais do Clube no access-check', () => {
     const { app, entitlements, parentControlsRepo } = buildApp({ internalToken: TOKEN })
     const accountId = randomUUID()
     grantCommunity(entitlements, { userId: accountId, communityKey: 'clube-dos-criadores' })
-    await parentControlsRepo.save(
-      { userId: accountId, accountId },
-      { clube: false },
-      accountId,
-      new Date(),
-    )
+    await parentControlsRepo.save(accountId, { clube: false }, accountId, new Date())
     const res = await app.handle(
       post({ userId: accountId, courseRefs: [] }, { 'x-internal-token': TOKEN }),
     )

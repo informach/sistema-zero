@@ -29,6 +29,7 @@ function parentHeaders(accountId: string, extra: Record<string, string> = {}) {
     'x-internal-token': TOKEN,
     'x-auth-user-id': accountId,
     'x-auth-kids-context': 'parent',
+    'x-auth-kids-session-id': '11111111-1111-4111-8111-111111111111',
     ...extra,
   }
 }
@@ -190,4 +191,44 @@ describe('tempo de uso: a leitura dos pais', () => {
     )
     expect(child.status).toBe(403)
   })
+})
+
+test('acompanhamento de uso exige read_progress, sem herdar consentimentos ou matrícula', async () => {
+  const { accountId, profileId } = ids(),
+    asked: string[] = []
+  const ctx = buildApp({
+    internalToken: TOKEN,
+    now: NOW,
+    guardianAuthority: {
+      authorize: async (request) => {
+        asked.push(request.permission)
+        const allowed =
+          request.actor.userId === accountId &&
+          request.profileId === profileId &&
+          request.permission === 'read_progress'
+        return {
+          ...request,
+          allowed,
+          authorizationVersion: allowed ? 1 : null,
+          validUntil: new Date(NOW.getTime() + 2_000).toISOString(),
+        }
+      },
+    },
+  })
+  ctx.usageTimeRepo.seed(profileId, '2026-11-28', 600)
+  const usage = await ctx.app.handle(
+    new Request(`http://local/members/parents/children/${profileId}/usage`, {
+      headers: parentHeaders(accountId),
+    }),
+  )
+  expect(usage.status).toBe(200)
+  expect(usage.headers.get('cache-control')).toBe('private, no-store')
+  expect((await usage.json()).usage.todaySeconds).toBe(600)
+  const controls = await ctx.app.handle(
+    new Request(`http://local/members/parents/children/${profileId}/controls`, {
+      headers: parentHeaders(accountId),
+    }),
+  )
+  expect(controls.status).toBe(404)
+  expect(asked).toEqual(['read_progress', 'manage_consents'])
 })

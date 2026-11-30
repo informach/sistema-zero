@@ -16,7 +16,9 @@ export class ListSiblingsService {
   constructor(private readonly profiles: ProfileRepository) {}
 
   async execute(accountUserId: string, ownProfileId: string): Promise<{ siblings: SiblingView[] }> {
-    const list = await this.profiles.listActiveByAccount(accountUserId)
+    if (!(await this.profiles.canUseLegacySession({ accountUserId, profileId: ownProfileId })))
+      return { siblings: [] }
+    const list = await this.profiles.listLegacyForSession(accountUserId, false)
     return {
       siblings: list
         .filter((p) => p.id !== ownProfileId)

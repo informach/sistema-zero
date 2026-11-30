@@ -9,6 +9,8 @@ import { COURTESY_GRACE_DAYS, type FamilyPlanProductSku } from '../family-tier'
 import { saoPauloDayKey, saoPauloMidnight } from '../time/sao-paulo'
 import type { EnrollmentMuralView } from './walls'
 
+export * from './identity-sync'
+
 export const INSTITUTION_KINDS = ['escola', 'clinica', 'parceira'] as const
 export type InstitutionKind = (typeof INSTITUTION_KINDS)[number]
 

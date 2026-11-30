@@ -1,77 +1,236 @@
-import { expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
-import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import postgres from 'postgres'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleParentControlsRepository } from '../../src/infrastructure/persistence/drizzle/parent-controls.repository'
-import { prepareTestDatabase } from './test-database'
 
-/**
- * Chaves dos pais (migration 0177). O que só o Postgres prova: a primeira gravação nasce do padrão
- * com o pedido por cima; a segunda muda só as colunas pedidas; a linha de outra conta nunca é
- * tocada (`setWhere` + `returning` vazio); e o CHECK recusa limite fora da régua.
- */
-const url = await prepareTestDatabase()
-test.skipIf(!url)('parent_controls: grava, preserva o resto e não toca outra conta', async () => {
-  if (!url) throw new Error('Test database unavailable')
-  const conn = createDbConnection(url)
-  const profile = randomUUID()
-  const account = randomUUID()
-  try {
-    const [table] = await conn.sql`select to_regclass('members.parent_controls') as name`
-    if (!table?.name) {
-      const ddl = await Bun.file(
-        new URL(
-          '../../src/infrastructure/persistence/drizzle/migrations/0177_parent_controls.sql',
-          import.meta.url,
-        ),
-      ).text()
-      await conn.sql.unsafe(ddl.replaceAll('--> statement-breakpoint', ''))
+const serverUrl = process.env.TEST_DATABASE_URL
+if (serverUrl && !['localhost', '127.0.0.1'].includes(new URL(serverUrl).hostname))
+  throw new Error('A prova de controles exige PostgreSQL local descartável.')
+const databaseName = `parent_controls_${randomUUID().replaceAll('-', '')}`
+let connection: DbConnection | null = null
+let admin: ReturnType<typeof postgres> | null = null
+let created = false
+function current() {
+  if (!connection) throw new Error('Banco da prova ausente.')
+  return connection
+}
+const now = new Date('2026-11-30T12:00:00Z'),
+  legacyProfile = randomUUID(),
+  legacyWriter = randomUUID()
+const authorization = {
+  validUntil: new Date(now.getTime() + 2_000).toISOString(),
+  authorizationVersion: 1,
+}
+
+describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfil', () => {
+  beforeAll(async () => {
+    if (!serverUrl) throw new Error('URL ausente.')
+    const base = new URL(serverUrl)
+    base.pathname = '/postgres'
+    admin = postgres(base.toString(), { max: 1, onnotice: () => {} })
+    if (!/^parent_controls_[0-9a-f]{32}$/.test(databaseName)) throw new Error('Nome inválido.')
+    await admin.unsafe(`create database "${databaseName}"`)
+    created = true
+    base.pathname = `/${databaseName}`
+    connection = createDbConnection(base.toString(), { max: 3 })
+    await connection.sql`create schema members`
+    // A tabela anterior real recebe uma linha existente antes da expansão183.
+    const before = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0177_parent_controls.sql',
+        import.meta.url,
+      ),
+    ).text()
+    for (const statement of before.split('--> statement-breakpoint'))
+      if (statement.trim()) await connection.sql.unsafe(statement)
+    await connection.sql`insert into members.parent_controls (user_id, account_id, ai_chat, updated_by, updated_at) values (${legacyProfile}, ${legacyWriter}, false, ${legacyWriter}, ${now.toISOString()})`
+    const migration = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0183_wise_lady_mastermind.sql',
+        import.meta.url,
+      ),
+    ).text()
+    for (const statement of migration.split('--> statement-breakpoint'))
+      if (statement.trim()) await connection.sql.unsafe(statement)
+  })
+  afterAll(async () => {
+    if (connection) await connection.close()
+    if (admin) {
+      try {
+        if (created) await admin.unsafe(`drop database "${databaseName}"`)
+      } finally {
+        await admin.end({ timeout: 2 })
+      }
     }
-    await conn.sql`
-      insert into members.kids_journey_earned (user_id, account_id, level, capabilities, policy_version, updated_at)
-      values (${profile}, ${account}, 'noob', '[]'::jsonb, 0, now())`
-
-    const repo = new DrizzleParentControlsRepository(conn.db)
-    expect(await repo.isKidsProfileOf(profile, account)).toBe(true)
-    expect(await repo.isKidsProfileOf(profile, randomUUID())).toBe(false)
+  })
+  test('espera real por lock não estende o prazo da autoridade nem conserva uma escrita vencida', async () => {
+    const profileId = randomUUID(),
+      beforeWriter = randomUUID(),
+      nextWriter = randomUUID()
+    let observedAt = new Date()
+    const deadline = new Date(observedAt.getTime() + 2_000).toISOString()
+    await current()
+      .sql`insert into members.parent_controls (user_id, ai_chat, updated_by, updated_at) values (${profileId}, false, ${beforeWriter}, ${observedAt.toISOString()})`
+    const repository = new DrizzleParentControlsRepository(current().db, () => observedAt)
+    const held = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().sql.begin(async (tx) => {
+      await tx`select user_id from members.parent_controls where user_id = ${profileId} for update`
+      held.resolve()
+      await release.promise
+    })
+    await held.promise
+    const pending = repository
+      .save(profileId, { aiChat: true }, nextWriter, observedAt, {
+        validUntil: deadline,
+        authorizationVersion: 1,
+      })
+      .then(
+        () => ({ kind: 'saved' }),
+        (error: unknown) => ({ kind: 'rejected', error }),
+      )
+    try {
+      let witnessed = false
+      for (let attempt = 0; attempt < 100 && !witnessed; attempt++) {
+        const [row] = await current().sql<
+          { waiting: boolean }[]
+        >`select exists (select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock') as waiting`
+        witnessed = row?.waiting === true
+      }
+      expect(witnessed).toBe(true)
+      observedAt = new Date(Date.parse(deadline) + 1)
+    } finally {
+      release.resolve()
+      await holder
+    }
+    expect(await pending).toMatchObject({
+      kind: 'rejected',
+      error: { code: 'PARENT_AUTHORITY_UNAVAILABLE' },
+    })
+    const [row] = await current()
+      .sql`select ai_chat, updated_by from members.parent_controls where user_id = ${profileId}`
+    expect(row).toMatchObject({ ai_chat: false, updated_by: beforeWriter })
+  })
+  test('expiração durante o UPSERT faz rollback integral antes da confirmação', async () => {
+    const profileId = randomUUID(),
+      beforeWriter = randomUUID()
+    let observedAt = new Date()
+    const deadline = new Date(observedAt.getTime() + 2_000).toISOString()
+    await current()
+      .sql`insert into members.parent_controls (user_id, ai_chat, updated_by, updated_at) values (${profileId}, false, ${beforeWriter}, ${observedAt.toISOString()})`
+    await current().sql.unsafe(
+      `create function members.controls_write_expiry_test() returns trigger language plpgsql as $$ begin if new.user_id = '${profileId}'::uuid then perform pg_advisory_xact_lock(982023::bigint); end if; return new; end $$`,
+    )
+    await current().sql.unsafe(
+      'create trigger controls_write_expiry_test before update on members.parent_controls for each row execute function members.controls_write_expiry_test()',
+    )
+    const held = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    const holder = current().sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(982023::bigint)`
+      held.resolve()
+      await release.promise
+    })
+    await held.promise
+    const repository = new DrizzleParentControlsRepository(current().db, () => observedAt)
+    const pending = repository
+      .save(profileId, { aiChat: true }, randomUUID(), observedAt, {
+        validUntil: deadline,
+        authorizationVersion: 1,
+      })
+      .then(
+        () => ({ kind: 'saved' }),
+        (error: unknown) => ({ kind: 'rejected', error }),
+      )
+    try {
+      let witnessed = false
+      for (let attempt = 0; attempt < 100 && !witnessed; attempt++) {
+        const [row] = await current().sql<
+          { waiting: boolean }[]
+        >`select exists (select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock') as waiting`
+        witnessed = row?.waiting === true
+      }
+      expect(witnessed).toBe(true)
+      observedAt = new Date(Date.parse(deadline) + 1)
+    } finally {
+      release.resolve()
+      await holder
+    }
+    try {
+      expect(await pending).toMatchObject({
+        kind: 'rejected',
+        error: { code: 'PARENT_AUTHORITY_UNAVAILABLE' },
+      })
+      const [row] = await current()
+        .sql`select ai_chat, updated_by from members.parent_controls where user_id = ${profileId}`
+      expect(row).toMatchObject({ ai_chat: false, updated_by: beforeWriter })
+    } finally {
+      await current().sql.unsafe(
+        'drop trigger controls_write_expiry_test on members.parent_controls',
+      )
+      await current().sql.unsafe('drop function members.controls_write_expiry_test()')
+    }
+  })
+  test('preserva preferências existentes e permite outro responsável já autorizado', async () => {
+    const repo = new DrizzleParentControlsRepository(current().db, () => now),
+      companion = randomUUID()
+    expect(await repo.get(legacyProfile)).toEqual({ ...DEFAULT_PARENT_CONTROLS, aiChat: false })
+    expect(
+      await repo.save(legacyProfile, { dailyLimitMinutes: 90 }, companion, now, authorization),
+    ).toEqual({
+      ...DEFAULT_PARENT_CONTROLS,
+      aiChat: false,
+      dailyLimitMinutes: 90,
+    })
+    const [row] = await current()
+      .sql`select account_id, updated_by from members.parent_controls where user_id = ${legacyProfile}`
+    expect(row?.account_id).toBe(legacyWriter)
+    expect(row?.updated_by).toBe(companion)
+  })
+  test('novo estado não inventa proprietário financeiro nem exige matrícula na Jornada', async () => {
+    const repo = new DrizzleParentControlsRepository(current().db, () => now),
+      profile = randomUUID(),
+      writer = randomUUID()
     expect(await repo.get(profile)).toBeNull()
-
-    const now = new Date('2026-11-28T12:00:00Z')
-    const first = await repo.save(
-      { userId: profile, accountId: account },
-      { aiChat: false },
-      account,
-      now,
-    )
-    expect(first).toEqual({ ...DEFAULT_PARENT_CONTROLS, aiChat: false })
-
-    const second = await repo.save(
-      { userId: profile, accountId: account },
-      { dailyLimitMinutes: 90 },
-      account,
-      now,
-    )
-    expect(second).toEqual({ ...DEFAULT_PARENT_CONTROLS, aiChat: false, dailyLimitMinutes: 90 })
-
-    const intruder = await repo.save(
-      { userId: profile, accountId: randomUUID() },
-      { aiChat: true },
-      account,
-      now,
-    )
-    expect(intruder).toBeNull()
-    expect((await repo.get(profile))?.aiChat).toBe(false)
-
+    expect(await repo.save(profile, { clube: false }, writer, now, authorization)).toEqual({
+      ...DEFAULT_PARENT_CONTROLS,
+      clube: false,
+    })
+    const [row] = await current()
+      .sql`select account_id, updated_by from members.parent_controls where user_id = ${profile}`
+    expect(row?.account_id).toBeNull()
+    expect(row?.updated_by).toBe(writer)
+  })
+  test('pedidos concorrentes de chaves diferentes não apagam alterações do outro responsável', async () => {
+    const repo = new DrizzleParentControlsRepository(current().db, () => now),
+      profile = randomUUID()
+    await Promise.all([
+      repo.save(profile, { aiChat: false }, randomUUID(), now, authorization),
+      repo.save(profile, { clube: false }, randomUUID(), now, authorization),
+    ])
+    expect(await repo.get(profile)).toEqual({
+      ...DEFAULT_PARENT_CONTROLS,
+      aiChat: false,
+      clube: false,
+    })
+  })
+  test('o PostgreSQL continua recusando limite fora da régua', async () => {
     let rejected = false
     try {
-      await conn.sql`update members.parent_controls set daily_limit_minutes = 61 where user_id = ${profile}`
-    } catch {
+      await current()
+        .sql`update members.parent_controls set daily_limit_minutes = 61 where user_id = ${legacyProfile}`
+    } catch (error) {
+      if (
+        !(typeof error === 'object' && error !== null && 'code' in error && error.code === '23514')
+      )
+        throw error
       rejected = true
     }
     expect(rejected).toBe(true)
-  } finally {
-    await conn.sql`delete from members.parent_controls where user_id = ${profile}`
-    await conn.sql`delete from members.kids_journey_earned where user_id = ${profile}`
-    await conn.sql.end()
-  }
+  })
 })

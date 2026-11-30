@@ -1,3 +1,4 @@
+import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
 import type { Address } from '../../domain/value-objects/customer'
 
 /**
@@ -6,6 +7,7 @@ import type { Address } from '../../domain/value-objects/customer'
  * invariantes. `requestHash` é o fingerprint do corpo (idempotência).
  */
 export interface CreateSubscriptionCommand {
+  planChangeCredit?: PlanChangeCreditInput
   consumerId: string
   idempotencyKey: string
   requestHash: string

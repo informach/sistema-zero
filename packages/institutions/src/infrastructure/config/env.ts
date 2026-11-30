@@ -89,6 +89,11 @@ const EnvSchema = z
      * `0` desliga). Tem padrão no código e não vai ao painel.
      */
     ASSIGNMENT_CYCLE_INTERVAL_MS: z.coerce.number().int().min(0).default(300_000),
+    /** Entregas duráveis de identidade; produção sempre retoma as alterações de autoridade pendentes. */
+    IDENTITY_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(30_000),
+  })
+  .refine((env) => env.NODE_ENV !== 'production' || env.IDENTITY_SYNC_INTERVAL_MS > 0, {
+    message: 'O reconciliador de identidade é obrigatório em produção',
   })
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.APP_ENV), {
     message: 'APP_ENV (staging|production) é obrigatório quando NODE_ENV=production',

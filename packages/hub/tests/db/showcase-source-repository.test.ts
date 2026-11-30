@@ -92,6 +92,7 @@ describe.skipIf(!databaseUrl)('identidade do projeto no Mural (PostgreSQL)', () 
     expect((await repo.findShowcaseBySourceKey(key))?.id).toBe(second.id)
 
     const updated = await repo.updateShowcaseThread({
+      expectedChannelId: channelId,
       authorId: author,
       sourceKey: key,
       playId: second.playId!,
@@ -111,6 +112,7 @@ describe.skipIf(!databaseUrl)('identidade do projeto no Mural (PostgreSQL)', () 
     })
     expect(
       await repo.updateShowcaseThread({
+        expectedChannelId: channelId,
         authorId: randomUUID(),
         sourceKey: key,
         playId: second.playId!,

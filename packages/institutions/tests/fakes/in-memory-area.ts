@@ -5,6 +5,7 @@ import type {
   InstitutionStaffRole,
   InstitutionStatus,
 } from '@sistemazero/core/institutions'
+import { institutionIdentitySourceRef } from '@sistemazero/core/institutions'
 import type {
   LessonEvidenceResponse,
   LessonEvidenceTimelineEvent,
@@ -38,6 +39,7 @@ import {
   FakeEvidenceWorld,
   recordingLogger,
 } from './in-memory-assignments'
+import { inMemoryIdentity } from './in-memory-identity'
 
 // Falsos do lote 19 (seção 15.3 do contrato `lote-19-area.md`): a área sobre as lojas de sempre
 // (`in-memory.ts`: instituições, códigos, entradas da equipe, convites e inscrições com os CHECKs)
@@ -175,12 +177,12 @@ export class InMemoryAreaWorld {
       confirmedAt?: string
       muralConsent?: boolean
     },
-  ): EnrollmentRecord {
+  ): EnrollmentRecord & { profileId: string } {
     const profileId = input.profileId ?? id('cccccccc')
     const linkId = id('bbbbbbbb')
     this.gateway.links.set(linkId, { key: `${profileId}:${institutionId}:aluno`, ended: false })
     const confirmedAt = input.confirmedAt ?? new Date(this.clock.ms - 2 * 86_400_000).toISOString()
-    return this.enrollments.insert({
+    const enrollment = this.enrollments.insert({
       id: this.enrollments.id(),
       institutionId,
       codeId: this.codeOf(institutionId),
@@ -204,6 +206,50 @@ export class InMemoryAreaWorld {
       updatedAt: confirmedAt,
       muralConsentAt: input.muralConsent ? confirmedAt : null,
     })
+    const institution = this.staff.institutions.get(institutionId)
+    const ledger = this.enrollments.identity
+    if (!institution || !ledger) throw new Error('fixture sem instituição ou ledger de identidade')
+    const sourceRef = institutionIdentitySourceRef('enrollment', enrollment.id, profileId)
+    const command = {
+      sourceRef,
+      version: 2,
+      state: 'active' as const,
+      scope: {
+        subjectId: profileId,
+        subjectKind: 'profile' as const,
+        institutionId,
+        institutionKind: institution.kind,
+        role: 'aluno' as const,
+        grade: enrollment.grade,
+      },
+    }
+    // Retrato confirmado/ativo, equivalente à confirmação canônica e seu recibo já entregues.
+    ledger.rows.set(sourceRef, {
+      ...command,
+      entityKind: 'enrollment',
+      entityId: enrollment.id,
+      payload: {
+        kind: 'enrollment',
+        accountId: enrollment.accountId,
+        profileId,
+        childName: enrollment.childName,
+        expectedAuthorizationText: enrollment.authorizationText,
+        plan: null,
+        authorization: null,
+      },
+      acknowledgedVersion: 2,
+      linkId,
+      attempts: 0,
+    })
+    this.gateway.identitySources.set(sourceRef, structuredClone(command))
+    this.gateway.profiles.set(profileId, {
+      accountId: enrollment.accountId,
+      name: input.childName,
+      archived: false,
+    })
+    const link = this.gateway.links.get(linkId)
+    if (link) link.active = true
+    return { ...enrollment, profileId }
   }
 
   /** Um plano combinado (rascunho ou em andamento) de uma criança, no formato do lote 18. */
@@ -626,6 +672,7 @@ export function areaHarness(startIso = '2026-11-25T15:00:00.000Z') {
   const log = recordingLogger()
   const syncs: string[] = []
   const people = new InstitutionPeopleService({
+    identity: inMemoryIdentity(area.invitations, gateway, clock.now),
     tenant: (institutionId) => area.invitations.tenant(institutionId),
     lookup: area.invitations,
     gateway,
@@ -634,6 +681,7 @@ export function areaHarness(startIso = '2026-11-25T15:00:00.000Z') {
     clock: clock.now,
   })
   const enrollments = new InstitutionEnrollmentService({
+    identity: inMemoryIdentity(area.enrollments, gateway, clock.now),
     repo: area.enrollments,
     tenant: (institutionId) => area.enrollments.tenant(institutionId),
     gateway,

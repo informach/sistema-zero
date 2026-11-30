@@ -21,6 +21,7 @@ describe('históricos do responsável no Time', () => {
       completedAt: new Date(),
       issuedAt: new Date(),
       revokedAt: null,
+      workloadHours: null,
     })
     const scoped = await env.app.handle(
       new Request(
@@ -64,6 +65,7 @@ describe('históricos do responsável no Time', () => {
         completedAt: new Date(),
         issuedAt: new Date(),
         revokedAt: null,
+        workloadHours: null,
       })
       await env.ratings.upsert(
         userId,

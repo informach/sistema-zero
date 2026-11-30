@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/core
 
+
+## Certificado: carga horária, emissor e papéis das assinaturas (30/11/2026)
+
+Subpath novo `@sistemazero/core/course/certificate` (sem dependências; roda no navegador):
+`MIN/MAX/DEFAULT_WORKLOAD_HOURS` (1, 200, 1), `isWorkloadHours`, `formatWorkloadHours` ("1 hora" /
+"N horas"), `CERTIFICATE_ISSUER` (razão social e CNPJ da Informach, os mesmos do rodapé do funil),
+`CERTIFICATE_SIGNATURE_ROLES` (`company`, `instructor`), `signatureCredentialLines`,
+`signatureCredentialsIssue` (até 2 linhas, 200 caracteres) e `certificateSignatureCaption` (as linhas
+embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de certificado
+(`isManifestCertificateSignatures`).
+
+## Fundação da nova fase 1 familiar (29/11/2026)
+
+- Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/family-identity` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).
+- A identidade UUID vem de `/identity`; chaves editoriais de blocos continuam textuais. Não transformar `familyId` em `userId`, nem usar família de rotação de refresh como entidade familiar.
+- Família financeira e autoridade por perfil são permissões diferentes. Avatar/quarto são nativos; os schemas rejeitam concessão comercial desses recursos. Permissão por licença ou delegação exige fonte; indisponibilidade permanece distinta de recusa.
+- Contextos e execuções recusam revisão da Jornada contraditória com a atribuição. O schema não prova pertença, vigência ou autoridade: o serviço deve consultar a fonte atual e conferir as referências no comando real.
+- Os subpaths novos não são reexportados no barrel raiz. Não importar os documentos de proposta em produção. O registro de implementação fica em `docs/implantacao/fase-1/execucao.json`; schemas sozinhos não concluem fluxos de Auth/Members.
+- Prova focada: `tests/family-platform-contracts.test.ts`. Tipos, builds e suítes completas ficam no GitHub, conforme regra da frente.
+- `/family-identity` também define o cadastro privado parental: mudanças de metadados, versões de cadastro/guarda, pedido idempotente e recibo mínimo. Voz, visibilidade e direitos não entram nesses comandos. O schema de entrada valida edição não vazia; a leitura conserva nomes legados sem truncar. Autoridade atual é conferida no Auth, não concedida pelo DTO. A factory preparada ainda não implica integração da área dos pais.
+
 ## A área das instituições, o cartão da criança e o acompanhamento da família (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6.2, 12 e 14.4 (nomes e
@@ -1420,3 +1441,7 @@ Acréscimos não usados também mudam composição/minificação, como demonstro
 reutiliza canonicalJson/sha256Hex; mantém v1 e a exclusão de id/nome/datas/miniatura. O teste de
 Envio em dia importa a função pelo arquivo próprio. Qualificar perfil sem regeneração e as
 impressões digitais no GitHub; não excluir entradas da assinatura nem trocar imagem por acaso.
+
+### Identidade institucional versionada (revisão 001, 29/11/2026)
+
+`institutions/identity-sync.ts` exporta os schemas `InstitutionIdentityCommand`, `InstitutionIdentityReceipt` e a prévia `EnrollmentChildAuthorizationPreview`. Referência estável identifica origem e sujeito; versões positivas de inteiro PostgreSQL controlam `prepared|active|ended`. Preparação não significa autorização; tombstone vence versões antigas. Auth possui o ledger e a projeção; Institutions possui a confirmação canônica e sua fila de entregas. Não derivar autoridade de um convite pendente ou da mera criação de perfil.

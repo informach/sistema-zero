@@ -11,6 +11,7 @@ import {
   silentLogger,
 } from '../fakes/in-memory'
 import { assignmentHarness, lessonSetOption } from '../fakes/in-memory-assignments'
+import { inMemoryIdentity } from '../fakes/in-memory-identity'
 
 // Rotas do lote 18 por `app.handle` (contrato em docs/familias-e-escolas/contratos/lote-18-tarefas.md,
 // seções 4.7 e 4.8): o token interno, os papéis pelo cabeçalho, o envelope de cada erro,
@@ -44,6 +45,7 @@ function montar() {
     logger: silentLogger,
     service: new InstitutionAdminService(staff),
     people: new InstitutionPeopleService({
+      identity: inMemoryIdentity(invitations, h.gateway),
       tenant: (id) => invitations.tenant(id),
       lookup: invitations,
       gateway: h.gateway,

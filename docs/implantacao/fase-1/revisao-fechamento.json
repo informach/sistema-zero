@@ -1,0 +1,211 @@
+{
+  "recordedAtUtc": "2026-11-30 01:31:00 UTC",
+  "scope": "Fechamento da revisão dos lotes 1–19, distinto da implementação posterior de P1.",
+  "resolvedFindings": 13,
+  "globalCi": {
+    "conclusion": "success",
+    "headSha": "5897f9dda25e58801226c4bd3c14652e6c092516",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "ci",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569036"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-e2e-chromium-1",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569314"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-e2e-firefox",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569320"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-e2e-webkit",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569327"
+      },
+      {
+        "conclusion": "success",
+        "name": "community-kids-e2e",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569362"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-e2e-chromium-2",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569387"
+      },
+      {
+        "conclusion": "success",
+        "name": "molda-cenarios-e2e",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569390"
+      },
+      {
+        "conclusion": "success",
+        "name": "desktop-windows",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569424"
+      },
+      {
+        "conclusion": "success",
+        "name": "arquipelago",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569435"
+      },
+      {
+        "conclusion": "success",
+        "name": "members-image",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569477"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-e2e-chromium-3",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569482"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-storage-macos",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569494"
+      },
+      {
+        "conclusion": "success",
+        "name": "studio-python-extensions",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141530569577"
+      },
+      {
+        "conclusion": "success",
+        "name": "deploy-staging",
+        "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835/job/141556203981"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/informach/sistema-zero/actions/runs/46321546835"
+  },
+  "additionalTypecheck": {
+    "runId": 46332779999,
+    "sha": "a3dcac4e468ca867ac326f29f143bc4c71111b56",
+    "conclusion": "success",
+    "notes": "Inclui correção apenas da fixture Hub após a base do CI global; também confere contratos aditivos de P1."
+  },
+  "postDeploymentHealth": {
+    "summary": {
+      "servicesWithIssues": 0,
+      "totalFailures": 0,
+      "totalServices": 23
+    },
+    "pendingWork": [],
+    "services": [
+      {
+        "name": "community",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["becdab78-f1a8-43bc-b993-fdded3a654cb"]
+      },
+      {
+        "name": "admin",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["ecd9713f-8d1b-4d82-b97a-203278919908"]
+      },
+      {
+        "name": "fiscal",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["373e9fa7-3a7b-4761-aa4a-28ecc8c34a9f"]
+      },
+      {
+        "name": "marketing-app",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["b5fd1ad5-d7b8-40dd-ab01-b0bbba314860"]
+      },
+      {
+        "name": "messaging",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["e216095c-46bd-4b2b-9ede-43807a784e23"]
+      },
+      {
+        "name": "funnel",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["457c4d79-c4b8-42eb-adda-0f56498ac5d0"]
+      },
+      {
+        "name": "helpdesk-app",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["a2c4a780-a9a9-4977-81a6-a3c618534b28"]
+      },
+      {
+        "name": "institutions",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["8b1d6c1b-4a49-4f06-a307-585ebd4c0634"]
+      },
+      {
+        "name": "community-kids",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["6e11f7c5-70f7-46b0-9106-024050da39e1"]
+      },
+      {
+        "name": "live-recorder",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["f3a819e4-9d4c-4188-9f59-9040e562c701"]
+      },
+      {
+        "name": "helpdesk",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["4ce111dc-26b0-45eb-86bc-f0ae3cfefeaa"]
+      },
+      {
+        "name": "marketing",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["a1c9afe6-1a5e-47c0-8b86-aba938b3adb7"]
+      },
+      {
+        "name": "palco-gravacao",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["1bdd422e-b9e5-4d98-8b3b-5ddbe5669107"]
+      },
+      {
+        "name": "hub",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["2ccc4629-3818-4f3f-bac9-aa614cc34638"]
+      },
+      {
+        "name": "payments",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["e8345d2b-281d-4ae6-970f-5643593da7ae"]
+      },
+      {
+        "name": "auth",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["c33bb3a9-8d30-444b-880a-93bf3b1d779f"]
+      },
+      {
+        "name": "members",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["241f06d5-2cb8-4edf-9916-a1478af3e750"]
+      },
+      {
+        "name": "api-gateway",
+        "state": "online",
+        "hasIssues": false,
+        "deploymentIds": ["96450537-7625-4b3f-89ea-55820881cca8"]
+      }
+    ],
+    "detailedServiceCount": 18,
+    "notes": "O resumo cobre 23 serviços; duas consultas detalham 18. Não é homologação funcional da nova oferta."
+  },
+  "phase1Completed": false,
+  "productionChanged": false
+}

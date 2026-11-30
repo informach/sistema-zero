@@ -1,3 +1,4 @@
+import { CreditSourceBusyError } from '../../domain/payment/plan-change-credit'
 import type {
   CreateCardSubscriptionInput,
   PaymentGateway,
@@ -11,6 +12,7 @@ import type { Logger } from '../../infrastructure/logging/logger'
 import type { HandleSubscriptionNotificationService } from '../handle-subscription-notification/handle-subscription-notification.service'
 import { toSubscriptionView } from '../mappers/subscription-view'
 import { buildCyclePayment } from '../subscription/cycle-payment'
+import { PlanChangeCreditService } from './plan-change-credit.service'
 
 /** Two-step provider creation persists both identities BEFORE the non-repeatable activation. */
 export class FirstChargeSetupService {
@@ -23,8 +25,14 @@ export class FirstChargeSetupService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async create(subscription: SubscriptionAggregate, input: CreateCardSubscriptionInput) {
+  async create(
+    subscription: SubscriptionAggregate,
+    input: CreateCardSubscriptionInput,
+    assertAuthority?: () => Promise<void>,
+  ) {
+    await this.assertCreditBound(subscription)
     await this.subscriptions.save(subscription)
+    await assertAuthority?.()
     const prepared = await this.gateway.prepareCardSubscription(input)
     let stored = await this.required(subscription.id)
     stored.registerProviderSubscription(prepared.providerSubscriptionId)
@@ -39,6 +47,7 @@ export class FirstChargeSetupService {
     await this.payments.save(payment)
     // POST is never retried. An ambiguous answer is recovered by GET and the worker.
     try {
+      await assertAuthority?.()
       const activated = await this.gateway.activateCardSubscription(
         prepared.providerSubscriptionId,
         input,
@@ -93,11 +102,22 @@ export class FirstChargeSetupService {
 
   async resume(id: string): Promise<void> {
     let subscription = await this.required(id)
+    if (
+      !subscription.providerSubscriptionId &&
+      (await new PlanChangeCreditService(
+        this.payments,
+        this.subscriptions,
+        this.gateway,
+        this.clock,
+      ).closeUnstartedDraft(subscription))
+    )
+      return
     const pricing = subscription.firstChargePricing
     const providerId = subscription.providerSubscriptionId
     if (!pricing || pricing.renewalPriceConfirmed || !providerId || !pricing.providerChargeId)
       return
     if (subscription.status === 'CANCELED' || subscription.status === 'EXPIRED') return
+    await this.assertCreditBound(subscription)
     const source = await this.gateway.getSubscription(providerId)
     if (source.providerSubscriptionId !== providerId)
       throw new ValidationError('Assinatura divergente no provedor')
@@ -177,6 +197,26 @@ export class FirstChargeSetupService {
       await this.subscriptions.save(subscription)
       this.logger.error('subscription.first_charge.renewal_canceled', { subscriptionId: id })
     }
+  }
+
+  /** O worker só retoma o destino preparado com a mesma fonte durável de financiamento. */
+  private async assertCreditBound(subscription: SubscriptionAggregate): Promise<void> {
+    if (!subscription.firstChargePricing || !subscription.metadata.planChangeId) return
+    const sourceId = subscription.metadata.planChangeCreditSource
+    if (typeof sourceId !== 'string') throw new CreditSourceBusyError()
+    const source = await this.payments.findById(sourceId)
+    const credit = source?.planChangeCredit
+    if (
+      !credit ||
+      credit.targetSubscriptionId !== subscription.id ||
+      credit.changeId !== subscription.metadata.planChangeId ||
+      credit.consumerId !== subscription.consumerId ||
+      credit.accountId !== subscription.metadata.accountUserId ||
+      credit.targetLeadId !== subscription.metadata.leadId ||
+      credit.targetIdempotencyKey !== subscription.idempotencyKey ||
+      !['EXECUTING', 'UNKNOWN', 'APPLIED'].includes(credit.state)
+    )
+      throw new CreditSourceBusyError()
   }
 
   private async required(id: string) {

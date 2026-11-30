@@ -1,5 +1,7 @@
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
+import { ParentProfileActorSchema } from '@sistemazero/core/family-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
+import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
 import {
   StudioFreeRuntimeRequestSchema,
   StudioLessonRuntimeRequestSchema,
@@ -293,9 +295,19 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       !isPrivilegedActor(headers),
   })
   // Só a conta do responsável: o gateway manda `x-auth-account-id` apenas em sessão de perfil.
-  const assertParentSession = (headers: Record<string, string | undefined>) => {
-    if (headers['x-auth-account-id'] || headers['x-auth-kids-context'] === 'student')
-      throw new AccessDeniedError('Só os responsáveis mudam as chaves da criança.')
+  const parentActor = (headers: Record<string, string | undefined>) => {
+    if (
+      headers['x-auth-account-id'] ||
+      headers['x-auth-kids-context'] !== 'parent' ||
+      headers['x-auth-impersonator-id']
+    )
+      throw new AccessDeniedError('Use a sessão do responsável na área dos pais.')
+    const actor = ParentProfileActorSchema.safeParse({
+      userId: resolveUserId(headers),
+      sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId],
+    })
+    if (!actor.success) throw new AccessDeniedError('Entre novamente na área dos responsáveis.')
+    return actor.data
   }
   const zappyActorAccess = async (actor: {
     userId: string
@@ -1073,41 +1085,36 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { query: ChildrenStatsQuery },
       )
-      // Chaves dos pais por criança (aba Limites da área dos pais). A conta vem do header
-      // confiável; sessão de perfil (a criança) é recusada; o serviço confere a posse do perfil.
+      // Controles por criança: sessão parental atual e manage_consents revalidados no Auth.
       .get(
         '/parents/children/:profileId/controls',
-        async ({ headers, params }) => {
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          assertParentSession(headers)
           return {
-            controls: await parentControls.read(resolveUserId(headers), params.profileId),
+            controls: await parentControls.read(parentActor(headers), params.profileId),
           }
         },
         { params: ParentChildParams },
       )
       .put(
         '/parents/children/:profileId/controls',
-        async ({ headers, params, body }) => {
+        async ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
           const parentControls = requireParentControls()
-          assertParentSession(headers)
-          if (headers['x-auth-impersonator-id'])
-            throw new AccessDeniedError('A sessão de suporte permite somente consultar.')
-          const accountId = resolveUserId(headers)
           return {
-            controls: await parentControls.save(accountId, params.profileId, body, accountId),
+            controls: await parentControls.save(parentActor(headers), params.profileId, body),
           }
         },
         { params: ParentChildParams, body: ParentControlsBody },
       )
-      // Tempo de uso da criança para os pais (aba Limites): hoje e os últimos 7 dias. Mesma régua
-      // de posse das chaves; sessão de perfil recusada; o suporte só lê.
+      // Tempo de uso para responsáveis com read_progress atual, sem depender de gestão financeira.
       .get(
         '/parents/children/:profileId/usage',
-        async ({ headers, params }) => {
+        async ({ headers, params, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
           const usageTime = requireUsageTime()
-          assertParentSession(headers)
-          return { usage: await usageTime.childUsage(resolveUserId(headers), params.profileId) }
+          return { usage: await usageTime.childUsage(parentActor(headers), params.profileId) }
         },
         { params: ParentChildParams },
       )
