@@ -1,10 +1,13 @@
-import { PINTA_LESSON_STORAGE_PROTOCOL, pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
-import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   creativeToolAccessRef,
   isContentFingerprint,
   PINTA_INVENTORY_READER_VERSION,
 } from '@sistemazero/core/creations'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
+import {
+  PINTA_LESSON_STORAGE_PROTOCOL,
+  pintaLessonDraftSealedKey,
+} from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type PintaPaletteBase,
   type PintaPaletteCommitProof,
@@ -328,9 +331,14 @@ export class ReserveCreationUploadService {
         'A capacidade de leitura declarada não é compatível com este formato',
       )
     }
-    if (input.tool === 'lesson-pinta' && formatVersion >= 8 &&
-      (formatVersion !== 8 || reader !== 8 || !input.fingerprint || (input.parts?.length ?? 0) > 0))
-      throw new ValidationError('O desenho completo precisa de impressão, leitor compatível e arquivo único.')
+    if (
+      input.tool === 'lesson-pinta' &&
+      formatVersion >= 8 &&
+      (formatVersion !== 8 || reader !== 8 || !input.fingerprint || (input.parts?.length ?? 0) > 0)
+    )
+      throw new ValidationError(
+        'O desenho completo precisa de impressão, leitor compatível e arquivo único.',
+      )
     if (isStudioFormatTool(input.tool) && formatVersion < STUDIO_PROJECT_FORMAT_VERSION)
       throw new CreationClientOutdatedError(STUDIO_PROJECT_FORMAT_VERSION)
     if (isStudioFormatTool(input.tool) && formatVersion > STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION)
@@ -447,7 +455,9 @@ export class ReserveCreationUploadService {
         ? {}
         : { inventoryFloor: reservation.inventoryFloor }),
       formatVersion,
-      ...(input.tool === 'lesson-pinta' && formatVersion === 8 ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
+      ...(input.tool === 'lesson-pinta' && formatVersion === 8
+        ? { pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL }
+        : {}),
       ...(reader === undefined ? {} : { maxReadFormatVersion: reader }),
       storageKey: studioTicket
         ? studioSealedBlobKey(studioTicket.scope, studioTicket.nonce, 'upload')
@@ -537,13 +547,20 @@ export class CommitCreationUploadService {
       tool: input.tool,
       itemId: input.itemId,
       revision: input.revision,
-      storageRef: input.pintaLessonProof ? pintaLessonDraftSealedKey(input.userId, input.itemId, input.revision, this.creations.audience ?? 'kids') : creationStorageKey(
-        input.userId,
-        input.tool,
-        input.itemId,
-        input.revision,
-        this.creations.audience ?? 'kids',
-      ),
+      storageRef: input.pintaLessonProof
+        ? pintaLessonDraftSealedKey(
+            input.userId,
+            input.itemId,
+            input.revision,
+            this.creations.audience ?? 'kids',
+          )
+        : creationStorageKey(
+            input.userId,
+            input.tool,
+            input.itemId,
+            input.revision,
+            this.creations.audience ?? 'kids',
+          ),
       ...(uploadedParts.length > 0 ? { uploadedParts } : {}),
       ...(input.verifiedPartHashes ? { verifiedPartHashes: input.verifiedPartHashes } : {}),
       ...(input.verifiedFormatVersion !== undefined
@@ -560,7 +577,8 @@ export class CommitCreationUploadService {
       },
     })
     if (!result.ok) {
-      if (result.reason === 'account-deleting') throw new AccessDeniedError('A conta está em exclusão.')
+      if (result.reason === 'account-deleting')
+        throw new AccessDeniedError('A conta está em exclusão.')
       if (result.reason === 'client-outdated') {
         throw new CreationClientOutdatedError(result.requiredVersion)
       }

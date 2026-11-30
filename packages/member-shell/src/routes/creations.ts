@@ -389,7 +389,12 @@ export function createCreationsRoutes(deps: {
       // An explicit receipt distinguishes a server that protected dependencies from one that only stamped the item.
       const requestedReader = parsed.data.maxReadFormatVersion
       const nativeLesson = item.tool === 'lesson-pinta' && parsed.data.formatVersion === 8
-      if (requestedReader !== undefined && (item.tool !== 'pinta' && item.tool !== 'lesson-pinta' || requestedReader > (item.tool === 'lesson-pinta' ? 8 : PINTA_INVENTORY_READER_VERSION))) return invalid()
+      if (
+        requestedReader !== undefined &&
+        ((item.tool !== 'pinta' && item.tool !== 'lesson-pinta') ||
+          requestedReader > (item.tool === 'lesson-pinta' ? 8 : PINTA_INVENTORY_READER_VERSION))
+      )
+        return invalid()
       const reserved = await members.reserveCreationUpload(item.tool, item.itemId, parsed.data)
       if (reserved.status !== 200 || !reserved.body) return response(reserved.status, reserved.body)
       if (session.audience === 'adult') {
@@ -435,7 +440,9 @@ export function createCreationsRoutes(deps: {
           requestedReader,
         ) ||
         confirmedFormat !== (parsed.data.formatVersion ?? 1) ||
-        (nativeLesson && (!deps.pintaLessonDraftCommit || reserved.body.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL)) ||
+        (nativeLesson &&
+          (!deps.pintaLessonDraftCommit ||
+            reserved.body.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL)) ||
         (requestedReader !== undefined && reserved.body.maxReadFormatVersion !== requestedReader)
       ) {
         return NextResponse.json(
@@ -509,7 +516,12 @@ export function createCreationsRoutes(deps: {
       if (!item) return invalid()
       const parsed = CommitBody.safeParse(await req.json().catch(() => null))
       if (parsed.success && parsed.data.paletteWrite) {
-        if (!paletteItem(item) || parsed.data.pintaLessonWrite || parsed.data.uploadedParts?.length || !deps.palette)
+        if (
+          !paletteItem(item) ||
+          parsed.data.pintaLessonWrite ||
+          parsed.data.uploadedParts?.length ||
+          !deps.palette
+        )
           return invalid()
         return deps.palette.commit(req, {
           ...parsed.data.paletteWrite,
@@ -522,8 +534,15 @@ export function createCreationsRoutes(deps: {
       if (incompatible) return incompatible
       if (!parsed.success) return invalid()
       if (parsed.data.pintaLessonWrite) {
-        if (item.tool !== 'lesson-pinta' || parsed.data.uploadedParts?.length || !deps.pintaLessonDraftCommit) return invalid()
-        return deps.pintaLessonDraftCommit(req, item.itemId, parsed.data.revision, keys => deleteManyQuietly(keys, 'o temporário e a revisão anterior da aula'))
+        if (
+          item.tool !== 'lesson-pinta' ||
+          parsed.data.uploadedParts?.length ||
+          !deps.pintaLessonDraftCommit
+        )
+          return invalid()
+        return deps.pintaLessonDraftCommit(req, item.itemId, parsed.data.revision, (keys) =>
+          deleteManyQuietly(keys, 'o temporário e a revisão anterior da aula'),
+        )
       }
       // PARTES que o cliente diz ter enviado: HEAD best-effort no R2 ANTES do members — um 404
       // definitivo é bug de cliente (ou a corrida residual do GC) e vira 409 retriável, sem

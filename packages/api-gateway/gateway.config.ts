@@ -3131,7 +3131,12 @@ const config: GatewayConfigInput = {
       timeoutMs: 55_000,
       pathPattern: '/members/internal/creations/lesson-pinta/:blockId/lesson-seal-commit',
       service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
       transforms: membersInternalTransforms,
       rateLimit: { max: 30, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
       maxBodyBytes: 8192,

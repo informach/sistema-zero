@@ -1,4 +1,3 @@
-import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
@@ -49,6 +48,7 @@ import {
   ReserveCreationUploadService,
 } from './application/creations/creations.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
+import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
 import { BuyStreakFreezeService } from './application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from './application/gamification/challenge-admin.service'
@@ -1571,8 +1571,16 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     creations: {
       pintaLessonSeal: {
-        kids: new PintaLessonDraftService(creationsRepo, new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression), new CommitCreationUploadService(creationsRepo, clock)),
-        adult: new PintaLessonDraftService(adultCreationsRepo, new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression), new CommitCreationUploadService(adultCreationsRepo, clock)),
+        kids: new PintaLessonDraftService(
+          creationsRepo,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(creationsRepo, clock),
+        ),
+        adult: new PintaLessonDraftService(
+          adultCreationsRepo,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(adultCreationsRepo, clock),
+        ),
       },
       studioSeal: {
         repository: { kids: creationsRepo, adult: adultCreationsRepo },

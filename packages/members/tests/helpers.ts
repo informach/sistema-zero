@@ -1,4 +1,3 @@
-import { PintaLessonDraftService } from '../src/application/creations/pinta-lesson-draft.service'
 import { randomUUID } from 'node:crypto'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import { CheckAccessService } from '../src/application/access/check-access.service'
@@ -33,6 +32,7 @@ import {
   resetToolOwnershipCacheForTests,
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
+import { PintaLessonDraftService } from '../src/application/creations/pinta-lesson-draft.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
 import { BuyStreakFreezeService } from '../src/application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
@@ -862,8 +862,16 @@ export function buildApp(
     },
     creations: {
       pintaLessonSeal: {
-        kids: new PintaLessonDraftService(creations, new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression), new CommitCreationUploadService(creations, clock)),
-        adult: new PintaLessonDraftService(adultCreations, new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression), new CommitCreationUploadService(adultCreations, clock)),
+        kids: new PintaLessonDraftService(
+          creations,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(creations, clock),
+        ),
+        adult: new PintaLessonDraftService(
+          adultCreations,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(adultCreations, clock),
+        ),
       },
       adult: {
         list: new ListCreationsService(adultCreations),

@@ -317,7 +317,11 @@ export class DrizzleCreationsRepository implements CreationsRepository {
   ) {}
 
   async isAccountDeleting(accountId: string): Promise<boolean> {
-    const [fence] = await this.db.select({ accountId: accountDeletionFences.accountId }).from(accountDeletionFences).where(eq(accountDeletionFences.accountId, accountId)).limit(1)
+    const [fence] = await this.db
+      .select({ accountId: accountDeletionFences.accountId })
+      .from(accountDeletionFences)
+      .where(eq(accountDeletionFences.accountId, accountId))
+      .limit(1)
     return Boolean(fence)
   }
 
@@ -1043,7 +1047,11 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       if (row?.pendingUnit) throw new PintaCausalError('operation-conflict', input.itemId)
       if (!row) return { ok: false }
       if (input.pintaLessonProof) {
-        const [fence] = await tx.select({ accountId: accountDeletionFences.accountId }).from(accountDeletionFences).where(eq(accountDeletionFences.accountId, row.accountId)).limit(1)
+        const [fence] = await tx
+          .select({ accountId: accountDeletionFences.accountId })
+          .from(accountDeletionFences)
+          .where(eq(accountDeletionFences.accountId, row.accountId))
+          .limit(1)
         if (fence) return { ok: false, reason: 'account-deleting' as const }
       }
       const lessonSeal = authorizePintaLessonSeal(toRecord(row), {

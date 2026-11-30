@@ -16,11 +16,27 @@ describe('loadGatewayConfig', () => {
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
     )
     const block = '22222222-2222-4222-8222-222222222222'
-    expect(registry.resolve('POST', '/members/creations/lesson-pinta/' + block + '/lesson-seal-prepare', 'v1')?.route).toMatchObject({
-      auth: { required: true, strategies: ['jwt'] }, authorize: { statuses: ['active'] }, maxBodyBytes: 1024,
+    expect(
+      registry.resolve(
+        'POST',
+        '/members/creations/lesson-pinta/' + block + '/lesson-seal-prepare',
+        'v1',
+      )?.route,
+    ).toMatchObject({
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      maxBodyBytes: 1024,
     })
-    expect(registry.resolve('POST', '/members/internal/creations/lesson-pinta/' + block + '/lesson-seal-commit', 'v1')?.route).toMatchObject({
-      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] }, maxBodyBytes: 8192, timeoutMs: 55_000,
+    expect(
+      registry.resolve(
+        'POST',
+        '/members/internal/creations/lesson-pinta/' + block + '/lesson-seal-commit',
+        'v1',
+      )?.route,
+    ).toMatchObject({
+      auth: { required: true, strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      maxBodyBytes: 8192,
+      timeoutMs: 55_000,
     })
     const base =
       '/lessons/11111111-1111-4111-8111-111111111111/blocks/22222222-2222-4222-8222-222222222222'
