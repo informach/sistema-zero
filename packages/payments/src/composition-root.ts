@@ -202,6 +202,9 @@ export function createApplication(env: Env): Application {
   })
 
   const rateLimiter = new InMemoryRateLimiter(env.RATE_LIMIT_PER_MINUTE)
+  const financialSourceRateLimiter = new InMemoryRateLimiter(
+    env.FINANCIAL_SOURCE_RATE_LIMIT_PER_MINUTE,
+  )
   // Teto global das rotas de webhook (chave única, não por consumidor/IP).
   const webhookRateLimiter = new WebhookRateLimiter(db, env.WEBHOOK_RATE_LIMIT_PER_MINUTE)
 
@@ -487,6 +490,7 @@ export function createApplication(env: Env): Application {
     logger,
     consumers,
     rateLimiter,
+    financialSourceRateLimiter,
     webhookRateLimiter,
     readiness,
     processPayment,

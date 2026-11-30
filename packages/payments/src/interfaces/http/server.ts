@@ -52,6 +52,8 @@ export interface HttpDeps {
   consumers: ConsumerRepository
   financialSourceReader?: FinancialSourceReader
   rateLimiter: RateLimiter
+  /** Financial proof reads must never consume the checkout/subscription budget. */
+  financialSourceRateLimiter: RateLimiter
   /** Teto global de backpressure das rotas de webhook da Efí (separado do limiter por consumidor). */
   webhookRateLimiter: RateLimiter
   /** Probe de readiness (`/readyz`): banco alcançável + warm-up da Efí concluído. */
@@ -206,7 +208,7 @@ export function createServer(deps: HttpDeps) {
         },
         internalToken: deps.internalToken,
         reader: deps.financialSourceReader,
-        rateLimiter: deps.rateLimiter,
+        rateLimiter: deps.financialSourceRateLimiter,
       }),
     )
     .use(metricsRoutes(deps.getMetrics, deps.env.METRICS_TOKEN))

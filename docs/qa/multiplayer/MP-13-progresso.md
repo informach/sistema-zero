@@ -34,6 +34,8 @@ O transporte limitado e o serviço que vincula a atualização à compra e ao co
 
 A entrada autenticada Members → Gateway → Funil está em [refresh S2S](MP-13-refresh-s2s.md), sem ampliar a rota privada de Payments. Coordenação, orçamento financeiro e aplicação automática continuam pendentes.
 
+O orçamento de observação em Payments já está separado do checkout em [isolamento dos limites](MP-13-orcamento-refresh-financeiro.md). A coordenação distribuída e a aplicação automática ainda são obrigatórias antes de ativar consultas das partidas.
+
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 
 O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução já usa os ponteiros atuais, conforme [leitura atual](MP-13-leitura-atual.md). A composição dos normalizadores e a prova financeira fresca continuam pendentes.

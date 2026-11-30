@@ -141,6 +141,8 @@ const EnvSchema = z
     // ilimitado. Roda no mesmo job periódico da limpeza de idempotência.
     RETENTION_DAYS: z.coerce.number().int().positive().default(30),
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(600),
+    // Independent per-consumer/per-instance backpressure for fresh financial proof reads.
+    FINANCIAL_SOURCE_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(1200),
     // Rate limit GLOBAL das rotas de webhook da Efí (req/min). É um teto de
     // backpressure (cada item de webhook custa 1 INSERT + 1 chamada à Efí), não a
     // autenticação — esta é o EFI_WEBHOOK_SECRET. Chave única (não por IP): o

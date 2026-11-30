@@ -65,6 +65,7 @@ interface BuildOpts {
   recoveryConfigurationReady?: boolean
   async?: boolean
   rateLimit?: number
+  financialSourceRateLimit?: number
   allowedCidrsA?: string[]
   maxBodyBytes?: number
   trustedProxyHops?: number
@@ -260,6 +261,7 @@ function buildApp(opts: BuildOpts = {}) {
     logger: silentLogger,
     consumers,
     rateLimiter: new InMemoryRateLimiter(opts.rateLimit ?? 1000),
+    financialSourceRateLimiter: new InMemoryRateLimiter(opts.financialSourceRateLimit ?? 1200),
     webhookRateLimiter: new InMemoryRateLimiter(opts.webhookRateLimit ?? 1000),
     readiness: opts.readiness ?? (async () => ({ ready: true, checks: { db: 'ok' } })),
     processPayment: new ProcessPaymentService(
@@ -544,6 +546,86 @@ function sig(secret: string, msg: string): string {
   const t = now()
   return `t=${t},v1=${signHmac(secret, msg, t)}`
 }
+
+test('financial observations cannot spend the checkout rate budget', async () => {
+  const path = '/payments/internal/entitlement-sources/observe'
+  const reference = {
+    version: 1 as const,
+    eventId: crypto.randomUUID(),
+    source: { kind: 'payment' as const, id: crypto.randomUUID() },
+    consumerId: 'sys-a',
+    sourceVersion: 1,
+    snapshotHash: 'a'.repeat(64),
+  }
+  const token = 'controlled-financial-budget-token'
+  const { app } = buildApp({
+    rateLimit: 2,
+    financialSourceRateLimit: 2,
+    internalToken: token,
+    financialSourceReader: {
+      async resolveCurrent() {
+        throw new Error('Budget test sends invalid reference before reader')
+      },
+    },
+  })
+  const body = JSON.stringify({ ...reference, version: 2 })
+  const observe = () =>
+    app.handle(
+      new Request(`http://localhost${path}`, {
+        method: 'POST',
+        body,
+        headers: { ...postHeaders(body, { path }), 'x-internal-token': token },
+      }),
+    )
+  // Authenticated malformed requests still consume the read budget, without accessing money.
+  expect((await observe()).status).toBe(400)
+  expect((await observe()).status).toBe(400)
+  const limited = await observe()
+  expect(limited.status).toBe(429)
+  expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0)
+  const payment = await app.handle(
+    new Request('http://localhost/payments', {
+      method: 'POST',
+      body: PIX_BODY,
+      headers: postHeaders(PIX_BODY),
+    }),
+  )
+  expect(payment.status).toBe(201)
+  const secondPayment = () =>
+    app.handle(
+      new Request('http://localhost/payments', {
+        method: 'POST',
+        body: PIX_BODY,
+        headers: postHeaders(PIX_BODY, { key: 'financial-budget-second-checkout' }),
+      }),
+    )
+  expect((await secondPayment()).status).toBe(201)
+  expect((await secondPayment()).status).toBe(429)
+  // The inverse also holds: checkout backpressure does not block a financial observation.
+  const other = buildApp({ rateLimit: 1, financialSourceRateLimit: 1, internalToken: token }).app
+  expect(
+    (
+      await other.handle(
+        new Request('http://localhost/payments', {
+          method: 'POST',
+          body: PIX_BODY,
+          headers: postHeaders(PIX_BODY),
+        }),
+      )
+    ).status,
+  ).toBe(201)
+  expect(
+    (
+      await other.handle(
+        new Request(`http://localhost${path}`, {
+          method: 'POST',
+          body,
+          headers: { ...postHeaders(body, { path }), 'x-internal-token': token },
+        }),
+      )
+    ).status,
+  ).toBe(400)
+})
 
 test('financial authority requires internal token plus owner HMAC and has no unconfigured fallback', async () => {
   const path = '/payments/internal/entitlement-sources/observe',
