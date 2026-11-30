@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T06:35:49.618Z",
+  "at": "2026-11-30T07:11:27.442Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "bb873593f0236808a3434d7fc8c6e4349a6b6245",
-    "run": 46365297476,
+    "source": "b0530cf135a79a6785200651ae7f2adfa0e66084",
+    "run": 46368219484,
     "jobs": 8,
     "conclusion": "success",
-    "includes": "Whole host, all review/continuity readers, restore, canonical shared gzip, immutable teacher model and model source HTTP verification"
+    "includes": "Whole host/review/continuity; immutable model upload and HTTP verification; draft queue isolation and manifest"
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,12 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "b3d3379337063dcac5dd0ccf5b14ecf18848a135",
-    "state": "Core model operation, manifest/root-kind reading and real draft queue isolation pending qualification; no attachment endpoint or active authoring UI"
+    "source": "88c0ce9c53a7b15c0220e3c6caa478c23ed3814b",
+    "run": 46371748467,
+    "state": "Player private model read, lazy seed and complete authoring producer; pending remote qualification. Writer UI inactive."
   },
   "remaining": [
-    "Teacher model direct private upload and attachment to existing draft queue/CAS",
-    "Authoring, all previews and course transfer of immutable model",
+    "Qualify private-model reader and complete authoring producer",
+    "Connect single writer to current form/queue and complete all previews",
+    "Course transfer of immutable model",
     "JavaScript/Python material destinations with target admission/runtime proofs",
     "Remote Chromium and compatible single-writer production rollout"
   ],
@@ -57,5 +59,32 @@
     "sql": "both passed",
     "overall": "failure",
     "remainingFailures": "Formatter only, exact runner patch applied in candidate"
+  },
+  "transactionMilestone": {
+    "source": "0d88818502cf63e10fb642947ca47ddda85c5008",
+    "run": 46369080584,
+    "functional": "success",
+    "sql": "both passed",
+    "types": 5,
+    "remaining": "Formatter only; exact runner patch applied in candidate"
+  },
+  "attachmentMilestone": {
+    "source": "22e4d61827812f5ba43561d0c5390c40c4466990",
+    "run": 46370981629,
+    "attachmentAndStudentMetadataCases": 7,
+    "sourceClientCases": 32,
+    "bffGatewayCases": 86,
+    "sql": "both passed",
+    "typesPassed": [
+      "pinta",
+      "admin",
+      "member-shell",
+      "community-kids"
+    ],
+    "remainingFailures": [
+      "Cloud/host fixture root workspace import; corrected to existing relative path convention",
+      "Members union narrowing before reading initialAsset; explicit check added",
+      "Exact runner formatter patch applied"
+    ]
   }
 }
