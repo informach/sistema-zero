@@ -65,7 +65,9 @@ function canal(
   const fingerprints = new Map<string, { revision: number; fingerprint: string | null }>()
   const remoto = (espiada: CloudPeek): LessonDraftRemote => ({
     revision: espiada.summary.revision,
-    ...(espiada.summary.formatVersion !== undefined ? { formatVersion: espiada.summary.formatVersion } : {}),
+    ...(espiada.summary.formatVersion !== undefined
+      ? { formatVersion: espiada.summary.formatVersion }
+      : {}),
     syncedAt: espiada.summary.syncedAt,
     fingerprint: espiada.summary.contentFingerprint ?? null,
     serverNow: espiada.serverNow,
@@ -115,10 +117,14 @@ function canal(
         // Nada mudou desde a última conversa com a conta: zero HTTP.
         const known = fingerprints.get(id)
         if (
-          marks.get(id) === subida.updatedAt && marks.revision(id) !== undefined &&
-          (ferramenta !== 'pinta' || (known?.revision === marks.revision(id) &&
-            known.fingerprint !== null && known.fingerprint === subida.fingerprint))
-        ) return null
+          marks.get(id) === subida.updatedAt &&
+          marks.revision(id) !== undefined &&
+          (ferramenta !== 'pinta' ||
+            (known?.revision === marks.revision(id) &&
+              known.fingerprint !== null &&
+              known.fingerprint === subida.fingerprint))
+        )
+          return null
         if (ferramenta === 'studio' && subida.documentJson !== undefined)
           throw new Error('O Estúdio precisa produzir seu snapshot pelo caminho canônico.')
         producedFingerprint = subida.fingerprint

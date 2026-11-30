@@ -73,10 +73,7 @@ export type LessonDraftUpload = {
   updatedAt: number
   fingerprint: string | null
   formatVersion?: number
-} & (
-  | { document: unknown; documentJson?: never }
-  | { documentJson: string; document?: never }
-)
+} & ({ document: unknown; documentJson?: never } | { documentJson: string; document?: never })
 
 /**
  * O que o bloco fez com um conflito na subida. `adopted`: o disco já tem o conteúdo da conta (o

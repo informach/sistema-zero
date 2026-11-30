@@ -8,8 +8,8 @@ import { COPY } from '../core/copy'
 import { createPixelSpriteAsset } from '../core/project'
 import { readPintaWorkshopBackup } from '../export/workshopDocument'
 import { decodeWorkshopProjectedMap } from '../export/workshopProjection'
-import { createPintaPersistence } from '../state/persistence'
 import { createMemoryPersistence } from '../state/memoryPersistence'
+import { createPintaPersistence } from '../state/persistence'
 import { createWorkshopPintaPersistence } from '../state/workshopPersistence'
 import { automapFixture } from '../testing/automapFixture'
 import { clearIdbMock } from '../testing/idbMock'
@@ -214,5 +214,5 @@ test('substituir o legado mantém a base local da edição e confirma no mesmo d
   const document = await capture(ref)
   expect(document.root.id).toBe(asset.id)
   expect(document.root.name).toBe('substituido')
-  expect((await persistence.listAllAssets()).map(item => item.id)).toEqual([asset.id])
+  expect((await persistence.listAllAssets()).map((item) => item.id)).toEqual([asset.id])
 })

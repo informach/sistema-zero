@@ -22,7 +22,13 @@ function servidor() {
   const blobs = new Map<string, Uint8Array>()
   const itens = new Map<
     string,
-    { revision: number; fingerprint: string | null; syncedAt: string; pending: number | null; formatVersion?: number }
+    {
+      revision: number
+      fingerprint: string | null
+      syncedAt: string
+      pending: number | null
+      formatVersion?: number
+    }
   >()
   let pendente: { fingerprint: string | null; formatVersion?: number } | null = null
   const fetchImpl: FetchLike = async (input, init) => {
@@ -44,7 +50,10 @@ function servidor() {
             details: { currentRevision: corrente },
           })
         const revision = corrente + 1
-        pendente = { fingerprint: (body.fingerprint as string | undefined) ?? null, formatVersion: Number(body.formatVersion ?? 1) }
+        pendente = {
+          fingerprint: (body.fingerprint as string | undefined) ?? null,
+          formatVersion: Number(body.formatVersion ?? 1),
+        }
         itens.set(chave, {
           revision: corrente,
           fingerprint: atual?.fingerprint ?? null,
@@ -501,8 +510,18 @@ describe('o selo do bloco e a página desatualizada (11/10/2026)', () => {
 describe('documento completo do Pinta da aula', () => {
   test('mesmo relógio com outra impressão sobe; o conteúdo já confirmado não sobe outra vez', async () => {
     const s = servidor()
-    const cloud = createLessonDraftCloud({ viewerId: VIEWER, fetch: s.fetchImpl, marks: { pinta: createMemorySyncedMarks() } })
-    const upload = (fingerprint: string) => async () => ({ document: desenho(fingerprint), name: 'desenho', kind: 'pixel-background', updatedAt: 1000, fingerprint })
+    const cloud = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { pinta: createMemorySyncedMarks() },
+    })
+    const upload = (fingerprint: string) => async () => ({
+      document: desenho(fingerprint),
+      name: 'desenho',
+      kind: 'pixel-background',
+      updatedAt: 1000,
+      fingerprint,
+    })
     try {
       cloud.pinta.enqueue(BLOCO, upload('v2:' + 'a'.repeat(64)))
       await cloud.pinta.confirm(BLOCO, 2000)
@@ -512,28 +531,54 @@ describe('documento completo do Pinta da aula', () => {
       cloud.pinta.enqueue(BLOCO, upload('v2:' + 'b'.repeat(64)))
       await cloud.pinta.confirm(BLOCO, 2000)
       expect(s.reservas).toHaveLength(2)
-    } finally { await cloud.dispose() }
+    } finally {
+      await cloud.dispose()
+    }
   })
 
   test('peek encaminha a capacidade publicada pelo servidor ao leitor do documento', async () => {
     const s = servidor()
     await s.outroAparelho('lesson-pinta', desenho('a'), 'v1:' + 'a'.repeat(64))
-    const cloud = createLessonDraftCloud({ viewerId: VIEWER, fetch: s.fetchImpl, marks: { pinta: createMemorySyncedMarks() } })
-    try { expect((await cloud.pinta.peek(BLOCO))?.formatVersion).toBe(1) }
-    finally { await cloud.dispose() }
+    const cloud = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { pinta: createMemorySyncedMarks() },
+    })
+    try {
+      expect((await cloud.pinta.peek(BLOCO))?.formatVersion).toBe(1)
+    } finally {
+      await cloud.dispose()
+    }
   })
 
   test('o JSON produzido sobe inteiro, sem uma segunda serialização', async () => {
     const s = servidor()
-    const cloud = createLessonDraftCloud({ viewerId: VIEWER, fetch: s.fetchImpl, marks: { pinta: createMemorySyncedMarks() } })
-    const documentJson = JSON.stringify({ format: 'pinta-lesson', version: 1, rootId: 'raiz', gallery: { assets: [] } }, null, 2)
+    const cloud = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { pinta: createMemorySyncedMarks() },
+    })
+    const documentJson = JSON.stringify(
+      { format: 'pinta-lesson', version: 1, rootId: 'raiz', gallery: { assets: [] } },
+      null,
+      2,
+    )
     try {
-      cloud.pinta.enqueue(BLOCO, async () => ({ documentJson, name: 'desenho', kind: 'tilemap', updatedAt: 1000, fingerprint: 'v2:' + 'a'.repeat(64), formatVersion: 1 }))
+      cloud.pinta.enqueue(BLOCO, async () => ({
+        documentJson,
+        name: 'desenho',
+        kind: 'tilemap',
+        updatedAt: 1000,
+        fingerprint: 'v2:' + 'a'.repeat(64),
+        formatVersion: 1,
+      }))
       await cloud.pinta.confirm(BLOCO, 2000)
       const bytes = s.blobs.get('lesson-pinta/' + BLOCO + '/1')
       expect(bytes).toBeDefined()
       if (!bytes) throw Error('Arquivo esperado')
       expect(await gunzipToText(bytes)).toBe(documentJson)
-    } finally { await cloud.dispose() }
+    } finally {
+      await cloud.dispose()
+    }
   })
 })
