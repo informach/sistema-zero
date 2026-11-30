@@ -24,7 +24,11 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
   expectedConsumerId: string
   clock?: () => Date
 }) {
-  return async (input: unknown) => {
+  return async (input: unknown, options?: { signal?: AbortSignal }) => {
+    const ensureActive = () => {
+      if (options?.signal?.aborted) throw new AcceptedPurchaseFinancialRefreshError(503)
+    }
+    ensureActive()
     const request = FinancialSourceRefreshRequestSchema.safeParse(input)
     if (!request.success) throw new AcceptedPurchaseFinancialRefreshError(400)
     if (!deps.expectedConsumerId) throw new AcceptedPurchaseFinancialRefreshError(503)
@@ -32,6 +36,7 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
     if (reference.consumerId !== deps.expectedConsumerId)
       throw new AcceptedPurchaseFinancialRefreshError(403)
     const stored = await deps.repo.acceptedPurchase(contractId)
+    ensureActive()
     if (!stored?.buyer || stored.buyer.accountId !== accountId)
       throw new AcceptedPurchaseFinancialRefreshError(403)
     const subscription = stored.kind === 'subscription'
@@ -43,7 +48,11 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
     )
       throw new AcceptedPurchaseFinancialRefreshError(409)
     const originalHash = await purchasedOfferFingerprint(stored.context.offerSnapshot)
-    const response = await deps.gateway.observeFinancialSource(reference)
+    ensureActive()
+    const response = await deps.gateway.observeFinancialSource(reference, {
+      signal: options?.signal,
+    })
+    ensureActive()
     if (response.status !== 200) throw new AcceptedPurchaseFinancialRefreshError(503)
     let observation: FinancialSourceObservation
     try {
@@ -56,6 +65,7 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
       throw new AcceptedPurchaseFinancialRefreshError(502)
     }
     const facts = observation.snapshot.facts
+    ensureActive()
     if (
       facts.purchaseContract?.id !== stored.id ||
       facts.purchaseContract.hash !== originalHash ||

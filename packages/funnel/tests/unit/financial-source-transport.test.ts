@@ -39,6 +39,50 @@ async function rejection(run: () => Promise<unknown>) {
 }
 
 describe('financial authority HTTP transport', () => {
+  test('a canceled parent retires non-cooperative fetch without waiting for the local timeout', async () => {
+    const pending = Promise.withResolvers<Response>()
+    const entered = Promise.withResolvers<void>()
+    const retired = Promise.withResolvers<void>()
+    const controller = new AbortController()
+    let upstream: AbortSignal | undefined
+    const gateway = client((request) => {
+      upstream = request.signal
+      entered.resolve()
+      return pending.promise
+    })
+    const operation = gateway.observeFinancialSource(reference, { signal: controller.signal })
+    await entered.promise
+    controller.abort(new DOMException('caller canceled', 'AbortError'))
+    // Observe the requested cancellation before resolving a transport that ignores it.
+    expect(upstream?.aborted).toBe(true)
+    const result = await operation
+    expect(result.status).toBe(502)
+    pending.resolve(
+      new Response(
+        new ReadableStream<Uint8Array>({
+          cancel() {
+            retired.resolve()
+          },
+        }),
+      ),
+    )
+    await retired.promise
+  })
+
+  test('an already canceled financial read does not start the network', async () => {
+    let calls = 0
+    const gateway = client(() => {
+      calls++
+      return Response.json({})
+    })
+    const controller = new AbortController()
+    controller.abort()
+    expect(
+      (await gateway.observeFinancialSource(reference, { signal: controller.signal })).status,
+    ).toBe(502)
+    expect(calls).toBe(0)
+  })
+
   test('signs the existing route with its own edge identity, never the referenced consumer', async () => {
     let captured: Request | undefined
     const gateway = client((request) => {

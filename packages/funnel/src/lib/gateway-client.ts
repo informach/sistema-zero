@@ -5,7 +5,11 @@ import {
   FinancialSourceReferenceSchema,
 } from '@sistemazero/core/commerce'
 import type { PlanChangeCreditInput } from '@sistemazero/core/family-plan'
-import { InvalidAuthorityResponseError, readBoundedJsonResponse } from '@sistemazero/core/http'
+import {
+  awaitWithSignal,
+  InvalidAuthorityResponseError,
+  readBoundedJsonResponse,
+} from '@sistemazero/core/http'
 import type { ConfirmInstitutionEnrollmentInput } from '@sistemazero/core/institutions'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 
@@ -234,8 +238,12 @@ export function createGatewayClient(opts: GatewayClientOptions) {
     init: RequestInit,
     ms: number,
     maxResponseBytes?: number,
+    parentSignal?: AbortSignal,
   ): Promise<GatewayResult> {
     const controller = new AbortController()
+    const signal = parentSignal
+      ? AbortSignal.any([parentSignal, controller.signal])
+      : controller.signal
     // Timer REFERENCIADO de propósito (sem unref): garante que o abort dispara
     // mesmo quando só a promise do fetch segura o loop. O clearTimeout no
     // finally evita acúmulo no caminho feliz.
@@ -244,13 +252,19 @@ export function createGatewayClient(opts: GatewayClientOptions) {
       ms,
     )
     try {
-      const res = await doFetch(url, { ...init, signal: controller.signal })
+      const operation = () => doFetch(url, { ...init, signal })
+      const res =
+        maxResponseBytes === undefined
+          ? await operation()
+          : await awaitWithSignal(operation, signal, (lateResponse) => {
+              void lateResponse.body?.cancel().catch(() => {})
+            })
       return {
         status: res.status,
         body:
           maxResponseBytes === undefined
             ? await readBody(res)
-            : await readBoundedJsonResponse(res, maxResponseBytes, controller.signal),
+            : await readBoundedJsonResponse(res, maxResponseBytes, signal),
       }
     } catch (err) {
       if (err instanceof InvalidAuthorityResponseError)
@@ -264,7 +278,12 @@ export function createGatewayClient(opts: GatewayClientOptions) {
         body: {
           error: {
             code: timedOut ? 'GATEWAY_TIMEOUT' : 'GATEWAY_UNREACHABLE',
-            message: err instanceof Error ? err.message : String(err),
+            message:
+              maxResponseBytes !== undefined
+                ? 'Não foi possível consultar a autoridade financeira.'
+                : err instanceof Error
+                  ? err.message
+                  : String(err),
           },
         },
       }
@@ -303,7 +322,10 @@ export function createGatewayClient(opts: GatewayClientOptions) {
 
   return {
     /** Transport only: the owning caller must verify consumer, source, hash and original lease. */
-    async observeFinancialSource(input: FinancialSourceReference): Promise<GatewayResult> {
+    async observeFinancialSource(
+      input: FinancialSourceReference,
+      call?: { signal?: AbortSignal },
+    ): Promise<GatewayResult> {
       const reference = FinancialSourceReferenceSchema.safeParse(input)
       if (!reference.success)
         return { status: 400, body: { error: { code: 'FINANCIAL_SOURCE_INVALID_REFERENCE' } } }
@@ -319,8 +341,9 @@ export function createGatewayClient(opts: GatewayClientOptions) {
           body: rawBody,
           cache: 'no-store',
         },
-        timeoutMs,
+        Math.min(timeoutMs, DEFAULT_TIMEOUT_MS),
         FINANCIAL_SOURCE_MAX_BYTES + 4096,
+        call?.signal,
       )
     },
     /** POST /payments (via gateway → payments). idempotencyKey determinístico por lead. */

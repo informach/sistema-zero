@@ -43,7 +43,10 @@ export class FinancialSourceRefreshGateway implements FinancialSourceRefreshPort
     this.base = url.origin
   }
 
-  async refresh(input: FinancialSourceRefreshRequest, context: { expectedConsumerId: string }) {
+  async refresh(
+    input: FinancialSourceRefreshRequest,
+    context: { expectedConsumerId: string; signal?: AbortSignal },
+  ) {
     const parsed = FinancialSourceRefreshRequestSchema.safeParse(input)
     const expectedConsumerId = context.expectedConsumerId
     if (
@@ -63,6 +66,9 @@ export class FinancialSourceRefreshGateway implements FinancialSourceRefreshPort
       timestamp,
     )
     const controller = new AbortController()
+    const signal = context.signal
+      ? AbortSignal.any([context.signal, controller.signal])
+      : controller.signal
     const timer = setTimeout(
       () => controller.abort(new DOMException('financial refresh timeout', 'TimeoutError')),
       this.timeoutMs,
@@ -80,9 +86,9 @@ export class FinancialSourceRefreshGateway implements FinancialSourceRefreshPort
             },
             redirect: 'error',
             cache: 'no-store',
-            signal: controller.signal,
+            signal,
           }),
-        controller.signal,
+        signal,
         (lateResponse) => {
           void lateResponse.body?.cancel().catch(() => {})
         },
@@ -94,14 +100,14 @@ export class FinancialSourceRefreshGateway implements FinancialSourceRefreshPort
       const observation = await readBoundedJsonResponse(
         response,
         FINANCIAL_SOURCE_MAX_BYTES + 4096,
-        controller.signal,
+        signal,
       )
       const verified = await verifyFinancialSourceObservation(observation, {
         requested: request.reference,
         expectedConsumerId,
         clock: this.options.clock ?? (() => new Date()),
       })
-      controller.signal.throwIfAborted()
+      signal.throwIfAborted()
       if (verified.snapshot.facts.purchaseContract?.id !== request.contractId)
         throw new FinancialSourceUnavailableError()
       return verified

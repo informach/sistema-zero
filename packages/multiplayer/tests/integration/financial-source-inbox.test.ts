@@ -329,7 +329,7 @@ function refreshService(
   authority?: {
     refresh: (
       input: { reference: typeof f.input.requested },
-      context: { expectedConsumerId: string },
+      context: { expectedConsumerId: string; signal?: AbortSignal },
     ) => Promise<typeof f.input.observation>
   },
 ) {
@@ -447,6 +447,77 @@ test('authority failure releases scheduling but cannot refresh stale financial e
     .from(financialSourceRefreshClaims)
     .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
   expect(claim?.token).toBeNull()
+})
+
+test('canceling a refresh discards a late financial observation and releases its actual SQL reservation', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const before = await rig.db
+    .sql`select source_version,snapshot_hash,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  const controller = new AbortController()
+  let receivedSignal: AbortSignal | undefined
+  const service = refreshService(f, {
+    async refresh(input, context) {
+      receivedSignal = context.signal
+      const observed = await f.journal.resolveCurrent(input.reference, context.expectedConsumerId)
+      controller.abort()
+      f.setClock(Date.parse(observed.observedAt) + 100)
+      return observed
+    },
+  })
+  expect(
+    (
+      await applicationRejection(
+        service.execute(f.accountId, f.source, { signal: controller.signal }),
+      )
+    ).message,
+  ).toBe('Não foi possível conferir o estado atual desta compra.')
+  expect(receivedSignal?.aborted).toBe(true)
+  const after = await rig.db
+    .sql`select source_version,snapshot_hash,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  expect(after).toEqual(before)
+  const [claim] = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  expect(claim?.token).toBeNull()
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  const decisions = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    executionBinding(f.accountId),
+    f.clock,
+  )
+  expect(decisions.multiplayer.allowed).toBe(false)
+  expect(decisions.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+})
+
+test('an already canceled refresh creates no SQL reservation and starts no authority call', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const controller = new AbortController()
+  controller.abort()
+  const service = refreshService(f, {
+    async refresh() {
+      throw new Error('Canceled work reached authority')
+    },
+  })
+  expect(
+    (
+      await applicationRejection(
+        service.execute(f.accountId, f.source, { signal: controller.signal }),
+      )
+    ).message,
+  ).toBe('Não foi possível conferir o estado atual desta compra.')
+  const claims = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  expect(claims).toHaveLength(0)
 })
 
 test('failure after actual normalization rolls back the new financial head and releases work for retry', async () => {

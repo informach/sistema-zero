@@ -54,7 +54,7 @@ export async function handleFinancialRefresh(
     const observation = await makeAcceptedPurchaseFinancialRefresh({
       ...deps,
       expectedConsumerId,
-    })(input)
+    })(input, { signal: request.signal })
     return reply(observation)
   } catch (error) {
     if (error instanceof AcceptedPurchaseFinancialRefreshError)

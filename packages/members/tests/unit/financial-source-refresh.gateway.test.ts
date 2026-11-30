@@ -95,6 +95,36 @@ test('Members signs its own edge request without impersonating the financial own
   ).toBe(true)
 })
 
+test('parent cancellation rejects an otherwise valid late observation and aborts the actual transport', async () => {
+  const f = await fixture()
+  const controller = new AbortController()
+  let signal: AbortSignal | null | undefined
+  const client = gateway(async (_input, init) => {
+    signal = init?.signal
+    controller.abort()
+    return Response.json(f.observation)
+  })
+  expect(
+    await rejection(() => client.refresh(f.request, { ...f.context, signal: controller.signal })),
+  ).toBeInstanceOf(FinancialSourceUnavailableError)
+  expect(signal?.aborted).toBe(true)
+})
+
+test('an already canceled parent starts no financial refresh network request', async () => {
+  const f = await fixture()
+  let calls = 0
+  const controller = new AbortController()
+  controller.abort()
+  const client = gateway(async () => {
+    calls++
+    return Response.json(f.observation)
+  })
+  expect(
+    await rejection(() => client.refresh(f.request, { ...f.context, signal: controller.signal })),
+  ).toBeInstanceOf(FinancialSourceUnavailableError)
+  expect(calls).toBe(0)
+})
+
 test('invalid request and divergent trusted owner are rejected before network I/O', async () => {
   const f = await fixture()
   const client = gateway(async () => {

@@ -173,6 +173,37 @@ test('refresh uses the bound account and original contract despite edited lead p
   expect((await f.fake.repo.acceptedPurchase(f.stored.id))?.membersGrantedAt).toBeNull()
 })
 
+test('a canceled application refresh cannot start another money RPC', async () => {
+  const f = await fixture()
+  const controller = new AbortController()
+  controller.abort()
+  expect(await statusOf(() => f.refresh(f.request, { signal: controller.signal }))).toBe(503)
+  expect(f.calls()).toBe(0)
+})
+
+test('HTTP cancellation during observation reaches the financial transport and cannot return a positive body', async () => {
+  const f = await fixture()
+  const controller = new AbortController()
+  const request = new Request(httpRequest(f.request), { signal: controller.signal })
+  let financialSignal: AbortSignal | undefined
+  const response = await handleFinancialRefresh(request, {
+    internalToken: 'controlled-financial-refresh-token',
+    repo: f.fake.repo,
+    clock: () => new Date(Date.parse(f.original.observedAt) + 100),
+    gateway: {
+      async observeFinancialSource(_reference, options) {
+        financialSignal = options?.signal
+        controller.abort()
+        return { status: 200, body: f.original }
+      },
+    },
+  })
+  expect(response.status).toBe(503)
+  expect(financialSignal?.aborted).toBe(true)
+  expect(await response.json()).toEqual({ error: { code: 'FINANCIAL_SOURCE_REFRESH_FAILED' } })
+  expect((await f.fake.repo.acceptedPurchase(f.stored.id))?.membersGrantedAt).toBeNull()
+})
+
 test('ownership, source kind, source id and consumer are checked before any money RPC', async () => {
   const f = await fixture()
   for (const request of [
