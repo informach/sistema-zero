@@ -158,6 +158,23 @@
           "adminBoundary": "1pass/0fail/2asserts: recusa antes da purga externa",
           "independentReview": "P1 de reativação corrigido; P2 de reutilização por DELETE direto corrigido com intenção e consulta do recibo terminal",
           "scope": "Cerca permanente da cascata legada. Não implementa o protocolo novo de remoção adulta, UI, recuperação de guarda ou purga distribuída."
+        },
+        {
+          "kind": "durable_family_identity_backfill",
+          "migration": "0034_cold_hydra",
+          "runbook": "docs/implantacao/fase-1/migracao-identidade.md",
+          "postgresql": {
+            "passed": 58,
+            "failed": 0,
+            "assertions": 257
+          },
+          "scope": "Coorte congelada, checkpoint por item, CLI dry-run/apply limitado e retomável. Sem aplicação real em staging/produção. Não conclui P1-02/P1-20.",
+          "independentReview": {
+            "findings": 1,
+            "corrected": 1,
+            "red": "0pass/1fail:23505 de outro principal prendia o primeiro item",
+            "green": "58pass/0fail/257asserts"
+          }
         }
       ],
       "limitations": [
@@ -370,8 +387,12 @@
           "adminCatalogRegression": "10pass/0fail/20asserts",
           "independentReview": "Sem novo achado material no recorte de bootstrap/recibo/Gateway.",
           "adminPath": "/admin/catalogo/familias",
-          "browserQualification": "pending_github_execution",
-          "scope": "Prepara e consulta hipótese em rascunho; não publica revisão, ativa produtos/ofertas ou cobra. UI ligada ao BFF; navegador e builds aguardam GitHub."
+          "browserQualification": "passed_component_browser",
+          "scope": "Prepara e consulta hipótese em rascunho; não publica revisão, ativa produtos/ofertas ou cobra. UI ligada ao BFF; ensaio de componente com transporte controlado aprovado no GitHub. Build global/implantação e qualificação integral continuam pendentes.",
+          "browserRunId": 46354417603,
+          "browserSha": "8db63e62fe8401c9c456674464ced9103749344e",
+          "viewports": [1440, 1024, 768, 390, 320],
+          "visualInspection": "Capturas inspecionadas; cobertura adaptada para ficar junto ao preço em celular. Tema único do Console mantido. Homologação integrada e aceite humano pendentes."
         }
       ],
       "limitations": [

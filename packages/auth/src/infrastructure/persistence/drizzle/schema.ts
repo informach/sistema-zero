@@ -28,6 +28,10 @@ import {
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
+import {
+  FAMILY_IDENTITY_BACKFILL_ITEM_STATES,
+  FAMILY_IDENTITY_BACKFILL_REASONS,
+} from '../../../domain/family/family-identity-backfill'
 import { INSTITUTION_LINK_SUBJECT_KINDS } from '../../../domain/institution-links/institution-link'
 
 // Este package compartilha o MESMO Postgres do payments/funnel, mas é dono do
@@ -1006,7 +1010,73 @@ export const profileConsentDecisions = auth.table(
   ],
 )
 
+/** Coorte congelada e checkpoint da migração. Sem FK destrutiva para os sujeitos históricos. */
+export const familyIdentityBackfillRuns = auth.table(
+  'family_identity_backfill_runs',
+  {
+    id: uuid('id').primaryKey(),
+    requestHash: text('request_hash').notNull(),
+    policyVersion: text('policy_version').notNull(),
+    state: text('state', { enum: ['running', 'completed', 'needs_review'] }).notNull(),
+    cohortSha256: text('cohort_sha256').notNull(),
+    cohortCount: integer('cohort_count').notNull(),
+    capturedAt: timestamp('captured_at', { withTimezone: true }).notNull(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('family_identity_backfill_runs_count_ck', sql`${t.cohortCount} >= 0`),
+    check(
+      'family_identity_backfill_runs_state_ck',
+      sql`${t.state} in ('running','completed','needs_review')`,
+    ),
+    check(
+      'family_identity_backfill_runs_hash_ck',
+      sql`${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.cohortSha256} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'family_identity_backfill_runs_finish_ck',
+      sql`(${t.state} = 'running' and ${t.finishedAt} is null) or (${t.state} <> 'running' and ${t.finishedAt} is not null and ${t.finishedAt} >= ${t.capturedAt})`,
+    ),
+  ],
+)
+
+export const familyIdentityBackfillItems = auth.table(
+  'family_identity_backfill_items',
+  {
+    runId: uuid('run_id').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    expectedAccountUserId: uuid('expected_account_user_id').notNull(),
+    state: text('state', { enum: FAMILY_IDENTITY_BACKFILL_ITEM_STATES }).notNull(),
+    reason: text('reason', { enum: FAMILY_IDENTITY_BACKFILL_REASONS }),
+    familyId: uuid('family_id'),
+    processedAt: timestamp('processed_at', { withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'family_identity_backfill_run_fk',
+      columns: [t.runId],
+      foreignColumns: [familyIdentityBackfillRuns.id],
+    }).onDelete('restrict'),
+    primaryKey({ columns: [t.runId, t.profileId] }),
+    index('family_identity_backfill_items_pending_idx').on(t.runId, t.state, t.profileId),
+    check(
+      'family_identity_backfill_items_state_ck',
+      sql`${t.state} in (${sqlList(FAMILY_IDENTITY_BACKFILL_ITEM_STATES)})`,
+    ),
+    check(
+      'family_identity_backfill_items_reason_ck',
+      sql`${t.reason} is null or ${t.reason} in (${sqlList(FAMILY_IDENTITY_BACKFILL_REASONS)})`,
+    ),
+    check(
+      'family_identity_backfill_items_result_ck',
+      sql`(${t.state} = 'pending' and ${t.processedAt} is null and ${t.reason} is null and ${t.familyId} is null) or (${t.state} = 'needs_review' and ${t.processedAt} is not null and ${t.reason} is not null and ${t.familyId} is null) or (${t.state} = 'preserved' and ${t.processedAt} is not null and ${t.reason} is null and ${t.familyId} is not null) or (${t.state} = 'already_canonical' and ${t.processedAt} is not null and ${t.reason} is null)`,
+    ),
+  ],
+)
+
 export const schema = {
+  familyIdentityBackfillRuns,
+  familyIdentityBackfillItems,
   familyAccounts,
   familyMembers,
   guardianAuthorities,

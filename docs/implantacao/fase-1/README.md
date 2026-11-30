@@ -24,3 +24,6 @@ O [registro estruturado](execucao.json) acompanha as 21 tarefas, suas dependênc
 ## Situação do registro
 
 P1-01, P1-02, P1-03 e P1-04 estão em andamento. Há contratos compartilhados, persistência e convites familiares, além da fonte e persistência de preços/cotações e da decisão de direitos positivos/continuidade. O [registro do catálogo](catalogo-cotacoes.md) descreve os endpoints, as provas e as limitações atuais. O [adendo de contratos de continuidade](contratos-continuidade.md) delimita o trabalho próprio sem liberar o editor inteiro. Nenhuma das 21 tarefas está integralmente encerrada: leitores, admissão, exclusão, direitos positivos, cotação/checkout, demais fluxos, interface e homologação continuam no plano. As novas rotas de família ainda não foram registradas na aplicação pública. A implementação integral inclui engenharia, conteúdo e operação; artefatos editoriais sem ensaio não equivalem a publicações vendáveis.
+
+
+O [catálogo e suas cotações](catalogo-cotacoes.md) registram as ofertas em rascunho, APIs e tela administrativa de famílias. O [roteiro de migração da identidade](migracao-identidade.md) descreve a coorte congelada e a execução retomável. Esses blocos possuem provas próprias e não representam conclusão da fase inteira.

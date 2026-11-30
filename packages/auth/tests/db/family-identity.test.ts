@@ -18,6 +18,7 @@ import { GuardianService } from '../../src/application/guardians/guardian.servic
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
+import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
@@ -26,10 +27,13 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/drizzle/family.repository'
+import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import {
   auditLogs,
   familyAccounts,
+  familyIdentityBackfillItems,
+  familyIdentityBackfillRuns,
   familyMembers,
   guardianAuthorities,
   guardianInvitations,
@@ -1774,5 +1778,503 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       code: 'ACCOUNT_DELETION_IN_PROGRESS',
     })
     expect(await usersRepo.findById(userId)).toBeNull()
+  })
+
+  function backfill() {
+    return new DrizzleFamilyIdentityBackfillRepository(current().db, randomUUID)
+  }
+  function migrationCommand(...profileIds: string[]): FamilyIdentityBackfillCommand {
+    return { runId: randomUUID(), selection: { kind: 'profiles', profileIds } }
+  }
+
+  test('inventário de migração é READ ONLY e não cria família, aceite ou execução', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId)
+    const before = await current().db.select().from(familyIdentityBackfillRuns)
+    expect(await backfill().preview(now)).toMatchObject({ mode: 'dry_run', noMutation: true })
+    expect(await current().db.select().from(familyIdentityBackfillRuns)).toHaveLength(before.length)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, profileId)))[0]
+        ?.custodyKind,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, userId)),
+    ).toHaveLength(0)
+  })
+
+  test('migração congela coorte, retoma em outro worker e preserva IDs sem inventar consentimentos', async () => {
+    const userId = await newUser(),
+      first = await legacyProfile(userId),
+      second = await legacyProfile(userId)
+    await current().db.update(profiles).set({ status: 'archived' }).where(eq(profiles.id, second))
+    const command = migrationCommand(first, second)
+    const start = await backfill().start(command, now)
+    expect(start).toMatchObject({ state: 'running', cohortCount: 2, counts: { pending: 2 } })
+    const late = await legacyProfile(userId)
+    expect(
+      await rejectionOf(() =>
+        backfill().start(
+          {
+            runId: command.runId,
+            selection: { kind: 'profiles', profileIds: [first, second, late] },
+          },
+          now,
+        ),
+      ),
+    ).toMatchObject({ code: 'FAMILY_STATE_CONFLICT' })
+    expect(await backfill().start(command, new Date(now.getTime() + 1_000))).toEqual(start)
+    expect((await backfill().next(command.runId, now)).summary?.counts).toMatchObject({
+      pending: 1,
+      preserved: 1,
+    })
+    const resumed = new DrizzleFamilyIdentityBackfillRepository(current().db, randomUUID)
+    const result = await resumed.next(command.runId, now)
+    expect(result.summary).toMatchObject({
+      state: 'completed',
+      cohortCount: 2,
+      counts: { pending: 0, preserved: 2 },
+    })
+    const rows = await current()
+      .db.select()
+      .from(profiles)
+      .where(sql`${profiles.id} in (${first}::uuid, ${second}::uuid)`)
+    expect(
+      rows.every((row) => row.accountUserId === userId && row.custodyKind === 'family_account'),
+    ).toBe(true)
+    expect(new Set(rows.map((row) => row.familyId)).size).toBe(1)
+    const guardians = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(eq(profileGuardians.userId, userId))
+    expect(guardians).toHaveLength(2)
+    expect(
+      guardians.every(
+        (row) => row.acceptedAt === null && row.activationBasis === 'preserved_legacy_owner',
+      ),
+    ).toBe(true)
+    expect(
+      await current()
+        .db.select()
+        .from(profileConsentDecisions)
+        .where(eq(profileConsentDecisions.profileId, first)),
+    ).toHaveLength(0)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, late)))[0]?.custodyKind,
+    ).toBeNull()
+  })
+
+  test('dois workers disputando o último perfil produzem uma preservação e um checkpoint', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    const results = await Promise.all([
+      backfill().next(command.runId, now),
+      backfill().next(command.runId, now),
+    ])
+    expect(results.filter((result) => result.processed)).toHaveLength(1)
+    expect((await backfill().report(command.runId))?.counts.preserved).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, userId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(eq(profileGuardians.profileId, profileId)),
+    ).toHaveLength(1)
+    expect((await backfill().start(command, now)).state).toBe('completed')
+  })
+
+  test('dono indisponível e mudança de dono na coorte exigem revisão, sem substituição automática', async () => {
+    const blocked = await newUser(),
+      profileId = await legacyProfile(blocked),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    await new DrizzleUserRepository(current().db).prepareDeletion(blocked)
+    expect((await backfill().next(command.runId, now)).summary).toMatchObject({
+      state: 'needs_review',
+      counts: { needs_review: 1 },
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, command.runId))
+      )[0]?.reason,
+    ).toBe('owner_unavailable')
+    const owner = await newUser(),
+      other = await newUser(),
+      changed = await legacyProfile(owner),
+      second = migrationCommand(changed)
+    await backfill().start(second, now)
+    await current()
+      .db.update(profiles)
+      .set({ accountUserId: other })
+      .where(eq(profiles.id, changed))
+    expect((await backfill().next(second.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, second.runId))
+      )[0]?.reason,
+    ).toBe('owner_changed')
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, changed)))[0]?.custodyKind,
+    ).toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, other)),
+    ).toHaveLength(0)
+  })
+
+  test('conflito de guardião revogado desfaz família criada no savepoint e não o ressuscita', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      authorityId = randomUUID()
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId,
+      userId: owner,
+      method: 'legacy_owner_record',
+      purpose: 'preserve_existing_profile_administration',
+      state: 'confirmed',
+      policyVersion: 'legacy-profile-owner-v1',
+      evidenceRef: profileId,
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId,
+        userId: owner,
+        role: 'principal',
+        state: 'revoked',
+        permissions: ['read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'preserved_legacy_owner',
+        acceptedAt: null,
+        startsAt: now,
+        endsAt: now,
+      })
+    const command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, command.runId))
+      )[0]?.reason,
+    ).toBe('family_conflict')
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+    ).toHaveLength(0)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, profileId))
+      )[0]?.state,
+    ).toBe('revoked')
+  })
+
+  test('coorte respeita custódia explícita e não reativa autoridade retirada', async () => {
+    const home = await household()
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(eq(profileGuardians.profileId, home.profileId))
+    const command = migrationCommand(home.profileId)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.counts).toMatchObject({
+      already_canonical: 1,
+      preserved: 0,
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, home.profileId))
+      )[0]?.state,
+    ).toBe('revoked')
+    expect(
+      await databaseError(() =>
+        current()
+          .db.update(familyIdentityBackfillItems)
+          .set({ state: 'preserved', familyId: null })
+          .where(eq(familyIdentityBackfillItems.runId, command.runId)),
+      ),
+    ).toBe('23514')
+  })
+
+  test('falha no checkpoint reverte perfil e família; retry retoma o mesmo item', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    await current().sql.unsafe(
+      `create function auth.fail_family_backfill_test() returns trigger language plpgsql as $$ begin raise exception 'checkpoint failed'; end $$`,
+    )
+    await current().sql.unsafe(
+      'create trigger fail_family_backfill_test before update on auth.family_identity_backfill_items for each row execute function auth.fail_family_backfill_test()',
+    )
+    try {
+      expect(await databaseError(() => backfill().next(command.runId, now))).toBe('P0001')
+      expect((await backfill().report(command.runId))?.counts).toMatchObject({
+        pending: 1,
+        preserved: 0,
+      })
+      expect(
+        (await current().db.select().from(profiles).where(eq(profiles.id, profileId)))[0]
+          ?.custodyKind,
+      ).toBeNull()
+      expect(
+        await current()
+          .db.select()
+          .from(familyAccounts)
+          .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+      ).toHaveLength(0)
+    } finally {
+      await current().sql.unsafe(
+        'drop trigger fail_family_backfill_test on auth.family_identity_backfill_items',
+      )
+      await current().sql.unsafe('drop function auth.fail_family_backfill_test()')
+    }
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('completed')
+  })
+
+  test('CLI de migração mantém dry-run sem efeitos e retoma a coorte com a mesma chave', async () => {
+    const owner = await newUser(),
+      first = await legacyProfile(owner),
+      second = await legacyProfile(owner)
+    const runId = randomUUID()
+    if (!configuredUrl) throw new Error('Banco ausente.')
+    const url = new URL(configuredUrl)
+    url.pathname = `/${databaseName}`
+    const cli = async (args: string[], environment?: string) => {
+      const child = Bun.spawn(
+        [process.execPath, '--no-env-file', 'scripts/backfill-family-identity.ts', ...args],
+        {
+          cwd: path.join(import.meta.dir, '../..'),
+          env: {
+            ...process.env,
+            DATABASE_URL: url.toString(),
+            RAILWAY_ENVIRONMENT_NAME: environment,
+          },
+          stdout: 'pipe',
+          stderr: 'pipe',
+        },
+      )
+      const [output, error, exitCode] = await Promise.all([
+        new Response(child.stdout).text(),
+        new Response(child.stderr).text(),
+        child.exited,
+      ])
+      return { output, error, exitCode }
+    }
+    const before = (await current().db.select().from(familyIdentityBackfillRuns)).length
+    const dry = await cli(['--environment', 'local'])
+    expect(dry.exitCode).toBe(0)
+    expect(JSON.parse(dry.output)).toMatchObject({ mode: 'dry_run', noMutation: true })
+    expect(await current().db.select().from(familyIdentityBackfillRuns)).toHaveLength(before)
+    expect(
+      (await cli(['--environment', 'local', '--apply', '--dry-run', '--run-id', runId])).exitCode,
+    ).toBe(1)
+    const wrong = await cli(
+      ['--environment', 'staging', '--apply', '--run-id', runId],
+      'production',
+    )
+    expect(wrong.exitCode).toBe(1)
+    expect(wrong.error).toContain('FAMILY_IDENTITY_BACKFILL_CONFIGURATION_FAILED')
+    expect(wrong.error).not.toContain(url.toString())
+    const args = [
+      '--environment',
+      'local',
+      '--apply',
+      '--run-id',
+      runId,
+      '--profiles',
+      `${first},${second}`,
+      '--limit',
+      '1',
+    ]
+    const started = await cli(args)
+    expect(started.exitCode).toBe(0)
+    expect(JSON.parse(started.output)).toMatchObject({
+      state: 'running',
+      cohortCount: 2,
+      counts: { preserved: 1, pending: 1 },
+    })
+    const resumed = await cli(args)
+    expect(resumed.exitCode).toBe(0)
+    expect(JSON.parse(resumed.output)).toMatchObject({
+      state: 'completed',
+      cohortCount: 2,
+      counts: { preserved: 2, pending: 0 },
+    })
+  })
+
+  test('outro principal ativo vira conflito de família e não trava o próximo item da fila', async () => {
+    const owner = await newUser(),
+      otherPrincipal = await newUser()
+    const [conflicted, valid] = [await legacyProfile(owner), await legacyProfile(owner)].sort()
+    if (!conflicted || !valid) throw new Error('Perfis ausentes.')
+    const authorityId = randomUUID()
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId: conflicted,
+      userId: otherPrincipal,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'manual-review-test-v1',
+      evidenceRef: randomUUID(),
+      verifiedBy: randomUUID(),
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId: conflicted,
+        userId: otherPrincipal,
+        role: 'principal',
+        state: 'active',
+        permissions: ['read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'verified_transfer',
+        acceptedAt: now,
+        startsAt: now,
+      })
+    const command = migrationCommand(conflicted, valid)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.counts).toMatchObject({
+      needs_review: 1,
+      pending: 1,
+    })
+    expect((await backfill().next(command.runId, now)).summary).toMatchObject({
+      state: 'needs_review',
+      counts: { preserved: 1, needs_review: 1, pending: 0 },
+    })
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(
+            and(
+              eq(familyIdentityBackfillItems.runId, command.runId),
+              eq(familyIdentityBackfillItems.profileId, conflicted),
+            ),
+          )
+      )[0]?.reason,
+    ).toBe('family_conflict')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(profileGuardians)
+          .where(eq(profileGuardians.profileId, conflicted))
+      )[0]?.userId,
+    ).toBe(otherPrincipal)
+    expect(
+      await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(and(eq(profileGuardians.profileId, conflicted), eq(profileGuardians.userId, owner))),
+    ).toHaveLength(0)
+  })
+
+  test('migração não confirma prova vencida para recuperar um principal legado', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      authorityId = randomUUID()
+    await current()
+      .db.insert(guardianAuthorities)
+      .values({
+        id: authorityId,
+        profileId,
+        userId: owner,
+        method: 'legacy_owner_record',
+        purpose: 'preserve_existing_profile_administration',
+        state: 'confirmed',
+        policyVersion: 'legacy-profile-owner-v1',
+        evidenceRef: profileId,
+        assessedAt: new Date(now.getTime() - 1_000),
+        expiresAt: now,
+      })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId,
+        userId: owner,
+        role: 'principal',
+        state: 'active',
+        permissions: ['read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'preserved_legacy_owner',
+        acceptedAt: null,
+        startsAt: now,
+      })
+    const command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+    ).toHaveLength(0)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(guardianAuthorities)
+          .where(eq(guardianAuthorities.id, authorityId))
+      )[0]?.expiresAt,
+    ).toEqual(now)
+  })
+
+  test('perfil removido depois da captura não é recriado pela migração', async () => {
+    const owner = await newUser(),
+      profileId = await legacyProfile(owner),
+      command = migrationCommand(profileId)
+    await backfill().start(command, now)
+    await current().db.delete(profiles).where(eq(profiles.id, profileId))
+    expect((await backfill().next(command.runId, now)).summary?.state).toBe('needs_review')
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyIdentityBackfillItems)
+          .where(eq(familyIdentityBackfillItems.runId, command.runId))
+      )[0]?.reason,
+    ).toBe('profile_missing')
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, profileId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(familyAccounts)
+        .where(eq(familyAccounts.legacyOwnerUserId, owner)),
+    ).toHaveLength(0)
   })
 })

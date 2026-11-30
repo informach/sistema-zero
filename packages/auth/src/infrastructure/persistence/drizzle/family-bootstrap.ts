@@ -2,7 +2,7 @@ import {
   FAMILY_MEMBER_PERMISSIONS,
   PROFILE_GUARDIAN_PERMISSIONS,
 } from '@sistemazero/core/family-identity'
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq, ne, sql } from 'drizzle-orm'
 import { FamilyStateConflictError } from '../../../domain/family/family.errors'
 import type { Database } from './db'
 import {
@@ -85,13 +85,42 @@ export async function attachLegacyProfileGuardian(
       (profile.custodyKind !== 'family_account' || profile.familyId !== familyId))
   )
     throw new FamilyStateConflictError()
+  const [otherPrincipal] = await tx
+    .select({ userId: profileGuardians.userId })
+    .from(profileGuardians)
+    .where(
+      and(
+        eq(profileGuardians.profileId, profileId),
+        eq(profileGuardians.role, 'principal'),
+        eq(profileGuardians.state, 'active'),
+        ne(profileGuardians.userId, userId),
+      ),
+    )
+    .limit(1)
+  if (otherPrincipal) throw new FamilyStateConflictError()
   const [existing] = await tx
     .select()
     .from(profileGuardians)
     .where(and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, userId)))
     .limit(1)
   if (existing) {
-    if (existing.state !== 'active' || existing.role !== 'principal')
+    if (
+      existing.state !== 'active' ||
+      existing.role !== 'principal' ||
+      existing.startsAt > now ||
+      (existing.endsAt !== null && existing.endsAt <= now)
+    )
+      throw new FamilyStateConflictError()
+    const [authority] = await tx
+      .select()
+      .from(guardianAuthorities)
+      .where(eq(guardianAuthorities.id, existing.authorityDecisionRef))
+      .limit(1)
+    if (
+      authority?.state !== 'confirmed' ||
+      authority.assessedAt > now ||
+      (authority.expiresAt !== null && authority.expiresAt <= now)
+    )
       throw new FamilyStateConflictError()
   } else {
     const authorityId = newId()
