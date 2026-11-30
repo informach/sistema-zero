@@ -183,6 +183,59 @@ describe('⭐ os textos dos palcos jeito-* cabem, no celular e no computador', (
     })
   }
 
+  // O painel de início, vitória e derrota da tela de partida (Aulas 1 e 8) não cobre os corações
+  // das vidas: centrado, ele subia por cima deles no celular (01/12/2026).
+  test.each(
+    Object.entries(LARGURAS),
+  )('o painel da partida não cobre os corações (%s)', (_j, largura) => {
+    const num = (texto: string, nome: string) =>
+      Number(texto.match(new RegExp(` ${nome}="([^"]*)"`))?.[1])
+    let paineis = 0
+    const conferirHtml = (nome: string, html: string) => {
+      let pe = Number.NaN
+      for (const m of html.matchAll(
+        /<g data-coracoes="[^"]*" data-pe-dos-coracoes="([^"]*)"|<g data-painel="([^"]*)" data-pe-do-jogo="([^"]*)"><rect data-painel-fundo[^>]*>/g,
+      )) {
+        if (m[1] !== undefined) {
+          pe = Number(m[1])
+          continue
+        }
+        paineis++
+        const topo = num(m[0], 'y')
+        const fundo = topo + num(m[0], 'height')
+        expect(Number.isFinite(pe) && Number.isFinite(topo), nome).toBe(true)
+        expect(topo, `${nome}: o painel ${m[2]} cobre os corações`).toBeGreaterThan(pe)
+        expect(fundo, `${nome}: o painel ${m[2]} sai do jogo`).toBeLessThanOrEqual(
+          Number(m[3]) + 0.01,
+        )
+      }
+    }
+    for (const cena of ['jeito-aparencia-regra', 'jeito-versao-publicada'] as const) {
+      const { Palco } = TELAS_DO_JEITO[cena]
+      for (const [i, s] of estados(cena).entries())
+        conferirHtml(
+          `${cena} #${i}`,
+          renderToStaticMarkup(
+            <LarguraConhecidaDaCena.Provider value={largura}>
+              <Palco state={s} />
+            </LarguraConhecidaDaCena.Provider>,
+          ),
+        )
+    }
+    for (const q of JEITO_PREDICTION_SCENE_IDS)
+      for (const result of [false, true])
+        conferirHtml(
+          `${q} ${result ? 'depois' : 'antes'}`,
+          renderToStaticMarkup(
+            <LarguraConhecidaDaCena.Provider value={largura}>
+              <JeitoQuizScene scene={q} result={result} />
+            </LarguraConhecidaDaCena.Provider>,
+          ),
+        )
+    // Anti-vácuo: os painéis de início, vitória e derrota foram encontrados.
+    expect(paineis).toBeGreaterThan(5)
+  })
+
   test.each(
     Object.entries(LARGURAS),
   )('o corte do Quadro 64 não risca a legenda da fila (%s)', (_j, largura) => {

@@ -243,7 +243,7 @@ export function TelaDaPartida({
   const palco = usePalco()
   // O passo entre as linhas do painel vem da letra NA TELA (no celular ela cresce até o piso, e o
   // passo de fábrica encavalava as linhas).
-  const passo = (tamanho: number) => palco.letra(tamanho) * (palco.estreito ? 1.15 : LINHA)
+  const passoCom = (fator: number) => (tamanho: number) => palco.letra(tamanho) * fator
   const s = w / JOGO.w
   const h = JOGO.h * s
   const px = (v: number) => x + v * s
@@ -283,8 +283,24 @@ export function TelaDaPartida({
               { texto: 'ENTER: início', tamanho: letra },
             ]
           : []
-  const altura = linhasDoPainel.reduce((soma, l) => soma + passo(l.tamanho), 0)
-  let topo = y + h / 2 - altura / 2
+  // O painel fica no meio do jogo, mas NUNCA por cima dos corações do placar: no celular a letra
+  // cresce até o piso e o painel centrado subia sobre eles. O retângulo começa abaixo do pé dos
+  // corações (`coracao` vai de y - r/2 a y + r) e termina dentro do jogo; sem espaço, as linhas
+  // ficam mais juntas e, no último caso, o retângulo é cortado no pé do jogo.
+  const raioDoCoracao = 14 * s + 3
+  const peDosCoracoes = py(84) + raioDoCoracao
+  const topoMinimo = peDosCoracoes + 4 + 8
+  const peDoJogo = y + h - 4
+  const alturaCom = (p: (tamanho: number) => number) =>
+    linhasDoPainel.reduce((soma, l) => soma + p(l.tamanho), 0)
+  let passo = passoCom(palco.estreito ? 1.15 : LINHA)
+  let altura = alturaCom(passo)
+  if (palco.estreito && topoMinimo + altura + 4 > peDoJogo) {
+    passo = passoCom(1)
+    altura = alturaCom(passo)
+  }
+  let topo = Math.max(topoMinimo, Math.min(y + h / 2 - altura / 2, peDoJogo - 4 - altura))
+  const alturaDoRetangulo = Math.min(altura + 12, peDoJogo - (topo - 8))
   const pedra =
     tela !== 'jogando'
       ? null
@@ -317,7 +333,7 @@ export function TelaDaPartida({
       >
         {`Meta: ${meta}`}
       </Texto>
-      <g data-coracoes={vidas}>
+      <g data-coracoes={vidas} data-pe-dos-coracoes={peDosCoracoes}>
         {Array.from({ length: JEITO_PARTIDA_NAVE.vidas }, (_, i) => (
           <path
             // biome-ignore lint/suspicious/noArrayIndexKey: os três corações são fixos.
@@ -378,12 +394,13 @@ export function TelaDaPartida({
       )}
       {/* O painel da tela de início e do resultado (na partida, nenhum: o título não é escrito). */}
       {linhasDoPainel.length > 0 && (
-        <g data-painel={tela}>
+        <g data-painel={tela} data-pe-do-jogo={peDoJogo}>
           <rect
+            data-painel-fundo
             x={x + 10}
             y={topo - 8}
             width={w - 20}
-            height={altura + 12}
+            height={alturaDoRetangulo}
             rx={6}
             fill="#0c1a34"
             opacity={0.94}
