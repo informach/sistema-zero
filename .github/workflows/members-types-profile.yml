@@ -1,7 +1,11 @@
 name: Diagnóstico de memória da tipagem Members
 
-# Instrumentação manual. Não substitui nenhum check e não contém implantação.
+# Instrumentação escopada à alteração deste diagnóstico; também admite despacho após entrar na main.
+# Não substitui nenhum check e não contém implantação.
 on:
+  push:
+    branches: [staging]
+    paths: ['.github/workflows/members-types-profile.yml']
   workflow_dispatch:
 
 permissions:
