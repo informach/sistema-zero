@@ -6,6 +6,8 @@ import {
   conditionalGeneration,
   conditionalWrite,
   type IdbWrite,
+  type PreparedConditionalWrite,
+  commitConditionalWritePlans,
   interruptConditionalTransactions,
   prepareProjectStorageWrite,
   readAllKeys,
@@ -237,14 +239,14 @@ function prepare(
   }
 }
 
-export async function commitProjectRecovery(
+export async function prepareProjectRecoveryCommit(
   scope: ProjectStorageScope,
   incoming: RecoveryWrite,
-  generation: number,
+  _generation: number,
   rejectEqualSequence = false,
   unchangedRecovery?: (stored: unknown) => boolean,
   version: ProjectStorageVersion = PROJECT_STORAGE_VERSION,
-): Promise<void> {
+): Promise<PreparedConditionalWrite<void>> {
   const { projectId: id, head, write, applications } = incoming
   const physicalWrite = version === 4 ? await prepareProjectStorageWrite(write) : write
   const recoveryKey = projectRecoveryKey(id, head.writer, version)
@@ -261,11 +263,8 @@ export async function commitProjectRecovery(
         version,
       )
     : undefined
-  await conditionalWrite(
-    scope.store,
-    scope.identity,
-    generation,
-    [
+  return {
+    keys: [
       projectHeadKey(id, version),
       projectMetaKey(id, version),
       projectApplicationsKey(id, version),
@@ -274,7 +273,7 @@ export async function commitProjectRecovery(
       ...(incoming.resetApplications ? [projectAssetsKey(id, version)] : []),
       ...(prepared?.keys ?? []),
     ],
-    ([rawHead, meta, oldJournal, oldBudget, recovery, ...sourceValues]) => {
+    decide: ([rawHead, meta, oldJournal, oldBudget, recovery, ...sourceValues]) => {
       // A whole-project replacement (cloud restore) must not overwrite private materials.
       if (incoming.resetApplications) assertLegacyStudioProjectMaterials(sourceValues.shift())
       prepared?.assertUnchanged(recovery, sourceValues)
@@ -340,7 +339,19 @@ export async function commitProjectRecovery(
         result: undefined,
       }
     },
-  )
+  }
+}
+
+export async function commitProjectRecovery(
+  scope: ProjectStorageScope,
+  incoming: RecoveryWrite,
+  generation: number,
+  rejectEqualSequence = false,
+  unchangedRecovery?: (stored: unknown) => boolean,
+  version: ProjectStorageVersion = PROJECT_STORAGE_VERSION,
+): Promise<void> {
+  const plan = await prepareProjectRecoveryCommit(scope, incoming, generation, rejectEqualSequence, unchangedRecovery, version)
+  await commitConditionalWritePlans(scope.store, scope.identity, generation, [plan])
 }
 
 export function coordinatedProjectWrite(

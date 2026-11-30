@@ -5,12 +5,11 @@ import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { StrictMode } from 'react'
 import { LessonStorageRecovery } from '../../../member-shell/src/components/studio/lesson-storage-recovery'
 import { createEmptyProject } from '../core/project'
-import { persistProject } from '../state/persistence'
-import { getProjectStorageScope } from '../state/projectStorageRuntime'
-import { prepareLessonStudioStorage, readLessonStudioStorageRecovery } from './lessonStorage'
-import { readValue, writeInOneTransaction } from '../state/idbTransaction'
-import { gameStorageKey } from '../state/projectStorageRuntime'
 import { listLocalProjectBackups } from '../project-migrations/localBackups'
+import { readValue, writeInOneTransaction } from '../state/idbTransaction'
+import { persistProject } from '../state/persistence'
+import { gameStorageKey, getProjectStorageScope } from '../state/projectStorageRuntime'
+import { prepareLessonStudioStorage, readLessonStudioStorageRecovery } from './lessonStorage'
 
 const priorDb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
 const priorRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
@@ -106,14 +105,27 @@ test('troca de perfil durante a leitura cancela o arquivo anterior e o próximo 
 })
 
 test('continuar exige clique e confirma só depois de arquivar a edição tardia sem alterar o projeto atual', async () => {
-  const f = await owner('Projeto inicial'), downloads = captureDownloads()
+  const f = await owner('Projeto inicial'),
+    downloads = captureDownloads()
   const storage = await prepareLessonStudioStorage(f.identity)
-  const source = getProjectStorageScope(''), target = getProjectStorageScope(storage.namespace)
+  const source = getProjectStorageScope(''),
+    target = getProjectStorageScope(storage.namespace)
   await writeInOneTransaction(source.store, { puts: [[gameStorageKey(f.id), { moedas: '18' }]] })
   await writeInOneTransaction(target.store, { puts: [[gameStorageKey(f.id), { moedas: '42' }]] })
   let completed = 0
   try {
-    render(<StrictMode><LessonStorageRecovery identity={f.identity} copies={copies} allowContinueCurrent onPrepared={() => { completed++ }} /></StrictMode>)
+    render(
+      <StrictMode>
+        <LessonStorageRecovery
+          identity={f.identity}
+          copies={copies}
+          allowContinueCurrent
+          onPrepared={() => {
+            completed++
+          }}
+        />
+      </StrictMode>,
+    )
     expect(completed).toBe(0)
     expect(await readValue(source.store, gameStorageKey(f.id))).toEqual({ moedas: '18' })
     const button = screen.getByRole('button', { name: 'Continuar com o projeto atualizado' })
@@ -125,11 +137,28 @@ test('continuar exige clique e confirma só depois de arquivar a edição tardia
     expect(await readValue(source.store, gameStorageKey(f.id))).toBeUndefined()
     expect(await readValue(target.store, gameStorageKey(f.id))).toEqual({ moedas: '42' })
     const archives = await listLocalProjectBackups(f.id, source)
-    const records = await Promise.all(archives.map(archive => readValue(source.store, archive.key)))
-    expect(records.some(value => {
-      if (!value || typeof value !== 'object' || !('records' in value) || !value.records || typeof value.records !== 'object') return false
-      return JSON.stringify(Object.getOwnPropertyDescriptor(value.records, gameStorageKey(f.id))?.value) === JSON.stringify({ moedas: '18' })
-    })).toBe(true)
+    const records = await Promise.all(
+      archives.map((archive) => readValue(source.store, archive.key)),
+    )
+    expect(
+      records.some((value) => {
+        if (
+          !value ||
+          typeof value !== 'object' ||
+          !('records' in value) ||
+          !value.records ||
+          typeof value.records !== 'object'
+        )
+          return false
+        return (
+          JSON.stringify(
+            Object.getOwnPropertyDescriptor(value.records, gameStorageKey(f.id))?.value,
+          ) === JSON.stringify({ moedas: '18' })
+        )
+      }),
+    ).toBe(true)
     expect(screen.queryByRole('alert')).toBeNull()
-  } finally { downloads.close() }
+  } finally {
+    downloads.close()
+  }
 })

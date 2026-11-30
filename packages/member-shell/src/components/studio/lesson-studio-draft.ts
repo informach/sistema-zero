@@ -28,6 +28,7 @@ export interface StudioDraftDeps {
     | 'loadProjectSnapshotForCloud'
     | 'validateCloudProjectSnapshot'
     | 'replaceLocalProject'
+    | 'replaceLocalProjects'
     | 'readLocalProjectForReplacement'
     | 'loadProjectSummaryForCloud'
   >
@@ -285,20 +286,12 @@ export async function swapOtherVersion(deps: StudioDraftDeps): Promise<Project |
     studio.readLocalProjectForReplacement(backupId, { ...storage, signal: deps.signal }),
   ])
   if (!outra.project) return null
-  const aberta = await gravar(studio, outra.project, projectId, deps.initialProject, storage, atual.baseline, deps.signal)
-  if (atual.project) {
-    try {
-      await gravar(studio, atual.project, backupId, undefined, storage, outra.baseline, deps.signal)
-    } catch (error) {
-      // A rollback may replace only our own confirmed write, never a later edit from another tab.
-      // Pair replacement still needs a native atomic commit before production qualification.
-      await gravar(studio, atual.project, projectId, undefined, storage, aberta.baseline).catch((rollback) => {
-        throw new AggregateError([error, rollback], 'Não foi possível concluir a troca das versões. Preserve as cópias antes de continuar.')
-      })
-      throw error
-    }
-  }
-  return aberta.project
+  const aberta = await conferir(studio, outra.project, projectId, deps.initialProject)
+  const replacements = [{ project: aberta, expected: atual.baseline }]
+  if (atual.project) replacements.push({ project: await conferir(studio, atual.project, backupId), expected: outra.baseline })
+  deps.signal?.throwIfAborted()
+  await studio.replaceLocalProjects(replacements, { ...storage, signal: deps.signal })
+  return aberta
 }
 
 /**

@@ -1,7 +1,7 @@
 import type { StudioDraftDeps } from '../../src/components/studio/lesson-studio-draft'
 
 type Port = StudioDraftDeps['studio']
-type Base = Omit<Port, 'readLocalProjectForReplacement' | 'replaceLocalProject'> & {
+type Base = Omit<Port, 'readLocalProjectForReplacement' | 'replaceLocalProject' | 'replaceLocalProjects'> & {
   replaceLocalProject: (...args: Parameters<Port['replaceLocalProject']>) => Promise<unknown>
 }
 /** In-memory backend for decision tests; actual CAS is exercised with IndexedDB separately. */
@@ -19,6 +19,14 @@ export function studioReplacementPort(base: Base): Port {
   return {
     ...base,
     readLocalProjectForReplacement: read,
+    replaceLocalProjects: async (rows, options) => {
+      // Decision tests use an in-memory port; fault/atomicity cases run on real IndexedDB.
+      for (const row of rows) {
+        const current = await read(row.project.id, options)
+        if (JSON.stringify(row.expected) !== JSON.stringify(current.baseline)) throw new Error('ProjectWriteConflict')
+      }
+      for (const row of rows) { await base.replaceLocalProject(row.project, { ...options, expected: row.expected }); heads.set(key(row.project.id, options.namespace), crypto.randomUUID()) }
+    },
     replaceLocalProject: async (project, options) => {
       options?.signal?.throwIfAborted()
       const current = await read(project.id, options)

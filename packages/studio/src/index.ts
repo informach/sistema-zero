@@ -80,6 +80,7 @@ export {
 } from './cover/coverCapture'
 export { downloadProjectAsJSON } from './export/download'
 export { type LocalProjectReplacementBaseline, readLocalProjectForReplacement, replaceLocalProject } from './persistence/local'
+export { type LocalProjectReplacement, replaceLocalProjects } from './persistence/localReplacement'
 export type { StudioPersistence, StudioPersistenceAdapter } from './persistence/types'
 export type { PreviewSecurityProfile } from './preview/csp'
 export {

@@ -1,13 +1,16 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
-import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb'
 import { createEmptyProject } from '../../studio/src/core/project'
 import { readLocalProjectForReplacement, replaceLocalProject } from '../../studio/src/persistence/local'
+import { replaceLocalProjects } from '../../studio/src/persistence/localReplacement'
 import {
   loadProjectSnapshotForCloud,
   loadProjectSummaryForCloud,
   validateCloudProjectSnapshot,
 } from '../../studio/src/projects/importSnapshot'
-import { setProjectStorageNamespace } from '../../studio/src/state/projectStorageRuntime'
+import { setProjectStorageNamespace, getProjectStorageScope } from '../../studio/src/state/projectStorageRuntime'
+import { projectHeadKey, applicationBudgetKey } from '../../studio/src/state/projectStorageKeys'
+import { readValue } from '../../studio/src/state/idbTransaction'
 import {
   diskFingerprint,
   keepRemoteAsOther,
@@ -38,6 +41,7 @@ const studio: StudioDraftDeps['studio'] = {
   validateCloudProjectSnapshot,
   replaceLocalProject,
   readLocalProjectForReplacement,
+  replaceLocalProjects,
 }
 const offlineChannel: LessonDraftChannel = {
   supported: true,
@@ -180,4 +184,48 @@ test('precondição de reposição pertence ao banco e a confirmação não auto
   await expect(replaceLocalProject(f.a, { ...f.storage, expected: committed })).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
   expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe('Outra aba depois da troca')
   expect((await loadProjectSnapshotForCloud(f.id, f.sibling))?.name).toBe(f.b.name)
+})
+
+for (const changed of ['active', 'backup'] as const) {
+  test('troca atômica recusa revisão concorrente em qualquer posição: ' + changed, async () => {
+    const f = await fixture()
+    await replaceLocalProject({ ...f.a, id: f.backupId, name: 'Outra versão' }, f.storage)
+    const active = await readLocalProjectForReplacement(f.id, f.storage)
+    const backup = await readLocalProjectForReplacement(f.backupId, f.storage)
+    const id = changed === 'active' ? f.id : f.backupId
+    await replaceLocalProject({ ...f.a, id, name: 'Edição de outra aba' }, f.storage)
+    await expect(replaceLocalProjects([
+      { project: { ...f.a, name: 'Troca principal' }, expected: active.baseline },
+      { project: { ...f.a, id: f.backupId, name: 'Troca reserva' }, expected: backup.baseline },
+    ], f.storage)).rejects.toMatchObject({ name: 'ProjectWriteConflict' })
+    expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe(changed === 'active' ? 'Edição de outra aba' : f.a.name)
+    expect((await loadProjectSnapshotForCloud(f.backupId, f.storage))?.name).toBe(changed === 'backup' ? 'Edição de outra aba' : 'Outra versão')
+  })
+}
+
+test('quota na segunda posição aborta as duas trocas, cabeças e orçamento sem rollback', async () => {
+  const f = await fixture()
+  await replaceLocalProject({ ...f.a, id: f.backupId, name: 'Outra versão' }, f.storage)
+  const scope = getProjectStorageScope(f.storage.namespace)
+  const beforeActive = await readValue(scope.store, projectHeadKey(f.id))
+  const beforeBackup = await readValue(scope.store, projectHeadKey(f.backupId))
+  const beforeBudget = await readValue(scope.store, applicationBudgetKey())
+  const originalPut = IDBObjectStore.prototype.put
+  let injected = false
+  IDBObjectStore.prototype.put = function(value: unknown, key?: IDBValidKey) {
+    if (this.transaction.db.name === scope.identity && key === projectHeadKey(f.backupId)) {
+      injected = true
+      throw new DOMException('Disco cheio na segunda posição', 'QuotaExceededError')
+    }
+    return originalPut.call(this, value, key)
+  }
+  try {
+    await expect(swapOtherVersion(f.deps)).rejects.toMatchObject({ name: 'QuotaExceededError' })
+  } finally { IDBObjectStore.prototype.put = originalPut }
+  expect(injected).toBe(true)
+  expect((await loadProjectSnapshotForCloud(f.id, f.storage))?.name).toBe(f.a.name)
+  expect((await loadProjectSnapshotForCloud(f.backupId, f.storage))?.name).toBe('Outra versão')
+  expect(await readValue(scope.store, projectHeadKey(f.id))).toEqual(beforeActive)
+  expect(await readValue(scope.store, projectHeadKey(f.backupId))).toEqual(beforeBackup)
+  expect(await readValue(scope.store, applicationBudgetKey())).toEqual(beforeBudget)
 })

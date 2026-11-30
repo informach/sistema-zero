@@ -13,8 +13,6 @@ import {
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
-import type { LessonStudioStorageIdentity } from '@sistemazero/studio/lesson-storage'
-import type { LessonStorageRecoveryCopy } from './lesson-storage-recovery'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -23,7 +21,12 @@ import type {
   StudioShareAdapter,
   StudioShareResult,
 } from '@sistemazero/studio'
-import { readLocalProjectForReplacement, replaceLocalProject, STUDIO_PRO_BUILD_LIMITS } from '@sistemazero/studio'
+import {
+  readLocalProjectForReplacement,
+  replaceLocalProject,
+  STUDIO_PRO_BUILD_LIMITS,
+} from '@sistemazero/studio'
+import type { LessonStudioStorageIdentity } from '@sistemazero/studio/lesson-storage'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
@@ -84,6 +87,7 @@ import {
 import { useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
+import type { LessonStorageRecoveryCopy } from './lesson-storage-recovery'
 import {
   diskFingerprint,
   prepareStudioLessonDraft,
@@ -138,7 +142,10 @@ const LiveBlockWorkspace = dynamic(
   { ssr: false },
 )
 
-const LessonStorageRecovery = dynamic(() => import('./lesson-storage-recovery').then(module => module.LessonStorageRecovery), { ssr: false })
+const LessonStorageRecovery = dynamic(
+  () => import('./lesson-storage-recovery').then((module) => module.LessonStorageRecovery),
+  { ssr: false },
+)
 const PREVIEW_STORAGE = Object.freeze({ namespace: '' })
 const RECOVERY_COPIES: readonly LessonStorageRecoveryCopy[] = [
   { version: 'previous', label: 'Baixar recuperação anterior' },
@@ -146,7 +153,10 @@ const RECOVERY_COPIES: readonly LessonStorageRecoveryCopy[] = [
   { version: 'previous', other: true, label: 'Baixar outra cópia anterior' },
   { version: 'current', other: true, label: 'Baixar outra cópia atual' },
 ]
-interface LessonStorageFailure { identity: LessonStudioStorageIdentity; allowContinueCurrent: boolean }
+interface LessonStorageFailure {
+  identity: LessonStudioStorageIdentity
+  allowContinueCurrent: boolean
+}
 
 interface LessonArtOpening {
   projectId: string
@@ -221,16 +231,21 @@ function BoundLessonStudioBlockView(props: Props) {
     const controller = new AbortController()
     let storageFailure: LessonStorageFailure | undefined
     let storagePromise: Promise<Readonly<{ namespace: string }>> | undefined
-    const resolveStorage = () => storagePromise ??= (async () => {
-      if (!ownerId) return PREVIEW_STORAGE
-      const identity = { ownerId, blockId: props.blockId, signal: controller.signal }
-      const module = await import('@sistemazero/studio/lesson-storage')
-      try { return await module.prepareLessonStudioStorage(identity) }
-      catch (error) {
-        storageFailure = { identity, allowContinueCurrent: error instanceof module.LessonStudioStorageConflict }
-        throw error
-      }
-    })()
+    const resolveStorage = () =>
+      (storagePromise ??= (async () => {
+        if (!ownerId) return PREVIEW_STORAGE
+        const identity = { ownerId, blockId: props.blockId, signal: controller.signal }
+        const module = await import('@sistemazero/studio/lesson-storage')
+        try {
+          return await module.prepareLessonStudioStorage(identity)
+        } catch (error) {
+          storageFailure = {
+            identity,
+            allowContinueCurrent: error instanceof module.LessonStudioStorageConflict,
+          }
+          throw error
+        }
+      })())
     void resolveStudioLessonContext({
       key: cacheKey,
       lessonId,
@@ -247,9 +262,14 @@ function BoundLessonStudioBlockView(props: Props) {
       readLocal: async () => {
         const storage = await resolveStorage()
         const mod = await import('@sistemazero/studio')
-        try { return await mod.loadProjectSnapshotForCloud(localId, storage) }
-        catch (error) {
-          if (ownerId) storageFailure = { identity: { ownerId, blockId: props.blockId, signal: controller.signal }, allowContinueCurrent: false }
+        try {
+          return await mod.loadProjectSnapshotForCloud(localId, storage)
+        } catch (error) {
+          if (ownerId)
+            storageFailure = {
+              identity: { ownerId, blockId: props.blockId, signal: controller.signal },
+              allowContinueCurrent: false,
+            }
           throw error
         }
       },
@@ -333,7 +353,14 @@ function BoundLessonStudioBlockView(props: Props) {
         >
           Tentar novamente
         </Button>
-        {state.storageRecovery ? <LessonStorageRecovery identity={state.storageRecovery.identity} copies={RECOVERY_COPIES} allowContinueCurrent={state.storageRecovery.allowContinueCurrent} onPrepared={() => setAttempt(value => value + 1)} /> : null}
+        {state.storageRecovery ? (
+          <LessonStorageRecovery
+            identity={state.storageRecovery.identity}
+            copies={RECOVERY_COPIES}
+            allowContinueCurrent={state.storageRecovery.allowContinueCurrent}
+            onPrepared={() => setAttempt((value) => value + 1)}
+          />
+        ) : null}
       </div>
     )
   return (
@@ -684,9 +711,15 @@ function LessonStudioBlockView({
         const module = await import('@sistemazero/studio/lesson-storage')
         try {
           const checked = await module.prepareLessonStudioStorage(identity)
-          if (checked.namespace !== storage.namespace) throw new StudioLessonAdmissionError('O perfil do projeto mudou. Reabra a atividade para continuar.')
+          if (checked.namespace !== storage.namespace)
+            throw new StudioLessonAdmissionError(
+              'O perfil do projeto mudou. Reabra a atividade para continuar.',
+            )
         } catch (error) {
-          storageFailure = { identity, allowContinueCurrent: error instanceof module.LessonStudioStorageConflict }
+          storageFailure = {
+            identity,
+            allowContinueCurrent: error instanceof module.LessonStudioStorageConflict,
+          }
           throw error
         }
       }
@@ -850,7 +883,14 @@ function LessonStudioBlockView({
       setSeedLoadFailure({
         projectId,
         attempt: seedLoadAttempt,
-        storageRecovery: storageFailure ?? (player?.viewerId ? { identity: { ownerId: player.viewerId, blockId, signal: admissionController.signal }, allowContinueCurrent: false } : undefined),
+        storageRecovery:
+          storageFailure ??
+          (player?.viewerId
+            ? {
+                identity: { ownerId: player.viewerId, blockId, signal: admissionController.signal },
+                allowContinueCurrent: false,
+              }
+            : undefined),
         recovery:
           cause instanceof StudioLessonSeedCompatibilityError ? cause.savedProject : undefined,
         message:
@@ -930,7 +970,8 @@ function LessonStudioBlockView({
       )
       const project = handle.getProject()
       if (!project) return
-      const fingerprint = saved && studioMod ? await diskFingerprint(studioMod, projectId, storage) : null
+      const fingerprint =
+        saved && studioMod ? await diskFingerprint(studioMod, projectId, storage) : null
       // O rascunho sobe junto, em tentativa: a entrega à equipe nunca depende da nuvem dele.
       if (channel) {
         subirRef.current()
@@ -1016,7 +1057,10 @@ function LessonStudioBlockView({
       // Drena qualquer autosave antigo antes da substituição. A gravação de reposição
       // apaga também partições de blocos/capa que o projeto inicial não possui.
       await handle.save()
-      const observed = await readLocalProjectForReplacement(projectId, { ...storage, signal: opening?.signal })
+      const observed = await readLocalProjectForReplacement(projectId, {
+        ...storage,
+        signal: opening?.signal,
+      })
       // Data de agora: o recomeço é a versão mais nova, também diante de outro computador.
       const initial = await withLessonArt(
         {
@@ -1026,7 +1070,11 @@ function LessonStudioBlockView({
         },
         opening,
       )
-      await replaceLocalProject(initial, { ...storage, expected: observed.baseline, signal: opening?.signal })
+      await replaceLocalProject(initial, {
+        ...storage,
+        expected: observed.baseline,
+        signal: opening?.signal,
+      })
       opening?.signal.throwIfAborted()
       if (lessonArtRef.current !== opening)
         throw new DOMException('A abertura do projeto mudou.', 'AbortError')
@@ -1364,7 +1412,17 @@ function LessonStudioBlockView({
             >
               Tentar novamente
             </Button>
-            {seedLoadFailure?.storageRecovery ? <LessonStorageRecovery identity={seedLoadFailure.storageRecovery.identity} copies={RECOVERY_COPIES} allowContinueCurrent={seedLoadFailure.storageRecovery.allowContinueCurrent} onPrepared={() => { if (onAdmissionRetry) onAdmissionRetry(); else setSeedLoadAttempt(attempt => attempt + 1) }} /> : null}
+            {seedLoadFailure?.storageRecovery ? (
+              <LessonStorageRecovery
+                identity={seedLoadFailure.storageRecovery.identity}
+                copies={RECOVERY_COPIES}
+                allowContinueCurrent={seedLoadFailure.storageRecovery.allowContinueCurrent}
+                onPrepared={() => {
+                  if (onAdmissionRetry) onAdmissionRetry()
+                  else setSeedLoadAttempt((attempt) => attempt + 1)
+                }}
+              />
+            ) : null}
             {seedLoadFailure?.recovery && studioMod ? (
               <Button
                 variant="outline"
