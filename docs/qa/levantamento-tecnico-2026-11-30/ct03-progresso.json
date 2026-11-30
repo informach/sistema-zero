@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T13:08:08.956Z",
+  "at": "2026-11-30T13:34:53.373Z",
   "activation": false,
   "qualifiedBaseline": {
     "source": "c1ab5bf85f4558b86361d775c5b32feb88bab3df",
@@ -20,14 +20,15 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "f508d4d77d085dc5cbdef519c93d4220fa8cc56c",
-    "state": "Portable Python snapshot and immutable publication/review/cold-account candidate; awaiting remote qualification. Not deployed."
+    "source": "70cf164022d32fd14c27305abf7018a5b8f99c5d",
+    "run": 46429689489,
+    "state": "Queued: complete Python refresh, native map lesson slots, legacy-writer retirement and migrated authoring regressions. Browser job depends on nine basic jobs. No CT03 deployment."
   },
   "remaining": [
-    "Complete exact same-source personal import qualification, including all six types and remote formatting",
-    "Regional cloud/delivery/review and reopen in empty local state",
-    "Actual remote JavaScript/Python execution, native import/restore and cached partial writer retirement",
-    "Merge latest main preserving campaigns, exact13 CI/config and canonical compatible promotion"
+    "Qualify current source, including 14 Python refresh cases and full native map/chain/slot authoring",
+    "Real remote Chromium JS/Python runtime and complete lesson-host lifecycle",
+    "Native format8/9 personal editable import/restore and mixed-world gallery negotiation audit",
+    "Latest main/campaign preservation,13CI/config/canonical promotion and published acceptance"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -306,5 +307,25 @@
     "at": "2026-11-30T12:08:11.916Z",
     "source": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
     "mode": "fetch/read only; preserve all newer campaign and lesson changes on final integration"
+  },
+  "pythonPortableMilestone": {
+    "source": "fc1bf3bd974af6eec1272ce174d10ae69fea5de7",
+    "run": 46425886950,
+    "cases": 29,
+    "publicAndCloudCases": 46,
+    "result": "Functional success; readonly marker test type corrected; formatter applied. Not qualified."
+  },
+  "pythonExportMilestone": {
+    "source": "3d5345297bf68dc85cf95f42d003a7baaa7351a3",
+    "run": 46427930063,
+    "cases": 40,
+    "result": "All exports passed; all six types and SQL passed. Nine old partial-writer authoring fixtures failed; migrated to complete model HTTP in next source."
+  },
+  "partialWriterMilestone": {
+    "source": "3d5345297bf68dc85cf95f42d003a7baaa7351a3",
+    "run": 46427930063,
+    "cases": 14,
+    "counterproof": "One case fails on old permissive guard",
+    "result": "Specific real HTTP and transaction policy proofs pass; full authoring regressions pending new source."
   }
 }
