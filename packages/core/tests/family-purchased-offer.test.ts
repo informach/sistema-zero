@@ -352,5 +352,11 @@ describe('snapshot comercial V2 imutável por componente', () => {
           resources: [{ kind: 'profile_native', profileId: randomUUID(), feature }],
         }).success,
       ).toBe(false)
+    expect(
+      PurchasedOfferComponentSchema.safeParse({
+        ...item,
+        resources: [{ kind: 'created_work', workId: randomUUID(), tool: 'studio' }],
+      }).success,
+    ).toBe(false)
   })
 })

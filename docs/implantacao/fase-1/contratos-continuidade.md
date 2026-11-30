@@ -1,0 +1,14 @@
+# Adendo de implementação: direitos sobre trabalhos próprios
+
+O contrato documental congelado em `execucao.json` permanece como baseline. Este adendo registra duas extensões dos schemas de runtime de Core necessárias para implementar P1-03; não cria produto, preço ou autorização de publicação.
+
+- `ResourceRef.kind = created_work`: identifica um trabalho persistido por `workId` e ferramenta. O dono da criação comprova o vínculo com o perfil e com o documento existente. Um identificador ou data enviados pelo navegador não comprovam propriedade nem cobertura anterior.
+- `GrantSource.kind = work_continuity`: identifica o recibo persistido que fundamenta a continuidade. Não representa novo pagamento, assinatura ou concessão manual. Não pode gerar outra continuidade de si mesma.
+
+Members produz a decisão e as concessões; os serviços donos do conteúdo produzem os fatos de propriedade, cobertura e política. Consumidores: operações de criação, player e ferramentas. O navegador solicita uma ação; não fornece a prova autorizadora. Uma licença de curso ou biblioteca exige resolução de conteúdo pelo seu dono antes de gerar um recibo; o algoritmo não inventa uma hierarquia de recursos.
+
+Encerramento comercial comprovado pode emitir concessões de edição/execução até 30 dias e consulta/exportação até 90 dias, contados do término real. Ações dependem das permissões comprovadas anteriormente. As concessões têm como recurso somente o trabalho já iniciado; não autorizam novos inícios, outro trabalho, publicação social ou editor livre. Recursos específicos, como tentativa e execução, exigem igualdade do identificador de origem e destino. Bloqueio por segurança não emite continuidade automática.
+
+IDs estáveis do recibo e das concessões são necessários à retomada: atraso ou repetição do worker não aumenta a vigência. A autoridade atual de identidade, admissão e controles parentais continua obrigatória em cada operação. Fonte desconhecida é recusada; indisponibilidade ou versão divergente mantém motivo temporário, permitindo regularização sem simular perda definitiva de um direito.
+
+Os schemas e algoritmos estão cobertos por testes focados. Persistência dos recibos/concessões, auditoria, worker, resolução de conteúdo e ligação aos guards ainda são parte aberta de P1-03. Este adendo não declara o prazo de continuidade operacional.

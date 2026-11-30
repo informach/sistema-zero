@@ -13,8 +13,8 @@ import { PricingQuoteSnapshotSchema } from './pricing'
 const id = IdentityUuidSchema
 const positive = z.number().int().positive().max(2_147_483_647)
 const commercialResource = ResourceRefSchema.refine(
-  (resource) => resource.kind !== 'profile_native',
-  'Avatar e quarto não são componentes vendidos.',
+  (resource) => resource.kind !== 'profile_native' && resource.kind !== 'created_work',
+  'Avatar, quarto e trabalho próprio não são componentes vendidos.',
 )
 const acquisition = z
   .discriminatedUnion('kind', [

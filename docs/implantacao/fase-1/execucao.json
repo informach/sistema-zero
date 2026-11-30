@@ -164,9 +164,30 @@
         "R81"
       ],
       "acceptance": ["T01", "T02", "T23", "T27", "T29"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": []
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "focused_domain_tests",
+          "command": "bun test tests/access-rights-decision.test.ts tests/work-continuity.test.ts",
+          "cwd": "packages/members",
+          "passed": 25,
+          "failed": 0,
+          "assertions": 81,
+          "scope": "Decisão pura com fatos atuais e continuidade restrita por trabalho. Ainda sem DAO, API, worker ou troca dos guards em produção."
+        },
+        {
+          "kind": "independent_continuity_review",
+          "findings": 1,
+          "corrected": 1,
+          "regressionRed": "9pass/3fail",
+          "regressionGreen": "12pass/0fail/34asserts",
+          "scope": "Continuidade de tentativa, execução e resposta não atravessa para outro registro."
+        }
+      ],
+      "limitations": [
+        "Persistência, consultas a autoridades atuais, integração com guards e comparação em sombra pendentes.",
+        "Recibos de cobertura e worker de continuidade ainda não operacionais."
+      ]
     },
     {
       "id": "P1-04",
@@ -196,6 +217,14 @@
           "verification": "python packages/catalog/scripts/export-family-pricing.py check",
           "independentReviewFindings": 1,
           "corrected": 1
+        },
+        {
+          "kind": "explicit_community_benefit",
+          "path": "packages/catalog/src/domain/pricing/pricing-table.ts",
+          "passed": 5,
+          "failed": 0,
+          "assertions": 52,
+          "scope": "Comunidade global explícita apenas no plano completo; não publica nem ativa os rascunhos."
         }
       ],
       "limitations": [
@@ -501,5 +530,19 @@
       "evidence": [],
       "limitations": []
     }
-  ]
+  ],
+  "verificationAtHead": {
+    "sha": "ea7bdc7a71001d4cd54995a1243ab59a5f3b6f38",
+    "sql": {
+      "runId": 46338520649,
+      "result": "success",
+      "services": 6
+    },
+    "types": {
+      "runId": 46338520661,
+      "result": "success",
+      "packages": 14
+    },
+    "qualification": "Suplementos SQL e tipos; CI global desta revisão continua separado."
+  }
 }

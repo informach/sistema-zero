@@ -56,6 +56,7 @@ export type FamilyDraftBenefits = Readonly<{
   libraryProfileCapacity: number
   additionalProfileCapacity: number
   journey: boolean
+  globalCommunity: boolean
   freeTools: boolean
   game: boolean
   library: 'school' | 'autonomy_coexistence' | null
@@ -123,6 +124,7 @@ function draftsFromParameters(
     libraryProfileCapacity: 0,
     additionalProfileCapacity: 0,
     journey: false,
+    globalCommunity: false,
     freeTools: false,
     game: false,
     library: null,
@@ -172,6 +174,7 @@ function draftsFromParameters(
     ...empty,
     familyProfileCapacity: prices.family_complete.profiles,
     journey: true,
+    globalCommunity: true,
     freeTools: true,
     game: true,
   }

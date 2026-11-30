@@ -17,7 +17,15 @@ export const ACCESS_ACTIONS = [
 export const AccessActionSchema = z.enum(ACCESS_ACTIONS)
 export type AccessAction = z.infer<typeof AccessActionSchema>
 
+/** Identidade do trabalho próprio registrada pelo servidor; não é licença do editor inteiro. */
+export const CreatedWorkRefSchema = z.strictObject({
+  kind: z.literal('created_work'),
+  workId: IdentityUuidSchema,
+  tool: z.enum(['studio', 'pinta', 'molda', 'pensa']),
+})
+
 export const ResourceRefSchema = z.discriminatedUnion('kind', [
+  CreatedWorkRefSchema,
   z.strictObject({ kind: z.literal('journey'), audience: z.enum(['kids', 'adult']) }),
   z.strictObject({ kind: z.literal('course'), courseId: IdentityUuidSchema }),
   z.strictObject({ kind: z.literal('journey_execution'), executionId: IdentityUuidSchema }),
@@ -86,6 +94,7 @@ export const GrantSourceSchema = z.strictObject({
     'scholarship',
     'manual',
     'legacy',
+    'work_continuity',
   ]),
   id: IdentityUuidSchema,
   version: VersionSchema,
@@ -95,10 +104,10 @@ export type GrantSource = Readonly<z.infer<typeof GrantSourceSchema>>
 export const AccessGrantSchema = z
   .strictObject({
     id: IdentityUuidSchema,
-    beneficiary: GrantBeneficiarySchema,
-    source: GrantSourceSchema,
-    resource: ResourceRefSchema,
-    actions: z.array(AccessActionSchema).min(1).max(ACCESS_ACTIONS.length),
+    beneficiary: GrantBeneficiarySchema.readonly(),
+    source: GrantSourceSchema.readonly(),
+    resource: ResourceRefSchema.readonly(),
+    actions: z.array(AccessActionSchema).min(1).max(ACCESS_ACTIONS.length).readonly(),
     startsAt: InstantSchema,
     endsAt: InstantSchema.nullable(),
     policyVersion: PolicyVersionSchema,
@@ -116,6 +125,7 @@ export const AccessGrantSchema = z
         message: 'Avatar e quarto são nativos; não recebem concessão comercial.',
       })
   })
+  .readonly()
 export type AccessGrant = Readonly<z.infer<typeof AccessGrantSchema>>
 
 export const AccessDecisionSchema = z.discriminatedUnion('status', [

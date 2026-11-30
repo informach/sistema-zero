@@ -39,6 +39,7 @@ describe('fonte comercial familiar do catálogo', () => {
       familyProfileCapacity: 2,
       libraryProfileCapacity: 0,
       game: true,
+      globalCommunity: true,
       freeTools: true,
       library: null,
     })
@@ -63,6 +64,7 @@ describe('fonte comercial familiar do catálogo', () => {
       expect(library.benefits.additionalProfileCapacity).toBe(0)
       expect(library.benefits.includesNewLibraryPublications).toBe(true)
       expect(library.benefits.game).toBe(false)
+      expect(library.benefits.globalCommunity).toBe(false)
       expect(library.benefits.freeTools).toBe(false)
     }
   })
