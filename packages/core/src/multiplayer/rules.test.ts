@@ -19,6 +19,36 @@ function valid(input: unknown): RulesArtifact {
   return result.value
 }
 
+test('atribuição de placar usa o orçamento tipado e preserva a fronteira de privacidade', () => {
+  const base = valid(cooperative)
+  const action = {
+    id: 'assign-score',
+    trigger: 'started',
+    allowedRoles: [],
+    phaseIds: [],
+    arguments: [],
+    condition: { kind: 'literal', value: true },
+  }
+  const withEffect = (kind: string, value: unknown) => ({
+    ...base,
+    actions: [
+      ...base.actions,
+      { ...action, effects: [{ kind, teamId: base.teams[0]!.id, value }] },
+    ],
+  })
+  const set = valid(withEffect('set-score', { kind: 'literal', value: 100 }))
+  const add = valid(withEffect('score', { kind: 'literal', value: 100 }))
+  expect(estimateRuleCost(set)).toEqual(estimateRuleCost(add))
+  expect(
+    validateRules(
+      withEffect('set-score', { kind: 'random', stream: 'private', minimum: 0, maximum: 1 }),
+    ).ok,
+  ).toBe(false)
+  expect(validateRules(withEffect('set-score', { kind: 'literal', value: 1_000_001 })).ok).toBe(
+    false,
+  )
+})
+
 test('hitscan tem direção pública, alcance e intervalo limitados e só existe na fase competitiva', () => {
   const rules = valid(hybrid)
   expect(estimateRuleCost(rules).maxEffectsPerCommand).toBe(2)

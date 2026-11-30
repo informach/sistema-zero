@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema 317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a";
+pub const SCHEMA_HASH: &str = "560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9";
 pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
@@ -1152,6 +1152,7 @@ pub enum RuleEffect {
     SetTeamEffect(Box<SetTeamEffect>),
     RoundEffect(Box<RoundEffect>),
     HitscanEffect(Box<HitscanEffect>),
+    SetScoreEffect(Box<SetScoreEffect>),
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(untagged)]
@@ -1269,6 +1270,16 @@ pub struct SetGlobalEffect {
     pub kind: SetGlobalEffectKind,
     #[serde(rename="fieldId")]
     pub field_id: Box<RuleId>,
+    #[serde(rename="value")]
+    pub value: Box<RuleExpression>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SetScoreEffect {
+    #[serde(rename="kind")]
+    pub kind: SetScoreEffectKind,
+    #[serde(rename="teamId")]
+    pub team_id: Box<RuleId>,
     #[serde(rename="value")]
     pub value: Box<RuleExpression>,
 }
@@ -1924,6 +1935,11 @@ pub enum SetGlobalEffectKind {
     SetGlobal,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
+pub enum SetScoreEffectKind {
+    #[serde(rename="set-score")]
+    SetScore,
+}
+#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum SetTeamEffectKind {
     #[serde(rename="set-team")]
     SetTeam,
@@ -2077,7 +2093,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "RoundFinishedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("round-finished")))])),
 "RoundNumberExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("round-number")))])),
 "RuleDimension"=>Some(&WireSchema::Enum(&[WireLiteral::Text("2d"),WireLiteral::Text("3d")])),
-"RuleEffect"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("SetGlobalEffect"),WireSchema::Ref("SetEntityEffect"),WireSchema::Ref("SpawnEffect"),WireSchema::Ref("DespawnEffect"),WireSchema::Ref("TransformEffect"),WireSchema::Ref("ControlEffect"),WireSchema::Ref("ScoreEffect"),WireSchema::Ref("ObjectiveEffect"),WireSchema::Ref("TurnEffect"),WireSchema::Ref("PhaseEffect"),WireSchema::Ref("ResultEffect"),WireSchema::Ref("ReactionEffect"),WireSchema::Ref("IfEffect"),WireSchema::Ref("ForPlayersEffect"),WireSchema::Ref("ForEntitiesEffect"),WireSchema::Ref("BindPlayerEffect"),WireSchema::Ref("SetTeamEffect"),WireSchema::Ref("RoundEffect"),WireSchema::Ref("HitscanEffect")])),
+"RuleEffect"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("SetGlobalEffect"),WireSchema::Ref("SetEntityEffect"),WireSchema::Ref("SpawnEffect"),WireSchema::Ref("DespawnEffect"),WireSchema::Ref("TransformEffect"),WireSchema::Ref("ControlEffect"),WireSchema::Ref("ScoreEffect"),WireSchema::Ref("ObjectiveEffect"),WireSchema::Ref("TurnEffect"),WireSchema::Ref("PhaseEffect"),WireSchema::Ref("ResultEffect"),WireSchema::Ref("ReactionEffect"),WireSchema::Ref("IfEffect"),WireSchema::Ref("ForPlayersEffect"),WireSchema::Ref("ForEntitiesEffect"),WireSchema::Ref("BindPlayerEffect"),WireSchema::Ref("SetTeamEffect"),WireSchema::Ref("RoundEffect"),WireSchema::Ref("HitscanEffect"),WireSchema::Ref("SetScoreEffect")])),
 "RuleExpression"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("ChooseExpression"),WireSchema::Ref("LiteralExpression"),WireSchema::Ref("BinaryExpression"),WireSchema::Ref("UnaryExpression"),WireSchema::Ref("GlobalExpression"),WireSchema::Ref("EntityFieldExpression"),WireSchema::Ref("ArgumentExpression"),WireSchema::Ref("RandomExpression"),WireSchema::Ref("PlayerExpression"),WireSchema::Ref("ExistsExpression"),WireSchema::Ref("PositionExpression"),WireSchema::Ref("DistanceExpression"),WireSchema::Ref("PhaseExpression"),WireSchema::Ref("MyTurnExpression"),WireSchema::Ref("ConnectedExpression"),WireSchema::Ref("CountExpression"),WireSchema::Ref("ElapsedExpression"),WireSchema::Ref("RevealExpression"),WireSchema::Ref("TeamScoreExpression"),WireSchema::Ref("ObjectiveProgressExpression"),WireSchema::Ref("ObjectiveCompletedExpression"),WireSchema::Ref("InTeamExpression"),WireSchema::Ref("TouchingExpression"),WireSchema::Ref("RoundNumberExpression"),WireSchema::Ref("PhaseElapsedExpression"),WireSchema::Ref("RoundFinishedExpression")])),
 "RuleId"=>Some(&WireSchema::Text{minimum:Some(1),maximum:Some(64),pattern:Some("^[a-z][a-z0-9_-]*$")}),
 "RuleMode"=>Some(&WireSchema::Enum(&[WireLiteral::Text("cooperative"),WireLiteral::Text("turn-based"),WireLiteral::Text("competitive-action")])),
@@ -2088,6 +2104,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "SeatEpoch"=>Some(&WireSchema::Object(&[("epoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("playerSlot",WireSchema::Ref("PlayerSlot"))])),
 "SetEntityEffect"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("set-entity"))),("target",WireSchema::Ref("EntityTarget")),("value",WireSchema::Ref("RuleExpression"))])),
 "SetGlobalEffect"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("set-global"))),("value",WireSchema::Ref("RuleExpression"))])),
+"SetScoreEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("set-score"))),("teamId",WireSchema::Ref("RuleId")),("value",WireSchema::Ref("RuleExpression"))])),
 "SetTeamEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("set-team"))),("player",WireSchema::Ref("RuleExpression")),("teamId",WireSchema::Ref("RuleId"))])),
 "SharedFieldDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("initialValue",WireSchema::Ref("SharedValue")),("scope",WireSchema::Ref("FieldScope")),("valueType",WireSchema::Ref("RuleValueType"))])),
 "SharedValue"=>Some(&WireSchema::AnyOf(&[WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)},WireSchema::Boolean,WireSchema::Ref("ChoiceValue"),WireSchema::Ref("EntityReferenceValue"),WireSchema::Ref("PlayerReferenceValue")])),

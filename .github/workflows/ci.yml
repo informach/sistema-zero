@@ -273,6 +273,12 @@ jobs:
       - name: Multiplayer (toolchain, transporte real e contratos)
         run: bun --no-env-file scripts/multiplayer/test-foundation.ts
 
+      # O compilador usa a gramática exata do runtime do aluno, sem executar a fonte.
+      # Wasmtime acima permanece no Python 3.13 certificado para a paridade do kernel.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+
       - name: Testes do Studio com CPU disponível para os projetos grandes
         run: bun run --filter '@sistemazero/studio' test
         env:

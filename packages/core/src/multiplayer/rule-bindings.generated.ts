@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema 317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -6,7 +6,7 @@ import {
   type RuleShapeResult,
   type RuleWireSchema,
 } from './rule-wire'
-export const RULES_SCHEMA_HASH = '317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a'
+export const RULES_SCHEMA_HASH = '560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9'
 export const RULES_GENERATOR_HASH =
   '4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a'
 export const KERNEL_ABI = {
@@ -552,6 +552,7 @@ export type RuleEffect =
   | SetTeamEffect
   | RoundEffect
   | HitscanEffect
+  | SetScoreEffect
 export type RuleExpression =
   | ChooseExpression
   | LiteralExpression
@@ -623,6 +624,11 @@ export type SetEntityEffect = {
 export type SetGlobalEffect = {
   readonly kind: 'set-global'
   readonly fieldId: RuleId
+  readonly value: RuleExpression
+}
+export type SetScoreEffect = {
+  readonly kind: 'set-score'
+  readonly teamId: RuleId
   readonly value: RuleExpression
 }
 export type SetTeamEffect = {
@@ -1295,6 +1301,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       { $ref: '#/$defs/SetTeamEffect' },
       { $ref: '#/$defs/RoundEffect' },
       { $ref: '#/$defs/HitscanEffect' },
+      { $ref: '#/$defs/SetScoreEffect' },
     ],
   },
   ActionArgument: {
@@ -1690,6 +1697,16 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       'cooldownTicks',
       'onHit',
     ],
+    additionalProperties: false,
+  },
+  SetScoreEffect: {
+    type: 'object',
+    properties: {
+      kind: { const: 'set-score' },
+      teamId: { $ref: '#/$defs/RuleId' },
+      value: { $ref: '#/$defs/RuleExpression' },
+    },
+    required: ['kind', 'teamId', 'value'],
     additionalProperties: false,
   },
   StateFieldValue: {

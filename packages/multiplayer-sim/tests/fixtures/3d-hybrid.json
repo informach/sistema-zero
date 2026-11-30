@@ -132,7 +132,7 @@
     {
       "id": "family",
       "players": [1, 2, 3, 4],
-      "initialScore": 0
+      "initialScore": -1000000
     }
   ],
   "objectives": [
@@ -293,6 +293,35 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "score-reset",
+      "trigger": "started",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "set-score",
+          "teamId": "family",
+          "value": {
+            "kind": "literal",
+            "value": 1000000
+          }
+        },
+        {
+          "kind": "set-score",
+          "teamId": "family",
+          "value": {
+            "kind": "literal",
+            "value": 0
+          }
         }
       ]
     }

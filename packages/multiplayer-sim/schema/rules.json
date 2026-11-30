@@ -1191,6 +1191,9 @@
         },
         {
           "$ref": "#/$defs/HitscanEffect"
+        },
+        {
+          "$ref": "#/$defs/SetScoreEffect"
         }
       ]
     },
@@ -1921,6 +1924,22 @@
         "cooldownTicks",
         "onHit"
       ],
+      "additionalProperties": false
+    },
+    "SetScoreEffect": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "set-score"
+        },
+        "teamId": {
+          "$ref": "#/$defs/RuleId"
+        },
+        "value": {
+          "$ref": "#/$defs/RuleExpression"
+        }
+      },
+      "required": ["kind", "teamId", "value"],
       "additionalProperties": false
     }
   }

@@ -1366,7 +1366,8 @@
       { "$ref": "#/$defs/BindPlayerEffect" },
       { "$ref": "#/$defs/SetTeamEffect" },
       { "$ref": "#/$defs/RoundEffect" },
-      { "$ref": "#/$defs/HitscanEffect" }
+      { "$ref": "#/$defs/HitscanEffect" },
+      { "$ref": "#/$defs/SetScoreEffect" }
     ]
   },
   "RuleExpression": {
@@ -1536,6 +1537,16 @@
       "value": { "$ref": "#/$defs/RuleExpression" }
     },
     "required": ["kind", "fieldId", "value"],
+    "type": "object"
+  },
+  "SetScoreEffect": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": { "const": "set-score" },
+      "teamId": { "$ref": "#/$defs/RuleId" },
+      "value": { "$ref": "#/$defs/RuleExpression" }
+    },
+    "required": ["kind", "teamId", "value"],
     "type": "object"
   },
   "SetTeamEffect": {

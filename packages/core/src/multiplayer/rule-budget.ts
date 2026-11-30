@@ -91,6 +91,7 @@ function effectsCost(effects: readonly RuleEffect[], rules: RulesArtifact): Cost
         switch (effect.kind) {
           case 'set-global':
           case 'score':
+          case 'set-score':
           case 'objective':
             ops += expressionCost(effect.value)
             break

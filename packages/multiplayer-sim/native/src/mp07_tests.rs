@@ -1,7 +1,7 @@
 use super::{
     bindings_generated as b, canonical, program::nullable, projection, session::Simulation,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 fn game(source: &Value) -> Simulation {
     let raw = serde_json::to_string(source).unwrap();
     let init = json!({"version":1,"rules":raw,"rulesHash":canonical::hash_text(raw.as_bytes()),"kernelHash":"a".repeat(64),"simulationId":"a0000000-0000-4000-8000-000000000001","seed":{"public":[11,22,55,66],"private":[33,44,77,88,99,111,222,333]},"players":[1,2,3,4],"hostSlot":1});
@@ -13,6 +13,20 @@ fn step(game: &mut Simulation, commands: Value, events: Value) -> b::KernelStepR
 }
 fn command(cursor: u32, revision: u32, action: &str, player: u32, rewind: Option<u32>) -> Value {
     json!({"playerSlot":player,"seatEpoch":1,"cursor":cursor,"operationId":format!("a0000000-0000-4000-8000-{:012}",cursor),"expectedRevision":revision,"authorizedRewindTick":rewind,"action":action,"entityId":null,"values":[]})
+}
+#[test]
+fn setting_score_crosses_the_full_range_and_evaluates_the_value_before_assignment() {
+    let mut source: Value =
+        serde_json::from_str(include_str!("../../tests/fixtures/2d-race.json")).unwrap();
+    source["teams"][0]["initialScore"] = json!(-1_000_000);
+    source["actions"].as_array_mut().unwrap().push(json!({"id":"assign-score","trigger":"started","allowedRoles":[],"phaseIds":[],"arguments":[],"condition":{"kind":"literal","value":true},"effects":[
+      {"kind":"set-score","teamId":"family","value":{"kind":"literal","value":1_000_000}},
+      {"kind":"set-score","teamId":"family","value":{"kind":"binary","op":"add","left":{"kind":"team-score","teamId":"family"},"right":{"kind":"literal","value":-5}}},
+      {"kind":"score","teamId":"family","value":{"kind":"literal","value":1}}
+    ]}));
+    let mut g = game(&source);
+    step(&mut g, json!([]), json!([]));
+    assert_eq!(g.data.teams["family"].score, 999_996.0);
 }
 #[test]
 fn timeout_is_external_revision_bound_and_rejects_aba_turns() {

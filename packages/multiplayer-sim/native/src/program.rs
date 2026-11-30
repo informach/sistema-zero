@@ -1,6 +1,6 @@
 use super::{
     bindings_generated as b,
-    error::{ensure, Error, Result},
+    error::{Error, Result, ensure},
     model::{Atom, Data, Entity, Handle, Slot, Team},
     rng::Rng,
 };
@@ -421,6 +421,10 @@ impl Program {
                             n
                         }
                         F::ScoreEffect(v) => {
+                            ensure(self.rules.teams.iter().any(|t| t.id == v.team_id))?;
+                            expr(&v.value)?
+                        }
+                        F::SetScoreEffect(v) => {
                             ensure(self.rules.teams.iter().any(|t| t.id == v.team_id))?;
                             expr(&v.value)?
                         }

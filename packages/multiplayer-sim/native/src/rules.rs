@@ -2,9 +2,9 @@
 use super::{
     bindings_generated as b,
     budget::Budget,
-    error::{ensure, Error, Result},
-    model::{finite, Atom, Data, Entity, EventKind, Handle},
-    program::{nullable, Program},
+    error::{Error, Result, ensure},
+    model::{Atom, Data, Entity, EventKind, Handle, finite},
+    program::{Program, nullable},
 };
 use b::{EntityTarget as T, RuleEffect as F, RuleExpression as E};
 use std::collections::BTreeMap;
@@ -801,6 +801,25 @@ impl Evaluator<'_> {
                                 entity.rotation = rotation;
                                 entity.angular_velocity = [0.0; 3];
                             }
+                        }
+                        F::SetScoreEffect(v) => {
+                            ensure(!self.data.finished && (!c.input || self.data.round_ready))?;
+                            let value = self.expr(&v.value, c, 1)?;
+                            self.public(&value, c)?;
+                            let team = self
+                                .data
+                                .teams
+                                .get_mut(v.team_id.as_str())
+                                .ok_or(Error::Invalid)?;
+                            team.score = finite(value.atom.number()?)?;
+                            let score = team.score;
+                            self.data.emit(
+                                EventKind::Score,
+                                None,
+                                Some(v.team_id.to_string()),
+                                None,
+                                Some(Atom::Number(score)),
+                            )?;
                         }
                         F::ScoreEffect(v) => {
                             ensure(!self.data.finished && (!c.input || self.data.round_ready))?;

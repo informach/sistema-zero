@@ -1,6 +1,20 @@
 export { actionValuesWidth, decodeActionValues, encodeActionValues } from './action-values'
 export type { CompiledCollisionMap } from './collision-map'
 export { compileCollisionMap } from './collision-map'
+export type {
+  MultiplayerBlockId,
+  MultiplayerCompilationEvidence,
+  MultiplayerCompileResult,
+  MultiplayerOperationName,
+  MultiplayerSourceLocation,
+  MultiplayerSourceMapping,
+} from './compiler-contract'
+export {
+  MULTIPLAYER_AUTHORING_VERSION,
+  MULTIPLAYER_COMPILER_VERSION,
+  MULTIPLAYER_LOCAL_BRIDGE_OPERATIONS,
+  MULTIPLAYER_OPERATIONS,
+} from './compiler-contract'
 export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } from './composition'
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'

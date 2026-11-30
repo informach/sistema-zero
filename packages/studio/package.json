@@ -6,6 +6,8 @@
   "private": true,
   "module": "src/index.ts",
   "exports": {
+    "./multiplayer-compiler": "./src/official-extensions/multiplayer/compiler/index.ts",
+    "./server-python-parser": "./src/python/language/server.ts",
     ".": "./src/index.ts",
     "./cenario-raylib": "./src/runtime/python/raylib/cenarioFonte.ts",
     "./editor": "./src/studio/StudioEditor.tsx",

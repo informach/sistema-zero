@@ -516,9 +516,10 @@ function inspect(rules: RulesArtifact): void {
           break
         }
         case 'score':
+        case 'set-score':
         case 'objective': {
           requireRule(
-            node.kind === 'score' ? teams.has(node.teamId) : objectives.has(node.objectiveId),
+            node.kind === 'objective' ? objectives.has(node.objectiveId) : teams.has(node.teamId),
             at,
           )
           const info = get(node.value)

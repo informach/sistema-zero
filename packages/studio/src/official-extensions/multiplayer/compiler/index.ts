@@ -1,0 +1,275 @@
+import { createHash } from 'node:crypto'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
+import {
+  canonicalRulesBytes,
+  type EngineDescriptor,
+  inspectExtensionRoles,
+  MULTIPLAYER_AUTHORING_VERSION,
+  MULTIPLAYER_COMPILER_VERSION,
+  type MultiplayerCompileResult,
+  type MultiplayerSourceMapping,
+  parseMultiplayerManifest,
+  validateRules,
+} from '@sistemazero/core/multiplayer'
+import {
+  type StudioProjectDocument,
+  StudioProjectDocumentSchema,
+} from '@sistemazero/core/studio/project-document'
+import {
+  copyStudioProjectJson,
+  STUDIO_PROJECT_JSON_LIMITS,
+} from '@sistemazero/core/studio/project-json'
+import { type ServerPythonParser, ServerPythonSyntaxError } from '../../../python/language/server'
+import { lowerJavaScript } from './lower-js'
+import { lowerPython } from './lower-python'
+import { compilerProjectHash } from './project-hash'
+import { CompilerProblem, compilerLimits, record, type StaticCall } from './source-map'
+
+export interface CompileInput {
+  /** The existing v3 document boundary is checked again; derived visual caches never grant authority. */
+  project: unknown
+  /** Resolved by the trusted approved runtime/adapter inventory, never a student manifest. */
+  descriptor: EngineDescriptor
+  kernelHash: string
+  minimumPlayers: 2 | 3 | 4
+}
+export type CompileResult = MultiplayerCompileResult
+const compiledHere = new WeakSet<object>()
+const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex')
+function projectHash(project: StudioProjectDocument) {
+  return compilerProjectHash(project)
+}
+function sources(project: StudioProjectDocument) {
+  const files: [string, string][] = []
+  if (project.kind === 'pro') {
+    for (const [path, item] of Object.entries(project.tree))
+      if (item.kind === 'file' && /\.(?:[cm]?[jt]sx?|py)$/.test(path))
+        files.push([path, item.content])
+  } else if (project.programmingLanguage === 'python') files.push(...Object.entries(project.files))
+  else {
+    files.push(['script.js', project.files['script.js']])
+    for (const item of project.extraFiles ?? [])
+      if (item.language === 'javascript' || item.language === 'typescript')
+        files.push([item.name, item.content])
+  }
+  const selected = files.filter(([path]) =>
+    project.programmingLanguage === 'python' ? path.endsWith('.py') : !path.endsWith('.py'),
+  )
+  if (
+    selected.length > compilerLimits.files ||
+    selected.reduce((n, [, text]) => n + Buffer.byteLength(text), 0) > compilerLimits.sourceBytes
+  )
+    throw new CompilerProblem('O projeto excede o limite de análise Multiplayer.')
+  return selected.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+}
+/** Server-only parser/compiler. Student JavaScript/Python is data, never a callable server rule. */
+export async function compileMultiplayerProject(
+  input: CompileInput,
+  services: { pythonParser: ServerPythonParser; signal?: AbortSignal },
+): Promise<CompileResult> {
+  const budget = AbortSignal.timeout(30_000)
+  const signal = services.signal ? AbortSignal.any([services.signal, budget]) : budget
+  try {
+    signal.throwIfAborted()
+    const captured = copyStudioProjectJson(input, {
+      nodes: STUDIO_PROJECT_JSON_LIMITS.nodes + 1024,
+      textChars: STUDIO_PROJECT_JSON_LIMITS.textChars + 4096,
+      depth: STUDIO_PROJECT_JSON_LIMITS.depth + 4,
+    }) as CompileInput
+    const project = StudioProjectDocumentSchema.parse(captured.project)
+    const header = parseMultiplayerManifest({
+      formatVersion: 1,
+      mode: 'cooperative',
+      enabledModes: ['cooperative'],
+      minimumPlayers: captured.minimumPlayers,
+      engine: captured.descriptor,
+      rulesHash: '0'.repeat(64),
+      kernelHash: captured.kernelHash,
+      protocolVersion: 1,
+      limitsVersion: 1,
+    })
+    if (!header.ok) return header
+    const composition = inspectExtensionRoles(project.installedExtensions.map((e) => e.id))
+    if (
+      !composition.ok ||
+      !composition.multiplayer ||
+      project.installedExtensions.some(
+        (e) => e.id === 'multiplayer' && e.version !== MULTIPLAYER_AUTHORING_VERSION,
+      ) ||
+      (composition.primaryId !== captured.descriptor.engineId &&
+        !(project.kind === 'pro' && composition.primaryId === null)) ||
+      project.programmingLanguage !== captured.descriptor.language ||
+      project.installedExtensions.some(
+        (e) =>
+          e.id === captured.descriptor.engineId && e.version !== captured.descriptor.engineVersion,
+      )
+    )
+      throw new CompilerProblem(
+        'Confira o motor e a extensão Multiplayer antes de publicar. O projeto foi preservado.',
+      )
+    const calls: StaticCall[] = [],
+      sourceMap: MultiplayerSourceMapping[] = []
+    for (const [path, text] of sources(project)) {
+      signal.throwIfAborted()
+      const lowered =
+        project.programmingLanguage === 'javascript'
+          ? lowerJavaScript(text, path)
+          : lowerPython(await services.pythonParser.parse(text, path, signal), path, text.length)
+      calls.push(...lowered.calls)
+      sourceMap.push(...lowered.sourceMap)
+    }
+    const configurations = calls.filter((call) => call.method === 'configure')
+    if (configurations.length !== 1 || !record(configurations[0]!.value))
+      throw new CompilerProblem('Declare uma configuração Multiplayer para este jogo.')
+    const configuration = configurations[0]!.value
+    if (
+      Object.hasOwn(configuration, 'actions') ||
+      configuration.compilerVersion !== MULTIPLAYER_COMPILER_VERSION
+    )
+      throw new CompilerProblem(
+        'Declare as ações com os blocos de regra na versão aprovada.',
+        configurations[0]!.location,
+      )
+    const rules: Record<string, unknown> = { ...configuration, actions: [] }
+    const actions: unknown[] = [],
+      globals = Array.isArray(rules.globals) ? [...rules.globals] : [],
+      objectives = Array.isArray(rules.objectives) ? [...rules.objectives] : []
+    for (const call of calls) {
+      if (call.method === 'configure') {
+        sourceMap.push({ ...call.location, rulePath: '$', blockId: null })
+        continue
+      }
+      if (!record(call.value))
+        throw new CompilerProblem('Preencha os parâmetros da regra.', call.location)
+      let rulePath: string, blockId: MultiplayerSourceMapping['blockId']
+      if (call.method === 'action' || call.method === 'define_action_rule') {
+        const { when, ...rest } = call.value
+        if (when === undefined || Object.hasOwn(rest, 'condition'))
+          throw new CompilerProblem('Declare a condição estruturada no campo when.', call.location)
+        rulePath = `$.actions[${actions.length}]`
+        blockId = 'multiplayer_define_action_rule'
+        actions.push({ ...rest, condition: when })
+      } else if (call.method === 'define_shared') {
+        rulePath = `$.globals[${globals.length}]`
+        blockId = 'multiplayer_define_shared'
+        globals.push(call.value)
+      } else if (call.method === 'define_objective') {
+        rulePath = `$.objectives[${objectives.length}]`
+        blockId = 'multiplayer_define_objective'
+        objectives.push(call.value)
+      } else
+        throw new CompilerProblem('Esta declaração Multiplayer não é reconhecida.', call.location)
+      sourceMap.push({ ...call.location, rulePath, blockId })
+    }
+    rules.actions = actions
+    rules.globals = globals
+    rules.objectives = objectives
+    const checked = validateRules(rules)
+    if (!checked.ok)
+      return {
+        ok: false,
+        diagnostics: checked.diagnostics.map((d) => ({
+          ...d,
+          location: sourceMap
+            .slice()
+            .reverse()
+            .find((m) => m.rulePath !== null && d.path.startsWith(m.rulePath)),
+        })),
+      }
+    const expectedDimension = [
+      'game-2d',
+      'game-2d-advanced',
+      'python-turtle',
+      'python-pgzero',
+      'python-pygame',
+      'python-raylib-2d',
+    ].includes(captured.descriptor.engineId)
+      ? '2d'
+      : '3d'
+    if (checked.value.dimension !== expectedDimension)
+      throw new CompilerProblem('A dimensão das regras precisa corresponder ao motor do jogo.')
+    const manifest = parseMultiplayerManifest({
+      formatVersion: 1,
+      mode: checked.value.mode,
+      enabledModes: checked.value.enabledModes,
+      minimumPlayers: captured.minimumPlayers,
+      engine: captured.descriptor,
+      rulesHash: hash(canonicalRulesBytes(checked.value)),
+      kernelHash: captured.kernelHash,
+      protocolVersion: 1,
+      limitsVersion: 1,
+    })
+    if (!manifest.ok) return manifest
+    const result: CompileResult = {
+      ok: true,
+      rules: checked.value,
+      manifest: manifest.value,
+      sourceMap,
+      evidence: {
+        version: 1,
+        compilerVersion: MULTIPLAYER_COMPILER_VERSION,
+        projectHash: projectHash(project),
+        sourceMapHash: hash(canonicalJson(sourceMap)),
+        manifestHash: hash(canonicalJson(manifest.value)),
+      },
+      diagnostics: [],
+    }
+    compiledHere.add(result)
+    return result
+  } catch (error) {
+    services.signal?.throwIfAborted()
+    if (budget.aborted)
+      return {
+        ok: false,
+        diagnostics: [
+          {
+            code: 'RULES_BUDGET_EXCEEDED',
+            path: '$',
+            message:
+              'A análise Multiplayer excedeu o tempo permitido. Simplifique as regras e tente novamente.',
+          },
+        ],
+      }
+    return {
+      ok: false,
+      diagnostics: [
+        {
+          code: 'RULES_INVALID',
+          path: '$',
+          message:
+            error instanceof CompilerProblem || error instanceof ServerPythonSyntaxError
+              ? error.message
+              : 'Confira a sintaxe do projeto e a configuração do compilador. O original foi preservado.',
+          ...((error instanceof CompilerProblem || error instanceof ServerPythonSyntaxError) &&
+          error.location
+            ? { location: error.location }
+            : {}),
+        },
+      ],
+    }
+  }
+}
+/** In-process publication gate, never a client-provided receipt. Persistent publications recompile. */
+export async function compilationMatchesProject(
+  result: CompileResult,
+  project: unknown,
+  descriptor: EngineDescriptor,
+  kernelHash: string,
+  minimumPlayers: 2 | 3 | 4,
+): Promise<boolean> {
+  try {
+    if (!result.ok || !compiledHere.has(result)) return false
+    const current = StudioProjectDocumentSchema.parse(project)
+    return (
+      result.evidence.projectHash === projectHash(current) &&
+      result.manifest.kernelHash === kernelHash &&
+      result.manifest.minimumPlayers === minimumPlayers &&
+      canonicalJson(result.manifest.engine) === canonicalJson(descriptor) &&
+      result.evidence.sourceMapHash === hash(canonicalJson(result.sourceMap)) &&
+      result.evidence.manifestHash === hash(canonicalJson(result.manifest)) &&
+      result.manifest.rulesHash === hash(canonicalRulesBytes(result.rules))
+    )
+  } catch {
+    return false
+  }
+}
