@@ -37,6 +37,7 @@ const CreationDownloadQuery = t.Object({
 })
 
 export interface CreationsRoutesDeps {
+  pintaLessonSeal?: Record<'kids' | 'adult', import('../../../application/creations/pinta-lesson-draft.service').PintaLessonDraftService>
   causal?: import('../../../infrastructure/persistence/drizzle/pinta-causal-units.repository').DrizzlePintaCausalRepository
   palette?: {
     repository: Record<

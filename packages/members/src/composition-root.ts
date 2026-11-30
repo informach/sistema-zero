@@ -1,3 +1,4 @@
+import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
@@ -1569,6 +1570,10 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     creations: {
+      pintaLessonSeal: {
+        kids: new PintaLessonDraftService(creationsRepo, new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression), new CommitCreationUploadService(creationsRepo, clock)),
+        adult: new PintaLessonDraftService(adultCreationsRepo, new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression), new CommitCreationUploadService(adultCreationsRepo, clock)),
+      },
       studioSeal: {
         repository: { kids: creationsRepo, adult: adultCreationsRepo },
         clock,

@@ -1,3 +1,4 @@
+import { createPintaLessonDraftCommit } from './routes/pinta-lesson-draft'
 import { createAdultProfileRoutes } from './routes/adult-profile'
 import { createCommerceRoutes } from './routes/commerce'
 import 'server-only'
@@ -115,6 +116,7 @@ export function createShell(cfg: ShellConfig) {
       members,
       session,
       palette: createPintaPaletteWrites({ gateway, session }),
+      pintaLessonDraftCommit: createPintaLessonDraftCommit({ gateway, session }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
     ...createStudioSealedWrites({ gateway, session }),

@@ -121,12 +121,7 @@ export class PintaLessonDeliveryService {
       creation.parts.length !== 0 ||
       creation.studioSealReceipt ||
       creation.storageRef !==
-        pintaLessonDraftSealedKey(
-          owner.userId,
-          blockId,
-          creation.revision,
-          course.audience,
-        )
+        pintaLessonDraftSealedKey(owner.userId, blockId, creation.revision, course.audience)
     )
       throw new ValidationError(
         'Guarde o desenho completo na sua conta antes de enviar. Se ele mudou, confira a versão e tente novamente.',

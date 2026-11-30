@@ -1,3 +1,4 @@
+import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { swagger } from '@elysiajs/swagger'
 import {
   type AccountDeletionFence,
@@ -347,6 +348,7 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(creationsRoutes(deps.creations))
+    .use(pintaLessonDraftRoutes(deps.creations))
     .use(pintaCausalRoutes(deps.creations))
     .use(pintaPaletteWriteRoutes(deps.creations))
     .use(studioSealedWriteRoutes(deps.creations))

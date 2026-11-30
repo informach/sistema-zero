@@ -1,7 +1,10 @@
-import { PINTA_LESSON_STORAGE_PROTOCOL, pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
+import {
+  PINTA_LESSON_STORAGE_PROTOCOL,
+  pintaLessonDraftSealedKey,
+} from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type GallerySubmission,
   type PintaLessonDelivery,
@@ -541,56 +544,137 @@ test.skipIf(!url)(
 )
 
 async function sealedLessonReservation(audience: 'kids' | 'adult' = 'kids') {
-  const userId = randomUUID(), accountId = audience === 'adult' ? userId : randomUUID(), now = new Date()
+  const userId = randomUUID(),
+    accountId = audience === 'adult' ? userId : randomUUID(),
+    now = new Date()
   const repo = new DrizzleCreationsRepository(get().db, audience)
-  const input = { userId, accountId, tool: 'lesson-pinta' as const, itemId: pintaBlockId,
-    name: 'Mapa selado', kind: 'tilemap', itemUpdatedAt: now, bytes: 100, thumb: null,
-    formatVersion: 8, maxReadFormatVersion: 8, contentFingerprint: 'v2:' + 'b'.repeat(64), now, limits: CREATION_LIMITS }
+  const input = {
+    userId,
+    accountId,
+    tool: 'lesson-pinta' as const,
+    itemId: pintaBlockId,
+    name: 'Mapa selado',
+    kind: 'tilemap',
+    itemUpdatedAt: now,
+    bytes: 100,
+    thumb: null,
+    formatVersion: 8,
+    maxReadFormatVersion: 8,
+    contentFingerprint: 'v2:' + 'b'.repeat(64),
+    now,
+    limits: CREATION_LIMITS,
+  }
   const reservation = await repo.reserveUpload(input)
   if (!reservation.ok) throw Error(reservation.reason)
-  const ticket = { protocol: PINTA_LESSON_STORAGE_PROTOCOL, userId, accountId, audience,
-    blockId: pintaBlockId, revision: reservation.revision, formatVersion: 8 as const,
-    name: input.name, kind: input.kind, bytes: input.bytes, contentFingerprint: input.contentFingerprint }
-  const commit = { userId, tool: input.tool, itemId: pintaBlockId, revision: reservation.revision,
+  const ticket = {
+    protocol: PINTA_LESSON_STORAGE_PROTOCOL,
+    userId,
+    accountId,
+    audience,
+    blockId: pintaBlockId,
+    revision: reservation.revision,
+    formatVersion: 8 as const,
+    name: input.name,
+    kind: input.kind,
+    bytes: input.bytes,
+    contentFingerprint: input.contentFingerprint,
+  }
+  const commit = {
+    userId,
+    tool: input.tool,
+    itemId: pintaBlockId,
+    revision: reservation.revision,
     storageRef: pintaLessonDraftSealedKey(userId, pintaBlockId, reservation.revision, audience),
-    pintaLessonProof: { ticket, sha256: 'c'.repeat(64) }, now, limits: CREATION_LIMITS }
+    pintaLessonProof: { ticket, sha256: 'c'.repeat(64) },
+    now,
+    limits: CREATION_LIMITS,
+  }
   return { repo, input, commit }
 }
 
-test.skipIf(!url)('prova privada promove somente a revisão selada e retry preserva outra reserva em voo', async () => {
-  for (const audience of ['kids', 'adult'] as const) {
-    const f = await sealedLessonReservation(audience)
-    expect(await f.repo.commit(f.commit)).toMatchObject({ ok: true, alreadyCommitted: false })
-    const saved = await f.repo.get(f.input.userId, f.input.tool, pintaBlockId)
-    expect(saved).toMatchObject({ revision: f.commit.revision, storageRef: f.commit.storageRef,
-      contentFingerprint: f.input.contentFingerprint, formatVersion: 8, pending: null })
-    const next = await f.repo.reserveUpload({ ...f.input, name: 'Próxima edição', baseRevision: f.commit.revision })
-    if (!next.ok) throw Error(next.reason)
-    expect(await f.repo.commit(f.commit)).toEqual({ ok: true, alreadyCommitted: true, previousStorageRef: null, releasedPartRefs: [] })
-    expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.pending?.revision).toBe(next.revision)
-    const { pintaLessonProof: _proof, ...publicCommit } = f.commit
-    expect(await f.repo.commit(publicCommit)).toEqual({ ok: false, reason: 'client-outdated', requiredVersion: 8 })
-  }
-})
+test.skipIf(!url)(
+  'prova privada promove somente a revisão selada e retry preserva outra reserva em voo',
+  async () => {
+    for (const audience of ['kids', 'adult'] as const) {
+      const f = await sealedLessonReservation(audience)
+      expect(await f.repo.commit(f.commit)).toMatchObject({ ok: true, alreadyCommitted: false })
+      const saved = await f.repo.get(f.input.userId, f.input.tool, pintaBlockId)
+      expect(saved).toMatchObject({
+        revision: f.commit.revision,
+        storageRef: f.commit.storageRef,
+        contentFingerprint: f.input.contentFingerprint,
+        formatVersion: 8,
+        pending: null,
+      })
+      const nextFormat = audience === 'adult' ? 9 : 8
+    const next = await f.repo.reserveUpload({
+        ...f.input,
+        name: 'Próxima edição',
+        baseRevision: f.commit.revision,
+      })
+      if (!next.ok) throw Error(next.reason)
+      expect(await f.repo.commit(f.commit)).toEqual({
+        ok: true,
+        alreadyCommitted: true,
+        previousStorageRef: null,
+        releasedPartRefs: [],
+      })
+      expect(
+        (await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.pending?.revision,
+      ).toBe(next.revision)
+      const { pintaLessonProof: _proof, ...publicCommit } = f.commit
+      expect(await f.repo.commit(publicCommit)).toEqual({
+        ok: false,
+        reason: 'client-outdated',
+        requiredVersion: nextFormat,
+      })
+    }
+  },
+)
 
-test.skipIf(!url)('prova de outro dono, público, revisão, conteúdo ou chave não consome a reserva', async () => {
-  const f = await sealedLessonReservation()
-  for (const changes of [{ userId: randomUUID() }, { accountId: randomUUID() }, { audience: 'adult' as const },
-    { revision: f.commit.revision + 1 }, { contentFingerprint: 'v2:' + 'd'.repeat(64) },
-    { name: 'Outro mapa' }, { kind: 'pixel-sprite' }, { bytes: 99 }]) {
-    const result = await f.repo.commit({ ...f.commit, pintaLessonProof: {
-      ...f.commit.pintaLessonProof, ticket: { ...f.commit.pintaLessonProof.ticket, ...changes } } })
-    expect(result).toEqual({ ok: false, reason: 'manifest-mismatch' })
-    expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.pending?.revision).toBe(f.commit.revision)
-  }
-  expect(await f.repo.commit({ ...f.commit, storageRef: 'browser-key' })).toEqual({ ok: false, reason: 'manifest-mismatch' })
-  expect(await f.repo.commit(f.commit)).toMatchObject({ ok: true })
-})
+test.skipIf(!url)(
+  'prova de outro dono, público, revisão, conteúdo ou chave não consome a reserva',
+  async () => {
+    const f = await sealedLessonReservation()
+    for (const changes of [
+      { userId: randomUUID() },
+      { accountId: randomUUID() },
+      { audience: 'adult' as const },
+      { revision: f.commit.revision + 1 },
+      { contentFingerprint: 'v2:' + 'd'.repeat(64) },
+      { name: 'Outro mapa' },
+      { kind: 'pixel-sprite' },
+      { bytes: 99 },
+    ]) {
+      const result = await f.repo.commit({
+        ...f.commit,
+        pintaLessonProof: {
+          ...f.commit.pintaLessonProof,
+          ticket: { ...f.commit.pintaLessonProof.ticket, ...changes },
+        },
+      })
+      expect(result).toEqual({ ok: false, reason: 'manifest-mismatch' })
+      expect(
+        (await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.pending?.revision,
+      ).toBe(f.commit.revision)
+    }
+    expect(await f.repo.commit({ ...f.commit, storageRef: 'browser-key' })).toEqual({
+      ok: false,
+      reason: 'manifest-mismatch',
+    })
+    expect(await f.repo.commit(f.commit)).toMatchObject({ ok: true })
+  },
+)
 
-test.skipIf(!url)('quota continua atômica após o selo e revisão recusada não ressuscita', async () => {
-  const f = await sealedLessonReservation()
-  expect(await f.repo.commit({ ...f.commit, limits: { ...CREATION_LIMITS, maxTotalBytes: 99 } })).toEqual({ ok: false, reason: 'total-bytes' })
-  expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.pending).toBeNull()
-  expect(await f.repo.commit(f.commit)).toEqual({ ok: false, reason: 'manifest-mismatch' })
-  expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.storageRef).toBeNull()
-})
+test.skipIf(!url)(
+  'quota continua atômica após o selo e revisão recusada não ressuscita',
+  async () => {
+    const f = await sealedLessonReservation()
+    expect(
+      await f.repo.commit({ ...f.commit, limits: { ...CREATION_LIMITS, maxTotalBytes: 99 } }),
+    ).toEqual({ ok: false, reason: 'total-bytes' })
+    expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.pending).toBeNull()
+    expect(await f.repo.commit(f.commit)).toEqual({ ok: false, reason: 'manifest-mismatch' })
+    expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.storageRef).toBeNull()
+  },
+)

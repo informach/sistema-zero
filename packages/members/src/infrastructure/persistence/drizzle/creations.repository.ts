@@ -1,5 +1,3 @@
-import { authorizePintaLessonSeal } from '../../../domain/creations/pinta-lesson-seal'
-import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { createHash, randomUUID } from 'node:crypto'
 import {
   canonicalJson,
@@ -7,6 +5,7 @@ import {
   pintaInventoryFloor,
 } from '@sistemazero/core/creations'
 import type { PintaCausalViewer } from '@sistemazero/core/creations/pinta-causal'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type PintaPaletteBase,
   type PintaPaletteCommitProof,
@@ -47,6 +46,7 @@ import {
   PALETTE_LIBRARY_TOOL,
 } from '../../../domain/creations/palette-library'
 import { PintaCausalError } from '../../../domain/creations/pinta-causal-graph'
+import { authorizePintaLessonSeal } from '../../../domain/creations/pinta-lesson-seal'
 import { PintaPaletteWriteError } from '../../../domain/creations/pinta-palette-write'
 import { StudioSealedWriteError } from '../../../domain/creations/studio-sealed-write'
 import type {
@@ -1038,7 +1038,9 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       if (row?.pendingUnit) throw new PintaCausalError('operation-conflict', input.itemId)
       if (!row) return { ok: false }
       const lessonSeal = authorizePintaLessonSeal(toRecord(row), {
-        ...input, audience: this.audience, otherProof: Boolean(input.studioProof || input.paletteProof),
+        ...input,
+        audience: this.audience,
+        otherProof: Boolean(input.studioProof || input.paletteProof),
       })
       if (!lessonSeal.ok) return lessonSeal
       if (!studioProof && hasStudioSealedStorage(row)) throw new StudioStorageProtocolError()

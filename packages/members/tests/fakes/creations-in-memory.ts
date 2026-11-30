@@ -1,7 +1,6 @@
-import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
-import { authorizePintaLessonSeal } from '../../src/domain/creations/pinta-lesson-seal'
 import { randomUUID } from 'node:crypto'
 import { pintaInventoryFloor } from '@sistemazero/core/creations'
+import type { PintaLessonDraftSealProof } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type CreationDraftState,
   type CreationPartRef,
@@ -15,6 +14,7 @@ import {
   classifyPintaPaletteLibraryCreation,
   isPintaPaletteLibraryCreation,
 } from '../../src/domain/creations/palette-library'
+import { authorizePintaLessonSeal } from '../../src/domain/creations/pinta-lesson-seal'
 import type {
   CreationCommitResult,
   CreationListPage,
@@ -280,7 +280,11 @@ export class InMemoryCreationsRepository implements CreationsRepository {
     const k = key(input.userId, input.tool, input.itemId, this.audience)
     const existing = this.rows.get(k)
     if (!existing) return { ok: false }
-    const lessonSeal = authorizePintaLessonSeal(existing, { ...input, audience: this.audience, otherProof: false })
+    const lessonSeal = authorizePintaLessonSeal(existing, {
+      ...input,
+      audience: this.audience,
+      otherProof: false,
+    })
     if (!lessonSeal.ok) return lessonSeal
     // Idempotente MESMO com outra reserva em voo (igual ao Drizzle).
     if (existing.revision === input.revision && existing.storageRef) {
@@ -347,7 +351,9 @@ export class InMemoryCreationsRepository implements CreationsRepository {
       .map((part) => part.hash)
     if (missing.length > 0) return { ok: false, reason: 'parts-missing', hashes: missing }
     const previous =
-      existing.storageRef && existing.storageRef !== lessonSeal.storageRef ? existing.storageRef : null
+      existing.storageRef && existing.storageRef !== lessonSeal.storageRef
+        ? existing.storageRef
+        : null
     const nextParts: CreationPartRef[] = existing.pending.parts.map((part) => ({ ...part }))
     const nextFloor = pintaInventoryFloor(
       input.tool,

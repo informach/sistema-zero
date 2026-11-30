@@ -788,6 +788,7 @@ export interface CreationPartTicketView {
 
 /** `POST /members/creations/:tool/:itemId/upload` — a reserva que o BFF assina (+ as partes FALTANTES). */
 export interface CreationUploadTicketView {
+  pintaLessonStorage?: 'pinta-lesson-sealed-v1'
   inventoryFloor?: number
   maxReadFormatVersion?: number
   revision: number

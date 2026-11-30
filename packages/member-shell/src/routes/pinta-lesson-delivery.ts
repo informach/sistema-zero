@@ -88,12 +88,7 @@ export function createPintaLessonDeliveryRoutes(
           plan.copies.length !== 1 ||
           plan.copies[0]?.destination !== snapshot.source.storageKey ||
           plan.copies[0]?.source !==
-            pintaLessonDraftSealedKey(
-              user.id,
-              blockId,
-              input.data.sourceRevision,
-              session.audience,
-            )
+            pintaLessonDraftSealedKey(user.id, blockId, input.data.sourceRevision, session.audience)
         )
           return denied(
             503,
