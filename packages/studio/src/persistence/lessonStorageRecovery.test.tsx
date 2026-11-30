@@ -31,6 +31,15 @@ async function owner(name: string) {
 }
 function captureDownloads() {
   const files: Promise<string>[] = []
+  const blobs = new Map<string, Blob>()
+  const originalCreateObjectURL = URL.createObjectURL
+  // Happy DOM cannot fetch blob: URLs. Observe the real download's Blob while
+  // delegating URL creation and revocation to the platform unchanged.
+  URL.createObjectURL = (value) => {
+    const href = originalCreateObjectURL.call(URL, value)
+    if (value instanceof Blob) blobs.set(href, value)
+    return href
+  }
   const capture = (event: MouseEvent) => {
     const anchor = event.target
     if (
@@ -39,10 +48,19 @@ function captureDownloads() {
     )
       return
     event.preventDefault()
-    files.push(fetch(anchor.href).then((response) => response.text()))
+    const blob = blobs.get(anchor.href)
+    if (!blob) throw Error('O link não corresponde ao arquivo preparado')
+    files.push(blob.text())
   }
   document.addEventListener('click', capture, true)
-  return { files, close: () => document.removeEventListener('click', capture, true) }
+  return {
+    files,
+    close: () => {
+      document.removeEventListener('click', capture, true)
+      URL.createObjectURL = originalCreateObjectURL
+      blobs.clear()
+    },
+  }
 }
 const copies = [{ version: 'previous' as const, label: 'Baixar cópia preservada' }]
 
