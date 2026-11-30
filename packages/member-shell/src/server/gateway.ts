@@ -212,9 +212,9 @@ export function createGatewayModule(session: SessionModule) {
    * single-flight garante que a PRÓXIMA request, ainda com o cookie antigo,
    * receba os MESMOS tokens — sem revogar a família).
    */
-  async function refreshSession(options: { afterMutation?: true } = {}): Promise<
-    { state: 'renewed'; accessToken: string } | { state: 'invalid' | 'unavailable' }
-  > {
+  async function refreshSession(
+    options: { afterMutation?: true } = {},
+  ): Promise<{ state: 'renewed'; accessToken: string } | { state: 'invalid' | 'unavailable' }> {
     const refreshToken = await session.getRefreshToken()
     if (!refreshToken) return { state: 'invalid' }
     const forward = await clientForwardHeaders()
@@ -446,7 +446,7 @@ export function createGatewayModule(session: SessionModule) {
         error?: unknown
       }>('/auth/impersonate/mode', { refreshToken: current, mode })
       if (response.status === 200 && response.body?.tokens) {
-        await replaceCachedAccessToken(refreshToken, response.body.tokens)
+        await replaceCachedAccessToken(current, response.body.tokens)
       }
       return response
     })

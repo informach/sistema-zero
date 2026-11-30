@@ -28,8 +28,6 @@ jobs:
           git merge-base --is-ancestor f45209fca800525e6e819ce1102ead68dc14278d HEAD
           test -z "$(git diff --name-only f45209fca800525e6e819ce1102ead68dc14278d HEAD -- packages/funnel packages/referrals)"
           test -z "$(git diff --name-only f45209fca800525e6e819ce1102ead68dc14278d HEAD -- packages/studio-runtime packages/core/src/studio)"
-      - name: Tipos do Admin incluindo o fornecedor descartável
-        run: bun run --cwd packages/admin typecheck 2>&1 | tee .cache/ct01-ct02/admin-types.log
       - name: Reproduzir o excesso de oito pedidos na fonte publicada
         run: |
           voice_target=packages/admin/src/server/voz-zappy.ts
@@ -79,5 +77,16 @@ jobs:
           name: ct01-ct02-qualification-${{ github.run_id }}
           path: .cache/ct01-ct02
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Tipos do Admin incluindo o fornecedor descartável
+        if: success() || failure()
+        run: bun run --cwd packages/admin typecheck 2>&1 | tee .cache/ct01-ct02/admin-types.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct01-ct02-types-${{ github.run_id }}
+          path: .cache/ct01-ct02/admin-types.log
           if-no-files-found: error
           retention-days: 14

@@ -177,13 +177,18 @@ test('modo atualizado depois do apelido alcança os aliases de refresh de todos 
   const { refreshTokensAfterMutation } = await import('../src/server/refresh')
   const ancestor = 'mode-alias-' + crypto.randomUUID()
   let sequence = 0
-  installFetch(async () => Response.json({ tokens: { ...TOKENS, refreshToken: ancestor + '-' + (++sequence) } }))
+  installFetch(async () =>
+    Response.json({ tokens: { ...TOKENS, refreshToken: ancestor + '-' + ++sequence } }),
+  )
   const proxy = await refreshTokens(ancestor)
   if (typeof proxy === 'string') throw Error('Rotação esperada')
   const fresh = await refreshTokensAfterMutation(ancestor)
   if (typeof fresh === 'string') throw Error('Renovação depois da mudança esperada')
   await replaceCachedAccessToken(ancestor, {
-    accessToken: 'access-readonly-current', tokenType: 'Bearer', expiresIn: 900, refreshExpiresIn: 3600,
+    accessToken: 'access-readonly-current',
+    tokenType: 'Bearer',
+    expiresIn: 900,
+    refreshExpiresIn: 3600,
   })
   for (const presented of [ancestor, proxy.refreshToken]) {
     const cached = await refreshTokens(presented)
@@ -195,15 +200,21 @@ test('modo atualizado depois do apelido alcança os aliases de refresh de todos 
 test('atualizar o modo não espera o refresh que está atrás do seu próprio lock', async () => {
   const ancestor = 'mode-lock-' + crypto.randomUUID()
   let sequence = 0
-  installFetch(async () => Response.json({ tokens: { ...TOKENS, refreshToken: ancestor + '-' + (++sequence) } }))
+  installFetch(async () =>
+    Response.json({ tokens: { ...TOKENS, refreshToken: ancestor + '-' + ++sequence } }),
+  )
   const proxy = await refreshTokens(ancestor)
   if (typeof proxy === 'string') throw Error('Rotação esperada')
-  const entered = Promise.withResolvers<void>(), continueMode = Promise.withResolvers<void>()
+  const entered = Promise.withResolvers<void>(),
+    continueMode = Promise.withResolvers<void>()
   const mode = withCurrentRefreshToken(ancestor, async () => {
     entered.resolve()
     await continueMode.promise
     await replaceCachedAccessToken(ancestor, {
-      accessToken: 'access-readonly-queued', tokenType: 'Bearer', expiresIn: 900, refreshExpiresIn: 3600,
+      accessToken: 'access-readonly-queued',
+      tokenType: 'Bearer',
+      expiresIn: 900,
+      refreshExpiresIn: 3600,
     })
   })
   await entered.promise

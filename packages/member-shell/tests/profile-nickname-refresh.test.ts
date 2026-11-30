@@ -84,7 +84,7 @@ describe('troca do apelido renova a sessão de perfil', () => {
   })
 })
 
-test('PATCH do apelido depois da rotação do proxy não reinstala claims cacheadas anteriores', async () => {
+test.each([1, 3])('PATCH depois de %s rotações não reinstala claims cacheadas anteriores', async (initialRotations) => {
   const { createGatewayModule } = await import('../src/server/gateway')
   const { refreshTokens } = await import('../src/server/refresh')
   const originalFetch = globalThis.fetch
@@ -120,8 +120,14 @@ test('PATCH do apelido depois da rotação do proxy não reinstala claims cachea
     },
   })
   try {
-    const proxyTokens = await refreshTokens(ancestor)
+    let proxyTokens = await refreshTokens(ancestor)
     if (typeof proxyTokens === 'string') throw Error('Rotação do proxy esperada')
+    for (let index = 1; index < initialRotations; index++) {
+      const next = await refreshTokens(proxyTokens.refreshToken)
+      if (typeof next === 'string') throw Error('Sucessor do proxy esperado')
+      proxyTokens = next
+    }
+    const beforeMutation = [...requested]
     const session = {
       getSession: async () => child,
       getRefreshToken: async () => ancestor,
@@ -150,7 +156,7 @@ test('PATCH do apelido depois da rotação do proxy não reinstala claims cachea
     )
     expect(response.status).toBe(200)
     expect(cookies.at(-1)?.accessToken).toBe('access:Raio Verde')
-    expect(requested).toEqual([ancestor, proxyTokens.refreshToken])
+    expect(requested).toEqual([...beforeMutation, proxyTokens.refreshToken])
     const replay = await refreshTokens(ancestor)
     expect(typeof replay === 'object' && replay.accessToken).toBe('access:Raio Verde')
     expect(typeof replay === 'object' && replay.refreshToken).toBe(cookies.at(-1)?.refreshToken)
