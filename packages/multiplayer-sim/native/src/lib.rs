@@ -2,6 +2,7 @@
 //! Nenhum import de relógio, rede, arquivo ou aleatoriedade é permitido na ABI.
 pub mod bindings_generated;
 pub mod wire;
+pub mod world2d;
 #[cfg(test)]
 mod wire_tests;
 

@@ -139,4 +139,4 @@ O custo mensal de hospedagem será preenchido com medição no MP-54/58, usando 
 - [ ] Manifesto da release, migrações, configuração, artefatos WASM/desktop e código em execução conferidos em staging e produção.
 - [ ] Transição comercial de publicações legadas aprovada e comunicada, capacidade medida e suporte preparado.
 
-**Estado deste documento:** implementação em andamento. MP-01 a MP-04 concluídos e verificados; próxima tarefa: MP-05. O estado de cada tarefa e seus relatórios estão na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md). As caixas globais acima só serão marcadas no aceite integrado da versão completa.
+**Estado deste documento:** implementação em andamento. MP-01 a MP-04 concluídos e verificados; MP-05 em implementação, com preparação do codec e restauração física qualificadas. O estado de cada tarefa e seus relatórios estão na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md). As caixas globais acima só serão marcadas no aceite integrado da versão completa.

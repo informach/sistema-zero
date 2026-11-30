@@ -100,6 +100,8 @@ test('recusa uma ação que pode ultrapassar o orçamento', () => {
 
 ## MP-05 · Kernel 2D e ABI determinística
 
+**Estado:** em implementação. O codec de argumentos e a qualificação nativa do checkpoint de física estão prontos. Isso não conclui nenhuma das quatro condições de aceite integrado abaixo; ver [progresso MP-05](../../../qa/multiplayer/MP-05-progresso.md).
+
 **Depende de:** MP-01, MP-04. **Consome:** RulesArtifact e ABI 1; **produz:** `createSimulation({rules,kernelHash,seed}):SimulationSession`, com `step(inputs,commands):StepResult`, `checkpoint():Uint8Array`, `restore(bytes):void`, `dispose():void`.
 
 **Arquivos:** criar `packages/multiplayer-sim/native/src/{lib,abi,world2d,rules,canonical,rng,budget}.rs`, `src/{abi,bindings,session}.ts`, `tests/kernel-2d.test.ts`, `tests/fixtures/2d-race.json`, `scripts/build.ts`, `scripts/replay.py`.
