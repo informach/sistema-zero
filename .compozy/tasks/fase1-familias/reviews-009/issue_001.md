@@ -3,7 +3,7 @@ status: resolved
 file: packages/auth/src/infrastructure/persistence/drizzle/learner-profile.repository.ts
 line: 102
 severity: high
-author: codex
+author: claude-code
 provider_ref:
 ---
 

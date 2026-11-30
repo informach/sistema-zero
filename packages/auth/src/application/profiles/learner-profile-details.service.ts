@@ -1,5 +1,4 @@
 import {
-  type EditLearnerProfileDetailsCommand,
   EditLearnerProfileDetailsCommandSchema,
   LearnerProfileActorSchema,
 } from '@sistemazero/core/family-identity'
@@ -26,7 +25,7 @@ export class LearnerProfileDetailsService {
     return this.repository.read(this.actor(claims))
   }
 
-  edit(claims: AccessTokenClaims, command: EditLearnerProfileDetailsCommand) {
+  edit(claims: AccessTokenClaims, command: unknown) {
     const actor = this.actor(claims),
       parsed = EditLearnerProfileDetailsCommandSchema.parse(command),
       requestHash = sha256Hex(
