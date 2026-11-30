@@ -27,6 +27,14 @@ function provider(handler: (request: Request) => Response | Promise<Response>): 
   return server.url
 }
 const originalFetch = globalThis.fetch
+type FetchCall = (...args: Parameters<typeof fetch>) => ReturnType<typeof fetch>
+function interceptFetch(implementation: FetchCall) {
+  return spyOn(globalThis, 'fetch').mockImplementation(
+    new Proxy(originalFetch, {
+      apply: (_target, _receiver, args) => implementation(args[0], args[1]),
+    }),
+  )
+}
 const speech = (text: string) => ({ speechText: text, visibleText: text })
 const mp3 = () =>
   new Response(new Uint8Array([73, 68, 51, 1]), {
@@ -54,7 +62,7 @@ test('limita as sínteses reais do lote a quatro pedidos simultâneos', async ()
     firstWave = resolve
   })
   const endpoint = provider(() => mp3())
-  spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+  interceptFetch(async (input, init) => {
     expect(String(input)).toStartWith('https://api.elevenlabs.io/v1/text-to-speech/')
     calls++
     active++
@@ -91,9 +99,7 @@ test('retoma após 429 e reaproveita somente os áudios confirmados no cache', a
     }
     return mp3()
   })
-  spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) =>
-    originalFetch(endpoint, init),
-  )
+  interceptFetch(async (_input, init) => originalFetch(endpoint, init))
   const input = [speech('Primeira frase.'), speech('Segunda frase.')]
   const first = await gerarVozes(input)
   expect(first.geradas).toBe(1)
@@ -111,9 +117,7 @@ test('recusa falha total de síntese em vez de devolver geração pronta', async
   const endpoint = provider(() =>
     Response.json({ detail: 'concurrent_limit_exceeded' }, { status: 429 }),
   )
-  spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) =>
-    originalFetch(endpoint, init),
-  )
+  interceptFetch(async (_input, init) => originalFetch(endpoint, init))
   await expect(gerarVozes([speech('Falha sem áudio.')])).rejects.toThrow(
     'Nenhuma frase pôde ser gerada',
   )
@@ -122,9 +126,7 @@ test('recusa falha total de síntese em vez de devolver geração pronta', async
 })
 test('texto repetido usa o mesmo áudio e uma retomada completa não chama o provedor', async () => {
   const endpoint = provider(() => mp3())
-  const fetches = spyOn(globalThis, 'fetch').mockImplementation(async (_input, init) =>
-    originalFetch(endpoint, init),
-  )
+  const fetches = interceptFetch(async (_input, init) => originalFetch(endpoint, init))
   const input = [speech('Uma frase.'), speech('Uma frase.')]
   expect(await gerarVozes(input)).toMatchObject({ geradas: 1, reaproveitadas: 0 })
   expect(await gerarVozes(input)).toMatchObject({ geradas: 0, reaproveitadas: 1 })
