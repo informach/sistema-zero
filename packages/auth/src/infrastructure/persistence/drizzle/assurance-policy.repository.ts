@@ -105,7 +105,7 @@ export async function readAssurancePolicyDocument(
   return checked.data
 }
 
-async function currentAdmin(db: ReadDb, actor: string) {
+export async function requireCurrentAssuranceAdmin(db: ReadDb, actor: string) {
   const [row] = await db
     .select({ id: users.id })
     .from(users)
@@ -122,7 +122,7 @@ async function currentAdmin(db: ReadDb, actor: string) {
 async function lockAdmin(tx: Transaction, actor: string) {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${actor}`}, 0))`)
   await tx.select({ id: users.id }).from(users).where(eq(users.id, actor)).limit(1).for('update')
-  await currentAdmin(tx, actor)
+  await requireCurrentAssuranceAdmin(tx, actor)
 }
 async function lockRequest(tx: Transaction, requestId: string) {
   await tx.execute(
@@ -387,7 +387,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
       policyId = IdentityUuidSchema.parse(policyInput)
     return this.db.transaction(
       async (tx) => {
-        await currentAdmin(tx, actor)
+        await requireCurrentAssuranceAdmin(tx, actor)
         const document = await readAssurancePolicyDocument(tx, policyId)
         if (!document) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
         return document

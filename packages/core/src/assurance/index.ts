@@ -188,6 +188,15 @@ export const RecordAgeAssessmentCommandSchema = z
   .readonly()
 export type RecordAgeAssessmentCommand = z.infer<typeof RecordAgeAssessmentCommandSchema>
 
+export const RevokeAgeAssessmentCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    assessmentId: IdentityUuidSchema,
+    reason: z.enum(['incorrect_evidence', 'subject_request', 'policy_review']),
+  })
+  .readonly()
+export type RevokeAgeAssessmentCommand = z.infer<typeof RevokeAgeAssessmentCommandSchema>
+
 /** Qualification of age only: never grants guardianship, consent, a session or a paid resource. */
 export const AssuranceQualificationSchema = z
   .discriminatedUnion('status', [

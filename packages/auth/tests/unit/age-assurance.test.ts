@@ -103,13 +103,14 @@ test('declaração conserva insuficiência e só admite educação restrita por 
   expect(f.assessment).toMatchObject({ state: 'inconclusive', confidence: 'insufficient' })
   expect(qualifyAge(f).status).toBe('restricted_education')
   if (!f.policy) throw new Error('Política esperada')
+  const reviewedPolicy = f.policy
   expect(
     qualifyAge({ ...f, policy: policy({ rules: { ...f.policy.rules, onInconclusive: 'deny' } }) }),
   ).toEqual({ status: 'regularization_required', reason: 'inconclusive' })
   expect(() =>
     buildAgeAssessment({
       command: command({ methodRef: declaredId, outcome: 'verified' }),
-      policy: f.policy,
+      policy: reviewedPolicy,
       assessmentId: crypto.randomUUID(),
       evidenceId: crypto.randomUUID(),
       now: at,
@@ -204,8 +205,9 @@ test('revogação e prazo são reavaliados e o lease não ultrapassa o último m
     reason: 'expired',
   })
   const result = qualifyAge({ ...f, now: new Date(at.getTime() + 59_999) })
+  if (!f.assessment) throw new Error('Avaliação esperada')
   expect(result.status).toBe('confirmed')
-  if (result.status === 'confirmed') expect(result.validUntil).toBe(f.assessment?.expiresAt)
+  if (result.status === 'confirmed') expect(result.validUntil).toBe(f.assessment.expiresAt)
 })
 
 test('política nova e método fora da revisão não reaproveitam confirmação antiga', () => {

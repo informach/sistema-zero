@@ -2,13 +2,17 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import type {
+  AssurancePurpose,
   CreateAssurancePolicyCommand,
   PublishAssurancePolicyCommand,
+  RecordAgeAssessmentCommand,
 } from '@sistemazero/core/assurance'
 import { and, eq } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { assurancePolicyHash } from '../../src/domain/assurance/assurance-policy'
+import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
 import {
   createDbConnection,
@@ -22,6 +26,8 @@ import {
   assurancePolicyMethods,
   assurancePolicyReviews,
   auditLogs,
+  profiles,
+  schema,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 
@@ -152,14 +158,17 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
     const receipt = await repository.publish(actor, input)
     return { draft, receipt, input, document: await repository.inspect(actor, draft.id) }
   }
-  async function head() {
+  async function head(
+    purpose: AssurancePurpose = 'educational_access',
+    subjectKind: 'profile' | 'account' = 'profile',
+  ) {
     const [row] = await current()
       .db.select({ id: assurancePolicies.id })
       .from(assurancePolicies)
       .where(
         and(
-          eq(assurancePolicies.purpose, 'educational_access'),
-          eq(assurancePolicies.subjectKind, 'profile'),
+          eq(assurancePolicies.purpose, purpose),
+          eq(assurancePolicies.subjectKind, subjectKind),
           eq(assurancePolicies.state, 'published'),
         ),
       )
@@ -382,7 +391,7 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
       purpose: 'profile_administration' as const,
       rules: { ...cmd.rules, onInconclusive: 'deny' as const },
     }
-    const results = await Promise.all([
+    const results: (string | null)[] = await Promise.all([
       codeOf(() => repository.createDraft(actor, cmd)),
       codeOf(() => repository.createDraft(other, different)),
     ])
@@ -486,5 +495,372 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
         .from(assurancePolicyMethods)
         .where(eq(assurancePolicyMethods.policyId, result.draft.id)),
     ).toHaveLength(2)
+  })
+
+  async function manualFixture(subjectKind: 'profile' | 'account' = 'profile') {
+    const actor = await user(),
+      target = await user('customer'),
+      profileId = randomUUID()
+    if (subjectKind === 'profile')
+      await current().db.insert(profiles).values({
+        id: profileId,
+        accountUserId: target,
+        name: 'Perfil sintético',
+        birthDate: '2016-05-10',
+        createdAt: at,
+        updatedAt: at,
+      })
+    const cmd = command({ subjectKind })
+    const publication = await publish(
+      actor,
+      {
+        ...cmd,
+        rules: {
+          ...cmd.rules,
+          allowedAgeBands: subjectKind === 'account' ? ['adult'] : cmd.rules.allowedAgeBands,
+          onInconclusive: 'deny',
+        },
+      },
+      await head('educational_access', subjectKind),
+    )
+    const method = publication.document.methods.find(
+      (method) => method.kind === 'manual_age_review',
+    )
+    if (!method) throw new Error('Método ausente.')
+    const clock = { now: at }
+    const sut = new DrizzleAgeAssessmentRepository(current().db, () => clock.now, randomUUID)
+    const input: RecordAgeAssessmentCommand = {
+      requestId: randomUUID(),
+      policyId: publication.draft.id,
+      methodRef: method.id,
+      subject:
+        subjectKind === 'profile'
+          ? { kind: 'profile', profileId }
+          : { kind: 'account', accountId: target },
+      expectedProfileDetailsVersion: subjectKind === 'profile' ? 1 : null,
+      outcome: 'verified',
+      ageBand: subjectKind === 'profile' ? 'under_13' : 'adult',
+      expiresAt: new Date(at.getTime() + 60_000).toISOString(),
+      reviewNote: 'Revisão humana sintética, sem documento real.',
+    }
+    return { actor, target, profileId, clock, sut, input, publication }
+  }
+
+  test('revisão humana grava evidência/decisão/auditoria e o leitor qualifica sem conceder guarda', async () => {
+    const f = await manualFixture(),
+      result = await f.sut.recordReviewed(f.actor, f.input)
+    expect(await f.sut.recordReviewed(f.actor, f.input)).toEqual(result)
+    expect(result.guardianAuthorityDecisionRef).toBeNull()
+    expect(result).toMatchObject({
+      state: 'confirmed',
+      confidence: 'sufficient',
+      subject: f.input.subject,
+    })
+    const qualified = await f.sut.qualify(f.input.subject, 'educational_access')
+    expect(qualified.status).toBe('confirmed')
+    if (qualified.status !== 'confirmed') throw new Error('Qualificação esperada.')
+    expect(qualified.validUntil).toBe(new Date(at.getTime() + 2000).toISOString())
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.id, result.evidenceRef)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.targetId, result.id),
+            eq(auditLogs.action, 'auth.age_assessment.recorded'),
+          ),
+        ),
+    ).toHaveLength(1)
+    expect(
+      await codeOf(() =>
+        f.sut.recordReviewed(f.actor, {
+          ...f.input,
+          reviewNote: 'Outra avaliação para o mesmo pedido sintético.',
+        }),
+      ),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+  })
+
+  test('revisão inconclusiva substitui confirmação anterior e não faz fallback ao fato mais favorável', async () => {
+    const f = await manualFixture(),
+      original = await f.sut.recordReviewed(f.actor, f.input)
+    const updated = await f.sut.recordReviewed(f.actor, {
+      ...f.input,
+      requestId: randomUUID(),
+      outcome: 'inconclusive',
+    })
+    expect(updated.state).toBe('inconclusive')
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'regularization_required',
+      reason: 'inconclusive',
+    })
+    expect((await f.sut.recordReviewed(f.actor, f.input)).state).toBe('revoked')
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisionRevocations)
+        .where(eq(assuranceDecisionRevocations.decisionId, original.id)),
+    ).toHaveLength(1)
+  })
+
+  test('revogação é idempotente e não restaura avaliação; nonce não atravessa registro e retirada', async () => {
+    const f = await manualFixture(),
+      assessment = await f.sut.recordReviewed(f.actor, f.input)
+    expect(
+      await codeOf(() =>
+        f.sut.revoke(f.actor, {
+          requestId: f.input.requestId,
+          assessmentId: assessment.id,
+          reason: 'incorrect_evidence',
+        }),
+      ),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+    const input = {
+      requestId: randomUUID(),
+      assessmentId: assessment.id,
+      reason: 'incorrect_evidence' as const,
+    }
+    const revoked = await f.sut.revoke(f.actor, input)
+    expect(revoked.state).toBe('revoked')
+    expect(await f.sut.revoke(f.actor, input)).toEqual(revoked)
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'regularization_required',
+      reason: 'revoked',
+    })
+    expect(
+      await codeOf(() => f.sut.recordReviewed(f.actor, { ...f.input, requestId: input.requestId })),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+    expect(await codeOf(() => f.sut.revoke(f.actor, { ...input, reason: 'policy_review' }))).toBe(
+      'AGE_ASSESSMENT_CONFLICT',
+    )
+  })
+
+  test('papel, método humano, versão do cadastro e faixa são atuais, inclusive em replay', async () => {
+    const f = await manualFixture(),
+      declared = f.publication.document.methods.find((method) => method.kind === 'declared_age')
+    if (!declared) throw new Error('Método ausente.')
+    expect(
+      await codeOf(() => f.sut.recordReviewed(f.actor, { ...f.input, methodRef: declared.id })),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+    expect(
+      await codeOf(() =>
+        f.sut.recordReviewed(f.actor, { ...f.input, expectedProfileDetailsVersion: 2 }),
+      ),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+    expect(
+      await codeOf(() => f.sut.recordReviewed(f.actor, { ...f.input, ageBand: 'adult' })),
+    ).toBe('AGE_ASSESSMENT_CONFLICT')
+    const result = await f.sut.recordReviewed(f.actor, f.input)
+    await current()
+      .db.update(profiles)
+      .set({ detailsVersion: 2 })
+      .where(eq(profiles.id, f.profileId))
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'regularization_required',
+      reason: 'subject_changed',
+    })
+    expect(await codeOf(() => f.sut.recordReviewed(f.actor, f.input))).toBe(
+      'AGE_ASSESSMENT_CONFLICT',
+    )
+    await current().db.update(users).set({ role: 'customer' }).where(eq(users.id, f.actor))
+    expect(
+      await failureMessageOf(() =>
+        f.sut.revoke(f.actor, {
+          requestId: randomUUID(),
+          assessmentId: result.id,
+          reason: 'subject_request',
+        }),
+      ),
+    ).toContain('administrativa ativa')
+  })
+
+  test('expiração e substituição da política retiram qualificação sem apagar histórico', async () => {
+    const f = await manualFixture(),
+      decision = await f.sut.recordReviewed(f.actor, f.input)
+    f.clock.now = new Date(decision.expiresAt)
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'regularization_required',
+      reason: 'expired',
+    })
+    f.clock.now = at
+    await publish(f.actor, command(), f.publication.draft.id)
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'regularization_required',
+      reason: 'policy_changed',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisions)
+        .where(eq(assuranceDecisions.id, decision.id)),
+    ).toHaveLength(1)
+  })
+
+  test('duas revisões concorrentes conservam somente um fato não revogado, mesmo no mesmo milissegundo', async () => {
+    const f = await manualFixture(),
+      other = await user()
+    const results = await Promise.all([
+      f.sut.recordReviewed(f.actor, f.input),
+      f.sut.recordReviewed(other, { ...f.input, requestId: randomUUID(), outcome: 'inconclusive' }),
+    ])
+    const revocations = await current()
+      .db.select({ id: assuranceDecisionRevocations.decisionId })
+      .from(assuranceDecisionRevocations)
+      .where(eq(assuranceDecisionRevocations.decisionId, results[0]!.id))
+    const winner = revocations.length ? results[1]! : results[0]!
+    const qualified = await f.sut.qualify(f.input.subject, 'educational_access')
+    expect(qualified.status).toBe(
+      winner.state === 'confirmed' ? 'confirmed' : 'regularization_required',
+    )
+    const second = await f.sut.recordReviewed(other, {
+      ...f.input,
+      requestId: randomUUID(),
+      outcome: 'inconclusive',
+    })
+    expect((await f.sut.recordReviewed(f.actor, f.input)).state).toBe('revoked')
+    expect(second.state).toBe('inconclusive')
+  })
+
+  test('atraso após o SQL desfaz avaliação nova e revogação da anterior integralmente', async () => {
+    const f = await manualFixture(),
+      original = await f.sut.recordReviewed(f.actor, f.input)
+    const input = { ...f.input, requestId: randomUUID(), outcome: 'inconclusive' as const }
+    const observed = drizzle(current().sql, {
+      schema,
+      casing: 'snake_case',
+      logger: {
+        logQuery(query, params) {
+          if (
+            query.startsWith('insert into "auth"."audit_logs"') &&
+            params.includes('auth.age_assessment.recorded')
+          )
+            f.clock.now = new Date(at.getTime() + 2000)
+        },
+      },
+    })
+    const sut = new DrizzleAgeAssessmentRepository(observed, () => f.clock.now, randomUUID)
+    expect(await codeOf(() => sut.recordReviewed(f.actor, input))).toBe(
+      'AGE_ASSESSMENT_UNAVAILABLE',
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.requestId, input.requestId)),
+    ).toHaveLength(0)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisionRevocations)
+        .where(eq(assuranceDecisionRevocations.decisionId, original.id)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, input.requestId)),
+    ).toHaveLength(0)
+    f.clock.now = at
+    expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
+  })
+
+  test('avaliação adulta não cria guarda nem permite avaliar conta inativa', async () => {
+    const f = await manualFixture('account')
+    const decision = await f.sut.recordReviewed(f.actor, f.input)
+    expect(decision).toMatchObject({ ageBand: 'adult', guardianAuthorityDecisionRef: null })
+    expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
+    await current().db.update(users).set({ status: 'suspended' }).where(eq(users.id, f.target))
+    expect(await codeOf(() => f.sut.recordReviewed(f.actor, f.input))).toBe(
+      'AGE_ASSESSMENT_CONFLICT',
+    )
+    expect(await f.sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'temporarily_unavailable',
+      reason: 'assessment_unavailable',
+    })
+  })
+
+  test('registro duplicado concorrente repete o mesmo fato e auditoria uma única vez', async () => {
+    const f = await manualFixture()
+    const results = await Promise.all([
+      f.sut.recordReviewed(f.actor, f.input),
+      f.sut.recordReviewed(f.actor, f.input),
+    ])
+    expect(results[0]).toEqual(results[1])
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.requestId, f.input.requestId)),
+    ).toHaveLength(1)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, f.input.requestId)),
+    ).toHaveLength(1)
+  })
+
+  test('leitura que ultrapassa a janela devolve indisponibilidade e não altera a avaliação', async () => {
+    const f = await manualFixture(),
+      decision = await f.sut.recordReviewed(f.actor, f.input)
+    const observed = drizzle(current().sql, {
+      schema,
+      casing: 'snake_case',
+      logger: {
+        logQuery(query) {
+          if (query.includes('from "auth"."assurance_decisions"'))
+            f.clock.now = new Date(at.getTime() + 2000)
+        },
+      },
+    })
+    const sut = new DrizzleAgeAssessmentRepository(observed, () => f.clock.now, randomUUID)
+    expect(await sut.qualify(f.input.subject, 'educational_access')).toEqual({
+      status: 'temporarily_unavailable',
+      reason: 'assessment_unavailable',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisions)
+        .where(eq(assuranceDecisions.id, decision.id)),
+    ).toHaveLength(1)
+    f.clock.now = at
+    expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
+  })
+
+  test('revogação que ultrapassa a janela faz rollback também da auditoria', async () => {
+    const f = await manualFixture(),
+      decision = await f.sut.recordReviewed(f.actor, f.input)
+    const input = {
+      requestId: randomUUID(),
+      assessmentId: decision.id,
+      reason: 'subject_request' as const,
+    }
+    const observed = drizzle(current().sql, {
+      schema,
+      casing: 'snake_case',
+      logger: {
+        logQuery(query, params) {
+          if (
+            query.startsWith('insert into "auth"."audit_logs"') &&
+            params.includes('auth.age_assessment.revoked')
+          )
+            f.clock.now = new Date(at.getTime() + 2000)
+        },
+      },
+    })
+    const sut = new DrizzleAgeAssessmentRepository(observed, () => f.clock.now, randomUUID)
+    expect(await codeOf(() => sut.revoke(f.actor, input))).toBe('AGE_ASSESSMENT_UNAVAILABLE')
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceDecisionRevocations)
+        .where(eq(assuranceDecisionRevocations.decisionId, decision.id)),
+    ).toHaveLength(0)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, input.requestId)),
+    ).toHaveLength(0)
+    f.clock.now = at
+    expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
   })
 })

@@ -34,6 +34,21 @@ validade e faixa. Alterar cadastro/faixa do perfil exige regularização. A resp
 positiva dura no máximo dois segundos e não ultrapassa a validade da avaliação.
 Política indisponível não vira falta de plano nem confirmação presumida.
 
+`DrizzleAgeAssessmentRepository` registra a revisão humana por administrador
+atual, com método da política publicada e versão/faixa atuais do perfil. A
+revisão nova revoga os fatos anteriores daquele sujeito/finalidade na mesma
+transação, inclusive quando o novo resultado é inconclusivo. Não há procura de
+um positivo antigo mais favorável. A revogação é explícita e idempotente.
+Evidência, decisão e auditoria são atômicas; vencer a janela após SQL desfaz
+também as revogações anteriores. A leitura usa snapshot consistente e não
+devolve qualificação positiva se a janela vencer durante a consulta.
+
+Os locks de contas são ordenados; perfil, operação, sujeito/finalidade e política
+têm cercas compartilhadas com seus escritores. O replay lê a autoridade atual
+e não restaura fato revogado. Mudança de `detailsVersion` exige nova avaliação,
+mesmo se a edição tiver sido apenas de apelido: a integração da interface deve
+explicar esse estado até existir uma versão específica dos dados aferidos.
+
 ## Persistência e operação
 
 A `0040_late_lady_vermin` foi gerada por `bun run db:generate`. Cria sete tabelas
@@ -61,18 +76,21 @@ método normativo nem publicou conteúdo operacional.
 
 ## Evidência e trabalho restante
 
-SQL real em banco local aleatório, com todas as migrações: 9 testes/43 asserções.
+SQL real em banco local aleatório, com todas as migrações: 20 testes/92 asserções.
 Inclui CAS concorrente, idempotência, papel atual inclusive em replay, retirada,
 FK contra aprovação inventada, hash adulterado, nonce entre atores/finalidades,
-evidência fraca, período e exclusão do sujeito. O banco criado pelo harness é
+evidência fraca, período e exclusão do sujeito. Também cobre avaliação real,
+substituição por inconclusiva, duas revisões e pedido duplicado concorrentes,
+perfil/conta atuais, revogação e rollback após SQL e expiração da leitura.
+O banco criado pelo harness é
 removido ao final. Unidade do qualificador: 16 testes/35 asserções. Migrações
 passaram no guard de índices; revisão independente somente leitura sem novos
 achados concretos. Tipagem e SQL completos remotos ainda precisam qualificar
 o SHA publicado.
 
-As portas/repositório de política ainda estão sem DI ou rota. Faltam os casos
-de uso e a persistência do registro efetivo de avaliações por ator autorizado,
-o leitor atual ligado aos consumidores, interface administrativa, regularização
+As portas/repositórios ainda estão sem DI ou rota. Faltam os casos de uso e
+registro da declaração pelo responsável real na criação, o leitor atual ligado
+aos consumidores, interface administrativa, regularização
 familiar, integração de admissão e transferência manual com duas aprovações.
 O registro etário não substitui as provas próprias de guarda ou consentimento.
 Reversão operacional: manter consumidores desligados e conservar o ledger;
