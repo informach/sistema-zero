@@ -1,9 +1,9 @@
-name: CT03 fixtures finais isoladas
+name: CT03 fechamento SQL e tipos globais
 on:
   push:
     branches: [qa/ct03-fixtures-20261130]
 concurrency:
-  group: ct03-fixtures-scope
+  group: ct03-sql-final
   cancel-in-progress: true
 permissions:
   contents: read
@@ -11,12 +11,9 @@ defaults:
   run:
     shell: bash
 jobs:
-  qualify:
+  format:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      NODE_OPTIONS: --max-old-space-size=6144
-      PYTHON: python
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
@@ -28,83 +25,70 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: 3.14.2
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
-      - run: mkdir -p .cache/ct03-finish
-      - name: Formato exato dos recibos e fixtures finais
+      - run: mkdir -p .cache/ct03-db
+      - name: Formato exato das alterações SQL
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct01-ct04-aceite-producao.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts packages/members/tests/integration/meu-desenho-extra-import.test.ts packages/members/tests/integration/learning.test.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/tests/fixtures/pinta-lesson-document-draft.fixture.ts packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts packages/member-shell/tests/pinta-regions-studio-library.test.ts packages/studio/src/persistence/lessonStorageRecovery.test.tsx packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts || status=$?
-          git diff --binary > .cache/ct03-finish/formatter.patch
+          bunx biome check --write --max-diagnostics=100 packages/members/tests/fixtures/pinta-model-authoring.ts packages/members/tests/db/lesson-draft-cases.ts packages/members/tests/db/pinta-chain-sql.test.ts packages/members/src/infrastructure/persistence/drizzle/content-admin.repository.ts || status=$?
+          git diff --binary > .cache/ct03-db/formatter.patch
           test "$status" = 0
-          test ! -s .cache/ct03-finish/formatter.patch
+          test ! -s .cache/ct03-db/formatter.patch
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct03-finish-format-${{ github.run_id }}
-          path: .cache/ct03-finish/formatter.patch
+          name: ct03-db-format-${{ github.run_id }}
+          path: .cache/ct03-db/formatter.patch
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-      - name: Restauração do viewer Admin com admissão nativa real
-        if: success() || failure()
-        run: cd packages/admin && bun --no-env-file test tests/studio-submission-viewer.test.tsx 2>&1 | tee ../../.cache/ct03-finish/admin-viewer.log
-      - name: Contraprova do namespace global implícito
-        if: success() || failure()
-        run: |
-          source=packages/pinta/src/state/workshopPersistence.ts
-          cp "$source" .cache/ct03-finish/workshop-approved.ts
-          trap 'cp .cache/ct03-finish/workshop-approved.ts "$source"' EXIT
-          git show bb3af3a7f9427726608a3ad92ea74767c9e06546:"$source" > "$source"
-          set +e
-          (cd packages/pinta && bun --no-env-file test ./src/state/lessonDocumentPersistence.test.ts --test-name-pattern 'porta da aula exige namespace explícito') > .cache/ct03-finish/lesson-scope-red.log 2>&1
-          result=$?
-          set -e
-          cat .cache/ct03-finish/lesson-scope-red.log
-          test "$result" != 0
-          node -e 'const s=require("node:fs").readFileSync(".cache/ct03-finish/lesson-scope-red.log","utf8");if(!s.includes("A porta da aula não pode assumir o namespace global do perfil")||!s.includes("1 fail"))process.exit(1)'
-      - name: Raiz da aula com isolamento explícito e preservação futura
-        if: success() || failure()
-        run: cd packages/pinta && bun --no-env-file test ./src/state/lessonDocumentPersistence.test.ts ./src/state/workshopPersistence.test.ts 2>&1 | tee ../../.cache/ct03-finish/lesson-scope.log
-      - name: Recuperação por arquivo no componente real
-        if: success() || failure()
-        run: cd packages/studio && bun --no-env-file test ./src/persistence/lessonStorageRecovery.test.tsx 2>&1 | tee ../../.cache/ct03-finish/lesson-recovery.log
-      - name: Chromium do aplicativo que consome o bloco
-        if: success() || failure()
-        run: cd packages/community-kids && bunx playwright install --with-deps chromium
-      - name: Desenho integral na aula com autoria, conta e entrega reais
-        if: success() || failure()
-        run: cd packages/community-kids && bun run e2e:art-slots 2>&1 | tee ../../.cache/ct03-finish/art-slots.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ct03-finish-fixtures-${{ github.run_id }}
-          path: |
-            .cache/ct03-finish
-            .cache/ct03-host
-            packages/community-kids/.cache/art-slots-results
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
-
-  packages:
-    name: pacote integral (${{ matrix.package }})
+  database:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [pinta]
+    timeout-minutes: 35
     env:
-      NODE_OPTIONS: --max-old-space-size=8192
-      STUDIO_STORAGE_BROWSER: chromium
-      PYTHON: python
+      NODE_OPTIONS: --max-old-space-size=6144
+    services:
+      marketing-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review
+        ports:
+          - 15439:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d marketing_review"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      engagement-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: marketing_review
+        ports:
+          - 15465:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d marketing_review"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      fiscal-postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v5
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
@@ -112,34 +96,198 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
-      - name: Bibliotecas Python nativas de referência
+      - name: Compilador confiável e diretório dos recibos
         run: |
-          python -m pip install --only-binary=:all: pygame-ce==2.5.7
-          python -m pip install --only-binary=:all: --no-deps pgzero==1.2.1
-      - name: Preparar executores reais e mídia
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
           npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
-          node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
-          cd packages/studio
-          bunx playwright install --with-deps chromium
-      - run: mkdir -p .cache/ct03-packages
-      - name: Suíte completa do pacote
-        run: bun run --cwd packages/${{ matrix.package }} test 2>&1 | tee .cache/ct03-packages/tests.log
-      - name: Tipos do pacote completo
+          mkdir -p .cache/ct03-db
+      - name: Bancos locais descartáveis dos contratos oficiais
+        run: |
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sistemazero'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sistemazero; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='payments_financial_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres payments_financial_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='messaging_recovery_ci_test'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres messaging_recovery_ci_test; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sz_gallery_qa_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sz_gallery_qa_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='pensa_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres pensa_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sz_aulas_qa_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sz_aulas_qa_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_parents_members_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_parents_members_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='studio_pro_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres studio_pro_review; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='studio_test_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres studio_test_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='studio_test_zappy_135'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres studio_test_zappy_135; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_adult_repository_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_adult_repository_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_purge_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_purge_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_creator_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_creator_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_creator_rewards_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_creator_rewards_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_mastery_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_mastery_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_mastery_concurrency_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_mastery_concurrency_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_mastery_retention_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_mastery_retention_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_causal_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_causal_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_causal_http_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_causal_http_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_causal_adoption_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_causal_adoption_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_palette_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_palette_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_pinta_recovery_help_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_pinta_recovery_help_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_studio_sealed_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_studio_sealed_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_course_reminders_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres kids_journey_course_reminders_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='cenarios_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres cenarios_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='marketing_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15439 -U postgres marketing_review; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15465 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='marketing_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15465 -U postgres marketing_review; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_auth_admission_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15439 -U postgres kids_journey_auth_admission_ci; fi
+          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sistemazero_ct03_chain_red'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sistemazero_ct03_chain_red; fi
+      - name: Contraprova da projeção SQL anterior
+        run: |
+          source=packages/members/src/infrastructure/persistence/drizzle/content-admin.repository.ts
+          cp "$source" .cache/ct03-db/repository-approved.ts
+          trap 'cp .cache/ct03-db/repository-approved.ts "$source"' EXIT
+          git show a29da6538ac53500bb31871869ba35da5b50c090:"$source" > "$source"
+          set +e
+          TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:55432/sistemazero_ct03_chain_red bun --no-env-file test ./packages/members/tests/db/pinta-chain-sql.test.ts --test-name-pattern 'modelo integral e legado usam o mesmo classificador' > .cache/ct03-db/chain-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03-db/chain-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03-db/chain-red.log","utf8");if(!s.includes("pinta-lesson-model")||!s.includes("1 fail"))process.exit(1)'
+      - name: Testes DB members (Postgres real)
         if: success() || failure()
-        run: bun run --cwd packages/${{ matrix.package }} typecheck 2>&1 | tee .cache/ct03-packages/types.log
+        run: cd packages/members && bun test tests/db 2>&1 | tee ../../.cache/ct03-db/members.log
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+          LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci
+          PARENTS_LEARNERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_parents_members_ci
+          STUDIO_REVIEW_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_pro_review
+          STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
+          ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
+          KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
+          ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
+          KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
+          CREATOR_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_ci
+          CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
+          MASTERY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_ci
+          MASTERY_CONCURRENCY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_concurrency_ci
+          MASTERY_RETENTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_mastery_retention_ci
+          # Pinta causal, paletas e Estúdio selado: cada arquivo cria e migra o próprio banco
+          # `kids_journey_*` e, neste passo, FALHA se a variável sumir (nunca pula calado).
+          PINTA_CAUSAL_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_ci
+          PINTA_CAUSAL_HTTP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_http_ci
+          PINTA_CAUSAL_ADOPTION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_causal_adoption_ci
+          PINTA_PALETTE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_palette_ci
+          PINTA_RECOVERY_HELP_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_pinta_recovery_help_ci
+          STUDIO_SEALED_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_studio_sealed_ci
+          COURSE_REMINDERS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_course_reminders_ci
+          # Molda Cenários: o teste cria o banco `cenarios_*` se ele ainda não existe.
+          CENARIOS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/cenarios_ci
+
+      - name: Pensa integrado com API e PostgreSQL reais
+        if: success() || failure()
+        working-directory: packages/pensa
+        run: |
+          bun run typecheck:e2e
+          bun run e2e:native
+        env:
+          PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
+
+      - name: Testes DB referrals (Postgres real)
+        if: success() || failure()
+        run: cd packages/referrals && bun test tests/db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+
+      - name: Migração do preço anual (Postgres isolado)
+        if: success() || failure()
+        working-directory: packages/catalog
+        run: bun test tests/application/annual-price-migration.db.test.ts
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+
+      - name: Separação comercial Kids e Adultos (Postgres isolado)
+        if: success() || failure()
+        run: |
+          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE catalog_audience_test"
+          PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE payments_audience_test"
+          bun test --cwd packages/catalog tests/application/catalog-audience.db.test.ts
+          bun test --cwd packages/payments tests/db/business-audience.test.ts
+        env:
+          CATALOG_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/catalog_audience_test
+          BUSINESS_AUDIENCE_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/payments_audience_test
+
+      - name: Criar banco descartável do Helpdesk
+        if: success() || failure()
+        run: PGPASSWORD=postgres psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE helpdesk_test"
+
+      - name: Testes DB helpdesk (Postgres real)
+        if: success() || failure()
+        working-directory: packages/helpdesk
+        run: |
+          bun run db:migrate
+          bun test tests/integration/drizzle-*.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+          HELPDESK_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/helpdesk_test
+
+      - name: Testes DB marketing (Postgres real)
+        if: success() || failure()
+        run: |
+          cd packages/marketing
+          bun run db:migrate
+          bun test tests/*.postgres.test.ts
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
+          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review
+          ENGAGEMENT_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15465/marketing_review
+
+      - name: Criar banco isolado das sessões de autenticação
+        if: success() || failure()
+        run: PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE marketing_review_tests"
+
+      - name: Testes DB auth, sessões desktop e navegador (Postgres real)
+        if: success() || failure()
+        working-directory: packages/auth
+        run: |
+          bun run db:migrate
+          bun test tests/db
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          MARKETING_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/marketing_review_tests
+          # Fresh database is created by the guarded harness to exercise pre-existing profiles before 0023.
+          PROFILE_ADMISSION_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:15439/kids_journey_auth_admission_ci
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct03-package-${{ matrix.package }}-${{ github.run_id }}
-          path: .cache/ct03-packages
+          name: ct03-db-evidence-${{ github.run_id }}
+          path: .cache/ct03-db
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct03-db
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - name: Tipos de todos os pacotes na ordem oficial
+        run: bun run --sequential --no-exit-on-error --filter '*' typecheck 2>&1 | tee .cache/ct03-db/types.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-db-types-${{ github.run_id }}
+          path: .cache/ct03-db/types.log
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
