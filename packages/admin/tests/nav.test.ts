@@ -49,6 +49,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Origem das vendas',
       'Zappy e Pensa',
       'Atendimento',
+      'Autorizações',
       'Auditoria',
     ])
   })
@@ -124,6 +125,9 @@ describe('nav — grupos e helpers de seção', () => {
 
   test('canAccessSection + pathIsRoleRestricted: Auditoria e Origem das vendas restringem', () => {
     expect(pathIsRoleRestricted('/admin/auditoria')).toBe(true)
+    expect(canAccessSection('staff', '/admin/autorizacoes')).toBe(false)
+    expect(canAccessSection('admin', '/admin/autorizacoes')).toBe(true)
+    expect(pathIsPlatformScoped('/admin/autorizacoes')).toBe(true)
     expect(pathIsRoleRestricted('/admin/origem-das-vendas')).toBe(true)
     expect(canAccessSection('staff', '/admin/origem-das-vendas')).toBe(false)
     expect(canAccessSection('admin', '/admin/origem-das-vendas')).toBe(true)

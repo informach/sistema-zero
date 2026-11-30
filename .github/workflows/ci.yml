@@ -773,6 +773,8 @@ jobs:
 
       - name: Catálogo de famílias, larguras e retomada de preparação
         run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Autorizações, revisão e retomada das operações
+        run: node packages/admin/tests/consent-policies-browser.mjs
 
       - name: Cupom de assinatura e recuperação da mesma tentativa no checkout
         run: node packages/funnel/tests/browser/subscription-checkout.mjs

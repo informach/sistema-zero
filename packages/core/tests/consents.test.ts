@@ -4,6 +4,7 @@ import {
   type ConsentDecision,
   ConsentDecisionSchema,
   type ConsentPolicy,
+  ConsentPolicyInspectionSchema,
   type ConsentSelection,
   type CurrentConsentGuardian,
   consentContextKey,
@@ -208,4 +209,46 @@ describe('consentimento por finalidade/contexto, versão e autor', () => {
       consentContextKey({ kind: 'workshop_session', sessionId: sessionId.toUpperCase() }),
     ).toBe(`workshop_session:${sessionId}`)
   })
+})
+
+test('inspeção rejeita mistura entre versão exibida, publicação e retirada', () => {
+  const publication = { id: randomUUID(), publishedBy: userId, publishedAt: now.toISOString() }
+  const document = {
+    policy,
+    textBody: 'Texto para revisão.',
+    createdBy: userId,
+    createdAt: now.toISOString(),
+    publication,
+  }
+  const valid = { document, currentPolicyId: policy.id, withdrawal: null }
+  expect(ConsentPolicyInspectionSchema.safeParse(valid).success).toBe(true)
+  expect(
+    ConsentPolicyInspectionSchema.safeParse({ ...valid, currentPolicyId: randomUUID() }).success,
+  ).toBe(false)
+  const retired = {
+    ...valid,
+    document: { ...document, policy: { ...policy, state: 'withdrawn' } },
+    currentPolicyId: null,
+  }
+  const withdrawal = {
+    id: randomUUID(),
+    requestId: randomUUID(),
+    policyId: policy.id,
+    textSha256: policy.textSha256,
+    withdrawnBy: userId,
+    withdrawnAt: now.toISOString(),
+    reason: 'policy_change',
+  }
+  expect(ConsentPolicyInspectionSchema.safeParse({ ...retired, withdrawal }).success).toBe(true)
+  for (const change of [{ policyId: randomUUID() }, { textSha256: 'b'.repeat(64) }])
+    expect(
+      ConsentPolicyInspectionSchema.safeParse({
+        ...retired,
+        withdrawal: { ...withdrawal, ...change },
+      }).success,
+    ).toBe(false)
+  expect(ConsentPolicyInspectionSchema.safeParse({ ...valid, withdrawal }).success).toBe(false)
+  expect(
+    ConsentPolicyInspectionSchema.safeParse({ ...retired, currentPolicyId: policy.id }).success,
+  ).toBe(false)
 })

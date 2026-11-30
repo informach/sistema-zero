@@ -31,10 +31,12 @@ jobs:
         run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Catálogo familiar responsivo e retomada de preparação
         run: node packages/admin/tests/family-catalog-browser.mjs
+      - name: Autorizações, revisão e retomada das operações
+        run: node packages/admin/tests/consent-policies-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: catalogo-familias-${{ github.sha }}
-          path: .cache/fase1-familias/catalogo
+          path: .cache/fase1-familias
           if-no-files-found: ignore
           retention-days: 7

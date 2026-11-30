@@ -183,6 +183,12 @@ export const NAV_GROUPS: NavGroup[] = [
       // Somente leitura: o trabalho acontece no app de atendimento (outra aba).
       { label: 'Atendimento', href: '/admin/atendimento', icon: Headset },
       {
+        label: 'Autorizações',
+        href: '/admin/autorizacoes',
+        icon: ShieldCheck,
+        roles: ['superadmin', 'admin'],
+      },
+      {
         label: 'Auditoria',
         href: '/admin/auditoria',
         icon: ScrollText,
@@ -308,6 +314,7 @@ export function homeForRole(role: string): string {
  * conservam a indicação explícita de visão compartilhada. Mesma régua de prefixo por segmento do `prefixMatches`.
  */
 const PLATFORM_SCOPED_PREFIXES = [
+  '/admin/autorizacoes',
   '/admin/catalogo',
   '/admin/embaixadores',
   // Origem das vendas: as aquisições da comunidade da lente (25/11/2026).

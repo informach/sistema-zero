@@ -16,6 +16,8 @@ export const CONSENT_PURPOSES = [
 ] as const
 export const ConsentPurposeSchema = z.enum(CONSENT_PURPOSES)
 export type ConsentPurpose = z.infer<typeof ConsentPurposeSchema>
+export const CONSENT_CONTEXT_KINDS = ['platform', 'workshop_session', 'institution'] as const
+export const ConsentContextKindSchema = z.enum(CONSENT_CONTEXT_KINDS)
 export const ConsentContextSchema = z
   .discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('platform') }),
@@ -39,7 +41,7 @@ export const ConsentPolicySchema = z
   .strictObject({
     id: IdentityUuidSchema,
     purpose: ConsentPurposeSchema,
-    contextKind: z.enum(['platform', 'workshop_session', 'institution']),
+    contextKind: ConsentContextKindSchema,
     policyVersion: PolicyVersionSchema,
     textVersion: PolicyVersionSchema,
     textSha256: Sha256Schema,
@@ -243,7 +245,7 @@ export const CreateConsentPolicyCommandSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,
     purpose: ConsentPurposeSchema,
-    contextKind: z.enum(['platform', 'workshop_session', 'institution']),
+    contextKind: ConsentContextKindSchema,
     policyVersion: PolicyVersionSchema,
     textVersion: PolicyVersionSchema,
     textBody: ConsentTextBodySchema,
@@ -330,6 +332,26 @@ export const ConsentPolicyInspectionSchema = z
     document: ConsentPolicyDocumentSchema,
     currentPolicyId: IdentityUuidSchema.nullable(),
     withdrawal: ConsentPolicyWithdrawalReceiptSchema.nullable(),
+  })
+  .superRefine((value, ctx) => {
+    const { policy } = value.document
+    if ((policy.state === 'published') !== (value.currentPolicyId === policy.id))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['currentPolicyId'],
+        message: 'Versão atual incompatível com o documento.',
+      })
+    if (
+      value.withdrawal &&
+      (policy.state !== 'withdrawn' ||
+        value.withdrawal.policyId !== policy.id ||
+        value.withdrawal.textSha256 !== policy.textSha256)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['withdrawal'],
+        message: 'Retirada fora da versão exibida.',
+      })
   })
   .readonly()
 export type ConsentPolicyInspection = z.infer<typeof ConsentPolicyInspectionSchema>
