@@ -79,7 +79,7 @@ test('não aceita vetor com valor não finito', () => {
 
 ## MP-04 · Regras declarativas, tipagem e cálculo de orçamento
 
-**Depende de:** MP-03. **Produz:** `validateRules(input):ParseResult<RulesArtifact>`, `canonicalRulesBytes(rules):Uint8Array`, `estimateRuleCost(rules):RuleBudget`; `RuleBudget={maxOpsPerTick,maxEffectsPerCommand,maxEntities,maxColliders}`.
+**Depende de:** MP-03. **Produz:** `validateRules(input):ParseResult<RulesArtifact>`, `canonicalRulesBytes(rules):Uint8Array`, `estimateRuleCost(rules):RuleBudget`; `RuleBudget={maxOpsPerTick,maxEffectsPerCommand,maxEntities,maxColliders,collisionGeometryBytes}`.
 
 **Arquivos:** criar `packages/core/src/multiplayer/rules.ts`, `rule-budget.ts`, `rules.test.ts`; criar `packages/multiplayer-sim/schema/{abi,rules}.json` e `scripts/gen-bindings.ts`.
 
@@ -127,11 +127,13 @@ test('duas execuções geram o mesmo estado e efeitos', async () => {
 
 ## MP-06 · Kernel 3D, formas e controladores
 
+**Estado:** concluído e revisado. Código `77753259b`; builds reproduzíveis e três cenários idênticos nos cinco hosts. Ver [evidências MP-06](../../../qa/multiplayer/MP-06.md).
+
 **Depende de:** MP-05. **Consome/produz:** mesma `SimulationSession`, com `dimension:'3d'`; nenhuma segunda API de multiplayer para motor 3D.
 
 **Arquivos:** criar `native/src/{world3d,controllers3d,collision_assets}.rs`, `tests/kernel-3d.test.ts`, `tests/fixtures/3d-race.json`, `tests/fixtures/voxel-coop.json`; modificar schema de formas e gerador de bindings pela fonte canônica.
 
-- [ ] Criar replay 3D com rampa, gravidade, salto, colisão entre jogadores, plataforma móvel, projétil e objetivo único:
+- [x] Criar replay 3D com rampa, gravidade, salto, colisão entre jogadores, plataforma móvel, projétil e objetivo único:
 
 ```ts
 test('restaurar o solver não muda o vencedor', async () => {
@@ -144,9 +146,9 @@ test('restaurar o solver não muda o vencedor', async () => {
 ```
 
 `checkpoint3dFixture` pertence ao teste e constrói duas SimulationSessions reais, restaurando uma no tick 900 de colisão ativa.
-- [ ] Rodar `bun test packages/multiplayer-sim/tests/kernel-3d.test.ts`; implementar Rapier3D, controladores e formatos box/sphere/capsule/convex/heightfield com limites, escalas e orientação canônicas. Compilar colliders do mapa em etapa limitada e hashada; meshes GLB permanecem apresentação.
-- [ ] Provar identidade de controlador e transformação entre motor, servidor e Python; ponto flutuante trigonométrico deve usar matemática qualificada, sem funções nativas divergentes do host. Testar limite de 512 colliders, chunks de mundo, destruição de entidade e câmera exclusivamente local.
-- [ ] Rodar `test:parity -- --dimension=3d` no mesmo conjunto de plataformas do MP-05; comparar hashes por tick inclusive após restore. Medir memória e orçamento de tick, sem elevar limites para esconder vazamento. Registrar MP-06 e comitar.
+- [x] Rodar `bun test packages/multiplayer-sim/tests/kernel-3d.test.ts`; implementar Rapier3D, controladores e formatos box/sphere/capsule/convex/heightfield com limites, escalas e orientação canônicas. Compilar colliders do mapa em etapa limitada e hashada; meshes GLB permanecem apresentação.
+- [x] Provar identidade de controlador e transformação entre motor, servidor e Python; ponto flutuante trigonométrico deve usar matemática qualificada, sem funções nativas divergentes do host. Testar limite de 512 colliders, chunks de mundo, destruição de entidade e câmera exclusivamente local.
+- [x] Rodar `test:parity -- --dimension=3d` no mesmo conjunto de plataformas do MP-05; comparar hashes por tick inclusive após restore. Medir memória e orçamento de tick, sem elevar limites para esconder vazamento. Registrar MP-06 e comitar.
 
 ## MP-07 · Previsão, conciliação, turnos privados e ação competitiva
 

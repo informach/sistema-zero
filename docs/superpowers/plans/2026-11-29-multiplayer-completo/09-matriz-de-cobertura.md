@@ -78,7 +78,7 @@ O estado abaixo acompanha a implementação autorizada em 29/11/2026. Dependênc
 | MP-03 | Protocolo, schemas e limites | 02 | [x] [Evidência](../../../qa/multiplayer/MP-03.md), `52a17f334` |
 | MP-04 | Regras e análise de custo | 03 | [x] |
 | MP-05 | Kernel 2D e ABI | 01,04 | [x] [Revisão e paridade](../../../qa/multiplayer/MP-05.md) |
-| MP-06 | Kernel 3D e controladores | 05 | [ ] |
+| MP-06 | Kernel 3D e controladores | 05 | [x] [Evidência](../../../qa/multiplayer/MP-06.md), `77753259b` |
 | MP-07 | Previsão, turno privado e rewind | 05,06 | [ ] |
 | MP-08 | Compilador comum | 04-07 | [ ] |
 | MP-09 | Esquema, migrations e rig | 01,03 | [ ] |
