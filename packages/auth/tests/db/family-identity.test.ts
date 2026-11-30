@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import {
   FamilyAccountSchema,
+  GuardedProfilePageSchema,
   type ProfileGuardianPermission,
   type VerifiedActor,
 } from '@sistemazero/core/family-identity'
@@ -2332,7 +2333,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       after: null,
     })
     expect(firstPage.profiles).toHaveLength(1)
-    expect(firstPage.nextCursor).toBe(firstPage.profiles[0]?.profileId)
+    const firstProfile = firstPage.profiles[0]
+    if (!firstProfile) throw new Error('A primeira página deveria conter um perfil.')
+    expect(firstPage.nextCursor).toBe(firstProfile.profileId)
     const nextPage = await repository.listGuardedProfiles(home.principalId, now, {
       limit: 1,
       after: firstPage.nextCursor,
@@ -2376,7 +2379,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     const before = await app.handle(request())
     expect(before.status).toBe(200)
     expect(before.headers.get('cache-control')).toBe('private, no-store')
-    const initial = await before.json()
+    const initial = GuardedProfilePageSchema.parse(await before.json())
     expect(initial.profiles).toHaveLength(2)
     await repository.revokeCompanion({
       actorUserId: home.principalId,
@@ -2388,7 +2391,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
     const after = await app.handle(request())
     expect(after.status).toBe(200)
-    const result = await after.json()
+    const result = GuardedProfilePageSchema.parse(await after.json())
     expect(result.profiles.map((profile: { profileId: string }) => profile.profileId)).toEqual([
       second,
     ])
@@ -2412,7 +2415,11 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     )
     const response = await app.handle(request())
     expect(response.status).toBe(200)
-    expect((await response.json()).profiles[0]?.profileId).toBe(home.profileId)
+    expect(
+      GuardedProfilePageSchema.parse(await response.json()).profiles.map(
+        (profile) => profile.profileId,
+      ),
+    ).toEqual([home.profileId])
     await current()
       .db.update(refreshTokenFamilies)
       .set({ revokedAt: now })
