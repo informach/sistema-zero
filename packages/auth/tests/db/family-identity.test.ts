@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import path from 'node:path'
 import type {
   ConsentContext,
@@ -26,7 +26,7 @@ import {
 } from '@sistemazero/core/family-identity'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { createLogger } from '@sistemazero/core/logging'
-import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
+import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
@@ -34,12 +34,19 @@ import postgres from 'postgres'
 import { z } from 'zod'
 import { ConsentService } from '../../src/application/consents/consent.service'
 import { ConsentPolicyService } from '../../src/application/consents/consent-policy.service'
+import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { RefreshService } from '../../src/application/refresh/refresh.service'
+import { StudyAccessService } from '../../src/application/study-access/study-access.service'
+import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
 import type { FamilyIdentityBackfillCommand } from '../../src/domain/family/family-identity-backfill'
+import { StudyAccessRequiredError } from '../../src/domain/study-access/errors'
+import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
@@ -53,6 +60,8 @@ import { DrizzleFamilyRepository } from '../../src/infrastructure/persistence/dr
 import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructure/persistence/drizzle/family-identity-backfill.repository'
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
+import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import {
   auditLogs,
   consentPolicies,
@@ -74,6 +83,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
+import { createJoseTokenIssuer } from '../../src/infrastructure/security/jose-token-issuer'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-policies.routes'
@@ -81,6 +91,7 @@ import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-sta
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
+import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
@@ -198,6 +209,361 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     if (!family) throw new Error('Família não preservada.')
     return { principalId, profileId, family }
   }
+
+  async function publicStudyServices(userId: string) {
+    const studies = new DrizzleStudyAccessRepository(current().db)
+    const people = new DrizzleUserRepository(current().db)
+    const profiles = new DrizzleProfileRepository(current().db)
+    const refresh = new DrizzleRefreshTokenRepository(current().db)
+    const issuer = createJoseTokenIssuer({
+      signing: hs256Signing(),
+      issuer: TEST_ISSUER,
+      audience: TEST_AUDIENCE,
+      accessTtlSeconds: 900,
+      validateKidsSession: (claims) =>
+        claims.kids
+          ? studies.validateSession(
+              claims.kids,
+              claims.pfl?.accountId ?? claims.sub,
+              claims.pfl ? claims.sub : null,
+              new Date(),
+            )
+          : Promise.resolve(false),
+    })
+    const tokens = new AuthTokenService(issuer, refresh, {
+      refreshTtlDays: 30,
+      impersonationRefreshTtlSeconds: 7200,
+    })
+    const user = await people.findById(userId)
+    if (!user) throw new Error('Adulto de teste ausente.')
+    const parent = await tokens.issueForUser(user, newParentKidsSession())
+    const claims = await issuer.verifyAccessToken(parent.accessToken)
+    if (!claims) throw new Error('Sessão parental real não foi emitida.')
+    return {
+      claims,
+      issuer,
+      ownProfile: new GetOwnProfileService(profiles, studies),
+      service: new StudyAccessService(
+        studies,
+        profiles,
+        people,
+        tokens,
+        new DrizzleGuardianAuthorizationRepository(current().db),
+      ),
+      refresh: new RefreshService(
+        people,
+        refresh,
+        tokens,
+        profiles,
+        new ImpersonationSessionValidator(people),
+        createLogger({ level: 'error' }),
+        studies,
+      ),
+    }
+  }
+
+  test('estudo público do acompanhante cria, reconhece, entra e renova sem ser comprador', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const publicFlow = await publicStudyServices(delegate.userId)
+    const deviceToken = randomBytes(32).toString('base64url')
+    const created = await publicFlow.service.create(publicFlow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet da família',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    expect('grant' in created).toBe(true)
+    expect(
+      (await publicFlow.service.list(publicFlow.claims, home.profileId, deviceToken)).grants,
+    ).toHaveLength(1)
+    expect(
+      (await publicFlow.service.recognize(deviceToken)).profiles.map((profile) => profile.id),
+    ).toEqual([home.profileId])
+    const entered = await publicFlow.service.enter({ deviceToken, profileId: home.profileId })
+    const claims = await publicFlow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    expect(claims).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+      kids: { kind: 'student' },
+    })
+    if (!claims) throw new Error('Sessão da criança ausente.')
+    expect(await publicFlow.ownProfile.execute(claims)).toMatchObject({ id: home.profileId })
+    const renewed = await publicFlow.refresh.execute({ refreshToken: entered.tokens.refreshToken })
+    expect(await publicFlow.issuer.verifyAccessToken(renewed.accessToken)).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+      kids: { kind: 'student' },
+    })
+    const [profile] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, home.profileId))
+    expect(profile?.accountUserId).toBe(home.principalId)
+    expect(profile?.familyId).toBe(home.family.id)
+  })
+
+  test('estudo público não reconhece nem lista nomes depois de expirar a prova da guarda', async () => {
+    const home = await household(),
+      publicFlow = await publicStudyServices(home.principalId)
+    const deviceToken = randomBytes(32).toString('base64url')
+    const created = await publicFlow.service.create(publicFlow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet de teste',
+      durationDays: 7,
+      deviceToken,
+      mode: 'current',
+    })
+    expect('grant' in created).toBe(true)
+    const [guardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!guardian) throw new Error('Guarda principal ausente.')
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    expect((await publicFlow.service.recognize(deviceToken)).profiles).toEqual([])
+    expect(
+      await rejectionOf(() =>
+        publicFlow.service.list(publicFlow.claims, home.profileId, deviceToken),
+      ),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+  })
+
+  test.each([
+    'authority',
+    'guardian',
+  ] as const)('estudo público não entrega nome quando %s expira durante a consulta', async (kind) => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      label: 'Tablet sem nome após expiração',
+      durationDays: 7,
+    })
+    const readAt = new Date(),
+      expiresAt = new Date(readAt.getTime() + 500)
+    const [guardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!guardian) throw new Error('Guarda ausente.')
+    if (kind === 'authority')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt })
+        .where(eq(guardianAuthorities.id, guardian.authorityDecisionRef))
+    else
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: expiresAt })
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    let reads = 0
+    const studies = new DrizzleStudyAccessRepository(current().db, {
+      clock: () => new Date(readAt.getTime() + (reads++ === 0 ? 0 : 1000)),
+    })
+    expect(await studies.recognizedProfiles(sha256Hex(deviceToken), readAt)).toEqual([])
+  })
+
+  test('estudo público do acompanhante gerencia código, nome e prazo sem mudar a guarda', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      flow = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const issued = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      label: 'Tablet de estudo',
+      durationDays: 7,
+      mode: 'code',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código não emitido.')
+    expect(
+      await flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' }),
+    ).toMatchObject({ profileId: home.profileId })
+    const [grant] = (await flow.service.list(flow.claims, home.profileId)).grants
+    if (!grant) throw new Error('Autorização não listada.')
+    await flow.service.update(flow.claims, grant.id, { action: 'rename', label: 'Tablet da sala' })
+    await flow.service.update(flow.claims, grant.id, { action: 'renew', durationDays: 30 })
+    expect((await flow.service.list(flow.claims, home.profileId)).grants[0]).toMatchObject({
+      id: grant.id,
+      label: 'Tablet da sala',
+      revokedAt: null,
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    const claims = await flow.issuer.verifyAccessToken(entered.tokens.accessToken)
+    if (!claims) throw new Error('Sessão infantil ausente.')
+    await flow.service.update(flow.claims, grant.id, { action: 'revoke' })
+    expect(await flow.ownProfile.execute(claims)).toBeNull()
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(
+      await rejectionOf(() => flow.refresh.execute({ refreshToken: entered.tokens.refreshToken })),
+    ).toMatchObject({ code: 'INVALID_REFRESH_TOKEN' })
+  })
+
+  test.each([
+    'current',
+    'code',
+  ] as const)('estudo público normaliza o UUID do perfil no modo %s', async (mode) => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId)
+    const created = await flow.service.create(flow.claims, {
+      profileId: home.profileId.toUpperCase(),
+      mode,
+      label: 'Tablet com UUID canônico',
+      durationDays: 7,
+      deviceToken: randomBytes(32).toString('base64url'),
+    })
+    if (mode === 'current') {
+      expect(created).toMatchObject({ grant: { profileId: home.profileId } })
+    } else {
+      expect(created).toHaveProperty('code')
+      const [code] = await current()
+        .db.select()
+        .from(studyCodes)
+        .where(eq(studyCodes.profileId, home.profileId))
+      expect(code?.profileId).toBe(home.profileId)
+    }
+  })
+
+  test('estudo público revalida a sessão parental no efeito depois da decisão inicial', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId)
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    const readAt = new Date(),
+      authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
+        {
+          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          profileId: home.profileId,
+          permission: 'organize_activities',
+        },
+        readAt,
+      ),
+      codeId = randomUUID()
+    expect(authority.allowed).toBe(true)
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: readAt })
+      .where(eq(refreshTokenFamilies.id, flow.claims.kids.sessionId))
+    expect(
+      await rejectionOf(() =>
+        new DrizzleStudyAccessRepository(current().db).createAsParent(authority, {
+          kind: 'code',
+          code: {
+            id: codeId,
+            codeHash: randomUUID(),
+            accountUserId: home.principalId,
+            profileId: home.profileId,
+            label: 'Tablet bloqueado',
+            durationDays: 7,
+            expiresAt: new Date(readAt.getTime() + 600_000),
+          },
+        }),
+      ),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(
+      await current().db.select().from(studyCodes).where(eq(studyCodes.id, codeId)),
+    ).toHaveLength(0)
+  })
+
+  test('estudo público cancela toda a gravação se a janela expira dentro do INSERT', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId)
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    const readAt = new Date(),
+      authority = await new DrizzleGuardianAuthorizationRepository(current().db).authorize(
+        {
+          actor: { userId: home.principalId, sessionId: flow.claims.kids.sessionId },
+          profileId: home.profileId,
+          permission: 'organize_activities',
+        },
+        readAt,
+      ),
+      deviceHash = sha256Hex(randomBytes(32).toString('base64url')),
+      tag = `study_write_${randomUUID().replaceAll('-', '')}`
+    let observedAt = readAt
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => observedAt }),
+      ready = Promise.withResolvers<void>(),
+      release = Promise.withResolvers<void>()
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.profile_id = '${home.profileId}'::uuid then perform pg_advisory_xact_lock(9427310, 1); end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.study_grants for each row execute function auth.${tag}()`,
+    )
+    const holder = current().sql.begin(async (tx) => {
+      await tx`select pg_advisory_xact_lock(9427310, 1)`
+      ready.resolve()
+      await release.promise
+    })
+    await ready.promise
+    const pending = studies
+      .createAsParent(authority, {
+        kind: 'current',
+        accountUserId: home.principalId,
+        profileId: home.profileId,
+        deviceHash,
+        label: 'Tablet expirado no commit',
+        expiresAt: new Date(readAt.getTime() + 86400000),
+        now: readAt,
+      })
+      .then(
+        () => ({ kind: 'saved' }),
+        (error: unknown) => ({ kind: 'rejected', error }),
+      )
+    try {
+      let witnessed = false
+      for (let attempt = 0; attempt < 100 && !witnessed; attempt++) {
+        const [row] = await current().sql<{ waiting: boolean }[]>`
+          select exists (select 1 from pg_locks where locktype = 'advisory'
+            and classid = 9427310 and objid = 1 and not granted) as waiting`
+        witnessed = row?.waiting === true
+      }
+      expect(witnessed).toBe(true)
+      observedAt = new Date(Date.parse(authority.validUntil) + 1)
+    } finally {
+      release.resolve()
+      await holder
+    }
+    try {
+      expect(await pending).toMatchObject({
+        kind: 'rejected',
+        error: { code: 'STUDY_AUTHORITY_UNAVAILABLE' },
+      })
+      const [row] = await current().sql<{ count: number }[]>`
+        select count(*)::int as count from auth.study_devices where token_hash = ${deviceHash}`
+      expect(row?.count).toBe(0)
+      expect(
+        await current()
+          .db.select()
+          .from(studyGrants)
+          .where(eq(studyGrants.profileId, home.profileId)),
+      ).toHaveLength(0)
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.study_grants`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+  })
 
   async function companion(
     profileId: string,

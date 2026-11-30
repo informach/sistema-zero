@@ -22,7 +22,7 @@ import {
 
 /** Uma única leitura SQL: sessão atual, perfil, guarda e prova no mesmo snapshot. Sem cache. */
 export class DrizzleGuardianAuthorizationRepository implements GuardianAuthorizationRepository {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Pick<Database, 'select'>) {}
   async authorize(input: GuardianAuthorizationRequest, now: Date) {
     const request = GuardianAuthorizationRequestSchema.parse(input)
     if (!Number.isFinite(now.getTime())) throw new Error('Relógio de autorização inválido.')

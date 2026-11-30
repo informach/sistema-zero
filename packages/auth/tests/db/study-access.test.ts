@@ -25,6 +25,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import { profiles as profileRows } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -121,7 +122,13 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
     return {
       issuer,
       tokens,
-      service: new StudyAccessService(repository, profiles, users, tokens),
+      service: new StudyAccessService(
+        repository,
+        profiles,
+        users,
+        tokens,
+        new DrizzleGuardianAuthorizationRepository(conn.db),
+      ),
       refresh: new RefreshService(
         users,
         refreshTokens,

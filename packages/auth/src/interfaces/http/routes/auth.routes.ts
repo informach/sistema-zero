@@ -175,7 +175,7 @@ export function authRoutes(deps: AuthRoutesDeps) {
       // Sessão de PERFIL (aluno do Kids ou suporte dentro de um perfil): só o próprio perfil,
       // nunca a ficha do responsável (`{ profile }` no lugar de `{ user }`).
       if (claims.pfl) {
-        const profile = await deps.getOwnProfile.execute(claims.pfl.accountId, claims.sub)
+        const profile = await deps.getOwnProfile.execute(claims)
         if (!profile) throw new UnauthorizedError('Perfil não encontrado')
         return { profile }
       }

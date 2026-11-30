@@ -1,5 +1,12 @@
 import { DomainError } from '@sistemazero/core/errors'
 
+export class StudyAuthorityUnavailableError extends DomainError {
+  readonly code = 'STUDY_AUTHORITY_UNAVAILABLE'
+  constructor() {
+    super('Não foi possível conferir a autorização agora. Tente novamente.')
+  }
+}
+
 export class StudyAccessRequiredError extends DomainError {
   readonly code = 'STUDY_ACCESS_REQUIRED'
   constructor() {

@@ -38,6 +38,16 @@ Auth já possui as mesmas alterações de apelido/perfil da main6e5a; não foram
 
 RankingOff e seus três casos da staging foram mantidos, assim como o corte de controles parentais recém-integrado. Não aplicar um patch global da main que apagaria esses recursos. Testes isolados: refresh10/26, BFFapelido7/21, clienteKids10/22; total27testes/69asserções. Revisão independente confirmou escopo, identidade dos quatro arquivos em relação à main e preservação das guardas. A prova cobre esse bloco, sem encerrar a P1-02.
 
+## Estudo autorizado pelo guardião acompanhante
+
+O acompanhante com organize_activities vigente pode liberar o aparelho por código ou neste navegador, listar suas autorizações, renomear, renovar e encerrar. O perfil conserva seu ID, família, histórico e proprietário financeiro histórico. A sessão infantil identifica o adulto real que autorizou, sem criar conta artificial ou transferir compras. Entrada, JWT, refresh e consulta do próprio perfil conferem a delegação atual; revogar ou vencer a guarda não conserva acesso por ter comprado antes.
+
+Os comandos públicos verificam sessão parental atual, autenticação recente e versão de autoridade novamente na própria transação. Mantêm a ordem ator → usuário → perfil → sessão → aparelho → autorização. Janela vencida durante espera ou INSERT faz rollback, inclusive do aparelho recém-criado. Reconhecimento não usa a lista financeira como diretório canônico e limita nomes ao escopo autorizado; o menor prazo da guarda/prova é aplicado também antes do retorno.
+
+Provas focadas: nove casos SQL públicos/28asserções, além da regressão de família, 28casos SQL legados de estudo/150asserções e cinco testes HTTP do próprio perfil/18asserções. Dois achados da revisão estão em reviews-005, com reprodução da falha e correção. Qualificação remota do novo bloco ainda pendente; esses testes não equivalem ao fechamento da P1-02.
+
+Ainda faltam neste tema a vinculação durável aparelho/família, a gestão entre guardiões e a revisão dos demais leitores/edições/seleção, incluindo a cerca de sessões legadas após custódia explícita. Admissão por fonte, aferição, exclusão adulta V2 e experiência integrada permanecem abertos. A nova oferta não foi liberada.
+
 ## Frentes preservadas
 
 O rascunho local da biblioteca foi retirado do caminho de integração de P1-02 e guardado em `.tmp/p1-10-184-parked`. A migração inédita184 foi arquivada e removida pelo comando oficial drizzle-kit drop; a183 não foi reescrita. Fontes, SQL, snapshot e journal anterior estão preservados para referência. Na P1-10, restaurar as fontes e gerar migration nova sobre o histórico então atual; não restaurar o journal ou snapshot antigo por cópia. Isso não executou DDL em staging/produção.

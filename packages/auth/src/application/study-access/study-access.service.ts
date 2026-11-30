@@ -1,7 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
+import {
+  GuardianAuthorizationDecisionSchema,
+  GuardianAuthorizationRequestSchema,
+} from '@sistemazero/core/family-identity'
 import { ForbiddenError, TooManyRequestsError, UnauthorizedError } from '@sistemazero/core/http'
 import { sha256Hex } from '@sistemazero/core/security'
+import type { GuardianAuthorizationRepository } from '../../domain/ports/guardian-authorization-repository.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type {
   StudyAccessRepository,
@@ -13,6 +18,7 @@ import {
   DeviceOtherFamilyError,
   ParentReauthenticationRequiredError,
   StudyAccessRequiredError,
+  StudyAuthorityUnavailableError,
 } from '../../domain/study-access/errors'
 import {
   createStudyCode,
@@ -35,15 +41,17 @@ export class StudyAccessService {
     private readonly profiles: ProfileRepository,
     private readonly users: UserRepository,
     private readonly tokens: AuthTokenService,
+    private readonly guardianAuthority: GuardianAuthorizationRepository,
   ) {}
 
   async list(claims: AccessTokenClaims, profileId: string, deviceToken?: string) {
-    const account = requireParent(claims, false)
-    await this.requireProfile(account, profileId)
+    const scope = await this.requireProfile(claims, profileId, false)
+    const account = scope.accountUserId
     const device = deviceToken
       ? await this.repository.getDevice(deviceHash(deviceToken), new Date())
       : null
     const grants = await this.repository.listGrants(account, profileId)
+    assertCurrent(scope.validUntil)
     return {
       grants: grants.map((grant) => ({
         ...grantView(grant),
@@ -62,17 +70,18 @@ export class StudyAccessService {
       mode: 'code' | 'current'
     },
   ) {
-    const accountUserId = requireParent(claims)
-    await this.requireProfile(accountUserId, input.profileId)
+    const scope = await this.requireProfile(claims, input.profileId)
+    const accountUserId = scope.accountUserId
     const label = input.label.trim()
     if (label.length < 2 || label.length > 60)
       throw new ValidationError('Dê um nome de 2 a 60 letras para o aparelho.')
     const now = new Date()
     const expiresAt = studyAccessExpiresAt(input.durationDays, now)
     if (input.mode === 'current') {
-      const grant = await this.repository.createGrant({
+      const grant = await this.repository.createAsParent(scope.authority, {
+        kind: 'current',
         accountUserId,
-        profileId: input.profileId,
+        profileId: scope.profile.id,
         deviceHash: deviceHash(input.deviceToken ?? ''),
         label,
         expiresAt,
@@ -86,14 +95,17 @@ export class StudyAccessService {
       throw new TooManyRequestsError(600)
     const code = createStudyCode()
     const codeExpiresAt = new Date(now.getTime() + STUDY_CODE_TTL_MS)
-    await this.repository.createCode({
-      id: randomUUID(),
-      codeHash: sha256Hex(code),
-      accountUserId,
-      profileId: input.profileId,
-      label,
-      durationDays: input.durationDays,
-      expiresAt: codeExpiresAt,
+    await this.repository.createAsParent(scope.authority, {
+      kind: 'code',
+      code: {
+        id: randomUUID(),
+        codeHash: sha256Hex(code),
+        accountUserId,
+        profileId: scope.profile.id,
+        label,
+        durationDays: input.durationDays,
+        expiresAt: codeExpiresAt,
+      },
     })
     return {
       code: `${code.slice(0, 5)}-${code.slice(5)}`,
@@ -135,37 +147,8 @@ export class StudyAccessService {
   }
 
   async recognize(deviceToken: string) {
-    const now = new Date()
-    const device = await this.repository.getDevice(deviceHash(deviceToken), now)
-    if (!device) return { profiles: [] }
-    const [profiles, grants] = await Promise.all([
-      this.profiles.listActiveByAccount(device.accountUserId),
-      this.repository.listGrants(device.accountUserId),
-    ])
-    const here = grants.filter(
-      (grant) =>
-        grant.deviceId === device.id && profiles.some((profile) => profile.id === grant.profileId),
-    )
-    const live = (grant: StudyGrant) => !grant.revokedAt && grant.expiresAt > now
-    // ⚠️ Sem nenhuma autorização VIVA o navegador é DESCONHECIDO: nomes e fotos da família só
-    // aparecem enquanto o responsável mantém um acesso aberto aqui. Antes, a credencial de
-    // 365 dias seguia listando a família depois de todos os acessos encerrados.
-    if (!here.some(live)) return { profiles: [] }
-    const latest = here
-      .filter((grant) => grant.lastUsedAt)
-      .sort((a, b) => (b.lastUsedAt?.getTime() ?? 0) - (a.lastUsedAt?.getTime() ?? 0))[0]
     return {
-      profiles: profiles.map((profile) => {
-        const grant = here.find((g) => g.profileId === profile.id)
-        return {
-          id: profile.id,
-          name: profile.displayName,
-          available: Boolean(grant && live(grant)),
-          expiresAt: grant?.expiresAt.toISOString() ?? null,
-          revoked: Boolean(grant?.revokedAt),
-          lastUsed: grant?.id === latest?.id && Boolean(latest),
-        }
-      }),
+      profiles: await this.repository.recognizedProfiles(deviceHash(deviceToken), new Date()),
     }
   }
 
@@ -188,8 +171,8 @@ export class StudyAccessService {
       this.users.findById(grant.accountUserId),
       this.profiles.findById(grant.profileId),
     ])
-    if (!account?.isActive() || !profile?.belongsTo(account.id) || !profile.isSelectable)
-      throw new StudyAccessRequiredError()
+    // activate resolved this exact current delegation in the owning repository.
+    if (!account?.isActive() || !profile?.isSelectable) throw new StudyAccessRequiredError()
     const tokens = await this.tokens.issueForUser(account, {
       kids: { kind: 'student', sessionId, deviceId: grant.deviceId, grantId: grant.id },
       familyExpiresAt: grant.expiresAt,
@@ -232,30 +215,66 @@ export class StudyAccessService {
   ) {
     const account = requireParent(claims)
     const now = new Date()
+    const target = await this.repository.findGrant(grantId)
+    if (!target || target.accountUserId !== account) throw new StudyAccessRequiredError()
+    const scope = await this.requireProfile(claims, target.profileId)
     let changed = false
     if (input.action === 'renew')
-      changed = await this.repository.renew(
-        account,
-        grantId,
-        studyAccessExpiresAt(input.durationDays ?? -1, now),
-        now,
-      )
-    if (input.action === 'revoke') changed = await this.repository.revoke(account, grantId, now)
+      changed = await this.repository.updateAsParent(scope.authority, grantId, {
+        action: 'renew',
+        expiresAt: studyAccessExpiresAt(input.durationDays ?? -1, now),
+      })
+    if (input.action === 'revoke')
+      changed = await this.repository.updateAsParent(scope.authority, grantId, { action: 'revoke' })
     if (input.action === 'rename') {
       const label = input.label?.trim() ?? ''
       if (label.length < 2 || label.length > 60)
         throw new ValidationError('Dê um nome de 2 a 60 letras para o aparelho.')
-      changed = await this.repository.rename(account, grantId, label)
+      changed = await this.repository.updateAsParent(scope.authority, grantId, {
+        action: 'rename',
+        label,
+      })
     }
     if (!changed) throw new StudyAccessRequiredError()
     return { ok: true }
   }
 
-  private async requireProfile(account: string, profileId: string) {
-    const profile = await this.profiles.findById(profileId)
-    if (!profile?.belongsTo(account) || !profile.isSelectable) throw new StudyAccessRequiredError()
-    return profile
+  private async requireProfile(claims: AccessTokenClaims, profileId: string, recent = true) {
+    const account = requireParent(claims, recent)
+    if (claims.kids?.kind !== 'parent') throw new StudyAccessRequiredError()
+    const request = GuardianAuthorizationRequestSchema.parse({
+      actor: { userId: account, sessionId: claims.kids.sessionId },
+      profileId,
+      permission: 'organize_activities',
+    })
+    const now = new Date()
+    const answer = GuardianAuthorizationDecisionSchema.parse(
+      await this.guardianAuthority.authorize(request, now),
+    )
+    if (
+      answer.actor.userId !== request.actor.userId ||
+      answer.actor.sessionId !== request.actor.sessionId ||
+      answer.profileId !== request.profileId ||
+      answer.permission !== request.permission ||
+      Date.parse(answer.validUntil) > now.getTime() + 2000
+    )
+      throw new StudyAuthorityUnavailableError()
+    assertCurrent(answer.validUntil)
+    if (!answer.allowed) throw new StudyAccessRequiredError()
+    const profile = await this.profiles.findById(request.profileId)
+    if (!profile?.isSelectable) throw new StudyAccessRequiredError()
+    assertCurrent(answer.validUntil)
+    return {
+      accountUserId: request.actor.userId,
+      profile,
+      validUntil: answer.validUntil,
+      authority: answer,
+    }
   }
+}
+
+function assertCurrent(validUntil: string) {
+  if (Date.parse(validUntil) <= Date.now()) throw new StudyAuthorityUnavailableError()
 }
 
 function requireParent(claims: AccessTokenClaims, recent = true): string {

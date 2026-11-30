@@ -49,6 +49,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   // Guarda do agregado (a régua da aplicação já responde FORBIDDEN antes).
   VOICE_INPUT_SUPPORT_CANNOT_ENABLE: 403,
   STUDY_ACCESS_REQUIRED: 403,
+  STUDY_AUTHORITY_UNAVAILABLE: 503,
   PARENT_REAUTH_REQUIRED: 403,
   // Navegador preso a OUTRA família com acesso vivo (a interface explica "use outro navegador").
   DEVICE_OTHER_FAMILY: 409,

@@ -1,3 +1,4 @@
+import type { GuardianAuthorizationDecision } from '@sistemazero/core/family-identity'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 
 export interface StudyGrant {
@@ -19,6 +20,15 @@ export interface StudyDevice {
   expiresAt: Date
 }
 
+export interface RecognizedStudyProfile {
+  id: string
+  name: string
+  available: boolean
+  expiresAt: string | null
+  revoked: boolean
+  lastUsed: boolean
+}
+
 export interface StudyCodeInput {
   id: string
   codeHash: string
@@ -38,6 +48,32 @@ export interface StudyPurgeResult {
 }
 
 export interface StudyAccessRepository {
+  /** Public parent mutations recheck the current session and authority inside their commit. */
+  createAsParent(
+    authority: GuardianAuthorizationDecision,
+    input:
+      | { kind: 'code'; code: StudyCodeInput }
+      | {
+          kind: 'current'
+          accountUserId: string
+          profileId: string
+          deviceHash: string
+          label: string
+          expiresAt: Date
+          now: Date
+        },
+  ): Promise<StudyGrant | null>
+  updateAsParent(
+    authority: GuardianAuthorizationDecision,
+    grantId: string,
+    input:
+      | { action: 'renew'; expiresAt: Date }
+      | { action: 'revoke' }
+      | { action: 'rename'; label: string },
+  ): Promise<boolean>
+  /** Current delegation scope of this credential; never the financial profile directory. */
+  recognizedProfiles(deviceHash: string, now: Date): Promise<RecognizedStudyProfile[]>
+  findGrant(grantId: string): Promise<StudyGrant | null>
   createCode(input: StudyCodeInput): Promise<void>
   /**
    * Código + aparelho + autorização são reivindicados na mesma transação. Navegador de

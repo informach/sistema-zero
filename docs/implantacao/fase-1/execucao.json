@@ -317,6 +317,20 @@
           "authSqlAssertions": 497,
           "failed": 0,
           "qualification": "Texto atual, decisão própria e estado agregado sem dados de outro guardião; sessão/guarda atuais e recência explícita; negativa geral e recuperação de custódia. Reuso transacional do resolvedor. Factory parental estrita ainda não registrada na aplicação pública. UI parental e gates de consumo permanecem abertos; revisão independente sem novos achados."
+        },
+        {
+          "kind": "public_guardian_study_block",
+          "authSqlPassed": 116,
+          "authSqlAssertions": 525,
+          "publicStudyCases": 9,
+          "publicStudyAssertions": 28,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 150,
+          "ownProfileHttpPassed": 5,
+          "ownProfileHttpAssertions": 18,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-005",
+          "qualification": "Acompanhante cria, lista, reconhece, entra, renova JWT, consulta o próprio perfil, altera e revoga suas autorizações. Sessão parental/guarda/versão revalidadas na transação e janela aplicada após INSERT com rollback. Nomes respeitam prazo da prova/guarda no retorno. Dois achados corrigidos com RED/GREEN e revisão independente. Tipos e SQL remotos do novo bloco ainda pendentes. Vinculação durável aparelho/família, gestão entre guardiões, demais leitores e resto da P1-02 continuam abertos; nova oferta não liberada."
         }
       ],
       "limitations": [

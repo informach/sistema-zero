@@ -66,8 +66,23 @@ export async function readGuardian(
   now: Date,
   requireReady: boolean,
 ): Promise<ProfileGuardian | null> {
+  return (
+    (await readGuardianAuthority(db, userId, profileId, permission, now, requireReady))?.guardian ??
+    null
+  )
+}
+
+/** Carries the earliest authority deadline so a reader can enforce it at response time. */
+export async function readGuardianAuthority(
+  db: ReadDb,
+  userId: string,
+  profileId: string,
+  permission: ProfileGuardianPermission,
+  now: Date,
+  requireReady: boolean,
+): Promise<{ guardian: ProfileGuardian; validUntil: Date | null } | null> {
   const [row] = await db
-    .select({ guardian: profileGuardians })
+    .select({ guardian: profileGuardians, authorityExpiresAt: guardianAuthorities.expiresAt })
     .from(profileGuardians)
     .innerJoin(users, eq(users.id, profileGuardians.userId))
     .innerJoin(profiles, eq(profiles.id, profileGuardians.profileId))
@@ -93,7 +108,16 @@ export async function readGuardian(
       ),
     )
     .limit(1)
-  return row ? guardianView(row.guardian) : null
+  if (!row) return null
+  const deadlines = [row.guardian.endsAt, row.authorityExpiresAt].filter(
+    (date): date is Date => date !== null,
+  )
+  return {
+    guardian: guardianView(row.guardian),
+    validUntil: deadlines.length
+      ? new Date(Math.min(...deadlines.map((date) => date.getTime())))
+      : null,
+  }
 }
 
 /** Lê a sessão parental atual inclusive dentro de uma transação do Auth. */

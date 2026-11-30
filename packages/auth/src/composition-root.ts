@@ -202,7 +202,13 @@ export async function createApplication(env: Env): Promise<Application> {
     institutionLinks: institutionLinksRepo,
     logger,
   })
-  const studyAccess = new StudyAccessService(studyAccessRepository, profilesRepo, users, authTokens)
+  const studyAccess = new StudyAccessService(
+    studyAccessRepository,
+    profilesRepo,
+    users,
+    authTokens,
+    new DrizzleGuardianAuthorizationRepository(connection.db),
+  )
   const desktopSessions = new DesktopSessionService(desktopSessionRepository, users, authTokens)
   const browserSessions = new BrowserSessionService(
     new DrizzleBrowserSessionRepository(connection.db),
@@ -240,7 +246,7 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const logout = new LogoutService(refreshTokens)
   const getMe = new GetMeService(users)
-  const getOwnProfile = new GetOwnProfileService(profilesRepo)
+  const getOwnProfile = new GetOwnProfileService(profilesRepo, studyAccessRepository)
   // Reset/definição de senha + self-service de perfil.
   const createPasswordToken = new CreatePasswordTokenService(users, passwordResetTokens, {
     ttlMinutes: env.RESET_TOKEN_TTL_MINUTES,
