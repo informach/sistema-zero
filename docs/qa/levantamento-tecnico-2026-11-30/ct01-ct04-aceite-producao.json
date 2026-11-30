@@ -23,11 +23,7 @@
     "method": "HEAD",
     "bodiesDownloaded": false,
     "normalStudentDenied": true,
-    "statuses": [
-      404,
-      404,
-      404
-    ],
+    "statuses": [404, 404, 404],
     "paths": [
       "jogo-e/df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6.json",
       "mundo-2km/61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c.json",
