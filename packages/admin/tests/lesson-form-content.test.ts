@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createLessonAsset } from '@sistemazero/pinta/assets'
+import { type PintaLessonModel, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
 import { createEmptyProject } from '@sistemazero/studio'
 import { type BlockForm, EMPTY_BLOCK } from '../src/lib/lesson-block-form'
 import { LessonFormBufferSlot } from '../src/lib/lesson-form-buffer'
@@ -66,8 +66,11 @@ test('Studio and Pinta require explicit resource snapshots instead of seeds or a
     kind: 'pinta',
   })
   expect(() => buildLessonFormContent(pinta, { kind: 'none' })).toThrow('snapshot deste Pinta')
-  const asset = createLessonAsset('pixel-sprite', 32)
-  expect(buildLessonFormContent(pinta, { kind: 'pinta', opening: pinta, asset }).kind).toBe('pinta')
+  const model:PintaLessonModel={kind:'pinta-lesson-model',version:1,formatVersion:8,sha256:'a'.repeat(64),bytes:100,root:{id:'modelo',name:'Modelo completo',kind:'tilemap'},contentFingerprint:'v2:'+'b'.repeat(64),storageRef:'r2priv:'+pintaLessonModelKey('a'.repeat(64))}
+  const pintaContent=buildLessonFormContent(pinta,{kind:'pinta',opening:pinta,model})
+  expect(pintaContent.kind).toBe('pinta')
+  if(pintaContent.kind!=='pinta')throw Error('Expected complete Pinta reference')
+  expect(pintaContent.initialAsset).toEqual(model)
   expect(() => buildLessonFormContent(pinta, { kind: 'studio', opening: pinta, project })).toThrow(
     'snapshot deste Pinta',
   )

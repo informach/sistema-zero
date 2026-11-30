@@ -34,7 +34,6 @@ import {
   PINTA_TOOL_PRESETS,
   type PintaAsset,
   type PintaLessonAssetKind,
-  pintaAssetToWire,
   sanitizePintaAsset,
 } from '@sistemazero/pinta/assets'
 import {
@@ -1077,9 +1076,7 @@ function LessonEditorSession({
         },
         kind === 'studio' ? createEmptyProject(crypto.randomUUID(), 'Meu projeto') : undefined,
         undefined,
-        kind === 'pinta' && !gallery
-          ? pintaAssetToWire(createLessonAsset('pixel-sprite', 32))
-          : undefined,
+        null,
       )
     let sections = current.document.sections
     if (intent === 'application' || intent === 'delivery') {

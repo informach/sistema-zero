@@ -1,6 +1,7 @@
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { journeySlotsForTier } from '@sistemazero/core/journey'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
   artSlotCourseIssues,
   isInteractiveBlock,
@@ -874,6 +875,16 @@ export function canonicalizeBlockContent(
     return content
   }
   if (content.kind !== 'pinta') return content
+  const candidate=content.initialAsset
+  if(candidate&&typeof candidate==='object'&&'kind' in candidate&&candidate.kind==='pinta-lesson-model'){
+    const model=PintaLessonModelSchema.safeParse(candidate)
+    if(!model.success)throw new InvalidContentCommandError('O modelo completo precisa manter sua referência original.')
+    const canonical={...content,initialAsset:model.data},chain=content.chain?.trim()
+    if(chain)canonical.chain=chain
+    else delete canonical.chain
+    return canonical
+  }
+  if(candidate==null)throw new InvalidContentCommandError('Abra o Pinta e guarde o desenho completo antes de publicar a aula.')
   const asset = pintaAssetFromWire(content.initialAsset)
   if (!asset) throw new InvalidContentCommandError('O desenho inicial do Pinta é inválido')
   if (pintaLessonLimitIssue(asset)) {
