@@ -21,6 +21,8 @@ import { DrizzleFinancialRefreshCoordination } from '../../../members/src/infras
 import { financialSourceRefreshClaims } from '../../../members/src/infrastructure/persistence/drizzle/financial-refresh-schema'
 import { DrizzleFinancialSourceUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
+import { DrizzleHostingFinancialTargets } from '../../../members/src/infrastructure/persistence/drizzle/hosting-financial-targets.repository'
+import { DrizzleHostingSourceStore } from '../../../members/src/infrastructure/persistence/drizzle/hosting-source.store'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
 import { DrizzleStudioHostingPolicyRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
 import { DrizzleUserDataPurgeRepository } from '../../../members/src/infrastructure/persistence/drizzle/user-data-purge.repository'
@@ -211,6 +213,116 @@ async function fixture(
     clock: () => new Date(now),
   }
 }
+
+test('financial target discovery deduplicates real entitlements and preserves the account beneficiary scope', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const targets = new DrizzleHostingFinancialTargets(connection.db)
+  expect(await targets.list(executionBinding(f.accountId))).toEqual([f.source])
+  expect(await targets.list(executionBinding(f.accountId))).toHaveLength(1)
+  expect(await targets.list(executionBinding(randomUUID()))).toEqual([])
+})
+
+test('financial target discovery does not poll paid courses with disabled or unknown hosting benefits', async () => {
+  for (const hosting of ['none', 'missing'] as const) {
+    const f = await fixture({ hosting })
+    await f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      await scope.hosting.normalize()
+    })
+    expect(
+      await new DrizzleHostingFinancialTargets(connection.db).list(executionBinding(f.accountId)),
+    ).toEqual([])
+  }
+})
+
+test('an explicitly non-hosting purchase stays a known denial after its money proof expires', async () => {
+  const f = await fixture({ hosting: 'none' })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  const binding = executionBinding(f.accountId)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.reason).toBe('HOSTING_UNAVAILABLE')
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.reason).toBe('HOSTING_UNAVAILABLE')
+  expect(await new DrizzleHostingFinancialTargets(connection.db).list(binding)).toEqual([])
+})
+
+test('verified negative hosting benefits cannot be combined with a forged positive normalized window', async () => {
+  const f = await fixture({ hosting: 'none' })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+    `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
+  )
+  if (!row) throw new Error('Controlled real entitlement missing')
+  const payment = await f.payments.findById(f.source.id)
+  if (!payment) throw new Error('Controlled payment missing')
+  payment.refund({ refundedAt: new Date() })
+  await f.payments.save(payment)
+  const observation = await f.journal.resolveCurrent(f.input.requested, f.input.expectedConsumerId)
+  f.setClock(Date.parse(observation.observedAt) + 100)
+  await f.unit.run({ ...f.input, observation }, async () => {})
+  const source = { kind: 'purchase' as const, id: `${f.source.id}:entitlement:${row.id}` }
+  await connection.db.transaction(async (tx) => {
+    const store = new DrizzleHostingSourceStore(tx, { accountId: f.accountId, source }, f.clock)
+    const stored = await store.read()
+    if (stored?.resolution.status !== 'resolved')
+      throw new Error('Controlled resolved source missing')
+    // A real refund advances the dependency. Deliberately invalid normalized output must not grant
+    // a capability absent from the original purchase, even when its storage hashes are consistent.
+    await store.write({
+      definition: stored.definition,
+      dependencies: stored.dependencies.map((entry) =>
+        entry.kind === 'payments'
+          ? {
+              ...entry,
+              version: observation.reference.sourceVersion,
+              hash: observation.reference.snapshotHash,
+            }
+          : entry,
+      ),
+      resolution: {
+        status: 'resolved',
+        effectiveAt: stored.resolution.effectiveAt,
+        intervals: [
+          {
+            startsAt: '2026-11-01T00:00:00.000Z',
+            endsAt: '2027-03-01T00:00:00.000Z',
+            benefits: { singlePlayer: true, multiplayer: true },
+          },
+        ],
+      },
+    })
+  })
+  const decisions = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    executionBinding(f.accountId),
+    f.clock,
+  )
+  expect(decisions.individual.allowed).toBe(false)
+  expect(decisions.multiplayer.allowed).toBe(false)
+  expect(decisions.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+})
+
+test('financial target discovery does not start work for a deleted account', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  await rig.db
+    .sql`insert into members.account_deletion_fences(account_id,created_at) values (${f.accountId},statement_timestamp())`
+  expect(
+    await new DrizzleHostingFinancialTargets(connection.db).list(executionBinding(f.accountId)),
+  ).toEqual([])
+})
 
 function refreshService(
   f: Awaited<ReturnType<typeof fixture>>,

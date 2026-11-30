@@ -21,6 +21,14 @@ Falha ao obter a reserva também vira indisponibilidade de domínio, sem SQL na 
 Descoberta limitada e ligação automática aos players ainda pendentes; primeira concessão e
 acesso aos cursos continuam no fluxo a integrar. Ver `MP-13-refresh-normalizacao-compostos.md`.
 
+`DrizzleHostingFinancialTargets` já reutiliza a leitura verificada atual e
+`readFrozenFinancialHostingBenefits`: escopo conta/perfil, original vinculado à matrícula,
+hash/dependência conferidos, metadata antes dos corpos, 4 MiB acumulados e locks compartilhados
+sem rede. Vários produtos deduplicam uma origem real. Benefício ausente/desconhecido não inicia
+consulta monetária. Negativa explícita com ambos os benefícios falsos não exige dinheiro fresco;
+janelas contraditórias são recusadas. A composição automática continua pendente. Ver
+`docs/qa/multiplayer/MP-13-beneficios-originais-e-selecao.md`.
+
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e
@@ -4226,7 +4234,7 @@ O leitor limita 4.096 fontes, 4 MiB de metadata, 8 MiB de snapshots e 4.096 jane
 sob lock da conta. `0195` gerada acrescenta tamanho armazenado e eventos na projeção.
 Fontes de perfil não chegam aos irmãos; fontes da conta não precisam de cópia por perfil novo.
 Uma pendência informa indisponibilidade apenas quando falta a capacidade, preservando outra
-fonte confirmada. A política de hosting é V3; rede/kernel continuam na versão anterior.
+fonte confirmada. A política de hosting é V4; rede/kernel continuam V1.
 
 Não afirmar que esses registros sozinhos habilitam Multiplayer ou concluem o consumidor
 financeiro: faltam normalizadores reais, prova financeira fresca e autoridades de MP-14.

@@ -7,13 +7,17 @@ import {
   type RightsInterval,
 } from '@sistemazero/core/multiplayer'
 import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm'
-import { HostingSourceUnavailableError } from '../../../domain/studio/hosting-source-state'
+import {
+  type HostingSourceSnapshot,
+  HostingSourceUnavailableError,
+} from '../../../domain/studio/hosting-source-state'
 import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
 import {
   financialProofKey,
   readStoredFinancialHostingProofs,
 } from './hosting-financial-proof.reader'
+import { readFrozenFinancialHostingBenefits } from './hosting-frozen-benefits.reader'
 import { verifyHostingSourceRecord } from './hosting-source.store'
 import {
   studioHostingSourceHeads as heads,
@@ -42,6 +46,10 @@ export interface CurrentHostingSources {
   }[]
 }
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+export interface VerifiedHostingSourceRecord {
+  head: typeof heads.$inferSelect
+  snapshot: HostingSourceSnapshot
+}
 
 /**
  * Current normalized facts only. Caller still owes actual financial/administrative/license authority
@@ -54,7 +62,8 @@ export async function readCurrentHostingSources(
   const binding = PublicationBindingSchema.parse(rawBinding)
   await lockBillingAccount(tx, binding.accountId)
   try {
-    return await readBounded(tx, binding)
+    const verified = await readVerifiedBounded(tx, binding)
+    return await materializeCurrentSources(tx, binding, verified)
   } catch (cause) {
     if (cause instanceof HostingSourceUnavailableError) throw cause
     const error = new HostingSourceUnavailableError()
@@ -62,10 +71,27 @@ export async function readCurrentHostingSources(
     throw error
   }
 }
-async function readBounded(
+/** Shared bounded integrity read. A verified snapshot is still not live financial/license authority. */
+export async function readVerifiedCurrentHostingSources(
+  tx: Transaction,
+  rawBinding: PublicationBinding,
+): Promise<VerifiedHostingSourceRecord[]> {
+  const binding = PublicationBindingSchema.parse(rawBinding)
+  await lockBillingAccount(tx, binding.accountId)
+  try {
+    return await readVerifiedBounded(tx, binding)
+  } catch (cause) {
+    if (cause instanceof HostingSourceUnavailableError) throw cause
+    const error = new HostingSourceUnavailableError()
+    error.cause = cause
+    throw error
+  }
+}
+
+async function readVerifiedBounded(
   tx: Transaction,
   binding: PublicationBinding,
-): Promise<CurrentHostingSources> {
+): Promise<VerifiedHostingSourceRecord[]> {
   const scope = and(
     eq(heads.accountId, binding.accountId),
     or(isNull(heads.beneficiaryProfileId), eq(heads.beneficiaryProfileId, binding.profileId)),
@@ -97,7 +123,7 @@ async function readBounded(
     bytes += row.bytes
     if (bytes > MAX_CURRENT_HOSTING_SOURCE_BYTES) throw new HostingSourceUnavailableError()
   }
-  if (!metadata.length) return { intervals: [], evidence: [], eventIds: [], financialLeases: [] }
+  if (!metadata.length) return []
   const records = await tx
     .select({ head: heads, record: snapshots })
     .from(heads)
@@ -114,8 +140,6 @@ async function readBounded(
     .orderBy(asc(heads.sourceKind), asc(heads.sourceId))
     .limit(MAX_CURRENT_HOSTING_SOURCES + 1)
   if (records.length !== metadata.length) throw new HostingSourceUnavailableError()
-  const intervals: RightsInterval[] = []
-  const evidence: CurrentHostingSources['evidence'] = []
   let windowCount = 0
   const verified = records.map((row, index) => {
     const expected = metadata[index]
@@ -135,26 +159,69 @@ async function readBounded(
     }
     return { head: row.head, snapshot }
   })
+  return verified
+}
+
+async function materializeCurrentSources(
+  tx: Transaction,
+  binding: PublicationBinding,
+  verified: VerifiedHostingSourceRecord[],
+): Promise<CurrentHostingSources> {
+  const intervals: RightsInterval[] = []
+  const evidence: CurrentHostingSources['evidence'] = []
+  const frozen = await readFrozenFinancialHostingBenefits(tx, verified)
+  const noHosting = new Set(
+    [...frozen]
+      .filter(
+        ([, entry]) =>
+          entry.benefits.status === 'resolved' &&
+          !entry.benefits.benefits.singlePlayer &&
+          !entry.benefits.benefits.multiplayer,
+      )
+      .map(([id]) => id),
+  )
   const financial = await readStoredFinancialHostingProofs(
       tx,
       binding.accountId,
-      verified.map((row) => row.snapshot),
+      verified
+        .filter(
+          ({ snapshot }) =>
+            snapshot.definition.authority.kind !== 'entitlement' ||
+            !noHosting.has(snapshot.definition.authority.entitlementId),
+        )
+        .map((row) => row.snapshot),
     ),
     financialLeases: CurrentHostingSources['financialLeases'] = []
   for (const { head, snapshot } of verified) {
     const resolution = snapshot.resolution,
       definition = snapshot.definition
     let status = resolution.status
-    if (status === 'resolved') {
+    if (resolution.status === 'resolved') {
       const money = snapshot.dependencies.filter((entry) => entry.kind === 'payments')
       if (definition.source.kind === 'purchase' || definition.source.kind === 'subscription') {
         const authority = definition.authority
+        const benefits =
+          authority.kind === 'entitlement'
+            ? frozen.get(authority.entitlementId)?.benefits
+            : undefined
         const proof =
           authority.kind === 'entitlement' && authority.origin.kind !== 'manual'
             ? financial.get(financialProofKey(authority.origin.kind, authority.origin.id))
             : undefined
         const dependency = money[0]
         if (
+          benefits?.status !== 'resolved' ||
+          resolution.intervals.some(
+            (window) =>
+              (window.benefits.singlePlayer && !benefits.benefits.singlePlayer) ||
+              (window.benefits.multiplayer && !benefits.benefits.multiplayer),
+          )
+        )
+          status = 'review'
+        else if (!benefits.benefits.singlePlayer && !benefits.benefits.multiplayer) {
+          // Verified immutable absence of a benefit is a known denial, independent of money freshness.
+          // The preceding subset check forbids reusing a positive window with this negative proof.
+        } else if (
           !proof ||
           money.length !== 1 ||
           !dependency ||
