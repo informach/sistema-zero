@@ -42,6 +42,26 @@ export function createPintaModelAuthoringFixture() {
     allowLoopbackHttp: true,
   })
   const url = (model: PintaLessonModel) => new URL(pintaLessonModelKey(model.sha256), base).href
+  async function prepare(asset: PintaWorkshopAsset, nativeAssets: readonly PintaWorkshopAsset[] = [asset]) {
+  const written = await writePintaLessonDocument(asset, nativeAssets)
+  if (!written.ok) throw Error('Incomplete authoring fixture: ' + written.reason)
+  const fingerprint = await pintaLessonDocumentFingerprint(written.document)
+  if (!fingerprint) throw Error('Missing fingerprint')
+  const bytes = gzipSync(written.json),
+    sha256 = createHash('sha256').update(bytes).digest('hex')
+  const model: PintaLessonModel = {
+    kind: 'pinta-lesson-model',
+    version: 1,
+    formatVersion: 8,
+    bytes: bytes.length,
+    sha256,
+    contentFingerprint: fingerprint,
+    root: { id: asset.id, name: asset.name, kind: asset.kind },
+    storageRef: 'r2priv:' + pintaLessonModelKey(sha256),
+  }
+  files.set(new URL(url(model)).pathname, bytes)
+    return { model, sourceURL: url(model) }
+  }
   async function attach(app: App, lessonId: string, blockId: string, model: PintaLessonModel) {
     const draft = await readDraft(app, lessonId)
     return draftRequest(app, lessonId, '', 'PATCH', {
@@ -53,6 +73,7 @@ export function createPintaModelAuthoringFixture() {
   }
   return {
     source,
+    prepare,
     bytes: (key: string) => files.get(new URL(key, base).pathname),
     close: () => server.stop(true),
     async publish(
@@ -68,23 +89,7 @@ export function createPintaModelAuthoringFixture() {
     ) {
       const asset = pintaAssetFromWire(body.content.initialAsset)
       if (!asset) return publishBlock(app, lessonId, body, headers, blockId)
-      const written = await writePintaLessonDocument(asset, body.nativeAssets ?? [asset])
-      if (!written.ok) throw Error('Incomplete authoring fixture: ' + written.reason)
-      const fingerprint = await pintaLessonDocumentFingerprint(written.document)
-      if (!fingerprint) throw Error('Missing fingerprint')
-      const bytes = gzipSync(written.json),
-        sha256 = createHash('sha256').update(bytes).digest('hex')
-      const model: PintaLessonModel = {
-        kind: 'pinta-lesson-model',
-        version: 1,
-        formatVersion: 8,
-        bytes: bytes.length,
-        sha256,
-        contentFingerprint: fingerprint,
-        root: { id: asset.id, name: asset.name, kind: asset.kind },
-        storageRef: 'r2priv:' + pintaLessonModelKey(sha256),
-      }
-      files.set(new URL(url(model)).pathname, bytes)
+      const { model } = await prepare(asset, body.nativeAssets ?? [asset])
       const before = await readDraft(app, lessonId)
       const previous = before.document.blocks.find((block) => block.id === blockId)
       const saved = await changeDraft(
