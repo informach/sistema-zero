@@ -1,5 +1,8 @@
 import type { LessonSection } from './index'
-import { applyPintaLessonModelChange, type PintaLessonModelChange } from './pinta-lesson-model-change'
+import {
+  applyPintaLessonModelChange,
+  type PintaLessonModelChange,
+} from './pinta-lesson-model-change'
 import {
   applyStudioProjectExampleChange,
   preserveStudioExampleContent,

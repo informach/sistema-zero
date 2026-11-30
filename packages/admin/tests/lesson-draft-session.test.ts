@@ -7,7 +7,10 @@ import {
   type LessonDraftCommand,
   type StudioProjectExampleChange,
 } from '@sistemazero/core/learning'
-import { type PintaLessonModel, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  type PintaLessonModel,
+  pintaLessonModelKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import { type DraftRecovery, LessonDraftSession } from '../src/lib/lesson-draft-session'
 
 type Text = { kind: 'rich_text'; markdown: string }
@@ -501,28 +504,73 @@ test('an uncertain C transport remains retryable with identical bytes after publ
   }
 })
 
-
 test('modelos de dois blocos mantêm operações distintas e os bytes capturados na fila real', async () => {
-  const blocks = ['primeiro', 'segundo'].map(id => ({ id, content: { kind: 'pinta', initialAsset: { id: 'antigo', name: 'antigo', kind: 'pixel-sprite' }, allowTools: ['pencil'] } }))
+  const blocks = ['primeiro', 'segundo'].map((id) => ({
+    id,
+    content: {
+      kind: 'pinta',
+      initialAsset: { id: 'antigo', name: 'antigo', kind: 'pixel-sprite' },
+      allowTools: ['pencil'],
+    },
+  }))
   const draft: LessonDraft<DraftBlockContent> = {
-    lessonId: 'lesson', revision: 'r1', publishedRevision: 'published', isPublished: true, canUndoRestore: false, updatedBy: null, updatedAt: 'now',
-    document: { title: 'Modelos', slug: 'modelos', estimatedMinutes: null, blocks,
-      sections: [defaultLessonSection('section', 'Criar', blocks.map(block => block.id))], attachments: [], plannedVideos: [] },
+    lessonId: 'lesson',
+    revision: 'r1',
+    publishedRevision: 'published',
+    isPublished: true,
+    canUndoRestore: false,
+    updatedBy: null,
+    updatedAt: 'now',
+    document: {
+      title: 'Modelos',
+      slug: 'modelos',
+      estimatedMinutes: null,
+      blocks,
+      sections: [
+        defaultLessonSection(
+          'section',
+          'Criar',
+          blocks.map((block) => block.id),
+        ),
+      ],
+      attachments: [],
+      plannedVideos: [],
+    },
   }
   const sent: LessonDraftCommand<DraftBlockContent>[] = []
   const session = new LessonDraftSession<DraftBlockContent>({
-    read: async () => structuredClone(draft), readLocal: async () => null, writeLocal: async () => {}, archiveLocal: async () => {},
-    send: async command => { sent.push(structuredClone(command)); return { revision: 'r' + (sent.length + 1), updatedAt: 'now' } },
+    read: async () => structuredClone(draft),
+    readLocal: async () => null,
+    writeLocal: async () => {},
+    archiveLocal: async () => {},
+    send: async (command) => {
+      sent.push(structuredClone(command))
+      return { revision: 'r' + (sent.length + 1), updatedAt: 'now' }
+    },
   })
-  const model: PintaLessonModel = { kind: 'pinta-lesson-model', version: 1, formatVersion: 8, sha256: 'a'.repeat(64), bytes: 100,
-    root: { id: 'desenho', name: 'confirmado', kind: 'tilemap' }, contentFingerprint: 'v2:' + 'b'.repeat(64), storageRef: 'r2priv:' + pintaLessonModelKey('a'.repeat(64)) }
+  const model: PintaLessonModel = {
+    kind: 'pinta-lesson-model',
+    version: 1,
+    formatVersion: 8,
+    sha256: 'a'.repeat(64),
+    bytes: 100,
+    root: { id: 'desenho', name: 'confirmado', kind: 'tilemap' },
+    contentFingerprint: 'v2:' + 'b'.repeat(64),
+    storageRef: 'r2priv:' + pintaLessonModelKey('a'.repeat(64)),
+  }
   await session.load()
   expect(session.enqueue({ type: 'pinta-model', blockId: 'primeiro', model })).toBe(true)
   expect(session.enqueue({ type: 'pinta-model', blockId: 'segundo', model })).toBe(true)
   model.root.name = 'editor mudou depois'
   await session.flush()
   expect(sent.length).toBe(2)
-  expect(sent[0]).toMatchObject({ expectedRevision: 'r1', change: { type: 'pinta-model', blockId: 'primeiro', model: { root: { name: 'confirmado' } } } })
-  expect(sent[1]).toMatchObject({ expectedRevision: 'r2', change: { type: 'pinta-model', blockId: 'segundo', model: { root: { name: 'confirmado' } } } })
+  expect(sent[0]).toMatchObject({
+    expectedRevision: 'r1',
+    change: { type: 'pinta-model', blockId: 'primeiro', model: { root: { name: 'confirmado' } } },
+  })
+  expect(sent[1]).toMatchObject({
+    expectedRevision: 'r2',
+    change: { type: 'pinta-model', blockId: 'segundo', model: { root: { name: 'confirmado' } } },
+  })
   expect(session.getSnapshot().status).toBe('saved')
 })

@@ -1,6 +1,6 @@
-import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 import type { InteractiveBlock } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 

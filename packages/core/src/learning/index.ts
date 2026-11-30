@@ -26,13 +26,13 @@ export * from './studio-project-example-change'
 export * from './studio-project-examples'
 export * from './video-watch'
 
-import { PintaLessonModelSchema } from './pinta-lesson-model'
 import { CommerceBlockSchema } from '../commerce'
 import { isStudioAuthoringProject } from '../studio/authoring-project'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
 import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
+import { PintaLessonModelSchema } from './pinta-lesson-model'
 import { isLearningPredictionContext, type LearningPredictionContext } from './prediction-context'
 import {
   castText,
@@ -1049,7 +1049,8 @@ function isManifestContent(content: unknown): boolean {
   }
   if (content.kind === 'pinta')
     return (
-      (PintaLessonModelSchema.safeParse(content.initialAsset).success && content.gallery === undefined) ||
+      (PintaLessonModelSchema.safeParse(content.initialAsset).success &&
+        content.gallery === undefined) ||
       (content.initialAsset === null && isGalleryDeliveryConfig(content.gallery, 'pinta')) ||
       (record(content.initialAsset) &&
         text(content.initialAsset.id, 100) &&
