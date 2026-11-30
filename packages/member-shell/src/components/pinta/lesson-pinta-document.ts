@@ -119,11 +119,7 @@ export async function preparePintaDocumentDraft(
       deps.signal?.throwIfAborted()
       const file = await encoded(incoming.root, incoming.assets)
       deps.signal?.throwIfAborted()
-      await port.rememberRecovery(
-        file.json,
-        local.basis,
-        recovery?.basis ?? null,
-      )
+      await port.rememberRecovery(file.json, local.basis, recovery?.basis ?? null)
     }
     if (remote && decision.adoptRevision !== null && localFile && deps.channel)
       deps.channel.setMark(deps.blockId, {
@@ -241,8 +237,14 @@ export async function migrateHistoricalPintaRecovery(
 }
 
 /** A concurrent seed is reopened as the actual stored root, rather than replaced by the model. */
-export async function seedPintaLessonDocument(store: PintaDocumentDraftDeps['store'], raw: unknown) {
+export async function seedPintaLessonDocument(
+  store: PintaDocumentDraftDeps['store'],
+  raw: unknown,
+) {
   const document = await decodePintaLessonSeed(raw)
-  const snapshot = await authority(store).seed({ rootId: document.root.id, assets: document.assets })
+  const snapshot = await authority(store).seed({
+    rootId: document.root.id,
+    assets: document.assets,
+  })
   return { ...(await encoded(snapshot.root, snapshot.assets)), rootId: snapshot.rootId }
 }

@@ -330,12 +330,21 @@ test('recuperação histórica ambígua mantém seus desenhos e não escolhe o r
 })
 
 test('sem rede o local abre sem buscar entrega nem marcar a conta', async () => {
-  const file = await document(), f = storage()
+  const file = await document(),
+    f = storage()
   await f.port.seed({ rootId: file.root.id, assets: file.assets })
-  const c = { ...channel(null), peek: async () => { throw Error('offline') } }
+  const c = {
+    ...channel(null),
+    peek: async () => {
+      throw Error('offline')
+    },
+  }
   const result = await preparePintaDocumentDraft({
-    ...deps(f, c), submission: { at: 9000, fingerprint: 'v2:' + 'a'.repeat(64) },
-    readSubmission: async () => { throw Error('A leitura extra não deveria acontecer') },
+    ...deps(f, c),
+    submission: { at: 9000, fingerprint: 'v2:' + 'a'.repeat(64) },
+    readSubmission: async () => {
+      throw Error('A leitura extra não deveria acontecer')
+    },
   })
   expect((await value(result.document))?.root).toEqual(file.root)
   expect(result.upload).toBe(false)
@@ -343,9 +352,19 @@ test('sem rede o local abre sem buscar entrega nem marcar a conta', async () => 
 })
 
 test('cancelamento de uma abertura não vira banco vazio nem reconhecimento da conta', async () => {
-  const f = storage(), controller = new AbortController(), file = await document()
-  const c = { ...channel(remote(file)), peek: async () => { controller.abort(); return remote(file) } }
-  await expect(preparePintaDocumentDraft({ ...deps(f, c), signal: controller.signal })).rejects.toThrow()
+  const f = storage(),
+    controller = new AbortController(),
+    file = await document()
+  const c = {
+    ...channel(remote(file)),
+    peek: async () => {
+      controller.abort()
+      return remote(file)
+    },
+  }
+  await expect(
+    preparePintaDocumentDraft({ ...deps(f, c), signal: controller.signal }),
+  ).rejects.toThrow()
   expect(await f.port.capture()).toBeNull()
   expect(c.mark('')).toBeNull()
 })

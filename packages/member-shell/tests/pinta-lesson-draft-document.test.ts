@@ -123,7 +123,9 @@ test('peça alterada durante a captura não confirma JSON antigo mesmo com a mes
       },
     },
   }
-  await expect(pintaDraftProducer({ store, rootId: f.root.id }, (value) => fingerprints.push(value))()).rejects.toThrow('mudou durante')
+  await expect(
+    pintaDraftProducer({ store, rootId: f.root.id }, (value) => fingerprints.push(value))(),
+  ).rejects.toThrow('mudou durante')
   expect(fingerprints).toEqual([])
   expect((await f.port.capture())?.rootId).toBe(f.root.id)
 })

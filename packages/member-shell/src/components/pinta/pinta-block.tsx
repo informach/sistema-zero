@@ -38,8 +38,8 @@ import { cn } from '../../lib/cn'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
-import { resolvePintaSeed } from '../../lib/pinta-seed'
 import { decodePintaLessonSeed, loadPintaLessonDelivery } from '../../lib/pinta-lesson-document'
+import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
@@ -50,15 +50,15 @@ import {
 import { useLessonPlayer } from '../lesson-player-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
-import { pintaDraftProducer } from './lesson-pinta-draft'
 import {
-  type PintaDocumentDraftDeps,
   migrateHistoricalPintaRecovery,
+  type PintaDocumentDraftDeps,
   preparePintaDocumentDraft,
   resolvePintaDocumentConflict,
   seedPintaLessonDocument,
   swapPintaDocumentRecovery,
 } from './lesson-pinta-document'
+import { pintaDraftProducer } from './lesson-pinta-draft'
 import { loadPintaLessonModule, type PintaLessonModule } from './pinta-loader'
 
 /** O módulo do Pinta é carregado só no client (IndexedDB/canvas não existem no SSR). */
@@ -154,17 +154,23 @@ export function PintaBlockView({
     trazendoRef.current = true
     setTrazendoDaConta(true)
     try {
-      const outcome = await resolvePintaDocumentConflict({
-        ...deps,
-        save: async () => handleRef.current ? handleRef.current.save() : false,
-      }, remote, firstContact)
+      const outcome = await resolvePintaDocumentConflict(
+        {
+          ...deps,
+          save: async () => (handleRef.current ? handleRef.current.save() : false),
+        },
+        remote,
+        firstContact,
+      )
       if (outcome.kept) setHasOther(true)
       if (outcome.document) {
         setInitialDocument(outcome.document)
         setDraftDeps({ ...deps, rootId: outcome.rootId })
         setPintaVersion((version) => version + 1)
         setContaNote(rascunho.trouxeDaConta)
-        setCurrentFingerprint(await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(outcome.document)))
+        setCurrentFingerprint(
+          await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(outcome.document)),
+        )
       }
       return outcome.adoptedAt === null ? undefined : { adopted: { updatedAt: outcome.adoptedAt } }
     } finally {
@@ -215,29 +221,46 @@ export function PintaBlockView({
       try {
         const namespace = draftNamespace(blockId, player?.viewerId ?? undefined)
         const base = loaded.createWorkshopPintaPersistence({ namespace, lessonDocument: true })
-        const path = '/api/members/lessons/' + encodeURIComponent(lessonId) + '/blocks/' + encodeURIComponent(blockId)
+        const path =
+          '/api/members/lessons/' +
+          encodeURIComponent(lessonId) +
+          '/blocks/' +
+          encodeURIComponent(blockId)
         const read = (route: string) => async () => {
-          const view = await apiGet<{ asset: unknown | null }>(path + '/' + route, undefined, { signal: controller.signal })
+          const view = await apiGet<{ asset: unknown | null }>(path + '/' + route, undefined, {
+            signal: controller.signal,
+          })
           if (!view.asset) return null
           if (!isPintaLessonDelivery(view.asset)) return view.asset
           if (!player?.viewerId) throw Error('Abra a aula na sua conta para retomar o desenho.')
-          return (await loadPintaLessonDelivery(view, {
-            userId: player.viewerId,
-            ...(route === 'pinta-submission' ? { blockId } : {}),
-          }, { signal: controller.signal })).json
+          return (
+            await loadPintaLessonDelivery(
+              view,
+              {
+                userId: player.viewerId,
+                ...(route === 'pinta-submission' ? { blockId } : {}),
+              },
+              { signal: controller.signal },
+            )
+          ).json
         }
         const original = loaded.pintaAssetFromWire(content.initialAsset)
         const deps: PintaDocumentDraftDeps = {
-          store: base, blockId,
+          store: base,
+          blockId,
           ...(channel ? { channel } : {}),
           ...(original ? { historicalRootId: original.id } : {}),
         }
         const prepared = await preparePintaDocumentDraft({
           ...deps,
           signal: controller.signal,
-          submission: pintaState?.submitted && pintaState.submittedAt
-            ? { at: Date.parse(pintaState.submittedAt), fingerprint: pintaState.contentFingerprint ?? null }
-            : null,
+          submission:
+            pintaState?.submitted && pintaState.submittedAt
+              ? {
+                  at: Date.parse(pintaState.submittedAt),
+                  fingerprint: pintaState.contentFingerprint ?? null,
+                }
+              : null,
           readSubmission: lessonId ? read('pinta-submission') : async () => null,
         })
         if (!active) return
@@ -258,18 +281,27 @@ export function PintaBlockView({
           rootId = opened.rootId
         }
         if (!document || !rootId || !base.lessonDocument) throw Error('O desenho está incompleto.')
-        await migrateHistoricalPintaRecovery(deps, loaded.createWorkshopPintaPersistence({ namespace: namespace + '-outra' }))
+        await migrateHistoricalPintaRecovery(
+          deps,
+          loaded.createWorkshopPintaPersistence({ namespace: namespace + '-outra' }),
+        )
         if (!active) return
         const context: DocumentContext = { ...deps, rootId }
         setHasOther(!!(await base.lessonDocument.captureRecovery()))
-        setCurrentFingerprint(await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(document)))
+        setCurrentFingerprint(
+          await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(document)),
+        )
         setDraftDeps(context)
         setPersistence(() => base)
         setInitialDocument(document)
         setMod(loaded)
         if (prepared.fromCloud) setContaNote(rascunho.trouxeDaConta)
         if ((prepared.upload || !prepared.document) && channel && !prepared.outdated)
-          channel.enqueue(blockId, pintaDraftProducer(context, setCurrentFingerprint), aoConflitar(context))
+          channel.enqueue(
+            blockId,
+            pintaDraftProducer(context, setCurrentFingerprint),
+            aoConflitar(context),
+          )
       } catch {
         if (active) setLoadError(true)
       }
@@ -307,19 +339,38 @@ export function PintaBlockView({
     setError(null)
     try {
       const snapshot = await handle.captureDocument()
-      if (!snapshot) throw Error('Não consegui guardar a edição aberta. Baixe uma cópia antes de sair.')
-      const fingerprint = await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(snapshot.json))
+      if (!snapshot)
+        throw Error('Não consegui guardar a edição aberta. Baixe uma cópia antes de sair.')
+      const fingerprint = await pintaLessonDocumentFingerprint(
+        await decodePintaLessonSeed(snapshot.json),
+      )
       if (!fingerprint) throw Error('Não consegui conferir o desenho completo.')
       subirRef.current()
       await channel.confirm(blockId, 55_000)
       const confirmed = await channel.peek(blockId)
-      if (!confirmed || confirmed.formatVersion !== 8 || confirmed.pintaLessonStorage !== 'pinta-lesson-sealed-v1' || confirmed.fingerprint !== fingerprint)
+      if (
+        !confirmed ||
+        confirmed.formatVersion !== 8 ||
+        confirmed.pintaLessonStorage !== 'pinta-lesson-sealed-v1' ||
+        confirmed.fingerprint !== fingerprint
+      )
         throw Error('O desenho da conta mudou. Confira antes de enviar de novo.')
       const note = message.trim()
-      const key = JSON.stringify({ blockRevision, revision: confirmed.revision, fingerprint, note, messageSpoken })
-      if (deliveryRequest.current?.key !== key) deliveryRequest.current = { key, id: crypto.randomUUID() }
+      const key = JSON.stringify({
+        blockRevision,
+        revision: confirmed.revision,
+        fingerprint,
+        note,
+        messageSpoken,
+      })
+      if (deliveryRequest.current?.key !== key)
+        deliveryRequest.current = { key, id: crypto.randomUUID() }
       const response = await apiSend<PintaSubmissionResultView>(
-        '/api/members/lessons/' + encodeURIComponent(lessonId) + '/blocks/' + encodeURIComponent(blockId) + '/pinta-document-delivery',
+        '/api/members/lessons/' +
+          encodeURIComponent(lessonId) +
+          '/blocks/' +
+          encodeURIComponent(blockId) +
+          '/pinta-document-delivery',
         'POST',
         {
           requestId: deliveryRequest.current.id,
@@ -339,7 +390,9 @@ export function PintaBlockView({
       setMessageSpoken(false)
       player.refreshAfterStudio?.()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Não consegui enviar o seu desenho. Tente de novo.')
+      setError(
+        err instanceof Error ? err.message : 'Não consegui enviar o seu desenho. Tente de novo.',
+      )
     } finally {
       setSubmitting(false)
     }
@@ -351,7 +404,10 @@ export function PintaBlockView({
     setSwapping(true)
     setOtherNote(null)
     try {
-      const aberto = await swapPintaDocumentRecovery({ ...draftDeps, save: async () => handleRef.current ? handleRef.current.save() : false })
+      const aberto = await swapPintaDocumentRecovery({
+        ...draftDeps,
+        save: async () => (handleRef.current ? handleRef.current.save() : false),
+      })
       if (!aberto) {
         setHasOther(false)
         setOtherOpen(false)
@@ -364,7 +420,12 @@ export function PintaBlockView({
       setPintaVersion((version) => version + 1)
       setContaNote(null)
       setOtherOpen(false)
-      if (next.channel) next.channel.enqueue(blockId, pintaDraftProducer(next, setCurrentFingerprint), aoConflitar(next))
+      if (next.channel)
+        next.channel.enqueue(
+          blockId,
+          pintaDraftProducer(next, setCurrentFingerprint),
+          aoConflitar(next),
+        )
     } catch {
       setOtherNote(rascunho.outraVersaoFalhou)
     } finally {
@@ -385,9 +446,15 @@ export function PintaBlockView({
   // Recovery uses the live root with the admitted dependencies, even when saving failed.
   const download = useCallback(async () => {
     const snapshot = await handleRef.current?.captureUnsavedDocument()
-    if (!snapshot) { setError('Não consegui conferir a cópia inteira. Mantenha esta aula aberta e tente de novo.'); return }
+    if (!snapshot) {
+      setError('Não consegui conferir a cópia inteira. Mantenha esta aula aberta e tente de novo.')
+      return
+    }
     const portable = await workshopAssetBundleToJson(snapshot.root, snapshot.assets)
-    if (!portable.ok) { setError('Não consegui conferir todas as peças do desenho.'); return }
+    if (!portable.ok) {
+      setError('Não consegui conferir todas as peças do desenho.')
+      return
+    }
     const url = URL.createObjectURL(new Blob([portable.json], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
@@ -417,7 +484,11 @@ export function PintaBlockView({
         const handle = handleRef.current
         if (!handle) return false
         const snapshot = await handle.captureUnsavedDocument()
-        return !!snapshot && (await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(snapshot.json))) === sentFingerprint
+        return (
+          !!snapshot &&
+          (await pintaLessonDocumentFingerprint(await decodePintaLessonSeed(snapshot.json))) ===
+            sentFingerprint
+        )
       },
     },
   )
@@ -445,7 +516,9 @@ export function PintaBlockView({
                 new Promise<false>((resolve) => setTimeout(() => resolve(false), 3_000)),
               ])
               if (!saved) {
-                setError('Não consegui guardar a edição aberta. Baixe o desenho antes de atualizar.')
+                setError(
+                  'Não consegui guardar a edição aberta. Baixe o desenho antes de atualizar.',
+                )
                 return
               }
               window.location.reload()
@@ -484,7 +557,11 @@ export function PintaBlockView({
         {content.purpose !== 'experiment' &&
           (!player?.submissionAllowedBlockIds ||
             player.submissionAllowedBlockIds.includes(blockId)) && (
-            <Button size="sm" onClick={() => setConfirmOpen(true)} disabled={submitting || !ready || !channel || !blockRevision}>
+            <Button
+              size="sm"
+              onClick={() => setConfirmOpen(true)}
+              disabled={submitting || !ready || !channel || !blockRevision}
+            >
               {submitting ? <Spinner /> : <Send className="size-4" />}
               {submitted ? 'Enviar de novo' : pinta.enviar}
             </Button>

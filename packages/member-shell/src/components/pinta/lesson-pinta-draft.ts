@@ -208,7 +208,9 @@ export function pintaDraftProducer(
       try {
         await deps.store.lessonDocument.confirm(document.basis)
       } catch (cause) {
-        throw new Error('O desenho aberto mudou durante a gravação. Abra a aula de novo.', { cause })
+        throw new Error('O desenho aberto mudou durante a gravação. Abra a aula de novo.', {
+          cause,
+        })
       }
       onFingerprint?.(fingerprint)
       return {

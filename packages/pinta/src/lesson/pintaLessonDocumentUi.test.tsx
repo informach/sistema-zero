@@ -193,7 +193,9 @@ test('arquivo de recuperação regional guarda a edição viva e a peça observa
   const reopened = await readPintaWorkshopBackup(portable.json)
   expect(reopened.warnings).toEqual([])
   expect(reopened.assets).toEqual([...recovery.assets])
-  expect(structuredClone(await persistence.loadAssetById(source.dependency.id))).toEqual(structuredClone(changed))
+  expect(structuredClone(await persistence.loadAssetById(source.dependency.id))).toEqual(
+    structuredClone(changed),
+  )
   const persisted = await persistence.lessonDocument!.capture()
   expect(persisted?.assets).toHaveLength(2)
   if (!persisted || persisted.root.kind !== 'tilemap' || !isPintaAuthoredMap(persisted.root))

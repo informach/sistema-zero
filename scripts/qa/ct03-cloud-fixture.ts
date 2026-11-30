@@ -3,17 +3,26 @@ import type { SessionUser } from '../../packages/member-shell/src/lib/types'
 import type { CallOpts, GatewayModule } from '../../packages/member-shell/src/server/gateway'
 import type { PintaCausalStorage } from '../../packages/member-shell/src/server/pinta-causal-proof'
 import type { SessionModule } from '../../packages/member-shell/src/server/session'
-import { galleryLesson } from '../../packages/members/tests/fakes/gallery-lesson'
 import { PintaLessonSourceService } from '../../packages/members/src/application/learning/pinta-lesson-source.service'
-import { pintaLessonDocumentFingerprint, writePintaLessonDocument } from '../../packages/pinta/src/assets/lesson'
+import { galleryLesson } from '../../packages/members/tests/fakes/gallery-lesson'
+import {
+  pintaLessonDocumentFingerprint,
+  writePintaLessonDocument,
+} from '../../packages/pinta/src/assets/lesson'
 import { automapFixture } from '../../packages/pinta/src/testing/automapFixture'
 import { prepareMapRegions } from '../../packages/pinta/src/tiles/regionMap'
 
 const { createMembersClient } = await import('../../packages/member-shell/src/server/clients')
 const { createCreationsRoutes } = await import('../../packages/member-shell/src/routes/creations')
-const { createPintaLessonDraftCommit } = await import('../../packages/member-shell/src/routes/pinta-lesson-draft')
-const { createPintaLessonDeliveryRoutes } = await import('../../packages/member-shell/src/routes/pinta-lesson-delivery')
-const { createPintaLessonReadRoutes } = await import('../../packages/member-shell/src/routes/pinta-lesson-read')
+const { createPintaLessonDraftCommit } = await import(
+  '../../packages/member-shell/src/routes/pinta-lesson-draft'
+)
+const { createPintaLessonDeliveryRoutes } = await import(
+  '../../packages/member-shell/src/routes/pinta-lesson-delivery'
+)
+const { createPintaLessonReadRoutes } = await import(
+  '../../packages/member-shell/src/routes/pinta-lesson-read'
+)
 const originalFetch = globalThis.fetch
 
 export async function createCt03CloudFixture() {
@@ -21,10 +30,12 @@ export async function createCt03CloudFixture() {
   let reader: PintaLessonSourceService | undefined
   const env = galleryLesson('pinta', {
     internalToken: token,
-    pintaLessonSource: { load: (...args) => {
-      if (!reader) throw Error('Snapshot reader not initialized')
-      return reader.load(...args)
-    } },
+    pintaLessonSource: {
+      load: (...args) => {
+        if (!reader) throw Error('Snapshot reader not initialized')
+        return reader.load(...args)
+      },
+    },
   })
   env.courses.blocks.find((item) => item.id === env.blockId)!.content = {
     kind: 'pinta',
@@ -81,14 +92,22 @@ export async function createCt03CloudFixture() {
           ? new Response(bytes, { headers: { 'content-type': 'application/gzip' } })
           : new Response(null, { status: 404 })
       }
-      const lessonRoute = /^\/api\/members\/lessons\/([^/]+)\/blocks\/([^/]+)\/(pinta-document-delivery|pinta-submission|pinta-carryover)$/.exec(path)
+      const lessonRoute =
+        /^\/api\/members\/lessons\/([^/]+)\/blocks\/([^/]+)\/(pinta-document-delivery|pinta-submission|pinta-carryover)$/.exec(
+          path,
+        )
       if (lessonRoute) {
-        const context = { params: Promise.resolve({ lessonId: lessonRoute[1]!, blockId: lessonRoute[2]! }) }
+        const context = {
+          params: Promise.resolve({ lessonId: lessonRoute[1]!, blockId: lessonRoute[2]! }),
+        }
         if (lessonRoute[3] === 'pinta-document-delivery') {
           deliveryBodies.push(await request.clone().json())
           return deliveryRoutes.POST(request, context)
         }
-        return (lessonRoute[3] === 'pinta-submission' ? readRoutes.own : readRoutes.chain).GET(request, context)
+        return (lessonRoute[3] === 'pinta-submission' ? readRoutes.own : readRoutes.chain).GET(
+          request,
+          context,
+        )
       }
       const match = /^\/api\/creations\/(lesson-pinta)\/([^/]+)\/(upload|commit|download)$/.exec(
         path,
@@ -201,7 +220,11 @@ export async function createCt03CloudFixture() {
       },
     },
   })
-  reader = new PintaLessonSourceService({ storageBaseURL: new URL('/objects/', server.url).href, allowLoopbackHttp: true, request: originalFetch })
+  reader = new PintaLessonSourceService({
+    storageBaseURL: new URL('/objects/', server.url).href,
+    allowLoopbackHttp: true,
+    request: originalFetch,
+  })
   deliveryRoutes = createPintaLessonDeliveryRoutes(session, gateway, {
     copy: async (source, destination) => {
       const bytes = files.get(source)
@@ -210,7 +233,11 @@ export async function createCt03CloudFixture() {
     },
     sign: async (key) => new URL('/objects/' + key, server.url).href,
   })
-  readRoutes = createPintaLessonReadRoutes(session, createMembersClient(gateway, { audience: 'kids' }), async (key) => 'https://ugc.test/objects/' + key)
+  readRoutes = createPintaLessonReadRoutes(
+    session,
+    createMembersClient(gateway, { audience: 'kids' }),
+    async (key) => 'https://ugc.test/objects/' + key,
+  )
   const request: FetchLike = async (input, init) => {
     const value = String(input),
       url = value.startsWith('https://ugc.test/') ? new URL(value).pathname : value
@@ -261,4 +288,3 @@ export async function createCt03CloudFixture() {
     },
   }
 }
-
