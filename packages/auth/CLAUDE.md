@@ -17,6 +17,12 @@ Não ligar as rotas públicas de família antes dessas dependências.
 
 ## Fundação familiar da fase 1 (em implementação)
 
+`members-profile-capacity.gateway.ts` e a porta ProfileCapacityGateway estão preparados
+SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correlacionado
+por operação/alocação/perfil/fonte/versões. Motivos409 tipados ficam distintos de
+indisponibilidade de transporte/contrato. Não ligar antes do produtor Members implantado
+e da intenção de criação por fonte integrada. Ver runbook admissao-por-fonte.md.
+
 Autoedição do aluno registrada em GET/PATCH `/auth/kids/profile/details`, com DI real,
 Bearer verificado e origem interna obrigatória. Campo permitido: apelido/telefone;
 sem alvo no body, consentimento ou dados privados parentais. Revalida sessão/aparelho/grant

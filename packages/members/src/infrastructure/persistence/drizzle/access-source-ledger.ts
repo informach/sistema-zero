@@ -21,6 +21,7 @@ export async function replay(
   tx: AccessSourceTransaction,
   operationId: string,
   requestHash: string,
+  onConflict?: () => Error,
 ) {
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`access-operation:${operationId}`}, 0))`,
@@ -31,7 +32,10 @@ export async function replay(
     .where(eq(accessRightsOperations.id, operationId))
   if (!previous) return null
   if (previous.requestHash !== requestHash)
-    throw new EntitlementConflictError('Esta operação já foi usada com outro comando.')
+    throw (
+      onConflict?.() ??
+      new EntitlementConflictError('Esta operação já foi usada com outro comando.')
+    )
   return { operationId, version: previous.resultVersion }
 }
 export async function finish(

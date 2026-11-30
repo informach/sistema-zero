@@ -4,6 +4,14 @@ import { VersionSchema } from '../contracts'
 import { LearnerIdentitySchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 
+export const PROFILE_CAPACITY_CONFLICT_CODES = [
+  'PROFILE_CAPACITY_FULL',
+  'PROFILE_SOURCE_UNAVAILABLE',
+  'PROFILE_RESERVATION_CONFLICT',
+] as const
+export const ProfileCapacityConflictCodeSchema = z.enum(PROFILE_CAPACITY_CONFLICT_CODES)
+export type ProfileCapacityConflictCode = z.infer<typeof ProfileCapacityConflictCodeSchema>
+
 /** Auth produces custody; a browser cannot use this DTO as proof of authority. */
 export const FamilyProfileReservationCommandSchema = z
   .strictObject({

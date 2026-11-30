@@ -5,7 +5,10 @@ import {
 } from '@sistemazero/core/profile-admission'
 import { sha256Hex } from '@sistemazero/core/security'
 import { sql } from 'drizzle-orm'
-import { ProfileCapacityUnavailableError } from '../../../domain/access-rights/profile-capacity.errors'
+import {
+  ProfileCapacityConflictError,
+  ProfileCapacityUnavailableError,
+} from '../../../domain/access-rights/profile-capacity.errors'
 import type { ProfileCapacityRepository } from '../../../domain/ports/profile-capacity-repository.port'
 import { finish, lockSource, replay } from './access-source-ledger'
 import type { Database } from './db'
@@ -49,7 +52,16 @@ export class DrizzleProfileCapacityRepository implements ProfileCapacityReposito
     try {
       return await this.db.transaction(async (tx) => {
         await tx.execute(sql`select set_config('lock_timeout', '2000ms', true)`)
-        const prior = await replay(tx, command.operationId, hash)
+        const prior = await replay(
+          tx,
+          command.operationId,
+          hash,
+          () =>
+            new ProfileCapacityConflictError(
+              'PROFILE_RESERVATION_CONFLICT',
+              'Esta operação já foi usada com outro comando.',
+            ),
+        )
         await lockSource(tx, command.source)
         const now = this.clock()
         currentWindow(startedAt, now)

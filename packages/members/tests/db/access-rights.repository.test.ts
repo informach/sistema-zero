@@ -982,7 +982,19 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     await repository.applySource(input, now)
     const app = await reservationHttp(new DrizzleProfileCapacityRepository(current().db, () => now))
     expect((await app.handle(reservationRequest(cmd))).status).toBe(200)
-    expect((await app.handle(reservationRequest(reservation(input.source)))).status).toBe(409)
+    const full = await app.handle(reservationRequest(reservation(input.source)))
+    expect(full.status).toBe(409)
+    expect(await full.json()).toMatchObject({ error: { code: 'PROFILE_CAPACITY_FULL' } })
+    const unavailable = await app.handle(
+      reservationRequest(reservation({ ...input.source, id: randomUUID() })),
+    )
+    expect(unavailable.status).toBe(409)
+    expect(await unavailable.json()).toMatchObject({
+      error: { code: 'PROFILE_SOURCE_UNAVAILABLE' },
+    })
+    const conflict = await app.handle(reservationRequest({ ...cmd, allocationId: randomUUID() }))
+    expect(conflict.status).toBe(409)
+    expect(await conflict.json()).toMatchObject({ error: { code: 'PROFILE_RESERVATION_CONFLICT' } })
     let reads = 0
     const late = await reservationHttp(
       new DrizzleProfileCapacityRepository(

@@ -413,6 +413,16 @@
           "privateRoute": "POST /members/internal/profile-admission/reservations",
           "review": "Revisão independente somente leitura da persistência, transporte e DI sem novos achados; sem round vazio.",
           "qualification": "Produtor Members registrado com DI real e token de admissão já existente, corpo Core estrito, sem rota Gateway. Mesma trava/contador da alocação; source/family/version/grant atuais, replay sem ressurreição, janela/timeout e rollback integral. Nenhuma migração nova. Reserva de fontes avulsas não concede Jornada. Tipos/SQL remotos do novo SHA e rollout pendentes; consumidor Auth, criação canônica, worker e UX ainda não integrados. Dependência de alocação estritamente necessária à P1-02; P1-03 preservada."
+        },
+        {
+          "kind": "profile_source_reservation_transport_preparation",
+          "runbook": "docs/implantacao/fase-1/admissao-por-fonte.md",
+          "sqlPassed": 29,
+          "sqlAssertions": 123,
+          "transportPassed": 25,
+          "transportAssertions": 42,
+          "failed": 0,
+          "qualification": "Motivos de reserva tipados no Core; alocação comum conserva erro anterior. Adapter Auth preparado SEM DI/worker com credencial própria, recibo exatamente correlacionado e falha fechada. Revisão independente sem novos achados. Produtor Members90dd publicado, SQL remoto encontrou timeout de bootstrap em teste antigo corrigido50f2946e6; tipos MembersOOM sob investigação/hipótese657afa9f2. Tipos/SQL remotos do novo SHA e rollout pendentes. Nenhuma admissão/custódia real ativada; P1-02 continua aberta."
         }
       ],
       "limitations": [
