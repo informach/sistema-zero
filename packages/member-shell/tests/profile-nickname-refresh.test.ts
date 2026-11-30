@@ -83,3 +83,54 @@ describe('troca do apelido renova a sessão de perfil', () => {
     expect(outro.refreshes()).toBe(0)
   })
 })
+
+test('PATCH do apelido depois da rotação do proxy não reinstala claims cacheadas anteriores', async () => {
+  const { createGatewayModule } = await import('../src/server/gateway')
+  const { refreshTokens } = await import('../src/server/refresh')
+  const originalFetch = globalThis.fetch
+  const ancestor = 'ancestor-' + crypto.randomUUID()
+  const requested: string[] = []
+  const used = new Set<string>()
+  const cookies: import('../src/server/session').AuthTokens[] = []
+  let nickname = 'Fada Azul'
+  globalThis.fetch = new Proxy(originalFetch, {
+    async apply(_target, _receiver, args) {
+      if (new URL(String(args[0])).pathname !== '/auth/refresh') throw Error('HTTP inesperado')
+      const body: unknown = JSON.parse(String(args[1]?.body))
+      if (!body || typeof body !== 'object' || !('refreshToken' in body) || typeof body.refreshToken !== 'string') throw Error('Refresh esperado')
+      const token = body.refreshToken
+      requested.push(token)
+      if (used.has(token)) return Response.json({ error: 'reused' }, { status: 401 })
+      used.add(token)
+      return Response.json({ tokens: {
+        accessToken: 'access:' + nickname, refreshToken: 'successor-' + crypto.randomUUID(),
+        tokenType: 'Bearer', expiresIn: 900, refreshExpiresIn: 1209600,
+      } })
+    },
+  })
+  try {
+    const proxyTokens = await refreshTokens(ancestor)
+    if (typeof proxyTokens === 'string') throw Error('Rotação do proxy esperada')
+    const session = {
+      getSession: async () => child,
+      getRefreshToken: async () => ancestor,
+      setSessionCookies: async (tokens: import('../src/server/session').AuthTokens) => { cookies.push(tokens) },
+      clearSessionCookies: async () => { throw Error('Não deve invalidar a família') },
+    }
+    const gateway = createGatewayModule(session as never)
+    const profiles = createProfilesClient({ gatewayFetch: async () => {
+      nickname = 'Raio Verde'
+      return { status: 200, body: { profile: { id: CHILD, publicNickname: nickname } } }
+    } } as never)
+    const routes = createShellRoutes({ session, gateway, profiles } as never)
+    const response = await routes.profileUpdate.PATCH(new Request('https://kids.test/api/profiles/' + CHILD, {
+      method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ publicNickname: 'Raio Verde' }),
+    }), { params: Promise.resolve({ id: CHILD }) })
+    expect(response.status).toBe(200)
+    expect(cookies.at(-1)?.accessToken).toBe('access:Raio Verde')
+    expect(requested).toEqual([ancestor, proxyTokens.refreshToken])
+    const replay = await refreshTokens(ancestor)
+    expect(typeof replay === 'object' && replay.accessToken).toBe('access:Raio Verde')
+    expect(typeof replay === 'object' && replay.refreshToken).toBe(cookies.at(-1)?.refreshToken)
+  } finally { globalThis.fetch = originalFetch }
+})

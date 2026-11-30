@@ -58,16 +58,19 @@ jobs:
         run: |
           bun --no-env-file test ./tests/unit/profile-public-identity.test.ts ./tests/integration/http-server.test.ts 2>&1 | tee ../../.cache/ct01-ct02/auth.log
       - name: Renovação da sessão do perfil
+        if: success() || failure()
         working-directory: packages/member-shell
         run: |
           bun --no-env-file test ./tests/profile-nickname-refresh.test.ts 2>&1 | tee ../../.cache/ct01-ct02/session.log
       - name: Edição real no componente Kids
+        if: success() || failure()
         working-directory: packages/community-kids
         run: |
           bun --no-env-file test ./tests/profile-nickname-edit.test.tsx 2>&1 | tee ../../.cache/ct01-ct02/kids.log
       - name: Conferir formatação das novas provas
+        if: success() || failure()
         run: |
-          bunx biome check --write packages/admin/tests/voz-zappy-runtime.test.ts packages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts packages/admin/src/server/voz-zappy.ts packages/member-shell/tests/profile-nickname-refresh.test.ts
+          bunx biome check --write packages/admin/tests/voz-zappy-runtime.test.ts packages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts packages/admin/src/server/voz-zappy.ts packages/member-shell/tests/profile-nickname-refresh.test.ts packages/community-kids/tests/profile-nickname-edit.test.tsx
           git diff --binary > .cache/ct01-ct02/formatter.patch
           test ! -s .cache/ct01-ct02/formatter.patch
       - uses: actions/upload-artifact@v4
