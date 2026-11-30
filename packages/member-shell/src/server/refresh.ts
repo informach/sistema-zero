@@ -192,6 +192,48 @@ export function refreshTokens(
   return promise
 }
 
+/** After a committed profile change, follow the proxy's successor before rotating again.
+ * The normal single-flight remains intact; cached ancestors then receive the complete new pair,
+ * so another bundle cannot reinstall the access or refresh token from before the mutation. */
+export async function refreshTokensAfterMutation(
+  presented: string,
+  forward: ForwardHeaders = {},
+): Promise<RefreshResult> {
+  const current = await resolveCurrentRefreshToken(presented, true)
+  const refreshed = await refreshTokens(current, forward)
+  if (typeof refreshed === 'string') return refreshed
+  const inflight = inflightMap()
+  let latest = refreshed
+  const lineage = new Set([current, latest.refreshToken])
+  // A concurrent operation may already have rotated this result. Wait for that exact successor,
+  // without acquiring its operation lock recursively or replaying a spent credential.
+  for (let hops = 0; hops < 8; hops++) {
+    const entry = inflight.get(latest.refreshToken)
+    if (!entry || Date.now() - entry.at >= TTL_MS) break
+    const next = entry.settled ? entry.result : await entry.promise
+    if (!next) return 'unavailable'
+    if (typeof next === 'string') return next
+    if (lineage.has(next.refreshToken)) return 'unavailable'
+    latest = next
+    lineage.add(latest.refreshToken)
+    if (hops === 7) return 'unavailable'
+  }
+  // Flatten only settled ancestors in this lineage, retaining their original expiry.
+  for (let hops = 0; hops < 8; hops++) {
+    let found = false
+    for (const [token, entry] of inflight) {
+      const prior = entry.result
+      if (token === latest.refreshToken || !entry.settled || !prior || typeof prior === 'string' ||
+        Date.now() - entry.at >= TTL_MS || !lineage.has(prior.refreshToken)) continue
+      if (!lineage.has(token)) { lineage.add(token); found = true }
+      entry.result = latest
+      entry.promise = Promise.resolve(latest)
+    }
+    if (!found) break
+  }
+  return latest
+}
+
 async function doRefresh(refreshToken: string, forward: ForwardHeaders): Promise<RefreshResult> {
   try {
     const res = await fetch(new URL('/auth/refresh', getEnv().GATEWAY_URL), {

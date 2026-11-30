@@ -61,7 +61,7 @@ jobs:
         if: success() || failure()
         working-directory: packages/member-shell
         run: |
-          bun --no-env-file test ./tests/profile-nickname-refresh.test.ts 2>&1 | tee ../../.cache/ct01-ct02/session.log
+          bun --no-env-file test ./tests/profile-nickname-refresh.test.ts ./tests/refresh.test.ts ./tests/gateway-hmac.test.ts 2>&1 | tee ../../.cache/ct01-ct02/session.log
       - name: Edição real no componente Kids
         if: success() || failure()
         working-directory: packages/community-kids
@@ -70,7 +70,7 @@ jobs:
       - name: Conferir formatação das novas provas
         if: success() || failure()
         run: |
-          bunx biome check --write packages/admin/tests/voz-zappy-runtime.test.ts packages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts packages/admin/src/server/voz-zappy.ts packages/member-shell/tests/profile-nickname-refresh.test.ts packages/community-kids/tests/profile-nickname-edit.test.tsx
+          bunx biome check --write packages/admin/tests/voz-zappy-runtime.test.ts packages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts packages/admin/src/server/voz-zappy.ts packages/member-shell/tests/profile-nickname-refresh.test.ts packages/community-kids/tests/profile-nickname-edit.test.tsx packages/member-shell/src/server/refresh.ts packages/member-shell/src/server/gateway.ts packages/member-shell/src/routes/index.ts "packages/community-kids/src/app/(app)/perfil/profile-client.tsx"
           git diff --binary > .cache/ct01-ct02/formatter.patch
           test ! -s .cache/ct01-ct02/formatter.patch
       - uses: actions/upload-artifact@v4
