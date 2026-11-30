@@ -76,7 +76,7 @@ método normativo nem publicou conteúdo operacional.
 
 ## Evidência e trabalho restante
 
-SQL real em banco local aleatório, com todas as migrações: 20 testes/92 asserções.
+SQL real em banco local aleatório, com todas as migrações: 24 testes/141 asserções.
 Inclui CAS concorrente, idempotência, papel atual inclusive em replay, retirada,
 FK contra aprovação inventada, hash adulterado, nonce entre atores/finalidades,
 evidência fraca, período e exclusão do sujeito. Também cobre avaliação real,
@@ -88,9 +88,23 @@ passaram no guard de índices; revisão independente somente leitura sem novos
 achados concretos. Tipagem e SQL completos remotos ainda precisam qualificar
 o SHA publicado.
 
-As portas/repositórios ainda estão sem DI ou rota. Faltam os casos de uso e
-registro da declaração pelo responsável real na criação, o leitor atual ligado
-aos consumidores, interface administrativa, regularização
+`AssuranceService` tem DI real no Auth. Sete rotas administrativas explícitas
+no Gateway permitem listar/criar/revisar/publicar/retirar políticas e registrar/
+revogar avaliação manual. Exigem JWT de gestão ativo, token interno e administrador
+atual no banco; recusam Kids, perfil, impersonação e desktop. Mutações têm auditoria,
+limites por principal e corpo de até32KiB. `/auth/internal/age-qualification`
+aceita somente credencial interna configurada, recusa Bearer/headers de usuário
+e não possui rota no Gateway. A resposta não contém nota privada ou nascimento.
+
+Os corpos usam schemas estritos do Core na borda e no serviço. A paginação
+não inventa uma finalidade ausente; filtros inválidos são recusados. Documentos,
+métodos e revisões são consultados em lote no mesmo snapshot. Há prova HTTP com
+serviço/PostgreSQL reais (4 testes/49 asserções), regressão do servidor134/518 e
+Gateway29/586. Revisão independente confirmou DI e bordas sem novos achados.
+Qualificação remota do novo SHA permanece necessária.
+
+Faltam o registro da declaração pelo responsável real na criação, o leitor atual
+ligado aos consumidores, interface administrativa, regularização
 familiar, integração de admissão e transferência manual com duas aprovações.
 O registro etário não substitui as provas próprias de guarda ou consentimento.
 Reversão operacional: manter consumidores desligados e conservar o ledger;

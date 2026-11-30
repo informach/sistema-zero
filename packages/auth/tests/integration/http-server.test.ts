@@ -14,6 +14,7 @@ import { ResendInviteService } from '../../src/application/admin/resend-invite/r
 import { SearchProfilesService } from '../../src/application/admin/search-profiles/search-profiles.service'
 import { SetUserPasswordService } from '../../src/application/admin/set-password/set-user-password.service'
 import { UpdateUserService } from '../../src/application/admin/update-user/update-user.service'
+import { AssuranceService } from '../../src/application/assurance/assurance.service'
 import { EnsureBuyerService } from '../../src/application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from '../../src/application/get-me/get-me.service'
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
@@ -265,7 +266,27 @@ function buildApp(
     KIDS_COMMUNITY_URL,
   } as unknown as Env
 
+  const unexpectedAssuranceCall = async () => {
+    throw new Error(
+      'A prova positiva de aferição usa serviços e PostgreSQL reais em tests/db/assurance-policy.test.ts.',
+    )
+  }
   const app = createServer({
+    assurance: new AssuranceService(
+      {
+        createDraft: unexpectedAssuranceCall,
+        publish: unexpectedAssuranceCall,
+        withdraw: unexpectedAssuranceCall,
+        inspect: unexpectedAssuranceCall,
+        review: unexpectedAssuranceCall,
+        list: unexpectedAssuranceCall,
+      },
+      {
+        recordReviewed: unexpectedAssuranceCall,
+        revoke: unexpectedAssuranceCall,
+        qualify: unexpectedAssuranceCall,
+      },
+    ),
     // Esta fixture geral não admite sessões de estudo. O caminho positivo usa JWT e PostgreSQL reais.
     learnerProfileDetails: new LearnerProfileDetailsService({
       async read() {
@@ -3885,4 +3906,35 @@ describe('Auth — idades dos perfis (rota interna)', () => {
     )
     expect(atLimit.status).toBe(200)
   })
+})
+
+test('aferição está registrada no servidor e recusa origem inválida antes do caso de uso', async () => {
+  const { app } = buildApp()
+  expect(
+    (await app.handle(new Request('http://localhost/auth/admin/assurance-policies'))).status,
+  ).toBe(401)
+  expect(
+    (
+      await app.handle(
+        post('/auth/internal/age-qualification', {
+          subject: { kind: 'account', accountId: randomUUID() },
+          purpose: 'educational_access',
+        }),
+      )
+    ).status,
+  ).toBe(401)
+  expect(
+    (
+      await app.handle(
+        new Request('http://localhost/auth/admin/assurance-policies', {
+          headers: {
+            'x-internal-token': INTERNAL_TOKEN,
+            'x-auth-user-id': randomUUID(),
+            'x-auth-user-role': 'customer',
+            'x-auth-user-status': 'active',
+          },
+        }),
+      )
+    ).status,
+  ).toBe(403)
 })

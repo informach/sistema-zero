@@ -1,5 +1,8 @@
 import type {
   AssurancePolicyDocument,
+  AssurancePolicyFilter,
+  AssurancePolicyInspection,
+  AssurancePolicyPage,
   AssurancePolicyPublicationReceipt,
   CreateAssurancePolicyCommand,
   PublishAssurancePolicyCommand,
@@ -20,4 +23,6 @@ export interface AssurancePolicyRepository {
     command: WithdrawAssurancePolicyCommand,
   ): Promise<AssurancePolicyDocument>
   inspect(actorUserId: string, policyId: string): Promise<AssurancePolicyDocument>
+  review(actorUserId: string, policyId: string): Promise<AssurancePolicyInspection>
+  list(actorUserId: string, filter: AssurancePolicyFilter): Promise<AssurancePolicyPage>
 }

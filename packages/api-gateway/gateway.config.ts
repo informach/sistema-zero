@@ -6,6 +6,7 @@ import {
   ZAPPY_SOURCE_REQUEST_MAX_BYTES,
 } from '@sistemazero/core/zappy'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
+import { assuranceGatewayRoutes } from './src/infrastructure/config/assurance-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
@@ -1672,6 +1673,7 @@ const config: GatewayConfigInput = {
     },
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
+    ...assuranceGatewayRoutes(authInternalTransforms),
     // LEITURA admin (listagens paginadas p/ o painel @sistemazero/admin): JWT + RBAC.
     // Caminho `/catalog/admin/*` distinto das leituras públicas `/:slug`.
     {

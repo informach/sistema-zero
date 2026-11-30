@@ -7,10 +7,21 @@ import type {
   PublishAssurancePolicyCommand,
   RecordAgeAssessmentCommand,
 } from '@sistemazero/core/assurance'
+import {
+  AssurancePolicyDocumentSchema,
+  AssurancePolicyInspectionSchema,
+  AssurancePolicyPageSchema,
+  AssurancePolicyPublicationReceiptSchema,
+  AssuranceQualificationSchema,
+} from '@sistemazero/core/assurance'
+import { AgeAssuranceDecisionSchema } from '@sistemazero/core/family-identity'
+import { createLogger } from '@sistemazero/core/logging'
 import { and, eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
 import postgres from 'postgres'
+import { AssuranceService } from '../../src/application/assurance/assurance.service'
 import { assurancePolicyHash } from '../../src/domain/assurance/assurance-policy'
 import { DrizzleAgeAssessmentRepository } from '../../src/infrastructure/persistence/drizzle/age-assessment.repository'
 import { DrizzleAssurancePolicyRepository } from '../../src/infrastructure/persistence/drizzle/assurance-policy.repository'
@@ -30,6 +41,11 @@ import {
   schema,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import {
+  ageQualificationRoutes,
+  assuranceAdminRoutes,
+} from '../../src/interfaces/http/routes/assurance.routes'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
@@ -862,5 +878,283 @@ describe.skipIf(!configuredUrl)('políticas e integridade etária no PostgreSQL 
     ).toHaveLength(0)
     f.clock.now = at
     expect((await f.sut.qualify(f.input.subject, 'educational_access')).status).toBe('confirmed')
+  })
+
+  function http(internalToken: string | undefined = 'synthetic-assurance-token') {
+    const service = new AssuranceService(
+      repository,
+      new DrizzleAgeAssessmentRepository(current().db, () => at, randomUUID),
+    )
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const response = buildErrorResponse({
+          code,
+          error,
+          logger: createLogger({ level: 'error' }),
+        })
+        set.status = response.status
+        return response.body
+      })
+      .use(assuranceAdminRoutes({ service, internalToken }))
+      .use(ageQualificationRoutes({ service, internalToken }))
+  }
+  function operatorHeaders(actor: string): Record<string, string> {
+    return {
+      'x-internal-token': 'synthetic-assurance-token',
+      'x-auth-user-id': actor,
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+    }
+  }
+  function request(method: string, path: string, headers: Record<string, string>, body?: unknown) {
+    return new Request(`http://localhost${path}`, {
+      method,
+      headers: {
+        ...headers,
+        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    })
+  }
+
+  test('HTTP real cria/revisa/publica política e faz paginação estrita sem default de finalidade', async () => {
+    const actor = await user(),
+      app = http(),
+      headers = operatorHeaders(actor)
+    const cmd = command({ purpose: 'profile_claim', subjectKind: 'account' })
+    const input = { ...cmd, rules: { ...cmd.rules, onInconclusive: 'deny' } }
+    const created = await app.handle(
+      request('POST', '/auth/admin/assurance-policies', headers, input),
+    )
+    expect(created.status).toBe(201)
+    const draft = AssurancePolicyDocumentSchema.parse(await created.json())
+    const review = await app.handle(
+      request('GET', `/auth/admin/assurance-policies/${draft.id}`, headers),
+    )
+    expect(review.status).toBe(200)
+    const inspection = AssurancePolicyInspectionSchema.parse(await review.json())
+    expect(inspection.currentPolicyId).toBeNull()
+    const publication = {
+      requestId: randomUUID(),
+      reviewedBodySha256: draft.bodySha256,
+      expectedPublishedPolicyId: null,
+      confirmation: 'reviewed_policy_rules',
+    }
+    expect(
+      (
+        await app.handle(
+          request('POST', `/auth/admin/assurance-policies/${draft.id}/publish`, headers, {
+            ...publication,
+            reviewedBodySha256: '0'.repeat(64),
+          }),
+        )
+      ).status,
+    ).toBe(409)
+    const published = await app.handle(
+      request('POST', `/auth/admin/assurance-policies/${draft.id}/publish`, headers, publication),
+    )
+    expect(published.status).toBe(200)
+    expect(AssurancePolicyPublicationReceiptSchema.parse(await published.json()).policyId).toBe(
+      draft.id,
+    )
+    await repository.createDraft(actor, {
+      ...input,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+    })
+    await repository.createDraft(actor, {
+      ...input,
+      requestId: randomUUID(),
+      policyVersion: randomUUID(),
+    })
+    const firstResponse = await app.handle(
+      request(
+        'GET',
+        '/auth/admin/assurance-policies?purpose=profile_claim&subjectKind=account&limit=2',
+        headers,
+      ),
+    )
+    expect(firstResponse.status).toBe(200)
+    expect(firstResponse.headers.get('cache-control')).toBe('private, no-store')
+    const first = AssurancePolicyPageSchema.parse(await firstResponse.json())
+    expect(first.policies).toHaveLength(2)
+    expect(first.nextCursor === null).toBe(false)
+    const secondResponse = await app.handle(
+      request(
+        'GET',
+        `/auth/admin/assurance-policies?purpose=profile_claim&subjectKind=account&limit=2&after=${first.nextCursor}`,
+        headers,
+      ),
+    )
+    const second = AssurancePolicyPageSchema.parse(await secondResponse.json())
+    expect(second.policies).toHaveLength(1)
+    expect(new Set([...first.policies, ...second.policies].map((policy) => policy.id)).size).toBe(3)
+    expect(second.nextCursor).toBeNull()
+    await repository.createDraft(actor, command())
+    const allResponse = await app.handle(
+      request('GET', '/auth/admin/assurance-policies?limit=100', headers),
+    )
+    expect(allResponse.status).toBe(200)
+    const all = AssurancePolicyPageSchema.parse(await allResponse.json())
+    expect(all.policies.some((policy) => policy.purpose === 'profile_claim')).toBe(true)
+    expect(all.policies.some((policy) => policy.purpose !== 'profile_claim')).toBe(true)
+    for (const query of [
+      'purpose=bogus',
+      'limit=0',
+      'limit=1.5',
+      'subjectKind=bogus',
+      'state=bogus',
+      'unrecognized=true',
+    ])
+      expect(
+        (await app.handle(request('GET', `/auth/admin/assurance-policies?${query}`, headers)))
+          .status,
+      ).toBe(400)
+  })
+
+  test('HTTP real registra e revoga avaliação; consulta interna não revela evidência privada', async () => {
+    const f = await manualFixture(),
+      app = http(),
+      headers = operatorHeaders(f.actor)
+    const recorded = await app.handle(
+      request('POST', '/auth/admin/age-assessments', headers, f.input),
+    )
+    expect(recorded.status).toBe(201)
+    const decision = AgeAssuranceDecisionSchema.parse(await recorded.json())
+    const internal = { 'x-internal-token': 'synthetic-assurance-token' }
+    const selection = { subject: f.input.subject, purpose: 'educational_access' }
+    const currentResponse = await app.handle(
+      request('POST', '/auth/internal/age-qualification', internal, selection),
+    )
+    expect(currentResponse.status).toBe(200)
+    expect(currentResponse.headers.get('cache-control')).toBe('private, no-store')
+    const qualified = AssuranceQualificationSchema.parse(await currentResponse.json())
+    expect(qualified.status).toBe('confirmed')
+    expect(JSON.stringify(qualified).includes('reviewNote')).toBe(false)
+    expect(JSON.stringify(qualified).includes('birthDate')).toBe(false)
+    const revoked = await app.handle(
+      request('POST', `/auth/admin/age-assessments/${decision.id}/revoke`, headers, {
+        requestId: randomUUID(),
+        reason: 'incorrect_evidence',
+      }),
+    )
+    expect(revoked.status).toBe(200)
+    expect(AgeAssuranceDecisionSchema.parse(await revoked.json()).state).toBe('revoked')
+    const after = await app.handle(
+      request('POST', '/auth/internal/age-qualification', internal, selection),
+    )
+    expect(AssuranceQualificationSchema.parse(await after.json())).toEqual({
+      status: 'regularization_required',
+      reason: 'revoked',
+    })
+  })
+
+  test('HTTP exige token configurado/gestão real e bloqueia contextos de criança, família, suporte e desktop', async () => {
+    const actor = await user(),
+      customer = await user('customer'),
+      app = http(),
+      headers = operatorHeaders(actor)
+    const rejected: Record<string, string>[] = [{}, { ...headers, 'x-internal-token': 'wrong' }]
+    for (const invalid of rejected)
+      expect(
+        (await app.handle(request('GET', '/auth/admin/assurance-policies', invalid))).status,
+      ).toBe(401)
+    expect(
+      (await http('').handle(request('GET', '/auth/admin/assurance-policies', headers))).status,
+    ).toBe(401)
+    const contexts: Record<string, string>[] = [
+      { 'x-auth-user-role': 'staff' },
+      { 'x-auth-kids-context': 'parent' },
+      { 'x-auth-kids-context': 'student' },
+      { 'x-auth-impersonator-id': randomUUID() },
+      { 'x-auth-account-id': randomUUID() },
+      { 'x-auth-desktop-device-id': randomUUID() },
+      { 'x-auth-user-id': customer },
+    ]
+    for (const context of contexts)
+      expect(
+        (
+          await app.handle(
+            request('GET', '/auth/admin/assurance-policies', { ...headers, ...context }),
+          )
+        ).status,
+      ).toBe(403)
+    const selection = {
+      subject: { kind: 'account', accountId: actor },
+      purpose: 'educational_access',
+    }
+    const browserHeaders: Record<string, string>[] = [
+      headers,
+      { authorization: 'Bearer forged' },
+      { 'x-auth-user-id': actor },
+    ]
+    for (const browser of browserHeaders)
+      expect(
+        (
+          await app.handle(
+            request(
+              'POST',
+              '/auth/internal/age-qualification',
+              { 'x-internal-token': 'synthetic-assurance-token', ...browser },
+              selection,
+            ),
+          )
+        ).status,
+      ).toBe(401)
+  })
+
+  test('HTTP rejeita campos autorizadores extras e refinamentos inválidos antes de persistir', async () => {
+    const f = await manualFixture(),
+      app = http(),
+      headers = operatorHeaders(f.actor)
+    const cmd = command()
+    expect(
+      (
+        await app.handle(
+          request('POST', '/auth/admin/assurance-policies', headers, {
+            ...cmd,
+            publishedBy: f.actor,
+          }),
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await app.handle(
+          request('POST', '/auth/admin/age-assessments', headers, {
+            ...f.input,
+            confidence: 'sufficient',
+          }),
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await app.handle(
+          request('POST', '/auth/admin/age-assessments', headers, {
+            ...f.input,
+            expectedProfileDetailsVersion: null,
+          }),
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      (
+        await app.handle(
+          request(
+            'POST',
+            '/auth/internal/age-qualification',
+            { 'x-internal-token': 'synthetic-assurance-token' },
+            { subject: f.input.subject, purpose: 'educational_access', actor: f.actor },
+          ),
+        )
+      ).status,
+    ).toBe(400)
+    expect(
+      await current()
+        .db.select()
+        .from(assuranceEvidence)
+        .where(eq(assuranceEvidence.requestId, f.input.requestId)),
+    ).toHaveLength(0)
   })
 })

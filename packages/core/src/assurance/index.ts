@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { CONSENT_PURPOSES } from '../consents'
 import { InstantSchema, PolicyVersionSchema, Sha256Schema, VersionSchema } from '../contracts'
-import { AgeAssuranceDecisionSchema } from '../family-identity'
+import { AgeAssuranceDecisionSchema, FamilyPageRequestSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 
 export const ASSURANCE_PURPOSES = [
@@ -138,6 +138,27 @@ export const AssurancePolicyDocumentSchema = z
   .readonly()
 export type AssurancePolicyDocument = z.infer<typeof AssurancePolicyDocumentSchema>
 
+export const AssurancePolicyFilterSchema = FamilyPageRequestSchema.extend({
+  purpose: AssurancePurposeSchema.optional(),
+  subjectKind: z.enum(['account', 'profile']).optional(),
+  state: z.enum(['draft', 'published', 'withdrawn']).optional(),
+}).readonly()
+export type AssurancePolicyFilter = z.infer<typeof AssurancePolicyFilterSchema>
+export const AssurancePolicyPageSchema = z
+  .strictObject({
+    policies: z.array(AssurancePolicyDocumentSchema).max(100).readonly(),
+    nextCursor: IdentityUuidSchema.nullable(),
+  })
+  .readonly()
+export type AssurancePolicyPage = z.infer<typeof AssurancePolicyPageSchema>
+export const AssurancePolicyInspectionSchema = z
+  .strictObject({
+    document: AssurancePolicyDocumentSchema,
+    currentPolicyId: IdentityUuidSchema.nullable(),
+  })
+  .readonly()
+export type AssurancePolicyInspection = z.infer<typeof AssurancePolicyInspectionSchema>
+
 export const PublishAssurancePolicyCommandSchema = z
   .strictObject({
     requestId: IdentityUuidSchema,
@@ -196,6 +217,13 @@ export const RevokeAgeAssessmentCommandSchema = z
   })
   .readonly()
 export type RevokeAgeAssessmentCommand = z.infer<typeof RevokeAgeAssessmentCommandSchema>
+
+export const AgeQualificationSelectionSchema = z
+  .strictObject({
+    subject: AssuranceSubjectSchema,
+    purpose: AssurancePurposeSchema,
+  })
+  .readonly()
 
 /** Qualification of age only: never grants guardianship, consent, a session or a paid resource. */
 export const AssuranceQualificationSchema = z

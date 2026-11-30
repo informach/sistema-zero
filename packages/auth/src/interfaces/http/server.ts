@@ -12,6 +12,7 @@ import type { ResendInviteService } from '../../application/admin/resend-invite/
 import type { SearchProfilesService } from '../../application/admin/search-profiles/search-profiles.service'
 import type { SetUserPasswordService } from '../../application/admin/set-password/set-user-password.service'
 import type { UpdateUserService } from '../../application/admin/update-user/update-user.service'
+import type { AssuranceService } from '../../application/assurance/assurance.service'
 import type { BrowserSessionService } from '../../application/browser/browser-session.service'
 import type { ConsentService } from '../../application/consents/consent.service'
 import type { ConsentPolicyService } from '../../application/consents/consent-policy.service'
@@ -51,6 +52,7 @@ import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
 import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
+import { ageQualificationRoutes, assuranceAdminRoutes } from './routes/assurance.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
 import { consentPoliciesRoutes } from './routes/consent-policies.routes'
@@ -68,6 +70,7 @@ import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  assurance?: AssuranceService
   consentPolicies?: ConsentPolicyService
   consents?: ConsentService
   readGuardianAuthorization?: ReadGuardianAuthorizationService
@@ -181,6 +184,20 @@ export function createServer(deps: HttpDeps) {
   if (deps.desktopSessions)
     app.use(desktopRoutes({ service: deps.desktopSessions, tokenIssuer: deps.tokenIssuer }))
   if (deps.browserSessions) app.use(browserRoutes(deps.browserSessions))
+  if (deps.assurance) {
+    app.use(
+      assuranceAdminRoutes({
+        service: deps.assurance,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    app.use(
+      ageQualificationRoutes({
+        service: deps.assurance,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  }
   return app
     .use(
       deps.studyAccess

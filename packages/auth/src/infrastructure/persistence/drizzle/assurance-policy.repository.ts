@@ -1,6 +1,10 @@
 import {
   type AssurancePolicyDocument,
   AssurancePolicyDocumentSchema,
+  type AssurancePolicyFilter,
+  AssurancePolicyFilterSchema,
+  AssurancePolicyInspectionSchema,
+  AssurancePolicyPageSchema,
   AssurancePolicyPublicationReceiptSchema,
   type CreateAssurancePolicyCommand,
   CreateAssurancePolicyCommandSchema,
@@ -12,7 +16,7 @@ import {
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import { and, asc, eq, gt, inArray, sql } from 'drizzle-orm'
 import {
   AssurancePolicyCommandError,
   assurancePolicyHash,
@@ -63,18 +67,49 @@ export async function readAssurancePolicyDocument(
     .where(eq(assurancePolicies.id, policyId))
     .limit(1)
   if (!row) return null
+  return (await readAssuranceDocuments(db, [row]))[0] ?? null
+}
+
+async function readAssuranceDocuments(db: ReadDb, rows: (typeof assurancePolicies.$inferSelect)[]) {
+  if (!rows.length) return []
   const methods = await db
-    .select({ id: assurancePolicyMethods.id, kind: assurancePolicyMethods.kind })
+    .select()
     .from(assurancePolicyMethods)
-    .where(eq(assurancePolicyMethods.policyId, row.id))
+    .where(
+      inArray(
+        assurancePolicyMethods.policyId,
+        rows.map((row) => row.id),
+      ),
+    )
     .orderBy(asc(assurancePolicyMethods.kind))
-  const [review] = row.publicationRef
+  const reviewIds = rows.flatMap((row) => (row.publicationRef ? [row.publicationRef] : []))
+  const reviews = reviewIds.length
     ? await db
         .select()
         .from(assurancePolicyReviews)
-        .where(eq(assurancePolicyReviews.id, row.publicationRef))
-        .limit(1)
+        .where(inArray(assurancePolicyReviews.id, reviewIds))
     : []
+  const reviewById = new Map(reviews.map((review) => [review.id, review]))
+  const methodsByPolicy = new Map<string, AssurancePolicyDocument['methods'][number][]>()
+  for (const method of methods) {
+    const list = methodsByPolicy.get(method.policyId) ?? []
+    list.push({ id: method.id, kind: method.kind })
+    methodsByPolicy.set(method.policyId, list)
+  }
+  return rows.map((row) =>
+    assembleDocument(
+      row,
+      methodsByPolicy.get(row.id) ?? [],
+      row.publicationRef ? reviewById.get(row.publicationRef) : undefined,
+    ),
+  )
+}
+
+function assembleDocument(
+  row: typeof assurancePolicies.$inferSelect,
+  methods: AssurancePolicyDocument['methods'][number][],
+  review: typeof assurancePolicyReviews.$inferSelect | undefined,
+) {
   const checked = AssurancePolicyDocumentSchema.safeParse({
     id: row.id,
     purpose: row.purpose,
@@ -391,6 +426,66 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
         const document = await readAssurancePolicyDocument(tx, policyId)
         if (!document) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
         return document
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  async review(actorInput: string, policyInput: string) {
+    const actor = IdentityUuidSchema.parse(actorInput),
+      policyId = IdentityUuidSchema.parse(policyInput)
+    return this.db.transaction(
+      async (tx) => {
+        await requireCurrentAssuranceAdmin(tx, actor)
+        const document = await readAssurancePolicyDocument(tx, policyId)
+        if (!document) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
+        const [current] = await tx
+          .select({ id: assurancePolicies.id })
+          .from(assurancePolicies)
+          .where(
+            and(
+              eq(assurancePolicies.purpose, document.purpose),
+              eq(assurancePolicies.subjectKind, document.subjectKind),
+              eq(assurancePolicies.state, 'published'),
+            ),
+          )
+          .limit(1)
+        return AssurancePolicyInspectionSchema.parse({
+          document,
+          currentPolicyId: current?.id ?? null,
+        })
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  async list(actorInput: string, input: AssurancePolicyFilter) {
+    const actor = IdentityUuidSchema.parse(actorInput),
+      filter = AssurancePolicyFilterSchema.parse(input)
+    return this.db.transaction(
+      async (tx) => {
+        await requireCurrentAssuranceAdmin(tx, actor)
+        const rows = await tx
+          .select()
+          .from(assurancePolicies)
+          .where(
+            and(
+              filter.purpose ? eq(assurancePolicies.purpose, filter.purpose) : undefined,
+              filter.subjectKind
+                ? eq(assurancePolicies.subjectKind, filter.subjectKind)
+                : undefined,
+              filter.state ? eq(assurancePolicies.state, filter.state) : undefined,
+              filter.after ? gt(assurancePolicies.id, filter.after) : undefined,
+            ),
+          )
+          .orderBy(asc(assurancePolicies.id))
+          .limit(filter.limit + 1)
+        const selected = rows.slice(0, filter.limit),
+          documents = await readAssuranceDocuments(tx, selected)
+        return AssurancePolicyPageSchema.parse({
+          policies: documents,
+          nextCursor: rows.length > filter.limit ? (selected.at(-1)?.id ?? null) : null,
+        })
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )

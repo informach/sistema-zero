@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Aferição etária — P1-02 (30/11/2026)
+
+`assurance-routes.ts` expõe sete rotas administrativas exatas de políticas e
+avaliações humanas, com JWT/TEAM_ADMIN_ROLES/status ativo, token internoAuth,
+limite por principal, mutação auditada e32KiB. O Auth revalida o operador atual.
+`/auth/internal/age-qualification` NÃO é publicada na borda. Sem curinga de
+edição/exclusão e sem acesso Kids. Gateway29/586 aprovado; backend tem DI real.
+Interface, consumidores e política operacional continuam pendentes; não é liberação familiar.
+
 ## Autoedição no estudo — P1-02 (30/11/2026)
 
 GET/PATCH exatos `/auth/kids/profile/details` usam JWT ativo, Bearer passthrough,

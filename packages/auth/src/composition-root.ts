@@ -11,6 +11,7 @@ import { ResendInviteService } from './application/admin/resend-invite/resend-in
 import { SearchProfilesService } from './application/admin/search-profiles/search-profiles.service'
 import { SetUserPasswordService } from './application/admin/set-password/set-user-password.service'
 import { UpdateUserService } from './application/admin/update-user/update-user.service'
+import { AssuranceService } from './application/assurance/assurance.service'
 import { BrowserSessionService } from './application/browser/browser-session.service'
 import { ConsentService } from './application/consents/consent.service'
 import { ConsentPolicyService } from './application/consents/consent-policy.service'
@@ -68,6 +69,8 @@ import {
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
+import { DrizzleAgeAssessmentRepository } from './infrastructure/persistence/drizzle/age-assessment.repository'
+import { DrizzleAssurancePolicyRepository } from './infrastructure/persistence/drizzle/assurance-policy.repository'
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
 import { DrizzleConsentRepository } from './infrastructure/persistence/drizzle/consent.repository'
@@ -417,6 +420,18 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    assurance: new AssuranceService(
+      new DrizzleAssurancePolicyRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+      new DrizzleAgeAssessmentRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
     consentPolicies: new ConsentPolicyService(
       new DrizzleConsentPolicyRepository(
         db,
