@@ -1,3 +1,4 @@
+import { createAsset } from './index'
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
@@ -148,4 +149,14 @@ test('o teto do arquivo é conferido antes da interpretação', async () => {
     ok: false,
     reason: 'too-large',
   })
+})
+
+
+test('escritor devolve a admissão canônica usada para nome e impressão da reserva', async () => {
+  const root = createAsset({ kind: 'pixel-sprite', name: 'Meu desenho', frameSize: 16 })
+  const encoded = await writePintaLessonDocument(root, [])
+  if (!encoded.ok) throw Error(encoded.reason)
+  expect(encoded.document.root.name).toBe('meu-desenho')
+  expect(encoded.document).toEqual(await readPintaLessonDocument(encoded.json))
+  expect(JSON.parse(encoded.json).gallery.assets[0].name).toBe(root.name)
 })

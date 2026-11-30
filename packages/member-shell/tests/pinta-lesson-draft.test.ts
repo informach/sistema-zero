@@ -48,8 +48,8 @@ async function fixture() {
     revision,
     formatVersion: 8 as const,
     bytes: bytes.length,
-    name: root.name,
-    kind: root.kind,
+    name: file.document.root.name,
+    kind: file.document.root.kind,
     contentFingerprint,
   }
   const stage = creationStorageKey(user.id, 'lesson-pinta', blockId, revision)
@@ -220,6 +220,8 @@ test('documento simples conserva metadados e impressão entre duas leituras comp
   const again = await readPintaLessonDocument(f.json)
   expect(again.ok).toBe(true)
   if (!again.ok) throw Error(again.reason)
-  expect({ name: again.root.name, kind: again.root.kind }).toEqual({ name: f.root.name, kind: f.root.kind })
+  expect({ name: again.root.name, kind: again.root.kind }).toEqual({ name: f.ticket.name, kind: f.ticket.kind })
+  expect(f.root.name).toBe('Meu desenho')
+  expect(f.ticket.name).toBe('meu-desenho')
   expect(await pintaLessonDocumentFingerprint(again)).toBe(f.ticket.contentFingerprint)
 })

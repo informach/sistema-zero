@@ -83,7 +83,7 @@ export async function readPintaLessonDocument(json: string): Promise<PintaLesson
 export async function writePintaLessonDocument(
   root: PintaWorkshopAsset,
   catalog: readonly PintaWorkshopAsset[],
-): Promise<{ ok: true; json: string } | Refused> {
+): Promise<{ ok: true; json: string; document: Extract<PintaLessonDocumentRead, { ok: true }> } | Refused> {
   if (!validRootId(root.id) || new Set(catalog.map((asset) => asset.id)).size !== catalog.length)
     return refuse('invalid')
   const bundle = await workshopAssetBundleToJson(root, catalog)
@@ -96,7 +96,7 @@ export async function writePintaLessonDocument(
     gallery: JSON.parse(bundle.json),
   })
   const admitted = await readPintaLessonDocument(json)
-  return admitted.ok ? { ok: true, json } : admitted
+  return admitted.ok ? { ok: true, json, document: admitted } : admitted
 }
 
 export { pintaLessonDocumentFingerprint } from './lessonFingerprint'

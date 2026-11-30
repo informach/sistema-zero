@@ -21,7 +21,6 @@ const Actor = t.Object(
 )
 export function pintaLessonDraftRoutes(deps: CreationsRoutesDeps) {
   const route = new Elysia({ name: 'pinta-lesson-draft', prefix: '/members' })
-  if (!deps.pintaLessonSeal) return route
   const select = (audience: 'kids' | 'adult' = 'kids') => {
     const service = deps.pintaLessonSeal?.[audience]
     if (!service) throw new ForbiddenError('Biblioteca indisponível.')

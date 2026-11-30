@@ -203,7 +203,7 @@ export function pintaDraftProducer(
         throw new Error('O desenho aberto mudou. Abra a aula de novo antes de guardar na conta.')
       const encoded = await writePintaLessonDocument(document.root, document.assets)
       if (!encoded.ok) throw new Error('Não consegui conferir o desenho e todas as suas peças.')
-      const fingerprint = await pintaLessonDocumentFingerprint(document)
+      const fingerprint = await pintaLessonDocumentFingerprint(encoded.document)
       if (!fingerprint) throw new Error('Não consegui confirmar o conteúdo do desenho.')
       const current = await deps.store.lessonDocument.capture()
       if (current?.rootId !== deps.rootId)
@@ -211,8 +211,8 @@ export function pintaDraftProducer(
       onFingerprint?.(fingerprint)
       return {
         documentJson: encoded.json,
-        name: document.root.name,
-        kind: document.root.kind,
+        name: encoded.document.root.name,
+        kind: encoded.document.root.kind,
         updatedAt: Math.max(...document.assets.map((asset) => asset.updatedAt)),
         fingerprint,
         formatVersion: 8,
