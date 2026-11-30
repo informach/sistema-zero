@@ -1,4 +1,7 @@
-import { type PintaLessonModel, PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  type PintaLessonModel,
+  PintaLessonModelSchema,
+} from '@sistemazero/core/learning/pinta-lesson-model'
 import type { EditableStudioProject } from '@sistemazero/studio'
 import { type BlockForm, buildContent } from './lesson-block-form'
 import type { LessonFormBuffer } from './lesson-form-buffer'

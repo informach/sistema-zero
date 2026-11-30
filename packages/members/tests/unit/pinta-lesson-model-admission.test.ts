@@ -4,8 +4,8 @@ import {
   type PintaLessonModel,
   pintaLessonModelKey,
 } from '@sistemazero/core/learning/pinta-lesson-model'
-import { assertPintaModelReferences } from '../../src/domain/learning/pinta-lesson-model'
 import { canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
+import { assertPintaModelReferences } from '../../src/domain/learning/pinta-lesson-model'
 
 const model: PintaLessonModel = {
   kind: 'pinta-lesson-model',
@@ -69,10 +69,29 @@ test('referência futura só pode ser preservada inteira; metadado novo ou trunc
   ).toThrow('Confirme o arquivo completo')
 })
 
-test('publicação conserva a referência completa e recusa modelo futuro ou incompleto sem reinterpretar como seed',()=>{
-  const content=canonicalizeBlockContent({kind:'pinta',initialAsset:model,chain:'  mapa  ',allowTools:['pencil']})
-  expect(content).toEqual({kind:'pinta',initialAsset:model,chain:'mapa',allowTools:['pencil']})
-  expect(()=>canonicalizeBlockContent({kind:'pinta',initialAsset:{...model,version:2}})).toThrow('referência original')
-  expect(()=>canonicalizeBlockContent({kind:'pinta',initialAsset:{...model,storageRef:'r2priv:admin/course-publication/outro/document.gz'}})).toThrow('referência original')
-  expect(()=>canonicalizeBlockContent({kind:'pinta',initialAsset:null})).toThrow('guarde o desenho completo')
+test('publicação conserva a referência completa e recusa modelo futuro ou incompleto sem reinterpretar como seed', () => {
+  const content = canonicalizeBlockContent({
+    kind: 'pinta',
+    initialAsset: model,
+    chain: '  mapa  ',
+    allowTools: ['pencil'],
+  })
+  expect(content).toEqual({
+    kind: 'pinta',
+    initialAsset: model,
+    chain: 'mapa',
+    allowTools: ['pencil'],
+  })
+  expect(() =>
+    canonicalizeBlockContent({ kind: 'pinta', initialAsset: { ...model, version: 2 } }),
+  ).toThrow('referência original')
+  expect(() =>
+    canonicalizeBlockContent({
+      kind: 'pinta',
+      initialAsset: { ...model, storageRef: 'r2priv:admin/course-publication/outro/document.gz' },
+    }),
+  ).toThrow('referência original')
+  expect(() => canonicalizeBlockContent({ kind: 'pinta', initialAsset: null })).toThrow(
+    'guarde o desenho completo',
+  )
 })
