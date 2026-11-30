@@ -37,26 +37,31 @@ function fixture(
   const commands: EditLearnerProfileDetailsCommand[] = [],
     reads: string[] = [],
     done = mock(() => {})
-  let current = options.details ?? initial,
-    readFailure = options.failRead
-  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-    expect(String(input)).toBe('/api/study/profile')
-    if (init?.method !== 'PATCH') {
-      reads.push(String(input))
-      return Response.json(current, { status: readFailure ? 503 : 200 })
-    }
-    const command: EditLearnerProfileDetailsCommand = JSON.parse(String(init.body))
-    commands.push(command)
-    if (options.failFirstPatch && commands.length === 1)
-      throw new TypeError('conexão perdida depois de salvar')
-    if (options.conflict)
-      return Response.json({ error: { code: 'PROFILE_DETAILS_VERSION_CONFLICT' } }, { status: 409 })
-    return Response.json({
-      requestId: command.requestId,
-      profileId,
-      detailsVersion: command.expectedDetailsVersion + 1,
-    })
-  }) as typeof fetch
+  let current: unknown = options.details ?? initial
+  let readFailure = options.failRead
+  globalThis.fetch = new Proxy(originalFetch, {
+    async apply(_target, _receiver, [input, init]: Parameters<typeof originalFetch>) {
+      expect(String(input)).toBe('/api/study/profile')
+      if (init?.method !== 'PATCH') {
+        reads.push(String(input))
+        return Response.json(current, { status: readFailure ? 503 : 200 })
+      }
+      const command: EditLearnerProfileDetailsCommand = JSON.parse(String(init.body))
+      commands.push(command)
+      if (options.failFirstPatch && commands.length === 1)
+        throw new TypeError('conexão perdida depois de salvar')
+      if (options.conflict)
+        return Response.json(
+          { error: { code: 'PROFILE_DETAILS_VERSION_CONFLICT' } },
+          { status: 409 },
+        )
+      return Response.json({
+        requestId: command.requestId,
+        profileId,
+        detailsVersion: command.expectedDetailsVersion + 1,
+      })
+    },
+  })
   const mounted = render(<LearnerProfileForm profileId={profileId} onDone={done} />)
   return {
     commands,
@@ -170,14 +175,17 @@ test.each([
 test('resposta obsoleta depois da troca de perfil não preenche o formulário novo', async () => {
   const pending = Promise.withResolvers<Response>()
   let calls = 0
-  globalThis.fetch = (async () =>
-    ++calls === 1
-      ? pending.promise
-      : Response.json({
-          ...initial,
-          profileId: otherId,
-          publicNickname: 'Outro Criador',
-        })) as typeof fetch
+  globalThis.fetch = new Proxy(originalFetch, {
+    async apply() {
+      return ++calls === 1
+        ? pending.promise
+        : Response.json({
+            ...initial,
+            profileId: otherId,
+            publicNickname: 'Outro Criador',
+          })
+    },
+  })
   const mounted = render(<LearnerProfileForm profileId={profileId} onDone={() => {}} />)
   mounted.rerender(<LearnerProfileForm profileId={otherId} onDone={() => {}} />)
   expect((await nickname()).value).toBe('Outro Criador')
