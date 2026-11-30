@@ -211,6 +211,27 @@
       "when": 1796032425790,
       "tag": "0029_accepted_purchase_invoice_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796034536380,
+      "tag": "0030_accepted_purchase_buyer",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796034576666,
+      "tag": "0031_accepted_purchase_buyer_immutable",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796035023946,
+      "tag": "0032_accepted_purchase_cycle_coupon",
+      "breakpoints": true
     }
   ]
 }

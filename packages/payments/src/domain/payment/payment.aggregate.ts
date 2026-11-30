@@ -36,6 +36,7 @@ import {
   readPlanChangeCredit,
   readPlanChangeCreditHistory,
 } from './plan-change-credit'
+import { readPurchaseContractReference } from './purchase-contract-reference'
 import {
   assertRefundMetadataNotSupplied,
   type RefundOperation,
@@ -400,6 +401,11 @@ export class PaymentAggregate extends AggregateRoot<string> {
     this.recordPaid(input.paidAt)
   }
 
+  private purchaseContractEventReference() {
+    const reference = readPurchaseContractReference(this.state.metadata)
+    return reference ? { purchaseContract: reference } : {}
+  }
+
   private recordPaid(paidAt?: Date): void {
     // Defesa em profundidade: um `Date` inválido (timestamp garbage do provedor)
     // faria `toISOString()` abaixo lançar e travaria a confirmação. Cai para "agora".
@@ -412,6 +418,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
         paidAt: this.state.paidAt.toISOString(),
         subscriptionId: this.state.subscriptionId,
         ...(this.state.cycleAccess ? { cycleAccess: structuredClone(this.state.cycleAccess) } : {}),
+        ...this.purchaseContractEventReference(),
       }),
     )
   }
@@ -470,6 +477,7 @@ export class PaymentAggregate extends AggregateRoot<string> {
         subscriptionId: this.state.subscriptionId,
         paidAt: this.state.paidAt.toISOString(),
         cycleAccess: structuredClone(access),
+        ...this.purchaseContractEventReference(),
       }),
     )
   }

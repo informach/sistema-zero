@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import type { FunnelRepo, Lead } from '../db/repo'
 import type { GatewayClient, RegisterBuyerInput } from '../lib/gateway-client'
+import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
 
 /**
  * Pós-pagamento: garante o lead PAGO como comprador (usuário) no IdP
@@ -40,7 +41,21 @@ export class FulfillmentRetryError extends Error {
  */
 export async function fulfillPaidLead(lead: Lead, deps: FulfillmentDeps): Promise<void> {
   if (!lead.paidAt) return
-  if (lead.buyerRegisteredAt) return
+  const context = lead.paymentId ? await deps.repo.paymentContext(lead.paymentId) : null
+  const snapshot = parsePurchasedOfferSnapshot(context?.offerSnapshot)
+  if (context?.offerSnapshot != null && !snapshot) throw new FulfillmentRetryError(502)
+  if (snapshot?.version === 2 && !context?.email) throw new FulfillmentRetryError(502)
+  // A confirmed source keeps its own payer even when another tab edits the lead.
+  // New contracts recheck the IdP instead of inheriting a different purchase's cache.
+  if (lead.buyerRegisteredAt && snapshot?.version !== 2) return
+  if (context?.email)
+    lead = {
+      ...lead,
+      email: context.email,
+      nome: context.nome,
+      telefone: context.telefone,
+      document: context.document,
+    }
   if (!lead.email) return
 
   const { firstName, lastName } = splitName(lead.nome)

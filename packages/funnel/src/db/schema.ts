@@ -162,10 +162,15 @@ export const acceptedPurchaseContracts = funil.table(
     capturedAt: timestamp('captured_at', { withTimezone: true }).notNull().defaultNow(),
     paymentId: text('payment_id'),
     subscriptionId: text('subscription_id'),
+    buyerAccountId: uuid('buyer_account_id'),
+    buyerRegisteredAt: timestamp('buyer_registered_at', { withTimezone: true }),
+    buyerIsNew: boolean('buyer_is_new'),
+    membersGrantedAt: timestamp('members_granted_at', { withTimezone: true }),
   },
   (t) => [
     uniqueIndex('accepted_purchase_idempotency_uq').on(t.idempotencyKey),
     index('accepted_purchase_lead_idx').on(t.leadId),
+    index('accepted_purchase_buyer_idx').on(t.buyerAccountId),
     uniqueIndex('accepted_purchase_payment_uq')
       .on(t.paymentId)
       .where(sql`${t.paymentId} is not null`),
@@ -190,6 +195,15 @@ export const acceptedPurchaseContracts = funil.table(
       sql`(${t.paymentId} is null or length(${t.paymentId}) between 1 and 100) and (${t.subscriptionId} is null or (${t.kind}='subscription' and length(${t.subscriptionId}) between 1 and 100))`,
     ),
     check('accepted_purchase_time', sql`isfinite(${t.capturedAt})`),
+    check(
+      'accepted_purchase_buyer',
+      sql`(
+      (${t.buyerAccountId} is null and ${t.buyerRegisteredAt} is null and ${t.buyerIsNew} is null and ${t.membersGrantedAt} is null)
+      or (${t.buyerAccountId} is not null and ${t.buyerRegisteredAt} is not null and isfinite(${t.buyerRegisteredAt})
+        and ${t.buyerIsNew} is not null and ${t.paymentId} is not null
+        and (${t.membersGrantedAt} is null or isfinite(${t.membersGrantedAt})))
+    ) is true`,
+    ),
   ],
 )
 

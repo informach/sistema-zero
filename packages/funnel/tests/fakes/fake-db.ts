@@ -93,6 +93,23 @@ export function createFakeRepo(): FakeRepoState {
   }
 
   const repo: FunnelRepo = {
+    async bindAcceptedPurchaseBuyer(input) {
+      const stored = acceptedPurchases.get(input.id)
+      if (!stored?.paymentId || (stored.buyer && stored.buyer.accountId !== input.accountId))
+        throw new AcceptedPurchaseConflictError()
+      stored.buyer ??= {
+        accountId: input.accountId,
+        created: input.created,
+        registeredAt: new Date(),
+      }
+      return structuredClone(stored)
+    },
+    async markAcceptedPurchaseGranted(input) {
+      const stored = acceptedPurchases.get(input.id)
+      if (!stored || stored.buyer?.accountId !== input.accountId)
+        throw new AcceptedPurchaseConflictError()
+      stored.membersGrantedAt ??= new Date()
+    },
     async reserveAcceptedPurchase(input) {
       const captured = await captureAcceptedPurchase(input),
         stored = acceptedPurchases.get(captured.id)
@@ -114,6 +131,8 @@ export function createFakeRepo(): FakeRepoState {
         capturedAt: new Date(),
         paymentId: null,
         subscriptionId: null,
+        buyer: null,
+        membersGrantedAt: null,
       }
       acceptedPurchases.set(row.id, row)
       return structuredClone(row)
@@ -166,9 +185,54 @@ export function createFakeRepo(): FakeRepoState {
         }
         throw error
       }
+      const mirror = leads.get(row.leadId)
+      if (leadBefore?.paidAt && mirror) {
+        if (checked.paymentId !== undefined && leadBefore.paymentId !== checked.paymentId)
+          mirror.paymentId = leadBefore.paymentId
+        if (
+          checked.subscriptionId !== undefined &&
+          leadBefore.subscriptionId !== checked.subscriptionId
+        ) {
+          mirror.subscriptionId = leadBefore.subscriptionId
+          mirror.subscriptionIntervalMonths = leadBefore.subscriptionIntervalMonths
+        }
+      }
       row.paymentId = checked.paymentId ?? row.paymentId
       row.subscriptionId = checked.subscriptionId ?? row.subscriptionId
       return structuredClone(row)
+    },
+    async recordAcceptedCyclePayment(input) {
+      const stored = acceptedPurchases.get(input.id)
+      if (
+        !stored ||
+        stored.leadId !== input.leadId ||
+        stored.kind !== 'subscription' ||
+        stored.subscriptionId !== input.subscriptionId ||
+        stored.paymentId === null
+      )
+        throw new AcceptedPurchaseConflictError()
+      const context = stored.context,
+        previous = payments.get(input.paymentId)
+      if (
+        previous &&
+        (previous.leadId !== stored.leadId ||
+          (previous.offerSnapshot !== null &&
+            JSON.stringify(previous.offerSnapshot) !== JSON.stringify(context.offerSnapshot)))
+      )
+        throw new AcceptedPurchaseConflictError()
+      if (!previous)
+        payments.set(input.paymentId, {
+          leadId: stored.leadId,
+          couponCode:
+            input.paymentId === stored.paymentId ? context.offerSnapshot.couponCode : null,
+          offerRef: context.offerRef,
+          nome: context.nome ?? null,
+          email: context.email ?? null,
+          telefone: context.telefone ?? null,
+          document: context.document ?? null,
+          accessPeriodMonths: context.accessPeriodMonths ?? null,
+          offerSnapshot: structuredClone(context.offerSnapshot),
+        })
     },
     async createLead(funnel = null, attribution = null, quizDefinitionId = null) {
       const id = `00000000-0000-4000-8000-${String(++seq).padStart(12, '0')}`

@@ -11,6 +11,8 @@ export {
 export { OFFER_MAX_EXTRA_PROFILES } from './limits'
 export type { PurchasedAccessPolicy } from './purchase-access-policy'
 export { PurchasedAccessPolicySchema } from './purchase-access-policy'
+export type { PurchaseContractReference } from './purchase-contract-reference'
+export { PurchaseContractReferenceSchema } from './purchase-contract-reference'
 
 /**
  * Perfis extras por conta pela tela Planos (lote 15, regra adotada 32), o teto da vaga da origem

@@ -36,6 +36,8 @@ export interface StoredAcceptedPurchase extends AcceptedPurchaseReservation {
   capturedAt: Date
   paymentId: string | null
   subscriptionId: string | null
+  buyer: { accountId: string; created: boolean; registeredAt: Date } | null
+  membersGrantedAt: Date | null
 }
 const financialReference = z
   .string()
@@ -72,6 +74,12 @@ export function checkAcceptedPurchaseSource(input: unknown, stored: StoredAccept
   return source
 }
 export interface AcceptedPurchasesPort {
+  bindAcceptedPurchaseBuyer(input: {
+    id: string
+    accountId: string
+    created: boolean
+  }): Promise<StoredAcceptedPurchase>
+  markAcceptedPurchaseGranted(input: { id: string; accountId: string }): Promise<void>
   reserveAcceptedPurchase(input: AcceptedPurchaseReservation): Promise<StoredAcceptedPurchase>
   acceptedPurchase(id: string): Promise<StoredAcceptedPurchase | null>
   acceptedPurchaseForSubscription(subscriptionId: string): Promise<StoredAcceptedPurchase | null>
@@ -81,6 +89,13 @@ export interface AcceptedPurchasesPort {
     paymentId?: string
     subscriptionId?: string
   }): Promise<StoredAcceptedPurchase>
+  /** Only after the caller verifies a financial notice for this exact subscription. */
+  recordAcceptedCyclePayment(input: {
+    id: string
+    leadId: string
+    paymentId: string
+    subscriptionId: string
+  }): Promise<void>
 }
 
 const reservationSchema = z.strictObject({

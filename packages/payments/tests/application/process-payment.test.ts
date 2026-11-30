@@ -68,6 +68,23 @@ describe('ProcessPaymentService (Pix)', () => {
     expect(gateway.createdCount).toBe(0)
     expect(repo.byId.size).toBe(0)
   })
+  test('contrato de compra malformado é rejeitado antes de criar cobrança', async () => {
+    for (const metadata of [
+      { purchaseContractId: '11111111-1111-8111-8111-111111111111' },
+      { purchaseContractHash: 'a'.repeat(64) },
+      { purchaseContractId: 'invalid', purchaseContractHash: 'a'.repeat(64) },
+      {
+        purchaseContractId: '11111111-1111-8111-8111-111111111111',
+        purchaseContractHash: 'invalid',
+      },
+    ]) {
+      expect(
+        await service.execute({ ...baseCommand, metadata }).catch((error) => error),
+      ).toBeInstanceOf(ValidationError)
+      expect(gateway.createdCount).toBe(0)
+      expect(repo.byId.size).toBe(0)
+    }
+  })
   test('sinaliza rejeição sem cobrança apenas antes dos efeitos externos', async () => {
     const before = await service
       .execute({ ...baseCommand, method: 'CREDIT_CARD' })

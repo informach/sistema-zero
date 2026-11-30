@@ -35,7 +35,7 @@ O relatório operacional é somente leitura, com conexões explícitas por propr
 - Drizzle: nova geração sem diferenças e hashes preservados; journals e snapshots conferidos em Multiplayer, Members, Hub e Funil. Migrações geradas não foram editadas manualmente; guards estão em migrations customizadas próprias. Histórico Members exercitado até 0185; Funil até 0029.
 - Biome verificou os 79 arquivos TypeScript/TSX próprios, sem erros ou avisos após formatação. `git diff --check` limpo.
 
-Recibos detalhados estão em `.cache/mp12-*-final.log`, `mp12-members-types-ci-budget.log`, `mp12-funnel-types-verified.log` e `mp12-members-regression-first.log`. O SHA do checkpoint é registrado depois do commit.
+Código do checkpoint: `d35e2c236`. Recibos detalhados estão em `.cache/mp12-*-final.log`, `mp12-members-types-ci-budget.log`, `mp12-funnel-types-verified.log` e `mp12-members-regression-first.log`.
 
 ## Próximos contratos e limites
 

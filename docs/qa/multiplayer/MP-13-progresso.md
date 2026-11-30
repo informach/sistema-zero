@@ -1,0 +1,42 @@
+# MP-13: recuperação financeira e comprador da compra
+
+Data: 30/11/2026. Estado: **em andamento**. Este checkpoint trata correlação, entrega e propriedade da compra. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
+
+## Implementado e revisado
+
+- A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. O consumidor confere o dono financeiro contra `FUNNEL_CONSUMER_ID`, além da autenticação do webhook.
+- Um aviso recupera a resposta de criação perdida usando o contrato salvo antes do RPC. ID, hash, tipo e fonte precisam corresponder. Referência ausente continua sendo legado; nula, inválida ou futura não vira legado.
+- O comprador é resolvido no Auth com o contato congelado e vinculado uma única vez ao contrato. Há recibo de concessão por compra. Guards SQL impedem trocar conta, evidência de registro ou recibo. Os dados atuais do lead não decidem a renovação.
+- Cada ciclo ganha fatura vinculada ao contrato original, sem substituir primeiro pagamento ou ponteiros de outra compra já paga. A assinatura exige período confirmado na fonte, sem calcular cobertura pelo relógio do consumidor.
+- Falha no Members conserva comprador e contrato e permite reentrega. Os passos pós-concessão existentes precedem o recibo. O espelho do lead e as mensagens não decidem a propriedade.
+- A confirmação síncrona usa o contato congelado. O pós-pagamento usa `paidPaymentId` quando o ponteiro de checkout já aponta para uma cobrança pendente.
+- O cupom é contabilizado só na cobrança inicial. A fatura de renovação mantém o contrato original, com `couponCode` próprio nulo. O guard SQL distingue os casos.
+
+Migrations do Funil: `0030_accepted_purchase_buyer` gerada, `0031_accepted_purchase_buyer_immutable` e `0032_accepted_purchase_cycle_coupon` customizadas. Migrations anteriores não foram reescritas. Nenhuma foi aplicada a staging ou produção.
+
+## Evidência local
+
+- Regressão Funil e Payments: **1.442 passaram, 25 pulados, zero falhas**, 228.960 asserções, 122 arquivos.
+- PostgreSQL real do Funil: **sete passaram, zero falhas**, 52 asserções. Concorrência do comprador, negativas por SQL direto, recibo imutável, ciclos, primeiro pagamento e cupom apenas inicial.
+- PostgreSQL real de Payments: **17 passaram, zero falhas**, 76 asserções. Pagamento e referência na outbox na mesma transação, rollback com falha injetada e retenção de eventos não commitados. O runner configurou `TEST_DATABASE_URL` só no processo filho, para banco descartável verificado.
+- Recuperação e registro direcionados: **19 passaram, zero falhas**, 88 asserções. Foram reproduzidos antes da correção: referência ausente no evento, metadata inválida aceita, contato editado usado e cobrança pendente usada no pós-pagamento. Falha injetada após o recibo também confirmou que a reentrega conclui o espelho sem repetir a concessão avulsa.
+- Typechecks completos Core e Payments passaram. Astro verificou 479 arquivos: **zero erros, zero avisos e 12 hints**. Build do funil concluído. Geração Drizzle sem diferenças, hashes preservados e journals/snapshots válidos em Multiplayer, Members, Hub e Funil.
+
+As fontes são controladas e os dados são sintéticos. Não houve homologação Efí. Recibos em `.cache/mp13-*.log`.
+
+Biome: 23 arquivos próprios limpos, sem avisos ou erros. `git diff --check` limpo. A integração na raiz compartilhada continua dependente do alinhamento Hub descrito em MP-11.
+
+## Próxima parte obrigatória
+
+1. **Período inicial na fonte.** A criação síncrona antiga pode emitir a primeira cobrança paga sem `cycleAccess`. O consumidor novo recusa inventar esse período. Payments precisa completar a prova usando a cobrança original e o histórico da assinatura, sem segundo `payment.paid` ou deslocamento pelo pagamento tardio. Testar primeira cobrança promocional, reconciliação e notificação perdida.
+2. **Versão financeira por fonte.** Fence própria e snapshot completo durável na mesma transação dos fatos relevantes. A versão do pai não basta. Um filho PAID sem confirmação no ledger do pai não prova ciclo concluído. Estorno de ciclo precisa gerar nova versão da fonte pai.
+3. **Semântica.** `renewal-stopped` preserva cobertura paga, inclusive por cliente, Admin e troca de plano. `access-revoked` usa instante efetivo explícito. O endpoint legado `members/webhooks/subscription` corta imediatamente, mas o funil atual não encaminha automaticamente `subscription.canceled` para ele. Não inferir defeito publicado nem usá-lo como cancelamento normal V2.
+4. **Inbox e projeção.** Evento, versão, hash, cobertura completa, resultado obsoleto/aplicado, projeção e outbox na mesma transação. Zero intervalos exige uma cabeça de versão persistida: procurar só a maior versão dos intervalos ressuscitaria a cobertura antiga. Mesmo evento/versão com conteúdo diferente deve falhar.
+5. **Fontes independentes.** Compras, concessões manuais e licenças mantêm origem própria, sem assinatura fictícia. Licença escolar depende da autoridade de MP-14. Benefício aprovado não substitui licença, matrícula ou supervisão.
+6. **Aceite.** Reordenação, falha antes/depois do commit, duas réplicas, estorno, revogação, restauração, exclusão e reentrega. Concluir sandbox/plano comercial de MP-12, alinhar a base Hub e fazer a revisão integrada antes de habilitar o fluxo.
+
+## Produtores e consumidores conferidos
+
+Payments grava agregado e eventos em `DrizzlePaymentRepository.save` e `DrizzleSubscriptionRepository.write`. O ledger `subscription_paid_cycles` é confirmado na escrita da assinatura. Pagamento filho e confirmação podem estar em transações diferentes. Cancelamento compartilha operação durável entre origens e emite eventos pela assinatura. Estorno confirmado grava estado e evento pela mesma outbox do pagamento.
+
+`registerPaymentEventHandlers` entrega ao dono e assinantes. Sua deduplicação atual por agregado serve aos eventos antigos de uma ocorrência. O evento versionado precisa de chave por versão/evento para conservar renovações posteriores. O Gateway valida a assinatura e encaminha ao funil, que entrega ao Members. A inbox versionada completa de hospedagem ainda precisa ser implementada. Estes testes não substituem esse restante.

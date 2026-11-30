@@ -134,6 +134,39 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
     `
   })
 
+  test('contrato aceito acompanha pagamento e outbox no mesmo commit e rollback', async () => {
+    const contractId = crypto.randomUUID(),
+      hash = 'a'.repeat(64)
+    const create = () =>
+      PaymentAggregate.create({
+        consumerId: 'funnel',
+        amount: Money.fromCents(1000),
+        method: PaymentMethod.pix(),
+        idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+        metadata: {
+          purchaseContractId: contractId,
+          purchaseContractHash: hash,
+          privateField: 'not-in-event',
+        },
+      })
+    const paid = create()
+    paid.markPaid(new Date('2026-11-30T10:00:00Z'))
+    await repo.save(paid)
+    const [event] =
+      await conn.sql`select payload from payments.outbox where aggregate_id=${paid.id} and event_name='payment.paid'`
+    expect(event?.payload).toMatchObject({ purchaseContract: { version: 1, id: contractId, hash } })
+    expect(JSON.stringify(event?.payload)).not.toContain('not-in-event')
+    const failed = create()
+    failed.markPaid()
+    addPoisonEvent(failed)
+    expect(await rejectionOf(repo.save(failed))).not.toBeNull()
+    expect(await repo.findById(failed.id)).toBeNull()
+    expect(
+      await conn.sql`select id from payments.outbox where aggregate_id=${failed.id}`,
+    ).toHaveLength(0)
+    expect(failed.events.length).toBeGreaterThan(0)
+  })
+
   async function creditSource() {
     const accountId = crypto.randomUUID(),
       changeId = crypto.randomUUID(),

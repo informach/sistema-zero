@@ -129,6 +129,91 @@ describe.skipIf(!process.env.MP_TEST_DATABASE_URL)(
         await sql`select id from funil.accepted_purchase_contracts where lead_id=${input.leadId}`,
       ).toHaveLength(1)
     })
+    test('comprador confirmado é imutável, recibo exige comprador e ciclo conserva a fonte original', async () => {
+      const input = await fixture('subscription')
+      input.context.offerSnapshot.couponCode = 'TEST-PROMO'
+      input.context.offerSnapshot.discountCents = 100
+      input.context.offerSnapshot.chargedPriceCents = 9600
+      const stored = await repository.reserveAcceptedPurchase(input),
+        accountId = randomUUID(),
+        subscriptionId = randomUUID(),
+        firstPayment = randomUUID(),
+        cyclePayment = randomUUID()
+      expect(
+        await rejected(
+          repository.bindAcceptedPurchaseBuyer({ id: stored.id, accountId, created: true }),
+        ),
+      ).toBeInstanceOf(AcceptedPurchaseConflictError)
+      await repository.recordAcceptedPurchaseSource({
+        id: stored.id,
+        leadId: input.leadId,
+        paymentId: firstPayment,
+        subscriptionId,
+      })
+      expect(
+        await rejected(repository.markAcceptedPurchaseGranted({ id: stored.id, accountId })),
+      ).toBeInstanceOf(AcceptedPurchaseConflictError)
+      const [first, retry] = await Promise.all([
+        repository.bindAcceptedPurchaseBuyer({ id: stored.id, accountId, created: true }),
+        repository.bindAcceptedPurchaseBuyer({ id: stored.id, accountId, created: false }),
+      ])
+      expect(first.buyer).toEqual(retry.buyer)
+      expect(first.buyer?.accountId).toBe(accountId)
+      expect(
+        await rejected(
+          repository.bindAcceptedPurchaseBuyer({
+            id: stored.id,
+            accountId: randomUUID(),
+            created: false,
+          }),
+        ),
+      ).toBeInstanceOf(AcceptedPurchaseConflictError)
+      expect(
+        await sqlRejection(
+          sql`update funil.accepted_purchase_contracts set buyer_account_id=${randomUUID()} where id=${stored.id}`,
+        ),
+      ).toEqual({ code: '23514', constraint: 'accepted_purchase_buyer_immutable' })
+      await repository.markAcceptedPurchaseGranted({ id: stored.id, accountId })
+      const receipt = (await repository.acceptedPurchase(stored.id))!.membersGrantedAt
+      await repository.markAcceptedPurchaseGranted({ id: stored.id, accountId })
+      expect((await repository.acceptedPurchase(stored.id))!.membersGrantedAt).toEqual(receipt)
+      expect(
+        await sqlRejection(
+          sql`update funil.accepted_purchase_contracts set members_granted_at=null where id=${stored.id}`,
+        ),
+      ).toEqual({ code: '23514', constraint: 'accepted_purchase_grant_immutable' })
+      await repository.recordAcceptedCyclePayment({
+        id: stored.id,
+        leadId: input.leadId,
+        subscriptionId,
+        paymentId: cyclePayment,
+      })
+      await repository.recordAcceptedCyclePayment({
+        id: stored.id,
+        leadId: input.leadId,
+        subscriptionId,
+        paymentId: cyclePayment,
+      })
+      expect((await repository.acceptedPurchase(stored.id))?.paymentId).toBe(firstPayment)
+      expect(await createFunnelRepo(db).paymentContext(cyclePayment)).toMatchObject({
+        offerSnapshot: input.context.offerSnapshot,
+      })
+      expect(await createFunnelRepo(db).couponForPayment(firstPayment)).toBe('TEST-PROMO')
+      expect(await createFunnelRepo(db).couponForPayment(cyclePayment)).toBeNull()
+      expect([...(await sql`select payment_id from funil.leads where id=${input.leadId}`)]).toEqual(
+        [{ payment_id: firstPayment }],
+      )
+      expect(
+        await rejected(
+          repository.recordAcceptedCyclePayment({
+            id: stored.id,
+            leadId: input.leadId,
+            subscriptionId: randomUUID(),
+            paymentId: randomUUID(),
+          }),
+        ),
+      ).toBeInstanceOf(AcceptedPurchaseConflictError)
+    })
     test('mesma tentativa não troca corpo ou comprador e SQL não altera o contrato', async () => {
       const input = await fixture(),
         first = await repository.reserveAcceptedPurchase(input)

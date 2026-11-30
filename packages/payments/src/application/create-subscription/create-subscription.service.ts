@@ -6,6 +6,7 @@ import {
   CreditSourceBusyError,
   type PlanChangeCreditClaim,
 } from '../../domain/payment/plan-change-credit'
+import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import { assertRefundMetadataNotSupplied } from '../../domain/payment/refund-operation'
 import type { IdempotencyStore } from '../../domain/ports/idempotency-store.port'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
@@ -61,6 +62,7 @@ export class CreateSubscriptionService {
 
   async execute(command: CreateSubscriptionCommand): Promise<SubscriptionView> {
     assertRefundMetadataNotSupplied(command.metadata)
+    readPurchaseContractReference(command.metadata)
     const reservation = await this.idempotency.reserve({
       consumerId: command.consumerId,
       key: command.idempotencyKey,

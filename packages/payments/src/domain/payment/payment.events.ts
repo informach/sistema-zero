@@ -1,4 +1,5 @@
 import type { SubscriptionCycleAccess } from '@sistemazero/core/billing'
+import type { PurchaseContractReference } from '@sistemazero/core/commerce'
 import { DomainEvent } from '../shared/domain-event'
 
 export class PaymentCreatedEvent extends DomainEvent {
@@ -35,13 +36,14 @@ export class PaymentPaidEvent extends DomainEvent {
       /** Assinatura-pai quando o pagamento é um CICLO de recorrência (senão null). */
       subscriptionId: string | null
       cycleAccess?: SubscriptionCycleAccess
+      purchaseContract?: PurchaseContractReference
     },
   ) {
     super(aggregateId)
   }
 
   toPayload(): Record<string, unknown> {
-    return { paymentId: this.aggregateId, ...this.data }
+    return { paymentId: this.aggregateId, ...structuredClone(this.data) }
   }
 }
 
@@ -74,6 +76,7 @@ export class PaymentSubscriptionPeriodConfirmedEvent extends DomainEvent {
       subscriptionId: string
       paidAt: string
       cycleAccess: SubscriptionCycleAccess
+      purchaseContract?: PurchaseContractReference
     },
   ) {
     super(aggregateId)

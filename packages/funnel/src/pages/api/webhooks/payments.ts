@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { getDb } from '../../../db/client'
+import { makeAcceptedPurchaseDelivery } from '../../../server/accepted-purchase-delivery'
 import { redeemCouponBestEffort } from '../../../server/catalog'
 import { getDeps } from '../../../server/deps'
 import { makeCompletePlanChanges } from '../../../server/family-plan'
@@ -29,20 +30,29 @@ export const POST: APIRoute = ({ request }) => {
     makeConfirmInstitutionEnrollments({ gateway, store, repo, log }),
     makeCompletePlanChanges({ gateway, store, log, alert }),
   )
+  const sendWelcome = makeSendWelcome({
+    gateway,
+    communityUrl: env.COMMUNITY_URL,
+    kidsCommunityUrl: env.KIDS_COMMUNITY_URL,
+    repo,
+    log,
+  })
   return handlePaymentWebhook(request, {
     repo,
     internalToken: env.FUNNEL_INTERNAL_TOKEN,
+    expectedConsumerId: env.FUNNEL_CONSUMER_ID,
+    deliverAcceptedPurchase: makeAcceptedPurchaseDelivery({
+      repo,
+      gateway,
+      afterGrant,
+      sendWelcome,
+      log,
+    }),
     fulfill: makeFulfill({ repo, gateway, log }),
     redeemCoupon: (code, paymentId) => redeemCouponBestEffort(gateway, code, paymentId, log),
     grantMembers: makeGrantMembers({ ...grantDeps, afterGrant }),
     extendMembersForCycle: makeExtendMembersForCycle(grantDeps),
-    sendWelcome: makeSendWelcome({
-      gateway,
-      communityUrl: env.COMMUNITY_URL,
-      kidsCommunityUrl: env.KIDS_COMMUNITY_URL,
-      repo,
-      log,
-    }),
+    sendWelcome,
     log,
   })
 }

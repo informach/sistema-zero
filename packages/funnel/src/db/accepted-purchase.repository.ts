@@ -31,11 +31,74 @@ async function fromRow(row: Row): Promise<StoredAcceptedPurchase> {
     capturedAt: new Date(row.capturedAt.getTime()),
     paymentId: row.paymentId,
     subscriptionId: row.subscriptionId,
+    buyer:
+      row.buyerAccountId && row.buyerRegisteredAt && row.buyerIsNew !== null
+        ? {
+            accountId: row.buyerAccountId,
+            created: row.buyerIsNew,
+            registeredAt: new Date(row.buyerRegisteredAt.getTime()),
+          }
+        : null,
+    membersGrantedAt: row.membersGrantedAt ? new Date(row.membersGrantedAt.getTime()) : null,
   }
 }
 /** The complete accepted definition is durable before an external payment can exist. */
 export class DrizzleAcceptedPurchaseRepository implements AcceptedPurchasesPort {
   constructor(private readonly db: Executor) {}
+  async bindAcceptedPurchaseBuyer(input: { id: string; accountId: string; created: boolean }) {
+    const id = IdentityUuidSchema.parse(input.id),
+      accountId = IdentityUuidSchema.parse(input.accountId)
+    if (typeof input.created !== 'boolean') throw new AcceptedPurchaseConflictError()
+    return this.db.transaction(async (tx) => {
+      await tx.execute(sql`set local lock_timeout='1500ms'`)
+      await tx.execute(sql`set local statement_timeout='5000ms'`)
+      const [row] = await tx
+        .select()
+        .from(acceptedPurchaseContracts)
+        .where(eq(acceptedPurchaseContracts.id, id))
+        .for('update')
+      if (
+        !row ||
+        row.paymentId === null ||
+        (row.buyerAccountId !== null && row.buyerAccountId !== accountId)
+      )
+        throw new AcceptedPurchaseConflictError()
+      if (row.buyerAccountId) return fromRow(row)
+      const [saved] = await tx
+        .update(acceptedPurchaseContracts)
+        .set({
+          buyerAccountId: accountId,
+          buyerIsNew: input.created,
+          buyerRegisteredAt: sql`greatest(${acceptedPurchaseContracts.capturedAt},clock_timestamp())`,
+        })
+        .where(eq(acceptedPurchaseContracts.id, id))
+        .returning()
+      if (!saved) throw new AcceptedPurchaseConflictError()
+      return fromRow(saved)
+    })
+  }
+  async markAcceptedPurchaseGranted(input: { id: string; accountId: string }) {
+    const id = IdentityUuidSchema.parse(input.id),
+      accountId = IdentityUuidSchema.parse(input.accountId)
+    const [row] = await this.db
+      .update(acceptedPurchaseContracts)
+      .set({
+        membersGrantedAt: sql`greatest(${acceptedPurchaseContracts.buyerRegisteredAt},clock_timestamp())`,
+      })
+      .where(
+        and(
+          eq(acceptedPurchaseContracts.id, id),
+          eq(acceptedPurchaseContracts.buyerAccountId, accountId),
+          isNull(acceptedPurchaseContracts.membersGrantedAt),
+        ),
+      )
+      .returning()
+    if (!row) {
+      const stored = await this.acceptedPurchase(id)
+      if (stored?.buyer?.accountId !== accountId || !stored.membersGrantedAt)
+        throw new AcceptedPurchaseConflictError()
+    }
+  }
   async reserveAcceptedPurchase(input: AcceptedPurchaseReservation) {
     const captured = await captureAcceptedPurchase(input),
       proposal = captured.proposal
@@ -130,45 +193,7 @@ export class DrizzleAcceptedPurchaseRepository implements AcceptedPurchasesPort 
             ),
           )
       if (source.paymentId) {
-        const invoice = {
-          paymentId: source.paymentId,
-          leadId: saved.leadId,
-          purchaseContractId: saved.id,
-          couponCode: context.offerSnapshot.couponCode,
-          offerRef: context.offerRef,
-          customerName: context.nome ?? null,
-          customerEmail: context.email ?? null,
-          customerPhone: context.telefone ?? null,
-          customerDocument: context.document ?? null,
-          accessPeriodMonths: context.accessPeriodMonths ?? null,
-          offerSnapshot: context.offerSnapshot,
-        }
-        await tx.insert(leadPayments).values(invoice).onConflictDoNothing()
-        const [previous] = await tx
-          .select()
-          .from(leadPayments)
-          .where(eq(leadPayments.paymentId, source.paymentId))
-          .for('update')
-        if (
-          !previous ||
-          previous.leadId !== saved.leadId ||
-          (previous.purchaseContractId !== null && previous.purchaseContractId !== saved.id) ||
-          (previous.offerSnapshot !== null &&
-            canonicalJson(previous.offerSnapshot) !== canonicalJson(context.offerSnapshot)) ||
-          [
-            [previous.offerRef, invoice.offerRef],
-            [previous.customerName, invoice.customerName],
-            [previous.customerEmail, invoice.customerEmail],
-            [previous.customerPhone, invoice.customerPhone],
-            [previous.customerDocument, invoice.customerDocument],
-          ].some(([recorded, expected]) => recorded !== null && recorded !== expected)
-        )
-          throw new AcceptedPurchaseConflictError()
-        if (previous.purchaseContractId === null)
-          await tx
-            .update(leadPayments)
-            .set(invoice)
-            .where(eq(leadPayments.paymentId, source.paymentId))
+        await saveAcceptedInvoice(tx, saved, source.paymentId)
         await tx
           .update(leads)
           .set({ paymentId: source.paymentId, updatedAt: new Date() })
@@ -182,4 +207,77 @@ export class DrizzleAcceptedPurchaseRepository implements AcceptedPurchasesPort 
       return fromRow(saved)
     })
   }
+  async recordAcceptedCyclePayment(input: {
+    id: string
+    leadId: string
+    paymentId: string
+    subscriptionId: string
+  }) {
+    const id = IdentityUuidSchema.parse(input.id),
+      leadId = IdentityUuidSchema.parse(input.leadId),
+      paymentId = IdentityUuidSchema.parse(input.paymentId),
+      subscriptionId = IdentityUuidSchema.parse(input.subscriptionId)
+    await this.db.transaction(async (tx) => {
+      await tx.execute(sql`set local lock_timeout='1500ms'`)
+      await tx.execute(sql`set local statement_timeout='5000ms'`)
+      const [row] = await tx
+        .select()
+        .from(acceptedPurchaseContracts)
+        .where(eq(acceptedPurchaseContracts.id, id))
+        .for('update')
+      if (
+        row?.kind !== 'subscription' ||
+        row.leadId !== leadId ||
+        row.subscriptionId !== subscriptionId ||
+        row.paymentId === null
+      )
+        throw new AcceptedPurchaseConflictError()
+      await fromRow(row)
+      await saveAcceptedInvoice(tx, row, paymentId)
+    })
+  }
+}
+
+async function saveAcceptedInvoice(
+  tx: Pick<Executor, 'select' | 'insert' | 'update'>,
+  saved: Row,
+  paymentId: string,
+) {
+  const context = saved.context
+  const invoice = {
+    paymentId: paymentId,
+    leadId: saved.leadId,
+    purchaseContractId: saved.id,
+    couponCode: paymentId === saved.paymentId ? context.offerSnapshot.couponCode : null,
+    offerRef: context.offerRef,
+    customerName: context.nome ?? null,
+    customerEmail: context.email ?? null,
+    customerPhone: context.telefone ?? null,
+    customerDocument: context.document ?? null,
+    accessPeriodMonths: context.accessPeriodMonths ?? null,
+    offerSnapshot: context.offerSnapshot,
+  }
+  await tx.insert(leadPayments).values(invoice).onConflictDoNothing()
+  const [previous] = await tx
+    .select()
+    .from(leadPayments)
+    .where(eq(leadPayments.paymentId, paymentId))
+    .for('update')
+  if (
+    !previous ||
+    previous.leadId !== saved.leadId ||
+    (previous.purchaseContractId !== null && previous.purchaseContractId !== saved.id) ||
+    (previous.offerSnapshot !== null &&
+      canonicalJson(previous.offerSnapshot) !== canonicalJson(context.offerSnapshot)) ||
+    [
+      [previous.offerRef, invoice.offerRef],
+      [previous.customerName, invoice.customerName],
+      [previous.customerEmail, invoice.customerEmail],
+      [previous.customerPhone, invoice.customerPhone],
+      [previous.customerDocument, invoice.customerDocument],
+    ].some(([recorded, expected]) => recorded !== null && recorded !== expected)
+  )
+    throw new AcceptedPurchaseConflictError()
+  if (previous.purchaseContractId === null)
+    await tx.update(leadPayments).set(invoice).where(eq(leadPayments.paymentId, paymentId))
 }

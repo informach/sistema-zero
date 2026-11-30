@@ -6,9 +6,14 @@ export async function runPostPayment(leadId: string, deps: CheckoutDeps): Promis
   try {
     let lead = await deps.repo.getLead(leadId)
     if (!lead?.paidAt) return
+    const paidPaymentId = lead.paidPaymentId ?? lead.paymentId
+    if (!paidPaymentId) return
+    // An open checkout pointer is not evidence that the new charge was paid.
+    lead = { ...lead, paymentId: paidPaymentId }
     if (deps.fulfill && !lead.buyerRegisteredAt) {
       await deps.fulfill(lead)
-      lead = (await deps.repo.getLead(leadId)) ?? lead
+      const fresh = await deps.repo.getLead(leadId)
+      if (fresh) lead = { ...fresh, paymentId: paidPaymentId }
     }
     if (lead.buyerUserId) {
       if (deps.grantMembers) await deps.grantMembers(lead)

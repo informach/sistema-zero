@@ -252,6 +252,9 @@ export function createFunnelRepo(db: FunnelDatabase): FunnelRepo {
   const accepted = new DrizzleAcceptedPurchaseRepository(db)
   return {
     reserveAcceptedPurchase: (input) => accepted.reserveAcceptedPurchase(input),
+    bindAcceptedPurchaseBuyer: (input) => accepted.bindAcceptedPurchaseBuyer(input),
+    markAcceptedPurchaseGranted: (input) => accepted.markAcceptedPurchaseGranted(input),
+    recordAcceptedCyclePayment: (input) => accepted.recordAcceptedCyclePayment(input),
     acceptedPurchase: (id) => accepted.acceptedPurchase(id),
     acceptedPurchaseForSubscription: (id) => accepted.acceptedPurchaseForSubscription(id),
     recordAcceptedPurchaseSource: (input) => accepted.recordAcceptedPurchaseSource(input),

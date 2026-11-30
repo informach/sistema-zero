@@ -21,6 +21,33 @@ function newPixPayment() {
 }
 
 describe('PaymentAggregate', () => {
+  test('aviso pago carrega somente a referência imutável do contrato aceito', () => {
+    const id = '11111111-1111-8111-8111-111111111111',
+      hash = 'a'.repeat(64)
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(1000),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create('accepted-contract-test'),
+      metadata: {
+        purchaseContractId: id,
+        purchaseContractHash: hash,
+        unrelatedSecret: 'never-publish',
+      },
+    })
+    payment.markPaid(new Date('2026-11-30T10:00:00Z'))
+    const event = payment.events.find((item) => item.eventName === 'payment.paid')
+    expect(event?.toPayload()).toMatchObject({
+      consumerId: 'funnel',
+      purchaseContract: { version: 1, id, hash },
+    })
+    expect(JSON.stringify(event?.toPayload())).not.toContain('never-publish')
+    const legacy = newPixPayment()
+    legacy.markPaid()
+    expect(
+      legacy.events.find((item) => item.eventName === 'payment.paid')?.toPayload(),
+    ).not.toHaveProperty('purchaseContract')
+  })
   test('cria no estado PENDING e emite payment.created', () => {
     const payment = newPixPayment()
     expect(payment.status).toBe('PENDING')

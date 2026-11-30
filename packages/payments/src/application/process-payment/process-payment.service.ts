@@ -6,6 +6,7 @@ import {
   IdempotencyInFlightError,
   UnsupportedPaymentMethodError,
 } from '../../domain/payment/payment.errors'
+import { readPurchaseContractReference } from '../../domain/payment/purchase-contract-reference'
 import { assertRefundMetadataNotSupplied } from '../../domain/payment/refund-operation'
 import type { IdempotencyStore } from '../../domain/ports/idempotency-store.port'
 import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
@@ -58,6 +59,7 @@ export class ProcessPaymentService {
 
   async execute(command: ProcessPaymentCommand): Promise<PaymentView> {
     assertRefundMetadataNotSupplied(command.metadata)
+    readPurchaseContractReference(command.metadata)
     // 1) Idempotência: reserva atômica da chave, escopada por consumidor.
     const reservation = await this.idempotency.reserve({
       consumerId: command.consumerId,

@@ -6,15 +6,20 @@ import {
 import type { FunnelRepo, Lead } from '../db/repo'
 import { json, jsonError } from '../lib/http'
 import { safeEqual } from '../lib/safe-equal'
+import type { AcceptedPaymentNotice } from './accepted-purchase-delivery'
 import { FulfillmentRetryError } from './fulfillment'
 import { GrantRetryError } from './members-grant'
 import { paymentApprovedAt } from './payment-approved-at'
 import { applyPaymentContextToLead } from './payment-context'
+import { PurchasePaymentRecoveryError, recoverAcceptedPayment } from './purchase-payment-recovery'
 import { InvalidPurchasedOfferSnapshotError } from './purchased-offer-snapshot'
 
 export interface WebhookDeps {
   repo: FunnelRepo
   internalToken: string
+  /** Financial ownership must match this configured consumer before using new contract references. */
+  expectedConsumerId?: string
+  deliverAcceptedPurchase?: (notice: AcceptedPaymentNotice) => Promise<void>
   /** Registra o comprador no IdP após confirmar o pagamento. */
   fulfill: (lead: Lead) => Promise<void>
   /** Registra o uso do cupom (best-effort) na confirmação. Opcional (no-op em testes). */
@@ -55,6 +60,8 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       subscriptionId?: string | null
       paidAt?: string
       cycleAccess?: unknown
+      consumerId?: unknown
+      purchaseContract?: unknown
     }
   }
   try {
@@ -95,6 +102,39 @@ export async function handlePaymentWebhook(request: Request, deps: WebhookDeps):
       return jsonError('Conferência da renovação ausente.', 400, 'INVALID_CYCLE_PERIOD')
     if (typeof paymentId !== 'string' || !paymentId) {
       return jsonError('paymentId ausente.', 400, 'BAD_REQUEST')
+    }
+    try {
+      const recovered = await recoverAcceptedPayment({
+        repo: deps.repo,
+        expectedConsumerId: deps.expectedConsumerId,
+        consumerId: payload.data?.consumerId,
+        reference: payload.data?.purchaseContract,
+        paymentId,
+        subscriptionId: payload.data?.subscriptionId,
+        paidAt: payload.data?.paidAt,
+      })
+      if (recovered) {
+        if (!deps.deliverAcceptedPurchase) throw new PurchasePaymentRecoveryError(503)
+        if (access?.kind === 'REVIEW_REQUIRED') {
+          if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, recovered.paymentId)
+          return json({ ok: true, accessReviewRequired: true })
+        }
+        await deps.deliverAcceptedPurchase({
+          ...recovered,
+          ...(access?.kind === 'VERIFIED_PERIOD' ? { billingPeriod: access.period } : {}),
+        })
+        if (recovered.isInitialPayment && deps.redeemCoupon)
+          await deps.redeemCoupon(
+            await deps.repo.couponForPayment(recovered.paymentId),
+            recovered.paymentId,
+          )
+        if (deliveryId) await deps.repo.markWebhookProcessed(deliveryId, recovered.paymentId)
+        return json({ ok: true })
+      }
+    } catch (error) {
+      if (error instanceof PurchasePaymentRecoveryError)
+        return jsonError(error.message, error.status, 'PURCHASE_CONTRACT_RETRY')
+      throw error
     }
     let lead = await deps.repo.findLeadByPayment(paymentId)
 
