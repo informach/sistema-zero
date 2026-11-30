@@ -3,6 +3,7 @@ import { createRequire } from 'node:module'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { scene4Fixture } from '../../core/tests/fixtures/pinta-region-scene'
 import { embedPintaRegionImage } from '../../pinta/src/export/regionImage'
+import { admitPintaRegionalMaterial } from '../../studio/src/core/pintaRegionalMaterial'
 import { savePintaStudioBundle } from '../src/components/creator/save-pinta-studio-bundle'
 
 // The public host bridge admits complete regional PNGs with their exact authored identity.
@@ -19,7 +20,9 @@ const prior = ['indexedDB', 'IDBKeyRange'].map(
   (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
 )
 let sourceId = ''
-let regional = { id: 'mundo', name: 'mundo', dataUrl: '', width: 64, height: 32 }
+let regional: Parameters<typeof savePintaStudioBundle>[0] = {
+  id: 'mundo', name: 'mundo', dataUrl: '', width: 64, height: 32,
+}
 
 beforeAll(async () => {
   Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
@@ -35,7 +38,10 @@ beforeAll(async () => {
       art: root.art.map((a) => ({ ...a, image: dataUrl(png(a.width, a.height)) })),
     }),
   )
-  regional = { ...regional, dataUrl: dataUrl(embedded.png) }
+  const captured = await admitPintaRegionalMaterial({
+    sourceId, png: embedded.png, width: regional.width, height: regional.height,
+  })
+  regional = { ...regional, dataUrl: captured.dataUrl, regional: captured.regional }
 })
 
 afterAll(async () => {
