@@ -1,11 +1,14 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
-import { readVerifiedCreationGzip, UnverifiedGzipContent as PintaCausalUnverifiedContent } from '@sistemazero/core/http/gzip-file'
 import { canonicalJson } from '@sistemazero/core/creations'
 import {
   PINTA_CAUSAL_LIMITS,
   PintaCausalManifestSchema,
 } from '@sistemazero/core/creations/pinta-causal'
+import {
+  UnverifiedGzipContent as PintaCausalUnverifiedContent,
+  readVerifiedCreationGzip,
+} from '@sistemazero/core/http/gzip-file'
 import {
   inspectPintaCausalDocument,
   MAX_PINTA_CAUSAL_DOCUMENT_BYTES,
@@ -15,7 +18,10 @@ import {
 } from '@sistemazero/pinta/assets/causal'
 import type { R2PrivateObject } from './r2'
 
-export { readVerifiedCreationGzip, UnverifiedGzipContent as PintaCausalUnverifiedContent } from '@sistemazero/core/http/gzip-file'
+export {
+  readVerifiedCreationGzip,
+  UnverifiedGzipContent as PintaCausalUnverifiedContent,
+} from '@sistemazero/core/http/gzip-file'
 
 export interface PintaCausalBlobExpectation extends PintaCausalDocumentExpectation {
   bytes: number

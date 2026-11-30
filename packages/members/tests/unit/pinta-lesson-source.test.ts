@@ -1,17 +1,20 @@
 import { expect, test } from 'bun:test'
-import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { type PintaLessonModel, pintaLessonModelKey } from '@sistemazero/core/learning/pinta-lesson-model'
-import { PintaLessonModelSourceService } from '../../src/application/learning/pinta-lesson-model-source.service'
+import { gzipSync } from 'node:zlib'
 import { pintaLessonDeliveryKey } from '@sistemazero/core/learning'
 import {
+  type PintaLessonModel,
+  pintaLessonModelKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
+import {
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
-  readPintaLessonDocument,
   pintaLessonDocumentFingerprint,
+  readPintaLessonDocument,
   writePintaLessonDocument,
 } from '@sistemazero/pinta/assets/lesson'
 import { automapFixture } from '../../../pinta/src/testing/automapFixture'
 import { prepareMapRegions } from '../../../pinta/src/tiles/regionMap'
+import { PintaLessonModelSourceService } from '../../src/application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from '../../src/application/learning/pinta-lesson-source.service'
 
 const userId = '11111111-1111-4111-8111-111111111111'
@@ -217,19 +220,30 @@ test('cancelar durante HTTP recusa a confirmação sem esperar a resposta atrasa
   }
 })
 
-
 async function modelFixture() {
-  const f = await fixture(), gzip = gzipSync(f.json)
+  const f = await fixture(),
+    gzip = gzipSync(f.json)
   const document = await readPintaLessonDocument(f.json)
   if (!document.ok) throw Error('Invalid model fixture')
   const contentFingerprint = await pintaLessonDocumentFingerprint(document)
   if (!contentFingerprint) throw Error('Missing model fingerprint')
   const sha256 = createHash('sha256').update(gzip).digest('hex')
-  const model: PintaLessonModel = { kind: 'pinta-lesson-model', version: 1, formatVersion: 8,
-    sha256, bytes: gzip.length, contentFingerprint, root: { id: f.root.id, name: f.root.name, kind: f.root.kind },
-    storageRef: 'r2priv:' + pintaLessonModelKey(sha256) }
-  const url = new URL(pintaLessonModelKey(sha256), f.options.storageBaseURL).href + '?signature=private-model'
-  const respond = (bytes: Uint8Array) => new Response(Uint8Array.from(bytes), { headers: { 'content-type': 'application/gzip', 'content-length': String(bytes.byteLength) } })
+  const model: PintaLessonModel = {
+    kind: 'pinta-lesson-model',
+    version: 1,
+    formatVersion: 8,
+    sha256,
+    bytes: gzip.length,
+    contentFingerprint,
+    root: { id: f.root.id, name: f.root.name, kind: f.root.kind },
+    storageRef: 'r2priv:' + pintaLessonModelKey(sha256),
+  }
+  const url =
+    new URL(pintaLessonModelKey(sha256), f.options.storageBaseURL).href + '?signature=private-model'
+  const respond = (bytes: Uint8Array) =>
+    new Response(Uint8Array.from(bytes), {
+      headers: { 'content-type': 'application/gzip', 'content-length': String(bytes.byteLength) },
+    })
   f.setHandler(async () => respond(gzip))
   const service = new PintaLessonModelSourceService(f.options)
   return { ...f, gzip, model, url, respond, service }
@@ -243,7 +257,9 @@ test('modelo didático é conferido por HTTP real e devolve somente referência 
     expect(JSON.stringify(result)).not.toContain('gallery')
     expect(JSON.stringify(result)).not.toContain('signature')
     expect(f.requests).toEqual([new URL(f.url).pathname])
-  } finally { f.close() }
+  } finally {
+    f.close()
+  }
 })
 
 test('modelo pessoal, outro bucket/origem, caminho trocado e formato futuro são recusados antes de HTTP', async () => {
@@ -256,10 +272,15 @@ test('modelo pessoal, outro bucket/origem, caminho trocado e formato futuro são
       [f.model, f.url.replace('/bucket/', '/different/')],
       [f.model, f.url.replace(f.model.sha256, 'e'.repeat(64))],
       [f.model, f.url + '#fragment'],
-    ] as const) await expect(f.service.load(model, url, AbortSignal.timeout(1000))).rejects.toThrow()
-    await expect(new PintaLessonModelSourceService().load(f.model, f.url, AbortSignal.timeout(1000))).rejects.toThrow()
+    ] as const)
+      await expect(f.service.load(model, url, AbortSignal.timeout(1000))).rejects.toThrow()
+    await expect(
+      new PintaLessonModelSourceService().load(f.model, f.url, AbortSignal.timeout(1000)),
+    ).rejects.toThrow()
     expect(f.requests).toEqual([])
-  } finally { f.close() }
+  } finally {
+    f.close()
+  }
 })
 
 test('hash, raiz, impressão, tamanho e gzip concatenado do modelo nunca viram vínculo aceito', async () => {
@@ -269,31 +290,62 @@ test('hash, raiz, impressão, tamanho e gzip concatenado do modelo nunca viram v
       { root: { ...f.model.root, id: 'wrong-root' } },
       { contentFingerprint: 'v2:' + 'd'.repeat(64) },
       { bytes: f.model.bytes + 1 },
-    ]) await expect(f.service.load({ ...f.model, ...change }, f.url, AbortSignal.timeout(2000))).rejects.toThrow()
+    ])
+      await expect(
+        f.service.load({ ...f.model, ...change }, f.url, AbortSignal.timeout(2000)),
+      ).rejects.toThrow()
     const joined = Buffer.concat([f.gzip, gzipSync('')])
     f.setHandler(async () => f.respond(joined))
     const sha256 = createHash('sha256').update(joined).digest('hex')
-    const changed = { ...f.model, bytes: joined.length, sha256, storageRef: 'r2priv:' + pintaLessonModelKey(sha256) }
+    const changed = {
+      ...f.model,
+      bytes: joined.length,
+      sha256,
+      storageRef: 'r2priv:' + pintaLessonModelKey(sha256),
+    }
     const url = f.url.replace(f.model.sha256, sha256)
     await expect(f.service.load(changed, url, AbortSignal.timeout(2000))).rejects.toThrow()
     // Same byte count and a valid gzip still cannot claim another immutable file's digest.
     f.setHandler(async () => f.respond(f.gzip))
     const otherHash = 'a'.repeat(64)
-    await expect(f.service.load({ ...f.model, sha256: otherHash, storageRef: 'r2priv:' + pintaLessonModelKey(otherHash) }, f.url.replace(f.model.sha256, otherHash), AbortSignal.timeout(2000))).rejects.toThrow()
-  } finally { f.close() }
+    await expect(
+      f.service.load(
+        { ...f.model, sha256: otherHash, storageRef: 'r2priv:' + pintaLessonModelKey(otherHash) },
+        f.url.replace(f.model.sha256, otherHash),
+        AbortSignal.timeout(2000),
+      ),
+    ).rejects.toThrow()
+  } finally {
+    f.close()
+  }
 })
 
 test('modelo não segue redirecionamento nem confirma uma resposta após cancelamento', async () => {
-  const f = await modelFixture(), controller = new AbortController()
-  const entered = Promise.withResolvers<void>(), release = Promise.withResolvers<void>()
+  const f = await modelFixture(),
+    controller = new AbortController()
+  const entered = Promise.withResolvers<void>(),
+    release = Promise.withResolvers<void>()
   try {
-    f.setHandler(async () => new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/metadata' } }))
+    f.setHandler(
+      async () =>
+        new Response(null, {
+          status: 302,
+          headers: { location: 'http://169.254.169.254/metadata' },
+        }),
+    )
     await expect(f.service.load(f.model, f.url, AbortSignal.timeout(1000))).rejects.toThrow()
     expect(f.requests).toHaveLength(1)
-    f.setHandler(async () => { entered.resolve(); await release.promise; return f.respond(f.gzip) })
+    f.setHandler(async () => {
+      entered.resolve()
+      await release.promise
+      return f.respond(f.gzip)
+    })
     const pending = f.service.load(f.model, f.url, controller.signal)
     await entered.promise
     controller.abort(new Error('model-aborted'))
     await expect(pending).rejects.toThrow('model-aborted')
-  } finally { release.resolve(); f.close() }
+  } finally {
+    release.resolve()
+    f.close()
+  }
 })
