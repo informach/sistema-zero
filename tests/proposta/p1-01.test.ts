@@ -34,6 +34,8 @@ describe('P1-01: baseline e evidências reais, conforme adendo da staging', () =
     expect(result.productionRightsInventoried).toBe(true)
     expect(result.classifiedMainFiles).toBeGreaterThan(0)
     expect(result.visualSourceFiles).toBeGreaterThan(0)
+    expect(result.classifiedHistoricalFiles).toBeGreaterThan(0)
+    expect(result.inspectedCaptures).toBe(15)
     expect(result.evidenceScope).toBe('baseline_integrity_only')
   })
   test('não aceita hash documental alterado ou fonte visual diferente da main congelada', () => {

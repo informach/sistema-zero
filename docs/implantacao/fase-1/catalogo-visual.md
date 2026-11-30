@@ -1,6 +1,6 @@
 # Catálogo visual de referência — P1-01
 
-A fonte é a main6e5a593af4a261255d79e1c88db2d4745a4dda9b, congelada e separada da staging. O manifesto baseline-revisao.json identifica os21arquivos visuais com hashes. As36alterações desde a main inicial também estão classificadas arquivo a arquivo, sem atribuí-las a esta implementação.
+A fonte é a main `6e5a593af4a261255d79e1c88db2d4745a4dda9b`, congelada e separada da staging. O manifesto baseline-revisao.json identifica os 22 arquivos visuais com hashes. As 36 alterações desde a main inicial também estão classificadas arquivo a arquivo, sem atribuí-las a esta implementação.
 
 ## Fontes e decisões por espaço
 
@@ -17,7 +17,13 @@ Cores, sombras, superfícies e raios são lidos das receitas/tokens e CSS de cad
 
 Workflow `.github/workflows/phase1-baseline.yml`: checkout fixo da main em diretório separado, dependências congeladas, compilação dos componentes reais e CSS real no GitHub. Fixtures usam dados sintéticos e somente GET; qualquer escrita é recusada. O mostruário não simula autorização produtiva nem comprova fluxos de negócio. Não usa políticas, UI nova de consentimentos ou bibliotecas da staging como referência antiga.
 
-São previstos Kids, pais e community em1440,1024,768,390e320px. A execução confere SHA de cada fonte, carregamento das famílias tipográficas, ícones, imagens, overflow e erros de página. Capturas e manifest de fontes/hashes ficam no artefato phase1-baseline-SHA. A prova ainda precisa executar, as capturas precisam ser inspecionadas e o resultado será registrado antes do encerramento de P1-01.
+Kids, pais e community foram capturados em 1440, 1024, 768, 390 e 320 px. O workflow [46383907252](https://github.com/informach/sistema-zero/actions/runs/46383907252) passou, conferindo SHA de cada fonte, carregamento das famílias tipográficas, ícones, imagens, overflow e erros de página. As 15 capturas foram inspecionadas nesta sessão; a revisão independente conferiu adicionalmente Kids1440, pais390 e community768, sem ressalva material. O [manifesto](evidencias/baseline-main/manifest.json) e o [registro de inspeção/hashes](evidencias/baseline-main/revisao.json) estão versionados com as imagens, sem depender da retenção temporária do CI.
+
+| Espaço | Capturas da main |
+|---|---|
+| Kids | [1440](evidencias/baseline-main/kids-1440.png) · [1024](evidencias/baseline-main/kids-1024.png) · [768](evidencias/baseline-main/kids-768.png) · [390](evidencias/baseline-main/kids-390.png) · [320](evidencias/baseline-main/kids-320.png) |
+| Responsáveis | [1440](evidencias/baseline-main/parents-1440.png) · [1024](evidencias/baseline-main/parents-1024.png) · [768](evidencias/baseline-main/parents-768.png) · [390](evidencias/baseline-main/parents-390.png) · [320](evidencias/baseline-main/parents-320.png) |
+| Community | [1440](evidencias/baseline-main/community-1440.png) · [1024](evidencias/baseline-main/community-1024.png) · [768](evidencias/baseline-main/community-768.png) · [390](evidencias/baseline-main/community-390.png) · [320](evidencias/baseline-main/community-320.png) |
 
 ## Aplicação de V01–V12
 

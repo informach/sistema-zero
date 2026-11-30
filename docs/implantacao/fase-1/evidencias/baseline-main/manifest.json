@@ -1,0 +1,256 @@
+{
+  "sourceCommit": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
+  "mode": "real components from frozen main; synthetic GET fixtures; no authenticated or productive writes",
+  "fontCssSource": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Baloo+2:wght@400;600;700;800&family=Bricolage+Grotesque:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Silkscreen&display=swap",
+  "fonts": [
+    {
+      "source": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW37LQhtA.ttf",
+      "path": "/baseline-fonts/833b4e79c549e3f407fecf03b5c9e6dbfb94a80c86f35fe4f12d32b5936eccba.woff2",
+      "sha256": "833b4e79c549e3f407fecf03b5c9e6dbfb94a80c86f35fe4f12d32b5936eccba",
+      "bytes": 46632
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3MrMhtA.ttf",
+      "path": "/baseline-fonts/b8ee2866e707e26b26aca96741b756cfda3e44b1ede220d8c986bd0bc6eaac6d.woff2",
+      "sha256": "b8ee2866e707e26b26aca96741b756cfda3e44b1ede220d8c986bd0bc6eaac6d",
+      "bytes": 46540
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3C7MhtA.ttf",
+      "path": "/baseline-fonts/708c1182ee6d789bc9674e5eea52e9cfe814ad29bdfb55f3670a12e83dd0fb19.woff2",
+      "sha256": "708c1182ee6d789bc9674e5eea52e9cfe814ad29bdfb55f3670a12e83dd0fb19",
+      "bytes": 46528
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdgazapv.ttf",
+      "path": "/baseline-fonts/1b11c3c65465e3c87a2c1699ecf10fa7a3da9fb7e4ac50a1ae275781ff65eacc.woff2",
+      "sha256": "1b11c3c65465e3c87a2c1699ecf10fa7a3da9fb7e4ac50a1ae275781ff65eacc",
+      "bytes": 417848
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdjEyqpv.ttf",
+      "path": "/baseline-fonts/393259b936ba314be8a928c37a7bbfde9fc09b442b6b6de5e610f093daf5ad53.woff2",
+      "sha256": "393259b936ba314be8a928c37a7bbfde9fc09b442b6b6de5e610f093daf5ad53",
+      "bytes": 418088
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdj9yqpv.ttf",
+      "path": "/baseline-fonts/99a6754d6cc35c0dd6935077d20e569cfd73c7ecd210765c43fd67819eb6f62a.woff2",
+      "sha256": "99a6754d6cc35c0dd6935077d20e569cfd73c7ecd210765c43fd67819eb6f62a",
+      "bytes": 417960
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdiayqpv.ttf",
+      "path": "/baseline-fonts/db932b3668b6188413fcde58993f7667371033579f131d524cfed3f83c62d7e2.woff2",
+      "sha256": "db932b3668b6188413fcde58993f7667371033579f131d524cfed3f83c62d7e2",
+      "bytes": 417564
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvRviyM0.ttf",
+      "path": "/baseline-fonts/b56db40c26850f83ba2ebffa1f7faa01e5ee4e55ac63decee1433de520a38483.woff2",
+      "sha256": "b56db40c26850f83ba2ebffa1f7faa01e5ee4e55ac63decee1433de520a38483",
+      "bytes": 82192
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvcXlyM0.ttf",
+      "path": "/baseline-fonts/284891c74c258cff7233962e048d9470bfb9fc326b53dd0bca408789297c3409.woff2",
+      "sha256": "284891c74c258cff7233962e048d9470bfb9fc326b53dd0bca408789297c3409",
+      "bytes": 82304
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvfzlyM0.ttf",
+      "path": "/baseline-fonts/913ee3631949ee1b4fb2601269412fca5775eb994d4f87be2c366c94ac123dc5.woff2",
+      "sha256": "913ee3631949ee1b4fb2601269412fca5775eb994d4f87be2c366c94ac123dc5",
+      "bytes": 82204
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiaaD30YfKfjZZoLvZvlyM0.ttf",
+      "path": "/baseline-fonts/50fe1039eb3ff208d027a4867d3f53bd288bba76273a718578f7b3ec0feec388.woff2",
+      "sha256": "50fe1039eb3ff208d027a4867d3f53bd288bba76273a718578f7b3ec0feec388",
+      "bytes": 82332
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshRTM.ttf",
+      "path": "/baseline-fonts/9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971.woff2",
+      "sha256": "9ecbdba35fa74f10a1a916c31649b802a12deb9e66c7b1fe4650afcfd4d16971",
+      "bytes": 125528
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDGUmRTM.ttf",
+      "path": "/baseline-fonts/1506fc96971e84d1a4ca89f0d1157a881b9ce217bbfa05d2b3c9e3c8f6723091.woff2",
+      "sha256": "1506fc96971e84d1a4ca89f0d1157a881b9ce217bbfa05d2b3c9e3c8f6723091",
+      "bytes": 125536
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDFwmRTM.ttf",
+      "path": "/baseline-fonts/1a025dfce6e6e03bbe31ba82277ec5ed96df8b8dd58b3df6267269490b90b1dc.woff2",
+      "sha256": "1a025dfce6e6e03bbe31ba82277ec5ed96df8b8dd58b3df6267269490b90b1dc",
+      "bytes": 125464
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDDsmRTM.ttf",
+      "path": "/baseline-fonts/c5776505c7b3df3c3ca763477b795d6bbc6517760bede0462ab77d1fb44954a6.woff2",
+      "sha256": "c5776505c7b3df3c3ca763477b795d6bbc6517760bede0462ab77d1fb44954a6",
+      "bytes": 125416
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9ULQ.ttf",
+      "path": "/baseline-fonts/734e6faa40fb5566327330d5b9b6e52fcc5d52ee91f0da1fe696ca33c5f7d258.woff2",
+      "sha256": "734e6faa40fb5566327330d5b9b6e52fcc5d52ee91f0da1fe696ca33c5f7d258",
+      "bytes": 31320
+    }
+  ],
+  "captures": [
+    {
+      "space": "kids",
+      "width": 1440,
+      "screenshot": "kids-1440.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 31
+    },
+    {
+      "space": "kids",
+      "width": 1024,
+      "screenshot": "kids-1024.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 31
+    },
+    {
+      "space": "kids",
+      "width": 768,
+      "screenshot": "kids-768.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 31
+    },
+    {
+      "space": "kids",
+      "width": 390,
+      "screenshot": "kids-390.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 31
+    },
+    {
+      "space": "kids",
+      "width": 320,
+      "screenshot": "kids-320.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 31
+    },
+    {
+      "space": "parents",
+      "width": 1440,
+      "screenshot": "parents-1440.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 23
+    },
+    {
+      "space": "parents",
+      "width": 1024,
+      "screenshot": "parents-1024.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 23
+    },
+    {
+      "space": "parents",
+      "width": 768,
+      "screenshot": "parents-768.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 23
+    },
+    {
+      "space": "parents",
+      "width": 390,
+      "screenshot": "parents-390.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 23
+    },
+    {
+      "space": "parents",
+      "width": 320,
+      "screenshot": "parents-320.png",
+      "overflow": 0,
+      "bodyFont": "Nunito, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Baloo 2\", Nunito, ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 23
+    },
+    {
+      "space": "community",
+      "width": 1440,
+      "screenshot": "community-1440.png",
+      "overflow": 0,
+      "bodyFont": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Bricolage Grotesque\", \"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 16
+    },
+    {
+      "space": "community",
+      "width": 1024,
+      "screenshot": "community-1024.png",
+      "overflow": 0,
+      "bodyFont": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Bricolage Grotesque\", \"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 16
+    },
+    {
+      "space": "community",
+      "width": 768,
+      "screenshot": "community-768.png",
+      "overflow": 0,
+      "bodyFont": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Bricolage Grotesque\", \"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 16
+    },
+    {
+      "space": "community",
+      "width": 390,
+      "screenshot": "community-390.png",
+      "overflow": 0,
+      "bodyFont": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Bricolage Grotesque\", \"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 16
+    },
+    {
+      "space": "community",
+      "width": 320,
+      "screenshot": "community-320.png",
+      "overflow": 0,
+      "bodyFont": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "headingFont": "\"Bricolage Grotesque\", \"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, sans-serif",
+      "images": true,
+      "icons": 16
+    }
+  ],
+  "errors": []
+}

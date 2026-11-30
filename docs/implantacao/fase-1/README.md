@@ -24,7 +24,7 @@ O [registro estruturado](execucao.json) acompanha as 21 tarefas, suas dependênc
 
 ## Situação do registro
 
-**Etapa ativa: P1-01 — baseline e decisões de transição.** P1-02, P1-03, P1-04 e P1-10 possuem entregas parciais, preservadas para retomada na ordem do plano. O [checkpoint das frentes](frentes-preservadas.md) identifica código publicado, alterações locais, dependências e provas pendentes. Nenhuma das21tarefas está integralmente encerrada.
+**P1-01 concluída e revisada:** [entregas e evidências](fechamento-p1-01.md). **Etapa ativa: P1-02 — famílias e responsáveis.** P1-03, P1-04 e P1-10 possuem entregas parciais preservadas para retomada na ordem do plano. O [checkpoint das frentes](frentes-preservadas.md) identifica código publicado, alterações locais e dependências. Uma das 21 etapas está encerrada; a oferta ainda não está liberada.
 
 Há contratos compartilhados, persistência e convites familiares, autorizações, fonte e persistência de preços/cotações, direitos positivos/continuidade e contratos das bibliotecas. Isso não conclui admissão, exclusão, checkout ou qualquer fluxo completo da nova oferta. As novas rotas públicas familiares continuam sem registro. A implementação integral inclui engenharia, conteúdo e operação; artefatos editoriais sem ensaio não equivalem a publicações vendáveis.
 

@@ -487,5 +487,197 @@
       "path": "packages/community-kids/src/app/pais/_components/child-card.tsx",
       "sourceSha256": "ee107b0731171acae6a773937420ce965d5d21bed6f48f7005076acc8df461c6"
     }
+  ],
+  "historicalPlanMainCommit": "7fe1073a8f918782aa55369b885a5bfe5d4441fe",
+  "historicalMainChanges": [
+    {
+      "path": ".railway/variables.ts",
+      "group": "lg07-configuracao",
+      "integrationTask": "P1-20",
+      "decision": "Preservar o interruptor da casca do Studio nos dois aplicativos; não alterar configuração de produção nesta etapa.",
+      "observedMainSha256": "8edd3bb1a7f9233bb8a0ab6ab892d859063fae5a64c83442b3f926ee0834bb95"
+    },
+    {
+      "path": "docs/estudio-evolucao/isolamento-da-previa.md",
+      "group": "lg06-lg07-documentacao",
+      "integrationTask": "P1-12",
+      "decision": "Preservar relatórios, critérios de mídia/regiões e fonte da qualificação LG06/LG07 como histórico; não atribuir essas entregas à fase1.",
+      "observedMainSha256": "297a370c68063502a0c6023f2042bfc4ca7b8d1ff40908a77826f150006d1af4"
+    },
+    {
+      "path": "docs/plans/2026-11-23-plano-de-liberacao-gradual.md",
+      "group": "lg06-lg07-documentacao",
+      "integrationTask": "P1-12",
+      "decision": "Preservar relatórios, critérios de mídia/regiões e fonte da qualificação LG06/LG07 como histórico; não atribuir essas entregas à fase1.",
+      "observedMainSha256": "fdc1da6fc9a44ca8a92f9eba854db7a35fc2165e853643b244bbd7335a403ccf"
+    },
+    {
+      "path": "docs/qa/2026-11-28-lg06-molda-cenarios.md",
+      "group": "lg06-lg07-documentacao",
+      "integrationTask": "P1-12",
+      "decision": "Preservar relatórios, critérios de mídia/regiões e fonte da qualificação LG06/LG07 como histórico; não atribuir essas entregas à fase1.",
+      "observedMainSha256": "656c54c9375808c04cc425c0917674c6ba2e108cb9df9d5c31284a0237595fb2"
+    },
+    {
+      "path": "docs/qa/2026-11-29-lg07-previa-isolada.md",
+      "group": "lg06-lg07-documentacao",
+      "integrationTask": "P1-12",
+      "decision": "Preservar relatórios, critérios de mídia/regiões e fonte da qualificação LG06/LG07 como histórico; não atribuir essas entregas à fase1.",
+      "observedMainSha256": "07c61dbe1c40cdc393b7094ca8439e98ab5815db0c0fe24ad5a95e3da0747043"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-28-lg06-molda-cenarios.md",
+      "group": "lg06-lg07-documentacao",
+      "integrationTask": "P1-12",
+      "decision": "Preservar relatórios, critérios de mídia/regiões e fonte da qualificação LG06/LG07 como histórico; não atribuir essas entregas à fase1.",
+      "observedMainSha256": "bf65a15202e23b558ecd059a3c4b61568140b6cf48c2a1328ac80a8920591c52"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-29-lg07-previa-isolada.md",
+      "group": "lg06-lg07-documentacao",
+      "integrationTask": "P1-12",
+      "decision": "Preservar relatórios, critérios de mídia/regiões e fonte da qualificação LG06/LG07 como histórico; não atribuir essas entregas à fase1.",
+      "observedMainSha256": "af1b06d7b5793eb3ee927e52be31a7fcecfe666f0fb1f766cd1c5ce722abc5a4"
+    },
+    {
+      "path": "packages/community-kids/next.config.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "3ef0536436924410e40c4bb117563f0bc77ae8c03473580f3f28a5946fbd0c8e"
+    },
+    {
+      "path": "packages/community-kids/src/app/layout.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "4ecc971706ef4d42630c683502d390203571d263d7326a605894f3aa2dc34c6f"
+    },
+    {
+      "path": "packages/community-kids/src/app/v1/classic-shell/1.html/route.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "83ffde27505b34ed7877e4e3bb831de4152e08b2f21ad5b125a5118f78d4269c"
+    },
+    {
+      "path": "packages/community-kids/src/components/providers.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "21c6fc56f3057bab51b375d04d1e874e367e7816914ef0b1e055173108fcd275"
+    },
+    {
+      "path": "packages/community-kids/tests/classic-shell-csp.test.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "4fcd7cde6b4a2d0f9c88e7828a83136a77e3032e21e2373d937973db342397b4"
+    },
+    {
+      "path": "packages/community/next.config.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "54684a6e5d30909e0e8225f1d818cf7af6a0f3a5e897f95c1f2cd52d89d86ac6"
+    },
+    {
+      "path": "packages/community/src/app/layout.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "1b33feeda4ba9a64da9d515bf8ed5a57dd25688b23fc2702e9958af8386eb06c"
+    },
+    {
+      "path": "packages/community/src/app/v1/classic-shell/1.html/route.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "83ffde27505b34ed7877e4e3bb831de4152e08b2f21ad5b125a5118f78d4269c"
+    },
+    {
+      "path": "packages/community/src/components/providers.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "f127d6fd52924c28e826eddfe9729dfb940155f0ae5e1901eb9ea18484f15e95"
+    },
+    {
+      "path": "packages/member-shell/CLAUDE.md",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "341dde624b9272560b41c8b74af09b3e4f123d9eb36e30ba74bcf865f9903b9e"
+    },
+    {
+      "path": "packages/member-shell/src/lib/studio-classic-shell-host.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "63be44c3035d42b81d6eabd6dadb4906c61488c778dfe92972d6eaa57f40f095"
+    },
+    {
+      "path": "packages/member-shell/tests/studio-classic-shell-host.test.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "920cbaf6b0313caeed62128080abcd119a84347304c32bf6b73192573a8b9195"
+    },
+    {
+      "path": "packages/studio/CLAUDE.md",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "fb9f5c9941fd37000bdd685a51c71f0e34affb667df8634954055c4cbaac48b5"
+    },
+    {
+      "path": "packages/studio/src/components/preview/PreviewIframe.regional.test.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "8145e5f166698107cf97b73912c35867c3081a49cb167c099a62f836a1af500e"
+    },
+    {
+      "path": "packages/studio/src/components/preview/PreviewIframe.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "502b407dd7e15ec081fe8bc381a183137df6e43a9999642628b131fdc47805bf"
+    },
+    {
+      "path": "packages/studio/src/studio/observation.tsx",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "8a1572291c14f2a58114e85d2a199158d38fd1f9c84e277f89bab79028d9e634"
+    },
+    {
+      "path": "packages/studio/src/studio/preview-shell.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "c24df2aa421ab1ca3346133839e4245d30814bf7163221fc4cfaffe3e244769e"
+    },
+    {
+      "path": "packages/studio/src/studio/types.ts",
+      "group": "lg07-previa-classica",
+      "integrationTask": "P1-12",
+      "decision": "Preservar casca canônica, admissão dos materiais e foco de teclado WebKit; escolha do host não modifica contrato imutável do executor nem promete isolamento de CPU no WebKit.",
+      "observedMainSha256": "0b931f466d8304a3bf0c6a169b4dd4e84e70f6cb7ff2fb6757cea5d0f055f924"
+    },
+    {
+      "path": "scripts/ci/configure-ubuntu-apt.mjs",
+      "group": "infra-apt-assinado",
+      "integrationTask": "P1-20",
+      "decision": "Preservar configuração assinada/regional das fontes Ubuntu nas provas de CI; não ampliar timeout nem enfraquecer verificações.",
+      "observedMainSha256": "4c4931ca507b620d4d6cfbc2ed8db44a4af9e61a7aa67aeabb705f31646a579d"
+    },
+    {
+      "path": "scripts/ci/configure-ubuntu-apt.test.ts",
+      "group": "infra-apt-assinado",
+      "integrationTask": "P1-20",
+      "decision": "Preservar configuração assinada/regional das fontes Ubuntu nas provas de CI; não ampliar timeout nem enfraquecer verificações.",
+      "observedMainSha256": "1018d399ab86f0a933d01255b9fc4fdc429ae1fd4467ef80f65405a97fb6d94d"
+    }
   ]
 }

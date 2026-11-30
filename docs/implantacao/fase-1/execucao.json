@@ -15,9 +15,31 @@
   "executionProtocol": {
     "changedOn": "2026-11-30",
     "direction": "Concluir uma etapa, revisar e corrigir seus achados antes da próxima; full review integrado ao final.",
-    "activeTask": "P1-01",
-    "order": ["P1-01", "P1-02", "P1-03", "P1-04", "P1-05", "P1-06", "P1-07", "P1-08", "P1-09", "P1-10", "P1-11", "P1-12", "P1-13", "P1-14", "P1-15", "P1-16", "P1-17", "P1-18", "P1-19", "P1-20", "P1-21"],
-    "partialWorkPreserved": ["P1-02", "P1-03", "P1-04", "P1-10"],
+    "activeTask": "P1-02",
+    "order": [
+      "P1-01",
+      "P1-02",
+      "P1-03",
+      "P1-04",
+      "P1-05",
+      "P1-06",
+      "P1-07",
+      "P1-08",
+      "P1-09",
+      "P1-10",
+      "P1-11",
+      "P1-12",
+      "P1-13",
+      "P1-14",
+      "P1-15",
+      "P1-16",
+      "P1-17",
+      "P1-18",
+      "P1-19",
+      "P1-20",
+      "P1-21"
+    ],
+    "partialWorkPreserved": ["P1-03", "P1-04", "P1-10"],
     "rule": "in_progress registra trabalho parcial existente; apenas activeTask recebe novo desenvolvimento. Dependência cruzada estritamente necessária é registrada na etapa ativa, sem ampliar a outra frente. Nenhum aceite é presumido.",
     "checkpoint": "docs/implantacao/fase-1/frentes-preservadas.md"
   },
@@ -37,7 +59,7 @@
       "dependencies": [],
       "requirements": ["R55", "R56", "R57", "R59", "R60", "R76", "R93", "R96"],
       "acceptance": ["T01", "T13", "T20", "T34", "T37"],
-      "status": "in_progress",
+      "status": "completed",
       "evidence": [
         {
           "kind": "readonly_production_inventory",
@@ -99,11 +121,37 @@
           },
           "typeQualification": "pending_corrected_commit_github",
           "scope": "Mesma versão do Core; tipos Bun já usados fixados sem upgrade colateral. Não conclui os fluxos da fase."
+        },
+        {
+          "kind": "sequential_baseline_review",
+          "sourceCommit": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
+          "manifest": "docs/implantacao/fase-1/baseline-revisao.json",
+          "classifiedMainFiles": 36,
+          "visualSourceFiles": 22,
+          "resourceTablesReadOnly": 45,
+          "arquipelagoClassification": "Testes da equipe admin, confirmação expressa da direção; sem adaptador legado.",
+          "pythonObjectsObserved": 56,
+          "pythonExplicit": 0,
+          "sharedUnclassifiedObjectsPreserved": 16,
+          "contractsRegistry": "docs/implantacao/fase-1/contratos-runtime.md",
+          "focusedPassed": 14,
+          "assertions": 70,
+          "independentReviewFindings": 1,
+          "corrected": 1,
+          "reviewPath": ".compozy/tasks/fase1-familias/reviews-004/issue_001.md",
+          "browserFailureRunId": 46383261555,
+          "correctedBrowserRunId": 46383907252,
+          "browserState": "success",
+          "scope": "Artefatos e verificação da P1-01; nenhuma etapa seguinte encerrada e nenhuma nova oferta liberada.",
+          "classifiedHistoricalFiles": 27,
+          "distinctMainPaths": 61,
+          "inspectedCaptures": 15,
+          "visualReview": "docs/implantacao/fase-1/evidencias/baseline-main/revisao.json",
+          "closure": "docs/implantacao/fase-1/fechamento-p1-01.md"
         }
       ],
       "limitations": [
-        "Inventário visual/capturas e Arquipélago em preparação.",
-        "Schemas aditivos não concluem fluxos de persistência/HTTP."
+        "Inspeção da referência não aprova novos fluxos, tablet físico nem gateF1; esses aceites permanecem nas etapas de entrega/liberação."
       ]
     },
     {
@@ -552,17 +600,21 @@
       "requirements": ["R02", "R03", "R04", "R05", "R10", "R65", "R81", "R86"],
       "acceptance": ["T08", "T29", "T31"],
       "status": "in_progress",
-      "evidence": [{
-        "kind": "activity_library_structural_contracts",
-        "path": "packages/core/src/activity-library",
-        "passed": 18,
-        "assertions": 77,
-        "failed": 0,
-        "independentFindings": 3,
-        "corrected": 3,
-        "qualification": "Rascunho incompleto explícito, conteúdo estrutural, vínculos de materiais, critérios de artefato/ação, construção e experimentação, projeção infantil sem solução/guias/regras privadas. Não qualifica pedagogia, formato nativo, currículo, dispositivo, licença ou publicação real."
-      }],
-      "limitations": ["Persistência, qualificador real, publicação, APIs, editor/player e conteúdo continuam abertos. Não conclui P1-10."]
+      "evidence": [
+        {
+          "kind": "activity_library_structural_contracts",
+          "path": "packages/core/src/activity-library",
+          "passed": 18,
+          "assertions": 77,
+          "failed": 0,
+          "independentFindings": 3,
+          "corrected": 3,
+          "qualification": "Rascunho incompleto explícito, conteúdo estrutural, vínculos de materiais, critérios de artefato/ação, construção e experimentação, projeção infantil sem solução/guias/regras privadas. Não qualifica pedagogia, formato nativo, currículo, dispositivo, licença ou publicação real."
+        }
+      ],
+      "limitations": [
+        "Persistência, qualificador real, publicação, APIs, editor/player e conteúdo continuam abertos. Não conclui P1-10."
+      ]
     },
     {
       "id": "P1-11",

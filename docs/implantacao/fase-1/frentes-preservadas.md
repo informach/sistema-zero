@@ -1,12 +1,12 @@
 # Retomada por etapa
 
-Diretriz da direção em30/11/2026: concluir e revisar uma etapa antes da próxima; full review integrado ao terminar a fase. A etapa ativa é P1-01. Os estados in_progress das demais conservam a verdade histórica de trabalho parcial, sem indicar desenvolvimento simultâneo autorizado pelo novo protocolo.
+Diretriz da direção em30/11/2026: concluir e revisar uma etapa antes da próxima; full review integrado ao terminar a fase. P1-01 foi concluída e revisada; a etapa ativa agora é P1-02. Os estados in_progress de P1-03/04/10 conservam a verdade histórica de trabalho parcial, sem indicar desenvolvimento simultâneo autorizado pelo novo protocolo.
 
 ## Código publicado
 
 Último commit desta frente:8baf13871616bd3e10f7427b6c532b8008191d3c. Contém os contratos puros das bibliotecas; não publica atividades nem conecta editor/player. P1-02/03/04 possuem código aditivo anterior, com gates e rotas familiares públicos ainda fechados. Esses commits não são uma fase entregue.
 
-CI global do produtor Auth8ad59eadad665cc0a194ee0728ce0b36d4ace8b2 passou; o job de implantação estava em execução ao mudar o protocolo. Na última consulta Railway, Auth ainda estava no f7e0da71b3e11aed7a174a283425eb891fb26798. Não publicar consumidores antes de conferir o endpoint aditivo implantado.
+CI global do produtor Auth8ad59eadad665cc0a194ee0728ce0b36d4ace8b2 passou. A consulta Railway no fechamento de P1-01 confirmou esse SHA em SUCCESS no Auth (deployment17375882-963d-47b3-9a85-6fb475582ce0). Falta o smoke HTTP somente leitura com IDs sintéticos antes de publicar consumidores; essa prova pertence à integração ativa de P1-02.
 
 ## Alterações locais preservadas
 

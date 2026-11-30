@@ -2,6 +2,12 @@
 
 ## Diretriz atual: execução sequencial
 
+**P1-01 CONCLUÍDA E REVISADA. Ativa:P1-02.** Evidências em docs/implantacao/fase-1/fechamento-p1-01.md. Main6e5a... confirmada novamente;27paths históricos+36posteriores(61distintos),22fontes visuais,45tabelas readonly. CIbaseline46383907252 SUCCESS em2ecb;15capturas versionadas e todas inspecionadas. Reviewindependente confirmou3capturas e ausência de impedimento neste escopo artefatos+ensaio, semaprovargateF1. VerificadorlêGitblobs em lote (corrige timeoutlocalsemampliarteto),histórico+imagens:14pass/70asserts em1.5s. NenhumaUIprodutivaalterada. Umadas21etapasconcluída. CódigoP1-03/04/10preservado;nenhumnovodesenvolvimentonessasfrentesatéfecharP1-02.
+
+Railwayreadonly confirmouAuth8ad59eadad665cc0a194ee0728ce0b36d4ace8b2 emSUCCESS, deployment17375882-963d-47b3-9a85-6fb475582ce0. PróximoP1-02:provarendpointinternoHTTPcomIDs sintéticos,sóleitura;depoisqualificarpublicarconsumidorparentaljárevisado. Não confundir APIimplantada comconvites/rotaspúblicasfamiliaresintegradas. AntesdecommitMembers183, separarWIPbibliotecas184semreescreverSQL/snapshots/journal à mão. Stage10continuaSQL7/1falhaeempreparação.
+
+## Histórico anterior ao fechamento de P1-01
+
 P1-01 ampliada emac2fed877435b5ca9ef6fa68c8c42be8d60fb044: main6e5a...,36paths classificados,45tabelas readonly,56manifests GET(40JS/0Python/16não classificados), registro de contratos e catálogo visual. Tipos14/SQL7/UI do8baf aprovados. Workflowbaseline46383261555 falhou importandoChildLimits exclusivo da staging; revisão independente detectou/correção usa ChildCard/AddChildCard reais da main. Verificação dos imports +negativa/positiva no probe;14/68pass. reviews-004/issue_001.md. Capturas/inspeção ainda pendentes. Não avançar etapa antes do fechamento. WIPoutrasfrentes permaneceintocado.
 
 Correção de classificação Arquipélago30/11: direção confirmou que os dois saves, inclusive a conta com rolecustomer, pertencem aos testes da equipe admin. Não inferir cliente real pela role. Arquipélago pode receber substituição limpa, sem adaptador/preservação obrigatória desses testes; conservar módulos compartilhados produtivos. Atualizar inventario-recursos.json com observação técnica e confirmação operacional, sem apagar a evidência.
@@ -10,7 +16,7 @@ Em30/11, a direção pediu concluir uma etapa, revisar/corrigir e só depois ava
 
 - Bibliotecas Core:18/77; regressão contratos/preços/snapshot40/200, Biome focado aprovado. Revisão independente3achados corrigidos com RED/GREEN em reviews-003, revisão final sem novos achados. Novos contratos distinguem artefato/ação, exigem lacuna autoral vinculada à construção e experimentação do último projeto, preservam rascunho incompleto e projeção infantil sem soluções/guias privados. P1-10 em andamento: persistência, material real, qualificação, editor e player ainda abertos. Nenhuma atividade publicada. Canonical8ad46367979346 chegou ao deploy-staging, provas anteriores concluídas; consumidor parental continua aguardando confirmação do Auth implantado.
 
-Objetivo autorizado: implementar as 21 tarefas conforme o plano completo e o levantamento da staging revisada, lotes 1–19. Nenhuma tarefa está integralmente encerrada. O registro de status é `docs/implantacao/fase-1/execucao.json`; não encerrar o objetivo com fundações isoladas.
+Objetivo autorizado: implementar as 21 tarefas conforme o plano completo e o levantamento da staging revisada, lotes 1–19. O registro atual de status é `docs/implantacao/fase-1/execucao.json`; não encerrar o objetivo com fundações isoladas. As notas históricas abaixo não alteram o fechamento e a etapa ativa registrados no início.
 
 - Checkout ativo: `C:/Users/tocha/projects/sistema-zero-fase1-20261129`, detached. Preservar árvore, índice e HEAD da original e da revisão. Somente staging/main; sem force push, novas branches ou PR. Fetch staging antes de publicar e adicionar caminhos explicitamente.
 - Base com checks complementares aprovados: `8db63e62fe8401c9c456674464ced9103749344e`. Tipos14: `46354417547`; SQL7: `46354417560`; navegador do catálogo em cinco larguras: `46354417603`. Capturas baixadas e inspecionadas. O CI global8db estava pending; o global `46345967958` ainda executava o job ci/typecheck, com os demais jobs aprovados. Confirmar o estado atual antes de qualquer afirmação global.
