@@ -11,6 +11,7 @@ import {
   financialCoverageAt,
   normalizeFinancialCoverage,
 } from '../../../members/src/domain/entitlement/financial-coverage'
+import { MURAL_GIFT_ACCESS } from '../../../members/src/domain/entitlement/mural-visitor'
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -18,6 +19,7 @@ import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastr
 import { DrizzleFinancialSourceUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
+import { DrizzleStudioHostingPolicyRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
 import { DrizzleUserDataPurgeRepository } from '../../../members/src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { buildErrorResponse } from '../../../members/src/interfaces/http/error-handler'
 import { sql } from '../../../members/tests/drizzle-operators'
@@ -30,7 +32,6 @@ import { createDbConnection as createPaymentsConnection } from '../../../payment
 import { DrizzleFinancialSourceJournal } from '../../../payments/src/infrastructure/persistence/drizzle/financial-source-journal'
 import { DrizzlePaymentRepository } from '../../../payments/src/infrastructure/persistence/drizzle/payment.repository'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
-import { createHostingFactsFixture } from '../helpers/hosting-facts'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
@@ -80,7 +81,14 @@ afterAll(async () => {
 })
 
 async function fixture(
-  options: { accountId?: string; fulfillment?: PurchaseFulfillmentSnapshot; paidAt?: Date } = {},
+  options: {
+    accountId?: string
+    fulfillment?: PurchaseFulfillmentSnapshot
+    paidAt?: Date
+    multiplayer?: boolean
+    hosting?: 'missing' | 'none'
+    visitorAudience?: 'kids' | 'adult'
+  } = {},
 ) {
   const consumerId = 'actual-payments-owner',
     accountId = options.accountId ?? randomUUID(),
@@ -118,10 +126,31 @@ async function fixture(
       fulfillment: {
         accessType: 'course',
         courseRef: `studio-${index}`,
-        studioHosting: { version: 1, singlePlayer: true, multiplayer: false },
+        ...(options.hosting === 'missing'
+          ? {}
+          : {
+              studioHosting: {
+                version: 1,
+                singlePlayer: options.hosting !== 'none',
+                multiplayer: options.multiplayer === true,
+              },
+            }),
       },
     })),
   }
+  if (options.visitorAudience)
+    fulfillment.items.push({
+      productId: randomUUID(),
+      sku: 'controlled-mural',
+      name: 'Controlled Mural',
+      kind: 'community',
+      isPrimary: false,
+      fulfillment: {
+        accessType: 'community',
+        courseRef: MURAL_GIFT_ACCESS[options.visitorAudience].fullRef,
+        studioHosting: { version: 1, singlePlayer: false, multiplayer: false },
+      },
+    })
   const accessPolicy = { mode: 'fixed' as const, durationValue: 6, durationUnit: 'months' as const }
   const contract = capturePurchaseContract({
     accountId,
@@ -256,7 +285,7 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
 })
 
 test('grant, financial inbox and hosting projection share one transaction with rollback of the rights epoch and outbox', async () => {
-  const f = await fixture()
+  const f = await fixture({ multiplayer: true })
   const binding: PublicationBinding = {
     publicationId: randomUUID(),
     revision: 'a'.repeat(64),
@@ -266,16 +295,10 @@ test('grant, financial inbox and hosting projection share one transaction with r
     ownershipVersion: 1,
     space: { kind: 'public', id: null },
   }
-  // Normalized manual facts are controlled here. Financial-to-hosting normalization is a separate gate.
-  await createHostingFactsFixture(connection)(binding, {
-    kind: 'manual',
-    capability: 'both',
-    startsAt: '2026-01-01T00:00:00Z',
-    endsAt: '2027-01-01T00:00:00Z',
-  })
   const rejected = await applicationRejection(
     f.unit.run(f.input, async (scope) => {
       await f.prepared.apply(scope)
+      expect(await scope.hosting.normalize()).toHaveLength(2)
       const decisions = await scope.hosting.project(binding)
       expect(decisions.multiplayer.allowed).toBe(true)
       throw new Error('Controlled failure after financial grant and hosting projection')
@@ -284,6 +307,10 @@ test('grant, financial inbox and hosting projection share one transaction with r
   expect(rejected.message).toBe('Controlled failure after financial grant and hosting projection')
   expect(
     await rig.db.sql`select id from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select source_id from members.studio_hosting_source_heads where account_id=${f.accountId}`,
   ).toHaveLength(0)
   expect(
     await rig.db
@@ -303,6 +330,7 @@ test('grant, financial inbox and hosting projection share one transaction with r
   ).toHaveLength(0)
   const committed = await f.unit.run(f.input, async (scope) => {
     await f.prepared.apply(scope)
+    await scope.hosting.normalize()
     return scope.hosting.project(binding)
   })
   expect(committed.value?.multiplayer.rightsEpoch).toBe(1)
@@ -310,6 +338,310 @@ test('grant, financial inbox and hosting projection share one transaction with r
     await rig.db
       .sql`select event_id from members.hosting_outbox where aggregate_id=${binding.profileId}`,
   ).toHaveLength(1)
+  const replay = await f.unit.run(f.input, async (scope) => {
+    await scope.hosting.normalize()
+    return scope.hosting.project(binding)
+  })
+  expect(replay.value?.multiplayer.rightsEpoch).toBe(1)
+  const heads = await rig.db
+    .sql`select source_kind,source_version,status from members.studio_hosting_source_heads where account_id=${f.accountId}`
+  expect(heads).toHaveLength(2)
+  expect(
+    heads.every(
+      (head) =>
+        head.source_kind === 'purchase' &&
+        Number(head.source_version) === 1 &&
+        head.status === 'resolved',
+    ),
+  ).toBe(true)
+})
+
+test('actual financial normalization preserves the explicit false benefit and records missing benefits as review', async () => {
+  for (const hosting of ['none', 'missing'] as const) {
+    const f = await fixture({ hosting })
+    const result = await f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      return scope.hosting.normalize()
+    })
+    expect(result.value).toHaveLength(2)
+    expect(
+      result.value?.every(
+        (source) => source.status === (hosting === 'none' ? 'resolved' : 'review'),
+      ),
+    ).toBe(true)
+    const rows = await rig.db
+      .sql`select snapshot from members.studio_hosting_source_snapshots where account_id=${f.accountId}`
+    expect(rows).toHaveLength(2)
+    if (hosting === 'none')
+      expect(rows.every((row) => row.snapshot.resolution.intervals.length === 0)).toBe(true)
+    else
+      expect(
+        rows.every(
+          (row) =>
+            row.snapshot.resolution.reason === 'benefits-unresolved' &&
+            !('intervals' in row.snapshot.resolution),
+        ),
+      ).toBe(true)
+  }
+})
+
+test('derived Kids and adult permanent Mural visitors do not become hosting rights or invalidate a complete contract', async () => {
+  for (const visitorAudience of ['kids', 'adult'] as const) {
+    const f = await fixture({ visitorAudience })
+    const result = await f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      return scope.hosting.normalize()
+    })
+    expect(result.value).toHaveLength(3)
+    const ent = await rig.db
+      .sql`select product_id from members.entitlements where user_id=${f.accountId}`
+    expect(ent).toHaveLength(4)
+    expect(
+      ent.some((row) => row.product_id === MURAL_GIFT_ACCESS[visitorAudience].visitorProductId),
+    ).toBe(true)
+    const snapshots = await rig.db
+      .sql`select snapshot from members.studio_hosting_source_snapshots where account_id=${f.accountId}`
+    expect(snapshots.filter((row) => row.snapshot.resolution.intervals.length === 0)).toHaveLength(
+      1,
+    )
+  }
+})
+
+test('real Admin revocation and shorter restoration produce separate manual authority that survives a real recorded refund', async () => {
+  const f = await fixture({ multiplayer: true }),
+    cut = Date.parse(f.input.observation.observedAt) - 2000,
+    release = cut + 1000,
+    requested = new Date(release + 86400000)
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const item = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+    `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
+  )
+  if (!item) throw new Error('Controlled actual entitlement missing')
+  let adminTime = new Date(cut)
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, () => adminTime),
+  )
+  const actorId = randomUUID()
+  await admin.execute({ id: item.id, actorId, action: 'revoke' })
+  adminTime = new Date(release)
+  await admin.execute({ id: item.id, actorId, action: 'extend', expiresAt: requested })
+  const fresh = await f.journal.resolveCurrent(f.input.requested, f.input.expectedConsumerId)
+  f.setClock(Date.parse(fresh.observedAt) + 100)
+  await f.unit.run({ ...f.input, observation: fresh }, (scope) => scope.hosting.normalize())
+  const manualId = `entitlement-admin:${item.id}`,
+    financialId = `${f.source.id}:entitlement:${item.id}`
+  const [money] = await rig.db
+    .sql`select s.snapshot from members.studio_hosting_source_heads h join members.studio_hosting_source_snapshots s using(source_kind,source_id,source_version) where h.source_id=${financialId}`
+  expect(money?.snapshot.resolution.intervals[0].endsAt).toBe(new Date(cut).toISOString())
+  const [manualBefore] = await rig.db
+    .sql`select s.snapshot from members.studio_hosting_source_heads h join members.studio_hosting_source_snapshots s using(source_kind,source_id,source_version) where h.source_id=${manualId}`
+  expect(manualBefore?.snapshot.resolution.intervals[0].endsAt).toBe(requested.toISOString())
+  const payment = await f.payments.findById(f.source.id)
+  if (!payment) throw new Error('Controlled actual payment missing')
+  payment.refund({ refundedAt: new Date() })
+  await f.payments.save(payment)
+  const current = await f.journal.observe(f.source, f.input.expectedConsumerId),
+    observation = await f.journal.resolveCurrent(current.reference, f.input.expectedConsumerId)
+  f.setClock(Date.parse(observation.observedAt) + 100)
+  await f.unit.run({ ...f.input, requested: current.reference, observation }, (scope) =>
+    scope.hosting.normalize(),
+  )
+  const [manualAfter] = await rig.db
+    .sql`select s.snapshot from members.studio_hosting_source_heads h join members.studio_hosting_source_snapshots s using(source_kind,source_id,source_version) where h.source_id=${manualId}`
+  expect(manualAfter?.snapshot).toEqual(manualBefore?.snapshot)
+  const binding: PublicationBinding = {
+    publicationId: randomUUID(),
+    revision: 'a'.repeat(64),
+    accountId: f.accountId,
+    profileId: randomUUID(),
+    audience: 'kids',
+    ownershipVersion: 1,
+    space: { kind: 'public', id: null },
+  }
+  const decision = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    binding,
+    f.clock,
+  )
+  expect(decision.multiplayer.allowed).toBe(true)
+  expect(decision.multiplayer.effectiveEnd).toBe(requested.toISOString())
+})
+
+test('a currently revoked row without actual Admin or matching financial revoke proof is review, not paid permission', async () => {
+  const f = await fixture({ multiplayer: true })
+  const result = await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    for (const item of f.fulfillment.items) {
+      const row = await scope.entitlements.findByIdempotencyKey(
+        `payment:${f.source.id}:${item.productId}`,
+      )
+      if (!row) throw new Error('Controlled entitlement missing')
+      row.revoke(f.clock())
+      await scope.entitlements.update(row)
+    }
+    return scope.hosting.normalize()
+  })
+  expect(result.value?.every((source) => source.status === 'review')).toBe(true)
+})
+
+test('a status-only reactivation cannot clear an unexplained administrative history or revive old money', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    for (const item of f.fulfillment.items) {
+      const row = await scope.entitlements.findByIdempotencyKey(
+        `payment:${f.source.id}:${item.productId}`,
+      )
+      if (!row) throw new Error('Controlled entitlement missing')
+      row.revoke(new Date(Date.parse(f.input.observation.observedAt) - 500))
+      await scope.entitlements.update(row)
+    }
+    await scope.hosting.normalize()
+  })
+  const result = await f.unit.run(f.input, async (scope) => {
+    for (const item of f.fulfillment.items) {
+      const row = await scope.entitlements.findByIdempotencyKey(
+        `payment:${f.source.id}:${item.productId}`,
+      )
+      if (!row) throw new Error('Controlled entitlement missing')
+      row.reactivate(new Date(f.clock().getTime() + 86400000), f.clock())
+      await scope.entitlements.update(row)
+    }
+    return scope.hosting.normalize()
+  })
+  expect(result.value?.every((source) => source.status === 'review')).toBe(true)
+  // A different later refund cannot retroactively explain an earlier unknown interruption.
+  const requested = new Date(f.clock().getTime() + 6 * 3600000),
+    admin = new ManageEntitlementService(
+      new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+    )
+  for (const item of f.fulfillment.items) {
+    const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+      `payment:${f.source.id}:${item.productId}`,
+    )
+    if (!row) throw new Error('Controlled entitlement missing')
+    await admin.execute({
+      id: row.id,
+      actorId: randomUUID(),
+      action: 'extend',
+      expiresAt: requested,
+    })
+  }
+  const manual = await f.unit.run(f.input, (scope) => scope.hosting.normalize())
+  expect(
+    manual.value
+      ?.filter((source) => source.source.kind === 'purchase')
+      .every((source) => source.status === 'review'),
+  ).toBe(true)
+  expect(manual.value?.filter((source) => source.source.kind === 'manual')).toHaveLength(2)
+  const binding: PublicationBinding = {
+    publicationId: randomUUID(),
+    revision: 'a'.repeat(64),
+    accountId: f.accountId,
+    profileId: randomUUID(),
+    audience: 'kids',
+    ownershipVersion: 1,
+    space: { kind: 'public', id: null },
+  }
+  const decision = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    binding,
+    f.clock,
+  )
+  expect(decision.multiplayer.effectiveEnd).toBe(requested.toISOString())
+  const payment = await f.payments.findById(f.source.id),
+    refundedAt = new Date()
+  if (!payment) throw new Error('Controlled actual payment missing')
+  payment.refund({ refundedAt })
+  await f.payments.save(payment)
+  const latest = await f.journal.observe(f.source, f.input.expectedConsumerId),
+    observation = await f.journal.resolveCurrent(latest.reference, f.input.expectedConsumerId)
+  f.setClock(Date.parse(observation.observedAt) + 100)
+  const afterRefund = await f.unit.run(
+    { ...f.input, requested: latest.reference, observation },
+    async (scope) => {
+      for (const item of f.fulfillment.items) {
+        const row = await scope.entitlements.findByIdempotencyKey(
+          `payment:${f.source.id}:${item.productId}`,
+        )
+        if (!row) throw new Error('Controlled entitlement missing')
+        row.revoke(refundedAt)
+        await scope.entitlements.update(row)
+      }
+      return scope.hosting.normalize()
+    },
+  )
+  expect(
+    afterRefund.value
+      ?.filter((source) => source.source.kind === 'purchase')
+      .every((source) => source.status === 'review'),
+  ).toBe(true)
+})
+
+test('a fresh financial refund can explain the same recorded interruption without inventing an Admin action', async () => {
+  const f = await fixture(),
+    refundedAt = new Date(Date.parse(f.input.observation.observedAt) - 500)
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    for (const item of f.fulfillment.items) {
+      const row = await scope.entitlements.findByIdempotencyKey(
+        `payment:${f.source.id}:${item.productId}`,
+      )
+      if (!row) throw new Error('Controlled entitlement missing')
+      row.revoke(refundedAt)
+      await scope.entitlements.update(row)
+    }
+    const pending = await scope.hosting.normalize()
+    expect(pending.every((source) => source.status === 'review')).toBe(true)
+  })
+  const payment = await f.payments.findById(f.source.id)
+  if (!payment) throw new Error('Controlled actual payment missing')
+  payment.refund({ refundedAt })
+  await f.payments.save(payment)
+  const latest = await f.journal.observe(f.source, f.input.expectedConsumerId),
+    observation = await f.journal.resolveCurrent(latest.reference, f.input.expectedConsumerId)
+  f.setClock(Date.parse(observation.observedAt) + 100)
+  const resolved = await f.unit.run(
+    { ...f.input, requested: latest.reference, observation },
+    (scope) => scope.hosting.normalize(),
+  )
+  expect(resolved.value?.every((source) => source.status === 'resolved')).toBe(true)
+  expect(
+    await rig.db
+      .sql`select id from members.entitlement_admin_actions where owner_id=${f.accountId}`,
+  ).toHaveLength(0)
+})
+
+test('all 128 frozen products normalize without truncation inside the actual fifteen-second proof lease', async () => {
+  const fulfillment: PurchaseFulfillmentSnapshot = {
+      version: 1,
+      offerId: randomUUID(),
+      offerSlug: `large-${randomUUID()}`,
+      advertisedAccessDays: null,
+      items: Array.from({ length: 128 }, (_, index) => ({
+        productId: randomUUID(),
+        sku: `large-${index}`,
+        name: 'Controlled product',
+        kind: 'tool',
+        isPrimary: index === 0,
+        fulfillment: {
+          accessType: 'course',
+          courseRef: `large-${index}`,
+          studioHosting: { version: 1, singlePlayer: true, multiplayer: false },
+        },
+      })),
+    },
+    f = await fixture({ fulfillment })
+  const actualClockUnit = new DrizzleFinancialSourceUnitOfWork(connection.db, () => new Date())
+  const result = await actualClockUnit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    return scope.hosting.normalize()
+  })
+  expect(result.value).toHaveLength(128)
+  const [count] = await rig.db
+    .sql`select count(*)::int as total from members.studio_hosting_source_heads where account_id=${f.accountId}`
+  expect(count?.total).toBe(128)
 })
 
 test('a financial transaction cannot project another account using its acquired billing lock', async () => {
@@ -487,12 +819,20 @@ test('proof expiring during local application rolls back the grant and the finan
     await applicationRejection(
       f.unit.run(f.input, async (scope) => {
         await f.prepared.apply(scope)
+        await scope.hosting.normalize()
         f.setClock(Date.parse(f.input.observation.observedAt) + 15_000)
       }),
     ),
   ).not.toBeNull()
   expect(
     await rig.db.sql`select id from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select source_id from members.studio_hosting_source_heads where account_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db.sql`select event_id from members.hosting_outbox where aggregate_id=${f.accountId}`,
   ).toHaveLength(0)
   expect(
     await rig.db

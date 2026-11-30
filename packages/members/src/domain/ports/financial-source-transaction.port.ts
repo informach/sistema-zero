@@ -2,7 +2,7 @@ import type {
   FinancialSourceObservation,
   FinancialSourceReference,
 } from '@sistemazero/core/commerce'
-import type { PublicationBinding } from '@sistemazero/core/multiplayer'
+import type { HostingSource, PublicationBinding } from '@sistemazero/core/multiplayer'
 import type { GrantEntitlementScope } from './purchase-contract.port'
 import type { StudioHostingPolicyRepository } from './studio-hosting-policy.port'
 
@@ -29,6 +29,10 @@ export interface FinancialSourceScope extends GrantEntitlementScope {
   readonly observation: ReadonlyEvidence<FinancialSourceObservation>
   /** Local projection, same account/SQL transaction and trusted clock as the financial receipt. */
   readonly hosting: {
+    /** Reads and normalizes actual frozen source entitlements in this transaction, never a body. */
+    normalize(): Promise<
+      { source: HostingSource; sourceVersion: number; status: 'resolved' | 'review' }[]
+    >
     project(binding: PublicationBinding): ReturnType<StudioHostingPolicyRepository['resolve']>
   }
 }

@@ -1,6 +1,7 @@
 import { EntitlementAdminActionScopeSchema } from './entitlement-admin-action'
 import { normalizeEntitlementAdminTimeline } from './entitlement-admin-timeline'
 import {
+  type FinancialCaptureCoverage,
   type FinancialCoverage,
   type FinancialCoverageWindow,
   mergeFinancialCoverageWindows,
@@ -42,10 +43,17 @@ export function normalizeEntitlementFinancialCoverage(input: {
   actions: readonly unknown[]
   asOf: string
 }): EntitlementFinancialCoverage {
+  return scopeFinancialCaptures(normalizeFinancialCaptures(input.snapshot, input.terms), input)
+}
+
+/** Reuses one parsed source/anchor across frozen products; accepts internal normalized facts only. */
+export function scopeFinancialCaptures(
+  financial: FinancialCaptureCoverage,
+  input: { scope: unknown; actions: readonly unknown[]; asOf: string },
+): EntitlementFinancialCoverage {
   const parsedScope = EntitlementAdminActionScopeSchema.safeParse(input.scope)
   if (!parsedScope.success) return { status: 'review', reason: 'scope-invalid' }
-  const scope = parsedScope.data,
-    financial = normalizeFinancialCaptures(input.snapshot, input.terms)
+  const scope = parsedScope.data
   if (
     scope.sourceId !== financial.source.id ||
     scope.sourceKind !== (financial.source.kind === 'purchase' ? 'payment' : 'subscription')

@@ -149,6 +149,7 @@ const resolution = z.discriminatedUnion('status', [
       'financial-proof-unavailable',
       'financial-facts-unresolved',
       'administrative-intent-unresolved',
+      'administrative-state-unexplained',
       'benefits-unresolved',
       'identity-unresolved',
       'license-unresolved',

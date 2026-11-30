@@ -4222,3 +4222,18 @@ pode sustentar seu próprio período. No mesmo instante entre serviços, manter 
 Não substituir esse cálculo pela cobertura financeira pura, nem interpretar CAS Admin como
 revisão normalizada. A fonte manual continua separada pelo prazo pedido. Isso ainda exige
 integração com estado atual, benefícios, prova fresca, cabeças e concessão na unidade real.
+
+Na unidade financeira, `scope.hosting.normalize()` já lê o contrato cumprido e as matrículas
+novas da fonte, com orçamento antes dos corpos e histórico Admin em lote. Confere os produtos
+congelados e conserva o benefício original; não recebe uma proposta pelo corpo nem consulta
+catálogo. Reaproveita o cálculo financeiro por âncora. A visita permanente derivada do Mural
+nunca ganha hosting. Fontes manuais administrativas são independentes de estorno financeiro.
+A composição e a projeção podem reverter com o recibo/grant na mesma transação. Essa ligação
+ainda não conclui a prova fresca no leitor, reação automática do Admin ou consumidor público.
+
+`administrative-state-unexplained` conserva a pendência financeira de uma revogação sem origem
+demonstrada. Reativar apenas a coluna não a apaga. O hash retido identifica a interrupção observada,
+sem afirmar uma data de intenção humana. Um estorno só pode explicá-la se corresponder exatamente
+àquela interrupção e ao histórico observado; um estorno diferente posterior não resolve o passado.
+Não sobrescrever essa evidência por uma pendência genérica nos próximos writers. Uma fonte manual
+explícita permanece independente, limitada ao pedido, mesmo enquanto a financeira exige revisão.

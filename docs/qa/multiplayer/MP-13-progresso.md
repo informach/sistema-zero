@@ -26,6 +26,8 @@ A interpretação por matrícula com extensões, suspensões e lacunas está em 
 
 A composição por captura com a autoridade administrativa está em [precedência financeira](MP-13-precedencia-financeira-admin.md). Ela evita restaurar dinheiro antigo depois de uma revogação; a aplicação transacional às fontes e aos acessos ainda precisa ser ligada ao consumidor real.
 
+A normalização dos contratos novos já se liga à unidade financeira real em [normalização transacional](MP-13-normalizacao-transacional-real.md), usando registros gravados e sem fonte manual artificial no teste de projeção. Leitura com prova fresca, reação automática do Admin, concessão/revogação completa e consumidor público continuam pendentes.
+
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 
 O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução já usa os ponteiros atuais, conforme [leitura atual](MP-13-leitura-atual.md). A composição dos normalizadores e a prova financeira fresca continuam pendentes.

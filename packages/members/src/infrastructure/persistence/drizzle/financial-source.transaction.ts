@@ -21,6 +21,7 @@ import type {
 import { lockBillingAccountState } from './billing-owner-lock'
 import type { Database } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
+import { normalizeFinancialHosting } from './financial-hosting-normalizer'
 import { financialEntitlementSourceHeads as heads } from './financial-source-schema'
 import { hostingInbox } from './hosting-schema'
 import { DrizzlePurchaseContractRepository } from './purchase-contract.repository'
@@ -183,6 +184,7 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
         source: Object.freeze({ ...reference.source }),
         observation: freezeObservation(observation),
         hosting: Object.freeze({
+          normalize: async () => normalizeFinancialHosting(tx, scope, () => this.now()),
           project: async (rawBinding: PublicationBinding) => {
             const binding = PublicationBindingSchema.parse(rawBinding)
             if (binding.accountId !== accountId) throw new FinancialSourceConflictError()
