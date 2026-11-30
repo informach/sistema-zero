@@ -1,4 +1,5 @@
 import type { LessonSection } from './index'
+import { applyPintaLessonModelChange, type PintaLessonModelChange } from './pinta-lesson-model-change'
 import {
   applyStudioProjectExampleChange,
   preserveStudioExampleContent,
@@ -65,6 +66,7 @@ export interface LessonDraft<T extends { kind: string } = DraftBlockContent> {
 /** Content travels per block; moving a tool never retransmits its project. */
 export type LessonDraftChange<T extends { kind: string } = DraftBlockContent> =
   | StudioProjectExampleChange
+  | PintaLessonModelChange
   | { type: 'block'; block: DraftBlock<T>; sectionId?: string | null }
   | { type: 'remove-block'; blockId: string }
   | { type: 'structure'; sections: LessonSection[] }
@@ -90,6 +92,8 @@ export function applyLessonDraftChange<T extends { kind: string }>(
   switch (change.type) {
     case 'studio-example':
       return applyStudioProjectExampleChange(document, change)
+    case 'pinta-model':
+      return applyPintaLessonModelChange(document, change)
     case 'metadata':
       return {
         ...document,

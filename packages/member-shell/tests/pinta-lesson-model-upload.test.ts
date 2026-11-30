@@ -37,7 +37,11 @@ async function fixture() {
     requestId,
     bytes: gzip.length,
     sha256,
-    root: { id: file.document.root.id, kind: file.document.root.kind, name: file.document.root.name },
+    root: {
+      id: file.document.root.id,
+      kind: file.document.root.kind,
+      name: file.document.root.name,
+    },
     contentFingerprint: fingerprint,
   }
   const files = new Map<string, Buffer>(),
@@ -274,7 +278,6 @@ test('cancelamento durante autorização não prepara PUT nem devolve assinatura
   }
 })
 
-
 test('metadados anteriores à admissão do codec não confirmam o arquivo normalizado', async () => {
   const f = await fixture()
   try {
@@ -285,5 +288,7 @@ test('metadados anteriores à admissão do codec não confirmam o arquivo normal
     expect(f.created).toEqual([])
     expect(f.signed).toEqual([])
     expect((await f.call('POST')).status).toBe(200)
-  } finally { f.close() }
+  } finally {
+    f.close()
+  }
 })

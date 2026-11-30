@@ -1,3 +1,4 @@
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
 import type { InteractiveBlock } from '@sistemazero/core/learning'
 
@@ -449,6 +450,8 @@ export interface PintaBlock {
  * desconhecido — quem chama decide (a autoria recusa; a leitura degrada).
  */
 export function pintaAssetKindOf(block: PintaBlock): PintaAssetKindName | null {
+  const model = PintaLessonModelSchema.safeParse(block.initialAsset)
+  if (model.success) return model.data.root.kind
   const kind = (block.initialAsset as { kind?: unknown } | null | undefined)?.kind
   return typeof kind === 'string' && (PINTA_ASSET_KINDS as readonly string[]).includes(kind)
     ? (kind as PintaAssetKindName)
