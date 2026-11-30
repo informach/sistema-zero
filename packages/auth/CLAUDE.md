@@ -17,6 +17,14 @@ Não ligar as rotas públicas de família antes dessas dependências.
 
 ## Fundação familiar da fase 1 (em implementação)
 
+`Core/assurance`, domínio `assurance` e `DrizzleAssurancePolicyRepository` preparam
+políticas etárias imutáveis por finalidade/sujeito, CAS, revisão real com FK,
+retirada terminal, hash recalculado e qualificação com lease de dois segundos.
+Declaração permanece insuficiente; idade não cria guarda. Migration0040 gerada
+cria sete tabelas novas, sem modificar tabelas ativas. SQL9/43, unidade16/35 e
+revisão independente passaram. SEM DI/HTTP/UI/avaliação operacional; não ativar
+cadastro ou permissões por esse bloco. Ver docs/implantacao/fase-1/afericao-etaria.md.
+
 `members-profile-capacity.gateway.ts` e a porta ProfileCapacityGateway estão preparados
 SEM DI/worker: credencial dedicada de admissão, corpo durável e recibo correlacionado
 por operação/alocação/perfil/fonte/versões. Motivos409 tipados ficam distintos de

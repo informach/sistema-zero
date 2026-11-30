@@ -1,4 +1,11 @@
 import {
+  ASSURANCE_METHODS,
+  ASSURANCE_OUTCOMES,
+  ASSURANCE_PURPOSES,
+  ASSURANCE_WITHDRAW_REASONS,
+  type AssuranceRules,
+} from '@sistemazero/core/assurance'
+import {
   CONSENT_POLICY_WITHDRAW_REASONS,
   CONSENT_PURPOSES,
   type ConsentPurpose,
@@ -1283,7 +1290,241 @@ export const profileDetailsOperations = auth.table(
   ],
 )
 
+/** Políticas etárias versionadas. Idade, autoridade parental e licença são fatos separados. */
+export const assurancePolicies = auth.table(
+  'assurance_policies',
+  {
+    id: uuid('id').primaryKey(),
+    purpose: text('purpose', { enum: ASSURANCE_PURPOSES }).notNull(),
+    subjectKind: text('subject_kind', { enum: ['account', 'profile'] }).notNull(),
+    policyVersion: text('policy_version').notNull(),
+    rules: jsonb('rules').$type<AssuranceRules>().notNull(),
+    bodySha256: text('body_sha256').notNull(),
+    state: text('state', { enum: ['draft', 'published', 'withdrawn'] })
+      .notNull()
+      .default('draft'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    publicationRef: uuid('publication_ref'),
+    publishedBy: uuid('published_by'),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    foreignKey({
+      name: 'assurance_policies_review_fk',
+      columns: [t.publicationRef, t.id, t.bodySha256, t.publishedBy, t.publishedAt],
+      foreignColumns: [
+        assurancePolicyReviews.id,
+        assurancePolicyReviews.policyId,
+        assurancePolicyReviews.bodySha256,
+        assurancePolicyReviews.reviewedBy,
+        assurancePolicyReviews.reviewedAt,
+      ],
+    }).onDelete('restrict'),
+    unique('assurance_policies_revision_uq').on(t.purpose, t.subjectKind, t.policyVersion),
+    uniqueIndex('assurance_policies_current_uq')
+      .on(t.purpose, t.subjectKind)
+      .where(sql`${t.state} = 'published'`),
+    check('assurance_policies_purpose_ck', sql`${t.purpose} in (${sqlList(ASSURANCE_PURPOSES)})`),
+    check('assurance_policies_subject_ck', sql`${t.subjectKind} in ('account','profile')`),
+    check('assurance_policies_state_ck', sql`${t.state} in ('draft','published','withdrawn')`),
+    check(
+      'assurance_policies_rules_ck',
+      sql`jsonb_typeof(${t.rules}) = 'object' and ${t.bodySha256} ~ '^[0-9a-f]{64}$' and char_length(${t.policyVersion}) between 1 and 100`,
+    ),
+    check(
+      'assurance_policies_publication_ck',
+      sql`(${t.state} = 'draft' and ${t.publicationRef} is null and ${t.publishedBy} is null and ${t.publishedAt} is null) or (${t.state} in ('published','withdrawn') and ${t.publicationRef} is not null and ${t.publishedBy} is not null and ${t.publishedAt} is not null and ${t.publishedAt} >= ${t.createdAt})`,
+    ),
+  ],
+)
+
+/** Recibo real de revisão; não aceita identificador isolado como aprovação. */
+export const assurancePolicyReviews = auth.table(
+  'assurance_policy_reviews',
+  {
+    id: uuid('id').primaryKey(),
+    policyId: uuid('policy_id').notNull(),
+    bodySha256: text('body_sha256').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    reviewedBy: uuid('reviewed_by').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    previousPolicyId: uuid('previous_policy_id'),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('assurance_policy_reviews_policy_uq').on(t.policyId),
+    unique('assurance_policy_reviews_request_uq').on(t.reviewedBy, t.requestId),
+    unique('assurance_policy_reviews_receipt_uq').on(
+      t.id,
+      t.policyId,
+      t.bodySha256,
+      t.reviewedBy,
+      t.reviewedAt,
+    ),
+    foreignKey({
+      name: 'assurance_policy_reviews_policy_fk',
+      columns: [t.policyId],
+      foreignColumns: [assurancePolicies.id],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'assurance_policy_reviews_previous_fk',
+      columns: [t.previousPolicyId],
+      foreignColumns: [assurancePolicies.id],
+    }).onDelete('restrict'),
+    check(
+      'assurance_policy_reviews_hash_ck',
+      sql`${t.bodySha256} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'assurance_policy_reviews_previous_ck',
+      sql`${t.previousPolicyId} is null or ${t.previousPolicyId} <> ${t.policyId}`,
+    ),
+  ],
+)
+
+export const assurancePolicyWithdrawals = auth.table(
+  'assurance_policy_withdrawals',
+  {
+    id: uuid('id').primaryKey(),
+    policyId: uuid('policy_id')
+      .notNull()
+      .references(() => assurancePolicies.id, { onDelete: 'restrict' }),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    withdrawnBy: uuid('withdrawn_by').notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }).notNull(),
+    reason: text('reason', { enum: ASSURANCE_WITHDRAW_REASONS }).notNull(),
+  },
+  (t) => [
+    unique('assurance_policy_withdrawals_policy_uq').on(t.policyId),
+    unique('assurance_policy_withdrawals_request_uq').on(t.withdrawnBy, t.requestId),
+    check('assurance_policy_withdrawals_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'assurance_policy_withdrawals_reason_ck',
+      sql`${t.reason} in (${sqlList(ASSURANCE_WITHDRAW_REASONS)})`,
+    ),
+  ],
+)
+
+export const assurancePolicyMethods = auth.table(
+  'assurance_policy_methods',
+  {
+    id: uuid('id').primaryKey(),
+    policyId: uuid('policy_id')
+      .notNull()
+      .references(() => assurancePolicies.id, { onDelete: 'restrict' }),
+    kind: text('kind', { enum: ASSURANCE_METHODS }).notNull(),
+  },
+  (t) => [
+    unique('assurance_policy_methods_kind_uq').on(t.policyId, t.kind),
+    unique('assurance_policy_methods_identity_uq').on(t.id, t.policyId, t.kind),
+    check('assurance_policy_methods_kind_ck', sql`${t.kind} in (${sqlList(ASSURANCE_METHODS)})`),
+  ],
+)
+
+/** Evidência mínima privada; autores históricos não são FK para o login removível. */
+export const assuranceEvidence = auth.table(
+  'assurance_evidence',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').references(() => profiles.id, { onDelete: 'cascade' }),
+    accountId: uuid('account_id').references(() => users.id, { onDelete: 'cascade' }),
+    profileDetailsVersion: integer('profile_details_version'),
+    policyId: uuid('policy_id').notNull(),
+    methodRef: uuid('method_ref').notNull(),
+    methodKind: text('method_kind', { enum: ASSURANCE_METHODS }).notNull(),
+    outcome: text('outcome', { enum: ASSURANCE_OUTCOMES }).notNull(),
+    ageBand: text('age_band', { enum: ['under_13', '13_to_15', '16_to_17', 'adult'] }),
+    recordedBy: uuid('recorded_by').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+    reviewNote: text('review_note').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+  },
+  (t) => [
+    foreignKey({
+      name: 'assurance_evidence_method_fk',
+      columns: [t.methodRef, t.policyId, t.methodKind],
+      foreignColumns: [
+        assurancePolicyMethods.id,
+        assurancePolicyMethods.policyId,
+        assurancePolicyMethods.kind,
+      ],
+    }).onDelete('restrict'),
+    index('assurance_evidence_profile_idx').on(t.profileId, t.recordedAt),
+    index('assurance_evidence_account_idx').on(t.accountId, t.recordedAt),
+    unique('assurance_evidence_request_uq').on(t.recordedBy, t.requestId),
+    check(
+      'assurance_evidence_subject_ck',
+      sql`(${t.profileId} is not null and ${t.accountId} is null and ${t.profileDetailsVersion} is not null and ${t.profileDetailsVersion} >= 1) or (${t.accountId} is not null and ${t.profileId} is null and ${t.profileDetailsVersion} is null)`,
+    ),
+    check(
+      'assurance_evidence_outcome_ck',
+      sql`(${t.methodKind} = 'declared_age' and ${t.outcome} = 'declared') or (${t.methodKind} = 'manual_age_review' and ${t.outcome} in ('verified','inconclusive'))`,
+    ),
+    check(
+      'assurance_evidence_band_ck',
+      sql`(${t.ageBand} is null or ${t.ageBand} in ('under_13','13_to_15','16_to_17','adult')) and (${t.outcome} <> 'verified' or ${t.ageBand} is not null)`,
+    ),
+    check(
+      'assurance_evidence_note_ck',
+      sql`char_length(btrim(${t.reviewNote})) between 20 and 2000 and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+  ],
+)
+
+/** Estado/confiança derivam da evidência imutável; não duplicar campos autorizadores editáveis. */
+export const assuranceDecisions = auth.table(
+  'assurance_decisions',
+  {
+    id: uuid('id').primaryKey(),
+    evidenceId: uuid('evidence_id')
+      .notNull()
+      .references(() => assuranceEvidence.id, { onDelete: 'cascade' }),
+    assessedAt: timestamp('assessed_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('assurance_decisions_evidence_uq').on(t.evidenceId),
+    check('assurance_decisions_period_ck', sql`${t.expiresAt} > ${t.assessedAt}`),
+  ],
+)
+
+export const assuranceDecisionRevocations = auth.table(
+  'assurance_decision_revocations',
+  {
+    id: uuid('id').primaryKey(),
+    decisionId: uuid('decision_id')
+      .notNull()
+      .references(() => assuranceDecisions.id, { onDelete: 'cascade' }),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    revokedBy: uuid('revoked_by').notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }).notNull(),
+    reason: text('reason', {
+      enum: ['incorrect_evidence', 'subject_request', 'policy_review'],
+    }).notNull(),
+  },
+  (t) => [
+    unique('assurance_decision_revocations_decision_uq').on(t.decisionId),
+    unique('assurance_decision_revocations_request_uq').on(t.revokedBy, t.requestId),
+    check('assurance_decision_revocations_hash_ck', sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      'assurance_decision_revocations_reason_ck',
+      sql`${t.reason} in ('incorrect_evidence','subject_request','policy_review')`,
+    ),
+  ],
+)
+
 export const schema = {
+  assurancePolicies,
+  assurancePolicyReviews,
+  assurancePolicyWithdrawals,
+  assurancePolicyMethods,
+  assuranceEvidence,
+  assuranceDecisions,
+  assuranceDecisionRevocations,
   profileDetailsOperations,
   familyIdentityBackfillRuns,
   familyIdentityBackfillItems,

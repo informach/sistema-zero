@@ -281,6 +281,13 @@
       "when": 1796055970265,
       "tag": "0039_cheerful_rocket_raccoon",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796072757661,
+      "tag": "0040_late_lady_vermin",
+      "breakpoints": true
     }
   ]
 }
