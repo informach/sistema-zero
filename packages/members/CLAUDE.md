@@ -4287,3 +4287,12 @@ prova. Depois do lote, a política resolve as fontes atuais, preservando uma per
 confirmada mesmo quando outra consulta falha. A rota interna transmite o sinal do pedido.
 O evento financeiro novo e os players ainda dependem da reação administrativa, concessão/revogação
 e consumidor completos, além do aceite integrado. Ver `docs/qa/multiplayer/MP-13-refresh-automatico-na-execucao.md`.
+
+Nos contratos novos já cumpridos, a unidade administrativa já recalcula as fontes usando a cabeça
+financeira persistida e o histórico real, no mesmo commit da matrícula e da auditoria. Não renova
+`sourceObservedAt`, não chama rede e não transforma proprietário legado de perfil em comprador.
+As projeções conhecidas da conta ganham época nova, cache vencido e evento de política na mesma
+transação. São invalidações negativas; a execução recalcula e preserva fontes independentes.
+Metadata/projeções são limitadas e atualizadas em lote. Falha na outbox ou no normalizador reverte
+matrícula, auditoria, fontes e época. Proteção de leitura contra Admin desatualizado e fontes
+manuais/legadas/institucionais completas seguem exigidas. Ver `docs/qa/multiplayer/MP-13-reacao-administrativa-transacional.md`.

@@ -17,6 +17,8 @@ import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
 import { entitlementAdminActions } from './entitlement-admin-schema'
+import { reactToFinancialEntitlementAdmin } from './financial-hosting-admin-reaction'
+import { invalidateHostingPoliciesAfterAdmin } from './hosting-policy-invalidation'
 import { entitlements } from './schema'
 
 /** Explicit admin intent and its exact local mutation. No network or fabricated financial source. */
@@ -130,6 +132,18 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
       }
       const payloadHash = hashEntitlementAdminAction(record)
       await tx.insert(entitlementAdminActions).values({ ...record, payloadHash })
+      const hostingAccountId = await reactToFinancialEntitlementAdmin(
+        tx,
+        after,
+        () => new Date(now.getTime()),
+      )
+      if (hostingAccountId)
+        await invalidateHostingPoliciesAfterAdmin(tx, {
+          accountId: hostingAccountId,
+          actionId,
+          payloadHash,
+          now,
+        })
       return value
     })
   }

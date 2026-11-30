@@ -1065,6 +1065,146 @@ test('a real finite Admin grant still authorizes after financial proof expiry wi
   expect(decision.multiplayer.recheckAt).toBe(new Date(f.clock().getTime() + 15000).toISOString())
 })
 
+test('an actual Admin revoke immediately updates financial execution without another money refresh', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const binding = executionBinding(f.accountId)
+  const policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  const before = await policies.resolve(binding, f.clock)
+  expect(before.multiplayer.allowed).toBe(true)
+  const monetaryBefore = await rig.db
+    .sql`select source_version,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+  )
+  for (const item of f.fulfillment.items) {
+    const entitlement = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+      `payment:${f.source.id}:${item.productId}`,
+    )
+    if (!entitlement) throw new Error('Missing controlled purchased entitlement')
+    await admin.execute({ id: entitlement.id, actorId: randomUUID(), action: 'revoke' })
+  }
+  const decisions = await policies.resolve(binding, f.clock)
+  expect(decisions.multiplayer.allowed).toBe(false)
+  expect(decisions.multiplayer.reason).toBe('ACCESS_ENDED')
+  expect(decisions.multiplayer.effectiveEnd).toBe(f.clock().toISOString())
+  expect(decisions.multiplayer.rightsEpoch).toBeGreaterThan(before.multiplayer.rightsEpoch)
+  expect(
+    await rig.db
+      .sql`select source_version,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
+  ).toEqual(monetaryBefore)
+})
+
+test('an Admin restoration immediately publishes its own finite authority while the stored financial proof remains expired', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+  )
+  const ids: string[] = []
+  for (const item of f.fulfillment.items) {
+    const entitlement = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+      `payment:${f.source.id}:${item.productId}`,
+    )
+    if (!entitlement) throw new Error('Missing controlled purchased entitlement')
+    ids.push(entitlement.id)
+    await admin.execute({ id: entitlement.id, actorId: randomUUID(), action: 'revoke' })
+  }
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  const monetaryBefore = await rig.db
+    .sql`select source_version,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+  const requested = new Date(f.clock().getTime() + 6 * 3600000)
+  await admin.execute({
+    id: ids[0]!,
+    actorId: randomUUID(),
+    action: 'extend',
+    expiresAt: requested,
+  })
+  const decision = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    executionBinding(f.accountId),
+    f.clock,
+  )
+  expect(decision.multiplayer.allowed).toBe(true)
+  expect(decision.multiplayer.effectiveEnd).toBe(requested.toISOString())
+  expect(
+    await rig.db
+      .sql`select source_version,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
+  ).toEqual(monetaryBefore)
+})
+
+test('Admin hosting reaction rolls back entitlement, audit, source heads and epoch when its policy outbox fails', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const binding = executionBinding(f.accountId)
+  const policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  await policies.resolve(binding, f.clock)
+  const repository = new DrizzleEntitlementRepository(connection.db)
+  const row = await repository.findByIdempotencyKey(
+    `payment:${f.source.id}:${f.fulfillment.items[0]!.productId}`,
+  )
+  if (!row) throw new Error('Missing controlled entitlement')
+  const sourcesBefore = await rig.db
+    .sql`select source_kind,source_id,source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  const projectionBefore = await rig.db
+    .sql`select rights_epoch,projection_hash,single_player_allowed,multiplayer_allowed from members.studio_hosting_projection where profile_id=${binding.profileId}`
+  const outboxBefore = await rig.db
+    .sql`select event_id from members.hosting_outbox where aggregate_id=${binding.profileId} order by aggregate_version`
+  await rig.db.sql.unsafe(`create table members.test_admin_policy_failures(profile_id uuid primary key);
+    create function members.test_reject_admin_policy() returns trigger language plpgsql as $$
+      begin if NEW.kind='studio.hosting-policy-changed' and exists(select 1 from members.test_admin_policy_failures where profile_id=NEW.aggregate_id) then
+        raise exception 'controlled admin policy outbox failure' using errcode='23514',constraint='test_admin_policy_outbox_failure'; end if; return NEW; end; $$;
+    create trigger test_reject_admin_policy before insert on members.hosting_outbox for each row execute function members.test_reject_admin_policy();`)
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+  )
+  try {
+    await rig.db.sql`insert into members.test_admin_policy_failures values (${binding.profileId})`
+    expect(
+      await sqlRejection(admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })),
+    ).toEqual({ code: '23514', constraint: 'test_admin_policy_outbox_failure' })
+    const retained = await repository.findById(row.id)
+    expect(retained?.status).toBe('active')
+    expect(retained?.version).toBe(row.version)
+    expect(
+      await rig.db
+        .sql`select id from members.entitlement_admin_actions where entitlement_id=${row.id}`,
+    ).toHaveLength(0)
+    expect(
+      await rig.db
+        .sql`select source_kind,source_id,source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`,
+    ).toEqual(sourcesBefore)
+    expect(
+      await rig.db
+        .sql`select rights_epoch,projection_hash,single_player_allowed,multiplayer_allowed from members.studio_hosting_projection where profile_id=${binding.profileId}`,
+    ).toEqual(projectionBefore)
+    expect(
+      await rig.db
+        .sql`select event_id from members.hosting_outbox where aggregate_id=${binding.profileId} order by aggregate_version`,
+    ).toEqual(outboxBefore)
+  } finally {
+    await rig.db.sql.unsafe(`drop trigger if exists test_reject_admin_policy on members.hosting_outbox;
+      drop function if exists members.test_reject_admin_policy(); drop table if exists members.test_admin_policy_failures;`)
+  }
+  await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
+  expect((await repository.findById(row.id))?.status).toBe('revoked')
+  const [invalidated] = await rig.db
+    .sql`select rights_epoch,multiplayer_allowed,recheck_at from members.studio_hosting_projection where profile_id=${binding.profileId}`
+  expect(invalidated?.multiplayer_allowed).toBe(false)
+  expect(new Date(invalidated!.recheck_at).getTime()).toBe(f.clock().getTime())
+  // The untouched product is an independent, actual purchased authority. Cache invalidation
+  // must cause a new calculation, never suppress that valid source.
+  expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
+})
+
 test('actual financial snapshot, head, receipt and prepared grant commit together; fresh replay keeps the version', async () => {
   const f = await fixture()
   const first = await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
@@ -1265,8 +1405,8 @@ test('derived Kids and adult permanent Mural visitors do not become hosting righ
 
 test('real Admin revocation and shorter restoration produce separate manual authority that survives a real recorded refund', async () => {
   const f = await fixture({ multiplayer: true }),
-    cut = Date.parse(f.input.observation.observedAt) - 2000,
-    release = cut + 1000,
+    cut = f.clock().getTime(),
+    release = cut + 1,
     requested = new Date(release + 86400000)
   await f.unit.run(f.input, async (scope) => {
     await f.prepared.apply(scope)
@@ -1284,6 +1424,9 @@ test('real Admin revocation and shorter restoration produce separate manual auth
   await admin.execute({ id: item.id, actorId, action: 'revoke' })
   adminTime = new Date(release)
   await admin.execute({ id: item.id, actorId, action: 'extend', expiresAt: requested })
+  // These explicit controlled Admin instants follow the prior normalization. Wait only
+  // until the actual money authority reaches them before asking for its next observation.
+  await moneyConnection.sql`select pg_sleep(greatest(0,extract(epoch from (${new Date(release).toISOString()}::timestamptz-clock_timestamp()))))`
   const fresh = await f.journal.resolveCurrent(f.input.requested, f.input.expectedConsumerId)
   f.setClock(Date.parse(fresh.observedAt) + 100)
   await f.unit.run({ ...f.input, observation: fresh }, (scope) => scope.hosting.normalize())

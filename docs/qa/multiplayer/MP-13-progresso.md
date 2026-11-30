@@ -48,6 +48,8 @@ O cancelamento recebido já atravessa os dois clientes e o handler do Funil. Em 
 
 A execução já aciona a atualização autenticada com lote limitado e agenda por fonte, antes de resolver a política atual; ver [atualização automática](MP-13-refresh-automatico-na-execucao.md). A revisão também corrigiu a [revalidação de instantes financeiros](MP-13-revalidacao-do-relogio-financeiro.md). Reação administrativa, concessão/revogação e consumidor completo ainda são obrigatórios.
 
+Para contratos novos já cumpridos, a [reação administrativa transacional](MP-13-reacao-administrativa-transacional.md) liga matrícula, auditoria, fontes normalizadas, invalidação de época e outbox, sem renovar a prova monetária. Proteção de leitura contra Admin desatualizado, reconciliação legada/manual/institucional e consumidor completo continuam pendentes.
+
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 
 O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução já usa os ponteiros atuais, conforme [leitura atual](MP-13-leitura-atual.md). A composição dos normalizadores e a prova financeira fresca continuam pendentes.
