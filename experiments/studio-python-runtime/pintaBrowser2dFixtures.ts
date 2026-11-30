@@ -104,7 +104,12 @@ async function worlds() {
   )
   if (legacy.scene.physics !== 'legacy')
     throw Error('A Vila com plataforma devia sair na física antiga')
-  return Promise.all([world(child.json), world(broken), embedPintaRegionImage(cover, legacy.json)])
+  const [valid, corrupt, platformImage] = await Promise.all([
+    world(child.json), world(broken), embedPintaRegionImage(cover, legacy.json),
+  ])
+  // Stored materials must pass full project admission. The program corrupts its
+  // own second file after boot to exercise the compositor's independent rollback.
+  return { pngs: [valid, valid, platformImage], corrupt: corrupt.png }
 }
 const ASSET_IDS = ['mundo', 'recusa', 'plataforma'] as const
 
@@ -249,7 +254,7 @@ export async function pintaBrowser2dProject(name: string) {
   const project = documentFixture('python', 'pro')
   if (project.programmingLanguage !== 'python' || project.kind !== 'pro') throw Error('fixture')
   captured ??= worlds()
-  const pngs = await captured
+  const { pngs, corrupt } = await captured
   project.id = name
   project.name = 'A Vila e a Floresta — navegador'
   project.installedExtensions = [{ ...extension, installedAt: project.createdAt }]
@@ -273,7 +278,10 @@ export async function pintaBrowser2dProject(name: string) {
   const folder = pintaSceneAssetPath(extension.id, 'mundo').slice(0, -'/mundo.png'.length)
   const source = isPgzero ? pgzero(supplied, folder) : raylib(supplied, folder)
   const composed = isPgzero ? pythonPintaPgzeroBrowser : pythonPintaRaylib2dBrowser
-  project.tree = pythonFilesToTree({ 'main.py': supplied ? source : `${composed}\n${source}` })
+  const hostileFile = `import base64\nfrom pathlib import Path\nPath('${folder}/recusa.png').write_bytes(base64.b64decode('${Buffer.from(corrupt).toString('base64')}'))\n`
+  project.tree = pythonFilesToTree({
+    'main.py': hostileFile + (supplied ? source : `${composed}\n${source}`),
+  })
   project.assets = await bindRegionalFixtureAssets(materialAssets)
   return project
 }
