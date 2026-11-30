@@ -100,3 +100,30 @@ test('raiz trocada por outra instância durante a captura não produz upload do 
   await expect(produce()).rejects.toThrow('mudou durante')
   expect((await f.port.capture())?.rootId).toBe(f.dependency.id)
 })
+
+test('peça alterada durante a captura não confirma JSON antigo mesmo com a mesma raiz', async () => {
+  const f = await fixture()
+  let first = true
+  const fingerprints: Array<string | null> = []
+  const store = {
+    ...f.store,
+    lessonDocument: {
+      ...f.port,
+      capture: async () => {
+        const snapshot = await f.port.capture()
+        if (first) {
+          first = false
+          const dependency = await f.store.loadAssetById(f.dependency.id)
+          if (!dependency || dependency.kind !== 'tileset') throw Error('Peça esperada')
+          const changed = structuredClone(dependency)
+          changed.tiles[0]!.data[0] = changed.tiles[0]!.data[0] === 0 ? 1 : 0
+          await f.store.persistAsset(changed)
+        }
+        return snapshot
+      },
+    },
+  }
+  await expect(pintaDraftProducer({ store, rootId: f.root.id }, (value) => fingerprints.push(value))()).rejects.toThrow('mudou durante')
+  expect(fingerprints).toEqual([])
+  expect((await f.port.capture())?.rootId).toBe(f.root.id)
+})

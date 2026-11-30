@@ -17,11 +17,18 @@ export function createPintaLessonEditorPersistence(base: PintaPersistence<PintaW
       for (const asset of incoming) catalog.set(asset.id, asset)
       const root = catalog.get(confirmed.rootId)
       const assets = root && collectAssetBundle(root, catalog, new Map())
-      if (!root || !assets || incoming.some((asset) => !assets.some((member) => member.id === asset.id)))
+      if (
+        !root ||
+        !assets ||
+        incoming.some((asset) => !assets.some((member) => member.id === asset.id))
+      )
         throw new PintaLocalStorageError('Não consegui conferir o desenho e todas as suas peças.')
       confirmed = await port.replace({ rootId: confirmed.rootId, assets }, confirmed.basis)
     })
-    tail = operation.then(() => {}, () => {})
+    tail = operation.then(
+      () => {},
+      () => {},
+    )
     return operation
   }
   const persistence: PintaPersistence<PintaWorkshopAsset> = {

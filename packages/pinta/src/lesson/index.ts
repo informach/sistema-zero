@@ -21,6 +21,7 @@ export * from '../assets'
  * perfil), isolado da galeria pessoal da criança.
  */
 export { createPintaPersistence, type PintaPersistence } from '../state/persistence'
+export { createWorkshopPintaPersistence } from '../state/workshopPersistence'
 export type {
   PintaHandle,
   PintaLessonDocumentSnapshot,

@@ -40,6 +40,8 @@ export interface PintaLessonLocalSnapshot<Asset extends PintaWorkshopAsset>
 }
 export interface PintaLessonLocalPort<Asset extends PintaWorkshopAsset> {
   capture(): Promise<PintaLessonLocalSnapshot<Asset> | null>
+  /** Refuses any root or dependency changed since this complete capture. */
+  confirm(basis: PintaLessonLocalBasis): Promise<void>
   seed(document: PintaLessonLocalDocument<Asset>): Promise<PintaLessonLocalSnapshot<Asset>>
   adopt(rootId: string): Promise<PintaLessonLocalSnapshot<Asset>>
   replace(
@@ -364,6 +366,12 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
         snapshot,
         changedIds: [],
       })),
+    async confirm(basis) {
+      await io.transact((records, snapshot) => {
+        assertBasis(records, snapshot, basis)
+        return { value: undefined, snapshot, changedIds: [] }
+      })
+    },
     async seed(input) {
       const document = detach(input)
       return io.transact((records, snapshot) => {
@@ -406,7 +414,8 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
     async rememberRecovery(json, basis, expected) {
       await remember(json, basis, false, recoveryRevision(expected))
     },
-    replaceRemembering: (json, basis, expected) => remember(json, basis, true, recoveryRevision(expected)),
+    replaceRemembering: (json, basis, expected) =>
+      remember(json, basis, true, recoveryRevision(expected)),
     async swapRecovery(basis, recovery) {
       const known = recoveryObserved.get(recovery)
       if (!known) throw new PintaLessonDocumentConflictError()

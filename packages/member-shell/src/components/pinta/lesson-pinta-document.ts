@@ -16,7 +16,7 @@ import { decideLessonDraftSeed } from '../../lib/lesson-draft-seed'
 import { decodePintaLessonSeed } from '../../lib/pinta-lesson-document'
 
 export interface PintaDocumentDraftDeps {
-  channel: LessonDraftChannel
+  channel?: LessonDraftChannel
   blockId: string
   store: PintaPersistence<PintaWorkshopAsset>
   /** Identifies an old single-drawing database; never a timestamp-based choice. */
@@ -68,20 +68,26 @@ export async function preparePintaDocumentDraft(
   deps: PintaDocumentDraftDeps & {
     submission: { at: number; fingerprint: string | null } | null
     readSubmission(): Promise<unknown | null>
+    signal?: AbortSignal
   },
 ) {
   const port = authority(deps.store)
+  deps.signal?.throwIfAborted()
   const local = await localDocument(deps)
   const recovery = await port.captureRecovery()
   const localFile = local ? await encoded(local.root, local.assets) : null
   let remote: LessonDraftRemote | null = null
-  let reachable = true
+  let reachable = !!deps.channel
   try {
-    remote = await deps.channel.peek(deps.blockId)
+    remote = deps.channel ? await deps.channel.peek(deps.blockId, { signal: deps.signal }) : null
   } catch (error) {
+    deps.signal?.throwIfAborted()
     if (error instanceof LessonDraftOutdatedError) throw error
     reachable = false
   }
+  deps.signal?.throwIfAborted()
+  if (!reachable && localFile)
+    return { document: localFile.json, rootId: local?.rootId, upload: false, other: !!recovery }
   if (remote && !canReadRemote(remote))
     return {
       document: localFile?.json ?? null,
@@ -92,7 +98,7 @@ export async function preparePintaDocumentDraft(
     }
   const decision = decideLessonDraftSeed({
     local: localFile ? { at: localFile.updatedAt, fingerprint: localFile.fingerprint } : null,
-    mark: deps.channel.mark(deps.blockId),
+    mark: deps.channel?.mark(deps.blockId) ?? null,
     cloud: remote
       ? {
           at: remote.syncedAt,
@@ -110,9 +116,16 @@ export async function preparePintaDocumentDraft(
   if (decision.open === 'local') {
     if (local && remote && decision.backupCloud) {
       const incoming = await download(remote)
-      await port.rememberRecovery((await encoded(incoming.root, incoming.assets)).json, local.basis, recovery?.basis ?? null)
+      deps.signal?.throwIfAborted()
+      const file = await encoded(incoming.root, incoming.assets)
+      deps.signal?.throwIfAborted()
+      await port.rememberRecovery(
+        file.json,
+        local.basis,
+        recovery?.basis ?? null,
+      )
     }
-    if (remote && decision.adoptRevision !== null && localFile)
+    if (remote && decision.adoptRevision !== null && localFile && deps.channel)
       deps.channel.setMark(deps.blockId, {
         revision: decision.adoptRevision,
         updatedAt: decision.upload
@@ -129,6 +142,7 @@ export async function preparePintaDocumentDraft(
             .then((raw) => (raw === null ? null : decodePintaLessonSeed(raw)))
     if (incoming) {
       const file = await encoded(incoming.root, incoming.assets)
+      deps.signal?.throwIfAborted()
       opened = local
         ? await port.replaceRemembering(file.json, local.basis, recovery?.basis ?? null)
         : await port.seed({ rootId: incoming.root.id, assets: incoming.assets })
@@ -138,7 +152,7 @@ export async function preparePintaDocumentDraft(
         throw Error('O desenho mudou em outra janela. Abra a aula de novo.')
       document = accepted.json
       fromCloud = decision.open === 'cloud'
-      if (fromCloud && remote)
+      if (fromCloud && remote && deps.channel)
         deps.channel.setMark(deps.blockId, {
           revision: remote.revision,
           updatedAt: accepted.updatedAt,
@@ -177,7 +191,11 @@ export async function resolvePintaDocumentConflict(
     await port.rememberRecovery(incomingFile.json, current.basis, recovery?.basis ?? null)
     return { kept: true, document: null, rootId: current.rootId, adoptedAt: null }
   }
-  const opened = await port.replaceRemembering(incomingFile.json, current.basis, recovery?.basis ?? null)
+  const opened = await port.replaceRemembering(
+    incomingFile.json,
+    current.basis,
+    recovery?.basis ?? null,
+  )
   const accepted = await encoded(opened.root, opened.assets)
   return {
     kept: true,
@@ -212,10 +230,19 @@ export async function migrateHistoricalPintaRecovery(
   const assets = await source.listAllAssets()
   if (source.getReadIssues?.().length) throw new LessonDraftOutdatedError()
   if (!assets.length) return false
-  const known = deps.historicalRootId ? assets.find((asset) => asset.id === deps.historicalRootId) : null
+  const known = deps.historicalRootId
+    ? assets.find((asset) => asset.id === deps.historicalRootId)
+    : null
   const root = known ?? (assets.length === 1 ? assets[0] : null)
   if (!root) throw Error('Há mais de um desenho na recuperação antiga. Seus dados foram mantidos.')
   const file = await encoded(root, assets)
   await port.rememberRecovery(file.json, current.basis, null)
   return true
+}
+
+/** A concurrent seed is reopened as the actual stored root, rather than replaced by the model. */
+export async function seedPintaLessonDocument(store: PintaDocumentDraftDeps['store'], raw: unknown) {
+  const document = await decodePintaLessonSeed(raw)
+  const snapshot = await authority(store).seed({ rootId: document.root.id, assets: document.assets })
+  return { ...(await encoded(snapshot.root, snapshot.assets)), rootId: snapshot.rootId }
 }

@@ -205,9 +205,11 @@ export function pintaDraftProducer(
       if (!encoded.ok) throw new Error('Não consegui conferir o desenho e todas as suas peças.')
       const fingerprint = await pintaLessonDocumentFingerprint(encoded.document)
       if (!fingerprint) throw new Error('Não consegui confirmar o conteúdo do desenho.')
-      const current = await deps.store.lessonDocument.capture()
-      if (current?.rootId !== deps.rootId)
-        throw new Error('O desenho aberto mudou durante a gravação. Abra a aula de novo.')
+      try {
+        await deps.store.lessonDocument.confirm(document.basis)
+      } catch (cause) {
+        throw new Error('O desenho aberto mudou durante a gravação. Abra a aula de novo.', { cause })
+      }
       onFingerprint?.(fingerprint)
       return {
         documentJson: encoded.json,

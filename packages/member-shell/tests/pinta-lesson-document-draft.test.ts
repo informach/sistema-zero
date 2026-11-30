@@ -281,7 +281,9 @@ test.each([
 })
 
 test('backup histórico migra uma vez por leitura e o caminho novo não escreve no banco antigo', async () => {
-  const file = await document(), f = storage(), old = storage()
+  const file = await document(),
+    f = storage(),
+    old = storage()
   await f.port.seed({ rootId: file.root.id, assets: file.assets })
   const asset = createPixelSpriteAsset({ name: 'outra', frameSize: 16 })
   await old.store.persistAsset(asset)
@@ -294,25 +296,56 @@ test('backup histórico migra uma vez por leitura e o caminho novo não escreve 
 })
 
 test('migração não apaga outra versão confirmada durante a leitura do banco histórico', async () => {
-  const file = await document(), other = await document(), f = storage()
+  const file = await document(),
+    other = await document(),
+    f = storage()
   const base = await f.port.seed({ rootId: file.root.id, assets: file.assets })
-  const source = { listAllAssets: async () => {
-    await f.port.rememberRecovery(other.json, base.basis)
-    return [createPixelSpriteAsset({ name: 'histórico', frameSize: 16 })]
-  } }
-  await expect(migrateHistoricalPintaRecovery({ store: f.store }, source)).rejects.toThrow('outra janela')
+  const source = {
+    listAllAssets: async () => {
+      await f.port.rememberRecovery(other.json, base.basis)
+      return [createPixelSpriteAsset({ name: 'histórico', frameSize: 16 })]
+    },
+  }
+  await expect(migrateHistoricalPintaRecovery({ store: f.store }, source)).rejects.toThrow(
+    'outra janela',
+  )
   expect((await f.port.captureRecovery())?.root).toEqual(other.root)
 })
 
 test('recuperação histórica ambígua mantém seus desenhos e não escolhe o relógio maior', async () => {
-  const file = await document(), f = storage(), old = storage()
+  const file = await document(),
+    f = storage(),
+    old = storage()
   await f.port.seed({ rootId: file.root.id, assets: file.assets })
   const a = createPixelSpriteAsset({ name: 'um', frameSize: 16 }),
     b = createPixelSpriteAsset({ name: 'dois', frameSize: 16 })
   b.updatedAt = a.updatedAt + 1000
   await old.store.persistAssets([a, b])
   const before = structuredClone(await old.store.listAllAssets())
-  await expect(migrateHistoricalPintaRecovery({ store: f.store }, old.store)).rejects.toThrow('mais de um')
+  await expect(migrateHistoricalPintaRecovery({ store: f.store }, old.store)).rejects.toThrow(
+    'mais de um',
+  )
   expect(structuredClone(await old.store.listAllAssets())).toEqual(before)
   expect(await f.port.captureRecovery()).toBeNull()
+})
+
+test('sem rede o local abre sem buscar entrega nem marcar a conta', async () => {
+  const file = await document(), f = storage()
+  await f.port.seed({ rootId: file.root.id, assets: file.assets })
+  const c = { ...channel(null), peek: async () => { throw Error('offline') } }
+  const result = await preparePintaDocumentDraft({
+    ...deps(f, c), submission: { at: 9000, fingerprint: 'v2:' + 'a'.repeat(64) },
+    readSubmission: async () => { throw Error('A leitura extra não deveria acontecer') },
+  })
+  expect((await value(result.document))?.root).toEqual(file.root)
+  expect(result.upload).toBe(false)
+  expect(c.mark('')).toBeNull()
+})
+
+test('cancelamento de uma abertura não vira banco vazio nem reconhecimento da conta', async () => {
+  const f = storage(), controller = new AbortController(), file = await document()
+  const c = { ...channel(remote(file)), peek: async () => { controller.abort(); return remote(file) } }
+  await expect(preparePintaDocumentDraft({ ...deps(f, c), signal: controller.signal })).rejects.toThrow()
+  expect(await f.port.capture()).toBeNull()
+  expect(c.mark('')).toBeNull()
 })

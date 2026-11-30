@@ -160,7 +160,9 @@ function LessonEditor({
               initial.native ? { workshop: true } : undefined,
             )
     const memory = !persistence || persistence === 'none'
-    const editorPersistence = resolved.lessonDocument ? createPintaLessonEditorPersistence(resolved) : null
+    const editorPersistence = resolved.lessonDocument
+      ? createPintaLessonEditorPersistence(resolved)
+      : null
     const storage = editorPersistence?.persistence ?? resolved
     return {
       seed: initial.root,
@@ -278,6 +280,7 @@ function LessonEditor({
           )
           if (!assets) return null
           const written = await writePintaLessonDocument(root, assets)
+          if (snapshot) await boot.persistence.lessonDocument?.confirm(snapshot.basis)
           if (
             !written.ok ||
             editorRef.current !== editor ||

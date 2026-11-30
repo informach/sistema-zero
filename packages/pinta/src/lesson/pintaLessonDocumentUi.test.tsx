@@ -193,7 +193,7 @@ test('arquivo de recuperação regional guarda a edição viva e a peça observa
   const reopened = await readPintaWorkshopBackup(portable.json)
   expect(reopened.warnings).toEqual([])
   expect(reopened.assets).toEqual([...recovery.assets])
-  expect(structuredClone(await persistence.loadAssetById(source.dependency.id))).toEqual(changed)
+  expect(structuredClone(await persistence.loadAssetById(source.dependency.id))).toEqual(structuredClone(changed))
   const persisted = await persistence.lessonDocument!.capture()
   expect(persisted?.assets).toHaveLength(2)
   if (!persisted || persisted.root.kind !== 'tilemap' || !isPintaAuthoredMap(persisted.root))
@@ -203,7 +203,10 @@ test('arquivo de recuperação regional guarda a edição viva e a peça observa
 
 test('editar as regras regionais confirma o documento e avisa uma única vez', async () => {
   const source = await regional()
-  const persistence = createWorkshopPintaPersistence({ namespace: 'lesson:successive-edits', lessonDocument: true })
+  const persistence = createWorkshopPintaPersistence({
+    namespace: 'lesson:successive-edits',
+    lessonDocument: true,
+  })
   const ref = createRef<PintaHandle>()
   const changes: string[] = []
   render(
@@ -231,12 +234,13 @@ test('editar as regras regionais confirma o documento e avisa uma única vez', a
   expect(typeof result.root.automapping.seed).toBe('number')
   expect(result.root.automapping.seed).not.toBe(source.root.automapping.seed)
   await waitFor(() => expect(changes).toEqual(['saved']))
-  expect(result.assets.find((asset) => asset.id === source.dependency.id)).toEqual(
+  expect(structuredClone(result.assets.find((asset) => asset.id === source.dependency.id))).toEqual(
     source.dependency,
   )
   fireEvent.click(button)
   const next = await capture(ref)
-  if (next.root.kind !== 'tilemap' || !isPintaAuthoredMap(next.root)) throw Error('Regras esperadas')
+  if (next.root.kind !== 'tilemap' || !isPintaAuthoredMap(next.root))
+    throw Error('Regras esperadas')
   expect(next.root.automapping.seed).not.toBe(result.root.automapping.seed)
   await waitFor(() => expect(changes).toEqual(['saved', 'saved']))
 })
