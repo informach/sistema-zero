@@ -197,5 +197,5 @@ export function createPintaLessonModelUploader(
       })
       if (!result.ok) throw Error('Private upload refused')
     },
-  })
+  },f.userId)
 }

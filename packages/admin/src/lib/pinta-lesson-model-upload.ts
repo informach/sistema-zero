@@ -43,6 +43,7 @@ export class PintaLessonModelUpload {
   constructor(
     private readonly lessonId: string,
     private readonly ports: Ports,
+    private readonly authorId: string,
   ) {}
   upload(
     json: string,
@@ -93,13 +94,6 @@ export class PintaLessonModelUpload {
     const contentFingerprint = await owned(() => pintaLessonDocumentFingerprint(document))
     if (!contentFingerprint) throw Error('Não foi possível conferir o modelo completo.')
     const root = { id: document.root.id, name: document.root.name, kind: document.root.kind }
-    const old = PintaLessonModelSchema.safeParse(previous)
-    if (
-      old.success &&
-      canonicalJson(old.data.root) === canonicalJson(root) &&
-      old.data.contentFingerprint === contentFingerprint
-    )
-      return old.data
     if (this.prepared?.json !== json) {
       const gzip = new Uint8Array(
         await owned(() =>
@@ -127,6 +121,9 @@ export class PintaLessonModelUpload {
     }
     const prepared = this.prepared
     if (!prepared) throw Error('A captura do modelo não está disponível.')
+    const old=PintaLessonModelSchema.safeParse(previous)
+    // A progress fingerprint excludes asset names; only the complete compressed file proves this model is unchanged.
+    if(old.success&&sameContent(old.data,prepared.input)&&old.data.sha256===prepared.input.sha256&&old.data.bytes===prepared.input.bytes)return old.data
     if (prepared.confirmed) return structuredClone(prepared.confirmed)
     const target = await owned(() => this.ports.send('PUT', prepared.input, signal))
     if (!object(target) || typeof target.uploadUrl !== 'string')
@@ -134,6 +131,7 @@ export class PintaLessonModelUpload {
     const ticket = PintaLessonModelUploadSchema.safeParse(target.ticket)
     if (!ticket.success || ticket.data.lessonId !== this.lessonId)
       throw Error('A autorização do arquivo pertence a outra aula.')
+    if(ticket.data.userId!==this.authorId)throw Error('A sessão da autoria mudou. Reabra a aula nesta conta; seu desenho local foi mantido.')
     const { userId, lessonId, ...echo } = ticket.data
     if (canonicalJson(echo) !== canonicalJson(prepared.input))
       throw Error('A autorização difere da captura completa.')

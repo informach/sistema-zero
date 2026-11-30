@@ -10,6 +10,7 @@ export interface PintaModelCaptureState {
 interface Ports<T extends { kind: string }> {
   blockId: string
   assertCurrent(): void
+  assertWritable?(): void
   captureDocument: PintaHandle['captureDocument']
   captureUnsavedDocument: PintaHandle['captureUnsavedDocument']
   captureControls(): boolean
@@ -88,13 +89,16 @@ export class PintaLessonModelCapture<T extends { kind: string }> {
           const previous = this.ports.session
             .getSnapshot()
             .draft?.document.blocks.find((block) => block.id === this.ports.blockId)?.content
+          const writable=()=>{this.current();this.ports.assertWritable?.()}
+          writable()
           const model = await this.ports.uploader.upload(
             snapshot.json,
             this.lifetime.signal,
-            this.current,
+            writable,
             previous && 'initialAsset' in previous ? previous.initialAsset : null,
           )
           this.current()
+          writable()
           if (!this.ports.captureControls())
             throw Error('Os controles do bloco não puderam ser guardados. A edição foi mantida.')
           const block = this.ports.session

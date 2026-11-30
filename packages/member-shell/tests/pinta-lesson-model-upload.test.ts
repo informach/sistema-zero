@@ -324,3 +324,15 @@ test('prévia negada e cancelada não assinam arquivo', async () => {
   )
   expect(signed).toEqual([])
 })
+
+
+test('troca de conta antes do preparo não envia desenho de uma abertura da conta anterior',async()=>{
+  const f=await fixture()
+  try{
+    const uploader=authoringUploader(f)
+    f.switchUser()
+    await expect(uploader.upload(f.json,AbortSignal.timeout(5000),()=>{})).rejects.toThrow('sessão da autoria mudou')
+    expect(f.files.size).toBe(0)
+    expect(f.created).toEqual([])
+  }finally{f.close()}
+})

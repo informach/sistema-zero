@@ -10,6 +10,7 @@ import {
 } from '@dnd-kit/core'
 import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import {
   isInteractiveBlock,
   isPdfAttachment,
@@ -36,7 +37,6 @@ import {
   pintaAssetToWire,
   sanitizePintaAsset,
 } from '@sistemazero/pinta/assets'
-import type { PintaHandle } from '@sistemazero/pinta/lesson'
 import {
   BLOCK_LEVEL_OPTIONS,
   type BlockLevel,
@@ -91,7 +91,7 @@ import {
 import type { ReadyVideo } from '@/components/media/use-video-upload'
 import { VideoThumbnailUploader } from '@/components/media/video-thumbnail-uploader'
 import { VideoUploader } from '@/components/media/video-uploader'
-import { PintaEmbed } from '@/components/pinta/pinta-embed'
+import { PintaLessonAuthoring, type PintaLessonAuthoringHandle } from '@/components/pinta/pinta-lesson-authoring'
 import { StudioBlocksPicker } from '@/components/studio/studio-blocks-picker'
 import { StudioConfigClipboard } from '@/components/studio/studio-config-clipboard'
 import { StudioEmbed } from '@/components/studio/studio-embed'
@@ -116,7 +116,7 @@ import {
   validateBlock,
   validateQuiz,
 } from '@/lib/lesson-block-form'
-import { LessonFormBufferSlot, type LessonFormSnapshot } from '@/lib/lesson-form-buffer'
+import { type LessonFormBuffer, LessonFormBufferSlot, type LessonFormSnapshot } from '@/lib/lesson-form-buffer'
 import { applyLessonVideoDelivery } from '@/lib/lesson-video-delivery'
 import { studioAuthoringChoiceKey } from '@/lib/studio-authoring-options'
 import {
@@ -429,7 +429,10 @@ function LessonEditorSession({
     [blockId],
   )
   // Handle do Pinta embutido — lido no saveBlock (snapshot do desenho inicial).
-  const pintaHandleRef = useRef<PintaHandle | null>(null)
+  const pintaCaptureRef = useRef<PintaLessonAuthoringHandle | null>(null)
+  const [pintaRetained,setPintaRetained]=useState<{opening:LessonFormBuffer<BlockForm>;json:string}|null>(null)
+  const [pintaReplaceBase,setPintaReplaceBase]=useState<{opening:LessonFormBuffer<BlockForm>;json:string}|null>(null)
+  const [changingPintaSeed,setChangingPintaSeed]=useState(false)
   /**
    * O desenho que o embed do Pinta abre. Fixado por `useMemo` na CRIAÇÃO (tipo+tamanho) e vindo do
    * bloco na edição. ⚠️ Trocar o tipo/tamanho recria o desenho — por isso os selects só aparecem
@@ -439,10 +442,20 @@ function LessonEditorSession({
     if (editingBlock?.content.kind === 'pinta' && !editingBlock.content.gallery) {
       // Vem do jsonb: sanea na borda. Malformado → o embed não monta e o save avisa, em vez de
       // abrir um editor com um desenho que sumiria no próximo load.
-      return sanitizePintaAsset(editingBlock.content.initialAsset)
+      return editingBlock.content.initialAsset == null
+        ? createLessonAsset(blockForm.pintaAssetKind, blockForm.pintaSize)
+        : sanitizePintaAsset(editingBlock.content.initialAsset)
     }
     return createLessonAsset(blockForm.pintaAssetKind, blockForm.pintaSize)
   }, [editingBlock, blockForm.pintaAssetKind, blockForm.pintaSize])
+  const pintaSource=useMemo(()=>{
+    if(pintaRetained?.opening===blockOpening)return pintaRetained.json
+    if(editingBlock?.content.kind==='pinta'){
+      const model=PintaLessonModelSchema.safeParse(editingBlock.content.initialAsset)
+      if(model.success)return model.data
+    }
+    return pintaSeed
+  },[pintaRetained,blockOpening,editingBlock,pintaSeed])
   // Bloco cujas ENTREGAS o professor está acompanhando (dialog separado).
 
   const [attOpen, setAttOpen] = useState(false)
@@ -651,17 +664,18 @@ function LessonEditorSession({
           : galleryStudioSeed
         : (studioHandleRef.current?.getProject() ?? undefined)
       if (blockForm.kind === 'studio' && !project) return
-      const asset =
-        blockForm.kind === 'pinta' ? (pintaHandleRef.current?.getAsset() ?? pintaSeed) : null
+      // Controls preserve the queued model; drawing changes use the full-document capture.
+      const currentPinta=session.getSnapshot().draft?.document.blocks.find(block=>block.id===blockId)?.content
+      const pintaModel=currentPinta?.kind==='pinta'?currentPinta.initialAsset:null
       const content = buildContent(
         blockForm,
         project,
         editingBlock?.content,
-        asset ? pintaAssetToWire(asset) : undefined,
+        pintaModel,
       )
       const before = session.getSnapshot().draft?.document
       const isNew = before && !before.blocks.some((b) => b.id === blockId)
-      session.enqueue(
+      const accepted=session.enqueue(
         { type: 'block', block: { id: blockId, content }, sectionId: blockSectionId },
         immediate,
       )
@@ -728,12 +742,12 @@ function LessonEditorSession({
             immediate,
           )
       }
+      return accepted
     },
     [
       blockId,
       blockOpen,
       editingBlock,
-      pintaSeed,
       session,
       blockSectionId,
       galleryStudioSeed,
@@ -748,6 +762,7 @@ function LessonEditorSession({
     capture: captureBlock,
     editorOwner: currentBlockEditor.current,
     environment: studioAuthoringChoiceKey(studioAuthoringProject),
+    pintaSource,
   })
   currentCapture.current = {
     lessonId,
@@ -757,6 +772,7 @@ function LessonEditorSession({
     capture: captureBlock,
     editorOwner: currentBlockEditor.current,
     environment: studioAuthoringChoiceKey(studioAuthoringProject),
+    pintaSource,
   }
   useEffect(() => {
     void editorVersion
@@ -809,7 +825,8 @@ function LessonEditorSession({
         current.open !== owner.open ||
         current.form.kind !== owner.form.kind ||
         current.form.galleryEnabled !== owner.form.galleryEnabled ||
-        current.environment !== owner.environment
+        current.environment !== owner.environment ||
+        current.pintaSource !== owner.pintaSource
       )
         throw new Error(
           'A configuração do bloco mudou durante a gravação. Revise o bloco antes de continuar.',
@@ -826,15 +843,31 @@ function LessonEditorSession({
       assertCurrent()
     }
     assertCurrent()
-    if (
-      blockOpen &&
-      blockForm.kind === 'pinta' &&
-      !blockForm.galleryEnabled &&
-      pintaHandleRef.current &&
-      !(await pintaHandleRef.current.save())
-    )
-      throw new Error('Não foi possível capturar os últimos traços do Pinta.')
+    const drawing=blockOpen && blockForm.kind==='pinta' && !blockForm.galleryEnabled
+    if(drawing){
+      const capture=pintaCaptureRef.current
+      if(!capture)throw Error('Aguarde o desenho completo abrir antes de continuar.')
+      await capture.flush()
+      assertCurrent()
+      if(pintaCaptureRef.current!==capture)throw Error('A abertura do desenho mudou durante a gravação.')
+    }
     assertCurrent().capture(true)
+    if(drawing){await session.flush();assertCurrent()}
+  }
+  async function changePintaCreation(change:(form:LessonFormSnapshot<BlockForm>)=>LessonFormSnapshot<BlockForm>){
+    if(busy)return
+    setBusy(true)
+    setChangingPintaSeed(true)
+    try{
+      await captureEditors()
+      const opening=blockForms.getCurrent(),capture=pintaCaptureRef.current
+      if(!opening||!capture)throw Error('Aguarde o desenho completo abrir antes de mudar a tela.')
+      const document=await capture.portable()
+      if(blockForms.getCurrent()!==opening||pintaCaptureRef.current!==capture)throw Error('A abertura do desenho mudou.')
+      setPintaReplaceBase({opening,json:document.json})
+      if(!setBlockForm(change))throw Error('O formulário não pode trocar a tela agora.')
+    }catch(error){toast.error(error instanceof Error?error.message:'Não foi possível mudar a tela. Seu desenho foi mantido.')}
+    finally{setChangingPintaSeed(false);setBusy(false)}
   }
   async function changeGalleryMode(galleryEnabled: boolean) {
     if (galleryEnabled === blockForm.galleryEnabled) return
@@ -843,6 +876,13 @@ function LessonEditorSession({
       try {
         if (!blockForm.galleryEnabled) {
           await captureEditors()
+          if(blockForm.kind==='pinta'){
+            const opening=blockForms.getCurrent(),capture=pintaCaptureRef.current
+            if(!opening||!capture)throw Error('Aguarde o desenho completo abrir antes de mudar o envio.')
+            const document=await capture.portable()
+            if(blockForms.getCurrent()!==opening||pintaCaptureRef.current!==capture)throw Error('A abertura do desenho mudou.')
+            setPintaRetained({opening,json:document.json})
+          }
           const block = session.getSnapshot().draft?.document.blocks.find((b) => b.id === blockId)
           if (!block || (block.content.kind !== 'studio' && block.content.kind !== 'pinta'))
             throw new Error('Aguarde o projeto carregar antes de mudar onde o projeto é enviado.')
@@ -2334,11 +2374,12 @@ function LessonEditorSession({
                         <Field label="O que a criança vai desenhar">
                           <Select
                             value={blockForm.pintaAssetKind}
+                            disabled={busy}
                             onChange={(e) => {
                               const kind = e.target.value as PintaLessonAssetKind
                               const sizes: readonly number[] =
                                 PINTA_LESSON_ASSET_OPTIONS.find((o) => o.kind === kind)?.sizes ?? []
-                              setBlockForm((f) => ({
+                              void changePintaCreation((f) => ({
                                 ...f,
                                 pintaAssetKind: kind,
                                 // O tamanho atual pode não existir no tipo novo → cai no 1º dele.
@@ -2361,9 +2402,11 @@ function LessonEditorSession({
                         >
                           <Select
                             value={String(blockForm.pintaSize)}
-                            onChange={(e) =>
-                              setBlockForm((f) => ({ ...f, pintaSize: Number(e.target.value) }))
-                            }
+                            disabled={busy}
+                            onChange={(e) => {
+                              const size=Number(e.target.value)
+                              void changePintaCreation((f) => ({ ...f, pintaSize:size }))
+                            }}
                           >
                             {(
                               PINTA_LESSON_ASSET_OPTIONS.find(
@@ -2382,20 +2425,30 @@ function LessonEditorSession({
                       label="Desenho inicial"
                       hint="Desenhe o ponto de partida da criança. Pode deixar em branco: ela começa do zero na tela que você escolheu."
                     >
-                      {pintaSeed ? (
-                        <PintaEmbed
-                          key={
-                            editingBlock?.id ??
-                            `new-pinta-${blockForm.pintaAssetKind}-${blockForm.pintaSize}`
-                          }
-                          initialAsset={pintaSeed}
-                          handleRef={pintaHandleRef}
-                          onChange={() => setEditorVersion((v) => v + 1)}
+                      {pintaSource && blockOpening && blockId ? (
+                        <div inert={changingPintaSeed} aria-busy={changingPintaSeed}>
+                        <PintaLessonAuthoring
+                          key={blockId}
+                          authorId={authorId}
+                          lessonId={lessonId}
+                          blockId={blockId}
+                          opening={blockOpening}
+                          editorOwner={currentBlockEditor.current}
+                          seed={pintaSource}
+                          replacePreviousJSON={pintaReplaceBase?.opening===blockOpening?pintaReplaceBase.json:undefined}
+                          session={session}
+                          captureRef={pintaCaptureRef}
+                          assertCurrent={()=>{
+                            const current=currentCapture.current
+                            if(blockForms.getCurrent()!==blockOpening||current.blockId!==blockId||!current.open||current.form.kind!=='pinta'||current.form.galleryEnabled||!blockOpening.isCurrent())throw Error('A abertura do desenho mudou. Revise o bloco antes de continuar.')
+                          }}
+                          captureControls={()=>currentCapture.current.capture(true)===true}
                         />
+                        </div>
                       ) : (
                         <p className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm">
-                          Este bloco guardou um desenho que não consigo abrir. Crie um bloco novo, o
-                          conteúdo antigo não é recuperável por aqui.
+                          Não consegui abrir o desenho completo desta aula. O conteúdo guardado foi
+                          mantido.
                         </p>
                       )}
                     </Field>

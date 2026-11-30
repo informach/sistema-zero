@@ -19,6 +19,7 @@ type PintaHandle = import('@sistemazero/pinta/lesson').PintaHandle
 type PintaAsset = import('@sistemazero/pinta/lesson').PintaAsset
 
 interface Options {
+  persistence?: import('@sistemazero/pinta/lesson').PintaLessonProps['persistence']
   allowTools?: readonly string[]
   features?: import('@sistemazero/pinta/lesson').PintaLessonProps['features']
   onChange?: (asset: PintaAsset) => void
@@ -44,8 +45,8 @@ type Props = Options &
 /**
  * Pinta embutido no painel — a professora DESENHA o ponto de partida da aula aqui.
  *
- * ⭐ `persistence="none"`: nada é gravado no navegador dela. O desenho vive no BLOCO, e quem o
- * captura é o `saveBlock` pelo `handleRef.getAsset()` — mesmo mecanismo do Estúdio.
+ * ⭐ Prévias usam `persistence="none"`. A autoria injeta o armazenamento integral isolado do
+ * bloco e captura o documento completo, preservando o trabalho enquanto o upload está pendente.
  *
  * ⚠️ `features={{resize:true, export:true}}` de propósito, ao contrário da aula: aqui quem manda
  * no tamanho é a autora (é a tela que ela está definindo), e baixar serve para reaproveitar o
@@ -57,6 +58,7 @@ export function PintaEmbed({
   initialModel,
   modelURL,
   handleRef,
+  persistence = 'none',
   onChange,
   onDocumentChange,
   allowTools,
@@ -141,7 +143,7 @@ export function PintaEmbed({
           key={modelIdentity ?? 'initial'}
           handleRef={handleRef}
           {...seed}
-          persistence="none"
+          persistence={persistence}
           onChange={onChange}
           onDocumentChange={onDocumentChange}
           features={features}
