@@ -89,6 +89,8 @@ import { KidsProfileAdmissionService } from './application/kids-journey/kids-pro
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
 import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
+import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
+import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
 import { ListCatalogService } from './application/list-catalog/list-catalog.service'
@@ -1443,6 +1445,7 @@ export async function createApplication(env: Env): Promise<Application> {
       learning,
       imports: new LearningImportService(studioDrafts, courses),
       drafts: studioDrafts,
+      pintaModels: new PintaLessonModelAuthoringService(studioDrafts,new PintaLessonModelSourceService({storageBaseURL:env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL,allowLoopbackHttp:env.NODE_ENV !== 'production'})),
       authorizeStudioRuntime: authorizeAuthoringRuntime,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,

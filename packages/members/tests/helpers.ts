@@ -71,6 +71,8 @@ import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-jo
 import { LearningService } from '../src/application/learning/learning.service'
 import { LearningImportService } from '../src/application/learning/learning-import.service'
 import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
+import { PintaLessonModelAuthoringService } from '../src/application/learning/pinta-lesson-model-authoring.service'
+import { PintaLessonModelSourceService } from '../src/application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from '../src/application/learning/section-progression.service'
 import { ListCatalogService } from '../src/application/list-catalog/list-catalog.service'
@@ -205,6 +207,7 @@ export function buildApp(
       'forSession'
     >
     pintaLessonSource?: Pick<PintaLessonSourceService, 'load'>
+    pintaLessonModelSource?: PintaLessonModelSourceService
     galleryStudioSource?: Pick<
       import('../src/application/learning/studio-gallery-source.service').StudioGallerySourceService,
       'load'
@@ -559,6 +562,7 @@ export function buildApp(
       learning,
       imports: new LearningImportService(drafts, courses),
       drafts,
+      pintaModels: new PintaLessonModelAuthoringService(drafts,opts.pintaLessonModelSource ?? new PintaLessonModelSourceService()),
       authorizeStudioRuntime: authorizeAuthoringRuntime,
       internalToken: opts.internalToken,
       requireAdminEnabled: true,

@@ -15,7 +15,7 @@ import { PintaLessonModelSourceService } from '../../members/src/application/lea
 import type { PintaCausalStorage } from '../src/server/pinta-causal-proof'
 
 mock.module('server-only', () => ({}))
-const { createPintaLessonModelUploadRoutes } = await import(
+const { createPintaLessonModelUploadRoutes, preparePintaLessonModelCommand } = await import(
   '../src/routes/pinta-lesson-model-upload'
 )
 
@@ -291,4 +291,29 @@ test('metadados anteriores à admissão do codec não confirmam o arquivo normal
   } finally {
     f.close()
   }
+})
+
+
+test('a fila guarda só a referência e cada envio renova a assinatura derivada do hash confirmado',async()=>{
+  const f = await fixture()
+  try {
+    await f.upload()
+    const result = await (await f.call('POST')).json()
+    const command = {expectedRevision:randomUUID(),operationId:randomUUID(),change:{type:'pinta-model',blockId:randomUUID(),model:result.model}}
+    const calls: string[] = []
+    const sign = async(key:string)=>{calls.push(key);return 'https://private.test/'+key+'?grant='+calls.length}
+    const first = await preparePintaLessonModelCommand({...command,modelSourceURL:'https://forged.invalid/'},sign,AbortSignal.timeout(1000))
+    const second = await preparePintaLessonModelCommand(command,sign,AbortSignal.timeout(1000))
+    expect(first.modelSourceURL).toContain('?grant=1')
+    expect(second.modelSourceURL).toContain('?grant=2')
+    expect(calls).toEqual([pintaLessonModelKey(f.input.sha256),pintaLessonModelKey(f.input.sha256)])
+    expect(command).not.toHaveProperty('modelSourceURL')
+    expect(first.change).toEqual(command.change)
+    await expect(preparePintaLessonModelCommand({...command,change:{...command.change,model:{...result.model,version:2}}},sign,AbortSignal.timeout(1000))).rejects.toThrow()
+    expect(calls).toHaveLength(2)
+    const controller = new AbortController()
+    controller.abort()
+    await expect(preparePintaLessonModelCommand(command,sign,controller.signal)).rejects.toThrow()
+    expect(calls).toHaveLength(2)
+  } finally {f.close()}
 })

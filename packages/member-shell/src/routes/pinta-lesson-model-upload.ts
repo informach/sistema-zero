@@ -5,6 +5,8 @@ import {
   readJsonBodyWithLimit,
 } from '@sistemazero/core/http'
 import {
+  PintaLessonModelSchema,
+  pintaLessonModelKey,
   PintaLessonModelUploadSchema,
   pintaLessonModelUploadKey,
 } from '@sistemazero/core/learning/pinta-lesson-model'
@@ -77,4 +79,14 @@ export function createPintaLessonModelUploadRoutes(ports: Ports) {
       }
     }
   return { PUT: handler(true), POST: handler(false) }
+}
+
+/** The queue stores only the command. Mint its private read grant at each send/retry. */
+export async function preparePintaLessonModelCommand(command: unknown, sign: Ports['sign'], signal: AbortSignal) {
+  if (!command || typeof command !== 'object' || !('change' in command) || !command.change || typeof command.change !== 'object' || !('type' in command.change) || command.change.type !== 'pinta-model') throw new InvalidJsonBodyError()
+  const model = PintaLessonModelSchema.safeParse('model' in command.change ? command.change.model : null)
+  if (!model.success) throw new InvalidJsonBodyError()
+  const sourceURL = await awaitWithSignal(()=>sign(pintaLessonModelKey(model.data.sha256),signal),signal)
+  signal.throwIfAborted()
+  return {...command,change:{...command.change,model:model.data},modelSourceURL:sourceURL}
 }

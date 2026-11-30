@@ -1,5 +1,3 @@
-import { assertPintaModelReferences } from '../../../domain/learning/pinta-lesson-model'
-import type { LessonDraftModelAdmission } from '../../../domain/ports/lesson-draft-repository.port'
 import { createHash, randomUUID } from 'node:crypto'
 import { parentsLessonIssues } from '@sistemazero/core/course/learner'
 import { liveLessonCompletionIssues } from '@sistemazero/core/course/modality'
@@ -39,8 +37,10 @@ import {
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import { importedLearningId } from '../../../domain/learning/learning-import'
 import { LessonDraftConflictError } from '../../../domain/learning/lesson-draft.errors'
+import { assertPintaModelReferences } from '../../../domain/learning/pinta-lesson-model'
 import { publishedLessonRevisions } from '../../../domain/learning/published-lesson-revisions'
 import type {
+  LessonDraftModelAdmission,
   LessonDraftRepository,
   StudioDraftRuntimeContext,
 } from '../../../domain/ports/lesson-draft-repository.port'
@@ -326,7 +326,12 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     })
   }
 
-  async change(lessonId: string, authorId: string, command: LessonDraftCommand, admission?: LessonDraftModelAdmission) {
+  async change(
+    lessonId: string,
+    authorId: string,
+    command: LessonDraftCommand,
+    admission?: LessonDraftModelAdmission,
+  ) {
     return this.write(
       lessonId,
       authorId,
