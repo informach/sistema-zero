@@ -27,7 +27,11 @@ export * from './studio-project-examples'
 export * from './video-watch'
 
 import { CommerceBlockSchema } from '../commerce'
-import { type CertificateSignatureRole, isCertificateSignatureRole, signatureCredentialsIssue } from '../course/certificate'
+import {
+  type CertificateSignatureRole,
+  isCertificateSignatureRole,
+  signatureCredentialsIssue,
+} from '../course/certificate'
 import { isStudioAuthoringProject } from '../studio/authoring-project'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { StudioPythonLearningLevelSchema } from '../studio/python-learning'

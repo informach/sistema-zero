@@ -11,7 +11,7 @@ import { prepareContentReadinessTables } from './content-readiness-fixture'
 import { prepareTestDatabase } from './test-database'
 
 /**
- * A carga horária do certificado pelo SQL (30/11/2026, migration 0184): o certificado sem valor
+ * A carga horária do certificado pelo SQL (30/11/2026, migration 0177; 0184 na staging de origem): o certificado sem valor
  * gravado (emitido antes do campo) segue a carga ATUAL do curso pelo `left join`; o gravado na
  * emissão não muda mais; curso apagado não derruba a leitura (fica sem carga).
  */

@@ -1,6 +1,6 @@
 # CLAUDE.md — @sistemazero/members
 
-## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0184`)
+## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0177_certificate_workload` (0184 na staging de origem))
 
 Pedido da dona: o certificado precisa ser aceito para abater horas (faculdade, trabalho). Régua e
 textos no core (`@sistemazero/core/course/certificate`).

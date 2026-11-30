@@ -1,4 +1,8 @@
-import { type CertificateSignatureRole, signatureCredentialLines, signatureCredentialsIssue } from '@sistemazero/core/course/certificate'
+import {
+  type CertificateSignatureRole,
+  signatureCredentialLines,
+  signatureCredentialsIssue,
+} from '@sistemazero/core/course/certificate'
 import type { InteractiveBlock } from '@sistemazero/core/learning'
 import {
   falasDoQuiz,
