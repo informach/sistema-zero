@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-11-30T04:16:46.079Z",
+  "source": "385ea6a9a30bc67d73f1db8c95c82250c78d6c2c",
+  "approvedHead": "7a1ef7ca1018ab7ca98e7f5b06b0b622ebb792bc",
+  "pr": 305,
+  "ci": {
+    "run": 46340094343,
+    "attempt": 1,
+    "all13Passed": true,
+    "controllerMandatoryJobs": 9
+  },
+  "configuration": {
+    "run": 46340092960,
+    "attempt": 2,
+    "noChanges": true,
+    "postMergeCheck": 46349923397
+  },
+  "production": {
+    "run": 46349972183,
+    "state": "PRODUCTION_WAVE_PASSED",
+    "publishedVersion": 4,
+    "services": [
+      {
+        "name": "admin",
+        "id": "e00eca0b-5323-4424-9b58-fdb073cfce82",
+        "deployment": {
+          "createdAt": "2026-11-30T04:01:08.489Z",
+          "id": "751ddd3d-fe27-4146-839d-9118846d8205",
+          "status": "SUCCESS",
+          "url": null
+        }
+      },
+      {
+        "name": "community",
+        "id": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+        "deployment": {
+          "createdAt": "2026-11-30T04:01:11.366Z",
+          "id": "583b54b6-e101-41de-b16c-a63618f67471",
+          "status": "SUCCESS",
+          "url": null
+        }
+      },
+      {
+        "name": "community-kids",
+        "id": "fc8a1b29-ac14-4dc9-a7b3-03d497b8bf4f",
+        "deployment": {
+          "createdAt": "2026-11-30T04:01:09.971Z",
+          "id": "d768416b-b6d7-4425-8843-f8040742be78",
+          "status": "SUCCESS",
+          "url": null
+        }
+      },
+      {
+        "name": "auth",
+        "id": "8c57d71d-3a8e-48f1-9627-63f1528b9a48",
+        "deployment": {
+          "createdAt": "2026-11-30T03:58:19.176Z",
+          "id": "4d3834e8-b415-4919-bacd-cffb7f79ae9a",
+          "status": "SUCCESS",
+          "url": null
+        }
+      },
+      {
+        "name": "members",
+        "id": "aa282801-ffba-477c-af6d-394b2f4f9af9",
+        "deployment": {
+          "createdAt": "2026-11-30T03:56:01.696Z",
+          "id": "746e0a20-e092-4ccd-83a1-61c8ccd4a437",
+          "status": "SUCCESS",
+          "url": null
+        }
+      }
+    ]
+  },
+  "campaigns": [
+    {
+      "name": "funnel",
+      "deploymentId": "6ca19265-8499-4835-9536-f51baa9c0580",
+      "unchanged": true
+    },
+    {
+      "name": "referrals",
+      "deploymentId": "40819834-0d4e-422e-8156-8bf2b56f7d63",
+      "unchanged": true
+    }
+  ],
+  "staticFiles": {
+    "publishedAndShaVerifiedInGitHub": 46326984038,
+    "productionTeamCommunityHeads": {
+      "method": "HEAD",
+      "bodiesDownloaded": false,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "privateImmutableCache": true,
+      "nosniff": true
+    },
+    "kidsLoggedOut": {
+      "profileRedirect": true,
+      "exampleHeadStatus": 401
+    }
+  },
+  "pending": [
+    "Real nickname edit/reopen UI in Kids: session requires login",
+    "Authenticated non-team Kids acceptance",
+    "CT02 voice batch follow-up PR306 source9b2125d01 full CI pending; concurrency4 already published"
+  ],
+  "sentry": {
+    "query": "environment:production firstSeen:-30m",
+    "period": "1h",
+    "newIssueGroups": 0,
+    "scope": "New groups matching this query only"
+  },
+  "localHeavyProcesses": false
+}

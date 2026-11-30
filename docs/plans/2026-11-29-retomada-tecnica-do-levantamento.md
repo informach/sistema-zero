@@ -1,13 +1,13 @@
 # Retomada técnica do levantamento original — código primeiro
 
 <!-- current-technical-state -->
-**Estado técnico — 30/11, 04:10 UTC (01:10 em São Paulo).** PR305 integrado em 385ea6a9a30bc67d73f1db8c95c82250c78d6c2c, com árvore idêntica à candidata 7a1ef7ca1 aprovada nos 13 grupos. A promoção canônica 46349972183 está em andamento: Members e Auth já constam como SUCCESS; Admin, Kids e Comunidade estão em construção. A origem dos exemplos foi provisionada sem disparo próprio de deploy; plano renovado e checagem de produção aprovados, 19 gatilhos nativos desligados. Campanhas preservadas (121 arquivos conferidos).
+**Estado técnico — 30/11, 04:45 UTC (01:45 em São Paulo).** PR305 integrado em 385ea6a9a30bc67d73f1db8c95c82250c78d6c2c, com árvore idêntica à candidata 7a1ef7ca1 aprovada nos 13 grupos. A promoção canônica 46349972183 terminou com PRODUCTION_WAVE_PASSED: Members, Auth, Admin, Kids e Comunidade publicados. Origem dos exemplos provisionada, 19 gatilhos nativos desligados, campanhas preservadas. Recibo em docs/qa/levantamento-tecnico-2026-11-30/ct01-ct02-ct04-ct05-production.json.
 
-CT02 tem um complemento aberto pela revisão: 24 falas com quatro sínteses podem exigir seis ondas e ultrapassar o proxy. A contraprova 46350888897 confirmou seis ondas. O PR306, fonte 9b2125d01, reduz o limite compartilhado a 12 (três ondas), mantendo concorrência 4, cache e retomada; qualificação dirigida aprovada em 46351152531, tipos e CI/plano ainda pendentes. Será promoção posterior somente do Admin. Não declarar esse complemento publicado nem concluído antes da nova onda.
+CT02: concorrência 4 publicada; complemento do lote 24 → 12 no PR306, fonte 9b2125d01. Qualificação dirigida e tipos (46351152531), mais plano (46351383981), aprovados. CI 46351384037, tentativa 2 integral na mesma fonte, em execução. A primeira tentativa teve timeout de 90 s em um percurso Faísca inalterado; limites e testes preservados. Promoção seguinte somente do Admin, após todos os gates.
 
-CT03 segue fora da produção. Fonte 5fec3781e: API/BFF 13/13, Postgres 16/16 e produtor 32/32 aprovados em 46351090952. Corrigida a origem dos metadados: o produtor usa a admissão canônica do arquivo. Tipos do Pinta apontaram uma asserção nova sem estreitamento, já corrigida localmente; demais checagens em execução. A versão anterior teve falta de heap no Members, e a nova forma de compor a rota está sendo qualificada com o mesmo teto. Host, modelo, leitores restantes, conflito/edição viva e percurso completo ainda pendentes; nenhum escritor CT03 ativado.
+CT03 fora da produção: baseline 4398eff4a aprovada nos sete jobs de 46351793867. Transporte selado e percurso HTTP real de salvar/reabrir/conflito integrados na candidata 494a43a6e: execução 46354551208 passou SQL e os cinco tipos; etapa funcional concluída e falha restrita à formatação, cujo patch será conferido. A reserva substituída volta a responder 409, permitindo a fila existente refazer a operação; prova adulterada continua inválida. Host, modelo, leitores/arte JS/Python e recuperação da edição viva ainda pendentes; nenhum escritor CT03 ativado.
 
-Próximo passo: acompanhar a onda 46349972183 até a confirmação dos apps; qualificar e promover o complemento CT02; continuar a integração integral da CT03. LG03 e conteúdo ao final; LG10/Arquipélago por último. Processos pesados somente no GitHub.
+Próximo passo: qualificar e promover o complemento CT02; continuar a integração integral da CT03 e os aceites autenticados pendentes. LG03 e conteúdo ao final; LG10/Arquipélago por último. Processos pesados somente no GitHub.
 <!-- /current-technical-state -->
 
 Atualizado em 29/11/2026 por orientação da usuária: recuperar as funcionalidades apontadas como incompletas no levantamento que originou o plano, terminar implementação e integração e publicar em produção. LG03, curadoria de exemplos, construção do Arquipélago e demais entregas dependentes de conteúdo ficam para o final; LG10 por último.
@@ -20,7 +20,7 @@ Este rastreio complementa o [plano gradual](2026-11-23-plano-de-liberacao-gradua
 - [Matriz ampliada](../../.audits/review-7-dias-2026-11-23/limitacoes-e-liberacoes.md): limitações de integração, liberação, regras e conteúdo.
 - [Inventário ampliado](../../.audits/review-7-dias-2026-11-23/inventory-expanded.json): 1479 commits, todos alcançáveis a partir da main atual. Isso comprova integração da linhagem, não ativação de funcionalidades nem implantação de todos os serviços.
 - [Inventário incremental LG02](../../.audits/review-7-dias-2026-11-23/inventory-lg02-followup.json): inclui entregas posteriores ainda fora da main e promoções seletivas.
-- Main e Community/Kids de produção: `f45209fca800525e6e819ce1102ead68dc14278d`. Admin, Auth, Members, Gateway e Hub: `7fe1073a8f918782aa55369b885a5bfe5d4441fe`.
+- Baseline conferida em 29/11 — main e Community/Kids: `f45209fca800525e6e819ce1102ead68dc14278d`. Admin, Auth, Members, Gateway e Hub: `7fe1073a8f918782aa55369b885a5bfe5d4441fe`.
 - Metadados de deployments e nomes das variáveis consultados somente para leitura. Nenhum valor de segredo foi solicitado ou registrado. [Recibo desta conferência](../qa/levantamento-tecnico-2026-11-29/recibo.json).
 
 A ausência de um commit na main não basta para declarar ausência de funcionalidade: a rolagem do quarto, por exemplo, recebeu implementação equivalente em uma promoção seletiva posterior. Os casos abertos abaixo também tiveram o código conferido.
@@ -29,11 +29,11 @@ A ausência de um commit na main não basta para declarar ausência de funcional
 
 | Ordem / ID | Funcionalidade | Lacuna confirmada | Trabalho restante |
 | --- | --- | --- | --- |
-| 1 — CT01 | Criança editar o próprio apelido público | Commit 3372f2498 está na staging, fora da main. A tela publicada ainda usa o formulário antigo de nome e telefone | Integrar a implementação existente com Auth, Kids e renovação de sessão; qualificar e publicar preservando nome privado/certificados e permissões |
-| 1 — CT02 | Geração de voz dentro da concorrência suportada | O Admin publicado ainda declara CONCORRENCIA=8; a correção b16928a4d da staging usa 4 | Integrar, completar a qualificação operacional de concorrência/429/retomada e publicar o código do gerador sem produzir nem publicar aulas |
-| 2 — CT03 | Pinta regional dentro dos blocos de aula | O teste atual recusa explicitamente o mundo gigante; o bloco injeta persistência legada e o rascunho transporta um desenho legado | Implementar o percurso compatível completo: autoria/configuração do bloco, editor, referências, rascunho local/conta, reabertura, entrega e retomada. Usar fixtures sintéticas, sem depender de uma aula pronta |
-| 3 — CT04 | Exemplos grandes atuais e página de medida para a equipe em produção | STUDIO_EXAMPLES_ORIGIN ausente nos dois apps de produção; studioExampleFilesBase() retorna undefined sem ela | Publicar/verificar os artefatos atuais, integrar sua configuração e qualificar abertura pela equipe. Preservar restrição de acesso; seleção pedagógica e abertura ao aluno são conteúdo e ficam futuras |
-| 3 — CT05 | Contador completo de texturas na página de medida | Limitação técnica constatada durante LG09: a página varre só propriedades diretas dos materiais, omitindo uniforms do solo e alvos de sombra | Corrigir o medidor existente, explicitar a estimativa lógica e sua cobertura e qualificar no GitHub. Sem criar página alternativa ou prometer VRAM física |
+| CT01 — publicado; aceite pendente | Criança editar o apelido público | Publicado em 385ea6a9a pela onda 46349972183, com renovação de sessão e preservação do nome privado; CI 13/13 e provas dirigidas aprovados | Aceite de editar/reabrir no Kids aguarda a sessão de teste, que está sem login |
+| CT02 — publicado + complemento | Gerador de voz com concorrência adequada | Concorrência 4 publicada em 385ea6a9a. Complemento do lote 24 → 12 no PR306 (9b2125d01), qualificação e tipos dirigidos aprovados; CI completo pendente | Promover o complemento somente do Admin após CI/plano, preservando cache e retomada; sem produzir aulas |
+| CT03 — em implementação | Pinta regional nos blocos de aula | Fonte 4398eff4a em qualificação da API/BFF/selo, com provas funcionais de recuperação, entrega, produtor e SQL; nenhum escritor novo ativado | Integrar transporte selado, host, modelo, todos os leitores/arte JS/Python e recuperação de edição viva; provar o percurso e fazer A/B |
+| CT04 — publicado para equipe | Exemplos grandes atuais para a equipe em produção | Arquivos e origem ativos em Community/Kids no commit 385ea6a9a. Três HEAD da equipe da Comunidade responderam 200; Kids sem login respondeu 401 | Concluir aceite autenticado no Kids e conservar restrição de equipe; curadoria e abertura ao aluno são conteúdo futuro |
+| CT05 — publicado | Medidor canônico de texturas | Publicado em 385ea6a9a com artefato fe7d6802 qualificado por 95 s no GitHub; cobertura completa de 4/4 texturas e 83.888.132 bytes lógicos ao final | Conservar limites: cobertura desconhecida não aprova; resultado lógico final não é pico, VRAM física ou promessa de desempenho geral |
 
 CT05 é um achado técnico posterior, registrado no QA da LG09; não é apresentado como achado da coleta original. A LG09 permanece concluída no escopo simulado aceito. CT04 entrega somente a infraestrutura e os exemplos atuais para a equipe; não cria cursos ou jogos ampliados.
 
@@ -43,9 +43,11 @@ CT05 é um achado técnico posterior, registrado no QA da LG09; não é apresent
 - [x] Preparar uma candidata isolada que preserve a main e o trabalho concorrente necessário, sem promover a staging inteira.
 - [x] Conferir o apelido público de 2–40 caracteres, papéis, troca de perfil, resposta/renovação da sessão e preservação de nome privado e certificados.
 - [x] Qualificar o gerador com fornecedor simulado e HTTP reais em ambiente descartável: concorrência máxima, respostas 429, cache parcial, retomada e duração da rota. Não usar conteúdo real de aulas nem gerar cobranças no provedor para esse teste.
-- [ ] Executar testes, tipos, builds e CI nos workflows GitHub apropriados.
-- [ ] Fazer o merge protegido e a promoção canônica da candidata qualificada, apenas nos serviços necessários, preservando campanhas, configurações e Python ativo.
-- [ ] Conferir o comportamento publicado, registrar fontes/deployments e retirar os predecessores conforme o fluxo canônico.
+- [x] Executar testes, tipos, builds e CI nos workflows GitHub apropriados para a onda principal (13/13).
+- [x] Fazer o merge protegido e a promoção canônica da onda principal, preservando campanhas, configurações e Python ativo (PR305 / 385ea6a9a).
+- [x] Registrar fontes/deployments e concluir a onda canônica com retirada dos predecessores (46349972183).
+- [ ] Concluir aceite de editar/reabrir o apelido no Kids e o acesso autenticado não equipe; a sessão disponível está sem login.
+- [ ] Publicar o complemento de orçamento da voz: PR306, lote compartilhado 12, fonte 9b2125d01; qualificação/tipos dirigidos aprovados, CI integral pendente.
 
 ## CT03 — terminar a funcionalidade, antes de preparar conteúdo
 
@@ -63,11 +65,12 @@ Não basta retirar a recusa do teste ou trocar o armazenamento por outro. O host
 ## CT04 e CT05 — concluir a entrega técnica dos exemplos
 
 - [x] Conferir o manifesto e os hashes dos exemplos atuais já qualificados; aproveitar os artefatos existentes quando forem os mesmos, sem repetir builds pesados sem motivo.
-- [ ] Preparar a origem pública técnica de arquivos e sua configuração declarada, com leitura/autorização e integridade pelos caminhos existentes.
+- [x] Preparar e publicar a origem técnica e a configuração declarada, preservando autorização e integridade pelos caminhos existentes.
 - [x] Corrigir a contagem no medidor canônico, incluindo samplers compilados, fundo/ambiente, sombras, deduplicação, tipos e mipmaps; expor limites de cobertura em vez de aprovar zeros parciais.
-- [ ] Provar equipe autorizada, anônimo/aluno recusados conforme a regra vigente, arquivo ausente/incompatível e a abertura dos exemplos atuais.
-- [ ] Usar workloads remotos para a medição. Não iniciar a página pesada na estação compartilhada.
-- [ ] Publicar código/configuração compatíveis e verificar o caminho real em produção.
+- [x] Provar no GitHub arquivos e papéis autorizados/recusados, formatos/hashes e exemplos atuais. Em produção, equipe da Comunidade com HEAD 200 e anônimo Kids 401.
+- [ ] Completar o aceite autenticado Kids/aluno em produção, sem executar o mundo pesado na estação.
+- [x] Usar workloads remotos para a medição; nenhuma página pesada iniciada na estação compartilhada.
+- [x] Publicar código/configuração compatíveis e verificar o caminho real em produção por HEAD, sem baixar os arquivos.
 
 ## Rastreio das 21 frentes do relatório
 
@@ -224,3 +227,7 @@ A candidata CT01/CT02 89dc7eeae passou na qualificação 46340081045, com 160 ca
 Na CT03, a fonte 772d3432b tem serviço, bordas Members/BFF, rotas dos dois apps e gateway. Na rodada 46340549852 passaram oito casos de envio nativo, dez de regressão da galeria, 72 de BFF/configuração/HMAC e os 11 SQL. O formato do runner foi aplicado; a etapa de tipos Members falhou e seu diagnóstico precisa ser lido antes de qualificar a nova fonte. O produtor de rascunho completo está em implementação, ainda sem uso na interface. Autoria, recuperação completa, consumidores e retomada permanecem pendentes.
 
 Consulta de produção em 02:33 UTC: staged=null, deployments de Community/Kids, Members/Auth/Admin e campanhas inalterados; main permanece f45209fca. Não iniciar a origem CT04 antes de concluir a primeira onda. A sessão Kids ainda pede login; a aba original do Pinta continua preservada.
+
+## Publicação de 30/11/2026
+
+Onda [46349972183](https://github.com/informach/sistema-zero/actions/runs/46349972183) concluída na fonte 385ea6a9a: os cinco serviços selecionados estão SUCCESS, a versão publicada da Jornada permaneceu 4 e as campanhas não tiveram seus deployments alterados. [Recibo de produção e aceite leve](../qa/levantamento-tecnico-2026-11-30/ct01-ct02-ct04-ct05-production.json). A correção adicional da voz segue no PR306; CT03 continua no ramo de implementação.
