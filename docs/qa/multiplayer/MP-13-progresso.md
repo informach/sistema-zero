@@ -10,6 +10,8 @@ A persistência da inbox e da cabeça financeira, inclusive com zero acessos e e
 
 O cálculo dos períodos confirmados, lacunas e âncoras de compra está em [cobertura financeira](MP-13-cobertura-financeira.md). A ligação com benefícios, intervenções administrativas e projeção ainda não está concluída.
 
+A aplicação da projeção, época e outbox no mesmo escopo do recibo financeiro está em [projeção transacional](MP-13-projecao-transacional.md). O cálculo da autoridade financeira atual e das fontes independentes ainda precisa ser ligado a esse escopo.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.

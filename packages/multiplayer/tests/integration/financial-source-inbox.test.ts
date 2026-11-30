@@ -2,6 +2,7 @@ import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import type { PurchaseFulfillmentSnapshot } from '@sistemazero/core/commerce'
+import type { PublicationBinding } from '@sistemazero/core/multiplayer'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { GrantEntitlementService } from '../../../members/src/application/grant-entitlement/grant-entitlement.service'
@@ -244,6 +245,85 @@ test('real Payments evidence and a stored stacked purchase anchor produce the or
   expect(financialCoverageAt(result.value, '2027-05-29T10:00:00.000Z').current?.endsAt).toBe(
     '2027-11-29T10:00:00.000Z',
   )
+})
+
+test('grant, financial inbox and hosting projection share one transaction with rollback of the rights epoch and outbox', async () => {
+  const f = await fixture()
+  const binding: PublicationBinding = {
+    publicationId: randomUUID(),
+    revision: 'a'.repeat(64),
+    accountId: f.accountId,
+    profileId: randomUUID(),
+    audience: 'kids',
+    ownershipVersion: 1,
+    space: { kind: 'public', id: null },
+  }
+  // Normalized manual facts are controlled here. Financial-to-hosting normalization is a separate gate.
+  for (const capability of ['single-player', 'multiplayer'])
+    await rig.db.sql`
+    insert into members.studio_hosting_intervals(id,account_id,profile_id,source_kind,source_id,source_version,
+      capability,starts_at,ends_at,status,evidence_hash,created_at)
+    values(${randomUUID()},${f.accountId},${binding.profileId},'manual',${randomUUID()},1,${capability},
+      '2026-01-01T00:00:00Z','2027-01-01T00:00:00Z','confirmed',${'b'.repeat(64)},now())`
+  const rejected = await applicationRejection(
+    f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      const decisions = await scope.hosting.project(binding)
+      expect(decisions.multiplayer.allowed).toBe(true)
+      throw new Error('Controlled failure after financial grant and hosting projection')
+    }),
+  )
+  expect(rejected.message).toBe('Controlled failure after financial grant and hosting projection')
+  expect(
+    await rig.db.sql`select id from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select event_id from members.hosting_inbox where event_id=${f.input.observation.reference.eventId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select source_id from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select profile_id from members.studio_hosting_projection where profile_id=${binding.profileId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select event_id from members.hosting_outbox where aggregate_id=${binding.profileId}`,
+  ).toHaveLength(0)
+  const committed = await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    return scope.hosting.project(binding)
+  })
+  expect(committed.value?.multiplayer.rightsEpoch).toBe(1)
+  expect(
+    await rig.db
+      .sql`select event_id from members.hosting_outbox where aggregate_id=${binding.profileId}`,
+  ).toHaveLength(1)
+})
+
+test('a financial transaction cannot project another account using its acquired billing lock', async () => {
+  const f = await fixture()
+  const rejected = await applicationRejection(
+    f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      return scope.hosting.project({
+        publicationId: randomUUID(),
+        revision: 'a'.repeat(64),
+        accountId: randomUUID(),
+        profileId: randomUUID(),
+        audience: 'kids',
+        ownershipVersion: 1,
+        space: { kind: 'public', id: null },
+      })
+    }),
+  )
+  expect('code' in rejected ? rejected.code : null).toBe('FINANCIAL_SOURCE_CONFLICT')
+  expect(
+    await rig.db.sql`select id from members.entitlements where user_id=${f.accountId}`,
+  ).toHaveLength(0)
 })
 
 test('a prepared grant for a different payment cannot use an accepted source transaction', async () => {

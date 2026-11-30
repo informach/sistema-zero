@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/commerce'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { type PublicationBinding, PublicationBindingSchema } from '@sistemazero/core/multiplayer'
 import { and, eq, sql } from 'drizzle-orm'
 import {
   FinancialSourceConflictError,
@@ -23,6 +24,7 @@ import { DrizzleEntitlementRepository } from './entitlement.repository'
 import { financialEntitlementSourceHeads as heads } from './financial-source-schema'
 import { hostingInbox } from './hosting-schema'
 import { DrizzlePurchaseContractRepository } from './purchase-contract.repository'
+import { projectStudioHosting } from './studio-hosting-policy.repository'
 
 export const FINANCIAL_INBOX_SOURCE = 'payments.entitlement-source'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -180,6 +182,13 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
         accountId,
         source: Object.freeze({ ...reference.source }),
         observation: freezeObservation(observation),
+        hosting: Object.freeze({
+          project: async (rawBinding: PublicationBinding) => {
+            const binding = PublicationBindingSchema.parse(rawBinding)
+            if (binding.accountId !== accountId) throw new FinancialSourceConflictError()
+            return projectStudioHosting(tx, binding, () => this.now())
+          },
+        }),
         entitlements: new DrizzleEntitlementRepository(tx),
         contracts,
       })
