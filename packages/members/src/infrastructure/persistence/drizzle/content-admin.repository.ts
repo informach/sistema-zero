@@ -1316,7 +1316,8 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       .where(and(...clauses))
       .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessonBlocks.sortOrder))
     return rows.map(({ initialAsset, ...row }) => ({
-      ...row, assetKind: pintaAssetKindOf({ kind: 'pinta', initialAsset }),
+      ...row,
+      assetKind: pintaAssetKindOf({ kind: 'pinta', initialAsset }),
     }))
   }
 

@@ -209,9 +209,15 @@ describe.skipIf(!testDatabaseUrl)('cadeia do Pinta: as consultas SQL de verdade'
     test('modelo integral e legado usam o mesmo classificador de tipo da cadeia', async () => {
       const { model } = await models.prepare(createLessonAsset('pixel-sprite', 32, 'Modelo'))
       const legacy = await inserirBloco(aula1, 'pinta', pinta('pixel-sprite', 'heroi'))
-      const full = await inserirBloco(aula2, 'pinta', { kind: 'pinta', chain: 'heroi', initialAsset: model })
+      const full = await inserirBloco(aula2, 'pinta', {
+        kind: 'pinta',
+        chain: 'heroi',
+        initialAsset: model,
+      })
       const invalid = await inserirBloco(aula3, 'pinta', {
-        kind: 'pinta', chain: 'heroi', initialAsset: { ...model, root: { ...model.root, kind: 'future-kind' } },
+        kind: 'pinta',
+        chain: 'heroi',
+        initialAsset: { ...model, root: { ...model.root, kind: 'future-kind' } },
       })
       const rows = await content.listPintaChainBlocks(courseId, 'heroi')
       expect(rows.map((row) => row.blockId)).toEqual([legacy, full, invalid])
