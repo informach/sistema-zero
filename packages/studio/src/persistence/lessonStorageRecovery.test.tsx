@@ -3,11 +3,11 @@ import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-i
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { StrictMode } from 'react'
+import { LessonStorageRecovery } from '../../../member-shell/src/components/studio/lesson-storage-recovery'
 import { createEmptyProject } from '../core/project'
-import { readLessonStudioStorageRecovery } from './lessonStorage'
 import { persistProject } from '../state/persistence'
 import { getProjectStorageScope } from '../state/projectStorageRuntime'
-import { LessonStorageRecovery } from '../../../member-shell/src/components/studio/lesson-storage-recovery'
+import { readLessonStudioStorageRecovery } from './lessonStorage'
 
 const priorDb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
 const priorRange = Object.getOwnPropertyDescriptor(globalThis, 'IDBKeyRange')
