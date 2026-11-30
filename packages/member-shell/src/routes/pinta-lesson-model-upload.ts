@@ -1,0 +1,50 @@
+import { awaitWithSignal, InvalidJsonBodyError, readJsonBodyWithLimit, RequestBodyTooLargeError } from '@sistemazero/core/http'
+import { PintaLessonModelUploadSchema, pintaLessonModelUploadKey } from '@sistemazero/core/learning/pinta-lesson-model'
+import { NextResponse } from 'next/server'
+import { z } from 'zod'
+import type { PintaCausalStorage } from '../server/pinta-causal-proof'
+import { sealPintaLessonModel } from '../server/pinta-lesson-model-seal'
+
+const Input = PintaLessonModelUploadSchema.omit({ userId: true, lessonId: true })
+type Authorization = { ok: true; userId: string } | { ok: false; status: number; body: unknown }
+interface Ports {
+  authorize(lessonId: string, signal: AbortSignal): Promise<Authorization>
+  presign(key: string, bytes: number, signal: AbortSignal): Promise<string>
+  sign(key: string, signal: AbortSignal): Promise<string>
+  storage: PintaCausalStorage
+}
+/** Direct private upload and confirmation; no course content or personal account is written here. */
+export function createPintaLessonModelUploadRoutes(ports: Ports) {
+  const respond = (status: number, body: unknown) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
+  const handler = (prepare: boolean) => async (request: Request, context: { params: Promise<{ id: string }> }) => {
+    const lifetime = new AbortController()
+    const signal = AbortSignal.any([request.signal, lifetime.signal, AbortSignal.timeout(50_000)])
+    const owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, signal)
+    try {
+      const { id } = await owned(() => context.params)
+      if (!z.uuid().safeParse(id).success) return respond(400, { error: { code: 'VALIDATION_ERROR' } })
+      const authorization = await owned(() => ports.authorize(id, signal))
+      if (!authorization.ok) return respond(authorization.status, authorization.body)
+      if (!z.uuid().safeParse(authorization.userId).success) throw Error('Invalid staff identity')
+      const parsed = Input.safeParse(await readJsonBodyWithLimit(request, 16_384, signal))
+      if (!parsed.success) return respond(400, { error: { code: 'VALIDATION_ERROR', message: 'O arquivo do modelo não confere.' } })
+      const ticket = PintaLessonModelUploadSchema.parse({ ...parsed.data, userId: authorization.userId, lessonId: id })
+      if (prepare) {
+        const key = pintaLessonModelUploadKey(ticket.userId, ticket.lessonId, ticket.requestId)
+        const uploadUrl = await owned(() => ports.presign(key, ticket.bytes, signal))
+        signal.throwIfAborted()
+        return respond(200, { uploadUrl, contentType: 'application/gzip', ticket })
+      }
+      const model = await owned(() => sealPintaLessonModel(ports.storage, ticket, signal))
+      const sourceURL = await owned(() => ports.sign(model.storageRef.slice('r2priv:'.length), signal))
+      signal.throwIfAborted()
+      return respond(200, { model, sourceURL })
+    } catch (error) {
+      if (request.signal.aborted) return respond(499, { error: { code: 'REQUEST_CANCELLED' } })
+      if (error instanceof RequestBodyTooLargeError) return respond(413, { error: { code: 'PAYLOAD_TOO_LARGE' } })
+      if (error instanceof InvalidJsonBodyError) return respond(400, { error: { code: 'VALIDATION_ERROR' } })
+      return respond(503, { error: { code: 'PINTA_MODEL_UNAVAILABLE', message: 'Não consegui confirmar o modelo completo da aula. O desenho foi mantido.' } })
+    } finally { lifetime.abort() }
+  }
+  return { PUT: handler(true), POST: handler(false) }
+}
