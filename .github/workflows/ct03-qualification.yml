@@ -21,13 +21,13 @@ jobs:
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
       - run: mkdir -p .cache/ct03
-      - name: Raiz, fechamento, preservação e entrada pura de servidor
-        run: bun --no-env-file test ./packages/pinta/src/assets/lesson.test.ts ./packages/pinta/src/assets/purity.test.ts 2>&1 | tee .cache/ct03/tests.log
+      - name: Raiz, fechamento, transação, preservação e entrada pura de servidor
+        run: bun --no-env-file test ./packages/pinta/src/assets/lesson.test.ts ./packages/pinta/src/assets/purity.test.ts ./packages/pinta/src/state/lessonDocumentPersistence.test.ts ./packages/pinta/src/state/workshopPersistence.test.ts 2>&1 | tee .cache/ct03/tests.log
       - name: Formatação e análise das fontes alteradas
         if: success() || failure()
         run: |
           status=0
-          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json || status=$?
+          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts || status=$?
           git diff --binary > .cache/ct03/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03/formatter.patch

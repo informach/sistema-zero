@@ -127,6 +127,8 @@ export function createWorkshopPintaPersistence(
     guardCausalWrites?: boolean
     /** Default 9 (local qualification). The account host of the regions gate passes 8. */
     nativeCeiling?: WorkshopNativeCeiling
+    /** Enables the block document on its explicit, isolated namespace. */
+    lessonDocument?: true
   } = {},
 ) {
   const { nativeCeiling, ...storage } = options

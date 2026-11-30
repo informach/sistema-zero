@@ -45,6 +45,7 @@ import {
 import { sceneMapClosure } from '../core/sceneMapClosure'
 import { assetFromJson, assetToJson } from '../export/assetJson'
 import { GalleryBackupSizeCache, MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
+import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
 import {
   type AssetRecordSelection,
   withAssetTransaction,
@@ -431,6 +432,8 @@ export function runSerializedWrite<Result>(
  * do disco mudou (a galeria relê, coalescido).
  */
 export interface PintaPersistence<Asset extends PintaWorkshopAsset = PintaAsset> {
+  /** Explicit root and complete capture for a block's isolated storage authority. */
+  readonly lessonDocument?: PintaLessonLocalPort<Asset>
   readonly workshopReader?: true
   /** Native authoring ceiling of this authority; reading may admit newer documents. */
   readonly nativeWriterVersion?: number
@@ -643,9 +646,11 @@ const legacyPersistenceFormat: LocalPersistenceFormat<PintaAsset> = {
 }
 
 export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
-  options: { namespace?: string; guardCausalWrites?: boolean },
+  options: { namespace?: string; guardCausalWrites?: boolean; lessonDocument?: true },
   format: LocalPersistenceFormat<Asset>,
 ): PintaPersistence<Asset> & { causal: PintaCausalLocalPort<Asset> } {
+  if (options.lessonDocument && !options.namespace)
+    throw new PintaLocalStorageError('O desenho da aula precisa de um armazenamento próprio.')
   const {
     resolveLocalRecords,
     selectLocalAssetRecords,
@@ -1252,8 +1257,28 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
   }
   // Liga o canal entre abas deste banco (recebe os ids que outra aba gravou/apagou).
   crossTabChannelFor(storeHandle, dbName)
+  const lessonDocument = options.lessonDocument
+    ? createPintaLessonLocalPort<Asset>({
+        transact: (plan) => runSerializedWrite(storeHandle, async () => {
+          const result = await transaction((records) => {
+            if (readLocalCausalState(records).protocolKnown)
+              throw new PintaLocalStorageError('Não consegui separar o desenho desta aula. Seus dados foram mantidos.')
+            return plan(records, resolveLocalRecords(records))
+          })
+          accept(result.snapshot, result.changedIds.length ? result.changedIds : undefined)
+          const changed = [...new Set([...result.changedIds, ...result.snapshot.recovered.map((asset) => asset.id)])]
+          if (changed.length) {
+            if (backupSizeCache.seeded) backupSizeCache.invalidate(changed)
+            notifyOtherTabs(storeHandle, dbName, changed)
+          }
+          return result.value
+        }),
+        apply: (records, transitions) => applyAssetTransitions(records, transitions, true),
+      })
+    : undefined
   return {
     causal,
+    ...(lessonDocument ? { lessonDocument } : {}),
     persistAsset: (asset) => persistAssetsForStore([asset]),
     persistAssets: persistAssetsForStore,
     deleteAsset: (id, base) =>
