@@ -332,4 +332,4 @@ function ConsentPolicies({ audience, operatorId }: { audience: Platform; operato
     </div>
   )
 }
-export const ConsentPoliciesClient = communityPage(ConsentPolicies)
+export const ConsentPoliciesClient = communityPage<{ operatorId: string }>(ConsentPolicies)
