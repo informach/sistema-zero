@@ -42,7 +42,10 @@ test('duas sementes concorrentes escolhem uma raiz completa e outro contexto rea
   expect(opened.map((item) => item.rootId)).toEqual([a.rootId, a.rootId])
   const reopened = await storage('lesson-root-seed').port.capture()
   expectAsset(reopened?.root, a.root)
-  expectAsset(reopened?.assets.find((asset) => asset.id === a.dependency.id), a.dependency)
+  expectAsset(
+    reopened?.assets.find((asset) => asset.id === a.dependency.id),
+    a.dependency,
+  )
   expect(await first.store.loadAssetById(b.rootId)).toBeNull()
 })
 
