@@ -71,7 +71,7 @@ jobs:
           trap 'cp .cache/ct03/producer-approved-source.txt "$source"' EXIT
           git show 62a2ba253ac7a73b05132f5085e9eb6bf67e8634:"$source" > "$source"
           set +e
-          bun --no-env-file test ./packages/member-shell/tests/pinta-lesson-draft-document.test.ts --test-name-pattern 'peça alterada durante a captura' > .cache/ct03/producer-red.log 2>&1
+          bun --no-env-file test ./packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts --test-name-pattern 'peça alterada durante a captura' > .cache/ct03/producer-red.log 2>&1
           result=$?
           set -e
           cat .cache/ct03/producer-red.log
