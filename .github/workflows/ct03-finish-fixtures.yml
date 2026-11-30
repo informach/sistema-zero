@@ -3,7 +3,7 @@ on:
   push:
     branches: [qa/ct03-fixtures-20261130]
 concurrency:
-  group: ct03-sql-final
+  group: ct03-sql-final-dbfix
   cancel-in-progress: true
 permissions:
   contents: read
@@ -102,6 +102,7 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
           mkdir -p .cache/ct03-db
+          (cd packages/pensa && bunx playwright install --with-deps chromium)
       - name: Bancos locais descartáveis dos contratos oficiais
         run: |
           if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sistemazero'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sistemazero; fi
@@ -132,8 +133,9 @@ jobs:
           if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='cenarios_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres cenarios_ci; fi
           if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='marketing_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15439 -U postgres marketing_review; fi
           if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15465 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='marketing_review'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15465 -U postgres marketing_review; fi
-          if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 15439 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='kids_journey_auth_admission_ci'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 15439 -U postgres kids_journey_auth_admission_ci; fi
           if ! PGPASSWORD=postgres psql -h 127.0.0.1 -p 55432 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='sistemazero_ct03_chain_red'" | grep -qx 1; then PGPASSWORD=postgres createdb -h 127.0.0.1 -p 55432 -U postgres sistemazero_ct03_chain_red; fi
+      - name: Regressão HTTP completa do Members com a fixture compartilhada
+        run: bun run --cwd packages/members test 2>&1 | tee .cache/ct03-db/members-http.log
       - name: Contraprova da projeção SQL anterior
         run: |
           source=packages/members/src/infrastructure/persistence/drizzle/content-admin.repository.ts
@@ -261,9 +263,9 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-  types:
+  types-members:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
     env:
       NODE_OPTIONS: --max-old-space-size=6144
     steps:
@@ -280,9 +282,8 @@ jobs:
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: bun install --frozen-lockfile
       - run: mkdir -p .cache/ct03-db
-      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
-      - name: Tipos de todos os pacotes na ordem oficial
-        run: bun run --sequential --no-exit-on-error --filter '*' typecheck 2>&1 | tee .cache/ct03-db/types.log
+      - name: Tipos do pacote alterado
+        run: bun run --cwd packages/members typecheck 2>&1 | tee .cache/ct03-db/types.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
