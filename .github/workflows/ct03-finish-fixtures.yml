@@ -37,7 +37,7 @@ jobs:
       - name: Formato exato dos recibos e fixtures finais
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts packages/members/tests/integration/meu-desenho-extra-import.test.ts packages/members/tests/integration/learning.test.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/tests/fixtures/pinta-lesson-document-draft.fixture.ts packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts packages/member-shell/tests/pinta-regions-studio-library.test.ts packages/studio/src/persistence/lessonStorageRecovery.test.tsx || status=$?
+          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts packages/members/tests/integration/meu-desenho-extra-import.test.ts packages/members/tests/integration/learning.test.ts packages/member-shell/tests/pinta-lesson-document-draft.test.ts packages/member-shell/tests/pinta-lesson-draft-document.test.ts packages/member-shell/tests/fixtures/pinta-lesson-document-draft.fixture.ts packages/member-shell/tests/fixtures/pinta-lesson-draft-document.fixture.ts packages/member-shell/tests/pinta-regions-studio-library.test.ts packages/studio/src/persistence/lessonStorageRecovery.test.tsx packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts || status=$?
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
@@ -52,6 +52,23 @@ jobs:
       - name: Restauração do viewer Admin com admissão nativa real
         if: success() || failure()
         run: cd packages/admin && bun --no-env-file test tests/studio-submission-viewer.test.tsx 2>&1 | tee ../../.cache/ct03-finish/admin-viewer.log
+      - name: Contraprova do namespace global implícito
+        if: success() || failure()
+        run: |
+          source=packages/pinta/src/state/workshopPersistence.ts
+          cp "$source" .cache/ct03-finish/workshop-approved.ts
+          trap 'cp .cache/ct03-finish/workshop-approved.ts "$source"' EXIT
+          git show bb3af3a7f9427726608a3ad92ea74767c9e06546:"$source" > "$source"
+          set +e
+          (cd packages/pinta && bun --no-env-file test ./src/state/lessonDocumentPersistence.test.ts --test-name-pattern 'porta da aula exige namespace explícito') > .cache/ct03-finish/lesson-scope-red.log 2>&1
+          result=$?
+          set -e
+          cat .cache/ct03-finish/lesson-scope-red.log
+          test "$result" != 0
+          node -e 'const s=require("node:fs").readFileSync(".cache/ct03-finish/lesson-scope-red.log","utf8");if(!s.includes("A porta da aula não pode assumir o namespace global do perfil")||!s.includes("1 fail"))process.exit(1)'
+      - name: Raiz da aula com isolamento explícito e preservação futura
+        if: success() || failure()
+        run: cd packages/pinta && bun --no-env-file test ./src/state/lessonDocumentPersistence.test.ts ./src/state/workshopPersistence.test.ts 2>&1 | tee ../../.cache/ct03-finish/lesson-scope.log
       - name: Recuperação por arquivo no componente real
         if: success() || failure()
         run: cd packages/studio && bun --no-env-file test ./src/persistence/lessonStorageRecovery.test.tsx 2>&1 | tee ../../.cache/ct03-finish/lesson-recovery.log
