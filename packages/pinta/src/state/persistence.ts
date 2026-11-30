@@ -45,13 +45,13 @@ import {
 import { sceneMapClosure } from '../core/sceneMapClosure'
 import { assetFromJson, assetToJson } from '../export/assetJson'
 import { GalleryBackupSizeCache, MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
-import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
 import {
   type AssetRecordSelection,
   withAssetTransaction,
   withPhysicalAssetUpdate,
 } from './assetAuthorityDb'
 import type { PintaEditorWriteContext } from './editorStore'
+import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
 import {
   applyAssetTransitions,
   checkLocalBudget,
@@ -1259,20 +1259,28 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
   crossTabChannelFor(storeHandle, dbName)
   const lessonDocument = options.lessonDocument
     ? createPintaLessonLocalPort<Asset>({
-        transact: (plan) => runSerializedWrite(storeHandle, async () => {
-          const result = await transaction((records) => {
-            if (readLocalCausalState(records).protocolKnown)
-              throw new PintaLocalStorageError('Não consegui separar o desenho desta aula. Seus dados foram mantidos.')
-            return plan(records, resolveLocalRecords(records))
-          })
-          accept(result.snapshot, result.changedIds.length ? result.changedIds : undefined)
-          const changed = [...new Set([...result.changedIds, ...result.snapshot.recovered.map((asset) => asset.id)])]
-          if (changed.length) {
-            if (backupSizeCache.seeded) backupSizeCache.invalidate(changed)
-            notifyOtherTabs(storeHandle, dbName, changed)
-          }
-          return result.value
-        }),
+        transact: (plan) =>
+          runSerializedWrite(storeHandle, async () => {
+            const result = await transaction((records) => {
+              if (readLocalCausalState(records).protocolKnown)
+                throw new PintaLocalStorageError(
+                  'Não consegui separar o desenho desta aula. Seus dados foram mantidos.',
+                )
+              return plan(records, resolveLocalRecords(records))
+            })
+            accept(result.snapshot, result.changedIds.length ? result.changedIds : undefined)
+            const changed = [
+              ...new Set([
+                ...result.changedIds,
+                ...result.snapshot.recovered.map((asset) => asset.id),
+              ]),
+            ]
+            if (changed.length) {
+              if (backupSizeCache.seeded) backupSizeCache.invalidate(changed)
+              notifyOtherTabs(storeHandle, dbName, changed)
+            }
+            return result.value
+          }),
         apply: (records, transitions) => applyAssetTransitions(records, transitions, true),
       })
     : undefined
