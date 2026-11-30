@@ -50,7 +50,7 @@ describe('loadEnv — refines críticos (fail-fast no boot)', () => {
     expect(env.EFI_REQUEST_TIMEOUT_MS).toBe(20_000)
     expect(env.EFI_TOTAL_RETRY_BUDGET_MS).toBe(30_000)
     expect(env.IDEMPOTENCY_IN_FLIGHT_TTL_SECONDS).toBe(60)
-    expect(env.CHARGE_CLAIM_STALE_MS).toBe(60_000)
+    expect(env.CHARGE_WORKER_CONCURRENCY).toBe(5)
     expect(env.REQUIRE_ADMIN).toBe(true) // seguro por default
     expect(env.EFI_SANDBOX).toBe(true)
   })
@@ -107,12 +107,6 @@ describe('loadEnv — refines críticos (fail-fast no boot)', () => {
   test('EFI_WEBHOOK_SECRET vazio → falha (para desabilitar, OMITA a variável)', () => {
     expect(() => loadEnv({ ...BASE, EFI_WEBHOOK_SECRET: '' })).toThrow(/EFI_WEBHOOK_SECRET/)
     expect(loadEnv(BASE).EFI_WEBHOOK_SECRET).toBeUndefined()
-  })
-
-  test('lease do charge worker < 2× timeout da Efí → falha (anti boleto duplicado)', () => {
-    expect(() =>
-      loadEnv({ ...BASE, CHARGE_CLAIM_STALE_MS: '30000', EFI_REQUEST_TIMEOUT_MS: '20000' }),
-    ).toThrow(/CHARGE_CLAIM_STALE_MS/)
   })
 
   test('budget total < timeout de uma tentativa → falha (config contraditória)', () => {

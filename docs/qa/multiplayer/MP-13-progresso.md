@@ -10,7 +10,7 @@ Ainda faltam primeira concessão/revogação financeiras completas, autoridades 
 
 A [consulta inicial da fonte](MP-13-consulta-inicial-da-fonte.md) já permite conferir os fatos atuais antes de o chamador ter uma referência histórica. Não cria comprador nem acesso sozinha; prepara a ligação da primeira entrega.
 
-A revisão reproduziu uma falha de durabilidade na criação financeira quando a resposta se perde e a reserva HTTP expira. A correção está dividida em etapas no [recibo de durabilidade](MP-13-durabilidade-criacao-financeira.md). Estado de criação e persistência foram revisados; proteção SQL e ligação aos produtores ainda estão em andamento.
+A revisão reproduziu uma falha de durabilidade na criação financeira quando a resposta se perde e a reserva HTTP expira. A correção está dividida em etapas no [recibo de durabilidade](MP-13-durabilidade-criacao-financeira.md). Estado, proteção SQL, produtor síncrono Pix/boleto/cartão e worker assíncrono foram revisados com banco real. Assinatura normal e recuperação comprovada ainda estão em andamento; isso não encerra a etapa financeira.
 
 ## Histórico dos checkpoints
 

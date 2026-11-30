@@ -2,7 +2,7 @@
 
 ## Criação financeira durável (30/11/2026, em implementação)
 
-Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pagamento e assinatura. `providerCreation` representa a permissão de envio, nunca liquidação: PREPARED → EXECUTING → UNKNOWN/CONFIRMED, sem expiração/reinício da execução. Os agregados preservam identidade e cópias defensivas. Estado ausente é legado desconhecido. Migration customizada `0035_provider_creation_guards` impede reinício/troca/remoção e claims do worker antigo sem nova execução ASYNC no mesmo UPDATE. Só admite preparação de legado ASYNC com hash desconhecido, contador zero e nenhum claim; não reconstruir o hash original. Produtores e worker ainda estão sendo integrados: não publicar isoladamente. Drenar produtores síncronos antigos antes de ativar o novo caminho. Plano e evidência: `docs/qa/multiplayer/MP-13-durabilidade-criacao-financeira.md`.
+Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pagamento e assinatura. `providerCreation` representa a permissão de envio, nunca liquidação: PREPARED → EXECUTING → UNKNOWN/CONFIRMED, sem expiração/reinício da execução. Os agregados preservam identidade e cópias defensivas. Estado ausente é legado desconhecido. Migration customizada `0035_provider_creation_guards` impede reinício/troca/remoção e claims do worker antigo sem nova execução ASYNC no mesmo UPDATE. Só admite preparação de legado ASYNC com hash desconhecido, contador zero e nenhum claim; não reconstruir o hash original. Pix/boleto/cartão e worker já persistem a autorização antes da rede; fonte/hash sobrevivem à limpeza HTTP e resultado incerto não volta à fila. Assinatura normal e recuperação comprovada ainda estão em integração: não publicar isoladamente. Drenar produtores síncronos antigos antes de ativar o novo caminho. Plano e evidência: `docs/qa/multiplayer/MP-13-durabilidade-criacao-financeira.md`.
 
 ## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
 
@@ -258,10 +258,9 @@ tests/               # unit/ · application/ · integration/ · fakes/
    para a MESMA cobrança — não duplica. O cliente Efí também só repete (retry)
    chamadas idempotentes (GET/PUT/token), nunca POST que cria recurso. **Boleto é o
    oposto:** `POST /charge/one-step` **NÃO é idempotente** (gera novo `charge_id`).
-   Por isso o POST nunca é re-tentado **e** o lease do worker é validado no boot como
-   `CHARGE_CLAIM_STALE_MS >= 2× EFI_REQUEST_TIMEOUT_MS` (uma réplica só re-reivindica
-   depois que a outra já parou). Resíduo irredutível (resposta perdida pós-criação) é
-   rastreável por `metadata.custom_id = paymentId`.
+   Por isso o POST não é reenviado. A permissão de criação é persistida antes da
+   rede e não expira. Resposta perdida conserva EXECUTING/UNKNOWN para conferência,
+   com `metadata.custom_id = paymentId`, sem recolocar a cobrança na fila.
 
 9. **Concorrência otimista.** `payments.version` + `save` com `UPDATE ... WHERE
    version = ?` evita lost-update e eventos duplicados quando dois writers
@@ -306,8 +305,11 @@ tests/               # unit/ · application/ · integration/ · fakes/
   `PG_LISTEN_ENABLED=false` (ex.: atrás de PgBouncer transaction pooling).
 - `ChargeCreationWorker` — só roda se `ASYNC_CHARGE_CREATION=true`; claim via SKIP
   LOCKED (colunas `charge_attempts`/`charge_claimed_at`); processa o lote com
-  concorrência `CHARGE_WORKER_CONCURRENCY`; claims presos voltam à fila após
-  `CHARGE_CLAIM_STALE_MS` (lease); após `CHARGE_MAX_ATTEMPTS` → FAILED.
+  concorrência `CHARGE_WORKER_CONCURRENCY`. Só seleciona ASYNC/PREPARED ou legado
+  comprovadamente nunca reivindicado. O claim persiste EXECUTING no mesmo UPDATE;
+  crash ou resposta perdida não autorizam outro envio nem tornam o pagamento FAILED.
+  `CHARGE_CLAIM_STALE_MS` e `CHARGE_MAX_ATTEMPTS` foram retiradas da configuração;
+  valores antigos no ambiente não controlam mais o comportamento.
   Vazão ≈ `concorrência / latência_da_Efí` por réplica — escale réplicas p/ mais.
 - `ReconciliationWorker` — varre PENDING com cobrança e **re-consulta a Efí**
   (rede de segurança p/ webhooks perdidos). `markPaid` é idempotente.

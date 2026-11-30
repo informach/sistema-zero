@@ -156,9 +156,6 @@ const EnvSchema = z
     CHARGE_WORKER_INTERVAL_MS: z.coerce.number().int().positive().default(1000),
     CHARGE_WORKER_BATCH_SIZE: z.coerce.number().int().positive().default(20),
     CHARGE_WORKER_CONCURRENCY: z.coerce.number().int().positive().default(5),
-    CHARGE_MAX_ATTEMPTS: z.coerce.number().int().positive().default(5),
-    // Tempo (ms) até um claim "preso" voltar à fila p/ nova tentativa (lease).
-    CHARGE_CLAIM_STALE_MS: z.coerce.number().int().positive().default(60_000),
 
     // Reconciliação
     RECONCILE_INTERVAL_MS: z.coerce.number().int().positive().default(60_000),
@@ -187,16 +184,6 @@ const EnvSchema = z
   .refine((e) => Boolean(e.EFI_CERTIFICATE_PATH?.trim() || e.EFI_CERTIFICATE_BASE64?.trim()), {
     message: 'Defina EFI_CERTIFICATE_PATH ou EFI_CERTIFICATE_BASE64 (certificado P12 da Efí)',
     path: ['EFI_CERTIFICATE_PATH'],
-  })
-  // O lease do worker de cobrança DEVE ser folgadamente maior que o timeout de uma
-  // requisição à Efí. Senão uma réplica re-reivindica o pagamento enquanto outra
-  // ainda está dentro do POST → como o boleto NÃO é idempotente no provedor, isso
-  // gera uma cobrança DUPLICADA. Com lease >= 2× timeout, o detentor original já
-  // abortou (ou concluiu) antes que outra réplica possa reivindicar.
-  .refine((e) => e.CHARGE_CLAIM_STALE_MS >= e.EFI_REQUEST_TIMEOUT_MS * 2, {
-    message:
-      'CHARGE_CLAIM_STALE_MS deve ser >= 2× EFI_REQUEST_TIMEOUT_MS (evita re-reivindicar uma cobrança em andamento → boleto duplicado)',
-    path: ['CHARGE_CLAIM_STALE_MS'],
   })
   // O budget total precisa comportar ao menos UMA tentativa completa — senão a
   // config é contraditória (o budget nunca permitiria retry algum, mas o operador

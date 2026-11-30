@@ -5,6 +5,10 @@ import type {
   ClaimedCharge,
   PaymentRepository,
 } from '../../../domain/ports/payment-repository.port'
+import {
+  readProviderCreation,
+  startProviderCreation,
+} from '../../../domain/shared/provider-creation'
 import { verifiedBillingAudience } from '../../../domain/subscription-recovery/billing-audience'
 import type { Currency } from '../../../domain/value-objects/money'
 import { PG_CHANNELS } from './channels'
@@ -189,19 +193,22 @@ export class DrizzlePaymentRepository implements PaymentRepository {
     return row ? PaymentAggregate.restore(rowToSnapshot(row)) : null
   }
 
-  async claimPendingCharges(limit: number, staleAfterMs: number): Promise<ClaimedCharge[]> {
-    const staleThreshold = new Date(Date.now() - staleAfterMs)
-
+  async claimPendingCharges(limit: number): Promise<ClaimedCharge[]> {
     return this.db.transaction(async (tx) => {
       const locked = await tx
-        .select({ id: payments.id })
+        .select()
         .from(payments)
         .where(
           and(
             inArray(payments.method, ['PIX', 'BOLETO']),
             eq(payments.status, 'PENDING'),
             isNull(payments.providerPaymentId),
-            or(isNull(payments.chargeClaimedAt), lt(payments.chargeClaimedAt, staleThreshold)),
+            eq(payments.chargeAttempts, 0),
+            isNull(payments.chargeClaimedAt),
+            or(
+              isNull(payments.providerCreation),
+              sql`${payments.providerCreation}->>'mode' = 'ASYNC' and ${payments.providerCreation}->>'state' = 'PREPARED'`,
+            ),
           ),
         )
         .orderBy(asc(payments.createdAt))
@@ -210,18 +217,48 @@ export class DrizzlePaymentRepository implements PaymentRepository {
 
       if (locked.length === 0) return []
 
-      const ids = locked.map((r) => r.id)
-      // UPDATE ... RETURNING devolve as linhas pós-incremento na MESMA round-trip
-      // — sem SELECT extra dentro da transação com lock (janela menor sob burst).
-      const rows = await tx
-        .update(payments)
-        .set({ chargeClaimedAt: new Date(), chargeAttempts: sql`${payments.chargeAttempts} + 1` })
-        .where(inArray(payments.id, ids))
-        .returning()
-      return rows.map((row) => ({
-        payment: PaymentAggregate.restore(rowToSnapshot(row)),
-        attempts: row.chargeAttempts,
-      }))
+      const claimed: ClaimedCharge[] = []
+      for (let row of locked) {
+        // Only an actually unclaimed legacy queue row can be adopted. Its original hash stays unknown.
+        if (!row.providerCreation) {
+          const [prepared] = await tx
+            .update(payments)
+            .set({
+              version: row.version + 1,
+              providerCreation: {
+                version: 1,
+                mode: 'ASYNC',
+                requestHash: null,
+                state: 'PREPARED',
+                executionId: null,
+                startedAt: null,
+              },
+            })
+            .where(and(eq(payments.id, row.id), eq(payments.version, row.version)))
+            .returning()
+          if (!prepared) throw new ConcurrencyConflictError(row.id)
+          row = prepared
+        }
+        const creation = readProviderCreation(row.providerCreation)
+        if (creation?.mode !== 'ASYNC') throw new Error('Missing asynchronous preparation')
+        const now = new Date()
+        const [started] = await tx
+          .update(payments)
+          .set({
+            version: row.version + 1,
+            providerCreation: startProviderCreation(creation, crypto.randomUUID(), now),
+            chargeClaimedAt: now,
+            chargeAttempts: row.chargeAttempts + 1,
+          })
+          .where(and(eq(payments.id, row.id), eq(payments.version, row.version)))
+          .returning()
+        if (!started) throw new ConcurrencyConflictError(row.id)
+        claimed.push({
+          payment: PaymentAggregate.restore(rowToSnapshot(started)),
+          attempts: started.chargeAttempts,
+        })
+      }
+      return claimed
     })
   }
 

@@ -6,12 +6,9 @@ import type { Logger } from '../logging/logger'
 export interface ChargeCreationWorkerOptions {
   intervalMs: number
   batchSize: number
-  maxAttempts: number
   pixKey: string
   /** Quantas cobranças criar em paralelo por ciclo (vazão por instância). Padrão 1. */
   concurrency?: number
-  /** Tempo até um claim "preso" (falha/instância morta) voltar à fila. Padrão 60s. */
-  staleAfterMs?: number
   defaultExpiresInSeconds?: number
 }
 
@@ -19,15 +16,9 @@ export interface ChargeCreationWorkerOptions {
  * Worker do modo assíncrono: cria as cobranças na Efí (Pix ou boleto) para os
  * pagamentos aceitos via `POST /payments` (status PENDING, ainda sem cobrança).
  * O `claim` (SKIP LOCKED) limita o lote por ciclo → **suaviza o burst** contra o
- * rate limit da Efí. Após `maxAttempts` falhas, o pagamento vira FAILED.
- *
- * ⚠️ Invariante de duplicação (boleto): o `POST /charge/one-step` NÃO é idempotente
- * no provedor. O lease (`staleAfterMs`) garante que outra réplica só re-reivindique
- * um pagamento DEPOIS que o detentor original já parou de trabalhar nele — por isso
- * `CHARGE_CLAIM_STALE_MS` é validado no boot como >= 2× `EFI_REQUEST_TIMEOUT_MS`
- * (ver `env.ts`). Resíduo irredutível: se a Efí processar o POST mas a resposta se
- * perder (timeout), o boleto existe e uma re-tentativa cria um 2º — `metadata.custom_id`
- * carimba o `paymentId` em toda cobrança para reconciliação/auditoria manual.
+ * rate limit da Efí. O claim grava uma execução permanente antes da rede.
+ * Falha ou crash nunca recoloca esse envio na fila: o resultado fica incerto
+ * até obter prova do provedor, sem declarar FAILED nem emitir outro boleto.
  */
 export class ChargeCreationWorker {
   private timer: ReturnType<typeof setInterval> | null = null
@@ -67,10 +58,7 @@ export class ChargeCreationWorker {
     if (this.running) return
     this.running = true
     try {
-      const claimed = await this.payments.claimPendingCharges(
-        this.options.batchSize,
-        this.options.staleAfterMs ?? 60_000,
-      )
+      const claimed = await this.payments.claimPendingCharges(this.options.batchSize)
       // Processa o lote com concorrência limitada (createCharge não lança).
       const concurrency = Math.max(1, this.options.concurrency ?? 1)
       for (let i = 0; i < claimed.length; i += concurrency) {
@@ -93,6 +81,11 @@ export class ChargeCreationWorker {
     attempts: number,
   ): Promise<void> {
     try {
+      if (
+        payment.providerCreation?.state !== 'EXECUTING' ||
+        payment.providerCreation.mode !== 'ASYNC'
+      )
+        throw new Error('Lote sem autorização durável de envio')
       if (payment.method.type === 'PIX') {
         const charge = await this.gateway.createPixCharge({
           paymentId: payment.id,
@@ -111,6 +104,9 @@ export class ChargeCreationWorker {
             : {}),
           idempotencyKey: payment.idempotencyKey,
         })
+        const current = await this.currentResponse(payment.id, charge.providerPaymentId)
+        if (current.status !== 'PENDING') return
+        payment = current
         payment.registerProviderCharge({
           providerPaymentId: charge.providerPaymentId,
           txid: charge.txid,
@@ -123,6 +119,9 @@ export class ChargeCreationWorker {
         })
       } else if (payment.method.type === 'BOLETO') {
         const charge = await this.gateway.createBoletoCharge(buildBoletoChargeInput(payment))
+        const current = await this.currentResponse(payment.id, charge.providerPaymentId)
+        if (current.status !== 'PENDING') return
+        payment = current
         payment.registerProviderCharge({
           providerPaymentId: charge.providerPaymentId,
           boleto: {
@@ -145,23 +144,32 @@ export class ChargeCreationWorker {
       this.logger.error('charge.creation_failed', {
         paymentId: payment.id,
         attempts,
-        error: error instanceof Error ? error.message : String(error),
+        errorName: error instanceof Error ? error.name : 'UnknownError',
       })
-      if (attempts >= this.options.maxAttempts) {
-        try {
-          payment.markFailed('Falha ao criar cobrança no provedor após várias tentativas')
-          await this.payments.save(payment)
-          this.logger.warn('charge.giving_up', { paymentId: payment.id, attempts })
-        } catch (failError) {
-          // `createCharge` NÃO pode lançar: senão o erro escapa do Promise.all e
-          // aborta as cobranças irmãs do mesmo lote. Um ConcurrencyConflict aqui
-          // significa que outro writer venceu (ex.: webhook marcou PAID) — ok.
-          this.logger.error('charge.mark_failed_failed', {
-            paymentId: payment.id,
-            error: failError instanceof Error ? failError.message : String(failError),
-          })
+      try {
+        const current = await this.payments.findById(payment.id)
+        if (
+          current?.providerCreation?.state === 'EXECUTING' &&
+          current.providerCreation.executionId === payment.providerCreation?.executionId
+        ) {
+          current.markProviderCreationUnknown()
+          await this.payments.save(current)
         }
+      } catch {
+        // An EXECUTING record already fences another send even if UNKNOWN cannot be saved.
+        this.logger.warn('charge.uncertainty_not_saved', { paymentId: payment.id })
       }
     }
+  }
+
+  private async currentResponse(id: string, providerPaymentId: string) {
+    const current = await this.payments.findById(id)
+    if (
+      !current ||
+      (current.providerPaymentId && current.providerPaymentId !== providerPaymentId) ||
+      (current.status !== 'PENDING' && current.providerPaymentId !== providerPaymentId)
+    )
+      throw new Error('Resposta diverge da identidade financeira atual')
+    return current
   }
 }

@@ -53,7 +53,6 @@ describe('Modo assíncrono + ChargeCreationWorker', () => {
     const worker = new ChargeCreationWorker(repo, gateway, silentLogger, {
       intervalMs: 1000,
       batchSize: 10,
-      maxAttempts: 5,
       pixKey: 'pix@loja.com',
     })
 
@@ -93,7 +92,6 @@ describe('Modo assíncrono + ChargeCreationWorker', () => {
     const worker = new ChargeCreationWorker(repo, gateway, silentLogger, {
       intervalMs: 1000,
       batchSize: 10,
-      maxAttempts: 5,
       pixKey: 'pix@loja.com',
     })
     await worker.tick()
@@ -103,40 +101,38 @@ describe('Modo assíncrono + ChargeCreationWorker', () => {
     expect(updated?.boleto?.digitableLine).toBeDefined()
   })
 
-  test('após maxAttempts falhando, o pagamento vira FAILED', async () => {
+  test('falha conserva UNKNOWN e nenhum tick posterior repete o envio', async () => {
     const view = await asyncService.execute(command)
     gateway.failCreate = true
     const worker = new ChargeCreationWorker(repo, gateway, silentLogger, {
       intervalMs: 1000,
       batchSize: 10,
-      maxAttempts: 2,
       pixKey: 'pix@loja.com',
-      staleAfterMs: 0, // re-claim imediato entre ticks neste teste
     })
 
-    await worker.tick() // attempt 1 — falha, continua PENDING
+    await worker.tick()
     expect((await repo.findById(view.id))?.status).toBe('PENDING')
-
-    await worker.tick() // attempt 2 — atinge maxAttempts → FAILED
-    expect((await repo.findById(view.id))?.status).toBe('FAILED')
+    expect((await repo.findById(view.id))?.providerCreation?.state).toBe('UNKNOWN')
+    gateway.failCreate = false
+    await worker.tick()
+    expect(gateway.createCalls).toBe(1)
+    expect((await repo.findById(view.id))?.status).toBe('PENDING')
   })
 
-  test('lease: um claim recente NÃO é re-reivindicado dentro do staleAfterMs', async () => {
+  test('execução incerta não é reivindicada de novo', async () => {
     await asyncService.execute(command)
     gateway.failCreate = true // falha → segue PENDING e claimado, mas não re-claimável
     const worker = new ChargeCreationWorker(repo, gateway, silentLogger, {
       intervalMs: 1000,
       batchSize: 10,
-      maxAttempts: 5,
       pixKey: 'pix@loja.com',
-      staleAfterMs: 60_000, // lease longo
     })
 
     await worker.tick() // claim 1 (falha)
-    await worker.tick() // dentro do lease → NÃO re-reivindica
+    await worker.tick()
     await worker.tick()
 
-    // Apenas a primeira tentativa ocorreu — o lease impediu re-claim em dobro.
+    // A permissão permanente, e não um prazo de lease, impede outro envio.
     expect(gateway.createCalls).toBe(1)
   })
 })

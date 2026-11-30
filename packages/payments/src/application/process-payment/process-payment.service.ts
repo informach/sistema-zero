@@ -22,6 +22,11 @@ import { markPaymentNotCreated } from '../payment-creation-outcome'
 import { buildBoletoChargeInput } from './boleto-charge-input'
 import type { ProcessPaymentCommand } from './process-payment.command'
 
+interface CreationEffects {
+  committed: boolean
+  executionId?: string
+}
+
 export interface ProcessPaymentConfig {
   /** Chave Pix da conta recebedora (para criar a cobrança). */
   pixKey: string
@@ -58,6 +63,7 @@ export class ProcessPaymentService {
   ) {}
 
   async execute(command: ProcessPaymentCommand): Promise<PaymentView> {
+    command = structuredClone(command)
     assertRefundMetadataNotSupplied(command.metadata)
     readPurchaseContractReference(command.metadata)
     // 1) Idempotência: reserva atômica da chave, escopada por consumidor.
@@ -81,11 +87,8 @@ export class ProcessPaymentService {
     }
 
     const { reservationId } = reservation
-    // Rastreia se já houve efeito colateral irreversível (cobrança no provedor ou
-    // persistência do agregado). Em caso afirmativo, tentamos recuperar o objeto
-    // gravado e concluir a idempotência; sem recuperação, mantemos a reserva
-    // IN_FLIGHT até o TTL para bloquear retries imediatos que poderiam cobrar de novo.
-    const sideEffects = { committed: false }
+    // The HTTP lease can expire; the financial source's permission never does.
+    const sideEffects: CreationEffects = { committed: false }
     try {
       const view = await this.process(command, sideEffects)
       await this.idempotency.complete({
@@ -99,13 +102,39 @@ export class ProcessPaymentService {
       })
       return view
     } catch (error) {
+      if (error instanceof IdempotencyConflictError) {
+        await this.idempotency.release(command.consumerId, command.idempotencyKey, reservationId)
+        throw error
+      }
       if (sideEffects.committed) {
-        const recovered = await this.payments.findByIdempotencyKey(
+        let recovered = await this.payments.findByIdempotencyKey(
           command.consumerId,
           command.idempotencyKey,
         )
 
-        if (recovered) {
+        if (recovered && recovered.providerCreation?.requestHash === command.requestHash) {
+          const creation = recovered.providerCreation
+          if (creation?.state === 'PREPARED' && creation.mode === 'SYNC') {
+            // A durable draft may resume the SAME request. It is not a completed creation.
+            await this.idempotency.release(
+              command.consumerId,
+              command.idempotencyKey,
+              reservationId,
+            )
+            throw error
+          }
+          if (creation?.state === 'EXECUTING' && creation.executionId === sideEffects.executionId) {
+            try {
+              recovered.markProviderCreationUnknown()
+              await this.payments.save(recovered)
+            } catch {
+              // EXECUTING is already a permanent fence; a failed diagnostic write cannot reopen it.
+              this.logger.warn('payment.creation_uncertainty_not_saved', {
+                paymentId: recovered.id,
+              })
+            }
+            recovered = await this.readPayment(recovered.id)
+          }
           const view = toPaymentView(recovered)
           await this.idempotency.complete({
             consumerId: command.consumerId,
@@ -128,7 +157,7 @@ export class ProcessPaymentService {
         this.logger.error('payment.failed_after_side_effect_no_recovery', {
           consumerId: command.consumerId,
           idempotencyKey: command.idempotencyKey,
-          error: error instanceof Error ? error.message : String(error),
+          errorName: error instanceof Error ? error.name : 'UnknownError',
         })
       } else {
         // Falha ANTES de qualquer efeito colateral (validação, método não suportado,
@@ -142,8 +171,24 @@ export class ProcessPaymentService {
 
   private async process(
     command: ProcessPaymentCommand,
-    sideEffects: { committed: boolean },
+    sideEffects: CreationEffects,
   ): Promise<PaymentView> {
+    const existing = await this.payments.findByIdempotencyKey(
+      command.consumerId,
+      command.idempotencyKey,
+    )
+    if (existing) {
+      sideEffects.committed = true
+      const creation = existing.providerCreation
+      if (!creation || creation.requestHash !== command.requestHash)
+        throw new IdempotencyConflictError()
+      if (
+        creation.state !== 'PREPARED' ||
+        creation.mode === 'ASYNC' ||
+        existing.status !== 'PENDING'
+      )
+        return toPaymentView(existing)
+    }
     const amount = Money.fromCents(command.amountInCents)
     const idempotencyKey = IdempotencyKey.create(command.idempotencyKey)
     const method = this.buildMethod(command)
@@ -151,9 +196,25 @@ export class ProcessPaymentService {
 
     switch (method.type) {
       case 'PIX':
-        return this.processPix(command, amount, method, idempotencyKey, customer, sideEffects)
+        return this.processPix(
+          command,
+          amount,
+          method,
+          idempotencyKey,
+          customer,
+          sideEffects,
+          existing,
+        )
       case 'BOLETO':
-        return this.processBoleto(command, amount, method, idempotencyKey, customer, sideEffects)
+        return this.processBoleto(
+          command,
+          amount,
+          method,
+          idempotencyKey,
+          customer,
+          sideEffects,
+          existing,
+        )
       case 'CREDIT_CARD':
         return this.processCreditCard(
           command,
@@ -162,6 +223,7 @@ export class ProcessPaymentService {
           idempotencyKey,
           customer,
           sideEffects,
+          existing,
         )
       default:
         throw new UnsupportedPaymentMethodError(method.type)
@@ -174,28 +236,31 @@ export class ProcessPaymentService {
     method: PaymentMethod,
     idempotencyKey: IdempotencyKey,
     customer: Customer | undefined,
-    sideEffects: { committed: boolean },
+    sideEffects: CreationEffects,
+    existing: PaymentAggregate | null,
   ): Promise<PaymentView> {
-    const payment = PaymentAggregate.create({
-      consumerId: command.consumerId,
-      amount,
-      method,
-      idempotencyKey,
-      customer,
-      description: command.description,
-      metadata: command.metadata,
-    })
+    let payment =
+      existing ??
+      PaymentAggregate.create({
+        consumerId: command.consumerId,
+        amount,
+        method,
+        idempotencyKey,
+        customer,
+        description: command.description,
+        metadata: command.metadata,
+      })
 
     // Modo pico (opt-in): aceita e persiste sem chamar a Efí na request. O
     // ChargeCreationWorker cria a cobrança depois; o cliente consulta GET /payments/:id.
-    if (this.config.asyncChargeCreation) {
-      return this.acceptAsync(payment, sideEffects)
+    if (!existing && this.config.asyncChargeCreation) {
+      return this.acceptAsync(payment, command, sideEffects)
     }
 
     // A partir daqui há efeito colateral no provedor. Marca ANTES da chamada: ela
     // PODE criar a cobrança mesmo lançando (resposta perdida), e um retry geraria
     // um novo paymentId → novo txid → cobrança duplicada.
-    sideEffects.committed = true
+    payment = await this.startSynchronous(payment, command, sideEffects)
     const charge = await this.gateway.createPixCharge({
       paymentId: payment.id,
       amount,
@@ -208,6 +273,9 @@ export class ProcessPaymentService {
       idempotencyKey: command.idempotencyKey,
     })
 
+    payment = await this.readPayment(payment.id)
+    if (payment.status !== 'PENDING')
+      return this.completedConcurrentResponse(payment, charge.providerPaymentId)
     payment.registerProviderCharge({
       providerPaymentId: charge.providerPaymentId,
       txid: charge.txid,
@@ -238,7 +306,8 @@ export class ProcessPaymentService {
     method: PaymentMethod,
     idempotencyKey: IdempotencyKey,
     customer: Customer | undefined,
-    sideEffects: { committed: boolean },
+    sideEffects: CreationEffects,
+    existing: PaymentAggregate | null,
   ): Promise<PaymentView> {
     // Boleto exige pagador completo (a Efí rejeita sem documento/endereço).
     // Validamos AGORA — antes de aceitar (202) ou criar (201) — para que o modo
@@ -256,27 +325,32 @@ export class ProcessPaymentService {
       daysToWriteOff: command.boleto?.daysToWriteOff,
     }
 
-    const payment = PaymentAggregate.create({
-      consumerId: command.consumerId,
-      amount,
-      method,
-      idempotencyKey,
-      customer,
-      description: command.description,
-      metadata: command.metadata,
-      boletoRequest,
-    })
+    let payment =
+      existing ??
+      PaymentAggregate.create({
+        consumerId: command.consumerId,
+        amount,
+        method,
+        idempotencyKey,
+        customer,
+        description: command.description,
+        metadata: command.metadata,
+        boletoRequest,
+      })
 
-    if (this.config.asyncChargeCreation) {
-      return this.acceptAsync(payment, sideEffects)
+    if (!existing && this.config.asyncChargeCreation) {
+      return this.acceptAsync(payment, command, sideEffects)
     }
 
     // Boleto NÃO é idempotente no provedor (POST gera novo charge_id). Marca ANTES
     // do POST: se a resposta se perder, não liberamos a reserva — um retry criaria
     // um 2º boleto. Ver nota em execute().
-    sideEffects.committed = true
+    payment = await this.startSynchronous(payment, command, sideEffects)
     const charge = await this.gateway.createBoletoCharge(buildBoletoChargeInput(payment))
 
+    payment = await this.readPayment(payment.id)
+    if (payment.status !== 'PENDING')
+      return this.completedConcurrentResponse(payment, charge.providerPaymentId)
     payment.registerProviderCharge({
       providerPaymentId: charge.providerPaymentId,
       boleto: {
@@ -305,7 +379,8 @@ export class ProcessPaymentService {
     method: PaymentMethod,
     idempotencyKey: IdempotencyKey,
     customer: Customer | undefined,
-    sideEffects: { committed: boolean },
+    sideEffects: CreationEffects,
+    existing: PaymentAggregate | null,
   ): Promise<PaymentView> {
     // Cartão exige pagador (nome/doc/telefone). Nascimento e endereço de cobrança
     // são OPCIONAIS — a Efí aceita cartão sem `birth` nem `billing_address` (reduz
@@ -325,20 +400,22 @@ export class ProcessPaymentService {
     // aqui também estreita o tipo para a chamada do gateway.
     if (!card.token) throw new CardDataIncompleteError('card.token')
 
-    const payment = PaymentAggregate.create({
-      consumerId: command.consumerId,
-      amount,
-      method,
-      idempotencyKey,
-      customer,
-      description: command.description,
-      metadata: command.metadata,
-    })
+    let payment =
+      existing ??
+      PaymentAggregate.create({
+        consumerId: command.consumerId,
+        amount,
+        method,
+        idempotencyKey,
+        customer,
+        description: command.description,
+        metadata: command.metadata,
+      })
 
     // Cartão é SEMPRE síncrono: o `payment_token` é de vida curta e o POST não é
     // idempotente — deferir ao ChargeCreationWorker arriscaria token expirado /
     // cobrança duplicada. Por isso IGNORAMOS `config.asyncChargeCreation` aqui.
-    sideEffects.committed = true
+    payment = await this.startSynchronous(payment, command, sideEffects)
     const charge = await this.gateway.createCardCharge({
       paymentId: payment.id,
       amount,
@@ -356,6 +433,9 @@ export class ProcessPaymentService {
       idempotencyKey: command.idempotencyKey,
     })
 
+    payment = await this.readPayment(payment.id)
+    if (payment.status !== 'PENDING')
+      return this.completedConcurrentResponse(payment, charge.providerPaymentId)
     payment.registerProviderCharge({ providerPaymentId: charge.providerPaymentId })
 
     // A resposta one-step já é (quase sempre) terminal: approved→PAID, unpaid→FAILED.
@@ -382,10 +462,12 @@ export class ProcessPaymentService {
   /** Caminho assíncrono comum (Pix/boleto): persiste PENDING e responde 202. */
   private async acceptAsync(
     payment: PaymentAggregate,
-    sideEffects: { committed: boolean },
+    command: ProcessPaymentCommand,
+    sideEffects: CreationEffects,
   ): Promise<PaymentView> {
     // Persistir o agregado é efeito colateral: se o INSERT comitar mas o complete()
     // falhar depois, liberar deixaria a unique (consumerId,key) barrar o retry.
+    payment.prepareProviderCreation('ASYNC', command.requestHash)
     sideEffects.committed = true
     await this.payments.save(payment)
     this.logger.info('payment.accepted_async', {
@@ -393,6 +475,40 @@ export class ProcessPaymentService {
       consumerId: payment.consumerId,
       method: payment.method.type,
     })
+    return toPaymentView(payment)
+  }
+
+  private async startSynchronous(
+    payment: PaymentAggregate,
+    command: ProcessPaymentCommand,
+    effects: CreationEffects,
+  ): Promise<PaymentAggregate> {
+    if (payment.isNew) {
+      payment.prepareProviderCreation('SYNC', command.requestHash)
+      effects.committed = true
+      await this.payments.save(payment)
+      payment = await this.readPayment(payment.id)
+    }
+    effects.executionId = crypto.randomUUID()
+    payment.startProviderCreation(effects.executionId, new Date())
+    await this.payments.save(payment)
+    return this.readPayment(payment.id)
+  }
+
+  private async readPayment(id: string): Promise<PaymentAggregate> {
+    const payment = await this.payments.findById(id)
+    if (!payment) throw new Error('Identidade financeira persistida não está disponível')
+    return payment
+  }
+
+  private completedConcurrentResponse(
+    payment: PaymentAggregate,
+    providerPaymentId: string,
+  ): PaymentView {
+    if (payment.providerPaymentId !== providerPaymentId) {
+      this.logger.error('payment.creation_response_identity_mismatch', { paymentId: payment.id })
+      throw new ValidationError('Resposta tardia diverge da identidade financeira atual')
+    }
     return toPaymentView(payment)
   }
 

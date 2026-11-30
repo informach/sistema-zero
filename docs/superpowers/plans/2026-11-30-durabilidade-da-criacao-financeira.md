@@ -84,9 +84,9 @@ expect(repo.byId.size).toBe(1)
 ```
 
 - [x] Escrever e reproduzir RED: nenhum pagamento local durante a chamada e dois efeitos depois da perda de resposta/expiração. Recibo `.cache/mp13-synchronous-payment-durability-red.log`.
-- [ ] Persistir PREPARED; reler agregado; iniciar e salvar por CAS; reler antes do RPC. Reler novamente na resposta para preservar estado mais recente. Ao erro remoto, conservar execução e marcar UNKNOWN sem sobrescrever estado terminal.
-- [ ] Tornar o catch explícito: conflito de hash não vira resposta antiga; resultado incerto nunca recebe `paymentCreation:not_started`. Manter resposta idempotente e consulta do mesmo pagamento.
-- [ ] Cobrir boleto/cartão, falha de save antes da rede, falha depois da rede, perda de complete, expiração e limpeza da idempotência, body alterado e resposta tardia com webhook concorrente. Rodar suíte, revisar, comitar.
+- [x] Persistir PREPARED; reler agregado; iniciar e salvar por CAS; reler antes do RPC. Reler novamente na resposta para preservar estado mais recente. Ao erro remoto, conservar execução e marcar UNKNOWN sem sobrescrever estado terminal.
+- [x] Tornar o catch explícito: conflito de hash não vira resposta antiga; resultado incerto nunca recebe `paymentCreation:not_started`. Manter resposta idempotente e consulta do mesmo pagamento.
+- [x] Cobrir boleto/cartão, falha de save antes da rede, falha depois da rede, perda de complete, expiração e limpeza da idempotência, body alterado e resposta tardia com webhook concorrente. Revisão síncrona realizada antes da etapa 4; checkpoint das etapas 3/4 conjunto para não deixar o worker incompatível com a preparação ASYNC.
 
 ## Etapa 4: emissão assíncrona sem repetição incerta
 
@@ -102,9 +102,9 @@ expect(gateway.boletoCreatedCount).toBe(1)
 expect((await repo.findById(id))?.providerCreation?.state).toBe('UNKNOWN')
 ```
 
-- [ ] Reproduzir resposta perdida de boleto, worker morto após claim e réplica antiga concorrente. Preservar a identidade e a incerteza, sem marcar FAILED depois de tentativas de resultado desconhecido.
-- [ ] Alterar claim, worker, documentação e opções antigas de retry para corresponder ao comportamento real, sem parâmetros mortos. Falha antes de obter autorização não envia RPC.
-- [ ] Rodar SQL real e testes de worker. Revisar paridade SYNC/ASYNC e reentrada, comitar.
+- [x] Reproduzir resposta perdida de boleto, worker morto após claim e réplica antiga concorrente. Preservar a identidade e a incerteza, sem marcar FAILED depois de tentativas de resultado desconhecido.
+- [x] Alterar claim, worker, documentação e opções antigas de retry para corresponder ao comportamento real, sem parâmetros mortos. Falha antes de obter autorização não envia RPC.
+- [x] Rodar SQL real e testes de worker. Revisão de paridade SYNC/ASYNC e reentrada realizada; evidência no recibo da etapa, com checkpoint conjunto 3/4.
 
 ## Etapa 5: assinatura normal e recuperação comprovada
 

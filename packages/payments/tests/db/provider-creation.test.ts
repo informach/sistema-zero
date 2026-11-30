@@ -2,6 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import path from 'node:path'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import type { ProcessPaymentCommand } from '../../src/application/process-payment/process-payment.command'
+import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
 import { PaymentAggregate } from '../../src/domain/payment/payment.aggregate'
 import { SubscriptionAggregate } from '../../src/domain/subscription/subscription.aggregate'
 import { IdempotencyKey } from '../../src/domain/value-objects/idempotency-key'
@@ -12,8 +14,15 @@ import {
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleFinancialSourceJournal } from '../../src/infrastructure/persistence/drizzle/financial-source-journal'
-import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { DrizzleIdempotencyStore } from '../../src/infrastructure/persistence/drizzle/idempotency.store'
+import {
+  DrizzlePaymentRepository,
+  snapshotToRow,
+} from '../../src/infrastructure/persistence/drizzle/payment.repository'
+import { payments as paymentRows } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
+import { ChargeCreationWorker } from '../../src/infrastructure/workers/charge-creation-worker'
+import { FakePixGateway, silentLogger } from '../fakes/in-memory'
 
 const environment = process.env.MP_TEST_DATABASE_URL
   ? assertDisposableEnvironment(process.env)
@@ -45,7 +54,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
   })
   beforeEach(async () => {
     await conn.sql`truncate payments.entitlement_source_heads, payments.entitlement_source_snapshots,
-      payments.payments, payments.subscriptions, payments.outbox restart identity cascade`
+      payments.payments, payments.subscriptions, payments.outbox, payments.idempotency_keys restart identity cascade`
   })
 
   async function payment(mode: 'SYNC' | 'ASYNC' = 'SYNC') {
@@ -161,6 +170,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
 
   test('old worker cannot claim synchronous or legacy unknown operations', async () => {
     const stored = await payment()
+    const queued = await payment('ASYNC')
     const legacy = PaymentAggregate.create({
       consumerId: 'funnel',
       amount: Money.fromCents(2700),
@@ -168,7 +178,7 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
       idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
     })
     await payments.save(legacy)
-    for (const id of [stored.id, legacy.id]) {
+    for (const id of [stored.id, queued.id, legacy.id]) {
       expect(
         await rejected(
           conn.sql`update payments.payments set charge_claimed_at = clock_timestamp(), charge_attempts = charge_attempts + 1 where id = ${id}`,
@@ -280,5 +290,198 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
         conn.sql`update payments.payments set amount_in_cents = 1 where id = ${stored.id}`,
       ),
     ).toEqual({ code: '23514', constraint: 'provider_creation_identity' })
+  })
+
+  test.each([
+    'PIX',
+    'BOLETO',
+    'CREDIT_CARD',
+  ] as const)('real producer retains %s identity after a lost response and reservation cleanup', async (method) => {
+    const gateway = new FakePixGateway()
+    const observations: unknown[] = []
+    async function inspect(id: string) {
+      const actual = await payments.findById(id)
+      observations.push({
+        status: actual?.status,
+        creation: actual?.providerCreation?.state,
+        token: actual?.card?.token,
+      })
+    }
+    if (method === 'PIX') {
+      const create = gateway.createPixCharge.bind(gateway)
+      gateway.createPixCharge = async (input) => {
+        await inspect(input.paymentId)
+        await create(input)
+        throw new Error('Controlled lost reply')
+      }
+    } else if (method === 'BOLETO') {
+      const create = gateway.createBoletoCharge.bind(gateway)
+      gateway.createBoletoCharge = async (input) => {
+        await inspect(input.paymentId)
+        await create(input)
+        throw new Error('Controlled lost reply')
+      }
+    } else {
+      const create = gateway.createCardCharge.bind(gateway)
+      gateway.createCardCharge = async (input) => {
+        await inspect(input.paymentId)
+        await create(input)
+        throw new Error('Controlled lost reply')
+      }
+    }
+    const idempotency = new DrizzleIdempotencyStore(conn.db)
+    const service = new ProcessPaymentService(
+      payments,
+      gateway,
+      idempotency,
+      {
+        pixKey: 'controlled-key',
+        idempotencyTtlSeconds: 3600,
+        idempotencyInFlightTtlSeconds: 120,
+        asyncChargeCreation: false,
+        boletoDefaultExpiresDays: 3,
+      },
+      silentLogger,
+    )
+    const command: ProcessPaymentCommand = {
+      consumerId: 'funnel',
+      idempotencyKey: crypto.randomUUID(),
+      requestHash: `controlled-${method}`,
+      amountInCents: 2700,
+      method,
+      card: { token: 'transient-token', brand: 'visa', last4: '4242', installments: 1 },
+      customer: {
+        name: 'Controlled buyer',
+        email: 'buyer@example.invalid',
+        document: '52998224725',
+        phone: '11999998888',
+        address: {
+          street: 'Rua A',
+          number: '100',
+          neighborhood: 'Centro',
+          zipcode: '01001000',
+          city: 'São Paulo',
+          state: 'SP',
+        },
+      },
+    }
+    const first = await service.execute(command)
+    expect(observations).toEqual([{ status: 'PENDING', creation: 'EXECUTING', token: undefined }])
+    expect((await payments.findById(first.id))?.providerCreation?.state).toBe('UNKNOWN')
+    await conn.sql`update payments.idempotency_keys set expires_at = clock_timestamp() - interval '1 second'`
+    await idempotency.cleanupExpired()
+    const again = await service.execute(command)
+    expect(again.id).toBe(first.id)
+    expect(gateway.createdCount + gateway.boletoCreatedCount + gateway.cardCreatedCount).toBe(1)
+    const [count] = await conn.sql`select count(*)::int n from payments.payments`
+    expect(count?.n).toBe(1)
+  })
+
+  test('concurrent asynchronous claims exclude sync and uncertain legacy rows, and cannot resume after a crash', async () => {
+    const sync = await payment('SYNC')
+    const queued = await payment('ASYNC')
+    const legacy = () =>
+      PaymentAggregate.create({
+        consumerId: 'funnel',
+        amount: Money.fromCents(2700),
+        method: PaymentMethod.pix(),
+        idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+      })
+    const neverClaimed = legacy()
+    await payments.save(neverClaimed)
+    const uncertain = legacy()
+    // Historical shape: a preceding binary had already claimed it. No execution/hash can be inferred.
+    await conn.db.insert(paymentRows).values({
+      ...snapshotToRow(uncertain.toSnapshot()),
+      chargeAttempts: 1,
+      chargeClaimedAt: new Date('2020-01-01T00:00:00.000Z'),
+    })
+    const competing = new DrizzlePaymentRepository(other.db)
+    const batches = await Promise.all([
+      payments.claimPendingCharges(10),
+      competing.claimPendingCharges(10),
+    ])
+    const claimed = batches.flat()
+    expect(claimed.map((item) => item.payment.id).sort()).toEqual(
+      [queued.id, neverClaimed.id].sort(),
+    )
+    expect(
+      claimed.every(
+        (item) => item.payment.providerCreation?.state === 'EXECUTING' && item.attempts === 1,
+      ),
+    ).toBe(true)
+    expect(
+      claimed.find((item) => item.payment.id === neverClaimed.id)?.payment.providerCreation
+        ?.requestHash,
+    ).toBeNull()
+    expect((await payments.findById(sync.id))?.providerCreation?.state).toBe('PREPARED')
+    expect((await payments.findById(uncertain.id))?.providerCreation).toBeNull()
+    // Simulate process death after commit and a new worker starting on another connection.
+    const gateway = new FakePixGateway()
+    await new ChargeCreationWorker(competing, gateway, silentLogger, {
+      intervalMs: 1000,
+      batchSize: 10,
+      pixKey: 'controlled-key',
+    }).tick()
+    expect(gateway.createdCount).toBe(0)
+    expect(await payments.claimPendingCharges(10)).toHaveLength(0)
+  })
+
+  test('lost asynchronous boleto response stays UNKNOWN across worker restart without another POST', async () => {
+    const gateway = new FakePixGateway()
+    const service = new ProcessPaymentService(
+      payments,
+      gateway,
+      new DrizzleIdempotencyStore(conn.db),
+      {
+        pixKey: 'controlled-key',
+        idempotencyTtlSeconds: 3600,
+        idempotencyInFlightTtlSeconds: 120,
+        asyncChargeCreation: true,
+        boletoDefaultExpiresDays: 3,
+      },
+      silentLogger,
+    )
+    const view = await service.execute({
+      consumerId: 'funnel',
+      idempotencyKey: crypto.randomUUID(),
+      requestHash: 'original-boleto',
+      amountInCents: 2700,
+      method: 'BOLETO',
+      customer: {
+        name: 'Controlled buyer',
+        email: 'buyer@example.invalid',
+        document: '52998224725',
+        phone: '11999998888',
+        address: {
+          street: 'Rua A',
+          number: '100',
+          neighborhood: 'Centro',
+          zipcode: '01001000',
+          city: 'São Paulo',
+          state: 'SP',
+        },
+      },
+    })
+    const create = gateway.createBoletoCharge.bind(gateway)
+    gateway.createBoletoCharge = async (input) => {
+      await create(input)
+      throw new Error('Controlled lost reply')
+    }
+    const options = { intervalMs: 1000, batchSize: 10, pixKey: 'controlled-key' }
+    await new ChargeCreationWorker(payments, gateway, silentLogger, options).tick()
+    const unknown = await payments.findById(view.id)
+    expect(unknown?.providerCreation?.state).toBe('UNKNOWN')
+    expect(unknown?.status).toBe('PENDING')
+    await new ChargeCreationWorker(
+      new DrizzlePaymentRepository(other.db),
+      gateway,
+      silentLogger,
+      options,
+    ).tick()
+    expect(gateway.boletoCreatedCount).toBe(1)
+    expect((await payments.findById(view.id))?.providerCreation?.executionId).toBe(
+      unknown?.providerCreation?.executionId,
+    )
   })
 })

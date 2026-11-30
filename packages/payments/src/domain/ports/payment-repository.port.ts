@@ -2,7 +2,7 @@ import type { PaymentAggregate } from '../payment/payment.aggregate'
 
 export interface ClaimedCharge {
   payment: PaymentAggregate
-  /** Nº de tentativas de criação de cobrança (pós-incremento deste claim). */
+  /** Contador operacional persistido; não autoriza repetir um envio incerto. */
   attempts: number
 }
 
@@ -26,10 +26,10 @@ export interface PaymentRepository {
   /**
    * Reivindica (claim) um lote de pagamentos PENDING aguardando criação de
    * cobrança no provedor (modo assíncrono — Pix ou boleto). Seguro para múltiplas
-   * instâncias via `FOR UPDATE SKIP LOCKED`; incrementa o contador de tentativas e
-   * marca o claim (claims expirados após `staleAfterMs` voltam à fila).
+   * instâncias via `FOR UPDATE SKIP LOCKED`. Persiste a execução permanente antes
+   * de devolver o lote; nenhuma expiração recoloca uma execução iniciada na fila.
    */
-  claimPendingCharges(limit: number, staleAfterMs: number): Promise<ClaimedCharge[]>
+  claimPendingCharges(limit: number): Promise<ClaimedCharge[]>
 
   /**
    * Pagamentos PENDING com cobrança já criada, mas sem confirmação há mais de

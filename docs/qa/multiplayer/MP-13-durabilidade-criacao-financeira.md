@@ -4,7 +4,7 @@
 
 ## Reprodução e plano
 
-Dois testes controlados reproduziram ausência de pagamento local durante a chamada de criação e duas chamadas ao provedor depois de perder a resposta e expirar a reserva HTTP. O provedor é fake; isso não afirma duplicação observada em produção. Os testes de aplicação continuam vermelhos até ligar o novo estado ao produtor.
+Dois testes controlados reproduziram ausência de pagamento local durante a chamada de criação e duas chamadas ao provedor depois de perder a resposta e expirar a reserva HTTP. O provedor é fake; isso não afirma duplicação observada em produção. Essas reproduções passaram após a ligação das etapas 3/4 abaixo. Assinatura normal e recuperação comprovada continuam pendentes.
 
 O [plano de correção](../../superpowers/plans/2026-11-30-durabilidade-da-criacao-financeira.md) separa estado, proteção SQL, caminhos síncronos, worker, assinatura/recuperação e revisão integrada.
 
@@ -29,3 +29,23 @@ Evidência: RED de três casos SQL antes do guard; depois, 21 testes em PostgreS
 Na revisão, a primeira fixture de rollback não liquidava o pagamento, portanto corretamente não produzia mudança financeira. Corrigida para testar a confirmação junto de uma liquidação efetiva. Isso conserva a regra de que simples criação não altera dinheiro.
 
 Limite de publicação: o guard protege o claim do worker antigo; não intercepta uma chamada de rede de um produtor síncrono antigo que ainda cria antes do primeiro INSERT. O rollout precisará drenar esses produtores antes da ativação. Ainda não houve deploy e os caminhos de criação não foram ligados. A próxima etapa é o produtor síncrono.
+
+## Etapa 3 revisada: produtor síncrono
+
+Pix, boleto e cartão agora gravam o rascunho, releem, iniciam a execução por CAS e só depois chamam o provedor. O token de cartão continua apenas na memória original da requisição; a restauração não precisa dele. Uma falha depois do commit do rascunho permite retomar a mesma fonte PREPARED, sem anunciar criação concluída. Uma falha depois do commit da permissão conserva EXECUTING/UNKNOWN, inclusive se o processo morreu antes de enviar.
+
+A identidade e o hash do pedido sobrevivem à limpeza das reservas HTTP. Reutilização com outro hash é conflito e nunca retorna o resultado antigo nem anuncia `not_started`. Resposta perdida devolve a identidade PENDING para consulta; não declara pagamento. A resposta tardia relê o agregado e conserva pagamento/estorno já confirmados, em vez de sobrescrever uma versão mais nova. Falha de gravação do diagnóstico mantém a fence EXECUTING.
+
+As duas reproduções originais passaram. A revisão corrigiu a própria observação do teste para afirmar fora do callback, impedindo que uma recuperação capturasse por engano a asserção. O fake agora conserva unicidade consumidor/chave e retirada do token como o repositório real.
+
+## Etapa 4 revisada: worker assíncrono
+
+O claim usa SKIP LOCKED e grava EXECUTING permanentemente na mesma transação antes de devolver o lote. Só admite ASYNC/PREPARED sem claim prévio ou fila legada comprovadamente nunca reivindicada; o hash legado continua NULL. SYNC e legado anteriormente reivindicado são excluídos. Execuções iniciadas nunca retornam à seleção após timeout, crash ou passagem do relógio.
+
+O worker relê o pagamento na resposta, mantém resultado terminal concorrente e conserva UNKNOWN diante de resposta perdida. Não converte incerteza em FAILED. Foram retirados os parâmetros de repetição `CHARGE_MAX_ATTEMPTS` e `CHARGE_CLAIM_STALE_MS`, incluindo parser, composição, exemplo de ambiente e documentação; valores antigos presentes no ambiente não comandam mais esse worker. Não há variável nova a cadastrar.
+
+Evidência desta integração: revisão final dos quatro arquivos de aplicação com 60 testes, 235 assertivas, incluindo idempotência e worker; suíte completa de Payments com 545 testes aprovados e 260 SQL opcionais pulados, sem falhas. Typecheck completo passou. Separadamente, PostgreSQL real descartável aprovou 26 testes, 138 assertivas, incluindo produtores reais, limpeza SQL da idempotência, dois claims concorrentes, legado e reinício após perda de resposta de boleto. As asserções de domínio não representam pagamento real ou homologação com Efí.
+
+O teste antigo que esperava recriar depois de um erro/TTL foi corrigido para exigir a conservação da fonte incerta. A revisão síncrona ocorreu antes da ligação do worker; o checkpoint de código é conjunto para manter compatibilidade com a preparação ASYNC. Assinatura normal, associação comprovada por notificação e diagnóstico operacional continuam na etapa 5. MP-13 e as demais etapas do Multiplayer permanecem em andamento.
+
+Verificação dos consumidores deste checkpoint: 9.494 testes aprovados, 1.123 SQL opcionais pulados, 528.252 assertivas em 891 arquivos. Nenhuma falha. Os testes SQL específicos rodam separadamente em banco descartável; os skips gerais não são apresentados como conferência de banco.

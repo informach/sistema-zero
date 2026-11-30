@@ -65,6 +65,15 @@ export class InMemoryPaymentRepository implements PaymentRepository {
   async save(payment: PaymentAggregate): Promise<void> {
     // Concorrência otimista: o writer com versão defasada perde (igual ao real).
     const existing = this.byId.get(payment.id)
+    if (
+      !existing &&
+      [...this.byId.values()].some(
+        (stored) =>
+          stored.consumerId === payment.consumerId &&
+          stored.idempotencyKey === payment.idempotencyKey,
+      )
+    )
+      throw new Error('Duplicate payment idempotency key')
     if (existing && existing.version !== payment.version) {
       throw new ConcurrencyConflictError(payment.id)
     }
@@ -81,6 +90,12 @@ export class InMemoryPaymentRepository implements PaymentRepository {
     }
 
     const snap = payment.toSnapshot()
+    if (snap.card)
+      snap.card = {
+        brand: snap.card.brand,
+        last4: snap.card.last4,
+        installments: snap.card.installments,
+      }
     if (existing) snap.version = payment.version + 1 // bump na gravação (UPDATE)
     this.byId.set(payment.id, PaymentAggregate.restore(snap))
   }
@@ -140,7 +155,7 @@ export class InMemoryPaymentRepository implements PaymentRepository {
 
   private readonly chargeClaimedAt = new Map<string, number>()
 
-  async claimPendingCharges(limit: number, staleAfterMs: number): Promise<ClaimedCharge[]> {
+  async claimPendingCharges(limit: number): Promise<ClaimedCharge[]> {
     const now = Date.now()
     const result: ClaimedCharge[] = []
     for (const p of this.byId.values()) {
@@ -150,15 +165,35 @@ export class InMemoryPaymentRepository implements PaymentRepository {
         p.status === 'PENDING' &&
         p.providerPaymentId === null
       ) {
-        // Lease: um claim recente não é re-reivindicado até passar staleAfterMs
-        // (modela o `chargeClaimedAt` + SKIP LOCKED do adapter real).
-        const claimedAt = this.chargeClaimedAt.get(p.id)
-        const stale = claimedAt === undefined || claimedAt <= now - staleAfterMs
-        if (!stale) continue
+        const creation = p.providerCreation
+        if (
+          this.chargeClaimedAt.has(p.id) ||
+          this.chargeAttempts.has(p.id) ||
+          (creation && (creation.mode !== 'ASYNC' || creation.state !== 'PREPARED'))
+        )
+          continue
+        let prepared = PaymentAggregate.restore(p.toSnapshot())
+        if (!creation) {
+          prepared = PaymentAggregate.restore({
+            ...p.toSnapshot(),
+            providerCreation: {
+              version: 1,
+              mode: 'ASYNC',
+              requestHash: null,
+              state: 'PREPARED',
+              executionId: null,
+              startedAt: null,
+            },
+          })
+          await this.save(prepared)
+          prepared = (await this.findById(p.id))!
+        }
+        prepared.startProviderCreation(crypto.randomUUID(), new Date(now))
+        await this.save(prepared)
         this.chargeClaimedAt.set(p.id, now)
         const attempts = (this.chargeAttempts.get(p.id) ?? 0) + 1
         this.chargeAttempts.set(p.id, attempts)
-        result.push({ payment: PaymentAggregate.restore(p.toSnapshot()), attempts })
+        result.push({ payment: (await this.findById(p.id))!, attempts })
       }
     }
     return result

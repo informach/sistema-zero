@@ -61,6 +61,37 @@ describe('ProcessPaymentService (Pix)', () => {
     expect(repo.outbox.some((e) => e.eventName === 'payment.created')).toBe(true)
   })
 
+  test('a synchronous provider call already has a durable local payment identity', async () => {
+    const create = gateway.createPixCharge.bind(gateway)
+    const observations: unknown[] = []
+    gateway.createPixCharge = async (input) => {
+      const retained = await repo.findById(input.paymentId)
+      observations.push({
+        status: retained?.status,
+        key: retained?.idempotencyKey,
+        creation: retained?.providerCreation?.state,
+      })
+      return create(input)
+    }
+    await service.execute(baseCommand)
+    expect(observations).toEqual([
+      { status: 'PENDING', key: baseCommand.idempotencyKey, creation: 'EXECUTING' },
+    ])
+  })
+
+  test('expiry of an HTTP idempotency lease never repeats a provider effect with a lost response', async () => {
+    const create = gateway.createPixCharge.bind(gateway)
+    gateway.createPixCharge = async (input) => {
+      await create(input)
+      throw new Error('Controlled loss after the provider created the charge')
+    }
+    await service.execute(baseCommand).catch(() => {})
+    idempotency.clockSkewMs = 121000
+    await service.execute(baseCommand).catch(() => {})
+    expect(gateway.createdCount).toBe(1)
+    expect(repo.byId.size).toBe(1)
+  })
+
   test('review009: consumer não injeta operação de estorno antes de criar cobrança', async () => {
     await expect(
       service.execute({ ...baseCommand, metadata: { refundOperation: null } }),

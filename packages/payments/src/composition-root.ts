@@ -213,8 +213,6 @@ export function createApplication(env: Env): Application {
     intervalMs: env.CHARGE_WORKER_INTERVAL_MS,
     batchSize: env.CHARGE_WORKER_BATCH_SIZE,
     concurrency: env.CHARGE_WORKER_CONCURRENCY,
-    maxAttempts: env.CHARGE_MAX_ATTEMPTS,
-    staleAfterMs: env.CHARGE_CLAIM_STALE_MS,
     pixKey: env.EFI_PIX_KEY,
   })
 
