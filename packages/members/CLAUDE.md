@@ -4,7 +4,15 @@
 
 - `FinancialSourceRefreshGateway` usa HMAC próprio de `members` na rota privada do Funil pelo Gateway. Sem token de Funil nem credencial de Payments no cliente. Origem validada, redirects recusados, teto de doze segundos com cancelamento de resposta tardia e leitura limitada antes de JSON.
 - Pedido único `FinancialSourceRefreshRequestSchema` em Core/commerce. `readBoundedJsonResponse` estrito em Core/http é compartilhado com Funil; o contrato antigo do leitor textual/HMAC não mudou. Cliente revalida fonte, consumidor de contexto confiável, versão/eventId/hash, contrato e lease original de quinze segundos.
-- A porta é de rede, antes dos locks SQL. Coordenação durável entre réplicas, composição com a unidade financeira e concessão/revogação completas ainda pendentes. Não ligar polling sem esses requisitos. Evidência em `docs/qa/multiplayer/MP-13-cliente-refresh-members.md`.
+- A porta é de rede, antes dos locks SQL. A composição com a unidade financeira e concessão/revogação completas ainda estão pendentes. Não ligar polling sem esses requisitos. Evidência em `docs/qa/multiplayer/MP-13-cliente-refresh-members.md`.
+
+`DrizzleFinancialRefreshCoordination` já reserva trabalho por fonte real em transação curta,
+conferindo conta/exclusão, corpo financeiro e contrato cumprido. `0196` gerada cria apenas a
+tabela de coordenação com FK, token/prazo e limites temporais. Outra réplica retoma reserva
+vencida; conclusão por token não solta trabalho substituto. Claim não renova observação ou
+direitos. Próxima consulta usa o horário efetivamente armazenado; falha espera um segundo.
+A ligação automática reserva → rede → unidade financeira ainda é obrigatória. Ver
+`docs/qa/multiplayer/MP-13-reserva-refresh-financeiro.md`.
 
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
@@ -4204,7 +4212,7 @@ para a conta inteira. Declaração institucional não substitui a conferência d
 A referência na outbox tem fonte, revisão, hash e estado, sem o corpo completo de até 2 MiB.
 `aggregateVersion` desse evento é da fonte no payload, não da conta inteira. Referência pendente
 não pode ser apagada/alterada; bookkeeping e limpeza após entrega são permitidos. O leitor
-recalcula os hashes, além dos guards SQL. Os gates SQL usam o runner descartável e histórico de 196 migrations.
+recalcula os hashes, além dos guards SQL. Os gates SQL usam o runner descartável e histórico de 197 migrations.
 
 A decisão de execução lê as cabeças atuais; zero e pendência não recuperam intervalos antigos.
 O leitor limita 4.096 fontes, 4 MiB de metadata, 8 MiB de snapshots e 4.096 janelas no total,

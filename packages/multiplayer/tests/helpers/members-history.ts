@@ -3,6 +3,9 @@ import { readMigrationFiles } from 'drizzle-orm/migrator'
 import type { Sql } from 'postgres'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 
+/** Explicitly reviewed owner history; unexpected additions still fail before replay. */
+export const REVIEWED_MEMBERS_MIGRATION_COUNT = 197
+
 /** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
 export async function applyMembersHistory(client: Sql, beforeHosting = false) {
   assertDisposableEnvironment(process.env)
@@ -12,7 +15,7 @@ export async function applyMembersHistory(client: Sql, beforeHosting = false) {
       '../../../members/src/infrastructure/persistence/drizzle/migrations',
     ),
   })
-  if (files.length !== 196)
+  if (files.length !== REVIEWED_MEMBERS_MIGRATION_COUNT)
     throw new Error('Revisar a base de migrações Members antes de atualizar o ensaio MP-09.')
   for (const [position, file] of files.entries()) {
     if (beforeHosting && position === 181) break

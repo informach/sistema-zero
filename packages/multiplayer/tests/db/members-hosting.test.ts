@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { applyMembersHistory } from '../helpers/members-history'
+import { applyMembersHistory, REVIEWED_MEMBERS_MIGRATION_COUNT } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
 
@@ -34,7 +34,7 @@ test('a expansão de Members preserva dados antigos, reaplica e recusa intervalo
     const counts = await sql<
       { count: number }[]
     >`select count(*)::integer as count from drizzle.members_migrations`
-    expect(counts[0]?.count).toBe(196)
+    expect(counts[0]?.count).toBe(REVIEWED_MEMBERS_MIGRATION_COUNT)
   } finally {
     await rig.dispose()
   }

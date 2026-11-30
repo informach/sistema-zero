@@ -16,13 +16,15 @@ import { capturePurchaseContract } from '../../../members/src/domain/entitlement
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
+import { DrizzleFinancialRefreshCoordination } from '../../../members/src/infrastructure/persistence/drizzle/financial-refresh-coordination.repository'
+import { financialSourceRefreshClaims } from '../../../members/src/infrastructure/persistence/drizzle/financial-refresh-schema'
 import { DrizzleFinancialSourceUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
 import { DrizzleStudioHostingPolicyRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
 import { DrizzleUserDataPurgeRepository } from '../../../members/src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { buildErrorResponse } from '../../../members/src/interfaces/http/error-handler'
-import { sql } from '../../../members/tests/drizzle-operators'
+import { eq, sql } from '../../../members/tests/drizzle-operators'
 import { silentLogger } from '../../../members/tests/fakes/in-memory'
 import { PaymentAggregate } from '../../../payments/src/domain/payment/payment.aggregate'
 import { IdempotencyKey } from '../../../payments/src/domain/value-objects/idempotency-key'
@@ -208,6 +210,173 @@ async function fixture(
     clock: () => new Date(now),
   }
 }
+
+test('two replicas share one financial refresh reservation and release all SQL locks before network work', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const left = new DrizzleFinancialRefreshCoordination(connection.db)
+  const right = new DrizzleFinancialRefreshCoordination(other.db)
+  const results = await Promise.all([
+    left.claim(f.accountId, f.source),
+    right.claim(f.accountId, f.source),
+  ])
+  expect(results.map((item) => item.status).sort()).toEqual(['busy', 'claimed'])
+  const won = results.find((item) => item.status === 'claimed')
+  if (won?.status !== 'claimed') throw new Error('Missing claimed financial work')
+  expect(won.work.requested).toEqual(f.input.observation.reference)
+  expect(won.work.accountId).toBe(f.accountId)
+  const originalContract = f.input.observation.snapshot.facts.purchaseContract
+  if (!originalContract) throw new Error('Controlled financial contract missing')
+  expect(won.work.contractId).toBe(originalContract.id)
+  expect(won.work.contractHash).toBe(f.contract.contractHash)
+  expect(won.work.expectedConsumerId).toBe(f.input.expectedConsumerId)
+  const free = await rig.db.sql.begin(
+    async (tx) => tx<{ free: boolean }[]>`
+    select pg_try_advisory_xact_lock(hashtextextended(${`members-account:${f.accountId}`},0)) as free
+  `,
+  )
+  expect(free[0]?.free).toBe(true)
+})
+
+test('refresh reservation refuses another buyer, unknown source and an unfulfilled contract without fabricating ownership', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await scope.contracts.capture(f.contract.proposal)
+  })
+  const coordinator = new DrizzleFinancialRefreshCoordination(connection.db)
+  expect(await coordinator.claim(randomUUID(), f.source)).toEqual({ status: 'missing' })
+  expect(await coordinator.claim(f.accountId, { kind: 'payment', id: randomUUID() })).toEqual({
+    status: 'missing',
+  })
+  expect(await coordinator.claim(f.accountId, f.source)).toEqual({ status: 'review' })
+  expect(
+    await connection.db
+      .select()
+      .from(financialSourceRefreshClaims)
+      .where(eq(financialSourceRefreshClaims.sourceId, f.source.id)),
+  ).toHaveLength(0)
+})
+
+test('expired work is recoverable and its late completion cannot release the replacement token', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const first = new DrizzleFinancialRefreshCoordination(connection.db)
+  const second = new DrizzleFinancialRefreshCoordination(other.db)
+  const claimed = await first.claim(f.accountId, f.source)
+  if (claimed.status !== 'claimed') throw new Error('Missing first claim')
+  // Only scheduling metadata is aged in this crash/recovery scenario. Financial facts stay intact.
+  await rig.db.sql`update members.financial_source_refresh_claims set
+    updated_at=statement_timestamp()-interval '21 seconds',
+    next_attempt_at=statement_timestamp()-interval '21 seconds',
+    lease_until=statement_timestamp()-interval '1 second'
+    where source_kind=${f.source.kind} and source_id=${f.source.id}`
+  const replacement = await second.claim(f.accountId, f.source)
+  if (replacement.status !== 'claimed') throw new Error('Missing replacement claim')
+  expect(replacement.work.token).not.toBe(claimed.work.token)
+  expect(await first.finish(claimed.work, false)).toBe(false)
+  expect(await first.claim(f.accountId, f.source)).toEqual({ status: 'busy' })
+  expect(await second.finish(replacement.work, false)).toBe(true)
+  const [saved] = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  expect(saved?.token).toBeNull()
+  expect(saved?.leaseUntil).toBeNull()
+  expect(saved!.nextAttemptAt.getTime() - saved!.updatedAt.getTime()).toBe(1000)
+  expect(await first.claim(f.accountId, f.source)).toEqual({ status: 'busy' })
+})
+
+test('successful scheduling uses the stored observation and never renews financial proof by itself', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const coordinator = new DrizzleFinancialRefreshCoordination(connection.db)
+  const claimed = await coordinator.claim(f.accountId, f.source)
+  if (claimed.status !== 'claimed') throw new Error('Missing claim')
+  const before = await rig.db
+    .sql`select source_observed_at,source_version,snapshot_hash from members.financial_entitlement_source_heads where source_kind=${f.source.kind} and source_id=${f.source.id}`
+  expect(await coordinator.finish(claimed.work, true)).toBe(true)
+  expect(await coordinator.finish(claimed.work, false)).toBe(false)
+  const [saved] = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  if (!saved) throw new Error('Missing scheduling row')
+  expect(saved.nextAttemptAt.getTime()).toBe(
+    Math.max(
+      saved.updatedAt.getTime(),
+      Math.min(
+        saved.updatedAt.getTime() + 10000,
+        Date.parse(f.input.observation.observedAt) + 10000,
+      ),
+    ),
+  )
+  const after = await rig.db
+    .sql`select source_observed_at,source_version,snapshot_hash from members.financial_entitlement_source_heads where source_kind=${f.source.kind} and source_id=${f.source.id}`
+  expect(after).toEqual(before)
+})
+
+test('account deletion blocks new refresh work and another account cannot complete a reservation', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const coordinator = new DrizzleFinancialRefreshCoordination(connection.db)
+  const claimed = await coordinator.claim(f.accountId, f.source)
+  if (claimed.status !== 'claimed') throw new Error('Missing claim')
+  expect(await coordinator.finish({ ...claimed.work, accountId: randomUUID() }, true)).toBe(false)
+  await rig.db
+    .sql`insert into members.account_deletion_fences(account_id,created_at) values (${f.accountId},statement_timestamp())`
+  expect(await coordinator.claim(f.accountId, f.source)).toEqual({ status: 'account-deleted' })
+  expect(await coordinator.finish(claimed.work, true)).toBe(true)
+  const [saved] = await connection.db
+    .select()
+    .from(financialSourceRefreshClaims)
+    .where(eq(financialSourceRefreshClaims.sourceId, f.source.id))
+  expect(saved?.token).toBeNull()
+  expect(saved!.nextAttemptAt.getTime() - saved!.updatedAt.getTime()).toBe(1000)
+})
+
+test('refresh scheduling SQL rejects an orphan, a half lease and an unbounded reservation', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  expect(
+    (
+      await sqlRejection(
+        rig.db
+          .sql`insert into members.financial_source_refresh_claims(source_kind,source_id) values ('payment',${randomUUID()})`,
+      )
+    ).constraint,
+  ).toBe('financial_refresh_source_fk')
+  expect(
+    (
+      await sqlRejection(
+        rig.db
+          .sql`insert into members.financial_source_refresh_claims(source_kind,source_id,token) values (${f.source.kind},${f.source.id},${randomUUID()})`,
+      )
+    ).constraint,
+  ).toBe('financial_refresh_lease_pair')
+  expect(
+    (
+      await sqlRejection(
+        rig.db
+          .sql`insert into members.financial_source_refresh_claims(source_kind,source_id,token,lease_until) values (${f.source.kind},${f.source.id},${randomUUID()},statement_timestamp()+interval '1 day')`,
+      )
+    ).constraint,
+  ).toBe('financial_refresh_dates')
+})
 
 function executionBinding(accountId: string): PublicationBinding {
   return {

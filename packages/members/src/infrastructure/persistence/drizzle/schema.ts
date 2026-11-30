@@ -1,10 +1,12 @@
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
 import { entitlementAdminActions } from './entitlement-admin-schema'
+import { financialSourceRefreshClaims } from './financial-refresh-schema'
 import { financialEntitlementSourceHeads } from './financial-source-schema'
 import { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
 import { purchaseFulfillmentContracts } from './purchase-contract-schema'
 
 export { entitlementAdminActions } from './entitlement-admin-schema'
+export { financialSourceRefreshClaims } from './financial-refresh-schema'
 export { financialEntitlementSourceHeads } from './financial-source-schema'
 export { studioHostingSourceHeads, studioHostingSourceSnapshots } from './hosting-source-schema'
 export { purchaseFulfillmentContracts } from './purchase-contract-schema'
@@ -4068,6 +4070,7 @@ export const schema = {
   studioHostingSourceSnapshots,
   entitlementAdminActions,
   financialEntitlementSourceHeads,
+  financialSourceRefreshClaims,
   purchaseFulfillmentContracts,
   studioPublicationBindings,
   studioHostingIntervals,
