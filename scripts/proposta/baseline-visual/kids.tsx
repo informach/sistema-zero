@@ -8,7 +8,7 @@ import {
   SearchParamsContext,
 } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { ChildLimits } from '../../src/app/pais/_components/child-limits'
+import { AddChildCard, ChildCard } from '../../src/app/pais/_components/child-card'
 import { ParentShell } from '../../src/app/pais/_components/parent-shell'
 import {
   ParentPageTitle,
@@ -57,18 +57,35 @@ createRoot(root).render(
               parentName="Responsável de exemplo"
             >
               <ParentPageTitle
-                title="Limites de Lua"
+                title="Minha família"
                 text="Referência visual com dados sintéticos. Nenhuma configuração real é alterada."
               />
               <ParentSection
-                title="Escolhas para esta criança"
+                title="Crianças da família"
                 action={
                   <StatusChip tone="neutral" icon={Info}>
                     Referência
                   </StatusChip>
                 }
               >
-                <ChildLimits profileId={profileId} />
+                <ul className="grid gap-5 lg:grid-cols-2">
+                  <ChildCard
+                    profile={{
+                      id: profileId,
+                      name: 'Lua',
+                      avatarUrl: null,
+                      whatsapp: null,
+                      birthDate: null,
+                      publicProfileEnabled: false,
+                      sortOrder: 0,
+                      identityConfirmed: true,
+                    }}
+                    photoUrl={null}
+                    grants={[]}
+                    stats={{ state: 'ready', children: [] }}
+                  />
+                  <AddChildCard note="Mostruário com dados sintéticos; nenhuma criança real será adicionada." />
+                </ul>
               </ParentSection>
             </ParentShell>
           ) : (

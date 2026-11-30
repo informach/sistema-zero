@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { dirname, resolve, sep } from 'node:path'
+import { dirname, posix, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const defaultRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -12,6 +12,21 @@ function json(root, relative) {
 }
 function git(reference, ...args) {
   return execFileSync('git', args, { cwd: reference })
+}
+
+export function verifyFixtureSource(reference, sourceCommit, packageName, source) {
+  const imports = [...source.matchAll(/from\s+['"](\.\.\/\.\.\/src\/[^'"]+)['"]/g)]
+  assert(imports.length > 0, 'A fixture precisa usar componentes reais da main.')
+  for (const match of imports) {
+    const base = posix.normalize(posix.join('packages', packageName, 'tests/fixtures', match[1]))
+    assert(base.startsWith(`packages/${packageName}/src/`))
+    const paths = [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`]
+    const exists = paths.some(
+      (path) => git(reference, 'ls-tree', sourceCommit, '--', path).length > 0,
+    )
+    assert(exists, `Componente ausente na main congelada: ${base}`)
+  }
+  return imports.length
 }
 
 /** Inspects stored evidence against actual source blobs; never contacts providers or writes data. */
@@ -61,6 +76,16 @@ export function inspectBaseline({ root = defaultRoot, reference = root, manifest
     assert(file.startsWith(resolve(root) + sep), 'Referência documental fora do workspace.')
     assert.equal(digest(readFileSync(file)), row.sha256, row.path)
   }
+  for (const [name, packageName] of [
+    ['kids', 'community-kids'],
+    ['community', 'community'],
+  ])
+    verifyFixtureSource(
+      reference,
+      manifest.sourceCommit,
+      packageName,
+      readFileSync(resolve(root, `scripts/proposta/baseline-visual/${name}.tsx`), 'utf8'),
+    )
   const production = json(root, 'docs/implantacao/fase-1/inventario-producao.json')
   assert.equal(production.mode, 'read-only')
   assert.equal(production.environmentId, '19c212a5-85c0-493c-9630-a7a0569e8412')

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { inspectBaseline } from '../../scripts/proposta/inspect-baseline.mjs'
+import { inspectBaseline, verifyFixtureSource } from '../../scripts/proposta/inspect-baseline.mjs'
 
 const root = resolve(import.meta.dir, '../..')
 const reference = process.env.BASELINE_REFERENCE_ROOT ?? root
@@ -9,6 +9,24 @@ const manifest = JSON.parse(
   readFileSync(resolve(root, 'docs/implantacao/fase-1/baseline-revisao.json'), 'utf8'),
 )
 describe('P1-01: baseline e evidências reais, conforme adendo da staging', () => {
+  test('recusa componente que existe só na staging em vez da main congelada', () => {
+    expect(() =>
+      verifyFixtureSource(
+        reference,
+        manifest.sourceCommit,
+        'community-kids',
+        "import { ChildLimits } from '../../src/app/pais/_components/child-limits'",
+      ),
+    ).toThrow('Componente ausente na main congelada')
+    expect(
+      verifyFixtureSource(
+        reference,
+        manifest.sourceCommit,
+        'community-kids',
+        "import { ChildCard } from '../../src/app/pais/_components/child-card'",
+      ),
+    ).toBe(1)
+  })
   test('confere os blobs da main, a classificação inteira, documentos e inventário readonly', () => {
     const result = inspectBaseline({ root, reference })
     expect(result.ref).toBe('origin/main')

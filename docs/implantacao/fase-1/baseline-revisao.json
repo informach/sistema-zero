@@ -482,6 +482,10 @@
     {
       "path": "packages/member-shell/src/components/cosmetics/skin.ts",
       "sourceSha256": "96201ca38517755a983e75dbf3277839d10bc3d46d6ef8000275de95aa1797f9"
+    },
+    {
+      "path": "packages/community-kids/src/app/pais/_components/child-card.tsx",
+      "sourceSha256": "ee107b0731171acae6a773937420ce965d5d21bed6f48f7005076acc8df461c6"
     }
   ]
 }
