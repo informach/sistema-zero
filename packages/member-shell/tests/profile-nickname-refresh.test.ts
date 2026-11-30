@@ -84,7 +84,9 @@ describe('troca do apelido renova a sessão de perfil', () => {
   })
 })
 
-test.each([1, 3])('PATCH depois de %s rotações não reinstala claims cacheadas anteriores', async (initialRotations) => {
+test.each([
+  1, 3,
+])('PATCH depois de %s rotações não reinstala claims cacheadas anteriores', async (initialRotations) => {
   const { createGatewayModule } = await import('../src/server/gateway')
   const { refreshTokens } = await import('../src/server/refresh')
   const originalFetch = globalThis.fetch

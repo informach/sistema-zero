@@ -133,16 +133,26 @@ async function resolveCurrentRefreshToken(
  * access readonly antigo por cima do access recém-elevado.
  */
 function settledRefreshAncestors(current: string): InflightEntry[] {
-  const tokens = new Set([current]), entries = new Set<InflightEntry>()
+  const tokens = new Set([current]),
+    entries = new Set<InflightEntry>()
   const now = Date.now()
   for (let hops = 0; hops < 8; hops++) {
     let found = false
     for (const [token, entry] of inflightMap()) {
       const result = entry.result
-      if (!entry.settled || !result || typeof result === 'string' ||
-        now - entry.at >= TTL_MS || !tokens.has(result.refreshToken)) continue
+      if (
+        !entry.settled ||
+        !result ||
+        typeof result === 'string' ||
+        now - entry.at >= TTL_MS ||
+        !tokens.has(result.refreshToken)
+      )
+        continue
       entries.add(entry)
-      if (!tokens.has(token)) { tokens.add(token); found = true }
+      if (!tokens.has(token)) {
+        tokens.add(token)
+        found = true
+      }
     }
     if (!found) break
   }
@@ -218,7 +228,8 @@ export async function refreshTokensAfterMutation(
   const refreshed = await refreshTokens(current, forward)
   if (typeof refreshed === 'string') return refreshed
   const inflight = inflightMap()
-  let issuer = current, latest = refreshed
+  let issuer = current,
+    latest = refreshed
   const visited = new Set([current])
   for (let hops = 0; hops < 8; hops++) {
     // A mode change can replace the issued access without rotating its refresh. Re-read
