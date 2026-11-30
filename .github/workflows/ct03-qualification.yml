@@ -33,7 +33,7 @@ jobs:
         if: success() || failure()
         run: |
           status=0
-          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts || status=$?
+          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts || status=$?
           git diff --binary > .cache/ct03/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03/formatter.patch
@@ -48,10 +48,16 @@ jobs:
       - name: Tipos do Pinta
         if: success() || failure()
         run: bun run --cwd packages/pinta typecheck 2>&1 | tee .cache/ct03/types.log
+      - name: Tipos do Member Shell
+        if: success() || failure()
+        run: bun run --cwd packages/member-shell typecheck 2>&1 | tee .cache/ct03/types-member.log
+      - name: Tipos do Kids
+        if: success() || failure()
+        run: bun run --cwd packages/community-kids typecheck 2>&1 | tee .cache/ct03/types-kids.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ct03-types-${{ github.run_id }}
-          path: .cache/ct03/types.log
+          path: .cache/ct03/types*.log
           if-no-files-found: error
           retention-days: 14

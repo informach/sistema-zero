@@ -49,6 +49,8 @@ export class LessonDraftOutdatedError extends Error {
 /** A cópia que está na conta, sem baixar o conteúdo (a decisão de abrir vem antes). */
 export interface LessonDraftRemote {
   revision: number
+  /** Cloud capability reported by the server, before downloading the document. */
+  formatVersion?: number
   /** Relógio do SERVIDOR (ms) da última subida confirmada. */
   syncedAt: number
   /** Impressão digital do conteúdo guardado. */
@@ -64,15 +66,17 @@ export interface LessonDraftRemote {
 }
 
 /** O que sobe: o documento inteiro e o que o índice da conta guarda dele. */
-export interface LessonDraftUpload {
-  document: unknown
+export type LessonDraftUpload = {
   name: string
   kind: string
   /** `updatedAt` do documento no relógio deste aparelho (ms). */
   updatedAt: number
   fingerprint: string | null
   formatVersion?: number
-}
+} & (
+  | { document: unknown; documentJson?: never }
+  | { documentJson: string; document?: never }
+)
 
 /**
  * O que o bloco fez com um conflito na subida. `adopted`: o disco já tem o conteúdo da conta (o

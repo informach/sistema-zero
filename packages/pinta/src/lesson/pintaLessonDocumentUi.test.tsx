@@ -12,6 +12,7 @@ import { createMemoryPersistence } from '../state/memoryPersistence'
 import { createWorkshopPintaPersistence } from '../state/workshopPersistence'
 import { automapFixture } from '../testing/automapFixture'
 import { clearIdbMock } from '../testing/idbMock'
+import { isPintaAuthoredMap } from '../tiles/automapping/model'
 import { prepareMapRegions } from '../tiles/regionMap'
 import { type PintaHandle, PintaLesson } from './PintaLesson'
 
@@ -162,8 +163,10 @@ test('editar as regras regionais confirma o documento e avisa uma única vez', a
   const result = await capture(ref)
   expect(result.root.kind).toBe('tilemap')
   if (result.root.kind !== 'tilemap') throw Error('Mapa esperado')
-  expect(result.root).toMatchObject({ schema: 9, automapping: { seed: expect.any(Number) } })
-  expect(result.root).not.toMatchObject({ automapping: { seed: source.root.automapping.seed } })
+  expect(isPintaAuthoredMap(result.root)).toBe(true)
+  if (!isPintaAuthoredMap(result.root)) throw Error('Regras esperadas')
+  expect(typeof result.root.automapping.seed).toBe('number')
+  expect(result.root.automapping.seed).not.toBe(source.root.automapping.seed)
   await waitFor(() => expect(changes).toEqual(['saved']))
   expect(result.assets.find((asset) => asset.id === source.dependency.id)).toEqual(
     source.dependency,

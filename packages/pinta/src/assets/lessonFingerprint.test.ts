@@ -7,7 +7,10 @@ import { readPintaLessonDocument, writePintaLessonDocument } from './lesson'
 import { pintaLessonDocumentFingerprint } from './lessonFingerprint'
 import { pintaAssetToWire } from './wire'
 
-async function admitted(root: Parameters<typeof writePintaLessonDocument>[0], catalog: Parameters<typeof writePintaLessonDocument>[1]) {
+async function admitted(
+  root: Parameters<typeof writePintaLessonDocument>[0],
+  catalog: Parameters<typeof writePintaLessonDocument>[1],
+) {
   const encoded = await writePintaLessonDocument(root, catalog)
   if (!encoded.ok) throw Error(encoded.reason)
   const result = await readPintaLessonDocument(encoded.json)
@@ -18,7 +21,9 @@ async function admitted(root: Parameters<typeof writePintaLessonDocument>[0], ca
 test('migrar o desenho legado isolado conserva exatamente a impressão histórica v1', async () => {
   const asset = createPixelSpriteAsset({ name: 'desenho', frameSize: 16 })
   const document = await admitted(asset, [])
-  expect(await pintaLessonDocumentFingerprint(document)).toBe(await pintaContentFingerprint(pintaAssetToWire(asset)))
+  expect(await pintaLessonDocumentFingerprint(document)).toBe(
+    await pintaContentFingerprint(pintaAssetToWire(asset)),
+  )
 })
 
 test('raiz, referências e conteúdo de uma peça entram na impressão do documento inteiro', async () => {
@@ -45,7 +50,9 @@ test('renomear e mudar relógios dos assets não altera a impressão; nomes de c
   const root = { ...prepared.map, schema: 9 as const, automapping: book }
   const document = await admitted(root, [sheet])
   const before = await pintaLessonDocumentFingerprint(document)
-  const renamed = await admitted({ ...root, name: 'outro-nome', updatedAt: root.updatedAt + 1 }, [{ ...sheet, name: 'outra-folha', updatedAt: sheet.updatedAt + 1 }])
+  const renamed = await admitted({ ...root, name: 'outro-nome', updatedAt: root.updatedAt + 1 }, [
+    { ...sheet, name: 'outra-folha', updatedAt: sheet.updatedAt + 1 },
+  ])
   expect(await pintaLessonDocumentFingerprint(renamed)).toBe(before)
   const namedRule = structuredClone(root)
   namedRule.automapping.rules[0]!.name = 'Outra regra'

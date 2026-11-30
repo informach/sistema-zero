@@ -14,9 +14,11 @@ function content(item: Record<string, unknown>): Record<string, unknown> {
   if ((item.schema === 9 || item.kind === 'map-set') && record(item.map))
     result.map = content(item.map)
   if (Array.isArray(item.resources))
-    result.resources = item.resources.map(resource => record(resource) && record(resource.asset)
-      ? { ...resource, asset: content(resource.asset) }
-      : resource)
+    result.resources = item.resources.map((resource) =>
+      record(resource) && record(resource.asset)
+        ? { ...resource, asset: content(resource.asset) }
+        : resource,
+    )
   return result
 }
 
@@ -29,7 +31,13 @@ export async function pintaLessonDocumentFingerprint(
   const encoded = await pintaWorkshopBackup(document.assets)
   if (!encoded) return null
   const envelope: unknown = JSON.parse(encoded)
-  if (!record(envelope) || !Array.isArray(envelope.assets) || !envelope.assets.every(record)) return null
-  const assets = envelope.assets.map(content).sort((a, b) => String(a.id).localeCompare(String(b.id), 'en'))
-  return 'v2:' + await sha256Hex(canonicalJson({ v: 2, pintaLesson: { rootId: document.root.id, assets } }))
+  if (!record(envelope) || !Array.isArray(envelope.assets) || !envelope.assets.every(record))
+    return null
+  const assets = envelope.assets
+    .map(content)
+    .sort((a, b) => (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0))
+  return (
+    'v2:' +
+    (await sha256Hex(canonicalJson({ v: 2, pintaLesson: { rootId: document.root.id, assets } })))
+  )
 }
