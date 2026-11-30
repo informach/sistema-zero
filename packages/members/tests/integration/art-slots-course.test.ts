@@ -7,7 +7,10 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createAsset, createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
-import { assertBlockCoherent, canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
+import {
+  assertBlockCoherent,
+  canonicalizeBlockContent,
+} from '../../src/application/content-admin/content-admin.service'
 import {
   changeDraft,
   draftRequest,
@@ -342,11 +345,13 @@ describe('vaga de arte: review de 29/10/2026', () => {
       rows: 4,
     })
     const content = {
-      kind: 'pinta',
+      kind: 'pinta' as const,
       initialAsset: pintaAssetToWire(map),
       artSlot: { name: 'meu-mapa' },
     }
-    expect(() => assertBlockCoherent(canonicalizeBlockContent(content))).toThrow('Um mapa não vira imagem do jogo')
+    expect(() => assertBlockCoherent(canonicalizeBlockContent(content))).toThrow(
+      'Um mapa não vira imagem do jogo',
+    )
     const { app } = authoringApp()
     const { aulas } = await curso(app)
     const response = await models.publish(app, aulas[0].id, { content, nativeAssets: [sheet, map] })
