@@ -27,9 +27,10 @@ export class RefreshFinancialSourceService {
     source: PurchaseSource,
     options?: { signal?: AbortSignal },
   ): Promise<FinancialRefreshResult> {
+    const signal = options?.signal
     let claim: FinancialRefreshClaim
     try {
-      options?.signal?.throwIfAborted()
+      signal?.throwIfAborted()
       claim = await this.deps.coordination.claim(accountId, source)
     } catch {
       throw new FinancialSourceUnavailableError()
@@ -37,7 +38,7 @@ export class RefreshFinancialSourceService {
     if (claim.status !== 'claimed') return claim
     const { work } = claim
     try {
-      options?.signal?.throwIfAborted()
+      signal?.throwIfAborted()
       // claim() has committed. The authority RPC must never run under billing/source SQL locks.
       const observation = await this.deps.authority.refresh(
         {
@@ -45,9 +46,9 @@ export class RefreshFinancialSourceService {
           contractId: work.contractId,
           reference: work.requested,
         },
-        { expectedConsumerId: work.expectedConsumerId, signal: options?.signal },
+        { expectedConsumerId: work.expectedConsumerId, signal },
       )
-      options?.signal?.throwIfAborted()
+      signal?.throwIfAborted()
       const result = await this.deps.financial.run(
         {
           accountId: work.accountId,
@@ -57,10 +58,10 @@ export class RefreshFinancialSourceService {
           contractHash: work.contractHash,
         },
         async (scope) => {
-          options?.signal?.throwIfAborted()
+          signal?.throwIfAborted()
           // Read and apply actual stored facts. The RPC cannot submit normalized intervals.
           await scope.hosting.normalize()
-          options?.signal?.throwIfAborted()
+          signal?.throwIfAborted()
         },
       )
       await this.deps.coordination.finish(work, result.outcome !== 'account-deleted')

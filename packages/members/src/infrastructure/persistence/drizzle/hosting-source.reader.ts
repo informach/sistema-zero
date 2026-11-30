@@ -10,6 +10,7 @@ import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm'
 import {
   type HostingSourceSnapshot,
   HostingSourceUnavailableError,
+  MAX_CURRENT_HOSTING_SOURCES,
 } from '../../../domain/studio/hosting-source-state'
 import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
@@ -24,7 +25,7 @@ import {
   studioHostingSourceSnapshots as snapshots,
 } from './hosting-source-schema'
 
-export const MAX_CURRENT_HOSTING_SOURCES = 4096
+export { MAX_CURRENT_HOSTING_SOURCES } from '../../../domain/studio/hosting-source-state'
 export const MAX_CURRENT_HOSTING_SOURCE_BYTES = 8 * 1024 * 1024
 export const MAX_CURRENT_HOSTING_METADATA_BYTES = 4 * 1024 * 1024
 export interface CurrentHostingSources {

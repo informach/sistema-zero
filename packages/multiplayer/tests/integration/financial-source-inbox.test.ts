@@ -1,13 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import type { PurchaseFulfillmentSnapshot } from '@sistemazero/core/commerce'
+import {
+  FinancialSourceRefreshRequestSchema,
+  type PurchaseFulfillmentSnapshot,
+} from '@sistemazero/core/commerce'
 import type { PublicationBinding } from '@sistemazero/core/multiplayer'
+import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { PurgeUserDataService } from '../../../members/src/application/admin/purge-user-data/purge-user-data.service'
 import { GrantEntitlementService } from '../../../members/src/application/grant-entitlement/grant-entitlement.service'
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import { RefreshFinancialSourceService } from '../../../members/src/application/studio/refresh-financial-source.service'
+import { RefreshHostingFinancesService } from '../../../members/src/application/studio/refresh-hosting-finances.service'
 import {
   financialCoverageAt,
   normalizeFinancialCoverage,
@@ -27,6 +32,7 @@ import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastr
 import { DrizzleStudioHostingPolicyRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
 import { DrizzleUserDataPurgeRepository } from '../../../members/src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { buildErrorResponse } from '../../../members/src/interfaces/http/error-handler'
+import { createStudioHostingPolicy } from '../../../members/src/studio-hosting-composition'
 import { eq, sql } from '../../../members/tests/drizzle-operators'
 import { silentLogger } from '../../../members/tests/fakes/in-memory'
 import { PaymentAggregate } from '../../../payments/src/domain/payment/payment.aggregate'
@@ -38,6 +44,7 @@ import { DrizzleFinancialSourceJournal } from '../../../payments/src/infrastruct
 import { DrizzlePaymentRepository } from '../../../payments/src/infrastructure/persistence/drizzle/payment.repository'
 import { migrate } from '../../../payments/tests/drizzle-migrator'
 import { applyMembersHistory } from '../helpers/members-history'
+import { createPublicationBindingRig } from '../helpers/publication-binding'
 import { createMultiplayerRig } from '../helpers/rig'
 import { sqlRejection } from '../helpers/sql-error'
 
@@ -214,6 +221,12 @@ async function fixture(
   }
 }
 
+// Ordinary refund fixtures use the actual authority clock. Ahead-of-clock maturation is
+// covered deterministically by the Payments journal test, without assuming host/SQL clock equality.
+async function financialInstant(f: Awaited<ReturnType<typeof fixture>>) {
+  return new Date((await f.journal.observe(f.source, f.input.expectedConsumerId)).observedAt)
+}
+
 test('financial target discovery deduplicates real entitlements and preserves the account beneficiary scope', async () => {
   const f = await fixture({ multiplayer: true })
   await f.unit.run(f.input, async (scope) => {
@@ -237,6 +250,32 @@ test('financial target discovery does not poll paid courses with disabled or unk
       await new DrizzleHostingFinancialTargets(connection.db).list(executionBinding(f.accountId)),
     ).toEqual([])
   }
+})
+
+test('financial target scheduling prioritizes untouched sources before a reserved or cooling down source', async () => {
+  const left = await fixture({ multiplayer: true })
+  const right = await fixture({ accountId: left.accountId, multiplayer: true })
+  for (const f of [left, right]) {
+    await f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      await scope.hosting.normalize()
+    })
+  }
+  const ordered = [left, right].sort((a, b) => a.source.id.localeCompare(b.source.id))
+  const first = ordered[0]!,
+    untouched = ordered[1]!
+  const targets = new DrizzleHostingFinancialTargets(connection.db)
+  const binding = executionBinding(left.accountId)
+  expect(await targets.list(binding)).toEqual([first.source, untouched.source])
+  const coordination = new DrizzleFinancialRefreshCoordination(connection.db)
+  const claim = await coordination.claim(first.accountId, first.source)
+  if (claim.status !== 'claimed') throw new Error('Expected controlled reservation')
+  try {
+    expect(await targets.list(binding)).toEqual([untouched.source, first.source])
+  } finally {
+    await coordination.finish(claim.work, false)
+  }
+  expect(await targets.list(binding)).toEqual([untouched.source, first.source])
 })
 
 test('an explicitly non-hosting purchase stays a known denial after its money proof expires', async () => {
@@ -265,7 +304,7 @@ test('verified negative hosting benefits cannot be combined with a forged positi
   if (!row) throw new Error('Controlled real entitlement missing')
   const payment = await f.payments.findById(f.source.id)
   if (!payment) throw new Error('Controlled payment missing')
-  payment.refund({ refundedAt: new Date() })
+  payment.refund({ refundedAt: await financialInstant(f) })
   await f.payments.save(payment)
   const observation = await f.journal.resolveCurrent(f.input.requested, f.input.expectedConsumerId)
   f.setClock(Date.parse(observation.observedAt) + 100)
@@ -346,6 +385,114 @@ function refreshService(
   })
 }
 
+test('a real financial batch refreshes an expired execution proof without advancing unchanged normalized heads', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const binding = executionBinding(f.accountId)
+  const policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+  const before = await rig.db
+    .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  const batch = new RefreshHostingFinancesService({
+    targets: new DrizzleHostingFinancialTargets(connection.db),
+    refresh: refreshService(f),
+  })
+  await batch.execute(binding)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
+  const after = await rig.db
+    .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  expect(after).toEqual(before)
+})
+
+test('production hosting composition refreshes real money over HTTP after actual Auth, Hub and runtime ownership proofs', async () => {
+  const ownership = await createPublicationBindingRig()
+  let gateway: ReturnType<typeof Bun.serve> | undefined
+  try {
+    const { publication, state } = await ownership.publishOwnedFixture()
+    const f = await fixture({ accountId: publication.input.accountId, multiplayer: true })
+    const originalContract = f.input.observation.snapshot.facts.purchaseContract
+    if (!originalContract) throw new Error('Missing controlled financial contract')
+    await f.unit.run(f.input, async (scope) => {
+      await f.prepared.apply(scope)
+      await scope.hosting.normalize()
+    })
+    f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+    const secret = 'controlled-production-hosting-refresh-secret'
+    let calls = 0,
+      available = true
+    // Controlled Gateway boundary only; S2S identity/rewriting has its own real Gateway tests.
+    // The body below is always obtained from the actual Payments SQL authority, never a grant stub.
+    gateway = Bun.serve({
+      port: 0,
+      hostname: '127.0.0.1',
+      async fetch(request) {
+        const path = new URL(request.url).pathname,
+          body = await request.text()
+        const signature = verifyHmacSignature({
+          secret,
+          body: canonicalHmacMessage({ method: request.method, path, body }),
+          signatureHeader: request.headers.get('x-signature') ?? '',
+          nowSeconds: Math.floor(Date.now() / 1000),
+          toleranceSeconds: 300,
+        })
+        if (
+          !signature.valid ||
+          request.headers.get('x-consumer-id') !== 'members' ||
+          path !== '/funnel/internal/financial-source-refresh'
+        )
+          return new Response(null, { status: 401 })
+        const parsed = FinancialSourceRefreshRequestSchema.parse(JSON.parse(body))
+        expect(parsed.accountId).toBe(publication.input.accountId)
+        expect(parsed.contractId).toBe(originalContract.id)
+        calls++
+        if (!available) return new Response(null, { status: 503 })
+        const observed = await f.journal.resolveCurrent(
+          parsed.reference,
+          f.input.expectedConsumerId,
+        )
+        f.setClock(Date.parse(observed.observedAt) + 100)
+        return Response.json(observed)
+      },
+    })
+    const service = createStudioHostingPolicy({
+      db: connection.db,
+      clock: f.clock,
+      env: {
+        ...ownership.hostingConfig,
+        GATEWAY_URL: gateway.url.origin,
+        MEMBERS_HMAC_SECRET: secret,
+      },
+    })
+    if (!service) throw new Error('Missing composed hosting service')
+    const input = {
+      publicationId: publication.publicationId,
+      revision: state.activeRevision,
+      mode: 'individual' as const,
+    }
+    expect((await service.authorizeExecution(input)).allowed).toBe(true)
+    expect(calls).toBe(1)
+    expect((await service.authorizeExecution(input)).allowed).toBe(true)
+    expect(calls).toBe(1)
+    const [head] = await rig.db
+      .sql`select source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`
+    f.setClock(new Date(head!.source_observed_at).getTime() + 15000)
+    await rig.db
+      .sql`update members.financial_source_refresh_claims set next_attempt_at=updated_at where source_id=${f.source.id}`
+    available = false
+    expect((await applicationRejection(service.authorizeExecution(input))).message).toBe(
+      'Não foi possível conferir as fontes de hospedagem desta publicação.',
+    )
+    expect(calls).toBe(2)
+  } finally {
+    await gateway?.stop(true)
+    await ownership.dispose()
+  }
+}, 120000)
+
 test('refresh composes real observation and normalization atomically without inventing a rights revision', async () => {
   const f = await fixture({ multiplayer: true })
   await f.unit.run(f.input, async (scope) => {
@@ -374,7 +521,7 @@ test('refresh uses the actual current refund rather than an old paid reference',
   })
   const current = await f.payments.findById(f.source.id)
   if (!current) throw new Error('Missing controlled payment')
-  const refundedAt = new Date()
+  const refundedAt = await financialInstant(f)
   current.refund({ refundedAt })
   await f.payments.save(current)
   const result = await refreshService(f).execute(f.accountId, f.source)
@@ -532,7 +679,7 @@ test('failure after actual normalization rolls back the new financial head and r
     .sql`select source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
   const payment = await f.payments.findById(f.source.id)
   if (!payment) throw new Error('Missing controlled payment')
-  payment.refund({ refundedAt: new Date() })
+  payment.refund({ refundedAt: await financialInstant(f) })
   await f.payments.save(payment)
   const service = new RefreshFinancialSourceService({
     coordination: new DrizzleFinancialRefreshCoordination(connection.db),
@@ -874,7 +1021,7 @@ test('a current raw refund head invalidates an older normalized paid source unti
   expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
   const payment = await f.payments.findById(f.source.id)
   if (!payment) throw new Error('Controlled actual payment missing')
-  payment.refund({ refundedAt: new Date() })
+  payment.refund({ refundedAt: await financialInstant(f) })
   await f.payments.save(payment)
   const latest = await f.journal.observe(f.source, f.input.expectedConsumerId),
     observation = await f.journal.resolveCurrent(latest.reference, f.input.expectedConsumerId),
@@ -1150,7 +1297,7 @@ test('real Admin revocation and shorter restoration produce separate manual auth
   expect(manualBefore?.snapshot.resolution.intervals[0].endsAt).toBe(requested.toISOString())
   const payment = await f.payments.findById(f.source.id)
   if (!payment) throw new Error('Controlled actual payment missing')
-  payment.refund({ refundedAt: new Date() })
+  payment.refund({ refundedAt: await financialInstant(f) })
   await f.payments.save(payment)
   const current = await f.journal.observe(f.source, f.input.expectedConsumerId),
     observation = await f.journal.resolveCurrent(current.reference, f.input.expectedConsumerId)
@@ -1260,7 +1407,7 @@ test('a status-only reactivation cannot clear an unexplained administrative hist
   )
   expect(decision.multiplayer.effectiveEnd).toBe(requested.toISOString())
   const payment = await f.payments.findById(f.source.id),
-    refundedAt = new Date()
+    refundedAt = await financialInstant(f)
   if (!payment) throw new Error('Controlled actual payment missing')
   payment.refund({ refundedAt })
   await f.payments.save(payment)
@@ -1435,7 +1582,7 @@ test('newer refunded source prevents an old paid callback; an unseen pending ver
   await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
   const payment = await f.payments.findById(f.source.id)
   if (!payment) throw new Error('Controlled payment missing')
-  payment.refund({ refundedAt: new Date() })
+  payment.refund({ refundedAt: await financialInstant(f) })
   await f.payments.save(payment)
   const current = await f.journal.observe(f.source, f.input.expectedConsumerId)
   const observation = await f.journal.resolveCurrent(current.reference, f.input.expectedConsumerId)

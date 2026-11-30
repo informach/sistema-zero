@@ -11,6 +11,7 @@ import { z } from 'zod'
 import { DomainError } from '../shared/errors'
 
 export const MAX_HOSTING_SOURCE_SNAPSHOT_BYTES = 2 * 1024 * 1024
+export const MAX_CURRENT_HOSTING_SOURCES = 4096
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const instant = RightsIntervalSchema.shape.startsAt
 const dependencyKey = z.strictObject({

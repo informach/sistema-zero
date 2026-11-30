@@ -4237,7 +4237,8 @@ Uma pendência informa indisponibilidade apenas quando falta a capacidade, prese
 fonte confirmada. A política de hosting é V4; rede/kernel continuam V1.
 
 Não afirmar que esses registros sozinhos habilitam Multiplayer ou concluem o consumidor
-financeiro: faltam normalizadores reais, prova financeira fresca e autoridades de MP-14.
+financeiro: faltam fontes legadas/manuais/institucionais completas, reação automática do Admin,
+concessão/revogação integradas e autoridades de MP-14.
 O evento novo do Funil segue em 503 até a composição e o aceite integrados. Não fazer backfill
 por intervalos positivos legados nem remover a proteção de versão num retorno de aplicação.
 
@@ -4274,5 +4275,15 @@ O leitor deduplica origens e limita mais 4 MiB de metadata e 8 MiB de corpos fin
 de carregá-los. O relógio final vem depois das consultas/conferências. `recheckAt` da decisão
 e projeção não ultrapassa `sourceObservedAt + 15 s` nem o fim real. Relógio antes da observação,
 prova vencida/ausente/incompatível produz pendência da origem; outra permissão pode continuar.
-Refresh dos mesmos fatos não inventa revisão/época. Ainda falta ligar o refresh autenticado
-automático fora dos locks, sem se passar pelo consumidor de Payments usando um campo do corpo.
+Refresh de fatos já temporalmente verificados não inventa revisão/época. Payments pode publicar
+uma versão nova quando seu relógio alcança um pagamento/estorno antes futuro; não reescreve o
+snapshot antigo. Esse caso tem reprodução SQL específica e não relaxa a verificação das datas.
+
+`RefreshHostingFinancesService` já liga a seleção à execução após autoria/revisão: máximo quatro
+trabalhos em paralelo, doze segundos no lote inteiro, agenda durável para priorizar fontes não
+tentadas e cancelamento propagado aos clientes. Toda consulta ocorre fora dos locks de execução.
+A fábrica usa as variáveis existentes `GATEWAY_URL` e `MEMBERS_HMAC_SECRET`; ausência não inventa
+prova. Depois do lote, a política resolve as fontes atuais, preservando uma permissão independente
+confirmada mesmo quando outra consulta falha. A rota interna transmite o sinal do pedido.
+O evento financeiro novo e os players ainda dependem da reação administrativa, concessão/revogação
+e consumidor completos, além do aceite integrado. Ver `docs/qa/multiplayer/MP-13-refresh-automatico-na-execucao.md`.

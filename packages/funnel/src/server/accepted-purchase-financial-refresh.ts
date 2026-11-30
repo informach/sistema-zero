@@ -25,8 +25,9 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
   clock?: () => Date
 }) {
   return async (input: unknown, options?: { signal?: AbortSignal }) => {
+    const signal = options?.signal
     const ensureActive = () => {
-      if (options?.signal?.aborted) throw new AcceptedPurchaseFinancialRefreshError(503)
+      if (signal?.aborted) throw new AcceptedPurchaseFinancialRefreshError(503)
     }
     ensureActive()
     const request = FinancialSourceRefreshRequestSchema.safeParse(input)
@@ -50,7 +51,7 @@ export function makeAcceptedPurchaseFinancialRefresh(deps: {
     const originalHash = await purchasedOfferFingerprint(stored.context.offerSnapshot)
     ensureActive()
     const response = await deps.gateway.observeFinancialSource(reference, {
-      signal: options?.signal,
+      signal,
     })
     ensureActive()
     if (response.status !== 200) throw new AcceptedPurchaseFinancialRefreshError(503)

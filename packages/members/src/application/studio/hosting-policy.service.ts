@@ -3,6 +3,7 @@ import {
   type ExecutionDecision,
   studioPublicationOwnerMaterial,
 } from '@sistemazero/core/multiplayer'
+import type { HostingFinancialRefreshPort } from '../../domain/ports/hosting-financial-refresh.port'
 import type {
   StudioExecutionProofPort,
   StudioHostingPolicyRepository,
@@ -18,14 +19,21 @@ export class HostingPolicyService {
       bindings: Pick<PublicationBindingService, 'resolvePublicationBinding'>
       revisions: StudioExecutionProofPort
       policies: StudioHostingPolicyRepository
+      financialRefresh?: HostingFinancialRefreshPort
       clock: () => Date
     },
   ) {}
-  async authorizeExecution(input: {
-    publicationId: string
-    revision: string
-    mode: 'individual' | 'multiplayer'
-  }): Promise<ExecutionDecision> {
+  async authorizeExecution(
+    input: {
+      publicationId: string
+      revision: string
+      mode: 'individual' | 'multiplayer'
+    },
+    options?: { signal?: AbortSignal },
+  ): Promise<ExecutionDecision> {
+    input = { publicationId: input.publicationId, revision: input.revision, mode: input.mode }
+    const signal = options?.signal
+    signal?.throwIfAborted()
     const binding = await this.deps.bindings.resolvePublicationBinding(
       input.publicationId,
       input.revision,
@@ -35,7 +43,18 @@ export class HostingPolicyService {
       .digest('hex')
     const execution = await this.deps.revisions.readExecution({ ...input, ownerHash })
     if (!execution) throw new PublicationOwnershipUnresolvedError('revision-unverified')
+    signal?.throwIfAborted()
+    if (execution.mode === input.mode && binding.space.kind === 'public') {
+      try {
+        await this.deps.financialRefresh?.execute(binding, { signal })
+      } catch {
+        // Policy reads actual fresh source proofs, including independent manual/license authority.
+        // A failed refresh never substitutes a positive cached decision or a blanket denial.
+      }
+    }
+    signal?.throwIfAborted()
     const decisions = await this.deps.policies.resolve(binding, this.deps.clock)
+    signal?.throwIfAborted()
     const selected = decisions[input.mode]
     // A caller cannot choose the cheaper individual grace period for a Multiplayer publication.
     if (execution.mode !== input.mode)

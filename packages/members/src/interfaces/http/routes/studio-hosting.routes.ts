@@ -12,7 +12,7 @@ export function studioHostingRoutes(deps: {
 }) {
   return new Elysia().post(
     '/authorize-execution',
-    async ({ body, headers, set }) => {
+    async ({ body, headers, set, request }) => {
       set.headers['cache-control'] = 'private, no-store'
       if (!deps.internalToken || !deps.hostingPolicy) {
         set.status = 503
@@ -20,7 +20,7 @@ export function studioHostingRoutes(deps: {
       }
       assertInternalCaller(headers['x-internal-token'], deps.internalToken)
       try {
-        return await deps.hostingPolicy.authorizeExecution(body)
+        return await deps.hostingPolicy.authorizeExecution(body, { signal: request.signal })
       } catch (error) {
         const code =
           error instanceof PublicationOwnershipUnresolvedError
