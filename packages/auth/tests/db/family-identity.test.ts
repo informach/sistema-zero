@@ -4,14 +4,17 @@ import path from 'node:path'
 import type {
   ConsentContext,
   ConsentPurpose,
+  ConsentSelection,
   RecordConsentCommand,
 } from '@sistemazero/core/consents'
 import {
+  ConsentDecisionSchema,
   ConsentPolicyDocumentSchema,
   ConsentPolicyPageSchema,
   ConsentPolicyPublicationReceiptSchema,
   ConsentPolicyWithdrawalReceiptSchema,
   CurrentConsentStateSchema,
+  ParentConsentReviewSchema,
   type PublishConsentPolicyCommand,
   PublishConsentPolicyCommandSchema,
 } from '@sistemazero/core/consents'
@@ -77,6 +80,7 @@ import { consentPoliciesRoutes } from '../../src/interfaces/http/routes/consent-
 import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-state.routes'
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
+import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
 if (process.env.FAMILY_IDENTITY_TEST_REQUIRED === '1' && !configuredUrl)
@@ -2783,6 +2787,268 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       selection: { profileId: home.profileId, purpose: command.purpose, context: command.context },
     }
   }
+
+  test('revisão parental mostra texto atual e decisão própria sem metadados administrativos', async () => {
+    const fixture = await consentFixture()
+    const before = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(before).toMatchObject({
+      policy: { id: fixture.policy.id, textBody: fixture.policy.textBody },
+      ownDecision: null,
+      effective: { state: 'pending' },
+      canAllow: true,
+      blockedByGeneralDecision: false,
+    })
+    const receipt = await fixture.repository.record(fixture.actor, fixture.command)
+    const after = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(after).toMatchObject({
+      ownDecision: { id: receipt.id, sequence: 1, decision: 'allow' },
+      effective: { state: 'allowed' },
+    })
+    for (const key of [
+      'userId',
+      'createdBy',
+      'publication',
+      'authorityDecisionRef',
+      'guardianAuthorizationVersion',
+      'decisionRefs',
+    ])
+      expect(JSON.stringify(after)).not.toContain(`"${key}"`)
+    expect(ParentConsentReviewSchema.safeParse(after).success).toBe(true)
+  })
+  test('revisão parental de acompanhante não herda financeiro e não expõe autor da negativa alheia', async () => {
+    const fixture = await consentFixture(),
+      guest = await companion(fixture.home.profileId, ['manage_consents']),
+      session = await parentSession(guest.userId)
+    const denied = await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      decision: 'deny',
+    })
+    const review = await fixture.repository.review(
+      { userId: guest.userId, sessionId: session.sessionId },
+      fixture.selection,
+    )
+    expect(review).toMatchObject({
+      ownDecision: null,
+      effective: { state: 'denied' },
+      canAllow: true,
+    })
+    for (const secret of [fixture.actor.userId, denied.id, denied.authorityDecisionRef])
+      expect(JSON.stringify(review)).not.toContain(secret)
+    const own = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(own).toMatchObject({ ownDecision: { id: denied.id, decision: 'deny' }, canAllow: false })
+  })
+  test('revisão parental rejeita financiador sem guarda, permissão insuficiente e sessão revogada', async () => {
+    const fixture = await consentFixture(),
+      stranger = await newUser(),
+      session = await parentSession(stranger)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.review(
+          { userId: stranger, sessionId: session.sessionId },
+          fixture.selection,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const guest = await companion(fixture.home.profileId, ['read_progress']),
+      guestSession = await parentSession(guest.userId)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.review(
+          { userId: guest.userId, sessionId: guestSession.sessionId },
+          fixture.selection,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ revokedAt: now })
+      .where(eq(refreshTokenFamilies.id, fixture.actor.sessionId))
+    expect(
+      await rejectionOf(() => fixture.repository.review(fixture.actor, fixture.selection)),
+    ).toBeInstanceOf(UnauthorizedError)
+  })
+  test('revisão parental preserva referência da negativa própria ao trocar o texto publicado', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    const replacement = await consentPolicy()
+    const review = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(review).toMatchObject({
+      policy: { id: replacement.id },
+      ownDecision: { policyId: fixture.policy.id, id: denied.id, decision: 'deny' },
+      effective: { state: 'denied' },
+      canAllow: false,
+    })
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: denied.id,
+    })
+    expect(await fixture.repository.review(fixture.actor, fixture.selection)).toMatchObject({
+      ownDecision: { decision: 'withdraw', sequence: 2 },
+      effective: { state: 'pending' },
+      canAllow: true,
+    })
+  })
+  test('revisão parental separa negativa geral do estado da sessão da oficina', async () => {
+    const fixture = await consentFixture()
+    await fixture.repository.record(fixture.actor, { ...fixture.command, decision: 'deny' })
+    const sessionPolicy = await consentPolicy('conversational_ai', 'workshop_session')
+    const selection: ConsentSelection = {
+      ...fixture.selection,
+      context: { kind: 'workshop_session', sessionId: randomUUID() },
+    }
+    const review = await fixture.repository.review(fixture.actor, selection)
+    expect(review).toMatchObject({
+      policy: { id: sessionPolicy.id },
+      ownDecision: null,
+      effective: { state: 'denied' },
+      blockedByGeneralDecision: true,
+    })
+  })
+  test('revisão parental deixa recuperar negativa sem inventar aceite quando não há texto publicado', async () => {
+    const fixture = await consentFixture(),
+      denied = await fixture.repository.record(fixture.actor, {
+        ...fixture.command,
+        decision: 'deny',
+      })
+    const [policy] = await current()
+      .db.select()
+      .from(consentPolicies)
+      .where(eq(consentPolicies.id, fixture.policy.id))
+    if (!policy?.publishedBy) throw new Error('Publicação de teste ausente.')
+    const publisher = new DrizzleConsentPolicyRepository(current().db, () => now, randomUUID)
+    await publisher.withdraw(policy.publishedBy, {
+      requestId: randomUUID(),
+      policyId: fixture.policy.id,
+      textSha256: fixture.policy.textSha256,
+      reason: 'policy_change',
+    })
+    expect(await fixture.repository.review(fixture.actor, fixture.selection)).toMatchObject({
+      policy: null,
+      ownDecision: { id: denied.id },
+      canAllow: false,
+      effective: { state: 'denied' },
+    })
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'recovery_pending', familyId: null, recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, fixture.home.profileId))
+    const replacement = await consentPolicy()
+    expect(await fixture.repository.review(fixture.actor, fixture.selection)).toMatchObject({
+      policy: { id: replacement.id },
+      custody: 'recovery_pending',
+      canAllow: false,
+    })
+  })
+  test('revisão parental aceita leitura antiga mas exige reautenticação para nova decisão', async () => {
+    const fixture = await consentFixture(),
+      old = await parentSession(fixture.actor.userId, Math.floor(now.getTime() / 1000) - 1_800)
+    const actor = { userId: fixture.actor.userId, sessionId: old.sessionId }
+    expect(await fixture.repository.review(actor, fixture.selection)).toMatchObject({
+      canAllow: false,
+      reauthenticationRequired: true,
+    })
+    expect(
+      await rejectionOf(() => fixture.repository.record(actor, fixture.command)),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+  })
+
+  test('API parental de consentimentos exige sessão real e separa corpo, autor e contexto', async () => {
+    const fixture = await consentFixture(),
+      session = await parentSession(fixture.actor.userId)
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger: createLogger({ level: 'error' }) })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        parentConsentsRoutes({
+          service: new ConsentService(fixture.repository),
+          internalToken: 'family-http-test-internal-token',
+        }),
+      )
+    const url = `http://test/auth/profiles/${fixture.home.profileId}/consents`
+    const query = '/review?purpose=conversational_ai&contextKind=platform'
+    for (const patch of [
+      { 'x-auth-impersonator-id': randomUUID() },
+      { 'x-auth-desktop-device-id': randomUUID() },
+      { [KIDS_IDENTITY_HEADERS.context]: 'student' },
+    ])
+      expect(
+        (await app.handle(new Request(url + query, { headers: { ...session.headers, ...patch } })))
+          .status,
+      ).toBe(403)
+    expect((await app.handle(new Request(url + query))).status).toBe(401)
+    for (const invalidQuery of [
+      '/review?contextKind=platform',
+      '/review?purpose=conversational_ai',
+      `/review?purpose=conversational_ai&contextKind=platform&contextId=${randomUUID()}`,
+      '/review?purpose=conversational_ai&contextKind=workshop_session',
+    ])
+      expect(
+        (await app.handle(new Request(url + invalidQuery, { headers: session.headers }))).status,
+      ).toBe(400)
+    const response = await app.handle(new Request(url + query, { headers: session.headers }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(ParentConsentReviewSchema.parse(await response.json()).ownDecision).toBeNull()
+    const { profileId: _profileId, ...command } = fixture.command
+    for (const change of [
+      { userId: randomUUID() },
+      { profileId: randomUUID() },
+      { decision: 'withdraw' },
+      { expectedSequence: 1 },
+    ])
+      expect(
+        (
+          await app.handle(
+            new Request(url, {
+              method: 'POST',
+              headers: session.headers,
+              body: JSON.stringify({ ...command, ...change }),
+            }),
+          )
+        ).status,
+      ).toBe(400)
+    const recorded = await app.handle(
+      new Request(url, { method: 'POST', headers: session.headers, body: JSON.stringify(command) }),
+    )
+    expect(recorded.status).toBe(201)
+    expect(ConsentDecisionSchema.parse(await recorded.json())).toMatchObject({
+      profileId: fixture.home.profileId,
+      userId: fixture.actor.userId,
+      sequence: 1,
+    })
+    expect(
+      (
+        await app.handle(
+          new Request(url, {
+            method: 'POST',
+            headers: session.headers,
+            body: JSON.stringify(command),
+          }),
+        )
+      ).status,
+    ).toBe(201)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, fixture.home.profileId),
+          eq(profileGuardians.userId, fixture.actor.userId),
+        ),
+      )
+    expect((await app.handle(new Request(url + query, { headers: session.headers }))).status).toBe(
+      404,
+    )
+  })
 
   test('consentimento persiste texto/autor atuais e repete pedido sem duplicar decisão ou auditoria', async () => {
     const fixture = await consentFixture(),

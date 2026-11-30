@@ -8,6 +8,7 @@ import {
   type ConsentSelection,
   type CurrentConsentGuardian,
   consentContextKey,
+  ParentConsentReviewSchema,
   RecordConsentCommandSchema,
   resolveCurrentConsent,
 } from '../src/consents'
@@ -251,4 +252,52 @@ test('inspeção rejeita mistura entre versão exibida, publicação e retirada'
   expect(
     ConsentPolicyInspectionSchema.safeParse({ ...retired, currentPolicyId: policy.id }).success,
   ).toBe(false)
+})
+
+test('vista parental mantém texto no escopo, recência e decisão efetiva sem identidade alheia', () => {
+  const review = {
+    selection,
+    policy: {
+      id: policy.id,
+      purpose: policy.purpose,
+      contextKind: policy.contextKind,
+      policyVersion: policy.policyVersion,
+      textVersion: policy.textVersion,
+      textSha256: policy.textSha256,
+      textBody: 'Texto integral.',
+    },
+    ownDecision: null,
+    effective: { state: 'pending', reason: 'missing_consent' },
+    custody: 'family_account',
+    blockedByGeneralDecision: false,
+    reauthenticationRequired: false,
+    canAllow: true,
+  }
+  expect(ParentConsentReviewSchema.safeParse(review).success).toBe(true)
+  for (const change of [
+    { policy: { ...review.policy, purpose: 'live_camera' } },
+    { policy: { ...review.policy, contextKind: 'workshop_session' } },
+    { effective: { state: 'allowed', reason: 'missing_consent' } },
+    { custody: 'recovery_pending' },
+    { reauthenticationRequired: true },
+    { blockedByGeneralDecision: true },
+    { userId: randomUUID() },
+    { decisionRefs: [randomUUID()] },
+  ])
+    expect(ParentConsentReviewSchema.safeParse({ ...review, ...change }).success).toBe(false)
+  expect(
+    ParentConsentReviewSchema.safeParse({
+      ...review,
+      reauthenticationRequired: true,
+      canAllow: false,
+    }).success,
+  ).toBe(true)
+  expect(
+    ParentConsentReviewSchema.safeParse({
+      ...review,
+      policy: null,
+      canAllow: false,
+      effective: { state: 'temporarily_unavailable', reason: 'policy_unavailable' },
+    }).success,
+  ).toBe(true)
 })

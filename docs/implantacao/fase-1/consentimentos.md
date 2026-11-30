@@ -49,7 +49,7 @@ A retirada administrativa exige motivo explícito e atinge aquela versão public
 As rotas administrativas são cinco caminhos explícitos com JWT/RBAC, conta atual admin/superadmin, limite de requisição e auditoria. Consulta interna de consentimento permanece fora do gateway público. Finalidade, contexto, ação, papel do ator e motivo não recebem valor implícito do primeiro item de uma enumeração. Somente paginação e filtros opcionais têm os padrões de consulta declarados.
 
 Migrations0036_blue_domino e0037_dashing_spot geradas oficialmente. Preflight readonly em2026-11-30T06:20:59.605Z confirmou que políticas, revisões e retiradas ainda não existiam na staging, cujo Auth estava emf7e0da71. Não há publicação real a converter. Provas atualizadas: AuthSQL99/454, Core13/35, Gateway2/29 e revisão independente sem achados remanescentes. Interface e gates de uso da finalidade permanecem em construção.
-# Gestão dos textos no Console
+## Gestão dos textos no Console
 
 A administração acessa **Negócio → Autorizações**, no espaço Kids. A página usa os componentes e os tokens do Console. A seleção Kids organiza a tela; a autorização real continua sendo feita pelo Gateway e pelo Auth, com a função administrativa atual. A equipe sem essa função não recebe os formulários de publicação.
 
@@ -58,3 +58,15 @@ Cada rascunho identifica finalidade, aplicação, versão das regras e versão d
 As operações mantêm a identificação da tentativa após uma falha de transporte. A pessoa pode conferir o estado atual antes de repetir. Mudar de comunidade encerra as consultas e descarta os formulários daquele espaço. O BFF valida comandos e respostas, limita o tamanho dos pedidos, usa respostas sem cache e não aceita autoria administrativa declarada pelo navegador.
 
 As provas de navegador usam a interface e o CSS reais com transporte controlado, em cinco larguras, incluindo tablet e celular. Elas verificam retomada após perda de resposta, conflito de publicação, confirmação de leitura, motivo de retirada e troca de comunidade. São complementares às provas SQL do Auth e não qualificam textos reais nem os consumidores de consentimento ainda em integração. Nenhum texto foi publicado automaticamente pelo desenvolvimento.
+
+Prova visual aprovada no GitHub `46369657312`, SHA `f5d9cf53e142b5e445419fc24c738af12b0b44bf`. As capturas foram baixadas e inspecionadas. A primeira execução revelou nomes acessíveis inadequados nos seletores; os rótulos foram separados dos controles. Depois da inspeção, os filtros da lista também passaram a ocupar a largura disponível no celular. Essa última alteração volta ao mesmo workflow na próxima execução.
+
+## Consulta pelo responsável
+
+`ParentConsentReview` retorna o texto atualmente publicado, a última decisão do próprio responsável, o estado efetivo e a indicação de uma negativa geral aplicável ao contexto. Não retorna nome, conta, prova ou recibo de outro responsável, nem o operador que publicou o texto. A leitura exige sessão parental e guarda atuais com `manage_consents`; ser financiador não concede esse acesso.
+
+Quando muda o texto publicado, a decisão própria continua referenciando a versão realmente aceita ou negada. Isso permite retirar explicitamente uma negativa antiga sem confundi-la com o texto novo. Sem política publicada ou durante recuperação de custódia, a consulta não inventa autorização positiva. Uma negativa geral pode bloquear a oficina mesmo sem decisão específica para aquela sessão.
+
+Uma sessão parental antiga ainda pode ler suas decisões. A resposta sinaliza a necessidade de nova autenticação e desabilita a possibilidade de novo aceite até essa etapa; o registro revalida a recência no servidor. Consulta e registro conferem a sessão e a guarda atuais, e o registro mantém CAS, idempotência e auditoria existentes.
+
+A factory HTTP parental usa os campos do Core como Standard Schema Zod estrito: campos de autoria ou perfil no corpo são recusados, em vez de serem descartados silenciosamente pela normalização do Elysia. O perfil vem do caminho e o autor da sessão verificada. A factory ainda não foi registrada no servidor público; sua entrada depende da integração dos leitores e consumidores da fase. Provas deste recorte: Auth SQL107/497, Core15/53 e revisão independente sem achados. Não é qualificação completa de P1-02/P1-03.

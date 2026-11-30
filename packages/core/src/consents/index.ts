@@ -129,28 +129,30 @@ export const ConsentSelectionSchema = z
   })
   .readonly()
 export type ConsentSelection = z.infer<typeof ConsentSelectionSchema>
+const consentReasonByState = {
+  allowed: 'current_consent',
+  denied: 'negative_decision',
+  pending: 'missing_consent',
+  temporarily_unavailable: 'policy_unavailable',
+} as const
+const ConsentStateSchema = z.enum(['allowed', 'denied', 'pending', 'temporarily_unavailable'])
+const ConsentReasonSchema = z.enum([
+  'current_consent',
+  'negative_decision',
+  'missing_consent',
+  'policy_unavailable',
+])
 export const CurrentConsentStateSchema = z
   .strictObject({
     selection: ConsentSelectionSchema,
-    state: z.enum(['allowed', 'denied', 'pending', 'temporarily_unavailable']),
-    reason: z.enum([
-      'current_consent',
-      'negative_decision',
-      'missing_consent',
-      'policy_unavailable',
-    ]),
+    state: ConsentStateSchema,
+    reason: ConsentReasonSchema,
     decisionRefs: z.array(IdentityUuidSchema).max(1_000).readonly(),
     validUntil: InstantSchema,
   })
   .superRefine((value, ctx) => {
-    const reasons = {
-      allowed: 'current_consent',
-      denied: 'negative_decision',
-      pending: 'missing_consent',
-      temporarily_unavailable: 'policy_unavailable',
-    }
     if (
-      value.reason !== reasons[value.state] ||
+      value.reason !== consentReasonByState[value.state] ||
       (value.state === 'allowed' || value.state === 'denied') !== value.decisionRefs.length > 0 ||
       new Set(value.decisionRefs).size !== value.decisionRefs.length
     )
@@ -362,3 +364,85 @@ export const ConsentPolicyPageSchema = z
   })
   .readonly()
 export type ConsentPolicyPage = z.infer<typeof ConsentPolicyPageSchema>
+
+/** Vista do responsável: sem identidade/prova de outro guardião nem metadados administrativos. */
+export const ParentConsentReviewSchema = z
+  .strictObject({
+    selection: ConsentSelectionSchema,
+    policy: z
+      .strictObject({
+        id: IdentityUuidSchema,
+        purpose: ConsentPurposeSchema,
+        contextKind: ConsentContextKindSchema,
+        policyVersion: PolicyVersionSchema,
+        textVersion: PolicyVersionSchema,
+        textSha256: Sha256Schema,
+        textBody: ConsentTextBodySchema,
+      })
+      .readonly()
+      .nullable(),
+    ownDecision: z
+      .strictObject({
+        id: IdentityUuidSchema,
+        decision: z.enum(['allow', 'deny', 'withdraw']),
+        sequence: VersionSchema,
+        policyId: IdentityUuidSchema,
+        policyVersion: PolicyVersionSchema,
+        textVersion: PolicyVersionSchema,
+        createdAt: InstantSchema,
+        expiresAt: InstantSchema.nullable(),
+      })
+      .readonly()
+      .nullable(),
+    effective: z
+      .strictObject({
+        state: ConsentStateSchema,
+        reason: ConsentReasonSchema,
+      })
+      .readonly(),
+    custody: z.enum(['family_account', 'recovery_pending']),
+    blockedByGeneralDecision: z.boolean(),
+    reauthenticationRequired: z.boolean(),
+    canAllow: z.boolean(),
+  })
+  .superRefine((value, ctx) => {
+    if (
+      value.policy &&
+      (value.policy.purpose !== value.selection.purpose ||
+        value.policy.contextKind !== value.selection.context.kind)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['policy'],
+        message: 'Texto fora da finalidade ou aplicação.',
+      })
+    const expectedCanAllow = Boolean(
+      value.policy &&
+        value.custody === 'family_account' &&
+        value.ownDecision?.decision !== 'deny' &&
+        !value.reauthenticationRequired,
+    )
+    if (value.canAllow !== expectedCanAllow)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['canAllow'],
+        message: 'Possibilidade de aceite inconsistente.',
+      })
+    if (value.effective.reason !== consentReasonByState[value.effective.state])
+      ctx.addIssue({
+        code: 'custom',
+        path: ['effective'],
+        message: 'Estado e motivo incompatíveis.',
+      })
+    if (
+      value.blockedByGeneralDecision &&
+      (value.selection.context.kind === 'platform' || value.effective.state !== 'denied')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['blockedByGeneralDecision'],
+        message: 'Negativa geral incompatível com a aplicação.',
+      })
+  })
+  .readonly()
+export type ParentConsentReview = z.infer<typeof ParentConsentReviewSchema>

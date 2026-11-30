@@ -4,6 +4,7 @@ import {
   type RecordConsentCommand,
   RecordConsentCommandSchema,
 } from '@sistemazero/core/consents'
+import { ValidationError } from '@sistemazero/core/errors'
 import {
   type ParentProfileActor,
   ParentProfileActorSchema,
@@ -13,11 +14,17 @@ import type { ConsentRepository } from '../../domain/ports/consent-repository.po
 /** O autor vem da sessão verificada. Texto, finalidade, contexto e sequência ficam no recibo. */
 export class ConsentService {
   constructor(private readonly repository: ConsentRepository) {}
-  record(actor: ParentProfileActor, command: RecordConsentCommand) {
-    return this.repository.record(
+  review(actor: ParentProfileActor, selection: ConsentSelection) {
+    return this.repository.review(
       ParentProfileActorSchema.parse(actor),
-      RecordConsentCommandSchema.parse(command),
+      ConsentSelectionSchema.parse(selection),
     )
+  }
+  record(actor: ParentProfileActor, command: RecordConsentCommand) {
+    const parsed = RecordConsentCommandSchema.safeParse(command)
+    if (!parsed.success)
+      throw new ValidationError('Revise a decisão e a versão anterior antes de continuar.')
+    return this.repository.record(ParentProfileActorSchema.parse(actor), parsed.data)
   }
   current(input: ConsentSelection) {
     return this.repository.current(ConsentSelectionSchema.parse(input))

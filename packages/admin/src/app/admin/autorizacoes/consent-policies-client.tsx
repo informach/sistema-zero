@@ -153,9 +153,9 @@ function ConsentPolicies({ audience, operatorId }: { audience: Platform; operato
         </div>
       ) : null}
       <Card className="overflow-hidden">
-        <div className="flex flex-wrap items-end gap-3 border-b p-4">
-          <label htmlFor={`${id}-purpose`} className="min-w-0 flex-1 space-y-2 text-sm font-medium">
-            Finalidade
+        <div className="grid gap-3 border-b p-4 sm:flex sm:flex-wrap sm:items-end">
+          <div className="min-w-0 flex-1 space-y-2 text-sm font-medium">
+            <label htmlFor={`${id}-purpose`}>Finalidade</label>
             <Select
               id={`${id}-purpose`}
               value={purpose}
@@ -168,9 +168,9 @@ function ConsentPolicies({ audience, operatorId }: { audience: Platform; operato
                 </option>
               ))}
             </Select>
-          </label>
-          <label htmlFor={`${id}-context`} className="min-w-0 flex-1 space-y-2 text-sm font-medium">
-            Aplicação
+          </div>
+          <div className="min-w-0 flex-1 space-y-2 text-sm font-medium">
+            <label htmlFor={`${id}-context`}>Aplicação</label>
             <Select
               id={`${id}-context`}
               value={contextKind}
@@ -183,9 +183,10 @@ function ConsentPolicies({ audience, operatorId }: { audience: Platform; operato
                 </option>
               ))}
             </Select>
-          </label>
+          </div>
           <Button
             variant="outline"
+            className="justify-self-end"
             disabled={loading}
             onClick={() => void load()}
             aria-label="Atualizar versões"
