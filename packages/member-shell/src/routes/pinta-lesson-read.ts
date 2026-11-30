@@ -41,13 +41,24 @@ export function createPintaLessonReadRoutes(
         if (kind === 'art') {
           const result = await owned(() => members.getArtSlots(lessonId, blockId))
           if (result.status !== 200) return respond(result.status, result.body)
-          if (!result.body || !Array.isArray(result.body.slots)) throw Error('Invalid authorized art slots')
+          if (!result.body || !Array.isArray(result.body.slots))
+            throw Error('Invalid authorized art slots')
           const slots = []
           for (const slot of result.body.slots) {
             const raw = slot.asset
-            if (raw && typeof raw === 'object' && 'kind' in raw && raw.kind === 'pinta-lesson-delivery') {
+            if (
+              raw &&
+              typeof raw === 'object' &&
+              'kind' in raw &&
+              raw.kind === 'pinta-lesson-delivery'
+            ) {
               if (!isPintaLessonDelivery(raw)) throw Error('Invalid authorized art document')
-              const view = await pintaLessonReadView(raw, { userId: user.id, blockId: raw.source.itemId }, sign, signal)
+              const view = await pintaLessonReadView(
+                raw,
+                { userId: user.id, blockId: raw.source.itemId },
+                sign,
+                signal,
+              )
               slots.push({ ...slot, ...view })
             } else slots.push(slot)
           }

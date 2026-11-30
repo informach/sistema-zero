@@ -724,24 +724,66 @@ test.skipIf(!url)(
   },
 )
 
-
-test.skipIf(!url)('restaurar Pinta atual e anterior troca referências inteiras, mantém evidências e não libera os arquivos', async () => {
-  const { db, sql } = get(), copies = new DrizzleGalleryCopyRepository(db), submissions = new DrizzleStudioSubmissionRepository(db)
-  const first = pintaAttempt(), second = pintaAttempt(first.userId), now = new Date()
-  for (const value of [first, second]) { await copies.reserve(value, now); await persist(value) }
-  const staffId = randomUUID()
-  await submissions.markReviewed({ userId: first.userId, blockId: first.blockId, reviewed: true, staffId, now })
-  await sql.unsafe('update members.studio_submissions set message=$1,message_spoken=true where user_id=$2 and block_id=$3', ['recado preservado', first.userId, first.blockId])
-  for (const [current, previous] of [[first, second], [second, first]]) {
-    if (!current || !previous) throw Error('Missing restore fixture')
-    expect(await submissions.restorePrevious({ userId: first.userId, blockId: first.blockId })).toBe(true)
-    expect((await submissions.getOne(first.userId, first.blockId))?.project).toEqual(current.snapshot)
-    expect((await submissions.getPrevious(first.userId, first.blockId))?.project).toEqual(previous.snapshot)
-    const [row] = await sql.unsafe('select message,message_spoken,reviewed_by,content_fingerprint from members.studio_submissions where user_id=$1 and block_id=$2', [first.userId, first.blockId])
-    expect(row).toMatchObject({ message: 'recado preservado', message_spoken: true, reviewed_by: staffId, content_fingerprint: null })
-  }
-  const evidence = await sql.unsafe('select payload from members.lesson_evidence where user_id=$1 and block_id=$2', [first.userId, first.blockId])
-  expect(evidence).toHaveLength(2)
-  expect(evidence.map(row => row.payload.project)).toEqual(expect.arrayContaining([first.snapshot, second.snapshot]))
-  expect(await copies.claimDue(new Date(now.getTime() + 2 * GALLERY_COPY_CLEANUP_DELAY_MS), now)).toBeNull()
-})
+test.skipIf(!url)(
+  'restaurar Pinta atual e anterior troca referências inteiras, mantém evidências e não libera os arquivos',
+  async () => {
+    const { db, sql } = get(),
+      copies = new DrizzleGalleryCopyRepository(db),
+      submissions = new DrizzleStudioSubmissionRepository(db)
+    const first = pintaAttempt(),
+      second = pintaAttempt(first.userId),
+      now = new Date()
+    for (const value of [first, second]) {
+      await copies.reserve(value, now)
+      await persist(value)
+    }
+    const staffId = randomUUID()
+    await submissions.markReviewed({
+      userId: first.userId,
+      blockId: first.blockId,
+      reviewed: true,
+      staffId,
+      now,
+    })
+    await sql.unsafe(
+      'update members.studio_submissions set message=$1,message_spoken=true where user_id=$2 and block_id=$3',
+      ['recado preservado', first.userId, first.blockId],
+    )
+    for (const [current, previous] of [
+      [first, second],
+      [second, first],
+    ]) {
+      if (!current || !previous) throw Error('Missing restore fixture')
+      expect(
+        await submissions.restorePrevious({ userId: first.userId, blockId: first.blockId }),
+      ).toBe(true)
+      expect((await submissions.getOne(first.userId, first.blockId))?.project).toEqual(
+        current.snapshot,
+      )
+      expect((await submissions.getPrevious(first.userId, first.blockId))?.project).toEqual(
+        previous.snapshot,
+      )
+      const [row] = await sql.unsafe(
+        'select message,message_spoken,reviewed_by,content_fingerprint from members.studio_submissions where user_id=$1 and block_id=$2',
+        [first.userId, first.blockId],
+      )
+      expect(row).toMatchObject({
+        message: 'recado preservado',
+        message_spoken: true,
+        reviewed_by: staffId,
+        content_fingerprint: null,
+      })
+    }
+    const evidence = await sql.unsafe(
+      'select payload from members.lesson_evidence where user_id=$1 and block_id=$2',
+      [first.userId, first.blockId],
+    )
+    expect(evidence).toHaveLength(2)
+    expect(evidence.map((row) => row.payload.project)).toEqual(
+      expect.arrayContaining([first.snapshot, second.snapshot]),
+    )
+    expect(
+      await copies.claimDue(new Date(now.getTime() + 2 * GALLERY_COPY_CLEANUP_DELAY_MS), now),
+    ).toBeNull()
+  },
+)
