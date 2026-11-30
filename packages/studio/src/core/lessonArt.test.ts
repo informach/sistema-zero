@@ -5,7 +5,7 @@ import { prepareEditableStudioProject } from '../state/editableProjectValidation
 import { documentFixture } from '../state/fixtures/projectDocuments'
 import { installLocalRevision, readLocalRevision } from '../state/projectStorageRevision'
 import { isPythonProject } from './editableProject'
-import { type LessonArtSlot, prepareLessonArt } from './lessonArt'
+import { lessonArtImageTargetLimits, type LessonArtSlot, prepareLessonArt } from './lessonArt'
 
 const PNG =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jH1QAAAAASUVORK5CYII='
@@ -148,4 +148,28 @@ test('captura o programa antes da primeira espera e conserva a linhagem local do
   expect(result.project.files['main.py']).toBe(before)
   expect(readLocalRevision(result.project)).toBe(readLocalRevision(original))
   expect(original.files['main.py']).toBe('print("edição posterior")')
+})
+
+
+test('cancelamento durante a admissão não entrega um candidato para a abertura seguinte', async () => {
+  const original = await project('python', 'classic')
+  const before = structuredClone(original), controller = new AbortController()
+  const pending = prepareLessonArt(original, [slot()], { signal: controller.signal })
+  controller.abort(new DOMException('A abertura mudou.', 'AbortError'))
+  await expect(pending).rejects.toThrow('A abertura mudou.')
+  expect(original).toEqual(before)
+})
+
+test('o orçamento mede os pixels reais do jogo escolhido, as vagas anteriores e a substituição', async () => {
+  const original = await project('python', 'classic')
+  const empty = lessonArtImageTargetLimits(original, slot(), [])
+  const saved = { ...original, assets: [{ id: 'pessoal', name: 'meu-fundo', kind: 'image' as const, source: 'upload' as const, dataUrl: PNG, width: 300, height: 300 }] }
+  const addition = lessonArtImageTargetLimits(saved, slot(), [])
+  expect(addition.totalImagePixels).toBe(empty.totalImagePixels - 1)
+  const replacement = lessonArtImageTargetLimits(saved, slot({ mode: 'replace', replaces: 'meu-fundo' }), [])
+  expect(replacement.totalImagePixels).toBe(empty.totalImagePixels)
+  const prior = lessonArtImageTargetLimits(saved, slot(), [slot({ name: 'outra-vaga' })])
+  expect(prior.totalImagePixels).toBe(empty.totalImagePixels - 2)
+  const own = lessonArtImageTargetLimits({ ...saved, assets: saved.assets.map(asset => ({ ...asset, name: 'minha-chave' })) }, slot(), [])
+  expect(own.totalImagePixels).toBe(empty.totalImagePixels - 1)
 })

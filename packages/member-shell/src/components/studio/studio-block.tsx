@@ -136,6 +136,12 @@ const LiveBlockWorkspace = dynamic(
   { ssr: false },
 )
 
+interface LessonArtOpening {
+  projectId: string
+  signal: AbortSignal
+  slots: readonly LessonArtSlot[] | null
+}
+
 type StudioModule = typeof import('@sistemazero/studio')
 type StudioComponent = StudioModule['StudioLesson']
 
@@ -384,14 +390,19 @@ function LessonStudioBlockView({
   // Os desenhos das vagas lidos nesta abertura: o "Recomeçar" e a troca de versão os põem de novo
   // no projeto que reabre (22/11/2026). Sem isso, recomeçar tirava o desenho dos materiais até a
   // próxima abertura, e o "Criar sprite" da criança não achava mais a imagem.
-  const lessonArtRef = useRef<readonly LessonArtSlot[] | null>(null)
+  const lessonArtRef = useRef<LessonArtOpening | null>(null)
   // O desenho de uma vaga de arte não chegou nesta abertura (o jogo abriu sem ele).
   const [artNote, setArtNote] = useState(false)
-  const withLessonArt = useCallback(async (project: Project): Promise<Project> => {
-    const slots = lessonArtRef.current
-    if (!slots) return project
-    const prepared = await prepareLessonArt(project, slots)
-    if (prepared.failed) setArtNote(true)
+  const withLessonArt = useCallback(async (project: Project, opening: LessonArtOpening | null): Promise<Project> => {
+    if (!opening || lessonArtRef.current !== opening || project.id !== opening.projectId)
+      throw new DOMException('A abertura do projeto mudou.', 'AbortError')
+    opening.signal.throwIfAborted()
+    if (!opening.slots) return project
+    let tooBig = false
+    const prepared = await prepareLessonArt(project, opening.slots, { signal: opening.signal, onTooBig: () => (tooBig = true) })
+    if (lessonArtRef.current !== opening) throw new DOMException('A abertura do projeto mudou.', 'AbortError')
+    opening.signal.throwIfAborted()
+    if (prepared.failed || tooBig) setArtNote(true)
     return prepared.project
   }, [])
   const [seed, setSeed] = useState<Project | null>(null)
@@ -526,11 +537,12 @@ function LessonStudioBlockView({
   // Reabre o editor com o que está no disco (depois de trocar as versões de lugar).
   const reabrirDoDisco = useCallback(async () => {
     if (!studioMod) return
+    const opening = lessonArtRef.current
     const project = await resolveStudioLessonSeed({
       local: () => studioMod.createLocalPersistenceAdapter().load(projectId),
       initial: { ...(content.initialProject as Project), id: projectId },
     })
-    setSeed(await withLessonArt(project))
+    setSeed(await withLessonArt(project, opening))
     setStudioVersion((version) => version + 1)
   }, [studioMod, projectId, content.initialProject, withLessonArt])
   // O conflito na subida (`resolveStudioConflict`). Num ref porque a fila guarda o callback e ele
@@ -603,6 +615,8 @@ function LessonStudioBlockView({
     let active = true
     setSeedLoadFailure(null)
     const admissionController = new AbortController()
+    const artOpening: LessonArtOpening = { projectId, signal: admissionController.signal, slots: null }
+    lessonArtRef.current = artOpening
     // O rascunho vive no IndexedDB: pede persistência p/ o navegador não despejá-lo
     // (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1× por sessão.
     requestPersistentStorage()
@@ -727,7 +741,7 @@ function LessonStudioBlockView({
           },
         )
         if (!active) return
-        lessonArtRef.current = art.slots
+        artOpening.slots = art.slots
         let tooBig = false
         const preparedArt = await prepareLessonArt(project, art.slots, {
           onTooBig: () => (tooBig = true),
@@ -920,6 +934,7 @@ function LessonStudioBlockView({
   }, [lessonId, blockId, projectId, estudio.semEnvio, content.initialProject])
 
   const doRestart = useCallback(async () => {
+    const opening = lessonArtRef.current
     const handle = handleRef.current
     if (!handle) return
     setRestarting(true)
@@ -933,8 +948,10 @@ function LessonStudioBlockView({
         ...(content.initialProject as Project),
         id: projectId,
         updatedAt: Date.now(),
-      })
+      }, opening)
       await replaceLocalProject(initial, { namespace: '' })
+      opening?.signal.throwIfAborted()
+      if (lessonArtRef.current !== opening) throw new DOMException('A abertura do projeto mudou.', 'AbortError')
       // Uma nova instância também encerra qualquer leitura tardia dos blocos do
       // rascunho antigo, que usa o mesmo id local do projeto inicial.
       setSeed(initial)
