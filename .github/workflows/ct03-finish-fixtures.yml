@@ -7,6 +7,9 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
   qualify:
     runs-on: ubuntu-24.04
@@ -38,6 +41,9 @@ jobs:
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
+      - name: Tipos do consumidor Kids e suas fixtures
+        if: success() || failure()
+        run: bun run --cwd packages/community-kids typecheck 2>&1 | tee .cache/ct03-finish/types-kids.log
       - name: Preparar Pygame e Pygame Zero reais
         if: success() || failure()
         run: |
