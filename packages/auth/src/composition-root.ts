@@ -21,6 +21,7 @@ import { CreateImpersonationTokenService } from './application/impersonation/cre
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from './application/impersonation/impersonation-session-validator'
 import { InstitutionLinksService } from './application/institution-links/institution-links.service'
+import { ReadAccessIdentityService } from './application/internal/read-access-identity.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { WriteAuditLogService } from './application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from './application/login/login.service'
@@ -62,6 +63,7 @@ import {
 } from './infrastructure/messaging/gateway-messaging-client'
 import { createStaffGateway } from './infrastructure/messaging/staff-gateway'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { DrizzleAccessIdentityRepository } from './infrastructure/persistence/drizzle/access-identity.repository'
 import { DrizzleAuditLogRepository } from './infrastructure/persistence/drizzle/audit-log.repository'
 import { DrizzleBrowserSessionRepository } from './infrastructure/persistence/drizzle/browser-session.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
@@ -401,6 +403,10 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    readAccessIdentity: new ReadAccessIdentityService(
+      new DrizzleAccessIdentityRepository(db, studyAccessRepository),
+      () => new Date(),
+    ),
     staffOperations: new StaffOperationsService(
       users,
       refreshTokens,

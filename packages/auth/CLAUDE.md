@@ -11,8 +11,8 @@ por `account_user_id`; suporte declarado não comprova autorização.
 
 A factory `/auth/internal/access-identity` exige token configurado inclusive em dev e
 recusa headers de usuário. A resposta tem lease máximo de dois segundos e não é token
-bearer. A factory está testada por HTTP + PostgreSQL, mas ainda sem registro no servidor
-principal: integração completa de P1-02/03, exclusão e troca dos guards continuam abertas.
+bearer. A factory está registrada no servidor com DI real e testada por HTTP + PostgreSQL.
+Integração completa de P1-02/03, exclusão e troca dos guards continuam abertas.
 Não ligar as rotas públicas de família antes dessas dependências.
 
 ## Fundação familiar da fase 1 (em implementação)

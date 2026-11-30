@@ -21,6 +21,7 @@ import { ChangeImpersonationModeService } from '../../src/application/impersonat
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
+import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
 import { LoginService } from '../../src/application/login/login.service'
@@ -45,6 +46,7 @@ import { UpdateProfileDetailsService } from '../../src/application/profiles/upda
 import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { RegisterService } from '../../src/application/register/register.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
+import type { AccessIdentityRepository } from '../../src/domain/ports/access-identity-repository.port'
 import { ProfileAggregate } from '../../src/domain/profile/profile.aggregate'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import type { UserRole } from '../../src/domain/user/user.role'
@@ -86,6 +88,12 @@ function buildApp(
   const otpCooldownSeconds = opts.otpCooldownSeconds ?? 0
   const resetCooldownSeconds = opts.resetCooldownSeconds ?? 0
   const users = new InMemoryUserRepository()
+  // A autorização por ação é provada com o repository SQL na suíte familiar.
+  const accessIdentityRepository: AccessIdentityRepository = {
+    async scope() {
+      throw new Error('Use tests/db/family-identity.test.ts para a identidade atual.')
+    },
+  }
   const impersonationSessions = new ImpersonationSessionValidator(users)
   const refreshTokens = new InMemoryRefreshTokenRepository()
   const resetTokens = new InMemoryPasswordResetTokenRepository()
@@ -253,6 +261,7 @@ function buildApp(
   } as unknown as Env
 
   const app = createServer({
+    readAccessIdentity: new ReadAccessIdentityService(accessIdentityRepository, () => new Date()),
     env,
     logger: silentLogger,
     readiness: async () => {
@@ -393,6 +402,27 @@ describe('Auth HTTP server', () => {
     const res = await app.handle(new Request('http://localhost/health'))
     expect(res.status).toBe(200)
     expect(await res.json()).toMatchObject({ status: 'ok', service: 'auth' })
+  })
+
+  test('escopo interno por ação está registrado e não abre sem token S2S', async () => {
+    const { app } = buildApp()
+    const id = '00000000-0000-4000-8000-000000000001'
+    const response = await app.handle(
+      post('/auth/internal/access-identity', {
+        profileId: id,
+        action: 'read',
+        actor: {
+          actorId: id,
+          sessionId: id,
+          familyId: null,
+          kind: 'adult',
+          effectiveProfileId: null,
+          supportCaseId: null,
+          authorizationVersion: 1,
+        },
+      }),
+    )
+    expect(response.status).toBe(401)
   })
 
   test('POST /auth/register cria usuário e retorna tokens (sem passwordHash) → 201', async () => {

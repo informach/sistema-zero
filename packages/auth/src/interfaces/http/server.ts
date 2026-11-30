@@ -21,6 +21,7 @@ import type { ChangeImpersonationModeService } from '../../application/impersona
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
 import type { InstitutionLinksService } from '../../application/institution-links/institution-links.service'
+import type { ReadAccessIdentityService } from '../../application/internal/read-access-identity.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { WriteAuditLogService } from '../../application/internal/write-audit-log/write-audit-log.service'
 import type { LoginService } from '../../application/login/login.service'
@@ -44,6 +45,7 @@ import type { Env } from '../../infrastructure/config/env'
 import { buildErrorResponse } from './error-handler'
 import { PayloadTooLargeError } from './errors'
 import { isOversizeBody, markOversizeBody } from './raw-body'
+import { accessIdentityRoutes } from './routes/access-identity.routes'
 import { adminRoutes } from './routes/admin.routes'
 import { authRoutes } from './routes/auth.routes'
 import { browserRoutes } from './routes/browser.routes'
@@ -58,6 +60,7 @@ import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  readAccessIdentity: ReadAccessIdentityService
   staffOperations?: StaffOperationsService
   browserSessions?: BrowserSessionService
   desktopSessions?: DesktopSessionService
@@ -235,6 +238,12 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(profilesRoutes(deps.profiles))
+    .use(
+      accessIdentityRoutes({
+        service: deps.readAccessIdentity,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
     .use(
       adminRoutes({
         listUsers: deps.listUsers,

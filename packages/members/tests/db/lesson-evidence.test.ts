@@ -306,8 +306,15 @@ describe.skipIf(!serverUrl)('conjuntos de aulas e evidências no Postgres real',
     new LessonEvidenceService(new DrizzleLessonEvidenceRepository(conn.db), () => NOW, silentLogger)
 
   test('a 0180 cria só as duas tabelas, com os CHECKs, e não mexe nos cursos que existiam', async () => {
-    const applied = await conn.sql`select count(*)::int as n from drizzle.members_migrations`
-    expect(applied[0]?.n).toBe(2)
+    // Novas migrations após 0180 também são aplicadas pelo migrador. Conferir o
+    // journal exato desde a marca d'água, sem congelar o tamanho futuro da pasta.
+    await migrate(conn.db, { migrationsFolder: MIGRATIONS, migrationsTable: 'members_migrations' })
+    const expected = readMigrationFiles({ migrationsFolder: MIGRATIONS }).slice(179)
+    const applied =
+      await conn.sql`select hash, created_at from drizzle.members_migrations order by created_at`
+    expect(applied.map((row) => ({ hash: row.hash, when: Number(row.created_at) }))).toEqual(
+      expected.map((migration) => ({ hash: migration.hash, when: migration.folderMillis })),
+    )
     const tables = await conn.sql`select table_name from information_schema.tables
       where table_schema = 'members' and table_name like 'lesson_set%' order by table_name`
     expect(tables.map((row) => row.table_name)).toEqual(['lesson_set_items', 'lesson_sets'])

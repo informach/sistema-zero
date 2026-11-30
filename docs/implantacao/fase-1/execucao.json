@@ -219,10 +219,23 @@
           "kind": "independent_identity_scope_review",
           "findings": 0,
           "scope": "Revalidação por ação Auth→Members; sem registro público/cutover."
+        },
+        {
+          "kind": "legacy_sql_harness_regression",
+          "path": "packages/members/tests/db/lesson-evidence.test.ts",
+          "passed": 7,
+          "failed": 0,
+          "assertions": 62,
+          "scope": "CI revelou contagem fixa do journal após0180. Prova agora confere hashes/carimbos exatos desde0179 e idempotência do migrador, incluindo migrations posteriores."
+        },
+        {
+          "kind": "auth_scope_main_registration",
+          "path": "packages/auth/src/interfaces/http/server.ts",
+          "scope": "DI real da rota interna; rotas públicas de família continuam sem registro."
         }
       ],
       "limitations": [
-        "Ligação de DI/rotas, política parental/pedagógica e comparação em sombra antes do cutover ainda pendentes.",
+        "DI e rota interna de identidade no Auth registradas; política parental/pedagógica, DI Members, comparação em sombra e cutover ainda pendentes.",
         "Recibos persistidos de cobertura, integração com donos do conteúdo e worker de continuidade ainda não operacionais.",
         "Comandos de fonte/alocação ainda internos ao repository; nenhum endpoint público permite autoatribuir licença."
       ]
