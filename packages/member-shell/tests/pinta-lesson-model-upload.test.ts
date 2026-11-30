@@ -1,4 +1,3 @@
-import {pintaLessonModelFixture as fixture,createPintaLessonModelUploader as authoringUploader} from './fixtures/pinta-lesson-model'
 import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
@@ -6,12 +5,15 @@ import {
   pintaLessonModelUploadKey,
 } from '@sistemazero/core/learning/pinta-lesson-model'
 import { PintaLessonModelSourceService } from '../../members/src/application/learning/pinta-lesson-model-source.service'
+import {
+  createPintaLessonModelUploader as authoringUploader,
+  pintaLessonModelFixture as fixture,
+} from './fixtures/pinta-lesson-model'
 
 mock.module('server-only', () => ({}))
-const {
-  preparePintaLessonModelCommand,
-  createPintaLessonModelPreviewRoute,
-} = await import('../src/routes/pinta-lesson-model-upload')
+const { preparePintaLessonModelCommand, createPintaLessonModelPreviewRoute } = await import(
+  '../src/routes/pinta-lesson-model-upload'
+)
 
 test('upload direto privado, selo e conferência do Members usam o arquivo inteiro, sem conteúdo no JSON da aula', async () => {
   const f = await fixture()

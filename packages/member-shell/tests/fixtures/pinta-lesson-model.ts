@@ -1,15 +1,25 @@
-import {expect,mock} from 'bun:test'
-import {createHash,randomUUID} from 'node:crypto'
-import {gzipSync} from 'node:zlib'
-import {PINTA_LESSON_MODEL_PROTOCOL,pintaLessonModelKey,pintaLessonModelUploadKey} from '@sistemazero/core/learning/pinta-lesson-model'
-import {createLessonAsset} from '@sistemazero/pinta/assets'
-import {pintaLessonDocumentFingerprint,writePintaLessonDocument} from '@sistemazero/pinta/assets/lesson'
-import {PintaLessonModelUpload} from '../../../admin/src/lib/pinta-lesson-model-upload'
-import type {PintaCausalStorage} from '../../src/server/pinta-causal-proof'
-mock.module('server-only',()=>({}))
-const {createPintaLessonModelUploadRoutes}=await import('../../src/routes/pinta-lesson-model-upload')
+import { expect, mock } from 'bun:test'
+import { createHash, randomUUID } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import {
+  PINTA_LESSON_MODEL_PROTOCOL,
+  pintaLessonModelKey,
+  pintaLessonModelUploadKey,
+} from '@sistemazero/core/learning/pinta-lesson-model'
+import { createLessonAsset } from '@sistemazero/pinta/assets'
+import {
+  pintaLessonDocumentFingerprint,
+  writePintaLessonDocument,
+} from '@sistemazero/pinta/assets/lesson'
+import { PintaLessonModelUpload } from '../../../admin/src/lib/pinta-lesson-model-upload'
+import type { PintaCausalStorage } from '../../src/server/pinta-causal-proof'
 
-export async function pintaLessonModelFixture(options: {lessonId?:string} = {}) {
+mock.module('server-only', () => ({}))
+const { createPintaLessonModelUploadRoutes } = await import(
+  '../../src/routes/pinta-lesson-model-upload'
+)
+
+export async function pintaLessonModelFixture(options: { lessonId?: string } = {}) {
   const asset = createLessonAsset('vector-background', 32, 'Modelo da aula')
   const file = await writePintaLessonDocument(asset, [asset])
   if (!file.ok) throw Error(file.reason)
@@ -163,7 +173,6 @@ export async function pintaLessonModelFixture(options: {lessonId?:string} = {}) 
     },
   }
 }
-
 
 export function createPintaLessonModelUploader(
   f: Awaited<ReturnType<typeof pintaLessonModelFixture>>,

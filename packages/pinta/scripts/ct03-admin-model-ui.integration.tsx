@@ -15,7 +15,7 @@ for (const missing of [false, true])
       previousFetch = globalThis.fetch
     if (!f.model) throw Error('Missing model fixture')
     const handle: { current: PintaHandle | null } = { current: null }
-    let documentChanges=0
+    let documentChanges = 0
     globalThis.fetch = new Proxy(previousFetch, {
       apply: (_target, _receiver, args) => f.request(args[0], args[1]),
     })
@@ -29,7 +29,9 @@ for (const missing of [false, true])
             '/api/members/lessons/' + f.env.lessonId + '/blocks/' + f.env.blockId + '/pinta-model'
           }
           handleRef={handle}
-          onDocumentChange={()=>{documentChanges++}}
+          onDocumentChange={() => {
+            documentChanges++
+          }}
         />,
       )
       if (missing) {
@@ -50,9 +52,11 @@ for (const missing of [false, true])
         if (!document.ok) throw Error(document.reason)
         expect(document.root).toEqual(f.file.document.root)
         expect(document.assets).toEqual(f.file.document.assets)
-        await act(async()=>{})
-        const before=documentChanges
-        await act(async()=>{expect(await handle.current?.captureDocument()).not.toBeNull()})
+        await act(async () => {})
+        const before = documentChanges
+        await act(async () => {
+          expect(await handle.current?.captureDocument()).not.toBeNull()
+        })
         expect(documentChanges).toBe(before)
       }
     } finally {
