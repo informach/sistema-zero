@@ -93,6 +93,7 @@ export const IDENTITY_HEADERS = {
   kidsContext: KIDS_IDENTITY_HEADERS.context,
   desktopDeviceId: 'x-auth-desktop-device-id',
   kidsAuthTime: KIDS_IDENTITY_HEADERS.authTime,
+  kidsSessionId: KIDS_IDENTITY_HEADERS.sessionId,
   // Vínculos ATIVOS com instituições (claim `inst`, lote 10), no formato do core
   // (`id:tipo:papel[:ano]` separados por vírgula). Presente só quando há algum, também no
   // aluno do Kids. De IDENTIDADE: o que o navegador mandar é removido antes da injeção.
@@ -118,6 +119,7 @@ export interface IdentityHeaderInput {
   kidsContext?: 'parent' | 'student'
   desktopDeviceId?: string
   kidsAuthTime?: number
+  kidsSessionId?: string
   institutions?: readonly InstitutionLinkClaim[]
 }
 
@@ -183,6 +185,8 @@ export function injectIdentityHeaders(headers: Headers, user: IdentityHeaderInpu
     headers.set(IDENTITY_HEADERS.impersonatorId, headerSafeValue(user.impersonatorId))
   }
   if (user.kidsContext) headers.set(IDENTITY_HEADERS.kidsContext, user.kidsContext)
+  if (user.kidsContext && user.kidsSessionId)
+    headers.set(IDENTITY_HEADERS.kidsSessionId, user.kidsSessionId)
   if (user.desktopDeviceId) headers.set(IDENTITY_HEADERS.desktopDeviceId, user.desktopDeviceId)
   if (user.kidsContext === 'parent' && user.kidsAuthTime !== undefined)
     headers.set(IDENTITY_HEADERS.kidsAuthTime, String(user.kidsAuthTime))

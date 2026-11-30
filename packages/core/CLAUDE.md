@@ -2,7 +2,7 @@
 
 ## Fundação da nova fase 1 familiar (29/11/2026)
 
-- Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/identity/family` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).
+- Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/family-identity` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).
 - A identidade UUID vem de `/identity`; chaves editoriais de blocos continuam textuais. Não transformar `familyId` em `userId`, nem usar família de rotação de refresh como entidade familiar.
 - Família financeira e autoridade por perfil são permissões diferentes. Avatar/quarto são nativos; os schemas rejeitam concessão comercial desses recursos. Permissão por licença ou delegação exige fonte; indisponibilidade permanece distinta de recusa.
 - Contextos e execuções recusam revisão da Jornada contraditória com a atribuição. O schema não prova pertença, vigência ou autoridade: o serviço deve consultar a fonte atual e conferir as referências no comando real.

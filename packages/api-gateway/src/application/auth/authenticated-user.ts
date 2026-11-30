@@ -51,6 +51,8 @@ export interface AuthenticatedUser {
   readonly kidsContext?: 'parent' | 'student'
   /** Só do responsável: `authenticatedAt` (segundos) → `x-auth-kids-auth-time`. */
   readonly kidsAuthTime?: number
+  /** ID da sessão Kids assinada; não é a entidade familiar. */
+  readonly kidsSessionId?: string
   /**
    * Vínculos ATIVOS com instituições (claim `inst`, Famílias e Escolas, lote 10): os da conta
    * (equipe) ou, na sessão de perfil, os da criança (aluno). Vira `x-auth-institutions`.

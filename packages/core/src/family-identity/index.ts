@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { InstantSchema, PolicyVersionSchema, VersionSchema } from '../contracts'
-import { IdentityUuidSchema } from './index'
+import { IdentityUuidSchema } from '../identity'
 
 export const LearnerCustodySchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('family_account'), familyId: IdentityUuidSchema }),
@@ -73,6 +73,16 @@ export const FamilyAccountSchema = z
   })
 export type FamilyAccount = Readonly<z.infer<typeof FamilyAccountSchema>>
 
+export const FamilyPageRequestSchema = z.strictObject({
+  limit: z.number().int().min(1).max(100),
+  after: IdentityUuidSchema.nullable(),
+})
+export type FamilyPageRequest = Readonly<z.infer<typeof FamilyPageRequestSchema>>
+export type FamilyPage = Readonly<{
+  families: readonly FamilyAccount[]
+  nextCursor: string | null
+}>
+
 export const FamilyMemberSchema = z
   .strictObject({
     familyId: IdentityUuidSchema,
@@ -85,7 +95,7 @@ export const FamilyMemberSchema = z
   .superRefine((member, ctx) => {
     if (new Set(member.permissions).size !== member.permissions.length)
       ctx.addIssue({ code: 'custom', path: ['permissions'], message: 'Permissão repetida.' })
-    if (member.endsAt !== null && Date.parse(member.endsAt) <= Date.parse(member.startsAt))
+    if (member.endsAt !== null && Date.parse(member.endsAt) < Date.parse(member.startsAt))
       ctx.addIssue({ code: 'custom', path: ['endsAt'], message: 'Vigência inválida.' })
   })
 export type FamilyMember = Readonly<z.infer<typeof FamilyMemberSchema>>
@@ -101,6 +111,7 @@ export const ProfileGuardianSchema = z
       .min(1)
       .max(PROFILE_GUARDIAN_PERMISSIONS.length),
     authorityDecisionRef: IdentityUuidSchema,
+    activationBasis: z.enum(['preserved_legacy_owner', 'accepted_invitation', 'verified_transfer']),
     acceptedAt: InstantSchema.nullable(),
     startsAt: InstantSchema,
     endsAt: InstantSchema.nullable(),
@@ -109,11 +120,19 @@ export const ProfileGuardianSchema = z
   .superRefine((guardian, ctx) => {
     if (new Set(guardian.permissions).size !== guardian.permissions.length)
       ctx.addIssue({ code: 'custom', path: ['permissions'], message: 'Permissão repetida.' })
-    if (guardian.state === 'active' && guardian.acceptedAt === null)
+    if (
+      guardian.state === 'active' &&
+      guardian.activationBasis === 'accepted_invitation' &&
+      guardian.acceptedAt === null
+    )
       ctx.addIssue({ code: 'custom', path: ['acceptedAt'], message: 'Aceite obrigatório.' })
     if (guardian.state === 'revoked' && guardian.endsAt === null)
       ctx.addIssue({ code: 'custom', path: ['endsAt'], message: 'Retirada sem data.' })
-    if (guardian.endsAt !== null && Date.parse(guardian.endsAt) < Date.parse(guardian.startsAt))
+    if (
+      guardian.state !== 'revoked' &&
+      guardian.endsAt !== null &&
+      Date.parse(guardian.endsAt) < Date.parse(guardian.startsAt)
+    )
       ctx.addIssue({ code: 'custom', path: ['endsAt'], message: 'Vigência inválida.' })
   })
 export type ProfileGuardian = Readonly<z.infer<typeof ProfileGuardianSchema>>

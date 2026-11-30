@@ -37,7 +37,7 @@
           "cwd": "packages/core",
           "passed": 10,
           "failed": 0,
-          "assertions": 55
+          "assertions": 56
         },
         {
           "kind": "independent_review",
@@ -97,9 +97,22 @@
       "dependencies": ["P1-01"],
       "requirements": ["R29", "R32", "R36", "R69", "R74", "R75", "R76", "R80", "R88", "R92"],
       "acceptance": ["T13", "T26", "T29", "T33", "T34"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": []
+      "status": "in_progress",
+      "evidence": [
+        {
+          "kind": "focused_core_pricing_tests",
+          "command": "bun test tests/family-pricing.test.ts",
+          "cwd": "packages/core",
+          "passed": 8,
+          "failed": 0,
+          "assertions": 67,
+          "scope": "Cálculo fixo, global por volume e marginal; conservação de cotação; fontes de quantidade e imutabilidade."
+        }
+      ],
+      "limitations": [
+        "Catálogo persistido, endpoints de cotação e integração do checkout ainda pendentes.",
+        "Preços permanecem hipóteses comerciais; nenhuma oferta nova ativada."
+      ]
     },
     {
       "id": "P1-05",

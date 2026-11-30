@@ -8,7 +8,8 @@
   "exports": {
     "./commerce": "./src/commerce/index.ts",
     "./identity": "./src/identity/index.ts",
-    "./identity/family": "./src/identity/family.ts",
+    "./family-identity": "./src/family-identity/index.ts",
+    "./family-commerce": "./src/family-commerce/index.ts",
     "./contracts": "./src/contracts/index.ts",
     "./access-rights": "./src/access-rights/index.ts",
     "./learning-context": "./src/learning-context/index.ts",

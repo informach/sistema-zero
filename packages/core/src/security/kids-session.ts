@@ -12,6 +12,7 @@ export type KidsSessionClaim =
 export const KIDS_IDENTITY_HEADERS = {
   context: 'x-auth-kids-context',
   authTime: 'x-auth-kids-auth-time',
+  sessionId: 'x-auth-kids-session-id',
 } as const
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

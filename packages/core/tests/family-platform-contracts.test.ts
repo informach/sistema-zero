@@ -5,10 +5,11 @@ import {
   AgeAssuranceDecisionSchema,
   FamilyAccountSchema,
   FamilyMemberSchema,
+  type LearnerIdentity,
   LearnerIdentitySchema,
   ProfileGuardianSchema,
   VerifiedActorSchema,
-} from '../src/identity/family'
+} from '../src/family-identity'
 import {
   JourneyExecutionSchema,
   LearningContextSchema,
@@ -23,12 +24,13 @@ const end = '2026-12-29T12:00:00.000Z'
 
 describe('contratos da família durável e da execução contextual', () => {
   test('custódia é exclusiva e a recuperação não inventa conta familiar', () => {
-    for (const custody of [
+    const custodyCases: readonly LearnerIdentity['custody'][] = [
       { kind: 'family_account', familyId },
       { kind: 'institutional_provisional', institutionId: familyId, registrationId: otherId },
       { kind: 'recovery_pending', recoveryCaseId: otherId },
-    ]) {
-      const input = { profileId, admission: 'pending', custody }
+    ]
+    for (const custody of custodyCases) {
+      const input: LearnerIdentity = { profileId, admission: 'pending', custody }
       expect(LearnerIdentitySchema.parse(JSON.parse(JSON.stringify(input)))).toEqual(input)
     }
     expect(
@@ -79,6 +81,7 @@ describe('contratos da família durável e da execução contextual', () => {
       state: 'active',
       permissions: ['read_progress'],
       authorityDecisionRef: familyId,
+      activationBasis: 'accepted_invitation',
       acceptedAt: start,
       startsAt: start,
       endsAt: null,
@@ -93,6 +96,13 @@ describe('contratos da família durável e da execução contextual', () => {
       ProfileGuardianSchema.safeParse({ ...guardian, permissions: ['manage_billing'] }).success,
     ).toBe(false)
     expect(ProfileGuardianSchema.safeParse({ ...guardian, acceptedAt: null }).success).toBe(false)
+    expect(
+      ProfileGuardianSchema.safeParse({
+        ...guardian,
+        activationBasis: 'preserved_legacy_owner',
+        acceptedAt: null,
+      }).success,
+    ).toBe(true)
     expect(ProfileGuardianSchema.safeParse({ ...guardian, state: 'revoked' }).success).toBe(false)
     expect(
       FamilyMemberSchema.safeParse({ ...member, permissions: ['manage_billing', 'manage_billing'] })
