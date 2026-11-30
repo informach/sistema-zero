@@ -5,7 +5,11 @@ import { resolve } from 'node:path'
 // replace the callable native idb-keyval store used by Studio and the rest of this suite.
 test('documento integral da aula: conta, conflito, migração e recuperação', async () => {
   const child = Bun.spawn(
-    [process.execPath, 'test', resolve(import.meta.dir, 'fixtures/pinta-lesson-document-draft.fixture.ts')],
+    [
+      process.execPath,
+      'test',
+      resolve(import.meta.dir, 'fixtures/pinta-lesson-document-draft.fixture.ts'),
+    ],
     { cwd: resolve(import.meta.dir, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },
   )
   const deadline = setTimeout(() => child.kill(), 15_000)
