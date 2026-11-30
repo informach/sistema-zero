@@ -53,6 +53,7 @@ export function createPintaModelAuthoringFixture() {
   }
   return {
     source,
+    bytes: (key: string) => files.get(new URL(key, base).pathname),
     close: () => server.stop(true),
     async publish(
       app: App,

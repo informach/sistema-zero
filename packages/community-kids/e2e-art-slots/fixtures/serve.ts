@@ -12,7 +12,8 @@
  *   `StudioBlockView`), falando com `/api/members/*` como o BFF repassa ao gateway.
  *
  * Os vídeos ainda são `plannedVideo`: saem do manifesto antes de importar (a publicação pede a
- * mídia pronta). O resto da aula é o do manifesto, byte a byte.
+ * mídia pronta). O conteúdo da aula é o do manifesto; a semente histórica é admitida como
+ * documento integral pela mesma API nova de autoria antes da publicação.
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -20,6 +21,7 @@ import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { isLearningManifest, manifestoParaDestino } from '@sistemazero/core/learning'
 import tailwind from '@tailwindcss/postcss'
+import { createArtSlotsStorage } from './storage'
 import {
   type ExecutionObjectiveRequest,
   judgeExecutionObservation,
@@ -37,7 +39,7 @@ type MembersEnv = {
   app: MembersApp
   courses: {
     lessons: { id: string; slug: string }[]
-    blocks: { lessonId: string }[]
+    blocks: { id: string; lessonId: string; content: { kind: string; [key: string]: unknown } }[]
   }
   entitlements: unknown
 }
@@ -66,7 +68,7 @@ const { draftRequest } = (await import(
 const { buildApp, grantLifetime, seedSampleCourse } = (await import(
   resolve(membersDir, 'tests/helpers.ts')
 )) as {
-  buildApp(options: { projectExecutor: unknown }): MembersEnv
+  buildApp(options: { projectExecutor: unknown; internalToken: string; pintaLessonSource: unknown; pintaLessonModelSource: unknown }): MembersEnv
   grantLifetime(entitlements: unknown, options: { userId: string; courseRef: string }): unknown
   seedSampleCourse(
     courses: MembersEnv['courses'],
@@ -75,7 +77,17 @@ const { buildApp, grantLifetime, seedSampleCourse } = (await import(
     audience: 'adult',
   ): { lessonIds: string[] }
 }
+const { createPintaModelAuthoringFixture } = (await import(
+  resolve(membersDir, 'tests/fixtures/pinta-model-authoring.ts')
+)) as { createPintaModelAuthoringFixture(): {
+  source: unknown
+  bytes(key: string): Uint8Array | undefined
+  publish(app: MembersApp, lessonId: string, body: { content: { kind: string; [key: string]: unknown }; draftOnly: true }, headers: Record<string, string>, blockId: string): Promise<Response>
+} }
 export const CRIANCA = '33333333-3333-3333-3333-333333333333'
+const models = createPintaModelAuthoringFixture()
+const token = 'ct03-art-slots-fixture-only'
+const storage = createArtSlotsStorage(CRIANCA, token, models.bytes)
 const ADMIN = {
   'content-type': 'application/json',
   'x-auth-user-id': '11111111-1111-1111-1111-111111111111',
@@ -160,6 +172,9 @@ async function localCheck(_url: string | URL, init?: RequestInit): Promise<Respo
 
 // ── O members, com o extra importado e publicado ───────────────────────────────────────────────
 const env = buildApp({
+  internalToken: token,
+  pintaLessonSource: storage.source,
+  pintaLessonModelSource: models.source,
   projectExecutor: createStudioRuntimeChecker({
     runtimeUrl: 'http://executor.local',
     runtimeToken: 'ensaio',
@@ -167,6 +182,7 @@ const env = buildApp({
     timeoutMs: 150_000,
   }),
 })
+const storageRoute = storage.connect(env.app)
 const slug = 'jornada-faisca-extra-2-adulto'
 const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
 const lessonId = course.lessonIds[0]
@@ -211,7 +227,14 @@ const semVideos = {
   sections: partes,
 }
 if (!isLearningManifest(semVideos)) throw new Error('Manifesto sem vídeos inválido')
-const document = manifestoParaDestino(semVideos, { courseSlug: slug, lessonSlug: 'aula-1' })
+const originalDocument = manifestoParaDestino(semVideos, { courseSlug: slug, lessonSlug: 'aula-1' })
+// Import the controls, then attach each complete model through the production authoring API.
+// The historical content fixture stays unchanged; no partial seed enters the new writer.
+const document = {
+  ...originalDocument,
+  blocks: originalDocument.blocks.map(block => block.content.kind === 'pinta'
+    ? { ...block, content: { ...block.content, initialAsset: null } } : block),
+}
 const admin = (action: string, body: unknown) =>
   env.app.handle(
     new Request(`http://localhost/members/admin/lessons/${lessonId}/${action}`, {
@@ -230,6 +253,11 @@ const applied = await admin('import-learning', {
   operationId: crypto.randomUUID(),
 })
 if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
+for (const block of originalDocument.blocks) {
+  if (block.content.kind !== 'pinta') continue
+  const attached = await models.publish(env.app, lessonId, { content: block.content, draftOnly: true }, {}, block.id)
+  if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
+}
 const draft = (await (await draftRequest(env.app, lessonId, '')).json()) as { revision: number }
 const published = await draftRequest(env.app, lessonId, '/publish', 'POST', {
   expectedRevision: draft.revision,
@@ -285,6 +313,8 @@ Bun.serve({
   idleTimeout: 180,
   async fetch(request) {
     const path = new URL(request.url).pathname
+    const stored = await storageRoute(request)
+    if (stored) return stored
     if (path === '/client.js') return new Response(js)
     if (path === '/app.css')
       return new Response(styles.css, { headers: { 'Content-Type': 'text/css' } })
