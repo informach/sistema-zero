@@ -38,10 +38,15 @@ import { ConsentPolicyService } from '../../src/application/consents/consent-pol
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ParentProfileDetailsService } from '../../src/application/guardians/parent-profile-details.service'
 import { ImpersonationSessionValidator } from '../../src/application/impersonation/impersonation-session-validator'
 import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { ReadGuardianAuthorizationService } from '../../src/application/internal/read-guardian-authorization.service'
+import { ArchiveProfileService } from '../../src/application/profiles/archive-profile.service'
+import { ListProfilesService } from '../../src/application/profiles/list-profiles.service'
+import { ListSiblingsService } from '../../src/application/profiles/list-siblings.service'
 import { SelectProfileService } from '../../src/application/profiles/select-profile.service'
+import { UpdateProfileDetailsService } from '../../src/application/profiles/update-profile.service'
 import { RefreshService } from '../../src/application/refresh/refresh.service'
 import { StudyAccessService } from '../../src/application/study-access/study-access.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
@@ -63,6 +68,7 @@ import { DrizzleFamilyIdentityBackfillRepository } from '../../src/infrastructur
 import { DrizzleGuardianAuthorizationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-authorization.repository'
 import { DrizzleGuardianInvitationRepository } from '../../src/infrastructure/persistence/drizzle/guardian-invitation.repository'
 import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/drizzle/profile.repository'
+import { DrizzleProfileAdministrationRepository } from '../../src/infrastructure/persistence/drizzle/profile-administration.repository'
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import {
   auditLogs,
@@ -77,6 +83,7 @@ import {
   guardianAuthorities,
   guardianInvitations,
   profileConsentDecisions,
+  profileDetailsOperations,
   profileGuardians,
   profiles,
   refreshTokenFamilies,
@@ -95,6 +102,8 @@ import { consentStateRoutes } from '../../src/interfaces/http/routes/consent-sta
 import { guardianAuthorizationRoutes } from '../../src/interfaces/http/routes/guardian-authorization.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 import { parentConsentsRoutes } from '../../src/interfaces/http/routes/parent-consents.routes'
+import { parentProfileDetailsRoutes } from '../../src/interfaces/http/routes/parent-profile-details.routes'
+import { resolveParentGatewaySession } from '../../src/interfaces/http/routes/parent-session'
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -215,6 +224,498 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     if (!family) throw new Error('Família não preservada.')
     return { principalId, profileId, family }
   }
+
+  test('ponte legada de cadastro não permite ao comprador editar perfil com guarda explícita', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      service = new UpdateProfileDetailsService(
+        new DrizzleProfileRepository(current().db),
+        () => now,
+      )
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    expect(
+      await rejectionOf(() =>
+        service.execute({
+          accountUserId: home.principalId,
+          profileId: home.profileId,
+          name: 'Nome modificado',
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]?.name,
+    ).toBe('Criança Teste')
+    expect(
+      await repository.authorizeGuardian(guest.userId, home.profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('ponte legada de cadastro não permite ao comprador arquivar perfil com guarda explícita', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId),
+      service = new ArchiveProfileService(new DrizzleProfileRepository(current().db), () => now)
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    expect(
+      await rejectionOf(() =>
+        service.execute({ accountUserId: home.principalId, profileId: home.profileId }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.status,
+    ).toBe('active')
+    expect(
+      await repository.authorizeGuardian(guest.userId, home.profileId, 'read_progress', now, true),
+    ).not.toBeNull()
+  })
+
+  test('ponte legada de cadastro não devolve dados privados nem irmãos de perfis canônicos', async () => {
+    const home = await household(),
+      ownLegacy = await legacyProfile(home.principalId),
+      children = new DrizzleProfileRepository(current().db),
+      directory = new ListProfilesService(children),
+      siblings = new ListSiblingsService(children)
+    expect(
+      (await directory.execute(home.principalId, { includePending: true })).profiles.map(
+        (p) => p.id,
+      ),
+    ).toEqual([ownLegacy])
+    expect(await siblings.execute(home.principalId, home.profileId)).toEqual({ siblings: [] })
+    expect(await siblings.execute(home.principalId, ownLegacy)).toEqual({ siblings: [] })
+    // Nem zerar a custódia faz uma guarda anterior voltar ao proprietário financeiro.
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: null, familyId: null })
+      .where(eq(profiles.id, home.profileId))
+    expect(
+      (await directory.execute(home.principalId, { includePending: true })).profiles.map(
+        (p) => p.id,
+      ),
+    ).toEqual([ownLegacy])
+    expect(
+      await rejectionOf(() =>
+        new UpdateProfileDetailsService(children, () => now).execute({
+          accountUserId: home.principalId,
+          profileId: home.profileId,
+          name: 'Nome divergente',
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() =>
+        new ArchiveProfileService(children, () => now).execute({
+          accountUserId: home.principalId,
+          profileId: home.profileId,
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+  })
+
+  test('cadastro parental preserva os quatro leitores internos do repositório após extrair o mapper', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      children = new DrizzleProfileRepository(current().db)
+    expect((await children.listForParent(userId)).map((p) => p.id)).toEqual([profileId])
+    expect((await children.listActiveByAccount(userId)).map((p) => p.id)).toEqual([profileId])
+    expect((await children.listByIds([profileId])).map((p) => p.id)).toEqual([profileId])
+    expect((await children.listActiveByIds([profileId])).map((p) => p.id)).toEqual([profileId])
+  })
+
+  function detailsService(db = current().db, clock: () => Date = () => now) {
+    return new ParentProfileDetailsService(
+      new DrizzleProfileAdministrationRepository(db, randomUUID, clock),
+    )
+  }
+
+  function editCommand(name = 'Nome atualizado') {
+    return {
+      requestId: randomUUID(),
+      expectedDetailsVersion: 1,
+      expectedGuardianVersion: 1,
+      changes: { name },
+    }
+  }
+
+  test('cadastro parental usa o principal atual do perfil, sem exigir que seja o comprador', async () => {
+    const home = await household(),
+      successor = await newUser(),
+      assessor = await newUser(),
+      authorityId = randomUUID()
+    await current().db.update(users).set({ role: 'admin' }).where(eq(users.id, assessor))
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now })
+      .where(
+        and(
+          eq(profileGuardians.profileId, home.profileId),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    await current().db.insert(guardianAuthorities).values({
+      id: authorityId,
+      profileId: home.profileId,
+      userId: successor,
+      method: 'manual_review',
+      purpose: 'profile_guardianship',
+      state: 'confirmed',
+      policyVersion: 'manual-test-v1',
+      verifiedBy: assessor,
+      evidenceRef: randomUUID(),
+      assessedAt: now,
+    })
+    await current()
+      .db.insert(profileGuardians)
+      .values({
+        profileId: home.profileId,
+        userId: successor,
+        role: 'principal',
+        state: 'active',
+        permissions: ['organize_activities', 'read_progress'],
+        authorityDecisionRef: authorityId,
+        activationBasis: 'verified_transfer',
+        startsAt: now,
+      })
+    const service = detailsService(),
+      before = await service.read(actor(successor), home.profileId)
+    expect(before).toMatchObject({
+      fullName: 'Criança Teste',
+      detailsVersion: 1,
+      guardianAuthorizationVersion: 1,
+    })
+    const legacyName = 'Nome histórico extenso '.repeat(6)
+    await current()
+      .db.update(profiles)
+      .set({ name: legacyName })
+      .where(eq(profiles.id, home.profileId))
+    expect((await service.read(actor(successor), home.profileId)).fullName).toBe(legacyName)
+    const command = {
+      ...editCommand(),
+      changes: { name: 'Cadastro corrigido', birthDate: '2017-02-12' },
+    }
+    expect(await service.edit(actor(successor), home.profileId, command)).toEqual({
+      requestId: command.requestId,
+      profileId: home.profileId,
+      detailsVersion: 2,
+    })
+    const after = await service.read(actor(successor), home.profileId)
+    expect(after).toMatchObject({
+      fullName: 'Cadastro corrigido',
+      birthDate: '2017-02-12',
+      detailsVersion: 2,
+    })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.accountUserId,
+    ).toBe(home.principalId)
+    expect(
+      await rejectionOf(() => service.read(actor(home.principalId), home.profileId)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() => service.edit(actor(home.principalId), home.profileId, editCommand())),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+  })
+
+  test('cadastro parental não delega nome e nascimento ao acompanhante nem aceita suporte', async () => {
+    const home = await household(),
+      guest = await companion(home.profileId, [
+        'organize_activities',
+        'manage_consents',
+        'read_progress',
+      ]),
+      service = detailsService()
+    expect(
+      await rejectionOf(() => service.read(actor(guest.userId), home.profileId)),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() => service.edit(actor(guest.userId), home.profileId, editCommand())),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    expect(
+      await rejectionOf(() =>
+        service.edit(
+          { ...actor(home.principalId), supportCaseId: randomUUID() },
+          home.profileId,
+          editCommand(),
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const forbiddenCommand = {
+      ...editCommand(),
+      changes: { name: 'Nome seguro', voiceInputEnabled: true },
+    }
+    expect(
+      await rejectionOf(() =>
+        service.edit(actor(home.principalId), home.profileId, forbiddenCommand),
+      ),
+    ).toBeInstanceOf(z.ZodError)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.voiceInputEnabled,
+    ).toBe(false)
+  })
+
+  test('cadastro parental repete recibo sem duplicar efeito e conflita ao reutilizar pedido', async () => {
+    const home = await household(),
+      service = detailsService(),
+      command = editCommand()
+    const first = await service.edit(actor(home.principalId), home.profileId, command)
+    expect(await service.edit(actor(home.principalId), home.profileId, command)).toEqual(first)
+    expect(
+      await rejectionOf(() =>
+        service.edit(actor(home.principalId), home.profileId, {
+          ...command,
+          changes: { name: 'Outro cadastro' },
+        }),
+      ),
+    ).toMatchObject({ code: 'PROFILE_DETAILS_REQUEST_CONFLICT' })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toHaveLength(1)
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toHaveLength(1)
+    expect((await service.read(actor(home.principalId), home.profileId)).detailsVersion).toBe(2)
+  })
+
+  test('cadastro parental serializa duas edições e exige versão atual da autorização', async () => {
+    const home = await household(),
+      service = detailsService(),
+      a = editCommand('Primeiro cadastro'),
+      b = editCommand('Segundo cadastro')
+    const results = await Promise.allSettled([
+      service.edit(actor(home.principalId), home.profileId, a),
+      service.edit(actor(home.principalId), home.profileId, b),
+    ])
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    const failed = results.find((result) => result.status === 'rejected')
+    expect(failed?.status === 'rejected' ? failed.reason : null).toMatchObject({
+      code: 'PROFILE_DETAILS_VERSION_CONFLICT',
+    })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.profileId, home.profileId)),
+    ).toHaveLength(1)
+    expect(
+      await rejectionOf(() =>
+        service.edit(actor(home.principalId), home.profileId, {
+          ...editCommand(),
+          expectedDetailsVersion: 2,
+          expectedGuardianVersion: 2,
+        }),
+      ),
+    ).toMatchObject({ code: 'GUARDIAN_VERSION_CONFLICT' })
+  })
+
+  test('cadastro parental revalida SID e recência, inclusive no retry', async () => {
+    const home = await household(),
+      service = detailsService(),
+      command = editCommand(),
+      parent = actor(home.principalId)
+    await service.edit(parent, home.profileId, command)
+    await closeParentSession(parent)
+    expect(await rejectionOf(() => service.read(parent, home.profileId))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+    expect(await rejectionOf(() => service.edit(parent, home.profileId, command))).toBeInstanceOf(
+      UnauthorizedError,
+    )
+    const stale = await parentSession(home.principalId, Math.floor(now.getTime() / 1000) - 901)
+    expect(
+      await rejectionOf(() =>
+        service.edit({ ...parent, sessionId: stale.sessionId }, home.profileId, command),
+      ),
+    ).toMatchObject({ code: 'PARENT_REAUTH_REQUIRED' })
+    const fresh = await parentSession(home.principalId)
+    expect(
+      await service.edit({ ...parent, sessionId: fresh.sessionId }, home.profileId, command),
+    ).toMatchObject({ detailsVersion: 2 })
+  })
+
+  test.each([
+    'proof',
+    'guardian',
+    'session',
+    'window',
+  ] as const)('cadastro parental faz rollback da versão, recibo e auditoria por expiração de %s', async (kind) => {
+    const home = await household(),
+      parent = actor(home.principalId),
+      deadline = new Date(now.getTime() + 500),
+      command = editCommand()
+    if (kind === 'proof') {
+      const [guard] = await current()
+        .db.select()
+        .from(profileGuardians)
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+      if (!guard) throw new Error('Guarda ausente.')
+      await current()
+        .db.update(guardianAuthorities)
+        .set({ expiresAt: deadline })
+        .where(eq(guardianAuthorities.id, guard.authorityDecisionRef))
+    }
+    if (kind === 'guardian')
+      await current()
+        .db.update(profileGuardians)
+        .set({ endsAt: deadline })
+        .where(
+          and(
+            eq(profileGuardians.profileId, home.profileId),
+            eq(profileGuardians.userId, home.principalId),
+          ),
+        )
+    if (kind === 'session')
+      await current()
+        .db.update(refreshTokenFamilies)
+        .set({ expiresAt: deadline })
+        .where(eq(refreshTokenFamilies.id, parent.sessionId))
+    let completed = false
+    const observedDb = observedDatabase((query) => {
+        if (query.startsWith('insert into "auth"."audit_logs"')) completed = true
+      }),
+      service = detailsService(observedDb, () =>
+        completed ? new Date(now.getTime() + (kind === 'window' ? 2001 : 700)) : now,
+      )
+    expect(await rejectionOf(() => service.edit(parent, home.profileId, command))).toMatchObject({
+      code: 'FAMILY_AUTHORITY_UNAVAILABLE',
+    })
+    expect(completed).toBe(true)
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0],
+    ).toMatchObject({ name: 'Criança Teste', detailsVersion: 1 })
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toEqual([])
+  })
+
+  test('cadastro parental aplica validação real do agregado sem deixar recibo parcial', async () => {
+    const home = await household(),
+      service = detailsService()
+    for (const changes of [{ birthDate: '2030-01-01' }, { avatarUrl: 'javascript:alert(1)' }]) {
+      const command = { ...editCommand(), changes }
+      expect(
+        await rejectionOf(() => service.edit(actor(home.principalId), home.profileId, command)),
+      ).toMatchObject({ code: 'VALIDATION_ERROR' })
+      expect(
+        await current()
+          .db.select()
+          .from(profileDetailsOperations)
+          .where(eq(profileDetailsOperations.requestId, command.requestId)),
+      ).toEqual([])
+    }
+    expect((await service.read(actor(home.principalId), home.profileId)).detailsVersion).toBe(1)
+  })
+
+  test('API de cadastro parental exige sessão atual e só grava campos do cadastro', async () => {
+    const home = await household(),
+      parent = await parentSession(home.principalId),
+      logger = createLogger({ level: 'error' }),
+      app = new Elysia()
+        .onError({ as: 'global' }, ({ code, error, set }) => {
+          const result = buildErrorResponse({ code, error, logger })
+          set.status = result.status
+          return result.body
+        })
+        .use(
+          parentProfileDetailsRoutes({
+            service: new GuardianService(repository, () => now),
+            details: detailsService(),
+            internalToken: 'family-http-test-internal-token',
+          }),
+        ),
+      path = `http://localhost/auth/parents/profiles/${home.profileId}/details`
+    expect((await app.handle(new Request(path))).status).toBe(401)
+    expect(
+      await rejectionOf(() =>
+        resolveParentGatewaySession(parent.headers, {
+          service: new GuardianService(repository, () => now),
+          internalToken: undefined,
+        }),
+      ),
+    ).toBeInstanceOf(UnauthorizedError)
+    const read = await app.handle(new Request(path, { headers: parent.headers }))
+    expect(read.status).toBe(200)
+    expect(read.headers.get('cache-control')).toBe('private, no-store')
+    expect(await read.json()).toMatchObject({ fullName: 'Criança Teste', detailsVersion: 1 })
+    const command = editCommand()
+    for (const changes of [
+      {},
+      { name: '   ' },
+      { birthDate: '2020-02-31' },
+      { name: 'Nome seguro', voiceInputEnabled: true },
+      { name: 'Nome seguro', publicProfileEnabled: true },
+    ]) {
+      const invalid = await app.handle(
+        new Request(path, {
+          method: 'PATCH',
+          headers: parent.headers,
+          body: JSON.stringify({ ...command, changes }),
+        }),
+      )
+      expect(invalid.status).toBe(400)
+    }
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.detailsVersion,
+    ).toBe(1)
+    expect(
+      await current()
+        .db.select()
+        .from(profileDetailsOperations)
+        .where(eq(profileDetailsOperations.requestId, command.requestId)),
+    ).toEqual([])
+    expect(
+      await current().db.select().from(auditLogs).where(eq(auditLogs.requestId, command.requestId)),
+    ).toEqual([])
+    const saved = await app.handle(
+      new Request(path, {
+        method: 'PATCH',
+        headers: parent.headers,
+        body: JSON.stringify({
+          ...command,
+          changes: command.changes,
+        }),
+      }),
+    )
+    expect(saved.status).toBe(200)
+    expect(await saved.json()).toMatchObject({ detailsVersion: 2 })
+    const [profile] = await current()
+      .db.select()
+      .from(profiles)
+      .where(eq(profiles.id, home.profileId))
+    expect(profile).toMatchObject({ voiceInputEnabled: false, publicProfileEnabled: false })
+    await closeParentSession({ ...actor(home.principalId), sessionId: parent.sessionId })
+    expect((await app.handle(new Request(path, { headers: parent.headers }))).status).toBe(401)
+  })
 
   async function publicStudyServices(userId: string) {
     const studies = new DrizzleStudyAccessRepository(current().db)

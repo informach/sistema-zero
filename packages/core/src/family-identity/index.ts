@@ -237,3 +237,48 @@ export const GuardianAuthorizationDecisionSchema = z
   })
   .readonly()
 export type GuardianAuthorizationDecision = z.infer<typeof GuardianAuthorizationDecisionSchema>
+
+/** Cadastro privado: consentimentos e direitos de acesso têm seus próprios comandos. */
+export const ParentProfileDetailsChangesSchema = z
+  .strictObject({
+    name: z.string().trim().min(3).max(60).optional(),
+    publicNickname: z.string().trim().min(2).max(40).optional(),
+    birthDate: z.iso.date().optional(),
+    avatarUrl: z.string().trim().max(4_000).nullable().optional(),
+    whatsapp: z.string().trim().max(60).nullable().optional(),
+  })
+  .refine((changes) => Object.values(changes).some((value) => value !== undefined), {
+    message: 'Informe o que deseja alterar.',
+  })
+export const EditParentProfileDetailsCommandSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    expectedDetailsVersion: VersionSchema,
+    expectedGuardianVersion: VersionSchema,
+    changes: ParentProfileDetailsChangesSchema,
+  })
+  .readonly()
+export type EditParentProfileDetailsCommand = z.infer<typeof EditParentProfileDetailsCommandSchema>
+export const ParentProfileDetailsSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    detailsVersion: VersionSchema,
+    guardianAuthorizationVersion: VersionSchema,
+    // Leitura conserva nomes legados; a régua de uma nova edição está em changes.
+    fullName: z.string().min(1),
+    publicNickname: z.string().nullable(),
+    birthDate: z.iso.date().nullable(),
+    avatarUrl: z.string().nullable(),
+    whatsapp: z.string().nullable(),
+    identityConfirmed: z.boolean(),
+  })
+  .readonly()
+export type ParentProfileDetails = z.infer<typeof ParentProfileDetailsSchema>
+export const ParentProfileDetailsReceiptSchema = z
+  .strictObject({
+    requestId: IdentityUuidSchema,
+    profileId: IdentityUuidSchema,
+    detailsVersion: VersionSchema,
+  })
+  .readonly()
+export type ParentProfileDetailsReceipt = z.infer<typeof ParentProfileDetailsReceiptSchema>

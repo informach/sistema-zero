@@ -24,6 +24,20 @@ export class ProfileCreationConflictError extends DomainError {
   }
 }
 
+export class ProfileDetailsVersionConflictError extends DomainError {
+  readonly code = 'PROFILE_DETAILS_VERSION_CONFLICT'
+  constructor() {
+    super('O cadastro foi alterado. Atualize a página antes de salvar novamente.')
+  }
+}
+
+export class ProfileDetailsRequestConflictError extends DomainError {
+  readonly code = 'PROFILE_DETAILS_REQUEST_CONFLICT'
+  constructor() {
+    super('Esta tentativa de edição já foi usada com outros dados.')
+  }
+}
+
 /**
  * A equipe de suporte tentou LIGAR a fala da criança: só os responsáveis consentem. → 403.
  * Guarda do agregado (defesa em profundidade): a régua da aplicação já recusa antes, com

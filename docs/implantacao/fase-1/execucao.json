@@ -357,6 +357,24 @@
           "review": ".compozy/tasks/fase1-familias/reviews-007",
           "runbook": "docs/implantacao/fase-1/leitores-parentais.md",
           "qualification": "Sem fallback do proprietário em me/select/refresh genéricos após custódia ou histórico. Diretório parental exige SID e conserva todos os prazos até nomes/cursor. SQL RED0/3 e0/1 seguido de GREEN; revisão independente confirmou callers Kids usam Study e lista financeira/layout não mudam. Nenhuma nova rota montada, sem DDL; comandos atuais com SID até o commit e integração da UX ainda abertos. Tipos/SQL remotos deste bloco e rollout pendentes; não encerra P1-02 ou autorização global dos consumidores."
+        },
+        {
+          "kind": "private_profile_administration_and_legacy_fence",
+          "migration": "0039_cheerful_rocket_raccoon",
+          "authSqlPassed": 169,
+          "authSqlAssertions": 752,
+          "httpPassed": 59,
+          "httpAssertions": 240,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 151,
+          "unitPassed": 10,
+          "unitAssertions": 25,
+          "failed": 0,
+          "review": ".compozy/tasks/fase1-familias/reviews-008",
+          "runbook": "docs/implantacao/fase-1/cadastro-parental.md",
+          "qualification": "Principal atual administra sem ser comprador. SID/recência/guarda e versões no efeito; recibo idempotente, CAS e rollback integral. Leitores internos preservados; propriedade antiga não edita, arquiva ou descobre perfis canônicos. Core Standard Schema na borda; token interno obrigatório. Dois achados independentes corrigidos, RED/GREEN e rechecagem. Migração gerada, safety/check aprovados. Preparação aditiva sem registrar nova rota, ativar família ou mudar UI. Tipos/SQL remotos do SHA novo e implantação pendentes. Arquivamento canônico, autoedição Study, BFF/UX, admissão, aferição e remoção adultaV2 ainda abertos.",
+          "admissionRegressionPassed": 20,
+          "admissionRegressionAssertions": 86
         }
       ],
       "limitations": [
