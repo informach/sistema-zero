@@ -109,6 +109,13 @@ export const studioHostingIntervals = members.table(
     ),
     index('studio_hosting_interval_account_idx').on(t.accountId),
     index('studio_hosting_interval_source_idx').on(t.sourceKind, t.sourceId, t.sourceVersion),
+    index('studio_hosting_interval_snapshot_idx').on(
+      t.profileId,
+      t.accountId,
+      t.sourceKind,
+      t.sourceId,
+      t.sourceVersion,
+    ),
   ],
 )
 

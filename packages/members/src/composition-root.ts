@@ -266,6 +266,7 @@ import { studioAiVaultConfig } from './infrastructure/security/studio-ai-vault-c
 import { parsePublicationSource } from './interfaces/http/course-publication-source.dtos'
 import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
 import { createServer } from './interfaces/http/server'
+import { createStudioHostingPolicy } from './studio-hosting-composition'
 
 export interface Application {
   logger: Logger
@@ -660,6 +661,7 @@ export async function createApplication(env: Env): Promise<Application> {
           logger,
         })
       : null
+  const hostingPolicy = createStudioHostingPolicy({ db, env, clock })
   const parentReportSender =
     authGateway && env.GATEWAY_URL && env.MEMBERS_HMAC_SECRET
       ? new SendParentReportsService(
@@ -1681,6 +1683,7 @@ export async function createApplication(env: Env): Promise<Application> {
       zappyHistory: zappy,
     },
     internal: {
+      hostingPolicy,
       authGateway: authGateway ?? undefined,
       purgeUserData,
       accessCheck,

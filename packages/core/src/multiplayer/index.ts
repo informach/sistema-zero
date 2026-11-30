@@ -18,6 +18,15 @@ export {
 export { inspectExtensionRoles, isMultiplayerEngineId, validateComposition } from './composition'
 export type { MultiplayerErrorAudience, MultiplayerErrorCode } from './errors'
 export { MULTIPLAYER_ERRORS, multiplayerErrorView } from './errors'
+export type { ExecutionDecision, HostingPolicyInput, RightsInterval } from './hosting-policy'
+export {
+  addCalendarMonths,
+  HOSTING_POLICY_VERSION,
+  mergeRightsIntervals,
+  RightsIntervalSchema,
+  resolveHostingPolicy,
+  resolveHostingRights,
+} from './hosting-policy'
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
 export type {
   PublicationBinding,
@@ -30,6 +39,8 @@ export {
   PublicationSpaceSchema,
   studioPublicationOwnerMaterial,
 } from './publication-binding'
+export type { PublicationExecution } from './publication-execution'
+export { PublicationExecutionSchema, readPublicationExecution } from './publication-execution'
 export type {
   StudioPublicationProvenance,
   StudioPublicationProvenanceReply,

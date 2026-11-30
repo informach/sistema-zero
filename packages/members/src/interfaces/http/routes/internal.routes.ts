@@ -3,6 +3,7 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import type { PurgeUserDataService } from '../../../application/admin/purge-user-data/purge-user-data.service'
 import type { GetShowcasePayloadService } from '../../../application/get-showcase-payload/get-showcase-payload.service'
 import type { GetProfileAllowanceService } from '../../../application/profile-allowance/get-profile-allowance.service'
+import type { HostingPolicyService } from '../../../application/studio/hosting-policy.service'
 import type { ValidateCertificateService } from '../../../application/validate-certificate/validate-certificate.service'
 import type { AuthGateway } from '../../../domain/ports/auth-gateway.port'
 import { assertInternalCaller } from '../auth'
@@ -13,8 +14,10 @@ import {
   ProfileAllowanceQuery,
   ShowcaseEligibilityQuery,
 } from '../dtos'
+import { studioHostingRoutes } from './studio-hosting.routes'
 
 export interface InternalRoutesDeps {
+  hostingPolicy?: HostingPolicyService
   authGateway?: AuthGateway
   accessCheck: AccessCheckService
   /** Teto de perfis (kids) da conta — consumido pelo `auth` ao criar perfil. */
@@ -41,6 +44,7 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       .onTransform(({ headers }) =>
         assertInternalCaller(headers['x-internal-token'], deps.internalToken),
       )
+      .use(studioHostingRoutes(deps))
       .post(
         '/public-profile-identities',
         async ({ body, set }) => {

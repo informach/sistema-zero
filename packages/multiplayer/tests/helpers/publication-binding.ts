@@ -74,6 +74,15 @@ export async function createPublicationBindingRig() {
       runtime,
       services,
       authorities,
+      hostingConfig: {
+        AUTH_BASE_URL: authNode.url,
+        AUTH_INTERNAL_TOKEN: authNode.token,
+        AUTH_REQUEST_TIMEOUT_MS: 8000,
+        HUB_BASE_URL: hubNode.url,
+        GATEWAY_HMAC_SECRET: hubNode.secret,
+        STUDIO_PRO_RUNTIME_URL: runtime.url,
+        STUDIO_PRO_RUNTIME_TOKEN: runtime.token,
+      },
       dispose,
       async publishOwnedFixture() {
         const publication = await hub.publishFixture()
