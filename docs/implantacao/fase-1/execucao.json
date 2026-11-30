@@ -308,6 +308,18 @@
           "regressionRed": "0pass/1fail: dois sucessos para o mesmo pedido",
           "regressionGreen": "18pass/0fail/65asserts",
           "scope": "Um pedido não pode consumir duas cotações distintas, inclusive concorrentemente."
+        },
+        {
+          "kind": "github_sql_seven_services",
+          "sha": "fc1a378bb10a6b876b97dd784954b040b26d23a1",
+          "runId": 46348562311,
+          "result": "success",
+          "services": 7,
+          "scope": "Bateria SQL antecipada, inclusive Catalog; não substitui CI global nem prova de produto."
+        },
+        {
+          "kind": "typed_clock_test_latches",
+          "scope": "CI apontou inferência ()=>never nas barreiras; anotação explícita ()=>void, sem casts ou alteração da lógica. Regressão focada SQL1pass/4asserts."
         }
       ],
       "limitations": [

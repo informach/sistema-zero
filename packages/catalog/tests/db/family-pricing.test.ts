@@ -691,10 +691,10 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     const item = await active()
     const selected = selection(item.offerId)
     const quote = await repository.quote(selected, now)
-    let released = () => {
+    let released: () => void = () => {
       throw new Error('Barreira ainda não preparada.')
     }
-    let ready = () => {
+    let ready: () => void = () => {
       throw new Error('Barreira ainda não preparada.')
     }
     const release = new Promise<void>((resolve) => {
