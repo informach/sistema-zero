@@ -731,7 +731,10 @@ export function assertBlockCoherent(
       )
     // A legacy seed cannot carry its other drawings. A verified complete model carries
     // the entire dependency closure and uses the same regional target admission as the player.
-    if (pintaAssetKindOf(content) === 'tilemap' && !PintaLessonModelSchema.safeParse(content.initialAsset).success)
+    if (
+      pintaAssetKindOf(content) === 'tilemap' &&
+      !PintaLessonModelSchema.safeParse(content.initialAsset).success
+    )
       throw new InvalidContentCommandError(
         'Um mapa não vira imagem do jogo sozinho. Use a vaga de arte num personagem, num cenário ou em peças.',
       )

@@ -14,10 +14,10 @@ import {
   pintaAssetFromWire,
   pintaAssetToWire,
 } from '@sistemazero/pinta/assets'
-import { publishBlock } from '../draft-authoring-helpers'
-import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
+import { publishBlock } from '../draft-authoring-helpers'
 import type { InMemoryCourseRepository } from '../fakes/in-memory'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 const USER = '33333333-3333-3333-3333-333333333333'
@@ -394,8 +394,12 @@ describe('bloco Pinta — cadeia entre aulas (carryover)', () => {
 
 describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
   let models: ReturnType<typeof createPintaModelAuthoringFixture>
-  beforeAll(() => { models = createPintaModelAuthoringFixture() })
-  afterAll(() => { models.close() })
+  beforeAll(() => {
+    models = createPintaModelAuthoringFixture()
+  })
+  afterAll(() => {
+    models.close()
+  })
   const authoringApp = () => buildApp({ pintaLessonModelSource: models.source })
   const enviarAdmin = (app: App, path: string, method: string, body: unknown) =>
     app.handle(
@@ -464,8 +468,12 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
         tiles: Array.from({ length: count }, () => ({ ...tile, data: tile.data.slice() })),
         solid: Array.from({ length: count }, () => false),
       })
-    expect(() => canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(64) })).not.toThrow()
-    expect(() => canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(65) })).toThrow('limites')
+    expect(() =>
+      canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(64) }),
+    ).not.toThrow()
+    expect(() =>
+      canonicalizeBlockContent({ kind: 'pinta', initialAsset: initialAsset(65) }),
+    ).toThrow('limites')
   })
 
   test('leitura histórica conserva os limites de colunas, linhas e camadas do formato legado', () => {
@@ -490,7 +498,9 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
         rows: rows!,
         layers: [{ ...tileLayer, cells: new Int16Array(cols! * rows!).fill(-1) }],
       }
-      expect(() => canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) })).not.toThrow()
+      expect(() =>
+        canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) }),
+      ).not.toThrow()
     }
     const invalid = [
       {
@@ -511,7 +521,9 @@ describe('bloco Pinta — autoria da cadeia (o tipo é load-bearing)', () => {
       },
     ]
     for (const map of invalid) {
-      expect(() => canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) })).toThrow('limites')
+      expect(() =>
+        canonicalizeBlockContent({ kind: 'pinta', initialAsset: pintaAssetToWire(map) }),
+      ).toThrow('limites')
     }
   })
 

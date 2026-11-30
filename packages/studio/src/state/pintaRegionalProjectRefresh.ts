@@ -16,10 +16,7 @@ import {
 } from './persistence'
 import { projectPersistence } from './projectOperations'
 import { advanceLocalRevision, readLocalRevision } from './projectStorageRevision'
-import {
-  isRegionalProjectScope,
-  type ProjectStorageScope,
-} from './projectStorageRuntime'
+import { isRegionalProjectScope, type ProjectStorageScope } from './projectStorageRuntime'
 import { loadSanitizedProjectById, type ProjectStoreApi } from './projectStore'
 
 export { privateRegionalProjectScope } from './projectStorageRuntime'
@@ -42,10 +39,21 @@ async function runsRegionalMaterial(
       import('../runtime/python/pintaScenesContract'),
     ])
     try {
-      return isPythonPintaScenesCanvas(pythonCanvasExtension(open ? open.installedExtensions : Array.isArray(installedExtensions) ? installedExtensions : []))
-    } catch { return false }
+      return isPythonPintaScenesCanvas(
+        pythonCanvasExtension(
+          open
+            ? open.installedExtensions
+            : Array.isArray(installedExtensions)
+              ? installedExtensions
+              : [],
+        ),
+      )
+    } catch {
+      return false
+    }
   }
-  if (environment.programmingLanguage !== 'javascript' || (open && isPythonProject(open))) return false
+  if (environment.programmingLanguage !== 'javascript' || (open && isPythonProject(open)))
+    return false
   const engine = regionalJavaScriptEngine(open ? open.installedExtensions : installedExtensions)
   if (!engine) return false
   if ((open ? open.kind : environment.kind) !== 'pro') return true
@@ -150,9 +158,12 @@ export async function refreshPrivateRegionalProjectAsset(options: {
       : sanitizeProjectAssets(next, { regionalMaterials: admitted })
   assertProjectContentPreserved({ assets: next }, { assets: materials })
   if (environment.programmingLanguage === 'python') {
-    const complete = open ?? await loadSanitizedProjectById(projectId, scope)
+    const complete = open ?? (await loadSanitizedProjectById(projectId, scope))
     if (!complete || !isPythonProject(complete)) return 'kept'
-    await preparePintaProjectForTarget({ ...complete, assets: materials }, { namespace: scope.namespace, signal })
+    await preparePintaProjectForTarget(
+      { ...complete, assets: materials },
+      { namespace: scope.namespace, signal },
+    )
   }
   const version =
     open && advanceLocalRevision(open, { ...open, assets: materials, updatedAt: Date.now() })

@@ -7,6 +7,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { createAsset, createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import { assertBlockCoherent, canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
 import {
   changeDraft,
   draftRequest,
@@ -14,13 +15,16 @@ import {
   publishDraft,
   readDraft,
 } from '../draft-authoring-helpers'
-import { buildApp } from '../helpers'
 import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
-import { canonicalizeBlockContent } from '../../src/application/content-admin/content-admin.service'
+import { buildApp } from '../helpers'
 
 let models: ReturnType<typeof createPintaModelAuthoringFixture>
-beforeAll(() => { models = createPintaModelAuthoringFixture() })
-afterAll(() => { models.close() })
+beforeAll(() => {
+  models = createPintaModelAuthoringFixture()
+})
+afterAll(() => {
+  models.close()
+})
 const authoringApp = () => buildApp({ pintaLessonModelSource: models.source })
 
 type App = ReturnType<typeof buildApp>['app']
@@ -172,7 +176,14 @@ describe('vaga de arte no curso: a autoria recusa ao publicar', () => {
       })
 
     await add(estudio([{ name: 'minha-chave', mode: 'add' }]))
-    expect((await models.publish(app, lessonId, { content: pinta({ name: 'minha-chave' }), draftOnly: true })).status).toBe(200)
+    expect(
+      (
+        await models.publish(app, lessonId, {
+          content: pinta({ name: 'minha-chave' }),
+          draftOnly: true,
+        })
+      ).status,
+    ).toBe(200)
     await conflito(await publishDraft(app, lessonId))
   })
 
@@ -323,9 +334,19 @@ describe('vaga de arte: review de 29/10/2026', () => {
 
   test('vaga no mapa legado isolado continua recusada; modelo integral leva as peças e pode ser publicado', async () => {
     const sheet = createAsset({ kind: 'tileset', name: 'pecas', tileSize: 16 })
-    const map = createAsset({ kind: 'tilemap', name: 'mapa', tilesetId: sheet.id, cols: 4, rows: 4 })
-    const content = { kind: 'pinta', initialAsset: pintaAssetToWire(map), artSlot: { name: 'meu-mapa' } }
-    expect(() => canonicalizeBlockContent(content)).toThrow('Um mapa não vira imagem do jogo')
+    const map = createAsset({
+      kind: 'tilemap',
+      name: 'mapa',
+      tilesetId: sheet.id,
+      cols: 4,
+      rows: 4,
+    })
+    const content = {
+      kind: 'pinta',
+      initialAsset: pintaAssetToWire(map),
+      artSlot: { name: 'meu-mapa' },
+    }
+    expect(() => assertBlockCoherent(canonicalizeBlockContent(content))).toThrow('Um mapa não vira imagem do jogo')
     const { app } = authoringApp()
     const { aulas } = await curso(app)
     const response = await models.publish(app, aulas[0].id, { content, nativeAssets: [sheet, map] })
