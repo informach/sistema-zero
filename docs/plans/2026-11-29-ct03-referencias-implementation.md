@@ -1,0 +1,45 @@
+# CT03 — referências imutáveis na autoria, entrega e retomada
+
+Continuação do desenho CT03 e do host completo. Esta etapa ainda não está implementada ou ativada. Toda instalação, teste, tipo, compilação e prova em navegador roda no GitHub. Preservar as campanhas e as abas originais.
+
+## Contrato e mecanismo existente
+
+A rota de entrega continua com pedidos pequenos. O documento inteiro usa o envelope pinta-lesson, os codecs nativos e o teto existente de 32 MiB mais o cabeçalho limitado. Não transportar os pixels no JSONB nem aumentar o limite de 2 MiB do HTTP.
+
+GalleryDeliveryService já tem reserva de geração, cópia, reautorização e retenção transacional. A tabela gallery_copy_attempts guarda um snapshot JSONB tipado, sem restrição SQL de formato; o worker de limpeza usa requestId e generation no prefixo. Generalizar esse contrato para cópias duráveis de aula, com uma união fechada de snapshot de galeria e de documento Pinta. A atividade de desenho continua sendo um bloco de desenho: não preencher gallery nem fingir uma seleção da galeria pessoal.
+
+O snapshot pequeno contém requestId, copyGeneration, revisão de conteúdo do bloco e a referência da criação lesson-pinta (bloco, revisão, capacidade e chave da cópia privada). Esses campos são construídos pelo servidor. O commit lê a cópia real, confere raiz, tipo, tamanho e dependências e calcula sua impressão; não aceita esses metadados como prova enviada pelo cliente. A geração aceita permanece imutável e não recebe outra cópia após o commit. O cliente fornece somente IDs/revisões do pedido e o recado. A criação origem deve pertencer à mesma conta, perfil, público e bloco, estar confirmada e corresponder à revisão escolhida.
+
+## 1. Validar a cópia real
+
+- [ ] Criar o contrato puro em core/learning e suas provas de JSON pequeno, versão futura, IDs/revisões inválidos e chaves fora do prefixo.
+- [ ] Criar o leitor de documento Pinta no Members usando a política já existente em StudioGallerySourceService: origem configurada, URL privada assinada pelo BFF, caminho exato autorizado pelo plano, sem redirecionamento, orçamento de bytes comprimidos e descomprimidos e cancelamento.
+- [ ] Validar os bytes da cópia pelo readPintaLessonDocument e calcular a impressão do conteúdo completo. Um formatVersion declarado no índice não substitui essa leitura.
+- [ ] Provar cópia trocada, hash incompatível, arquivo cortado, dependência ausente, gzip excessivo, URL externa e prazo vencido. As provas de rede usam servidor descartável no GitHub.
+
+## 2. Reservar, copiar e confirmar sem perder a geração
+
+- [ ] Generalizar o tipo de snapshot do GalleryCopyRepository e da coluna TypeScript, preservando lock de dono, limite de pendentes, TTL, lease e prefixo do worker.
+- [ ] Acrescentar o serviço de documento da aula: autorizar curso/aula/bloco/progresso/contentRevision; ler a criação lesson-pinta da revisão exata; construir destino exclusivo da geração; registrar antes da cópia.
+- [ ] Acrescentar a rota BFF de pedido pequeno. Conferir sessão ativa, perfil e impersonação; copiar apenas origem/destino recebidos do serviço; mandar a referência assinada ao endpoint interno de commit.
+- [ ] No commit, revalidar geração, dono, revisão da origem e conteúdo do bloco antes e depois da leitura. A operação pública de submit não aceita uma referência construída pelo cliente.
+- [ ] Estender SubmitStudioProjectService com a opção interna específica do documento, preservando acesso, gates, crédito, conversa, mensagem e limites. Persistir somente o snapshot pequeno validado.
+- [ ] Estender a transação do repositório para reter a geração exata junto de submission/evidence, com idempotência por pedido e recusa de geração concorrente/retirada. Falha de resposta não apaga nem repete cegamente a cópia.
+- [ ] Provar dois commits concorrentes, reenvio idempotente, revisão do bloco trocada, origem avançada, cancelamento durante cópia, perda da resposta e corrida com limpeza, em Postgres descartável no GitHub.
+
+## 3. Autoria e leitores
+
+- [ ] A autoria copia o documento inicial para uma referência imutável antes de publicar o bloco. A edição continua no EditorScreen/PintaLesson comum; o modelo não depende da criação pessoal do professor permanecer na conta.
+- [ ] CanonicalizeBlockContent e os DTOs aceitam a referência inicial validada, mantendo a leitura do initialAsset histórico e sem aceitar chaves de armazenamento arbitrárias.
+- [ ] Completar os leitores do player, restauração/cadeia, professor, ficha/evidências, maestria e ao vivo. As rotas de leitura partem do bloco/entrega já autorizados; nunca da criação mais recente da galeria.
+- [ ] Provar que alterar/excluir o rascunho pessoal depois do envio não muda a entrega, que outra conta/perfil/público não lê os bytes e que a aula antiga continua abrindo.
+
+## 4. Rascunho completo e ativação
+
+- [ ] Migrar o produtor lesson-pinta para a captura de raiz e dependências; encaminhar o JSON canônico sem nova serialização. Usar a impressão completa já implementada e a versão da conta repassada pelo transporte.
+- [ ] Concluir a cópia de recuperação e a troca do documento inteiro, com base observada e preservação durável das duas edições antes de trocar a raiz. Edição feita durante gravação falha permanece viva; nenhum sucesso pode se referir a outra raiz.
+- [ ] Leitor A admite capacidade 8 apenas no canal lesson-pinta, com todos os consumidores prontos; o global legado continua 6. Escritor B só entra depois da publicação e aceite do leitor compatível de rollback.
+- [ ] Na promoção B, usar um único escritor do bloco e retirar a escrita histórica do caminho ativo. Conservar somente os leitores necessários aos registros antigos.
+- [ ] Provar criação, salvamento, reabertura em outro contexto, edição, entrega imutável e retomada no navegador do GitHub, incluindo falha e duas abas. Publicar pelo controlador canônico e conferir produção sem render pesado local.
+
+CT03 só encerra com esse percurso completo em produção. A existência do codec, do editor ou do transporte isoladamente não equivale à entrega.
