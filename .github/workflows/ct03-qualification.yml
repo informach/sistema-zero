@@ -45,7 +45,7 @@ jobs:
         if: success() || failure()
         run: |
           status=0
-          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/components/pinta/pinta-block.tsx packages/core/src/learning/pinta-lesson-delivery.ts packages/core/src/learning/pinta-lesson-delivery.test.ts packages/core/src/learning/index.ts packages/members/src/application/learning/private-snapshot-reader.ts packages/members/src/application/learning/pinta-lesson-source.service.ts packages/members/src/application/learning/studio-gallery-source.service.ts packages/members/tests/unit/pinta-lesson-source.test.ts || status=$?
+          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/components/pinta/pinta-block.tsx packages/core/src/learning/pinta-lesson-delivery.ts packages/core/src/learning/pinta-lesson-delivery.test.ts packages/core/src/learning/index.ts packages/members/src/application/learning/private-snapshot-reader.ts packages/members/src/application/learning/pinta-lesson-source.service.ts packages/members/src/application/learning/studio-gallery-source.service.ts packages/members/tests/unit/pinta-lesson-source.test.ts packages/members/tests/db/gallery-copy.repository.test.ts || status=$?
           git diff --binary > .cache/ct03/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03/formatter.patch
@@ -79,3 +79,40 @@ jobs:
           path: .cache/ct03/types*.log
           if-no-files-found: error
           retention-days: 14
+
+  storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GALLERY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:5432/sz_gallery_qa_ct03
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sz_gallery_qa_ct03
+        ports: ['5432:5432']
+        options: >-
+          --tmpfs /var/lib/postgresql/data:rw
+          --health-cmd "pg_isready -U postgres -d sz_gallery_qa_ct03"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with: {bun-version: '1.3.11'}
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct03-sql
+      - name: Retenção, idempotência, revisão e limpeza em Postgres descartável
+        run: |
+          test -n "$GALLERY_QA_DATABASE_URL"
+          bun --no-env-file test ./packages/members/tests/db/gallery-copy.repository.test.ts 2>&1 | tee .cache/ct03-sql/tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-storage-${{ github.run_id }}
+          path: .cache/ct03-sql
+          include-hidden-files: true
+          if-no-files-found: error

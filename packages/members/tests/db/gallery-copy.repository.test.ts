@@ -1,7 +1,8 @@
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
-import type { GallerySubmission } from '@sistemazero/core/learning'
+import { type GallerySubmission, type PintaLessonDelivery, pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import { createAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import {
@@ -26,6 +27,7 @@ const courseId = randomUUID(),
   moduleId = randomUUID(),
   lessonId = randomUUID(),
   blockId = randomUUID(),
+  pintaBlockId = randomUUID(),
   revision = 'b'.repeat(32)
 beforeAll(async () => {
   if (!connection) return
@@ -52,6 +54,8 @@ beforeAll(async () => {
   await connection.sql`insert into members.modules (id,course_id,title,sort_order,created_at,updated_at) values (${moduleId},${courseId},'Unidade',0,${now},${now})`
   await connection.sql`insert into members.lessons (id,module_id,course_id,slug,title,sort_order,is_published,created_at,updated_at) values (${lessonId},${moduleId},${courseId},'galeria','Minha entrega',0,true,${now},${now})`
   await connection.sql`insert into members.lesson_blocks (id,lesson_id,kind,content,content_revision) values (${blockId},${lessonId},'studio','{"kind":"studio","gallery":{"minItems":1,"maxItems":1}}'::jsonb,${revision})`
+  const initialDrawing = pintaAssetToWire(createAsset({ kind: 'pixel-sprite', name: 'inicio', frameSize: 16 }))
+  await connection.sql`insert into members.lesson_blocks (id,lesson_id,kind,content,content_revision) values (${pintaBlockId},${lessonId},'pinta',${JSON.stringify({kind: 'pinta', initialAsset: initialDrawing})}::jsonb,${revision})`
 }, 60_000)
 afterAll(async () => {
   await connection?.close()
@@ -121,13 +125,13 @@ test.skipIf(!url)(
     ).toHaveLength(1)
   },
 )
-function persist(value: ReturnType<typeof attempt>, contentRevision = revision) {
+function persist(value: { userId: string; accountId: string; blockId: string; snapshot: { requestId: string } }, contentRevision = revision) {
   return new DrizzleStudioSubmissionRepository(get().db).upsert(
     {
       id: randomUUID(),
       userId: value.userId,
       accountId: value.accountId,
-      blockId,
+      blockId: value.blockId,
       lessonId,
       courseId,
       project: value.snapshot,
@@ -359,3 +363,50 @@ test.skipIf(!url).each(['submission', 'cleanup'] as const)(
   },
   10_000,
 )
+
+function pintaAttempt(userId = randomUUID()) {
+  const generation = randomUUID(), requestId = randomUUID()
+  const snapshot: PintaLessonDelivery = {
+    kind: 'pinta-lesson-delivery', version: 1, requestId, copyGeneration: generation,
+    blockRevision: revision,
+    source: { itemId: pintaBlockId, revision: 1, formatVersion: 8, storageKey: pintaLessonDeliveryKey(userId, pintaBlockId, requestId, generation) },
+  }
+  return { userId, accountId: userId, generation, blockId: pintaBlockId, snapshot }
+}
+
+test.skipIf(!url)('documento Pinta retém a geração aceita e devolve seu recibo no retry concorrente', async () => {
+  const { db, sql } = get(), repo = new DrizzleGalleryCopyRepository(db), now = new Date()
+  const loser = pintaAttempt()
+  const winner = { ...loser, generation: randomUUID(), snapshot: structuredClone(loser.snapshot) }
+  winner.snapshot.copyGeneration = winner.generation
+  winner.snapshot.source.storageKey = pintaLessonDeliveryKey(winner.userId, winner.blockId, winner.snapshot.requestId, winner.generation)
+  await repo.reserve(loser, now)
+  await repo.reserve(winner, now)
+  await persist(winner)
+  const duplicate = await persist(loser)
+  expect(duplicate).toHaveProperty('duplicateGallery', true)
+  const [saved] = await sql.unsafe('select project from members.studio_submissions where user_id=$1 and block_id=$2', [winner.userId, winner.blockId])
+  expect(saved?.project).toEqual(winner.snapshot)
+  const evidence = await sql.unsafe('select id from members.lesson_evidence where user_id=$1 and block_id=$2', [winner.userId, winner.blockId])
+  expect(evidence).toHaveLength(1)
+  const due = new Date(now.getTime() + GALLERY_COPY_CLEANUP_DELAY_MS)
+  expect(await repo.claimDue(due, now)).toMatchObject({ id: loser.generation, scope: 'gallery' })
+  expect(await repo.claimDue(due, now)).toBeNull()
+})
+
+test.skipIf(!url)('documento Pinta conserva cópia anterior e desfaz a retenção se a revisão do bloco mudou', async () => {
+  const { db, sql } = get(), repo = new DrizzleGalleryCopyRepository(db), now = new Date()
+  const first = pintaAttempt(), second = pintaAttempt(first.userId)
+  await repo.reserve(first, now)
+  await expectRejected(persist(first, 'wrong'), 'LEARNING_CONFLICT')
+  const [before] = await sql.unsafe('select retained_at from members.gallery_copy_attempts where generation=$1', [first.generation])
+  expect(before?.retained_at).toBeNull()
+  await persist(first)
+  await repo.reserve(second, now)
+  await persist(second)
+  const [saved] = await sql.unsafe('select project,previous_project from members.studio_submissions where user_id=$1 and block_id=$2', [first.userId, first.blockId])
+  expect(saved?.project).toEqual(second.snapshot)
+  expect(saved?.previous_project).toEqual(first.snapshot)
+  await expectRejected(persist(first), 'LEARNING_CONFLICT')
+  expect(await repo.claimDue(new Date(now.getTime() + 2 * GALLERY_COPY_CLEANUP_DELAY_MS), now)).toBeNull()
+})

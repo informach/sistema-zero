@@ -48,7 +48,9 @@ export class StudioGallerySourceService {
       throw new ValidationError('A referência não corresponde ao projeto escolhido.')
     // Validate EVERY URL before any network operation, including currently unreferenced parts.
     const sourceURL = privateSnapshotURL(base, reference.source)
-    const partURLs = new Map(reference.parts.map((part) => [part.hash, privateSnapshotURL(base, part)]))
+    const partURLs = new Map(
+      reference.parts.map((part) => [part.hash, privateSnapshotURL(base, part)]),
+    )
     const usedParts = new Set<string>()
     const lifetime = new AbortController()
     const signal = AbortSignal.any([ownerSignal, lifetime.signal])
