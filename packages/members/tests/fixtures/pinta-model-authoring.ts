@@ -64,7 +64,7 @@ export function createPintaModelAuthoringFixture() {
         draftOnly?: true
       },
       headers: Record<string, string> = {},
-      blockId = randomUUID(),
+      blockId: string = randomUUID(),
     ) {
       const asset = pintaAssetFromWire(body.content.initialAsset)
       if (!asset) return publishBlock(app, lessonId, body, headers, blockId)
