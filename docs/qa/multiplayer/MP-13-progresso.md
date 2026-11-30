@@ -22,6 +22,8 @@ A validação dos formatos antigos e novos com vínculo externo à matrícula es
 
 A gestão administrativa exige a transação de auditoria em todo construtor, conforme [transação obrigatória](MP-13-transacao-admin-obrigatoria.md). O serviço não mantém uma alternativa produtiva de escrita sem essa unidade.
 
+A interpretação por matrícula com extensões, suspensões e lacunas está em [linha do tempo administrativa](MP-13-linha-do-tempo-admin.md). Sua combinação com capturas confirmadas, benefícios e fontes independentes permanece pendente.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.

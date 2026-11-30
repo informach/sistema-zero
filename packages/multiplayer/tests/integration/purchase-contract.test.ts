@@ -154,7 +154,7 @@ test('preparação executa a concessão na mesma transação de uma inbox e cons
     eventId = randomUUID()
   const prepared = await service().prepare(command)
   expect(prepared.accountId).toBe(command.userId)
-  const source = { kind: 'payment', id: command.paymentId }
+  const source = { kind: 'payment' as const, id: command.paymentId }
   expect(prepared.source).toEqual(source)
   command.grantedAt.setUTCFullYear(2030)
   command.accessPolicy = { mode: 'lifetime', durationValue: null, durationUnit: null }

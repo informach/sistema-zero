@@ -1,15 +1,20 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
-import { eq } from 'drizzle-orm'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
 import { readEntitlementAdminAction } from '../../../members/src/domain/entitlement/entitlement-admin-action'
+import {
+  MAX_ENTITLEMENT_ADMIN_ACTIONS,
+  normalizeEntitlementAdminTimeline,
+} from '../../../members/src/domain/entitlement/entitlement-admin-timeline'
+import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { entitlementAdminActions } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin-schema'
+import { eq } from '../../../members/tests/drizzle-operators'
 import { buildApp } from '../../../members/tests/helpers'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
@@ -102,6 +107,67 @@ async function rejected(operation: Promise<unknown>) {
   }
   throw new Error('A aplicação aceitou uma alteração que deveria recusar.')
 }
+
+test('actual SQL admin history yields bounded manual windows and preserves the revocation gap under the owner lock', async () => {
+  const f = await fixture()
+  let operationTime = clock()
+  const service = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, () => operationTime),
+  )
+  await service.execute({
+    id: f.item.id,
+    actorId: f.actorId,
+    action: 'extend',
+    expiresAt: new Date('2027-02-01T00:00:00.000Z'),
+  })
+  // Existing financial coverage was larger than the explicit human request.
+  expect((await f.repository.findById(f.item.id))?.expiresAt?.toISOString()).toBe(
+    '2027-05-01T00:00:00.000Z',
+  )
+  operationTime = new Date('2026-12-01T12:00:00.000Z')
+  await service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  operationTime = new Date('2026-12-02T12:00:00.000Z')
+  await service.execute({
+    id: f.item.id,
+    actorId: f.actorId,
+    action: 'extend',
+    expiresAt: new Date('2027-01-01T00:00:00.000Z'),
+  })
+  const actual = f.item.toSnapshot()
+  const timeline = await connection.db.transaction(async (tx) => {
+    await lockBillingAccount(tx, f.item.userId)
+    const rows = await tx
+      .select()
+      .from(entitlementAdminActions)
+      .where(eq(entitlementAdminActions.entitlementId, f.item.id))
+      .orderBy(entitlementAdminActions.resultingVersion)
+      .limit(MAX_ENTITLEMENT_ADMIN_ACTIONS + 1)
+    return normalizeEntitlementAdminTimeline(
+      rows,
+      {
+        entitlementId: actual.id,
+        ownerId: actual.userId,
+        productId: actual.productId,
+        sourceKind: actual.sourceKind,
+        sourceId: actual.sourceId,
+        snapshotHash: createHash('sha256').update(canonicalJson(actual.snapshot)).digest('hex'),
+      },
+      operationTime.toISOString(),
+    )
+  })
+  expect(timeline).toMatchObject({ status: 'resolved' })
+  if (timeline.status !== 'resolved') throw new Error('Actual SQL admin history did not resolve')
+  expect(timeline.revision).toBe(3)
+  expect(timeline.extensions.map(({ startsAt, endsAt }) => ({ startsAt, endsAt }))).toEqual([
+    { startsAt: clock().toISOString(), endsAt: '2026-12-01T12:00:00.000Z' },
+    { startsAt: operationTime.toISOString(), endsAt: '2027-01-01T00:00:00.000Z' },
+  ])
+  expect(timeline.suspensions.map(({ startsAt, endsAt }) => ({ startsAt, endsAt }))).toEqual([
+    { startsAt: '2026-12-01T12:00:00.000Z', endsAt: operationTime.toISOString() },
+  ])
+  expect(timeline.actions.every((row) => row.actorId === f.actorId)).toBe(true)
+  expect(timeline.actions.every((row) => row.sourceId === f.item.toSnapshot().sourceId)).toBe(true)
+})
 
 test('actual admin mutation and its explicit provenance commit together without inventing an account or subscription', async () => {
   const f = await fixture()

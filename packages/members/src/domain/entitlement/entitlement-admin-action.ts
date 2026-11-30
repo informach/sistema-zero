@@ -70,8 +70,9 @@ const scopeSchema = z.strictObject({
   snapshotHash: hash,
 })
 export type EntitlementAdminActionScope = z.output<typeof scopeSchema>
+export type EntitlementAdminActionRecord = Readonly<z.output<typeof recordSchema>>
 export type EntitlementAdminActionRead =
-  | { status: 'verified'; record: Readonly<z.output<typeof recordSchema>>; intentKnown: boolean }
+  | { status: 'verified'; record: EntitlementAdminActionRecord; intentKnown: boolean }
   | {
       status: 'unresolved'
       reason: 'unsupported-version' | 'invalid-record' | 'binding-conflict' | 'hash-mismatch'
