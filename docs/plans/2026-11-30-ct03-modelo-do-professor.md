@@ -146,8 +146,9 @@ O CI a29 concluiu 12/13 grupos e falhou em duas fixtures da suíte Members/Postg
 
 A correção usa o classificador existente pintaAssetKindOf nos resultados da consulta. O SQL projeta a referência pequena do modelo ou somente o kind do legado, evitando transferir os bytes de imagens antigas. Modelos inválidos continuam retornando tipo nulo. Não há tipo duplicado persistido nem migração de dados.
 
-- [ ] Extrair a preparação canônica do modelo na fixture compartilhada e usá-la na autoria SQL com leitura HTTP real, prova e CAS existentes.
-- [ ] Migrar as duas fixtures sem relaxar a recusa de sementes parciais: pré-autorar os IDs canônicos antes da importação, validar a cadeia permitida e recusar tipo incompatível preservando a publicação anterior.
-- [ ] Provar no Postgres legado, modelo completo e referência inválida; contraprova com o repositório anterior e prova positiva com classificador único.
-- [ ] Qualificar a suíte Members/Postgres completa, os passos seguintes de banco do CI e o typecheck global em workflows GitHub antes de repetir os 11/13/configuração da fonte final.
+- [x] Extrair a preparação canônica do modelo na fixture compartilhada e usá-la na autoria SQL com leitura HTTP real, prova e CAS existentes.
+- [x] Migrar as duas fixtures sem relaxar a recusa de sementes parciais: pré-autorar os IDs canônicos antes da importação, validar a cadeia permitida e recusar tipo incompatível preservando a publicação anterior.
+- [x] Provar no Postgres legado, modelo completo e referência inválida; contraprova com o repositório anterior e prova positiva com classificador único.
+- [x] Qualificar Members/Postgres completo e os passos seguintes de banco do CI em QA817, incluindo Pensa e Auth.
+- [ ] Concluir o typecheck global antecipado em paralelo à nova bateria 11/13/configuração; ambos são exigidos antes do merge.
 - [ ] Conservar as três ondas canônicas, campanhas e a distribuição Python ativa; nenhuma aula real ou concessão de progresso.

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T17:02:18.299Z",
+  "at": "2026-11-30T18:22:50.570Z",
   "activation": false,
   "qualifiedBaseline": {
     "source": "99c90edc0b26be4255e0c071859f4c1574bbe1af",
@@ -20,14 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "a2c8bd990",
+    "source": "9f088b9828566afcaef1dfebfe0a1dd85b2824bf",
     "branch": "feature/ct03-pinta-aulas-20261129",
-    "state": "All finalfixture correctionsincorporated; additional realimplicitglobalscopebugfixed butNOTyetqualified. AwaitnewQAred/green/fullPinta andoldQA666fullStudio, thenfresh11directed+13official+config. NoCT03activation."
+    "state": "Código equivalente ao QA817, exceto workflow temporário excluído. SQL, HTTP, Postgres e tipos Members aprovados; checagem global antecipada em paralelo. Nova fonte repetirá 11/13/configuração; sem ativação."
   },
   "remaining": [
-    "Qualify explicitPinta lesson namespace with oldcodecounterproof, positiveproof andwholePinta package onGitHub; finishwholeStudio666",
-    "Approve exactfinalsource11directed+13officialsameattempt+configuration; mergeprotectedmain preservingcampaigns",
-    "Canonicalthreewaves: Gateway, Members/Auth+Community/Kids, Adminlast; fresh19nativeOFF eachpromotion; publishedCT03acceptanceandreceipts"
+    "Concluir tipos globais antecipados e aprovar 11 grupos dirigidos, 13 oficiais e configuração na fonte final exata.",
+    "Merge protegido com 19 gatilhos desligados; três ondas canônicas Gateway, serviços/comunidades e Admin por último.",
+    "Conferir fontes, retirada dos predecessores, rotas, aceite técnico publicado e documentos finais."
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -396,25 +396,41 @@
     "fixes": "Fixture validUUID; owning-app Chromium and matching driver; waitvisible newsection before redraw; viewer waits nativeasync eventloop. No product validation or test assertion weakened."
   },
   "officialCIMilestone": {
-    "source": "9549516865e04dafe54fd95841faca67812c4493",
-    "run": 46457785817,
+    "source": "a29da6538ac53500bb31871869ba35da5b50c090",
+    "run": 46469941288,
     "requiredPassed": 12,
     "requiredTotal": 13,
-    "failed": "ci:3Members partialauthoring fixtures and6MemberShell IDBmock/oldregionalexpectation fixtures",
-    "directedRun": 46457765444,
-    "directedPassed": 11,
-    "configRun": 46457785913,
-    "config": "success No changes."
+    "state": "Falha em duas fixtures SQL de semente parcial. Pacotes, Studio, fontes e exportadores passaram. Correção qualificada em QA817; nova rodada integral obrigatória."
   },
   "finalPackageMilestone": {
-    "source": "bb3af3a7f9427726608a3ad92ea74767c9e06546",
-    "run": 46466630878,
-    "state": "Members+MemberShell entiretestsandtypesSUCCESS. Recovery3/Admin1/art2PASS. StudiofullRUNNING. Pinta3091PASS1FAIL5SKIP: wrapperimplicitglobalscopebug, fixa2+newisolatedregressionpendingQA.",
+    "source": "74dcbc8d6b3f803759b9f92a37774598b0198106",
+    "run": 46481708770,
+    "state": "Aprovados formato, tipos Members, Members HTTP completo, Members/Postgres completo e os bancos seguintes do CI, incluindo Pensa e Auth. Typecheck global da rodada800 em paralelo.",
     "diagnosis640": {
-      "members": "3284testspassed; 2fixtureIDtypeerrorsfixedwithstringIDcontract",
+      "members": "2493 casos aprovados e zero falhas; os casos de banco usam gates dedicados. Dois tipos da fixture foram corrigidos.",
       "memberShell": "fiveIDBmockpollutionfailuresresolved; wrappercount16andPNGmarkerfixturecorrected",
       "pinta": "10nativefailuresonlymissingpygame/pgzero, runnernowpinnedexactrefs",
       "studio": "2HappyDOMblobURLfetchfailures; nativeURLdelegation+realBlobobservationqualified3directedcases"
+    },
+    "membersHTTP": {
+      "passed": 2493,
+      "failed": 0,
+      "selected": 3287
+    },
+    "membersPostgres": {
+      "passed": 563,
+      "failed": 0,
+      "selected": 669
+    },
+    "sqlChain": {
+      "previousRepository": "a29da6538ac53500bb31871869ba35da5b50c090",
+      "counterproof": "Um caso falha com a projeção antiga. Novo SQL reconhece legado e modelo e ignora referência inválida.",
+      "positive": "Cadeia de mesmo tipo publica; tipo incompatível preserva publicação anterior. Importação, replay e reimportação conservam vídeo e trabalho."
+    },
+    "earlyGlobalTypes": {
+      "run": 46480027685,
+      "job": 142064521413,
+      "state": "in_progress"
     }
   },
   "lessonScopeCorrection": {
