@@ -2,15 +2,31 @@ import { sha256Hex } from '@sistemazero/core/creations'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { isDocumentRecord, ProjectDocumentError } from '../core/projectDocumentGuards'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
-import { conditionalGeneration, conditionalWrite, prepareProjectStorageWrite, readValue, readValues } from '../state/idbTransaction'
+import {
+  conditionalGeneration,
+  conditionalWrite,
+  prepareProjectStorageWrite,
+  readValue,
+  readValues,
+} from '../state/idbTransaction'
 import { loadProjectById } from '../state/persistence'
 import { BACKUP_KEY_SUFFIX, backupPrefixes } from '../state/projectBackupKeys'
 import { encodeProjectJsonGraph } from '../state/projectJsonGraph'
-import { applicationBudget, journal, PRO_APPLICATION_LIMITS } from '../state/projectStorageCoordinator'
-import { applicationBudgetKey, projectBackupKey, projectHeadKey, projectRecoveryKey, RETAINED_PROJECT_PREFIX } from '../state/projectStorageKeys'
+import {
+  applicationBudget,
+  journal,
+  PRO_APPLICATION_LIMITS,
+} from '../state/projectStorageCoordinator'
+import {
+  applicationBudgetKey,
+  projectBackupKey,
+  projectHeadKey,
+  projectRecoveryKey,
+  RETAINED_PROJECT_PREFIX,
+} from '../state/projectStorageKeys'
+import type { ProjectStorageScope } from '../state/projectStorageRuntime'
 import { legacyProjectKeys } from '../state/retainedProjectKeys'
 import { hasSynchronousExitJournal } from '../state/synchronousExitJournalProbe'
-import type { ProjectStorageScope } from '../state/projectStorageRuntime'
 import { assembleValidatedLegacyProject } from './localRegionalAuthority'
 import { localSnapshotsEqual } from './localTransaction'
 
@@ -30,12 +46,46 @@ export function lessonStudioStorageNamespace(ownerId: string): string {
   return 'lesson-' + ownerId
 }
 function pending(): never {
-  throw new ProjectDocumentError('migration-pending', 'A edição anterior precisa ser conferida antes de abrir. O projeto e suas cópias foram preservados.')
+  throw new ProjectDocumentError(
+    'migration-pending',
+    'A edição anterior precisa ser conferida antes de abrir. O projeto e suas cópias foram preservados.',
+  )
 }
-function readMigration(raw: unknown, ownerId: string, blockId: string, namespace: string): Migration | undefined {
+function readMigration(
+  raw: unknown,
+  ownerId: string,
+  blockId: string,
+  namespace: string,
+): Migration | undefined {
   if (raw === undefined) return undefined
-  if (!isDocumentRecord(raw) || Object.keys(raw).length !== 8 || raw.version !== 1 || raw.ownerId !== ownerId || raw.blockId !== blockId || raw.namespace !== namespace || typeof raw.hash !== 'string' || !/^[a-f0-9]{64}$/.test(raw.hash) || (raw.phase !== 'prepared' && raw.phase !== 'forwarded' && raw.phase !== 'ready') || !Array.isArray(raw.keys) || raw.keys.some(key => typeof key !== 'string') || new Set(raw.keys).size !== raw.keys.length || typeof raw.capturedAt !== 'number' || !Number.isSafeInteger(raw.capturedAt) || raw.capturedAt < 0) pending()
-  return { version: 1, ownerId, blockId, namespace, hash: raw.hash, phase: raw.phase, keys: raw.keys, capturedAt: raw.capturedAt }
+  if (
+    !isDocumentRecord(raw) ||
+    Object.keys(raw).length !== 8 ||
+    raw.version !== 1 ||
+    raw.ownerId !== ownerId ||
+    raw.blockId !== blockId ||
+    raw.namespace !== namespace ||
+    typeof raw.hash !== 'string' ||
+    !/^[a-f0-9]{64}$/.test(raw.hash) ||
+    (raw.phase !== 'prepared' && raw.phase !== 'forwarded' && raw.phase !== 'ready') ||
+    !Array.isArray(raw.keys) ||
+    raw.keys.some((key) => typeof key !== 'string') ||
+    new Set(raw.keys).size !== raw.keys.length ||
+    typeof raw.capturedAt !== 'number' ||
+    !Number.isSafeInteger(raw.capturedAt) ||
+    raw.capturedAt < 0
+  )
+    pending()
+  return {
+    version: 1,
+    ownerId,
+    blockId,
+    namespace,
+    hash: raw.hash,
+    phase: raw.phase,
+    keys: raw.keys,
+    capturedAt: raw.capturedAt,
+  }
 }
 
 /** The source remains intact until a verified, conditional destination copy exists. */
@@ -48,40 +98,93 @@ export async function migrateLessonStudioStorage(options: {
 }): Promise<{ namespace: string }> {
   const { ownerId, blockId, source, target } = options
   const namespace = lessonStudioStorageNamespace(ownerId)
-  if (!/^[A-Za-z0-9_-]{1,64}$/.test(blockId) || source.namespace !== '' || source.identity !== 'sistema-zero-studio' || target.namespace !== namespace || target.identity !== 'sistema-zero-studio-' + namespace) pending()
-  const id = lessonStudioProjectId(blockId, ownerId), ids = [id, id + '-outra']
-  if (ids.some(value => value.length > 128)) pending()
-  const signal = options.signal && target.signal ? AbortSignal.any([options.signal, target.signal]) : (options.signal ?? target.signal)
+  if (
+    !/^[A-Za-z0-9_-]{1,64}$/.test(blockId) ||
+    source.namespace !== '' ||
+    source.identity !== 'sistema-zero-studio' ||
+    target.namespace !== namespace ||
+    target.identity !== 'sistema-zero-studio-' + namespace
+  )
+    pending()
+  const id = lessonStudioProjectId(blockId, ownerId),
+    ids = [id, id + '-outra']
+  if (ids.some((value) => value.length > 128)) pending()
+  const signal =
+    options.signal && target.signal
+      ? AbortSignal.any([options.signal, target.signal])
+      : (options.signal ?? target.signal)
   const current = () => {
     signal?.throwIfAborted()
     source.signal?.throwIfAborted()
-    if (ids.some(id => hasSynchronousExitJournal(source.exitJournalStorage, source.identity, id) || hasSynchronousExitJournal(target.exitJournalStorage, target.identity, id))) pending()
+    if (
+      ids.some(
+        (id) =>
+          hasSynchronousExitJournal(source.exitJournalStorage, source.identity, id) ||
+          hasSynchronousExitJournal(target.exitJournalStorage, target.identity, id),
+      )
+    )
+      pending()
   }
   const markerKey = 'sz:lesson-scope:1:' + ownerId + ':' + blockId
-  const parts = ids.flatMap(id => Object.values(legacyProjectKeys(id)))
-  const fixed = [...parts, ...ids.map(id => RETAINED_PROJECT_PREFIX + id)]
-  const owns = (key: IDBValidKey): key is string => typeof key === 'string' && (fixed.includes(key) || ids.some(id => key.startsWith(projectRecoveryKey(id, '')) || backupPrefixes(id).some(prefix => key.startsWith(prefix) && BACKUP_KEY_SUFFIX.test(key.slice(prefix.length)))))
-  const selected = (keys: readonly IDBValidKey[]) => [...new Set([...fixed, ...keys.filter(owns)])].sort()
+  const parts = ids.flatMap((id) => Object.values(legacyProjectKeys(id)))
+  const fixed = [...parts, ...ids.map((id) => RETAINED_PROJECT_PREFIX + id)]
+  const owns = (key: IDBValidKey): key is string =>
+    typeof key === 'string' &&
+    (fixed.includes(key) ||
+      ids.some(
+        (id) =>
+          key.startsWith(projectRecoveryKey(id, '')) ||
+          backupPrefixes(id).some(
+            (prefix) => key.startsWith(prefix) && BACKUP_KEY_SUFFIX.test(key.slice(prefix.length)),
+          ),
+      ))
+  const selected = (keys: readonly IDBValidKey[]) =>
+    [...new Set([...fixed, ...keys.filter(owns)])].sort()
   const inspect = async (scope: ProjectStorageScope) => {
     // Prepare the graph transport before selecting and decoding keys inside one native transaction.
     await readValues(scope.store, fixed)
-    return conditionalWrite(scope.store, scope.identity, conditionalGeneration(scope.identity), keys => [markerKey, applicationBudgetKey(), ...selected(keys)], (values, keys) => {
-      current()
-      const rows = keys.slice(2).map((key, i) => [String(key), values[i + 2]] as const)
-      const marker = readMigration(values[0], ownerId, blockId, namespace)
-      if (marker && (marker.keys.some(key => !owns(key)) || fixed.some(key => !marker.keys.includes(key)))) pending()
-      return { write: {}, result: { marker, budget: applicationBudget(values[1]), rawBudget: values[1], rows } }
-    })
+    return conditionalWrite(
+      scope.store,
+      scope.identity,
+      conditionalGeneration(scope.identity),
+      (keys) => [markerKey, applicationBudgetKey(), ...selected(keys)],
+      (values, keys) => {
+        current()
+        const rows = keys.slice(2).map((key, i) => [String(key), values[i + 2]] as const)
+        const marker = readMigration(values[0], ownerId, blockId, namespace)
+        if (
+          marker &&
+          (marker.keys.some((key) => !owns(key)) || fixed.some((key) => !marker.keys.includes(key)))
+        )
+          pending()
+        return {
+          write: {},
+          result: { marker, budget: applicationBudget(values[1]), rawBudget: values[1], rows },
+        }
+      },
+    )
   }
-  const hashRows = (rows: ReadonlyArray<readonly [string, unknown]>) => sha256Hex(encodeProjectJsonGraph({ ownerId, blockId, namespace, rows }))
+  const hashRows = (rows: ReadonlyArray<readonly [string, unknown]>) =>
+    sha256Hex(encodeProjectJsonGraph({ ownerId, blockId, namespace, keys: rows.map(([key]) => key), records: Object.fromEntries(rows.filter(([, value]) => value !== undefined)) }))
   const assertNoDraft = (rows: ReadonlyArray<readonly [string, unknown]>) => {
-    if (rows.some(([key, value]) => value !== undefined && ids.some(id => key.startsWith(projectRecoveryKey(id, '')) || key === RETAINED_PROJECT_PREFIX + id))) pending()
+    if (
+      rows.some(
+        ([key, value]) =>
+          value !== undefined &&
+          ids.some(
+            (id) =>
+              key.startsWith(projectRecoveryKey(id, '')) || key === RETAINED_PROJECT_PREFIX + id,
+          ),
+      )
+    )
+      pending()
   }
   const validate = async (rows: ReadonlyArray<readonly [string, unknown]>) => {
     assertNoDraft(rows)
     const values = new Map(rows)
     for (const id of ids) {
-      const keys = legacyProjectKeys(id), entries = Object.entries(keys).map(([name, key]) => [name, values.get(key)])
+      const keys = legacyProjectKeys(id),
+        entries = Object.entries(keys).map(([name, key]) => [name, values.get(key)])
       const present = entries.filter(([, value]) => value !== undefined)
       if (!present.length) continue
       const record = Object.fromEntries(present)
@@ -100,71 +203,177 @@ export async function migrateLessonStudioStorage(options: {
   }
   if (origin.marker && origin.marker.phase !== 'forwarded') pending()
   if (destination.marker?.phase === 'forwarded') pending()
-  const forwarded = (migration: Migration) => ({ version: 2, kind: 'lesson-scope-forward', ownerId, blockId, namespace, hash: migration.hash })
-  const assertRetiredSource = (migration: Migration, rows: ReadonlyArray<readonly [string, unknown]>) => {
-    if (rows.some(([key, value]) => value !== undefined && !ids.some(id => backupPrefixes(id).some(prefix => key.startsWith(prefix))) && !(ids.some(id => key === projectHeadKey(id)) && localSnapshotsEqual(value, forwarded(migration))))) pending()
+  const forwarded = (migration: Migration) => ({
+    version: 2,
+    kind: 'lesson-scope-forward',
+    ownerId,
+    blockId,
+    namespace,
+    hash: migration.hash,
+  })
+  const assertRetiredSource = (
+    migration: Migration,
+    rows: ReadonlyArray<readonly [string, unknown]>,
+  ) => {
+    if (
+      rows.some(
+        ([key, value]) =>
+          value !== undefined &&
+          !ids.some((id) => backupPrefixes(id).some((prefix) => key.startsWith(prefix))) &&
+          !(
+            ids.some((id) => key === projectHeadKey(id)) &&
+            localSnapshotsEqual(value, forwarded(migration))
+          ),
+      )
+    )
+      pending()
   }
   if (origin.marker) {
-    if (!destination.marker || origin.marker.hash !== destination.marker.hash || !localSnapshotsEqual(origin.marker.keys, destination.marker.keys)) pending()
+    if (
+      !destination.marker ||
+      origin.marker.hash !== destination.marker.hash ||
+      !localSnapshotsEqual(origin.marker.keys, destination.marker.keys)
+    )
+      pending()
     assertRetiredSource(origin.marker, origin.rows)
     if (destination.marker.phase === 'ready') return { namespace }
   } else {
     await validate(origin.rows)
     const hash = await hashRows(origin.rows)
-    if (destination.marker && (destination.marker.hash !== hash || destination.marker.phase !== 'prepared' || !localSnapshotsEqual(destination.marker.keys, origin.rows.map(([key]) => key)))) pending()
+    if (
+      destination.marker &&
+      (destination.marker.hash !== hash ||
+        destination.marker.phase !== 'prepared' ||
+        !localSnapshotsEqual(
+          destination.marker.keys,
+          origin.rows.map(([key]) => key),
+        ))
+    )
+      pending()
     if (!destination.marker) {
       if (destination.rows.some(([, value]) => value !== undefined)) pending()
-      const migration: Migration = { version: 1, ownerId, blockId, namespace, hash, phase: 'prepared', keys: origin.rows.map(([key]) => key), capturedAt: Date.now() }
+      const migration: Migration = {
+        version: 1,
+        ownerId,
+        blockId,
+        namespace,
+        hash,
+        phase: 'prepared',
+        keys: origin.rows.map(([key]) => key),
+        capturedAt: Date.now(),
+      }
       const budget = { ...destination.budget }
       const values = new Map(origin.rows)
       for (const id of ids) {
-        const bytes = journal(values.get(legacyProjectKeys(id).applications)).reduce((sum, record) => sum + record.bytes, 0)
+        const bytes = journal(values.get(legacyProjectKeys(id).applications)).reduce(
+          (sum, record) => sum + record.bytes,
+          0,
+        )
         if ((origin.budget[id] ?? 0) !== bytes) pending()
         if (bytes) budget[id] = bytes
       }
-      if (Object.values(budget).reduce((sum, size) => sum + size, 0) > PRO_APPLICATION_LIMITS.profileBytes) throw new DOMException('O histórico do perfil está cheio. O original foi preservado.', 'QuotaExceededError')
-      const write = await prepareProjectStorageWrite({ puts: [...origin.rows.filter(([, value]) => value !== undefined), [markerKey, migration], [applicationBudgetKey(), budget]] })
-      await conditionalWrite(target.store, target.identity, conditionalGeneration(target.identity), keys => [markerKey, applicationBudgetKey(), ...selected(keys)], (values, keys) => {
-        current()
-        if (values[0] !== undefined || !localSnapshotsEqual(values[1], destination.rawBudget) || keys.slice(2).some((key, i) => !owns(key) || values[i + 2] !== undefined)) pending()
-        return { write, result: undefined }
+      if (
+        Object.values(budget).reduce((sum, size) => sum + size, 0) >
+        PRO_APPLICATION_LIMITS.profileBytes
+      )
+        throw new DOMException(
+          'O histórico do perfil está cheio. O original foi preservado.',
+          'QuotaExceededError',
+        )
+      const write = await prepareProjectStorageWrite({
+        puts: [
+          ...origin.rows.filter(([, value]) => value !== undefined),
+          [markerKey, migration],
+          [applicationBudgetKey(), budget],
+        ],
       })
+      await conditionalWrite(
+        target.store,
+        target.identity,
+        conditionalGeneration(target.identity),
+        (keys) => [markerKey, applicationBudgetKey(), ...selected(keys)],
+        (values, keys) => {
+          current()
+          if (
+            values[0] !== undefined ||
+            !localSnapshotsEqual(values[1], destination.rawBudget) ||
+            keys.slice(2).some((key, i) => !owns(key) || values[i + 2] !== undefined)
+          )
+            pending()
+          return { write, result: undefined }
+        },
+      )
       destination = await inspect(target)
     }
     if (!destination.marker || destination.marker.phase !== 'prepared') pending()
     await validate(destination.rows)
-    if (await hashRows(destination.rows) !== destination.marker.hash) pending()
+    if ((await hashRows(destination.rows)) !== destination.marker.hash) pending()
     const migration = destination.marker
-    const sourceBackup = ids.map(id => {
-      const keys = Object.values(legacyProjectKeys(id)), records = Object.fromEntries(keys.map(key => [key, new Map(origin.rows).get(key)]))
-      return [projectBackupKey(id, hash), { version: 2, sourceId: id, capturedAt: migration.capturedAt, sourceKeys: keys, records }] as const
+    const sourceBackup = ids.map((id) => {
+      const keys = Object.values(legacyProjectKeys(id)),
+        records = Object.fromEntries(keys.map((key) => [key, new Map(origin.rows).get(key)]))
+      return [
+        projectBackupKey(id, hash),
+        { version: 2, sourceId: id, capturedAt: migration.capturedAt, sourceKeys: keys, records },
+      ] as const
     })
     const oldBudget = { ...origin.budget }
     for (const id of ids) delete oldBudget[id]
-    const sourceWrite = await prepareProjectStorageWrite({ puts: [[markerKey, { ...migration, phase: 'forwarded' }], ...sourceBackup, ...ids.map(id => [projectHeadKey(id), forwarded(migration)] as const), [applicationBudgetKey(), oldBudget]], deletes: parts.filter(key => !ids.some(id => key === projectHeadKey(id))) })
-    await conditionalWrite(source.store, source.identity, conditionalGeneration(source.identity), keys => [markerKey, applicationBudgetKey(), ...selected(keys)], (values, keys) => {
-      current()
-      const rows = keys.slice(2).map((key, i) => [String(key), values[i + 2]] as const)
-      if (values[0] !== undefined || !localSnapshotsEqual(values[1], origin.rawBudget) || !localSnapshotsEqual(rows, origin.rows)) pending()
-      return { write: sourceWrite, result: undefined }
+    const sourceWrite = await prepareProjectStorageWrite({
+      puts: [
+        [markerKey, { ...migration, phase: 'forwarded' }],
+        ...sourceBackup,
+        ...ids.map((id) => [projectHeadKey(id), forwarded(migration)] as const),
+        [applicationBudgetKey(), oldBudget],
+      ],
+      deletes: parts.filter((key) => !ids.some((id) => key === projectHeadKey(id))),
     })
+    await conditionalWrite(
+      source.store,
+      source.identity,
+      conditionalGeneration(source.identity),
+      (keys) => [markerKey, applicationBudgetKey(), ...selected(keys)],
+      (values, keys) => {
+        current()
+        const rows = keys.slice(2).map((key, i) => [String(key), values[i + 2]] as const)
+        if (
+          values[0] !== undefined ||
+          !localSnapshotsEqual(values[1], origin.rawBudget) ||
+          !localSnapshotsEqual(rows, origin.rows)
+        )
+          pending()
+        return { write: sourceWrite, result: undefined }
+      },
+    )
     origin = await inspect(source)
   }
-  if (!origin.marker || !destination.marker || origin.marker.hash !== destination.marker.hash) pending()
+  if (!origin.marker || !destination.marker || origin.marker.hash !== destination.marker.hash)
+    pending()
   current()
   assertRetiredSource(origin.marker, origin.rows)
   if (destination.marker.phase === 'ready') return { namespace }
   await validate(destination.rows)
-  if (await hashRows(destination.rows) !== destination.marker.hash) pending()
+  if ((await hashRows(destination.rows)) !== destination.marker.hash) pending()
   const ready = { ...destination.marker, phase: 'ready' }
-  await conditionalWrite(target.store, target.identity, conditionalGeneration(target.identity), keys => [markerKey, ...selected(keys)], (values, keys) => {
-    current()
-    const observed = readMigration(values[0], ownerId, blockId, namespace)
-    if (observed?.phase === 'ready' && observed.hash === ready.hash) return { write: {}, result: undefined }
-    const rows = keys.slice(1).map((key, i) => [String(key), values[i + 1]] as const)
-    if (!localSnapshotsEqual(observed, destination.marker) || !localSnapshotsEqual(rows, destination.rows)) pending()
-    return { write: { puts: [[markerKey, ready]] }, result: undefined }
-  })
+  await conditionalWrite(
+    target.store,
+    target.identity,
+    conditionalGeneration(target.identity),
+    (keys) => [markerKey, ...selected(keys)],
+    (values, keys) => {
+      current()
+      const observed = readMigration(values[0], ownerId, blockId, namespace)
+      if (observed?.phase === 'ready' && observed.hash === ready.hash)
+        return { write: {}, result: undefined }
+      const rows = keys.slice(1).map((key, i) => [String(key), values[i + 1]] as const)
+      if (
+        !localSnapshotsEqual(observed, destination.marker) ||
+        !localSnapshotsEqual(rows, destination.rows)
+      )
+        pending()
+      return { write: { puts: [[markerKey, ready]] }, result: undefined }
+    },
+  )
   current()
   return { namespace }
 }
