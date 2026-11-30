@@ -51,31 +51,71 @@ export const FamilyPricingSourceSchema = z.object({
 })
 export type FamilyPricingSource = z.infer<typeof FamilyPricingSourceSchema>
 
-export type FamilyDraftBenefits = Readonly<{
-  familyProfileCapacity: number
-  libraryProfileCapacity: number
-  additionalProfileCapacity: number
-  journey: boolean
-  globalCommunity: boolean
-  freeTools: boolean
-  game: boolean
-  library: 'school' | 'autonomy_coexistence' | null
-  includesNewLibraryPublications: boolean
-}>
-export type FamilyDraftOffer = Readonly<{
-  code: string
-  publicationState: 'draft'
-  approvalState: 'hypothesis' | 'simulation'
-  provenance: Readonly<
-    | { kind: 'source'; sourceSha256: string }
-    | { kind: 'simulation'; baseSourceSha256: string; parametersSha256: string }
-  >
-  pricingMode: 'subscription' | 'one_time'
-  billingIntervalMonths: 1 | null
-  accessPolicy: Readonly<{ mode: 'billing_cycle' } | { mode: 'fixed'; months: 6 | 12 }>
-  benefits: FamilyDraftBenefits
-  schedule: PriceSchedule
-}>
+const capacity = z.number().int().min(0).max(100_000)
+export const FamilyDraftBenefitsSchema = z
+  .strictObject({
+    familyProfileCapacity: capacity,
+    libraryProfileCapacity: capacity,
+    additionalProfileCapacity: capacity,
+    journey: z.boolean(),
+    globalCommunity: z.boolean(),
+    freeTools: z.boolean(),
+    game: z.boolean(),
+    library: z.enum(['school', 'autonomy_coexistence']).nullable(),
+    includesNewLibraryPublications: z.boolean(),
+  })
+  .readonly()
+export type FamilyDraftBenefits = z.infer<typeof FamilyDraftBenefitsSchema>
+export const FamilyDraftOfferSchema = z
+  .strictObject({
+    code: z.string().min(1).max(120),
+    publicationState: z.literal('draft'),
+    approvalState: z.enum(['hypothesis', 'simulation']),
+    provenance: z
+      .discriminatedUnion('kind', [
+        z.strictObject({ kind: z.literal('source'), sourceSha256: Sha256Schema }),
+        z.strictObject({
+          kind: z.literal('simulation'),
+          baseSourceSha256: Sha256Schema,
+          parametersSha256: Sha256Schema,
+        }),
+      ])
+      .readonly(),
+    pricingMode: z.enum(['subscription', 'one_time']),
+    billingIntervalMonths: z.literal(1).nullable(),
+    accessPolicy: z
+      .discriminatedUnion('mode', [
+        z.strictObject({ mode: z.literal('billing_cycle') }),
+        z.strictObject({
+          mode: z.literal('fixed'),
+          months: z.union([z.literal(6), z.literal(12)]),
+        }),
+      ])
+      .readonly(),
+    benefits: FamilyDraftBenefitsSchema,
+    schedule: PriceScheduleSchema.readonly(),
+  })
+  .superRefine((draft, ctx) => {
+    if (
+      (draft.pricingMode === 'subscription') !==
+        (draft.billingIntervalMonths === 1 && draft.accessPolicy.mode === 'billing_cycle') ||
+      (draft.pricingMode === 'one_time' &&
+        (draft.billingIntervalMonths !== null || draft.accessPolicy.mode !== 'fixed'))
+    )
+      ctx.addIssue({ code: 'custom', message: 'Recorrência e vigência incompatíveis.' })
+    if ((draft.approvalState === 'simulation') !== (draft.provenance.kind === 'simulation'))
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Proveniência incompatível com o estado de aprovação.',
+      })
+    if (draft.schedule.buyer !== 'family')
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Rascunho familiar não publica tabela institucional.',
+      })
+  })
+  .readonly()
+export type FamilyDraftOffer = z.infer<typeof FamilyDraftOfferSchema>
 
 export function familyPricingSource(): FamilyPricingSource {
   return FamilyPricingSourceSchema.parse(source)
@@ -197,7 +237,7 @@ function draftsFromParameters(
     [6, prices.extra_profile.six_month_cents],
     [12, prices.extra_profile.annual_cents],
   ] as const)
-    add(`perfil-extra-${months}-meses-v1`, cents, months, 'family_contract', {
+    add(`perfil-extra-${months}-meses-v1`, cents, months, 'additional_profile', {
       ...empty,
       additionalProfileCapacity: 1,
     })

@@ -3,6 +3,7 @@ import { CampaignCouponService } from './application/campaign-coupon/campaign-co
 import { CreateCouponService } from './application/create-coupon/create-coupon.service'
 import { CreateOfferService } from './application/create-offer/create-offer.service'
 import { CreateProductService } from './application/create-product/create-product.service'
+import { FamilyPricingService } from './application/family-pricing/family-pricing.service'
 import { GetOfferService } from './application/get-offer/get-offer.service'
 import { GetProductService } from './application/get-product/get-product.service'
 import { ListCouponsService } from './application/list-coupons/list-coupons.service'
@@ -19,6 +20,7 @@ import { CampaignPolicyHttpClient } from './infrastructure/gateways/campaign-pol
 import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleCouponRepository } from './infrastructure/persistence/drizzle/coupon.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyPricingRepository } from './infrastructure/persistence/drizzle/family-pricing.repository'
 import { DrizzleOfferRepository } from './infrastructure/persistence/drizzle/offer.repository'
 import { DrizzleProductRepository } from './infrastructure/persistence/drizzle/product.repository'
 import { createServer } from './interfaces/http/server'
@@ -92,6 +94,15 @@ export function createApplication(env: Env): Application {
   }
 
   const server = createServer({
+    familyPricing: new FamilyPricingService(
+      new DrizzleFamilyPricingRepository(db, {
+        newId: crypto.randomUUID,
+        quoteTtlSeconds: env.FAMILY_QUOTE_TTL_SECONDS,
+        checkoutTermsVersion: env.FAMILY_CHECKOUT_TERMS_VERSION ?? null,
+      }),
+      () => new Date(),
+      env.FAMILY_COMMERCE_ENABLED,
+    ),
     campaignCoupon: new CampaignCouponService(coupons, offers, products),
     env,
     logger,

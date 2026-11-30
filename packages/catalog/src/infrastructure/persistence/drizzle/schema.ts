@@ -1,18 +1,22 @@
+import type { FamilyPricingQuote } from '@sistemazero/core/family-commerce'
 import { sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
   boolean,
   check,
+  foreignKey,
   index,
   integer,
   jsonb,
   pgSchema,
   text,
   timestamp,
+  unique,
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
 import type { OfferContent } from '../../../domain/offer/offer.aggregate'
+import type { FamilyPriceRevision } from '../../../domain/pricing/family-price-revision'
 import type { FulfillmentSpec } from '../../../domain/product/fulfillment'
 
 // Este package compartilha o MESMO Postgres do payments/auth/funnel, mas é dono do
@@ -248,7 +252,95 @@ export const couponRedemptions = catalog.table(
   ],
 )
 
+export const familyPriceRevisions = catalog.table(
+  'family_price_revisions',
+  {
+    id: uuid('id').primaryKey(),
+    offerId: uuid('offer_id')
+      .notNull()
+      .references(() => offers.id),
+    productId: uuid('product_id')
+      .notNull()
+      .references(() => products.id),
+    revision: integer('revision').notNull(),
+    requestHash: text('request_hash').notNull(),
+    document: jsonb('document').$type<FamilyPriceRevision>().notNull(),
+    state: text('state').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    unique('family_price_revision_offer_uq').on(t.offerId, t.revision),
+    unique('family_price_revision_id_offer_uq').on(t.id, t.offerId),
+    check('family_price_revision_version_ck', sql`${t.revision} > 0`),
+    check('family_price_revision_state_ck', sql`${t.state} in ('draft', 'published', 'withdrawn')`),
+  ],
+)
+
+export const familyPriceHeads = catalog.table(
+  'family_price_heads',
+  {
+    offerId: uuid('offer_id')
+      .primaryKey()
+      .references(() => offers.id),
+    revisionId: uuid('revision_id').notNull(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.revisionId, t.offerId],
+      foreignColumns: [familyPriceRevisions.id, familyPriceRevisions.offerId],
+      name: 'family_price_head_revision_offer_fk',
+    }),
+  ],
+)
+
+export const familyPricePublications = catalog.table(
+  'family_price_publications',
+  {
+    operationId: uuid('operation_id').primaryKey(),
+    revisionId: uuid('revision_id')
+      .notNull()
+      .references(() => familyPriceRevisions.id),
+    kind: text('kind').notNull(),
+    actorUserId: uuid('actor_user_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    details: jsonb('details').$type<Record<string, unknown>>().notNull(),
+    happenedAt: timestamp('happened_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    check('family_price_publication_kind_ck', sql`${t.kind} in ('publish', 'withdraw')`),
+    index('family_price_publication_revision_idx').on(t.revisionId, t.happenedAt),
+  ],
+)
+
+export const familyPricingQuotes = catalog.table(
+  'family_pricing_quotes',
+  {
+    id: uuid('id').primaryKey(),
+    checkoutContextId: uuid('checkout_context_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    document: jsonb('document').$type<FamilyPricingQuote>().notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    claimedOrderId: uuid('claimed_order_id'),
+    claimedAt: timestamp('claimed_at', { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      'family_pricing_quote_claim_ck',
+      sql`(${t.claimedOrderId} is null and ${t.claimedAt} is null) or (${t.claimedOrderId} is not null and ${t.claimedAt} is not null)`,
+    ),
+    index('family_pricing_quote_context_idx').on(t.checkoutContextId),
+    index('family_pricing_quote_expiry_idx').on(t.expiresAt),
+    uniqueIndex('family_pricing_quote_order_uq')
+      .on(t.claimedOrderId)
+      .where(sql`${t.claimedOrderId} is not null`),
+  ],
+)
+
 export const schema = {
+  familyPriceRevisions,
+  familyPriceHeads,
+  familyPricePublications,
+  familyPricingQuotes,
   products,
   productComponents,
   offers,

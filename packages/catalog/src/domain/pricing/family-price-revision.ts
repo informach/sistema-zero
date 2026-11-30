@@ -1,0 +1,212 @@
+import { InstantSchema, PolicyVersionSchema, VersionSchema } from '@sistemazero/core/contracts'
+import { DomainError } from '@sistemazero/core/errors'
+import {
+  CommercialTermsSchema,
+  calculateSchedulePrice,
+  type FamilyPricingQuote,
+  FamilyPricingQuoteSchema,
+} from '@sistemazero/core/family-commerce'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { z } from 'zod'
+import { FamilyDraftOfferSchema } from './pricing-table'
+
+export const FamilyPriceRevisionSchema = z
+  .strictObject({
+    id: IdentityUuidSchema,
+    offerId: IdentityUuidSchema,
+    productId: IdentityUuidSchema,
+    description: z.string().trim().min(1).max(500),
+    revision: VersionSchema,
+    draft: FamilyDraftOfferSchema,
+    terms: CommercialTermsSchema,
+    guaranteeDays: z.number().int().min(0).max(365),
+    createdAt: InstantSchema,
+    createdBy: IdentityUuidSchema,
+  })
+  .superRefine((revision, ctx) => {
+    if (revision.draft.schedule.version !== revision.revision)
+      ctx.addIssue({ code: 'custom', message: 'Versão da tabela diferente da revisão.' })
+    if (
+      revision.draft.provenance.kind !== 'source' ||
+      revision.draft.approvalState !== 'hypothesis'
+    )
+      ctx.addIssue({ code: 'custom', message: 'Simulação não é revisão comercial publicável.' })
+  })
+  .readonly()
+export type FamilyPriceRevision = z.infer<typeof FamilyPriceRevisionSchema>
+
+export const FamilyPriceDraftCommandSchema = z.strictObject({
+  revisionId: IdentityUuidSchema,
+  offerId: IdentityUuidSchema,
+  expectedPreviousRevision: z.number().int().min(0).max(2_147_483_646),
+  actorUserId: IdentityUuidSchema,
+  sourceCode: z.string().min(1).max(120),
+  terms: CommercialTermsSchema,
+  guaranteeDays: z.number().int().min(0).max(365),
+})
+export type FamilyPriceDraftCommand = z.infer<typeof FamilyPriceDraftCommandSchema>
+export const PublishFamilyPriceSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  expectedHeadId: IdentityUuidSchema.nullable(),
+  actorUserId: IdentityUuidSchema,
+  pricingApprovalRecordRef: IdentityUuidSchema,
+  deliveryQualificationRecordRef: IdentityUuidSchema,
+})
+export type PublishFamilyPrice = z.infer<typeof PublishFamilyPriceSchema>
+export const WithdrawFamilyPriceSchema = z.strictObject({
+  operationId: IdentityUuidSchema,
+  revisionId: IdentityUuidSchema,
+  actorUserId: IdentityUuidSchema,
+  reason: z.string().trim().min(1).max(500),
+})
+export type WithdrawFamilyPrice = z.infer<typeof WithdrawFamilyPriceSchema>
+
+export const QuoteFamilyPricesSchema = z
+  .strictObject({
+    quoteId: IdentityUuidSchema,
+    checkoutContextId: IdentityUuidSchema,
+    items: z
+      .array(
+        z.strictObject({
+          offerId: IdentityUuidSchema,
+          quantity: z.number().int().min(1).max(100_000),
+        }),
+      )
+      .min(1)
+      .max(100),
+  })
+  .refine(
+    (command) => new Set(command.items.map((item) => item.offerId)).size === command.items.length,
+    'Uma oferta deve aparecer uma vez, com sua quantidade total.',
+  )
+export type QuoteFamilyPrices = z.infer<typeof QuoteFamilyPricesSchema>
+export const ClaimFamilyQuoteSchema = z.strictObject({
+  quoteId: IdentityUuidSchema,
+  checkoutContextId: IdentityUuidSchema,
+  orderId: IdentityUuidSchema,
+})
+export type ClaimFamilyQuote = z.infer<typeof ClaimFamilyQuoteSchema>
+
+export class FamilyPricingError extends DomainError {
+  constructor(
+    readonly code:
+      | 'FAMILY_PRICE_CONFLICT'
+      | 'FAMILY_PRICE_UNAVAILABLE'
+      | 'FAMILY_QUOTE_NOT_FOUND'
+      | 'FAMILY_QUOTE_EXPIRED'
+      | 'FAMILY_QUOTE_CLAIMED'
+      | 'FAMILY_COMMERCE_DISABLED'
+      | 'FAMILY_PRICING_NOT_CONFIGURED',
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+/** Fatos vêm da revisão persistida, não de valores enviados pela página. */
+export function buildFamilyQuote(
+  command: QuoteFamilyPrices,
+  revisions: readonly FamilyPriceRevision[],
+  options: {
+    now: Date
+    ttlSeconds: number
+    availabilityEndsAt: string | null
+    checkoutTermsVersion: string
+    newId: () => string
+  },
+): FamilyPricingQuote {
+  const parsed = QuoteFamilyPricesSchema.parse(command)
+  const quotedAt = options.now.toISOString()
+  const checkoutTermsVersion = PolicyVersionSchema.parse(options.checkoutTermsVersion)
+  if (!Number.isInteger(options.ttlSeconds) || options.ttlSeconds < 1 || options.ttlSeconds > 3_600)
+    throw new Error('Validade da cotação inválida.')
+  const byOffer = new Map(
+    revisions.map((revision) => [revision.offerId, FamilyPriceRevisionSchema.parse(revision)]),
+  )
+  if (byOffer.size !== revisions.length || revisions.length !== parsed.items.length)
+    throw new FamilyPricingError(
+      'FAMILY_PRICE_UNAVAILABLE',
+      'Não foi possível resolver todas as ofertas.',
+    )
+  if (revisions.filter((revision) => revision.draft.benefits.familyProfileCapacity > 0).length > 1)
+    throw new FamilyPricingError(
+      'FAMILY_PRICE_UNAVAILABLE',
+      'Escolha um plano base para esta família.',
+    )
+  let expiresAt = options.now.getTime() + options.ttlSeconds * 1_000
+  if (options.availabilityEndsAt !== null)
+    expiresAt = Math.min(expiresAt, Date.parse(InstantSchema.parse(options.availabilityEndsAt)))
+  const components: Array<FamilyPricingQuote['components'][number]> = []
+  const lines: Array<FamilyPricingQuote['snapshot']['lines'][number]> = []
+  for (const item of parsed.items) {
+    const revision = byOffer.get(item.offerId)
+    if (!revision)
+      throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Oferta sem revisão de preço.')
+    const draft = revision.draft
+    // Um plano base atende uma família. Licenças adicionais de biblioteca têm quantidade própria.
+    if (draft.benefits.familyProfileCapacity > 0 && item.quantity !== 1)
+      throw new FamilyPricingError(
+        'FAMILY_PRICE_UNAVAILABLE',
+        'Selecione um contrato ou uma licença por biblioteca.',
+      )
+    const calculated = calculateSchedulePrice(draft.schedule, {
+      qualifyingQuantity: item.quantity,
+      billableQuantity: item.quantity,
+      asOf: quotedAt,
+    })
+    if (calculated.grossCents <= 0)
+      throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Oferta sem preço cobrável.')
+    if (draft.schedule.validThrough !== null)
+      expiresAt = Math.min(expiresAt, Date.parse(draft.schedule.validThrough))
+    const componentId = options.newId()
+    components.push({
+      componentId,
+      priceRevisionId: revision.id,
+      productId: revision.productId,
+      offerId: revision.offerId,
+      offerRevision: revision.revision,
+      description: revision.description,
+      quantity: item.quantity,
+      pricingMode: draft.pricingMode,
+      billingIntervalMonths: draft.billingIntervalMonths,
+      accessPolicy: draft.accessPolicy,
+      terms: revision.terms,
+      guaranteeDays: revision.guaranteeDays,
+      paymentMethods: draft.pricingMode === 'subscription' ? ['card'] : ['pix', 'card'],
+      installmentsMax: 1,
+    })
+    lines.push({
+      componentId,
+      priceScheduleId: draft.schedule.id,
+      priceScheduleVersion: draft.schedule.version,
+      qualifyingQuantity: item.quantity,
+      billableQuantity: item.quantity,
+      quantityBasis: { kind: 'purchase_selection', operationId: parsed.quoteId },
+      blocks: calculated.blocks,
+      grossCents: calculated.grossCents,
+      discountCents: 0,
+      netCents: calculated.grossCents,
+      creditAppliedCents: 0,
+      newMoneyCents: calculated.grossCents,
+    })
+  }
+  const total = lines.reduce((sum, line) => sum + BigInt(line.netCents), 0n)
+  if (total > BigInt(Number.MAX_SAFE_INTEGER))
+    throw new FamilyPricingError('FAMILY_PRICE_UNAVAILABLE', 'Cotação acima do limite monetário.')
+  return FamilyPricingQuoteSchema.parse({
+    checkoutContextId: parsed.checkoutContextId,
+    snapshot: {
+      id: parsed.quoteId,
+      quotedAt,
+      expiresAt: new Date(expiresAt).toISOString(),
+      currency: 'BRL',
+      lines,
+      saleTotalCents: Number(total),
+      appliedCreditCents: 0,
+      newMoneyChargedCents: Number(total),
+      acceptedTermsVersion: checkoutTermsVersion,
+    },
+    components,
+  })
+}

@@ -276,11 +276,44 @@
           "failed": 0,
           "assertions": 52,
           "scope": "Comunidade global explícita apenas no plano completo; não publica nem ativa os rascunhos."
+        },
+        {
+          "kind": "catalog_revision_quote_sql_http",
+          "path": "packages/catalog/tests/db/family-pricing.test.ts",
+          "passed": 18,
+          "failed": 0,
+          "assertions": 65,
+          "scope": "Migrations14/15 oficiais, rascunhos/revisões, publicação/retirada, cotação imutável, reserva bijetiva pedido/cotação, validade após contenção, API com autorização e retomada com venda desligada."
+        },
+        {
+          "kind": "catalog_existing_http_regression",
+          "command": "bun test tests/integration/server.test.ts",
+          "cwd": "packages/catalog",
+          "passed": 67,
+          "failed": 0,
+          "assertions": 185
+        },
+        {
+          "kind": "catalog_release_configuration",
+          "command": "bun test tests/unit/env.test.ts",
+          "cwd": "packages/catalog",
+          "passed": 7,
+          "failed": 0,
+          "assertions": 16
+        },
+        {
+          "kind": "independent_catalog_claim_review",
+          "findings": 1,
+          "corrected": 1,
+          "regressionRed": "0pass/1fail: dois sucessos para o mesmo pedido",
+          "regressionGreen": "18pass/0fail/65asserts",
+          "scope": "Um pedido não pode consumir duas cotações distintas, inclusive concorrentemente."
         }
       ],
       "limitations": [
-        "Catálogo persistido, endpoints de cotação e integração do checkout ainda pendentes.",
-        "Preços permanecem hipóteses comerciais; nenhuma oferta nova ativada."
+        "Seed de preparação/inspeção, leitura administrativa, verificação efetiva de qualificação/beneficiário e integração do checkout/UI ainda pendentes.",
+        "Referências de aprovação são auditáveis, mas não substituem os aceites reais de preço, conteúdo e operação; preços permanecem hipóteses até esse aceite.",
+        "Nenhuma oferta nova ativada e nenhum pagamento criado. FAMILY_COMMERCE_ENABLED inicia false."
       ]
     },
     {
@@ -583,18 +616,18 @@
     }
   ],
   "verificationAtHead": {
-    "sha": "ea7bdc7a71001d4cd54995a1243ab59a5f3b6f38",
+    "sha": "f7e0da71b3e11aed7a174a283425eb891fb26798",
     "sql": {
-      "runId": 46338520649,
+      "runId": 46345967966,
       "result": "success",
       "services": 6
     },
     "types": {
-      "runId": 46338520661,
+      "runId": 46345967963,
       "result": "success",
       "packages": 14
     },
-    "qualification": "Suplementos SQL e tipos; CI global desta revisão continua separado."
+    "qualification": "Suplementos aprovados na base anterior ao bloco Catalog atual. CI global próprio ainda em execução; não equivale à homologação da fase1."
   },
-  "updatedAt": "2026-11-30T03:03:16.243699+00:00"
+  "updatedAt": "2026-11-30T03:39:04.936345+00:00"
 }

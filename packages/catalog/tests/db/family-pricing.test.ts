@@ -1,0 +1,753 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import path from 'node:path'
+import { CommercialTermsSchema } from '@sistemazero/core/family-commerce'
+import { createLogger } from '@sistemazero/core/logging'
+import { eq } from 'drizzle-orm'
+import { migrate } from 'drizzle-orm/postgres-js/migrator'
+import { Elysia } from 'elysia'
+import postgres from 'postgres'
+import { CreateOfferService } from '../../src/application/create-offer/create-offer.service'
+import { FamilyPricingService } from '../../src/application/family-pricing/family-pricing.service'
+import { GetOfferService } from '../../src/application/get-offer/get-offer.service'
+import { QuoteOfferService } from '../../src/application/quote-offer/quote-offer.service'
+import { ResolveOfferEntitlementsService } from '../../src/application/resolve-offer-entitlements/resolve-offer-entitlements.service'
+import { UpdateOfferService } from '../../src/application/update-offer/update-offer.service'
+import type { ClaimFamilyQuote } from '../../src/domain/pricing/family-price-revision'
+import { buildFamilyPriceDrafts } from '../../src/domain/pricing/pricing-table'
+import { DrizzleCouponRepository } from '../../src/infrastructure/persistence/drizzle/coupon.repository'
+import {
+  createDbConnection,
+  type DbConnection,
+} from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleFamilyPricingRepository } from '../../src/infrastructure/persistence/drizzle/family-pricing.repository'
+import { DrizzleOfferRepository } from '../../src/infrastructure/persistence/drizzle/offer.repository'
+import { DrizzleProductRepository } from '../../src/infrastructure/persistence/drizzle/product.repository'
+import {
+  familyPriceRevisions,
+  familyPricingQuotes,
+  offers,
+  products,
+} from '../../src/infrastructure/persistence/drizzle/schema'
+import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { familyPricingRoutes } from '../../src/interfaces/http/routes/family-pricing.routes'
+
+const configuredUrl = process.env.FAMILY_PRICING_TEST_DATABASE_URL
+if (process.env.FAMILY_PRICING_TEST_REQUIRED === '1' && !configuredUrl)
+  throw new Error('FAMILY_PRICING_TEST_DATABASE_URL obrigatória.')
+if (configuredUrl) {
+  const parsed = new URL(configuredUrl)
+  if (
+    !['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname) ||
+    !['/fase1_auth', '/sistemazero'].includes(parsed.pathname)
+  )
+    throw new Error('Prova comercial exige PostgreSQL local descartável identificado.')
+}
+const databaseName = `family_pricing_catalog_${randomUUID().replaceAll('-', '')}`
+const now = new Date('2026-11-29T12:00:00.000Z')
+const terms = CommercialTermsSchema.parse({
+  version: 'terms-test-v1',
+  sha256: 'a'.repeat(64),
+  documentUrl: 'https://terms.example.invalid/familias-v1',
+})
+let connection: DbConnection | null = null
+let admin: ReturnType<typeof postgres> | null = null
+let created = false
+function current() {
+  if (!connection) throw new Error('Banco não preparado.')
+  return connection
+}
+async function failureMessage(action: () => Promise<unknown>) {
+  try {
+    await action()
+  } catch (error) {
+    if (!(error instanceof Error)) throw error
+    return error.message
+  }
+  throw new Error('Operação deveria ter sido recusada.')
+}
+
+describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL real', () => {
+  let repository: DrizzleFamilyPricingRepository
+  function claimEnabled(command: ClaimFamilyQuote, at: Date) {
+    return repository.claim(command, () => at, true)
+  }
+  beforeAll(async () => {
+    if (!configuredUrl) throw new Error('URL ausente.')
+    const url = new URL(configuredUrl)
+    url.pathname = '/postgres'
+    admin = postgres(url.toString(), { max: 1, onnotice: () => {}, connect_timeout: 3 })
+    if (!/^family_pricing_catalog_[0-9a-f]{32}$/.test(databaseName))
+      throw new Error('Nome inválido.')
+    await admin.unsafe(`create database "${databaseName}"`)
+    created = true
+    url.pathname = `/${databaseName}`
+    connection = createDbConnection(url.toString(), { max: 5 })
+    const options = {
+      migrationsFolder: path.join(
+        import.meta.dir,
+        '../../src/infrastructure/persistence/drizzle/migrations',
+      ),
+      migrationsTable: 'catalog_migrations',
+      migrationsSchema: 'drizzle',
+    }
+    await migrate(connection.db, options)
+    await migrate(connection.db, options)
+    repository = new DrizzleFamilyPricingRepository(connection.db, {
+      newId: randomUUID,
+      quoteTtlSeconds: 900,
+      checkoutTermsVersion: 'checkout-test-v1',
+    })
+  }, 60_000)
+  afterAll(async () => {
+    if (connection) await connection.close()
+    if (admin) {
+      try {
+        if (created) await admin.unsafe(`drop database "${databaseName}"`)
+      } finally {
+        await admin.end({ timeout: 2 })
+      }
+    }
+  })
+  beforeEach(async () => {
+    // Banco aleatório criado por este arquivo; nenhuma tabela compartilhada é alcançada.
+    await current()
+      .sql`truncate catalog.products, catalog.offers, catalog.family_price_revisions, catalog.family_price_heads, catalog.family_price_publications, catalog.family_pricing_quotes cascade`
+  })
+
+  async function draftOffer(code = 'familia-completa-12-meses-v1') {
+    const draft = buildFamilyPriceDrafts({
+      scheduleIdForCode: () => randomUUID(),
+      version: 1,
+      validFrom: now.toISOString(),
+    }).find((item) => item.code === code)
+    if (!draft) throw new Error('Código de teste ausente.')
+    const offerId = randomUUID(),
+      productId = randomUUID()
+    await current()
+      .db.insert(products)
+      .values({
+        id: productId,
+        audience: 'kids',
+        sku: `product-${productId}`,
+        slug: `product-${productId}`,
+        name: 'Produto sintético',
+        kind: 'service',
+        status: 'active',
+        createdAt: now,
+        updatedAt: now,
+      })
+    await current()
+      .db.insert(offers)
+      .values({
+        id: offerId,
+        productId,
+        code,
+        slug: `offer-${offerId}`,
+        name: 'Oferta familiar de teste',
+        status: 'draft',
+        priceCents: 1,
+        pricingMode: draft.pricingMode,
+        billingIntervalMonths: draft.billingIntervalMonths,
+        accessMode: draft.accessPolicy.mode,
+        accessDurationValue: draft.accessPolicy.mode === 'fixed' ? draft.accessPolicy.months : null,
+        accessDurationUnit: draft.accessPolicy.mode === 'fixed' ? 'months' : null,
+        content: { commerceModel: 'family_v2' },
+        createdAt: now,
+        updatedAt: now,
+      })
+    const command = {
+      revisionId: randomUUID(),
+      offerId,
+      expectedPreviousRevision: 0,
+      sourceCode: code,
+      actorUserId: randomUUID(),
+      terms,
+      guaranteeDays: 7,
+    }
+    const revision = await repository.createDraft(command, now)
+    return { offerId, productId, revision, command }
+  }
+  async function publish(revisionId: string, expectedHeadId: string | null = null) {
+    return repository.publish(
+      {
+        operationId: randomUUID(),
+        revisionId,
+        expectedHeadId,
+        actorUserId: randomUUID(),
+        pricingApprovalRecordRef: randomUUID(),
+        deliveryQualificationRecordRef: randomUUID(),
+      },
+      now,
+    )
+  }
+  async function active(code?: string) {
+    const item = await draftOffer(code)
+    await publish(item.revision.id)
+    await current().db.update(offers).set({ status: 'active' }).where(eq(offers.id, item.offerId))
+    return item
+  }
+  function selection(offerId: string, quantity = 1) {
+    return {
+      quoteId: randomUUID(),
+      checkoutContextId: randomUUID(),
+      items: [{ offerId, quantity }],
+    }
+  }
+
+  test('rascunho é idempotente, provém da fonte e não publica hipótese sozinho', async () => {
+    const item = await draftOffer()
+    expect(await repository.createDraft(item.command, new Date(now.getTime() + 1_000))).toEqual(
+      item.revision,
+    )
+    expect(item.revision.draft.schedule.bands[0]?.unitPriceCents).toBe(97000)
+    expect(
+      (await current().db.select().from(offers).where(eq(offers.id, item.offerId)))[0]?.priceCents,
+    ).toBe(1)
+    expect(await failureMessage(() => repository.quote(selection(item.offerId), now))).toContain(
+      'não está disponível',
+    )
+    expect(
+      await failureMessage(() =>
+        repository.createDraft({ ...item.command, guaranteeDays: 14 }, now),
+      ),
+    ).toContain('outros parâmetros')
+  })
+
+  test('publicação e retry preservam a revisão, sem transformar o anual em assinatura', async () => {
+    const item = await draftOffer()
+    const command = {
+      operationId: randomUUID(),
+      revisionId: item.revision.id,
+      expectedHeadId: null,
+      actorUserId: randomUUID(),
+      pricingApprovalRecordRef: randomUUID(),
+      deliveryQualificationRecordRef: randomUUID(),
+    }
+    expect(await repository.publish(command, now)).toEqual(item.revision)
+    expect(await repository.publish(command, now)).toEqual(item.revision)
+    const row = (await current().db.select().from(offers).where(eq(offers.id, item.offerId)))[0]
+    expect(row).toMatchObject({
+      status: 'draft',
+      priceCents: 97000,
+      pricingMode: 'one_time',
+      billingIntervalMonths: null,
+      accessMode: 'fixed',
+      accessDurationValue: 12,
+    })
+    expect(
+      await failureMessage(() =>
+        repository.publish({ ...command, pricingApprovalRecordRef: randomUUID() }, now),
+      ),
+    ).toContain('outro comando')
+  })
+
+  test('cotação anual congela termos, preço e dois perfis; claim não inicia renovação automática', async () => {
+    const item = await active()
+    const command = selection(item.offerId)
+    const quote = await repository.quote(command, now)
+    expect(quote.snapshot.saleTotalCents).toBe(97000)
+    expect(item.revision.draft.benefits.familyProfileCapacity).toBe(2)
+    expect(item.revision.draft.benefits.game).toBe(true)
+    expect(quote.components[0]).toMatchObject({
+      pricingMode: 'one_time',
+      billingIntervalMonths: null,
+      accessPolicy: { mode: 'fixed', months: 12 },
+      terms,
+      paymentMethods: ['pix', 'card'],
+      installmentsMax: 1,
+    })
+    expect(await repository.quote(command, new Date(now.getTime() + 1_000))).toEqual(quote)
+    const result = await claimEnabled(
+      {
+        quoteId: command.quoteId,
+        checkoutContextId: command.checkoutContextId,
+        orderId: randomUUID(),
+      },
+      now,
+    )
+    expect(result.quote).toEqual(quote)
+  })
+
+  test('fontes mensal, extra e biblioteca conservam centavos e unidades distintas', async () => {
+    const base = await active('familia-completa-mensal-v1')
+    const extra = await active('perfil-extra-1-meses-v1')
+    const library = await active('biblioteca-school-12-meses-v1')
+    const command = {
+      quoteId: randomUUID(),
+      checkoutContextId: randomUUID(),
+      items: [
+        { offerId: base.offerId, quantity: 1 },
+        { offerId: extra.offerId, quantity: 2 },
+        { offerId: library.offerId, quantity: 2 },
+      ],
+    }
+    const quote = await repository.quote(command, now)
+    expect(quote.snapshot.saleTotalCents).toBe(9700 + 2 * 3990 + 2 * 19900)
+    expect(quote.snapshot.lines.reduce((sum, line) => sum + line.newMoneyCents, 0)).toBe(
+      quote.snapshot.newMoneyChargedCents,
+    )
+    expect(extra.revision.draft.schedule.unit).toBe('additional_profile')
+    expect(library.revision.draft.schedule.unit).toBe('library_family_license')
+    expect(
+      quote.components.find((component) => component.offerId === base.offerId)?.paymentMethods,
+    ).toEqual(['card'])
+  })
+
+  test('dois pedidos concorrentes não consomem a mesma cotação', async () => {
+    const item = await active()
+    const command = selection(item.offerId)
+    await repository.quote(command, now)
+    const orderA = randomUUID(),
+      orderB = randomUUID()
+    const results = await Promise.allSettled(
+      [orderA, orderB].map((orderId) =>
+        claimEnabled(
+          { quoteId: command.quoteId, checkoutContextId: command.checkoutContextId, orderId },
+          now,
+        ),
+      ),
+    )
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1)
+  })
+
+  test('borda de validade é exclusiva e retry não aumenta a vigência', async () => {
+    const item = await active('familia-completa-mensal-v1')
+    const command = selection(item.offerId)
+    const quote = await repository.quote(command, now)
+    const end = new Date(quote.snapshot.expiresAt)
+    expect(await failureMessage(() => repository.quote(command, end))).toContain('expirada')
+    expect(
+      await failureMessage(() =>
+        claimEnabled(
+          {
+            quoteId: quote.snapshot.id,
+            checkoutContextId: quote.checkoutContextId,
+            orderId: randomUUID(),
+          },
+          end,
+        ),
+      ),
+    ).toContain('expirada')
+    const persisted = (
+      await current()
+        .db.select()
+        .from(familyPricingQuotes)
+        .where(eq(familyPricingQuotes.id, command.quoteId))
+    )[0]
+    expect(persisted?.expiresAt).toEqual(end)
+  })
+
+  test('escopo de checkout errado não lê/consome cotação nem troca seus componentes', async () => {
+    const item = await active('familia-completa-mensal-v1')
+    const command = selection(item.offerId)
+    await repository.quote(command, now)
+    expect(
+      await failureMessage(() =>
+        claimEnabled(
+          { quoteId: command.quoteId, checkoutContextId: randomUUID(), orderId: randomUUID() },
+          now,
+        ),
+      ),
+    ).toContain('não encontrada')
+    expect(
+      await failureMessage(() =>
+        repository.quote({ ...command, items: [{ offerId: item.offerId, quantity: 2 }] }, now),
+      ),
+    ).toContain('outra seleção')
+  })
+
+  test('nova revisão não altera cotação anterior nem os termos aceitos pelo pedido', async () => {
+    const item = await active('familia-completa-mensal-v1')
+    const original = await repository.quote(selection(item.offerId), now)
+    const oldRevision = original.components[0]
+    if (!oldRevision) throw new Error('Componente ausente.')
+    const next = await repository.createDraft(
+      {
+        revisionId: randomUUID(),
+        offerId: item.offerId,
+        expectedPreviousRevision: 1,
+        sourceCode: item.command.sourceCode,
+        actorUserId: randomUUID(),
+        guaranteeDays: 14,
+        terms: { ...terms, version: 'terms-test-v2', sha256: 'b'.repeat(64) },
+      },
+      now,
+    )
+    await publish(next.id, oldRevision.priceRevisionId)
+    const newQuote = await repository.quote(selection(item.offerId), now)
+    expect(newQuote.components[0]?.terms.version).toBe('terms-test-v2')
+    const claimed = await claimEnabled(
+      {
+        quoteId: original.snapshot.id,
+        checkoutContextId: original.checkoutContextId,
+        orderId: randomUUID(),
+      },
+      now,
+    )
+    expect(claimed.quote).toEqual(original)
+    expect(claimed.quote.components[0]?.terms.version).toBe('terms-test-v1')
+  })
+
+  test('oferta com preço divergente ou sem qualificação publicada não é cobrada', async () => {
+    const item = await active('arquipelago-mensal-v1')
+    await current().db.update(offers).set({ priceCents: 2 }).where(eq(offers.id, item.offerId))
+    expect(await failureMessage(() => repository.quote(selection(item.offerId), now))).toContain(
+      'diverge',
+    )
+    const draft = await draftOffer('arquipelago-12-meses-v1')
+    await current().db.update(offers).set({ status: 'active' }).where(eq(offers.id, draft.offerId))
+    expect(await failureMessage(() => repository.quote(selection(draft.offerId), now))).toContain(
+      'sem preço publicado',
+    )
+  })
+
+  test('retirar revisão impede novos claims, mas preserva o pedido já reservado e seu retry', async () => {
+    const item = await active('ferramentas-livres-mensal-v1')
+    const quote = await repository.quote(selection(item.offerId), now)
+    const second = await repository.quote(selection(item.offerId), now)
+    const claim = {
+      quoteId: quote.snapshot.id,
+      checkoutContextId: quote.checkoutContextId,
+      orderId: randomUUID(),
+    }
+    const accepted = await claimEnabled(claim, now)
+    const withdraw = {
+      operationId: randomUUID(),
+      revisionId: item.revision.id,
+      actorUserId: randomUUID(),
+      reason: 'Retirada sintética de QA',
+    }
+    await repository.withdraw(withdraw, now)
+    await repository.withdraw(withdraw, now)
+    expect(
+      await failureMessage(() =>
+        claimEnabled(
+          {
+            quoteId: second.snapshot.id,
+            checkoutContextId: second.checkoutContextId,
+            orderId: randomUUID(),
+          },
+          now,
+        ),
+      ),
+    ).toContain('retirada')
+    expect(await claimEnabled(claim, new Date(now.getTime() + 86_400_000))).toEqual(accepted)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyPriceRevisions)
+          .where(eq(familyPriceRevisions.id, item.revision.id))
+      )[0]?.document,
+    ).toEqual(item.revision)
+  })
+
+  test('checkout e manifesto legados recusam o modelo novo, evitando entrega/cobrança errada', async () => {
+    const item = await active()
+    const [offer] = await current().db.select().from(offers).where(eq(offers.id, item.offerId))
+    if (!offer) throw new Error('Oferta ausente.')
+    const offerRepo = new DrizzleOfferRepository(current().db),
+      productRepo = new DrizzleProductRepository(current().db)
+    const resolver = new ResolveOfferEntitlementsService(productRepo)
+    const legacy = new QuoteOfferService(
+      offerRepo,
+      new DrizzleCouponRepository(current().db),
+      productRepo,
+      resolver,
+    )
+    expect(await failureMessage(() => legacy.execute({ offerSlug: offer.slug }))).toContain(
+      'cotação familiar por componentes',
+    )
+    const getOffer = new GetOfferService(
+      offerRepo,
+      productRepo,
+      resolver,
+      createLogger({ level: 'error' }),
+    )
+    expect(await failureMessage(() => getOffer.getEntitlements(offer.id))).toContain(
+      'entrega familiar por componentes',
+    )
+  })
+
+  test('um pedido não aceita duas cotações com preços e periodicidades diferentes', async () => {
+    const monthly = await active('familia-completa-mensal-v1')
+    const annual = await active()
+    const checkoutContextId = randomUUID(),
+      orderId = randomUUID()
+    const first = { ...selection(monthly.offerId), checkoutContextId }
+    const second = { ...selection(annual.offerId), checkoutContextId }
+    await repository.quote(first, now)
+    await repository.quote(second, now)
+    const commands = [first, second].map((quote) => ({
+      quoteId: quote.quoteId,
+      checkoutContextId,
+      orderId,
+    }))
+    const results = await Promise.allSettled(commands.map((command) => claimEnabled(command, now)))
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1)
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1)
+    for (const [index, result] of results.entries()) {
+      const command = commands[index]
+      if (result.status === 'fulfilled' && command)
+        expect(await claimEnabled(command, new Date(now.getTime() + 1_000))).toEqual(result.value)
+    }
+  })
+
+  test('desligar novas vendas impede novo pedido e mantém retomada do aceite anterior', async () => {
+    const item = await active()
+    const first = selection(item.offerId),
+      second = selection(item.offerId)
+    await repository.quote(first, now)
+    await repository.quote(second, now)
+    const claim = {
+      quoteId: first.quoteId,
+      checkoutContextId: first.checkoutContextId,
+      orderId: randomUUID(),
+    }
+    const accepted = await claimEnabled(claim, now)
+    const disabled = new FamilyPricingService(
+      repository,
+      () => new Date(now.getTime() + 86_400_000),
+      false,
+    )
+    expect(() => disabled.quote(selection(item.offerId))).toThrow('não foram liberadas')
+    expect(await disabled.claim(claim)).toEqual(accepted)
+    expect(
+      await failureMessage(() =>
+        disabled.claim({
+          quoteId: second.quoteId,
+          checkoutContextId: second.checkoutContextId,
+          orderId: randomUUID(),
+        }),
+      ),
+    ).toContain('não foram liberadas')
+  })
+
+  test('índice único do banco impede associar a segunda cotação ao mesmo pedido fora do DAO', async () => {
+    const item = await active()
+    const first = selection(item.offerId),
+      second = selection(item.offerId),
+      orderId = randomUUID()
+    await repository.quote(first, now)
+    await repository.quote(second, now)
+    await claimEnabled(
+      { quoteId: first.quoteId, checkoutContextId: first.checkoutContextId, orderId },
+      now,
+    )
+    expect(
+      await failureMessage(
+        () =>
+          current()
+            .sql`update catalog.family_pricing_quotes set claimed_order_id = ${orderId}, claimed_at = ${now.toISOString()}::timestamptz where id = ${second.quoteId}`,
+      ),
+    ).toContain('family_pricing_quote_order_uq')
+  })
+
+  function httpApp(enabled = true) {
+    const logger = createLogger({ level: 'error' })
+    return new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(
+        familyPricingRoutes({
+          service: new FamilyPricingService(repository, () => now, enabled),
+          internalToken: 'family-prices-test-token',
+          invalidateOffer() {},
+        }),
+      )
+  }
+  function request(route: string, body: unknown, headers: Record<string, string> = {}) {
+    return new Request(`http://test${route}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(body),
+    })
+  }
+
+  test('API administrativa usa o ator da borda e exige gestão ativa, sem suporte ou autor declarado', async () => {
+    const item = await draftOffer()
+    const body = {
+      revisionId: randomUUID(),
+      offerId: item.offerId,
+      expectedPreviousRevision: 1,
+      sourceCode: item.command.sourceCode,
+      guaranteeDays: 7,
+      terms,
+    }
+    const app = httpApp(),
+      operatorId = randomUUID()
+    const headers = {
+      'x-internal-token': 'family-prices-test-token',
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      'x-auth-user-id': operatorId,
+    }
+    expect((await app.handle(request('/catalog/admin/family-prices/revisions', body))).status).toBe(
+      401,
+    )
+    expect(
+      (
+        await app.handle(
+          request('/catalog/admin/family-prices/revisions', body, {
+            ...headers,
+            'x-auth-user-role': 'staff',
+          }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await app.handle(
+          request('/catalog/admin/family-prices/revisions', body, {
+            ...headers,
+            'x-auth-user-status': '',
+          }),
+        )
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await app.handle(
+          request('/catalog/admin/family-prices/revisions', body, {
+            ...headers,
+            'x-auth-impersonator-id': randomUUID(),
+          }),
+        )
+      ).status,
+    ).toBe(403)
+    const response = await app.handle(
+      request('/catalog/admin/family-prices/revisions', body, headers),
+    )
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({ createdBy: operatorId, revision: 2 })
+  })
+
+  test('API de cotação/claim exige chamada interna e conserva o snapshot do fluxo real', async () => {
+    const item = await active()
+    const command = selection(item.offerId),
+      app = httpApp()
+    const path = '/catalog/internal/family-prices/quotes'
+    const headers = { 'x-internal-token': 'family-prices-test-token' }
+    expect((await app.handle(request(path, command))).status).toBe(401)
+    expect(
+      (await app.handle(request(path, command, { ...headers, 'x-auth-user-id': randomUUID() })))
+        .status,
+    ).toBe(403)
+    const response = await app.handle(request(path, command, headers))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ snapshot: { saleTotalCents: 97000 } })
+    const accepted = await app.handle(
+      request(
+        `${path}/${command.quoteId}/claim`,
+        { checkoutContextId: command.checkoutContextId, orderId: randomUUID() },
+        headers,
+      ),
+    )
+    expect(accepted.status).toBe(200)
+    expect(await accepted.json()).toMatchObject({
+      quote: { snapshot: { id: command.quoteId, saleTotalCents: 97000 } },
+    })
+  })
+
+  test('API antiga não altera preço, termos ou modelo da oferta familiar e não ativa sem qualificação própria', async () => {
+    const item = await draftOffer()
+    const offerRepo = new DrizzleOfferRepository(current().db),
+      productRepo = new DrizzleProductRepository(current().db)
+    const resolver = new ResolveOfferEntitlementsService(productRepo),
+      logger = createLogger({ level: 'error' })
+    const update = new UpdateOfferService(offerRepo, productRepo, resolver, logger)
+    expect(
+      await failureMessage(() => update.execute({ id: item.offerId, priceCents: 9 })),
+    ).toContain('revisão comercial')
+    expect(
+      await failureMessage(() => update.execute({ id: item.offerId, content: null })),
+    ).toContain('não pode ser retirado')
+    expect(
+      await failureMessage(() => update.execute({ id: item.offerId, status: 'active' })),
+    ).toContain('qualificação')
+    const create = new CreateOfferService(offerRepo, productRepo, resolver, logger)
+    expect(
+      await failureMessage(() =>
+        create.execute({
+          productId: item.productId,
+          code: 'invalid-active-family',
+          slug: 'invalid-active-family',
+          name: 'Inválida',
+          priceCents: 9700,
+          status: 'active',
+          content: { commerceModel: 'family_v2' },
+        }),
+      ),
+    ).toContain('rascunho')
+  })
+
+  test('cotação que expira enquanto aguarda trava não é reservada com horário antigo', async () => {
+    const item = await active()
+    const selected = selection(item.offerId)
+    const quote = await repository.quote(selected, now)
+    let released = () => {
+      throw new Error('Barreira ainda não preparada.')
+    }
+    let ready = () => {
+      throw new Error('Barreira ainda não preparada.')
+    }
+    const release = new Promise<void>((resolve) => {
+      released = resolve
+    })
+    const acquired = new Promise<void>((resolve) => {
+      ready = resolve
+    })
+    const blocker = current().sql.begin(async (tx) => {
+      await tx`select id from catalog.offers where id = ${item.offerId} for update`
+      ready()
+      await release
+    })
+    await acquired
+    let at = now,
+      reads = 0,
+      waiting = false
+    const result = failureMessage(() =>
+      repository.claim(
+        {
+          quoteId: selected.quoteId,
+          checkoutContextId: selected.checkoutContextId,
+          orderId: randomUUID(),
+        },
+        () => {
+          reads++
+          return at
+        },
+        true,
+      ),
+    )
+    try {
+      // Esperar o estado real de contenção no servidor; não usar atraso fixo.
+      for (let attempt = 0; attempt < 100 && !waiting; attempt++) {
+        const rows = await current()
+          .sql`select exists(select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock') as waiting`
+        waiting = rows[0]?.waiting === true
+      }
+      at = new Date(quote.snapshot.expiresAt)
+    } finally {
+      released()
+      await blocker
+    }
+    expect(await result).toContain('expirada')
+    expect(waiting).toBe(true)
+    expect(reads).toBe(1)
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(familyPricingQuotes)
+          .where(eq(familyPricingQuotes.id, selected.quoteId))
+      )[0]?.claimedOrderId,
+    ).toBeNull()
+  })
+})

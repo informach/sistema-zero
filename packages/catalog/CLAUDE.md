@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/catalog
 
+## Fase 1: revisões e cotações familiares (30/11/2026, em integração)
+
+`FamilyPricingService` + `DrizzleFamilyPricingRepository` possuem DI real e rotas
+`/catalog/admin/family-prices/revisions` e `/catalog/internal/family-prices/quotes`
+(com publicação/retirada e claim). Token obrigatório inclusive em dev; mutações administrativas
+exigem admin/superadmin ativo e recusam suporte. Não há rota de compra pública neste bloco.
+
+Migrations geradas 0014/0015 criam revisões imutáveis, head, publicações auditáveis e cotações.
+Reserva trava pedido e depois cotação; índice único protege pedido→cotação. Retry retorna o
+recibo original. Horário é reavaliado após as travas; `claimedAt` não é aceite humano nem
+pagamento. Fonte/termos antigos ficam congelados na cotação; retirada bloqueia nova reserva.
+O anual direto é avulso, não assinatura. `additional_profile` é unidade própria.
+
+`commerceModel: family_v2` é exclusivo de oferta nova inicialmente em draft; não converter
+oferta antiga. Cotação e entrega legadas recusam esse marcador. O editor genérico não muda
+seus termos/preço nem a ativa; ativação própria/qualificação seguem na implementação. Biblioteca
+pode ter quantidade de licenças próprias, cada uma para dois perfis, sem ampliar o plano base.
+
+FAMILY_COMMERCE_ENABLED começa false; habilitação exige FAMILY_CHECKOUT_TERMS_VERSION e
+token. FAMILY_QUOTE_TTL_SECONDS padrão 900, máximo 3600. Fonte de preço é hipótese e não ativa
+venda. Referências auditáveis de aprovação/qualificação ainda não substituem sua verificação
+pelo dono de conteúdo/operação. Seed, elegibilidade, desconto/crédito, checkout, entrega e
+UI continuam pendentes. Prova SQL opt-in exige FAMILY_PRICING_TEST_DATABASE_URL, cria banco
+aleatório próprio e usa migrations reais (CI obrigatório, sem depender de env local).
+
 ## Fonte de preços familiares da fase 1 (em implementação)
 
 - `scripts/export-family-pricing.py write|check` exporta o literal `PRECOS` da proposta com hash da origem; só na autoria/CI. Runtime usa JSON local validado, sem Python nem import de `docs`.

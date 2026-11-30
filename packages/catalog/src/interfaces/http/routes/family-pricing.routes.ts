@@ -1,0 +1,139 @@
+import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
+import { IDENTITY_UUID_PATTERN, IdentityUuidSchema } from '@sistemazero/core/identity'
+import { Elysia, t } from 'elysia'
+import type { FamilyPricingService } from '../../../application/family-pricing/family-pricing.service'
+import { assertInternalCaller } from '../auth'
+
+export function familyPricingRoutes(deps: {
+  service: FamilyPricingService
+  internalToken: string | undefined
+  invalidateOffer: () => void
+}) {
+  const id = t.String({ pattern: IDENTITY_UUID_PATTERN })
+  const terms = t.Object(
+    {
+      version: t.String({ minLength: 1, maxLength: 120 }),
+      sha256: t.String({ pattern: '^[a-f0-9]{64}$' }),
+      documentUrl: t.String({ pattern: '^https://', maxLength: 2000 }),
+    },
+    { additionalProperties: false },
+  )
+  const internal = (headers: Record<string, string | undefined>) => {
+    if (!deps.internalToken?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
+    assertInternalCaller(headers['x-internal-token'], deps.internalToken)
+  }
+  const operator = (headers: Record<string, string | undefined>) => {
+    internal(headers)
+    if (
+      headers['x-auth-user-status'] !== 'active' ||
+      !['admin', 'superadmin'].includes(headers['x-auth-user-role'] ?? '') ||
+      headers['x-auth-impersonator-id']
+    )
+      throw new ForbiddenError('Esta operação exige a gestão comercial autenticada.')
+    const actor = IdentityUuidSchema.safeParse(headers['x-auth-user-id'])
+    if (!actor.success) throw new UnauthorizedError('Identidade comercial ausente.')
+    return actor.data
+  }
+  const checkout = (headers: Record<string, string | undefined>) => {
+    internal(headers)
+    if (headers['x-auth-user-id'] || headers['x-auth-impersonator-id'])
+      throw new ForbiddenError('Use o fluxo interno do checkout.')
+  }
+  return new Elysia()
+    .post(
+      '/catalog/admin/family-prices/revisions',
+      ({ body, headers, set }) => {
+        const actorUserId = operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.createDraft({ ...body, actorUserId })
+      },
+      {
+        body: t.Object(
+          {
+            revisionId: id,
+            offerId: id,
+            expectedPreviousRevision: t.Integer({ minimum: 0, maximum: 2147483646 }),
+            sourceCode: t.String({ minLength: 1, maxLength: 120 }),
+            terms,
+            guaranteeDays: t.Integer({ minimum: 0, maximum: 365 }),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/admin/family-prices/revisions/:id/publish',
+      async ({ body, headers, params, set }) => {
+        const actorUserId = operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        const result = await deps.service.publish({ ...body, revisionId: params.id, actorUserId })
+        deps.invalidateOffer()
+        return result
+      },
+      {
+        params: t.Object({ id }),
+        body: t.Object(
+          {
+            operationId: id,
+            expectedHeadId: t.Union([id, t.Null()]),
+            pricingApprovalRecordRef: id,
+            deliveryQualificationRecordRef: id,
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/admin/family-prices/revisions/:id/withdraw',
+      async ({ body, headers, params, set }) => {
+        const actorUserId = operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        await deps.service.withdraw({ ...body, revisionId: params.id, actorUserId })
+        deps.invalidateOffer()
+        return { state: 'withdrawn' }
+      },
+      {
+        params: t.Object({ id }),
+        body: t.Object(
+          { operationId: id, reason: t.String({ minLength: 1, maxLength: 500 }) },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/internal/family-prices/quotes',
+      ({ headers, body, set }) => {
+        checkout(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.quote(body)
+      },
+      {
+        body: t.Object(
+          {
+            quoteId: id,
+            checkoutContextId: id,
+            items: t.Array(
+              t.Object(
+                { offerId: id, quantity: t.Integer({ minimum: 1, maximum: 100000 }) },
+                { additionalProperties: false },
+              ),
+              { minItems: 1, maxItems: 100 },
+            ),
+          },
+          { additionalProperties: false },
+        ),
+      },
+    )
+    .post(
+      '/catalog/internal/family-prices/quotes/:id/claim',
+      ({ headers, body, params, set }) => {
+        checkout(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.claim({ quoteId: params.id, ...body })
+      },
+      {
+        params: t.Object({ id }),
+        body: t.Object({ checkoutContextId: id, orderId: id }, { additionalProperties: false }),
+      },
+    )
+}

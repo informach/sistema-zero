@@ -1,5 +1,6 @@
 import type { Logger } from '@sistemazero/core/logging'
 import type { OfferAggregate } from '../../domain/offer/offer.aggregate'
+import { OfferNotAvailableError } from '../../domain/offer/offer.errors'
 import type { OfferRepository } from '../../domain/ports/offer-repository.port'
 import type { ProductRepository } from '../../domain/ports/product-repository.port'
 import { ProductNotFoundError } from '../../domain/product/product.errors'
@@ -68,6 +69,8 @@ export class GetOfferService {
       (await this.offers.findBySlug(idOrSlug)) ??
       (isUuid(idOrSlug) ? await this.offers.findById(idOrSlug) : null)
     if (!offer) return null
+    if (offer.content?.commerceModel === 'family_v2')
+      throw new OfferNotAvailableError('Esta oferta exige a entrega familiar por componentes.')
     const resolved = await this.resolver.execute(offer)
     // `maxProfiles` (teto de perfis kids) vem da OFERTA, não do produto. Injeta no
     // fulfillment do entitlement PRIMÁRIO (e descarta qualquer valor legado vindo do

@@ -20,6 +20,7 @@ name: Famílias e Escolas — SQL
     - packages/members/**
     - packages/payments/**
     - packages/funnel/**
+    - packages/catalog/**
     - packages/core/**
     - .github/workflows/familias-escolas-sql.yml
   workflow_dispatch: {}
@@ -113,6 +114,14 @@ jobs:
           command: bun test tests/integration/extra-profile-slots-postgres.test.ts
           database_env:
             MEMBER_COMMERCE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/funnel_extra_review_ci
+        - service: Catalog
+          package: packages/catalog
+          port: '55432'
+          databases: ''
+          command: bun test tests/db/family-pricing.test.ts
+          database_env:
+            FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+            FAMILY_PRICING_TEST_REQUIRED: '1'
     services:
       postgres:
         image: postgres:16

@@ -29,6 +29,8 @@ export interface OfferItem {
 
 /** Núcleo comercial de apresentação que o funil renderiza (a copy longa fica no funil). */
 export interface OfferContent {
+  /** Cotação/aceite por componentes; o checkout legado não pode cobrar esta oferta. */
+  commerceModel?: 'family_v2'
   memberPromotion?: import('@sistemazero/core/commerce').MemberPromotion
   checkoutTerms?: import('@sistemazero/core/commerce').CheckoutTerms
   badge?: string
@@ -212,6 +214,11 @@ export class OfferAggregate extends AggregateRoot<string> {
   }
 
   static create(input: CreateOfferInput): OfferAggregate {
+    if (
+      input.content?.commerceModel === 'family_v2' &&
+      (input.status ?? DEFAULT_OFFER_STATUS) !== 'draft'
+    )
+      throw new ValidationError('Nova oferta familiar começa em rascunho e usa liberação própria.')
     const now = input.now ?? new Date()
     const name = input.name.trim()
     if (!name) throw new ValidationError('Nome da oferta é obrigatório')

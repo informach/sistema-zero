@@ -343,6 +343,13 @@ jobs:
         env:
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
 
+      - name: Preços e cotações familiares Catalog (Postgres real)
+        working-directory: packages/catalog
+        run: bun test tests/db/family-pricing.test.ts
+        env:
+          FAMILY_PRICING_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          FAMILY_PRICING_TEST_REQUIRED: '1'
+
       # O passo geral não fornece TEST_DATABASE_URL: sem estas etapas, as provas
       # financeiras de transação, concorrência e migrações seriam puladas.
       - name: Criar bancos descartáveis de Payments e Messaging

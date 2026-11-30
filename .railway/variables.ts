@@ -16,6 +16,9 @@ const common: Record<string, string[]> = {
     'PORT',
   ],
   catalog: [
+    'FAMILY_CHECKOUT_TERMS_VERSION',
+    'FAMILY_COMMERCE_ENABLED',
+    'FAMILY_QUOTE_TTL_SECONDS',
     'DATABASE_POOL_MAX',
     'DATABASE_URL',
     'INTERNAL_API_TOKEN',

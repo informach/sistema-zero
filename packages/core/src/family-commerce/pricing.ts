@@ -19,6 +19,7 @@ export const PriceScheduleSchema = z
     buyer: z.enum(['family', 'institution']),
     unit: z.enum([
       'family_contract',
+      'additional_profile',
       'educational_seat',
       'operational_unit',
       'workshop_participation',
