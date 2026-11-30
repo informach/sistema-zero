@@ -182,7 +182,9 @@ test('revisão regional Python confere o snapshot inteiro sem conceder edição'
     '/analysis.html',
   )
   const changed = structuredClone(f.project)
-  changed.assets = changed.assets?.map(asset => asset.regional ? { ...asset, regional: { ...asset.regional, sha256: '0'.repeat(64) } } : asset)
+  changed.assets = changed.assets?.map((asset) =>
+    asset.regional ? { ...asset, regional: { ...asset.regional, sha256: '0'.repeat(64) } } : asset,
+  )
   await expect(environment.resolvePythonAnalysis(changed, f.controller.signal)).rejects.toThrow()
   expect(f.calls).toHaveLength(2)
 })

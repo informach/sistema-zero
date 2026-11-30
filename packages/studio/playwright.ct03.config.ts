@@ -6,9 +6,21 @@ if (!server || Array.isArray(server)) throw Error('A prova precisa de um servido
 
 export default defineConfig({
   ...runtime,
-  testMatch: ['pinta-project-regional-js.spec.ts', 'python-pinta-regional.spec.ts', 'python-pinta-2d-browser.spec.ts'],
+  testMatch: [
+    'pinta-project-regional-js.spec.ts',
+    'python-pinta-regional.spec.ts',
+    'python-pinta-2d-browser.spec.ts',
+  ],
   timeout: 60_000,
   retries: 0,
   projects: [{ name: 'chromium', use: { channel: 'chromium' } }],
-  webServer: { ...server, env: { ...server.env, PYTHON_PROBE_EDITOR: '1', PYTHON_PROBE_PINTA_SCENES: '1', PYTHON_PROBE_PINTA_MATERIALS: '1' } },
+  webServer: {
+    ...server,
+    env: {
+      ...server.env,
+      PYTHON_PROBE_EDITOR: '1',
+      PYTHON_PROBE_PINTA_SCENES: '1',
+      PYTHON_PROBE_PINTA_MATERIALS: '1',
+    },
+  },
 })

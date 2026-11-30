@@ -38,7 +38,11 @@ export function assertPintaModelReferences(
           'Atualize o editor antes de trocar este modelo completo. O desenho anterior foi mantido.',
         )
     }
-    if (!marker(incoming)) continue
+    if (!marker(incoming)) {
+      if (!marker(old) && !isGalleryDeliveryConfig(block.content.gallery, 'pinta') && canonicalJson(old ?? null) !== canonicalJson(incoming ?? null))
+        throw new ValidationError('Atualize o editor para guardar o desenho completo. O rascunho anterior foi mantido.')
+      continue
+    }
     const parsed = PintaLessonModelSchema.safeParse(incoming)
     if (!parsed.success || !proofs.some((proof) => same(proof, parsed.data)))
       throw new ValidationError(

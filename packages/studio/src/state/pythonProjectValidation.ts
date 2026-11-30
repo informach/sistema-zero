@@ -4,9 +4,9 @@ import {
 } from '@sistemazero/core/studio/project-document'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { assertPintaImageAssets } from '../core/pintaImageAsset'
+import type { PintaRegionalProjectAdmissions } from '../core/pintaRegionalProjectAdmission'
 import { hasRegionalPintaReference } from '../core/pintaRegionalReference'
 import { isDocumentRecord } from '../core/projectDocument'
-import type { PintaRegionalProjectAdmissions } from '../core/pintaRegionalProjectAdmission'
 import {
   assertProjectContentPreserved,
   ProjectDocumentError,
@@ -88,13 +88,22 @@ export async function refinePythonClassicProjectDocument(
 
 /** Captures and admits the complete source/materials for snapshot and portable writers.
  * A pure reader: no storage access, runtime grant or dependency installation. */
-export async function preparePythonProjectMaterials(raw: unknown, options: { signal?: AbortSignal } = {}) {
+export async function preparePythonProjectMaterials(
+  raw: unknown,
+  options: { signal?: AbortSignal } = {},
+) {
   const { signal } = options
   signal?.throwIfAborted()
   const captured = copyStudioProjectJson(raw)
-  const regional = isDocumentRecord(captured) && Array.isArray(captured.assets) && captured.assets.some(hasRegionalPintaReference)
+  const regional =
+    isDocumentRecord(captured) &&
+    Array.isArray(captured.assets) &&
+    captured.assets.some(hasRegionalPintaReference)
   const regionalMaterials = regional
-    ? await (await import('../core/pintaRegionalProjectAdmission')).admitRegionalProjectAssets(captured.assets, signal)
+    ? await (await import('../core/pintaRegionalProjectAdmission')).admitRegionalProjectAssets(
+        captured.assets,
+        signal,
+      )
     : undefined
   signal?.throwIfAborted()
   const project = await refinePythonProjectDocument(captured, { regionalMaterials })

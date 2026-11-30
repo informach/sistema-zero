@@ -15,8 +15,8 @@ import { assertPythonVisualDraftSettled } from '../../python/blocks/workspaceDra
 import { isRegionalProjectScope } from '../../state/projectStorageRuntime'
 import {
   type PythonProjectDocument,
-  pythonFilesToTree,
   preparePythonProjectMaterials,
+  pythonFilesToTree,
 } from '../../state/pythonProjectValidation'
 import type { PythonExecutionSnapshot } from './protocol'
 
@@ -41,8 +41,11 @@ export async function preparePythonExecutionSnapshot(
   const scope = options[PRIVATE_REGIONAL_PROJECT]
   if (scope && !isRegionalProjectScope(scope)) throw new Error(UNSUPPORTED_PINTA_REGION)
   const { signal } = options
-  const lifetime = signal && scope?.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope?.signal)
-  const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, { signal: lifetime })
+  const lifetime =
+    signal && scope?.signal ? AbortSignal.any([signal, scope.signal]) : (signal ?? scope?.signal)
+  const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, {
+    signal: lifetime,
+  })
   const snapshot = await snapshotFromDocument(project, regionalMaterials)
   lifetime?.throwIfAborted()
   if (regionalMaterials) snapshotsWithPintaScenes.add(snapshot)
