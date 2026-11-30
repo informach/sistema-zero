@@ -5,6 +5,10 @@ import type { PurchaseFulfillmentSnapshot } from '@sistemazero/core/commerce'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
 import { GrantEntitlementService } from '../../../members/src/application/grant-entitlement/grant-entitlement.service'
+import {
+  financialCoverageAt,
+  normalizeFinancialCoverage,
+} from '../../../members/src/domain/entitlement/financial-coverage'
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -66,9 +70,11 @@ afterAll(async () => {
   }
 })
 
-async function fixture() {
+async function fixture(
+  options: { accountId?: string; fulfillment?: PurchaseFulfillmentSnapshot } = {},
+) {
   const consumerId = 'actual-payments-owner',
-    accountId = randomUUID(),
+    accountId = options.accountId ?? randomUUID(),
     paidAt = new Date('2026-11-29T10:00:00.000Z')
   const payment = PaymentAggregate.create({
     consumerId,
@@ -89,7 +95,7 @@ async function fixture() {
   const current = await journal.observe(source, consumerId)
   const observation = await journal.resolveCurrent(current.reference, consumerId)
   let now = Date.parse(observation.observedAt) + 100
-  const fulfillment: PurchaseFulfillmentSnapshot = {
+  const fulfillment: PurchaseFulfillmentSnapshot = options.fulfillment ?? {
     version: 1,
     offerId: randomUUID(),
     offerSlug: `source-${randomUUID()}`,
@@ -211,6 +217,33 @@ test('an empty accepted source retains its version before the actual paid grant 
   expect(Number(head?.source_version)).toBe(f.pending.reference.sourceVersion)
   expect(head?.snapshot.facts.captures).toHaveLength(0)
   expect((await f.unit.run(f.input, (scope) => f.prepared.apply(scope))).value?.granted).toBe(2)
+})
+
+test('real Payments evidence and a stored stacked purchase anchor produce the original six-month window', async () => {
+  const first = await fixture()
+  await first.unit.run(first.input, (scope) => first.prepared.apply(scope))
+  const second = await fixture({
+    accountId: first.accountId,
+    fulfillment: { ...first.fulfillment, stackOnActiveSameOffer: true },
+  })
+  const result = await second.unit.run(second.input, async (scope) => {
+    await second.prepared.apply(scope)
+    const item = await scope.entitlements.findByIdempotencyKey(
+      `payment:${second.source.id}:${second.fulfillment.items[0]!.productId}`,
+    )
+    if (!item?.snapshot.accessStartsAt) throw new Error('Actual stacked purchase anchor missing')
+    return normalizeFinancialCoverage(scope.observation.snapshot, {
+      accessPolicy: item.snapshot.accessPolicy,
+      oneTimeStartsAt: item.snapshot.accessStartsAt,
+    })
+  })
+  expect(result.value?.windows[0]?.startsAt).toBe('2027-05-29T10:00:00.000Z')
+  expect(result.value?.windows[0]?.endsAt).toBe('2027-11-29T10:00:00.000Z')
+  if (!result.value) throw new Error('Actual financial coverage missing')
+  expect(financialCoverageAt(result.value, second.input.observation.observedAt).current).toBeNull()
+  expect(financialCoverageAt(result.value, '2027-05-29T10:00:00.000Z').current?.endsAt).toBe(
+    '2027-11-29T10:00:00.000Z',
+  )
 })
 
 test('a prepared grant for a different payment cannot use an accepted source transaction', async () => {
@@ -413,7 +446,18 @@ test('proof expires while waiting for another connection to release the actual b
 
 test('caller mutations after the first await cannot replace ownership, contract or verified evidence', async () => {
   const f = await fixture()
-  const operation = f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  const operation = f.unit.run(f.input, (scope) => {
+    expect(Object.isFrozen(scope)).toBe(true)
+    expect(scope.observation.snapshot.facts.status).toBe('PAID')
+    expect(Object.isFrozen(scope.observation)).toBe(true)
+    expect(Object.isFrozen(scope.observation.snapshot.facts.captures[0])).toBe(true)
+    const coverage = normalizeFinancialCoverage(scope.observation.snapshot, {
+      accessPolicy: f.contract.proposal.accessPolicy,
+      oneTimeStartsAt: f.contract.proposal.purchasedAt.toISOString(),
+    })
+    expect(coverage.windows).toHaveLength(1)
+    return f.prepared.apply(scope)
+  })
   f.input.accountId = randomUUID()
   f.input.expectedConsumerId = 'changed-owner'
   f.input.contractHash = 'b'.repeat(64)

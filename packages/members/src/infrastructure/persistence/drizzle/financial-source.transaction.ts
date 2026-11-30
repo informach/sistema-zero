@@ -14,9 +14,9 @@ import {
 import type {
   FinancialSourceApplication,
   FinancialSourceApplicationResult,
+  FinancialSourceScope,
   FinancialSourceUnitOfWork,
 } from '../../../domain/ports/financial-source-transaction.port'
-import type { GrantEntitlementScope } from '../../../domain/ports/purchase-contract.port'
 import { lockBillingAccountState } from './billing-owner-lock'
 import type { Database } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
@@ -36,7 +36,7 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
 
   async run<T>(
     input: FinancialSourceApplication,
-    work: (scope: GrantEntitlementScope) => Promise<T>,
+    work: (scope: FinancialSourceScope) => Promise<T>,
   ): Promise<FinancialSourceApplicationResult<T>> {
     const owner = IdentityUuidSchema.safeParse(input.accountId)
     if (!owner.success || !/^[a-f0-9]{64}$/.test(input.contractHash))
@@ -176,12 +176,13 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
         await completeReceipt(tx, reference.eventId, 'obsolete', now)
         return { outcome: 'account-deleted', sourceVersion: reference.sourceVersion }
       }
-      const scope: GrantEntitlementScope = {
+      const scope: FinancialSourceScope = Object.freeze({
         accountId,
         source: Object.freeze({ ...reference.source }),
+        observation: freezeObservation(observation),
         entitlements: new DrizzleEntitlementRepository(tx),
         contracts,
-      }
+      })
       const value = await work(scope)
       const contract = await scope.contracts.find(accountId, reference.source)
       if (!contract || contract.contractHash !== input.contractHash)
@@ -213,6 +214,37 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
       throw new FinancialSourceUnavailableError()
     }
   }
+}
+
+/** Fixed wire shape: copy and freeze every nested object/array without assertions or generic casts. */
+function freezeObservation(value: FinancialSourceObservation) {
+  return Object.freeze({
+    ...value,
+    reference: Object.freeze({
+      ...value.reference,
+      source: Object.freeze({ ...value.reference.source }),
+    }),
+    snapshot: Object.freeze({
+      ...value.snapshot,
+      facts: Object.freeze({
+        ...value.snapshot.facts,
+        source: Object.freeze({ ...value.snapshot.facts.source }),
+        purchaseContract: value.snapshot.facts.purchaseContract
+          ? Object.freeze({ ...value.snapshot.facts.purchaseContract })
+          : null,
+        captures: Object.freeze(
+          value.snapshot.facts.captures.map((capture) =>
+            Object.freeze({
+              ...capture,
+              billingPeriod: capture.billingPeriod
+                ? Object.freeze({ ...capture.billingPeriod })
+                : null,
+            }),
+          ),
+        ),
+      }),
+    }),
+  })
 }
 
 async function applicationHash(value: {
