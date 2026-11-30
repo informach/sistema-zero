@@ -53,6 +53,89 @@ const tokenCalls = (calls: Call[]) =>
   calls.filter((c) => c.url.includes('/oauth/token') || c.url.endsWith('/authorize'))
 const urlCalls = (calls: Call[], fragment: string) => calls.filter((c) => c.url.includes(fragment))
 
+test('creation recovery uses actual read clients and never sends a resource-creation POST', async () => {
+  const localReference = '4edf0c09-21fd-4483-868e-4cb3a81db922'
+  const txid = localReference.replaceAll('-', '')
+  const calls = installFetch(({ url }) => {
+    if (url.endsWith('/oauth/token') || url.endsWith('/authorize'))
+      return jsonResponse(200, { access_token: 'controlled-token' })
+    if (url.endsWith(`/cob/${txid}`))
+      return jsonResponse(200, { txid, status: 'ATIVA', valor: { original: '27.00' } })
+    if (url.endsWith('/charge/391'))
+      return jsonResponse(200, {
+        data: {
+          charge_id: 391,
+          custom_id: localReference,
+          status: 'waiting',
+          total: 2700,
+          items: [{ value: 2700, amount: 1 }],
+          payment: { method: 'credit_card' },
+        },
+      })
+    if (url.endsWith('/subscription/81'))
+      return jsonResponse(200, {
+        data: {
+          subscription_id: 81,
+          custom_id: localReference,
+          status: 'active',
+          value: 9700,
+          payment_method: 'credit_card',
+          plan: { plan_id: 3, interval: 1, repeats: null },
+        },
+      })
+    return jsonResponse(404, {})
+  })
+  const gateway = new EfiPaymentGateway(pixClient(), creationCobrancasClient())
+  expect(gateway.pixCreationReference(localReference)).toBe(txid)
+  expect((await gateway.observeCreatedCharge({ method: 'PIX', id: txid })).amountInCents).toBe(
+    2700n,
+  )
+  expect(
+    (await gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '391' })).localReference,
+  ).toBe(localReference)
+  expect((await gateway.observeCreatedSubscription('81')).planId).toBe('3')
+  expect(
+    calls
+      .filter((call) => !call.url.endsWith('/oauth/token') && !call.url.endsWith('/authorize'))
+      .map((call) => call.method),
+  ).toEqual(['GET', 'GET', 'GET'])
+})
+
+test('creation reader refuses a foreign method and missing response identity', async () => {
+  let omitId = false
+  const calls = installFetch(({ url }) => {
+    if (url.endsWith('/authorize')) return jsonResponse(200, { access_token: 'controlled-token' })
+    return jsonResponse(200, {
+      data: {
+        ...(omitId ? {} : { charge_id: 391 }),
+        status: 'paid',
+        total: 2700,
+        items: [{ value: 2700, amount: 1 }],
+        payment: { method: 'credit_card' },
+      },
+    })
+  })
+  const gateway = new EfiPaymentGateway(pixClient(), creationCobrancasClient())
+  await expect(
+    gateway.observeCreatedCharge({ method: 'BOLETO', id: '391' }),
+  ).rejects.toBeInstanceOf(EfiGatewayError)
+  omitId = true
+  await expect(
+    gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '391' }),
+  ).rejects.toBeInstanceOf(EfiGatewayError)
+  const before = calls.length
+  await expect(
+    gateway.observeCreatedCharge({ method: 'CREDIT_CARD', id: '../other' }),
+  ).rejects.toBeInstanceOf(EfiGatewayError)
+  await expect(gateway.observeCreatedSubscription('81/../391')).rejects.toBeInstanceOf(
+    EfiGatewayError,
+  )
+  expect(calls.length).toBe(before)
+  expect(
+    calls.filter((call) => !call.url.endsWith('/authorize')).every((call) => call.method === 'GET'),
+  ).toBe(true)
+})
+
 function pixClient(overrides: Partial<ConstructorParameters<typeof EfiClient>[0]> = {}) {
   return new EfiClient({
     clientId: 'id',
@@ -64,6 +147,17 @@ function pixClient(overrides: Partial<ConstructorParameters<typeof EfiClient>[0]
     retryBaseMs: 1,
     requestTimeoutMs: 1000,
     ...overrides,
+  })
+}
+
+function creationCobrancasClient() {
+  return new EfiCobrancasClient({
+    clientId: 'controlled-id',
+    clientSecret: 'controlled-secret',
+    sandbox: true,
+    maxRetries: 0,
+    requestTimeoutMs: 1000,
+    totalBudgetMs: 1000,
   })
 }
 

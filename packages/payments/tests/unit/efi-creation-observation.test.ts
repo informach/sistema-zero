@@ -1,0 +1,212 @@
+import { describe, expect, test } from 'bun:test'
+import {
+  parseCreatedCharge,
+  parseCreatedPix,
+  parseCreatedSubscription,
+} from '../../src/infrastructure/gateways/efi/efi-creation-observation'
+
+const localReference = '4edf0c09-21fd-4483-868e-4cb3a81db922'
+function card() {
+  return {
+    data: {
+      charge_id: 391,
+      custom_id: localReference,
+      total: 2700,
+      status: 'approved',
+      items: [{ value: 1350, amount: 2 }],
+      payment: { method: 'credit_card', created_at: '2026-11-30 10:00:00' },
+    },
+  }
+}
+function subscription() {
+  return {
+    data: {
+      subscription_id: 81,
+      custom_id: localReference,
+      value: 9700,
+      status: 'active',
+      payment_method: 'credit_card',
+      plan: { plan_id: 3, interval: 1, repeats: null },
+    },
+  }
+}
+const txid = localReference.replaceAll('-', '')
+function pix() {
+  return {
+    txid,
+    status: 'CONCLUIDA',
+    valor: { original: '27.00' },
+    pix: [{ valor: '27.00', horario: '2026-11-30T13:00:00.000Z' }],
+  }
+}
+
+describe('strict creation observations from Efí', () => {
+  test('keeps only source facts and parses the recorded São Paulo timestamp', () => {
+    expect(parseCreatedCharge(card(), '391')).toEqual({
+      providerPaymentId: '391',
+      localReference,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 2700n,
+      status: 'PAID',
+      paidAt: new Date('2026-11-30T13:00:00.000Z'),
+    })
+    expect(parseCreatedSubscription(subscription(), '81')).toEqual({
+      providerSubscriptionId: '81',
+      localReference,
+      method: 'CREDIT_CARD',
+      currency: 'BRL',
+      amountInCents: 9700n,
+      status: 'ACTIVE',
+      planId: '3',
+      intervalMonths: 1,
+      repeats: null,
+    })
+    expect(parseCreatedPix(pix(), txid)).toEqual({
+      providerPaymentId: txid,
+      localReference: txid,
+      method: 'PIX',
+      currency: 'BRL',
+      amountInCents: 2700n,
+      status: 'PAID',
+      paidAt: new Date('2026-11-30T13:00:00.000Z'),
+    })
+  })
+
+  test('refuses absent and mismatched identities instead of falling back to the request', () => {
+    for (const charge_id of [
+      undefined,
+      null,
+      392,
+      0,
+      -1,
+      391.1,
+      Number.MAX_SAFE_INTEGER + 1,
+      '391.0',
+      ' 391',
+    ])
+      expect(() => parseCreatedCharge({ data: { ...card().data, charge_id } }, '391')).toThrow()
+    for (const subscription_id of [undefined, null, 82])
+      expect(() =>
+        parseCreatedSubscription({ data: { ...subscription().data, subscription_id } }, '81'),
+      ).toThrow()
+    expect(() => parseCreatedPix({ ...pix(), txid: 'another-txid' }, txid)).toThrow()
+  })
+
+  test('validates exact principal items and never rounds malformed cents or quantity', () => {
+    for (const value of [
+      undefined,
+      null,
+      -1,
+      0,
+      1349.9,
+      '1350.0',
+      '1350x',
+      Number.MAX_SAFE_INTEGER + 1,
+    ])
+      expect(() =>
+        parseCreatedCharge({ data: { ...card().data, items: [{ value, amount: 2 }] } }, '391'),
+      ).toThrow()
+    for (const amount of [undefined, null, 0, -1, 1.5])
+      expect(() =>
+        parseCreatedCharge({ data: { ...card().data, items: [{ value: 1350, amount }] } }, '391'),
+      ).toThrow()
+    expect(() => parseCreatedCharge({ data: { ...card().data, items: [] } }, '391')).toThrow()
+    expect(() =>
+      parseCreatedCharge(
+        { data: { ...card().data, items: [{ value: Number.MAX_SAFE_INTEGER, amount: 2 }] } },
+        '391',
+      ),
+    ).toThrow()
+    const boleto = {
+      ...card().data,
+      total: 2800,
+      status: 'paid',
+      payment: { method: 'banking_billet' },
+    }
+    expect(parseCreatedCharge({ data: boleto }, '391').amountInCents).toBe(2700n)
+  })
+
+  test('missing reference, method or payment date stays unknown, without guessing from history order', () => {
+    const data = {
+      ...card().data,
+      custom_id: undefined,
+      payment: undefined,
+      history: [{ created_at: '2026-11-30 10:00:00', message: 'Paid today' }],
+    }
+    const observed = parseCreatedCharge({ data }, '391')
+    expect(observed.localReference).toBeNull()
+    expect(observed.method).toBeNull()
+    expect(observed.paidAt).toBeNull()
+    expect(observed.status).toBe('PENDING')
+    const first = parseCreatedCharge({ data: { ...data, status: 'paid' } }, '391')
+    expect(first.paidAt).toBeNull()
+    expect(first.status).toBe('PAID')
+  })
+
+  test('refuses invalid dates, explicit currency mismatch, foreign methods and unknown statuses', () => {
+    for (const created_at of ['2026-02-31 10:00:00', '2026-02-31T10:00:00Z', 'garbage', 0])
+      expect(() =>
+        parseCreatedCharge(
+          { data: { ...card().data, payment: { method: 'credit_card', created_at } } },
+          '391',
+        ),
+      ).toThrow()
+    expect(() => parseCreatedCharge({ data: { ...card().data, currency: 'USD' } }, '391')).toThrow()
+    expect(() =>
+      parseCreatedCharge({ data: { ...card().data, payment: { method: 'paypal' } } }, '391'),
+    ).toThrow()
+    expect(() =>
+      parseCreatedCharge({ data: { ...card().data, status: 'surprise' } }, '391'),
+    ).toThrow()
+    expect(() =>
+      parseCreatedSubscription({ data: { ...subscription().data, plan: {} } }, '81'),
+    ).toThrow()
+    expect(() =>
+      parseCreatedSubscription({ data: { ...subscription().data, value: '9699.9' } }, '81'),
+    ).toThrow()
+  })
+
+  test('card total and fractional timestamps remain exact', () => {
+    expect(() => parseCreatedCharge({ data: { ...card().data, total: 1 } }, '391')).toThrow()
+    const exact = parseCreatedCharge(
+      {
+        data: {
+          ...card().data,
+          payment: { ...card().data.payment, created_at: '2026-11-30 10:00:00.123' },
+        },
+      },
+      '391',
+    )
+    expect(exact.paidAt?.toISOString()).toBe('2026-11-30T13:00:00.123Z')
+    const largeId = '9007199254740993'
+    expect(
+      parseCreatedCharge({ data: { ...card().data, charge_id: largeId } }, largeId)
+        .providerPaymentId,
+    ).toBe(largeId)
+  })
+
+  test('Pix never rounds its amount, fabricates a payment instant or ignores refund evidence', () => {
+    expect(() =>
+      parseCreatedPix(
+        { ...pix(), pix: [{ valor: '27.00', horario: '2026-11-30 13:00:00' }] },
+        txid,
+      ),
+    ).toThrow()
+    for (const original of ['26.999', '27x', 27, '-27.00'])
+      expect(() => parseCreatedPix({ ...pix(), valor: { original } }, txid)).toThrow()
+    expect(parseCreatedPix({ ...pix(), pix: [] }, txid).paidAt).toBeNull()
+    expect(() =>
+      parseCreatedPix(
+        { ...pix(), pix: [{ valor: '26.99', horario: '2026-11-30T13:00:00Z' }] },
+        txid,
+      ),
+    ).toThrow()
+    expect(() =>
+      parseCreatedPix(
+        { ...pix(), pix: [{ ...pix().pix[0], devolucoes: [{ status: 'DEVOLVIDO' }] }] },
+        txid,
+      ),
+    ).toThrow()
+  })
+})

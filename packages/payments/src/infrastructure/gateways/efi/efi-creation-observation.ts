@@ -1,0 +1,241 @@
+import type {
+  CreatedChargeObservation,
+  CreatedSubscriptionObservation,
+} from '../../../domain/ports/provider-creation-observation'
+import { EfiGatewayError } from './efi.errors'
+import {
+  mapCardStatus,
+  mapCobrancasStatus,
+  mapSubscriptionStatus,
+  parseProviderDate,
+} from './efi-cobrancas.mapper'
+
+type ObjectValue = Record<string, unknown>
+const maxInteger = BigInt(Number.MAX_SAFE_INTEGER)
+const chargeStatuses = new Set([
+  'new',
+  'waiting',
+  'identified',
+  'approved',
+  'link',
+  'unpaid',
+  'canceled',
+  'contested',
+  'paid',
+  'settled',
+  'refunded',
+  'expired',
+])
+
+function invalid(): never {
+  throw new EfiGatewayError('Observação de criação no provedor inválida ou sem prova suficiente')
+}
+function object(value: unknown): ObjectValue {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return invalid()
+  return value as ObjectValue
+}
+function integer(value: unknown): bigint {
+  if (
+    (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 1) &&
+    (typeof value !== 'string' || !/^[1-9]\d{0,15}$/.test(value))
+  )
+    return invalid()
+  const result = BigInt(value)
+  return result > maxInteger ? invalid() : result
+}
+function id(value: unknown): string {
+  if (typeof value === 'string' && /^[1-9]\d{0,63}$/.test(value)) return value
+  return integer(value).toString()
+}
+function reference(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') return null
+  if (typeof value !== 'string' || !/^[\x20-\x7e]{1,256}$/.test(value)) return invalid()
+  return value
+}
+function currency(data: ObjectValue): 'BRL' {
+  if (data.currency !== undefined && data.currency !== 'BRL') return invalid()
+  return 'BRL' // The documented Efí Pix/Cobranças contracts settle BRL.
+}
+function principal(data: ObjectValue): bigint {
+  if (!Array.isArray(data.items) || data.items.length < 1 || data.items.length > 256)
+    return invalid()
+  let result = 0n
+  for (const value of data.items) {
+    const item = object(value)
+    result += integer(item.value) * integer(item.amount)
+    if (result > maxInteger) return invalid()
+  }
+  return result
+}
+
+/** Calendar validation comes before the legacy timezone conversion; no Date overflow or numeric epoch fallback. */
+function recordedDate(value: unknown): Date {
+  if (typeof value !== 'string') return invalid()
+  const parts =
+    /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})?$/.exec(
+      value,
+    )
+  if (!parts) return invalid()
+  const year = Number(parts[1]),
+    month = Number(parts[2]),
+    day = Number(parts[3])
+  const hour = Number(parts[4]),
+    minute = Number(parts[5]),
+    second = Number(parts[6])
+  const calendar = new Date(Date.UTC(year, month - 1, day, hour, minute, second))
+  if (
+    calendar.getUTCFullYear() !== year ||
+    calendar.getUTCMonth() + 1 !== month ||
+    calendar.getUTCDate() !== day ||
+    calendar.getUTCHours() !== hour ||
+    calendar.getUTCMinutes() !== minute ||
+    calendar.getUTCSeconds() !== second
+  )
+    return invalid()
+  const zoned = /(?:Z|[+-]\d{2}:\d{2})$/.test(value)
+  const fraction = /\.(\d{1,3})$/.exec(value)?.[1]
+  const parsed = parseProviderDate(
+    !zoned && fraction ? value.slice(0, value.lastIndexOf('.')) : value,
+  )
+  if (parsed && !zoned && fraction)
+    parsed.setTime(parsed.getTime() + Number(fraction.padEnd(3, '0')))
+  return parsed && Number.isFinite(parsed.getTime()) ? parsed : invalid()
+}
+
+function chargePaidAt(data: ObjectValue, card: boolean): Date | undefined {
+  if (data.paid_at !== undefined && data.paid_at !== null) return recordedDate(data.paid_at)
+  if (data.history !== undefined) {
+    if (!Array.isArray(data.history) || data.history.length > 4096) return invalid()
+    const recorded = new Map<number, Date>()
+    for (const entry of data.history) {
+      const item = object(entry)
+      if (
+        item.status === 'paid' ||
+        item.status === 'settled' ||
+        (card && item.status === 'approved')
+      ) {
+        const date = recordedDate(item.created_at)
+        recorded.set(date.getTime(), date)
+      }
+    }
+    if (recorded.size > 1) return invalid()
+    if (recorded.size === 1) return [...recorded.values()][0]
+  }
+  if (card && data.payment !== undefined && data.payment !== null) {
+    const payment = object(data.payment)
+    if (payment.created_at !== undefined && payment.created_at !== null)
+      return recordedDate(payment.created_at)
+  }
+  return undefined
+}
+
+export function parseCreatedCharge(raw: unknown, expectedId: string): CreatedChargeObservation {
+  const data = object(object(raw).data)
+  const providerPaymentId = id(data.charge_id)
+  if (providerPaymentId !== expectedId) return invalid()
+  const payment = data.payment === undefined || data.payment === null ? null : object(data.payment)
+  const method =
+    payment?.method === 'credit_card'
+      ? 'CREDIT_CARD'
+      : payment?.method === 'banking_billet'
+        ? 'BOLETO'
+        : null
+  if (payment?.method !== undefined && payment.method !== null && !method) return invalid()
+  if (typeof data.status !== 'string' || !chargeStatuses.has(data.status)) return invalid()
+  const status =
+    method === 'CREDIT_CARD' ? mapCardStatus(data.status) : mapCobrancasStatus(data.status)
+  const amountInCents = principal(data)
+  if (method === 'CREDIT_CARD' && integer(data.total) !== amountInCents) return invalid()
+  return {
+    providerPaymentId,
+    localReference: reference(data.custom_id),
+    method,
+    currency: currency(data),
+    amountInCents,
+    status,
+    paidAt: status === 'PAID' ? (chargePaidAt(data, method === 'CREDIT_CARD') ?? null) : null,
+  }
+}
+
+export function parseCreatedSubscription(
+  raw: unknown,
+  expectedId: string,
+): CreatedSubscriptionObservation {
+  const data = object(object(raw).data)
+  const providerSubscriptionId = id(data.subscription_id)
+  if (
+    providerSubscriptionId !== expectedId ||
+    typeof data.status !== 'string' ||
+    !['new', 'active', 'canceled', 'expired'].includes(data.status)
+  )
+    return invalid()
+  if (
+    data.payment_method !== undefined &&
+    data.payment_method !== null &&
+    data.payment_method !== 'credit_card'
+  )
+    return invalid()
+  const plan = object(data.plan)
+  const repeats = plan.repeats === null ? null : Number(integer(plan.repeats))
+  return {
+    providerSubscriptionId,
+    localReference: reference(data.custom_id),
+    currency: currency(data),
+    amountInCents: integer(data.value),
+    status: mapSubscriptionStatus(data.status),
+    method: data.payment_method === 'credit_card' ? 'CREDIT_CARD' : null,
+    planId: id(plan.plan_id),
+    intervalMonths: Number(integer(plan.interval)),
+    repeats,
+  }
+}
+
+function pixAmount(value: unknown): bigint {
+  if (typeof value !== 'string' || !/^(?:0|[1-9]\d{0,13})\.\d{2}$/.test(value)) return invalid()
+  const result = BigInt(value.replace('.', ''))
+  return result > 0n && result <= maxInteger ? result : invalid()
+}
+
+export function parseCreatedPix(raw: unknown, expectedTxid: string): CreatedChargeObservation {
+  const data = object(raw)
+  if (data.txid !== expectedTxid || !/^[a-zA-Z0-9]{26,35}$/.test(expectedTxid)) return invalid()
+  if (
+    typeof data.status !== 'string' ||
+    !['ATIVA', 'CONCLUIDA', 'REMOVIDA_PELO_USUARIO_RECEBEDOR', 'REMOVIDA_PELO_PSP'].includes(
+      data.status,
+    )
+  )
+    return invalid()
+  const amountInCents = pixAmount(object(data.valor).original)
+  const status =
+    data.status === 'CONCLUIDA' ? 'PAID' : data.status === 'ATIVA' ? 'PENDING' : 'EXPIRED'
+  let paidAt: Date | undefined
+  if (data.pix !== undefined) {
+    if (!Array.isArray(data.pix) || data.pix.length > 100) return invalid()
+    let received = 0n
+    for (const value of data.pix) {
+      const pix = object(value)
+      if (
+        pix.devolucoes !== undefined &&
+        (!Array.isArray(pix.devolucoes) || pix.devolucoes.length > 0)
+      )
+        return invalid()
+      received += pixAmount(pix.valor)
+      if (status === 'PAID' && data.pix.length === 1 && pix.horario !== undefined) {
+        if (typeof pix.horario !== 'string' || !/(?:Z|[+-]\d{2}:\d{2})$/.test(pix.horario))
+          return invalid()
+        paidAt = recordedDate(pix.horario)
+      }
+    }
+    if (status === 'PAID' && data.pix.length > 0 && received !== amountInCents) return invalid()
+  }
+  return {
+    providerPaymentId: expectedTxid,
+    localReference: expectedTxid,
+    method: 'PIX',
+    currency: currency(data),
+    amountInCents,
+    status,
+    paidAt: paidAt ?? null,
+  }
+}

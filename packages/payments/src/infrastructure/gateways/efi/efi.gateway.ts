@@ -21,6 +21,10 @@ import type {
   RefundResult,
   RetrySubscriptionChargeInput,
 } from '../../../domain/ports/payment-gateway.port'
+import type {
+  CreatedChargeObservation,
+  CreatedSubscriptionObservation,
+} from '../../../domain/ports/provider-creation-observation'
 import { SubscriptionActivationRejectedError } from '../../../domain/subscription/activation-rejected.error'
 import type { Money } from '../../../domain/value-objects/money'
 import type { EfiClient } from './efi.client'
@@ -40,6 +44,11 @@ import {
   parseSubscriptionCharges,
   parseSubscriptionDetail,
 } from './efi-cobrancas.mapper'
+import {
+  parseCreatedCharge,
+  parseCreatedPix,
+  parseCreatedSubscription,
+} from './efi-creation-observation'
 import { readCardRefundObservation } from './refund-observation'
 
 /** Defaults aplicados às cobranças de boleto quando não vierem na requisição. */
@@ -85,6 +94,42 @@ export class EfiPaymentGateway implements PaymentGateway {
     private readonly cobrancas?: EfiCobrancasClient,
     private readonly boletoDefaults: BoletoDefaults = { expiresDays: 3 },
   ) {}
+
+  pixCreationReference(paymentId: string): string {
+    return toEfiTxid(paymentId)
+  }
+
+  async observeCreatedCharge(input: {
+    method: 'PIX' | 'BOLETO' | 'CREDIT_CARD'
+    id: string
+  }): Promise<CreatedChargeObservation> {
+    try {
+      if (
+        !['PIX', 'BOLETO', 'CREDIT_CARD'].includes(input.method) ||
+        !(input.method === 'PIX' ? /^[a-zA-Z0-9]{26,35}$/ : /^[1-9]\d{0,63}$/).test(input.id)
+      )
+        throw new EfiGatewayError('Referência de consulta de criação inválida')
+      const observed =
+        input.method === 'PIX'
+          ? parseCreatedPix(await this.client.detailCharge(input.id), input.id)
+          : parseCreatedCharge(await this.requireCobrancas().detailCharge(input.id), input.id)
+      if (observed.method !== null && observed.method !== input.method)
+        throw new EfiGatewayError('Método da cobrança diverge da criação original')
+      return observed
+    } catch (error) {
+      throw toEfiGatewayError(error)
+    }
+  }
+
+  async observeCreatedSubscription(id: string): Promise<CreatedSubscriptionObservation> {
+    try {
+      if (!/^[1-9]\d{0,63}$/.test(id))
+        throw new EfiGatewayError('Referência de assinatura inválida')
+      return parseCreatedSubscription(await this.requireCobrancas().detailSubscription(id), id)
+    } catch (error) {
+      throw toEfiGatewayError(error)
+    }
+  }
 
   async createPixCharge(input: CreatePixChargeInput): Promise<CreatePixChargeOutput> {
     const expiracao = input.expiresInSeconds ?? 3600

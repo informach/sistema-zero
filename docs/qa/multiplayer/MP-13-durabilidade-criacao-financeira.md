@@ -61,3 +61,15 @@ Evidência: 550 testes da suíte de Payments, 264 SQL opcionais pulados, 1.725 a
 ### Achado adicional da revisão: total diferente na resposta do cartão
 
 Um teste vermelho reproduziu o avulso marcado PAID quando a resposta do provedor trazia total diferente do valor solicitado. O serviço agora conserva o ID externo, registra `amountMismatch` pelo caminho diagnóstico existente, salva PENDING e não emite `payment.paid`. Confirmação da criação continua significando somente vínculo externo, sem provar pagamento. Suíte de Payments: 551 testes, 264 opcionais pulados e 1.728 assertivas, sem falhas. A conferência estrita de detalhes e recuperação da primeira cobrança de assinatura continua exigida na etapa 5; não estender a prova do teste avulso a esse outro fluxo.
+
+## Etapa 5, leitura estrita revisada
+
+O [detalhamento de recuperação](../../superpowers/plans/2026-11-30-recuperacao-da-criacao-financeira.md) divide associação, recebimento durável e diagnóstico. Sua etapa A está revisada: `ProviderCreationReader` oferece somente consultas; o gateway implementa GETs com parsers próprios, IDs explícitos e valores exatos. Caminhos de associação e recebimento ainda não estão ligados.
+
+Os parsers recusam identidade ausente/divergente, números inseguros, centavos ou quantidade fracionários, principal inconsistente no cartão, método/moeda divergentes e datas inválidas. Boleto conserva o principal dos itens sem confundir encargos com preço do produto. Referência/método/data ausentes são NULL explícito; o leitor não inventa a data do pagamento nem busca a última linha do histórico para preenchê-la. O tipo `paidAt: Date | null` exige tratar essa ausência antes de usar a assinatura opcional de `markPaid`. Pix com evidência de devolução não recebe prova positiva de cobrança limpa; precisa do caminho de conferência de estorno.
+
+A revisão corrigiu o tratamento do horário fracionário sem fuso para manter São Paulo também em processo UTC. IDs grandes que vieram como string conservam os dígitos; número JSON já inseguro é recusado. Referências de consulta inválidas são barradas antes de qualquer rede. O fake exige configurar observações explicitamente: não promove o seu status PAID padrão a evidência financeira nova.
+
+Evidência: 560 testes da suíte Payments, 264 SQL opcionais pulados, 1.797 assertivas e typecheck completo. Sete testes específicos de parser também passaram sob `TZ=UTC`. Dois testes com clientes HTTP reais e fetch controlado verificaram os três GETs, recusa de ID/método e ausência de POST de criação. Não são chamadas à Efí real nem homologação completa da cadeia.
+
+A documentação oficial informa que consultar o token já confirma seu recebimento. O código atual não persiste o token antes dessa consulta; por isso o restante da etapa exige fila durável por geração, em vez de supor reentrega externa. O cancelamento atual já mantém o pedido pendente quando não existe ID externo; não foi substituído por cancelamento local fictício.

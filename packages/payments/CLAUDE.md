@@ -6,6 +6,8 @@ Migration gerada `0034_provider_creation` adiciona JSONB nullable no próprio pa
 
 A assinatura normal também já usa essa permissão durável; resposta tardia conserva cancelamento e rascunho retoma o mesmo plano. Promoção/crédito conservam o protocolo próprio de `FirstChargeSetupService`/`PlanChangeCreditService`. Recuperação por notificação e diagnóstico ainda estão em integração. Não deduzir `firstPayment` de `lastChargeId`: a view só o oferece quando a própria criação expõe a captura.
 
+`ProviderCreationReader`/`efi-creation-observation.ts` já fornecem leituras estritas separadas dos fallbacks históricos: identidade explícita, principal exato, método/plano e `paidAt` nullable. Dado ausente não vira prova; os caminhos de recuperação ainda não estão ligados. Efí considera o token recebido depois do GET de notificações, portanto a retomada precisa persistir o token antes de consultá-lo. Ver subplano `docs/superpowers/plans/2026-11-30-recuperacao-da-criacao-financeira.md`.
+
 ## Multiplayer: fonte financeira versionada (30/11/2026, MP-13 em andamento)
 
 `DrizzleFinancialSourceJournal.transact` deve envolver toda escrita relevante, antes de locks de agregado: avulso usa pagamento, filho usa assinatura real, e `recordPaidCycle` usa a mesma fonte pai. Claims, calendário indicativo e revisão de contadores não são cobertura paga. Snapshots completos, cabeça e ponteiro `entitlement_source.changed` pertencem ao mesmo commit; hashes dos fatos evitam versões causadas por telemetria. O ledger confirma o ciclo, não o contador ou apenas o filho PAID.

@@ -267,7 +267,7 @@ function saoPauloWallClockToUtc(m: RegExpExecArray): Date | undefined {
  * recebe a regra; string com offset/`Z` (o `paid_at` do boleto vem ISO) passa
  * intocada.
  */
-function parseProviderDate(raw: unknown): Date | undefined {
+export function parseProviderDate(raw: unknown): Date | undefined {
   if (raw === undefined || raw === null || raw === '') return undefined
   if (typeof raw === 'string') {
     const naive = NAIVE_TIMESTAMP.exec(raw.trim())

@@ -33,6 +33,10 @@ import type {
   ClaimedCharge,
   PaymentRepository,
 } from '../../src/domain/ports/payment-repository.port'
+import type {
+  CreatedChargeObservation,
+  CreatedSubscriptionObservation,
+} from '../../src/domain/ports/provider-creation-observation'
 import type { SubscriptionPlanRegistry } from '../../src/domain/ports/subscription-plan-registry.port'
 import type { SubscriptionRepository } from '../../src/domain/ports/subscription-repository.port'
 import type {
@@ -344,6 +348,24 @@ export class InMemoryIdempotencyStore implements IdempotencyStore {
 
 export class FakePixGateway implements PaymentGateway {
   readonly provider = 'EFI'
+  readonly creationChargeObservations = new Map<string, CreatedChargeObservation>()
+  readonly creationSubscriptionObservations = new Map<string, CreatedSubscriptionObservation>()
+  pixCreationReference(paymentId: string): string {
+    return `txid-${paymentId.slice(0, 8)}`
+  }
+  async observeCreatedCharge(input: {
+    method: 'PIX' | 'BOLETO' | 'CREDIT_CARD'
+    id: string
+  }): Promise<CreatedChargeObservation> {
+    const observation = this.creationChargeObservations.get(input.id)
+    if (!observation) throw new Error('Prova de criação não configurada no fake')
+    return structuredClone(observation)
+  }
+  async observeCreatedSubscription(id: string): Promise<CreatedSubscriptionObservation> {
+    const observation = this.creationSubscriptionObservations.get(id)
+    if (!observation) throw new Error('Prova de assinatura não configurada no fake')
+    return structuredClone(observation)
+  }
   chargeStatus: ProviderChargeStatus = 'PAID'
   createdCount = 0
   /** Total de chamadas a createPixCharge (inclui as que falharam). */
@@ -396,7 +418,7 @@ export class FakePixGateway implements PaymentGateway {
     if (this.failCreate) throw new Error('falha simulada na criação da cobrança')
     this.createdCount++
     // txid determinístico por pagamento (como o adapter real via PUT /v2/cob/{txid}).
-    const txid = `txid-${input.paymentId.slice(0, 8)}`
+    const txid = this.pixCreationReference(input.paymentId)
     this.amountByTxid.set(txid, input.amount.amountInCents)
     return {
       providerPaymentId: txid,

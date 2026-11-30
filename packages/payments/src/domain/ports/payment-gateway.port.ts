@@ -1,5 +1,6 @@
 import type { Address } from '../value-objects/customer'
 import type { Money } from '../value-objects/money'
+import type { ProviderCreationReader } from './provider-creation-observation'
 
 /**
  * Port (driven) que abstrai o provedor de pagamento. A Efí é apenas UM adapter;
@@ -240,7 +241,7 @@ export interface RetrySubscriptionChargeInput {
   billingAddress?: Address
 }
 
-export interface PaymentGateway {
+export interface PaymentGateway extends ProviderCreationReader {
   readonly provider: string
 
   /** Cria uma cobrança Pix imediata e retorna o QR Code / copia-e-cola. */
