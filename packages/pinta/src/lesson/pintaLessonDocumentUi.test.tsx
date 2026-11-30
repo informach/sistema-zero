@@ -8,6 +8,7 @@ import { COPY } from '../core/copy'
 import { createPixelSpriteAsset } from '../core/project'
 import { readPintaWorkshopBackup } from '../export/workshopDocument'
 import { decodeWorkshopProjectedMap } from '../export/workshopProjection'
+import { createPintaPersistence } from '../state/persistence'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import { createWorkshopPintaPersistence } from '../state/workshopPersistence'
 import { automapFixture } from '../testing/automapFixture'
@@ -200,3 +201,18 @@ for (const name of ['pinta-nativo-9-projecao.json.gz', 'pinta-nativo-9-projecao-
     expect(document.assets.find((asset) => asset.id === sheet.id)).toEqual(sheet)
   })
 }
+
+test('substituir o legado mantém a base local da edição e confirma no mesmo desenho', async () => {
+  const asset = createPixelSpriteAsset({ name: 'desenho', frameSize: 16 })
+  const persistence = createPintaPersistence({ namespace: 'lesson:legacy-replace' })
+  const ref = createRef<PintaHandle>()
+  render(<PintaLesson initialAsset={asset} persistence={persistence} handleRef={ref} />)
+  await capture(ref)
+  await act(async () => {
+    expect(ref.current!.replaceAsset({ ...asset, name: 'substituido' })).toBe(true)
+  })
+  const document = await capture(ref)
+  expect(document.root.id).toBe(asset.id)
+  expect(document.root.name).toBe('substituido')
+  expect((await persistence.listAllAssets()).map(item => item.id)).toEqual([asset.id])
+})
