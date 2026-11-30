@@ -13,7 +13,7 @@ Etapa ativa. A fundação já existente será integrada até cumprir os cenário
 - [ ] Aferição/regularização por risco e autoridade, sem alegar confirmação inconclusiva.
 - [ ] Exclusão adulta V2 preservando criança com outro guardião ou fonte válida, recuperação e purga distribuída.
 - [ ] Integrar rotas públicas de família/convites/consentimentos e BFFs após as dependências; interfaces Kids/pais coerentes com a baseline.
-- [ ] Integrar as correções CT01 de main relacionadas a perfil e renovação de sessão, preservando novas permissões.
+- [x] Reconciliar as correções CT01 de main relacionadas a perfil e renovação de sessão, preservando novas permissões e avisos de ranking da staging; testes focados e revisão concluídos, qualificação GitHub do commit ainda acompanha a integração.
 - [ ] Cenários ponta a ponta da etapa, revisão, correções e fechamento próprio antes de P1-03.
 
 ## Corte dos controles parentais preparado
@@ -31,6 +31,12 @@ Provas focadas atuais: aplicação/HTTP/transporte50testes/150asserções; Postg
 Auth de staging em `8ad59eadad665cc0a194ee0728ce0b36d4ace8b2`, deployment `17375882-963d-47b3-9a85-6fb475582ce0`, SUCCESS. O [smoke de leitura](evidencias/p1-02/auth-producer-smoke.json) confirmou: chamada sem token401; chamada interna com actor/session/profile aleatórios200/allowedfalse/versionnull; private,no-store. Nenhum usuário real selecionado e nenhuma escrita. Só depois dessa prova o consumidor pode ser publicado, respeitando a ordem Members antes de Auth do pipeline canônico.
 
 O [smoke a partir de Members](evidencias/p1-02/members-to-auth-smoke.json) também passou com a origem e o token realmente configurados no consumidor. Isso comprova a rede e a configuração além da chamada local no Auth. O segredo ficou dentro do processo remoto e não foi exportado.
+
+## Reconciliação CT01 da main
+
+Auth já possui as mesmas alterações de apelido/perfil da main6e5a; não foram copiadas novamente. Os quatro arquivos de gateway/refresh e seus testes foram reconciliados exatamente com aquela main. PATCH do próprio apelido solicita refresh após mutação; aliases recebem o par atual, mudanças de modo alcançam ancestrais já resolvidos e não aguardam o refresh preso atrás do próprio lock. A validação do formulário aceita atualizar telefone quando o perfil antigo não tem apelido, mas recusa apagar um apelido existente.
+
+RankingOff e seus três casos da staging foram mantidos, assim como o corte de controles parentais recém-integrado. Não aplicar um patch global da main que apagaria esses recursos. Testes isolados: refresh10/26, BFFapelido7/21, clienteKids10/22; total27testes/69asserções. Revisão independente confirmou escopo, identidade dos quatro arquivos em relação à main e preservação das guardas. A prova cobre esse bloco, sem encerrar a P1-02.
 
 ## Frentes preservadas
 

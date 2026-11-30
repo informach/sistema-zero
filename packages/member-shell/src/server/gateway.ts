@@ -6,6 +6,7 @@ import type { ImpersonationMode } from '../lib/types'
 import {
   type ForwardHeaders,
   refreshTokens,
+  refreshTokensAfterMutation,
   replaceCachedAccessToken,
   withCurrentRefreshToken,
 } from './refresh'
@@ -211,12 +212,15 @@ export function createGatewayModule(session: SessionModule) {
    * single-flight garante que a PRÓXIMA request, ainda com o cookie antigo,
    * receba os MESMOS tokens — sem revogar a família).
    */
-  async function refreshSession(): Promise<
-    { state: 'renewed'; accessToken: string } | { state: 'invalid' | 'unavailable' }
-  > {
+  async function refreshSession(
+    options: { afterMutation?: true } = {},
+  ): Promise<{ state: 'renewed'; accessToken: string } | { state: 'invalid' | 'unavailable' }> {
     const refreshToken = await session.getRefreshToken()
     if (!refreshToken) return { state: 'invalid' }
-    const result = await refreshTokens(refreshToken, await clientForwardHeaders())
+    const forward = await clientForwardHeaders()
+    const result = options.afterMutation
+      ? await refreshTokensAfterMutation(refreshToken, forward)
+      : await refreshTokens(refreshToken, forward)
     if (result === 'unavailable') return { state: 'unavailable' }
     if (result === 'invalid') {
       try {
@@ -442,7 +446,7 @@ export function createGatewayModule(session: SessionModule) {
         error?: unknown
       }>('/auth/impersonate/mode', { refreshToken: current, mode })
       if (response.status === 200 && response.body?.tokens) {
-        await replaceCachedAccessToken(refreshToken, response.body.tokens)
+        await replaceCachedAccessToken(current, response.body.tokens)
       }
       return response
     })
