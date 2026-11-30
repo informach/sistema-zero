@@ -660,8 +660,14 @@ function AssetChangeReporter({ onChange }: { onChange: (asset: PintaAsset) => vo
   return null
 }
 
-function DocumentChangeReporter({ editor, onChange }: { editor: WorkshopToolbarStore; onChange: () => void }): null {
-  const saved = useStore(editor, state => state.savedAsset)
+function DocumentChangeReporter({
+  editor,
+  onChange,
+}: {
+  editor: WorkshopToolbarStore
+  onChange: () => void
+}): null {
+  const saved = useStore(editor, (state) => state.savedAsset)
   const last = useRef(saved)
   useEffect(() => {
     if (saved === last.current) return
@@ -718,7 +724,8 @@ export function EditorScreen({
             return false
           }
           if (
-            lesson && !lesson.nativeDocument &&
+            lesson &&
+            !lesson.nativeDocument &&
             (!isPintaMemoryAsset(next) || isLocalRegionAsset(next) || !withinLessonMapLimits(next))
           ) {
             showToast(COPY.editor.lessonMapLimit)
