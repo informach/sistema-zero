@@ -133,8 +133,9 @@ export function createWorkshopPintaPersistence(
 ) {
   const { nativeCeiling, ...storage } = options
   const namespace = storage.namespace ?? getPintaStorageNamespace()
+  // A lesson must supply its own scope; the free workshop profile is not lesson authority.
   const local = createLocalPintaPersistence(
-    { ...storage, namespace },
+    storage.lessonDocument ? storage : { ...storage, namespace },
     workshopPolicy(nativeCeiling),
   )
   const persistRevision: NonNullable<

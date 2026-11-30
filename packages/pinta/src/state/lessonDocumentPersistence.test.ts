@@ -9,7 +9,7 @@ import {
   PINTA_LESSON_ROOT_KEY,
   PintaLessonDocumentConflictError,
 } from './lessonDocumentPersistence'
-import { createPintaPersistence } from './persistence'
+import { createPintaPersistence, getPintaStorageNamespace, setPintaStorageNamespace } from './persistence'
 import { createWorkshopPintaPersistence } from './workshopPersistence'
 
 // Compare every authorial field through the native file, excluding local CAS origin metadata.
@@ -146,6 +146,20 @@ test('a migração adota explicitamente o legado e a semente não o substitui', 
   expectAsset(adopted.root, original)
   expect((await port.seed(a)).rootId).toBe(old.sheet.id)
   expectAsset((await storage('lesson-root-migration').port.capture())?.root, original)
+})
+
+test('porta da aula exige namespace explícito mesmo com perfil global ativo', () => {
+  const previous = getPintaStorageNamespace()
+  setPintaStorageNamespace('lesson-root-global-profile')
+  try {
+    expect(
+      () => createWorkshopPintaPersistence({ lessonDocument: true }),
+      'A porta da aula não pode assumir o namespace global do perfil',
+    ).toThrow('armazenamento próprio')
+    expect(createWorkshopPintaPersistence().lessonDocument).toBeUndefined()
+  } finally {
+    setPintaStorageNamespace(previous)
+  }
 })
 
 test('escopos ficam separados e uma raiz futura nunca é sobrescrita', async () => {
