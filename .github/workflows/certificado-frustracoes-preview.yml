@@ -16,7 +16,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - name: Gerador real com arquivos originais sem emissao
+      - name: Gerador real com URLs publicadas sem emissao
         run: bun --no-env-file test ./scripts/qa/certificado-frustracoes.preview.test.ts
       - name: Render e texto do PDF
         run: |
