@@ -15,6 +15,7 @@ import type {
   PintaImageSelectionSummary,
   PintaImageTargetLimits,
 } from '@sistemazero/core/studio/pinta-image'
+import { assertPintaImageDimensions } from '@sistemazero/core/studio/pinta-image'
 import {
   isPintaMemoryAsset,
   isWorkshopProjectedMap,
@@ -60,9 +61,8 @@ import { svgToPngDataUrl } from '../vector/rasterize'
 import { bitmapToPngDataUrl } from './png'
 import { mapAtlasSourceSize, spritesheetSourceSize, tilesetSourceSize } from './portableImageData'
 import { importPintaJson } from './projectJson'
-import { buildStudioMapBundle, StudioMapBundleError } from './studioMapBundle'
 import { validateStudioPayloadSize } from './studioBridge'
-import { assertPintaImageDimensions } from '@sistemazero/core/studio/pinta-image'
+import { buildStudioMapBundle, StudioMapBundleError } from './studioMapBundle'
 
 export { capturePintaAssetForImage, setPintaStorageNamespace } from '../state/persistence'
 export type { PintaPortableImage } from './portableImage'
@@ -780,26 +780,58 @@ export async function exportLessonDocumentForStudio(
     if (!isLegacyWorkshopAsset(source)) {
       if (!result.asset.regional) return { ok: false, reason: 'raster-failed' }
       assertPintaImageDimensions(result.asset.width, result.asset.height, options.limits)
-      if (result.asset.dataUrl.length > options.limits.dataUrlChars) return { ok: false, reason: 'asset-too-big' }
+      if (result.asset.dataUrl.length > options.limits.dataUrlChars)
+        return { ok: false, reason: 'asset-too-big' }
       return result
     }
     let selection: PintaImageRecipe['selection']
     switch (source.kind) {
-      case 'pixel-sprite': case 'vector-sprite': selection = { kind: 'spritesheet' }; break
-      case 'tileset': case 'vector-tileset': selection = { kind: 'tileset' }; break
-      case 'pixel-background': case 'vector-background': selection = { kind: 'background' }; break
-      case 'tilemap': selection = { kind: 'map-world' }; break
-      default: return { ok: false, reason: 'raster-failed' }
+      case 'pixel-sprite':
+      case 'vector-sprite':
+        selection = { kind: 'spritesheet' }
+        break
+      case 'tileset':
+      case 'vector-tileset':
+        selection = { kind: 'tileset' }
+        break
+      case 'pixel-background':
+      case 'vector-background':
+        selection = { kind: 'background' }
+        break
+      case 'tilemap':
+        selection = { kind: 'map-world' }
+        break
+      default:
+        return { ok: false, reason: 'raster-failed' }
     }
-    const assets = document.assets.map(asset => pintaWorkshopBody(asset)).filter(isLegacyWorkshopAsset)
-    const byId = new Map(assets.map(asset => [asset.id, asset]))
-    const tilesets = source.kind === 'tilemap' ? collectMapTilesets(source, id => byId.get(id) ?? null) : []
+    const assets = document.assets
+      .map((asset) => pintaWorkshopBody(asset))
+      .filter(isLegacyWorkshopAsset)
+    const byId = new Map(assets.map((asset) => [asset.id, asset]))
+    const tilesets =
+      source.kind === 'tilemap' ? collectMapTilesets(source, (id) => byId.get(id) ?? null) : []
     const { deriveLoadedPintaImage } = await import('./portableImage')
-    const image = await deriveLoadedPintaImage(source, { version: selection.kind === 'map-world' ? 2 : 1, algorithm: 'pinta-image-1', drawingId: source.id, selection, scale: 1 }, options.limits, { assets, tilesets, signal: options.signal })
+    const image = await deriveLoadedPintaImage(
+      source,
+      {
+        version: selection.kind === 'map-world' ? 2 : 1,
+        algorithm: 'pinta-image-1',
+        drawingId: source.id,
+        selection,
+        scale: 1,
+      },
+      options.limits,
+      { assets, tilesets, signal: options.signal },
+    )
     options.signal?.throwIfAborted()
     // The existing map-world derivation embeds every linked destination in the PNG itself.
     const { maps: _maps, ...canonical } = result.asset
-    const asset = { ...canonical, dataUrl: image.dataUrl, width: image.derivation.output.width, height: image.derivation.output.height }
+    const asset = {
+      ...canonical,
+      dataUrl: image.dataUrl,
+      width: image.derivation.output.width,
+      height: image.derivation.output.height,
+    }
     const size = validateStudioPayloadSize(asset)
     return size === 'ok' ? { ok: true, asset } : { ok: false, reason: size }
   } catch {

@@ -473,7 +473,19 @@ it('destino PNG sem rasterização disponível recusa a imagem em vez de devolve
   const vector = createVectorBackgroundAsset({ name: 'imagem-portatil', width: 20, height: 10 })
   const file = await writePintaLessonDocument(vector, [vector])
   if (!file.ok) throw Error(file.reason)
-  expect(await exportLessonDocumentForStudio(file.json, { raster: 'png', limits: { dimension: 32, imagePixels: 1024, totalImagePixels: 1024, imageBytes: 65_536, dataUrlChars: 100_000 } })).toEqual({
-    ok: false, reason: 'raster-failed',
+  expect(
+    await exportLessonDocumentForStudio(file.json, {
+      raster: 'png',
+      limits: {
+        dimension: 32,
+        imagePixels: 1024,
+        totalImagePixels: 1024,
+        imageBytes: 65_536,
+        dataUrlChars: 100_000,
+      },
+    }),
+  ).toEqual({
+    ok: false,
+    reason: 'raster-failed',
   })
 })

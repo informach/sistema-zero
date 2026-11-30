@@ -21,7 +21,8 @@ import { clearIdbMock, idbMockDb, idbMockStats, setIdbReadGuard } from '../testi
 import { makeRect } from '../vector/shapes'
 import { assetToJson } from './assetJson'
 
-const { exportAssetForStudio, exportImageAndSourceForStudio, exportLessonDocumentForStudio } = await import('./studioLibrary')
+const { exportAssetForStudio, exportImageAndSourceForStudio, exportLessonDocumentForStudio } =
+  await import('./studioLibrary')
 const { browserPintaImageRaster } = await import('./portableImageRender')
 
 const limits: PintaImageTargetLimits = {
@@ -269,7 +270,13 @@ describe('documento completo da aula no PNG portátil', () => {
     source.animations[0]!.name = 'andar'
     source.animations[0]!.frames = [[rect('#ff0000')], [rect('#0000ff')]]
     seed(source)
-    const recipe: PintaImageRecipe = { version: 1, algorithm: 'pinta-image-1', drawingId: source.id, selection: { kind: 'spritesheet' }, scale: 1 }
+    const recipe: PintaImageRecipe = {
+      version: 1,
+      algorithm: 'pinta-image-1',
+      drawingId: source.id,
+      selection: { kind: 'spritesheet' },
+      scale: 1,
+    }
     const personal = await exportImageAndSourceForStudio(recipe, limits, { namespace: 'a' })
     if (!personal.ok) throw Error(personal.reason)
     const file = await writePintaLessonDocument(source, [source])
@@ -280,15 +287,24 @@ describe('documento completo da aula no PNG portátil', () => {
     if (!result.ok) throw Error(result.reason)
     expect(result.asset.dataUrl).toBe(personal.image.dataUrl)
     expect(result.asset.sprite?.animations[0]?.name).toBe('andar')
-    await assertPintaPngReaderContract(Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64')), personal.image.derivation)
-    expect(Object.values(idbMockStats()).every(count => count === 0)).toBe(true)
+    await assertPintaPngReaderContract(
+      Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64')),
+      personal.image.derivation,
+    )
+    expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
   })
   test('destinos de portas ficam dentro do PNG pelo mesmo contrato lido pelo Python', async () => {
     const { writePintaLessonDocument } = await import('../assets/lesson')
     const { assertPintaPngReaderContract } = await import('../../../studio/src/core/pintaPngData')
     const { map, assets } = vilaEFloresta()
     seed(...assets)
-    const recipe: PintaImageRecipe = { version: 2, algorithm: 'pinta-image-1', drawingId: map.id, selection: { kind: 'map-world' }, scale: 1 }
+    const recipe: PintaImageRecipe = {
+      version: 2,
+      algorithm: 'pinta-image-1',
+      drawingId: map.id,
+      selection: { kind: 'map-world' },
+      scale: 1,
+    }
     const personal = await exportImageAndSourceForStudio(recipe, limits, { namespace: 'a' })
     if (!personal.ok) throw Error(personal.reason)
     const file = await writePintaLessonDocument(map, assets)
@@ -299,7 +315,10 @@ describe('documento completo da aula no PNG portátil', () => {
     if (!result.ok) throw Error(result.reason)
     expect(result.asset.dataUrl).toBe(personal.image.dataUrl)
     expect(result.asset.maps).toBeUndefined()
-    await assertPintaPngReaderContract(Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64')), personal.image.derivation)
-    expect(Object.values(idbMockStats()).every(count => count === 0)).toBe(true)
+    await assertPintaPngReaderContract(
+      Uint8Array.from(Buffer.from(result.asset.dataUrl.split(',')[1]!, 'base64')),
+      personal.image.derivation,
+    )
+    expect(Object.values(idbMockStats()).every((count) => count === 0)).toBe(true)
   })
 })

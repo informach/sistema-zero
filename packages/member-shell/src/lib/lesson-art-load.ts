@@ -21,7 +21,10 @@ interface LessonArtConvertOptions {
   raster?: 'png'
   limits?: PintaImageTargetLimits
 }
-export type LessonArtConvert = (wire: unknown, options?: LessonArtConvertOptions) => Promise<LessonArtImage | null>
+export type LessonArtConvert = (
+  wire: unknown,
+  options?: LessonArtConvertOptions,
+) => Promise<LessonArtImage | null>
 
 /** Historical single assets enter the same complete-document codec and exporter. */
 export const convertPintaWire: LessonArtConvert = async (wire, options = {}) => {
@@ -33,7 +36,10 @@ export const convertPintaWire: LessonArtConvert = async (wire, options = {}) => 
 }
 
 interface LessonArtLoadOptions extends LessonArtConvertOptions {
-  imageLimits?(slot:Pick<LessonArtSlot,'name'|'mode'|'replaces'>,prepared:readonly LessonArtSlot[]):PintaImageTargetLimits
+  imageLimits?(
+    slot: Pick<LessonArtSlot, 'name' | 'mode' | 'replaces'>,
+    prepared: readonly LessonArtSlot[],
+  ): PintaImageTargetLimits
   viewerId?: string
   signal?: AbortSignal
   request?: FetchLike
@@ -46,7 +52,11 @@ async function convertCompleteSlot(
   if (!options.viewerId) throw Error('O perfil precisa ser conferido antes de abrir o desenho.')
   const document = await loadPintaLessonDelivery(slot, { userId: options.viewerId }, options)
   const { exportLessonDocumentForStudio } = await import('@sistemazero/pinta/studio-library')
-  const result = await exportLessonDocumentForStudio(document.json, { signal: options.signal, raster: options.raster, limits: options.limits })
+  const result = await exportLessonDocumentForStudio(document.json, {
+    signal: options.signal,
+    raster: options.raster,
+    limits: options.limits,
+  })
   return result.ok ? result.asset : null
 }
 
@@ -78,7 +88,10 @@ export async function loadLessonArt(
     const native =
       typeof asset === 'object' && 'kind' in asset && asset.kind === 'pinta-lesson-delivery'
     const image = await (async () => {
-      const conversion = { ...options, limits: options.imageLimits?.(base(slot), slots) ?? options.limits }
+      const conversion = {
+        ...options,
+        limits: options.imageLimits?.(base(slot), slots) ?? options.limits,
+      }
       return native ? convertCompleteSlot(slot, conversion) : convert(asset, conversion)
     })().catch(() => {
       if (options.signal?.aborted) throw options.signal.reason

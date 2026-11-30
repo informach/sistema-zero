@@ -1,15 +1,27 @@
-import type { ArtSlotImportMode } from '@sistemazero/core/learning'
 import { canonicalJson } from '@sistemazero/core/creations'
-import { prepareEditableStudioProject } from '../state/editableProjectValidation'
+import type { ArtSlotImportMode } from '@sistemazero/core/learning'
 import type { PintaImageTargetLimits } from '@sistemazero/core/studio/pinta-image'
 import { pintaImageTargetLimits } from '../asset-library/pintaImageTarget'
 import { preparePythonExecutionSnapshot } from '../runtime/python/snapshot'
-import { type EditableStudioProject, isPythonProject } from './editableProject'
+import { prepareEditableStudioProject } from '../state/editableProjectValidation'
 import { pythonAssetFileExtension } from './assetBinary'
-import { pgzeroMediaPath,pgzeroNameForPath,projectUsesPgzero,pythonProjectOccupiedPaths } from './pgzeroMediaPaths'
-import { projectUsesRaylib,raylibPlacedAsset } from './raylibMediaPaths'
-import { type ProjectAsset,projectAssetBudgetChars,sanitizeSpriteMeta,sanitizeTilesetMeta,sanitizeTilemapMeta,sanitizeSceneMeta } from './projectAssets'
-import { MAX_ASSETS_TOTAL_CHARS,MAX_ASSETS_COUNT } from './projectAssetBudget'
+import { type EditableStudioProject, isPythonProject } from './editableProject'
+import {
+  pgzeroMediaPath,
+  pgzeroNameForPath,
+  projectUsesPgzero,
+  pythonProjectOccupiedPaths,
+} from './pgzeroMediaPaths'
+import { MAX_ASSETS_COUNT, MAX_ASSETS_TOTAL_CHARS } from './projectAssetBudget'
+import {
+  type ProjectAsset,
+  projectAssetBudgetChars,
+  sanitizeSceneMeta,
+  sanitizeSpriteMeta,
+  sanitizeTilemapMeta,
+  sanitizeTilesetMeta,
+} from './projectAssets'
+import { projectUsesRaylib, raylibPlacedAsset } from './raylibMediaPaths'
 
 /**
  * O desenho da vaga de arte entrando no jogo do bloco de Estúdio (etapa 5 de
@@ -19,18 +31,18 @@ import { MAX_ASSETS_TOTAL_CHARS,MAX_ASSETS_COUNT } from './projectAssetBudget'
 
 /** A imagem pronta para o Estúdio (o payload do `exportLoadedAssetForStudio` do Pinta). */
 export interface LessonArtImage {
-  dataUrl:string
-  width:number
-  height:number
-  id?:string
-  name?:string
-  sprite?:unknown
-  tileset?:ProjectAsset['tileset']
-  tilemap?:ProjectAsset['tilemap']
-  tilemapFront?:ProjectAsset['tilemapFront']
-  scene?:unknown
-  regional?:ProjectAsset['regional']
-  maps?:readonly unknown[]
+  dataUrl: string
+  width: number
+  height: number
+  id?: string
+  name?: string
+  sprite?: unknown
+  tileset?: ProjectAsset['tileset']
+  tilemap?: ProjectAsset['tilemap']
+  tilemapFront?: ProjectAsset['tilemapFront']
+  scene?: unknown
+  regional?: ProjectAsset['regional']
+  maps?: readonly unknown[]
 }
 
 export interface LessonArtSlot {
@@ -53,30 +65,70 @@ export const STUDIO_ASSETS_TOTAL_CHARS = MAX_ASSETS_TOTAL_CHARS
 /** O teto de quantidade de materiais (`MAX_ASSETS_COUNT` do Estúdio), pelo mesmo motivo. */
 export const STUDIO_ASSETS_MAX_COUNT = MAX_ASSETS_COUNT
 
-function drawing(base:Pick<Asset,'id'|'name'|'proPath'>,image:LessonArtImage):Asset {
-  if(image.maps?.length)throw Error('Os mapas vinculados precisam ser admitidos juntos antes de trocar o material.')
-  const sprite=sanitizeSpriteMeta(image.sprite),tileset=sanitizeTilesetMeta(image.tileset),tilemap=sanitizeTilemapMeta(image.tilemap),tilemapFront=sanitizeTilemapMeta(image.tilemapFront),scene=sanitizeSceneMeta(image.scene)
-  if((image.sprite!==undefined&&!sprite)||(image.tileset!==undefined&&!tileset)||(image.tilemap!==undefined&&!tilemap)||(image.tilemapFront!==undefined&&!tilemapFront)||(image.scene!==undefined&&!scene))throw Error('Os detalhes do desenho não são compatíveis com este jogo.')
-  return {id:base.id,name:base.name,kind:'image',dataUrl:image.dataUrl,width:image.width,height:image.height,source:'lesson-art',...(base.proPath?{proPath:base.proPath}:{}),...(sprite?{sprite}:{}),...(tileset?{tileset}:{}),...(tilemap?{tilemap}:{}),...(tilemapFront?{tilemapFront}:{}),...(scene?{scene}:{}),...(image.regional?{regional:image.regional}:{})}
+function drawing(base: Pick<Asset, 'id' | 'name' | 'proPath'>, image: LessonArtImage): Asset {
+  if (image.maps?.length)
+    throw Error('Os mapas vinculados precisam ser admitidos juntos antes de trocar o material.')
+  const sprite = sanitizeSpriteMeta(image.sprite),
+    tileset = sanitizeTilesetMeta(image.tileset),
+    tilemap = sanitizeTilemapMeta(image.tilemap),
+    tilemapFront = sanitizeTilemapMeta(image.tilemapFront),
+    scene = sanitizeSceneMeta(image.scene)
+  if (
+    (image.sprite !== undefined && !sprite) ||
+    (image.tileset !== undefined && !tileset) ||
+    (image.tilemap !== undefined && !tilemap) ||
+    (image.tilemapFront !== undefined && !tilemapFront) ||
+    (image.scene !== undefined && !scene)
+  )
+    throw Error('Os detalhes do desenho não são compatíveis com este jogo.')
+  return {
+    id: base.id,
+    name: base.name,
+    kind: 'image',
+    dataUrl: image.dataUrl,
+    width: image.width,
+    height: image.height,
+    source: 'lesson-art',
+    ...(base.proPath ? { proPath: base.proPath } : {}),
+    ...(sprite ? { sprite } : {}),
+    ...(tileset ? { tileset } : {}),
+    ...(tilemap ? { tilemap } : {}),
+    ...(tilemapFront ? { tilemapFront } : {}),
+    ...(scene ? { scene } : {}),
+    ...(image.regional ? { regional: image.regional } : {}),
+  }
 }
-const same=(a:Asset,b:Asset)=>{
-  if(a.dataUrl!==b.dataUrl)return false
-  const {dataUrl:_left,...left}=a,{dataUrl:_right,...right}=b
-  return canonicalJson(left)===canonicalJson(right)
+const same = (a: Asset, b: Asset) => {
+  if (a.dataUrl !== b.dataUrl) return false
+  const { dataUrl: _left, ...left } = a,
+    { dataUrl: _right, ...right } = b
+  return canonicalJson(left) === canonicalJson(right)
 }
 
-type SlotTarget=Pick<LessonArtSlot,'name'|'mode'|'replaces'>
-function targetIndex(assets:readonly Asset[],slot:SlotTarget):number {
-  const target=slot.mode==='add'?slot.name:slot.replaces
-  if(!target)return -1
-  const owned=slot.mode==='add'?assets.findIndex(asset=>asset.id===`lesson-art-${slot.name}`&&asset.source==='lesson-art'):-1
-  return owned>=0?owned:assets.findIndex(asset=>asset.name===target)
+type SlotTarget = Pick<LessonArtSlot, 'name' | 'mode' | 'replaces'>
+function targetIndex(assets: readonly Asset[], slot: SlotTarget): number {
+  const target = slot.mode === 'add' ? slot.name : slot.replaces
+  if (!target) return -1
+  const owned =
+    slot.mode === 'add'
+      ? assets.findIndex(
+          (asset) => asset.id === `lesson-art-${slot.name}` && asset.source === 'lesson-art',
+        )
+      : -1
+  return owned >= 0 ? owned : assets.findIndex((asset) => asset.name === target)
 }
 /** Uses the selected saved project and the same candidate builder for earlier slots. */
-export function lessonArtImageTargetLimits(project:EditableStudioProject,slot:SlotTarget,prepared:readonly LessonArtSlot[]):PintaImageTargetLimits {
-  const candidate=applyLessonArt(project,prepared),assets=candidate.assets??[],current=assets[targetIndex(assets,slot)]
-  const replacing=current&&(slot.mode==='replace'||current.source==='lesson-art')?current.id:undefined
-  return pintaImageTargetLimits(assets,replacing)
+export function lessonArtImageTargetLimits(
+  project: EditableStudioProject,
+  slot: SlotTarget,
+  prepared: readonly LessonArtSlot[],
+): PintaImageTargetLimits {
+  const candidate = applyLessonArt(project, prepared),
+    assets = candidate.assets ?? [],
+    current = assets[targetIndex(assets, slot)]
+  const replacing =
+    current && (slot.mode === 'replace' || current.source === 'lesson-art') ? current.id : undefined
+  return pintaImageTargetLimits(assets, replacing)
 }
 
 /**
@@ -102,12 +154,12 @@ export function applyLessonArt<Project extends EditableStudioProject>(
     if (!slot.image) continue
     const target = slot.mode === 'add' ? slot.name : slot.replaces
     if (!target) continue
-    const index = targetIndex(assets,slot)
+    const index = targetIndex(assets, slot)
     const current = index === -1 ? undefined : assets[index]
     if (slot.mode === 'add' && current && current.source !== 'lesson-art') continue
     const next = drawing(current ?? { id: `lesson-art-${slot.name}`, name: slot.name }, slot.image)
     if (current && same(current, next)) continue
-    const grows = projectAssetBudgetChars(next) - (current?projectAssetBudgetChars(current):0)
+    const grows = projectAssetBudgetChars(next) - (current ? projectAssetBudgetChars(current) : 0)
     if (total + grows > limit || (!current && assets.length >= STUDIO_ASSETS_MAX_COUNT)) {
       options.onTooBig?.(slot.name)
       continue
@@ -123,44 +175,71 @@ export function applyLessonArt<Project extends EditableStudioProject>(
 
 /** One candidate and one destination admission; no storage or source-file writes occur here. */
 export async function prepareLessonArt(
-  project:EditableStudioProject,slots:readonly LessonArtSlot[],
-  options:{maxAssetsTotalChars?:number;onTooBig?:(slot:string)=>void;signal?:AbortSignal}={},
-):Promise<{project:EditableStudioProject;failed:boolean}>{
-  try{
+  project: EditableStudioProject,
+  slots: readonly LessonArtSlot[],
+  options: {
+    maxAssetsTotalChars?: number
+    onTooBig?: (slot: string) => void
+    signal?: AbortSignal
+  } = {},
+): Promise<{ project: EditableStudioProject; failed: boolean }> {
+  try {
     options.signal?.throwIfAborted()
-    let candidate:EditableStudioProject=applyLessonArt(project,slots,options)
-    if(candidate===project)return {project,failed:false}
-    if(isPythonProject(candidate)){
-      const before=new Map((project.assets??[]).map(asset=>[asset.id,asset])),assets=[...(candidate.assets??[])]
-      for(const [index,asset] of assets.entries()){
-        if(asset.source!=='lesson-art'||before.get(asset.id)===asset)continue
-        const mime=asset.dataUrl.slice(5).split(/[;,]/,1)[0]!.toLowerCase(),extension=pythonAssetFileExtension(mime,asset.kind)
-        if(asset.proPath){
-          const previousExtension=asset.proPath.slice(asset.proPath.lastIndexOf('.')+1).toLowerCase()
-          if(previousExtension!==extension)throw Error('O desenho precisa manter o formato do arquivo usado pelo programa.')
+    let candidate: EditableStudioProject = applyLessonArt(project, slots, options)
+    if (candidate === project) return { project, failed: false }
+    if (isPythonProject(candidate)) {
+      const before = new Map((project.assets ?? []).map((asset) => [asset.id, asset])),
+        assets = [...(candidate.assets ?? [])]
+      for (const [index, asset] of assets.entries()) {
+        if (asset.source !== 'lesson-art' || before.get(asset.id) === asset) continue
+        const mime = asset.dataUrl.slice(5).split(/[;,]/, 1)[0]!.toLowerCase(),
+          extension = pythonAssetFileExtension(mime, asset.kind)
+        if (asset.proPath) {
+          const previousExtension = asset.proPath
+            .slice(asset.proPath.lastIndexOf('.') + 1)
+            .toLowerCase()
+          if (previousExtension !== extension)
+            throw Error('O desenho precisa manter o formato do arquivo usado pelo programa.')
           continue
         }
-        const placedProject={...candidate,assets}
-        if(projectUsesRaylib(candidate)){
-          const placed=raylibPlacedAsset(placedProject,asset,extension)
-          if('error' in placed)throw Error(placed.error)
-          assets[index]=placed.asset
-        }else if(projectUsesPgzero(candidate)){
-          const placed=pgzeroMediaPath({entrypoint:candidate.python.entrypoint,name:asset.name,kind:asset.kind,extension,occupied:pythonProjectOccupiedPaths(placedProject,asset.id)})
-          if('error' in placed)throw Error(placed.error)
-          assets[index]={...asset,proPath:placed.path,name:pgzeroNameForPath(placed.path,asset.name,assets,asset.id)}
-        }else assets[index]={...asset,proPath:`assets/${asset.name}.${extension}`}
+        const placedProject = { ...candidate, assets }
+        if (projectUsesRaylib(candidate)) {
+          const placed = raylibPlacedAsset(placedProject, asset, extension)
+          if ('error' in placed) throw Error(placed.error)
+          assets[index] = placed.asset
+        } else if (projectUsesPgzero(candidate)) {
+          const placed = pgzeroMediaPath({
+            entrypoint: candidate.python.entrypoint,
+            name: asset.name,
+            kind: asset.kind,
+            extension,
+            occupied: pythonProjectOccupiedPaths(placedProject, asset.id),
+          })
+          if ('error' in placed) throw Error(placed.error)
+          assets[index] = {
+            ...asset,
+            proPath: placed.path,
+            name: pgzeroNameForPath(placed.path, asset.name, assets, asset.id),
+          }
+        } else assets[index] = { ...asset, proPath: `assets/${asset.name}.${extension}` }
       }
-      candidate={...candidate,assets}
+      candidate = { ...candidate, assets }
     }
-    const admitted=await prepareEditableStudioProject(candidate)
+    const admitted = await prepareEditableStudioProject(candidate)
     options.signal?.throwIfAborted()
-    if(!admitted||admitted.id!==project.id||(admitted.programmingLanguage??'javascript')!==(project.programmingLanguage??'javascript')||(admitted.kind??'classic')!==(project.kind??'classic'))throw Error('O ambiente do jogo mudou durante o preparo.')
-    if(isPythonProject(admitted))await preparePythonExecutionSnapshot(admitted)
+    if (
+      !admitted ||
+      admitted.id !== project.id ||
+      (admitted.programmingLanguage ?? 'javascript') !==
+        (project.programmingLanguage ?? 'javascript') ||
+      (admitted.kind ?? 'classic') !== (project.kind ?? 'classic')
+    )
+      throw Error('O ambiente do jogo mudou durante o preparo.')
+    if (isPythonProject(admitted)) await preparePythonExecutionSnapshot(admitted)
     options.signal?.throwIfAborted()
-    return {project:admitted,failed:false}
-  }catch{
-    if(options.signal?.aborted)throw options.signal.reason
-    return {project,failed:true}
+    return { project: admitted, failed: false }
+  } catch {
+    if (options.signal?.aborted) throw options.signal.reason
+    return { project, failed: true }
   }
 }

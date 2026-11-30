@@ -43,7 +43,11 @@ import { cn } from '../../lib/cn'
 import { dataUrlBase64ToBlob } from '../../lib/data-url'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
 import { loadLessonArt } from '../../lib/lesson-art-load'
-import { prepareLessonArt, lessonArtImageTargetLimits, type LessonArtSlot } from '../../lib/lesson-art-slots'
+import {
+  type LessonArtSlot,
+  lessonArtImageTargetLimits,
+  prepareLessonArt,
+} from '../../lib/lesson-art-slots'
 import type { LessonDraftConflictOutcome, LessonDraftRemote } from '../../lib/lesson-draft-cloud'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import {
@@ -623,13 +627,17 @@ function LessonStudioBlockView({
       // sem internet: o desenho da abertura anterior já está no projeto guardado.
       const artSlotsNow = sementeRef.current.artSlots
       const artViewerId = player?.viewerId
-      const artPromise = artSlotsNow && lessonId && artViewerId && !resumeOffline
-        ? apiGet<ArtSlotsView>(
-            `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
-            undefined,
-            { signal: admissionController.signal },
-          ).then(view => ({ ok: true as const, view }), (error: unknown) => ({ ok: false as const, error }))
-        : null
+      const artPromise =
+        artSlotsNow && lessonId && artViewerId && !resumeOffline
+          ? apiGet<ArtSlotsView>(
+              `/api/members/lessons/${encodeURIComponent(lessonId)}/blocks/${encodeURIComponent(blockId)}/art-slots`,
+              undefined,
+              { signal: admissionController.signal },
+            ).then(
+              (view) => ({ ok: true as const, view }),
+              (error: unknown) => ({ ok: false as const, error }),
+            )
+          : null
       let enqueuePrepared: (() => void) | undefined
       // A versão da CONTA entra antes de o editor montar (uma vez por rascunho): depois disto a
       // ordem de sempre, com o local primeiro, já abre a versão mais nova.
@@ -702,17 +710,22 @@ function LessonStudioBlockView({
         const readArt = await artPromise
         if (!active) return
         const targetProject = project
-        const art = await loadLessonArt(async () => {
-          if (!readArt.ok) throw readArt.error
-          return readArt.view
-        }, undefined, {
-          viewerId: artViewerId ?? undefined,
-          signal: admissionController.signal,
-          raster: targetProject.programmingLanguage === 'python' ? 'png' : undefined,
-          imageLimits: targetProject.programmingLanguage === 'python'
-            ? (slot, prepared) => lessonArtImageTargetLimits(targetProject, slot, prepared)
-            : undefined,
-        })
+        const art = await loadLessonArt(
+          async () => {
+            if (!readArt.ok) throw readArt.error
+            return readArt.view
+          },
+          undefined,
+          {
+            viewerId: artViewerId ?? undefined,
+            signal: admissionController.signal,
+            raster: targetProject.programmingLanguage === 'python' ? 'png' : undefined,
+            imageLimits:
+              targetProject.programmingLanguage === 'python'
+                ? (slot, prepared) => lessonArtImageTargetLimits(targetProject, slot, prepared)
+                : undefined,
+          },
+        )
         if (!active) return
         lessonArtRef.current = art.slots
         let tooBig = false
