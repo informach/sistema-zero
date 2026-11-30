@@ -14,6 +14,7 @@ import {
 } from '../../../domain/studio/hosting-source-state'
 import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
+import { readCurrentHostingAdminRevisions } from './hosting-admin-proof.reader'
 import {
   financialProofKey,
   readStoredFinancialHostingProofs,
@@ -171,6 +172,7 @@ async function materializeCurrentSources(
   const intervals: RightsInterval[] = []
   const evidence: CurrentHostingSources['evidence'] = []
   const frozen = await readFrozenFinancialHostingBenefits(tx, verified)
+  const administrative = await readCurrentHostingAdminRevisions(tx, verified)
   const noHosting = new Set(
     [...frozen]
       .filter(
@@ -197,7 +199,21 @@ async function materializeCurrentSources(
     const resolution = snapshot.resolution,
       definition = snapshot.definition
     let status = resolution.status
-    if (resolution.status === 'resolved') {
+    const authority = definition.authority
+    if (
+      resolution.status === 'resolved' &&
+      authority.kind === 'entitlement' &&
+      authority.origin.kind !== 'manual' &&
+      !(noHosting.has(authority.entitlementId) && resolution.intervals.length === 0)
+    ) {
+      const dependency = snapshot.dependencies.find(
+        (entry) => entry.kind === 'admin' && entry.id === authority.entitlementId,
+      )
+      const current = administrative.get(authority.entitlementId)
+      if (current === null || current === undefined || dependency?.version !== current)
+        status = 'review'
+    }
+    if (resolution.status === 'resolved' && status === 'resolved') {
       const money = snapshot.dependencies.filter((entry) => entry.kind === 'payments')
       if (definition.source.kind === 'purchase' || definition.source.kind === 'subscription') {
         const authority = definition.authority

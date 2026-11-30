@@ -1,6 +1,16 @@
-# MP-13: recuperação financeira e comprador da compra
+# MP-13: progresso do ciclo financeiro e da hospedagem
 
-Data: 30/11/2026. Estado: **em andamento**. Este checkpoint trata correlação, entrega e propriedade da compra. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
+Data: 30/11/2026. Estado: **em andamento**. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
+
+## Estado atual consolidado
+
+Para contratos novos já cumpridos, estão ligados os fatos financeiros atuais, benefícios congelados, histórico administrativo, fontes normalizadas e leitura de execução. A execução atualiza as fontes por transporte autenticado, com reserva durável, quatro trabalhos simultâneos, teto de doze segundos e cancelamento. O lease financeiro original continua limitado a quinze segundos. O Admin reage na própria transação, com invalidação de época e outbox; a leitura também recusa normalização atrás da auditoria atual. A política é V5, rede/kernel V1.
+
+Ainda faltam primeira concessão/revogação financeiras completas, autoridades manuais iniciais, reconciliação legada, licenças e consumidor financeiro integrado. A homologação de toda a cadeia e a matriz de aceite continuam obrigatórias. Os detalhes atuais estão em [atualização na execução](MP-13-refresh-automatico-na-execucao.md), [reação administrativa](MP-13-reacao-administrativa-transacional.md) e [Admin na leitura](MP-13-conferencia-admin-na-leitura.md).
+
+## Histórico dos checkpoints
+
+As pendências citadas a seguir descrevem o estado de cada checkpoint quando ele foi registrado. O estado consolidado acima indica quais ligações já avançaram.
 
 Código da correlação e do comprador: `eef78f698`. A evolução seguinte do período inicial e da fila está registrada em [períodos e recuperação](MP-13-periodos.md). O produtor versionado e a leitura da cabeça financeira atual estão em [fontes financeiras](MP-13-fontes-financeiras.md).
 
@@ -49,6 +59,8 @@ O cancelamento recebido já atravessa os dois clientes e o handler do Funil. Em 
 A execução já aciona a atualização autenticada com lote limitado e agenda por fonte, antes de resolver a política atual; ver [atualização automática](MP-13-refresh-automatico-na-execucao.md). A revisão também corrigiu a [revalidação de instantes financeiros](MP-13-revalidacao-do-relogio-financeiro.md). Reação administrativa, concessão/revogação e consumidor completo ainda são obrigatórios.
 
 Para contratos novos já cumpridos, a [reação administrativa transacional](MP-13-reacao-administrativa-transacional.md) liga matrícula, auditoria, fontes normalizadas, invalidação de época e outbox, sem renovar a prova monetária. Proteção de leitura contra Admin desatualizado, reconciliação legada/manual/institucional e consumidor completo continuam pendentes.
+
+A [conferência administrativa na leitura](MP-13-conferencia-admin-na-leitura.md) também recusa fontes financeiras e manuais derivadas cuja normalização não acompanha a auditoria atual. A política é V5. As autoridades das fontes manuais iniciais, legadas e institucionais e o consumidor financeiro completo continuam pendentes.
 
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 

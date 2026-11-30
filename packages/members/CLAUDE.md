@@ -4234,7 +4234,7 @@ O leitor limita 4.096 fontes, 4 MiB de metadata, 8 MiB de snapshots e 4.096 jane
 sob lock da conta. `0195` gerada acrescenta tamanho armazenado e eventos na projeção.
 Fontes de perfil não chegam aos irmãos; fontes da conta não precisam de cópia por perfil novo.
 Uma pendência informa indisponibilidade apenas quando falta a capacidade, preservando outra
-fonte confirmada. A política de hosting é V4; rede/kernel continuam V1.
+fonte confirmada. A política de hosting é V5; rede/kernel continuam V1.
 
 Não afirmar que esses registros sozinhos habilitam Multiplayer ou concluem o consumidor
 financeiro: faltam fontes legadas/manuais/institucionais completas, reação automática do Admin,
@@ -4296,3 +4296,11 @@ transação. São invalidações negativas; a execução recalcula e preserva fo
 Metadata/projeções são limitadas e atualizadas em lote. Falha na outbox ou no normalizador reverte
 matrícula, auditoria, fontes e época. Proteção de leitura contra Admin desatualizado e fontes
 manuais/legadas/institucionais completas seguem exigidas. Ver `docs/qa/multiplayer/MP-13-reacao-administrativa-transacional.md`.
+
+O leitor agora compara a dependência administrativa das fontes financeiras e manuais derivadas
+com a revisão real mais recente da matrícula, sob lock compartilhado e metadata limitada.
+Escritor antigo que grave auditoria sem recalcular a hospedagem não conserva a permissão velha.
+Uma divergência é pendência, sem instante de corte inventado. Ausência explícita de benefício
+continua negativa conhecida. Não ampliar essa conferência para afirmar que as autoridades de
+concessões manuais iniciais ou licenças institucionais já foram homologadas. Ver
+`docs/qa/multiplayer/MP-13-conferencia-admin-na-leitura.md`.

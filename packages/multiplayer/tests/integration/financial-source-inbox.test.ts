@@ -1,10 +1,11 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import {
   FinancialSourceRefreshRequestSchema,
   type PurchaseFulfillmentSnapshot,
 } from '@sistemazero/core/commerce'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import type { PublicationBinding } from '@sistemazero/core/multiplayer'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
@@ -13,15 +14,18 @@ import { GrantEntitlementService } from '../../../members/src/application/grant-
 import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import { RefreshFinancialSourceService } from '../../../members/src/application/studio/refresh-financial-source.service'
 import { RefreshHostingFinancesService } from '../../../members/src/application/studio/refresh-hosting-finances.service'
+import { hashEntitlementAdminAction } from '../../../members/src/domain/entitlement/entitlement-admin-action'
 import {
   financialCoverageAt,
   normalizeFinancialCoverage,
 } from '../../../members/src/domain/entitlement/financial-coverage'
 import { MURAL_GIFT_ACCESS } from '../../../members/src/domain/entitlement/mural-visitor'
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
+import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
+import { entitlementAdminActions } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin-schema'
 import { DrizzleFinancialRefreshCoordination } from '../../../members/src/infrastructure/persistence/drizzle/financial-refresh-coordination.repository'
 import { financialSourceRefreshClaims } from '../../../members/src/infrastructure/persistence/drizzle/financial-refresh-schema'
 import { DrizzleFinancialSourceUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/financial-source.transaction'
@@ -29,6 +33,7 @@ import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastr
 import { DrizzleHostingFinancialTargets } from '../../../members/src/infrastructure/persistence/drizzle/hosting-financial-targets.repository'
 import { DrizzleHostingSourceStore } from '../../../members/src/infrastructure/persistence/drizzle/hosting-source.store'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
+import { entitlements } from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudioHostingPolicyRepository } from '../../../members/src/infrastructure/persistence/drizzle/studio-hosting-policy.repository'
 import { DrizzleUserDataPurgeRepository } from '../../../members/src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { buildErrorResponse } from '../../../members/src/interfaces/http/error-handler'
@@ -1096,6 +1101,147 @@ test('an actual Admin revoke immediately updates financial execution without ano
     await rig.db
       .sql`select source_version,source_observed_at from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
   ).toEqual(monetaryBefore)
+})
+
+/** Replays the previous audited SQL writer protocol, deliberately without the new hosting reaction.
+ * Actual mutation/audit guards remain active. This is not a production bypass or an Auth fixture. */
+async function legacyAuditedRevoke(f: Awaited<ReturnType<typeof fixture>>, id: string) {
+  await connection.db.transaction(async (tx) => {
+    await tx.execute(sql`set local lock_timeout='1500ms'`)
+    await tx.execute(sql`set local statement_timeout='5000ms'`)
+    await lockBillingAccount(tx, f.accountId)
+    const [before] = await tx
+      .select()
+      .from(entitlements)
+      .where(eq(entitlements.id, id))
+      .for('update')
+    if (!before) throw new Error('Missing controlled entitlement')
+    const repository = new DrizzleEntitlementRepository(tx)
+    const aggregate = await repository.findById(id)
+    if (!aggregate) throw new Error('Missing actual aggregate')
+    const actionId = randomUUID(),
+      now = f.clock()
+    await tx.execute(
+      sql`select set_config('members.entitlement_admin_action_id',${actionId},true),set_config('members.financial_source_event_id','',true)`,
+    )
+    aggregate.revoke(now)
+    if (!(await repository.update(aggregate))) throw new Error('Controlled legacy CAS failed')
+    const [after] = await tx.select().from(entitlements).where(eq(entitlements.id, id))
+    if (!after) throw new Error('Missing changed entitlement')
+    const record = {
+      id: actionId,
+      recordVersion: 2,
+      entitlementId: id,
+      ownerId: before.userId,
+      actorId: randomUUID(),
+      productId: before.productId,
+      sourceKind: before.sourceKind,
+      sourceId: before.sourceId,
+      previousVersion: before.version,
+      resultingVersion: after.version,
+      action: 'revoke' as const,
+      effectiveAt: now,
+      requestedExpiresAt: null,
+      previousStatus: before.status,
+      previousExpiresAt: before.expiresAt,
+      previousRevokedAt: before.revokedAt,
+      resultingStatus: after.status,
+      resultingExpiresAt: after.expiresAt,
+      resultingRevokedAt: after.revokedAt,
+      snapshotHash: createHash('sha256').update(canonicalJson(before.snapshot)).digest('hex'),
+      createdAt: now,
+    }
+    await tx
+      .insert(entitlementAdminActions)
+      .values({ ...record, payloadHash: hashEntitlementAdminAction(record) })
+  })
+}
+
+test('current audited Admin revisions invalidate normalized money from a writer that has not reacted yet', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const binding = executionBinding(f.accountId),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
+  const before = await rig.db
+    .sql`select source_kind,source_id,source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`
+  for (const item of f.fulfillment.items) {
+    const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+      `payment:${f.source.id}:${item.productId}`,
+    )
+    if (!row) throw new Error('Missing controlled entitlement')
+    await legacyAuditedRevoke(f, row.id)
+  }
+  const decisions = await policies.resolve(binding, f.clock)
+  expect(decisions.multiplayer.allowed).toBe(false)
+  expect(decisions.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+  expect(decisions.multiplayer.effectiveEnd).toBeNull()
+  expect(
+    await rig.db
+      .sql`select source_kind,source_id,source_version,snapshot_hash from members.studio_hosting_source_heads where account_id=${f.accountId} order by source_kind,source_id`,
+  ).toEqual(before)
+  await refreshService(f).execute(f.accountId, f.source)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.reason).toBe('ACCESS_ENDED')
+})
+
+test('current Admin revisions also invalidate an older independent manual restoration from the same entitlement', async () => {
+  const f = await fixture({ multiplayer: true })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+  )
+  const ids: string[] = []
+  for (const item of f.fulfillment.items) {
+    const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+      `payment:${f.source.id}:${item.productId}`,
+    )
+    if (!row) throw new Error('Missing controlled entitlement')
+    ids.push(row.id)
+    await admin.execute({ id: row.id, actorId: randomUUID(), action: 'revoke' })
+  }
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  await admin.execute({
+    id: ids[0]!,
+    actorId: randomUUID(),
+    action: 'extend',
+    expiresAt: new Date(f.clock().getTime() + 3600000),
+  })
+  const binding = executionBinding(f.accountId),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
+  f.setClock(f.clock().getTime() + 1)
+  await legacyAuditedRevoke(f, ids[0]!)
+  const decision = await policies.resolve(binding, f.clock)
+  expect(decision.multiplayer.allowed).toBe(false)
+  expect(decision.multiplayer.reason).toBe('SERVICE_UNAVAILABLE')
+  expect(decision.multiplayer.effectiveEnd).toBeNull()
+})
+
+test('an outdated Admin dependency cannot create hosting uncertainty when original benefits explicitly exclude it', async () => {
+  const f = await fixture({ hosting: 'none' })
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  for (const item of f.fulfillment.items) {
+    const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+      `payment:${f.source.id}:${item.productId}`,
+    )
+    if (!row) throw new Error('Missing controlled entitlement')
+    await legacyAuditedRevoke(f, row.id)
+  }
+  const decision = await new DrizzleStudioHostingPolicyRepository(connection.db).resolve(
+    executionBinding(f.accountId),
+    f.clock,
+  )
+  expect(decision.individual.reason).toBe('HOSTING_UNAVAILABLE')
+  expect(decision.multiplayer.reason).toBe('HOSTING_UNAVAILABLE')
 })
 
 test('an Admin restoration immediately publishes its own finite authority while the stored financial proof remains expired', async () => {

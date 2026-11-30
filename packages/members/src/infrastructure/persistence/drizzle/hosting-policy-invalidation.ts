@@ -2,14 +2,12 @@ import { createHash, randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { HOSTING_POLICY_VERSION } from '@sistemazero/core/multiplayer'
 import { asc, eq, sql } from 'drizzle-orm'
-import {
-  HostingSourceUnavailableError,
-  MAX_CURRENT_HOSTING_SOURCES,
-} from '../../../domain/studio/hosting-source-state'
+import { HostingSourceUnavailableError } from '../../../domain/studio/hosting-source-state'
 import type { Database } from './db'
 import { hostingOutbox, studioHostingProjection as projection } from './hosting-schema'
 
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
+const MAX_ADMIN_HOSTING_PROJECTIONS = 4096
 
 /** Under the actual account fence. Invalidates prior decisions without inventing publication/Auth proof. */
 export async function invalidateHostingPoliciesAfterAdmin(
@@ -32,9 +30,9 @@ export async function invalidateHostingPoliciesAfterAdmin(
     .from(projection)
     .where(eq(projection.accountId, input.accountId))
     .orderBy(asc(projection.profileId))
-    .limit(MAX_CURRENT_HOSTING_SOURCES + 1)
+    .limit(MAX_ADMIN_HOSTING_PROJECTIONS + 1)
     .for('update')
-  if (rows.length > MAX_CURRENT_HOSTING_SOURCES) throw new HostingSourceUnavailableError()
+  if (rows.length > MAX_ADMIN_HOSTING_PROJECTIONS) throw new HostingSourceUnavailableError()
   if (!rows.length) return
   const changes = rows.map((row) => {
     const rightsEpoch = row.rightsEpoch + 1
