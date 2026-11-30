@@ -263,7 +263,10 @@ describe('entrega nativa completa nas vagas de arte', () => {
   test('perfil diferente e referências de geração divergentes são recusados antes do download', async () => {
     const f = await completeArtFixture()
     const wrong = structuredClone(f.slot)
-    wrong.document.snapshot.source.revision = 2
+    wrong.document.snapshot = {
+      ...wrong.document.snapshot,
+      source: { ...wrong.document.snapshot.source, revision: 2 },
+    }
     for (const [slot, viewerId] of [
       [f.slot, randomUUID()],
       [wrong, f.userId],
