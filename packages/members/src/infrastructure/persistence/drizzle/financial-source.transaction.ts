@@ -192,6 +192,8 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
         entitlements: new DrizzleEntitlementRepository(tx),
         contracts,
       })
+      await tx.execute(sql`select set_config('members.financial_source_event_id',${reference.eventId},true),
+        set_config('members.entitlement_admin_action_id','',true)`)
       const value = await work(scope)
       const contract = await scope.contracts.find(accountId, reference.source)
       if (!contract || contract.contractHash !== input.contractHash)

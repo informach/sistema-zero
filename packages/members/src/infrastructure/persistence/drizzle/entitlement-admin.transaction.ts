@@ -79,6 +79,9 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
         throw new InvalidEntitlementCommandError(
           'O horário da alteração precisa ser conferido antes de continuar.',
         )
+      const actionId = randomUUID()
+      await tx.execute(sql`select set_config('members.entitlement_admin_action_id',${actionId},true),
+        set_config('members.financial_source_event_id','',true)`)
       const value = await work({
         entitlements: new DrizzleEntitlementRepository(tx),
         now: new Date(now.getTime()),
@@ -91,7 +94,7 @@ export class DrizzleEntitlementAdminUnitOfWork implements EntitlementAdminUnitOf
       )
         throw new EntitlementConflictError('A alteração não corresponde à matrícula bloqueada.')
       const record = {
-        id: randomUUID(),
+        id: actionId,
         entitlementId: id,
         ownerId: before.userId,
         actorId,

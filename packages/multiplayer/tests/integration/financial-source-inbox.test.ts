@@ -3,9 +3,12 @@ import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
 import type { PurchaseFulfillmentSnapshot } from '@sistemazero/core/commerce'
 import type { PublicationBinding } from '@sistemazero/core/multiplayer'
+import { sql } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import { PurgeUserDataService } from '../../../members/src/application/admin/purge-user-data/purge-user-data.service'
 import { GrantEntitlementService } from '../../../members/src/application/grant-entitlement/grant-entitlement.service'
+import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
 import {
   financialCoverageAt,
   normalizeFinancialCoverage,
@@ -13,9 +16,13 @@ import {
 import { capturePurchaseContract } from '../../../members/src/domain/entitlement/purchase-contract'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { DrizzleFinancialSourceUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/financial-source.transaction'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
+import { DrizzleUserDataPurgeRepository } from '../../../members/src/infrastructure/persistence/drizzle/user-data-purge.repository'
+import { buildErrorResponse } from '../../../members/src/interfaces/http/error-handler'
+import { silentLogger } from '../../../members/tests/fakes/in-memory'
 import { PaymentAggregate } from '../../../payments/src/domain/payment/payment.aggregate'
 import { IdempotencyKey } from '../../../payments/src/domain/value-objects/idempotency-key'
 import { Money } from '../../../payments/src/domain/value-objects/money'
@@ -72,11 +79,11 @@ afterAll(async () => {
 })
 
 async function fixture(
-  options: { accountId?: string; fulfillment?: PurchaseFulfillmentSnapshot } = {},
+  options: { accountId?: string; fulfillment?: PurchaseFulfillmentSnapshot; paidAt?: Date } = {},
 ) {
   const consumerId = 'actual-payments-owner',
     accountId = options.accountId ?? randomUUID(),
-    paidAt = new Date('2026-11-29T10:00:00.000Z')
+    paidAt = options.paidAt ?? new Date('2026-11-29T10:00:00.000Z')
   const payment = PaymentAggregate.create({
     consumerId,
     amount: Money.fromCents(9700),
@@ -696,4 +703,107 @@ test('the database refuses to commit a financial head with a pending or mismatch
   const [head] = await rig.db
     .sql`select source_version from members.financial_entitlement_source_heads where source_id=${f.source.id}`
   expect(Number(head?.source_version)).toBe(f.input.observation.reference.sourceVersion)
+})
+
+test('an unverified legacy writer cannot extend or reassign an entitlement after its source is fenced', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  const repo = new DrizzleEntitlementRepository(connection.db)
+  const item = await repo.findByIdempotencyKey(
+    `payment:${f.source.id}:${f.fulfillment.items[0]!.productId}`,
+  )
+  if (!item) throw new Error('Controlled entitlement missing')
+  item.extendTo(new Date('2028-01-01T00:00:00.000Z'), f.clock())
+  const denied = await applicationRejection(repo.update(item))
+  expect('code' in denied ? denied.code : null).toBe('FINANCIAL_SOURCE_UNAVAILABLE')
+  expect(buildErrorResponse({ error: denied, code: 'UNKNOWN', logger: silentLogger }).status).toBe(
+    503,
+  )
+  expect(
+    (
+      await sqlRejection(
+        rig.db
+          .sql`update members.entitlements set source_kind='manual',source_id=${randomUUID()},version=version+1 where id=${item.id}`,
+      )
+    ).constraint,
+  ).toBe('financial_entitlement_identity')
+  expect((await repo.findById(item.id))?.expiresAt?.toISOString()).toBe('2027-05-29T10:00:00.000Z')
+})
+
+test('actual admin authority can update a fenced source, but an unsigned marker without its receipt cannot commit', async () => {
+  const f = await fixture()
+  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  const repo = new DrizzleEntitlementRepository(connection.db)
+  const item = await repo.findByIdempotencyKey(
+    `payment:${f.source.id}:${f.fulfillment.items[0]!.productId}`,
+  )
+  if (!item) throw new Error('Controlled entitlement missing')
+  const admin = new ManageEntitlementService(
+    repo,
+    f.clock,
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+  )
+  await admin.execute({
+    id: item.id,
+    actorId: randomUUID(),
+    action: 'extend',
+    expiresAt: new Date('2028-01-01T00:00:00.000Z'),
+  })
+  expect((await repo.findById(item.id))?.expiresAt?.toISOString()).toBe('2028-01-01T00:00:00.000Z')
+  const [actualAction] = await rig.db
+    .sql`select id from members.entitlement_admin_actions where entitlement_id=${item.id}`
+  if (!actualAction) throw new Error('Controlled administrative action missing')
+  for (const actionId of [randomUUID(), actualAction.id]) {
+    const rejected = await sqlRejection(
+      connection.db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select set_config('members.entitlement_admin_action_id',${actionId},true)`,
+        )
+        const scoped = new DrizzleEntitlementRepository(tx),
+          row = await scoped.findById(item.id)
+        if (!row) throw new Error('Controlled entitlement missing')
+        row.extendTo(new Date('2029-01-01T00:00:00.000Z'), f.clock())
+        await scoped.update(row)
+      }),
+    )
+    expect(rejected.constraint).toBe('financial_admin_receipt_missing')
+  }
+  expect((await repo.findById(item.id))?.expiresAt?.toISOString()).toBe('2028-01-01T00:00:00.000Z')
+})
+
+test('natural expiry needs no fake admin action and fenced deletion retains the financial head', async () => {
+  const f = await fixture({ paidAt: new Date(Date.now() - 2 * 366 * 86_400_000) })
+  await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
+  const repo = new DrizzleEntitlementRepository(connection.db)
+  await repo.expireLapsed(new Date(), 100)
+  const rows = await repo.listByUserId(f.accountId)
+  expect(rows.every((row) => row.status === 'expired')).toBe(true)
+  expect(
+    await rig.db
+      .sql`select id from members.entitlement_admin_actions where owner_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    (await sqlRejection(rig.db.sql`delete from members.entitlements where user_id=${f.accountId}`))
+      .constraint,
+  ).toBe('financial_entitlement_delete_fenced')
+  await new PurgeUserDataService(
+    new DrizzleUserDataPurgeRepository(connection.db),
+    f.clock,
+  ).execute({ userId: f.accountId, profileIds: [] })
+  expect(await repo.listByUserId(f.accountId)).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select source_id from members.purchase_fulfillment_contracts where account_id=${f.accountId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select source_id from members.financial_entitlement_source_heads where source_id=${f.source.id}`,
+  ).toHaveLength(1)
+  expect(
+    (
+      await f.unit.run(f.input, async () => {
+        throw new Error('Deleted buyer cannot acquire new access')
+      })
+    ).outcome,
+  ).toBe('account-deleted')
 })

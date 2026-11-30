@@ -6,6 +6,7 @@ import type {
 import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
+import { rethrowFinancialWriterError } from './financial-writer-error'
 import { DrizzlePurchaseContractRepository } from './purchase-contract.repository'
 
 export class DrizzleGrantEntitlementUnitOfWork implements GrantEntitlementUnitOfWork {
@@ -14,15 +15,19 @@ export class DrizzleGrantEntitlementUnitOfWork implements GrantEntitlementUnitOf
     accountId: string,
     operation: (scope: GrantEntitlementScope) => Promise<T>,
   ): Promise<T> {
-    return this.db.transaction(async (tx) => {
-      await tx.execute(sql`set local lock_timeout='1500ms'`)
-      await tx.execute(sql`set local statement_timeout='5000ms'`)
-      const lockedAccountId = await lockBillingAccount(tx, accountId)
-      return operation({
-        accountId: lockedAccountId,
-        entitlements: new DrizzleEntitlementRepository(tx),
-        contracts: new DrizzlePurchaseContractRepository(tx),
+    return this.db
+      .transaction(async (tx) => {
+        await tx.execute(sql`set local lock_timeout='1500ms'`)
+        await tx.execute(sql`set local statement_timeout='5000ms'`)
+        const lockedAccountId = await lockBillingAccount(tx, accountId)
+        await tx.execute(sql`select set_config('members.financial_source_event_id','',true),
+        set_config('members.entitlement_admin_action_id','',true)`)
+        return operation({
+          accountId: lockedAccountId,
+          entitlements: new DrizzleEntitlementRepository(tx),
+          contracts: new DrizzlePurchaseContractRepository(tx),
+        })
       })
-    })
+      .catch(rethrowFinancialWriterError)
   }
 }

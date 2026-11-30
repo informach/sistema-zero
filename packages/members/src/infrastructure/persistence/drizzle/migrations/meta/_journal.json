@@ -1331,6 +1331,13 @@
       "when": 1796045397702,
       "tag": "0189_entitlement_admin_action_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1796046238642,
+      "tag": "0190_financial_entitlement_writer_fences",
+      "breakpoints": true
     }
   ]
 }

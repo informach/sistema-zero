@@ -4160,3 +4160,13 @@ Multiplayer; nenhum teste desse contrato usa banco de staging/produção.
 Isso prepara a precedência administrativa para o consumidor financeiro. Ainda falta ligar
 essa autoridade à normalização e proteger todos os writers antigos. O novo evento financeiro
 continua respondendo 503 no Funil; MP-13 e a habilitação Multiplayer permanecem pendentes.
+
+### Escritores em fontes financeiras já registradas
+
+A customizada `0190` protege as matrículas que já têm cabeça financeira. A unidade financeira
+configura o evento e a administrativa configura sua ação via `SET LOCAL`; guards adiados exigem
+o recibo real correspondente. Não configurar esse contexto em writers antigos para fazê-los passar:
+eles precisam observar e aplicar a fonte atual. Ausência do escritor vira 503, somente para a
+constraint específica. Expiração natural mantém o prazo gravado e não cria auditoria humana.
+Purga exige a fence real da conta e conserva a cabeça financeira. A primeira concessão e fontes
+legadas sem cabeça ainda dependem do consumidor completo; não habilitar o evento novo por isso.

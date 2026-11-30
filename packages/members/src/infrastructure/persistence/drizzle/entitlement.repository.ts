@@ -27,6 +27,7 @@ import type {
   ListMembersResult,
 } from '../../../domain/ports/entitlement-repository.port'
 import type { MembersDatabaseExecutor } from './db'
+import { rethrowFinancialWriterError } from './financial-writer-error'
 import { courses, entitlements } from './schema'
 
 type Row = typeof entitlements.$inferSelect
@@ -122,6 +123,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
       // exceção. Defesa contra um caminho futuro que derive a idempotencyKey diferente.
       .onConflictDoNothing()
       .returning({ id: entitlements.id })
+      .catch(rethrowFinancialWriterError)
     return inserted.length > 0
   }
 
@@ -143,7 +145,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
       return true
     } catch (error) {
       if (error instanceof EntitlementBatchConflict) return false
-      throw error
+      rethrowFinancialWriterError(error)
     }
   }
 
@@ -160,6 +162,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
       })
       .where(and(eq(entitlements.id, s.id), eq(entitlements.version, s.version)))
       .returning({ id: entitlements.id })
+      .catch(rethrowFinancialWriterError)
     return updated.length > 0
   }
 
@@ -353,6 +356,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
         and(eq(entitlements.subscriptionId, subscriptionId), ne(entitlements.status, 'revoked')),
       )
       .returning({ userId: entitlements.userId })
+      .catch(rethrowFinancialWriterError)
     return { affected: updated.length, userIds: [...new Set(updated.map((r) => r.userId))] }
   }
 
@@ -370,6 +374,7 @@ export class DrizzleEntitlementRepository implements EntitlementRepository {
         ),
       )
       .returning({ userId: entitlements.userId })
+      .catch(rethrowFinancialWriterError)
     return { affected: updated.length, userIds: [...new Set(updated.map((r) => r.userId))] }
   }
 
