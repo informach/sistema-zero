@@ -68,6 +68,16 @@ export async function createStudioRuntimePolicy(
     authorize({ project, operation, allowReadOnlyAnalysis = false, ...access }) {
       if (allowReadOnlyAnalysis && operation !== 'analyze')
         throw new AccessDeniedError('A observação permite somente analisar o código.')
+      // A context grant is authority, not a project-format hint. Reject an
+      // ungranted extension before composition validation can mask that denial.
+      const contextExtensionIds = access.grantedExtensionIds
+      if (
+        contextExtensionIds &&
+        project.installedExtensions.some(({ id }) => !contextExtensionIds.includes(id))
+      )
+        throw new AccessDeniedError(
+          'Uma extensão deste projeto não está autorizada neste contexto.',
+        )
       const result = policy.resolve(
         project,
         {

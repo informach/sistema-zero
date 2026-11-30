@@ -65,10 +65,29 @@ async function cenario() {
     projetoInicial: inicial,
     pedido,
   }
-  return { inicial, servico, pedido, entrada }
+  return { inicial, servico, pedido, entrada, politica }
 }
 
 describe('ArquipelagoRuntimeService', () => {
+  test('autorizar dois ids não libera a composição de duas extensões principais', async () => {
+    const { politica, pedido } = await cenario()
+    const project = {
+      ...pedido.subject,
+      installedExtensions: [
+        ...pedido.subject.installedExtensions,
+        { id: 'python-raylib-3d', version: '1.0.0' },
+      ],
+    }
+    expect(() =>
+      politica.authorize({
+        project,
+        operation: 'analyze',
+        curation: {},
+        grantedCapabilities: ['edit'],
+        grantedExtensionIds: project.installedExtensions.map(({ id }) => id),
+      }),
+    ).toThrow('apenas uma extensão principal')
+  })
   test('autoriza analisar e executar o inicial do desafio, sem exportar nem publicar', async () => {
     const { servico, entrada, pedido, inicial } = await cenario()
     for (const operation of ['analyze', 'execute'] as const) {
