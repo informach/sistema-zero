@@ -23,11 +23,14 @@ function binding({ ownerId, blockId }: LessonStudioStorageIdentity) {
 }
 
 /** Resolves the existing owned lesson work before a host changes its persistence namespace. */
-export async function prepareLessonStudioStorage(identity: LessonStudioStorageIdentity) {
+export { LessonStudioStorageConflict } from '../project-migrations/lessonScopedStorage'
+
+export async function prepareLessonStudioStorage(identity: LessonStudioStorageIdentity, options: { resolveInactiveSource?: 'preserve-current' } = {}) {
   const { namespace } = binding(identity)
   identity.signal?.throwIfAborted()
   return migrateLessonStudioStorage({
     ...identity,
+    resolveInactiveSource: options.resolveInactiveSource,
     source: getProjectStorageScope(''),
     target: getProjectStorageScope(namespace),
   })
