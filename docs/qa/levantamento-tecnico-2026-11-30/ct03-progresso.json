@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-30T05:22:10.017Z",
+  "activation": false,
+  "qualifiedBaseline": {
+    "source": "48276e5ee9017b13c4de32d4051ba0e42a2b1a40",
+    "run": 46355337409,
+    "jobs": 7,
+    "conclusion": "success"
+  },
+  "laterMilestone": {
+    "source": "62a2ba253ac7a73b05132f5085e9eb6bf67e8634",
+    "run": 46357463789,
+    "producerAndHostPreparation": 46,
+    "postgres": 17,
+    "typechecks": 5,
+    "overall": "failure",
+    "remainingFailures": "Two UI equality assertions included session-only provenance symbols; formatting. Corrected in next candidate, not yet verified."
+  },
+  "candidate": {
+    "source": "dd67661a802c4135cf4a37cc623f01f2a38f0749",
+    "run": 46359039732,
+    "state": "pending",
+    "includes": "Real lesson host with sealed cloud and immutable copy; whole-root save; observed recovery CAS; unsaved portable file; HTTP fixture reused for real UI test."
+  },
+  "remaining": [
+    "Immutable teacher model and authoring",
+    "Every consumer and JS/Python art slots",
+    "Real Chromium qualification",
+    "Reader A and single-writer B promotions"
+  ],
+  "constraints": {
+    "heavyProcesses": "GitHub Actions only",
+    "originalPintaTab": "Preserved",
+    "realContent": "Not changed"
+  }
+}

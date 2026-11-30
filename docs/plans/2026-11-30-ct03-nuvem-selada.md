@@ -21,3 +21,5 @@ Primeira prova d81a5f8bd / 46353784669: HTTP completo 3/4 aprovados (gravação 
 A fonte d81a5f8bd também passou nos cinco typechecks e no SQL existente. A correção de classificação mantém a recusa de metadados adulterados inclusive em retry já aceito; somente a prova válida sem a reserva corrente volta ao conflito de revisão padrão.
 
 Fonte 494a43a6e / 46354551208: os quatro percursos HTTP passaram, incluindo conflito 409 com nova revisão; SQL 17/17 e os cinco verificadores de tipos passaram. A falha foi apenas de formatação em dois arquivos; aplicado exatamente o patch do runner. Demais provas: leitura/fontes 21, transporte 15, API/BFF 13, produtor 32, selo 16, editor 23 e persistência 37 sem falhas. A nova fonte formatada precisa da rodada integral dos sete jobs antes de ser a baseline qualificada. Nada foi ativado no host ou em produção.
+
+Baseline formatada 48276e5ee / 46355337409 aprovada nos sete jobs: funcional, SQL e cinco tipos. Transporte selado qualificado; host/ativação ainda pendentes.
