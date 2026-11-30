@@ -17,6 +17,7 @@ import {
   STUDY_DEVICE_TTL_MS,
   studyAccessExpiresAt,
 } from '../../../domain/study-access/policy'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import {
@@ -171,7 +172,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
         and(
           eq(studyDevices.tokenHash, deviceHash),
           gt(studyDevices.expiresAt, now),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
         ),
       )
       .limit(1)
@@ -369,7 +370,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
           eq(refreshTokenFamilies.userId, accountUserId),
           isNull(refreshTokenFamilies.revokedAt),
           gt(refreshTokenFamilies.expiresAt, now),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
         ),
       )
       .limit(1)
@@ -531,7 +532,7 @@ async function activeProfile(
         eq(profiles.id, profileId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        eq(users.status, 'active'),
+        activeAccountPredicate(),
       ),
     )
     .limit(1)
@@ -582,7 +583,7 @@ async function familyHasLiveGrant(
         gt(studyGrants.expiresAt, now),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
-        eq(users.status, 'active'),
+        activeAccountPredicate(),
       ),
     )
   for (const grant of grants)

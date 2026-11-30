@@ -37,6 +37,7 @@ export interface UserRepository {
    * Persiste alterações com concorrência otimista: só grava se a `version` no
    * banco ainda for `expectedVersion`. Retorna `false` quando nenhuma linha casou
    * (conflito) — a aplicação traduz em `VersionConflictError` (409).
+   * Intenção de exclusão já preparada lança `AccountDeletionInProgressError`.
    */
   update(user: UserAggregate, expectedVersion: number): Promise<boolean>
   /**
@@ -45,8 +46,10 @@ export interface UserRepository {
    */
   markFirstSignIn(userId: string, at: Date): Promise<void>
   /**
-   * Cerca uma exclusão: bloqueia a conta e devolve TODOS os perfis, inclusive
-   * arquivados. Usa o mesmo advisory lock da criação de perfil.
+   * Protocolo de cascata LEGADO: recusa família/custódia canônica antes de qualquer
+   * efeito externo. Registra intenção durável, bloqueia a conta e devolve o escopo
+   * imutável de perfis, inclusive arquivados. Usa a trava da criação de perfil.
+   * A edição comum não cancela a intenção nem reativa a conta.
    */
   prepareDeletion(id: string): Promise<{ profileIds: string[] } | null>
   /**
@@ -55,6 +58,7 @@ export interface UserRepository {
    */
   findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null>
   /**
+   * Cascata LEGADA, recusada para identidade familiar canônica.
    * Exclui FÍSICA e definitivamente o usuário e os dados auth-owned keyados nele
    * (refresh tokens, tokens de reset/OTP, handoffs de impersonação, perfis), numa
    * única transação. A trilha de auditoria (`audit_logs`) é PRESERVADA (compliance —

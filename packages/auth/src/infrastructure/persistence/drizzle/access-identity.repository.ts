@@ -8,6 +8,7 @@ import { parseKidsSessionClaim } from '@sistemazero/core/security'
 import { and, eq, gt, isNull } from 'drizzle-orm'
 import type { AccessIdentityRepository } from '../../../domain/ports/access-identity-repository.port'
 import type { StudyAccessRepository } from '../../../domain/ports/study-access-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import {
@@ -53,7 +54,7 @@ export class DrizzleAccessIdentityRepository implements AccessIdentityRepository
         and(
           eq(refreshTokenFamilies.id, actor.sessionId),
           eq(refreshTokenFamilies.userId, actor.actorId),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           isNull(refreshTokenFamilies.revokedAt),
           isNull(refreshTokenFamilies.impersonatorUserId),
           isNull(refreshTokenFamilies.desktopContext),

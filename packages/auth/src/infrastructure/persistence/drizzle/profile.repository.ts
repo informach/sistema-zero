@@ -19,6 +19,7 @@ import {
   type ProfileDetailsState,
   profileDetailsState,
 } from '../../../domain/profile/profile-details'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
   institutionLinks,
@@ -116,7 +117,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
           eq(profileAdmissions.accountUserId, accountUserId),
           eq(profiles.accountUserId, accountUserId),
           eq(profileAdmissions.requestId, requestId),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
         ),
       )
       .limit(1)
@@ -222,7 +223,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
       const [account] = await tx
         .select({ status: users.status })
         .from(users)
-        .where(eq(users.id, s.accountUserId))
+        .where(and(eq(users.id, s.accountUserId), activeAccountPredicate()))
         .limit(1)
         .for('update')
       if (account?.status !== 'active') return { outcome: 'account_inactive' as const }
@@ -301,7 +302,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
       const [account] = await tx
         .select({ status: users.status })
         .from(users)
-        .where(eq(users.id, owner.accountUserId))
+        .where(and(eq(users.id, owner.accountUserId), activeAccountPredicate()))
         .for('update')
       if (account?.status !== 'active') return null
       const [row] = await tx
@@ -354,7 +355,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
       const [account] = await tx
         .select({ status: users.status })
         .from(users)
-        .where(eq(users.id, owner.accountUserId))
+        .where(and(eq(users.id, owner.accountUserId), activeAccountPredicate()))
         .for('update')
       if (account?.status !== 'active') return false
       const [profile] = await tx

@@ -19,6 +19,7 @@ import type {
   GuardianRevocationResult,
   VerifiedParentSession,
 } from '../../../domain/ports/family-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
 import { revokeGuardianStudyAccess } from './family-study-revocation'
@@ -77,7 +78,7 @@ export async function readGuardian(
         eq(profileGuardians.profileId, profileId),
         eq(profileGuardians.userId, userId),
         eq(profileGuardians.state, 'active'),
-        eq(users.status, 'active'),
+        activeAccountPredicate(),
         eq(profiles.status, 'active'),
         requireReady ? eq(profiles.admissionState, 'ready') : undefined,
         lte(profileGuardians.startsAt, now),
@@ -112,7 +113,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         and(
           eq(refreshTokenFamilies.id, sessionId),
           eq(refreshTokenFamilies.userId, userId),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           isNull(refreshTokenFamilies.revokedAt),
           isNull(refreshTokenFamilies.impersonatorUserId),
           isNull(refreshTokenFamilies.desktopContext),
@@ -148,7 +149,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
       const [user] = await tx
         .select({ id: users.id })
         .from(users)
-        .where(and(eq(users.id, userId), eq(users.status, 'active')))
+        .where(and(eq(users.id, userId), activeAccountPredicate()))
         .limit(1)
         .for('update')
       if (!user) return null
@@ -207,7 +208,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         and(
           eq(familyMembers.userId, userId),
           page.after ? gt(familyAccounts.id, page.after) : undefined,
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           inArray(familyAccounts.state, ['active', 'recovery_pending']),
           lte(familyMembers.startsAt, now),
           or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
@@ -234,7 +235,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         and(
           eq(familyMembers.familyId, familyId),
           eq(familyMembers.userId, userId),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           eq(familyAccounts.state, 'active'),
           lte(familyMembers.startsAt, now),
           or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
@@ -275,7 +276,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
       const [user] = await tx
         .select({ id: users.id })
         .from(users)
-        .where(and(eq(users.id, userId), eq(users.status, 'active')))
+        .where(and(eq(users.id, userId), activeAccountPredicate()))
         .limit(1)
         .for('update')
       if (!user) return null

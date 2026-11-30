@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { and, eq, gt, inArray, isNull } from 'drizzle-orm'
 import type { BrowserSessionRepository } from '../../../domain/ports/browser-session-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { browserSessions, refreshTokenFamilies as families, refreshTokens, users } from './schema'
 
@@ -36,7 +37,7 @@ export class DrizzleBrowserSessionRepository implements BrowserSessionRepository
         .where(
           and(
             eq(users.id, family.userId),
-            eq(users.status, 'active'),
+            activeAccountPredicate(),
             inArray(users.role, ['staff', 'admin', 'superadmin']),
           ),
         )

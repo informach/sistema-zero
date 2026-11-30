@@ -13,3 +13,13 @@ export class GuardianVersionConflictError extends DomainError {
     super('A autorização foi alterada. Atualize para continuar.')
   }
 }
+
+/** O protocolo de cascata antigo não representa remoção de login de uma família durável. */
+export class AccountRemovalRequiredError extends DomainError {
+  readonly code = 'ACCOUNT_REMOVAL_REQUIRED'
+  constructor() {
+    super(
+      'Esta conta exige remoção com preservação dos perfis e regularização da responsabilidade familiar.',
+    )
+  }
+}

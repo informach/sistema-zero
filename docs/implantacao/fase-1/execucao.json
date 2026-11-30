@@ -132,6 +132,22 @@
           "corrected": 2,
           "red": "Troca de autorizador preservava grant antigo; refresh persistido tardiamente revalidava sessão retirada.",
           "green": "Nova credencial preserva histórico encerrado; referência da ativação permite fechar a janela antes do refresh."
+        },
+        {
+          "kind": "legacy_deletion_protocol_fence",
+          "migration": "0033_groovy_wendell_rand",
+          "postgresql": {
+            "command": "bun test tests/db/family-identity.test.ts",
+            "cwd": "packages/auth",
+            "passed": 47,
+            "failed": 0,
+            "assertions": 196
+          },
+          "reactivationRed": "0pass/1fail: edição comum reativava conta já preparada para purga",
+          "legacyRegression": "3pass/0fail/12asserts",
+          "adminBoundary": "1pass/0fail/2asserts: recusa antes da purga externa",
+          "independentReview": "P1 de reativação corrigido; P2 de reutilização por DELETE direto corrigido com intenção e consulta do recibo terminal",
+          "scope": "Cerca permanente da cascata legada. Não implementa o protocolo novo de remoção adulta, UI, recuperação de guarda ou purga distribuída."
         }
       ],
       "limitations": [

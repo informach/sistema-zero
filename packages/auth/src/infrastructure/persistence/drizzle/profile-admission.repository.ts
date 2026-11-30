@@ -7,6 +7,7 @@ import type {
   ProfileAdmissionJob,
   ProfileAdmissionRepository,
 } from '../../../domain/ports/profile-admission-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { profileAdmissions, profiles, users } from './schema'
 
@@ -76,7 +77,7 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
             eq(claimAdmissions.status, 'pending'),
             eq(profiles.status, 'active'),
             eq(profiles.admissionState, 'pending'),
-            eq(users.status, 'active'),
+            activeAccountPredicate(),
             eq(claimAdmissions.accountUserId, profiles.accountUserId),
             lte(claimAdmissions.nextAttemptAt, now),
             or(isNull(claimAdmissions.leaseUntil), lte(claimAdmissions.leaseUntil, now)),
@@ -120,7 +121,7 @@ export class DrizzleProfileAdmissionRepository implements ProfileAdmissionReposi
       const [account] = await tx
         .select({ status: users.status })
         .from(users)
-        .where(eq(users.id, job.accountUserId))
+        .where(and(eq(users.id, job.accountUserId), activeAccountPredicate()))
         .for('update')
       const [profile] = await tx
         .select()

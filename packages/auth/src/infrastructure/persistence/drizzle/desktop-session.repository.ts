@@ -5,6 +5,7 @@ import type {
   DesktopPairing,
   DesktopSessionRepository,
 } from '../../../domain/ports/desktop-session-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
   desktopDevices,
@@ -163,7 +164,7 @@ export class DrizzleDesktopSessionRepository implements DesktopSessionRepository
           eq(desktopDevices.userId, userId),
           gt(desktopDevices.expiresAt, now),
           isNull(desktopDevices.revokedAt),
-          eq(users.status, 'active'),
+          activeAccountPredicate(),
           inArray(users.role, ['staff', 'admin', 'superadmin']),
           isNull(refreshTokenFamilies.revokedAt),
           gt(refreshTokenFamilies.expiresAt, now),

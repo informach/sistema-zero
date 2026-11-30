@@ -1640,4 +1640,139 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(await response.json()).toMatchObject({ actorAllowed: true })
   })
+
+  test('preparo de cascata legada não encaminha família canônica para purga externa', async () => {
+    const home = await household()
+    const error = await rejectionOf(() =>
+      new DrizzleUserRepository(current().db).prepareDeletion(home.principalId),
+    )
+    expect(error).toMatchObject({ code: 'ACCOUNT_REMOVAL_REQUIRED' })
+    expect(
+      (await current().db.select().from(users).where(eq(users.id, home.principalId)))[0]?.status,
+    ).toBe('active')
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)))[0]
+        ?.custodyKind,
+    ).toBe('family_account')
+  })
+
+  test('cascata antiga não apaga perfil de outra pessoa quando seu UUID coincide com a conta', async () => {
+    const userId = await newUser(),
+      owner = await newUser()
+    await legacyProfile(owner, userId)
+    const error = await rejectionOf(() =>
+      new DrizzleUserRepository(current().db).prepareDeletion(userId),
+    )
+    expect(error).toMatchObject({ code: 'ACCOUNT_REMOVAL_REQUIRED' })
+    expect(
+      (await current().db.select().from(profiles).where(eq(profiles.id, userId)))[0]?.accountUserId,
+    ).toBe(owner)
+  })
+
+  test('DELETE legado direto também recusa família durável e mantém identidade/histórico', async () => {
+    const home = await household()
+    const error = await rejectionOf(() =>
+      new DrizzleUserRepository(current().db).deleteById(home.principalId),
+    )
+    expect(error).toMatchObject({ code: 'ACCOUNT_REMOVAL_REQUIRED' })
+    expect(
+      await repository.authorizeGuardian(
+        home.principalId,
+        home.profileId,
+        'read_progress',
+        now,
+        true,
+      ),
+    ).not.toBeNull()
+    expect(
+      (await current().db.select().from(users).where(eq(users.id, home.principalId)))[0]?.status,
+    ).toBe('active')
+  })
+
+  test('cascata legada disputa a mesma trava da criação de família, sem bloquear um principal já criado', async () => {
+    const userId = await newUser(),
+      familyId = randomUUID()
+    const results = await Promise.allSettled([
+      repository.createForPrincipal(userId, familyId, now),
+      new DrizzleUserRepository(current().db).prepareDeletion(userId),
+    ])
+    const families = await current()
+      .db.select()
+      .from(familyAccounts)
+      .where(eq(familyAccounts.id, familyId))
+    const [user] = await current().db.select().from(users).where(eq(users.id, userId))
+    if (families.length) {
+      expect(user?.status).toBe('active')
+      expect(results[1]?.status).toBe('rejected')
+    } else {
+      expect(user?.status).toBe('blocked')
+      expect(results[0]).toMatchObject({ status: 'fulfilled', value: null })
+    }
+  })
+
+  test('preparo de exclusão não pode ser revertido pelo editor comum antes da purga', async () => {
+    const userId = await newUser()
+    const usersRepo = new DrizzleUserRepository(current().db)
+    await usersRepo.prepareDeletion(userId)
+    const user = await usersRepo.findById(userId)
+    if (!user) throw new Error('Usuário ausente.')
+    const version = user.version
+    user.changeStatus('active', now)
+    const error = await rejectionOf(() => usersRepo.update(user, version))
+    expect(error).toMatchObject({ code: 'ACCOUNT_DELETION_IN_PROGRESS' })
+    expect(await repository.createForPrincipal(userId, randomUUID(), now)).toBeNull()
+  })
+
+  test('bloqueio de moderação continua reversível quando não há intenção de exclusão', async () => {
+    const userId = await newUser()
+    const usersRepo = new DrizzleUserRepository(current().db)
+    const user = await usersRepo.findById(userId)
+    if (!user) throw new Error('Usuário ausente.')
+    const originalVersion = user.version
+    user.changeStatus('blocked', now)
+    expect(await usersRepo.update(user, originalVersion)).toBe(true)
+    const blocked = await usersRepo.findById(userId)
+    if (!blocked) throw new Error('Usuário ausente.')
+    const blockedVersion = blocked.version
+    blocked.changeStatus('active', now)
+    expect(await usersRepo.update(blocked, blockedVersion)).toBe(true)
+    expect(await repository.createForPrincipal(userId, randomUUID(), now)).not.toBeNull()
+  })
+
+  test('retry conserva o escopo preparado e intenção impede família mesmo com status divergente', async () => {
+    const userId = await newUser()
+    const profileId = await legacyProfile(userId)
+    const usersRepo = new DrizzleUserRepository(current().db)
+    expect(await usersRepo.prepareDeletion(userId)).toEqual({ profileIds: [profileId] })
+    // Simula divergência externa; não representa uma operação autorizada do produto.
+    await current().db.update(users).set({ status: 'active' }).where(eq(users.id, userId))
+    expect(await repository.createForPrincipal(userId, randomUUID(), now)).toBeNull()
+    expect(await repository.preserveLegacyOwner(userId, profileId, now)).toBeNull()
+    expect(await usersRepo.prepareDeletion(userId)).toEqual({ profileIds: [profileId] })
+    await usersRepo.deleteById(userId)
+    expect(await usersRepo.findDeletionReceipt(userId)).toEqual({ profileIds: [profileId] })
+    const replacement = UserAggregate.register({
+      id: userId,
+      email: Email.create(`replacement-${randomUUID()}@example.invalid`),
+      passwordHash: 'synthetic',
+      firstName: 'Teste',
+      lastName: 'Teste',
+      now,
+    })
+    expect(await rejectionOf(() => usersRepo.create(replacement))).toMatchObject({
+      code: 'ACCOUNT_DELETION_IN_PROGRESS',
+    })
+  })
+
+  test('recibo de DELETE direto também impede reutilizar sujeito encerrado', async () => {
+    const userId = await newUser()
+    const usersRepo = new DrizzleUserRepository(current().db)
+    const original = await usersRepo.findById(userId)
+    if (!original) throw new Error('Usuário ausente.')
+    await usersRepo.deleteById(userId)
+    expect(await rejectionOf(() => usersRepo.create(original))).toMatchObject({
+      code: 'ACCOUNT_DELETION_IN_PROGRESS',
+    })
+    expect(await usersRepo.findById(userId)).toBeNull()
+  })
 })

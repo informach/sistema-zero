@@ -6,6 +6,7 @@ import type {
   GuardianInvitationRepository,
   GuardianInvitationWithdrawalResult,
 } from '../../../domain/ports/guardian-invitation-repository.port'
+import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
 import {
@@ -236,7 +237,7 @@ export class DrizzleGuardianInvitationRepository implements GuardianInvitationRe
       const accounts = await tx
         .select()
         .from(users)
-        .where(inArray(users.id, accountIds))
+        .where(and(inArray(users.id, accountIds), activeAccountPredicate()))
         .orderBy(asc(users.id))
         .for('update')
       const [profile] = await tx

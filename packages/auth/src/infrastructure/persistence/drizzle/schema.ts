@@ -88,6 +88,13 @@ export const users = auth.table(
  * Recibo da exclusão física. Não tem FK de propósito: sobrevive ao usuário e
  * torna retries distinguíveis de IDs que nunca existiram.
  */
+export const accountDeletionPreparations = auth.table('account_deletion_preparations', {
+  // Sem FK: a intenção sobrevive à remoção e impede reutilização do mesmo sujeito.
+  userId: uuid('user_id').primaryKey(),
+  profileIds: uuid('profile_ids').array().notNull(),
+  preparedAt: timestamp('prepared_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const userDeletionReceipts = auth.table('user_deletion_receipts', {
   userId: uuid('user_id').primaryKey(),
   profileIds: uuid('profile_ids').array().notNull(),
@@ -1014,6 +1021,7 @@ export const schema = {
   studyCodes,
   studyAttempts,
   users,
+  accountDeletionPreparations,
   userDeletionReceipts,
   refreshTokenFamilies,
   refreshTokens,

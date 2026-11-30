@@ -22,3 +22,12 @@ O adulto que acompanha progresso pode ler, mas não editar por consequência des
 ## Transporte de cotação e unidade de perfil extra
 
 `PriceSchedule.unit = additional_profile` distingue o perfil adicional do contrato familiar. `CommercialTerms`, `FamilyPricingQuote` e `FamilyQuoteClaim` são contratos de runtime de Core produzidos pelo Catalog, destinados ao checkout e à reserva do pedido. O envelope liga cada componente à revisão imutável da oferta, ao preço, ao contexto e aos termos apresentados. A reserva usa `claimedAt`; não inventa aceite de termos nem confirmação financeira. O catálogo atual ainda não entrega o snapshot comprado ou o fulfillment novo: esses consumidores continuam em implementação, conforme o [registro de cotações](catalogo-cotacoes.md).
+
+
+## Cerca do protocolo legado de exclusão
+
+A purga antiga do painel elimina criações por conta e por perfil. Ela não pode ser aplicada a uma família durável, a um responsável canônico nem a uma conta cujo UUID coincida com perfil de terceiro. Auth recusa o preparo com `ACCOUNT_REMOVAL_REQUIRED` antes de entregar qualquer escopo ao painel; a exclusão direta revalida a mesma restrição.
+
+Contas ainda compatíveis com a cascata legada recebem uma intenção persistida em `account_deletion_preparations`, separada do bloqueio de moderação. A preparação mantém seu escopo nos retries; a intenção não é apagada junto do usuário. Escritores de conta usam a mesma trava da preparação e recusam atualização ou reutilização do sujeito com `ACCOUNT_DELETION_IN_PROGRESS`. Consultas de identidade, família, convites, estudo, sessões e admissão verificam a intenção além do status ativo. Não existe cancelamento implícito por edição administrativa.
+
+Prova PostgreSQL da reativação após preparo: falhava antes da correção e passou depois. A regressão também cobre moderação reversível sem intenção, status divergente, repetição, recibo e tentativa de reutilização de UUID. A borda Admin prova que a recusa antecede qualquer purga externa. Isto cerca o protocolo antigo; o protocolo completo de remoção de conta adulta com preservação do perfil infantil, encaminhamento de recuperação e execução distribuída permanece aberto em P1-02/P1-20.
