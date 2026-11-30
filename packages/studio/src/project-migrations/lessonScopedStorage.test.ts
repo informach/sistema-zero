@@ -15,6 +15,7 @@ import { advanceLocalRevision } from '../state/projectStorageRevision'
 import type { ProjectStorageScope } from '../state/projectStorageRuntime'
 import { createProjectStorageScope, gameStorageKey } from '../state/projectStorageRuntime'
 import { lessonStudioStorageNamespace, migrateLessonStudioStorage } from './lessonScopedStorage'
+import { listLocalProjectBackups, readLocalProjectBackup } from './localBackups'
 
 beforeEach(() => {
   Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: new IDBFactory() })
@@ -182,6 +183,11 @@ test('edição na origem depois da preparação impede o corte e preserva as dua
   expect((await loadProjectById(f.id, f.target))?.name).toBe(f.project.name)
   expect(await readValue(f.source.store, marker)).toBeUndefined()
   expect(phase(await readValue(f.target.store, marker))).toBe('prepared')
+  expect(await migrateLessonStudioStorage(f)).toEqual({ namespace: f.target.namespace })
+  expect((await loadProjectById(f.id, f.target))?.name).toBe('Edição da outra aba')
+  const backups = await listLocalProjectBackups(f.id, f.target)
+  expect(backups).toHaveLength(1)
+  expect((await readLocalProjectBackup(backups[0]!, f.target))?.name).toBe(f.project.name)
 })
 
 
