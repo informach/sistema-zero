@@ -1,7 +1,7 @@
-// Gerado por gen-bindings.ts. Schema 32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065; gerador c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4. Não editar.
+// Gerado por gen-bindings.ts. Schema 317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065";
-pub const GENERATOR_HASH: &str = "c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4";
+pub const SCHEMA_HASH: &str = "317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a";
+pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
 pub const ABI_MEMORY_BYTES: usize = 33554432;
@@ -259,6 +259,28 @@ pub enum CollisionAsset {
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct ConfirmedSnapshot {
+    #[serde(rename="version")]
+    pub version: super::wire::ConstU32<1>,
+    #[serde(rename="simulationId")]
+    pub simulation_id: String,
+    #[serde(rename="processGeneration")]
+    pub process_generation: u32,
+    #[serde(rename="kernelHash")]
+    pub kernel_hash: String,
+    #[serde(rename="rulesHash")]
+    pub rules_hash: String,
+    #[serde(rename="publicState")]
+    pub public_state: Box<PublicState>,
+    #[serde(rename="privateState")]
+    pub private_state: Box<PrivateState>,
+    #[serde(rename="effects")]
+    pub effects: Vec<Box<KernelEffect>>,
+    #[serde(rename="outcomes")]
+    pub outcomes: Vec<Box<KernelOutcome>>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ConnectedExpression {
     #[serde(rename="kind")]
     pub kind: ConnectedExpressionKind,
@@ -410,6 +432,8 @@ pub struct EntityStateView {
     pub velocity: Box<Vector3>,
     #[serde(rename="angularVelocity")]
     pub angular_velocity: Box<Vector3>,
+    #[serde(rename="transformEpoch")]
+    pub transform_epoch: u32,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(untagged)]
@@ -499,6 +523,26 @@ pub struct HeightfieldCollisionAsset {
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct HitscanEffect {
+    #[serde(rename="kind")]
+    pub kind: HitscanEffectKind,
+    #[serde(rename="actorDefinitionId")]
+    pub actor_definition_id: Box<RuleId>,
+    #[serde(rename="targetDefinitionId")]
+    pub target_definition_id: Box<RuleId>,
+    #[serde(rename="iteratorId")]
+    pub iterator_id: Box<RuleId>,
+    #[serde(rename="direction")]
+    pub direction: [Box<RuleExpression>; 3],
+    #[serde(rename="maxDistance")]
+    pub max_distance: f64,
+    #[serde(rename="cooldownTicks")]
+    pub cooldown_ticks: u32,
+    #[serde(rename="onHit")]
+    pub on_hit: Vec<Box<RuleEffect>>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct IfEffect {
     #[serde(rename="kind")]
     pub kind: IfEffectKind,
@@ -554,6 +598,8 @@ pub struct KernelCommand {
     pub values: Vec<f64>,
     #[serde(rename="seatEpoch")]
     pub seat_epoch: u32,
+    #[serde(rename="authorizedRewindTick")]
+    pub authorized_rewind_tick: super::wire::Nullable<u32>,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -576,6 +622,12 @@ pub struct KernelEffect {
     pub entity_generation: super::wire::Nullable<u32>,
     #[serde(rename="value")]
     pub value: super::wire::Nullable<Box<SharedValue>>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(untagged)]
+pub enum KernelEvent {
+    KernelPlayerEvent(Box<KernelPlayerEvent>),
+    KernelTurnTimeout(Box<KernelTurnTimeout>),
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -603,7 +655,7 @@ pub struct KernelFrame {
     #[serde(rename="commands")]
     pub commands: Vec<Box<KernelCommand>>,
     #[serde(rename="events")]
-    pub events: Vec<Box<KernelPlayerEvent>>,
+    pub events: Vec<Box<KernelEvent>>,
     #[serde(rename="hostSlot")]
     pub host_slot: Box<PlayerSlot>,
 }
@@ -658,6 +710,8 @@ pub struct KernelOutcome {
     pub accepted: bool,
     #[serde(rename="code")]
     pub code: super::wire::Nullable<Box<KernelErrorCode>>,
+    #[serde(rename="seatEpoch")]
+    pub seat_epoch: u32,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -696,6 +750,20 @@ pub struct KernelStepResult {
     pub event_outcomes: Vec<Box<KernelEventOutcome>>,
     #[serde(rename="diagnostics")]
     pub diagnostics: Vec<Box<OperatorDiagnostic>>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KernelTurnTimeout {
+    #[serde(rename="kind")]
+    pub kind: KernelTurnTimeoutKind,
+    #[serde(rename="playerSlot")]
+    pub player_slot: Box<PlayerSlot>,
+    #[serde(rename="seatEpoch")]
+    pub seat_epoch: u32,
+    #[serde(rename="expectedRevision")]
+    pub expected_revision: u32,
+    #[serde(rename="deadlineTick")]
+    pub deadline_tick: u32,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -883,6 +951,42 @@ pub struct PositionExpression {
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct PredictionFrame {
+    #[serde(rename="tick")]
+    pub tick: u32,
+    #[serde(rename="input")]
+    pub input: super::wire::Nullable<Box<KernelInput>>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PredictionInit {
+    #[serde(rename="version")]
+    pub version: super::wire::ConstU32<1>,
+    #[serde(rename="rules")]
+    pub rules: String,
+    #[serde(rename="rulesHash")]
+    pub rules_hash: String,
+    #[serde(rename="kernelHash")]
+    pub kernel_hash: String,
+    #[serde(rename="playerSlot")]
+    pub player_slot: Box<PlayerSlot>,
+    #[serde(rename="seatEpoch")]
+    pub seat_epoch: u32,
+    #[serde(rename="snapshot")]
+    pub snapshot: Box<PublicState>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PredictionRender {
+    #[serde(rename="version")]
+    pub version: super::wire::ConstU32<1>,
+    #[serde(rename="tick")]
+    pub tick: u32,
+    #[serde(rename="entities")]
+    pub entities: Vec<Box<RenderEntity>>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PrivateState {
     #[serde(rename="version")]
     pub version: super::wire::ConstU32<1>,
@@ -896,6 +1000,8 @@ pub struct PrivateState {
     pub entities: Vec<Box<EntityStateView>>,
     #[serde(rename="seatEpoch")]
     pub seat_epoch: u32,
+    #[serde(rename="lastInputSeq")]
+    pub last_input_seq: super::wire::Nullable<u32>,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -976,6 +1082,20 @@ pub struct ReactionEffect {
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct RenderEntity {
+    #[serde(rename="entityId")]
+    pub entity_id: u32,
+    #[serde(rename="generation")]
+    pub generation: u32,
+    #[serde(rename="position")]
+    pub position: Box<Vector3>,
+    #[serde(rename="rotation")]
+    pub rotation: Box<Quaternion>,
+    #[serde(rename="transformEpoch")]
+    pub transform_epoch: u32,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ResultEffect {
     #[serde(rename="kind")]
     pub kind: ResultEffectKind,
@@ -1031,6 +1151,7 @@ pub enum RuleEffect {
     BindPlayerEffect(Box<BindPlayerEffect>),
     SetTeamEffect(Box<SetTeamEffect>),
     RoundEffect(Box<RoundEffect>),
+    HitscanEffect(Box<HitscanEffect>),
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(untagged)]
@@ -1543,6 +1664,11 @@ pub enum HeightfieldCollisionAssetKind {
     Heightfield,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
+pub enum HitscanEffectKind {
+    #[serde(rename="hitscan")]
+    Hitscan,
+}
+#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum IfEffectKind {
     #[serde(rename="if")]
     If,
@@ -1587,6 +1713,8 @@ pub enum KernelEffectKind {
     Team,
     #[serde(rename="round")]
     Round,
+    #[serde(rename="teleport")]
+    Teleport,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum KernelErrorCode {
@@ -1609,6 +1737,8 @@ pub enum KernelEventOutcomeKind {
     PlayerJoined,
     #[serde(rename="player-left")]
     PlayerLeft,
+    #[serde(rename="turn-timeout")]
+    TurnTimeout,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum KernelPlayerEventKind {
@@ -1616,6 +1746,11 @@ pub enum KernelPlayerEventKind {
     PlayerJoined,
     #[serde(rename="player-left")]
     PlayerLeft,
+}
+#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
+pub enum KernelTurnTimeoutKind {
+    #[serde(rename="turn-timeout")]
+    TurnTimeout,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum LiteralExpressionKind {
@@ -1842,3 +1977,130 @@ pub fn parse_shared_value(value:&serde_json::Value)->Result<SharedValue,super::w
 pub fn parse_kernel_init(value:&serde_json::Value)->Result<KernelInit,super::wire::ShapeError>{super::wire::parse("KernelInit",value)}
 pub fn parse_kernel_frame(value:&serde_json::Value)->Result<KernelFrame,super::wire::ShapeError>{super::wire::parse("KernelFrame",value)}
 pub fn parse_kernel_step_result(value:&serde_json::Value)->Result<KernelStepResult,super::wire::ShapeError>{super::wire::parse("KernelStepResult",value)}
+pub fn parse_prediction_init(value:&serde_json::Value)->Result<PredictionInit,super::wire::ShapeError>{super::wire::parse("PredictionInit",value)}
+pub fn parse_prediction_frame(value:&serde_json::Value)->Result<PredictionFrame,super::wire::ShapeError>{super::wire::parse("PredictionFrame",value)}
+pub fn parse_prediction_render(value:&serde_json::Value)->Result<PredictionRender,super::wire::ShapeError>{super::wire::parse("PredictionRender",value)}
+pub fn parse_confirmed_snapshot(value:&serde_json::Value)->Result<ConfirmedSnapshot,super::wire::ShapeError>{super::wire::parse("ConfirmedSnapshot",value)}
+use super::wire::{Schema as WireSchema,Literal as WireLiteral};
+pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
+"ActionArgument"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("valueType",WireSchema::Ref("RuleValueType"))])),
+"ActionDefinition"=>Some(&WireSchema::Object(&[("allowedRoles",WireSchema::Array{minimum:0,maximum:2,items:&WireSchema::Enum(&[WireLiteral::Text("host"),WireLiteral::Text("player")])}),("arguments",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("ActionArgument")}),("condition",WireSchema::Ref("RuleExpression")),("effects",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("RuleEffect")}),("id",WireSchema::Ref("RuleId")),("phaseIds",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("RuleId")}),("trigger",WireSchema::Enum(&[WireLiteral::Text("input"),WireLiteral::Text("tick"),WireLiteral::Text("started"),WireLiteral::Text("player-joined"),WireLiteral::Text("player-left"),WireLiteral::Text("phase-entered"),WireLiteral::Text("round-started"),WireLiteral::Text("round-ended")]))])),
+"ActorEntityTarget"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("actor")))])),
+"ArgumentEntityTarget"=>Some(&WireSchema::Object(&[("argumentId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("argument")))])),
+"ArgumentExpression"=>Some(&WireSchema::Object(&[("argumentId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("argument")))])),
+"BinaryExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("binary"))),("left",WireSchema::Ref("RuleExpression")),("op",WireSchema::Enum(&[WireLiteral::Text("add"),WireLiteral::Text("subtract"),WireLiteral::Text("multiply"),WireLiteral::Text("divide"),WireLiteral::Text("modulo"),WireLiteral::Text("min"),WireLiteral::Text("max"),WireLiteral::Text("eq"),WireLiteral::Text("lt"),WireLiteral::Text("lte"),WireLiteral::Text("and"),WireLiteral::Text("or")])),("right",WireSchema::Ref("RuleExpression"))])),
+"BindPlayerEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("bind-player"))),("ownerPolicy",WireSchema::Enum(&[WireLiteral::Text("reset"),WireLiteral::Text("transfer-private")])),("player",WireSchema::Ref("RuleExpression")),("target",WireSchema::Ref("EntityTarget"))])),
+"BooleanValueType"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("boolean")))])),
+"BoxCollisionAsset"=>Some(&WireSchema::Object(&[("halfExtents",WireSchema::Ref("Vector3")),("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("box")))])),
+"CapsuleCollisionAsset"=>Some(&WireSchema::Object(&[("halfHeight",WireSchema::Number{integer:false,minimum:Some(0.0001),maximum:Some(1000000.0)}),("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("capsule"))),("radius",WireSchema::Number{integer:false,minimum:Some(0.0001),maximum:Some(1000000.0)})])),
+"ChoiceOption"=>Some(&WireSchema::Object(&[("id",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(31.0)}),("label",WireSchema::Text{minimum:Some(1),maximum:Some(80),pattern:None})])),
+"ChoiceValue"=>Some(&WireSchema::Object(&[("id",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(31.0)}),("kind",WireSchema::Const(WireLiteral::Text("choice")))])),
+"ChoiceValueType"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("choice"))),("options",WireSchema::Array{minimum:1,maximum:32,items:&WireSchema::Ref("ChoiceOption")})])),
+"ChooseExpression"=>Some(&WireSchema::Object(&[("choices",WireSchema::Array{minimum:1,maximum:32,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(31.0)}}),("kind",WireSchema::Const(WireLiteral::Text("choose"))),("stream",WireSchema::Enum(&[WireLiteral::Text("public"),WireLiteral::Text("private")]))])),
+"ColliderAttachment"=>Some(&WireSchema::Object(&[("assetId",WireSchema::Ref("RuleId")),("id",WireSchema::Ref("RuleId")),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion"))])),
+"CollisionAsset"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("BoxCollisionAsset"),WireSchema::Ref("SphereCollisionAsset"),WireSchema::Ref("CapsuleCollisionAsset"),WireSchema::Ref("ConvexCollisionAsset"),WireSchema::Ref("HeightfieldCollisionAsset")])),
+"ConfirmedSnapshot"=>Some(&WireSchema::Object(&[("effects",WireSchema::Array{minimum:0,maximum:10512,items:&WireSchema::Ref("KernelEffect")}),("kernelHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("outcomes",WireSchema::Array{minimum:0,maximum:36,items:&WireSchema::Ref("KernelOutcome")}),("privateState",WireSchema::Ref("PrivateState")),("processGeneration",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("publicState",WireSchema::Ref("PublicState")),("rulesHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("simulationId",WireSchema::Text{minimum:Some(36),maximum:Some(36),pattern:None}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"ConnectedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("connected"))),("player",WireSchema::Ref("RuleExpression"))])),
+"ControlEffect"=>Some(&WireSchema::Object(&[("axes",WireSchema::Ref("ExpressionVector3")),("jump",WireSchema::Ref("RuleExpression")),("kind",WireSchema::Const(WireLiteral::Text("control"))),("target",WireSchema::Ref("EntityTarget"))])),
+"ConvexCollisionAsset"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("convex"))),("vertices",WireSchema::Array{minimum:3,maximum:64,items:&WireSchema::Ref("Vector3")})])),
+"CountExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("player-count")))])),
+"DespawnEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("despawn"))),("target",WireSchema::Ref("EntityTarget"))])),
+"DistanceExpression"=>Some(&WireSchema::Object(&[("a",WireSchema::Ref("EntityTarget")),("b",WireSchema::Ref("EntityTarget")),("kind",WireSchema::Const(WireLiteral::Text("distance")))])),
+"ElapsedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("elapsed-ticks")))])),
+"EntityDefinition"=>Some(&WireSchema::Object(&[("bodyKind",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("static"),WireLiteral::Text("kinematic"),WireLiteral::Text("dynamic")])),("colliders",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("ColliderAttachment")}),("controller",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("drawing"),WireLiteral::Text("top-down"),WireLiteral::Text("platformer"),WireLiteral::Text("vehicle"),WireLiteral::Text("free-3d")])),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("SharedFieldDefinition")}),("id",WireSchema::Ref("RuleId")),("maxInstances",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(128.0)}),("owner",WireSchema::Enum(&[WireLiteral::Text("world"),WireLiteral::Text("player")])),("physics",WireSchema::Ref("PhysicsSettings"))])),
+"EntityFieldExpression"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("entity-field"))),("target",WireSchema::Ref("EntityTarget"))])),
+"EntityInstance"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("entityId",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("FieldAssignment")}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("ownerSlot",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("playerBinding",WireSchema::Boolean),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion"))])),
+"EntityReferenceType"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("entity-ref"))),("ownership",WireSchema::Enum(&[WireLiteral::Text("any"),WireLiteral::Text("actor")]))])),
+"EntityReferenceValue"=>Some(&WireSchema::Object(&[("entityId",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("kind",WireSchema::Const(WireLiteral::Text("entity-ref")))])),
+"EntityStateView"=>Some(&WireSchema::Object(&[("angularVelocity",WireSchema::Ref("Vector3")),("definitionId",WireSchema::Ref("RuleId")),("entityId",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("StateFieldValue")}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("ownerSlot",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("playerBinding",WireSchema::Boolean),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion")),("transformEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("velocity",WireSchema::Ref("Vector3"))])),
+"EntityTarget"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("PlayerEntityTarget"),WireSchema::Ref("FixedEntityTarget"),WireSchema::Ref("ActorEntityTarget"),WireSchema::Ref("IteratedEntityTarget"),WireSchema::Ref("ArgumentEntityTarget")])),
+"ExistsExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("exists"))),("target",WireSchema::Ref("EntityTarget"))])),
+"ExpressionVector3"=>Some(&WireSchema::Array{minimum:3,maximum:3,items:&WireSchema::Ref("RuleExpression")}),
+"FieldAssignment"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("value",WireSchema::Ref("SharedValue"))])),
+"FieldScope"=>Some(&WireSchema::Enum(&[WireLiteral::Text("public"),WireLiteral::Text("owner"),WireLiteral::Text("server")])),
+"FixedEntityTarget"=>Some(&WireSchema::Object(&[("entityId",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("kind",WireSchema::Const(WireLiteral::Text("fixed")))])),
+"ForEntitiesEffect"=>Some(&WireSchema::Object(&[("body",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("RuleEffect")}),("definitionId",WireSchema::Ref("RuleId")),("iteratorId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("for-entities"))),("maxIterations",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(128.0)})])),
+"ForPlayersEffect"=>Some(&WireSchema::Object(&[("body",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("RuleEffect")}),("iteratorId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("for-players"))),("maxIterations",WireSchema::Const(WireLiteral::Number(4.0)))])),
+"GlobalExpression"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("global")))])),
+"HeightfieldCollisionAsset"=>Some(&WireSchema::Object(&[("columns",WireSchema::Number{integer:true,minimum:Some(2.0),maximum:Some(65.0)}),("heights",WireSchema::Array{minimum:2,maximum:4225,items:&WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}}),("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("heightfield"))),("rows",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(65.0)}),("scale",WireSchema::Ref("Vector3"))])),
+"HitscanEffect"=>Some(&WireSchema::Object(&[("actorDefinitionId",WireSchema::Ref("RuleId")),("cooldownTicks",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(900.0)}),("direction",WireSchema::Array{minimum:3,maximum:3,items:&WireSchema::Ref("RuleExpression")}),("iteratorId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("hitscan"))),("maxDistance",WireSchema::Number{integer:false,minimum:Some(0.0001),maximum:Some(1000.0)}),("onHit",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("RuleEffect")}),("targetDefinitionId",WireSchema::Ref("RuleId"))])),
+"IfEffect"=>Some(&WireSchema::Object(&[("condition",WireSchema::Ref("RuleExpression")),("kind",WireSchema::Const(WireLiteral::Text("if"))),("onFalse",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("RuleEffect")}),("onTrue",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("RuleEffect")})])),
+"InTeamExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("in-team"))),("player",WireSchema::Ref("RuleExpression")),("teamId",WireSchema::Ref("RuleId"))])),
+"InitialRuleState"=>Some(&WireSchema::Object(&[("entities",WireSchema::Array{minimum:0,maximum:128,items:&WireSchema::Ref("EntityInstance")}),("globals",WireSchema::Array{minimum:0,maximum:64,items:&WireSchema::Ref("FieldAssignment")})])),
+"IteratedEntityTarget"=>Some(&WireSchema::Object(&[("iteratorId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("iterated")))])),
+"KernelCommand"=>Some(&WireSchema::Object(&[("action",WireSchema::Ref("RuleId")),("authorizedRewindTick",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("cursor",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("entityId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("expectedRevision",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("operationId",WireSchema::Text{minimum:Some(36),maximum:Some(36),pattern:None}),("playerSlot",WireSchema::Ref("PlayerSlot")),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("values",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}})])),
+"KernelEffect"=>Some(&WireSchema::Object(&[("effectId",WireSchema::Text{minimum:Some(1),maximum:Some(64),pattern:None}),("entityGeneration",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("entityId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("kind",WireSchema::Enum(&[WireLiteral::Text("spawn"),WireLiteral::Text("despawn"),WireLiteral::Text("score"),WireLiteral::Text("turn"),WireLiteral::Text("objective"),WireLiteral::Text("reaction"),WireLiteral::Text("result"),WireLiteral::Text("shared-value"),WireLiteral::Text("player-joined"),WireLiteral::Text("player-left"),WireLiteral::Text("phase"),WireLiteral::Text("ownership"),WireLiteral::Text("team"),WireLiteral::Text("round"),WireLiteral::Text("teleport")])),("recipient",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("seatEpoch",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}])),("subjectId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleId")])),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("value",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("SharedValue")]))])),
+"KernelErrorCode"=>Some(&WireSchema::Enum(&[WireLiteral::Text("RULES_INVALID"),WireLiteral::Text("RULES_BUDGET_EXCEEDED"),WireLiteral::Text("RUNTIME_BUDGET_EXCEEDED"),WireLiteral::Text("PROTOCOL_MISMATCH"),WireLiteral::Text("STALE_GENERATION"),WireLiteral::Text("ADMISSION_PENDING")])),
+"KernelEvent"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("KernelPlayerEvent"),WireSchema::Ref("KernelTurnTimeout")])),
+"KernelEventOutcome"=>Some(&WireSchema::Object(&[("accepted",WireSchema::Boolean),("code",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("KernelErrorCode")])),("kind",WireSchema::Enum(&[WireLiteral::Text("player-joined"),WireLiteral::Text("player-left"),WireLiteral::Text("turn-timeout")])),("playerSlot",WireSchema::Ref("PlayerSlot")),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)})])),
+"KernelFrame"=>Some(&WireSchema::Object(&[("commands",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("KernelCommand")}),("events",WireSchema::Array{minimum:0,maximum:8,items:&WireSchema::Ref("KernelEvent")}),("hostSlot",WireSchema::Ref("PlayerSlot")),("inputs",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("KernelInput")}),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"KernelInit"=>Some(&WireSchema::Object(&[("hostSlot",WireSchema::Ref("PlayerSlot")),("kernelHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("players",WireSchema::Array{minimum:1,maximum:4,items:&WireSchema::Ref("PlayerSlot")}),("rules",WireSchema::Text{minimum:Some(1),maximum:Some(262144),pattern:None}),("rulesHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("seed",WireSchema::Ref("KernelSeed")),("simulationId",WireSchema::Text{minimum:Some(36),maximum:Some(36),pattern:None}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"KernelInput"=>Some(&WireSchema::Object(&[("action",WireSchema::Ref("RuleId")),("playerSlot",WireSchema::Ref("PlayerSlot")),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("seq",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("values",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}})])),
+"KernelOutcome"=>Some(&WireSchema::Object(&[("accepted",WireSchema::Boolean),("code",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("KernelErrorCode")])),("cursor",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("operationId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Text{minimum:Some(36),maximum:Some(36),pattern:None}])),("playerSlot",WireSchema::Ref("PlayerSlot")),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("seq",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}]))])),
+"KernelPlayerEvent"=>Some(&WireSchema::Object(&[("kind",WireSchema::Enum(&[WireLiteral::Text("player-joined"),WireLiteral::Text("player-left")])),("playerSlot",WireSchema::Ref("PlayerSlot")),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)})])),
+"KernelSeed"=>Some(&WireSchema::Object(&[("private",WireSchema::Array{minimum:8,maximum:8,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}}),("public",WireSchema::Array{minimum:4,maximum:4,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}})])),
+"KernelStepResult"=>Some(&WireSchema::Object(&[("diagnostics",WireSchema::Array{minimum:0,maximum:64,items:&WireSchema::Ref("OperatorDiagnostic")}),("effects",WireSchema::Array{minimum:0,maximum:10512,items:&WireSchema::Ref("KernelEffect")}),("eventOutcomes",WireSchema::Array{minimum:0,maximum:8,items:&WireSchema::Ref("KernelEventOutcome")}),("outcomes",WireSchema::Array{minimum:0,maximum:36,items:&WireSchema::Ref("KernelOutcome")}),("privateStates",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("PrivateState")}),("publicHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("publicState",WireSchema::Ref("PublicState")),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"KernelTurnTimeout"=>Some(&WireSchema::Object(&[("deadlineTick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("expectedRevision",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("kind",WireSchema::Const(WireLiteral::Text("turn-timeout"))),("playerSlot",WireSchema::Ref("PlayerSlot")),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)})])),
+"LiteralExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("literal"))),("value",WireSchema::Ref("SharedValue"))])),
+"MyTurnExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("my-turn")))])),
+"NumberValueType"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("number"))),("maximum",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("minimum",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)})])),
+"ObjectiveCompletedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("objective-completed"))),("objectiveId",WireSchema::Ref("RuleId"))])),
+"ObjectiveDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("initialProgress",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(1000000.0)}),("target",WireSchema::Number{integer:false,minimum:Some(0.0001),maximum:Some(1000000.0)})])),
+"ObjectiveEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("objective"))),("objectiveId",WireSchema::Ref("RuleId")),("value",WireSchema::Ref("RuleExpression"))])),
+"ObjectiveProgressExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("objective-progress"))),("objectiveId",WireSchema::Ref("RuleId"))])),
+"ObjectiveState"=>Some(&WireSchema::Object(&[("completed",WireSchema::Boolean),("objectiveId",WireSchema::Ref("RuleId")),("progress",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("target",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)})])),
+"OperatorDiagnostic"=>Some(&WireSchema::Object(&[("actionId",WireSchema::Ref("RuleId")),("code",WireSchema::Ref("KernelErrorCode"))])),
+"PhaseDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("joinPolicy",WireSchema::Enum(&[WireLiteral::Text("lobby-only"),WireLiteral::Text("safe-checkpoint")])),("mode",WireSchema::Ref("RuleMode")),("nextPhaseId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleId")])),("transition",WireSchema::Ref("RuleExpression")),("turnDurationTicks",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}]))])),
+"PhaseEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("phase"))),("phaseId",WireSchema::Ref("RuleId"))])),
+"PhaseElapsedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("phase-elapsed-ticks")))])),
+"PhaseExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("in-phase"))),("phaseId",WireSchema::Ref("RuleId"))])),
+"PhysicsSettings"=>Some(&WireSchema::Object(&[("angularDamping",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(10.0)}),("friction",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(10.0)}),("gravityScale",WireSchema::Number{integer:false,minimum:Some(-10.0),maximum:Some(10.0)}),("jumpSpeed",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(100.0)}),("linearDamping",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(10.0)}),("maxSpeed",WireSchema::Number{integer:false,minimum:Some(0.001),maximum:Some(1000.0)}),("moveSpeed",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(100.0)}),("restitution",WireSchema::Number{integer:false,minimum:Some(0.0),maximum:Some(1.0)}),("sensor",WireSchema::Boolean)])),
+"PlayerEntityTarget"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("player"))),("player",WireSchema::Ref("RuleExpression"))])),
+"PlayerExpression"=>Some(&WireSchema::Object(&[("iteratorId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleId")])),("kind",WireSchema::Const(WireLiteral::Text("player"))),("source",WireSchema::Enum(&[WireLiteral::Text("actor"),WireLiteral::Text("current-turn"),WireLiteral::Text("iterator")]))])),
+"PlayerReferenceType"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("player-ref")))])),
+"PlayerReferenceValue"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("player-ref"))),("slot",WireSchema::Ref("PlayerSlot"))])),
+"PlayerSlot"=>Some(&WireSchema::Enum(&[WireLiteral::Number(1.0),WireLiteral::Number(2.0),WireLiteral::Number(3.0),WireLiteral::Number(4.0)])),
+"PositionExpression"=>Some(&WireSchema::Object(&[("axis",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(2.0)}),("kind",WireSchema::Const(WireLiteral::Text("position"))),("target",WireSchema::Ref("EntityTarget"))])),
+"PredictionFrame"=>Some(&WireSchema::Object(&[("input",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("KernelInput")])),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)})])),
+"PredictionInit"=>Some(&WireSchema::Object(&[("kernelHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("playerSlot",WireSchema::Ref("PlayerSlot")),("rules",WireSchema::Text{minimum:Some(1),maximum:Some(262144),pattern:None}),("rulesHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("snapshot",WireSchema::Ref("PublicState")),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"PredictionRender"=>Some(&WireSchema::Object(&[("entities",WireSchema::Array{minimum:0,maximum:128,items:&WireSchema::Ref("RenderEntity")}),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"PrivateState"=>Some(&WireSchema::Object(&[("entities",WireSchema::Array{minimum:0,maximum:128,items:&WireSchema::Ref("EntityStateView")}),("lastInputSeq",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("playerSlot",WireSchema::Ref("PlayerSlot")),("revision",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("seatEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"PublicRngState"=>Some(&WireSchema::Object(&[("key",WireSchema::Array{minimum:8,maximum:8,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}}),("position",WireSchema::Array{minimum:2,maximum:2,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}})])),
+"PublicState"=>Some(&WireSchema::Object(&[("admissionOpen",WireSchema::Boolean),("currentPlayer",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("entities",WireSchema::Array{minimum:0,maximum:128,items:&WireSchema::Ref("EntityStateView")}),("finished",WireSchema::Boolean),("globals",WireSchema::Array{minimum:0,maximum:64,items:&WireSchema::Ref("StateFieldValue")}),("hostSlot",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("mode",WireSchema::Ref("RuleMode")),("objectives",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("ObjectiveState")}),("phaseId",WireSchema::Ref("RuleId")),("phaseStartedTick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("players",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("PlayerSlot")}),("publicRng",WireSchema::Ref("PublicRngState")),("revision",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("round",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("roundReady",WireSchema::Boolean),("seatEpochs",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("SeatEpoch")}),("teams",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("TeamState")}),("tick",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}),("turnDeadlineTick",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(4294967295.0)}])),("version",WireSchema::Const(WireLiteral::Number(1.0))),("winner",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("winnerSeatEpoch",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}]))])),
+"Quaternion"=>Some(&WireSchema::Array{minimum:4,maximum:4,items:&WireSchema::Number{integer:false,minimum:Some(-1.0),maximum:Some(1.0)}}),
+"RandomExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("random"))),("maximum",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("minimum",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("stream",WireSchema::Enum(&[WireLiteral::Text("public"),WireLiteral::Text("private")]))])),
+"ReactionEffect"=>Some(&WireSchema::Object(&[("choiceId",WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(31.0)}),("kind",WireSchema::Const(WireLiteral::Text("reaction")))])),
+"RenderEntity"=>Some(&WireSchema::Object(&[("entityId",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion")),("transformEpoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)})])),
+"ResultEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("result"))),("winner",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleExpression")]))])),
+"RevealExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("reveal"))),("value",WireSchema::Ref("RuleExpression"))])),
+"RoundEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("round"))),("operation",WireSchema::Enum(&[WireLiteral::Text("start"),WireLiteral::Text("end")]))])),
+"RoundFinishedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("round-finished")))])),
+"RoundNumberExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("round-number")))])),
+"RuleDimension"=>Some(&WireSchema::Enum(&[WireLiteral::Text("2d"),WireLiteral::Text("3d")])),
+"RuleEffect"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("SetGlobalEffect"),WireSchema::Ref("SetEntityEffect"),WireSchema::Ref("SpawnEffect"),WireSchema::Ref("DespawnEffect"),WireSchema::Ref("TransformEffect"),WireSchema::Ref("ControlEffect"),WireSchema::Ref("ScoreEffect"),WireSchema::Ref("ObjectiveEffect"),WireSchema::Ref("TurnEffect"),WireSchema::Ref("PhaseEffect"),WireSchema::Ref("ResultEffect"),WireSchema::Ref("ReactionEffect"),WireSchema::Ref("IfEffect"),WireSchema::Ref("ForPlayersEffect"),WireSchema::Ref("ForEntitiesEffect"),WireSchema::Ref("BindPlayerEffect"),WireSchema::Ref("SetTeamEffect"),WireSchema::Ref("RoundEffect"),WireSchema::Ref("HitscanEffect")])),
+"RuleExpression"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("ChooseExpression"),WireSchema::Ref("LiteralExpression"),WireSchema::Ref("BinaryExpression"),WireSchema::Ref("UnaryExpression"),WireSchema::Ref("GlobalExpression"),WireSchema::Ref("EntityFieldExpression"),WireSchema::Ref("ArgumentExpression"),WireSchema::Ref("RandomExpression"),WireSchema::Ref("PlayerExpression"),WireSchema::Ref("ExistsExpression"),WireSchema::Ref("PositionExpression"),WireSchema::Ref("DistanceExpression"),WireSchema::Ref("PhaseExpression"),WireSchema::Ref("MyTurnExpression"),WireSchema::Ref("ConnectedExpression"),WireSchema::Ref("CountExpression"),WireSchema::Ref("ElapsedExpression"),WireSchema::Ref("RevealExpression"),WireSchema::Ref("TeamScoreExpression"),WireSchema::Ref("ObjectiveProgressExpression"),WireSchema::Ref("ObjectiveCompletedExpression"),WireSchema::Ref("InTeamExpression"),WireSchema::Ref("TouchingExpression"),WireSchema::Ref("RoundNumberExpression"),WireSchema::Ref("PhaseElapsedExpression"),WireSchema::Ref("RoundFinishedExpression")])),
+"RuleId"=>Some(&WireSchema::Text{minimum:Some(1),maximum:Some(64),pattern:Some("^[a-z][a-z0-9_-]*$")}),
+"RuleMode"=>Some(&WireSchema::Enum(&[WireLiteral::Text("cooperative"),WireLiteral::Text("turn-based"),WireLiteral::Text("competitive-action")])),
+"RuleValueType"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("NumberValueType"),WireSchema::Ref("BooleanValueType"),WireSchema::Ref("ChoiceValueType"),WireSchema::Ref("EntityReferenceType"),WireSchema::Ref("PlayerReferenceType")])),
+"RuleVersion"=>Some(&WireSchema::Text{minimum:Some(1),maximum:Some(64),pattern:Some("^[0-9][A-Za-z0-9.!+_-]*$")}),
+"RulesArtifact"=>Some(&WireSchema::Object(&[("abiVersion",WireSchema::Const(WireLiteral::Number(1.0))),("actions",WireSchema::Array{minimum:0,maximum:64,items:&WireSchema::Ref("ActionDefinition")}),("assets",WireSchema::Array{minimum:0,maximum:512,items:&WireSchema::Ref("CollisionAsset")}),("compilerVersion",WireSchema::Ref("RuleVersion")),("dimension",WireSchema::Ref("RuleDimension")),("enabledModes",WireSchema::Array{minimum:1,maximum:3,items:&WireSchema::Ref("RuleMode")}),("entities",WireSchema::Array{minimum:0,maximum:128,items:&WireSchema::Ref("EntityDefinition")}),("globals",WireSchema::Array{minimum:0,maximum:64,items:&WireSchema::Ref("SharedFieldDefinition")}),("initialPhaseId",WireSchema::Ref("RuleId")),("initialState",WireSchema::Ref("InitialRuleState")),("limitsVersion",WireSchema::Const(WireLiteral::Number(1.0))),("mode",WireSchema::Ref("RuleMode")),("objectives",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("ObjectiveDefinition")}),("phases",WireSchema::Array{minimum:1,maximum:16,items:&WireSchema::Ref("PhaseDefinition")}),("protocolVersion",WireSchema::Const(WireLiteral::Number(1.0))),("teams",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("TeamDefinition")}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
+"ScoreEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("score"))),("teamId",WireSchema::Ref("RuleId")),("value",WireSchema::Ref("RuleExpression"))])),
+"SeatEpoch"=>Some(&WireSchema::Object(&[("epoch",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("playerSlot",WireSchema::Ref("PlayerSlot"))])),
+"SetEntityEffect"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("set-entity"))),("target",WireSchema::Ref("EntityTarget")),("value",WireSchema::Ref("RuleExpression"))])),
+"SetGlobalEffect"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("set-global"))),("value",WireSchema::Ref("RuleExpression"))])),
+"SetTeamEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("set-team"))),("player",WireSchema::Ref("RuleExpression")),("teamId",WireSchema::Ref("RuleId"))])),
+"SharedFieldDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("initialValue",WireSchema::Ref("SharedValue")),("scope",WireSchema::Ref("FieldScope")),("valueType",WireSchema::Ref("RuleValueType"))])),
+"SharedValue"=>Some(&WireSchema::AnyOf(&[WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)},WireSchema::Boolean,WireSchema::Ref("ChoiceValue"),WireSchema::Ref("EntityReferenceValue"),WireSchema::Ref("PlayerReferenceValue")])),
+"SpawnEffect"=>Some(&WireSchema::Object(&[("bindPlayer",WireSchema::Boolean),("definitionId",WireSchema::Ref("RuleId")),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("SpawnFieldExpression")}),("kind",WireSchema::Const(WireLiteral::Text("spawn"))),("owner",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleExpression")])),("position",WireSchema::Ref("ExpressionVector3"))])),
+"SpawnFieldExpression"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("value",WireSchema::Ref("RuleExpression"))])),
+"SphereCollisionAsset"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("sphere"))),("radius",WireSchema::Number{integer:false,minimum:Some(0.0001),maximum:Some(1000000.0)})])),
+"StateFieldValue"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("value",WireSchema::Ref("SharedValue"))])),
+"TeamDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("initialScore",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("players",WireSchema::Array{minimum:1,maximum:4,items:&WireSchema::Ref("PlayerSlot")})])),
+"TeamScoreExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("team-score"))),("teamId",WireSchema::Ref("RuleId"))])),
+"TeamState"=>Some(&WireSchema::Object(&[("players",WireSchema::Array{minimum:0,maximum:4,items:&WireSchema::Ref("PlayerSlot")}),("score",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("teamId",WireSchema::Ref("RuleId"))])),
+"TouchingExpression"=>Some(&WireSchema::Object(&[("a",WireSchema::Ref("EntityTarget")),("b",WireSchema::Ref("EntityTarget")),("kind",WireSchema::Const(WireLiteral::Text("touching")))])),
+"TransformEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("transform"))),("position",WireSchema::Ref("ExpressionVector3")),("target",WireSchema::Ref("EntityTarget"))])),
+"TurnEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("turn"))),("player",WireSchema::Ref("RuleExpression"))])),
+"UnaryExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("unary"))),("op",WireSchema::Enum(&[WireLiteral::Text("not"),WireLiteral::Text("negate")])),("value",WireSchema::Ref("RuleExpression"))])),
+"Vector3"=>Some(&WireSchema::Array{minimum:3,maximum:3,items:&WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}}),
+_=>None,}}

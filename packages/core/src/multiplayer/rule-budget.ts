@@ -60,6 +60,14 @@ function effectsCost(effects: readonly RuleEffect[], rules: RulesArtifact): Cost
   for (const effect of effects) {
     let cost: Cost
     switch (effect.kind) {
+      case 'hitscan': {
+        const body = effectsCost(effect.onHit, rules)
+        cost = {
+          ops: 1 + effect.direction.reduce((n, e) => n + expressionCost(e), 0) + body.ops,
+          effects: 1 + body.effects,
+        }
+        break
+      }
       case 'if': {
         const a = effectsCost(effect.onTrue, rules),
           b = effectsCost(effect.onFalse, rules)

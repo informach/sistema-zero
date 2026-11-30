@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "abiVersion": 1,
+  "protocolVersion": 1,
+  "limitsVersion": 1,
+  "compilerVersion": "1.0.0",
+  "dimension": "3d",
+  "mode": "competitive-action",
+  "enabledModes": ["cooperative", "turn-based", "competitive-action"],
+  "phases": [
+    {
+      "id": "coop",
+      "mode": "cooperative",
+      "turnDurationTicks": null,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": "turns",
+      "transition": {
+        "kind": "binary",
+        "op": "lte",
+        "left": {
+          "kind": "literal",
+          "value": 30
+        },
+        "right": {
+          "kind": "phase-elapsed-ticks"
+        }
+      }
+    },
+    {
+      "id": "turns",
+      "mode": "turn-based",
+      "turnDurationTicks": 30,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": "action",
+      "transition": {
+        "kind": "binary",
+        "op": "lte",
+        "left": {
+          "kind": "literal",
+          "value": 90
+        },
+        "right": {
+          "kind": "phase-elapsed-ticks"
+        }
+      }
+    },
+    {
+      "id": "action",
+      "mode": "competitive-action",
+      "turnDurationTicks": null,
+      "joinPolicy": "lobby-only",
+      "nextPhaseId": null,
+      "transition": {
+        "kind": "literal",
+        "value": false
+      }
+    }
+  ],
+  "initialPhaseId": "coop",
+  "entities": [
+    {
+      "id": "hero",
+      "owner": "player",
+      "bodyKind": "dynamic",
+      "controller": "free-3d",
+      "maxInstances": 4,
+      "fields": [
+        {
+          "id": "token",
+          "scope": "owner",
+          "valueType": {
+            "kind": "choice",
+            "options": [
+              {
+                "id": 0,
+                "label": "Ficha 1"
+              },
+              {
+                "id": 1,
+                "label": "Ficha 2"
+              },
+              {
+                "id": 2,
+                "label": "Ficha 3"
+              },
+              {
+                "id": 3,
+                "label": "Ficha 4"
+              }
+            ]
+          },
+          "initialValue": {
+            "kind": "choice",
+            "id": 0
+          }
+        }
+      ],
+      "physics": {
+        "sensor": false,
+        "gravityScale": 0,
+        "friction": 0.5,
+        "restitution": 0,
+        "linearDamping": 0,
+        "angularDamping": 0,
+        "moveSpeed": 5,
+        "jumpSpeed": 7,
+        "maxSpeed": 20
+      },
+      "colliders": [
+        {
+          "id": "collider-00",
+          "assetId": "round",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0, 1]
+        }
+      ]
+    }
+  ],
+  "globals": [
+    {
+      "id": "secret-clock",
+      "scope": "server",
+      "valueType": {
+        "kind": "number",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      "initialValue": 0
+    }
+  ],
+  "teams": [
+    {
+      "id": "family",
+      "players": [1, 2, 3, 4],
+      "initialScore": 0
+    }
+  ],
+  "objectives": [
+    {
+      "id": "coins",
+      "target": 4,
+      "initialProgress": 0
+    }
+  ],
+  "actions": [
+    {
+      "trigger": "tick",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "id": "private-refresh",
+      "condition": {
+        "kind": "binary",
+        "op": "eq",
+        "left": {
+          "kind": "binary",
+          "op": "modulo",
+          "left": {
+            "kind": "elapsed-ticks"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 30
+          }
+        },
+        "right": {
+          "kind": "literal",
+          "value": 0
+        }
+      },
+      "effects": [
+        {
+          "kind": "for-players",
+          "iteratorId": "private-seat",
+          "maxIterations": 4,
+          "body": [
+            {
+              "kind": "set-entity",
+              "target": {
+                "kind": "player",
+                "definitionId": "hero",
+                "player": {
+                  "kind": "player",
+                  "source": "iterator",
+                  "iteratorId": "private-seat"
+                }
+              },
+              "fieldId": "token",
+              "value": {
+                "kind": "reveal",
+                "value": {
+                  "kind": "choose",
+                  "stream": "private",
+                  "choices": [0, 1, 2, 3]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": "tick",
+      "allowedRoles": [],
+      "phaseIds": [],
+      "arguments": [],
+      "id": "server-clock",
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "set-global",
+          "fieldId": "secret-clock",
+          "value": {
+            "kind": "binary",
+            "op": "add",
+            "left": {
+              "kind": "global",
+              "fieldId": "secret-clock"
+            },
+            "right": {
+              "kind": "literal",
+              "value": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": ["turns"],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "turn",
+          "player": {
+            "kind": "literal",
+            "value": {
+              "kind": "player-ref",
+              "slot": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shoot",
+      "trigger": "input",
+      "allowedRoles": ["player"],
+      "phaseIds": ["action"],
+      "arguments": [],
+      "condition": {
+        "kind": "literal",
+        "value": true
+      },
+      "effects": [
+        {
+          "kind": "hitscan",
+          "actorDefinitionId": "hero",
+          "targetDefinitionId": "hero",
+          "iteratorId": "hit",
+          "direction": [
+            {
+              "kind": "literal",
+              "value": 1
+            },
+            {
+              "kind": "literal",
+              "value": 0
+            },
+            {
+              "kind": "literal",
+              "value": 0
+            }
+          ],
+          "maxDistance": 10,
+          "cooldownTicks": 15,
+          "onHit": [
+            {
+              "kind": "score",
+              "teamId": "family",
+              "value": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "initialState": {
+    "entities": [
+      {
+        "entityId": 1,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 1,
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 2,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 2,
+        "position": [4, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 3,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 3,
+        "position": [8, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      },
+      {
+        "entityId": 4,
+        "generation": 1,
+        "definitionId": "hero",
+        "ownerSlot": 4,
+        "position": [12, 0, 0],
+        "rotation": [0, 0, 0, 1],
+        "fields": [],
+        "playerBinding": true
+      }
+    ],
+    "globals": []
+  },
+  "assets": [
+    {
+      "id": "round",
+      "kind": "sphere",
+      "radius": 0.5
+    }
+  ]
+}

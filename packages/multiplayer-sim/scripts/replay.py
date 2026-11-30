@@ -13,11 +13,11 @@ import time
 import wasmtime
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from python.bindings_generated import parse_kernel_init, parse_kernel_step_result  # noqa: E402
+from python.bindings_generated import parse_kernel_init, parse_kernel_step_result, parse_prediction_init  # noqa: E402
 
 
 class Session:
-    def __init__(self, engine, module, plan):
+    def __init__(self, engine, module, plan, prediction_init=None):
         self.store = wasmtime.Store(engine)
         self.poisoned = False
         self.store.set_limits(memory_size=plan['memoryBytes'], instances=1, memories=1)
@@ -29,7 +29,8 @@ class Session:
         assert self.memory.data_len(self.store) == plan['memoryBytes']
         assert self.exports['sz_abi_version'](self.store) == 1
         assert self.exports['sz_dimension_mask'](self.store) == 12
-        self.call('sz_init', json.dumps(plan['init'], separators=(',', ':')).encode())
+        operation = 'sz_prediction_init' if prediction_init is not None else 'sz_init'
+        self.initial_output, self.initial_fuel = self.call(operation, json.dumps(prediction_init if prediction_init is not None else plan['init'], separators=(',', ':')).encode())
 
     def call(self, name, payload=None, fuel=None):
         if self.poisoned:
@@ -76,8 +77,17 @@ def main():
     module = wasmtime.Module(engine, kernel)
     assert not module.imports
     session = Session(engine, module, plan)
+    initial_fuel = session.initial_fuel
+    initial_public = json.loads(session.initial_output)
+    def make_predictor(public):
+        init = {'version': 1, 'kernelHash': plan['init']['kernelHash'], 'rulesHash': plan['init']['rulesHash'], 'rules': plan['init']['rules'], 'playerSlot': 1, 'seatEpoch': 1, 'snapshot': public}
+        parse_prediction_init(init)
+        return Session(engine, module, plan, init)
+    predictor = make_predictor(initial_public) if plan['prediction'] else None
+    prediction_initializations = [predictor.initial_fuel] if predictor is not None else []
     started = time.perf_counter()
     hashes, checkpoints, timings, fuels = [], [], [], []
+    prediction_hashes, prediction_fuels, prediction_timings = [], [], []
     try:
         for frame in plan['frames']:
             payload = json.dumps(frame, separators=(',', ':')).encode()
@@ -89,18 +99,31 @@ def main():
             timings.append((time.perf_counter()-start)*1000)
             fuels.append(fuel)
             hashes.append(hashlib.sha256(raw).hexdigest())
+            if predictor is not None:
+                prediction_frame = {'tick': frame['tick'], 'input': next((i for i in frame['inputs'] if i['playerSlot'] == 1), None)}
+                start = time.perf_counter()
+                predicted, prediction_fuel = predictor.call('sz_prediction_step', json.dumps(prediction_frame, separators=(',', ':')).encode(), plan['tickFuel'])
+                prediction_timings.append((time.perf_counter()-start)*1000)
+                prediction_fuels.append(prediction_fuel)
+                prediction_hashes.append(hashlib.sha256(predicted).hexdigest())
+                if frame['tick'] % 15 == 0:
+                    predictor.call('sz_prediction_accept', json.dumps(json.loads(raw)['publicState'], separators=(',', ':')).encode())
             if frame['tick'] in plan['checkpoints']:
                 parse_kernel_step_result(json.loads(raw))
                 checkpoint, _ = session.call('sz_checkpoint')
                 checkpoints.append(hashlib.sha256(checkpoint).hexdigest())
                 replacement = Session(engine, module, plan)
                 try:
-                    replacement.call('sz_restore', checkpoint)
+                    restored_public, _ = replacement.call('sz_restore', checkpoint)
                 except BaseException:
                     replacement.close()
                     raise
                 session.close()
                 session = replacement
+                if predictor is not None:
+                    predictor.close()
+                    predictor = make_predictor(json.loads(restored_public))
+                    prediction_initializations.append(predictor.initial_fuel)
         checkpoint, _ = session.call('sz_checkpoint')
         checkpoints.append(hashlib.sha256(checkpoint).hexdigest())
         memory_locked = False
@@ -111,6 +134,8 @@ def main():
         assert memory_locked, 'The memory maximum must reject growth.'
     finally:
         session.close()
+        if predictor is not None:
+            predictor.close()
     # A real simulation step traps at insufficient fuel. Never call back into
     # the trapped Rust RefCell or reuse the poisoned instance, even to dispose.
     exhausted = Session(engine, module, plan)
@@ -124,6 +149,11 @@ def main():
     assert fuel_trapped
     report = {
         'hashes': hashes, 'checkpointHashes': checkpoints, 'ticks': len(hashes),
+        'predictionHashes': prediction_hashes,
+        'initializationFuel': initial_fuel,
+        'maxPredictionInitializationFuel': max(prediction_initializations) if prediction_initializations else None,
+        'predictionTickP95Ms': sorted(prediction_timings)[int(len(prediction_timings)*.95)] if prediction_timings else None,
+        'maxPredictionTickFuel': max(prediction_fuels) if prediction_fuels else None,
         'elapsedMs': (time.perf_counter()-started)*1000,
         'tickP95Ms': sorted(timings)[int(len(timings)*.95)],
         'maxTickFuel': max(fuels), 'memoryBytes': plan['memoryBytes'],
@@ -132,7 +162,7 @@ def main():
         'python': sys.version.split()[0],
     }
     output.write_text(json.dumps(report), encoding='utf-8')
-    print(json.dumps({key: value for key, value in report.items() if key not in ('hashes', 'checkpointHashes')}))
+    print(json.dumps({key: value for key, value in report.items() if key not in ('hashes', 'checkpointHashes', 'predictionHashes')}))
 
 
 if __name__ == '__main__':

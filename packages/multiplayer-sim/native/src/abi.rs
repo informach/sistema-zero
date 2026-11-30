@@ -10,6 +10,7 @@ struct State {
     input: Vec<u8>,
     output: Vec<u8>,
     game: Option<Simulation>,
+    prediction: Option<super::prediction::Prediction>,
 }
 impl State {
     fn new() -> Self {
@@ -17,6 +18,7 @@ impl State {
             input: vec![0; b::ABI_BUFFER_BYTES],
             output: Vec::with_capacity(4096),
             game: None,
+            prediction: None,
         }
     }
 }
@@ -33,6 +35,7 @@ fn call(action: impl FnOnce(&mut State) -> Result<Vec<u8>>) -> i32 {
             Ok(output) => {
                 if output.len() > b::ABI_BUFFER_BYTES {
                     state.game = None;
+                    state.prediction = None;
                     return b::STATUS_RUNTIME_BUDGET_EXCEEDED;
                 }
                 state.output = output;
@@ -41,6 +44,7 @@ fn call(action: impl FnOnce(&mut State) -> Result<Vec<u8>>) -> i32 {
             Err(e) => {
                 if e == Error::Runtime {
                     state.game = None;
+                    state.prediction = None;
                 }
                 e.status()
             }
@@ -66,7 +70,7 @@ pub extern "C" fn sz_output_len() -> u32 {
 #[no_mangle]
 pub extern "C" fn sz_init(length: u32) -> i32 {
     call(|s| {
-        if s.game.is_some() || length as usize > b::ABI_BUFFER_BYTES {
+        if s.game.is_some() || s.prediction.is_some() || length as usize > b::ABI_BUFFER_BYTES {
             return Err(Error::Invalid);
         }
         let init = b::parse_kernel_init(&json(&s.input[..length as usize])?)
@@ -122,9 +126,47 @@ pub extern "C" fn sz_dispose() -> i32 {
     STATE.with(|s| {
         let mut state = s.borrow_mut();
         state.game = None;
+        state.prediction = None;
         state.input.fill(0);
         state.output.fill(0);
         state.output.clear();
         b::STATUS_OK
+    })
+}
+
+#[no_mangle]
+pub extern "C" fn sz_prediction_init(length: u32) -> i32 {
+    call(|s| {
+        if s.game.is_some() || s.prediction.is_some() || length as usize > b::ABI_BUFFER_BYTES {
+            return Err(Error::Invalid);
+        }
+        let init = b::parse_prediction_init(&json(&s.input[..length as usize])?)
+            .map_err(|_| Error::Invalid)?;
+        let prediction = super::prediction::Prediction::new(init)?;
+        let output = canonical::json(&prediction.render()?)?;
+        s.prediction = Some(prediction);
+        Ok(output)
+    })
+}
+#[no_mangle]
+pub extern "C" fn sz_prediction_accept(length: u32) -> i32 {
+    call(|s| {
+        if length as usize > b::ABI_BUFFER_BYTES {
+            return Err(Error::Invalid);
+        }
+        let state = b::parse_public_state(&json(&s.input[..length as usize])?)
+            .map_err(|_| Error::Invalid)?;
+        canonical::json(&s.prediction.as_mut().ok_or(Error::Invalid)?.accept(state)?)
+    })
+}
+#[no_mangle]
+pub extern "C" fn sz_prediction_step(length: u32) -> i32 {
+    call(|s| {
+        if length as usize > b::limits::MAX_KERNEL_STEP_BYTES {
+            return Err(Error::Invalid);
+        }
+        let frame = b::parse_prediction_frame(&json(&s.input[..length as usize])?)
+            .map_err(|_| Error::Invalid)?;
+        canonical::json(&s.prediction.as_mut().ok_or(Error::Invalid)?.step(frame)?)
     })
 }

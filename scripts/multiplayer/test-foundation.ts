@@ -22,6 +22,7 @@ const child = Bun.spawn(
     'scripts/multiplayer',
     'packages/multiplayer/tests',
     'packages/multiplayer-sim/tests',
+    'packages/multiplayer-client/tests',
   ],
   {
     cwd: resolve(import.meta.dir, '../..'),

@@ -15,6 +15,7 @@ export function replayVoxelFrame(tick: number): KernelFrame {
               cursor: 1,
               operationId: 'a0000000-0000-4000-8000-000000000001',
               expectedRevision: 0,
+              authorizedRewindTick: null,
               action: 'remove-object',
               entityId: 42,
               values: [42, 0, 1, 0],

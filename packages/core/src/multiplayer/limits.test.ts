@@ -10,7 +10,7 @@ test('limites da dona são únicos e imutáveis para todos os motores', () => {
 })
 
 test('todo erro tem status e mensagens públicas para criança, responsável e operador', () => {
-  expect(Object.keys(MULTIPLAYER_ERRORS)).toHaveLength(24)
+  expect(Object.keys(MULTIPLAYER_ERRORS)).toHaveLength(25)
   for (const [code, definition] of Object.entries(MULTIPLAYER_ERRORS)) {
     expect([400, 401, 403, 404, 409, 410, 422, 429, 503]).toContain(definition.httpStatus)
     for (const audience of ['child', 'guardian', 'operator'] as const) {

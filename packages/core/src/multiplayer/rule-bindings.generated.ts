@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema 32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065; gerador c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4. Não editar.
+// Gerado por gen-bindings.ts. Schema 317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -6,9 +6,9 @@ import {
   type RuleShapeResult,
   type RuleWireSchema,
 } from './rule-wire'
-export const RULES_SCHEMA_HASH = '32d6694ffbd2450eb1cabf870e5117f446463f258cff10c1c03b1f297942e065'
+export const RULES_SCHEMA_HASH = '317d83a8415e62eaecc8e3624e77b1ec6601bae174838ce57092e098afaffe4a'
 export const RULES_GENERATOR_HASH =
-  'c5e161ede0ed9f715708ddb3f15e1b731fad089cd1575823420d24ee25e490a4'
+  '4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a'
 export const KERNEL_ABI = {
   version: 1,
   endianness: 'little',
@@ -26,6 +26,9 @@ export const KERNEL_ABI = {
     ['sz_restore', ['u32'], 'i32'],
     ['sz_output_ptr', [], 'u32'],
     ['sz_output_len', [], 'u32'],
+    ['sz_prediction_init', ['u32'], 'i32'],
+    ['sz_prediction_accept', ['u32'], 'i32'],
+    ['sz_prediction_step', ['u32'], 'i32'],
     ['sz_dispose', [], 'i32'],
   ],
 } as const
@@ -118,6 +121,17 @@ export type CollisionAsset =
   | CapsuleCollisionAsset
   | ConvexCollisionAsset
   | HeightfieldCollisionAsset
+export type ConfirmedSnapshot = {
+  readonly version: 1
+  readonly simulationId: string
+  readonly processGeneration: number
+  readonly kernelHash: string
+  readonly rulesHash: string
+  readonly publicState: PublicState
+  readonly privateState: PrivateState
+  readonly effects: ReadonlyArray<KernelEffect>
+  readonly outcomes: ReadonlyArray<KernelOutcome>
+}
 export type ConnectedExpression = { readonly kind: 'connected'; readonly player: RuleExpression }
 export type ControlEffect = {
   readonly kind: 'control'
@@ -184,6 +198,7 @@ export type EntityStateView = {
   readonly playerBinding: boolean
   readonly velocity: Vector3
   readonly angularVelocity: Vector3
+  readonly transformEpoch: number
 }
 export type EntityTarget =
   | PlayerEntityTarget
@@ -223,6 +238,16 @@ export type HeightfieldCollisionAsset = {
   readonly scale: Vector3
   readonly heights: ReadonlyArray<number>
 }
+export type HitscanEffect = {
+  readonly kind: 'hitscan'
+  readonly actorDefinitionId: RuleId
+  readonly targetDefinitionId: RuleId
+  readonly iteratorId: RuleId
+  readonly direction: readonly [RuleExpression, RuleExpression, RuleExpression]
+  readonly maxDistance: number
+  readonly cooldownTicks: number
+  readonly onHit: ReadonlyArray<RuleEffect>
+}
 export type IfEffect = {
   readonly kind: 'if'
   readonly condition: RuleExpression
@@ -248,6 +273,7 @@ export type KernelCommand = {
   readonly entityId: null | number
   readonly values: ReadonlyArray<number>
   readonly seatEpoch: number
+  readonly authorizedRewindTick: null | number
 }
 export type KernelEffect = {
   readonly effectId: string
@@ -269,6 +295,7 @@ export type KernelEffect = {
     | 'ownership'
     | 'team'
     | 'round'
+    | 'teleport'
   readonly subjectId: null | RuleId
   readonly entityId: null | number
   readonly entityGeneration: null | number
@@ -289,11 +316,12 @@ export const KERNEL_ERROR_CODE_VALUES = [
   'STALE_GENERATION',
   'ADMISSION_PENDING',
 ] as const
+export type KernelEvent = KernelPlayerEvent | KernelTurnTimeout
 export type KernelEventOutcome = {
   readonly accepted: boolean
   readonly seatEpoch: number
   readonly playerSlot: PlayerSlot
-  readonly kind: 'player-joined' | 'player-left'
+  readonly kind: 'player-joined' | 'player-left' | 'turn-timeout'
   readonly code: null | KernelErrorCode
 }
 export type KernelFrame = {
@@ -301,7 +329,7 @@ export type KernelFrame = {
   readonly tick: number
   readonly inputs: ReadonlyArray<KernelInput>
   readonly commands: ReadonlyArray<KernelCommand>
-  readonly events: ReadonlyArray<KernelPlayerEvent>
+  readonly events: ReadonlyArray<KernelEvent>
   readonly hostSlot: PlayerSlot
 }
 export type KernelInit = {
@@ -329,6 +357,7 @@ export type KernelOutcome = {
   readonly operationId: null | string
   readonly accepted: boolean
   readonly code: null | KernelErrorCode
+  readonly seatEpoch: number
 }
 export type KernelPlayerEvent = {
   readonly kind: 'player-joined' | 'player-left'
@@ -348,6 +377,13 @@ export type KernelStepResult = {
   readonly publicHash: string
   readonly eventOutcomes: ReadonlyArray<KernelEventOutcome>
   readonly diagnostics: ReadonlyArray<OperatorDiagnostic>
+}
+export type KernelTurnTimeout = {
+  readonly kind: 'turn-timeout'
+  readonly playerSlot: PlayerSlot
+  readonly seatEpoch: number
+  readonly expectedRevision: number
+  readonly deadlineTick: number
 }
 export type LiteralExpression = { readonly kind: 'literal'; readonly value: SharedValue }
 export type MyTurnExpression = { readonly kind: 'my-turn' }
@@ -422,6 +458,21 @@ export type PositionExpression = {
   readonly target: EntityTarget
   readonly axis: number
 }
+export type PredictionFrame = { readonly tick: number; readonly input: null | KernelInput }
+export type PredictionInit = {
+  readonly version: 1
+  readonly rules: string
+  readonly rulesHash: string
+  readonly kernelHash: string
+  readonly playerSlot: PlayerSlot
+  readonly seatEpoch: number
+  readonly snapshot: PublicState
+}
+export type PredictionRender = {
+  readonly version: 1
+  readonly tick: number
+  readonly entities: ReadonlyArray<RenderEntity>
+}
 export type PrivateState = {
   readonly version: 1
   readonly tick: number
@@ -429,6 +480,7 @@ export type PrivateState = {
   readonly playerSlot: PlayerSlot
   readonly entities: ReadonlyArray<EntityStateView>
   readonly seatEpoch: number
+  readonly lastInputSeq: null | number
 }
 export type PublicRngState = {
   readonly key: readonly [number, number, number, number, number, number, number, number]
@@ -466,6 +518,13 @@ export type RandomExpression = {
   readonly maximum: number
 }
 export type ReactionEffect = { readonly kind: 'reaction'; readonly choiceId: number }
+export type RenderEntity = {
+  readonly entityId: number
+  readonly generation: number
+  readonly position: Vector3
+  readonly rotation: Quaternion
+  readonly transformEpoch: number
+}
 export type ResultEffect = { readonly kind: 'result'; readonly winner: null | RuleExpression }
 export type RevealExpression = { readonly kind: 'reveal'; readonly value: RuleExpression }
 export type RoundEffect = { readonly kind: 'round'; readonly operation: 'start' | 'end' }
@@ -492,6 +551,7 @@ export type RuleEffect =
   | BindPlayerEffect
   | SetTeamEffect
   | RoundEffect
+  | HitscanEffect
 export type RuleExpression =
   | ChooseExpression
   | LiteralExpression
@@ -1234,6 +1294,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       { $ref: '#/$defs/BindPlayerEffect' },
       { $ref: '#/$defs/SetTeamEffect' },
       { $ref: '#/$defs/RoundEffect' },
+      { $ref: '#/$defs/HitscanEffect' },
     ],
   },
   ActionArgument: {
@@ -1602,6 +1663,35 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
     required: ['id', 'assetId', 'position', 'rotation'],
     additionalProperties: false,
   },
+  HitscanEffect: {
+    type: 'object',
+    properties: {
+      kind: { const: 'hitscan' },
+      actorDefinitionId: { $ref: '#/$defs/RuleId' },
+      targetDefinitionId: { $ref: '#/$defs/RuleId' },
+      iteratorId: { $ref: '#/$defs/RuleId' },
+      direction: {
+        type: 'array',
+        items: { $ref: '#/$defs/RuleExpression' },
+        minItems: 3,
+        maxItems: 3,
+      },
+      maxDistance: { type: 'number', minimum: 0.0001, maximum: 1000 },
+      cooldownTicks: { type: 'integer', minimum: 1, maximum: 900 },
+      onHit: { type: 'array', items: { $ref: '#/$defs/RuleEffect' }, minItems: 0, maxItems: 32 },
+    },
+    required: [
+      'kind',
+      'actorDefinitionId',
+      'targetDefinitionId',
+      'iteratorId',
+      'direction',
+      'maxDistance',
+      'cooldownTicks',
+      'onHit',
+    ],
+    additionalProperties: false,
+  },
   StateFieldValue: {
     type: 'object',
     properties: { fieldId: { $ref: '#/$defs/RuleId' }, value: { $ref: '#/$defs/SharedValue' } },
@@ -1626,6 +1716,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       playerBinding: { type: 'boolean' },
       velocity: { $ref: '#/$defs/Vector3' },
       angularVelocity: { $ref: '#/$defs/Vector3' },
+      transformEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
     },
     required: [
       'entityId',
@@ -1638,6 +1729,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       'playerBinding',
       'velocity',
       'angularVelocity',
+      'transformEpoch',
     ],
     additionalProperties: false,
   },
@@ -1726,8 +1818,19 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
         maxItems: 128,
       },
       seatEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      lastInputSeq: {
+        anyOf: [{ type: 'null' }, { type: 'integer', minimum: 0, maximum: 4294967295 }],
+      },
     },
-    required: ['version', 'tick', 'revision', 'playerSlot', 'entities', 'seatEpoch'],
+    required: [
+      'version',
+      'tick',
+      'revision',
+      'playerSlot',
+      'entities',
+      'seatEpoch',
+      'lastInputSeq',
+    ],
     additionalProperties: false,
   },
   TeamState: {
@@ -1809,6 +1912,9 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
         maxItems: 16,
       },
       seatEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      authorizedRewindTick: {
+        anyOf: [{ type: 'null' }, { type: 'integer', minimum: 0, maximum: 4294967295 }],
+      },
     },
     required: [
       'playerSlot',
@@ -1819,6 +1925,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       'entityId',
       'values',
       'seatEpoch',
+      'authorizedRewindTick',
     ],
     additionalProperties: false,
   },
@@ -1844,12 +1951,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
         minItems: 0,
         maxItems: 32,
       },
-      events: {
-        type: 'array',
-        items: { $ref: '#/$defs/KernelPlayerEvent' },
-        minItems: 0,
-        maxItems: 8,
-      },
+      events: { type: 'array', items: { $ref: '#/$defs/KernelEvent' }, minItems: 0, maxItems: 8 },
       hostSlot: { $ref: '#/$defs/PlayerSlot' },
     },
     required: ['version', 'tick', 'inputs', 'commands', 'events', 'hostSlot'],
@@ -1890,6 +1992,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
           'ownership',
           'team',
           'round',
+          'teleport',
         ],
       },
       subjectId: { anyOf: [{ type: 'null' }, { $ref: '#/$defs/RuleId' }] },
@@ -1921,8 +2024,9 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       operationId: { anyOf: [{ type: 'null' }, { type: 'string', minLength: 36, maxLength: 36 }] },
       accepted: { type: 'boolean' },
       code: { anyOf: [{ type: 'null' }, { $ref: '#/$defs/KernelErrorCode' }] },
+      seatEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
     },
-    required: ['playerSlot', 'seq', 'cursor', 'operationId', 'accepted', 'code'],
+    required: ['playerSlot', 'seq', 'cursor', 'operationId', 'accepted', 'code', 'seatEpoch'],
     additionalProperties: false,
   },
   KernelStepResult: {
@@ -1989,7 +2093,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       accepted: { type: 'boolean' },
       seatEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
       playerSlot: { $ref: '#/$defs/PlayerSlot' },
-      kind: { enum: ['player-joined', 'player-left'] },
+      kind: { enum: ['player-joined', 'player-left', 'turn-timeout'] },
       code: { anyOf: [{ type: 'null' }, { $ref: '#/$defs/KernelErrorCode' }] },
     },
     required: ['kind', 'playerSlot', 'seatEpoch', 'accepted', 'code'],
@@ -2038,6 +2142,115 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
     },
     required: ['key', 'position'],
     additionalProperties: false,
+  },
+  PredictionInit: {
+    type: 'object',
+    properties: {
+      version: { const: 1 },
+      rules: { type: 'string', minLength: 1, maxLength: 262144 },
+      rulesHash: { type: 'string', minLength: 64, maxLength: 64 },
+      kernelHash: { type: 'string', minLength: 64, maxLength: 64 },
+      playerSlot: { $ref: '#/$defs/PlayerSlot' },
+      seatEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      snapshot: { $ref: '#/$defs/PublicState' },
+    },
+    required: [
+      'version',
+      'rules',
+      'rulesHash',
+      'kernelHash',
+      'playerSlot',
+      'seatEpoch',
+      'snapshot',
+    ],
+    additionalProperties: false,
+  },
+  PredictionFrame: {
+    type: 'object',
+    properties: {
+      tick: { type: 'integer', minimum: 0, maximum: 4294967295 },
+      input: { anyOf: [{ type: 'null' }, { $ref: '#/$defs/KernelInput' }] },
+    },
+    required: ['tick', 'input'],
+    additionalProperties: false,
+  },
+  RenderEntity: {
+    type: 'object',
+    properties: {
+      entityId: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      generation: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      position: { $ref: '#/$defs/Vector3' },
+      rotation: { $ref: '#/$defs/Quaternion' },
+      transformEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
+    },
+    required: ['entityId', 'generation', 'position', 'rotation', 'transformEpoch'],
+    additionalProperties: false,
+  },
+  PredictionRender: {
+    type: 'object',
+    properties: {
+      version: { const: 1 },
+      tick: { type: 'integer', minimum: 0, maximum: 4294967295 },
+      entities: {
+        type: 'array',
+        items: { $ref: '#/$defs/RenderEntity' },
+        minItems: 0,
+        maxItems: 128,
+      },
+    },
+    required: ['version', 'tick', 'entities'],
+    additionalProperties: false,
+  },
+  ConfirmedSnapshot: {
+    type: 'object',
+    properties: {
+      version: { const: 1 },
+      simulationId: { type: 'string', minLength: 36, maxLength: 36 },
+      processGeneration: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      kernelHash: { type: 'string', minLength: 64, maxLength: 64 },
+      rulesHash: { type: 'string', minLength: 64, maxLength: 64 },
+      publicState: { $ref: '#/$defs/PublicState' },
+      privateState: { $ref: '#/$defs/PrivateState' },
+      effects: {
+        type: 'array',
+        items: { $ref: '#/$defs/KernelEffect' },
+        minItems: 0,
+        maxItems: 10512,
+      },
+      outcomes: {
+        type: 'array',
+        items: { $ref: '#/$defs/KernelOutcome' },
+        minItems: 0,
+        maxItems: 36,
+      },
+    },
+    required: [
+      'version',
+      'simulationId',
+      'processGeneration',
+      'kernelHash',
+      'rulesHash',
+      'publicState',
+      'privateState',
+      'effects',
+      'outcomes',
+    ],
+    additionalProperties: false,
+  },
+  KernelTurnTimeout: {
+    type: 'object',
+    properties: {
+      kind: { const: 'turn-timeout' },
+      playerSlot: { $ref: '#/$defs/PlayerSlot' },
+      seatEpoch: { type: 'integer', minimum: 1, maximum: 4294967295 },
+      expectedRevision: { type: 'integer', minimum: 0, maximum: 4294967295 },
+      deadlineTick: { type: 'integer', minimum: 0, maximum: 4294967295 },
+    },
+    required: ['kind', 'playerSlot', 'seatEpoch', 'expectedRevision', 'deadlineTick'],
+    additionalProperties: false,
+  },
+  KernelEvent: {
+    anyOf: [{ $ref: '#/$defs/KernelPlayerEvent' }, { $ref: '#/$defs/KernelTurnTimeout' }],
   },
 }
 function isRulesArtifact(value: unknown, context: RuleShapeContext): value is RulesArtifact {
@@ -2121,6 +2334,57 @@ export function parseKernelStepResultShape(input: unknown): RuleShapeResult<Kern
   if (!copied.ok) return copied
   const context: RuleShapeContext = { issue: null }
   if (isKernelStepResult(copied.value, context)) return { ok: true, value: copied.value }
+  if (context.issue) return { ok: false, issue: context.issue }
+  throw new Error('Validador gerado sem diagnóstico.')
+}
+function isPredictionInit(value: unknown, context: RuleShapeContext): value is PredictionInit {
+  context.issue = inspectRuleWireShape(definitions, 'PredictionInit', value)
+  return context.issue === null
+}
+export function parsePredictionInitShape(input: unknown): RuleShapeResult<PredictionInit> {
+  const copied = copyRuleWireJson(input, 2097152)
+  if (!copied.ok) return copied
+  const context: RuleShapeContext = { issue: null }
+  if (isPredictionInit(copied.value, context)) return { ok: true, value: copied.value }
+  if (context.issue) return { ok: false, issue: context.issue }
+  throw new Error('Validador gerado sem diagnóstico.')
+}
+function isPredictionFrame(value: unknown, context: RuleShapeContext): value is PredictionFrame {
+  context.issue = inspectRuleWireShape(definitions, 'PredictionFrame', value)
+  return context.issue === null
+}
+export function parsePredictionFrameShape(input: unknown): RuleShapeResult<PredictionFrame> {
+  const copied = copyRuleWireJson(input, 65536)
+  if (!copied.ok) return copied
+  const context: RuleShapeContext = { issue: null }
+  if (isPredictionFrame(copied.value, context)) return { ok: true, value: copied.value }
+  if (context.issue) return { ok: false, issue: context.issue }
+  throw new Error('Validador gerado sem diagnóstico.')
+}
+function isPredictionRender(value: unknown, context: RuleShapeContext): value is PredictionRender {
+  context.issue = inspectRuleWireShape(definitions, 'PredictionRender', value)
+  return context.issue === null
+}
+export function parsePredictionRenderShape(input: unknown): RuleShapeResult<PredictionRender> {
+  const copied = copyRuleWireJson(input, 2097152)
+  if (!copied.ok) return copied
+  const context: RuleShapeContext = { issue: null }
+  if (isPredictionRender(copied.value, context)) return { ok: true, value: copied.value }
+  if (context.issue) return { ok: false, issue: context.issue }
+  throw new Error('Validador gerado sem diagnóstico.')
+}
+function isConfirmedSnapshot(
+  value: unknown,
+  context: RuleShapeContext,
+): value is ConfirmedSnapshot {
+  context.issue = inspectRuleWireShape(definitions, 'ConfirmedSnapshot', value)
+  return context.issue === null
+}
+export function parseConfirmedSnapshotShape(input: unknown): RuleShapeResult<ConfirmedSnapshot> {
+  const copied = copyRuleWireJson(input, 2097152)
+  if (!copied.ok) return copied
+  const context: RuleShapeContext = { issue: null }
+  if (isConfirmedSnapshot(copied.value, context)) return { ok: true, value: copied.value }
   if (context.issue) return { ok: false, issue: context.issue }
   throw new Error('Validador gerado sem diagnóstico.')
 }

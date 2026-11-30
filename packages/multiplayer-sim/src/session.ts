@@ -243,7 +243,7 @@ export async function createSimulation(config: SimulationConfig): Promise<Simula
   const rules = validateRules(config.rules)
   if (!rules.ok) throw new SimulationError(rules.diagnostics[0]?.code ?? 'RULES_INVALID')
   const canonical = canonicalRulesBytes(rules.value),
-    kernel = config.kernelBytes.slice()
+    kernel = Uint8Array.from(config.kernelBytes)
   const init = parseKernelInitShape({
     version: 1,
     kernelHash: config.kernelHash,

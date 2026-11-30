@@ -6,7 +6,9 @@
   "exports": {
     "./abi": "./src/abi.ts",
     "./bindings": "./src/bindings.ts",
-    "./session": "./src/session.ts"
+    "./session": "./src/session.ts",
+    "./prediction": "./src/prediction.ts",
+    "./recipient": "./src/recipient.ts"
   },
   "scripts": {
     "test": "bun test",

@@ -1017,6 +1017,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@colyseus/sdk": "0.18.10",
+        "@sistemazero/core": "workspace:*",
+        "@sistemazero/multiplayer-sim": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "1.3.11",

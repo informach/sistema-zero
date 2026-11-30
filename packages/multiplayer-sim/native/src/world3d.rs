@@ -13,6 +13,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Serialize, Deserialize)]
 pub struct World3D {
+    pub history: super::rewind::History,
     pub physics: PhysicsWorld,
     pub entities: BTreeMap<u32, RigidBodyHandle>,
     pub contacts: BTreeSet<(Handle, Handle)>,
@@ -26,6 +27,7 @@ impl World3D {
         physics.colliders = ColliderSet::with_capacity(limits::MAX_COLLIDERS);
         physics.integration_parameters.dt = 1.0 / limits::PHYSICS_HZ as f32;
         Self {
+            history: super::rewind::History::default(),
             physics,
             entities: BTreeMap::new(),
             contacts: BTreeSet::new(),

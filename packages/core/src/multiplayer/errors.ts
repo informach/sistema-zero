@@ -37,6 +37,12 @@ export const MULTIPLAYER_ERRORS = {
     guardian: 'As versões do jogo e da sala são diferentes. Reabra o jogo para atualizar.',
     operator: 'A versão de protocolo, formato ou limites não é suportada neste ambiente.',
   },
+  PREDICTION_RESYNC_REQUIRED: {
+    httpStatus: 409,
+    child: 'Vamos atualizar a partida para você continuar. Só um instante.',
+    guardian: 'A partida precisa receber um estado atualizado antes de continuar.',
+    operator: 'O histórico limitado de previsão exige uma nova confirmação autoritativa.',
+  },
   PUBLICATION_HIDDEN: {
     httpStatus: 404,
     child: 'Este jogo não está disponível agora. Você pode escolher outro jogo.',

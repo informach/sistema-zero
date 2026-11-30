@@ -12,6 +12,15 @@ pub struct Rng {
     engine: ChaCha20Rng,
 }
 impl Rng {
+    pub fn from_public(state: &b::PublicRngState) -> Self {
+        let mut seed = [0u8; 32];
+        for (i, word) in state.key.iter().enumerate() {
+            seed[i * 4..i * 4 + 4].copy_from_slice(&word.to_le_bytes());
+        }
+        let mut engine = ChaCha20Rng::from_seed(seed);
+        engine.set_word_pos(state.position[0] as u128 | ((state.position[1] as u128) << 32));
+        Self { engine }
+    }
     pub fn new(words: &[u32], domain: &[u8]) -> Self {
         let mut digest = Sha256::new();
         digest.update(domain);

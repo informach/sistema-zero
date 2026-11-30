@@ -58,6 +58,10 @@ const parseRoots = {
   KernelInit: limits.maxCheckpointBytes,
   KernelFrame: limits.maxKernelStepBytes,
   KernelStepResult: limits.maxCheckpointBytes,
+  PredictionInit: limits.maxCheckpointBytes,
+  PredictionFrame: limits.maxKernelStepBytes,
+  PredictionRender: limits.maxCheckpointBytes,
+  ConfirmedSnapshot: limits.maxCheckpointBytes,
 }
 function normalize(schema: RuleWireSchema): RuleWireSchema {
   const forms = [
@@ -293,6 +297,51 @@ for (const [name, values] of extraEnums) {
 }
 for (const name of Object.keys(parseRoots))
   rs += `pub fn parse_${snake(name)}(value:&serde_json::Value)->Result<${name},super::wire::ShapeError>{super::wire::parse(${JSON.stringify(name)},value)}\n`
+// Native instances use immutable compiled metadata, not a JSON schema parsed at room startup.
+// References remain names, so recursive IR schemas never expand an unbounded static tree.
+const rsFloat = (value: number) => (Number.isInteger(value) ? `${value}.0` : String(value))
+function rsLiteral(value: string | number | boolean | null): string {
+  return value === null
+    ? 'WireLiteral::Null'
+    : typeof value === 'string'
+      ? `WireLiteral::Text(${JSON.stringify(value)})`
+      : typeof value === 'boolean'
+        ? `WireLiteral::Boolean(${value})`
+        : `WireLiteral::Number(${rsFloat(value)})`
+}
+function rsSchema(s: RuleWireSchema): string {
+  const option = (value: number | undefined, float = false) =>
+    value === undefined ? 'None' : `Some(${float ? rsFloat(value) : value})`
+  if (s.$ref) return `WireSchema::Ref(${JSON.stringify(s.$ref.slice(8))})`
+  if (Object.hasOwn(s, 'const') && s.const !== undefined)
+    return `WireSchema::Const(${rsLiteral(s.const)})`
+  if (s.enum) return `WireSchema::Enum(&[${s.enum.map(rsLiteral).join(',')}])`
+  if (s.anyOf) return `WireSchema::AnyOf(&[${s.anyOf.map(rsSchema).join(',')}])`
+  switch (s.type) {
+    case 'null':
+      return 'WireSchema::Null'
+    case 'boolean':
+      return 'WireSchema::Boolean'
+    case 'number':
+    case 'integer':
+      return `WireSchema::Number{integer:${s.type === 'integer'},minimum:${option(s.minimum, true)},maximum:${option(s.maximum, true)}}`
+    case 'string':
+      return `WireSchema::Text{minimum:${option(s.minLength)},maximum:${option(s.maxLength)},pattern:${s.pattern === undefined ? 'None' : `Some(${JSON.stringify(s.pattern)})`}}`
+    case 'array':
+      if (!s.items || s.minItems === undefined || s.maxItems === undefined)
+        throw new Error('Array nativo sem limites.')
+      return `WireSchema::Array{minimum:${s.minItems},maximum:${s.maxItems},items:&${rsSchema(s.items)}}`
+    case 'object':
+      if (!s.properties) throw new Error('Objeto nativo sem campos.')
+      return `WireSchema::Object(&[${Object.entries(s.properties)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([key, child]) => `(${JSON.stringify(key)},${rsSchema(child)})`)
+        .join(',')}])`
+    default:
+      throw new Error('Forma nativa sem compilação.')
+  }
+}
+rs += `use super::wire::{Schema as WireSchema,Literal as WireLiteral};\npub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{\n${names.map((name) => `${JSON.stringify(name)}=>Some(&${rsSchema(definitions[name]!)}),`).join('\n')}\n_=>None,}}\n`
 function pyLiteral(value: string | number | boolean | null | undefined): string {
   if (value === undefined) throw new Error('Literal ausente.')
   return value === null

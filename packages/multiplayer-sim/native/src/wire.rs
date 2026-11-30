@@ -2,7 +2,37 @@
 use super::bindings_generated as bindings;
 use serde::{de::DeserializeOwned, Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::{Map, Value};
-use std::sync::OnceLock;
+
+pub enum Literal {
+    Null,
+    Boolean(bool),
+    Number(f64),
+    Text(&'static str),
+}
+pub enum Schema {
+    Ref(&'static str),
+    Const(Literal),
+    Enum(&'static [Literal]),
+    AnyOf(&'static [Schema]),
+    Null,
+    Boolean,
+    Number {
+        integer: bool,
+        minimum: Option<f64>,
+        maximum: Option<f64>,
+    },
+    Text {
+        minimum: Option<usize>,
+        maximum: Option<usize>,
+        pattern: Option<&'static str>,
+    },
+    Array {
+        minimum: usize,
+        maximum: usize,
+        items: &'static Schema,
+    },
+    Object(&'static [(&'static str, Schema)]),
+}
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ShapeError {
@@ -38,13 +68,6 @@ impl<'de, const N: u32> Deserialize<'de> for ConstU32<N> {
             Err(serde::de::Error::custom("Versão inválida"))
         }
     }
-}
-fn schemas() -> &'static Value {
-    static SCHEMAS: OnceLock<Value> = OnceLock::new();
-    SCHEMAS.get_or_init(|| {
-        serde_json::from_str(include_str!("schema_bundle.generated.json"))
-            .expect("Schema gerado inválido")
-    })
 }
 fn string_bytes(value: &str) -> usize {
     serde_json::to_string(value).expect("String JSON").len()
@@ -86,10 +109,12 @@ fn preflight(
         }
     })
 }
-fn scalar_equal(a: &Value, b: &Value) -> bool {
-    match (a, b) {
-        (Value::Number(a), Value::Number(b)) => a.as_f64() == b.as_f64(),
-        _ => a == b,
+fn scalar_equal(value: &Value, literal: &Literal) -> bool {
+    match literal {
+        Literal::Null => value.is_null(),
+        Literal::Boolean(v) => value.as_bool() == Some(*v),
+        Literal::Number(v) => value.as_f64() == Some(*v),
+        Literal::Text(v) => value.as_str() == Some(*v),
     }
 }
 fn pattern_matches(pattern: &str, value: &str) -> bool {
@@ -108,81 +133,78 @@ fn pattern_matches(pattern: &str, value: &str) -> bool {
         _ => panic!("Pattern não qualificado"),
     }
 }
-fn check(schema: &Value, value: &Value, path: &str) -> Result<(), ShapeError> {
-    if let Some(reference) = schema["$ref"].as_str() {
-        return check(&schemas()[&reference[8..]], value, path);
-    }
-    if let Some(expected) = schema.get("const") {
-        return if scalar_equal(value, expected) {
-            Ok(())
-        } else {
-            Err(error(path, "shape"))
-        };
-    }
-    if let Some(options) = schema["enum"].as_array() {
-        return if options.iter().any(|v| scalar_equal(v, value)) {
-            Ok(())
-        } else {
-            Err(error(path, "shape"))
-        };
-    }
-    if let Some(branches) = schema["anyOf"].as_array() {
-        let mut best = error(path, "shape");
-        for branch in branches {
-            match check(branch, value, path) {
-                Ok(()) => return Ok(()),
-                Err(issue) => {
-                    if issue.path.len() > best.path.len() {
-                        best = issue
+fn check(schema: &Schema, value: &Value, path: &str) -> Result<(), ShapeError> {
+    let valid = match schema {
+        Schema::Ref(name) => {
+            return check(
+                bindings::compiled_schema(name).expect("Referência qualificada"),
+                value,
+                path,
+            )
+        }
+        Schema::Const(expected) => scalar_equal(value, expected),
+        Schema::Enum(options) => options.iter().any(|expected| scalar_equal(value, expected)),
+        Schema::AnyOf(branches) => {
+            let mut best = error(path, "shape");
+            for branch in *branches {
+                match check(branch, value, path) {
+                    Ok(()) => return Ok(()),
+                    Err(issue) => {
+                        if issue.path.len() > best.path.len() {
+                            best = issue
+                        }
                     }
                 }
             }
+            return Err(best);
         }
-        return Err(best);
-    }
-    let valid = match schema["type"].as_str().expect("Tipo do schema") {
-        "null" => value.is_null(),
-        "boolean" => value.is_boolean(),
-        "number" | "integer" => value.as_f64().is_some_and(|v| {
+        Schema::Null => value.is_null(),
+        Schema::Boolean => value.is_boolean(),
+        Schema::Number {
+            integer,
+            minimum,
+            maximum,
+        } => value.as_f64().is_some_and(|v| {
             v.is_finite()
-                && (schema["type"] != "integer" || v.fract() == 0.0)
-                && schema["minimum"].as_f64().is_none_or(|min| v >= min)
-                && schema["maximum"].as_f64().is_none_or(|max| v <= max)
+                && (!integer || v.fract() == 0.0)
+                && minimum.is_none_or(|min| v >= min)
+                && maximum.is_none_or(|max| v <= max)
         }),
-        "string" => value.as_str().is_some_and(|v| {
-            let length = v.chars().count() as u64;
-            schema["minLength"].as_u64().is_none_or(|n| length >= n)
-                && schema["maxLength"].as_u64().is_none_or(|n| length <= n)
-                && schema["pattern"]
-                    .as_str()
-                    .is_none_or(|pattern| pattern_matches(pattern, v))
+        Schema::Text {
+            minimum,
+            maximum,
+            pattern,
+        } => value.as_str().is_some_and(|v| {
+            let length = v.chars().count();
+            minimum.is_none_or(|min| length >= min)
+                && maximum.is_none_or(|max| length <= max)
+                && pattern.is_none_or(|p| pattern_matches(p, v))
         }),
-        "array" => {
+        Schema::Array {
+            minimum,
+            maximum,
+            items,
+        } => {
             let Some(values) = value.as_array() else {
                 return Err(error(path, "shape"));
             };
-            let length = values.len() as u64;
-            if schema["minItems"].as_u64().is_some_and(|n| length < n)
-                || schema["maxItems"].as_u64().is_some_and(|n| length > n)
-            {
+            let length = values.len();
+            if length < *minimum || length > *maximum {
                 false
             } else {
                 for (index, child) in values.iter().enumerate() {
-                    check(&schema["items"], child, &format!("{path}[{index}]"))?;
+                    check(items, child, &format!("{path}[{index}]"))?;
                 }
                 true
             }
         }
-        "object" => {
+        Schema::Object(properties) => {
             let Some(values) = value.as_object() else {
                 return Err(error(path, "shape"));
             };
-            let properties = schema["properties"]
-                .as_object()
-                .expect("Propriedades do schema");
-            for (key, child_schema) in properties {
-                if let Some(expected) = child_schema.get("const") {
-                    if values.get(key).is_none_or(|v| !scalar_equal(v, expected)) {
+            for (key, child_schema) in *properties {
+                if let Schema::Const(expected) = child_schema {
+                    if values.get(*key).is_none_or(|v| !scalar_equal(v, expected)) {
                         return Err(error(&format!("{path}.{key}"), "shape"));
                     }
                 }
@@ -190,15 +212,14 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), ShapeError> {
             if values.len() != properties.len() {
                 false
             } else {
-                for (key, child_schema) in properties {
+                for (key, child_schema) in *properties {
                     let at = format!("{path}.{key}");
-                    let child = values.get(key).ok_or_else(|| error(&at, "shape"))?;
+                    let child = values.get(*key).ok_or_else(|| error(&at, "shape"))?;
                     check(child_schema, child, &at)?;
                 }
                 true
             }
         }
-        _ => panic!("Tipo não qualificado"),
     };
     if valid {
         Ok(())
@@ -234,7 +255,7 @@ pub fn validate(name: &str, value: &Value) -> Result<(), ShapeError> {
     let bytes = match name {
         "RulesArtifact" => bindings::MAX_RULES_BYTES,
         "SharedValue" => bindings::limits::MAX_CONTROL_ENVELOPE_BYTES,
-        "KernelFrame" => bindings::limits::MAX_KERNEL_STEP_BYTES,
+        "KernelFrame" | "PredictionFrame" => bindings::limits::MAX_KERNEL_STEP_BYTES,
         _ => bindings::ABI_BUFFER_BYTES,
     };
     let nodes = if bytes == bindings::ABI_BUFFER_BYTES {
@@ -245,7 +266,7 @@ pub fn validate(name: &str, value: &Value) -> Result<(), ShapeError> {
     if preflight(value, &mut 0, 0, nodes)? > bytes {
         return Err(error("$", "budget"));
     }
-    let schema = schemas().get(name).expect("Raiz qualificada");
+    let schema = bindings::compiled_schema(name).expect("Raiz qualificada");
     check(schema, value, "$")
 }
 pub fn parse<T: DeserializeOwned>(name: &str, value: &Value) -> Result<T, ShapeError> {

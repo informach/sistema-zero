@@ -13,6 +13,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Serialize, Deserialize)]
 pub struct World2D {
+    pub history: super::rewind::History,
     pub physics: PhysicsWorld,
     pub entities: BTreeMap<u32, RigidBodyHandle>,
     pub contacts: BTreeSet<(Handle, Handle)>,
@@ -26,6 +27,7 @@ impl World2D {
         physics.colliders = ColliderSet::with_capacity(limits::MAX_COLLIDERS);
         physics.integration_parameters.dt = 1.0 / limits::PHYSICS_HZ as f32;
         Self {
+            history: super::rewind::History::default(),
             physics,
             entities: BTreeMap::new(),
             contacts: BTreeSet::new(),
@@ -115,6 +117,13 @@ impl World2D {
                 let body = self.physics.bodies.get_mut(*handle).ok_or(Error::Invalid)?;
                 body.set_translation(position, true);
                 body.set_linvel(velocity, true);
+                body.set_rotation(
+                    Rotation::from_angle(
+                        2.0 * libm::atan2f(e.rotation[2] as f32, e.rotation[3] as f32),
+                    ),
+                    true,
+                );
+                body.set_angvel(e.angular_velocity[2] as f32, true);
             } else {
                 ensure(
                     self.physics.bodies.len() < limits::MAX_ENTITIES

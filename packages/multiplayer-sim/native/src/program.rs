@@ -11,6 +11,7 @@ pub struct Program {
     pub rules: b::RulesArtifact,
     pub canonical: String,
     pub hash: String,
+    pub rewind_enabled: bool,
     definitions: BTreeMap<String, usize>,
     actions: BTreeMap<String, usize>,
     phases: BTreeMap<String, usize>,
@@ -73,10 +74,11 @@ impl Program {
             }
             pool_ids.insert(next);
         }
-        let program = Self {
+        let mut program = Self {
             rules,
             canonical: raw,
             hash,
+            rewind_enabled: false,
             definitions,
             actions,
             phases,
@@ -84,6 +86,7 @@ impl Program {
             pool_ids,
             reservations,
         };
+        program.rewind_enabled = super::rewind::enabled(&program);
         program.validate()?;
         Ok(program)
     }
@@ -315,6 +318,39 @@ impl Program {
         let mut count = 0usize;
         for effect in effects {
             let (op, effect_count) = match effect.as_ref() {
+                F::HitscanEffect(v) => {
+                    ensure(
+                        a.trigger == b::ActionDefinitionTrigger::Input
+                            && !locals.contains_key(v.iterator_id.as_str()),
+                    )?;
+                    let actor = self.definition(&v.actor_definition_id)?;
+                    let target = self.definition(&v.target_definition_id)?;
+                    ensure(
+                        actor.owner == b::EntityDefinitionOwner::Player
+                            && !actor.colliders.is_empty()
+                            && !target.colliders.is_empty(),
+                    )?;
+                    for phase in &self.rules.phases {
+                        if a.phase_ids.is_empty()
+                            || a.phase_ids
+                                .iter()
+                                .any(|id| id.as_str() == phase.id.as_str())
+                        {
+                            ensure(*phase.mode == b::RuleMode::CompetitiveAction)?;
+                        }
+                    }
+                    let mut next = locals.clone();
+                    next.insert(
+                        v.iterator_id.to_string(),
+                        Some(v.target_definition_id.to_string()),
+                    );
+                    let body = self.inspect_effects(&v.on_hit, a, &next, depth + 1)?;
+                    let mut ops = 1 + body.0;
+                    for e in &v.direction {
+                        ops += expr(e)?;
+                    }
+                    (ops, 1 + body.1)
+                }
                 F::IfEffect(v) => {
                     let t = self.inspect_effects(&v.on_true, a, locals, depth + 1)?;
                     let f = self.inspect_effects(&v.on_false, a, locals, depth + 1)?;
@@ -594,7 +630,7 @@ impl Program {
             winner_seat_epoch: None,
             join_window_through: None,
             public_rng: Rng::new(&seed.public, b"SZMP public v1"),
-            private_rng: Rng::new(&seed.private, b"SZMP private v1"),
+            private_rng: Some(Rng::new(&seed.private, b"SZMP private v1")),
             players,
             host,
             slots: Vec::with_capacity(b::limits::MAX_ENTITIES),
@@ -604,6 +640,7 @@ impl Program {
             command_cursor: 0,
             seat_epochs: (1..=4).map(|p| (p, 1)).collect(),
             last_seq: BTreeMap::new(),
+            shot_ticks: BTreeMap::new(),
             recent_operations: Vec::new(),
             effect_serial: 0,
             private_serials: BTreeMap::new(),
@@ -705,6 +742,7 @@ impl Program {
             fields.insert(f.field_id.to_string(), Atom::from_shared(&f.value));
         }
         Ok(Entity {
+            transform_epoch: 1,
             handle: Handle { id, generation },
             definition: d.id.to_string(),
             owner,
@@ -752,8 +790,14 @@ impl Program {
         })
     }
     pub fn validate_data(&self, data: &Data) -> Result<()> {
+        if data.private_rng.is_none() {
+            return super::visibility::validate_projected(self, data);
+        }
         data.public_rng.validate()?;
-        data.private_rng.validate()?;
+        data.private_rng
+            .as_ref()
+            .ok_or(Error::Invalid)?
+            .validate()?;
         ensure(
             data.slots.len() == b::limits::MAX_ENTITIES
                 && data.players.len() <= 4
@@ -818,6 +862,7 @@ impl Program {
                     && (!slot.exhausted || (slot.entity.is_none() && slot.generation == u32::MAX)),
             )?;
             if let Some(e) = &slot.entity {
+                ensure(e.transform_epoch > 0)?;
                 ensure(e.handle.id == slot.id && e.handle.generation == slot.generation)?;
                 let d = self.definition(&e.definition)?;
                 ensure(
@@ -854,6 +899,10 @@ impl Program {
             }
         }
         ensure(ids == self.pool_ids)?;
+        ensure(
+            data.shot_ticks.len() <= 4 * b::limits::MAX_RULE_ACTIONS
+                && data.shot_ticks.values().all(|tick| *tick <= data.tick),
+        )?;
         ensure(data.globals.len() == self.rules.globals.len())?;
         for f in &self.rules.globals {
             self.check_value(

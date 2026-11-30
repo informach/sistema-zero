@@ -2436,7 +2436,8 @@
       "version": 1,
       "playerSlot": 1,
       "tick": 0,
-      "seatEpoch": 1
+      "seatEpoch": 1,
+      "lastInputSeq": null
     }
   },
   {

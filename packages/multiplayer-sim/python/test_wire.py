@@ -19,12 +19,12 @@ class WireContractTests(unittest.TestCase):
                 self.assertEqual(accepted, case['valid'])
 
     def test_integer_json_float_representation(self):
-        self.assertEqual(parse_private_state({'version': 1.0, 'tick': 0.0, 'revision': 0.0, 'playerSlot': 1.0, 'seatEpoch': 1.0, 'entities': []})['playerSlot'], 1)
+        self.assertEqual(parse_private_state({'version': 1.0, 'tick': 0.0, 'revision': 0.0, 'playerSlot': 1.0, 'seatEpoch': 1.0, 'lastInputSeq': None, 'entities': []})['playerSlot'], 1)
 
     def test_json_preflight(self):
         for value in [float('nan'), float('inf'), 10 ** 1000, '\ud800']:
             with self.assertRaises(ShapeError):
-                parse_private_state({'version': 1, 'tick': value, 'revision': 0, 'playerSlot': 1, 'seatEpoch': 1, 'entities': []})
+                parse_private_state({'version': 1, 'tick': value, 'revision': 0, 'playerSlot': 1, 'seatEpoch': 1, 'lastInputSeq': None, 'entities': []})
         circular = []
         circular.append(circular)
         with self.assertRaises(ShapeError):

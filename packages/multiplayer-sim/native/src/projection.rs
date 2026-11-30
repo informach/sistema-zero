@@ -25,6 +25,7 @@ fn fields<'a>(
 }
 fn entity(program: &Program, e: &Entity, scope: b::FieldScope) -> Result<Box<b::EntityStateView>> {
     Ok(Box::new(b::EntityStateView {
+        transform_epoch: e.transform_epoch,
         entity_id: e.handle.id,
         generation: e.handle.generation,
         definition_id: Box::new(e.definition.clone()),
@@ -143,6 +144,7 @@ pub fn private(program: &Program, data: &Data, slot: u8) -> Result<b::PrivateSta
         revision: data.revision,
         player_slot: Box::new(b::PlayerSlot(slot as u32)),
         seat_epoch: data.seat_epochs[&slot],
+        last_input_seq: null(data.last_seq.get(&slot).copied()),
         entities: data
             .slots
             .iter()
@@ -188,6 +190,7 @@ pub fn step(
             EventKind::Ownership => b::KernelEffectKind::Ownership,
             EventKind::Team => b::KernelEffectKind::Team,
             EventKind::Round => b::KernelEffectKind::Round,
+            EventKind::Teleport => b::KernelEffectKind::Teleport,
         };
         let effect_id = match e.recipient {
             Some(p) => format!("{}:p{}.{}:{}", e.tick, p, data.seat_epochs[&p], e.serial),

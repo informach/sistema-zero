@@ -9,19 +9,25 @@ pub mod controllers;
 pub mod controllers3d;
 pub mod error;
 pub mod model;
+#[cfg(test)]
+mod mp07_tests;
+pub mod prediction;
 pub mod program;
 pub mod projection;
+pub mod rewind;
 pub mod rng;
 pub mod rules;
 pub mod session;
+#[cfg(test)]
+mod session_tests;
+pub mod turns;
+pub mod visibility;
 pub mod wire;
+#[cfg(test)]
+mod wire_tests;
 pub mod world;
 pub mod world2d;
 pub mod world3d;
-#[cfg(test)]
-mod session_tests;
-#[cfg(test)]
-mod wire_tests;
 
 #[no_mangle]
 pub extern "C" fn sz_abi_version() -> u32 {

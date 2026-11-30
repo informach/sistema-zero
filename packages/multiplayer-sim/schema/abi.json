@@ -19,6 +19,9 @@
       ["sz_restore", ["u32"], "i32"],
       ["sz_output_ptr", [], "u32"],
       ["sz_output_len", [], "u32"],
+      ["sz_prediction_init", ["u32"], "i32"],
+      ["sz_prediction_accept", ["u32"], "i32"],
+      ["sz_prediction_step", ["u32"], "i32"],
       ["sz_dispose", [], "i32"]
     ]
   },
@@ -84,6 +87,11 @@
         },
         "angularVelocity": {
           "$ref": "rules.json#/$defs/Vector3"
+        },
+        "transformEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
         }
       },
       "required": [
@@ -96,7 +104,8 @@
         "fields",
         "playerBinding",
         "velocity",
-        "angularVelocity"
+        "angularVelocity",
+        "transformEpoch"
       ],
       "additionalProperties": false
     },
@@ -304,9 +313,29 @@
           "type": "integer",
           "maximum": 4294967295,
           "minimum": 1
+        },
+        "lastInputSeq": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          ]
         }
       },
-      "required": ["version", "tick", "revision", "playerSlot", "entities", "seatEpoch"],
+      "required": [
+        "version",
+        "tick",
+        "revision",
+        "playerSlot",
+        "entities",
+        "seatEpoch",
+        "lastInputSeq"
+      ],
       "additionalProperties": false
     },
     "TeamState": {
@@ -496,6 +525,18 @@
           "type": "integer",
           "maximum": 4294967295,
           "minimum": 1
+        },
+        "authorizedRewindTick": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          ]
         }
       },
       "required": [
@@ -506,7 +547,8 @@
         "action",
         "entityId",
         "values",
-        "seatEpoch"
+        "seatEpoch",
+        "authorizedRewindTick"
       ],
       "additionalProperties": false
     },
@@ -558,7 +600,7 @@
         "events": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/KernelPlayerEvent"
+            "$ref": "#/$defs/KernelEvent"
           },
           "minItems": 0,
           "maxItems": 8
@@ -630,7 +672,8 @@
             "phase",
             "ownership",
             "team",
-            "round"
+            "round",
+            "teleport"
           ]
         },
         "subjectId": {
@@ -745,9 +788,14 @@
               "$ref": "#/$defs/KernelErrorCode"
             }
           ]
+        },
+        "seatEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
         }
       },
-      "required": ["playerSlot", "seq", "cursor", "operationId", "accepted", "code"],
+      "required": ["playerSlot", "seq", "cursor", "operationId", "accepted", "code", "seatEpoch"],
       "additionalProperties": false
     },
     "KernelStepResult": {
@@ -849,7 +897,7 @@
           "$ref": "rules.json#/$defs/PlayerSlot"
         },
         "kind": {
-          "enum": ["player-joined", "player-left"]
+          "enum": ["player-joined", "player-left", "turn-timeout"]
         },
         "code": {
           "anyOf": [
@@ -929,6 +977,223 @@
         }
       },
       "required": ["key", "position"]
+    },
+    "PredictionInit": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "rules": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 262144
+        },
+        "rulesHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "kernelHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "playerSlot": {
+          "$ref": "rules.json#/$defs/PlayerSlot"
+        },
+        "seatEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "snapshot": {
+          "$ref": "#/$defs/PublicState"
+        }
+      },
+      "required": [
+        "version",
+        "rules",
+        "rulesHash",
+        "kernelHash",
+        "playerSlot",
+        "seatEpoch",
+        "snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "PredictionFrame": {
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/KernelInput"
+            }
+          ]
+        }
+      },
+      "required": ["tick", "input"],
+      "additionalProperties": false
+    },
+    "RenderEntity": {
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "position": {
+          "$ref": "rules.json#/$defs/Vector3"
+        },
+        "rotation": {
+          "$ref": "rules.json#/$defs/Quaternion"
+        },
+        "transformEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        }
+      },
+      "required": ["entityId", "generation", "position", "rotation", "transformEpoch"],
+      "additionalProperties": false
+    },
+    "PredictionRender": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RenderEntity"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": ["version", "tick", "entities"],
+      "additionalProperties": false
+    },
+    "ConfirmedSnapshot": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "simulationId": {
+          "type": "string",
+          "maxLength": 36,
+          "minLength": 36
+        },
+        "processGeneration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "kernelHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "rulesHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "publicState": {
+          "$ref": "#/$defs/PublicState"
+        },
+        "privateState": {
+          "$ref": "#/$defs/PrivateState"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KernelEffect"
+          },
+          "minItems": 0,
+          "maxItems": 10512
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KernelOutcome"
+          },
+          "minItems": 0,
+          "maxItems": 36
+        }
+      },
+      "required": [
+        "version",
+        "simulationId",
+        "processGeneration",
+        "kernelHash",
+        "rulesHash",
+        "publicState",
+        "privateState",
+        "effects",
+        "outcomes"
+      ],
+      "additionalProperties": false
+    },
+    "KernelTurnTimeout": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "turn-timeout"
+        },
+        "playerSlot": {
+          "$ref": "rules.json#/$defs/PlayerSlot"
+        },
+        "seatEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "deadlineTick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": ["kind", "playerSlot", "seatEpoch", "expectedRevision", "deadlineTick"],
+      "additionalProperties": false
+    },
+    "KernelEvent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/KernelPlayerEvent"
+        },
+        {
+          "$ref": "#/$defs/KernelTurnTimeout"
+        }
+      ]
     }
   }
 }

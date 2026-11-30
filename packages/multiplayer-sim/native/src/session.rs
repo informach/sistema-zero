@@ -43,6 +43,7 @@ pub fn uuid(value: &str) -> bool {
 }
 fn outcome(
     player: u8,
+    epoch: u32,
     seq: Option<u32>,
     cursor: Option<u32>,
     operation: Option<String>,
@@ -54,6 +55,7 @@ fn outcome(
         Err(e) => (false, Some(e.code())),
     };
     Box::new(b::KernelOutcome {
+        seat_epoch: epoch,
         player_slot: Box::new(b::PlayerSlot(player as u32)),
         seq: null(seq),
         cursor: null(cursor),
@@ -118,6 +120,9 @@ impl Simulation {
             .sync(&simulation.program, &simulation.data)?;
         simulation.physics.refresh_contacts();
         simulation.program.validate_data(&simulation.data)?;
+        simulation
+            .physics
+            .remember(&simulation.program, &simulation.data);
         Ok(simulation)
     }
     fn run(
@@ -280,6 +285,9 @@ impl Simulation {
                 self.leave_rules(player, budget)?;
                 self.data.players.remove(&player);
                 self.data.last_seq.remove(&player);
+                self.data
+                    .shot_ticks
+                    .retain(|key, _| !key.starts_with(&format!("{}:", player)));
                 self.data.private_serials.remove(&player);
                 let epoch = self
                     .data
@@ -413,36 +421,7 @@ impl Simulation {
         Ok(())
     }
     fn next_turn(&mut self) -> Result<()> {
-        let next = self
-            .data
-            .players
-            .iter()
-            .copied()
-            .find(|p| Some(*p) > self.data.current_player)
-            .or_else(|| self.data.players.iter().copied().next());
-        if let Some(player) = next {
-            let phase = self.program.phase(&self.data.phase)?;
-            if *phase.mode == b::RuleMode::TurnBased {
-                self.data.current_player = Some(player);
-                self.data.turn_deadline = Some(
-                    self.data
-                        .tick
-                        .checked_add(*nullable(&phase.turn_duration_ticks).ok_or(Error::Invalid)?)
-                        .ok_or(Error::Runtime)?,
-                );
-                self.data.emit(
-                    EventKind::Turn,
-                    None,
-                    None,
-                    None,
-                    Some(Atom::Player(player)),
-                )?;
-            }
-        } else {
-            self.data.current_player = None;
-            self.data.turn_deadline = None;
-        }
-        Ok(())
+        super::turns::next(&self.program, &mut self.data)
     }
     fn validate_frame(&self, frame: &b::KernelFrame) -> Result<()> {
         if self.data.tick.checked_add(1) != Some(frame.tick) {
@@ -451,6 +430,9 @@ impl Simulation {
         let mut players = self.data.players.clone();
         let mut epochs = self.data.seat_epochs.clone();
         for event in &frame.events {
+            let b::KernelEvent::KernelPlayerEvent(event) = event.as_ref() else {
+                continue;
+            };
             let p = event.player_slot.0 as u8;
             ensure(epochs.get(&p) == Some(&event.seat_epoch))?;
             match event.kind {
@@ -498,7 +480,7 @@ impl Simulation {
             return Err(Error::Stale);
         }
         self.data.last_seq.insert(player, input.seq);
-        self.execute(&input.action, &input.values, player, budget, false)
+        self.execute(&input.action, &input.values, player, budget, false, None)
     }
     fn execute(
         &mut self,
@@ -507,8 +489,18 @@ impl Simulation {
         player: u8,
         budget: &mut Budget,
         command: bool,
+        rewind_tick: Option<u32>,
     ) -> Result<bool> {
         let action = self.program.action(id)?;
+        if *self.program.phase(&self.data.phase)?.mode == b::RuleMode::TurnBased
+            && !self.data.finished
+            && !super::turns::independent_reaction(action)
+        {
+            ensure(
+                self.data.current_player == Some(player)
+                    && self.data.turn_deadline.is_some_and(|t| self.data.tick < t),
+            )?;
+        }
         ensure(action.trigger == b::ActionDefinitionTrigger::Input)?;
         ensure(action.allowed_roles.iter().any(|r| {
             *r == b::ActionDefinitionAllowedRolesItem::Player
@@ -516,6 +508,8 @@ impl Simulation {
         }))?;
         let arguments = decode_arguments(&self.program, action, values, &self.data, player)?;
         let context = Context {
+            action_id: action.id.to_string(),
+            rewind_tick,
             actor: Some(player),
             input: true,
             arguments,
@@ -560,6 +554,7 @@ impl Simulation {
             command.player_slot.0 as u8,
             budget,
             true,
+            nullable(&command.authorized_rewind_tick).copied(),
         )
     }
     fn step_mutating(&mut self, frame: b::KernelFrame) -> Result<b::KernelStepResult> {
@@ -569,9 +564,34 @@ impl Simulation {
         let mut event_outcomes = Vec::with_capacity(8);
         for event in &frame.events {
             let old = self.data.clone();
-            let result = self.player_event(event, &mut budget);
+            let (result, kind, player, epoch) = match event.as_ref() {
+                b::KernelEvent::KernelPlayerEvent(event) => (
+                    self.player_event(event, &mut budget),
+                    match event.kind {
+                        b::KernelPlayerEventKind::PlayerJoined => {
+                            b::KernelEventOutcomeKind::PlayerJoined
+                        }
+                        b::KernelPlayerEventKind::PlayerLeft => {
+                            b::KernelEventOutcomeKind::PlayerLeft
+                        }
+                    },
+                    event.player_slot.clone(),
+                    event.seat_epoch,
+                ),
+                b::KernelEvent::KernelTurnTimeout(event) => (
+                    super::turns::timeout(&self.program, &mut self.data, event),
+                    b::KernelEventOutcomeKind::TurnTimeout,
+                    event.player_slot.clone(),
+                    event.seat_epoch,
+                ),
+            };
             let (accepted, code) = match result {
-                Ok(()) => (true, None),
+                Ok(()) => {
+                    if matches!(event.as_ref(), b::KernelEvent::KernelPlayerEvent(_)) {
+                        super::turns::revision(&mut self.data)?;
+                    }
+                    (true, None)
+                }
                 Err(Error::Runtime | Error::Budget) => return Err(Error::Runtime),
                 Err(e) => {
                     self.data = old;
@@ -579,14 +599,9 @@ impl Simulation {
                 }
             };
             event_outcomes.push(Box::new(b::KernelEventOutcome {
-                kind: match event.kind {
-                    b::KernelPlayerEventKind::PlayerJoined => {
-                        b::KernelEventOutcomeKind::PlayerJoined
-                    }
-                    b::KernelPlayerEventKind::PlayerLeft => b::KernelEventOutcomeKind::PlayerLeft,
-                },
-                player_slot: event.player_slot.clone(),
-                seat_epoch: event.seat_epoch,
+                kind,
+                player_slot: player,
+                seat_epoch: epoch,
                 accepted,
                 code: null(code.map(Box::new)),
             }));
@@ -602,12 +617,6 @@ impl Simulation {
         self.physics.refresh_contacts();
         self.enter_phase(&mut budget)?;
         self.round_events(&mut budget)?;
-        if !self.data.finished
-            && self.data.round_ready
-            && self.data.turn_deadline.is_some_and(|t| self.data.tick >= t)
-        {
-            self.next_turn()?;
-        }
         for input in &frame.inputs {
             let result = self.input(input, &mut budget);
             if matches!(result, Err(Error::Runtime | Error::Budget)) {
@@ -615,6 +624,7 @@ impl Simulation {
             }
             outcomes.push(outcome(
                 input.player_slot.0 as u8,
+                input.seat_epoch,
                 Some(input.seq),
                 None,
                 None,
@@ -628,6 +638,7 @@ impl Simulation {
             }
             outcomes.push(outcome(
                 command.player_slot.0 as u8,
+                command.seat_epoch,
                 None,
                 Some(command.cursor),
                 Some(command.operation_id.clone()),
@@ -650,6 +661,7 @@ impl Simulation {
             e.transition()?;
         }
         if let Some(next) = self.data.next_phase.take() {
+            super::turns::revision(&mut self.data)?;
             self.data.phase = next;
             self.data.phase_started = self.data.tick;
             self.data.phase_pending = true;
@@ -658,12 +670,14 @@ impl Simulation {
         self.physics.sync(&self.program, &self.data)?;
         self.physics.refresh_contacts();
         self.program.validate_data(&self.data)?;
+        self.physics.remember(&self.program, &self.data);
         let result = projection::step(&self.program, &self.data, outcomes, event_outcomes)?;
         self.data.pending.clear();
         self.data.diagnostics.clear();
         Ok(result)
     }
     pub fn checkpoint(&self) -> Result<Vec<u8>> {
+        ensure(self.data.private_rng.is_some())?;
         self.program.validate_data(&self.data)?;
         self.physics.validate(&self.program, &self.data)?;
         let snapshot = Snapshot {
@@ -705,6 +719,7 @@ impl Simulation {
         self.program
             .validate_data(&snapshot.data)
             .map_err(|_| Error::Invalid)?;
+        ensure(snapshot.data.private_rng.is_some())?;
         snapshot
             .physics
             .validate(&self.program, &snapshot.data)

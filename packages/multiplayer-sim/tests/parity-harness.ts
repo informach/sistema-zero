@@ -1,4 +1,5 @@
 import type { KernelFrame, KernelInit } from '@sistemazero/core/multiplayer'
+import { createPublicPrediction } from '../src/prediction'
 import { createSimulation } from '../src/session'
 
 export interface ReplayPlan {
@@ -8,6 +9,7 @@ export interface ReplayPlan {
   tickFuel: number
   setupFuel: number
   memoryBytes: number
+  prediction: boolean
 }
 export interface ParityTrace {
   runtimeVersion?: string
@@ -16,6 +18,8 @@ export interface ParityTrace {
   checkpointHashes: string[]
   tickP95Ms: number
   ticks: number
+  predictionHashes: string[]
+  predictionTickP95Ms: number | null
 }
 export async function sha256(bytes: Uint8Array): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', bytes.slice())
@@ -33,16 +37,42 @@ export async function replay(plan: ReplayPlan, kernel: Uint8Array): Promise<Pari
     hostSlot: plan.init.hostSlot,
   }
   let session = await createSimulation(config)
+  const createPredictor = () =>
+    createPublicPrediction({
+      rules: config.rules,
+      kernelBytes: kernel,
+      kernelHash: config.kernelHash,
+      playerSlot: 1,
+      seatEpoch: 1,
+      snapshot: session.state,
+    })
+  let predictor = plan.prediction ? await createPredictor() : undefined
   const hashes: string[] = [],
+    predictionHashes: string[] = [],
     checkpointHashes: string[] = [],
-    timings: number[] = []
+    timings: number[] = [],
+    predictionTimings: number[] = []
   try {
     for (const frame of plan.frames) {
       const start = performance.now()
       const result = session.stepFrame(frame)
       timings.push(performance.now() - start)
+      if (predictor) {
+        const predictionStart = performance.now()
+        predictor.step({
+          tick: frame.tick,
+          input: frame.inputs.find((i) => i.playerSlot === 1) ?? null,
+        })
+        predictionTimings.push(performance.now() - predictionStart)
+      }
       // Includes private state, outcomes, diagnostics and all effect IDs, not only positions.
-      hashes.push(await sha256(result.authoritativeFrame))
+      const [authorityHash, predictionHash] = await Promise.all([
+        sha256(result.authoritativeFrame),
+        predictor ? sha256(predictor.readRenderBytes()) : undefined,
+      ])
+      hashes.push(authorityHash)
+      if (predictionHash) predictionHashes.push(predictionHash)
+      if (predictor && frame.tick % 15 === 0) predictor.accept(session.state)
       if (frame.tick % 1000 === 0) console.log(`multiplayer-parity: ${frame.tick}`)
       if (plan.checkpoints.includes(frame.tick)) {
         const bytes = session.checkpoint()
@@ -56,19 +86,25 @@ export async function replay(plan: ReplayPlan, kernel: Uint8Array): Promise<Pari
         }
         session.dispose()
         session = replacement
+        predictor?.dispose()
+        predictor = plan.prediction ? await createPredictor() : undefined
       }
     }
     checkpointHashes.push(await sha256(session.checkpoint()))
     timings.sort((a, b) => a - b)
+    predictionTimings.sort((a, b) => a - b)
     return {
       elapsedMs: performance.now() - started,
       hashes,
       checkpointHashes,
       ticks: hashes.length,
       tickP95Ms: timings[Math.floor(timings.length * 0.95)] ?? 0,
+      predictionHashes,
+      predictionTickP95Ms: predictionTimings[Math.floor(predictionTimings.length * 0.95)] ?? null,
     }
   } finally {
     session.dispose()
+    predictor?.dispose()
   }
 }
 if ('window' in globalThis) {

@@ -176,7 +176,7 @@ fn restore_rejects_wrong_room_and_corruption_without_changing_the_live_world() {
 fn stale_command_or_reused_operation_never_awards_twice() {
     let source = include_str!("../../tests/fixtures/2d-race.json");
     let mut a = game(source, 33);
-    let command = json!({"playerSlot":1,"seatEpoch":1,"cursor":1,"operationId":"a0000000-0000-4000-8000-000000000001","expectedRevision":0,"action":"collect","entityId":10,"values":[10,0,1,0]});
+    let command = json!({"playerSlot":1,"seatEpoch":1,"cursor":1,"operationId":"a0000000-0000-4000-8000-000000000001","expectedRevision":0,"authorizedRewindTick":null,"action":"collect","entityId":10,"values":[10,0,1,0]});
     let result = a
         .step(frame(1, json!([]), json!([command.clone()]), json!([])))
         .unwrap();
@@ -317,7 +317,7 @@ fn checkpoint_is_bound_to_private_seed_and_duplicate_frame_cursor_is_atomic() {
     let checkpoint = a.checkpoint().unwrap();
     let mut other = game(source, 34);
     assert!(other.restore(&checkpoint).is_err());
-    let command = json!({"playerSlot":1,"seatEpoch":1,"cursor":1,"operationId":"a0000000-0000-4000-8000-000000000001","expectedRevision":0,"action":"collect","entityId":10,"values":[10,0,1,0]});
+    let command = json!({"playerSlot":1,"seatEpoch":1,"cursor":1,"operationId":"a0000000-0000-4000-8000-000000000001","expectedRevision":0,"authorizedRewindTick":null,"action":"collect","entityId":10,"values":[10,0,1,0]});
     assert!(a
         .step(frame(
             1,

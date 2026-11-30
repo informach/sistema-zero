@@ -380,6 +380,40 @@ function inspect(rules: RulesArtifact): void {
         }
       }
       switch (node.kind) {
+        case 'hitscan': {
+          requireRule(isInput(context) && !context.iterators.has(node.iteratorId), at)
+          const active = context.action?.phaseIds.length
+            ? context.action.phaseIds.map((id) => phases.get(id))
+            : rules.phases
+          requireRule(
+            active.every((p) => p?.mode === 'competitive-action'),
+            at,
+          )
+          const actor = definitions.get(node.actorDefinitionId),
+            targetDefinition = definitions.get(node.targetDefinitionId)
+          requireRule(
+            actor?.owner === 'player' &&
+              targetDefinition &&
+              actor.colliders.length > 0 &&
+              targetDefinition.colliders.length > 0,
+            at,
+          )
+          vector(node.direction)
+          publicInfo(plain(booleanType))
+          effects(
+            node.onHit,
+            {
+              ...context,
+              iterators: new Map([
+                ...context.iterators,
+                [node.iteratorId, { kind: 'entities', definition: targetDefinition }],
+              ]),
+            },
+            `${at}.onHit`,
+            depth + 1,
+          )
+          break
+        }
         case 'if': {
           const condition = get(node.condition)
           requireRule(condition.type.kind === 'boolean', at)

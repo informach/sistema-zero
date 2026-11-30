@@ -9,9 +9,13 @@ export type * from './rule-bindings.generated'
 export {
   KERNEL_ABI,
   KERNEL_STATUS,
+  parseConfirmedSnapshotShape,
   parseKernelFrameShape,
   parseKernelInitShape,
   parseKernelStepResultShape,
+  parsePredictionFrameShape,
+  parsePredictionInitShape,
+  parsePredictionRenderShape,
   parsePrivateStateShape,
   parsePublicStateShape,
   parseRulesArtifactShape,

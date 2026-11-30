@@ -87,6 +87,7 @@ pub fn finite(value: f64) -> Result<f64> {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Entity {
+    pub transform_epoch: u32,
     pub handle: Handle,
     pub definition: String,
     pub owner: Option<u8>,
@@ -121,6 +122,7 @@ pub enum EventKind {
     Ownership,
     Team,
     Round,
+    Teleport,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Event {
@@ -163,7 +165,7 @@ pub struct Data {
     pub winner_seat_epoch: Option<u32>,
     pub join_window_through: Option<u32>,
     pub public_rng: Rng,
-    pub private_rng: Rng,
+    pub private_rng: Option<Rng>,
     pub players: BTreeSet<u8>,
     pub host: u8,
     pub slots: Vec<Slot>,
@@ -173,6 +175,7 @@ pub struct Data {
     pub command_cursor: u32,
     pub seat_epochs: BTreeMap<u8, u32>,
     pub last_seq: BTreeMap<u8, u32>,
+    pub shot_ticks: BTreeMap<String, u32>,
     pub recent_operations: Vec<String>,
     pub effect_serial: u32,
     pub private_serials: BTreeMap<u8, u32>,

@@ -462,6 +462,7 @@ test('a revisão pública não revela se uma condição privada aceitou o comand
       cursor: 1,
       operationId: 'a0000000-0000-4000-8000-000000000001',
       expectedRevision: 0,
+      authorizedRewindTick: null,
       action: 'private-request',
       entityId: 1,
       values: [],

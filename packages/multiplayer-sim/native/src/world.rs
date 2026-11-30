@@ -15,6 +15,15 @@ pub enum World {
     ThreeD(World3D),
 }
 impl World {
+    pub fn remember(&mut self, program: &Program, data: &Data) {
+        if !program.rewind_enabled {
+            return;
+        }
+        match self {
+            Self::TwoD(w) => w.history.remember(data.tick, data),
+            Self::ThreeD(w) => w.history.remember(data.tick, data),
+        }
+    }
     pub fn new(dimension: b::RuleDimension) -> Self {
         match dimension {
             b::RuleDimension::V2d => Self::TwoD(World2D::new()),
@@ -54,6 +63,10 @@ impl World {
     }
     pub fn validate(&self, program: &Program, data: &Data) -> Result<()> {
         match self {
+            Self::TwoD(w) => w.history.validate(data, program.rewind_enabled)?,
+            Self::ThreeD(w) => w.history.validate(data, program.rewind_enabled)?,
+        };
+        match self {
             Self::TwoD(w) => {
                 ensure(*program.rules.dimension == b::RuleDimension::V2d)?;
                 w.validate(program, data)
@@ -66,6 +79,17 @@ impl World {
     }
 }
 impl Contacts for World {
+    fn historical_hit(
+        &self,
+        program: &Program,
+        data: &Data,
+        shot: super::rewind::Shot<'_>,
+    ) -> super::error::Result<Option<Handle>> {
+        match self {
+            Self::TwoD(w) => w.history.hit(program, data, shot),
+            Self::ThreeD(w) => w.history.hit(program, data, shot),
+        }
+    }
     fn touching(&self, a: Handle, b: Handle) -> bool {
         match self {
             Self::TwoD(w) => w.touching(a, b),

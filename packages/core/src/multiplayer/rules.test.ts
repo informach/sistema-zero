@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import hybrid from '../../../multiplayer-sim/tests/fixtures/3d-hybrid.json'
 import cards from '../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 import cooperative from '../../../multiplayer-sim/tests/fixtures/rules/cooperative.json'
 import race from '../../../multiplayer-sim/tests/fixtures/rules/race-3d.json'
@@ -17,6 +18,37 @@ function valid(input: unknown): RulesArtifact {
   if (!result.ok) throw new Error(JSON.stringify(result.diagnostics))
   return result.value
 }
+
+test('hitscan tem direção pública, alcance e intervalo limitados e só existe na fase competitiva', () => {
+  const rules = valid(hybrid)
+  expect(estimateRuleCost(rules).maxEffectsPerCommand).toBe(2)
+  const shot = rules.actions.find((a) => a.id === 'shoot')!
+  const policy = shot.effects[0]
+  if (policy?.kind !== 'hitscan') throw new Error('fixture inválida')
+  const changed = (effect: unknown, phaseIds: readonly string[] = shot.phaseIds) => ({
+    ...rules,
+    actions: rules.actions.map((a) =>
+      a.id === shot.id ? { ...a, phaseIds, effects: [effect] } : a,
+    ),
+  })
+  for (const effect of [
+    { ...policy, maxDistance: 1001 },
+    { ...policy, cooldownTicks: 0 },
+    { ...policy, actorDefinitionId: 'inexistente' },
+    { ...policy, targetDefinitionId: 'inexistente' },
+    {
+      ...policy,
+      direction: [
+        { kind: 'global', fieldId: 'secret-clock' },
+        { kind: 'literal', value: 0 },
+        { kind: 'literal', value: 0 },
+      ],
+    },
+  ])
+    expect(validateRules(changed(effect)).ok).toBe(false)
+  expect(validateRules(changed(policy, [])).ok).toBe(false)
+  expect(validateRules(changed(policy, ['turns'])).ok).toBe(false)
+})
 const literal = (value: boolean): RuleExpression => ({ kind: 'literal', value })
 function booleanTree(leaves: number): RuleExpression {
   if (leaves === 1) return literal(true)

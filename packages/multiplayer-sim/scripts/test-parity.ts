@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/multiplayer'
 import { load2dFixture, replay2dInputs } from '../tests/fixtures/replay-2d'
 import { load3dFixture, replay3dInputs } from '../tests/fixtures/replay-3d'
+import { loadHybridFixture, replayHybridInputs } from '../tests/fixtures/replay-hybrid'
 import { loadVoxelFixture, replayVoxelInputs } from '../tests/fixtures/replay-voxel'
 import { type ParityTrace, type ReplayPlan, replay, sha256 } from '../tests/parity-harness'
 
@@ -21,24 +22,27 @@ const requestedScenario = process.argv
 if (
   requestedScenario !== undefined &&
   requestedScenario !== 'race' &&
-  requestedScenario !== 'voxel'
+  requestedScenario !== 'voxel' &&
+  requestedScenario !== 'hybrid'
 )
   throw new Error('Cenário de qualificação inválido.')
-if (dimension === '2d' && requestedScenario === 'voxel')
-  throw new Error('O cenário voxel exige 3D.')
+if (dimension === '2d' && (requestedScenario === 'voxel' || requestedScenario === 'hybrid'))
+  throw new Error('O cenário exige 3D.')
 const root = resolve(import.meta.dir, '../../..')
 let qualificationKernelHash: string | undefined
-async function qualifyScenario(scenario: 'race' | 'voxel'): Promise<void> {
+async function qualifyScenario(scenario: 'race' | 'voxel' | 'hybrid'): Promise<void> {
   const directory = resolve(
     root,
-    `.cache/multiplayer-sim/parity-${dimension}${scenario === 'voxel' ? '-voxel' : ''}`,
+    `.cache/multiplayer-sim/parity-${dimension}${scenario === 'race' ? '' : `-${scenario}`}`,
   )
   await mkdir(directory, { recursive: true })
   const config = await (dimension === '2d'
     ? load2dFixture()
-    : scenario === 'voxel'
-      ? loadVoxelFixture()
-      : load3dFixture())
+    : scenario === 'hybrid'
+      ? loadHybridFixture()
+      : scenario === 'voxel'
+        ? loadVoxelFixture()
+        : load3dFixture())
   if (qualificationKernelHash && qualificationKernelHash !== config.kernelHash)
     throw new Error('Artefato alterado entre cenários de qualificação.')
   qualificationKernelHash = config.kernelHash
@@ -59,13 +63,16 @@ async function qualifyScenario(scenario: 'race' | 'voxel'): Promise<void> {
     frames:
       dimension === '2d'
         ? replay2dInputs
-        : scenario === 'voxel'
-          ? replayVoxelInputs
-          : replay3dInputs,
+        : scenario === 'hybrid'
+          ? replayHybridInputs
+          : scenario === 'voxel'
+            ? replayVoxelInputs
+            : replay3dInputs,
     checkpoints: dimension === '2d' ? [15, 300, 1001] : [15, 900, 3001],
     tickFuel: limits.kernelTickFuel,
     setupFuel: limits.kernelSetupFuel,
     memoryBytes: KERNEL_ABI.memoryBytes,
+    prediction: scenario === 'race',
   }
   const kernelPath = resolve(directory, 'kernel.wasm'),
     planPath = resolve(directory, 'plan.json')
@@ -154,6 +161,11 @@ async function qualifyScenario(scenario: 'race' | 'voxel'): Promise<void> {
     }
     if (JSON.stringify(trace.checkpointHashes) !== JSON.stringify(baseline.checkpointHashes))
       throw new Error(`${host}: checkpoint divergente.`)
+    if (
+      JSON.stringify(trace.predictionHashes) !== JSON.stringify(baseline.predictionHashes) ||
+      trace.predictionHashes.length !== (plan.prediction ? 10_000 : 0)
+    )
+      throw new Error(`${host}: previsão divergente ou incompleta.`)
   }
   const report = {
     dimension,
@@ -164,9 +176,17 @@ async function qualifyScenario(scenario: 'race' | 'voxel'): Promise<void> {
     hosts: Object.keys(traces),
     traceHash: await sha256(new TextEncoder().encode(baseline.hashes.join('\n'))),
     checkpointHashes: baseline.checkpointHashes,
+    predictionTraceHash: plan.prediction
+      ? await sha256(new TextEncoder().encode(baseline.predictionHashes.join('\n')))
+      : null,
     measurements: Object.fromEntries(
       Object.entries(traces).map(([host, trace]) => {
-        const { hashes: _hashes, checkpointHashes: _checkpoints, ...measurements } = trace
+        const {
+          hashes: _hashes,
+          checkpointHashes: _checkpoints,
+          predictionHashes: _prediction,
+          ...measurements
+        } = trace
         return [host, measurements]
       }),
     ),
@@ -174,5 +194,7 @@ async function qualifyScenario(scenario: 'race' | 'voxel'): Promise<void> {
   await writeFile(resolve(directory, 'report.json'), `${JSON.stringify(report, null, 2)}\n`)
   console.log(JSON.stringify(report))
 }
-if (requestedScenario !== 'voxel') await qualifyScenario('race')
-if (dimension === '3d' && requestedScenario !== 'race') await qualifyScenario('voxel')
+if (!requestedScenario || requestedScenario === 'race') await qualifyScenario('race')
+if (dimension === '3d')
+  for (const scenario of ['voxel', 'hybrid'] as const)
+    if (!requestedScenario || requestedScenario === scenario) await qualifyScenario(scenario)

@@ -11,6 +11,8 @@ use std::collections::BTreeMap;
 
 #[derive(Clone)]
 pub struct Context {
+    pub action_id: String,
+    pub rewind_tick: Option<u32>,
     pub actor: Option<u8>,
     pub input: bool,
     pub arguments: BTreeMap<String, Atom>,
@@ -20,6 +22,8 @@ pub struct Context {
 impl Context {
     pub fn automatic(actor: Option<u8>) -> Self {
         Self {
+            action_id: String::new(),
+            rewind_tick: None,
             actor,
             input: false,
             arguments: BTreeMap::new(),
@@ -48,6 +52,14 @@ fn sink(secret: u8, scope: b::FieldScope, owner: Option<u8>) -> Result<()> {
     })
 }
 pub trait Contacts {
+    fn historical_hit(
+        &self,
+        _program: &Program,
+        _data: &Data,
+        _shot: super::rewind::Shot<'_>,
+    ) -> Result<Option<Handle>> {
+        Err(Error::Invalid)
+    }
     fn touching(&self, a: Handle, b: Handle) -> bool;
     fn grounded(&self, a: Handle) -> bool;
 }
@@ -252,7 +264,7 @@ impl Evaluator<'_> {
                 ensure(!private || !c.input)?;
                 ensure(v.minimum <= v.maximum)?;
                 let rng = if private {
-                    &mut self.data.private_rng
+                    self.data.private_rng.as_mut().ok_or(Error::Invalid)?
                 } else {
                     &mut self.data.public_rng
                 };
@@ -265,7 +277,7 @@ impl Evaluator<'_> {
                 let private = v.stream == b::ChooseExpressionStream::Private;
                 ensure(!private || !c.input)?;
                 let rng = if private {
-                    &mut self.data.private_rng
+                    self.data.private_rng.as_mut().ok_or(Error::Invalid)?
                 } else {
                     &mut self.data.public_rng
                 };
@@ -518,6 +530,44 @@ impl Evaluator<'_> {
                 other => {
                     self.count_effect()?;
                     match other {
+                        F::HitscanEffect(v) => {
+                            ensure(
+                                self.command
+                                    && c.input
+                                    && !self.data.finished
+                                    && self.data.round_ready
+                                    && *self.program.phase(&self.data.phase)?.mode
+                                        == b::RuleMode::CompetitiveAction,
+                            )?;
+                            sink(c.controls, b::FieldScope::Public, None)?;
+                            let player = c.actor.ok_or(Error::Invalid)?;
+                            let tick = c.rewind_tick.ok_or(Error::Invalid)?;
+                            let key = format!("{}:{}", player, c.action_id);
+                            ensure(self.data.shot_ticks.get(&key).is_none_or(|prior| {
+                                self.data.tick.saturating_sub(*prior) >= v.cooldown_ticks
+                            }))?;
+                            let direction = self.vector(&v.direction, c)?;
+                            let hit = self.contacts.historical_hit(
+                                self.program,
+                                self.data,
+                                super::rewind::Shot {
+                                    player,
+                                    tick,
+                                    actor: &v.actor_definition_id,
+                                    target: &v.target_definition_id,
+                                    direction,
+                                    distance: v.max_distance,
+                                },
+                            )?;
+                            self.data.shot_ticks.insert(key, self.data.tick);
+                            ensure(self.data.shot_ticks.len() <= 4 * b::limits::MAX_RULE_ACTIONS)?;
+                            if let Some(handle) = hit {
+                                let mut next = c.clone();
+                                next.iterators
+                                    .insert(v.iterator_id.to_string(), Atom::Entity(handle));
+                                self.effects(&v.on_hit, &next, depth + 1)?;
+                            }
+                        }
                         F::SetGlobalEffect(v) => {
                             let value = self.expr(&v.value, c, 1)?;
                             let field = self.program.global(&v.field_id)?;
@@ -648,6 +698,7 @@ impl Evaluator<'_> {
                                 generation: slot.generation,
                             };
                             slot.entity = Some(Entity {
+                                transform_epoch: 1,
                                 handle,
                                 definition: v.definition_id.to_string(),
                                 owner,
@@ -703,6 +754,13 @@ impl Evaluator<'_> {
                             }
                             let position = self.vector(&v.position, c)?;
                             self.data.entity_mut(h.id)?.position = position;
+                            let entity = self.data.entity_mut(h.id)?;
+                            entity.transform_epoch = entity
+                                .transform_epoch
+                                .checked_add(1)
+                                .ok_or(Error::Runtime)?;
+                            self.data
+                                .emit(EventKind::Teleport, None, None, Some(h), None)?;
                         }
                         F::ControlEffect(v) => {
                             ensure(!self.data.finished && (!c.input || self.data.round_ready))?;
@@ -924,6 +982,7 @@ impl Evaluator<'_> {
                         }
                         F::RoundEffect(v) => {
                             sink(c.controls, b::FieldScope::Public, None)?;
+                            super::turns::revision(self.data)?;
                             match v.operation {
                                 b::RoundEffectOperation::Start => {
                                     ensure(
@@ -967,20 +1026,7 @@ impl Evaluator<'_> {
         Ok(())
     }
     pub fn set_turn(&mut self, player: u8) -> Result<()> {
-        let phase = self.program.phase(&self.data.phase)?;
-        ensure(*phase.mode == b::RuleMode::TurnBased)?;
-        let duration = nullable(&phase.turn_duration_ticks)
-            .copied()
-            .ok_or(Error::Invalid)?;
-        self.data.current_player = Some(player);
-        self.data.turn_deadline = Some(self.data.tick.checked_add(duration).ok_or(Error::Runtime)?);
-        self.data.emit(
-            EventKind::Turn,
-            None,
-            None,
-            None,
-            Some(Atom::Player(player)),
-        )
+        super::turns::set(self.program, self.data, Some(player))
     }
     pub fn action(&mut self, action: &b::ActionDefinition, c: &Context) -> Result<bool> {
         if !action.phase_ids.is_empty()
@@ -996,6 +1042,7 @@ impl Evaluator<'_> {
             return Ok(false);
         }
         let mut next = c.clone();
+        next.action_id = action.id.to_string();
         next.controls |= condition.secret;
         self.effects(&action.effects, &next, 1)?;
         Ok(true)

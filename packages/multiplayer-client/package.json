@@ -4,12 +4,15 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./transport": "./src/transport.ts"
+    "./transport": "./src/transport.ts",
+    "./prediction": "./src/prediction/session.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@sistemazero/core": "workspace:*",
+    "@sistemazero/multiplayer-sim": "workspace:*",
     "@colyseus/sdk": "0.18.10"
   },
   "devDependencies": {
