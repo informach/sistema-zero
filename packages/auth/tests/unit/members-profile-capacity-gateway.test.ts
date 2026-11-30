@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import {
   type FamilyProfileReservationCommand,
   PROFILE_CAPACITY_CONFLICT_CODES,
+  type ProfileCapacityReservation,
 } from '@sistemazero/core/profile-admission'
 import { createMembersProfileCapacityGateway } from '../../src/infrastructure/gateways/members-profile-capacity.gateway'
 
@@ -15,7 +16,7 @@ const command: FamilyProfileReservationCommand = {
     custody: { kind: 'family_account', familyId: crypto.randomUUID() },
   },
 }
-const receipt = {
+const receipt: ProfileCapacityReservation = {
   operationId: command.operationId,
   allocationId: command.allocationId,
   profileId: command.learner.profileId,
