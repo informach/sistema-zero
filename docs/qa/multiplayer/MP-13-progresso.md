@@ -24,7 +24,9 @@ A gestão administrativa exige a transação de auditoria em todo construtor, co
 
 A interpretação por matrícula com extensões, suspensões e lacunas está em [linha do tempo administrativa](MP-13-linha-do-tempo-admin.md). Sua combinação com capturas confirmadas, benefícios e fontes independentes permanece pendente.
 
-Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; o escritor da cabeça transacional ainda está pendente.
+Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
+
+O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução ainda precisa passar a ler esses ponteiros e receber a composição dos normalizadores reais.
 
 ## Implementado e revisado
 

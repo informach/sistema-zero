@@ -34,6 +34,8 @@ Cancelar renovação conserva o período pago. Revogação e estorno têm efeito
 
 ## Revisão e aceite
 
+O estado normalizado distingue uma fonte resolvida, inclusive vazia, de uma pendência de conferência. Pendência não recebe um instante de revogação inferido do relógio. As maiores versões conhecidas das dependências são retidas durante a pendência; recuperação não aceita uma autoridade mais antiga. Uma decisão administrativa conhecida como inexistente não produz um intervalo manual positivo. O contador normalizado e a definição da fonte são persistidos em histórico imutável, com o ponteiro atual e a referência de outbox no mesmo commit. A definição conserva proprietário e beneficiário, sem expandir matrícula de perfil para a conta inteira.
+
 `HostingSourceChange.sourceVersion` pertence à fonte normalizada de Members. A versão bruta de Payments, o CAS das ações administrativas e a revisão da decisão de benefícios são dependências separadas, preservadas na evidência. Uma mudança de mapa comercial não se apresenta como uma nova decisão humana nem como uma nova versão financeira. O escritor da cabeça normalizada deve comparar a evidência sob o lock, atribuir sua própria revisão monotônica somente quando os fatos mudarem e conservar snapshots vazios. Um candidato calculado em memória não substitui essa persistência nem comprova autorização por si só.
 
 Exigir SQL real com duas conexões/processos, falha de outbox, pagamento filho antes do ledger, conferência posterior, replay, versão obsoleta, conteúdo conflitante, zero intervalos, estorno seguido de notícia paga antiga e fontes sobrepostas. Nenhum writer ou rota pública é liberado só porque o transporte já funciona.

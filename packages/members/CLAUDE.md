@@ -4142,8 +4142,8 @@ NOS DOIS destinos, adotar, conferir e só depois reabrir. Testes de banco em
 A composição real de `ManageEntitlementService` usa `DrizzleEntitlementAdminUnitOfWork`.
 A rota PATCH passa `actorId` pelo header confiável `x-auth-user-id`, depois do token interno
 e do RBAC existentes; o corpo não decide o ator. Ator ausente/inválido não ganha UUID fictício:
-a transação recusa a alteração. Construtores sem essa unidade permanecem para adaptadores
-em memória anteriores, não são o caminho composto de produção.
+a transação recusa a alteração. O construtor exige essa unidade. As fixtures antigas usam
+um adaptador explícito somente em `tests/fakes`; não existe alternativa produtiva sem auditoria.
 
 `entitlement_admin_actions` registra estado anterior/posterior, versões CAS, ator, identidade
 original da fonte e hashes no mesmo commit da matrícula. `ownerId` significa o dono gravado
@@ -4158,7 +4158,7 @@ cache ocorre depois do commit. Os testes SQL usam exclusivamente o runner descar
 Multiplayer; nenhum teste desse contrato usa banco de staging/produção.
 
 Isso prepara a precedência administrativa para o consumidor financeiro. Ainda falta ligar
-essa autoridade à normalização e proteger todos os writers antigos. O novo evento financeiro
+essa autoridade à normalização completa, à primeira concessão e aos writers legados sem cabeça. O novo evento financeiro
 continua respondendo 503 no Funil; MP-13 e a habilitação Multiplayer permanecem pendentes.
 
 ### Escritores em fontes financeiras já registradas
@@ -4180,3 +4180,26 @@ prazo solicitado desconhecido e hash original; não preencher a data com o resul
 usa os campos do registro com `recordVersion` e datas ISO, sem o envelope `version: 1` anterior.
 “Estender” não pode reduzir um acesso ATIVO ilimitado. Reativar uma revogada/expirada continua
 usando o prazo pedido; o `extendTo` financeiro dos ciclos não foi alterado por essa correção.
+
+### Estado atual das fontes normalizadas
+
+As migrations `0193` gerada e `0194` customizada acrescentam histórico imutável e ponteiro
+atual por fonte, inclusive zero intervalos. O proprietário é globalmente único por fonte.
+`DrizzleHostingSourceStore` opera somente dentro da transação real do chamador: snapshot,
+ponteiro e referência de outbox no mesmo commit, com locks conta/fonte. Não abrir outra
+conexão nem expor uma rota que aceite o corpo como prova de autoridade.
+
+A revisão é da normalização de Members. As versões de Payments, auditoria e benefícios são
+dependências próprias; mesmo hash/versão não admite novos fatos. Pendência não tem intervalos
+ou data de corte inventada e conserva os maiores contadores conhecidos. Zero ações humanas
+conhecidas não produz acesso administrativo positivo. Uma matrícula de perfil não se expande
+para a conta inteira. Declaração institucional não substitui a conferência da licença em MP-14.
+
+A referência na outbox tem fonte, revisão, hash e estado, sem o corpo completo de até 2 MiB.
+`aggregateVersion` desse evento é da fonte no payload, não da conta inteira. Referência pendente
+não pode ser apagada/alterada; bookkeeping e limpeza após entrega são permitidos. O leitor
+recalcula os hashes, além dos guards SQL. Os gates SQL usam o runner descartável e histórico de 195 migrations.
+
+A decisão de execução das publicações ainda usa a leitura anterior. Não afirmar que esses
+registros sozinhos habilitam Multiplayer ou concluem o consumidor financeiro: o evento novo
+do Funil segue em 503 até a composição, leitura atual, prova fresca e aceite integrados.
