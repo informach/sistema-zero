@@ -15,6 +15,7 @@ import { collectAssetBundle } from '../export/assetJson'
 import { createClipboardStore } from '../state/clipboardStore'
 import type { PintaEditorStore, PintaSaveResult } from '../state/editorStore'
 import { createGalleryStore } from '../state/galleryStore'
+import { createPintaLessonEditorPersistence } from '../state/lessonEditorPersistence'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import { createPaletteLibraryStore } from '../state/paletteLibraryStore'
 import { createPintaPersistence, type PintaPersistence } from '../state/persistence'
@@ -159,13 +160,16 @@ function LessonEditor({
               initial.native ? { workshop: true } : undefined,
             )
     const memory = !persistence || persistence === 'none'
+    const editorPersistence = resolved.lessonDocument ? createPintaLessonEditorPersistence(resolved) : null
+    const storage = editorPersistence?.persistence ?? resolved
     return {
       seed: initial.root,
-      persistence: resolved,
+      persistence: storage,
+      editorPersistence,
       compatible:
         !initial.native ||
         (resolved.workshopReader === true && (memory || !!resolved.lessonDocument)),
-      gallery: createGalleryStore(resolved),
+      gallery: createGalleryStore(storage),
       clipboard: createClipboardStore({ mirror: null }),
       paletteLibrary: createPaletteLibraryStore(resolved, { disabled: true }),
     }
@@ -191,9 +195,12 @@ function LessonEditor({
               ? await port.adopt(boot.seed.id)
               : await port.seed({ rootId: boot.seed.id, assets: initial.assets })
           }
+          if (!active) return
           selectedRoot = snapshot.rootId
+          boot.editorPersistence?.bind(snapshot)
         }
         await boot.gallery.getState().load()
+        if (!active) return
         if (boot.gallery.getState().loadError) throw Error('Falha ao ler o desenho da aula')
         const stored = boot.gallery.getState().assets.find((asset) => asset.id === selectedRoot)
         if (!stored) {
@@ -297,10 +304,17 @@ function LessonEditor({
           if (!assets) return null
           const written = await writePintaLessonDocument(root, assets)
           if (
-            !written.ok || editorRef.current !== editor || editor.asset() !== root ||
+            !written.ok ||
+            editorRef.current !== editor ||
+            editor.asset() !== root ||
             editor.linked() !== linked
-          ) return null
-          return { json: written.json, root: written.document.root, assets: written.document.assets }
+          )
+            return null
+          return {
+            json: written.json,
+            root: written.document.root,
+            assets: written.document.assets,
+          }
         } catch {
           return null
         }

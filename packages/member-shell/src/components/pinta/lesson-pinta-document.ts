@@ -72,6 +72,7 @@ export async function preparePintaDocumentDraft(
 ) {
   const port = authority(deps.store)
   const local = await localDocument(deps)
+  const recovery = await port.captureRecovery()
   const localFile = local ? await encoded(local.root, local.assets) : null
   let remote: LessonDraftRemote | null = null
   let reachable = true
@@ -109,7 +110,7 @@ export async function preparePintaDocumentDraft(
   if (decision.open === 'local') {
     if (local && remote && decision.backupCloud) {
       const incoming = await download(remote)
-      await port.rememberRecovery((await encoded(incoming.root, incoming.assets)).json, local.basis)
+      await port.rememberRecovery((await encoded(incoming.root, incoming.assets)).json, local.basis, recovery?.basis ?? null)
     }
     if (remote && decision.adoptRevision !== null && localFile)
       deps.channel.setMark(deps.blockId, {
@@ -129,7 +130,7 @@ export async function preparePintaDocumentDraft(
     if (incoming) {
       const file = await encoded(incoming.root, incoming.assets)
       opened = local
-        ? await port.replaceRemembering(file.json, local.basis)
+        ? await port.replaceRemembering(file.json, local.basis, recovery?.basis ?? null)
         : await port.seed({ rootId: incoming.root.id, assets: incoming.assets })
       const accepted = await encoded(opened.root, opened.assets)
       // seed can discover a root installed by another tab while the remote read was in flight.
@@ -166,16 +167,17 @@ export async function resolvePintaDocumentConflict(
   if (!current || current.rootId !== deps.rootId)
     throw Error('O desenho mudou em outra janela. A edição aberta foi mantida.')
   const file = await encoded(current.root, current.assets)
+  const recovery = await port.captureRecovery()
   if (!canReadRemote(remote)) throw new LessonDraftOutdatedError()
   if (remote.fingerprint && remote.fingerprint === file.fingerprint)
     return { kept: false, document: null, rootId: current.rootId, adoptedAt: file.updatedAt }
   const incoming = await download(remote)
   const incomingFile = await encoded(incoming.root, incoming.assets)
   if (!firstContact) {
-    await port.rememberRecovery(incomingFile.json, current.basis)
+    await port.rememberRecovery(incomingFile.json, current.basis, recovery?.basis ?? null)
     return { kept: true, document: null, rootId: current.rootId, adoptedAt: null }
   }
-  const opened = await port.replaceRemembering(incomingFile.json, current.basis)
+  const opened = await port.replaceRemembering(incomingFile.json, current.basis, recovery?.basis ?? null)
   const accepted = await encoded(opened.root, opened.assets)
   return {
     kept: true,
@@ -196,4 +198,24 @@ export async function swapPintaDocumentRecovery(
   if (!other) return null
   const opened = await port.swapRecovery(current.basis, other.basis)
   return { ...(await encoded(opened.root, opened.assets)), rootId: opened.rootId }
+}
+
+/** A historical backup is read once; all subsequent writes use the atomic recovery position. */
+export async function migrateHistoricalPintaRecovery(
+  deps: Pick<PintaDocumentDraftDeps, 'store' | 'historicalRootId'>,
+  source: Pick<PintaPersistence<PintaWorkshopAsset>, 'listAllAssets' | 'getReadIssues'>,
+) {
+  const port = authority(deps.store)
+  if (await port.captureRecovery()) return false
+  const current = await port.capture()
+  if (!current) throw Error('Abra o desenho desta aula antes de recuperar a outra versão.')
+  const assets = await source.listAllAssets()
+  if (source.getReadIssues?.().length) throw new LessonDraftOutdatedError()
+  if (!assets.length) return false
+  const known = deps.historicalRootId ? assets.find((asset) => asset.id === deps.historicalRootId) : null
+  const root = known ?? (assets.length === 1 ? assets[0] : null)
+  if (!root) throw Error('Há mais de um desenho na recuperação antiga. Seus dados foram mantidos.')
+  const file = await encoded(root, assets)
+  await port.rememberRecovery(file.json, current.basis, null)
+  return true
 }

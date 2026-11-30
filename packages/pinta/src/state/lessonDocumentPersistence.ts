@@ -47,10 +47,15 @@ export interface PintaLessonLocalPort<Asset extends PintaWorkshopAsset> {
     basis: PintaLessonLocalBasis,
   ): Promise<PintaLessonLocalSnapshot<Asset>>
   captureRecovery(): Promise<PintaLessonRecoverySnapshot<Asset> | null>
-  rememberRecovery(json: string, basis: PintaLessonLocalBasis): Promise<void>
+  rememberRecovery(
+    json: string,
+    basis: PintaLessonLocalBasis,
+    expectedRecovery?: PintaLessonRecoveryBasis | null,
+  ): Promise<void>
   replaceRemembering(
     json: string,
     basis: PintaLessonLocalBasis,
+    expectedRecovery?: PintaLessonRecoveryBasis | null,
   ): Promise<PintaLessonLocalSnapshot<Asset>>
   swapRecovery(
     basis: PintaLessonLocalBasis,
@@ -309,10 +314,10 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
     json: string,
     basis: PintaLessonLocalBasis,
     replace: boolean,
-    requiredRevision?: string,
+    requiredRevision?: string | null,
   ) => {
     const before = await observe(basis)
-    if (requiredRevision !== undefined && before.recovery?.revision !== requiredRevision)
+    if (requiredRevision !== undefined && (before.recovery?.revision ?? null) !== requiredRevision)
       throw new PintaLessonDocumentConflictError()
     // Do not overwrite an unreadable/future recovery position, even when the active document is valid.
     const priorRecovery = before.recovery ? await decodeRecovery(before.recovery) : null
@@ -345,6 +350,12 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
       records.set(PINTA_LESSON_RECOVERY_KEY, { version: 1, revision: crypto.randomUUID(), file })
       return result
     })
+  }
+  const recoveryRevision = (expected: PintaLessonRecoveryBasis | null | undefined) => {
+    if (expected === undefined || expected === null) return expected
+    const known = recoveryObserved.get(expected)
+    if (!known) throw new PintaLessonDocumentConflictError()
+    return known.revision
   }
   return {
     capture: () =>
@@ -392,10 +403,10 @@ export function createPintaLessonLocalPort<Asset extends PintaWorkshopAsset>(
       recoveryObserved.set(basis, { revision: record.revision, json: document.json })
       return { ...document, basis }
     },
-    async rememberRecovery(json, basis) {
-      await remember(json, basis, false)
+    async rememberRecovery(json, basis, expected) {
+      await remember(json, basis, false, recoveryRevision(expected))
     },
-    replaceRemembering: (json, basis) => remember(json, basis, true),
+    replaceRemembering: (json, basis, expected) => remember(json, basis, true, recoveryRevision(expected)),
     async swapRecovery(basis, recovery) {
       const known = recoveryObserved.get(recovery)
       if (!known) throw new PintaLessonDocumentConflictError()

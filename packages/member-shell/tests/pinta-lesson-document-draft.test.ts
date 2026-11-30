@@ -10,6 +10,7 @@ import { automapFixture } from '../../pinta/src/testing/automapFixture'
 import { setIdbWriteGuard } from '../../pinta/src/testing/idbMock'
 import { prepareMapRegions } from '../../pinta/src/tiles/regionMap'
 import {
+  migrateHistoricalPintaRecovery,
   preparePintaDocumentDraft,
   resolvePintaDocumentConflict,
   swapPintaDocumentRecovery,
@@ -255,14 +256,63 @@ test('recusa de versão futura no peek não vira falta de rede e não libera upl
   expect(await f.port.capture()).toBeNull()
 })
 
-test.each([false, true])('outra versão escolhida durante o download não é sobrescrita pelo conflito (primeiro contato: %s)', async (firstContact) => {
-  const file = await document(), cloud = await document(), other = await document(), f = storage()
+test.each([
+  false,
+  true,
+])('outra versão escolhida durante o download não é sobrescrita pelo conflito (primeiro contato: %s)', async (firstContact) => {
+  const file = await document(),
+    cloud = await document(),
+    other = await document(),
+    f = storage()
   const base = await f.port.seed({ rootId: file.root.id, assets: file.assets })
   const r = remote(cloud, async () => {
     await f.port.rememberRecovery(other.json, base.basis)
     return cloud.json
   })
-  await expect(resolvePintaDocumentConflict({ ...deps(f, channel(r)), rootId: file.root.id, save: async () => true }, r, firstContact)).rejects.toThrow('outra janela')
+  await expect(
+    resolvePintaDocumentConflict(
+      { ...deps(f, channel(r)), rootId: file.root.id, save: async () => true },
+      r,
+      firstContact,
+    ),
+  ).rejects.toThrow('outra janela')
   expect(structuredClone((await active(f)).root)).toEqual(file.root)
   expect((await f.port.captureRecovery())?.root).toEqual(other.root)
+})
+
+test('backup histórico migra uma vez por leitura e o caminho novo não escreve no banco antigo', async () => {
+  const file = await document(), f = storage(), old = storage()
+  await f.port.seed({ rootId: file.root.id, assets: file.assets })
+  const asset = createPixelSpriteAsset({ name: 'outra', frameSize: 16 })
+  await old.store.persistAsset(asset)
+  expect(await migrateHistoricalPintaRecovery({ store: f.store }, old.store)).toBe(true)
+  expect((await f.port.captureRecovery())?.root).toEqual(structuredClone(asset))
+  const before = structuredClone(await old.store.listAllAssets())
+  expect(await migrateHistoricalPintaRecovery({ store: f.store }, old.store)).toBe(false)
+  expect(structuredClone(await old.store.listAllAssets())).toEqual(before)
+  expect(structuredClone((await active(f)).root)).toEqual(file.root)
+})
+
+test('migração não apaga outra versão confirmada durante a leitura do banco histórico', async () => {
+  const file = await document(), other = await document(), f = storage()
+  const base = await f.port.seed({ rootId: file.root.id, assets: file.assets })
+  const source = { listAllAssets: async () => {
+    await f.port.rememberRecovery(other.json, base.basis)
+    return [createPixelSpriteAsset({ name: 'histórico', frameSize: 16 })]
+  } }
+  await expect(migrateHistoricalPintaRecovery({ store: f.store }, source)).rejects.toThrow('outra janela')
+  expect((await f.port.captureRecovery())?.root).toEqual(other.root)
+})
+
+test('recuperação histórica ambígua mantém seus desenhos e não escolhe o relógio maior', async () => {
+  const file = await document(), f = storage(), old = storage()
+  await f.port.seed({ rootId: file.root.id, assets: file.assets })
+  const a = createPixelSpriteAsset({ name: 'um', frameSize: 16 }),
+    b = createPixelSpriteAsset({ name: 'dois', frameSize: 16 })
+  b.updatedAt = a.updatedAt + 1000
+  await old.store.persistAssets([a, b])
+  const before = structuredClone(await old.store.listAllAssets())
+  await expect(migrateHistoricalPintaRecovery({ store: f.store }, old.store)).rejects.toThrow('mais de um')
+  expect(structuredClone(await old.store.listAllAssets())).toEqual(before)
+  expect(await f.port.captureRecovery()).toBeNull()
 })

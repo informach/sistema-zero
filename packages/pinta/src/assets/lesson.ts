@@ -101,6 +101,6 @@ export async function writePintaLessonDocument(
   return admitted.ok ? { ok: true, json, document: admitted } : admitted
 }
 
-export { pintaLessonDocumentFingerprint } from './lessonFingerprint'
 /** The same portable gallery file that the free workshop already imports. */
 export { workshopAssetBundleToJson } from '../export/workshopDocument'
+export { pintaLessonDocumentFingerprint } from './lessonFingerprint'
