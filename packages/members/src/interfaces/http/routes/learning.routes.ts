@@ -9,6 +9,7 @@ import { Elysia, t } from 'elysia'
 import type { GalleryDeliveryService } from '../../../application/learning/gallery-delivery.service'
 import type { LearningService } from '../../../application/learning/learning.service'
 import type { LearningImportService } from '../../../application/learning/learning-import.service'
+import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
 import type { ProfilePreferencesService } from '../../../application/profile-preferences/profile-preferences.service'
 import type { AuthorizeAuthoringRuntimeService } from '../../../application/studio/authorize-authoring-runtime.service'
 import type { LessonDraftRepository } from '../../../domain/ports/lesson-draft-repository.port'
@@ -43,7 +44,6 @@ import {
 } from '../lesson-draft.dtos'
 import { galleryDeliveryRoutes } from './gallery-delivery.routes'
 import { pintaLessonDeliveryRoutes } from './pinta-lesson-delivery.routes'
-import type { PintaLessonDeliveryService } from '../../../application/learning/pinta-lesson-delivery.service'
 
 export interface LearningRoutesDeps {
   learning: LearningService

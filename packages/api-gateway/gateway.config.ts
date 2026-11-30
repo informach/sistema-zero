@@ -3131,7 +3131,12 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/members/internal/lessons/:lessonId/blocks/:blockId/pinta-document-commit',
       service: 'members',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['member-shell'] },
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['member-shell'],
+      },
       transforms: membersInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'json-field', field: 'actor.userId' },
       maxBodyBytes: 16384,

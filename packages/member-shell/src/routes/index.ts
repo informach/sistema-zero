@@ -1,4 +1,4 @@
-import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
+import { createPintaLessonReadRoutes } from './pinta-lesson-read'
 import { createHash } from 'node:crypto'
 import { isContentFingerprint } from '@sistemazero/core/creations'
 import { createAvatarFileRoutes } from './avatar-files'
@@ -7,6 +7,7 @@ import { createLearningRoutes } from './learning'
 import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createProfilePreferencesRoutes } from './profile-preferences'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
@@ -1561,23 +1562,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
-  /** GET do MESMO path: o desenho já enviado (retomar num navegador novo). */
-  const pintaSubmissionGet = {
-    GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.getOwnPintaSubmission(lessonId, blockId)
-      return NextResponse.json(body ?? { asset: null }, { status })
-    },
-  }
-
-  /** Desenho da aula contínua anterior (cadeia do Pinta) — 3ª prioridade de seed. */
-  const pintaCarryover = {
-    GET: async (_req: Request, ctx: { params: Promise<{ lessonId: string; blockId: string }> }) => {
-      const { lessonId, blockId } = await ctx.params
-      const { status, body } = await members.getPintaCarryover(lessonId, blockId)
-      return NextResponse.json(body ?? { asset: null }, { status })
-    },
-  }
+  const pintaReads = createPintaLessonReadRoutes(session, members)
+  const pintaSubmissionGet = pintaReads.own
+  const pintaCarryover = pintaReads.chain
 
   /** Os desenhos das vagas de arte do bloco de Estúdio (montados no projeto pelo bloco). */
   const artSlots = {

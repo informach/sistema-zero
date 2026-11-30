@@ -1,5 +1,3 @@
-import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
-import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { randomUUID } from 'node:crypto'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
 import { CheckAccessService } from './application/access/check-access.service'
@@ -89,6 +87,8 @@ import { KidsJourneyQueryService } from './application/kids-journey/kids-journey
 import { KidsProfileAdmissionService } from './application/kids-journey/kids-profile-admission.service'
 import { LearningService } from './application/learning/learning.service'
 import { LearningImportService } from './application/learning/learning-import.service'
+import { PintaLessonDeliveryService } from './application/learning/pinta-lesson-delivery.service'
+import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from './application/learning/section-progression.service'
 import { ListCatalogService } from './application/list-catalog/list-catalog.service'
 import { ListMemberCertificatesService } from './application/list-member-certificates/list-member-certificates.service'
@@ -1409,7 +1409,20 @@ export async function createApplication(env: Env): Promise<Application> {
     liveMedia,
     liveRecording,
     learning: {
-      pintaDelivery: new PintaLessonDeliveryService(courses, checkAccess, progress, sectionProgression, creationsRepo, studioSubmissions, submitStudio, new DrizzleGalleryCopyRepository(db), new PintaLessonSourceService({ storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL, allowLoopbackHttp: env.NODE_ENV !== 'production' })),
+      pintaDelivery: new PintaLessonDeliveryService(
+        courses,
+        checkAccess,
+        progress,
+        sectionProgression,
+        creationsRepo,
+        studioSubmissions,
+        submitStudio,
+        new DrizzleGalleryCopyRepository(db),
+        new PintaLessonSourceService({
+          storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
+          allowLoopbackHttp: env.NODE_ENV !== 'production',
+        }),
+      ),
       gallery: new GalleryDeliveryService(
         courses,
         checkAccess,

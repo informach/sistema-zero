@@ -1,5 +1,3 @@
-import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
-import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
 import { randomUUID } from 'node:crypto'
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import { CheckAccessService } from '../src/application/access/check-access.service'
@@ -71,6 +69,8 @@ import { KidsJourneyProfilesService } from '../src/application/kids-journey/kids
 import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-journey-query.service'
 import { LearningService } from '../src/application/learning/learning.service'
 import { LearningImportService } from '../src/application/learning/learning-import.service'
+import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
+import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from '../src/application/learning/section-progression.service'
 import { ListCatalogService } from '../src/application/list-catalog/list-catalog.service'
 import { ListMemberCertificatesService } from '../src/application/list-member-certificates/list-member-certificates.service'
@@ -543,7 +543,17 @@ export function buildApp(
     }),
     learning: {
       gallery,
-      pintaDelivery: new PintaLessonDeliveryService(courses, checkAccess, progress, sectionProgression, creations, studioSubmissions, submitStudio, galleryCopies, opts.pintaLessonSource ?? new PintaLessonSourceService()),
+      pintaDelivery: new PintaLessonDeliveryService(
+        courses,
+        checkAccess,
+        progress,
+        sectionProgression,
+        creations,
+        studioSubmissions,
+        submitStudio,
+        galleryCopies,
+        opts.pintaLessonSource ?? new PintaLessonSourceService(),
+      ),
       preferences: new ProfilePreferencesService(preferencesRepository, clock),
       learning,
       imports: new LearningImportService(drafts, courses),

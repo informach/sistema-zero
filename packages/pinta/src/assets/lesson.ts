@@ -5,6 +5,8 @@ import { collectAssetBundle } from '../export/assetJson'
 import { MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
 import { readPintaWorkshopBackup, workshopAssetBundleToJson } from '../export/workshopDocument'
 
+export type { PintaWorkshopAsset } from '../core/assetMemory'
+
 export type LessonDocumentIssue = 'invalid' | 'unsupported' | 'too-large' | 'missing-dependency'
 type Refused = { ok: false; reason: LessonDocumentIssue }
 export type PintaLessonDocumentRead =

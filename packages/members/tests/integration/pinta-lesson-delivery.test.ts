@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { creationStorageKey } from '@sistemazero/core/creations'
-import { isPintaLessonDelivery } from '@sistemazero/core/learning'
 import type { PintaLessonDeliveryPlan } from '@sistemazero/core/learning'
+import { isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { pintaAssetToWire } from '@sistemazero/pinta/assets'
 import { writePintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
 import { automapFixture } from '../../../pinta/src/testing/automapFixture'
@@ -15,10 +15,14 @@ import { galleryLesson } from '../fakes/gallery-lesson'
 
 async function fixture() {
   let reader: PintaLessonSourceService | undefined
-  const env = galleryLesson('pinta', { pintaLessonSource: { load: (...args) => {
-    if (!reader) throw Error('Reader not initialized')
-    return reader.load(...args)
-  } } })
+  const env = galleryLesson('pinta', {
+    pintaLessonSource: {
+      load: (...args) => {
+        if (!reader) throw Error('Reader not initialized')
+        return reader.load(...args)
+      },
+    },
+  })
   const block = env.courses.blocks.find((b) => b.id === env.blockId)!
   block.content = { kind: 'pinta', initialAsset: null }
   const { map, sheet, book } = await automapFixture()
@@ -31,7 +35,7 @@ async function fixture() {
   const objects = new Map<string, Uint8Array>(),
     requests: string[] = []
   let beforeRead: (() => void) | undefined
-  let responseBytes = gzipSync(encoded.json)
+  const responseBytes = gzipSync(encoded.json)
   const server = Bun.serve({
     hostname: '127.0.0.1',
     port: 0,
@@ -43,7 +47,10 @@ async function fixture() {
       return bytes ? new Response(Uint8Array.from(bytes)) : new Response(null, { status: 404 })
     },
   })
-  reader = new PintaLessonSourceService({ storageBaseURL: server.url.href, allowLoopbackHttp: true })
+  reader = new PintaLessonSourceService({
+    storageBaseURL: server.url.href,
+    allowLoopbackHttp: true,
+  })
   const service = new PintaLessonDeliveryService(
     env.courses,
     env.checkAccess,
@@ -127,9 +134,7 @@ async function fixture() {
     setBeforeRead(fn: () => void) {
       beforeRead = fn
     },
-    setBytes(bytes: Buffer) {
-      responseBytes = bytes
-    },
+
     close() {
       server.stop(true)
     },
@@ -141,12 +146,18 @@ test('rota HTTP pública prepara; somente o BFF autenticado confirma a cópia pr
   try {
     const response = await f.request(f.path + '/pinta-document-prepare', f.input)
     expect(response.status).toBe(200)
-    const plan = await response.json() as PintaLessonDeliveryPlan
+    const plan = (await response.json()) as PintaLessonDeliveryPlan
     if (plan.completed) throw Error('unexpected completion')
     for (const copy of plan.copies) f.objects.set(copy.destination, f.objects.get(copy.source)!)
-    const body = { actor: f.owner, input: f.input, copyGeneration: plan.copyGeneration,
-      source: { storageKey: plan.snapshot.source.storageKey,
-        url: new URL(plan.snapshot.source.storageKey, 'http://127.0.0.1/').href } }
+    const body = {
+      actor: f.owner,
+      input: f.input,
+      copyGeneration: plan.copyGeneration,
+      source: {
+        storageKey: plan.snapshot.source.storageKey,
+        url: new URL(plan.snapshot.source.storageKey, 'http://127.0.0.1/').href,
+      },
+    }
     const unsigned = await f.request('/internal' + f.path + '/pinta-document-commit', body)
     expect(unsigned.status).toBe(401)
     expect(f.requests).toEqual([])
@@ -154,10 +165,16 @@ test('rota HTTP pública prepara; somente o BFF autenticado confirma a cópia pr
     const copied = await f.copy()
     body.copyGeneration = copied.plan.copyGeneration
     body.source = copied.location
-    const committed = await f.request('/internal' + f.path + '/pinta-document-commit', body, { 'x-consumer-id': 'member-shell' })
+    const committed = await f.request('/internal' + f.path + '/pinta-document-commit', body, {
+      'x-consumer-id': 'member-shell',
+    })
     expect(committed.status).toBe(200)
-    expect((await f.studioSubmissions.getOne(f.owner.userId, f.blockId))?.project).toEqual(copied.plan.snapshot)
-  } finally { f.close() }
+    expect((await f.studioSubmissions.getOne(f.owner.userId, f.blockId))?.project).toEqual(
+      copied.plan.snapshot,
+    )
+  } finally {
+    f.close()
+  }
 })
 
 test('confere bytes nativos completos e guarda só a referência imutável; retry não depende do rascunho atual', async () => {

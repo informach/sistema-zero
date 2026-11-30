@@ -51,4 +51,4 @@ A versão da nuvem é específica do rascunho da aula; não elevar a constante g
 - Dono/perfil/público/bloco errados, modelo privado externo, revisão alterada e aula sem acesso não conseguem ler, substituir ou entregar o arquivo.
 - Criar/abrir, editar, salvar, limpar o contexto local, reabrir, entregar, editar de novo e restaurar a entrega; conferir separadamente o editor do professor e a cadeia.
 
-Estado: investigação e desenho. Ainda não há implementação CT03 nem abertura de conteúdo em produção.
+Estado: base de codec/raiz/editor/transporte e retenção SQL qualificada em 43890a3ba / 46337450756 (95 casos e tipos). Serviço e rotas de entrega completa implementados em 772d3432b, com provas funcionais verdes; a rodada ainda requer correção de formatação e tipos. Produtor nativo em implementação. Autoria, recuperação integral e consumidores ainda pendentes; nada CT03 foi ativado ou publicado em produção.

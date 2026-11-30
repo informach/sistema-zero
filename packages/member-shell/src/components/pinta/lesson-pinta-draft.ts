@@ -1,3 +1,4 @@
+import { type PintaWorkshopAsset, pintaLessonDocumentFingerprint, writePintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
 /**
  * O rascunho do Pinta da aula guardado na conta (10/10/2026). Molde do `lesson-studio-draft.ts`,
  * com a forma do Pinta: o rascunho É o armazenamento do bloco (um banco por bloco + perfil), e o
@@ -21,6 +22,7 @@ import {
   type LessonDraftChannel,
   LessonDraftOutdatedError,
   type LessonDraftRemote,
+  type LessonDraftUpload,
 } from '../../lib/lesson-draft-cloud'
 import { decideLessonDraftSeed } from '../../lib/lesson-draft-seed'
 
@@ -183,10 +185,25 @@ export async function preparePintaLessonDraft(
 
 /** O produtor da subida: relê o banco na hora. */
 export function pintaDraftProducer(
-  deps: Pick<PintaDraftDeps, 'store'>,
+  deps: { store: Pick<import('@sistemazero/pinta/lesson').PintaPersistence<PintaWorkshopAsset>, 'listAllAssets' | 'lessonDocument'>; rootId?: string },
   onFingerprint?: (fingerprint: string | null) => void,
 ) {
-  return async () => {
+  return async (): Promise<LessonDraftUpload> => {
+    if (deps.store.lessonDocument) {
+      const document = await deps.store.lessonDocument.capture()
+      if (!document || !deps.rootId || document.rootId !== deps.rootId)
+        throw new Error('O desenho aberto mudou. Abra a aula de novo antes de guardar na conta.')
+      const encoded = await writePintaLessonDocument(document.root, document.assets)
+      if (!encoded.ok) throw new Error('Não consegui conferir o desenho e todas as suas peças.')
+      const fingerprint = await pintaLessonDocumentFingerprint(document)
+      if (!fingerprint) throw new Error('Não consegui confirmar o conteúdo do desenho.')
+      const current = await deps.store.lessonDocument.capture()
+      if (current?.rootId !== deps.rootId)
+        throw new Error('O desenho aberto mudou durante a gravação. Abra a aula de novo.')
+      onFingerprint?.(fingerprint)
+      return { documentJson: encoded.json, name: document.root.name, kind: document.root.kind,
+        updatedAt: Math.max(...document.assets.map((asset) => asset.updatedAt)), fingerprint, formatVersion: 8 }
+    }
     const assets = await deps.store.listAllAssets()
     const asset = [...assets].sort((a, b) => b.updatedAt - a.updatedAt)[0]
     if (!asset) throw new Error('Não foi possível ler o desenho salvo')
