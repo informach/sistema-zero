@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-30T00:09:02.459Z",
+  "state": "STATIC_FILES_PUBLISHED_NOT_ACTIVATED",
+  "files": [
+    {
+      "id": "jogo-e",
+      "name": "Terra das Seis Regiões",
+      "sha256": "df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6",
+      "bytes": 20020616,
+      "path": "jogo-e/df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6.json",
+      "exists": true,
+      "publicExists": true,
+      "state": "PUBLIC_BYTES_VERIFIED",
+      "publicVerifiedAfterGallery": true
+    },
+    {
+      "id": "mundo-2km",
+      "name": "Mundo das Dezesseis Regiões",
+      "sha256": "61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c",
+      "bytes": 13743099,
+      "path": "mundo-2km/61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c.json",
+      "exists": false,
+      "publicExists": false,
+      "state": "PUBLIC_BYTES_VERIFIED"
+    },
+    {
+      "id": "medida-mundos",
+      "name": "Medida do mundo",
+      "sha256": "fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88",
+      "bytes": 13745468,
+      "path": "medida-mundos/fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88.json",
+      "exists": false,
+      "publicExists": false,
+      "state": "PUBLIC_BYTES_VERIFIED"
+    }
+  ],
+  "deploymentsChanged": false,
+  "variablesChanged": false,
+  "source": "5e3949cf0e2658faadcb9f398fda873560e82f85",
+  "mode": "publish",
+  "target": {
+    "version": 1,
+    "project": "415d5a1c-5f75-432c-8445-b395d0977ce3",
+    "environment": "19c212a5-85c0-493c-9630-a7a0569e8412",
+    "service": "9df1b493-4cea-4b36-bec8-7299f054c17d",
+    "bucket": "comunidade-sistema-zero",
+    "publicOrigin": "https://cdn.sistemazero.com.br",
+    "sourceOrigin": "https://pub-02366636d03f4612aae5881ac9c585d8.r2.dev",
+    "artifactRun": 46320666839,
+    "artifactId": 15334062721,
+    "artifactSource": "c8b46c39bd8ccd644a499f3219acabd7f382d4d7"
+  },
+  "preparedRun": 46325381163,
+  "phase": "PUBLICATION_OR_READINESS",
+  "galleryProofs": [
+    {
+      "id": "jogo-e",
+      "sourceHash": "df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6",
+      "assetsHash": "59113c6ff5bb05df77b982ff1b247def00f29e153069d85a9818c1d674e189f3",
+      "drawCalls": 1280,
+      "sampledColors": 251,
+      "browser": "159.0.8154.6",
+      "errors": [],
+      "loader": "carregarArquivoDoExemplo",
+      "constructor": "buildProjectFromKitEntry",
+      "reopening": "gravarDocumentosDoMotor/prepareEditableStudioProject",
+      "performanceQualifiedHere": false,
+      "physicalDevice": false
+    },
+    {
+      "id": "mundo-2km",
+      "sourceHash": "61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c",
+      "assetsHash": "8a41b0ec460c4063da840274c29184ad8f2a5b0686012e30b6fa6a6c92afc079",
+      "drawCalls": 2172,
+      "sampledColors": 263,
+      "browser": "159.0.8154.6",
+      "errors": [],
+      "loader": "carregarArquivoDoExemplo",
+      "constructor": "buildProjectFromKitEntry",
+      "reopening": "gravarDocumentosDoMotor/prepareEditableStudioProject",
+      "performanceQualifiedHere": false,
+      "physicalDevice": false
+    }
+  ]
+}

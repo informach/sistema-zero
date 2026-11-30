@@ -134,7 +134,7 @@ Sequência restante: concluir a promoção CT01/CT02; verificar o recibo dos obj
 
 ### CT03 — integração regional na aula
 
-Ainda sem código novo. A conferência identificou quatro bordas que precisam acompanhar o editor: rascunho local/conta e raiz com dependências; desenho inicial na autoria; entrega ao professor; restauração/cadeia. SubmitStudioProjectService e canonicalizeBlockContent usam pintaAssetFromWire/pintaAssetToWire, a régua antiga de mapa e JSON limitado; studio-submission-restore também relê essa forma. O transporte de rascunhos já tem reserva → PUT direto no R2 → commit, mas o produtor envia um asset isolado. Não resolver apenas removendo a guarda, aumentando tetos ou escolhendo a raiz pela data das dependências.
+A primeira tarefa de leitura/codec já tem código novo, ainda sem integração do host. A conferência identificou quatro bordas que precisam acompanhar o editor: rascunho local/conta e raiz com dependências; desenho inicial na autoria; entrega ao professor; restauração/cadeia. SubmitStudioProjectService e canonicalizeBlockContent usam pintaAssetFromWire/pintaAssetToWire, a régua antiga de mapa e JSON limitado; studio-submission-restore também relê essa forma. O transporte de rascunhos já tem reserva → PUT direto no R2 → commit, mas o produtor envia um asset isolado. Não resolver apenas removendo a guarda, aumentando tetos ou escolhendo a raiz pela data das dependências.
 
 ### Evidências intermediárias preservadas
 
@@ -148,3 +148,23 @@ Ainda sem código novo. A conferência identificou quatro bordas que precisam ac
 | SQL diagnóstico 46321227444 | Timeout isolado reproduzido em espera de sincronização de arquivos; suíte e IPv4 passaram. Controle tmpfs aprovado na rodada 46321550138. |
 
 Conteúdo/LG03 e Arquipélago/LG10 continuam adiados. Toda carga pesada fica no GitHub; as abas originais do Pinta permanecem preservadas.
+
+### Atualização operacional — 29/11, 23:49 UTC
+
+A publicação estática 46324942010 parou após gravar e conferir o hash do primeiro objeto (jogo-e); os outros dois permaneceram ausentes. A checagem de CDN após a galeria usou o fetch substituído pelo DOM e recebeu NetworkError. A fonte operacional 04aee231f preserva o HTTP nativo e acrescenta uma leitura real de CDN após a galeria na preparação, sem escritas. É necessário obter essa preparação verde antes de emitir outro pedido publish; não repetir a publicação anterior. Nenhuma origem, variável ou implantação foi alterada.
+
+Na CT05, a rodada dirigida 46324923662 passou pelos testes funcionais, mas a checagem com escrita acrescentada ao script produziu ajuste de formatação. Aguardar o patch pequeno do runner, aplicá-lo e executar nova qualificação/CI; não considerar a fonte 1c03de3d7 aprovada. O CI da primeira onda permanece com 12/13 grupos verdes, aguardando a conclusão de Studio/tipos no grupo ci.
+
+### Arquivos estáticos publicados — 30/11, 00:10 UTC (29/11 em São Paulo)
+
+A preparação 46325381163 confirmou o objeto existente, seus bytes no CDN e a leitura HTTP após instalar o DOM. O pedido publish vinculado a essa fonte passou na rodada [46326984038](https://github.com/informach/sistema-zero/actions/runs/46326984038), fonte 5e3949cf0: os três objetos imutáveis foram lidos e conferidos por tamanho e SHA256 no armazenamento e no CDN normal. O primeiro foi reaproveitado, sem sobrescrita. [Recibo](../qa/ct04/recibos/2026-11-29-static-files-5e3949cf0.json).
+
+Estado: STATIC_FILES_PUBLISHED_NOT_ACTIVATED. A origem continua ausente nos dois apps e nenhum deployment ou variável mudou. CT04/CT05 só encerram após a promoção dos apps e o aceite de autorização. O arquivo antigo do medidor não foi publicado; a candidata usa somente fe7d6802.
+
+A fonte CT05 a5fa02017 aplica o patch exato de formatação do runner, sem mudança funcional. Qualificação dirigida 46326979199, CI completo 46326985203 e plano 46326985116 são as rodadas vigentes dessa candidata. A primeira onda segue em 90a6aae9f, com 12/13 grupos verdes e checagem final de tipos em andamento.
+
+### CT03 — base de leitura qualificada
+
+Fonte feec812df, branch feature/ct03-pinta-aulas-20261129: entrada pura @sistemazero/pinta/assets/lesson com envelope de raiz explícita, usando os codecs nativos existentes. Qualificação [46328571394](https://github.com/informach/sistema-zero/actions/runs/46328571394): 11 testes, tipos e Biome aprovados. As provas incluem regiões/regras, projeções congeladas, raiz com dependência mais recente, versões futuras, arquivo cortado, duplicatas, dependência ausente, fechamento e grafo sem React/estado. O limite nativo continua 32 MiB, com cabeçalho próprio limitado a 1024 bytes.
+
+[Desenho da integração](2026-11-29-ct03-pinta-aulas-design.md) e [primeira tarefa](2026-11-29-ct03-documento-implementation.md). A tarefa seguinte é a raiz e a substituição transacionais do bloco, com bases observadas e preservação de conflitos. Este codec sozinho não conclui CT03 e não habilita formatos, conteúdo ou escrita de conta.
