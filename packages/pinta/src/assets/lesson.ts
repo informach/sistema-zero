@@ -34,7 +34,9 @@ export async function readPintaLessonDocument(json: string): Promise<PintaLesson
     const envelope: unknown = JSON.parse(json)
     if (!record(envelope) || envelope.format !== 'pinta-lesson') return refuse('invalid')
     if (envelope.version !== 1)
-      return refuse(typeof envelope.version === 'number' && envelope.version > 1 ? 'unsupported' : 'invalid')
+      return refuse(
+        typeof envelope.version === 'number' && envelope.version > 1 ? 'unsupported' : 'invalid',
+      )
     if (
       Object.keys(envelope).length !== 4 ||
       !validRootId(envelope.rootId) ||
@@ -44,14 +46,17 @@ export async function readPintaLessonDocument(json: string): Promise<PintaLesson
     const gallery = envelope.gallery
     if (gallery.format !== 'pinta-gallery' || !Array.isArray(gallery.assets))
       return refuse('invalid')
-    if (typeof gallery.version !== 'number' || !Number.isInteger(gallery.version) || gallery.version < 1)
+    if (
+      typeof gallery.version !== 'number' ||
+      !Number.isInteger(gallery.version) ||
+      gallery.version < 1
+    )
       return refuse('invalid')
     if (gallery.version > 9) return refuse('unsupported')
     // Reject duplicate IDs before a compatible importer can rename or coalesce them.
     const ids = new Set<string>()
     for (const item of gallery.assets) {
-      if (!record(item) || typeof item.id !== 'string' || ids.has(item.id))
-        return refuse('invalid')
+      if (!record(item) || typeof item.id !== 'string' || ids.has(item.id)) return refuse('invalid')
       ids.add(item.id)
     }
     const native = JSON.stringify(gallery)

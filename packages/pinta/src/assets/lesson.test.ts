@@ -1,16 +1,16 @@
 import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
-import { automapFixture } from '../testing/automapFixture'
-import { prepareMapRegions } from '../tiles/regionMap'
 import { readPintaWorkshopBackup } from '../export/workshopDocument'
 import { decodeWorkshopProjectedMap } from '../export/workshopProjection'
-import { pintaAssetFromWire } from './wire'
+import { automapFixture } from '../testing/automapFixture'
+import { prepareMapRegions } from '../tiles/regionMap'
 import {
   MAX_PINTA_LESSON_DOCUMENT_BYTES,
   readPintaLessonDocument,
   writePintaLessonDocument,
 } from './lesson'
+import { pintaAssetFromWire } from './wire'
 
 async function regionalLesson() {
   const { map, sheet, book } = await automapFixture()
@@ -41,13 +41,15 @@ test('o documento regional com regras conserva raiz e folha pelo codec nativo', 
   const again = await writePintaLessonDocument(reopened.root, reopened.assets)
   expect(again.ok).toBe(true)
   if (!again.ok) throw Error(again.reason)
-  expect((await readPintaLessonDocument(again.json))).toEqual(reopened)
+  expect(await readPintaLessonDocument(again.json)).toEqual(reopened)
 })
 
 test('projeções congeladas e seus livros reabrem com todos os dados', async () => {
-  const bookGallery = await readPintaWorkshopBackup(gunzipSync(
-    readFileSync(new URL('../export/__fixtures__/pinta-nativo-9-livro.json.gz', import.meta.url)),
-  ).toString('utf8'))
+  const bookGallery = await readPintaWorkshopBackup(
+    gunzipSync(
+      readFileSync(new URL('../export/__fixtures__/pinta-nativo-9-livro.json.gz', import.meta.url)),
+    ).toString('utf8'),
+  )
   const sheet = bookGallery.assets[0]
   if (!sheet) throw Error('Fixture sem folha')
   for (const name of ['pinta-nativo-9-projecao.json.gz', 'pinta-nativo-9-projecao-livro.json.gz']) {
@@ -72,8 +74,20 @@ test('raiz ausente, IDs duplicados e dependência retirada recusam o pacote inte
   const envelope = JSON.parse(json)
   for (const broken of [
     { ...envelope, rootId: 'raiz-ausente' },
-    { ...envelope, gallery: { ...envelope.gallery, assets: [...envelope.gallery.assets, envelope.gallery.assets[0]] } },
-    { ...envelope, gallery: { ...envelope.gallery, assets: envelope.gallery.assets.filter((item: { id: string }) => item.id !== dependency.id) } },
+    {
+      ...envelope,
+      gallery: {
+        ...envelope.gallery,
+        assets: [...envelope.gallery.assets, envelope.gallery.assets[0]],
+      },
+    },
+    {
+      ...envelope,
+      gallery: {
+        ...envelope.gallery,
+        assets: envelope.gallery.assets.filter((item: { id: string }) => item.id !== dependency.id),
+      },
+    },
   ]) {
     const result = await readPintaLessonDocument(JSON.stringify(broken))
     expect(result.ok).toBe(false)
@@ -89,20 +103,33 @@ test('desenhos fora do fechamento e catálogo ambíguo não entram no documento 
   if (!written.ok) throw Error(written.reason)
   const reopened = await readPintaLessonDocument(written.json)
   expect(reopened.ok && reopened.assets.some((asset) => asset.id === other.sheet.id)).toBe(false)
-  expect(await writePintaLessonDocument(root, [dependency, dependency])).toEqual({ ok: false, reason: 'invalid' })
+  expect(await writePintaLessonDocument(root, [dependency, dependency])).toEqual({
+    ok: false,
+    reason: 'invalid',
+  })
   const envelope = JSON.parse(json)
   const extraDocument = await writePintaLessonDocument(other.sheet, [])
   if (!extraDocument.ok) throw Error(extraDocument.reason)
   const extra = JSON.parse(extraDocument.json)
   envelope.gallery.assets.push(extra.gallery.assets[0])
-  expect(await readPintaLessonDocument(JSON.stringify(envelope))).toEqual({ ok: false, reason: 'invalid' })
+  expect(await readPintaLessonDocument(JSON.stringify(envelope))).toEqual({
+    ok: false,
+    reason: 'invalid',
+  })
 })
 
 test('versões futuras, campos desconhecidos e dados cortados não são normalizados', async () => {
   const { json } = await regionalLesson()
   const envelope = JSON.parse(json)
-  expect(await readPintaLessonDocument(JSON.stringify({ ...envelope, version: 2 }))).toEqual({ ok: false, reason: 'unsupported' })
-  expect(await readPintaLessonDocument(JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 10 } }))).toEqual({ ok: false, reason: 'unsupported' })
+  expect(await readPintaLessonDocument(JSON.stringify({ ...envelope, version: 2 }))).toEqual({
+    ok: false,
+    reason: 'unsupported',
+  })
+  expect(
+    await readPintaLessonDocument(
+      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 10 } }),
+    ),
+  ).toEqual({ ok: false, reason: 'unsupported' })
   for (const input of [
     JSON.stringify({ ...envelope, extra: true }),
     JSON.stringify({ ...envelope, rootId: '' }),
