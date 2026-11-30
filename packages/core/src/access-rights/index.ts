@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { InstantSchema, PolicyVersionSchema, VersionSchema } from '../contracts'
+import { VerifiedActorSchema } from '../family-identity'
 import { IdentityUuidSchema } from '../identity'
 
 export const ACCESS_ACTIONS = [
@@ -16,6 +17,24 @@ export const ACCESS_ACTIONS = [
 ] as const
 export const AccessActionSchema = z.enum(ACCESS_ACTIONS)
 export type AccessAction = z.infer<typeof AccessActionSchema>
+
+/** Resposta atual do Auth para uma ação; nunca aceitar como prova vinda do navegador. */
+export const AccessIdentityScopeSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    admission: z.enum(['pending', 'ready']),
+    actorAllowed: z.boolean(),
+    authorizationVersion: VersionSchema,
+    validUntil: InstantSchema,
+  })
+  .readonly()
+export type AccessIdentityScope = z.infer<typeof AccessIdentityScopeSchema>
+export const AccessIdentityRequestSchema = z.strictObject({
+  actor: VerifiedActorSchema,
+  profileId: IdentityUuidSchema,
+  action: AccessActionSchema,
+})
+export type AccessIdentityRequest = z.infer<typeof AccessIdentityRequestSchema>
 
 /** Identidade do trabalho próprio registrada pelo servidor; não é licença do editor inteiro. */
 export const CreatedWorkRefSchema = z.strictObject({

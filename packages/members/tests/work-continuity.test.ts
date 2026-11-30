@@ -186,6 +186,7 @@ describe('continuidade restrita do trabalho próprio por 30/90 dias', () => {
     const base = command()
     const [continued] = buildWorkContinuity(base, now)
     if (!continued || continued.endsAt === null) throw new Error('Grant de edição ausente.')
+    const continuedUntil = continued.endsAt
     expect(() =>
       buildWorkContinuity(
         {
@@ -197,10 +198,10 @@ describe('continuidade restrita do trabalho próprio por 30/90 dias', () => {
             sourceGrantId: continued.id,
             licensedResource: continued.resource,
             coveredFrom: endedAt,
-            coveredUntil: continued.endsAt,
+            coveredUntil: continuedUntil,
           },
         },
-        new Date(continued.endsAt),
+        new Date(continuedUntil),
       ),
     ).toThrow()
     expect(() =>

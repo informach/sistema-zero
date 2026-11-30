@@ -182,11 +182,49 @@
           "regressionRed": "9pass/3fail",
           "regressionGreen": "12pass/0fail/34asserts",
           "scope": "Continuidade de tentativa, execução e resposta não atravessa para outro registro."
+        },
+        {
+          "kind": "postgresql_access_rights",
+          "path": "packages/members/tests/db/access-rights.repository.test.ts",
+          "passed": 12,
+          "failed": 0,
+          "assertions": 47,
+          "scope": "Migrations181/182 reais e idempotentes; fontes/revisões terminais, concorrência da última vaga, encerramento/reentrada e redução de capacidade; auditoria da decisão."
+        },
+        {
+          "kind": "current_identity_action_scope",
+          "path": "packages/auth/tests/db/family-identity.test.ts",
+          "passed": 39,
+          "failed": 0,
+          "assertions": 173,
+          "scope": "Quatro cenários novos da ponte Auth, junto às35 provas anteriores. Sessão, permissão por ação, aprendiz/aparelho, custódia e API interna."
+        },
+        {
+          "kind": "focused_members_service_domain",
+          "command": "bun test tests/access-decision-service.test.ts tests/access-rights-decision.test.ts tests/work-continuity.test.ts",
+          "cwd": "packages/members",
+          "passed": 34,
+          "failed": 0,
+          "assertions": 122
+        },
+        {
+          "kind": "independent_persistence_review",
+          "findings": 2,
+          "corrected": 2,
+          "regressionRed": "0pass/2fail",
+          "regressionGreen": "12pass/0fail/47asserts",
+          "scope": "Capacidade NULL e revogação com evento anterior à alocação concorrente."
+        },
+        {
+          "kind": "independent_identity_scope_review",
+          "findings": 0,
+          "scope": "Revalidação por ação Auth→Members; sem registro público/cutover."
         }
       ],
       "limitations": [
-        "Persistência, consultas a autoridades atuais, integração com guards e comparação em sombra pendentes.",
-        "Recibos de cobertura e worker de continuidade ainda não operacionais."
+        "Ligação de DI/rotas, política parental/pedagógica e comparação em sombra antes do cutover ainda pendentes.",
+        "Recibos persistidos de cobertura, integração com donos do conteúdo e worker de continuidade ainda não operacionais.",
+        "Comandos de fonte/alocação ainda internos ao repository; nenhum endpoint público permite autoatribuir licença."
       ]
     },
     {
@@ -544,5 +582,6 @@
       "packages": 14
     },
     "qualification": "Suplementos SQL e tipos; CI global desta revisão continua separado."
-  }
+  },
+  "updatedAt": "2026-11-30T03:03:16.243699+00:00"
 }

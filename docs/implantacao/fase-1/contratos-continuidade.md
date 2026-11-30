@@ -11,4 +11,10 @@ Encerramento comercial comprovado pode emitir concessões de edição/execução
 
 IDs estáveis do recibo e das concessões são necessários à retomada: atraso ou repetição do worker não aumenta a vigência. A autoridade atual de identidade, admissão e controles parentais continua obrigatória em cada operação. Fonte desconhecida é recusada; indisponibilidade ou versão divergente mantém motivo temporário, permitindo regularização sem simular perda definitiva de um direito.
 
-Os schemas e algoritmos estão cobertos por testes focados. Persistência dos recibos/concessões, auditoria, worker, resolução de conteúdo e ligação aos guards ainda são parte aberta de P1-03. Este adendo não declara o prazo de continuidade operacional.
+Os schemas e algoritmos estão cobertos por testes focados. Persistência dos recibos, emissão efetiva/auditada da continuidade, worker, resolução de conteúdo e ligação aos guards ainda são parte aberta de P1-03. Este adendo não declara o prazo de continuidade operacional.
+
+## Ponte de identidade atual por ação
+
+`AccessIdentityRequest` e `AccessIdentityScope` são contratos de runtime de Core para a consulta Members→Auth. A requisição interna seleciona ator, perfil e ação. Auth revalida a sessão persistida; `actorId` identifica a conta emissora da sessão, e `effectiveProfileId` identifica a criança. Nenhum papel, família ou versão declarados substituem a consulta atual da relação. A resposta tem validade máxima de dois segundos, limitada também pelas provas que expiram antes; cada operação solicita nova decisão.
+
+O adulto que acompanha progresso pode ler, mas não editar por consequência dessa permissão. O aprendiz precisa da autorização atual do aparelho e do seu perfil; não assume gestão ou mediação. Custódia em recuperação e sessão de suporte declarada não autorizam este fluxo. O consumidor trata erro, versão incompatível e resposta fora do perfil como indisponibilidade. A implementação da factory HTTP está testada; seu registro na aplicação e a troca dos guards continuam pendentes.

@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Fase 1: identidade atual por ação (30/11/2026, em integração)
+
+`ReadAccessIdentityService` e `DrizzleAccessIdentityRepository` revalidam conta emissora,
+SID, contexto Kids, custódia e permissão da ação. `actorId` é a conta emissora; o perfil
+é `effectiveProfileId`. Leitura/exportação do adulto exige `read_progress`; comunicação,
+`communicate`; edição/organização, `organize_activities`. O aprendiz usa aparelho/grant
+atuais e não pode assumir `manage`/`mediate`. Custódia explícita nunca volta ao fallback
+por `account_user_id`; suporte declarado não comprova autorização.
+
+A factory `/auth/internal/access-identity` exige token configurado inclusive em dev e
+recusa headers de usuário. A resposta tem lease máximo de dois segundos e não é token
+bearer. A factory está testada por HTTP + PostgreSQL, mas ainda sem registro no servidor
+principal: integração completa de P1-02/03, exclusão e troca dos guards continuam abertas.
+Não ligar as rotas públicas de família antes dessas dependências.
+
 ## Fundação familiar da fase 1 (em implementação)
 
 - Migração `0031_illegal_matthew_murdock` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.

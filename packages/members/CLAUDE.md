@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/members
 
+## Fase 1: concessões positivas em sombra (30/11/2026, em integração)
+
+P1-03 acrescenta `access_grant_sources`, `access_grants`, `profile_allocations`,
+`access_rights_operations` e `access_decision_audit` (migrations geradas 181/182).
+`DrizzleAccessRightsRepository` recebe somente comandos internos já autorizados pelo
+caso de uso. Ordem das travas: operação, depois fonte. Revisão substitui o conjunto
+explícito completo, inclusive direitos restantes do período; não presume renovação.
+Grant antigo e alocação encerrada têm IDs terminais. Mesma operação/payload repete o
+recibo; payload diferente conflita. Família financeira não concede acesso sem alocação.
+Capacidade é serializada por fonte; redução não expulsa perfis silenciosamente.
+
+Revogação encerra todos os grants e alocações na mesma transação. Se o evento antecede
+uma alocação concorrente, esta termina com intervalo vazio no seu início; o instante
+original permanece na fonte. Esse intervalo vazio não comprova cobertura para 30/90 dias.
+O CHECK de capacidade familiar/institucional exige valor não nulo explicitamente.
+
+`AccessDecisionService` consulta identidade por ação no Auth, política parental/pedagógica
+e evidência atual; registra a decisão. Indisponibilidade não vira falta de plano nem
+autorização pelo SKU. Auditoria indisponível impede resposta autorizadora. Sem registro
+público/DI nem cutover ainda: `familyTier` continua em uso até resolver conteúdo,
+política, migração/comparação em sombra e a integração dos guards. A continuidade pura
+30/90 ainda depende de recibos persistidos, dono do conteúdo e worker.
+
 ## O posto guardado e a linha do tempo das evidências (29/11/2026, Famílias e Escolas, lote 19)
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e

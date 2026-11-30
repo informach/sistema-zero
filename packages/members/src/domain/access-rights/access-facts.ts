@@ -2,6 +2,7 @@ import {
   ACCESS_ACTIONS,
   AccessActionSchema,
   AccessGrantSchema,
+  AccessIdentityScopeSchema,
   GrantSourceSchema,
   ResourceRefSchema,
 } from '@sistemazero/core/access-rights'
@@ -18,15 +19,7 @@ export const AccessSelectionSchema = z
   .readonly()
 export type AccessSelection = z.infer<typeof AccessSelectionSchema>
 
-export const AccessIdentityScopeSchema = z
-  .strictObject({
-    profileId: IdentityUuidSchema,
-    admission: z.enum(['pending', 'ready']),
-    actorAllowed: z.boolean(),
-    authorizationVersion: VersionSchema,
-    validUntil: InstantSchema,
-  })
-  .readonly()
+export { AccessIdentityScopeSchema }
 export type AccessIdentityScope = z.infer<typeof AccessIdentityScopeSchema>
 
 export const GrantAllocationSchema = z

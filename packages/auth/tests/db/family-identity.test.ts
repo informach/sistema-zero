@@ -16,9 +16,11 @@ import postgres from 'postgres'
 import { z } from 'zod'
 import { GuardianService } from '../../src/application/guardians/guardian.service'
 import { GuardianInvitationService } from '../../src/application/guardians/guardian-invitation.service'
+import { ReadAccessIdentityService } from '../../src/application/internal/read-access-identity.service'
 import { GuardianVersionConflictError } from '../../src/domain/family/family.errors'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
+import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
 import {
   createDbConnection,
   type DbConnection,
@@ -42,6 +44,7 @@ import {
 import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
+import { accessIdentityRoutes } from '../../src/interfaces/http/routes/access-identity.routes'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
 
 const configuredUrl = process.env.FAMILY_IDENTITY_TEST_DATABASE_URL
@@ -1499,5 +1502,142 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true),
     ).not.toBeNull()
+  })
+
+  function accessIdentityService() {
+    return new ReadAccessIdentityService(
+      new DrizzleAccessIdentityRepository(
+        current().db,
+        new DrizzleStudyAccessRepository(current().db),
+      ),
+      () => now,
+    )
+  }
+
+  test('escopo de acesso revalida a permissão da ação sem transformar acompanhamento em edição', async () => {
+    const home = await household()
+    const other = await companion(home.profileId, ['read_progress'])
+    const { sessionId } = await parentSession(other.userId)
+    const parent = { ...actor(other.userId), sessionId }
+    const sut = accessIdentityService()
+    expect(
+      await sut.execute({ actor: parent, profileId: home.profileId, action: 'read' }),
+    ).toMatchObject({ actorAllowed: true, admission: 'ready' })
+    expect(
+      await sut.execute({ actor: parent, profileId: home.profileId, action: 'edit' }),
+    ).toMatchObject({ actorAllowed: false })
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      guardianUserId: other.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    expect(
+      await sut.execute({ actor: parent, profileId: home.profileId, action: 'read' }),
+    ).toMatchObject({ actorAllowed: false })
+  })
+
+  test('escopo não aceita SID alheio, suporte declarado, comprador sem guarda ou custódia em recuperação', async () => {
+    const home = await household()
+    const { sessionId } = await parentSession(home.principalId)
+    const parent = { ...actor(home.principalId), sessionId }
+    const sut = accessIdentityService()
+    const request = { actor: parent, profileId: home.profileId, action: 'edit' } as const
+    expect(await sut.execute(request)).toMatchObject({
+      actorAllowed: true,
+      validUntil: new Date(now.getTime() + 2_000).toISOString(),
+    })
+    expect(
+      await sut.execute({ ...request, actor: { ...parent, actorId: await newUser() } }),
+    ).toMatchObject({ actorAllowed: false })
+    expect(
+      await sut.execute({ ...request, actor: { ...parent, supportCaseId: randomUUID() } }),
+    ).toMatchObject({ actorAllowed: false })
+    const payer = await newUser()
+    const payerSession = await parentSession(payer)
+    expect(
+      await sut.execute({
+        ...request,
+        actor: { ...actor(payer), sessionId: payerSession.sessionId },
+      }),
+    ).toMatchObject({ actorAllowed: false })
+    await current()
+      .db.update(profiles)
+      .set({ custodyKind: 'recovery_pending', familyId: null, recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, home.profileId))
+    expect(await sut.execute(request)).toMatchObject({ actorAllowed: false })
+  })
+
+  test('escopo do aprendiz confere sessão/aparelho atuais e não atravessa para um irmão', async () => {
+    const home = await household()
+    const other = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const opened = await openStudySession(other.userId, home.profileId)
+    const learner: VerifiedActor = {
+      ...actor(other.userId),
+      kind: 'learner',
+      sessionId: opened.claim.sessionId,
+      effectiveProfileId: home.profileId,
+    }
+    const sut = accessIdentityService()
+    expect(
+      await sut.execute({ actor: learner, profileId: home.profileId, action: 'edit' }),
+    ).toMatchObject({ actorAllowed: true })
+    expect(
+      await sut.execute({ actor: learner, profileId: home.profileId, action: 'manage' }),
+    ).toMatchObject({ actorAllowed: false })
+    expect(
+      await sut.execute({
+        actor: learner,
+        profileId: await legacyProfile(home.principalId),
+        action: 'read',
+      }),
+    ).toMatchObject({ actorAllowed: false })
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      guardianUserId: other.userId,
+      profileId: home.profileId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    expect(
+      await sut.execute({ actor: learner, profileId: home.profileId, action: 'edit' }),
+    ).toMatchObject({ actorAllowed: false })
+  })
+
+  test('API interna de escopo exige token mesmo em dev e revalida o ator recebido', async () => {
+    const home = await household()
+    const { sessionId } = await parentSession(home.principalId)
+    const token = 'access-scope-sql-test-token'
+    const logger = createLogger({ level: 'error' })
+    const app = new Elysia()
+      .onError({ as: 'global' }, ({ code, error, set }) => {
+        const result = buildErrorResponse({ code, error, logger })
+        set.status = result.status
+        return result.body
+      })
+      .use(accessIdentityRoutes({ service: accessIdentityService(), internalToken: token }))
+    const body = JSON.stringify({
+      actor: { ...actor(home.principalId), sessionId },
+      profileId: home.profileId,
+      action: 'edit',
+    })
+    const request = (headers: Record<string, string> = {}) =>
+      new Request('http://test/auth/internal/access-identity', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body,
+      })
+    expect((await app.handle(request())).status).toBe(401)
+    expect(
+      (await app.handle(request({ 'x-internal-token': token, 'x-auth-user-id': home.principalId })))
+        .status,
+    ).toBe(401)
+    const response = await app.handle(request({ 'x-internal-token': token }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(await response.json()).toMatchObject({ actorAllowed: true })
   })
 })

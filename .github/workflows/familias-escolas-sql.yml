@@ -73,6 +73,8 @@ jobs:
           databases: sz_aulas_qa_ci studio_pro_review studio_test_zappy_135
           command: bun test tests/db
           database_env:
+            ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+            ACCESS_RIGHTS_TEST_REQUIRED: '1'
             TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
             PENSA_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/pensa_ci
             LEARNING_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sz_aulas_qa_ci

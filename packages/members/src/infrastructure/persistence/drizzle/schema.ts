@@ -1,3 +1,4 @@
+import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
@@ -4037,7 +4038,151 @@ export const cenarioPerfisPublicados = members.table(
   ],
 )
 
+// P1: concessões positivas em sombra. Nenhuma FK para o schema Auth.
+export const accessGrantSources = members.table(
+  'access_grant_sources',
+  {
+    kind: text('kind').notNull(),
+    id: uuid('id').notNull(),
+    version: integer('version').notNull(),
+    state: text('state').notNull(),
+    beneficiaryKind: text('beneficiary_kind').notNull(),
+    beneficiaryId: uuid('beneficiary_id').notNull(),
+    profileCapacity: integer('profile_capacity'),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.kind, t.id] }),
+    unique('access_sources_owner_uq').on(t.kind, t.id, t.beneficiaryKind, t.beneficiaryId),
+    check('access_sources_version_check', sql`${t.version} > 0`),
+    check(
+      'access_sources_kind_check',
+      sql`${t.kind} in ('purchase', 'scholarship', 'manual', 'legacy', 'work_continuity', 'institution_contract', 'institution_link')`,
+    ),
+    check('access_sources_state_check', sql`${t.state} in ('confirmed', 'revoked')`),
+    check(
+      'access_sources_capacity_check',
+      sql`(${t.beneficiaryKind} = 'profile' and ${t.profileCapacity} is null) or (${t.beneficiaryKind} in ('family', 'institution') and ${t.profileCapacity} is not null and ${t.profileCapacity} between 1 and 100000)`,
+    ),
+    index('access_sources_beneficiary_idx').on(t.beneficiaryKind, t.beneficiaryId),
+  ],
+)
+
+export const accessGrants = members.table(
+  'access_grants',
+  {
+    id: uuid('id').primaryKey(),
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    sourceVersion: integer('source_version').notNull(),
+    beneficiaryKind: text('beneficiary_kind').notNull(),
+    beneficiaryId: uuid('beneficiary_id').notNull(),
+    resource: jsonb('resource').$type<ResourceRef>().notNull(),
+    actions: jsonb('actions').$type<readonly AccessAction[]>().notNull(),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }),
+    policyVersion: text('policy_version').notNull(),
+    status: text('status').notNull(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId, t.beneficiaryKind, t.beneficiaryId],
+      foreignColumns: [
+        accessGrantSources.kind,
+        accessGrantSources.id,
+        accessGrantSources.beneficiaryKind,
+        accessGrantSources.beneficiaryId,
+      ],
+      name: 'access_grants_source_owner_fk',
+    }),
+    check('access_grants_version_check', sql`${t.sourceVersion} > 0`),
+    check('access_grants_state_check', sql`${t.status} in ('active', 'revoked')`),
+    check('access_grants_interval_check', sql`${t.endsAt} is null or ${t.endsAt} > ${t.startsAt}`),
+    check(
+      'access_grants_actions_check',
+      sql`jsonb_typeof(${t.actions}) = 'array' and jsonb_array_length(${t.actions}) between 1 and 10`,
+    ),
+    check(
+      'access_grants_resource_check',
+      sql`jsonb_typeof(${t.resource}) = 'object' and ${t.resource}->>'kind' <> 'profile_native'`,
+    ),
+    index('access_grants_beneficiary_idx').on(t.beneficiaryKind, t.beneficiaryId),
+    index('access_grants_source_idx').on(t.sourceKind, t.sourceId),
+  ],
+)
+
+export const profileAllocations = members.table(
+  'profile_allocations',
+  {
+    id: uuid('id').primaryKey(),
+    sourceKind: text('source_kind').notNull(),
+    sourceId: uuid('source_id').notNull(),
+    beneficiaryKind: text('beneficiary_kind').notNull(),
+    beneficiaryId: uuid('beneficiary_id').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    version: integer('version').notNull(),
+    state: text('state').notNull(),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.sourceKind, t.sourceId, t.beneficiaryKind, t.beneficiaryId],
+      foreignColumns: [
+        accessGrantSources.kind,
+        accessGrantSources.id,
+        accessGrantSources.beneficiaryKind,
+        accessGrantSources.beneficiaryId,
+      ],
+      name: 'profile_allocations_source_owner_fk',
+    }),
+    check(
+      'profile_allocations_owner_check',
+      sql`${t.beneficiaryKind} in ('family', 'institution')`,
+    ),
+    check(
+      'profile_allocations_state_check',
+      sql`(${t.state} = 'active' and ${t.endsAt} is null) or (${t.state} = 'ended' and ${t.endsAt} is not null)`,
+    ),
+    check('profile_allocations_version_check', sql`${t.version} > 0`),
+    check(
+      'profile_allocations_interval_check',
+      sql`${t.endsAt} is null or ${t.endsAt} >= ${t.startsAt}`,
+    ),
+    uniqueIndex('profile_allocations_active_uq')
+      .on(t.sourceKind, t.sourceId, t.profileId)
+      .where(sql`${t.state} = 'active'`),
+    index('profile_allocations_profile_idx').on(t.profileId, t.state),
+  ],
+)
+
+export const accessRightsOperations = members.table('access_rights_operations', {
+  id: uuid('id').primaryKey(),
+  requestHash: varchar('request_hash', { length: 64 }).notNull(),
+  resultVersion: integer('result_version').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+})
+
+export const accessDecisionAudit = members.table(
+  'access_decision_audit',
+  {
+    id: uuid('id').primaryKey(),
+    actorUserId: uuid('actor_user_id').notNull(),
+    profileId: uuid('profile_id').notNull(),
+    resource: jsonb('resource').$type<ResourceRef>().notNull(),
+    action: text('action').notNull(),
+    decision: jsonb('decision').$type<AccessDecision>().notNull(),
+    decidedAt: timestamp('decided_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('access_decision_audit_profile_idx').on(t.profileId, t.decidedAt)],
+)
+
 export const schema = {
+  accessGrantSources,
+  accessGrants,
+  profileAllocations,
+  accessRightsOperations,
+  accessDecisionAudit,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,
