@@ -1,0 +1,47 @@
+# CT03 — modelo completo do professor
+
+Execução no plano técnico já autorizado, em linha nesta sessão, sem delegação. Desenho de referência: [Pinta regional nas aulas](2026-11-29-ct03-pinta-aulas-design.md). Nenhuma aula real será criada ou publicada. Toda verificação pesada roda no workflow CT03 do GitHub.
+
+Objetivo: a autoria captura o mesmo documento completo do aluno, guarda um modelo didático privado e imutável e reabre esse arquivo nas prévias, na aula e na edição. O modelo não pertence ao inventário pessoal da professora nem ao ciclo de exclusão de uma conta de aluno.
+
+## Decisões e limites
+
+Usar o bucket privado didático, com upload direto temporário e arquivo final endereçado pelo SHA-256 dos bytes gzip exatos. Corpo da aula continua pequeno. A referência inclui raiz, nome, tipo, tamanho, impressão nativa e chave privada derivada do hash; não inclui URL assinada. Raízes legadas continuam legíveis. O arquivo final usa criação condicional e valida o vencedor em concorrência.
+
+A alternativa de guardar o modelo como criação pessoal seria mais curta, mas ligaria o material da aula à exclusão/retensão da conta e não acompanharia o transporte de cursos. A alternativa de embutir o documento no bloco ampliaria o JSONB/HTTP. A solução escolhida reutiliza o codec nativo, o leitor gzip limitado e as cópias privadas da publicação de cursos.
+
+Autoria exige equipe ativa, conforme requireAdmin existente, que dá à equipe acesso aos cursos. Antes de vincular um modelo novo, Members deve conferir os bytes finais por uma URL privada temporária vinculada ao endpoint R2 configurado e à chave derivada do hash. Não confiar apenas nos metadados do browser, não aceitar arquivos de creations/ ou URL externa. O PATCH comum pode preservar uma referência já aceita; não pode inventar um modelo novo. Falha não muda o rascunho/CAS anterior.
+
+## Etapa 1 — referência e selagem, sem ativação
+
+Arquivos: core/src/learning/pinta-lesson-model.ts e teste; member-shell/src/server/pinta-lesson-file.ts; adaptar pinta-lesson-seal.ts para o mesmo leitor/selador; acrescentar pinta-lesson-model-seal.ts e provas no fixture de selagem existente.
+
+- [x] Criar PintaLessonModelSchema estrito e derivar a chave admin/pinta-lesson-models/<sha>.pinta-lesson.gz.
+- [x] Derivar temporário por userId/lessonId/requestId, todos UUID, sem caminho escolhido pelo cliente.
+- [x] Extrair readVerifiedPintaLessonGzip e sealVerifiedPintaLessonFile do fluxo já qualificado. O selo da conta e o do modelo usam uma única implementação de gzip/UTF8/codec/raiz/impressão/criação condicional.
+- [ ] Provar no GitHub: documento regional completo, hash e raiz trocados, CRC/tamanho incorretos, retry sem temporário, duas confirmações e vencedor incompatível. Manter as provas do selo da conta verdes.
+- [ ] Confirmar os oito jobs e commit exato antes de ligar interfaces.
+
+## Etapa 2 — arquivo privado e vínculo no rascunho
+
+Arquivos: admin/server/r2.ts (portas privadas de leitura e criação condicional); Admin API da aula para preparar e confirmar o upload; Members aplicação/rota da autoria e contratos de draft; gateway.config.ts.
+
+- [ ] Preparar PUT temporário depois de reler a sessão da equipe e o rascunho autorizado; limitar 40 MiB comprimidos, 32 MiB + cabeçalho descomprimido e prazo de 50 s.
+- [ ] Selar o arquivo completo; no Members, conferir novamente a localização R2 e os bytes antes de construir a referência canônica e aplicar expectedRevision/operationId ao mesmo serviço de rascunho.
+- [ ] Recusar referência nova via PATCH comum. Preservar uma referência previamente aceita ao alterar controles. URLs assinadas nunca entram no conteúdo salvo.
+- [ ] Provar fluxo HTTP e CAS: arquivo ausente, referência pessoal/externa, aluno, sessão inativa, revisão trocada durante a leitura, retry de confirmação e cancelamento. Não apagar um resultado de confirmação incerta.
+
+## Etapa 3 — captura, leitores e transporte do curso
+
+Arquivos: lesson-editor-client.tsx e registro de formulários existente; PintaEmbed; PintaPreview/autoria/aula ao vivo; PintaBlockView e rotas de leitura; course-transfer.ts/course-object-copy.ts/publication-media.ts.
+
+- [ ] Capturar captureDocument do handle completo; manter a identidade da abertura/formulário durante upload. Fechar, trocar aba e salvar aguardam a mesma operação de captura; falha mantém a edição aberta e permite baixar o documento completo.
+- [ ] O player pede o modelo pelo bloco/aula autorizados e abre o documento completo; não aceita chave ou proprietário via query. Prévias e aulas ao vivo usam esse leitor e preservam leitura histórica.
+- [ ] Inventariar a referência privada como recurso de modelo. Copiar bytes imutáveis ao bucket do destino, conservando hash/raiz/impressão e chave canônica; conferir gzip/codec no destino antes de concluir a publicação. Clonar curso preserva o modelo didático completo.
+- [ ] Provar autoria → modelo → aluno → edição → nuvem → entrega → revisão → retomada em Chromium remoto, além do fluxo HTTP/SQL.
+
+A integração dos materiais JavaScript/Python é uma etapa própria ainda aberta. A leitura assinada das vagas não autoriza retirar os gates de motor: prepareRegionalPintaImport recusa projeto de aula e Python; os destinos precisam de admissão/runtime e provas antes dessa liberação. Não transformar uma miniatura regional em imagem plana do mundo.
+
+Estado: plano de implementação; etapa 1 iniciada em paralelo à rodada final dos leitores. Sem ativação, sem publicação de conteúdo e sem novo segredo provisionado.
+
+Implementação inicial da etapa 1 pronta para o workflow: contrato estrito, um único leitor/selador compartilhado, quatro provas do modelo no fixture regional existente e três provas puras. Ainda não qualificada. A próxima integração deve entrar pela mesma fila/CAS de rascunhos do editor: anexar o modelo altera somente initialAsset, sem regravar controles capturados antes de um upload demorado.

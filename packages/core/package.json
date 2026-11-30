@@ -45,7 +45,8 @@
     "./palette": "./src/palette/index.ts",
     "./profiles": "./src/profiles/index.ts",
     "./morada": "./src/morada/index.ts",
-    "./morada/schema": "./src/morada/schema.ts"
+    "./morada/schema": "./src/morada/schema.ts",
+    "./learning/pinta-lesson-model": "./src/learning/pinta-lesson-model.ts"
   },
   "scripts": {
     "gen:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts",
