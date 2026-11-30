@@ -220,8 +220,21 @@ try {
   await page.getByRole('button', { name: 'Abrir no Kids', exact: true }).click()
   await page.getByRole('heading', { name: 'O que cada compra entrega', exact: true }).waitFor()
   assert.equal(await page.getByText('Preparação confirmada', { exact: true }).count(), 0)
-  await page.evaluate(() => document.documentElement.classList.add('dark'))
-  await page.screenshot({ path: join(artifacts, 'catalogo-escuro.png'), fullPage: true })
+  const consoleTheme = await page.evaluate(() => ({
+    background: getComputedStyle(document.body).backgroundColor,
+    foreground: getComputedStyle(document.body).color,
+    primary: getComputedStyle(document.documentElement).getPropertyValue('--primary'),
+  }))
+  await page.emulateMedia({ colorScheme: 'dark' })
+  assert.deepEqual(
+    await page.evaluate(() => ({
+      background: getComputedStyle(document.body).backgroundColor,
+      foreground: getComputedStyle(document.body).color,
+      primary: getComputedStyle(document.documentElement).getPropertyValue('--primary'),
+    })),
+    consoleTheme,
+  )
+  await page.screenshot({ path: join(artifacts, 'catalogo-tema-console.png'), fullPage: true })
   assert.deepEqual(errors, [])
   console.log(
     'OK: fonte real, 13 ofertas, erro/retomada, mesma operação após perda de resposta, cinco larguras e isolamento entre comunidades.',
