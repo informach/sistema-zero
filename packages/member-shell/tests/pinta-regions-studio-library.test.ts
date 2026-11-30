@@ -1,14 +1,12 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { createRequire } from 'node:module'
-import { IDBFactory } from 'fake-indexeddb'
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { scene4Fixture } from '../../core/tests/fixtures/pinta-region-scene'
 import { embedPintaRegionImage } from '../../pinta/src/export/regionImage'
 import { savePintaStudioBundle } from '../src/components/creator/save-pinta-studio-bundle'
 
-// Etapa 1 das regiões (23/11/2026). A biblioteca protegida do Estúdio é de outra frente: aqui só
-// se lê e se testa por fora, pela ponte que o host do Pinta usa ("Usar no Estúdio"). A captura
-// regional (PNG 5 com a cena 4 embutida) não entra pela ponte publicada, que não tem a capacidade
-// privada: a recusa é clara e nada do que já estava na biblioteca muda.
+// The public host bridge admits complete regional PNGs with their exact authored identity.
+// A mismatched root or a mixed invalid bundle must preserve all existing records atomically.
 
 const { createCanvas } = createRequire(new URL('../../pinta/package.json', import.meta.url))(
   '@napi-rs/canvas',
@@ -17,12 +15,17 @@ const png = (width: number, height: number) =>
   new Uint8Array(createCanvas(width, height).toBuffer('image/png'))
 const dataUrl = (bytes: Uint8Array) =>
   `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`
-const idb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
+const prior = ['indexedDB', 'IDBKeyRange'].map(
+  (name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const,
+)
+let sourceId = ''
 let regional = { id: 'mundo', name: 'mundo', dataUrl: '', width: 64, height: 32 }
 
 beforeAll(async () => {
   Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
+  Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   const root = scene4Fixture()
+  sourceId = root.id
   const embedded = await embedPintaRegionImage(
     png(64, 32),
     JSON.stringify({
@@ -38,16 +41,24 @@ beforeAll(async () => {
 afterAll(async () => {
   const library = await import('@sistemazero/studio/personal-assets')
   library.setPersonalAssetsNamespace('')
-  if (idb) Object.defineProperty(globalThis, 'indexedDB', idb)
-  else Reflect.deleteProperty(globalThis, 'indexedDB')
+  for (const [name, descriptor] of prior) {
+    if (descriptor) Object.defineProperty(globalThis, name, descriptor)
+    else Reflect.deleteProperty(globalThis, name)
+  }
 })
 
-test('a ponte do host recusa o mapa regional com recado e não toca no que já estava na biblioteca', async () => {
+test('a ponte admite a identidade regional exata e recusa outro ID ou pacote misto sem perder a biblioteca', async () => {
   const library = await import('@sistemazero/studio/personal-assets')
   const namespace = `regioes-biblioteca-${crypto.randomUUID()}`
   const heroi = { id: 'heroi', name: 'heroi', dataUrl: dataUrl(png(32, 16)), width: 32, height: 16 }
   const saved = await savePintaStudioBundle(heroi, namespace)
   expect(saved.ok).toBe(true)
+  const admitted = await savePintaStudioBundle({ ...regional, id: sourceId }, namespace)
+  expect(admitted.ok, admitted.ok ? '' : admitted.error).toBe(true)
+  expect(await library.getPersonalAsset(sourceId, { namespace })).toMatchObject({
+    dataUrl: regional.dataUrl,
+    regional: { sourceId, dataVersion: 5 },
+  })
   const before = await library.listPersonalAssets({ namespace })
 
   const refused = await savePintaStudioBundle(regional, namespace)
@@ -61,7 +72,7 @@ test('a ponte do host recusa o mapa regional com recado e não toca no que já e
     height: 16,
   })
 
-  // Um mapa regional junto com outro desenho no mesmo pacote também não grava pela metade.
+  // A mismatched regional member cannot cause a partial write of its ordinary sibling.
   const bundle = await savePintaStudioBundle(
     { ...heroi, id: 'heroi-2', name: 'heroi-2', maps: [regional] },
     namespace,
