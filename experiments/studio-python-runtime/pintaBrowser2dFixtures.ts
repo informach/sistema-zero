@@ -1,3 +1,4 @@
+import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 import { createCanvas } from '@napi-rs/canvas'
 import { nativeImageOf } from '../../packages/pinta/scripts/homologacao/generate'
 import { pngChunk } from '../../packages/pinta/src/export/pngText'
@@ -272,5 +273,6 @@ export async function pintaBrowser2dProject(name: string) {
   const source = isPgzero ? pgzero(supplied, folder) : raylib(supplied, folder)
   const composed = isPgzero ? pythonPintaPgzeroBrowser : pythonPintaRaylib2dBrowser
   project.tree = pythonFilesToTree({ 'main.py': supplied ? source : `${composed}\n${source}` })
+  project.assets = await bindRegionalFixtureAssets(project.assets)
   return project
 }

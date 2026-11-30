@@ -1,3 +1,4 @@
+import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 import { createCanvas } from '@napi-rs/canvas'
 import { nativeImageOf } from '../../packages/pinta/scripts/homologacao/generate'
 import { pythonPygameAffine } from '../../packages/pinta/src/export/pythonPygameAffine'
@@ -160,5 +161,6 @@ while True:
     clock.tick(30)
 `,
   })
+  project.assets = await bindRegionalFixtureAssets(project.assets)
   return project
 }
