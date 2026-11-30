@@ -2,6 +2,9 @@
 
 <!-- current-technical-state -->
 
+CT03 em 30/11, 12:14 UTC: `5e700f41adc40f36aa3ad6bfac657c62a2ee6e12` / [46415830059](https://github.com/informach/sistema-zero/actions/runs/46415830059), nove verificações aprovadas. Armazenamento por perfil, recuperação explícita e troca atômica comum/regional qualificados; arte regional nas aulas, execução JS/Python, aceite completo no navegador e promoção ainda pendentes. Produção permanece nas entregas anteriores.
+
+
 Atualização de 30/11, 11:45 UTC: CT03 fonte `63a7682386187e81f44cefcb7d074ea048aba0e6`, [nove verificações remotas aprovadas](https://github.com/informach/sistema-zero/actions/runs/46407687448). Migração12, recuperação/histórico69, contratos/painel, seis tipos e SQL aprovados. Host, proteção contra resposta atrasada da nuvem e troca atômica de versões em implementação; materiais regionais e execução JS/Python remota seguem pendentes. Nenhuma nova implantação CT03.
 
 **Estado técnico — 2026-11-30T11:18:23.864Z.** CT01, CT02, CT04 e CT05 publicados pela onda 46349972183 em 385ea6a9a30bc67d73f1db8c95c82250c78d6c2c. Complemento das vozes integrado pelo PR306 em 6e5a593af4a261255d79e1c88db2d4745a4dda9b e publicado no Admin pela onda 46361916726, PRODUCTION_WAVE_PASSED. Concorrência 4, lote 12. Campanhas preservadas e 19 gatilhos nativos desligados. Main conferida por fetch/leitura em 30/11: 6e5a593af; esta frente ainda não implantada.

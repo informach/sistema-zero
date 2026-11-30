@@ -1,12 +1,12 @@
 {
-  "at": "2026-11-30T11:46:46.317Z",
+  "at": "2026-11-30T12:15:19.681Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
-    "run": 46407687448,
+    "source": "5e700f41adc40f36aa3ad6bfac657c62a2ee6e12",
+    "run": 46415830059,
     "jobs": 9,
     "conclusion": "success",
-    "includes": "Whole teacher/native cloud/publication/canonical copy/ordinary art JS+Python; migration12, public3, recoveryUI2, scoped32, native recovery/history69, two SQL suites, six package types."
+    "includes": "All teacher/model/cloud/publication/copy/ordinary art foundations; migration12/public3/recoveryUI3; scoped and races39; native authority39 plus2jointbudget cases and isolated73; regional atomic PNG4; both SQL and six types, format/analysis."
   },
   "reviewMilestone": {
     "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
@@ -20,8 +20,9 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "63a7682386187e81f44cefcb7d074ea048aba0e6",
-    "state": "Host namespace/recovery action and conditional local replacement are uncommitted WIP, not qualified or activated."
+    "source": "5e700f41adc40f36aa3ad6bfac657c62a2ee6e12",
+    "run": 46415830059,
+    "state": "Qualified; next regional lesson-art/runtime integration pending. Not deployed."
   },
   "remaining": [
     "Qualify nine-job target candidate; regional material/lesson scope migration and cloud/reopen",
@@ -184,7 +185,7 @@
   },
   "migration": {
     "plan": "docs/plans/2026-11-30-ct03-migracao-aulas.md",
-    "state": "Qualified module; host integration pending",
+    "state": "Native modules and scoped host source qualified; actual complete host/browser acceptance pending",
     "tests": 12,
     "additionalTestsWip": 0,
     "proofs": "Full source/destination read, conditional source retirement only after prepared verified target, immutable source recovery, retry from forwarded/prepared, profile and identity guards; late old-page writes block pending recovery.",
@@ -234,11 +235,50 @@
       "migrationCases": 12,
       "regressionCases": 69,
       "result": "All nine jobs success in46407687448 on63a7682386187e81f44cefcb7d074ea048aba0e6"
+    },
+    "hostIntegration": {
+      "source": "845e0162f04b470ddd84e170c748a7cb2956798f",
+      "run": 46412768859,
+      "scopedCases": 36,
+      "uiCases": 3,
+      "types": "all six passed",
+      "sql": "both passed",
+      "analysis": "formatter only; exact patch applied in following source",
+      "browser": "Actual complete host browser execution still pending"
+    },
+    "atomicPair": {
+      "source": "a630e6dd3379d2634d7f94782e2c2a9c2e3fb277",
+      "run": 46413638691,
+      "scopedCases": 39,
+      "nativeCases": 39,
+      "isolatedPersistenceCases": 73,
+      "types": "all six passed",
+      "sql": "both passed",
+      "analysis": "formatter only; applied to unchanged files, regional extension follows",
+      "regional": "Unqualified candidate198f254bf adds native retained composition and four real PNG/IDB cases"
+    },
+    "regionalAtomicPair": {
+      "source": "198f254bf0c655928ac906c65eb4c78010587d6d",
+      "run": 46414786332,
+      "cases": 4,
+      "result": "all passed",
+      "nativeCases": 39,
+      "isolatedPersistenceCases": 73,
+      "scopedCases": 39,
+      "types": "all six passed",
+      "analysis": "Formatter only; exact patch applied. Next candidate also proves simultaneous application-budget deltas/cap.",
+      "activation": false,
+      "finalQualification": {
+        "source": "5e700f41adc40f36aa3ad6bfac657c62a2ee6e12",
+        "run": 46415830059,
+        "result": "all9success",
+        "jointBudgetCases": 2
+      }
     }
   },
   "mainChecked": {
-    "at": "2026-11-30T10:31:07.591Z",
+    "at": "2026-11-30T12:08:11.916Z",
     "source": "6e5a593af4a261255d79e1c88db2d4745a4dda9b",
-    "mode": "fetch/read only"
+    "mode": "fetch/read only; preserve all newer campaign and lesson changes on final integration"
   }
 }
