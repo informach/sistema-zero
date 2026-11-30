@@ -2,6 +2,8 @@
 
 ## Diretriz atual: execução sequencial
 
+**Consumidor preparado revisado.** BFF learner-profile e componente LearnerProfileForm sem export/shim/montagem. Achado SessionUnavailableError corrigido, RED0/1→GREEN41/237; rechecagem independente sem novos achados. Remount revisado e UI19/73 passaram, preservando o formulário atual e ranking. Reviews010 e runbook atualizados. Backend923 publicado;32831f848 corrige TS2345 validando unknown sem cast. Aguardar tipos/SQL remotos e rollout real do Auth antes de integrar consumidor; enquanto isso continuar P1-02 por admissão/arquivamento canônicos, sem ampliar etapas preservadas. Status intermediário não encerra autorização.
+
 **923719781 publicado; correção de tipos em qualificação.** Gateway32linhas familiar RESTAURADO, fora dos commits, junto do teste untracked. Tipos identidade do923 encontraram TS2345 na entrada propositalmente inválida do teste negativo; serviço agora declara unknown e continua validando pelo Core antes do repositório tipado. SQL focado1/13 passou. Não usar cast nem retirar a negativa. SQL7 e demais tipos do923 ainda em execução na última consulta.
 
 **Próximo WIP de P1-02:** factory BFF learner-profile e componente LearnerProfileForm preparados, ainda SEM export/montagem/shim para não ligar consumidor ao Auth8ad antigo confirmado novamente via Railway. Formulário conserva versões do snapshot, nonce após perda e remount ao trocar perfil/recarregar. BFF13/83 e UI9/51 passaram inicialmente. Revisão encontrou SessionUnavailableError escapando como500; RED0/1 e correção específica com regressão41/237. Rechecagem independente e novas provas do remount ainda em andamento. Após publicação aditiva, confirmar produtor real e integrar; não encerrar etapa nem turno após status.

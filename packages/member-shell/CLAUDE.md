@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## P1-02 — consumidor de autoedição preparado (30/11/2026)
+
+`routes/learner-profile.ts` prepara o BFF próprio do aluno com docsession, origem,
+corpo estrito e recibo correlacionado. SessionUnavailableError vira503; outros erros
+inesperados são relançados. Não consulta propriedade financeira. Só apelido renova
+claim com afterMutation:true. Ainda SEM export/shim: confirmar produtor Auth preparado
+implantado antes de integrar. Ver docs/implantacao/fase-1/autoedicao-estudo.md.
+
 
 ## Certificado v3: carga horária, empresa e ministrante (30/11/2026)
 

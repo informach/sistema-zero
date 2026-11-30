@@ -30,3 +30,11 @@ Não há migração nova.0039 já publicada é imutável. Publicar o backend e a
 - Logs locais em `D:/sistema-zero-review-fase1-20261129-evidencias/p1-02-learner-*.log`. Tipos e suítes globais do SHA publicado rodam no GitHub.
 
 Continuam abertos na etapa: integração das telas, arquivamento canônico, admissão por fonte/capacidade, aferição e remoção adultaV2. Este bloco não fecha a etapa.
+
+## Consumidor preparado, sem ativação
+
+`member-shell/src/routes/learner-profile.ts` prepara GET/PATCH do BFF com sessão Kids de aluno, prova do documento, mesma origem nas escritas, limite4KB e corpo estrito. Confere perfil, pedido e versão do recibo e normaliza erros, sem repassar mensagens privadas. Só renova a claim quando o apelido foi alterado, conservando `afterMutation:true`.
+
+`LearnerProfileForm` mantém os mesmos campos e componentes visuais Kids. Lê as versões ao abrir, conserva o nonce/comando quando a resposta é perdida e exige carregar/conferir dados atuais após conflito. Troca de perfil ou recarga explícita remonta e aborta o formulário anterior. Dados privados parentais não entram nessa leitura.
+
+Factory ainda sem export no shell, sem shim Next e componente não montado no ProfileClient. A consulta Railway confirmou novamente Auth8ad; o consumidor aguarda produtor implantado. Não usar fallback para PATCH financeiro em perfis canônicos. Provas preparadas: BFF/regressões41/237; UI nova e atual19/73. [Review010](../../../.compozy/tasks/fase1-familias/reviews-010/_meta.md) registra o problema de indisponibilidade de sessão corrigido e confirmado. A prova visual em navegador e o corte efetivo ainda precisam ocorrer.

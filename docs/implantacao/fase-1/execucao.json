@@ -392,6 +392,17 @@
           "unitAssertions": 80,
           "failed": 0,
           "qualification": "Backend e borda aditivos registrados com DI real. JWT de aluno, alvo derivado, sessão/aparelho/grant e autoridade atuais, CAS e recibo de domínio próprio. Deadlock com suspensão reproduzido e corrigido; revisão independente sem novos achados. Sem nova migração, UI, backfill ou ativação familiar. Tipos/SQL remotos do novo SHA e rollout pendentes. P1-02 continua aberta."
+        },
+        {
+          "kind": "learner_self_profile_consumer_preparation",
+          "runbook": "docs/implantacao/fase-1/autoedicao-estudo.md",
+          "review": ".compozy/tasks/fase1-familias/reviews-010",
+          "bffRegressionPassed": 41,
+          "bffRegressionAssertions": 237,
+          "uiRegressionPassed": 19,
+          "uiRegressionAssertions": 73,
+          "failed": 0,
+          "qualification": "BFF e formulário preparados, sem export/shim/montagem. Snapshot real, CAS, nonce após perda e remount com abort. Falha de introspecção reproduzida RED0/1 e corrigida; revisão independente confirmou. Auth staging permanece8ad confirmado via Railway. Consumidor só será integrado após rollout do produtor e prova visual; P1-02 continua aberta."
         }
       ],
       "limitations": [

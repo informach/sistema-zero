@@ -385,6 +385,15 @@ Canvas "pais-inicio", "pais-cursos" e "pais-curso-fechado" (frente de embaixador
 - Testes: `tests/parent-courses.test.tsx` (Lote 6), `catalog-course-card-cta`, `copy-produto-bloqueado`.
 
 
+## Autoedição canônica preparada — P1-02 (30/11/2026)
+
+`app/(app)/perfil/learner-profile-form.tsx` está preparado, ainda NÃO montado.
+Mantém componentes/estilo Kids, busca snapshot real, conserva versões até salvar,
+repete nonce após resposta perdida e exige releitura explícita no conflito.
+Wrapper key perfil/revisão aborta e descarta respostas anteriores. Sem campos privados
+parentais. BFF/shim dependem do produtor Auth implantado; não usar fallback financeiro.
+Teste learner-profile-form; regressão mantém profile-nickname-edit e recados de ranking.
+
 ## A criança edita o próprio apelido (24/11/2026)
 
 Pedido da dona: em "Meu perfil" (`app/(app)/perfil/profile-client.tsx`, "Editar perfil") a
