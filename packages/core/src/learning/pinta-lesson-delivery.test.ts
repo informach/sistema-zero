@@ -43,6 +43,9 @@ test('documentos inline, campos desconhecidos, versões futuras e revisões inv�
     { ...item, source: { ...item.source, formatVersion: 9 } },
     { ...item, source: { ...item.source, url: 'https://example.test/document.gz' } },
     { ...item, blockRevision: '' },
+    { ...item, requestId: '../outro' },
+    { ...item, copyGeneration: 'invalida' },
+    { ...item, source: { ...item.source, itemId: 'outro-bloco' } },
   ]) expect(isPintaLessonDelivery(invalid)).toBe(false)
   expect(() => pintaLessonDeliveryKey('../outro', blockId, requestId, generation)).toThrow()
 })
