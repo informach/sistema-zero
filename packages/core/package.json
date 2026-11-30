@@ -10,6 +10,7 @@
     "./identity": "./src/identity/index.ts",
     "./family-identity": "./src/family-identity/index.ts",
     "./consents": "./src/consents/index.ts",
+    "./activity-library": "./src/activity-library/index.ts",
     "./family-commerce": "./src/family-commerce/index.ts",
     "./contracts": "./src/contracts/index.ts",
     "./access-rights": "./src/access-rights/index.ts",

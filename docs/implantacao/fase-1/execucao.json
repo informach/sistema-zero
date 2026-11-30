@@ -542,9 +542,18 @@
       "dependencies": ["P1-01", "P1-03"],
       "requirements": ["R02", "R03", "R04", "R05", "R10", "R65", "R81", "R86"],
       "acceptance": ["T08", "T29", "T31"],
-      "status": "pending",
-      "evidence": [],
-      "limitations": []
+      "status": "in_progress",
+      "evidence": [{
+        "kind": "activity_library_structural_contracts",
+        "path": "packages/core/src/activity-library",
+        "passed": 18,
+        "assertions": 77,
+        "failed": 0,
+        "independentFindings": 3,
+        "corrected": 3,
+        "qualification": "Rascunho incompleto explícito, conteúdo estrutural, vínculos de materiais, critérios de artefato/ação, construção e experimentação, projeção infantil sem solução/guias/regras privadas. Não qualifica pedagogia, formato nativo, currículo, dispositivo, licença ou publicação real."
+      }],
+      "limitations": ["Persistência, qualificador real, publicação, APIs, editor/player e conteúdo continuam abertos. Não conclui P1-10."]
     },
     {
       "id": "P1-11",
