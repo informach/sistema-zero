@@ -20,6 +20,7 @@ import {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardian } from './family.repository'
+import { profileHasGuardianHistory } from './guardian-authority-state'
 import {
   profiles,
   refreshTokenFamilies,
@@ -393,6 +394,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
         id: studyGrants.id,
         accountUserId: profiles.accountUserId,
         custodyKind: profiles.custodyKind,
+        hasGuardianHistory: profileHasGuardianHistory(),
       })
       .from(studyGrants)
       .innerJoin(studyDevices, eq(studyDevices.id, studyGrants.deviceId))
@@ -524,7 +526,11 @@ async function activeProfile(
   now: Date,
 ): Promise<boolean> {
   const [profile] = await tx
-    .select({ accountUserId: profiles.accountUserId, custodyKind: profiles.custodyKind })
+    .select({
+      accountUserId: profiles.accountUserId,
+      custodyKind: profiles.custodyKind,
+      hasGuardianHistory: profileHasGuardianHistory(),
+    })
     .from(profiles)
     .innerJoin(users, eq(users.id, accountUserId))
     .where(
@@ -548,10 +554,13 @@ async function profileDelegationValid(
   db: Pick<Database, 'select'>,
   accountUserId: string,
   profileId: string,
-  profile: Pick<typeof profiles.$inferSelect, 'accountUserId' | 'custodyKind'>,
+  profile: Pick<typeof profiles.$inferSelect, 'accountUserId' | 'custodyKind'> & {
+    hasGuardianHistory: boolean
+  },
   now: Date,
 ): Promise<boolean> {
-  if (profile.custodyKind === null) return profile.accountUserId === accountUserId
+  if (profile.custodyKind === null)
+    return !profile.hasGuardianHistory && profile.accountUserId === accountUserId
   if (profile.custodyKind !== 'family_account' && profile.custodyKind !== 'recovery_pending')
     return false
   return (
@@ -571,6 +580,7 @@ async function familyHasLiveGrant(
       profileId: profiles.id,
       accountUserId: profiles.accountUserId,
       custodyKind: profiles.custodyKind,
+      hasGuardianHistory: profileHasGuardianHistory(),
     })
     .from(studyGrants)
     .innerJoin(profiles, eq(profiles.id, studyGrants.profileId))

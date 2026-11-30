@@ -2579,10 +2579,18 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     })
   })
   test('ponte legada não ignora guarda canônica revogada, restrita, vencida ou de outro principal', async () => {
-    const results: { reason: string; guardianAllowed: boolean; accessAllowed: boolean }[] = []
+    const results: {
+      reason: string
+      guardianAllowed: boolean
+      accessAllowed: boolean
+      studyAllowed: boolean
+      activationAllowed: boolean
+      grantAllowed: boolean
+    }[] = []
     for (const reason of ['revoked', 'missing_permission', 'expired_proof', 'other_principal']) {
       const home = await household(),
         session = await parentSession(home.principalId)
+      const opened = await openStudySession(home.principalId, home.profileId)
       const guest = reason === 'other_principal' ? await companion(home.profileId) : null
       await current()
         .db.update(profiles)
@@ -2647,7 +2655,30 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         },
         now,
       )
+      const studyAllowed = await opened.studies.validateSession(
+        opened.claim,
+        home.principalId,
+        home.profileId,
+        now,
+      )
+      const activation = await opened.studies.activate(
+        opened.deviceHash,
+        home.profileId,
+        randomUUID(),
+        now,
+      )
+      const grant = await opened.studies.createGrant({
+        accountUserId: home.principalId,
+        profileId: home.profileId,
+        deviceHash: randomUUID().replaceAll('-', '').padEnd(64, '0'),
+        label: 'Novo aparelho',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      })
       results.push({
+        studyAllowed,
+        activationAllowed: activation !== null,
+        grantAllowed: grant !== null,
         reason,
         guardianAllowed: guardian.allowed,
         accessAllowed: access.actorAllowed,
@@ -2658,6 +2689,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         reason,
         guardianAllowed: false,
         accessAllowed: false,
+        studyAllowed: false,
+        activationAllowed: false,
+        grantAllowed: false,
       })),
     )
   })

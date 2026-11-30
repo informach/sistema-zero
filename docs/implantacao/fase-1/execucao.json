@@ -208,6 +208,15 @@
           "assertions": 301,
           "command": "bun test packages/auth/tests/db/family-identity.test.ts",
           "qualification": "Consulta interna aditiva com sessão/prova/permissão atuais; reconhece preservação histórica sem inventar aceite. RED reproduziu bypass em quatro conflitos com custódia NULL; GREEN impede fallback na presença de qualquer histórico canônico. API Auth publicada antes da troca do consumidor Members; não encerra identidade nem fase."
+        },
+        {
+          "kind": "study_legacy_authority_regression",
+          "passed": 67,
+          "failed": 0,
+          "assertions": 309,
+          "legacyStudyPassed": 28,
+          "legacyStudyAssertions": 150,
+          "qualification": "O mesmo bypass existia em criação/ativação/validação de aparelhos. RED comprovou três caminhos nos quatro conflitos; GREEN usa o predicado de ausência de histórico nos três SELECTs que alimentam a delegação. Não conclui seleção/delegação para acompanhantes pela aplicação pública."
         }
       ],
       "limitations": [
