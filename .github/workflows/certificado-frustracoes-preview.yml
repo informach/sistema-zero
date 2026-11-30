@@ -1,0 +1,40 @@
+name: Certificado Frustracoes previa remota
+on:
+  push:
+    branches: [qa/certificado-frustracoes-20261130]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Gerador real com arquivos originais sem emissao
+        run: bun --no-env-file test ./scripts/qa/certificado-frustracoes.preview.test.ts
+      - name: Render e texto do PDF
+        run: |
+          pdftoppm -scale-to 1800 -singlefile -png output/pdf/certificado-frustracoes-previa.pdf output/pdf/certificado-frustracoes-previa
+          pdftotext output/pdf/certificado-frustracoes-previa.pdf output/pdf/certificado-frustracoes-previa.txt
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const text=fs.readFileSync('output/pdf/certificado-frustracoes-previa.txt','utf8').replace(/\s+/g,' ');
+          for(const s of ['Vivianne Lima C. Moura','CRP-04/19096','1 hora','Helena Oliveira','SEM VALIDADE'])assert.ok(text.includes(s),s);
+          assert.equal(text.includes('2 horas'),false);
+          assert.equal(text.includes('Júlio Felipe'),false);
+          console.log('PDF_COMPOSITION_PASSED');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificado-frustracoes-preview-${{ github.run_id }}
+          path: output/pdf
+          if-no-files-found: error
+          retention-days: 14
