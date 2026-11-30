@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
   baselineFailureCode,
+  baselineFailureDiagnostic,
   configuredServiceIds,
   createGitHubApi,
   deriveActivationSha,
@@ -289,6 +290,76 @@ test('diagnostic codes never trust arbitrary error messages or code fields', () 
     baselineFailureCode(Object.assign(new Error('private marker'), { code: 'github-http' })),
   ).toBe('unexpected')
   expect(baselineFailureCode(null)).toBe('unexpected')
+})
+
+test('falha GitHub conserva diagnóstico HTTP permitido sem corpo, URL ou credencial', async () => {
+  const api = createGitHubApi(repository, 'synthetic-test-token', async (url: string) =>
+    url === repositoryUrl
+      ? metadata()
+      : new Response('synthetic-private-body', {
+          status: 403,
+          headers: {
+            'x-ratelimit-limit': '1000',
+            'x-ratelimit-remaining': '0',
+            'x-ratelimit-reset': '1796076000',
+            'x-ratelimit-resource': 'core',
+            'retry-after': '60',
+            'x-github-request-id': 'AB12:1CD3:4EF5:6789',
+            'x-private': 'synthetic-private-header',
+          },
+        }),
+  )
+  const error = await api.getRun(123).catch((cause) => cause)
+  expect(baselineFailureCode(error)).toBe('github-http')
+  expect(error).toMatchObject({
+    diagnostic: {
+      endpoint: 'workflow-run',
+      status: 403,
+      requestCount: 2,
+      runId: 123,
+      rateLimit: 1000,
+      rateRemaining: 0,
+      rateReset: 1796076000,
+      rateResource: 'core',
+      retryAfterSeconds: 60,
+      requestId: 'AB12:1CD3:4EF5:6789',
+    },
+  })
+  expect(JSON.stringify(error)).not.toContain('synthetic-private')
+  expect(JSON.stringify(error)).not.toContain('synthetic-test-token')
+})
+
+test('diagnóstico rejeita campos externos, formatos inesperados e erros não produzidos pelo adapter', async () => {
+  expect(
+    baselineFailureDiagnostic(
+      Object.assign(new Error('private'), {
+        code: 'github-http',
+        diagnostic: { endpoint: 'repository', status: 403, token: 'private-token' },
+      }),
+    ),
+  ).toBeNull()
+  const api = createGitHubApi(
+    repository,
+    'synthetic-test-token',
+    async () =>
+      new Response('', {
+        status: 503,
+        headers: {
+          'x-ratelimit-remaining': '-1',
+          'x-ratelimit-resource': 'private-resource',
+          'retry-after': 'https://private.invalid',
+          'x-github-request-id': 'private-token',
+        },
+      }),
+  )
+  const error = await api.getRun(1).catch((cause) => cause)
+  error.diagnostic = { ...error.diagnostic, url: 'https://private.invalid', token: 'private-token' }
+  expect(baselineFailureDiagnostic(error)).toEqual({
+    endpoint: 'repository',
+    status: 503,
+    requestCount: 1,
+  })
+  expect(JSON.stringify(baselineFailureDiagnostic(error))).not.toContain('private')
 })
 
 test('actual checked-in workflow service map is accepted without provider access', () => {

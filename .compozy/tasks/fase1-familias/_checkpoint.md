@@ -2,6 +2,10 @@
 
 ## Diretriz atual: execução sequencial
 
+**Diagnóstico memória em execução46509881263 / commit88dfd19fd.** Novo workflow sódisparaaoalteraro próprioworkflow na staging (e temdispatchparaquandoexistirna main); primeirodispatch404nãofoiprova de execução. Runpushconfirmado, etapa compilaçãocomtraceem andamento. Mesmocompilador/heap8192, semchecksretirados/deploy. Aguardarrastreioantes deoutro patchdeperformance. 091tipos tambémaprendizagemfalhou; demaisgruposverificarfresco.
+
+**BaselineGitHub diagnóstico corrigido e revisado.** Causa realaindasóHTTPnon2xx; nãoafirmarquota. Revisão contoucerca77candidatosancestrais/528runssucesso (~86requests). Atualmetadata/bootstrapválidosnãoprovacredencialhistóricaCI. Errotipadoagoraconservastatus,categoriapermitida,page/attempt/run/requestcount,quotas/retry/requestIdvalidados. CLIimprimesóallowlist, semURL/body/token e semmudarvarredura/limites/retry/saída. RED0/1diagnósticofaltante→GREEN96/215baseline+transporte; rechecagemindependente semnovosachados. Publicarapenas2scripts+checkpoint,foraAgeWIP/Gateway.
+
 **657 não resolveu OOM.** Tipos14: trêsgrupos passaram e aprendizagem8GiB abortou novamente, semerrorTS (46506482889/job142157996655). AnotaçãoHTTP écontrato correto mas não demonstrou resolver causa; não aumentarheap/retirartestes. Workflow manual members-types-profile adicionado para traceTS+tempo/RSS sob mesmoconfig8192, somenteGitHub, semdeploy/continuaçãofalse. Disparar após publicar e analisar artefato antes de outro patch de desempenho.
 
 **CIglobal10a todoschecks aprovados, rollout não ocorreu.**46493694267 falhou no selectorbaseline antes de qualquerprovedor, github-http20:40:41Z. Investigar403/limite/paginação usando diagnósticoseguro, semforçarbaseline/waiver. Authsegueúltimoconfirmado8ad. FonteSQL50 e657agorapassaram7/7; SQL091tambémaprovado. Browser091aprovado. Não confundirCIcheckspass comimplantaçãopronta.
