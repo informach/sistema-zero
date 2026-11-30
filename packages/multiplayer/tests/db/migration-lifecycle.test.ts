@@ -16,7 +16,14 @@ test('banco vazio admite migradores concorrentes, cancelamento e reaplicação s
   })
   let blocker: postgres.ReservedSql | undefined
   try {
-    await Promise.all(clients.map((client) => migrateMultiplayer(client)))
+    const concurrent = await Promise.allSettled(clients.map((client) => migrateMultiplayer(client)))
+    expect(concurrent.some((result) => result.status === 'fulfilled')).toBe(true)
+    for (const result of concurrent) {
+      if (result.status === 'rejected')
+        expect(result.reason instanceof postgres.PostgresError && result.reason.code).toBe('55P03')
+    }
+    // A busy migrator fails closed within its lock budget. Reapplication is a new explicit call.
+    for (const client of clients) await migrateMultiplayer(client)
     const sql = clients[0]!
     await sql`insert into multiplayer.author_room_slots(profile_id,slot) values (${marker},1)`
     const before = await sql<
@@ -25,6 +32,18 @@ test('banco vazio admite migradores concorrentes, cancelamento e reaplicação s
     blocker = await sql.reserve()
     await blocker`begin`
     await blocker`select pg_advisory_xact_lock(hashtextextended('multiplayer.schema-migrations.v1',0))`
+    await cancellable`select 1`
+    const timeoutStarted = performance.now()
+    const timeout = await migrateMultiplayer(cancellable).then(
+      () => null,
+      (error) => error,
+    )
+    expect(timeout instanceof postgres.PostgresError && timeout.code).toBe('55P03')
+    expect(performance.now() - timeoutStarted).toBeLessThan(4000)
+    const duringTimeout = await sql<
+      { hash: string; created_at: string }[]
+    >`select hash,created_at from drizzle.multiplayer_migrations order by created_at`
+    expect(duringTimeout).toEqual(before)
     const pending = migrateMultiplayer(cancellable).then(
       () => null,
       (error) => error,
