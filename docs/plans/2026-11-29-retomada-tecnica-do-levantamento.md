@@ -194,3 +194,14 @@ Na CT03, a base do editor e do transporte foi qualificada na fonte 878b1f00b, ro
 O contrato pequeno da entrega imutável e o leitor da cópia privada foram implementados depois dessa base. Na fonte c105f9878, a rodada 46335649342 aprovou 11 provas HTTP reais: cinco do Pinta e seis de regressão das cópias Python. O HTTP/gzip limitado foi extraído para um leitor comum; os limites do caminho Python não mudam. A formatação indicada pelo runner foi aplicada. A validação do servidor e sua integração completa continuam pendentes.
 
 A preparação SQL 46336146292 parou na restrição real de ordem única dos blocos: o segundo bloco da fixture usou a ordem padrão 0. A fonte b5353fd43 atribui ordem 1 ao bloco Pinta, sem alterar schema ou restrições. Nenhum caso funcional SQL havia rodado nessa preparação falha; aguardar a nova execução antes de tirar conclusões sobre retenção/idempotência. [Passos da entrega imutável](2026-11-29-ct03-referencias-implementation.md). Não há rota pública nem ativação CT03; produtor completo, autoria, confirmação, leitores/retomada e recuperação integral ainda precisam ser concluídos.
+
+
+### Estado vigente — 30/11, 02:16 UTC (29/11 em São Paulo)
+
+A fonte b5023baab passou nos 160 testes dirigidos CT01/CT02 e nos tipos do Admin. A rodada 46338597130 falhou apenas por formatação em dois arquivos; o patch exato do runner foi aplicado em 2b3fc5be4264337bf34f4654e6abbb3d31a58799. As contraprovas anteriores reproduziram telefone sem apelido, apelido antigo após refresh, aliases com permissão antiga e espera circular entre mudança de modo e renovação. Os quatro percursos têm correções e provas verdes. Qualificação 46339321723, CI completo 46339327386 e plano 46339327422 são as verificações vigentes da fonte final. Sem merge ou implantação.
+
+As correções foram incorporadas na CT05, fonte 47203814630cee0cd3663b37aaeb649cedca515c, para a promoção seguinte preservá-las. Novas rodadas: dirigida 46339342391, CI 46339348630 e plano 46339348552. O sucesso anterior 13/13 de 8bc157807 não substitui a validação da nova árvore. Os três objetos CT04 continuam publicados, sem ativação dos apps.
+
+Na CT03, a rodada 46337450756 passou integralmente na fonte 43890a3ba: 95 casos (71 base/host/transporte, 3 referência, 11 HTTP e 10 SQL), formatação e tipos Pinta, Members, Member Shell, Kids e Admin. As duas contraprovas SQL falharam antes da correção, em 46336990136 (8 antigos verdes, 2 novos vermelhos). Agora o protocolo existente retém a cópia exata junto da entrega/evidência e devolve o recibo vencedor nos retries, sem migration nem protocolo paralelo. A fonte 2449fe1e1 incorpora as correções de sessão. Ainda faltam serviço de entrega e bordas, autoria inicial, produtor/recuperação completos e leitores/retomada. Sem ativação CT03.
+
+Mantidas as campanhas e as abas originais. Instalações, suítes, tipos, compilação e renderização somente no GitHub; LG03/conteúdo e LG10/Arquipélago permanecem ao final.
