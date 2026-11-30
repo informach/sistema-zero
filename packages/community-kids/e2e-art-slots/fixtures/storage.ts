@@ -36,7 +36,7 @@ export function createArtSlotsStorage(userId: string, token: string, modelBytes:
       return { status: response.status, body: await response.json() }
     }
     const gateway = { gatewayFetch: forward, gatewayFetchHmac: (path: string, opts: CallOpts) => forward(path, opts, 'member-shell') } as unknown as GatewayModule
-    const session = { audience: 'kids', getSession: async () => ({ id: userId, email: '', firstName: 'Aluno', lastName: '', role: 'customer', status: 'active' } as SessionUser) } as SessionModule
+    const session = { audience: 'adult', getSession: async () => ({ id: userId, email: '', firstName: 'Aluno', lastName: '', role: 'customer', status: 'active' } as SessionUser) } as SessionModule
     const members = createMembersClient(gateway, { audience: 'adult' })
     const creations = createCreationsRoutes({ session, members, defer: work => { void work() },
       pintaLessonDraftCommit: createPintaLessonDraftCommit({ session, gateway, storage: {

@@ -83,7 +83,7 @@ function Aula({ fixture }: { fixture: Fixture }) {
       lessonId: fixture.lessonId,
       courseSlug: fixture.slug,
       viewerId: fixture.viewerId,
-      lessonDrafts: lessonDraftCloudFor(fixture.viewerId),
+      lessonDrafts: lessonDraftCloudFor(fixture.viewerId, 'adult'),
       viewerWatermark: null,
       initialPositionSeconds: null,
       refreshAfterLearning: () => void carregar(),
