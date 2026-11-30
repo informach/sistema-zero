@@ -1,5 +1,5 @@
-import { MAX_TEXTOS_POR_PEDIDO } from '../../src/lib/voz-zappy-limites'
 import { afterEach, beforeEach, expect, mock, spyOn, test } from 'bun:test'
+import { MAX_TEXTOS_POR_PEDIDO } from '../../src/lib/voz-zappy-limites'
 
 mock.module('server-only', () => ({}))
 mock.module('@/lib/env', () => ({
@@ -135,26 +135,32 @@ test('texto repetido usa o mesmo áudio e uma retomada completa não chama o pro
   expect(uploads).toBe(1)
 })
 
-
 test('lote máximo novo termina em três ondas com quatro sínteses simultâneas', async () => {
   let announceWave = () => {}
-  let waveReady = new Promise<void>(resolve => { announceWave = resolve })
+  let waveReady = new Promise<void>((resolve) => {
+    announceWave = resolve
+  })
   const gates: Array<() => void> = []
-  let calls = 0, waves = 0
+  let calls = 0,
+    waves = 0
   const endpoint = provider(() => mp3())
   interceptFetch(async (_input, init) => {
     calls++
-    const gate = new Promise<void>(resolve => gates.push(resolve))
-    if (gates.length === Math.min(4, MAX_TEXTOS_POR_PEDIDO - (waves * 4))) announceWave()
+    const gate = new Promise<void>((resolve) => gates.push(resolve))
+    if (gates.length === Math.min(4, MAX_TEXTOS_POR_PEDIDO - waves * 4)) announceWave()
     await gate
     return originalFetch(endpoint, init)
   })
-  const pending = gerarVozes(Array.from({ length: MAX_TEXTOS_POR_PEDIDO }, (_, i) => speech('Lote máximo ' + i)))
+  const pending = gerarVozes(
+    Array.from({ length: MAX_TEXTOS_POR_PEDIDO }, (_, i) => speech('Lote máximo ' + i)),
+  )
   for (let done = 0; done < MAX_TEXTOS_POR_PEDIDO; done += 4) {
     await waveReady
     const current = gates.splice(0)
     waves++
-    waveReady = new Promise<void>(resolve => { announceWave = resolve })
+    waveReady = new Promise<void>((resolve) => {
+      announceWave = resolve
+    })
     for (const release of current) release()
   }
   const result = await pending
