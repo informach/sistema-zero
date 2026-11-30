@@ -1,3 +1,6 @@
+import { creationStorageKey } from '@sistemazero/core/creations'
+import { PINTA_LESSON_STORAGE_PROTOCOL, pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
+import { z } from 'zod'
 import { awaitWithSignal, readTextBodyWithLimit } from '@sistemazero/core/http'
 import { isPintaLessonDelivery, pintaLessonDeliveryForOwner } from '@sistemazero/core/learning'
 import { pintaAssetFromWire } from '@sistemazero/pinta/assets'
@@ -30,23 +33,12 @@ export async function decodePintaLessonSeed(raw: unknown) {
   return { json, root: decoded.root, assets: decoded.assets }
 }
 
+type LessonFileOptions = { signal?: AbortSignal; request?: FetchLike; allowLoopbackHttp?: boolean }
+const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
+
 /** The containing submission/chain must already have been authorized by its BFF route. */
-export async function loadPintaLessonDelivery(
-  view: unknown,
-  owner: { userId: string; blockId?: string },
-  options: { signal?: AbortSignal; request?: FetchLike; allowLoopbackHttp?: boolean } = {},
-) {
-  const lifetime = new AbortController()
-  const signal = AbortSignal.any([
-    lifetime.signal,
-    AbortSignal.timeout(50_000),
-    ...(options.signal ? [options.signal] : []),
-  ])
-  const owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, signal)
-  let response: Response | undefined
-  let pipeline: ReadableStream<Uint8Array<ArrayBuffer>> | undefined
+export async function loadPintaLessonDelivery(view: unknown, owner: { userId: string; blockId?: string }, options: LessonFileOptions = {}) {
   try {
-    signal.throwIfAborted()
     if (
       !view ||
       typeof view !== 'object' ||
@@ -66,7 +58,55 @@ export async function loadPintaLessonDelivery(
     const snapshot = pintaLessonDeliveryForOwner(view.document.snapshot, expected)
     if (!asset || !snapshot || JSON.stringify(asset) !== JSON.stringify(snapshot))
       throw Error('Wrong lesson download')
-    const url = new URL(view.document.downloadUrl)
+    return await loadPintaLessonFile({ downloadUrl: view.document.downloadUrl, storageKey: snapshot.source.storageKey }, options)
+  } catch (error) {
+    if (options.signal?.aborted) throw options.signal.reason
+    if (error instanceof LessonDraftOutdatedError) throw error
+    throw Error('Não consegui abrir a cópia completa do desenho. Seus dados foram mantidos.')
+  }
+}
+
+/** The own-account ticket is authorized by the BFF; its URL must still match this profile/block. */
+export async function loadPintaLessonDraft(view: unknown, owner: { userId: string; blockId: string; audience: 'kids' | 'adult' }, options: LessonFileOptions = {}) {
+  try {
+    options.signal?.throwIfAborted()
+    if (![owner.userId, owner.blockId].every(id => z.uuid().safeParse(id).success) || !['kids', 'adult'].includes(owner.audience)) throw Error('Invalid lesson owner')
+    if (!record(view) || !record(view.item) || view.item.tool !== 'lesson-pinta' || view.item.itemId !== owner.blockId ||
+      !Number.isSafeInteger(view.revision) || Number(view.revision) < 1 || view.item.revision !== view.revision ||
+      typeof view.downloadUrl !== 'string' || view.downloadUrl.length > 8192 ||
+      (view.parts !== undefined && (!Array.isArray(view.parts) || view.parts.length !== 0))) throw Error('Invalid lesson draft ticket')
+    if (view.item.formatVersion !== 8) {
+      if (typeof view.item.formatVersion === 'number' && view.item.formatVersion > 8) throw new LessonDraftOutdatedError()
+      throw Error('Not a complete lesson draft')
+    }
+    if (view.pintaLessonStorage !== undefined && view.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL) throw new LessonDraftOutdatedError()
+    const storageKey = view.pintaLessonStorage === PINTA_LESSON_STORAGE_PROTOCOL
+      ? pintaLessonDraftSealedKey(owner.userId, owner.blockId, Number(view.revision), owner.audience)
+      : creationStorageKey(owner.userId, 'lesson-pinta', owner.blockId, Number(view.revision), owner.audience)
+    return await loadPintaLessonFile({ downloadUrl: view.downloadUrl, storageKey }, options)
+  } catch (error) {
+    if (options.signal?.aborted) throw options.signal.reason
+    if (error instanceof LessonDraftOutdatedError) throw error
+    throw Error('Não consegui abrir o desenho completo da conta. Seus dados foram mantidos.')
+  }
+}
+/** One bounded gzip/UTF8/codec pipeline for already authorized lesson files. */
+async function loadPintaLessonFile(
+  location: { downloadUrl: string; storageKey: string },
+  options: LessonFileOptions = {},
+) {
+  const lifetime = new AbortController()
+  const signal = AbortSignal.any([
+    lifetime.signal,
+    AbortSignal.timeout(50_000),
+    ...(options.signal ? [options.signal] : []),
+  ])
+  const owned = <T>(operation: () => Promise<T>) => awaitWithSignal(operation, signal)
+  let response: Response | undefined
+  let pipeline: ReadableStream<Uint8Array<ArrayBuffer>> | undefined
+  try {
+    signal.throwIfAborted()
+    const url = new URL(location.downloadUrl)
     const loopback =
       options.allowLoopbackHttp && url.protocol === 'http:' && url.hostname === '127.0.0.1'
     if (
@@ -74,7 +114,7 @@ export async function loadPintaLessonDelivery(
       url.username ||
       url.password ||
       url.hash ||
-      !url.pathname.endsWith('/' + snapshot.source.storageKey)
+      !url.pathname.endsWith('/' + location.storageKey)
     )
       throw Error('Wrong lesson URL')
     const request = options.request ?? fetch

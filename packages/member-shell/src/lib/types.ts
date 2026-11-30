@@ -822,6 +822,7 @@ export interface CreationDeleteResultView {
 
 /** `GET /members/creations/:tool/:itemId/download` — onde está o blob corrente (+ partes). */
 export interface CreationDownloadTicketView {
+  pintaLessonStorage?: unknown
   storageKey: string
   revision: number
   bytes: number
@@ -1981,6 +1982,7 @@ export interface PensaTeamCapabilitiesView {
 }
 
 export interface CreationDownloadUrlView {
+  pintaLessonStorage?: unknown
   downloadUrl: string
   revision: number
   bytes: number

@@ -61,6 +61,10 @@ test('reserva real negocia leitor 8 apenas para a aula e commit privado publica 
   expect(row?.storageRef).toBe(
     pintaLessonDraftSealedKey(f.owner.userId, f.blockId, f.revision, 'kids'),
   )
+  const download = await f.request(f.path + '/download')
+  expect(download.status).toBe(200)
+  expect(await download.json()).toMatchObject({ pintaLessonStorage: PINTA_LESSON_STORAGE_PROTOCOL,
+    storageKey: pintaLessonDraftSealedKey(f.owner.userId, f.blockId, f.revision, 'kids') })
   const legacy = await f.request(f.path + '/commit', {
     revision: f.revision,
     verifiedFormatVersion: 8,

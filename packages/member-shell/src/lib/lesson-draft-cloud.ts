@@ -48,6 +48,7 @@ export class LessonDraftOutdatedError extends Error {
 
 /** A cópia que está na conta, sem baixar o conteúdo (a decisão de abrir vem antes). */
 export interface LessonDraftRemote {
+  pintaLessonStorage?: unknown
   revision: number
   /** Cloud capability reported by the server, before downloading the document. */
   formatVersion?: number

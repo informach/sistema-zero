@@ -92,6 +92,7 @@ export async function signCreationDownload(
     bytes: ticket.bytes,
     item: ticket.summary,
     parts,
+    ...(ticket.pintaLessonStorage === undefined ? {} : { pintaLessonStorage: ticket.pintaLessonStorage }),
     ...(studioSealReceipt ? { studioSealReceipt } : {}),
     // O relógio do servidor agora: corrige o do aparelho quando o rascunho da aula decide
     // qual versão é a mais nova (a da conta tem `syncedAt` do servidor).
