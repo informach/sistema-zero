@@ -1,22 +1,25 @@
 import { expect, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { PYTHON_PINTA_REGIONS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
 import {
   StudioMasteryReviewRuntimeDecisionSchema,
   type StudioMasteryReviewRuntimeRequest,
 } from '@sistemazero/core/studio/runtime-authorization'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
-import { PYTHON_PINTA_REGIONS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
-import { regionalSceneMaterial } from '../testing/pintaRegionalMaterialFixture'
-import { PGZERO_EXTENSION } from './python/pgzero/contract'
 import { pythonEnvironmentFixture } from '../state/fixtures/pythonEnvironment'
+import { regionalSceneMaterial } from '../testing/pintaRegionalMaterialFixture'
 import { createMasteryReviewPythonRuntimeEnvironment } from './masteryReviewEnvironment'
+import { PGZERO_EXTENSION } from './python/pgzero/contract'
 import { preparePythonExecutionSnapshot } from './python/snapshot'
 
 async function setup(regional = false) {
-  const { project, environment } = await pythonEnvironmentFixture('pro', regional ? [PYTHON_PINTA_REGIONS_FEATURE] : [])
+  const { project, environment } = await pythonEnvironmentFixture(
+    'pro',
+    regional ? [PYTHON_PINTA_REGIONS_FEATURE] : [],
+  )
   if (regional) {
     project.installedExtensions = [{ ...PGZERO_EXTENSION, installedAt: 1 }]
-    project.assets = [{ ...await regionalSceneMaterial(), proPath: 'images/vila.png' }]
+    project.assets = [{ ...(await regionalSceneMaterial()), proPath: 'images/vila.png' }]
   }
   const snapshot = await preparePythonExecutionSnapshot(project)
   const userId = crypto.randomUUID()
@@ -175,7 +178,9 @@ test('revisão regional Python confere o snapshot inteiro sem conceder edição'
   expect(environment.access(f.project).grantedCapabilities).toEqual(['execute'])
   expect(environment.resolvePythonWebExport).toBeUndefined()
   expect(environment.createPythonLanguage).toBeUndefined()
-  expect((await environment.resolvePythonAnalysis(f.project, f.controller.signal)).url).toContain('/analysis.html')
+  expect((await environment.resolvePythonAnalysis(f.project, f.controller.signal)).url).toContain(
+    '/analysis.html',
+  )
   const changed = structuredClone(f.project)
   changed.assets![0]!.regional!.sha256 = '0'.repeat(64)
   await expect(environment.resolvePythonAnalysis(changed, f.controller.signal)).rejects.toThrow()

@@ -1,20 +1,23 @@
 import { expect, test } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
+import { PYTHON_PINTA_REGIONS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
 import { StudioPublicRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
-import { PYTHON_PINTA_REGIONS_FEATURE } from '@sistemazero/core/studio/python-runtime-features'
-import { regionalSceneMaterial } from '../testing/pintaRegionalMaterialFixture'
-import { PGZERO_EXTENSION } from './python/pgzero/contract'
 import { pythonEnvironmentFixture } from '../state/fixtures/pythonEnvironment'
+import { regionalSceneMaterial } from '../testing/pintaRegionalMaterialFixture'
 import { createPublicPythonRuntimeEnvironment } from './publicEnvironment'
+import { PGZERO_EXTENSION } from './python/pgzero/contract'
 import { preparePythonExecutionSnapshot } from './python/snapshot'
 import { assertStudioRuntimeExecutionAccess } from './registry'
 
 async function setup(regional = false) {
-  const { project, environment: approved } = await pythonEnvironmentFixture('pro', regional ? [PYTHON_PINTA_REGIONS_FEATURE] : [])
+  const { project, environment: approved } = await pythonEnvironmentFixture(
+    'pro',
+    regional ? [PYTHON_PINTA_REGIONS_FEATURE] : [],
+  )
   if (regional) {
     project.installedExtensions = [{ ...PGZERO_EXTENSION, installedAt: 1 }]
-    project.assets = [{ ...await regionalSceneMaterial(), proPath: 'images/vila.png' }]
+    project.assets = [{ ...(await regionalSceneMaterial()), proPath: 'images/vila.png' }]
   }
   const snapshot = await preparePythonExecutionSnapshot(project)
   const playId = crypto.randomUUID()
@@ -174,8 +177,15 @@ test('publicação regional Python usa os bytes preservados e continua sem autor
   const environment = await createPublicPythonRuntimeEnvironment(f.options)
   expect(environment.access(f.project).grantedCapabilities).toEqual(['execute'])
   expect(environment.createPythonLanguage).toBeUndefined()
-  expect(f.calls).toEqual([{ playId: f.options.playId, publicationRevision: f.options.publicationRevision }])
-  await environment.authorize?.({ project: f.project, operation: 'execute', revision: f.snapshot.revision, signal: f.controller.signal })
+  expect(f.calls).toEqual([
+    { playId: f.options.playId, publicationRevision: f.options.publicationRevision },
+  ])
+  await environment.authorize?.({
+    project: f.project,
+    operation: 'execute',
+    revision: f.snapshot.revision,
+    signal: f.controller.signal,
+  })
   expect(f.calls).toHaveLength(1)
   const bad = await setup(true)
   bad.respond(async () => ({ ...bad.decision, revision: 'f'.repeat(64) }))
