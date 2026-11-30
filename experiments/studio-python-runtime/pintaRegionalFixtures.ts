@@ -1,4 +1,3 @@
-import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 import { createCanvas } from '@napi-rs/canvas'
 import { nativeImageOf } from '../../packages/pinta/scripts/homologacao/generate'
 import { pythonPygameAffine } from '../../packages/pinta/src/export/pythonPygameAffine'
@@ -13,6 +12,7 @@ import { regionVila } from '../../packages/pinta/src/testing/regionVila'
 import { PYGAME_EXTENSION } from '../../packages/studio/src/runtime/python/pygame/contract'
 import { documentFixture } from '../../packages/studio/src/state/fixtures/projectDocuments'
 import { pythonFilesToTree } from '../../packages/studio/src/state/pythonProjectValidation'
+import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 
 // Qualification-only composition in the project's own source. This does not
 // advertise a new provided module or activate a production runtime release.

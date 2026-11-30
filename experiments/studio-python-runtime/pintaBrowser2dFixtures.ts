@@ -1,4 +1,3 @@
-import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 import { createCanvas } from '@napi-rs/canvas'
 import { nativeImageOf } from '../../packages/pinta/scripts/homologacao/generate'
 import { pngChunk } from '../../packages/pinta/src/export/pngText'
@@ -19,6 +18,7 @@ import {
 } from '../../packages/studio/src/runtime/python/raylib/contract'
 import { documentFixture } from '../../packages/studio/src/state/fixtures/projectDocuments'
 import { pythonFilesToTree } from '../../packages/studio/src/state/pythonProjectValidation'
+import { bindRegionalFixtureAssets } from './pintaRegionalFixtureAssets'
 
 export function isPintaBrowser2dFixture(name: string) {
   return /^pinta-regional-(?:pgzero|raylib2d)(?:-fornecido)?$/.test(name)
