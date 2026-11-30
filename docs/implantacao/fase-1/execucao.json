@@ -12,6 +12,15 @@
   "sourceMatrixSha256": "4155a90f5999558316996edd9b217cb4538d5d77944ccb89448f9ce4f7b83ddd",
   "proposalContractsSha256": "ea39e5fa309746aed052dd3717426328886a35493d6a235f385e498ac732f831",
   "releaseState": "not_released",
+  "executionProtocol": {
+    "changedOn": "2026-11-30",
+    "direction": "Concluir uma etapa, revisar e corrigir seus achados antes da próxima; full review integrado ao final.",
+    "activeTask": "P1-01",
+    "order": ["P1-01", "P1-02", "P1-03", "P1-04", "P1-05", "P1-06", "P1-07", "P1-08", "P1-09", "P1-10", "P1-11", "P1-12", "P1-13", "P1-14", "P1-15", "P1-16", "P1-17", "P1-18", "P1-19", "P1-20", "P1-21"],
+    "partialWorkPreserved": ["P1-02", "P1-03", "P1-04", "P1-10"],
+    "rule": "in_progress registra trabalho parcial existente; apenas activeTask recebe novo desenvolvimento. Dependência cruzada estritamente necessária é registrada na etapa ativa, sem ampliar a outra frente. Nenhum aceite é presumido.",
+    "checkpoint": "docs/implantacao/fase-1/frentes-preservadas.md"
+  },
   "reviewPrerequisite": {
     "resolvedFindings": 13,
     "globalCiAndStagingRollout": "success",

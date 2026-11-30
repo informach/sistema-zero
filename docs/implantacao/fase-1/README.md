@@ -20,10 +20,13 @@ O [registro estruturado](execucao.json) acompanha as 21 tarefas, suas dependênc
 - Testes locais leves e focados, um processo por vez. Suítes completas, tipos, builds e E2E rodam no GitHub. SQL exige PostgreSQL real descartável.
 - Toda alteração de contrato identifica produtor, consumidores, autorização, erro e retomada. Core não importa documentos, serviços ou frameworks.
 - Acompanhamento contínuo, sem pedir nova autorização para cada tarefa já incluída no plano. Registrar bloqueios concretos e continuar os trabalhos independentes.
+- Diretriz de30/11: uma etapa ativa por vez, concluída e revisada antes da seguinte. O registro distingue etapa ativa de trabalho parcial preservado; dependências não autorizam abrir várias funcionalidades em paralelo. Ao final, full review integrado da fase inteira.
 
 ## Situação do registro
 
-P1-01, P1-02, P1-03 e P1-04 estão em andamento. Há contratos compartilhados, persistência e convites familiares, além da fonte e persistência de preços/cotações e da decisão de direitos positivos/continuidade. O [registro do catálogo](catalogo-cotacoes.md) descreve os endpoints, as provas e as limitações atuais. O [adendo de contratos de continuidade](contratos-continuidade.md) delimita o trabalho próprio sem liberar o editor inteiro. Nenhuma das 21 tarefas está integralmente encerrada: leitores, admissão, exclusão, direitos positivos, cotação/checkout, demais fluxos, interface e homologação continuam no plano. As novas rotas de família ainda não foram registradas na aplicação pública. A implementação integral inclui engenharia, conteúdo e operação; artefatos editoriais sem ensaio não equivalem a publicações vendáveis.
+**Etapa ativa: P1-01 — baseline e decisões de transição.** P1-02, P1-03, P1-04 e P1-10 possuem entregas parciais, preservadas para retomada na ordem do plano. O [checkpoint das frentes](frentes-preservadas.md) identifica código publicado, alterações locais, dependências e provas pendentes. Nenhuma das21tarefas está integralmente encerrada.
+
+Há contratos compartilhados, persistência e convites familiares, autorizações, fonte e persistência de preços/cotações, direitos positivos/continuidade e contratos das bibliotecas. Isso não conclui admissão, exclusão, checkout ou qualquer fluxo completo da nova oferta. As novas rotas públicas familiares continuam sem registro. A implementação integral inclui engenharia, conteúdo e operação; artefatos editoriais sem ensaio não equivalem a publicações vendáveis.
 
 
 O [catálogo e suas cotações](catalogo-cotacoes.md) registram as ofertas em rascunho, APIs e tela administrativa de famílias. O [roteiro de migração da identidade](migracao-identidade.md) descreve a coorte congelada e a execução retomável. Esses blocos possuem provas próprias e não representam conclusão da fase inteira.

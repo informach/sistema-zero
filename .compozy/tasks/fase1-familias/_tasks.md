@@ -2,6 +2,8 @@
 
 Controle detalhado: `docs/implantacao/fase-1/execucao.json`. Uma tarefa só termina com sua integração e seus aceites comprovados.
 
+Diretriz30/11: uma etapa por vez, revisão e correções antes da seguinte, full review ao final. **Ativa: P1-01.** P1-02/03/04/10 têm trabalho parcial preservado, sem novas frentes paralelas. Ver docs/implantacao/fase-1/frentes-preservadas.md.
+
 - [ ] P1-01: Fixar baseline, contratos e decisões de transição
 - [ ] P1-02: Família durável, responsáveis e admissão por fonte
 - [ ] P1-03: Direitos positivos, contexto e recursos nativos
