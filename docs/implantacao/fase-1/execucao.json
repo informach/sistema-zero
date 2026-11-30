@@ -354,6 +354,24 @@
           "focusedCore": "2pass/0fail/11asserts",
           "catalogSource": "5pass/0fail/52asserts",
           "catalogSql": "18pass/0fail/68asserts"
+        },
+        {
+          "kind": "family_catalog_preparation",
+          "migration": "0016_large_korvac",
+          "sourceOfferCount": 13,
+          "sourceProductCount": 6,
+          "postgresql": {
+            "passed": 23,
+            "failed": 0,
+            "assertions": 103
+          },
+          "gateway": "2pass/0fail/24asserts",
+          "catalogHttpRegression": "67pass/0fail/185asserts",
+          "adminCatalogRegression": "10pass/0fail/20asserts",
+          "independentReview": "Sem novo achado material no recorte de bootstrap/recibo/Gateway.",
+          "adminPath": "/admin/catalogo/familias",
+          "browserQualification": "pending_github_execution",
+          "scope": "Prepara e consulta hipótese em rascunho; não publica revisão, ativa produtos/ofertas ou cobra. UI ligada ao BFF; navegador e builds aguardam GitHub."
         }
       ],
       "limitations": [

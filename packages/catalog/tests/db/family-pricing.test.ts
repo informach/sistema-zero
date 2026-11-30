@@ -1,7 +1,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
-import { CommercialTermsSchema } from '@sistemazero/core/family-commerce'
+import {
+  CommercialTermsSchema,
+  FamilyCatalogSourceViewSchema,
+} from '@sistemazero/core/family-commerce'
 import { createLogger } from '@sistemazero/core/logging'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -13,6 +16,7 @@ import { GetOfferService } from '../../src/application/get-offer/get-offer.servi
 import { QuoteOfferService } from '../../src/application/quote-offer/quote-offer.service'
 import { ResolveOfferEntitlementsService } from '../../src/application/resolve-offer-entitlements/resolve-offer-entitlements.service'
 import { UpdateOfferService } from '../../src/application/update-offer/update-offer.service'
+import { familyCatalogSourceView } from '../../src/domain/pricing/family-catalog'
 import type { ClaimFamilyQuote } from '../../src/domain/pricing/family-price-revision'
 import { buildFamilyPriceDrafts } from '../../src/domain/pricing/pricing-table'
 import { DrizzleCouponRepository } from '../../src/infrastructure/persistence/drizzle/coupon.repository'
@@ -24,6 +28,8 @@ import { DrizzleFamilyPricingRepository } from '../../src/infrastructure/persist
 import { DrizzleOfferRepository } from '../../src/infrastructure/persistence/drizzle/offer.repository'
 import { DrizzleProductRepository } from '../../src/infrastructure/persistence/drizzle/product.repository'
 import {
+  familyCatalogPreparations,
+  familyPriceHeads,
   familyPriceRevisions,
   familyPricingQuotes,
   offers,
@@ -94,7 +100,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
     await migrate(connection.db, options)
     await migrate(connection.db, options)
     repository = new DrizzleFamilyPricingRepository(connection.db, {
-      newId: randomUUID,
+      newId: () => crypto.randomUUID(),
       quoteTtlSeconds: 900,
       checkoutTermsVersion: 'checkout-test-v1',
     })
@@ -112,7 +118,7 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
   beforeEach(async () => {
     // Banco aleatório criado por este arquivo; nenhuma tabela compartilhada é alcançada.
     await current()
-      .sql`truncate catalog.products, catalog.offers, catalog.family_price_revisions, catalog.family_price_heads, catalog.family_price_publications, catalog.family_pricing_quotes cascade`
+      .sql`truncate catalog.family_catalog_preparations, catalog.products, catalog.offers, catalog.family_price_revisions, catalog.family_price_heads, catalog.family_price_publications, catalog.family_pricing_quotes cascade`
   })
 
   async function draftOffer(code = 'familia-completa-12-meses-v1') {
@@ -775,5 +781,162 @@ describe.skipIf(!configuredUrl)('preço e cotação familiares no PostgreSQL rea
           .where(eq(familyPricingQuotes.id, selected.quoteId))
       )[0]?.claimedOrderId,
     ).toBeNull()
+  })
+
+  function preparationCommand() {
+    return {
+      operationId: randomUUID(),
+      actorUserId: randomUUID(),
+      expectedSourceSha256: familyCatalogSourceView(randomUUID, now).sourceSha256,
+    }
+  }
+
+  test('preparação concorrente cria seis produtos e treze ofertas em rascunho, sem preço publicado', async () => {
+    const command = preparationCommand()
+    const [left, right] = await Promise.all([
+      repository.prepareCatalog(command, now),
+      repository.prepareCatalog(command, now),
+    ])
+    expect(right).toEqual(left)
+    expect(left.products).toHaveLength(6)
+    expect(left.offers).toHaveLength(13)
+    expect(left.products.every((item) => item.created)).toBe(true)
+    expect(left.offers.every((item) => item.created)).toBe(true)
+    const productRows = await current().db.select().from(products)
+    const offerRows = await current().db.select().from(offers)
+    expect(
+      productRows.every(
+        (row) => row.status === 'draft' && row.fulfillment === null && row.primaryOfferId === null,
+      ),
+    ).toBe(true)
+    expect(
+      offerRows.every(
+        (row) => row.status === 'draft' && row.content?.commerceModel === 'family_v2',
+      ),
+    ).toBe(true)
+    expect(await current().db.select().from(familyPriceHeads)).toHaveLength(0)
+    expect(await current().db.select().from(familyPriceRevisions)).toHaveLength(0)
+    const annual = offerRows.find((row) => row.code === 'familia-completa-12-meses-v1')
+    expect(annual).toMatchObject({
+      priceCents: 97000,
+      pricingMode: 'one_time',
+      billingIntervalMonths: null,
+      accessMode: 'fixed',
+      accessDurationValue: 12,
+    })
+    expect((await current().db.select().from(familyCatalogPreparations))[0]?.actorUserId).toBe(
+      command.actorUserId,
+    )
+  })
+
+  test('nova preparação encontra os cadastros sem reprecificar nem reativar ofertas editadas', async () => {
+    const first = await repository.prepareCatalog(preparationCommand(), now)
+    const offerId = first.offers[0]?.id
+    if (!offerId) throw new Error('Oferta ausente.')
+    await current()
+      .db.update(offers)
+      .set({ priceCents: 12345, status: 'paused' })
+      .where(eq(offers.id, offerId))
+    const next = await repository.prepareCatalog(
+      preparationCommand(),
+      new Date(now.getTime() + 1_000),
+    )
+    expect(next.products.every((item) => !item.created)).toBe(true)
+    expect(next.offers.every((item) => !item.created)).toBe(true)
+    expect(
+      (await current().db.select().from(offers).where(eq(offers.id, offerId)))[0],
+    ).toMatchObject({ priceCents: 12345, status: 'paused' })
+    expect(await current().db.select().from(offers)).toHaveLength(13)
+  })
+
+  test('colisão tardia desfaz todos os cadastros novos e conserva a oferta alheia', async () => {
+    const source = familyCatalogSourceView(randomUUID, now)
+    const last = source.offers.at(-1)
+    if (!last) throw new Error('Fonte vazia.')
+    const foreign = await draftOffer(last.code)
+    expect(
+      await failureMessage(() => repository.prepareCatalog(preparationCommand(), now)),
+    ).toContain('outro cadastro')
+    expect(await current().db.select().from(products)).toHaveLength(1)
+    expect(await current().db.select().from(offers)).toHaveLength(1)
+    expect(await current().db.select().from(familyCatalogPreparations)).toHaveLength(0)
+    expect((await current().db.select().from(offers))[0]?.id).toBe(foreign.offerId)
+  })
+
+  test('fonte desatualizada ou replay com autor diferente não muda o catálogo', async () => {
+    const command = preparationCommand()
+    expect(
+      await failureMessage(() =>
+        repository.prepareCatalog({ ...command, expectedSourceSha256: 'f'.repeat(64) }, now),
+      ),
+    ).toContain('fonte de preços mudou')
+    expect(await current().db.select().from(products)).toHaveLength(0)
+    const receipt = await repository.prepareCatalog(command, now)
+    expect(
+      await failureMessage(() =>
+        repository.prepareCatalog({ ...command, actorUserId: randomUUID() }, now),
+      ),
+    ).toContain('outro comando')
+    expect(await repository.prepareCatalog(command, new Date(now.getTime() + 1_000))).toEqual(
+      receipt,
+    )
+  })
+
+  test('fonte e preparo administrativos exigem gestão e não recebem preço ou autor pelo body', async () => {
+    const app = httpApp(false)
+    const headers = {
+      'x-internal-token': 'family-prices-test-token',
+      'x-auth-user-role': 'admin',
+      'x-auth-user-status': 'active',
+      'x-auth-user-id': randomUUID(),
+    }
+    const path = '/catalog/admin/family-prices/source'
+    expect((await app.handle(new Request(`http://test${path}`))).status).toBe(401)
+    expect(
+      (
+        await app.handle(
+          new Request(`http://test${path}`, {
+            headers: { ...headers, 'x-auth-user-role': 'staff' },
+          }),
+        )
+      ).status,
+    ).toBe(403)
+    const response = await app.handle(new Request(`http://test${path}`, { headers }))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    const source = FamilyCatalogSourceViewSchema.parse(await response.json())
+    expect(source.offers).toHaveLength(13)
+    expect(source.approvalState).toBe('hypothesis')
+    const body = { operationId: randomUUID(), expectedSourceSha256: source.sourceSha256 }
+    const prepared = await app.handle(
+      request('/catalog/admin/family-prices/prepare', body, headers),
+    )
+    expect(prepared.status).toBe(200)
+    expect((await current().db.select().from(familyCatalogPreparations))[0]?.actorUserId).toBe(
+      headers['x-auth-user-id'],
+    )
+    expect(
+      (
+        await app.handle(
+          request(
+            '/catalog/admin/family-prices/prepare',
+            { ...body, actorUserId: randomUUID(), priceCents: 1 },
+            headers,
+          ),
+        )
+      ).status,
+    ).toBe(200)
+    // Elysia normaliza campos extras; a autoridade continua no ator da borda e na fonte.
+    expect((await current().db.select().from(familyCatalogPreparations))[0]?.actorUserId).toBe(
+      headers['x-auth-user-id'],
+    )
+    expect(
+      (
+        await current()
+          .db.select()
+          .from(offers)
+          .where(eq(offers.code, 'familia-completa-12-meses-v1'))
+      )[0]?.priceCents,
+    ).toBe(97000)
   })
 })

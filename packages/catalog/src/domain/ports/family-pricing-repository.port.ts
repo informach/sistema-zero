@@ -1,4 +1,9 @@
-import type { FamilyPricingQuote, FamilyQuoteClaim } from '@sistemazero/core/family-commerce'
+import type {
+  FamilyCatalogPreparation,
+  FamilyPricingQuote,
+  FamilyQuoteClaim,
+  PrepareFamilyCatalogCommand,
+} from '@sistemazero/core/family-commerce'
 import type {
   ClaimFamilyQuote,
   FamilyPriceDraftCommand,
@@ -10,6 +15,7 @@ import type {
 
 /** Escritas administrativas e chamadas do checkout são autorizadas pelo caso de uso/borda. */
 export interface FamilyPricingRepository {
+  prepareCatalog(command: PrepareFamilyCatalogCommand, now: Date): Promise<FamilyCatalogPreparation>
   createDraft(command: FamilyPriceDraftCommand, now: Date): Promise<FamilyPriceRevision>
   publish(command: PublishFamilyPrice, now: Date): Promise<FamilyPriceRevision>
   withdraw(command: WithdrawFamilyPrice, now: Date): Promise<void>

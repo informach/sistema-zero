@@ -1,0 +1,40 @@
+name: Famílias e Escolas — interfaces
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'packages/admin/**'
+      - 'packages/catalog/**'
+      - 'packages/core/**'
+      - 'packages/ui/**'
+      - '.github/workflows/familias-escolas-ui.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: familias-escolas-interfaces-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  catalogo-familias:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Instalar Chromium do consumidor
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Catálogo familiar responsivo e retomada de preparação
+        run: node packages/admin/tests/family-catalog-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogo-familias-${{ github.sha }}
+          path: .cache/fase1-familias/catalogo
+          if-no-files-found: ignore
+          retention-days: 7

@@ -36,3 +36,18 @@ Prova atual: 18 cenários SQL/HTTP reais, com 65 verificações, e regressão HT
 
 
 A cotação também congela `FamilyOfferBenefits` por componente. A projeção vem da revisão persistida no Catalog; consumidores não consultam o catálogo corrente para reconstruir o que foi aceito. As capacidades de plano, extra e biblioteca são separadas e expressas por unidade de licença. A prova SQL verifica que duas unidades de biblioteca continuam declarando dois perfis por licença, sem ampliar a capacidade da base.
+
+
+## Preparação administrativa do catálogo
+
+A projeção `GET /catalog/admin/family-prices/source` retorna as treze condições da fonte empacotada, por produto, preço, período, unidade e benefícios, sem custos internos. A preparação `POST /catalog/admin/family-prices/prepare` exige o hash visto pela gestão, a operação e o ator autenticado da borda. Em uma transação, cria seis produtos e treze ofertas como rascunhos e grava recibo auditável. Mesma operação/comando devolve o mesmo recibo; outra preparação reaproveita cadastros reconhecidos sem mudar preços ou estados. Colisão de SKU/código desfaz toda a preparação. Nenhuma revisão de preço, oferta principal, ativação ou cobrança é criada por consequência.
+
+A migration gerada `0016_large_korvac` conserva o recibo da preparação. Rotas de gestão são explícitas no Gateway, exigem JWT de admin/superadmin ativo e auditam mutações. Quote/claim internos aceitam somente HMAC do consumer funnel. No Catalog, o token interno continua obrigatório, o ator vem dos headers confiáveis e preço/ator extras do body não alteram a fonte nem a autoria. A normalização padrão do Elysia descarta campos extras antes do caso de uso.
+
+### Interface do painel
+
+A gestão precisa conferir cobertura e frequência antes de preparar as ofertas. Domínio: família, perfil adicional, biblioteca, Jornada e Arquipélago. A página `Catálogo → Famílias` usa o chassi atual do Admin: fundo `background`, superfície `card`, texto `foreground`, apoio `muted-foreground`, separadores `border` e ação `primary`, com tipografia `font-display` existente, espaçamento de quatro pixels e os componentes compartilhados. Não introduz outra identidade visual.
+
+A tabela relaciona compra, preço/frequência e cobertura da licença; não apresenta indicadores financeiros fictícios. O estado de hipótese acompanha o contexto da preparação. O resumo distingue capacidade familiar, capacidade adicional e cobertura da biblioteca. A ação conserva a chave da operação após resposta perdida, confirma o recibo e informa quantos cadastros foram criados. Trocar a comunidade retira a tela e cancela suas requisições; nenhum rascunho/recibo migra para Adultos. O caminho de erro oferece retomada sem fingir catálogo vazio.
+
+O navegador é verificado somente no GitHub, com o componente e CSS reais, fonte real projetada e fixtures de transporte, em 1440/1024/768/390px, modo escuro, erro/repetição e troca de comunidade com resposta atrasada. Isso não substitui homologação integrada com conta real nem aceite visual humano. Publicação, qualificação efetiva, termo/beneficiário, elegibilidade e checkout seguem abertos; preparar o catálogo não encerra P1-04 nem libera vendas.

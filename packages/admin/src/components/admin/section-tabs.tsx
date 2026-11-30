@@ -61,7 +61,12 @@ export function AlunosTabs() {
 }
 
 export function CatalogTabs() {
-  return <SectionTabs tabs={CATALOG_TABS} label="Catálogo" />
+  const platform = usePlatform()
+  const tabs =
+    platform === 'kids'
+      ? [...CATALOG_TABS, { label: 'Famílias', href: '/admin/catalogo/familias' }]
+      : CATALOG_TABS
+  return <SectionTabs tabs={tabs} label="Catálogo" />
 }
 
 export function PaymentsTabs() {

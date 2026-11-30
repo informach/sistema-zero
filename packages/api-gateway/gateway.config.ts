@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/zappy'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
+import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import {
@@ -1654,6 +1655,7 @@ const config: GatewayConfigInput = {
       transforms: catalogInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    ...familyPricingGatewayRoutes(catalogInternalTransforms),
     // LEITURA admin (listagens paginadas p/ o painel @sistemazero/admin): JWT + RBAC.
     // Caminho `/catalog/admin/*` distinto das leituras públicas `/:slug`.
     {

@@ -96,7 +96,7 @@ export function createApplication(env: Env): Application {
   const server = createServer({
     familyPricing: new FamilyPricingService(
       new DrizzleFamilyPricingRepository(db, {
-        newId: crypto.randomUUID,
+        newId: () => crypto.randomUUID(),
         quoteTtlSeconds: env.FAMILY_QUOTE_TTL_SECONDS,
         checkoutTermsVersion: env.FAMILY_CHECKOUT_TERMS_VERSION ?? null,
       }),

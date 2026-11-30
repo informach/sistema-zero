@@ -1,4 +1,8 @@
-import { FamilyPricingQuoteSchema, FamilyQuoteClaimSchema } from '@sistemazero/core/family-commerce'
+import {
+  FamilyPricingQuoteSchema,
+  FamilyQuoteClaimSchema,
+  type PrepareFamilyCatalogCommand,
+} from '@sistemazero/core/family-commerce'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { FamilyPricingRepository } from '../../../domain/ports/family-pricing-repository.port'
@@ -20,6 +24,7 @@ import {
 } from '../../../domain/pricing/family-price-revision'
 import { buildFamilyPriceDrafts } from '../../../domain/pricing/pricing-table'
 import type { Database } from './db'
+import { prepareFamilyCatalog } from './family-catalog.repository'
 import {
   familyPriceHeads,
   familyPricePublications,
@@ -103,6 +108,10 @@ export class DrizzleFamilyPricingRepository implements FamilyPricingRepository {
       checkoutTermsVersion: string | null
     },
   ) {}
+
+  prepareCatalog(command: PrepareFamilyCatalogCommand, now: Date) {
+    return prepareFamilyCatalog(this.db, this.options.newId, command, now)
+  }
 
   async createDraft(input: FamilyPriceDraftCommand, now: Date) {
     const command = FamilyPriceDraftCommandSchema.parse(input)

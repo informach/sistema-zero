@@ -1,4 +1,7 @@
-import type { FamilyPricingQuote } from '@sistemazero/core/family-commerce'
+import type {
+  FamilyCatalogPreparation,
+  FamilyPricingQuote,
+} from '@sistemazero/core/family-commerce'
 import { sql } from 'drizzle-orm'
 import {
   type AnyPgColumn,
@@ -336,7 +339,18 @@ export const familyPricingQuotes = catalog.table(
   ],
 )
 
+/** Recibo auditável da preparação: sobrevive a retries sem reeditar produtos/ofertas. */
+export const familyCatalogPreparations = catalog.table('family_catalog_preparations', {
+  operationId: uuid('operation_id').primaryKey(),
+  actorUserId: uuid('actor_user_id').notNull(),
+  requestHash: text('request_hash').notNull(),
+  sourceSha256: text('source_sha256').notNull(),
+  document: jsonb('document').$type<FamilyCatalogPreparation>().notNull(),
+  preparedAt: timestamp('prepared_at', { withTimezone: true }).notNull(),
+})
+
 export const schema = {
+  familyCatalogPreparations,
   familyPriceRevisions,
   familyPriceHeads,
   familyPricePublications,

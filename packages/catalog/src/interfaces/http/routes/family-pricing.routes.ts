@@ -40,6 +40,26 @@ export function familyPricingRoutes(deps: {
       throw new ForbiddenError('Use o fluxo interno do checkout.')
   }
   return new Elysia()
+    .get('/catalog/admin/family-prices/source', ({ headers, set }) => {
+      operator(headers)
+      set.headers['cache-control'] = 'private, no-store'
+      return deps.service.source()
+    })
+    .post(
+      '/catalog/admin/family-prices/prepare',
+      ({ headers, body, set }) => {
+        const actorUserId = operator(headers)
+        set.headers['cache-control'] = 'private, no-store'
+        return deps.service.prepareCatalog({ ...body, actorUserId })
+      },
+      {
+        body: t.Object(
+          { operationId: id, expectedSourceSha256: t.String({ pattern: '^[a-f0-9]{64}$' }) },
+          { additionalProperties: false },
+        ),
+      },
+    )
+
     .post(
       '/catalog/admin/family-prices/revisions',
       ({ body, headers, set }) => {

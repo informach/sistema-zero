@@ -1,5 +1,7 @@
+import { PrepareFamilyCatalogCommandSchema } from '@sistemazero/core/family-commerce'
 import type { z } from 'zod'
 import type { FamilyPricingRepository } from '../../domain/ports/family-pricing-repository.port'
+import { familyCatalogSourceView } from '../../domain/pricing/family-catalog'
 import {
   ClaimFamilyQuoteSchema,
   FamilyPriceDraftCommandSchema,
@@ -23,6 +25,15 @@ export class FamilyPricingService {
     private readonly clock: () => Date,
     private readonly salesEnabled: boolean,
   ) {}
+  source() {
+    return familyCatalogSourceView(() => crypto.randomUUID(), this.clock())
+  }
+  prepareCatalog(input: unknown) {
+    return this.repository.prepareCatalog(
+      command(PrepareFamilyCatalogCommandSchema, input),
+      this.clock(),
+    )
+  }
   createDraft(input: unknown) {
     return this.repository.createDraft(command(FamilyPriceDraftCommandSchema, input), this.clock())
   }
