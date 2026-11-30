@@ -37,3 +37,11 @@ O typecheck de Multiplayer passou. A checagem focada em schema, conexão e tabel
 O rig possui SQL real, relógio e descarte. As capacidades `api`, `seedPublication`, `grantInterval`, `startNode` e `stopNode` devem ser ligadas às factories e aos serviços reais em MP-10 a MP-18. Não há resposta HTTP simulada de sucesso para preencher antecipadamente esse contrato. O fechamento de MP-09 exige essa integração e o recibo final; essa pendência não elimina os gates das demais tarefas.
 
 A checagem da base identificou que Auth contém duas migrações adicionais na base publicada. A migração de corte institucional é explicitamente de staging e não deve ser promovida automaticamente como pré-requisito deste trabalho. As mudanças de purpose e desktop precisam reconciliar esse histórico antes de gerar migrações de Auth. Não houve push ou deploy neste checkpoint.
+
+## Integração local e revisão do ensaio
+
+O código entrou na staging local como `e4f27abd3`, com documentação em `b12f623d2`. A primeira conferência local detectou uma premissa incorreta do teste: ele exigia sucesso simultâneo de dois migradores, embora o orçamento de lock seja 1,5 segundo. Um segundo migrador pode receber `55P03` enquanto o primeiro termina. A aplicação continua falhando fechado nesse caso, sem retry oculto ou aumento do orçamento.
+
+A correção `c7e856801`, integrada como `30ed7c147`, exige ao menos um migrador concluído e aceita somente `55P03` do concorrente recusado. Depois executa uma nova chamada explícita de migração. Também força a expiração do lock, confere journal e tempo limitado, e só então testa o cancelamento real por conexão identificada. O ensaio corrigido passou no worktree isolado; na staging local, passaram os 27 testes de banco/runner com 92 asserções e o typecheck de Multiplayer. Não houve mudança da lógica de produção para acomodar o teste.
+
+Antes e depois da integração, os SHA-256 dos três arquivos rastreados pendentes de outras frentes coincidiram. Os 98 caminhos não rastreados anteriores continuaram presentes. Não houve stash, reset, promoção de migrações de Auth, merge integral da base publicada, push ou deploy. Os bancos usados na conferência foram descartados.
