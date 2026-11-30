@@ -2,6 +2,12 @@
 
 ## Diretriz atual: execução sequencial
 
+**657 não resolveu OOM.** Tipos14: trêsgrupos passaram e aprendizagem8GiB abortou novamente, semerrorTS (46506482889/job142157996655). AnotaçãoHTTP écontrato correto mas não demonstrou resolver causa; não aumentarheap/retirartestes. Workflow manual members-types-profile adicionado para traceTS+tempo/RSS sob mesmoconfig8192, somenteGitHub, semdeploy/continuaçãofalse. Disparar após publicar e analisar artefato antes de outro patch de desempenho.
+
+**CIglobal10a todoschecks aprovados, rollout não ocorreu.**46493694267 falhou no selectorbaseline antes de qualquerprovedor, github-http20:40:41Z. Investigar403/limite/paginação usando diagnósticoseguro, semforçarbaseline/waiver. Authsegueúltimoconfirmado8ad. FonteSQL50 e657agorapassaram7/7; SQL091tambémaprovado. Browser091aprovado. Não confundirCIcheckspass comimplantaçãopronta.
+
+**WIP aferição iniciado, NÃO PUBLICADO/SEM DDL:** ADR003, Core/assurance+exportpackage, domain/assurance age-assessment/qualification eunit16/35 passou. Semrepositório/policyreal/aprovação/novarota. Preservarpara retomar após desbloquearqualificação; não incluir no commit do diagnóstico. RestodotrabalhoP1-02 mantido. Gateway32linhas+testefamiliar continuamfora.
+
 **657afa9f2 publicado para qualificar hipótese de tipagem.** Hunk isolado do retornoHTTP no teste+checkpoint; não alterou heap/checks e deixou motivos/adapter fora. Aguardar mesmo grupo aprendizagemGitHub antes de atribuir causalidade ou chamarOOMresolvido. Nova delta motivos/gateway está pronta: SQL29/123, unit25/42, Biome e revisão independente sem novos achados. Adapter SEM composição/worker Auth. Publicar explicitamente sóCorecontrato+Membersmotivos+Authporta/gateway/tests+docs, mantendoGatewayfamília32linhas/testfora. Depois continuar estado canônico de criação/admissão e aferição nesta P1-02, semavançaroutrasetapas.
 
 **Qualificação tipos90dd falhou por memória, não diagnósticoTS.** Members46504522941/job142151093167 chegou8GiB eSIGABRT. Revisão somente leitura encontrou novo sítio de inferência: reservationHttp async devolvia toda cadeiaElysia de buildApp. Anotado retorno como portaHTTP `{handle(Request):Promise<Response>}`, assinatura real da biblioteca, semcast/any/alterar checksouheap. Hipótese mais forte pelo código; ainda NÃO demonstrada como causa até CI do próximoSHA. Publicar hunk isolado+checkpoint para comparação; demais alterações de motivos/gateway permanecemfora.
