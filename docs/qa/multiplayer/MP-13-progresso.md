@@ -4,6 +4,8 @@ Data: 30/11/2026. Estado: **em andamento**. Este checkpoint trata correlação, 
 
 Código da correlação e do comprador: `eef78f698`. A evolução seguinte do período inicial e da fila está registrada em [períodos e recuperação](MP-13-periodos.md). O produtor versionado e a leitura da cabeça financeira atual estão em [fontes financeiras](MP-13-fontes-financeiras.md).
 
+O encaixe da concessão na transação da inbox está registrado em [preparação transacional](MP-13-concessao-transacional.md). A normalização e o consumidor completo continuam pendentes.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.

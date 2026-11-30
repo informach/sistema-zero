@@ -29,6 +29,8 @@ export interface GrantEntitlementUnitOfWork {
   run<T>(accountId: string, operation: (scope: GrantEntitlementScope) => Promise<T>): Promise<T>
 }
 export interface GrantEntitlementScope {
+  /** Explicit owner whose billing lock was acquired by this unit of work. */
+  accountId: string
   entitlements: EntitlementRepository
   contracts: PurchaseContractRepository
 }

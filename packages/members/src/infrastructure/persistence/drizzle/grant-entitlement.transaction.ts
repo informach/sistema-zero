@@ -17,8 +17,9 @@ export class DrizzleGrantEntitlementUnitOfWork implements GrantEntitlementUnitOf
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`set local lock_timeout='1500ms'`)
       await tx.execute(sql`set local statement_timeout='5000ms'`)
-      await lockBillingAccount(tx, accountId)
+      const lockedAccountId = await lockBillingAccount(tx, accountId)
       return operation({
+        accountId: lockedAccountId,
         entitlements: new DrizzleEntitlementRepository(tx),
         contracts: new DrizzlePurchaseContractRepository(tx),
       })

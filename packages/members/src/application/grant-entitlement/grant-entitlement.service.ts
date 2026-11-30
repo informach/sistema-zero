@@ -28,6 +28,7 @@ import type {
 } from '../../domain/ports/catalog-gateway.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type {
+  GrantEntitlementScope,
   GrantEntitlementUnitOfWork,
   PurchaseContractProposal,
   PurchaseContractRepository,
@@ -87,6 +88,18 @@ export interface GrantResult {
   itemsResolved: number
 }
 
+/** Prepared outside locks. Applying uses only the caller's local transaction. */
+export interface PreparedEntitlementGrant {
+  readonly accountId: string
+  readonly source: Readonly<PurchaseSource>
+  apply(scope: GrantEntitlementScope): Promise<GrantResult>
+}
+interface PreparedDefinition {
+  cmd: GrantEntitlementCommand
+  offer: ResolvedOffer | null
+  proposal?: PurchaseContractProposal
+}
+
 /**
  * Motor de concessão. Resolve no catálogo o que a oferta dá direito, congela o
  * snapshot e cria (ou estende, p/ assinatura) uma matrícula por item entregável.
@@ -96,8 +109,46 @@ export class GrantEntitlementService {
   constructor(private readonly deps: GrantEntitlementDeps) {}
 
   async execute(input: GrantEntitlementCommand): Promise<GrantResult> {
+    const prepared = await this.prepareDefinition(input)
+    if (!prepared.offer) return { offerFound: false, granted: 0, itemsResolved: 0 }
+    if (this.deps.unitOfWork)
+      return this.deps.unitOfWork.run(prepared.cmd.userId, (scope) =>
+        this.applyInScope(prepared, scope),
+      )
+    return this.executePrepared(prepared.cmd, prepared.offer, prepared.proposal)
+  }
+
+  /** Compose grants with the financial inbox/projection without opening a second connection. */
+  async prepare(input: GrantEntitlementCommand): Promise<PreparedEntitlementGrant> {
+    const prepared = await this.prepareDefinition(input)
+    const owner = IdentityUuidSchema.safeParse(prepared.cmd.userId)
+    if (!owner.success) throw new PurchaseContractInvalidError()
+    return Object.freeze({
+      accountId: owner.data,
+      source: Object.freeze({ ...purchaseSource(prepared.cmd) }),
+      apply: (scope: GrantEntitlementScope) => this.applyInScope(prepared, scope),
+    })
+  }
+
+  private async applyInScope(prepared: PreparedDefinition, scope: GrantEntitlementScope) {
+    const actual = IdentityUuidSchema.safeParse(scope.accountId),
+      expected = IdentityUuidSchema.safeParse(prepared.cmd.userId)
+    if (!actual.success || !expected.success || actual.data !== expected.data)
+      throw new PurchaseContractConflictError()
+    if (!prepared.offer) return { offerFound: false, granted: 0, itemsResolved: 0 }
+    const scoped = new GrantEntitlementService({
+      ...this.deps,
+      entitlements: scope.entitlements,
+      purchaseContracts: scope.contracts,
+      unitOfWork: undefined,
+    })
+    return scoped.executePrepared(prepared.cmd, prepared.offer, prepared.proposal)
+  }
+
+  private async prepareDefinition(input: GrantEntitlementCommand): Promise<PreparedDefinition> {
     const cmd: GrantEntitlementCommand = {
       ...input,
+      accessPolicy: input.accessPolicy ? { ...input.accessPolicy } : input.accessPolicy,
       grantedAt: new Date(input.grantedAt.getTime()),
       subscription: input.subscription
         ? {
@@ -150,19 +201,8 @@ export class GrantEntitlementService {
         offerRef: cmd.offerRef,
         userId: cmd.userId,
       })
-      return { offerFound: false, granted: 0, itemsResolved: 0 }
     }
-    if (this.deps.unitOfWork)
-      return this.deps.unitOfWork.run(cmd.userId, async (scope) => {
-        const scoped = new GrantEntitlementService({
-          ...this.deps,
-          entitlements: scope.entitlements,
-          purchaseContracts: scope.contracts,
-          unitOfWork: undefined,
-        })
-        return scoped.executePrepared(cmd, offer, proposal)
-      })
-    return this.executePrepared(cmd, offer, proposal)
+    return { cmd, offer: offer ? structuredClone(offer) : null, proposal }
   }
 
   private async executePrepared(

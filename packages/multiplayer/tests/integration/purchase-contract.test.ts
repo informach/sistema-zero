@@ -23,10 +23,12 @@ import {
   PurchaseContractInvalidError,
 } from '../../../members/src/domain/entitlement/purchase-contract'
 import type { PurchaseContractProposal } from '../../../members/src/domain/ports/purchase-contract.port'
+import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleGrantEntitlementUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/grant-entitlement.transaction'
 import { createHostingBenefitsAuditConnection } from '../../../members/src/infrastructure/persistence/drizzle/hosting-benefits-audit'
+import { hostingInbox } from '../../../members/src/infrastructure/persistence/drizzle/hosting-schema'
 import { DrizzlePurchaseContractRepository } from '../../../members/src/infrastructure/persistence/drizzle/purchase-contract.repository'
 import { applyMembersHistory } from '../helpers/members-history'
 import { createMultiplayerRig } from '../helpers/rig'
@@ -145,6 +147,79 @@ test('compra congela o conjunto inteiro e false permanece false após edição e
     expect(row.snapshot.purchaseContract.contractHash).toBe(before!.contractHash)
     expect(new Date(row.expires_at).toISOString()).toBe('2027-07-31T12:00:00.000Z')
   }
+})
+
+test('preparação executa a concessão na mesma transação de uma inbox e conserva a definição após rollback', async () => {
+  const { command, fulfillment } = fixture(2),
+    eventId = randomUUID()
+  const prepared = await service().prepare(command)
+  expect(prepared.accountId).toBe(command.userId)
+  const source = { kind: 'payment', id: command.paymentId }
+  expect(prepared.source).toEqual(source)
+  command.grantedAt.setUTCFullYear(2030)
+  command.accessPolicy = { mode: 'lifetime', durationValue: null, durationUnit: null }
+  fulfillment.items[0]!.fulfillment.studioHosting!.multiplayer = true
+  const apply = (interrupt: boolean) =>
+    connection.db.transaction(async (tx) => {
+      const accountId = await lockBillingAccount(tx, command.userId)
+      const result = await prepared.apply({
+        accountId,
+        entitlements: new DrizzleEntitlementRepository(tx),
+        contracts: new DrizzlePurchaseContractRepository(tx),
+      })
+      await tx.insert(hostingInbox).values({
+        eventId,
+        source: 'test.prepared-grant',
+        aggregateId: command.paymentId,
+        sourceVersion: 1,
+        payloadHash: 'a'.repeat(64),
+        receivedAt: new Date(),
+        processedAt: new Date(),
+        outcome: 'applied',
+      })
+      if (interrupt) throw new Error('Controlled interruption after grant and inbox')
+      return result
+    })
+  expect(String(await failure(apply(true)))).toContain(
+    'Controlled interruption after grant and inbox',
+  )
+  expect(
+    await rig.db.sql`select id from members.entitlements where user_id=${command.userId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db
+      .sql`select source_id from members.purchase_fulfillment_contracts where account_id=${command.userId}`,
+  ).toHaveLength(0)
+  expect(
+    await rig.db.sql`select event_id from members.hosting_inbox where event_id=${eventId}`,
+  ).toHaveLength(0)
+  expect((await apply(false)).granted).toBe(2)
+  const rows = await rig.db
+    .sql`select snapshot,expires_at from members.entitlements where user_id=${command.userId}`
+  expect(rows).toHaveLength(2)
+  for (const row of rows) {
+    expect(new Date(row.expires_at).toISOString()).toBe('2027-07-31T12:00:00.000Z')
+    expect(row.snapshot.fulfillment.studioHosting.multiplayer).toBe(false)
+  }
+  expect(
+    await rig.db.sql`select event_id from members.hosting_inbox where event_id=${eventId}`,
+  ).toHaveLength(1)
+})
+
+test('operação preparada recusa escopo de outra conta antes de qualquer concessão', async () => {
+  const { command } = fixture(),
+    prepared = await service().prepare(command)
+  const otherAccount = randomUUID()
+  const result = await failure(
+    new DrizzleGrantEntitlementUnitOfWork(connection.db).run(otherAccount, (scope) =>
+      prepared.apply(scope),
+    ),
+  )
+  expect(result).toBeInstanceOf(PurchaseContractConflictError)
+  expect(
+    await rig.db
+      .sql`select id from members.entitlements where user_id in (${command.userId},${otherAccount})`,
+  ).toHaveLength(0)
 })
 
 test('falha no segundo item reverte contrato, itens e recibo, permitindo nova entrega inteira', async () => {
