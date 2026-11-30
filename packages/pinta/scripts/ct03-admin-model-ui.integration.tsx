@@ -4,8 +4,8 @@ import { readPintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
 import type { PintaHandle } from '@sistemazero/pinta/lesson'
 import { act, render, screen } from '@testing-library/react'
 import { createCt03CloudFixture } from '../../../scripts/qa/ct03-cloud-fixture'
-import { COPY } from '../src/core/copy'
 import { PintaEmbed } from '../../admin/src/components/pinta/pinta-embed'
+import { COPY } from '../src/core/copy'
 
 for (const missing of [false, true])
   test(missing
