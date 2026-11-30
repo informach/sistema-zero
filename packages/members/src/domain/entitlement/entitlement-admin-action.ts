@@ -61,7 +61,7 @@ function coherent(value: Definition) {
 }
 const definitionSchema = base.refine(coherent)
 const recordSchema = z.strictObject({ ...fields, payloadHash: hash }).refine(coherent)
-const scopeSchema = z.strictObject({
+export const EntitlementAdminActionScopeSchema = z.strictObject({
   entitlementId: IdentityUuidSchema,
   ownerId: IdentityUuidSchema,
   productId: IdentityUuidSchema,
@@ -69,7 +69,7 @@ const scopeSchema = z.strictObject({
   sourceId,
   snapshotHash: hash,
 })
-export type EntitlementAdminActionScope = z.output<typeof scopeSchema>
+export type EntitlementAdminActionScope = z.output<typeof EntitlementAdminActionScopeSchema>
 export type EntitlementAdminActionRecord = Readonly<z.output<typeof recordSchema>>
 export type EntitlementAdminActionRead =
   | { status: 'verified'; record: EntitlementAdminActionRecord; intentKnown: boolean }
@@ -112,7 +112,7 @@ export function readEntitlementAdminAction(
     return { status: 'unresolved', reason: 'unsupported-version' }
   const parsed = recordSchema.safeParse(value)
   if (!parsed.success) return { status: 'unresolved', reason: 'invalid-record' }
-  const binding = scopeSchema.safeParse(expected),
+  const binding = EntitlementAdminActionScopeSchema.safeParse(expected),
     record = parsed.data
   if (
     !binding.success ||

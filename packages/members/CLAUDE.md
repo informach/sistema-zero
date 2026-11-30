@@ -4211,3 +4211,14 @@ Não afirmar que esses registros sozinhos habilitam Multiplayer ou concluem o co
 financeiro: faltam normalizadores reais, prova financeira fresca e autoridades de MP-14.
 O evento novo do Funil segue em 503 até a composição e o aceite integrados. Não fazer backfill
 por intervalos positivos legados nem remover a proteção de versão num retorno de aplicação.
+
+### Precedência por captura financeira
+
+`normalizeFinancialCaptures` conserva `paymentId` e `paidAt` antes da união. A composição
+`normalizeEntitlementFinancialCoverage` aplica o histórico completo de uma matrícula: revogar
+ou expirar corta o dinheiro anterior; restaurar não ressuscita a cauda desse dinheiro. Captura
+durante a suspensão não ativa período futuro depois. Nova captura estritamente após a liberação
+pode sustentar seu próprio período. No mesmo instante entre serviços, manter conferência.
+Não substituir esse cálculo pela cobertura financeira pura, nem interpretar CAS Admin como
+revisão normalizada. A fonte manual continua separada pelo prazo pedido. Isso ainda exige
+integração com estado atual, benefícios, prova fresca, cabeças e concessão na unidade real.

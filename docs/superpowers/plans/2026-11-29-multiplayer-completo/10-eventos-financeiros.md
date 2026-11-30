@@ -32,6 +32,10 @@ O grant V2 deve respeitar a mesma fence financeira. Proteger só a projeção de
 
 Cancelar renovação conserva o período pago. Revogação e estorno têm efeito explícito e mantêm a proveniência de cada fonte. Concessões manuais e licenças não ganham `subscriptionId`; uma licença independente não some com o cancelamento familiar. Exclusão da conta é terminal pela fence existente.
 
+A precedência administrativa é aplicada por captura antes da união financeira. Dinheiro anterior à suspensão é cortado no seu instante e não ressuscita com uma restauração posterior. Pagamento durante a suspensão não ativa um período futuro após a liberação. Dinheiro estritamente posterior à liberação conserva seu próprio período, limitado pela próxima suspensão. Extensão de matrícula ativa não reduz cobertura paga legítima. A fonte manual mantém o prazo realmente pedido, separada do dinheiro; estorno não apaga essa permissão independente.
+
+Pagamento e liberação administrativa no mesmo instante não têm uma ordem comum demonstrada entre serviços: a composição fica em conferência. O mesmo vale para uma revogação anterior cujo instante não é conhecido. Não usar a versão financeira nova, o recebimento do evento ou a validade resultante como prova de novo dinheiro ou nova intenção humana. Os comandos negativos são conservados mesmo se uma revogação e restauração no mesmo milissegundo produzirem lacuna manual vazia. Ver [checkpoint de composição](../../../qa/multiplayer/MP-13-precedencia-financeira-admin.md).
+
 ## Revisão e aceite
 
 O estado normalizado distingue uma fonte resolvida, inclusive vazia, de uma pendência de conferência. Pendência não recebe um instante de revogação inferido do relógio. As maiores versões conhecidas das dependências são retidas durante a pendência; recuperação não aceita uma autoridade mais antiga. Uma decisão administrativa conhecida como inexistente não produz um intervalo manual positivo. O contador normalizado e a definição da fonte são persistidos em histórico imutável, com o ponteiro atual e a referência de outbox no mesmo commit. A definição conserva proprietário e beneficiário, sem expandir matrícula de perfil para a conta inteira.

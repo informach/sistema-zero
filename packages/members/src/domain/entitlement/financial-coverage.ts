@@ -41,6 +41,14 @@ export interface FinancialCoverage {
   windows: FinancialCoverageWindow[]
   review: { paymentId: string; reason: FinancialCoverageReviewReason }[]
 }
+export interface FinancialCaptureCoverage extends Omit<FinancialCoverage, 'windows'> {
+  captures: {
+    paymentId: string
+    paidAt: string
+    startsAt: string
+    endsAt: string | null
+  }[]
+}
 
 /**
  * Pure financial normalization, not authorization. The caller must verify fresh Payments evidence,
@@ -51,6 +59,24 @@ export function normalizeFinancialCoverage(
   rawSnapshot: unknown,
   rawTerms: unknown,
 ): FinancialCoverage {
+  const { captures, ...result } = normalizeFinancialCaptures(rawSnapshot, rawTerms)
+  return {
+    ...result,
+    windows: mergeFinancialCoverageWindows(
+      captures.map(({ paymentId, startsAt, endsAt }) => ({
+        startsAt,
+        endsAt,
+        paymentIds: [paymentId],
+      })),
+    ),
+  }
+}
+
+/** Keep capture attribution until every entitlement-specific authority has been applied. */
+export function normalizeFinancialCaptures(
+  rawSnapshot: unknown,
+  rawTerms: unknown,
+): FinancialCaptureCoverage {
   const parsed = FinancialSourceSnapshotSchema.safeParse(rawSnapshot),
     terms = termsSchema.safeParse(rawTerms)
   if (!parsed.success || !terms.success) throw new FinancialSourceConflictError()
@@ -63,10 +89,10 @@ export function normalizeFinancialCoverage(
     (recurring && oneTimeStartsAt !== null)
   )
     throw new FinancialSourceConflictError()
-  const result: FinancialCoverage = {
+  const result: FinancialCaptureCoverage = {
     source: { kind: recurring ? 'subscription' : 'purchase', id: facts.source.id },
     sourceVersion: snapshot.sourceVersion,
-    windows: [],
+    captures: [],
     review: [],
   }
   const capturedAt = Date.parse(snapshot.capturedAt)
@@ -134,22 +160,23 @@ export function normalizeFinancialCoverage(
     )
       endsAt = capture.refundedAt
     if (endsAt !== null && Date.parse(endsAt) <= Date.parse(startsAt)) continue
-    result.windows.push({ startsAt, endsAt, paymentIds: [capture.paymentId] })
+    result.captures.push({ paymentId: capture.paymentId, paidAt: capture.paidAt, startsAt, endsAt })
   }
-  result.windows = mergeWindows(result.windows)
   return result
 }
 
 /** Union within one real source. Sort once; retain every contributing capture without bridging gaps. */
-function mergeWindows(windows: FinancialCoverageWindow[]): FinancialCoverageWindow[] {
-  windows.sort(
+export function mergeFinancialCoverageWindows(
+  windows: readonly FinancialCoverageWindow[],
+): FinancialCoverageWindow[] {
+  const ordered = [...windows].sort(
     (a, b) =>
       Date.parse(a.startsAt) - Date.parse(b.startsAt) ||
       end(a.endsAt) - end(b.endsAt) ||
       compare(a.paymentIds[0]!, b.paymentIds[0]!),
   )
   const merged: FinancialCoverageWindow[] = []
-  for (const next of windows) {
+  for (const next of ordered) {
     const previous = merged.at(-1)
     if (previous && Date.parse(next.startsAt) <= end(previous.endsAt)) {
       const maximum = Math.max(end(previous.endsAt), end(next.endsAt))

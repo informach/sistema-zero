@@ -10,6 +10,7 @@ import {
   MAX_ENTITLEMENT_ADMIN_ACTIONS,
   normalizeEntitlementAdminTimeline,
 } from '../../../members/src/domain/entitlement/entitlement-admin-timeline'
+import { normalizeEntitlementFinancialCoverage } from '../../../members/src/domain/entitlement/financial-admin-coverage'
 import { lockBillingAccount } from '../../../members/src/infrastructure/persistence/drizzle/billing-owner-lock'
 import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -135,7 +136,7 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
     expiresAt: new Date('2027-01-01T00:00:00.000Z'),
   })
   const actual = f.item.toSnapshot()
-  const { timeline, hosting } = await connection.db.transaction(async (tx) => {
+  const { timeline, hosting, financial } = await connection.db.transaction(async (tx) => {
     await lockBillingAccount(tx, f.item.userId)
     const rows = await tx
       .select()
@@ -143,16 +144,17 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
       .where(eq(entitlementAdminActions.entitlementId, f.item.id))
       .orderBy(entitlementAdminActions.resultingVersion)
       .limit(MAX_ENTITLEMENT_ADMIN_ACTIONS + 1)
+    const auditScope = {
+      entitlementId: actual.id,
+      ownerId: actual.userId,
+      productId: actual.productId,
+      sourceKind: actual.sourceKind,
+      sourceId: actual.sourceId,
+      snapshotHash: createHash('sha256').update(canonicalJson(actual.snapshot)).digest('hex'),
+    }
     const timeline = normalizeEntitlementAdminTimeline(
       rows,
-      {
-        entitlementId: actual.id,
-        ownerId: actual.userId,
-        productId: actual.productId,
-        sourceKind: actual.sourceKind,
-        sourceId: actual.sourceId,
-        snapshotHash: createHash('sha256').update(canonicalJson(actual.snapshot)).digest('hex'),
-      },
+      auditScope,
       operationTime.toISOString(),
     )
     const current = await new DrizzleEntitlementRepository(tx).findById(actual.id)
@@ -162,7 +164,43 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
       rows,
       operationTime.toISOString(),
     )
-    return { timeline, hosting }
+    // Real SQL/Admin intent; the financial source is explicitly controlled, not a provider proof.
+    const financial = normalizeEntitlementFinancialCoverage({
+      snapshot: {
+        version: 1,
+        sourceVersion: 7,
+        capturedAt: operationTime.toISOString(),
+        facts: {
+          source: { kind: 'payment', id: actual.sourceId },
+          consumerId: 'controlled-financial-owner',
+          status: 'PAID',
+          billingIntervalMonths: null,
+          renewalStoppedAt: null,
+          purchaseContract: null,
+          captures: [
+            {
+              paymentId: actual.sourceId,
+              providerPaymentId: 'controlled-provider',
+              state: 'PAID',
+              amountInCents: '9700',
+              currency: 'BRL',
+              paidAt: actual.grantedAt.toISOString(),
+              refundedAt: null,
+              billingPeriod: null,
+              ledgerConfirmed: true,
+            },
+          ],
+        },
+      },
+      terms: {
+        accessPolicy: { mode: 'fixed', durationValue: 6, durationUnit: 'months' },
+        oneTimeStartsAt: actual.grantedAt.toISOString(),
+      },
+      scope: auditScope,
+      actions: rows,
+      asOf: operationTime.toISOString(),
+    })
+    return { timeline, hosting, financial }
   })
   expect(timeline).toMatchObject({ status: 'resolved' })
   if (timeline.status !== 'resolved') throw new Error('Actual SQL admin history did not resolve')
@@ -188,6 +226,17 @@ test('actual SQL admin history yields bounded manual windows and preserves the r
     { startsAt: operationTime.toISOString(), endsAt: '2027-01-01T00:00:00.000Z' },
   ])
   expect(hosting.intervals.every((interval) => interval.benefits.multiplayer)).toBe(true)
+  expect(financial.status).toBe('resolved')
+  if (financial.status !== 'resolved')
+    throw new Error('Actual Admin history did not scope the controlled payment')
+  expect(financial.coverage.windows).toEqual([
+    {
+      startsAt: actual.grantedAt.toISOString(),
+      endsAt: '2026-12-01T12:00:00.000Z',
+      paymentIds: [actual.sourceId],
+    },
+  ])
+  expect(financial.administrativeAuthority).toMatchObject({ kind: 'audit', revision: 3 })
 })
 
 test('actual admin mutation and its explicit provenance commit together without inventing an account or subscription', async () => {
