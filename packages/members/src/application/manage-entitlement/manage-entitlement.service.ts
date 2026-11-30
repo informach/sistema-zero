@@ -31,23 +31,17 @@ export interface ManageEntitlementCommand {
  * persiste com concorrência otimista (`version`). Re-lê p/ devolver a versão atual.
  */
 export class ManageEntitlementService {
-  constructor(
-    private readonly entitlements: EntitlementRepository,
-    private readonly clock: () => Date,
-    private readonly unitOfWork?: EntitlementAdminUnitOfWork,
-  ) {}
+  constructor(private readonly unitOfWork: EntitlementAdminUnitOfWork) {}
 
   async execute(cmd: ManageEntitlementCommand): Promise<AdminEntitlementView> {
     const input = {
       ...cmd,
       ...(cmd.expiresAt ? { expiresAt: new Date(cmd.expiresAt.getTime()) } : {}),
     }
-    const result = this.unitOfWork
-      ? await this.unitOfWork.run(input, (scope) =>
-          this.apply(input, scope.entitlements, scope.now),
-        )
-      : await this.apply(input, this.entitlements, this.clock())
-    // Invalidate only after the production transaction has committed.
+    const result = await this.unitOfWork.run(input, (scope) =>
+      this.apply(input, scope.entitlements, scope.now),
+    )
+    // Invalidate only after the transaction has committed.
     if (input.action !== 'extend') invalidateToolOwnership(result.userId)
     return result
   }

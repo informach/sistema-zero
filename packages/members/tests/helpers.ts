@@ -139,6 +139,7 @@ import { CenariosEmMemoria } from './fakes/cenarios-in-memory'
 import { PublicacoesEmMemoria } from './fakes/cenarios-publicacoes-in-memory'
 import { InMemoryChallengeConfigRepository } from './fakes/challenge-config-in-memory'
 import { InMemoryCreationsRepository } from './fakes/creations-in-memory'
+import { FakeEntitlementAdminUnitOfWork } from './fakes/entitlement-admin-unit-of-work'
 import {
   InMemoryHelpCollectionRepository,
   InMemoryHelpTutorialRepository,
@@ -969,7 +970,8 @@ export function buildApp(
         logger: silentLogger,
       }),
       manageEntitlement:
-        opts.manageEntitlement ?? new ManageEntitlementService(entitlements, clock),
+        opts.manageEntitlement ??
+        new ManageEntitlementService(new FakeEntitlementAdminUnitOfWork(entitlements, clock)),
       teacherThreads,
       challengeAdmin: new ChallengeAdminService(challengeConfig, clock),
       revokeCertificate: new RevokeCertificateService(certificates, clock),

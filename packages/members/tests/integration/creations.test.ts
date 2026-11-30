@@ -12,6 +12,7 @@ import {
   PALETTE_LIBRARY_ITEM_ID,
   PALETTE_LIBRARY_KIND,
 } from '../../src/domain/creations/palette-library'
+import { FakeEntitlementAdminUnitOfWork } from '../fakes/entitlement-admin-unit-of-work'
 import { buildApp, grantCommunity, grantLifetime, seedSampleCourse } from '../helpers'
 
 const USER = '11111111-1111-1111-1111-111111111111'
@@ -1198,7 +1199,9 @@ describe('criações guardadas na conta — HTTP', () => {
     const { ManageEntitlementService } = await import(
       '../../src/application/manage-entitlement/manage-entitlement.service'
     )
-    await new ManageEntitlementService(again.entitlements, () => new Date()).execute({
+    await new ManageEntitlementService(
+      new FakeEntitlementAdminUnitOfWork(again.entitlements, () => new Date()),
+    ).execute({
       id: seeded.id,
       action: 'revoke',
     })

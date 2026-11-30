@@ -739,8 +739,6 @@ test('actual admin authority can update a fenced source, but an unsigned marker 
   )
   if (!item) throw new Error('Controlled entitlement missing')
   const admin = new ManageEntitlementService(
-    repo,
-    f.clock,
     new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
   )
   await admin.execute({

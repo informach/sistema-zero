@@ -20,6 +20,8 @@ O pedido exato de validade, separado do resultado e sem inventar o histórico, e
 
 A validação dos formatos antigos e novos com vínculo externo à matrícula está em [leitura administrativa](MP-13-leitura-admin.md). O resultado ainda precisa participar do cálculo completo da autoridade.
 
+A gestão administrativa exige a transação de auditoria em todo construtor, conforme [transação obrigatória](MP-13-transacao-admin-obrigatoria.md). O serviço não mantém uma alternativa produtiva de escrita sem essa unidade.
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. A revisão seguinte corrigiu a conferência do dono: o Gateway re-assina como seu consumidor no Payments, que pode diferir de `FUNNEL_CONSUMER_ID`. Após verificar o webhook, ele atesta essa identidade em um header reservado, removido de toda entrada externa.

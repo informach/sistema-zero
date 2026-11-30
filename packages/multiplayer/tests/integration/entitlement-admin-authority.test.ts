@@ -89,8 +89,6 @@ async function fixture(expiresAt: Date | null = new Date('2027-05-01T00:00:00.00
   const repository = new DrizzleEntitlementRepository(connection.db)
   await repository.save(item)
   const service = new ManageEntitlementService(
-    repository,
-    clock,
     new DrizzleEntitlementAdminUnitOfWork(connection.db, clock),
   )
   return { item, actorId, repository, service }
@@ -277,8 +275,6 @@ test('a real audit insertion failure rolls back the entitlement mutation and per
 test('concurrent admin changes serialize in two SQL connections and retain both actual intents', async () => {
   const f = await fixture()
   const second = new ManageEntitlementService(
-    new DrizzleEntitlementRepository(other.db),
-    clock,
     new DrizzleEntitlementAdminUnitOfWork(other.db, clock),
   )
   await Promise.all([
@@ -357,8 +353,6 @@ test('a backwards server clock cannot backdate new administrative authority', as
   await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
   const oldClock = () => new Date('2026-11-29T12:00:00.000Z')
   const oldService = new ManageEntitlementService(
-    f.repository,
-    oldClock,
     new DrizzleEntitlementAdminUnitOfWork(connection.db, oldClock),
   )
   const error = await rejected(
