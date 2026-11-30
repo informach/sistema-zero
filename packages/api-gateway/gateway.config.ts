@@ -11,6 +11,7 @@ import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { familyPricingGatewayRoutes } from './src/infrastructure/config/family-pricing-routes'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
+import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import {
   pintaCausalRoutes,
@@ -1674,6 +1675,7 @@ const config: GatewayConfigInput = {
     ...familyPricingGatewayRoutes(catalogInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
+    ...guardianshipPolicyGatewayRoutes(authInternalTransforms),
     // LEITURA admin (listagens paginadas p/ o painel @sistemazero/admin): JWT + RBAC.
     // Caminho `/catalog/admin/*` distinto das leituras públicas `/:slug`.
     {

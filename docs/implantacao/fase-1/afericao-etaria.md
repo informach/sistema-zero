@@ -182,7 +182,13 @@ existente da ficha passou em processo isolado; SQL/unidade48/220 passaram após
 acrescentar readAt. Reviews-015 registra um achado corrigido com RED/GREEN e
 revisão independente limpa. A prova de navegador foi ampliada com formulário
 manual, cinco larguras, perda de resposta e retirada. Qualificação desse novo
-recorte no GitHub e inspeção das imagens ainda pendentes.
+recorte passou no navegador46530856465 doed367238c; artefatos baixados em
+browser-ed36723, avaliações768/320 inspecionadas. Fontes e identidade do Console
+preservadas, sem transbordamento horizontal; corpo do diálogo rola mantendo
+cabeçalho/rodapé acessíveis. SQL7remoto46530856437 passou. Tipos identidade,
+aprendizagem e financeiro aprovados; interfaces ainda em execução na consulta.
+Tipos completos do produtorc67 passaram em46529077564 e da integraçãoed367238c
+em46530856423 (quatro grupos). Isso não é prova de rollout.
 
 Faltam o registro da declaração pelo responsável real na criação, o leitor atual
 ligado aos consumidores, qualificação integrada das avaliações manuais, regularização

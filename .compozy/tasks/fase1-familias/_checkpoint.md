@@ -2,6 +2,34 @@
 
 ## Diretriz atual: execução sequencial
 
+**Pronto para publicar produtor da política de responsabilidade inicial.** ADR004,
+Coreguardianship, domínio puro, repo3tabelas0042_graceful_human_cannonball e serviço/
+DI/5rotasadmin/Gateway exato. Só nova persistência; sem política real/declaração ou
+guarda inicial gravada, semUI e semwriter/worker porfonte conectado. Novos17/99+
+regressão48/220=65/319, servidor135/524, Gateway3/122, Biomefocado+guardDDL+
+drizzle-kitcheck aprovados. Revisãoindependentesemachados persistência/DI/bordas.
+0042familiar_molten_man eraefêmera,nunca publicada/aplicada; dropCLIseleçãoexata e
+regeneração oficial geraram0042graceful; não editar geradosapóspush. Preflightreadonly
+23:15UTC confirmou0tabelasnovas/sha256nativoPG18 stagingAuth8ad/prodAuthd726.
+Gateway contém34linhasWIP:2novasguardianpolicyimport/spread+32famíliaANTIGAS.
+Antescommit, gitapply-R .tmp/p1-02-family-gateway-before-learner.patch (checkpassou),
+stagesó2novaslinhas/arquivo; apóscommitrestaurarpatch. Testfamily-identityuntracked
+continuaFORA. Ed367tipos46530856423SUCCESS4grupos; browser46530856465+SQL46530856437
+SUCCESS eimagensinspecionadas. EtapaP1-02ativa; sóP1-01fechada. Próximo:UIpolítica,
+aceite/guarda real+intenção/worker fonte, demaisfamília/convites/remoçãoV2.
+
+**ed367238c publicado e navegador/SQL aprovados.** Browser46530856465SUCCESS:
+componentesreaisdepolíticas+AgeEntry/Dialog,5larguras,ACKperdido→GETreconciliação,
+retiradaidempotente. Artefatos browser-ed36723 baixados; avaliacao768/320 inspecionadas
+(fontesConsole,legibilidade,scrollinterno,cabeçalho/rodapéfixos,semoverflowhorizontal).
+SQL7remoto46530856437SUCCESS. Tipos ed367identidade/aprendizagem/financeiroaprovados,
+interfacesemexecuçãoúltimaconsulta; c67tipos46529077564SUCCESS4grupos.
+AindaSEMnovoconfirmaçãorolloutAuth; 8adúltimofato. SomenteP1-01fechada, P1-02ativa.
+Revisãoarquiteturalsomenteleitura solicitada aoagenteexistente sobrelacunas da
+criação/admissãonova eautoridadeinicial; nãoinventarlegacy_owner_recordnemexigência
+universalderevisãomanual. Próximo concluirdesenhocanônico e implementarintenção
+durável+declaraçãoreal/fontereservada. Não encerrarobjetivopelasfundaçõesetárias.
+
 **WIP pronto para publicar UI/BFF de avaliação manual na ficha Kids.** Core/Auth
 acrescentam apenas readAt no caso; serverage-assessments e3shims/BFFcorrelacionados;
 AgeAssessmentEntry/Dialog na fichaadministrativa. Não incluiGateway32linhasfamília.

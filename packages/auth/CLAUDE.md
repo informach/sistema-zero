@@ -17,6 +17,17 @@ Não ligar as rotas públicas de família antes dessas dependências.
 
 ## Fundação familiar da fase 1 (em implementação)
 
+Política de responsabilidade inicial separada em Core `/guardianship`, domínio
+family/guardianship-policy e repositório/serviço próprios. Nova0042 gerada cria
+apenas políticas/revisões/retiradas. Corpo canônico/hash SQL, aprovaçãoFK real,
+CAS e replay sem ressurreição; substituída é superseded, retirada explícita terminal.
+Cinco rotasadmin têm DI real e Gateway exato; guard compartilhado com aferição
+preserva token obrigatório/papelatual/recusasKids/suporte/desktop. Novos17/99 e
+regressão48/220 (65/319), servidor135/524, Gateway3/122 passaram. Preflight readonly
+23:15UTC confirmou tabelas ausentes e sha256 nativo em ambos ambientes. SEM política
+operacional aprovada, UI ou declaração/guarda inicial persistida; criação/worker
+por fonte continuam abertos. Ver ADR004 e responsabilidade-inicial.md.
+
 `Core/assurance`, domínio `assurance` e `DrizzleAssurancePolicyRepository` preparam
 políticas etárias imutáveis por finalidade/sujeito, CAS, revisão real com FK,
 retirada terminal, hash recalculado e qualificação com lease de dois segundos.

@@ -16,6 +16,7 @@ import {
   PROFILE_GUARDIAN_PERMISSIONS,
   type ProfileGuardianPermission,
 } from '@sistemazero/core/family-identity'
+import { GUARDIANSHIP_POLICY_WITHDRAW_REASONS } from '@sistemazero/core/guardianship'
 import {
   INSTITUTION_GRADES,
   INSTITUTION_KINDS,
@@ -1520,7 +1521,132 @@ export const assuranceDecisionRevocations = auth.table(
   ],
 )
 
+/** Initial responsibility policy, separate from age evidence and optional consent. */
+export const guardianshipPolicies = auth.table(
+  'guardianship_policies',
+  {
+    id: uuid('id').primaryKey(),
+    policyVersion: text('policy_version').notNull(),
+    canonicalBody: text('canonical_body').notNull(),
+    bodySha256: text('body_sha256').notNull(),
+    state: text('state', { enum: ['draft', 'published', 'superseded', 'withdrawn'] })
+      .notNull()
+      .default('draft'),
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    publicationRef: uuid('publication_ref'),
+    withdrawalRef: uuid('withdrawal_ref'),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('guardianship_policies_version_uq').on(t.policyVersion),
+    unique('guardianship_policies_hash_uq').on(t.id, t.bodySha256),
+    uniqueIndex('guardianship_policies_published_uq')
+      .on(sql`(true)`)
+      .where(sql`${t.state} = 'published'`),
+    foreignKey({
+      name: 'guardianship_policies_review_fk',
+      columns: [t.publicationRef, t.id, t.bodySha256],
+      foreignColumns: [
+        guardianshipPolicyReviews.id,
+        guardianshipPolicyReviews.policyId,
+        guardianshipPolicyReviews.bodySha256,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'guardianship_policies_withdrawal_fk',
+      columns: [t.withdrawalRef, t.id, t.bodySha256],
+      foreignColumns: [
+        guardianshipPolicyWithdrawals.id,
+        guardianshipPolicyWithdrawals.policyId,
+        guardianshipPolicyWithdrawals.bodySha256,
+      ],
+    }).onDelete('restrict'),
+    check(
+      'guardianship_policies_state_ck',
+      sql`${t.state} in ('draft','published','superseded','withdrawn')`,
+    ),
+    check(
+      'guardianship_policies_publication_ck',
+      sql`(${t.state} = 'draft') = (${t.publicationRef} is null)`,
+    ),
+    check(
+      'guardianship_policies_withdrawal_ck',
+      sql`(${t.state} = 'withdrawn') = (${t.withdrawalRef} is not null)`,
+    ),
+    check(
+      'guardianship_policies_hash_ck',
+      sql`${t.bodySha256} = encode(sha256(convert_to(${t.canonicalBody}, 'UTF8')), 'hex')`,
+    ),
+    check(
+      'guardianship_policies_body_ck',
+      sql`octet_length(${t.canonicalBody}) <= 32768 and (${t.canonicalBody}::jsonb->>'policyVersion') is not null and ${t.canonicalBody}::jsonb->>'policyVersion' = ${t.policyVersion}`,
+    ),
+  ],
+)
+export const guardianshipPolicyReviews = auth.table(
+  'guardianship_policy_reviews',
+  {
+    id: uuid('id').primaryKey(),
+    requestId: uuid('request_id').notNull(),
+    policyId: uuid('policy_id')
+      .notNull()
+      .references(() => guardianshipPolicies.id, { onDelete: 'restrict' }),
+    bodySha256: text('body_sha256').notNull(),
+    reviewedBy: uuid('reviewed_by').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }).notNull(),
+    previousPolicyId: uuid('previous_policy_id').references(() => guardianshipPolicies.id, {
+      onDelete: 'restrict',
+    }),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('guardianship_policy_reviews_request_uq').on(t.requestId),
+    unique('guardianship_policy_reviews_policy_uq').on(t.policyId),
+    unique('guardianship_policy_reviews_identity_uq').on(t.id, t.policyId, t.bodySha256),
+    unique('guardianship_policy_reviews_body_uq').on(t.policyId, t.bodySha256),
+    foreignKey({
+      name: 'guardianship_policy_reviews_body_fk',
+      columns: [t.policyId, t.bodySha256],
+      foreignColumns: [guardianshipPolicies.id, guardianshipPolicies.bodySha256],
+    }).onDelete('restrict'),
+    check(
+      'guardianship_policy_reviews_previous_ck',
+      sql`${t.previousPolicyId} is null or ${t.previousPolicyId} <> ${t.policyId}`,
+    ),
+  ],
+)
+export const guardianshipPolicyWithdrawals = auth.table(
+  'guardianship_policy_withdrawals',
+  {
+    id: uuid('id').primaryKey(),
+    requestId: uuid('request_id').notNull(),
+    policyId: uuid('policy_id')
+      .notNull()
+      .references(() => guardianshipPolicies.id, { onDelete: 'restrict' }),
+    bodySha256: text('body_sha256').notNull(),
+    withdrawnBy: uuid('withdrawn_by').notNull(),
+    withdrawnAt: timestamp('withdrawn_at', { withTimezone: true }).notNull(),
+    reason: text('reason', { enum: GUARDIANSHIP_POLICY_WITHDRAW_REASONS }).notNull(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    unique('guardianship_policy_withdrawals_request_uq').on(t.requestId),
+    unique('guardianship_policy_withdrawals_policy_uq').on(t.policyId),
+    unique('guardianship_policy_withdrawals_identity_uq').on(t.id, t.policyId, t.bodySha256),
+    foreignKey({
+      name: 'guardianship_policy_withdrawals_body_fk',
+      columns: [t.policyId, t.bodySha256],
+      foreignColumns: [guardianshipPolicyReviews.policyId, guardianshipPolicyReviews.bodySha256],
+    }).onDelete('restrict'),
+    check(
+      'guardianship_policy_withdrawals_reason_ck',
+      sql`${t.reason} in (${sqlList(GUARDIANSHIP_POLICY_WITHDRAW_REASONS)})`,
+    ),
+  ],
+)
+
 export const schema = {
+  guardianshipPolicies,
+  guardianshipPolicyReviews,
+  guardianshipPolicyWithdrawals,
   assurancePolicies,
   assurancePolicyReviews,
   assurancePolicyWithdrawals,

@@ -19,6 +19,7 @@ import { DesktopSessionService } from './application/desktop/desktop-session.ser
 import { EnsureBuyerService } from './application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from './application/get-me/get-me.service'
 import { GetOwnProfileService } from './application/get-me/get-own-profile.service'
+import { GuardianshipPolicyService } from './application/guardians/guardianship-policy.service'
 import { ChangeImpersonationModeService } from './application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from './application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from './application/impersonation/exchange-impersonation-token.service'
@@ -78,6 +79,7 @@ import { DrizzleConsentPolicyRepository } from './infrastructure/persistence/dri
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleDesktopSessionRepository } from './infrastructure/persistence/drizzle/desktop-session.repository'
 import { DrizzleGuardianAuthorizationRepository } from './infrastructure/persistence/drizzle/guardian-authorization.repository'
+import { DrizzleGuardianshipPolicyRepository } from './infrastructure/persistence/drizzle/guardianship-policy.repository'
 import { DrizzleImpersonationTokenRepository } from './infrastructure/persistence/drizzle/impersonation-token.repository'
 import { DrizzleInstitutionLinkRepository } from './infrastructure/persistence/drizzle/institution-link.repository'
 import { DrizzleLearnerProfileRepository } from './infrastructure/persistence/drizzle/learner-profile.repository'
@@ -420,6 +422,13 @@ export async function createApplication(env: Env): Promise<Application> {
   }
 
   const server = createServer({
+    guardianshipPolicies: new GuardianshipPolicyService(
+      new DrizzleGuardianshipPolicyRepository(
+        db,
+        () => new Date(),
+        () => crypto.randomUUID(),
+      ),
+    ),
     assurance: new AssuranceService(
       new DrizzleAssurancePolicyRepository(
         db,

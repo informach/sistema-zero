@@ -18,6 +18,7 @@ import { AssuranceService } from '../../src/application/assurance/assurance.serv
 import { EnsureBuyerService } from '../../src/application/ensure-buyer/ensure-buyer.service'
 import { GetMeService } from '../../src/application/get-me/get-me.service'
 import { GetOwnProfileService } from '../../src/application/get-me/get-own-profile.service'
+import { GuardianshipPolicyService } from '../../src/application/guardians/guardianship-policy.service'
 import { ChangeImpersonationModeService } from '../../src/application/impersonation/change-impersonation-mode.service'
 import { CreateImpersonationTokenService } from '../../src/application/impersonation/create-impersonation-token.service'
 import { ExchangeImpersonationTokenService } from '../../src/application/impersonation/exchange-impersonation-token.service'
@@ -272,6 +273,14 @@ function buildApp(
     )
   }
   const app = createServer({
+    guardianshipPolicies: new GuardianshipPolicyService({
+      createDraft: unexpectedAssuranceCall,
+      publish: unexpectedAssuranceCall,
+      withdraw: unexpectedAssuranceCall,
+      review: unexpectedAssuranceCall,
+      list: unexpectedAssuranceCall,
+      current: unexpectedAssuranceCall,
+    }),
     assurance: new AssuranceService(
       {
         createDraft: unexpectedAssuranceCall,
@@ -3938,4 +3947,31 @@ test('aferição está registrada no servidor e recusa origem inválida antes do
       )
     ).status,
   ).toBe(403)
+})
+
+test('política de responsabilidade está registrada e recusa origem não administrativa antes do domínio', async () => {
+  const { app } = buildApp()
+  const path = '/auth/admin/guardianship-policies'
+  expect((await app.handle(new Request(`http://localhost${path}`))).status).toBe(401)
+  const header = {
+    'x-internal-token': INTERNAL_TOKEN,
+    'x-auth-user-id': randomUUID(),
+    'x-auth-user-role': 'admin',
+    'x-auth-user-status': 'active',
+  }
+  const rejectedContexts: Record<string, string>[] = [
+    { 'x-auth-user-role': 'customer' },
+    { 'x-auth-kids-context': 'parent' },
+    { 'x-auth-kids-context': 'student' },
+    { 'x-auth-impersonator-id': randomUUID() },
+    { 'x-auth-desktop-device-id': randomUUID() },
+  ]
+  for (const invalid of rejectedContexts)
+    expect(
+      (
+        await app.handle(
+          new Request(`http://localhost${path}`, { headers: { ...header, ...invalid } }),
+        )
+      ).status,
+    ).toBe(403)
 })

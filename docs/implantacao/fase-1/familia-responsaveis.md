@@ -11,10 +11,10 @@ Etapa ativa. A fundação já existente será integrada até cumprir os cenário
 | Aparelhos familiares e arquivo terminal | a6d01d99f publicado, tipos14/SQL7 aprovados; ativação aguarda produtor implantado |
 | Sessões genéricas e diretório parental | [Leitores preparados](leitores-parentais.md),602542269 publicado, SQL7 remoto aprovado; tipos e implantação em acompanhamento |
 | Comandos com SID/recência até o commit | [Preparação transacional](comandos-parentais.md), SQL154/669 e HTTP59/240, revisão independente sem novos achados; qualificação remota e implantação pendentes antes de montar as rotas públicas |
-| Cadastro privado e cercas de edição/arquivo/listas | [Preparação por guarda atual](cadastro-parental.md), SQL169/752, Study28/151 e revisão008; ainda sem BFF/UI/registro público |
+| Cadastro privado e cercas de edição/arquivo/listas | [Preparação por guarda atual](cadastro-parental.md); autoedição Kids integrada e qualificada no0228. Cadastro parental/arquivo canônico e diretório ainda sem integração completa |
 | BFF e experiência de responsáveis/convidados | Integração pendente |
-| Admissão por fonte/capacidade e ingresso sem assinatura | Pendente |
-| Aferição e regularização por risco | Pendente |
+| Admissão por fonte/capacidade e ingresso sem assinatura | [Produtor de reserva Members e transporte Auth preparados](admissao-por-fonte.md); intenção/worker/criação e UX ainda pendentes |
+| Aferição e regularização por risco | [Políticas, ledger, leitor e gestão administrativa integrados](afericao-etaria.md); navegador46530856465/SQL7 aprovados. Declaração da criação, política real, consumidores e regularização familiar ainda pendentes |
 | Remoção adulta V2 sem apagar a criança | Pendente |
 | Revisão completa e aceite da P1-02 | Pendente; nenhuma das pendências acima é dispensada |
 

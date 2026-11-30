@@ -13,7 +13,6 @@ import {
   type WithdrawAssurancePolicyCommand,
   WithdrawAssurancePolicyCommandSchema,
 } from '@sistemazero/core/assurance'
-import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, gt, inArray, sql } from 'drizzle-orm'
@@ -22,7 +21,7 @@ import {
   assurancePolicyHash,
 } from '../../../domain/assurance/assurance-policy'
 import type { AssurancePolicyRepository } from '../../../domain/ports/assurance-policy-repository.port'
-import { activeAccountPredicate } from './account-deletion-state'
+import { lockCurrentAdmin, requireCurrentAdmin } from './administrative-authority-state'
 import type { Database } from './db'
 import {
   assurancePolicies,
@@ -30,7 +29,6 @@ import {
   assurancePolicyReviews,
   assurancePolicyWithdrawals,
   auditLogs,
-  users,
 } from './schema'
 
 type ReadDb = Pick<Database, 'select'>
@@ -140,25 +138,6 @@ function assembleDocument(
   return checked.data
 }
 
-export async function requireCurrentAssuranceAdmin(db: ReadDb, actor: string) {
-  const [row] = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(
-      and(
-        eq(users.id, actor),
-        activeAccountPredicate(),
-        inArray(users.role, ['admin', 'superadmin']),
-      ),
-    )
-    .limit(1)
-  if (!row) throw new ForbiddenError('Esta ação exige uma conta administrativa ativa.')
-}
-async function lockAdmin(tx: Transaction, actor: string) {
-  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${actor}`}, 0))`)
-  await tx.select({ id: users.id }).from(users).where(eq(users.id, actor)).limit(1).for('update')
-  await requireCurrentAssuranceAdmin(tx, actor)
-}
 async function lockRequest(tx: Transaction, requestId: string) {
   await tx.execute(
     sql`select pg_advisory_xact_lock(hashtextextended(${`assurance-request:${requestId}`}, 0))`,
@@ -229,7 +208,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
     const actor = IdentityUuidSchema.parse(actorInput),
       command = CreateAssurancePolicyCommandSchema.parse(input)
     return this.db.transaction(async (tx) => {
-      await lockAdmin(tx, actor)
+      await lockCurrentAdmin(tx, actor)
       await lockRequest(tx, command.requestId)
       await lockScope(tx, command.purpose, command.subjectKind)
       const existing = await readAssurancePolicyDocument(tx, command.requestId),
@@ -287,7 +266,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
       command = PublishAssurancePolicyCommandSchema.parse(input)
     const hash = sha256Hex(JSON.stringify({ operation: 'assurance-policy-publish', command }))
     return this.db.transaction(async (tx) => {
-      await lockAdmin(tx, actor)
+      await lockCurrentAdmin(tx, actor)
       await lockRequest(tx, command.requestId)
       const found = await readAssurancePolicyDocument(tx, command.policyId)
       if (!found) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
@@ -365,7 +344,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
       command = WithdrawAssurancePolicyCommandSchema.parse(input)
     const hash = sha256Hex(JSON.stringify({ operation: 'assurance-policy-withdraw', command }))
     return this.db.transaction(async (tx) => {
-      await lockAdmin(tx, actor)
+      await lockCurrentAdmin(tx, actor)
       await lockRequest(tx, command.requestId)
       const found = await readAssurancePolicyDocument(tx, command.policyId)
       if (!found) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
@@ -422,7 +401,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
       policyId = IdentityUuidSchema.parse(policyInput)
     return this.db.transaction(
       async (tx) => {
-        await requireCurrentAssuranceAdmin(tx, actor)
+        await requireCurrentAdmin(tx, actor)
         const document = await readAssurancePolicyDocument(tx, policyId)
         if (!document) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
         return document
@@ -436,7 +415,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
       policyId = IdentityUuidSchema.parse(policyInput)
     return this.db.transaction(
       async (tx) => {
-        await requireCurrentAssuranceAdmin(tx, actor)
+        await requireCurrentAdmin(tx, actor)
         const document = await readAssurancePolicyDocument(tx, policyId)
         if (!document) throw new AssurancePolicyCommandError('ASSURANCE_POLICY_NOT_FOUND')
         const [current] = await tx
@@ -464,7 +443,7 @@ export class DrizzleAssurancePolicyRepository implements AssurancePolicyReposito
       filter = AssurancePolicyFilterSchema.parse(input)
     return this.db.transaction(
       async (tx) => {
-        await requireCurrentAssuranceAdmin(tx, actor)
+        await requireCurrentAdmin(tx, actor)
         const rows = await tx
           .select()
           .from(assurancePolicies)

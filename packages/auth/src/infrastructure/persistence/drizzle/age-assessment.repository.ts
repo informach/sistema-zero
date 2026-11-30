@@ -29,10 +29,8 @@ import {
 import { qualifyAge } from '../../../domain/assurance/age-qualification'
 import type { AgeAssessmentRepository } from '../../../domain/ports/age-assessment-repository.port'
 import { activeAccountPredicate } from './account-deletion-state'
-import {
-  readAssurancePolicyDocument,
-  requireCurrentAssuranceAdmin,
-} from './assurance-policy.repository'
+import { requireCurrentAdmin } from './administrative-authority-state'
+import { readAssurancePolicyDocument } from './assurance-policy.repository'
 import type { Database } from './db'
 import {
   assuranceDecisionRevocations,
@@ -275,7 +273,7 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
         tx,
         command.subject.kind === 'account' ? [actor, command.subject.accountId] : [actor],
       )
-      await requireCurrentAssuranceAdmin(tx, actor)
+      await requireCurrentAdmin(tx, actor)
       const [profile] =
         command.subject.kind === 'profile'
           ? await tx
@@ -426,7 +424,7 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
     const hash = sha256Hex(JSON.stringify({ operation: 'revoke-age-assessment', actor, command }))
     return this.db.transaction(async (tx) => {
       await lockAccounts(tx, [actor])
-      await requireCurrentAssuranceAdmin(tx, actor)
+      await requireCurrentAdmin(tx, actor)
       await lockOperation(tx, actor, command.requestId)
       const found = await assessmentById(tx, command.assessmentId)
       if (!found) throw new AgeAssessmentConflictError()
@@ -500,7 +498,7 @@ export class DrizzleAgeAssessmentRepository implements AgeAssessmentRepository {
     return this.db.transaction(
       async (tx) => {
         const startedAt = clockNow(this.clock)
-        await requireCurrentAssuranceAdmin(tx, actor)
+        await requireCurrentAdmin(tx, actor)
         const facts = await readCurrentAgeFacts(tx, subject, purpose, this.clock, startedAt)
         if (!subjectPresent(facts, subject)) throw new AgeAssessmentSubjectNotFoundError()
         const row = facts.rows[0]

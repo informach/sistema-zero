@@ -20,6 +20,7 @@ import type { DesktopSessionService } from '../../application/desktop/desktop-se
 import type { EnsureBuyerService } from '../../application/ensure-buyer/ensure-buyer.service'
 import type { GetMeService } from '../../application/get-me/get-me.service'
 import type { GetOwnProfileService } from '../../application/get-me/get-own-profile.service'
+import type { GuardianshipPolicyService } from '../../application/guardians/guardianship-policy.service'
 import type { ChangeImpersonationModeService } from '../../application/impersonation/change-impersonation-mode.service'
 import type { CreateImpersonationTokenService } from '../../application/impersonation/create-impersonation-token.service'
 import type { ExchangeImpersonationTokenService } from '../../application/impersonation/exchange-impersonation-token.service'
@@ -59,6 +60,7 @@ import { consentPoliciesRoutes } from './routes/consent-policies.routes'
 import { consentStateRoutes } from './routes/consent-state.routes'
 import { desktopRoutes } from './routes/desktop.routes'
 import { guardianAuthorizationRoutes } from './routes/guardian-authorization.routes'
+import { guardianshipPolicyRoutes } from './routes/guardianship-policy.routes'
 import { healthRoutes, type ReadinessProbe } from './routes/health.routes'
 import { impersonationRoutes } from './routes/impersonation.routes'
 import { institutionLinksRoutes } from './routes/institution-links.routes'
@@ -70,6 +72,7 @@ import { staffRoutes } from './routes/staff.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
 
 export interface HttpDeps {
+  guardianshipPolicies?: GuardianshipPolicyService
   assurance?: AssuranceService
   consentPolicies?: ConsentPolicyService
   consents?: ConsentService
@@ -184,6 +187,13 @@ export function createServer(deps: HttpDeps) {
   if (deps.desktopSessions)
     app.use(desktopRoutes({ service: deps.desktopSessions, tokenIssuer: deps.tokenIssuer }))
   if (deps.browserSessions) app.use(browserRoutes(deps.browserSessions))
+  if (deps.guardianshipPolicies)
+    app.use(
+      guardianshipPolicyRoutes({
+        service: deps.guardianshipPolicies,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
   if (deps.assurance) {
     app.use(
       assuranceAdminRoutes({
