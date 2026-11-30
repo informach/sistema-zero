@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
+import { inheritPintaLocalOrigin, pintaLocalRevisionOf } from '../core/localAssetOrigin'
 import { pintaWorkshopAssetToJson } from '../export/workshopDocument'
 import { automapFixture } from '../testing/automapFixture'
 import { idbMockDb, setIdbMockCodec, setIdbWriteGuard } from '../testing/idbMock'
@@ -163,4 +164,21 @@ test('escopos ficam separados e uma raiz futura nunca é sobrescrita', async () 
     'armazenamento próprio',
   )
   expect(createWorkshopPintaPersistence().lessonDocument).toBeUndefined()
+})
+
+test('reconhecer o mesmo documento mantém a base do editor para a próxima gravação', async () => {
+  const a = await document()
+  const { store, port } = storage('lesson-root-unchanged')
+  const before = await port.seed(a)
+  const held = await store.loadAssetById(a.rootId)
+  if (!held) throw Error('Desenho aberto ausente')
+  const revision = pintaLocalRevisionOf(held)
+  expect(revision).toBeDefined()
+  await port.replace(a, before.basis)
+  const reopened = await store.loadAssetById(a.rootId)
+  if (!reopened) throw Error('Desenho reconhecido ausente')
+  expect(pintaLocalRevisionOf(reopened)).toBe(revision)
+  const edited = inheritPintaLocalOrigin({ ...held, name: 'mapa-editado' }, held)
+  await store.persistAsset(edited)
+  expect((await port.capture())?.root.name).toBe('mapa-editado')
 })
