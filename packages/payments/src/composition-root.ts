@@ -20,6 +20,7 @@ import { GetDailyPaymentsStatsService } from './application/payments-stats/get-d
 import { GetPaymentsStatsService } from './application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from './application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from './application/process-payment/process-payment.service'
+import { RecoverProviderCreationService } from './application/recover-provider-creation/recover-provider-creation.service'
 import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
 import { RetrySubscriptionChargeService } from './application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from './application/subscription-card/update-subscription-card.service'
@@ -223,7 +224,9 @@ export function createApplication(env: Env): Application {
     webhookInbox,
     logger,
   )
+  const creationRecovery = new RecoverProviderCreationService(payments, subscriptions, gateway)
   const reconciliationWorker = new ReconciliationWorker(payments, gateway, logger, {
+    creationRecovery,
     intervalMs: env.RECONCILE_INTERVAL_MS,
     batchSize: env.RECONCILE_BATCH_SIZE,
     reconcileSubscriptionPayment: async (payment) => {
@@ -372,7 +375,13 @@ export function createApplication(env: Env): Application {
       leaseMs: 2 * env.EFI_TOTAL_RETRY_BUDGET_MS + 30_000,
     },
   )
-  const handleWebhook = new HandleProviderWebhookService(payments, gateway, webhookInbox, logger)
+  const handleWebhook = new HandleProviderWebhookService(
+    payments,
+    gateway,
+    webhookInbox,
+    logger,
+    creationRecovery,
+  )
   const retrySubscriptionCharge = new RetrySubscriptionChargeService(
     subscriptionsMyRead,
     subscriptions,

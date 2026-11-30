@@ -3,6 +3,8 @@ import type { PaymentGateway } from '../../domain/ports/payment-gateway.port'
 import type { PaymentRepository } from '../../domain/ports/payment-repository.port'
 import type { WebhookInbox } from '../../domain/ports/webhook-inbox.port'
 import type { Logger } from '../../infrastructure/logging/logger'
+import type { RecoverProviderCreationService } from '../recover-provider-creation/recover-provider-creation.service'
+import { readSettlementCharge } from '../settlement/read-settlement-charge'
 
 export interface PixWebhookItem {
   txid: string
@@ -32,6 +34,7 @@ export class HandleProviderWebhookService {
     private readonly gateway: PaymentGateway,
     private readonly inbox: WebhookInbox,
     private readonly logger: Logger,
+    private readonly creationRecovery?: Pick<RecoverProviderCreationService, 'recoverCharge'>,
   ) {}
 
   async execute(input: HandlePixWebhookInput): Promise<void> {
@@ -71,19 +74,30 @@ export class HandleProviderWebhookService {
       return
     }
 
-    const charge = await this.gateway.getPixCharge(item.txid)
-    if (charge.status !== 'PAID') {
-      // Não consome o dedupe: a próxima notificação (quando CONCLUIDA) reprocessa.
-      this.logger.info('webhook.charge_not_paid', { txid: item.txid, status: charge.status })
-      return
-    }
-
-    const payment = await this.payments.findByTxid(item.txid)
+    let payment = await this.payments.findByTxid(item.txid)
     if (!payment) {
       // No modo assíncrono o txid pode ainda não ter sido persistido — reprocessável.
       this.logger.warn('webhook.payment_not_found', { txid: item.txid })
       return
     }
+    if (payment.providerCreation && !payment.providerPaymentId) {
+      const recovered = await this.creationRecovery?.recoverCharge({ kind: 'PIX', txid: item.txid })
+      if (!recovered || recovered.kind === 'REVIEW') {
+        this.logger.warn('webhook.creation_recovery_pending', { paymentId: payment.id })
+        return
+      }
+      payment = await this.payments.findById(payment.id)
+      if (!payment?.providerPaymentId) return
+    }
+    const charge = payment.providerCreation
+      ? await readSettlementCharge(this.gateway, { method: 'PIX', id: item.txid })
+      : await this.gateway.getPixCharge(item.txid)
+    if (charge.status !== 'PAID') {
+      this.logger.info('webhook.charge_not_paid', { txid: item.txid, status: charge.status })
+      return
+    }
+    if (charge.providerPaymentId !== (payment.providerPaymentId ?? item.txid))
+      throw new Error('A observação Pix pertence a outra cobrança')
 
     // Defesa em profundidade: o valor pago tem que bater com o valor cobrado.
     if (charge.amountInCents !== payment.amount.amountInCents) {

@@ -712,3 +712,20 @@ RELEASED/BEFORE_TARGET_EXECUTION da sua geração. O worker existente seleciona 
 específico, inclusive prova histórica, e o helper revalida antes do CAS. Não selecionar
 rascunhos RESERVED/EXECUTING/UNKNOWN só porque providerId é null. O registro de encerramento
 é CONSUMER/system:plan-change-not-created, nunca observação EXTERNAL fictícia.
+
+## Recuperação de criação Pix
+
+O produtor conserva a referência determinística antes de enviar. Na adoção assíncrona
+legada, ela é anexada à execução permanente antes do RPC. Um crash nesse intervalo
+não autoriza reenviar: a reconciliação parte do UUID local e consulta a referência
+determinística, exigindo identidade, método, moeda e valor na fonte. O vínculo fica
+PENDING; somente a liquidação com data real produz PAID. Instruções e vencimento
+ausentes não são inventados. O webhook e a reconciliação usam o mesmo serviço de associação.
+
+A migration aditiva 0036 registra `reconciliation_attempted_at` e um índice de consulta.
+`findStalePendingCharges` agenda as leituras em transação curta SKIP LOCKED, com relógio
+PostgreSQL, sem alterar versão/fatos financeiros nem manter locks durante o provedor.
+Uma fonte sem resposta não ocupa todos os lotes seguintes. O agendamento só permite
+reconsultar; nunca concede uma nova execução de criação. Migrar antes de iniciar o
+worker novo. A ordem de drenagem dos produtores antigos descrita no plano de durabilidade
+continua obrigatória; este lote privado não declara a cadeia financeira pronta para produção.

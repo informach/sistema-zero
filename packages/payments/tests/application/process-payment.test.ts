@@ -70,12 +70,18 @@ describe('ProcessPaymentService (Pix)', () => {
         status: retained?.status,
         key: retained?.idempotencyKey,
         creation: retained?.providerCreation?.state,
+        txid: retained?.txid,
       })
       return create(input)
     }
-    await service.execute(baseCommand)
+    const view = await service.execute(baseCommand)
     expect(observations).toEqual([
-      { status: 'PENDING', key: baseCommand.idempotencyKey, creation: 'EXECUTING' },
+      {
+        status: 'PENDING',
+        key: baseCommand.idempotencyKey,
+        creation: 'EXECUTING',
+        txid: gateway.pixCreationReference(view.id),
+      },
     ])
   })
 

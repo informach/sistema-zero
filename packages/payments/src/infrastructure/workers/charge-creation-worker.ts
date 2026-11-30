@@ -87,6 +87,19 @@ export class ChargeCreationWorker {
       )
         throw new Error('Lote sem autorização durável de envio')
       if (payment.method.type === 'PIX') {
+        const reference = this.gateway.pixCreationReference(payment.id)
+        const executionId = payment.providerCreation.executionId
+        payment.retainPixCreationReference(reference, payment.providerCreation.executionId!)
+        await this.payments.save(payment)
+        payment = (await this.payments.findById(payment.id))!
+        if (
+          payment?.status !== 'PENDING' ||
+          payment.providerPaymentId ||
+          payment.txid !== reference ||
+          payment.providerCreation?.state !== 'EXECUTING' ||
+          payment.providerCreation.executionId !== executionId
+        )
+          throw new Error('Envio Pix perdeu sua execução durável')
         const charge = await this.gateway.createPixCharge({
           paymentId: payment.id,
           amount: payment.amount,

@@ -482,6 +482,8 @@ export class ProcessPaymentService {
     // Persistir o agregado é efeito colateral: se o INSERT comitar mas o complete()
     // falhar depois, liberar deixaria a unique (consumerId,key) barrar o retry.
     payment.prepareProviderCreation('ASYNC', command.requestHash)
+    if (payment.method.type === 'PIX')
+      payment.reservePixCreationReference(this.gateway.pixCreationReference(payment.id))
     sideEffects.committed = true
     await this.payments.save(payment)
     this.logger.info('payment.accepted_async', {
@@ -499,6 +501,8 @@ export class ProcessPaymentService {
   ): Promise<PaymentAggregate> {
     if (payment.isNew) {
       payment.prepareProviderCreation('SYNC', command.requestHash)
+      if (payment.method.type === 'PIX')
+        payment.reservePixCreationReference(this.gateway.pixCreationReference(payment.id))
       effects.committed = true
       await this.payments.save(payment)
       payment = await this.readPayment(payment.id)

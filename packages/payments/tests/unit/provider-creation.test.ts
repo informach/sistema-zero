@@ -16,6 +16,30 @@ const executionId = '4edf0c09-21fd-4483-868e-4cb3a81db922'
 const now = new Date('2026-11-30T20:00:00.000Z')
 
 describe('durable provider creation', () => {
+  test('Pix lookup references cannot move between executions or change on provider confirmation', () => {
+    const payment = PaymentAggregate.create({
+      consumerId: 'funnel',
+      amount: Money.fromCents(2700),
+      method: PaymentMethod.pix(),
+      idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+    })
+    payment.prepareProviderCreation('ASYNC', 'hash-A')
+    expect(() => payment.retainPixCreationReference('known-txid', executionId)).toThrow()
+    payment.reservePixCreationReference('known-txid')
+    expect(() => payment.reservePixCreationReference('other-txid')).toThrow()
+    payment.startProviderCreation(executionId, now)
+    expect(() => payment.retainPixCreationReference('known-txid', crypto.randomUUID())).toThrow()
+    expect(() => payment.retainPixCreationReference('other-txid', executionId)).toThrow()
+    expect(() =>
+      payment.registerProviderCharge({ providerPaymentId: 'other-txid', txid: 'other-txid' }),
+    ).toThrow()
+    expect(payment.providerCreation?.state).toBe('EXECUTING')
+    expect(payment.providerPaymentId).toBeNull()
+    payment.retainPixCreationReference('known-txid', executionId)
+    payment.registerProviderCharge({ providerPaymentId: 'known-txid', txid: 'known-txid' })
+    expect(payment.txid).toBe('known-txid')
+    expect(payment.status).toBe('PENDING')
+  })
   test('absence is unknown legacy, never a prepared execution', () => {
     expect(readProviderCreation(null)).toBeNull()
     expect(readProviderCreation(undefined)).toBeNull()

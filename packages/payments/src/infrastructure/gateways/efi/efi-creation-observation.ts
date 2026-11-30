@@ -1,3 +1,4 @@
+import type { BoletoDetails } from '../../../domain/payment/payment.aggregate'
 import type {
   CreatedChargeObservation,
   CreatedSubscriptionObservation,
@@ -130,6 +131,37 @@ function chargePaidAt(data: ObjectValue, card: boolean): Date | undefined {
   return undefined
 }
 
+function instruction(value: unknown, maxLength: number): string {
+  if (
+    typeof value !== 'string' ||
+    value.length < 1 ||
+    value.length > maxLength ||
+    [...value].some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127)
+  )
+    return invalid()
+  return value
+}
+
+function boletoInstructions(payment: ObjectValue | null): BoletoDetails | undefined {
+  if (payment?.banking_billet === undefined || payment.banking_billet === null) return undefined
+  const billet = object(payment.banking_billet)
+  const barcode = billet.barcode == null ? undefined : instruction(billet.barcode, 128)
+  if (barcode && !/^[0-9. ]+$/.test(barcode)) return invalid()
+  const pdf = billet.pdf == null ? undefined : object(billet.pdf).charge
+  const pdfUrl = pdf == null ? undefined : instruction(pdf, 2048)
+  if (pdfUrl) {
+    let url: URL
+    try {
+      url = new URL(pdfUrl)
+    } catch {
+      return invalid()
+    }
+    if (url.protocol !== 'https:' || url.username || url.password) return invalid()
+  }
+  // The provider's barcode field is its printable digitable line. Missing instructions stay unknown.
+  return barcode && pdfUrl ? { barcode, digitableLine: barcode, pdfUrl } : undefined
+}
+
 export function parseCreatedCharge(raw: unknown, expectedId: string): CreatedChargeObservation {
   const data = object(object(raw).data)
   const providerPaymentId = id(data.charge_id)
@@ -155,6 +187,9 @@ export function parseCreatedCharge(raw: unknown, expectedId: string): CreatedCha
     amountInCents,
     status,
     paidAt: status === 'PAID' ? (chargePaidAt(data, method === 'CREDIT_CARD') ?? null) : null,
+    ...(method === 'BOLETO' && payment?.banking_billet != null
+      ? { boleto: boletoInstructions(payment) }
+      : {}),
     ...(method === 'CREDIT_CARD' && status === 'FAILED'
       ? { failureReason: cardFailureReason(data) }
       : {}),
@@ -213,6 +248,25 @@ export function parseCreatedPix(raw: unknown, expectedTxid: string): CreatedChar
   const amountInCents = pixAmount(object(data.valor).original)
   const status =
     data.status === 'CONCLUIDA' ? 'PAID' : data.status === 'ATIVA' ? 'PENDING' : 'EXPIRED'
+  const copiaECola = data.pixCopiaECola == null ? undefined : instruction(data.pixCopiaECola, 4096)
+  const locationId = data.loc == null ? undefined : id(object(data.loc).id)
+  let expiresAt: Date | undefined
+  if (data.calendario != null) {
+    const calendar = object(data.calendario)
+    if (calendar.criacao != null && calendar.expiracao != null) {
+      if (
+        typeof calendar.criacao !== 'string' ||
+        !/(?:Z|[+-]\d{2}:\d{2})$/.test(calendar.criacao) ||
+        typeof calendar.expiracao !== 'number' ||
+        !Number.isSafeInteger(calendar.expiracao) ||
+        calendar.expiracao < 1
+      )
+        return invalid()
+      expiresAt = new Date(recordedDate(calendar.criacao).getTime() + calendar.expiracao * 1000)
+      if (!Number.isFinite(expiresAt.getTime()) || expiresAt.getUTCFullYear() > 9999)
+        return invalid()
+    }
+  }
   let paidAt: Date | undefined
   if (data.pix !== undefined) {
     if (!Array.isArray(data.pix) || data.pix.length > 100) return invalid()
@@ -241,5 +295,7 @@ export function parseCreatedPix(raw: unknown, expectedTxid: string): CreatedChar
     amountInCents,
     status,
     paidAt: paidAt ?? null,
+    ...(copiaECola ? { pixQrCode: { copiaECola, ...(locationId ? { locationId } : {}) } } : {}),
+    ...(expiresAt ? { expiresAt } : {}),
   }
 }

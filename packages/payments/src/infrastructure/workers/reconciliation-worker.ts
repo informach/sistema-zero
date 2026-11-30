@@ -1,3 +1,4 @@
+import type { RecoverProviderCreationService } from '../../application/recover-provider-creation/recover-provider-creation.service'
 import { readSettlementCharge } from '../../application/settlement/read-settlement-charge'
 import type { PaymentAggregate } from '../../domain/payment/payment.aggregate'
 import type { PaymentGateway, ProviderCharge } from '../../domain/ports/payment-gateway.port'
@@ -12,6 +13,7 @@ export interface ReconciliationWorkerOptions {
   staleAfterMs?: number
   /** Only the canonical cycle handler can confirm a recurring capture and its parent ledger. */
   reconcileSubscriptionPayment?: (payment: PaymentAggregate) => Promise<void>
+  creationRecovery?: Pick<RecoverProviderCreationService, 'recoverCharge'>
 }
 
 /**
@@ -59,8 +61,19 @@ export class ReconciliationWorker {
         this.options.batchSize,
         this.options.staleAfterMs ?? 120_000,
       )
-      for (const payment of stale) {
+      for (let payment of stale) {
         try {
+          if (!payment.providerPaymentId && payment.method.type === 'PIX') {
+            const recovered = await this.options.creationRecovery?.recoverCharge({
+              kind: 'PIX',
+              txid: this.gateway.pixCreationReference(payment.id),
+              paymentId: payment.id,
+            })
+            if (!recovered || recovered.kind === 'REVIEW') continue
+            const current = await this.payments.findById(payment.id)
+            if (!current?.providerPaymentId || current.status !== 'PENDING') continue
+            payment = current
+          }
           if (payment.subscriptionId) {
             if (this.options.reconcileSubscriptionPayment)
               await this.options.reconcileSubscriptionPayment(payment)
@@ -101,9 +114,9 @@ export class ReconciliationWorker {
             this.logger.info('reconcile.expired', { paymentId: payment.id })
           }
         } catch (error) {
-          // `findStalePendingCharges` é um SELECT simples (sem claim/lease):
-          // com >1 réplica — ou correndo contra o webhook — dois writers podem
-          // pegar o MESMO pagamento e o perdedor conflita no `save`. É o caminho
+          // O agendamento da leitura é durável, mas não é uma autorização de
+          // escrita financeira. Uma consulta pode correr contra um webhook
+          // ou uma leitura posterior; o perdedor conflita no `save`. É o caminho
           // ESPERADO da concorrência otimista ("o outro venceu"), não uma falha:
           // log info, sem alarme.
           if (error instanceof ConcurrencyConflictError) {

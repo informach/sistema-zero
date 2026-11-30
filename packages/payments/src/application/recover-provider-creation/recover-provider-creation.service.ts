@@ -19,7 +19,7 @@ export type CreationRecoveryResult =
   | { kind: 'BOUND' | 'ALREADY_BOUND'; sourceId: string }
   | { kind: 'REVIEW'; reason: CreationRecoveryReason }
 type ChargeInput =
-  | { kind: 'PIX'; txid: string }
+  | { kind: 'PIX'; txid: string; paymentId?: string }
   | { kind: 'COBRANCAS'; chargeId: string; localReference: string }
 const localId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const review = (reason: CreationRecoveryReason): CreationRecoveryResult => ({
@@ -37,10 +37,14 @@ export class RecoverProviderCreationService {
   ) {}
 
   async recoverCharge(input: ChargeInput): Promise<CreationRecoveryResult> {
+    if (input.kind === 'PIX' && input.paymentId !== undefined && !localId.test(input.paymentId))
+      return review('SOURCE_MISSING')
     const reference = input.kind === 'PIX' ? input.txid : input.chargeId
-    const original =
+    let original =
       input.kind === 'PIX'
-        ? await this.payments.findByTxid(input.txid)
+        ? input.paymentId && localId.test(input.paymentId)
+          ? await this.payments.findById(input.paymentId)
+          : await this.payments.findByTxid(input.txid)
         : localId.test(input.localReference)
           ? await this.payments.findById(input.localReference)
           : null
@@ -48,12 +52,32 @@ export class RecoverProviderCreationService {
       return review('SOURCE_MISSING')
     if ((input.kind === 'PIX') !== (original.method.type === 'PIX'))
       return review('PROVIDER_MISMATCH')
+    if (
+      input.kind === 'PIX' &&
+      (input.txid !== this.provider.pixCreationReference(original.id) ||
+        (original.txid !== null && original.txid !== input.txid))
+    )
+      return review('PROVIDER_MISMATCH')
     if (original.providerPaymentId)
       return original.providerPaymentId === reference
         ? { kind: 'ALREADY_BOUND', sourceId: original.id }
         : review('PROVIDER_MISMATCH')
     if (!canBind(original.providerCreation) || original.status !== 'PENDING')
       return review('CREATION_NOT_STARTED')
+    if (input.kind === 'PIX' && original.txid === null) {
+      original.retainPixCreationReference(input.txid, original.providerCreation!.executionId!)
+      await this.payments.save(original)
+      const retained = await this.payments.findById(original.id)
+      if (
+        !retained ||
+        !samePayment(original, retained) ||
+        !canBind(retained.providerCreation) ||
+        retained.status !== 'PENDING' ||
+        retained.providerPaymentId
+      )
+        return review('SOURCE_CHANGED')
+      original = retained
+    }
     const started = this.clock().getTime()
     if (!Number.isFinite(started)) return review('SOURCE_READ_EXPIRED')
     const proof = await this.provider
@@ -83,6 +107,9 @@ export class RecoverProviderCreationService {
     current.registerProviderCharge({
       providerPaymentId: reference,
       ...(input.kind === 'PIX' ? { txid: reference } : {}),
+      ...(proof.method === 'PIX' ? { pixQrCode: proof.pixQrCode } : {}),
+      ...(proof.method === 'BOLETO' ? { boleto: proof.boleto } : {}),
+      expiresAt: proof.expiresAt,
     })
     try {
       await this.payments.save(current)

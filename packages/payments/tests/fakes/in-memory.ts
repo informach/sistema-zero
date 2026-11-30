@@ -203,18 +203,27 @@ export class InMemoryPaymentRepository implements PaymentRepository {
     return result
   }
 
+  private reconciliationSequence = 0
+  private readonly reconciliationAttempts = new Map<string, number>()
   async findStalePendingCharges(limit: number, _olderThanMs: number): Promise<PaymentAggregate[]> {
     const result: PaymentAggregate[] = []
-    for (const p of this.byId.values()) {
+    const candidates = [...this.byId.values()].sort(
+      (a, b) =>
+        (this.reconciliationAttempts.get(a.id) ?? 0) - (this.reconciliationAttempts.get(b.id) ?? 0),
+    )
+    for (const p of candidates) {
       if (result.length >= limit) break
       if (
         (p.method.type === 'PIX' ||
           p.method.type === 'BOLETO' ||
           p.method.type === 'CREDIT_CARD') &&
         p.status === 'PENDING' &&
-        p.providerPaymentId !== null
+        (p.providerPaymentId !== null ||
+          (p.method.type === 'PIX' &&
+            (p.providerCreation?.state === 'EXECUTING' || p.providerCreation?.state === 'UNKNOWN')))
       ) {
         result.push(PaymentAggregate.restore(p.toSnapshot()))
+        this.reconciliationAttempts.set(p.id, ++this.reconciliationSequence)
       }
     }
     return result
@@ -426,6 +435,12 @@ export class FakePixGateway implements PaymentGateway {
     // txid determinístico por pagamento (como o adapter real via PUT /v2/cob/{txid}).
     const txid = this.pixCreationReference(input.paymentId)
     this.amountByTxid.set(txid, input.amount.amountInCents)
+    const expiresAt = new Date(Date.now() + 3_600_000)
+    const pixQrCode = {
+      copiaECola: '00020126BR.GOV.BCB.PIX-FAKE-COPIA-E-COLA',
+      imagemQrcodeBase64: 'data:image/png;base64,QQ==',
+      locationId: '1',
+    }
     this.creationChargeObservations.set(txid, {
       providerPaymentId: txid,
       localReference: txid,
@@ -434,14 +449,14 @@ export class FakePixGateway implements PaymentGateway {
       amountInCents: input.amount.amountInCents,
       status: this.chargeStatus,
       paidAt: this.chargeStatus === 'PAID' ? new Date() : null,
+      pixQrCode,
+      expiresAt,
     })
     return {
       providerPaymentId: txid,
       txid,
-      copiaECola: '00020126BR.GOV.BCB.PIX-FAKE-COPIA-E-COLA',
-      imagemQrcodeBase64: 'data:image/png;base64,QQ==',
-      locationId: '1',
-      expiresAt: new Date(Date.now() + 3_600_000),
+      ...pixQrCode,
+      expiresAt,
     }
   }
 
@@ -461,6 +476,12 @@ export class FakePixGateway implements PaymentGateway {
     this.boletoCreatedCount++
     const chargeId = `boleto-${input.paymentId.slice(0, 8)}`
     this.amountByChargeId.set(chargeId, input.amount.amountInCents)
+    const boleto = {
+      barcode: '34191790010104351004791020150008291070026000',
+      digitableLine: '34191.79001 01043.510047 91020.150008 2 91070026000',
+      pdfUrl: `https://efi.fake/boleto/${chargeId}.pdf`,
+    }
+    const expiresAt = new Date(`${input.expireAt}T00:00:00Z`)
     this.creationChargeObservations.set(chargeId, {
       providerPaymentId: chargeId,
       localReference: input.paymentId,
@@ -469,13 +490,13 @@ export class FakePixGateway implements PaymentGateway {
       amountInCents: input.amount.amountInCents,
       status: this.boletoStatus,
       paidAt: this.boletoStatus === 'PAID' ? new Date() : null,
+      boleto,
+      expiresAt,
     })
     return {
       providerPaymentId: chargeId,
-      barcode: '34191790010104351004791020150008291070026000',
-      digitableLine: '34191.79001 01043.510047 91020.150008 2 91070026000',
-      pdfUrl: `https://efi.fake/boleto/${chargeId}.pdf`,
-      expiresAt: new Date(`${input.expireAt}T00:00:00Z`),
+      ...boleto,
+      expiresAt,
     }
   }
 

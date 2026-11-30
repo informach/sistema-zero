@@ -32,9 +32,10 @@ export interface PaymentRepository {
   claimPendingCharges(limit: number): Promise<ClaimedCharge[]>
 
   /**
-   * Pagamentos PENDING com cobrança já criada, mas sem confirmação há mais de
-   * `olderThanMs` — usados pelo job de reconciliação (re-consulta na Efí, para
-   * capturar webhooks perdidos).
+   * Selects due bound charges and uncertain Pix executions. Durably records the
+   * read attempt in a short SKIP LOCKED transaction before returning; no source
+   * version, financial facts or send permission changes. Failed lookups rotate
+   * behind other due sources; olderThanMs also spaces subsequent read attempts.
    */
   findStalePendingCharges(limit: number, olderThanMs: number): Promise<PaymentAggregate[]>
   /** Somente operações já executadas: o worker consulta a fonte e nunca reenvia o efeito. */

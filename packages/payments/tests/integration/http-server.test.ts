@@ -19,6 +19,7 @@ import { GetDailyPaymentsStatsService } from '../../src/application/payments-sta
 import { GetPaymentsStatsService } from '../../src/application/payments-stats/get-payments-stats.service'
 import { GetSubscriptionStatsService } from '../../src/application/payments-stats/get-subscription-stats.service'
 import { ProcessPaymentService } from '../../src/application/process-payment/process-payment.service'
+import { RecoverProviderCreationService } from '../../src/application/recover-provider-creation/recover-provider-creation.service'
 import { RefundPaymentService } from '../../src/application/refund-payment/refund-payment.service'
 import { RetrySubscriptionChargeService } from '../../src/application/subscription-card/retry-subscription-charge.service'
 import { UpdateSubscriptionCardService } from '../../src/application/subscription-card/update-subscription-card.service'
@@ -325,6 +326,7 @@ function buildApp(opts: BuildOpts = {}) {
       gateway,
       new InMemoryWebhookInbox(),
       silentLogger,
+      new RecoverProviderCreationService(repo, subscriptionRepo, gateway),
     ),
     handleBoletoNotification: new HandleBoletoNotificationService(
       repo,
@@ -892,6 +894,48 @@ function getHeaders(
 }
 
 const PIX_BODY = JSON.stringify({ amountInCents: 1000, method: 'PIX', description: 'Pedido' })
+
+test('authenticated Pix webhook recovers a lost creation response; polling and repeated delivery keep one purchase', async () => {
+  const secret = 'controlled-webhook-secret'
+  const { app, repo, gateway } = buildApp({ webhookSecret: secret })
+  const create = gateway.createPixCharge.bind(gateway)
+  gateway.createPixCharge = async (input) => {
+    await create(input)
+    throw new Error('Controlled lost reply')
+  }
+  const created = await app.handle(
+    new Request('http://localhost/payments', {
+      method: 'POST',
+      headers: postHeaders(PIX_BODY),
+      body: PIX_BODY,
+    }),
+  )
+  expect(created.status).toBe(202)
+  const result = (await created.json()) as { id: string; status: string }
+  expect(result.status).toBe('PENDING')
+  const txid = gateway.pixCreationReference(result.id)
+  const hook = (token: string) =>
+    app.handle(
+      new Request(`http://localhost/webhooks/efi/pix?token=${token}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pix: [{ txid, endToEndId: 'controlled-lost-pix-response' }] }),
+      }),
+    )
+  expect((await hook('wrong')).status).toBe(401)
+  expect((await repo.findById(result.id))?.providerPaymentId).toBeNull()
+  expect((await hook(secret)).status).toBe(200)
+  expect((await hook(secret)).status).toBe(200)
+  const path = `/payments/${result.id}`
+  const polled = await app.handle(
+    new Request(`http://localhost${path}`, { headers: getHeaders({ path }) }),
+  )
+  expect(polled.status).toBe(200)
+  expect(await polled.json()).toMatchObject({ id: result.id, status: 'PAID', pix: { txid } })
+  expect(gateway.createCalls).toBe(1)
+  expect(repo.byId.size).toBe(1)
+  expect(repo.outbox.filter((e) => e.eventName === 'payment.paid')).toHaveLength(1)
+})
 
 const BOLETO_BODY = JSON.stringify({
   amountInCents: 5000,

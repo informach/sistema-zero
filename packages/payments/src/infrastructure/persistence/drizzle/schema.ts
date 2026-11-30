@@ -180,6 +180,8 @@ export const payments = paymentsSchema.table(
     // Modo assíncrono: controle do worker que cria a cobrança no provedor.
     chargeAttempts: integer('charge_attempts').notNull().default(0),
     chargeClaimedAt: timestamp('charge_claimed_at', { withTimezone: true }),
+    // Read scheduling only. A failed provider lookup must not starve later pending purchases.
+    reconciliationAttemptedAt: timestamp('reconciliation_attempted_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     paidAt: timestamp('paid_at', { withTimezone: true }),
@@ -209,6 +211,12 @@ export const payments = paymentsSchema.table(
     index('payments_reconcile_idx')
       .on(t.updatedAt)
       .where(sql`status = 'PENDING' AND provider_payment_id IS NOT NULL`),
+    index('payments_reconciliation_due_idx')
+      .on(
+        sql`greatest(${t.updatedAt}, coalesce(${t.reconciliationAttemptedAt}, ${t.updatedAt}))`,
+        t.id,
+      )
+      .where(sql`${t.status} = 'PENDING'`),
     // Listar os ciclos de uma assinatura.
     index('payments_subscription_idx').on(t.subscriptionId),
     // "Minhas compras" (self-service do comprador, app community): filtro por

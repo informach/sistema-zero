@@ -41,6 +41,81 @@ function pix() {
 }
 
 describe('strict creation observations from Efí', () => {
+  test('recovers payable instructions and Pix expiry only from the recorded provider response', () => {
+    const observed = parseCreatedPix(
+      {
+        ...pix(),
+        status: 'ATIVA',
+        pix: [],
+        pixCopiaECola: '000201-PROVIDER-COPY-CODE',
+        loc: { id: 891 },
+        calendario: { criacao: '2026-11-30T13:00:00.000Z', expiracao: 3600 },
+      },
+      txid,
+    )
+    expect(observed.pixQrCode).toEqual({
+      copiaECola: '000201-PROVIDER-COPY-CODE',
+      locationId: '891',
+    })
+    expect(observed.expiresAt).toEqual(new Date('2026-11-30T14:00:00.000Z'))
+    expect(parseCreatedPix(pix(), txid).pixQrCode).toBeUndefined()
+    expect(parseCreatedPix(pix(), txid).expiresAt).toBeUndefined()
+    const boleto = parseCreatedCharge(
+      {
+        data: {
+          ...card().data,
+          status: 'waiting',
+          payment: {
+            method: 'banking_billet',
+            banking_billet: {
+              barcode: '00190.00009 01234.567890 12345.678901 1 99990000002700',
+              pdf: { charge: 'https://download.efipay.com.br/boleto.pdf' },
+              expire_at: '2026-12-03',
+            },
+          },
+        },
+      },
+      '391',
+    )
+    expect(boleto.boleto).toEqual({
+      barcode: '00190.00009 01234.567890 12345.678901 1 99990000002700',
+      digitableLine: '00190.00009 01234.567890 12345.678901 1 99990000002700',
+      pdfUrl: 'https://download.efipay.com.br/boleto.pdf',
+    })
+    expect(boleto.expiresAt).toBeUndefined() // A civil due date is not a source timestamp.
+  })
+
+  test('invalid or executable payment instructions are never retained', () => {
+    for (const pixCopiaECola of ['', 3, 'code\ncontrol', 'x'.repeat(4097)])
+      expect(() => parseCreatedPix({ ...pix(), pixCopiaECola }, txid)).toThrow()
+    for (const expiracao of [0, -1, 1.5, '3600', Number.MAX_SAFE_INTEGER])
+      expect(() =>
+        parseCreatedPix(
+          { ...pix(), calendario: { criacao: '2026-11-30T13:00:00Z', expiracao } },
+          txid,
+        ),
+      ).toThrow()
+    expect(() =>
+      parseCreatedPix(
+        { ...pix(), calendario: { criacao: '2026-11-30 13:00:00', expiracao: 3600 } },
+        txid,
+      ),
+    ).toThrow()
+    expect(() =>
+      parseCreatedCharge(
+        {
+          data: {
+            ...card().data,
+            payment: {
+              method: 'banking_billet',
+              banking_billet: { barcode: '123', pdf: { charge: 'javascript:alert(1)' } },
+            },
+          },
+        },
+        '391',
+      ),
+    ).toThrow()
+  })
   test('keeps only source facts and parses the recorded São Paulo timestamp', () => {
     expect(parseCreatedCharge(card(), '391')).toEqual({
       providerPaymentId: '391',

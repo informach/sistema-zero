@@ -263,23 +263,50 @@ export class DrizzlePaymentRepository implements PaymentRepository {
   }
 
   async findStalePendingCharges(limit: number, olderThanMs: number): Promise<PaymentAggregate[]> {
-    const threshold = new Date(Date.now() - olderThanMs)
-    const rows = await this.db
-      .select()
-      .from(payments)
-      .where(
-        and(
-          eq(payments.status, 'PENDING'),
-          // Cartão entra aqui (não em claimPendingCharges): cobrado de forma
-          // síncrona, mas um `waiting` (em análise) precisa ser reconciliado.
-          inArray(payments.method, ['PIX', 'BOLETO', 'CREDIT_CARD']),
-          isNotNull(payments.providerPaymentId),
-          lt(payments.updatedAt, threshold),
-        ),
-      )
-      .orderBy(asc(payments.updatedAt))
-      .limit(limit)
-    return rows.map((row) => PaymentAggregate.restore(rowToSnapshot(row)))
+    if (
+      !Number.isSafeInteger(limit) ||
+      limit < 1 ||
+      !Number.isSafeInteger(olderThanMs) ||
+      olderThanMs < 0
+    )
+      throw new Error('Invalid reconciliation batch or interval')
+    return this.db.transaction(async (tx) => {
+      const dueAt = sql`greatest(${payments.updatedAt}, coalesce(${payments.reconciliationAttemptedAt}, ${payments.updatedAt}))`
+      const selected = await tx
+        .select()
+        .from(payments)
+        .where(
+          and(
+            eq(payments.status, 'PENDING'),
+            // Cartão entra aqui (não em claimPendingCharges): cobrado de forma
+            // síncrona, mas um `waiting` (em análise) precisa ser reconciliado.
+            inArray(payments.method, ['PIX', 'BOLETO', 'CREDIT_CARD']),
+            or(
+              isNotNull(payments.providerPaymentId),
+              and(
+                eq(payments.method, 'PIX'),
+                sql`${payments.providerCreation}->>'state' in ('EXECUTING', 'UNKNOWN')`,
+              ),
+            ),
+            sql`${dueAt} < clock_timestamp() - ${olderThanMs} * interval '1 millisecond'`,
+          ),
+        )
+        .orderBy(asc(dueAt), asc(payments.id))
+        .limit(limit)
+        .for('update', { skipLocked: true })
+      if (selected.length === 0) return []
+      const rows = await tx
+        .update(payments)
+        .set({ reconciliationAttemptedAt: sql`clock_timestamp()` })
+        .where(
+          inArray(
+            payments.id,
+            selected.map((row) => row.id),
+          ),
+        )
+        .returning()
+      return rows.map((row) => PaymentAggregate.restore(rowToSnapshot(row)))
+    })
   }
 }
 

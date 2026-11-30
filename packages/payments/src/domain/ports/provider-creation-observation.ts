@@ -1,3 +1,4 @@
+import type { BoletoDetails, PixQrCode } from '../payment/payment.aggregate'
 import { DomainError } from '../shared/errors'
 import type { ProviderChargeStatus, ProviderSubscriptionStatus } from './payment-gateway.port'
 
@@ -29,6 +30,9 @@ export interface CreatedChargeObservation {
   status: ProviderChargeStatus
   paidAt: Date | null
   failureReason?: string
+  pixQrCode?: PixQrCode
+  boleto?: BoletoDetails
+  expiresAt?: Date
 }
 
 export interface CreatedSubscriptionObservation {

@@ -26,6 +26,7 @@ import { payments as paymentRows } from '../../src/infrastructure/persistence/dr
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionPlanRegistry } from '../../src/infrastructure/persistence/drizzle/subscription-plan-registry.repository'
 import { ChargeCreationWorker } from '../../src/infrastructure/workers/charge-creation-worker'
+import { ReconciliationWorker } from '../../src/infrastructure/workers/reconciliation-worker'
 import { FakePixGateway, silentLogger } from '../fakes/in-memory'
 
 const environment = process.env.MP_TEST_DATABASE_URL
@@ -487,6 +488,171 @@ describe.skipIf(!environment)('provider creation: owned PostgreSQL', () => {
     expect((await payments.findById(view.id))?.providerCreation?.executionId).toBe(
       unknown?.providerCreation?.executionId,
     )
+  })
+
+  test.each([
+    false,
+    true,
+  ])('Pix recovery uses the same SQL identity after lost dispatch or legacy claim crash (legacy=%s)', async (legacy) => {
+    const gateway = new FakePixGateway()
+    gateway.chargeStatus = 'PENDING'
+    let sourceId: string
+    if (legacy) {
+      const draft = PaymentAggregate.create({
+        consumerId: 'funnel',
+        amount: Money.fromCents(2700),
+        method: PaymentMethod.pix(),
+        idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+      })
+      await payments.save(draft)
+      const [claimed] = await payments.claimPendingCharges(1)
+      sourceId = claimed!.payment.id
+      expect(claimed!.payment.txid).toBeNull()
+      // Explicit source observation after a crash between the permanent claim and reference retention.
+      const txid = gateway.pixCreationReference(sourceId)
+      gateway.creationChargeObservations.set(txid, {
+        providerPaymentId: txid,
+        localReference: txid,
+        method: 'PIX',
+        currency: 'BRL',
+        amountInCents: 2700n,
+        status: 'PENDING',
+        paidAt: null,
+        pixQrCode: { copiaECola: 'ACTUAL-CONTROLLED-CODE' },
+      })
+    } else {
+      const create = gateway.createPixCharge.bind(gateway)
+      gateway.createPixCharge = async (input) => {
+        const retained = await payments.findById(input.paymentId)
+        expect(retained?.txid).toBe(gateway.pixCreationReference(input.paymentId))
+        await create(input)
+        throw new Error('Controlled lost reply')
+      }
+      const service = new ProcessPaymentService(
+        payments,
+        gateway,
+        new DrizzleIdempotencyStore(conn.db),
+        {
+          pixKey: 'controlled-key',
+          idempotencyTtlSeconds: 3600,
+          idempotencyInFlightTtlSeconds: 120,
+          asyncChargeCreation: false,
+          boletoDefaultExpiresDays: 3,
+        },
+        silentLogger,
+      )
+      sourceId = (
+        await service.execute({
+          consumerId: 'funnel',
+          idempotencyKey: crypto.randomUUID(),
+          requestHash: 'original-pix',
+          amountInCents: 2700,
+          method: 'PIX',
+        })
+      ).id
+    }
+    const source = { kind: 'payment' as const, id: sourceId }
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const before = await journal.observe(source, 'funnel')
+    await conn.sql`update payments.payments set updated_at = clock_timestamp() - interval '1 day' where id = ${sourceId}`
+    const otherPayments = new DrizzlePaymentRepository(other.db)
+    const worker = new ReconciliationWorker(otherPayments, gateway, silentLogger, {
+      batchSize: 10,
+      intervalMs: 1000,
+      staleAfterMs: 0,
+      creationRecovery: new RecoverProviderCreationService(
+        otherPayments,
+        new DrizzleSubscriptionRepository(other.db),
+        gateway,
+      ),
+    })
+    await worker.tick()
+    const bound = await payments.findById(sourceId)
+    expect(bound?.providerCreation?.state).toBe('CONFIRMED')
+    expect(bound?.status).toBe('PENDING')
+    expect(bound?.pixQrCode?.copiaECola).toBeDefined()
+    expect((await journal.observe(source, 'funnel')).reference).toEqual(before.reference)
+    const txid = gateway.pixCreationReference(sourceId)
+    const proof = gateway.creationChargeObservations.get(txid)!
+    proof.status = 'PAID'
+    proof.paidAt = new Date('2020-01-01T00:00:00.000Z')
+    await conn.sql`update payments.payments set updated_at = clock_timestamp() - interval '1 day' where id = ${sourceId}`
+    await worker.tick()
+    await worker.tick()
+    expect((await payments.findById(sourceId))?.status).toBe('PAID')
+    expect((await payments.findById(sourceId))?.paidAt).toEqual(proof.paidAt)
+    expect(gateway.createCalls).toBe(legacy ? 0 : 1)
+    expect(await payments.claimPendingCharges(10)).toHaveLength(0)
+    const [events] =
+      await conn.sql`select count(*)::int n from payments.outbox where event_name='payment.paid'`
+    expect(events?.n).toBe(1)
+    expect((await journal.observe(source, 'funnel')).reference).not.toEqual(before.reference)
+  })
+
+  test('a missing old Pix cannot starve a later payable source across repeated small reconciliation batches', async () => {
+    const gateway = new FakePixGateway()
+    const sources: PaymentAggregate[] = []
+    for (let index = 0; index < 2; index++) {
+      const source = await payment()
+      source.reservePixCreationReference(gateway.pixCreationReference(source.id))
+      source.startProviderCreation(crypto.randomUUID(), new Date())
+      await payments.save(source)
+      sources.push(source)
+    }
+    const first = sources[0]!
+    const second = sources[1]!
+    const txid = gateway.pixCreationReference(second.id)
+    gateway.creationChargeObservations.set(txid, {
+      providerPaymentId: txid,
+      localReference: txid,
+      method: 'PIX',
+      currency: 'BRL',
+      amountInCents: 2700n,
+      status: 'PAID',
+      paidAt: new Date('2020-01-01T00:00:00.000Z'),
+    })
+    await conn.sql`update payments.payments set updated_at = clock_timestamp() - interval '2 days' where id = ${first.id}`
+    await conn.sql`update payments.payments set updated_at = clock_timestamp() - interval '1 day' where id = ${second.id}`
+    const worker = new ReconciliationWorker(payments, gateway, silentLogger, {
+      batchSize: 1,
+      intervalMs: 1000,
+      staleAfterMs: 0,
+      creationRecovery: new RecoverProviderCreationService(payments, subscriptions, gateway),
+    })
+    await worker.tick()
+    await worker.tick()
+    expect((await payments.findById(first.id))?.status).toBe('PENDING')
+    expect((await payments.findById(second.id))?.status).toBe('PAID')
+    expect(gateway.createCalls).toBe(0)
+  })
+
+  test('concurrent reconciliation selections space reads without locking provider calls or changing financial versions', async () => {
+    const ids: string[] = []
+    for (let index = 0; index < 5; index++) {
+      const source = await payment()
+      source.startProviderCreation(crypto.randomUUID(), new Date())
+      await payments.save(source)
+      ids.push(source.id)
+    }
+    await conn.sql`update payments.payments set updated_at = clock_timestamp() - interval '1 day' where id = any(${ids}::uuid[])`
+    const before = await payments.findById(ids[0]!)
+    const journal = new DrizzleFinancialSourceJournal(conn.db)
+    const reference = (await journal.observe({ kind: 'payment', id: ids[0]! }, 'funnel')).reference
+    const batches = await Promise.all([
+      payments.findStalePendingCharges(3, 60_000),
+      new DrizzlePaymentRepository(other.db).findStalePendingCharges(3, 60_000),
+    ])
+    const found = batches.flat().map((source) => source.id)
+    expect(found).toHaveLength(5)
+    expect(new Set(found).size).toBe(5)
+    expect(await payments.findStalePendingCharges(5, 60_000)).toHaveLength(0)
+    expect((await payments.findById(ids[0]!))?.toSnapshot()).toEqual(before?.toSnapshot())
+    expect((await journal.observe({ kind: 'payment', id: ids[0]! }, 'funnel')).reference).toEqual(
+      reference,
+    )
+    await other.sql.begin(async (tx) => {
+      await tx`select id from payments.payments where id = any(${ids}::uuid[]) for update nowait`
+    })
   })
 
   function normalSubscription() {

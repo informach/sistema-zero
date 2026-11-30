@@ -50,6 +50,17 @@ describe('HandleProviderWebhookService (Pix)', () => {
     const view = await process.execute(command)
     paymentId = view.id
     txid = view.pix!.txid
+    gateway.observeCreatedCharge = async ({ id }) => {
+      const retained = gateway.creationChargeObservations.get(id)
+      if (!retained) throw new Error('No created source for this fixture')
+      const current = await gateway.getPixCharge(id)
+      return {
+        ...retained,
+        status: current.status,
+        amountInCents: current.amountInCents,
+        paidAt: current.paidAt ?? null,
+      }
+    }
   })
 
   test('confirma o pagamento ao receber webhook de Pix pago', async () => {

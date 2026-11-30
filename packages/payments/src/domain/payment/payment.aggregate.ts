@@ -369,6 +369,41 @@ export class PaymentAggregate extends AggregateRoot<string> {
     this.touch()
   }
 
+  reservePixCreationReference(reference: string): void {
+    if (
+      this.state.method.type !== 'PIX' ||
+      this.state.status !== 'PENDING' ||
+      this.state.providerCreation?.state !== 'PREPARED' ||
+      this.state.providerPaymentId ||
+      typeof reference !== 'string' ||
+      !/^[!-~]{1,128}$/.test(reference) ||
+      (this.state.txid !== null && this.state.txid !== reference)
+    )
+      throw new ValidationError('Referência Pix não pode ser preparada ou substituída')
+    this.state.txid = reference
+    this.touch()
+  }
+
+  /** Retains a deterministic lookup reference for an already fenced legacy send; never authorizes another send. */
+  retainPixCreationReference(reference: string, executionId: string): void {
+    const creation = this.state.providerCreation
+    if (
+      this.state.method.type !== 'PIX' ||
+      this.state.status !== 'PENDING' ||
+      this.state.providerPaymentId ||
+      !creation ||
+      !['EXECUTING', 'UNKNOWN'].includes(creation.state) ||
+      creation.executionId !== executionId ||
+      typeof reference !== 'string' ||
+      !/^[!-~]{1,128}$/.test(reference) ||
+      (this.state.txid !== null && this.state.txid !== reference)
+    )
+      throw new ValidationError('Referência Pix não corresponde à execução em andamento')
+    if (this.state.txid === reference) return
+    this.state.txid = reference
+    this.touch()
+  }
+
   markProviderCreationUnknown(): void {
     if (!this.state.providerCreation) throw new ValidationError('Criação não registrada')
     this.state.providerCreation = observeUnknownProviderCreation(this.state.providerCreation)
@@ -396,6 +431,8 @@ export class PaymentAggregate extends AggregateRoot<string> {
       (this.state.providerPaymentId && this.state.providerPaymentId !== input.providerPaymentId)
     )
       throw new ValidationError('Identidade da cobrança no provedor não pode ser substituída')
+    if (this.state.txid !== null && input.txid !== undefined && this.state.txid !== input.txid)
+      throw new ValidationError('Referência Pix não pode ser substituída')
     if (this.state.providerCreation)
       this.state.providerCreation = confirmProviderCreation(this.state.providerCreation)
     this.state.providerPaymentId = input.providerPaymentId
