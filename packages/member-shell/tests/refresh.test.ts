@@ -172,3 +172,55 @@ describe('refreshTokens (single-flight)', () => {
     })
   })
 })
+
+test('modo atualizado depois do apelido alcança os aliases de refresh de todos os bundles', async () => {
+  const { refreshTokensAfterMutation } = await import('../src/server/refresh')
+  const ancestor = 'mode-alias-' + crypto.randomUUID()
+  let sequence = 0
+  installFetch(async () =>
+    Response.json({ tokens: { ...TOKENS, refreshToken: ancestor + '-' + ++sequence } }),
+  )
+  const proxy = await refreshTokens(ancestor)
+  if (typeof proxy === 'string') throw Error('Rotação esperada')
+  const fresh = await refreshTokensAfterMutation(ancestor)
+  if (typeof fresh === 'string') throw Error('Renovação depois da mudança esperada')
+  await replaceCachedAccessToken(ancestor, {
+    accessToken: 'access-readonly-current',
+    tokenType: 'Bearer',
+    expiresIn: 900,
+    refreshExpiresIn: 3600,
+  })
+  for (const presented of [ancestor, proxy.refreshToken]) {
+    const cached = await refreshTokens(presented)
+    expect(typeof cached === 'object' && cached.accessToken).toBe('access-readonly-current')
+    expect(typeof cached === 'object' && cached.refreshToken).toBe(fresh.refreshToken)
+  }
+})
+
+test('atualizar o modo não espera o refresh que está atrás do seu próprio lock', async () => {
+  const ancestor = 'mode-lock-' + crypto.randomUUID()
+  let sequence = 0
+  installFetch(async () =>
+    Response.json({ tokens: { ...TOKENS, refreshToken: ancestor + '-' + ++sequence } }),
+  )
+  const proxy = await refreshTokens(ancestor)
+  if (typeof proxy === 'string') throw Error('Rotação esperada')
+  const entered = Promise.withResolvers<void>(),
+    continueMode = Promise.withResolvers<void>()
+  const mode = withCurrentRefreshToken(ancestor, async () => {
+    entered.resolve()
+    await continueMode.promise
+    await replaceCachedAccessToken(ancestor, {
+      accessToken: 'access-readonly-queued',
+      tokenType: 'Bearer',
+      expiresIn: 900,
+      refreshExpiresIn: 3600,
+    })
+  })
+  await entered.promise
+  const queued = refreshTokens(proxy.refreshToken)
+  continueMode.resolve()
+  const outcome = await Promise.race([mode.then(() => true), Bun.sleep(250).then(() => false)])
+  expect(outcome).toBe(true)
+  await queued
+})
