@@ -66,7 +66,10 @@ export function pintaDoorBinding(
       ? { type: 'target' as const, id: exact.id }
       : { type: 'wrong-kind' as const, kind: exact.kind }
   const matches = [...byId.values()]
-    .filter((asset) => (asset.kind === 'tilemap' || asset.kind === 'map-set') && asset.name === destination)
+    .filter(
+      (asset) =>
+        (asset.kind === 'tilemap' || asset.kind === 'map-set') && asset.name === destination,
+    )
     .map((asset) => asset.id)
   if (matches.length > 1) return { type: 'ambiguous' as const, ids: matches.sort() }
   const id = matches[0]
@@ -163,7 +166,10 @@ export function sceneMapClosure<Asset extends PintaWorkshopAsset>(
       // A set reached by a door is a place with its outer identity. Keep the actual
       // set in assets too: object instances still need its authored set representation.
       if (target.kind === 'map-set')
-        addScene({ ...target.map, id: target.id, name: target.name } as Extract<Asset, { kind: 'tilemap' }>)
+        addScene({ ...target.map, id: target.id, name: target.name } as Extract<
+          Asset,
+          { kind: 'tilemap' }
+        >)
       add(target)
     }
   }

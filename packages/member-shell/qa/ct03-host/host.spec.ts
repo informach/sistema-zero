@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import type {} from './client'
 
 async function ready(page: Page, name: string) {
@@ -10,23 +10,48 @@ async function rename(page: Page, before: string, after: string) {
   const input = page.getByRole('textbox', { name: 'Nome do projeto', exact: true })
   await input.fill(after)
   await input.press('Tab')
-  await expect.poll(() => page.evaluate(async () => (await globalThis.ct03LessonHost.read())?.name)).toBe(after)
+  await expect
+    .poll(() => page.evaluate(async () => (await globalThis.ct03LessonHost.read())?.name))
+    .toBe(after)
 }
 async function material(page: Page) {
-  await expect.poll(() => page.evaluate(async () => {
-    const project = await globalThis.ct03LessonHost.read()
-    const asset = project?.assets?.find(item => item.id === 'lesson-art-meu-cenario')
-    return { name: asset?.name, source: asset?.source, sourceId: asset?.regional?.sourceId, expected: globalThis.ct03LessonHost.setup.sourceId, personal: asset?.libId }
-  })).toMatchObject({ name: 'meu-cenario', source: 'lesson-art', sourceId: expect.any(String), personal: undefined })
-  const facts = await page.evaluate(async () => ({ project: await globalThis.ct03LessonHost.read(), setup: globalThis.ct03LessonHost.setup, sentinel: await globalThis.ct03LessonHost.readSentinel() }))
-  expect(facts.project?.assets?.find(item => item.id === 'lesson-art-meu-cenario')?.regional?.sourceId).toBe(facts.setup.sourceId)
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const project = await globalThis.ct03LessonHost.read()
+        const asset = project?.assets?.find((item) => item.id === 'lesson-art-meu-cenario')
+        return {
+          name: asset?.name,
+          source: asset?.source,
+          sourceId: asset?.regional?.sourceId,
+          expected: globalThis.ct03LessonHost.setup.sourceId,
+          personal: asset?.libId,
+        }
+      }),
+    )
+    .toMatchObject({
+      name: 'meu-cenario',
+      source: 'lesson-art',
+      sourceId: expect.any(String),
+      personal: undefined,
+    })
+  const facts = await page.evaluate(async () => ({
+    project: await globalThis.ct03LessonHost.read(),
+    setup: globalThis.ct03LessonHost.setup,
+    sentinel: await globalThis.ct03LessonHost.readSentinel(),
+  }))
+  expect(
+    facts.project?.assets?.find((item) => item.id === 'lesson-art-meu-cenario')?.regional?.sourceId,
+  ).toBe(facts.setup.sourceId)
   expect(facts.sentinel?.name).toBe('Outra criança preservada')
   return facts
 }
 
-test('host real prepara arte regional na primeira abertura, salva e reabre por perfil', async ({ page }, info) => {
+test('host real prepara arte regional na primeira abertura, salva e reabre por perfil', async ({
+  page,
+}, info) => {
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
+  page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
   await ready(page, 'Projeto da aula')
   await rename(page, 'Projeto da aula', 'Meu cenário guardado')
@@ -45,13 +70,17 @@ test('host real prepara arte regional na primeira abertura, salva e reabre por p
   expect(errors).toEqual([])
 })
 
-test('host real migra trabalho antigo e reabre offline sem recriar ou perder o cenário', async ({ page }) => {
+test('host real migra trabalho antigo e reabre offline sem recriar ou perder o cenário', async ({
+  page,
+}) => {
   await page.goto('/?legacy=1')
   await ready(page, 'Meu trabalho antigo')
   await rename(page, 'Meu trabalho antigo', 'Continuado na aula')
   const before = await material(page)
   expect(await page.evaluate(() => globalThis.ct03LessonHost.readLegacy())).toBeNull()
-  await page.route('**/api/members/lessons/**/studio-context', route => route.abort('internetdisconnected'))
+  await page.route('**/api/members/lessons/**/studio-context', (route) =>
+    route.abort('internetdisconnected'),
+  )
   await page.goto('/')
   await ready(page, 'Continuado na aula')
   const after = await material(page)

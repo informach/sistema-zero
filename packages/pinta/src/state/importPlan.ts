@@ -143,21 +143,38 @@ export async function rebindImportedWorkshopBooks(
   restored: readonly PintaWorkshopAsset[],
   idMap: ReadonlyMap<string, string>,
   current: readonly PintaWorkshopAsset[],
-  options: { reusedSheets?: ReadonlySet<string>; sourceAssets?: readonly PintaWorkshopAsset[] } = {},
+  options: {
+    reusedSheets?: ReadonlySet<string>
+    sourceAssets?: readonly PintaWorkshopAsset[]
+  } = {},
 ): Promise<PintaWorkshopAsset[] | null> {
   const next = [...restored]
-  if (!incoming.some(asset => asset.kind === 'tilemap' && 'automapping' in asset)) return next
-  const [{ isWorkshopNativeMap, isWorkshopProjectedMap, pintaWorkshopBody, attachWorkshopBook }, { isPintaMemoryAsset }, { rebindCopiedAutomapBook }] = await Promise.all([
-    import('../export/workshopDocument'), import('../core/assetMemory'), import('../tiles/automapping/native'),
+  if (!incoming.some((asset) => asset.kind === 'tilemap' && 'automapping' in asset)) return next
+  const [
+    { isWorkshopNativeMap, isWorkshopProjectedMap, pintaWorkshopBody, attachWorkshopBook },
+    { isPintaMemoryAsset },
+    { rebindCopiedAutomapBook },
+  ] = await Promise.all([
+    import('../export/workshopDocument'),
+    import('../core/assetMemory'),
+    import('../tiles/automapping/native'),
   ])
   const positions = new Map(next.map((asset, index) => [asset.id, index]))
   for (const asset of incoming) {
     if (!isWorkshopNativeMap(asset) || !asset.automapping) continue
-    const id = idMap.get(asset.id), index = id === undefined ? undefined : positions.get(id)
+    const id = idMap.get(asset.id),
+      index = id === undefined ? undefined : positions.get(id)
     const copy = index === undefined ? undefined : next[index]
     const original = isPintaMemoryAsset(asset) ? pintaWorkshopBody(asset) : asset
     if (index === undefined || copy?.kind !== 'tilemap' || original.kind !== 'tilemap') return null
-    const book = await rebindCopiedAutomapBook(original, copy, asset.automapping, [...current, ...(options.sourceAssets ?? incoming)], [...current, ...next], options)
+    const book = await rebindCopiedAutomapBook(
+      original,
+      copy,
+      asset.automapping,
+      [...current, ...(options.sourceAssets ?? incoming)],
+      [...current, ...next],
+      options,
+    )
     if (!book) return null
     if (isWorkshopProjectedMap(copy)) next[index] = { ...copy, automapping: book }
     else {
@@ -178,59 +195,99 @@ export function rebindImportedWorldDoors(
   idMap: ReadonlyMap<string, string>,
   current: readonly PintaWorkshopAsset[],
 ): PintaWorkshopAsset[] | null {
-  const body = (asset: PintaWorkshopAsset) => asset.kind === 'tilemap' ? asset : asset.kind === 'map-set' ? asset.map : null
-  const catalog = new Map([...current, ...incoming].map(asset => [asset.id, asset]))
-  const copies = new Map([...current, ...restored].map(asset => [asset.id, asset]))
-  const fresh = new Set(restored.map(asset => asset.id))
-  const objects = (asset: PintaWorkshopAsset) => body(asset)?.layers.flatMap(layer => isObjectLayer(layer) ? layer.objects : []) ?? []
+  const body = (asset: PintaWorkshopAsset) =>
+    asset.kind === 'tilemap' ? asset : asset.kind === 'map-set' ? asset.map : null
+  const catalog = new Map([...current, ...incoming].map((asset) => [asset.id, asset]))
+  const copies = new Map([...current, ...restored].map((asset) => [asset.id, asset]))
+  const fresh = new Set(restored.map((asset) => asset.id))
+  const objects = (asset: PintaWorkshopAsset) =>
+    body(asset)?.layers.flatMap((layer) => (isObjectLayer(layer) ? layer.objects : [])) ?? []
   const ids = new Map<string, Map<string, string>>()
   for (const source of incoming) {
     const copy = copies.get(idMap.get(source.id) ?? source.id)
     if (!copy || !fresh.has(copy.id)) continue
-    const before = objects(source), after = objects(copy)
+    const before = objects(source),
+      after = objects(copy)
     if (before.length !== after.length) return null
     ids.set(source.id, new Map(before.map((object, index) => [object.id, after[index]!.id])))
   }
-  const unwrap = (value: unknown): unknown => value && typeof value === 'object' && 'value' in value ? value.value : value
+  const unwrap = (value: unknown): unknown =>
+    value && typeof value === 'object' && 'value' in value ? value.value : value
   const next = [...restored]
   for (const source of incoming) {
-    const copyId = idMap.get(source.id), index = next.findIndex(asset => asset.id === copyId)
+    const copyId = idMap.get(source.id),
+      index = next.findIndex((asset) => asset.id === copyId)
     if (index < 0) continue
-    const copy = next[index]!, original = body(source), cloned = body(copy)
+    const copy = next[index]!,
+      original = body(source),
+      cloned = body(copy)
     if (!original || !cloned) continue
     let invalid = false
     const layers = cloned.layers.map((layer, layerIndex) => {
       const before = original.layers[layerIndex]
       if (!isObjectLayer(layer) || !before || !isObjectLayer(before)) return layer
-      return { ...layer, objects: layer.objects.map((object, objectIndex) => {
-        const authored = before.objects[objectIndex]
-        if (!authored || authored.role !== 'door') return object
-        const selector = unwrap(authored.properties.destino) || unwrap(authored.properties.destination)
-        if (!selector) return object
-        if (typeof selector !== 'string') { invalid = true; return object }
-        const binding = pintaDoorBinding(selector, catalog)
-        if (binding.type !== 'target') { invalid = true; return object }
-        const target = catalog.get(binding.id)!, destination = copies.get(idMap.get(binding.id) ?? binding.id)
-        if (!destination) { invalid = true; return object }
-        const properties = { ...object.properties }
-        for (const key of ['destino', 'destination'] as const) {
-          const value = authored.properties[key]
-          if (!value) continue
-          properties[key] = typeof value === 'object' ? { ...value, value: destination.id } : catalog.has(selector) ? destination.id : destination.name
-        }
-        for (const key of ['chegada', 'arrival'] as const) {
-          const value = authored.properties[key], arrival = unwrap(value)
-          if (!arrival) continue
-          if (typeof arrival !== 'string' || !objects(target).some(item => item.id === arrival)) { invalid = true; continue }
-          const nextId = ids.get(binding.id)?.get(arrival) ?? (objects(destination).some(item => item.id === arrival) ? arrival : undefined)
-          if (!nextId) { invalid = true; continue }
-          properties[key] = typeof value === 'object' ? { ...value, value: nextId } : nextId
-        }
-        return { ...object, properties }
-      }) }
+      return {
+        ...layer,
+        objects: layer.objects.map((object, objectIndex) => {
+          const authored = before.objects[objectIndex]
+          if (!authored || authored.role !== 'door') return object
+          const selector =
+            unwrap(authored.properties.destino) || unwrap(authored.properties.destination)
+          if (!selector) return object
+          if (typeof selector !== 'string') {
+            invalid = true
+            return object
+          }
+          const binding = pintaDoorBinding(selector, catalog)
+          if (binding.type !== 'target') {
+            invalid = true
+            return object
+          }
+          const target = catalog.get(binding.id)!,
+            destination = copies.get(idMap.get(binding.id) ?? binding.id)
+          if (!destination) {
+            invalid = true
+            return object
+          }
+          const properties = { ...object.properties }
+          for (const key of ['destino', 'destination'] as const) {
+            const value = authored.properties[key]
+            if (!value) continue
+            properties[key] =
+              typeof value === 'object'
+                ? { ...value, value: destination.id }
+                : catalog.has(selector)
+                  ? destination.id
+                  : destination.name
+          }
+          for (const key of ['chegada', 'arrival'] as const) {
+            const value = authored.properties[key],
+              arrival = unwrap(value)
+            if (!arrival) continue
+            if (
+              typeof arrival !== 'string' ||
+              !objects(target).some((item) => item.id === arrival)
+            ) {
+              invalid = true
+              continue
+            }
+            const nextId =
+              ids.get(binding.id)?.get(arrival) ??
+              (objects(destination).some((item) => item.id === arrival) ? arrival : undefined)
+            if (!nextId) {
+              invalid = true
+              continue
+            }
+            properties[key] = typeof value === 'object' ? { ...value, value: nextId } : nextId
+          }
+          return { ...object, properties }
+        }),
+      }
     }) as typeof cloned.layers
     if (invalid) return null
-    next[index] = (copy.kind === 'map-set' ? { ...copy, map: { ...cloned, layers } } : { ...copy, layers }) as PintaWorkshopAsset
+    next[index] = (
+      copy.kind === 'map-set' ? { ...copy, map: { ...cloned, layers } } : { ...copy, layers }
+    ) as PintaWorkshopAsset
   }
   return next
 }

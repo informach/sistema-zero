@@ -16,7 +16,10 @@ export function studioMapSource(source: PintaWorkshopAsset): PintaWorkshopAsset 
 
 /** Same representation decision for gallery facts and the full-world export. */
 export function isRegionalStudioMapSource(asset: PintaWorkshopAsset): boolean {
-  return isWorkshopRegion(asset) || ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset))
+  return (
+    isWorkshopRegion(asset) ||
+    ((asset.kind === 'tilemap' || asset.kind === 'map-set') && !isLegacyWorkshopAsset(asset))
+  )
 }
 
 export class StudioMapBundleError extends Error {

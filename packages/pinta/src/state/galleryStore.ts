@@ -31,7 +31,13 @@ import { findTemplate } from '../templates/catalog'
 import { isPintaAuthoredMap } from '../tiles/automapping/model'
 import { createProjectedMap } from '../tiles/projectedMap'
 import { createRegionWorld } from '../tiles/regionMap'
-import { cloneWithNewIds, planImport, uniqueName, rebindImportedWorkshopBooks, rebindImportedWorldDoors } from './importPlan'
+import {
+  cloneWithNewIds,
+  planImport,
+  rebindImportedWorkshopBooks,
+  rebindImportedWorldDoors,
+  uniqueName,
+} from './importPlan'
 import {
   createPintaPersistence,
   isPintaStorageBudgetError,
@@ -551,12 +557,19 @@ export function createGalleryStore(
       }
 
       const restoredPairs = plan.pairs
-      const restored = rebindImportedWorldDoors(eligible, restoredPairs.map(({ restored: asset }) => asset), idMap, current)
+      const restored = rebindImportedWorldDoors(
+        eligible,
+        restoredPairs.map(({ restored: asset }) => asset),
+        idMap,
+        current,
+      )
       if (!restored) {
         set({ mutateError: COPY.editor.saveError })
         return { added: 0, skipped: incoming.length }
       }
-      restoredPairs.forEach((pair, index) => { pair.restored = restored[index]! })
+      restoredPairs.forEach((pair, index) => {
+        pair.restored = restored[index]!
+      })
       const booked = eligible.filter((asset) => copiedBook(asset) !== undefined)
       if (booked.length) {
         try {

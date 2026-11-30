@@ -1,4 +1,3 @@
-import type { ProjectAsset } from '../../packages/studio/src/core/projectAssets'
 import { createCanvas } from '@napi-rs/canvas'
 import { nativeImageOf } from '../../packages/pinta/scripts/homologacao/generate'
 import { pngChunk } from '../../packages/pinta/src/export/pngText'
@@ -7,6 +6,7 @@ import { exportPintaRegionScene } from '../../packages/pinta/src/export/regionSc
 import { regionVila } from '../../packages/pinta/src/testing/regionVila'
 import { regionVilaPlatform } from '../../packages/pinta/src/testing/regionVilaPlatform'
 import { pgzeroMediaPath } from '../../packages/studio/src/core/pgzeroMediaPaths'
+import type { ProjectAsset } from '../../packages/studio/src/core/projectAssets'
 import { raylibMediaPath } from '../../packages/studio/src/core/raylibMediaPaths'
 import { PGZERO_EXTENSION } from '../../packages/studio/src/runtime/python/pgzero/contract'
 import {
