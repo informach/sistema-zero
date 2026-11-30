@@ -159,4 +159,7 @@ test('transição legada explícita não concede Multiplayer e versões desconhe
   expect(
     resolveHostingPolicy(fixture({ manifest: null, legacyGraceEnd, policyVersion: 1 })),
   ).toMatchObject({ allowed: false, reason: 'PROTOCOL_MISMATCH' })
+  expect(
+    resolveHostingPolicy(fixture({ manifest: null, legacyGraceEnd, policyVersion: 2 })),
+  ).toMatchObject({ allowed: false, reason: 'PROTOCOL_MISMATCH' })
 })

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import {
   HOSTING_POLICY_VERSION,
+  hostingSourceIntervalId,
   type PublicationBinding,
   PublicationBindingSchema,
   resolveHostingRights,
@@ -59,9 +60,36 @@ export async function projectStudioHosting(
   if (previous && previous.policyVersion > HOSTING_POLICY_VERSION)
     throw new Error('A projeção exige uma versão mais nova da política de hospedagem.')
   const deletionFencedAt = previous?.deletionFencedAt ?? fence?.createdAt ?? null
-  const sources = deletionFencedAt
-    ? { intervals: [], evidence: [], eventIds: [] }
+  const current = deletionFencedAt
+    ? { intervals: [], evidence: [], eventIds: [], financialLeases: [] }
     : await readCurrentHostingSources(tx, binding)
+  // Sample after locks, metadata, full proof validation and source reads. Never start a new
+  // financial lease from this clock: its absolute bound belongs to the original observation.
+  const now = new Date(clock().getTime())
+  if (!Number.isFinite(now.getTime())) throw new Error('Relógio de hospedagem inválido.')
+  const expired = new Set<string>(),
+    validFinancialEnds: number[] = []
+  for (const lease of current.financialLeases) {
+    const observedAt = Date.parse(lease.observedAt),
+      expiresAt = Date.parse(lease.expiresAt)
+    if (
+      !Number.isFinite(observedAt) ||
+      !Number.isFinite(expiresAt) ||
+      observedAt > now.getTime() ||
+      expiresAt <= now.getTime()
+    )
+      expired.add(hostingSourceIntervalId({ kind: lease.sourceKind, id: lease.sourceId }))
+    else validFinancialEnds.push(expiresAt)
+  }
+  const sources = {
+    intervals: current.intervals.filter((interval) => !expired.has(interval.sourceId)),
+    evidence: current.evidence.map((source) =>
+      expired.has(hostingSourceIntervalId({ kind: source.sourceKind, id: source.sourceId }))
+        ? { ...source, status: 'review' as const }
+        : source,
+    ),
+    eventIds: current.eventIds,
+  }
   const projectionHash = createHash('sha256')
     .update(
       canonicalJson({
@@ -76,9 +104,6 @@ export async function projectStudioHosting(
   const changed = previous?.projectionHash !== projectionHash
   const rightsEpoch = changed ? (previous?.rightsEpoch ?? 0) + 1 : previous!.rightsEpoch
   if (!Number.isSafeInteger(rightsEpoch)) throw new Error('Época de direitos esgotada.')
-  // Read the authoritative clock after locks and source reads, not before a queued transaction.
-  const now = new Date(clock().getTime())
-  if (!Number.isFinite(now.getTime())) throw new Error('Relógio de hospedagem inválido.')
   const decisions = resolveHostingRights({
     now: now.toISOString(),
     binding,
@@ -87,6 +112,11 @@ export async function projectStudioHosting(
     rightsEpoch,
     legacyGraceEnd: null,
   })
+  for (const decision of [decisions.individual, decisions.multiplayer]) {
+    decision.recheckAt = new Date(
+      Math.min(Date.parse(decision.recheckAt), ...validFinancialEnds),
+    ).toISOString()
+  }
   if (!deletionFencedAt && sources.evidence.some((source) => source.status === 'review')) {
     for (const decision of [decisions.individual, decisions.multiplayer])
       if (!decision.allowed) {

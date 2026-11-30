@@ -4205,7 +4205,7 @@ O leitor limita 4.096 fontes, 4 MiB de metadata, 8 MiB de snapshots e 4.096 jane
 sob lock da conta. `0195` gerada acrescenta tamanho armazenado e eventos na projeção.
 Fontes de perfil não chegam aos irmãos; fontes da conta não precisam de cópia por perfil novo.
 Uma pendência informa indisponibilidade apenas quando falta a capacidade, preservando outra
-fonte confirmada. A política de hosting é V2; rede/kernel continuam na versão anterior.
+fonte confirmada. A política de hosting é V3; rede/kernel continuam na versão anterior.
 
 Não afirmar que esses registros sozinhos habilitam Multiplayer ou concluem o consumidor
 financeiro: faltam normalizadores reais, prova financeira fresca e autoridades de MP-14.
@@ -4237,3 +4237,13 @@ sem afirmar uma data de intenção humana. Um estorno só pode explicá-la se co
 àquela interrupção e ao histórico observado; um estorno diferente posterior não resolve o passado.
 Não sobrescrever essa evidência por uma pendência genérica nos próximos writers. Uma fonte manual
 explícita permanece independente, limitada ao pedido, mesmo enquanto a financeira exige revisão.
+
+Na execução, fonte financeira resolvida exige a cabeça atual real da origem, na mesma conta,
+com versão/hash compatíveis e corpo/recibo conferidos por `assertFinancialSourceHeadRecord`.
+O encoding de `financialSourceApplicationHash` é histórico; não acrescentar campos a ele.
+O leitor deduplica origens e limita mais 4 MiB de metadata e 8 MiB de corpos financeiros antes
+de carregá-los. O relógio final vem depois das consultas/conferências. `recheckAt` da decisão
+e projeção não ultrapassa `sourceObservedAt + 15 s` nem o fim real. Relógio antes da observação,
+prova vencida/ausente/incompatível produz pendência da origem; outra permissão pode continuar.
+Refresh dos mesmos fatos não inventa revisão/época. Ainda falta ligar o refresh autenticado
+automático fora dos locks, sem se passar pelo consumidor de Payments usando um campo do corpo.

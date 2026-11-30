@@ -1,10 +1,9 @@
 import {
   type FinancialSourceObservation,
   FinancialSourceReferenceSchema,
-  FinancialSourceSnapshotSchema,
   verifyFinancialSourceObservation,
 } from '@sistemazero/core/commerce'
-import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
+import { canonicalJson } from '@sistemazero/core/creations/content-fingerprint'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { type PublicationBinding, PublicationBindingSchema } from '@sistemazero/core/multiplayer'
 import { and, eq, sql } from 'drizzle-orm'
@@ -22,6 +21,10 @@ import { lockBillingAccountState } from './billing-owner-lock'
 import type { Database } from './db'
 import { DrizzleEntitlementRepository } from './entitlement.repository'
 import { normalizeFinancialHosting } from './financial-hosting-normalizer'
+import {
+  assertFinancialSourceHeadRecord,
+  financialSourceApplicationHash,
+} from './financial-source-record'
 import { financialEntitlementSourceHeads as heads } from './financial-source-schema'
 import { hostingInbox } from './hosting-schema'
 import { DrizzlePurchaseContractRepository } from './purchase-contract.repository'
@@ -52,7 +55,7 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
     const observation = await this.verify(input)
     const reference = observation.reference
     const aggregateId = `${reference.source.kind}:${reference.source.id}`
-    const inputHash = await applicationHash({
+    const inputHash = await financialSourceApplicationHash({
       accountId,
       contractHash: input.contractHash,
       sourceKind: reference.source.kind,
@@ -88,7 +91,7 @@ export class DrizzleFinancialSourceUnitOfWork implements FinancialSourceUnitOfWo
         )
         .for('update')
       if (head) {
-        await validateStoredHead(head)
+        await assertFinancialSourceHeadRecord(head)
         if (
           head.accountId !== accountId ||
           head.consumerId !== reference.consumerId ||
@@ -258,42 +261,6 @@ function freezeObservation(value: FinancialSourceObservation) {
       }),
     }),
   })
-}
-
-async function applicationHash(value: {
-  accountId: string
-  contractHash: string
-  sourceKind: string
-  sourceId: string
-  consumerId: string
-  sourceVersion: number
-  eventId: string
-  snapshotHash: string
-}) {
-  return sha256Hex(canonicalJson({ version: 1, ...value }))
-}
-
-async function validateStoredHead(head: typeof heads.$inferSelect) {
-  const parsed = FinancialSourceSnapshotSchema.safeParse(head.snapshot)
-  if (
-    !parsed.success ||
-    parsed.data.sourceVersion !== head.sourceVersion ||
-    parsed.data.facts.source.kind !== head.sourceKind ||
-    parsed.data.facts.source.id !== head.sourceId ||
-    parsed.data.facts.consumerId !== head.consumerId ||
-    (await sha256Hex(canonicalJson(parsed.data))) !== head.snapshotHash ||
-    (await applicationHash({
-      accountId: head.accountId,
-      contractHash: head.contractHash,
-      sourceKind: head.sourceKind,
-      sourceId: head.sourceId,
-      consumerId: head.consumerId,
-      sourceVersion: head.sourceVersion,
-      eventId: head.eventId,
-      snapshotHash: head.snapshotHash,
-    })) !== head.inputHash
-  )
-    throw new FinancialSourceConflictError()
 }
 
 async function completeReceipt(

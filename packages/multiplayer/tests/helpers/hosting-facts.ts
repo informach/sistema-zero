@@ -5,14 +5,14 @@ import type { createDbConnection } from '../../../members/src/infrastructure/per
 import { DrizzleHostingSourceStore } from '../../../members/src/infrastructure/persistence/drizzle/hosting-source.store'
 import { hostingSourceProposal } from '../../../members/tests/fakes/hosting-source'
 
-/** Controlled normalized facts for projection/HTTP tests, not Auth, purchases or license proofs. */
+/** Controlled manual/license facts for temporal projection/HTTP tests, not financial/Auth proofs. */
 export function createHostingFactsFixture(connection: ReturnType<typeof createDbConnection>) {
   const known = new Map<string, HostingSourceProposal>()
   return async (
     binding: PublicationBinding,
     options: {
       id?: string
-      kind?: 'purchase' | 'subscription' | 'manual' | 'institution'
+      kind?: 'manual' | 'institution'
       version?: number
       startsAt?: string
       endsAt?: string | null
@@ -24,7 +24,7 @@ export function createHostingFactsFixture(connection: ReturnType<typeof createDb
     } = {},
   ) => {
     const sourceId = options.id ?? randomUUID(),
-      kind = options.kind ?? 'purchase'
+      kind = options.kind ?? 'manual'
     const beneficiary = options.beneficiary ?? (kind === 'institution' ? 'profile' : 'account')
     const key = JSON.stringify([
       binding.accountId,
@@ -59,20 +59,15 @@ export function createHostingFactsFixture(connection: ReturnType<typeof createDb
           { kind: 'normalizer', id: 'hosting' },
         ]
       } else {
-        actual.origin.kind = kind === 'purchase' ? 'payment' : kind
-        base.definition.source =
-          kind === 'manual'
-            ? { kind: 'manual', id: `entitlement-grant:${actual.entitlementId}` }
-            : { kind, id: `${actual.origin.id}:entitlement:${actual.entitlementId}` }
-        if (kind === 'manual')
-          base.definition.dependencyKeys = base.definition.dependencyKeys
-            .filter((entry) => entry.kind !== 'payments')
-            .concat({ kind: 'manual', id: actual.entitlementId })
+        actual.origin.kind = 'manual'
+        base.definition.source = { kind: 'manual', id: `entitlement-grant:${actual.entitlementId}` }
+        base.definition.dependencyKeys = base.definition.dependencyKeys
+          .filter((entry) => entry.kind !== 'payments')
+          .concat({ kind: 'manual', id: actual.entitlementId })
       }
     }
     const proposal = structuredClone(base)
-    const producer =
-      kind === 'manual' ? 'manual' : kind === 'institution' ? 'institution' : 'payments'
+    const producer = kind === 'institution' ? 'institution' : 'manual'
     proposal.dependencies = proposal.definition.dependencyKeys.map((entry) => ({
       ...entry,
       version: entry.kind === 'admin' ? 0 : entry.kind === producer ? (options.version ?? 1) : 1,

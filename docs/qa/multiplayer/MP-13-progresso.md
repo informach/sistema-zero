@@ -28,6 +28,8 @@ A composição por captura com a autoridade administrativa está em [precedênci
 
 A normalização dos contratos novos já se liga à unidade financeira real em [normalização transacional](MP-13-normalizacao-transacional-real.md), usando registros gravados e sem fonte manual artificial no teste de projeção. Leitura com prova fresca, reação automática do Admin, concessão/revogação completa e consumidor público continuam pendentes.
 
+A leitura já confere a cabeça financeira atual e limita a decisão à observação original, conforme [lease financeiro na execução](MP-13-lease-financeiro-na-execucao.md). O refresh autenticado automático e as demais ligações continuam pendentes; não há liberação pública isolada.
+
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 
 O armazenamento da versão atual, inclusive zero ou pendência, e seu histórico/outbox atômicos estão em [fontes normalizadas](MP-13-heads-normalizadas.md). A decisão de execução já usa os ponteiros atuais, conforme [leitura atual](MP-13-leitura-atual.md). A composição dos normalizadores e a prova financeira fresca continuam pendentes.

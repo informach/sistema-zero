@@ -38,7 +38,7 @@ async function hostingRig() {
     async source(
       options: {
         id?: string
-        kind?: 'purchase' | 'subscription' | 'manual' | 'institution'
+        kind?: 'manual' | 'institution'
         version?: number
         startsAt?: string
         endsAt?: string | null
@@ -98,15 +98,15 @@ test('projeção não antecipa período futuro e aplica T e T+12 meses no instan
 test('fontes independentes sobrevivem à revogação e snapshot novo substitui versões antigas', async () => {
   const rig = await hostingRig()
   try {
-    const subscription = await rig.source({ kind: 'subscription', endsAt: '2027-04-01T00:00:00Z' })
+    const first = await rig.source({ kind: 'manual', endsAt: '2027-04-01T00:00:00Z' })
     const institution = await rig.source({ kind: 'institution', endsAt: '2027-05-01T00:00:00Z' })
     const original = await rig.repository.resolve(
       rig.binding,
       () => new Date('2027-02-01T00:00:00Z'),
     )
     await rig.source({
-      id: subscription.sourceId,
-      kind: 'subscription',
+      id: first.sourceId,
+      kind: 'manual',
       version: 2,
       endsAt: '2027-04-01T00:00:00Z',
       revokedAt: '2027-02-01T00:00:00Z',
@@ -141,7 +141,7 @@ test('revogação conhecida vale em T, período ilimitado explícito não vence 
   const rig = await hostingRig()
   try {
     const source = await rig.source({
-      kind: 'subscription',
+      kind: 'manual',
       endsAt: null,
       revokedAt: '2027-02-01T00:00:05Z',
     })
@@ -156,7 +156,7 @@ test('revogação conhecida vale em T, período ilimitado explícito não vence 
     ).toBe(false)
     await rig.source({
       id: source.sourceId,
-      kind: 'subscription',
+      kind: 'manual',
       version: 2,
       startsAt: '2027-02-01T00:00:06Z',
       endsAt: '2027-08-01T00:00:00Z',

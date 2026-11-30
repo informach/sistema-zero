@@ -209,6 +209,131 @@ async function fixture(
   }
 }
 
+function executionBinding(accountId: string): PublicationBinding {
+  return {
+    publicationId: randomUUID(),
+    revision: 'a'.repeat(64),
+    accountId,
+    profileId: randomUUID(),
+    audience: 'kids',
+    ownershipVersion: 1,
+    space: { kind: 'public', id: null },
+  }
+}
+
+test('execution keeps the original financial lease deadline and denies exactly at expiry without resetting it from a new read', async () => {
+  const f = await fixture({ multiplayer: true }),
+    binding = executionBinding(f.accountId),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db),
+    leaseEnd = Date.parse(f.input.observation.observedAt) + 15000
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  f.setClock(Date.parse(f.input.observation.observedAt) - 1)
+  expect((await policies.resolve(binding, f.clock)).multiplayer).toMatchObject({
+    allowed: false,
+    reason: 'SERVICE_UNAVAILABLE',
+  })
+  f.setClock(Date.parse(f.input.observation.observedAt) + 100)
+  const first = await policies.resolve(binding, f.clock)
+  expect(first.multiplayer.allowed).toBe(true)
+  expect(first.multiplayer.recheckAt).toBe(new Date(leaseEnd).toISOString())
+  const [stored] = await rig.db
+    .sql`select recheck_at from members.studio_hosting_projection where profile_id=${binding.profileId}`
+  expect(new Date(stored?.recheck_at).toISOString()).toBe(first.multiplayer.recheckAt)
+  f.setClock(leaseEnd - 1)
+  const last = await policies.resolve(binding, f.clock)
+  expect(last.multiplayer.allowed).toBe(true)
+  expect(last.multiplayer.recheckAt).toBe(first.multiplayer.recheckAt)
+  expect(last.multiplayer.rightsEpoch).toBe(first.multiplayer.rightsEpoch)
+  f.setClock(leaseEnd)
+  expect((await policies.resolve(binding, f.clock)).multiplayer).toMatchObject({
+    allowed: false,
+    reason: 'SERVICE_UNAVAILABLE',
+    effectiveEnd: null,
+  })
+})
+
+test('a fresh observation of unchanged real money extends only the proof lease, without inventing a normalized revision or epoch', async () => {
+  const f = await fixture({ multiplayer: true }),
+    binding = executionBinding(f.accountId),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const first = await policies.resolve(binding, f.clock),
+    fresh = await f.journal.resolveCurrent(f.input.requested, f.input.expectedConsumerId)
+  expect(Date.parse(fresh.observedAt)).toBeGreaterThan(Date.parse(f.input.observation.observedAt))
+  f.setClock(Date.parse(fresh.observedAt) + 100)
+  await f.unit.run({ ...f.input, observation: fresh }, (scope) => scope.hosting.normalize())
+  const next = await policies.resolve(binding, f.clock)
+  expect(next.multiplayer.allowed).toBe(true)
+  expect(next.multiplayer.recheckAt).toBe(
+    new Date(Date.parse(fresh.observedAt) + 15000).toISOString(),
+  )
+  expect(next.multiplayer.rightsEpoch).toBe(first.multiplayer.rightsEpoch)
+  const heads = await rig.db
+    .sql`select source_version from members.studio_hosting_source_heads where account_id=${f.accountId}`
+  expect(heads.map((head) => Number(head.source_version))).toEqual([1, 1])
+})
+
+test('a current raw refund head invalidates an older normalized paid source until actual normalization confirms its cut', async () => {
+  const f = await fixture({ multiplayer: true }),
+    binding = executionBinding(f.accountId),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  expect((await policies.resolve(binding, f.clock)).multiplayer.allowed).toBe(true)
+  const payment = await f.payments.findById(f.source.id)
+  if (!payment) throw new Error('Controlled actual payment missing')
+  payment.refund({ refundedAt: new Date() })
+  await f.payments.save(payment)
+  const latest = await f.journal.observe(f.source, f.input.expectedConsumerId),
+    observation = await f.journal.resolveCurrent(latest.reference, f.input.expectedConsumerId),
+    input = { ...f.input, requested: latest.reference, observation }
+  f.setClock(Date.parse(observation.observedAt) + 100)
+  await f.unit.run(input, async () => {}) // Deliberately tests a newer receipt before its normalization.
+  expect((await policies.resolve(binding, f.clock)).multiplayer).toMatchObject({
+    allowed: false,
+    reason: 'SERVICE_UNAVAILABLE',
+    effectiveEnd: null,
+  })
+  await f.unit.run(input, (scope) => scope.hosting.normalize())
+  expect((await policies.resolve(binding, f.clock)).multiplayer).toMatchObject({
+    allowed: false,
+    reason: 'ACCESS_ENDED',
+  })
+})
+
+test('a real finite Admin grant still authorizes after financial proof expiry without borrowing the larger paid deadline', async () => {
+  const f = await fixture({ multiplayer: true }),
+    binding = executionBinding(f.accountId),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db),
+    requested = new Date(f.clock().getTime() + 86400000)
+  await f.unit.run(f.input, async (scope) => {
+    await f.prepared.apply(scope)
+    await scope.hosting.normalize()
+  })
+  const admin = new ManageEntitlementService(
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, f.clock),
+  )
+  const row = await new DrizzleEntitlementRepository(connection.db).findByIdempotencyKey(
+    `payment:${f.source.id}:${f.fulfillment.items[0]?.productId}`,
+  )
+  if (!row) throw new Error('Controlled actual entitlement missing')
+  await admin.execute({ id: row.id, actorId: randomUUID(), action: 'extend', expiresAt: requested })
+  await f.unit.run(f.input, (scope) => scope.hosting.normalize())
+  f.setClock(Date.parse(f.input.observation.observedAt) + 15000)
+  const decision = await policies.resolve(binding, f.clock)
+  expect(decision.multiplayer.allowed).toBe(true)
+  expect(decision.multiplayer.effectiveEnd).toBe(requested.toISOString())
+  expect(decision.multiplayer.recheckAt).toBe(new Date(f.clock().getTime() + 15000).toISOString())
+})
+
 test('actual financial snapshot, head, receipt and prepared grant commit together; fresh replay keeps the version', async () => {
   const f = await fixture()
   const first = await f.unit.run(f.input, (scope) => f.prepared.apply(scope))
@@ -613,7 +738,7 @@ test('a fresh financial refund can explain the same recorded interruption withou
   ).toHaveLength(0)
 })
 
-test('all 128 frozen products normalize without truncation inside the actual fifteen-second proof lease', async () => {
+test('all 128 frozen products normalize and project without truncation inside the actual fifteen-second proof lease', async () => {
   const fulfillment: PurchaseFulfillmentSnapshot = {
       version: 1,
       offerId: randomUUID(),
@@ -636,9 +761,15 @@ test('all 128 frozen products normalize without truncation inside the actual fif
   const actualClockUnit = new DrizzleFinancialSourceUnitOfWork(connection.db, () => new Date())
   const result = await actualClockUnit.run(f.input, async (scope) => {
     await f.prepared.apply(scope)
-    return scope.hosting.normalize()
+    const sources = await scope.hosting.normalize()
+    return { sources, policy: await scope.hosting.project(executionBinding(f.accountId)) }
   })
-  expect(result.value).toHaveLength(128)
+  expect(result.value?.sources).toHaveLength(128)
+  expect(result.value?.policy.individual.allowed).toBe(true)
+  expect(result.value?.policy.multiplayer.allowed).toBe(false)
+  expect(result.value?.policy.individual.recheckAt).toBe(
+    new Date(Date.parse(f.input.observation.observedAt) + 15000).toISOString(),
+  )
   const [count] = await rig.db
     .sql`select count(*)::int as total from members.studio_hosting_source_heads where account_id=${f.accountId}`
   expect(count?.total).toBe(128)

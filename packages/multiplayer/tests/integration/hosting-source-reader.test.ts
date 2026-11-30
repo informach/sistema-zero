@@ -61,6 +61,31 @@ async function rejected(work: Promise<unknown>) {
 const read = (input: PublicationBinding) =>
   connection.db.transaction((tx) => readCurrentHostingSources(tx, input))
 
+test('a normalized positive financial source without actual current financial evidence cannot authorize, while an independent source can', async () => {
+  const target = binding(),
+    proposal = hostingSourceProposal(),
+    policies = new DrizzleStudioHostingPolicyRepository(connection.db)
+  proposal.definition.accountId = target.accountId
+  if (proposal.definition.authority.kind !== 'entitlement')
+    throw new Error('Controlled entitlement missing')
+  proposal.definition.authority.ownerId = target.accountId
+  await connection.db.transaction((tx) =>
+    new DrizzleHostingSourceStore(
+      tx,
+      { accountId: target.accountId, source: proposal.definition.source },
+      () => new Date('2026-11-30T12:00:00Z'),
+    ).write(proposal),
+  )
+  expect((await read(target)).intervals).toEqual([])
+  expect((await policies.resolve(target, at)).multiplayer).toMatchObject({
+    allowed: false,
+    reason: 'SERVICE_UNAVAILABLE',
+    effectiveEnd: null,
+  })
+  await createHostingFactsFixture(connection)(target, { capability: 'both' })
+  expect((await policies.resolve(target, at)).multiplayer.allowed).toBe(true)
+})
+
 test('new confirmed zero is authoritative even with an older positive interval still present', async () => {
   const target = binding(),
     facts = createHostingFactsFixture(connection),
@@ -70,7 +95,7 @@ test('new confirmed zero is authoritative even with an older positive interval s
   await rig.db
     .sql`insert into members.studio_hosting_intervals(id,account_id,profile_id,source_kind,source_id,source_version,
     capability,starts_at,ends_at,status,evidence_hash,created_at)
-    values(${randomUUID()},${target.accountId},${target.profileId},'purchase',${source.id},1,'multiplayer',
+    values(${randomUUID()},${target.accountId},${target.profileId},${source.kind},${source.id},1,'multiplayer',
       '2027-01-01T00:00:00Z','2027-02-01T00:00:00Z','confirmed',${'a'.repeat(64)},now())`
   expect((await policies.resolve(target, at)).multiplayer.allowed).toBe(true)
   const empty = await facts(target, { id: first.sourceId, version: 2, empty: true })

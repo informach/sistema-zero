@@ -10,6 +10,10 @@ import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm'
 import { HostingSourceUnavailableError } from '../../../domain/studio/hosting-source-state'
 import { lockBillingAccount } from './billing-owner-lock'
 import type { Database } from './db'
+import {
+  financialProofKey,
+  readStoredFinancialHostingProofs,
+} from './hosting-financial-proof.reader'
 import { verifyHostingSourceRecord } from './hosting-source.store'
 import {
   studioHostingSourceHeads as heads,
@@ -30,6 +34,12 @@ export interface CurrentHostingSources {
     status: 'resolved' | 'review'
   }[]
   eventIds: string[]
+  financialLeases: {
+    sourceKind: HostingSource['kind']
+    sourceId: string
+    observedAt: string
+    expiresAt: string
+  }[]
 }
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
@@ -87,7 +97,7 @@ async function readBounded(
     bytes += row.bytes
     if (bytes > MAX_CURRENT_HOSTING_SOURCE_BYTES) throw new HostingSourceUnavailableError()
   }
-  if (!metadata.length) return { intervals: [], evidence: [], eventIds: [] }
+  if (!metadata.length) return { intervals: [], evidence: [], eventIds: [], financialLeases: [] }
   const records = await tx
     .select({ head: heads, record: snapshots })
     .from(heads)
@@ -106,7 +116,8 @@ async function readBounded(
   if (records.length !== metadata.length) throw new HostingSourceUnavailableError()
   const intervals: RightsInterval[] = []
   const evidence: CurrentHostingSources['evidence'] = []
-  for (const [index, row] of records.entries()) {
+  let windowCount = 0
+  const verified = records.map((row, index) => {
     const expected = metadata[index]
     if (
       !expected ||
@@ -118,11 +129,52 @@ async function readBounded(
       accountId: binding.accountId,
       source: { kind: row.head.sourceKind, id: row.head.sourceId },
     })
-    const resolution = snapshot.resolution
+    if (snapshot.resolution.status === 'resolved') {
+      windowCount += snapshot.resolution.intervals.length
+      if (windowCount > 4096) throw new HostingSourceUnavailableError()
+    }
+    return { head: row.head, snapshot }
+  })
+  const financial = await readStoredFinancialHostingProofs(
+      tx,
+      binding.accountId,
+      verified.map((row) => row.snapshot),
+    ),
+    financialLeases: CurrentHostingSources['financialLeases'] = []
+  for (const { head, snapshot } of verified) {
+    const resolution = snapshot.resolution,
+      definition = snapshot.definition
+    let status = resolution.status
+    if (status === 'resolved') {
+      const money = snapshot.dependencies.filter((entry) => entry.kind === 'payments')
+      if (definition.source.kind === 'purchase' || definition.source.kind === 'subscription') {
+        const authority = definition.authority
+        const proof =
+          authority.kind === 'entitlement' && authority.origin.kind !== 'manual'
+            ? financial.get(financialProofKey(authority.origin.kind, authority.origin.id))
+            : undefined
+        const dependency = money[0]
+        if (
+          !proof ||
+          money.length !== 1 ||
+          !dependency ||
+          authority.kind !== 'entitlement' ||
+          dependency.id !== authority.origin.id ||
+          dependency.version !== proof.sourceVersion ||
+          dependency.hash !== proof.snapshotHash
+        )
+          status = 'review'
+        else
+          financialLeases.push({
+            sourceKind: head.sourceKind,
+            sourceId: head.sourceId,
+            observedAt: proof.observedAt,
+            expiresAt: proof.expiresAt,
+          })
+      } else if (money.length) status = 'review' // An unsupported financial dependency is not independent manual/license authority.
+    }
     // A review or zero snapshot never falls back to a previous positive version.
-    if (resolution.status === 'resolved') {
-      if (intervals.length + resolution.intervals.length > 4096)
-        throw new HostingSourceUnavailableError()
+    if (resolution.status === 'resolved' && status === 'resolved') {
       for (const window of resolution.intervals)
         intervals.push({
           ...window,
@@ -131,15 +183,15 @@ async function readBounded(
         })
     }
     evidence.push({
-      sourceKind: row.head.sourceKind,
-      sourceId: row.head.sourceId,
+      sourceKind: head.sourceKind,
+      sourceId: head.sourceId,
       sourceVersion: snapshot.sourceVersion,
       eventId: snapshot.eventId,
-      snapshotHash: row.head.snapshotHash,
-      status: resolution.status,
+      snapshotHash: head.snapshotHash,
+      status,
     })
   }
-  return { intervals, evidence, eventIds: evidence.map((row) => row.eventId) }
+  return { intervals, evidence, eventIds: evidence.map((row) => row.eventId), financialLeases }
 }
 const headStamp = (head: typeof heads.$inferSelect) => ({
   ...head,
