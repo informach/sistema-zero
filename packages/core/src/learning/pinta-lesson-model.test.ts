@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   PINTA_LESSON_MODEL_PROTOCOL,
-  PintaLessonModelSchema,
   type PintaLessonModel,
+  PintaLessonModelSchema,
   PintaLessonModelUploadSchema,
   pintaLessonModelKey,
   pintaLessonModelUploadKey,

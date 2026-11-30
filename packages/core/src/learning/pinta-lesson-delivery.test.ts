@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test'
 import {
   isPintaLessonDelivery,
+  type PintaLessonDelivery,
   pintaLessonDeliveryForOwner,
   pintaLessonDeliveryKey,
-  type PintaLessonDelivery,
 } from './pinta-lesson-delivery'
 
 const userId = '11111111-1111-4111-8111-111111111111'
