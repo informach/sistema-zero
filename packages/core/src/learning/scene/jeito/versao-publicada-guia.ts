@@ -10,7 +10,7 @@ import type { SceneJeitoVersaoPublicada } from './versao-publicada'
  * com `jeito-versao-publicada-`.
  *
  * ⚠️ Os rótulos citados são os da tela livre (`scene-livre/jeito-versao-publicada.tsx`):
- * "Publicar", "Enter" e "Pedra bate na nave". A frase da vitória é uma escolha ("troque a frase").
+ * "Enviar e compartilhar", "Enter" e "Pedra bate na nave". A frase da vitória é uma escolha ("troque a frase").
  * ⚠️ Cada convite cabe em qualquer estado (o da atualização pede a frase diferente antes; o do
  * teste começa pelo Enter). São 18 falas.
  */
@@ -34,22 +34,23 @@ const CURTO: Record<MetaDaPublicada, string> = {
 /** O que a criança acabou de ver, dito DEPOIS do teste. */
 const EXPLICA: Record<MetaDaPublicada, string> = {
   snapshot:
-    'O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de publicar.',
+    'O Mural guardou uma cópia do jogo do projeto, igualzinha, do jeito que estava na hora de compartilhar.',
   'change-not-published':
     'A frase mudou no projeto, e o Mural continuou com a frase de antes: a cópia do Mural não muda sozinha.',
   'republish-updates':
-    'Publicando de novo, a cópia do Mural trocou pela versão de agora, com a frase nova.',
+    'Com a versão nova enviada e compartilhada outra vez, a cópia do Mural trocou pela versão de agora, com a frase nova.',
   'full-test-path':
     'A abertura esperou o Enter, a partida contou os acertos e as vidas, o resultado apareceu e o Enter recomeçou com zero acertos e três vidas.',
 }
 
 /** O convite ao próximo teste: a pergunta e o que olhar, sem o resultado. */
 const CONVIDA: Record<MetaDaPublicada, string> = {
-  snapshot: 'O que o Mural guarda? Clique em Publicar e compare o projeto com o Mural.',
+  snapshot:
+    'O que o Mural guarda? Clique em Enviar e compartilhar e compare o projeto com o Mural.',
   'change-not-published':
-    'E se o projeto mudar depois de publicar? Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural.',
+    'E se o projeto mudar depois de compartilhar? Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural.',
   'republish-updates':
-    'Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo.',
+    'Como levar a mudança para o Mural? Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez.',
   'full-test-path':
     'Tudo funciona junto? Clique em Enter, jogue até a vitória ou o fim de jogo e clique em Enter de novo. Olhe a abertura, a partida, o resultado e o recomeço.',
 }
@@ -70,11 +71,11 @@ const PEDIDOS = Object.fromEntries(
 
 export const JEITO_VERSAO_PUBLICADA_SPEECH: Readonly<Record<string, string>> = {
   'jeito-versao-publicada-start':
-    'O projeto está de um lado, e o Mural, do outro, ainda vazio. O que você acha que o Mural guarda quando você publica? Clique em Publicar e compare o projeto com o Mural.',
+    'O projeto está de um lado, e o Mural, do outro, ainda vazio. O que você acha que o Mural guarda quando você compartilha? Clique em Enviar e compartilhar e compare o projeto com o Mural.',
   ...PEDIDOS,
   ...DEPOIS_DO_TESTE,
   'jeito-versao-publicada-complete':
-    'Você testou tudo. Publicar guarda uma cópia do jogo daquele instante; mudar o projeto não muda o Mural, e publicar de novo troca a cópia pela versão de agora. E a partida inteira, da abertura ao recomeço, mostra se tudo funciona junto. Pode continuar testando quando quiser.',
+    'Você testou tudo. Compartilhar guarda uma cópia do jogo daquele instante; mudar o projeto não muda o Mural, e enviar a versão nova e compartilhar outra vez troca a cópia pela versão de agora. E a partida inteira, da abertura ao recomeço, mostra se tudo funciona junto. Pode continuar testando quando quiser.',
 }
 
 type Publicada = Pick<SceneJeitoVersaoPublicada, 'frase' | 'mural' | 'versao' | 'tela' | 'last'>

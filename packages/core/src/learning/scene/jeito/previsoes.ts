@@ -20,7 +20,7 @@ export const JEITO_PREDICTION_SCENES = {
   'jeito-meta-menor': 'Meu Jeito, Aula 1: o quinto acerto com a meta 5',
   // Aula 8, "Teste e compartilhe" (motor `jeito-versao-publicada`).
   'jeito-publicada-antiga': 'Meu Jeito, Aula 8: o Mural depois de mudar o projeto',
-  'jeito-republicar': 'Meu Jeito, Aula 8: o Mural depois de publicar de novo',
+  'jeito-republicar': 'Meu Jeito, Aula 8: o Mural depois de enviar e compartilhar outra vez',
   'jeito-reinicio': 'Meu Jeito, Aula 8: o Enter na tela do resultado',
   // Aula 2, "A sua nave em pixel art" (motor `jeito-pixel-grade`).
   'jeito-espelho': 'Meu Jeito, Aula 2: o espelho lado a lado na asa',

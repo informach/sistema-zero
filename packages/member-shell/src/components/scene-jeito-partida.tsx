@@ -240,6 +240,10 @@ export function TelaDaPartida({
   nome,
 }: TelaDaPartidaProps) {
   const quebra = useQuebra()
+  const palco = usePalco()
+  // O passo entre as linhas do painel vem da letra NA TELA (no celular ela cresce até o piso, e o
+  // passo de fábrica encavalava as linhas).
+  const passo = (tamanho: number) => palco.letra(tamanho) * (palco.estreito ? 1.15 : LINHA)
   const s = w / JOGO.w
   const h = JOGO.h * s
   const px = (v: number) => x + v * s
@@ -279,7 +283,7 @@ export function TelaDaPartida({
               { texto: 'ENTER: início', tamanho: letra },
             ]
           : []
-  const altura = linhasDoPainel.reduce((soma, l) => soma + l.tamanho * LINHA, 0)
+  const altura = linhasDoPainel.reduce((soma, l) => soma + passo(l.tamanho), 0)
   let topo = y + h / 2 - altura / 2
   const pedra =
     tela !== 'jogando'
@@ -385,13 +389,13 @@ export function TelaDaPartida({
             opacity={0.94}
           />
           {linhasDoPainel.map((l, i) => {
-            topo += l.tamanho * LINHA
+            topo += passo(l.tamanho)
             return (
               <Texto
                 // biome-ignore lint/suspicious/noArrayIndexKey: as linhas do painel mudam juntas.
                 key={i}
                 x={x + w / 2}
-                y={topo - l.tamanho * 0.3}
+                y={topo - palco.letra(l.tamanho) * 0.3}
                 tamanho={l.tamanho}
                 fontWeight={l.tamanho > letra ? '800' : '600'}
                 fill={l.dado === 'titulo' ? '#e0f5ff' : i === 0 ? '#8cf1cb' : '#f2f9ff'}

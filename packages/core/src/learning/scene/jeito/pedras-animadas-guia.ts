@@ -4,7 +4,7 @@ import type { SceneState } from '../state'
 import {
   JEITO_PEDRAS_CAIXAS,
   jeitoPedrasComparou,
-  jeitoPedrasGirando,
+  jeitoPedrasMexendo,
   type SceneJeitoPedrasAnimadas,
 } from './pedras-animadas'
 
@@ -43,9 +43,9 @@ const EXPLICA: Record<MetaDasPedras, string> = {
   'spawn-clock-count':
     'Com outro relógio de nascer, nasceu outro número de pedras nos mesmos 6 segundos, e cada pedra continuou igual.',
   'anim-clock-speed':
-    'Com outra velocidade da animação, cada pedra trocou de desenho mais rápido ou mais devagar, e o número de pedras não mudou.',
+    'Com outra velocidade da animação, as crateras e as chamas de cada pedra mexeram mais rápido ou mais devagar, e o número de pedras não mudou.',
   'each-rock-animated':
-    'Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida, sem girar. Cada pedra nova precisa ganhar a animação.',
+    'Sem a animação logo depois de criar, as pedras novas mostraram a folha inteira, espremida e parada. Cada pedra nova precisa ganhar a animação.',
   'box-full':
     'A caixa medida no desenho ficou menor que a pedra. A caixa de 100% cobriu a pedra inteira, 48 por 48.',
 }
@@ -78,11 +78,11 @@ const PEDIDOS = Object.fromEntries(
 
 export const JEITO_PEDRAS_ANIMADAS_SPEECH: Readonly<Record<string, string>> = {
   'jeito-pedras-animadas-start':
-    'O jogo está parado, antes de nascer alguma pedra. As pedras nascem a cada 1,5 segundo e giram com 8 quadros por segundo. O que muda quando o relógio de nascer muda? Clique em Deixar passar 6 segundos e conte as pedras.',
+    'O jogo está parado, antes de nascer alguma pedra. As pedras nascem a cada 1,5 segundo e são animadas com 8 quadros por segundo: as crateras e as chamas mexem. O que muda quando o relógio de nascer muda? Clique em Deixar passar 6 segundos e conte as pedras.',
   ...PEDIDOS,
   ...DEPOIS_DO_TESTE,
   'jeito-pedras-animadas-complete':
-    'Você testou tudo. O relógio de nascer decide quantas pedras aparecem, e a velocidade da animação decide o giro de cada pedra. Cada pedra nova precisa ganhar a animação logo depois de nascer, e a caixa de 100% é a pedra inteira, 48 por 48. Pode continuar testando quando quiser.',
+    'Você testou tudo. O relógio de nascer decide quantas pedras aparecem, e a velocidade da animação decide o ritmo das crateras e das chamas de cada pedra. Cada pedra nova precisa ganhar a animação logo depois de nascer, e a caixa de 100% é a pedra inteira, 48 por 48. Pode continuar testando quando quiser.',
 }
 
 type Pedras = Pick<
@@ -93,7 +93,7 @@ type Pedras = Pick<
 /**
  * Os testes que o ÚLTIMO gesto pode ter mostrado, com a mesma régua das metas no motor: o trecho que
  * acabou de passar comparado com outro que difere só numa escolha, a velocidade trocada com pedras
- * girando e as duas caixas vistas.
+ * animadas e as duas caixas vistas.
  */
 export function testesDasPedrasAgora(p: Pedras): MetaDasPedras[] {
   const testes: MetaDasPedras[] = []
@@ -102,7 +102,7 @@ export function testesDasPedrasAgora(p: Pedras): MetaDasPedras[] {
     if (jeitoPedrasComparou(p, 'qps')) testes.push('anim-clock-speed')
     if (jeitoPedrasComparou(p, 'animar')) testes.push('each-rock-animated')
   }
-  if (p.last === 'qps' && jeitoPedrasGirando(p)) testes.push('anim-clock-speed')
+  if (p.last === 'qps' && jeitoPedrasMexendo(p)) testes.push('anim-clock-speed')
   if (
     (p.last === 'caixa' || p.last === 'mostrar-caixa') &&
     p.mostrarCaixa &&

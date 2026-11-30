@@ -114,8 +114,11 @@ function Papel({ x, y, lado }: { x: number; y: number; lado: number }) {
   )
 }
 
-/** O que o palco mostra, para quem não vê o desenho. */
-function descricaoDoPalco(q: SceneState['jeitoQuadros'], quadro: number): string {
+/**
+ * O que o palco mostra, para quem não vê o desenho. ⚠️ Sem o número do quadro que está na Prévia: a
+ * descrição mora dentro do `aria-live` do quiz, e o leitor de tela anunciaria cada troca de quadro.
+ */
+function descricaoDoPalco(q: SceneState['jeitoQuadros']): string {
   const quadro2 =
     q.quadro2 === 'igual'
       ? 'O quadro 2 é uma cópia do quadro 1.'
@@ -123,7 +126,7 @@ function descricaoDoPalco(q: SceneState['jeitoQuadros'], quadro: number): string
         ? 'O quadro 2 tem o mesmo corpo da nave e o fogo mais comprido.'
         : `O quadro 2 tem o fogo mais comprido e a nave inteira ${JEITO_QUADROS_DESLIZE} quadradinhos mais para o lado.`
   const previa = q.tocando
-    ? ` A Prévia toca ${q.fps} quadros por segundo e mostra agora o quadro ${quadro + 1}.`
+    ? ` A Prévia toca ${q.fps} quadros por segundo, trocando o quadro 1 e o quadro 2.`
     : ' A Prévia está parada no quadro 1.'
   return `${quadro2}${previa}`
 }
@@ -140,7 +143,7 @@ export function JeitoQuadrosStage({ state, cast }: { state: SceneState; cast?: S
       cast={actors}
       mundo={mundo}
       titulo="Os quadros da animação"
-      descricao={descricaoDoPalco(q, quadro)}
+      descricao={descricaoDoPalco(q)}
     >
       {(palco) => (
         <>
@@ -231,7 +234,11 @@ export function JeitoQuadrosStage({ state, cast }: { state: SceneState; cast?: S
               tamanho={palco.estreito ? 16 : 14}
               className="fill-scene-ink-soft"
             >
-              {q.tocando ? `tocando: ${q.fps} por segundo` : 'parada'}
+              {q.tocando
+                ? palco.estreito
+                  ? `${q.fps} por segundo`
+                  : `tocando: ${q.fps} por segundo`
+                : 'parada'}
             </Texto>
             <NaveDoQuadro
               qual={quadro === 1 ? 2 : 1}

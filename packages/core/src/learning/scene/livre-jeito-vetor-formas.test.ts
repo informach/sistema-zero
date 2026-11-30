@@ -36,8 +36,9 @@ import { falasDaCena, VOZ_LIMITS } from './voz'
 
 /**
  * A pedra de vetor (`jeito-vetor-formas`, Aula 4 de O Jogo do Meu Jeito reescrito, 29/11/2026): o
- * ponto em curva arredonda o canto, o caminho aberto fica sem a cor de dentro, o preenchimento é
- * dentro e o contorno é a borda, e a pedra ampliada continua lisa. Só a ideia, em exploração livre
+ * Ponto suave arredonda o canto, o caminho aberto continua com a cor de dentro e só a linha do
+ * contorno deixa de fechar (como o Pinta), o preenchimento é dentro e o contorno é a borda, e a pedra
+ * ampliada continua lisa. Só a ideia, em exploração livre
  * com o Zappy. (O registro `jeito/` inteiro é conferido em `livre-jeito-folha-quadros.test.ts`.)
  */
 export const BLOCO_DO_VETOR: ExperimentationActivity = {
@@ -112,15 +113,23 @@ describe('a pedra de vetor: o motor', () => {
     expect(metas(jogar([preenchimentoSemCor, contornoSemCor, ponto2, emCurva]))).not.toContain(
       'curve-rounds',
     )
-    // Abrir com o Preenchimento em Sem cor não tira cor nenhuma.
+    // A abertura do contorno só aparece com uma cor no Contorno (o Preenchimento não importa: aberto,
+    // a cor de dentro continua).
     expect(metas(jogar([abrirCaminho]))).toEqual(['open-no-fill'])
-    expect(metas(jogar([preenchimentoSemCor, abrirCaminho]))).toEqual([])
-    // As duas cores, em qualquer ordem; o Preenchimento só conta com o caminho fechado.
+    expect(metas(jogar([preenchimentoSemCor, abrirCaminho]))).toEqual(['open-no-fill'])
+    expect(metas(jogar([contornoSemCor, abrirCaminho]))).toEqual([])
+    // As duas cores, em qualquer ordem, com o caminho aberto ou fechado (as duas aparecem).
     expect(metas(jogar([preenchimentoMarrom]))).toEqual([])
     expect(metas(jogar([contornoLaranja, preenchimentoMarrom]))).toEqual(['fill-vs-stroke'])
     expect(metas(jogar([abrirCaminho, preenchimentoMarrom, contornoLaranja]))).toEqual([
       'open-no-fill',
+      'fill-vs-stroke',
     ])
+    // A curva feita na ponta do caminho aberto aparece, e conta, quando o caminho fecha.
+    expect(
+      metas(jogar([contornoSemCor, abrirCaminho, pontoDaPonta, emCurva, fecharCaminho])),
+    ).toEqual(['curve-rounds'])
+    expect(metas(jogar([contornoSemCor, abrirCaminho, fecharCaminho]))).toEqual([])
     // Diminuir não é ampliar; ampliar só conta acima do quadro de 64.
     expect(metas(jogar([tamanho48]))).toEqual([])
     expect(metas(jogar([tamanho48, { type: 'jeito-vetor-tamanho', tamanho: 64 }]))).toEqual([])
@@ -130,7 +139,7 @@ describe('a pedra de vetor: o motor', () => {
 
   test('a legenda conta o gesto, sem a regra', () => {
     expect(jogar([ponto2]).caption).toBe('O ponto 2 está escolhido.')
-    expect(jogar([ponto2, emCurva]).caption).toBe('O ponto 2 virou curva.')
+    expect(jogar([ponto2, emCurva]).caption).toBe('O ponto 2 ficou suave.')
     expect(jogar([abrirCaminho, pontoDaPonta, emCurva]).caption).toContain(
       'ponta do caminho aberto',
     )
@@ -198,7 +207,7 @@ describe('a pedra de vetor: o motor', () => {
     expect(
       sceneReadout('jeito-vetor-formas', openScene(start)).map((r) => `${r.label} ${r.value}`),
     ).toEqual([
-      'caminho fechado · 0 curvas',
+      'caminho fechado · 0 pontos suaves',
       'cores preenchimento cinza · contorno escuro',
       'tamanho 64 por 64',
     ])
@@ -206,7 +215,7 @@ describe('a pedra de vetor: o motor', () => {
       sceneReadout('jeito-vetor-formas', jogar([ponto2, emCurva, abrirCaminho, contornoSemCor]))
         .map((r) => r.value)
         .join(' | '),
-    ).toBe('aberto · 1 curva | preenchimento cinza · contorno Sem cor | 64 por 64')
+    ).toBe('aberto · 1 ponto suave | preenchimento cinza · contorno Sem cor | 64 por 64')
     expect(sceneSituation('jeito-vetor-formas', openScene(start))).toBe(
       'A pedra tem 6 pontos e 64 por 64. Todos os pontos são cantos. O caminho está fechado. Preenchimento cinza, contorno escuro.',
     )
@@ -237,7 +246,7 @@ describe('a pedra de vetor: o Zappy fala só da ideia', () => {
     )
   })
   test('os botões citados são os da tela', () => {
-    const botoes = ['Transformar em curva', 'Abrir o caminho']
+    const botoes = ['Ponto suave', 'Abrir o caminho']
     let citados = 0
     for (const [id, texto] of falas)
       for (const citado of texto.matchAll(
@@ -254,7 +263,7 @@ describe('a pedra de vetor: o Zappy fala só da ideia', () => {
   const ANTES: [string, RegExp][] = [
     ['jeito-vetor-formas-start', /arredond/i],
     ['jeito-vetor-formas-ask-curva', /arredond/i],
-    ['jeito-vetor-formas-ask-aberto', /sumiu|só a linha/i],
+    ['jeito-vetor-formas-ask-aberto', /continuou|não passa|ficou aberta/i],
     ['jeito-vetor-formas-ask-cores', /dentro|borda/i],
     ['jeito-vetor-formas-ask-tamanho', /lis|degrau/i],
   ]
@@ -279,6 +288,20 @@ describe('a pedra de vetor: a fala acompanha a ordem escolhida', () => {
     expect(fala(CAMINHOS_LIVRES_JEITO['jeito-vetor-formas'] ?? [])).toBe(
       'jeito-vetor-formas-complete',
     )
+  })
+  test('o guia segue o motor: curva só num ponto que aparece, maior só quando cresceu (C17)', () => {
+    // A ponta do caminho aberto não tem canto: a fala não explica uma curva que não apareceu.
+    expect(fala([abrirCaminho, fecharCaminho, abrirCaminho, pontoDaPonta, emCurva])).toBe(
+      'jeito-vetor-formas-ask-curva',
+    )
+    // Fechar o caminho mostra a curva da ponta: aí sim a fala explica.
+    expect(
+      fala([contornoSemCor, abrirCaminho, pontoDaPonta, emCurva, contornoLaranja, fecharCaminho]),
+    ).toBe('jeito-vetor-formas-curva-then-aberto')
+    // Encolher de 192 para 128 não é ampliar: a fala não diz "ficou maior".
+    expect(fala([ponto2, emCurva, tamanho192])).toBe('jeito-vetor-formas-tamanho-then-aberto')
+    expect(fala([ponto2, emCurva, tamanho192, tamanho128])).toBe('jeito-vetor-formas-ask-aberto')
+    expect(jogar([tamanho192, tamanho128]).jeitoVetorFormas.last).toBe('diminuir')
   })
   test('começando por outro controle, a fala explica e volta ao primeiro que falta', () => {
     expect(fala([tamanho192])).toBe('jeito-vetor-formas-tamanho-then-curva')

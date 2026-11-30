@@ -43,7 +43,7 @@ export const AMOSTRAS_DO_JEITO: Readonly<
     situations: [
       'A frase da vitória no projeto é "Boa viagem, comandante!". O Mural ainda não tem o jogo. O projeto está na tela de início.',
       'A frase da vitória no projeto é "Voei com a minha nave do meu jeito!". O Mural mostra a versão 12, com a frase "Rota livre, até a próxima!". O projeto está na tela de fim de jogo: 19 acertos, 0 vidas.',
-      'O jogo foi publicado de novo: a cópia do Mural trocou pela versão de agora.',
+      'A versão nova foi enviada e compartilhada: a cópia do Mural trocou pela versão de agora.',
     ],
   },
   'jeito-pixel-grade': {
@@ -79,20 +79,20 @@ export const AMOSTRAS_DO_JEITO: Readonly<
     situations: [
       'As pedras nascem a cada 1,5 segundo. Ainda não nasceu nenhuma pedra. Cada pedra nova ganha a animação, com 8 quadros por segundo.',
       'Passaram 6 segundos: nasceram 4 pedras, uma a cada 1,5 segundo. Cada pedra nova ganhou a animação, com 16 quadros por segundo.',
-      'As pedras nascem a cada 3 segundos. Há 2 pedras na tela, nenhuma girando. As pedras novas nascem sem a animação. A caixa de colisão aparece: medida no desenho, 37 por 46.',
+      'As pedras nascem a cada 3 segundos. Há 2 pedras na tela, nenhuma animada. As pedras novas nascem sem a animação. A caixa de colisão aparece: medida no desenho, 37 por 46.',
       'As pedras novas vão nascer sem a animação. As pedras que já estão na tela continuam como estavam.',
     ],
   },
   'jeito-vetor-formas': {
     readouts: [
-      { label: 'caminho', value: 'fechado · 6 curvas', tone: 'a' },
+      { label: 'caminho', value: 'fechado · 6 pontos suaves', tone: 'a' },
       { label: 'cores', value: 'preenchimento marrom · contorno Sem cor', tone: 'b' },
       { label: 'tamanho', value: '192 por 192', tone: 'plain' },
     ],
     situations: [
       'A pedra tem 6 pontos e 64 por 64. Todos os pontos são cantos. O caminho está fechado. Preenchimento cinza, contorno escuro.',
-      'O ponto 1 virou curva, mas é uma ponta do caminho aberto: a curva só aparece com o caminho fechado.',
-      'A pedra tem 6 pontos e 192 por 192. 6 pontos estão em curva. O caminho está aberto entre o ponto 6 e o ponto 1. Preenchimento Sem cor, contorno laranja.',
+      'O ponto 1 ficou suave, mas é uma ponta do caminho aberto: a curva só aparece com o caminho fechado.',
+      'A pedra tem 6 pontos e 192 por 192. 6 pontos são suaves. O caminho está aberto entre o ponto 6 e o ponto 1. Preenchimento Sem cor, contorno laranja.',
     ],
   },
   'jeito-camadas': {

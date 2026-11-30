@@ -2933,11 +2933,11 @@ const CENAS: Record<SceneId, Cena> = {
   'jeito-versao-publicada': {
     pedidos: {
       snapshot: {
-        texto: 'Clique em Publicar e compare o projeto com o Mural.',
+        texto: 'Clique em Enviar e compartilhar e compare o projeto com o Mural.',
         faz: (m) => m.faz({ type: 'jeito-publicada-publicar' }),
       },
       'change-not-published': {
-        texto: 'Com o jogo publicado, troque a frase da vitória do projeto e compare com o Mural.',
+        texto: 'Com o jogo no Mural, troque a frase da vitória do projeto e compare com o Mural.',
         faz: (m) => {
           if (m.estado.jeitoVersaoPublicada.mural === null)
             m.faz({ type: 'jeito-publicada-publicar' })
@@ -2946,7 +2946,7 @@ const CENAS: Record<SceneId, Cena> = {
       },
       'republish-updates': {
         texto:
-          'Com a frase do projeto diferente da do Mural, clique em Publicar e compare de novo.',
+          'Com a frase do projeto diferente da do Mural, clique em Enviar e compartilhar e compare outra vez.',
         faz: (m) => {
           const v = () => m.estado.jeitoVersaoPublicada
           if (v().mural === null) m.faz({ type: 'jeito-publicada-publicar' })
@@ -3054,7 +3054,7 @@ const CENAS: Record<SceneId, Cena> = {
       },
       'anim-clock-speed': {
         texto:
-          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe o giro das pedras.',
+          'Clique em Deixar passar 6 segundos. Depois escolha 16 na velocidade da animação e observe as crateras e as chamas mexendo.',
         faz: (m) => {
           m.faz({ type: 'jeito-pedras-tempo' })
           m.faz({ type: 'jeito-pedras-qps', qps: 16 })
@@ -3078,7 +3078,7 @@ const CENAS: Record<SceneId, Cena> = {
         },
       },
     },
-    // A resposta da previsão: com o relógio de 3 s, os 6 segundos deram 2 pedras, todas girando.
+    // A resposta da previsão: com o relógio de 3 s, os 6 segundos deram 2 pedras, todas animadas.
     mostra: (s) =>
       s.jeitoPedrasAnimadas.last === 'tempo' &&
       s.jeitoPedrasAnimadas.nascer === 3 &&
@@ -3089,7 +3089,7 @@ const CENAS: Record<SceneId, Cena> = {
   'jeito-vetor-formas': {
     pedidos: {
       'curve-rounds': {
-        texto: 'Escolha um ponto e clique em Transformar em curva. Compare com o canto de antes.',
+        texto: 'Escolha um ponto e clique em Ponto suave. Compare com o canto de antes.',
         faz: (m) => {
           const f = m.estado.jeitoVetorFormas
           const ponto = ([2, 3, 4, 5] as const).find((p) => !f.curvas.includes(p)) ?? 2
@@ -3102,21 +3102,19 @@ const CENAS: Record<SceneId, Cena> = {
         },
       },
       'open-no-fill': {
-        texto: 'Com uma cor no Preenchimento, clique em Abrir o caminho e olhe a cor de dentro.',
+        texto:
+          'Com uma cor no Contorno, clique em Abrir o caminho. Olhe a linha da borda entre o ponto 6 e o ponto 1 e a cor de dentro.',
         faz: (m) => {
           if (m.estado.jeitoVetorFormas.aberto)
             m.faz({ type: 'jeito-vetor-caminho', aberto: false })
-          if (m.estado.jeitoVetorFormas.preenchimento === 'sem-cor')
-            m.faz({ type: 'jeito-vetor-preenchimento', cor: 'cinza' })
+          if (m.estado.jeitoVetorFormas.contorno === 'sem-cor')
+            m.faz({ type: 'jeito-vetor-contorno', cor: 'escuro' })
           m.faz({ type: 'jeito-vetor-caminho', aberto: true })
         },
       },
       'fill-vs-stroke': {
-        texto:
-          'Com o caminho fechado, troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
+        texto: 'Troque a cor do Preenchimento e a do Contorno. Compare onde cada cor aparece.',
         faz: (m) => {
-          if (m.estado.jeitoVetorFormas.aberto)
-            m.faz({ type: 'jeito-vetor-caminho', aberto: false })
           const f = m.estado.jeitoVetorFormas
           m.faz({
             type: 'jeito-vetor-preenchimento',

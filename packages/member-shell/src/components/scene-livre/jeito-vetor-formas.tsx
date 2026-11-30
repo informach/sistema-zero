@@ -30,8 +30,8 @@ import { DicaLivre, LinhaDaIdeia, Numeros, useDescobertas } from './nave-b-comum
  */
 
 const O_QUE_COMPARAR: Record<string, string> = {
-  'curve-rounds': 'Transforme um ponto em curva e compare com o canto de antes.',
-  'open-no-fill': 'Abra o caminho da pedra e olhe a cor de dentro.',
+  'curve-rounds': 'Deixe um ponto suave e compare com o canto de antes.',
+  'open-no-fill': 'Abra o caminho da pedra e olhe a linha da borda entre o ponto 6 e o ponto 1.',
   'fill-vs-stroke': 'Troque o Preenchimento e o Contorno e compare onde cada cor aparece.',
   'vector-scales-smooth': 'Aumente o tamanho da pedra e olhe a borda de perto.',
 }
@@ -63,7 +63,7 @@ export function proximoGestoDoVetor(fala: string | undefined, f: Vetor): GestoDo
       : fala.startsWith('jeito-vetor-formas-ask-')
         ? fala.slice('jeito-vetor-formas-ask-'.length)
         : fala.split('-then-')[1]
-  const pedraSome = f.contorno === 'sem-cor' && (f.aberto || f.preenchimento === 'sem-cor')
+  const pedraSome = f.contorno === 'sem-cor' && f.preenchimento === 'sem-cor'
   switch (teste) {
     case 'curva': {
       if (pedraSome) return 'contorno-escuro'
@@ -74,10 +74,9 @@ export function proximoGestoDoVetor(fala: string | undefined, f: Vetor): GestoDo
     }
     case 'aberto':
       if (f.aberto) return 'fechar'
-      if (f.preenchimento === 'sem-cor') return 'preenchimento-cinza'
+      if (f.contorno === 'sem-cor') return 'contorno-escuro'
       return 'abrir'
     case 'cores':
-      if (f.aberto) return 'fechar'
       if (!f.trocas.includes('preenchimento'))
         return `preenchimento-${f.preenchimento === 'marrom' ? 'cinza' : 'marrom'}`
       return `contorno-${f.contorno === 'sem-cor' ? 'escuro' : 'sem-cor'}`
@@ -101,7 +100,7 @@ function IdeiaDoVetor({
       <div className="memory-actions">
         <LinhaDaIdeia
           icone={<Spline size={20} />}
-          caso="Um ponto transformado em curva"
+          caso="Um ponto suave"
           revelado={visto.curva}
           resultado="O canto pontudo ficou arredondado"
         />
@@ -109,7 +108,7 @@ function IdeiaDoVetor({
           icone={<Scissors size={20} />}
           caso="O caminho aberto"
           revelado={visto.aberto}
-          resultado="A cor de dentro sumiu: ficou só a linha do contorno"
+          resultado="A cor de dentro continuou, mas a linha da borda ficou aberta: fechar o caminho é o que fecha o contorno"
         />
         <LinhaDaIdeia
           icone={<PaintBucket size={20} />}
@@ -190,7 +189,7 @@ export function LivreJeitoVetorFormas() {
         <Numeros
           itens={[
             ['Caminho', f.aberto ? 'aberto' : 'fechado'],
-            ['Curvas', String(f.curvas.length)],
+            ['Pontos suaves', String(f.curvas.length)],
             ['Tamanho', `${f.tamanho} por ${f.tamanho}`],
           ]}
         />

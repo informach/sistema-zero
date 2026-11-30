@@ -49,7 +49,7 @@ export function jeitoFolhaQuizState(scene: JeitoFolhaQuizScene, revealed: boolea
 /** O que cada caso mostra, antes e depois do teste (a mesma frase vai ao leitor de tela). */
 const DESCRICOES: Record<JeitoFolhaQuizScene, readonly [string, string]> = {
   'jeito-folha-espremida': [
-    'A nave do jogo ainda usa a imagem de antes. A imagem minha-nave tem duas naves lado a lado, e agora ela vai entrar no jogo como imagem simples, sem folha de quadros.',
+    'A nave do jogo ainda usa a imagem de antes. A imagem minha-nave tem duas naves lado a lado, e agora a imagem minha-nave vai entrar no jogo como imagem simples, sem folha de quadros.',
     'Como imagem simples, a nave mostrou a imagem inteira: as duas naves juntas, espremidas no tamanho de uma nave só.',
   ],
   'jeito-quadro-errado': [

@@ -39,7 +39,7 @@ const EXPLICA: Record<MetaDosQuadros, string> = {
   'body-moved-shakes':
     'Com a nave inteira mais para o lado no quadro 2, a nave pulou de um lado para o outro e pareceu tremer.',
   'fps-speed':
-    'Com mais quadros por segundo, os quadros passaram mais rápido, e o motor pulsou mais rápido.',
+    'Com mais quadros por segundo, os mesmos dois quadros passaram mais rápido, e a animação ficou mais rápida.',
 }
 
 /** O convite ao próximo teste: a pergunta e o que olhar, sem o resultado. */

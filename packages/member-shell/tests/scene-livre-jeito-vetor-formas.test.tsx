@@ -81,7 +81,7 @@ describe('a pedra de vetor', () => {
     expect(lido).toContain('A pedra de vetor')
     for (const rotulo of [
       'Ponto escolhido',
-      'Transformar em curva',
+      'Ponto suave',
       'Abrir o caminho',
       'Preenchimento',
       'Contorno',
@@ -98,15 +98,20 @@ describe('a pedra de vetor', () => {
     expect(html).not.toContain('data-figure=')
   })
 
-  test('o palco: a curva, o caminho aberto sem cor de dentro, o Sem cor e a pedra ampliada', () => {
+  test('o palco: a curva, o caminho aberto com a cor de dentro e a borda aberta, o Sem cor e a pedra ampliada', () => {
     const curva = palco(play([P2, CURVA]))
     expect(curva).toContain('data-ponto-escolhido')
     expect(curva).toContain('data-curvas="2"')
     expect(curva).toContain('Q22 16 31 14')
     const aberta = palco(play([ABRIR]))
     expect(aberta).toContain('data-caminho="aberto"')
-    expect(aberta).toContain('data-preenchimento="nenhum"')
+    // Como o Pinta: aberto, a cor de dentro continua (o `<path>` sem `Z` pinta por dentro), e a lupa
+    // vai para o lado do ponto 6 ao ponto 1, onde a linha da borda não passa mais.
+    expect(aberta).toContain('data-preenchimento="cinza"')
+    expect(aberta).toContain('fill-scene-rock stroke-scene-rock-dark')
     expect(aberta).not.toContain('Z"')
+    expect(aberta).toContain('data-lado-de-perto="6-1"')
+    expect(palco(play([]))).toContain('data-lado-de-perto="3-4"')
     // A ponta do caminho aberto não mostra a curva.
     expect(palco(play([ABRIR, P1, CURVA]))).toContain('data-ponta')
     expect(palco(play([ABRIR, P1, CURVA]))).not.toContain('data-curvas=')
@@ -143,9 +148,9 @@ describe('a pedra de vetor', () => {
   })
 
   test('o destaque segue a fala', () => {
-    expect(destaques(tela(play([P2])))).toEqual(['Transformar em curva'])
+    expect(destaques(tela(play([P2])))).toEqual(['Ponto suave'])
     expect(destaques(tela(play([P2, CURVA])))).toEqual(['Abrir o caminho'])
-    expect(destaques(tela(play([P2, CURVA, ABRIR])))).toEqual(['Fechar o caminho'])
+    expect(destaques(tela(play([P2, CURVA, ABRIR])))).toEqual(['marrom'])
     expect(destaques(tela(play([P2, CURVA, ABRIR, FECHAR])))).toEqual(['marrom'])
     expect(destaques(tela(play([P2, CURVA, ABRIR, FECHAR, MARROM])))).toEqual(['Sem cor'])
     expect(destaques(tela(play([P2, CURVA, ABRIR, FECHAR, MARROM, SEM_CONTORNO])))).toEqual(['128'])
@@ -158,7 +163,11 @@ describe('a pedra de vetor', () => {
     expect(proximoGestoDoVetor('jeito-vetor-formas-start', f)).toBe('ponto-2')
     expect(
       proximoGestoDoVetor('jeito-vetor-formas-ask-aberto', { ...f, preenchimento: 'sem-cor' }),
-    ).toBe('preenchimento-cinza')
+    ).toBe('abrir')
+    // A abertura da borda só aparece com uma cor no Contorno.
+    expect(
+      proximoGestoDoVetor('jeito-vetor-formas-ask-aberto', { ...f, contorno: 'sem-cor' }),
+    ).toBe('contorno-escuro')
     expect(proximoGestoDoVetor('jeito-vetor-formas-ask-tamanho', { ...f, tamanho: 192 })).toBe(
       'tamanho-64',
     )
@@ -166,10 +175,18 @@ describe('a pedra de vetor', () => {
     expect(
       proximoGestoDoVetor('jeito-vetor-formas-ask-curva', {
         ...f,
-        aberto: true,
+        preenchimento: 'sem-cor',
         contorno: 'sem-cor',
       }),
     ).toBe('contorno-escuro')
+    // Aberta, a pedra continua pintada por dentro: ela aparece, e o destaque vai ao ponto.
+    expect(
+      proximoGestoDoVetor('jeito-vetor-formas-ask-curva', {
+        ...f,
+        aberto: true,
+        contorno: 'sem-cor',
+      }),
+    ).toBe('ponto-2')
   })
 })
 
@@ -191,7 +208,7 @@ describe('a cena entra pelos registros', () => {
         activity={activity}
       />,
     )
-    expect(html).toContain('Transformar em curva')
+    expect(html).toContain('Ponto suave')
   })
 
   test('palco, bancada, tela livre e exemplos estão registrados', () => {
@@ -207,7 +224,7 @@ describe('a cena entra pelos registros', () => {
         onRunning={() => {}}
       />,
     )
-    for (const rotulo of ['Ponto escolhido', 'Transformar em curva', 'Abrir o caminho', 'Contorno'])
+    for (const rotulo of ['Ponto escolhido', 'Ponto suave', 'Abrir o caminho', 'Contorno'])
       expect(texto(bancada)).toContain(rotulo)
   })
 })
