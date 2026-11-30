@@ -14,6 +14,8 @@ import {
   GALLERY_COPY_PENDING_LIMIT,
 } from '../../src/domain/ports/gallery-copy-repository.port'
 import { DrizzleCreationCleanupRepository } from '../../src/infrastructure/persistence/drizzle/creation-cleanup.repository'
+import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
+import { CREATION_LIMITS } from '../../src/domain/creations/creation'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGalleryCopyRepository } from '../../src/infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleStudioSubmissionRepository } from '../../src/infrastructure/persistence/drizzle/studio-submission.repository'
@@ -391,6 +393,21 @@ function pintaAttempt(userId = randomUUID()) {
   }
   return { userId, accountId: userId, generation, blockId: pintaBlockId, snapshot }
 }
+
+test.skipIf(!url)('commit público não promove formato 8 da aula sem a prova privada dos bytes selados', async () => {
+  const owner = randomUUID(), now = new Date(), repo = new DrizzleCreationsRepository(get().db)
+  const reserved = await repo.reserveUpload({ userId: owner, accountId: owner, tool: 'lesson-pinta', itemId: pintaBlockId,
+    name: 'Meu mapa', kind: 'tilemap', itemUpdatedAt: now, bytes: 100, thumb: null,
+    formatVersion: 8, maxReadFormatVersion: 8, contentFingerprint: 'v2:' + 'a'.repeat(64), now, limits: CREATION_LIMITS })
+  if (!reserved.ok) throw Error(reserved.reason)
+  const result = await repo.commit({ userId: owner, tool: 'lesson-pinta', itemId: pintaBlockId,
+    revision: reserved.revision, storageRef: 'unverified-browser-pointer', now, limits: CREATION_LIMITS })
+  expect(result).toEqual({ ok: false, reason: 'client-outdated', requiredVersion: 8 })
+  const current = await repo.get(owner, 'lesson-pinta', pintaBlockId)
+  expect(current?.revision).toBe(0)
+  expect(current?.storageRef).toBeNull()
+  expect(current?.pending?.revision).toBe(reserved.revision)
+})
 
 test.skipIf(!url)('envio legado concorrente não substitui o documento Pinta aceito', async () => {
   const { db, sql } = get(),

@@ -20,6 +20,7 @@
     "./course/module-animation": "./src/course/module-animation.ts",
     "./creations": "./src/creations/index.ts",
     "./creations/pinta-causal": "./src/creations/pinta-causal.ts",
+    "./creations/pinta-lesson-storage": "./src/creations/pinta-lesson-storage.ts",
     "./creations/pinta-map-projection": "./src/creations/pinta-map-projection.ts",
     "./creations/pinta-palette-writer": "./src/creations/pinta-palette-writer.ts",
     "./creations/pinta-recovery-help": "./src/creations/pinta-recovery-help.ts",
