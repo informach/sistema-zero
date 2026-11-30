@@ -1,0 +1,51 @@
+name: Certificados formato final
+on:
+  push:
+    branches: [qa/certificados-formato-20261130]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/certificado-formato
+      - name: Patch exato dos arquivos da entrega
+        run: |
+          status=0
+          git diff --name-only -z 7df4bdde26c57ab1e47dc51ff812861b38bdfdd7 HEAD -- '*.ts' '*.tsx' '*.json' | xargs -0 bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --max-diagnostics=100 || status=$?
+          git diff --binary > .cache/certificado-formato/formatter.patch
+          test "$status" = 0
+      - name: Diagnostico global somente erros
+        if: success() || failure()
+        run: |
+          status=0
+          bunx biome ci . --reporter=json > .cache/certificado-formato/report.json || status=$?
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('.cache/certificado-formato/report.json','utf8'));
+          const errors=(r.diagnostics??[]).filter(d=>['error','fatal'].includes(d.severity));
+          fs.writeFileSync('.cache/certificado-formato/errors.json',JSON.stringify({summary:r.summary,errors},null,2));
+          console.log(JSON.stringify({summary:r.summary,errors}));
+          NODE
+          test "$status" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificados-format-${{ github.run_id }}
+          path: |
+            .cache/certificado-formato/formatter.patch
+            .cache/certificado-formato/errors.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
