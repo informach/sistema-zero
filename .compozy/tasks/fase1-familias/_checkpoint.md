@@ -2,6 +2,10 @@
 
 ## Diretriz atual: execução sequencial
 
+**Qualificação tipos90dd falhou por memória, não diagnósticoTS.** Members46504522941/job142151093167 chegou8GiB eSIGABRT. Revisão somente leitura encontrou novo sítio de inferência: reservationHttp async devolvia toda cadeiaElysia de buildApp. Anotado retorno como portaHTTP `{handle(Request):Promise<Response>}`, assinatura real da biblioteca, semcast/any/alterar checksouheap. Hipótese mais forte pelo código; ainda NÃO demonstrada como causa até CI do próximoSHA. Publicar hunk isolado+checkpoint para comparação; demais alterações de motivos/gateway permanecemfora.
+
+**Nova delta motivos/gateway já qualificada localmente:** SQL29/123 e transporteAuth+legado25/42, Biomefocado e revisão independente sem novos achados. Motivos reserva não alteram erro da alocação comum. AdapterAuth aindaSEM DI/worker,aguarda produtorMembersimplantado. Não publicarporacidente com hunkdetipos.
+
 **90dd48120 produtor de reserva publicado.** SQL remoto46504523133 encontrou642pass/95skip/1fail no Members: adult-live-benefits timeout5001ms enquanto migrava185DDL dentro do próprio teste. Core da reserva/29casos não falhou. Preparação foi movida para beforeAll60s; comportamento mantém deadline5s e7asserts, closeafterAll. Prova fria local DBstudio_pro_review novo (ownerphase1/zero conexões verificados antes de recriar): antes3422mscorpo, depois62mscorpo; ambos7asserts. RED é o CI real, não foi reproduzido timeout local. Revisão independente confirmou reparo sem novos achados. Publicar sóteste+checkpoint neste reparo; fonte/gatewayWIP separados.
 
 **WIP seguinte P1-02 ainda não publicado:** motivos tipados de capacidade/fonte/pedido para evitar tratar erro transitório como falta de vaga, e adapter Auth preparado (SEM DI/worker) com recibo exato e credential própria. Unit transporte25/42 passou, SQL/tipos/review da delta pendentes. Não ligar consumidor antes de Members implantado. Gateway familiar32linhas+teste continua únicoWIPantigo fora.

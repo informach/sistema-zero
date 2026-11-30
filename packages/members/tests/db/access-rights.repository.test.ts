@@ -897,7 +897,7 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
   async function reservationHttp(
     sut: DrizzleProfileCapacityRepository,
     token: string | undefined = 'admission-synthetic-token',
-  ) {
+  ): Promise<{ handle(request: Request): Promise<Response> }> {
     const { buildApp } = await import('../helpers')
     return buildApp({
       profileCapacity: { service: new ProfileCapacityService(sut), admissionToken: token },
