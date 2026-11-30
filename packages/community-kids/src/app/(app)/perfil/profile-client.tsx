@@ -32,7 +32,8 @@ const ProfileSchema = z.object({
     .string()
     .trim()
     .min(2, 'O apelido precisa de ao menos 2 letras')
-    .max(40, 'O apelido pode ter até 40 letras'),
+    .max(40, 'O apelido pode ter até 40 letras')
+    .optional(),
   whatsapp: z.string().trim().max(20),
 })
 
@@ -213,7 +214,12 @@ function ProfileForm({ profile, onDone }: { profile: ProfileView; onDone: () => 
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const parsed = ProfileSchema.safeParse({ publicNickname: nickname, whatsapp })
+    const nextNickname = normalizeNickname(nickname)
+    const nicknameChanged = nextNickname !== normalizeNickname(currentNickname)
+    const parsed = ProfileSchema.safeParse({
+      whatsapp,
+      ...(nicknameChanged ? { publicNickname: nextNickname } : {}),
+    })
     if (!parsed.success) {
       const next: Record<string, string> = {}
       for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message
@@ -222,13 +228,14 @@ function ProfileForm({ profile, onDone }: { profile: ProfileView; onDone: () => 
     }
     setErrors({})
     setSaving(true)
-    const nextNickname = normalizeNickname(parsed.data.publicNickname)
     try {
       // Telefone vazio → `null` (remove); a borda do auth aceita ambos. O apelido só vai
       // quando mudou (o auth renova a sessão e o menu passa a mostrar o novo).
       await apiSend(`/api/profiles/${profile.id}`, 'PATCH', {
         whatsapp: parsed.data.whatsapp.length > 0 ? parsed.data.whatsapp : null,
-        ...(nextNickname !== currentNickname ? { publicNickname: nextNickname } : {}),
+        ...(parsed.data.publicNickname !== undefined
+          ? { publicNickname: parsed.data.publicNickname }
+          : {}),
       })
       toast.success('Perfil atualizado!')
       router.refresh()

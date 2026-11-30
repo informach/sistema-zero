@@ -1827,7 +1827,8 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       // `router.refresh()` da tela mostrar o novo; falha só adia até o próximo refresh.
       if (status === 200 && parsed.data.publicNickname !== undefined) {
         const viewer = await session.getSession()
-        if (viewer?.activeProfile && viewer.id === id) await gateway.refreshSession()
+        if (viewer?.activeProfile && viewer.id === id)
+          await gateway.refreshSession({ afterMutation: true })
       }
       return NextResponse.json(body, { status })
     },
