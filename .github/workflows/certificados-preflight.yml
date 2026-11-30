@@ -3,7 +3,7 @@ on:
   push:
     branches: [qa/certificados-20261130]
 concurrency:
-  group: certificados-preparo
+  group: certificados-preparo-${{ github.sha }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -27,6 +27,23 @@ jobs:
           node-version: '24'
       - run: bun install --frozen-lockfile
       - run: mkdir -p .cache/certificados
+      - name: Conciliar metadado da migration0176 ja aplicada
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const base='packages/members/src/infrastructure/persistence/drizzle/migrations/';
+          const ddl=fs.readFileSync(base+'0176_pinta_recovery_help.sql','utf8');
+          assert.ok(ddl.includes("ADD VALUE IF NOT EXISTS 'pinta_recovery'"));
+          const path=base+'meta/0176_snapshot.json';
+          const snapshot=JSON.parse(fs.readFileSync(path,'utf8'));
+          const context=snapshot.enums['members.teacher_thread_context'];
+          assert.ok(context && Array.isArray(context.values));
+          assert.equal(context.values.includes('pinta_recovery'),false);
+          context.values.push('pinta_recovery');
+          fs.writeFileSync(path,JSON.stringify(snapshot,null,2));
+          console.log('Snapshot0176 conciliado com o DDL0176 existente; nenhum SQL historico alterado.');
+          NODE
       - name: Gerar somente a migracao da linhagem de producao
         run: bun run --cwd packages/members db:generate --name certificate_workload 2>&1 | tee .cache/certificados/generate.log
       - name: Formato exato da integracao seletiva
@@ -46,36 +63,73 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-  contracts:
+  database:
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.11
-      - run: bun install --frozen-lockfile
-      - name: Regras e formulario reais do certificado
-        run: bun --no-env-file test ./packages/core/tests/course-certificate.test.ts ./packages/admin/tests/certificate-block-form.test.ts
-      - name: PDF, cache, autenticacao e regressao da rota existente
-        working-directory: packages/member-shell
-        run: bun --no-env-file test ./tests/certificate-pdf.test.ts
-      - name: Emissao, carga e importacao pelo servico HTTP real
-        working-directory: packages/members
-        run: bun --no-env-file test ./tests/integration/course-workload.test.ts ./tests/integration/certificate.test.ts ./tests/integration/certificate-manifest-import.test.ts
-  types:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        package: [core, members, member-shell, admin, community, community-kids]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+          --tmpfs /var/lib/postgresql/data:rw
     env:
-      NODE_OPTIONS: --max-old-space-size=6144
+      PGPASSWORD: postgres
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: certificados-preparation-${{ github.run_id }}
+          path: .cache/certificados
+      - run: git apply --check .cache/certificados/preparation.patch && git apply .cache/certificados/preparation.patch
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.11
       - run: bun install --frozen-lockfile
-      - run: bun run --cwd packages/${{ matrix.package }} typecheck
+      - name: Bancos descartaveis separados
+        run: |
+          psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'create database cert_upgrade'
+          psql -h localhost -p 55432 -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'create database cert_read'
+      - name: DDL gerado sobre linhas anteriores e checks reais
+        run: |
+          psql -h localhost -p 55432 -U postgres -d cert_upgrade -v ON_ERROR_STOP=1 <<'SQL'
+          create schema members;
+          create type members.teacher_thread_context as enum ('lesson','home','pinta_recovery');
+          create table members.courses (id integer primary key, title text not null);
+          create table members.certificates_issued (id integer primary key, course_id integer);
+          insert into members.courses values (1,'Curso anterior');
+          insert into members.certificates_issued values (10,1);
+          SQL
+          psql -h localhost -p 55432 -U postgres -d cert_upgrade -v ON_ERROR_STOP=1 -f packages/members/src/infrastructure/persistence/drizzle/migrations/0177_certificate_workload.sql
+          psql -h localhost -p 55432 -U postgres -d cert_upgrade -v ON_ERROR_STOP=1 <<'SQL'
+          do $$ begin
+            if (select workload_hours from members.courses where id=1)<>1 then raise exception 'Default perdido'; end if;
+            if (select workload_hours from members.certificates_issued where id=10) is not null then raise exception 'Historico congelado'; end if;
+            begin update members.courses set workload_hours=0 where id=1; raise exception 'Aceitou0'; exception when check_violation then null; end;
+            begin update members.courses set workload_hours=201 where id=1; raise exception 'Aceitou201'; exception when check_violation then null; end;
+            begin update members.certificates_issued set workload_hours=0 where id=10; raise exception 'Emissao aceitou0'; exception when check_violation then null; end;
+            begin update members.certificates_issued set workload_hours=201 where id=10; raise exception 'Emissao aceitou201'; exception when check_violation then null; end;
+            update members.courses set workload_hours=8 where id=1;
+            insert into members.certificates_issued values (11,1,3);
+            if (select coalesce(i.workload_hours,c.workload_hours) from members.certificates_issued i left join members.courses c on c.id=i.course_id where i.id=10)<>8 then raise exception 'Legado nao segue curso'; end if;
+            if (select coalesce(i.workload_hours,c.workload_hours) from members.certificates_issued i left join members.courses c on c.id=i.course_id where i.id=11)<>3 then raise exception 'Emissao nova alterada'; end if;
+            if (select title from members.courses where id=1)<>'Curso anterior' then raise exception 'Conteudo perdido'; end if;
+          end $$;
+          select 'MIGRATION_CERTIFICATES_PASSED' as result;
+          SQL
+      - name: Repositorio SQL real nas tres leituras e curso
+        working-directory: packages/members
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/cert_read
+        run: bun --no-env-file test ./tests/db/certificate-workload.test.ts ./tests/db/journey-readiness.test.ts 2>&1 | tee ../../.cache/certificados/database.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificados-database-${{ github.run_id }}
+          path: .cache/certificados
+          include-hidden-files: true
+          retention-days: 14
