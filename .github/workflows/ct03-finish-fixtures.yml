@@ -37,10 +37,21 @@ jobs:
       - name: Formato exato dos recibos e fixtures finais
         run: |
           status=0
-          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts || status=$?
+          bunx biome check --write --max-diagnostics=300 docs/qa/levantamento-tecnico-2026-11-30/ct03-progresso.json docs/qa/levantamento-tecnico-2026-11-30/ct03-production-storage-config.json docs/qa/levantamento-tecnico-2026-11-30/ct03-staging-storage-config.json experiments/studio-python-runtime/pintaBrowser2dFixtures.ts packages/studio/src/runtime/python/pintaScenesModule.test.ts packages/admin/tests/fixtures/studio-submission-viewer.fixture.tsx packages/community-kids/e2e-ct03-host packages/community-kids/e2e-art-slots packages/members/tests/fixtures/pinta-model-authoring.ts packages/pinta/src/core/sceneMapClosure.ts || status=$?
           git diff --binary > .cache/ct03-finish/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03-finish/formatter.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct03-finish-format-${{ github.run_id }}
+          path: .cache/ct03-finish/formatter.patch
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Restauração do viewer Admin com admissão nativa real
+        if: success() || failure()
+        run: cd packages/admin && bun --no-env-file test tests/studio-submission-viewer.test.tsx 2>&1 | tee ../../.cache/ct03-finish/admin-viewer.log
       - name: Chromium do aplicativo que consome o bloco
         if: success() || failure()
         run: cd packages/community-kids && bunx playwright install --with-deps chromium
