@@ -26,6 +26,9 @@ jobs:
       - run: mkdir -p .cache/ct03
       - name: Referência imutável pequena e vínculo exato da cópia
         run: bun --no-env-file test ./packages/core/src/learning/pinta-lesson-delivery.test.ts 2>&1 | tee .cache/ct03/reference.log
+      - name: Leitura privada real do Pinta e regressão das cópias Python
+        if: success() || failure()
+        run: bun --no-env-file test ./packages/members/tests/unit/pinta-lesson-source.test.ts ./packages/members/tests/unit/studio-gallery-source.test.ts 2>&1 | tee .cache/ct03/server-source.log
       - name: Raiz, fechamento, transação, preservação e entrada pura de servidor
         if: success() || failure()
         run: bun --no-env-file test ./packages/pinta/src/assets/lessonFingerprint.test.ts ./packages/pinta/src/assets/lesson.test.ts ./packages/pinta/src/assets/purity.test.ts ./packages/pinta/src/state/lessonDocumentPersistence.test.ts ./packages/pinta/src/state/workshopPersistence.test.ts 2>&1 | tee .cache/ct03/tests.log
@@ -42,7 +45,7 @@ jobs:
         if: success() || failure()
         run: |
           status=0
-          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/components/pinta/pinta-block.tsx packages/core/src/learning/pinta-lesson-delivery.ts packages/core/src/learning/pinta-lesson-delivery.test.ts packages/core/src/learning/index.ts || status=$?
+          bunx biome check --write packages/pinta/src/assets/lesson.ts packages/pinta/src/assets/lesson.test.ts packages/pinta/src/assets/lessonFingerprint.ts packages/pinta/src/assets/lessonFingerprint.test.ts packages/pinta/src/assets/purity.test.ts packages/pinta/package.json packages/pinta/src/state/lessonDocumentPersistence.ts packages/pinta/src/state/lessonDocumentPersistence.test.ts packages/pinta/src/state/persistence.ts packages/pinta/src/state/workshopPersistence.ts packages/pinta/src/lesson/pintaLessonDocumentUi.test.tsx packages/pinta/src/lesson/PintaLesson.tsx packages/pinta/src/lesson/index.ts packages/pinta/src/components/appContext.tsx packages/pinta/src/components/editor/EditorScreen.tsx packages/pinta/src/state/memoryPersistence.ts packages/community-kids/tests/lesson-draft-cloud.test.ts packages/member-shell/src/lib/lesson-draft-cloud.ts packages/member-shell/src/lib/lesson-draft-transport.ts packages/member-shell/src/components/pinta/pinta-block.tsx packages/core/src/learning/pinta-lesson-delivery.ts packages/core/src/learning/pinta-lesson-delivery.test.ts packages/core/src/learning/index.ts packages/members/src/application/learning/private-snapshot-reader.ts packages/members/src/application/learning/pinta-lesson-source.service.ts packages/members/src/application/learning/studio-gallery-source.service.ts packages/members/tests/unit/pinta-lesson-source.test.ts || status=$?
           git diff --binary > .cache/ct03/formatter.patch
           test "$status" = 0
           test ! -s .cache/ct03/formatter.patch
@@ -57,6 +60,9 @@ jobs:
       - name: Tipos do Pinta
         if: success() || failure()
         run: bun run --cwd packages/pinta typecheck 2>&1 | tee .cache/ct03/types.log
+      - name: Tipos do Members
+        if: success() || failure()
+        run: bun run --cwd packages/members typecheck 2>&1 | tee .cache/ct03/types-members.log
       - name: Tipos do Member Shell
         if: success() || failure()
         run: bun run --cwd packages/member-shell typecheck 2>&1 | tee .cache/ct03/types-member.log
