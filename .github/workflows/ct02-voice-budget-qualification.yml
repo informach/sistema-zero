@@ -1,0 +1,57 @@
+name: CT02 orçamento do lote de voz
+on:
+  push:
+    branches:
+      - fix/ct02-voice-batch-budget-20261130
+concurrency:
+  group: ct02-budget-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: mkdir -p .cache/ct02-budget
+      - name: Voz real com provedor HTTP local, cache e teto de três ondas
+        working-directory: packages/admin
+        run: bun --no-env-file test ./tests/voz-zappy-runtime.test.ts ./tests/voz-zappy.test.ts 2>&1 | tee ../../.cache/ct02-budget/voice.log
+      - name: Formatação
+        if: success() || failure()
+        run: |-
+          status=0
+          bunx biome check --write packages/admin/src/lib/voz-zappy-limites.ts packages/admin/tests/fixtures/voz-zappy-runtime.fixture.ts || status=$?
+          git diff --binary > .cache/ct02-budget/formatter.patch
+          test "$status" = 0
+          test ! -s .cache/ct02-budget/formatter.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct02-budget-${{ github.run_id }}
+          path: .cache/ct02-budget
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  types:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.11
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/admin typecheck
