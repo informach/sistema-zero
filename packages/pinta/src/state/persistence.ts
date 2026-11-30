@@ -52,6 +52,8 @@ import {
 } from './assetAuthorityDb'
 import type { PintaEditorWriteContext } from './editorStore'
 import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
+import { readPintaLessonDocument } from '../assets/lesson'
+import { pintaWorkshopAssetToJson } from '../export/workshopDocument'
 import {
   applyAssetTransitions,
   checkLocalBudget,
@@ -1259,6 +1261,19 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
   crossTabChannelFor(storeHandle, dbName)
   const lessonDocument = options.lessonDocument
     ? createPintaLessonLocalPort<Asset>({
+        async decodeDocument(json) {
+          const parsed = await readPintaLessonDocument(json)
+          if (!parsed.ok) throw new PintaLocalStorageError('O documento da aula é incompatível ou está incompleto.')
+          const assets: Asset[] = []
+          for (const asset of parsed.assets) {
+            const encoded = pintaWorkshopAssetToJson(asset)
+            const admitted = encoded ? format.decodeCandidate(encoded) : null
+            if (!admitted || !pintaValuesEqual(admitted, asset))
+              throw new PintaLocalStorageError('Atualize a página para abrir o documento inteiro desta aula.')
+            assets.push(admitted)
+          }
+          return { rootId: parsed.root.id, assets }
+        },
         transact: (plan) =>
           runSerializedWrite(storeHandle, async () => {
             const result = await transaction((records) => {

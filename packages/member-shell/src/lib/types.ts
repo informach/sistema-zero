@@ -727,7 +727,10 @@ export interface PintaSubmissionResultView {
 export interface OwnPintaSubmissionView {
   asset: unknown | null
   /** Signed only after the containing submission/chain has been authorized. */
-  document?: { snapshot: import('@sistemazero/core/learning').PintaLessonDelivery; downloadUrl: string }
+  document?: {
+    snapshot: import('@sistemazero/core/learning').PintaLessonDelivery
+    downloadUrl: string
+  }
 }
 
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */

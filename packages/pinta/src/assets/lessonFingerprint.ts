@@ -1,7 +1,7 @@
 /** Content identity for an already admitted complete lesson drawing. */
 import { canonicalJson, pintaContentFingerprint, sha256Hex } from '@sistemazero/core/creations'
-import { isLegacyWorkshopAsset, pintaWorkshopBackup } from '../export/workshopDocument'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
+import { isLegacyWorkshopAsset, pintaWorkshopBackup } from '../export/workshopDocument'
 import { pintaAssetToWire } from './wire'
 
 const record = (raw: unknown): raw is Record<string, unknown> =>
@@ -22,9 +22,10 @@ function content(item: Record<string, unknown>): Record<string, unknown> {
   return result
 }
 
-export async function pintaLessonDocumentFingerprint(
-  document: { root: PintaWorkshopAsset; assets: readonly PintaWorkshopAsset[] },
-): Promise<string | null> {
+export async function pintaLessonDocumentFingerprint(document: {
+  root: PintaWorkshopAsset
+  assets: readonly PintaWorkshopAsset[]
+}): Promise<string | null> {
   if (document.assets.length === 1 && isLegacyWorkshopAsset(document.root))
     return pintaContentFingerprint(pintaAssetToWire(document.root))
   if (typeof crypto === 'undefined' || typeof crypto.subtle?.digest !== 'function') return null

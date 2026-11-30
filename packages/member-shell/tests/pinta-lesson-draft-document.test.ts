@@ -1,24 +1,29 @@
-import { setIdbWriteGuard } from '../../pinta/src/testing/idbMock'
 import { expect, test } from 'bun:test'
 import { readPintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
-import { pintaDraftProducer } from '../src/components/pinta/lesson-pinta-draft'
 import { createWorkshopPintaPersistence } from '../../pinta/src/state/workshopPersistence'
 import { automapFixture } from '../../pinta/src/testing/automapFixture'
+import { setIdbWriteGuard } from '../../pinta/src/testing/idbMock'
 import { prepareMapRegions } from '../../pinta/src/tiles/regionMap'
+import { pintaDraftProducer } from '../src/components/pinta/lesson-pinta-draft'
 
 async function fixture() {
-  const { map, sheet, book } = await automapFixture(), prepared = prepareMapRegions(map)
+  const { map, sheet, book } = await automapFixture(),
+    prepared = prepareMapRegions(map)
   if (!prepared.ok) throw Error(prepared.reason)
   const root = { ...prepared.map, schema: 9 as const, automapping: book, updatedAt: 100 }
   const dependency = { ...sheet, updatedAt: 200 }
-  const store = createWorkshopPintaPersistence({ namespace: 'producer-' + crypto.randomUUID(), lessonDocument: true })
+  const store = createWorkshopPintaPersistence({
+    namespace: 'producer-' + crypto.randomUUID(),
+    lessonDocument: true,
+  })
   if (!store.lessonDocument) throw Error('Missing lesson authority')
   await store.lessonDocument.seed({ rootId: root.id, assets: [dependency, root] })
   return { store, port: store.lessonDocument, root, dependency }
 }
 
 test('produtor da aula usa a raiz explícita e conserva regiões, regras e peças mais recentes no JSON canônico', async () => {
-  const f = await fixture(), produce = pintaDraftProducer({ store: f.store, rootId: f.root.id })
+  const f = await fixture(),
+    produce = pintaDraftProducer({ store: f.store, rootId: f.root.id })
   const value = await produce()
   expect(value.formatVersion).toBe(8)
   expect(value.updatedAt).toBe(200)
@@ -44,7 +49,9 @@ test('produtor da aula usa a raiz explícita e conserva regiões, regras e peça
 test('autoridade nativa sem raiz observada ou com outra raiz aberta nunca escolhe o item mais novo', async () => {
   const f = await fixture()
   await expect(pintaDraftProducer({ store: f.store })()).rejects.toThrow('mudou')
-  await expect(pintaDraftProducer({ store: f.store, rootId: f.dependency.id })()).rejects.toThrow('mudou')
+  await expect(pintaDraftProducer({ store: f.store, rootId: f.dependency.id })()).rejects.toThrow(
+    'mudou',
+  )
   const captured = await f.port.capture()
   if (!captured) throw Error('Missing root')
   await f.port.replace({ rootId: f.dependency.id, assets: [f.dependency] }, captured.basis)
@@ -53,13 +60,20 @@ test('autoridade nativa sem raiz observada ou com outra raiz aberta nunca escolh
 })
 
 test('gravação local falha não anuncia conteúdo da edição não confirmada na conta', async () => {
-  const f = await fixture(), before = await pintaDraftProducer({ store: f.store, rootId: f.root.id })()
+  const f = await fixture(),
+    before = await pintaDraftProducer({ store: f.store, rootId: f.root.id })()
   const root = await f.store.loadAssetById(f.root.id)
   if (!root) throw Error('Missing root')
   try {
-    setIdbWriteGuard(() => { throw Error('disk full') })
-    await expect(f.store.persistAsset({ ...root, name: 'não confirmado', updatedAt: 300 })).rejects.toThrow()
-  } finally { setIdbWriteGuard(null) }
+    setIdbWriteGuard(() => {
+      throw Error('disk full')
+    })
+    await expect(
+      f.store.persistAsset({ ...root, name: 'não confirmado', updatedAt: 300 }),
+    ).rejects.toThrow()
+  } finally {
+    setIdbWriteGuard(null)
+  }
   const after = await pintaDraftProducer({ store: f.store, rootId: f.root.id })()
   expect(after.documentJson).toBe(before.documentJson)
   expect(after.fingerprint).toBe(before.fingerprint)
@@ -68,15 +82,21 @@ test('gravação local falha não anuncia conteúdo da edição não confirmada 
 test('raiz trocada por outra instância durante a captura não produz upload do editor antigo', async () => {
   const f = await fixture()
   let first = true
-  const lessonDocument = { ...f.port, capture: async () => {
-    const captured = await f.port.capture()
-    if (first && captured) {
-      first = false
-      await f.port.replace({ rootId: f.dependency.id, assets: [f.dependency] }, captured.basis)
-    }
-    return captured
-  } }
-  const produce = pintaDraftProducer({ store: { listAllAssets: f.store.listAllAssets, lessonDocument }, rootId: f.root.id })
+  const lessonDocument = {
+    ...f.port,
+    capture: async () => {
+      const captured = await f.port.capture()
+      if (first && captured) {
+        first = false
+        await f.port.replace({ rootId: f.dependency.id, assets: [f.dependency] }, captured.basis)
+      }
+      return captured
+    },
+  }
+  const produce = pintaDraftProducer({
+    store: { ...f.store, lessonDocument },
+    rootId: f.root.id,
+  })
   await expect(produce()).rejects.toThrow('mudou durante')
   expect((await f.port.capture())?.rootId).toBe(f.dependency.id)
 })
