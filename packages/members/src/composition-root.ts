@@ -208,6 +208,7 @@ import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/d
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from './infrastructure/persistence/drizzle/entitlement-admin.transaction'
 import { DrizzleGalleryCopyRepository } from './infrastructure/persistence/drizzle/gallery-copy.repository'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGrantEntitlementUnitOfWork } from './infrastructure/persistence/drizzle/grant-entitlement.transaction'
@@ -1333,7 +1334,11 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     logger,
   })
-  const manageEntitlement = new ManageEntitlementService(entitlements, clock)
+  const manageEntitlement = new ManageEntitlementService(
+    entitlements,
+    clock,
+    new DrizzleEntitlementAdminUnitOfWork(db, clock),
+  )
   // Exclusão de usuário (painel): purga TODOS os dados do aluno em transação.
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)
   const purgeUserData = new PurgeUserDataService(userDataPurgeRepository)

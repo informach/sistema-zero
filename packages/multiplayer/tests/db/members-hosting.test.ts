@@ -34,7 +34,7 @@ test('a expansão de Members preserva dados antigos, reaplica e recusa intervalo
     const counts = await sql<
       { count: number }[]
     >`select count(*)::integer as count from drizzle.members_migrations`
-    expect(counts[0]?.count).toBe(188)
+    expect(counts[0]?.count).toBe(190)
   } finally {
     await rig.dispose()
   }

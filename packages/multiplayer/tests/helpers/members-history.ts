@@ -12,7 +12,7 @@ export async function applyMembersHistory(client: Sql, beforeHosting = false) {
       '../../../members/src/infrastructure/persistence/drizzle/migrations',
     ),
   })
-  if (files.length !== 188)
+  if (files.length !== 190)
     throw new Error('Revisar a base de migrações Members antes de atualizar o ensaio MP-09.')
   for (const [position, file] of files.entries()) {
     if (beforeHosting && position === 181) break

@@ -536,6 +536,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
           requireAdmin(headers, deps.requireAdminEnabled)
           const result = await deps.manageEntitlement.execute({
             id: params.id,
+            actorId: resolveOptionalUserId(headers) ?? undefined,
             action: body.action,
             expiresAt: parseDate(body.expiresAt) ?? undefined,
           })

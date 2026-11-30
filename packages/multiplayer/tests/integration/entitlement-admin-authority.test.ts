@@ -1,0 +1,314 @@
+import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+import { ManageEntitlementService } from '../../../members/src/application/manage-entitlement/manage-entitlement.service'
+import { EntitlementAggregate } from '../../../members/src/domain/entitlement/entitlement.aggregate'
+import { createDbConnection } from '../../../members/src/infrastructure/persistence/drizzle/db'
+import { DrizzleEntitlementRepository } from '../../../members/src/infrastructure/persistence/drizzle/entitlement.repository'
+import { DrizzleEntitlementAdminUnitOfWork } from '../../../members/src/infrastructure/persistence/drizzle/entitlement-admin.transaction'
+import { buildApp } from '../../../members/tests/helpers'
+import { applyMembersHistory } from '../helpers/members-history'
+import { createMultiplayerRig } from '../helpers/rig'
+import { sqlRejection } from '../helpers/sql-error'
+
+let rig: Awaited<ReturnType<typeof createMultiplayerRig>>,
+  connection: ReturnType<typeof createDbConnection>,
+  other: ReturnType<typeof createDbConnection>
+const clock = () => new Date('2026-11-30T12:00:00.000Z')
+const faultActor = '00000000-0000-4000-8000-000000000001'
+beforeAll(async () => {
+  rig = await createMultiplayerRig()
+  try {
+    await applyMembersHistory(rig.db.sql)
+    const url = assertDisposableEnvironment(process.env).databaseUrl
+    connection = createDbConnection(url, { max: 3 })
+    other = createDbConnection(url, { max: 2 })
+    await rig.db.sql.unsafe(`create function members.test_admin_action_failure() returns trigger language plpgsql as $$
+      begin
+        if NEW.actor_id='00000000-0000-4000-8000-000000000001'::uuid then
+          raise exception 'Controlled audit failure' using errcode='23514',constraint='test_admin_action_failure';
+        end if;
+        return NEW;
+      end; $$;
+      create trigger test_admin_action_failure before insert on members.entitlement_admin_actions
+      for each row execute function members.test_admin_action_failure();`)
+  } catch (error) {
+    await Promise.all([connection?.close(), other?.close()])
+    await rig.dispose()
+    throw error
+  }
+}, 60_000)
+afterAll(async () => {
+  try {
+    await Promise.all([connection?.close(), other?.close()])
+  } finally {
+    await rig?.dispose()
+  }
+})
+
+async function fixture() {
+  const userId = randomUUID(),
+    productId = randomUUID(),
+    paymentId = randomUUID(),
+    actorId = randomUUID(),
+    offerId = randomUUID()
+  const item = EntitlementAggregate.grant({
+    id: randomUUID(),
+    userId,
+    productId,
+    productKind: 'tool',
+    accessType: 'course',
+    courseRef: 'studio',
+    offerId,
+    sourceKind: 'payment',
+    sourceId: paymentId,
+    grantedAt: new Date('2026-11-01T00:00:00.000Z'),
+    expiresAt: new Date('2027-05-01T00:00:00.000Z'),
+    idempotencyKey: `payment:${paymentId}:${productId}`,
+    snapshot: {
+      offerId,
+      offerSlug: 'actual-frozen-offer',
+      productId,
+      sku: 'studio',
+      name: 'Estúdio',
+      kind: 'tool',
+      accessType: 'course',
+      courseRef: 'studio',
+      fulfillment: {
+        accessType: 'course',
+        courseRef: 'studio',
+        studioHosting: { version: 1, singlePlayer: true, multiplayer: true },
+      },
+      resolvedAt: '2026-11-01T00:00:00.000Z',
+    },
+  })
+  const repository = new DrizzleEntitlementRepository(connection.db)
+  await repository.save(item)
+  const service = new ManageEntitlementService(
+    repository,
+    clock,
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, clock),
+  )
+  return { item, actorId, repository, service }
+}
+async function rejected(operation: Promise<unknown>) {
+  try {
+    await operation
+  } catch (error) {
+    if (error instanceof Error) return error
+    throw error
+  }
+  throw new Error('A aplicação aceitou uma alteração que deveria recusar.')
+}
+
+test('actual admin mutation and its explicit provenance commit together without inventing an account or subscription', async () => {
+  const f = await fixture()
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  const [action] = await rig.db
+    .sql`select * from members.entitlement_admin_actions where entitlement_id=${f.item.id}`
+  expect(action?.actor_id).toBe(f.actorId)
+  expect(action?.owner_id).toBe(f.item.userId)
+  expect(action?.source_kind).toBe('payment')
+  expect(action?.source_id).toBe(f.item.toSnapshot().sourceId)
+  expect(action?.previous_version).toBe(0)
+  expect(action?.resulting_version).toBe(1)
+  expect(action?.previous_status).toBe('active')
+  expect(action?.resulting_status).toBe('revoked')
+  expect(new Date(action?.effective_at).toISOString()).toBe(clock().toISOString())
+  expect((await f.repository.findById(f.item.id))?.status).toBe('revoked')
+})
+
+test('explicit no-op revoke is retained as admin intent while natural expiry creates no fake admin action', async () => {
+  const f = await fixture()
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  const actions = await rig.db
+    .sql`select previous_version,resulting_version,resulting_status from members.entitlement_admin_actions where entitlement_id=${f.item.id} order by resulting_version`
+  expect(actions.map((action) => action.resulting_version)).toEqual([1, 2])
+  const natural = await fixture()
+  expect(
+    await natural.repository.expireLapsed(new Date('2027-06-01T00:00:00.000Z'), 100),
+  ).toBeGreaterThan(0)
+  expect(
+    await rig.db
+      .sql`select id from members.entitlement_admin_actions where entitlement_id=${natural.item.id}`,
+  ).toHaveLength(0)
+})
+
+test('admin extend reactivates deliberately and keeps the original source plus exact before/after states', async () => {
+  const f = await fixture()
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  const expiresAt = new Date('2027-12-01T00:00:00.000Z')
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'extend', expiresAt })
+  const [action] = await rig.db
+    .sql`select * from members.entitlement_admin_actions where entitlement_id=${f.item.id} and action='extend'`
+  expect(action?.previous_status).toBe('revoked')
+  expect(action?.resulting_status).toBe('active')
+  expect(action?.resulting_revoked_at).toBeNull()
+  expect(new Date(action?.resulting_expires_at).toISOString()).toBe(expiresAt.toISOString())
+  expect(action?.source_kind).toBe('payment')
+  expect(action?.source_id).toBe(f.item.toSnapshot().sourceId)
+})
+
+test('a real audit insertion failure rolls back the entitlement mutation and permits a complete retry', async () => {
+  const f = await fixture()
+  const failure = await sqlRejection(
+    f.service.execute({ id: f.item.id, actorId: faultActor, action: 'revoke' }),
+  )
+  expect(failure.constraint).toBe('test_admin_action_failure')
+  const unchanged = await f.repository.findById(f.item.id)
+  expect(unchanged?.status).toBe('active')
+  expect(unchanged?.toSnapshot().version).toBe(0)
+  expect(
+    await rig.db
+      .sql`select id from members.entitlement_admin_actions where entitlement_id=${f.item.id}`,
+  ).toHaveLength(0)
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  expect((await f.repository.findById(f.item.id))?.status).toBe('revoked')
+})
+
+test('concurrent admin changes serialize in two SQL connections and retain both actual intents', async () => {
+  const f = await fixture()
+  const second = new ManageEntitlementService(
+    new DrizzleEntitlementRepository(other.db),
+    clock,
+    new DrizzleEntitlementAdminUnitOfWork(other.db, clock),
+  )
+  await Promise.all([
+    f.service.execute({
+      id: f.item.id,
+      actorId: f.actorId,
+      action: 'extend',
+      expiresAt: new Date('2027-11-01T00:00:00.000Z'),
+    }),
+    second.execute({
+      id: f.item.id,
+      actorId: randomUUID(),
+      action: 'extend',
+      expiresAt: new Date('2027-12-01T00:00:00.000Z'),
+    }),
+  ])
+  expect((await f.repository.findById(f.item.id))?.expiresAt?.toISOString()).toBe(
+    '2027-12-01T00:00:00.000Z',
+  )
+  const actions = await rig.db
+    .sql`select resulting_version from members.entitlement_admin_actions where entitlement_id=${f.item.id} order by resulting_version`
+  expect(actions.map((action) => action.resulting_version)).toEqual([1, 2])
+})
+
+test('missing actor, invalid time and account deletion fail before any action or mutation commits', async () => {
+  const f = await fixture()
+  for (const command of [
+    { id: f.item.id, action: 'revoke' as const },
+    { id: f.item.id, action: 'revoke' as const, actorId: 'invalid-actor' },
+    { id: f.item.id, action: 'extend' as const, actorId: f.actorId, expiresAt: new Date(NaN) },
+  ])
+    expect(await rejected(f.service.execute(command))).toBeInstanceOf(Error)
+  await rig.db
+    .sql`insert into members.account_deletion_fences(account_id,created_at) values(${f.item.userId},now())`
+  expect(
+    await rejected(f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })),
+  ).toBeInstanceOf(Error)
+  expect((await f.repository.findById(f.item.id))?.status).toBe('active')
+  expect(
+    await rig.db
+      .sql`select id from members.entitlement_admin_actions where entitlement_id=${f.item.id}`,
+  ).toHaveLength(0)
+})
+
+test('SQL cannot rewrite or delete the recorded admin authority', async () => {
+  const f = await fixture()
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  expect(
+    (
+      await sqlRejection(
+        rig.db
+          .sql`update members.entitlement_admin_actions set actor_id=${randomUUID()} where entitlement_id=${f.item.id}`,
+      )
+    ).constraint,
+  ).toBe('entitlement_admin_action_immutable')
+  expect(
+    (
+      await sqlRejection(
+        rig.db.sql`delete from members.entitlement_admin_actions where entitlement_id=${f.item.id}`,
+      )
+    ).constraint,
+  ).toBe('entitlement_admin_action_immutable')
+  const fabricated = await sqlRejection(rig.db.sql`
+    insert into members.entitlement_admin_actions(id,entitlement_id,owner_id,actor_id,product_id,source_kind,source_id,
+      previous_version,resulting_version,action,effective_at,previous_status,previous_expires_at,previous_revoked_at,
+      resulting_status,resulting_expires_at,resulting_revoked_at,snapshot_hash,payload_hash,created_at)
+    select ${randomUUID()},entitlement_id,owner_id,actor_id,product_id,source_kind,source_id,
+      resulting_version,resulting_version+1,action,effective_at,resulting_status,resulting_expires_at,resulting_revoked_at,
+      resulting_status,resulting_expires_at,resulting_revoked_at,snapshot_hash,payload_hash,created_at
+    from members.entitlement_admin_actions where entitlement_id=${f.item.id}`)
+  expect(fabricated.constraint).toBe('entitlement_admin_action_state')
+})
+
+test('a backwards server clock cannot backdate new administrative authority', async () => {
+  const f = await fixture()
+  await f.service.execute({ id: f.item.id, actorId: f.actorId, action: 'revoke' })
+  const oldClock = () => new Date('2026-11-29T12:00:00.000Z')
+  const oldService = new ManageEntitlementService(
+    f.repository,
+    oldClock,
+    new DrizzleEntitlementAdminUnitOfWork(connection.db, oldClock),
+  )
+  const error = await rejected(
+    oldService.execute({
+      id: f.item.id,
+      actorId: f.actorId,
+      action: 'extend',
+      expiresAt: new Date('2027-12-01T00:00:00.000Z'),
+    }),
+  )
+  expect('code' in error ? error.code : null).toBe('VALIDATION_ERROR')
+  expect((await f.repository.findById(f.item.id))?.status).toBe('revoked')
+  expect(
+    await rig.db
+      .sql`select id from members.entitlement_admin_actions where entitlement_id=${f.item.id}`,
+  ).toHaveLength(1)
+})
+
+test('the real private Admin route carries the trusted actor to SQL and rejects missing identity without changing access', async () => {
+  const f = await fixture(),
+    token = 'controlled-admin-internal-token'
+  const { app } = buildApp({
+    manageEntitlement: f.service,
+    requireAdmin: true,
+    internalToken: token,
+    now: clock(),
+  })
+  app.listen({ hostname: '127.0.0.1', port: 0 })
+  if (!app.server) throw new Error('Controlled Members listener missing')
+  const url = `http://127.0.0.1:${app.server.port}/members/admin/entitlements/${f.item.id}`
+  const send = (headers: Record<string, string>) =>
+    fetch(url, {
+      method: 'PATCH',
+      headers: {
+        'content-type': 'application/json',
+        'x-internal-token': token,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+        ...headers,
+      },
+      body: JSON.stringify({ action: 'revoke' }),
+    })
+  try {
+    const missing = await send({})
+    expect(missing.status).toBe(400)
+    await missing.arrayBuffer()
+    expect((await f.repository.findById(f.item.id))?.status).toBe('active')
+    const denied = await send({ 'x-auth-user-id': f.actorId, 'x-auth-user-role': 'user' })
+    expect(denied.status).toBe(403)
+    await denied.arrayBuffer()
+    const accepted = await send({ 'x-auth-user-id': f.actorId })
+    expect(accepted.status).toBe(200)
+    await accepted.arrayBuffer()
+    const [action] = await rig.db
+      .sql`select actor_id from members.entitlement_admin_actions where entitlement_id=${f.item.id}`
+    expect(action?.actor_id).toBe(f.actorId)
+  } finally {
+    await app.stop()
+  }
+})

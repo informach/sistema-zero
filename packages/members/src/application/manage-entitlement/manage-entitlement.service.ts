@@ -3,15 +3,21 @@ import {
   EntitlementNotFoundError,
   InvalidEntitlementCommandError,
 } from '../../domain/entitlement/entitlement.errors'
+import type {
+  EntitlementAction,
+  EntitlementAdminUnitOfWork,
+} from '../../domain/ports/entitlement-admin-transaction.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import { invalidateToolOwnership } from '../creations/tool-ownership-cache'
 import { type AdminEntitlementView, toAdminEntitlementView } from '../mappers/admin-views'
 
-export type EntitlementAction = 'revoke' | 'expire' | 'extend'
+export type { EntitlementAction } from '../../domain/ports/entitlement-admin-transaction.port'
 
 export interface ManageEntitlementCommand {
   id: string
   action: EntitlementAction
+  /** Authenticated Gateway actor; required by the production transaction, never manufactured. */
+  actorId?: string
   /** Obrigatório p/ `extend` (nova validade). ISO já parseada na borda. */
   expiresAt?: Date
 }
@@ -28,13 +34,33 @@ export class ManageEntitlementService {
   constructor(
     private readonly entitlements: EntitlementRepository,
     private readonly clock: () => Date,
+    private readonly unitOfWork?: EntitlementAdminUnitOfWork,
   ) {}
 
   async execute(cmd: ManageEntitlementCommand): Promise<AdminEntitlementView> {
-    const entitlement = await this.entitlements.findById(cmd.id)
-    if (!entitlement) throw new EntitlementNotFoundError()
+    const input = {
+      ...cmd,
+      ...(cmd.expiresAt ? { expiresAt: new Date(cmd.expiresAt.getTime()) } : {}),
+    }
+    const result = this.unitOfWork
+      ? await this.unitOfWork.run(input, (scope) =>
+          this.apply(input, scope.entitlements, scope.now),
+        )
+      : await this.apply(input, this.entitlements, this.clock())
+    // Invalidate only after the production transaction has committed.
+    if (input.action !== 'extend') invalidateToolOwnership(result.userId)
+    return result
+  }
 
-    const now = this.clock()
+  private async apply(
+    cmd: ManageEntitlementCommand,
+    repository: EntitlementRepository,
+    now: Date,
+  ): Promise<AdminEntitlementView> {
+    const entitlement = await repository.findById(cmd.id)
+    if (!entitlement) throw new EntitlementNotFoundError()
+    if (!Number.isFinite(now.getTime()))
+      throw new InvalidEntitlementCommandError('Não foi possível conferir o horário da alteração.')
     switch (cmd.action) {
       case 'revoke':
         entitlement.revoke(now)
@@ -49,7 +75,11 @@ export class ManageEntitlementService {
         // A nova validade precisa estar no FUTURO: estender com uma data passada não
         // reativa (o acesso continua negado) e antes virava um no-op silencioso que
         // ainda respondia 200 e movia o `expiresAt` p/ uma data morta. 400 claro.
-        if (cmd.expiresAt.getTime() <= now.getTime()) {
+        if (
+          !Number.isFinite(cmd.expiresAt.getTime()) ||
+          cmd.expiresAt.getUTCFullYear() > 9999 ||
+          cmd.expiresAt.getTime() <= now.getTime()
+        ) {
           throw new InvalidEntitlementCommandError(
             'A nova validade de "extend" precisa estar no futuro',
           )
@@ -61,12 +91,9 @@ export class ManageEntitlementService {
         break
     }
 
-    const ok = await this.entitlements.update(entitlement)
+    const ok = await repository.update(entitlement)
     if (!ok) throw new EntitlementConflictError('Conflito de concorrência ao atualizar a matrícula')
-    // Rebaixou (revogar/expirar): o cache da reserva das criações esquece a conta na hora.
-    if (cmd.action !== 'extend') invalidateToolOwnership(entitlement.userId)
-
-    const fresh = await this.entitlements.findById(cmd.id)
+    const fresh = await repository.findById(cmd.id)
     return toAdminEntitlementView(fresh ?? entitlement)
   }
 }

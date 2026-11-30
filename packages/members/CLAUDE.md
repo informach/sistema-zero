@@ -4136,3 +4136,27 @@ e a identidade; gratuita exige compra paga e identidade confiável. A migration 
 Ver `docs/operations/arquipelago-galeria-unica.md` antes do corte: pausar e drenar compras
 NOS DOIS destinos, adotar, conferir e só depois reabrir. Testes de banco em
 `tests/db/arquipelago-inventory.test.ts`, somente URL local `kids_journey_*`.
+
+## Proveniência administrativa de matrículas, MP-13 (30/11/2026)
+
+A composição real de `ManageEntitlementService` usa `DrizzleEntitlementAdminUnitOfWork`.
+A rota PATCH passa `actorId` pelo header confiável `x-auth-user-id`, depois do token interno
+e do RBAC existentes; o corpo não decide o ator. Ator ausente/inválido não ganha UUID fictício:
+a transação recusa a alteração. Construtores sem essa unidade permanecem para adaptadores
+em memória anteriores, não são o caminho composto de produção.
+
+`entitlement_admin_actions` registra estado anterior/posterior, versões CAS, ator, identidade
+original da fonte e hashes no mesmo commit da matrícula. `ownerId` significa o dono gravado
+na matrícula; não afirmar que um perfil legado é uma conta Auth. Não fabricar assinatura para
+concessão manual. Até um revoke sem mudança de status registra a intenção humana. Expiração
+automática não é ação administrativa e não ganha esse registro. Nunca inferir intervenção
+administrativa apenas pelo status ou por alteração de versão.
+
+Migrations oficiais `0188` e customizada `0189`: registro imutável, estado resultante real,
+sequência e horário sem retrocesso. Falha do registro reverte a alteração. A invalidação do
+cache ocorre depois do commit. Os testes SQL usam exclusivamente o runner descartável de
+Multiplayer; nenhum teste desse contrato usa banco de staging/produção.
+
+Isso prepara a precedência administrativa para o consumidor financeiro. Ainda falta ligar
+essa autoridade à normalização e proteger todos os writers antigos. O novo evento financeiro
+continua respondendo 503 no Funil; MP-13 e a habilitação Multiplayer permanecem pendentes.

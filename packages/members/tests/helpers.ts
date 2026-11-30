@@ -177,6 +177,7 @@ export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 export function buildApp(
   opts: {
     grant?: GrantEntitlementService
+    manageEntitlement?: ManageEntitlementService
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
@@ -967,7 +968,8 @@ export function buildApp(
         clock,
         logger: silentLogger,
       }),
-      manageEntitlement: new ManageEntitlementService(entitlements, clock),
+      manageEntitlement:
+        opts.manageEntitlement ?? new ManageEntitlementService(entitlements, clock),
       teacherThreads,
       challengeAdmin: new ChallengeAdminService(challengeConfig, clock),
       revokeCertificate: new RevokeCertificateService(certificates, clock),
