@@ -85,6 +85,22 @@ import type {
 } from '@sistemazero/molda-cenarios-core/v2'
 import { isNull, sql } from 'drizzle-orm'
 import {
+  hostingInbox,
+  hostingOutbox,
+  studioHostingIntervals,
+  studioHostingProjection,
+  studioPublicationBindings,
+} from './hosting-schema'
+
+export {
+  hostingInbox,
+  hostingOutbox,
+  studioHostingIntervals,
+  studioHostingProjection,
+  studioPublicationBindings,
+} from './hosting-schema'
+
+import {
   type AnyPgColumn,
   bigint,
   boolean,
@@ -4038,6 +4054,11 @@ export const cenarioPerfisPublicados = members.table(
 )
 
 export const schema = {
+  studioPublicationBindings,
+  studioHostingIntervals,
+  studioHostingProjection,
+  hostingInbox,
+  hostingOutbox,
   cenarioPublicacoes,
   cenarioPublicacaoArquivos,
   cenarioPerfisPublicados,

@@ -1268,6 +1268,13 @@
       "when": 1795966503690,
       "tag": "0180_lesson_sets",
       "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1796018357295,
+      "tag": "0181_studio_hosting_foundation",
+      "breakpoints": true
     }
   ]
 }

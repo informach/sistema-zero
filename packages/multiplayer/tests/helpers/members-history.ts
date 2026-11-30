@@ -1,0 +1,40 @@
+import { resolve } from 'node:path'
+import { readMigrationFiles } from 'drizzle-orm/migrator'
+import type { Sql } from 'postgres'
+import { assertDisposableEnvironment } from '../../../../scripts/multiplayer/test-env'
+
+/** Replays the real owner history in disposable SQL. Historical enum additions need commits. */
+export async function applyMembersHistory(client: Sql, beforeHosting = false) {
+  assertDisposableEnvironment(process.env)
+  const files = readMigrationFiles({
+    migrationsFolder: resolve(
+      import.meta.dir,
+      '../../../members/src/infrastructure/persistence/drizzle/migrations',
+    ),
+  })
+  if (files.length !== 182)
+    throw new Error('Revisar a base de migrações Members antes de atualizar o ensaio MP-09.')
+  for (const [position, file] of files.entries()) {
+    if (beforeHosting && position === 181) break
+    await client.begin(async (tx) => {
+      await tx`set local lock_timeout='1500ms'`
+      await tx`set local statement_timeout='5000ms'`
+      await tx`select pg_advisory_xact_lock(hashtextextended('mp.test.members-history.v1',0))`
+      await tx`create schema if not exists drizzle`
+      await tx`create table if not exists drizzle.members_migrations(id serial primary key,hash text not null,created_at bigint not null)`
+      const applied = await tx<
+        { hash: string; created_at: string }[]
+      >`select hash,created_at from drizzle.members_migrations order by id`
+      for (let i = 0; i < applied.length; i++)
+        if (
+          applied[i]!.hash !== files[i]?.hash ||
+          Number(applied[i]!.created_at) !== files[i]?.folderMillis
+        )
+          throw new Error('Journal de ensaio Members divergente.')
+      if (position < applied.length) return
+      if (position !== applied.length) throw new Error('Lacuna no journal de ensaio Members.')
+      for (const statement of file.sql) if (statement.trim()) await tx.unsafe(statement)
+      await tx`insert into drizzle.members_migrations(hash,created_at) values (${file.hash},${file.folderMillis})`
+    })
+  }
+}

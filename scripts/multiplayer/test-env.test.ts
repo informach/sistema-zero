@@ -1,5 +1,24 @@
 import { expect, test } from 'bun:test'
-import { assertDisposableEnvironment, buildVerifiedChildEnvironment } from './test-env'
+import {
+  assertDisposableEnvironment,
+  buildVerifiedChildEnvironment,
+  parseTestCommand,
+} from './test-env'
+
+test('o runner aceita a CLI do Bun com ou sem o separador que ele remove', () => {
+  expect(parseTestCommand(['--', 'bun', 'test', 'example.test.ts'])).toEqual([
+    'bun',
+    'test',
+    'example.test.ts',
+  ])
+  expect(parseTestCommand(['bun', 'test', 'example.test.ts'])).toEqual([
+    'bun',
+    'test',
+    'example.test.ts',
+  ])
+  expect(() => parseTestCommand(['bun', 'run', 'db:migrate'])).toThrow()
+  expect(() => parseTestCommand(['powershell', '-Command', 'exit'])).toThrow()
+})
 
 const valid = {
   MP_TEST_DATABASE_URL: 'postgres://mp_test:local-only@127.0.0.1:49152/mp_test_1234567890abcdef',

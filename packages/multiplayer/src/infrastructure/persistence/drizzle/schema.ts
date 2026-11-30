@@ -1,0 +1,637 @@
+import type { MultiplayerManifest } from '@sistemazero/core/multiplayer'
+import { type SQL, sql } from 'drizzle-orm'
+import {
+  type AnyPgColumn,
+  bigint,
+  check,
+  foreignKey,
+  index,
+  integer,
+  jsonb,
+  pgSchema,
+  primaryKey,
+  smallint,
+  text,
+  timestamp,
+  unique,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core'
+
+export const multiplayer = pgSchema('multiplayer')
+const instant = (name: string) => timestamp(name, { withTimezone: true })
+// PostgreSQL CHECK accepts NULL. Protocol and binding predicates must be explicitly true.
+const strictCheck = (name: string, predicate: SQL) => check(name, sql`(${predicate}) is true`)
+
+export const rooms = multiplayer.table(
+  'rooms',
+  {
+    id: uuid('id').primaryKey(),
+    publicationId: uuid('publication_id').notNull(),
+    revision: text('revision').notNull(),
+    authorAccountId: uuid('author_account_id').notNull(),
+    authorProfileId: uuid('author_profile_id').notNull(),
+    authorSlot: smallint('author_slot').notNull(),
+    audience: text('audience', { enum: ['kids', 'adult'] }).notNull(),
+    ownershipVersion: bigint('ownership_version', { mode: 'number' }).notNull(),
+    ownershipReceiptHash: text('ownership_receipt_hash').notNull(),
+    spaceKind: text('space_kind', { enum: ['public', 'family', 'institution'] }).notNull(),
+    spaceId: uuid('space_id'),
+    hostProfileId: uuid('host_profile_id').notNull(),
+    status: text('status', {
+      enum: ['reserved', 'lobby', 'running', 'recovering', 'draining', 'closed'],
+    })
+      .notNull()
+      .default('reserved'),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    processId: uuid('process_id').notNull(),
+    leaseUntil: instant('lease_until').notNull(),
+    accessEnd: instant('access_end'),
+    rightsEpoch: bigint('rights_epoch', { mode: 'number' }).notNull(),
+    policyVersion: bigint('policy_version', { mode: 'number' }).notNull(),
+    rulesHash: text('rules_hash').notNull(),
+    kernelHash: text('kernel_hash').notNull(),
+    manifest: jsonb('manifest').$type<MultiplayerManifest>().notNull(),
+    durableTick: bigint('durable_tick', { mode: 'number' }).notNull().default(0),
+    durableCursor: bigint('durable_cursor', { mode: 'number' }).notNull().default(0),
+    checkpointCursor: bigint('checkpoint_cursor', { mode: 'number' }).notNull().default(0),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    updatedAt: instant('updated_at').notNull().defaultNow(),
+    closedAt: instant('closed_at'),
+    closeReason: text('close_reason'),
+  },
+  (t) => [
+    strictCheck('rooms_author_slot_range', sql`${t.authorSlot} between 1 and 3`),
+    strictCheck('rooms_generation_range', sql`${t.generation} between 1 and 4294967295`),
+    strictCheck(
+      'rooms_versions_range',
+      sql`${t.ownershipVersion} between 1 and 9007199254740991 and ${t.rightsEpoch} between 0 and 9007199254740991 and ${t.policyVersion} between 1 and 9007199254740991`,
+    ),
+    strictCheck(
+      'rooms_tick_cursor_range',
+      sql`${t.durableTick} between 0 and 4294967295 and ${t.durableCursor} between 0 and 4294967295 and ${t.checkpointCursor} between 0 and ${t.durableCursor}`,
+    ),
+    strictCheck('rooms_audience_allowed', sql`${t.audience} in ('kids','adult')`),
+    strictCheck(
+      'rooms_status_allowed',
+      sql`${t.status} in ('reserved','lobby','running','recovering','draining','closed')`,
+    ),
+    strictCheck(
+      'rooms_space_shape',
+      sql`(${t.spaceKind} = 'public' and ${t.spaceId} is null) or (${t.spaceKind} in ('family','institution') and ${t.spaceId} is not null)`,
+    ),
+    strictCheck('rooms_revision_length', sql`length(${t.revision}) between 1 and 160`),
+    strictCheck(
+      'rooms_hashes_shape',
+      sql`${t.rulesHash} ~ '^[a-f0-9]{64}$' and ${t.kernelHash} ~ '^[a-f0-9]{64}$' and ${t.ownershipReceiptHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    strictCheck(
+      'rooms_manifest_shape',
+      sql`jsonb_typeof(${t.manifest}) = 'object' and octet_length(${t.manifest}::text) <= 4096 and ${t.manifest}->>'rulesHash' = ${t.rulesHash} and ${t.manifest}->>'kernelHash' = ${t.kernelHash} and ${t.manifest}->>'protocolVersion' = '1'`,
+    ),
+    strictCheck(
+      'rooms_closed_shape',
+      sql`(${t.status} = 'closed' and ${t.closedAt} is not null and ${t.closeReason} ~ '^[a-z][a-z0-9.-]{0,95}$') or (${t.status} <> 'closed' and ${t.closedAt} is null and ${t.closeReason} is null)`,
+    ),
+    unique('rooms_id_generation_uq').on(t.id, t.generation),
+    unique('rooms_artifact_hashes_uq').on(t.id, t.rulesHash, t.kernelHash),
+    unique('rooms_author_slot_id_uq').on(t.authorProfileId, t.authorSlot, t.id),
+    unique('rooms_host_id_uq').on(t.hostProfileId, t.id),
+    uniqueIndex('rooms_active_author_slot_uq')
+      .on(t.authorProfileId, t.authorSlot)
+      .where(sql`${t.status} <> 'closed'`),
+    index('rooms_active_lease_idx').on(t.leaseUntil, t.id).where(sql`${t.status} <> 'closed'`),
+    index('rooms_publication_revision_idx').on(t.publicationId, t.revision),
+    index('rooms_author_history_idx').on(t.authorProfileId, t.createdAt),
+  ],
+)
+
+export const authorRoomSlots = multiplayer.table(
+  'author_room_slots',
+  {
+    profileId: uuid('profile_id').notNull(),
+    slot: smallint('slot').notNull(),
+    roomId: uuid('room_id'),
+    generation: bigint('generation', { mode: 'number' }).notNull().default(0),
+    leaseUntil: instant('lease_until'),
+  },
+  (t) => [
+    primaryKey({ columns: [t.profileId, t.slot] }),
+    strictCheck('author_room_slot_range', sql`${t.slot} between 1 and 3`),
+    strictCheck('author_room_slot_generation_range', sql`${t.generation} between 0 and 4294967295`),
+    strictCheck(
+      'author_room_slot_lease_shape',
+      sql`(${t.roomId} is null) = (${t.leaseUntil} is null)`,
+    ),
+    uniqueIndex('author_room_slot_room_uq').on(t.roomId).where(sql`${t.roomId} is not null`),
+    foreignKey({
+      name: 'author_room_slot_binding_fk',
+      columns: [t.profileId, t.slot, t.roomId],
+      foreignColumns: [rooms.authorProfileId, rooms.authorSlot, rooms.id],
+    }),
+    foreignKey({
+      name: 'author_room_slot_generation_fk',
+      columns: [t.roomId, t.generation],
+      foreignColumns: [rooms.id, rooms.generation],
+    }).onUpdate('cascade'),
+  ],
+)
+
+export const hostRoomLeases = multiplayer.table(
+  'host_room_leases',
+  {
+    hostProfileId: uuid('host_profile_id').primaryKey(),
+    roomId: uuid('room_id').notNull(),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    leaseUntil: instant('lease_until').notNull(),
+  },
+  (t) => [
+    unique('host_room_lease_room_uq').on(t.roomId),
+    strictCheck('host_room_lease_generation_range', sql`${t.generation} between 1 and 4294967295`),
+    foreignKey({
+      name: 'host_room_lease_binding_fk',
+      columns: [t.hostProfileId, t.roomId],
+      foreignColumns: [rooms.hostProfileId, rooms.id],
+    }).onUpdate('cascade'),
+    foreignKey({
+      name: 'host_room_lease_generation_fk',
+      columns: [t.roomId, t.generation],
+      foreignColumns: [rooms.id, rooms.generation],
+    }).onUpdate('cascade'),
+    index('host_room_lease_expiry_idx').on(t.leaseUntil),
+  ],
+)
+
+export const roomSeats = multiplayer.table(
+  'room_seats',
+  {
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    slot: smallint('slot').notNull(),
+    seatEpoch: bigint('seat_epoch', { mode: 'number' }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.roomId, t.slot] }),
+    unique('room_seats_epoch_uq').on(t.roomId, t.slot, t.seatEpoch),
+    strictCheck('room_seat_slot_range', sql`${t.slot} between 1 and 4`),
+    strictCheck('room_seat_epoch_range', sql`${t.seatEpoch} between 1 and 4294967295`),
+  ],
+)
+
+export const roomParticipants = multiplayer.table(
+  'room_participants',
+  {
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    profileId: uuid('profile_id').notNull(),
+    slot: smallint('slot').notNull(),
+    seatEpoch: bigint('seat_epoch', { mode: 'number' }).notNull(),
+    /** Null after definitive departure; the historical epoch must not follow a new occupant. */
+    reservedSeatEpoch: bigint('reserved_seat_epoch', { mode: 'number' }),
+    status: text('status', { enum: ['reserved', 'connected', 'reconnecting', 'left'] }).notNull(),
+    joinedAt: instant('joined_at').notNull(),
+    reconnectUntil: instant('reconnect_until'),
+    leftAt: instant('left_at'),
+  },
+  (t) => [
+    primaryKey({ columns: [t.roomId, t.profileId] }),
+    strictCheck('room_participant_slot_range', sql`${t.slot} between 1 and 4`),
+    strictCheck('room_participant_epoch_range', sql`${t.seatEpoch} between 1 and 4294967295`),
+    strictCheck(
+      'room_participant_status_allowed',
+      sql`${t.status} in ('reserved','connected','reconnecting','left')`,
+    ),
+    strictCheck(
+      'room_participant_epoch_shape',
+      sql`(${t.status} = 'left' and ${t.reservedSeatEpoch} is null and ${t.leftAt} is not null) or (${t.status} <> 'left' and ${t.reservedSeatEpoch} = ${t.seatEpoch} and ${t.leftAt} is null)`,
+    ),
+    strictCheck(
+      'room_participant_reconnect_shape',
+      sql`(${t.status} = 'reconnecting') = (${t.reconnectUntil} is not null)`,
+    ),
+    uniqueIndex('room_participant_active_slot_uq')
+      .on(t.roomId, t.slot)
+      .where(sql`${t.status} <> 'left'`),
+    foreignKey({
+      name: 'room_participant_current_seat_fk',
+      columns: [t.roomId, t.slot, t.reservedSeatEpoch],
+      foreignColumns: [roomSeats.roomId, roomSeats.slot, roomSeats.seatEpoch],
+    }),
+    index('room_participant_profile_idx').on(t.profileId, t.roomId),
+  ],
+)
+
+export const roomCommands = multiplayer.table(
+  'room_commands',
+  {
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    cursor: bigint('cursor', { mode: 'number' }).notNull(),
+    profileId: uuid('profile_id').notNull(),
+    playerSlot: smallint('player_slot').notNull(),
+    seatEpoch: bigint('seat_epoch', { mode: 'number' }).notNull(),
+    operationId: uuid('operation_id').notNull(),
+    tick: bigint('tick', { mode: 'number' }).notNull(),
+    payloadHash: text('payload_hash').notNull(),
+    privateJournalRef: text('private_journal_ref').notNull(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.roomId, t.generation, t.cursor] }),
+    unique('room_command_operation_uq').on(t.roomId, t.profileId, t.operationId),
+    strictCheck(
+      'room_command_counters_range',
+      sql`${t.generation} between 1 and 4294967295 and ${t.cursor} between 1 and 4294967295 and ${t.tick} between 0 and 4294967295`,
+    ),
+    strictCheck('room_command_hash_shape', sql`${t.payloadHash} ~ '^[a-f0-9]{64}$'`),
+    strictCheck(
+      'room_command_seat_range',
+      sql`${t.playerSlot} between 1 and 4 and ${t.seatEpoch} between 1 and 4294967295`,
+    ),
+    strictCheck('room_command_ref_length', sql`length(${t.privateJournalRef}) between 1 and 512`),
+    index('room_command_profile_idx').on(t.profileId, t.roomId),
+  ],
+)
+
+export const idempotencyKeys = multiplayer.table(
+  'idempotency_keys',
+  {
+    actorId: uuid('actor_id').notNull(),
+    operation: text('operation').notNull(),
+    keyHash: text('key_hash').notNull(),
+    payloadHash: text('payload_hash').notNull(),
+    resultRoomId: uuid('result_room_id').references(() => rooms.id),
+    status: text('status', { enum: ['pending', 'complete'] }).notNull(),
+    responseStatus: smallint('response_status'),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    expiresAt: instant('expires_at').notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.actorId, t.operation, t.keyHash] }),
+    strictCheck(
+      'idempotency_hashes_shape',
+      sql`${t.keyHash} ~ '^[a-f0-9]{64}$' and ${t.payloadHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    strictCheck('idempotency_operation_length', sql`length(${t.operation}) between 1 and 48`),
+    strictCheck(
+      'idempotency_status_shape',
+      sql`(${t.status} = 'pending' and ${t.responseStatus} is null) or (${t.status} = 'complete' and ${t.responseStatus} between 200 and 599)`,
+    ),
+    strictCheck('idempotency_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
+    index('idempotency_expiry_idx').on(t.expiresAt),
+    index('idempotency_room_idx').on(t.resultRoomId),
+  ],
+)
+
+export const roomInvitations = multiplayer.table(
+  'room_invitations',
+  {
+    id: uuid('id').primaryKey(),
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull(),
+    issuerProfileId: uuid('issuer_profile_id').notNull(),
+    recipientProfileId: uuid('recipient_profile_id'),
+    scopeKind: text('scope_kind', { enum: ['closed', 'family', 'institution'] }).notNull(),
+    scopeId: uuid('scope_id'),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    expiresAt: instant('expires_at').notNull(),
+    revokedAt: instant('revoked_at'),
+  },
+  (t) => [
+    unique('room_invitation_token_uq').on(t.tokenHash),
+    unique('room_invitation_id_room_uq').on(t.id, t.roomId),
+    strictCheck('room_invitation_hash_shape', sql`${t.tokenHash} ~ '^[a-f0-9]{64}$'`),
+    strictCheck(
+      'room_invitation_scope_shape',
+      sql`(${t.scopeKind} = 'closed' and ${t.scopeId} is null) or (${t.scopeKind} in ('family','institution') and ${t.scopeId} is not null)`,
+    ),
+    strictCheck('room_invitation_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
+    index('room_invitation_room_idx').on(t.roomId),
+    index('room_invitation_expiry_idx').on(t.expiresAt),
+    index('room_invitation_issuer_idx').on(t.issuerProfileId),
+  ],
+)
+
+export const admissionRequests = multiplayer.table(
+  'admission_requests',
+  {
+    id: uuid('id').primaryKey(),
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    profileId: uuid('profile_id').notNull(),
+    invitationId: uuid('invitation_id'),
+    status: text('status', {
+      enum: ['pending', 'approved', 'denied', 'revoked', 'expired'],
+    }).notNull(),
+    approvedByAccountId: uuid('approved_by_account_id'),
+    consentVersion: bigint('consent_version', { mode: 'number' }).notNull().default(0),
+    consentHash: text('consent_hash'),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    expiresAt: instant('expires_at').notNull(),
+    decidedAt: instant('decided_at'),
+  },
+  (t) => [
+    foreignKey({
+      name: 'admission_invitation_room_fk',
+      columns: [t.invitationId, t.roomId],
+      foreignColumns: [roomInvitations.id, roomInvitations.roomId],
+    }),
+    strictCheck(
+      'admission_status_allowed',
+      sql`${t.status} in ('pending','approved','denied','revoked','expired')`,
+    ),
+    strictCheck('admission_consent_range', sql`${t.consentVersion} between 0 and 9007199254740991`),
+    strictCheck(
+      'admission_approval_proof',
+      sql`${t.status} <> 'approved' or (${t.approvedByAccountId} is not null and ${t.consentVersion} > 0 and ${t.consentHash} ~ '^[a-f0-9]{64}$' and ${t.decidedAt} is not null)`,
+    ),
+    strictCheck('admission_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
+    uniqueIndex('admission_pending_profile_uq')
+      .on(t.roomId, t.profileId)
+      .where(sql`${t.status} = 'pending'`),
+    index('admission_profile_idx').on(t.profileId),
+    index('admission_room_idx').on(t.roomId),
+    index('admission_invitation_idx').on(t.invitationId),
+    index('admission_expiry_idx').on(t.expiresAt),
+  ],
+)
+
+export const trustedPlayLinks = multiplayer.table(
+  'trusted_play_links',
+  {
+    id: uuid('id').primaryKey(),
+    tokenHash: text('token_hash').notNull(),
+    issuerProfileId: uuid('issuer_profile_id').notNull(),
+    recipientProfileId: uuid('recipient_profile_id').notNull(),
+    roomId: uuid('room_id').references(() => rooms.id, { onDelete: 'cascade' }),
+    scopeKind: text('scope_kind', { enum: ['room', 'family', 'institution'] }).notNull(),
+    scopeId: uuid('scope_id').notNull(),
+    consentVersion: bigint('consent_version', { mode: 'number' }).notNull(),
+    consentHash: text('consent_hash').notNull(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    expiresAt: instant('expires_at').notNull(),
+    revokedAt: instant('revoked_at'),
+  },
+  (t) => [
+    unique('trusted_play_token_uq').on(t.tokenHash),
+    strictCheck(
+      'trusted_play_hashes_shape',
+      sql`${t.tokenHash} ~ '^[a-f0-9]{64}$' and ${t.consentHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    strictCheck(
+      'trusted_play_consent_range',
+      sql`${t.consentVersion} between 1 and 9007199254740991`,
+    ),
+    strictCheck(
+      'trusted_play_scope_shape',
+      sql`(${t.scopeKind} = 'room' and ${t.roomId} is not null and ${t.scopeId} = ${t.roomId}) or (${t.scopeKind} in ('family','institution') and ${t.roomId} is null)`,
+    ),
+    strictCheck(
+      'trusted_play_distinct_profiles',
+      sql`${t.issuerProfileId} <> ${t.recipientProfileId}`,
+    ),
+    strictCheck('trusted_play_expiry_order', sql`${t.expiresAt} > ${t.createdAt}`),
+    index('trusted_play_issuer_idx').on(t.issuerProfileId),
+    index('trusted_play_recipient_idx').on(t.recipientProfileId),
+    index('trusted_play_room_idx').on(t.roomId),
+    index('trusted_play_expiry_idx').on(t.expiresAt),
+  ],
+)
+
+const privateBlobColumns = () => ({
+  blobRef: text('blob_ref').notNull(),
+  blobHash: text('blob_hash').notNull(),
+  keyId: text('key_id').notNull(),
+  nonce: text('nonce').notNull(),
+  tag: text('tag').notNull(),
+  plainBytes: integer('plain_bytes').notNull(),
+  storedBytes: integer('stored_bytes').notNull(),
+})
+type BlobColumns = {
+  blobRef: AnyPgColumn
+  blobHash: AnyPgColumn
+  keyId: AnyPgColumn
+  nonce: AnyPgColumn
+  tag: AnyPgColumn
+  plainBytes: AnyPgColumn
+  storedBytes: AnyPgColumn
+}
+const privateBlobChecks = (name: string, t: BlobColumns) => [
+  strictCheck(
+    `${name}_blob_shape`,
+    sql`length(${t.blobRef}) between 1 and 512 and ${t.blobHash} ~ '^[a-f0-9]{64}$' and length(${t.keyId}) between 1 and 64 and ${t.nonce} ~ '^[a-f0-9]{24}$' and ${t.tag} ~ '^[a-f0-9]{32}$'`,
+  ),
+  strictCheck(
+    `${name}_blob_sizes`,
+    sql`${t.plainBytes} between 1 and 2097152 and ${t.storedBytes} between 1 and 2101248`,
+  ),
+]
+
+export const roomCheckpoints = multiplayer.table(
+  'room_checkpoints',
+  {
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    cursor: bigint('cursor', { mode: 'number' }).notNull(),
+    tick: bigint('tick', { mode: 'number' }).notNull(),
+    rulesHash: text('rules_hash').notNull(),
+    kernelHash: text('kernel_hash').notNull(),
+    ...privateBlobColumns(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.roomId, t.generation, t.cursor] }),
+    unique('room_checkpoint_blob_uq').on(t.blobRef),
+    foreignKey({
+      name: 'room_checkpoint_artifact_fk',
+      columns: [t.roomId, t.rulesHash, t.kernelHash],
+      foreignColumns: [rooms.id, rooms.rulesHash, rooms.kernelHash],
+    }),
+    strictCheck(
+      'room_checkpoint_counters',
+      sql`${t.generation} between 1 and 4294967295 and ${t.cursor} between 0 and 4294967295 and ${t.tick} between 0 and 4294967295`,
+    ),
+    strictCheck(
+      'room_checkpoint_hashes',
+      sql`${t.rulesHash} ~ '^[a-f0-9]{64}$' and ${t.kernelHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    ...privateBlobChecks('room_checkpoint', t),
+    index('room_checkpoint_created_idx').on(t.createdAt),
+  ],
+)
+
+export const roomInputBatches = multiplayer.table(
+  'room_input_batches',
+  {
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    firstTick: bigint('first_tick', { mode: 'number' }).notNull(),
+    lastTick: bigint('last_tick', { mode: 'number' }).notNull(),
+    firstCursor: bigint('first_cursor', { mode: 'number' }).notNull(),
+    lastCursor: bigint('last_cursor', { mode: 'number' }).notNull(),
+    ...privateBlobColumns(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.roomId, t.generation, t.firstTick, t.lastTick] }),
+    unique('room_input_blob_uq').on(t.blobRef),
+    strictCheck(
+      'room_input_tick_range',
+      sql`${t.generation} between 1 and 4294967295 and ${t.firstTick} between 0 and 4294967295 and ${t.lastTick} between ${t.firstTick} and 4294967295`,
+    ),
+    strictCheck(
+      'room_input_cursor_range',
+      sql`${t.firstCursor} between 0 and 4294967295 and ${t.lastCursor} between ${t.firstCursor} and 4294967295`,
+    ),
+    ...privateBlobChecks('room_input', t),
+    index('room_input_created_idx').on(t.createdAt),
+  ],
+)
+
+export const roomEvents = multiplayer.table(
+  'room_events',
+  {
+    id: uuid('id').primaryKey(),
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    kind: text('kind').notNull(),
+    actorProfileId: uuid('actor_profile_id'),
+    correlationId: uuid('correlation_id').notNull(),
+    privateDetailsRef: text('private_details_ref'),
+    createdAt: instant('created_at').notNull().defaultNow(),
+  },
+  (t) => [
+    strictCheck('room_event_generation_range', sql`${t.generation} between 1 and 4294967295`),
+    strictCheck('room_event_kind_shape', sql`${t.kind} ~ '^[a-z][a-z0-9.-]{0,95}$'`),
+    strictCheck(
+      'room_event_details_length',
+      sql`${t.privateDetailsRef} is null or length(${t.privateDetailsRef}) between 1 and 512`,
+    ),
+    index('room_event_room_time_idx').on(t.roomId, t.createdAt),
+    index('room_event_actor_idx').on(t.actorProfileId),
+    index('room_event_correlation_idx').on(t.correlationId),
+  ],
+)
+
+export const reports = multiplayer.table(
+  'reports',
+  {
+    id: uuid('id').primaryKey(),
+    roomId: uuid('room_id').references(() => rooms.id, { onDelete: 'set null' }),
+    reporterProfileId: uuid('reporter_profile_id'),
+    anonymizedAt: instant('anonymized_at'),
+    reason: text('reason', { enum: ['unsafe-content', 'unexpected-player', 'other'] }).notNull(),
+    status: text('status', { enum: ['open', 'closed'] }).notNull(),
+    correlationId: uuid('correlation_id').notNull(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    closedAt: instant('closed_at'),
+    closedByAccountId: uuid('closed_by_account_id'),
+  },
+  (t) => [
+    strictCheck(
+      'report_reason_allowed',
+      sql`${t.reason} in ('unsafe-content','unexpected-player','other')`,
+    ),
+    strictCheck(
+      'report_identity_shape',
+      sql`${t.reporterProfileId} is not null or ${t.anonymizedAt} is not null`,
+    ),
+    strictCheck(
+      'report_close_shape',
+      sql`(${t.status} = 'open' and ${t.closedAt} is null and ${t.closedByAccountId} is null) or (${t.status} = 'closed' and ${t.closedAt} is not null and ${t.closedByAccountId} is not null)`,
+    ),
+    index('report_open_time_idx').on(t.createdAt).where(sql`${t.status} = 'open'`),
+    index('report_room_idx').on(t.roomId),
+    index('report_reporter_idx').on(t.reporterProfileId),
+  ],
+)
+
+export const eventInbox = multiplayer.table(
+  'event_inbox',
+  {
+    eventId: uuid('event_id').primaryKey(),
+    source: text('source').notNull(),
+    aggregateId: uuid('aggregate_id').notNull(),
+    sourceVersion: bigint('source_version', { mode: 'number' }).notNull(),
+    payloadHash: text('payload_hash').notNull(),
+    receivedAt: instant('received_at').notNull().defaultNow(),
+    processedAt: instant('processed_at'),
+  },
+  (t) => [
+    strictCheck(
+      'event_inbox_version_range',
+      sql`${t.sourceVersion} between 1 and 9007199254740991`,
+    ),
+    strictCheck('event_inbox_hash_shape', sql`${t.payloadHash} ~ '^[a-f0-9]{64}$'`),
+    strictCheck('event_inbox_source_shape', sql`${t.source} ~ '^[a-z][a-z0-9.-]{0,47}$'`),
+    index('event_inbox_aggregate_idx').on(t.source, t.aggregateId, t.sourceVersion),
+    index('event_inbox_pending_idx').on(t.receivedAt).where(sql`${t.processedAt} is null`),
+  ],
+)
+
+export const outbox = multiplayer.table(
+  'outbox',
+  {
+    eventId: uuid('event_id').primaryKey(),
+    aggregateId: uuid('aggregate_id').notNull(),
+    aggregateVersion: bigint('aggregate_version', { mode: 'number' }).notNull(),
+    kind: text('kind').notNull(),
+    privatePayloadRef: text('private_payload_ref').notNull(),
+    payloadHash: text('payload_hash').notNull(),
+    createdAt: instant('created_at').notNull().defaultNow(),
+    availableAt: instant('available_at').notNull(),
+    attempts: integer('attempts').notNull().default(0),
+    leaseOwner: uuid('lease_owner'),
+    leaseUntil: instant('lease_until'),
+    deliveredAt: instant('delivered_at'),
+  },
+  (t) => [
+    strictCheck('outbox_version_range', sql`${t.aggregateVersion} between 1 and 9007199254740991`),
+    strictCheck(
+      'outbox_payload_shape',
+      sql`${t.payloadHash} ~ '^[a-f0-9]{64}$' and length(${t.privatePayloadRef}) between 1 and 512`,
+    ),
+    strictCheck('outbox_kind_shape', sql`${t.kind} ~ '^[a-z][a-z0-9.-]{0,95}$'`),
+    strictCheck('outbox_attempts_range', sql`${t.attempts} between 0 and 2147483647`),
+    strictCheck('outbox_lease_shape', sql`(${t.leaseOwner} is null) = (${t.leaseUntil} is null)`),
+    index('outbox_ready_idx').on(t.availableAt).where(sql`${t.deliveredAt} is null`),
+    index('outbox_lease_idx').on(t.leaseUntil).where(sql`${t.deliveredAt} is null`),
+    index('outbox_aggregate_idx').on(t.aggregateId, t.aggregateVersion),
+  ],
+)
+
+export const upgradeTicketUses = multiplayer.table(
+  'upgrade_ticket_uses',
+  {
+    jtiHash: text('jti_hash').primaryKey(),
+    roomId: uuid('room_id')
+      .notNull()
+      .references(() => rooms.id, { onDelete: 'cascade' }),
+    generation: bigint('generation', { mode: 'number' }).notNull(),
+    profileId: uuid('profile_id').notNull(),
+    processId: uuid('process_id').notNull(),
+    consumedAt: instant('consumed_at').notNull(),
+    expiresAt: instant('expires_at').notNull(),
+  },
+  (t) => [
+    strictCheck('upgrade_ticket_hash_shape', sql`${t.jtiHash} ~ '^[a-f0-9]{64}$'`),
+    strictCheck('upgrade_ticket_generation_range', sql`${t.generation} between 1 and 4294967295`),
+    strictCheck('upgrade_ticket_expiry_order', sql`${t.expiresAt} > ${t.consumedAt}`),
+    index('upgrade_ticket_room_idx').on(t.roomId),
+    index('upgrade_ticket_profile_idx').on(t.profileId),
+    index('upgrade_ticket_expiry_idx').on(t.expiresAt),
+  ],
+)

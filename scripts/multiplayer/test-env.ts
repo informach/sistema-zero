@@ -77,12 +77,16 @@ export function buildVerifiedChildEnvironment(env: Environment): Record<string, 
   }
 }
 
-if (import.meta.main) {
-  const separator = process.argv.indexOf('--')
-  const command = separator < 0 ? [] : process.argv.slice(separator + 1)
+export function parseTestCommand(args: readonly string[]): string[] {
+  const command = args[0] === '--' ? args.slice(1) : args.slice()
   if (command[0] !== 'bun' || command[1] !== 'test') {
     throw new Error('Use test-env.ts -- bun test <arquivos de teste>.')
   }
+  return command
+}
+
+if (import.meta.main) {
+  const command = parseTestCommand(process.argv.slice(2))
   const env = buildVerifiedChildEnvironment(process.env)
   const executable = process.execPath
   const child = Bun.spawn([executable, '--no-env-file', ...command.slice(1)], {

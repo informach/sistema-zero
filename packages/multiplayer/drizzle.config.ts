@@ -7,6 +7,9 @@ export default defineConfig({
   schema: './src/infrastructure/persistence/drizzle/schema.ts',
   out: './migrations',
   dialect: 'postgresql',
+  casing: 'snake_case',
+  schemaFilter: ['multiplayer'],
+  migrations: { table: 'multiplayer_migrations' },
   dbCredentials: { url },
   strict: true,
 })

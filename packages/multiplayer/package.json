@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "bun test",
+    "test": "bun --no-env-file ../../scripts/multiplayer/test-database.ts -- bun test packages/multiplayer/tests",
     "typecheck": "tsc --noEmit",
     "qualify": "bun --no-env-file ../../scripts/multiplayer/qualify.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "bun --no-env-file src/infrastructure/persistence/drizzle/migrate-cli.ts"
   },
   "dependencies": {
     "@colyseus/core": "0.18.30",
