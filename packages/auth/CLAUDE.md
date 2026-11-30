@@ -2,9 +2,11 @@
 
 ## Fundação familiar da fase 1 (em implementação)
 
-- Migração `0031_certain_inhumans` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.
+- Migração `0031_illegal_matthew_murdock` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.
 - `DrizzleFamilyRepository` consulta autoridade e sessão atuais; `GuardianService` exige sessão parental real e login recente nas retiradas. A ponte de proprietário legado preserva IDs sem inventar aceite ou consentimento.
 - Convites guardam somente hash; o segredo é entregue uma vez. Reemissão retira a geração anterior atomicamente. Destinatário conhecido e versão da relação são fixados na emissão; uma retirada invalida convites anteriores, inclusive outro que ainda não foi aceito. Aceite e auditoria são atômicos.
+- `0032_mighty_plazm` integra a retirada aos aparelhos, códigos e sessões. A ativação fixa `activeGrantId` antes do refresh; código tem `revokedAt` separado. Troca de autorizador ou expiração aposenta a credencial antiga (`tokenHash=null`, `retiredAt`) e cria outro ID, preservando grants encerrados e o índice existente. Escritores e retirada compartilham a cerca da conta antes dos locks de aparelho.
+- A migration31 anterior era inédita e não aplicada, comprovado por consulta readonly em staging/produção. Foi regenerada pelo script oficial sem índice em tabela ativa; não houve edição manual de SQL nem waiver do guard `check:migrations`. Evidência em `docs/implantacao/fase-1/migration-preflight.json`.
 - Os módulos HTTP novos ainda não são registrados na aplicação pública neste recorte. Integração dos leitores/dispositivos, exclusão sem cascata dos filhos, admissão e interface permanecem na tarefa P1-02. Este componente não conclui a fase.
 - `tests/db/family-identity.test.ts` usa DB aleatório próprio e migrações reais; `FAMILY_IDENTITY_TEST_REQUIRED=1` torna a prova obrigatória na CI SQL. Nunca usar URL de produção.
 

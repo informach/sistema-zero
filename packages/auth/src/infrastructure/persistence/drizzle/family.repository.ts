@@ -21,6 +21,7 @@ import type {
 } from '../../../domain/ports/family-repository.port'
 import type { Database } from './db'
 import { attachLegacyProfileGuardian, ensureLegacyOwnerFamily } from './family-bootstrap'
+import { revokeGuardianStudyAccess } from './family-study-revocation'
 import {
   auditLogs,
   familyAccounts,
@@ -352,6 +353,7 @@ export class DrizzleFamilyRepository implements FamilyRepository {
             eq(profileGuardians.authorizationVersion, input.expectedVersion),
           ),
         )
+      await revokeGuardianStudyAccess(tx, input.guardianUserId, input.profileId, input.now)
       await tx.insert(auditLogs).values({
         id: this.newId(),
         actorId: input.actorUserId,

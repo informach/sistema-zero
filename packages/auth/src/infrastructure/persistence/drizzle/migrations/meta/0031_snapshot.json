@@ -1,5 +1,5 @@
 {
-  "id": "e1372105-666d-4a99-b68f-4abf502e025a",
+  "id": "a6bb65e2-96ee-4d82-836b-d37fb0e45f32",
   "prevId": "f5d0e4e9-66d5-40f6-9ac1-6dbf155a9d50",
   "version": "7",
   "dialect": "postgresql",
@@ -2746,27 +2746,6 @@
         }
       },
       "indexes": {
-        "profiles_family_idx": {
-          "name": "profiles_family_idx",
-          "columns": [
-            {
-              "expression": "family_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "profiles_account_idx": {
           "name": "profiles_account_idx",
           "columns": [

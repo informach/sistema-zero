@@ -7,7 +7,10 @@ import type {
   StudyGrant,
   StudyPurgeResult,
 } from '../../../domain/ports/study-access-repository.port'
-import { DeviceOtherFamilyError } from '../../../domain/study-access/errors'
+import {
+  DeviceOtherFamilyError,
+  StudyAccessRequiredError,
+} from '../../../domain/study-access/errors'
 import {
   STUDY_ATTEMPT_LIMIT,
   STUDY_ATTEMPT_WINDOW_MS,
@@ -15,6 +18,7 @@ import {
   studyAccessExpiresAt,
 } from '../../../domain/study-access/policy'
 import type { Database } from './db'
+import { readGuardian } from './family.repository'
 import {
   profiles,
   refreshTokenFamilies,
@@ -28,6 +32,7 @@ import {
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 export interface StudyAccessRepositoryOptions {
+  clock?: () => Date
   /** Linhas por DELETE da purga (bounded sob o `statement_timeout`). */
   purgeBatchSize?: number
   /** Teto de lotes por tabela em UM ciclo; o resto fica para o ciclo seguinte. */
@@ -40,6 +45,7 @@ export interface StudyAccessRepositoryOptions {
  * concorrente com uma troca de irmão vira deadlock.
  */
 export class DrizzleStudyAccessRepository implements StudyAccessRepository {
+  private readonly clock: () => Date
   private readonly purgeBatchSize: number
   private readonly purgeMaxBatches: number
 
@@ -47,12 +53,18 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     private readonly db: Database,
     options: StudyAccessRepositoryOptions = {},
   ) {
+    this.clock = options.clock ?? (() => new Date())
     this.purgeBatchSize = options.purgeBatchSize ?? 5_000
     this.purgeMaxBatches = options.purgeMaxBatches ?? 20
   }
 
   async createCode(input: StudyCodeInput): Promise<void> {
-    await this.db.insert(studyCodes).values(input)
+    await this.db.transaction(async (tx) => {
+      await lockProfileAccount(tx, input.accountUserId)
+      if (!(await activeProfile(tx, input.accountUserId, input.profileId, this.clock())))
+        throw new StudyAccessRequiredError()
+      await tx.insert(studyCodes).values(input)
+    })
   }
 
   async redeemCode(input: {
@@ -61,16 +73,29 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     expectedProfileId?: string
     now: Date
   }): Promise<StudyGrant | null> {
+    const [hint] = await this.db
+      .select({ accountUserId: studyCodes.accountUserId })
+      .from(studyCodes)
+      .where(eq(studyCodes.codeHash, input.codeHash))
+      .limit(1)
+    if (!hint) return null
     return this.db.transaction(async (tx) => {
+      await lockProfileAccount(tx, hint.accountUserId)
       const [code] = await tx
         .select()
         .from(studyCodes)
-        .where(and(eq(studyCodes.codeHash, input.codeHash), gt(studyCodes.expiresAt, input.now)))
+        .where(
+          and(
+            eq(studyCodes.codeHash, input.codeHash),
+            gt(studyCodes.expiresAt, input.now),
+            isNull(studyCodes.revokedAt),
+          ),
+        )
         .for('update')
         .limit(1)
       if (!code || (input.expectedProfileId && code.profileId !== input.expectedProfileId))
         return null
-      if (!(await activeProfile(tx, code.accountUserId, code.profileId))) return null
+      if (!(await activeProfile(tx, code.accountUserId, code.profileId, input.now))) return null
       if (code.consumedAt) {
         // Só o MESMO navegador recupera uma resposta perdida. Outro não reutiliza o código.
         const [existing] = await tx
@@ -124,7 +149,8 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     now: Date
   }): Promise<StudyGrant | null> {
     return this.db.transaction(async (tx) => {
-      if (!(await activeProfile(tx, input.accountUserId, input.profileId))) return null
+      await lockProfileAccount(tx, input.accountUserId)
+      if (!(await activeProfile(tx, input.accountUserId, input.profileId, input.now))) return null
       const device = await prepareDevice(tx, input.deviceHash, input.accountUserId, input.now)
       if (!device) return null
       return saveGrant(tx, { ...input, deviceId: device.id })
@@ -171,14 +197,26 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     sessionId: string,
     now: Date,
   ): Promise<StudyGrant | null> {
+    const [hint] = await this.db
+      .select({ accountUserId: studyDevices.accountUserId })
+      .from(studyDevices)
+      .where(eq(studyDevices.tokenHash, deviceHash))
+      .limit(1)
+    if (!hint) return null
     return this.db.transaction(async (tx) => {
+      await lockProfileAccount(tx, hint.accountUserId)
       const [device] = await tx
         .select()
         .from(studyDevices)
         .where(and(eq(studyDevices.tokenHash, deviceHash), gt(studyDevices.expiresAt, now)))
         .for('update')
         .limit(1)
-      if (!device || !(await activeProfile(tx, device.accountUserId, profileId))) return null
+      if (
+        !device ||
+        device.accountUserId !== hint.accountUserId ||
+        !(await activeProfile(tx, device.accountUserId, profileId, now))
+      )
+        return null
       const [grant] = await tx
         .select()
         .from(studyGrants)
@@ -196,7 +234,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
       if (device.activeSessionId) await revokeFamily(tx, device.activeSessionId, now)
       await tx
         .update(studyDevices)
-        .set({ activeSessionId: sessionId })
+        .set({ activeSessionId: sessionId, activeGrantId: grant.id })
         .where(eq(studyDevices.id, device.id))
       await tx.update(studyGrants).set({ lastUsedAt: now }).where(eq(studyGrants.id, grant.id))
       return { ...grant, lastUsedAt: now }
@@ -215,7 +253,7 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
       if (device.activeSessionId) await revokeFamily(tx, device.activeSessionId, now)
       await tx
         .update(studyDevices)
-        .set({ activeSessionId: null })
+        .set({ activeSessionId: null, activeGrantId: null })
         .where(eq(studyDevices.id, device.id))
     })
   }
@@ -350,7 +388,11 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
     )
       return false
     const [grant] = await this.db
-      .select({ id: studyGrants.id })
+      .select({
+        id: studyGrants.id,
+        accountUserId: profiles.accountUserId,
+        custodyKind: profiles.custodyKind,
+      })
       .from(studyGrants)
       .innerJoin(studyDevices, eq(studyDevices.id, studyGrants.deviceId))
       .innerJoin(profiles, eq(profiles.id, studyGrants.profileId))
@@ -359,19 +401,19 @@ export class DrizzleStudyAccessRepository implements StudyAccessRepository {
           eq(studyGrants.id, claim.grantId),
           eq(studyGrants.profileId, profileId),
           eq(studyGrants.accountUserId, accountUserId),
-          eq(profiles.accountUserId, accountUserId),
           eq(profiles.status, 'active'),
           eq(profiles.admissionState, 'ready'),
           eq(studyDevices.id, claim.deviceId),
           eq(studyDevices.accountUserId, accountUserId),
           eq(studyDevices.activeSessionId, claim.sessionId),
+          or(isNull(studyDevices.activeGrantId), eq(studyDevices.activeGrantId, claim.grantId)),
           gt(studyDevices.expiresAt, now),
           isNull(studyGrants.revokedAt),
           gt(studyGrants.expiresAt, now),
         ),
       )
       .limit(1)
-    return Boolean(grant)
+    return grant ? profileDelegationValid(this.db, accountUserId, profileId, grant, now) : false
   }
 
   async takeAttempt(keyHash: string, now: Date): Promise<boolean> {
@@ -478,22 +520,42 @@ async function activeProfile(
   tx: Transaction,
   accountUserId: string,
   profileId: string,
+  now: Date,
 ): Promise<boolean> {
   const [profile] = await tx
-    .select({ id: profiles.id })
+    .select({ accountUserId: profiles.accountUserId, custodyKind: profiles.custodyKind })
     .from(profiles)
-    .innerJoin(users, eq(users.id, profiles.accountUserId))
+    .innerJoin(users, eq(users.id, accountUserId))
     .where(
       and(
         eq(profiles.id, profileId),
-        eq(profiles.accountUserId, accountUserId),
         eq(profiles.status, 'active'),
         eq(profiles.admissionState, 'ready'),
         eq(users.status, 'active'),
       ),
     )
     .limit(1)
-  return Boolean(profile)
+  return profile ? profileDelegationValid(tx, accountUserId, profileId, profile, now) : false
+}
+
+async function lockProfileAccount(tx: Transaction, userId: string): Promise<void> {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${userId}`}, 0))`)
+}
+
+/** Legado só antes da custódia explícita. Depois dela, propriedade antiga nunca substitui guarda. */
+async function profileDelegationValid(
+  db: Pick<Database, 'select'>,
+  accountUserId: string,
+  profileId: string,
+  profile: Pick<typeof profiles.$inferSelect, 'accountUserId' | 'custodyKind'>,
+  now: Date,
+): Promise<boolean> {
+  if (profile.custodyKind === null) return profile.accountUserId === accountUserId
+  if (profile.custodyKind !== 'family_account' && profile.custodyKind !== 'recovery_pending')
+    return false
+  return (
+    (await readGuardian(db, accountUserId, profileId, 'organize_activities', now, true)) !== null
+  )
 }
 
 /** Uma autorização da família DONA do navegador ainda serve para entrar? */
@@ -503,8 +565,12 @@ async function familyHasLiveGrant(
   accountUserId: string,
   now: Date,
 ): Promise<boolean> {
-  const [grant] = await tx
-    .select({ id: studyGrants.id })
+  const grants = await tx
+    .select({
+      profileId: profiles.id,
+      accountUserId: profiles.accountUserId,
+      custodyKind: profiles.custodyKind,
+    })
     .from(studyGrants)
     .innerJoin(profiles, eq(profiles.id, studyGrants.profileId))
     .innerJoin(users, eq(users.id, studyGrants.accountUserId))
@@ -519,8 +585,9 @@ async function familyHasLiveGrant(
         eq(users.status, 'active'),
       ),
     )
-    .limit(1)
-  return Boolean(grant)
+  for (const grant of grants)
+    if (await profileDelegationValid(tx, accountUserId, grant.profileId, grant, now)) return true
+  return false
 }
 
 async function prepareDevice(tx: Transaction, tokenHash: string, accountUserId: string, now: Date) {
@@ -559,13 +626,29 @@ async function prepareDevice(tx: Transaction, tokenHash: string, accountUserId: 
       .update(studyGrants)
       .set({ revokedAt: now })
       .where(and(eq(studyGrants.deviceId, device.id), isNull(studyGrants.revokedAt)))
+    // Transferência/expiração inicia uma nova credencial persistida. O cookie pode
+    // continuar no navegador, mas as referências anteriores nunca são reabertas.
+    await tx
+      .update(studyDevices)
+      .set({ tokenHash: null, retiredAt: now, activeSessionId: null, activeGrantId: null })
+      .where(eq(studyDevices.id, device.id))
+    const [replacement] = await tx
+      .insert(studyDevices)
+      .values({
+        id: randomUUID(),
+        accountUserId,
+        tokenHash,
+        expiresAt: new Date(now.getTime() + STUDY_DEVICE_TTL_MS),
+      })
+      .returning()
+    if (!replacement) throw new Error('Nova credencial do aparelho não foi persistida.')
+    return replacement
   }
   const [prepared] = await tx
     .update(studyDevices)
     .set({
       accountUserId,
       expiresAt: new Date(now.getTime() + STUDY_DEVICE_TTL_MS),
-      ...(reset ? { activeSessionId: null } : {}),
     })
     .where(eq(studyDevices.id, device.id))
     .returning()
@@ -625,19 +708,30 @@ async function endSessionOfGrant(
   now: Date,
 ): Promise<void> {
   const [device] = await tx
-    .select({ activeSessionId: studyDevices.activeSessionId })
+    .select({
+      activeSessionId: studyDevices.activeSessionId,
+      activeGrantId: studyDevices.activeGrantId,
+    })
     .from(studyDevices)
     .where(eq(studyDevices.id, deviceId))
     .limit(1)
   if (!device?.activeSessionId) return
-  const [family] = await tx
-    .select({ context: refreshTokenFamilies.kidsContext })
-    .from(refreshTokenFamilies)
-    .where(eq(refreshTokenFamilies.id, device.activeSessionId))
-    .limit(1)
-  if (family?.context?.kind !== 'student' || family.context.grantId !== grantId) return
+  if (device.activeGrantId !== null) {
+    if (device.activeGrantId !== grantId) return
+  } else {
+    // Sessão produtiva anterior à expansão: só a referência persistida comprova a origem.
+    const [family] = await tx
+      .select({ context: refreshTokenFamilies.kidsContext })
+      .from(refreshTokenFamilies)
+      .where(eq(refreshTokenFamilies.id, device.activeSessionId))
+      .limit(1)
+    if (family?.context?.kind !== 'student' || family.context.grantId !== grantId) return
+  }
   await revokeFamily(tx, device.activeSessionId, now)
-  await tx.update(studyDevices).set({ activeSessionId: null }).where(eq(studyDevices.id, deviceId))
+  await tx
+    .update(studyDevices)
+    .set({ activeSessionId: null, activeGrantId: null })
+    .where(eq(studyDevices.id, deviceId))
 }
 
 async function revokeFamily(tx: Transaction, familyId: string, now: Date): Promise<void> {

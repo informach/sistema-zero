@@ -159,7 +159,6 @@ CREATE INDEX "profile_consent_decisions_scope_idx" ON "auth"."profile_consent_de
 CREATE INDEX "profile_guardians_user_idx" ON "auth"."profile_guardians" USING btree ("user_id","profile_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "profile_guardians_principal_uq" ON "auth"."profile_guardians" USING btree ("profile_id") WHERE "auth"."profile_guardians"."role" = 'principal' and "auth"."profile_guardians"."state" = 'active';--> statement-breakpoint
 ALTER TABLE "auth"."profiles" ADD CONSTRAINT "profiles_family_id_family_accounts_id_fk" FOREIGN KEY ("family_id") REFERENCES "auth"."family_accounts"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
-CREATE INDEX "profiles_family_idx" ON "auth"."profiles" USING btree ("family_id","status");--> statement-breakpoint
 ALTER TABLE "auth"."profiles" ADD CONSTRAINT "profiles_custody_expand_ck" CHECK (
       ("auth"."profiles"."custody_kind" is null and "auth"."profiles"."family_id" is null and "auth"."profiles"."custody_institution_id" is null and "auth"."profiles"."custody_registration_id" is null and "auth"."profiles"."recovery_case_id" is null)
       or ("auth"."profiles"."custody_kind" is not null and (

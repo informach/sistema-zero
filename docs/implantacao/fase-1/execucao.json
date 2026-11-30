@@ -82,10 +82,10 @@
           "kind": "postgresql_focused_integration",
           "command": "bun test tests/db/family-identity.test.ts",
           "cwd": "packages/auth",
-          "passed": 27,
+          "passed": 35,
           "failed": 0,
-          "assertions": 106,
-          "scope": "Persistência, ponte de proprietários legados, permissões, sessão parental atual, revogação e convites de uso único; concorrência e rollback de auditoria."
+          "assertions": 154,
+          "scope": "Persistência, ponte legada, permissões, convites, sessões delegadas e retirada terminal de códigos/aparelhos; concorrência, emissão tardia, troca de autorizador e rollback atômico."
         },
         {
           "kind": "independent_invitation_review",
@@ -108,11 +108,35 @@
           "sha": "54eb72caab54ef958fb582131489208d0cec7eb4",
           "result": "success",
           "scope": "Grupo Auth/Institutions/Hub aprovado; interfaces ainda em execução na consulta."
+        },
+        {
+          "kind": "legacy_study_regression",
+          "command": "bun test tests/db/study-access.test.ts",
+          "cwd": "packages/auth",
+          "passed": 28,
+          "failed": 0,
+          "assertions": 150
+        },
+        {
+          "kind": "migration_safety",
+          "command": "bun test tests/unit/migration-safety.test.ts && bun run check:migrations",
+          "cwd": "packages/auth",
+          "passed": 3,
+          "failed": 0,
+          "assertions": 3,
+          "preflight": "docs/implantacao/fase-1/migration-preflight.json"
+        },
+        {
+          "kind": "independent_study_review",
+          "findings": 2,
+          "corrected": 2,
+          "red": "Troca de autorizador preservava grant antigo; refresh persistido tardiamente revalidava sessão retirada.",
+          "green": "Nova credencial preserva histórico encerrado; referência da ativação permite fechar a janela antes do refresh."
         }
       ],
       "limitations": [
         "Persistência e casos de uso aditivos; novas rotas ainda não registradas na aplicação pública.",
-        "Integração dos leitores e dispositivos, exclusão adulta sem apagar perfis, admissão por todas as fontes, aferição, consentimentos, backfill operacional e interface de responsáveis ainda em construção.",
+        "Leitores/reportes, seleção de perfil e financiamento por fontes positivas, exclusão adulta sem apagar perfis, admissão completa, aferição, consentimentos, backfill operacional e interface ainda em construção.",
         "Entrega do segredo uma vez e reemissão implementadas no caso de uso; fluxo visual de convite ainda pendente."
       ]
     },

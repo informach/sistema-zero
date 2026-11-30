@@ -1,0 +1,55 @@
+{
+  "staging": {
+    "environment": "staging",
+    "observedAt": "2026-11-30T01:56:55.313Z",
+    "readonly": true,
+    "result": {
+      "migrations": [
+        {
+          "hash": "8968521d75df11e670a0b1b7eb124902f70c279b8da994c7620d670db5e5f60e",
+          "created_at": "1795979123175"
+        },
+        {
+          "hash": "52c6e1708000b039de80f7439fb1741f834057eaa66d25e5513c083abf0a7659",
+          "created_at": "1795979112163"
+        },
+        {
+          "hash": "57175870444eb8f501f3394c19062fa9d6aeea11f0f043bb1dee403f68a9c662",
+          "created_at": "1795914994447"
+        }
+      ],
+      "familyTable": [
+        {
+          "name": null
+        }
+      ]
+    }
+  },
+  "production": {
+    "environment": "production",
+    "observedAt": "2026-11-30T01:57:03.682Z",
+    "readonly": true,
+    "result": {
+      "migrations": [
+        {
+          "hash": "c102982fcbe74e3ef3408be542d874e4d9b6bf21ae872dfb7855d956e98efef2",
+          "created_at": "1795110530436"
+        },
+        {
+          "hash": "cb64b9ac38e0c9d31ce305ec66353e99ca2e4661ba41c5ea27e09e467a60473a",
+          "created_at": "1794744947311"
+        },
+        {
+          "hash": "44e758705eb38f98a54ebc9e3d67bc04b2adf020d470435f312eb33648c824d3",
+          "created_at": "1792493442644"
+        }
+      ],
+      "familyTable": [
+        {
+          "name": null
+        }
+      ]
+    }
+  },
+  "scope": "Consulta readonly de journal e existência de tabela. Regeneração oficial apenas de migrations de P1 comprovadamente não aplicadas; nenhum histórico aplicado foi editado."
+}

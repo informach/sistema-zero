@@ -302,7 +302,6 @@ export const profiles = auth.table(
       ))
     `,
     ),
-    index('profiles_family_idx').on(t.familyId, t.status),
     index('profiles_account_idx').on(t.accountUserId, t.sortOrder),
     index('profiles_name_trgm_idx').using('gin', t.name.op('gin_trgm_ops')),
   ],
@@ -443,13 +442,20 @@ export const studyDevices = auth.table(
     accountUserId: uuid('account_user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
-    tokenHash: text('token_hash').notNull(),
+    tokenHash: text('token_hash'),
+    retiredAt: timestamp('retired_at', { withTimezone: true }),
     activeSessionId: uuid('active_session_id'),
+    /** A ativação existe antes da persistência do refresh; não depender dessa linha para retirar acesso. */
+    activeGrantId: uuid('active_grant_id'),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex('study_devices_token_uq').on(t.tokenHash),
+    check(
+      'study_devices_credential_ck',
+      sql`(${t.tokenHash} is not null and ${t.retiredAt} is null) or (${t.tokenHash} is null and ${t.retiredAt} is not null and ${t.activeSessionId} is null and ${t.activeGrantId} is null)`,
+    ),
     index('study_devices_account_idx').on(t.accountUserId),
     index('study_devices_expires_idx').on(t.expiresAt),
   ],
@@ -495,6 +501,7 @@ export const studyCodes = auth.table(
     durationDays: integer('duration_days').notNull(),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     consumedAt: timestamp('consumed_at', { withTimezone: true }),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
     consumedDeviceId: uuid('consumed_device_id'),
     grantId: uuid('grant_id'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

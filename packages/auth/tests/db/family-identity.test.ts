@@ -1,7 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
-import { FamilyAccountSchema, type VerifiedActor } from '@sistemazero/core/family-identity'
+import {
+  FamilyAccountSchema,
+  type ProfileGuardianPermission,
+  type VerifiedActor,
+} from '@sistemazero/core/family-identity'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS } from '@sistemazero/core/security'
@@ -31,8 +35,11 @@ import {
   profileGuardians,
   profiles,
   refreshTokenFamilies,
+  studyCodes,
+  studyGrants,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleStudyAccessRepository } from '../../src/infrastructure/persistence/drizzle/study-access.repository'
 import { DrizzleUserRepository } from '../../src/infrastructure/persistence/drizzle/user.repository'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { guardiansRoutes } from '../../src/interfaces/http/routes/guardians.routes'
@@ -156,7 +163,7 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
 
   async function companion(
     profileId: string,
-    permissions: ('read_progress' | 'manage_consents')[] = ['read_progress'],
+    permissions: ProfileGuardianPermission[] = ['read_progress'],
   ) {
     const userId = await newUser()
     const [principal] = await current()
@@ -631,6 +638,396 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(currentGuardian !== null).toBe(accepted.status === 'fulfilled')
   })
 
+  async function openStudySession(
+    accountUserId: string,
+    profileId: string,
+    deviceHash = randomUUID().replaceAll('-', '').padEnd(64, '0'),
+  ) {
+    const studies = new DrizzleStudyAccessRepository(current().db)
+    const grant = await studies.createGrant({
+      accountUserId,
+      profileId,
+      deviceHash,
+      label: 'Tablet de teste',
+      expiresAt: new Date(now.getTime() + 86_400_000),
+      now,
+    })
+    expect(grant).not.toBeNull()
+    if (!grant) throw new Error('Autorização do aparelho deveria existir.')
+    const sessionId = randomUUID()
+    const claim = {
+      kind: 'student',
+      sessionId,
+      deviceId: grant.deviceId,
+      grantId: grant.id,
+    } as const
+    // Ordem real do caso de uso: ativar primeiro; persistir a família ao emitir tokens depois.
+    expect(await studies.activate(deviceHash, profileId, sessionId, now)).not.toBeNull()
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId: accountUserId,
+        kidsContext: claim,
+        expiresAt: new Date(now.getTime() + 3_600_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    return { studies, grant, claim, deviceHash }
+  }
+
+  test('retirada corta sessão infantil delegada já aberta e preserva a criança', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['read_progress', 'organize_activities'])
+    const opened = await openStudySession(delegate.userId, home.profileId)
+    expect(
+      await opened.studies.validateSession(opened.claim, delegate.userId, home.profileId, now),
+    ).toBe(true)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    expect(
+      await opened.studies.validateSession(opened.claim, delegate.userId, home.profileId, now),
+    ).toBe(false)
+    expect(
+      await opened.studies.activate(opened.deviceHash, home.profileId, randomUUID(), now),
+    ).toBeNull()
+    expect(
+      await current().db.select().from(profiles).where(eq(profiles.id, home.profileId)),
+    ).toHaveLength(1)
+    const next = await household()
+    expect(
+      await opened.studies.createGrant({
+        accountUserId: next.principalId,
+        profileId: next.profileId,
+        deviceHash: opened.deviceHash,
+        label: 'Novo responsável',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).not.toBeNull()
+  })
+
+  test('ponte legada mantém sessão válida; guarda explícita não admite fallback pelo antigo proprietário', async () => {
+    const principalId = await newUser()
+    const profileId = await legacyProfile(principalId)
+    const opened = await openStudySession(principalId, profileId)
+    expect(await opened.studies.validateSession(opened.claim, principalId, profileId, now)).toBe(
+      true,
+    )
+    await repository.preserveLegacyOwner(principalId, profileId, now)
+    expect(await opened.studies.validateSession(opened.claim, principalId, profileId, now)).toBe(
+      true,
+    )
+    await current()
+      .db.update(profileGuardians)
+      .set({ state: 'revoked', endsAt: now, authorizationVersion: 2 })
+      .where(
+        and(eq(profileGuardians.profileId, profileId), eq(profileGuardians.userId, principalId)),
+      )
+    expect(await opened.studies.validateSession(opened.claim, principalId, profileId, now)).toBe(
+      false,
+    )
+  })
+
+  test('acompanhar progresso sozinho não concede autorização de aparelho', async () => {
+    const home = await household()
+    const reader = await companion(home.profileId, ['read_progress'])
+    const studies = new DrizzleStudyAccessRepository(current().db)
+    expect(
+      await studies.createGrant({
+        accountUserId: reader.userId,
+        profileId: home.profileId,
+        deviceHash: randomUUID(),
+        label: 'Sem permissão',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).toBeNull()
+  })
+
+  test('novo convite não reativa código nem sessão infantil retirados anteriormente', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const opened = await openStudySession(delegate.userId, home.profileId)
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => now })
+    const codeHash = randomUUID()
+    await studies.createCode({
+      id: randomUUID(),
+      accountUserId: delegate.userId,
+      profileId: home.profileId,
+      codeHash,
+      durationDays: 30,
+      label: 'Código anterior',
+      expiresAt: new Date(now.getTime() + 600_000),
+    })
+    const consumedHash = randomUUID()
+    await studies.createCode({
+      id: randomUUID(),
+      accountUserId: delegate.userId,
+      profileId: home.profileId,
+      codeHash: consumedHash,
+      durationDays: 30,
+      label: 'Código já usado',
+      expiresAt: new Date(now.getTime() + 600_000),
+    })
+    expect(
+      await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
+    ).not.toBeNull()
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, delegate.userId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const service = invitationService()
+    const issued = await service.issue(
+      actor(home.principalId),
+      {
+        profileId: home.profileId,
+        recipientEmail: recipient.email,
+        permissions: ['organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!issued.delivery) throw new Error('Segredo novo ausente.')
+    await service.accept(actor(delegate.userId), issued.delivery.token, randomUUID(), true)
+    expect(await studies.validateSession(opened.claim, delegate.userId, home.profileId, now)).toBe(
+      false,
+    )
+    expect(
+      await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
+    ).toBeNull()
+    const [cancelled] = await current()
+      .db.select()
+      .from(studyCodes)
+      .where(eq(studyCodes.codeHash, codeHash))
+    expect(cancelled?.consumedAt).toBeNull()
+    expect(cancelled?.revokedAt).not.toBeNull()
+    expect(await studies.redeemCode({ codeHash, deviceHash: randomUUID(), now })).toBeNull()
+    expect(
+      await studies.createGrant({
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        deviceHash: opened.deviceHash,
+        label: 'Nova autorização explícita',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).not.toBeNull()
+    expect(await studies.validateSession(opened.claim, delegate.userId, home.profileId, now)).toBe(
+      false,
+    )
+    expect(
+      await studies.redeemCode({ codeHash: consumedHash, deviceHash: opened.deviceHash, now }),
+    ).toBeNull()
+  })
+
+  test('emissão de código/aparelho concorrente à retirada não deixa credencial ativa', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => now })
+    const codeHash = randomUUID()
+    const results = await Promise.allSettled([
+      studies.createGrant({
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        deviceHash: randomUUID(),
+        label: 'Em concorrência',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+      studies.createCode({
+        id: randomUUID(),
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        codeHash,
+        label: 'Em concorrência',
+        durationDays: 30,
+        expiresAt: new Date(now.getTime() + 600_000),
+      }),
+      repository.revokeCompanion({
+        actorUserId: home.principalId,
+        profileId: home.profileId,
+        guardianUserId: delegate.userId,
+        expectedVersion: 1,
+        requestId: randomUUID(),
+        now,
+      }),
+    ])
+    expect(results[2]?.status).toBe('fulfilled')
+    const grants = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(
+        and(
+          eq(studyGrants.accountUserId, delegate.userId),
+          eq(studyGrants.profileId, home.profileId),
+        ),
+      )
+    expect(grants.every((grant) => grant.revokedAt !== null)).toBe(true)
+    const codes = await current()
+      .db.select()
+      .from(studyCodes)
+      .where(eq(studyCodes.codeHash, codeHash))
+    expect(codes.every((code) => code.revokedAt !== null)).toBe(true)
+  })
+
+  async function restoreOrganizer(principalId: string, profileId: string, userId: string) {
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, userId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const service = invitationService()
+    const invitation = await service.issue(
+      actor(principalId),
+      {
+        profileId,
+        recipientEmail: recipient.email,
+        permissions: ['organize_activities'],
+        requestId: randomUUID(),
+        replaces: null,
+      },
+      true,
+    )
+    if (!invitation.delivery) throw new Error('Segredo do novo convite ausente.')
+    return service.accept(actor(userId), invitation.delivery.token, randomUUID(), true)
+  }
+
+  test('mesmo perfil e aparelho recebem nova autorização quando muda o responsável', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const old = await openStudySession(delegate.userId, home.profileId)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    const replacement = await old.studies.createGrant({
+      accountUserId: home.principalId,
+      profileId: home.profileId,
+      deviceHash: old.deviceHash,
+      label: 'Mesmo aparelho',
+      expiresAt: new Date(now.getTime() + 86_400_000),
+      now,
+    })
+    expect(replacement?.accountUserId).toBe(home.principalId)
+    expect(replacement?.id).not.toBe(old.grant.id)
+    const [previous] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, old.grant.id))
+    expect(previous?.revokedAt).not.toBeNull()
+    const currentSession = await openStudySession(home.principalId, home.profileId, old.deviceHash)
+    expect(
+      await currentSession.studies.validateSession(
+        currentSession.claim,
+        home.principalId,
+        home.profileId,
+        now,
+      ),
+    ).toBe(true)
+    expect(await old.studies.validateSession(old.claim, delegate.userId, home.profileId, now)).toBe(
+      false,
+    )
+  })
+
+  test('emissão tardia de refresh depois da retirada não ressuscita sessão na reautorização', async () => {
+    const home = await household()
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    const studies = new DrizzleStudyAccessRepository(current().db, { clock: () => now })
+    const deviceHash = randomUUID()
+    const grant = await studies.createGrant({
+      accountUserId: delegate.userId,
+      profileId: home.profileId,
+      deviceHash,
+      label: 'Em emissão',
+      expiresAt: new Date(now.getTime() + 86_400_000),
+      now,
+    })
+    if (!grant) throw new Error('Grant inicial ausente.')
+    const sessionId = randomUUID()
+    const claim = {
+      kind: 'student',
+      sessionId,
+      deviceId: grant.deviceId,
+      grantId: grant.id,
+    } as const
+    expect(await studies.activate(deviceHash, home.profileId, sessionId, now)).not.toBeNull()
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    await current()
+      .db.insert(refreshTokenFamilies)
+      .values({
+        id: sessionId,
+        userId: delegate.userId,
+        kidsContext: claim,
+        expiresAt: new Date(now.getTime() + 3_600_000),
+        createdAt: now,
+        updatedAt: now,
+      })
+    await restoreOrganizer(home.principalId, home.profileId, delegate.userId)
+    expect(
+      await studies.createGrant({
+        accountUserId: delegate.userId,
+        profileId: home.profileId,
+        deviceHash,
+        label: 'Novo aceite',
+        expiresAt: new Date(now.getTime() + 86_400_000),
+        now,
+      }),
+    ).not.toBeNull()
+    expect(await studies.validateSession(claim, delegate.userId, home.profileId, now)).toBe(false)
+  })
+
+  test('retirada de um perfil preserva a sessão atual do outro perfil no mesmo aparelho', async () => {
+    const home = await household()
+    const siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const delegate = await companion(home.profileId, ['organize_activities'])
+    await restoreOrganizer(home.principalId, siblingId, delegate.userId)
+    const first = await openStudySession(delegate.userId, home.profileId)
+    const sibling = await openStudySession(delegate.userId, siblingId, first.deviceHash)
+    await repository.revokeCompanion({
+      actorUserId: home.principalId,
+      profileId: home.profileId,
+      guardianUserId: delegate.userId,
+      expectedVersion: 1,
+      requestId: randomUUID(),
+      now,
+    })
+    expect(
+      await sibling.studies.validateSession(sibling.claim, delegate.userId, siblingId, now),
+    ).toBe(true)
+    expect(
+      await first.studies.validateSession(first.claim, delegate.userId, home.profileId, now),
+    ).toBe(false)
+  })
+
   test('criação repetida usa a mesma família e não cria guarda por consequência financeira', async () => {
     const userId = await newUser()
     const familyId = randomUUID()
@@ -955,7 +1352,8 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
 
   test('falha na auditoria desfaz a revogação na mesma transação', async () => {
     const { principalId, profileId } = await household()
-    const other = await companion(profileId)
+    const other = await companion(profileId, ['read_progress', 'organize_activities'])
+    const opened = await openStudySession(other.userId, profileId)
     const tag = `guardian_audit_${randomUUID().replaceAll('-', '')}`
     await current().sql.unsafe(
       `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.action='auth.guardian.revoked' then raise exception 'owned guardian audit failure'; end if; return NEW; end $$`,
@@ -984,6 +1382,9 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       (await repository.authorizeGuardian(other.userId, profileId, 'read_progress', now, true))
         ?.authorizationVersion,
     ).toBe(1)
+    expect(await opened.studies.validateSession(opened.claim, other.userId, profileId, now)).toBe(
+      true,
+    )
   })
 
   test('chave composta impede reutilizar prova de outra criança', async () => {
