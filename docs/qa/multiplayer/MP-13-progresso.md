@@ -30,7 +30,9 @@ A normalização dos contratos novos já se liga à unidade financeira real em [
 
 A leitura já confere a cabeça financeira atual e limita a decisão à observação original, conforme [lease financeiro na execução](MP-13-lease-financeiro-na-execucao.md). O refresh autenticado automático e as demais ligações continuam pendentes; não há liberação pública isolada.
 
-O transporte limitado e o serviço que vincula a atualização à compra e ao comprador estão em [transporte de refresh](MP-13-transporte-refresh-financeiro.md). A ligação S2S, a coordenação entre réplicas e a aplicação automática em Members continuam pendentes.
+O transporte limitado e o serviço que vincula a atualização à compra e ao comprador estão em [transporte de refresh](MP-13-transporte-refresh-financeiro.md). A coordenação entre réplicas e a aplicação automática em Members continuam pendentes.
+
+A entrada autenticada Members → Gateway → Funil está em [refresh S2S](MP-13-refresh-s2s.md), sem ampliar a rota privada de Payments. Coordenação, orçamento financeiro e aplicação automática continuam pendentes.
 
 Os benefícios congelados e a evidência de um candidato administrativo estão em [candidato de fonte](MP-13-candidato-admin.md). A revisão administrativa e a revisão normalizada de hospedagem são distintas; sua ligação ao consumidor completo continua pendente.
 

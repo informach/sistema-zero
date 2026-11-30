@@ -8,6 +8,7 @@ import {
   AcceptedPurchaseFinancialRefreshError,
   makeAcceptedPurchaseFinancialRefresh,
 } from '../../src/server/accepted-purchase-financial-refresh'
+import { handleFinancialRefresh } from '../../src/server/financial-refresh-http'
 import {
   createPurchasedOfferSnapshot,
   purchasedOfferFingerprint,
@@ -115,7 +116,7 @@ async function fixture(subscription = false) {
     status = 200,
     calls = 0
   let clock = new Date(now.getTime() + 100)
-  const refresh = makeAcceptedPurchaseFinancialRefresh({
+  const deps = {
     repo: fake.repo,
     expectedConsumerId: facts.consumerId,
     clock: () => clock,
@@ -125,7 +126,8 @@ async function fixture(subscription = false) {
         return { status, body: current }
       },
     },
-  })
+  }
+  const refresh = makeAcceptedPurchaseFinancialRefresh(deps)
   const request = { accountId, contractId: stored.id, reference: original.reference }
   return {
     fake,
@@ -135,6 +137,8 @@ async function fixture(subscription = false) {
     original,
     request,
     refresh,
+    http: (request: Request, internalToken = 'controlled-financial-refresh-token') =>
+      handleFinancialRefresh(request, { ...deps, internalToken }),
     observation,
     calls: () => calls,
     respond: (body: unknown, code = 200) => {
@@ -276,4 +280,67 @@ test('invalid input and unavailable authority cannot succeed from cached paid fa
   expect(f.calls()).toBe(0)
   f.respond(f.original, 503)
   expect(await statusOf(() => f.refresh(f.request))).toBe(503)
+})
+
+function httpRequest(body: unknown, headers: Record<string, string> = {}) {
+  return new Request('http://funnel.test.invalid/api/internal/financial-source-refresh', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-internal-token': 'controlled-financial-refresh-token',
+      'x-payments-source-consumer-id': 'gateway-payments-owner',
+      ...headers,
+    },
+    body: JSON.stringify(body),
+  })
+}
+
+test('private HTTP ingress requires token and attested financial identity, never body identity', async () => {
+  const f = await fixture()
+  const invalidHeaders: Record<string, string>[] = [
+    { 'x-internal-token': '' },
+    { 'x-internal-token': 'wrong' },
+    { 'x-payments-source-consumer-id': '' },
+    { 'x-payments-source-consumer-id': 'different-owner' },
+  ]
+  for (const headers of invalidHeaders) {
+    const response = await f.http(httpRequest(f.request, headers))
+    expect([401, 403, 503]).toContain(response.status)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+  }
+  expect((await f.http(httpRequest(f.request), '')).status).toBe(503)
+  expect(f.calls()).toBe(0)
+  const response = await f.http(httpRequest(f.request))
+  expect(response.status).toBe(200)
+  expect(response.headers.get('cache-control')).toBe('no-store')
+  expect(await response.json()).toEqual(f.original)
+})
+
+test('private HTTP ingress limits actual body bytes before JSON, including a false content-length', async () => {
+  const f = await fixture()
+  let canceled = false
+  const request = new Request('http://funnel.test.invalid/api/internal/financial-source-refresh', {
+    method: 'POST',
+    headers: httpRequest(f.request, { 'content-length': '2' }).headers,
+    body: new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new Uint8Array(4097))
+      },
+      cancel() {
+        canceled = true
+      },
+    }),
+  })
+  expect((await f.http(request)).status).toBe(400)
+  expect(canceled).toBe(true)
+  expect(f.calls()).toBe(0)
+})
+
+test('private HTTP ingress reports unavailable authority without exposing contract or buyer', async () => {
+  const f = await fixture()
+  f.respond(f.original, 503)
+  const response = await f.http(httpRequest(f.request))
+  expect(response.status).toBe(503)
+  expect(await response.json()).toEqual({ error: { code: 'FINANCIAL_SOURCE_REFRESH_FAILED' } })
+  expect((await f.fake.repo.acceptedPurchase(f.stored.id))?.membersGrantedAt).toBeNull()
 })

@@ -4,7 +4,7 @@
 
 - `gateway.observeFinancialSource` reutiliza a rota privada existente, com assinatura própria e resposta limitada antes de JSON: 2 MiB mais 4 KiB, UTF-8 estrito e prazo incluindo stream/cancelamento.
 - `makeAcceptedPurchaseFinancialRefresh` exige conta já vinculada e fonte exata no contrato aceito antes do RPC; depois verifica consumidor de contexto confiável, cabeça/hash, contrato, intervalo e lease original de quinze segundos. Lead editável não autoriza. Retorna estorno/pendência atuais como fatos, sem conceder ou registrar comprador.
-- Endpoint S2S, coordenação entre réplicas e aplicação em Members ainda pendentes. `entitlement_source.changed` continua 503 até o fluxo transacional completo. Ver `docs/qa/multiplayer/MP-13-transporte-refresh-financeiro.md`.
+- `/api/internal/financial-source-refresh` já exige token interno existente e identidade de Payments atestada pelo Gateway, lê no máximo 4 KiB com prazo e responde `no-store`, sem expor dados em erros. A rota de borda aceita somente HMAC de Members. Coordenação entre réplicas e aplicação automática em Members ainda pendentes. `entitlement_source.changed` continua 503 até o fluxo transacional completo. Ver `docs/qa/multiplayer/MP-13-transporte-refresh-financeiro.md` e `MP-13-refresh-s2s.md`.
 
 ## Correções financeiras da revisão 001 (29/11/2026)
 

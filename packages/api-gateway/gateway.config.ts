@@ -7,6 +7,7 @@ import {
 } from '@sistemazero/core/zappy'
 import { arquipelagoGateway } from './src/infrastructure/config/arquipelago-routes'
 import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
+import { financialRefreshRoute } from './src/infrastructure/config/financial-refresh-route'
 import type { GatewayConfigInput } from './src/infrastructure/config/gateway-config.schema'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import {
@@ -499,6 +500,10 @@ const config: GatewayConfigInput = {
     },
   },
   routes: [
+    financialRefreshRoute({
+      funnelInternalToken: FUNNEL_INTERNAL_TOKEN,
+      paymentsConsumerId: process.env.GATEWAY_CONSUMER_ID ?? '',
+    }),
     {
       id: 'payments-financial-source-observe',
       methods: ['POST'],

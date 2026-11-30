@@ -2,6 +2,8 @@
 
 ## Multiplayer: autoridade financeira interna (30/11/2026, MP-13 em andamento)
 
+- `POST /funnel/internal/financial-source-refresh`: HMAC somente `members`, 4 KiB, timeout 12 s, teto 1.200/min/principal. `financialRefreshRoute` injeta o token existente do Funil e o consumidor real `GATEWAY_CONSUMER_ID`, reescrevendo para `/api/internal/financial-source-refresh`. O Funil confere conta/compra/fonte antes de chamar Payments com sua própria credencial. A atualização automática e a aplicação transacional ainda não estão ligadas. Ver `docs/qa/multiplayer/MP-13-refresh-s2s.md`.
+
 - `POST /payments/internal/entitlement-sources/observe`: rota exata `payments-financial-source-observe`, HMAC de borda somente `funnel`, re-assinatura pelo consumidor real do Gateway no Payments e `paymentsInternalTransforms`. Corpo de 4 KiB, timeout de 10 s. Payments revalida token interno, HMAC e propriedade da fonte. Não expor por JWT ou rota pública.
 - `verify-webhook` aceita `consumerIdEnvVar`; a rota de pagamentos usa o `GATEWAY_CONSUMER_ID` existente, o mesmo da re-assinatura. Após assinatura válida, injeta `x-payments-source-consumer-id`. Esse header é removido de toda entrada pelo conjunto `INTERNAL_TRUST_HEADERS`, inclusive em passthrough. Não confundir com o consumidor de borda `funnel`.
 - `ensureRawBody` usa o reader de texto limitado do Core, com teto efetivo global/rota e sinal da requisição, nos caminhos HMAC/resign. Conta bytes reais, não caracteres ou só Content-Length. Excesso retorna 413 e conserva finalizers. O proxy sem buffer continua com seu teto global.
