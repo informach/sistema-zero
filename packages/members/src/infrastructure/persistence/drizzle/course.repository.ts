@@ -14,6 +14,7 @@ import type {
   ModuleWithLessons,
 } from '../../../domain/course/course'
 import { ACCESSIBLE_COURSE_STATUSES } from '../../../domain/course/course'
+import type { CertificateBlock } from '../../../domain/course/lesson-block'
 import type { CourseRepository } from '../../../domain/ports/course-repository.port'
 import { listArtSlotBlocks } from './art-slots.repository'
 import type { Database } from './db'
@@ -43,6 +44,7 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     audience: row.audience,
     sequentialLock: row.sequentialLock,
     videoBeforeActivity: row.videoBeforeActivity,
+    workloadHours: row.workloadHours,
     modality: row.modality,
     learner: row.learner,
     level: row.level,
@@ -143,6 +145,25 @@ export class DrizzleCourseRepository implements CourseRepository {
       )
       .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessonBlocks.sortOrder))
     return [...new Set(rows.map((row) => row.lessonId))]
+  }
+
+  async findPublishedCertificateBlock(courseId: string): Promise<CertificateBlock | null> {
+    const [row] = await this.db
+      .select({ content: lessonBlocks.content })
+      .from(lessonBlocks)
+      .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
+      .innerJoin(modules, eq(lessons.moduleId, modules.id))
+      .where(
+        and(
+          eq(lessons.courseId, courseId),
+          eq(lessons.isPublished, true),
+          eq(lessonBlocks.kind, 'certificate'),
+          lessonContentAvailable(lessons.id),
+        ),
+      )
+      .orderBy(asc(modules.sortOrder), asc(lessons.sortOrder), asc(lessonBlocks.sortOrder))
+      .limit(1)
+    return row?.content.kind === 'certificate' ? row.content : null
   }
 
   async findCourseBySlug(slug: string): Promise<Course | null> {

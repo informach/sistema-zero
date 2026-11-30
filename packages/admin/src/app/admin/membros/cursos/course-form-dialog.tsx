@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  DEFAULT_WORKLOAD_HOURS,
+  isWorkloadHours,
+  MAX_WORKLOAD_HOURS,
+  MIN_WORKLOAD_HOURS,
+} from '@sistemazero/core/course/certificate'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
 import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
 import { pythonCourseUnlockIssue } from '@sistemazero/studio/python-course-unlocks'
@@ -75,6 +81,8 @@ interface FormState {
   sequentialLock: boolean
   /** A atividade da seção abre depois do vídeo (cursos de quem está começando). */
   videoBeforeActivity: boolean
+  /** Carga horária do certificado, em horas inteiras (texto do campo; 1 a 200). */
+  workloadHours: string
   /** Blocos que este curso libera no Estúdio livre (currículo, 08/2026). */
   studioUnlockBlocks: string[]
 }
@@ -103,6 +111,8 @@ const EMPTY: FormState = {
   sequentialLock: true,
   // Padrão DESLIGADO: só os cursos de quem está começando ligam (decisão da usuária 03/10).
   videoBeforeActivity: false,
+  // Padrão e mínimo de 1 hora (decisão da dona, 30/11/2026).
+  workloadHours: String(DEFAULT_WORKLOAD_HOURS),
   studioUnlockBlocks: [],
 }
 
@@ -142,6 +152,7 @@ function formFromCourse(c: CourseView): FormState {
     journeyRole: c.journeyRole ?? (c.careerSlot == null ? 'reward' : 'positioned'),
     sequentialLock: c.sequentialLock ?? true,
     videoBeforeActivity: c.videoBeforeActivity ?? false,
+    workloadHours: String(c.workloadHours ?? DEFAULT_WORKLOAD_HOURS),
     studioUnlockBlocks: c.studioUnlockBlocks ?? [],
   }
 }
@@ -333,6 +344,10 @@ export function CourseFormDialog({
       toast.error('Preencha o título e o endereço do curso.')
       return
     }
+    if (!isWorkloadHours(Number(form.workloadHours.trim()))) {
+      toast.error(`A carga horária é um número inteiro de horas, de 1 a ${MAX_WORKLOAD_HOURS}.`)
+      return
+    }
     if (form.salesPageUrl.trim() && !/^https?:\/\//i.test(form.salesPageUrl.trim())) {
       toast.error('A página de vendas precisa ser um endereço completo, começando com https://.')
       return
@@ -403,6 +418,7 @@ export function CourseFormDialog({
         ...journey,
         sequentialLock: form.sequentialLock,
         videoBeforeActivity: form.videoBeforeActivity,
+        workloadHours: Number(form.workloadHours.trim()),
         // SEMPRE enviado (como os demais): o members PRESERVA quando ausente, então
         // omitir aqui esconderia uma limpeza intencional do professor.
         studioUnlockBlocks: form.studioUnlockBlocks,
@@ -809,6 +825,23 @@ export function CourseFormDialog({
             </Field>
           </>
         )}
+        <Field
+          label="Carga horária (horas)"
+          htmlFor="workload-hours"
+          hint="Sai no certificado e na validação. Conte o tempo dos vídeos e o de fazer as atividades. Mínimo de 1 hora."
+        >
+          <Input
+            id="workload-hours"
+            type="number"
+            inputMode="numeric"
+            min={MIN_WORKLOAD_HOURS}
+            max={MAX_WORKLOAD_HOURS}
+            step={1}
+            className="w-32"
+            value={form.workloadHours}
+            onChange={(e) => setForm((f) => ({ ...f, workloadHours: e.target.value }))}
+          />
+        </Field>
         <Field label="Subtítulo" htmlFor="subtitle" hint="Opcional.">
           <Input
             id="subtitle"

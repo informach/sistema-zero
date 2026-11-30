@@ -1,5 +1,6 @@
 'use client'
 
+import { formatWorkloadHours } from '@sistemazero/core/course/certificate'
 import { Button } from '@sistemazero/ui/button'
 import { Card } from '@sistemazero/ui/card'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -1200,6 +1201,7 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
           <TableRow>
             <TableHead>Curso</TableHead>
             <TableHead>Série</TableHead>
+            <TableHead>Carga horária</TableHead>
             <TableHead>Emitido</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="text-right">Ações</TableHead>
@@ -1210,6 +1212,9 @@ function CertificateRecords({ learnerId, historyQuery, canWrite }: CertificatesT
             <TableRow key={c.id}>
               <TableCell className="font-medium">{c.courseTitle}</TableCell>
               <TableCell className="text-muted-foreground text-xs">{c.serial}</TableCell>
+              <TableCell className="text-muted-foreground">
+                {formatWorkloadHours(c.workloadHours) || '—'}
+              </TableCell>
               <TableCell className="text-muted-foreground">{formatDate(c.issuedAt)}</TableCell>
               <TableCell>
                 <StatusBadge status={c.revokedAt ? 'revoked' : 'active'} />

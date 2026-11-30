@@ -76,6 +76,7 @@ function course(slug: string, audience: CourseAudience): Course {
     journeyRole: 'reward',
     sequentialLock: false,
     videoBeforeActivity: false,
+    workloadHours: 1,
     modality: 'recorded',
     learner: slug === 'vilao-em-aliado' ? 'parents' : 'child',
     metadata: null,

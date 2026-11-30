@@ -21,6 +21,7 @@ export async function prepareContentReadinessTables(conn: DbConnection): Promise
       "journey_role text not null default 'reward'",
       'sequential_lock boolean not null default true',
       'video_before_activity boolean not null default false',
+      'workload_hours smallint not null default 1',
       "modality text not null default 'recorded'",
       "learner text not null default 'child'",
       'metadata jsonb',

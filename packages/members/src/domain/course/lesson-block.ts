@@ -1,4 +1,5 @@
 import type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
+import type { CertificateSignatureRole } from '@sistemazero/core/course/certificate'
 import type { InteractiveBlock, JeitoPredictionScene } from '@sistemazero/core/learning'
 
 export type { GiftBlock, PurchaseBlock } from '@sistemazero/core/commerce'
@@ -516,6 +517,14 @@ export const PINTA_ASSET_KIND_LABELS: Record<PintaAssetKindName, string> = {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /**
+   * Assina como (30/11/2026): `company` = pela empresa (o PDF põe razão social e CNPJ embaixo);
+   * `instructor` = quem ministrou (o PDF põe "Ministrante · <formação>" e a validação mostra).
+   * Ausente = só o nome, como sempre.
+   */
+  role?: CertificateSignatureRole
+  /** Formação e registro do ministrante: até 2 linhas (`\n`), 200 caracteres. */
+  credentials?: string
 }
 
 /**

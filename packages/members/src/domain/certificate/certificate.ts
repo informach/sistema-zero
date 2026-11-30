@@ -5,6 +5,10 @@ import { randomBytes } from 'node:crypto'
  * EXIBIÇÃO (`studentName`/`courseTitle`) são SNAPSHOTS congelados na 1ª emissão — renome
  * posterior do perfil/curso NÃO altera um certificado já emitido (espelha o
  * `authorDisplayName` do hub). `id` é o identificador PÚBLICO de validação (vai no QR).
+ *
+ * ⚠️ Exceção deliberada (30/11/2026, decisão da dona): a CARGA HORÁRIA. Emissões novas gravam a
+ * do curso; as anteriores ao campo (nulas no banco) mostram a carga ATUAL do curso, que a
+ * leitura junta ao registro. Por isso `workloadHours` aqui é o valor já resolvido.
  */
 export interface CertificateRecord {
   /** UUID público — usado em `/validar/:id` e no QR code. */
@@ -27,6 +31,11 @@ export interface CertificateRecord {
   issuedAt: Date
   /** Revogado pelo admin (validação pública passa a mostrar inválido). */
   revokedAt: Date | null
+  /**
+   * Carga horária em horas inteiras: a gravada na emissão, ou, no certificado anterior ao campo,
+   * a do curso de agora. `null` só quando o curso não existe mais e nada foi gravado.
+   */
+  workloadHours: number | null
 }
 
 /**

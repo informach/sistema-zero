@@ -142,6 +142,7 @@ export function fixture(): Snapshot {
     journeyRole: 'extra' as const,
     sequentialLock: true,
     videoBeforeActivity: true,
+    workloadHours: 1,
     modality: 'recorded' as const,
     learner: 'child' as const,
     metadata: {

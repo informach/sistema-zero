@@ -26,6 +26,7 @@ function makeCourse(over: Partial<Course> & { slug: string; title: string }): Co
     audience: 'adult',
     sequentialLock: true,
     videoBeforeActivity: false,
+    workloadHours: 1,
     level: 'iniciante',
     track: '2d',
     careerSlot: null,

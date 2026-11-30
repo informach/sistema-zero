@@ -262,6 +262,8 @@ export interface MemberCertificateView {
   issuedAt: string
   completedAt: string
   revokedAt: string | null
+  /** Carga horária em horas inteiras (30/11/2026; opcional: members anterior não manda). */
+  workloadHours?: number | null
 }
 
 /** Classificação dada pelo aluno (ficha admin). `rating` = nota 1–5. */
@@ -463,6 +465,8 @@ export interface CourseView {
    * Opcional: members mais antigo que o painel não manda o campo.
    */
   videoBeforeActivity?: boolean
+  /** Carga horária do certificado, em horas inteiras (opcional: members anterior não manda). */
+  workloadHours?: number
   /**
    * Blocos que ESTE curso libera no Estúdio livre quando o aluno satisfaz o critério
    * atual (bônus Kids: conclusão; demais: conclusão + Mural). A paleta é a UNIÃO dos
@@ -736,6 +740,10 @@ export interface StudioBlock {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /** Assina como: pela empresa ou como ministrante (30/11/2026). Ausente = só o nome. */
+  role?: 'company' | 'instructor'
+  /** Formação e registro do ministrante (até 2 linhas, separadas por `\n`). */
+  credentials?: string
 }
 /**
  * Bloco Certificado: o "diploma" do curso. Pode ficar em qualquer aula — libera quando

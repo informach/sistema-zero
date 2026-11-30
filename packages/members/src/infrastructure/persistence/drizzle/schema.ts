@@ -340,6 +340,9 @@ export const courses = members.table(
     // abre depois que o aluno assiste ao vídeo uma vez. Desligado por padrão: a autora liga
     // nos cursos de quem está começando. Guia de interface, sem checagem no servidor.
     videoBeforeActivity: boolean('video_before_activity').notNull().default(false),
+    // Carga horária do certificado (30/11/2026, migration 0184): horas inteiras, 1 a 200, padrão 1.
+    // Mesma régua de autoria do `videoBeforeActivity`: o UPDATE sem o campo PRESERVA o valor atual.
+    workloadHours: smallint('workload_hours').notNull().default(1),
     // Modalidade (14/10/2026, migration 0113): GRAVADO (o curso de sempre) ou AO VIVO (só existe
     // em Oficinas; o acesso vem da vaga na turma). Texto + CHECK, não enum do Postgres: valor novo
     // de enum não pode ser usado na mesma transação que o cria. Mesma régua de autoria do
@@ -373,6 +376,7 @@ export const courses = members.table(
       sql`(${t.journeyRole} = 'positioned') = (${t.careerSlot} is not null)`,
     ),
     check('courses_modality_check', sql`${t.modality} in ('recorded', 'live')`),
+    check('courses_workload_hours_check', sql`${t.workloadHours} between 1 and 200`),
     // Curso ao vivo nunca ocupa posição na Jornada (espelha a validação do `CourseAdminService`).
     check(
       'courses_live_off_journey_check',
@@ -1467,10 +1471,18 @@ export const certificatesIssued = members.table(
     completedAt: timestamp('completed_at', { withTimezone: true }).notNull(),
     issuedAt: timestamp('issued_at', { withTimezone: true }).notNull(),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    // Carga horária do curso NA EMISSÃO (30/11/2026, migration 0184). NULL = certificado emitido
+    // antes do campo: a leitura usa a carga ATUAL do curso (decisão da dona: os antigos também
+    // passam a mostrar a carga). Emissões novas gravam o valor e não mudam mais.
+    workloadHours: smallint('workload_hours'),
   },
   (t) => [
     uniqueIndex('certificates_issued_user_course_uq').on(t.userId, t.courseId),
     uniqueIndex('certificates_issued_serial_uq').on(t.serial),
+    check(
+      'certificates_issued_workload_hours_check',
+      sql`${t.workloadHours} is null or ${t.workloadHours} between 1 and 200`,
+    ),
   ],
 )
 

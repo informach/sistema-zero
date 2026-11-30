@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+
+## Certificado: carga horária, emissor e papéis das assinaturas (30/11/2026)
+
+Subpath novo `@sistemazero/core/course/certificate` (sem dependências; roda no navegador):
+`MIN/MAX/DEFAULT_WORKLOAD_HOURS` (1, 200, 1), `isWorkloadHours`, `formatWorkloadHours` ("1 hora" /
+"N horas"), `CERTIFICATE_ISSUER` (razão social e CNPJ da Informach, os mesmos do rodapé do funil),
+`CERTIFICATE_SIGNATURE_ROLES` (`company`, `instructor`), `signatureCredentialLines`,
+`signatureCredentialsIssue` (até 2 linhas, 200 caracteres) e `certificateSignatureCaption` (as linhas
+embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de certificado
+(`isManifestCertificateSignatures`).
+
 ## Fundação da nova fase 1 familiar (29/11/2026)
 
 - Contratos aditivos de runtime: `/contracts` (instantes UTC, versões, centavos, operação e erro), `/family-identity` (família, responsáveis, custódia, ator e aferição), `/access-rights` (recurso, concessão e decisão) e `/learning-context` (origem, execução da Jornada e contexto).

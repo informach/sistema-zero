@@ -22,6 +22,7 @@
     "./journey": "./src/journey/index.ts",
     "./help": "./src/help/index.ts",
     "./referrals": "./src/referrals/index.ts",
+    "./course/certificate": "./src/course/certificate.ts",
     "./course/learner": "./src/course/learner.ts",
     "./course/modality": "./src/course/modality.ts",
     "./course/module-animation": "./src/course/module-animation.ts",

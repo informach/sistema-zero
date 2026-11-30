@@ -613,6 +613,10 @@ function LessonEditorSession({
       certSig1Name: c.kind === 'certificate' ? (c.signatures?.[0]?.name ?? '') : '',
       certSig2Url: c.kind === 'certificate' ? (c.signatures?.[1]?.imageUrl ?? '') : '',
       certSig2Name: c.kind === 'certificate' ? (c.signatures?.[1]?.name ?? '') : '',
+      certSig1Role: c.kind === 'certificate' ? (c.signatures?.[0]?.role ?? '') : '',
+      certSig2Role: c.kind === 'certificate' ? (c.signatures?.[1]?.role ?? '') : '',
+      certSig1Credentials: c.kind === 'certificate' ? (c.signatures?.[0]?.credentials ?? '') : '',
+      certSig2Credentials: c.kind === 'certificate' ? (c.signatures?.[1]?.credentials ?? '') : '',
       comingSoonMessage: c.kind === 'coming_soon' ? (c.message ?? '') : '',
       commerceOfferRef: c.kind === 'purchase' ? c.offerRef : '',
       commerceCampaignCode: c.kind === 'gift' ? (c.campaignCode ?? '') : '',
@@ -3047,12 +3051,18 @@ function LessonEditorSession({
                       <p className="mb-2 text-xs text-muted-foreground">
                         A data de conclusão é automática (a da emissão). A <strong>imagem</strong> é
                         a assinatura (o rabisco, acima da linha); o <strong>nome</strong> aparece
-                        abaixo da linha como rótulo.
+                        abaixo da linha como rótulo. Para o certificado valer como horas na
+                        faculdade ou no trabalho, uma assinatura é <strong>pela empresa</strong>{' '}
+                        (sai a razão social e o CNPJ embaixo) e a outra é de quem{' '}
+                        <strong>ministrou</strong> o curso (sai a formação e o registro).
                       </p>
                       <div className="grid gap-4 sm:grid-cols-2">
                         {([1, 2] as const).map((n) => {
                           const urlKey = n === 1 ? 'certSig1Url' : 'certSig2Url'
                           const nameKey = n === 1 ? 'certSig1Name' : 'certSig2Name'
+                          const roleKey = n === 1 ? 'certSig1Role' : 'certSig2Role'
+                          const credentialsKey =
+                            n === 1 ? 'certSig1Credentials' : 'certSig2Credentials'
                           return (
                             <div key={n} className="flex flex-col gap-2">
                               <Field
@@ -3065,18 +3075,57 @@ function LessonEditorSession({
                                   onChange={(url) => setBlockForm((f) => ({ ...f, [urlKey]: url }))}
                                 />
                               </Field>
-                              <Input
-                                value={blockForm[nameKey]}
-                                maxLength={120}
-                                placeholder={
-                                  n === 1
-                                    ? 'Nome (ex.: Helena Oliveira)'
-                                    : 'Nome (ex.: Julio Felipe)'
-                                }
-                                onChange={(e) =>
-                                  setBlockForm((f) => ({ ...f, [nameKey]: e.target.value }))
-                                }
-                              />
+                              <Field label="Nome" htmlFor={`cert-sig-${n}-name`}>
+                                <Input
+                                  id={`cert-sig-${n}-name`}
+                                  value={blockForm[nameKey]}
+                                  maxLength={120}
+                                  placeholder={
+                                    n === 1 ? 'ex.: Helena Oliveira' : 'ex.: Vivianne Lima C. Moura'
+                                  }
+                                  onChange={(e) =>
+                                    setBlockForm((f) => ({ ...f, [nameKey]: e.target.value }))
+                                  }
+                                />
+                              </Field>
+                              <Field label="Assina como" htmlFor={`cert-sig-${n}-role`}>
+                                <Select
+                                  id={`cert-sig-${n}-role`}
+                                  value={blockForm[roleKey]}
+                                  onChange={(e) =>
+                                    setBlockForm((f) => ({
+                                      ...f,
+                                      [roleKey]: e.target.value as typeof f.certSig1Role,
+                                    }))
+                                  }
+                                >
+                                  <option value="">Só o nome</option>
+                                  <option value="company">
+                                    Pela empresa (razão social e CNPJ)
+                                  </option>
+                                  <option value="instructor">Ministrante do curso</option>
+                                </Select>
+                              </Field>
+                              {blockForm[roleKey] === 'instructor' ? (
+                                <Field
+                                  label="Formação e registro"
+                                  htmlFor={`cert-sig-${n}-credentials`}
+                                  hint="Até 2 linhas, embaixo do nome. Ex.: Psicóloga Infantil / Neuropsicóloga, e na linha de baixo CRP-04/19096."
+                                >
+                                  <Textarea
+                                    id={`cert-sig-${n}-credentials`}
+                                    rows={2}
+                                    maxLength={200}
+                                    value={blockForm[credentialsKey]}
+                                    onChange={(e) =>
+                                      setBlockForm((f) => ({
+                                        ...f,
+                                        [credentialsKey]: e.target.value,
+                                      }))
+                                    }
+                                  />
+                                </Field>
+                              ) : null}
                             </div>
                           )
                         })}

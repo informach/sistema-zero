@@ -295,6 +295,7 @@ async function ensureTables(conn: DbConnection) {
     "track text not null default '2d'",
     'sequential_lock boolean not null default true',
     'video_before_activity boolean not null default false',
+    'workload_hours smallint not null default 1',
     'created_at timestamptz not null default now()',
     'updated_at timestamptz not null default now()',
     // Cursos ao vivo (0113): as consultas da Jornada/Estúdio filtram a modalidade.

@@ -151,6 +151,7 @@ describe('Members HTTP — admin: certificados e classificações', () => {
       completedAt: new Date('2026-06-01T00:00:00.000Z'),
       issuedAt: new Date('2026-06-01T00:00:00.000Z'),
       revokedAt: null,
+      workloadHours: null,
       ...over,
     }
   }
@@ -165,6 +166,7 @@ describe('Members HTTP — admin: certificados e classificações', () => {
         courseTitle: 'Novo',
         issuedAt: new Date('2026-06-05T00:00:00.000Z'),
         revokedAt: new Date('2026-06-06T00:00:00.000Z'),
+        workloadHours: null,
       }),
     )
     const body = await readJson(await get(app, `/members/admin/members/${A}/certificates`))

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { DEFAULT_WORKLOAD_HOURS } from '@sistemazero/core/course/certificate'
 import { ValidationError } from '@sistemazero/core/errors'
 import { KidsJourneyPolicySchema } from '@sistemazero/core/journey'
 import {
@@ -96,6 +97,7 @@ const toCourse = (r: CourseRow): Course => ({
   audience: r.audience,
   sequentialLock: r.sequentialLock,
   videoBeforeActivity: r.videoBeforeActivity,
+  workloadHours: r.workloadHours,
   modality: r.modality,
   learner: r.learner,
   level: r.level,
@@ -410,6 +412,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       sequentialLock: fields.sequentialLock ?? true,
       // Idem: `?? false` cobre chamada direta (padrão DESLIGADO).
       videoBeforeActivity: fields.videoBeforeActivity ?? false,
+      workloadHours: fields.workloadHours ?? DEFAULT_WORKLOAD_HOURS,
       // Idem: o service normaliza; `?? 'iniciante'` cobre chamada direta.
       level: fields.level ?? ('iniciante' as const),
       // Idem: `?? '2d'` cobre chamada direta.
@@ -480,6 +483,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
         videoBeforeActivity: src.videoBeforeActivity,
+        workloadHours: src.workloadHours,
         level: src.level,
         track: src.track,
         // Fora da jornada até a operadora etiquetar (evita conflito de posição
@@ -759,6 +763,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             audience: course.audience,
             sequentialLock: course.sequentialLock,
             videoBeforeActivity: course.videoBeforeActivity,
+            workloadHours: course.workloadHours,
             level: course.level,
             track: course.track,
             careerSlot: course.careerSlot,

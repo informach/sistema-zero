@@ -178,6 +178,8 @@ export class IssueCertificateService {
           serial: generateSerial(now),
           studentName,
           courseTitle: course.title,
+          // Carga horária congelada na emissão (o curso pode mudar depois).
+          workloadHours: course.workloadHours,
           completedAt: now,
           issuedAt: now,
           revokedAt: null,
