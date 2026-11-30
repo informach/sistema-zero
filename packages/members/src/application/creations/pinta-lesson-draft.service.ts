@@ -1,5 +1,6 @@
 import { PINTA_LESSON_STORAGE_PROTOCOL, PintaLessonDraftSealProofSchema, PintaLessonDraftTicketSchema, pintaLessonDraftSealedKey, type PintaLessonDraftTicket } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ValidationError } from '@sistemazero/core/errors'
+import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { z } from 'zod'
 import { toCreationSummary } from '../../domain/creations/creation'
@@ -20,6 +21,8 @@ export class PintaLessonDraftService {
       throw new ValidationError('A atividade ou o perfil é inválido.')
     await awaitWithSignal(() => this.access.assert({ ...actor, audience: this.creations.audience ?? 'kids',
       tool: 'lesson-pinta', blockId, fresh: true }), signal)
+    if (await awaitWithSignal(() => this.creations.isAccountDeleting(actor.accountId), signal))
+      throw new AccessDeniedError('A conta está em exclusão.')
   }
 
   async prepare(actor: LearningActor, blockId: string, revision: number, signal: AbortSignal): Promise<Plan> {

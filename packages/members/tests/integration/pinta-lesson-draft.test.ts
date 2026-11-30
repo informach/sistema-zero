@@ -86,3 +86,12 @@ test('servidor recusa formato futuro, ausência de impressão e leitor futuro da
     expect((await f.request(f.path + '/upload', { ...f.upload, ...changes })).status).toBe(400)
   expect((await f.request('/creations/pinta/' + randomUUID() + '/upload', { ...f.upload, maxReadFormatVersion: 9 })).status).toBe(400)
 })
+
+
+test('cerca de exclusão da conta bloqueia preparo e confirmação antes de criar novos arquivos', async () => {
+  const f = await fixture()
+  f.creations.deletingAccounts.add(f.owner.accountId)
+  expect((await f.prepare()).status).toBe(403)
+  expect((await f.commit()).status).toBe(403)
+  expect((await f.creations.get(f.owner.userId, 'lesson-pinta', f.blockId))?.revision).toBe(0)
+})

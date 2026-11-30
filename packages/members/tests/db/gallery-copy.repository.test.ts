@@ -1,3 +1,4 @@
+import { accountDeletionFences } from '../../src/infrastructure/persistence/drizzle/schema'
 import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { resolve } from 'node:path'
@@ -678,3 +679,15 @@ test.skipIf(!url)(
     expect((await f.repo.get(f.input.userId, f.input.tool, pintaBlockId))?.storageRef).toBeNull()
   },
 )
+
+
+test.skipIf(!url)('cerca da conta impede o commit privado sob a mesma transação da revisão', async () => {
+  const f = await sealedLessonReservation()
+  await get().db.insert(accountDeletionFences).values({ accountId: f.input.accountId, createdAt: new Date() })
+  expect(await f.repo.isAccountDeleting(f.input.accountId)).toBe(true)
+  expect(await f.repo.commit(f.commit)).toEqual({ ok: false, reason: 'account-deleting' })
+  const row = await f.repo.get(f.input.userId, f.input.tool, pintaBlockId)
+  expect(row?.revision).toBe(0)
+  expect(row?.storageRef).toBeNull()
+  expect(row?.pending?.revision).toBe(f.commit.revision)
+})

@@ -66,6 +66,9 @@ export class InMemoryCreationsRepository implements CreationsRepository {
     readonly floors = new Map<string, number>(),
   ) {}
 
+  readonly deletingAccounts = new Set<string>()
+  async isAccountDeleting(accountId: string) { return this.deletingAccounts.has(accountId) }
+
   async list(userId: string, tool: CreationTool): Promise<CreationSummary[]> {
     return [...this.rows.values()]
       .filter(
@@ -280,6 +283,7 @@ export class InMemoryCreationsRepository implements CreationsRepository {
     const k = key(input.userId, input.tool, input.itemId, this.audience)
     const existing = this.rows.get(k)
     if (!existing) return { ok: false }
+    if (input.pintaLessonProof && this.deletingAccounts.has(existing.accountId)) return { ok: false, reason: 'account-deleting' as const }
     const lessonSeal = authorizePintaLessonSeal(existing, {
       ...input,
       audience: this.audience,

@@ -316,6 +316,11 @@ export class DrizzleCreationsRepository implements CreationsRepository {
     readonly audience: CourseAudience = 'kids',
   ) {}
 
+  async isAccountDeleting(accountId: string): Promise<boolean> {
+    const [fence] = await this.db.select({ accountId: accountDeletionFences.accountId }).from(accountDeletionFences).where(eq(accountDeletionFences.accountId, accountId)).limit(1)
+    return Boolean(fence)
+  }
+
   async list(userId: string, tool: CreationTool): Promise<CreationSummary[]> {
     // Só as colunas do resumo público: nada de `pending_*`/`storage_ref`/ids internos — e o
     // `thumb` pendente (TOAST) não atravessa o banco à toa a cada carga de galeria.
@@ -1037,6 +1042,10 @@ export class DrizzleCreationsRepository implements CreationsRepository {
       }
       if (row?.pendingUnit) throw new PintaCausalError('operation-conflict', input.itemId)
       if (!row) return { ok: false }
+      if (input.pintaLessonProof) {
+        const [fence] = await tx.select({ accountId: accountDeletionFences.accountId }).from(accountDeletionFences).where(eq(accountDeletionFences.accountId, row.accountId)).limit(1)
+        if (fence) return { ok: false, reason: 'account-deleting' as const }
+      }
       const lessonSeal = authorizePintaLessonSeal(toRecord(row), {
         ...input,
         audience: this.audience,

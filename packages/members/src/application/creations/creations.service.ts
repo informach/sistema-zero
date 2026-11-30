@@ -560,6 +560,7 @@ export class CommitCreationUploadService {
       },
     })
     if (!result.ok) {
+      if (result.reason === 'account-deleting') throw new AccessDeniedError('A conta está em exclusão.')
       if (result.reason === 'client-outdated') {
         throw new CreationClientOutdatedError(result.requiredVersion)
       }
