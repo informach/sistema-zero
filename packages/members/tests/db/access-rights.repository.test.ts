@@ -939,14 +939,15 @@ describe.skipIf(!configuredUrl)('direitos positivos e capacidade no PostgreSQL r
     const configured = await reservationHttp(sut),
       unconfigured = await reservationHttp(sut, '')
     expect((await unconfigured.handle(reservationRequest(cmd))).status).toBe(401)
-    for (const headers of [
+    const rejectedHeaders: Record<string, string>[] = [
       { 'x-internal-token': '' },
       { 'x-internal-token': 'wrong-token' },
       { 'x-auth-user-id': randomUUID() },
       { 'x-auth-account-id': randomUUID() },
       { 'x-auth-impersonator-id': randomUUID() },
       { authorization: 'Bearer forged' },
-    ])
+    ]
+    for (const headers of rejectedHeaders)
       expect((await configured.handle(reservationRequest(cmd, headers))).status).toBe(401)
     expect(
       await current()

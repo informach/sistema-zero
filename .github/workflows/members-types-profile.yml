@@ -1,7 +1,7 @@
 name: Diagnóstico de memória da tipagem Members
 
 # Instrumentação escopada à alteração deste diagnóstico; também admite despacho após entrar na main.
-# A segunda execução mede a composição independente dos controladores, no mesmo heap.
+# A comparação mantém o mesmo heap; a terceira execução também qualifica a fixture de headers.
 # Não substitui nenhum check e não contém implantação.
 on:
   push:

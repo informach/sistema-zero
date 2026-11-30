@@ -43,8 +43,17 @@ os consumidores reais. Não substitui a qualificação remota de memória.
 A nova execução do workflow de diagnóstico mantém Node24, Bun1.3.11,
 dependências congeladas, heap8192 e a verificação completa do pacote. Preserva
 tempo/RSS/rastreio. O gate normal continua obrigatório; o workflow de diagnóstico
-não implanta nem substitui checks. A melhora ainda precisa ser medida no novo
-SHA. Até essa prova, a falha de memória permanece aberta.
+não implanta nem substitui checks.
+
+A comparação `46512666740`, em `a3105d428`, concluiu a análise em 2min15s,
+com RSS máximo de 4.548.348 KiB (4.442 MiB), queda de aproximadamente 48%.
+O compilador gerou os diagnósticos e o rastreio completo. Encontrou um TS2345 na
+fixture de headers de `access-rights.repository.test.ts`: a união inferida dos
+objetos introduzia propriedades opcionais `undefined`, incompatíveis com
+`Record<string, string>`. A lista passa a declarar esse tipo de entrada; os seis
+casos de rejeição e suas asserções permanecem iguais. Não há cast nem retirada
+de validação. A execução seguinte ainda precisa qualificar essa correção; o
+resultado anterior demonstra a redução de memória, mas não é um check aprovado.
 
 Ordem de respostas e desempates de domínio permanecem iguais; ponto flutuante
 e aleatoriedade não se aplicam à alteração. Caso a comparação revele regressão,
