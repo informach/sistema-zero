@@ -1,5 +1,3 @@
-import type { ProjectStorageScope } from '../state/projectStorageRuntime'
-import { advanceLocalRevision } from '../state/projectStorageRevision'
 import { beforeEach, expect, test } from 'bun:test'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
@@ -13,6 +11,8 @@ import {
   projectHeadKey,
   projectMetaKey,
 } from '../state/projectStorageKeys'
+import { advanceLocalRevision } from '../state/projectStorageRevision'
+import type { ProjectStorageScope } from '../state/projectStorageRuntime'
 import { createProjectStorageScope, gameStorageKey } from '../state/projectStorageRuntime'
 import { lessonStudioStorageNamespace, migrateLessonStudioStorage } from './lessonScopedStorage'
 
@@ -117,28 +117,37 @@ test('duas migrações concorrentes preservam uma única cópia ativa e podem re
   expect(await readValue(f.target.store, gameStorageKey(f.id))).toEqual(f.game)
 })
 /** A real IndexedDB connection per transaction allows durable-phase fault injection. */
-function coldScope(scope: ProjectStorageScope, before: (mode: IDBTransactionMode) => Promise<void>): ProjectStorageScope {
-  return { ...scope, store: async (mode, callback) => {
-    await before(mode)
-    const database = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open(scope.identity, 1)
-      request.onupgradeneeded = () => request.result.createObjectStore('kv')
-      request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
-    })
-    const transaction = database.transaction('kv', mode)
-    transaction.addEventListener('complete', () => database.close(), { once: true })
-    transaction.addEventListener('abort', () => database.close(), { once: true })
-    return callback(transaction.objectStore('kv'))
-  } }
+function coldScope(
+  scope: ProjectStorageScope,
+  before: (mode: IDBTransactionMode) => Promise<void>,
+): ProjectStorageScope {
+  return {
+    ...scope,
+    store: async (mode, callback) => {
+      await before(mode)
+      const database = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open(scope.identity, 1)
+        request.onupgradeneeded = () => request.result.createObjectStore('kv')
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error)
+      })
+      const transaction = database.transaction('kv', mode)
+      transaction.addEventListener('complete', () => database.close(), { once: true })
+      transaction.addEventListener('abort', () => database.close(), { once: true })
+      return callback(transaction.objectStore('kv'))
+    },
+  }
 }
 function phase(value: unknown): string | null {
-  return value && typeof value === 'object' && 'phase' in value && typeof value.phase === 'string' ? value.phase : null
+  return value && typeof value === 'object' && 'phase' in value && typeof value.phase === 'string'
+    ? value.phase
+    : null
 }
 
 test('quota depois de encaminhar preserva a cópia verificada e retoma a mesma migração', async () => {
-  const f = await fixture(), marker = 'sz:lesson-scope:1:' + f.ownerId + ':' + f.blockId
-  const target = coldScope(f.target, async mode => {
+  const f = await fixture(),
+    marker = 'sz:lesson-scope:1:' + f.ownerId + ':' + f.blockId
+  const target = coldScope(f.target, async (mode) => {
     if (mode === 'readwrite' && phase(await readValue(f.source.store, marker)) === 'forwarded')
       throw new DOMException('Cota do dispositivo', 'QuotaExceededError')
   })
@@ -152,14 +161,19 @@ test('quota depois de encaminhar preserva a cópia verificada e retoma a mesma m
 })
 
 test('edição na origem depois da preparação impede o corte e preserva as duas revisões', async () => {
-  const f = await fixture(), marker = 'sz:lesson-scope:1:' + f.ownerId + ':' + f.blockId
+  const f = await fixture(),
+    marker = 'sz:lesson-scope:1:' + f.ownerId + ':' + f.blockId
   let changed = false
   const target = coldScope(f.target, async () => {
     if (!changed && phase(await readValue(f.target.store, marker)) === 'prepared') {
       changed = true
       const live = await prepareEditableStudioProject(await loadProjectById(f.id, f.source))
       if (!live) throw Error('Missing source')
-      await persistProject(advanceLocalRevision(live, { ...live, name: 'Edição da outra aba' }), {}, f.source)
+      await persistProject(
+        advanceLocalRevision(live, { ...live, name: 'Edição da outra aba' }),
+        {},
+        f.source,
+      )
     }
   })
   await expect(migrateLessonStudioStorage({ ...f, target })).rejects.toThrow()
@@ -168,4 +182,21 @@ test('edição na origem depois da preparação impede o corte e preserva as dua
   expect((await loadProjectById(f.id, f.target))?.name).toBe(f.project.name)
   expect(await readValue(f.source.store, marker)).toBeUndefined()
   expect(phase(await readValue(f.target.store, marker))).toBe('prepared')
+})
+
+
+test('abertura repetida não relê arquivos históricos, mas uma gravação tardia da página antiga é preservada', async () => {
+  const f = await fixture()
+  await migrateLessonStudioStorage(f)
+  const marker = 'sz:lesson-scope:1:' + f.ownerId + ':' + f.blockId
+  const before = await readValue(f.target.store, marker)
+  const target = coldScope(f.target, async mode => {
+    if (mode === 'readwrite') throw Error('A abertura concluída não reimporta o destino')
+  })
+  expect(await migrateLessonStudioStorage({ ...f, target })).toEqual({ namespace: f.target.namespace })
+  await writeInOneTransaction(f.source.store, { puts: [[gameStorageKey(f.id), { moedas: '18' }]] })
+  await expect(migrateLessonStudioStorage(f)).rejects.toThrow()
+  expect(await readValue(f.source.store, gameStorageKey(f.id))).toEqual({ moedas: '18' })
+  expect(await readValue(f.target.store, gameStorageKey(f.id))).toEqual(f.game)
+  expect(await readValue(f.target.store, marker)).toEqual(before)
 })

@@ -165,7 +165,15 @@ export async function migrateLessonStudioStorage(options: {
     )
   }
   const hashRows = (rows: ReadonlyArray<readonly [string, unknown]>) =>
-    sha256Hex(encodeProjectJsonGraph({ ownerId, blockId, namespace, keys: rows.map(([key]) => key), records: Object.fromEntries(rows.filter(([, value]) => value !== undefined)) }))
+    sha256Hex(
+      encodeProjectJsonGraph({
+        ownerId,
+        blockId,
+        namespace,
+        keys: rows.map(([key]) => key),
+        records: Object.fromEntries(rows.filter(([, value]) => value !== undefined)),
+      }),
+    )
   const assertNoDraft = (rows: ReadonlyArray<readonly [string, unknown]>) => {
     if (
       rows.some(
@@ -194,6 +202,32 @@ export async function migrateLessonStudioStorage(options: {
     }
   }
   current()
+  const forwarded = (migration: Migration) => ({
+    version: 2,
+    kind: 'lesson-scope-forward',
+    ownerId,
+    blockId,
+    namespace,
+    hash: migration.hash,
+  })
+  // A completed move reads only its small markers and the retired active keys. Historical
+  // backups and the target's current files are not loaded again on every lesson opening.
+  const sourceMarker = readMigration(await readValue(source.store, markerKey), ownerId, blockId, namespace)
+  const targetMarker = readMigration(await readValue(target.store, markerKey), ownerId, blockId, namespace)
+  if (sourceMarker?.phase === 'forwarded' && targetMarker?.phase === 'ready') {
+    if (sourceMarker.hash !== targetMarker.hash || !localSnapshotsEqual(sourceMarker.keys, targetMarker.keys) || sourceMarker.keys.some(key => !owns(key)) || fixed.some(key => !sourceMarker.keys.includes(key))) pending()
+    await readValues(source.store, fixed)
+    await conditionalWrite(source.store, source.identity, conditionalGeneration(source.identity), [markerKey, ...fixed], values => {
+      current()
+      if (!localSnapshotsEqual(values[0], sourceMarker)) pending()
+      for (const [index, key] of fixed.entries()) {
+        const value = values[index + 1]
+        if (ids.some(id => key === projectHeadKey(id)) ? !localSnapshotsEqual(value, forwarded(sourceMarker)) : value !== undefined) pending()
+      }
+      return { write: {}, result: undefined }
+    }, { ranges: ids.map(id => IDBKeyRange.bound(projectRecoveryKey(id, ''), projectRecoveryKey(id, '') + '\uffff')), conflict: () => new ProjectDocumentError('migration-pending', 'Há uma edição antiga a recuperar. Os projetos foram preservados.') })
+    return { namespace }
+  }
   let origin = await inspect(source)
   let destination = await inspect(target)
   if (!origin.marker) {
@@ -203,18 +237,12 @@ export async function migrateLessonStudioStorage(options: {
   }
   if (origin.marker && origin.marker.phase !== 'forwarded') pending()
   if (destination.marker?.phase === 'forwarded') pending()
-  const forwarded = (migration: Migration) => ({
-    version: 2,
-    kind: 'lesson-scope-forward',
-    ownerId,
-    blockId,
-    namespace,
-    hash: migration.hash,
-  })
   const assertRetiredSource = (
     migration: Migration,
     rows: ReadonlyArray<readonly [string, unknown]>,
   ) => {
+    const values = new Map(rows)
+    if (ids.some(id => !localSnapshotsEqual(values.get(projectHeadKey(id)), forwarded(migration)))) pending()
     if (
       rows.some(
         ([key, value]) =>
@@ -262,6 +290,7 @@ export async function migrateLessonStudioStorage(options: {
         keys: origin.rows.map(([key]) => key),
         capturedAt: Date.now(),
       }
+      if (ids.some(id => (destination.budget[id] ?? 0) !== 0)) pending()
       const budget = { ...destination.budget }
       const values = new Map(origin.rows)
       for (const id of ids) {
