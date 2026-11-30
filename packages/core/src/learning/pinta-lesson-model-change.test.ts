@@ -45,8 +45,10 @@ test('o modelo terminado depois dos controles mantém a configuração atual e a
       content: { ...block.content, chain: 'atualizada', allowTools: ['pencil', 'fill'] },
     },
   })
+  const editedBlock = edited.blocks[0]
+  if (!editedBlock) throw Error('Missing edited fixture')
   const next = applyLessonDraftChange(edited, { type: 'pinta-model', blockId: block.id, model })
-  expect(next.blocks[0]?.content).toEqual({ ...edited.blocks[0]?.content, initialAsset: model })
+  expect(next.blocks[0]?.content).toEqual({ ...editedBlock.content, initialAsset: model })
   expect(next.blocks[1]).toBe(edited.blocks[1])
   expect(next.sections).toBe(edited.sections)
   expect(next.attachments).toBe(edited.attachments)
