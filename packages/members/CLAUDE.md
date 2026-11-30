@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Fase 1: janela da autoridade parental na persistência (em integração)
+
+O serviço conserva `validUntil` e a versão retornada pelo Auth até a escrita dos controles.
+`DrizzleParentControlsRepository` usa o mesmo relógio da aplicação, uma transação local,
+lock_timeout limitado pela janela, advisory lock por perfil e lock da linha. Verifica o prazo
+depois dos locks e depois do UPSERT, antes da confirmação. Expiração ou timeout não conserva
+escrita parcial nem muda updatedBy. Nenhuma HTTP roda sob lock. Leituras parentais de controles
+e uso revalidam o prazo antes de devolver dados. O erro de domínio fica em
+`domain/parent-controls/errors.ts`; o HTTP responde indisponibilidade.
+
+O corte depende da implantação prévia de `/auth/internal/guardian-authorization` na staging.
+Não publicar o consumidor antes dessa prova. Migração183 e os arquivos desse corte ainda estão
+em integração no checkout de fase1; a presença deste texto não declara rollout concluído.
+
 ## Fase 1: concessões positivas em sombra (30/11/2026, em integração)
 
 P1-03 acrescenta `access_grant_sources`, `access_grants`, `profile_allocations`,
@@ -4159,3 +4173,11 @@ e a identidade; gratuita exige compra paga e identidade confiável. A migration 
 Ver `docs/operations/arquipelago-galeria-unica.md` antes do corte: pausar e drenar compras
 NOS DOIS destinos, adotar, conferir e só depois reabrir. Testes de banco em
 `tests/db/arquipelago-inventory.test.ts`, somente URL local `kids_journey_*`.
+
+## Fase1: controles parentais com autorização atual (em integração)
+
+`ParentControlsService` consulta `/auth/internal/guardian-authorization` em toda leitura/gravação parental. `manage_consents` permite administrar preferências; uso diário exige `read_progress`. O SID parental é obrigatório; papel da equipe, suporte, matrícula antiga e pagador não substituem guarda. Falha/recibo expirado ou fora do usuário/SID/perfil/permissão responde indisponibilidade, sem fallback. IDs são canônicos antes de consultar, conferir ou persistir.
+
+`parent_controls` pertence ao perfil, sem proprietário financeiro. A migration183 apenas torna a coluna histórica account_id opcional durante a transição; novas gravações não a preenchem nem a mudam. A purga não seleciona controles por esse campo. updated_by identifica o autor de cada alteração. As chaves são preferências operacionais, **não são aceite nem revogação de consentimento**: profile_consent_decisions no Auth continua a fonte canônica, com negativas vigentes e retirada pelo próprio autor. Uma chave ligada não pode substituir a consulta da finalidade na política de execução P1-03, ainda em construção. Não liberar convites/novas ofertas antes dessa integração.
+
+Qualificação local do recorte: unidade7/23, transporte4/13, HTTP12/40, uso8/29, migraçãoSQL4/10, regressão de concessões com migração18312/47 e access-check13/36+5/8. Tipos globais/build/E2E continuam no GitHub. Publicar o consumidor apenas depois de comprovar a API Auth aditiva implantada; o rollout coordenado existente inicia Members antes de Auth. Não altera essa ordem nem equivale a concluir P1-02/03/18.

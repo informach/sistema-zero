@@ -1,10 +1,23 @@
 import {
+  type GuardianAuthorizationDecision,
+  GuardianAuthorizationDecisionSchema,
+  type GuardianAuthorizationRequest,
+  GuardianAuthorizationRequestSchema,
+  type ParentProfileActor,
+  type ProfileGuardianPermission,
+} from '@sistemazero/core/family-identity'
+import {
   DEFAULT_PARENT_CONTROLS,
   type ParentControls,
   parseParentControlsPatch,
 } from '@sistemazero/core/parent-controls'
 import { ContentNotFoundError } from '../../domain/course/course.errors'
-import type { ParentControlsRepository } from '../../domain/ports/parent-controls-repository.port'
+import { ParentAuthorityUnavailableError } from '../../domain/parent-controls/errors'
+import type { GuardianAuthorizationAuthority } from '../../domain/ports/guardian-authorization.port'
+import type {
+  ParentControlsAuthorization,
+  ParentControlsRepository,
+} from '../../domain/ports/parent-controls-repository.port'
 import { ValidationError } from '../../domain/shared/errors'
 
 /** Quem pede uma conversa com IA, como as portas de IA o conhecem. */
@@ -18,40 +31,39 @@ export interface AiChatActor {
 }
 
 /**
- * Chaves dos pais por criança (aba Limites da área dos pais). Os pais leem e gravam pela conta;
+ * Chaves dos pais por criança (aba Limites da área dos pais). Os pais usam a própria sessão;
  * as portas da plataforma perguntam o que vale para a criança agora.
  */
 export class ParentControlsService {
   constructor(
     private readonly repository: ParentControlsRepository,
     private readonly clock: () => Date,
-    /** Reserva: pergunta ao auth quando o perfil ainda não tem registro na Jornada. */
-    private readonly verifyOwnership?: (accountId: string, profileId: string) => Promise<boolean>,
+    private readonly authority?: GuardianAuthorizationAuthority,
   ) {}
 
-  /** Leitura dos pais: só a conta dona do perfil. Perfil de outra família responde 404. */
-  async read(accountId: string, profileId: string): Promise<ParentControls> {
-    await this.assertOwned(accountId, profileId)
-    return (await this.repository.get(profileId)) ?? DEFAULT_PARENT_CONTROLS
+  /** Leitura exige autorização para os controles, independente de quem paga. */
+  async read(actor: ParentProfileActor, profileId: string): Promise<ParentControls> {
+    const request = await this.authorize(actor, profileId, 'manage_consents')
+    const result = (await this.repository.get(request.profileId)) ?? DEFAULT_PARENT_CONTROLS
+    this.assertCurrent(request)
+    return result
   }
 
   async save(
-    accountId: string,
+    actor: ParentProfileActor,
     profileId: string,
     input: unknown,
-    updatedBy: string,
   ): Promise<ParentControls> {
     const patch = parseParentControlsPatch(input)
     if (!patch) throw new ValidationError('Pedido inválido para as chaves dos pais.')
-    await this.assertOwned(accountId, profileId)
-    const saved = await this.repository.save(
-      { userId: profileId, accountId },
+    const request = await this.authorize(actor, profileId, 'manage_consents')
+    return this.repository.save(
+      request.profileId,
       patch,
-      updatedBy,
+      request.actor.userId,
       this.clock(),
+      request,
     )
-    if (!saved) throw new ContentNotFoundError('Perfil não encontrado.')
-    return saved
   }
 
   /**
@@ -72,12 +84,46 @@ export class ParentControlsService {
     return (await this.forChild(actor.userId)).aiChat
   }
 
-  private async assertOwned(accountId: string, profileId: string) {
-    // O perfil-padrão das contas antigas tem o id da própria conta e também é admitido.
-    if (await this.repository.isKidsProfileOf(profileId, accountId)) return
-    // Perfil criado sem a política da Jornada publicada não tem a linha: o auth decide.
-    if (this.verifyOwnership && (await this.verifyOwnership(accountId, profileId))) return
-    throw new ContentNotFoundError('Perfil não encontrado.')
+  /** Cada operação consulta Auth novamente; não há reserva por progresso ou cache de guarda. */
+  async authorize(
+    actor: ParentProfileActor,
+    profileId: string,
+    permission: ProfileGuardianPermission,
+  ): Promise<GuardianAuthorizationRequest & ParentControlsAuthorization> {
+    const request = GuardianAuthorizationRequestSchema.parse({ actor, profileId, permission })
+    if (!this.authority) throw new ParentAuthorityUnavailableError()
+    let decision: GuardianAuthorizationDecision
+    try {
+      decision = GuardianAuthorizationDecisionSchema.parse(await this.authority.authorize(request))
+    } catch (cause) {
+      throw new ParentAuthorityUnavailableError(cause)
+    }
+    const now = this.clock().getTime(),
+      until = Date.parse(decision.validUntil)
+    if (
+      !Number.isFinite(now) ||
+      until <= now ||
+      until > now + 2_000 ||
+      decision.actor.userId !== request.actor.userId ||
+      decision.actor.sessionId !== request.actor.sessionId ||
+      decision.profileId !== request.profileId ||
+      decision.permission !== request.permission
+    )
+      throw new ParentAuthorityUnavailableError()
+    if (!decision.allowed) throw new ContentNotFoundError('Perfil não encontrado.')
+    if (decision.authorizationVersion === null) throw new ParentAuthorityUnavailableError()
+    return {
+      ...request,
+      validUntil: decision.validUntil,
+      authorizationVersion: decision.authorizationVersion,
+    }
+  }
+
+  assertCurrent(authorization: ParentControlsAuthorization) {
+    const now = this.clock().getTime(),
+      until = Date.parse(authorization.validUntil)
+    if (!Number.isFinite(now) || !Number.isFinite(until) || until <= now || until > now + 2_000)
+      throw new ParentAuthorityUnavailableError()
   }
 }
 

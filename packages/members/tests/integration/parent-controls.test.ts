@@ -19,6 +19,7 @@ function parentHeaders(accountId: string, extra: Record<string, string> = {}) {
     'x-internal-token': TOKEN,
     'x-auth-user-id': accountId,
     'x-auth-kids-context': 'parent',
+    'x-auth-kids-session-id': '11111111-1111-4111-8111-111111111111',
     ...extra,
   }
 }
@@ -99,7 +100,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(ctx.parentControlsRepo.rows.size).toBe(0)
   })
 
-  test('a criança não lê nem grava; o suporte só consulta', async () => {
+  test('a criança e a sessão de suporte não exercem autoridade parental', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const { accountId, profileId } = ids()
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
@@ -128,7 +129,7 @@ describe('chaves dos pais: leitura e gravação', () => {
         headers: parentHeaders(accountId, { 'x-auth-impersonator-id': randomUUID() }),
       }),
     )
-    expect(supportRead.status).toBe(200)
+    expect(supportRead.status).toBe(403)
     expect(ctx.parentControlsRepo.rows.size).toBe(0)
   })
 
@@ -276,5 +277,84 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
     )
     expect(res.status).toBe(403)
     expect(JSON.stringify(await res.json())).toContain(AI_CHAT_OFF_MESSAGE)
+  })
+})
+
+describe('controles parentais: autoridade atual na porta HTTP', () => {
+  test('papel de equipe ou dono antigo sem SID não substitui a sessão parental', async () => {
+    let calls = 0
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      guardianAuthority: {
+        authorize: async () => {
+          calls++
+          throw new Error('Não deve consultar sem SID')
+        },
+      },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const headers = new Headers(parentHeaders(accountId, { 'x-auth-user-role': 'superadmin' }))
+    headers.delete('x-auth-kids-session-id')
+    for (const method of ['GET', 'PUT']) {
+      const response = await ctx.app.handle(
+        new Request(controlsUrl(profileId), {
+          method,
+          headers,
+          ...(method === 'PUT' ? { body: JSON.stringify({ clube: false }) } : {}),
+        }),
+      )
+      expect(response.status).toBe(403)
+    }
+    expect(calls).toBe(0)
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
+  })
+  test('Auth indisponível responde503 e não usa a matrícula como reserva', async () => {
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      guardianAuthority: {
+        authorize: async () => {
+          throw new Error('Auth indisponível')
+        },
+      },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const response = await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ clube: false }),
+      }),
+    )
+    expect(response.status).toBe(503)
+    expect(response.headers.get('cache-control')).toBe('private, no-store')
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
+  })
+  test('a resposta atual de retirada impede o dono antigo de mudar os limites', async () => {
+    const now = new Date('2026-11-30T12:00:00Z')
+    const ctx = buildApp({
+      internalToken: TOKEN,
+      now,
+      guardianAuthority: {
+        authorize: async (request) => ({
+          ...request,
+          allowed: false,
+          authorizationVersion: null,
+          validUntil: new Date(now.getTime() + 2_000).toISOString(),
+        }),
+      },
+    })
+    const { accountId, profileId } = ids()
+    ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
+    const response = await ctx.app.handle(
+      new Request(controlsUrl(profileId), {
+        method: 'PUT',
+        headers: parentHeaders(accountId),
+        body: JSON.stringify({ clube: false }),
+      }),
+    )
+    expect(response.status).toBe(404)
+    expect(ctx.parentControlsRepo.rows.size).toBe(0)
   })
 })

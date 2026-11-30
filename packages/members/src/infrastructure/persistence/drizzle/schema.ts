@@ -164,7 +164,8 @@ export const parentControls = members.table(
   'parent_controls',
   {
     userId: uuid('user_id').primaryKey(),
-    accountId: uuid('account_id').notNull(),
+    /** Histórico legado: não autoriza guarda, não é pagador e não participa da purga por ator. */
+    accountId: uuid('account_id'),
     aiChat: boolean('ai_chat').notNull().default(true),
     streak: boolean('streak').notNull().default(true),
     clube: boolean('clube').notNull().default(true),

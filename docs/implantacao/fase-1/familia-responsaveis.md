@@ -1,0 +1,37 @@
+# P1-02 — família e responsáveis
+
+Etapa ativa. A fundação já existente será integrada até cumprir os cenários do plano e do levantamento; nenhum bloco parcial encerra a etapa.
+
+## Controle de entrega
+
+- [x] Persistência durável de família, guardiões, convites, prova de autoridade e revogação, com SQL e revisão independente.
+- [x] Migrador retomável e cerca contra exclusão legada de identidades canônicas; nenhum apply produtivo realizado.
+- [x] Produtor de autorização parental atual implantado no Auth de staging e provado por HTTP somente leitura com IDs sintéticos.
+- [ ] Consumidor de controles/uso parental integrado, qualificado no GitHub e implantado; código/testes focados preparados, ainda aguardam qualificação do commit consumidor.
+- [ ] Leitores, seleção de perfis e delegação de estudo completos para guardiões acompanhantes; eliminar verificações que ainda confundem proprietário financeiro com guarda.
+- [ ] Admissão por fontes/capacidade, inclusive ingresso oficial sem assinatura, concorrência e recuperação.
+- [ ] Aferição/regularização por risco e autoridade, sem alegar confirmação inconclusiva.
+- [ ] Exclusão adulta V2 preservando criança com outro guardião ou fonte válida, recuperação e purga distribuída.
+- [ ] Integrar rotas públicas de família/convites/consentimentos e BFFs após as dependências; interfaces Kids/pais coerentes com a baseline.
+- [ ] Integrar as correções CT01 de main relacionadas a perfil e renovação de sessão, preservando novas permissões.
+- [ ] Cenários ponta a ponta da etapa, revisão, correções e fechamento próprio antes de P1-03.
+
+## Corte dos controles parentais preparado
+
+Members consulta a guarda atual no Auth para cada operação: manage_consents nos controles, read_progress no uso. Matrícula, familyTier, comprador e lista financeira não autorizam essa leitura. Actor/session/profile/permission precisam corresponder ao recibo e a janela de dois segundos é respeitada até a resposta/commit. Ausência da dependência é indisponibilidade, não permissão presumida.
+
+Preferências são próprias do perfil; account_id antigo é histórico nullable. Atualizar uma chave conserva as demais sob transação e trava por perfil. Revogar um guardião impede operações novas mesmo com sessão aberta. A espera por lock ou durante UPSERT não prolonga a decisão: expiração faz rollback antes do commit. Leituras revalidam prazo após consultar. Preferências de IA não substituem decisões canônicas de consentimento, políticas de produto ou validação de mídia.
+
+O BFF exige sessão parental e SID do documento atual; encaminha a decisão à autoridade do servidor. Acompanhante pode operar fora da lista financeira quando possui permissão. Suporte/impersonação, criança e sessão obsoleta não ganham autoridade por conhecer o perfil. PUT mantém CSRF/origem, limite de corpo e parser estrito.
+
+Provas focadas atuais: aplicação/HTTP/transporte50testes/150asserções; PostgreSQL6/16; BFF9/54; Biome28arquivos e drizzle-kit check aprovados. A revisão independente anterior do corte, inclusive a corrida de expiração, está em reviews-002/issue_001.md. Tipos e rollout do commit consumidor ainda precisam rodar no GitHub.
+
+## Dependência implantada
+
+Auth de staging em `8ad59eadad665cc0a194ee0728ce0b36d4ace8b2`, deployment `17375882-963d-47b3-9a85-6fb475582ce0`, SUCCESS. O [smoke de leitura](evidencias/p1-02/auth-producer-smoke.json) confirmou: chamada sem token401; chamada interna com actor/session/profile aleatórios200/allowedfalse/versionnull; private,no-store. Nenhum usuário real selecionado e nenhuma escrita. Só depois dessa prova o consumidor pode ser publicado, respeitando a ordem Members antes de Auth do pipeline canônico.
+
+O [smoke a partir de Members](evidencias/p1-02/members-to-auth-smoke.json) também passou com a origem e o token realmente configurados no consumidor. Isso comprova a rede e a configuração além da chamada local no Auth. O segredo ficou dentro do processo remoto e não foi exportado.
+
+## Frentes preservadas
+
+O rascunho local da biblioteca foi retirado do caminho de integração de P1-02 e guardado em `.tmp/p1-10-184-parked`. A migração inédita184 foi arquivada e removida pelo comando oficial drizzle-kit drop; a183 não foi reescrita. Fontes, SQL, snapshot e journal anterior estão preservados para referência. Na P1-10, restaurar as fontes e gerar migration nova sobre o histórico então atual; não restaurar o journal ou snapshot antigo por cópia. Isso não executou DDL em staging/produção.

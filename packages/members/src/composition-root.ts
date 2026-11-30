@@ -172,6 +172,7 @@ import { createAuthHttpGateway } from './infrastructure/gateways/auth-http.gatew
 import { createCatalogHttpGateway } from './infrastructure/gateways/catalog-http.gateway'
 import { FunnelChallengeAnalyticsGateway } from './infrastructure/gateways/funnel-challenge-analytics.gateway'
 import { createGatewayMessagingClient } from './infrastructure/gateways/gateway-messaging-client'
+import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateways/guardian-authorization-http.gateway'
 import { createHubHttpGateway, noopHubGateway } from './infrastructure/gateways/hub-http.gateway'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
@@ -947,9 +948,14 @@ export async function createApplication(env: Env): Promise<Application> {
   const preferences = new ProfilePreferencesService(preferencesRepository, clock)
   // Chaves dos pais por criança (frente Famílias e Escolas, lote 2).
   const parentControls = new ParentControlsService(
-    new DrizzleParentControlsRepository(db),
+    new DrizzleParentControlsRepository(db, clock),
     clock,
-    authGateway?.verifyProfileOwnership?.bind(authGateway),
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? createGuardianAuthorizationHttpGateway({
+          baseUrl: env.AUTH_BASE_URL,
+          internalToken: env.AUTH_INTERNAL_TOKEN,
+        })
+      : undefined,
   )
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).
   const usageTime = new UsageTimeService(new DrizzleUsageTimeRepository(db), parentControls, clock)

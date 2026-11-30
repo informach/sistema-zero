@@ -84,17 +84,6 @@ export function createAuthHttpGateway(opts: AuthHttpGatewayOptions): AuthGateway
         throw new Error('Identidade de certificado inválida')
       return { fullName: body.fullName, confirmed: body.confirmed }
     },
-    async verifyProfileOwnership(accountId, profileId) {
-      const res = await doFetch(`${base}/auth/internal/profiles/ownership`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ accountId, profileId }),
-        signal: AbortSignal.timeout(timeoutMs),
-      })
-      if (!res.ok) throw new Error(`auth profile ownership respondeu ${res.status}`)
-      const body = (await res.json()) as Record<string, unknown>
-      return body.valid === true
-    },
     async getAccountIdentities(ids: string[]): Promise<AccountIdentity[]> {
       if (ids.length === 0) return []
       const body = (await post('/auth/internal/users/emails', ids)) as { users?: unknown }

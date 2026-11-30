@@ -176,6 +176,7 @@ export const WEBHOOK_SECRET = 'test-gateway-secret-0123456789ab'
 
 export function buildApp(
   opts: {
+    guardianAuthority?: import('../src/domain/ports/guardian-authorization.port').GuardianAuthorizationAuthority
     authGateway?: import('../src/domain/ports/auth-gateway.port').AuthGateway
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
@@ -307,7 +308,11 @@ export function buildApp(
   // Curso ao vivo: as vagas (grants) das oficinas, semeáveis por teste.
   const liveLessonAccess = new InMemoryLiveLessonAccess(courses)
   const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
-  const parentControls = new ParentControlsService(parentControlsRepo, clock)
+  const parentControls = new ParentControlsService(
+    parentControlsRepo,
+    clock,
+    opts.guardianAuthority ?? parentControlsRepo.authority(clock),
+  )
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()
   const usageTime = new UsageTimeService(usageTimeRepo, parentControls, clock)
