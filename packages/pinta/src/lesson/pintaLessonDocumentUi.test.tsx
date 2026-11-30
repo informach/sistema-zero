@@ -1,8 +1,12 @@
 import { beforeEach, expect, test } from 'bun:test'
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createRef, StrictMode } from 'react'
 import { readPintaLessonDocument, writePintaLessonDocument } from '../assets/lesson'
 import { COPY } from '../core/copy'
+import { readPintaWorkshopBackup } from '../export/workshopDocument'
+import { decodeWorkshopProjectedMap } from '../export/workshopProjection'
 import { createPixelSpriteAsset } from '../core/project'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import { createWorkshopPintaPersistence } from '../state/workshopPersistence'
@@ -26,7 +30,9 @@ async function regional() {
 
 async function capture(ref: ReturnType<typeof createRef<PintaHandle>>) {
   await waitFor(() => expect(ref.current).toBeTruthy())
-  const result: { document: Awaited<ReturnType<PintaHandle['captureDocument']>> } = { document: null }
+  const result: { document: Awaited<ReturnType<PintaHandle['captureDocument']>> } = {
+    document: null,
+  }
   await waitFor(async () => {
     await act(async () => {
       result.document = await ref.current!.captureDocument()
@@ -132,3 +138,37 @@ test('troca de raiz em outra instância nunca envia um desenho diferente da tela
   })
   expect(result).toBeNull()
 })
+
+test('editar uma camada regional confirma o documento e avisa uma única vez', async () => {
+  const source = await regional()
+  const ref = createRef<PintaHandle>()
+  const changes: string[] = []
+  render(<PintaLesson initialDocument={source.json} handleRef={ref} onDocumentChange={() => { changes.push('saved') }} />)
+  await capture(ref)
+  const layer = source.root.layers[0]!
+  fireEvent.click(screen.getByRole('button', { name: COPY.tiles.showOrHide(layer.name) }))
+  const result = await capture(ref)
+  expect(result.root.kind).toBe('tilemap')
+  if (result.root.kind !== 'tilemap') throw Error('Mapa esperado')
+  expect(result.root.layers[0]!.visible).toBe(!layer.visible)
+  await waitFor(() => expect(changes).toEqual(['saved']))
+  expect(result.assets.find(asset => asset.id === source.dependency.id)).toEqual(source.dependency)
+})
+
+for (const name of ['pinta-nativo-9-projecao.json.gz', 'pinta-nativo-9-projecao-livro.json.gz']) {
+  test('o editor da aula reabre a projeção congelada inteira: ' + name, async () => {
+    const gallery = await readPintaWorkshopBackup(gunzipSync(readFileSync(new URL('../export/__fixtures__/pinta-nativo-9-livro.json.gz', import.meta.url))).toString('utf8'))
+    const sheet = gallery.assets[0]
+    if (!sheet) throw Error('Folha esperada')
+    const encoded = JSON.parse(gunzipSync(readFileSync(new URL('../export/__fixtures__/' + name, import.meta.url))).toString('utf8'))
+    const root = decodeWorkshopProjectedMap(encoded.assets[0])
+    if (!root) throw Error('Projeção esperada')
+    const written = await writePintaLessonDocument(root, [sheet])
+    if (!written.ok) throw Error(written.reason)
+    const ref = createRef<PintaHandle>()
+    render(<PintaLesson initialDocument={written.json} handleRef={ref} />)
+    const document = await capture(ref)
+    expect(document.root).toEqual(root)
+    expect(document.assets.find(asset => asset.id === sheet.id)).toEqual(sheet)
+  })
+}
