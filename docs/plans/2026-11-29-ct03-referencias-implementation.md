@@ -1,6 +1,6 @@
 # CT03 — referências imutáveis na autoria, entrega e retomada
 
-Continuação do desenho CT03 e do host completo. Esta etapa ainda não está implementada ou ativada. Toda instalação, teste, tipo, compilação e prova em navegador roda no GitHub. Preservar as campanhas e as abas originais.
+Continuação do desenho CT03 e do host completo. Contrato, leitura privada e retenção SQL implementados e qualificados em 43890a3ba / 46337450756; serviço, bordas e consumidores ainda em implementação. Nada desta etapa foi ativado. Toda instalação, teste, tipo, compilação e prova em navegador roda no GitHub. Preservar as campanhas e as abas originais.
 
 ## Contrato e mecanismo existente
 
@@ -12,19 +12,19 @@ O snapshot pequeno contém requestId, copyGeneration, revisão de conteúdo do b
 
 ## 1. Validar a cópia real
 
-- [ ] Criar o contrato puro em core/learning e suas provas de JSON pequeno, versão futura, IDs/revisões inválidos e chaves fora do prefixo.
-- [ ] Criar o leitor de documento Pinta no Members usando a política já existente em StudioGallerySourceService: origem configurada, URL privada assinada pelo BFF, caminho exato autorizado pelo plano, sem redirecionamento, orçamento de bytes comprimidos e descomprimidos e cancelamento.
-- [ ] Validar os bytes da cópia pelo readPintaLessonDocument e calcular a impressão do conteúdo completo. Um formatVersion declarado no índice não substitui essa leitura.
+- [x] Criar o contrato puro em core/learning e suas provas de JSON pequeno, versão futura, IDs/revisões inválidos e chaves fora do prefixo.
+- [x] Criar o leitor de documento Pinta no Members usando a política já existente em StudioGallerySourceService: origem configurada, URL privada assinada pelo BFF, caminho exato autorizado pelo plano, sem redirecionamento, orçamento de bytes comprimidos e descomprimidos e cancelamento.
+- [x] Validar os bytes da cópia pelo readPintaLessonDocument e calcular a impressão do conteúdo completo. Um formatVersion declarado no índice não substitui essa leitura.
 - [ ] Provar cópia trocada, hash incompatível, arquivo cortado, dependência ausente, gzip excessivo, URL externa e prazo vencido. As provas de rede usam servidor descartável no GitHub.
 
 ## 2. Reservar, copiar e confirmar sem perder a geração
 
-- [ ] Generalizar o tipo de snapshot do GalleryCopyRepository e da coluna TypeScript, preservando lock de dono, limite de pendentes, TTL, lease e prefixo do worker.
+- [x] Generalizar o tipo de snapshot do GalleryCopyRepository e da coluna TypeScript, preservando lock de dono, limite de pendentes, TTL, lease e prefixo do worker.
 - [ ] Acrescentar o serviço de documento da aula: autorizar curso/aula/bloco/progresso/contentRevision; ler a criação lesson-pinta da revisão exata; construir destino exclusivo da geração; registrar antes da cópia.
 - [ ] Acrescentar a rota BFF de pedido pequeno. Conferir sessão ativa, perfil e impersonação; copiar apenas origem/destino recebidos do serviço; mandar a referência assinada ao endpoint interno de commit.
 - [ ] No commit, revalidar geração, dono, revisão da origem e conteúdo do bloco antes e depois da leitura. A operação pública de submit não aceita uma referência construída pelo cliente.
 - [ ] Estender SubmitStudioProjectService com a opção interna específica do documento, preservando acesso, gates, crédito, conversa, mensagem e limites. Persistir somente o snapshot pequeno validado.
-- [ ] Estender a transação do repositório para reter a geração exata junto de submission/evidence, com idempotência por pedido e recusa de geração concorrente/retirada. Falha de resposta não apaga nem repete cegamente a cópia.
+- [x] Estender a transação do repositório para reter a geração exata junto de submission/evidence, com idempotência por pedido e recusa de geração concorrente/retirada. Falha de resposta não apaga nem repete cegamente a cópia.
 - [ ] Provar dois commits concorrentes, reenvio idempotente, revisão do bloco trocada, origem avançada, cancelamento durante cópia, perda da resposta e corrida com limpeza, em Postgres descartável no GitHub.
 
 ## 3. Autoria e leitores

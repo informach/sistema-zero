@@ -1151,6 +1151,7 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     sectionProgression,
     studioBindings,
+    creations,
   )
   const getStudioCarryover = new GetStudioCarryoverService(
     checkAccess,

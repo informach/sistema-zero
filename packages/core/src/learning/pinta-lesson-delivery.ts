@@ -89,3 +89,16 @@ export type LessonCopySnapshot = GallerySubmission | PintaLessonDelivery
 export function isLessonCopySnapshot(raw: unknown): raw is LessonCopySnapshot {
   return isGallerySubmission(raw) || isPintaLessonDelivery(raw)
 }
+
+/** Only small user choices cross the public delivery route. */
+export const PintaLessonDeliveryInputSchema = z.strictObject({
+  requestId: uuid,
+  revision: z.string().min(1).max(32),
+  sourceRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+  message: z.string().max(1000).optional(),
+  messageSpoken: z.boolean().optional(),
+})
+export type PintaLessonDeliveryInput = z.infer<typeof PintaLessonDeliveryInputSchema>
+export type PintaLessonDeliveryPlan =
+  | { completed: true; result: { submittedAt: string; passed?: boolean; score?: number } }
+  | { completed: false; copyGeneration: string; snapshot: PintaLessonDelivery; copies: { source: string; destination: string }[] }

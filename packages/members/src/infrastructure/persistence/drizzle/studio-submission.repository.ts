@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { isLessonCopySnapshot } from '@sistemazero/core/learning'
+import { isLessonCopySnapshot, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import {
   and,
   asc,
@@ -89,6 +89,8 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
         )
         .limit(1)
 
+      if (isPintaLessonDelivery(rows[0]?.project) && !isPintaLessonDelivery(submission.project))
+        throw new LearningConflictError()
       if (options?.galleryRequestId) {
         const current = rows[0]?.project
         if (isLessonCopySnapshot(current) && current.requestId === options.galleryRequestId)

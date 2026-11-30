@@ -478,6 +478,7 @@ export function buildApp(
     clock,
     sectionProgression,
     studioBindings,
+    creations,
   )
   const authorizeAuthoringRuntime = new AuthorizeAuthoringRuntimeService(
     drafts,
@@ -1007,6 +1008,8 @@ export function buildApp(
   })
 
   return {
+    checkAccess,
+    sectionProgression,
     cenariosRepo,
     kidsJourneySnapshots,
     kidsJourneyProfiles,

@@ -392,6 +392,22 @@ function pintaAttempt(userId = randomUUID()) {
   return { userId, accountId: userId, generation, blockId: pintaBlockId, snapshot }
 }
 
+test.skipIf(!url)('envio legado concorrente não substitui o documento Pinta aceito', async () => {
+  const { db, sql } = get(), value = pintaAttempt(), now = new Date()
+  await new DrizzleGalleryCopyRepository(db).reserve(value, now)
+  await persist(value)
+  const legacy = pintaAssetToWire(createAsset({ kind: 'pixel-sprite', name: 'aba antiga', frameSize: 16 }))
+  await expectRejected(new DrizzleStudioSubmissionRepository(db).upsert({
+    id: randomUUID(), userId: value.userId, accountId: value.accountId,
+    blockId: value.blockId, lessonId, courseId, project: legacy, submittedAt: now,
+  }, { revision }), 'LEARNING_CONFLICT')
+  const [saved] = await sql.unsafe('select project,previous_project from members.studio_submissions where user_id=$1 and block_id=$2', [value.userId, value.blockId])
+  expect(saved?.project).toEqual(value.snapshot)
+  expect(saved?.previous_project).toBeNull()
+  const evidence = await sql.unsafe('select id from members.lesson_evidence where user_id=$1 and block_id=$2', [value.userId, value.blockId])
+  expect(evidence).toHaveLength(1)
+})
+
 test.skipIf(!url)(
   'documento Pinta retém a geração aceita e devolve seu recibo no retry concorrente',
   async () => {
