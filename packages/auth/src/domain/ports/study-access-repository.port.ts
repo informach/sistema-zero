@@ -15,7 +15,8 @@ export interface StudyGrant {
 
 export interface StudyDevice {
   id: string
-  accountUserId: string
+  accountUserId: string | null
+  familyId: string | null
   activeSessionId: string | null
   expiresAt: Date
 }
@@ -48,6 +49,9 @@ export interface StudyPurgeResult {
 }
 
 export interface StudyAccessRepository {
+  forgetAsParent(actor: GuardianAuthorizationDecision['actor'], deviceHash: string): Promise<void>
+  /** All authorizers for one guarded child; caller supplies its current authorization. */
+  listProfileGrants(profileId: string): Promise<StudyGrant[]>
   /** Public parent mutations recheck the current session and authority inside their commit. */
   createAsParent(
     authority: GuardianAuthorizationDecision,

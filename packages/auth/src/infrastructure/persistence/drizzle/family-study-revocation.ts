@@ -21,7 +21,6 @@ export async function revokeGuardianStudyAccess(
     .from(studyDevices)
     .where(
       and(
-        eq(studyDevices.accountUserId, userId),
         inArray(
           studyDevices.id,
           tx.select({ id: studyGrants.deviceId }).from(studyGrants).where(grantsForGuardian),
@@ -53,7 +52,6 @@ export async function revokeGuardianStudyAccess(
     .set({ activeSessionId: null, activeGrantId: null })
     .where(
       and(
-        eq(studyDevices.accountUserId, userId),
         or(
           inArray(
             studyDevices.activeGrantId,

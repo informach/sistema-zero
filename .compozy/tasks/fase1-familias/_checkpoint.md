@@ -2,6 +2,20 @@
 
 ## Diretriz atual: execução sequencial
 
+**P1-02 ativa; P1-01 única concluída.** a62d79e8b89081829b1e45a637801bde8d82ed17 publicado: tipos14GitHub46390815532 eSQL7GitHub46390815450 SUCCESS; SSHsuccess. Authstagingainda8ad no preflight30/11 09:57Z. Não registrar dependências públicas familiares antes de confirmar implantação do produtor preparado e saída dos writers anteriores. Nova oferta não liberada.
+
+**WIP atual pronto para qualificação/publicação aditiva:** aparelho familyId durável, criador snapshot nullable SEMFK, gestão de grants por guardião atual de cada perfil; arquivo terminal study_grant_history, UNIQUE(device_id,profile_id) original INALTERADO. Histórico não autoriza sessão/código; renew/rename409 e revokeidem; TX arquivo→sessão→slot atômica, retenção endedAt original. Forget atual para TODOS perfis inclusivehistory, SID/recência/associação e minDeadline até fim; rollbackempty/twochildren provados. Recovery_pending não permite Study; pais continuamregularização. ReadCurrentParentSession agora retorna expiresAt. Core/UX não alterados.
+
+**Migração inédita final0038_chief_kylun**, geradaCLI. Drafts chubby/low/tense arquivados .tmp e removidos peloCLI OFICIAL drop (genuinePTYviaPythonpywinpty, sótargetuntracked/último+backupcomparado;0037preservada). SemediçãoSQL/snapshot/journalmanual. SemCREATEINDEXativo nemDROPdoindexprodutivo. check:migrations+drizzle-kitcheckaprovados. NÃOreusar DBlegacyantigos comrascunhos0038aplicados; finalfresco= fase1_study_20261130_final_tests, URL15480sintética. Familyharness semprecriaDBrandompróprio a partirfase1_auth.
+
+**Provas frescas:** famíliaSQL131/588(logphase1-study-family-chief-final.log), legacySQL28/151(logphase1-study-legacy-chief-final.log). Novocasosarquivo3/15+SQLordemdeleçãolegacy, rollback, retenção; recoveryRED0/1 antescorrigir. Reviews-006 quatroachadosresolvidos(P1DDLwriter, P1indexativo,P2minprazo,P2recuperação), revisõesindependentesconfirmaram. Preflightreadonlydocs/evidencias/p1-02/device-migration-preflight.json:38devices45grants0codes0famílias,0duplicados,uniqueoriginalvalid. NenhumIDpessoal/segredosaíram.
+
+**Ativação/rollback:** docs/implantacao/fase-1/dispositivos-estudo.md e ADR002. Publicação aditiva vem antes; novasrotasguardians/invites continuamFISICAMENTEausentes. ConfirmarAuthnovoREADY/SHA+writersoldretirados ANTES backfill/ensaio/integrarBFFrotasUX. Semativação retroativa sobreoperaçõeslegadasnajanela. Apósnovoarquivoativado, rollbacksomentehistoryaware/rollforward, nãoretornaraoONCONFLICTque reabriaencerrado. GateP1-20 exigeprepararAuthproduçãoprimeiro;nenhumaescritaprodautorizadaagora.
+
+Próximo: fechar revisão/documentos/checagensfocadas e publicar somenteessescaminhosAuth+docs+migration0038; Gateway32linhas+teste continuamFORA. Checkoutalternativo C:/Users/tocha/projects/sistema-zero-auth-study-compat-20261130 criadoDETACHEDa62, CLEAN/semalterações, NÃOécheckoutativo nemfoipublicado(patchintermediáriodispensadopeloarquivoseparado). A etapa seguecomdemaisleitores/seleção/edição/arquivo,cerca legado,admissãofontes/capacidade,aferição,remoçãoadultaV2 eUIintegradasabertas. NãoavançarP1-03/04/10.
+
+## Histórico dos blocos anteriores
+
 P1-02 ativa. CT01 já publicado em af0e4cff23ba6f5f5bc2f2e66bc03621acfbe1b6; tipos14 desse commit passaram no GitHub46386999929 (incluindo interfaces), UI/SSH também passaram. SQL7 consumidor b0 passou46385964514; ainda não confundir com implantação do consumidor.
 
 Novo bloco de estudo WIP pronto para publicação após fechamento das provas: acompanhante organize_activities cria código/aparelho, reconhece, entra, faz refresh e lê o próprio perfil sem ser comprador. Comandos parentais revalidam sessão/guarda/versão dentro da TX, com locks na ordem da retirada e prazo até depois do INSERT. Nenhuma migração nova. SQL público9/28, legado28/150, HTTP5/18; regressão família final116/525 aprovada. Reviews-005: dois achados resolvidos (UUID maiúsculo, expiração de prova/guarda durante reconhecimento), ambos RED0/2, revisão independente confirmou correções. ADR002 e docs/familia-responsaveis.md delimitam o bloco e o restante.

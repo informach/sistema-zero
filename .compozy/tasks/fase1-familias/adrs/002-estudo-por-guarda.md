@@ -12,6 +12,10 @@ Reconhecimento por cookie de aparelho é leitura privada. Não retornar toda a l
 
 ## Trabalho desta etapa
 
+O aparelho tem familyId durável; o cadastrador é snapshot histórico sem FK e não é autoridade universal. Dentro da família, mudar autorizador não muda o perfil nem o aparelho: encerra/arquiva o grant anterior e cria outro ID. O slot atual conserva o UNIQUE produtivo original; o arquivo terminal fica em tabela nova, sem participação na autenticação. Não substituir índice de tabela ativa para guardar histórico.
+
+Esquecer o aparelho exige autoridade atual sobre todos os perfis associados, inclusive histórico; conserva o menor prazo de todos os fatos até a validação final. Recuperação mantém autoridade parental de regularização, mas suspende estudo, código e sessão. A implantação aditiva precede a ativação e as rotas públicas novas. Regras de convivência, rollback e provas estão em docs/implantacao/fase-1/dispositivos-estudo.md.
+
 Primeiro, provar e integrar criação/lista/entrada/renovação para acompanhante e recusa após expiração/retirada. Depois, concluir a vinculação do aparelho à família durável e a gestão compartilhada de autorizações, preservando isolamento entre famílias e o histórico. A existência de SQL permissivo para acompanhante não equivale a aplicação pública integrada. Não fechar P1-02 no primeiro teste verde.
 
 Leitores do perfil, irmãos e sessões, coerência de tokens e exclusão adulta também precisam usar suas autoridades próprias. Os direitos de conteúdo pertencem à P1-03: nenhuma sessão de identidade confere assinatura ou direito comercial por inferência. A nova oferta permanece fechada até a fase inteira ser qualificada.

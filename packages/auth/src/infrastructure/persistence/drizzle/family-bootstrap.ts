@@ -2,7 +2,7 @@ import {
   FAMILY_MEMBER_PERMISSIONS,
   PROFILE_GUARDIAN_PERMISSIONS,
 } from '@sistemazero/core/family-identity'
-import { and, eq, ne, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull, ne, sql } from 'drizzle-orm'
 import { FamilyStateConflictError } from '../../../domain/family/family.errors'
 import type { Database } from './db'
 import {
@@ -11,6 +11,8 @@ import {
   guardianAuthorities,
   profileGuardians,
   profiles,
+  studyDevices,
+  studyGrants,
 } from './schema'
 
 type FamilyWriteDb = Pick<Database, 'select' | 'insert' | 'update' | 'execute'>
@@ -154,5 +156,39 @@ export async function attachLegacyProfileGuardian(
       .where(and(eq(profiles.id, profileId), sql`${profiles.custodyKind} is null`))
       .returning({ id: profiles.id })
     if (changed.length !== 1) throw new FamilyStateConflictError()
+  }
+  // Explicit backfill protocol: preserve an existing browser while its siblings migrate.
+  // Bind it only when every unrevoked delegation has canonical custody in this same family.
+  const devices = await tx
+    .select({ id: studyDevices.id })
+    .from(studyDevices)
+    .where(
+      and(
+        eq(studyDevices.accountUserId, userId),
+        isNull(studyDevices.familyId),
+        inArray(
+          studyDevices.id,
+          tx
+            .select({ id: studyGrants.deviceId })
+            .from(studyGrants)
+            .where(eq(studyGrants.profileId, profileId)),
+        ),
+      ),
+    )
+    .orderBy(asc(studyDevices.id))
+    .for('update')
+  for (const device of devices) {
+    const children = await tx
+      .select({ custodyKind: profiles.custodyKind, familyId: profiles.familyId })
+      .from(studyGrants)
+      .innerJoin(profiles, eq(profiles.id, studyGrants.profileId))
+      .where(and(eq(studyGrants.deviceId, device.id), isNull(studyGrants.revokedAt)))
+    if (
+      children.length &&
+      children.every(
+        (child) => child.custodyKind === 'family_account' && child.familyId === familyId,
+      )
+    )
+      await tx.update(studyDevices).set({ familyId }).where(eq(studyDevices.id, device.id))
   }
 }

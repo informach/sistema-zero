@@ -13,6 +13,7 @@ import {
   passwordResetTokens,
   profiles,
   refreshTokens,
+  studyDevices,
   userDeletionReceipts,
   users,
 } from './schema'
@@ -168,6 +169,10 @@ export class DrizzleUserRepository implements UserRepository {
           profileIds: ownedProfiles.map((profile) => profile.id),
         })
         .onConflictDoNothing({ target: accountDeletionPreparations.userId })
+      // Legacy-only devices still belong to this login. Canonical custody uses adult removal V2.
+      await tx
+        .delete(studyDevices)
+        .where(and(eq(studyDevices.accountUserId, id), isNull(studyDevices.familyId)))
       const [deleted] = await tx.delete(users).where(eq(users.id, id)).returning({ id: users.id })
       // Resultado explícito distingue o no-op concorrente sem criar recibo falso.
       if (!deleted) return false

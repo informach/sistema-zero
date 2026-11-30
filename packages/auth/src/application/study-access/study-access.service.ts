@@ -46,11 +46,10 @@ export class StudyAccessService {
 
   async list(claims: AccessTokenClaims, profileId: string, deviceToken?: string) {
     const scope = await this.requireProfile(claims, profileId, false)
-    const account = scope.accountUserId
     const device = deviceToken
       ? await this.repository.getDevice(deviceHash(deviceToken), new Date())
       : null
-    const grants = await this.repository.listGrants(account, profileId)
+    const grants = await this.repository.listProfileGrants(scope.profile.id)
     assertCurrent(scope.validUntil)
     return {
       grants: grants.map((grant) => ({
@@ -201,7 +200,11 @@ export class StudyAccessService {
    */
   async forgetDevice(claims: AccessTokenClaims, deviceToken: string) {
     const account = requireParent(claims)
-    await this.repository.forgetDevice(deviceHash(deviceToken), account, new Date())
+    if (claims.kids?.kind !== 'parent') throw new StudyAccessRequiredError()
+    await this.repository.forgetAsParent(
+      { userId: account, sessionId: claims.kids.sessionId },
+      deviceHash(deviceToken),
+    )
   }
 
   async disconnect(deviceToken: string, profileId: string) {
@@ -213,10 +216,10 @@ export class StudyAccessService {
     grantId: string,
     input: { action: 'renew' | 'revoke' | 'rename'; durationDays?: number; label?: string },
   ) {
-    const account = requireParent(claims)
+    requireParent(claims)
     const now = new Date()
     const target = await this.repository.findGrant(grantId)
-    if (!target || target.accountUserId !== account) throw new StudyAccessRequiredError()
+    if (!target) throw new StudyAccessRequiredError()
     const scope = await this.requireProfile(claims, target.profileId)
     let changed = false
     if (input.action === 'renew')

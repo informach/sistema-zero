@@ -20,7 +20,7 @@ Não ligar as rotas públicas de família antes dessas dependências.
 - Migração `0031_illegal_matthew_murdock` é aditiva: família durável, permissões financeiras separadas da guarda, provas, convites opacos e histórico de consentimentos. A custódia legada permanece anulável até backfill e integração dos escritores.
 - `DrizzleFamilyRepository` consulta autoridade e sessão atuais; `GuardianService` exige sessão parental real e login recente nas retiradas. A ponte de proprietário legado preserva IDs sem inventar aceite ou consentimento.
 - Convites guardam somente hash; o segredo é entregue uma vez. Reemissão retira a geração anterior atomicamente. Destinatário conhecido e versão da relação são fixados na emissão; uma retirada invalida convites anteriores, inclusive outro que ainda não foi aceito. Aceite e auditoria são atômicos.
-- `0032_mighty_plazm` integra a retirada aos aparelhos, códigos e sessões. A ativação fixa `activeGrantId` antes do refresh; código tem `revokedAt` separado. Troca de autorizador ou expiração aposenta a credencial antiga (`tokenHash=null`, `retiredAt`) e cria outro ID, preservando grants encerrados e o índice existente. Escritores e retirada compartilham a cerca da conta antes dos locks de aparelho.
+- `0032_mighty_plazm` integra a retirada aos aparelhos, códigos e sessões. A ativação fixa `activeGrantId` antes do refresh; código tem `revokedAt` separado. Na regra original, trocar autorizador aposentava o aparelho; a0038 substitui isso pela custódia familiar e arquivo do grant. Trocar de família ou vencer a credencial continua aposentando o aparelho (`tokenHash=null`, `retiredAt`), sem reabrir sessões antigas. Escritores e retirada compartilham a cerca da conta antes dos locks de aparelho.
 - A migration31 anterior era inédita e não aplicada, comprovado por consulta readonly em staging/produção. Foi regenerada pelo script oficial sem índice em tabela ativa; não houve edição manual de SQL nem waiver do guard `check:migrations`. Evidência em `docs/implantacao/fase-1/migration-preflight.json`.
 - Os módulos HTTP novos ainda não são registrados na aplicação pública neste recorte. Integração dos leitores/dispositivos, exclusão sem cascata dos filhos, admissão e interface permanecem na tarefa P1-02. Este componente não conclui a fase.
 - `tests/db/family-identity.test.ts` usa DB aleatório próprio e migrações reais; `FAMILY_IDENTITY_TEST_REQUIRED=1` torna a prova obrigatória na CI SQL. Nunca usar URL de produção.
@@ -263,10 +263,10 @@ verifica a conta para uma vaga ainda sem perfil.
   autorização viva → `DEVICE_OTHER_FAMILY` (409), sem consumir o código e sem revelar a outra família.
 - **Limite do resgate:** só FALHAS contam (10 por IP em 10 min, `attemptsExhausted` lê, `takeAttempt`
   conta); sucesso e repetição idempotente não. Depende de `TRUST_PROXY`/`TRUSTED_PROXY_HOPS` corretos.
-- `saveGrant` conserva `id`/`createdAt` ao reautorizar; `revoke`/`revokeOnDevice` derrubam na hora a
+- Desde a0038, `saveGrant` conserva `id`/`createdAt` apenas no slot não encerrado do mesmo autorizador. Encerramento/troca gera ID novo e arquivo terminal; o índice produtivo original permanece. `revoke`/`revokeOnDevice` derrubam na hora a
   família da sessão aberta com aquela autorização (lock do aparelho antes da autorização).
 - **Logout `allSessions`** com refresh de ALUNO revoga só a família dele.
-- **`/auth/kids/forget`** exige Bearer de responsável recente da família dona do navegador.
+- **`/auth/kids/forget`** exige Bearer parental recente e autoridade atual sobre todos os perfis associados ao aparelho, inclusive arquivo retido. Cadastrador financeiro não basta.
 - **Seleção/saída antigas de perfil** recusam contexto Kids (`KIDS_CONTEXT_FORBIDDEN`, 403) pelo header
   do Gateway ou pela família do refresh enviado.
 - **Purga:** `purgeExpiredRecords` (application/maintenance) isola a purga do acesso por aparelho
@@ -840,6 +840,10 @@ A única mutação institucional S2S é `POST /auth/internal/institution-link-so
 Prova SQL do protocolo: `TEST_DATABASE_URL=<banco isolado> bun test tests/db/institution-links.test.ts`. Métodos de semente de projeção existem somente em `tests/fakes/institution-link-projection.ts`, não no serviço/porta/repositório produtivo.
 
 ## Autoridade parental atual (fase1, 30/11/2026)
+
+P1-02, aparelhos: a0038 adiciona family_id durável e study_grant_history, mantendo UNIQUE(device_id,profile_id) na tabela atual. Criador do aparelho é snapshot nullable sem FK, não autorização. Guardiões atuais gerenciam por perfil sem trocar pagador/autoria; gravações revalidam SID, recência, guarda e versão sob transação. Arquivar→encerrar sessão→substituir slot é atômico; arquivo nunca autoriza token/código. Retenção conta término original. VerifiedParentSession inclui expiresAt para aplicar também o prazo do SID em operações sem perfil. Recuperação é recusada para estudo e permanece disponível para regularização parental.
+
+Não criar índice em tabela ativa para esse protocolo. O runbook docs/implantacao/fase-1/dispositivos-estudo.md separa publicação aditiva de ativação: novas rotas familiares continuam ausentes até o produtor preparado estar implantado e os writers anteriores deixarem de atender. Sem backfill/ensaio remoto antes dessa prova; rollback após ativação somente para versão que compreenda o arquivo. A oferta não é liberada por esse bloco.
 
 `POST /auth/internal/guardian-authorization` é S2S com token obrigatório, sem headers X-Auth-* públicos. Uma consulta valida SID parental atual, conta ativa sem intenção de exclusão, perfil ativo, permissão específica, guarda e prova vigente. Retorno mínimo ligado ao usuário/SID/perfil/permissão; validade máxima2s, limitada pela sessão, guarda e prova. `manage_consents` não decorre de `read_progress` nem de associação financeira. Recuperação mantém ações de responsáveis já autorizados; não libera sessão de estudo.
 

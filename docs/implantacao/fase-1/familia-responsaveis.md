@@ -44,9 +44,11 @@ O acompanhante com organize_activities vigente pode liberar o aparelho por códi
 
 Os comandos públicos verificam sessão parental atual, autenticação recente e versão de autoridade novamente na própria transação. Mantêm a ordem ator → usuário → perfil → sessão → aparelho → autorização. Janela vencida durante espera ou INSERT faz rollback, inclusive do aparelho recém-criado. Reconhecimento não usa a lista financeira como diretório canônico e limita nomes ao escopo autorizado; o menor prazo da guarda/prova é aplicado também antes do retorno.
 
-Provas focadas: nove casos SQL públicos/28asserções, além da regressão de família, 28casos SQL legados de estudo/150asserções e cinco testes HTTP do próprio perfil/18asserções. Dois achados da revisão estão em reviews-005, com reprodução da falha e correção. Qualificação remota do novo bloco ainda pendente; esses testes não equivalem ao fechamento da P1-02.
+O primeiro bloco foi publicado em a62d79e8b: nove casos SQL públicos/28asserções, regressão de família116/525, legado28/150 e HTTP5/18. Tipos14 e SQL7 desse SHA passaram no GitHub (46390815532/46390815450). Reviews-005 registra dois achados corrigidos com RED/GREEN. Isso não comprova implantação nem encerra a P1-02.
 
-Ainda faltam neste tema a vinculação durável aparelho/família, a gestão entre guardiões e a revisão dos demais leitores/edições/seleção, incluindo a cerca de sessões legadas após custódia explícita. Admissão por fonte, aferição, exclusão adulta V2 e experiência integrada permanecem abertos. A nova oferta não foi liberada.
+A integração seguinte acrescenta aparelho vinculado à família, gestão compartilhada por perfil, auditoria do ator real e arquivo terminal sem substituir o índice produtivo. Esquecimento integral confere todos os filhos, a sessão e o menor prazo até o fim; recuperação suspende estudo sem impedir regularização parental. Migração e ativação seguem o [runbook dos aparelhos](dispositivos-estudo.md), com retirada dos escritores anteriores comprovada antes de abrir o novo fluxo público. O preflight apenas lê staging; nenhuma família real foi ativada por ele.
+
+Ainda faltam qualificação remota/implantação desse novo bloco e a revisão dos demais leitores/edições/seleção, incluindo a cerca de sessões legadas após custódia explícita. Admissão por fonte, aferição, exclusão adulta V2 e experiência integrada permanecem abertos. A nova oferta não foi liberada.
 
 ## Frentes preservadas
 

@@ -28,6 +28,7 @@ import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import { createLogger } from '@sistemazero/core/logging'
 import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
 import { and, eq, sql } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import postgres from 'postgres'
@@ -64,6 +65,7 @@ import { DrizzleProfileRepository } from '../../src/infrastructure/persistence/d
 import { DrizzleRefreshTokenRepository } from '../../src/infrastructure/persistence/drizzle/refresh-token.repository'
 import {
   auditLogs,
+  schema as authSchema,
   consentPolicies,
   consentPolicyReviews,
   consentPolicyWithdrawals,
@@ -78,6 +80,7 @@ import {
   profiles,
   refreshTokenFamilies,
   studyCodes,
+  studyGrantHistory,
   studyGrants,
   users,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -260,6 +263,14 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         studies,
       ),
     }
+  }
+
+  function observedDatabase(logQuery: (query: string, params: unknown[]) => void) {
+    return drizzle(current().sql, {
+      schema: authSchema,
+      casing: 'snake_case',
+      logger: { logQuery },
+    })
   }
 
   test('estudo público do acompanhante cria, reconhece, entra e renova sem ser comprador', async () => {
@@ -563,6 +574,669 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       await current().sql.unsafe(`drop trigger ${tag} on auth.study_grants`)
       await current().sql.unsafe(`drop function auth.${tag}()`)
     }
+  })
+
+  test('estudo familiar compartilha o aparelho entre guardiões sem retirar o acesso do outro filho', async () => {
+    const home = await household(),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const delegate = await companion(siblingId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet compartilhado',
+    })
+    const next = await second.service.create(second.claims, {
+      profileId: siblingId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Mesmo tablet',
+    })
+    if (!('grant' in first) || !first.grant || !('grant' in next) || !next.grant)
+      throw new Error('Grants ausentes.')
+    const grants = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.profileId, siblingId))
+    const [original] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, first.grant.id))
+    expect(grants[0]?.deviceId).toBe(original?.deviceId)
+    expect(original?.accountUserId).toBe(home.principalId)
+    const entered = await second.service.enter({ deviceToken, profileId: siblingId })
+    expect(
+      await repository.revokeCompanion({
+        actorUserId: home.principalId,
+        guardianUserId: delegate.userId,
+        profileId: siblingId,
+        expectedVersion: 1,
+        requestId: randomUUID(),
+        now: new Date(),
+      }),
+    ).toMatchObject({ outcome: 'revoked' })
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect((await principal.service.recognize(deviceToken)).profiles.map((p) => p.id)).toEqual([
+      home.profileId,
+    ])
+    expect(
+      await principal.service.enter({ deviceToken, profileId: home.profileId }),
+    ).toHaveProperty('tokens')
+  })
+
+  test('estudo familiar troca o autorizador preservando a autorização encerrada e a criança', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet de casa',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    const old = await principal.service.enter({ deviceToken, profileId: home.profileId })
+    const next = await second.service.create(second.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Autorizado pelo acompanhante',
+    })
+    if (!('grant' in next) || !next.grant) throw new Error('Grant novo ausente.')
+    expect(next.grant.id).not.toBe(first.grant.id)
+    const [ended] = await current()
+      .db.select()
+      .from(studyGrantHistory)
+      .where(eq(studyGrantHistory.id, first.grant.id))
+    expect(ended?.revokedAt).toBeInstanceOf(Date)
+    expect(ended?.accountUserId).toBe(home.principalId)
+    expect(await principal.issuer.verifyAccessToken(old.tokens.accessToken)).toBeNull()
+    const entered = await second.service.enter({ deviceToken, profileId: home.profileId })
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).toMatchObject({
+      sub: home.profileId,
+      pfl: { accountId: delegate.userId },
+    })
+  })
+
+  test('estudo familiar permite gerenciar a autorização de outro guardião sem assumir sua autoria', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await second.service.create(second.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet do acompanhante',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    expect((await principal.service.list(principal.claims, home.profileId)).grants).toHaveLength(1)
+    await principal.service.update(principal.claims, first.grant.id, {
+      action: 'rename',
+      label: 'Tablet da família',
+    })
+    await principal.service.update(principal.claims, first.grant.id, { action: 'revoke' })
+    const [ended] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, first.grant.id))
+    expect(ended?.revokedAt).toBeInstanceOf(Date)
+    expect(ended?.accountUserId).toBe(delegate.userId)
+  })
+
+  test('estudo familiar preserva a exclusão legada de aparelho sem custódia canônica', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      studies = new DrizzleStudyAccessRepository(current().db),
+      createdAt = new Date(),
+      deviceHash = sha256Hex(randomBytes(32).toString('base64url'))
+    expect(
+      await studies.createGrant({
+        accountUserId: userId,
+        profileId,
+        deviceHash,
+        label: 'Aparelho legado descartável',
+        expiresAt: new Date(createdAt.getTime() + 86400000),
+        now: createdAt,
+      }),
+    ).not.toBeNull()
+    await new DrizzleUserRepository(current().db).deleteById(userId)
+    expect(await studies.getDevice(deviceHash, new Date())).toBeNull()
+  })
+
+  test('estudo familiar só esquece o aparelho com autoridade sobre todos os filhos e registra o ator real', async () => {
+    const home = await household(),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const delegate = await companion(siblingId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Tablet de todos',
+    })
+    await second.service.create(second.claims, {
+      profileId: siblingId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Mesmo aparelho',
+    })
+    const entered = await second.service.enter({ deviceToken, profileId: siblingId }),
+      studies = new DrizzleStudyAccessRepository(current().db),
+      device = await studies.getDevice(sha256Hex(deviceToken), new Date())
+    if (!device) throw new Error('Aparelho ausente.')
+    expect(device.familyId).toBe(home.family.id)
+    expect(
+      await rejectionOf(() => second.service.forgetDevice(second.claims, deviceToken)),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).not.toBeNull()
+    await principal.service.forgetDevice(principal.claims, deviceToken)
+    expect(await second.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect(await studies.getDevice(sha256Hex(deviceToken), new Date())).toBeNull()
+    const [audit] = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(eq(auditLogs.targetId, device.id), eq(auditLogs.action, 'auth.study.device_forgotten')),
+      )
+    expect(audit?.actorId).toBe(home.principalId)
+  })
+
+  test('estudo familiar não confunde o mesmo guardião em duas famílias e não consome o código recusado', async () => {
+    const home = await household(),
+      other = await household(),
+      flow = await publicStudyServices(home.principalId),
+      otherFlow = await publicStudyServices(other.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await companion(other.profileId, ['organize_activities'], home.principalId)
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Família original',
+    })
+    const issued = await flow.service.create(flow.claims, {
+      profileId: other.profileId,
+      mode: 'code',
+      durationDays: 7,
+      label: 'Outra família do mesmo responsável',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código ausente.')
+    expect(
+      await rejectionOf(() =>
+        flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' }),
+      ),
+    ).toMatchObject({ code: 'DEVICE_OTHER_FAMILY' })
+    const [code] = await current()
+      .db.select()
+      .from(studyCodes)
+      .where(eq(studyCodes.profileId, other.profileId))
+    expect(code?.consumedAt).toBeNull()
+    expect(await flow.service.enter({ deviceToken, profileId: home.profileId })).toHaveProperty(
+      'tokens',
+    )
+    expect(
+      await otherFlow.service.redeem({
+        code: issued.code,
+        deviceToken: randomBytes(32).toString('base64url'),
+        ip: '127.0.0.1',
+      }),
+    ).toMatchObject({ profileId: other.profileId })
+  })
+
+  test('estudo familiar não aceita aparelhos de uma família encerrada', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Família encerrada',
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    await current()
+      .db.update(familyAccounts)
+      .set({ state: 'closed' })
+      .where(eq(familyAccounts.id, home.family.id))
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect((await flow.service.recognize(deviceToken)).profiles).toEqual([])
+    expect(
+      await rejectionOf(() => flow.service.enter({ deviceToken, profileId: home.profileId })),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+  })
+
+  test('estudo familiar não efetiva alteração sem sua auditoria', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const created = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Nome antes da falha',
+    })
+    if (!('grant' in created) || !created.grant) throw new Error('Grant ausente.')
+    const id = created.grant.id,
+      tag = `study_audit_${randomUUID().replaceAll('-', '')}`
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.action = 'auth.study.rename' then raise exception 'owned study audit failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.audit_logs for each row execute function auth.${tag}()`,
+    )
+    try {
+      expect(
+        await databaseError(() =>
+          flow.service.update(flow.claims, id, { action: 'rename', label: 'Nome sem auditoria' }),
+        ),
+      ).toBe('P0001')
+      const [grant] = await current().db.select().from(studyGrants).where(eq(studyGrants.id, id))
+      expect(grant?.label).toBe('Nome antes da falha')
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.audit_logs`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+  })
+
+  test('estudo familiar desfaz o esquecimento quando a primeira prova vence durante a validação do segundo filho', async () => {
+    const home = await household(),
+      siblingId = await legacyProfile(home.principalId)
+    await repository.preserveLegacyOwner(home.principalId, siblingId, now)
+    const flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    for (const profileId of [home.profileId, siblingId])
+      await flow.service.create(flow.claims, {
+        profileId,
+        mode: 'current',
+        deviceToken,
+        durationDays: 7,
+        label: 'Tablet da prova curta',
+      })
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão parental ausente.')
+    const ordered = [home.profileId, siblingId].sort(),
+      readAt = new Date()
+    const [firstGuardian] = await current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(
+          eq(profileGuardians.profileId, ordered[0] ?? ''),
+          eq(profileGuardians.userId, home.principalId),
+        ),
+      )
+    if (!firstGuardian) throw new Error('Guarda ausente.')
+    await current()
+      .db.update(guardianAuthorities)
+      .set({ expiresAt: new Date(readAt.getTime() + 500) })
+      .where(eq(guardianAuthorities.id, firstGuardian.authorityDecisionRef))
+    let observedAt = readAt,
+      audited = false,
+      advanced = false
+    // Observe real SQL boundaries. No authorization decision or persistence is replaced.
+    const observedDb = observedDatabase((query, params) => {
+      if (query.startsWith('insert into "auth"."audit_logs"')) audited = true
+      if (
+        audited &&
+        query.includes('left join "auth"."profile_guardians"') &&
+        params.includes(ordered[1])
+      ) {
+        observedAt = new Date(readAt.getTime() + 1000)
+        advanced = true
+      }
+    })
+    const studies = new DrizzleStudyAccessRepository(observedDb, { clock: () => observedAt })
+    const error = await rejectionOf(() =>
+      studies.forgetAsParent(
+        { userId: home.principalId, sessionId: flow.claims.kids?.sessionId ?? '' },
+        sha256Hex(deviceToken),
+      ),
+    )
+    expect(advanced).toBe(true)
+    expect(error).toMatchObject({ code: 'STUDY_AUTHORITY_UNAVAILABLE' })
+    expect(
+      await new DrizzleStudyAccessRepository(current().db).getDevice(
+        sha256Hex(deviceToken),
+        readAt,
+      ),
+    ).not.toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.actorId, home.principalId),
+            eq(auditLogs.action, 'auth.study.device_forgotten'),
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('estudo histórico mantém o SQL do escritor anterior válido sem oferecer credencial arquivada', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      flow = await publicStudyServices(userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const issued = await flow.service.create(flow.claims, {
+      profileId,
+      mode: 'code',
+      durationDays: 7,
+      label: 'Código anterior',
+    })
+    if (!('code' in issued) || !issued.code) throw new Error('Código ausente.')
+    await flow.service.redeem({ code: issued.code, deviceToken, ip: '127.0.0.1' })
+    const [original] = (await flow.service.list(flow.claims, profileId)).grants
+    if (!original) throw new Error('Autorização original ausente.')
+    const oldSession = await flow.service.enter({ deviceToken, profileId })
+    await flow.service.update(flow.claims, original.id, { action: 'revoke' })
+    const next = await flow.service.create(flow.claims, {
+      profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Nova autorização',
+    })
+    if (!('grant' in next) || !next.grant) throw new Error('Autorização nova ausente.')
+    const [active] = await current()
+      .db.select()
+      .from(studyGrants)
+      .where(eq(studyGrants.id, next.grant.id))
+    if (!active) throw new Error('Slot atual ausente.')
+    // Frozen SQL contract of a62d79e8b saveGrant, exercised against the real expanded schema.
+    const [legacyWrite] = await current()
+      .db.insert(studyGrants)
+      .values({
+        id: randomUUID(),
+        accountUserId: userId,
+        profileId,
+        deviceId: active.deviceId,
+        label: 'Escritor anterior',
+        expiresAt: active.expiresAt,
+        createdAt: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: [studyGrants.deviceId, studyGrants.profileId],
+        set: {
+          label: 'Escritor anterior',
+          expiresAt: active.expiresAt,
+          revokedAt: null,
+          lastUsedAt: null,
+        },
+      })
+      .returning()
+    expect(legacyWrite?.id).toBe(next.grant.id)
+    expect(
+      await current().db.select().from(studyGrants).where(eq(studyGrants.profileId, profileId)),
+    ).toHaveLength(1)
+    expect(
+      await current()
+        .db.select()
+        .from(studyGrantHistory)
+        .where(eq(studyGrantHistory.id, original.id)),
+    ).toHaveLength(1)
+    expect(await flow.issuer.verifyAccessToken(oldSession.tokens.accessToken)).toBeNull()
+    expect(
+      await rejectionOf(() =>
+        flow.service.redeem({ code: issued.code ?? '', deviceToken, ip: '127.0.0.1' }),
+      ),
+    ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(
+      await rejectionOf(() =>
+        flow.service.update(flow.claims, original.id, { action: 'renew', durationDays: 7 }),
+      ),
+    ).toMatchObject({ code: 'STUDY_GRANT_CLOSED' })
+    expect(await flow.service.enter({ deviceToken, profileId })).toHaveProperty('tokens')
+  })
+
+  test('estudo histórico faz rollback do arquivo e da sessão se a nova autorização falha', async () => {
+    const home = await household(),
+      delegate = await companion(home.profileId, ['organize_activities']),
+      principal = await publicStudyServices(home.principalId),
+      second = await publicStudyServices(delegate.userId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await principal.service.create(principal.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Autorização a preservar',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    const originalId = first.grant.id,
+      session = await principal.service.enter({ deviceToken, profileId: home.profileId }),
+      tag = `study_replace_${randomUUID().replaceAll('-', '')}`
+    await current().sql.unsafe(
+      `create function auth.${tag}() returns trigger language plpgsql as $$ begin if NEW.profile_id = '${home.profileId}'::uuid and NEW.id <> '${originalId}'::uuid then raise exception 'owned replacement failure'; end if; return NEW; end $$`,
+    )
+    await current().sql.unsafe(
+      `create trigger ${tag} before insert on auth.study_grants for each row execute function auth.${tag}()`,
+    )
+    try {
+      expect(
+        await databaseError(() =>
+          second.service.create(second.claims, {
+            profileId: home.profileId,
+            mode: 'current',
+            deviceToken,
+            durationDays: 7,
+            label: 'Substituição que deve falhar',
+          }),
+        ),
+      ).toBe('P0001')
+      expect(await principal.issuer.verifyAccessToken(session.tokens.accessToken)).not.toBeNull()
+      const [original] = await current()
+        .db.select()
+        .from(studyGrants)
+        .where(eq(studyGrants.id, originalId))
+      expect(original).toMatchObject({
+        revokedAt: null,
+        accountUserId: home.principalId,
+        label: 'Autorização a preservar',
+      })
+      expect(
+        await current()
+          .db.select()
+          .from(studyGrantHistory)
+          .where(eq(studyGrantHistory.id, originalId)),
+      ).toHaveLength(0)
+    } finally {
+      await current().sql.unsafe(`drop trigger ${tag} on auth.study_grants`)
+      await current().sql.unsafe(`drop function auth.${tag}()`)
+    }
+  })
+
+  test('estudo histórico conta retenção do vencimento original e não da data do arquivo', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    const first = await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Autorização já vencida',
+    })
+    if (!('grant' in first) || !first.grant) throw new Error('Grant ausente.')
+    const originalId = first.grant.id,
+      readAt = new Date(),
+      endedAt = new Date(readAt.getTime() - 100 * 86400000)
+    await current()
+      .db.update(studyGrants)
+      .set({ expiresAt: endedAt })
+      .where(eq(studyGrants.id, originalId))
+    await flow.service.update(flow.claims, originalId, { action: 'revoke' })
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Nova autorização vigente',
+    })
+    const [archived] = await current()
+      .db.select()
+      .from(studyGrantHistory)
+      .where(eq(studyGrantHistory.id, originalId))
+    expect(archived?.endedAt).toEqual(endedAt)
+    expect(archived?.archivedAt.getTime()).toBeGreaterThanOrEqual(readAt.getTime())
+    await new DrizzleStudyAccessRepository(current().db).deleteExpired(
+      new Date(readAt.getTime() - 366 * 86400000),
+      new Date(readAt.getTime() - 90 * 86400000),
+    )
+    expect(
+      await current()
+        .db.select()
+        .from(studyGrantHistory)
+        .where(eq(studyGrantHistory.id, originalId)),
+    ).toHaveLength(0)
+    expect(await flow.service.enter({ deviceToken, profileId: home.profileId })).toHaveProperty(
+      'tokens',
+    )
+  })
+
+  test('estudo familiar desfaz esquecimento de aparelho vazio se a sessão vence durante a validação final', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Aparelho vazio',
+    })
+    if (flow.claims.kids?.kind !== 'parent') throw new Error('Sessão ausente.')
+    const sessionId = flow.claims.kids.sessionId,
+      readAt = new Date()
+    await current().db.delete(studyGrants).where(eq(studyGrants.profileId, home.profileId))
+    await current()
+      .db.update(refreshTokenFamilies)
+      .set({ expiresAt: new Date(readAt.getTime() + 500) })
+      .where(eq(refreshTokenFamilies.id, sessionId))
+    let observedAt = readAt,
+      audited = false,
+      advanced = false
+    const observedDb = observedDatabase((query) => {
+      if (query.startsWith('insert into "auth"."audit_logs"')) audited = true
+      if (audited && query.includes('from "auth"."refresh_token_families"')) {
+        observedAt = new Date(readAt.getTime() + 1000)
+        advanced = true
+      }
+    })
+    const studies = new DrizzleStudyAccessRepository(observedDb, { clock: () => observedAt })
+    expect(
+      await rejectionOf(() =>
+        studies.forgetAsParent({ userId: home.principalId, sessionId }, sha256Hex(deviceToken)),
+      ),
+    ).toMatchObject({ code: 'STUDY_AUTHORITY_UNAVAILABLE' })
+    expect(advanced).toBe(true)
+    expect(
+      await new DrizzleStudyAccessRepository(current().db).getDevice(
+        sha256Hex(deviceToken),
+        readAt,
+      ),
+    ).not.toBeNull()
+    expect(
+      await current()
+        .db.select()
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.actorId, home.principalId),
+            eq(auditLogs.action, 'auth.study.device_forgotten'),
+          ),
+        ),
+    ).toHaveLength(0)
+  })
+
+  test('estudo histórico permite a ordem SQL de exclusão do escritor anterior e recusa a credencial órfã', async () => {
+    const userId = await newUser(),
+      profileId = await legacyProfile(userId),
+      studies = new DrizzleStudyAccessRepository(current().db),
+      readAt = new Date(),
+      deviceHash = sha256Hex(randomBytes(32).toString('base64url'))
+    await studies.createGrant({
+      accountUserId: userId,
+      profileId,
+      deviceHash,
+      label: 'Escritor anterior',
+      expiresAt: new Date(readAt.getTime() + 86400000),
+      now: readAt,
+    })
+    await current().db.transaction(async (tx) => {
+      // Frozen ordering of the pre-expansion user repository: adult before profile cleanup.
+      await tx.delete(users).where(eq(users.id, userId))
+      await tx.delete(profiles).where(eq(profiles.id, profileId))
+    })
+    expect(await studies.getDevice(deviceHash, new Date())).toBeNull()
+    expect(await studies.recognizedProfiles(deviceHash, new Date())).toEqual([])
+    expect(
+      await current().db.select().from(studyGrants).where(eq(studyGrants.profileId, profileId)),
+    ).toHaveLength(0)
+  })
+
+  test('estudo familiar suspende o estudo na recuperação sem retirar a autoridade parental de regularização', async () => {
+    const home = await household(),
+      flow = await publicStudyServices(home.principalId),
+      deviceToken = randomBytes(32).toString('base64url')
+    await flow.service.create(flow.claims, {
+      profileId: home.profileId,
+      mode: 'current',
+      deviceToken,
+      durationDays: 7,
+      label: 'Antes da recuperação',
+    })
+    const entered = await flow.service.enter({ deviceToken, profileId: home.profileId })
+    await current()
+      .db.update(profiles)
+      .set({ familyId: null, custodyKind: 'recovery_pending', recoveryCaseId: randomUUID() })
+      .where(eq(profiles.id, home.profileId))
+    expect(
+      await repository.authorizeGuardian(
+        home.principalId,
+        home.profileId,
+        'manage_consents',
+        new Date(),
+        false,
+      ),
+    ).not.toBeNull()
+    expect(await flow.issuer.verifyAccessToken(entered.tokens.accessToken)).toBeNull()
+    expect((await flow.service.recognize(deviceToken)).profiles).toEqual([])
+    for (const mode of ['code', 'current'] as const)
+      expect(
+        await rejectionOf(() =>
+          flow.service.create(flow.claims, {
+            profileId: home.profileId,
+            mode,
+            deviceToken,
+            durationDays: 7,
+            label: 'Estudo que deve aguardar',
+          }),
+        ),
+      ).toBeInstanceOf(StudyAccessRequiredError)
+    expect(
+      await rejectionOf(() => flow.service.enter({ deviceToken, profileId: home.profileId })),
+    ).toBeInstanceOf(StudyAccessRequiredError)
   })
 
   async function companion(

@@ -456,9 +456,9 @@ export const studyDevices = auth.table(
   'study_devices',
   {
     id: uuid('id').primaryKey(),
-    accountUserId: uuid('account_user_id')
-      .notNull()
-      .references(() => users.id, { onDelete: 'cascade' }),
+    /** Historical registering adult, without FK; current authority is the grant's guardian. */
+    accountUserId: uuid('account_user_id'),
+    familyId: uuid('family_id').references(() => familyAccounts.id, { onDelete: 'restrict' }),
     tokenHash: text('token_hash'),
     retiredAt: timestamp('retired_at', { withTimezone: true }),
     activeSessionId: uuid('active_session_id'),
@@ -470,6 +470,12 @@ export const studyDevices = auth.table(
   (t) => [
     uniqueIndex('study_devices_token_uq').on(t.tokenHash),
     check(
+      'study_devices_scope_ck',
+      sql`
+      ${t.familyId} is not null or ${t.accountUserId} is not null or ${t.retiredAt} is not null
+    `,
+    ),
+    check(
       'study_devices_credential_ck',
       sql`(${t.tokenHash} is not null and ${t.retiredAt} is null) or (${t.tokenHash} is null and ${t.retiredAt} is not null and ${t.activeSessionId} is null and ${t.activeGrantId} is null)`,
     ),
@@ -478,9 +484,8 @@ export const studyDevices = auth.table(
   ],
 )
 
-export const studyGrants = auth.table(
-  'study_grants',
-  {
+function studyGrantColumns() {
+  return {
     id: uuid('id').primaryKey(),
     accountUserId: uuid('account_user_id')
       .notNull()
@@ -496,10 +501,31 @@ export const studyGrants = auth.table(
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  }
+}
+
+export const studyGrants = auth.table('study_grants', studyGrantColumns(), (t) => [
+  uniqueIndex('study_grants_device_profile_uq').on(t.deviceId, t.profileId),
+  index('study_grants_account_idx').on(t.accountUserId, t.profileId),
+])
+
+/** Terminal snapshots, excluded from every credential/session decision. */
+export const studyGrantHistory = auth.table(
+  'study_grant_history',
+  {
+    ...studyGrantColumns(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }).notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }).notNull(),
+    archivedAt: timestamp('archived_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    uniqueIndex('study_grants_device_profile_uq').on(t.deviceId, t.profileId),
-    index('study_grants_account_idx').on(t.accountUserId, t.profileId),
+    index('study_grant_history_profile_created_idx').on(t.profileId, t.createdAt),
+    index('study_grant_history_device_idx').on(t.deviceId),
+    index('study_grant_history_ended_idx').on(t.endedAt),
+    check(
+      'study_grant_history_terminal_ck',
+      sql`${t.endedAt} <= ${t.archivedAt} and ${t.endedAt} <= ${t.expiresAt} and ${t.endedAt} <= ${t.revokedAt}`,
+    ),
   ],
 )
 
@@ -1250,6 +1276,7 @@ export const schema = {
   desktopDevices,
   studyDevices,
   studyGrants,
+  studyGrantHistory,
   studyCodes,
   studyAttempts,
   users,

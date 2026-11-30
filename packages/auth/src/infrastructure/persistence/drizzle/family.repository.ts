@@ -155,7 +155,13 @@ export async function readCurrentParentSession(
     supportCaseId: null,
     authorizationVersion: row.user.version + 1,
   })
-  return actor.success ? { actor: actor.data, authenticatedAt: claim.authenticatedAt } : null
+  return actor.success
+    ? {
+        actor: actor.data,
+        authenticatedAt: claim.authenticatedAt,
+        expiresAt: row.session.expiresAt.toISOString(),
+      }
+    : null
 }
 
 /** Consultas conferem os usuários e as relações atuais, não claims antigas de uma sessão aberta. */

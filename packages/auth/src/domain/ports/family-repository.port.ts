@@ -18,7 +18,11 @@ export type GuardianRevocationCommand = Readonly<{
   now: Date
 }>
 
-export type VerifiedParentSession = Readonly<{ actor: VerifiedActor; authenticatedAt: number }>
+export type VerifiedParentSession = Readonly<{
+  actor: VerifiedActor
+  authenticatedAt: number
+  expiresAt: string
+}>
 
 export type GuardianRevocationResult =
   | Readonly<{ outcome: 'revoked'; authorizationVersion: number }>
