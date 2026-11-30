@@ -112,8 +112,31 @@ serviço/PostgreSQL reais (4 testes/49 asserções), regressão do servidor134/5
 Gateway29/586. Revisão independente confirmou DI e bordas sem novos achados.
 Qualificação remota do novo SHA permanece necessária.
 
+O Console ganhou a gestão de políticas em `/admin/verificacao-de-idade`, na lente
+Kids e restrita à administração. O formulário apresenta finalidade, sujeito,
+métodos, faixas, prazo, tratamento de inconclusivos e justificativa em campos
+estruturados. Não oferece uma política operacional predefinida. A revisão mostra
+todas as regras e exige confirmação explícita antes da publicação, com CAS do
+documento em uso. A retirada preserva o histórico e pede motivo.
+
+O BFF usa a sessão existente pelo Gateway; valida contratos, limites, filtros e
+correlação das respostas, sempre com `private, no-store`. Nenhum token interno
+chega ao navegador. Na perda de resposta, os diálogos conservam comando e chave,
+inclusive ao fechar/reabrir; uma resposta de outro operador não confirma a ação.
+Um conflito exige nova leitura e revisão. O Console conserva componentes e tema
+existentes; não introduz outro sistema visual.
+
+Provas focadas: BFF9/46, formulários8/43 e navegação19/109. Os avisos prévios de
+substituição e retirada têm RED/GREEN em reviews-013. A prova de navegador
+foi adicionada ao workflow de interfaces: cinco larguras, recuperação dos três
+comandos, CAS, revisão explícita e isolamento da lente. Sua execução e inspeção
+das imagens ainda estão pendentes; não declarar a interface qualificada antes
+dessas evidências. A verificação de tipos é feita no GitHub.
+O navegador carrega as três fontes reais do Console e verifica seu uso efetivo;
+compilar somente a folha de estilos não qualifica a tipografia.
+
 Faltam o registro da declaração pelo responsável real na criação, o leitor atual
-ligado aos consumidores, interface administrativa, regularização
+ligado aos consumidores, interface das avaliações manuais, regularização
 familiar, integração de admissão e transferência manual com duas aprovações.
 O registro etário não substitui as provas próprias de guarda ou consentimento.
 Reversão operacional: manter consumidores desligados e conservar o ledger;

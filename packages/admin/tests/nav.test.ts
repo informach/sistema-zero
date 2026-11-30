@@ -50,6 +50,7 @@ describe('nav — grupos e helpers de seção', () => {
       'Zappy e Pensa',
       'Atendimento',
       'Autorizações',
+      'Verificação de idade',
       'Auditoria',
     ])
   })

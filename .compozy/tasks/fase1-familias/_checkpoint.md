@@ -2,6 +2,22 @@
 
 ## Diretriz atual: execução sequencial
 
+**P1-02 ativa; somente P1-01 fechada. WIP: gestão de políticas etárias do Console.**
+UI/BFF/menu e prova de navegador preparados. Focados BFF9/46, UI8/43, nav19/109.
+Revisão independente encontrou dois P2: aviso prévio de regularização corrigido
+com RED6pass2fail/GREEN8/43; prova tipográfica corrigida em código e aguarda
+navegador remoto/inspeção. Reviews-013 contém ambos; não fechar issue002 antes da
+qualificação. Nenhuma política real publicada nem avaliação real registrada.
+0228d4314: tipos46522172549 aprovados nos quatro grupos; browser46522172557 aprovado
+e imagens inspecionadas. CI globalb00446519753840 ainda executa;0228pendingatrás.
+Não afirmar rollout do Auth: último confirmado8ad. Gateway familiar32linhas/teste
+untracked continuam fora de commits. Próximo: publicar esta fatia revisada para
+tipos/browser, inspecionar; depois continuar os fluxos faltantes da P1-02. O usuário
+reforçou que encerrar informes parece conclusão: manter execução e atualizações,
+sem encerrar a fase por entregas parciais.
+
+**HEAD0228d4314 integradolearner; Browser46522172557SUCCESS.** Artefato browser-0228d43 baixado; inspecionados perfil768/perfil320/conflito320 (ProfileClientREAL, fontesKids, semoverflow/legível). Tipos0228identidade/aprendizagem/financeiroaprovados, interfacesaindaexecutandoúltimaconsulta; CI0228pendingatrásb004ativo. SemafirmarrolloutAuth8ad. WIPatualUIadminidade: novosserver/assurance-policies.ts,assurance-policy-endpoints.ts e4shims Next/api/assurance-policies, testswrapper+fixture. BFF9/46passouisolado(./tests/fixtures/assurance-policies-bff.ts); aindaSEM UI/menueSEM revisão desteWIP. Próximo construir telaadminseguindoidentidadeexistente (mesmos componentes/paleta), revisarfluxosnonce/CAS/perdadeACK equalificarGitHub. NãoincluírGatewayfamilia32linhas/testfamiliarno commit. SóP1-01fechada, P1-02ativa.
+
 **WIP integraçãolearner no código:** shell.routes.learnerProfile composto real+NextshimKidsGET/PATCH/api/study/profile, ProfileClient usaformnovo e removelegadodaUI; RSCminimizapropscartãoid/name/whatsapp semDOB/fullName. UI19/89+BFF34/187(comJWT/SIDDoc reaisdeteste)passaram. BrowserfixtureagoraProfileClientREAL→GitHubrequalificar. Revisãoindependenteandamento. Decisãodeentrega baseadaemrevisão runtime: NÃOéprecisosepararSHAs seprodutorforverificadoantesdaondafront. ParaautoondaATUALCoreselecionaInstitutions/Gateway/Auth eCIaplicaGateway→Members/Authverificados→apps; manualCSV/beforepodeomitir,nãousarparaesteliberação semprova. Authúltimopreflight8ad,nãoafirmarrollout. B004tiposAuthpassoumasgrupofalhoufixtureGateway:transformsreferênciaoptional; parseviaSchemaagorareferençarealvalidada(semcast). Incluirfixturefixnestecommit. Gateway32linhasfamíliacontinuamWIP, nãoincluir.
 
 **CorreçãoP2 aferição WIP revisada:** apelidoinvalidavaidade por detailsVersiongeral (RED0/1). Novo profiles.ageVersion sómuda comDOBpersistidadiferente; sharedpersistProfileDetails incrementaatômico+overflow. Core/registro/leitor/evidência usamversãoetária. Generated0041_romantic_outlaw_kidrenamecolunaemledgernovovazio+ADDprofiles.age_versiondefault1/CHECK, semíndicesativos;0040INALTERADA. CLIrenameconfirmadooficialmente. Preflightreadonly21:40UTCstagingAuth8ad/prodd726confirmoutabelasausentes,agecolausente,20/14profiles;nenhumaescrita. GREEN1/4;41/180aferição+185/865famíliapassaram. Revisãoindependente semachados; reviews012resolvido. 912tiposidentidadefalhou em2fixtures: route.auth podepublic e input.rulesliteralwiden; corrigidosguardreal+CreateCommandannotationsemcasts. Publicarblocoexplicitamentecomdocs/migração/fixtures; Gateway32linhas+testefamiliarcontinuamfora. UIadmin/declaração/admissãodurável/famíliacanônica continuamP1-02.

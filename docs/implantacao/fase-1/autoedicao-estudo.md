@@ -69,3 +69,10 @@ de implantação acima e ainda exige a qualificação do novo SHA.
 O workflow de interfaces agora executa `tests/learner-profile-browser.mjs`: modal e formulário reais, CSS Kids, cinco larguras, preferência escura, erro de leitura, nonce após resposta perdida e conflito com recarga deliberada. Artefatos ficam em `.cache/fase1-familias/autoedicao-aluno`. O helper de fontes também corrige o harness parental: exige Baloo2/Nunito carregadas e preserva hashes em fontes.json, sem qualificar usando fallback. [Review011](../../../.compozy/tasks/fase1-familias/reviews-011/_meta.md) descreve a correção. Sintaxe, lint e descarga leve das fontes passaram localmente; o navegador roda somente no GitHub e suas capturas ainda precisam ser inspecionadas.
 
 Execução c4e54f5a5 aprovada no GitHub46502544312. Depois de corrigir a fixture para interromper o corpo da resposta após os headers (evitando retry HTTP transparente), passou o cenário de retomada com nonce estável. Capturas do modal768, conflito320 e autorizações parentais390 foram baixadas e inspecionadas: fontes reais, texto legível, campos e ações sem transbordo. Não significa app montado ou rollout do Auth. Tipos de interfaces do b732 encontraram duas tipagens de fixtureUI;2c0c59ab9 corrige com payload unknown explícito e Proxy sobre o fetch real, conservando suas propriedades. Regressão19/73 passou; novos tipos remotos ainda pendentes.
+
+Após a montagem, o browser0228d4314 passou no GitHub46522172557 usando o
+ProfileClient real. Capturas768/320 e conflito320 foram baixadas e inspecionadas:
+identidade Kids, fontes carregadas, campos/ações legíveis e sem transbordo.
+Artefatos em `D:/sistema-zero-review-fase1-20261129-evidencias/browser-0228d43`.
+Isso qualifica a interface integrada na fixture; a onda de implantação e a prova
+no ambiente continuam separadas.

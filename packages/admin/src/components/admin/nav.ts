@@ -2,6 +2,7 @@ import {
   Award,
   BookOpen,
   CalendarDays,
+  ClipboardCheck,
   Compass,
   Contact,
   CreditCard,
@@ -189,6 +190,12 @@ export const NAV_GROUPS: NavGroup[] = [
         roles: ['superadmin', 'admin'],
       },
       {
+        label: 'Verificação de idade',
+        href: '/admin/verificacao-de-idade',
+        icon: ClipboardCheck,
+        roles: ['superadmin', 'admin'],
+      },
+      {
         label: 'Auditoria',
         href: '/admin/auditoria',
         icon: ScrollText,
@@ -314,6 +321,7 @@ export function homeForRole(role: string): string {
  * conservam a indicação explícita de visão compartilhada. Mesma régua de prefixo por segmento do `prefixMatches`.
  */
 const PLATFORM_SCOPED_PREFIXES = [
+  '/admin/verificacao-de-idade',
   '/admin/autorizacoes',
   '/admin/catalogo',
   '/admin/embaixadores',
