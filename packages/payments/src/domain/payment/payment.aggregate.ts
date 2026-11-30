@@ -462,12 +462,17 @@ export class PaymentAggregate extends AggregateRoot<string> {
         return
       throw new ValidationError('Período já confirmado não pode ser substituído')
     }
-    if (this.state.cycleAccess?.kind !== 'REVIEW_REQUIRED')
+    if (
+      this.state.cycleAccess?.kind !== 'REVIEW_REQUIRED' &&
+      !(this.state.cycleAccess === null && readPurchaseContractReference(this.state.metadata))
+    )
       throw new ValidationError('Pagamento sem revisão de período pendente')
     this.state.periodConfirmation = confirmPeriodAuthority(
       authority,
       now,
-      this.state.cycleAccess.reason,
+      this.state.cycleAccess?.kind === 'REVIEW_REQUIRED'
+        ? this.state.cycleAccess.reason
+        : 'INITIAL_CAPTURE_UNVERIFIED',
     )
     this.state.cycleAccess = access
     this.touch()
@@ -480,6 +485,36 @@ export class PaymentAggregate extends AggregateRoot<string> {
         ...this.purchaseContractEventReference(),
       }),
     )
+  }
+
+  /** Internal source observation, distinct from a human administrator's confirmation. */
+  confirmObservedSubscriptionPeriod(input: {
+    subscriptionId: string
+    provider: string
+    providerPaymentId: string
+    providerSubscriptionId: string
+    amount: Money
+    period: BillingPeriod
+    observedAt: Date
+    confirmedAt: Date
+    observationId: string
+  }): void {
+    if (
+      !readPurchaseContractReference(this.state.metadata) ||
+      this.state.subscriptionId !== input.subscriptionId ||
+      this.state.provider !== input.provider ||
+      this.state.providerPaymentId !== input.providerPaymentId ||
+      this.state.amount.amountInCents !== input.amount.amountInCents ||
+      this.state.amount.currency !== input.amount.currency
+    )
+      throw new ValidationError('Observação não corresponde ao contrato financeiro do ciclo')
+    this.confirmSubscriptionPeriod(input.period, input.confirmedAt, {
+      authority: 'provider-observation',
+      actorId: 'system:subscription-period-observer',
+      requestId: input.observationId,
+      providerSubscriptionId: input.providerSubscriptionId,
+      sourceObservedAt: input.observedAt,
+    })
   }
 
   markExpired(): void {

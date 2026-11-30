@@ -100,6 +100,43 @@ test('recusa definitiva da ativação cancela a assinatura preparada sem aguarda
   expect(f.gateway.preparationCount).toBe(1)
 })
 
+test('primeira cobrança promocional com contrato novo confirma o período original sem duplicar captura', async () => {
+  const f = fixture(),
+    contractId = crypto.randomUUID(),
+    original = new Date('2026-09-16T12:00:00Z')
+  const prepare = f.gateway.prepareCardSubscription.bind(f.gateway)
+  f.gateway.prepareCardSubscription = async (input) => {
+    const prepared = await prepare(input)
+    f.gateway.chargesBySubscriptionId.set(prepared.providerSubscriptionId, [
+      { chargeId: prepared.firstChargeId, status: 'PAID', createdAt: original },
+    ])
+    return prepared
+  }
+  const created = await f.service.execute({
+    ...f.command,
+    metadata: {
+      ...f.command.metadata,
+      purchaseContractId: contractId,
+      purchaseContractHash: 'a'.repeat(64),
+    },
+  })
+  const stored = created.firstPayment ? await f.payments.findById(created.firstPayment.id) : null
+  expect(stored?.status).toBe('PAID')
+  expect(stored?.amount.amountInCents).toBe(4850n)
+  expect(stored?.cycleAccess).toEqual({
+    version: 1,
+    kind: 'VERIFIED_PERIOD',
+    period: {
+      startsAt: original.toISOString(),
+      endsAt: '2026-10-16T12:00:00.000Z',
+    },
+  })
+  expect(stored?.metadata.purchaseContractId).toBe(contractId)
+  expect(f.payments.outbox.filter((event) => event.eventName === 'payment.paid')).toHaveLength(1)
+  expect(f.gateway.activationCount).toBe(1)
+  expect(f.gateway.preparationCount).toBe(1)
+})
+
 for (const interval of [1, 12])
   test(`${interval} meses: desconto só na cobrança identificada, renovação integral sem resgatar cupom novamente`, async () => {
     const f = fixture(interval),

@@ -233,6 +233,27 @@ export const payments = paymentsSchema.table(
   ],
 )
 
+/** Durable, bounded recovery of paid periods, including canceled/expired parents. */
+export const paidPeriodRecovery = paymentsSchema.table(
+  'paid_period_recovery',
+  {
+    paymentId: uuid('payment_id')
+      .primaryKey()
+      .references(() => payments.id, { onDelete: 'cascade' }),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull().defaultNow(),
+    attempts: integer('attempts').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('paid_period_recovery_due_idx').on(t.nextAttemptAt, t.paymentId),
+    check('paid_period_recovery_attempts', sql`${t.attempts} between 0 and 2147483647`),
+    check(
+      'paid_period_recovery_dates',
+      sql`isfinite(${t.createdAt}) and isfinite(${t.nextAttemptAt})`,
+    ),
+  ],
+)
+
 /** Assinaturas (recorrência via cartão, gerenciada pela Efí). */
 export const subscriptions = paymentsSchema.table(
   'subscriptions',
@@ -871,6 +892,7 @@ export const subscriptionRecoveryAdmissions = paymentsSchema.table(
 export const schema = {
   consumers,
   payments,
+  paidPeriodRecovery,
   subscriptions,
   subscriptionPlans,
   subscriptionOperations,

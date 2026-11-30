@@ -50,6 +50,7 @@ import { createDbConnection, type DbConnection } from './infrastructure/persiste
 import { DrizzleIdempotencyStore } from './infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzleMetricsRepository } from './infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzleOutboxRepository } from './infrastructure/persistence/drizzle/outbox.repository'
+import { DrizzlePaidPeriodRecoveryQueue } from './infrastructure/persistence/drizzle/paid-period-recovery.repository'
 import { DrizzlePaymentRepository } from './infrastructure/persistence/drizzle/payment.repository'
 import { DrizzlePaymentAdminReadRepository } from './infrastructure/persistence/drizzle/payment-admin-read.repository'
 import { DrizzlePaymentMyReadRepository } from './infrastructure/persistence/drizzle/payment-my-read.repository'
@@ -73,6 +74,7 @@ import { InMemoryRateLimiter } from './infrastructure/security/rate-limiter'
 import { WebhookRateLimiter } from './infrastructure/security/webhook-rate-limiter'
 import { ChargeCreationWorker } from './infrastructure/workers/charge-creation-worker'
 import { FirstChargeSetupWorker } from './infrastructure/workers/first-charge-setup-worker'
+import { PaidPeriodRecoveryWorker } from './infrastructure/workers/paid-period-recovery-worker'
 import { ReconciliationWorker } from './infrastructure/workers/reconciliation-worker'
 import { RecoveryAdmissionWorker } from './infrastructure/workers/recovery-admission-worker'
 import { RecoveryCaseWorker } from './infrastructure/workers/recovery-case-worker'
@@ -406,6 +408,18 @@ export function createApplication(env: Env): Application {
     },
   )
 
+  const paidPeriodRecoveryWorker = new PaidPeriodRecoveryWorker(
+    new DrizzlePaidPeriodRecoveryQueue(db),
+    subscriptions,
+    handleSubscriptionNotification,
+    logger,
+    {
+      intervalMs: env.RECONCILE_INTERVAL_MS,
+      batchSize: Math.min(env.RECONCILE_BATCH_SIZE, 20),
+      retryAfterMs: Math.max(120_000, 2 * env.EFI_TOTAL_RETRY_BUDGET_MS + 30_000),
+    },
+  )
+
   // Casos de uso de leitura admin (painel @sistemazero/admin)
   const listPayments = new ListPaymentsService(paymentsAdminRead)
   const getAdminPayment = new GetAdminPaymentService(paymentsAdminRead)
@@ -541,6 +555,7 @@ export function createApplication(env: Env): Application {
       reconciliationWorker.start()
       refundReconciliationWorker.start()
       subscriptionReconciliationWorker.start()
+      paidPeriodRecoveryWorker.start()
       firstChargeSetupWorker.start()
       subscriptionCancellationWorker.start()
       recoveryAdmissionWorker.start()
@@ -645,6 +660,7 @@ export function createApplication(env: Env): Application {
         reconciliationWorker.stop(),
         refundReconciliationWorker.stop(),
         subscriptionReconciliationWorker.stop(),
+        paidPeriodRecoveryWorker.stop(),
         firstChargeSetupWorker.stop(),
         subscriptionCancellationWorker.stop(),
         recoveryAdmissionWorker.stop(),

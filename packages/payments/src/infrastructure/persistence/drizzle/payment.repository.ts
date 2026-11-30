@@ -1,5 +1,6 @@
 import { and, asc, eq, gt, inArray, isNotNull, isNull, lt, or, sql } from 'drizzle-orm'
 import { PaymentAggregate, type PaymentSnapshot } from '../../../domain/payment/payment.aggregate'
+import { readPurchaseContractReference } from '../../../domain/payment/purchase-contract-reference'
 import type {
   ClaimedCharge,
   PaymentRepository,
@@ -9,7 +10,13 @@ import type { Currency } from '../../../domain/value-objects/money'
 import { PG_CHANNELS } from './channels'
 import { ConcurrencyConflictError } from './concurrency.error'
 import type { Database } from './db'
-import { outbox, payments, subscriptions, toDomainPaymentStatus } from './schema'
+import {
+  outbox,
+  paidPeriodRecovery,
+  payments,
+  subscriptions,
+  toDomainPaymentStatus,
+} from './schema'
 
 type PaymentRow = typeof payments.$inferSelect
 
@@ -85,6 +92,17 @@ export class DrizzlePaymentRepository implements PaymentRepository {
           .returning({ id: payments.id })
 
         if (updated.length === 0) throw new ConcurrencyConflictError(snap.id)
+      }
+
+      if (
+        snap.status === 'PAID' &&
+        snap.subscriptionId &&
+        readPurchaseContractReference(snap.metadata) &&
+        snap.cycleAccess?.kind !== 'VERIFIED_PERIOD'
+      ) {
+        await tx.insert(paidPeriodRecovery).values({ paymentId: snap.id }).onConflictDoNothing()
+      } else {
+        await tx.delete(paidPeriodRecovery).where(eq(paidPeriodRecovery.paymentId, snap.id))
       }
 
       if (events.length > 0) {

@@ -2,6 +2,8 @@
 
 Data: 30/11/2026. Estado: **em andamento**. Este checkpoint trata correlação, entrega e propriedade da compra. Não encerra o ciclo financeiro V2 nem autoriza promover o lote isoladamente. Não houve push, deploy, pagamento real ou alteração de dados de clientes.
 
+Código da correlação e do comprador: `eef78f698`. A evolução seguinte do período inicial e da fila está registrada em [períodos e recuperação](MP-13-periodos.md).
+
 ## Implementado e revisado
 
 - A referência validada ao contrato aceito acompanha `payment.paid` e `payment.subscription_period_confirmed`. O produtor lê a metadata persistida pelo Payments, sem publicá-la inteira. Referência malformada é rejeitada antes de iniciar cobrança ou assinatura. O consumidor confere o dono financeiro contra `FUNNEL_CONSUMER_ID`, além da autenticação do webhook.
@@ -28,7 +30,7 @@ Biome: 23 arquivos próprios limpos, sem avisos ou erros. `git diff --check` lim
 
 ## Próxima parte obrigatória
 
-1. **Período inicial na fonte.** A criação síncrona antiga pode emitir a primeira cobrança paga sem `cycleAccess`. O consumidor novo recusa inventar esse período. Payments precisa completar a prova usando a cobrança original e o histórico da assinatura, sem segundo `payment.paid` ou deslocamento pelo pagamento tardio. Testar primeira cobrança promocional, reconciliação e notificação perdida.
+1. **Período inicial na fonte.** Implementado e verificado no [lote seguinte](MP-13-periodos.md), incluindo primeira cobrança promocional, dedupe anterior, fila durável e pais cancelados/expirados. O aceite financeiro integrado ainda depende dos itens seguintes.
 2. **Versão financeira por fonte.** Fence própria e snapshot completo durável na mesma transação dos fatos relevantes. A versão do pai não basta. Um filho PAID sem confirmação no ledger do pai não prova ciclo concluído. Estorno de ciclo precisa gerar nova versão da fonte pai.
 3. **Semântica.** `renewal-stopped` preserva cobertura paga, inclusive por cliente, Admin e troca de plano. `access-revoked` usa instante efetivo explícito. O endpoint legado `members/webhooks/subscription` corta imediatamente, mas o funil atual não encaminha automaticamente `subscription.canceled` para ele. Não inferir defeito publicado nem usá-lo como cancelamento normal V2.
 4. **Inbox e projeção.** Evento, versão, hash, cobertura completa, resultado obsoleto/aplicado, projeção e outbox na mesma transação. Zero intervalos exige uma cabeça de versão persistida: procurar só a maior versão dos intervalos ressuscitaria a cobertura antiga. Mesmo evento/versão com conteúdo diferente deve falhar.

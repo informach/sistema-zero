@@ -22,6 +22,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleIdempotencyStore } from '../../src/infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzleMetricsRepository } from '../../src/infrastructure/persistence/drizzle/metrics.repository'
+import { DrizzlePaidPeriodRecoveryQueue } from '../../src/infrastructure/persistence/drizzle/paid-period-recovery.repository'
 import { DrizzlePaymentRepository } from '../../src/infrastructure/persistence/drizzle/payment.repository'
 import { DrizzleSubscriptionRepository } from '../../src/infrastructure/persistence/drizzle/subscription.repository'
 import { DrizzleSubscriptionBillingRepository } from '../../src/infrastructure/persistence/drizzle/subscription-billing.repository'
@@ -165,6 +166,83 @@ describe.skipIf(!testDatabaseUrl)('Atomicidade no Postgres real (outbox/version/
       await conn.sql`select id from payments.outbox where aggregate_id=${failed.id}`,
     ).toHaveLength(0)
     expect(failed.events.length).toBeGreaterThan(0)
+  })
+
+  test('fila de período pago é atômica, concorrente e só conclui com prova de resolução', async () => {
+    const make = async () => {
+      const subscription = SubscriptionAggregate.create({
+        consumerId: 'funnel',
+        amount: Money.fromCents(1000),
+        card: { brand: 'visa', last4: '4242' },
+        providerPlanId: 'local-plan',
+        intervalMonths: 1,
+        idempotencyKey: IdempotencyKey.create(crypto.randomUUID()),
+        metadata: { purchaseContractId: crypto.randomUUID(), purchaseContractHash: 'a'.repeat(64) },
+      })
+      subscription.registerProviderSubscription(`local-provider-${crypto.randomUUID()}`)
+      subscription.activate()
+      const chargeId = `local-charge-${crypto.randomUUID()}`
+      subscription.recordCharge(chargeId)
+      await new DrizzleSubscriptionRepository(conn.db).save(subscription)
+      return {
+        subscription,
+        payment: buildCyclePayment({ subscription, chargeId, status: 'PAID' }),
+        chargeId,
+      }
+    }
+    const a = await make(),
+      b = await make(),
+      failed = await make()
+    addPoisonEvent(failed.payment)
+    expect(await rejectionOf(repo.save(failed.payment))).not.toBeNull()
+    expect(
+      await conn.sql`select payment_id from payments.paid_period_recovery where payment_id=${failed.payment.id}`,
+    ).toHaveLength(0)
+    await repo.save(a.payment)
+    await repo.save(b.payment)
+    const queue = new DrizzlePaidPeriodRecoveryQueue(conn.db)
+    expect(await queue.completeResolved(a.payment.id)).toBe(false)
+    const [one, two] = await Promise.all([
+      queue.claimDue({ limit: 1, retryAfterMs: 120_000 }),
+      new DrizzlePaidPeriodRecoveryQueue(conn.db).claimDue({ limit: 1, retryAfterMs: 120_000 }),
+    ])
+    expect(one).toHaveLength(1)
+    expect(two).toHaveLength(1)
+    expect(one[0]?.paymentId).not.toBe(two[0]?.paymentId)
+    expect(await queue.claimDue({ limit: 10, retryAfterMs: 120_000 })).toHaveLength(0)
+    const current = await repo.findById(a.payment.id)
+    if (!current) throw new Error('Expected actual paid capture')
+    const now = new Date()
+    current.confirmObservedSubscriptionPeriod({
+      subscriptionId: a.subscription.id,
+      provider: 'EFI',
+      providerPaymentId: a.chargeId,
+      providerSubscriptionId: a.subscription.providerSubscriptionId!,
+      amount: Money.fromCents(1000),
+      period: { startsAt: '2026-09-16T12:00:00.000Z', endsAt: '2026-10-16T12:00:00.000Z' },
+      observedAt: now,
+      confirmedAt: now,
+      observationId: crypto.randomUUID(),
+    })
+    await repo.save(current)
+    expect(await queue.completeResolved(current.id)).toBe(true)
+    expect(
+      await conn.sql`select payment_id from payments.paid_period_recovery where payment_id=${current.id}`,
+    ).toHaveLength(0)
+    expect(
+      await conn.sql`select payment_id from payments.paid_period_recovery where payment_id=${b.payment.id}`,
+    ).toHaveLength(1)
+    await conn.sql`update payments.payments set cycle_access='{"version":2,"kind":"VERIFIED_PERIOD","period":{}}'::jsonb where id=${b.payment.id}`
+    expect(await rejectionOf(queue.completeResolved(b.payment.id))).not.toBeNull()
+    expect(
+      await conn.sql`select payment_id from payments.paid_period_recovery where payment_id=${b.payment.id}`,
+    ).toHaveLength(1)
+    await conn.sql`update payments.payments set cycle_access=${JSON.stringify(b.payment.cycleAccess)}::jsonb where id=${b.payment.id}`
+    const refundable = await repo.findById(b.payment.id)
+    if (!refundable) throw new Error('Expected synthetic capture')
+    refundable.refund({ refundedAt: now, providerRefundId: 'controlled-local-refund' })
+    await repo.save(refundable)
+    expect(await queue.completeResolved(refundable.id)).toBe(true)
   })
 
   async function creditSource() {
