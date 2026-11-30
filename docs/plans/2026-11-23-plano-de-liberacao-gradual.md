@@ -1,5 +1,13 @@
 # Plano de liberação gradual das novidades
 
+<!-- current-technical-state -->
+**Estado técnico — 30/11, 03:48 UTC (00:48 em São Paulo).** CT01/CT02 e CT04/CT05 serão promovidas em uma única onda pelo PR305, fonte exata 7a1ef7ca1, que preserva os 20 arquivos da primeira entrega e os 121 arquivos conferidos das campanhas. Ambos os CIs completos passaram nos 13 grupos; a qualificação dirigida de sessão/voz/apelido passou em 160 casos, e a qualificação do medidor/artefato foi aprovada. A origem STUDIO_EXAMPLES_ORIGIN foi provisionada em Community/Kids com skipDeploys=true. O plano renovado do PR305, tentativa 2, passou e não contém alterações; 19 gatilhos nativos foram conferidos desligados. Ainda sem merge/deploy; revisão automática em andamento.
+
+CT03 permanece em implementação e fora dessa promoção. O selo/gzip teve 16/16 casos aprovados; a correção que exige prova privada no commit teve Postgres 15/15 e entrega/galeria 18/18 aprovados em 46347863156, com tipos ainda em andamento. A API privada e o BFF estão escritos, aguardando qualificação nova; host, modelo inicial, consumidores e recuperação de edição viva ainda não estão fechados. Nenhum escritor novo da CT03 foi ativado.
+
+Próximo passo: concluir a revisão do PR305, fazer merge protegido e publicar members,auth,admin,community-kids,community pelo controlador canônico. A consolidação evita duas implantações seguidas dos apps. LG03 e conteúdo ficam ao final; LG10/Arquipélago por último. Processos pesados somente no GitHub.
+<!-- /current-technical-state -->
+
 **Ordem vigente — código primeiro; conteúdo ao final (orientação da usuária em 29/11/2026)**
 
 Priorizar a integração, qualificação e implantação das entregas que dependem somente de código. Tudo o que exige elaboração de aulas, vídeos, atividades, arte, desenho de mundo, curadoria ou construção de conteúdo fica para a fase final. Essa dependência determina a ordem; o número do lote não determina o próximo trabalho.
