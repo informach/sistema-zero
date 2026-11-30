@@ -1,11 +1,11 @@
 {
-  "at": "2026-11-30T15:25:49.895Z",
+  "at": "2026-11-30T16:04:46.971Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "39a26c801c21cf0766f8325011fbac2abe0b9357",
-    "run": 46443692486,
-    "jobs": 9,
-    "conclusion": "All nine basic jobs success; runtime browser19/19 success. Host2 separately approved on bac913 with QA-only workflow; complete final-source qualification still required.",
+    "source": "99c90edc0b26be4255e0c071859f4c1574bbe1af",
+    "run": 46451875277,
+    "jobs": 11,
+    "conclusion": "All11success, including19 runtime browser cases and2real host cases. Final source includes separately-qualified course drawing/viewer fixture corrections; all11/13/config must repeat on its exact head.",
     "includes": "All six types, functional/analysis, two SQL suites. Includes native editable copy/restore, stable arrivals after reorder/reopen, dependency revision guard and actual StudioBlock initial-art namespace fix. Native9pass/regressions114pass/PNG15pass; previous reader/reuse/writer counterproofs4/2/1failed as intended. No CT03 deployment."
   },
   "reviewMilestone": {
@@ -20,14 +20,13 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "a1533cb5c6f773c1d6b7d7592aeabfaf11e8aa60",
+    "source": "e6cdd9f464953a272338dc4fb8ea3c14d9860e98",
     "branch": "feature/ct03-pinta-aulas-20261129",
-    "state": "PR307 draft remote source39. Local source includes native fixture admission correction, host fixtures moved to Kids and exact formatter patch. Subsequent source-only QA commits must be cherry-picked excluding all QA-only workflow commits before final feature push. Main6e/campaign areas preserved."
+    "state": "Implementation tree matches QA74 except excluded temporary workflow; QA46456451275SUCCESS format/Adminviewer/full-courseart. Documentation checkpoint follows, then final11/13/config. No CT03 activation."
   },
   "remaining": [
-    "Complete existing art-slot browser regression through full teacher authoring, sealed account storage and immutable delivery; latest QA46449730817 running",
-    "Approve11 directed groups,13 official CI groups and configuration plan on the final source/tree",
-    "Canonical promotion readers before Admin writer; published acceptance of technical flows, nickname and nonstaff Kids example restriction"
+    "Approve all11 directed groups,13 official CI groups and configuration plan on the final source/tree",
+    "Canonical readers-before-Admin promotion; published technical acceptance, nickname and nonstaff Kids example restriction"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -351,11 +350,10 @@
     "proofs": "Nine real fake-IDB cases and114regressions/15PNG passed; old reader4fail, old reused-arrival2fail and old writer1fail counterproofs passed by refusing precisely as expected."
   },
   "hostBrowserMilestone": {
-    "state": "Two real Chromium host cases passed; old-host counterproof failed exactly at missing lesson-art",
-    "source": "bac91348040c72a18e25df2091d65754e8c35de5",
-    "qaWorkflowSource": "bafc12bdb4cf58907500b711530742189b694040",
-    "run": 46446864873,
-    "cause": "Fixture moved into owning Kids Playwright app. First opening/save/reopen/profile isolation, legacy migration and offline local reopen all passed. QA run overall failed formatter only; exact patch applied. Subsequent existing full-course drawing regression is being migrated separately."
+    "state": "All2real host cases passed in baseline99; old-host counterproof fails exactly missinglesson-art",
+    "source": "99c90edc0b26be4255e0c071859f4c1574bbe1af",
+    "run": 46451875277,
+    "cause": "Initial regional art, save/reopen/profile isolation, migration and offline reopen approved. Full-course drawing/account/immutable delivery/game/redraw/recovery approved in46456451275."
   },
   "configurationPrerequisites": {
     "state": "Provisioned in both environments with skipDeploys true; deployment unchanged, no staged patch. Preserve declared after provisioning; final config plan pending.",
@@ -382,5 +380,17 @@
     ],
     "productionReceipt": "docs/qa/2026-11-28-lg06-molda-cenarios.md",
     "state": "QA hermetic distribution hash exactly equals already-published Linux release2026-11-28-cenarios-1. No second release or Python promotion needed absent further runtime source changes."
+  },
+  "finalFixtureMilestone": {
+    "run": 46456451275,
+    "source": "74b4bc2194219fb52e878408bfcda7ddf9c41de7",
+    "equivalentImplementation": "e6cdd9f464953a272338dc4fb8ea3c14d9860e98",
+    "conclusion": "success",
+    "format": "No diff",
+    "artBrowserCases": 2,
+    "artBrowserSeconds": 45.8,
+    "adminViewerWrapper": "1pass; child restore and spoken-message assertions preserved",
+    "proof": "Real teacher fullfile API, sealed draft/account, immutable delivery, game material/edit/real executor2objectives, project submission, redraw/re-delivery/image refresh, separatecontext reopen, failed submission preserves work, retry and confirmed reset.",
+    "fixes": "Fixture validUUID; owning-app Chromium and matching driver; waitvisible newsection before redraw; viewer waits nativeasync eventloop. No product validation or test assertion weakened."
   }
 }
