@@ -15,7 +15,7 @@
  * mídia pronta). O conteúdo da aula é o do manifesto; a semente histórica é admitida como
  * documento integral pela mesma API nova de autoria antes da publicação.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -113,10 +113,10 @@ const ADMIN = {
 const runtime = resolve(root, 'packages/studio-runtime/runtime')
 const checks = resolve(app, '.cache/art-slots-checks')
 mkdirSync(checks, { recursive: true })
-const studio = resolve(root, 'packages/studio')
+// Page and runtime driver use the Chromium installed for this owning application.
 const driver = Bun.resolveSync(
   'playwright-core',
-  dirname(Bun.resolveSync('@playwright/test', studio)),
+  dirname(Bun.resolveSync('@playwright/test', app)),
 )
 for (const f of readdirSync(runtime))
   if (f.endsWith('.mjs')) {
@@ -128,10 +128,11 @@ for (const f of readdirSync(runtime))
 const chromium =
   process.env.SZ_CHECK_CHROMIUM ??
   (
-    createRequire(resolve(studio, 'package.json'))('@playwright/test') as {
+    createRequire(resolve(app, 'package.json'))('@playwright/test') as {
       chromium: { executablePath(): string }
     }
   ).chromium.executablePath()
+if (!existsSync(chromium)) throw new Error('Instale o Chromium do Community Kids antes deste ensaio.')
 let run = 0
 async function localCheck(_url: string | URL, init?: RequestInit): Promise<Response> {
   const body = JSON.parse(String(init?.body)) as {
