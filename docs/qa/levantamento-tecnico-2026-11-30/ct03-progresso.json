@@ -1,36 +1,45 @@
 {
-  "at": "2026-11-30T05:22:10.017Z",
+  "at": "2026-11-30T05:58:12.207Z",
   "activation": false,
   "qualifiedBaseline": {
-    "source": "48276e5ee9017b13c4de32d4051ba0e42a2b1a40",
-    "run": 46355337409,
+    "source": "ab711e4aaa397dc65ce76cc154495705a12ce817",
+    "run": 46359696355,
     "jobs": 7,
-    "conclusion": "success"
+    "conclusion": "success",
+    "includes": "Real Pinta lesson UI, actual HTTP/BFF/Members, sealed account cloud, immutable delivery, cleared-local-context reopen, atomic full recovery and dependency CAS"
   },
-  "laterMilestone": {
-    "source": "62a2ba253ac7a73b05132f5085e9eb6bf67e8634",
-    "run": 46357463789,
-    "producerAndHostPreparation": 46,
-    "postgres": 17,
+  "reviewMilestone": {
+    "source": "e0442392ea5a40b71a2f777d5072d437f2d07cf2",
+    "run": 46362045952,
+    "functional": "success",
+    "sqlGallery": "success",
+    "sqlEvidence": "success",
     "typechecks": 5,
+    "masteryComponentCases": 7,
     "overall": "failure",
-    "remainingFailures": "Two UI equality assertions included session-only provenance symbols; formatting. Corrected in next candidate, not yet verified."
+    "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "dd67661a802c4135cf4a37cc623f01f2a38f0749",
-    "run": 46359039732,
-    "state": "pending",
-    "includes": "Real lesson host with sealed cloud and immutable copy; whole-root save; observed recovery CAS; unsaved portable file; HTTP fixture reused for real UI test."
+    "source": "6afd317ca70e119829ecb4022a16e68419425d39",
+    "run": 46362697424,
+    "jobs": 8,
+    "state": "Functional/SQL passed, remaining types pending; formatter patch applied locally"
   },
   "remaining": [
-    "Immutable teacher model and authoring",
-    "Every consumer and JS/Python art slots",
-    "Real Chromium qualification",
-    "Reader A and single-writer B promotions"
+    "Teacher immutable model, authoring and previews",
+    "JavaScript and Python art slot destinations",
+    "Remote Chromium qualification",
+    "Compatible reader promotion and one active new writer"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
     "originalPintaTab": "Preserved",
     "realContent": "Not changed"
+  },
+  "continuity": {
+    "cases": 39,
+    "postgres": 18,
+    "counterproof": "Old implementation: two normal paths pass, two origin-guard cases fail with 200 instead of 400. Current implementation passes all four and legacy regressions.",
+    "remaining": "Image material import into JavaScript/Python still pending"
   }
 }
