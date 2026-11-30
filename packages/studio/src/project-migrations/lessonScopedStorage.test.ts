@@ -1,27 +1,35 @@
 import { beforeEach, expect, test } from 'bun:test'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import type { EditableStudioProject } from '../core/editableProject'
 import { createEmptyProject } from '../core/project'
 import { prepareEditableStudioProject } from '../state/editableProjectValidation'
+import { documentFixture } from '../state/fixtures/projectDocuments'
 import { readAllKeys, readValue, readValues, writeInOneTransaction } from '../state/idbTransaction'
 import { loadProjectById, persistProject } from '../state/persistence'
+import type { RecoveryWrite } from '../state/projectStorageCoordinator'
 import {
   projectBackupKey,
   projectFilesKey,
   projectHeadKey,
   projectMetaKey,
 } from '../state/projectStorageKeys'
-import { advanceLocalRevision } from '../state/projectStorageRevision'
+import { projectStorageEntries } from '../state/projectStorageRecords'
+import { advanceLocalRevision, isLocalHead } from '../state/projectStorageRevision'
 import type { ProjectStorageScope } from '../state/projectStorageRuntime'
 import { createProjectStorageScope, gameStorageKey } from '../state/projectStorageRuntime'
-import { LessonStudioStorageConflict, lessonStudioStorageNamespace, migrateLessonStudioStorage } from './lessonScopedStorage'
-import type { EditableStudioProject } from '../core/editableProject'
-import { documentFixture } from '../state/fixtures/projectDocuments'
-import { projectStorageEntries } from '../state/projectStorageRecords'
+import {
+  listProHistory,
+  proHistoryIndexKey,
+  readProHistoryTree,
+  recordProHistoryVersion,
+} from '../state/proProjectHistory'
 import { stageSynchronousExitJournal } from '../state/synchronousExitJournal'
-import type { RecoveryWrite } from '../state/projectStorageCoordinator'
-import { isLocalHead } from '../state/projectStorageRevision'
-import { listProHistory, recordProHistoryVersion, readProHistoryTree, proHistoryIndexKey } from '../state/proProjectHistory'
+import {
+  LessonStudioStorageConflict,
+  lessonStudioStorageNamespace,
+  migrateLessonStudioStorage,
+} from './lessonScopedStorage'
 import { listLocalProjectBackups, readLocalProjectBackup } from './localBackups'
 
 beforeEach(() => {
@@ -217,46 +225,86 @@ test('abertura repetida não relê arquivos históricos, mas uma gravação tard
   expect(await readValue(f.source.store, gameStorageKey(f.id))).toBeUndefined()
   expect(await readValue(f.target.store, gameStorageKey(f.id))).toEqual(f.game)
   const archives = await listLocalProjectBackups(f.id, f.source)
-  const records = await Promise.all(archives.map(archive => readValue(f.source.store, archive.key)))
-  const savedGames = records.flatMap(value => {
-    if (!value || typeof value !== 'object' || !('records' in value) || !value.records || typeof value.records !== 'object') return []
+  const records = await Promise.all(
+    archives.map((archive) => readValue(f.source.store, archive.key)),
+  )
+  const savedGames = records.flatMap((value) => {
+    if (
+      !value ||
+      typeof value !== 'object' ||
+      !('records' in value) ||
+      !value.records ||
+      typeof value.records !== 'object'
+    )
+      return []
     const descriptor = Object.getOwnPropertyDescriptor(value.records, gameStorageKey(f.id))
     return descriptor ? [descriptor.value] : []
   })
   expect(savedGames).toContainEqual({ moedas: '18' })
 })
 
-
 class JournalStorage implements Storage {
   [name: string]: unknown
-  get length() { return Object.keys(this).length }
-  clear() { for (const key of Object.keys(this)) this.removeItem(key) }
-  getItem(key: string): string | null { const value = Object.getOwnPropertyDescriptor(this, key)?.value; return typeof value === 'string' ? value : null }
-  key(index: number) { return Object.keys(this)[index] ?? null }
-  removeItem(key: string) { Reflect.deleteProperty(this, key) }
-  setItem(key: string, value: string) { Object.defineProperty(this, key, { value: String(value), enumerable: true, configurable: true, writable: true }) }
+  get length() {
+    return Object.keys(this).length
+  }
+  clear() {
+    for (const key of Object.keys(this)) this.removeItem(key)
+  }
+  getItem(key: string): string | null {
+    const value = Object.getOwnPropertyDescriptor(this, key)?.value
+    return typeof value === 'string' ? value : null
+  }
+  key(index: number) {
+    return Object.keys(this)[index] ?? null
+  }
+  removeItem(key: string) {
+    Reflect.deleteProperty(this, key)
+  }
+  setItem(key: string, value: string) {
+    Object.defineProperty(this, key, {
+      value: String(value),
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    })
+  }
 }
 async function journalCopy(f: Awaited<ReturnType<typeof fixture>>, name: string, scope = f.source) {
   const project = await prepareEditableStudioProject(await loadProjectById(f.id, scope))
   const head = await readValue(scope.store, projectHeadKey(f.id))
   if (!project || !isLocalHead(head)) throw Error('Missing editable source')
-  const recovery: RecoveryWrite = { version: 1, projectId: f.id, head: { version: 1, writer: 'aba-anterior', token: crypto.randomUUID(), base: head.token, sequence: head.sequence + 1 }, write: { puts: projectStorageEntries({ ...project, name }, 4) }, applications: [] }
+  const recovery: RecoveryWrite = {
+    version: 1,
+    projectId: f.id,
+    head: {
+      version: 1,
+      writer: 'aba-anterior',
+      token: crypto.randomUUID(),
+      base: head.token,
+      sequence: head.sequence + 1,
+    },
+    write: { puts: projectStorageEntries({ ...project, name }, 4) },
+    applications: [],
+  }
   return recovery
 }
 
 test('histórico completo do Pro usa o mesmo índice e os mesmos arquivos depois da migração', async () => {
-  const f = await fixture(async id => {
+  const f = await fixture(async (id) => {
     const raw = documentFixture('javascript', 'pro')
     raw.id = id
     raw.assets = []
     delete raw.coverAssetName
-    if (raw.programmingLanguage !== 'javascript' || raw.kind !== 'pro') throw Error('Missing Pro fixture')
+    if (raw.programmingLanguage !== 'javascript' || raw.kind !== 'pro')
+      throw Error('Missing Pro fixture')
     raw.proMeta.templateId = 'vanilla-vite'
     const project = await prepareEditableStudioProject(raw)
     if (!project) throw Error('Missing admitted Pro')
     return project
   })
-  if (f.project.programmingLanguage !== 'javascript' || f.project.kind !== 'pro' || !f.project.tree) throw Error('Missing Pro')
+  if (f.project.programmingLanguage !== 'javascript' || f.project.kind !== 'pro' || !f.project.tree)
+    throw Error('Missing Pro')
   const history = await recordProHistoryVersion(f.source, f.id, f.project.tree, 'operation')
   if (!history) throw Error('Missing file history')
   await migrateLessonStudioStorage(f)
@@ -266,9 +314,16 @@ test('histórico completo do Pro usa o mesmo índice e os mesmos arquivos depois
 })
 
 test('edição de saída anterior é recuperada pela autoridade existente antes do primeiro corte', async () => {
-  const f = await fixture(), storage = new JournalStorage(), source = { ...f.source, exitJournalStorage: storage }
+  const f = await fixture(),
+    storage = new JournalStorage(),
+    source = { ...f.source, exitJournalStorage: storage }
   const recovery = await journalCopy(f, 'Edição antes de sair', source)
-  const key = stageSynchronousExitJournal(storage, source.identity, { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token }, recovery)
+  const key = stageSynchronousExitJournal(
+    storage,
+    source.identity,
+    { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token },
+    recovery,
+  )
   expect(storage.getItem(key)).not.toBeNull()
   await migrateLessonStudioStorage({ ...f, source })
   expect((await loadProjectById(f.id, f.target))?.name).toBe('Edição antes de sair')
@@ -276,41 +331,72 @@ test('edição de saída anterior é recuperada pela autoridade existente antes 
 })
 
 test('a escolha explícita arquiva e relê a saída da aba antiga antes de confirmá-la, conservando o projeto atual', async () => {
-  const f = await fixture(), storage = new JournalStorage(), source = { ...f.source, exitJournalStorage: storage }
+  const f = await fixture(),
+    storage = new JournalStorage(),
+    source = { ...f.source, exitJournalStorage: storage }
   const recovery = await journalCopy(f, 'Edição guardada pela aba antiga', source)
   await migrateLessonStudioStorage({ ...f, source })
-  const key = stageSynchronousExitJournal(storage, source.identity, { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token }, recovery)
+  const key = stageSynchronousExitJournal(
+    storage,
+    source.identity,
+    { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token },
+    recovery,
+  )
   const encoded = storage.getItem(key)
-  await expect(migrateLessonStudioStorage({ ...f, source })).rejects.toBeInstanceOf(LessonStudioStorageConflict)
+  await expect(migrateLessonStudioStorage({ ...f, source })).rejects.toBeInstanceOf(
+    LessonStudioStorageConflict,
+  )
   expect(storage.getItem(key)).toBe(encoded)
   await migrateLessonStudioStorage({ ...f, source, resolveInactiveSource: 'preserve-current' })
   expect(storage.getItem(key)).toBeNull()
   expect((await loadProjectById(f.id, f.target))?.name).toBe(f.project.name)
-  const archive = (await listLocalProjectBackups(f.id, source)).find(backup => backup.kind === 'recovery-source')
+  const archive = (await listLocalProjectBackups(f.id, source)).find(
+    (backup) => backup.kind === 'recovery-source',
+  )
   if (!archive) throw Error('Missing exit recovery archive')
-  expect((await readLocalProjectBackup(archive, source))?.name).toBe('Edição guardada pela aba antiga')
+  expect((await readLocalProjectBackup(archive, source))?.name).toBe(
+    'Edição guardada pela aba antiga',
+  )
 })
 
 test('recuperação futura não é confirmada nem retirada ao escolher continuar no projeto atual', async () => {
-  const f = await fixture(), storage = new JournalStorage(), source = { ...f.source, exitJournalStorage: storage }
+  const f = await fixture(),
+    storage = new JournalStorage(),
+    source = { ...f.source, exitJournalStorage: storage }
   const recovery = await journalCopy(f, 'Recuperação futura', source)
   await migrateLessonStudioStorage({ ...f, source })
-  const key = stageSynchronousExitJournal(storage, source.identity, { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token }, { ...recovery, futureControl: true })
+  const key = stageSynchronousExitJournal(
+    storage,
+    source.identity,
+    { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token },
+    { ...recovery, futureControl: true },
+  )
   const encoded = storage.getItem(key)
-  await expect(migrateLessonStudioStorage({ ...f, source, resolveInactiveSource: 'preserve-current' })).rejects.toThrow()
+  await expect(
+    migrateLessonStudioStorage({ ...f, source, resolveInactiveSource: 'preserve-current' }),
+  ).rejects.toThrow()
   expect(storage.getItem(key)).toBe(encoded)
   expect((await loadProjectById(f.id, f.target))?.name).toBe(f.project.name)
 })
 
-
 test('uma edição de saída do banco já ativo é recuperada pelo leitor normal após reabrir', async () => {
   const f = await fixture()
   await migrateLessonStudioStorage(f)
-  const storage = new JournalStorage(), target = { ...f.target, exitJournalStorage: storage }
+  const storage = new JournalStorage(),
+    target = { ...f.target, exitJournalStorage: storage }
   const recovery = await journalCopy(f, 'Continuei depois da migração', target)
-  const key = stageSynchronousExitJournal(storage, target.identity, { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token }, recovery)
-  expect(await migrateLessonStudioStorage({ ...f, target })).toEqual({ namespace: target.namespace })
+  const key = stageSynchronousExitJournal(
+    storage,
+    target.identity,
+    { projectId: f.id, writer: recovery.head.writer, token: recovery.head.token },
+    recovery,
+  )
+  expect(await migrateLessonStudioStorage({ ...f, target })).toEqual({
+    namespace: target.namespace,
+  })
   expect(storage.getItem(key)).not.toBeNull()
-  expect((await loadProjectById(f.id, target, { recoverDraft: true }))?.name).toBe('Continuei depois da migração')
+  expect((await loadProjectById(f.id, target, { recoverDraft: true }))?.name).toBe(
+    'Continuei depois da migração',
+  )
   expect(storage.getItem(key)).toBeNull()
 })

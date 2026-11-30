@@ -7,14 +7,25 @@ import {
 } from './synchronousExitJournalProbe'
 
 /** Owned keys only; bodies are admitted by the existing reader before acknowledgement. */
-export function synchronousExitJournalKeys(storage: Storage | undefined, scope: string, projectId?: string): string[] {
+export function synchronousExitJournalKeys(
+  storage: Storage | undefined,
+  scope: string,
+  projectId?: string,
+): string[] {
   if (!storage) return []
   let keys: string[]
-  try { keys = Object.keys(storage) } catch (error) { throw exitJournalUnavailable(error) }
-  return keys.filter(key => {
+  try {
+    keys = Object.keys(storage)
+  } catch (error) {
+    throw exitJournalUnavailable(error)
+  }
+  return keys.filter((key) => {
     if (!key.startsWith(EXIT_JOURNAL_PREFIX)) return false
     const parts = key.slice(EXIT_JOURNAL_PREFIX.length).split('|')
-    return parts[1] === encodeURIComponent(scope) && (projectId === undefined || parts[2] === encodeURIComponent(projectId))
+    return (
+      parts[1] === encodeURIComponent(scope) &&
+      (projectId === undefined || parts[2] === encodeURIComponent(projectId))
+    )
   })
 }
 

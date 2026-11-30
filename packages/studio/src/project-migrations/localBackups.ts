@@ -285,7 +285,8 @@ export async function exportPreservedProjectRecords(
   onPartial?: () => void,
 ): Promise<string> {
   const keys = (await readAllKeys(scope.store)).filter(
-    (key): key is string => typeof key === 'string' && preservedProjectRecordBelongsTo(projectId, key),
+    (key): key is string =>
+      typeof key === 'string' && preservedProjectRecordBelongsTo(projectId, key),
   )
   const values = await readPhysicalProjectRecords(scope.store, keys)
   const indexed = keys.map((key, index) => [key, values[index]] as const)
