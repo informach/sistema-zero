@@ -1,4 +1,4 @@
-import { createPintaLessonModelUploadRoutes } from '@sistemazero/member-shell/routes/pinta-lesson-model-upload'
+import { createPintaLessonModelUploadRoutes, createPintaLessonModelPreviewRoute } from '@sistemazero/member-shell/routes/pinta-lesson-model-upload'
 import { NextResponse } from 'next/server'
 import { gatewayFetch } from '@/server/gateway'
 import { requireMediaSession } from '@/server/media'
@@ -28,4 +28,14 @@ export const { PUT, POST } = createPintaLessonModelUploadRoutes({
   },
   sign: r2PresignTeachingModelGet,
   storage: r2TeachingModelStorage,
+})
+
+
+export const {GET}=createPintaLessonModelPreviewRoute({
+  async read(lessonId,source,signal) {
+    const user=await requireMediaSession()
+    if(user instanceof NextResponse)return {status:user.status,body:await user.json()}
+    return gatewayFetch('/members/admin/lessons/'+encodeURIComponent(lessonId)+'/draft'+(source==='published'?'/published':''),{signal})
+  },
+  sign:r2PresignTeachingModelGet,
 })

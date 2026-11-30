@@ -1,4 +1,3 @@
-import { PintaLessonModelUpload } from '../../admin/src/lib/pinta-lesson-model-upload'
 import { expect, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
@@ -12,11 +11,12 @@ import {
   pintaLessonDocumentFingerprint,
   writePintaLessonDocument,
 } from '@sistemazero/pinta/assets/lesson'
+import { PintaLessonModelUpload } from '../../admin/src/lib/pinta-lesson-model-upload'
 import { PintaLessonModelSourceService } from '../../members/src/application/learning/pinta-lesson-model-source.service'
 import type { PintaCausalStorage } from '../src/server/pinta-causal-proof'
 
 mock.module('server-only', () => ({}))
-const { createPintaLessonModelUploadRoutes, preparePintaLessonModelCommand } = await import(
+const { createPintaLessonModelUploadRoutes, preparePintaLessonModelCommand, createPintaLessonModelPreviewRoute } = await import(
   '../src/routes/pinta-lesson-model-upload'
 )
 
@@ -341,63 +341,129 @@ test('a fila guarda só a referência e cada envio renova a assinatura derivada 
   }
 })
 
-
-function authoringUploader(f:Awaited<ReturnType<typeof fixture>>,afterSend?:(method:'PUT'|'POST',body:unknown,result:unknown)=>void) {
-  return new PintaLessonModelUpload(f.lessonId,{
-    allowLoopbackHttp:true,
-    async send(method,body,signal) {
-      const response=await f.call(method,body,signal)
-      if(!response.ok) throw Error('Upload refused: '+response.status)
-      const result=await response.json()
-      afterSend?.(method,body,result)
+function authoringUploader(
+  f: Awaited<ReturnType<typeof fixture>>,
+  afterSend?: (method: 'PUT' | 'POST', body: unknown, result: unknown) => void,
+) {
+  return new PintaLessonModelUpload(f.lessonId, {
+    allowLoopbackHttp: true,
+    async send(method, body, signal) {
+      const response = await f.call(method, body, signal)
+      if (!response.ok) throw Error('Upload refused: ' + response.status)
+      const result = await response.json()
+      afterSend?.(method, body, result)
       return result
     },
-    async put(url,bytes,signal) {
-      const result=await fetch(url,{method:'PUT',signal,credentials:'omit',headers:{'content-type':'application/gzip'},body:bytes})
-      if(!result.ok) throw Error('Private upload refused')
+    async put(url, bytes, signal) {
+      const result = await fetch(url, {
+        method: 'PUT',
+        signal,
+        credentials: 'omit',
+        headers: { 'content-type': 'application/gzip' },
+        body: bytes,
+      })
+      if (!result.ok) throw Error('Private upload refused')
     },
   })
 }
 
-test('produtor completo prepara, envia e confirma pelo handler real sem guardar a assinatura no modelo',async()=>{
-  const f=await fixture()
+test('produtor completo prepara, envia e confirma pelo handler real sem guardar a assinatura no modelo', async () => {
+  const f = await fixture()
   try {
-    const uploader=authoringUploader(f)
-    const [model,concurrent]=await Promise.all([uploader.upload(f.json,AbortSignal.timeout(5000),()=>{}),uploader.upload(f.json,AbortSignal.timeout(5000),()=>{})])
+    const uploader = authoringUploader(f)
+    const [model, concurrent] = await Promise.all([
+      uploader.upload(f.json, AbortSignal.timeout(5000), () => {}),
+      uploader.upload(f.json, AbortSignal.timeout(5000), () => {}),
+    ])
     expect(concurrent).toEqual(model)
     expect(model.root).toEqual(f.input.root)
     expect(model.contentFingerprint).toBe(f.input.contentFingerprint)
     expect(JSON.stringify(model)).not.toContain('signature')
     expect(f.files.get(pintaLessonModelKey(model.sha256))).toBeDefined()
     expect(f.created).toHaveLength(1)
-    expect(await uploader.upload(f.json,AbortSignal.timeout(5000),()=>{})).toEqual(model)
-    expect(await authoringUploader(f).upload(f.json,AbortSignal.timeout(5000),()=>{},model)).toEqual(model)
+    expect(await uploader.upload(f.json, AbortSignal.timeout(5000), () => {})).toEqual(model)
+    expect(
+      await authoringUploader(f).upload(f.json, AbortSignal.timeout(5000), () => {}, model),
+    ).toEqual(model)
     expect(f.authorized).toHaveLength(2)
-  } finally {f.close()}
+  } finally {
+    f.close()
+  }
 })
 
-test('confirmação incerta reaproveita gzip, requestId e uma única chave final',async()=>{
-  const f=await fixture(),sent:unknown[]=[]
-  let uncertain=true
+test('confirmação incerta reaproveita gzip, requestId e uma única chave final', async () => {
+  const f = await fixture(),
+    sent: unknown[] = []
+  let uncertain = true
   try {
-    const uploader=authoringUploader(f,(method,body)=>{if(method==='POST'){sent.push(structuredClone(body));if(uncertain){uncertain=false;throw Error('ack-lost')}}})
-    await expect(uploader.upload(f.json,AbortSignal.timeout(5000),()=>{})).rejects.toThrow('ack-lost')
-    const model=await uploader.upload(f.json,AbortSignal.timeout(5000),()=>{})
+    const uploader = authoringUploader(f, (method, body) => {
+      if (method === 'POST') {
+        sent.push(structuredClone(body))
+        if (uncertain) {
+          uncertain = false
+          throw Error('ack-lost')
+        }
+      }
+    })
+    await expect(uploader.upload(f.json, AbortSignal.timeout(5000), () => {})).rejects.toThrow(
+      'ack-lost',
+    )
+    const model = await uploader.upload(f.json, AbortSignal.timeout(5000), () => {})
     expect(sent).toHaveLength(2)
     expect(sent[0]).toEqual(sent[1])
     expect(f.created).toHaveLength(1)
     expect(f.files.has(pintaLessonModelKey(model.sha256))).toBe(true)
-  } finally {f.close()}
+  } finally {
+    f.close()
+  }
 })
 
-test('trocar o formulário durante o preparo não envia o PUT nem confirma o arquivo tardio',async()=>{
-  const f=await fixture()
-  let current=true
+test('trocar o formulário durante o preparo não envia o PUT nem confirma o arquivo tardio', async () => {
+  const f = await fixture()
+  let current = true
   try {
-    const uploader=authoringUploader(f,method=>{if(method==='PUT')current=false})
-    await expect(uploader.upload(f.json,AbortSignal.timeout(5000),()=>{if(!current)throw Error('opening-changed')})).rejects.toThrow('opening-changed')
+    const uploader = authoringUploader(f, (method) => {
+      if (method === 'PUT') current = false
+    })
+    await expect(
+      uploader.upload(f.json, AbortSignal.timeout(5000), () => {
+        if (!current) throw Error('opening-changed')
+      }),
+    ).rejects.toThrow('opening-changed')
     expect(f.files.size).toBe(0)
     expect(f.created).toEqual([])
     expect(f.authorized).toHaveLength(1)
+  } finally {
+    f.close()
+  }
+})
+
+
+test('prévia da equipe seleciona o bloco no rascunho/publicado autorizado e não aceita referência da query',async()=>{
+  const f=await fixture()
+  try {
+    await f.upload()
+    const result=await (await f.call('POST')).json(),blockId=randomUUID(),calls:string[]=[],signed:string[]=[]
+    const route=createPintaLessonModelPreviewRoute({read:async(id,source)=>{calls.push(id+'/'+source);return {status:200,body:{document:{blocks:[{id:blockId,content:{kind:'pinta',initialAsset:result.model}}]}}}},sign:async(key)=>{signed.push(key);return 'https://private.test/'+key}})
+    for(const source of ['draft','published']){
+      const response=await route.GET(new Request('https://admin.test/api?source='+source+'&blockId='+blockId+'&storageRef=forged'),{params:Promise.resolve({id:f.lessonId})})
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({model:result.model,downloadUrl:'https://private.test/'+pintaLessonModelKey(f.input.sha256)})
+    }
+    expect(calls).toEqual([f.lessonId+'/draft',f.lessonId+'/published'])
+    expect(signed).toEqual([pintaLessonModelKey(f.input.sha256),pintaLessonModelKey(f.input.sha256)])
+    const absent=await route.GET(new Request('https://admin.test/api?blockId='+randomUUID()),{params:Promise.resolve({id:f.lessonId})})
+    expect(absent.status).toBe(404)
+    expect(signed).toHaveLength(2)
   } finally {f.close()}
+})
+
+test('prévia negada e cancelada não assinam arquivo',async()=>{
+  const signed:string[]=[]
+  const route=createPintaLessonModelPreviewRoute({read:async()=>({status:403,body:{error:{code:'FORBIDDEN'}}}),sign:async(key)=>{signed.push(key);return 'private'}})
+  const context={params:Promise.resolve({id:randomUUID()})},url='https://admin.test/api?blockId='+randomUUID()
+  expect((await route.GET(new Request(url),context)).status).toBe(403)
+  const controller=new AbortController();controller.abort()
+  expect((await route.GET(new Request(url,{signal:controller.signal}),context)).status).toBe(499)
+  expect(signed).toEqual([])
 })
