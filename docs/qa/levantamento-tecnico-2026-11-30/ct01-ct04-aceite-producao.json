@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-11-30T16:20:03.328Z",
+  "environment": "production",
+  "source": "385ea6a9a30bc67d73f1db8c95c82250c78d6c2c",
+  "kind": "CT01-CT04-published-student-acceptance",
+  "session": {
+    "authenticated": true,
+    "staffPreview": false,
+    "level": "coder",
+    "selection": "Authorized client/profile selected by user"
+  },
+  "nickname": {
+    "uiEdited": true,
+    "temporaryNameSaved": true,
+    "successToast": true,
+    "profileAndMenuChanged": true,
+    "persistedAfterFullReload": true,
+    "originalRestored": true,
+    "restoreConfirmedAfterSecondFullReload": true,
+    "phoneFieldNotEdited": true
+  },
+  "examples": {
+    "method": "HEAD",
+    "bodiesDownloaded": false,
+    "normalStudentDenied": true,
+    "statuses": [
+      404,
+      404,
+      404
+    ],
+    "paths": [
+      "jogo-e/df3a787f52860819effaa88ae8ee7998d4142a88c0cdbe4884981ded3a323af6.json",
+      "mundo-2km/61718a3ffdfbf35cf508cf1521e849b1abbbb618f743a964b982a901108edc9c.json",
+      "medida-mundos/fe7d6802324ebf0ce6e929951434d0df1664f8d9cc924e1cb2cc4b18bb409a88.json"
+    ],
+    "teamAllowance": "Three Community team HEAD200 recorded in ct01-ct02-ct04-ct05-production.json; deployed source unchanged"
+  },
+  "localHeavyProcesses": false,
+  "originalPintaTabPreserved": true,
+  "noProgressOrEntitlementChanges": true
+}

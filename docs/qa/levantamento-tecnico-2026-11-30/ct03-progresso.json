@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T16:04:46.971Z",
+  "at": "2026-11-30T17:02:18.299Z",
   "activation": false,
   "qualifiedBaseline": {
     "source": "99c90edc0b26be4255e0c071859f4c1574bbe1af",
@@ -20,13 +20,14 @@
     "remainingFailures": "Only formatter, exact runner patch applied"
   },
   "candidate": {
-    "source": "e6cdd9f464953a272338dc4fb8ea3c14d9860e98",
+    "source": "a2c8bd990",
     "branch": "feature/ct03-pinta-aulas-20261129",
-    "state": "Implementation tree matches QA74 except excluded temporary workflow; QA46456451275SUCCESS format/Adminviewer/full-courseart. Documentation checkpoint follows, then final11/13/config. No CT03 activation."
+    "state": "All finalfixture correctionsincorporated; additional realimplicitglobalscopebugfixed butNOTyetqualified. AwaitnewQAred/green/fullPinta andoldQA666fullStudio, thenfresh11directed+13official+config. NoCT03activation."
   },
   "remaining": [
-    "Approve all11 directed groups,13 official CI groups and configuration plan on the final source/tree",
-    "Canonical readers-before-Admin promotion; published technical acceptance, nickname and nonstaff Kids example restriction"
+    "Qualify explicitPinta lesson namespace with oldcodecounterproof, positiveproof andwholePinta package onGitHub; finishwholeStudio666",
+    "Approve exactfinalsource11directed+13officialsameattempt+configuration; mergeprotectedmain preservingcampaigns",
+    "Canonicalthreewaves: Gateway, Members/Auth+Community/Kids, Adminlast; fresh19nativeOFF eachpromotion; publishedCT03acceptanceandreceipts"
   ],
   "constraints": {
     "heavyProcesses": "GitHub Actions only",
@@ -72,7 +73,12 @@
     "sourceClientCases": 32,
     "bffGatewayCases": 86,
     "sql": "both passed",
-    "typesPassed": ["pinta", "admin", "member-shell", "community-kids"],
+    "typesPassed": [
+      "pinta",
+      "admin",
+      "member-shell",
+      "community-kids"
+    ],
     "remainingFailures": [
       "Cloud/host fixture root workspace import; corrected to existing relative path convention",
       "Members union narrowing before reading initialAsset; explicit check added",
@@ -99,8 +105,9 @@
     "remaining": "One formatter import order line, exact patch applied in 3920039b8"
   },
   "kidsSession": {
-    "receipt": "kids-sessao-aceite.json",
-    "state": "30Nov15:22UTC current production tab4 is staff-preview(policy4), not ordinary-student acceptance. Readonly lightweight checks only, no profile/data writes. Asked asynchronously for authorized client Construtor login; original Pinta3 preserved."
+    "state": "ordinaryprofile authenticated staffPreviewfalse; CT01alias edit/reload/restorePASSED and CT04threeHEAD404PASSED",
+    "receipt": "ct01-ct04-aceite-producao.json",
+    "originalPintaTabPreserved": true
   },
   "teacherAuthoringMilestone": {
     "source": "122108d746f1a2d426cad2e75aeae4e547792d53",
@@ -342,7 +349,11 @@
       "native": 9,
       "regressions": 114,
       "png": 15,
-      "counterproofs": [4, 2, 1],
+      "counterproofs": [
+        4,
+        2,
+        1
+      ],
       "format": "success",
       "types": "all six success",
       "sql": "both success"
@@ -392,5 +403,34 @@
     "adminViewerWrapper": "1pass; child restore and spoken-message assertions preserved",
     "proof": "Real teacher fullfile API, sealed draft/account, immutable delivery, game material/edit/real executor2objectives, project submission, redraw/re-delivery/image refresh, separatecontext reopen, failed submission preserves work, retry and confirmed reset.",
     "fixes": "Fixture validUUID; owning-app Chromium and matching driver; waitvisible newsection before redraw; viewer waits nativeasync eventloop. No product validation or test assertion weakened."
+  },
+  "officialCIMilestone": {
+    "source": "9549516865e04dafe54fd95841faca67812c4493",
+    "run": 46457785817,
+    "requiredPassed": 12,
+    "requiredTotal": 13,
+    "failed": "ci:3Members partialauthoring fixtures and6MemberShell IDBmock/oldregionalexpectation fixtures",
+    "directedRun": 46457765444,
+    "directedPassed": 11,
+    "configRun": 46457785913,
+    "config": "success No changes."
+  },
+  "finalPackageMilestone": {
+    "source": "bb3af3a7f9427726608a3ad92ea74767c9e06546",
+    "run": 46466630878,
+    "state": "Members+MemberShell entiretestsandtypesSUCCESS. Recovery3/Admin1/art2PASS. StudiofullRUNNING. Pinta3091PASS1FAIL5SKIP: wrapperimplicitglobalscopebug, fixa2+newisolatedregressionpendingQA.",
+    "diagnosis640": {
+      "members": "3284testspassed; 2fixtureIDtypeerrorsfixedwithstringIDcontract",
+      "memberShell": "fiveIDBmockpollutionfailuresresolved; wrappercount16andPNGmarkerfixturecorrected",
+      "pinta": "10nativefailuresonlymissingpygame/pgzero, runnernowpinnedexactrefs",
+      "studio": "2HappyDOMblobURLfetchfailures; nativeURLdelegation+realBlobobservationqualified3directedcases"
+    }
+  },
+  "lessonScopeCorrection": {
+    "source": "a2c8bd990",
+    "problem": "Wrapper resolvedglobalprofile namespacebeforeexistinglesson authorityguard, so omitted explicitscopewaswronglyauthorized",
+    "change": "Preserve originalstorageoptions forlessonDocument; only ordinaryworkshop resolvesprofilefallback",
+    "proof": "Newisolatedglobalprofiletest, oldbb3counterproof andpositivefullroot/workshop suitependingremoteQA",
+    "production": false
   }
 }
