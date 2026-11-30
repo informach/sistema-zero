@@ -47,7 +47,7 @@ describe('current consent authority transport', () => {
     expect(calls[0]?.init?.signal).toBeInstanceOf(AbortSignal)
   })
   test('preserves explicit negative, pending and unavailable decisions without inventing acceptance', async () => {
-    for (const body of [
+    const responses: CurrentConsentState[] = [
       { ...state, state: 'denied', reason: 'negative_decision' },
       { ...state, state: 'pending', reason: 'missing_consent', decisionRefs: [] },
       {
@@ -56,7 +56,8 @@ describe('current consent authority transport', () => {
         reason: 'policy_unavailable',
         decisionRefs: [],
       },
-    ])
+    ]
+    for (const body of responses)
       expect(await fixture(body).gateway.current(selection)).toEqual(body)
   })
   test('rejects another profile, purpose or context even if all other fields are valid', async () => {
