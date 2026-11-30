@@ -11,7 +11,7 @@ type ModelCommand = LessonDraftCommand & {
 export class PintaLessonModelAuthoringService {
   constructor(
     private readonly drafts: LessonDraftRepository,
-    private readonly source: PintaLessonModelSourceService,
+    private readonly source: Pick<PintaLessonModelSourceService, 'load'>,
   ) {}
   async change(
     lessonId: string,

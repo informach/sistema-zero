@@ -208,7 +208,7 @@ export function buildApp(
       'forSession'
     >
     pintaLessonSource?: Pick<PintaLessonSourceService, 'load'>
-    pintaLessonModelSource?: PintaLessonModelSourceService
+    pintaLessonModelSource?: Pick<PintaLessonModelSourceService, 'load'>
     galleryStudioSource?: Pick<
       import('../src/application/learning/studio-gallery-source.service').StudioGallerySourceService,
       'load'
