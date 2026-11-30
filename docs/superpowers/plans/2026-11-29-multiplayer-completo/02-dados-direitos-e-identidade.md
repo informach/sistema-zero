@@ -45,11 +45,13 @@ test('o banco recusa slot quatro mesmo sem passar pela aplicação', async () =>
 
 ## MP-10 · Vínculo confiável de autoria e inventário das publicações
 
+**Estado:** implementado e revisado em `a21d616c6`; ver [recibo MP-10](../../../qa/multiplayer/MP-10-progresso.md). MP-09 já fornece a capacidade SQL; seu rig completo segue aberto até a ligação aos serviços reais.
+
 **Depende de:** MP-09. **Produz:** `resolvePublicationBinding(publicationId,revision):Promise<PublicationBinding>`; nenhum fallback financeiro por nickname/authorId.
 
 **Arquivos:** criar `packages/members/src/application/studio/publication-binding.service.ts`, `domain/ports/studio-publication-binding.port.ts`, persistência correspondente e `tests/integration/publication-binding.test.ts`; modificar `packages/member-shell/src/server/studio-publication-ownership.ts`, `packages/hub/src/domain/ports/studio-reservation-repository.port.ts`, `packages/hub/src/application/showcase/showcase.service.ts`; criar `scripts/multiplayer/inventory-publications.ts`.
 
-- [ ] Criar teste com authorId histórico representando conta e novo perfil homônimo, impedindo atribuição automática:
+- [x] Criar teste com authorId histórico representando conta e novo perfil homônimo, impedindo atribuição automática:
 
 ```ts
 test('não transforma identificador legado ambíguo em direito do perfil', async () => {
@@ -60,9 +62,9 @@ test('não transforma identificador legado ambíguo em direito do perfil', async
 ```
 
 Fixtures e serviço são configurados no teste por factories do rig e portas reais de Auth/Hub em ambiente integrado.
-- [ ] Rodar o teste novo por `test-env.ts`; implementar prova por recibo da publicação, reserva Hub, propriedade Auth e conta/perfil/público. `authorAccountId ?? authorId` não pode sustentar decisão de cobrança.
-- [ ] Produzir inventário read-only em JSON/CSV: publicação, revisão, tipo de identificador, recibo, prova e resolução. Escrita exige plano aprovado e hash do inventário; casos ambíguos ficam preservados para revisão, sem atribuir benefício errado nem apagar conteúdo.
-- [ ] Rodar integração, testes de publicação/ownership de member-shell e Hub. Testar reenvio idempotente de recibo e tentativa de vincular publicação alheia. Registrar MP-10 e comitar.
+- [x] Rodar o teste novo por `test-env.ts`; implementar prova por recibo da publicação, reserva Hub, propriedade Auth e conta/perfil/público. `authorAccountId ?? authorId` não pode sustentar decisão de cobrança.
+- [x] Produzir inventário read-only em JSON/CSV: publicação, revisão, tipo de identificador, recibo, prova e resolução. Escrita exige plano aprovado e hash do inventário; casos ambíguos ficam preservados para revisão, sem atribuir benefício errado nem apagar conteúdo. Comando e ensaio local qualificados; coleta de staging/produção pertence à ativação, sem tratar fixture como inventário real.
+- [x] Rodar integração, testes de publicação/ownership de member-shell e Hub. Testar reenvio idempotente de recibo e tentativa de vincular publicação alheia. Registrar MP-10 e comitar.
 
 ## MP-11 · Resolver temporal de hospedagem
 
