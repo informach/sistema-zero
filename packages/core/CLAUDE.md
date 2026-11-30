@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## Certificado: carga horária, emissor e papéis das assinaturas (30/11/2026)
+
+Subpath novo `@sistemazero/core/course/certificate` (sem dependências; roda no navegador):
+`MIN/MAX/DEFAULT_WORKLOAD_HOURS` (1, 200, 1), `isWorkloadHours`, `formatWorkloadHours` ("1 hora" /
+"N horas"), `CERTIFICATE_ISSUER` (razão social e CNPJ da Informach, os mesmos do rodapé do funil),
+`CERTIFICATE_SIGNATURE_ROLES` (`company`, `instructor`), `signatureCredentialLines`,
+`signatureCredentialsIssue` (até 2 linhas, 200 caracteres e 60 por linha: mais que isso a linha passava
+por cima da outra assinatura no PDF) e `certificateSignatureCaption` (as linhas
+embaixo do nome no PDF). O manifesto de aula confere as assinaturas do bloco de certificado
+(`isManifestCertificateSignatures`).
+
+
 ## `collectionMemory`: a memória gravada dentro de uma guarda do encontro (26/11/2026)
 
 Caso real do Jardim Secreto em produção: a criança guardou `temRegador = verdadeiro` dentro de

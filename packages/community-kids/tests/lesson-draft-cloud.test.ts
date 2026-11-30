@@ -22,9 +22,15 @@ function servidor() {
   const blobs = new Map<string, Uint8Array>()
   const itens = new Map<
     string,
-    { revision: number; fingerprint: string | null; syncedAt: string; pending: number | null }
+    {
+      revision: number
+      fingerprint: string | null
+      syncedAt: string
+      pending: number | null
+      formatVersion?: number
+    }
   >()
-  let pendente: { fingerprint: string | null } | null = null
+  let pendente: { fingerprint: string | null; formatVersion?: number } | null = null
   const fetchImpl: FetchLike = async (input, init) => {
     const url = String(input)
     const method = init?.method ?? 'GET'
@@ -44,7 +50,10 @@ function servidor() {
             details: { currentRevision: corrente },
           })
         const revision = corrente + 1
-        pendente = { fingerprint: (body.fingerprint as string | undefined) ?? null }
+        pendente = {
+          fingerprint: (body.fingerprint as string | undefined) ?? null,
+          formatVersion: Number(body.formatVersion ?? 1),
+        }
         itens.set(chave, {
           revision: corrente,
           fingerprint: atual?.fingerprint ?? null,
@@ -65,6 +74,7 @@ function servidor() {
         itens.set(chave, {
           revision: body.revision as number,
           fingerprint: pendente?.fingerprint ?? null,
+          formatVersion: pendente?.formatVersion ?? 1,
           syncedAt: new Date(1_000 * (body.revision as number)).toISOString(),
           pending: null,
         })
@@ -86,6 +96,7 @@ function servidor() {
             thumb: null,
             syncedAt: atual.syncedAt,
             contentFingerprint: atual.fingerprint,
+            formatVersion: atual.formatVersion ?? 1,
           },
           parts: [],
           serverNow: new Date(5_000).toISOString(),
@@ -494,4 +505,106 @@ describe('o selo do bloco e a página desatualizada (11/10/2026)', () => {
     expect(cloud.pinta.getState(BLOCO).outdated).toBe(true)
     await cloud.dispose()
   })
+})
+
+describe('documento completo do Pinta da aula', () => {
+  test('mesmo relógio com outra impressão sobe; o conteúdo já confirmado não sobe outra vez', async () => {
+    const s = servidor()
+    const cloud = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { pinta: createMemorySyncedMarks() },
+    })
+    const upload = (fingerprint: string) => async () => ({
+      document: desenho(fingerprint),
+      name: 'desenho',
+      kind: 'pixel-background',
+      updatedAt: 1000,
+      fingerprint,
+    })
+    try {
+      cloud.pinta.enqueue(BLOCO, upload('v2:' + 'a'.repeat(64)))
+      await cloud.pinta.confirm(BLOCO, 2000)
+      cloud.pinta.enqueue(BLOCO, upload('v2:' + 'b'.repeat(64)))
+      await cloud.pinta.confirm(BLOCO, 2000)
+      expect(s.reservas).toHaveLength(2)
+      cloud.pinta.enqueue(BLOCO, upload('v2:' + 'b'.repeat(64)))
+      await cloud.pinta.confirm(BLOCO, 2000)
+      expect(s.reservas).toHaveLength(2)
+    } finally {
+      await cloud.dispose()
+    }
+  })
+
+  test('peek encaminha a capacidade publicada pelo servidor ao leitor do documento', async () => {
+    const s = servidor()
+    await s.outroAparelho('lesson-pinta', desenho('a'), 'v1:' + 'a'.repeat(64))
+    const cloud = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { pinta: createMemorySyncedMarks() },
+    })
+    try {
+      expect((await cloud.pinta.peek(BLOCO))?.formatVersion).toBe(1)
+    } finally {
+      await cloud.dispose()
+    }
+  })
+
+  test('o JSON produzido sobe inteiro, sem uma segunda serialização', async () => {
+    const s = servidor()
+    const cloud = createLessonDraftCloud({
+      viewerId: VIEWER,
+      fetch: s.fetchImpl,
+      marks: { pinta: createMemorySyncedMarks() },
+    })
+    const documentJson = JSON.stringify(
+      { format: 'pinta-lesson', version: 1, rootId: 'raiz', gallery: { assets: [] } },
+      null,
+      2,
+    )
+    try {
+      cloud.pinta.enqueue(BLOCO, async () => ({
+        documentJson,
+        name: 'desenho',
+        kind: 'tilemap',
+        updatedAt: 1000,
+        fingerprint: 'v2:' + 'a'.repeat(64),
+        formatVersion: 1,
+      }))
+      await cloud.pinta.confirm(BLOCO, 2000)
+      const bytes = s.blobs.get('lesson-pinta/' + BLOCO + '/1')
+      expect(bytes).toBeDefined()
+      if (!bytes) throw Error('Arquivo esperado')
+      expect(await gunzipToText(bytes)).toBe(documentJson)
+    } finally {
+      await cloud.dispose()
+    }
+  })
+})
+
+test('marca antiga sem impressão confirmada não oculta uma edição com o mesmo relógio', async () => {
+  const s = servidor()
+  await s.outroAparelho('lesson-pinta', desenho('a'), 'v1:' + 'a'.repeat(64))
+  const marks = createMemorySyncedMarks()
+  marks.set(BLOCO, 1000, 1)
+  const cloud = createLessonDraftCloud({
+    viewerId: VIEWER,
+    fetch: s.fetchImpl,
+    marks: { pinta: marks },
+  })
+  try {
+    cloud.pinta.enqueue(BLOCO, async () => ({
+      document: desenho('b'),
+      name: 'desenho',
+      kind: 'pixel-background',
+      updatedAt: 1000,
+      fingerprint: 'v1:' + 'b'.repeat(64),
+    }))
+    await cloud.pinta.confirm(BLOCO, 2000)
+    expect(s.reservas).toHaveLength(1)
+    expect(s.itens.get('lesson-pinta/' + BLOCO)?.revision).toBe(2)
+  } finally {
+    await cloud.dispose()
+  }
 })

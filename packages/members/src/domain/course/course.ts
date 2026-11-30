@@ -105,6 +105,11 @@ export interface Course {
    */
   videoBeforeActivity: boolean
   /**
+   * Carga horária do curso, em HORAS inteiras (1 a 200; padrão 1). Sai no certificado (linha da
+   * data) e na validação pública. Conta o tempo de vídeo E o de fazer as atividades. 30/11/2026.
+   */
+  workloadHours: number
+  /**
    * GRAVADO (`recorded`, o de sempre) ou AO VIVO (`live`, 14/10/2026): o ao vivo só existe em
    * Oficinas. Não entra em listagem do aluno, Jornada, chave-mestra nem na base do Zappy;
    * a aula abre pela vaga na turma (ver `CheckAccessService`). Sua conclusão concede os

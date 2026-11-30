@@ -32,6 +32,7 @@ import {
   resetToolOwnershipCacheForTests,
 } from '../src/application/creations/creations.service'
 import { LessonDraftAccessService } from '../src/application/creations/lesson-draft-access.service'
+import { PintaLessonDraftService } from '../src/application/creations/pinta-lesson-draft.service'
 import { AwardGamificationService } from '../src/application/gamification/award-gamification.service'
 import { BuyStreakFreezeService } from '../src/application/gamification/buy-streak-freeze.service'
 import { ChallengeAdminService } from '../src/application/gamification/challenge-admin.service'
@@ -69,6 +70,11 @@ import { KidsJourneyProfilesService } from '../src/application/kids-journey/kids
 import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-journey-query.service'
 import { LearningService } from '../src/application/learning/learning.service'
 import { LearningImportService } from '../src/application/learning/learning-import.service'
+import { PintaLessonDeliveryService } from '../src/application/learning/pinta-lesson-delivery.service'
+import { PintaLessonModelAuthoringService } from '../src/application/learning/pinta-lesson-model-authoring.service'
+import { PintaLessonModelReadService } from '../src/application/learning/pinta-lesson-model-read.service'
+import { PintaLessonModelSourceService } from '../src/application/learning/pinta-lesson-model-source.service'
+import { PintaLessonSourceService } from '../src/application/learning/pinta-lesson-source.service'
 import { SectionProgressionService } from '../src/application/learning/section-progression.service'
 import { ListCatalogService } from '../src/application/list-catalog/list-catalog.service'
 import { ListMemberCertificatesService } from '../src/application/list-member-certificates/list-member-certificates.service'
@@ -201,6 +207,8 @@ export function buildApp(
       import('../src/application/live/live-workspace.service').LiveWorkspaceService,
       'forSession'
     >
+    pintaLessonSource?: Pick<PintaLessonSourceService, 'load'>
+    pintaLessonModelSource?: Pick<PintaLessonModelSourceService, 'load'>
     galleryStudioSource?: Pick<
       import('../src/application/learning/studio-gallery-source.service').StudioGallerySourceService,
       'load'
@@ -241,7 +249,9 @@ export function buildApp(
   const studioSubmissions = new InMemoryStudioSubmissionRepository(courses)
   courses.onQuizGateChanged = (blockId) => quizAttempts.deleteByBlockId(blockId)
   const ratings = new InMemoryCourseRatingRepository()
-  const certificates = new InMemoryCertificateRepository()
+  const certificates = new InMemoryCertificateRepository(
+    (courseId) => courses.courses.find((c) => c.id === courseId)?.workloadHours,
+  )
   const avatar = new InMemoryAvatarRepository()
   const room = new InMemoryRoomRepository()
   const studioUnlocks = new InMemoryStudioUnlockRepository()
@@ -478,6 +488,7 @@ export function buildApp(
     clock,
     sectionProgression,
     studioBindings,
+    creations,
   )
   const authorizeAuthoringRuntime = new AuthorizeAuthoringRuntimeService(
     drafts,
@@ -539,10 +550,26 @@ export function buildApp(
     }),
     learning: {
       gallery,
+      pintaDelivery: new PintaLessonDeliveryService(
+        courses,
+        checkAccess,
+        progress,
+        sectionProgression,
+        creations,
+        studioSubmissions,
+        submitStudio,
+        galleryCopies,
+        opts.pintaLessonSource ?? new PintaLessonSourceService(),
+      ),
       preferences: new ProfilePreferencesService(preferencesRepository, clock),
       learning,
       imports: new LearningImportService(drafts, courses),
       drafts,
+      pintaModelReader: new PintaLessonModelReadService(courses, lessonDraftAccess),
+      pintaModels: new PintaLessonModelAuthoringService(
+        drafts,
+        opts.pintaLessonModelSource ?? new PintaLessonModelSourceService(),
+      ),
       authorizeStudioRuntime: authorizeAuthoringRuntime,
       internalToken: opts.internalToken,
       requireAdminEnabled: true,
@@ -845,6 +872,18 @@ export function buildApp(
       internalToken: opts.internalToken,
     },
     creations: {
+      pintaLessonSeal: {
+        kids: new PintaLessonDraftService(
+          creations,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(creations, clock),
+        ),
+        adult: new PintaLessonDraftService(
+          adultCreations,
+          new LessonDraftAccessService(courses, checkAccess, progress, sectionProgression),
+          new CommitCreationUploadService(adultCreations, clock),
+        ),
+      },
       adult: {
         list: new ListCreationsService(adultCreations),
         reserveUpload: new ReserveCreationUploadService(
@@ -985,7 +1024,7 @@ export function buildApp(
         studioSubmissions,
         sectionProgression,
       ),
-      validateCertificate: new ValidateCertificateService(certificates),
+      validateCertificate: new ValidateCertificateService(certificates, courses),
       internalToken: opts.internalToken,
     },
     pintaRecoveryHelp: { teacherThreads, internalToken: opts.internalToken },
@@ -1007,6 +1046,8 @@ export function buildApp(
   })
 
   return {
+    checkAccess,
+    sectionProgression,
     cenariosRepo,
     kidsJourneySnapshots,
     kidsJourneyProfiles,
@@ -1091,6 +1132,7 @@ export function seedSampleCourse(
     audience,
     sequentialLock,
     videoBeforeActivity: false,
+    workloadHours: 1,
     level,
     track,
     careerSlot,

@@ -12,9 +12,10 @@
  *   `StudioBlockView`), falando com `/api/members/*` como o BFF repassa ao gateway.
  *
  * Os vídeos ainda são `plannedVideo`: saem do manifesto antes de importar (a publicação pede a
- * mídia pronta). O resto da aula é o do manifesto, byte a byte.
+ * mídia pronta). O conteúdo da aula é o do manifesto; a semente histórica é admitida como
+ * documento integral pela mesma API nova de autoria antes da publicação.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -25,6 +26,7 @@ import {
   judgeExecutionObservation,
   type SectionExecutionRule,
 } from '../../../core/src/learning/project-execution'
+import { createArtSlotsStorage } from './storage'
 
 const app = resolve(import.meta.dir, '../..')
 const root = resolve(app, '../..')
@@ -37,7 +39,7 @@ type MembersEnv = {
   app: MembersApp
   courses: {
     lessons: { id: string; slug: string }[]
-    blocks: { lessonId: string }[]
+    blocks: { id: string; lessonId: string; content: { kind: string; [key: string]: unknown } }[]
   }
   entitlements: unknown
 }
@@ -66,7 +68,12 @@ const { draftRequest } = (await import(
 const { buildApp, grantLifetime, seedSampleCourse } = (await import(
   resolve(membersDir, 'tests/helpers.ts')
 )) as {
-  buildApp(options: { projectExecutor: unknown }): MembersEnv
+  buildApp(options: {
+    projectExecutor: unknown
+    internalToken: string
+    pintaLessonSource: unknown
+    pintaLessonModelSource: unknown
+  }): MembersEnv
   grantLifetime(entitlements: unknown, options: { userId: string; courseRef: string }): unknown
   seedSampleCourse(
     courses: MembersEnv['courses'],
@@ -75,9 +82,28 @@ const { buildApp, grantLifetime, seedSampleCourse } = (await import(
     audience: 'adult',
   ): { lessonIds: string[] }
 }
-export const CRIANCA = '33333333-3333-3333-3333-333333333333'
+const { createPintaModelAuthoringFixture } = (await import(
+  resolve(membersDir, 'tests/fixtures/pinta-model-authoring.ts')
+)) as {
+  createPintaModelAuthoringFixture(): {
+    source: unknown
+    bytes(key: string): Uint8Array | undefined
+    publish(
+      app: MembersApp,
+      lessonId: string,
+      body: { content: { kind: string; [key: string]: unknown }; draftOnly: true },
+      headers: Record<string, string>,
+      blockId: string,
+    ): Promise<Response>
+  }
+}
+export const CRIANCA = '33333333-3333-4333-8333-333333333333'
+const models = createPintaModelAuthoringFixture()
+const token = 'ct03-art-slots-fixture-only'
+const storage = createArtSlotsStorage(CRIANCA, token, models.bytes)
 const ADMIN = {
   'content-type': 'application/json',
+  'x-internal-token': token,
   'x-auth-user-id': '11111111-1111-1111-1111-111111111111',
   'x-auth-user-role': 'admin',
   'x-auth-user-status': 'active',
@@ -87,11 +113,8 @@ const ADMIN = {
 const runtime = resolve(root, 'packages/studio-runtime/runtime')
 const checks = resolve(app, '.cache/art-slots-checks')
 mkdirSync(checks, { recursive: true })
-const studio = resolve(root, 'packages/studio')
-const driver = Bun.resolveSync(
-  'playwright-core',
-  dirname(Bun.resolveSync('@playwright/test', studio)),
-)
+// Page and runtime driver use the Chromium installed for this owning application.
+const driver = Bun.resolveSync('playwright-core', dirname(Bun.resolveSync('@playwright/test', app)))
 for (const f of readdirSync(runtime))
   if (f.endsWith('.mjs')) {
     let s = readFileSync(resolve(runtime, f), 'utf8')
@@ -102,10 +125,12 @@ for (const f of readdirSync(runtime))
 const chromium =
   process.env.SZ_CHECK_CHROMIUM ??
   (
-    createRequire(resolve(studio, 'package.json'))('@playwright/test') as {
+    createRequire(resolve(app, 'package.json'))('@playwright/test') as {
       chromium: { executablePath(): string }
     }
   ).chromium.executablePath()
+if (!existsSync(chromium))
+  throw new Error('Instale o Chromium do Community Kids antes deste ensaio.')
 let run = 0
 async function localCheck(_url: string | URL, init?: RequestInit): Promise<Response> {
   const body = JSON.parse(String(init?.body)) as {
@@ -160,6 +185,9 @@ async function localCheck(_url: string | URL, init?: RequestInit): Promise<Respo
 
 // ── O members, com o extra importado e publicado ───────────────────────────────────────────────
 const env = buildApp({
+  internalToken: token,
+  pintaLessonSource: storage.source,
+  pintaLessonModelSource: models.source,
   projectExecutor: createStudioRuntimeChecker({
     runtimeUrl: 'http://executor.local',
     runtimeToken: 'ensaio',
@@ -167,6 +195,15 @@ const env = buildApp({
     timeoutMs: 150_000,
   }),
 })
+const storageRoute = storage.connect(env.app)
+// The test teacher is an authenticated internal caller too; keep the real token guard enabled.
+const authoringApp: MembersApp = {
+  handle(request) {
+    const headers = new Headers(request.headers)
+    headers.set('x-internal-token', token)
+    return env.app.handle(new Request(request, { headers }))
+  },
+}
 const slug = 'jornada-faisca-extra-2-adulto'
 const course = seedSampleCourse(env.courses, slug, 'published', 'adult')
 const lessonId = course.lessonIds[0]
@@ -212,6 +249,22 @@ const semVideos = {
 }
 if (!isLearningManifest(semVideos)) throw new Error('Manifesto sem vídeos inválido')
 const document = manifestoParaDestino(semVideos, { courseSlug: slug, lessonSlug: 'aula-1' })
+const { importedLearningId } = (await import(
+  resolve(membersDir, 'src/domain/learning/learning-import.ts')
+)) as { importedLearningId(lessonId: string, kind: 'block', key: string): string }
+// Admit the full seed first. The manifest importer preserves that verified model under the
+// canonical block ID, as it does when an author reimports text and sections in the Admin.
+for (const block of document.blocks) {
+  if (!('content' in block) || block.content.kind !== 'pinta') continue
+  const attached = await models.publish(
+    authoringApp,
+    lessonId,
+    { content: block.content, draftOnly: true },
+    {},
+    importedLearningId(lessonId, 'block', block.key),
+  )
+  if (attached.status !== 200) throw new Error(`Modelo completo: ${await attached.text()}`)
+}
 const admin = (action: string, body: unknown) =>
   env.app.handle(
     new Request(`http://localhost/members/admin/lessons/${lessonId}/${action}`, {
@@ -230,8 +283,10 @@ const applied = await admin('import-learning', {
   operationId: crypto.randomUUID(),
 })
 if (applied.status !== 200) throw new Error(`Importação: ${await applied.text()}`)
-const draft = (await (await draftRequest(env.app, lessonId, '')).json()) as { revision: number }
-const published = await draftRequest(env.app, lessonId, '/publish', 'POST', {
+const draft = (await (await draftRequest(authoringApp, lessonId, '')).json()) as {
+  revision: number
+}
+const published = await draftRequest(authoringApp, lessonId, '/publish', 'POST', {
   expectedRevision: draft.revision,
   operationId: crypto.randomUUID(),
   readyVideoIds: [],
@@ -267,7 +322,11 @@ async function repassar(request: Request, path: string): Promise<Response> {
   const response = await env.app.handle(
     new Request(`http://localhost${upstream}`, {
       method,
-      headers: { 'content-type': 'application/json', 'x-auth-user-id': CRIANCA },
+      headers: {
+        'content-type': 'application/json',
+        'x-auth-user-id': CRIANCA,
+        'x-internal-token': token,
+      },
       ...(method === 'GET' || method === 'HEAD' ? {} : { body: await request.text() }),
     }),
   )
@@ -285,6 +344,8 @@ Bun.serve({
   idleTimeout: 180,
   async fetch(request) {
     const path = new URL(request.url).pathname
+    const stored = await storageRoute(request)
+    if (stored) return stored
     if (path === '/client.js') return new Response(js)
     if (path === '/app.css')
       return new Response(styles.css, { headers: { 'Content-Type': 'text/css' } })

@@ -1,3 +1,4 @@
+import { CERTIFICATE_ISSUER, formatWorkloadHours } from '@sistemazero/core/course/certificate'
 import type { CertificateValidationView } from '@sistemazero/member-shell/lib/types'
 import { BrandLogo } from '@sistemazero/ui/brand-logo'
 import { BadgeCheck, RefreshCw, SearchX, ShieldAlert } from 'lucide-react'
@@ -100,8 +101,30 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
                 </div>
                 <dl className="m-0 flex flex-wrap justify-between gap-x-8 gap-y-3 border-(--linha-escura) border-t pt-5 text-(--texto-claro-2)">
                   <div className="flex flex-col">
-                    <dt className="text-xs">Emitido pelo Sistema Zero em</dt>
+                    <dt className="text-xs">Emitido em</dt>
                     <dd className="m-0 font-bold text-white">{formatDate(v.issuedAt)}</dd>
+                  </div>
+                  {formatWorkloadHours(v.workloadHours) ? (
+                    <div className="flex flex-col">
+                      <dt className="text-xs">Carga horária</dt>
+                      <dd className="m-0 font-bold text-white">
+                        {formatWorkloadHours(v.workloadHours)}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {v.instructor ? (
+                    <div className="flex flex-col">
+                      <dt className="text-xs">Ministrado por</dt>
+                      <dd className="m-0 font-bold text-white">
+                        {[v.instructor.name, ...v.instructor.credentials].join(' · ')}
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div className="flex flex-col">
+                    <dt className="text-xs">Emitido por</dt>
+                    <dd className="m-0 font-bold text-white">
+                      {CERTIFICATE_ISSUER.legalName} · CNPJ {CERTIFICATE_ISSUER.cnpj}
+                    </dd>
                   </div>
                   {v.serial ? (
                     <div className="flex flex-col">

@@ -1,3 +1,4 @@
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { sessionFetch as fetch } from './session-fetch'
 /**
  * "Guardado na sua conta" (18/08/2026) — o cliente comum das criações do Estúdio
@@ -35,6 +36,7 @@ import { sessionFetch as fetch } from './session-fetch'
 import {
   canonicalJson,
   PINTA_INVENTORY_READER_VERSION,
+  PINTA_MAX_READ_FORMAT_VERSION,
   PINTA_MIN_INVENTORY_FORMAT_VERSION,
   PINTA_PALETTE_LIBRARY_ITEM_ID,
   PINTA_PALETTE_LIBRARY_KIND,
@@ -271,6 +273,7 @@ export interface CreationsCloud {
 
 /** O que `peek` devolve. */
 export interface CloudPeek {
+  pintaLessonStorage?: unknown
   summary: CloudCreationSummary
   serverNow: number
   load(): Promise<CloudDownload>
@@ -531,6 +534,8 @@ export function createCreationsCloud(options: {
   wait?: (ms: number, wake: Promise<void>) => Promise<void>
 }): CreationsCloud {
   const tool = options.tool
+  const optionsViewerId = options.viewerId
+  const optionsAudience = options.audience ?? 'kids'
   const maxFormatVersion = options.maxFormatVersion
   const doFetch: FetchLike = options.fetch ?? ((input, init) => fetch(input, init))
   const idleMs = options.idleMs ?? IDLE_MS
@@ -757,6 +762,7 @@ export function createCreationsCloud(options: {
   }
 
   interface UploadTicket {
+    pintaLessonStorage?: unknown
     paletteWrite?: unknown
     inventoryFloor?: number
     maxReadFormatVersion?: number
@@ -865,12 +871,14 @@ export function createCreationsCloud(options: {
     for (const part of parts) if (!byHash.has(part.hash)) byHash.set(part.hash, part)
     // Bytes gzip das partes que o servidor PEDIU (só essas são comprimidas): hash → bytes.
     const gzipped = new Map<string, Uint8Array>()
-    const requestedReader =
-      !meta.paletteHead &&
-      tool === 'pinta' &&
-      maxFormatVersion !== undefined &&
-      maxFormatVersion >= PINTA_MIN_INVENTORY_FORMAT_VERSION &&
-      (meta.formatVersion ?? 1) <= PINTA_INVENTORY_READER_VERSION
+    const nativeLesson = tool === 'lesson-pinta' && meta.formatVersion === 8
+    const requestedReader = nativeLesson
+      ? 8
+      : !meta.paletteHead &&
+          tool === 'pinta' &&
+          maxFormatVersion !== undefined &&
+          maxFormatVersion >= PINTA_MIN_INVENTORY_FORMAT_VERSION &&
+          (meta.formatVersion ?? 1) <= PINTA_INVENTORY_READER_VERSION
         ? Math.min(maxFormatVersion, PINTA_INVENTORY_READER_VERSION)
         : undefined
     const reserveBody = () =>
@@ -948,6 +956,7 @@ export function createCreationsCloud(options: {
         requestedReader,
       ) ||
       confirmedFormat !== (meta.formatVersion ?? 1) ||
+      (nativeLesson && ticket.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL) ||
       (requestedReader !== undefined && ticket.maxReadFormatVersion !== requestedReader)
     ) {
       // A legacy BFF can drop the field even with an updated Members service.
@@ -1026,15 +1035,42 @@ export function createCreationsCloud(options: {
       return perfSpanAsync('kids:cloud:commit', () =>
         confirmPalette(meta.paletteHead!, reserved.revision, paletteCapability),
       )
-    await perfSpanAsync('kids:cloud:commit', () =>
-      api(`/${encodeURIComponent(meta.itemId)}/commit`, {
+    const committed = await perfSpanAsync('kids:cloud:commit', () =>
+      api<{
+        item?: {
+          tool?: unknown
+          itemId?: unknown
+          revision?: unknown
+          formatVersion?: unknown
+          contentFingerprint?: unknown
+          bytes?: unknown
+        }
+      }>(`/${encodeURIComponent(meta.itemId)}/commit`, {
         method: 'POST',
         body: JSON.stringify({
           revision: reserved.revision,
+          ...(nativeLesson ? { pintaLessonWrite: PINTA_LESSON_STORAGE_PROTOCOL } : {}),
           ...(missing.length ? { uploadedParts: missing.map((part) => part.hash) } : {}),
         }),
       }),
     )
+    if (
+      nativeLesson &&
+      (!committed?.item ||
+        committed.item.tool !== 'lesson-pinta' ||
+        committed.item.itemId !== meta.itemId ||
+        committed.item.revision !== reserved.revision ||
+        committed.item.formatVersion !== 8 ||
+        committed.item.contentFingerprint !== meta.fingerprint ||
+        committed.item.bytes !== bytes.byteLength)
+    ) {
+      const error = new Error(
+        'Não consegui conferir a revisão do desenho guardada na conta.',
+      ) as CloudError
+      error.status = 503
+      error.code = 'PINTA_LESSON_RECEIPT_INVALID'
+      throw error
+    }
     return { revision: reserved.revision }
   }
 
@@ -1049,6 +1085,7 @@ export function createCreationsCloud(options: {
   }
 
   interface DownloadTicket {
+    pintaLessonStorage?: unknown
     downloadUrl: string
     revision: number
     bytes: number
@@ -1084,8 +1121,11 @@ export function createCreationsCloud(options: {
     const serverNow = ticket.serverNow ? Date.parse(ticket.serverNow) : Number.NaN
     return {
       summary: toSummary(ticket.item),
+      ...(ticket.pintaLessonStorage === undefined
+        ? {}
+        : { pintaLessonStorage: ticket.pintaLessonStorage }),
       serverNow: Number.isFinite(serverNow) ? serverNow : now(),
-      load: () => materialize(ticket, options),
+      load: () => materialize(ticket, options, itemId),
     }
   }
 
@@ -1117,12 +1157,13 @@ export function createCreationsCloud(options: {
   ): Promise<CloudDownload | null> {
     if (!supported) return null
     const ticket = await fetchTicket(itemId, options)
-    return ticket ? materialize(ticket, options) : null
+    return ticket ? materialize(ticket, options, itemId) : null
   }
 
   async function materialize(
     ticket: DownloadTicket,
     options?: { signal?: AbortSignal },
+    expectedItemId?: string,
   ): Promise<CloudDownload> {
     const studioSealReceipt =
       ticket.studioSealReceipt === undefined
@@ -1138,7 +1179,29 @@ export function createCreationsCloud(options: {
       throw error
     }
     const signal = options?.signal ? anySignal(abort.signal, options.signal) : abort.signal
-    const json = await getBlobText(ticket.downloadUrl, signal)
+    const lessonFormat = ticket.item.formatVersion ?? 1
+    if (
+      tool === 'lesson-pinta' &&
+      (!Number.isSafeInteger(lessonFormat) ||
+        lessonFormat < 1 ||
+        (lessonFormat > PINTA_MAX_READ_FORMAT_VERSION && lessonFormat !== 8))
+    ) {
+      const error = new Error('Atualize a página para abrir este desenho completo.') as CloudError
+      error.code = 'CREATION_CLIENT_OUTDATED'
+      throw error
+    }
+    let json: string
+    if (tool === 'lesson-pinta' && lessonFormat === 8) {
+      if (!optionsViewerId || !expectedItemId)
+        throw Error('O perfil e o bloco do desenho não foram confirmados.')
+      const { loadPintaLessonDraft } = await import('./pinta-lesson-document')
+      const document = await loadPintaLessonDraft(
+        ticket,
+        { userId: optionsViewerId, blockId: expectedItemId, audience: optionsAudience },
+        { signal, request: doFetch },
+      )
+      json = document.json
+    } else json = await getBlobText(ticket.downloadUrl, signal)
     const partUrls = new Map((ticket.parts ?? []).map((part) => [part.hash, part]))
     return {
       json,

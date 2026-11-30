@@ -9,6 +9,7 @@ import { MaterialsBlockView } from '@sistemazero/member-shell/components/materia
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { lessonDraftCloudFor } from '@sistemazero/member-shell/lib/lesson-draft-transport'
 import type {
   DialogueBlock,
   LessonBlockView,
@@ -43,6 +44,7 @@ function Blocks({ blocks }: { blocks: LessonBlockView[] }) {
         <PintaBlockView
           key={block.id}
           blockId={block.id}
+          blockRevision={block.blockRevision}
           content={content as PintaBlock}
           pintaState={block.pintaState ?? null}
         />
@@ -81,6 +83,7 @@ function Aula({ fixture }: { fixture: Fixture }) {
       lessonId: fixture.lessonId,
       courseSlug: fixture.slug,
       viewerId: fixture.viewerId,
+      lessonDrafts: lessonDraftCloudFor(fixture.viewerId, 'adult'),
       viewerWatermark: null,
       initialPositionSeconds: null,
       refreshAfterLearning: () => void carregar(),
@@ -103,6 +106,15 @@ function Aula({ fixture }: { fixture: Fixture }) {
   )
 }
 
+// Only the fixture's signed object origin is redirected; production HTTPS/key admission remains.
+const fetchObject = globalThis.fetch.bind(globalThis)
+globalThis.fetch = Object.assign(
+  (input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
+    const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+    return fetchObject(url.origin === 'https://art-slots-storage.test' ? url.pathname : input, init)
+  },
+  globalThis.fetch,
+)
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 const fixture = (await (await fetch('/fixture.json')).json()) as Fixture

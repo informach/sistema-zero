@@ -47,7 +47,8 @@
     "./components/cosmetics/room/use-responsive-zoom": "./src/components/cosmetics/room/use-responsive-zoom.ts",
     "./components/creator/use-fullscreen": "./src/components/creator/use-fullscreen.ts",
     "./components/creator/gamepad-fullscreen": "./src/components/creator/gamepad-fullscreen.ts",
-    "./lib/zappy-video-gate-voice.json": "./src/lib/zappy-video-gate-voice.json"
+    "./lib/zappy-video-gate-voice.json": "./src/lib/zappy-video-gate-voice.json",
+    "./routes/pinta-lesson-model-upload": "./src/routes/pinta-lesson-model-upload.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

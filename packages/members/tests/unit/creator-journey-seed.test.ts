@@ -28,6 +28,7 @@ function courseFixture(input: Pick<Course, 'id' | 'slug' | 'audience'> & Partial
     journeyRole: 'extra',
     sequentialLock: true,
     videoBeforeActivity: false,
+    workloadHours: 1,
     modality: 'recorded',
     learner: 'child',
     metadata: null,

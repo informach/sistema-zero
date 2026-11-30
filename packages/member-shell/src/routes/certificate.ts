@@ -1,7 +1,9 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { isReadonlyImpersonation } from '../lib/act'
 import { getEnv } from '../lib/env'
+import type { CertificateConfig } from '../lib/types'
 import { renderCertificatePdf } from '../server/certificate-pdf'
 import type { MembersClient } from '../server/clients'
 import { mediaErrorResponse } from '../server/media'
@@ -31,12 +33,28 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
  * - v1: `certificates/<id>.pdf` (sem versão na chave).
  * - v2 (06/10/2026): o "concluiu" que saía duas vezes, o `bodyText` e o título "Certificado de
  *   Criador" da config nova.
+ * - v3 (30/11/2026): carga horária na linha da data, nome do curso em negrito na frase, empresa
+ *   (razão social e CNPJ) embaixo da assinatura da empresa e a formação do ministrante embaixo
+ *   da dele. A chave ganhou a impressão do conteúdo (abaixo).
  */
-export const CERTIFICATE_LAYOUT_VERSION = 2
+export const CERTIFICATE_LAYOUT_VERSION = 3
 
-/** Artefato no bucket PRIVADO (servido só por esta rota, mesma origem). */
-export const certificatePdfKey = (id: string) =>
-  `certificates/${id}.v${CERTIFICATE_LAYOUT_VERSION}.pdf`
+/**
+ * Artefato no bucket PRIVADO (servido só por esta rota, mesma origem). Desde a v3 a chave leva
+ * uma impressão da carga horária e da config do bloco: os certificados antigos mostram a carga
+ * ATUAL do curso, e a equipe pode trocar assinaturas e formação no Admin; com a chave só pelo id,
+ * o PDF guardado antes da mudança seria servido para sempre.
+ */
+export function certificatePdfKey(
+  id: string,
+  content: { workloadHours?: number | null; config?: CertificateConfig | null },
+): string {
+  const fingerprint = createHash('sha256')
+    .update(JSON.stringify([content.workloadHours ?? null, content.config ?? null]))
+    .digest('hex')
+    .slice(0, 16)
+  return `certificates/${id}.v${CERTIFICATE_LAYOUT_VERSION}.${fingerprint}.pdf`
+}
 
 /**
  * Onde o PDF emitido fica guardado: o R2 PRIVADO. É injetável SÓ para o teste da rota conferir a
@@ -64,6 +82,8 @@ const NOT_VALID = {
   issuedAt: null,
   revokedAt: null,
   serial: null,
+  workloadHours: null,
+  instructor: null,
 }
 
 function pdfFilename(courseRef: string): string {
@@ -126,7 +146,10 @@ export function createCertificateRoutes(deps: {
           { status: 410 },
         )
       }
-      const key = certificatePdfKey(certificate.id)
+      const key = certificatePdfKey(certificate.id, {
+        workloadHours: certificate.workloadHours,
+        config,
+      })
       const headers = {
         'content-type': 'application/pdf',
         'content-disposition': `attachment; filename="${pdfFilename(certificate.courseRef)}"`,

@@ -97,6 +97,7 @@ const EnvSchema = z
     STUDIO_PYTHON_RUNTIME_URL: z.string().url().optional(),
     STUDIO_PYTHON_RUNTIME_TOKEN: z.string().min(16).optional(),
     STUDIO_GALLERY_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
+    STUDIO_LESSON_MODEL_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
 
     DATABASE_URL: z.string().min(1, 'DATABASE_URL é obrigatória'),
     DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),
@@ -367,6 +368,24 @@ const EnvSchema = z
     {
       message: 'A base das cópias da galeria deve usar HTTPS, sem credenciais, query ou fragmento.',
       path: ['STUDIO_GALLERY_STORAGE_BASE_URL'],
+    },
+  )
+  .refine(
+    (env) => {
+      if (!env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL) return true
+      try {
+        galleryStudioStorageBaseURL(
+          env.STUDIO_LESSON_MODEL_STORAGE_BASE_URL,
+          env.NODE_ENV !== 'production',
+        )
+        return true
+      } catch {
+        return false
+      }
+    },
+    {
+      message: 'A base dos modelos didáticos deve usar HTTPS, sem credenciais, query ou fragmento.',
+      path: ['STUDIO_LESSON_MODEL_STORAGE_BASE_URL'],
     },
   )
   .refine(

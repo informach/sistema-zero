@@ -1,10 +1,19 @@
-import { and, desc, eq } from 'drizzle-orm'
+import { and, desc, eq, getTableColumns } from 'drizzle-orm'
 import type { CertificateRecord } from '../../../domain/certificate/certificate'
 import type { CertificateRepository } from '../../../domain/ports/certificate-repository.port'
 import type { Database } from './db'
-import { certificatesIssued } from './schema'
+import { certificatesIssued, courses } from './schema'
 
-type Row = typeof certificatesIssued.$inferSelect
+type Row = typeof certificatesIssued.$inferSelect & { courseWorkloadHours: number | null }
+
+/**
+ * Leitura com a carga horária do curso ao lado: o certificado anterior à carga horária
+ * (`workload_hours` nulo) mostra a carga ATUAL do curso (decisão da dona, 30/11/2026).
+ */
+const READ_COLUMNS = {
+  ...getTableColumns(certificatesIssued),
+  courseWorkloadHours: courses.workloadHours,
+}
 
 function toRecord(row: Row): CertificateRecord {
   return {
@@ -19,6 +28,7 @@ function toRecord(row: Row): CertificateRecord {
     completedAt: row.completedAt,
     issuedAt: row.issuedAt,
     revokedAt: row.revokedAt ?? null,
+    workloadHours: row.workloadHours ?? row.courseWorkloadHours ?? null,
   }
 }
 
@@ -27,8 +37,9 @@ export class DrizzleCertificateRepository implements CertificateRepository {
 
   async findByUserAndCourse(userId: string, courseId: string): Promise<CertificateRecord | null> {
     const rows = await this.db
-      .select()
+      .select(READ_COLUMNS)
       .from(certificatesIssued)
+      .leftJoin(courses, eq(courses.id, certificatesIssued.courseId))
       .where(and(eq(certificatesIssued.userId, userId), eq(certificatesIssued.courseId, courseId)))
       .limit(1)
     return rows[0] ? toRecord(rows[0]) : null
@@ -54,8 +65,9 @@ export class DrizzleCertificateRepository implements CertificateRepository {
 
   async findById(id: string): Promise<CertificateRecord | null> {
     const rows = await this.db
-      .select()
+      .select(READ_COLUMNS)
       .from(certificatesIssued)
+      .leftJoin(courses, eq(courses.id, certificatesIssued.courseId))
       .where(eq(certificatesIssued.id, id))
       .limit(1)
     return rows[0] ? toRecord(rows[0]) : null
@@ -63,8 +75,9 @@ export class DrizzleCertificateRepository implements CertificateRepository {
 
   async listByUser(userId: string): Promise<CertificateRecord[]> {
     const rows = await this.db
-      .select()
+      .select(READ_COLUMNS)
       .from(certificatesIssued)
+      .leftJoin(courses, eq(courses.id, certificatesIssued.courseId))
       .where(eq(certificatesIssued.userId, userId))
       .orderBy(desc(certificatesIssued.issuedAt))
     return rows.map(toRecord)

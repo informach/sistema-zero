@@ -27,7 +27,11 @@ import {
   JourneySlotConflictError,
   NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
-import type { LessonBlockContent, LessonBlockKind } from '../../src/domain/course/lesson-block'
+import type {
+  CertificateBlock,
+  LessonBlockContent,
+  LessonBlockKind,
+} from '../../src/domain/course/lesson-block'
 import {
   isCompletionGatingBlock,
   type PintaBlock,
@@ -438,6 +442,19 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       .map((lesson) => lesson.id)
   }
 
+  async findPublishedCertificateBlock(courseId: string): Promise<CertificateBlock | null> {
+    const outline = await this.findOutline(courseId, { publishedOnly: true })
+    for (const lesson of outline.flatMap((module) => module.lessons)) {
+      if (!this.lessonContentAvailable(lesson.id)) continue
+      const block = this.blocks
+        .filter((b) => b.lessonId === lesson.id)
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+        .find((b) => b.content.kind === 'certificate')
+      if (block?.content.kind === 'certificate') return block.content
+    }
+    return null
+  }
+
   async listShowcaseLessonIds(courseId: string): Promise<string[]> {
     const outline = await this.findOutline(courseId, { publishedOnly: true })
     return outline
@@ -822,6 +839,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       audience,
       sequentialLock,
       videoBeforeActivity,
+      workloadHours,
       level,
       track,
       careerSlot,
@@ -849,6 +867,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       audience: audience ?? 'adult',
       sequentialLock: sequentialLock ?? true,
       videoBeforeActivity: videoBeforeActivity ?? false,
+      workloadHours: workloadHours ?? 1,
       level: level ?? 'iniciante',
       track: track ?? '2d',
       careerSlot: careerSlot ?? null,
@@ -1846,11 +1865,13 @@ export class InMemoryStudioSubmissionRepository implements StudioSubmissionRepos
         options.revision
     )
       throw new LearningConflictError()
+    if (isPintaLessonDelivery(existing?.project) && !isPintaLessonDelivery(submission.project))
+      throw new LearningConflictError()
     if (options?.galleryRequestId) {
       const key = `${submission.userId}:${submission.blockId}:${options.galleryRequestId}`
       if (this.galleryRequests.has(key)) {
         if (
-          isGallerySubmission(existing?.project) &&
+          isLessonCopySnapshot(existing?.project) &&
           existing.project.requestId === options.galleryRequestId
         )
           return { duplicateGallery: true, receipt: gallerySubmissionReceipt(existing) }
@@ -3873,10 +3894,25 @@ export class InMemoryProcessedWebhookRepository implements ProcessedWebhookRepos
 }
 
 export class InMemoryCertificateRepository implements CertificateRepository {
+  /** Linhas como no banco: `workloadHours` nulo = certificado anterior à carga horária. */
   readonly rows: CertificateRecord[] = []
 
+  /**
+   * Espelho do `left join courses` da leitura: a carga horária nula vem do curso de agora.
+   * `tests/helpers.ts` liga ao repositório de cursos em memória.
+   */
+  constructor(private readonly courseWorkload?: (courseId: string) => number | undefined) {}
+
+  private read(row: CertificateRecord): CertificateRecord {
+    return {
+      ...row,
+      workloadHours: row.workloadHours ?? this.courseWorkload?.(row.courseId) ?? null,
+    }
+  }
+
   async findByUserAndCourse(userId: string, courseId: string): Promise<CertificateRecord | null> {
-    return this.rows.find((r) => r.userId === userId && r.courseId === courseId) ?? null
+    const row = this.rows.find((r) => r.userId === userId && r.courseId === courseId)
+    return row ? this.read(row) : null
   }
 
   async insertIfAbsent(record: CertificateRecord): Promise<CertificateRecord> {
@@ -3885,19 +3921,21 @@ export class InMemoryCertificateRepository implements CertificateRepository {
     const existing = this.rows.find(
       (r) => r.userId === record.userId && r.courseId === record.courseId,
     )
-    if (existing) return existing
+    if (existing) return this.read(existing)
     this.rows.push({ ...record })
-    return record
+    return this.read(record)
   }
 
   async findById(id: string): Promise<CertificateRecord | null> {
-    return this.rows.find((r) => r.id === id) ?? null
+    const row = this.rows.find((r) => r.id === id)
+    return row ? this.read(row) : null
   }
 
   async listByUser(userId: string): Promise<CertificateRecord[]> {
     return this.rows
       .filter((r) => r.userId === userId)
       .sort((a, b) => b.issuedAt.getTime() - a.issuedAt.getTime())
+      .map((r) => this.read(r))
   }
 
   async revoke(id: string, revokedAt: Date): Promise<void> {
@@ -3916,6 +3954,6 @@ export class FakeCatalogGateway implements CatalogGateway {
   }
 }
 
-import { isGallerySubmission } from '@sistemazero/core/learning'
+import { isLessonCopySnapshot, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import { gallerySubmissionReceipt } from '../../src/domain/learning/gallery-receipt'
 import { LearningConflictError } from '../../src/domain/learning/learning.errors'

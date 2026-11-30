@@ -16,7 +16,19 @@ test.each([
   const original = {
     kind: 'certificate' as const,
     baseImageUrl: 'https://example.com/certificado.png',
-    signatures: [{ name: 'Equipe Sistema Zero', imageUrl: 'https://example.com/assinatura.png' }],
+    // Papel e formação (30/11/2026) atravessam rascunho, importação e publicação.
+    signatures: [
+      {
+        name: 'Equipe Sistema Zero',
+        imageUrl: 'https://example.com/assinatura.png',
+        role: 'company' as const,
+      },
+      {
+        name: 'Vivianne Lima C. Moura',
+        role: 'instructor' as const,
+        credentials: 'Psicóloga Infantil / Neuropsicóloga\nCRP-04/19096',
+      },
+    ],
     accentColor: '#123456',
     introLine: 'Texto anterior',
   }
@@ -84,6 +96,8 @@ test.each([
   ).toBe(200)
   const published = await publishDraft(env.app, lessonId)
   expect(published.status, await published.clone().text()).toBe(200)
+  const publishedCertificate = env.courses.blocks.find((block) => block.id === certificateId)
+  expect(publishedCertificate?.content).toMatchObject({ signatures: original.signatures })
   // Uma reordenação que deixa a revisão para depois do certificado é recusada.
   const current = await readDraft(env.app, lessonId)
   expect(

@@ -170,6 +170,8 @@ export interface MemberCertificateView {
   issuedAt: string
   completedAt: string
   revokedAt: string | null
+  /** Carga horária em horas inteiras (30/11/2026). */
+  workloadHours: number | null
 }
 
 export function toMemberCertificateView(c: CertificateRecord): MemberCertificateView {
@@ -182,6 +184,7 @@ export function toMemberCertificateView(c: CertificateRecord): MemberCertificate
     issuedAt: c.issuedAt.toISOString(),
     completedAt: c.completedAt.toISOString(),
     revokedAt: c.revokedAt ? c.revokedAt.toISOString() : null,
+    workloadHours: c.workloadHours,
   }
 }
 

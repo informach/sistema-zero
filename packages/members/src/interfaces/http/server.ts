@@ -60,6 +60,7 @@ import { masteryRoutes } from './routes/mastery.routes'
 import { type MembersRoutesDeps, membersRoutes } from './routes/members.routes'
 import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
 import { pintaCausalRoutes } from './routes/pinta-causal.routes'
+import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
 import {
   type PintaRecoveryHelpRoutesDeps,
@@ -347,6 +348,7 @@ export function createServer(deps: HttpDeps) {
       }),
     )
     .use(creationsRoutes(deps.creations))
+    .use(pintaLessonDraftRoutes(deps.creations))
     .use(pintaCausalRoutes(deps.creations))
     .use(pintaPaletteWriteRoutes(deps.creations))
     .use(studioSealedWriteRoutes(deps.creations))

@@ -127,12 +127,15 @@ export function createWorkshopPintaPersistence(
     guardCausalWrites?: boolean
     /** Default 9 (local qualification). The account host of the regions gate passes 8. */
     nativeCeiling?: WorkshopNativeCeiling
+    /** Enables the block document on its explicit, isolated namespace. */
+    lessonDocument?: true
   } = {},
 ) {
   const { nativeCeiling, ...storage } = options
   const namespace = storage.namespace ?? getPintaStorageNamespace()
+  // A lesson must supply its own scope; the free workshop profile is not lesson authority.
   const local = createLocalPintaPersistence(
-    { ...storage, namespace },
+    storage.lessonDocument ? storage : { ...storage, namespace },
     workshopPolicy(nativeCeiling),
   )
   const persistRevision: NonNullable<

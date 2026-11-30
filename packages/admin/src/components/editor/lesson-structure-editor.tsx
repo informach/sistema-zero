@@ -1,6 +1,7 @@
 'use client'
 
 import { isLegacyLessonLayout } from '@sistemazero/core/learning'
+import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { LessonBlocks } from '@sistemazero/member-shell/components/lesson-blocks'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { useLessonPreview } from '@sistemazero/member-shell/components/lesson-preview-context'
@@ -26,9 +27,11 @@ import { LessonSectionAuthoring, type SectionAuthoringProps } from './lesson-sec
 
 function ToolPreview({
   block,
+  lessonId,
   runtimeScope,
 }: {
   block: BlockView
+  lessonId: string
   runtimeScope?: StudioAuthoringRuntimeScope
 }) {
   const studio = useRef<StudioHandle | null>(null)
@@ -136,6 +139,22 @@ function ToolPreview({
       </div>
     )
   if (block.content.kind === 'pinta') {
+    const model = PintaLessonModelSchema.safeParse(block.content.initialAsset)
+    if (model.success)
+      return (
+        <PintaEmbed
+          initialModel={model.data}
+          modelURL={
+            '/api/members/lessons/' +
+            encodeURIComponent(lessonId) +
+            '/draft/pinta-model?blockId=' +
+            encodeURIComponent(block.id)
+          }
+          handleRef={pinta}
+          allowTools={block.content.allowTools}
+          features={{ resize: false, export: false }}
+        />
+      )
     const asset = sanitizePintaAsset(block.content.initialAsset)
     return asset ? (
       <PintaEmbed
@@ -227,6 +246,7 @@ export function LessonStructureEditor(
           <ToolPreview
             key={block.id}
             block={block}
+            lessonId={lesson.id}
             runtimeScope={
               props.draftRevision
                 ? {

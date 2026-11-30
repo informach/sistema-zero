@@ -1,3 +1,4 @@
+import { signatureCredentialLines } from '@sistemazero/core/course/certificate'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type {
   LessonRequirement,
@@ -12,6 +13,7 @@ import {
 import type { CertificateRecord } from '../../domain/certificate/certificate'
 import type { Course, LessonWithContent, ModuleWithLessons } from '../../domain/course/course'
 import {
+  type CertificateBlock,
   hasComingSoonBlock,
   type MaterialItem,
   toMemberFacingStudioContent,
@@ -108,6 +110,8 @@ export interface CertificateView {
   completedAt: string
   issuedAt: string
   revokedAt: string | null
+  /** Carga horária em horas inteiras (a da emissão ou, nos antigos, a do curso). */
+  workloadHours: number | null
 }
 
 export function toCertificateView(record: CertificateRecord): CertificateView {
@@ -120,6 +124,7 @@ export function toCertificateView(record: CertificateRecord): CertificateView {
     completedAt: record.completedAt.toISOString(),
     issuedAt: record.issuedAt.toISOString(),
     revokedAt: record.revokedAt ? record.revokedAt.toISOString() : null,
+    workloadHours: record.workloadHours,
   }
 }
 
@@ -145,10 +150,33 @@ export interface CertificateValidationView {
   issuedAt: string | null
   revokedAt: string | null
   serial: string | null
+  /** Carga horária em horas inteiras (30/11/2026). */
+  workloadHours: number | null
+  /** Quem ministrou: a assinatura de ministrante do bloco de certificado do curso. */
+  instructor: CertificateInstructorView | null
+}
+
+/** Nome e formação/registro de quem ministrou (as linhas da formação, já aparadas). */
+export interface CertificateInstructorView {
+  name: string
+  credentials: string[]
+}
+
+/** A assinatura de ministrante com nome, ou `null` (bloco sem papel = certificado de sempre). */
+export function certificateInstructor(
+  config: CertificateBlock | null,
+): CertificateInstructorView | null {
+  const signature = config?.signatures?.find((s) => s.role === 'instructor' && s.name?.trim())
+  if (!signature?.name) return null
+  return {
+    name: signature.name.trim(),
+    credentials: signatureCredentialLines(signature.credentials),
+  }
 }
 
 export function toCertificateValidationView(
   record: CertificateRecord | null,
+  instructor: CertificateInstructorView | null = null,
 ): CertificateValidationView {
   if (!record) {
     return {
@@ -159,6 +187,8 @@ export function toCertificateValidationView(
       issuedAt: null,
       revokedAt: null,
       serial: null,
+      workloadHours: null,
+      instructor: null,
     }
   }
   return {
@@ -170,6 +200,8 @@ export function toCertificateValidationView(
     issuedAt: record.issuedAt.toISOString(),
     revokedAt: record.revokedAt ? record.revokedAt.toISOString() : null,
     serial: record.serial,
+    workloadHours: record.workloadHours,
+    instructor,
   }
 }
 

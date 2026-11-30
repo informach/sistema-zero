@@ -1,10 +1,18 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { IDBFactory } from 'fake-indexeddb'
-import { readValue, readValues, writeInOneTransaction } from './idbTransaction'
+import {
+  commitConditionalWritePlans,
+  conditionalGeneration,
+  readValue,
+  readValues,
+  writeInOneTransaction,
+} from './idbTransaction'
+import { applicationBudgetKey } from './projectStorageKeys'
 import { createProjectStorageScope, privateRegionalProjectScope } from './projectStorageRuntime'
 import { prepareRetainedParts } from './retainedProjectParts'
 import {
   commitRetainedProject,
+  prepareRetainedProjectCommit,
   readRetainedManifest,
   readRetainedParts,
   retainedProjectKey,
@@ -197,4 +205,62 @@ test('o download físico carrega somente os corpos da cabeça exata e identifica
   expect(partial.complete).toBe(false)
   expect(partial.rows.get(retainedProjectKey('a'))).toBe(future)
   expect(partial.rows.has(other)).toBe(false)
+})
+
+test('duas decisões retidas removem somente seus orçamentos e conservam as outras cobranças', async () => {
+  const scope = createProjectStorageScope('retained-pair-budget-' + crypto.randomUUID())
+  const previous: Record<string, number> = { 'sz:v5:a': 11, 'sz:v5:b': 22, outro: 77 }
+  await writeInOneTransaction(scope.store, { puts: [[applicationBudgetKey(), previous]] })
+  const plans = await Promise.all(
+    ['a', 'b'].map(async (id) => {
+      const next = { ...previous }
+      delete next['sz:v5:' + id]
+      return prepareRetainedProjectCommit(scope, {
+        id,
+        origin,
+        expectedToken: null,
+        candidate: await prepareRetainedParts(sample(id)),
+        applicationBudget: { previous, next },
+      })
+    }),
+  )
+  await commitConditionalWritePlans(
+    scope.store,
+    scope.identity,
+    conditionalGeneration(scope.identity),
+    plans,
+  )
+  expect(await readValue(scope.store, applicationBudgetKey())).toEqual({ outro: 77 })
+  expect(await readRetainedManifest(scope, 'a')).toBeDefined()
+  expect(await readRetainedManifest(scope, 'b')).toBeDefined()
+})
+
+test('duas decisões que juntas excedem o orçamento abortam ambas as cabeças e mantêm o orçamento anterior', async () => {
+  const scope = createProjectStorageScope('retained-pair-limit-' + crypto.randomUUID())
+  const previous = { outro: 20 * 1024 * 1024 },
+    charge = 8 * 1024 * 1024
+  await writeInOneTransaction(scope.store, { puts: [[applicationBudgetKey(), previous]] })
+  const plans = await Promise.all(
+    ['a', 'b'].map(async (id) =>
+      prepareRetainedProjectCommit(scope, {
+        id,
+        origin,
+        expectedToken: null,
+        candidate: await prepareRetainedParts(sample(id)),
+        applicationBudget: { previous, next: { ...previous, ['sz:v5:' + id]: charge } },
+      }),
+    ),
+  )
+  await expect(
+    commitConditionalWritePlans(
+      scope.store,
+      scope.identity,
+      conditionalGeneration(scope.identity),
+      plans,
+    ),
+  ).rejects.toMatchObject({ name: 'QuotaExceededError' })
+  expect(await readValue(scope.store, applicationBudgetKey())).toEqual(previous)
+  expect(await readRetainedManifest(scope, 'a')).toBeUndefined()
+  expect(await readRetainedManifest(scope, 'b')).toBeUndefined()
+  expect(await readValue(scope.store, 'sz:v5:retention-bytes')).toBeUndefined()
 })

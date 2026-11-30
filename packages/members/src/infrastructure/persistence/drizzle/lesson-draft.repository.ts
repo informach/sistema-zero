@@ -37,8 +37,10 @@ import {
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import { importedLearningId } from '../../../domain/learning/learning-import'
 import { LessonDraftConflictError } from '../../../domain/learning/lesson-draft.errors'
+import { assertPintaModelReferences } from '../../../domain/learning/pinta-lesson-model'
 import { publishedLessonRevisions } from '../../../domain/learning/published-lesson-revisions'
 import type {
+  LessonDraftModelAdmission,
   LessonDraftRepository,
   StudioDraftRuntimeContext,
 } from '../../../domain/ports/lesson-draft-repository.port'
@@ -324,14 +326,23 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     })
   }
 
-  async change(lessonId: string, authorId: string, command: LessonDraftCommand) {
+  async change(
+    lessonId: string,
+    authorId: string,
+    command: LessonDraftCommand,
+    admission?: LessonDraftModelAdmission,
+  ) {
     return this.write(
       lessonId,
       authorId,
       command.expectedRevision,
       command.operationId,
       command.change,
-      async (draft) => applyLessonDraftChange(draft.document, command.change),
+      async (draft) => {
+        const document = applyLessonDraftChange(draft.document, command.change)
+        assertPintaModelReferences(draft.document, document, admission?.verifiedPintaModels)
+        return document
+      },
     )
   }
 
@@ -386,6 +397,7 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
     expectedRevision: string,
     operationId: string,
     document: LessonDraftDocument,
+    admission?: LessonDraftModelAdmission,
   ) {
     return this.write(
       lessonId,
@@ -393,7 +405,10 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
       expectedRevision,
       operationId,
       { replace: document },
-      async () => document,
+      async (draft) => {
+        assertPintaModelReferences(draft.document, document, admission?.verifiedPintaModels)
+        return document
+      },
     )
   }
 

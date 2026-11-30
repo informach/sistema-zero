@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -12,13 +12,19 @@ import {
   type LessonDraftChange,
   readManifestStudioProjectExamples,
 } from '@sistemazero/core/learning'
-import { createLessonAsset, pintaAssetToWire } from '@sistemazero/pinta/assets'
+import type { PintaLessonModel } from '@sistemazero/core/learning/pinta-lesson-model'
+import {
+  createLessonAsset,
+  type PintaWorkshopAsset,
+  pintaAssetFromWire,
+} from '@sistemazero/pinta/assets'
 import { eq, sql } from 'drizzle-orm'
 import {
   caminhoAula,
   listarArquivosAulas,
 } from '../../../../docs/aulas-interativas-tecnico/qa/caminhos'
 import { LearningImportService } from '../../src/application/learning/learning-import.service'
+import { PintaLessonModelAuthoringService } from '../../src/application/learning/pinta-lesson-model-authoring.service'
 import { importedLearningId } from '../../src/domain/learning/learning-import'
 import { LessonDraftConflictError } from '../../src/domain/learning/lesson-draft.errors'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
@@ -38,6 +44,7 @@ import {
   studioSubmissions,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
+import { createPintaModelAuthoringFixture } from '../fixtures/pinta-model-authoring'
 
 const actor = randomUUID()
 
@@ -69,6 +76,13 @@ const interactive: InteractiveBlock = {
 
 /** Registered inside the upgrade suite, after actual migrations; all cases own their lesson fixtures. */
 export function lessonDraftCases(getDb: () => Database) {
+  let models: ReturnType<typeof createPintaModelAuthoringFixture>
+  beforeAll(() => {
+    models = createPintaModelAuthoringFixture()
+  })
+  afterAll(() => {
+    models?.close()
+  })
   async function fixture() {
     const db = getDb(),
       now = new Date(),
@@ -114,6 +128,45 @@ export function lessonDraftCases(getDb: () => Database) {
     const publish = (draft: LessonDraft, ready: string[] = []) =>
       repo.publish(lessonId, actor, draft.revision, randomUUID(), ready)
     return { db, now, courseId, moduleId, lessonId, repo, reader, content, change, publish }
+  }
+  async function authorPinta(
+    repo: DrizzleLessonDraftRepository,
+    lessonId: string,
+    blockId: string,
+    content: { kind: 'pinta'; [key: string]: unknown },
+    asset: PintaWorkshopAsset,
+  ) {
+    const before = await repo.read(lessonId)
+    const saved = await repo.change(lessonId, actor, {
+      expectedRevision: before.revision,
+      operationId: randomUUID(),
+      change: {
+        type: 'block',
+        sectionId: before.document.sections[0]?.id,
+        block: {
+          id: blockId,
+          content: {
+            ...content,
+            initialAsset:
+              before.document.blocks.find((block) => block.id === blockId)?.content.initialAsset ??
+              null,
+          },
+        },
+      },
+    })
+    const prepared = await models.prepare(asset)
+    const draft = await new PintaLessonModelAuthoringService(repo, models.source).change(
+      lessonId,
+      actor,
+      {
+        expectedRevision: saved.revision,
+        operationId: randomUUID(),
+        change: { type: 'pinta-model', blockId, model: prepared.model },
+      },
+      prepared.sourceURL,
+      AbortSignal.timeout(5000),
+    )
+    return { draft, model: prepared.model }
   }
   describe('shared lesson draft and atomic publication', () => {
     async function exampleFixture() {
@@ -913,38 +966,43 @@ export function lessonDraftCases(getDb: () => Database) {
     })
     test('Pinta chain type remains consistent across final published content', async () => {
       const f = await fixture()
-      await f.content.createBlock(f.lessonId, 'pinta', {
-        kind: 'pinta',
-        chain: 'heroi',
-        initialAsset: pintaAssetToWire(createLessonAsset('pixel-sprite', 32, 'Herói')),
-      })
+      const first = await authorPinta(
+        f.repo,
+        f.lessonId,
+        randomUUID(),
+        { kind: 'pinta', chain: 'heroi' },
+        createLessonAsset('pixel-sprite', 32, 'Herói'),
+      )
+      await f.publish(first.draft)
       const second = await f.content.createLesson(f.moduleId, f.courseId, {
         title: 'Continuação',
         slug: 'continuacao',
         isPublished: true,
         estimatedMinutes: null,
       })
-      const draft = await f.repo.read(second.id)
-      const saved = await f.repo.change(second.id, actor, {
-        expectedRevision: draft.revision,
-        operationId: randomUUID(),
-        change: {
-          type: 'block',
-          sectionId: second.id,
-          block: {
-            id: randomUUID(),
-            content: {
-              kind: 'pinta',
-              chain: 'heroi',
-              initialAsset: pintaAssetToWire(createLessonAsset('vector-background', 32, 'Cenário')),
-            },
-          },
-        },
-      })
+      const secondId = randomUUID()
+      const consistent = await authorPinta(
+        f.repo,
+        second.id,
+        secondId,
+        { kind: 'pinta', chain: 'heroi' },
+        createLessonAsset('pixel-sprite', 32, 'Herói de novo'),
+      )
+      await f.repo.publish(second.id, actor, consistent.draft.revision, randomUUID(), [])
+      expect((await f.reader.findLessonWithContent(second.id))?.blocks).toHaveLength(1)
+      const incompatible = await authorPinta(
+        f.repo,
+        second.id,
+        secondId,
+        { kind: 'pinta', chain: 'heroi' },
+        createLessonAsset('vector-background', 32, 'Cenário'),
+      )
       await expect(
-        f.repo.publish(second.id, actor, saved.revision, randomUUID(), []),
-      ).rejects.toThrow()
-      expect((await f.reader.findLessonWithContent(second.id))?.blocks).toHaveLength(0)
+        f.repo.publish(second.id, actor, incompatible.draft.revision, randomUUID(), []),
+      ).rejects.toThrow('mesmo tipo')
+      expect((await f.reader.findLessonWithContent(second.id))?.blocks[0]?.content).toMatchObject({
+        initialAsset: consistent.model,
+      })
     })
     const paths = listarArquivosAulas().filter((path) => path.endsWith('.manifesto.json'))
     test('o corpus de importação inclui as aulas e seus vídeos planejados', async () => {
@@ -985,6 +1043,15 @@ export function lessonDraftCases(getDb: () => Database) {
           src: 'https://player.vimeo.com/video/987654321',
         })
         const before = await f.reader.findLessonWithContent(f.lessonId)
+        const pintaModels = new Map<string, PintaLessonModel>()
+        for (const entry of manifest.blocks) {
+          if (!('content' in entry) || entry.content.kind !== 'pinta') continue
+          const asset = pintaAssetFromWire(entry.content.initialAsset)
+          if (!asset) continue
+          const blockId = importedLearningId(f.lessonId, 'block', entry.key)
+          const authored = await authorPinta(f.repo, f.lessonId, blockId, entry.content, asset)
+          pintaModels.set(blockId, authored.model)
+        }
         const service = new LearningImportService(f.repo, f.reader)
         const plan = await service.preview(f.lessonId, linkedManifest),
           operationId = randomUUID()
@@ -1013,7 +1080,10 @@ export function lessonDraftCases(getDb: () => Database) {
             const actual: unknown = draft.document.blocks.find(
               (block) => block.id === importedLearningId(f.lessonId, 'block', entry.key),
             )?.content
-            let expected = entry.content
+            let expected: unknown = entry.content
+            const model = pintaModels.get(importedLearningId(f.lessonId, 'block', entry.key))
+            if (entry.content.kind === 'pinta' && model)
+              expected = { ...entry.content, initialAsset: model }
             if (entry.content.kind === 'studio' && entry.content.projectExamples !== undefined) {
               const read = readManifestStudioProjectExamples(entry.content.projectExamples)
               if (read.kind !== 'valid') throw new Error(`Invalid Studio examples in ${path}`)

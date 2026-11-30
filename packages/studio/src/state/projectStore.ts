@@ -112,6 +112,7 @@ import {
 } from './persistence'
 import { preparePintaMapBundle } from './pintaMapBundle'
 import { beginProjectOpening } from './projectOpening'
+import { projectPersistence } from './projectOperations'
 import { bindProjectToDurableHead, projectExitRecoveryStatus } from './projectStorageCoordinator'
 import {
   advanceLocalRevision,
@@ -1444,14 +1445,19 @@ export function createProjectStore(
       },
       importRegionalPintaMaterial: async (input, signal) => {
         const project = get().project,
-          scope = captureProjectStorageScope()
+          adapter = projectPersistence(store),
+          explicitScope = adapter?.localScope,
+          scope = explicitScope ?? captureProjectStorageScope()
         if (!project || get().editingAccess !== 'author') return 'Abra um projeto para editar.'
         try {
           const { prepareRegionalPintaImport } = await import('./pintaRegionalImport')
-          const candidate = await prepareRegionalPintaImport(project, input, signal)
+          const candidate = await prepareRegionalPintaImport(project, input, signal, {
+            namespace: scope.namespace,
+          })
           signal?.throwIfAborted()
           if (
-            scope !== captureProjectStorageScope() ||
+            projectPersistence(store) !== adapter ||
+            (!explicitScope && scope !== captureProjectStorageScope()) ||
             scope.signal?.aborted ||
             get().project !== project ||
             get().editingAccess !== 'author'

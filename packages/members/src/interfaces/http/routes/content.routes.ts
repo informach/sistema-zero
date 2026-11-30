@@ -72,6 +72,8 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   sequentialLock: b.sequentialLock ?? null,
   // `null` = não informado (create → false; update → preserva). `true`/`false` são mantidos.
   videoBeforeActivity: b.videoBeforeActivity ?? null,
+  // `null` = não informado (create → 1; update → preserva).
+  workloadHours: b.workloadHours ?? null,
   // `null` = não informado (create → iniciante; update → preserva).
   level: b.level ?? null,
   // `null` = não informado (create → 2d; update → preserva).

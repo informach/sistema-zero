@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Certificado v3: carga horária, empresa e ministrante (30/11/2026)
+
+Proposta aprovada no Canvas (https://claude.ai/artifact/KgEuLQmA4iunrKCwzbkAY5). Nada muda de lugar no PDF.
+- `server/certificate-pdf.ts`: a linha da data vira "Concluído em DD/MM/AAAA · Carga horária de N horas"
+  (`completionLine`; sem carga, a de sempre); o nome do curso dentro da `coursePhrase` sai em negrito
+  (`coursePhraseParts`); embaixo do nome de cada assinatura, as linhas do papel
+  (`certificateSignatureCaption` do core: empresa = "Pela <razão social>" e "CNPJ …"; ministrante =
+  "Ministrante · <formação>" e o registro), 7,5 pt. No layout sem imagem, a carga vai na linha do "Emitido em".
+- `routes/certificate.ts`: `CERTIFICATE_LAYOUT_VERSION = 3` e `certificatePdfKey(id, {workloadHours, config})`
+  = `certificates/<id>.v3.<sha256 16>.pdf`: mudar a carga do curso ou as assinaturas no Admin refaz o PDF
+  guardado (os antigos seguem a carga do curso).
+- Tipos: `CertificateView.workloadHours?`, `CertificateValidationView.workloadHours?`/`instructor?`
+  (opcionais: members antigo), `CertificateSignature.role?`/`credentials?`; `isCertificateBlock` confere os dois.
+- As páginas `/validar/[id]` do community e do community-kids mostram carga horária, quem ministrou e
+  quem emitiu (`CERTIFICATE_ISSUER`).
+- Linhas embaixo do nome que não cabem encolhem (`fitCaptionSize(font, texto, ideal, larguraMáx)`, passos de
+  0,25 pt, piso 5 pt): com a imagem, a largura vai até o meio entre as duas colunas (com uma assinatura só,
+  `contentW`); sem imagem, 300 pt. O core já recusa linha de formação com mais de 60 caracteres.
+- ⚠️ **Decisão da dona (full review, 30/11/2026): os certificados já emitidos ACOMPANHAM as edições do bloco.**
+  O PDF e a validação leem a config VIVA do bloco de certificado (ministrante, frase, fundo, assinaturas); só
+  nome do aluno, curso, datas e carga gravada são da emissão. É a impressão da config na chave do cache que
+  refaz o PDF. Não "congelar" o bloco no certificado sem falar com ela.
+- Limitação conhecida: com UMA assinatura só, o nome fica no centro, por cima do mascote da arte (já era assim
+  antes da v3). PDFs de chaves antigas ficam órfãos no R2 a cada edição: custo aceito (são poucos KB).
+- Teste: `tests/certificate-pdf.test.ts` (bloco "carga horária, empresa e ministrante (v3)", a formação longa
+  que encolhe e a chave).
+
+
 ## LG07 — entrega da casca canônica no host (29/11/2026)
 
 lib/studio-classic-shell-host.ts é utilitário puro do HOST, sem React/Next/server-only. Usa

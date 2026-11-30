@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import { pintaLessonDeliveryKey } from '@sistemazero/core/learning'
+import { createLessonAsset } from '@sistemazero/pinta/assets'
+import { writePintaLessonDocument } from '@sistemazero/pinta/assets/lesson'
 import type { Project } from '@sistemazero/studio'
+import type { FetchLike } from '../src/lib/creations-cloud'
 import { loadLessonArt } from '../src/lib/lesson-art-load'
 import { applyLessonArt, type LessonArtSlot } from '../src/lib/lesson-art-slots'
 
@@ -97,11 +103,11 @@ describe('o desenho entra no jogo', () => {
     expect(applyLessonArt(comDesenho, [vaga({ image: null })])).toBe(comDesenho)
   })
 
-  test('projeto Pro ou Python fica como está', () => {
+  test('o candidato também leva imagens para Pro e Python antes da admissão do destino', () => {
     const pro = { ...projeto(), kind: 'pro' } as unknown as Project
-    expect(applyLessonArt(pro, [vaga()])).toBe(pro)
+    expect(applyLessonArt(pro, [vaga()]).assets?.[0]?.source).toBe('lesson-art')
     const python = { ...projeto(), programmingLanguage: 'python' } as unknown as Project
-    expect(applyLessonArt(python, [vaga()])).toBe(python)
+    expect(applyLessonArt(python, [vaga()]).assets?.[0]?.source).toBe('lesson-art')
   })
 
   test('as animações do desenho viajam junto (o seletor por nome no bloco Animar sprite)', () => {
@@ -187,5 +193,112 @@ describe('o teto de materiais do Estúdio (review de 29/10/2026)', () => {
     )
     expect(STUDIO_ASSETS_TOTAL_CHARS).toBe(PROJECT_ASSET_LIMITS.maxAssetsTotalChars)
     expect(STUDIO_ASSETS_MAX_COUNT).toBe(PROJECT_ASSET_LIMITS.maxAssetsCount)
+  })
+})
+
+async function completeArtFixture() {
+  const root = createLessonAsset('vector-background', 32, 'ceu-da-aula')
+  const file = await writePintaLessonDocument(root, [root])
+  if (!file.ok) throw Error(file.reason)
+  const userId = randomUUID(),
+    blockId = randomUUID(),
+    requestId = randomUUID(),
+    copyGeneration = randomUUID()
+  const key = pintaLessonDeliveryKey(userId, blockId, requestId, copyGeneration)
+  const snapshot = {
+    kind: 'pinta-lesson-delivery' as const,
+    version: 1 as const,
+    requestId,
+    copyGeneration,
+    blockRevision: 'r1',
+    source: { itemId: blockId, revision: 1, formatVersion: 8 as const, storageKey: key },
+  }
+  const slot = {
+    name: 'meu-ceu',
+    mode: 'add' as const,
+    replaces: null,
+    asset: snapshot,
+    document: { snapshot, downloadUrl: 'https://private.test/' + key + '?signature=private-only' },
+  }
+  const requests: string[] = []
+  let body = Uint8Array.from(gzipSync(file.json))
+  const request: FetchLike = async (input) => {
+    requests.push(String(input))
+    return new Response(Uint8Array.from(body), {
+      headers: { 'content-type': 'application/gzip', 'content-length': String(body.length) },
+    })
+  }
+  return {
+    userId,
+    root,
+    file,
+    slot,
+    requests,
+    request,
+    setFile(json: string) {
+      body = Uint8Array.from(gzipSync(json))
+    },
+  }
+}
+
+describe('entrega nativa completa nas vagas de arte', () => {
+  test('abre a cópia do perfil pelo codec e exportador reais sem tentar o leitor de asset parcial', async () => {
+    const f = await completeArtFixture()
+    let partial = 0
+    const out = await loadLessonArt(
+      async () => ({ slots: [f.slot] }),
+      async () => {
+        partial++
+        return null
+      },
+      { viewerId: f.userId, request: f.request },
+    )
+    expect(out.failed).toBe(false)
+    expect(out.slots[0]?.image?.id).toBe(f.root.id)
+    expect(out.slots[0]?.image?.dataUrl).toStartWith('data:image/svg+xml')
+    expect(f.requests).toEqual([f.slot.document.downloadUrl])
+    expect(partial).toBe(0)
+    expect(JSON.stringify(out)).not.toContain('signature=')
+  })
+  test('perfil diferente e referências de geração divergentes são recusados antes do download', async () => {
+    const f = await completeArtFixture()
+    const wrong = structuredClone(f.slot)
+    wrong.document.snapshot = {
+      ...wrong.document.snapshot,
+      source: { ...wrong.document.snapshot.source, revision: 2 },
+    }
+    for (const [slot, viewerId] of [
+      [f.slot, randomUUID()],
+      [wrong, f.userId],
+    ] as const) {
+      const out = await loadLessonArt(async () => ({ slots: [slot] }), undefined, {
+        viewerId,
+        request: f.request,
+      })
+      expect(out.failed).toBe(true)
+      expect(out.slots[0]?.image).toBeNull()
+    }
+    expect(f.requests).toEqual([])
+  })
+  test('arquivo futuro ou cortado deixa a vaga vazia, sem reinterpretar como desenho parcial', async () => {
+    const f = await completeArtFixture()
+    let partial = 0
+    for (const json of [
+      JSON.stringify({ ...JSON.parse(f.file.json), version: 2 }),
+      f.file.json.slice(0, -5),
+    ]) {
+      f.setFile(json)
+      const out = await loadLessonArt(
+        async () => ({ slots: [f.slot] }),
+        async () => {
+          partial++
+          return null
+        },
+        { viewerId: f.userId, request: f.request },
+      )
+      expect(out.failed).toBe(true)
+      expect(out.slots[0]?.image).toBeNull()
+    }
+    expect(partial).toBe(0)
   })
 })

@@ -1,5 +1,40 @@
 # CLAUDE.md — @sistemazero/members
 
+## Certificado: carga horária, empresa emissora e ministrante (30/11/2026, migration `0177_certificate_workload` (0184 na staging de origem))
+
+Pedido da dona: o certificado precisa ser aceito para abater horas (faculdade, trabalho). Régua e
+textos no core (`@sistemazero/core/course/certificate`).
+- **Curso:** `courses.workload_hours smallint NOT NULL DEFAULT 1` + CHECK 1..200 (`Course.workloadHours`,
+  `CourseFields.workloadHours`, DTO `workloadHours` inteiro 1..200 ou `null`). Mesma régua do
+  `videoBeforeActivity`: create sem o campo = 1; PATCH sem o campo (ou `null`) PRESERVA; o serviço
+  recusa fora da faixa (`assertWorkloadHours`, 400). `updateCourse().set`, `createCourse`, `cloneCourseTree`
+  e o `PublicationSourceSchema` (`default(1)`) levam a coluna.
+- **Certificado:** `certificates_issued.workload_hours smallint NULL` + CHECK. Emissão nova grava a do
+  curso (`insertCertificate`). NULL = certificado de antes do campo: as leituras do
+  `DrizzleCertificateRepository` fazem `left join courses` e devolvem a carga ATUAL do curso (decisão
+  da dona: os antigos também passam a mostrar). `CertificateRecord.workloadHours` é o valor resolvido;
+  o falso em memória imita o join pela função do construtor (ligada em `tests/helpers.ts`).
+- **Assinaturas:** `CertificateSignature.role?: 'company' | 'instructor'` e `credentials?` (até 2 linhas,
+  200 caracteres e 60 por linha; `assertBlockCoherent` recusa o resto). Declarados no `CertificateSignatureSchema` (sem
+  isso o Elysia descartaria). Sem `role` = só o nome, como sempre.
+- **Validação pública:** `CertificateValidationView.workloadHours` e `instructor: {name, credentials[]} | null`,
+  lido da config VIVA do bloco de certificado do curso (`CourseRepository.findPublishedCertificateBlock`,
+  a primeira aula publicada com o bloco), pela assinatura com `role: 'instructor'`. Views do aluno e do
+  Admin (`CertificateView`, `MemberCertificateView`) ganharam `workloadHours`.
+- **O PDF e a validação seguem a config VIVA do bloco** (decisão da dona no full review, 30/11/2026): editar o
+  ministrante ou as assinaturas muda também os certificados já emitidos. A carga gravada na emissão não muda.
+- ⚠️ **Promover curso para a produção só DEPOIS do deploy deste members na produção.** O
+  `PublicationSourceSchema` é `z.strictObject`: a produção antiga recusa a fonte inteira por causa do
+  `course.workloadHours` que a staging nova manda.
+- Formação: até 2 linhas, 200 caracteres e 60 por linha (`signatureCredentialsIssue` do core).
+- Testes: `tests/integration/course-workload.test.ts`, o fim de `tests/integration/certificate.test.ts`,
+  `tests/integration/certificate-manifest-import.test.ts` (papel e formação até a publicação) e, no
+  Postgres, `tests/db/journey-readiness.test.ts` ("a carga horária passa pelo SQL") e
+  `tests/db/certificate-workload.test.ts` (o `left join` nas três leituras: segue o curso sem valor
+  gravado, não segue com valor gravado, curso apagado = sem carga; rodado num Postgres 16 descartável em
+  30/11/2026). DDLs à mão de `tests/db/*` ganharam `workload_hours`.
+
+
 ## Política aceita no resgate de presente (27/11/2026)
 
 `POST /members/webhooks/grant-manual`, `mode: offer` e `useOfferAccessPolicy: true`, aceita

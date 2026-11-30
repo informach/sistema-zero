@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { isGallerySubmission } from '@sistemazero/core/learning'
+import { isLessonCopySnapshot, isPintaLessonDelivery } from '@sistemazero/core/learning'
 import {
   and,
   asc,
@@ -89,9 +89,11 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
         )
         .limit(1)
 
+      if (isPintaLessonDelivery(rows[0]?.project) && !isPintaLessonDelivery(submission.project))
+        throw new LearningConflictError()
       if (options?.galleryRequestId) {
         const current = rows[0]?.project
-        if (isGallerySubmission(current) && current.requestId === options.galleryRequestId)
+        if (isLessonCopySnapshot(current) && current.requestId === options.galleryRequestId)
           return { duplicateGallery: true as const, receipt: gallerySubmissionReceipt(rows[0]!) }
         const [alreadySubmitted] = await tx
           .select({ id: lessonEvidence.id })
@@ -108,7 +110,7 @@ export class DrizzleStudioSubmissionRepository implements StudioSubmissionReposi
       }
       // The same owner lock fences cleanup. Retain the exact registered generation
       // in this transaction, so an uncertain response cannot lose its accepted files.
-      if (isGallerySubmission(submission.project) && submission.project.copyGeneration) {
+      if (isLessonCopySnapshot(submission.project) && submission.project.copyGeneration) {
         const retained = await tx
           .update(galleryCopyAttempts)
           .set({ retainedAt: new Date() })

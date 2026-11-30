@@ -1,3 +1,4 @@
+import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
 /**
  * O rascunho do Estúdio e do Pinta DENTRO da aula, guardado na conta (10/10/2026). Implementa o
  * contrato `LessonDraftCloud` do member-shell com o mesmo transporte das criações livres
@@ -20,7 +21,7 @@
  * baixaria a versão da conta de novo para falhar do mesmo jeito.
  */
 
-import { PINTA_MAX_READ_FORMAT_VERSION } from '@sistemazero/core/creations'
+import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta-lesson-storage'
 import {
   type CloudItemState,
   type CloudPeek,
@@ -35,6 +36,7 @@ import {
   type LessonDraftChannel,
   type LessonDraftCloud,
   type LessonDraftConflictOutcome,
+  LessonDraftOutdatedError,
   type LessonDraftRemote,
   type LessonDraftState,
   type LessonDraftUpload,
@@ -62,8 +64,18 @@ function canal(
   marks: SyncedMarks,
   ferramenta: Ferramenta,
 ): LessonDraftChannel {
+  const fingerprints = new Map<
+    string,
+    { revision: number; fingerprint: string | null; sealed: boolean }
+  >()
   const remoto = (espiada: CloudPeek): LessonDraftRemote => ({
     revision: espiada.summary.revision,
+    ...(espiada.pintaLessonStorage === undefined
+      ? {}
+      : { pintaLessonStorage: espiada.pintaLessonStorage }),
+    ...(espiada.summary.formatVersion !== undefined
+      ? { formatVersion: espiada.summary.formatVersion }
+      : {}),
     syncedAt: espiada.summary.syncedAt,
     fingerprint: espiada.summary.contentFingerprint ?? null,
     serverNow: espiada.serverNow,
@@ -71,7 +83,9 @@ function canal(
       const baixado = await espiada.load()
       return ferramenta === 'studio'
         ? resolveStudioCloudDocument(baixado, localAssets)
-        : (JSON.parse(baixado.json) as unknown)
+        : espiada.summary.formatVersion === 8
+          ? baixado.json
+          : (JSON.parse(baixado.json) as unknown)
     },
   })
 
@@ -82,7 +96,24 @@ function canal(
 
   async function espiar(id: string, options?: { signal?: AbortSignal }) {
     const espiada = await cloud.peek(id, options)
-    return espiada && !espiada.summary.deletedAt ? espiada : null
+    if (!espiada || espiada.summary.deletedAt) {
+      fingerprints.delete(id)
+      return null
+    }
+    if (
+      ferramenta === 'pinta' &&
+      (((espiada.summary.formatVersion ?? 1) > PINTA_MAX_READ_FORMAT_VERSION &&
+        espiada.summary.formatVersion !== 8) ||
+        (espiada.pintaLessonStorage !== undefined &&
+          espiada.pintaLessonStorage !== PINTA_LESSON_STORAGE_PROTOCOL))
+    )
+      throw new LessonDraftOutdatedError()
+    fingerprints.set(id, {
+      revision: espiada.summary.revision,
+      fingerprint: espiada.summary.contentFingerprint ?? null,
+      sealed: espiada.pintaLessonStorage === PINTA_LESSON_STORAGE_PROTOCOL,
+    })
+    return espiada
   }
 
   function enfileirar(
@@ -96,17 +127,34 @@ function canal(
     // Esta página não lê a versão da conta (ou o servidor não aceita mais o formato dela): só a
     // página nova resolve. O rascunho continua guardado no disco deste computador.
     if (cloud.getItemState(id).code === LESSON_DRAFT_OUTDATED) return
+    let producedFingerprint: string | null = null
+    let producedSealed = false
     cloud.enqueueUpload(
       id,
       async () => {
         const subida = await produce()
         if (!subida) return null
         // Nada mudou desde a última conversa com a conta: zero HTTP.
-        if (marks.get(id) === subida.updatedAt && marks.revision(id) !== undefined) return null
+        const known = fingerprints.get(id)
+        if (
+          marks.get(id) === subida.updatedAt &&
+          marks.revision(id) !== undefined &&
+          (ferramenta !== 'pinta' ||
+            (known !== undefined &&
+              known.revision === marks.revision(id) &&
+              known.fingerprint !== null &&
+              known.fingerprint === subida.fingerprint &&
+              (subida.formatVersion !== 8 || known.sealed)))
+        )
+          return null
+        if (ferramenta === 'studio' && subida.documentJson !== undefined)
+          throw new Error('O Estúdio precisa produzir seu snapshot pelo caminho canônico.')
+        producedFingerprint = subida.fingerprint
+        producedSealed = ferramenta === 'pinta' && subida.formatVersion === 8
         const snapshot =
           ferramenta === 'studio'
             ? await buildStudioCloudSnapshot(subida.document as StudioProjectLike)
-            : { json: JSON.stringify(subida.document) }
+            : { json: subida.documentJson ?? JSON.stringify(subida.document) }
         return {
           ...snapshot,
           meta: {
@@ -119,7 +167,10 @@ function canal(
           },
         }
       },
-      ({ updatedAt, revision }) => marcar(id, updatedAt, revision),
+      ({ updatedAt, revision }) => {
+        fingerprints.set(id, { revision, fingerprint: producedFingerprint, sealed: producedSealed })
+        marcar(id, updatedAt, revision)
+      },
       async ({ currentRevision }) => {
         // Outro computador subiu antes: a versão de lá vira a "outra", e a daqui sobe por cima.
         const firstContact = marks.revision(id) === undefined
@@ -175,7 +226,8 @@ export function createLessonDraftCloud(options: {
   const nuvem = (ferramenta: Ferramenta) =>
     createCreationsCloud({
       tool: ferramenta === 'studio' ? 'lesson-studio' : 'lesson-pinta',
-      ...(ferramenta === 'pinta' ? { maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION } : {}),
+      ...(ferramenta === 'pinta' ? { maxFormatVersion: 8 } : {}),
+      audience: options.audience ?? 'kids',
       viewerId: options.viewerId,
       idleMs: IDLE_MS[ferramenta],
       ...(options.fetch ? { fetch: options.fetch } : {}),

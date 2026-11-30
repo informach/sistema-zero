@@ -227,6 +227,10 @@ export interface ProductAccessView {
 export interface CertificateSignature {
   imageUrl?: string
   name?: string
+  /** Assina como: pela empresa ou como ministrante (30/11/2026). Ausente = só o nome. */
+  role?: import('@sistemazero/core/course/certificate').CertificateSignatureRole
+  /** Formação e registro do ministrante (até 2 linhas, separadas por `\n`). */
+  credentials?: string
 }
 
 /** Config de autoria do bloco certificado (espelha CertificateBlock do members). */
@@ -266,6 +270,11 @@ export interface CertificateView {
   completedAt: string
   issuedAt: string
   revokedAt: string | null
+  /**
+   * Carga horária em horas inteiras (30/11/2026). Opcional: um members anterior ao campo não manda,
+   * e o PDF sai sem a carga.
+   */
+  workloadHours?: number | null
 }
 
 /** Resposta da emissão: registro + config do bloco. */
@@ -293,6 +302,10 @@ export interface CertificateValidationView {
   issuedAt: string | null
   revokedAt: string | null
   serial: string | null
+  /** Carga horária em horas inteiras (30/11/2026; opcional: members anterior não manda). */
+  workloadHours?: number | null
+  /** Quem ministrou (assinatura de ministrante do bloco do certificado), se houver. */
+  instructor?: { name: string; credentials: string[] } | null
 }
 
 /** Item de `GET /members/courses` → `{ courses: MyCourseView[] }`. */
@@ -726,10 +739,17 @@ export interface PintaSubmissionResultView {
 /** `GET` do mesmo path: o desenho que a criança já enviou. `null` = nunca enviou. */
 export interface OwnPintaSubmissionView {
   asset: unknown | null
+  /** Signed only after the containing submission/chain has been authorized. */
+  document?: {
+    snapshot: import('@sistemazero/core/learning').PintaLessonDelivery
+    downloadUrl: string
+  }
 }
 
 /** Uma vaga que o bloco de Estúdio importa, com o desenho que a criança entregou para ela. */
 export interface ArtSlotView {
+  /** Signed only after the containing lesson and source submission have been authorized. */
+  document?: import('@sistemazero/core/learning').PintaLessonDeliveryReadView['document']
   name: string
   mode: import('@sistemazero/core/learning').ArtSlotImportMode
   /** A imagem do jogo que o desenho substitui (o `replaces` da vaga no bloco de Pinta). */
@@ -783,6 +803,7 @@ export interface CreationPartTicketView {
 
 /** `POST /members/creations/:tool/:itemId/upload` — a reserva que o BFF assina (+ as partes FALTANTES). */
 export interface CreationUploadTicketView {
+  pintaLessonStorage?: 'pinta-lesson-sealed-v1'
   inventoryFloor?: number
   maxReadFormatVersion?: number
   revision: number
@@ -816,6 +837,7 @@ export interface CreationDeleteResultView {
 
 /** `GET /members/creations/:tool/:itemId/download` — onde está o blob corrente (+ partes). */
 export interface CreationDownloadTicketView {
+  pintaLessonStorage?: unknown
   storageKey: string
   revision: number
   bytes: number
@@ -1975,6 +1997,7 @@ export interface PensaTeamCapabilitiesView {
 }
 
 export interface CreationDownloadUrlView {
+  pintaLessonStorage?: unknown
   downloadUrl: string
   revision: number
   bytes: number

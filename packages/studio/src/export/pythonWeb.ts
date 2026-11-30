@@ -12,11 +12,12 @@ import { PYTHON_MOLDA_SCENE_FEATURE } from '@sistemazero/core/studio/python-runt
 import { buildPythonAssetBundle } from '../core/pythonAssets'
 import type { StudioRuntimeEnvironment } from '../runtime/environment'
 import { PINTA_SCENE_RUNTIME_MESSAGE } from '../runtime/pintaImageCompatibility'
+import { supportsPythonPintaScenes } from '../runtime/python/pintaScenesContract'
 import { preparePythonExecutionSnapshot } from '../runtime/python/snapshot'
 import { fetchPythonWebBytes, pythonWebBytesSha256 } from '../runtime/python/webFiles'
 import { PYTHON_WEB_METADATA_BYTES } from '../runtime/python/webPayload'
 import { MOLDA_SCENE_RUNTIME_MESSAGE } from '../runtime/scene3dCompatibility'
-import { refinePythonProjectDocument } from '../state/pythonProjectValidation'
+import { preparePythonProjectMaterials } from '../state/pythonProjectValidation'
 import { isStudioTutorSensitivePath, redactStudioTutorSecrets } from '../studio/tutorSafety'
 import type { ExportFileMap } from './fileMap'
 import { pythonWebTemplates } from './pythonWebTemplates'
@@ -27,12 +28,14 @@ export async function buildPythonWebFiles(
   environment: StudioRuntimeEnvironment | undefined,
   signal: AbortSignal,
 ) {
-  const project = await refinePythonProjectDocument(raw)
   const joined = environment?.signal ? AbortSignal.any([signal, environment.signal]) : signal
+  const { project, regionalMaterials } = await preparePythonProjectMaterials(raw, {
+    signal: joined,
+  })
   joined.throwIfAborted()
   if (!environment?.resolvePythonWebExport)
     throw new Error('A exportação web Python não está disponível neste ambiente.')
-  const snapshot = await preparePythonExecutionSnapshot(project)
+  const snapshot = await preparePythonExecutionSnapshot(project, { signal: joined })
   for (const file of snapshot.files) {
     if (
       file.path
@@ -84,6 +87,14 @@ export async function buildPythonWebFiles(
     throw new Error(
       'Esta versão do ambiente Python não oferece exportação web. Ela continua disponível para executar e baixar a fonte.',
     )
+  if (
+    regionalMaterials &&
+    !supportsPythonPintaScenes(
+      project.installedExtensions,
+      deployment.release.manifest.python?.features,
+    )
+  )
+    throw new Error(PINTA_SCENE_RUNTIME_MESSAGE)
   for (const asset of project.assets ?? []) {
     if (
       asset.kind === 'scene3d' &&
@@ -127,7 +138,7 @@ export async function buildPythonWebFiles(
     release: deployment.release,
     distribution: deployment.distribution,
   })
-  const assets = await buildPythonAssetBundle(project.assets)
+  const assets = await buildPythonAssetBundle(project.assets, { files: [] }, regionalMaterials)
   files['asset-attributions.json'] = JSON.stringify(assets.manifest, null, 2)
   const warnings: string[] = []
   return {
